@@ -1,5 +1,12 @@
 ### [2026-12-18 12:07] FROM: BUCK
 
+**claim holds; card look pass 19 round 08: Detail panel left side rail (TEST ONLY)**
+
+Detail panel left side rail landed; proof under captures/card-audit-pass19/round-08/ and docs/CARD-AUDIT-PASS19.md.
+test_card_pass19_round08.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 12:07] FROM: BUCK
+
 **claim holds; card look pass 19 round 07: Party edge mount foot (TEST ONLY)**
 
 Party edge mount foot landed; proof under captures/card-audit-pass19/round-07/ and docs/CARD-AUDIT-PASS19.md.
