@@ -159,3 +159,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round19.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: regression check restoring Light pass 2 round 8 palette on main; world passes 1-9 never checked glass luma.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - WorldMotion restores muted anchor, spray and smoke colours
+
+- **Fault / gap:** Light pass 2 round 12 muted WorldMotion's invisible spray, sound and smoke anchor parts from 255,255,255 (luma 1.00) to 70,78,86 and the Spray / Smoke emitters to 150,166,176 and 170,170,176, but main had the white anchors and bright emitters back, so water mist and chimney smoke glowed white at the seams.
+- **Fix:** Restored `Color3.fromRGB(70, 78, 86)` on the three anchor parts and `150, 166, 176` / `170, 170, 176` on the Spray and Smoke emitters, in BETA and the map copy; both copies byte-identical.
+- **Test:** `scripts/test/test_world_pass10_round20.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: regression check restoring Light pass 2 round 12 effects palette on main; world passes 1-9 never checked effect anchor luma.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
