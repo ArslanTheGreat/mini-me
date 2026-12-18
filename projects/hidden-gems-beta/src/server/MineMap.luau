@@ -11,6 +11,11 @@ FLOOR_RAY.RespectCanCollide = true
 FLOOR_RAY.IgnoreWater = true
 
 local function floorAt(x, z, fromY)
+	if type(x) ~= "number" or type(z) ~= "number" or type(fromY) ~= "number"
+		or x ~= x or z ~= z or fromY ~= fromY
+		or math.abs(x) == math.huge or math.abs(z) == math.huge or math.abs(fromY) == math.huge then
+		return nil
+	end
 	local hit = workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -(fromY + 200), 0), FLOOR_RAY)
 	return hit and hit.Position.Y or nil
 end

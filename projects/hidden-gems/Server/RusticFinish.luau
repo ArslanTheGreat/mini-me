@@ -29,6 +29,9 @@ local added = 0
 local started = false
 
 local function part(name, cf, size, colour, material, collide)
+	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -111,6 +114,9 @@ end
 
 -- ---------------------------------------------------------------- the small balls, by group
 local function plant(pos, size, s)
+	if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return
+	end
 	local w = math.max(size.X, 0.8)
 	part("Plant plate", CFrame.new(pos.X, pos.Y, pos.Z) * CFrame.Angles(math.rad(((s % 30) - 15)), math.rad(s % 360), math.rad(((s + 9) % 24) - 12)),
 		Vector3.new(w * 1.6, 0.28, w * 1.2), (s % 2 == 0) and P.mossDeep or P.leaf, M.LeafyGrass)
@@ -119,6 +125,9 @@ local function plant(pos, size, s)
 end
 
 local function petals(pos, size, s)
+	if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return
+	end
 	local w = math.max(size.X, 0.6)
 	part("Stem", CFrame.new(pos.X, pos.Y - w * 0.2, pos.Z), Vector3.new(0.1, w * 1.4, 0.1), P.mossDeep, M.LeafyGrass)
 	for i = 1, 5 do

@@ -51,6 +51,9 @@ function TreeDepth.start()
 		control.Parent = game:GetService("ServerStorage")
 	end
 	control.OnInvoke = function(action)
+		if type(action) ~= "string" then
+			return nil
+		end
 		if action == "Rebuild" or action == "Count" then
 			-- one look, one owner: this module has nothing to rebuild and nothing to count
 			return 0

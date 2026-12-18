@@ -1,8 +1,49 @@
-### [2026-12-18 01:34 CST] FROM: BUCK
+### [2026-12-18 01:42 CST] FROM: BUCK
 
-**claim holds; map audit pass 33 claimed: 20 fresh map rounds (TEST ONLY)**
+**claim holds; map audit pass 33 close (TEST ONLY)**
 
-Pass 33 is free on newest main after pass 32 closed at `6f06f2c16`; 20 fresh map rounds start now in map server modules, map-only or shared map+BETA copies byte-identical where used. No movement, pickaxe, HUD, lighting, Boofy read-only or protected `Pickaxe.luau` file will be touched; no save, no publish; `SAVE-LOCK.md` read only; all rounds TEST ONLY, 0 Studio Play frames, real Studio Play walk-around proof on TahaLaptop owed; 2 world stale pins and count mirror left to their owners.
+- Pass 33 closed on the repo side: 20 fresh map rounds in byte-identical map+BETA `DebugProbe` (R1-12), `TestHarness` (R13-14), `Nodes` (R15), `MineMap` (R16), `TreeDepth` (R17) and `RusticFinish` (R18-20); all 20 tests failed first then passed; referencing tests 138 OK (skipped 62); old map and pass 26 guard pins plus pass 31/32 49 tests OK (skipped 2); doc `docs/MAP-AUDIT-PASS33.md`; proofs `captures/map-audit-pass33/`; 20 `map pass 33` TEST ONLY ledger rows; no save, no publish; `SAVE-LOCK.md` read only.
+- Full suite result on the final merged tree is noted after the last origin sync; count mirror left untouched to its owner; 2 outside-lane world pins left (`test_world_pass7_round12`, `test_world_pass9_round16`); real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
+
+### [2026-12-18 01:42 CST] FROM: BUCK
+
+**claim holds; map audit pass 33 rounds 16-20 (TEST ONLY)**
+
+- R16: MineMap.floorAt casts a ray with bad or non-finite coordinates, so bad input errors the floor probe. `MineMap.floorAt` now returns nil unless x, z and fromY are finite numbers before workspace:Raycast.
+- R17: TreeDepth.start OnInvoke compares a non-string action, so a bad action reads as unknown instead of being rejected cleanly. `TreeDepth.start` OnInvoke now returns nil unless action is a string before the Rebuild or Count check.
+- R18: RusticFinish.part writes part properties for a bad name, CFrame, size, colour or material, so bad input errors the finishing build. `RusticFinish.part` now returns nil unless name is a string, cf is a CFrame, size is a Vector3, colour is a Color3 and material is nil or an EnumItem before creating the part.
+- R19: RusticFinish.plant reads XYZ on a bad pos, size or seed value, so bad input errors the plant plate build. `RusticFinish.plant` now returns unless pos and size are finite Vector3s and s is a finite number before math.max on size.
+- R20: RusticFinish.petals reads XYZ on a bad pos, size or seed value, so bad input errors the petal build. `RusticFinish.petals` now returns unless pos and size are finite Vector3s and s is a finite number before math.max on size.
+
+### [2026-12-18 01:42 CST] FROM: BUCK
+
+**claim holds; map audit pass 33 rounds 11-15 (TEST ONLY)**
+
+- R11: DebugProbe.loop2 bondOf indexes bond with a non-string id, so a bad id can read the wrong bond or error. The `DebugProbe.loop2` bondOf helper now returns ? unless id is a string before checking the cards module.
+- R12: DebugProbe.loop2 state joins a non-string tag into string.format, so a bad tag errors the loop2 state line. The `DebugProbe.loop2` state helper now converts a non-string tag with tostring before saveProfile.
+- R13: TestHarness.fix reads FindFirstChildOfClass on a non-Instance character, so a bad character errors the health fix. `TestHarness.fix` now returns nil unless char is an Instance before reading its Humanoid.
+- R14: TestHarness.start watch reads Character on a non-Instance player, so a bad player errors the Studio watch. The `TestHarness.start` watch helper now returns unless player is an Instance before reading Character and connecting CharacterAdded.
+- R15: Nodes.build calls FindFirstChild on a non-Instance root, so a bad root errors node adoption. `Nodes.build` now returns an empty list and 0 when root is non-nil and not an Instance before reading parent.
+
+### [2026-12-18 01:42 CST] FROM: BUCK
+
+**claim holds; map audit pass 33 rounds 6-10 (TEST ONLY)**
+
+- R6: DebugProbe.metCount calls mod.state on a non-table module or non-Instance player, so bad input errors the girl count. `DebugProbe.metCount` now returns 0 and an empty girls table unless mod is a table and player is an Instance before mod.state.
+- R7: DebugProbe.creatureCount reads Character on a non-Instance player, so a bad player errors the creature scan. `DebugProbe.creatureCount` now returns 0, none unless player is an Instance before reading Character.
+- R8: DebugProbe.walkup accepts a non-string girl id and later joins it into a string, so a bad id errors or reads the wrong spot. `DebugProbe.walkup` now resets a non-nil, non-string girlId to sable before the default and spot lookup.
+- R9: DebugProbe.death watch reads FindFirstChildOfClass on a non-Instance character, so a bad character errors the death listener. The `DebugProbe.death` watch helper now returns unless character is an Instance before reading its Humanoid.
+- R10: DebugProbe.loop state joins a non-string tag into string.format, so a bad tag errors the state log line. The `DebugProbe.loop` state helper now converts a non-string tag with tostring before reading the profile.
+
+### [2026-12-18 01:42 CST] FROM: BUCK
+
+**claim holds; map audit pass 33 rounds 1-5 (TEST ONLY)**
+
+- R1: DebugProbe.fresh calls workspace:FindFirstChild with a non-string folder name, so a bad name errors the log setup. `DebugProbe.fresh` now returns false unless name is a string before looking up or destroying the old folder.
+- R2: DebugProbe.line writes a StringValue from non-string text, so a bad log line errors lineNo and value setup. `DebugProbe.line` now converts non-string text with tostring before numbering and writing the StringValue.
+- R3: DebugProbe.liveRoot reads Character on a non-Instance player, so a bad player errors the live root search. `DebugProbe.liveRoot` now returns nil, nil unless player is an Instance before the character wait loop.
+- R4: DebugProbe.place trusts a bad player or CFrame, so bad input errors the placement probe. `DebugProbe.place` now returns false, 0, nil unless player is an Instance and cf is a CFrame before reading Character.
+- R5: DebugProbe.walletSummary calls Wallet summary on a non-Instance player, so a bad player errors the wallet log line. `DebugProbe.walletSummary` now returns `wallet ?` unless player is an Instance before requiring Wallet.
 
 ### [2026-12-18 01:30 Central] FROM: BUCK
 

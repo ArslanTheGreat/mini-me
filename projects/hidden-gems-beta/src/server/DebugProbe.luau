@@ -24,6 +24,9 @@ local folder = nil
 local lineNo = 0
 
 local function fresh(name)
+	if type(name) ~= "string" then
+		return false
+	end
 	local old = workspace:FindFirstChild(name)
 	if old then
 		old:Destroy()
@@ -35,6 +38,9 @@ local function fresh(name)
 end
 
 local function line(text)
+	if type(text) ~= "string" then
+		text = tostring(text)
+	end
 	lineNo += 1
 	local v = Instance.new("StringValue")
 	v.Name = string.format("l%04d", lineNo)
@@ -60,6 +66,9 @@ function Probe.dump()
 end
 
 local function liveRoot(player)
+	if typeof(player) ~= "Instance" then
+		return nil, nil
+	end
 	for _ = 1, 40 do
 		local c = player.Character
 		local hr = c and c:FindFirstChild("HumanoidRootPart")
@@ -74,6 +83,9 @@ end
 
 -- Pass 81: a placement must read the character fresh and confirm the write landed.
 function Probe.place(player, cf)
+	if typeof(player) ~= "Instance" or typeof(cf) ~= "CFrame" then
+		return false, 0, nil
+	end
 	-- Pass 81: the client owns the character's physics, so a root CFrame write is undone at once.
 	-- PivotTo on the whole model is the write that holds.
 	for attempt = 1, 12 do
@@ -112,6 +124,9 @@ local function cards()
 end
 
 local function walletSummary(player)
+	if typeof(player) ~= "Instance" then
+		return "wallet ?"
+	end
 	local ok, mod = pcall(function()
 		return require(script.Parent:WaitForChild("Wallet"))
 	end)
@@ -122,6 +137,9 @@ local function walletSummary(player)
 end
 
 local function metCount(mod, player)
+	if type(mod) ~= "table" or typeof(player) ~= "Instance" then
+		return 0, { girls = {} }
+	end
 	local s = mod.state(player)
 	local n = 0
 	for _, g in ipairs(s.girls) do
@@ -135,6 +153,9 @@ end
 function Probe.walkup(girlId)
 	if refuseIfPlayers("Probe") then
 		return "refused: a player is in the server"
+	end
+	if girlId ~= nil and type(girlId) ~= "string" then
+		girlId = "sable"
 	end
 	girlId = girlId or "sable"
 	fresh("HG_Log_walkup")
@@ -200,6 +221,9 @@ function Probe.walkup(girlId)
 end
 
 local function creatureCount(player)
+	if typeof(player) ~= "Instance" then
+		return 0, "none"
+	end
 	local n, nearest, best = 0, "", 1e9
 	local hr = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 	if not hr then
@@ -357,6 +381,9 @@ function Probe.death()
 
 	-- events first, then place
 	local function watch(character)
+		if typeof(character) ~= "Instance" then
+			return
+		end
 		local h = character:FindFirstChildOfClass("Humanoid")
 		if h then
 			h.Died:Connect(function()
@@ -431,6 +458,9 @@ function Probe.loop()
 		return ok and p or nil
 	end
 	local function state(tag)
+		if type(tag) ~= "string" then
+			tag = tostring(tag)
+		end
 		local p = profile()
 		local met = mod and metCount(mod, player) or 0
 		local cores = p and p.cores and #p.cores or 0
@@ -611,6 +641,9 @@ function Probe.loop2()
 		return ok and p2 or nil
 	end
 	local function bondOf(id)
+		if type(id) ~= "string" then
+			return "?"
+		end
 		if not mod then
 			return "?"
 		end
@@ -618,6 +651,9 @@ function Probe.loop2()
 		return tostring(st.bond and st.bond[id] or "?")
 	end
 	local function state(tag)
+		if type(tag) ~= "string" then
+			tag = tostring(tag)
+		end
 		local p2 = saveProfile()
 		local met = mod and metCount(mod, player) or 0
 		line(string.format("%s %s cores=%d bond_sable=%s met=%d", tag, W.summary(player), p2 and p2.cores and #p2.cores or 0, bondOf("sable"), met))

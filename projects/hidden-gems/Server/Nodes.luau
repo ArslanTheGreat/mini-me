@@ -17,6 +17,9 @@
 local Nodes = {}
 
 function Nodes.build(root: any)
+	if root ~= nil and typeof(root) ~= "Instance" then
+		return {}, 0
+	end
 	local parent = root or workspace
 	local holder = parent:FindFirstChild("BETA_Nodes")
 	if not holder then

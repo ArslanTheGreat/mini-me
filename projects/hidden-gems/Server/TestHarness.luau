@@ -15,6 +15,9 @@ local Harness = {}
 local fixed = 0
 
 function Harness.fix(char)
+	if typeof(char) ~= "Instance" then
+		return nil
+	end
 	local h = char and char:FindFirstChildOfClass("Humanoid")
 	if not h then
 		return nil
@@ -38,6 +41,9 @@ function Harness.start()
 		return
 	end
 	local function watch(player)
+		if typeof(player) ~= "Instance" then
+			return
+		end
 		if player.Character then
 			task.defer(Harness.fix, player.Character)
 		end
