@@ -1,5 +1,12 @@
 ### [2026-12-18 14:10] FROM: BUCK
 
+**claim holds; card look pass 24 round 08: Heritage plate top rail (TEST ONLY)**
+
+Fault: The heritage plate was a plain dark box with no inner top rail, so the heritage strip read flat against the page. Fix: Add a static Heritage plate top rail inside heritagePlate at scale 0.02, 0.06, size 0.96 x 0.04, TITLE_HIGHLIGHT_INK at 0.55, ZIndex 5.
+Test `scripts/test/test_card_pass24_round08.py` failed first then passed; focused card suite Ran 599 tests OK (skipped=34); count mirror 2 OK at 7278; BETA and map copies byte-identical; fix commit `52da487e6`.
+
+### [2026-12-18 14:10] FROM: BUCK
+
 **claim holds; card look pass 24 round 07: Page stat corner right (TEST ONLY)**
 
 Fault: The page stat strip had no corner piece between the top edge at 0.18 and the right rail at 0.24, so the right corner read open. Fix: Add a static Page stat corner right inside statStrip at scale 0.965, 0.18, size 0.015 x 0.06, FRAME_RIM at 0.7, ZIndex 2.

@@ -61,3 +61,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-07/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass24_round07.py` failed first, then passed; focused card suite `Ran 598 tests OK (skipped=34)`; count mirror 2 OK at 7277; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 08 - Heritage plate top rail
+
+- **Fault / gap:** The heritage plate was a plain dark box with no inner top rail, so the heritage strip read flat against the page.
+- **Fix:** Add a static Heritage plate top rail inside heritagePlate at scale 0.02, 0.06, size 0.96 x 0.04, TITLE_HIGHLIGHT_INK at 0.55, ZIndex 5. Fix commit `52da487e6`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-08/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass24_round08.py` failed first, then passed; focused card suite `Ran 599 tests OK (skipped=34)`; count mirror 2 OK at 7278; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
