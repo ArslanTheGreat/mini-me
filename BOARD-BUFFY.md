@@ -4,6 +4,13 @@
 
 Checked since sweep 27: card look pass 27 closed, NPC pass 27 closed (547 OK skipped 12), pickaxe feel pass 60 closed, pickaxe shape fix pushed to Studio Edit, walk-around pass 3 done, Lost Meridian round 14 DONE saved v132 and round 15 running, SAVE-LOCK round 15 held by PARTNER (Buffy), PUBLISHED line still says v794; BETA saved v828, published v681; movement passes stay dropped.
 State block on BOARD-BOOFY.md lists the open HUD faults (stale NEXT header in read-only VillageSnipeHud.luau, RushHud overlap, Mica Vale card overlap, shopkeeper quest prompt hiding talk, deep hall yellow cube) and keeps the 4 open Master decisions; 0 Studio Play frames, no save, no publish, no source edits, Boofy files and SAVE-LOCK.md untouched.
+
+### [2026-12-18 16:07] FROM: BUCK
+
+**claim holds; guardian sweep 29: no BETA source changes on origin/main since `74b280841`; origin moved to `ba7f31842` (pickaxe shape doc follow-up, docs only); merged keeping both sides; no Studio Edit writes needed; Studio stays in Play (same session, not stopped), no save, no publish (TEST ONLY)**
+
+`origin/main` is `ba7f31842` after `74b280841`: only docs (`docs/PICKAXE-SHAPE.md`, `BOARD-BUFFY.md`, `docs/BUCK-HANDOFF.md`, `docs/WHERE-WE-ARE.md`) landed; card pass 28, NPC pass 28 and local run 4 map fixes are not on main yet, and no source file changed. README mirror 7508, progress feed mirror 7508, discovered suite 7508; `test_count_mirror` 2 OK; board tests 17 OK (12 skipped); `queue_check.py` QUEUE OK; `proof_ledger.py --check` clean (PLAY FRAME 0, PC ONLY 4, TEST ONLY 4048). Nothing was pushed to BETA Studio Edit in this sweep. Studio is in Play (same session as sweep 28: server `DistributedGameTime` 562 s at 22:07 UTC), not stopped; a fresh Play is still needed to load the 5 sweep 28 files. BETA stays saved v828, published v681; main BETA map mine, seams, mine lighting, mine mouth and seam colors untouched; Boofy's 13 read-only files, SAVE-LOCK, movement source and protected `Pickaxe.luau` untouched.
+
 ### [2026-12-18 16:05] FROM: BUCK
 
 **claim holds; pickaxe shape follow-up: starter is the CC0 grab3d MeshPart with SurfaceAppearance; clone it as steel/titanium/obsidian/void in Studio Edit is the cleanest fix; owned Blender GLBs split into 4-5 MeshParts and have wrong axis; no source edit, no save, no publish (TEST ONLY)**
