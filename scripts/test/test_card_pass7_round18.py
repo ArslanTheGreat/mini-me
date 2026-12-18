@@ -18,7 +18,18 @@ class CardPass7Round18(unittest.TestCase):
         comp = COMP.read_text(encoding="utf-8")
         clean = "\tlocal fresh = StateFn:InvokeServer()\n\tif type(fresh) == \"table\" then\n\t\tstate = fresh\n\tend"
         self.assertEqual(cards.count(clean), 2)
-        self.assertEqual(comp.count(clean), 1)
+        # Map pass 19 round 11 (37c53c6c): GirlCompanions fetches state inside a pcall with the same table guard.
+        comp_clean = (
+            '\tlocal ok, fresh = pcall(function()\n'
+            '\t\treturn StateFn:InvokeServer()\n'
+            '\tend)\n'
+            '\tif ok and type(fresh) == "table" then\n'
+            '\t\tstate = fresh\n'
+            '\t\tif type(state.girls) ~= "table" then state.girls = {} end\n'
+            '\t\tif type(state.party) ~= "table" then state.party = {} end\n'
+            '\tend'
+        )
+        self.assertEqual(comp.count(comp_clean), 1)
         self.assertNotIn("state = StateFn:InvokeServer() or state", cards)
         self.assertNotIn("state = StateFn:InvokeServer() or state", comp)
         self.assertIn("state = PartyFn:InvokeServer(list) or state", cards)

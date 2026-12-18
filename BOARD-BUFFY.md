@@ -76,7 +76,12 @@ TEST ONLY, 0 Studio Play frames, no save, no publish.
 Test scripts/test/test_world_pass8_round16.py failed first, then passed after the finite shownLeft fallback; BETA and map copy byte-identical.
 TEST ONLY, 0 Studio Play frames, no save, no publish.
 
-### [2026-12-18 01:44] FROM: BUCK
+### [2026-12-18 01:45] FROM: BUCK
+
+**claim holds; full suite green: 11 stale test pins updated for map pass 19 and movement pass 27, count mirror synced to 5020 after rebase (TEST ONLY)**
+
+Updated old test pins for 37c53c6c map pass 19 guards (card pass 7 rounds 5/6/18, NPC pass 2 round 6, pickaxe pass 23 rounds 16/17, world pass 2 rounds 2/17, world pass 6 round 14), c76fb5cd movement pass 27 round 7 guard in test_move_pose_runner, and f9747e88 pickaxe pass 29 round 1 liveHealth guard in test_pickaxe_pass8_round11.
+maintain.py --write --tests 5020 synced README.md and projects/hidden-gems/progress.json after rebasing onto movement pass 28 and pickaxe pass 29 rounds 1 and 16-20; TEST ONLY, no save or publish.### [2026-12-18 01:44] FROM: BUCK
 
 **claim holds; world pass 8 round 15: UltimateCinema requires BasePart root and finite Health (TEST ONLY)**
 

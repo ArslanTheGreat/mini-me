@@ -21,7 +21,10 @@ class SeamFloorTopFixTest(unittest.TestCase):
             self.assertIn("params.RespectCanCollide = true", src, path)
             self.assertIn("local function finiteNumber(value)", src, path)
             self.assertIn('local attr = seam.Parent and seam.Parent:GetAttribute("FloorY")', src, path)
-            self.assertIn("local floorTop = finiteNumber(attr) or existing or seamPos.Y", src, path)
+            # Map pass 19 round 7 (37c53c6c): the FloorY attribute is cleared to nil when non-finite,
+            # then floorTop takes the number or falls back to existing ground or the seam position.
+            self.assertIn("if type(attr) ~= \"number\" or attr ~= attr or attr == math.huge or attr == -math.huge then", src, path)
+            self.assertIn("local floorTop = if type(attr) == \"number\" then attr elseif existing then existing else seamPos.Y", src, path)
             self.assertIn("local params = floorParams({ seam.Parent })", src, path)
             self.assertIn("workspace:Raycast(Vector3.new(seamPos.X - 2, seamPos.Y + 2, seamPos.Z), Vector3.new(0, -30, 0), params)", src, path)
             self.assertIn("local hit = workspace:Raycast(stand, Vector3.new(0, -12, 0), params)", src, path)

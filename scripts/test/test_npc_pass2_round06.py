@@ -16,9 +16,11 @@ class NpcPass2Round06(unittest.TestCase):
     def test_stuck_walker_uses_safe_place(self) -> None:
         for path in (H.BETA / "server" / "People.luau", H.MAP / "Server" / "People.luau"):
             code = H.code_only(H.text(path))
+            # Map pass 19 round 19 (37c53c6c): stuck recovery uses a finite flatUnit and an explicit root
+            # CFrame instead of place().
             self.assertNotIn("root.CFrame = CFrame.new(step, target)", code, path)
-            self.assertIn("place(model, CFrame.lookAt(step", code, path)
-            self.assertIn("Vector3.new(here.X + flat.Unit.X * 2", code, path)
+            self.assertIn("entry.root.CFrame = CFrame.new(step, Vector3.new(target.X, target.Y, target.Z))", code, path)
+            self.assertIn("Vector3.new(here.X + flatUnit.X * 4", code, path)
         spec = r"""
 local walker = People.build({
   id = "walker_one", name = "Toby", role = "walk",

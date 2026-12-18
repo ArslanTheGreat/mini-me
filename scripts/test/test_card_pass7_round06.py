@@ -17,6 +17,8 @@ def src() -> str:
 class CardPass7Round06(unittest.TestCase):
     def test_party_list_and_key(self) -> None:
         body = src()
+        # Map pass 19 round 11 (37c53c6c): partyKey keeps only string ids and returns the list;
+        # callers join it with a comma for the change key.
         helper = (
             'local function partyList()\n'
             '\treturn type(state.party) == "table" and state.party or {}\n'
@@ -24,14 +26,14 @@ class CardPass7Round06(unittest.TestCase):
             'local function partyKey()\n'
             '\tlocal parts = {}\n'
             '\tfor _, id in ipairs(partyList()) do\n'
-            '\t\ttable.insert(parts, tostring(id))\n'
+            '\t\tif type(id) == "string" then table.insert(parts, id) end\n'
             '\tend\n'
-            '\treturn table.concat(parts, ",")\n'
+            '\treturn parts\n'
             'end'
         )
         self.assertIn(helper, body)
-        self.assertIn("\tlastParty = partyKey()\n\tfor i, id in ipairs(partyList()) do", body)
-        self.assertIn("\tlocal key = partyKey()", body)
+        self.assertIn("\tlocal party = partyKey()\n\tlastParty = table.concat(party, \",\")\n\tfor i, id in ipairs(party) do", body)
+        self.assertIn('\tlocal key = table.concat(partyKey(), ",")', body)
         self.assertNotIn("table.concat(state.party or {}, ",")", body)
         self.assertNotIn("ipairs(state.party)", body)
         self.assertEqual(body.count("local function partyList()"), 1)

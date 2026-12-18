@@ -21,14 +21,17 @@ class DeepWellReadoutGuardTest(unittest.TestCase):
             end = src.index("\ndustLabel.Text = \"0 SHARDS\"", start)
             block = src[start:end]
             self.assertIn("local function finiteNumber(", src, path)
-            self.assertIn("local dust = finiteNumber(s.dust, 0)", block, path)
-            self.assertIn("local pityA = finiteNumber(s.pityA, 0)", block, path)
-            self.assertIn("local pityS = finiteNumber(s.pityS, 0)", block, path)
+            # Map pass 19 round 5 (37c53c6c): applyState uses safeWhole and an inline dust guard.
+            self.assertIn("local function safeWhole(value, cap)", src, path)
+            self.assertIn("local dust = s.dust or 0", block, path)
+            self.assertIn('if type(dust) ~= "number" or dust ~= dust or dust == math.huge or dust == -math.huge then', block, path)
+            self.assertIn("local pityA = safeWhole(s.pityA, 40)", block, path)
+            self.assertIn("local pityS = safeWhole(s.pityS, 200)", block, path)
             self.assertIn("balanceLabel.Text = string.format(\"SHARDS %d\", dust)", block, path)
             self.assertIn("balanceLabel.Visible = dust > 0", block, path)
             self.assertIn("type(s.collection) == \"table\"", block, path)
             self.assertIn("type(id) == \"string\"", block, path)
-            self.assertIn("finiteNumber(count, 0)", block, path)
+            self.assertIn("safeWhole(count, 1000000)", block, path)
 
     def test_dw_shards_attribute_ignores_non_finite_values(self) -> None:
         for path in (BETA, MAP):
