@@ -286,6 +286,8 @@ end
 -- The step lift rises in 0.08 s and falls back in 0.12 s.
 function MovePose.easeLift(current: number, target: number, dt: number): number
 	local step = MovePose.STEP_LIFT
+	if type(current) ~= "number" or current ~= current or math.abs(current) == math.huge then current = 0 end
+	if type(target) ~= "number" or target ~= target or math.abs(target) == math.huge then target = 0 end
 	local seconds = if target > current then step.rise else step.fall
 	return MovePose.ease(current, target, dt, seconds)
 end
