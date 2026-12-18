@@ -1,5 +1,12 @@
 ### [2026-12-18 12:09] FROM: BUCK
 
+**claim holds; card look pass 19 round 15: Escape clears detail id (TEST ONLY)**
+
+Escape clears detail id landed; proof under captures/card-audit-pass19/round-15/ and docs/CARD-AUDIT-PASS19.md.
+test_card_pass19_round15.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 12:09] FROM: BUCK
+
 **claim holds; card look pass 19 round 14: Detail bad row cleanup (TEST ONLY)**
 
 Detail bad row cleanup landed; proof under captures/card-audit-pass19/round-14/ and docs/CARD-AUDIT-PASS19.md.

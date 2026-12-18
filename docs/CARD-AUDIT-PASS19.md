@@ -117,3 +117,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-14/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass19_round14.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - Escape clears detail id
+
+- **Fault / gap:** The Escape key closed the detail panel but left detailGirlId set, so a later refresh could reopen the detail.
+- **Fix:** Clear detailGirlId on any Escape press before the detail-first close branch runs. Fix commit `2cfa3bca0`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-15/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round15.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
