@@ -1,3 +1,9 @@
+### [2026-12-18 05:21] FROM: BUCK
+
+**claim holds; NPC pass 18 round 1: People.build head and arm part IsA pcall (TEST ONLY)**
+
+Round 1 test failed first, then passed after the pcall guard in BETA and map People copies.
+0 Studio Play frames, no save, no publish; pass 18 continues on the repo side.
 ### [2026-12-18 05:33] FROM: BUCK
 
 **claim holds; world audit pass 15 closed: 20 TEST ONLY rounds, proofs, ledger, doc and handoff**
