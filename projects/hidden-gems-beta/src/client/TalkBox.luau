@@ -304,7 +304,10 @@ local function build()
 	catcher.ZIndex = 1
 	catcher.Visible = false
 	catcher.Parent = screen
-	catcher.Activated:Connect(TalkBox.hide)
+	-- Pass 25 round 01: guard the catcher close connection inside pcall.
+	pcall(function()
+		catcher.Activated:Connect(TalkBox.hide)
+	end)
 
 	box = Instance.new("Frame")
 	box.Name = "HG_TalkBox"
@@ -368,7 +371,10 @@ local function build()
 	-- the one shared close button, 100 x 26, top right, 6 px inside
 	local close = CloseButton.make(box)
 	close.ZIndex = 4
-	close.Activated:Connect(TalkBox.hide)
+	-- Pass 25 round 01: guard the close button connection inside pcall.
+	pcall(function()
+		close.Activated:Connect(TalkBox.hide)
+	end)
 
 	-- the "…" press: the last press of a conversation closes it
 	more = Instance.new("TextButton")
@@ -383,7 +389,10 @@ local function build()
 	more.Size = UDim2.fromOffset(44, 26)
 	more.ZIndex = 4
 	more.Parent = box
-	more.Activated:Connect(TalkBox.hide)
+	-- Pass 25 round 01: guard the more button connection inside pcall.
+	pcall(function()
+		more.Activated:Connect(TalkBox.hide)
+	end)
 end
 
 local function place()
@@ -542,7 +551,14 @@ local function panelOpen(): boolean
 				local okFrame, isFrame = pcall(function()
 					return frame:IsA("GuiObject")
 				end)
-				if okFrame and isFrame and frame.Visible and tallEnough(frame) then
+				-- Pass 25 round 03: guard the snipe frame Visible read inside pcall.
+				local okVisible, visible = pcall(function()
+					if okFrame and isFrame and frame.Visible and tallEnough(frame) then
+						return true
+					end
+					return false
+				end)
+				if okVisible and visible then
 					return true
 				end
 			end
@@ -569,7 +585,14 @@ local function panelOpen(): boolean
 					local okChild, isChild = pcall(function()
 						return child:IsA("GuiObject")
 					end)
-					if okChild and isChild and child.Visible and tallEnough(child) then
+					-- Pass 25 round 04: guard the panel child Visible read inside pcall.
+					local okVisible, visible = pcall(function()
+						if okChild and isChild and child.Visible and tallEnough(child) then
+							return true
+						end
+						return false
+					end)
+					if okVisible and visible then
 						return true
 					end
 				end
@@ -587,7 +610,14 @@ local function bindRemote(event)
 	if not event or event == boundRemote then
 		return
 	end
-	if boundConnection and type(boundConnection.Disconnect) == "function" then
+	-- Pass 25 round 02: guard the old connection Disconnect check and call inside pcall.
+	local okOld, canDisconnect = pcall(function()
+		if boundConnection and type(boundConnection.Disconnect) == "function" then
+			return true
+		end
+		return false
+	end)
+	if okOld and canDisconnect then
 		pcall(function()
 			boundConnection:Disconnect()
 		end)

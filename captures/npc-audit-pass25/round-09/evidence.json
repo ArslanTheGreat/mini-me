@@ -1,0 +1,17 @@
+{
+  "pass": 25,
+  "round": 9,
+  "title": "People.build guards the descendant CanQuery and CanTouch writes inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "fdc348701",
+  "test_file": "scripts/test/test_npc_pass25_round09.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/People.luau",
+    "projects/hidden-gems/Server/People.luau",
+    "scripts/test/test_npc_pass25_round09.py"
+  ]
+}

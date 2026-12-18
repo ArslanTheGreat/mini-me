@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_round14_guard (scripts.test.test_npc_pass25_round14.NpcPass25Round14.test_round14_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass25-wt\scripts\test\test_npc_pass25_round14.py", line 18, in test_round14_guard
+    self.assertIn('local okFolkFolder, folkFolder = pcall(function() local folkFolder = workspace:FindFirstChild("TownFolk") return folkFolder end)', flat, path)
+AssertionError: 'local okFolkFolder, folkFolder = pcall(function() local folkFolder = workspace:FindFirstChild("TownFolk") return folkFolder end)' not found in 'local function clearAt(x: number, y: number, z: number): boolean if type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number" then return false end if x ~= x or y ~= y or z ~= z then return false end if math.abs(x) == math.huge or math.abs(y) == math.huge or math.abs(z) == math.huge then return false end local params = OverlapParams.new() params.FilterType = Enum.RaycastFilterType.Exclude local folkFolder = workspace:FindFirstChild("TownFolk") params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {} local okBox, parts = pcall(function() return workspace:GetPartBoundsInBox(CFrame.new(x, y + 2.8, z), Vector3.new(4.2, 4.8, 4.2), params) end) if not okBox then parts = nil end if type(parts) ~= "table" then return false end for _, part in ipairs(parts) do local okPart, isPart = pcall(function() return part:IsA("BasePart") end) if okPart and isPart then local okFields, tr, collide = pcall(function() return part.Transparency, part.CanCollide end) if not okFields then return false end if collide or type(tr) ~= "number" or tr ~= tr or math.abs(tr) == math.huge or tr < 1 then return false end end end return true end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass25-wt\projects\hidden-gems-beta\src\server\TownFolk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.033s
+
+OK
+
+REGRESSION:
+...ssssssssssss......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 501 tests in 9.043s
+
+OK (skipped=12)

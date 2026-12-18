@@ -210,9 +210,26 @@ local function isPerson(model): boolean
 	if string.sub(model.Name, 1, 5) == "Girl_" then
 		return false
 	end
-	local attrName = model:GetAttribute("PersonName")
+	-- Pass 25 round 05: guard the PersonName attribute read inside pcall.
+	local okAttr, attrName = pcall(function()
+		local attrName = model:GetAttribute("PersonName")
+		return attrName
+	end)
+	if not okAttr then
+		attrName = nil
+	end
 	local blankName = type(attrName) == "string" and attrName ~= "" and trim(attrName) == ""
-	if (model:GetAttribute("PersonName") == nil and not inTownFolk(model)) or (blankName and not inTownFolk(model)) then
+	-- Pass 25 round 05: guard the unnamed-person check inside pcall.
+	local okOutsideName, outsideWithoutName = pcall(function()
+		if model:GetAttribute("PersonName") == nil and not inTownFolk(model) then
+			return true
+		end
+		return false
+	end)
+	if not okOutsideName then
+		return false
+	end
+	if outsideWithoutName or (blankName and not inTownFolk(model)) then
 		return false
 	end
 	-- Pass 19 round 10: guard the parent Name and Parent reads inside pcall.
@@ -484,7 +501,14 @@ function NpcTalk.start()
 			pcall(function()
 				model:SetAttribute("HG_TalkDressed", true)
 			end)
-			local prompt = model:FindFirstChild("HG_TalkPrompt")
+			-- Pass 25 round 06: guard the existing prompt lookup inside pcall.
+			local okFindPrompt, prompt = pcall(function()
+				local prompt = model:FindFirstChild("HG_TalkPrompt")
+				return prompt
+			end)
+			if not okFindPrompt then
+				prompt = nil
+			end
 			if prompt then
 				-- Pass 17 round 9: guard the existing prompt IsA check inside pcall.
 				local okPrompt, isPrompt = pcall(function()
@@ -559,10 +583,22 @@ function NpcTalk.start()
 				end
 			end
 			if not prompt then
-				prompt = Instance.new("ProximityPrompt")
-				prompt.Name = "HG_TalkPrompt"
-				prompt.Parent = model
-				prompts += 1
+				-- Pass 25 round 07: guard creating, naming and attaching the new prompt inside pcall.
+				local okMake = pcall(function()
+					prompt = Instance.new("ProximityPrompt")
+					prompt.Name = "HG_TalkPrompt"
+					prompt.Parent = model
+				end)
+				if not okMake or not prompt then
+					if prompt then
+						pcall(function()
+							prompt:Destroy()
+						end)
+					end
+					prompt = nil
+				else
+					prompts += 1
+				end
 			end
 			totalPrompts += 1
 			-- Pass 23 round 09: guard each prompt property write inside pcall.
@@ -714,7 +750,14 @@ function NpcTalk.start()
 		end)
 	end
 	for prompt in pairs(wiredPrompts) do
-		if not prompt.Parent then
+		-- Pass 25 round 08: guard the stale prompt Parent read inside pcall.
+		local okGone, gone = pcall(function()
+			if not prompt.Parent then
+				return true
+			end
+			return false
+		end)
+		if okGone and gone then
 			wiredPrompts[prompt] = nil
 		end
 	end

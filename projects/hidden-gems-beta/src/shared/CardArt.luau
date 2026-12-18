@@ -119,6 +119,9 @@ function CardArt.awaitsPicture(g)
 	if g == nil or CardArt.artId(g) ~= 0 then
 		return false
 	end
+	if type(g.id) ~= "string" then
+		return false
+	end
 	-- a straight walk of 22 ids: it keeps the top of this file to the same number of locals it had, because one
 	-- more local there pushed the main chunk over Luau's limit and turned `frame` into a global read.
 	for _, id in ipairs(CardArt.PENDING) do
@@ -782,6 +785,13 @@ function CardArt.draw(parent, g, opts)
 	local namePlateRight = frame(root, "Name plate right", UDim2.fromOffset(85, 12), UDim2.fromOffset(1, 21), FRAME_RIM)
 	namePlateRight.BackgroundTransparency = 0.65
 	namePlateRight.ZIndex = 4
+	local namePlateCornerLeft = frame(root, "Name plate corner left", UDim2.fromOffset(10, 11), UDim2.fromOffset(1, 1), FRAME_RIM)
+	namePlateCornerLeft.BackgroundTransparency = 0.65
+	namePlateCornerLeft.ZIndex = 4
+
+	local namePlateCornerRight = frame(root, "Name plate corner right", UDim2.fromOffset(85, 11), UDim2.fromOffset(1, 1), FRAME_RIM)
+	namePlateCornerRight.BackgroundTransparency = 0.65
+	namePlateCornerRight.ZIndex = 4
 	local titleEdge = frame(root, "Title edge", UDim2.fromOffset(7, 9), UDim2.fromOffset(3, 26), Color3.fromRGB(186, 176, 158))
 	titleEdge.BackgroundTransparency = 0.25
 	titleEdge.ZIndex = 3
@@ -948,6 +958,13 @@ function CardArt.draw(parent, g, opts)
 	local textBoxTop = frame(root, "Text box top", UDim2.fromOffset(10, 107), UDim2.fromOffset(76, 1), Color3.fromRGB(186, 176, 158))
 	textBoxTop.BackgroundTransparency = 0.6
 	textBoxTop.ZIndex = 4
+	local textBoxTopCornerLeft = frame(root, "Text box top corner left", UDim2.fromOffset(8, 107), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	textBoxTopCornerLeft.BackgroundTransparency = 0.6
+	textBoxTopCornerLeft.ZIndex = 4
+
+	local textBoxTopCornerRight = frame(root, "Text box top corner right", UDim2.fromOffset(86, 107), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	textBoxTopCornerRight.BackgroundTransparency = 0.6
+	textBoxTopCornerRight.ZIndex = 4
 	local textBoxSide = frame(root, "Text box side", UDim2.fromOffset(8, 108), UDim2.fromOffset(1, 24), FRAME_RIM)
 	textBoxSide.BackgroundTransparency = 0.55
 	textBoxSide.ZIndex = 4
@@ -1177,6 +1194,9 @@ function CardArt.draw(parent, g, opts)
 	local rankBadgeBackCorner = Instance.new("UICorner")
 	rankBadgeBackCorner.CornerRadius = UDim.new(0, 3)
 	rankBadgeBackCorner.Parent = rankBadgeBack
+	local rankBadgeBackFoot = frame(rankBadgeBack, "Rank badge back foot", UDim2.fromOffset(2, 15), UDim2.fromOffset(14, 1), FRAME_RIM)
+	rankBadgeBackFoot.BackgroundTransparency = 0.55
+	rankBadgeBackFoot.ZIndex = 4
 
 	-- 6b. the ability line in the text box: the short ability name at 12 px BuilderSansBold, never cut
 	local attackLabel = line(root, "Ability", CardArt.ABILITY.x, CardArt.ABILITY.y, CardArt.ABILITY.w, CardArt.ABILITY.h,
@@ -1561,6 +1581,13 @@ function CardArt.page(parent, g, opts)
 	local statRight = frame(statStrip, "Page stat right", UDim2.fromScale(0.965, 0.24), UDim2.fromScale(0.015, 0.52), FRAME_RIM)
 	statRight.BackgroundTransparency = 0.7
 	statRight.ZIndex = 2
+	local statCornerLeft = frame(statStrip, "Page stat corner left", UDim2.fromScale(0.04, 0.18), UDim2.fromScale(0.015, 0.06), FRAME_RIM)
+	statCornerLeft.BackgroundTransparency = 0.6
+	statCornerLeft.ZIndex = 2
+
+	local statCornerRight = frame(statStrip, "Page stat corner right", UDim2.fromScale(0.965, 0.18), UDim2.fromScale(0.015, 0.06), FRAME_RIM)
+	statCornerRight.BackgroundTransparency = 0.7
+	statCornerRight.ZIndex = 2
 	local pageFactsRule = frame(page, "Page facts rule", UDim2.fromScale(0.06, 0.748), UDim2.fromScale(0.88, 0.012), Color3.fromRGB(186, 176, 158))
 	pageFactsRule.BackgroundTransparency = 0.35
 	pageFactsRule.ZIndex = 3
@@ -1690,6 +1717,13 @@ function CardArt.page(parent, g, opts)
 		local heritagePlate = frame(page, "Heritage plate", UDim2.fromScale(0.09, 0.936), UDim2.fromScale(0.82, 0.05), INK)
 		heritagePlate.BackgroundTransparency = 0.4
 		heritagePlate.ZIndex = 4
+		local heritagePlateTop = frame(heritagePlate, "Heritage plate top rail", UDim2.fromScale(0.02, 0.06), UDim2.fromScale(0.96, 0.04), TITLE_HIGHLIGHT_INK)
+		heritagePlateTop.BackgroundTransparency = 0.55
+		heritagePlateTop.ZIndex = 5
+
+		local heritagePlateBase = frame(heritagePlate, "Heritage plate base rail", UDim2.fromScale(0.02, 0.90), UDim2.fromScale(0.96, 0.04), FRAME_RIM)
+		heritagePlateBase.BackgroundTransparency = 0.6
+		heritagePlateBase.ZIndex = 5
 		local heritageLine = text(page, "Heritage", { x = 0.09, y = 0.94, w = 0.82, h = 0.05 }, Enum.Font.BuilderSans,
 			trimOf(g), heritageText)
 		heritageLine.TextXAlignment = Enum.TextXAlignment.Left

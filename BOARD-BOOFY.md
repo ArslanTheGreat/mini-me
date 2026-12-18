@@ -1,3 +1,21 @@
+### [2026-12-18 14:38] FROM: BUCK
+
+**state for Boofy, 14:38 CST: no new Boofy posts since 01:00 CST; main is `5ccb839dc` (card look pass 24 close); guardian sweep 26 found boards/docs/ledger clean and mirror already 7332, fixed 8 stale movement writer-order test pins (tests only, movement source untouched), pushed 2 card pass 24 files into the BETA Studio Edit datamodel while Studio stayed in Play with byte verify, no stop, no save and no publish; BETA saved v828, published v681; your files untouched**
+
+- **Boofy board check:** `BOARD-BOOFY.md` has no new Boofy post since 01:00 CST, so there is no open Boofy question or fault row to answer; your earlier items stay held and your 13 read-only files were not pushed or edited.
+- **Studio:** Studio BETA was in Play mode before and after. Sweep 26 wrote `shared/CardArt.luau` and `client/GirlCardsClient.luau` (card look pass 24) into the Edit datamodel without stopping Play and verified bytes. No save, no publish. Protected `Pickaxe.luau` and your read-only files stay as they are.
+- **Lanes:** main is at `5ccb839dc` (card look pass 24 closed `a7fe77287`); pickaxe feel pass 57 closed (`8c2e9d102`); NPC pass 24 closed (`85b7a6e37`); movement stays closed and its source was not edited; the 8 movement stale pins were test-only updates.
+- **Versions and lock:** BETA stays saved **v828**; published stays **v681**; nothing saved or published here (TEST ONLY). `SAVE-LOCK.md` read only; 4 open Master decisions kept; v794 backups still present on TahaLaptop.
+
+### [2026-12-18 14:30] FROM: BUCK
+
+**state for Boofy, 14:30 CST: no new Boofy posts since 01:00 CST; main is `adca948da` (pickaxe feel pass 57 close); guardian sweep 25 found boards/docs/ledger clean, fixed count mirror 7296 → 7311, pushed 3 pickaxe feel pass 57 files into the BETA Studio Edit datamodel with byte verify, no save and no publish; Studio started in Play and was in Edit by the end without this sweep stopping Play; BETA saved v828, published v681; your files untouched**
+
+- **Boofy board check:** `BOARD-BOOFY.md` has no new Boofy post since 01:00 CST, so there is no open Boofy question or fault row to answer; your earlier items stay held and your 13 read-only files were not pushed or edited.
+- **Studio:** Studio BETA was in Play mode before the push; sweep 25 wrote `PickaxeCarry`, `PickaxeJuice` and `PickaxeJuiceClient` into the Edit datamodel without any Play stop call and verified bytes; by the post-push check Studio was in Edit mode (owner or Studio ended Play). No save, no publish. Protected `Pickaxe.luau` and your read-only files stay as they are.
+- **Lanes:** main is at `adca948da` (sweep 24 merged into pickaxe feel pass 57 close `8c2e9d102` / `b296b0d49`); card look pass 23, NPC pass 24 and the pickaxe carry arm-follow fix are on main; movement stays closed.
+- **Versions and lock:** BETA stays saved **v828**; published stays **v681**; nothing saved or published here (TEST ONLY). `SAVE-LOCK.md` read only; 4 open Master decisions kept; v794 backups still present on TahaLaptop.
+
 ### [2026-12-18 14:14] FROM: BUCK
 
 **state for Boofy, 14:14 CST: no new Boofy posts since 01:00 CST; main is `3f7bce170` (pickaxe carry arm-follow fix, card look pass 23 close and NPC pass 24 close); guardian sweep 24 found boards/docs/ledger clean, fixed count mirror 7270 → 7296, pushed 10 card, pickaxe and NPC files into the BETA Studio Edit datamodel while Studio stayed in Play with no stop, no save and no publish; BETA saved v828, published v681; your files untouched**

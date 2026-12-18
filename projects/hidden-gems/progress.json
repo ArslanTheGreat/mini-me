@@ -1,10 +1,4 @@
 {
-  "project": "Hidden Gems",
-  "tagline": "An original mining-and-collection adventure across seven island biomes, a continuous deep ocean, a volcano forge, a floating sky island and a three-tier descent.",
-  "build_version": 60,
-  "place_version": 381,
-  "updated": "2026-12-17",
-  "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
       "title": "Card look pass 23: 20 fresh TEST ONLY rounds for frame rail feet, text box right rail, token plate foot rail, band top cap, page band edge cap, page rank sides, description corners, edge mount corners, collection mount side feet, reveal foot line and line bottom plus odd-data guards (TEST ONLY)",
@@ -1133,85 +1127,20 @@
     {
       "title": "Live companion miner",
       "detail": "The equipped deck leader is now a live miner. SummonCompanion spawns the real Mica crew rig behind-right of the player, holding the same pickaxe model, with a one-shot 0.9 s ring, beam and ten-shard effect in the leader colour. The companion follows 5 studs behind and 3 studs to the right, moves at most 0.6 studs per 0.2 s tick with a small bob, and snaps to the player past 16 studs. Every 3.2 s it strikes the nearest active seam within 28 studs while the player stays within 48 studs of that deposit. The hit runs on the server through the same damage_vein and award_deposit path as a player swing, at 35% of the player's power with a 0.65 floor, so it cannot mint a reward. The strike also steps the player's MineChain, so it can raise the player's own next swing by up to 12%. Recall, re-summon and player leave remove the model. The HUD sends the SummonCompanion action and Boot owns the toggle. The build, strict analyze, 7051 Python tests and the Luau specs pass. No viewport has seen this pass: the Studio capture bridge answered HTTP 530 on 2026-12-10."
-    }
-  ],
-  "nature": [
-    {
-      "title": "Ember Shelf",
-      "detail": "Warm basalt, crystal bluffs and a low amber fog at the top of the Cinder Descent."
     },
     {
-      "title": "Glasswater Grotto",
-      "detail": "A teal bioluminescent cavern with squeeze corridors and still reflective water. The Grotto field note stands in front of the neon heart rather than inside it."
-    },
-    {
-      "title": "Molten Abyssal Core",
-      "detail": "Black basalt, magma crust, a monumental geode and the dormant Abyssal Warden."
-    },
-    {
-      "title": "Sunken Lake",
-      "detail": "A full island with its own pond, dock, pine-ringed shore and a quiet place to watch the cycle change."
-    },
-    {
-      "title": "Frost Ridge",
-      "detail": "A frozen pond, ice spires, a snow obelisk and frost pines on a full island south-west of the harbor."
-    },
-    {
-      "title": "Redstone Canyon",
-      "detail": "Layered red mesas, a canyon arch and wild seams on their own island, with a loop trail back to the island dock."
-    },
-    {
-      "title": "Whispering Pines",
-      "detail": "A looping forest path, a stone shrine and the pines that give the west-north island its hush."
-    },
-    {
-      "title": "Wayfarer's Cairn",
-      "detail": "A nine-biome lookout on the meadow island headland. The cairn reads: Nine biomes. Roam free."
-    },
-    {
-      "title": "Living daylight",
-      "detail": "The world starts mid-morning at ClockTime 10.24 with open fog, then hands over to sunset and night on its own."
-    },
-    {
-      "title": "Glasswater Deeps",
-      "detail": "The open ocean between all seven islands, with a Y -18 reef, coral light, a shipwreck, buoys and a sub lane at Y -14."
-    },
-    {
-      "title": "Forest birdsong",
-      "detail": "The meadow now carries a looping bird bed; the canyon and frost ridge each have their own wind, so the legacy biomes are no longer silent."
-    },
-    {
-      "title": "Skyreach",
-      "detail": "An 860-stud floating island at Y 330 with an observatory, a gold high tor, a pool, a 340-stud waterfall, floating shards and cloud clusters. The Sky Manta cruises at Y 402, climbs to 472 with Space and settles just above the north pad with Shift; the 82-stud boarding prompt reaches the sky lane."
-    },
-    {
-      "title": "Seven shores",
-      "detail": "Every island carries a walkable sand beach, a translucent shallow shelf, two foam emitters, eight headland wedges and eight offshore skerries, so the waterline reads at speed and from the air. The v54 connected-world builder is retired; only its biome scene builders remain."
-    },
-    {
-      "title": "Skyreach Falls",
-      "detail": "A 340-stud waterfall pours off the floating island and fades into mist above the harbor; it is the landmark that makes the sky island readable from spawn."
-    },
-    {
-      "title": "Readable summon HUD and Mica arrival effect",
-      "detail": "The party panel moved out of the top-right corner, where the expedition atlas overlapped it, to a clear band directly below the atlas. The leader button reads SUMMON MICA for the deck leader and flips to RECALL MICA while the companion is out. The Mica companion summon plays a one-shot ring, vertical beam and ten-shard gather around the player in the leader colour; it lasts 0.9 s and never loops. The companion arrives behind-right and stands on the ground, clear of the camera axis. The live Play session showed the panel below the atlas, the SUMMON MICA button, the effect around the player and the companion behind-right; the open place was saved as version 178, not published."
-    },
-    {
-      "title": "A slow day and night over the village",
-      "detail": "One 45 minute day: 28 minutes of daylight and 17 of night. Brightness, ambient, outdoor ambient, both colour shifts, exposure, atmosphere and fog move together through nine key hours, so the light changes without a jump. Noon stays warm and unhurried, midnight is dark blue but the village and the paths still read under the lanterns. The mine and the cavern keep their own fixed dark look at every hour."
-    },
-    {
-      "title": "Pass 133: the mine has air",
-      "detail": "A landed pick throws dust and a pitched strike from a fixed pool of four, a loose core settles with a small low puff and a hum that follows the player's distance, and one loop four times a second looks at the whole mine for it. Twenty hits made no instance and the loop costs 0.00003 s of CPU per second of play."
+      "title": "Card look pass 24: 20 fresh TEST ONLY rounds for name plate corners, text box top corners, rank badge foot, page stat corners, heritage rails, detail and reveal mount side feet, reveal name rails and line side edges plus odd-data guards (TEST ONLY)",
+      "detail": "Card look pass 24 closed on the repo side: 20 fresh rounds in byte-identical CardArt.luau and GirlCardsClient.luau BETA+map copies, each with a failing test first then a real fix, passing focused test, focused card suite and count mirror. 17 static finish rounds add name plate corner left/right, text box top corner left/right, rank badge back foot, page stat corner left/right, heritage plate top/base rail, detail mount side foot left/right, reveal mount side foot left/right, reveal name plate rail top/bottom and reveal line edge left/right. 3 odd-data guards reject a non-string pending id in CardArt.awaitsPicture, clamp non-finite chip placement position, and clamp an infinite reveal name width to the 320 fallback and 23 px size. Fix commits 291b4f18f..1995840d6; docs/CARD-AUDIT-PASS24.md; 60 tracked proof files under captures/card-audit-pass24/; 20 card look pass 24 TEST ONLY ledger rows; focused pass 24 21 OK; focused pass 23/22 21 OK each; focused card suite 612 OK skipped 34; merged with origin/main guardian sweep 24, NPC pass 24, pickaxe arm-follow and pickaxe feel pass 57 at 2bfe4e652; mirror synced to 7332; count mirror 2 OK at 7332; proof ledger 3888 TEST ONLY rows; full suite on merged main 7332 tests in 151.673s with 16 outside-lane failures skipped 1883 (8 baseline plus 8 movement PickaxeCarry stale pins from merged pickaxe arm-follow); TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, map, movement, HUD, lighting and NPC source untouched; Studio Play checklist items 46-50 owed on TahaLaptop; pass 25 next free."
     }
   ],
   "checks": [
+    "Card look pass 24 repo checks on merged main 2bfe4e652 (TEST ONLY, 0 Studio Play frames): focused pass 24 21 tests OK; focused pass 23 21 tests OK; focused pass 22 21 tests OK; focused card suite 612 tests OK (skipped 34); count mirror 7332 tests 2 OK; proof_ledger.py --check clean (PLAY FRAME 0 rows, PC ONLY 4 rows, TEST ONLY 3888 rows); queue_check.py QUEUE OK; test_map_audit_loop 9 tests OK; maintain --check --tests 7332 consistent; all three BETA/map card source pairs byte-identical; full suite on merged tree 7332 tests in 151.673s with 16 outside-lane failures (skipped 1883: 8 baseline world/map tests plus 8 movement stale pins PickaxeCarry.luau runs at or after MoveStride from merged pickaxe arm-follow, not touched); no card-lane failure; proof ledger 3888 TEST ONLY rows.",
     "Card look pass 23 repo checks (TEST ONLY, 0 Studio Play frames): focused pass 23 21 tests OK; focused pass 22 21 tests OK; focused pass 21 21 tests OK; focused card suite 591 tests OK (skipped 34); count mirror 7270 tests 2 OK; proof_ledger.py --check clean (PLAY FRAME 0 rows, PC ONLY 4 rows, TEST ONLY 3834 rows); queue_check.py QUEUE OK; test_map_audit_loop 9 tests OK; maintain --check --tests 7270 consistent; all three BETA/map card source pairs byte-identical; full suite 7270 tests in 139.343s with 8 outside-lane failures (skipped 1883: world_pass4_round20 x2, world_pass4_round8 x2, world_pass5_round3 x1, map_pass19_round19 x1, map_pass2_round3 x1, world_pass12_round10 x1, not touched); proof ledger 3834 TEST ONLY rows.",
     "Card look pass 22 repo checks (TEST ONLY, 0 Studio Play frames): focused pass 22 21 tests OK; focused pass 21 21 tests OK; focused card suite 570 tests OK (skipped 34); count mirror 7249 tests 2 OK on final merged tree after guardian sweep 22, NPC pass 23 and pickaxe feel pass 56; proof_ledger.py --check clean (PLAY FRAME 0 rows, PC ONLY 4 rows, TEST ONLY 3814 rows); queue_check.py QUEUE OK; test_map_audit_loop 9 tests OK; all three BETA/map card source pairs byte-identical; maintain --check --tests 7249 consistent. Full suite at pass 22 close 7217 tests in 141.135s with 8 outside-lane failures, and final merged tree 7249 tests in 141.555s with 8 outside-lane failures (skipped 1883) (world_pass4_round20 x2, world_pass4_round8 x2, world_pass5_round3 x1, map_pass19_round19 x1, map_pass2_round3 x1, world_pass12_round10 x1, skipped 1883, not touched); proof ledger 3814 TEST ONLY rows.",
     "Card look pass 21 repo checks (TEST ONLY, 0 Studio Play frames): focused pass 21 21 tests OK; focused pass 20 21 tests OK; focused card suite 549 tests OK (skipped 34); count mirror 7196 tests 2 OK on final merged tree after NPC pass 22, pickaxe feel pass 55 and guardian sweep 21 (7144 at pass 21 close); proof_ledger.py --check clean (PLAY FRAME 0 rows, PC ONLY 4 rows, TEST ONLY 3762 rows); queue_check.py QUEUE OK; test_map_audit_loop 9 tests OK after merge cleanup removed old duplicate map audit round 6 board blocks; all three BETA/map card source pairs byte-identical. Full suite 7144 tests in 140.116s at pass 21 close, 6 outside-lane failures (world_pass4_round20 x2, world_pass5_round3 x1, map_pass19_round19 x1, map_pass2_round3 x1, world_pass12_round10 x1, not touched); final merged tree 7196 tests in 137.729s with 8 outside-lane failures (same 6 plus world_pass4_round8 x2 stale lighting preset pins, skipped 1866, not touched); proof ledger 3762 TEST ONLY rows.",
     "Card look pass 20 repo checks (TEST ONLY, 0 Studio Play frames): focused pass 20 21 tests OK; focused pass 19 21 tests OK; focused card suite 528 tests OK (skipped 34); count mirror 7123 tests 2 OK on final merged tree after pickaxe pass 53 (7083 at pass 20 close); proof_ledger.py --check clean (PLAY FRAME 0 rows, PC ONLY 4 rows, TEST ONLY 3658 rows at pass 20 close (3678 after NPC pass 21)); queue_check.py QUEUE OK; test_map_audit_loop 9 tests OK; all three BETA/map card source pairs byte-identical. Full suite 7083 tests at pass 20 close with 3 outside-lane world baseline failures, and 7123 tests on final merged tree after pickaxe pass 53 and guardian sweep 15 with 6 outside-lane failures (world_pass4_round20 x2 and world_pass5_round3 x1 plus test_map_pass19_round19, test_map_pass2_round3, test_world_pass12_round10, not touched), proof ledger 3698 TEST ONLY rows.",
     "Card look pass 19 repo checks (TEST ONLY, 0 Studio Play frames): focused pass 19 21 tests OK; focused card suite 507 tests OK (skipped 34); count mirror 7062 tests 2 OK on the final merged tree (7051 at pass 19 close); proof_ledger.py --check clean (PLAY FRAME 0 rows, PC ONLY 4 rows, TEST ONLY 3638 rows after merge; 3636 at pass 19 close); queue_check.py QUEUE OK; all three BETA/map card source pairs byte-identical; test_map_audit_loop 9 tests OK after repairing two old duplicate map audit round 6 board blocks. Full suite 7062 tests after merge, 1 count mirror failure fixed by the 7062 sync plus 3 outside-lane world baseline failures (world_pass4_round20 x2 and world_pass5_round3 x1, not touched).",
-    "Map audit pass 26 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_map_pass26_roundN files failed first (20 failures) then passed; focused pass26 Ran 20 tests OK; focused map/guide/Gemkin/ore/village/travel/seam/vault/tree/mine suite Ran 1338 tests OK (skipped=909); full suite Ran 5863 tests, 7 failures (skipped 1835): 2 count mirror fixed by 5863 sync plus 5 baseline failures outside pass 26 (npc pass 13 round 16 well control, verdant_roots critter, world pass3 round7, world pass5 round14, world pass6 round6); proof_ledger check and queue_check pass; README/progress count mirror 7296 Python tests; latest origin added 79 tests, full suite not rerun at 5942, focused pass 26 and count mirror rechecked OK; 8 shared modules SeamRush/MineAir/MineMap/GreatTreeRoute/RouteScan/TreeDepth/VaultFix/VaultDress byte-identical across map and BETA copies; HG_DeepGate and HG_ReturnToTown map-only; SAVE-LOCK read only, no save, no publish, Boofy read-only/HUD/movement/pickaxe files untouched.",
+    "Map audit pass 26 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_map_pass26_roundN files failed first (20 failures) then passed; focused pass26 Ran 20 tests OK; focused map/guide/Gemkin/ore/village/travel/seam/vault/tree/mine suite Ran 1338 tests OK (skipped=909); full suite Ran 5863 tests, 7 failures (skipped 1835): 2 count mirror fixed by 5863 sync plus 5 baseline failures outside pass 26 (npc pass 13 round 16 well control, verdant_roots critter, world pass3 round7, world pass5 round14, world pass6 round6); proof_ledger check and queue_check pass; README/progress count mirror 7332 Python tests; latest origin added 79 tests, full suite not rerun at 5942, focused pass 26 and count mirror rechecked OK; 8 shared modules SeamRush/MineAir/MineMap/GreatTreeRoute/RouteScan/TreeDepth/VaultFix/VaultDress byte-identical across map and BETA copies; HG_DeepGate and HG_ReturnToTown map-only; SAVE-LOCK read only, no save, no publish, Boofy read-only/HUD/movement/pickaxe files untouched.",
     "Map audit pass 25 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_map_pass25_roundN files failed first (20 failures) then passed; focused pass25 Ran 20 tests OK; test_map_pass3_round3 stale pin updated and 23 tests OK with pass 25; focused map/guide/Gemkin/ore/village/travel suite 1263 tests with one baseline failure outside pass 25 (test_core_chance); full suite on the rebased tree Ran 5841 testsLatest origin added 2 tests (NPC pass 15 round 1, pickaxe pass 40 round 1); count mirror 5843., 4 failures (all baseline outside pass 25: verdant_roots critter loop, world_pass3_round7 Guidance restore finite numbers, world_pass5_round14 sweep all seams, world_pass6_round6 strict types); origin stale-pin fix resolved the other failures; proof_ledger check and queue_check pass; README/progress count mirror 5843 Python tests; both VillageCavern copies and both TravelDoors copies carry pass 25 guards; SAVE-LOCK read only, no save, no publish, Boofy read-only/HUD/movement/pickaxe files untouched.",
     "Map audit pass 24 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_map_pass24_roundN files failed first (20 failures) then passed; focused pass24 Ran 20 tests OK; focused map/guide/Gemkin/ore/village suite Ran 1228 tests with one baseline failure outside pass 24 (test_core_chance stale PhysicalMining Config.nodes pin); full suite Ran 5732 tests, 12 failures before mirror sync (skipped 1835): 2 count mirror fixed by 5732 sync plus 10 baseline failures outside pass 24 (test_core_chance, test_node_reconciliation, test_lighting_writers, test_verdant_roots bats rooted targets, test_world_pass11_round15, test_world_pass1_round7, test_world_pass2_round7, test_world_pass6_round11, test_world_pass6_round6 strict types, test_world_pass7_round14); no stale pin from pass 24; proof_ledger check and queue_check pass; README/progress count mirror 5821; latest rebase added 89 tests, focused pass 24 rechecked OK, full suite not rerun at 5821 Python tests; both VillageCavern copies carry the reset holder guard; SAVE-LOCK read only, no save, no publish, Boofy read-only/HUD/movement/pickaxe files untouched.",
     "Map audit pass 23 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_map_pass23_roundN files failed first (20 failures) then passed; focused pass23 Ran 20 tests OK; focused map/ore/Gemkin/DeepWell run 1203 tests with one baseline failure outside pass 23 (test_core_chance stale PhysicalMining Config.nodes pin); full suite on rebased tree Ran 5702 tests, 5 failures (all baseline outside pass 23: core_chance, node_reconciliation, verdant_roots bats rooted targets, world pass6 round11 board pad and givers, world pass6 round6 strict types); proof_ledger check and queue_check pass; README/progress count mirror 5707; latest rebase added 5 tests, focused pass 23 rechecked OK, full suite not rerun at 5707 Python tests; both DeepWell copies match and both VillageCavern copies carry the same spawn guard; SAVE-LOCK read only, no save, no publish, Boofy read-only/HUD/movement/pickaxe files untouched.",
@@ -1480,6 +1409,82 @@
     "Map audit pass 30 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_map_pass30_roundN files failed first (Ran 20 tests FAILED (failures=20)) then passed (Ran 20 tests OK); 5 old map-lane pins Ran 7 tests OK (skipped=2); ToyPalette and BibleSweep map+BETA pairs byte-identical; ItemVisuals map-only; full suite on rebased tree da7b01518 after mirror sync Ran 6586 tests in 138.080s FAILED (failures=2, skipped=1835), only 2 outside-lane world stale pins left with world lane (test_world_pass7_round12, test_world_pass9_round16); mirror synced to 6586; proof_ledger.py --check and queue_check.py pass; focused count-mirror and pickaxe board pin green.",
     "Map audit pass 26 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_map_pass26_roundN files failed first (20 failures) then passed; focused pass26 Ran 20 tests OK; focused map/guide/Gemkin/ore/village/travel/seam/vault/tree/mine suite Ran 1338 tests OK (skipped=909); full suite Ran 5863 tests, 7 failures (skipped 1835): 2 count mirror fixed by 5863 sync plus 5 baseline failures outside pass 26 (npc pass 13 round 16 well control, verdant_roots critter, world pass3 round7, world pass5 round14, world pass6 round6); proof_ledger check and queue_check pass; README/progress count mirror 7082 Python tests; latest origin added 79 tests, full suite not rerun at 5942, focused pass 26 and count mirror rechecked OK; 8 shared modules SeamRush/MineAir/MineMap/GreatTreeRoute/RouteScan/TreeDepth/VaultFix/VaultDress byte-identical across map and BETA copies; HG_DeepGate and HG_ReturnToTown map-only; SAVE-LOCK read only, no save, no publish, Boofy read-only/HUD/movement/pickaxe files untouched.",
     "Map audit pass 26 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_map_pass26_roundN files failed first (20 failures) then passed; focused pass26 Ran 20 tests OK; focused map/guide/Gemkin/ore/village/travel/seam/vault/tree/mine suite Ran 1338 tests OK (skipped=909); full suite Ran 5863 tests, 7 failures (skipped 1835): 2 count mirror fixed by 5863 sync plus 5 baseline failures outside pass 26 (npc pass 13 round 16 well control, verdant_roots critter, world pass3 round7, world pass5 round14, world pass6 round6); proof_ledger check and queue_check pass; README/progress count mirror 7102 Python tests; latest origin added 79 tests, full suite not rerun at 5942, focused pass 26 and count mirror rechecked OK; 8 shared modules SeamRush/MineAir/MineMap/GreatTreeRoute/RouteScan/TreeDepth/VaultFix/VaultDress byte-identical across map and BETA copies; HG_DeepGate and HG_ReturnToTown map-only; SAVE-LOCK read only, no save, no publish, Boofy read-only/HUD/movement/pickaxe files untouched."
+  ],
+  "project": "Hidden Gems",
+  "tagline": "An original mining-and-collection adventure across seven island biomes, a continuous deep ocean, a volcano forge, a floating sky island and a three-tier descent.",
+  "build_version": 60,
+  "place_version": 381,
+  "updated": "2026-12-17",
+  "experience_url": "https://www.roblox.com/games/10782124458",
+  "nature": [
+    {
+      "title": "Ember Shelf",
+      "detail": "Warm basalt, crystal bluffs and a low amber fog at the top of the Cinder Descent."
+    },
+    {
+      "title": "Glasswater Grotto",
+      "detail": "A teal bioluminescent cavern with squeeze corridors and still reflective water. The Grotto field note stands in front of the neon heart rather than inside it."
+    },
+    {
+      "title": "Molten Abyssal Core",
+      "detail": "Black basalt, magma crust, a monumental geode and the dormant Abyssal Warden."
+    },
+    {
+      "title": "Sunken Lake",
+      "detail": "A full island with its own pond, dock, pine-ringed shore and a quiet place to watch the cycle change."
+    },
+    {
+      "title": "Frost Ridge",
+      "detail": "A frozen pond, ice spires, a snow obelisk and frost pines on a full island south-west of the harbor."
+    },
+    {
+      "title": "Redstone Canyon",
+      "detail": "Layered red mesas, a canyon arch and wild seams on their own island, with a loop trail back to the island dock."
+    },
+    {
+      "title": "Whispering Pines",
+      "detail": "A looping forest path, a stone shrine and the pines that give the west-north island its hush."
+    },
+    {
+      "title": "Wayfarer's Cairn",
+      "detail": "A nine-biome lookout on the meadow island headland. The cairn reads: Nine biomes. Roam free."
+    },
+    {
+      "title": "Living daylight",
+      "detail": "The world starts mid-morning at ClockTime 10.24 with open fog, then hands over to sunset and night on its own."
+    },
+    {
+      "title": "Glasswater Deeps",
+      "detail": "The open ocean between all seven islands, with a Y -18 reef, coral light, a shipwreck, buoys and a sub lane at Y -14."
+    },
+    {
+      "title": "Forest birdsong",
+      "detail": "The meadow now carries a looping bird bed; the canyon and frost ridge each have their own wind, so the legacy biomes are no longer silent."
+    },
+    {
+      "title": "Skyreach",
+      "detail": "An 860-stud floating island at Y 330 with an observatory, a gold high tor, a pool, a 340-stud waterfall, floating shards and cloud clusters. The Sky Manta cruises at Y 402, climbs to 472 with Space and settles just above the north pad with Shift; the 82-stud boarding prompt reaches the sky lane."
+    },
+    {
+      "title": "Seven shores",
+      "detail": "Every island carries a walkable sand beach, a translucent shallow shelf, two foam emitters, eight headland wedges and eight offshore skerries, so the waterline reads at speed and from the air. The v54 connected-world builder is retired; only its biome scene builders remain."
+    },
+    {
+      "title": "Skyreach Falls",
+      "detail": "A 340-stud waterfall pours off the floating island and fades into mist above the harbor; it is the landmark that makes the sky island readable from spawn."
+    },
+    {
+      "title": "Readable summon HUD and Mica arrival effect",
+      "detail": "The party panel moved out of the top-right corner, where the expedition atlas overlapped it, to a clear band directly below the atlas. The leader button reads SUMMON MICA for the deck leader and flips to RECALL MICA while the companion is out. The Mica companion summon plays a one-shot ring, vertical beam and ten-shard gather around the player in the leader colour; it lasts 0.9 s and never loops. The companion arrives behind-right and stands on the ground, clear of the camera axis. The live Play session showed the panel below the atlas, the SUMMON MICA button, the effect around the player and the companion behind-right; the open place was saved as version 178, not published."
+    },
+    {
+      "title": "A slow day and night over the village",
+      "detail": "One 45 minute day: 28 minutes of daylight and 17 of night. Brightness, ambient, outdoor ambient, both colour shifts, exposure, atmosphere and fog move together through nine key hours, so the light changes without a jump. Noon stays warm and unhurried, midnight is dark blue but the village and the paths still read under the lanterns. The mine and the cavern keep their own fixed dark look at every hour."
+    },
+    {
+      "title": "Pass 133: the mine has air",
+      "detail": "A landed pick throws dust and a pitched strike from a fixed pool of four, a loose core settles with a small low puff and a hum that follows the player's distance, and one loop four times a second looks at the whole mine for it. Twenty hits made no instance and the loop costs 0.00003 s of CPU per second of play."
+    }
   ],
   "not_proven": [
     "Map audit pass 26 real Studio Play walk-around proof is owed on TahaLaptop (0 Studio Play frames in this cloud chat): spawn and mine-mouth sign, quest board and quest notice, left tracker, HUD at 320 px, map doors/return gate/warp pads, plaza rim and floor edges, Deep Well arrival light delay, Lost Meridian return walk up Ramp2, grade III seam mining, slab landing and rubble, Hollow Lanterns sway detail, great tree climb rail and lookout, Gemkin guide pages and panel, Deep Well loaded values; lighting stays dim and hazy.",
@@ -3482,7 +3487,7 @@
     "Map audit pass 30 real Studio Play walk-around proof is owed on TahaLaptop (0 Studio Play frames in this cloud chat): spawn and mine-mouth sign, quest board and quest notice, left tracker, HUD at 320 px (health, shards, tracker, buttons, notices, no overlap), palette and town dress sweep, Hoverboard equip and dismount board mesh, pick equip pick mesh, doors, plaza rim and floor edges, Deep Well arrival light delay, Lost Meridian return walk, grade III seam mining and great tree climb; lighting stays dim and hazy, no lighting pass."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "7e489e2ff04bcc81545aea26b332ad91973b97f4c68f7cd3e80193ee4eaea327",
+  "content_hash": "4be0937ed693b199cff60c31342d75d1a1c52fd07f836a48ca201fd23d972434",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],

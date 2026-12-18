@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_round13_guard (scripts.test.test_npc_pass25_round13.NpcPass25Round13.test_round13_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass25-wt\scripts\test\test_npc_pass25_round13.py", line 18, in test_round13_guard
+    self.assertIn('local okFolkFolder, folkFolder = pcall(function() local folkFolder = workspace:FindFirstChild("TownFolk") return folkFolder end)', flat, path)
+AssertionError: 'local okFolkFolder, folkFolder = pcall(function() local folkFolder = workspace:FindFirstChild("TownFolk") return folkFolder end)' not found in 'local function floorAt(x: number, z: number, fromY: number): number? if type(x) ~= "number" or type(z) ~= "number" or type(fromY) ~= "number" then return nil end if x ~= x or z ~= z or fromY ~= fromY then return nil end if math.abs(x) == math.huge or math.abs(z) == math.huge or math.abs(fromY) == math.huge then return nil end local params = RaycastParams.new() params.FilterType = Enum.RaycastFilterType.Exclude local folkFolder = workspace:FindFirstChild("TownFolk") params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {} params.RespectCanCollide = true params.IgnoreWater = true local okRay, hit = pcall(function() return workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -60, 0), params) end) if not okRay then hit = nil end if not hit then return nil end local okPos, pos = pcall(function() return hit.Position end) if not okPos or not pos then return nil end local okY, y = pcall(function() local y = pos.Y return y end) if not okY then y = nil end if type(y) ~= "number" or y ~= y or math.abs(y) == math.huge then return nil end return y end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass25-wt\projects\hidden-gems-beta\src\server\TownFolk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.037s
+
+OK
+
+REGRESSION:
+...ssssssssssss.....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 500 tests in 9.007s
+
+OK (skipped=12)
