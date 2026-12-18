@@ -103,3 +103,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round12.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: SeamWalk non-table seams guard in all three entry points; pass 8 never touched SeamWalk.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - WalletLogic rejects non-number and non-finite amounts
+
+- **Fault / gap:** WalletLogic.spend called math.floor(amount) before the type check so a string or table amount errored, and add/spend accepted math.huge or -math.huge into the balance.
+- **Fix:** add and spend now validate amount is a finite number greater than zero before any math.floor or balance arithmetic, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round13.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: WalletLogic finite amount guard and type-before-floor order; pass 8 never audited wallet arithmetic.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
