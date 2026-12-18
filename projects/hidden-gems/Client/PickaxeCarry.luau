@@ -47,11 +47,14 @@ PickaxeCarry.COMBO_ACTIVE = "active"
 PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
 PickaxeCarry.CARRY_OFFSET = Vector3.new(0.35, 0.75, 0.65)
 PickaxeCarry.CARRY_HEAD_DIR = Vector3.new(0.25, 0.86, 0.44).Unit
--- Real shoulder rest: the right hand holds the grip in front of the chest, the shaft lies back
--- over the right shoulder, and the head sits just above and behind the shoulder.
-PickaxeCarry.SHOULDER_GRIP = Vector3.new(0.40, 0.45, -1.70)
-PickaxeCarry.SHOULDER_HEAD_DIR = Vector3.new(0.35, 0.25, 0.90).Unit
-PickaxeCarry.SHOULDER_ARM_LENGTH = 1.82
+-- Real shoulder rest: the right arm points forward at shoulder height, the hand holds the grip
+-- in front of the right shoulder, the shaft lies on the right shoulder top, and the head sits
+-- just above and behind the shoulder. The shaft stays right of the head (x > 1) so it never
+-- crosses the head or the left side of the torso.
+PickaxeCarry.SHOULDER_GRIP = Vector3.new(1.5, 0.5, -1.32)
+PickaxeCarry.SHOULDER_HEAD_DIR = Vector3.new(0, 0.55, 1.32).Unit
+PickaxeCarry.SHOULDER_PIVOT = Vector3.new(1, 0.5, 0)
+PickaxeCarry.SHOULDER_ARM_LENGTH = 1.4115
 PickaxeCarry.FEEL_PASS = 8
 PickaxeCarry.IDLE_BREATH = 0.012
 PickaxeCarry.IDLE_RATE = 1.8
@@ -1882,17 +1885,28 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 	local carryInTorso = CFrame.lookAt(shoulder, headEnd)
 	-- Shoulder rest geometry: grip point in front of the right chest, shaft back over the shoulder.
 	local okGrip, rawGrip = finiteVector3(PickaxeCarry.SHOULDER_GRIP)
-	local gripBase = if okGrip and rawGrip then rawGrip else Vector3.new(0.40, 0.45, -1.70)
+	local gripBase = if okGrip and rawGrip then rawGrip else Vector3.new(1.5, 0.5, -1.32)
 	local okShaft, rawShaft = finiteVector3(PickaxeCarry.SHOULDER_HEAD_DIR)
-	local shaftAxis = if okShaft and rawShaft then rawShaft else Vector3.new(0.35, 0.25, 0.90).Unit
+	local shaftAxis = if okShaft and rawShaft then rawShaft else Vector3.new(0, 0.55, 1.32).Unit
 	if shaftAxis.Magnitude < 0.05 then
-		shaftAxis = Vector3.new(0.35, 0.25, 0.90).Unit
+		shaftAxis = Vector3.new(0, 0.55, 1.32).Unit
 	else
 		shaftAxis = shaftAxis.Unit
 	end
-	local grip = torsoPos + gripBase + Vector3.new(side, lift - dip, back - pull)
+	local shoulderSide = math.clamp(side, -0.06, 0.06)
+	local grip = torsoPos + gripBase + Vector3.new(shoulderSide, lift - dip, back - pull)
+	local okPivot, rawPivot = finiteVector3(PickaxeCarry.SHOULDER_PIVOT)
+	local pivotBase = if okPivot and rawPivot then rawPivot else Vector3.new(1, 0.5, 0)
+	local reach = tonumber(PickaxeCarry.SHOULDER_ARM_LENGTH) or 1.4115
+	if not isFiniteNumber(reach) or reach < 0.5 then
+		reach = 1.4115
+	end
+	local gripRel = grip - (torsoPos + pivotBase)
+	if gripRel.Magnitude > 0.05 then
+		grip = torsoPos + pivotBase + gripRel.Unit * reach
+	end
 	local rawShaft = shaftAxis + Vector3.new(bend, headLift, headBack)
-	local shaft = if rawShaft.Magnitude < 0.05 then Vector3.new(0.35, 0.25, 0.90).Unit else rawShaft.Unit
+	local shaft = if rawShaft.Magnitude < 0.05 then Vector3.new(0, 0.55, 1.32).Unit else rawShaft.Unit
 	local buttAxis = -shaft
 	local tipsAxis = Vector3.new(0, 0, 1) - shaft * shaft.Z
 	if tipsAxis.Magnitude < 0.05 then
@@ -1915,31 +1929,53 @@ local function carryShoulderC0(st, feel): CFrame?
 	local pivot = base.Position
 	local torsoPos = if finiteCFrame(st.torso.CFrame) then st.torso.CFrame.Position else Vector3.zero
 	local okGrip, rawGrip = finiteVector3(PickaxeCarry.SHOULDER_GRIP)
-	local gripBase = if okGrip and rawGrip then rawGrip else Vector3.new(0.40, 0.45, -1.70)
+	local gripBase = if okGrip and rawGrip then rawGrip else Vector3.new(1.5, 0.5, -1.32)
 	local side = if feel and isFiniteNumber(feel.side) then math.clamp(feel.side, -0.25, 0.25) else 0
 	local lift = if feel and isFiniteNumber(feel.lift) then math.clamp(feel.lift, -0.25, 0.25) else 0
 	local back = if feel and isFiniteNumber(feel.back) then math.clamp(feel.back, -0.2, 0.2) else 0
 	local dip = if feel and isFiniteNumber(feel.dip) then math.clamp(feel.dip, -0.15, 0.15) else 0
 	local pull = if feel and isFiniteNumber(feel.pull) then math.clamp(feel.pull, -0.2, 0.2) else 0
-	local grip = torsoPos + gripBase + Vector3.new(side, lift - dip, back - pull)
+	local shoulderSide = math.clamp(side, -0.06, 0.06)
+	local grip = torsoPos + gripBase + Vector3.new(shoulderSide, lift - dip, back - pull)
 	local shoulderPos = torsoPos + pivot
-	local dir = grip - shoulderPos
-	if dir.Magnitude < 0.05 then
+	local d = grip - shoulderPos
+	if d.Magnitude < 0.05 then
 		return nil
 	end
-	dir = dir.Unit
-	local upAxis = -dir
-	local right = Vector3.new(1, 0, 0)
-	local xAxis = right - upAxis * right:Dot(upAxis)
-	if xAxis.Magnitude < 0.05 then
-		xAxis = Vector3.new(0, 0, 1) - upAxis * upAxis.Z
-	end
-	if xAxis.Magnitude < 0.05 then
+	local c1 = if finiteCFrame(st.shoulder.C1) then st.shoulder.C1 else CFrame.identity
+	local armRest = base * c1:Inverse()
+	local armSize = st.arm.Size
+	local armHalf = if typeof(armSize) == "Vector3" and isFiniteNumber(armSize.Y) then math.max(0.1, armSize.Y * 0.5 - 0.18) else 0.82
+	local handRest = armRest:PointToWorldSpace(Vector3.new(0, -armHalf, 0))
+	local vRest = handRest - pivot
+	local reach = vRest.Magnitude
+	if reach < 0.05 then
 		return nil
 	end
-	xAxis = xAxis.Unit
-	local zAxis = xAxis:Cross(upAxis).Unit
-	local rot = CFrame.fromMatrix(Vector3.zero, xAxis, upAxis, zAxis)
+	d = d.Unit * reach
+	local vx, vy = vRest.X, vRest.Y
+	if math.abs(vy) < 0.05 then
+		return nil
+	end
+	local b = d.Unit
+	local e = Vector3.new(1, 0, 0)
+	local ePerp = e - b * e:Dot(b)
+	if ePerp.Magnitude < 0.05 then
+		ePerp = Vector3.new(0, 0, 1) - b * b.Z
+	end
+	if ePerp.Magnitude < 0.05 then
+		return nil
+	end
+	ePerp = ePerp.Unit
+	local xDot = math.clamp(vx / reach, -0.95, 0.95)
+	local xAxis = (b * xDot + ePerp * math.sqrt(1 - xDot * xDot)).Unit
+	local yAxis = (d - xAxis * vx) / vy
+	if yAxis.Magnitude < 0.05 then
+		return nil
+	end
+	yAxis = yAxis.Unit
+	local zAxis = xAxis:Cross(yAxis).Unit
+	local rot = CFrame.fromMatrix(Vector3.zero, xAxis, yAxis, zAxis)
 	return CFrame.new(pivot) * rot * CFrame.new(-pivot) * base
 end
 

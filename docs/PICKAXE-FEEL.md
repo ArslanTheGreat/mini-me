@@ -15,8 +15,8 @@ started. This job is the real pickaxe feel and look work.
 
 - The right arm now poses through `Right Shoulder.C0` only. No `Right Shoulder.Transform`,
   no R15, no direct `Handle.CFrame` write.
-- The hand holds the grip in front of the right chest. The shaft lies back over the right
-  shoulder. The head sits just above and behind the shoulder.
+- The hand holds the grip in front of the right shoulder. The shaft lies on the right
+  shoulder top. The head sits just above and behind the shoulder.
 - The pose is active while standing idle, walking, running, sprinting and jumping. It does
   not gate on movement state.
 - While a swing is active (`HG_SwingFrameNow` or `HG_ComboPhase == "active"`), carry does
@@ -83,13 +83,39 @@ Full notes are in `docs/FORGE-PICKAXE-RESEARCH.md` and `docs/PICKAXE-FEEL-RESEAR
 - `python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'`
 - Map copies checked byte-identical with `cmp`.
 
+## Before Play check
+
+Self-review on 18 Dec 2026 found and fixed three real issues before the TahaLaptop Play test:
+
+1. **Shoulder rest geometry was wrong.** The old grip point was 0.69 studs away from the
+   stock R6 hand, so the pickaxe floated out of the hand. The shaft also crossed the head
+   block and the arm crossed the torso. The rest pose now uses the real stock R6 hand point:
+   the right arm points forward at shoulder height, the hand holds the grip at
+   `(1.5, 0.5, -1.32)` in torso space, the shaft lies on the right shoulder top at about
+   `(1.5, 1.05, 0)`, and the head sits above and behind the shoulder at about
+   `(1.5, 1.62, 1.37)`. The shaft stays right of the head block (`x > 1`), so it does not
+   cross the head or the left side of the torso. Strafe side lean is clamped to `-0.06..0.06`
+   so the arm does not clip the torso on a hard strafe.
+2. **Swing start snapped.** `PickaxeSwing` reset `Right Shoulder.C0` to the stock rest pose
+   in one frame, so the arm dropped from the shoulder rest before the swing. It now remembers
+   the pose at swing start and blends to the swing pose over 0.1 s. The return after the swing
+   still blends through `PickaxeCarry` over its normal weight blend.
+3. **Swing-start slash sat on the shoulder.** At the first swing frame the pickaxe is still
+   on the shoulder, so the slash arc appeared behind the shoulder. The swing-start slash now
+   sits in front of the character at chest height; the handle head is only a fallback.
+
+The slash still lingers about 1 second and clears on stop. The impact effect still fires
+only on a real hit (seam or ore node) and stays light: sparks, chips, short flash, no
+screen shake unless `/shake` is on.
+
 ## Play checklist for TahaLaptop
 
 Use one real Play session. One real proof is enough. Look at these and correct by eye:
 
 1. **Shoulder rest, idle**: hold the pickaxe and stand still. The right arm holds the handle
-   in front of the right chest. The shaft lies on the right shoulder. The head is just above
-   and behind the shoulder. The pickaxe is not floating behind the back or pointing sideways.
+   in front of the right shoulder. The shaft lies on the right shoulder top. The head is just
+   above and behind the shoulder. The pickaxe is not floating behind the back or pointing
+   sideways, and the shaft does not cross the head or the left side of the torso.
 2. **Shoulder rest, walk**: walk forward. The pickaxe stays on the shoulder and does not
    jump to the hand.
 3. **Shoulder rest, sprint**: sprint. The pickaxe stays on the shoulder with the arm still

@@ -1642,6 +1642,21 @@ local function runFx(name: string, fn, ...)
 end
 
 local function pickaxeHeadPoint(): Vector3?
+	-- Swing-start slash sits in front of the character, where the swing reads. The pickaxe is
+	-- still on the shoulder at the first frame, so the handle head is only a fallback.
+	local character = state.character
+	if typeof(character) == "Instance" then
+		local root = character:FindFirstChild("HumanoidRootPart")
+		if root and root:IsA("BasePart") then
+			local cf = root.CFrame
+			if typeof(cf) == "CFrame" then
+				local point = cf:PointToWorldSpace(Vector3.new(0, 1.2, -2.0))
+				if point.X == point.X and point.Y == point.Y and point.Z == point.Z and math.abs(point.X) ~= math.huge and math.abs(point.Y) ~= math.huge and math.abs(point.Z) ~= math.huge then
+					return point
+				end
+			end
+		end
+	end
 	local tool = state.tool
 	if typeof(tool) ~= "Instance" then
 		return nil
@@ -1652,20 +1667,6 @@ local function pickaxeHeadPoint(): Vector3?
 		local size = handle.Size
 		if typeof(cf) == "CFrame" and typeof(size) == "Vector3" then
 			local point = cf:PointToWorldSpace(Vector3.new(-size.X * 0.5, 0, 0))
-			if point.X == point.X and point.Y == point.Y and point.Z == point.Z and math.abs(point.X) ~= math.huge and math.abs(point.Y) ~= math.huge and math.abs(point.Z) ~= math.huge then
-				return point
-			end
-		end
-	end
-	local character = state.character
-	if typeof(character) ~= "Instance" then
-		return nil
-	end
-	local root = character:FindFirstChild("HumanoidRootPart")
-	if root and root:IsA("BasePart") then
-		local cf = root.CFrame
-		if typeof(cf) == "CFrame" then
-			local point = cf:PointToWorldSpace(Vector3.new(0, 1.2, -2.0))
 			if point.X == point.X and point.Y == point.Y and point.Z == point.Z and math.abs(point.X) ~= math.huge and math.abs(point.Y) ~= math.huge and math.abs(point.Z) ~= math.huge then
 				return point
 			end

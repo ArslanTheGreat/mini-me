@@ -399,6 +399,8 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	if active[character] then
 		PickaxeSwing.release(character)
 	end
+	-- Shoulder rest blend: remember the pose the arm is in before the swing resets to the stock base.
+	local startC0 = if shoulder:IsA("Motor6D") then shoulder.C0 else nil
 	if anchors[character] and shoulder:IsA("Motor6D") then
 		shoulder.C0 = anchors[character]
 	end
@@ -444,6 +446,7 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		startedWall = startedWall,
 		shoulder = shoulder,
 		shoulderBaseC0 = if shoulder:IsA("Motor6D") then shoulder.C0 else nil,
+		startC0 = startC0,
 		visiblePose = CFrame.identity,
 		rootJoint = rootJoint,
 		rootBaseC0 = if rootJoint and rootJoint:IsA("Motor6D") then rootJoint.C0 else nil,
@@ -487,6 +490,10 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 				if live and live.Parent and current.shoulderBaseC0 and current.visiblePose then
 					local pivot = current.shoulderBaseC0.Position
 					live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0
+					if current.startC0 and current.elapsed < 0.1 then
+						local targetC0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0
+						live.C0 = current.startC0:Lerp(targetC0, math.clamp(current.elapsed / 0.1, 0, 1))
+					end
 					if current.measureContact then
 						current.measureContact = false
 						measure(who, current, "Contact")
