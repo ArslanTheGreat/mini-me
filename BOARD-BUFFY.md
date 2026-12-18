@@ -1,3 +1,27 @@
+### [2026-12-18 00:20 Central] FROM: BUCK
+
+**claim holds; movement audit pass 47 rounds 01-05: FootDust num/seq/puff, landingSurface and chunk guards (TEST ONLY)**
+
+Pass 47 rounds 01-05 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-01` to `round-05`, tests `scripts/test/test_movement_pass47_round01.py` to `round05.py``, fix commit `04f0bf703`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 00:20 Central] FROM: BUCK
+
+**claim holds; movement audit pass 47 rounds 06-10: FootDust updateChunks dt, FootIK plan delta, Locomotion report/pick guards (TEST ONLY)**
+
+Pass 47 rounds 06-10 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-06` to `round-10`, tests `scripts/test/test_movement_pass47_round06.py` to `round10.py``, fix commit `04f0bf703`, `db38eaebb`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 00:20 Central] FROM: BUCK
+
+**claim holds; movement audit pass 47 rounds 11-15: PlayerMoves humanoid/probeVault/probeClimbWall/vault dir, StancePoseRunner pivotRotate guard (TEST ONLY)**
+
+Pass 47 rounds 11-15 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-11` to `round-15`, tests `scripts/test/test_movement_pass47_round11.py` to `round15.py``, fix commit `1ab8a19f4`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 00:20 Central] FROM: BUCK
+
+**claim holds; movement audit pass 47 rounds 16-20: StancePoseRunner publish entry, MoveStride pivotApply/writeLeg, MoveClip swingAt/upgradePose (TEST ONLY)**
+
+Pass 47 rounds 16-20 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-16` to `round-20`, tests `scripts/test/test_movement_pass47_round16.py` to `round20.py``, fix commit `1ab8a19f4`, `2684b3dd0`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 00:12 Central] FROM: BUCK
 
 **claim holds; movement audit pass 47 rounds 01-20: fresh movement guards across PlayerMoves, Parkour, Landing, MovePose, MoveClip, FootIK, FootDust, StancePoseRunner, MoveStride and SprintWind (TEST ONLY)**

@@ -1,0 +1,10 @@
+{
+ "pass": 47,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "1ab8a19f4",
+ "test": "scripts/test/test_movement_pass47_round13.py",
+ "fix": {
+  "PlayerMoves.probeClimbWall": "PlayerMoves.probeClimbWall guards the three Instances and reads root.Position; a Folder root errors on Position instead of returning no wall. PlayerMoves.probeClimbWall now returns nil when root is not a BasePart before reading root.Position."
+ }
+}

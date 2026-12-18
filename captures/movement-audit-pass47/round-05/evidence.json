@@ -1,0 +1,10 @@
+{
+ "pass": 47,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "04f0bf703",
+ "test": "scripts/test/test_movement_pass47_round05.py",
+ "fix": {
+  "FootDust.landingSurface": "FootDust.landingSurface returns the raycast hit position and normal without checking them; a corrupted hit poisons the crater and chunk geometry. FootDust.landingSurface now returns nil, nil, nil when the hit position or normal is not finite before returning the hit."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 47,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "1ab8a19f4",
+ "test": "scripts/test/test_movement_pass47_round16.py",
+ "fix": {
+  "StancePoseRunner.publish": "StancePoseRunner.publish reads entry.character before any type check; a nil, number or string entry errors on the attribute write path. StancePoseRunner.publish now returns when type(entry) is not table before reading entry.character."
+ }
+}

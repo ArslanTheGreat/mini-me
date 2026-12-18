@@ -1,0 +1,10 @@
+{
+ "pass": 47,
+ "round": 15,
+ "kind": "TEST ONLY",
+ "commit": "1ab8a19f4",
+ "test": "scripts/test/test_movement_pass47_round15.py",
+ "fix": {
+  "StancePoseRunner.pivotRotate": "StancePoseRunner.pivotRotate guards the angle but reads base.Position directly; a non-CFrame base errors inside the render step. StancePoseRunner.pivotRotate now returns CFrame.identity when base is not a CFrame before reading base.Position."
+ }
+}

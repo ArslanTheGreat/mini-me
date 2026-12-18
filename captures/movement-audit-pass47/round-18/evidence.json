@@ -1,0 +1,10 @@
+{
+ "pass": 47,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "2684b3dd0",
+ "test": "scripts/test/test_movement_pass47_round18.py",
+ "fix": {
+  "MoveStride.writeLeg": "MoveStride.writeLeg guards offset, lifted and the axes, then indexes entry.joints[key]; a non-table entry or table key errors before the guard returns. MoveStride.writeLeg now returns when entry is not a table or key is not a string before indexing entry.joints[key]."
+ }
+}

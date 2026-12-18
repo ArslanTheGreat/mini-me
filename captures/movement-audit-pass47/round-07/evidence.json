@@ -1,0 +1,10 @@
+{
+ "pass": 47,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "db38eaebb",
+ "test": "scripts/test/test_movement_pass47_round07.py",
+ "fix": {
+  "FootIK.plan": "FootIK.plan checks restY, groundY and sole individually but not the delta after subtraction; huge opposite values overflow to infinite delta and pass the step limits. FootIK.plan now returns nil, bad numbers when the computed delta is NaN or infinite before the tolerance and step checks."
+ }
+}
