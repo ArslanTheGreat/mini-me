@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R10 slash tail picks up a small white lift</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG slashTailWhite 0.04; slash mixes the trailing tail colour (1 - t) * 0.04 toward warm white 255,248,232 after the tail heat mix.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 63 - tail stays only hot colour</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#10141b"/>
+      <path d="M194 51 A84 84 0 0 1 194 209" fill="none" stroke="#ffb45e" stroke-width="16" stroke-linecap="round" opacity="0.9"/>
+      <text x="20" y="180" fill="#9aa4b2">trailing tail fades without a white lift</text>
+
+      <text x="12" y="218" fill="#9aa4b2">no white on tail</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 63 - 4% white on tail</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#10141b"/>
+      <path d="M194 51 A84 84 0 0 1 194 209" fill="none" stroke="#ffc27a" stroke-width="16" stroke-linecap="round" opacity="0.9"/>
+      <path d="M194 51 A84 84 0 0 1 234 82" fill="none" stroke="#fff3df" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+      <text x="20" y="180" fill="#8fd694">(1 - t) * tailWhite 0.04 toward 255,248,232</text>
+
+      <text x="12" y="218" fill="#9aa4b2">trailing end reads on dark rock</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Tail white runs after tail heat.</text>
+      <text x="18" y="86">Clamp 0 to 0.2.</text>
+      <text x="18" y="108">Tail alpha and tail glow unchanged.</text>
+      <text x="18" y="130">Crescent still 1.0 s, one per swing.</text>
+      <text x="18" y="152">No Trail, Aura or Attachment.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">tail reads on dark rock, not washed out</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: trailing slash tail stays readable on dark rock as it lingers and fades</text>  </g>
+</svg>
