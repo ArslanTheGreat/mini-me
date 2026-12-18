@@ -1,5 +1,12 @@
 ### [2026-12-18 13:03] FROM: BUCK
 
+**claim holds; card look pass 21 round 18: Page facts non-string fields guard (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7141 2 OK; BETA and map copies identical**
+
+Fix: Copy the row with string-safe family, role and Rough rarity defaults before the facts line when any of those three fields is not a string. Fix commit aee601311. Proof under captures/card-audit-pass21/round-18/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:03] FROM: BUCK
+
 **claim holds; card look pass 21 round 17: Page heading fallback control cleanup (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7140 2 OK; BETA and map copies identical**
 
 Fix: Clean control characters from the heading text after the id fallback and before the empty check. Fix commit a882a6d64. Proof under captures/card-audit-pass21/round-17/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.

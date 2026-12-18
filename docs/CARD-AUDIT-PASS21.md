@@ -141,3 +141,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-17/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass21_round17.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7140; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - Page facts non-string fields guard
+
+- **Fault / gap:** The page facts line formatted raw family, role and rarity fields even when a bad row passed a table or number, so a non-string field could error or render raw.
+- **Fix:** Copy the row with string-safe family, role and Rough rarity defaults before the facts line when any of those three fields is not a string. Fix commit `aee601311`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-18/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass21_round18.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7141; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
