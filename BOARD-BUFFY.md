@@ -4,6 +4,10 @@
 
 QualityClient panelWidth, ToolInput cooldownOf, Ultimate.canFire, VillageSnipeHud root and HudClient read/compact fixed; BETA and map copies byte-identical.
 TEST ONLY, 0 Studio Play frames, no save, no publish.
+**claim holds; NPC audit pass 9 rounds 14-17: NpcTalk orphan prompts and counters, TalkBox short and stopWalk**
+
+NpcTalk prunes orphan prompts and sanitizes talk counters; TalkBox drops a long punctuation-only cut and refreshes a stale saved humanoid on a new body.
+BETA and map copies byte-identical; TEST ONLY, 0 Play frames.
 
 ### [2026-12-18 02:11] FROM: BUCK
 

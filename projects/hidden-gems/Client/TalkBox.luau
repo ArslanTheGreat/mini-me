@@ -85,7 +85,9 @@ local function short(text)
 			cut = space
 		end
 		cut = string.gsub(cut, "[,;:]+$", "")
-		if string.match(cut, "[%.%!%?]$") then
+		if cut == "" then
+			one = ""
+		elseif string.match(cut, "[%.%!%?]$") then
 			one = cut
 		else
 			one = cut .. "."
@@ -109,8 +111,9 @@ local function stopWalk()
 	if not hum then
 		return
 	end
-	if not savedHumanoid then
+	if not savedHumanoid or savedHumanoid ~= hum then
 		savedHumanoid = hum
+		savedWalk = nil
 		if type(hum.WalkSpeed) == "number" and hum.WalkSpeed == hum.WalkSpeed and hum.WalkSpeed > 0 and hum.WalkSpeed ~= math.huge then
 			savedWalk = hum.WalkSpeed
 		end

@@ -47,6 +47,13 @@ local function trim(value: string): string
 	return one
 end
 
+local function safeCount(value: any): number
+	if type(value) ~= "number" or value ~= value or math.abs(value) == math.huge or value < 0 then
+		return 0
+	end
+	return math.floor(value)
+end
+
 local function clipLine(value: any): string
 	local line = trim(tostring(value or ""))
 	if #line > NpcTalk.MAX_LINE then
@@ -325,7 +332,7 @@ function NpcTalk.start()
 					said.Value = ""
 					model:SetAttribute("HG_TalkHold", nil)
 					remote:FireClient(player, displayName, {})
-					model:SetAttribute("HG_TalkClosed", (model:GetAttribute("HG_TalkClosed") or 0) + 1)
+					model:SetAttribute("HG_TalkClosed", safeCount(model:GetAttribute("HG_TalkClosed")) + 1)
 					closed += 1
 					workspace:SetAttribute("HG_TalkClosed", closed)
 					return
@@ -341,12 +348,27 @@ function NpcTalk.start()
 				model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
 				local lines = NpcTalk.linesFor(model.Name, model)
 				said.Value = table.concat(lines, " / ")
-				model:SetAttribute("HG_TalkCount", (model:GetAttribute("HG_TalkCount") or 0) + 1)
+				model:SetAttribute("HG_TalkCount", safeCount(model:GetAttribute("HG_TalkCount")) + 1)
 				remote:FireClient(player, displayName, lines)
 			end)
 			end
 			dressed += 1
 		end
+	end
+	local orphans = {}
+	for _, item in ipairs(workspace:GetDescendants()) do
+		if item.Name == "HG_TalkPrompt" and item:IsA("ProximityPrompt") then
+			local parent = item.Parent
+			if parent and parent:IsA("Model") and not isPerson(parent) then
+				table.insert(orphans, item)
+				if parent:GetAttribute("HG_TalkDressed") == true then
+					parent:SetAttribute("HG_TalkDressed", nil)
+				end
+			end
+		end
+	end
+	for _, item in ipairs(orphans) do
+		item:Destroy()
 	end
 	workspace:SetAttribute("HG_TalkPrompts", totalPrompts)
 	workspace:SetAttribute("HG_TalkClosed", closed)
