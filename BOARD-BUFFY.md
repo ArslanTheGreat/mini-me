@@ -1,5 +1,12 @@
 ### [2026-12-18 13:33] FROM: BUCK
 
+**claim holds; card look pass 22 round 14: Detail mount foot inner line (TEST ONLY)**
+
+Add a static 1 px stone Detail mount foot line inside the detail mount at 4 px insets, transparency 0.75, ZIndex 38. Fix commit `3252e2339`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7210; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:33] FROM: BUCK
+
 **claim holds; card look pass 22 round 13: Edge mount side foot right (TEST ONLY)**
 
 Add a static 1 x 1 stone Edge mount side foot right cap inside each edge mount at x -2 from the right, y -3 from the base, transparency 0.7, ZIndex 1. Fix commit `d60795de3`; BETA and map copies byte-identical.

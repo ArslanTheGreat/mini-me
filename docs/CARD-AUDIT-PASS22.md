@@ -110,3 +110,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass22_round13.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7209; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 14 - Detail mount foot inner line
+
+- **Fault / gap:** The detail mount had a bold foot but no quiet inner line above it, so the foot looked thick against the panel.
+- **Fix:** Add a static 1 px stone Detail mount foot line inside the detail mount at 4 px insets, transparency 0.75, ZIndex 38. Fix commit `3252e2339`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass22/round-14/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass22_round14.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7210; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
