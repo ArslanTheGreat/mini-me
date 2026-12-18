@@ -90,3 +90,10 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Added finite fallbacks: preset to 0, setHour to 12 and start HOLD to 8.0 in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round12.py` failed first (1 failure), then passed (OK); pass 1 DayCycle test and day cycle suite OK (skipped=7).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - FindGround.start is idempotent and leaves retry open
+
+- **Fault / gap:** Restored the skipped pass 12/15 guard: a second `Ground.start()` destroyed and rebuilt `HG_FindGround` again (duplicate steps and lips if called twice).
+- **Fix:** Added `local started = false`, an early return at the top of `Ground.start()` and `started = true` after `_ = IN`, so a throw during the build leaves the guard open for retry, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass8_round13.py` failed first (1 failure), then passed (OK); pass 7 FindGround tests OK.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

@@ -1,3 +1,10 @@
+### [2026-12-18 01:42] FROM: BUCK
+
+**claim holds; world pass 8 round 13: FindGround.start is idempotent and keeps retry open (TEST ONLY)**
+
+Test scripts/test/test_world_pass8_round13.py failed first, then passed after the started guard; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 01:41] FROM: BUCK
 
 **claim holds; world pass 8 round 12: DayCycle guards non-finite hours without changing the palette (TEST ONLY)**

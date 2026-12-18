@@ -8,6 +8,8 @@ local Ground = {}
 local M = Enum.Material
 local IN = { x0 = 4310, x1 = 4390, y0 = -125, y1 = -88, z0 = 1095, z1 = 1195 }
 
+local started = false
+
 local overlapParams = OverlapParams.new()
 overlapParams.FilterType = Enum.RaycastFilterType.Exclude
 overlapParams.RespectCanCollide = true
@@ -28,6 +30,9 @@ local function solidGroundAt(at: Vector3, top: number, reach: number, ignore): b
 end
 
 function Ground.start()
+	if started then
+		return
+	end
 	local old = workspace:FindFirstChild("HG_FindGround")
 	if old then
 		old:Destroy()
@@ -114,6 +119,7 @@ function Ground.start()
 			groundedBelow and "solid ground within reach" or "still nothing"))
 	end
 	_ = IN
+	started = true
 end
 
 return Ground
