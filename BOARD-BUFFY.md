@@ -1,5 +1,11 @@
 ### [2026-12-18 03:08] FROM: BUCK
 
+**claim holds; pickaxe audit pass 33 rounds 16-17: PickaxeCarry death connection and stage guard (TEST ONLY)**
+
+step teardown paths and reset disconnect Humanoid.Died; dropDepthFor refuses a non-number stage before tonumber.
+
+### [2026-12-18 03:08] FROM: BUCK
+
 **claim holds; pickaxe audit pass 33 rounds 14-15: ToolOwn delayed fit and equipped id (TEST ONLY)**
 
 sync skips fitting a retired or moved tool after the 0.2 s wait; equipped returns nil for a non-string id.

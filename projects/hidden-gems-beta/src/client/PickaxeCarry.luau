@@ -423,6 +423,10 @@ function PickaxeCarry.dropBlendFor(stage): number
 end
 
 function PickaxeCarry.dropDepthFor(stage): number
+	-- Pass 33 round 17: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
@@ -1467,6 +1471,15 @@ local function resolve(st)
 	return joint
 end
 
+local function dropDiedConn(st)
+	if st and st.diedConn then
+		pcall(function()
+			st.diedConn:Disconnect()
+		end)
+		st.diedConn = nil
+	end
+end
+
 function PickaxeCarry.step(dt)
 	local st = state
 	if not st then
@@ -1476,12 +1489,14 @@ function PickaxeCarry.step(dt)
 	if not character or not tool then
 		restore(st)
 		clearAttributes(character, tool)
+		dropDiedConn(st)
 		state = nil
 		return
 	end
 	if not character.Parent or tool.Parent ~= character then
 		restore(st)
 		clearAttributes(character, tool)
+		dropDiedConn(st)
 		state = nil
 		return
 	end
@@ -1489,6 +1504,7 @@ function PickaxeCarry.step(dt)
 	if not joint then
 		restore(st)
 		clearAttributes(character, tool)
+		dropDiedConn(st)
 		state = nil
 		return
 	end
@@ -1882,6 +1898,7 @@ function PickaxeCarry.reset()
 	if st then
 		restore(st)
 		clearAttributes(st.character, st.tool)
+		dropDiedConn(st)
 	end
 	state = nil
 	local current = player.Character
