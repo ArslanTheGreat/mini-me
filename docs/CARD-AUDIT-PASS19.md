@@ -133,3 +133,27 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-16/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass19_round16.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - Edge tap valid id guard
+
+- **Fault / gap:** An edge card tap callback could clone the party list and call SetParty with a table or non-finite girl id.
+- **Fix:** Return early from the edge card tap callback when girl.id is not a string or finite number. Fix commit `347705f10`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-17/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round17.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - Announce chip print id cleanup
+
+- **Fault / gap:** announceCard printed the raw girl id, so control characters from a string id could enter the Output log.
+- **Fix:** Clean control characters from the girl id in the announceCard ready print with a printId string. Fix commit `86b93b6a5`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-18/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round18.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - Stat text finite guard
+
+- **Fault / gap:** statText could format a NaN, infinite or out-of-range level or bond percentage from a bad caller.
+- **Fix:** Clamp level to 0..999 and bondPercent to 0..100 as finite integers before statText formats the line. Fix commit `b4f66eb3e`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-19/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round19.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.

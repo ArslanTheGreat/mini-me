@@ -260,6 +260,9 @@ local function drawEdge()
 		button.AutoButtonColor = false
 		button.Parent = slot
 		button.Activated:Connect(function()
+			if not (type(girl.id) == "string" or (type(girl.id) == "number" and girl.id == girl.id and girl.id ~= math.huge and girl.id ~= -math.huge)) then
+				return
+			end
 			local list = table.clone(type(state.party) == "table" and state.party or {})
 			local mine = table.find(list, girl.id)
 			if mine then
@@ -1495,7 +1498,8 @@ local function announceCard(girlId)
 	-- Round 16: narrow phones use a 34 px chip in the gap between the wallet bar and ultimate bar.
 	revealChip.Size = UDim2.fromOffset(chipW, if chipViewW < 390 then 34 else 42)
 	revealChip.Visible = not cinema.Visible
-	print("[Cards] " .. tostring(girlId) .. " ready, chip in the corner, nothing opened over the player")
+	local printId = string.gsub(tostring(girlId), "%c+", " ")
+	print("[Cards] " .. printId .. " ready, chip in the corner, nothing opened over the player")
 end
 
 local cinemaToken = 0

@@ -501,6 +501,14 @@ CardArt.nameSize = getNameSize
 
 -- pass 232: keep the stat line whole on a narrow card; use the short bond form when the full line will not fit
 local function statText(level: number, bondPercent: number): string
+	if type(level) ~= "number" or level ~= level or level == math.huge or level == -math.huge then
+		level = 0
+	end
+	level = math.max(0, math.min(999, math.floor(level)))
+	if type(bondPercent) ~= "number" or bondPercent ~= bondPercent or bondPercent == math.huge or bondPercent == -math.huge then
+		bondPercent = 0
+	end
+	bondPercent = math.max(0, math.min(100, math.floor(bondPercent)))
 	local full = string.format("LV %d - BOND %d%%", level, bondPercent)
 	local ok, bounds = pcall(function()
 		local TextService = game:GetService("TextService")
