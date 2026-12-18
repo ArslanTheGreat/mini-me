@@ -1,3 +1,10 @@
+### [2026-12-18 03:35] FROM: BUCK
+
+**claim holds; NPC audit pass 12 rounds 16-20: Guidance restore and boardPad guards, DeepWell balance, collection and spot guards (TEST ONLY)**
+
+restore validates awardPartial indices, boardPad checks finite board/post positions, addDust no-profile balance guarded, rollOnce sanitizes owned count, spawnGirls skips missing offset; map copies kept (map Guidance branches restored).
+Tests round 16-20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 03:33] FROM: BUCK
 
 **claim holds; NPC audit pass 12 rounds 11-15: TalkBox viewport, walk restore and remote guards, Guidance Instance guards (TEST ONLY)**
