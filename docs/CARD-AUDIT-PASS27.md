@@ -30,3 +30,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass27_round03.py` failed first, then passed; focused card suite `Ran 657 tests OK (skipped=34)`; count mirror 2 OK at 7462; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 04 - Heritage plate rail right
+
+- **Fault / gap:** The heritage plate had top and base rails but no right side rail, so its inner frame read open on the right.
+- **Fix:** Add a static Heritage plate rail right inside heritagePlate at scale 0.96, 0.14, size 0.02 x 0.72, FRAME_RIM at 0.6, ZIndex 5. Fix commit `605ee8d63`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass27/round-04/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass27_round04.py` failed first, then passed; focused card suite `Ran 658 tests OK (skipped=34)`; count mirror 2 OK at 7463; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
