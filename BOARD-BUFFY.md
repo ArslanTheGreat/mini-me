@@ -1,3 +1,10 @@
+### [2026-12-18 02:32] FROM: BUCK
+
+**claim holds; movement audit pass 30 round 1**
+
+Pass 30 claimed on main: MovePose.directionOf operand sanitize and travelAxis overflow normalize (rounds 1-2), TEST ONLY.
+Tests test_movement_pass30_round01/02 fail on old source and pass; baseline and map copies synced.
+
 ### [2026-12-18 02:30] FROM: BUCK
 
 **claim holds; pickaxe audit pass 31 rounds 18-20: tool own, swing gap and cracks guards (TEST ONLY)**
@@ -38,7 +45,6 @@ TEST ONLY; 0 Studio Play frames.
 
 Recorded post-rebase maintain --check: 102 failures and 1 error, all in other lanes' HUD/map tests, none in NPC pass 9 or touched NPC files.
 TEST ONLY, 0 Studio Play frames; no save or publish.
-
 ### [2026-12-18 02:18] FROM: BUCK
 
 **claim holds; movement audit pass 29 close: 20 rounds, proofs, doc, ledger and final checks (TEST ONLY)**

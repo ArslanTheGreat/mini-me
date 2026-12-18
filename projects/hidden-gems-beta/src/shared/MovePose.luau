@@ -141,7 +141,7 @@ end
 --
 -- The nearest of the 8 directions for a world-space move vector, and the yaw that goes with it.
 function MovePose.directionOf(moveX: number, moveZ: number)
-	local x, z = moveX or 0, moveZ or 0
+	local x, z = tonumber(moveX) or 0, tonumber(moveZ) or 0; if x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then return nil, nil end
 	if x ~= x or z ~= z then return nil, nil end
 	if x * x + z * z < 0.0001 then
 		return nil, nil
@@ -465,11 +465,12 @@ function MovePose.travelAxis(along: number, lateral: number): (number, number)
 		f = -f
 		r = -r
 	end
-	local mag = math.sqrt(f * f + r * r)
-	if mag <= 1e-6 then
+	local scale = math.max(math.abs(f), math.abs(r))
+	if scale <= 1e-6 then
 		return 0, 1
 	end
-	return r / mag, f / mag
+	local mag = math.sqrt((f / scale) * (f / scale) + (r / scale) * (r / scale))
+	return r / scale / mag, f / scale / mag
 end
 
 -- Ease the 2D swing axis toward its target over AXIS_EASE so a direction change does not flip
