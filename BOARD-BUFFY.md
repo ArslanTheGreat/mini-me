@@ -1,3 +1,15 @@
+### [2026-12-18 12:20] FROM: BUCK
+
+**claim holds; guardian sweep 11: boards and ledger clean, heading and empty-block repairs, count mirror synced to the discovered suite, pickaxe progression landed, card look pass 19 rounds 1-20 landed, Studio Edit push skipped because Studio is in Play by the local Studio chat (TEST ONLY)**
+
+- **Boards:** normalized the last `CST` heading to zone-less Central time; removed the empty duplicate `11:40` heading block left by the pickaxe progression close-out merge; 0 exact duplicate blocks, 0 heading+claim duplicates, 0 empty blocks, 0 bad headings; kept every distinct lane block and Boofy entries unchanged.
+- **Ledger:** no merge damage found: 0 exact duplicate rows, 0 pending rows colliding with hashed rows, the 2 distinct `pickaxe clip 8860` row 8 rows kept; `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3638 rows`); 20 card look pass 19 rows and 2 `pickaxe progression` rows present.
+- **Count mirror:** synced `README.md` and `projects/hidden-gems/progress.json` to the discovered suite count on the merged tree; count-mirror tests pass.
+- **Worktrees:** local `mini-me` fast-forwarded to `e8807117f` and clean; `pass17-wt` and `pass18-wt` clean with no unpushed lane commits; active local `.tmp_npc/pass21-wt` has NPC pass 21 round 01 committed locally (`d15bb864a`) and not yet pushed: left untouched and reported; older `.tmp_npc` worktrees are pruned shells.
+- **Studio Edit push skipped:** Studio is in **Play** on BETA (focused Client) run by the local Studio chat `c4e054b3` doing lighting pass 3 and the map walk-around, so the card, NPC and pickaxe lane changes from main were not pushed into the Edit place in this sweep. No save, no publish, no Play stop.
+- **Lanes on main:** card look pass 19 rounds 01-20 landed (`docs/CARD-AUDIT-PASS19.md`, 20 ledger rows, close-out next); pickaxe progression landed (`a392f41a0` fix, `105356f26` close-out: Stone 250/20 kept, top Glimmer steeper, higher picks break seams faster, tier and grade seam floors, bare hand refused), pickaxe passes next (pass 53 not started); play-found map faults queued for the cloud reset; local Studio chat `c4e054b3` in Play doing lighting pass 3 and the map walk-around; NPC pass 21 active in the local worktree; movement stays closed.
+- **State and checks:** BETA stays saved v828, published v681; BETA v794 restore dropped; TEST ONLY, 0 Studio Play frames; no save, no publish; `SAVE-LOCK.md` read only; Boofy's 13 read-only files untouched; 4 open Master decisions kept; `queue_check.py` OK; backups present in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` (8 entries).
+
 ### [2026-12-18 12:12] FROM: BUCK
 
 **claim holds; guardian sweep 10: boards normalized and restored, docs checked, ledger clean, count mirror synced, queue current for card look pass 19, pickaxe progression and passes, play-found map faults and TahaLaptop brightness pass 3 and walk-around fix pass (TEST ONLY)**
@@ -36,6 +48,13 @@ test_card_pass19_round18.py failed first then passed; focused card suite OK (ski
 
 Edge tap valid id guard landed; proof under captures/card-audit-pass19/round-17/ and docs/CARD-AUDIT-PASS19.md.
 test_card_pass19_round17.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 12:10] FROM: BUCK
+
+**claim holds; pickaxe progression: Stone stays 250 Shards + 20 Glimmer, top Glimmer steeper, higher picks break seams faster, Dark/Vault and grade III-V need higher picks, bare hand refused (TEST ONLY)**
+
+docs/PICKAXE-FEEL.md has the new short Progression section; PickaxeLadder keeps Stone 250/20 and raises top Glimmer to Crystal 500, Obsidian 1200, Uranium 3000; PhysicalMining strike scales points per tier (3-hit clicks 3,2,1+; 12-hit 12,7,5,5,3,3,3,3); VillageCavern Dark 2/Vault 3, SeamRush.PICK, and strike/onPrompt tier+grade floors gate higher seams; BETA/map copies byte-identical. Fix commit a392f41a0; test_pickaxe_progression 11 OK; focused pickaxe suite 1414 OK (skipped 211); TEST ONLY, 0 Studio Play frames, no save, no publish; real Play proof still owed on TahaLaptop.
+Still queued: five play-found map faults, brightness pass 3 blocked on the TahaLaptop folder, card look pass 19 next if briefed; SAVE-LOCK read only, BETA v828, published v681.
 
 ### [2026-12-18 12:09] FROM: BUCK
 
@@ -150,15 +169,6 @@ Text box top inner line landed; proof under captures/card-audit-pass19/round-01/
 test_card_pass19_round01.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-18 11:40] FROM: BUCK
-
-### [2026-12-18 12:10] FROM: BUCK
-
-**claim holds; pickaxe progression: Stone stays 250 Shards + 20 Glimmer, top Glimmer steeper, higher picks break seams faster, Dark/Vault and grade III-V need higher picks, bare hand refused (TEST ONLY)**
-
-docs/PICKAXE-FEEL.md has the new short Progression section; PickaxeLadder keeps Stone 250/20 and raises top Glimmer to Crystal 500, Obsidian 1200, Uranium 3000; PhysicalMining strike scales points per tier (3-hit clicks 3,2,1+; 12-hit 12,7,5,5,3,3,3,3); VillageCavern Dark 2/Vault 3, SeamRush.PICK, and strike/onPrompt tier+grade floors gate higher seams; BETA/map copies byte-identical. Fix commit a392f41a0; test_pickaxe_progression 11 OK; focused pickaxe suite 1414 OK (skipped 211); TEST ONLY, 0 Studio Play frames, no save, no publish; real Play proof still owed on TahaLaptop.
-Still queued: five play-found map faults, brightness pass 3 blocked on the TahaLaptop folder, card look pass 19 next if briefed; SAVE-LOCK read only, BETA v828, published v681.
-
-### [2026-12-18 11:40 CST] FROM: BUCK
 
 **claim holds; card look pass 18 closed on the repo side: 20 rounds in GirlCardsClient and GirlCompanions, missing pin helper added, Play backlog annotated (TEST ONLY)**
 
