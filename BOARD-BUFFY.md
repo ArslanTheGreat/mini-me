@@ -1,3 +1,10 @@
+### [2026-12-18 17:15] FROM: BUCK
+
+**claim holds; pickaxe mesh tier copies and real Play captures done: all 8 tiers mesh with textured curved pickaxe, 16 frames plus card and talk box, 1 HUD pick badge fault flagged**
+
+Copies steel/titanium/obsidian/void verified in Edit; fresh Play ToolMeshes=5; Output mesh template lines for all 8 tiers, HandleKind=mesh, Handle 3.300 x 0.285 x 2.225, right tint; captures/studio-play-pickaxe-mesh 16 tier frames + card-default-1.jpg + talkbox-open-1.jpg + captures-evidence.json + console-output.log; doc docs/PICKAXE-MESH-CAPTURES.md; final Play running with Wood Pickaxe, not stopped; no save, no publish; BETA saved v828, published v681; TEST ONLY.
+Checks: count mirror 7638 -> 8074 (2 OK), board/queue tests 35 OK (skipped 12), queue_check QUEUE OK, proof_ledger --check clean PLAY FRAME 0 / PC ONLY 4 / TEST ONLY 4602; HUD top-right pick badge shows PICK V on tiers 6-8 (VillageSnipeHud.luau ROMAN I-V clamp, Boofy read-only not edited, noted on BOARD-BOOFY.md); mine, SAVE-LOCK, Boofy files, movement and protected Pickaxe.luau untouched.
+
 ### [2026-12-18 17:09 CST] FROM: BUCK
 
 **claim holds; card look pass 35 closed on the repo side: 20 fresh rounds, face rails and caps, bond fill, reveal edge corners, detail mount foot ends, 21 tests, 20 ledger rows; pass 36 next free (TEST ONLY)**
