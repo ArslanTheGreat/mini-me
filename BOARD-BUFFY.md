@@ -1,5 +1,11 @@
 ### [2026-12-18 15:13] FROM: BUCK
 
+**claim holds; card look pass 27 round 15: Detail rule cap left**
+
+TEST ONLY, 0 Studio Play frames; fix d0bda9fc1; focused card Ran 669 tests OK (skipped=34); count mirror 2 OK at 7474.
+
+### [2026-12-18 15:13] FROM: BUCK
+
 **claim holds; card look pass 27 round 14: Bond line plate rail right**
 
 TEST ONLY, 0 Studio Play frames; fix 5fcfa51d8; focused card Ran 668 tests OK (skipped=34); count mirror 2 OK at 7473.
