@@ -19,8 +19,8 @@ class MapPass34Round6(unittest.TestCase):
     def test_forms_hide_guard(self) -> None:
         for raw in pair("RusticForms"):
             block = raw[raw.index('local function hide(part)'):raw.index('-- the old look, for hiding only.')]
-            self.assertIn('if typeof(part) ~= "Instance" then', block)
-            self.assertLess(block.index('if typeof(part) ~= "Instance" then'), block.index('part.Transparency = 1'), block)
+            self.assertIn('if typeof(part) ~= "Instance" or not part:IsA("BasePart") then', block)
+            self.assertLess(block.index('if typeof(part) ~= "Instance" or not part:IsA("BasePart") then'), block.index('part.Transparency = 1'), block)
             self.assertIn('return', block)
             self.assertLess(block.index('return'), block.index('part.Transparency = 1'), block)
 

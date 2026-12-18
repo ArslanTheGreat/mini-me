@@ -105,6 +105,9 @@ local herd = {}
 -- Pass 3 round 6: a name equality also refused the real town lion model `Mundane_Lion` whenever the
 -- owner/test account `Mundane_Lion` was in the server. Ownership is model identity only, never a name.
 local function belongsToPlayer(model): boolean
+	if typeof(model) ~= "Instance" then
+		return false
+	end
 	if Players:GetPlayerFromCharacter(model) then
 		return true
 	end
@@ -125,6 +128,9 @@ end
 -- 0.60 of a 3 stud move, and 0.02 studs in 2 s of Humanoid:MoveTo). So the rig gets one root part, pinned to
 -- its lower torso by an explicit Motor6D in place of the animated `Root` joint, and only that part is moved.
 local function prepareRig(model)
+	if typeof(model) ~= "Instance" then
+		return nil
+	end
 	local hum = model:FindFirstChildOfClass("Humanoid")
 	local root = model:FindFirstChild("HumanoidRootPart")
 	if not root then
@@ -167,6 +173,9 @@ end
 
 -- One sound per creature, played only when it is not already playing, so a call cannot stack.
 local function callSound(model, anchor)
+	if typeof(model) ~= "Instance" then
+		return nil
+	end
 	local holder = model:FindFirstChild("HGCall")
 	if holder and holder:IsA("Sound") then
 		return holder
@@ -237,6 +246,10 @@ local function collectSeams()
 end
 
 local function clearOfSeams(point): boolean
+	if typeof(point) ~= "Vector3" or point.X ~= point.X or point.Y ~= point.Y or point.Z ~= point.Z
+		or math.abs(point.X) == math.huge or math.abs(point.Y) == math.huge or math.abs(point.Z) == math.huge then
+		return false
+	end
 	for _, seam in ipairs(seams) do
 		if Vector2.new(seam.X - point.X, seam.Z - point.Z).Magnitude < SEAM_CLEAR then
 			return false
@@ -247,6 +260,9 @@ end
 
 -- A waypoint that stands clear of every seam, or home if eight tries all land near one.
 local function safeWaypoint(home, range)
+	if typeof(home) ~= "Vector3" or type(range) ~= "number" or range ~= range or math.abs(range) == math.huge or range < 0 then
+		return home
+	end
 	for _ = 1, 8 do
 		local point = waypoint(home, range)
 		if clearOfSeams(point) then
@@ -258,6 +274,13 @@ end
 
 -- A creature never leaves its own area: the target is clamped to `range` of home, measured flat.
 local function inArea(home, point, range)
+	if typeof(home) ~= "Vector3" or typeof(point) ~= "Vector3" or type(range) ~= "number" or range ~= range or math.abs(range) == math.huge or range < 0
+		or home.X ~= home.X or home.Y ~= home.Y or home.Z ~= home.Z
+		or point.X ~= point.X or point.Y ~= point.Y or point.Z ~= point.Z
+		or math.abs(home.X) == math.huge or math.abs(home.Y) == math.huge or math.abs(home.Z) == math.huge
+		or math.abs(point.X) == math.huge or math.abs(point.Y) == math.huge or math.abs(point.Z) == math.huge then
+		return point
+	end
 	local flat = Vector2.new(point.X - home.X, point.Z - home.Z)
 	if flat.Magnitude <= range then
 		return point
@@ -347,6 +370,12 @@ local function collect()
 end
 
 local function step(entry, dt, now)
+	if type(entry) ~= "table" or typeof(entry.model) ~= "Instance" then
+		return
+	end
+	if type(entry.kind) ~= "table" then
+		return
+	end
 	local model = entry.model
 	if not model.Parent or entry.quiet then
 		return

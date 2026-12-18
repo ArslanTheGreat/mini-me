@@ -20,7 +20,7 @@ end
 
 -- The profile is the owner. Wallet.ensure repairs a missing or broken table.
 function Wallet.ensure(player)
-	if typeof(player) ~= "Instance" then
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
 		return { shards = 0, glimmer = 0, lumen = 0 }
 	end
 	local p = Save().profile(player)
@@ -45,7 +45,7 @@ function Wallet.balance(player, kind)
 end
 
 function Wallet.add(player, kind, amount, source)
-	if typeof(player) ~= "Instance" or type(kind) ~= "string" then
+	if typeof(player) ~= "Instance" or not player:IsA("Player") or type(kind) ~= "string" then
 		return false, 0
 	end
 	local wallet = Wallet.ensure(player)
@@ -58,7 +58,7 @@ function Wallet.add(player, kind, amount, source)
 end
 
 function Wallet.spend(player, kind, amount, source)
-	if typeof(player) ~= "Instance" or type(kind) ~= "string" then
+	if typeof(player) ~= "Instance" or not player:IsA("Player") or type(kind) ~= "string" then
 		return false, 0
 	end
 	local wallet = Wallet.ensure(player)
@@ -73,7 +73,7 @@ end
 -- Publishes the wallet to the client HUD and keeps the old fields in step. Save.push also carries
 -- BETA_Cores and BETA_Pick for the bag, so one push keeps both read-only HUDs whole.
 function Wallet.push(player)
-	if typeof(player) ~= "Instance" then
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
 		return
 	end
 	local wallet = Wallet.ensure(player)

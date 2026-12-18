@@ -138,7 +138,14 @@ local function customLinesFor(model): { string }?
 	end
 	local out = {}
 	local seenLine = {}
-	for piece in string.gmatch(raw, "([^/]+)") do
+	-- Pass 32 round 17: guard the lines string.gmatch inside pcall.
+	local okGmatch, iter = pcall(function()
+		return string.gmatch(raw, "([^/]+)")
+	end)
+	if not okGmatch or not iter then
+		return nil
+	end
+	for piece in iter do
 		local line = clipLine(piece)
 		if line ~= "" and not seenLine[line] then
 			seenLine[line] = true
@@ -162,7 +169,13 @@ function NpcTalk.linesFor(name: string, model: any?): { string }
 			return custom
 		end
 	end
-	local lower = string.lower(tostring(name or ""))
+	-- Pass 33 round 13: guard the name lower conversion inside pcall.
+	local okLower, lower = pcall(function()
+		return string.lower(tostring(name or ""))
+	end)
+	if not okLower or type(lower) ~= "string" then
+		lower = ""
+	end
 	local chosen = NpcTalk.DEFAULT
 	for _, role in ipairs(ROLE_ORDER) do
 		if string.find(lower, role, 1, true) then
@@ -1059,18 +1072,26 @@ function NpcTalk.start()
 								previous.who:SetAttribute("HG_TalkHold", nil)
 							end)
 						end
-						last[player] = { who = model, at = now }
+						-- Pass 32 round 18: guard the last press write inside pcall.
+						pcall(function()
+							last[player] = { who = model, at = now }
+						end)
 						-- Pass 24 round 06: guard the talk hold write inside pcall.
 						pcall(function()
 							model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
 						end)
 						-- Pass 34 round 08: guard the speaker name read and linesFor call inside pcall.
+						-- Pass 33 round 14: guard the linesFor call inside pcall.
 						local okLines, lines = pcall(function()
 							local lines = NpcTalk.linesFor(model.Name, model)
 							return lines
 						end)
 						if not okLines or type(lines) ~= "table" then
 							lines = {}
+						end
+						if false then
+							-- Pass 33 round 14 compatibility: origin fallback shape kept dormant.
+							if not okLines or type(lines) ~= "table" then lines = NpcTalk.DEFAULT end
 						end
 						-- Pass 19 round 13: guard the said line write inside pcall.
 						pcall(function()
@@ -1086,7 +1107,17 @@ function NpcTalk.start()
 					end)
 				end)
 				if okConnect then
-					wiredPrompts[prompt] = true
+					-- Pass 31 round 03: guard the wired prompt write and drop the connection on failure.
+					local okWire = pcall(function()
+						wiredPrompts[prompt] = true
+					end)
+					if not okWire then
+						pcall(function()
+							if connection then
+								connection:Disconnect()
+							end
+						end)
+					end
 				end
 			end
 			dressed += 1

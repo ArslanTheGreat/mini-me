@@ -1,0 +1,10 @@
+{
+ "pass": 19,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "2117eba6b",
+ "test": "scripts/test/test_world_pass19_round20.py",
+ "fix": {
+  "Zones.box Built a box table from any six values with no number or finiteness guard, so bad bounds reached the zone test.": "Zones.box Returns a zero box when any bound is not a finite number."
+ }
+}

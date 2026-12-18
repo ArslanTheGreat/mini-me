@@ -19,7 +19,7 @@ class MapPass29Round10(unittest.TestCase):
     def test_cluster_on_fn_and_pos_guard(self) -> None:
         for raw in pair("Clutter"):
             block = raw[raw.index("local function clusterOn(fn, pos, face, s, seat, ...)"):raw.index("local function cluster(fn, pos, face, s, ...)")]
-            self.assertIn('if type(fn) ~= "function" or typeof(pos) ~= "Vector3" then', block)
+            self.assertIn('if type(fn) ~= "function" or typeof(pos) ~= "Vector3" or type(face) ~= "number" or face ~= face or math.abs(face) == math.huge then', block)
             self.assertIn("return 0", block[:block.index("return 0")+12])
             self.assertLess(block.index('type(fn) ~= "function"'), block.index("blocked(pos)"), block)
 

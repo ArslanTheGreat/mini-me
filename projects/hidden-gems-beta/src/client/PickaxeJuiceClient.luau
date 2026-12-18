@@ -636,7 +636,14 @@ local function clearLook()
 		state.frameTween = nil
 	end
 	local p = hitPool
+	-- Pass 54 round 14: a non-table hit pool or flash row must not be indexed by the look reset.
+	if p ~= nil and type(p) ~= "table" then
+		p = nil
+	end
 	if p then
+		if type(p.flash) ~= "table" then
+			p.flash = nil
+		end
 		if p.flash then
 			if p.flash.tween then
 				p.flash.tween:Cancel()
@@ -649,7 +656,14 @@ local function clearLook()
 				p.flash.part.CFrame = PARK
 			end
 		end
+		-- Pass 54 round 15: a malformed chip list or chip slot must not be walked by the look reset.
+		if type(p.chips) ~= "table" then
+			p.chips = {}
+		end
 		for _, slot in ipairs(p.chips) do
+			if type(slot) ~= "table" then
+				continue
+			end
 			if slot.tween then
 				slot.tween:Cancel()
 				slot.tween = nil
@@ -1816,7 +1830,15 @@ local function seamNear(at: Vector3)
 		return nil
 	end
 	local best, bestDistance = nil, 8
-	for _, entry in ipairs(Seams.all()) do
+	-- Pass 54 round 17: a non-table seam finder result must not be walked for the nearest seam.
+	if type(Seams) ~= "table" or type(Seams.all) ~= "function" then
+		return nil
+	end
+	local entries = Seams.all()
+	if type(entries) ~= "table" then
+		return nil
+	end
+	for _, entry in ipairs(entries) do
 		-- Pass 52 round 12: a non-table seam or non-Vector3 point must not be read for distance.
 		if type(entry) ~= "table" then
 			continue
@@ -1869,6 +1891,13 @@ local function floatNumber(at: Vector3, points: number, critical: boolean)
 	-- Pass 53 round 19: a malformed number slot must not be read for its host or label.
 	if type(slot) ~= "table" or not slot.part or not slot.label then
 		return
+	end
+	-- Pass 54 round 16: a malformed number host, label or billboard must not be written.
+	if typeof(slot.part) ~= "Instance" or typeof(slot.label) ~= "Instance" then
+		return
+	end
+	if slot.billboard ~= nil and typeof(slot.billboard) ~= "Instance" then
+		slot.billboard = nil
 	end
 	local host, label = slot.part, slot.label
 	-- Pass 52 round 13: a malformed slot token must not error the next token.
@@ -3204,11 +3233,18 @@ end
 local remotes = ReplicatedStorage:WaitForChild("MineLifeRemotes", 30)
 if remotes then
 	local impact = remotes:WaitForChild("Impact", 20)
+	-- Pass 54 round 18: a non-Instance Impact or CorePop child must not reach :IsA.
+	if impact ~= nil and typeof(impact) ~= "Instance" then
+		impact = nil
+	end
 	-- Pass 7 round 16: a non-RemoteEvent child has no OnClientEvent.
 	if impact and impact:IsA("RemoteEvent") then
 		keepRemote(impact.OnClientEvent:Connect(onImpact))
 	end
 	local pop = remotes:WaitForChild("CorePop", 20)
+	if pop ~= nil and typeof(pop) ~= "Instance" then
+		pop = nil
+	end
 	if pop and pop:IsA("RemoteEvent") then
 		keepRemote(pop.OnClientEvent:Connect(onCorePop))
 	end

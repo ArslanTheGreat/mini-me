@@ -148,6 +148,10 @@ function PickaxeLadder.meshFor(key: string): number?
 	if type(PickaxeLadder.OWNED_MESHES) ~= "table" then
 		return nil
 	end
+	-- Pass 54 round 01: a non-string borrow key must not index OWNED_MESHES.
+	if row and type(row.borrow) ~= "string" then
+		return nil
+	end
 	-- Pass 52 round 18: a non-number mesh id must not escape as a tier mesh.
 	if row and type(PickaxeLadder.OWNED_MESHES[row.borrow]) ~= "number" then
 		return nil

@@ -1,0 +1,10 @@
+{
+ "pass": 20,
+ "round": 11,
+ "kind": "TEST ONLY",
+ "commit": "7eed7c328",
+ "test": "scripts/test/test_world_pass20_round11.py",
+ "fix": {
+  "Clutter.lanternStand Multiplied cf with no guard and set light.Parent on a nil housing part.": "Clutter.lanternStand Returns unless cf is a CFrame and returns when bx gives a nil housing before the light."
+ }
+}

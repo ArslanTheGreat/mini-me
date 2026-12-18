@@ -207,7 +207,16 @@ end
 -- ---------------------------------------------------------------- the whole chibi
 -- cf is the ground point under her feet, looking down her front (-Z is front)
 function Chibi.build(parent, girl, cf, scale, anchored)
-	local s = scale or 1
+	if typeof(parent) ~= "Instance" then
+		return nil
+	end
+	if type(girl) ~= "table" then
+		return nil
+	end
+	if typeof(cf) ~= "CFrame" then
+		return nil
+	end
+	local s = if type(scale) == "number" and scale == scale and math.abs(scale) ~= math.huge and scale > 0 then scale else 1
 	local model = Instance.new("Model")
 	model.Name = "Chibi_" .. girl.id
 	model:SetAttribute("HG_Chibi", girl.id)
@@ -297,7 +306,7 @@ Chibi.RULES = {
 }
 
 function Chibi.measure(girl, scale)
-	local s = scale or 1
+	local s = if type(scale) == "number" and scale == scale and math.abs(scale) ~= math.huge and scale > 0 then scale else 1
 	local headSize = Chibi.HEAD * s
 	local eyeH = headSize * 0.34
 	local eyeW = eyeH * 0.80

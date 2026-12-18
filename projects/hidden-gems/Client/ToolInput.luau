@@ -77,7 +77,12 @@ local function ready(id: string, tool: Tool): boolean
 		return false
 	end
 	local now = os.clock()
-	local last = lastUse[id] or -100
+	local last = lastUse[id]
+	-- Pass 54 round 06: a malformed stored use clock must not break the cooldown compare.
+	if type(last) ~= "number" or last ~= last or math.abs(last) == math.huge then
+		last = -100
+		lastUse[id] = last
+	end
 	if now - last < cooldownOf(tool) then
 		return false
 	end
@@ -112,6 +117,10 @@ local function useTool(source: string)
 			folder = nil
 		end
 		use = folder and folder:FindFirstChild("HG_ToolUse")
+	end
+	-- Pass 54 round 07: a non-Instance HG_ToolUse child must not reach :IsA.
+	if use ~= nil and typeof(use) ~= "Instance" then
+		use = nil
 	end
 	if not (use and use:IsA("RemoteEvent")) then
 		return

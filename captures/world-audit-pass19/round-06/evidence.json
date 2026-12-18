@@ -1,0 +1,10 @@
+{
+ "pass": 19,
+ "round": 6,
+ "kind": "TEST ONLY",
+ "commit": "2117eba6b",
+ "test": "scripts/test/test_world_pass19_round06.py",
+ "fix": {
+  "RusticLook.scaffold Took x, y, z and parent with no guard before CFrame.new(x, y, z).": "RusticLook.scaffold Returns false unless x, y and z are finite numbers and parent is an Instance."
+ }
+}

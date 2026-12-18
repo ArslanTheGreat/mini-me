@@ -1,0 +1,25 @@
+{
+  "round": 8,
+  "pass": 37,
+  "label": "map pass 37",
+  "module": "GirlGear",
+  "function": "GirlGear.clear",
+  "fault": "bad player or non-string/empty girlId reaches outfitOf and table key assignment",
+  "fix": "Reject bad player and bad girl id before clearing the outfit.",
+  "guard": "if typeof(player) ~= \"Instance\" or not player:IsA(\"Player\") then",
+  "test": "scripts.test.test_map_pass37_round8",
+  "test_file": "scripts/test/test_map_pass37_round8.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 37 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "1140324d8",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass37/round-08/report.md"
+}
