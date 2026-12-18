@@ -19,19 +19,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl -fsSL --retry 5 --retry-delay 3 "https://files.catbox.moe/cu4ew9.tgz" -o "$RUNNER_TEMP/r16.tgz"
+          curl -fsSL --retry 5 --retry-delay 3 "https://files.catbox.moe/zmwqyd.tgz" -o "$RUNNER_TEMP/r16.tgz"
           mkdir -p "$RUNNER_TEMP/r16"
           tar xzf "$RUNNER_TEMP/r16.tgz" -C "$RUNNER_TEMP/r16"
-          cp -r "$RUNNER_TEMP/r16/projects" .
-          mkdir -p captures/map-audit-r6-close/round-16
-          cp -r "$RUNNER_TEMP/r16/round16/." captures/map-audit-r6-close/round-16/
-          cat "$RUNNER_TEMP/r16/board_entry.md" BOARD-BOOFY.md > "$RUNNER_TEMP/BOARD-NEW.md"
-          mv "$RUNNER_TEMP/BOARD-NEW.md" BOARD-BOOFY.md
-          rm -f .github/workflows/r16_push.yml .github/r16_payload.b64.*
-          git config user.name "Buffy"
-          git config user.email "buffy@users.noreply.github.com"
-          git add -A
-          git add -f captures/map-audit-r6-close/round-16
-          git status --short | head -30
-          git commit -m "Map audit round 16: BETA 320 px HUD overlaps fixed, HudNotices toast, board entry and proof"
-          git push origin HEAD:main
+          bash "$RUNNER_TEMP/r16/apply.sh"
