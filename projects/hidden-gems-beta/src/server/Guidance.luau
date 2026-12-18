@@ -407,6 +407,7 @@ local function seamSpot(player: Player): Vector3
 	local nodes = workspace:FindFirstChild("BETA_Nodes")
 	local ch = player.Character
 	local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
+	if not (root and root:IsA("BasePart")) then root = nil end
 	local from = root and (root :: BasePart).Position or SPAWN
 	local best, bestDist = nil, math.huge
 	if nodes then

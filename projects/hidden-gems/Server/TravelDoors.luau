@@ -38,6 +38,17 @@ local started = false
 local Warp = Config.Warp
 local Places = Warp.Places
 
+local function cooldownSeconds(value)
+	if type(value) ~= "number" and type(value) ~= "string" then
+		return 8
+	end
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge or n <= 0 then
+		return 8
+	end
+	return n
+end
+
 local Cfg = {
 	-- Where the pair stands in each place. `here` is the ground point under the middle of the frame;
 	-- `yaw` turns the frame so its face looks at the player who walks up. `colour` is the rift of that
@@ -117,7 +128,7 @@ local Cfg = {
 		hold = 0,
 	},
 
-	cooldown = Warp.CooldownSeconds,
+	cooldown = cooldownSeconds(Warp.CooldownSeconds),
 	attempts = 5, -- the docs' cap
 	retryDelay = 1,
 	floodDelay = 15,
@@ -483,6 +494,17 @@ end
 -- Pass 3 round 7: the door sends { from, door } as teleport data, so each map reads it on join and puts
 -- the character at its own arrival point in front of the pair. This does not depend on a SpawnLocation that
 -- can drift behind the doors or over a void, and a respawn in a map comes back to the same front spot.
+local function safeTonumber(value, fallback: number): number
+	if type(value) ~= "number" and type(value) ~= "string" then
+		return fallback
+	end
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge then
+		return fallback
+	end
+	return n
+end
+
 local function sourceId(value): number
 	local n = tonumber(value)
 	if n == nil or n ~= n or n == math.huge or n == -math.huge or n ~= math.floor(n) or n < 0 then
@@ -501,7 +523,7 @@ local function joinSource(player: Player): (number, string)
 	end
 	local tele = data.TeleportData
 	if type(tele) == "table" then
-		from = tonumber(tele.from) or 0
+		from = safeTonumber(tele.from, 0)
 		if from ~= from or from == math.huge or from == -math.huge then
 			from = 0
 		end
@@ -511,7 +533,7 @@ local function joinSource(player: Player): (number, string)
 		end
 	end
 	if from == 0 then
-		from = tonumber(data.SourcePlaceId) or 0
+		from = safeTonumber(data.SourcePlaceId, 0)
 		if from ~= from or from == math.huge or from == -math.huge then
 			from = 0
 		end
@@ -810,7 +832,7 @@ function Doors.start()
 		end
 		print(string.format("[TravelDoors] %s %s at %s -> place %d, clear height %.2f studs",
 			door.name, if fresh then "built" else "adopted", tostring(door.here), Places[door.key],
-							tonumber(model:GetAttribute("ClearHeight")) or 0))
+							safeTonumber(model:GetAttribute("ClearHeight"), 0)))
 	end
 
 	-- The docs: TeleportInitFailed fires on the server and the client when a request fails and the player does

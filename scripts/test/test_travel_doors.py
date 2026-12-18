@@ -50,7 +50,7 @@ class TravelDoorsTest(unittest.TestCase):
     def test_the_doors_read_the_shared_config(self) -> None:
         self.assertIn('require(Shared:WaitForChild("Config"))', self.src)
         self.assertIn("local Places = Warp.Places", self.src)
-        self.assertIn("cooldown = Warp.CooldownSeconds", self.src)
+        self.assertIn("cooldown = cooldownSeconds(Warp.CooldownSeconds)", self.src)
         self.assertIn("TeleportAsync(Places[door.key]", self.src)
 
     def test_every_place_has_its_own_pair(self) -> None:

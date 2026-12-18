@@ -23,7 +23,7 @@ class MapPass19Round9(unittest.TestCase):
         for source in (self.beta, self.map):
             rate = source[source.index("function CuttingHouse.rateFor"):source.index("-- Cut one core.")]
             self.assertIn('if type(core) ~= "table" then', rate)
-            self.assertIn("local rawTier = tonumber(core.tier) or 1", rate)
+            self.assertIn("local rawTier = safeNumber(core.tier, 1)", rate)
             self.assertIn("if rawTier ~= rawTier or rawTier == math.huge or rawTier == -math.huge then", rate)
             self.assertIn("rawTier = 1", rate)
             self.assertIn("local tier = math.clamp(math.floor(rawTier), 1, #Economy.shardPerCut)", rate)

@@ -116,7 +116,8 @@ local function triggerOf(node)
 end
 
 local function stageOf(trigger)
-	local raw = tonumber(trigger:GetAttribute("DamageStage"))
+	local value = trigger:GetAttribute("DamageStage")
+	local raw = if type(value) == "number" or type(value) == "string" then tonumber(value) else nil
 	if raw == nil or raw ~= raw or raw == math.huge or raw == -math.huge then
 		return 0
 	end

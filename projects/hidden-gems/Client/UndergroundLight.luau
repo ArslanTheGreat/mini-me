@@ -241,6 +241,9 @@ RunService.Heartbeat:Connect(function(dt)
 	if area and activePreset and math.abs(Lighting.ClockTime - activePreset.clock) > 0.01 then
 		Lighting.ClockTime = activePreset.clock
 	end
+	if type(dt) ~= "number" or dt ~= dt or dt == math.huge or dt == -math.huge or dt < 0 then
+		return
+	end
 	accrued += dt
 	if accrued < 0.2 then
 		return

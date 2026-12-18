@@ -11,7 +11,7 @@ class MapPass20Round5(unittest.TestCase):
         self.assertIn('m:GetAttribute("GradeNumber")', block)
         self.assertIn('m:GetAttribute("Grade")', block)
         self.assertIn('local raw = m and m:GetAttribute("Quality")', block)
-        self.assertIn("local n = tonumber(raw)", block)
+        self.assertIn("local n = numberAttr(raw)", block)
     def test_grade_iii_pick_note_and_pick_guard(self) -> None:
         self.assertIn("III pick 3, IV pick 4, V pick 5", self.s)
         hit = self.s[self.s.index("function Ore.hit(player,m)"):]

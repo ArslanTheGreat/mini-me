@@ -16,7 +16,11 @@ local function copiesOf(p,id)
 	if type(p.inventory) ~= "table" then
 		return 0
 	end
-	return p.inventory["copy:"..id] or 0
+	local value = p.inventory["copy:"..id]
+	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge or value < 0 then
+		return 0
+	end
+	return math.floor(value)
 end
 
 -- A step (a level) is stored on the profile as p.gemkin[id]. It is only ever bought: Growth.upgrade spends
@@ -115,15 +119,17 @@ end
 
 function Growth.owned(p)
 	local seen, ids = {}, {}
-	for key in p.inventory do
+	for key in (if type(p.inventory) == "table" then p.inventory else {}) do
 		local id = if type(key) == "string" then key:match("^copy:(.+)$") else nil
 		if id and not seen[id] and Roster.byId[id] then
 			seen[id] = true
 			table.insert(ids,id)
 		end
 	end
-	for id, level in p.gemkin or {} do
-		if not seen[id] and tonumber(level) and tonumber(level) > 0 and Roster.byId[id] then
+	local gemkin = if type(p.gemkin) == "table" then p.gemkin else {}
+	for id, level in gemkin do
+		local n = if type(level) == "number" or type(level) == "string" then tonumber(level) else nil
+		if not seen[id] and n and n == n and n ~= math.huge and n ~= -math.huge and n > 0 and Roster.byId[id] then
 			seen[id] = true
 			table.insert(ids,id)
 		end

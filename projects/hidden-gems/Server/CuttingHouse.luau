@@ -33,6 +33,17 @@ local function makePart(name, cf, size, colour, material, parent)
 	return p
 end
 
+local function safeNumber(value, fallback)
+	if type(value) ~= "number" and type(value) ~= "string" then
+		return fallback
+	end
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge then
+		return fallback
+	end
+	return n
+end
+
 -- The grade a core pays: Radiant - Dawn Hold's next cut lifts it by one letter.
 function CuttingHouse.gradeNameFor(core, gradeBonus)
 	local letters = Config.gradeNames or { "I", "II", "III", "IV", "V" }
@@ -44,7 +55,7 @@ function CuttingHouse.gradeNameFor(core, gradeBonus)
 			break
 		end
 	end
-	local step = math.max(0, math.floor(tonumber(gradeBonus) or 0))
+	local step = math.max(0, math.floor(safeNumber(gradeBonus, 0)))
 	return letters[math.min(at + step, #letters)] or tostring(name)
 end
 
@@ -53,7 +64,7 @@ function CuttingHouse.rateFor(core, gradeBonus)
 	if type(core) ~= "table" then
 		return nil
 	end
-	local rawTier = tonumber(core.tier) or 1
+	local rawTier = safeNumber(core.tier, 1)
 	if rawTier ~= rawTier or rawTier == math.huge or rawTier == -math.huge then
 		rawTier = 1
 	end
@@ -107,7 +118,7 @@ function CuttingHouse.cut(player)
 		return false, "no cores"
 	end
 	local cutBonus = 0
-	if (tonumber(player:GetAttribute("HG_DawnUntil")) or 0) > os.clock()
+	if safeNumber(player:GetAttribute("HG_DawnUntil"), 0) > os.clock()
 		and player:GetAttribute("HG_DawnCutReady") == true then
 		cutBonus = 1
 	end

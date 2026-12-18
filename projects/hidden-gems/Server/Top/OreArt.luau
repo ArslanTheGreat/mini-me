@@ -1,7 +1,14 @@
 local E=require(game.ReplicatedStorage.Shared.Config).economy
 local A=E.oreArt
 local Art={}
+local function validGrade(q)
+	if type(q) ~= "number" or q ~= q or q == math.huge or q == -math.huge then
+		return 1
+	end
+	return math.clamp(math.floor(q), 1, #E.quality)
+end
 function Art.dress(m,t,q)
+	q=validGrade(q)
 	local rock
 	for _,p in m:GetDescendants() do
 		if p:IsA("BasePart") then

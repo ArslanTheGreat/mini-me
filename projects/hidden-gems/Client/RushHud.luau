@@ -159,6 +159,9 @@ local function guideOpen(): boolean
 end
 
 local function secondsLeft(value)
+	if type(value) ~= "number" and type(value) ~= "string" then
+		return 0
+	end
 	local n = tonumber(value)
 	if type(n) ~= "number" or n ~= n or n == math.huge or n == -math.huge then
 		return 0

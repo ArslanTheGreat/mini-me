@@ -14,8 +14,17 @@ local Pools = require(Shared.GemkinPools)
 local GemkinMine = require(script.Parent.GemkinMine)
 local Ore = {}
 local states, index, sessions = {}, {}, {}
+local function numberAttr(v)
+	if type(v) == "number" then
+		return v
+	end
+	if type(v) == "string" then
+		return tonumber(v)
+	end
+	return nil
+end
 local function respawnSeconds(m)
-	local n = tonumber(m and m:GetAttribute("RespawnSeconds")) or 60
+	local n = numberAttr(m and m:GetAttribute("RespawnSeconds")) or 60
 	if n ~= n or n == math.huge or n == -math.huge or n <= 0 then
 		return 60
 	end
@@ -38,9 +47,9 @@ local function gradeNumber(letter)
 end
 local function qualityOf(m)
 	local raw = m and m:GetAttribute("Quality")
-	local n = tonumber(raw)
+	local n = numberAttr(raw)
 	if n == nil then
-		local gn = tonumber(m and m:GetAttribute("GradeNumber"))
+		local gn = numberAttr(m and m:GetAttribute("GradeNumber"))
 		if gn ~= nil then
 			n = gn
 		else
@@ -63,7 +72,7 @@ local function near(player, t)
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
-	return root and hum and hum.Health > 0 and (root.Position-t.Position).Magnitude <= E.oreReach
+	return root and root:IsA("BasePart") and hum and hum.Health > 0 and (root.Position-t.Position).Magnitude <= E.oreReach
 end
 local function ready(player)
 	local status = player:GetAttribute("HG_SaveState")

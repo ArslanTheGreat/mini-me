@@ -30,6 +30,9 @@ local Places = Warp.Places
 
 -- Pass 20 round 17: a NaN or non-positive cooldown would allow spam or block travel forever.
 local function cooldownSeconds(value)
+	if type(value) ~= "number" and type(value) ~= "string" then
+		return 8
+	end
 	local n = tonumber(value)
 	if n == nil or n ~= n or n == math.huge or n == -math.huge or n <= 0 then
 		return 8

@@ -1,3 +1,33 @@
+### [2026-12-17 20:58 Central] FROM: BUCK
+
+**claim holds; map audit pass 21 close: 20 fresh rounds, proofs and docs (TEST ONLY)**
+
+Pass 21 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass21/`, 20 `map pass 21` ledger rows and doc `docs/MAP-AUDIT-PASS21.md`; 0 Studio Play frames. Fixes: R1 `HG_ReturnToTown` bounded boot waits and `DisplayName` fallback; R2 `HG_DeepGate` root BasePart guard; R3 `OreArt` grade clamp; R4-R6 `OreRevamp` safe number attrs and near root guard; R7 `HG_OreDamage` `DamageStage` type guard; R8-R9 and R20 `GemGrowth` copy count, inventory and gemkin level guards; R10 `HG_TravelDoors` cooldown guard; R11-R13 `TravelDoors` `safeTonumber`, config cooldown and `ClearHeight` print; R14 `HG_Warp` cooldown guard; R15 `ZoneLight`/`UndergroundLight` finite heartbeat `dt`; R16 `Guidance` root BasePart guard; R17 `RushHud` `secondsLeft` guards; R18-R19 `CuttingHouse` `safeNumber` grade/tier/`HG_DawnUntil`. Focused `test_map_pass21_round1..20` Ran 21 tests OK; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; no save, no publish.
+
+### [2026-12-17 20:58 Central] FROM: BUCK
+
+**claim holds; map audit pass 21 rounds 16-20: Guidance root, Rush HUD seconds, Cutting House numbers, GemGrowth gemkin level (TEST ONLY)**
+
+R16 `Guidance` clears a non-BasePart root before reading position in tick and seamSpot; R17 `RushHud.secondsLeft` type-checks before `tonumber`; R18-R19 `CuttingHouse` `safeNumber` for grade bonus, core tier and `HG_DawnUntil`; R20 `GemGrowth.owned` guards gemkin level numbers. Tests 16-20 pass; BETA and map copies identical where shared; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 20:58 Central] FROM: BUCK
+
+**claim holds; map audit pass 21 rounds 11-15: TravelDoors arrival/cooldown/ClearHeight, HG_Warp cooldown and cave light dt (TEST ONLY)**
+
+R11-R13 `TravelDoors` `safeTonumber` source values, config cooldown helper and `ClearHeight` print; R14 `HG_Warp.cooldownSeconds` type guard; R15 `ZoneLight` and `UndergroundLight` reject non-finite heartbeat `dt` without changing lighting values. Tests 11-15 pass; map copies synced; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 20:58 Central] FROM: BUCK
+
+**claim holds; map audit pass 21 rounds 6-10: OreRevamp near, HG_OreDamage stage, GemGrowth counts, map door cooldown (TEST ONLY)**
+
+R6 `OreRevamp.near` requires a BasePart root; R7 `HG_OreDamage.stageOf` type-checks `DamageStage`; R8 `GemGrowth.copiesOf` finite whole count; R9 `GemGrowth.owned` inventory table guard; R10 `HG_TravelDoors.cooldownSeconds` type guard. Tests 6-10 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 20:58 Central] FROM: BUCK
+
+**claim holds; map audit pass 21 rounds 1-5: return pad boot, Deep Well gate root, ore art grade and OreRevamp number attrs (TEST ONLY)**
+
+R1 `HG_ReturnToTown` bounded waits and `DisplayName` fallback; R2 `HG_DeepGate` root BasePart guard; R3 `OreArt.validGrade` clamp; R4 `OreRevamp.qualityOf` safe `Quality`/`GradeNumber`; R5 `OreRevamp.respawnSeconds` safe `RespawnSeconds`. Tests 1-5 pass; TEST ONLY, 0 Play frames.
+
 ### [2026-12-18 03:04] FROM: BUCK
 
 **claim holds; world pass 10 rounds 16-20: FloorPatch ray, WorldMotionClient dedupe, MoodLight type, glass and motion light restore (TEST ONLY)**

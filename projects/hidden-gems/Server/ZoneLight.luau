@@ -100,6 +100,9 @@ function ZoneLight.start(DayCycle)
 
 	local accrued = 0
 	RunService.Heartbeat:Connect(function(dt)
+		if type(dt) ~= "number" or dt ~= dt or dt == math.huge or dt == -math.huge or dt < 0 then
+			return
+		end
 		accrued += dt
 		if accrued < ZoneLight.STEP_SECONDS then
 			return

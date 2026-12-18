@@ -20,7 +20,7 @@ class MapPass18Round16(unittest.TestCase):
     def test_helper_has_finite_positive_fallback(self) -> None:
         self.assertIn("local function respawnSeconds(m)", self.map)
         block = self.map[self.map.index("local function respawnSeconds(m)"):self.map.index("local function near(player, t)")]
-        self.assertIn('tonumber(m and m:GetAttribute("RespawnSeconds")) or 60', block)
+        self.assertIn('numberAttr(m and m:GetAttribute("RespawnSeconds")) or 60', block)
         self.assertIn("n ~= n", block)
         self.assertIn("n == math.huge", block)
         self.assertIn("n == -math.huge", block)

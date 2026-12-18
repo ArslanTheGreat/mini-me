@@ -39,7 +39,8 @@ local cooldown = {}
 
 local function cooldownSeconds()
 	local warp = Config.Warp
-	local n = warp and tonumber(warp.CooldownSeconds)
+	local value = warp and warp.CooldownSeconds
+	local n = if type(value) == "number" or type(value) == "string" then tonumber(value) else nil
 	if n and n == n and n ~= math.huge and n ~= -math.huge and n > 0 then
 		return n
 	end

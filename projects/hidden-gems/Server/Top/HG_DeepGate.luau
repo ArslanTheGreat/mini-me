@@ -65,7 +65,7 @@ local function send(player, gate)
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	if not (root and humanoid and humanoid.Health > 0) then
+	if not (root and root:IsA("BasePart") and humanoid and humanoid.Health > 0) then
 		return
 	end
 	local now = os.clock()

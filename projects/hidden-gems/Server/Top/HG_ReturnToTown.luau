@@ -3,9 +3,26 @@ local TeleportService = game:GetService("TeleportService")
 local TOWN_PLACE_ID = 102583151469622
 local COOLDOWN = 3
 local last = {}
-local model = workspace:WaitForChild("HG_Beta_Link")
-local prompt = model:WaitForChild("ReturnPad"):WaitForChild("ReturnPrompt")
-local display = game:GetService("ReplicatedStorage"):WaitForChild("HG_Beta_PlaceInfo"):WaitForChild("DisplayName").Value
+local function waitFor(parent, name, seconds)
+	local ok, found = pcall(function()
+		return parent:WaitForChild(name, seconds)
+	end)
+	if ok and found then
+		return found
+	end
+	return parent:FindFirstChild(name)
+end
+
+local model = waitFor(workspace, "HG_Beta_Link", 10)
+local pad = model and waitFor(model, "ReturnPad", 5)
+local prompt = pad and waitFor(pad, "ReturnPrompt", 5)
+if not (prompt and prompt:IsA("ProximityPrompt")) then
+	warn("[HG_Beta_Link] no return pad prompt found")
+	return
+end
+local info = waitFor(game:GetService("ReplicatedStorage"), "HG_Beta_PlaceInfo", 10)
+local displayValue = info and waitFor(info, "DisplayName", 5)
+local display = if displayValue and displayValue:IsA("StringValue") and type(displayValue.Value) == "string" and displayValue.Value ~= "" then displayValue.Value else "Lost Meridian"
 prompt.Triggered:Connect(function(player)
 	local now = os.clock()
 	if last[player] and now - last[player] < COOLDOWN then return end

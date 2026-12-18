@@ -14,8 +14,8 @@ class T(unittest.TestCase):
             s = p.read_text(encoding="utf-8")
             join = s[s.index("local function joinSource(player: Player)"):s.index("local function placeOnArrival(")]
             guard = "if from ~= from or from == math.huge or from == -math.huge then"
-            tele = "from = tonumber(tele.from) or 0"
-            source = "from = tonumber(data.SourcePlaceId) or 0"
+            tele = "from = safeTonumber(tele.from, 0)"
+            source = "from = safeTonumber(data.SourcePlaceId, 0)"
             self.assertIn(tele, join, str(p))
             self.assertIn(source, join, str(p))
             self.assertIn(guard, join, str(p))
