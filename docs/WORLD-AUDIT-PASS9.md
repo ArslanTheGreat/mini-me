@@ -39,3 +39,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round04.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: pass 9 round 4 fault in `VillageSnipeHud.luau` not covered by passes 1 to 8.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - HudClient read and compact reject non-finite currency values
+
+- **Fault / gap:** HudClient read returned a NaN or infinite attribute straight to compact, which printed nan or inf in the chip text.
+- **Fix:** read now accepts only finite numbers and compact falls back to 0 on a non-finite value, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round05.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: pass 9 round 5 fault in `HudClient.luau` not covered by passes 1 to 8.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

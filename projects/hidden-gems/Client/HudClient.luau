@@ -61,7 +61,7 @@ local function read(name, fallback)
 			v = s and s.Value
 		end
 		local number = tonumber(v)
-		if number then
+		if type(number) == "number" and number == number and number ~= math.huge and number ~= -math.huge then
 			return number
 		end
 	end
@@ -69,6 +69,7 @@ local function read(name, fallback)
 end
 
 local function compact(n)
+	if type(n) ~= "number" or n ~= n or n == math.huge or n == -math.huge then n = 0 end
 	local i=1
 	while n>=H.Radix and i<#H.Units do n/=H.Radix i+=1 end
 	return tostring(math.floor(n*H.Precision)/H.Precision)..H.Units[i]
