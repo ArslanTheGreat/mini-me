@@ -102,3 +102,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass23_round12.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7261; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - Edge mount corner top right
+
+- **Fault / gap:** The party edge mount had a left top corner cap but no right top corner cap, so the top edge read open at right.
+- **Fix:** Add a static 1 x 1 stone Edge mount corner top right at x 1, y 1 from the right edge, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 1. Fix commit `fb6cc4f71`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass23/round-13/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass23_round13.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7262; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
