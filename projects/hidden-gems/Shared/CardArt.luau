@@ -1860,6 +1860,9 @@ function CardArt.page(parent, g, opts)
 		local heritagePlateRailRight = frame(heritagePlate, "Heritage plate rail right", UDim2.fromScale(0.96, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
 		heritagePlateRailRight.BackgroundTransparency = 0.6
 		heritagePlateRailRight.ZIndex = 5
+	local heritagePlateCornerBottomRight = frame(heritagePlate, "Heritage plate corner bottom right", UDim2.fromScale(0.96, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	heritagePlateCornerBottomRight.BackgroundTransparency = 0.6
+	heritagePlateCornerBottomRight.ZIndex = 5
 	local heritagePlateCornerBottomLeft = frame(heritagePlate, "Heritage plate corner bottom left", UDim2.fromScale(0.02, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
 	heritagePlateCornerBottomLeft.BackgroundTransparency = 0.6
 	heritagePlateCornerBottomLeft.ZIndex = 5
