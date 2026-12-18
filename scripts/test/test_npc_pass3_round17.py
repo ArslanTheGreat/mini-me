@@ -22,7 +22,9 @@ class NpcPass3Round17(unittest.TestCase):
             self.assertIn("local children = {}", attach, path)
             self.assertIn("for _, child in ipairs(children) do", attach, path)
             self.assertIn('if child.Name == "QuestPrompt" then', attach, path)
-            self.assertIn('if child:IsA("ProximityPrompt") and prompt == nil then', attach, path)
+            # Pass 17 source commit f185fd21: the child prompt IsA check is guarded inside pcall.
+            self.assertIn("local okChild, isChild = pcall(function()", attach, path)
+            self.assertIn('if okChild and isChild and prompt == nil then', attach, path)
             self.assertIn("child:Destroy()", attach, path)
             self.assertEqual(3, src.count('"Villager"'), path)
 
