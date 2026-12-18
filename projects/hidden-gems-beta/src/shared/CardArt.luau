@@ -1126,6 +1126,9 @@ function CardArt.draw(parent, g, opts)
 	local badgeTop = frame(rankBadge, "Badge top", UDim2.fromOffset(1, 1), UDim2.fromOffset(12, 1), TITLE_HIGHLIGHT_INK)
 	badgeTop.BackgroundTransparency = 0.35
 	badgeTop.ZIndex = 6
+	local badgeSideLeft = frame(rankBadge, "Rank badge side left", UDim2.fromOffset(1, 3), UDim2.fromOffset(1, 8), FRAME_RIM)
+	badgeSideLeft.BackgroundTransparency = 0.6
+	badgeSideLeft.ZIndex = 6
 	local badgeFoot = frame(rankBadge, "Badge foot", UDim2.fromOffset(1, 12), UDim2.fromOffset(12, 1), FRAME_INK)
 	badgeFoot.BackgroundTransparency = 0.55
 	badgeFoot.ZIndex = 6
