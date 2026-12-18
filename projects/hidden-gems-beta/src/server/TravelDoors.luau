@@ -604,10 +604,16 @@ local function watchArrival(player: Player, layout)
 	if typeof(player) ~= "Instance" or type(layout) ~= "table" then
 		return
 	end
+	if not player:IsA("Player") then
+		return
+	end
 	local from, doorKey = joinSource(player)
 	player:SetAttribute("BETA_ArrivalFrom", from)
 	player:SetAttribute("BETA_ArrivalDoor", doorKey)
 	local function arrived(char: Model)
+		if typeof(char) ~= "Instance" then
+			return
+		end
 		if player.Parent ~= Players then
 			return
 		end

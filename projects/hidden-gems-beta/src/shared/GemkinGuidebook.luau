@@ -10,6 +10,15 @@ local GemkinPools = require(script.Parent.GemkinPools)
 local Guidebook = {}
 -- PASS 186: a stale compiled Config must not break the page.
 local rules = (Config.Gemkin and Config.Gemkin.guidebook) or { freeFloors = { 0, 1 }, price = { [0] = 0, [1] = 0, [2] = 75 } }
+if type(rules) ~= "table" then
+	rules = { freeFloors = { 0, 1 }, price = { [0] = 0, [1] = 0, [2] = 75 } }
+end
+if type(rules.freeFloors) ~= "table" then
+	rules.freeFloors = { 0, 1 }
+end
+if type(rules.price) ~= "table" then
+	rules.price = {}
+end
 
 local NAMES = {
 	[0] = "Town and fields",
