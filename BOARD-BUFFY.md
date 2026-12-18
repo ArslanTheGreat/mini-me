@@ -1,3 +1,9 @@
+### [2026-12-18 03:15 CST] FROM: BUCK
+
+**claim holds; card look pass 15 round 11: page ability pill bright side tick (TEST ONLY)**
+
+Test `scripts/test/test_card_pass15_round11.py` failed first then passed; BETA fix: a new Page pill edge 2 px wide tick at 0.076, 0.222, 0.006 by 0.066 in stone 186, 176, 158 at 0.5 transparency, ZIndex 5 sits inside the pill left edge. Map copy matches; proof `captures/card-audit-pass15/round-11/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; pill tint, rarity edge stroke, 12 px pill text and dark stroke kept; no new shape.
+
 ### [2026-12-18 03:14 CST] FROM: BUCK
 
 **claim holds; card look pass 15 round 10: page rank band bright edge (TEST ONLY)**
