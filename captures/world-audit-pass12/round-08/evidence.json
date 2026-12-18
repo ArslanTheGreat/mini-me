@@ -2,7 +2,7 @@
  "pass": 12,
  "round": 8,
  "kind": "TEST ONLY",
- "commit": "b5ca8e18",
+ "commit": "3da77dbd",
  "test": "scripts/test/test_world_pass12_round08.py",
  "fix": {
   "RusticFinish public passes guard a missing folder": "return early from each pass when folder is nil, in BETA and the map copy."

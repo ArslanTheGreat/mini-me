@@ -1,0 +1,9 @@
+FAIL on old source: scripts/test/test_movement_pass36_round11.py
+then PASS: python3 -m unittest discover -s scripts/test -p 'test_movement_pass36_round11.py' -> OK
+Ran 2 tests
+
+OK
+baseline.py verify -> BASELINE OK
+map copy byte-identical: FootIK.start
+fix commit: 4c64f2a5
+TEST ONLY, 0 Studio Play frames

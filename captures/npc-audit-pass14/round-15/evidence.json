@@ -1,0 +1,16 @@
+{
+  "pass": 14,
+  "round": 15,
+  "title": "Guidance.restore clamps a negative saved lastDust to 0",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "44d9d566",
+  "test_file": "scripts/test/test_npc_pass14_round15.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "scripts/test/test_npc_pass14_round15.py"
+  ]
+}

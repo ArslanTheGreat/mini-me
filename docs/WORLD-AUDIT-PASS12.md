@@ -14,7 +14,7 @@ Pass 12 of the world / walk-around lane, starting from the newest fetched main (
 - **Fix:** read `raw` and accept only a finite positive number before `math.floor`, in BETA and the map copy; both copies byte-identical.
 - **Test:** `scripts/test/test_world_pass12_round01.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-11:** pass 11 round 5 only guarded wallet and kind types in `add` and `spend`; neither pass touched `held`.
-- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `c5d2dd43`.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `0f31f0d4`.
 
 ## Round 2 - SeamWalk.next returns home for a non-finite start point
 
@@ -62,7 +62,7 @@ Pass 12 of the world / walk-around lane, starting from the newest fetched main (
 - **Fix:** treat b < 0 and r < 0 like the bad values and set Brightness and Range to 0, in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass12_round07.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-11:** pass 11 round 15 only sent negative infinity to zero; an ordinary negative value was never checked.
-- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `d88a2dce`.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `79ce8529`.
 
 ## Round 8 - RusticFinish public passes guard a missing folder
 
@@ -70,7 +70,7 @@ Pass 12 of the world / walk-around lane, starting from the newest fetched main (
 - **Fix:** return early from each pass when folder is nil, in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass12_round08.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-11:** pass 11 round 4 guarded start() only; the three public passes had no folder check.
-- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `b5ca8e18`.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `3da77dbd`.
 
 ## Round 9 - HudClient panel drops non-string line entries
 
@@ -78,7 +78,7 @@ Pass 12 of the world / walk-around lane, starting from the newest fetched main (
 - **Fix:** copy only string and number entries into safeLines before table.concat, in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass12_round09.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-11:** pass 11 round 20 guarded the lines table itself; individual entries were never filtered.
-- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `bac83c7b`.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `27f738f7`.
 
 ## Round 10 - TalkBox short and shortName clip by UTF-8 characters
 
@@ -86,7 +86,7 @@ Pass 12 of the world / walk-around lane, starting from the newest fetched main (
 - **Fix:** add tooLong and clipChars using utf8.len and utf8.offset with a byte fallback, in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass12_round10.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-11:** pass 12 round 11 from the NPC lane fixed viewport; no pass changed the short text limits for UTF-8.
-- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `008a5412`.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `2607c865`.
 
 ## Round 11 - GearPanel.applyState removes stale girl tabs
 
@@ -94,7 +94,7 @@ Pass 12 of the world / walk-around lane, starting from the newest fetched main (
 - **Fix:** build a keep set, destroy stale tabs, clear their tab entries and reset activeGirl to the first girl when missing, in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass12_round11.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-11:** pass 11 round 13 only checked string girl ids; tab pruning and active girl repair were absent.
-- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `b8a9db26`.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `8763bcf4`.
 
 ## Round 12 - BagClient requires SnipeHud to be a GuiObject
 
@@ -142,7 +142,7 @@ Pass 12 of the world / walk-around lane, starting from the newest fetched main (
 - **Fix:** require plot.pending to be a finite number before the 0.5 test and math.floor, in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass12_round17.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-11:** pass 11 round 12 guarded saved owner and last types in restorePlots; collect pending was never checked.
-- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `f6f863b1`.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `db5579f0`.
 
 ## Round 18 - RusticLook.repaint resets skipped and pale counters
 
@@ -150,7 +150,7 @@ Pass 12 of the world / walk-around lane, starting from the newest fetched main (
 - **Fix:** reset repainted, matched, skipped and pale together at the top of repaint, in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass12_round18.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-11:** pass 11 round 11 only made Look.start idempotent; repaint counters were never reset.
-- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `e7798021`.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `0ce2637b`.
 
 ## Round 19 - HoleGrid.insideMine includes the mine boundary edges
 
@@ -158,7 +158,7 @@ Pass 12 of the world / walk-around lane, starting from the newest fetched main (
 - **Fix:** use inclusive >= and <= bounds in both copies; the map copy keeps its HG_Beta_PlaceInfo skip branch.
 - **Test:** `scripts/test/test_world_pass12_round19.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-11:** pass 10 round 5 fixed the grid ray self-block and pass 11 round 6 fixed walkOnly; the mine bounds were never inclusive.
-- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `17407c11`.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `167d0070`.
 
 ## Round 20 - Claim.simulateReturn rejects non-finite or negative hours
 
@@ -166,5 +166,23 @@ Pass 12 of the world / walk-around lane, starting from the newest fetched main (
 - **Fix:** return "bad hours" unless hours is a finite non-negative number before math.min, in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass12_round20.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-11:** pass 11 round 12 only guarded restorePlots; the simulateReturn test hook had no hour check.
-- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `a7a7dee6`.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `2e52f956`.
 
+## Close-out - 20 of 20 pass 12 rounds fixed
+
+- **Status:** 20 of 20 rounds done, each with a failing test first (`scripts/test/test_world_pass12_roundNN.py`), a BETA fix synced to the map copy (byte-identical for all shared files; HoleGrid keeps its map-only branch), a focused test to green, a `world pass 12` ledger row with the real commit hash, proof under `captures/world-audit-pass12/round-NN/` (report.md, evidence.json, checks.log) and a `claim holds;` heading. All TEST ONLY, 0 Studio Play frames, no save or publish. Round hashes: R1 `0f31f0d4`, R2 `9946316f`, R3 `85030c26`, R4 `4e143368`, R5 `cd45ec1b`, R6 `34dbf0ae`, R7 `79ce8529`, R8 `3da77dbd`, R9 `27f738f7`, R10 `2607c865`, R11 `8763bcf4`, R12 `c55456a4`, R13 `5a14ec71`, R14 `3125fd34`, R15 `2be74ecb`, R16 `b1a7fe1a`, R17 `db5579f0`, R18 `0ce2637b`, R19 `167d0070`, R20 `2e52f956`. Started from newest fetched main `6dcb7344`; hashes above are refreshed to the current rebased main history.
+- **Scope and new vs passes 1 to 11:** every round section above names its own new fault. Pass 12 covers raw wallet values in held, SeamWalk non-finite start home, UltimateBar payload seconds type, PhotoHelper shot range clamps, FindGround plinth self-ground, DayCycle dark-zone boolean attribute, MoodLight negative light caps, RusticFinish missing folder guard, HudClient panel line entries, TalkBox UTF-8 truncation, GearPanel stale tabs, BagClient SnipeHud type, AreaLight light counter reset, SeamRush forced tier validation, TravelDoors sourceId type guard, WorldPaint paint-off boolean attribute, Claim collect pending finiteness, RusticLook repaint counters, HoleGrid inclusive mine bounds and Claim simulateReturn hours finiteness. No two rounds share a fault and none repeats a pass 1 to 11 round.
+- **Stale pins updated in the world lane:** `scripts/test/test_world_pass11_round19.py` (WorldPaint paint-off boolean), `scripts/test/test_world_pass11_round15.py` (MoodLight negative caps), `scripts/test/test_world_pass1_round7.py` (UltimateBar guarded payload seconds), `scripts/test/test_world_pass2_round7.py` (PhotoHelper clamped shot range) and `scripts/test/test_world_pass7_round14.py` (FindGround plinth probe). Only tests in the world lane were touched.
+- **Checks:** focused pass 12 rounds R1-R20: 20 tests OK. Updated world pins: 6 tests OK. `python3 scripts/queue_check.py`: QUEUE OK (4 queues). `python3 scripts/proof_ledger.py --check`: OK (0 PLAY FRAME rows, 4 PC ONLY rows, 2606 TEST ONLY rows). Full suite: 5724 tests in 110.612 s, 8 failures, 0 errors, skipped 1836. `python3 scripts/maintain.py --check`: exit 1 (same full-suite failures); `maintain.py --write` was NOT run because the suite is not green and the count mirror is owned by the mirror chat.
+- **Remaining failures (not pass 12):** none of the 20 `scripts/test/test_world_pass12_roundNN.py` tests fail. The 8 failures are: `test_core_chance` (popcore source shape, other lane), `test_count_mirror` feed and README says 5707 tests while the suite holds 5724 (mirror chat owns it), `test_lighting_writers` still pins the old DayCycle `HG_DarkZone` line without `== true` (lighting/tool lane), `test_node_reconciliation` Config nodes shape (other lane), `test_verdant_roots` (other lane), `test_world_pass6_round11` Guidance board pad source shape (Guidance lane) and `test_world_pass6_round6` VillageCavern strict source shape (other lane).
+- **Next steps:** lighting lane must update the `test_lighting_writers` pin to `if workspace:GetAttribute("HG_DarkZone") == true then`; Guidance and VillageCavern lanes must refresh their pass 6 pins; other lanes must fix their four failures (`test_core_chance`, `test_node_reconciliation`, `test_verdant_roots` and the count mirror); the mirror chat must sync the count to 5724 when the suite is green. No owner action is needed for the code; Studio Play verification stays owed.
+- **Studio Play checklist (owed on TahaLaptop, TEST ONLY):**
+  - [ ] Open the HUD and wallet list with a bad saved wallet value: the list stays clean, no inf, no error.
+  - [ ] Walk a creature body near a seam with a bad position: it holds at home, not at the origin.
+  - [ ] Fire an ultimate with a bad seconds payload, take a photo with a bad distance/height, and check the ultimate bar and shot clamp.
+  - [ ] Stand at a find plinth over open air and check the ground read; check spawn light with a saved dark-zone attribute value.
+  - [ ] Scan the mood pass with a negative light value and call a rustic finish pass before start: lights clamp to 0 and no unparented parts are made.
+  - [ ] Open the bench panel with a bad line entry, a talk box with multi-byte text and the gear panel with fewer girls: lines stay clean, glyphs are not split, stale tabs are gone.
+  - [ ] Open the bag with a non-GUI SnipeHud, start area light twice, force a bogus rush tier and travel with a bad source id: all refuse cleanly.
+  - [ ] Start world paint with a saved paint-off string, collect and simulate claim return with bad numbers, repaint twice and scan the mine boundary in HoleGrid: values stay finite, counters reset and no slab lands on the mine edge.
+  - [ ] Re-check all items in Studio Play on TahaLaptop; 0 Play frames recorded here.

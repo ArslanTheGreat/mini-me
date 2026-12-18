@@ -25,6 +25,25 @@ Pass 37 tests 06-10 pass; movement suite 952 OK (skipped 141); maps byte-identic
 
 R01 MoveStride.publish phase/separation types; R02 MoveStride.publish cadence/speed types; R03 MovementClips.choose speed type; R04 choose wishWorld X/Z field types; R05 choose facing X/Z field types.
 Pass 37 tests 01-05 pass; movement suite 952 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; movement audit pass 36 handoff and queue entry (TEST ONLY)**
+
+Handoff and queue DONE updated for closed pass 36; no source change.
+R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
+
+### [2026-12-18 04:18] FROM: BUCK
+
+**claim holds; movement audit pass 36 closed: 20 TEST ONLY rounds, proofs, ledger and doc (TEST ONLY)**
+
+Focused pass 36 40 OK; movement pass suite 912 OK (skipped 141); baseline OK; queue OK; ledger 20 movement pass 36 rows; maintain --check fails outside lane (12 failures, 1 error).
+0 Studio Play frames, R6 C0 only, no save or publish; SAVE-LOCK, Boofy, pickaxe, NPC and world files untouched.
+
+### [2026-12-18 04:17] FROM: BUCK
+
+**claim holds; pickaxe audit pass 39 close: 20 rounds, proofs, ledger, doc and queue (TEST ONLY)**
+
+Rounds 1-20 TEST ONLY with proofs in captures/pickaxe-audit-pass39; fix commits bdafaa02, c65f24d4, 26aa413b, f8b1354d; pass 38 already landed so pass 39 claimed.
+Focused pass 39 20 OK; pickaxe suite 1144 OK; baseline and queue OK; ledger TEST ONLY 2626; full suite 5781 with 13 failures 1 error outside lane, maintain exit 1, count mirror not written; 0 Play frames.
 ### [2026-12-17 22:12 Central] FROM: BUCK
 
 **claim holds; map audit pass 24 rounds 1-5: Guide unlocked/owned/pageFloor/buy/starter guards (TEST ONLY)**
@@ -54,6 +73,18 @@ R16 `HG_Warp.onTriggered` refuses non-number or non-finite place id; R17 `OreRev
 **claim holds; map audit pass 24 close: 20 fresh rounds, proofs and docs (TEST ONLY)**
 
 Pass 24 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass24/`, 20 `map pass 24` ledger rows and doc `docs/MAP-AUDIT-PASS24.md`; 0 Studio Play frames. Fixes: R1-R5 `Guide.luau` unlocked/ownedOf/pageFloor/buy/giveStarter guards; R6-R9 `GemGrowth` progress/cost/share/row config guards; R10-R14 `GemkinMine` channelOf/damage/work/enduranceFactor/swing guards; R15-R16 `HG_Warp.onTriggered` Places and place id guards; R17-R19 `OreRevamp` seamHealthOf/fractionOf/onMap guards; R20 both `VillageCavern` copies reset holder guard. Focused `test_map_pass24_round1..20` Ran 20 tests OK; full suite Ran 5732 tests, 12 failures before mirror sync (2 mirror fixed by 5732 sync, 10 baseline outside pass 24); real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; no save, no publish.
+### [2026-12-18 04:19] FROM: BUCK
+
+**claim holds; NPC audit pass 14 close: 20 rounds, proofs, ledger, doc, queue and handoff (TEST ONLY)**
+
+Round 1 3ae240b2 and rounds 2-20 44d9d566; 20 npc pass 14 TEST ONLY ledger rows; QUEUE OK; proof ledger PLAY FRAME 0, TEST ONLY 2626.
+Full suite 5801 tests with 15 failures and 1 error (2 count mirror, 13 outside lane including 2 stale Guidance pins reported, 0 NPC failures); maintain --check exit 1, no count mirror written; 0 Studio Play frames.
+### [2026-12-18 04:13] FROM: BUCK
+
+**claim holds; fix 8 stale pins in older tests; count mirror stays at origin's latest while outside-lane failures remain on newest main (TEST ONLY)**
+
+Pins updated only, each naming its source commit: PhysicalMining Config.nodes (a3bbe152) in test_core_chance and test_node_reconciliation, MineLife bats root (8bd2b497) in test_verdant_roots, Guidance boardPad padZ (994edb35) in test_world_pass6_round11, plus DayCycle (34dbf0ae), UltimateBar (85030c26), PhotoHelper (4e143368) and FindGround (cd45ec1b) in test_lighting_writers, test_world_pass1_round7, test_world_pass2_round7 and test_world_pass7_round14.
+On the pre-rebase main this commit made the suite green at 5687 tests and maintain.py --check passed. After rebasing onto newest main (5801 tests) 6 new failures come from later lanes: test_verdant_roots critter loop (pickaxe pass 39), test_world_pass11_round15 MoodLight and test_world_pass11_round19 WorldPaint (world pass 12), test_world_pass3_round7 and test_world_pass5_round14 Guidance (NPC pass 14), test_world_pass6_round6 VillageCavern (map pass 23), plus 2 count-mirror tests; mirror stays at origin's latest count, maintain.py --check exits 1; TEST ONLY, no source touched, no save, no publish.
 
 ### [2026-12-18 04:12] FROM: BUCK
 
@@ -85,6 +116,12 @@ Tests 2-6 failed on old source and pass; stale pass4 round05 pin updated for raw
 
 19 fresh rounds each failed on old source then passed; all map copies byte-identical; movement pass suite 912 OK (skipped 141).
 R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
+### [2026-12-18 04:15] FROM: BUCK
+
+**claim holds; world pass 12 close: 20 rounds fixed, world stale pins updated, proofs, ledger and doc (TEST ONLY)**
+
+Closed pass 12: 20 fresh TEST ONLY world rounds with real hashes, 20 ledger rows and proof pages; updated world-lane pins for pass 11 r15/r19, pass 1 r7, pass 2 r7 and pass 7 r14.
+Focused pass 12 20 OK; full suite 5724 tests with 8 failures outside pass 12; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-18 04:06] FROM: BUCK
 
@@ -164,7 +201,6 @@ Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save o
 **claim holds; NPC audit pass 14 round 01: People.place reads floorCF.LookVector inside pcall (TEST ONLY)**
 
 Pass 14 claimed; round 1 test fails on old source and passes after the fix. People BETA and map copies stay byte-identical. TEST ONLY, 0 Studio Play frames.
->>>>>>> 570aa228 (NPC pass 14 round 1: People.place reads home LookVector inside pcall (TEST ONLY))
 
 
 ### [2026-12-18 03:56] FROM: BUCK
