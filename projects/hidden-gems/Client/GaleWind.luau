@@ -53,6 +53,9 @@ function Gale.play(payload: any): boolean
 	if not root or not humanoid or type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health or humanoid.Health <= 0 then
 		return false
 	end
+	if math.abs(humanoid.Health) == math.huge then
+		return false
+	end
 	stop()
 	local state = { links = {}, untilAt = os.clock() + seconds }
 	active = state
