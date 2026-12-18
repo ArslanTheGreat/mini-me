@@ -1379,6 +1379,9 @@ function CardArt.page(parent, g, opts)
 	local descriptionStrap = frame(page, "Description strap", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.03, 0.38), rank.colour)
 	descriptionStrap.BackgroundTransparency = 0.4
 	descriptionStrap.ZIndex = 4
+	local sentencePlate = frame(page, "Sentence plate", UDim2.fromScale(0.09, 0.35), UDim2.fromScale(0.82, 0.36), INK)
+	sentencePlate.BackgroundTransparency = 0.35
+	sentencePlate.ZIndex = 2
 	local sentenceRaw = type(g.ability) == "string" and g.ability or ""
 	local sentenceText = string.gsub(sentenceRaw, "%c+", " ")
 	local sentence = text(page, "Ability sentence", { x = 0.09, y = 0.36, w = 0.82, h = 0.34 }, Enum.Font.BuilderSans,
