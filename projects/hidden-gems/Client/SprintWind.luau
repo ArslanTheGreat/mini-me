@@ -177,7 +177,10 @@ local function setGaleRate(on: boolean)
 		local count = tonumber(emitter:GetAttribute("Count")) or 0
 		if on then
 			local life = emitter.Lifetime
-			local span = math.max(0.1, (life.Min + life.Max) * 0.5)
+			local lo, hi = tonumber(life.Min) or 0, tonumber(life.Max) or 0
+			if lo ~= lo or math.abs(lo) == math.huge then lo = 0 end
+			if hi ~= hi or math.abs(hi) == math.huge then hi = 0 end
+			local span = math.max(0.1, (lo + hi) * 0.5)
 			emitter.Rate = count / span
 			emitter.Enabled = true
 		else
@@ -290,13 +293,19 @@ end
 -- If the character is not moving yet, fall back to the character's own flat facing.
 local function movementDirection(root)
 	local velocity = root.AssemblyLinearVelocity
-	local flat = Vector3.new(velocity.X, 0, velocity.Z)
-	if flat.Magnitude > 0.5 then
+	local vx, vz = velocity.X, velocity.Z
+	if vx ~= vx or vz ~= vz or math.abs(vx) == math.huge or math.abs(vz) == math.huge then vx, vz = 0, 0 end
+	local flat = Vector3.new(vx, 0, vz)
+	local flatMag = flat.Magnitude
+	if flatMag > 0.5 and flatMag < math.huge then
 		return flat.Unit
 	end
 	local look = root.CFrame.LookVector
-	local flatLook = Vector3.new(look.X, 0, look.Z)
-	if flatLook.Magnitude > 0.001 then
+	local lx, lz = look.X, look.Z
+	if lx ~= lx or lz ~= lz or math.abs(lx) == math.huge or math.abs(lz) == math.huge then lx, lz = 0, 0 end
+	local flatLook = Vector3.new(lx, 0, lz)
+	local lookMag = flatLook.Magnitude
+	if lookMag > 0.001 and lookMag < math.huge then
 		return flatLook.Unit
 	end
 	return Vector3.new(0, 0, -1)
