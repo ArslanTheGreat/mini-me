@@ -143,16 +143,16 @@ end)
 -- G still switches it from anywhere.
 local gui = player:WaitForChild("PlayerGui")
 
-local function placePanel()
-	if ROW and ROW.root then
-		ROW.root.Size = UDim2.fromOffset(panelWidth(), 132)
-	end
-end
-
 local function panelWidth(): number
 	local camera = workspace.CurrentCamera
 	local screen = finiteNumber(camera and camera.ViewportSize.X, 1280)
 	return math.min(320, math.max(240, screen - 24))
+end
+
+local function placePanel()
+	if ROW and ROW.root then
+		ROW.root.Size = UDim2.fromOffset(panelWidth(), 132)
+	end
 end
 
 paintRow = function()

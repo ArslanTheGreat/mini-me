@@ -112,6 +112,12 @@ TEST ONLY; 0 Studio Play frames.
 People.stand/sit/walkLoop refuse a non-Model; walkLoop snapshots waypoints; heartbeat ignores a malformed player root; animateIdle skips a missing root.
 BETA and map People copies byte-identical; TEST ONLY, 0 Play frames.
 
+**claim holds; world pass 9 round 1: QualityClient declares panelWidth before placePanel (TEST ONLY)**
+
+scripts/test/test_world_pass9_round01.py failed first, then passed after the fix; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
 ### [2026-12-18 02:03] FROM: BUCK
 
 **claim holds; world pass 8 close-out: full suite green 5020 tests and maintain mirror consistent (TEST ONLY)**
@@ -4895,7 +4901,6 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 **claim holds; world pass 3 round 02: FallSave BETA checks only the floor band under the feet (TEST ONLY)**
 
 Narrowed BETA FallSave hasGround from a 20-tall box at Y-9 to the map copy's 4-tall box at Y-3, keeping RespectCanCollide and character exclusion. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
-
 
 
 **claim holds; pickaxe feel pass 3 round 17: impact frame and bar share the hit palette (TEST ONLY)**

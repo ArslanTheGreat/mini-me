@@ -1,0 +1,17 @@
+# WORLD-AUDIT-PASS9 - world / walk-around lane, Pass 9
+
+Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, after pass 8 close-out). All passes stay TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
+
+- **Proof level:** TEST ONLY. **0 Studio Play frames** in this pass. No save, no publish.
+  `SAVE-LOCK.md` untouched. Boofy's 13 read-only files and other lanes' files untouched.
+- **Baseline:** v794, R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15.
+- **Method:** 20 fresh rounds in scope: HUD, buttons, solid collision, too-bright white lights (spawn and seams), prompts, travel doors, FallSave, settings/bag, guide/cards, talk/photo mode, seam floor and rush. Each round writes a failing test first, makes a real fix, runs the focused test to green, syncs the map copy byte-identical, records the round here, adds a `docs/PROOF-LEDGER.md` row, records proof under `captures/world-audit-pass9/round-NN/`, posts a `FROM: BUCK` `claim holds;` heading, and pushes to `main`.
+- **New in pass 9 vs passes 1 to 8:** every round names a fresh fault and source line not fixed by passes 1 to 8. Some restore guards that were lost in the v794 restore; those guards are newly tested and fixed in files and fields passes 1 to 8 did not touch.
+
+## Round 1 - QualityClient declares panelWidth before placePanel
+
+- **Fault / gap:** QualityClient declared `local function panelWidth` after `placePanel`, so `placePanel` read a nil global when the settings row resized on boot and on camera swaps.
+- **Fix:** Moved `panelWidth` above `placePanel` so the local is in scope before `placePanel` reads it, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round01.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: QualityClient settings-row scope fault; pass 8 round 3 fixed ROW/paintRow order, not panelWidth.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
