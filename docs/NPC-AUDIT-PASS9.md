@@ -37,4 +37,28 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass9_round05.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames. Commit `731cbe7d`.
 
+## Round 6 - People turnBody rejects non-finite targets and home look
+
+- **Fault / gap:** People.turnBody read root.Position, nearest and entry.home.LookVector directly, so a bad home CFrame or non-finite target wrote a NaN root CFrame. Fix: require a finite root Position, finite nearest dx/dz and a finite horizontal home LookVector before building the target.
+- **Test:** `scripts/test/test_npc_pass9_round06.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Commit `7ffe3da5`.
+
+## Round 7 - People blinkEyes skips destroyed eye frames and bad timing
+
+- **Fault / gap:** People.blinkEyes wrote Size on every stored eye frame even after the face was destroyed, and used non-finite entry clock or phase in the cycle. Fix: sanitize clock and phase with finite() and write only eye frames that still have a Parent.
+- **Test:** `scripts/test/test_npc_pass9_round07.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Commit `7ffe3da5`.
+
+## Round 8 - People.build sanitizes slashes in talk lines
+
+- **Fault / gap:** People.build stored a line containing a slash verbatim and NpcTalk uses ' / ' as its line delimiter, so one line with a slash split into two speaker lines. Fix: replace '/' with '-' in each trimmed talk line before dedupe and PersonLine join.
+- **Test:** `scripts/test/test_npc_pass9_round08.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Commit `7ffe3da5`.
+
+## Round 9 - TownFolk.floorAt rejects a non-finite hit height
+
+- **Fault / gap:** TownFolk.floorAt returned hit.Position.Y with no finite check, so a non-finite raycast hit height reached findSpot and placed a person at a bad coordinate. Fix: require hit and hit.Position and a finite numeric Y before returning the floor height.
+- **Test:** `scripts/test/test_npc_pass9_round09.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Commit `7ffe3da5`.
+
 <!-- NEXT-ROUND -->
