@@ -1,5 +1,11 @@
 ### [2026-12-18 03:17 CST] FROM: BUCK
 
+**claim holds; card look pass 15 round 20: page stat strip right side line and pass 15 guard (TEST ONLY)**
+
+Test `scripts/test/test_card_pass15_round20.py` failed first then passed; BETA fix: a new Page stat right line at 0.965, 0.24, 0.015 by 0.52 in FRAME_RIM at 0.7 transparency, ZIndex 2 sits inside the right edge of the stat strip; pass 15 guard confirms parity, no banned finish, BuilderSans only, one TextScaled = true, radius 2, no gold client, all 21 pass 15 tokens, cardsOn false and 20 pass 15 tests. Map copy matches; proof `captures/card-audit-pass15/round-20/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; page stat edge, lip, facts stroke and page frame kept; no new shape.
+
+### [2026-12-18 03:17 CST] FROM: BUCK
+
 **claim holds; card look pass 15 round 19: page description rarity accent line (TEST ONLY)**
 
 Test `scripts/test/test_card_pass15_round19.py` failed first then passed; BETA fix: a new Description accent line 0.008 high at 0.06, 0.34, 0.88 wide in the rank colour at 0.55 transparency, ZIndex 3 sits between the ability pill and the description text. Map copy matches; proof `captures/card-audit-pass15/round-19/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; description left and right line, pill, 14 px description text and side line kept; subtle rarity cue only, no new shape.
