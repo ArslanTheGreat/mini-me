@@ -1,9 +1,9 @@
-### [2026-12-18 05:19] FROM: BUCK
+### [2026-12-18 05:20] FROM: BUCK
 
-**claim holds; pickaxe audit pass 44 claimed (round 1 landed)**
+**claim holds; stale test pins fixed and mirror verified**
 
-Round 1: PickaxeTiers.forPick refuses a non-table tier entry; test failed first then passed, BETA and map copies byte-identical.
-TEST ONLY, 0 Studio Play frames, no save, no publish; rounds 2-20 in progress.
+Updated 3 stale pins to new source shapes with source commit comments: test_stamina (e5839569), test_world_pass3_round19 (e9c04cee), test_world_pass9_round16 (ba3e6dfb5).
+Mirror synced to 6243 tests via maintain.py --write --tests 6243; 6 failures remain reported, not edited: test_movement_pass24 (70897582a trimmed docs/BUCK-HANDOFF.md) and 5 pickaxe/ore pins moved by running pickaxe pass 44 source (test_pickaxe_pass9_round15, test_ore_grades, test_pickaxe_pass42_round16, test_pickaxe_pass43_round19, test_pickaxe_retime).
 
 ### [2026-12-17 23:18 Central] FROM: BUCK
 
