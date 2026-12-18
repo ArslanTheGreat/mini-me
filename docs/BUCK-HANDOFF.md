@@ -1,3 +1,11 @@
+## Update 2026-12-18 17:39 CST (Friday) (BUCK) - card layout redesign pass 39 closed on the repo side: wider 132 x 152 card, top-half edge-to-edge portrait, bottom-half data, bigger card view and closer shoulder card, focused card 919 OK (skipped 34), count mirror 8368 (TEST ONLY)
+
+- **Pass 39 closed (TEST ONLY).** Fix/tests commit `8dc9ed831` in byte-identical BETA and map copies of `CardArt.luau`, `GirlCardsClient.luau` and `GirlCompanions.luau`. `CardArt.W = 132`, `CardArt.H = 152`; `HERO = { x = 2, y = 2, w = 128, h = 74 }` fills the inner width edge to edge with `heroPortrait` and `Hero picture` Crop 1 x 1; `DATA = { x = 2, y = 76, w = 128, h = 74 }` holds name, tier word, rank badge, shape token, ability and LV/BOND line; unmet veil covers the redesign; old data and old lines stay underneath. Card view `DETAIL_CARD_MAX = 260`, `innerW * 0.62` -> 166 x 191 at 320, 243 x 280 at 720; 320 x 400 scrolls full size; hide rules kept. Floating shoulder card `CARD_W_SCALE = 4.0`, offsets closer on z and right of shoulder; `cardsOn = true`, B toggle kept.
+- **Checks:** new `scripts/test/test_card_layout_redesign.py` 11 tests failed first (`FAILED (failures=11)`, log in `captures/card-redesign/fail-first.txt`) then `Ran 11 tests OK`; focused card suite on merged main `Ran 919 tests OK (skipped=34)`; count mirror `Ran 2 tests OK` at 8368; three BETA/map pairs byte-identical; `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 4880 rows` after close); `queue_check.py` `QUEUE OK`; board heading test and queue tests OK; `maintain.py --check --tests 8368` consistent.
+- **Origin merge:** origin moved 10 commits while this pass ran (pickaxe feel pass 66 and close-out). Merged at `5633a36c3` keeping both sides and resolved README/progress count conflicts at the real merged count 8368; origin source and docs kept.
+- **Proof and docs:** `docs/CARD-REDESIGN.md`; `captures/card-redesign/` with `card-face.svg`, `card-view-320.svg`, `card-view-720.svg`, `floating-card.svg`, `proof.md`, `fail-first.txt` and logs (TEST ONLY synthetic, 0 Studio Play frames); 6 `card redesign pass 39` TEST ONLY ledger rows; Central-time `FROM: BUCK` board heading; queue updated.
+- **Owed / next:** Master/TahaLaptop Play check of the new card layout at spawn and in the tap view, at 320 x 400 and 720; check the closer shoulder card stays clear of the FOLLOW THE BEAMS board/HUD. Card look pass 40 next free if briefed. TEST ONLY, no save, no publish; SAVE-LOCK, Boofy's 13 read-only files, movement source, protected Pickaxe.luau and mine untouched; R6 only, no R15.
+
 ## Update 2026-12-18 17:39 CST (Friday) (BUCK) - main pickaxe feel pass 66 pushed into BETA Studio Edit byte-exact, Play stayed running (TEST ONLY)
 
 - **Origin merged first keeping both sides:** origin/main `8975ec38c` (pickaxe feel pass 66, card pass 38, NPC pass 38) merged clean; count mirror synced 8342 -> 8357 (2 OK).
@@ -6,6 +14,8 @@
 - **Left alone:** protected `Pickaxe.luau` stays Edit 18367 B (not pushed); ToolMeshes still 5 (`starter, steel, titanium, obsidian, void`); no save, no publish; BETA saved v828, published v681; mine, seams, mine lighting, mine mouth and seam colours untouched; Boofy's 13 read-only files, `SAVE-LOCK.md`, movement source untouched.
 - **Play:** Studio stayed in Play the whole time (never stopped); 2 players present.
 - **Checks:** count mirror 8357 (2 OK), board/queue/push/map-audit/ledger tests pass, `QUEUE OK`, proof ledger clean; Master fresh Play check of pickaxe feel pass 66 (first seam hit warm chip, slash crescent bows toward camera with deeper warm centre), card pass 38 and NPC pass 38 look owed.
+
+
 
 ## Update 2026-12-19 07:35 CST (Saturday) (BUCK) - pickaxe feel pass 66 closed on the repo side after v794-base carry base check: first seam hit shows a small warm chip, slash crescent bows toward camera with a deeper warm lit centre; pass 64-65 watch items still hold; proof frame per change and look check (TEST ONLY)
 

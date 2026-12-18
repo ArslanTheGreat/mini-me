@@ -773,7 +773,7 @@ local DETAIL_MARGIN = 12
 local DETAIL_PAD = 12
 local DETAIL_HEADER_H = 36
 local DETAIL_GAP = 8
-local DETAIL_CARD_MAX = 192
+local DETAIL_CARD_MAX = 260
 local DETAIL_PAGE_MIN = 280
 local DETAIL_PAGE_MAX = 360
 local detailGirlId = nil
@@ -1405,7 +1405,7 @@ local function detailMetrics(viewW, viewH)
 	local panelW = math.min(DETAIL_MAX_W, math.max(200, viewW - DETAIL_MARGIN * 2))
 	local panelH = math.max(160, math.min(DETAIL_MAX_H, viewH - DETAIL_MARGIN * 2))
 	local innerW = panelW - DETAIL_PAD * 2 - 4
-	local cardW = math.clamp(math.floor(innerW * 0.48), CardArt.W, DETAIL_CARD_MAX)
+	local cardW = math.clamp(math.floor(innerW * 0.62), CardArt.W, DETAIL_CARD_MAX)
 	local cardH = math.floor(cardW * CardArt.H / CardArt.W + 0.5)
 	local pageH = math.min(DETAIL_PAGE_MAX, math.max(DETAIL_PAGE_MIN, math.floor(innerW * 0.85)))
 	local pageY = DETAIL_PAD + cardH + DETAIL_GAP

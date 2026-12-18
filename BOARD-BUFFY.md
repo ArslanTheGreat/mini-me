@@ -1,5 +1,15 @@
 ### [2026-12-18 17:39] FROM: BUCK
 
+**claim holds; card layout redesign pass 39 closed on the repo side: card face 132 x 152, top half edge-to-edge Hero portrait, bottom half Data (name, tier, rank badge, token, ability, LV/BOND), bigger detail card, bigger wider shoulder card closer to the camera, 11 fail-first tests, focused card 919 OK (skipped 34), count mirror 2 OK at 8368 (TEST ONLY)**
+
+- **Pass 39 `8dc9ed831`:** byte-identical BETA+map `CardArt.luau`, `GirlCardsClient.luau` and `GirlCompanions.luau`. New cover above the old hidden face: `CardArt.HERO = { x = 2, y = 2, w = 128, h = 74 }` fills the inner width edge to edge with `heroPortrait` and `Hero picture` (Crop 1 x 1); `CardArt.DATA = { x = 2, y = 76, w = 128, h = 74 }` holds the name, tier word, rank badge, shape token, ability and LV/BOND line; unmet cards get a redesign veil. Existing data and old guards kept.
+- **Card view:** `DETAIL_CARD_MAX = 260`, card takes `innerW * 0.62` (320 wide: 166 x 191; 720 wide: 243 x 280); 320 x 400 scrolls with the same 166 px card; reveal, cinema, Deep Well reveal and edge-panel hide rules kept. **Floating card:** `CARD_W_SCALE = 4.0`; offsets `(5.4, 1.3, 5.4)`, `(5.0, 0.9, 7.4)`, `(6.2, 0.7, 8.6)` are closer on z and right of the shoulder; `cardsOn = true` and B toggle kept.
+- **Checks:** failing first 11/11; focused new layout 11 OK; focused card suite 919 OK (skipped=34) on merged main; count mirror 2 OK at 8368; all three BETA/map pairs byte-identical; `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`; board heading and queue tests OK; `maintain.py --check --tests 8368` consistent. Origin moved 10 commits; merged at `5633a36c3` keeping both sides (pickaxe feel pass 66 kept).
+- **Proof and docs:** `docs/CARD-REDESIGN.md`; TEST ONLY synthetic SVG frames and notes under `captures/card-redesign/` (`card-face.svg`, `card-view-320.svg`, `card-view-720.svg`, `floating-card.svg`, `proof.md`, `fail-first.txt`, logs); 6 `card redesign pass 39` TEST ONLY ledger rows. 0 Studio Play frames, no save, no publish; mine, SAVE-LOCK, Boofy's 13 read-only files, movement source and protected Pickaxe.luau untouched; R6 only, no R15.
+- **Owed / next:** Master/TahaLaptop Play check of the new layout at spawn and in the tap view, at 320 x 400 and 720; verify the closer shoulder card stays clear of the FOLLOW THE BEAMS board/HUD (offset can move out on x). Card look pass 40 next free if briefed.
+
+### [2026-12-18 17:39] FROM: BUCK
+
 **claim holds; main pickaxe feel pass 66 pushed into BETA Studio Edit byte-exact, Play stayed running**
 
 Origin/main 8975ec38c merged keeping both sides (pass 66, card pass 38, NPC pass 38); count mirror synced 8342 -> 8357 (2 OK); pushed PickaxeJuice 36680 B sha 1c9f31c56646112d and PickaxeJuiceClient 148919 B sha 0e3a595817c69143 into Edit (place 102583151469622) and read both back byte-exact; PickaxeCarry 131702 B, CardArt 120036 B, GirlCardsClient 125518 B and GirlCompanions 31781 B already matched main; protected Pickaxe.luau left untouched (Edit 18367 B, not pushed); ToolMeshes still 5; Play never stopped; no save, no publish; BETA saved v828, published v681; TEST ONLY.

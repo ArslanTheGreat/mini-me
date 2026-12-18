@@ -1,9 +1,17 @@
+## Update 2026-12-18 17:39 CST (Friday) (BUCK) - card layout redesign pass 39 closed on the repo side: 132 x 152 card with top-half portrait and bottom-half data, bigger card view, closer wider shoulder card (TEST ONLY)
+
+- **New layout:** `CardArt.draw` adds a cover above the old face: `HERO` at `(2, 2, 128 x 74)` fills top half edge to edge with `heroPortrait` / `Hero picture`; `DATA` at `(2, 76, 128 x 74)` shows name, tier word, rank badge, shape token, ability and LV/BOND line; unmet veil covers it. Detail view: card max 260, `innerW * 0.62` -> 166 x 191 at 320, 243 x 280 at 720; 320 x 400 stays full size and scrolls; hide rules kept. Floating card: `CARD_W_SCALE = 4.0`, offsets closer on z `(5.4, 1.3, 5.4)`, `(5.0, 0.9, 7.4)`, `(6.2, 0.7, 8.6)`; `cardsOn = true`, B toggle kept.
+- **Checks:** failing first 11/11; focused new layout 11 OK; focused card suite 919 OK (skipped=34) on merged main; count mirror 2 OK at 8368; BETA/map pairs identical; proof ledger clean (TEST ONLY 4880 rows after 6 new rows); `QUEUE OK`; `maintain.py --check --tests 8368` consistent. Fix commit `8dc9ed831`; origin 10 commits merged at `5633a36c3` keeping both sides.
+- **Docs and proof:** `docs/CARD-REDESIGN.md`; TEST ONLY synthetic frames under `captures/card-redesign/`; 6 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; mine, SAVE-LOCK, Boofy read-only files, movement and protected Pickaxe.luau untouched. Owed: Master/TahaLaptop Play check of the new layout and shoulder clearance; card look pass 40 next free.
+
 ## Update 2026-12-18 17:39 CST (Friday) (BUCK) - main pickaxe feel pass 66 pushed into BETA Studio Edit byte-exact, Play stayed running (TEST ONLY)
 
 - **Origin merged first keeping both sides:** origin/main `8975ec38c` (pickaxe feel pass 66, card pass 38, NPC pass 38) merged clean; count mirror synced 8342 -> 8357 (2 OK).
 - **Pushed to Edit (place 102583151469622), read back byte-exact:** PickaxeJuice 36680 B sha 1c9f31c56646112d, PickaxeJuiceClient 148919 B sha 0e3a595817c69143. PickaxeCarry 131702 B, CardArt 120036 B, GirlCardsClient 125518 B and GirlCompanions 31781 B already matched main.
 - **Left alone:** protected `Pickaxe.luau` stays Edit 18367 B (not pushed); ToolMeshes still 5; no save, no publish; BETA saved v828, published v681; mine, seams, mine lighting, mine mouth and seam colours untouched; Boofy's 13 read-only files, `SAVE-LOCK.md`, movement source untouched.
 - **Play and checks:** Studio stayed in Play (never stopped), 2 players present; count mirror 8357 (2 OK), board/queue tests pass, `QUEUE OK`, proof ledger clean. Owed: Master fresh Play check of pickaxe feel pass 66, card pass 38 and NPC pass 38 look; HUD `PICK V` badge on tiers 6-8 stays a Boofy read-only fault on `BOARD-BOOFY.md`.
+
+
 
 ## Update 2026-12-19 07:35 CST (Saturday) (BUCK) - pickaxe feel pass 66 closed on the repo side after v794-base carry base check: first seam hit shows a small warm chip, slash crescent bows toward camera with a deeper warm lit centre; pass 64-65 watch items still hold; proof frame per change and look check (TEST ONLY)
 

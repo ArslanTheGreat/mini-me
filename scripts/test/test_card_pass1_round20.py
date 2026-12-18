@@ -46,7 +46,7 @@ class CardPass1Round20(unittest.TestCase):
 
     def test_final_constants_and_map_parity(self) -> None:
         body = read(BETA / "shared" / "CardArt.luau")
-        self.assertIn("CardArt.W = 96\nCardArt.H = 140", body)
+        self.assertIn("CardArt.W = 132\nCardArt.H = 152", body)
         self.assertEqual(body.count("CardArt.PICTURE = { x = 6, y = 40, w = 84, h = 50 }"), 1)
         for gone in ("CardArt.FOOTER", "CardArt.LEVEL"):
             self.assertNotIn(gone, body, "old card row is gone: %s" % gone)

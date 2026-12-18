@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1024" viewBox="0 0 720 1024">
+<rect width="720" height="1024" fill="#1B1816"/>
+<rect x="0" y="0" width="720" height="34" fill="#12100E"/>
+<text x="12" y="22" font-family="Arial, sans-serif" font-size="12" fill="#B9B0A0">TOP BAR (clear)</text>
+<defs><linearGradient id="portraitShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18141A" stop-opacity="0.55"/><stop offset="1" stop-color="#3E6A72" stop-opacity="0.02"/></linearGradient></defs>
+<rect x="150" y="162" width="420" height="700" rx="8" fill="#362F28" stroke="#6E675C" stroke-width="2"/>
+<rect x="152" y="164" width="416" height="32" fill="#2A2420"/>
+<text x="164" y="185" font-family="BuilderSans, Arial, sans-serif" font-size="14" font-weight="700" fill="#FCF8EE">CARD - Mica   (720 wide)</text>
+<g transform="translate(238,210)">
+<rect x="0" y="0" width="243.0" height="279.8181818181818" rx="14.727272727272727" fill="#362F28"/>
+<rect x="3.6818181818181817" y="3.6818181818181817" width="235.63636363636363" height="272.45454545454544" rx="12.886363636363637" fill="#362F28" stroke="#6E675C" stroke-width="3.6818181818181817"/>
+<rect x="3.6818181818181817" y="3.6818181818181817" width="235.63636363636363" height="136.22727272727272" fill="#3E6A72"/>
+<rect x="3.6818181818181817" y="3.6818181818181817" width="235.63636363636363" height="136.22727272727272" fill="url(#portraitShade)"/>
+<rect x="3.6818181818181817" y="125.18181818181817" width="235.63636363636363" height="14.727272727272727" fill="#171310" opacity="0.6"/>
+<g transform="translate(51.54545454545455,18.409090909090907)">
+  <rect x="0" y="0" width="134.38636363636363" height="114.13636363636363" fill="#5C8E96"/>
+  <rect x="14.727272727272727" y="66.27272727272727" width="104.93181818181817" height="44.18181818181818" fill="#6FA4AB"/>
+  <rect x="25.772727272727273" y="25.772727272727273" width="82.8409090909091" height="68.11363636363636" fill="#B98262"/>
+  <path d="M 18.409090909090907 29.454545454545453 Q 66.27272727272727 -3.6818181818181817 114.13636363636363 29.454545454545453 L 114.13636363636363 16.568181818181817 Q 66.27272727272727 -11.045454545454545 18.409090909090907 16.568181818181817 Z" fill="#2E2520"/>
+  <rect x="33.13636363636363" y="18.409090909090907" width="69.95454545454545" height="18.409090909090907" fill="#2E2520"/>
+  <circle cx="46.02272727272727" cy="53.38636363636363" r="4.602272727272727" fill="#221C1E"/>
+  <circle cx="84.68181818181817" cy="53.38636363636363" r="4.602272727272727" fill="#221C1E"/>
+  <rect x="29.454545454545453" y="40.5" width="29.454545454545453" height="3.6818181818181817" fill="#2E2520"/>
+  <rect x="71.79545454545455" y="40.5" width="29.454545454545453" height="3.6818181818181817" fill="#2E2520"/>
+  <rect x="55.22727272727273" y="69.95454545454545" width="14.727272727272727" height="3.6818181818181817" fill="#784A46"/>
+</g>
+<rect x="3.6818181818181817" y="139.9090909090909" width="235.63636363636363" height="136.22727272727272" fill="#1C1916"/>
+<rect x="3.6818181818181817" y="139.9090909090909" width="235.63636363636363" height="3.6818181818181817" fill="#4EDFE6" opacity="0.8"/>
+<text x="22.09090909090909" y="174.88636363636363" font-family="BuilderSans, Arial, sans-serif" font-size="27.613636363636363" font-weight="700" fill="#FCF8EE">Mica</text>
+<text x="22.09090909090909" y="204.3409090909091" font-family="BuilderSans, Arial, sans-serif" font-size="20.25" fill="#4EDFE6">Polished</text>
+<rect x="184.0909090909091" y="147.27272727272725" width="36.81818181818181" height="36.81818181818181" rx="5.5227272727272725" fill="#2A2420" stroke="#4EDFE6" stroke-opacity="0.5" stroke-width="1.8409090909090908"/>
+<text x="202.5" y="174.88636363636363" text-anchor="middle" font-family="BuilderSans, Arial, sans-serif" font-size="22.09090909090909" font-weight="700" fill="#4EDFE6">B</text>
+<circle cx="202.5" cy="193.29545454545453" r="9.204545454545453" fill="#4EDFE6"/>
+<rect x="22.09090909090909" y="209.86363636363635" width="198.8181818181818" height="1.8409090909090908" fill="#6E675C" opacity="0.5"/>
+<text x="22.09090909090909" y="237.47727272727272" font-family="BuilderSans, Arial, sans-serif" font-size="22.09090909090909" font-weight="700" fill="#FCF8EE">Steady Hand</text>
+<text x="22.09090909090909" y="265.09090909090907" font-family="BuilderSans, Arial, sans-serif" font-size="22.09090909090909" font-weight="800" fill="#E0D9CE">LV 4 - BOND 62%</text>
+<text x="7.363636363636363" y="276.1363636363636" font-family="Arial, sans-serif" font-size="7.363636363636363" fill="#FFFFFF" opacity="0.7">TEST ONLY</text>
+</g>
+<rect x="162" y="498" width="396" height="280" rx="8" fill="#2A2420" stroke="#6E675C" stroke-width="1"/>
+<text x="174" y="522" font-family="BuilderSans, Arial, sans-serif" font-size="15" font-weight="700" fill="#F6F0E6">Mica</text>
+<rect x="174" y="556" width="372" height="106" fill="#161311" stroke="#6E675C"/>
+<text x="184" y="578" font-family="BuilderSans, Arial, sans-serif" font-size="12" fill="#F6F0E6">Steady Hand</text>
+<text x="184" y="602" font-family="BuilderSans, Arial, sans-serif" font-size="11" fill="#E0D9CE">the first cut of the day is clean.</text>
+<text x="174" y="686" font-family="BuilderSans, Arial, sans-serif" font-size="11" fill="#4EDFE6">family gem - role trade - Polished</text>
+<text x="174" y="714" font-family="BuilderSans, Arial, sans-serif" font-size="11" fill="#E0D9CE">LV 4 - BOND 62%</text>
+<text x="708" y="1014" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#B9B0A0">TEST ONLY synthetic - 0 Studio Play frames</text>
+</svg>
