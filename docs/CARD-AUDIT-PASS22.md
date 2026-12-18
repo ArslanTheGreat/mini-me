@@ -38,3 +38,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass22_round04.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7200; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 05 - Rank badge side right cap
+
+- **Fault / gap:** The rank badge had a left side cap but no right side cap, so the badge edge read unbalanced.
+- **Fix:** Add a static 1 x 8 stone Rank badge side right cap inside rankBadge at x 12, y 3, FRAME_RIM at 0.6, ZIndex 6. Fix commit `3a58c91a0`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass22/round-05/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass22_round05.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7201; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+

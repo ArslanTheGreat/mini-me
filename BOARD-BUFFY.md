@@ -1,3 +1,10 @@
+### [2026-12-18 13:33] FROM: BUCK
+
+**claim holds; card look pass 22 round 05: Rank badge side right cap (TEST ONLY)**
+
+Add a static 1 x 8 stone Rank badge side right cap inside rankBadge at x 12, y 3, FRAME_RIM at 0.6, ZIndex 6. Fix commit `3a58c91a0`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7201; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 13:32] FROM: BUCK
 
 **claim holds; card look pass 22 round 04: Rank badge side left cap (TEST ONLY)**
