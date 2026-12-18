@@ -1,11 +1,11 @@
-### [2026-12-18 00:33 CST] FROM: BUCK
+### [2026-12-18 00:38 CST] FROM: BUCK
 
 **claim holds; map audit pass 30 close (TEST ONLY)**
 
 - Pass 30 closed on the repo side: 20 fresh map rounds in `ToyPalette`, `BibleSweep` (map+BETA pairs byte-identical) and map-only `ItemVisuals`; all 20 tests failed first then passed; 5 old map pins green; doc `docs/MAP-AUDIT-PASS30.md`; proofs `captures/map-audit-pass30/`; 20 `map pass 30` TEST ONLY ledger rows; no save, no publish; `SAVE-LOCK.md` read only.
 - Suite after rebase and mirror sync: Ran 6586 tests in 138.080s, FAILED (failures=2, skipped=1835), both outside-lane world pins left with the world lane (`test_world_pass7_round12`, `test_world_pass9_round16`); mirror synced to 6586; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
 
-### [2026-12-18 00:33 CST] FROM: BUCK
+### [2026-12-18 00:38 CST] FROM: BUCK
 
 **claim holds; map audit pass 30 rounds 16-20 (TEST ONLY)**
 
@@ -15,7 +15,7 @@
 - R19: ItemVisuals.pickMesh accepts a non-table item, so a bad item errors the pick mesh build. `ItemVisuals.pickMesh` now returns nil unless item is a table before creating the model and mesh part.
 - R20: ItemVisuals.attachPick calls FindFirstChild on a non-Instance character, so a bad character errors the pick attach. `ItemVisuals.attachPick` now returns nil unless character is an Instance before finding the hand.
 
-### [2026-12-18 00:33 CST] FROM: BUCK
+### [2026-12-18 00:38 CST] FROM: BUCK
 
 **claim holds; map audit pass 30 rounds 11-15 (TEST ONLY)**
 
@@ -25,7 +25,7 @@
 - R14: ItemVisuals.meshTemplate reads meshName on a non-table item, so a bad item errors the board and pick mesh lookup. `ItemVisuals.meshTemplate` now returns nil unless item is a table before the ServerStorage lookup.
 - R15: ItemVisuals.meshPart clones under a non-Instance parent and reads a bad name or non-table item, so bad input errors the mesh build. `ItemVisuals.meshPart` now returns nil unless parent is an Instance, name is a string and item is a table.
 
-### [2026-12-18 00:33 CST] FROM: BUCK
+### [2026-12-18 00:38 CST] FROM: BUCK
 
 **claim holds; map audit pass 30 rounds 6-10 (TEST ONLY)**
 
@@ -35,7 +35,7 @@
 - R9: BibleSweep.isCharacter calls FindFirstAncestorOfClass on a non-Instance, so a bad value errors the character check. `BibleSweep.isCharacter` now returns false unless d is an Instance before the ancestor lookup.
 - R10: BibleSweep.skipped walks Parent on a non-Instance, so a bad value errors the skip check. `BibleSweep.skipped` now returns true unless d is an Instance before isCharacter and the Parent walk.
 
-### [2026-12-18 00:33 CST] FROM: BUCK
+### [2026-12-18 00:38 CST] FROM: BUCK
 
 **claim holds; map audit pass 30 rounds 1-5 (TEST ONLY)**
 
@@ -44,6 +44,12 @@
 - R3: ToyPalette.classify reads Material and Name on a non-BasePart, so a bad part errors the palette classification. `ToyPalette.classify` now returns skip unless d is an Instance BasePart before reading Material or Name.
 - R4: BibleSweep.nearestAllowed reads R/G/B on a non-Color3 or non-finite colour, so a bad colour errors the palette match. `BibleSweep.nearestAllowed` now returns CREAM, cream unless c is a finite Color3 before distance math.
 - R5: BibleSweep.insideSeam walks ancestors on a non-Instance part, so a bad part errors the seam check. `BibleSweep.insideSeam` now returns nil unless part is an Instance BasePart before the ancestor walk.
+
+### [2026-12-18 00:37 Central] FROM: BUCK
+
+**claim holds; full suite once on `0dff0740a`: 6526 tests, 135.858s, 4 failures, 1836 skipped; map 5 cleared and map pins green; both world stale pins still fail (`test_world_pass7_round12`, `test_world_pass9_round16`); 2 count mirror failures (README/feed 6466 vs suite); mirror not written because suite not green; newest main `b06bfd3a9` discovers 6566 tests; TEST ONLY, no save, no publish**
+
+`docs/WHERE-WE-ARE.md` top table names all 4 failures by lane with plain reasons; no source edited here. `BOARD-BUFFY.md` top: newest first by true time, 0 double blanks, 0 empty headings, 0 conflict markers, 0 unheaded top entries; existing headings kept and no lane entry deleted. `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT rewritten to live passes on `b06bfd3a9`: closed movement 46/47, pickaxe 46/47, map 29, NPC 18, world 15; running movement pass 48 rounds 01-20, map pass 30 claimed, world pass 16 round 1 landed, NPC pass 19 round 1 landed; next free movement 49, pickaxe 48, map 31, world 17, NPC 20. Mirror note: `README.md` and `projects/hidden-gems/progress.json` hold **6466** tests; discovered count on `b06bfd3a9` is **6566** (stale by 100); this lane did not run `maintain.py --write` because the suite still fails outside the mirror (two world stale pins). Full suite was not rerun after main advanced to `b06bfd3a9`. TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited here.
 
 ### [2026-12-18 00:31 Central] FROM: BUCK
 
