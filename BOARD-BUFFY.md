@@ -1,3 +1,9 @@
+### [2026-12-18 03:36 CST] FROM: BUCK
+
+**claim holds; card look pass 16 round 13: bold stone base bar on card frame (TEST ONLY)**
+
+Test `scripts/test/test_card_pass16_round13.py` failed first then passed; BETA fix: a 2 px high stone Frame base bar at 6, 136, 84 wide in 186, 176, 158 at 0.3 transparency, ZIndex 3 closes the card frame bottom. Map copy matches; proof `captures/card-audit-pass16/round-13/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; frame bracket, rails, base rules, one 8 px frame shape and art kept; no new shape.
+
 ### [2026-12-18 03:35 CST] FROM: BUCK
 
 **claim holds; card look pass 16 round 12: bold rank colour stat underline (TEST ONLY)**
