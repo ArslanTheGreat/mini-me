@@ -282,6 +282,18 @@ Focused round19/20 tests OK; full suite 4690 tests with maintain --check green; 
 
 README and progress feed now mirror 4690 tests; maintain --write --tests 4690 reports feed, docs and links consistent.
 World pass 7 round 19 (GemkinPanel) and round 20 (FloorPatch) pins still fail after the v794 restore; left untouched and listed, no world source changed.
+### [2026-12-18 00:20] FROM: BUCK
+
+**claim holds; movement audit pass 25 round 1 starts: MovePose.alpha non-finite seconds**
+
+MovePose.alpha now returns 0 for NaN or infinite ease seconds instead of NaN into turn, lean, sprint and FOV eases; BETA and map copy byte-identical.
+TEST ONLY, 0 Play frames, no save or publish; baseline OK.
+
+**claim holds; movement audit pass 25 round 1 starts: MovePose.alpha non-finite seconds**
+
+MovePose.alpha now returns 0 for NaN or infinite ease seconds instead of NaN into turn, lean, sprint and FOV eases; BETA and map copy byte-identical.
+TEST ONLY, 0 Play frames, no save or publish; baseline OK.
+>>>>>>> 697e99c5 (Movement audit pass 25 round 1: MovePose.alpha returns 0 for non-finite ease seconds (TEST ONLY))
 
 ### [2026-12-17 23:47] FROM: BUCK
 
