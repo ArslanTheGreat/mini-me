@@ -1,5 +1,11 @@
 ### [2026-12-18 02:23 CST] FROM: BUCK
 
+**claim holds; card look pass 12 round 19: back shadow top line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round19.py` failed first then passed; BETA fix: a quiet 1 px neutral stone Back shadow top line now pairs with the shadow base inside the floating card shadow. Map copy matches; proof `captures/card-audit-pass12/round-19/proof.md`. 0 Studio Play frames; passes 1-11 untouched; card holder, billboard size, trail and B toggle untouched; cardsOn stays false.
+
+### [2026-12-18 02:23 CST] FROM: BUCK
+
 **claim holds; card look pass 12 round 18: page frame bevel (TEST ONLY)**
 
 Test `scripts/test/test_card_pass12_round18.py` failed first then passed; BETA fix: the description page frame now carries the same quiet 62,54,48 to 43,37,33 stone bevel as the card face. Map copy matches; proof `captures/card-audit-pass12/round-18/proof.md`. 0 Studio Play frames; passes 1-11 untouched; one TextScaled = true helper in CardArt kept; one 8 px frame shape kept; title, rarity, text box, art, portraits and companion untouched.
