@@ -1,0 +1,16 @@
+# Card look pass 25 - card face, tap page, edge mount, detail and reveal finish plus odd-data guards (TEST ONLY)
+
+Pass 25 follows pass 24 (`docs/CARD-AUDIT-PASS24.md`) on the floating-cards lane. Every round starts from current main, writes a failing focused test first, applies a real fix, passes the focused test and count mirror, records proof here and under `captures/card-audit-pass25/`, adds one `card look pass 25` ledger row with the fix commit hash, posts a Central-time `FROM: BUCK` claim-holds heading on `BOARD-BUFFY.md`, commits and pushes to `main`.
+
+Pass 25 brief: finish quiet name plate base corners, text box base corners, description foot corners, page title corners, rarity divider caps, edge mount bottom corners, detail title plate rails, reveal name plate side rails and reveal chip rails; then close odd-data gaps around a control-character draw name fallback and an infinite reveal chip viewport width.
+
+Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` untouched, `SAVE-LOCK.md` read only and untouched, Boofy's 13 read-only files untouched, no other lane file touched, no save and no publish, feminine card art left alone (art is parked until Master sends new cards). Static polish rules kept: no tween, no animated finish, no gold, purple or rainbow frame or halo, no distinct frame shape, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours and ink, subtle rank cues only, no placeholder or clipped text; companion card stays hidden by default with B; cards stay readable and bold at 320 px. All rounds TEST ONLY, 0 Studio Play frames.
+
+## Round 01 - Name plate base corner left
+
+- **Fault / gap:** The name plate side lines stopped at y 33 while the base line sat at y 34, leaving a one pixel gap at the bottom left corner.
+- **Fix:** Add a static 1 x 1 stone Name plate base corner left at x 10, y 33, FRAME_RIM at 0.65, ZIndex 4. Fix commit `b24c8c483`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass25/round-01/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass25_round01.py` failed first, then passed; focused card suite `Ran 613 tests OK (skipped=34)`; count mirror 2 OK at 7333; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+

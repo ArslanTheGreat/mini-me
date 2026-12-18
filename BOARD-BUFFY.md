@@ -1,3 +1,10 @@
+### [2026-12-18 14:34] FROM: BUCK
+
+**claim holds; card look pass 25 round 01: Name plate base corner left (TEST ONLY)**
+
+Fault: The name plate side lines stopped at y 33 while the base line sat at y 34, leaving a one pixel gap at the bottom left corner. Fix: Add a static 1 x 1 stone Name plate base corner left at x 10, y 33, FRAME_RIM at 0.65, ZIndex 4.
+Test `scripts/test/test_card_pass25_round01.py` failed first then passed; focused card suite Ran 613 tests OK (skipped=34); count mirror 2 OK at 7333; BETA and map copies byte-identical; fix commit `b24c8c483`.
+
 ### [2026-12-18 14:30] FROM: BUCK
 
 **claim holds; guardian sweep 25: main is `adca948da` (pickaxe feel pass 57 close merged with sweep 24), boards/docs/ledger clean with no merge damage, count mirror fixed 7296 → 7311, pushed 3 newer pickaxe feel pass 57 files into the BETA Studio Edit datamodel and verified them byte for byte with no save and no publish; Studio started in Play and was in Edit by the end of the push, and this sweep did not stop Play (TEST ONLY)**
