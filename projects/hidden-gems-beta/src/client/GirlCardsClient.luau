@@ -990,6 +990,26 @@ cinema.Parent = gui
 local CINEMA_START_W = 150
 local CINEMA_FULL_W = 264
 
+local cinemaMount = Instance.new("Frame")
+cinemaMount.Name = "Reveal mount"
+cinemaMount.AnchorPoint = Vector2.new(0.5, 0.5)
+cinemaMount.Position = UDim2.fromScale(0.5, 0.46)
+cinemaMount.Size = UDim2.new(0, CINEMA_FULL_W + 16, 0, (CINEMA_FULL_W + 16) * CardArt.H / CardArt.W)
+cinemaMount.BackgroundColor3 = Color3.fromRGB(26, 22, 20)
+cinemaMount.BackgroundTransparency = 0.12
+cinemaMount.BorderSizePixel = 0
+cinemaMount.ZIndex = 40
+cinemaMount.Parent = cinema
+local cinemaMountCorner = Instance.new("UICorner")
+cinemaMountCorner.CornerRadius = UDim.new(0, 12)
+cinemaMountCorner.Parent = cinemaMount
+local cinemaMountEdge = Instance.new("UIStroke")
+cinemaMountEdge.Name = "Reveal mount edge"
+cinemaMountEdge.Color = Color3.fromRGB(110, 103, 92)
+cinemaMountEdge.Thickness = 1
+cinemaMountEdge.Transparency = 0.25
+cinemaMountEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+cinemaMountEdge.Parent = cinemaMount
 local cinemaCard = Instance.new("Frame")
 cinemaCard.Name = "Card"
 cinemaCard.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -1184,6 +1204,7 @@ playReveal = function(girlId)
 	syncLayer()
 	cinema.BackgroundTransparency = 0.85
 	cinemaCard.Size = UDim2.new(0, CINEMA_START_W, 0, CINEMA_START_W * CardArt.H / CardArt.W)
+	cinemaMount.Size = UDim2.new(0, CINEMA_START_W + 16, 0, (CINEMA_START_W + 16) * CardArt.H / CardArt.W)
 	local t0 = os.clock()
 	cinemaConn = RunService.Heartbeat:Connect(function()
 		if token ~= cinemaToken then
@@ -1201,6 +1222,7 @@ playReveal = function(girlId)
 		local maxWidth = math.min(CINEMA_FULL_W, math.max(CINEMA_START_W, viewW - 40), math.max(CINEMA_START_W, (viewH - 150) * CardArt.W / CardArt.H))
 		growWidth = math.min(growWidth, maxWidth)
 		cinemaCard.Size = UDim2.new(0, growWidth, 0, growWidth * CardArt.H / CardArt.W)
+		cinemaMount.Size = UDim2.new(0, growWidth + 16, 0, (growWidth + 16) * CardArt.H / CardArt.W)
 		cinema.BackgroundTransparency = 0.85 - 0.7 * grow
 		if t > 3 then
 			endReveal()
