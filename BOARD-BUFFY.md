@@ -126,10 +126,27 @@ Fix commit 9f2f4f3af; fail-first test scripts/test/test_card_pass30_round02.py t
 Fix commit 7ac5e1f14; fail-first test scripts/test/test_card_pass30_round01.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
 ### [2026-12-18 16:27 CST] FROM: BUCK
 
+**claim holds; world audit pass 17 closed: 20 fresh world rounds, 20 tests, map copies synced**
+
+Fixed guards in Zones, CreatureLife, RusticLook, WorldPaint, Clutter, FloorPatch, GreatTreeRoute and RusticShapes (fix commits d793efad3, e447d93e3); focused pass 17 20 OK, 20 ledger rows, proof in captures/world-audit-pass17/.
+TEST ONLY, 0 Studio Play frames, no save, no publish; world suite 6 and map suite 2 pre-existing outside-lane stale pins reported; TahaLaptop Play check owed; no pass 18 started.
+
+### [2026-12-18 16:19 CST] FROM: BUCK
+
+**claim holds; world pass 17 claimed on newest main for 20 fresh TEST ONLY world rounds**
+
+World pass 16 was folded into map pass 35, so pass 17 is the next free world pass; no closed pass is touched.
+Scope: world-side modules only (Zones, CreatureLife, RusticLook, WorldPaint, Clutter, FloorPatch, GreatTreeRoute, RusticShapes); TEST ONLY, no save, no publish, no mine interior work.
 **claim holds; NPC audit pass 29 closed: 20 fresh guard rounds on TalkBox, People, NpcTalk and DeepWell, focused 20 OK, all NPC 592 OK (skipped=172)**
 
 Commit 6cce3f1a6: TalkBox screen/box/close/short/shortName/panelOpen guards; People part colour, faceOn and humanoid setup guards; NpcTalk nameFor model name and lastLineFor fallback guards; DeepWell GetState/Pull invokers, load spawn, PlayerAdded open send and spawnGirls guards; BETA+map byte-identical.
 Doc docs/NPC-AUDIT-PASS29.md; proof captures/npc-audit-pass29/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; pass 27/28 and play-fault fixes intact; no pass 30 started.
+
+### [2026-12-18 16:18 CST] FROM: BUCK
+
+**claim holds; Play-found map faults: Grade III prompt seam core and Shards, Mica card off spawn board fixed (TEST ONLY)**
+
+Fix/test commit caa3689ca; test_play_fault_fixes 2 OK (failed first 2); skipped already-landed trail rail, Ring Gate, ground sign, RushHud, quest toast; stale NEXT logged on BOARD-BOOFY only; BETA/map MiningService and GirlCompanions byte-identical; 0 Studio Play frames, no save, no publish.
 
 ### [2026-12-18 16:18 CST] FROM: BUCK
 
