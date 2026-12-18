@@ -142,6 +142,10 @@ end
 
 -- Pickaxe feel pass 1: a finite positive timer from CONFIG, or the fallback when the value is bad.
 function PickaxeJuice.linger(name: string, fallback: number): number
+	-- Pass 25 round 1: a non-string name must not index CONFIG with a NaN or table key.
+	if type(name) ~= "string" then
+		return fallback
+	end
 	local value = tonumber(PickaxeJuice.CONFIG[name])
 	if not value or value ~= value or value <= 0 or math.abs(value) == math.huge then
 		return fallback
