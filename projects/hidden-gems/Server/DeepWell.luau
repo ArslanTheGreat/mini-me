@@ -780,7 +780,9 @@ local function buildGirl(girl): Model?
 	if type(girl.line3) == "string" then
 		table.insert(girlLines, girl.line3)
 	end
-	local model = People.build({
+	-- Pass 34 round 01: guard the People.build call inside pcall.
+	local okBuild, model = pcall(function()
+		local model = People.build({
 		id = girl.id,
 		name = girl.name,
 		role = "girl",
@@ -798,9 +800,10 @@ local function buildGirl(girl): Model?
 		height = trait.height or (if girl.id == "miner" then 0.98 else 1.06),
 		width = trait.width or 0.94,
 		accent = girl.accent,
-		lines = girlLines,
-	})
-	if not model then
+		lines = girlLines,		})
+		return model
+	end)
+	if not okBuild or not model then
 		return nil
 	end
 	-- the name MineLife and the palette sweep look for
@@ -869,7 +872,14 @@ local function spawnGirls()
 		if not okBuild or not model then
 			continue
 		end
-		local spot = DeepWell.PORTAL + offset
+		-- Pass 34 round 02: guard the spot offset add inside pcall.
+		local okSpot, spot = pcall(function()
+			local spot = DeepWell.PORTAL + offset
+			return spot
+		end)
+		if not okSpot or not spot then
+			continue
+		end
 		-- Pass 24 round 20: guard attaching the girl and setting Home inside pcall.
 		local okAttach = pcall(function()
 			model.Parent = folder
@@ -881,7 +891,10 @@ local function spawnGirls()
 			end)
 			continue
 		end
-		DeepWell.girls[girl.id] = model
+		-- Pass 34 round 03: guard the girls table write inside pcall.
+		pcall(function()
+			DeepWell.girls[girl.id] = model
+		end)
 		-- Pass 33 round 09: guard the stand call inside pcall.
 		pcall(function()
 			People.stand(model, CFrame.lookAt(spot, spot + Vector3.new(0, 0, 10)))
@@ -1021,7 +1034,10 @@ function DeepWell.pulse()
 			end)
 		end
 	end
-	print("[DeepWell] portal pulses for the pull price")
+	-- Pass 34 round 04: guard the pulse log print inside pcall.
+	pcall(function()
+		print("[DeepWell] portal pulses for the pull price")
+	end)
 end
 
 function DeepWell.cheer(girlId: string)

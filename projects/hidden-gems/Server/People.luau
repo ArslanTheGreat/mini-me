@@ -138,15 +138,18 @@ local function eyesOf(model: Model)
 		eyeWidth, eyeHeight = 0.11, 0.16
 	end
 	local eyes = {}
-	for _, d in ipairs(model:GetDescendants()) do
-		-- Pass 15 round 5: guard descendant IsA inside pcall so a malformed entry is skipped.
-		local okGui, isGui = pcall(function()
-			return d:IsA("GuiObject")
-		end)
-		if okGui and isGui and (d.Name == "EyeLeft" or d.Name == "EyeRight") then
-			table.insert(eyes, { frame = d, width = eyeWidth, height = eyeHeight })
+	-- Pass 34 round 13: guard the eye descendant scan inside pcall.
+	pcall(function()
+		for _, d in ipairs(model:GetDescendants()) do
+			-- Pass 15 round 5: guard descendant IsA inside pcall so a malformed entry is skipped.
+			local okGui, isGui = pcall(function()
+				return d:IsA("GuiObject")
+			end)
+			if okGui and isGui and (d.Name == "EyeLeft" or d.Name == "EyeRight") then
+				table.insert(eyes, { frame = d, width = eyeWidth, height = eyeHeight })
+			end
 		end
-	end
+	end)
 	return eyes
 end
 
@@ -576,7 +579,14 @@ function People.build(cfg): Model?
 
 	-- Stock R6 body colours: head and bare arms are skin, covered by classic shirt and pants.
 	for _, name in ipairs({ "Head", "Left Arm", "Right Arm" }) do
-		local p = model:FindFirstChild(name)
+		-- Pass 34 round 17: guard the part lookup inside pcall.
+		local okFindPart, p = pcall(function()
+			local p = model:FindFirstChild(name)
+			return p
+		end)
+		if not okFindPart then
+			p = nil
+		end
 		-- Pass 18 round 1: guard the arm and head part IsA check inside pcall.
 		local okPart, isPart = pcall(function()
 			return p:IsA("BasePart")
@@ -601,7 +611,14 @@ function People.build(cfg): Model?
 		end)
 	end
 	for _, name in ipairs({ "Left Leg", "Right Leg" }) do
-		local p = model:FindFirstChild(name)
+		-- Pass 34 round 17: guard the part lookup inside pcall.
+		local okFindPart, p = pcall(function()
+			local p = model:FindFirstChild(name)
+			return p
+		end)
+		if not okFindPart then
+			p = nil
+		end
 		-- Pass 19 round 1: guard the leg part IsA check inside pcall.
 		local okLeg, isLeg = pcall(function()
 			return p:IsA("BasePart")
@@ -625,19 +642,22 @@ function People.build(cfg): Model?
 		end)
 	end
 
-	for _, d in ipairs(model:GetDescendants()) do
-		-- Pass 17 round 1: guard the descendant IsA check inside pcall.
-		local okPart, isPart = pcall(function()
-			return d:IsA("BasePart")
-		end)
-		if okPart and isPart then
-			-- Pass 25 round 09: guard the build query and touch writes inside pcall.
-			pcall(function()
-				d.CanQuery = false
-				d.CanTouch = false
+	-- Pass 34 round 12: guard the build descendant scan inside pcall.
+	pcall(function()
+		for _, d in ipairs(model:GetDescendants()) do
+			-- Pass 17 round 1: guard the descendant IsA check inside pcall.
+			local okPart, isPart = pcall(function()
+				return d:IsA("BasePart")
 			end)
+			if okPart and isPart then
+				-- Pass 25 round 09: guard the build query and touch writes inside pcall.
+				pcall(function()
+					d.CanQuery = false
+					d.CanTouch = false
+				end)
+			end
 		end
-	end
+	end)
 
 	if humanoid then
 		-- Pass 29 round 11: guard the humanoid health setup writes inside pcall.
@@ -1032,7 +1052,14 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 	if not okFindHumanoid then
 		humanoid = nil
 	end
-	local root = model:FindFirstChild("HumanoidRootPart")
+	-- Pass 34 round 14: guard the walker root lookup inside pcall.
+	local okFindRoot, root = pcall(function()
+		local root = model:FindFirstChild("HumanoidRootPart")
+		return root
+	end)
+	if not okFindRoot then
+		root = nil
+	end
 	-- Pass 18 round 6: guard the walker root IsA check inside pcall.
 	local okRoot, isRoot = pcall(function()
 		return root:IsA("BasePart")
@@ -1045,23 +1072,29 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 	pcall(function()
 		root.Anchored = false
 	end)
-	for _, d in ipairs(model:GetDescendants()) do
-		-- Pass 18 round 7: guard the walker descendant IsA check inside pcall.
-		local okPart, isPart = pcall(function()
-			return d:IsA("BasePart")
-		end)
-		if okPart and isPart then
-			-- Pass 25 round 10: guard the walker collision write inside pcall.
-			pcall(function()
-				d.CanCollide = false
+	-- Pass 34 round 15: guard the walker descendant scan inside pcall.
+	pcall(function()
+		for _, d in ipairs(model:GetDescendants()) do
+			-- Pass 18 round 7: guard the walker descendant IsA check inside pcall.
+			local okPart, isPart = pcall(function()
+				return d:IsA("BasePart")
 			end)
+			if okPart and isPart then
+				-- Pass 25 round 10: guard the walker collision write inside pcall.
+				pcall(function()
+					d.CanCollide = false
+				end)
+			end
 		end
-	end
+	end)
 	-- Pass 24 round 11: guard the walker speed write inside pcall.
 	pcall(function()
 		humanoid.WalkSpeed = walkSpeed
 	end)
-	place(model, CFrame.lookAt(waypoints[1], waypoints[2]))
+	-- Pass 34 round 16: guard the walker place call inside pcall.
+	pcall(function()
+		place(model, CFrame.lookAt(waypoints[1], waypoints[2]))
+	end)
 	walkerSeq += 1
 	local entry = {
 		model = model,

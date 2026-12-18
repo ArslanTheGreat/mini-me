@@ -1,0 +1,10 @@
+{
+ "pass": 21,
+ "round": 6,
+ "kind": "TEST ONLY",
+ "commit": "cca737b10",
+ "test": "scripts/test/test_world_pass21_round06.py",
+ "fix": {
+  "Clutter.queueRail Multiplied cf with no guard, so a non-CFrame errored the queue rail build.": "Clutter.queueRail Returns unless cf is a CFrame."
+ }
+}
