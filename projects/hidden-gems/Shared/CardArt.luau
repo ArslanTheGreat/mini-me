@@ -1675,6 +1675,12 @@ function CardArt.page(parent, g, opts)
 	local statLip = frame(statStrip, "Page stat lip", UDim2.fromScale(0.04, 0.74), UDim2.fromScale(0.92, 0.08), Color3.fromRGB(186, 176, 158))
 	statLip.BackgroundTransparency = 0.55
 	statLip.ZIndex = 3
+	local statLipCapLeft = frame(statStrip, "Page stat lip cap left", UDim2.fromScale(0.03, 0.72), UDim2.fromScale(0.015, 0.12), Color3.fromRGB(186, 176, 158))
+	statLipCapLeft.BackgroundTransparency = 0.55
+	statLipCapLeft.ZIndex = 3
+	local statLipCapRight = frame(statStrip, "Page stat lip cap right", UDim2.fromScale(0.955, 0.72), UDim2.fromScale(0.015, 0.12), Color3.fromRGB(186, 176, 158))
+	statLipCapRight.BackgroundTransparency = 0.55
+	statLipCapRight.ZIndex = 3
 	local statRight = frame(statStrip, "Page stat right", UDim2.fromScale(0.965, 0.24), UDim2.fromScale(0.015, 0.52), FRAME_RIM)
 	statRight.BackgroundTransparency = 0.7
 	statRight.ZIndex = 2
