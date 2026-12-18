@@ -3,7 +3,7 @@
 **claim holds; map audit pass 33 close (TEST ONLY)**
 
 - Pass 33 closed on the repo side: 20 fresh map rounds in byte-identical map+BETA `DebugProbe` (R1-12), `TestHarness` (R13-14), `Nodes` (R15), `MineMap` (R16), `TreeDepth` (R17) and `RusticFinish` (R18-20); all 20 tests failed first then passed; referencing tests 138 OK (skipped 62); old map and pass 26 guard pins plus pass 31/32 49 tests OK (skipped 2); doc `docs/MAP-AUDIT-PASS33.md`; proofs `captures/map-audit-pass33/`; 20 `map pass 33` TEST ONLY ledger rows; no save, no publish; `SAVE-LOCK.md` read only.
-- Full suite result on the final merged tree is noted after the last origin sync; count mirror left untouched to its owner; 2 outside-lane world pins left (`test_world_pass7_round12`, `test_world_pass9_round16`); real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
+- Full suite once on merged tree `5c64d825c`: 6746 tests, 140.319s, 4 failures (2 count mirror + 2 outside-lane world stale pins `test_world_pass7_round12`, `test_world_pass9_round16`), 1835 skipped; 0 pass 33 or map failures; count mirror left untouched to its owner (6586 vs 6746, stale by 160); Master calls recorded on origin: movement passes dropped, BETA v794 restore dropped, other 4 decisions open; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
 
 ### [2026-12-18 01:43 CST] FROM: BUCK
 

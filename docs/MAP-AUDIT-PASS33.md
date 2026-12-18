@@ -36,7 +36,7 @@ The 5 old map-lane pins listed in `docs/WHERE-WE-ARE.md` stay green: `test_map_p
 - All 20 focused pass 33 tests failed first (`Ran 20 tests in 0.004s`, `FAILED (failures=20)`) and passed after the fixes (`Ran 20 tests in 0.002s`, `OK`).
 - Files changed: `DebugProbe.luau` (map and BETA copies byte-identical, R1-R12), `TestHarness.luau` (map and BETA copies byte-identical, R13-R14), `Nodes.luau` (map and BETA copies byte-identical, R15), `MineMap.luau` (map and BETA copies byte-identical, R16), `TreeDepth.luau` (map and BETA copies byte-identical, R17) and `RusticFinish.luau` (map and BETA copies byte-identical, R18-R20). No HUD, lighting, movement, pickaxe, Boofy read-only or protected `Pickaxe.luau` files were touched; `SAVE-LOCK.md` read only.
 - Map in play judgement: the quest board, quest notice, left tracker and HUD at 320 px remain on the walk-around checklist; this pass changed only map server guards, with no visual or layout change. Lighting stays dim and hazy; no lighting pass was run. The walk-around itself is still owed as real Studio Play proof.
-- Full suite result on the final merged tree is noted below after the last origin sync. The count mirror and the 2 outside-lane world stale pins are left to their owners and are not edited by pass 33.
+- Full suite once on merged tree `5c64d825c` (pass 33 close + Master call + pickaxe pass 50 refresh): discovered **6746** tests; `Ran 6746 tests in 140.319s`, `FAILED (failures=4, skipped=1835)`. **0 pass 33 or map failures.** The 4 failures are 2 count-mirror tests (`test_count_mirror.py::test_feed_mirrors_the_real_suite`, `test_readme_mirrors_the_real_suite`; `README.md` and `projects/hidden-gems/progress.json` hold 6586 while the suite holds 6746, stale by 160) and 2 outside-lane world stale pins (`test_world_pass7_round12.py::test_ground_ray_flags_present`, `test_world_pass9_round16.py::test_stop_walk_and_watch_save_fallback_18`). The count mirror and the 2 world pins are left to their owners and were not edited by pass 33.
 - Proofs are under `captures/map-audit-pass33/README.md` and `round-01..20/proof.md`; 20 `map pass 33` TEST ONLY ledger rows sit before pass 32; five Central-time `FROM: BUCK` claim-holds headings are on `BOARD-BUFFY.md`. `README.md` and `projects/hidden-gems/progress.json` count mirror were not edited; they stay with their owner.
 
 ## Open items
@@ -45,6 +45,7 @@ The 5 old map-lane pins listed in `docs/WHERE-WE-ARE.md` stay green: `test_map_p
 - The 2 outside-lane world stale pins `test_world_pass7_round12` and `test_world_pass9_round16` stay with the world lane.
 - The count mirror stays with its owner; pass 33 added 20 tests and did not edit `README.md` or `projects/hidden-gems/progress.json`.
 - Lighting stays dim and hazy; do not resume lighting passes.
+- Master calls recorded on origin: movement passes are dropped and BETA v794 restore is dropped (stay on v828); the other 4 Master decisions stay open (`SAVE-LOCK.md` PUBLISHED line, leftover temp workflows, `14fa9a75` edits to Boofy read-only files, protected `Pickaxe.luau`).
 
 ## Round log
 
