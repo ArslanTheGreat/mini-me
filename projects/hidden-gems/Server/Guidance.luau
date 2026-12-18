@@ -96,30 +96,11 @@ local DAILY = {
 	{ key = "sweep", title = "CLEAR A WHOLE TIER", goal = 1, reward = 60, period = 30 * 60 },
 }
 
--- Map places carry HG_Beta_PlaceInfo.MapKey; BETA has no MapKey so it keeps its own spots.
-local placeInfo = game:GetService("ReplicatedStorage"):FindFirstChild("HG_Beta_PlaceInfo")
-local mapKeyValue = placeInfo and placeInfo:FindFirstChild("MapKey")
-local MAP_KEY = if mapKeyValue and mapKeyValue:IsA("StringValue") then mapKeyValue.Value else "BETA"
-local IS_LM = MAP_KEY == "LostMeridian" or game.PlaceId == 86033568702773
-local IS_HL = MAP_KEY == "HollowLanterns" or game.PlaceId == 107283362385679
-local SPAWN = if IS_LM then Vector3.new(0, 3, 2) elseif IS_HL then Vector3.new(0, 3, 10) else Vector3.new(4000, 0, 812)
-local DARK_SPOT = if IS_LM then Vector3.new(70, -216, -640) elseif IS_HL then Vector3.new(-250, -279, -760) else Vector3.new(4360, -73, 1010)
-local WELL_SPOT = if IS_LM then Vector3.new(-22, -29.8, -171) elseif IS_HL then Vector3.new(0, 5, 10) else Vector3.new(4240, 6, 800)
+local SPAWN = Vector3.new(4000, 0, 812)
+local DARK_SPOT = Vector3.new(4360, -73, 1010)
+local WELL_SPOT = Vector3.new(4240, 6, 800)
 local CORE_SPOT = Vector3.new(4006, 2.5, 813.2)
 local BENCH_SPOT = Vector3.new(4148, 5.4, 764)
-
--- Lost Meridian quest wording from map audit round 2.
-if IS_LM then
-	for _, step in ipairs(STEPS) do
-		if step.key == "dark_tier" then
-			step.title = "GO DOWN TO THE SUNKEN SHRINE"
-			step.line = "Follow the violet beam through the Tide Vault and down the shaft."
-			step.where = "THE SUNKEN SHRINE"
-		elseif step.key == "first_girl" then
-			step.line = "Stand at the Deep Well in the Tide Vault and pull. She fights beside you."
-		end
-	end
-end
 
 local state = {}   -- player -> one record of counts and step
 local prompts = {} -- every quest giver's prompt
@@ -426,7 +407,7 @@ end
 
 -- ---------------------------------------------------------------- targets
 local function seamSpot(player: Player): Vector3
-	local nodes = workspace:FindFirstChild("BETA_Nodes") or workspace:FindFirstChild("HG_Ores")
+	local nodes = workspace:FindFirstChild("BETA_Nodes")
 	local ch = player.Character
 	local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
 	if not (root and root:IsA("BasePart")) then root = nil end
@@ -452,9 +433,6 @@ local function seamSpot(player: Player): Vector3
 			end
 		end
 	end
-	if IS_LM then
-		return best or Vector3.new(40, 4, -15)
-	end
 	return best or SPAWN + Vector3.new(0, 0, 4)
 end
 
@@ -474,9 +452,6 @@ local function starterSpot(): Vector3
 			return pos
 		end
 	end
-	if IS_LM or IS_HL then
-		return SPAWN + Vector3.new(0, 0, 4)
-	end
 	return Vector3.new(4006, 2, 812)
 end
 
@@ -492,9 +467,6 @@ local function coreSpot(): Vector3
 			return pos
 		end
 	end
-	if IS_LM or IS_HL then
-		return SPAWN + Vector3.new(0, 0, 4)
-	end
 	return CORE_SPOT
 end
 
@@ -506,9 +478,6 @@ local function benchSpot(): Vector3
 		if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
 			return pos
 		end
-	end
-	if IS_LM or IS_HL then
-		return SPAWN + Vector3.new(0, 0, 4)
 	end
 	return BENCH_SPOT
 end
@@ -793,7 +762,6 @@ function Guidance.accept(player: Player)
 		return false
 	end
 	if s.accepted then
-		-- Pass 18 round 14: the starter step is active from spawn; pressing a giver says it is already active.
 		if step.key == "first_seam" and not (s.awarded[1] == true) then
 			player:SetAttribute("BETA_Toast", "Quest already active: " .. tostring(step.title))
 			player:SetAttribute("BETA_ToastAt", os.clock())
@@ -967,8 +935,7 @@ local function payDaily(player: Player)
 	local paid = false
 	local well = deepWell()
 	if not well then
-		-- Pass 6 round 15: no well means no payout yet; leave every completed slot unpaid so the next
-		-- tick with a well pays it once.
+		-- no well means no payout yet; leave completed slots unpaid so the next tick pays once.
 		return
 	end
 	for index, task in ipairs(DAILY) do
@@ -995,7 +962,8 @@ end
 
 -- ---------------------------------------------------------------- quest givers
 local function attach(inst: Instance?, label: string)
-	if not inst then
+	-- Pass 12 round 14: reject a non-Instance target before reading children.
+	if not inst or typeof(inst) ~= "Instance" then
 		return nil
 	end
 	local prompt = nil
@@ -1038,10 +1006,11 @@ local function attach(inst: Instance?, label: string)
 	prompt.ObjectText = label
 	prompt.HoldDuration = 0
 	prompt.MaxActivationDistance = 9
+	-- Pass 19 round 18: outrank NpcTalk's default-priority Talk prompt so E opens Accept quest first.
+	prompt.Priority = 10
 	prompt.RequiresLineOfSight = false
 	prompt.KeyboardKeyCode = Enum.KeyCode.G
 	prompt.Enabled = false
-	prompt.Priority = 10
 	prompt.Parent = inst
 	wired[prompt] = true
 	prompt.Triggered:Connect(function(player)
@@ -1054,7 +1023,8 @@ local function attach(inst: Instance?, label: string)
 end
 
 local function bodyOf(model: Instance?): Instance?
-	if not model then
+	-- Pass 12 round 15: reject a non-Instance model before IsA.
+	if not model or typeof(model) ~= "Instance" then
 		return nil
 	end
 	if model:IsA("BasePart") then
@@ -1169,8 +1139,7 @@ local function tick()
 			end
 		end
 		if rootY and rootY < -55 then
-			-- Pass 5 round 18: only count the dark tier while its step is accepted, so a player who
-			-- went down early does not finish the step the moment they accept it.
+			-- only count the dark tier while its step is accepted, so an early descent does not finish it on accept.
 			local step = STEPS[s.step]
 			if step and step.key == "dark_tier" and s.accepted and s.dark < 1 then
 				s.dark = 1

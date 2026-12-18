@@ -962,7 +962,8 @@ end
 
 -- ---------------------------------------------------------------- quest givers
 local function attach(inst: Instance?, label: string)
-	if not inst then
+	-- Pass 12 round 14: reject a non-Instance target before reading children.
+	if not inst or typeof(inst) ~= "Instance" then
 		return nil
 	end
 	local prompt = nil
@@ -1022,7 +1023,8 @@ local function attach(inst: Instance?, label: string)
 end
 
 local function bodyOf(model: Instance?): Instance?
-	if not model then
+	-- Pass 12 round 15: reject a non-Instance model before IsA.
+	if not model or typeof(model) ~= "Instance" then
 		return nil
 	end
 	if model:IsA("BasePart") then

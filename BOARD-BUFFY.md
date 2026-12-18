@@ -1,3 +1,9 @@
+### [2026-12-18 03:33] FROM: BUCK
+
+**claim holds; NPC audit pass 12 rounds 11-15: TalkBox viewport, walk restore and remote guards, Guidance Instance guards (TEST ONLY)**
+
+viewport reads ViewportSize in pcall, giveWalkBack skips non-finite savedWalk, bindRemote guards IsA; Guidance.attach and bodyOf reject non-Instance targets; map copies synced.
+Tests round 11-15 failed first then passed; TEST ONLY, 0 Studio Play frames.
 ### [2026-12-17 21:25] FROM: BUCK
 
 **claim holds; movement audit pass 33 rounds 10-12, 15 and 20: landing strings, gale seconds and landing height guards (TEST ONLY)**
