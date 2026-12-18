@@ -1,5 +1,11 @@
 ### [2026-12-18 15:13] FROM: BUCK
 
+**claim holds; card look pass 27 round 20: Chip control fallback guard**
+
+TEST ONLY, 0 Studio Play frames; fix 803e0627c; focused card Ran 675 tests OK (skipped=34); count mirror 2 OK at 7480.
+
+### [2026-12-18 15:13] FROM: BUCK
+
 **claim holds; card look pass 27 round 19: Reveal chip side rail right**
 
 TEST ONLY, 0 Studio Play frames; fix c007f5d50; focused card Ran 673 tests OK (skipped=34); count mirror 2 OK at 7478.

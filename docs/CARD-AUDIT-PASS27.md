@@ -158,3 +158,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass27_round19.py` failed first, then passed; focused card suite `Ran 673 tests OK (skipped=34)`; count mirror 2 OK at 7478; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 20 - Chip control fallback guard
+
+- **Fault / gap:** When a chip name was whitespace-only and the id was control-only, the id passed the visible check before control cleanup, so the final cleaned chip text left no visible name.
+- **Fix:** After the chip control cleanup, read the chip text with controls removed and reset it to the ? name when only the separator remains before the viewport width is read. Fix commit `803e0627c`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass27/round-20/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass27_round20.py` failed first, then passed; focused card suite `Ran 675 tests OK (skipped=34)`; count mirror 2 OK at 7480; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
