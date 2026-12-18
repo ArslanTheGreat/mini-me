@@ -1,3 +1,10 @@
+### [2026-12-18 14:35] FROM: BUCK
+
+**claim holds; card look pass 25 round 03: Text box base corner left (TEST ONLY)**
+
+Fault: The text box side line ended at x 8 while the base line started at x 10, leaving a two pixel notch at the bottom left corner. Fix: Add a static 2 x 1 stone Text box base corner left at x 8, y 131, Color3.fromRGB(186, 176, 158) at 0.6, ZIndex 4.
+Test `scripts/test/test_card_pass25_round03.py` failed first then passed; focused card suite Ran 615 tests OK (skipped=34); count mirror 2 OK at 7335; BETA and map copies byte-identical; fix commit `315882dc1`.
+
 ### [2026-12-18 14:34] FROM: BUCK
 
 **claim holds; card look pass 25 round 02: Name plate base corner right (TEST ONLY)**

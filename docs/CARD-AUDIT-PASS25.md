@@ -22,3 +22,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass25_round02.py` failed first, then passed; focused card suite `Ran 614 tests OK (skipped=34)`; count mirror 2 OK at 7334; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 03 - Text box base corner left
+
+- **Fault / gap:** The text box side line ended at x 8 while the base line started at x 10, leaving a two pixel notch at the bottom left corner.
+- **Fix:** Add a static 2 x 1 stone Text box base corner left at x 8, y 131, Color3.fromRGB(186, 176, 158) at 0.6, ZIndex 4. Fix commit `315882dc1`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass25/round-03/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass25_round03.py` failed first, then passed; focused card suite `Ran 615 tests OK (skipped=34)`; count mirror 2 OK at 7335; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
