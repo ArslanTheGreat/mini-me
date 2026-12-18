@@ -1,0 +1,12 @@
+{
+  "pass": 36,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "fix_commit": "a3bbe152",
+  "renumber_note": "Pass 35 was claimed by another lane (7598154c) while this cycle ran; this cycle is pass 36 and did not overwrite pass 35.",
+  "focused_pass36": "20 tests OK",
+  "focused_pickaxe_suite": "1065 tests OK (skipped=211)",
+  "proof_ledger": "PLAY FRAME 0, PC ONLY 4, TEST ONLY 2366",
+  "full_suite": "5428 tests FAILED (failures=57, skipped=1584), no pass 36 failure"
+}

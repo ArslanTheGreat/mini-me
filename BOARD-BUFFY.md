@@ -1,3 +1,130 @@
+### [2026-12-18 03:30] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 close: 20 rounds, config, camera, root and Instance guards, proofs and ledger (TEST ONLY)**
+
+Pass 35 round 1 was claimed by another lane on newest main while this cycle ran, so this cycle renumbered from pass 35 to pass 36 and did not overwrite pass 35. 20 fresh rounds: focused pass 36 20 OK; focused pickaxe suite 1065 tests OK; map copies byte-identical; 0 Studio Play frames.
+Commit a3bbe152 holds the tests, seven BETA sources, seven map copies; close-out commit on top holds proofs, ledger and docs.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 01: PickaxeJuiceClient.slash cfgNum refuses non-number slash shape config (TEST ONLY)**
+
+cfgNum now returns the fallback before tonumber when the raw value is not a number or string. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 02: PickaxeJuiceClient banner reads refuse a non-Instance CurrentCamera (TEST ONLY)**
+
+Both helpers clear a non-Instance CurrentCamera to nil before reading ViewportSize or connecting the signal. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 03: PickaxeSwing.play refuses a non-number dt before tonumber (TEST ONLY)**
+
+The loop resets a non-number, non-string dt to 0 before the existing tonumber and NaN guard. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 04: ToolInput.hookTool refuses a non-Instance tool (TEST ONLY)**
+
+hookTool returns early when the tool is not an Instance. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 05: PickaxeCarry.motionNow turn and pivot config reads refuse non-number values (TEST ONLY)**
+
+Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 06: PickaxeCarry.feelPose idle, walk and sprint config reads refuse non-number values (TEST ONLY)**
+
+Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 07: PickaxeCarry.feelPose air, lean and push config reads refuse non-number values (TEST ONLY)**
+
+Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 08: PickaxeCarry.feelPose strafe and idle drift config reads refuse non-number values (TEST ONLY)**
+
+Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 09: PhysicalMining.spawnCore revealSeconds refuses a non-number config value (TEST ONLY)**
+
+spawnCore clears a non-number, non-string revealSeconds to nil before the existing tonumber read so 6 applies. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 10: PhysicalMining.spawnCore coreSeconds refuses a non-number config value (TEST ONLY)**
+
+spawnCore clears a non-number, non-string coreSeconds to nil before the existing tonumber read so 60 applies. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 11: PhysicalMining.ensureStarterRock refuses malformed tutorial config (TEST ONLY)**
+
+ensureStarterRock clears a non-table Config.nodes or tutorial and a non-number, non-string regrow before the existing configured line. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 12: PhysicalMining.popCore refuses a non-table Config.nodes (TEST ONLY)**
+
+popCore clears a non-table Config.nodes to nil and checks Config.nodes before indexing. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 13: MineLife.startBatBites refuses a non-BasePart root (TEST ONLY)**
+
+startBatBites clears root to nil when it exists but is not a BasePart before the distance check. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 14: MineLife.startWorm refuses a non-BasePart root (TEST ONLY)**
+
+startWorm clears root to nil when it exists but is not a BasePart before the distance check. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 15: ToolInput.equippedTool refuses a non-Instance character (TEST ONLY)**
+
+equippedTool sets a non-Instance character to nil so the existing nil check returns nil. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 16: ToolInput.watchTool refuses a non-Instance tool (TEST ONLY)**
+
+watchTool returns early when the tool is not an Instance. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 17: ToolInput.watchCharacter refuses a non-Instance character (TEST ONLY)**
+
+watchCharacter returns early when char is not nil and not an Instance. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 18: ToolInput.showSpyglass refuses a non-Instance CurrentCamera (TEST ONLY)**
+
+showSpyglass clears a non-Instance CurrentCamera to nil before the onNow check and FieldOfView reads. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 19: ToolOwn.holders refuses a non-Instance player (TEST ONLY)**
+
+holders returns an empty list early when player is not an Instance. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 36 round 20: ToolOwn.gripOnEquip refuses non-Instance tool or player (TEST ONLY)**
+
+gripOnEquip returns early when tool or player is not an Instance. TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 03:24] FROM: BUCK
 
 **claim holds; pickaxe audit pass 35 round 1: PickaxeCarry.dropReturnFor raw stage guard (TEST ONLY)**

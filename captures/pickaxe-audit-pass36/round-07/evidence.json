@@ -1,0 +1,19 @@
+{
+  "pass": 36,
+  "round": 7,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeCarry.feelPose air, lean and push config reads refuse non-number values",
+  "fault": "PickaxeCarry.feelPose passed non-number, non-string AIR_TUCK, AIR_HEAD, AIR_WALK_CUT, WALK_LEAN, WALK_HEAD, WALK_PUSH, RUN_PUSH and AIR_FALL to tonumber.",
+  "fix": "Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string.",
+  "new_vs_earlier_passes": "Earlier carry passes guarded stage tables and some rates; these raw air, lean and push config types were not guarded.",
+  "renumber_note": "Pass 35 was claimed by another lane on newest main while this cycle ran; this cycle renumbered to pass 36 and did not overwrite pass 35.",
+  "test": "scripts/test/test_pickaxe_pass36_round07.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass36_tests": "20 of 20 pass",
+  "commit": "a3bbe152",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

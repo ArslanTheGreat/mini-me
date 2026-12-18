@@ -1,0 +1,51 @@
+PICKAXE AUDIT PASS 36 FINAL CHECK
+STATUS: TEST ONLY - 0 Studio Play frames; Studio Play not reachable from cloud chat
+FIX COMMIT: a3bbe152
+RENUMBERED: pass 35 claimed by another lane (7598154c); this cycle is pass 36
+
+$ python3 -m unittest discover -s scripts/test -p "test_pickaxe_pass36_round*.py"
+----------------------------------------------------------------------
+Ran 20 tests in 0.008s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p "test_pickaxe_pass35_round01.py"
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p "test_pickaxe_pass335.py"
+----------------------------------------------------------------------
+Ran 20 tests in 0.172s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p "test_pickaxe*.py"
+----------------------------------------------------------------------
+Ran 1065 tests in 0.628s
+
+OK (skipped=211)
+
+$ cmp BETA and map copies
+identical: projects/hidden-gems/Client/PickaxeJuiceClient.luau
+identical: projects/hidden-gems/Shared/PickaxeSwing.luau
+identical: projects/hidden-gems/Client/PickaxeCarry.luau
+identical: projects/hidden-gems/Server/PhysicalMining.luau
+identical: projects/hidden-gems/Server/MineLife.luau
+identical: projects/hidden-gems/Client/ToolInput.luau
+identical: projects/hidden-gems/Server/ToolOwn.luau
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2366 rows
+
+$ python3 scripts/baseline.py verify
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+
+$ python3 -m unittest discover -s scripts/test  # full suite
+Ran 5428 tests in 108.627s
+FAILED (failures=57, skipped=1584)

@@ -1,0 +1,19 @@
+{
+  "pass": 36,
+  "round": 3,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeSwing.play refuses a non-number dt before tonumber",
+  "fault": "The PickaxeSwing.play render-step loop passed a table or boolean dt to tonumber.",
+  "fix": "The loop resets a non-number, non-string dt to 0 before the existing tonumber and NaN guard.",
+  "new_vs_earlier_passes": "Pass 8 round 5 and pass 10 round 5 guarded NaN, negative and infinite dt after tonumber; the raw dt type was not guarded.",
+  "renumber_note": "Pass 35 was claimed by another lane on newest main while this cycle ran; this cycle renumbered to pass 36 and did not overwrite pass 35.",
+  "test": "scripts/test/test_pickaxe_pass36_round03.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass36_tests": "20 of 20 pass",
+  "commit": "a3bbe152",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

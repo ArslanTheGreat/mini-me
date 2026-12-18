@@ -1,0 +1,19 @@
+{
+  "pass": 36,
+  "round": 20,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "ToolOwn.gripOnEquip refuses non-Instance tool or player",
+  "fault": "ToolOwn.gripOnEquip called tool:IsA or read player.Character on non-Instance values.",
+  "fix": "gripOnEquip returns early when tool or player is not an Instance.",
+  "new_vs_earlier_passes": "Pass 17 round 5 guarded ToolId changes on gripOnEquip; the input instance types were not guarded.",
+  "renumber_note": "Pass 35 was claimed by another lane on newest main while this cycle ran; this cycle renumbered to pass 36 and did not overwrite pass 35.",
+  "test": "scripts/test/test_pickaxe_pass36_round20.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass36_tests": "20 of 20 pass",
+  "commit": "a3bbe152",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

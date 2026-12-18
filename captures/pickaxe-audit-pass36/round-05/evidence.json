@@ -1,0 +1,19 @@
+{
+  "pass": 36,
+  "round": 5,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeCarry.motionNow turn and pivot config reads refuse non-number values",
+  "fault": "PickaxeCarry.motionNow passed non-number, non-string TURN_BLEND, TURN_DEADZONE, TURN_LEAD_BLEND, TURN_EXIT_BLEND, TURN_START_BLEND, PIVOT_AT, PIVOT_BLEND and PIVOT_RECOVER to tonumber.",
+  "fix": "Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string.",
+  "new_vs_earlier_passes": "Pass 31 to 33 guarded stage tables and stage inputs; these raw turn and pivot config types were not guarded.",
+  "renumber_note": "Pass 35 was claimed by another lane on newest main while this cycle ran; this cycle renumbered to pass 36 and did not overwrite pass 35.",
+  "test": "scripts/test/test_pickaxe_pass36_round05.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass36_tests": "20 of 20 pass",
+  "commit": "a3bbe152",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

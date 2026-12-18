@@ -1,0 +1,19 @@
+{
+  "pass": 36,
+  "round": 10,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.spawnCore coreSeconds refuses a non-number config value",
+  "fault": "PhysicalMining.spawnCore passed a table or boolean Config.coreSeconds to tonumber before the core lifetime delay.",
+  "fix": "spawnCore clears a non-number, non-string coreSeconds to nil before the existing tonumber read so 60 applies.",
+  "new_vs_earlier_passes": "Pass 24 round 11 guarded non-finite coreSeconds after tonumber; the raw type was not guarded.",
+  "renumber_note": "Pass 35 was claimed by another lane on newest main while this cycle ran; this cycle renumbered to pass 36 and did not overwrite pass 35.",
+  "test": "scripts/test/test_pickaxe_pass36_round10.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass36_tests": "20 of 20 pass",
+  "commit": "a3bbe152",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
