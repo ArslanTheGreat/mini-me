@@ -56,6 +56,9 @@ function Ground.start()
 	local made = 0
 	for i, plinth in ipairs(plinths) do
 		local p = plinth.Position
+		if not (finiteNumber(p.X) and finiteNumber(p.Y) and finiteNumber(p.Z)) then
+			continue
+		end
 		local step = Instance.new("Part")
 		step.Name = "Find step"
 		step.Anchored = true

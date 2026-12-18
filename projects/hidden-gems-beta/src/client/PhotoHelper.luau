@@ -124,6 +124,10 @@ local function shoot(name, distance, height, angle)
 	height = math.clamp(finiteNumber(tonumber(height), 1.6), 0.5, 50)
 	angle = math.rad(finiteNumber(tonumber(angle), 0))
 	local tp = target.Position
+	if typeof(tp) ~= "Vector3" or tp.X ~= tp.X or tp.Y ~= tp.Y or tp.Z ~= tp.Z or math.abs(tp.X) == math.huge or math.abs(tp.Y) == math.huge or math.abs(tp.Z) == math.huge then
+		print("[Shot] target has no finite position")
+		return false
+	end
 	local dirFlat = Vector3.new(math.cos(angle), 0, math.sin(angle))
 	local camXZ = tp + dirFlat * distance
 	local floorY = floorUnder(camXZ.X, camXZ.Z, tp.Y + 6, tp.Y)

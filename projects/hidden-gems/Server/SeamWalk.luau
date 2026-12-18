@@ -146,10 +146,16 @@ function SeamWalk.pullOut(x, z, hx, hz, range, seams, clear)
 		seams = {}
 	end
 	if type(x) ~= "number" or type(z) ~= "number" then
-		return hx, hz, SeamWalk.clearance(hx, hz, seams)
+		if finite(hx) and finite(hz) then
+			return hx, hz, SeamWalk.clearance(hx, hz, seams)
+		end
+		return 0, 0, 0
 	end
 	if x ~= x or z ~= z or x == math.huge or x == -math.huge or z == math.huge or z == -math.huge then
-		return hx, hz, SeamWalk.clearance(hx, hz, seams)
+		if finite(hx) and finite(hz) then
+			return hx, hz, SeamWalk.clearance(hx, hz, seams)
+		end
+		return 0, 0, 0
 	end
 	if not finite(x) or not finite(z) or not finite(hx) or not finite(hz) or not finite(range) or range <= 0 then
 		return x, z, 0

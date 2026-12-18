@@ -103,6 +103,9 @@ local function refresh()
 	end
 end
 local function placeStrip(p)
+	if type(p) ~= "table" then
+		return
+	end
 	H.pinLeft(strip,p.resources)
 	refresh()
 end

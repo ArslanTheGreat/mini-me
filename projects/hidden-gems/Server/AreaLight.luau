@@ -218,6 +218,9 @@ function Light.check()
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
 	for _, d in ipairs(hosts) do
+		if typeof(d) ~= "Instance" or not d.Parent then
+			continue
+		end
 		local l = d:FindFirstChildWhichIsA("PointLight") or d:FindFirstChildWhichIsA("SpotLight")
 		if l then
 			checked += 1

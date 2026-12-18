@@ -109,7 +109,12 @@ end
 
 local function update()
 	local character = player.Character
-	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local okChar, root = pcall(function()
+		return character and character:FindFirstChild("HumanoidRootPart")
+	end)
+	if not okChar then
+		root = nil
+	end
 	if root and not root:IsA("BasePart") then
 		root = nil
 	end

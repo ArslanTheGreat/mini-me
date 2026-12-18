@@ -380,6 +380,9 @@ closePanel = function()
 end
 
 local function validFloor(value): number?
+	if type(value) ~= "number" and type(value) ~= "string" then
+		return nil
+	end
 	local n = tonumber(value)
 	if n == nil or n ~= n or n == math.huge or n == -math.huge or n ~= math.floor(n) then
 		return nil

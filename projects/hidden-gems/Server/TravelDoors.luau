@@ -551,9 +551,6 @@ local function finiteVector(v)
 end
 
 local function placeOnArrival(player: Player, char: Model, layout): boolean
-	if typeof(char) ~= "Instance" or type(layout) ~= "table" then
-		return false
-	end
 	local root = char:FindFirstChild("HumanoidRootPart")
 	if not (root and root:IsA("BasePart")) then
 		return false
@@ -800,10 +797,13 @@ function Doors.start()
 		return workspace:FindFirstChild(Cfg.folder)
 	end
 	started = true
-	local byPlace = if type(Cfg.byPlace) == "table" then Cfg.byPlace else {}
-	local layout = byPlace[game.PlaceId]
-	if type(layout) ~= "table" or type(layout.doors) ~= "table" then
+	local layout = Cfg.byPlace[game.PlaceId]
+	if not layout then
 		print(string.format("[TravelDoors] place %d has no door layout, nothing built", game.PlaceId))
+		return nil
+	end
+	if type(layout.doors) ~= "table" then
+		print(string.format("[TravelDoors] place %d has no door list, nothing built", game.PlaceId))
 		return nil
 	end
 

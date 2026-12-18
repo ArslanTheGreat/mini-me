@@ -351,7 +351,7 @@ local function applyState(s)
 			row = makeRow(i, partName, accent)
 			row.button.Activated:Connect(function()
 				local socket = (rowFor(liveGirl(), i) or {}).id
-				if not socket then
+				if type(socket) ~= "string" or socket == "" then
 					return
 				end
 				local ok, fresh = pcall(function()

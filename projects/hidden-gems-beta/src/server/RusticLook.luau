@@ -385,7 +385,12 @@ local function flicker(p, light, base, speed, phase)
 	lights[#lights + 1] = { light = light, base = base, speed = speed, phase = phase }
 end
 
+local flickerStarted = false
 function Look.flickerStart()
+	if flickerStarted then
+		return
+	end
+	flickerStarted = true
 	local t0 = os.clock()
 	local frame = 0
 	RunService.Heartbeat:Connect(function()
