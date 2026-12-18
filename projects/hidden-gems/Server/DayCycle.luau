@@ -130,6 +130,9 @@ function DayCycle.apply(hour, force)
 		or not colourClose(Lighting.ColorShift_Bottom, p.colourShiftBottom)
 		or math.abs(Lighting.ExposureCompensation - p.exposure) > 0.01
 		or not colourClose(Lighting.FogColor, p.fogColour)
+		or math.abs(Lighting.EnvironmentDiffuseScale - 0.20) > 0.01
+		or math.abs(Lighting.EnvironmentSpecularScale - 0.14) > 0.01
+		or math.abs(Lighting.GeographicLatitude - 52) > 0.1
 	local liveAtmos = Lighting:FindFirstChildOfClass("Atmosphere")
 	if not liveAtmos then
 		drift = true
@@ -154,12 +157,12 @@ function DayCycle.apply(hour, force)
 	Lighting.ExposureCompensation = p.exposure
 	Lighting.FogColor = p.fogColour
 	Lighting.FogEnd = 1200
-	Lighting.EnvironmentDiffuseScale = 0.35
-	Lighting.EnvironmentSpecularScale = 0.30
+	Lighting.EnvironmentDiffuseScale = 0.20
+	Lighting.EnvironmentSpecularScale = 0.14
 	Lighting.GlobalShadows = true
 	Lighting.ShadowSoftness = 0.3
 	-- a low arc keeps the sun warm and the shadows long, which is the rustic look
-	Lighting.GeographicLatitude = 24
+	Lighting.GeographicLatitude = 52
 
 	-- Pass 161: this used to write the air only when the place already had one, so a lost Atmosphere stayed lost.
 	local atmos = Lighting:FindFirstChildOfClass("Atmosphere")

@@ -1,0 +1,17 @@
+# WORLD-AUDIT-PASS10 - world / walk-around lane, Pass 10
+
+Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`, after pass 9 close-out). All passes stay TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
+
+- **Proof level:** TEST ONLY. **0 Studio Play frames** in this pass. No save, no publish.
+  `SAVE-LOCK.md` untouched. Boofy's read-only files and other lanes' files untouched.
+- **Baseline:** v794, R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15.
+- **Method:** 20 fresh rounds in scope: HUD, buttons, solid collision, too-bright white lights (spawn and seams), prompts, travel doors, FallSave, settings/bag, guide/cards, talk/photo mode, seam floor and rush. Each round writes a failing test first, makes a real fix, runs the focused test to green, syncs the map copy byte-identical, records the round here, adds a `docs/PROOF-LEDGER.md` row, records proof under `captures/world-audit-pass10/round-NN/`, posts a `FROM: BUCK` `claim holds;` heading, and pushes to `main`.
+- **New in pass 10 vs passes 1 to 9:** every round names a fresh fault and source line not fixed by passes 1 to 9. Two rounds restore light look values from Light audit pass 2 that were overwritten on main by later map commits (DayCycle fill and sun arc, WorldMotion anchors and emitters, WorldPaint/RusticLook glass), and the rest are new guards and idempotent/dedupe faults in files passes 1 to 9 did not fix.
+
+## Round 1 - DayCycle apply restores dim spawn fill and low sun arc
+
+- **Fault / gap:** `DayCycle.apply` wrote `EnvironmentDiffuseScale 0.35`, `EnvironmentSpecularScale 0.30` and `GeographicLatitude 24` again (the Light audit pass 2 values were 0.20, 0.14 and 52), so the town sat brighter and bluer at spawn and noon. The drift check did not watch those three values, so another writer could pull them back without a rewrite.
+- **Fix:** Restored `0.20`, `0.14` and `52` in apply and added the three drift checks, in BETA and the map copy; both copies byte-identical.
+- **Test:** `scripts/test/test_world_pass10_round01.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: pass 8 round 12 only sanitized non-finite hours and pass 9 round 15 only fixed setHour clamp order; neither touched the env fill, the sun arc or their drift lines.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
