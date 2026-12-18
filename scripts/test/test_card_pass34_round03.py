@@ -1,14 +1,16 @@
-"""Pass 34 round 13: Detail mount foot left."""
+"""Pass 34 round 03: Reveal mount corner bottom left."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass34_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, CLIENT, MAP_CLIENT, 'Detail mount foot cap left', 'local detailMountFootCapLeft = Instance.new("Frame")\ndetailMountFootCapLeft.Name = "Detail mount foot cap left"\ndetailMountFootCapLeft.Position = UDim2.new(0, 2, 1, -4)\ndetailMountFootCapLeft.Size = UDim2.fromOffset(2, 1)\ndetailMountFootCapLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\ndetailMountFootCapLeft.BackgroundTransparency = 0.65\ndetailMountFootCapLeft.BorderSizePixel = 0\ndetailMountFootCapLeft.ZIndex = 38\ndetailMountFootCapLeft.Parent = detailMount', 'detailMountFootLine.Parent = detailMount', 'local detailMountLeft = Instance.new("Frame")')
+        check_pin(self, CLIENT, MAP_CLIENT, 'Reveal mount corner bottom left', 'Reveal mount corner bottom left', 'revealMountCornerTopRight.ZIndex = 40', 'local revealMountCornerBottomRight')
 
 
 if __name__ == "__main__":

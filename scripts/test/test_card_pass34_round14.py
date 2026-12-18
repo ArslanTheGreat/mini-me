@@ -1,14 +1,16 @@
-"""Pass 34 round 14: Reveal mount top cap right."""
+"""Pass 34 round 14: Back frame base rail."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass34_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, CLIENT, MAP_CLIENT, 'Reveal mount top cap right', 'local cinemaMountTopCapRight = Instance.new("Frame")\ncinemaMountTopCapRight.Name = "Reveal mount top cap right"\ncinemaMountTopCapRight.Position = UDim2.new(1, -2, 0, 1)\ncinemaMountTopCapRight.Size = UDim2.fromOffset(1, 1)\ncinemaMountTopCapRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\ncinemaMountTopCapRight.BackgroundTransparency = 0.60\ncinemaMountTopCapRight.BorderSizePixel = 0\ncinemaMountTopCapRight.ZIndex = 40\ncinemaMountTopCapRight.Parent = cinemaMount', 'cinemaMountTop.Parent = cinemaMount', 'local cinemaMountRailTop = Instance.new("Frame")')
+        check_pin(self, COMP, MAP_COMP, 'Back frame base rail', 'Back frame base rail', '\tbackFrameTopRail.ZIndex = 0', '\tlocal holder = Instance.new("Frame")')
 
 
 if __name__ == "__main__":

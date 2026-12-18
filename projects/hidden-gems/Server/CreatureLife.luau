@@ -128,6 +128,9 @@ end
 -- 0.60 of a 3 stud move, and 0.02 studs in 2 s of Humanoid:MoveTo). So the rig gets one root part, pinned to
 -- its lower torso by an explicit Motor6D in place of the animated `Root` joint, and only that part is moved.
 local function prepareRig(model)
+	if typeof(model) ~= "Instance" then
+		return nil
+	end
 	local hum = model:FindFirstChildOfClass("Humanoid")
 	local root = model:FindFirstChild("HumanoidRootPart")
 	if not root then

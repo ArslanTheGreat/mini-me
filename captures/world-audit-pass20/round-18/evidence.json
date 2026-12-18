@@ -1,0 +1,10 @@
+{
+ "pass": 20,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "7eed7c328",
+ "test": "scripts/test/test_world_pass20_round18.py",
+ "fix": {
+  "Clutter.coreCrate Used math.rad(s + i * 40) and cf math with no guard, so bad values errored the core crate build.": "Clutter.coreCrate Returns unless cf is a CFrame and s is a finite number."
+ }
+}

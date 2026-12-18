@@ -291,6 +291,9 @@ end
 -- ---------------------------------------------------------------- the numbers
 -- Shards per hit on a timber seam is 10 a seam over 4 hits: the tool adds to that
 function GirlGear.dustOnHit(player: Player): number
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return 0
+	end
 	local set = outfitOf(player)
 	local equipped = set.miner
 	if not equipped or not equipped.hands then
@@ -310,11 +313,17 @@ function GirlGear.dustPerHit(perSeam: number, hits: number): number
 end
 
 function GirlGear.health(player: Player, girlId: string): number
+	if typeof(player) ~= "Instance" or not player:IsA("Player") or type(girlId) ~= "string" then
+		return GirlGear.BASE_HEALTH
+	end
 	local equipped = outfitOf(player)[girlId] or {}
 	return GirlGear.BASE_HEALTH + ((equipped.head and equipped.head.effective) or 0)
 end
 
 function GirlGear.charge(player: Player, girlId: string): number
+	if typeof(player) ~= "Instance" or not player:IsA("Player") or type(girlId) ~= "string" then
+		return GirlGear.BASE_CHARGE
+	end
 	local equipped = outfitOf(player)[girlId] or {}
 	return GirlGear.BASE_CHARGE + ((equipped.charm and equipped.charm.effective) or 0)
 end
@@ -456,6 +465,9 @@ end
 
 -- ---------------------------------------------------------------- the panel state
 function GirlGear.state(player: Player)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return { girls = {} }
+	end
 	local DeepWell = Deep()
 	local girls = {}
 	local set = outfitOf(player)

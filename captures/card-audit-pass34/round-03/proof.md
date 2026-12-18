@@ -1,10 +1,9 @@
-# Card look pass 34 round 13 - Detail mount foot left
+# Card look pass 34 round 03 - Reveal mount corner bottom left
 
-**Status: TEST ONLY. 0 Studio Play frames.** No save, no publish. `SAVE-LOCK.md` read only.
+**Status: TEST ONLY. 0 Studio Play frames.** No save, no publish. `SAVE-LOCK.md` read only. Pass 33 stays closed and untouched.
 
-- **Fault / gap:** The Detail mount foot ended flat on the left with no end cap, so the left end read open.
-- **Fix:** Add static Detail mount foot left in `CLIENT` (BETA and map copies byte-identical).
-- **What to look for:** The bottom of the detail card mount: a small stone cap now closes the left end of the thin foot line.
+- **Fault / gap:** The reveal mount left side stopped at the bottom with an open bottom left corner.
+- **Fix:** Add a static stone Reveal mount corner bottom left inside cinemaMount at x 1, y 1, -2, 1 x 2, stone 186,176,158 at 0.6, ZIndex 40. Fix commit `14d9edb81`.
 - **Before vs after:** synthetic SVG mockups, NOT Studio Play frames. [before-card.svg](before-card.svg) -> [after-card.svg](after-card.svg) drawn at 320 x 568.
-- **Test:** `scripts/test/test_card_pass34_round13.py` must fail first on the old source, then pass after the fix. BETA and map copies byte-identical (`cmp` clean).
-- **Scope:** card look files only; Boofy's 13 read-only files, map mine, movement, pickaxe, HUD, lighting and NPC files untouched; art left alone; no tween; BuilderSans only; neutral stone colours; subtle rank cues only; one 8 px frame shape; one `TextScaled = true` in CardArt; companion shown by default with B.
+- **Test:** `scripts/test/test_card_pass34_round03.py` failed first on the old source, then passed after the fix. Failing first `Ran 21 tests FAILED (failures=21)`; focused pass 34 `Ran 21 tests OK`; focused card suite `Ran 824 tests OK (skipped=34)`; BETA and map copies byte-identical (`cmp` clean).
+- **Scope:** card look files only; Boofy's 13 read-only files, map, movement, mine, pickaxe, HUD, lighting and NPC files untouched; art left alone; no tween, gold, purple, rainbow, glow or halo added; BuilderSans only; stone 186,176,158 and ink 23,19,16; one `TextScaled = true` in CardArt; companion hides with B.

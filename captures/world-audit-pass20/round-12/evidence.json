@@ -1,0 +1,10 @@
+{
+ "pass": 20,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "7eed7c328",
+ "test": "scripts/test/test_world_pass20_round12.py",
+ "fix": {
+  "Clutter.cuttingMat Used math.rad(s + i * 31) and cf math with no guard, so bad values errored the cutting mat build.": "Clutter.cuttingMat Returns unless cf is a CFrame and s is a finite number."
+ }
+}
