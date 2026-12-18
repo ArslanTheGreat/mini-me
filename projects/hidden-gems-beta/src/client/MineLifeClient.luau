@@ -403,6 +403,13 @@ local function startStrike(stage: number)
 		publishPattern(0, "idle", false)
 		return
 	end
+	-- Pass 23 round 20: an infinite Health body must not start a swing.
+	if hum and type(hum.Health) == "number" and math.abs(hum.Health) == math.huge then
+		PickaxeClip.patternReset(pattern)
+		stopPatternLoop()
+		publishPattern(0, "idle", false)
+		return
+	end
 	startPatternLoop()
 	local row = PickaxeClip.strike(stage)
 	local tier = pickTier()

@@ -1,5 +1,12 @@
 ### [2026-12-18 00:18] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 23 round 20: MineLifeClient.startStrike refuses an infinite Health body (TEST ONLY)**
+
+MineLifeClient.startStrike resets the pattern and returns for an infinite Health body before the pattern loop; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
+Focused test test_pickaxe_pass23_round20.py fails on old source and passes after the fix.
+
+### [2026-12-18 00:18] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 23 round 19: MineLifeClient.reachNow rejects a non-finite Reach (TEST ONLY)**
 
 MineLifeClient.reachNow requires a finite positive Reach before returning it, else 13; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
