@@ -118,7 +118,12 @@ function PickaxeLadder.row(index: number)
 		n = 1
 	end
 	local i = math.clamp(math.floor(n), 1, #PickaxeLadder.rows)
-	return PickaxeLadder.rows[i], i
+	-- Pass 52 round 17: a non-table row entry must not be returned to callers.
+	local row = PickaxeLadder.rows[i]
+	if type(row) ~= "table" then
+		return nil, i
+	end
+	return row, i
 end
 
 function PickaxeLadder.byKey(key: string)
@@ -140,6 +145,10 @@ function PickaxeLadder.meshFor(key: string): number?
 	local row = PickaxeLadder.byKey(key)
 	-- Pass 43 round 16: a non-table OWNED_MESHES table must not be indexed.
 	if type(PickaxeLadder.OWNED_MESHES) ~= "table" then
+		return nil
+	end
+	-- Pass 52 round 18: a non-number mesh id must not escape as a tier mesh.
+	if row and type(PickaxeLadder.OWNED_MESHES[row.borrow]) ~= "number" then
 		return nil
 	end
 	return row and PickaxeLadder.OWNED_MESHES[row.borrow] or nil

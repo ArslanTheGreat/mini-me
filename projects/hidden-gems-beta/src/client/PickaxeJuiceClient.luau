@@ -114,16 +114,28 @@ local function poolIntact(): boolean
 		return false
 	end
 	for _, slot in ipairs(hitPool.chips) do
+		-- Pass 52 round 10: a non-table chip slot must not be read for its part.
+		if type(slot) ~= "table" then
+			return false
+		end
 		if not slot.part or not slot.part.Parent then
 			return false
 		end
 	end
 	for _, slot in ipairs(hitPool.numbers) do
+		-- Pass 52 round 10: a non-table number slot must not be read for its part.
+		if type(slot) ~= "table" then
+			return false
+		end
 		if not slot.part or not slot.part.Parent then
 			return false
 		end
 	end
 	for _, slot in ipairs(hitPool.slash) do
+		-- Pass 52 round 11: a malformed slash slot or parts list must not be walked.
+		if type(slot) ~= "table" or type(slot.parts) ~= "table" then
+			return false
+		end
 		for _, part in ipairs(slot.parts) do
 			if not part.Parent then
 				return false
@@ -131,6 +143,10 @@ local function poolIntact(): boolean
 		end
 	end
 	for _, slot in ipairs(hitPool.sparks) do
+		-- Pass 52 round 10: a non-table spark slot must not be read for its part.
+		if type(slot) ~= "table" then
+			return false
+		end
 		if not slot.part or not slot.part.Parent then
 			return false
 		end
@@ -1240,6 +1256,13 @@ local function seamNear(at: Vector3)
 	end
 	local best, bestDistance = nil, 8
 	for _, entry in ipairs(Seams.all()) do
+		-- Pass 52 round 12: a non-table seam or non-Vector3 point must not be read for distance.
+		if type(entry) ~= "table" then
+			continue
+		end
+		if typeof(entry.point) ~= "Vector3" then
+			continue
+		end
 		if not entry.spent then
 			local distance = (entry.point - at).Magnitude
 			if distance < bestDistance then
@@ -1283,6 +1306,10 @@ local function floatNumber(at: Vector3, points: number, critical: boolean)
 	made.nextNumber = made.nextNumber % #made.numbers + 1
 	local slot = made.numbers[made.nextNumber]
 	local host, label = slot.part, slot.label
+	-- Pass 52 round 13: a malformed slot token must not error the next token.
+	if type(slot.token) ~= "number" or slot.token ~= slot.token or math.abs(slot.token) == math.huge then
+		slot.token = 0
+	end
 	slot.token += 1
 	local token = slot.token
 	if slot.tween then

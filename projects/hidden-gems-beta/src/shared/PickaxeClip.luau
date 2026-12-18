@@ -340,6 +340,11 @@ end
 
 function PickaxeClip.strike(stage: number)
 	local n = normalizeStage(stage)
+	-- Pass 52 round 06: a non-table strike row must not be returned to callers.
+	local row = PickaxeClip.STRIKES[n]
+	if type(row) ~= "table" then
+		return nil, n
+	end
 	return PickaxeClip.STRIKES[n], n
 end
 
@@ -380,6 +385,10 @@ function PickaxeClip.describePattern(): string
 	end
 	local parts = {}
 	for _, row in ipairs(PickaxeClip.STRIKES) do
+		-- Pass 52 round 05: a non-table strike row must not be formatted.
+		if type(row) ~= "table" then
+			continue
+		end
 		parts[#parts + 1] = string.format("%d %s: %d frames, contact %d at %.4f s, follow %d, hold %d",
 			row.stage, row.name, row.frames, row.contactFrame, row.contactTime, row.followFrame, row.holdFrames)
 	end

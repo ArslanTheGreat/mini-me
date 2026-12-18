@@ -267,6 +267,11 @@ function Tools.build(id, tier)
 	local tierKey = if type(tier) == "string" then tier else "timber"
 	local tierName = (tierKey and shape.tiers[tierKey]) and tierKey or "timber"
 	local parts = shape.tiers[tierName]
+	-- Pass 52 round 14: a non-table tier parts row must not be walked by the builder.
+	if type(parts) ~= "table" then
+		print(string.format("[Tools] no parts for tool: %s", tostring(id)))
+		return nil
+	end
 
 	local tool = Instance.new("Tool")
 	tool.Name = "HG_Tool_" .. id
@@ -279,6 +284,12 @@ function Tools.build(id, tier)
 	tool:SetAttribute("Cooldown", shape.cooldown)
 	tool:SetAttribute("Triangles", Tools.triangles(id, tierName))
 
+	-- Pass 52 round 15: a malformed shape.handle must not error the handle build.
+	if type(shape.handle) ~= "table" or typeof(shape.handle.size) ~= "Vector3" or type(shape.handle.key) ~= "string" then
+		print(string.format("[Tools] no handle for tool: %s", tostring(id)))
+		tool:Destroy()
+		return nil
+	end
 	local handle = part(tool, "Handle", shape.handle.size, CFrame.new(0, 0, 0), PALETTE[shape.handle.key], shape.handle.material)
 	handle:SetAttribute("IsHandle", true)
 
@@ -310,6 +321,10 @@ function Tools.describe(id, tier)
 	end
 	local shape = SHAPE[id]
 	if not shape then
+		return "unknown tool " .. tostring(id)
+	end
+	-- Pass 52 round 16: a non-table shape.tiers must not be indexed by describe.
+	if type(shape.tiers) ~= "table" then
 		return "unknown tool " .. tostring(id)
 	end
 	-- Pass 25 round 6: a non-string tier must not index shape.tiers with a NaN key.

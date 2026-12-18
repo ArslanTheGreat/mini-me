@@ -67,6 +67,15 @@ for i, row in ipairs(Ladder.rows) do
 	if type(meta) ~= "table" then
 		meta = { tris = 0, glb = "" }
 	end
+	-- Pass 52 round 20: malformed speed inputs must not error math.min at module load.
+	local safeSpeed = row.speed
+	if type(safeSpeed) ~= "number" or safeSpeed ~= safeSpeed or safeSpeed <= 0 or math.abs(safeSpeed) == math.huge then
+		safeSpeed = 1
+		row.speed = safeSpeed
+	end
+	if type(Ladder.MAX_SPEED) ~= "number" or Ladder.MAX_SPEED ~= Ladder.MAX_SPEED or Ladder.MAX_SPEED <= 0 or math.abs(Ladder.MAX_SPEED) == math.huge then
+		Ladder.MAX_SPEED = 1.5
+	end
 	PickaxeTiers.tiers[i] = {
 		key = row.key,
 		pick = i,

@@ -100,6 +100,10 @@ local function fit(tool)
 	if not after then
 		return nil
 	end
+	-- Pass 52 round 19: a non-Vector3 fit result must not reach math.max or the log line.
+	if typeof(after) ~= "Vector3" then
+		return nil
+	end
 	if not fitDone[tool] then
 		fitDone[tool] = true
 		print(string.format("[Pick] %s fitted %s studs, longest %.2f (target %.2f)",

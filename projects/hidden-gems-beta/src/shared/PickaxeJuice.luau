@@ -118,8 +118,24 @@ PickaxeJuice.CONFIG = {
 -- one file. The trail numbers climb across the ladder from the first rung to the last: width 1.00 to 1.50, life
 -- 0.18 to 0.30 s, aura 0.25 to 0.60 - the same numbers the old void row carried at the top.
 PickaxeJuice.PROFILES = {}
+-- Pass 52 round 01: a non-table Ladder.rows list must not error module load.
+if type(PickaxeLadder.rows) ~= "table" then
+	PickaxeLadder.rows = {}
+end
 for i, row in ipairs(PickaxeLadder.rows) do
+	-- Pass 52 round 02: a non-table ladder row must not be indexed for its profile.
+	if type(row) ~= "table" then
+		continue
+	end
 	local k = if #PickaxeLadder.rows > 1 then (i - 1) / (#PickaxeLadder.rows - 1) else 1
+	-- Pass 52 round 03: malformed glow channels must not error Color3.fromRGB.
+	local glow = row.glow
+	if type(glow) ~= "table" or type(glow[1]) ~= "number" or type(glow[2]) ~= "number" or type(glow[3]) ~= "number"
+		or glow[1] ~= glow[1] or glow[2] ~= glow[2] or glow[3] ~= glow[3]
+		or math.abs(glow[1]) == math.huge or math.abs(glow[2]) == math.huge or math.abs(glow[3]) == math.huge then
+		glow = { 228, 178, 106 }
+		row.glow = glow
+	end
 	PickaxeJuice.PROFILES[row.key] = {
 		key = row.key,
 		name = row.name,
@@ -614,6 +630,12 @@ function PickaxeJuice.hitStreakBarHeight(streak): number
 end
 
 function PickaxeJuice.feelSummary(): string
+	-- Pass 52 round 04: a non-number FEEL_PASS must not reach the %d format.
+	local feelPass = PickaxeJuice.FEEL_PASS
+	if type(feelPass) ~= "number" or feelPass ~= feelPass or math.abs(feelPass) == math.huge then
+		feelPass = 8
+		PickaxeJuice.FEEL_PASS = feelPass
+	end
 	return string.format("pass %d: landing/accel/idle/speed carry, pass 5 transition/shift/lean/lift, pass 6 transition/shift/lean/lift/settle, pass 7 push/settle/lean/stagger/flash/heat/hold, pass 8 core/scale/wave/tilt/barheight, streak reach/bar/pitch/afterglow/warm/stagger/glow/hot/up/volume/span/tint/size/hold/tail, sparks %d, slash %.2f s, impact joined on hit",
 		PickaxeJuice.FEEL_PASS,
 		sparkCount(),

@@ -118,6 +118,11 @@ local function camShake(character)
 	if not humanoid then
 		return
 	end
+	-- Pass 52 round 09: a malformed shake token map value must not error the next token.
+	local previous = camShakeToken[character]
+	if type(previous) ~= "number" or previous ~= previous or math.abs(previous) == math.huge then
+		camShakeToken[character] = 0
+	end
 	-- Pass 8 round 11: a newer shake, a release or a death must cancel the old camera write.
 	camShakeToken[character] = (camShakeToken[character] or 0) + 1
 	local token = camShakeToken[character]
@@ -149,6 +154,26 @@ local function fireImpact(character, state)
 		return
 	end
 	state.fired = true
+	-- Pass 52 round 07: malformed elapsed or contactTime fields must not error math.min.
+	if type(state.elapsed) ~= "number" or state.elapsed ~= state.elapsed or math.abs(state.elapsed) == math.huge then
+		state.elapsed = 0
+	end
+	if type(state.contactTime) ~= "number" or state.contactTime ~= state.contactTime or state.contactTime < 0 or math.abs(state.contactTime) == math.huge then
+		state.contactTime = 7 / 30
+	end
+	-- Pass 52 round 08: malformed impact fields must not reach the %d or %s format.
+	if type(state.contactFrame) ~= "number" or state.contactFrame ~= state.contactFrame or math.abs(state.contactFrame) == math.huge then
+		state.contactFrame = 7
+	end
+	if type(state.swingStage) ~= "number" or state.swingStage ~= state.swingStage or math.abs(state.swingStage) == math.huge then
+		state.swingStage = 1
+	end
+	if state.swingName ~= nil and type(state.swingName) ~= "string" then
+		state.swingName = nil
+	end
+	if state.kind ~= nil and type(state.kind) ~= "string" then
+		state.kind = nil
+	end
 	-- Pass 9 round 7: under lag the elapsed clock can jump past contact; report contact time, not the late frame.
 	local contactAt = state.contactTime or PickaxeClip.CONTACT_TIME
 	local impactAt = math.min(state.elapsed, contactAt)
