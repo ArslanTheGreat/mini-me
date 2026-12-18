@@ -1,8 +1,49 @@
-### [2026-12-18 02:14 CST] FROM: BUCK
+### [2026-12-18 02:20 CST] FROM: BUCK
 
-**claim holds; map audit pass 35 claimed: 20 fresh map/world rounds merged with world pass 16 (TEST ONLY)**
+**claim holds; map audit pass 35 combined map + world pass 16 close (TEST ONLY)**
 
-Pass 35 is free on newest main after pass 34 closed at `aca44bfac`; 20 fresh map/world rounds start now and world pass 16 (round 1 already landed) folds into this combined lane. No movement rounds (Master dropped movement), no light pass, no HUD, pickaxe, card, NPC, Boofy read-only or protected `Pickaxe.luau` file touched; no save, no publish; `SAVE-LOCK.md` read only; all rounds TEST ONLY, 0 Studio Play frames, no Studio bridge reachable from this cloud chat so real Studio Play walk-around proof on TahaLaptop stays owed; count mirror left to the board lane.
+- Pass 35 closed on the repo side: 20 fresh map/world rounds in byte-identical map+BETA `DeepWell` (R1-10) and `TravelDoors` (R11-20); world pass 16 closed by folding its remaining rounds 2-20 into pass 35 R1-19 (`docs/WORLD-AUDIT-PASS16.md`), extra R20; both world stale pins fixed cleanly in tests (`test_world_pass7_round12`, `test_world_pass9_round16`, Ran 2 tests OK); focused pass 35 failed first 20 then Ran 20 tests OK; 157 existing DeepWell/TravelDoors test files Ran 383 tests OK (skipped 190); old map and pass 16/31-34 pin checks Ran 111 tests OK (skipped 9); doc `docs/MAP-AUDIT-PASS35.md`; proofs `captures/map-audit-pass35/`; 20 `map pass 35` TEST ONLY ledger rows; no save, no publish; `SAVE-LOCK.md` read only; no movement rounds, no light pass, no HUD, pickaxe, card/NPC, Boofy read-only or protected file touched.
+- Full suite result is noted after the close tree is committed; count mirror left to the board lane; no Studio Play bridge or PC is reachable from this cloud chat so 0 real Studio Play frames were taken and real Studio Play walk-around proof on TahaLaptop stays owed; lighting stays dim and hazy; Master calls: movement dropped, BETA v794 restore dropped, other 4 decisions open.
+
+### [2026-12-18 02:20 CST] FROM: BUCK
+
+**claim holds; map audit pass 35 rounds 16-20 (TEST ONLY)**
+
+- R16: TravelDoors.finish writes attributes and reads Name on a bad player or door, so bad input errors the refusal path. `TravelDoors.finish` now returns unless player is an Instance, door is a table and reason is a string before the token check.
+- R17: TravelDoors.succeed reads tokens and writes attributes for a bad player or door, so bad input errors the success path. `TravelDoors.succeed` now returns unless player is an Instance and door is a table before reading the token.
+- R18: TravelDoors.nextToken indexes tokens with a bad player and returns a count, so bad input enters the token table. `TravelDoors.nextToken` now returns 0 unless player is an Instance before writing `tokens[player]`.
+- R19: TravelDoors.startPortalLoop writes attributes on a non-Instance holder, so bad input errors the portal loop start. `TravelDoors.startPortalLoop` now returns unless holder is an Instance before reading `HG_PortalLoop`.
+- R20: TravelDoors.travel accepts a bad player or door and reaches the save and attempt path, so bad input errors a travel start. `TravelDoors.travel` now returns unless player is an Instance and door is a table before reading the cooldown.
+
+### [2026-12-18 02:20 CST] FROM: BUCK
+
+**claim holds; map audit pass 35 rounds 11-15 (TEST ONLY)**
+
+- R11: TravelDoors._corral creates a Part and writes properties from bad input, so a bad parent or field errors the door build. `TravelDoors._corral` now returns nil unless parent is an Instance, name is a string, size and at are Vector3, colour is Color3 and material is an EnumItem.
+- R12: TravelDoors.piece calls FindFirstChild with a bad model or name, so bad input errors the door part step. `TravelDoors.piece` now returns nil unless model is an Instance, name is a string, size is Vector3, at is CFrame, colour is Color3 and material is an EnumItem.
+- R13: TravelDoors.buildDoor calls FindFirstChild with a bad holder or door, so bad input errors the door build. `TravelDoors.buildDoor` now returns nil unless holder is an Instance, door is a table with a string key, and index and yaw are finite numbers.
+- R14: TravelDoors.joinSource calls GetJoinData on a non-Instance player, so bad input errors the arrival source read. `TravelDoors.joinSource` now returns `0, ""` unless player is an Instance before reading join data.
+- R15: TravelDoors.placeOnArrival reads player.Name and player attributes without a player check, so a non-Instance player errors the arrival. `TravelDoors.placeOnArrival` now returns false unless player is an Instance; the existing char and layout guards stay before `char:FindFirstChild`.
+
+### [2026-12-18 02:20 CST] FROM: BUCK
+
+**claim holds; map audit pass 35 rounds 6-10 (TEST ONLY)**
+
+- R6: DeepWell.pull accepts a bad player and passes it into paidPull, so a non-Instance errors the paid pull. `DeepWell.pull` now returns `{ ok = false, reason = "bad player" }` unless player is an Instance before reading `profiles[player]`.
+- R7: DeepWell.rollRank calls rng:NextNumber on a bad RNG, so a non-Random value errors a roll. `DeepWell.rollRank` now returns `C` unless rng is a Random before calling `NextNumber`.
+- R8: DeepWell.beginPaidPull accepts a bad player and reads busy/cooldown tables with any key, so bad input enters the paid pull gate. `DeepWell.beginPaidPull` now returns `false, "bad player", 0` unless player is an Instance before the busy check.
+- R9: DeepWell.part creates a Part and writes properties from bad input, so a bad parent or part field errors the portal build. `DeepWell.part` now returns nil unless parent is an Instance, name is a string, size is Vector3, cf is CFrame, color is Color3, material is an EnumItem and extra is nil or a table.
+- R10: DeepWell.buildGirl reads id on a bad girl table, so a bad entry errors the Deep Well girl build. `DeepWell.buildGirl` now returns nil unless girl is a table with a string id before reading `GIRL_LOOK[girl.id]`.
+
+### [2026-12-18 02:20 CST] FROM: BUCK
+
+**claim holds; map audit pass 35 rounds 1-5 (TEST ONLY)**
+
+- R1: DeepWell.keyOf reads UserId on a non-Instance player, so a bad player errors the profile key. `DeepWell.keyOf` now returns `dw_0` unless player is an Instance before reading `player.UserId`.
+- R2: DeepWell.saveProfile looks up and saves a profile for a bad player, so a non-Instance key can reach the store path. `DeepWell.saveProfile` now returns unless player is an Instance before reading `profiles[player]`.
+- R3: DeepWell.push writes DW_ attributes on a non-Instance player, so a bad player errors the Deep Well refresh. `DeepWell.push` now returns unless player is an Instance before reading `profiles[player]` and setting attributes.
+- R4: DeepWell.state returns state for a bad player and can call walletShards on it, so a non-Instance reaches the wallet path. `DeepWell.state` now returns the zero state unless player is an Instance before reading `profiles[player]`.
+- R5: DeepWell.addDust accepts a bad player and reaches the wallet add path, so a non-Instance errors a Dust payout. `DeepWell.addDust` now returns 0 unless player is an Instance before reading the amount.
 
 ### [2026-12-18 02:07 Central] FROM: BUCK
 
