@@ -71,3 +71,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round08.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: TravelDoors portal nearest-player root type guard; pass 8 round 14 was SprintBar only.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - SeamRush freeSpot validates FIRST_SPOT as finite Vector3
+
+- **Fault / gap:** SeamRush freeSpot returned SeamRush.FIRST_SPOT without checking its type or finite components, so a bad capture hook value went into buildVein.
+- **Fix:** freeSpot now validates FIRST_SPOT is a finite Vector3 and otherwise falls through to a normal spot, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round09.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: SeamRush FIRST_SPOT finite Vector3 guard restored and tested; passes 1 to 8 never audited FREE_SPOT.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

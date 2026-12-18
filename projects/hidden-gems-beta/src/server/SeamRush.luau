@@ -42,17 +42,19 @@ local function nodesFolder()
 end
 
 local function freeSpot(tierId: string): Vector3?
+	local function finite(value)
+		return type(value) == "number" and value == value and math.abs(value) ~= math.huge
+	end
 	if SeamRush.FIRST_SPOT then
 		local spot = SeamRush.FIRST_SPOT
 		SeamRush.FIRST_SPOT = nil
-		return spot
+		if typeof(spot) == "Vector3" and finite(spot.X) and finite(spot.Y) and finite(spot.Z) then
+			return spot
+		end
 	end
 	local tier = tierById(tierId)
 	if not tier then
 		return nil
-	end
-	local function finite(value)
-		return type(value) == "number" and value == value and math.abs(value) ~= math.huge
 	end
 	if not finite(tier.width) or not finite(tier.z0) or not finite(tier.z1) or not finite(tier.floor)
 		or tier.width <= 10 or tier.z1 <= tier.z0 then
