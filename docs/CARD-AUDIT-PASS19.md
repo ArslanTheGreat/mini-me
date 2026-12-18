@@ -109,3 +109,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-13/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass19_round13.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - Detail bad row cleanup
+
+- **Fault / gap:** openDetail returned early on a non-table art row without clearing detailGirlId, the detail title or the open panel.
+- **Fix:** Clear detailGirlId, reset the title to CARD and hide the detail panel when the resolved row is not a table. Fix commit `ea1623967`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-14/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round14.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
