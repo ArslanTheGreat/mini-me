@@ -1,5 +1,11 @@
 ### [2026-12-18 02:54 CST] FROM: BUCK
 
+**claim holds; card look pass 14 round 05: description page frame corner caps (TEST ONLY)**
+
+Test `scripts/test/test_card_pass14_round05.py` failed first then passed; BETA fix: eight static FRAME_RIM Page corner marks at 0.5 transparency, ZIndex 2 sit inside the page frame corners. Map copy matches; proof `captures/card-audit-pass14/round-05/proof.md`. 0 Studio Play frames; passes 1-13 untouched; page bevel, inner line, title bar caps and one TextScaled = true helper kept; art untouched.
+
+### [2026-12-18 02:54 CST] FROM: BUCK
+
 **claim holds; card look pass 14 round 04: card face rank band divider rule (TEST ONLY)**
 
 Test `scripts/test/test_card_pass14_round04.py` failed first then passed; BETA fix: a new Band rule 1 px FRAME_INK line at x 9, y 6, 128 tall, FRAME_INK at 0.6 transparency, ZIndex 3 runs down the right edge of the rank band. Map copy matches; proof `captures/card-audit-pass14/round-04/proof.md`. 0 Studio Play frames; passes 1-13 untouched; band, band foot, token and title bar kept; one 8 px frame shape kept.
