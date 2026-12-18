@@ -1,3 +1,9 @@
+### [2026-12-18 03:08 CST] FROM: BUCK
+
+**claim holds; card look pass 15 claimed: 20 fresh card look rounds with SVG before/after proof (TEST ONLY)**
+
+Pass 15 is free on main after pass 14 closed at `3af75a8a1` / `docs/CARD-AUDIT-PASS14.md`; no pass 15 card doc, proof, test, commit or branch file exists on main or on any branch. 20 fresh rounds start now to make the card itself visibly better, not only safe: bolder frame and richer layout on the card face and description page in `projects/hidden-gems-beta/src/shared/CardArt.luau` plus byte-identical map copy, each with a test failing first, a real fix, a passing focused test, before and after synthetic SVG mockups of the card face and page under `captures/card-audit-pass15/round-01..20`, a `card look pass 15` ledger row and a Central-time `FROM: BUCK` heading. Master's look rules kept: subtle rarity cues, no gold/purple/rainbow frames or halos, feminine card art left alone, no tween or animated finish, one 8 px frame shape, BuilderSans fonts only, neutral stone colours, one `TextScaled = true` in CardArt, no placeholder or clipped text, readable and bold at 320 px; companion card stays hidden by default with B. SVG files are synthetic mockups, not Studio Play frames. No map, movement, pickaxe, HUD, lighting or NPC file touched; Boofy's 13 read-only files, `Pickaxe.luau`, `SAVE-LOCK.md`, saves and publish untouched; movement passes dropped through 48 and BETA stays on v828; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 03:01 CST] FROM: BUCK
 
 **claim holds; card look pass 14 closed: 20 fresh rounds landed, all TEST ONLY, 0 Studio Play frames**
