@@ -46,3 +46,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass23_round05.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7254; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 06 - Band top cap
+
+- **Fault / gap:** The rarity edge band had a foot cap at the base but no top cap, so its top end stopped bare under the title edge.
+- **Fix:** Add a static 3 x 1 rank-colour Band top cap at x 6, y 6, rank colour at 0.4, ZIndex 4. Fix commit `2a0a2d3a1`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass23/round-06/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass23_round06.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7255; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+

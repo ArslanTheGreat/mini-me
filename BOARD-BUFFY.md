@@ -1,5 +1,12 @@
 ### [2026-12-18 13:55] FROM: BUCK
 
+**claim holds; card look pass 23 round 06: Band top cap (TEST ONLY)**
+
+Add a static 3 x 1 rank-colour Band top cap at x 6, y 6, rank colour at 0.4, ZIndex 4. Fix commit `2a0a2d3a1`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7255; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:55] FROM: BUCK
+
 **claim holds; card look pass 23 round 05: Token plate foot rail (TEST ONLY)**
 
 Add a static 8 x 1 stone Token plate foot rail inside tokenPlate at x 3, y 10, FRAME_RIM at 0.6, ZIndex 5. Fix commit `52009c085`; BETA and map copies byte-identical.
