@@ -311,6 +311,8 @@ MovePose.TUCK = {
 
 function MovePose.tuckAt(elapsed: number): number
 	local cfg = MovePose.TUCK
+	-- PASS 27: a non-number, NaN or infinite elapsed time reads zero tuck.
+	if type(elapsed) ~= "number" or elapsed ~= elapsed or math.abs(elapsed) == math.huge then return 0 end
 	if not elapsed or elapsed ~= elapsed or elapsed <= 0 or elapsed >= cfg.seconds then
 		return 0
 	end
