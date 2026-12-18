@@ -404,6 +404,10 @@ function PickaxeJuice.hitStreakSpan(streak): number
 end
 
 function PickaxeJuice.hitStreakTint(streak): number
+	-- Pass 31 round 07: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -413,6 +417,10 @@ function PickaxeJuice.hitStreakTint(streak): number
 end
 
 function PickaxeJuice.hitStreakSize(streak): number
+	-- Pass 31 round 08: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -422,6 +430,10 @@ function PickaxeJuice.hitStreakSize(streak): number
 end
 
 function PickaxeJuice.hitStreakHold(streak): number
+	-- Pass 31 round 09: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -431,6 +443,10 @@ function PickaxeJuice.hitStreakHold(streak): number
 end
 
 function PickaxeJuice.hitStreakTail(streak): number
+	-- Pass 31 round 10: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -440,6 +456,10 @@ function PickaxeJuice.hitStreakTail(streak): number
 end
 
 function PickaxeJuice.hitStreakSlash(streak): number
+	-- Pass 31 round 11: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -556,6 +576,10 @@ end
 -- The trail window in seconds, read from the clip. It starts on frame 0 and ends on the clip's last
 -- follow-through frame, so a retimed clip moves the window with it and nothing here goes stale.
 function PickaxeJuice.windowFrames(): (number, number)
+	-- Pass 31 round 12: a non-number, non-string FOLLOW_FRAME must not be passed to tonumber.
+	if type(PickaxeClip.FOLLOW_FRAME) ~= "number" and type(PickaxeClip.FOLLOW_FRAME) ~= "string" then
+		PickaxeClip.FOLLOW_FRAME = nil
+	end
 	-- Pass 20 round 9: a NaN, infinite or non-number FOLLOW_FRAME must fall back before the trail window.
 	local endFrame = tonumber(PickaxeClip.FOLLOW_FRAME)
 	if not endFrame or endFrame ~= endFrame or endFrame < 0 or math.abs(endFrame) == math.huge then
