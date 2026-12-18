@@ -1,5 +1,12 @@
 ### [2026-12-18 13:33] FROM: BUCK
 
+**claim holds; card look pass 22 round 15: Reveal mount top inner rail (TEST ONLY)**
+
+Add a static 1 px stone Reveal mount rail top inside the reveal mount at x 10, y 3, 20 px width inset, transparency 0.75, ZIndex 40. Fix commit `0db7233c2`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7211; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:33] FROM: BUCK
+
 **claim holds; card look pass 22 round 14: Detail mount foot inner line (TEST ONLY)**
 
 Add a static 1 px stone Detail mount foot line inside the detail mount at 4 px insets, transparency 0.75, ZIndex 38. Fix commit `3252e2339`; BETA and map copies byte-identical.

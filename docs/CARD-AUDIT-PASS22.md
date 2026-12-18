@@ -118,3 +118,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass22_round14.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7210; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - Reveal mount top inner rail
+
+- **Fault / gap:** The reveal mount had a bold top band but no quiet inner rail under it, so the top edge looked heavier than the detail mount.
+- **Fix:** Add a static 1 px stone Reveal mount rail top inside the reveal mount at x 10, y 3, 20 px width inset, transparency 0.75, ZIndex 40. Fix commit `0db7233c2`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass22/round-15/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass22_round15.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7211; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
