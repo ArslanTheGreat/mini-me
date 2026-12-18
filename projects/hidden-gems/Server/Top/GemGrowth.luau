@@ -77,6 +77,9 @@ end
 
 function Growth.cut(p,node,q)
 	if type(p) ~= "table" then return end
+	if typeof(node) ~= "Instance" then return end
+	if type(q) ~= "number" or q ~= q or q == math.huge or q == -math.huge then return end
+	q = math.clamp(math.floor(q), 1, type(Config.gradeNames) == "table" and #Config.gradeNames or 1)
 	if type(p.inventory) ~= "table" then p.inventory = {} end
 	local chance = 0
 	for _,worker in ipairs(if type(p.team) == "table" then p.team else {}) do
@@ -105,7 +108,12 @@ function Growth.bag(p)
 	end
 	for _,core in ipairs(if type(p.cores) == "table" then p.cores else {}) do
 		if type(core) ~= "table" then continue end
-		local key=(core.variant or core.Variant or "Core").." · "..(core.gradeName or (type(core.grade) == "number" and Config.gradeNames[core.grade]) or "—")
+		local rawVariant = core.variant or core.Variant
+		local variant = if type(rawVariant) == "string" or type(rawVariant) == "number" then tostring(rawVariant) else "Core"
+		local rawGrade = core.gradeName
+		local gradeName = if type(rawGrade) == "string" and rawGrade ~= "" then rawGrade elseif type(rawGrade) == "number" then (type(Config.gradeNames) == "table" and Config.gradeNames[rawGrade]) or nil else nil
+		if not gradeName and type(core.grade) == "number" and type(Config.gradeNames) == "table" then gradeName = Config.gradeNames[core.grade] end
+		local key = variant .. " · " .. (gradeName or "—")
 		gems[key]=(gems[key] or 0)+1
 	end
 	local wallet = if type(p.wallet) == "table" then p.wallet else {}
@@ -141,6 +149,9 @@ function Growth.row(p,id)
 end
 
 function Growth.owned(p)
+	if type(p) ~= "table" then
+		return {}
+	end
 	local seen, ids = {}, {}
 	for key in (if type(p.inventory) == "table" then p.inventory else {}) do
 		local id = if type(key) == "string" then key:match("^copy:(.+)$") else nil

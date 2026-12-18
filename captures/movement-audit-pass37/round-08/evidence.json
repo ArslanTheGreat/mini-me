@@ -1,0 +1,10 @@
+{
+ "pass": 37,
+ "round": 8,
+ "kind": "TEST ONLY",
+ "commit": "043d17fe",
+ "test": "scripts/test/test_movement_pass37_round08.py",
+ "fix": {
+  "Parkour.canClimb top": "Parkour.canClimb guards wall.top type before tonumber."
+ }
+}

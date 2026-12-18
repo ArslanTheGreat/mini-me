@@ -90,11 +90,20 @@ local bars = {}
 local BAR_PALE = Color3.fromRGB(240, 237, 230)
 
 local function paleOf(q)
-	return BAR_PALE:Lerp((E.oreArt and E.oreArt.tints and E.oreArt.tints[q]) or BAR_PALE, 0.35)
+	local oreArt = if type(E) == "table" and type(E.oreArt) == "table" then E.oreArt else {}
+	local tints = if type(oreArt.tints) == "table" then oreArt.tints else {}
+	local tint = if type(q) == "number" and q == q then tints[q] else nil
+	if typeof(tint) ~= "Color3" then
+		tint = BAR_PALE
+	end
+	return BAR_PALE:Lerp(tint, 0.35)
 end
 
 local function barFor(s)
-	local gui = bars[s.m]
+	if type(s) ~= "table" then
+		return nil
+	end
+	local gui = if s.m ~= nil then bars[s.m] else nil
 	if gui and gui.Parent then
 		return gui
 	end
@@ -108,13 +117,17 @@ local function barFor(s)
 			old:Destroy()
 		end
 	end
-local width = (E.oreBar and E.oreBar.width) or 74
-	local height = (E.oreBar and E.oreBar.height) or 9
+	local oreBar = if type(E) == "table" and type(E.oreBar) == "table" then E.oreBar else {}
+	local rawWidth = oreBar.width
+	local width = if type(rawWidth) == "number" and rawWidth == rawWidth and rawWidth > 0 then rawWidth else 74
+	local rawHeight = oreBar.height
+	local height = if type(rawHeight) == "number" and rawHeight == rawHeight and rawHeight > 0 then rawHeight else 9
+	local reach = if type(E) == "table" and type(E.oreReach) == "number" and E.oreReach == E.oreReach and E.oreReach > 0 then E.oreReach else 8
 	gui = Instance.new("BillboardGui")
 	gui.Name = "HG_OreHealth"
 	gui.AlwaysOnTop = false
 	gui.LightInfluence = 0
-	gui.MaxDistance = E.oreReach + 4
+	gui.MaxDistance = reach + 4
 	gui.StudsOffsetWorldSpace = Vector3.new(0, 3.2, 0)
 	gui.Size = UDim2.fromOffset(width, height)
 	gui.Enabled = true
@@ -122,7 +135,8 @@ local width = (E.oreBar and E.oreBar.width) or 74
 	local frame = Instance.new("Frame")
 	frame.Name = "Frame"
 	frame.Size = UDim2.fromScale(1, 1)
-	frame.BackgroundColor3 = E.oreArt.rock
+	local oreArt = if type(E) == "table" and type(E.oreArt) == "table" then E.oreArt else {}
+	frame.BackgroundColor3 = if typeof(oreArt.rock) == "Color3" then oreArt.rock else BAR_PALE
 	frame.BackgroundTransparency = 0.2
 	frame.BorderSizePixel = 0
 	frame.ClipsDescendants = true
@@ -154,7 +168,7 @@ end
 -- the fill falls smoothly, on the same TweenService ease the ore art pulses with
 local function setBar(s, fraction, instant)
 	local gui = barFor(s)
-	if not gui then
+	if not gui or type(s) ~= "table" then
 		return
 	end
 	local frame = gui:FindFirstChild("Frame")
@@ -162,8 +176,9 @@ local function setBar(s, fraction, instant)
 	if not fill then
 		return
 	end
-	local target = UDim2.fromScale(math.clamp(fraction or 1, 0, 1), 1)
-	if s.barTween then
+	local rawFraction = if type(fraction) == "number" and fraction == fraction and fraction ~= math.huge and fraction ~= -math.huge then fraction else 1
+	local target = UDim2.fromScale(math.clamp(rawFraction, 0, 1), 1)
+	if s.barTween and typeof(s.barTween) == "Instance" then
 		s.barTween:Cancel()
 	end
 	if instant then
@@ -228,6 +243,9 @@ local function reset(s)
 	setBar(s, 1, true)
 end
 local function respawn(s)
+	if type(s) ~= "table" or typeof(s.m) ~= "Instance" then
+		return
+	end
 	s.seams = 0
 	-- PASS 188: the next break of this node pays its Glimmer again
 	s.glimmerPaid = false
@@ -236,7 +254,7 @@ local function respawn(s)
 	GemkinMine.clearWork(s.m)
 	s.m:SetAttribute("Spent",false)
 	Break.clear(s.m)
-	s.visible(true)
+	if type(s.visible) == "function" then s.visible(true) end
 	showBar(s, true)
 end
 

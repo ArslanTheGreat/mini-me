@@ -132,7 +132,7 @@ local function channelOf(effect)
 end
 
 local function conditionOf(effect)
-	local text = string.lower(effect or "")
+	local text = string.lower(if type(effect) == "string" then effect else "")
 	if string.find(text, "dark", 1, true) or string.find(text, "unlit", 1, true)
 		or string.find(text, "night", 1, true) or string.find(text, "dusk", 1, true)
 		or string.find(text, "shade", 1, true) then
@@ -268,6 +268,9 @@ function GemkinMine.work(player, ore, seconds)
 end
 
 function GemkinMine.clearWork(ore)
+	if ore == nil then
+		return
+	end
 	workedByOre[ore] = nil
 end
 
@@ -317,14 +320,21 @@ end
 -- "Cuts a grade III seam in 3.2 s": the swings a seam of the reference grade takes her, times the swing
 -- beat. Passives count, because they are always on; a trigger or a condition is a moment, not a rate.
 function GemkinMine.cutsText(p, id)
-	local grade = math.clamp(G.rateGrade or 3, 1, #E.qualityHits)
-	local swing = GemkinMine.swing(p, id, { floor = 0, grade = grade, swing = 1, quiet = true, worked = 0 })
-	if swing.progress <= 0 then
+	local hits = if type(E.qualityHits) == "table" and #E.qualityHits > 0 then E.qualityHits else { 3, 6, 8, 12, 16 }
+	local rawGrade = if type(G.rateGrade) == "number" and G.rateGrade == G.rateGrade and G.rateGrade ~= math.huge and G.rateGrade ~= -math.huge then G.rateGrade else 3
+	local grade = math.clamp(math.floor(rawGrade), 1, #hits)
+	local hitsForGrade = hits[grade]
+	if type(hitsForGrade) ~= "number" or hitsForGrade ~= hitsForGrade or hitsForGrade <= 0 then
 		return nil
 	end
-	local swings = math.clamp(math.ceil(E.qualityHits[grade] / swing.progress), 1, E.qualityHits[grade])
+	local swing = GemkinMine.swing(p, id, { floor = 0, grade = grade, swing = 1, quiet = true, worked = 0 })
+	if type(swing.progress) ~= "number" or swing.progress ~= swing.progress or swing.progress <= 0 then
+		return nil
+	end
+	local swings = math.clamp(math.ceil(hitsForGrade / swing.progress), 1, hitsForGrade)
 	local seconds = swings * GemkinMine.swingCycle(p, id)
-	return string.format("Cuts a grade %s seam in %.1f s", Config.gradeNames[grade], seconds)
+	local names = if type(Config.gradeNames) == "table" then Config.gradeNames else {}
+	return string.format("Cuts a grade %s seam in %.1f s", names[grade] or tostring(grade), seconds)
 end
 
 return GemkinMine

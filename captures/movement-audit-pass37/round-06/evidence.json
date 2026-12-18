@@ -1,0 +1,10 @@
+{
+ "pass": 37,
+ "round": 6,
+ "kind": "TEST ONLY",
+ "commit": "043d17fe",
+ "test": "scripts/test/test_movement_pass37_round06.py",
+ "fix": {
+  "Parkour.canClimb normal": "Parkour.canClimb guards normal x, y and z component types before tonumber."
+ }
+}

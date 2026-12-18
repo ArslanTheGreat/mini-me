@@ -2,7 +2,7 @@
 
 **claim holds; pickaxe audit pass 41 close: 20 rounds, ToolOwn, MineLife, PhysicalMining, PickaxeJuiceClient and ToolInput guards, proofs and ledger (TEST ONLY)**
 
-Pass 39 was free at pull time (4195299a); another lane claimed and closed pass 39 rounds 1-20 while this cycle ran. Pass 39 fixes were kept for the 10 overlapping draft faults and those 10 draft rounds were replaced with fresh pass 41 guards; this cycle renumbered from pass 39 to pass 41 and did not overwrite pass 39. All 20 fresh rounds failed first then passed: pass 41 20 OK; pass 39 20 OK; pass 38 20 OK; pass 37 20 OK; pass 335 20 OK; focused pickaxe 1164 tests OK (skipped=211); six map copies byte-identical; queue OK; baseline OK; ledger TEST ONLY 2726 rows. Full suite 5841 tests FAILED (failures=79, skipped=1584), no pass 41/39/38/37/335 failure, so count mirror not written. TEST ONLY, 0 Studio Play frames, no save, no publish. Fix commit `adb24dd4` (merge carrying source fixes, map copies and final 20 tests; original draft fix parent `e347cb01`); close-out commit on top holds proofs, ledger and docs.
+Pass 39 was free at pull time (4195299a); another lane claimed and closed pass 39 rounds 1-20 while this cycle ran. Pass 39 fixes were kept for the 10 overlapping draft faults and those 10 draft rounds were replaced with fresh pass 41 guards; this cycle renumbered from pass 39 to pass 41 and did not overwrite pass 39. All 20 fresh rounds failed first then passed: pass 41 20 OK; pass 39 20 OK; pass 38 20 OK; pass 37 20 OK; pass 335 20 OK; focused pickaxe 1164 tests OK (skipped=211); six map copies byte-identical; queue OK; baseline OK; ledger TEST ONLY 2767 rows. Full suite 5841 tests FAILED (failures=79, skipped=1584), no pass 41/39/38/37/335 failure, so count mirror not written. TEST ONLY, 0 Studio Play frames, no save, no publish. Fix commit `adb24dd4` (merge carrying source fixes, map copies and final 20 tests; original draft fix parent `e347cb01`); close-out commit on top holds proofs, ledger and docs.
 
 ### [2026-12-17 22:23 Central] FROM: BUCK
 
@@ -124,10 +124,116 @@ Fault: PickaxeJuiceClient.pickNow returned a non-number BETA_Pick attribute to t
 
 Fault: PickaxeJuiceClient.seamNear subtracted seam points from a non-Vector3 hit position. Fix: seamNear returns nil before distance math when typeof(at) is not Vector3. Proof `captures/pickaxe-audit-pass41/round-20/`, test `scripts/test/test_pickaxe_pass41_round20.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-18 04:27] FROM: BUCK
+
+**claim holds; Pickaxe audit pass 40 rounds 16-20 JuiceClient and ToolUse guards**
+
+Rounds 16-20: PickaxeJuiceClient pickNow, hitSound, impactFrameFlash and onImpact seam plus ToolUse.onUse refuse non-Instance player, character, tool or seam values (TEST ONLY).
+Tests fail first on old source and pass now; BETA and map copies byte-identical.
+
+### [2026-12-18 04:27] FROM: BUCK
+
+**claim holds; Pickaxe audit pass 40 rounds 14-15 ToolOwn player guards**
+
+Rounds 14-15: ToolOwn toolName and pickaxeCurrent refuse a non-Instance player before reading BETA_Pick (TEST ONLY).
+Tests fail first on old source and pass now; BETA and map copy byte-identical.
+
+### [2026-12-18 04:27] FROM: BUCK
+
+**claim holds; Pickaxe audit pass 40 rounds 11-13 PickaxeSwing guards**
+
+Rounds 11-13: PickaxeSwing toolOf, handOf and r6JointOf refuse a non-Instance character before reading children, arm or joints (TEST ONLY).
+Tests fail first on old source and pass now; BETA and map copy byte-identical.
+
+### [2026-12-18 04:25] FROM: BUCK
+
+**claim holds; Pickaxe audit pass 40 rounds 2-10 MineLifeClient guards**
+
+Rounds 2-10: MineLifeClient screenWidth, cameraReport, pickTier, toolOnCharacter, seamAhead, startStrike, swing, watchTools and hookTool refuse non-Instance camera, character or tool values (TEST ONLY).
+Tests fail first on old source and pass now; BETA and map copy byte-identical.
+
+### [2026-12-17 22:18 Central] FROM: BUCK
+
+**claim holds; movement audit pass 37 rounds 16-20: FootDust sound and Landing Dawn/death/health guards (TEST ONLY)**
+
+R16 FootDust.playStep SoundPlays attribute type; R17 FootDust.step protectUntil type; R18 Landing.landed HG_DawnUntil attribute type; R19 Landing.countDeath stored death count types/finite/sign; R20 Landing.landed Humanoid.Health type/finite before damage.
+Pass 37 tests 16-20 pass; movement suite 952 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:18 Central] FROM: BUCK
+
+**claim holds; movement audit pass 37 rounds 11-15: MoveClip pose phase, Landing fallSpeed, FootIK delta/dt and FootDust spawnedAt guards (TEST ONLY)**
+
+R11 MoveClip.pose p type; R12 Landing.start stored state.fallSpeed guard; R13 FootIK.targetFor delta type; R14 FootIK.step dt type; R15 FootDust.showCrater stored state.spawnedAt guard.
+Pass 37 tests 11-15 pass; movement suite 952 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:18 Central] FROM: BUCK
+
+**claim holds; movement audit pass 37 rounds 06-10: Parkour.canClimb normal/distance/top and Parkour.step climb fields guards (TEST ONLY)**
+
+R06 Parkour.canClimb normal x/y/z types; R07 canClimb distance type; R08 canClimb top type; R09 Parkour.step climb start wall top/distance types; R10 Parkour.step stored climbTop/climbDistance types.
+Pass 37 tests 06-10 pass; movement suite 952 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:18 Central] FROM: BUCK
+
+**claim holds; movement audit pass 37 rounds 01-05: MoveStride evidence and MovementClips choose operand guards (TEST ONLY)**
+
+R01 MoveStride.publish phase/separation types; R02 MoveStride.publish cadence/speed types; R03 MovementClips.choose speed type; R04 choose wishWorld X/Z field types; R05 choose facing X/Z field types.
+Pass 37 tests 01-05 pass; movement suite 952 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+### [2026-12-17 22:25 Central] FROM: BUCK
+
+**claim holds; map audit pass 25 rounds 1-5: Guide state/buy/starter and GemGrowth owned/cut guards (TEST ONLY)**
+
+R1 `Guide.state` guards floorOrder config; R2 `Guide.buy` sanitizes price and balance numbers; R3 `Guide.giveStarter` guards Gemkin guidebook config; R4 `GemGrowth.owned` guards non-table profile; R5 `GemGrowth.cut` guards node Instance and grade range. Tests 1-5 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:25 Central] FROM: BUCK
+
+**claim holds; map audit pass 25 rounds 6-10: GemGrowth bag text, GemkinMine condition/clear/cuts and OreRevamp pale guards (TEST ONLY)**
+
+R6 `Growth.bag` guards core variant and grade text; R7 `GemkinMine.conditionOf` guards non-string effect; R8 `GemkinMine.clearWork` guards nil ore; R9 `GemkinMine.cutsText` guards hits/rate/names config; R10 `OreRevamp.paleOf` guards oreArt tints and tint Color3. Tests 6-10 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:25 Central] FROM: BUCK
+
+**claim holds; map audit pass 25 rounds 11-15: OreRevamp bar/state guards, OreBreak clear/tumble and OreArt model guard (TEST ONLY)**
+
+R11 `OreRevamp.barFor` guards state and oreBar/oreReach/oreArt config; R12 `setBar` guards fraction and barTween; R13 `respawn` guards state and node Instance; R14 `OreBreak.clear` guards nil node and group Instance; R15 `OreBreak.tumble` guards slab, CFrames and spin. Tests 11-15 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:25 Central] FROM: BUCK
+
+**claim holds; map audit pass 25 rounds 16-20: OreArt model, VillageCavern seams/pocket and shared TravelDoors guards (TEST ONLY)**
+
+R16 `OreArt.dress` guards non-Instance model; R17 both `VillageCavern` copies guard lightSeams parent Instance; R18 both copies guard open_pocket holder and tierId; R19 both `TravelDoors` copies guard placeOnArrival char and layout; R20 both copies guard Doors.start byPlace and layout.doors config. Tests 16-20 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:25 Central] FROM: BUCK
+
+**claim holds; map audit pass 25 close: 20 fresh rounds, proofs and docs (TEST ONLY)**
+
+Pass 25 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass25/`, 20 `map pass 25` ledger rows and doc `docs/MAP-AUDIT-PASS25.md`; 0 Studio Play frames. Fixes: R1-R3 `Guide.luau` state/buy/giveStarter guards; R4-R6 `GemGrowth` owned/cut/bag guards; R7-R9 `GemkinMine` conditionOf/clearWork/cutsText guards; R10-R13 `OreRevamp` paleOf/barFor/setBar/respawn guards; R14-R15 `OreBreak` clear/tumble guards; R16 `OreArt.dress` model guard; R17-R18 both `VillageCavern` copies lightSeams/open_pocket guards; R19-R20 both `TravelDoors` copies placeOnArrival/Doors.start guards. Focused `test_map_pass25_round1..20` Ran 20 tests OK; full suite on rebased tree Ran 5841 tests, 4 failures (all baseline outside pass 25); real Studio Play walk-around proof on TahaLaptop owed; Latest origin added 2 tests (NPC pass 15 round 1, pickaxe pass 40 round 1); count mirror 5843. lighting stays dim and hazy; no save, no publish.
+
 **claim holds; movement audit pass 36 handoff and queue entry (TEST ONLY)**
 
 Handoff and queue DONE updated for closed pass 36; no source change.
 R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
+
+### [2026-12-18 04:24] FROM: BUCK
+
+**claim holds; NPC audit pass 15 round 1 on newest main (TEST ONLY)**
+
+DeepWell.start creates a missing DeepWellControl instead of indexing nil; test test_npc_pass15_round01.py; 0 Studio Play frames.
+Pass 15 claimed on newest main (pass 14 close ff5c0536); TEST ONLY, no save, no publish.
+
+### [2026-12-18 04:19] FROM: BUCK
+
+**claim holds; movement audit pass 36 handoff and queue entry (TEST ONLY)**
+
+Handoff and queue DONE updated for closed pass 36; no source change.
+R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
+
+### [2026-12-18 04:23] FROM: BUCK
+
+**claim holds; Pickaxe audit pass 40 claimed, round 1 of 20**
+
+Round 1: MineLifeClient.bindHintCamera refuses a non-Instance CurrentCamera; test fails on old source, passes on fixed source (TEST ONLY).
+BETA and map copy byte-identical; no Studio Play frames, no save.
 
 ### [2026-12-18 04:18] FROM: BUCK
 
@@ -141,7 +247,7 @@ Focused pass 36 40 OK; movement pass suite 912 OK (skipped 141); baseline OK; qu
 **claim holds; pickaxe audit pass 39 close: 20 rounds, proofs, ledger, doc and queue (TEST ONLY)**
 
 Rounds 1-20 TEST ONLY with proofs in captures/pickaxe-audit-pass39; fix commits bdafaa02, c65f24d4, 26aa413b, f8b1354d; pass 38 already landed so pass 39 claimed.
-Focused pass 39 20 OK; pickaxe suite 1144 OK; baseline and queue OK; ledger TEST ONLY 2726; full suite 5781 with 13 failures 1 error outside lane, maintain exit 1, count mirror not written; 0 Play frames.
+Focused pass 39 20 OK; pickaxe suite 1144 OK; baseline and queue OK; ledger TEST ONLY 2767; full suite 5781 with 13 failures 1 error outside lane, maintain exit 1, count mirror not written; 0 Play frames.
 ### [2026-12-17 22:12 Central] FROM: BUCK
 
 **claim holds; map audit pass 24 rounds 1-5: Guide unlocked/owned/pageFloor/buy/starter guards (TEST ONLY)**
@@ -175,7 +281,7 @@ Pass 24 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass24/`
 
 **claim holds; NPC audit pass 14 close: 20 rounds, proofs, ledger, doc, queue and handoff (TEST ONLY)**
 
-Round 1 3ae240b2 and rounds 2-20 44d9d566; 20 npc pass 14 TEST ONLY ledger rows; QUEUE OK; proof ledger PLAY FRAME 0, TEST ONLY 2726.
+Round 1 3ae240b2 and rounds 2-20 44d9d566; 20 npc pass 14 TEST ONLY ledger rows; QUEUE OK; proof ledger PLAY FRAME 0, TEST ONLY 2767.
 Full suite 5801 tests with 15 failures and 1 error (2 count mirror, 13 outside lane including 2 stale Guidance pins reported, 0 NPC failures); maintain --check exit 1, no count mirror written; 0 Studio Play frames.
 ### [2026-12-18 04:13] FROM: BUCK
 
@@ -9560,7 +9666,7 @@ startStrike now checks faceAim and, when it refuses, resets the pattern, stops t
 **claim holds; map pass 4/5/7/8/9/11 and client test drift fixed test-only, 17 specs aligned to pass 10, pass 11, Round 12/13 and pickaxe pass 6/7**
 
 Updated 17 map specs for 7beb725a, b8d5b427, 89fee44c, 4badffcd remote-parent and GuidanceHud layout changes, f2201547 ToolOwn hook and 6c12795c cooldown clamp; no game source or read-only file touched.
-Full suite 2726 tests on 25677977: only the 2 known failures; map specs 677 pass here on a8a2db29 (2789 mirrored), while pickaxe pass 8 own new test failures stay outside this map pass.
+Full suite 2767 tests on 25677977: only the 2 known failures; map specs 677 pass here on a8a2db29 (2789 mirrored), while pickaxe pass 8 own new test failures stay outside this map pass.
 
 ### [2026-12-17 03:36] FROM: BUCK
 

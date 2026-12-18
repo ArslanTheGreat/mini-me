@@ -50,6 +50,10 @@ local function toolName(id, player)
 		player = nil
 	end
 	if id == "pickaxe" then
+		-- Pass 40 round 14: a non-Instance player must not be read for its saved pick.
+		if typeof(player) ~= "Instance" then
+			player = nil
+		end
 		return PickaxeTiers.forPick(player and player:GetAttribute("BETA_Pick")).name
 	end
 	return "HG_Tool_" .. id
@@ -87,6 +91,10 @@ local function pickaxeCurrent(player, id, tool)
 	end
 	if not tool or id ~= "pickaxe" then
 		return tool ~= nil
+	end
+	-- Pass 40 round 15: a non-Instance player must not be read for its saved pick.
+	if typeof(player) ~= "Instance" then
+		return false
 	end
 	if tool.Name:find("_retired_") then
 		return false

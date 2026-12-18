@@ -679,7 +679,8 @@ function DeepWell.start()
 	local okControl, isControl = pcall(function()
 		return control == nil or control:IsA("BindableFunction")
 	end)
-	if not okControl or not isControl then
+	-- Pass 15 round 1: a missing control is created, never indexed as nil.
+	if control == nil or not okControl or not isControl then
 		if control then
 			control:Destroy()
 		end

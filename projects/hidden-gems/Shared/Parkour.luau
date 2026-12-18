@@ -186,17 +186,17 @@ function Parkour.canClimb(wall): boolean
 	end
 	local n = wall.normal
 	if type(n) ~= "table" then return false end
-	local nx, ny, nz = tonumber(n.x) or 0, tonumber(n.y) or 0, tonumber(n.z) or 0
+	if type(n.x) ~= "number" and type(n.x) ~= "string" then n.x = 0 end; if type(n.y) ~= "number" and type(n.y) ~= "string" then n.y = 0 end; if type(n.z) ~= "number" and type(n.z) ~= "string" then n.z = 0 end; local nx, ny, nz = tonumber(n.x) or 0, tonumber(n.y) or 0, tonumber(n.z) or 0
 	if nx ~= nx or ny ~= ny or nz ~= nz or math.abs(nx) == math.huge or math.abs(ny) == math.huge or math.abs(nz) == math.huge then return false end
 	if nx * nx + ny * ny + nz * nz < 1e-12 then return false end
-	local distance = tonumber(wall.distance)
+	if type(wall.distance) ~= "number" and type(wall.distance) ~= "string" then wall.distance = nil end; local distance = tonumber(wall.distance)
 	if distance == nil or distance ~= distance or math.abs(distance) == math.huge or distance < 0 or distance > C.reach + 1e-6 then
 		return false
 	end
 	if Parkour.wallTilt(wall) > C.maxTilt + 1e-6 then
 		return false
 	end
-	local top = tonumber(wall.top)
+	if type(wall.top) ~= "number" and type(wall.top) ~= "string" then wall.top = nil end; local top = tonumber(wall.top)
 	if top == nil or top ~= top or math.abs(top) == math.huge or top <= 0 or top > C.maxTop + 1e-6 then
 		return false
 	end
@@ -446,8 +446,8 @@ function Parkour.step(state, input, dt)
 		state.height = 0
 		state.stance = "stand"
 		state.boosting = false
-		state.climbTop = tonumber(wall.top) or 0
-		state.climbDistance = tonumber(wall.distance) or 0
+		if type(wall.top) ~= "number" and type(wall.top) ~= "string" then wall.top = nil end; state.climbTop = tonumber(wall.top) or 0
+		if type(wall.distance) ~= "number" and type(wall.distance) ~= "string" then wall.distance = nil end; state.climbDistance = tonumber(wall.distance) or 0
 		state.climbNormal = { x = nx, y = ny, z = nz }
 	end
 
@@ -550,6 +550,7 @@ function Parkour.step(state, input, dt)
 		planStamina = C.stamina
 		planClimbPhase = state.mode
 		if state.mode == "mantle" then
+			if type(state.climbTop) ~= "number" and type(state.climbTop) ~= "string" then state.climbTop = nil end; if type(state.climbDistance) ~= "number" and type(state.climbDistance) ~= "string" then state.climbDistance = nil end
 			local top = tonumber(state.climbTop) or 0
 			local climbRise = math.min(top, C.speed * C.climbTime)
 			local remaining = math.max(0, top - climbRise)

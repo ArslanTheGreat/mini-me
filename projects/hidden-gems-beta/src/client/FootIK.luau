@@ -112,7 +112,7 @@ function FootIK.targetFor(foot: Vector3, delta: number): Vector3
 	if fx ~= fx or fy ~= fy or fz ~= fz or math.abs(fx) == math.huge or math.abs(fy) == math.huge or math.abs(fz) == math.huge then
 		fx, fy, fz = 0, 0, 0
 	end
-	local d = tonumber(delta) or 0; if d ~= d or math.abs(d) == math.huge then d = 0 end
+	if type(delta) ~= "number" and type(delta) ~= "string" then delta = 0 end; local d = tonumber(delta) or 0; if d ~= d or math.abs(d) == math.huge then d = 0 end
 	return Vector3.new(fx, fy + d, fz)
 end
 
@@ -196,7 +196,7 @@ function FootIK.step(state, leg, dt: number): boolean
 
 	-- the fade, so a step eases in and out instead of snapping
 	local weight = state[leg.name .. "Weight"]
-	local stepDt = tonumber(dt) or 0; if stepDt ~= stepDt or math.abs(stepDt) == math.huge or stepDt < 0 then stepDt = 0 end
+	if type(dt) ~= "number" and type(dt) ~= "string" then dt = 0 end; local stepDt = tonumber(dt) or 0; if stepDt ~= stepDt or math.abs(stepDt) == math.huge or stepDt < 0 then stepDt = 0 end
 	local rate = if FootIK.FADE > 0 then stepDt / FootIK.FADE else 1
 	if wanted > weight then
 		weight = math.min(wanted, weight + rate)

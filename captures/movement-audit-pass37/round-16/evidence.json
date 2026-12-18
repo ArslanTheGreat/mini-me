@@ -1,0 +1,10 @@
+{
+ "pass": 37,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "e3835f1c",
+ "test": "scripts/test/test_movement_pass37_round16.py",
+ "fix": {
+  "FootDust.playStep SoundPlays": "FootDust.playStep sanitizes the stored SoundPlays attribute before incrementing it."
+ }
+}

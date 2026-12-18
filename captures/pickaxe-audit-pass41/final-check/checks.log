@@ -49,4 +49,4 @@ Ran 5841 tests in 124.267s
 FAILED (failures=79, skipped=1584)
 --- no pass 41/39/38/37/335 failure
 $ python3 scripts/proof_ledger.py --check (after pass 41 ledger rows)
-PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2726 rows
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2767 rows

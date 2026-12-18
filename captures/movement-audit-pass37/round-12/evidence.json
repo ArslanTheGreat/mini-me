@@ -1,0 +1,10 @@
+{
+ "pass": 37,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "54acff1a",
+ "test": "scripts/test/test_movement_pass37_round12.py",
+ "fix": {
+  "Landing.start fallSpeed": "Landing.start sanitizes stored state.fallSpeed before math.max."
+ }
+}

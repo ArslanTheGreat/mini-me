@@ -147,6 +147,10 @@ local JOBS = {
 }
 
 local function onUse(player, id)
+	-- Pass 40 round 20: a non-Instance player must not be read for its name before any guard.
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	if type(id) ~= "string" or not known(id) then
 		print(string.format("[ToolUse] %s sent an unknown tool id: %s", player.Name, tostring(id)))
 		return

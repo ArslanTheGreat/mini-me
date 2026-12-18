@@ -10,6 +10,7 @@ end
 function Art.dress(m,t,q)
 	q=validGrade(q)
 	if not (t and t:IsA("BasePart")) then return function() end end
+	if typeof(m) ~= "Instance" then return function() end end
 	local rock
 	for _,p in m:GetDescendants() do
 		if p:IsA("BasePart") then

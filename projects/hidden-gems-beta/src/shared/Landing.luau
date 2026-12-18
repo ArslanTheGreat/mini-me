@@ -157,7 +157,11 @@ function Landing.countDeath(player): number
 		return 0
 	end
 	local key = Landing.CFG.death.key
-	p[key] = (p[key] or 0) + 1
+	local raw = p[key]
+	if type(raw) ~= "number" and type(raw) ~= "string" then raw = 0 end
+	local prev = tonumber(raw) or 0
+	if prev ~= prev or math.abs(prev) == math.huge or prev < 0 then prev = 0 end
+	p[key] = math.floor(prev) + 1
 	player:SetAttribute("HG_Deaths", p[key])
 	if Save then
 		Save.save(player) -- the same store, the same key: profile.deaths rides with cores and wallet
@@ -206,7 +210,7 @@ function Landing.landed(player, character, speedDown)
 	local caught = false
 	if humanoid and damage > 0 then
 		local now = os.clock()
-		local dawnUntil = tonumber(player:GetAttribute("HG_DawnUntil")) or 0
+		if type(player:GetAttribute("HG_DawnUntil")) ~= "number" and type(player:GetAttribute("HG_DawnUntil")) ~= "string" then player:SetAttribute("HG_DawnUntil", 0) end; local dawnUntil = tonumber(player:GetAttribute("HG_DawnUntil")) or 0
 		if now < dawnUntil and player:GetAttribute("HG_DawnFallReady") == true then
 			caught = true
 			damage = 0
@@ -217,10 +221,12 @@ function Landing.landed(player, character, speedDown)
 	end
 	if humanoid and damage > 0 then
 		local before = humanoid.Health
-		humanoid.Health = math.max(0, before - damage)
-		player:SetAttribute("HG_Damage", damage)
-		if humanoid.Health <= 0 then
-			Landing.died(player, character)
+		if type(before) == "number" and before == before and math.abs(before) ~= math.huge then
+			humanoid.Health = math.max(0, before - damage)
+			player:SetAttribute("HG_Damage", damage)
+			if humanoid.Health <= 0 then
+				Landing.died(player, character)
+			end
 		end
 	end
 	return { tier = tier, effect = effect, damage = damage, caught = caught }
@@ -271,7 +277,7 @@ function Landing.start(player)
 			end
 			local vy = root.AssemblyLinearVelocity.Y
 			if vy < 0 then
-				state.fallSpeed = math.max(state.fallSpeed or 0, -vy)
+				local prevFall = state.fallSpeed; if type(prevFall) ~= "number" or prevFall ~= prevFall or math.abs(prevFall) == math.huge or prevFall < 0 then prevFall = 0 end; state.fallSpeed = math.max(prevFall, -vy)
 			end
 		end)
 		state.stateConnection = humanoid.StateChanged:Connect(function(_, new)
