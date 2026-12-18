@@ -1,5 +1,12 @@
 ### [2026-12-18 13:02] FROM: BUCK
 
+**claim holds; card look pass 21 round 13: Bond track right cap (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7136 2 OK; BETA and map copies identical**
+
+Fix: Add a static stone Bond track right cap at scale 0.96, 0.18, 0.02 by 0.64, FRAME_RIM at 0.6, ZIndex 4. Fix commit 521462b35. Proof under captures/card-audit-pass21/round-13/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
 **claim holds; card look pass 21 round 12: Bond track left cap (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7135 2 OK; BETA and map copies identical**
 
 Fix: Add a static stone Bond track left cap at scale 0.02, 0.18, 0.02 by 0.64, FRAME_RIM at 0.6, ZIndex 4. Fix commit b7a7b8de5. Proof under captures/card-audit-pass21/round-12/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
