@@ -1511,6 +1511,15 @@ cinemaNameEdgeRight.BorderSizePixel = 0
 cinemaNameEdgeRight.ZIndex = 41
 cinemaNameEdgeRight.Parent = cinema
 
+local cinemaNameEdgeTop = Instance.new("Frame")
+cinemaNameEdgeTop.Name = "Reveal name edge top"
+cinemaNameEdgeTop.Position = UDim2.new(0, 12, 1, -116)
+cinemaNameEdgeTop.Size = UDim2.new(1, -26, 0, 1)
+cinemaNameEdgeTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+cinemaNameEdgeTop.BackgroundTransparency = 0.55
+cinemaNameEdgeTop.BorderSizePixel = 0
+cinemaNameEdgeTop.ZIndex = 41
+cinemaNameEdgeTop.Parent = cinema
 local cinemaLine = Instance.new("TextLabel")
 cinemaLine.BackgroundTransparency = 1
 cinemaLine.Position = UDim2.new(0, 0, 1, -42)
