@@ -266,9 +266,35 @@ frames["r12-break-shade-drop"] = (
     "the flat dark shade drops a touch lower as it collapses height then width over about 0.2 s.",
 )
 
+verdicts = {
+    "r01-idle-tilt": ("looks right against the spec in this source mockup", "looks off if the head slips off the shoulder or the hand leaves the grip line"),
+    "r02-walk-bend": ("looks right against the spec in this source mockup", "looks off if the shaft bends so far it leaves the shoulder top"),
+    "r03-run-nod": ("looks right against the spec in this source mockup", "looks off if the nod reads as a bounce or the flight lift is lost"),
+    "r04-air-back": ("looks right against the spec in this source mockup", "looks off if the head clips the shoulder or the shaft leaves the hand"),
+    "r05-land-side": ("looks right against the spec in this source mockup", "looks off if the side settle clips the torso or does not return to rest"),
+    "r06-slash-core-white": ("looks right against the spec in this source mockup", "looks off if the slash reads as a bright bloom ball or heavy glow"),
+    "r07-slash-center-lift": ("looks right against the spec in this source mockup", "looks off if the crescent no longer clears the seam or lasts longer than about 1 s"),
+    "r08-slash-tail-glow": ("looks right against the spec in this source mockup", "looks off if the tail reads as smoke or stays past the 1.0 s fade"),
+    "r09-weak-spot-grow": ("looks right against the spec in this source mockup", "looks off if hit 1 shows a shine or the spot does not hide on the breaking blow"),
+    "r10-weak-spot-tint": ("looks right against the spec in this source mockup", "looks off if the weak spot turns neon or loses its white-warm seam read"),
+    "r11-break-dust-lift-reset": ("looks right and fixes the pass 60 weird item (unused breakDustLift, parked pooled dust parts)", "looks off if puffs rise too far, fade later than 0.42 s, or a ghost puff stays visible"),
+    "r12-break-shade-drop": ("looks right against the spec in this source mockup", "looks off if the shade clips under the floor or stops collapsing height first"),
+}
+
 for slug, (title, sub, cards, note) in frames.items():
     svg = HEAD.format(title=title, sub=sub) + cards + FRAME_NOTE.format(note=note) + TAIL
-    (FRAMES / f"{slug}.svg").write_text(svg, encoding="utf-8")
+    folder = FRAMES / slug
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "frame.svg").write_text(svg, encoding="utf-8")
+    verdict, caution = verdicts[slug]
+    (folder / "note.md").write_text(
+        f"# {title}\n\n"
+        f"- **Frame:** `frame.svg` (source-based SVG mockup, not a live Studio Play screenshot)\n"
+        f"- **What to look for:** {note}\n"
+        f"- **Looks like it should?** {verdict}. Live Play check is still owed on TahaLaptop.\n"
+        f"- **What would be off:** {caution}.\n",
+        encoding="utf-8",
+    )
 
 # Look-check sheet against how the pickaxe is supposed to look.
 look = """<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700">
@@ -346,24 +372,23 @@ look = """<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" view
 """
 (ROOT / "look-check.svg").write_text(look, encoding="utf-8")
 
-notes = """# Pass 61 proof frames - what to look for in each frame (TEST ONLY)
+notes = """# Pass 61 proof frames - what to look for in each frame folder (TEST ONLY)
 
-These are source-based SVG mockups for each pass 61 change, not live Studio Play screenshots.
-Live Play look is still owed on TahaLaptop. The spec check is in `LOOK-CHECK.md` and `look-check.svg`.
+Each frame folder holds `frame.svg` (source-based SVG mockup, not a live Studio Play screenshot) and `note.md` (what to look for, whether it looks like it should, and what would be off). Live Play look is still owed on TahaLaptop. The spec check is in `LOOK-CHECK.md` and `look-check.svg`.
 
-- `frames/r01-idle-tilt.svg` - Look for the pick head tilting slowly on the shoulder (0.006 rad at 0.33 Hz) while the hand stays on the grip and the shaft stays on the shoulder.
-- `frames/r02-walk-bend.svg` - Look for a slight bend of the shaft with each step (0.007 rad) while the head stays planted on the shoulder.
-- `frames/r03-run-nod.svg` - Look for the head dipping a little on each foot contact while running (0.007 rad), with the flight lift kept.
-- `frames/r04-air-back.svg` - Look for the shaft sitting slightly further back in the air (0.010 rad) while the head still clears the shoulder.
-- `frames/r05-land-side.svg` - Look for a small side settle of the head on landing (0.008 rad) that returns to the rest pose.
-- `frames/r06-slash-core-white.svg` - Look for a cleaner near-white core line in the slash (5% mix) on dark rock; the slash stays light and short.
-- `frames/r07-slash-center-lift.svg` - Look for the crescent bowing slightly higher through its middle (0.02 extra lift) while it lingers.
-- `frames/r08-slash-tail-glow.svg` - Look for the trailing slash tail staying visible a little longer before fading in the same 1.0 s.
-- `frames/r09-weak-spot-grow.svg` - Look for the weak-spot shine growing a little from hit 2 to hit 4 (+5% per later hit, cap +20%) and hiding on the breaking blow.
-- `frames/r10-weak-spot-tint.svg` - Look for the weak spot leaning warm gold on an ore node while a seam stays near white-warm (12% hit-colour tint).
-- `frames/r11-break-dust-lift-reset.svg` - Look for break dust puffs rising slightly (lift 0.10) before drifting out, and the pooled parts resetting out of sight after 0.42 s.
-- `frames/r12-break-shade-drop.svg` - Look for the dark shade sinking slightly (0.06 studs) while it collapses height first (60%) then width (40%) over 0.20 s.
-- `look-check.svg` - Look for the spec check (grip frame head at -X, shoulder rest, tier look table) and the flagged weird items.
+- `frames/r01-idle-tilt/` - Look for the pick head tilting slowly on the shoulder (0.006 rad at 0.33 Hz) while the hand stays on the grip and the shaft stays on the shoulder. Looks right in mockup.
+- `frames/r02-walk-bend/` - Look for a slight bend of the shaft with each step (0.007 rad) while the head stays planted on the shoulder. Looks right in mockup.
+- `frames/r03-run-nod/` - Look for the head dipping a little on each foot contact while running (0.007 rad), with the flight lift kept. Looks right in mockup.
+- `frames/r04-air-back/` - Look for the shaft sitting slightly further back in the air (0.010 rad) while the head still clears the shoulder. Looks right in mockup.
+- `frames/r05-land-side/` - Look for a small side settle of the head on landing (0.008 rad) that returns to the rest pose. Looks right in mockup.
+- `frames/r06-slash-core-white/` - Look for a cleaner near-white core line in the slash (5% mix) on dark rock; the slash stays light and short. Looks right in mockup.
+- `frames/r07-slash-center-lift/` - Look for the crescent bowing slightly higher through its middle (0.02 extra lift) while it lingers. Looks right in mockup.
+- `frames/r08-slash-tail-glow/` - Look for the trailing slash tail staying visible a little longer before fading in the same 1.0 s. Looks right in mockup.
+- `frames/r09-weak-spot-grow/` - Look for the weak-spot shine growing a little from hit 2 to hit 4 (+5% per later hit, cap +20%) and hiding on the breaking blow. Looks right in mockup.
+- `frames/r10-weak-spot-tint/` - Look for the weak spot leaning warm gold on an ore node while a seam stays near white-warm (12% hit-colour tint). Looks right in mockup.
+- `frames/r11-break-dust-lift-reset/` - Look for break dust puffs rising slightly (lift 0.10) before drifting out, and the pooled parts resetting out of sight after 0.42 s. Looks right and fixes the pass 60 weird item.
+- `frames/r12-break-shade-drop/` - Look for the dark shade sinking slightly (0.06 studs) while it collapses height first (60%) then width (40%) over 0.20 s. Looks right in mockup.
+- `look-check.svg` + `LOOK-CHECK.md` - Look for the spec check (grip frame head at -X, shoulder rest, tier look table) and the flagged weird items (shared tier silhouette, flat Slate on obsidian/uranium, thin CC0 edge, fixed R11 items, breaking-blow dust slot reuse).
 """
 (ROOT / "NOTES.md").write_text(notes, encoding="utf-8")
 
@@ -433,7 +458,7 @@ proof = """# Pickaxe feel pass 61 repo-side proof (TEST ONLY)
 - After fix: `test_pickaxe_feel_pass61_*.py` Ran 15 tests OK.
 - Focused pickaxe suite: Ran 1551 tests OK (skipped=211).
 - BETA/map copies of `PickaxeCarry.luau`, `PickaxeJuice.luau`, `PickaxeJuiceClient.luau` byte-identical with `cmp`.
-- Proof frames: `frames/r01-idle-tilt.svg` .. `frames/r12-break-shade-drop.svg` with `NOTES.md`; look check `look-check.svg` + `LOOK-CHECK.md`.
+- Proof frames: `frames/r01-idle-tilt/frame.svg` .. `frames/r12-break-shade-drop/frame.svg`, each folder with `note.md` (what to look for + looks right / off), plus `NOTES.md`; look check `look-check.svg` + `LOOK-CHECK.md`.
 - 0 Studio Play frames; no save, no publish. Play checklist owed on TahaLaptop.
 """
 (ROOT / "proof.md").write_text(proof, encoding="utf-8")

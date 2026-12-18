@@ -5,5 +5,5 @@
 - After fix: `test_pickaxe_feel_pass61_*.py` Ran 15 tests OK.
 - Focused pickaxe suite: Ran 1551 tests OK (skipped=211).
 - BETA/map copies of `PickaxeCarry.luau`, `PickaxeJuice.luau`, `PickaxeJuiceClient.luau` byte-identical with `cmp`.
-- Proof frames: `frames/r01-idle-tilt.svg` .. `frames/r12-break-shade-drop.svg` with `NOTES.md`; look check `look-check.svg` + `LOOK-CHECK.md`.
+- Proof frames: `frames/r01-idle-tilt/frame.svg` .. `frames/r12-break-shade-drop/frame.svg`, each folder with `note.md` (what to look for + looks right / off), plus `NOTES.md`; look check `look-check.svg` + `LOOK-CHECK.md`.
 - 0 Studio Play frames; no save, no publish. Play checklist owed on TahaLaptop.
