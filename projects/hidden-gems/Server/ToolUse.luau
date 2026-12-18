@@ -261,7 +261,9 @@ function ToolUse.start()
 		lastUse[player] = nil
 		useTokens[player] = nil
 	end)
-	print("[ToolUse] ready: " .. REMOTE_FOLDER .. "." .. REMOTE_NAME .. " guards " .. table.concat(Tools.IDS, ", "))
+	-- Pass 43 round 7: a non-table Tools.IDS must not reach table.concat.
+	local idList = if type(Tools.IDS) == "table" then Tools.IDS else {}
+	print("[ToolUse] ready: " .. REMOTE_FOLDER .. "." .. REMOTE_NAME .. " guards " .. table.concat(idList, ", "))
 	return "ToolUse ready"
 end
 

@@ -103,6 +103,10 @@ local function useTool(source: string)
 	local use = ReplicatedStorage:FindFirstChild("HG_ToolUse")
 	if not use then
 		local folder = ReplicatedStorage:FindFirstChild("HG_ToolRemotes")
+		-- Pass 43 round 6: a non-Instance remotes folder must not call FindFirstChild.
+		if folder ~= nil and typeof(folder) ~= "Instance" then
+			folder = nil
+		end
 		use = folder and folder:FindFirstChild("HG_ToolUse")
 	end
 	if not (use and use:IsA("RemoteEvent")) then

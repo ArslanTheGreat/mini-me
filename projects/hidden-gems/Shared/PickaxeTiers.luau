@@ -84,6 +84,10 @@ PickaxeTiers.SEAM_HITS = 3
 PickaxeTiers.CORE_CUT_SECONDS = 2.0
 
 function PickaxeTiers.forPick(pick): any
+	-- Pass 43 round 15: a non-table tier list must not be indexed or walked.
+	if type(PickaxeTiers.tiers) ~= "table" then
+		return nil
+	end
 	-- Pass 29 round 4: a non-number, non-string pick level must not be passed to tonumber.
 	if type(pick) ~= "number" and type(pick) ~= "string" then
 		pick = 1
@@ -103,6 +107,10 @@ function PickaxeTiers.forPick(pick): any
 end
 
 function PickaxeTiers.byKey(key): any
+	-- Pass 43 round 14: a non-table tier list must not be walked with ipairs.
+	if type(PickaxeTiers.tiers) ~= "table" then
+		return nil
+	end
 	for _, tier in ipairs(PickaxeTiers.tiers) do
 		if tier.key == key then
 			return tier
