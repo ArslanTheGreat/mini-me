@@ -119,3 +119,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round14.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: DeepWellClient single-result shape guard; pass 8 never touched DeepWellClient.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - DayCycle setHour sanitizes hour before math.clamp
+
+- **Fault / gap:** DayCycle.setHour ran math.clamp on the hour before checking finiteness, so +inf clamped to 24 and -inf clamped to 0 and froze midnight instead of the 12 fallback.
+- **Fix:** setHour now sanitizes raw tonumber(hour) (NaN and +/-inf to 12) before math.clamp, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round15.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: DayCycle setHour clamp-order fault; pass 8 never audited setHour.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

@@ -199,10 +199,11 @@ DayCycle.MOUTH_Y = -6 -- kept for the tools that read it; the zone test lives in
 
 -- The capture rig calls this: HG_HoldHour freezes the clock at one hour so a proof shot is never dark.
 function DayCycle.setHour(hour, hold)
-	local h = math.clamp(tonumber(hour) or 12, 0, 24)
-	if h ~= h or h == math.huge or h == -math.huge then
-		h = 12
+	local raw = tonumber(hour) or 12
+	if raw ~= raw or raw == math.huge or raw == -math.huge then
+		raw = 12
 	end
+	local h = math.clamp(raw, 0, 24)
 	hourNow = h % 24
 	if hold ~= false then
 		workspace:SetAttribute(DayCycle.HOLD_ATTRIBUTE, hourNow)
@@ -232,7 +233,7 @@ function DayCycle.start()
 		local dt = now - t0
 		t0 = now
 		local held = tonumber(workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE))
-		if held then
+		if held and held == held and math.abs(held) ~= math.huge then
 			if DayCycle.apply(held, false) then
 				written += 1
 			end
