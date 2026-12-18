@@ -278,6 +278,9 @@ end
 
 -- Serialize writers. Snapshot after acquiring the slot so later calls include all prior changes.
 function Save.save(player)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return false
+	end
 	local s = sessions[player]
 	if not s or not s.writable or s.loading then return false end
 	while s.writing do task.wait() end

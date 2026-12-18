@@ -103,6 +103,9 @@ local function colourClose(a, b, tol: number?): boolean
 		return false
 	end
 	local t = tol or 0.01
+	if type(t) ~= "number" or t ~= t or math.abs(t) == math.huge or t < 0 then
+		t = 0.01
+	end
 	return math.abs(a.R - b.R) <= t and math.abs(a.G - b.G) <= t and math.abs(a.B - b.B) <= t
 end
 

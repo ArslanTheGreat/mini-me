@@ -1,0 +1,21 @@
+{
+  "pass": 56,
+  "round": 8,
+  "status": "TEST ONLY",
+  "title": "PickaxeJuiceClient.showBannerNow guards a non-table CONFIG",
+  "fault": "PickaxeJuiceClient.showBannerNow read and wrote CONFIG.bannerSeconds without checking CONFIG was a table, so a non-table CONFIG errored the banner timer.",
+  "fix": "PickaxeJuiceClient.showBannerNow now replaces a non-table CONFIG with an empty table before reading bannerSeconds.",
+  "pass_note": "Pass 56 was free on newest main `182a48c4c` after pass 55 closed; no closed pass was overwritten. Fix commit `82f517b73`.",
+  "proof_dir": "captures/pickaxe-audit-pass56/round-08",
+  "test": "scripts/test/test_pickaxe_pass56_round08.py",
+  "source": "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau",
+  "map_copy": "projects/hidden-gems/Client/PickaxeJuiceClient.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass56_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1626 tests in 0.940s OK (skipped=227)",
+  "commit": "82f517b73",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

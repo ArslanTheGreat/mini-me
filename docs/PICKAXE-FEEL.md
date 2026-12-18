@@ -821,10 +821,10 @@ Pass 65 checks and tunes the three pass 64 watch items on top of passes 54-64: t
 tier hints on obsidian and uranium, the shorter break holds after the fast-swing caps, and
 the capped weak spot life before a fast uranium swing. It also ties the hit cues to the held
 tier. Changes are in byte-identical BETA and map copies of `PickaxeJuice.luau` and
-`PickaxeJuiceClient.luau` (`PickaxeCarry.luau` unchanged from merged main). Keeps the
+`PickaxeJuiceClient.luau` (`PickaxeCarry.luau` keeps the origin pass 56 guards after merge). Keeps the
 known-good base hold, v794-base carry build and arm-follow fix, R6 only, joint `C0` only, no
 `Right Shoulder.Transform`, no R15, no movement changes. TEST ONLY, 0 Studio Play frames, no
-save, no publish. Fix commit `a5d418652`.
+save, no publish. Fix commit `a5d418652`. Origin merge auto-merged pickaxe pass 56 guards into `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`; BETA and map copies stay byte-identical (PickaxeJuice 36221 B, PickaxeJuiceClient 144775 B, PickaxeCarry 131702 B) and the focused pickaxe suite rerun on the merged tree passed 1671 tests (skipped 211).
 
 ### Base check first (known-good v794-base carry build and pre-feel movement)
 
@@ -910,7 +910,7 @@ hint`. Shapes, hold order, pools, cleanup pads and gameplay data are unchanged.
 - After fix: `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass65_*.py'`
   -> `Ran 15 tests`, `OK` (base + 12).
 - Focused pickaxe suite `python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -q`:
-  `Ran 1651 tests`, `OK (skipped=211)`.
+  `Ran 1651 tests`, `OK (skipped=211)` before merge; `Ran 1671 tests`, `OK (skipped=211)` after the clean origin merge.
 - Pre-feel movement tests with the pass 65 base: `Ran 65 tests`, `OK`.
 - `cmp` shows three BETA/map pairs byte-identical; 13 `pickaxe feel pass 65` `TEST ONLY` ledger
   rows; one Central-time `FROM: BUCK` heading on `BOARD-BUFFY.md`; logs and frames under

@@ -42,6 +42,10 @@ Look check: `look-check.svg` + `LOOK-CHECK.md`. Logs: `base.log`, `fail-first.lo
 
 - Base: `test_pickaxe_feel_pass65_base.py` 3 tests OK first.
 - Fail-first: 12 round tests, 12 failures before patch.
-- After fix: 12 round tests OK; base + 12 = 15 OK; focused pickaxe suite 1651 OK (skipped 211).
+- After fix: 12 round tests OK; base + 12 = 15 OK; focused pickaxe suite 1651 OK (skipped 211) before merge; 1671 OK (skipped 211) after clean origin merge.
 - Movement: `test_move_pose`, `test_move_stride`, `test_move_pose_runner`, `test_locomotion_owner` with pass 65 base 65 tests OK.
 - BETA and map copies byte-identical (`cmp`).
+
+## Merge note
+
+Origin had moved to `4aa00eefd` (card look pass 38, NPC pass 38, origin pickaxe pass 56 guards). Merge kept both sides: pickaxe pass 56 guards auto-merged into `PickaxeCarry.luau` (131702 B) and `PickaxeJuiceClient.luau` (144775 B); `PickaxeJuice.luau` unchanged at 36221 B; all three BETA/map pairs `cmp` equal; focused pickaxe rerun on merged tree 1671 OK (skipped 211); pass 65 tests 15 OK; movement with base 65 OK.

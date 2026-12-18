@@ -3,13 +3,63 @@
 **claim holds; pickaxe feel pass 65 closed on the repo side after v794-base carry base check: dark tier hint restored on obsidian/uranium, short hold beat floors, weak spot clearance and beat floor, star ring crack and impact dust tier hint; proof frame per change and look check (TEST ONLY)**
 
 - **Base check first:** `test_pickaxe_feel_pass65_base.py` `Ran 3 tests OK` on the known-good v794-base carry build: `baseline/pickaxe-v794` six pinned hashes unchanged and `PickaxeCarry` still absent in v794; pre-feel movement files match `2e66876ad` hashes; protected `Pickaxe.luau` unchanged (`153f021c...`); arm-follow fix `2d14acdb3` intact; hold constants and 20-frame/contact-7/three-swing clip unchanged; focused movement with base `Ran 65 tests OK`.
-- **Pass 65 `a5d418652`:** byte-identical BETA+map `PickaxeJuice.luau` (36221 B), `PickaxeJuiceClient.luau` (142338 B) (`PickaxeCarry` unchanged): `isDarkTier()` after `profileNow()` gates dark-tier hint restore on obsidian/uranium only; weak spot +6% glow, break shade +5% glow, break dust +3% glow after pass 64 calm; beat floors `breakShadeBeat 0.02` s (total 0.27 s with pad) and `breakDustBeat 0.03` s (total 0.50 s) after caps; `weakSpotGapMargin 0.03` s trims hold to 0.04 s, total 0.64 s with pad, 0.063 s before fastest 0.703 s swing; `weakSpotBeatMin 0.03` s protects hold inside cap; star 4%, ring 4%, crack 3% after ore warm, plain impact dust 3% after dust calm. Only `Right Shoulder.C0`; no Transform, no R15; no Trail/Aura/Attachment; old bloom flash stays off.
-- **Checks:** failing-first 12 pass 65 tests failed (12/12) before the patch; after fix 12 round tests OK, base + 12 `15 OK`; focused pickaxe `Ran 1651 tests OK (skipped=211)`; three BETA/map pairs byte-identical with `cmp`; 13 `pickaxe feel pass 65` TEST ONLY ledger rows; `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`; Luau analyzer binary absent on this VM; no full-suite run.
+- **Pass 65 `a5d418652`:** byte-identical BETA+map `PickaxeJuice.luau` (36221 B), `PickaxeJuiceClient.luau` (142338 B at fix, 144775 B after origin merge) (`PickaxeCarry` kept origin pass 56 guards, 131702 B): `isDarkTier()` after `profileNow()` gates dark-tier hint restore on obsidian/uranium only; weak spot +6% glow, break shade +5% glow, break dust +3% glow after pass 64 calm; beat floors `breakShadeBeat 0.02` s (total 0.27 s with pad) and `breakDustBeat 0.03` s (total 0.50 s) after caps; `weakSpotGapMargin 0.03` s trims hold to 0.04 s, total 0.64 s with pad, 0.063 s before fastest 0.703 s swing; `weakSpotBeatMin 0.03` s protects hold inside cap; star 4%, ring 4%, crack 3% after ore warm, plain impact dust 3% after dust calm. Only `Right Shoulder.C0`; no Transform, no R15; no Trail/Aura/Attachment; old bloom flash stays off.
+- **Checks:** failing-first 12 pass 65 tests failed (12/12) before the patch; after fix 12 round tests OK, base + 12 `15 OK`; focused pickaxe 1651 OK (skipped=211) before merge; `Ran 1671 tests OK (skipped=211)` after origin merge; three BETA/map pairs byte-identical with `cmp`; 13 `pickaxe feel pass 65` TEST ONLY ledger rows; `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`; Luau analyzer binary absent on this VM; no full-suite run.
 - **Captures for everything worked on:** `captures/pickaxe-feel-pass65/frames/r01-dark-tier-guard/frame.svg` .. `frames/r12-impact-dust-tier/frame.svg` (one per change), each frame folder with `note.md` (what to look for + looks right / off) and `NOTES.md`, `look-check.svg` + `LOOK-CHECK.md`, `proof.md` + logs. Frames are source-based SVG mockups, not live Studio screenshots.
 - **Flagged weird:** remaining content flags: all eight tiers share one CC0 silhouette (Option A copies of `starter`; Option C re-exports needed), obsidian/uranium `flat = true` removes `SurfaceAppearance` (flat Slate + trim), CC0 mesh thin from the edge (0.285 studs fitted); new watch: hint restore stays a hint, short beats (~0.02 s shade, ~0.03 s dust, ~0.04 s weak spot) read and do not freeze, fast uranium swing clears prior weak spot, hit cue tier hints subtle with ore gold first.
-- **Queued work:** guardian push for `PickaxeJuice` 36221 and `PickaxeJuiceClient` 142338 (and earlier pass 61-64 files if not yet in Studio Edit) into BETA Studio Edit (byte-verify, no save, no publish); TahaLaptop fresh Play check from the pass 65 checklist in `docs/PICKAXE-FEEL.md`; Master look at remaining tier/mesh items; count mirror left to guardian sweep/owner; pass 66 only if briefed.
+- **Queued work:** guardian push for `PickaxeJuice` 36221 and `PickaxeJuiceClient` 144775 (and earlier pass 61-64 files if not yet in Studio Edit) into BETA Studio Edit (byte-verify, no save, no publish); TahaLaptop fresh Play check from the pass 65 checklist in `docs/PICKAXE-FEEL.md`; Master look at remaining tier/mesh items; count mirror left to guardian sweep/owner; pass 66 only if briefed.
 - **Safety:** TEST ONLY, 0 Studio Play frames; no save, no publish; BETA map mine, seams, mine lighting, mine mouth and seam colours not edited, tested, inspected or walked; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement and other lanes untouched; R6 rows 7 and 10 stay OPEN.
+### [2026-12-18 17:28] FROM: BUCK
+
+**claim holds; card look pass 38 closed on the repo side: origin passes 31-37 kept untouched, duplicates dropped, 20 rounds (16 kept + 4 fresh Stat and Tier ink rail top replacements), 21 tests, focused card 908 OK (skipped 34), count mirror 2 OK at 8327 (TEST ONLY)**
+
+Merge/fix commit 9917e3f14 keeping both sides; docs/CARD-AUDIT-PASS38.md; 60 proof files under captures/card-audit-pass38/; 20 TEST ONLY ledger rows; origin pass 31-37 files, tests, proof and rows untouched; pass 30 and earlier kept; TEST ONLY, 0 Studio Play frames, no save, no publish.
+TahaLaptop Studio Play checklist items 97-100 owed (plus origin passes 31-37 and earlier items); pass 39 next free if briefed; mine off limits and untouched; SAVE-LOCK, Boofy read-only files and protected Pickaxe.luau untouched; R6 only, no R15; movement stays closed.
+### [2026-12-18 17:28 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 38 closed on the repo side (renumbered from pass 37 race; origin pass 37 kept intact): 20 fresh guard rounds on DeepWell, TownFolk, NpcTalk, People and TalkBox, focused 20 OK, all NPC 772 OK (skipped=172), 0 Play frames (TEST ONLY)**
+
+Fix/tests commit bb489eb91; renumber commit 19b85044b; pass 37 was free at 17:14 CST on c5e69d42d then origin closed pass 37; pass 38 free on merged main 9ded509aa; BETA+map byte-identical for DeepWell, TownFolk, NpcTalk, People and TalkBox.
+Failing first all 20 tests failed then focused 20 OK; all NPC 772 OK (skipped=172); proofs captures/npc-audit-pass38/round-01..20; 20 TEST ONLY ledger rows; doc docs/NPC-AUDIT-PASS38.md; 0 Studio Play frames, no save, no publish.
+### [2026-12-18 17:26 CST] FROM: BUCK
+
+**claim holds; map audit pass 40 closed on the repo side: 20 fresh map-side guard rounds, 12 byte-identical pairs, focused 20 OK, 0 Play frames (TEST ONLY)**
+
+Fix/test commit 2afb5a3d0; pass 40 claimed 17:14 CST on newest main c5e69d42d and pass 39 kept closed; DeepGates, GemkinPools, Claim, CuttingHouse, TravelDoors, AreaLight, Chibi, GirlGear, RigPart, GemkinGuidebook, DayCycle and Save guarded; failing first 20 failures then focused 20 OK; proofs captures/map-audit-pass40/round-01..20 with report.md, evidence.json, checks.log; 20 map pass 40 TEST ONLY ledger rows; doc docs/MAP-AUDIT-PASS40.md; 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, movement, mine interior/seams/mouth/light, VaultDress.part and Clutter and other lanes untouched.
+
+### [2026-12-18 17:14 CST] FROM: BUCK
+
+**claim map audit pass 40 (TEST ONLY): 20 fresh map-side rounds on newest main c5e69d42d; pass 39 stays closed**
+
+Claimed on newest fetched main c5e69d42d after verifying map pass 40 was free (no doc, test, board claim or ledger row). Scope map-side only, TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, movement, mine interior/seams/mouth/light and other lanes untouched.
+
+### [2026-12-18 17:15] FROM: BUCK
+
+**claim holds; pickaxe mesh tier copies and real Play captures done: all 8 tiers mesh with textured curved pickaxe, 16 frames plus card and talk box, 1 HUD pick badge fault flagged**
+
+Copies steel/titanium/obsidian/void verified in Edit; fresh Play ToolMeshes=5; Output mesh template lines for all 8 tiers, HandleKind=mesh, Handle 3.300 x 0.285 x 2.225, right tint; captures/studio-play-pickaxe-mesh 16 tier frames + card-default-1.jpg + talkbox-open-1.jpg + captures-evidence.json + console-output.log; doc docs/PICKAXE-MESH-CAPTURES.md; final Play running with Wood Pickaxe, not stopped; no save, no publish; BETA saved v828, published v681; TEST ONLY.
+Checks: count mirror 7638 -> 8074 (2 OK), board/queue tests 35 OK (skipped 12), queue_check QUEUE OK, proof_ledger --check clean PLAY FRAME 0 / PC ONLY 4 / TEST ONLY 4602; HUD top-right pick badge shows PICK V on tiers 6-8 (VillageSnipeHud.luau ROMAN I-V clamp, Boofy read-only not edited, noted on BOARD-BOOFY.md); mine, SAVE-LOCK, Boofy files, movement and protected Pickaxe.luau untouched.
+
+### [2026-12-18 17:24 CST] FROM: BUCK
+
+**claim holds; world pass 23 closed on the repo side with 20 fresh TEST ONLY rounds in 3 world modules**
+
+Focus pass 23: 20 OK after 20 failures on old source. World suite 525 tests and map suite 1521 tests show only pre-existing outside-lane failures.
+Round 10 also fixed a duplicated line in RusticLook.deck that broke the module syntax. Proof in captures/world-audit-pass23/round-01..20; 20 ledger rows (TEST ONLY); docs/WORLD-AUDIT-PASS23.md; world pass 24 is next free.
+
+### [2026-12-18 23:19] FROM: BUCK
+
+**claim holds; world pass 23 claimed on newest main for 20 fresh TEST ONLY world rounds**
+
+Focus pass 23: finite CFrame guards in Clutter and RusticLook, RusticShapes part, RusticLook deck/stair/lanternAt and parent guards, plus WorldPaint hashOf finite guard.
+TEST ONLY. Private proof under captures/world-audit-pass23.
+
 ### [2026-12-18 17:20 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 56 closed: 20 fresh guard rounds in 6 pickaxe lane files, focused 20 OK, focused pickaxe 1626 OK (skipped=227) (TEST ONLY)**
+
+Fix commit 82f517b73: PickaxeJuiceClient clearLook sparks/stars/dust/rings/cracks/weakSpots list guards, coreNear tagged key guard, showBannerNow CONFIG guard; PickaxeCarry targetFor Handle/Humanoid and resolve Handle/arm+torso/joint/shoulder guards; PickaxeSwing faceAim/playR6 Humanoid guards; ToolOwn gripOnEquip equipped/unequipped char guards; ToolInput swap FOV guard; ToolUse bandage Humanoid guard.
+Doc docs/PICKAXE-AUDIT-20.md Pass 56; proof captures/pickaxe-audit-pass56/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; protected Pickaxe.luau, mine, movement, HUD, SAVE-LOCK and Boofy read-only files untouched; pass 57 next free.
 
 **claim holds; card look pass 37 closed on the repo side: 20 fresh rounds, title finishes, bond band ends, art top and floor ends, mount base caps, 21 tests, 20 ledger rows; pass 38 next free (TEST ONLY)**
 

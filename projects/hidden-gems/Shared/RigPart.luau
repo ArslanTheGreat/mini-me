@@ -36,6 +36,9 @@ function RigPart.joint(model, key)
 		return nil
 	end
 	local names = RigPart.JOINTS[key] or { key }
+	if type(names) ~= "table" then
+		names = { key }
+	end
 	for _, name in ipairs(names) do
 		local found = model and model:FindFirstChild(name, true)
 		if found and found:IsA("Motor6D") then

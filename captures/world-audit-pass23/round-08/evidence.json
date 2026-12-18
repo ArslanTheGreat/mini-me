@@ -1,0 +1,10 @@
+{
+ "pass": 23,
+ "round": 8,
+ "kind": "TEST ONLY",
+ "commit": "d2344b5e1",
+ "test": "scripts/test/test_world_pass23_round08.py",
+ "fix": {
+  "RusticLook.strap": "RusticLook.strap accepted a non-finite CFrame, so an iron strap was built at a bad position. Now also rejects a CFrame whose position is not finite."
+ }
+}

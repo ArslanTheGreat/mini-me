@@ -77,7 +77,13 @@ function Pools.areaOf(node)
 	if region == "ShallowCave" then
 		return "caves"
 	end
-	local x = node:GetPivot().Position.X
+	local okPivot, pivot = pcall(function()
+		return node:GetPivot()
+	end)
+	if not okPivot or typeof(pivot) ~= "CFrame" then
+		return "road"
+	end
+	local x = pivot.Position.X
 	if x < 5200 then
 		return "gate"
 	elseif x < 5800 then
@@ -347,7 +353,13 @@ function Pools.floorOf(node)
 	if region and FLOOR_OF_REGION[region] ~= nil then
 		return FLOOR_OF_REGION[region]
 	end
-	local p = node:GetPivot().Position
+	local okPivot, pivot = pcall(function()
+		return node:GetPivot()
+	end)
+	if not okPivot or typeof(pivot) ~= "CFrame" then
+		return nil
+	end
+	local p = pivot.Position
 	local min, max = deepBounds()
 	if min and p.X >= min.X and p.X <= max.X and p.Y >= min.Y and p.Y <= max.Y and p.Z >= min.Z and p.Z <= max.Z then
 		return 2

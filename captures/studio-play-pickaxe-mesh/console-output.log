@@ -1,0 +1,236 @@
+[TRUNCATED DUE TO LENGTH LIMIT]
+[Pick] Wood Pickaxe: mesh template ReplicatedStorage.ToolMeshes.starter
+[ToolOwn] Mundane_Lion tools: pickaxe(wood) sack(timber) lantern(timber) spyglass(timber) shield(timber) bandage(timber), 1 retired
+[Pick] gripped Wood Pickaxe: Motor6D Right Arm -> Handle, C0 0, -0.819999993, 0, 0, 1, 0, -0.707106829, 0, 0.707106829, 0.707106829, 0, 0.707106709, C1 0.329,0.000,0.000, handle 0.86 x 0.07 x 0.58 studs, 0 RightGrip weld(s) removed
+[Juice] pickaxe put away: hit juice cleared
+[Swing] Stone Pickaxe put away
+[Pick] Stone Pickaxe put away: joint released, frame loop stopped
+[Swing] tool hooked: Wood Pickaxe, Handle true, RequiresHandle true
+[Juice] Wood Pickaxe in hand: hit juice on
+[Pick] tier 1 in hand: Wood Pickaxe, tools in character 1
+[Swing] Wood Pickaxe equipped, pattern reset to straight down, swing mark none, the Animator clip swings the arm
+[Pick] fit Wood Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x3.85, head span 2.23, grip at x 1.26
+[Pick] Wood Pickaxe fitted 3.30 x 0.28 x 2.23 studs, longest 3.30 (target 3.30)
+[Pick] tier 1 in hand: Wood Pickaxe, tools in character 1
+[Pick] fit Wood Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x1.00, head span 2.23, grip at x 1.26
+[Pick] Wood Pickaxe equipped: 3.30 x 0.28 x 2.23 studs, joint on Handle, track 0.67 s
+[ToolOwn] Mundane_Lion equip pickaxe -> in hand Wood Pickaxe
+[Rush] closed at +90 s (the window ran out), tier timber
+[Pick] fit Wood Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x3.85, head span 2.23, grip at x 1.26
+[Pick] tier 1 in hand: Wood Pickaxe, tools in character 1
+[Swing] click 1/3 straight down (down): 20 frames at 30 fps, contact frame 7 at 0.2333 s (one hit)
+[Swing] arc aim -0.92,-0.07,-0.39 tier 1 reach 13.0
+[Swing] swing stage 1 straight down: code keys on R6 joints, 20 frames at 30 fps
+[Swing] contact: stage 1 straight down frame 7 at 0.2333 s (code keys on R6 joints, 20 frames at 30 fps)
+[Swing] sent at stage 1 contact frame 7 (0.2333 s): aim -0.92,-0.07,-0.39, target VillageOutcrop_3 (11.3 studs, facing -0.69)
+[MineLife] swing at 3987,7,799 hits 0
+[Mining] Mundane_Lion refused: nearest seam VillageOutcrop_3 is behind the swing, 6.7 studs away (aim -0.92,-0.07,-0.39)
+[Swing] click 1/3 ended: one hit complete, next click is stage 2
+[Swing] pattern reset to straight down after a pause
+[Pick] Stone Pickaxe: mesh template ReplicatedStorage.ToolMeshes.starter
+[ToolOwn] Mundane_Lion tools: pickaxe(stone) sack(timber) lantern(timber) spyglass(timber) shield(timber) bandage(timber), 1 retired
+[Pick] gripped Stone Pickaxe: Motor6D Right Arm -> Handle, C0 0, -0.819999993, 0, 0, 1, 0, -0.707106829, 0, 0.707106829, 0.707106829, 0, 0.707106709, C1 0.329,0.000,0.000, handle 0.86 x 0.07 x 0.58 studs, 0 RightGrip weld(s) removed
+[Juice] pickaxe put away: hit juice cleared
+[Swing] Wood Pickaxe put away
+[Pick] Wood Pickaxe put away: joint released, frame loop stopped
+[Swing] tool hooked: Stone Pickaxe, Handle true, RequiresHandle true
+[Juice] Stone Pickaxe in hand: hit juice on
+[Pick] tier 2 in hand: Stone Pickaxe, tools in character 1
+[Swing] Stone Pickaxe equipped, pattern reset to straight down, swing mark none, the Animator clip swings the arm
+[Pick] fit Stone Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x3.85, head span 2.23, grip at x 1.26
+[Pick] Stone Pickaxe fitted 3.30 x 0.28 x 2.23 studs, longest 3.30 (target 3.30)
+[Pick] tier 2 in hand: Stone Pickaxe, tools in character 1
+[Pick] fit Stone Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x1.00, head span 2.23, grip at x 1.26
+[Pick] Stone Pickaxe equipped: 3.30 x 0.28 x 2.23 studs, joint on Handle, track 0.67 s
+[ToolOwn] Mundane_Lion equip pickaxe -> in hand Stone Pickaxe
+[Pick] fit Stone Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x3.85, head span 2.23, grip at x 1.26
+[Pick] tier 2 in hand: Stone Pickaxe, tools in character 1
+[Swing] click 1/3 straight down (down): 20 frames at 30 fps, contact frame 7 at 0.2333 s (one hit)
+[Swing] arc aim -0.92,-0.07,-0.39 tier 2 reach 13.0
+[Swing] swing stage 1 straight down: code keys on R6 joints, 20 frames at 30 fps
+[Swing] contact: stage 1 straight down frame 7 at 0.2333 s (code keys on R6 joints, 20 frames at 30 fps)
+[Swing] sent at stage 1 contact frame 7 (0.2333 s): aim -0.92,-0.07,-0.39, target VillageOutcrop_3 (11.4 studs, facing -0.69)
+[MineLife] swing at 3988,6,798 hits 0
+[Mining] Mundane_Lion refused: nearest seam VillageOutcrop_3 is behind the swing, 6.7 studs away (aim -0.92,-0.07,-0.39)
+[Swing] click 1/3 ended: one hit complete, next click is stage 2
+[Swing] pattern reset to straight down after a pause
+[Pick] Copper Pickaxe: mesh template ReplicatedStorage.ToolMeshes.steel
+[ToolOwn] Mundane_Lion tools: pickaxe(copper) sack(timber) lantern(timber) spyglass(timber) shield(timber) bandage(timber), 1 retired
+[Pick] gripped Copper Pickaxe: Motor6D Right Arm -> Handle, C0 0, -0.819999993, 0, 0, 1, 0, -0.707106829, 0, 0.707106829, 0.707106829, 0, 0.707106709, C1 0.329,0.000,0.000, handle 0.86 x 0.07 x 0.58 studs, 0 RightGrip weld(s) removed
+[Juice] pickaxe put away: hit juice cleared
+[Swing] Stone Pickaxe put away
+[Pick] Stone Pickaxe put away: joint released, frame loop stopped
+[Swing] tool hooked: Copper Pickaxe, Handle true, RequiresHandle true
+[Juice] Copper Pickaxe in hand: hit juice on
+[Pick] tier 3 in hand: Copper Pickaxe, tools in character 1
+[Swing] Copper Pickaxe equipped, pattern reset to straight down, swing mark none, the Animator clip swings the arm
+[Pick] fit Copper Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x3.85, head span 2.23, grip at x 1.26
+[Pick] Copper Pickaxe fitted 3.30 x 0.28 x 2.23 studs, longest 3.30 (target 3.30)
+[Pick] tier 3 in hand: Copper Pickaxe, tools in character 1
+[Pick] fit Copper Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x1.00, head span 2.23, grip at x 1.26
+[Pick] Copper Pickaxe equipped: 3.30 x 0.28 x 2.23 studs, joint on Handle, track 0.67 s
+[ToolOwn] Mundane_Lion equip pickaxe -> in hand Copper Pickaxe
+[Pick] fit Copper Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x3.85, head span 2.23, grip at x 1.26
+[Pick] tier 3 in hand: Copper Pickaxe, tools in character 1
+[Swing] click 1/3 straight down (down): 20 frames at 30 fps, contact frame 7 at 0.2333 s (one hit)
+[Swing] arc aim -0.92,-0.07,-0.39 tier 3 reach 13.0
+[Swing] swing stage 1 straight down: code keys on R6 joints, 20 frames at 30 fps
+[Swing] contact: stage 1 straight down frame 7 at 0.2333 s (code keys on R6 joints, 20 frames at 30 fps)
+[Swing] sent at stage 1 contact frame 7 (0.2333 s): aim -0.92,-0.07,-0.39, target VillageOutcrop_3 (11.4 studs, facing -0.69)
+[MineLife] swing at 3988,7,798 hits 0
+[Mining] Mundane_Lion refused: nearest seam VillageOutcrop_3 is behind the swing, 6.7 studs away (aim -0.92,-0.07,-0.39)
+[Swing] click 1/3 ended: one hit complete, next click is stage 2
+[Swing] pattern reset to straight down after a pause
+[Pick] Iron Pickaxe: mesh template ReplicatedStorage.ToolMeshes.steel
+[ToolOwn] Mundane_Lion tools: pickaxe(iron) sack(timber) lantern(timber) spyglass(timber) shield(timber) bandage(timber), 1 retired
+[Pick] gripped Iron Pickaxe: Motor6D Right Arm -> Handle, C0 0, -0.819999993, 0, 0, 1, 0, -0.707106829, 0, 0.707106829, 0.707106829, 0, 0.707106709, C1 0.329,0.000,0.000, handle 0.86 x 0.07 x 0.58 studs, 0 RightGrip weld(s) removed
+[Juice] pickaxe put away: hit juice cleared
+[Swing] Copper Pickaxe put away
+[Pick] Copper Pickaxe put away: joint released, frame loop stopped
+[Swing] tool hooked: Iron Pickaxe, Handle true, RequiresHandle true
+[Juice] Iron Pickaxe in hand: hit juice on
+[Pick] tier 4 in hand: Iron Pickaxe, tools in character 1
+[Swing] Iron Pickaxe equipped, pattern reset to straight down, swing mark none, the Animator clip swings the arm
+[Pick] fit Iron Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x3.85, head span 2.23, grip at x 1.26
+[Pick] Iron Pickaxe fitted 3.30 x 0.28 x 2.23 studs, longest 3.30 (target 3.30)
+[Pick] tier 4 in hand: Iron Pickaxe, tools in character 1
+[Pick] fit Iron Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x1.00, head span 2.23, grip at x 1.26
+[Pick] Iron Pickaxe equipped: 3.30 x 0.28 x 2.23 studs, joint on Handle, track 0.67 s
+[ToolOwn] Mundane_Lion equip pickaxe -> in hand Iron Pickaxe
+[Pick] fit Iron Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x3.85, head span 2.23, grip at x 1.26
+[Pick] tier 4 in hand: Iron Pickaxe, tools in character 1
+[Swing] click 1/3 straight down (down): 20 frames at 30 fps, contact frame 7 at 0.2333 s (one hit)
+[Swing] arc aim -0.92,-0.07,-0.39 tier 4 reach 13.0
+[Swing] swing stage 1 straight down: code keys on R6 joints, 20 frames at 30 fps
+[Swing] contact: stage 1 straight down frame 7 at 0.2333 s (code keys on R6 joints, 20 frames at 30 fps)
+[Swing] sent at stage 1 contact frame 7 (0.2333 s): aim -0.92,-0.07,-0.39, target VillageOutcrop_3 (11.4 studs, facing -0.69)
+[MineLife] swing at 3988,7,798 hits 0
+[Mining] Mundane_Lion refused: nearest seam VillageOutcrop_3 is behind the swing, 6.7 studs away (aim -0.92,-0.07,-0.39)
+[Swing] click 1/3 ended: one hit complete, next click is stage 2
+[Swing] pattern reset to straight down after a pause
+[Pick] Gold Pickaxe: mesh template ReplicatedStorage.ToolMeshes.titanium
+[ToolOwn] Mundane_Lion tools: pickaxe(gold) sack(timber) lantern(timber) spyglass(timber) shield(timber) bandage(timber), 1 retired
+[Pick] gripped Gold Pickaxe: Motor6D Right Arm -> Handle, C0 0, -0.819999993, 0, 0, 1, 0, -0.707106829, 0, 0.707106829, 0.707106829, 0, 0.707106709, C1 0.329,0.000,0.000, handle 0.86 x 0.07 x 0.58 studs, 0 RightGrip weld(s) removed
+[Juice] pickaxe put away: hit juice cleared
+[Swing] Iron Pickaxe put away
+[Pick] Iron Pickaxe put away: joint released, frame loop stopped
+[Swing] tool hooked: Gold Pickaxe, Handle true, RequiresHandle true
+[Juice] Gold Pickaxe in hand: hit juice on
+[Pick] tier 5 in hand: Gold Pickaxe, tools in character 1
+[Swing] Gold Pickaxe equipped, pattern reset to straight down, swing mark none, the Animator clip swings the arm
+[Pick] fit Gold Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x3.85, head span 2.23, grip at x 1.26
+[Pick] Gold Pickaxe fitted 3.30 x 0.28 x 2.23 studs, longest 3.30 (target 3.30)
+[Pick] tier 5 in hand: Gold Pickaxe, tools in character 1
+[Pick] fit Gold Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x1.00, head span 2.23, grip at x 1.26
+[Pick] Gold Pickaxe equipped: 3.30 x 0.28 x 2.23 studs, joint on Handle, track 0.67 s
+[ToolOwn] Mundane_Lion equip pickaxe -> in hand Gold Pickaxe
+[Pick] fit Gold Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x3.85, head span 2.23, grip at x 1.26
+[Pick] tier 5 in hand: Gold Pickaxe, tools in character 1
+[Swing] click 1/3 straight down (down): 20 frames at 30 fps, contact frame 7 at 0.2333 s (one hit)
+[Swing] arc aim -0.92,-0.07,-0.39 tier 5 reach 13.0
+[Swing] swing stage 1 straight down: code keys on R6 joints, 20 frames at 30 fps
+[Swing] contact: stage 1 straight down frame 7 at 0.2333 s (code keys on R6 joints, 20 frames at 30 fps)
+[Swing] sent at stage 1 contact frame 7 (0.2333 s): aim -0.92,-0.07,-0.39, target VillageOutcrop_3 (11.4 studs, facing -0.69)
+[MineLife] swing at 3988,7,798 hits 0
+[Mining] Mundane_Lion refused: nearest seam VillageOutcrop_3 is behind the swing, 6.7 studs away (aim -0.92,-0.07,-0.39)
+[Swing] click 1/3 ended: one hit complete, next click is stage 2
+[Swing] pattern reset to straight down after a pause
+[Pick] Crystal Pickaxe: mesh template ReplicatedStorage.ToolMeshes.titanium
+[ToolOwn] Mundane_Lion tools: pickaxe(crystal) sack(timber) lantern(timber) spyglass(timber) shield(timber) bandage(timber), 1 retired
+[Pick] gripped Crystal Pickaxe: Motor6D Right Arm -> Handle, C0 0, -0.819999993, 0, 0, 1, 0, -0.707106829, 0, 0.707106829, 0.707106829, 0, 0.707106709, C1 0.329,0.000,0.000, handle 0.86 x 0.07 x 0.58 studs, 0 RightGrip weld(s) removed
+[Juice] pickaxe put away: hit juice cleared
+[Swing] Gold Pickaxe put away
+[Pick] Gold Pickaxe put away: joint released, frame loop stopped
+[Swing] tool hooked: Crystal Pickaxe, Handle true, RequiresHandle true
+[Juice] Crystal Pickaxe in hand: hit juice on
+[Pick] tier 6 in hand: Crystal Pickaxe, tools in character 1
+[Swing] Crystal Pickaxe equipped, pattern reset to straight down, swing mark none, the Animator clip swings the arm
+[Pick] fit Crystal Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x3.85, head span 2.23, grip at x 1.26
+[Pick] Crystal Pickaxe fitted 3.30 x 0.28 x 2.23 studs, longest 3.30 (target 3.30)
+[Pick] tier 6 in hand: Crystal Pickaxe, tools in character 1
+[Pick] fit Crystal Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x1.00, head span 2.23, grip at x 1.26
+[Pick] Crystal Pickaxe equipped: 3.30 x 0.28 x 2.23 studs, joint on Handle, track 0.67 s
+[ToolOwn] Mundane_Lion equip pickaxe -> in hand Crystal Pickaxe
+[Pick] fit Crystal Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x3.85, head span 2.23, grip at x 1.26
+[Pick] tier 6 in hand: Crystal Pickaxe, tools in character 1
+[Swing] click 1/3 straight down (down): 20 frames at 30 fps, contact frame 7 at 0.2333 s (one hit)
+[Swing] arc aim -0.92,-0.07,-0.39 tier 6 reach 13.0
+[Swing] swing stage 1 straight down: code keys on R6 joints, 20 frames at 30 fps
+[Swing] contact: stage 1 straight down frame 7 at 0.2333 s (code keys on R6 joints, 20 frames at 30 fps)
+[Swing] sent at stage 1 contact frame 7 (0.2333 s): aim -0.92,-0.07,-0.39, target VillageOutcrop_3 (11.4 studs, facing -0.69)
+[MineLife] swing at 3988,7,798 hits 0
+[Mining] Mundane_Lion refused: nearest seam VillageOutcrop_3 is behind the swing, 6.7 studs away (aim -0.92,-0.07,-0.39)
+[Swing] click 1/3 ended: one hit complete, next click is stage 2
+[Swing] pattern reset to straight down after a pause
+[Pick] Obsidian Pickaxe: mesh template ReplicatedStorage.ToolMeshes.obsidian
+[ToolOwn] Mundane_Lion tools: pickaxe(obsidian) sack(timber) lantern(timber) spyglass(timber) shield(timber) bandage(timber), 1 retired
+[Pick] gripped Obsidian Pickaxe: Motor6D Right Arm -> Handle, C0 0, -0.819999993, 0, 0, 1, 0, -0.707106829, 0, 0.707106829, 0.707106829, 0, 0.707106709, C1 0.329,0.000,0.000, handle 0.86 x 0.07 x 0.58 studs, 0 RightGrip weld(s) removed
+[Juice] pickaxe put away: hit juice cleared
+[Swing] Crystal Pickaxe put away
+[Pick] Crystal Pickaxe put away: joint released, frame loop stopped
+[Swing] tool hooked: Obsidian Pickaxe, Handle true, RequiresHandle true
+[Juice] Obsidian Pickaxe in hand: hit juice on
+[Pick] tier 7 in hand: Obsidian Pickaxe, tools in character 1
+[Swing] Obsidian Pickaxe equipped, pattern reset to straight down, swing mark none, the Animator clip swings the arm
+[Pick] fit Obsidian Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x3.85, head span 2.23, grip at x 1.26
+[Pick] Obsidian Pickaxe fitted 3.30 x 0.28 x 2.23 studs, longest 3.30 (target 3.30)
+[Pick] tier 7 in hand: Obsidian Pickaxe, tools in character 1
+[Pick] fit Obsidian Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x1.00, head span 2.23, grip at x 1.26
+[Pick] Obsidian Pickaxe equipped: 3.30 x 0.28 x 2.23 studs, joint on Handle, track 0.67 s
+[ToolOwn] Mundane_Lion equip pickaxe -> in hand Obsidian Pickaxe
+[Pick] fit Obsidian Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x3.85, head span 2.23, grip at x 1.26
+[Pick] tier 7 in hand: Obsidian Pickaxe, tools in character 1
+[Swing] click 1/3 straight down (down): 20 frames at 30 fps, contact frame 7 at 0.2333 s (one hit)
+[Swing] arc aim -0.92,-0.07,-0.39 tier 7 reach 13.0
+[Swing] swing stage 1 straight down: code keys on R6 joints, 20 frames at 30 fps
+[Swing] contact: stage 1 straight down frame 7 at 0.2333 s (code keys on R6 joints, 20 frames at 30 fps)
+[Swing] sent at stage 1 contact frame 7 (0.2333 s): aim -0.92,-0.07,-0.39, target VillageOutcrop_3 (11.4 studs, facing -0.69)
+[MineLife] swing at 3988,7,798 hits 0
+[Mining] Mundane_Lion refused: nearest seam VillageOutcrop_3 is behind the swing, 6.7 studs away (aim -0.92,-0.07,-0.39)
+[Swing] click 1/3 ended: one hit complete, next click is stage 2
+[Swing] pattern reset to straight down after a pause
+[Pick] Uranium Pickaxe: mesh template ReplicatedStorage.ToolMeshes.void
+[ToolOwn] Mundane_Lion tools: pickaxe(uranium) sack(timber) lantern(timber) spyglass(timber) shield(timber) bandage(timber), 1 retired
+[Pick] gripped Uranium Pickaxe: Motor6D Right Arm -> Handle, C0 0, -0.819999993, 0, 0, 1, 0, -0.707106829, 0, 0.707106829, 0.707106829, 0, 0.707106709, C1 0.329,0.000,0.000, handle 0.86 x 0.07 x 0.58 studs, 0 RightGrip weld(s) removed
+[Juice] pickaxe put away: hit juice cleared
+[Swing] Obsidian Pickaxe put away
+[Pick] Obsidian Pickaxe put away: joint released, frame loop stopped
+[Swing] tool hooked: Uranium Pickaxe, Handle true, RequiresHandle true
+[Juice] Uranium Pickaxe in hand: hit juice on
+[Pick] tier 8 in hand: Uranium Pickaxe, tools in character 1
+[Swing] Uranium Pickaxe equipped, pattern reset to straight down, swing mark none, the Animator clip swings the arm
+[Pick] fit Uranium Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x3.85, head span 2.23, grip at x 1.26
+[Pick] Uranium Pickaxe fitted 3.30 x 0.28 x 2.23 studs, longest 3.30 (target 3.30)
+[Pick] tier 8 in hand: Uranium Pickaxe, tools in character 1
+[Pick] fit Uranium Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x1.00, head span 2.23, grip at x 1.26
+[Pick] Uranium Pickaxe equipped: 3.30 x 0.28 x 2.23 studs, joint on Handle, track 0.67 s
+[ToolOwn] Mundane_Lion equip pickaxe -> in hand Uranium Pickaxe
+[Pick] fit Uranium Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x3.85, head span 2.23, grip at x 1.26
+[Pick] tier 8 in hand: Uranium Pickaxe, tools in character 1
+[Swing] click 1/3 straight down (down): 20 frames at 30 fps, contact frame 7 at 0.2333 s (one hit)
+[Swing] arc aim -0.92,-0.07,-0.39 tier 8 reach 13.0
+[Swing] swing stage 1 straight down: code keys on R6 joints, 20 frames at 30 fps
+[Swing] contact: stage 1 straight down frame 7 at 0.2333 s (code keys on R6 joints, 20 frames at 30 fps)
+[Swing] sent at stage 1 contact frame 7 (0.2333 s): aim -0.92,-0.07,-0.39, target VillageOutcrop_3 (11.4 studs, facing -0.69)
+[MineLife] swing at 3988,7,798 hits 0
+[Mining] Mundane_Lion refused: nearest seam VillageOutcrop_3 is behind the swing, 6.7 studs away (aim -0.92,-0.07,-0.39)
+[Swing] click 1/3 ended: one hit complete, next click is stage 2
+[Swing] pattern reset to straight down after a pause
+[Pick] Wood Pickaxe: mesh template ReplicatedStorage.ToolMeshes.starter
+[ToolOwn] Mundane_Lion tools: pickaxe(wood) sack(timber) lantern(timber) spyglass(timber) shield(timber) bandage(timber), 1 retired
+[Pick] gripped Wood Pickaxe: Motor6D Right Arm -> Handle, C0 0, -0.819999993, 0, 0, 1, 0, -0.707106829, 0, 0.707106829, 0.707106829, 0, 0.707106709, C1 0.329,0.000,0.000, handle 0.86 x 0.07 x 0.58 studs, 0 RightGrip weld(s) removed
+[Juice] pickaxe put away: hit juice cleared
+[Swing] Uranium Pickaxe put away
+[Pick] Uranium Pickaxe put away: joint released, frame loop stopped
+[Swing] tool hooked: Wood Pickaxe, Handle true, RequiresHandle true
+[Juice] Wood Pickaxe in hand: hit juice on
+[Pick] tier 1 in hand: Wood Pickaxe, tools in character 1
+[Swing] Wood Pickaxe equipped, pattern reset to straight down, swing mark none, the Animator clip swings the arm
+[Pick] fit Wood Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x3.85, head span 2.23, grip at x 1.26
+[Pick] Wood Pickaxe fitted 3.30 x 0.28 x 2.23 studs, longest 3.30 (target 3.30)
+[Pick] tier 1 in hand: Wood Pickaxe, tools in character 1
+[Pick] fit Wood Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x1.00, head span 2.23, grip at x 1.26
+[Pick] Wood Pickaxe equipped: 3.30 x 0.28 x 2.23 studs, joint on Handle, track 0.67 s
+[ToolOwn] Mundane_Lion equip pickaxe -> in hand Wood Pickaxe
+[Pick] fit Wood Pickaxe: handle 3.30 x 0.28 x 2.23 studs, longest 3.30, scale x3.85, head span 2.23, grip at x 1.26
+[Pick] tier 1 in hand: Wood Pickaxe, tools in character 1
