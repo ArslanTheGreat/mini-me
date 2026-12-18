@@ -987,6 +987,8 @@ function CardArt.draw(parent, g, opts)
 		local where = line(veil, "Where", 6, 64, 84, 16, 12, Enum.Font.BuilderSans,
 			Color3.fromRGB(140, 130, 120), zoneName, true)
 		where.ZIndex = 8
+		where.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
+		where.TextStrokeTransparency = 0.45
 	end
 
 	_ = LINE_INK
