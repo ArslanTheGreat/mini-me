@@ -1,4 +1,4 @@
-"""Pass 19 round 3: NpcTalk trusts an existing HG_TalkPrompt child to be a ProximityPrompt."""
+"""Pass 19 round 3: DeepWell load copies arbitrary collection keys and bad counts into live profiles."""
 
 from __future__ import annotations
 
@@ -6,30 +6,30 @@ import pathlib
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "NpcTalk.luau"
-MAP = ROOT / "projects" / "hidden-gems" / "Server" / "NpcTalk.luau"
+BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "DeepWell.luau"
+MAP = ROOT / "projects" / "hidden-gems" / "Server" / "DeepWell.luau"
 
 
 def text(path: pathlib.Path) -> str:
     return path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
 
 
-@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass19Round3(unittest.TestCase):
     def setUp(self) -> None:
         self.beta = text(BETA)
         self.map = text(MAP)
 
-    def test_wrong_class_prompt_is_replaced(self) -> None:
+    def test_collection_keeps_only_known_girls_with_whole_nonnegative_counts(self) -> None:
         for source in (self.beta, self.map):
-            self.assertIn('local prompt = model:FindFirstChild("HG_TalkPrompt")', source)
-            self.assertIn('if prompt and not prompt:IsA("ProximityPrompt") then', source)
-            self.assertIn("prompt:Destroy()", source)
-            self.assertIn("prompt = nil", source)
-            self.assertLess(
-                source.index('if prompt and not prompt:IsA("ProximityPrompt") then'),
-                source.index("if not prompt then"),
-            )
+            load = source[source.index("local function load(player: Player)"):source.index("for _, player in ipairs(Players:GetPlayers())")]
+            self.assertIn("local cleanCollection = {}", load)
+            self.assertIn("if type(data.collection) == \"table\" then", load)
+            self.assertIn("for _, girl in ipairs(DeepWell.GIRLS) do", load)
+            self.assertIn("local count = safeWhole(data.collection[girl.id], 1000000)", load)
+            self.assertIn("if count > 0 then", load)
+            self.assertIn("cleanCollection[girl.id] = count", load)
+            self.assertIn("p.collection = cleanCollection", load)
+            self.assertLess(load.index("local cleanCollection = {}"), load.index("p.collection = cleanCollection"))
 
     def test_map_copy_matches(self) -> None:
         self.assertEqual(self.map, self.beta)

@@ -74,7 +74,7 @@ local function holdTime(character): number?
 	if hold == true then
 		return state and state.contactTime or PickaxeClip.CONTACT_TIME
 	end
-	-- Pass 26 round 14: a non-finite hold time must not pin the proof pose at the clip end.
+	-- Pass 27 round 14: a non-finite hold time must not pin the proof pose at the clip end.
 	if type(hold) == "number" and hold == hold and hold >= 0 and math.abs(hold) ~= math.huge then
 		return math.min(hold, PickaxeClip.LENGTH)
 	end

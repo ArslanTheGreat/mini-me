@@ -7,6 +7,10 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "Map audit pass 19 redo on the v794 baseline: 20 fresh TEST ONLY rounds for doors, Deep Well HUD, seam floor and seams, cards, quest prompts, NPC walk and Save retry (TEST ONLY)",
+      "detail": "Master's 2026-12-17 map audit pass 19 order: 20 fresh map rounds in projects/hidden-gems-beta on the current v794 baseline, each with a failing test first, a fix, a passing focused test, proof under captures/map-audit-pass19/, a TEST ONLY ledger row and a Central-time FROM: BUCK claim-holds board heading. This redo replaces the earlier 5bf47f1f pass 19 that the complete v794 restore superseded and left skipped. R1 TravelDoors per-player retry tries cap at five; R2-R4 DeepWell safeWhole saved numbers, clean collection and non-positive addDust refusal; R5-R6 DeepWellClient safeWhole HUD state and refusal refresh table guard; R7 SeamFloor finite FloorY; R8 SeamRush finite positive base speed; R9 CuttingHouse non-table core and finite tier; R10-R11 GirlCompanions bounded findWait and pcall redraw with table guards; R12-R13 GirlCards saved normalization and setParty table guard with persist; R14-R15 PhysicalMining floor before finite Hits/MineStr checks; R16 Claim restorePlots owner/name/lastSeen validation; R17 FallSave finite past deep gate; R18 Guidance QuestPrompt priority 10 over Talk; R19 People.walkLoop waypoint/speed guards and flatUnit; R20 Save retryPending keeps newer pending and session revision and clears the retry badge only when clear. Judge-the-walk items (spawn and mine-mouth sign, quest board and notice, left tracker, HUD at 320 px, doors, plaza rim and floor edges) stay dim and hazy with no lighting pass. R6 C0 only, no R15; SAVE-LOCK.md and Boofy read-only files untouched; 0 Studio Play frames; TahaLaptop Studio Play walk-around proof owed in docs/MAP-AUDIT-PASS19.md."
+    },
+    {
       "title": "World audit pass 7: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
       "detail": "Master's 2026-12-17 world pass 7 order after pass 6 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: BETA VillageCavern now starts MoodLight after RusticLook, capping map lights and toning bright whites. R2: FindGround rock lips and seam ledge now have CanTouch=false in both copies. R3: FloorPatch ground checks now fall back to a collision overlap for CanQuery=false floors in both copies. R4: FallSave now ignores non-finite root positions before they poison the ground net in both copies. R5: HoleGrid walkOnly no longer locks started=true and blocks a later real fill. R6: RushHud countdown now rejects NaN/infinite Rush_Left and clamps whole seconds. R7: QualityClient LOW now leaves originally disabled lights off instead of enabling alternate ones. R8: QualityClient settings panel now rebinds its camera link and resizes after CurrentCamera swaps. R9: VillageReveal now has one card-open listener connected at load instead of leaking one per reveal. R10: GuidePanel now ignores non-finite or unknown floor values from attributes, keeping page valid. R11: TalkBox now closes when EdgeMenu or the guidebook, Gemkin or settings frame is open. R12: TravelDoors arrival and frame ground rays now respect collision and ignore water in every copy. R13: BETA TravelDoors now stops before teleport if the profile save fails, matching map Top. R14: FindGround now checks plinth and seam ground with collision overlap, seeing CanQuery=false floors and excluding its own folder. R15: SeamFloor ground and stand rays now ignore water in both copies. R16: UltimateCinema now replaces bad hit durations with the 3.5 s contract before any camera move. R17: TreeDepthClient no longer counts a respawn jump as walking under a tree. R18: MoodLight.refresh now leaves the map alone when HG_MoodOff is set."
     },
@@ -1131,7 +1135,7 @@
   ],
   "checks": [
     "Card look pass 11 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass11_roundN tests failed first then passed; focused card suite 339 OK (skipped=34); full suite Ran 4598 tests OK (skipped=1871); BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish; test_map_pass3_round5 fixed outside lane and passes.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4812 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4856 Python tests mirrored.",
     "Pickaxe audit pass 19 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 743 tests OK (skipped=223); full suite Ran 4577 tests, OK (skipped=1871); proof_ledger check, queue_check and maintain check pass with mirror 4577; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 10 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass10_roundN tests failed first then passed; focused card suite OK (skipped=31); full discovery count 4576; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish; test_map_pass3_round5 fixed outside lane and passes.",
     "Card look pass 2 repo checks (TEST ONLY, 0 Studio Play frames): test_card_look_pass2.py 12 OK; test_card*.py 315 OK (skipped=34); test_ui_contract.py 2 OK; BETA/map CardArt, GirlCardsClient and GirlCompanions byte-identical; proof_ledger.py --check and queue_check clean; maintain mirror synced to the full-suite count.",
@@ -1384,7 +1388,9 @@
     "Focused test_world_pass7_round15 and active SeamFloor pins passed.",
     "Focused test_world_pass7_round16 and active UltimateCinema pins passed.",
     "Focused test_world_pass7_round17 and active TreeDepth audit pins passed.",
-    "Focused test_world_pass7_round18 and active MoodLight pins passed."
+    "Focused test_world_pass7_round18 and active MoodLight pins passed.",
+    "Focused test_map_pass19_round1..round20: Ran 38 tests OK (skipped=1, no luau binary for round 4 headless).",
+    "Map copies synced for pass 19 changed files; lighting, Boofy read-only files, protected R6 and SAVE-LOCK.md untouched."
   ],
   "not_proven": [
     "Movement audit pass 26 (TEST ONLY, no Studio Play): 20 fresh rounds on current main cover idle, walking, sprinting, jumping, landing, crouch/prone, slide, roll, vault, dash, wall run, climb, boost, backward and strafing. Every round failed first then passed after the fix; 0 Studio Play frames; all 20 rounds stay TEST ONLY; exact Play checks are in docs/MOVEMENT-AUDIT-PASS26.md; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched; full suite 4812 tests with only the count mirror fixed by maintain --write.",
@@ -3372,10 +3378,11 @@
     "Studio Play on TahaLaptop still owed for a full ultimate cinematic and camera return; no Play frames in this pass.",
     "Studio Play on TahaLaptop still owed for walking under trees after a respawn; no Play frames in this pass.",
     "Studio Play on TahaLaptop still owed for turning on HG_MoodOff and refreshing after a respawn; no Play frames in this pass.",
-    "Movement audit pass 25 (TEST ONLY, no Studio Play): 20 fresh rounds on current main cover idle, walk, sprint, jump, crouch/prone, slide, roll, vault, dash, wall run, climb, boost, backward and strafing. Every round failed first then passed after the fix; 0 Studio Play frames; all 20 rounds stay TEST ONLY; exact Play checks are in docs/MOVEMENT-AUDIT-PASS25.md; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched."
+    "Movement audit pass 25 (TEST ONLY, no Studio Play): 20 fresh rounds on current main cover idle, walk, sprint, jump, crouch/prone, slide, roll, vault, dash, wall run, climb, boost, backward and strafing. Every round failed first then passed after the fix; 0 Studio Play frames; all 20 rounds stay TEST ONLY; exact Play checks are in docs/MOVEMENT-AUDIT-PASS25.md; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.",
+    "Map audit pass 19 redo (TEST ONLY, 0 Studio Play frames): 20 fresh rounds on the v794 baseline fixed doors retry cap, Deep Well load/HUD cleanup, seam floor, seam Hits/MineStr, card saved/party, quest prompt priority, NPC walk and Save retry badge; real Studio Play walk-around proof on TahaLaptop is owed for spawn and mine-mouth sign, quest board and notice, left tracker, HUD at 320 px, doors, plaza rim and floor edges, with lighting kept dim and hazy."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "90d13d92c028813bb9353c61bf25d50bd860c21551e1a0c11d8f6c1c1966549a",
+  "content_hash": "aa771b4c4c3b30c143b4f924586ae763153483e376ec666405b1b69f5dd9bf6a",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
@@ -3630,6 +3637,26 @@
     "SeamFloor ground rays now ignore water so only solid floors decide the seam slab (TEST ONLY).",
     "UltimateCinema now rejects NaN, infinite, non-positive and overlong seconds so the camera cannot be stranded (TEST ONLY).",
     "TreeDepthClient now resets its walk tracker on respawn or root swap so teleport jumps cannot trigger leaf rustles (TEST ONLY).",
-    "MoodLight.refresh now respects HG_MoodOff so a refresh cannot undo the off switch (TEST ONLY)."
+    "MoodLight.refresh now respects HG_MoodOff so a refresh cannot undo the off switch (TEST ONLY).",
+    "TravelDoors async retry now keeps a per-player try count and stops at the five-attempt cap (TEST ONLY).",
+    "DeepWell load now floors and caps saved dust, pity, pulls and refundOwed with safeWhole (TEST ONLY).",
+    "DeepWell load now keeps only known girl ids with positive whole counts in the collection (TEST ONLY).",
+    "DeepWell.addDust now refuses negative and zero amounts instead of paying one Shard (TEST ONLY).",
+    "DeepWellClient now draws sanitized Shards, pity, cost and collection values and stores clean state (TEST ONLY).",
+    "DeepWellClient refusal refresh now requires a table state reply before applyState (TEST ONLY).",
+    "SeamFloor now clears a non-finite FloorY attribute so the seam slab cannot land at NaN (TEST ONLY).",
+    "SeamRush heavy-core slow now rejects an infinite or non-positive base WalkSpeed (TEST ONLY).",
+    "CuttingHouse.rateFor now refuses a non-table core and floors a finite tier with fallback 1 (TEST ONLY).",
+    "GirlCompanions findWait is now bounded and returns early when card remotes are missing (TEST ONLY).",
+    "GirlCompanions refresh now uses pcall and table guards and shares redraw with the Changed push (TEST ONLY).",
+    "GirlCards saved now normalizes profile tables, bonds, modes, revealed flags and the party list (TEST ONLY).",
+    "GirlCards.setParty now refuses a non-table list, keeps string ids and persists after push (TEST ONLY).",
+    "PhysicalMining now floors Hits before the infinity check so an infinite Hits cannot stop a seam break (TEST ONLY).",
+    "PhysicalMining now floors MineStr before the infinity check so an infinite count resets to zero (TEST ONLY).",
+    "Claim.restorePlots now validates saved owner, name and lastSeen values (TEST ONLY).",
+    "FallSave deep gate now requires a finite past HG_DeepGateAt within two seconds (TEST ONLY).",
+    "Guidance QuestPrompt now uses priority 10 so Accept quest outranks Talk on quest givers (TEST ONLY).",
+    "People.walkLoop now guards waypoints and speed and uses flatUnit so stall nudges cannot write NaN (TEST ONLY).",
+    "Save retryPending now keeps a newer pending snapshot and session revision in step and clears HG_SaveState only when nothing else is pending (TEST ONLY)."
   ]
 }

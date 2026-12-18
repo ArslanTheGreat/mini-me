@@ -252,6 +252,10 @@ local function giveHeavyCore(player: Player, tierId: string)
 	weld.Part1 = part
 	weld.Parent = part
 	local base = if humanoid.WalkSpeed > 1 then humanoid.WalkSpeed else 18
+	-- Pass 19 round 8: a non-finite WalkSpeed must not turn the heavy-core slow into infinity.
+	if type(base) ~= "number" or base ~= base or base == math.huge or base == -math.huge or base <= 0 then
+		base = 18
+	end
 	local applied = base * SeamRush.SLOW
 	carrier[player] = { part = part, speed = base, applied = applied, character = ch, tier = tierId }
 	humanoid.WalkSpeed = applied

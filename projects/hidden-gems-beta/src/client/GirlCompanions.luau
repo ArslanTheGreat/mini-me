@@ -14,17 +14,28 @@ local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
 local CardArt = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CardArt"))
-local function findWait(parent: Instance, name: string)
+local function findWait(parent: Instance, name: string, tries: number?)
+	local limit = tries or 60
 	local found = parent:FindFirstChild(name)
-	while not found do
+	local n = 0
+	while not found and n < limit do
 		task.wait(0.5)
 		found = parent:FindFirstChild(name)
+		n += 1
 	end
 	return found
 end
 local remotes = findWait(ReplicatedStorage, "GirlCardRemotes")
-local StateFn = findWait(remotes, "State")
-local changedEvent = findWait(remotes, "Changed")
+if not remotes then
+	print("[Companions] no GirlCardRemotes after 30 s: floating cards stay off, the rest of the HUD is unaffected")
+	return
+end
+local StateFn = findWait(remotes, "State", 20)
+local changedEvent = findWait(remotes, "Changed", 20)
+if not StateFn or not changedEvent then
+	print("[Companions] GirlCardRemotes is incomplete: floating cards stay off")
+	return
+end
 
 local state = { girls = {}, party = { "miner" } }
 local cardsOn = false
@@ -49,9 +60,9 @@ end
 local function partyKey()
 	local parts = {}
 	for _, id in ipairs(partyList()) do
-		table.insert(parts, tostring(id))
+		if type(id) == "string" then table.insert(parts, id) end
 	end
-	return table.concat(parts, ",")
+	return parts
 end
 
 
@@ -242,8 +253,9 @@ local function rebuildCards()
 	end
 	cards = {}
 	table.clear(smoothed)
-	lastParty = partyKey()
-	for i, id in ipairs(partyList()) do
+	local party = partyKey()
+	lastParty = table.concat(party, ",")
+	for i, id in ipairs(party) do
 		local girl = girlById(id)
 		if girl and i <= 3 then
 			table.insert(cards, makeCard(i, girl))
@@ -310,12 +322,9 @@ local function overlayOpen(): boolean
 end
 
 -- ---------------------------------------------------------------- refresh
-local function refresh()
-	local fresh = StateFn:InvokeServer()
-	if type(fresh) == "table" then
-		state = fresh
-	end
-	local key = partyKey()
+-- Pass 11 round 20: a push already carries fresh state, so redraw it without a second State call.
+local function redraw()
+	local key = table.concat(partyKey(), ",")
 	if key ~= lastParty or #cards == 0 then
 		rebuildCards()
 	end
@@ -324,6 +333,18 @@ local function refresh()
 	for _, c in ipairs(cards) do
 		c.gui.Enabled = show
 	end
+end
+
+local function refresh()
+	local ok, fresh = pcall(function()
+		return StateFn:InvokeServer()
+	end)
+	if ok and type(fresh) == "table" then
+		state = fresh
+		if type(state.girls) ~= "table" then state.girls = {} end
+		if type(state.party) ~= "table" then state.party = {} end
+	end
+	redraw()
 end
 
 -- ---------------------------------------------------------------- keys
@@ -344,8 +365,10 @@ end)
 changedEvent.OnClientEvent:Connect(function(fresh)
 	if type(fresh) == "table" then
 		state = fresh
+		if type(state.girls) ~= "table" then state.girls = {} end
+		if type(state.party) ~= "table" then state.party = {} end
 	end
-	refresh()
+	redraw()
 end)
 
 player.CharacterAdded:Connect(function()

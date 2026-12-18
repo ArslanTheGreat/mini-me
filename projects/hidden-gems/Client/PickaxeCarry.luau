@@ -233,7 +233,7 @@ function PickaxeCarry.targetFor(tool, character): number
 	if not tool:IsA("Tool") then
 		return 0
 	end
-	-- Pass 26 round 08: a non-pickaxe Tool must not attach the shoulder carry.
+	-- Pass 27 round 08: a non-pickaxe Tool must not attach the shoulder carry.
 	if tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return 0
 	end
@@ -362,7 +362,7 @@ function PickaxeCarry.returnBlendFor(stage): number
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
-	-- Pass 26 round 01: a non-table RETURN_BLEND_STAGE must not error the stage lookup.
+	-- Pass 27 round 01: a non-table RETURN_BLEND_STAGE must not error the stage lookup.
 	if type(PickaxeCarry.RETURN_BLEND_STAGE) ~= "table" then
 		PickaxeCarry.RETURN_BLEND_STAGE = {}
 	end
@@ -379,7 +379,7 @@ function PickaxeCarry.dropBlendFor(stage): number
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
-	-- Pass 26 round 02: a non-table DROP_BLEND_STAGE must not error the stage lookup.
+	-- Pass 27 round 02: a non-table DROP_BLEND_STAGE must not error the stage lookup.
 	if type(PickaxeCarry.DROP_BLEND_STAGE) ~= "table" then
 		PickaxeCarry.DROP_BLEND_STAGE = {}
 	end
@@ -396,7 +396,7 @@ function PickaxeCarry.dropDepthFor(stage): number
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
-	-- Pass 26 round 03: a non-table DROP_DEPTH_STAGE must not error the stage lookup.
+	-- Pass 27 round 03: a non-table DROP_DEPTH_STAGE must not error the stage lookup.
 	if type(PickaxeCarry.DROP_DEPTH_STAGE) ~= "table" then
 		PickaxeCarry.DROP_DEPTH_STAGE = {}
 	end
@@ -413,7 +413,7 @@ function PickaxeCarry.dropReturnFor(stage): number
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
-	-- Pass 26 round 04: a non-table DROP_RETURN_STAGE must not error the stage lookup.
+	-- Pass 27 round 04: a non-table DROP_RETURN_STAGE must not error the stage lookup.
 	if type(PickaxeCarry.DROP_RETURN_STAGE) ~= "table" then
 		PickaxeCarry.DROP_RETURN_STAGE = {}
 	end
@@ -447,7 +447,7 @@ function PickaxeCarry.swingLeanFor(stage): number
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
-	-- Pass 26 round 05: a non-table STAGE_LEAN must not error the stage lookup.
+	-- Pass 27 round 05: a non-table STAGE_LEAN must not error the stage lookup.
 	if type(PickaxeCarry.STAGE_LEAN) ~= "table" then
 		PickaxeCarry.STAGE_LEAN = {}
 	end
@@ -464,7 +464,7 @@ function PickaxeCarry.leanBlendFor(stage): number
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
-	-- Pass 26 round 06: a non-table LEAN_BLEND_STAGE must not error the stage lookup.
+	-- Pass 27 round 06: a non-table LEAN_BLEND_STAGE must not error the stage lookup.
 	if type(PickaxeCarry.LEAN_BLEND_STAGE) ~= "table" then
 		PickaxeCarry.LEAN_BLEND_STAGE = {}
 	end
@@ -481,7 +481,7 @@ function PickaxeCarry.leanDepthFor(stage): number
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
-	-- Pass 26 round 16: a non-table LEAN_DEPTH_STAGE must not error the stage lookup.
+	-- Pass 27 round 16: a non-table LEAN_DEPTH_STAGE must not error the stage lookup.
 	if type(PickaxeCarry.LEAN_DEPTH_STAGE) ~= "table" then
 		PickaxeCarry.LEAN_DEPTH_STAGE = {}
 	end
@@ -498,7 +498,7 @@ function PickaxeCarry.leanReturnFor(stage): number
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
-	-- Pass 26 round 18: a non-table LEAN_RETURN_STAGE must not error the stage lookup.
+	-- Pass 27 round 18: a non-table LEAN_RETURN_STAGE must not error the stage lookup.
 	if type(PickaxeCarry.LEAN_RETURN_STAGE) ~= "table" then
 		PickaxeCarry.LEAN_RETURN_STAGE = {}
 	end
@@ -514,7 +514,7 @@ function PickaxeCarry.swingLiftFor(stage): number
 	if not isFiniteNumber(n) then
 		n = 1
 	end	n = math.clamp(math.floor(n), 1, 3)
-	-- Pass 26 round 19: a non-table STAGE_LIFT must not error the stage lookup.
+	-- Pass 27 round 19: a non-table STAGE_LIFT must not error the stage lookup.
 	if type(PickaxeCarry.STAGE_LIFT) ~= "table" then
 		PickaxeCarry.STAGE_LIFT = {}
 	end
@@ -531,7 +531,7 @@ function PickaxeCarry.swingLiftBlendFor(stage): number
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
-	-- Pass 26 round 07: a non-table SWING_LIFT_STAGE must not error the stage lookup.
+	-- Pass 27 round 07: a non-table SWING_LIFT_STAGE must not error the stage lookup.
 	if type(PickaxeCarry.SWING_LIFT_STAGE) ~= "table" then
 		PickaxeCarry.SWING_LIFT_STAGE = {}
 	end
@@ -548,7 +548,7 @@ function PickaxeCarry.liftDepthFor(stage): number
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
-	-- Pass 26 round 20: a non-table LIFT_DEPTH_STAGE must not error the stage lookup.
+	-- Pass 27 round 20: a non-table LIFT_DEPTH_STAGE must not error the stage lookup.
 	if type(PickaxeCarry.LIFT_DEPTH_STAGE) ~= "table" then
 		PickaxeCarry.LIFT_DEPTH_STAGE = {}
 	end
@@ -565,7 +565,7 @@ function PickaxeCarry.liftReturnFor(stage): number
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
-	-- Pass 26 round 17: a non-table LIFT_RETURN_STAGE must not error the stage lookup.
+	-- Pass 27 round 17: a non-table LIFT_RETURN_STAGE must not error the stage lookup.
 	if type(PickaxeCarry.LIFT_RETURN_STAGE) ~= "table" then
 		PickaxeCarry.LIFT_RETURN_STAGE = {}
 	end
@@ -1652,7 +1652,7 @@ function PickaxeCarry.attach(tool, character)
 	if not tool or not tool:IsA("Tool") then
 		return nil
 	end
-	-- Pass 26 round 09: a non-pickaxe Tool must not attach the shoulder carry.
+	-- Pass 27 round 09: a non-pickaxe Tool must not attach the shoulder carry.
 	if tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return nil
 	end

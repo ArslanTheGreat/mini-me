@@ -210,6 +210,11 @@ function MovePose.step(state, input, dt: number)
 	local sprintInput = input.sprintInput == true
 	local wasSprint = state.sprintInput == true
 	state.sprintInput = sprintInput
+	if type(state.beatLeft) ~= "number" or state.beatLeft ~= state.beatLeft or math.abs(state.beatLeft) == math.huge then state.beatLeft = 0 end
+	if state.beatLeft < 0 then state.beatLeft = 0 end
+	if type(state.beatSeconds) ~= "number" or state.beatSeconds ~= state.beatSeconds or math.abs(state.beatSeconds) == math.huge or state.beatSeconds <= 0 then state.beatSeconds = MovePose.BEAT.seconds end
+	if type(state.beat) ~= "number" or state.beat ~= state.beat or math.abs(state.beat) == math.huge then state.beat = 0 end
+	if type(state.sprint) ~= "number" or state.sprint ~= state.sprint or math.abs(state.sprint) == math.huge then state.sprint = 0 end
 	state.sprint = MovePose.ease(state.sprint, if sprint then 1 else 0, dt, MovePose.EASE.sprint)
 	if sprintInput and not wasSprint then
 		state.beat = MovePose.BEAT.start
@@ -226,6 +231,7 @@ function MovePose.step(state, input, dt: number)
 
 	-- 3. THE TRUE SPEED AND THE LEAN IT BRINGS.
 	state.trueSpeed = speed
+	if type(state.speed) ~= "number" or state.speed ~= state.speed or math.abs(state.speed) == math.huge then state.speed = 0 end
 	state.speed = MovePose.ease(state.speed, speed, dt, MovePose.EASE.speed)
 	local leanTarget = if state.trueSpeed > 0.6 then MovePose.leanFor(state.trueSpeed) else 0
 	state.leanSpeed = MovePose.easePose(state.leanSpeed, leanTarget, dt)

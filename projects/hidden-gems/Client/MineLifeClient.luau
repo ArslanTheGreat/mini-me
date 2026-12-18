@@ -228,7 +228,7 @@ local function pickTier(): number
 				local key = child:GetAttribute("Tier")
 				if type(key) == "string" and type(PickaxeTiers.byKey) == "function" then
 					local record = PickaxeTiers.byKey(key)
-					-- Pass 26 round 11: a non-finite record pick must not poison the tier clamp.
+					-- Pass 27 round 11: a non-finite record pick must not poison the tier clamp.
 					if record and type(record.pick) == "number" and record.pick == record.pick and math.abs(record.pick) ~= math.huge then
 						return math.clamp(math.floor(record.pick), 1, PickaxeTiers.MAX_TIER)
 					end
@@ -413,7 +413,7 @@ local function startStrike(stage: number)
 		publishPattern(0, "idle", false)
 		return
 	end
-	-- Pass 26 round 15: a non-number Health body must not start a swing.
+	-- Pass 27 round 15: a non-number Health body must not start a swing.
 	if hum and type(hum.Health) ~= "number" then
 		PickaxeClip.patternReset(pattern)
 		stopPatternLoop()

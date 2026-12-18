@@ -27,7 +27,8 @@ class R6Round12Audit(unittest.TestCase):
         self.assertIn("local airborne = state.humanoid ~= nil and FootIK.airborne(state.humanoid:GetState())", self.step)
         self.assertIn("if airborne then", self.step)
         self.assertIn("if delta == nil and groundY ~= nil and FootIK.planted(weightNow, reason, airborne) then", self.step)
-        # Pass 26 round 7: step sanitizes the stored sole first, so the planted branch adds the finite sole.
+        # Pass 26 round 7 (68193739): step sanitizes the stored sole first, so the planted branch adds the finite sole.
+        self.assertIn("if type(sole) ~= \"number\" or sole ~= sole or math.abs(sole) == math.huge then sole = FootIK.SOLE end", self.step)
         self.assertIn("delta = (groundY + sole) - to.Y", self.step)
         self.assertIn("elseif wanted == state[leg.name .. \"Weight\"] and state[leg.name .. \"Weight\"] == 0 then", self.step)
         self.assertIn("return false", self.step)

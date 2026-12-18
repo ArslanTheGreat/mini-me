@@ -462,10 +462,25 @@ function Claim.restorePlots()
 			return store:GetAsync("plot_" .. plot.index)
 		end)
 		if ok and type(saved) == "table" and saved.owner then
-			plot.owner = saved.owner
-			plot.ownerName = saved.name
-			lastSeen[saved.owner] = saved.last or os.time()
-			restored += 1
+			local owner = tonumber(saved.owner)
+			if owner and owner == math.floor(owner) and owner > 0 and owner <= 9007199254740992 then
+				saved.owner = owner
+				if type(saved.name) ~= "string" or saved.name == "" then
+					saved.name = "Miner"
+				end
+				local last = tonumber(saved.last)
+				if last == nil or last ~= last or last == math.huge or last == -math.huge or last <= 0 then
+					last = os.time()
+				end
+				if last > os.time() then
+					last = os.time()
+				end
+				saved.last = last
+				plot.owner = saved.owner
+				plot.ownerName = saved.name
+				lastSeen[saved.owner] = saved.last or os.time()
+				restored += 1
+			end
 		end
 	end
 	print(string.format("[Claim] plots restored from DataStore: %d of %d", restored, #plots))

@@ -1,4 +1,4 @@
-"""Pass 19 round 17: map HG_Warp trusts a NaN, infinite or non-positive CooldownSeconds."""
+"""Pass 19 round 17: FallSave treats an infinite or future HG_DeepGateAt as a fresh gate for every frame."""
 
 from __future__ import annotations
 
@@ -6,7 +6,8 @@ import pathlib
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-WARP = ROOT / "projects" / "hidden-gems" / "Server" / "Top" / "HG_Warp.luau"
+BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "FallSave.luau"
+MAP = ROOT / "projects" / "hidden-gems" / "Server" / "FallSave.luau"
 
 
 def text(path: pathlib.Path) -> str:
@@ -15,14 +16,21 @@ def text(path: pathlib.Path) -> str:
 
 class MapPass19Round17(unittest.TestCase):
     def setUp(self) -> None:
-        self.source = text(WARP)
+        self.beta = text(BETA)
+        self.map = text(MAP)
 
-    def test_cooldown_seconds_is_finite_and_positive(self) -> None:
-        block = self.source[self.source.index("local function cooldownSeconds()"):self.source.index("local function tell(player, text)")]
-        self.assertIn("local n = warp and tonumber(warp.CooldownSeconds)", block)
-        self.assertIn("if n and n == n and n ~= math.huge and n ~= -math.huge and n > 0 then", block)
-        self.assertIn("return n", block)
-        self.assertIn("return 8", block)
+    def test_by_gate_requires_finite_past_timestamp(self) -> None:
+        phrase = "local byGate = type(gateAt) == \"number\" and gateAt == gateAt and gateAt ~= math.huge and gateAt ~= -math.huge and gateAt <= now and (now - gateAt) < 2"
+        for source in (self.beta, self.map):
+            self.assertIn(phrase, source)
+            self.assertNotIn("local byGate = type(gateAt) == \"number\" and (now - gateAt) < 2", source)
+            self.assertLess(source.index('local gateAt = player:GetAttribute("HG_DeepGateAt")'), source.index(phrase))
+            self.assertLess(source.index(phrase), source.index("if byGate or byJump"))
+
+    def test_has_ground_floor_band_still_present(self) -> None:
+        for source in (self.beta, self.map):
+            self.assertIn("cf.Position.Y - 3", source)
+            self.assertIn("Vector3.new(2.5, 4, 2.5)", source)
 
 
 if __name__ == "__main__":

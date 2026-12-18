@@ -91,6 +91,10 @@ local function r6GripBasis(): CFrame
 end
 
 function Pickaxe.gripFrames(handle, hand)
+	-- Pass 26 round 1: a non-Instance Handle must not be indexed for :IsA.
+	if typeof(handle) ~= "Instance" then
+		return CFrame.identity, CFrame.identity
+	end
 	-- Pass 24 round 5: a non-BasePart Handle or non-finite Size must not write NaN grip frames.
 	if not handle or not handle:IsA("BasePart") then
 		return CFrame.new(), CFrame.new()

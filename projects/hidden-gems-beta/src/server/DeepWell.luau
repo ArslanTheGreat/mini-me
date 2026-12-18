@@ -123,8 +123,36 @@ function DeepWell.state(player: Player)
 	}
 end
 
+local function safeWhole(value, cap): number
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge or n < 0 then
+		return 0
+	end
+	n = math.floor(n)
+	if n > cap then
+		return cap
+	end
+	return n
+end
+
 -- One door for every Shards payout that already exists. The wallet owns the number.
 function DeepWell.addDust(player: Player, amount: number)
+	local n = tonumber(amount)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge then
+		local p = profiles[player]
+		if p then
+			return p.dust
+		end
+		return walletShards(player)
+	end
+	amount = n
+	if amount <= 0 then
+		local current = profiles[player]
+		if current then
+			return current.dust
+		end
+		return walletShards(player)
+	end
 	local p = profiles[player]
 	if not p then
 		-- Pass 80: a seam paid 10 and the counter read 0, because this module had no profile for the
@@ -702,7 +730,22 @@ function DeepWell.start()
 			p.pityA = tonumber(data.pityA) or 0
 			p.pityS = tonumber(data.pityS) or 0
 			p.pulls = tonumber(data.pulls) or 0
-			p.collection = type(data.collection) == "table" and data.collection or {}
+			p.refundOwed = tonumber(data.refundOwed) or 0
+			p.dust = safeWhole(p.dust, 1000000000000)
+			p.pityA = safeWhole(p.pityA, 40)
+			p.pityS = safeWhole(p.pityS, 200)
+			p.pulls = safeWhole(p.pulls, 1000000000)
+			p.refundOwed = safeWhole(p.refundOwed, 1000000000)
+			local cleanCollection = {}
+			if type(data.collection) == "table" then
+				for _, girl in ipairs(DeepWell.GIRLS) do
+					local count = safeWhole(data.collection[girl.id], 1000000)
+					if count > 0 then
+						cleanCollection[girl.id] = count
+					end
+				end
+			end
+			p.collection = cleanCollection
 		end
 		profiles[player] = p
 		push(player)
