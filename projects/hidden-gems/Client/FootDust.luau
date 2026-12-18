@@ -412,6 +412,7 @@ local function playStep(hard: boolean): ()
 	local token = state.soundToken
 	local pitches = if chosen == hardSound then CONFIG.hardPitch else CONFIG.soundPitch
 	local pitch = tonumber(state.pitch) or 1; if pitch ~= pitch or math.abs(pitch) == math.huge then pitch = 1 end; state.pitch = pitch % #pitches + 1
+	state.pitch = math.floor(state.pitch)
 	chosen.PlaybackSpeed = pitches[state.pitch]
 	chosen.TimePosition = 0
 	chosen:Play()
