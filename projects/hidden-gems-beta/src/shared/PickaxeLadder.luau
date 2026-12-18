@@ -22,8 +22,9 @@
 -- THE PRICE CURVE
 --   Wood is free, then each tier is about 2.3 to 2.7 times the one before: 0, 250, 650, 1600, 3800, 9000, 21000,
 --   48000 Shards. A geometric curve keeps every tier a real decision but never a wall: the first three are a
---   session's work each, and the last three are a goal you aim at. Glimmer climbs faster than Shards, because it
---   comes only from cut seam cores, so the top of the ladder is gated by the loop the owner wants players to run.
+--   session's work each, and the last three are a goal you aim at. Glimmer rises with every rung, and the top
+--   two rungs climb faster in Glimmer (2.40x, 2.50x) than in Shards, because Glimmer comes only from cut seam
+--   cores, so the top of the ladder is gated by the loop the owner wants players to run.
 --
 -- THE CLIP IS FIXED, THE GAP SHORTENS (pass 167)
 --   Every pick plays the SAME clip: 0.667 s, 20 frames at 30 fps, contact on frame 7 at 0.2333 s, the owner's spec.
@@ -78,9 +79,9 @@ PickaxeLadder.rows = {
 	{ key = "copper", name = "Copper Pickaxe", price = 650, glimmer = 45, speed = 1.07, gap = 0.841, glow = { 214, 132, 74 }, borrow = "steel" },
 	{ key = "iron", name = "Iron Pickaxe", price = 1600, glimmer = 100, speed = 1.11, gap = 0.811, glow = { 138, 206, 120 }, borrow = "steel" },
 	{ key = "gold", name = "Gold Pickaxe", price = 3800, glimmer = 220, speed = 1.15, gap = 0.783, glow = { 246, 206, 96 }, borrow = "titanium" },
-	{ key = "crystal", name = "Crystal Pickaxe", price = 9000, glimmer = 480, speed = 1.19, gap = 0.756, glow = { 78, 224, 230 }, borrow = "titanium" },
-	{ key = "obsidian", name = "Obsidian Pickaxe", price = 21000, glimmer = 1000, speed = 1.24, gap = 0.726, glow = { 176, 132, 242 }, borrow = "obsidian" },
-	{ key = "uranium", name = "Uranium Pickaxe", price = 48000, glimmer = 2100, speed = 1.28, gap = 0.703, glow = { 255, 255, 255 }, borrow = "void" },
+	{ key = "crystal", name = "Crystal Pickaxe", price = 9000, glimmer = 500, speed = 1.19, gap = 0.756, glow = { 78, 224, 230 }, borrow = "titanium" },
+	{ key = "obsidian", name = "Obsidian Pickaxe", price = 21000, glimmer = 1200, speed = 1.24, gap = 0.726, glow = { 176, 132, 242 }, borrow = "obsidian" },
+	{ key = "uranium", name = "Uranium Pickaxe", price = 48000, glimmer = 3000, speed = 1.28, gap = 0.703, glow = { 255, 255, 255 }, borrow = "void" },
 }
 
 -- The keys in order, which is the order `BETA_Pick` counts in.

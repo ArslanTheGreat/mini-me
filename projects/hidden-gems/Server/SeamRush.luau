@@ -19,6 +19,8 @@ local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Co
 local economy = if type(Config) == "table" and type(Config.economy) == "table" then Config.economy else {}
 SeamRush.PAY = if type(economy.rushPay) == "table" then economy.rushPay else { timber = 30, dark = 45, vault = 75, village = 30 }
 SeamRush.NAMES = { timber = "TIMBER WORKINGS", dark = "DARK BASALT", vault = "THE VAULT", village = "WELLMOUTH OUTCROP" }
+-- Pickaxe progression: a deeper rush vein needs the matching pick, same floor as the cavern tiers.
+SeamRush.PICK = { timber = 1, dark = 2, vault = 3, village = 1 }
 -- set this before the first cycle and that exact spot is used, so a test can pick open ground
 SeamRush.FIRST_SPOT = nil
 SeamRush.SLOW = 0.8 -- the heavy core takes twenty percent of the walk speed
@@ -422,7 +424,7 @@ function SeamRush.openNow(forcedTier: string?)
 	model:SetAttribute("MineStr", 0)
 	model:SetAttribute("Stage", 0)
 	model:SetAttribute("Hits", hits)
-	model:SetAttribute("Pick", 1)
+	model:SetAttribute("Pick", SeamRush.PICK[tierId] or 1)
 	model:SetAttribute("PaidDust", false)
 	model:SetAttribute("RushPaid", false)
 	model:SetAttribute("Rush", true)

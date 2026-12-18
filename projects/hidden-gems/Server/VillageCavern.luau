@@ -80,7 +80,7 @@ Cavern.TIERS = {
 		pocketSeams = 6,
 		lanterns = false,
 		kind = "seam",
-		pick = 1,
+		pick = 2,
 		regrow = 75,
 		-- Brightness pass 2: the green seam colour (138, 206, 120) tinted every dark-tier wall green.
 		-- A soft sage-grey keeps the seams readable and lets the walls read neutral dark.
@@ -108,7 +108,7 @@ Cavern.TIERS = {
 		pocketSeams = 8,
 		lanterns = true,
 		kind = "tier2",
-		pick = 1,
+		pick = 3,
 		regrow = 60,
 		seamColor = Color3.fromRGB(176, 132, 242),
 		glowRange = 16,
