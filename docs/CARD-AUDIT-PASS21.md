@@ -21,3 +21,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-02/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass21_round02.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7125; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 03 - Art inset top rail
+
+- **Fault / gap:** The art inset had side rails but no quiet top rail, so the picture frame read open at the top.
+- **Fix:** Add a static 1 px stone Art inset top rail inside the art window at x 3, y 3, 78 by 1, FRAME_RIM at 0.65, ZIndex 4. Fix commit `ed707d43b`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-03/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass21_round03.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7126; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
