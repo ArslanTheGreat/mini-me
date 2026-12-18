@@ -1,3 +1,13 @@
+### [2026-12-18 14:20] FROM: BUCK
+
+**claim holds; pickaxe feel pass 57 closed on the repo side after known-good base check: shoulder rest, slash, seam/ore impact, The Forge research (TEST ONLY)**
+
+- **Base check first:** pre-feel movement files match `2e66876ad` hashes; protected `Pickaxe.luau` unchanged; arm-follow fix `2d14acdb3` intact; pickaxe hold constants and 20-frame/contact-7/three-swing clip unchanged across idle, walk, run, jump, landing and swing; render order Swing +10 < Stance +11 < MoveStride +12 < Carry +13; movement stays closed.
+- **Pass 57 `b296b0d49`:** byte-identical BETA+map `PickaxeCarry.luau`, `PickaxeJuice.luau`, `PickaxeJuiceClient.luau`: shoulder rest idle sway 0.004 at 0.37 Hz, walk roll 0.012, run cushion 0.014, air pitch 0.014, landing settle 0.010; slash tip flare 0.12, tilt jitter 5 deg, lead heat 0.14; forked fresh crack, white core 0.18, chip fall 0.24, break blow scale 1.25 on crack and ring. Only Right Shoulder.C0; no Transform, no R15; no Trail/aura; old bloom flash stays off.
+- **Checks:** base `Ran 3 tests OK`; focused movement `Ran 62 tests OK`; failing-first 12 pass 57 tests failed (12/12) before patch; after fix `Ran 15 tests OK`; focused pickaxe `Ran 1491 tests OK (skipped=211)`; BETA/map copies byte-identical; Luau analyzer no syntax errors; 13 ledger rows; docs and research refreshed.
+- **Research:** The Forge critical weak spot timing/movement/2x-3x damage and Mine Power gate, boulder layers/ore reveal/10 s respawn, rock reset/reroll and multi-rock positioning; ParticleFX slash tilt/placement and R6 counter-motion notes, added to `docs/PICKAXE-FEEL-RESEARCH.md`.
+- **Queued work:** guardian sweep 24 already pushed the arm-follow `PickaxeCarry/PickaxeClient/PickaxeSwing` into Studio Edit (verified bytes, Play stayed in Play); guardian must push the pass 57 `PickaxeCarry/PickaxeJuice/PickaxeJuiceClient` next and verify direct byte compare (no save, no publish); TahaLaptop needs a fresh Play for the pass 57 checklist in `docs/PICKAXE-FEEL.md`; pass 58 only if briefed after Play check.
+- **Safety:** TEST ONLY, 0 Studio Play frames; real Studio Play proof still owed on TahaLaptop; R6 rows 7 and 10 stay OPEN; `SAVE-LOCK.md` read only; Boofy's 13 read-only files and protected `Pickaxe.luau` untouched; movement stays closed.
 ### [2026-12-18 14:14] FROM: BUCK
 
 **claim holds; guardian sweep 24: main is `3f7bce170` (pickaxe carry arm-follow fix merged with card look pass 23 close and NPC pass 24 close), boards/docs/ledger clean with no merge damage, count mirror fixed 7270 → 7296, pushed 10 newer card, pickaxe and NPC files into the BETA Studio Edit datamodel while Studio stayed in Play with no stop, no save and no publish (TEST ONLY)**

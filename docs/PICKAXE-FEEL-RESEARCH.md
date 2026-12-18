@@ -385,3 +385,64 @@ Cobo Makes Games breaks down a rock break at 60 fps in Mytheria:
 - All pass 56 work is repo-side `TEST ONLY`: 0 Studio Play frames. The fresh-crack glint, spark
   fall, slash tip grow and clearance, tail hold and shoulder rest twist/lag/lean/drift/rebound
   need a real Studio Play check on TahaLaptop.
+
+## Pass 57 research update (18 Dec 2026)
+
+Read for pickaxe feel pass 57 on top of the known-good base build (`2e66876ad`) and the
+arm-follow fix (`2d14acdb3`). Sources are public guides; The Forge still publishes no exact
+swing frames, VFX timings or sound values.
+
+### The Forge: critical weak spot, layers and rock reset
+
+- TechWiser (20 Jan 2026) says the Critical Mining weak spot does not appear at once: after a
+  few hits it appears as a shiny crack or white glow on the ore or crystal. The weak point moves
+  after each hit, disappears if the player waits or misses, and critical hits deal about 2x to
+  3x normal damage. <https://techwiser.com/the-forge-critical-mining>
+- Roonby (27 Feb 2026) repeats that weak points appear after several strikes, move after each
+  swing, and vanish if the player hesitates or misses; it frames mining as timing and position,
+  not only repeated taps. <https://roonby.com/2026/02/27/critical-mining-the-forge-guide-explained-how-to-utilize>
+- AllThings.How (19 Jan 2026) says weak points spawn randomly while mining and add extra damage
+  that scales with pickaxe damage, but do not bypass the node's Mine Power gate. Its June 2026
+  pickaxe guide lists node gates from Pebble (1) and Rock (7) through Boulder (13) to high-tier
+  crystals (up to 850).
+  <https://allthings.how/how-critical-mining-works-in-the-forge>
+  <https://allthings.how/the-forge-pickaxes-every-stat-cost-and-location-june-2026>
+- VGTimes (30 Dec 2025) says every boulder has a health bar and sheds visible layers as it
+  drops; past halfway the ore inside becomes visible. Rocks come in small, medium and large;
+  small ones can break in one hit with a strong pick, larger ones shed layers. Boulders respawn
+  in about ten seconds and hold one to four ore types. <https://vgtimes.com/guides/143254-the-forge-beginners-guide-top-tips-and-tricks-for-new-players.html>
+- Kill The Game (8 Dec 2025) notes that rock formations let one swing hit several rocks, that the
+  ore preview appears midway through breaking, and that stopping mining lets a rock reset and
+  reroll its contents after a short delay. Bloxodes (25 Nov 2026) says partly mined rocks reset
+  if the player leaves and every rock regenerates HP over time.
+  <https://kill-the-game.com/en/the-forge-ores-guide-locations-odds-and-mining-tips>
+  <https://bloxodes.com/articles/the-forge-afk-mining-locations>
+- Take-away for our R6 lane: we cannot touch seam health, the protected `Pickaxe.luau` or add
+  decals to seams. Pass 57 makes the contact crack read sharper instead: a short third bar forks
+  off the fresh crack (`impactCrackBranch`, `impactCrackBranchScale = 0.55`), the crack core
+  mixes 18% toward white (`impactCrackWhite = 0.18`), and the breaking blow pops both the crack
+  and the shockwave ring wider (`breakImpactScale = 1.25`). Ore hits keep the larger 1.15x
+  warm-gold read, seams keep the warm-white read, and the old bloom ball stays off.
+
+### ParticleFX slash notes and R6 shoulder rest notes for pass 57
+
+- ParticleFX's sword slash page says the arc should sit a few studs in front of the character
+  and rotate a little per hit so repeated swings do not look identical. Pass 57 adds a clock-based
+  tilt jitter of up to 5 degrees (`slashTiltJitter = 5`), flares the leading tip thicker
+  (`slashTipFlare = 0.12`) and mixes the leading tip hotter (`slashLeadHeat = 0.14`). The arc
+  still lasts `slashSeconds = 1.0` and adds no Trail, aura or Attachment.
+  <https://particlefx.studio/roblox/sword-slash-vfx>
+- R6 locomotion guidance says the run bounces lowest after contact and highest in flight, and
+  small counter-motions keep weight readable. Pass 57 adds five small additive shoulder-rest
+  motions in `PickaxeCarry.feelPose`: idle sway 0.004 at 0.37 Hz, walk roll 0.012, run cushion
+  0.014, air pitch 0.014, landing second settle 0.010. They sit on top of passes 54-56 and never
+  gate on movement state. <https://github.com/VuxSussy/Eclipse-Animator-MCP/blob/main/r6-guide/references/weight-and-feel.md>
+
+### Still unverified
+
+- The Forge and comparable games still publish no exact animation frames or VFX timings; the
+  layer counts, timings and critical damage figures above come from public guides, not engine
+  data. Our values are chosen to fit the locked 20-frame, 30 fps R6 swing.
+- All pass 57 work is repo-side `TEST ONLY`: 0 Studio Play frames. The base check and focused
+  tests prove source pins and geometry only; the shoulder rest motion, slash tip flare/tilt/heat,
+  forked crack, white core, chip fall and break pop need a real Studio Play check on TahaLaptop.
