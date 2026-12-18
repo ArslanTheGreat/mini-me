@@ -1,0 +1,165 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round1.MapPass36Round1.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round1.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if typeof(player) ~= "Instance" or type(text) ~= "string" then\n\t\treturn\n\tend' not found in 'local function saveToast(player: Player, text: string)\n\tlocal ok, Save = pcall(function()\n\t\treturn require(script.Parent:WaitForChild("Save", 5))\n\tend)\n\tif ok and type(Save) == "table" and type(Save.toast) == "function" then\n\t\tSave.toast(player, text)\n\t\treturn\n\tend\n\tplayer:SetAttribute("BETA_Toast", text)\n\tplayer:SetAttribute("BETA_ToastAt", os.clock())\nend\n\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/DeepGates.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round2.MapPass36Round2.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round2.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if typeof(player) ~= "Instance" then\n\t\t\t\t\treturn\n\t\t\t\tend' not found in 'prompt.Triggered:Connect(function(player: Player)\n\t\t\t\tlocal now = os.clock()\n\t\t\t\tlocal prev = last[player]\n\t\t\t\tif prev and now - prev < COOLDOWN then\n\t\t\t\t\treturn\n\t\t\t\tend\n\t\t\t\tlast[player] = now\n\t\t\t\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/DeepGates.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round3.MapPass36Round3.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round3.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number"\n\t\tor x ~= x or y ~= y or z ~= z\n\t\tor math.abs(x) == math.huge or math.abs(y) == math.huge or math.abs(z) == math.huge then\n\t\treturn nil\n\tend' not found in 'local function part(x: number, y: number, z: number)\n\tlocal p = Instance.new("Part")\n\tp.Name = "RouteFilled"\n\tp.Anchored = true\n\tp.Size = Vector3.new(GRID + 0.8, 1, GRID + 0.8)\n\tp.Position = Vector3.new(x, y - 0.5, z)\n\tp.Material = Enum.Material.Slate\n\tp.Color = Color3.fromRGB(78, 74, 70)\n\tp.Parent = workspace\n\treturn p\nend\n\n-- Pass 92 guard: a region whose floor guess is wrong reports nearly every cell as a gap, and a fill run would\n-- then scatter slabs in the air. Refuse to fill a region whose gap share is over a third, and say so.\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/RouteScan.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round4.MapPass36Round4.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round4.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if not player or typeof(player) ~= "Instance" or not player:IsA("Player") or type(plot) ~= "table" then\n\t\treturn false\n\tend' not found in 'function Claim.claim(player: Player, plot)\n\tif not player or typeof(player) ~= "Instance" or type(plot) ~= "table" then\n\t\treturn false\n\tend\n\tif plot.owner and plot.owner ~= player.UserId then\n\t\treturn false\n\tend\n\tif plot.owner == player.UserId then\n\t\treturn false\n\tend\n\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/Claim.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round5.MapPass36Round5.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round5.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if typeof(player) ~= "Instance" or not player:IsA("Player") or type(plot) ~= "table" then\n\t\treturn false\n\tend' not found in 'function Claim.collect(player: Player, plot)\n\tif typeof(player) ~= "Instance" or type(plot) ~= "table" then\n\t\treturn false\n\tend\n\tif not plot.owner or plot.owner ~= player.UserId then\n\t\treturn false\n\tend\n\tif type(plot.pending) ~= "number" or plot.pending ~= plot.pending or plot.pending == math.huge or plot.pending == -math.huge or plot.pending < 0.5 then\n\t\treturn false\n\tend\n\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/Claim.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round6.MapPass36Round6.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round6.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if index ~= nil and (type(index) ~= "number" or index ~= index or index == math.huge or index == -math.huge or index ~= math.floor(index)) then\n\t\treturn "bad index"\n\tend' not found in 'function Claim.payNow(index: number?)\n\tfor _, plot in ipairs(plots) do\n\t\tif not index or plot.index == index then\n\t\t\tpayTrickle(plot)\n\t\tend\n\tend\n\treturn "paid"\nend\n\n-- ---------------------------------------------------------------- offline crew\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/Claim.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round7.MapPass36Round7.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round7.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if typeof(player) ~= "Instance" or not player:IsA("Player") then\n\t\treturn false, "no player"\n\tend' not found in 'function CuttingHouse.cut(player)\n\tif typeof(player) ~= "Instance" then\n\t\treturn false, "no player"\n\tend\n\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/CuttingHouse.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round8.MapPass36Round8.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round8.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if typeof(player) ~= "Instance" or not player:IsA("Player") then\n\t\treturn { shards = 0, glimmer = 0, lumen = 0 }\n\tend' not found in 'function Wallet.ensure(player)\n\tif typeof(player) ~= "Instance" then\n\t\treturn { shards = 0, glimmer = 0, lumen = 0 }\n\tend\n\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/Wallet.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round9.MapPass36Round9.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round9.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if typeof(player) ~= "Instance" or not player:IsA("Player") or type(kind) ~= "string" then\n\t\treturn false, 0\n\tend' not found in 'function Wallet.add(player, kind, amount, source)\n\tif typeof(player) ~= "Instance" or type(kind) ~= "string" then\n\t\treturn false, 0\n\tend\n\tlocal wallet = Wallet.ensure(player)\n\tlocal ok, balance = Logic.add(wallet, kind, amount)\n\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/Wallet.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round10.MapPass36Round10.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round10.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if typeof(player) ~= "Instance" or not player:IsA("Player") or type(kind) ~= "string" then\n\t\treturn false, 0\n\tend' not found in 'function Wallet.spend(player, kind, amount, source)\n\tif typeof(player) ~= "Instance" or type(kind) ~= "string" then\n\t\treturn false, 0\n\tend\n\tlocal wallet = Wallet.ensure(player)\n\tlocal ok, balance = Logic.spend(wallet, kind, amount)\n\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/Wallet.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round11.MapPass36Round11.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round11.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if typeof(player) ~= "Instance" or not player:IsA("Player") then\n\t\treturn\n\tend' not found in 'function Wallet.push(player)\n\tif typeof(player) ~= "Instance" then\n\t\treturn\n\tend\n\tlocal wallet = Wallet.ensure(player)\n\tlocal SaveMod = Save()\n\tlocal p = SaveMod.profile(player)\n\tp.shards = wallet.shards\n\tp.dust = wallet.shards\n\tif type(SaveMod.push) == "function" then\n\t\tSaveMod.push(player)\n\tend\n\tfor _, kind in ipairs(Logic.KINDS) do\n\t\tplayer:SetAttribute(ATTR[kind], wallet[kind])\n\tend\n\tplayer:SetAttribute("BETA_Shards", wallet.shards)\n\t-- Pass 3 round 14: the Deep Well Shards chip reads DW_Shards. A cut or a shop spend goes through\n\t-- Wallet.add/spend, so publish the same balance there too instead of leaving the chip stale.\n\tplayer:SetAttribute("DW_Shards", wallet.shards)\nend\n\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/Wallet.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round12.MapPass36Round12.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round12.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if typeof(node) ~= "Instance" then\n\t\treturn "road"\n\tend' not found in 'function Pools.areaOf(node)\n\tif not node then\n\t\treturn "road"\n\tend\n\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/shared/GemkinPools.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round13.MapPass36Round13.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round13.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if typeof(node) ~= "Instance" then\n\t\treturn nil\n\tend' not found in 'function Pools.floorOf(node)\n\tif not node then\n\t\treturn nil\n\tend\n\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/shared/GemkinPools.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round14.MapPass36Round14.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round14.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if typeof(node) ~= "Instance" then\n\t\treturn nil\n\tend' not found in 'function Pools.kindOf(node)\n\tif not node then\n\t\treturn nil\n\tend\n\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/shared/GemkinPools.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round15.MapPass36Round15.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round15.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if typeof(node) ~= "Instance" then\n\t\treturn nil\n\tend' not found in 'function Pools.rowFor(node)\n\tif not node then\n\t\treturn nil\n\tend\n\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/shared/GemkinPools.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round16.MapPass36Round16.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round16.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if type(floor) ~= "number" or floor ~= floor or floor == math.huge or floor == -math.huge then\n\t\treturn 0\n\tend' not found in 'function Guidebook.priceOf(floor)\n\tlocal page = Guidebook.floors[floor]\n\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/shared/GemkinGuidebook.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round17.MapPass36Round17.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round17.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if type(floor) ~= "number" or floor ~= floor or floor == math.huge or floor == -math.huge then\n\t\treturn false\n\tend' not found in 'function Guidebook.isFree(floor)\n\tlocal page = Guidebook.floors[floor]\n\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/shared/GemkinGuidebook.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round18.MapPass36Round18.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round18.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if type(number) ~= "number" or number ~= number or number == math.huge or number == -math.huge then\n\t\treturn "I"\n\tend' not found in 'function GradeLabel.letter(number: number): string\n\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/shared/GradeLabel.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round19.MapPass36Round19.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round19.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if typeof(model) ~= "Instance" or type(name) ~= "string" then\n\t\treturn nil\n\tend' not found in 'function RigPart.part(model, name)\n\tif not model or not name then\n\t\treturn nil\n\tend\n\tlocal found = model:FindFirstChild(name)\n\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/shared/RigPart.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass36_round20.MapPass36Round20.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass36_round20.py", line 18, in test_guard
+    self.assertIn(guard, block, str(p))
+AssertionError: 'if typeof(model) ~= "Instance" or type(key) ~= "string" then\n\t\treturn nil\n\tend' not found in 'function RigPart.joint(model, key)\n\tlocal names = RigPart.JOINTS[key] or { key }\n\tfor _, name in ipairs(names) do\n\t\tlocal found = model and model:FindFirstChild(name, true)\n\t\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/shared/RigPart.luau
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.003s
+
+FAILED (failures=20)

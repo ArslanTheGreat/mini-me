@@ -47,6 +47,9 @@ end
 
 -- The letter for a number, 1 -> 'I'. A node's grade is written with this, never with a bare digit.
 function GradeLabel.letter(number: number): string
+	if type(number) ~= "number" or number ~= number or number == math.huge or number == -math.huge then
+		return "I"
+	end
 	return LETTERS[math.clamp(math.floor(number), 1, #LETTERS)]
 end
 

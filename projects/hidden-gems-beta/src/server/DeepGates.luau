@@ -117,6 +117,9 @@ function DeepGates.start()
 				prompt.MaxActivationDistance = 14
 			end
 			prompt.Triggered:Connect(function(player: Player)
+				if typeof(player) ~= "Instance" then
+					return
+				end
 				local now = os.clock()
 				local prev = last[player]
 				if prev and now - prev < COOLDOWN then

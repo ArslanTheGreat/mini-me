@@ -20,6 +20,11 @@ local REGIONS = {
 }
 
 local function part(x: number, y: number, z: number)
+	if type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number"
+		or x ~= x or y ~= y or z ~= z
+		or math.abs(x) == math.huge or math.abs(y) == math.huge or math.abs(z) == math.huge then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = "RouteFilled"
 	p.Anchored = true

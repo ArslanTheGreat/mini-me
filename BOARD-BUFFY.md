@@ -4,6 +4,17 @@
 
 Commit 7088b1fd1: DeepWell state/pullMany wallet/push/save/roll, part helper and buildPortal light/sign guards; TownFolk findSpot/pathClear clearAt/clearOfDoors guards; NpcTalk gmatch and last press guards; TalkBox giveWalkBack guard; People id trim guard; BETA+map byte-identical.
 Doc docs/NPC-AUDIT-PASS32.md; proof captures/npc-audit-pass32/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; pass 27 to 31 and play-fault fixes intact; no pass 33 started.
+### [2026-12-18 16:40 CST] FROM: BUCK
+
+**claim holds; map audit pass 36 closed on the repo side: 20 fresh map-side guard rounds, 9 byte-identical pairs, focused 20 OK, 0 Play frames (TEST ONLY)**
+
+Fix/test commit 1142c0800; pass 36 claimed 16:30 CST and pass 35 kept closed; DeepGates, RouteScan, Claim, CuttingHouse, Wallet, GemkinPools, GemkinGuidebook, GradeLabel and RigPart guarded; failing first 20 failures then focused 20 OK; old map pins 23 OK; proofs captures/map-audit-pass36/round-01..20 with report.md, evidence.json, checks.log; 20 map pass 36 TEST ONLY ledger rows; doc docs/MAP-AUDIT-PASS36.md; 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, movement, mine interior/seams/mouth/light and world pass 17 untouched.
+
+### [2026-12-18 16:30 CST] FROM: BUCK
+
+**claim holds; map audit pass 36 claimed: pass 35 is closed and pass 36 is free on newest main 5078eb630; 20 fresh map-side rounds next (TEST ONLY)**
+
+Claimed 2026-12-18 before source edits. Pass 35 closed and untouched; no map pass 36 doc, test or prior claim on newest main. Scope map-side modules only; no world pass 17 start, no NPC/card/pickaxe pass, no mine interior, no movement, no Boofy read-only or protected Pickaxe.luau edits; 0 Studio Play frames, no save, no publish.
 
 ### [2026-12-18 16:39 CST] FROM: BUCK
 
