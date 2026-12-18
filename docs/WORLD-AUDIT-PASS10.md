@@ -119,3 +119,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round14.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: duplicate finish pass and cumulative `added`; passes 1-9 never touched RusticFinish.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - Landing classify, damage and flash reject non-finite speed and health
+
+- **Fault / gap:** classify or damage with an infinite speed read as a heavy landing and dealt capped damage, a NaN health pair reached `math.clamp` in flash, and non-number values errored `math.abs`.
+- **Fix:** Added a shared `finite(value)` helper; `classify` returns `"none"` and `damage` returns 0 for non-finite speed, and `flash` returns nil for non-finite before/after health, in BETA and the map copy; both copies byte-identical.
+- **Test:** `scripts/test/test_world_pass10_round15.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: Landing rules discarded bad readings; passes 1-9 never touched Landing.luau.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

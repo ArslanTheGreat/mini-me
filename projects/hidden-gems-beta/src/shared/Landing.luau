@@ -47,11 +47,18 @@ Landing.CFG = {
 Landing.TIERS = { "none", "small", "medium", "heavy" }
 
 -- The tier for a speed down, in studs per second. With the flag off every landing is "none".
+local function finite(value): boolean
+	return type(value) == "number" and value == value and math.abs(value) ~= math.huge
+end
+
 function Landing.classify(speedDown): string
 	if not Landing.CFG.on then
 		return "none"
 	end
-	local s = math.abs(speedDown or 0)
+	if not finite(speedDown) then
+		return "none"
+	end
+	local s = math.abs(speedDown)
 	if s >= Landing.CFG.medium then
 		return "heavy"
 	elseif s >= Landing.CFG.small then
@@ -80,7 +87,10 @@ function Landing.damage(speedDown): number
 	if not C.on then
 		return 0
 	end
-	local s = math.abs(speedDown or 0)
+	if not finite(speedDown) then
+		return 0
+	end
+	local s = math.abs(speedDown)
 	if s < C.damage.from then
 		return 0
 	end
@@ -94,7 +104,10 @@ function Landing.flash(before, after)
 	if not C.on or before == nil or after == nil then
 		return nil
 	end
-	local drop = (before or 0) - (after or 0)
+	if not finite(before) or not finite(after) then
+		return nil
+	end
+	local drop = before - after
 	if drop <= 0 then
 		return nil
 	end
