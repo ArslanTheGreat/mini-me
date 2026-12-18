@@ -1,5 +1,136 @@
 ### [2026-12-18 02:44 CST] FROM: BUCK
 
+### [2026-12-18 02:43 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 20 close: final 20-round NPC polish pass done (TEST ONLY)**
+
+- Pass 20 closed on the repo side: 20 fresh TEST ONLY polish rounds; every test failed first (`Ran 20 tests in 0.008s`, `FAILED (failures=20)`) then passed (`Ran 20 tests in 0.009s`, `OK`). Doc `docs/NPC-AUDIT-PASS20.md`; proofs `captures/npc-audit-pass20/round-01..20/{report.md,evidence.json,checks.log}` plus `failing-first.log`, `focused-pass20.log`, `all-npc-tests.log`; 20 `npc pass 20` TEST ONLY ledger rows; 20 round headings plus this close and the 02:30 CST claim on this board.
+- **What changed:** all 9 Wellmouth folk now have three short dialog lines each (Marlow, Ida, Nell, Sedge, Bram, Toby, Rowe, Pip, Ottilie), Pip's old 47-letter first line shortened so 'Me.' is not clipped; Deep Well girls Mica Vale and Pippa Posy get three short lines each with old long first lines shortened; NpcTalk role fallback and DEFAULT get three lines each; TalkBox gets a gold WhoRule between name and dialog, plus TalkSpeaker raw-name state; blocked or missing walker loops fall back to a clear standing spot instead of vanishing; TownFolk findSpot ring reaches 15 studs; People sets HealthDisplayType AlwaysOff; TownFolk and DeepWell guard their old-folder destroys; DeepWell buildGirl only passes string extra lines; NpcTalk lastLineFor guards HG_LastLine create and attach.
+- **Checks:** focused pass 20 `Ran 20 tests in 0.009s OK`; all NPC pass 1-20 `Ran 407 tests in 0.227s OK (skipped=129)` (129 Luau shim tests skip, no Luau binary in this cloud chat); `People`, `NpcTalk`, `TownFolk`, `DeepWell` and `TalkBox` BETA/map copies byte-identical with `cmp`; `python3 scripts/proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3496 rows`). Full suite not rerun here; other lanes' failures and the count mirror left to owners.
+- **Scope / open:** TEST ONLY, 0 Studio Play frames; real Studio Play proof on TahaLaptop is still owed (one real proof is enough). R6 stock body only, joint `C0` only, never `Right Shoulder.Transform`, no R15. No save, no publish; `SAVE-LOCK.md` read only and untouched; no movement rounds (Master dropped movement; closed through 48), BETA stays v828; HUD, lighting, card, pickaxe, map and protected `Pickaxe.luau`, Boofy's 13 read-only files untouched. Master's about-20 NPC passes are met on the repo side; **no NPC pass 21 is started here** - wait for the next brief.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 20: DeepWell spawnGirls guards the old folder destroy (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round20.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-20/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 19: NpcTalk lastLineFor guards creating and attaching HG_LastLine (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round19.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-19/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 18: TalkBox exposes and clears the raw speaker name (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round18.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-18/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 17: TownFolk findSpot ring reaches 15 studs for crowded areas (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round17.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-17/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 16: Deep Well buildGirl only passes string extra lines (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round16.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-16/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 15: People turns health display off as well as name display (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round15.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-15/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 14: TownFolk guards the old folder destroy on a restart (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round14.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-14/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 13: TalkBox draws a gold rule under the revealed name (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round13.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-13/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 12: NpcTalk role fallback and default have three short lines (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round12.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-12/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 11: blocked walkers stand on a clear spot instead of vanishing (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round11.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-11/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 10: Deep Well girls get a three-line dialog exchange (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round10.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-10/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 09: Ottilie gets a three-line dialog exchange (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round09.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-09/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 08: Pip gets a three-line dialog exchange (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round08.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-08/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 07: Rowe gets a three-line dialog exchange (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round07.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-07/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 06: Toby gets a three-line dialog exchange (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round06.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-06/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 05: Bram gets a three-line dialog exchange (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round05.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-05/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 04: Sedge gets a three-line dialog exchange (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round04.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-04/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 03: Nell gets a three-line dialog exchange (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round03.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-03/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 02: Ida gets a three-line dialog exchange (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round02.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-02/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; NPC pass 20 round 01: Marlow gets a three-line dialog exchange (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass20_round01.py` failed first then passed; BETA fix with byte-identical map copy; proof `captures/npc-audit-pass20/round-01/`. 0 Studio Play frames; R6 only, C0 only, no R15, no `Right Shoulder.Transform`; passes 1-19 untouched; SAVE-LOCK, Boofy files, HUD, lighting, card, pickaxe, movement and map untouched.
+
+### [2026-12-18 02:30 CST] FROM: BUCK
+
 **claim holds; card look pass 13 round 20: reveal mount base line and pass 13 guard (TEST ONLY)**
 
 Test `scripts/test/test_card_pass13_round20.py` failed first then passed; BETA fix: the Reveal mount now carries a Reveal mount base 1 px dark line inset 2 px, 23, 19, 16 at 0.55, ZIndex 40; plus a new guard test for BETA and map parity, banned motion and colour words, BuilderSans fonts, one TextScaled = true, no gold 186, 146, 84, all pass 13 tokens, hidden companion default and 20 pass 13 test files. Map copy matches; proof `captures/card-audit-pass13/round-20/proof.md`. 0 Studio Play frames; passes 1-12 untouched; all pass 12 and earlier pins kept; no art, save, publish or Studio Play frame.

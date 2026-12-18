@@ -1,0 +1,16 @@
+BEFORE FIX:
+======================================================================
+FAIL: test_girls_have_three_short_lines (scripts.test.test_npc_pass20_round10.NpcPass20Round10.test_girls_have_three_short_lines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/d6e2ee0b954c866844ee7721/scripts/test/test_npc_pass20_round10.py", line 15, in test_girls_have_three_short_lines
+    self.assertIsNotNone(block, ident)
+AssertionError: unexpectedly None : miner
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0

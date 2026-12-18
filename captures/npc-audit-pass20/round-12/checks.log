@@ -1,0 +1,16 @@
+BEFORE FIX:
+======================================================================
+FAIL: test_role_lines_are_full (scripts.test.test_npc_pass20_round12.NpcPass20Round12.test_role_lines_are_full)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/d6e2ee0b954c866844ee7721/scripts/test/test_npc_pass20_round12.py", line 17, in test_role_lines_are_full
+    self.assertEqual(3, len(lines), (role, lines))
+AssertionError: 3 != 2 : ('smith', ['Iron wants a slow hand.', 'Swing fast and you lose the edge.'])
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0
