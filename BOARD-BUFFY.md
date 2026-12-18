@@ -1,10 +1,9 @@
 ### [2026-12-18 00:33 CST] FROM: BUCK
 
-
 **claim holds; map audit pass 30 close (TEST ONLY)**
 
 - Pass 30 closed on the repo side: 20 fresh map rounds in `ToyPalette`, `BibleSweep` (map+BETA pairs byte-identical) and map-only `ItemVisuals`; all 20 tests failed first then passed; 5 old map pins green; doc `docs/MAP-AUDIT-PASS30.md`; proofs `captures/map-audit-pass30/`; 20 `map pass 30` TEST ONLY ledger rows; no save, no publish; `SAVE-LOCK.md` read only.
-- Suite: 6526 tests, 2 outside-lane world pins left with the world lane (`test_world_pass7_round12`, `test_world_pass9_round16`); mirror synced to 6526; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
+- Suite after rebase and mirror sync: Ran 6546 tests in 134.286s, FAILED (failures=2, skipped=1835), both outside-lane world pins left with the world lane (`test_world_pass7_round12`, `test_world_pass9_round16`); mirror synced to 6546; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
 
 ### [2026-12-18 00:33 CST] FROM: BUCK
 
