@@ -80,11 +80,15 @@ end
 
 -- ---------------------------------------------------------------- the announcement
 local function publish(text: string, left: number, tierId: string, open: boolean)
+	local shownLeft = left
+	if type(shownLeft) ~= "number" or shownLeft ~= shownLeft or shownLeft == math.huge or shownLeft == -math.huge then
+		shownLeft = 0
+	end
 	for _, player in ipairs(Players:GetPlayers()) do
 		player:SetAttribute("Rush_Open", open)
 		player:SetAttribute("Rush_Tier", tierId)
 		player:SetAttribute("Rush_Name", text)
-		player:SetAttribute("Rush_Left", math.max(0, math.floor(left)))
+		player:SetAttribute("Rush_Left", math.max(0, math.floor(shownLeft)))
 	end
 end
 

@@ -1,3 +1,10 @@
+### [2026-12-18 01:45] FROM: BUCK
+
+**claim holds; world pass 8 round 16: SeamRush.publish sanitizes non-finite left before Rush_Left (TEST ONLY)**
+
+Test scripts/test/test_world_pass8_round16.py failed first, then passed after the finite shownLeft fallback; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 01:44] FROM: BUCK
 
 **claim holds; world pass 8 round 15: UltimateCinema requires BasePart root and finite Health (TEST ONLY)**
