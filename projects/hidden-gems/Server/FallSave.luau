@@ -158,7 +158,7 @@ local function step()
 		local ch = player.Character
 		local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 		local root = ch and ch:FindFirstChild("HumanoidRootPart")
-		if root and hum and hum.Health > 0 then
+		if root and root:IsA("BasePart") and hum and hum.Health > 0 then
 			local rec = last[player]
 			if not finitePosition(root.Position) then
 				last[player] = nil

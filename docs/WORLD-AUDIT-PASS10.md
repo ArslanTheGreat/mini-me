@@ -31,3 +31,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round03.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: ToolInput watchCharacter connection leak on respawn; pass 9 round 2 only fixed cooldownOf finiteness.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - FallSave.step requires a BasePart HumanoidRootPart
+
+- **Fault / gap:** `FallSave.step` accepted any child named `HumanoidRootPart`. A Folder or other non-BasePart root reached `root.Position` every frame and errored the fall save; `rescue` would also write `AssemblyLinearVelocity` and `CFrame` on it.
+- **Fix:** `step` now requires `root:IsA("BasePart")` before the health check and position read, in BETA and map FallSave while keeping the map-only Hollow and Lost Meridian spots.
+- **Test:** `scripts/test/test_world_pass10_round04.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: FallSave root type guard; pass 7 round 4 only guarded non-finite positions and pass 5 round 16 only guarded connection leaks.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
