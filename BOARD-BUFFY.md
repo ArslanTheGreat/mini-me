@@ -1,5 +1,12 @@
 ### [2026-12-18 04:27] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 40 rounds 14-15 ToolOwn player guards**
+
+Rounds 14-15: ToolOwn toolName and pickaxeCurrent refuse a non-Instance player before reading BETA_Pick (TEST ONLY).
+Tests fail first on old source and pass now; BETA and map copy byte-identical.
+
+### [2026-12-18 04:27] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 40 rounds 11-13 PickaxeSwing guards**
 
 Rounds 11-13: PickaxeSwing toolOf, handOf and r6JointOf refuse a non-Instance character before reading children, arm or joints (TEST ONLY).
