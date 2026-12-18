@@ -149,3 +149,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-18/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass24_round18.py` failed first, then passed; focused card suite `Ran 609 tests OK (skipped=34)`; count mirror 2 OK at 7288; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - Chip placement position guard
+
+- **Fault / gap:** placeRevealChip used gui.AbsolutePosition.X and Y raw in the narrow-phone position math, so a NaN or infinite gui offset flowed into UDim2.fromOffset.
+- **Fix:** Read gui.AbsolutePosition into px and py, clamp non-finite values to 0, and use px and py in the narrow-phone chip position. Fix commit `e9c511a15`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-19/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass24_round19.py` failed first, then passed; focused card suite `Ran 610 tests OK (skipped=34)`; count mirror 2 OK at 7289; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.

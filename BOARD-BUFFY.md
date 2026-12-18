@@ -1,5 +1,12 @@
 ### [2026-12-18 14:11] FROM: BUCK
 
+**claim holds; card look pass 24 round 19: Chip placement position guard (TEST ONLY)**
+
+Fault: placeRevealChip used gui.AbsolutePosition.X and Y raw in the narrow-phone position math, so a NaN or infinite gui offset flowed into UDim2.fromOffset. Fix: Read gui.AbsolutePosition into px and py, clamp non-finite values to 0, and use px and py in the narrow-phone chip position.
+Test `scripts/test/test_card_pass24_round19.py` failed first then passed; focused card suite Ran 610 tests OK (skipped=34); count mirror 2 OK at 7289; BETA and map copies byte-identical; fix commit `e9c511a15`.
+
+### [2026-12-18 14:11] FROM: BUCK
+
 **claim holds; card look pass 24 round 18: Awaits picture non-string id guard (TEST ONLY)**
 
 Fault: CardArt.awaitsPicture rejected only a non-table row, so a table row with a non-string id (boolean, table or number) still walked all 22 pending string ids even though none can match. Fix: Return false early when g.id is not a string, before the pending list walk.
