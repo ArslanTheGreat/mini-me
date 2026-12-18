@@ -1,0 +1,10 @@
+{
+ "pass": 22,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "f85a4be87",
+ "test": "scripts/test/test_world_pass22_round12.py",
+ "fix": {
+  "Clutter.carvedSign": "Clutter.carvedSign accepted a CFrame with a NaN or infinite position, so parts were built at a bad position. Now also rejects a CFrame whose position is not finite."
+ }
+}

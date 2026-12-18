@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R02 weak spot keeps a near-white edge after the boost</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG weakSpotEdgeWhite 0.04; weakSpot mixes the boosted colour 4% toward warm white 255,248,232 so the spot stays near white.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 63 - boost can dull white</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#10141b"/>
+      <circle cx="165" cy="112" r="28" fill="#dcc8ff" stroke="none" stroke-width="2" opacity="1.0"/>
+      <text x="20" y="180" fill="#9aa4b2">14% purple can look lavender, not white</text>
+
+      <text x="12" y="218" fill="#9aa4b2">no white restore after boost</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 63 - 4% warm white edge</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#10141b"/>
+      <circle cx="165" cy="112" r="28" fill="#f6ebff" stroke="none" stroke-width="2" opacity="1.0"/>
+      <circle cx="165" cy="112" r="16" fill="#fffdf6" stroke="none" stroke-width="2" opacity="1.0"/>
+      <text x="20" y="180" fill="#8fd694">4% toward 255,248,232 keeps core near white</text>
+
+      <text x="12" y="218" fill="#9aa4b2">spotColour:Lerp(255,248,232, 0.04)</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Edge mix runs after the tier boost.</text>
+      <text x="18" y="86">Clamp 0 to 0.2.</text>
+      <text x="18" y="108">Spot still leans to the tier slightly.</text>
+      <text x="18" y="130">No change to grow or hold.</text>
+      <text x="18" y="152">Still hides on the breaking blow.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">tier hint stays, spot still reads white</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: weak spot keeps a near-white centre on obsidian and other coloured tiers while keeping a hint of tier colour</text>  </g>
+</svg>

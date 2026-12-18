@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R05 ore break shade warms toward gold</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG oreBreakShadeWarm 0.10; breakShade checks state.impactOreHit and mixes 10% toward gold 255,214,120 for ore breaks.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 63 - same dark shade on ore</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <rect x="119.0" y="74" width="92" height="104" rx="3" fill="#302a22" opacity="1.0"/>
+      <text x="20" y="180" fill="#9aa4b2">ore break shade had no gold cue</text>
+
+      <text x="12" y="218" fill="#9aa4b2">breakShade ignored impactOreHit</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 63 - 10% warm gold on ore</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <rect x="119.0" y="74" width="92" height="104" rx="3" fill="#4a3b24" opacity="1.0"/>
+      <rect x="134.0" y="86" width="62" height="84" rx="3" fill="#3a2f1d" opacity="1.0"/>
+      <text x="20" y="180" fill="#8fd694">10% toward 255,214,120 while impactOreHit</text>
+
+      <text x="12" y="218" fill="#9aa4b2">oreWarm applied inside breakShade</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Seam break shade stays neutral.</text>
+      <text x="18" y="86">Ore break reads warmer gold-brown.</text>
+      <text x="18" y="108">Clamp 0 to 0.3.</text>
+      <text x="18" y="130">Runs after edge and tier mixes.</text>
+      <text x="18" y="152">Still dark enough to read as shadow.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">ore break flash has a warm cue</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: ore break shadow leans warm gold-brown while seam break shadow stays neutral</text>  </g>
+</svg>
