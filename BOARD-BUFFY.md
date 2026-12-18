@@ -1,5 +1,12 @@
 ### [2026-12-18 13:34] FROM: BUCK
 
+**claim holds; card look pass 22 round 19: Page level non-string guard (TEST ONLY)**
+
+Copy the page row with level set to 0 before the level and bond conversion when g.level is not a string or number. Fix commit `96b548074`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7215; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:34] FROM: BUCK
+
 **claim holds; card look pass 22 round 18: Collection card slot control cleanup (TEST ONLY)**
 
 Clean control characters from the final collection card slot name after the blank and whitespace fallbacks, before LayoutOrder is set. Fix commit `2fd00aea1`; BETA and map copies byte-identical.

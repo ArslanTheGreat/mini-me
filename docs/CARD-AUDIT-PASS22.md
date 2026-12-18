@@ -150,3 +150,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass22_round18.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7214; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - Page level non-string guard
+
+- **Fault / gap:** The tap page passed a raw level field to tonumber, so a bad row with a table or boolean level could error instead of showing level 1.
+- **Fix:** Copy the page row with level set to 0 before the level and bond conversion when g.level is not a string or number. Fix commit `96b548074`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass22/round-19/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass22_round19.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7215; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
