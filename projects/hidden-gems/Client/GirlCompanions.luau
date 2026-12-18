@@ -103,7 +103,11 @@ end
 
 local function root()
 	local ch = player.Character
-	return ch and ch:FindFirstChild("HumanoidRootPart")
+	local r = ch and ch:FindFirstChild("HumanoidRootPart")
+	if not r or not r:IsA("BasePart") then
+		return nil
+	end
+	return r
 end
 
 -- ---------------------------------------------------------------- the floating cards

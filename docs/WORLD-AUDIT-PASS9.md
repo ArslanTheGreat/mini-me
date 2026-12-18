@@ -143,3 +143,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round17.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: CloseButton y finite guard; pass 8 never touched CloseButton.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - GirlCompanions root requires a BasePart
+
+- **Fault / gap:** GirlCompanions.root returned any child named HumanoidRootPart, so a Folder or non-BasePart root reached root.CFrame every frame and errored the companion update.
+- **Fix:** root now returns only a BasePart HumanoidRootPart and nil otherwise, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round18.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: GirlCompanions root BasePart guard; pass 8 round 14 was SprintBar only.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
