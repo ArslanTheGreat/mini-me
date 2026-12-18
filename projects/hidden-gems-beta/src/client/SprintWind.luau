@@ -310,6 +310,7 @@ end
 -- If the character is not moving yet, fall back to the character's own flat facing.
 local function movementDirection(root)
 	if typeof(root) ~= "Instance" then return Vector3.new(0, 0, -1) end
+	if not root:IsA("BasePart") then return Vector3.new(0, 0, -1) end
 	local velocity = root.AssemblyLinearVelocity
 	local vx, vz = velocity.X, velocity.Z
 	if type(vx) ~= "number" and type(vx) ~= "string" then vx = 0 end; if type(vz) ~= "number" and type(vz) ~= "string" then vz = 0 end; vx, vz = tonumber(vx) or 0, tonumber(vz) or 0
