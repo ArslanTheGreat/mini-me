@@ -11,6 +11,17 @@ TEST ONLY, 0 Studio Play frames, no save, no publish; world suite 6 and map suit
 
 World pass 16 was folded into map pass 35, so pass 17 is the next free world pass; no closed pass is touched.
 Scope: world-side modules only (Zones, CreatureLife, RusticLook, WorldPaint, Clutter, FloorPatch, GreatTreeRoute, RusticShapes); TEST ONLY, no save, no publish, no mine interior work.
+**claim holds; NPC audit pass 29 closed: 20 fresh guard rounds on TalkBox, People, NpcTalk and DeepWell, focused 20 OK, all NPC 592 OK (skipped=172)**
+
+Commit 6cce3f1a6: TalkBox screen/box/close/short/shortName/panelOpen guards; People part colour, faceOn and humanoid setup guards; NpcTalk nameFor model name and lastLineFor fallback guards; DeepWell GetState/Pull invokers, load spawn, PlayerAdded open send and spawnGirls guards; BETA+map byte-identical.
+Doc docs/NPC-AUDIT-PASS29.md; proof captures/npc-audit-pass29/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; pass 27/28 and play-fault fixes intact; no pass 30 started.
+
+### [2026-12-18 16:18 CST] FROM: BUCK
+
+**claim holds; Play-found map faults: Grade III prompt seam core and Shards, Mica card off spawn board fixed (TEST ONLY)**
+
+Fix/test commit caa3689ca; test_play_fault_fixes 2 OK (failed first 2); skipped already-landed trail rail, Ring Gate, ground sign, RushHud, quest toast; stale NEXT logged on BOARD-BOOFY only; BETA/map MiningService and GirlCompanions byte-identical; 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 16:18 CST] FROM: BUCK
 
 **claim holds; card look pass 29 closed on the repo side: pass 28 stayed closed and untouched, 20 fresh rounds, 21 tests, 60 proof files, 20 ledger rows; pass 30 next free (TEST ONLY)**

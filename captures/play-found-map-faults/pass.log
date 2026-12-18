@@ -1,0 +1,7 @@
+test_grade_three_prompt_seam_core_and_shards (scripts.test.test_play_fault_fixes.PlayFaultFixes.test_grade_three_prompt_seam_core_and_shards) ... ok
+test_mica_lead_card_clears_the_spawn_board (scripts.test.test_play_fault_fixes.PlayFaultFixes.test_mica_lead_card_clears_the_spawn_board) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.010s
+
+OK

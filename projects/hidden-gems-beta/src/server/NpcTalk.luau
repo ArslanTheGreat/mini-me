@@ -371,7 +371,11 @@ local function nameFor(model): string
 	end
 	if type(displayName) == "string" then
 		local shown = trim(displayName)
-		if shown ~= "" and shown ~= "Humanoid" and shown ~= model.Name then
+		-- Pass 29 round 14: guard the raw model Name compare inside pcall.
+		local okRawName, rawModelName = pcall(function()
+			return model.Name
+		end)
+		if shown ~= "" and shown ~= "Humanoid" and (not okRawName or shown ~= rawModelName) then
 			return shown
 		end
 	end
@@ -445,9 +449,18 @@ local function lastLineFor(model)
 		end
 	end
 	if not said then
-		said = Instance.new("StringValue")
-		said.Name = "HG_LastLine"
-		said.Value = ""
+		-- Pass 29 round 15: guard the detached fallback last-line value inside pcall.
+		local okFallback, fallback = pcall(function()
+			local fresh = Instance.new("StringValue")
+			fresh.Name = "HG_LastLine"
+			fresh.Value = ""
+			return fresh
+		end)
+		if okFallback then
+			said = fallback
+		else
+			said = nil
+		end
 	end
 	return said
 end
