@@ -179,6 +179,18 @@ local function poolIntact(): boolean
 			return false
 		end
 	end
+	-- Pickaxe feel pass 62 round 01: the separate break dust pool must be intact too.
+	if type(hitPool.breakDust) ~= "table" then
+		return false
+	end
+	for _, slot in ipairs(hitPool.breakDust) do
+		if type(slot) ~= "table" then
+			return false
+		end
+		if not slot.part or not slot.part.Parent then
+			return false
+		end
+	end
 	-- Pickaxe feel pass 55: the shockwave ring slot must be intact too.
 	if type(hitPool.rings) ~= "table" then
 		return false
@@ -320,6 +332,14 @@ local function ensurePool()
 				slot.part:Destroy()
 			end
 		end
+		for _, slot in ipairs(old.breakDust or {}) do
+			if type(slot) ~= "table" then
+				continue
+			end
+			if slot.part and slot.part.Parent then
+				slot.part:Destroy()
+			end
+		end
 		for _, slot in ipairs(old.rings or {}) do
 			if type(slot) ~= "table" then
 				continue
@@ -345,7 +365,7 @@ local function ensurePool()
 			end
 		end
 	end
-	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0, slash = {}, sparks = {}, stars = {}, dust = {}, rings = {}, cracks = {}, weakSpots = {}, breakShades = {} }
+	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0, slash = {}, sparks = {}, stars = {}, dust = {}, breakDust = {}, rings = {}, cracks = {}, weakSpots = {}, breakShades = {} }
 
 	local ball = Instance.new("Part")
 	ball.Name = "HG_HitFlash"
@@ -499,6 +519,23 @@ local function ensurePool()
 		puff.Parent = folder
 		table.insert(made.dust, { part = puff, token = 0, tween = nil })
 	end
+	-- Pickaxe feel pass 62 round 01: break dust gets its own pool so a breaking blow never steals the plain impact dust slots.
+	for _ = 1, poolCount(CONFIG.breakDustCount, 4, 8) do
+		local puff = Instance.new("Part")
+		puff.Name = "HG_BreakDust"
+		puff.Size = Vector3.new(0.30, 0.30, 0.30)
+		puff.CFrame = PARK
+		puff.Color = Color3.fromRGB(150, 138, 122)
+		puff.Material = Enum.Material.SmoothPlastic
+		puff.Transparency = 1
+		puff.Anchored = true
+		puff.CanCollide = false
+		puff.CanQuery = false
+		puff.CanTouch = false
+		puff.CastShadow = false
+		puff.Parent = folder
+		table.insert(made.breakDust, { part = puff, token = 0, tween = nil })
+	end
 	-- Pickaxe feel pass 55: one pooled flat shockwave ring that grows and fades.
 	local ringSlot = { part = nil, token = 0, tween = nil }
 	local ring = Instance.new("Part")
@@ -590,6 +627,7 @@ local state = {
 	lastComboPhase = nil,
 	impactToken = 0,
 	impactBreaking = false,
+	impactOreHit = false,
 	impactBreakHit = false,
 	shakeToken = 0,
 	lastHitClock = nil,
@@ -778,6 +816,17 @@ local function clearLook()
 				slot.part.CFrame = PARK
 			end
 		end
+		for _, slot in ipairs(p.breakDust or {}) do
+			slot.token += 1
+			if slot.tween then
+				slot.tween:Cancel()
+				slot.tween = nil
+			end
+			if slot.part and slot.part.Parent then
+				slot.part.Transparency = 1
+				slot.part.CFrame = PARK
+			end
+		end
 		for _, slot in ipairs(p.rings or {}) do
 			slot.token += 1
 			if slot.tween then
@@ -843,6 +892,7 @@ local function clearLook()
 	impactTint.Enabled = false
 	state.hitHeat = 0
 	state.impactBreaking = false
+	state.impactOreHit = false
 	state.impactBreakHit = false
 	state.hitStreak = 0
 	state.lastHitClock = nil
@@ -1103,6 +1153,9 @@ local function slash(at: Vector3, colour: Color3)
 		-- Pickaxe feel pass 57 round 08: the leading slash tip burns hotter than the rest of the arc.
 		local leadHeat = math.clamp(finiteNumber(CONFIG.slashLeadHeat, 0.14), 0, 0.4)
 		arc.Color = arc.Color:Lerp(hotColour, lead * leadHeat)
+		-- Pickaxe feel pass 62 round 12: the leading slash tip mixes a touch toward white so it reads on dark rock.
+		local leadWhite = math.clamp(finiteNumber(CONFIG.slashLeadWhite, 0.05), 0, 0.2)
+		arc.Color = arc.Color:Lerp(Color3.fromRGB(255, 248, 232), lead * leadWhite)
 		-- Pickaxe feel pass 60 round 08: the trailing slash tail carries a little heat as it lingers.
 		local tailHeat = math.clamp(finiteNumber(CONFIG.slashTailHeat, 0.07), 0, 0.2)
 		arc.Color = arc.Color:Lerp(hotColour, (1 - t) * tailHeat)
@@ -1134,6 +1187,9 @@ local function slash(at: Vector3, colour: Color3)
 		-- Pickaxe feel pass 59 round 06: the outer slash rim warms toward the hot colour as it lingers.
 		local rimHeat = math.clamp(finiteNumber(CONFIG.slashRimHeat, 0.08), 0, 0.3)
 		arc.Color = arc.Color:Lerp(hotColour, rim * rimHeat)
+		-- Pickaxe feel pass 62 round 11: the outer slash rim mixes a touch toward white so the crescent reads on dark rock.
+		local rimWhite = math.clamp(finiteNumber(CONFIG.slashRimWhite, 0.04), 0, 0.2)
+		arc.Color = arc.Color:Lerp(Color3.fromRGB(255, 248, 232), rim * rimWhite)
 		arc.Transparency = math.max(0.02, arc.Transparency - rim * rimGlow)
 		local stagger = math.clamp(finiteNumber(CONFIG.slashStagger, 0.012), 0, 0.05)
 		local order = if sweep < 0 then count - i else i - 1
@@ -2892,16 +2948,25 @@ local function weakSpot(at: Vector3, colour: Color3, seam, breakingHit: boolean)
 	if typeof(colour) == "Color3" then
 		spotColour = spotColour:Lerp(colour, tint)
 	end
+	-- Pickaxe feel pass 62 round 05: the weak spot keeps a white core so it reads on dark or tinted rock.
+	local core = math.clamp(finiteNumber(CONFIG.weakSpotWhite, 0.22), 0, 0.6)
+	spotColour = spotColour:Lerp(Color3.fromRGB(255, 255, 255), core)
+	-- Pickaxe feel pass 62 round 06: the weak spot picks up a little of the held tier glow colour.
+	local tierTint = math.clamp(finiteNumber(CONFIG.weakSpotTierTint, 0.08), 0, 0.3)
+	spotColour = spotColour:Lerp(profileNow().glow, tierTint)
 	part.Size = Vector3.new(size * 0.65 * grow, size * 0.65 * grow, size * 0.65 * grow)
 	part.CFrame = CFrame.new(at + offset)
 	part.Color = spotColour
 	part.Transparency = 0.05
-	slot.tween = TweenService:Create(part, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+	-- Pickaxe feel pass 62 round 07: the weak spot holds at full brightness for a moment before it fades.
+	local hold = math.clamp(finiteNumber(CONFIG.weakSpotHold, 0.18), 0, 0.5)
+	local holdDelay = seconds * hold
+	slot.tween = TweenService:Create(part, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, false, holdDelay), {
 		Size = Vector3.new(size * 1.35 * grow, size * 1.35 * grow, size * 1.35 * grow),
 		Transparency = 1,
 	})
 	slot.tween:Play()
-	task.delay(seconds + 0.05, function()
+	task.delay(seconds + holdDelay + 0.05, function()
 		if slot.token == token and part.Parent then
 			part.Transparency = 1
 			part.CFrame = PARK
@@ -2910,7 +2975,7 @@ local function weakSpot(at: Vector3, colour: Color3, seam, breakingHit: boolean)
 end
 
 -- Pickaxe feel pass 60 round 11: the breaking blow throws a short wider dust puff with drift (Mytheria rock break).
-local function breakDust(at: Vector3, _colour: Color3)
+local function breakDust(at: Vector3, colour: Color3)
 	if not Juice.on("breakDust") then
 		return
 	end
@@ -2921,7 +2986,8 @@ local function breakDust(at: Vector3, _colour: Color3)
 		return
 	end
 	local made = ensurePool()
-	if not made.dust or #made.dust == 0 then
+	-- Pickaxe feel pass 62 round 02: break dust writes its own pool so the plain impact dust keeps playing.
+	if not made.breakDust or #made.breakDust == 0 then
 		return
 	end
 	if type(CONFIG.breakDustSeconds) ~= "number" and type(CONFIG.breakDustSeconds) ~= "string" then
@@ -2941,10 +3007,23 @@ local function breakDust(at: Vector3, _colour: Color3)
 		CONFIG.breakDustLift = nil
 	end
 	local lift = math.clamp(finiteNumber(CONFIG.breakDustLift, 0.10), 0, 0.4)
-	local count = math.clamp(math.floor(finiteNumber(CONFIG.breakDustCount, 4)), 1, #made.dust)
+	local count = math.clamp(math.floor(finiteNumber(CONFIG.breakDustCount, 4)), 1, #made.breakDust)
 	local dustColour = if typeof(CONFIG.breakDustColour) == "Color3" then CONFIG.breakDustColour else Color3.fromRGB(150, 138, 122)
+	-- Pickaxe feel pass 62 round 04: ore breaks throw a warmer puff so the ore break cue reads apart from seams.
+	if state.impactOreHit == true then
+		local oreWarm = math.clamp(finiteNumber(CONFIG.oreBreakDustWarm, 0.12), 0, 0.4)
+		dustColour = dustColour:Lerp(Color3.fromRGB(255, 214, 120), oreWarm)
+	end
+	-- Pickaxe feel pass 62 round 03: the break puff picks up a little of the hit colour.
+	local tint = math.clamp(finiteNumber(CONFIG.breakDustTint, 0.18), 0, 0.5)
+	if typeof(colour) == "Color3" then
+		dustColour = dustColour:Lerp(colour, tint)
+	end
+	-- Pickaxe feel pass 62 round 10: the break puff mixes a touch toward warm white so it reads on dark rock.
+	local white = math.clamp(finiteNumber(CONFIG.breakDustWhite, 0.06), 0, 0.3)
+	dustColour = dustColour:Lerp(Color3.fromRGB(255, 248, 236), white)
 	for i = 1, count do
-		local slot = made.dust[i]
+		local slot = made.breakDust[i]
 		if type(slot) == "table" and slot.part and slot.part.Parent then
 			local puff = slot.part
 			slot.token += 1
@@ -3025,6 +3104,12 @@ local function breakShade(at: Vector3)
 		look = Vector3.new(0, 0, -1)
 	end
 	local shadeColour = if typeof(CONFIG.breakShadeColour) == "Color3" then CONFIG.breakShadeColour else Color3.fromRGB(26, 22, 18)
+	-- Pickaxe feel pass 62 round 08: the shade edge mixes toward warm grey so it separates from dark rock.
+	local shadeEdge = math.clamp(finiteNumber(CONFIG.breakShadeEdge, 0.12), 0, 0.4)
+	shadeColour = shadeColour:Lerp(Color3.fromRGB(92, 82, 70), shadeEdge)
+	-- Pickaxe feel pass 62 round 09: the shade picks up a little of the held tier glow colour.
+	local shadeTier = math.clamp(finiteNumber(CONFIG.breakShadeTier, 0.10), 0, 0.3)
+	shadeColour = shadeColour:Lerp(profileNow().glow, shadeTier)
 	local baseAlpha = math.clamp(finiteNumber(CONFIG.breakShadeTransparency, 0.35), 0.1, 0.8)
 	local heightSeconds = seconds * 0.6
 	local widthSeconds = seconds - heightSeconds
@@ -3147,6 +3232,7 @@ local function onImpact(at, _tier, hitColour, breaking)
 	runFx("dust", impactDust, at, colour)
 	-- Pickaxe feel pass 57 round 12: the breaking blow scales the crack and ring read.
 	state.impactBreaking = breaking == true
+	state.impactOreHit = oreHit
 	runFx("impact crack", impactCrack, at, colour, oreHit)
 	runFx("impact ring", impactRing, at, colour, oreHit)
 	if breaking == true then
@@ -3154,6 +3240,7 @@ local function onImpact(at, _tier, hitColour, breaking)
 		runFx("break shade", breakShade, at)
 	end
 	state.impactBreaking = false
+	state.impactOreHit = false
 	if not state.swingSlashDone then
 		runFx("slash", slash, at, colour)
 	end
@@ -3395,5 +3482,6 @@ print("[Juice] feel pass 58 ready: slash core heat/tail lift/tail taper, star ti
 print("[Juice] feel pass 59 ready: slash rim heat/bend/center width, star core, ring white, spark lift, frame warm")
 print("[Juice] feel pass 60 ready: shoulder rest pulse/push/lift/side/head, slash crest/rise/tail heat, weak spot shine, break dust and shade collapse")
 print("[Juice] feel pass 61 ready: shoulder rest tilt/bend/nod/back/side, slash core white/center lift/tail glow, weak spot grow/tint, break dust lift and shade drop")
+print("[Juice] feel pass 62 ready: separate break dust pool, break dust tint/warm/white, shade edge/tier, weak spot white/tier/hold, slash rim/lead white")
 
 return "PickaxeJuiceClient ready"
