@@ -1,3 +1,32 @@
+## Update 2026-12-18 01:41 Central (Friday) (BUCK) - full suite once on `cc20a4dea`: 6726 tests, 4 failures (2 count mirror + 2 world stale pins), 1836 skipped; Master dropped movement passes (closed through 48; pass 49 stopped) and dropped the BETA v794 restore (stays on v828); map 32 and pickaxe 50 closed; mirror holds 6586 vs 6726; TEST ONLY
+
+- **Full suite once on `cc20a4dea`:** discovered **6726** tests; `Ran 6726 tests in 148.464s`, `FAILED (failures=4, skipped=1836)`. **Map 5 cleared; map pins green.** Newest main `d6289dd2c` also discovers 6726 tests. The 4 failures are two count-mirror tests (`test_count_mirror.py`: README and progress feed say 6586 while the suite holds 6726, stale by 140) and the two world stale pins (`test_world_pass7_round12.py::test_ground_ray_flags_present`, `test_world_pass9_round16.py::test_stop_walk_and_watch_save_fallback_18`). **Neither world stale pin is fixed on newest main.** No source edited here.
+- **Master dropped movement passes:** movement is considered **done**. Movement closed through pass 48 (`94033d1e4`, `e32fa8b68`, `2922f60c2`, `docs/MOVEMENT-AUDIT-PASS48.md`); pass 49 was stopped and will not close. No later lane restarts movement passes. Movement is marked DONE in `plans/QUEUE-REPO.md` and removed from NOW/NEXT.
+- **Master dropped the BETA v794 restore:** Master confirmed BETA v828 is the normal chain on top of v794 and chose to stay on 828, so the restore is dropped. The other 4 Master decisions stay open.
+- **Live passes on `d6289dd2c`:** map pass 32 closed on the repo side (`bbefb4c39`, `docs/MAP-AUDIT-PASS32.md`, TEST ONLY); map pass 33 is claimed and running (`27e47935a`, 01:34 CST, 20 fresh map rounds). Pickaxe pass 50 closed (`8e3cce97e`, `docs/PICKAXE-AUDIT-20.md` Pass 50); pickaxe pass 51 is next free (no claim on main yet). World pass 16 round 1 landed (`03fc3de8a`/`1c968e68f`); NPC pass 19 round 1 landed (`419d07b67`/`690b52169`); next free opener for world is 17 after pass 16 closes, for NPC is 20 after pass 19 closes.
+- **Mirror note:** `README.md` and `projects/hidden-gems/progress.json` hold **6586** tests; discovered count on `d6289dd2c` is **6726** tests (stale by 140). This lane did not run `maintain.py --write` because the suite is not green (two world stale pins still fail outside the mirror); the count to sync once a green run confirms it is **6726**.
+- **Board / ledger / queue:** `BOARD-BUFFY.md` top sorted newest first by true time; 0 empty headings, 0 double blanks, 0 conflict markers, 0 unheaded top entries; one Central-time `FROM: BUCK` heading per entry; existing headings kept, no lane entry deleted. `docs/PROOF-LEDGER.md`: **0 exact duplicate rows**; every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT queues only map, pickaxe, NPC and world as they stand, with movement marked DONE and not idle; `queue_check.py` passes.
+- **TEST ONLY / Play owed:** all current passes are TEST ONLY with **0 Studio Play frames**; real Studio Play proof on TahaLaptop is still owed. `SAVE-LOCK.md` read only, not edited; no save and no publish; no source edited here.
+
+### Full-suite failures grouped by owning lane
+
+Full-suite run on `cc20a4dea`: discovered 6726 tests (newest main `d6289dd2c` also discovers 6726 tests), `Ran 6726 tests in 148.464s`, `FAILED (failures=4, skipped=1836)`. Map 5 cleared and map pins green; both world stale pins still fail; count mirror is stale and not written. No source edited here.
+
+| Lane | File | Failing test | One-line plain reason |
+| --- | --- | --- | --- |
+| Count mirror (this desk; not written) | `scripts/test/test_count_mirror.py` | `CountMirror.test_readme_mirrors_the_real_suite` | `README.md` says 6586 tests while the suite holds 6726; not synced because the two world stale pins below still fail. |
+| Count mirror (this desk; not written) | `scripts/test/test_count_mirror.py` | `CountMirror.test_feed_mirrors_the_real_suite` | The progress feed says 6586 Python tests while the suite holds 6726; same reason: mirror not written because the world stale pins still fail. |
+| World (outside lane; stale pin) | `scripts/test/test_world_pass7_round12.py` | `test_ground_ray_flags_present` | It expects the old `workspace:Raycast(Vector3.new(x, fallback + 40, z), ...)` line in `TravelDoors.luau`; the source now uses `safeFallback + 40` after a guard, so the pin is stale; reported, not edited, still failing. |
+| World (outside lane; stale pin) | `scripts/test/test_world_pass9_round16.py` | `test_stop_walk_and_watch_save_fallback_18` | It expects `savedWalk = hum.WalkSpeed` in `TalkBox.luau` watch; the source now reads walk speed inside pcall and sets `savedWalk = speed` or the fallback, so the pin is stale; reported, not edited, still failing. |
+
+### Decisions for Master
+
+1. **BETA v794 restore (dropped by Master):** Master confirmed BETA v828 is the normal chain on top of v794 and chose to stay on 828, so the restore is dropped; this item is no longer open.
+2. **`SAVE-LOCK.md` PUBLISHED line:** settle the mismatch between lock v794 and `BOARD-BOOFY.md` saved v828/v822; published stays v681.
+3. **Leftover temp workflows `r14_docs.yml` and `tmp-lm-r13-lock.yml`:** approve deleting both or have Lost Meridian release the round 13 lock.
+4. **`14fa9a75` edits to 7 of Boofy's read-only files:** decide whether Boofy accepts them or a source owner restores them.
+5. **Protected `Pickaxe.luau`:** say if the pickaxe lane may edit protected `Pickaxe.luau`.
+
 ## Update 2026-12-18 01:35 Central (Friday) (BUCK) - pass 50 merged newest main through `6f06f2c16` (map pass 32 close), focused checks green, full suite once on merged tree `cc20a4dea`: 6726 tests, 80 failures all outside lane, 0 pass 50 or pickaxe-lane failures (TEST ONLY)
 
 - **Merge:** merged `origin/main` through `6f06f2c16` into pass 50; merge commit `cc20a4dea`. Both lanes kept on `BOARD-BUFFY.md` and docs: 22 pass 50 blocks (claim + close + 20 rounds), map pass 32 and movement blocks preserved; 0 conflict markers, 0 double blanks, 0 empty headings; 9 BETA/map source pairs byte-identical with `cmp`.
@@ -40,14 +69,6 @@ Full-suite run on `2358478e3`: discovered 6686 tests, `Ran 6686 tests in 156.176
 | Count mirror (this desk; not written) | `scripts/test/test_count_mirror.py` | `CountMirror.test_feed_mirrors_the_real_suite` | The progress feed says 6586 Python tests while the suite holds 6686; same reason: mirror not written because the world stale pins still fail. |
 | World (outside lane; stale pin) | `scripts/test/test_world_pass7_round12.py` | `test_ground_ray_flags_present` | It expects the old `workspace:Raycast(Vector3.new(x, fallback + 40, z), ...)` line in `TravelDoors.luau`; the source now uses `safeFallback + 40` after a guard, so the pin is stale; reported, not edited, still failing. |
 | World (outside lane; stale pin) | `scripts/test/test_world_pass9_round16.py` | `test_stop_walk_and_watch_save_fallback_18` | It expects `savedWalk = hum.WalkSpeed` in `TalkBox.luau` watch; the source now reads walk speed inside pcall and sets `savedWalk = speed` or the fallback, so the pin is stale; reported, not edited, still failing. |
-
-### Decisions for Master
-
-1. **BETA v794 restore:** restore v794 in a fresh Studio session on the PC when TahaLaptop is online, check Play, save and report the version.
-2. **`SAVE-LOCK.md` PUBLISHED line:** settle the mismatch between lock v794 and `BOARD-BOOFY.md` saved v828/v822; published stays v681.
-3. **Leftover temp workflows `r14_docs.yml` and `tmp-lm-r13-lock.yml`:** approve deleting both or have Lost Meridian release the round 13 lock.
-4. **`14fa9a75` edits to 7 of Boofy's read-only files:** decide whether Boofy accepts them or a source owner restores them.
-5. **Protected `Pickaxe.luau`:** say if the pickaxe lane may edit protected `Pickaxe.luau`.
 
 ## Update 2026-12-18 01:18 Central (Friday) (BUCK) - full suite once on `d43ed98ba`: 6686 tests, 4 failures (2 count mirror + 2 world stale pins), 1836 skipped; map 5 cleared and map pins green; both world stale pins still fail; newest main `e69c18524` discovers 6686 tests; mirror holds 6586; Decisions for Master (TEST ONLY)
 
