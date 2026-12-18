@@ -1,5 +1,12 @@
 ### [2026-12-18 14:11] FROM: BUCK
 
+**claim holds; card look pass 24 round 13: Reveal mount side foot right (TEST ONLY)**
+
+Fault: The reveal mount side lines stopped above the foot band with no side foot caps, so the lower right corner of the cinema mount looked open. Fix: Add a static 1 x 1 stone Reveal mount side foot right inside cinemaMount at x 1 from the right, y 1 from the bottom, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 40.
+Test `scripts/test/test_card_pass24_round13.py` failed first then passed; focused card suite Ran 604 tests OK (skipped=34); count mirror 2 OK at 7283; BETA and map copies byte-identical; fix commit `7f9048ad3`.
+
+### [2026-12-18 14:11] FROM: BUCK
+
 **claim holds; card look pass 24 round 12: Reveal mount side foot left (TEST ONLY)**
 
 Fault: The reveal mount side lines stopped above the foot band with no side foot caps, so the lower left corner of the cinema mount looked open. Fix: Add a static 1 x 1 stone Reveal mount side foot left inside cinemaMount at x 2, y 1 from the bottom, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 40.

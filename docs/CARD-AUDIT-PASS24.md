@@ -101,3 +101,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-12/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass24_round12.py` failed first, then passed; focused card suite `Ran 603 tests OK (skipped=34)`; count mirror 2 OK at 7282; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - Reveal mount side foot right
+
+- **Fault / gap:** The reveal mount side lines stopped above the foot band with no side foot caps, so the lower right corner of the cinema mount looked open.
+- **Fix:** Add a static 1 x 1 stone Reveal mount side foot right inside cinemaMount at x 1 from the right, y 1 from the bottom, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 40. Fix commit `7f9048ad3`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-13/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass24_round13.py` failed first, then passed; focused card suite `Ran 604 tests OK (skipped=34)`; count mirror 2 OK at 7283; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
