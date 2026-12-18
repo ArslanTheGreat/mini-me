@@ -108,6 +108,44 @@ The slash still lingers about 1 second and clears on stop. The impact effect sti
 only on a real hit (seam or ore node) and stays light: sparks, chips, short flash, no
 screen shake unless `/shake` is on.
 
+## Integration check before Play
+
+Read-only check on 18 Dec 2026, code only, 0 Studio Play frames. Protected `Pickaxe.luau` was
+read and not edited.
+
+- **Tool build and grip**: `Tools.luau` calls `Pickaxe.build`; protected `Pickaxe.luau` builds
+the Tool and `HGGrip` Motor6D on `Right Arm` to `Handle`. `Pickaxe.grip` sets `GripC0` and
+`GripC1`. It does not call carry, swing or juice, and it does not need to.
+- **Equip and carry**: `PickaxeClient.luau` is a `BetaClient` LocalScript. On `Tool.Equipped`
+it calls `fit`, `PickaxeSwing.attach`, `PickaxeSwing.idle`, then `PickaxeCarry.attach`. On
+`Unequipped` it calls `PickaxeSwing.detach` and `PickaxeCarry.detach`. `PickaxeCarry` also
+attaches on load if the pickaxe is already in the character.
+- **Swing**: `MineLifeClient.luau` hooks `Tool.Activated` and the `HG_Swing` input. On a click
+it publishes `HG_ComboPhase = "active"` and calls `PickaxeSwing.play`, which runs
+`PickaxeSwing.playR6`. The swing writes `Right Shoulder.C0` at `Character + 10`.
+- **Slash**: `PickaxeJuiceClient.luau` is a `BetaClient` LocalScript, so it runs in Play
+without a require. It watches `HG_ComboPhase` on the character and draws the slash on the
+change to `"active"`. It also binds the `Impact` remote for sparks, chips and flash.
+- **Impact**: `PhysicalMining.luau` fires the `Impact` remote for seam hits and for ore-node
+hits. `MineLifeClient` sends the `Swing` remote at the contact frame, and the server runs
+`PhysicalMining.strike`.
+- **Writer order for `Right Shoulder.C0`**: `MoveFeel` at `Character + 1` skips the right
+shoulder when a Tool is carried; `PickaxeSwing` at `Character + 10` owns the shoulder during
+a swing; `PickaxeCarry` at `Character + 11` owns the shoulder rest and skips the write while
+`HG_SwingFrameNow` or `HG_ComboPhase == "active"`. `StancePoseRunner` at `Character + 11`
+writes only `RootJoint`, `Neck` and the hips. `MoveStride` at `Character + 12` writes only
+the hips. `MovePoseRunner` writes no joint `C0`. No other player script writes
+`Right Shoulder.C0` each frame.
+- **Missing wiring found and fixed**: `PickaxeClient.bindTool` attached carry for a pickaxe
+that was already in the character at bind time, but it did not attach the swing first. On
+that path `PickaxeSwing.attach` could run later from the delayed fit after carry had posed
+the shoulder, so the rest anchor could capture the carry pose instead of the stock R6 base.
+`bindTool` now fits the tool, records `equippedChar`, attaches the swing, idles the swing,
+then attaches carry, in the same order as `Tool.Equipped`.
+- **Other pickaxe files**: `PickaxeClip.luau` is pure clip data; `PickaxeTiers.luau` is pure
+tier data; `PickaxeIK.luau` is a disabled R6 stub that returns nil; `ToolUse.luau` calls
+`PhysicalMining.strike` for the pickaxe. No protected `Pickaxe.luau` change is needed.
+
 ## Play checklist for TahaLaptop
 
 Use one real Play session. One real proof is enough. Look at these and correct by eye:

@@ -193,7 +193,13 @@ local function bindTool(tool)
 	end)
 	local charNow = player.Character
 	if charNow and tool.Parent == charNow then
-		PickaxeCarry.attach(tool, charNow)
+		if tool.Enabled ~= false then
+			fit(tool)
+			equippedChar[tool] = charNow
+			PickaxeSwing.attach(tool, charNow)
+			PickaxeSwing.idle(charNow)
+			PickaxeCarry.attach(tool, charNow)
+		end
 	end
 end
 
