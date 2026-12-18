@@ -1,0 +1,10 @@
+{
+ "pass": 30,
+ "round": 17,
+ "kind": "TEST ONLY",
+ "commit": "3aee71c4",
+ "test": "scripts/test/test_movement_pass30_round17.py",
+ "fix": {
+  "FootDust.step": "FootDust.step treats an infinite dt as a bad frame time and sets it to 0 before updateChunks and the gait phase."
+ }
+}

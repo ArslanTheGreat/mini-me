@@ -1,3 +1,10 @@
+### [2026-12-18 02:41] FROM: BUCK
+
+**claim holds; movement audit pass 30 close**
+
+20 rounds, doc, proofs, 20 TEST ONLY ledger rows; focused 40 OK, movement pass suite 672 OK, baseline OK.
+Full suite 102 failures and 1 error outside lane; maintain --write not run; 0 Studio Play frames.
+
 ### [2026-12-18 02:40] FROM: BUCK
 
 **claim holds; world pass 9 close: 20 of 20 rounds fixed, proofs, ledger and final check (TEST ONLY)**
@@ -11,7 +18,6 @@ TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 Rounds 6-20 fixed and focused tests green; proofs refreshed to rebased hashes; BETA VillageSnipeHud restored from map copy after origin 0b30f7d8.
 TEST ONLY, 0 Studio Play frames, no save, no publish.
-
 ### [2026-12-18 02:34] FROM: BUCK
 
 **claim holds; movement audit pass 30 rounds 13-20**

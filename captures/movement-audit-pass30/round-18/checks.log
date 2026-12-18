@@ -1,0 +1,9 @@
+FAIL on old source: scripts/test/test_movement_pass30_round18.py
+then PASS: python3 -m unittest discover -s scripts/test -p 'test_movement_pass30_round18.py' -> OK
+Ran 2 tests
+
+OK
+baseline.py verify -> BASELINE OK
+map copy byte-identical: SprintWind.evaluate
+fix commit: 3aee71c4
+TEST ONLY, 0 Studio Play frames

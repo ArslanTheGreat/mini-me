@@ -1,0 +1,10 @@
+{
+ "pass": 30,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "3aee71c4",
+ "test": "scripts/test/test_movement_pass30_round19.py",
+ "fix": {
+  "FootIK.step": "FootIK.step returns false for a non-table state instead of indexing state.root."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 30,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "3aee71c4",
+ "test": "scripts/test/test_movement_pass30_round20.py",
+ "fix": {
+  "Parkour.step": "Parkour.step rebuilds a missing or non-table state.cooldown before the cooldown decrement loop."
+ }
+}

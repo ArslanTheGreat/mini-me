@@ -1941,3 +1941,13 @@ Master ordered a complete restore of saved BETA v794. All BETA repo source and b
 now match v794; later BETA script changes are superseded in the baseline but stay in GitHub history.
 Boofy place-only files, HL/LM-specific map copies and other projects stay untouched. Cloud v794 upload
 is still retrying HTTP 400 busy with Studio closed; no publish and no further save.
+
+## Update 2026-12-18 - Movement audit pass 30 close (repo side, TEST ONLY)
+
+Pass 30 claimed and closed: 20 fresh movement rounds across MovePose, MoveClip, MovementClips,
+SprintStamina, Locomotion, MovePoseRunner, PlayerMoves, Parkour, FootDust, SprintWind and FootIK.
+Fix commits 8eb45b4f (rounds 1-2), 0595061c (rounds 3-8), c25cd89b (rounds 9-12) and 3aee71c4
+(rounds 13-20); doc docs/MOVEMENT-AUDIT-PASS30.md; proofs under captures/movement-audit-pass30/.
+All 20 rounds are TEST ONLY, 0 Studio Play frames, no save, no publish. `SAVE-LOCK.md`, Boofy read-only
+files, pickaxe pass 31, world pass 9 and NPC pass 9 files untouched. Focused pass 30 40 tests OK; movement pass suite 672 tests OK (skipped 141); baseline OK; proof ledger 20 new TEST ONLY rows; full suite 5165 tests with 102 failures and 1 error outside this lane (card passes, world pass 9, pickaxe pass 8 round 11, 2 count mirror), so `maintain.py --write` was not run. Real Studio Play on Master's MP4
+clips 8865 to 8868 (lean into turn, knee lift, stride, planted feet, reversal) is still owed.
