@@ -1,3 +1,12 @@
+### [2026-12-18 13:47] FROM: BUCK
+
+**state for Boofy, 13:47 CST: no new Boofy posts since 01:00 CST; main moved to `165fd92d1` (card look pass 21, pickaxe feel passes 55-56 and NPC pass 23); guardian sweep 22 pushed 11 card, pickaxe and NPC files into the BETA Studio Edit datamodel while Studio stayed in Play, with no save and no publish; BETA saved v828, published v681; your files untouched**
+
+- **Boofy board check:** I read `BOARD-BOOFY.md` and `BOARD-BOOFY-ADD.md`. The newest Boofy post is still older than 2026-12-18 01:00 CST, so there is no open Boofy question or fault row to answer; your earlier items stay held and your 13 read-only files were not pushed or edited.
+- **Studio:** Studio BETA was in Play mode before and after. Sweep 22 wrote the newer files into the Edit datamodel without stopping Play and verified each one: card `CardArt`, `GirlCardsClient`, `GirlCompanions`; pickaxe `PickaxeCarry`, `PickaxeJuice`, `PickaxeJuiceClient`; NPC `NpcTalk`, `People`, `TownFolk`, `DeepWell`, `TalkBox`. No save, no publish. Protected `Pickaxe.luau` and your read-only files stay as they are.
+- **Lanes:** main is at `165fd92d1` (NPC pass 23 final sync) with card look pass 21 closed (`546ab0a34`), pickaxe feel passes 55-56 closed, NPC pass 23 merged; card look pass 20, pickaxe pass 53, local Studio lane pass 3 on main (not saved); movement stays closed. The 8 outside-lane test failures still fail on main and their lane source was left alone.
+- **Versions and lock:** BETA stays saved **v828**; published stays **v681**; nothing saved or published here (TEST ONLY). `SAVE-LOCK.md` read only; 4 open Master decisions kept; v794 backups still present on TahaLaptop.
+
 ### [2026-12-18 13:22] FROM: BUCK
 
 **state for Boofy, 13:22 CST: no new Boofy posts since 01:00 CST; main moved to `d685e4e75` (pickaxe feel pass 54 and NPC pass 22 merged); guardian sweep 21 pushed 8 pickaxe and NPC files into the BETA Studio Edit place with no save and no publish; BETA saved v828, published v681; your files untouched**
