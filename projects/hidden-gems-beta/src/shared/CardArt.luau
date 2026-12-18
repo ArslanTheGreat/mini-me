@@ -1171,6 +1171,8 @@ function CardArt.page(parent, g, opts)
 	sentence.TextTruncate = Enum.TextTruncate.AtEnd
 	sentence.TextYAlignment = Enum.TextYAlignment.Top
 	sentence.ZIndex = 5
+	sentence.TextScaled = false
+	sentence.TextSize = CardArt.LINE_SIZE
 
 	local statStrip = frame(page, "Page stat strip", UDim2.fromScale(0.06, 0.76), UDim2.fromScale(0.88, 0.09), RARITY_BAR_INK)
 	statStrip.ZIndex = 1
