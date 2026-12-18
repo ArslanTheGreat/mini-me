@@ -10,8 +10,8 @@
   "test": "scripts/test/test_pickaxe_pass27_round05.py",
   "before_fix_exit": 1,
   "after_fix_exit": 0,
-  "focused_pickaxe_suite": "20 pass 27 tests OK; focused pickaxe suite 885 tests with 6 pre-existing failures (pass23 rounds 16-17 stale pins and pass335 rounds 7, 8, 9, 11)",
-  "commit": "0ec2859a",
+  "focused_pickaxe_suite": "20 pass 27 tests OK; focused pickaxe suite 904 tests with 7 pre-existing failures (pass23 rounds 16-17 stale pins and pass335 rounds 7, 8, 9, 10, 11)",
+  "commit": "c0bbc580",
   "map_copy_synced": true,
   "clip": "owner clip 8860"
 }

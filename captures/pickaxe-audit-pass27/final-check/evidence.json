@@ -6,8 +6,8 @@
   "rounds": 20,
   "tests_ok": 20,
   "focused_pickaxe_suite": {
-    "ran": 885,
-    "failures": 6,
+    "ran": 904,
+    "failures": 7,
     "skipped": 211,
     "pre_existing_failures": [
       "test_pickaxe_pass23_round16",
@@ -15,19 +15,20 @@
       "test_pickaxe_pass335_round07",
       "test_pickaxe_pass335_round08",
       "test_pickaxe_pass335_round09",
+      "test_pickaxe_pass335_round10",
       "test_pickaxe_pass335_round11"
     ]
   },
   "full_suite": {
-    "ran": 4881,
-    "failures": 49,
+    "ran": 4936,
+    "failures": 52,
     "skipped": 1620
   },
-  "ledger": "PLAY FRAME 0; PC ONLY 4; TEST ONLY 2002",
+  "ledger": "PLAY FRAME 0; PC ONLY 4; TEST ONLY 2039",
   "queue": "QUEUE OK",
   "baseline": "BASELINE OK",
   "map_copies": "byte-identical for 5 changed files",
-  "commit": "0ec2859a",
+  "commit": "c0bbc580",
   "prior_pass25_untouched": true,
-  "origin_pass26_round1_untouched": true
+  "origin_pass26_untouched": true
 }
