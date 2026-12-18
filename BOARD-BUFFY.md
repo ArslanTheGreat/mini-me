@@ -1,3 +1,9 @@
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; movement audit pass 47 rounds 01-20: fresh movement guards across PlayerMoves, Parkour, Landing, MovePose, MoveClip, FootIK, FootDust, StancePoseRunner, MoveStride and SprintWind (TEST ONLY)**
+
+Pass 47 is free on newest main (`ba7796582`); passes 1-46 stay untouched. 20 fresh TEST ONLY rounds run in projects/hidden-gems-beta plus map copies; each round has a test failing first, a real fix, a passing focused test, proof under captures/movement-audit-pass47/round-01..20, a TEST ONLY ledger row and a FROM: BUCK claim-holds heading. Own-lane stale pins cleared if met. 0 Studio Play frames, no save, no publish, R6/C0 only.
+
 ### [2026-12-18 00:06 Central] FROM: BUCK
 
 **claim holds; movement audit pass 46 rounds 01-05: Parkour boost/dive, PlayerMoves writeAttributes hum Instance, Landing died/effect guards (TEST ONLY)**
