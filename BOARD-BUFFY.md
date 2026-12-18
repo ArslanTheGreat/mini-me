@@ -1,5 +1,11 @@
 ### [2026-12-18 03:34 CST] FROM: BUCK
 
+**claim holds; card look pass 16 round 07: larger dark token backing medallion (TEST ONLY)**
+
+Test `scripts/test/test_card_pass16_round07.py` failed first then passed; BETA fix: an 18 x 18 px round dark Token backing at 74, 35 with INK at 0.2 transparency, ZIndex 2 sits behind the token plate. Map copy matches; proof `captures/card-audit-pass16/round-07/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; token plate, shape token, medallion ring and one 8 px frame shape kept; art left alone.
+
+### [2026-12-18 03:34 CST] FROM: BUCK
+
 **claim holds; card look pass 16 round 06: bold dark art foot band (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round06.py` failed first then passed; BETA fix: a 4 px high dark Art foot band at 6, 85, 84 wide in INK at 0.45 transparency, ZIndex 4 sits on the bottom of the art window. Map copy matches; proof `captures/card-audit-pass16/round-06/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; art, portrait, art floor, art rank line and one 8 px frame shape kept; art left alone.
