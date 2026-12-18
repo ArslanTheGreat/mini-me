@@ -1,3 +1,10 @@
+### [2026-12-18 01:34] FROM: BUCK
+
+**claim holds; world pass 8 round 6: GuidePanel rebinds its viewport listener on camera swaps (TEST ONLY)**
+
+Test scripts/test/test_world_pass8_round06.py failed first, then passed after bindCamera; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 01:33] FROM: BUCK
 
 **claim holds; world pass 8 round 5: GearPanel guards non-table remote replies before line reads (TEST ONLY)**

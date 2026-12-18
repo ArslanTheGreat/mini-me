@@ -41,3 +41,10 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Guarded all three reply paths with `type(fresh) == "table"` before `applyState` and the `.line` status read in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round05.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - GuidePanel rebinds its viewport listener on camera swap
+
+- **Fault / gap:** `GuidePanel` connected its `ViewportSize` listener only to the camera present when the script loaded. A camera appearing later or swapping stopped the guidebook panel and GUIDE button from re-fitting on resize.
+- **Fix:** Added `bindCamera` with a `guideViewportConn` that disconnects the old listener and follows `CurrentCamera`, then runs `fit()` and `placeButton()`, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass8_round06.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
