@@ -1,0 +1,10 @@
+{
+ "pass": 27,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "c76fb5cd",
+ "test": "scripts/test/test_movement_pass27_round07.py",
+ "fix": {
+  "MovePoseRunner.trackFor": "MovePoseRunner.trackFor rejects a non-string or unknown clip state with nil before the TRACKS cache and HG_ name."
+ }
+}

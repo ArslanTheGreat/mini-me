@@ -111,8 +111,10 @@ end
 -- joint binder here; the old MovePose.bind call was removed with the limb-write seam.
 local function r6Shoulders(character)
 	local left, right = nil, nil
-	for _, item in ipairs(character:GetDescendants()) do
-		if item:IsA("Motor6D") then
+	local torso = character:FindFirstChild("Torso")
+	local items = if torso then torso:GetDescendants() else character:GetDescendants()
+	for _, item in ipairs(items) do
+		if item:IsA("Motor6D") and (not torso or item.Parent == torso) then
 			if item.Name == "Left Shoulder" then
 				left = item
 			elseif item.Name == "Right Shoulder" then
@@ -173,6 +175,15 @@ local function armFrame(dt)
 		return
 	end
 	if armState.character ~= character then
+		forgetCharacter()
+		local left, right = r6Shoulders(character)
+		armState.character = character
+		armState.left = left
+		armState.right = right
+		armState.baseLeft = if left then left.C0 else nil
+		armState.baseRight = if right then right.C0 else nil
+	end
+	if armState.character == character and ((armState.left and not armState.left.Parent) or (armState.right and not armState.right.Parent)) then
 		forgetCharacter()
 		local left, right = r6Shoulders(character)
 		armState.character = character

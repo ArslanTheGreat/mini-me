@@ -213,6 +213,10 @@ function Pickaxe.grip(tool, character)
 	if not tool or not character then
 		return nil
 	end
+	-- Pass 26 round 4: a non-Instance tool or character must not be read for its parent.
+	if typeof(tool) ~= "Instance" or typeof(character) ~= "Instance" then
+		return nil
+	end
 	if tool.Parent ~= character then
 		return nil
 	end
@@ -282,6 +286,10 @@ function Pickaxe.ungrip(tool, character)
 	if not tool or not character then
 		return false
 	end
+	-- Pass 26 round 3: a non-Instance tool or character must not be indexed for its children.
+	if typeof(tool) ~= "Instance" or typeof(character) ~= "Instance" then
+		return false
+	end
 	local hand = character:FindFirstChild("Right Arm")
 	local handle = tool:FindFirstChild("Handle")
 	local joint = hand and hand:FindFirstChild("HGGrip")
@@ -296,6 +304,10 @@ end
 -- Size by measurement: the GLB is authored in metres, so a 1 unit = 1 stud import of a 0.857 m tool reads as
 -- a needle. Read the loaded Handle and scale it so the longest axis is PickaxeTiers.TARGET_STUDS (3.3).
 function Pickaxe.fit(tool)
+	-- Pass 26 round 2: a non-Instance tool must not be indexed for its Handle.
+	if typeof(tool) ~= "Instance" then
+		return nil
+	end
 	local handle = tool and tool:FindFirstChild("Handle")
 	if not handle or not handle:IsA("BasePart") then
 		return nil

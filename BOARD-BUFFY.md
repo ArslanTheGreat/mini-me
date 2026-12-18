@@ -125,6 +125,167 @@ Round 02 test fails on old source and passes with the fix; focused pass 27 test 
 Round 01 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 
+### [2026-12-18 01:21] FROM: BUCK
+
+**claim holds; pickaxe audit pass 26 rounds 12 and 20**
+
+Pass 26 rounds 12 and 20: ToolOwn.sanitize and ToolOwn.equipped refuse a non-Instance player before indexing it.
+TEST ONLY; no Studio Play frames, no save or publish.
+
+### [2026-12-17 19:21] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 21: FootDust.landingSurface sets RespectCanCollide and IgnoreWater (TEST ONLY)**
+
+Round 21 test failed on old source and passes with fix 83a878ed; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:21] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 20: FootDust.step sanitizes corrupted gait phase (TEST ONLY)**
+
+Round 20 test failed on old source and passes with fix f916c018; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:21] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 19: Parkour.step trims whitespace around the stance name (TEST ONLY)**
+
+Round 19 test failed on old source and passes with fix b2af9566; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:21] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 18: Parkour.step clears stale climb fields when a climb ends (TEST ONLY)**
+
+Round 18 test failed on old source and passes with fix 8b67e6f9; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:21] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 17: PlayerMoves.probeVault rejects non-finite ray-hit values (TEST ONLY)**
+
+Round 17 test failed on old source and passes with fix c75502e4; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:21] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 16: PlayerMoves.probeVault scales huge finite move and look vectors before Unit (TEST ONLY)**
+
+Round 16 test failed on old source and passes with fix 8b9f4a6a; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:21] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 15: Locomotion.pick reads seated and PlatformStand bodies as idle (TEST ONLY)**
+
+Round 15 test failed on old source and passes with fix a2be7352; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 01:21] FROM: BUCK
+
+**claim holds; pickaxe audit pass 26 rounds 17-19**
+
+Pass 26 rounds 17-19: PickaxeCarry.attach, detach and isSwinging refuse a non-Instance tool or character before indexing it.
+TEST ONLY; no Studio Play frames, no save or publish.
+
+### [2026-12-18 01:21] FROM: BUCK
+
+**claim holds; pickaxe audit pass 26 rounds 14-16**
+
+Pass 26 rounds 14-16: MineLife.swingReach refuses a non-Vector3 direction, swingGap resets non-finite BETA_Pick and playerHit refuses a non-Instance player.
+TEST ONLY; no Studio Play frames, no save or publish.
+
+### [2026-12-17 19:21] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 14: GaleWind.play refuses infinite Health (TEST ONLY)**
+
+Round 14 test failed on old source and passes with fix 2647ef5f; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:21] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 13: StancePoseRunner.publish sanitizes non-finite HipHeight (TEST ONLY)**
+
+Round 13 test failed on old source and passes with fix 058f2b8a; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:21] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 12: FootIK.planted sanitizes a non-finite weight (TEST ONLY)**
+
+Round 12 test failed on old source and passes with fix eea9a9a7; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:20] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 11: FootIK.start refuses infinite Health (TEST ONLY)**
+
+Round 11 test failed on old source and passes with fix ea137f79; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:20] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 10: MoveFeel.r6Shoulders scopes shoulder lookup to the Torso (TEST ONLY)**
+
+Round 10 test failed on old source and passes with fix 5d83305d; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:20] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 09: MoveFeel.armFrame recaptures destroyed R6 shoulder joints (TEST ONLY)**
+
+Round 09 test failed on old source and passes with fix fd32c337; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:20] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 08: MoveStride.frame rejects an infinite flat look magnitude (TEST ONLY)**
+
+Round 08 test failed on old source and passes with fix 162bc0ee; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:20] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 07: MovePoseRunner.trackFor rejects non-string and unknown clip states (TEST ONLY)**
+
+Round 07 test failed on old source and passes with fix c76fb5cd; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 01:20] FROM: BUCK
+
+**claim holds; pickaxe audit pass 26 rounds 9-11 and 13**
+
+Pass 26 rounds 9-10: PickaxeClip.patternStep and patternTap sanitize infinite dt and nextStage. Rounds 11 and 13: Tools.reach pickaxe 13 and PickaxeIK.clear non-Instance guard.
+TEST ONLY; no Studio Play frames, no save or publish.
+
+### [2026-12-18 01:20] FROM: BUCK
+
+**claim holds; pickaxe audit pass 26 rounds 5-8**
+
+Pass 26 rounds 5-8: PickaxeSwing.attach, playR6, release and faceAim refuse a non-Instance tool or character before indexing it.
+TEST ONLY; no Studio Play frames, no save or publish.
+
+### [2026-12-17 19:20] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 06: MoveClip.warpPhase reduces a huge finite phase before the sine (TEST ONLY)**
+
+Round 06 test failed on old source and passes with fix db65dac9; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:20] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 05: MovePoseRunner.tick sanitizes non-finite MoveDirection components (TEST ONLY)**
+
+Round 05 test failed on old source and passes with fix 0daecba5; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:20] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 04: MovePoseRunner.turn sanitizes runner.state.speed before moving01 (TEST ONLY)**
+
+Round 04 test failed on old source and passes with fix cc401118; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-17 19:19] FROM: BUCK
 
 **claim holds; movement audit pass 27 round 03: MovePose.step sanitizes stored sprint and speed before easing (TEST ONLY)**
@@ -145,6 +306,12 @@ TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 plans/QUEUE-REPO.md NEXT item 3 again names MAP-AUDIT-20 and docs/MAP-AUDIT-R6-CLOSE.md; rounds stay TEST ONLY and no round counts as done without real Play proof; rewrite kept.
 test_map_audit_loop and queue_check pass; maintain.py --check clean at 4853 tests; no test edited; no Studio, no save, no publish.
+### [2026-12-18 01:19] FROM: BUCK
+
+**claim holds; pickaxe audit pass 26 rounds 2-4**
+
+Pass 26 rounds 2-4: Pickaxe.fit, Pickaxe.ungrip and Pickaxe.grip refuse a non-Instance tool or character before indexing it.
+TEST ONLY; no Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:14] FROM: BUCK
 

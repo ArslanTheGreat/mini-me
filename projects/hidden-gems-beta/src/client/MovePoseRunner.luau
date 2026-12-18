@@ -70,7 +70,7 @@ MovePoseRunner.CLIP_NAMES = { "idle", "walk", "run", "jump", "fall" }
 --   both sat at 1.00 while the body stood in a column. On a state change the other track is stopped at 0 and then
 --   DESTROYED, and its stored reference is dropped. A track is built again only when its state comes back.
 function MovePoseRunner.trackFor(character, state)
-	local cached = MovePoseRunner.TRACKS[character]
+	if type(state) ~= "string" or not LocomotionSet.IDS[state] then return nil end; local cached = MovePoseRunner.TRACKS[character]
 	cached = cached or {}
 	MovePoseRunner.TRACKS[character] = cached
 	local track = cached[state]
@@ -250,7 +250,7 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	runner.headingSigned = (headingSigned + 180) % 360 - 180
 	-- PASS 13: removed the unused runner.dir table; the pose reader uses runner.state, not dir.
 	runner.heading = MoveClip.directionFor(runner.headingSigned)
-	runner.headingAngle = math.abs(runner.headingSigned); if runner.state then runner.state.outDirection = runner.heading; runner.state.outYaw = runner.headingSigned; runner.state.yaw = runner.headingSigned; local strideRow = MovePose.ANGLES[runner.heading] or MovePose.ANGLES.forward; runner.state.stride = MovePose.easePose(runner.prevStride or runner.state.stride, strideRow.stride, dt); runner.state.outStride = runner.state.stride; runner.state.direction = runner.heading; runner.state.lean = if strideRow.lean ~= 0 or (runner.prevLean or runner.state.lean) ~= 0 then MovePose.easePose(runner.prevLean or runner.state.lean, strideRow.lean, dt) else 0; runner.state.bank = if strideRow.bank ~= 0 or (runner.prevBank or runner.state.bank) ~= 0 then MovePose.easePose(runner.prevBank or runner.state.bank, strideRow.bank, dt) else 0; runner.state.waist = if strideRow.waist ~= 0 or (runner.prevWaist or runner.state.waist) ~= 0 then MovePose.easePose(runner.prevWaist or runner.state.waist, strideRow.waist, dt) else 0; runner.state.armOpen = if strideRow.armOpen ~= 0 or (runner.prevArmOpen or runner.state.armOpen) ~= 0 then MovePose.easePose(runner.prevArmOpen or runner.state.armOpen, strideRow.armOpen, dt) else 0; local moving01 = math.clamp((runner.state.speed or 0) / MovePose.WALK_SPEED, 0, 1); runner.state.outBank = if moving then runner.state.bank * moving01 else 0; runner.state.outWaist = if moving then runner.state.waist * moving01 else 0; runner.state.outArmOpen = if moving then runner.state.armOpen * moving01 else 0 end
+	runner.headingAngle = math.abs(runner.headingSigned); if runner.state then runner.state.outDirection = runner.heading; runner.state.outYaw = runner.headingSigned; runner.state.yaw = runner.headingSigned; local strideRow = MovePose.ANGLES[runner.heading] or MovePose.ANGLES.forward; runner.state.stride = MovePose.easePose(runner.prevStride or runner.state.stride, strideRow.stride, dt); runner.state.outStride = runner.state.stride; runner.state.direction = runner.heading; runner.state.lean = if strideRow.lean ~= 0 or (runner.prevLean or runner.state.lean) ~= 0 then MovePose.easePose(runner.prevLean or runner.state.lean, strideRow.lean, dt) else 0; runner.state.bank = if strideRow.bank ~= 0 or (runner.prevBank or runner.state.bank) ~= 0 then MovePose.easePose(runner.prevBank or runner.state.bank, strideRow.bank, dt) else 0; runner.state.waist = if strideRow.waist ~= 0 or (runner.prevWaist or runner.state.waist) ~= 0 then MovePose.easePose(runner.prevWaist or runner.state.waist, strideRow.waist, dt) else 0; runner.state.armOpen = if strideRow.armOpen ~= 0 or (runner.prevArmOpen or runner.state.armOpen) ~= 0 then MovePose.easePose(runner.prevArmOpen or runner.state.armOpen, strideRow.armOpen, dt) else 0; local speedNow = runner.state.speed; if type(speedNow) ~= "number" or speedNow ~= speedNow or math.abs(speedNow) == math.huge then runner.state.speed = 0 end; local moving01 = math.clamp((runner.state.speed or 0) / MovePose.WALK_SPEED, 0, 1); runner.state.outBank = if moving then runner.state.bank * moving01 else 0; runner.state.outWaist = if moving then runner.state.waist * moving01 else 0; runner.state.outArmOpen = if moving then runner.state.armOpen * moving01 else 0 end
 	-- PASS 334: publish the eased heading so a sharp reversal cannot snap; keep baseline line count.
 	--
 	return angle
@@ -476,7 +476,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- engages within half a stud of 26 and then eases over 0.45 s (`MovePose.EASE.sprint`).
 	-- `Humanoid:MoveTo` walks the character without setting `MoveDirection`, so a character that is moving with
 	-- no move vector reads its own velocity: the direction the body is really going is the direction to pose.
-	local moveX, moveZ = move.X, move.Z
+	local moveX, moveZ = move.X, move.Z; if type(moveX) ~= "number" or moveX ~= moveX or math.abs(moveX) == math.huge then moveX = 0 end; if type(moveZ) ~= "number" or moveZ ~= moveZ or math.abs(moveZ) == math.huge then moveZ = 0 end
 	if moveX == 0 and moveZ == 0 and speed > 0.1 then
 		local unit = if flat.Magnitude > 0.001 then flat.Unit else Vector3.zero
 		moveX, moveZ = unit.X, unit.Z

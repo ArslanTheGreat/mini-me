@@ -21,6 +21,10 @@ function PickaxeIK.clear(character)
 	if not character then
 		return
 	end
+	-- Pass 26 round 13: a non-Instance character must not be indexed for its root.
+	if typeof(character) ~= "Instance" then
+		return
+	end
 	local root = character:FindFirstChild("HumanoidRootPart")
 	local target = root and root:FindFirstChild(PickaxeIK.TARGET_NAME)
 	if target then

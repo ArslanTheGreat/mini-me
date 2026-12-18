@@ -171,6 +171,8 @@ local function publish(entry, key)
 	local character = entry.character
 	local metrics = StancePose.metrics(key)
 	local currentHip = if entry.humanoid and entry.humanoid.Parent then entry.humanoid.HipHeight else entry.baseHipHeight
+	if type(currentHip) ~= "number" or currentHip ~= currentHip or math.abs(currentHip) == math.huge then currentHip = entry.baseHipHeight end
+	if type(currentHip) ~= "number" or currentHip ~= currentHip or math.abs(currentHip) == math.huge then currentHip = 0 end
 	local signature = string.format("%s|%.3f", key, currentHip)
 	if entry.published == signature then
 		return

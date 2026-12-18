@@ -216,6 +216,10 @@ function PickaxeCarry.isSwinging(character): boolean
 	if not character then
 		return false
 	end
+	-- Pass 26 round 19: a non-Instance character must not be indexed for its attributes.
+	if typeof(character) ~= "Instance" then
+		return false
+	end
 	if character:GetAttribute("HG_SwingDone") == true then
 		return false
 	end
@@ -1646,6 +1650,10 @@ local function ensureBound()
 end
 
 function PickaxeCarry.attach(tool, character)
+	-- Pass 26 round 17: a non-Instance tool or character must not be read for its parent or :IsA.
+	if typeof(character) ~= "Instance" or typeof(tool) ~= "Instance" then
+		return nil
+	end
 	if not character or not character.Parent then
 		return nil
 	end
@@ -1782,6 +1790,13 @@ function PickaxeCarry.attach(tool, character)
 end
 
 function PickaxeCarry.detach(tool, character)
+	-- Pass 26 round 18: a non-Instance character or tool must not be walked for its children.
+	if character ~= nil and typeof(character) ~= "Instance" then
+		character = nil
+	end
+	if tool ~= nil and typeof(tool) ~= "Instance" then
+		tool = nil
+	end
 	local st = state
 	if not st then
 		clearAttributes(character, tool)

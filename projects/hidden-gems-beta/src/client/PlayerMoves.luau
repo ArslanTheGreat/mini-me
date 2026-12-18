@@ -193,27 +193,58 @@ local function paramsFor(character: Model): RaycastParams
 	return params
 end
 
+local function flatUnit(vx, vz)
+	if type(vx) ~= "number" or type(vz) ~= "number" or vx ~= vx or vz ~= vz then
+		return nil
+	end
+	local ax, az = math.abs(vx), math.abs(vz)
+	if ax == math.huge or az == math.huge then
+		return nil
+	end
+	local scale = math.max(ax, az)
+	if scale < 0.01 then
+		return nil
+	end
+	return Vector3.new(vx / scale, 0, vz / scale).Unit
+end
+
 local function probeVault(hum, root, character)
 	local V = Parkour.CFG.vault
+	local function finiteNumber(n)
+		return type(n) == "number" and n == n and math.abs(n) ~= math.huge
+	end
+	local function finiteVector(v)
+		return v ~= nil and finiteNumber(v.X) and finiteNumber(v.Y) and finiteNumber(v.Z)
+	end
 	local move = hum.MoveDirection
 	local flat = Vector3.new(move.X, 0, move.Z)
 	local dir
 	if flat.Magnitude > 0.1 then
-		dir = flat.Unit
+		local scaled = flatUnit(move.X, move.Z)
+		if not scaled then return nil end
+		dir = scaled
 	else
 		local look = root.CFrame.LookVector
 		flat = Vector3.new(look.X, 0, look.Z)
 		if flat.Magnitude < 0.01 then
 			return nil
 		end
-		dir = flat.Unit
+		local scaled = flatUnit(look.X, look.Z)
+		if not scaled then return nil end
+		dir = scaled
 	end
 	local params = paramsFor(character)
 	local floor = workspace:Raycast(root.Position, Vector3.new(0, -30, 0), params)
+	if floor and (not finiteVector(floor.Position) or not finiteVector(floor.Normal)) then
+		return nil
+	end
 	local feetY = if floor then floor.Position.Y else root.Position.Y - 3.0
 	-- The front ray sits low enough to see a 2.0 stud obstacle and reaches the same 5.0 stud reach as the rule.
 	local frontOrigin = Vector3.new(root.Position.X, feetY + 0.8, root.Position.Z)
 	local front = workspace:Raycast(frontOrigin, dir * (V.reach + 0.1), params)
+	if front and (not finiteVector(front.Position) or not finiteVector(front.Normal)) then
+		return nil
+	end
 	if not front or dir:Dot(front.Normal) > -0.05 then
 		return nil
 	end
@@ -230,20 +261,32 @@ local function probeVault(hum, root, character)
 	if not topHit then
 		return nil
 	end
+	if not finiteVector(topHit.Position) or not finiteVector(topHit.Normal) then
+		return nil
+	end
 	local topY = topHit.Position.Y
 	local height = topY - feetY
 	local flatTop = topHit.Normal.Y >= 0.95
 	-- Free air above the top, measured from just above the surface so the surface itself is not a hit.
 	local clearHit = workspace:Raycast(Vector3.new(topHit.Position.X, topY + 0.05, topHit.Position.Z),
 		Vector3.new(0, V.clear + 0.5, 0), params)
+	if clearHit and (not finiteVector(clearHit.Position) or not finiteNumber(clearHit.Distance)) then
+		return nil
+	end
 	local clear = if clearHit then math.max(0, clearHit.Distance + 0.05) else V.clear + 1.0
 	-- Floor behind: the landing probe sits V.forward studs ahead, near the feet level. A pit hits nothing; a
 	-- taller wall behind hits its top far above the feet, so both fail and the normal jump happens instead.
 	local behindOrigin = Vector3.new(root.Position.X + dir.X * V.forward, feetY + V.rise + 1.0,
 		root.Position.Z + dir.Z * V.forward)
 	local behind = workspace:Raycast(behindOrigin, Vector3.new(0, -(V.rise + 4.0), 0), params)
+	if behind and (not finiteVector(behind.Position) or not finiteVector(behind.Normal)) then
+		return nil
+	end
 	local floorBehind = behind ~= nil and behind.Normal.Y >= 0.95
 		and math.abs(behind.Position.Y - feetY) <= 0.75
+	if not (finiteNumber(feetY) and finiteNumber(distance) and finiteNumber(height) and finiteNumber(clear) and finiteNumber(topY) and finiteNumber(dir.X) and finiteNumber(dir.Z)) then
+		return nil
+	end
 	return {
 		distance = distance,
 		height = height,

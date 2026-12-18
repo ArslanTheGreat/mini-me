@@ -1,0 +1,10 @@
+FAIL on old source: scripts/test/test_movement_pass27_round17.py
+----------------------------------------------------------------------
+Ran 2 tests in 0.169s
+
+FAILED (failures=1)
+then PASS: python3 -m unittest scripts.test.test_movement_pass27_round17 -> OK
+baseline.py verify -> BASELINE OK
+map copy byte-identical: PlayerMoves.probeVault
+fix commit: c75502e4
+TEST ONLY, 0 Studio Play frames

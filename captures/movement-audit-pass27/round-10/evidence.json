@@ -1,0 +1,10 @@
+{
+ "pass": 27,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "5d83305d",
+ "test": "scripts/test/test_movement_pass27_round10.py",
+ "fix": {
+  "MoveFeel.r6Shoulders": "MoveFeel.r6Shoulders scopes the Motor6D shoulder lookup to the stock R6 Torso and ignores decoys elsewhere on the character."
+ }
+}

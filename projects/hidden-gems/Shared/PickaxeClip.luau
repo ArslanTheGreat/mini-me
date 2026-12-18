@@ -382,6 +382,10 @@ function PickaxeClip.patternTap(state)
 	if not raw or not (raw >= 1) then
 		raw = 1
 	end
+	-- Pass 26 round 10: an infinite nextStage must read as straight down, not the last swing.
+	if raw == math.huge then
+		raw = 1
+	end
 	local stage = math.clamp(math.floor(raw), 1, #PickaxeClip.STRIKES)
 	state.activeStage = stage
 	state.elapsed = 0
@@ -398,6 +402,10 @@ function PickaxeClip.patternStep(state, dt: number)
 	-- Pass 8 round 2: NaN or nil dt must not poison elapsed/idle and stall the pattern.
 	local step = tonumber(dt)
 	if not step or step ~= step or step < 0 then
+		step = 0
+	end
+	-- Pass 26 round 9: a positive infinite dt must not poison the pattern clocks.
+	if step == math.huge then
 		step = 0
 	end
 	-- Pass 10 round 6: a corrupted activeStage must not skip the end frame or crash the step.

@@ -1,0 +1,10 @@
+FAIL on old source: scripts/test/test_movement_pass27_round04.py
+----------------------------------------------------------------------
+Ran 2 tests in 0.165s
+
+FAILED (failures=1)
+then PASS: python3 -m unittest scripts.test.test_movement_pass27_round04 -> OK
+baseline.py verify -> BASELINE OK
+map copy byte-identical: MovePoseRunner.turn
+fix commit: cc401118
+TEST ONLY, 0 Studio Play frames

@@ -464,6 +464,8 @@ local function landingSurface(character, root): (Vector3?, Vector3?, Enum.Materi
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { character }
+	params.RespectCanCollide = true
+	params.IgnoreWater = true
 	local hit = workspace:Raycast(root.Position + Vector3.new(0, 1, 0), Vector3.new(0, -8, 0), params)
 	if hit then
 		return hit.Position, hit.Normal, hit.Material
@@ -842,7 +844,7 @@ local function step(dt: number): ()
 	local k = math.clamp((speed - CONFIG.walkSpeed) / (CONFIG.sprintSpeed - CONFIG.walkSpeed), 0, 1)
 	local frames = CONFIG.walk.frames + (CONFIG.sprint.frames - CONFIG.walk.frames) * k
 	local cycle = frames / CONFIG.fps
-	local prev = state.phase or 0
+	local prev = tonumber(state.phase) or 0; if prev ~= prev or math.abs(prev) == math.huge then prev = 0 end
 	local nextPhase = (prev + dt / cycle) % 1
 	state.phase = nextPhase
 	local rightHit, leftHit = contactFrames(prev, nextPhase)
