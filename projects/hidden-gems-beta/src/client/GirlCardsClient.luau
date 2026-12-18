@@ -1209,6 +1209,9 @@ function drawPageNow()
 					button.AutoButtonColor = false
 					button.Parent = slot
 					button.Activated:Connect(function()
+						if not (type(girl.id) == "string" or (type(girl.id) == "number" and girl.id == girl.id and girl.id ~= math.huge and girl.id ~= -math.huge)) then
+							return
+						end
 						local list = { girl.id }
 						local party = type(state.party) == "table" and state.party or {}
 						for _, id in ipairs(party) do
