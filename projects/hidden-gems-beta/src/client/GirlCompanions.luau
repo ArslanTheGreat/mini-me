@@ -485,7 +485,7 @@ end
 -- PASS 201: BEHIND THE SHOULDER, NOT IN FRONT OF THE FACE. `-Z` is the way the body looks, so three offsets at
 -- `-4.4` and further out put the lead card straight over the face from any front view. They trail now: right, a
 -- little high, and behind.
--- pass 30: lower the floating cards clear of the town beam board at spawn
+-- pass 31: lower the floating cards clear of the town beam board at spawn
 local OFFSETS = {
 	[1] = CFrame.new(3.8, 0.9, 4.4),
 	[2] = CFrame.new(5.0, 0.7, 6.6),
