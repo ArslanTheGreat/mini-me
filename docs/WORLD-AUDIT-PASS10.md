@@ -39,3 +39,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round04.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: FallSave root type guard; pass 7 round 4 only guarded non-finite positions and pass 5 round 16 only guarded connection leaks.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - HoleGrid excludes its own new slabs from the ground ray
+
+- **Fault / gap:** `GRID_RAY` had no exclude filter. Once `slabAt` placed the first 12 x 12 slab its top sat 4 studs under the next grid ray, so `hit.Distance < 10` skipped every neighbouring hole and the grid left most of the surface route unfilled.
+- **Fix:** `floorParams` sets `FilterType = Exclude`; `start` excludes the new `HG_HoleGrid` folder and `slabAt` excludes its parent folder before the ray, in BETA and map HoleGrid while keeping the map-key early return.
+- **Test:** `scripts/test/test_world_pass10_round05.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: HoleGrid own-slab ray block; pass 7 round 5 only fixed walkOnly setting started.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

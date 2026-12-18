@@ -17,6 +17,7 @@ local function floorParams(): RaycastParams
 	local params = RaycastParams.new()
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
+	params.FilterType = Enum.RaycastFilterType.Exclude
 	return params
 end
 
@@ -29,6 +30,7 @@ local function insideMine(at: Vector3): boolean
 end
 
 local function slabAt(at: Vector3, parent, folderName: string)
+	GRID_RAY.FilterDescendantsInstances = { parent }
 	local hit = workspace:Raycast(at + Vector3.new(0, 4, 0), Vector3.new(0, -16, 0), GRID_RAY)
 	if hit and hit.Distance < 10 then
 		return false
@@ -69,6 +71,7 @@ function HoleGrid.start(walkOnly: boolean?)
 	folder.Parent = workspace
 	local filled = 0
 	local holes = {}
+	GRID_RAY.FilterDescendantsInstances = { folder }
 	for _, r in ipairs(REGIONS) do
 		local made = 0
 		for x = r.x0, r.x1, 4 do
