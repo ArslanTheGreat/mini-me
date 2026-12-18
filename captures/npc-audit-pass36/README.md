@@ -1,0 +1,7 @@
+# NPC audit pass 36 proofs (TEST ONLY)
+
+20 fresh guard rounds on TalkBox, NpcTalk, People, TownFolk and DeepWell, in byte-identical BETA and map copies. TEST ONLY, 0 Studio Play frames.
+This cycle was briefed as pass 28 on `7c6b41dc7`; origin concurrently closed NPC passes 28 (`78e58e0d1`/`ed016a74f`), 29 (`6cce3f1a6`/`5074026ce`), 30 (`b38ed27ff`/`1ac391e5c`), 31 (`a7890987f`/`05f4b9d81`), 32 (`7088b1fd1`/`36ea46e45`), 33 (`c7025ce9c`/`1393250fb`) and 34 (`d91df526d`/`4152d994a`). This cycle renumbered in `8643c197b`, `9c5e5f189`, `f035c0c5d`, `185120677`, `fadae91f5` and `12bdc8cf5`, so all origin passes stayed untouched.
+Each `round-NN/` holds `report.md`, `evidence.json` and `checks.log` (before-fix fail, after-fix pass, regression summary).
+Root logs: `failing-first.log` (all 20 tests on baseline 7c6b41dc7: Ran 20 tests in 0.177s, FAILED (failures=20)), `failing-first-rounds.log`, `focused-pass36.log`, `focused-pass30-origin.log`..`focused-pass34-origin.log`, `all-npc-tests.log` (712 OK, skipped 12 with the real Luau binary in the worktree on final merged tree `0ec86e942`), `count-mirror.log` (mirror 8018), `board-tests.log` (`Ran 69 tests OK (skipped=27)`), `proof-ledger.log` (4549 TEST ONLY rows) and `queue-check.log` (QUEUE OK).
+Real Studio Play proof on TahaLaptop is still owed; one real proof is enough. The main BETA map mine was not edited, tested, inspected or walked.

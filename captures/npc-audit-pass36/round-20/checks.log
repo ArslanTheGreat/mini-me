@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_round20_guard (scripts.test.test_npc_pass36_round20.NpcPass36Round20.test_round20_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass36-wt\scripts\test\test_npc_pass36_round20.py", line 18, in test_round20_guard
+    self.assertIn('pcall(function() model.Name = "Girl_" .. girl.id end)', flat, path)
+AssertionError: 'pcall(function() model.Name = "Girl_" .. girl.id end)' not found in 'local function buildGirl(girl): Model? if type(girl) ~= "table" or type(girl.id) ~= "string" then return nil end local look = GIRL_LOOK[girl.id] or {} local trait = GIRL_TRAITS[girl.id] or {} local girlLines = { girl.line } if type(girlLines[1]) ~= "string" then girlLines[1] = "" end if type(girl.line2) == "string" then table.insert(girlLines, girl.line2) end if type(girl.line3) == "string" then table.insert(girlLines, girl.line3) end local model = People.build({ id = girl.id, name = girl.name, role = "girl", area = "deepwell", face = trait.face or "round", skin = trait.skin or Color3.fromRGB(232, 196, 168), shirt = girl.accent, trousers = Color3.fromRGB(48, 52, 66), shirtId = look.shirtId, pantsId = look.pantsId, hair = if girl.id == "miner" then Color3.fromRGB(96, 60, 36) else Color3.fromRGB(38, 32, 40), hairStyle = if girl.id == "miner" then "short" else "long", hat = if girl.id == "miner" then "cap" else "none", hatColour = Color3.fromRGB(240, 196, 70), height = trait.height or (if girl.id == "miner" then 0.98 else 1.06), width = trait.width or 0.94, accent = girl.accent, lines = girlLines, }) if not model then return nil end model.Name = "Girl_" .. girl.id local girlName = if type(girl.name) == "string" and girl.name ~= "" then girl.name else girl.id local girlLine = if type(girl.line) == "string" then girl.line else "" local girlRole = if type(girl.role) == "string" then girl.role else "" model:SetAttribute("GirlId", girl.id) model:SetAttribute("GirlName", girlName) model:SetAttribute("GirlLine", girlLine) model:SetAttribute("GirlRole", girlRole) return model end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass36-wt\projects\hidden-gems-beta\src\server\DeepWell.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.064s
+
+OK
+
+REGRESSION:
+sssssssssssssss........................................................................................................................................................................................................sss.....sssssss..sss....................ssssssssss..s.....s.s.sssssss.ssss.ss...sssssssssssssssss.......................................................................................................ssssss...s.ssssss...s..ssssss...sss...sssssss.s....sssssss..sss.ssssss..ssssssssssssssss.s.ssss.ss.s.ssssssssssssssss.ssssssssssssss....................
+----------------------------------------------------------------------
+Ran 567 tests in 2.205s
+
+OK (skipped=172)
