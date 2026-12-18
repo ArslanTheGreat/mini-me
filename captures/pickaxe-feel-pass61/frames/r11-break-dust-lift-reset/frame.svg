@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340">
+  <rect width="1100" height="340" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R11 breaking blow: dust rises with breakDustLift and resets after fading</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">breakDustLift 0.10 was in CONFIG but unused; now lifts the puff start. Pooled dust parts reset to PARK and 0.22 size after the fade.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before - drift only, parked after fade</text>
+            <ellipse cx="150" cy="150" rx="70" ry="14" fill="#1a1612" opacity="0.4"/>
+      <g fill="#968a7a" opacity="0.72">
+        <circle cx="84" cy="112" r="13"/><circle cx="122" cy="96" r="12"/>
+        <circle cx="198" cy="98" r="13"/><circle cx="234" cy="114" r="12"/>
+      </g>
+      <text x="60" y="186">stays at drifted point, invisible</text>
+      <text x="12" y="198" fill="#9aa4b2">pooled puff never returned to PARK</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after - lift 0.10 and reset</text>
+            <ellipse cx="150" cy="150" rx="70" ry="14" fill="#1a1612" opacity="0.4"/>
+      <g fill="#968a7a" opacity="0.78">
+        <circle cx="80" cy="92" r="13"/><circle cx="120" cy="72" r="12"/>
+        <circle cx="200" cy="74" r="13"/><circle cx="240" cy="94" r="12"/>
+      </g>
+      <path d="M70 104 L70 84 M120 84 L120 64 M200 86 L200 66 M250 106 L250 86"
+            stroke="#ffd27a" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="48" y="186">raise 0.10, then PARK + size 0.22</text>
+      <text x="12" y="198" fill="#9aa4b2">puff.CFrame += Vector3.new(0, lift, 0); reset on delay</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Puffs rise a touch before drifting out.</text>
+      <text x="18" y="86">Fade still ends at 0.42 s.</text>
+      <text x="18" y="108">Pooled part resets at 0, -500, 0 and size 0.22.</text>
+      <text x="18" y="130">No extra parts created.</text>
+      <text x="12" y="198" fill="#9aa4b2">break dust lifts, then the pooled part cleanly resets</text>
+    </g>
+<text x="24" y="320" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: on the breaking blow the dust puffs lift a little before drifting out, then the pooled parts reset out of sight.</text>  </g>
+</svg>

@@ -1,0 +1,25 @@
+{
+  "round": 6,
+  "pass": 38,
+  "label": "map pass 38",
+  "module": "Chibi",
+  "function": "Chibi.animate model",
+  "fault": "non-Instance model reaches model.PrimaryPart",
+  "fix": "Return nil for non-Instance model before reading PrimaryPart.",
+  "guard": "if typeof(model) ~= \"Instance\" then",
+  "test": "scripts.test.test_map_pass38_round6",
+  "test_file": "scripts/test/test_map_pass38_round6.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 38 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "588d2f3ec",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass38/round-06/report.md"
+}

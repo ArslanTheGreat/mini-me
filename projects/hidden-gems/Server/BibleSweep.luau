@@ -377,6 +377,9 @@ end
 local RIM_STYLE = { fill = 1, outline = 0.1 }
 
 local function addRim(instance: Instance, colour: Color3): boolean
+	if typeof(instance) ~= "Instance" then
+		return false
+	end
 	if instance:FindFirstChild("Rim") or instance:FindFirstChild("BibleRim") then
 		return false
 	end

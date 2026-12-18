@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340">
+  <rect width="1100" height="340" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R09 seam weak spot: shine grows a little on each later hit</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">weakSpotGrow 0.05 scales the pooled HG_HitWeakSpot from hit 2 onward (cap +20%); hides on the breaking blow.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before - same size every hit</text>
+            <circle cx="60" cy="118" r="9" fill="#fffbe6" opacity="0.95"/>
+      <text x="56" y="156">hit 2</text>
+      <circle cx="160" cy="118" r="9" fill="#fffbe6" opacity="0.95"/>
+      <text x="156" y="156">hit 3</text>
+      <circle cx="260" cy="118" r="9" fill="#fffbe6" opacity="0.95"/>
+      <text x="256" y="156">hit 4</text>
+      <text x="12" y="198" fill="#9aa4b2">size 0.34 ball never changed</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after - slight grow per hit</text>
+            <path d="M40 170 H300" stroke="#5d6b80" stroke-dasharray="4 4"/>
+      <circle cx="60" cy="130" r="8" fill="#fffbe6" opacity="0.95"/>
+      <text x="48" y="188">hit 2</text>
+      <circle cx="160" cy="126" r="10" fill="#fff8d8" opacity="0.95"/>
+      <text x="148" y="188">hit 3</text>
+      <circle cx="260" cy="122" r="12" fill="#fff4c8" opacity="0.95"/>
+      <text x="248" y="188">hit 4</text>
+      <text x="12" y="198" fill="#9aa4b2">size * 0.65 * grow -> size * 1.35 * grow</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">First hit still shows no shine.</text>
+      <text x="18" y="86">Grow caps at +20% (4 later hits).</text>
+      <text x="18" y="108">Hides on the breaking blow; visual only.</text>
+      <text x="18" y="130">No seam health or damage change.</text>
+      <text x="12" y="198" fill="#9aa4b2">weak spot grows stronger toward the break, then hides</text>
+    </g>
+<text x="24" y="320" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: the white-warm weak spot is a little larger on each later hit and disappears on the breaking blow.</text>  </g>
+</svg>

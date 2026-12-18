@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340">
+  <rect width="1100" height="340" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R01 idle shoulder rest: slow pick-head tilt (PickaxeCarry.feelPose)</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">IDLE_REST_TILT 0.006 at 0.330 Hz adds a slow headBack tilt on top of roll/nod/twist/sway/breathe/drift/pulse; guard keeps bad config finite.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 61 - head only rolls/nods</text>
+            <path d="M60 130 Q120 100 200 120 Q260 134 300 118" fill="none" stroke="#5d6b80" stroke-width="3" stroke-dasharray="4 4"/>
+      <circle cx="180" cy="112" r="7" fill="#8a94a3"/>
+            <line x1="40" y1="122" x2="140" y2="122" stroke="#5d6b80" stroke-width="4"/>
+      <line x1="140" y1="122" x2="140" y2="126" stroke="#5d6b80" stroke-width="4"/>
+      <g transform="translate(140 126) rotate(0 0 20)">
+        <line x1="-90" y1="20" x2="70" y2="20" stroke="#c8c2b4" stroke-width="7" stroke-linecap="round"/>
+        <path d="M-112 20 Q-88 8 -68 20"
+              fill="none" stroke="#ffd27a" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="70" cy="20" r="7" fill="#a8794a"/>
+        <line x1="96" y1="20" x2="96" y2="20" stroke="#ffd27a" stroke-width="1"/>
+      </g>
+
+      <text x="12" y="198" fill="#9aa4b2">no slow tilt on headBack in idle</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 61 - slow tilt</text>
+            <path d="M40 130 Q120 100 200 120 Q260 134 300 118" fill="none" stroke="#5d6b80" stroke-width="3" stroke-dasharray="4 4"/>
+      <path d="M60 96 Q120 70 200 88 Q260 100 300 92" fill="none" stroke="#ffd27a" stroke-width="3"/>
+      <circle cx="180" cy="84" r="8" fill="#ffd27a"/>
+            <line x1="198" y1="104" x2="198" y2="84" stroke="#ffd27a" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="40" y1="122" x2="140" y2="122" stroke="#5d6b80" stroke-width="4"/>
+      <line x1="140" y1="122" x2="140" y2="126" stroke="#5d6b80" stroke-width="4"/>
+      <g transform="translate(140 126) rotate(0 0 20)">
+        <line x1="-90" y1="20" x2="70" y2="20" stroke="#c8c2b4" stroke-width="7" stroke-linecap="round"/>
+        <path d="M-112 34 Q-88 22 -68 34"
+              fill="none" stroke="#ffd27a" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="70" cy="20" r="7" fill="#a8794a"/>
+        <line x1="96" y1="20" x2="96" y2="20" stroke="#ffd27a" stroke-width="1"/>
+      </g>
+
+      <text x="12" y="198" fill="#9aa4b2">headBack = headBack + sin(t*0.33)*0.006</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Pickaxe stays on the right shoulder.</text>
+      <text x="18" y="86">Shaft stays right of the head block (x &gt; 1).</text>
+      <text x="18" y="108">Hand stays on the grip line.</text>
+      <text x="18" y="130">R6 Right Shoulder.C0 only; no Transform, no R15.</text>
+      <text x="18" y="152">Motion is subtle: 0.006 rad, not a float.</text>
+      <text x="12" y="198" fill="#9aa4b2">subtle slow head tilt, no drift off shoulder</text>
+    </g>
+<text x="24" y="320" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: subtle slow head tilt; pickaxe never leaves the shoulder and the hand stays on the grip.</text>  </g>
+</svg>

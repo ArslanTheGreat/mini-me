@@ -1,0 +1,10 @@
+{
+ "pass": 20,
+ "round": 2,
+ "kind": "TEST ONLY",
+ "commit": "7eed7c328",
+ "test": "scripts/test/test_world_pass20_round02.py",
+ "fix": {
+  "TreeSpots.spotsFor Filtered markers by any owner value, so a non-string owner walked every marker for no result.": "TreeSpots.spotsFor Returns an empty table unless owner is a string."
+ }
+}

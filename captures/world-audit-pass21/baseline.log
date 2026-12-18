@@ -1,0 +1,165 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round01.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round01.py", line 16, in test_guard
+    self.assertIn('if typeof(cf) ~= "CFrame" then', body, str(p))
+AssertionError: 'if typeof(cf) ~= "CFrame" then' not found in 'local function bucket(cf, s)\n\tcyl("Bucket", cf * CFrame.new(0, 0.4, 0), 0.4, 0.7, C.timber, M.WoodPlanks, false)\n\tbx("Bucket handle", cf * CFrame.new(0, 0.8, 0), Vector3.new(0.7, 0.06, 0.06), C.iron, M.Metal, false)\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round02.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round02.py", line 16, in test_guard
+    self.assertIn('if typeof(cf) ~= "CFrame" then', body, str(p))
+AssertionError: 'if typeof(cf) ~= "CFrame" then' not found in 'local function broom(cf, s)\n\tbx("Broom stick", cf * CFrame.new(0, 0.9, 0) * CFrame.Angles(0, 0, math.rad(8)), Vector3.new(0.1, 1.9, 0.1), C.timber, M.Wood, false)\n\tbx("Broom head", cf * CFrame.new(0.15, 0.1, 0), Vector3.new(0.4, 0.6, 0.7), C.cloth, M.Fabric, false)\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round03.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round03.py", line 16, in test_guard
+    self.assertIn('if typeof(cf) ~= "CFrame" then', body, str(p))
+AssertionError: 'if typeof(cf) ~= "CFrame" then' not found in 'local function stump(cf, s)\n\tcyl("Stump", cf * CFrame.new(0, 0.4, 0), 0.7, 0.8, C.beam, M.Wood, true)\n\tbx("Axe handle", cf * CFrame.new(0.1, 0.95, 0) * CFrame.Angles(math.rad(18), 0, math.rad(14)), Vector3.new(0.1, 1.2, 0.1), C.timberPale, M.Wood, false)\n\tbx("Axe head", cf * CFrame.new(0.22, 1.5, 0) * CFrame.Angles(0, 0, math.rad(14)), Vector3.new(0.3, 0.35, 0.12), C.iron, M.Metal, false)\n\tbx("Chop chips", cf * CFrame.new(0.8, 0.06, 0.4), Vector3.new(0.3, 0.06, 0.12), C.timberPale, M.Wood, false)\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round04.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round04.py", line 16, in test_guard
+    self.assertIn('if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then', body, str(p))
+AssertionError: 'if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then' not found in 'local function slateStack(cf, s)\n\tfor i = 1, 4 do\n\t\tbx("Slate stack", cf * CFrame.new((i % 2) * 0.12, i * 0.12, 0) * CFrame.Angles(0, math.rad((s + i * 9) % 14 - 7), 0),\n\t\t\tVector3.new(1.8 - i * 0.1, 0.1, 1.2), C.slate, M.Slate, false)\n\tend\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round05.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round05.py", line 16, in test_guard
+    self.assertIn('if typeof(cf) ~= "CFrame" then', body, str(p))
+AssertionError: 'if typeof(cf) ~= "CFrame" then' not found in 'local function ledger(cf, s)\n\tbx("Ledger stand", cf * CFrame.new(0, 0.7, 0), Vector3.new(0.16, 1.4, 0.16), C.beam, M.Wood, true)\n\tbx("Ledger board", cf * CFrame.new(0, 1.45, 0) * CFrame.Angles(math.rad(-18), 0, 0), Vector3.new(1.0, 0.08, 0.7), C.timberPale, M.WoodPlanks, false)\n\tbx("Ledger page", cf * CFrame.new(0, 1.5, 0) * CFrame.Angles(math.rad(-18), 0, 0), Vector3.new(0.85, 0.03, 0.6), Color3.fromRGB(226, 216, 196), M.SmoothPlastic, false)\n\t_ = s\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round06.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round06.py", line 16, in test_guard
+    self.assertIn('if typeof(cf) ~= "CFrame" then', body, str(p))
+AssertionError: 'if typeof(cf) ~= "CFrame" then' not found in 'local function queueRail(cf, s)\n\tfor i = 0, 3 do\n\t\tbx("Queue rail post", cf * CFrame.new(0, 0.9, i * 2.2), Vector3.new(0.18, 1.8, 0.18), C.beam, M.Wood, true)\n\tend\n\tbx("Queue rail", cf * CFrame.new(0, 1.7, 3.3), Vector3.new(0.16, 0.16, 6.8), C.timberDark, M.Wood, true)\n\t_ = s\nend\n\n-- ---------------------------------------------------------------- mine pieces\nlocal function mineCart(cf, s)\n\tbx("Mine cart bed", cf * CFrame.new(0, 0.9, 0), Vector3.new(2.0, 0.9, 1.3), C.iron, M.CorrodedMetal, true)\n\tbx("Mine cart load", cf * CFrame.new(0, 1.4, 0), Vector3.new(1.7, 0.4, 1.0), C.stone, M.Slate, false)\n\tfor _, ox in ipairs({ -0.7, 0.7 }) do\n\t\tcyl("Cart wheel", cf * CFrame.new(ox, 0.4, 0) * CFrame.Angles(0, 0, math.rad(90)), 0.4, 0.16, C.iron, M.Metal, true)\n\tend\n\t_ = s\nend\n\nlocal function mineRail(cf, s)\n\tfor i = 0, 5 do\n\t\tbx("Mine rail", cf * CFrame.new(0, 0.1, i * 2.4 - 6), Vector3.new(0.14, 0.14, 2.4), C.rust, M.CorrodedMetal, false)\n\tend\n\tfor i = 0, 2 do\n\t\tbx("Rail sleeper", cf * CFrame.new(0, 0.02, i * 4.0 - 4), Vector3.new(2.0, 0.1, 0.4), C.beam, M.Wood, false)\n\tend\n\t_ = s\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round07.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round07.py", line 16, in test_guard
+    self.assertIn('if typeof(cf) ~= "CFrame" then', body, str(p))
+AssertionError: 'if typeof(cf) ~= "CFrame" then' not found in 'local function timberProp(cf, s)\n\tbx("Timber prop", cf * CFrame.new(0, 1.6, 0), Vector3.new(0.5, 3.2, 0.5), C.beam, M.Wood, true)\n\tbx("Timber cap", cf * CFrame.new(0, 3.3, 0), Vector3.new(0.8, 0.3, 0.8), C.timberDark, M.Wood, false)\n\tbx("Prop wedge", cf * CFrame.new(0.3, 0.2, 0) * CFrame.Angles(0, 0, math.rad(12)), Vector3.new(0.4, 0.4, 0.4), C.timberPale, M.Wood, false)\n\t_ = s\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round08.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round08.py", line 16, in test_guard
+    self.assertIn('if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then', body, str(p))
+AssertionError: 'if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then' not found in 'local function packWall(cf, s)\n\tfor i = 1, 5 do\n\t\tbx("Pack stone", cf * CFrame.new((i % 3) * 1.2 - 1.2, math.floor((i - 1) / 3) * 1.0 + 0.5, 0) * CFrame.Angles(0, math.rad((s + i * 23) % 30 - 15), 0),\n\t\t\tVector3.new(1.3, 1.0, 1.6), (i % 2 == 0) and C.stone or C.stonePale, M.Slate, true)\n\tend\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round09.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round09.py", line 16, in test_guard
+    self.assertIn('if typeof(cf) ~= "CFrame" then', body, str(p))
+AssertionError: 'if typeof(cf) ~= "CFrame" then' not found in 'local function ladder(cf, s)\n\tfor _, ox in ipairs({ -0.4, 0.4 }) do\n\t\tbx("Ladder rail", cf * CFrame.new(ox, 2.0, 0), Vector3.new(0.12, 4.0, 0.12), C.timberPale, M.Wood, false)\n\tend\n\tfor i = 1, 6 do\n\t\tbx("Ladder rung", cf * CFrame.new(0, i * 0.6, 0), Vector3.new(0.9, 0.1, 0.1), C.timber, M.Wood, false)\n\tend\n\t_ = s\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round10.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round10.py", line 16, in test_guard
+    self.assertIn('if typeof(cf) ~= "CFrame" then', body, str(p))
+AssertionError: 'if typeof(cf) ~= "CFrame" then' not found in 'local function winch(cf, s)\n\tbx("Winch frame", cf * CFrame.new(0, 1.2, 0), Vector3.new(1.6, 0.2, 1.0), C.beam, M.Wood, true)\n\tcyl("Winch drum", cf * CFrame.new(0, 1.5, 0) * CFrame.Angles(0, 0, math.rad(90)), 0.35, 1.4, C.timberDark, M.Wood, true)\n\tbx("Winch handle", cf * CFrame.new(0.9, 1.5, 0.4) * CFrame.Angles(0, math.rad(20), 0), Vector3.new(0.1, 1.0, 0.1), C.iron, M.Metal, false)\n\tbx("Winch rope", cf * CFrame.new(0, 2.6, 0), Vector3.new(0.06, 2.4, 0.06), C.cloth, M.Fabric, false)\n\t_ = s\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round11.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round11.py", line 16, in test_guard
+    self.assertIn('if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then', body, str(p))
+AssertionError: 'if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then' not found in 'local function stoneGrades(cf, s)\n\tfor i = 1, 6 do\n\t\tbx("Graded stone", cf * CFrame.new((i % 3) * 0.7 - 0.7, 0.2 + math.floor((i - 1) / 3) * 0.35, (i % 2) * 0.6 - 0.3)\n\t\t\t* CFrame.Angles(0, math.rad(s + i * 37), math.rad((i % 5) - 2)), Vector3.new(0.6, 0.35, 0.5),\n\t\t\t(i % 2 == 0) and C.stone or C.stonePale, M.Slate, false)\n\tend\n\tbx("Grade marker", cf * CFrame.new(0, 0.85, 0), Vector3.new(0.5, 0.1, 0.35), C.timberPale, M.WoodPlanks, false)\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round12.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round12.py", line 16, in test_guard
+    self.assertIn('if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then', body, str(p))
+AssertionError: 'if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then' not found in 'local function bootTrack(cf, s)\n\tfor i = 1, 6 do\n\t\tbx("Boot print", cf * CFrame.new((i % 2) * 0.4 - 0.2, 0.03, i * 0.9) * CFrame.Angles(0, math.rad((s + i * 11) % 20 - 10), 0),\n\t\t\tVector3.new(0.3, 0.03, 0.55), Color3.fromRGB(70, 62, 54), M.SmoothPlastic, false)\n\tend\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round13.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round13.py", line 16, in test_guard
+    self.assertIn('if typeof(cf) ~= "CFrame" then', body, str(p))
+AssertionError: 'if typeof(cf) ~= "CFrame" then' not found in 'local function canaryLamp(cf, s)\n\tbx("Lamp hook", cf * CFrame.new(0, 2.1, 0), Vector3.new(0.1, 0.4, 0.1), C.iron, M.Metal, false)\n\tbx("Canary cage", cf * CFrame.new(0, 1.6, 0), Vector3.new(0.45, 0.6, 0.45), C.iron, M.CorrodedMetal, false)\n\tbx("Cage lamp", cf * CFrame.new(0, 1.6, 0), Vector3.new(0.25, 0.35, 0.25), C.core, M.Neon, false)\n\t_ = s\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round14.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round14.py", line 16, in test_guard
+    self.assertIn('if typeof(cf) ~= "CFrame" then', body, str(p))
+AssertionError: 'if typeof(cf) ~= "CFrame" then' not found in 'local function pulleyBasket(cf, s)\n\tbx("Pulley arm", cf * CFrame.new(0, 3.0, 0), Vector3.new(1.4, 0.16, 0.16), C.beam, M.Wood, false)\n\tcyl("Pulley wheel", cf * CFrame.new(0.6, 2.8, 0) * CFrame.Angles(0, 0, math.rad(90)), 0.25, 0.12, C.timberDark, M.Wood, false)\n\tbx("Pulley rope", cf * CFrame.new(0.6, 1.9, 0), Vector3.new(0.05, 1.8, 0.05), C.cloth, M.Fabric, false)\n\tbx("Basket", cf * CFrame.new(0.6, 0.8, 0), Vector3.new(0.9, 0.7, 0.9), C.timberPale, M.WoodPlanks, false)\n\tbx("Basket rim", cf * CFrame.new(0.6, 1.15, 0), Vector3.new(1.0, 0.1, 1.0), C.timber, M.Wood, false)\n\t_ = s\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round15.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round15.py", line 16, in test_guard
+    self.assertIn('if typeof(cf) ~= "CFrame" then', body, str(p))
+AssertionError: 'if typeof(cf) ~= "CFrame" then' not found in 'local function lookoutSeat(cf, s)\n\tbx("Seat plank", cf * CFrame.new(0, 0.5, 0), Vector3.new(1.8, 0.16, 0.7), C.timberPale, M.WoodPlanks, true)\n\tbx("Seat leg", cf * CFrame.new(-0.7, 0.25, 0), Vector3.new(0.18, 0.5, 0.6), C.beam, M.Wood, true)\n\tbx("Seat leg", cf * CFrame.new(0.7, 0.25, 0), Vector3.new(0.18, 0.5, 0.6), C.beam, M.Wood, true)\n\t_ = s\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round16.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round16.py", line 16, in test_guard
+    self.assertIn('if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(folder) ~= "Instance"', body, str(p))
+AssertionError: 'if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(folder) ~= "Instance"' not found in 'local function part(name, cf, size, colour, material, collide)\n\tlocal p = Instance.new("Part")\n\tp.Name = name\n\tp.Anchored = true\n\tp.CanCollide = collide and true or false\n\tp.CanQuery = false\n\tp.CanTouch = false\n\tp.CastShadow = true\n\tp.CFrame = cf\n\tp.Size = size\n\tp.Color = colour\n\tp.Material = material or M.Wood\n\tp.Parent = folder\n\tadded += 1\n\treturn p\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/VaultDress.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round17.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round17.py", line 16, in test_guard
+    self.assertIn('if type(word) ~= "string" then', body, str(p))
+AssertionError: 'if type(word) ~= "string" then' not found in 'local function has(name: string, ...): boolean\n\tif type(name) ~= "string" then\n\t\treturn false\n\tend\n\tlocal low = name:lower()\n\tfor _, word in ipairs({ ... }) do\n\t\tif low:find(word, 1, true) then\n\t\t\treturn true\n\t\tend\n\tend\n\treturn false\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/ToyPalette.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round18.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round18.py", line 16, in test_guard
+    self.assertIn('or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z', body, str(p))
+AssertionError: 'or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z' not found in 'local function _corral(parent: Instance, name: string, size: Vector3, at: Vector3, colour: Color3, material: Enum.Material)\n\tif typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(at) ~= "Vector3" or typeof(colour) ~= "Color3" or typeof(material) ~= "EnumItem" then\n\t\treturn nil\n\tend\n\tlocal p = Instance.new("Part")\n\tp.Name = name\n\tp.Anchored = true\n\tp.Size = size\n\tp.Position = at\n\tp.Color = colour\n\tp.Material = material\n\tp.TopSurface = Enum.SurfaceType.Smooth\n\tp.BottomSurface = Enum.SurfaceType.Smooth\n\tp.Parent = parent\n\treturn p\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/TravelDoors.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round19.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round19.py", line 16, in test_guard
+    self.assertIn('cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z', body, str(p))
+AssertionError: 'cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z' not found in 'local function freeAt(cf, size, tolerance)\n\tif typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or (tolerance ~= nil and (type(tolerance) ~= "number" or tolerance ~= tolerance or math.abs(tolerance) == math.huge)) then\n\t\treturn false, 0\n\tend\n\tlocal params = OverlapParams.new()\n\tparams.FilterType = Enum.RaycastFilterType.Exclude\n\tparams.FilterDescendantsInstances = { root }\n\tparams.MaxParts = 4\n\tlocal parts = workspace:GetPartBoundsInBox(cf, size, params)\n\tlocal blocked = 0\n\tfor _, p in ipairs(parts) do\n\t\tif p:IsA("BasePart") and not p:FindFirstAncestorOfClass("Model") then\n\t\t\tblocked += 1\n\t\tend\n\tend\n\treturn blocked <= (tolerance or 0), blocked\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/RusticLook.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass21_round20.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass21_round20.py", line 16, in test_guard
+    self.assertIn('if type(x) ~= "number" or type(z) ~= "number" or (top ~= nil and type(top) ~= "number") or (size ~= nil and typeof(size) ~= "Vector3")', body, str(p))
+AssertionError: 'if type(x) ~= "number" or type(z) ~= "number" or (top ~= nil and type(top) ~= "number") or (size ~= nil and typeof(size) ~= "Vector3")' not found in 'local function clearPlace(x, z, top, size)\n\tlocal y = groundAt(x, z, top or 60)\n\tif not y then\n\t\treturn nil\n\tend\n\tlocal cf = CFrame.new(x, y, z)\n\tif not clearOfPads(cf.Position, 6) then\n\t\treturn nil\n\tend\n\tif not freeAt(cf + Vector3.new(0, (size and size.Y or 4) / 2, 0), size or Vector3.new(4, 4, 4), 1) then\n\t\treturn nil\n\tend\n\treturn cf\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/RusticLook.luau
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.005s
+
+FAILED (failures=20)

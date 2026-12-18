@@ -1,0 +1,10 @@
+{
+ "pass": 20,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "7eed7c328",
+ "test": "scripts/test/test_world_pass20_round16.py",
+ "fix": {
+  "Clutter.carvedSign Multiplied cf with no guard, so a non-CFrame errored the sign build.": "Clutter.carvedSign Returns unless cf is a CFrame."
+ }
+}

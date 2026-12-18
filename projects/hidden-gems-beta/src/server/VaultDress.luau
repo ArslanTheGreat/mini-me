@@ -36,6 +36,9 @@ local function attrNumber(model: Instance?, name: string, fallback: number): num
 end
 
 local function part(name, cf, size, colour, material, collide)
+	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(folder) ~= "Instance" or cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -77,6 +80,9 @@ function Vault.start()
 	floorY = attrNumber(vaultTier, "FloorY", floorY)
 	local seams = {}
 	local function gather(inst)
+		if typeof(inst) ~= "Instance" then
+			return
+		end
 		for _, d in ipairs(inst:GetDescendants()) do
 			if d:IsA("BasePart") then
 				table.insert(seams, d)

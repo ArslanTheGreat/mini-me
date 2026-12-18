@@ -149,7 +149,7 @@ local rifts = {}
 
 -- ---------------------------------------------------------------- the build
 local function _corral(parent: Instance, name: string, size: Vector3, at: Vector3, colour: Color3, material: Enum.Material)
-	if typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(at) ~= "Vector3" or typeof(colour) ~= "Color3" or typeof(material) ~= "EnumItem" then
+	if typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(at) ~= "Vector3" or typeof(colour) ~= "Color3" or typeof(material) ~= "EnumItem" or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
 		return nil
 	end
 	local p = Instance.new("Part")
@@ -674,6 +674,9 @@ local function finish(player: Player, door, reason: string, token: number?)
 	if typeof(player) ~= "Instance" or type(door) ~= "table" or type(reason) ~= "string" then
 		return
 	end
+	if type(door.name) ~= "string" or type(Places[door.key]) ~= "number" then
+		return
+	end
 	if token and tokens[player] ~= token then
 		return
 	end
@@ -689,6 +692,9 @@ local attempt
 
 local function succeed(player: Player, door, token: number?)
 	if typeof(player) ~= "Instance" or type(door) ~= "table" then
+		return
+	end
+	if type(door.name) ~= "string" or type(Places[door.key]) ~= "number" then
 		return
 	end
 	local myToken = token or tokens[player]
@@ -709,6 +715,9 @@ end
 
 function attempt(player: Player, door, count: number, options: TeleportOptions?, token: number?)
 	if typeof(player) ~= "Instance" or type(door) ~= "table" then
+		return
+	end
+	if type(door.key) ~= "string" or type(Places[door.key]) ~= "number" then
 		return
 	end
 	local myToken = token or tokens[player]

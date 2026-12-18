@@ -420,9 +420,10 @@ local function build()
 			limit.Parent = row
 			rows[index] = row
 		end)
-		if not okRow then
-			rows[index] = nil
-		end
+		-- Pass 33 round 19: guard the whole row cleanup branch inside pcall.
+		pcall(function()
+			if not okRow then rows[index] = nil end
+		end)
 	end
 
 	-- the one shared close button, 100 x 26, top right, 6 px inside
@@ -769,7 +770,11 @@ local function watch()
 		return
 	end
 	-- the walk stays stopped while the box is up, even if something else writes the humanoid
-	local hum = humanoid()
+	-- Pass 34 round 18: guard the humanoid call inside pcall.
+	local okHum, hum = pcall(humanoid)
+	if not okHum then
+		hum = nil
+	end
 	if savedHumanoid and savedHumanoid ~= hum then
 		-- A new body owns its own walk speed; close the old life's talk instead of freezing the new rig.
 		TalkBox.hide()
@@ -796,7 +801,10 @@ local function watch()
 		end)
 	end
 	-- Pass 21 round 19: re-place the open box when the viewport changes.
-	place()
+	-- Pass 34 round 19: guard the place call inside pcall.
+	pcall(function()
+		place()
+	end)
 	local vp = viewport()
 	-- Pass 17 round 13: guard the layout calls inside pcall so corrupt layout data cannot error the watch loop.
 	local okLayout, mine, bar, guide, bag = pcall(function()
@@ -850,7 +858,10 @@ local okHeartbeat = pcall(function()
 end)
 
 player:SetAttribute("HG_TalkAt", os.clock())
-print(string.format("[TalkBox] ready: %d short lines of %d letters at most, %d px text, one shared close",
-	MAX_LINES, MAX_LINE, TEXT))
+-- Pass 34 round 20: guard the ready log print inside pcall.
+pcall(function()
+	print(string.format("[TalkBox] ready: %d short lines of %d letters at most, %d px text, one shared close",
+		MAX_LINES, MAX_LINE, TEXT))
+end)
 return TalkBox
 

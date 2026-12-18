@@ -611,3 +611,31 @@ swing frames, VFX timings or sound values.
   pins and guard strings only. The shoulder-rest pulse/push/lift/side/head, slash crest/rise/
   tail heat, moving weak-spot shine, break dust puff and height-then-width shade collapse
   still need a real Studio Play check on TahaLaptop.
+
+### Pass 61 research fit: clearer weak spot, slash readability, weight and grounded break
+
+- The Forge Critical Mining notes already cited in pass 60 (white glowing spot or shiny crack
+  markings, active mining only, relocates after each strike, disappears on a miss or pause)
+  fit the pass 61 weak-spot changes without changing damage rules: the visual spot grows 5% per
+  later hit (cap +20%) and mixes 12% toward the seam/ore hit colour, so it reads as a living
+  target that strengthens toward the break. It stays visual only; seam health, hit points and
+  protected `Pickaxe.luau` are unchanged.
+  <https://allthings.how/how-critical-mining-works-in-the-forge>
+- ParticleFX Studio / FlipFX guidance from passes 54-57 already says a slash should read as an
+  arc with a thin bright core and a fading tail, and that impact should stay under a quarter
+  second. Pass 61 leans on that: `slashCoreWhite = 0.05` cleans the core on dark rock,
+  `slashCenterLift = 0.02` bows the crescent a touch, and `slashTailGlow = 0.05` keeps the tail
+  readable a moment longer; the arc still lasts `slashSeconds = 1.0` and adds no Trail, Aura
+  or Attachment.
+- R6 weight cues from the same research (counter-motion and small settle after landing) fit
+  the carry additions: idle tilt 0.006, walk bend 0.007, run contact nod 0.007, air back 0.010
+  and landing side 0.008, all additive and all still on `Right Shoulder.C0` only.
+- Mytheria rock-break reference (about three frames of break dust, 0.2 s shadow collapse height
+  first then width, hit and break sound together) fits pass 61 round 11 and 12: the existing
+  `breakDustLift = 0.10` is now read so puffs rise, pooled dust parts reset after the fade, and
+  the dark shade sinks 0.06 studs as it collapses height then width over 0.20 s.
+  <https://cobomakesgames.com/blog/rock-break>
+- No new claim or URL is added here; pass 61 is repo-side `TEST ONLY`, 0 Studio Play frames.
+  The frames under `captures/pickaxe-feel-pass61/` are source-based mockups. Live Play look
+  (tier silhouette flags, flat Slate on obsidian/uranium, thin CC0 edge, slash core, weak spot
+  grow/tint, break dust lift and shade drop) still needs a real Studio Play check on TahaLaptop.

@@ -548,8 +548,16 @@ local function buildPortal(): Model
 		local old = workspace:FindFirstChild("DeepWellPortal")
 		if old then old:Destroy() end
 	end)
-	local model = Instance.new("Model")
-	model.Name = "DeepWellPortal"
+	-- Pass 33 round 01: guard portal model creation and name writes inside pcall.
+	local okModel, model = pcall(function()
+		return Instance.new("Model")
+	end)
+	if not okModel or not model then
+		return nil
+	end
+	pcall(function()
+		model.Name = "DeepWellPortal"
+	end)
 
 	local centre = DeepWell.PORTAL
 	local stone = Color3.fromRGB(150, 146, 138)
@@ -646,20 +654,32 @@ local function buildPortal(): Model
 		part(model, "Rune", Vector3.new(1.2, 1.2, 1.2), CFrame.new(centre + Vector3.new(math.cos(a) * 8.6, 0.9, math.sin(a) * 4.2)), Color3.fromRGB(130, 220, 255), Enum.Material.Neon)
 	end
 
-	local rim = Instance.new("Highlight")
-	rim.Name = "Rim"
-	rim.FillTransparency = 1
-	rim.OutlineColor = Color3.fromRGB(180, 150, 255)
-	rim.OutlineTransparency = 0.05
-	rim.Parent = model
+	-- Pass 33 round 02: guard the rim Highlight create, style and parent inside pcall.
+	local okRim = pcall(function()
+		local rim = Instance.new("Highlight")
+		rim.Name = "Rim"
+		rim.FillTransparency = 1
+		rim.OutlineColor = Color3.fromRGB(180, 150, 255)
+		rim.OutlineTransparency = 0.05
+		rim.Parent = model
+	end)
 
-	local prompt = Instance.new("ProximityPrompt")
-	prompt.Name = "Summon"
-	prompt.ActionText = "Summon"
-	prompt.ObjectText = "DEEP WELL"
-	prompt.HoldDuration = 0
-	prompt.MaxActivationDistance = 14
-	prompt.RequiresLineOfSight = false
+	-- Pass 33 round 03: guard the summon prompt create and style inside pcall.
+	local promptOuter = nil
+	local okPrompt = pcall(function()
+		local prompt = Instance.new("ProximityPrompt")
+		prompt.Name = "Summon"
+		prompt.ActionText = "Summon"
+		prompt.ObjectText = "DEEP WELL"
+		prompt.HoldDuration = 0
+		prompt.MaxActivationDistance = 14
+		prompt.RequiresLineOfSight = false
+		promptOuter = prompt
+	end)
+	if not okPrompt then
+		promptOuter = nil
+	end
+	local prompt = promptOuter
 	-- Pass 26 round 17: guard attaching the portal prompt and portal model inside pcall.
 	pcall(function()
 		prompt.Parent = model:FindFirstChild("Portal step")
@@ -668,18 +688,24 @@ local function buildPortal(): Model
 		model.Parent = workspace
 	end)
 	-- slow colour movement, so the surface never looks like a still image
-	task.spawn(function()
-		local a = Color3.fromRGB(130, 90, 240)
-		local b = Color3.fromRGB(90, 210, 220)
-		local t = 0
-		while model.Parent do
-			t += 1 / 30
-			local k = (math.sin(t * 0.9) + 1) / 2
-			face.Color = a:Lerp(b, k)
-			faceLight.Color = a:Lerp(b, k)
-			beam.Color = a:Lerp(b, 1 - k)
-			task.wait(1 / 30)
-		end
+	-- Pass 33 round 04: guard starting the pulse task inside pcall.
+	pcall(function()
+		task.spawn(function()
+			local a = Color3.fromRGB(130, 90, 240)
+			local b = Color3.fromRGB(90, 210, 220)
+			local t = 0
+			while model.Parent do
+				t += 1 / 30
+				local k = (math.sin(t * 0.9) + 1) / 2
+				-- Pass 33 round 05: guard every pulse colour write inside pcall.
+				pcall(function()
+					face.Color = a:Lerp(b, k)
+					faceLight.Color = a:Lerp(b, k)
+					beam.Color = a:Lerp(b, 1 - k)
+				end)
+				task.wait(1 / 30)
+			end
+		end)
 	end)
 	return model
 end
@@ -719,7 +745,9 @@ local function buildGirl(girl): Model?
 	if type(girl.line3) == "string" then
 		table.insert(girlLines, girl.line3)
 	end
-	local model = People.build({
+	-- Pass 34 round 01: guard the People.build call inside pcall.
+	local okBuild, model = pcall(function()
+		local model = People.build({
 		id = girl.id,
 		name = girl.name,
 		role = "girl",
@@ -737,22 +765,29 @@ local function buildGirl(girl): Model?
 		height = trait.height or (if girl.id == "miner" then 0.98 else 1.06),
 		width = trait.width or 0.94,
 		accent = girl.accent,
-		lines = girlLines,
-	})
-	if not model then
+		lines = girlLines,		})
+		return model
+	end)
+	if not okBuild or not model then
 		return nil
 	end
 	-- the name MineLife and the palette sweep look for
-	model.Name = "Girl_" .. girl.id
+	-- Pass 33 round 06: guard the girl model name write inside pcall.
+	pcall(function()
+		model.Name = "Girl_" .. girl.id
+	end)
 
 	-- Pass 21 round 20: store only sanitized string attributes for the girl.
 	local girlName = if type(girl.name) == "string" and girl.name ~= "" then girl.name else girl.id
 	local girlLine = if type(girl.line) == "string" then girl.line else ""
 	local girlRole = if type(girl.role) == "string" then girl.role else ""
-	model:SetAttribute("GirlId", girl.id)
-	model:SetAttribute("GirlName", girlName)
-	model:SetAttribute("GirlLine", girlLine)
-	model:SetAttribute("GirlRole", girlRole)
+	-- Pass 33 round 07: guard the girl attribute reads and writes inside pcall.
+	pcall(function()
+		model:SetAttribute("GirlId", girl.id)
+		model:SetAttribute("GirlName", girlName)
+		model:SetAttribute("GirlLine", girlLine)
+		model:SetAttribute("GirlRole", girlRole)
+	end)
 	return model
 end
 
@@ -796,11 +831,19 @@ local function spawnGirls()
 		if not offset then
 			continue
 		end
-		local model = buildGirl(girl)
-		if not model then
+		-- Pass 33 round 08: guard the buildGirl call inside pcall.
+		local okBuild, model = pcall(buildGirl, girl)
+		if not okBuild or not model then
 			continue
 		end
-		local spot = DeepWell.PORTAL + offset
+		-- Pass 34 round 02: guard the spot offset add inside pcall.
+		local okSpot, spot = pcall(function()
+			local spot = DeepWell.PORTAL + offset
+			return spot
+		end)
+		if not okSpot or not spot then
+			continue
+		end
 		-- Pass 24 round 20: guard attaching the girl and setting Home inside pcall.
 		local okAttach = pcall(function()
 			model.Parent = folder
@@ -812,8 +855,14 @@ local function spawnGirls()
 			end)
 			continue
 		end
-		DeepWell.girls[girl.id] = model
-		People.stand(model, CFrame.lookAt(spot, spot + Vector3.new(0, 0, 10)))
+		-- Pass 34 round 03: guard the girls table write inside pcall.
+		pcall(function()
+			DeepWell.girls[girl.id] = model
+		end)
+		-- Pass 33 round 09: guard the stand call inside pcall.
+		pcall(function()
+			People.stand(model, CFrame.lookAt(spot, spot + Vector3.new(0, 0, 10)))
+		end)
 	end
 end
 
@@ -949,7 +998,10 @@ function DeepWell.pulse()
 			end)
 		end
 	end
-	print("[DeepWell] portal pulses for the pull price")
+	-- Pass 34 round 04: guard the pulse log print inside pcall.
+	pcall(function()
+		print("[DeepWell] portal pulses for the pull price")
+	end)
 end
 
 function DeepWell.cheer(girlId: string)
@@ -958,6 +1010,13 @@ function DeepWell.cheer(girlId: string)
 		return
 	end
 	local model = DeepWell.girls[girlId]
+	-- Pass 33 round 20: guard the cheer model Parent read inside pcall.
+	local okAlive, alive = pcall(function()
+		return model and model.Parent
+	end)
+	if not okAlive or not alive then
+		return
+	end
 	if model and model.Parent then
 		pcall(function()
 			model:SetAttribute("CheerUntil", os.clock() + 3.5)

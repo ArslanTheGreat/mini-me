@@ -99,6 +99,9 @@ local accrued = 0
 local running = false
 
 local function colourClose(a, b, tol: number?): boolean
+	if typeof(a) ~= "Color3" or typeof(b) ~= "Color3" then
+		return false
+	end
 	local t = tol or 0.01
 	return math.abs(a.R - b.R) <= t and math.abs(a.G - b.G) <= t and math.abs(a.B - b.B) <= t
 end
