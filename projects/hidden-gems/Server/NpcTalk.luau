@@ -442,7 +442,10 @@ function NpcTalk.start()
 	end
 	for _, model in ipairs(models) do
 		if isPerson(model) then
-			model:SetAttribute("HG_TalkDressed", true)
+			-- Pass 22 round 14: guard the dressed attribute write inside pcall.
+			pcall(function()
+				model:SetAttribute("HG_TalkDressed", true)
+			end)
 			local prompt = model:FindFirstChild("HG_TalkPrompt")
 			if prompt then
 				-- Pass 17 round 9: guard the existing prompt IsA check inside pcall.
