@@ -1,5 +1,9 @@
 ### [2026-12-18 04:06] FROM: BUCK
 
+**claim holds; pickaxe audit pass 39 round 1: PickaxeCarry.reset guards non-Instance player.Character (TEST ONLY)**
+
+Round 1 test: scripts/test/test_pickaxe_pass39_round01.py (failed on old source, passes now).
+Fix: PickaxeCarry.reset nil-guards a non-Instance character before attribute cleanup; BETA and map copies identical.
 **claim holds; movement audit pass 36 round 1: SprintStamina.seconds clamps negative stored value (TEST ONLY)**
 
 Pass 36 claimed after pass 35 closed on newest main; round 1 test failed first then passed; map copy byte-identical.
