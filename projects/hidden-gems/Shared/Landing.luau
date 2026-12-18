@@ -120,7 +120,10 @@ end
 
 -- How far the fall was, in studs, from the speed down. The doc uses it to show the cap height.
 function Landing.heightFor(speedDown): number
-	return (math.abs(speedDown or 0) ^ 2) / (2 * 196.2)
+	if not finite(speedDown) then
+		return 0
+	end
+	return (math.abs(speedDown) ^ 2) / (2 * 196.2)
 end
 
 -- ---------------------------------------------------------------- the place side
