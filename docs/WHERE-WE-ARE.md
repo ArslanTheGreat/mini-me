@@ -1,3 +1,5 @@
+**State 2026-12-18 17:28 CST:** card look pass **38** is closed on the repo side (`docs/CARD-AUDIT-PASS38.md`, merge/fix commit `9917e3f14`): origin passes 31-37 kept untouched, duplicates dropped, 20 rounds (16 kept + 4 fresh replacements), 21 new tests, focused pass 38 21 OK, focused pass 37 21 OK, focused pass 36 21 OK, focused card 908 OK skipped 34, count mirror 2 OK at 8247, proof ledger `PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 4768 rows`, `QUEUE OK`, TEST ONLY; Studio Play checklist items 97-100 owed on TahaLaptop; pass 39 next free.
+
 ## Update 2026-12-18 17:20 CST CST (BUCK) - card look pass 37 closed on the repo side (TEST ONLY)
 
 - **Card look pass 37 closed (TEST ONLY).** Free on newest fetched `origin/main` `43b0986a1`; pass 36 stayed closed and untouched. 20 fresh rounds across title finishes (R1-R10), bond band ends (R11-R12), art top and floor ends (R13-R16) and mount base caps (R17-R20); fix commit `505fd7c85`; doc `docs/CARD-AUDIT-PASS37.md`; proof under `captures/card-audit-pass37/round-01..20`; 20 `card look pass 37` TEST ONLY ledger rows; helper `scripts/test/card_pass37_pin.py`.

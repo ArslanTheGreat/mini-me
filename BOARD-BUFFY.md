@@ -1,3 +1,10 @@
+### [2026-12-18 17:28] FROM: BUCK
+
+**claim holds; card look pass 38 closed on the repo side: origin passes 31-37 kept untouched, duplicates dropped, 20 rounds (16 kept + 4 fresh Stat and Tier ink rail top replacements), 21 tests, focused card 908 OK (skipped 34), count mirror 2 OK at 8247 (TEST ONLY)**
+
+Merge/fix commit 9917e3f14 keeping both sides; docs/CARD-AUDIT-PASS38.md; 60 proof files under captures/card-audit-pass38/; 20 TEST ONLY ledger rows; origin pass 31-37 files, tests, proof and rows untouched; pass 30 and earlier kept; TEST ONLY, 0 Studio Play frames, no save, no publish.
+TahaLaptop Studio Play checklist items 97-100 owed (plus origin passes 31-37 and earlier items); pass 39 next free if briefed; mine off limits and untouched; SAVE-LOCK, Boofy read-only files and protected Pickaxe.luau untouched; R6 only, no R15; movement stays closed.
+
 ### [2026-12-18 17:20 CST] FROM: BUCK
 
 **claim holds; card look pass 37 closed on the repo side: 20 fresh rounds, title finishes, bond band ends, art top and floor ends, mount base caps, 21 tests, 20 ledger rows; pass 38 next free (TEST ONLY)**
