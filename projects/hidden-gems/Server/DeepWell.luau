@@ -97,7 +97,10 @@ local function walletShards(player: Player)
 	local ok, balance = pcall(function()
 		return WalletModule().balance(player, "shards")
 	end)
-	return if ok then balance else 0
+	if ok and type(balance) == "number" and balance == balance and math.abs(balance) ~= math.huge and balance >= 0 then
+		return balance
+	end
+	return 0
 end
 
 local function push(player: Player)
@@ -186,7 +189,7 @@ function DeepWell.addDust(player: Player, amount: number)
 	local ok, balance = pcall(function()
 		return WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust")
 	end)
-	if not ok then
+	if not ok or type(balance) ~= "number" or balance ~= balance or math.abs(balance) == math.huge then
 		return p.dust
 	end
 	p.dust = balance

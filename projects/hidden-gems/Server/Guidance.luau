@@ -186,6 +186,9 @@ local function blankState(player: Player): any
 	if type(startDust) ~= "number" or startDust ~= startDust or math.abs(startDust) == math.huge then
 		startDust = 0
 	end
+	if startDust < 0 then
+		startDust = 0
+	end
 	local s = {
 		step = 1,
 		accepted = true, -- the first step is always waiting for a brand new player
@@ -427,7 +430,13 @@ local function seamSpot(player: Player): Vector3
 	local ch = player.Character
 	local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
 	if not (root and root:IsA("BasePart")) then root = nil end
-	local from = root and (root :: BasePart).Position or SPAWN
+	local from = SPAWN
+	if root and root:IsA("BasePart") then
+		local pos = root.Position
+		if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+			from = pos
+		end
+	end
 	local best, bestDist = nil, math.huge
 	if nodes then
 		for _, m in ipairs(nodes:GetChildren()) do
@@ -453,9 +462,17 @@ local function starterSpot(): Vector3
 	local nodes = workspace:FindFirstChild("BETA_Nodes")
 	local rock = nodes and nodes:FindFirstChild("StarterRock")
 	if rock and rock:IsA("Model") then
-		return rock:GetPivot().Position
+		local ok, pos = pcall(function()
+			return rock:GetPivot().Position
+		end)
+		if ok and pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+			return pos
+		end
 	elseif rock and rock:IsA("BasePart") then
-		return rock.Position
+		local pos = rock.Position
+		if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+			return pos
+		end
 	end
 	if IS_LM or IS_HL then
 		return SPAWN + Vector3.new(0, 0, 4)
@@ -470,7 +487,10 @@ local function coreSpot(): Vector3
 		core = workspace:FindFirstChild("GemCore")
 	end
 	if core and core:IsA("BasePart") then
-		return core.Position
+		local pos = core.Position
+		if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+			return pos
+		end
 	end
 	if IS_LM or IS_HL then
 		return SPAWN + Vector3.new(0, 0, 4)
@@ -482,7 +502,10 @@ local function benchSpot(): Vector3
 	local house = workspace:FindFirstChild("HG_CuttingHouse")
 	local bench = house and house:FindFirstChild("Cutting bench")
 	if bench and bench:IsA("BasePart") then
-		return bench.Position
+		local pos = bench.Position
+		if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+			return pos
+		end
 	end
 	if IS_LM or IS_HL then
 		return SPAWN + Vector3.new(0, 0, 4)
