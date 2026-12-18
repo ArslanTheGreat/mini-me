@@ -184,6 +184,10 @@ PickaxeJuice.STAGE_FEEL = {
 }
 
 function PickaxeJuice.stageFeel(stage): any
+	-- Pass 29 round 11: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not n or n ~= n or n == math.huge or n == -math.huge then
 		n = 1
@@ -201,6 +205,10 @@ PickaxeJuice.STAGE_SWING = {
 }
 
 function PickaxeJuice.swingFeel(stage): any
+	-- Pass 29 round 12: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not n or n ~= n or n == math.huge or n == -math.huge then
 		n = 1

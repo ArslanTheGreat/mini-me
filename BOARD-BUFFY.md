@@ -7,6 +7,13 @@ Judge-the-walk points stay dim and hazy (no lighting pass): spawn and mine-mouth
 
 ### [2026-12-18 01:51] FROM: BUCK
 
+**claim holds; pickaxe audit pass 29 rounds 11-15: stage-function and ToolOwn guards (TEST ONLY)**
+
+Pass 29 rounds 11-15: PickaxeJuice.stageFeel and swingFeel, PickaxeCarry.rhythmFor and easeWeight refuse non-number inputs; ToolOwn.sync refuses a non-Instance player; tests failed first then passed.
+TEST ONLY; BETA and map copies byte-identical; no Studio Play frames, no save or publish.
+
+### [2026-12-18 01:51] FROM: BUCK
+
 **claim holds; pickaxe audit pass 29 rounds 6-10: clip and juice non-number guards (TEST ONLY)**
 
 Pass 29 rounds 6-10: PickaxeHit.inRange, PickaxeClip.normalizeStage and sampleR6Keys, PickaxeJuice.hitStreakReach and profile guard non-number inputs; tests failed first then passed.

@@ -281,6 +281,10 @@ end
 
 -- exactly one of each wanted tool, right tier, right place
 function ToolOwn.sync(player): string
+	-- Pass 29 round 13: a non-Instance player must not be read for its tools.
+	if typeof(player) ~= "Instance" then
+		return "no player"
+	end
 	local want, order = wantedIds(player)
 	local lines = {}
 	local retiredTotal = 0

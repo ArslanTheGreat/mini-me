@@ -296,6 +296,10 @@ local function restore(st)
 end
 
 function PickaxeCarry.rhythmFor(stage): number
+	-- Pass 29 round 14: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
@@ -581,6 +585,10 @@ function PickaxeCarry.liftReturnFor(stage): number
 end
 
 function PickaxeCarry.easeWeight(weight): number
+	-- Pass 29 round 15: a non-number, non-string weight must not be passed to tonumber.
+	if type(weight) ~= "number" and type(weight) ~= "string" then
+		weight = 0
+	end
 	local w = tonumber(weight) or 0
 	if not isFiniteNumber(w) then
 		w = 0
