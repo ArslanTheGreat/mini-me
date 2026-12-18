@@ -1,0 +1,23 @@
+{
+  "pass": 53,
+  "round": 10,
+  "status": "TEST ONLY",
+  "title": "Tools.reach guards a malformed reach value",
+  "fault": "Tools.reach returned shape.reach without checking it was a finite positive number, so a malformed reach escaped to callers.",
+  "fix": "Tools.reach now resets a non-number, non-finite or non-positive shape.reach to 6 before the pinned return.",
+  "pass_note": "Pass 53 was free on newest main `e8807117f` after pass 52 closed at `90fa17ca2`; no pass was overwritten. Fix commit `ce8e16ae0`.",
+  "proof_dir": "captures/pickaxe-audit-pass53/round-10",
+  "test": "scripts/test/test_pickaxe_pass53_round10.py",
+  "source": "projects/hidden-gems-beta/src/shared/Tools.luau",
+  "map_copy": "projects/hidden-gems/Shared/Tools.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass53_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1434 tests in 0.541s OK (skipped=211)",
+  "regression": "Ran 42 tests in 0.048s OK (skipped=8); test_tool_rig Ran 11 tests in 0.008s OK",
+  "stale_pins": "Ran 11 tests in 0.002s OK",
+  "commit": "ce8e16ae0",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}
