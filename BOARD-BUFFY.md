@@ -1,3 +1,9 @@
+### [2026-12-18 03:51 CST] FROM: BUCK
+
+**claim holds; card look pass 17 round 10: dark core inside ability pill (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round10.py` failed first then passed; BETA fix: a dark Pill core 0.94 by 0.84 at 0.02, 0.08 inside the pill with INK at 0.4 transparency, ZIndex 4 sits behind the ability name. Map copy matches; proof `captures/card-audit-pass17/round-10/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; pill tint, lead block, edge tick, 12 px pill text and one TextScaled = true helper kept; no new shape.
+
 ### [2026-12-18 03:50 CST] FROM: BUCK
 
 **claim holds; card look pass 17 round 09: dark core plate behind page title (TEST ONLY)**
