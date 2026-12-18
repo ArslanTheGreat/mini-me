@@ -977,6 +977,8 @@ function CardArt.draw(parent, g, opts)
 	local attackLabel = line(root, "Ability", CardArt.ABILITY.x, CardArt.ABILITY.y, CardArt.ABILITY.w, CardArt.ABILITY.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, PAPER, attackName)
 	attackLabel.ZIndex = 5
+	attackLabel.TextStrokeColor3 = TITLE_BAR_INK
+	attackLabel.TextStrokeTransparency = 0.6
 
 	-- 7. the stat strip: "LV n - BOND p%" when it fits, short bond form otherwise, at 12 px BuilderSansExtraBold
 	local playerStat = statText(level, bondPercent)
