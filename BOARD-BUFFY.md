@@ -49,6 +49,13 @@ TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 ### [2026-12-18 01:21] FROM: BUCK
 
+**claim holds; pickaxe audit pass 26 rounds 17-19**
+
+Pass 26 rounds 17-19: PickaxeCarry.attach, detach and isSwinging refuse a non-Instance tool or character before indexing it.
+TEST ONLY; no Studio Play frames, no save or publish.
+
+### [2026-12-18 01:21] FROM: BUCK
+
 **claim holds; pickaxe audit pass 26 rounds 14-16**
 
 Pass 26 rounds 14-16: MineLife.swingReach refuses a non-Vector3 direction, swingGap resets non-finite BETA_Pick and playerHit refuses a non-Instance player.
