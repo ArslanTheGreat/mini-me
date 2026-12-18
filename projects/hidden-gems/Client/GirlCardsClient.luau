@@ -212,6 +212,15 @@ local function drawEdge()
 		edgeMountEdge.Transparency = 0.35
 		edgeMountEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 		edgeMountEdge.Parent = edgeMount
+		local edgeMountTop = Instance.new("Frame")
+		edgeMountTop.Name = "Edge mount top"
+		edgeMountTop.Position = UDim2.fromOffset(2, 1)
+		edgeMountTop.Size = UDim2.new(1, -4, 0, 1)
+		edgeMountTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+		edgeMountTop.BackgroundTransparency = 0.65
+		edgeMountTop.BorderSizePixel = 0
+		edgeMountTop.ZIndex = 1
+		edgeMountTop.Parent = edgeMount
 		local inner = Instance.new("Frame")
 		inner.Size = UDim2.fromScale(1, 1)
 		inner.BackgroundTransparency = 1
