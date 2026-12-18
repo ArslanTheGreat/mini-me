@@ -1,0 +1,17 @@
+{
+  "pass": 25,
+  "round": 1,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuice.linger refuses a non-string name",
+  "fault": "Fault: PickaxeJuice.linger indexed CONFIG with a non-string name, so a NaN key errored before the fallback.",
+  "fix": "linger returns the fallback for a non-string name before reading CONFIG.",
+  "test": "scripts/test/test_pickaxe_pass25_round01.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 864 tests in 0.389s ... OK (skipped=223)",
+  "commit": "e7c464aa",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -1,0 +1,17 @@
+{
+  "pass": 25,
+  "round": 16,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.strike requires a BasePart root for its look fallback",
+  "fault": "Fault: PhysicalMining.strike cast a non-BasePart root for its look-vector fallback.",
+  "fix": "strike clears a non-BasePart root before both look-vector fallback reads.",
+  "test": "scripts/test/test_pickaxe_pass25_round16.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 864 tests in 0.389s ... OK (skipped=223)",
+  "commit": "8152b08d",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

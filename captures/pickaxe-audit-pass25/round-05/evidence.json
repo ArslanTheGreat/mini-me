@@ -1,0 +1,17 @@
+{
+  "pass": 25,
+  "round": 5,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Tools.triangles sanitizes a non-string tier",
+  "fault": "Fault: Tools.triangles indexed shape.tiers with a non-string tier, so a NaN key errored.",
+  "fix": "triangles normalizes a non-string tier to \"timber\" before the table lookup.",
+  "test": "scripts/test/test_pickaxe_pass25_round05.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 864 tests in 0.389s ... OK (skipped=223)",
+  "commit": "d66fe383",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

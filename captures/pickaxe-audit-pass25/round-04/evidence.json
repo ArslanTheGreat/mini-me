@@ -1,0 +1,17 @@
+{
+  "pass": 25,
+  "round": 4,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Tools.build sanitizes a non-string tier",
+  "fault": "Fault: Tools.build indexed shape.tiers with a non-string tier, so a NaN key errored before the timber fallback.",
+  "fix": "build normalizes a non-string tier to \"timber\" before the table lookup.",
+  "test": "scripts/test/test_pickaxe_pass25_round04.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 864 tests in 0.389s ... OK (skipped=223)",
+  "commit": "d66fe383",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

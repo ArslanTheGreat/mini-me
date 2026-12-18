@@ -1,0 +1,17 @@
+{
+  "pass": 25,
+  "round": 8,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeCarry.returnHoldFor refuses a non-table RETURN_HOLD_STAGE",
+  "fault": "Fault: PickaxeCarry.returnHoldFor indexed a non-table RETURN_HOLD_STAGE and errored before its fallback.",
+  "fix": "returnHoldFor resets a non-table RETURN_HOLD_STAGE to an empty table before the stage lookup.",
+  "test": "scripts/test/test_pickaxe_pass25_round08.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 864 tests in 0.389s ... OK (skipped=223)",
+  "commit": "87799949",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

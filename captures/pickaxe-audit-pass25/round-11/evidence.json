@@ -1,0 +1,17 @@
+{
+  "pass": 25,
+  "round": 11,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLifeClient.cameraReport requires a BasePart root",
+  "fault": "Fault: MineLifeClient.cameraReport cast a non-BasePart root to BasePart for its Position.",
+  "fix": "cameraReport clears a non-BasePart root before the distance read.",
+  "test": "scripts/test/test_pickaxe_pass25_round11.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 864 tests in 0.389s ... OK (skipped=223)",
+  "commit": "ed908fb3",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

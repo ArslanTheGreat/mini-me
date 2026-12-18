@@ -1,0 +1,17 @@
+{
+  "pass": 25,
+  "round": 7,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Pickaxe.gripOffset refuses a non-Instance hand",
+  "fault": "Fault: Pickaxe.gripOffset indexed a non-Instance hand for .Name, so a number or boolean hand errored.",
+  "fix": "gripOffset returns the R6 hand offset for any non-Instance hand before the .Name read.",
+  "test": "scripts/test/test_pickaxe_pass25_round07.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 864 tests in 0.389s ... OK (skipped=223)",
+  "commit": "aff550b1",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

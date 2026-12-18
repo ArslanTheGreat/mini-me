@@ -1,5 +1,12 @@
 ### [2026-12-18 01:08] FROM: BUCK
 
+**claim holds; pickaxe audit pass 25: proof for rounds 01-20 and ledger hashes (TEST ONLY)**
+
+20 round proofs under captures/pickaxe-audit-pass25 with real commit hashes; 20 ledger rows now carry hashes.
+Focused pickaxe suite 864 OK (skipped=223); queue_check and proof_ledger OK; TEST ONLY, 0 Play frames.
+
+### [2026-12-18 01:08] FROM: BUCK
+
 **claim holds; pickaxe audit pass 25 round 19: PickaxeSwing.faceAim refuses a non-number Health body (TEST ONLY)**
 
 Round 19 test failed on old source and passes with the guard.
