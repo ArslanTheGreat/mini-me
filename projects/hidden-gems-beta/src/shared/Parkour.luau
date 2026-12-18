@@ -296,6 +296,9 @@ function Parkour.step(state, input, dt)
 			state.phase = nil
 			state.stance = "stand"
 			state.ended = "climb"
+			state.climbTop = nil
+			state.climbDistance = nil
+			state.climbNormal = nil
 		elseif state.mode == "climb" and state.t <= 1e-6 then
 			state.mode = "mantle"
 			state.phase = "mantle"
@@ -307,6 +310,9 @@ function Parkour.step(state, input, dt)
 			state.phase = nil
 			state.stance = "stand"
 			state.ended = "climb"
+			state.climbTop = nil
+			state.climbDistance = nil
+			state.climbNormal = nil
 		end
 	elseif state.mode == "slide" then
 		local S = CFG.slide
