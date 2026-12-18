@@ -150,10 +150,10 @@ local function publish(character, active: boolean, phase: number?, separation: n
 	end
 	character:SetAttribute("HG_StrideActive", active)
 	if active then
-		phase = tonumber(phase) or 0; if phase ~= phase or math.abs(phase) == math.huge then phase = 0 end
-		separation = tonumber(separation) or 0; if separation ~= separation or math.abs(separation) == math.huge then separation = 0 end
-		cadence = tonumber(cadence) or 0; if cadence ~= cadence or math.abs(cadence) == math.huge then cadence = 0 end
-		speed = tonumber(speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
+		if type(phase) ~= "number" and type(phase) ~= "string" then phase = 0 end; phase = tonumber(phase) or 0; if phase ~= phase or math.abs(phase) == math.huge then phase = 0 end
+		if type(separation) ~= "number" and type(separation) ~= "string" then separation = 0 end; separation = tonumber(separation) or 0; if separation ~= separation or math.abs(separation) == math.huge then separation = 0 end
+		if type(cadence) ~= "number" and type(cadence) ~= "string" then cadence = 0 end; cadence = tonumber(cadence) or 0; if cadence ~= cadence or math.abs(cadence) == math.huge then cadence = 0 end
+		if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; speed = tonumber(speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
 		character:SetAttribute("HG_StridePhase", math.floor((phase or 0) * 1000 + 0.5) / 1000)
 		character:SetAttribute("HG_StrideSeparation", math.floor((separation or 0) * 100 + 0.5) / 100)
 		character:SetAttribute("HG_StrideCadence", math.floor((cadence or 0) * 100 + 0.5) / 100)
