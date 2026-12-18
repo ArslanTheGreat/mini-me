@@ -117,6 +117,14 @@ Pass 37 tests 06-10 pass; movement suite 952 OK (skipped 141); maps byte-identic
 
 R01 MoveStride.publish phase/separation types; R02 MoveStride.publish cadence/speed types; R03 MovementClips.choose speed type; R04 choose wishWorld X/Z field types; R05 choose facing X/Z field types.
 Pass 37 tests 01-05 pass; movement suite 952 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+Round 1: MineLifeClient.bindHintCamera refuses a non-Instance CurrentCamera; test fails on old source, passes on fixed source (TEST ONLY).
+BETA and map copy byte-identical; no Studio Play frames, no save.
+### [2026-12-18 04:32] FROM: BUCK
+
+**claim holds; stale test pins fixed and mirror verified**
+
+Updated 4 stale pins for verdant roots, Guidance restore, Guidance sweep and VillageCavern strict spawn (source commits c65f24d4, 44d9d566, 2a19022e).
+TEST ONLY, 0 Studio Play frames; full suite 5821 tests OK; maintain --check passes; mirror already 5821.
 
 ### [2026-12-18 04:18] FROM: BUCK
 

@@ -27,7 +27,8 @@ class GuidanceRestoreFiniteTest(unittest.TestCase):
             self.assertIn("s.earned = math.max(0, math.floor(finiteNumber(saved.earned, 0)))", src, path)
             self.assertIn("s.pulls = math.max(0, math.floor(finiteNumber(saved.pulls, 0)))", src, path)
             self.assertIn("s.kills = math.max(0, math.floor(finiteNumber(saved.kills, 0)))", src, path)
-            self.assertIn("s.lastDust = finiteNumber(saved.lastDust, s.lastDust)", src, path)
+            # NPC pass 14 round 15 (44d9d566) clamped a negative saved lastDust to 0.
+            self.assertIn("s.lastDust = math.max(0, finiteNumber(saved.lastDust, s.lastDust))", src, path)
             self.assertNotIn("math.floor(tonumber(saved.breaks) or 0)", src, path)
 
     def test_restore_still_returns_blank_state_for_bad_save(self) -> None:

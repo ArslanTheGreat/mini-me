@@ -90,8 +90,9 @@ class VerdantServerTest(unittest.TestCase):
         self.assertIn('tonumber(creature.model:GetAttribute("HG_RootSlowUntil"))', loop)
         self.assertIn("if now < rootUntil then", loop)
         self.assertIn("speed * 0.6", loop)
-        self.assertEqual(1, loop.count("creature.model:GetAttribute(\"HG_RootUntil\")"),
-                         "root attribute is read once per tick")
+        # Pickaxe pass 39 round 3 (c65f24d4) added a raw read and type guard before tonumber.
+        self.assertEqual(2, loop.count("creature.model:GetAttribute(\"HG_RootUntil\")"),
+                         "root attribute is read once raw and once through the guard per tick")
         self.assertIn("rooted targets stay held in place", self.mine)
         self.assertIn("if os.clock() >= rootedUntil then", self.mine, "rooted targets are not shoved by a hit")
 
