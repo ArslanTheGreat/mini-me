@@ -1498,7 +1498,8 @@ local function announceCard(girlId)
 	-- Round 16: narrow phones use a 34 px chip in the gap between the wallet bar and ultimate bar.
 	revealChip.Size = UDim2.fromOffset(chipW, if chipViewW < 390 then 34 else 42)
 	revealChip.Visible = not cinema.Visible
-	print("[Cards] " .. tostring(girlId) .. " ready, chip in the corner, nothing opened over the player")
+	local printId = string.gsub(tostring(girlId), "%c+", " ")
+	print("[Cards] " .. printId .. " ready, chip in the corner, nothing opened over the player")
 end
 
 local cinemaToken = 0
