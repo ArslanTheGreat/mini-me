@@ -1,0 +1,10 @@
+{
+ "pass": 21,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "cca737b10",
+ "test": "scripts/test/test_world_pass21_round01.py",
+ "fix": {
+  "Clutter.bucket Multiplied cf with no guard, so a non-CFrame errored the bucket build.": "Clutter.bucket Returns unless cf is a CFrame."
+ }
+}

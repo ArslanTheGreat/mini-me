@@ -966,6 +966,8 @@ function DeepWell.pulse()
 		pcall(function()
 			item.Brightness = was + add
 		end)
+		-- Pass 35 round 01: guard the delayed light restore task inside pcall.
+		pcall(function()
 		task.delay(1.4, function()
 			if item.Parent then
 				-- Pass 19 round 20: guard the delayed Brightness write inside pcall.
@@ -973,6 +975,7 @@ function DeepWell.pulse()
 					item.Brightness = was
 				end)
 			end
+		end)
 		end)
 	end
 	bumpLight(face, 2.5)
@@ -986,15 +989,18 @@ function DeepWell.pulse()
 			pcall(function()
 				ring.Color = Color3.fromRGB(255, 236, 200)
 			end)
-			task.delay(0.7, function()
-				local okParent, alive = pcall(function()
-					return ring.Parent
-				end)
-				if okParent and alive then
-					pcall(function()
-						ring.Color = was
+			-- Pass 35 round 02: guard the delayed ring restore task inside pcall.
+			pcall(function()
+				task.delay(0.7, function()
+					local okParent, alive = pcall(function()
+						return ring.Parent
 					end)
-				end
+					if okParent and alive then
+						pcall(function()
+							ring.Color = was
+						end)
+					end
+				end)
 			end)
 		end
 	end
@@ -1260,7 +1266,10 @@ function DeepWell.start()
 			local okName, playerName = pcall(function()
 				return player.Name
 			end)
-			warn("[DeepWell] load failed for " .. tostring(if okName then playerName else "?") .. "; saving is off for this session")
+			-- Pass 35 round 04: guard the load failed warn inside pcall.
+			pcall(function()
+				warn("[DeepWell] load failed for " .. tostring(if okName then playerName else "?") .. "; saving is off for this session")
+			end)
 		else
 			unsafe[player] = nil
 		end
@@ -1338,7 +1347,10 @@ function DeepWell.start()
 			end
 		end
 	end)
-	print("[DeepWell] portal at", DeepWell.PORTAL, "girls", #DeepWell.GIRLS)
+	-- Pass 35 round 03: guard the portal summary print inside pcall.
+	pcall(function()
+		print("[DeepWell] portal at", DeepWell.PORTAL, "girls", #DeepWell.GIRLS)
+	end)
 end
 
 return DeepWell

@@ -1,0 +1,10 @@
+{
+ "pass": 21,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "cca737b10",
+ "test": "scripts/test/test_world_pass21_round19.py",
+ "fix": {
+  "RusticLook.freeAt Checked cf and size types but not finiteness, so a NaN CFrame or size reached the overlap query.": "RusticLook.freeAt Also rejects non-finite cf position and size coordinates before the query."
+ }
+}
