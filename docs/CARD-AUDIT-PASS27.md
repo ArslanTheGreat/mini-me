@@ -102,3 +102,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass27_round12.py` failed first, then passed; focused card suite `Ran 666 tests OK (skipped=34)`; count mirror 2 OK at 7471; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - Bond line plate rail left
+
+- **Fault / gap:** The bond line plate had no quiet left side rail, so the level and bond text plate read open on the left.
+- **Fix:** Add a static Bond line plate rail left inside bondLinePlate at scale 0.02, 0.14, size 0.02 x 0.72, FRAME_RIM at 0.6, ZIndex 5. Fix commit `dd40b6693`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass27/round-13/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass27_round13.py` failed first, then passed; focused card suite `Ran 667 tests OK (skipped=34)`; count mirror 2 OK at 7472; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
