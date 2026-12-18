@@ -270,7 +270,7 @@ local function applyState(s)
 	end
 	local girls = {}
 	for _, girl in ipairs(s.girls) do
-		if type(girl) == "table" and girl.id ~= nil then
+		if type(girl) == "table" and type(girl.id) == "string" and girl.id ~= "" then
 			if type(girl.name) == "string" and type(girl.health) == "number" and girl.health == girl.health and math.abs(girl.health) ~= math.huge and type(girl.charge) == "number" and girl.charge == girl.charge and math.abs(girl.charge) ~= math.huge and type(girl.dustPerHit) == "number" and girl.dustPerHit == girl.dustPerHit and math.abs(girl.dustPerHit) ~= math.huge then
 				table.insert(girls, girl)
 			end
