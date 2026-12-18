@@ -471,6 +471,10 @@ local getNameSize = nil
 getNameSize = function(name: string): number
 	-- pass 231: measure inside pcall so a TextService error never breaks a card; control characters
 	-- are turned into spaces first, and an empty name falls back to the smallest size
+	-- pass 26: a non-string name falls to the smallest size without measuring its text
+	if type(name) ~= "string" then
+		return CardArt.NAME_MIN
+	end
 	local safe = string.gsub(tostring(name or ""), "%c+", " ")
 	if safe == "" then
 		return CardArt.NAME_MIN
@@ -1147,6 +1151,18 @@ function CardArt.draw(parent, g, opts)
 	local plateFootRail = frame(tokenPlate, "Token plate foot rail", UDim2.fromOffset(3, 10), UDim2.fromOffset(8, 1), FRAME_RIM)
 	plateFootRail.BackgroundTransparency = 0.6
 	plateFootRail.ZIndex = 5
+	local plateCornerTopLeft = frame(tokenPlate, "Token plate corner top left", UDim2.fromOffset(2, 3), UDim2.fromOffset(1, 1), FRAME_RIM)
+	plateCornerTopLeft.BackgroundTransparency = 0.6
+	plateCornerTopLeft.ZIndex = 5
+	local plateCornerTopRight = frame(tokenPlate, "Token plate corner top right", UDim2.fromOffset(11, 3), UDim2.fromOffset(1, 1), FRAME_RIM)
+	plateCornerTopRight.BackgroundTransparency = 0.6
+	plateCornerTopRight.ZIndex = 5
+	local plateCornerBottomLeft = frame(tokenPlate, "Token plate corner bottom left", UDim2.fromOffset(2, 10), UDim2.fromOffset(1, 1), FRAME_RIM)
+	plateCornerBottomLeft.BackgroundTransparency = 0.6
+	plateCornerBottomLeft.ZIndex = 5
+	local plateCornerBottomRight = frame(tokenPlate, "Token plate corner bottom right", UDim2.fromOffset(11, 10), UDim2.fromOffset(1, 1), FRAME_RIM)
+	plateCornerBottomRight.BackgroundTransparency = 0.6
+	plateCornerBottomRight.ZIndex = 5
 	token(root, rank.token, rank.colour)
 
 	-- 5. her name: BuilderSansBold at the measured size, wrapped to two lines, never cut
@@ -1222,6 +1238,12 @@ function CardArt.draw(parent, g, opts)
 	rankBadgeBackFoot.BackgroundTransparency = 0.55
 	rankBadgeBackFoot.ZIndex = 4
 
+	local rankBadgeBackCornerLeft = frame(rankBadgeBack, "Rank badge back corner left", UDim2.fromOffset(1, 15), UDim2.fromOffset(1, 1), FRAME_RIM)
+	rankBadgeBackCornerLeft.BackgroundTransparency = 0.55
+	rankBadgeBackCornerLeft.ZIndex = 4
+	local rankBadgeBackCornerRight = frame(rankBadgeBack, "Rank badge back corner right", UDim2.fromOffset(16, 15), UDim2.fromOffset(1, 1), FRAME_RIM)
+	rankBadgeBackCornerRight.BackgroundTransparency = 0.55
+	rankBadgeBackCornerRight.ZIndex = 4
 	-- 6b. the ability line in the text box: the short ability name at 12 px BuilderSansBold, never cut
 	local attackLabel = line(root, "Ability", CardArt.ABILITY.x, CardArt.ABILITY.y, CardArt.ABILITY.w, CardArt.ABILITY.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, PAPER, attackName)
@@ -1371,6 +1393,12 @@ function CardArt.page(parent, g, opts)
 	local pageTopLip = frame(page, "Page top lip", UDim2.fromScale(0.06, 0.026), UDim2.fromScale(0.88, 0.004), Color3.fromRGB(186, 176, 158))
 	pageTopLip.BackgroundTransparency = 0.5
 	pageTopLip.ZIndex = 2
+	local pageTopCornerLeft = frame(page, "Page top corner left", UDim2.fromScale(0.06, 0.030), UDim2.fromScale(0.004, 0.004), FRAME_RIM)
+	pageTopCornerLeft.BackgroundTransparency = 0.6
+	pageTopCornerLeft.ZIndex = 2
+	local pageTopCornerRight = frame(page, "Page top corner right", UDim2.fromScale(0.936, 0.030), UDim2.fromScale(0.004, 0.004), FRAME_RIM)
+	pageTopCornerRight.BackgroundTransparency = 0.6
+	pageTopCornerRight.ZIndex = 2
 	local pageSideLeft = frame(page, "Page side left", UDim2.fromScale(0.02, 0.06), UDim2.fromScale(0.004, 0.88), FRAME_RIM)
 	pageSideLeft.BackgroundTransparency = 0.65
 	pageSideLeft.ZIndex = 2
@@ -1636,6 +1664,12 @@ function CardArt.page(parent, g, opts)
 	local factsPlate = frame(page, "Facts plate", UDim2.fromScale(0.08, 0.755), UDim2.fromScale(0.84, 0.10), INK)
 	factsPlate.BackgroundTransparency = 0.4
 	factsPlate.ZIndex = 4
+	local factsPlateTop = frame(factsPlate, "Facts plate top rail", UDim2.fromScale(0.02, 0.06), UDim2.fromScale(0.96, 0.04), TITLE_HIGHLIGHT_INK)
+	factsPlateTop.BackgroundTransparency = 0.55
+	factsPlateTop.ZIndex = 5
+	local factsPlateBase = frame(factsPlate, "Facts plate base rail", UDim2.fromScale(0.02, 0.90), UDim2.fromScale(0.96, 0.04), FRAME_RIM)
+	factsPlateBase.BackgroundTransparency = 0.6
+	factsPlateBase.ZIndex = 5
 	if type(g.family) ~= "string" or type(g.role) ~= "string" or type(g.rarity) ~= "string" then
 		local safeFactsRow = {}
 		for key, value in pairs(g) do
@@ -1695,6 +1729,12 @@ function CardArt.page(parent, g, opts)
 	local bondTrackRight = frame(bondTrack, "Bond track right", UDim2.fromScale(0.96, 0.18), UDim2.fromScale(0.02, 0.64), FRAME_RIM)
 	bondTrackRight.BackgroundTransparency = 0.6
 	bondTrackRight.ZIndex = 4
+	local bondTrackCornerLeft = frame(bondTrack, "Bond track corner left", UDim2.fromScale(0.02, 0.16), UDim2.fromScale(0.02, 0.02), FRAME_RIM)
+	bondTrackCornerLeft.BackgroundTransparency = 0.6
+	bondTrackCornerLeft.ZIndex = 4
+	local bondTrackCornerRight = frame(bondTrack, "Bond track corner right", UDim2.fromScale(0.96, 0.16), UDim2.fromScale(0.02, 0.02), FRAME_RIM)
+	bondTrackCornerRight.BackgroundTransparency = 0.6
+	bondTrackCornerRight.ZIndex = 4
 	local bondTrackBase = frame(bondTrack, "Bond track base", UDim2.fromScale(0.02, 0.78), UDim2.fromScale(0.96, 0.1), FRAME_INK)
 	bondTrackBase.BackgroundTransparency = 0.55
 	bondTrackBase.ZIndex = 4
