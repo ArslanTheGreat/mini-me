@@ -85,4 +85,28 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass9_round13.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames. Commit `019c73c6`.
 
+## Round 14 - NpcTalk.start removes orphan talk prompts
+
+- **Fault / gap:** NpcTalk.start only dressed current people, so a model that stopped being a person kept its HG_TalkPrompt and HG_TalkDressed flag as an orphan prompt. Fix: after dressing people, collect HG_TalkPrompt prompts on non-person Models, clear their HG_TalkDressed flag and destroy the orphan prompts before publishing the count.
+- **Test:** `scripts/test/test_npc_pass9_round14.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Commit `296918b1`.
+
+## Round 15 - NpcTalk sanitizes corrupted talk counters
+
+- **Fault / gap:** NpcTalk read HG_TalkCount and HG_TalkClosed with or 0 and added 1, so a string, NaN, infinite or negative stored value errored or corrupted the counter. Fix: safeCount returns a finite non-negative floored number or 0, and both counters use it before adding one.
+- **Test:** `scripts/test/test_npc_pass9_round15.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Commit `296918b1`.
+
+## Round 16 - TalkBox.short drops a long punctuation-only cut
+
+- **Fault / gap:** TalkBox.short cut a long line to 45 chars, stripped trailing punctuation and appended a stop even when the cut became empty, so a line whose cut was only commas became a lone full stop. Fix: when the cleaned cut is empty, return an empty line so TalkBox.say drops it.
+- **Test:** `scripts/test/test_npc_pass9_round16.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Commit `296918b1`.
+
+## Round 17 - TalkBox.stopWalk refreshes a stale saved humanoid
+
+- **Fault / gap:** TalkBox.stopWalk only saved a humanoid when savedHumanoid was nil, so after a respawn a new body was frozen to WalkSpeed 0 while savedHumanoid still pointed at the old body and giveWalkBack refused to restore it. Fix: refresh savedHumanoid and savedWalk when the current humanoid differs from savedHumanoid.
+- **Test:** `scripts/test/test_npc_pass9_round17.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Commit `296918b1`.
+
 <!-- NEXT-ROUND -->

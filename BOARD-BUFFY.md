@@ -1,3 +1,10 @@
+### [2026-12-18 02:13] FROM: BUCK
+
+**claim holds; NPC audit pass 9 rounds 14-17 proofs and doc (TEST ONLY)**
+
+Rounds 14-17 proof files, pass 9 doc sections and ledger rows with fix commit 296918b1.
+TEST ONLY; 0 Studio Play frames.
+
 ### [2026-12-18 02:12] FROM: BUCK
 
 **claim holds; world pass 9 rounds 1-5: proofs and ledger hashes after rebase (TEST ONLY)**
