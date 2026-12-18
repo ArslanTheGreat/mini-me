@@ -814,3 +814,93 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
    pop wider.
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
+
+## Pass 59 feel and look pass (18 Dec 2026)
+
+Pass 59 adds 12 small feel/look changes on top of passes 54-58, in byte-identical BETA and map
+copies of `PickaxeCarry.luau`, `PickaxeJuice.luau` and `PickaxeJuiceClient.luau`. It keeps the
+known-good base hold and arm-follow fix, R6 only, joint `C0` only, no `Right Shoulder.Transform`,
+no R15, and no movement changes. TEST ONLY, 0 Studio Play frames.
+
+### Shoulder rest while idle, walking, running, jumping and landing
+
+- `IDLE_REST_DRIFT = 0.005` at `IDLE_REST_DRIFT_RATE = 0.28` Hz: a slow forward/back drift of
+  the pick head on top of roll, nod, twist, sway and breathe (`back += sin(t * 0.28) * 0.005`).
+- `WALK_REST_LIFT = 0.006`: a small lift of the pick head on each toe-off
+  (`lift += max(0, walkWave) * 0.006`).
+- `RUN_REST_ROLL = 0.012`: the head rolls to the side on each push-off
+  (`side += max(0, sprintWave) * 0.012`).
+- `AIR_REST_TIP = 0.012`: the head tips slightly forward while in the air
+  (`headBack -= air * 0.012`).
+- `LAND_REST_BACK = 0.007`: the pick shifts back as the body absorbs the landing
+  (`back -= sin(land * pi) * 0.007`).
+
+All five are guarded, additive terms in `PickaxeCarry.feelPose`; the carry still never gates on
+movement state, and the right hand stays on the grip with the shaft on the shoulder.
+
+### Lingering slash (about 1 s, one per swing, fades out)
+
+- `slashRimHeat = 0.08`: the outer rim of the arc warms toward the hot colour as it lingers.
+- `slashBend = 0.04`: the centre of the arc bows upward slightly (`bendBand * slashBend`).
+- `slashCenterWidth = 0.06`: the middle band thickens slightly so the crescent reads fuller.
+
+The arc still lasts `slashSeconds = 1.0`, fades out, draws once per swing and adds no Trail,
+Aura or Attachment. The 20-frame, 30 fps clip and contact frame 7 are unchanged.
+
+### Impact on seams and ore nodes
+
+- `impactStarCore = 0.16`: the star flash mixes 16% toward white so it pops off dark rock.
+- `impactRingWhite = 0.10`: the shockwave ring mixes 10% toward white so it reads clean.
+- `sparkLift = 0.08`: sparks lift a little before they drop, so they arc instead of sliding down.
+- `impactFrameWarm = 0.08`: the impact frame warms a little more so the flash sinks into the
+  hit colour.
+
+Existing layers stay: star flash, forked fresh crack, shockwave ring, dust, falling sparks and
+chips, impact frames, layered hit sound and the breaking-blow low knock from pass 58; ore keeps
+its warmer 1.15x crack/star/ring read. Old bloom ball stays off (`flash = false`); camera shake
+stays opt-in through `/shake`.
+
+### Research added to docs/PICKAXE-FEEL-RESEARCH.md
+
+The Forge Critical Mining weak spot from AllThings.How (white glowing spot or shiny crack,
+appears only during active mining, moves randomly after strikes, ~2x damage, scales with pickaxe
+and mining bonuses, Dragon Head Pickaxe example), Mytheria rock-break feel (about three frames
+of break dust, shadow collapse 0.2 s, hit and break sound together on the final blow, separate
+text lanes), and the Adam Does Roblox game-feel feedback stack (feedback within about 100 ms,
+scale/colour/sound/particles/motion, shake only for big moments) with URLs in the research doc.
+
+### Tests run for pass 59 (repo side, TEST ONLY)
+
+- Base check on current main: `python3 -m unittest scripts.test.test_pickaxe_feel_pass59_base`
+  -> `Ran 3 tests`, `OK`; focused movement tests `test_move_pose`, `test_move_stride`,
+  `test_move_pose_runner`, `test_locomotion_owner` -> `Ran 62 tests`, `OK`.
+- Failing-first on the 12 new pass 59 tests before applying the patch: `Ran 12 tests`,
+  `FAILED (failures=12)`.
+- After fix: `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass59*.py'`
+  -> `Ran 15 tests`, `OK`.
+- Focused pickaxe suite `python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -q`:
+  `Ran 1521 tests`, `OK (skipped=211)`.
+- BETA and map copies byte-identical with `cmp`; Luau analyzer found no syntax errors; 13 `pickaxe feel pass 59`
+  `TEST ONLY` ledger rows; one Central-time zone-less `FROM: BUCK` heading on `BOARD-BUFFY.md`.
+  Proof logs and SVG frame mockups are under `captures/pickaxe-feel-pass59/`.
+
+### Play check for pass 59 by eye (owed on TahaLaptop)
+
+1. First check the arm-follow fix in Studio: right arm holds and follows the pickaxe in rest,
+   walk, run, jump, landing and swing; the pickaxe stays in the right hand and never floats.
+2. Idle: the pick head drifts slowly forward and back with the breath on top of roll, nod,
+   twist and sway.
+3. Walk: the head lifts a little at each toe-off and dips at each foot plant.
+4. Run: the head rolls on each push-off and tips/cushions through the stride.
+5. Jump and land: the head tips slightly forward in the air and shifts back as the landing is
+   absorbed.
+6. Swing as down, left and right: the arc rim warms, the centre bows upward and the middle
+   band reads fuller while it lingers about one second; one slash per swing and none added on a
+   hit mid-swing; no Trail, Aura or Attachment.
+7. Hit a seam: the star flash and shockwave ring read whiter, sparks arc up slightly before
+   dropping, and the impact frame warms; forked crack, dust, chips and layered tick still fire.
+8. Hit an ore node: the warm gold 1.15x star/crack/ring read still stands out from a seam hit.
+9. Break a seam or node: crack/ring pop wider and the low break knock still arrives under the
+   trailing hit tick.
+10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
+    click; bare hand refused; old bloom flash off; camera shake only with `/shake`.

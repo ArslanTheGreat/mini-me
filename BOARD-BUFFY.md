@@ -144,6 +144,16 @@ Test `scripts/test/test_card_pass25_round02.py` failed first then passed; focuse
 
 Fault: The name plate side lines stopped at y 33 while the base line sat at y 34, leaving a one pixel gap at the bottom left corner. Fix: Add a static 1 x 1 stone Name plate base corner left at x 10, y 33, FRAME_RIM at 0.65, ZIndex 4.
 Test `scripts/test/test_card_pass25_round01.py` failed first then passed; focused card suite Ran 613 tests OK (skipped=34); count mirror 2 OK at 7333; BETA and map copies byte-identical; fix commit `b24c8c483`.
+### [2026-12-18 14:42] FROM: BUCK
+
+**claim holds; pickaxe feel pass 59 closed on the repo side after known-good base check: shoulder rest drift/lift/roll/tip/back, slash rim heat/bend/center width, star core/ring white/spark lift/frame warm (TEST ONLY)**
+
+- **Base check first:** pre-feel movement files match `2e66876ad` hashes; protected `Pickaxe.luau` unchanged; arm-follow fix `2d14acdb3` intact; pickaxe hold constants and 20-frame/contact-7/three-swing clip unchanged across idle, walk, run, jump, landing and swing; render order Swing `+10` < Stance `+11` < MoveStride `+12` < Carry `+13`; movement stays closed.
+- **Pass 59 `dbd340fe9`:** byte-identical BETA+map `PickaxeCarry.luau`, `PickaxeJuice.luau`, `PickaxeJuiceClient.luau`: shoulder rest idle drift 0.005 at 0.28 Hz, walk lift 0.006, run roll 0.012, air tip 0.012, landing back 0.007; slash rim heat 0.08, bend 0.04, center width 0.06; star core white mix 0.16, ring white mix 0.10, spark lift 0.08, impact frame warm 0.08. Only Right Shoulder.C0; no Transform, no R15; no Trail/Aura/Attachment; old bloom flash stays off.
+- **Checks:** base `Ran 3 tests OK`; focused movement `Ran 62 tests OK`; failing-first 12 pass 59 tests failed (12/12) before patch; after fix `Ran 15 tests OK`; focused pickaxe `Ran 1521 tests OK (skipped=211)`; BETA/map copies byte-identical; Luau analyzer no syntax errors; 13 ledger rows; docs, research and SVG mockups refreshed.
+- **Research:** The Forge Critical Mining weak spot visuals/scaling (white glowing spot or shiny crack, active-mining only, random relocation, ~2x damage, Dragon Head example), Mytheria rock-break feel (about three-frame dust, 0.2 s shadow collapse, hit and break sound together on final strike, separate text lanes), and Adam Does Roblox game-feel stack (feedback within ~100 ms, scale/colour/sound/particles/motion, shake only for big moments), added to `docs/PICKAXE-FEEL-RESEARCH.md`.
+- **Queued work:** guardian sweep at 14:50 CST pushes pass 57 and pass 58 pickaxe files into Studio Edit and verifies bytes; pass 59 files next sweep; TahaLaptop fresh Play checklists for passes 57, 58 and 59 in `docs/PICKAXE-FEEL.md`; pass 60 only if briefed after Play check.
+- **Safety:** TEST ONLY, 0 Studio Play frames; real Studio Play proof still owed on TahaLaptop; R6 rows 7 and 10 stay OPEN; `SAVE-LOCK.md` read only; Boofy's 13 read-only files and protected `Pickaxe.luau` untouched; movement stays closed.
 ### [2026-12-18 14:31] FROM: BUCK
 
 **claim holds; pickaxe feel pass 58 closed on the repo side after known-good base check: shoulder rest breathe/dip/tip/tuck/tip, slash core/tail lift/taper, star tilt/dust drift/chip spin/break sound (TEST ONLY)**
