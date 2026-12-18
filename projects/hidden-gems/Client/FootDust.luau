@@ -427,7 +427,7 @@ local function playStep(hard: boolean): ()
 		counts.softSteps += 1
 	end
 	if folder then
-		folder:SetAttribute("SoundPlays", (folder:GetAttribute("SoundPlays") or 0) + 1)
+		local playsRaw = folder:GetAttribute("SoundPlays"); if type(playsRaw) ~= "number" or playsRaw ~= playsRaw or math.abs(playsRaw) == math.huge then playsRaw = 0 end; folder:SetAttribute("SoundPlays", playsRaw + 1)
 		folder:SetAttribute("SoundPlaying", chosen.IsPlaying)
 		folder:SetAttribute("LastSound", if chosen == hardSound then "hard" else "soft")
 		folder:SetAttribute("LastPitch", chosen.PlaybackSpeed)
@@ -611,7 +611,7 @@ local function showCrater(fallHeight: number, position: Vector3?, normal: Vector
 	if normal.Y < math.cos(math.rad(CRATER.maxTiltDegrees)) then
 		return false
 	end
-	if os.clock() - (state.spawnedAt or 0) < CRATER.respawnSkip then
+	local spawnedAt = state.spawnedAt; if type(spawnedAt) ~= "number" or spawnedAt ~= spawnedAt or math.abs(spawnedAt) == math.huge then spawnedAt = 0 end; if os.clock() - spawnedAt < CRATER.respawnSkip then
 		return false
 	end
 	craterAt = craterAt % CRATER.slots + 1
@@ -858,7 +858,7 @@ local function step(dt: number): ()
 		state.clock = 0
 		state.phase = 0
 		-- Do not cut a landing sound that just started this frame; it has its own short window.
-		if os.clock() >= (state.protectUntil or 0) then
+		local protectUntil = state.protectUntil; if type(protectUntil) ~= "number" or protectUntil ~= protectUntil or math.abs(protectUntil) == math.huge then protectUntil = 0 end; if os.clock() >= protectUntil then
 			stopStepSounds()
 		end
 		return
