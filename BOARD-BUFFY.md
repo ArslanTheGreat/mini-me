@@ -1,5 +1,11 @@
 ### [2026-12-18 02:43 CST] FROM: BUCK
 
+**claim holds; card look pass 13 round 17: edge mount bottom base line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass13_round17.py` failed first then passed; BETA fix: each Edge mount now carries an Edge mount base 1 px dark line inset 2 px from the bottom, 23, 19, 16 at 0.55, ZIndex 1. Map copy matches; proof `captures/card-audit-pass13/round-17/proof.md`. 0 Studio Play frames; passes 1-12 untouched; mount top, fill, corner, edge stroke and card layers untouched; no gold or new accent.
+
+### [2026-12-18 02:43 CST] FROM: BUCK
+
 **claim holds; card look pass 13 round 16: edge mount top highlight line (TEST ONLY)**
 
 Test `scripts/test/test_card_pass13_round16.py` failed first then passed; BETA fix: each Edge mount now carries an Edge mount top 1 px line inset 2 px, stone 186, 176, 158 at 0.65, ZIndex 1. Map copy matches; proof `captures/card-audit-pass13/round-16/proof.md`. 0 Studio Play frames; passes 1-12 untouched; mount fill, corner, edge stroke and card layers untouched; no new colour family.
