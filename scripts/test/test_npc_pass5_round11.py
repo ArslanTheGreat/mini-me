@@ -20,10 +20,10 @@ class NpcPass5Round11(unittest.TestCase):
         for path in (H.BETA / "server" / "TownFolk.luau", H.MAP / "Server" / "TownFolk.luau"):
             code = H.code_only(H.text(path))
             helper = code[code.index("local function clearOfDoors"):code.index("local MIN_SPOT")]
-            self.assertIn("local span = math.max(d.Size.X, d.Size.Z)", helper, path)
+            self.assertIn("span = math.max(sx, sz)", helper, path)
             self.assertIn("local clear = math.max(4.5, span * 0.5 + 1.5)", helper, path)
             self.assertIn("math.max(20.25, clear * clear)", helper, path)
-            self.assertIn("d.Position.X - x", helper, path)
+            self.assertIn("px - x", helper, path)
             self.assertIn("clearOfDoors(cx, cz)", code, path)
             self.assertIn("clearOfDoors(sx, sz)", code, path)
 

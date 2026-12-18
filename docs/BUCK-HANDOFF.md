@@ -14,6 +14,9 @@
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. Boofy 13 read-only files, protected R6, movement and pickaxe files untouched. HUD faults were not logged on `BOARD-BOOFY.md`.
 
 
+## Update 2026-12-18 03:40 Central (Friday) (BUCK) - NPC audit pass 12 closed on the repo side (TEST ONLY)
+
+**NPC audit pass 12 closed on the repo side (TEST ONLY).** 20 fresh rounds in the pass 11 scope; 0 Studio Play frames, 0 rounds marked done. Fixed 20 faults: People stand root BasePart, GuiObject eye frames, head-look local point and walker index; TownFolk zero-length look target, clearOfDoors non-finite input and pcall door fields; NpcTalk old server remote disconnect, stored press time and clipLine trailing space; TalkBox viewport pcall, finite savedWalk and bindRemote IsA; Guidance attach/bodyOf Instance guards, restore awardPartial indices and boardPad positions; DeepWell addDust no-profile balance, rollOnce owned count and spawnGirls missing offset. Tests `scripts/test/test_npc_pass12_round01.py` to `round20.py`; doc `docs/NPC-AUDIT-PASS12.md`; proofs under `captures/npc-audit-pass12/round-01..20`; 20 `npc pass 12` TEST ONLY ledger rows. Fix commits `7ae63e55`, `a125e65b`, `aabd262c`, `b3ef3647`, `4d731a37`. Six stale source pins updated (three NPC pass 4/5/9, r6 audit round 18, world pass 3 round 19 and world pass 6 round 11); all NPC pass 1-12 tests OK (247, skipped 129). Full suite 5494 tests with 4 failures (2 count mirror, GearPanel and UltimateCinema outside lane), so maintain --write was not run. R6/C0 only, never `Right Shoulder.Transform`, no R15; Boofy read-only files, SAVE-LOCK, pickaxe, movement and world source untouched; no save or publish.
 
 ## Update 2026-12-17 21:28 Central (Thursday) (BUCK) - movement audit pass 33 closed on the repo side (TEST ONLY)
 

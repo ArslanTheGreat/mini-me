@@ -25,8 +25,10 @@ class TalkBoxViewportTest(unittest.TestCase):
             self.assertIn("return fallback", helper, path)
             block = src[src.index("local function viewport()"):src.index("local function short(text)")]
             self.assertIn("local size = camera and camera.ViewportSize or Vector2.new(1280, 720)", block, path)
-            self.assertIn("local w = finiteNumber(size.X, 1280)", block, path)
-            self.assertIn("local h = finiteNumber(size.Y, 720)", block, path)
+            self.assertIn("local ok, sx, sy = pcall(function()", block, path)
+            self.assertIn("return size.X, size.Y", block, path)
+            self.assertIn("local w = if ok then finiteNumber(sx, 1280) else 1280", block, path)
+            self.assertIn("local h = if ok then finiteNumber(sy, 720) else 720", block, path)
             self.assertIn("return HudLayout.viewport(w, h)", block, path)
 
     def test_talk_layout_fallback_and_camera_rebind_stay(self) -> None:

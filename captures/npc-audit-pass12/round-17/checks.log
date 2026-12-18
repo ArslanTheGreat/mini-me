@@ -1,0 +1,12 @@
+NPC AUDIT PASS 12 ROUND 17
+STATUS: TEST ONLY - 0 Studio Play frames
+COMMIT: 4d731a37
+TEST: scripts/test/test_npc_pass12_round17.py
+
+$ python3 -m unittest scripts.test.test_npc_pass12_round17  # before fix
+FAILED - old source missing the guard
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_npc_pass12_round17  # after fix
+Ran 1 test - OK (source assertion; headless checks skip without a Luau binary)
+EXIT=0

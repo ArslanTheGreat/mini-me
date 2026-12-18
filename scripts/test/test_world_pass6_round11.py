@@ -11,7 +11,8 @@ class T(unittest.TestCase):
             pad = s[s.index("local function boardPad"):s.index("local function buildGivers")]
             giv = s[s.index("local function buildGivers"):s.index("-- ---------------------------------------------------------------- the loop", s.index("local function buildGivers"))]
             self.assertIn("if not (board and board:IsA(\"BasePart\")) then\n\t\treturn nil\n\tend", pad, str(p))
-            self.assertIn("pad.Position = Vector3.new(board.Position.X, y, board.Position.Z + 4.4)", pad, str(p))
+            self.assertIn("local bpos = board.Position", pad, str(p))
+            self.assertIn("pad.Position = Vector3.new(bpos.X, y, bpos.Z + 4.4)", pad, str(p))
             self.assertNotIn("pad.Position = Vector3.new(SPAWN.X", pad, str(p))
             self.assertIn("local boardReady = board ~= nil and board:IsA(\"BasePart\")", giv, str(p))
             self.assertIn("local allHere = boardReady and marlow ~= nil and sedge ~= nil and bram ~= nil", giv, str(p))

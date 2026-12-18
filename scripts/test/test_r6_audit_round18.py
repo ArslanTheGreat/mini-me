@@ -36,7 +36,8 @@ class R6Round18Audit(unittest.TestCase):
 
     def test_closing_does_not_restore_the_old_lifes_saved_speed(self) -> None:
         self.assertIn("local function giveWalkBack()", self.src)
-        self.assertIn("if savedWalk and savedHumanoid and savedHumanoid == hum and hum.Parent then", self.src)
+        self.assertIn('if type(savedWalk) == "number" and savedWalk == savedWalk and math.abs(savedWalk) ~= math.huge', self.src)
+        self.assertIn("and savedHumanoid and savedHumanoid == hum and hum.Parent then", self.src)
         self.assertIn("hum.WalkSpeed = savedWalk", self.src)
         self.assertIn("savedHumanoid = nil", self.src)
         # Model the old life's humanoid and a respawned humanoid.

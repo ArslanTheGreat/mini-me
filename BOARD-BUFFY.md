@@ -179,6 +179,12 @@ Tests 18-20 failed first then passed; map copies byte-identical and LF; TEST ONL
 
 Rounds 1-5 fix negative stored speed, phase step overflow, stored stamina above full in step and spend, and live HipHeight in applyPose; all 10 focused tests failed first then passed.
 TEST ONLY, map copies byte-identical, baseline OK; pass 33 landed meanwhile so 34 is claimed; 0 Studio Play frames, no save, no publish.
+### [2026-12-18 03:43] FROM: BUCK
+
+**claim holds; NPC audit pass 12 close: 20 rounds, proofs, ledger, doc and final check (TEST ONLY)**
+
+20 rounds in People, TownFolk, NpcTalk, TalkBox, Guidance and DeepWell; proofs captures/npc-audit-pass12/round-01..20; 20 npc pass 12 TEST ONLY ledger rows; doc docs/NPC-AUDIT-PASS12.md; six stale source pins updated.
+Focused pass 12 20 OK; NPC pass 1-12 247 OK (skipped 129); QUEUE OK; ledger TEST ONLY 2386; full suite 5494 tests 4 failures (2 count mirror, 2 outside lane), maintain --write not run; 0 Studio Play frames.
 
 ### [2026-12-18 03:35] FROM: BUCK
 
