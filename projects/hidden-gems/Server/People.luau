@@ -1036,23 +1036,32 @@ RunService.Heartbeat:Connect(function(dt)
 			end
 			if (entry.pause or 0) > 0 then
 				entry.pause = entry.pause - dt
-				entry.humanoid:MoveTo(anchor)
+				-- Pass 22 round 12: guard every walker MoveTo call inside pcall.
+				pcall(function()
+					entry.humanoid:MoveTo(anchor)
+				end)
 				animateWalk(entry, dt, false)
 				turnBody(entry, dt, nearest, best)
 			else
 			if entry.paused then
 				entry.paused = false
-				entry.humanoid:MoveTo(entry.waypoints[entry.index])
+				pcall(function()
+					entry.humanoid:MoveTo(entry.waypoints[entry.index])
+				end)
 				entry.stuckFor = 0
 			end
 			if (entry.rest or 0) > 0 then
 				entry.rest = entry.rest - dt
 				if entry.rest > 0 then
-					entry.humanoid:MoveTo(anchor)
+					pcall(function()
+						entry.humanoid:MoveTo(anchor)
+					end)
 					turnBody(entry, dt, nearest, best)
 				else
 					entry.rest = nil
-					entry.humanoid:MoveTo(entry.waypoints[entry.index])
+					pcall(function()
+						entry.humanoid:MoveTo(entry.waypoints[entry.index])
+					end)
 					entry.stuckFor = 0
 				end
 				animateWalk(entry, dt, false)
@@ -1084,7 +1093,9 @@ RunService.Heartbeat:Connect(function(dt)
 							local flat = Vector3.new(dir.X, 0, dir.Z)
 							local flatUnit = if flat.Magnitude > 0.1 then flat / flat.Magnitude else nil
 							if flatUnit then
-								entry.humanoid:MoveTo(anchor + flatUnit * 3)
+								pcall(function()
+									entry.humanoid:MoveTo(anchor + flatUnit * 3)
+								end)
 							end
 							entry.nudges = (entry.nudges or 0) + 1
 							if entry.nudges > 8 then
@@ -1093,7 +1104,9 @@ RunService.Heartbeat:Connect(function(dt)
 									local here = anchor
 									local step = Vector3.new(here.X + flatUnit.X * 4, target.Y + 2.6, here.Z + flatUnit.Z * 4)
 									entry.root.CFrame = CFrame.new(step, Vector3.new(target.X, target.Y, target.Z))
-									entry.humanoid:MoveTo(target)
+									pcall(function()
+										entry.humanoid:MoveTo(target)
+									end)
 								end
 							end
 						end
