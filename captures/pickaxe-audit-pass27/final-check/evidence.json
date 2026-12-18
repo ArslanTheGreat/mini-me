@@ -20,15 +20,15 @@
     ]
   },
   "full_suite": {
-    "ran": 4936,
+    "ran": 4937,
     "failures": 52,
     "skipped": 1620
   },
-  "ledger": "PLAY FRAME 0; PC ONLY 4; TEST ONLY 2039",
+  "ledger": "PLAY FRAME 0; PC ONLY 4; TEST ONLY 1957",
   "queue": "QUEUE OK",
   "baseline": "BASELINE OK",
   "map_copies": "byte-identical for 5 changed files",
-  "commit": "c0bbc580",
+  "commit": "db7a169f",
   "prior_pass25_untouched": true,
   "origin_pass26_untouched": true
 }

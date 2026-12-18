@@ -12,5 +12,5 @@
 - **Before fix:** exit 1 (expected fail)
 - **After fix:** exit 0 (pass)
 - **Map copy:** synced byte-identical under `projects/hidden-gems` for every changed BETA file.
-- **Commit:** `c0bbc580`
+- **Commit:** `db7a169f`
 - **Rules kept:** TEST ONLY, 0 done, no Studio work, no save or publish; clip 8860 shape unchanged; hit stays stat-driven; pick head position stays visual only; R6 C0 only, no RightShoulder.Transform, no R15.
