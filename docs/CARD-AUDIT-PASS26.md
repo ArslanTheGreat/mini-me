@@ -46,3 +46,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass26_round05.py` failed first, then passed; focused card suite `Ran 638 tests OK (skipped=34)`; count mirror 2 OK at 7408; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 06 - Bond track corner right
+
+- **Fault / gap:** The bond track top rail ended at y 0.16 while the right side rail started at y 0.18, leaving the top right corner open.
+- **Fix:** Add a static Bond track corner right inside bondTrack at scale 0.96, 0.16, size 0.02 x 0.02, FRAME_RIM at 0.6, ZIndex 4. Fix commit `49f031eaf`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass26/round-06/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass26_round06.py` failed first, then passed; focused card suite `Ran 639 tests OK (skipped=34)`; count mirror 2 OK at 7409; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
