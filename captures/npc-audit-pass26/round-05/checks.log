@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_round05_guard (scripts.test.test_npc_pass26_round05.NpcPass26Round05.test_round05_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass26-wt\scripts\test\test_npc_pass26_round05.py", line 18, in test_round05_guard
+    self.assertIn('local okHuman, hasHuman = pcall(function() if not okModel or not isModel or not model:FindFirstChildOfClass("Humanoid") then return false end return true end)', flat, path)
+AssertionError: 'local okHuman, hasHuman = pcall(function() if not okModel or not isModel or not model:FindFirstChildOfClass("Humanoid") then return false end return true end)' not found in 'local function isPerson(model): boolean local okModel, isModel = pcall(function() return model:IsA("Model") end) if not okModel or not isModel or not model:FindFirstChildOfClass("Humanoid") then return false end if type(model.Name) ~= "string" then return false end if string.sub(model.Name, 1, 5) == "Girl_" then return false end local okAttr, attrName = pcall(function() local attrName = model:GetAttribute("PersonName") return attrName end) if not okAttr then attrName = nil end local blankName = type(attrName) == "string" and attrName ~= "" and trim(attrName) == "" local okOutsideName, outsideWithoutName = pcall(function() if model:GetAttribute("PersonName") == nil and not inTownFolk(model) then return true end return false end) if not okOutsideName then return false end if outsideWithoutName or (blankName and not inTownFolk(model)) then return false end local okStart, start = pcall(function() return model.Parent end) if not okStart then return false end local parent = start while parent do local okParent, isGirls, nextParent = pcall(function() return parent.Name == "DeepWellGirls", parent.Parent end) if not okParent then return false end if isGirls then return false end parent = nextParent end return Players:GetPlayerFromCharacter(model) == nil end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass26-wt\projects\hidden-gems-beta\src\server\NpcTalk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.045s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.051s
+
+OK
+
+REGRESSION:
+...ssssssssssss.................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 512 tests in 9.027s
+
+OK (skipped=12)

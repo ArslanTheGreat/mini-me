@@ -1,0 +1,60 @@
+name: tmp-lm-r13-fix
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/entries/lm_r13_fix.md'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Restore round 12 entry and remove temp files
+        run: |
+          git config user.name "Buffy"
+          git config user.email "buffy@users.noreply.github.com"
+          python3 - <<'PY'
+          import subprocess, time
+          from pathlib import Path
+          OLD = "b81f6acf7e842660024b1aeb6a65fcb03bcc5acf"
+          H12 = "### [2026-12-17 17:55] FROM: BUFFY - LOST MERIDIAN"
+          ANCHOR = "### [2026-12-17 17:05] FROM: BUFFY - BETA v794 sweep 7"
+          for attempt in range(10):
+              subprocess.run(["git", "fetch", "-q", "origin", "main"], check=True)
+              subprocess.run(["git", "reset", "-q", "--hard", "origin/main"], check=True)
+              p = Path("BOARD-BOOFY.md")
+              cur = p.read_bytes().decode("utf-8-sig").replace("\r\n", "\n")
+              if H12 in cur:
+                  print("round 12 entry already present")
+              else:
+                  prev = subprocess.run(["git", "show", OLD + ":BOARD-BOOFY.md"], capture_output=True, check=True).stdout
+                  pl = prev.decode("utf-8-sig").replace("\r\n", "\n").split("\n")
+                  h = pl.index(H12)
+                  e = next(k for k in range(h + 1, len(pl)) if pl[k].startswith("### "))
+                  block = pl[h:e]
+                  while block and block[-1].strip() == "":
+                      block.pop()
+                  lines = cur.split("\n")
+                  a = next(k for k, l in enumerate(lines) if l.startswith(ANCHOR))
+                  new_lines = lines[:a] + block + [""] + lines[a:]
+                  p.write_bytes("\n".join(new_lines).encode("utf-8"))
+                  subprocess.run(["git", "add", "BOARD-BOOFY.md"], check=True)
+              for f in [".github/workflows/tmp-lm-r13-fix.yml", ".github/entries/lm_r13_fix.md"]:
+                  subprocess.run(["git", "rm", "-q", "--ignore-unmatch", f], check=True)
+              st = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout
+              if not st.strip():
+                  print("nothing to commit")
+                  break
+              subprocess.run(["git", "commit", "-q", "-m", "BOARD-BOOFY: restore Lost Meridian round 12 entry removed by round 13 cleanup"], check=True)
+              if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"]).returncode == 0:
+                  print("round 12 entry restored")
+                  break
+              time.sleep(5)
+          else:
+              raise SystemExit(1)
+          PY

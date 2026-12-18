@@ -643,6 +643,12 @@ function CardArt.draw(parent, g, opts)
 	if string.find(displayName, "%S") == nil then
 		displayName = "?"
 	end
+	if string.find(displayName, "%c") then
+		displayName = string.gsub(tostring(displayName), "%c+", " ")
+		if string.find(displayName, "%S") == nil then
+			displayName = "?"
+		end
+	end
 	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	zoneName = string.gsub(zoneName, "%c+", " ")
 	if not string.find(zoneName, "%S") then
@@ -792,6 +798,12 @@ function CardArt.draw(parent, g, opts)
 	local namePlateCornerRight = frame(root, "Name plate corner right", UDim2.fromOffset(85, 11), UDim2.fromOffset(1, 1), FRAME_RIM)
 	namePlateCornerRight.BackgroundTransparency = 0.65
 	namePlateCornerRight.ZIndex = 4
+	local namePlateBaseCornerLeft = frame(root, "Name plate base corner left", UDim2.fromOffset(10, 33), UDim2.fromOffset(1, 1), FRAME_RIM)
+	namePlateBaseCornerLeft.BackgroundTransparency = 0.65
+	namePlateBaseCornerLeft.ZIndex = 4
+	local namePlateBaseCornerRight = frame(root, "Name plate base corner right", UDim2.fromOffset(85, 33), UDim2.fromOffset(1, 1), FRAME_RIM)
+	namePlateBaseCornerRight.BackgroundTransparency = 0.65
+	namePlateBaseCornerRight.ZIndex = 4
 	local titleEdge = frame(root, "Title edge", UDim2.fromOffset(7, 9), UDim2.fromOffset(3, 26), Color3.fromRGB(186, 176, 158))
 	titleEdge.BackgroundTransparency = 0.25
 	titleEdge.ZIndex = 3
@@ -986,6 +998,12 @@ function CardArt.draw(parent, g, opts)
 	local textBoxBase = frame(root, "Text box base", UDim2.fromOffset(10, 131), UDim2.fromOffset(76, 1), FRAME_INK)
 	textBoxBase.BackgroundTransparency = 0.5
 	textBoxBase.ZIndex = 4
+	local textBoxBaseCornerLeft = frame(root, "Text box base corner left", UDim2.fromOffset(8, 131), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	textBoxBaseCornerLeft.BackgroundTransparency = 0.6
+	textBoxBaseCornerLeft.ZIndex = 4
+	local textBoxBaseCornerRight = frame(root, "Text box base corner right", UDim2.fromOffset(86, 131), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	textBoxBaseCornerRight.BackgroundTransparency = 0.6
+	textBoxBaseCornerRight.ZIndex = 4
 	local abilityPlate = frame(root, "Ability plate", UDim2.fromOffset(11, 108), UDim2.fromOffset(74, 11), INK)
 	abilityPlate.BackgroundTransparency = 0.4
 	abilityPlate.ZIndex = 4
@@ -1156,6 +1174,12 @@ function CardArt.draw(parent, g, opts)
 	local rarityDivider = frame(root, "Rarity divider", UDim2.fromOffset(68, 94), UDim2.fromOffset(1, 8), FRAME_INK)
 	rarityDivider.BackgroundTransparency = 0.55
 	rarityDivider.ZIndex = 4
+	local rarityDividerCapTop = frame(root, "Rarity divider cap top", UDim2.fromOffset(67, 93), UDim2.fromOffset(3, 1), FRAME_RIM)
+	rarityDividerCapTop.BackgroundTransparency = 0.55
+	rarityDividerCapTop.ZIndex = 4
+	local rarityDividerCapBottom = frame(root, "Rarity divider cap bottom", UDim2.fromOffset(67, 102), UDim2.fromOffset(3, 1), FRAME_RIM)
+	rarityDividerCapBottom.BackgroundTransparency = 0.55
+	rarityDividerCapBottom.ZIndex = 4
 	local rankBadge = line(root, "Rank", CardArt.RANK_BADGE.x, CardArt.RANK_BADGE.y, CardArt.RANK_BADGE.w, CardArt.RANK_BADGE.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)
 	rankBadge.ZIndex = 5
@@ -1401,6 +1425,12 @@ function CardArt.page(parent, g, opts)
 	local pageTitleBand = frame(page, "Page title band", UDim2.fromScale(0.06, 0.152), UDim2.fromScale(0.88, 0.014), rank.colour)
 	pageTitleBand.BackgroundTransparency = 0.45
 	pageTitleBand.ZIndex = 3
+	local pageTitleCornerLeft = frame(page, "Page title corner left", UDim2.fromScale(0.066, 0.16), UDim2.fromScale(0.004, 0.004), FRAME_RIM)
+	pageTitleCornerLeft.BackgroundTransparency = 0.6
+	pageTitleCornerLeft.ZIndex = 2
+	local pageTitleCornerRight = frame(page, "Page title corner right", UDim2.fromScale(0.934, 0.16), UDim2.fromScale(0.004, 0.004), FRAME_RIM)
+	pageTitleCornerRight.BackgroundTransparency = 0.6
+	pageTitleCornerRight.ZIndex = 2
 	local pageDivider = frame(page, "Page divider", UDim2.fromScale(0.06, 0.178), UDim2.fromScale(0.88, 0.004), FRAME_RIM)
 	pageDivider.BackgroundTransparency = 0.45
 	pageDivider.ZIndex = 2
@@ -1536,6 +1566,12 @@ function CardArt.page(parent, g, opts)
 	local sentenceCornerRight = frame(sentenceBox, "Description top corner right", UDim2.fromScale(0.945, 0.06), UDim2.fromScale(0.015, 0.06), FRAME_RIM)
 	sentenceCornerRight.BackgroundTransparency = 0.7
 	sentenceCornerRight.ZIndex = 2
+	local sentenceFootCornerLeft = frame(sentenceBox, "Description foot corner left", UDim2.fromScale(0.04, 0.88), UDim2.fromScale(0.015, 0.06), FRAME_RIM)
+	sentenceFootCornerLeft.BackgroundTransparency = 0.55
+	sentenceFootCornerLeft.ZIndex = 2
+	local sentenceFootCornerRight = frame(sentenceBox, "Description foot corner right", UDim2.fromScale(0.945, 0.88), UDim2.fromScale(0.015, 0.06), FRAME_RIM)
+	sentenceFootCornerRight.BackgroundTransparency = 0.7
+	sentenceFootCornerRight.ZIndex = 2
 	local sentenceAccent = frame(page, "Description accent", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.88, 0.008), rank.colour)
 	sentenceAccent.BackgroundTransparency = 0.55
 	sentenceAccent.ZIndex = 3

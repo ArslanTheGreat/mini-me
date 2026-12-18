@@ -4,7 +4,7 @@ One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
 SINCE: 2026-12-18 00:01 UTC
-RELEASED BY:
+RELEASED BY: PARTNER (Buffy) 2026-12-18 20:56 UTC
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
 
