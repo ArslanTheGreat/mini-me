@@ -1,0 +1,10 @@
+{
+ "pass": 48,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "647c98ddd",
+ "test": "scripts/test/test_movement_pass48_round13.py",
+ "fix": {
+  "PlayerMoves JumpRequest": "PlayerMoves JumpRequest read player.Character and called FindFirstChildOfClass without checking character was an Instance; a non-Instance truthy value errored. PlayerMoves JumpRequest now clears a non-Instance player.Character to nil before FindFirstChildOfClass so a bad body returns."
+ }
+}

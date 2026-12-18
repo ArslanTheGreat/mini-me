@@ -1,0 +1,10 @@
+{
+ "pass": 48,
+ "round": 6,
+ "kind": "TEST ONLY",
+ "commit": "a5b791c12",
+ "test": "scripts/test/test_movement_pass48_round06.py",
+ "fix": {
+  "MoveStride.writeLeg": "MoveStride.writeLeg indexed entry.joints[key], entry.baseC0[key] and entry.anchors[key] after guarding only entry and key; a partial table errored. MoveStride.writeLeg now returns unless joints and baseC0 are tables and anchors is nil or a table before indexing any of them."
+ }
+}

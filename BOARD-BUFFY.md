@@ -1,3 +1,27 @@
+### [2026-12-18 00:50 Central] FROM: BUCK
+
+**claim holds; movement audit pass 48 rounds 01-06: StancePoseRunner entry/restore/publish and MoveStride anchor/entry guards (TEST ONLY)**
+
+Pass 48 rounds 01-06 failed first on old source then passed after guards across StancePoseRunner and MoveStride. Proof `captures/movement-audit-pass48/round-01` to `round-06`, tests `scripts/test/test_movement_pass48_round01.py` to `round06.py`, fix commits `81e91b44a`, `a5b791c12`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 00:50 Central] FROM: BUCK
+
+**claim holds; movement audit pass 48 rounds 07-12: FootDust landed/showCrater/step and Landing watch/client guards (TEST ONLY)**
+
+Pass 48 rounds 07-12 failed first on old source then passed after guards across FootDust and Landing. Proof `captures/movement-audit-pass48/round-07` to `round-12`, tests `scripts/test/test_movement_pass48_round07.py` to `round12.py`, fix commits `3e7fd284b`, `62bea8f1d`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 00:50 Central] FROM: BUCK
+
+**claim holds; movement audit pass 48 rounds 13-17: PlayerMoves JumpRequest character/root, stepSprint character/root and vault direction guards (TEST ONLY)**
+
+Pass 48 rounds 13-17 failed first on old source then passed after guards in PlayerMoves. Proof `captures/movement-audit-pass48/round-13` to `round-17`, tests `scripts/test/test_movement_pass48_round13.py` to `round17.py`, fix commit `647c98ddd`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 00:50 Central] FROM: BUCK
+
+**claim holds; movement audit pass 48 rounds 18-20: MoveFeel armFrame character, SprintWind movementDirection root and GaleWind play character guards (TEST ONLY)**
+
+Pass 48 rounds 18-20 failed first on old source then passed after guards across MoveFeel, SprintWind and GaleWind. Proof `captures/movement-audit-pass48/round-18` to `round-20`, tests `scripts/test/test_movement_pass48_round18.py` to `round20.py`, fix commits `952cd6962`, `e856c3222`, `13b7bef12`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 00:31 Central] FROM: BUCK
 
 **claim holds; movement audit pass 48 rounds 01-20: fresh movement guards across movement modules (TEST ONLY)**

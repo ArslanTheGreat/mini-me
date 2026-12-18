@@ -1,0 +1,10 @@
+{
+ "pass": 48,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "81e91b44a",
+ "test": "scripts/test/test_movement_pass48_round01.py",
+ "fix": {
+  "StancePoseRunner.applyPose": "StancePoseRunner.applyPose indexed entry.joints and entry.baseC0 without checking entry or its tables; a nil, number or partial table entry errored before the row guard finished. StancePoseRunner.applyPose now returns after the row guard unless entry, entry.joints, entry.baseC0 and entry.wrote are tables."
+ }
+}
