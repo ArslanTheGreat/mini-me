@@ -924,6 +924,8 @@ function DeepWell.start()
 			control = nil
 		end
 	end
+	-- Pass 28 round 13: guard the control OnInvoke assignment inside pcall.
+	local okInvoke = pcall(function()
 	control.OnInvoke = function(action, player)
 		local who = player or game:GetService("Players"):GetPlayers()[1]
 		if action == "Pull" then
@@ -942,6 +944,10 @@ function DeepWell.start()
 			return tostring(DeepWell.state(who).dust)
 		end
 		return "unknown"
+	end
+	end)
+	if not okInvoke then
+		control = nil
 	end
 
 	pcall(function()
@@ -972,21 +978,66 @@ function DeepWell.start()
 		remotes = nil
 	end
 
-	local getState = Instance.new("RemoteFunction")
-	getState.Name = "GetState"
-	getState.Parent = remotes
-	local pull = Instance.new("RemoteFunction")
-	pull.Name = "Pull"
-	pull.Parent = remotes
-	local open = Instance.new("RemoteEvent")
-	open.Name = "Open"
-	open.Parent = remotes
-	local reveal = Instance.new("RemoteEvent")
-	reveal.Name = "Reveal"
-	reveal.Parent = remotes
-	local ready = Instance.new("RemoteEvent")
-	ready.Name = "Ready"
-	ready.Parent = remotes
+	-- Pass 28 round 14: guard creating, naming and attaching GetState inside pcall.
+	local getState = nil
+	local okGetState = pcall(function()
+		getState = Instance.new("RemoteFunction")
+		getState.Name = "GetState"
+		getState.Parent = remotes
+	end)
+	if not okGetState then
+		getState = nil
+	end
+	-- Pass 28 round 15: guard creating, naming and attaching Pull inside pcall.
+	local pull = nil
+	local okPull = pcall(function()
+		pull = Instance.new("RemoteFunction")
+		pull.Name = "Pull"
+		pull.Parent = remotes
+	end)
+	if not okPull then
+		pull = nil
+	end
+	-- Pass 28 round 16: guard creating, naming and attaching Open inside pcall.
+	local open = nil
+	local okOpen = pcall(function()
+		open = Instance.new("RemoteEvent")
+		open.Name = "Open"
+		open.Parent = remotes
+	end)
+	if not okOpen then
+		open = nil
+	end
+	-- Pass 28 round 17: guard creating, naming and attaching Reveal inside pcall.
+	local reveal = nil
+	local okReveal = pcall(function()
+		reveal = Instance.new("RemoteEvent")
+		reveal.Name = "Reveal"
+		reveal.Parent = remotes
+	end)
+	if not okReveal then
+		reveal = nil
+	end
+	-- Pass 28 round 18: guard creating, naming and attaching Ready inside pcall.
+	local ready = nil
+	local okReady = pcall(function()
+		ready = Instance.new("RemoteEvent")
+		ready.Name = "Ready"
+		ready.Parent = remotes
+	end)
+	if not okReady then
+		ready = nil
+	end
+	-- Pass 28 round 18: a failed or missing remote stops start before the handlers below.
+	if not (remotes and getState and pull and open and reveal and ready) then
+		warn("[DeepWell] remote setup failed; skipping start")
+		pcall(function()
+			if remotes then
+				remotes:Destroy()
+			end
+		end)
+		return nil
+	end
 	DeepWell.onReady = function(player, dust)
 		pcall(function()
 			DeepWell.pulse()
