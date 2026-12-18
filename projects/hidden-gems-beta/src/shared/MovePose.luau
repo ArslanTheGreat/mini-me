@@ -93,7 +93,7 @@ MovePose.ORDER = { "forward", "forwardLeft", "left", "backLeft", "back", "backRi
 function MovePose.alpha(dt: number, seconds: number): number
 	if type(dt) ~= "number" then return 0 end; if not dt or dt ~= dt or dt <= 0 then
 		return 0
-	end
+	end; if math.abs(dt) == math.huge then return 0 end
 	if type(seconds) ~= "number" or seconds ~= seconds or math.abs(seconds) == math.huge then return 0 end
 	if seconds <= 0 then return 1 end
 	-- non-finite ease time holds the value still

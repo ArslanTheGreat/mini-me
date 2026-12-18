@@ -1,0 +1,31 @@
+== baseline ==
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+exit=0
+== queue ==
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+exit=0
+== proof ledger ==
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2936 rows
+exit=0
+== pass 44 focused ==
+Ran 40 tests in 1.978s
+OK
+== movement pass suite ==
+Ran 1112 tests in 35.916s
+OK (skipped=141)
+== full suite ==
+ERROR: test_prompt_tier_gate_sanitizes_values (test_pickaxe_pass9_round15.PickaxePass9Round15Test.test_prompt_tier_gate_sanitizes_values)
+FAIL: test_feed_mirrors_the_real_suite (test_count_mirror.CountMirror.test_feed_mirrors_the_real_suite)
+FAIL: test_readme_mirrors_the_real_suite (test_count_mirror.CountMirror.test_readme_mirrors_the_real_suite)
+FAIL: test_six_nodes_a_map_and_one_letter_each (test_ore_grades.OreNodeWiringTest.test_six_nodes_a_map_and_one_letter_each)
+FAIL: test_round_16 (test_pickaxe_pass42_round16.PickaxePass42Round16Test.test_round_16)
+FAIL: test_round_19_guard (test_pickaxe_pass43_round19.PickaxePass43Round19Test.test_round_19_guard)
+FAIL: test_the_clip_is_the_same_on_every_rung (test_pickaxe_retime.TimingTest.test_the_clip_is_the_same_on_every_rung)
+FAIL: test_bar_is_its_own_script_and_floats_at_plan_geometry (test_stamina.StaminaTest.test_bar_is_its_own_script_and_floats_at_plan_geometry)
+FAIL: test_viewport_width_and_height_are_finite (test_world_pass3_round19.TalkBoxViewportTest.test_viewport_width_and_height_are_finite)
+FAIL: test_stop_walk_and_watch_save_fallback_18 (test_world_pass9_round16.T.test_stop_walk_and_watch_save_fallback_18)
+Ran 6281 tests in 156.512s
+FAILED (failures=9, errors=1, skipped=1836)
+suite_exit=1
+maintain_exit=1

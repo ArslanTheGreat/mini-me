@@ -66,7 +66,7 @@ end
 
 local function forgetCharacter()
 	restoreArms()
-	if armState.character then
+	if typeof(armState.character) == "Instance" then
 		armState.character:SetAttribute("HG_RunArmsWeight", 0)
 		armState.character:SetAttribute("HG_RunArmsClipLeft", 0)
 		armState.character:SetAttribute("HG_RunArmsClipRight", 0)
@@ -105,6 +105,7 @@ local function clipPitch(joint, sign)
 	if tr.XVector.X ~= tr.XVector.X or tr.XVector.Y ~= tr.XVector.Y or math.abs(tr.XVector.X) == math.huge or math.abs(tr.XVector.Y) == math.huge then
 		return 0
 	end
+	if type(sign) ~= "number" and type(sign) ~= "string" then sign = 0 end; sign = tonumber(sign) or 0; if sign ~= sign or math.abs(sign) == math.huge then sign = 0 end
 	local z = math.atan2(tr.XVector.Y, tr.XVector.X)
 	return sign * math.deg(z)
 end

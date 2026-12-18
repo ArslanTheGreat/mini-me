@@ -1,0 +1,14 @@
+maintain: optional library missing: Pillow - any test that needs it stops at import, so read those as a missing library, not as broken code. Install it with: pip install --user pillow
+maintain: test suite failed:
+======================================================================
+FAIL: test_stop_walk_and_watch_save_fallback_18 (test_world_pass9_round16.T.test_stop_walk_and_watch_save_fallback_18)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_world_pass9_round16.py", line 19, in test_stop_walk_and_watch_save_fallback_18
+    self.assertIn("savedWalk = hum.WalkSpeed", body, f"{p} {name}")
+AssertionError: 'savedWalk = hum.WalkSpeed' not found in 'local function stopWalk()\n\tlocal hum = humanoid()\n\tif not hum then\n\t\treturn\n\tend\n\tif not savedHumanoid or savedHumanoid ~= hum then\n\t\tsavedHumanoid = hum\n\t\tsavedWalk = nil\n\t\t-- Pass 17 round 12: read the Humanoid WalkSpeed inside pcall.\n\t\tlocal okSpeed, speed = pcall(function()\n\t\t\treturn hum.WalkSpeed\n\t\tend)\n\t\tif okSpeed and type(speed) == "number" and speed == speed and speed > 0 and speed ~= math.huge and speed ~= -math.huge then\n\t\t\tsavedWalk = speed\n\t\telse\n\t\t\tsavedWalk = FALLBACK_WALK\n\t\tend\n\tend\n\tpcall(function()\n\t\tif hum.WalkSpeed ~= 0 then\n\t\t\thum.WalkSpeed = 0\n\t\tend\n\tend)\n\tbox:SetAttribute("TalkWalk", 0)\nend\n\n' : /workspace/chats/1d5a6b4d3c314cc59fad1406/projects/hidden-gems-beta/src/client/TalkBox.luau stopWalk
+
+----------------------------------------------------------------------
+Ran 6281 tests in 139.039s
+
+FAILED (failures=9, errors=1, skipped=1836)

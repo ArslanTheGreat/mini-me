@@ -78,6 +78,7 @@ end
 
 local function _play(name: string)
 	-- PASS 177: nothing is played here. `MovePoseRunner` owns every locomotion track.
+	if type(name) ~= "string" then name = "idle" end
 	player:SetAttribute("HG_MoveWanted", name)
 	current = name
 	report()
@@ -112,6 +113,7 @@ local function pick(): string
 end
 
 local function watch(char)
+	if typeof(char) ~= "Instance" then return end
 	player:SetAttribute("HG_MoveStage", 3)
 	char:WaitForChild("Humanoid", 15)
 	if player.Character ~= char then return end

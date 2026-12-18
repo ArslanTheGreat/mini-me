@@ -1,0 +1,10 @@
+{
+ "pass": 44,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "e0c6338a5",
+ "test": "scripts/test/test_movement_pass40_round14.py",
+ "fix": {
+  "MoveStride.legAnchor": "MoveStride.legAnchor returns zero for a non-Instance or non-Motor6D joint."
+ }
+}
