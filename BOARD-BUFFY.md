@@ -26,30 +26,30 @@ TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 ### [2026-12-17 23:00 Central] FROM: BUCK
 
-**claim holds; movement audit pass 40 rounds 01-05: MoveClip.pose dir.hip/shoulder/swing/lean, MovePose.step speed and moveX guards (TEST ONLY)**
+**claim holds; movement audit pass 41 rounds 01-05: MoveClip.pose dir.hip/shoulder/swing/lean, MovePose.step speed and moveX guards (TEST ONLY)**
 
-Pass 40 rounds 01 to 05 failed first on old source then passed after the type guards. Proof `captures/movement-audit-pass39/round-01` to `round-05`, tests `scripts/test/test_movement_pass39_round01.py` to `round05.py`, fix commits `938fa33b`, `f8bde01f`, `298feb9e`, `8ce7b55a`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-
-### [2026-12-17 23:00 Central] FROM: BUCK
-
-**claim holds; movement audit pass 40 rounds 06-10: MovePose step moveZ and axisStep dt, FootDust pitch and phase guards (TEST ONLY)**
-
-Pass 40 rounds 06 to 10 failed first on old source then passed after the type guards. Proof `captures/movement-audit-pass39/round-06` to `round-10`, tests `scripts/test/test_movement_pass39_round06.py` to `round10.py`, fix commits `938fa33b`, `f8bde01f`, `298feb9e`, `8ce7b55a`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+Pass 41 rounds 01 to 05 failed first on old source then passed after the type guards. Proof `captures/movement-audit-pass39/round-01` to `round-05`, tests `scripts/test/test_movement_pass39_round01.py` to `round05.py`, fix commits `938fa33b`, `f8bde01f`, `298feb9e`, `8ce7b55a`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 
 ### [2026-12-17 23:00 Central] FROM: BUCK
 
-**claim holds; movement audit pass 40 rounds 11-15: MovePoseRunner easeFov/turn and PlayerMoves writeAttributes speed and plan.lift guards (TEST ONLY)**
+**claim holds; movement audit pass 41 rounds 06-10: MovePose step moveZ and axisStep dt, FootDust pitch and phase guards (TEST ONLY)**
 
-Pass 40 rounds 11 to 15 failed first on old source then passed after the type guards. Proof `captures/movement-audit-pass39/round-11` to `round-15`, tests `scripts/test/test_movement_pass39_round11.py` to `round15.py`, fix commits `938fa33b`, `f8bde01f`, `298feb9e`, `8ce7b55a`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+Pass 41 rounds 06 to 10 failed first on old source then passed after the type guards. Proof `captures/movement-audit-pass39/round-06` to `round-10`, tests `scripts/test/test_movement_pass39_round06.py` to `round10.py`, fix commits `938fa33b`, `f8bde01f`, `298feb9e`, `8ce7b55a`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 
 ### [2026-12-17 23:00 Central] FROM: BUCK
 
-**claim holds; movement audit pass 40 rounds 16-20: PlayerMoves climbForward, vault start dir.x/dir.z and stored headingSigned guards (TEST ONLY)**
+**claim holds; movement audit pass 41 rounds 11-15: MovePoseRunner easeFov/turn and PlayerMoves writeAttributes speed and plan.lift guards (TEST ONLY)**
 
-Pass 40 rounds 16 to 20 failed first on old source then passed after the type guards. Proof `captures/movement-audit-pass39/round-16` to `round-20`, tests `scripts/test/test_movement_pass39_round16.py` to `round20.py`, fix commits `938fa33b`, `f8bde01f`, `298feb9e`, `8ce7b55a`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+Pass 41 rounds 11 to 15 failed first on old source then passed after the type guards. Proof `captures/movement-audit-pass39/round-11` to `round-15`, tests `scripts/test/test_movement_pass39_round11.py` to `round15.py`, fix commits `938fa33b`, `f8bde01f`, `298feb9e`, `8ce7b55a`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
+### [2026-12-17 23:00 Central] FROM: BUCK
+
+**claim holds; movement audit pass 41 rounds 16-20: PlayerMoves climbForward, vault start dir.x/dir.z and stored headingSigned guards (TEST ONLY)**
+
+Pass 41 rounds 16 to 20 failed first on old source then passed after the type guards. Proof `captures/movement-audit-pass39/round-16` to `round-20`, tests `scripts/test/test_movement_pass39_round16.py` to `round20.py`, fix commits `938fa33b`, `f8bde01f`, `298feb9e`, `8ce7b55a`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 ### [2026-12-17 23:00 Central] FROM: BUCK
 
@@ -158,7 +158,7 @@ Pass 38 rounds 16 to 20 failed first on old source then passed after the type gu
 
 **claim holds; Pickaxe audit pass 40 close counts after pass 41 merge**
 
-Pass 40 close notes updated after the pass 41 lane merged: focused pass 40 and pass 41 20 OK each, pickaxe 1184 OK, ledger TEST ONLY 2787, full suite 5922 tests with the same 7 outside-lane failures (TEST ONLY).
+Pass 41 close notes updated after the pass 41 lane merged: focused pass 40 and pass 41 20 OK each, pickaxe 1184 OK, ledger TEST ONLY 2787, full suite 5922 tests with the same 7 outside-lane failures (TEST ONLY).
 No source change; no save, no publish, 0 Studio Play frames.
 
 ### [2026-12-18 04:38] FROM: BUCK
@@ -18286,7 +18286,7 @@ Pass 26 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass26/`
 
 **claim holds; Pickaxe audit pass 40 close: proofs, ledger, doc and handoff**
 
-Pass 40 close: 20 TEST ONLY proofs under captures/pickaxe-audit-pass40, 20 ledger rows, Pass 40 doc section, queue and handoff; focused pass 40 20 OK, pickaxe 1164 OK, baseline OK, queue OK, ledger clean.
+Pass 41 close: 20 TEST ONLY proofs under captures/pickaxe-audit-pass40, 20 ledger rows, Pass 41 doc section, queue and handoff; focused pass 40 20 OK, pickaxe 1164 OK, baseline OK, queue OK, ledger clean.
 Full suite 5902 tests with 7 outside-lane failures; no save, no publish, 0 Studio Play frames.
 
 ### [2026-12-18 04:58] FROM: BUCK

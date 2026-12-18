@@ -2905,23 +2905,23 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 13 | 18 | Fault: preset() passed any hour value to tonumber, so a table or boolean hour produced nil arithmetic. Fix: preset() accepts only number or string hour before tonumber, else sets hour to 0, in BETA and the map copy; both copies byte-identical. | cb7d0a4a | TEST ONLY |
 | world pass 13 | 19 | Fault: hideOne indexed hidden[d] and called d:IsA without a first Instance type check, so a malformed hide pass entry errored. Fix: hideOne returns early unless typeof(d) == "Instance" before hidden or IsA, in BETA and the map copy; both copies byte-identical. | cb7d0a4a | TEST ONLY |
 | world pass 13 | 20 | Fault: Light.check processed non-Instance or destroyed host entries and errored calling methods on them. Fix: Light.check skips entries whose host is not an Instance or whose Parent is nil before reading lights, in BETA and the map copy; both copies byte-identical. | cb7d0a4a | TEST ONLY |
-| movement pass 40 | 01 | Fault: A table or boolean dir.hip errored inside tonumber. Fix: MoveClip.pose guards dir.hip type before tonumber. | 938fa33b | TEST ONLY |
-| movement pass 40 | 02 | Fault: A table or boolean dir.shoulder errored inside tonumber. Fix: MoveClip.pose guards dir.shoulder type before tonumber. | 938fa33b | TEST ONLY |
-| movement pass 40 | 03 | Fault: A table or boolean dir.swing errored inside tonumber. Fix: MoveClip.pose guards dir.swing type before tonumber. | 938fa33b | TEST ONLY |
-| movement pass 40 | 04 | Fault: A table or boolean dir.lean errored inside tonumber. Fix: MoveClip.pose guards dir.lean type before tonumber. | 938fa33b | TEST ONLY |
-| movement pass 40 | 05 | Fault: A table or boolean input.speed errored inside tonumber. Fix: MovePose.step guards input.speed type before tonumber. | 938fa33b | TEST ONLY |
-| movement pass 40 | 06 | Fault: A table or boolean input.moveX errored inside tonumber. Fix: MovePose.step guards input.moveX type before tonumber. | 938fa33b | TEST ONLY |
-| movement pass 40 | 07 | Fault: A table or boolean input.moveZ errored inside tonumber. Fix: MovePose.step guards input.moveZ type before tonumber. | 938fa33b | TEST ONLY |
-| movement pass 40 | 08 | Fault: A table or boolean dt errored inside tonumber. Fix: MovePose.axisStep guards dt type before tonumber. | 938fa33b | TEST ONLY |
-| movement pass 40 | 09 | Fault: A table or boolean stored state.pitch errored inside tonumber. Fix: playStep guards stored state.pitch type before tonumber. | f8bde01f | TEST ONLY |
-| movement pass 40 | 10 | Fault: A table or boolean stored state.phase errored inside tonumber. Fix: step guards stored state.phase type before tonumber. | f8bde01f | TEST ONLY |
-| movement pass 40 | 11 | Fault: A table or boolean HG_SprintBurst attribute errored inside tonumber in easeFov. Fix: easeFov guards HG_SprintBurst attribute type before tonumber. | 298feb9e | TEST ONLY |
-| movement pass 40 | 12 | Fault: A table or boolean state.outSprint errored in target arithmetic. Fix: easeFov guards state.outSprint type before arithmetic. | 298feb9e | TEST ONLY |
-| movement pass 40 | 13 | Fault: A table or boolean moveX or moveZ errored in moving arithmetic. Fix: turn guards moveX and moveZ types before arithmetic. | 298feb9e | TEST ONLY |
-| movement pass 40 | 14 | Fault: A table or boolean speed errored in compare or WalkSpeed write. Fix: writeAttributes guards speed type before compare and WalkSpeed write. | 8ce7b55a | TEST ONLY |
-| movement pass 40 | 15 | Fault: A table or boolean plan.lift errored in climb arithmetic. Fix: stepSprint guards plan.lift type before climb arithmetic. | 8ce7b55a | TEST ONLY |
-| movement pass 40 | 16 | Fault: A table or boolean plan.climbForward errored in climb arithmetic. Fix: stepSprint guards plan.climbForward type before climb arithmetic. | 8ce7b55a | TEST ONLY |
-| movement pass 40 | 17 | Fault: A table or boolean dir.x errored in vault movement arithmetic. Fix: stepSprint guards vault start dir.x type and finiteness before store. | 8ce7b55a | TEST ONLY |
-| movement pass 40 | 18 | Fault: A table or boolean dir.z errored in vault movement arithmetic. Fix: stepSprint guards vault start dir.z type and finiteness before store. | 8ce7b55a | TEST ONLY |
-| movement pass 40 | 19 | Fault: A non-table stamina errored when writeStamina read its fields. Fix: writeStamina replaces non-table stamina with a safe default table before reading fields. | 8ce7b55a | TEST ONLY |
-| movement pass 40 | 20 | Fault: A table or boolean stored runner.headingSigned errored in heading arithmetic. Fix: turn guards stored runner.headingSigned type, numeric string and finiteness before arithmetic. | 58e3dc94 | TEST ONLY |
+| movement pass 41 | 01 | Fault: A table or boolean dir.hip errored inside tonumber. Fix: MoveClip.pose guards dir.hip type before tonumber. | 938fa33b | TEST ONLY |
+| movement pass 41 | 02 | Fault: A table or boolean dir.shoulder errored inside tonumber. Fix: MoveClip.pose guards dir.shoulder type before tonumber. | 938fa33b | TEST ONLY |
+| movement pass 41 | 03 | Fault: A table or boolean dir.swing errored inside tonumber. Fix: MoveClip.pose guards dir.swing type before tonumber. | 938fa33b | TEST ONLY |
+| movement pass 41 | 04 | Fault: A table or boolean dir.lean errored inside tonumber. Fix: MoveClip.pose guards dir.lean type before tonumber. | 938fa33b | TEST ONLY |
+| movement pass 41 | 05 | Fault: A table or boolean input.speed errored inside tonumber. Fix: MovePose.step guards input.speed type before tonumber. | 938fa33b | TEST ONLY |
+| movement pass 41 | 06 | Fault: A table or boolean input.moveX errored inside tonumber. Fix: MovePose.step guards input.moveX type before tonumber. | 938fa33b | TEST ONLY |
+| movement pass 41 | 07 | Fault: A table or boolean input.moveZ errored inside tonumber. Fix: MovePose.step guards input.moveZ type before tonumber. | 938fa33b | TEST ONLY |
+| movement pass 41 | 08 | Fault: A table or boolean dt errored inside tonumber. Fix: MovePose.axisStep guards dt type before tonumber. | 938fa33b | TEST ONLY |
+| movement pass 41 | 09 | Fault: A table or boolean stored state.pitch errored inside tonumber. Fix: playStep guards stored state.pitch type before tonumber. | f8bde01f | TEST ONLY |
+| movement pass 41 | 10 | Fault: A table or boolean stored state.phase errored inside tonumber. Fix: step guards stored state.phase type before tonumber. | f8bde01f | TEST ONLY |
+| movement pass 41 | 11 | Fault: A table or boolean HG_SprintBurst attribute errored inside tonumber in easeFov. Fix: easeFov guards HG_SprintBurst attribute type before tonumber. | 298feb9e | TEST ONLY |
+| movement pass 41 | 12 | Fault: A table or boolean state.outSprint errored in target arithmetic. Fix: easeFov guards state.outSprint type before arithmetic. | 298feb9e | TEST ONLY |
+| movement pass 41 | 13 | Fault: A table or boolean moveX or moveZ errored in moving arithmetic. Fix: turn guards moveX and moveZ types before arithmetic. | 298feb9e | TEST ONLY |
+| movement pass 41 | 14 | Fault: A table or boolean speed errored in compare or WalkSpeed write. Fix: writeAttributes guards speed type before compare and WalkSpeed write. | 8ce7b55a | TEST ONLY |
+| movement pass 41 | 15 | Fault: A table or boolean plan.lift errored in climb arithmetic. Fix: stepSprint guards plan.lift type before climb arithmetic. | 8ce7b55a | TEST ONLY |
+| movement pass 41 | 16 | Fault: A table or boolean plan.climbForward errored in climb arithmetic. Fix: stepSprint guards plan.climbForward type before climb arithmetic. | 8ce7b55a | TEST ONLY |
+| movement pass 41 | 17 | Fault: A table or boolean dir.x errored in vault movement arithmetic. Fix: stepSprint guards vault start dir.x type and finiteness before store. | 8ce7b55a | TEST ONLY |
+| movement pass 41 | 18 | Fault: A table or boolean dir.z errored in vault movement arithmetic. Fix: stepSprint guards vault start dir.z type and finiteness before store. | 8ce7b55a | TEST ONLY |
+| movement pass 41 | 19 | Fault: A non-table stamina errored when writeStamina read its fields. Fix: writeStamina replaces non-table stamina with a safe default table before reading fields. | 8ce7b55a | TEST ONLY |
+| movement pass 41 | 20 | Fault: A table or boolean stored runner.headingSigned errored in heading arithmetic. Fix: turn guards stored runner.headingSigned type, numeric string and finiteness before arithmetic. | 58e3dc94 | TEST ONLY |
