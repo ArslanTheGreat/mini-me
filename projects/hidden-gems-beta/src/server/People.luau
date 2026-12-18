@@ -838,20 +838,26 @@ function People.stand(model: Model, home: CFrame)
 			root.Anchored = true
 		end)
 	end
-	for _, d in ipairs(model:GetDescendants()) do
-		-- Pass 17 round 4: guard the descendant IsA check inside pcall.
-		local okPart, isPart = pcall(function()
-			return d:IsA("BasePart")
-		end)
-		if okPart and isPart then
-			-- Pass 24 round 09: guard the stander collision write inside pcall.
-			pcall(function()
-				d.CanCollide = false
+	-- Pass 33 round 17: guard the descendant scan fetch inside pcall.
+	pcall(function()
+		for _, d in ipairs(model:GetDescendants()) do
+			-- Pass 17 round 4: guard the descendant IsA check inside pcall.
+			local okPart, isPart = pcall(function()
+				return d:IsA("BasePart")
 			end)
+			if okPart and isPart then
+				-- Pass 24 round 09: guard the stander collision write inside pcall.
+				pcall(function()
+					d.CanCollide = false
+				end)
+			end
 		end
-	end
+	end)
 	-- Pass 13 round 3: place uses the validated safeHome, never the raw home value.
-	place(model, safeHome)
+	-- Pass 33 round 18: guard the place call inside pcall.
+	pcall(function()
+		place(model, safeHome)
+	end)
 	local scanScale = 1
 	-- Pass 25 round 12: guard the PersonArea attribute read inside pcall.
 	local okArea, area = pcall(function()
@@ -908,7 +914,10 @@ function People.stand(model: Model, home: CFrame)
 		headYaw = 0,
 		idle = true,
 	}
-	untrack(model)
+	-- Pass 33 round 15: guard the untrack call inside pcall.
+	pcall(function()
+		untrack(model)
+	end)
 	table.insert(tracked, entry)
 	return entry
 end
@@ -922,7 +931,12 @@ function People.sit(model: Model, seat: CFrame)
 	if not okModel or not isModel then
 		return nil
 	end
-	return People.stand(model, seat)
+	-- Pass 33 round 16: guard the stand call inside pcall.
+	local okStand, entry = pcall(People.stand, model, seat)
+	if not okStand then
+		return nil
+	end
+	return entry
 end
 
 local function waypointOk(wp: any): boolean

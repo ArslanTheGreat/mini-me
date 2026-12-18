@@ -94,6 +94,9 @@ end
 
 -- The spots one builder owns, in a fixed order so two runs plant the same trees.
 function TreeSpots.spotsFor(owner: string)
+	if type(owner) ~= "string" then
+		return {}
+	end
 	local out = {}
 	for _, p in ipairs(folder():GetChildren()) do
 		if p:IsA("BasePart") and p:GetAttribute("HG_TreeSpot") and p:GetAttribute("HG_TreeOwner") == owner then

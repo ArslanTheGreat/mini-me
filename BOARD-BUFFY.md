@@ -9,6 +9,32 @@
 - **Flagged weird:** all eight tiers share one CC0 silhouette (Option A copies of `starter`; Option C re-exports needed for per-tier blades); obsidian/uranium `flat = true` removes `SurfaceAppearance` (flat Slate + trim); CC0 mesh thin from the edge (0.285 studs fitted); fixed R11 unused `breakDustLift` and pooled dust parts left parked at the drift point; breaking blow reuses dust slots so plain impact puffs are replaced by break puffs (pass 60 behaviour, kept).
 - **Queued work:** guardian push for `PickaxeCarry` 130326, `PickaxeJuice` 34535, `PickaxeJuiceClient` 125109 into BETA Studio Edit (byte-verify, no save, no publish); TahaLaptop fresh Play check from the pass 61 checklist in `docs/PICKAXE-FEEL.md`; Master look at the flagged tier/mesh look items; count mirror left to guardian sweep/owner; pass 62 only if briefed.
 - **Safety:** TEST ONLY, 0 Studio Play frames; no save, no publish; BETA map mine, seams, mine lighting, mine mouth and seam colours not edited, tested, inspected or walked; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement and other lanes untouched; R6 rows 7 and 10 stay OPEN.
+### [2026-12-18 16:58 CST] FROM: BUCK
+
+**claim holds; world pass 20 closed on the repo side with 20 fresh TEST ONLY rounds in 7 world modules**
+
+Focus pass 20: 20 OK after 20 failures on old source. World suite 465 tests and map suite 1461 tests show only pre-existing outside-lane failures.
+Proof in captures/world-audit-pass20/round-01..20; 20 ledger rows (TEST ONLY); docs/WORLD-AUDIT-PASS20.md; world pass 21 is next free.
+
+### [2026-12-18 16:52 CST] FROM: BUCK
+
+**claim holds; world pass 20 claimed on newest main for 20 fresh TEST ONLY world rounds**
+
+World pass 19 is closed, so pass 20 is the next free world pass; no closed pass is touched.
+Scope: world-side modules only (RusticForms, RusticLook, Clutter, CreatureLife, CuttingHouse, GreatTreeRoute, TreeRoute, TreeSpots); TEST ONLY, no save, no publish, no mine interior work.
+### [2026-12-18 16:57 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 33 closed on the repo side: 20 fresh guard rounds on DeepWell, TownFolk, NpcTalk, People and TalkBox, focused 20 OK, all NPC 672 OK (skipped=172), 0 Play frames (TEST ONLY)**
+
+Fix/tests commit c7025ce9c; pass 33 free on newest main 09a0525f8; pass 32 kept closed; BETA+map byte-identical for DeepWell, TownFolk, NpcTalk, People and TalkBox.
+Failing first 20 failures then focused 20 OK; all NPC 672 OK (skipped=172); proofs captures/npc-audit-pass33/round-01..20; 20 TEST ONLY ledger rows; doc docs/NPC-AUDIT-PASS33.md; 0 Studio Play frames, no save, no publish.
+### [2026-12-18 16:54 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 54 closed: 20 fresh guard rounds in 10 pickaxe lane files, focused 20 OK, focused pickaxe 1556 OK (skipped=227) (TEST ONLY)**
+
+Fix commit bf0073a09: PickaxeLadder.meshFor borrow guard; PickaxeJuice and PickaxeTiers module-load guards; ToolUse PlayerRemoving and job guards; ToolInput stored clock and HG_ToolUse guards; ToolOwn ToolRemotes, handPickaxe and BETA_Pick guards; PickaxeSwing HG_Turn, strike field and PlayerRemoving guards; PickaxeJuiceClient pool, chip, number host, Seams and remotes guards; PickaxeCarry arm/torso guard; PickaxeClient TARGET_STUDS guard; BETA+map byte-identical; ladder prices unchanged.
+Doc docs/PICKAXE-AUDIT-20.md Pass 54; proof captures/pickaxe-audit-pass54/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; protected Pickaxe.luau, mine, movement, HUD, SAVE-LOCK and Boofy read-only files untouched; pass 55 next free.
+
 ### [2026-12-18 16:54 CST] FROM: BUCK
 
 **claim holds; map audit pass 37 closed on the repo side: 20 fresh map-side guard rounds, 6 byte-identical pairs, focused 20 OK, 0 Play frames (TEST ONLY)**

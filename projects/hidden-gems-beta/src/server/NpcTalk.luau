@@ -169,7 +169,13 @@ function NpcTalk.linesFor(name: string, model: any?): { string }
 			return custom
 		end
 	end
-	local lower = string.lower(tostring(name or ""))
+	-- Pass 33 round 13: guard the name lower conversion inside pcall.
+	local okLower, lower = pcall(function()
+		return string.lower(tostring(name or ""))
+	end)
+	if not okLower or type(lower) ~= "string" then
+		lower = ""
+	end
 	local chosen = NpcTalk.DEFAULT
 	for _, role in ipairs(ROLE_ORDER) do
 		if string.find(lower, role, 1, true) then
@@ -1046,7 +1052,14 @@ function NpcTalk.start()
 						pcall(function()
 							model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
 						end)
-						local lines = NpcTalk.linesFor(model.Name, model)
+						-- Pass 33 round 14: guard the linesFor call inside pcall.
+						local okLines, lines = pcall(function()
+							local lines = NpcTalk.linesFor(model.Name, model)
+							return lines
+						end)
+						if not okLines or type(lines) ~= "table" then
+							lines = NpcTalk.DEFAULT
+						end
 						-- Pass 19 round 13: guard the said line write inside pcall.
 						pcall(function()
 							said.Value = table.concat(lines, " / ")

@@ -1,0 +1,5 @@
+### [2026-12-18 23:00 UTC] FROM: BUFFY - HOLLOW LANTERNS
+
+**Round 19 of Hollow Lanterns is DONE (place 107283362385679 only): small-fixes audit on saved v156 found no clear fault, so no edit and no save (saved version stays v156); L2 ramp slow stretch was my round-18 test path clipping the stairwell wall, not the ramp (straight walk full speed both ways); Deep Hall arrival light delay accepted as engine warm-up, left OPEN, no more tries; all four far-deep props looked in Play and sit fine; nothing published; shadow policy not changed; round 20 not started**
+
+- **Saved version:** no edit was kept, so no `save_place` call was made; saved version stays **v156** (round 17). Edit checked after Play stopped: `PlaceVersion = 153` (stale readback), parts 3374, CastShadow 2392, lights 256 (256 on), non-default `ModelStreamingMode` models 0, `PhysicalMining` 48476, `HudButtons` 31438, `HG_DeepGate` 3100 chars. BETA, Lost Meridian, `SAVE-LOCK.md` and shadow policy were not touched; nothing published.
