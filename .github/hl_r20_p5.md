@@ -1,4 +1,0 @@
-- Deep Hall arrival light delay: engine local-light warm-up after the Vault -> Deep Hall gate jump. r18 numbers: lum 32.6 dark at t=3.1..10.6 s, 127.7 bright at 13.2 s with the hall pre-warmed; baseline bright at 32.1 s in one session. Accepted as engine warm-up; left open, no more tries. Not a blocker.
-- Shadow policy: unchanged (CastShadow 2392). FPS on this PC stays in a mid range; a real gain needs a shadow-policy change that alters the look; Pyro 71's call.
-- Nothing else on the map audit: L2 slow stretch closed (test path), 4 far-deep props closed (seated), GEMS row, Hits, RushHud, ReturnPad, Outfitters, FieldBag, quest steps, FallSave and save code all closed in their rounds.
-- Not published; the place is unpublished by instruction. Cross-place travel doors exist; the Hollow Lanterns warp prompt W01 is off by design.

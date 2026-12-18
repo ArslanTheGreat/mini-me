@@ -84,7 +84,7 @@ The top-right pick badge shows `PICK V` for tiers 6, 7 and 8 (Crystal, Obsidian,
 
 ## 6. Checks run
 
-- Count mirror: updated 7638 -> 8074 in `README.md` and first `Python tests` line in `projects/hidden-gems/progress.json` `checks`; after merging newer `origin/main` (world pass 22, card pass 36, NPC pass 36, pickaxe feel 63, map pass 39) updated again 8074 -> 8170; `py -3 -m unittest scripts.test.test_count_mirror` 2 OK.
+- Count mirror: updated 7638 -> 8074 in `README.md` and first `Python tests` line in `projects/hidden-gems/progress.json` `checks`; after merging newer `origin/main` (world pass 22, card pass 36, NPC pass 36, pickaxe feel 63, map pass 39) updated again 8074 -> 8170, then 8190 after a second origin merge (NPC pass 37); `py -3 -m unittest scripts.test.test_count_mirror` 2 OK at 8190.
 - Board, queue, push, map-audit, count-mirror and ledger tests: `py -3 -m unittest scripts.test.test_count_mirror scripts.test.test_claim_heading scripts.test.test_every_push_posts scripts.test.test_map_audit_loop scripts.test.test_queue_check scripts.test.test_proof_ledger` 37 OK (skipped 12).
 - `py -3 scripts/queue_check.py`: `QUEUE OK`.
 - `py -3 scripts/proof_ledger.py --check`: clean, `PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 4695 rows` (after origin merge).
