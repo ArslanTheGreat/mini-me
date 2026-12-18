@@ -288,7 +288,14 @@ local function floorAt(x: number, z: number, fromY: number): number?
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
 	local hit = workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -60, 0), params)
-	return if hit then hit.Position.Y else nil
+	if not hit or not hit.Position then
+		return nil
+	end
+	local y = hit.Position.Y
+	if type(y) ~= "number" or y ~= y or math.abs(y) == math.huge then
+		return nil
+	end
+	return y
 end
 
 local function clearAt(x: number, y: number, z: number): boolean

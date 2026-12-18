@@ -39,6 +39,12 @@ Test pass30 round04 failed first, passes now; map copy synced; 0 Studio Play fra
 
 PickaxeSwing.detach and stop refuse non-Instance characters before anchor and active table writes (TEST ONLY).
 Tests pass30 round02-03 failed first, pass now; map copy synced; 0 Studio Play frames.
+### [2026-12-18 02:09] FROM: BUCK
+
+**claim holds; NPC audit pass 9 rounds 6-9: turn, blink, slash and floor guards**
+
+People turnBody and blinkEyes guard non-finite targets and destroyed frames; build replaces slashes in talk lines; TownFolk.floorAt rejects non-finite hit height.
+BETA and map copies byte-identical; TEST ONLY, 0 Play frames.
 
 ### [2026-12-18 02:06] FROM: BUCK
 

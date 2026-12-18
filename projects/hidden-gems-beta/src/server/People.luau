@@ -144,10 +144,14 @@ local function blinkEyes(entry)
 	if not eyes or #eyes == 0 then
 		return
 	end
-	local cycle = ((entry.clock or 0) + (entry.phase or 0) * 0.7) % 8.8
+	local clock = finite(entry.clock) and entry.clock or 0
+	local phase = finite(entry.phase) and entry.phase or 0
+	local cycle = (clock + phase * 0.7) % 8.8
 	local shut = (cycle > 4.05 and cycle < 4.2) or cycle > 8.7
 	for _, eye in ipairs(eyes) do
-		eye.frame.Size = UDim2.fromScale(eye.width, if shut then 0.02 else eye.height)
+		if eye.frame and eye.frame.Parent then
+			eye.frame.Size = UDim2.fromScale(eye.width, if shut then 0.02 else eye.height)
+		end
 	end
 end
 
@@ -345,6 +349,7 @@ function People.build(cfg): Model?
 		local seenLine = {}
 		for _, line in ipairs(cfg.lines) do
 			local one = trimmed(line) or ""
+			one = string.gsub(one, "/", "-")
 			if one ~= "" then
 				if not seenLine[one] then
 					seenLine[one] = true
@@ -676,14 +681,22 @@ local function turnBody(entry, dt: number, nearest: Vector3?, best: number)
 	if not root or not root.Parent then
 		return
 	end
+	local here = root.Position
+	if not here or not finite(here.X) or not finite(here.Y) or not finite(here.Z) then
+		return
+	end
 	local target = nil
-	if nearest and best < 7 and math.abs(nearest.Y - root.Position.Y) <= 3.5 then
-		local dx, dz = nearest.X - root.Position.X, nearest.Z - root.Position.Z
-		if dx * dx + dz * dz > 0.04 then
-			target = CFrame.lookAt(root.Position, Vector3.new(nearest.X, root.Position.Y, nearest.Z))
+	if nearest and best < 7 and finite(nearest.X) and finite(nearest.Y) and finite(nearest.Z)
+		and math.abs(nearest.Y - here.Y) <= 3.5 then
+		local dx, dz = nearest.X - here.X, nearest.Z - here.Z
+		if finite(dx) and finite(dz) and dx * dx + dz * dz > 0.04 then
+			target = CFrame.lookAt(here, Vector3.new(nearest.X, here.Y, nearest.Z))
 		end
 	elseif entry.home then
-		target = CFrame.lookAt(root.Position, root.Position + entry.home.LookVector)
+		local look = entry.home.LookVector
+		if look and finite(look.X) and finite(look.Z) and (look.X * look.X + look.Z * look.Z) > 0.000001 then
+			target = CFrame.lookAt(here, here + look)
+		end
 	end
 	if target then
 		root.CFrame = root.CFrame:Lerp(target, math.clamp(dt * 4, 0, 1))
