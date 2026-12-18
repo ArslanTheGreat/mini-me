@@ -1,3 +1,9 @@
+### [2026-12-18 02:09] FROM: BUCK
+
+**claim holds; movement audit pass 29 rounds 1-4: MovePose yaw, turn, cadence and gait guards (TEST ONLY)**
+
+MovePose.shortest/turnToward sanitize bad endpoints; cadenceFor/gaitPhase sanitize bad speed, phase and distance; tests first.
+R6 C0 only, gait R3 and locked baseline untouched, TEST ONLY, 0 Studio Play frames.
 ### [2026-12-18 02:07] FROM: BUCK
 
 **claim holds; Pickaxe audit pass 30 round 20: PickaxeClient equip log Handle check**

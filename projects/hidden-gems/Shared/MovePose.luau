@@ -106,14 +106,14 @@ end
 
 -- The short way round from one yaw to another, in degrees, between -180 and 180.
 function MovePose.shortest(from: number, to: number): number
-	return (to - from + 180) % 360 - 180
+	from = tonumber(from) or 0; if from ~= from or math.abs(from) == math.huge then from = 0 end; to = tonumber(to) or 0; if to ~= to or math.abs(to) == math.huge then to = 0 end; local delta = to - from; if delta ~= delta or math.abs(delta) == math.huge then return 0 end; return (delta + 180) % 360 - 180
 end
 
 -- PASS 315: the three comment lines below keep the v635 baseline line anchors in place after the lean
 -- table got shorter. The guarded turn code itself is unchanged; only the line number must stay pinned.
 --
 function MovePose.turnToward(from: number, to: number, dt: number, seconds: number): number
-	local next = from + MovePose.shortest(from, to) * MovePose.alpha(dt, seconds)
+	from = tonumber(from) or 0; if from ~= from or math.abs(from) == math.huge then from = 0 end; to = tonumber(to) or 0; if to ~= to or math.abs(to) == math.huge then to = 0 end; local next = from + MovePose.shortest(from, to) * MovePose.alpha(dt, seconds)
 	return (next + 180) % 360 - 180
 end
 
@@ -392,7 +392,7 @@ end
 -- On a back diagonal the body keeps the camera facing, so the real phase cadence is the lower
 -- along-facing rate MoveStride publishes (pass 3 round 06); this helper is not called there.
 function MovePose.cadenceFor(speed: number, direction: string?): number
-	local s = tonumber(speed) or 0
+	local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end
 	local cycle = MovePose.cycleDistance(s, direction)
 	if cycle <= 0 then
 		return 0
@@ -403,11 +403,11 @@ end
 -- Advance the gait phase by ground distance, not by time: the stance foot then holds at the same world
 -- point whatever the speed does. `distance` is the signed forward distance the body covered this frame.
 function MovePose.gaitPhase(phase: number, distance: number, speed: number, direction: string?): number
-	local cycle = MovePose.cycleDistance(speed, direction)
+	phase = tonumber(phase) or 0; if phase ~= phase or math.abs(phase) == math.huge then phase = 0 end; distance = tonumber(distance) or 0; if distance ~= distance or math.abs(distance) == math.huge then distance = 0 end; local cycle = MovePose.cycleDistance(speed, direction)
 	if cycle <= 0 then
-		return (tonumber(phase) or 0) % 1
+		return phase % 1
 	end
-	return ((tonumber(phase) or 0) + (tonumber(distance) or 0) / cycle) % 1
+	return (phase + distance / cycle) % 1
 end
 
 -- One leg's fore-aft foot offset from the hip line, in studs, at gait phase `q` in [0, 1).
