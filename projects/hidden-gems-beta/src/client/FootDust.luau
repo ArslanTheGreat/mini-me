@@ -842,7 +842,7 @@ local function step(dt: number): ()
 	local k = math.clamp((speed - CONFIG.walkSpeed) / (CONFIG.sprintSpeed - CONFIG.walkSpeed), 0, 1)
 	local frames = CONFIG.walk.frames + (CONFIG.sprint.frames - CONFIG.walk.frames) * k
 	local cycle = frames / CONFIG.fps
-	local prev = state.phase or 0
+	local prev = tonumber(state.phase) or 0; if prev ~= prev or math.abs(prev) == math.huge then prev = 0 end
 	local nextPhase = (prev + dt / cycle) % 1
 	state.phase = nextPhase
 	local rightHit, leftHit = contactFrames(prev, nextPhase)
