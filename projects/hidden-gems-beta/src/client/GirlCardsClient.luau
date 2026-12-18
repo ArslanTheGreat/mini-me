@@ -2035,6 +2035,15 @@ chipCornerTopLeft.BackgroundTransparency = 0.7
 chipCornerTopLeft.BorderSizePixel = 0
 chipCornerTopLeft.ZIndex = 40
 chipCornerTopLeft.Parent = revealChip
+local chipCornerTopRight = Instance.new("Frame")
+chipCornerTopRight.Name = "Reveal chip corner top right"
+chipCornerTopRight.Position = UDim2.new(1, -8, 0, 2)
+chipCornerTopRight.Size = UDim2.fromOffset(2, 8)
+chipCornerTopRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+chipCornerTopRight.BackgroundTransparency = 0.7
+chipCornerTopRight.BorderSizePixel = 0
+chipCornerTopRight.ZIndex = 40
+chipCornerTopRight.Parent = revealChip
 -- Round 16: on a narrow phone the chip sits under the FINAL bar, clear of the field guide button.
 local function placeRevealChip()
 	local w = gui.AbsoluteSize.X
