@@ -1,0 +1,10 @@
+{
+ "pass": 39,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "ed7597ed7",
+ "test": "scripts/test/test_movement_pass39_round05.py",
+ "fix": {
+  "Parkour.unit": "Parkour.unit ignores a non-table move instead of indexing a number through Parkour.step input.move."
+ }
+}

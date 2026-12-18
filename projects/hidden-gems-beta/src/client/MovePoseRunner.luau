@@ -244,7 +244,7 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	-- PASS 13: removed the dead heading-row blend (name/wanted/blend); no reader used it.
 	-- The heading row is read from MovePose.ANGLES below; these line positions stay for baseline pins.
 	-- (no per-frame table allocation here)
-	local alpha = MovePose.alpha(dt, 0.12)
+	local alpha = MovePose.alpha(dt, 0.12); if runner.headingSigned ~= nil and (type(runner.headingSigned) ~= "number" and type(runner.headingSigned) ~= "string") then runner.headingSigned = 0 end; if type(runner.headingSigned) == "string" then runner.headingSigned = tonumber(runner.headingSigned) or 0 end; if runner.headingSigned ~= nil and (runner.headingSigned ~= runner.headingSigned or math.abs(runner.headingSigned) == math.huge) then runner.headingSigned = 0 end
 	local fromAngle = if moving and runner.headingSigned ~= nil then runner.headingSigned else angle
 	local headingSigned = if moving and runner.headingSigned ~= nil then fromAngle + MovePose.shortest(fromAngle, angle) * alpha else (if moving then angle else 0)
 	runner.headingSigned = (headingSigned + 180) % 360 - 180

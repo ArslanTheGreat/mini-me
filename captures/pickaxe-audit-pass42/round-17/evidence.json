@@ -1,0 +1,18 @@
+{
+  "pass": 42,
+  "round": 17,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "ToolUse.known refuses a non-table Tools.IDS",
+  "fault": "ToolUse.known walked a non-table Tools.IDS with ipairs.",
+  "fix": "known returns false before the loop when type(Tools.IDS) is not table.",
+  "new_vs_earlier_passes": "New in pass 42: pass 40 round 20 guarded onUse player; the tool id list was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass42_round17.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass42_tests": "20 of 20 pass",
+  "commit": "dd181589",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -1,4 +1,4 @@
-"""Pass 40 round 20: PlayerMoves.writeStamina boolean flags treats table or boolean operands safely before tonumber, arithmetic or attribute writes. New in pass 40: not covered by passes 33-38. (TEST ONLY)."""
+"""Pass 40 round 20: MovePoseRunner.turn treats a table or boolean stored runner.headingSigned as 0 before arithmetic. New in pass 40: not covered by passes 1-39. (TEST ONLY)."""
 
 from __future__ import annotations
 
@@ -18,11 +18,11 @@ def code(path: Path) -> str:
 
 class MovementPass40Round20Test(unittest.TestCase):
     def test_round_guards(self) -> None:
-        p = code(SRC / "client/PlayerMoves.luau")
-        start = p.index('local function writeStamina')
-        end = p.index('local function writeAttributes', start)
+        p = code(SRC / "client/MovePoseRunner.luau")
+        start = p.index('function MovePoseRunner.turn')
+        end = p.index('function MovePoseRunner.walkReverse', start)
         fn = p[start:end]
-        self.assertIn('if type(stamina.exhausted) ~= "boolean" then stamina.exhausted = false end; if type(stamina.sprinting) ~= "boolean" then stamina.sprinting = false end; if lastStaminaExhausted ~= stamina.exhausted then', fn)
+        self.assertIn('if runner.headingSigned ~= nil and (type(runner.headingSigned) ~= "number" and type(runner.headingSigned) ~= "string") then runner.headingSigned = 0 end; if type(runner.headingSigned) == "string" then runner.headingSigned = tonumber(runner.headingSigned) or 0 end; if runner.headingSigned ~= nil and (runner.headingSigned ~= runner.headingSigned or math.abs(runner.headingSigned) == math.huge) then runner.headingSigned = 0 end', fn)
 
         def clean(value):
             if not isinstance(value, (int, float, str)) or isinstance(value, bool):
@@ -43,7 +43,7 @@ class MovementPass40Round20Test(unittest.TestCase):
         self.assertEqual(3.5, clean(3.5))
 
     def test_map_copy_and_baseline(self) -> None:
-        self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+        self.assertEqual((SRC / "client/MovePoseRunner.luau").read_bytes(), (MAP / "Client/MovePoseRunner.luau").read_bytes())
         result = subprocess.run(["python3", "scripts/baseline.py", "verify"], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
         self.assertIn("BASELINE OK", result.stdout)

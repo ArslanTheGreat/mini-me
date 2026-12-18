@@ -149,6 +149,8 @@ function FootIK.step(state, leg, dt: number): boolean
 
 	local from = root.Position
 	local to = foot.Position
+	if from.X ~= from.X or from.Y ~= from.Y or from.Z ~= from.Z or math.abs(from.X) == math.huge or math.abs(from.Y) == math.huge or math.abs(from.Z) == math.huge then return false end
+	if to.X ~= to.X or to.Y ~= to.Y or to.Z ~= to.Z or math.abs(to.X) == math.huge or math.abs(to.Y) == math.huge or math.abs(to.Z) == math.huge then return false end
 	-- A lowered stance can put the root below the next stair tread; start at least one step-up above the
 	-- foot so the tread over the foot is still sampled instead of the lower floor under it.
 	if to.Y + FootIK.STEP_UP > from.Y then
@@ -162,6 +164,14 @@ function FootIK.step(state, leg, dt: number): boolean
 
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
+	if type(state.filter) ~= "table" then state.filter = {} end
+	local safeFilter = {}
+	for _, item in ipairs(state.filter) do
+		if typeof(item) == "Instance" then
+			table.insert(safeFilter, item)
+		end
+	end
+	state.filter = safeFilter
 	params.FilterDescendantsInstances = if type(state.filter) == "table" then state.filter else {} end
 	params.IgnoreWater = true
 	params.RespectCanCollide = true

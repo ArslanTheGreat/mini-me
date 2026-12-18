@@ -1,0 +1,10 @@
+{
+ "pass": 13,
+ "round": 6,
+ "kind": "TEST ONLY",
+ "commit": "d41a896c",
+ "test": "scripts/test/test_world_pass13_round06.py",
+ "fix": {
+  "MoodLight requires boolean true for HG_MoodOff": "start() and refresh() require HG_MoodOff == true before returning, in BETA and the map copy; both copies byte-identical."
+ }
+}

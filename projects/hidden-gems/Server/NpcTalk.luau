@@ -162,6 +162,10 @@ local function isPerson(model): boolean
 	if not okModel or not isModel or not model:FindFirstChildOfClass("Humanoid") then
 		return false
 	end
+	-- Pass 16 round 7: a non-string model Name is not a person.
+	if type(model.Name) ~= "string" then
+		return false
+	end
 	if string.sub(model.Name, 1, 5) == "Girl_" then
 		return false
 	end
@@ -251,6 +255,15 @@ function NpcTalk.start()
 		NpcTalk.MAX_LINES = 3
 	end
 	NpcTalk.MAX_LINES = math.floor(NpcTalk.MAX_LINES)
+	-- Pass 16 round 8: a corrupt line length falls back to 46.
+	if type(NpcTalk.MAX_LINE) ~= "number" or NpcTalk.MAX_LINE ~= NpcTalk.MAX_LINE or math.abs(NpcTalk.MAX_LINE) == math.huge or NpcTalk.MAX_LINE < 1 then
+		NpcTalk.MAX_LINE = 46
+	end
+	NpcTalk.MAX_LINE = math.floor(NpcTalk.MAX_LINE)
+	-- Pass 16 round 9: a corrupt second-press window falls back to 12 seconds.
+	if type(NpcTalk.SECOND_PRESS) ~= "number" or NpcTalk.SECOND_PRESS ~= NpcTalk.SECOND_PRESS or math.abs(NpcTalk.SECOND_PRESS) == math.huge or NpcTalk.SECOND_PRESS <= 0 then
+		NpcTalk.SECOND_PRESS = 12
+	end
 	-- Pass 15 round 16: a corrupt talk hold duration falls back to 25 seconds.
 	if type(NpcTalk.HOLD_SECONDS) ~= "number" or NpcTalk.HOLD_SECONDS ~= NpcTalk.HOLD_SECONDS or math.abs(NpcTalk.HOLD_SECONDS) == math.huge or NpcTalk.HOLD_SECONDS <= 0 then
 		NpcTalk.HOLD_SECONDS = 25
@@ -352,7 +365,11 @@ function NpcTalk.start()
 				wiredPrompts[prompt] = true
 				prompt.Triggered:Connect(function(player)
 				local remote = activeRemote or remote
-				if not remote:IsA("RemoteEvent") then
+				-- Pass 16 round 10: guard the remote IsA check inside pcall.
+				local okRemote, isRemote = pcall(function()
+					return remote:IsA("RemoteEvent")
+				end)
+				if not okRemote or not isRemote then
 					return
 				end
 				local displayName = nameFor(model)

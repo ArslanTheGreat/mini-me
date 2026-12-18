@@ -363,6 +363,10 @@ local function publishPattern(stage: number, phase: string, buffered: boolean)
 	local row = if stage > 0 then PickaxeClip.strike(stage) else nil
 	local targets = { player }
 	local ch = player.Character
+	-- Pass 42 round 3: a non-Instance character must not be given attributes.
+	if ch ~= nil and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	if ch then
 		table.insert(targets, ch)
 	end
@@ -493,6 +497,10 @@ local function startStrike(stage: number)
 		end
 		-- Pass 4 round 13: the contact callback cannot send a blow after death or a character swap.
 		local live = player.Character
+		-- Pass 42 round 4: a non-Instance live character must not be walked at contact.
+		if live ~= nil and typeof(live) ~= "Instance" then
+			live = nil
+		end
 		local liveHum = live and live:FindFirstChildOfClass("Humanoid")
 		if live ~= ch or not liveHum or (type(liveHum.Health) == "number" and liveHum.Health <= 0) then
 			return
@@ -897,6 +905,10 @@ local function cameraReport()
 		cam = nil
 	end
 	local ch = player.Character
+	-- Pass 42 round 2: a non-Instance character must not be read for its root.
+	if ch ~= nil and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	-- Pass 25 round 11: a non-BasePart root must not be cast for its Position.
 	if root and not root:IsA("BasePart") then

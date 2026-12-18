@@ -287,7 +287,18 @@ function People.build(cfg): Model?
 	local ok, model = pcall(function()
 		return Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)
 	end)
-	if not ok or not model or not model:IsA("Model") or not model:FindFirstChildOfClass("Humanoid") then
+	-- Pass 16 round 2: guard the model IsA check inside pcall.
+	local okModel, isModel = pcall(function()
+		return model:IsA("Model")
+	end)
+	local okHuman = false
+	if okModel and isModel then
+		local okCall, human = pcall(function()
+			return model:FindFirstChildOfClass("Humanoid")
+		end)
+		okHuman = okCall and human ~= nil
+	end
+	if not ok or not okModel or not isModel or not okHuman then
 		warn("[People] R6 rig failed for " .. tostring(idText) .. ": " .. tostring(model))
 		desc:Destroy()
 		return nil
@@ -327,7 +338,11 @@ function People.build(cfg): Model?
 	end
 
 	for _, d in ipairs(model:GetDescendants()) do
-		if d:IsA("BasePart") then
+		-- Pass 17 round 1: guard the descendant IsA check inside pcall.
+		local okPart, isPart = pcall(function()
+			return d:IsA("BasePart")
+		end)
+		if okPart and isPart then
 			d.CanQuery = false
 			d.CanTouch = false
 		end
@@ -388,7 +403,11 @@ local function rigOf(model: Model): { [string]: { joint: Motor6D, base: CFrame }
 	local rig = {}
 	for key, name in pairs(JOINT_NAMES) do
 		local joint = model:FindFirstChild(name, true)
-		if joint and joint:IsA("Motor6D") then
+		-- Pass 16 round 3: guard the joint IsA check inside pcall.
+		local okJoint, isJoint = pcall(function()
+			return joint:IsA("Motor6D")
+		end)
+		if okJoint and isJoint then
 			-- Pass 14 round 2: only keep a joint whose C0 base reads cleanly.
 			local okBase, base = pcall(function()
 				return joint.C0
@@ -836,8 +855,11 @@ RunService.Heartbeat:Connect(function(dt)
 			end
 		end
 		if not anchor then
-			local pivot = model:GetPivot()
-			local pos = pivot and pivot.Position
+			-- Pass 16 round 4: read model:GetPivot inside pcall.
+			local okPivot, pivot = pcall(function()
+				return model:GetPivot()
+			end)
+			local pos = okPivot and pivot and pivot.Position
 			if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
 				anchor = pos
 			end

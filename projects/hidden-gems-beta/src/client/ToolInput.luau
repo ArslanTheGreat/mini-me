@@ -224,6 +224,10 @@ local function showSpyglass(onNow: boolean)
 		end
 	elseif spyglassBase then
 		local cam = spyglassCamera or camera or workspace.CurrentCamera
+		-- Pass 42 round 16: a non-Instance Camera must not be read for FieldOfView.
+		if cam ~= nil and typeof(cam) ~= "Instance" then
+			cam = nil
+		end
 		if cam then
 			cam.FieldOfView = spyglassBase
 		end

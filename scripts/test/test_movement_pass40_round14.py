@@ -22,7 +22,7 @@ class MovementPass40Round14Test(unittest.TestCase):
         start = p.index('local function writeAttributes')
         end = p.index('local function probeClimbWall', start)
         fn = p[start:end]
-        self.assertIn('if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; speed = tonumber(speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end; writeStamina()', fn)
+        self.assertIn('if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; speed = tonumber(speed) or 0; if speed ~= speed or math.abs(speed) == math.huge or speed < 0 then speed = 0 end; writeStamina()', fn)
 
         def clean(value):
             if not isinstance(value, (int, float, str)) or isinstance(value, bool):

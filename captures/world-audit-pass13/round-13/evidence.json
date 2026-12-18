@@ -1,0 +1,10 @@
+{
+ "pass": 13,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "6497ffc2",
+ "test": "scripts/test/test_world_pass13_round13.py",
+ "fix": {
+  "Claim.claim guards player and plot types": "claim returns false unless player is an Instance and plot is a table before reading plot.owner, in BETA and the map copy; both copies byte-identical."
+ }
+}

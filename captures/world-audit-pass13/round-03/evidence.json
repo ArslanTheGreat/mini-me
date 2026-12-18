@@ -1,0 +1,10 @@
+{
+ "pass": 13,
+ "round": 3,
+ "kind": "TEST ONLY",
+ "commit": "e5839569",
+ "test": "scripts/test/test_world_pass13_round03.py",
+ "fix": {
+  "SprintBar.update reads character root in pcall": "update() reads the root inside pcall and clears root on error before the BasePart check, in BETA and the map copy; both copies byte-identical."
+ }
+}

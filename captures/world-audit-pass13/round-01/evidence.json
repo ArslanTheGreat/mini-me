@@ -1,0 +1,10 @@
+{
+ "pass": 13,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "e5839569",
+ "test": "scripts/test/test_world_pass13_round01.py",
+ "fix": {
+  "WalletLogic.balance sanitizes raw stored value": "balance() now returns 0 unless wallet[kind] is a finite number, in BETA and the map copy; both copies byte-identical."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 39,
+ "round": 3,
+ "kind": "TEST ONLY",
+ "commit": "ed7597ed7",
+ "test": "scripts/test/test_movement_pass39_round03.py",
+ "fix": {
+  "MoveClip.directionFor": "MoveClip.directionFor accepts a numeric-string angle before the nearest heading instead of reading forward."
+ }
+}

@@ -44,6 +44,7 @@ local armState = {
 }
 
 local function clear(character)
+	if typeof(character) ~= "Instance" then character = nil end
 	player:SetAttribute("HG_CameraRoll", 0)
 	if character then
 		character:SetAttribute("HG_CameraRoll", 0)
@@ -111,6 +112,7 @@ end
 -- R6 shoulders only: the stock Motor6D joints under the Torso. There is no R15 or MovePose
 -- joint binder here; the old MovePose.bind call was removed with the limb-write seam.
 local function r6Shoulders(character)
+	if typeof(character) ~= "Instance" then return nil, nil end
 	local left, right = nil, nil
 	local torso = character:FindFirstChild("Torso")
 	local items = if torso then torso:GetDescendants() else character:GetDescendants()

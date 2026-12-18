@@ -436,7 +436,11 @@ local function seamSpot(player: Player): Vector3
 	local best, bestDist = nil, math.huge
 	if nodes then
 		for _, m in ipairs(nodes:GetChildren()) do
-			if m:IsA("Model") and m:GetAttribute("Cavern") and not m:GetAttribute("Spent") and not m:GetAttribute("Pocket") then
+			-- Pass 16 round 16: guard the node IsA inside pcall.
+			local okM, isModel = pcall(function()
+				return m:IsA("Model")
+			end)
+			if okM and isModel and m:GetAttribute("Cavern") and not m:GetAttribute("Spent") and not m:GetAttribute("Pocket") then
 				local tier = m:GetAttribute("SeamTier")
 				if tier ~= "vault" then
 					-- Pass 13 round 11: read the node pivot inside pcall and accept only a finite position.
@@ -547,8 +551,16 @@ local function publishDaily(player: Player)
 	local s = record(player)
 	local t = now()
 	local reset = false
+	-- Pass 16 round 14: guard a non-table daily list and non-table slot.
+	if type(s.daily) ~= "table" then
+		s.daily = {}
+	end
 	for index, task in ipairs(DAILY) do
 		local slot = s.daily[index]
+		if type(slot) ~= "table" then
+			slot = { win = 0, have = 0, paid = false }
+			s.daily[index] = slot
+		end
 		local win = math.floor(t / task.period)
 		if slot.win ~= win then
 			slot.win = win
@@ -808,7 +820,15 @@ function Guidance.seamBroke(player: Player, tier: string)
 	local s = record(player)
 	s.breaks += 1
 	local index, task = 1, DAILY[1]
+	-- Pass 16 round 15: guard a non-table daily list and non-table slot.
+	if type(s.daily) ~= "table" then
+		s.daily = {}
+	end
 	local slot = s.daily[index]
+	if type(slot) ~= "table" then
+		slot = { win = math.floor(now() / task.period), have = 0, paid = false }
+		s.daily[index] = slot
+	end
 	local win = math.floor(now() / task.period)
 	local changed = false
 	if slot.win ~= win then

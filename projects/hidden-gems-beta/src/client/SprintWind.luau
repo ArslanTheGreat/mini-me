@@ -294,6 +294,7 @@ end
 -- The host's LookVector follows the flat movement direction, so its Back is exactly opposite travel.
 -- If the character is not moving yet, fall back to the character's own flat facing.
 local function movementDirection(root)
+	if typeof(root) ~= "Instance" then return Vector3.new(0, 0, -1) end
 	local velocity = root.AssemblyLinearVelocity
 	local vx, vz = velocity.X, velocity.Z
 	if vx ~= vx or vz ~= vz or math.abs(vx) == math.huge or math.abs(vz) == math.huge then vx, vz = 0, 0 end

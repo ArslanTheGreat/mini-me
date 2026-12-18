@@ -424,18 +424,20 @@ local function writeStamina()
 		lastStaminaSeconds = seconds
 		player:SetAttribute("HG_StaminaSeconds", seconds)
 	end
-	if type(stamina.exhausted) ~= "boolean" then stamina.exhausted = false end; if type(stamina.sprinting) ~= "boolean" then stamina.sprinting = false end; if lastStaminaExhausted ~= stamina.exhausted then
-		lastStaminaExhausted = stamina.exhausted
-		player:SetAttribute("HG_StaminaExhausted", stamina.exhausted)
+	local exhausted = stamina.exhausted == true
+	local sprinting = stamina.sprinting == true
+	if lastStaminaExhausted ~= exhausted then
+		lastStaminaExhausted = exhausted
+		player:SetAttribute("HG_StaminaExhausted", exhausted)
 	end
-	if lastStaminaSprinting ~= stamina.sprinting then
-		lastStaminaSprinting = stamina.sprinting
-		player:SetAttribute("HG_StaminaSprinting", stamina.sprinting)
+	if lastStaminaSprinting ~= sprinting then
+		lastStaminaSprinting = sprinting
+		player:SetAttribute("HG_StaminaSprinting", sprinting)
 	end
 end
 
 local function writeAttributes(hum, speed)
-	if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; speed = tonumber(speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end; writeStamina()
+	if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; speed = tonumber(speed) or 0; if speed ~= speed or math.abs(speed) == math.huge or speed < 0 then speed = 0 end; writeStamina()
 	if lastSprint ~= active then
 		lastSprint = active
 		player:SetAttribute("HG_Sprint", active)
@@ -526,6 +528,7 @@ end
 
 local function writeParkour(character, plan)
 	if type(plan) ~= "table" then return end
+	if typeof(character) ~= "Instance" then character = nil end
 	local mode = if type(plan.mode) == "string" then plan.mode else "ground" end
 	local stance = plan.stance; if stance ~= "stand" and stance ~= "crouch" and stance ~= "prone" then stance = "stand" end
 	if lastStance ~= stance then
