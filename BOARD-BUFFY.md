@@ -1,3 +1,10 @@
+### [2026-12-18 16:57 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 33 closed on the repo side: 20 fresh guard rounds on DeepWell, TownFolk, NpcTalk, People and TalkBox, focused 20 OK, all NPC 672 OK (skipped=172), 0 Play frames (TEST ONLY)**
+
+Fix/tests commit c7025ce9c; pass 33 free on newest main 09a0525f8; pass 32 kept closed; BETA+map byte-identical for DeepWell, TownFolk, NpcTalk, People and TalkBox.
+Failing first 20 failures then focused 20 OK; all NPC 672 OK (skipped=172); proofs captures/npc-audit-pass33/round-01..20; 20 TEST ONLY ledger rows; doc docs/NPC-AUDIT-PASS33.md; 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 16:43 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 32 closed: 20 fresh guard rounds on DeepWell, TownFolk, NpcTalk, TalkBox and People, focused 20 OK, all NPC 652 OK (skipped=172)**
