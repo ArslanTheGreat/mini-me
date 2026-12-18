@@ -61,6 +61,10 @@ for i, row in ipairs(Ladder.rows) do
 		continue
 	end
 	local borrow = row.borrow
+	-- Pass 53 round 08: a non-string borrow key must not index the ladder metadata tables.
+	if type(borrow) ~= "string" then
+		borrow = ""
+	end
 	local ownedMesh = Ladder.OWNED_MESHES[borrow]
 	local meta = Ladder.OWNED_META[borrow]
 	-- Pass 51 round 03: a missing or non-table metadata row must not be read.

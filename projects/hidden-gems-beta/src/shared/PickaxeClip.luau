@@ -245,8 +245,30 @@ local function sampleR6Keys(keys, time: number)
 	if not t or t ~= t then
 		t = 0
 	end
+	-- Pass 53 round 05: malformed clip constants must not poison the R6 sample.
+	if type(PickaxeClip.LENGTH) ~= "number" or PickaxeClip.LENGTH ~= PickaxeClip.LENGTH or PickaxeClip.LENGTH <= 0 or math.abs(PickaxeClip.LENGTH) == math.huge then
+		PickaxeClip.LENGTH = 20 / 30
+	end
+	if type(PickaxeClip.FPS) ~= "number" or PickaxeClip.FPS ~= PickaxeClip.FPS or PickaxeClip.FPS <= 0 or math.abs(PickaxeClip.FPS) == math.huge then
+		PickaxeClip.FPS = 30
+	end
+	if type(PickaxeClip.PITCH_CAP_DEG) ~= "number" or PickaxeClip.PITCH_CAP_DEG ~= PickaxeClip.PITCH_CAP_DEG or PickaxeClip.PITCH_CAP_DEG <= 0 or math.abs(PickaxeClip.PITCH_CAP_DEG) == math.huge then
+		PickaxeClip.PITCH_CAP_DEG = 95
+	end
+	if type(PickaxeClip.ROOT_CAP_DEG) ~= "number" or PickaxeClip.ROOT_CAP_DEG ~= PickaxeClip.ROOT_CAP_DEG or PickaxeClip.ROOT_CAP_DEG <= 0 or math.abs(PickaxeClip.ROOT_CAP_DEG) == math.huge then
+		PickaxeClip.ROOT_CAP_DEG = 8
+	end
 	t = math.clamp(t, 0, PickaxeClip.LENGTH)
 	local frame = t * PickaxeClip.FPS
+	-- Pass 53 round 04: malformed key rows must not be read for frame or angles.
+	if type(keys) ~= "table" or #keys < 1 then
+		return { ["frame"] = 0, pitch = 0, roll = 0, rootPitch = 0, twist = 0, shoulder = 0, elbow = 0, wrist = 0, waist = 0 }
+	end
+	for _, key in ipairs(keys) do
+		if type(key) ~= "table" or type(key.frame) ~= "number" or key.frame ~= key.frame or math.abs(key.frame) == math.huge then
+			return { ["frame"] = 0, pitch = 0, roll = 0, rootPitch = 0, twist = 0, shoulder = 0, elbow = 0, wrist = 0, waist = 0 }
+		end
+	end
 	-- Pass 21 round 3: a corrupted key angle must not error math.clamp or poison the sample.
 	local function angle(value)
 		-- Pass 31 round 13: a non-number, non-string key angle must not be passed to tonumber.
@@ -329,6 +351,23 @@ end
 
 -- The frame table in one line, for the board and the log.
 function PickaxeClip.describe(): string
+	-- Pass 53 round 01: malformed clip constants must not reach the describe format.
+	if type(PickaxeClip.NAME) ~= "string" then
+		PickaxeClip.NAME = "HG Pickaxe Swing"
+	end
+	local descDefaults = { FPS = 30, LENGTH_FRAMES = 20, WINDUP_FRAMES = 4, STRIKE_FRAMES = 3, CONTACT_FRAME = 7, FOLLOW_FRAMES = 5, RECOVER_FRAMES = 8 }
+	for key, fallback in pairs(descDefaults) do
+		local v = PickaxeClip[key]
+		if type(v) ~= "number" or v ~= v or math.abs(v) == math.huge or v <= 0 then
+			PickaxeClip[key] = fallback
+		end
+	end
+	if type(PickaxeClip.LENGTH) ~= "number" or PickaxeClip.LENGTH ~= PickaxeClip.LENGTH or math.abs(PickaxeClip.LENGTH) == math.huge or PickaxeClip.LENGTH <= 0 then
+		PickaxeClip.LENGTH = 20 / 30
+	end
+	if type(PickaxeClip.CONTACT_TIME) ~= "number" or PickaxeClip.CONTACT_TIME ~= PickaxeClip.CONTACT_TIME or math.abs(PickaxeClip.CONTACT_TIME) == math.huge or PickaxeClip.CONTACT_TIME <= 0 then
+		PickaxeClip.CONTACT_TIME = 7 / 30
+	end
 	return string.format("%s: %d frames at %d fps (%.4f s), windup %d, strike %d (contact frame %d at %.4f s), follow-through %d, recover %d",
 		PickaxeClip.NAME, PickaxeClip.LENGTH_FRAMES, PickaxeClip.FPS, PickaxeClip.LENGTH,
 		PickaxeClip.WINDUP_FRAMES, PickaxeClip.STRIKE_FRAMES, PickaxeClip.CONTACT_FRAME,
@@ -408,8 +447,36 @@ function PickaxeClip.describePattern(): string
 		if type(row) ~= "table" then
 			continue
 		end
+		-- Pass 53 round 02: malformed strike fields must not reach the pattern format.
+		local rowNumbers = {
+			stage = { 1, true },
+			frames = { 20, true },
+			contactFrame = { 7, true },
+			contactTime = { 7 / 30, false },
+			followFrame = { 12, true },
+			holdFrames = { 1, true },
+		}
+		for field, spec in pairs(rowNumbers) do
+			local value = row[field]
+			if type(row[field]) ~= "number" or row[field] ~= row[field] or math.abs(row[field]) == math.huge or row[field] < 0 then
+				row[field] = spec[1]
+			elseif spec[2] then
+				row[field] = math.floor(value)
+			end
+		end
+		if type(row.name) ~= "string" then
+			row.name = "swing"
+		end
 		parts[#parts + 1] = string.format("%d %s: %d frames, contact %d at %.4f s, follow %d, hold %d",
 			row.stage, row.name, row.frames, row.contactFrame, row.contactTime, row.followFrame, row.holdFrames)
+	end
+	-- Pass 53 round 03: malformed pattern summary fields must not reach the format.
+	local summaryDefaults = { PATTERN_COUNT = 3, PATTERN_TOTAL_FRAMES = 20, PATTERN_TOTAL_SECONDS = 20 / 30, PATTERN_RESET_SECONDS = 1.0 }
+	for key, fallback in pairs(summaryDefaults) do
+		local value = PickaxeClip[key]
+		if type(value) ~= "number" or value ~= value or math.abs(value) == math.huge or value <= 0 then
+			PickaxeClip[key] = fallback
+		end
 	end
 	return string.format("pattern %d swings, one hit per click, %d frames = %.4f s per swing; %s; contacts %s; order 1->2->3->1; pause reset %.1f s",
 		PickaxeClip.PATTERN_COUNT, PickaxeClip.PATTERN_TOTAL_FRAMES, PickaxeClip.PATTERN_TOTAL_SECONDS,

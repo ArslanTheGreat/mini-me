@@ -187,16 +187,28 @@ local function ensurePool()
 			old.flash.part:Destroy()
 		end
 		for _, slot in ipairs(old.chips or {}) do
+			-- Pass 53 round 18: a malformed old pool slot must not be read.
+			if type(slot) ~= "table" then
+				continue
+			end
 			if slot.part and slot.part.Parent then
 				slot.part:Destroy()
 			end
 		end
 		for _, slot in ipairs(old.numbers or {}) do
+			-- Pass 53 round 18: a malformed old pool slot must not be read.
+			if type(slot) ~= "table" then
+				continue
+			end
 			if slot.part and slot.part.Parent then
 				slot.part:Destroy()
 			end
 		end
 		for _, slot in ipairs(old.slash or {}) do
+			-- Pass 53 round 18: a malformed old slash slot must not be walked.
+			if type(slot) ~= "table" or type(slot.parts) ~= "table" then
+				continue
+			end
 			for _, part in ipairs(slot.parts or {}) do
 				if part.Parent then
 					part:Destroy()
@@ -204,6 +216,10 @@ local function ensurePool()
 			end
 		end
 		for _, slot in ipairs(old.sparks or {}) do
+			-- Pass 53 round 18: a malformed old pool slot must not be read.
+			if type(slot) ~= "table" then
+				continue
+			end
 			if slot.part and slot.part.Parent then
 				slot.part:Destroy()
 			end
@@ -1323,6 +1339,10 @@ local function floatNumber(at: Vector3, points: number, critical: boolean)
 	end
 	made.nextNumber = made.nextNumber % #made.numbers + 1
 	local slot = made.numbers[made.nextNumber]
+	-- Pass 53 round 19: a malformed number slot must not be read for its host or label.
+	if type(slot) ~= "table" or not slot.part or not slot.label then
+		return
+	end
 	local host, label = slot.part, slot.label
 	-- Pass 52 round 13: a malformed slot token must not error the next token.
 	if type(slot.token) ~= "number" or slot.token ~= slot.token or math.abs(slot.token) == math.huge then
@@ -1575,6 +1595,12 @@ local function coreNear(at: Vector3)
 		if not inst.Parent then
 			taggedCores[inst] = nil
 		elseif inst.Name == "GemCore" and inst:IsA("BasePart") then
+			-- Pass 53 round 20: a non-finite core position must not poison the nearest-core scan.
+			local pos = inst.Position
+			if pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z
+				or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
+				continue
+			end
 			local distance = (inst.Position - at).Magnitude
 			if distance < bestDistance then
 				best, bestDistance = inst, distance

@@ -694,6 +694,20 @@ function PickaxeJuice.profile(pick): any
 	end
 	n = math.clamp(math.floor(n), 1, #PickaxeJuice.ORDER)
 	local first = PickaxeJuice.ORDER[1]
+	-- Pass 53 round 06: a malformed chosen profile must not escape as a profile row.
+	local key = PickaxeJuice.ORDER[n]
+	if type(key) ~= "string" then
+		return nil
+	end
+	if type(first) ~= "string" then
+		first = nil
+	end
+	local chosen = PickaxeJuice.PROFILES[key]
+		or (first and PickaxeJuice.PROFILES[first])
+		or PickaxeJuice.PROFILES.wood
+	if type(chosen) ~= "table" then
+		return nil
+	end
 	return PickaxeJuice.PROFILES[PickaxeJuice.ORDER[n]]
 		or (first and PickaxeJuice.PROFILES[first])
 		or PickaxeJuice.PROFILES.wood
