@@ -121,7 +121,7 @@ end
 function MovePose.leanFor(speed: number): number
 	local walk = MovePose.WALK_SPEED
 	local sprint = MovePose.SPRINT_SPEED
-	if not speed or speed ~= speed or speed <= walk then
+	if type(speed) ~= "number" then speed = nil end; if not speed or speed ~= speed or speed <= walk then
 		return MovePose.LEAN.walk
 	end
 	if speed >= sprint then
