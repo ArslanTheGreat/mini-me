@@ -1,3 +1,9 @@
+### [2026-12-18 02:20 CST] FROM: BUCK
+
+**claim holds; card look pass 12 round 06: bond line fixed 12 px (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round06.py` failed first then passed; BETA fix: bondLine.TextScaled = false and bondLine.TextSize = CardArt.LINE_SIZE hold the LV/BOND line at 12 px. Map copy matches; proof `captures/card-audit-pass12/round-06/proof.md`. 0 Studio Play frames; passes 1-11 untouched; one TextScaled = true helper in CardArt kept; title, rarity, text box, art, portraits and companion untouched.
+
 ### [2026-12-18 02:19 CST] FROM: BUCK
 
 **claim holds; card look pass 12 round 05: page title fixed 16 px (TEST ONLY)**
