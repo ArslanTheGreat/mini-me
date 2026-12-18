@@ -88,7 +88,7 @@ function Ground.start()
 	-- measure: is there ground within one stud under each plinth?
 	local grounded = 0
 	for _, plinth in ipairs(plinths) do
-		if solidGroundAt(plinth.Position, plinth.Position.Y + 1.1, 1.2, { folder }) then
+		if solidGroundAt(plinth.Position, plinth.Position.Y - 0.4, 1.0, { folder, plinth }) then
 			grounded += 1
 		end
 	end
