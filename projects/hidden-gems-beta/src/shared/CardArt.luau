@@ -1048,6 +1048,7 @@ function CardArt.draw(parent, g, opts)
 	nameLabel.TextStrokeTransparency = 0.6
 	nameLabel:SetAttribute("NameSize", nameLabel.TextSize)
 	nameLabel.ZIndex = 5
+	nameLabel.TextStrokeTransparency = 0.35
 
 	-- 6. the second row of the footer: 12 px BuilderSans, the rarity word, in the band's colour
 	local wordLabel = line(root, "Rarity", CardArt.RARITY.x, CardArt.RARITY.y, CardArt.RARITY.w, CardArt.RARITY.h,
