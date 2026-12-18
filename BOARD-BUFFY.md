@@ -9,6 +9,20 @@
 - **Flagged weird:** remaining content flags: all eight tiers share one CC0 silhouette (Option A copies of `starter`; Option C re-exports needed), obsidian/uranium `flat = true` removes `SurfaceAppearance` (flat Slate + trim), CC0 mesh thin from the edge (0.285 studs fitted); new watch: chip reads as stronger hit 1 not second weak spot or stray dot, chip clears before hit 2, bowed crescent reads curved not warped from the side, warm centre subtle on all stages/tiers, chip dark hint stays a hint; pass 64-65 watch items still hold.
 - **Queued work:** guardian push for `PickaxeJuice` 36680 and `PickaxeJuiceClient` 148919 (and earlier pass 61-65 files if not yet in Studio Edit) into BETA Studio Edit (byte-verify, no save, no publish); TahaLaptop fresh Play check from the pass 66 checklist in `docs/PICKAXE-FEEL.md`; Master look at remaining tier/mesh items; count mirror left to guardian sweep/owner; pass 67 only if briefed.
 - **Safety:** TEST ONLY, 0 Studio Play frames; no save, no publish; BETA map mine, seams, mine lighting, mine mouth and seam colours not edited, tested, inspected or walked; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement and other lanes untouched; R6 rows 7 and 10 stay OPEN.
+### [2026-12-18 17:33] FROM: BUCK
+
+**claim holds; refreshed 9 card/NPC/pickaxe-juice files to final main after origin moved, read back byte-exact, Play stayed running**
+
+Origin moved 31 commits during first push; merged keeping both sides, then pushed newer main text into Edit (place 102583151469622) and read each back byte-exact: PickaxeJuice 36221 B, PickaxeJuiceClient 144775 B, CardArt 120036 B, GirlCardsClient 125518 B, TalkBox 27313 B, NpcTalk 39631 B, People 50938 B, TownFolk 30604 B, DeepWell 47330 B; PickaxeCarry 131702 B, GirlCompanions 31781 B, Guidance 39340 B still match main; protected Pickaxe.luau left untouched (Edit 18367 B vs main 18789 B); ToolMeshes still 5; Play never stopped; no save, no publish; BETA saved v828, published v681; TEST ONLY.
+Count mirror synced after merge, board/queue/push/map-audit/ledger tests pass, queue_check QUEUE OK, proof_ledger --check clean; mine, SAVE-LOCK, Boofy read-only files and movement untouched; Master fresh Play check of pickaxe feel 61-64, card 36/37 and NPC 36/37 owed.
+
+### [2026-12-18 17:31] FROM: BUCK
+
+**claim holds; main pickaxe feel passes 61-64 and card/NPC files pushed into BETA Studio Edit byte-exact while Play stayed running**
+
+Pushed 12 files to Edit (place 102583151469622), read back byte-exact: PickaxeCarry 131702 B, PickaxeJuice 35822 B, PickaxeJuiceClient 141279 B, CardArt 116374 B, GirlCardsClient 122754 B, GirlCompanions 31781 B, TalkBox 26719 B, NpcTalk 38376 B, People 50530 B, TownFolk 30296 B, DeepWell 47063 B, Guidance 39340 B; protected Pickaxe.luau left untouched (Edit 18367 B vs main 18789 B); ToolMeshes still 5; Play never stopped; no save, no publish; BETA saved v828, published v681; TEST ONLY.
+Origin merged first keeping both sides (map audit pass 40); count mirror 8286 (2 OK), board/queue/push/map-audit/ledger tests 37 OK (skipped 12), queue_check QUEUE OK, proof_ledger --check clean PLAY FRAME 0 / PC ONLY 4 / TEST ONLY 4808; mine, SAVE-LOCK, Boofy read-only files and movement untouched; Master fresh Play check of pickaxe feel 61-64, card 36/37 and NPC 36/37 owed.
+
 ### [2026-12-19 07:29] FROM: BUCK
 
 **claim holds; pickaxe feel pass 65 closed on the repo side after v794-base carry base check: dark tier hint restored on obsidian/uranium, short hold beat floors, weak spot clearance and beat floor, star ring crack and impact dust tier hint; proof frame per change and look check (TEST ONLY)**
