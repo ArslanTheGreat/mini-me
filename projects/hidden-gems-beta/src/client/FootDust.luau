@@ -600,6 +600,10 @@ local function showCrater(fallHeight: number, position: Vector3?, normal: Vector
 		or math.abs(nx) == math.huge or math.abs(ny) == math.huge or math.abs(nz) == math.huge then
 		return false
 	end
+	local fvx, fvy, fvz = 0, 0, 0
+	if type(foot) == "userdata" or type(foot) == "table" then
+		fvx, fvy, fvz = tonumber(foot.X) or 0, tonumber(foot.Y) or 0, tonumber(foot.Z) or 0; if fvx ~= fvx or math.abs(fvx) == math.huge then fvx = 0 end; if fvy ~= fvy or math.abs(fvy) == math.huge then fvy = 0 end; if fvz ~= fvz or math.abs(fvz) == math.huge then fvz = 0 end
+	end
 	if fallHeight < CRATER.minFall then
 		return false
 	end
@@ -696,7 +700,7 @@ local function showCrater(fallHeight: number, position: Vector3?, normal: Vector
 		craterFolder:SetAttribute("LastTexture", tostring(decal.Texture))
 		craterFolder:SetAttribute("LastTransparency", decal.Transparency)
 	end
-	local offset = if foot then point - foot else Vector3.zero
+	local offset = point - Vector3.new(fvx, fvy, fvz)
 	if folder then
 		folder:SetAttribute("CraterLastTexture", tostring(decal.Texture))
 		folder:SetAttribute("CraterLastTransparency", decal.Transparency)

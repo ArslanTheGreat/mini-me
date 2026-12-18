@@ -1,3 +1,10 @@
+### [2026-12-18 02:52] FROM: BUCK
+
+**claim holds; movement audit pass 31 rounds 17-20: crater foot point, foot IK target, arm frame dt and wind root guards**
+
+R17 showCrater foot, R18 FootIK.targetFor foot type, R19 MoveFeel.armFrame dt, R20 SprintWind.buildHost BasePart root.
+All 40 pass 31 tests pass; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 02:51] FROM: BUCK
 
 **claim holds; movement audit pass 31 rounds 13-16: step lift speed, flat yaw fallback, parkour plan and landing guards**

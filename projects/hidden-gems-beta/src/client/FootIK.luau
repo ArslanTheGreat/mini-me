@@ -105,6 +105,7 @@ end
 -- The target's place for a foot at `foot` over that ground: only the height changes, so the foot keeps the
 -- animation's sideways place and does not slide along the tread.
 function FootIK.targetFor(foot: Vector3, delta: number): Vector3
+	if type(foot) ~= "userdata" and type(foot) ~= "table" then foot = Vector3.zero end
 	local fx, fy, fz = foot.X, foot.Y, foot.Z
 	if fx ~= fx or fy ~= fy or fz ~= fz or math.abs(fx) == math.huge or math.abs(fy) == math.huge or math.abs(fz) == math.huge then
 		fx, fy, fz = 0, 0, 0

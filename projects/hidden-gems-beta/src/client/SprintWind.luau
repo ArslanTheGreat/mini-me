@@ -206,7 +206,7 @@ end
 local function buildHost(character)
 	clearHost()
 	local root = character and character:FindFirstChild("HumanoidRootPart")
-	if not (character and root) then
+	if not (character and root) or not root:IsA("BasePart") then
 		return false
 	end
 	owner = character

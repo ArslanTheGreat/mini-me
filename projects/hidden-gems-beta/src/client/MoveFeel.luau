@@ -147,6 +147,7 @@ local function publishArms(character, weight, clipLeft, clipRight, extraLeft, ex
 end
 
 local function armFrame(dt)
+	local stepDt = tonumber(dt) or 1 / 60; if stepDt ~= stepDt or math.abs(stepDt) == math.huge or stepDt < 0 then stepDt = 1 / 60 end
 	local character = player.Character
 	if not character or not character.Parent then
 		if armState.character then
@@ -214,7 +215,7 @@ local function armFrame(dt)
 
 	if type(armState.weight) ~= "number" or armState.weight ~= armState.weight or math.abs(armState.weight) == math.huge then armState.weight = 0 end
 	local seconds = if target > armState.weight then ARMS.fadeIn else ARMS.fadeOut
-	armState.weight = MovePose.ease(armState.weight, target, dt, seconds)
+	armState.weight = MovePose.ease(armState.weight, target, stepDt, seconds)
 	if armState.weight < 0.002 and target == 0 then
 		armState.weight = 0
 		restoreArms()
