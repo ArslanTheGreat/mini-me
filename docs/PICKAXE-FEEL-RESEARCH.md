@@ -235,3 +235,65 @@ on seams and ore nodes, and continued research into The Forge and comparable Rob
 - The Forge and comparable games still publish no exact animation frames or VFX timings.
 - All pass 54 work is repo-side `TEST ONLY`: 0 Studio Play frames. The star size, dust density,
   shoulder-rest roll and layered sound need a real Studio Play check on TahaLaptop.
+
+## 9. Pass 55 research update (18 Dec 2026)
+
+Read for pickaxe feel pass 55, continuing the feel/look lane: shoulder rest motion in all five
+locomotion states, the lingering slash, seam and ore impact, and more The Forge and Roblox
+mining/game-feel detail.
+
+### The Forge: how the critical weak spot appears
+
+- Game8 describes Critical Mining as a quick-time minigame: weak points randomly appear after a
+  hit on a rock or crystal, look like shiny cracks, and deal double pickaxe damage when hit.
+  The weak point disappears if the player misses it or does not hit the rock for a few seconds,
+  and the avatar must face it. <https://game8.co/games/The-Forge/archives/575147>
+- Beebom gives the other look, a white glowing spot called the Critical Mining Hit Point. The
+  spot changes each time the player smashes the rock and only appears once mining has started.
+  On the Dragon Head Pickaxe a critical adds roughly 1500-2000 damage, about 2x base.
+  <https://beebom.com/the-forge-critical-mining>
+- Take-away for our R6 lane: the contact mark must be easy to find and must change or vary each
+  hit, and ore nodes should read richer than plain rock. We already vary the impact star roll
+  from the clock; pass 55 keeps that and adds an ore-warm shockwave ring.
+
+### Impact layers: stagger cause and effect
+
+- RoClicks' "Anatomy of an impact" timeline: flash 0-2.5R, lifetime 0.06-0.1 s; impact stars
+  +0.03 s, lifetime 0.075-0.15 s; streaks and ring +0.05 s; ring grows to 2-3R over 0.2-0.4 s;
+  dust/smoke follows at +0.05 s. It says intensity only goes down, and warns that layers fired at
+  the same instant read as noise: stagger cause and effect. The cheapest strong trick it lists is
+  a thin flat shockwave disc that grows from small to large in 0.2 s while its transparency goes
+  from 0 to 1. <https://roclicks.gg/resources/vfx/impact-recipe>
+- ParticleFX Studio's Ore Mining Hit lists a white impact star, flash and ring, hot sparks, rock
+  chunks and gold nuggets, and a dust puff. Its sword slash page says to place the slash a few
+  studs in front of the character (3 studs forward) and rotate it per combo hit so swings do not
+  look identical. <https://particlefx.studio/effects/ore-mining-hit>
+  <https://particlefx.studio/roblox/sword-slash-vfx>
+- A DevForum hit-effect thread asks for faster, more exaggerated swings and impact particles;
+  our locked clip and opt-in `/shake` stay as they are, and the extra weight goes into layers.
+  <https://devforum.roblox.com/t/how-do-i-make-my-rpg-game-hit-effects-more-impactfull/4523869>
+- Pass 55 adds one pooled flat Neon shockwave disc (`impactRing`, cylinder part facing the
+  camera) that starts small and grows to `impactRingSize = 1.5` over `impactRingSeconds = 0.20`,
+  after `impactRingDelay = 0.03` so the flash and star read first. Ore nodes scale the ring
+  1.15x and mix it 0.25 toward gold. Dust puffs lift `dustLift = 0.08` higher so they read as a
+  puff instead of a flat spill.
+- Pass 55 adds a lower hit sound tail: a third pooled tick at +75 ms, volume x0.28 and pitch
+  0.78, after the main tick and the +35 ms higher tick from pass 54. No new audio asset.
+
+### Slash and shoulder rest refinements
+
+- FlipFX and ParticleFX both make the arc's outer shape and its launch point matter: the arc
+  reads first and should sit where the swing peaks. Pass 55 brightens the outer rim of the
+  7-part arc (`slashRimGlow = 0.14`) so the crescent edge reads clean, and moves the swing-start
+  slash up 0.10 studs (`swingSlashLift`) and forward 0.18 studs (`swingSlashForward`). The arc
+  still lasts 1.0 s, fades out, draws once per swing, and adds no Trail, aura or Attachment.
+- R6 locomotion guidance says small counter-motions in walk and run keep weight readable. Pass
+  55 adds five shoulder-rest motions in `PickaxeCarry.feelPose`: idle nod harmonic 0.008 at
+  1.3 Hz, walk step tip 0.010, run counter-sway 0.022, air head lift 0.024 and landing dip
+  0.012. They add to pass 54 and never gate on movement state.
+
+### Still unverified
+
+- The Forge and comparable games still publish no exact animation frames or VFX timings.
+- All pass 55 work is repo-side `TEST ONLY`: 0 Studio Play frames. The rim glint, start lift,
+  shockwave ring size, dust lift and low sound tail need a real Studio Play check on TahaLaptop.
