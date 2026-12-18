@@ -1,5 +1,11 @@
 ### [2026-12-18 02:56 CST] FROM: BUCK
 
+**claim holds; card look pass 14 round 11: binder mount right side line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass14_round11.py` failed first then passed; BETA fix: each Card mount now carries a Mount right 1 px line at x from the right inset 2, y 2, CardArt.H tall, stone 186, 176, 158 at 0.7 transparency, ZIndex 1. Map copy matches; proof `captures/card-audit-pass14/round-11/proof.md`. 0 Studio Play frames; passes 1-13 untouched; Mount left, Mount top, Mount base, lead rim and card layers kept; no new colour family.
+
+### [2026-12-18 02:56 CST] FROM: BUCK
+
 **claim holds; card look pass 14 round 10: binder mount left side line (TEST ONLY)**
 
 Test `scripts/test/test_card_pass14_round10.py` failed first then passed; BETA fix: each Card mount now carries a Mount left 1 px line at x 1, y 2, CardArt.H tall, stone 186, 176, 158 at 0.7 transparency, ZIndex 1. Map copy matches; proof `captures/card-audit-pass14/round-10/proof.md`. 0 Studio Play frames; passes 1-13 untouched; mount fill, corner, edge stroke, Mount top, Mount base, lead rim and card layers kept.
