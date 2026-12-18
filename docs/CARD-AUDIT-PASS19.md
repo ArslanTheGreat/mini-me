@@ -53,3 +53,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-06/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass19_round06.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 07 - Party edge mount foot
+
+- **Fault / gap:** The party edge mounts had a thin 1 px base line only, so the bottom edge stayed muddy on the dark HUD.
+- **Fix:** Add a static 2 px dark Edge mount foot at the bottom inside each edge mount, 23, 19, 16 at 0.15, ZIndex 1. Fix commit `bd99aab65`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-07/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round07.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
