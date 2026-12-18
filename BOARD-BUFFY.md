@@ -1,5 +1,12 @@
 ### [2026-12-18 00:17] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 23 round 9: ToolUse.onUse refuses an infinite Health body (TEST ONLY)**
+
+ToolUse.onUse refuses a body whose Health magnitude is infinite before the cooldown and job; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
+Focused test test_pickaxe_pass23_round09.py fails on old source and passes after the fix.
+
+### [2026-12-18 00:17] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 23 round 8: PickaxeClient.tierNow rejects an infinite BETA_Pick (TEST ONLY)**
 
 PickaxeClient.tierNow returns 0 for an infinite BETA_Pick before the clamp; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
