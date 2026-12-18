@@ -75,6 +75,26 @@ local function viewport()
 	return HudLayout.viewport(w, h)
 end
 
+local function tooLong(text, limit)
+	local n = utf8.len(text)
+	if n == nil then
+		return #text > limit
+	end
+	return n > limit
+end
+
+local function clipChars(text, limit)
+	local n = utf8.len(text)
+	if n == nil or n <= limit then
+		return text
+	end
+	local stop = utf8.offset(text, limit + 1)
+	if not stop then
+		return text
+	end
+	return string.sub(text, 1, stop - 1)
+end
+
 local function short(text)
 	local one = string.gsub(tostring(text or ""), "%s+", " ")
 	one = string.gsub(one, "^%s+", "")
@@ -86,8 +106,8 @@ local function short(text)
 			one = one .. "."
 		end
 	end
-	if #one > MAX_LINE then
-		local cut = string.sub(one, 1, MAX_LINE - 1)
+	if tooLong(one, MAX_LINE) then
+		local cut = clipChars(one, MAX_LINE - 1)
 		local space = string.match(cut, "^(.*)%s")
 		if space and #space > 0 then
 			cut = space
@@ -108,8 +128,8 @@ local function shortName(text)
 	local one = string.gsub(tostring(text or ""), "%s+", " ")
 	one = string.gsub(one, "^%s+", "")
 	one = string.gsub(one, "%s+$", "")
-	if #one > MAX_NAME then
-		one = string.sub(one, 1, MAX_NAME) .. "..."
+	if tooLong(one, MAX_NAME) then
+		one = clipChars(one, MAX_NAME) .. "..."
 	end
 	return one
 end
