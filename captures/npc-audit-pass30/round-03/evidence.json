@@ -1,0 +1,17 @@
+{
+  "pass": 30,
+  "round": 3,
+  "title": "TalkBox.build guards the shared close button build and z-order write inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "ec4db2531",
+  "test_file": "scripts/test/test_npc_pass30_round03.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/client/TalkBox.luau",
+    "projects/hidden-gems/Client/TalkBox.luau",
+    "scripts/test/test_npc_pass30_round03.py"
+  ]
+}
