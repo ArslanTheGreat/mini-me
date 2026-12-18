@@ -1,0 +1,16 @@
+# Pickaxe feel pass 66 proof frames
+
+Source-based SVG mockups drawn from the pass 66 code values. Not live Studio Play screenshots.
+
+- `r01-first-seam-chip`: PickaxeJuice CONFIG firstSeamChipSeconds 0.18, firstSeamChipSize 0.19; weakSpot count < needHits branch shows a small warm chip that fades and cleans up instead of hiding. - Looks right in the source mockup for r01-first-seam-chip (see LOOK-CHECK.md); confirm in Play on TahaLaptop.
+- `r02-chip-hit-tint`: PickaxeJuice CONFIG firstSeamChipTint 0.12; weakSpot first-hit chip mixes 12% toward the hit colour. - Looks right in the source mockup for r02-chip-hit-tint (see LOOK-CHECK.md); confirm in Play on TahaLaptop.
+- `r03-chip-white-core`: PickaxeJuice CONFIG firstSeamChipWhite 0.30; weakSpot first-hit chip mixes 30% toward white after hit tint. - Looks right in the source mockup for r03-chip-white-core (see LOOK-CHECK.md); confirm in Play on TahaLaptop.
+- `r04-chip-grow`: PickaxeJuice CONFIG firstSeamChipGrow 1.55; weakSpot first-hit chip tween grows from 0.19 to 0.19 * 1.55 = 0.295 while fading out. - Looks right in the source mockup for r04-chip-grow (see LOOK-CHECK.md); confirm in Play on TahaLaptop.
+- `r05-chip-lift`: PickaxeJuice CONFIG firstSeamChipLift 0.06; weakSpot first-hit chip is placed at at + Vector3.new(0, 0.06, 0) so it clears the seam face. - Looks right in the source mockup for r05-chip-lift (see LOOK-CHECK.md); confirm in Play on TahaLaptop.
+- `r06-chip-alpha`: PickaxeJuice CONFIG firstSeamChipAlpha 0.06; weakSpot first-hit chip sets part.Transparency = chipAlpha at start. - Looks right in the source mockup for r06-chip-alpha (see LOOK-CHECK.md); confirm in Play on TahaLaptop.
+- `r07-chip-gap-cap`: PickaxeJuice CONFIG firstSeamChipPad 0.05, firstSeamChipMaxLife 0.55; weakSpot caps chipSeconds = min(firstSeconds, max(0.04, chipMaxLife - chipPad)) and delays cleanup by chipSeconds + chipPad. - Looks right in the source mockup for r07-chip-gap-cap (see LOOK-CHECK.md); confirm in Play on TahaLaptop.
+- `r08-chip-dark-hint`: PickaxeJuice CONFIG firstSeamChipDarkHint 0.05; weakSpot first-hit chip adds 5% profile glow on obsidian and uranium only, after the white core. - Looks right in the source mockup for r08-chip-dark-hint (see LOOK-CHECK.md); confirm in Play on TahaLaptop.
+- `r09-slash-crescent-bow`: PickaxeJuice CONFIG slashCrescentBow 0.05; slash offsets each mid-arc segment toward the camera by sin(pi * t) * 0.05. - Looks right in the source mockup for r09-slash-crescent-bow (see LOOK-CHECK.md); confirm in Play on TahaLaptop.
+- `r10-slash-crescent-belly`: PickaxeJuice CONFIG slashCrescentBelly 0.06; slash scales arc depth at mid-arc by 1 + sin(pi * t) * 0.06. - Looks right in the source mockup for r10-slash-crescent-belly (see LOOK-CHECK.md); confirm in Play on TahaLaptop.
+- `r11-slash-bow-white`: PickaxeJuice CONFIG slashBowWhite 0.03; slash mixes arc colour toward 255,248,232 by bendBand * 0.03 after the core white. - Looks right in the source mockup for r11-slash-bow-white (see LOOK-CHECK.md); confirm in Play on TahaLaptop.
+- `r12-slash-bow-heat`: PickaxeJuice CONFIG slashBowHeat 0.04; slash mixes arc colour toward hotColour by bendBand * 0.04 after bowWhite; pass 66 ready print added. - Looks right in the source mockup for r12-slash-bow-heat (see LOOK-CHECK.md); confirm in Play on TahaLaptop.

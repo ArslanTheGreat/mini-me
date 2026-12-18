@@ -714,3 +714,56 @@ swing frames, VFX timings or sound values.
 - No new claim or URL is added here; pass 64 is repo-side `TEST ONLY`, 0 Studio Play frames.
   The frames under `captures/pickaxe-feel-pass64/` are source-based SVG mockups. Live Play
   look is still owed on TahaLaptop.
+
+## Pass 65 fit notes (19 Dec 2026)
+
+- **Dark-tier hint restore on obsidian and uranium.** Pass 64 calm mixes reduced effective tier
+  hints to roughly 12-13% and could leave dark flat Slate cues near plain white or grey. Pass 65
+  gates a small tier glow restore to `profileNow().key == "obsidian"` or `"uranium"` with
+  `isDarkTier()`: weak spot 6% after tier calm, break shade 5% after shade calm and before ore
+  warm, break dust 3% after ore/seam calm. Other tiers keep the pass 64 look. This is the same
+  idea as pass 63 (boost the hint on dark flat Slate) but balanced after the pass 64 calm and
+  limited to two tiers so it does not reintroduce purple/grey cast on other tiers.
+- **Short hold beat floors.** Pass 64 caps brought break shade hold to 0.004 s and break dust
+  hold to 0.021 s, under about 1.3 frames at 60 fps. Pass 65 adds beat floors after the caps:
+  `breakShadeBeat = 0.02` s (cap room `seconds * 0.25`) and `breakDustBeat = 0.03` s (cap room
+  `seconds * 0.1`). Totals with pad are 0.27 s and 0.50 s, still well inside the fastest
+  0.703 s swing gap (`PickaxeLadder` uranium). The cue reads as a short beat without sticking.
+- **Weak spot clearance and beat.** `weakSpotGapMargin = 0.03` s trims the 0.62 s life cap so
+  total life with pad is 0.64 s, leaving 0.063 s before the fastest 0.703 s swing. Hold is
+  0.04 s. `weakSpotBeatMin = 0.03` s keeps a minimum hold inside the same cap room, so a tight
+  life config cannot zero the hold or break the gap.
+- **Hit cues share a small tier hint.** Star 4%, ring 4%, crack 3% after ore warm, plain impact
+  dust 3% after dust calm. Each runs after its white/core/ore cue so white and ore gold stay
+  primary; the tier hint only ties the hit set together on dark tiers.
+- **What is still content, not effect code.** Shared CC0 silhouette across all eight tiers,
+  flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0 edge
+  need model/texture or tier-look work in their own lanes. No new claim or URL is added; pass 65
+  is repo-side `TEST ONLY`, 0 Studio Play frames. Live Play look is still owed on TahaLaptop.
+
+## Pass 66 fit notes (19 Dec 2026)
+
+- **First hit on a seam was silent.** The pass 60 weak spot starts on hit two (`weakSpotHits =
+  2`), so hit one had no seam cue of its own beyond the shared hit set. Pass 66 uses the same
+  `if count < needHits then` branch to show a small warm chip on hit one: 0.19 size against the
+  0.34 weak spot, 0.18 s fade, 12% hit colour, 30% white core, 5% dark tier hint on obsidian and
+  uranium, 1.55x pop, 0.06 lift, 0.06 start transparency. Weak spot count, hits and movement
+  stay unchanged, so the two hits read as a build: small chip then bigger tiered spot.
+- **Chip fits the fastest swing gap.** `firstSeamChipPad = 0.05` and `firstSeamChipMaxLife =
+  0.55` cap `chipSeconds = min(firstSeconds, max(0.04, chipMaxLife - chipPad))`; cleanup delays
+  by `chipSeconds + chipPad`. Default total is 0.23 s, worst case 0.55 s, leaving 0.153 s before
+  the fastest 0.703 s swing gap (`PickaxeLadder` uranium). The pooled weak spot part and token
+  are reused; cleanup cancels the tween and parks the part.
+- **Swing arc reads as a curved crescent.** `slashCrescentBow = 0.05` bows mid-arc segments
+  toward the camera by `sin(pi * t)`, `slashCrescentBelly = 0.06` deepens mid-arc Z depth by 6%,
+  and `slashBowWhite = 0.03` plus `slashBowHeat = 0.04` light and warm the bowed centre after
+  the existing white and hot mixes. Ends, span, seconds, stage tilts and stagger stay as before;
+  no Trail, Aura, Attachment or new part.
+- **Pass 64-65 watch items still hold.** Dark tier hints stay subtle because only the chip adds
+  a new 5% dark mix; beats stay 0.02 s shade, 0.03 s dust, 0.04 s weak spot hold; weak spot
+  clears 0.063 s before the fastest swing; tier hint restore on weak spot, shade and break dust
+  is untouched.
+- **What is still content, not effect code.** Shared CC0 silhouette across all eight tiers,
+  flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0 edge
+  need model/texture or tier-look work in their own lanes. No new claim or URL is added; pass 66
+  is repo-side `TEST ONLY`, 0 Studio Play frames. Live Play look is still owed on TahaLaptop.
