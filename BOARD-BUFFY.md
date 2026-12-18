@@ -1,5 +1,12 @@
 ### [2026-12-18 14:34] FROM: BUCK
 
+**claim holds; card look pass 25 round 02: Name plate base corner right (TEST ONLY)**
+
+Fault: The name plate side lines stopped at y 33 while the base line sat at y 34, leaving a one pixel gap at the bottom right corner. Fix: Add a static 1 x 1 stone Name plate base corner right at x 85, y 33, FRAME_RIM at 0.65, ZIndex 4.
+Test `scripts/test/test_card_pass25_round02.py` failed first then passed; focused card suite Ran 614 tests OK (skipped=34); count mirror 2 OK at 7334; BETA and map copies byte-identical; fix commit `5dbb4a4d8`.
+
+### [2026-12-18 14:34] FROM: BUCK
+
 **claim holds; card look pass 25 round 01: Name plate base corner left (TEST ONLY)**
 
 Fault: The name plate side lines stopped at y 33 while the base line sat at y 34, leaving a one pixel gap at the bottom left corner. Fix: Add a static 1 x 1 stone Name plate base corner left at x 10, y 33, FRAME_RIM at 0.65, ZIndex 4.
