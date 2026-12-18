@@ -1222,6 +1222,9 @@ function CardArt.draw(parent, g, opts)
 	rankBadgeBackFoot.BackgroundTransparency = 0.55
 	rankBadgeBackFoot.ZIndex = 4
 
+	local rankBadgeBackCornerLeft = frame(rankBadgeBack, "Rank badge back corner left", UDim2.fromOffset(1, 15), UDim2.fromOffset(1, 1), FRAME_RIM)
+	rankBadgeBackCornerLeft.BackgroundTransparency = 0.55
+	rankBadgeBackCornerLeft.ZIndex = 4
 	-- 6b. the ability line in the text box: the short ability name at 12 px BuilderSansBold, never cut
 	local attackLabel = line(root, "Ability", CardArt.ABILITY.x, CardArt.ABILITY.y, CardArt.ABILITY.w, CardArt.ABILITY.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, PAPER, attackName)
