@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R06 weak spot hold share is capped to 15%</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG weakSpotHoldMax 0.15; weakSpot caps the hold share after the pass 62 hold value, so 0.55 s life holds at most 0.083 s.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 64 - 18% hold (0.099 s)</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <rect x="34" y="92" width="260" height="16" rx="4" fill="#12161d"/>
+      <rect x="34" y="92" width="47" height="16" fill="#ffd27a" opacity="0.85"/>
+      <text x="57" y="124" text-anchor="middle" fill="#9aa4b2" font-size="10">hold 0.099</text>
+      <rect x="80.8" y="92" width="213" height="16" fill="#6b7a90" opacity="0.85"/>
+      <text x="187" y="124" text-anchor="middle" fill="#9aa4b2" font-size="10">fade 0.55</text>
+      <text x="20" y="180" fill="#9aa4b2">total 0.699 s with pad near 0.703 gap</text>
+
+      <text x="12" y="218" fill="#9aa4b2">weakSpotHold 0.18</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 64 - cap 15% (0.083 s)</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <rect x="34" y="92" width="260" height="16" rx="4" fill="#12161d"/>
+      <rect x="34" y="92" width="39" height="16" fill="#ffd27a" opacity="0.85"/>
+      <text x="54" y="124" text-anchor="middle" fill="#9aa4b2" font-size="10">hold 0.083</text>
+      <rect x="73.0" y="92" width="221" height="16" fill="#6b7a90" opacity="0.85"/>
+      <text x="184" y="124" text-anchor="middle" fill="#9aa4b2" font-size="10">fade 0.55</text>
+      <text x="20" y="180" fill="#8fd694">spotHoldMax 0.15 caps the hold share</text>
+
+      <text x="12" y="218" fill="#9aa4b2">hold = min(hold, spotHoldMax)</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Hold drops from 0.099 s to 0.083 s.</text>
+      <text x="18" y="86">Clamp 0 to 0.5.</text>
+      <text x="18" y="108">Growth and hue unchanged.</text>
+      <text x="18" y="130">Still hides on the breaking blow.</text>
+      <text x="18" y="152">Final life cap in R12.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">weak spot keeps its hold but does not crowd the next hit</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: weak spot holds a little less before fading so the next fast hit stays clear</text>  </g>
+</svg>
