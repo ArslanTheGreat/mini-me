@@ -232,6 +232,7 @@ function MovePose.step(state, input, dt: number)
 	-- 3. THE TRUE SPEED AND THE LEAN IT BRINGS.
 	state.trueSpeed = speed
 	if type(state.speed) ~= "number" or state.speed ~= state.speed or math.abs(state.speed) == math.huge then state.speed = 0 end
+	if state.speed < 0 then state.speed = 0 end
 	state.speed = MovePose.ease(state.speed, speed, dt, MovePose.EASE.speed)
 	local leanTarget = if state.trueSpeed > 0.6 then MovePose.leanFor(state.trueSpeed) else 0
 	state.leanSpeed = MovePose.easePose(state.leanSpeed, leanTarget, dt)

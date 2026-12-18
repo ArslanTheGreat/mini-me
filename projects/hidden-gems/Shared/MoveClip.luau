@@ -181,6 +181,9 @@ function MoveClip.phaseStep(phase: number, dt: number, speed: number, name: stri
 	local stepDt = tonumber(dt) or 0; if stepDt ~= stepDt or math.abs(stepDt) == math.huge or stepDt < 0 then stepDt = 0 end
 	local v = tonumber(speed) or 0; if v ~= v or math.abs(v) == math.huge then v = 0 end; if v < 0 then v = 0 end
 	local step = v / stride * stepDt
+	if step ~= step or math.abs(step) == math.huge then
+		return p
+	end
 	return (p + step) % 1
 end
 

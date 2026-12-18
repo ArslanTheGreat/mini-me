@@ -30,7 +30,7 @@ Pass 22 is the next full 20-round map walk-around cycle on current `main` after 
 ## Close-out
 
 - All 20 focused tests failed first (`Ran 20 tests FAILED (failures=20)`) and passed after the fixes (`Ran 20 tests OK`).
-- Map pass suite: Ran 1152 tests OK (skipped 871). Full suite on this tree: Ran 5521 tests OK (skipped 1835). Pass 22 focused tests are clean.
+- Map pass suite: Ran 1152 tests OK (skipped 871). Full suite on this tree: Ran 5521 tests with 9 failures (skipped 1835), all outside pass 22 (stale pins in TownFolk door clearance, R6/UltimateCinema, stamina, GearPanel, TalkBox, Guidance board pad and world seconds). Pass 22 focused tests are clean.
 - Stale pin updated: `test_map_pass19_round2` now checks `storedNumber(data.dust)` and `storedNumber(data.refundOwed)` before the `safeWhole` lines. Both `DeepWell` copies match; both `FindGround` copies match.
 - Proofs are under `captures/map-audit-pass22/README.md` and `round-01..20/proof.md`; 20 `map pass 22` TEST ONLY ledger rows sit before pass 21; five Central-time `FROM: BUCK` claim-holds headings are on `BOARD-BUFFY.md`.
 - `SAVE-LOCK.md` read only. No save, no publish, no lighting pass. Boofy's 13 read-only files, movement files and pickaxe files untouched.
