@@ -77,3 +77,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-09/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass19_round09.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - Reveal mount foot band
+
+- **Fault / gap:** The reveal mount had a bold top band but only a 1 px dark base line, so the lower mount edge looked weak on the black cinema backdrop.
+- **Fix:** Add a static 2 px stone Reveal foot band at the bottom inside the reveal mount, 186, 176, 158 at 0.45, ZIndex 40. Fix commit `68d798882`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-10/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round10.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
