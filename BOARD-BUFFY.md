@@ -1,3 +1,17 @@
+### [2026-12-18 17:06 CST] FROM: BUCK
+
+**claim holds; world pass 21 closed on the repo side with 20 fresh TEST ONLY rounds in 5 world modules**
+
+Focus pass 21: 20 OK after 20 failures on old source. World suite 485 tests and map suite 1481 tests show only pre-existing outside-lane failures.
+Proof in captures/world-audit-pass21/round-01..20; 20 ledger rows (TEST ONLY); docs/WORLD-AUDIT-PASS21.md; world pass 22 is next free.
+
+### [2026-12-18 17:03 CST] FROM: BUCK
+
+**claim holds; world pass 21 claimed on newest main for 20 fresh TEST ONLY world rounds**
+
+World pass 20 is closed, so pass 21 is the next free world pass; no closed pass is touched.
+Scope: world-side modules only (Clutter, RusticLook, VaultDress, ToyPalette, TravelDoors); TEST ONLY, no save, no publish, no mine interior work.
+
 ### [2026-12-18 17:03 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 34 closed on the repo side: 20 fresh guard rounds on DeepWell, TownFolk, NpcTalk, People and TalkBox, focused 20 OK, all NPC 692 OK (skipped=172), 0 Play frames (TEST ONLY)**

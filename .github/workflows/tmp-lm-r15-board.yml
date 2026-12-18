@@ -1,0 +1,76 @@
+name: tmp-lm-r15-board
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/entries/lm_board_r15.md'
+permissions:
+  contents: write
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update board and lock, remove temp files
+        run: |
+          git config user.name "Buffy"
+          git config user.email "buffy@users.noreply.github.com"
+          python3 - <<'PY'
+          import subprocess, time
+          from pathlib import Path
+          ENTRY = Path(".github/entries/lm_board_r15.md")
+          LOCK_TS = "2026-12-18 23:04 UTC"
+          SEC_HEAD = "## Release from PARTNER (Buffy), " + LOCK_TS
+          for attempt in range(10):
+              subprocess.run(["git", "fetch", "-q", "origin", "main"], check=True)
+              subprocess.run(["git", "reset", "-q", "--hard", "origin/main"], check=True)
+              if ENTRY.exists():
+                  entry = ENTRY.read_text(encoding="utf-8-sig").replace("\r\n", "\n").strip()
+                  p = Path("BOARD-BOOFY.md")
+                  raw = p.read_bytes()
+                  bom = raw.startswith(b"\xef\xbb\xbf")
+                  text = raw.decode("utf-8-sig").replace("\r\n", "\n")
+                  k = text.find("### ")
+                  if k < 0:
+                      text = entry + "\n\n" + text
+                  else:
+                      text = text[:k] + entry + "\n\n" + text[k:]
+                  p.write_bytes((b"\xef\xbb\xbf" if bom else b"") + text.encode("utf-8"))
+                  q = Path("SAVE-LOCK.md")
+                  raw = q.read_bytes()
+                  bom2 = raw.startswith(b"\xef\xbb\xbf")
+                  out2 = []
+                  for l in raw.decode("utf-8-sig").replace("\r\n", "\n").split("\n"):
+                      if l.startswith("HOLDER:"):
+                          out2.append("HOLDER: PARTNER (Buffy)")
+                      elif l.startswith("RELEASED BY:"):
+                          out2.append("RELEASED BY: PARTNER (Buffy) " + LOCK_TS)
+                      else:
+                          out2.append(l)
+                  txt = "\n".join(out2)
+                  if SEC_HEAD not in txt:
+                      sec = (SEC_HEAD + "\n"
+                             "Round 15 on Lost Meridian (86033568702773) is DONE: saved through save_place with notes \"Round 15 map audit\" as version 134. Play stopped and the lock is free.\n\n")
+                      i = txt.find("\n## ")
+                      if i >= 0:
+                          txt = txt[:i+1] + sec + txt[i+1:]
+                      else:
+                          txt = txt.rstrip("\n") + "\n\n" + sec
+                  q.write_bytes((b"\xef\xbb\xbf" if bom2 else b"") + txt.encode("utf-8"))
+                  subprocess.run(["git", "add", "BOARD-BOOFY.md", "SAVE-LOCK.md"], check=True)
+              for f in [".github/workflows/tmp-lm-r15-board.yml", ".github/workflows/tmp-lm-r15-lock.yml", ".github/entries/lm_board_r15.md", ".github/entries/lm_r15_lock.txt"]:
+                  subprocess.run(["git", "rm", "-q", "--ignore-unmatch", f], check=True)
+              st = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout
+              if not st.strip():
+                  print("nothing to commit")
+                  break
+              subprocess.run(["git", "commit", "-q", "-m", "BOARD-BOOFY: Lost Meridian round 15 entry; SAVE-LOCK release by Buffy round 15"], check=True)
+              if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"]).returncode == 0:
+                  print("board and lock updated, temp files removed")
+                  break
+              time.sleep(5)
+          else:
+              raise SystemExit(1)
+          PY
