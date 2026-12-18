@@ -1577,6 +1577,9 @@ function CardArt.page(parent, g, opts)
 	local pageRankCornerTopRight = frame(pageRank, "Page rank corner top right", UDim2.fromScale(0.92, 0.08), UDim2.fromScale(0.04, 0.12), FRAME_RIM)
 	pageRankCornerTopRight.BackgroundTransparency = 0.6
 	pageRankCornerTopRight.ZIndex = 6
+	local pageRankCornerBottomLeft = frame(pageRank, "Page rank corner bottom left", UDim2.fromScale(0.04, 0.80), UDim2.fromScale(0.04, 0.12), FRAME_RIM)
+	pageRankCornerBottomLeft.BackgroundTransparency = 0.6
+	pageRankCornerBottomLeft.ZIndex = 6
 	local sentenceBox = frame(page, "Description box", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.88, 0.38), TEXT_BOX_INK)
 	sentenceBox.ZIndex = 1
 	local sentenceEdge = Instance.new("UIStroke")
