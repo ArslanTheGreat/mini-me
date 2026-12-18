@@ -2105,7 +2105,7 @@ Fix commits 6b36a7f2 (round 1), cd9c3f3e (rounds 2-10), cc66e1a4 (rounds 11-13),
 (rounds 14-15) and e8de7bd0 (rounds 16-20); doc docs/PICKAXE-AUDIT-20.md Pass 40 section; proofs
 under captures/pickaxe-audit-pass40/round-01..20 and final-check. Focused pass 40 20 OK; focused
 pickaxe 1164 OK (skipped 223); five BETA/map source pairs byte-identical; baseline OK; queue OK;
-proof ledger PLAY FRAME 0, PC ONLY 4, TEST ONLY 2767. Full suite 5902 tests with 7 outside-lane
+proof ledger PLAY FRAME 0, PC ONLY 4, TEST ONLY 2787 after the pass 41 merge. Full suite 5922 tests with 7 outside-lane
 failures (count mirror x2, npc pass13 round16, verdant roots, world pass3 round7, world pass5
 round14, world pass6 round6); maintain --check exit 1 for the same suite, no count mirror written.
 All 20 rounds TEST ONLY, 0 Studio Play frames, no save, no publish. Real Studio Play on Master's

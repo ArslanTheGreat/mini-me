@@ -81,3 +81,9 @@ pass 40 failures: 0
 == maintain --check ==
 command: python3 scripts/maintain.py --check
 MAINT_EXIT=1 for the same 7 outside-lane suite failures; Pillow missing; no count mirror written (instructed)
+
+== after pass 41 lane merged on newest main ==
+pass 40: Ran 20 tests OK; pass 41: Ran 20 tests OK; focused pickaxe Ran 1184 tests OK (skipped=223)
+full suite: Ran 5922 tests in 89.137s FAILED (failures=7, skipped=1836); same 7 outside-lane failures; pass 40 and pass 41 failures 0
+maintain --check: exit 1 for the same 7 suite failures, Pillow missing; no count mirror written
+proof ledger: PLAY FRAME 0 rows; PC ONLY 4 rows; TEST ONLY 2787 rows

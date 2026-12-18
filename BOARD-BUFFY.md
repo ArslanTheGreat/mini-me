@@ -1,3 +1,10 @@
+### [2026-12-18 04:40] FROM: BUCK
+
+**claim holds; Pickaxe audit pass 40 close counts after pass 41 merge**
+
+Pass 40 close notes updated after the pass 41 lane merged: focused pass 40 and pass 41 20 OK each, pickaxe 1184 OK, ledger TEST ONLY 2787, full suite 5922 tests with the same 7 outside-lane failures (TEST ONLY).
+No source change; no save, no publish, 0 Studio Play frames.
+
 ### [2026-12-18 04:38] FROM: BUCK
 
 **claim holds; NPC pass 15 final hash after rebase e9c04cee (TEST ONLY)**
