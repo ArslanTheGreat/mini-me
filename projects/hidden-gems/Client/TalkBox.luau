@@ -31,6 +31,7 @@ local MAX_LINES = 3
 local MAX_LINE = 46
 local MAX_NAME = 18
 local IDLE_SECONDS = 20
+local FALLBACK_WALK = 18
 local FONT = Enum.Font.BuilderSansBold
 local TEXT = HudLayout.CARD_NAME
 
@@ -114,8 +115,10 @@ local function stopWalk()
 	if not savedHumanoid or savedHumanoid ~= hum then
 		savedHumanoid = hum
 		savedWalk = nil
-		if type(hum.WalkSpeed) == "number" and hum.WalkSpeed == hum.WalkSpeed and hum.WalkSpeed > 0 and hum.WalkSpeed ~= math.huge then
+		if type(hum.WalkSpeed) == "number" and hum.WalkSpeed == hum.WalkSpeed and hum.WalkSpeed > 0 and hum.WalkSpeed ~= math.huge and hum.WalkSpeed ~= -math.huge then
 			savedWalk = hum.WalkSpeed
+		else
+			savedWalk = FALLBACK_WALK
 		end
 	end
 	if hum.WalkSpeed ~= 0 then
@@ -386,8 +389,10 @@ local function watch()
 	end
 	if hum and not savedHumanoid then
 		savedHumanoid = hum
-		if type(hum.WalkSpeed) == "number" and hum.WalkSpeed == hum.WalkSpeed and hum.WalkSpeed > 0 and hum.WalkSpeed ~= math.huge then
+		if type(hum.WalkSpeed) == "number" and hum.WalkSpeed == hum.WalkSpeed and hum.WalkSpeed > 0 and hum.WalkSpeed ~= math.huge and hum.WalkSpeed ~= -math.huge then
 			savedWalk = hum.WalkSpeed
+		else
+			savedWalk = FALLBACK_WALK
 		end
 	end
 	if hum and hum.WalkSpeed ~= 0 then

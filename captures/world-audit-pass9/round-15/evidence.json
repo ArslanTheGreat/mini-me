@@ -1,0 +1,10 @@
+{
+ "pass": 9,
+ "round": 15,
+ "kind": "TEST ONLY",
+ "commit": "d9be62d3",
+ "test": "scripts/test/test_world_pass9_round15.py",
+ "fix": {
+  "DayCycle.luau": "setHour now sanitizes raw tonumber(hour) (NaN and +/-inf to 12) before math.clamp, in BETA and the map copy."
+ }
+}

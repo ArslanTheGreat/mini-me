@@ -127,3 +127,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round15.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: DayCycle setHour clamp-order fault; pass 8 never audited setHour.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - TalkBox saves a fallback walk speed when current speed is invalid
+
+- **Fault / gap:** TalkBox stopWalk and watch saved savedWalk only when WalkSpeed was positive and finite, so a character with WalkSpeed 0, nil or NaN got no saved speed and stayed frozen at 0 after the talk closed.
+- **Fix:** stopWalk and watch now save FALLBACK_WALK 18 when current WalkSpeed is invalid, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round16.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: TalkBox invalid WalkSpeed fallback restored; pass 8 never audited TalkBox speed restore.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
