@@ -1,8 +1,8 @@
 """Walk-around run 4 non-mine Play fixes.
 
 1) The Mica Vale companion card (GirlCompanions) covered the FOLLOW THE BEAMS board at spawn
-   and the Lost Meridian portal near the portal. The lead card is moved to the lower right and
-   drawn smaller so it clears both; the map copy stays byte-identical.
+   and the Lost Meridian portal near the portal. The lead card keeps the full card redesign
+   size and clears both by its lower right offset; the map copy stays byte-identical.
 2) The deep hall bright yellow cube was the RusticLook brazier placed on the Landing2 stand spot
    (4095, -81, 600); that target moves to the landing corner (4103, -81, 604).
 3) The floating outlines were always-on-top Highlight rims from other districts: ToyPalette
@@ -25,15 +25,16 @@ def read(path: Path) -> str:
 
 
 class CompanionCardClearsBoardAndPortal(unittest.TestCase):
-    def test_lead_card_is_lower_right_and_smaller(self) -> None:
+    def test_lead_card_is_big_and_clears_by_offset(self) -> None:
         for path in (BETA / "client" / "GirlCompanions.luau", MAP / "Client" / "GirlCompanions.luau"):
             src = read(path)
             with self.subTest(path=path.name):
-                self.assertIn("local LEAD_SCALE = 0.65", src)
+                self.assertIn("local CARD_W_SCALE = 4.0", src, "the big redesign card keeps its width")
+                self.assertIn("[1] = CFrame.new(8.8, 0.4, 5.4)", src, "lead card clears board and portal by offset")
                 self.assertRegex(src, r"\[1\] = CFrame\.new\([0-9.]+, [0-9.]+, [0-9.]+\)", "lead card offset present")
                 self.assertNotIn("CFrame.new(3.2, 3.4, 4.4)", src, "old lead card position covered the board and portal")
-                self.assertIn("if i == 1 then", src)
-                self.assertIn("UDim2.fromScale(sc.X.Scale * LEAD_SCALE, sc.Y.Scale * LEAD_SCALE)", src)
+                self.assertNotIn("LEAD_SCALE", src, "the lead card is not drawn smaller")
+                self.assertNotIn("0.65", src, "no 0.65 shrink on the lead card")
 
     def test_companion_copy_unchanged_in_map(self) -> None:
         self.assertEqual(read(BETA / "client" / "GirlCompanions.luau"), read(MAP / "Client" / "GirlCompanions.luau"))
