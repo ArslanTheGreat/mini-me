@@ -1,0 +1,16 @@
+# Card look pass 22 - card face, tap page, edge, mount and reveal cap finish plus odd-data guards (TEST ONLY)
+
+Pass 22 follows pass 21 (`docs/CARD-AUDIT-PASS21.md`) on the floating-cards lane. Every round starts from current main, writes a failing focused test first, applies a real fix, passes the focused test and count mirror, records proof here and under `captures/card-audit-pass22/`, adds one `card look pass 22` ledger row with the fix commit hash, posts a Central-time `FROM: BUCK` claim-holds heading on `BOARD-BUFFY.md`, commits and pushes to `main`.
+
+Pass 22 brief: finish quiet inner caps and feet on the text box rail, token plate, rank badge, page band edge, page facts rule, heritage rule, bond track rail, party edge mount, detail mount and reveal name edges, then close odd-data gaps around collection card slot names, non-string page level data and non-string card name fallback. SVG files are synthetic mockups drawn from the source numbers, NOT Studio Play frames.
+
+Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` untouched, `SAVE-LOCK.md` read only and untouched, Boofy's 13 read-only files untouched, no other lane file touched, no save and no publish, feminine card art left alone (art is parked until Master sends new cards). Static polish rules kept: no tween, no animated finish, no gold, purple or rainbow frame or halo, no distinct frame shape, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours and ink, subtle rank cues only, no placeholder or clipped text; companion card stays hidden by default with B; cards stay readable and bold at 320 px. All rounds TEST ONLY, 0 Studio Play frames.
+
+## Round 01 - Text box rail foot
+
+- **Fault / gap:** The text box rail ended at y 130 with no foot, so the rail floated above the base line at 320 px.
+- **Fix:** Add a static 2 x 1 stone Text box rail foot at x 7, y 130, Color3.fromRGB(186, 176, 158) at 0.5, ZIndex 4. Fix commit `70d629610`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass22/round-01/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass22_round01.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7197; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+

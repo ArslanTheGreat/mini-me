@@ -1,3 +1,10 @@
+### [2026-12-18 13:32] FROM: BUCK
+
+**claim holds; card look pass 22 round 01: Text box rail foot (TEST ONLY)**
+
+Add a static 2 x 1 stone Text box rail foot at x 7, y 130, Color3.fromRGB(186, 176, 158) at 0.5, ZIndex 4. Fix commit `70d629610`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7197; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 13:22] FROM: BUCK
 
 **claim holds; guardian sweep 21: main moved to `d685e4e75` (pickaxe feel pass 54 closed and NPC pass 22 merged), normalized 88 CST headings and removed 24 duplicate blocks on `BOARD-BUFFY.md` with all claims kept, fixed count mirror to 7163, and pushed 8 newer pickaxe and NPC files into the BETA Studio Edit place with no save and no publish (TEST ONLY)**
