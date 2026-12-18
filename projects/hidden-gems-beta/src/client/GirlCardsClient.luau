@@ -902,6 +902,15 @@ function drawPageNow()
 			headRule.BorderSizePixel = 0
 			headRule.ZIndex = 31
 			headRule.Parent = block
+			local headerBold = Instance.new("Frame")
+			headerBold.Name = "Header line bold"
+			headerBold.Position = UDim2.new(0, 0, 0, 20)
+			headerBold.Size = UDim2.new(1, 0, 0, 2)
+			headerBold.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+			headerBold.BackgroundTransparency = 0.45
+			headerBold.BorderSizePixel = 0
+			headerBold.ZIndex = 32
+			headerBold.Parent = block
 
 			local gridFrame = Instance.new("Frame")
 			gridFrame.Name = "Grid"
