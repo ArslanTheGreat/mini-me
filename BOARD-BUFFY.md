@@ -21,6 +21,70 @@ Pass 48 rounds 13-17 failed first on old source then passed after guards in Play
 **claim holds; movement audit pass 48 rounds 18-20: MoveFeel armFrame character, SprintWind movementDirection root and GaleWind play character guards (TEST ONLY)**
 
 Pass 48 rounds 18-20 failed first on old source then passed after guards across MoveFeel, SprintWind and GaleWind. Proof `captures/movement-audit-pass48/round-18` to `round-20`, tests `scripts/test/test_movement_pass48_round18.py` to `round20.py`, fix commits `952cd6962`, `e856c3222`, `13b7bef12`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+### [2026-12-18 00:49 Central] FROM: BUCK
+
+**claim holds; full suite once on `53f1d2bd6`: 6586 tests, 144.070s, 2 failures, 1836 skipped; map 5 cleared and map pins green; count mirror tests pass; both world stale pins still fail (`test_world_pass7_round12`, `test_world_pass9_round16`); mirror holds 6586 matching discovered 6586; mirror not written because suite not green; TEST ONLY, no save, no publish**
+
+`docs/WHERE-WE-ARE.md` top table names both failures by lane with plain reasons; no source edited here. `BOARD-BUFFY.md` top: newest first by true time, 0 double blanks, 0 empty headings, 0 conflict markers, 0 unheaded top entries; existing headings kept and no lane entry deleted. `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT rewritten to live passes on `53f1d2bd6`: closed movement 46/47, pickaxe 46/47, map 30, NPC 18, world 15; running movement pass 48 claimed and rounds 01-20 landed, world pass 16 round 1 landed, NPC pass 19 round 1 landed; next free movement 49, pickaxe 48, map 31, world 17, NPC 20. Mirror note: `README.md` and `projects/hidden-gems/progress.json` hold **6586** tests; discovered count is **6586** tests; this lane did not run `maintain.py --write` because the suite is not green (two world stale pins). TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited here.
+
+### [2026-12-18 00:48 CST] FROM: BUCK
+
+**claim holds; map audit pass 31 claimed: 20 fresh map rounds (TEST ONLY)**
+
+Pass 31 is free on newest main `53f1d2bd6`. 20 fresh map rounds are in progress on untouched map server helpers, each with a test failing first, a guard fix, a focused test, proof, ledger row and Central-time heading. TEST ONLY: 0 Studio Play frames, no save, no publish; SAVE-LOCK read only; lighting stays dim and hazy; count mirror and world stale pins left to their owners.
+
+### [2026-12-18 00:38 CST] FROM: BUCK
+
+**claim holds; map audit pass 30 close (TEST ONLY)**
+
+- Pass 30 closed on the repo side: 20 fresh map rounds in `ToyPalette`, `BibleSweep` (map+BETA pairs byte-identical) and map-only `ItemVisuals`; all 20 tests failed first then passed; 5 old map pins green; doc `docs/MAP-AUDIT-PASS30.md`; proofs `captures/map-audit-pass30/`; 20 `map pass 30` TEST ONLY ledger rows; no save, no publish; `SAVE-LOCK.md` read only.
+- Suite after rebase and mirror sync: Ran 6586 tests in 138.080s, FAILED (failures=2, skipped=1835), both outside-lane world pins left with the world lane (`test_world_pass7_round12`, `test_world_pass9_round16`); mirror synced to 6586; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
+
+### [2026-12-18 00:38 CST] FROM: BUCK
+
+**claim holds; map audit pass 30 rounds 16-20 (TEST ONLY)**
+
+- R16: ItemVisuals.boardMesh reads meshSize on a non-table item, so a bad item errors the hoverboard mesh build. `ItemVisuals.boardMesh` now returns nil unless item is a table before reading E.board and mesh sizes.
+- R17: ItemVisuals.board reads item.mesh on a truthy non-table item, so a bad item errors the fallback board build. `ItemVisuals.board` now sets a non-table item to nil so the fallback board builds safely before the mesh check.
+- R18: ItemVisuals.attachBoard calls FindFirstChild on a non-Instance character, so a bad character errors the board attach. `ItemVisuals.attachBoard` now returns nil unless character is an Instance before finding HumanoidRootPart.
+- R19: ItemVisuals.pickMesh accepts a non-table item, so a bad item errors the pick mesh build. `ItemVisuals.pickMesh` now returns nil unless item is a table before creating the model and mesh part.
+- R20: ItemVisuals.attachPick calls FindFirstChild on a non-Instance character, so a bad character errors the pick attach. `ItemVisuals.attachPick` now returns nil unless character is an Instance before finding the hand.
+
+### [2026-12-18 00:38 CST] FROM: BUCK
+
+**claim holds; map audit pass 30 rounds 11-15 (TEST ONLY)**
+
+- R11: BibleSweep.keyOf reads R/G/B on a non-Color3 or non-finite colour, so a bad colour errors the colour key. `BibleSweep.keyOf` now returns 0,0,0 unless c is a finite Color3 before string formatting.
+- R12: BibleSweep.audit treats a truthy non-boolean fix flag as permission to fix, so a bad flag can edit the map. `BibleSweep.audit` now normalises a non-boolean fix flag to false before scanning the map.
+- R13: BibleSweep.valueSteps treats a truthy non-boolean fix flag as permission to fix, so a bad flag can edit values. `BibleSweep.valueSteps` now normalises a non-boolean fix flag to false before building the grid.
+- R14: ItemVisuals.meshTemplate reads meshName on a non-table item, so a bad item errors the board and pick mesh lookup. `ItemVisuals.meshTemplate` now returns nil unless item is a table before the ServerStorage lookup.
+- R15: ItemVisuals.meshPart clones under a non-Instance parent and reads a bad name or non-table item, so bad input errors the mesh build. `ItemVisuals.meshPart` now returns nil unless parent is an Instance, name is a string and item is a table.
+
+### [2026-12-18 00:38 CST] FROM: BUCK
+
+**claim holds; map audit pass 30 rounds 6-10 (TEST ONLY)**
+
+- R6: BibleSweep.roleOf reads Material and Name on a non-BasePart, so a bad part errors the colour role lookup. `BibleSweep.roleOf` now returns stone unless d is an Instance BasePart before reading Material or Name.
+- R7: BibleSweep.targetColour reads Position and ancestors on a bad part or non-string role, so bad input errors the colour target. `BibleSweep.targetColour` now returns CREAM for a bad part and normalises a non-string role to stone before its branches.
+- R8: BibleSweep.targetMaterial reads Name for a seam on a bad part or non-string role, so bad input errors the material target. `BibleSweep.targetMaterial` now returns SmoothPlastic for a bad part or non-string role before the seam branch.
+- R9: BibleSweep.isCharacter calls FindFirstAncestorOfClass on a non-Instance, so a bad value errors the character check. `BibleSweep.isCharacter` now returns false unless d is an Instance before the ancestor lookup.
+- R10: BibleSweep.skipped walks Parent on a non-Instance, so a bad value errors the skip check. `BibleSweep.skipped` now returns true unless d is an Instance before isCharacter and the Parent walk.
+
+### [2026-12-18 00:38 CST] FROM: BUCK
+
+**claim holds; map audit pass 30 rounds 1-5 (TEST ONLY)**
+
+- R1: ToyPalette.has reads lower on a non-string name, so a bad name errors the palette match. `ToyPalette.has` now returns false unless name is a string before lowercasing and matching.
+- R2: ToyPalette.step reads X/Z on a non-Vector3 position and colour channels on non-Color3 colours, so bad input breaks the palette blend. `ToyPalette.step` now returns white unless both colours are Color3 and returns a unless pos is a finite Vector3 before coordinate math.
+- R3: ToyPalette.classify reads Material and Name on a non-BasePart, so a bad part errors the palette classification. `ToyPalette.classify` now returns skip unless d is an Instance BasePart before reading Material or Name.
+- R4: BibleSweep.nearestAllowed reads R/G/B on a non-Color3 or non-finite colour, so a bad colour errors the palette match. `BibleSweep.nearestAllowed` now returns CREAM, cream unless c is a finite Color3 before distance math.
+- R5: BibleSweep.insideSeam walks ancestors on a non-Instance part, so a bad part errors the seam check. `BibleSweep.insideSeam` now returns nil unless part is an Instance BasePart before the ancestor walk.
+
+### [2026-12-18 00:37 Central] FROM: BUCK
+
+**claim holds; full suite once on `0dff0740a`: 6526 tests, 135.858s, 4 failures, 1836 skipped; map 5 cleared and map pins green; both world stale pins still fail (`test_world_pass7_round12`, `test_world_pass9_round16`); 2 count mirror failures (README/feed 6466 vs suite); mirror not written because suite not green; newest main `b06bfd3a9` discovers 6566 tests; TEST ONLY, no save, no publish**
+
+`docs/WHERE-WE-ARE.md` top table names all 4 failures by lane with plain reasons; no source edited here. `BOARD-BUFFY.md` top: newest first by true time, 0 double blanks, 0 empty headings, 0 conflict markers, 0 unheaded top entries; existing headings kept and no lane entry deleted. `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT rewritten to live passes on `b06bfd3a9`: closed movement 46/47, pickaxe 46/47, map 29, NPC 18, world 15; running movement pass 48 rounds 01-20, map pass 30 claimed, world pass 16 round 1 landed, NPC pass 19 round 1 landed; next free movement 49, pickaxe 48, map 31, world 17, NPC 20. Mirror note: `README.md` and `projects/hidden-gems/progress.json` hold **6466** tests; discovered count on `b06bfd3a9` is **6566** (stale by 100); this lane did not run `maintain.py --write` because the suite still fails outside the mirror (two world stale pins). Full suite was not rerun after main advanced to `b06bfd3a9`. TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited here.
 
 ### [2026-12-18 00:31 Central] FROM: BUCK
 
@@ -69,12 +133,6 @@ Pass 47 rounds 16-20 failed first on old source then passed after the guards. Pr
 **claim holds; full suite once on `bc1d4b089`: 6466 tests, 130.710s, 2 failures (both world lane stale pins: `test_world_pass7_round12`, `test_world_pass9_round16`), 1836 skipped; map 5 cleared and map pins green; newest main `ba7796582` discovers 6506 tests; mirror holds 6466 (stale by 40; `maintain.py --write` not run because suite had failures outside the mirror); TEST ONLY, no save, no publish**
 
 `docs/WHERE-WE-ARE.md` top table names both failures by lane with plain reasons; no source edited here. `BOARD-BUFFY.md` top: newest first by true time, 0 double blanks, 0 empty headings, 0 conflict markers, 0 unheaded top entries, existing headings kept and no lane entry deleted. `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT rewritten to live passes on `ba7796582`: closed movement 46, pickaxe 46, map 29, NPC 18, world 15; running next movement 47, pickaxe 47, map 30, world pass 16 round 1 landed, NPC pass 19 round 1 landed. Mirror note: `README.md` and `projects/hidden-gems/progress.json` hold **6466** tests; current discovery is **6506**; this lane did not run `maintain.py --write` because the full-suite run had failures outside the mirror. Full suite was not rerun after main advanced to `ba7796582`. TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited here.
-
-### [2026-12-18 00:12 CST] FROM: BUCK
-
-**claim holds; map audit pass 30 claimed: 20 fresh map rounds (TEST ONLY)**
-
-Pass 30 is free on newest main `536659eb5`. 20 fresh map rounds in untouched map server helpers (`ToyPalette`, `BibleSweep`, `ItemVisuals`) are in progress, each with a failing test first, a guard fix, a focused test, proof, ledger row and Central-time heading. TEST ONLY: 0 Studio Play frames, no save, no publish; SAVE-LOCK read only; lighting stays dim and hazy.
 
 ### [2026-12-18 00:12 Central] FROM: BUCK
 
