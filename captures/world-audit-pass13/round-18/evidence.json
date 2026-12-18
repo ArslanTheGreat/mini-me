@@ -1,0 +1,10 @@
+{
+ "pass": 13,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "cb7d0a4a",
+ "test": "scripts/test/test_world_pass13_round18.py",
+ "fix": {
+  "DayCycle.preset guards hour type": "preset() accepts only number or string hour before tonumber, else sets hour to 0, in BETA and the map copy; both copies byte-identical."
+ }
+}

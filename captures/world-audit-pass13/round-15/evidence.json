@@ -1,0 +1,10 @@
+{
+ "pass": 13,
+ "round": 15,
+ "kind": "TEST ONLY",
+ "commit": "6497ffc2",
+ "test": "scripts/test/test_world_pass13_round15.py",
+ "fix": {
+  "PhotoHelper.shoot rejects non-finite target position": "shoot checks target.Position is a finite Vector3 (X, Y and Z finite) before camera math, in BETA and the map copy; both copies byte-identical."
+ }
+}
