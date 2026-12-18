@@ -315,6 +315,16 @@ local function makeCard(slot, girl)
 	backInsetFoot.BorderSizePixel = 0
 	backInsetFoot.ZIndex = 0
 	backInsetFoot.Parent = backInset
+	local backMedallion = Instance.new("Frame")
+	backMedallion.Name = "Back medallion"
+	backMedallion.AnchorPoint = Vector2.new(0.5, 0.5)
+	backMedallion.Position = UDim2.fromScale(0.5, 0.5)
+	backMedallion.Size = UDim2.fromScale(0.32, 0.20)
+	backMedallion.BackgroundColor3 = Color3.fromRGB(26, 22, 20)
+	backMedallion.BackgroundTransparency = 0.25
+	backMedallion.BorderSizePixel = 0
+	backMedallion.ZIndex = 0
+	backMedallion.Parent = back
 	for _, bracket in ipairs({
 		{ 0.06, 0.08, 0.10, 0.012 }, { 0.06, 0.08, 0.012, 0.06 },
 		{ 0.84, 0.08, 0.10, 0.012 }, { 0.938, 0.08, 0.012, 0.06 },
