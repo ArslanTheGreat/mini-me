@@ -195,4 +195,14 @@ Pass 38 landed on `main` from another lane while this cycle reached push time (d
 
 ## Close-out
 
-PENDING_FINAL_CHECK
+**Focused checks:** all 20 pass 39 round test files `python3 -m unittest discover -s scripts/test -p 'test_movement_pass39_round*.py'` -> `Ran 40 tests OK`; all movement pass tests `python3 -m unittest discover -s scripts/test -p 'test_movement_pass*.py'` -> `Ran 1032 tests` with 4 failures in pass 37 rounds 12, 18, 19 and 20 on `main` (outside pass 39); `python3 scripts/baseline.py verify` -> `BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md`; `python3 scripts/queue_check.py` -> `QUEUE OK`; `python3 scripts/proof_ledger.py --check` -> `PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2886 rows`.
+
+**Stale pins updated:** `scripts/test/test_movement_pass1_round06.py`, `scripts/test/test_movement_pass16.py`, `scripts/test/test_movement_pass24.py`, `scripts/test/test_movement_pass26_round01.py`, `scripts/test/test_stamina.py` (own movement lane, guarded source shape changed).
+
+**Full suite and maintain:** `python3 scripts/maintain.py --check` exited 1: `Ran 6063 tests ... FAILED (failures=16, skipped=1836)` with Pillow missing. All 16 failures are outside pass 39: 2 count mirror rows, map pass 25 rounds 19-20, map pass 26 rounds 1-3 and 20, map pass 3 round 3, movement pass 37 rounds 12/18/19/20, NPC pass 9 round 2, `test_stamina` bar pin against the newer SprintBar shape, and world pass 3 round 19. Logs in `captures/movement-audit-pass39/final-check/`. `maintain.py --write` was not run because the full suite is not green, so the count mirror was not changed.
+
+**State coverage:** pose ease values via `MovePose.easeLift`/`easePose` (rounds 01-02); clip heading and settle time via `MoveClip.directionFor`/`settleScale` (rounds 03-04); parkour move, boost, vault height and sprint input via `Parkour.unit`/`step` (rounds 05-08); sprint clear shoulders via `MoveFeel.clear`/`r6Shoulders` (rounds 09 and 15); foot dust air flag and root height via `FootDust.step` (rounds 10-11); foot IK filter and rig positions via `FootIK.step` (rounds 12-13); stance read via `MoveStride.stanceAllows` (round 14); movement direction root via `SprintWind.movementDirection` (round 16); locomotion report values via `Locomotion.report` (round 17); movement write speed, parkour character and stamina flags via `PlayerMoves` (rounds 18-20). No state is marked done; Play proof is still owed.
+
+**TahaLaptop Play proof still owed (0 Studio Play frames here):** run Master's MP4 clip comparisons on current `main` for lean into turn, knee lift, stride, planted feet and reversal against clips 8865 to 8868, and check each round's Play check line above. R6 joint `C0` only, never `Right Shoulder.Transform`, no R15; gait R3 and all open owner calls unchanged.
+
+**Lock / save / publish:** `SAVE-LOCK.md` read only, untouched. No save, no publish. All 20 pass 39 rounds are TEST ONLY.
