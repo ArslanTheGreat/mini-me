@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "365685a0",
+ "test": "scripts/test/test_world_pass11_round10.py",
+ "fix": {
+  "UltimateCinema guards seconds option type": "Read rawSeconds from opts.seconds, cleared non-number and non-string values to nil, and used the pinned tonumber(opts.seconds) line only when valid, keeping the existing NaN, infinity, <=0 and >20 clamp."
+ }
+}

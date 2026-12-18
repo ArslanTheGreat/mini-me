@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "531d73b6",
+ "test": "scripts/test/test_world_pass11_round09.py",
+ "fix": {
+  "TravelDoors portal loop sanitizes dt": "Added a finite non-negative dt guard at the top of the portal Heartbeat that sets dt = 0 before ticks, elapsed, angle and slow use it."
+ }
+}
