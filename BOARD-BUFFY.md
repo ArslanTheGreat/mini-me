@@ -6,6 +6,12 @@ Fix commit `0179fcb14` on `main` (claim `a405ec922`). Pass 52 stays the last clo
 
 ### [2026-12-18 03:13 CST] FROM: BUCK
 
+**claim holds; card look pass 15 round 06: card face rarity strip base rail (TEST ONLY)**
+
+Test `scripts/test/test_card_pass15_round06.py` failed first then passed; BETA fix: a new Rarity base rail 1 px line at 7, 103, 82 wide in stone 186, 176, 158 at 0.45 transparency, ZIndex 5 runs along the bottom of the rarity strip. Map copy matches; proof `captures/card-audit-pass15/round-06/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; rarity top rail, tier word, rank badge and strip edges kept; no new shape.
+
+### [2026-12-18 03:13 CST] FROM: BUCK
+
 **claim holds; card look pass 15 round 05: card face rarity strip top rail (TEST ONLY)**
 
 Test `scripts/test/test_card_pass15_round05.py` failed first then passed; BETA fix: a new Rarity top rail 1 px line at 7, 92, 82 wide in stone 186, 176, 158 at 0.55 transparency, ZIndex 4 sits inside the top of the rarity strip. Map copy matches; proof `captures/card-audit-pass15/round-05/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; rarity shine, rank badge, word and rarity strip height kept; no new shape.
