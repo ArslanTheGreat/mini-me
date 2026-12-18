@@ -1482,6 +1482,8 @@ function CardArt.page(parent, g, opts)
 	local bondLinePlate = frame(page, "Bond line plate", UDim2.fromScale(0.09, 0.887), UDim2.fromScale(0.82, 0.047), INK)
 	bondLinePlate.BackgroundTransparency = 0.4
 	bondLinePlate.ZIndex = 4
+	bondLine.TextStrokeColor3 = TITLE_BAR_INK
+	bondLine.TextStrokeTransparency = 0.35
 	-- Pass 108: heritage is a plain label on the tap page only. It never shows on the card face.
 	if g.heritage and g.heritage ~= "" then
 		if type(g.heritage) ~= "string" then
