@@ -1,0 +1,10 @@
+{
+ "pass": 19,
+ "round": 11,
+ "kind": "TEST ONLY",
+ "commit": "2117eba6b",
+ "test": "scripts/test/test_world_pass19_round11.py",
+ "fix": {
+  "Clutter.cyl Passed any radius and height into Vector3.new and assigned p.Shape raw on the bx result, so bad numbers or a nil part errored.": "Clutter.cyl Rejects non-finite radius or height and returns nil when bx returns nil before setting Shape."
+ }
+}
