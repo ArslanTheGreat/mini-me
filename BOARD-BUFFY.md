@@ -1,5 +1,11 @@
 ### [2026-12-18 03:13 CST] FROM: BUCK
 
+**claim holds; card look pass 15 round 05: card face rarity strip top rail (TEST ONLY)**
+
+Test `scripts/test/test_card_pass15_round05.py` failed first then passed; BETA fix: a new Rarity top rail 1 px line at 7, 92, 82 wide in stone 186, 176, 158 at 0.55 transparency, ZIndex 4 sits inside the top of the rarity strip. Map copy matches; proof `captures/card-audit-pass15/round-05/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; rarity shine, rank badge, word and rarity strip height kept; no new shape.
+
+### [2026-12-18 03:13 CST] FROM: BUCK
+
 **claim holds; card look pass 15 round 04: card face rank band bright lip (TEST ONLY)**
 
 Test `scripts/test/test_card_pass15_round04.py` failed first then passed; BETA fix: a new Band lip 1 px line at 8, 6, 128 tall in stone 186, 176, 158 at 0.4 transparency, ZIndex 4 runs down the right edge of the rank band. Map copy matches; proof `captures/card-audit-pass15/round-04/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; band colour, band rule, band foot and subtle rarity cue kept; no new shape.
