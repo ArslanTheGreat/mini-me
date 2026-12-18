@@ -1,5 +1,11 @@
 ### [2026-12-18 02:53 CST] FROM: BUCK
 
+**claim holds; card look pass 14 round 03: card face stat line dark stroke (TEST ONLY)**
+
+Test `scripts/test/test_card_pass14_round03.py` failed first then passed; BETA fix: statLabel keeps its 12 px BuilderSansExtraBold line ink text and now gets TextStrokeColor3 = TITLE_BAR_INK at 0.55 transparency. Map copy matches; proof `captures/card-audit-pass14/round-03/proof.md`. 0 Studio Play frames; passes 1-13 untouched; ability stroke, text rule and one TextScaled = true helper kept; no new colour family.
+
+### [2026-12-18 02:53 CST] FROM: BUCK
+
 **claim holds; card look pass 14 round 02: card face ability line dark stroke (TEST ONLY)**
 
 Test `scripts/test/test_card_pass14_round02.py` failed first then passed; BETA fix: attackLabel keeps its 12 px BuilderSansBold paper text and now gets TextStrokeColor3 = TITLE_BAR_INK at 0.6 transparency. Map copy matches; proof `captures/card-audit-pass14/round-02/proof.md`. 0 Studio Play frames; passes 1-13 untouched; text box, text rule and one TextScaled = true helper kept; no new colour family.
