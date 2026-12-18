@@ -227,6 +227,9 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	if typeof(holder) ~= "Instance" or type(door) ~= "table" or type(door.key) ~= "string" or type(index) ~= "number" or index ~= index or math.abs(index) == math.huge or type(yaw) ~= "number" or yaw ~= yaw or math.abs(yaw) == math.huge then
 		return nil
 	end
+	if typeof(door.here) ~= "Vector3" or door.here.X ~= door.here.X or door.here.Y ~= door.here.Y or door.here.Z ~= door.here.Z or math.abs(door.here.X) == math.huge or math.abs(door.here.Y) == math.huge or math.abs(door.here.Z) == math.huge then
+		return nil
+	end
 	-- Adopt: a door with this name is kept and re-shaped, never skipped and never doubled.
 	local model = holder:FindFirstChild("Door_" .. door.key)
 	local fresh = false

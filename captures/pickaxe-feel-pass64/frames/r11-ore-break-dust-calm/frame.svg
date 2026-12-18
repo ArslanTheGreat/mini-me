@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R11 ore break dust returns a little to warm dust</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG oreBreakDustCalm 0.03; breakDust mixes ore dust 3% toward warm dust 188,166,130 after the tier calm when state.impactOreHit is true.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 64 - ore dust can look gold paint</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <circle cx="70" cy="108" r="15" fill="#ffd678" opacity="0.85"/>
+      <circle cx="122" cy="108" r="15" fill="#ffd678" opacity="0.85"/>
+      <circle cx="174" cy="108" r="15" fill="#ffd678" opacity="0.85"/>
+      <circle cx="226" cy="108" r="15" fill="#ffd678" opacity="0.85"/>
+      <text x="20" y="180" fill="#9aa4b2">ore warm + tint + white + tier can saturate</text>
+
+      <text x="12" y="218" fill="#9aa4b2">no ore dust calm</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 64 - 3% warm dust calm</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <circle cx="70" cy="108" r="15" fill="#e9c786" opacity="0.85"/>
+      <circle cx="122" cy="108" r="15" fill="#e9c786" opacity="0.85"/>
+      <circle cx="174" cy="108" r="15" fill="#e9c786" opacity="0.85"/>
+      <circle cx="226" cy="108" r="15" fill="#e9c786" opacity="0.85"/>
+      <text x="20" y="180" fill="#8fd694">if impactOreHit == true: 3% to 188,166,130</text>
+
+      <text x="12" y="218" fill="#9aa4b2">ore branch returns dust toward warm dusty gold</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Runs after tier calm.</text>
+      <text x="18" y="86">Ore stays warm gold, just dustier.</text>
+      <text x="18" y="108">Clamp 0 to 0.2.</text>
+      <text x="18" y="130">Seam branch still separate.</text>
+      <text x="18" y="152">Visual only, own break pool.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">ore dust stays gold but reads as dust, not paint</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: ore break dust stays warm gold but looks more like dusty rock dust than flat gold paint</text>  </g>
+</svg>

@@ -1,0 +1,10 @@
+{
+ "pass": 23,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "d2344b5e1",
+ "test": "scripts/test/test_world_pass23_round10.py",
+ "fix": {
+  "RusticLook.deck": "RusticLook.deck had a duplicated line, local post = local post = part(...), that breaks the module syntax. Now has one local post = part(...) line."
+ }
+}

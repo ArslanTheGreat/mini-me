@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R05 break dust hold share is capped to 5%</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG breakDustHoldMax 0.05; breakDust caps the hold share after the pass 63 hold value so the dust hold is at most about 0.021 s.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 64 - 8% hold (0.034 s)</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <rect x="34" y="92" width="260" height="16" rx="4" fill="#12161d"/>
+      <rect x="34" y="92" width="21" height="16" fill="#ffd27a" opacity="0.85"/>
+      <text x="44" y="124" text-anchor="middle" fill="#9aa4b2" font-size="10">hold 0.034</text>
+      <rect x="54.8" y="92" width="239" height="16" fill="#6b7a90" opacity="0.85"/>
+      <text x="174" y="124" text-anchor="middle" fill="#9aa4b2" font-size="10">fade 0.42</text>
+      <text x="20" y="180" fill="#9aa4b2">total 0.504 s with cleanup pad</text>
+
+      <text x="12" y="218" fill="#9aa4b2">hold share 0.08</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 64 - cap 5% (0.021 s)</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <rect x="34" y="92" width="260" height="16" rx="4" fill="#12161d"/>
+      <rect x="34" y="92" width="13" height="16" fill="#ffd27a" opacity="0.85"/>
+      <text x="40" y="124" text-anchor="middle" fill="#9aa4b2" font-size="10">hold 0.021</text>
+      <rect x="47.0" y="92" width="247" height="16" fill="#6b7a90" opacity="0.85"/>
+      <text x="170" y="124" text-anchor="middle" fill="#9aa4b2" font-size="10">fade 0.42</text>
+      <text x="20" y="180" fill="#8fd694">dustHoldMax 0.05 caps the share</text>
+
+      <text x="12" y="218" fill="#9aa4b2">hold = min(hold, dustHoldMax)</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Total drops to about 0.491 s with pad.</text>
+      <text x="18" y="86">Under fastest 0.703 s swing gap.</text>
+      <text x="18" y="108">Still holds before drifting.</text>
+      <text x="18" y="130">Separate pool and PARK reset kept.</text>
+      <text x="18" y="152">Plain impact dust not affected.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">break puffs finish before the fastest next hit</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: break puffs hold a short beat and finish before the fastest next swing</text>  </g>
+</svg>

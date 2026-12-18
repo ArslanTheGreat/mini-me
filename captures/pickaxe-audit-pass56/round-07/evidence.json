@@ -1,0 +1,21 @@
+{
+  "pass": 56,
+  "round": 7,
+  "status": "TEST ONLY",
+  "title": "PickaxeJuiceClient.coreNear guards a non-Instance tagged core key",
+  "fault": "PickaxeJuiceClient.coreNear read inst.Parent and called IsA for every key in taggedCores without checking the key was an Instance, so a non-Instance key errored the nearest-core scan.",
+  "fix": "PickaxeJuiceClient.coreNear now removes a non-Instance tagged core key and skips it before reading Parent or calling IsA.",
+  "pass_note": "Pass 56 was free on newest main `182a48c4c` after pass 55 closed; no closed pass was overwritten. Fix commit `82f517b73`.",
+  "proof_dir": "captures/pickaxe-audit-pass56/round-07",
+  "test": "scripts/test/test_pickaxe_pass56_round07.py",
+  "source": "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau",
+  "map_copy": "projects/hidden-gems/Client/PickaxeJuiceClient.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass56_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1626 tests in 0.940s OK (skipped=227)",
+  "commit": "82f517b73",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

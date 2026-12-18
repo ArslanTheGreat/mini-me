@@ -442,6 +442,12 @@ function Look.flickerStart()
 end
 
 local function lanternAt(cf, parent, big)
+	if typeof(cf) ~= "CFrame" or typeof(parent) ~= "Instance" then
+		return nil
+	end
+	if cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge then
+		return nil
+	end
 	local wood = folder("Lanterns", parent)
 	local post = part("Lantern post", cf * CFrame.new(0, 3.4, 0), Vector3.new(0.6, 6.8, 0.6), P.timberDark, M.WoodPlanks, wood)
 	part("Lantern arm", cf * CFrame.new(0, 6.6, 0.9), Vector3.new(0.35, 0.35, 2.2), P.timberDark, M.WoodPlanks, wood)
@@ -464,6 +470,9 @@ end
 
 local function brazierAt(cf, parent)
 	if typeof(cf) ~= "CFrame" or typeof(parent) ~= "Instance" then
+		return nil
+	end
+	if cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge then
 		return nil
 	end
 	local iron = folder("Braziers", parent)
@@ -587,11 +596,20 @@ local function strap(cf, parent)
 	if typeof(cf) ~= "CFrame" or typeof(parent) ~= "Instance" then
 		return
 	end
+	if cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge then
+		return
+	end
 	part("Iron strap", cf, Vector3.new(1.4, 0.18, 1.4), P.rust, M.CorrodedMetal, parent)
 end
 
 -- A deck with four legs, knee braces and iron straps. Returns true when it is clear of buildings.
 local function deck(cf, size, parent)
+	if typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(parent) ~= "Instance" then
+		return false
+	end
+	if cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return false
+	end
 	local ok = freeAt(cf, size + Vector3.new(2, 2, 2), 1)
 	if not ok then
 		return false
@@ -609,7 +627,7 @@ local function deck(cf, size, parent)
 			local px, pz = cf.X + sx * halfX, cf.Z + sz * halfZ
 			local y = groundAt(px, pz, cf.Y) or (cf.Y - 9)
 			local height = math.max(cf.Y - size.Y / 2 - y, 1)
-			local post = 			local post = part("Deck post", CFrame.new(px, y + height / 2, pz), Vector3.new(0.7, height, 0.7), P.timberDark, M.WoodPlanks, heights)
+			local post = part("Deck post", CFrame.new(px, y + height / 2, pz), Vector3.new(0.7, height, 0.7), P.timberDark, M.WoodPlanks, heights)
 		if post then
 			post.CanCollide = true
 		end
@@ -631,6 +649,9 @@ end
 
 local function stair(fromCf, steps, rise, run, parent)
 	if typeof(fromCf) ~= "CFrame" or type(steps) ~= "number" or steps ~= steps or math.abs(steps) == math.huge or type(rise) ~= "number" or rise ~= rise or math.abs(rise) == math.huge or type(run) ~= "number" or run ~= run or math.abs(run) == math.huge or typeof(parent) ~= "Instance" then
+		return 0
+	end
+	if fromCf.X ~= fromCf.X or fromCf.Y ~= fromCf.Y or fromCf.Z ~= fromCf.Z or math.abs(fromCf.X) == math.huge or math.abs(fromCf.Y) == math.huge or math.abs(fromCf.Z) == math.huge then
 		return 0
 	end
 	local made = 0
@@ -659,6 +680,9 @@ end
 
 local function ropeBridge(cf, length, parent)
 	if typeof(cf) ~= "CFrame" or type(length) ~= "number" or length ~= length or math.abs(length) == math.huge or typeof(parent) ~= "Instance" then
+		return
+	end
+	if cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge then
 		return
 	end
 	local bridge = folder("Rope bridges", parent)
@@ -739,6 +763,9 @@ local function clearPlace(x, z, top, size)
 end
 
 local function windlass(x, z, top, parent)
+	if typeof(parent) ~= "Instance" then
+		return false
+	end
 	local cf = clearPlace(x, z, top, Vector3.new(5, 5, 5))
 	if not cf then
 		return false
@@ -779,6 +806,9 @@ local function scaffold(x, y, z, parent)
 end
 
 local function bellPost(x, z, top, parent)
+	if typeof(parent) ~= "Instance" then
+		return false
+	end
 	local cf = clearPlace(x, z, top, Vector3.new(4, 9, 4))
 	if not cf then
 		return false
@@ -825,6 +855,9 @@ local function lanternString(x1, x2, z, y, parent)
 end
 
 local function cart(x, z, top, parent)
+	if typeof(parent) ~= "Instance" then
+		return false
+	end
 	local cf = clearPlace(x, z, top, Vector3.new(7, 4, 5))
 	if not cf then
 		return false
@@ -843,6 +876,9 @@ local function cart(x, z, top, parent)
 end
 
 local function shrine(x, z, top, parent)
+	if typeof(parent) ~= "Instance" then
+		return false
+	end
 	local cf = clearPlace(x, z, top, Vector3.new(3.4, 4, 2.4))
 	if not cf then
 		return false
@@ -853,14 +889,16 @@ local function shrine(x, z, top, parent)
 	for i = -1, 1 do
 		part("Candle", cf * CFrame.new(i * 0.7, 1.35, 0.3), Vector3.new(0.22, 0.7, 0.22), P.plaster, M.Concrete, g)
 		local flame = part("Candle flame", cf * CFrame.new(i * 0.7, 1.78, 0.3), Vector3.new(0.16, 0.24, 0.16), P.flame, M.Neon, g)
-		local light = Instance.new("PointLight")
-		light.Color = P.flame
-		light.Brightness = 0.9
-		light.Range = 8
-		light.Shadows = false
-		light.Parent = flame
-		flicker(flame, light, 0.9, 3.1, i * 2)
-		stats.lanterns += 1
+		if flame then
+			local light = Instance.new("PointLight")
+			light.Color = P.flame
+			light.Brightness = 0.9
+			light.Range = 8
+			light.Shadows = false
+			light.Parent = flame
+			flicker(flame, light, 0.9, 3.1, i * 2)
+			stats.lanterns += 1
+		end
 	end
 	part("Shrine cloth", cf * CFrame.new(0, 2.6, 0.1), Vector3.new(2.2, 0.5, 0.14), P.plaster, M.Fabric, g)
 	stats.props += 1
@@ -868,6 +906,9 @@ local function shrine(x, z, top, parent)
 end
 
 local function cratesAndSacks(x, z, top, parent)
+	if typeof(parent) ~= "Instance" then
+		return false
+	end
 	local cf = clearPlace(x, z, top, Vector3.new(6, 4, 5))
 	if not cf then
 		return false
@@ -937,6 +978,9 @@ end
 
 -- ------------------------------------------------------------------ 5. clutter
 local function barrel(x, z, top, parent, tipped)
+	if typeof(parent) ~= "Instance" then
+		return false
+	end
 	local cf = clearPlace(x, z, top, Vector3.new(2, 2, 2))
 	if not cf then
 		return false
@@ -953,6 +997,9 @@ local function barrel(x, z, top, parent, tipped)
 end
 
 local function ropeCoil(x, z, top, parent)
+	if typeof(parent) ~= "Instance" then
+		return false
+	end
 	local cf = clearPlace(x, z, top, Vector3.new(2, 1.5, 2))
 	if not cf then
 		return false
@@ -964,6 +1011,9 @@ local function ropeCoil(x, z, top, parent)
 end
 
 local function sackPile(x, z, top, parent)
+	if typeof(parent) ~= "Instance" then
+		return false
+	end
 	local cf = clearPlace(x, z, top, Vector3.new(3, 2.4, 2))
 	if not cf then
 		return false
