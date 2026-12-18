@@ -102,7 +102,7 @@ local function camShake(character)
 			local live = character:FindFirstChildOfClass("Humanoid")
 			-- Pass 29 round 1: a non-number, NaN or infinite Health must stop the shake loop too.
 			local liveHealth = live and live.Health
-			if camShakeToken[character] ~= token or not live or type(liveHealth) ~= "number" or liveHealth ~= liveHealth or math.abs(liveHealth) == math.huge or not (liveHealth > 0) then
+			if camShakeToken[character] ~= token or not live or type(liveHealth) ~= "number" or liveHealth ~= liveHealth or math.abs(liveHealth) == math.huge or (type(live.Health) == "number" and not (live.Health > 0)) then
 				return
 			end
 			local k = (4 - frame + 1) / 4

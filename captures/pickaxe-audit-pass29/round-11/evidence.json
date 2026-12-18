@@ -1,0 +1,19 @@
+{
+  "pass": 29,
+  "round": 11,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuice.stageFeel",
+  "fault": "PickaxeJuice.stageFeel passed a table or boolean stage to tonumber, which errored.",
+  "fix": "stageFeel resets a non-number, non-string stage to 1 before tonumber.",
+  "new_vs_earlier_passes": "No earlier pass guarded stageFeel input types.",
+  "test": "scripts/test/test_pickaxe_pass29_round11.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass29_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 944 tests in 0.465s FAILED (failures=2, skipped=223); pre-existing pass23_round16/17 PhysicalMining guard-order pins, not pass 29",
+  "commit": "ecf4fac5",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

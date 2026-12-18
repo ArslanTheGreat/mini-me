@@ -1,0 +1,19 @@
+{
+  "pass": 29,
+  "round": 2,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuice.isRare",
+  "fault": "PickaxeJuice.isRare passed a non-number grade to tonumber, counted an infinite grade as rare and errored on a non-number rareGrade.",
+  "fix": "isRare rejects non-number or non-finite grades and sanitizes rareGrade to 4.",
+  "new_vs_earlier_passes": "No earlier pass audited PickaxeJuice.isRare.",
+  "test": "scripts/test/test_pickaxe_pass29_round02.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass29_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 944 tests in 0.465s FAILED (failures=2, skipped=223); pre-existing pass23_round16/17 PhysicalMining guard-order pins, not pass 29",
+  "commit": "87acc787",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

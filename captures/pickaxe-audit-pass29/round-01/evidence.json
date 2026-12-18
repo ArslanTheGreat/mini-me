@@ -1,0 +1,19 @@
+{
+  "pass": 29,
+  "round": 1,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeSwing.camShake",
+  "fault": "PickaxeSwing.camShake kept writing CameraOffset for a non-number or infinite Health body.",
+  "fix": "The shake loop reads live Health and returns when it is not a number, NaN or infinite.",
+  "new_vs_earlier_passes": "Pass 17 round 19 and pass 18 round 20 guarded PickaxeJuiceClient.shake on invalid Health; PickaxeSwing.camShake had no Health type or infinity guard.",
+  "test": "scripts/test/test_pickaxe_pass29_round01.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass29_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 944 tests in 0.465s FAILED (failures=2, skipped=223); pre-existing pass23_round16/17 PhysicalMining guard-order pins, not pass 29",
+  "commit": "f9747e88",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
