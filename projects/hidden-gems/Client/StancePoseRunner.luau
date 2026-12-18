@@ -39,6 +39,7 @@ local function round2(value: number): number
 end
 
 local function findJoints(character)
+	if typeof(character) ~= "Instance" then return {} end
 	local found = {}
 	for _, item in ipairs(character:GetDescendants()) do
 		if item:IsA("Motor6D") then
@@ -90,6 +91,7 @@ local function capture(character)
 end
 
 local function restorePose(entry)
+	if type(entry) ~= "table" then return end
 	if not entry then
 		return
 	end
@@ -116,6 +118,7 @@ local function pivotRotate(joint, base, angle: number)
 end
 
 local function applyPose(entry, key, row)
+	if type(row) ~= "table" then return end
 	local joints = entry.joints
 	local base = entry.baseC0
 
@@ -154,6 +157,7 @@ local function applyPose(entry, key, row)
 end
 
 local function readStance(character): string
+	if typeof(character) ~= "Instance" then return "stand" end
 	local raw = player:GetAttribute("HG_Stance")
 	if type(raw) ~= "string" then
 		raw = character:GetAttribute("HG_Stance")

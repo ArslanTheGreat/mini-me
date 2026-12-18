@@ -70,6 +70,7 @@ end
 
 -- What the tier does: settle time, how far to crouch, how many puffs, how far the camera dips.
 function Landing.effect(tier)
+	if type(tier) ~= "string" then tier = "none" end
 	local C = Landing.CFG
 	if tier == "none" or not C.on then
 		return { settle = 0, crouch = 0, puffs = 0, cameraDip = 0 }
@@ -174,6 +175,7 @@ end
 
 -- On the server: health at zero gives one death, one respawn timer and one burst.
 function Landing.died(player, character)
+	if typeof(player) ~= "Instance" or typeof(character) ~= "Instance" then return end
 	if not Landing.CFG.on then
 		return
 	end

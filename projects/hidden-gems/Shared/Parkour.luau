@@ -246,6 +246,8 @@ function Parkour.step(state, input, dt)
 	if type(input.sprint) ~= "boolean" then input.sprint = nil end
 	if type(input.jump) ~= "boolean" then input.jump = false end
 	if type(input.dash) ~= "boolean" then input.dash = false end
+	if type(input.boost) ~= "boolean" then input.boost = false end
+	if type(input.dive) ~= "boolean" then input.dive = false end
 
 	local base = if input.sprint then CFG.sprint else CFG.walk
 	local dir = unit(input.move) or state.dir

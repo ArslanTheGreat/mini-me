@@ -117,6 +117,7 @@ function FootIK.targetFor(foot: Vector3, delta: number): Vector3
 end
 
 local function rayFilter(character)
+	if typeof(character) ~= "Instance" then return {} end
 	local filter = {}
 	for _, part in ipairs(character:GetDescendants()) do
 		if part:IsA("BasePart") then
@@ -310,6 +311,7 @@ end
 
 -- Turn it off and leave nothing behind: no target, no attachment, no control, no connection.
 function FootIK.stop(character)
+	if typeof(character) ~= "Instance" then return false end
 	local state = character and states[character]
 	if not state then
 		return false

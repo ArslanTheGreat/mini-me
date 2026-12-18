@@ -1,0 +1,22 @@
+Pass 46 first run on old source: Ran 40 tests FAILED (failures=19, errors=1)
+Pass 46 replacement round 14 on old source: Ran 2 tests FAILED (failures=1)
+Pass 46 focused after fixes: Ran 40 tests in 2.911s OK
+Movement pass suite: Ran 1234 tests in 63.246s OK (skipped=141)
+r6_audit set: OK (skipped=9) (test_r6_audit_round18 pin cleared first in 3e8eae579)
+test_sprint_wind after own-lane pin fix 650212be2: Ran 11 tests OK
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3156 rows
+QUEUE OK
+Full suite before test_sprint_wind pin fix:
+Ran 6486 tests in 136.987s
+FAILED (failures=7, skipped=1836)
+Own-lane stale pin cleared: test_sprint_wind (650212be2, rerun 11 OK; full suite not rerun)
+Remaining failures:
+- count mirror x2 (README and progress feed vs suite 6486)
+- test_map_pass3_round7 teleport data (map lane, outside)
+- test_pickaxe_pass335 round 19 board heading (pickaxe lane, outside)
+- test_world_pass7_round12 ground ray flags (world lane, outside)
+- test_world_pass9_round16 TalkBox savedWalk fallback (world lane, outside)
+maintain.py --write: not run (suite not green)
+Studio Play frames: 0; TahaLaptop proof against clips 8865-8868 owed
+SAVE-LOCK.md read only; no save, no publish; Boofy read-only and map/pickaxe/HUD/lighting files untouched

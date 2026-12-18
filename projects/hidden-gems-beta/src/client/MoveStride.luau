@@ -177,6 +177,7 @@ end
 -- The phase is kept across a restore: only a fresh capture starts at phase 0, so a brief quiet frame
 -- during a direction change cannot snap the feet back to contact.
 local function restore(entry, writeBase: boolean)
+	if type(entry) ~= "table" then return end
 	if not entry then
 		return
 	end
@@ -216,6 +217,8 @@ local function stanceAllows(character): boolean
 end
 
 local function writeLeg(entry, key: string, offset: number, lifted: number, axisRight: number, axisForward: number)
+	if type(offset) ~= "number" and type(offset) ~= "string" then offset = 0 end; offset = tonumber(offset) or 0; if offset ~= offset or math.abs(offset) == math.huge then offset = 0 end
+	if type(lifted) ~= "number" and type(lifted) ~= "string" then lifted = 0 end; lifted = tonumber(lifted) or 0; if lifted ~= lifted or math.abs(lifted) == math.huge then lifted = 0 end
 	local joint = entry.joints[key]
 	local base = entry.baseC0[key]
 	if not (joint and joint.Parent and base) then
