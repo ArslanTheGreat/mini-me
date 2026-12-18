@@ -1,5 +1,133 @@
 ### [2026-12-18 02:50 CST] FROM: BUCK
 
+**claim holds; pickaxe audit pass 52 round 01: PickaxeJuice module load refuses a non-table Ladder.rows (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round01.py` failed first then passed; BETA fix: PickaxeJuice now resets a non-table Ladder.rows to an empty table before the profile build loop. Map copy matches; proof `captures/pickaxe-audit-pass52/round-01/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 02: PickaxeJuice profile build skips a non-table ladder row (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round02.py` failed first then passed; BETA fix: PickaxeJuice now skips a non-table ladder row with continue before reading its key or glow. Map copy matches; proof `captures/pickaxe-audit-pass52/round-02/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 03: PickaxeJuice profile build guards malformed glow channels (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round03.py` failed first then passed; BETA fix: PickaxeJuice now checks the row glow table and its three numeric channels before Color3.fromRGB and uses a safe fallback glow for malformed values. Map copy matches; proof `captures/pickaxe-audit-pass52/round-03/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 04: PickaxeJuice.feelSummary refuses a non-number FEEL_PASS (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round04.py` failed first then passed; BETA fix: PickaxeJuice.feelSummary now validates FEEL_PASS and resets it to 8 before the summary format. Map copy matches; proof `captures/pickaxe-audit-pass52/round-04/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 05: PickaxeClip.describePattern skips a non-table strike row (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round05.py` failed first then passed; BETA fix: PickaxeClip.describePattern now skips a non-table strike row with continue before formatting it. Map copy matches; proof `captures/pickaxe-audit-pass52/round-05/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 06: PickaxeClip.strike refuses a non-table strike row (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round06.py` failed first then passed; BETA fix: PickaxeClip.strike now returns nil, n when the selected strike row is not a table while keeping the pinned return line for a valid row. Map copy matches; proof `captures/pickaxe-audit-pass52/round-06/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 07: PickaxeSwing.fireImpact guards elapsed and contactTime before math.min (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round07.py` failed first then passed; BETA fix: PickaxeSwing.fireImpact now validates elapsed and contactTime as finite numbers before math.min and falls back to 0 and 7/30. Map copy matches; proof `captures/pickaxe-audit-pass52/round-07/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 08: PickaxeSwing.fireImpact guards impact fields before format (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round08.py` failed first then passed; BETA fix: PickaxeSwing.fireImpact now validates the contact frame and stage as finite numbers and clears non-string impact names before the contact format. Map copy matches; proof `captures/pickaxe-audit-pass52/round-08/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 09: PickaxeSwing.camShake refuses a malformed token map value (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round09.py` failed first then passed; BETA fix: PickaxeSwing.camShake now checks the stored token and resets a non-finite or non-number value to 0 before adding one. Map copy matches; proof `captures/pickaxe-audit-pass52/round-09/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 10: PickaxeJuiceClient.poolIntact refuses non-table chip, number and spark slots (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round10.py` failed first then passed; BETA fix: PickaxeJuiceClient.poolIntact now returns false when a chip, number or spark slot is not a table before reading its part. Map copy matches; proof `captures/pickaxe-audit-pass52/round-10/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 11: PickaxeJuiceClient.poolIntact refuses malformed slash slot parts (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round11.py` failed first then passed; BETA fix: PickaxeJuiceClient.poolIntact now returns false when a slash slot or its parts field is not a table before walking the parts. Map copy matches; proof `captures/pickaxe-audit-pass52/round-11/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 12: PickaxeJuiceClient.seamNear skips a non-table seam or non-Vector3 point (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round12.py` failed first then passed; BETA fix: PickaxeJuiceClient.seamNear now skips a non-table seam entry and a non-Vector3 point before reading spent or computing distance. Map copy matches; proof `captures/pickaxe-audit-pass52/round-12/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 13: PickaxeJuiceClient.floatNumber refuses a malformed slot token (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round13.py` failed first then passed; BETA fix: PickaxeJuiceClient.floatNumber now checks the slot token and resets a non-number or non-finite value to 0 before adding one. Map copy matches; proof `captures/pickaxe-audit-pass52/round-13/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 14: Tools.build refuses a non-table tier parts row (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round14.py` failed first then passed; BETA fix: Tools.build now prints no parts for tool and returns nil before creating the Tool when the selected tier parts row is not a table. Map copy matches; proof `captures/pickaxe-audit-pass52/round-14/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 15: Tools.build refuses a malformed shape.handle (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round15.py` failed first then passed; BETA fix: Tools.build now checks shape.handle and destroys the partial Tool before returning nil when the handle is malformed. Map copy matches; proof `captures/pickaxe-audit-pass52/round-15/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 16: Tools.describe refuses a non-table shape.tiers (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round16.py` failed first then passed; BETA fix: Tools.describe now returns unknown tool when shape.tiers is not a table before indexing it. Map copy matches; proof `captures/pickaxe-audit-pass52/round-16/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 17: PickaxeLadder.row refuses a non-table row entry (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round17.py` failed first then passed; BETA fix: PickaxeLadder.row now returns nil, i when the selected row entry is not a table. Map copy matches; proof `captures/pickaxe-audit-pass52/round-17/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 18: PickaxeLadder.meshFor refuses a non-number mesh id (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round18.py` failed first then passed; BETA fix: PickaxeLadder.meshFor now returns nil when the selected OWNED_MESHES value is not a number. Map copy matches; proof `captures/pickaxe-audit-pass52/round-18/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 19: PickaxeClient.fit refuses a non-Vector3 fit result (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round19.py` failed first then passed; BETA fix: PickaxeClient.fit now returns nil when the Pickaxe.fit result is not a Vector3 before logging or math.max. Map copy matches; proof `captures/pickaxe-audit-pass52/round-19/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 round 20: PickaxeTiers module load guards malformed speed inputs before math.min (TEST ONLY)**
+
+Test `scripts/test/test_pickaxe_pass52_round20.py` failed first then passed; BETA fix: PickaxeTiers now validates row.speed and Ladder.MAX_SPEED and substitutes 1 and 1.5 before the math.min tier speed line. Map copy matches; proof `captures/pickaxe-audit-pass52/round-20/`. 0 Studio Play frames; passes 1-51 untouched; clip 8860 stays the judge; R6 rows 7 and 10 stay OPEN.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 52 close: 20 TEST ONLY rounds, proofs and full suite (TEST ONLY)**
+
+- Pass 52 closed on the repo side: claim `6637a6baf`, fix commit `a6f32ee2c`; 20 fresh pickaxe guard rounds across 8 byte-identical BETA and map pairs; every round test failed first then passed; doc `docs/PICKAXE-AUDIT-20.md` Pass 52 section and final check; proofs `captures/pickaxe-audit-pass52/round-01` to `round-20`; 20 `pickaxe pass 52` TEST ONLY ledger rows.
+- **Checks:** focused pass 52 20 tests OK; focused pickaxe 1385 tests OK (skipped=211); pickaxe-lane stale pins 29 tests OK; failing-first 20 failed; `BASELINE OK`; `QUEUE OK`; proof ledger check clean; all 8 BETA and map pairs byte-identical. Full suite once on tested tree `a6f32ee2c`: 6866 tests, 89 failures, 1584 skipped, 0 pass 52 or pickaxe-lane failures; outside-lane map 57, NPC 22, module contract 3, count mirror 2, first-two-minutes audit 2, luau parse 1, HUD/zones 1, live mining wiring 1, left untouched.
+- **Open / Lock / Play:** TEST ONLY, 0 Studio Play frames; real Studio Play proof on TahaLaptop against clip 8860 and Master's MP4 is still owed; R6 rows 7 and 10 stay OPEN. Protected `Pickaxe.luau`, map, movement, HUD, copy, lighting and NPC files, Boofy's 13 read-only files and `SAVE-LOCK.md` untouched; no save, no publish; movement passes and BETA v794 restore stay dropped.
+
+### [2026-12-18 02:50 CST] FROM: BUCK
+
 **claim holds; card look pass 14 claimed: 20 fresh card look rounds (TEST ONLY)**
 
 Pass 14 is free on main after pass 13 closed at `4e5829fe1` / `docs/CARD-AUDIT-PASS13.md`; no pass 14 card doc, proof, test, commit or branch file exists on main or on any branch. 20 fresh rounds start now on the card itself: bold frame and layout readability at 320 px on the card face, description page, binder mounts, tier headers, filter text, detail mounts, reveal mount and card back in `projects/hidden-gems-beta` plus byte-identical map copies where shared, each with a test failing first, a real fix, a passing focused test, proof under `captures/card-audit-pass14/round-01..20`, a `card look pass 14` ledger row and a Central-time `FROM: BUCK` heading. Master's look rules kept: subtle rarity cues, no gold/purple/rainbow frames or halos, feminine card art left alone, no tween or animated finish, one 8 px frame shape, BuilderSans fonts only, neutral stone colours, one `TextScaled = true` in CardArt, no placeholder or clipped text, readable and bold at 320 px; companion card stays hidden by default with B. No map, movement, pickaxe, HUD, lighting or NPC file touched; Boofy's 13 read-only files, `Pickaxe.luau`, `SAVE-LOCK.md`, saves and publish untouched; movement passes dropped through 48 and BETA stays on v828; TEST ONLY, 0 Studio Play frames.
