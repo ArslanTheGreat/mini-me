@@ -1,5 +1,12 @@
 ### [2026-12-18 14:35] FROM: BUCK
 
+**claim holds; card look pass 25 round 07: Page title corner left (TEST ONLY)**
+
+Fault: The page title start line stopped at y 0.16 while the title base sat at y 0.164, leaving the lower left corner open. Fix: Add a static Page title corner left at scale 0.066, 0.16, size 0.004 x 0.004, FRAME_RIM at 0.6, ZIndex 2.
+Test `scripts/test/test_card_pass25_round07.py` failed first then passed; focused card suite Ran 619 tests OK (skipped=34); count mirror 2 OK at 7339; BETA and map copies byte-identical; fix commit `0251f290c`.
+
+### [2026-12-18 14:35] FROM: BUCK
+
 **claim holds; card look pass 25 round 06: Description foot corner right (TEST ONLY)**
 
 Fault: The description box right line stopped at y 0.88 while the foot band started at y 0.94, leaving the bottom right corner open. Fix: Add a static Description foot corner right inside sentenceBox at scale 0.945, 0.88, size 0.015 x 0.06, FRAME_RIM at 0.7, ZIndex 2.

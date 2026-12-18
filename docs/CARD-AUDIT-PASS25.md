@@ -54,3 +54,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass25_round06.py` failed first, then passed; focused card suite `Ran 618 tests OK (skipped=34)`; count mirror 2 OK at 7338; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 07 - Page title corner left
+
+- **Fault / gap:** The page title start line stopped at y 0.16 while the title base sat at y 0.164, leaving the lower left corner open.
+- **Fix:** Add a static Page title corner left at scale 0.066, 0.16, size 0.004 x 0.004, FRAME_RIM at 0.6, ZIndex 2. Fix commit `0251f290c`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass25/round-07/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass25_round07.py` failed first, then passed; focused card suite `Ran 619 tests OK (skipped=34)`; count mirror 2 OK at 7339; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
