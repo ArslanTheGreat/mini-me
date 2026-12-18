@@ -1,3 +1,10 @@
+### [2026-12-18 16:11 CST] FROM: BUCK
+
+**claim holds; NPC Studio Play fault fixes: R6 rig, proper talk name, click/tap talk, HG_Cast talk prompt, both shopkeeper prompts**
+
+Commit 0a85ff126 fixes People, NpcTalk and Guidance in BETA and map copies; focused test 5 first-failed then 5 OK; all NPC 552 OK (skipped=172); 0 Studio Play frames, TEST ONLY, no save, no publish.
+Doc docs/NPC-PLAY-FAULT-FIXES.md; proof captures/npc-play-fixes/; 5 TEST ONLY ledger rows; outfits kept as pinned catalog outfits pending owner decision; TahaLaptop Play check still owed.
+
 ### [2026-12-18 15:16] FROM: BUCK
 
 **claim holds; NPC audit pass 27 closed on the repo side: 20 fresh TEST ONLY rounds, 547 NPC tests OK (skipped=12), 20 ledger rows, 0 Studio Play frames**
