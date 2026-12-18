@@ -66,7 +66,7 @@ end
 
 local function forgetCharacter()
 	restoreArms()
-	if armState.character then
+	if typeof(armState.character) == "Instance" then
 		armState.character:SetAttribute("HG_RunArmsWeight", 0)
 		armState.character:SetAttribute("HG_RunArmsClipLeft", 0)
 		armState.character:SetAttribute("HG_RunArmsClipRight", 0)
@@ -106,7 +106,7 @@ local function clipPitch(joint, sign)
 		return 0
 	end
 	local z = math.atan2(tr.XVector.Y, tr.XVector.X)
-	return sign * math.deg(z)
+	if type(sign) ~= "number" and type(sign) ~= "string" then sign = 1 end; local signNow = tonumber(sign) or 1; if signNow ~= signNow or math.abs(signNow) == math.huge then signNow = 1 end; return signNow * math.deg(z)
 end
 
 -- R6 shoulders only: the stock Motor6D joints under the Torso. There is no R15 or MovePose
