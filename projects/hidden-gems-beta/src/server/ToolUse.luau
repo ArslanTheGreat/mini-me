@@ -116,6 +116,10 @@ local JOBS = {
 			char = nil
 		end
 		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		-- Pass 56 round 20: a non-Instance Humanoid must not be read for health.
+		if hum ~= nil and typeof(hum) ~= "Instance" then
+			hum = nil
+		end
 		if not hum then
 			print(string.format("[ToolUse] %s bandage: no Humanoid, nothing healed", player.Name))
 			return false

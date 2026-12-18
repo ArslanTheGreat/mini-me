@@ -415,6 +415,10 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		return 0
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
+	-- Pass 56 round 16: a non-Instance Humanoid child must not be read for health in playR6.
+	if hum ~= nil and typeof(hum) ~= "Instance" then
+		hum = nil
+	end
 	-- Pass 23 round 7: a non-number raw Health must not reach the dead compare.
 	if hum and type(hum.Health) ~= "number" then
 		print("[Swing] no living Humanoid: no swing")
@@ -806,6 +810,10 @@ function PickaxeSwing.faceAim(character, aim): boolean
 		return false
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
+	-- Pass 56 round 15: a non-Instance Humanoid child must not be read for health in faceAim.
+	if hum ~= nil and typeof(hum) ~= "Instance" then
+		hum = nil
+	end
 	-- Pass 10 round 2: a character with no Humanoid is not a body to turn on a click.
 	if not hum then
 		return false
