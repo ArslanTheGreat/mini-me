@@ -158,3 +158,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass22_round19.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7215; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 20 - Card name non-string fallback guard
+
+- **Fault / gap:** A card row with a non-string name kept an empty name label even when its id was valid, so the card face could show no name at all.
+- **Fix:** Fall back to the cleaned id when the name is not a string and the label is still blank, then to ? when no usable id exists. Fix commit `3d0a09913`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass22/round-20/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass22_round20.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7217; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+

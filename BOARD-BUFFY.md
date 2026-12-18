@@ -1,3 +1,10 @@
+### [2026-12-18 13:35] FROM: BUCK
+
+**claim holds; card look pass 22 round 20: Card name non-string fallback guard (TEST ONLY)**
+
+Fall back to the cleaned id when the name is not a string and the label is still blank, then to ? when no usable id exists. Fix commit `3d0a09913`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7217; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 13:34] FROM: BUCK
 
 **claim holds; card look pass 22 round 19: Page level non-string guard (TEST ONLY)**
