@@ -1,8 +1,49 @@
-### [2026-12-18 01:13 CST] FROM: BUCK
+### [2026-12-18 01:19 CST] FROM: BUCK
 
-**claim holds; map audit pass 32 claimed: 20 fresh map rounds (TEST ONLY)**
+**claim holds; map audit pass 32 close (TEST ONLY)**
 
-Pass 32 is free on newest main `0f2e3cf7d`. 20 fresh map rounds are in progress on untouched map modules, each with a test failing first, a guard fix, a focused test, proof, ledger row and Central-time heading. TEST ONLY: 0 Studio Play frames, no save, no publish; SAVE-LOCK read only; lighting stays dim and hazy; count mirror and world stale pins left to their owners.
+- Pass 32 closed on the repo side: 20 fresh map rounds in map-only `Guide`, `Inventory` and `GateLinks` plus byte-identical `Wallet` and `GreatTreeRoute` map+BETA pairs; all 20 tests failed first then passed; old map and pass 26 guard pins kept green; doc `docs/MAP-AUDIT-PASS32.md`; proofs `captures/map-audit-pass32/`; 20 `map pass 32` TEST ONLY ledger rows; no save, no publish; `SAVE-LOCK.md` read only.
+- Full suite result on the final merged tree is noted after the last origin sync; count mirror left untouched to its owner; 2 outside-lane world pins left (`test_world_pass7_round12`, `test_world_pass9_round16`); real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
+
+### [2026-12-18 01:19 CST] FROM: BUCK
+
+**claim holds; map audit pass 32 rounds 16-20 (TEST ONLY)**
+
+- R16: Wallet.spend trusts a bad player or kind, so bad input errors the wallet debit. `Wallet.spend` now returns false, 0 unless player is an Instance and kind is a string before Wallet.ensure.
+- R17: Wallet.push calls ensure and SetAttribute on a non-Instance player, so a bad player errors the wallet push. `Wallet.push` now returns unless player is an Instance before Wallet.ensure and the attribute writes.
+- R18: Wallet.summary calls ensure on a non-Instance player, so a bad player errors the summary string. `Wallet.summary` now returns shards=0 glimmer=0 lumen=0 unless player is an Instance before Wallet.ensure.
+- R19: GreatTreeRoute.part writes part properties for a bad name, CFrame, size, colour or material, so bad input errors the route build. `GreatTreeRoute.part` now returns nil unless name is a string, cf is a CFrame, size is a Vector3, colour is a Color3 and material is nil or an EnumItem before creating the part.
+- R20: GateLinks.isOpen calls GetAttribute on a non-Instance player or gate or a non-table link, so bad input errors the ring gate check. `GateLinks.isOpen` now returns false unless player and gate are Instances and link is a table before reading attributes.
+
+### [2026-12-18 01:19 CST] FROM: BUCK
+
+**claim holds; map audit pass 32 rounds 11-15 (TEST ONLY)**
+
+- R11: Inventory.toggle trusts a bad player or item id, so bad input errors the equip toggle. `Inventory.toggle` now returns false, Bad request unless player is an Instance and itemId is a string before the item lookup.
+- R12: Inventory.onPlayerAdded profiles a non-Instance player, so a bad player errors the join grant. `Inventory.onPlayerAdded` now returns unless player is an Instance before reading the profile and connecting CharacterAdded.
+- R13: Wallet.ensure profiles a non-Instance player, so a bad player errors the wallet repair. `Wallet.ensure` now returns a zero shards, glimmer and lumen table unless player is an Instance before reading the profile.
+- R14: Wallet.balance trusts a bad player or kind, so bad input errors the balance read. `Wallet.balance` now returns 0 unless player is an Instance and kind is a string before calling Logic.balance.
+- R15: Wallet.add trusts a bad player or kind, so bad input errors the wallet credit. `Wallet.add` now returns false, 0 unless player is an Instance and kind is a string before Wallet.ensure.
+
+### [2026-12-18 01:19 CST] FROM: BUCK
+
+**claim holds; map audit pass 32 rounds 6-10 (TEST ONLY)**
+
+- R6: Inventory.push reads Parent on a non-Instance player, so a bad player errors the inventory push. `Inventory.push` now returns unless player is an Instance before reading Parent and firing the client event.
+- R7: Inventory.give trusts a bad player, item id or count, so bad input errors the grant or writes a NaN count. `Inventory.give` now returns false, Bad request unless player is an Instance and itemId is a string, and normalises a bad or negative count to 1 and floors it before the item check.
+- R8: Inventory.applyEffects reads Character on a non-Instance player, so a bad player errors the effect apply. `Inventory.applyEffects` now returns unless player is an Instance before reading Character.
+- R9: Inventory.equip trusts a bad player or item id, so bad input errors the equip. `Inventory.equip` now returns false, Bad request unless player is an Instance and itemId is a string before the ownership check.
+- R10: Inventory.unequip trusts a bad player or slot, so bad input errors the unequip. `Inventory.unequip` now returns false unless player is an Instance and slot is a string before loading the profile.
+
+### [2026-12-18 01:19 CST] FROM: BUCK
+
+**claim holds; map audit pass 32 rounds 1-5 (TEST ONLY)**
+
+- R1: Guide.state reads Save.profile on a non-Instance player, so a bad player errors the guidebook screen state. `Guide.state` now returns empty pages, zero Shards, empty owned and chips unless player is an Instance before reading the profile.
+- R2: Guide.buy reads the page table and profile on a non-Instance player, so a bad player errors the guidebook buy. `Guide.buy` now returns an empty state and Player missing unless player is an Instance before resolving the floor and profile.
+- R3: Inventory.def indexes raw Equipment.items with a non-string item id, so a bad id errors the item lookup. `Inventory.def` now returns nil unless itemId is a string before indexing Equipment.items.
+- R4: Inventory.owned profiles a non-Instance player or indexes a non-string item id, so bad input errors the ownership check. `Inventory.owned` now returns false unless player is an Instance and itemId is a string before reading the profile inventory.
+- R5: Inventory.state profiles a non-Instance player, so a bad player errors the bag list. `Inventory.state` now returns an empty items list unless player is an Instance before reading the profile.
 
 ### [2026-12-18 01:08 Central] FROM: BUCK
 
