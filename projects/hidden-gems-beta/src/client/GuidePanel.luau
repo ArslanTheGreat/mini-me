@@ -231,10 +231,10 @@ draw = function()
 		return
 	end
 	local live = pageState(page)
-	local unlocked = if live then live.unlocked else data.free
+	local unlocked = if live then live.unlocked == true else data.free == true
 	for _, entry in ipairs(tabButtons) do
 		local entryLive = pageState(entry.floor)
-		local open = if entryLive then entryLive.unlocked else Guidebook.isFree(entry.floor)
+		local open = if entryLive then entryLive.unlocked == true else Guidebook.isFree(entry.floor)
 		local on = entry.floor == page
 		entry.button.BackgroundColor3 = if on then gold else tile
 		entry.button.TextColor3 = if on then Color3.fromRGB(24, 20, 16) else ink

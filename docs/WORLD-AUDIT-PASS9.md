@@ -159,3 +159,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round19.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: DayCycle heartbeat non-finite hold guard; pass 8 never audited the hold attribute loop.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - GuidePanel draw unlocks only boolean true live.unlocked
+
+- **Fault / gap:** GuidePanel draw used live.unlocked and entryLive.unlocked directly as truthy, so a server value like the string "false" or 0 unlocked locked floors and tabs.
+- **Fix:** draw now treats only boolean true as unlocked for the page and floor tabs, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round20.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: GuidePanel boolean true unlock check; pass 8 round 7 only changed the buyFloor answer line.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
