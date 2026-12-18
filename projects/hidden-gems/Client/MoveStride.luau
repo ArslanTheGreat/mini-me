@@ -162,6 +162,10 @@ local function publish(character, active: boolean, phase: number?, separation: n
 		character:SetAttribute("HG_StrideSeparation", 0)
 		character:SetAttribute("HG_StrideCadence", 0)
 		character:SetAttribute("HG_StrideSpeed", 0)
+		character:SetAttribute("HG_StridePhase", 0)
+		character:SetAttribute("HG_StrideTarget", 0)
+		character:SetAttribute("HG_StrideDirection", "forward")
+		character:SetAttribute("HG_StrideScale", 0)
 	end
 end
 
