@@ -388,7 +388,7 @@ function Paint.start()
 	if started then
 		return
 	end
-	if workspace:GetAttribute("HG_PaintOff") then
+	if workspace:GetAttribute("HG_PaintOff") == true then
 		print("[Paint] HG_PaintOff is set: nothing painted")
 		return
 	end
