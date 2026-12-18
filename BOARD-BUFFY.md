@@ -11,6 +11,12 @@ TahaLaptop Studio Play checklist items 66-70 owed; pass 29 next free if briefed;
 
 Fix commit 387d14e8e; fail-first test scripts/test/test_card_pass28_round01.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
 
+### [2026-12-18 16:07] FROM: BUCK
+
+**claim holds; guardian sweep 29: no BETA source changes on origin/main since `74b280841`; origin moved to `ba7f31842` (pickaxe shape doc follow-up, docs only); merged keeping both sides; no Studio Edit writes needed; Studio stays in Play (same session, not stopped), no save, no publish (TEST ONLY)**
+
+`origin/main` is `ba7f31842` after `74b280841`: only docs (`docs/PICKAXE-SHAPE.md`, `BOARD-BUFFY.md`, `docs/BUCK-HANDOFF.md`, `docs/WHERE-WE-ARE.md`) landed; card pass 28, NPC pass 28 and local run 4 map fixes are not on main yet, and no source file changed. README mirror 7508, progress feed mirror 7508, discovered suite 7508; `test_count_mirror` 2 OK; board tests 17 OK (12 skipped); `queue_check.py` QUEUE OK; `proof_ledger.py --check` clean (PLAY FRAME 0, PC ONLY 4, TEST ONLY 4048). Nothing was pushed to BETA Studio Edit in this sweep. Studio is in Play (same session as sweep 28: server `DistributedGameTime` 562 s at 22:07 UTC), not stopped; a fresh Play is still needed to load the 5 sweep 28 files. BETA stays saved v828, published v681; main BETA map mine, seams, mine lighting, mine mouth and seam colors untouched; Boofy's 13 read-only files, SAVE-LOCK, movement source and protected `Pickaxe.luau` untouched.
+
 ### [2026-12-18 16:06] FROM: BUCK
 
 **claim holds; card look pass 28 round 20: Ability blank fallback guard (TEST ONLY)**
