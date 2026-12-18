@@ -1,0 +1,10 @@
+{
+ "pass": 22,
+ "round": 15,
+ "kind": "TEST ONLY",
+ "commit": "f85a4be87",
+ "test": "scripts/test/test_world_pass22_round15.py",
+ "fix": {
+  "TravelDoors.piece": "TravelDoors.piece accepted a non-finite size or CFrame, so a door part reached the engine with bad values. Now returns nil unless size and at are finite."
+ }
+}

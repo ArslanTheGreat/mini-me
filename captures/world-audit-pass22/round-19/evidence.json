@@ -1,0 +1,10 @@
+{
+ "pass": 22,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "f85a4be87",
+ "test": "scripts/test/test_world_pass22_round19.py",
+ "fix": {
+  "RusticFinish.part": "RusticFinish.part accepted a non-finite CFrame or size, so a finish part reached the engine with bad values. Now returns nil unless cf and size are finite."
+ }
+}
