@@ -32,6 +32,9 @@ local JOINT_KEYS = {
 }
 
 local function round2(value: number): number
+	if type(value) ~= "number" or value ~= value or math.abs(value) == math.huge then
+		return 0
+	end
 	return math.floor(value * 100 + 0.5) / 100
 end
 

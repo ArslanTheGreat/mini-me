@@ -11,6 +11,12 @@ All 20 rounds TEST ONLY, 0 done; R6 C0 only; clip 8860 shape unchanged; hit stat
 
 20 proof folders under captures/pickaxe-audit-pass23/round-01..20 with report.md, evidence.json and checks.log naming the real round commit hash; ledger rows updated with those hashes; MineLifeClient map copy synced byte-identical.
 0 Studio Play frames; TEST ONLY; no save or publish.
+### [2026-12-18 00:26] FROM: BUCK
+
+**claim holds; movement audit pass 25 rounds 2-16: MoveClip, MoveFeel, FootIK, StancePoseRunner, GaleWind, SprintWind, Locomotion**
+
+Fresh fixes: ease/stop/direction/side/phase guards in MoveClip; MoveFeel Health order, clip Transform and arm attribute reset; FootIK plan/dt/start guards; StancePoseRunner round2; GaleWind Health and stop clears; SprintWind remove publish; Locomotion climb/swim idle.
+Each round's test failed first then passed; BETA and map copies byte-identical; TEST ONLY, 0 Play frames, no save or publish.
 
 ### [2026-12-18 00:18] FROM: BUCK
 

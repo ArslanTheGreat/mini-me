@@ -116,8 +116,10 @@ MoveClip.JOINTS = {
 -- A is 0 straight forward or back or at rest, 12.5 at walk 18, 18 at sprint 26 in a full sideways move.
 function MoveClip.sideAngle(lat: number, speed: number): number
 	local cfg = MoveClip.UPGRADE_CFG
-	local l = math.clamp(tonumber(lat) or 0, -1, 1)
-	local q = math.clamp((tonumber(speed) or 0) / cfg.sideSpeed, 0, 1)
+	local rawLat = tonumber(lat) or 0; if rawLat ~= rawLat or math.abs(rawLat) == math.huge then rawLat = 0 end
+	local rawSpeed = tonumber(speed) or 0; if rawSpeed ~= rawSpeed or math.abs(rawSpeed) == math.huge then rawSpeed = 0 end
+	local l = math.clamp(rawLat, -1, 1)
+	local q = math.clamp(rawSpeed / cfg.sideSpeed, 0, 1)
 	return cfg.sideAngle * l * q
 end
 
@@ -140,7 +142,10 @@ end
 function MoveClip.settleScale(t: number): number
 	local cfg = MoveClip.UPGRADE_CFG
 	local seconds = cfg.settleSeconds
-	if not t or t <= 0 then
+	if type(t) ~= "number" or t ~= t or math.abs(t) == math.huge then
+		return 0
+	end
+	if t <= 0 then
 		return 1
 	end
 	if t >= seconds then
@@ -166,11 +171,14 @@ end
 
 function MoveClip.phaseStep(phase: number, dt: number, speed: number, name: string): number
 	local stride = MoveClip.strideFor(name)
+	local p = tonumber(phase) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end
 	if not stride or stride <= 0 then
-		return phase
+		return p
 	end
-	local step = (tonumber(speed) or 0) / stride * dt
-	return (phase + step) % 1
+	local stepDt = tonumber(dt) or 0; if stepDt ~= stepDt or math.abs(stepDt) == math.huge or stepDt < 0 then stepDt = 0 end
+	local v = tonumber(speed) or 0; if v ~= v or math.abs(v) == math.huge then v = 0 end
+	local step = v / stride * stepDt
+	return (p + step) % 1
 end
 
 -- The pose for one state at one phase: a table of joint name -> CFrame.
@@ -286,6 +294,7 @@ MoveClip.DIRECTION_ORDER = { "forward", "forwardLeft", "left", "backLeft", "back
 -- `right` and not `left`: measured with the absolute angle only, right, back-right and forward-right all fell on
 -- their left-hand names.
 function MoveClip.directionFor(angleDegrees: number): string
+	if type(angleDegrees) ~= "number" or angleDegrees ~= angleDegrees or math.abs(angleDegrees) == math.huge then angleDegrees = 0 end
 	local index = (math.floor(angleDegrees / 45 + 0.5) % 8) + 1
 	return MoveClip.DIRECTION_ORDER[index]
 end

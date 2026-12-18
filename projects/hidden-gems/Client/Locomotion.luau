@@ -82,7 +82,7 @@ local function pick(): string
 		return "idle"
 	end
 	local state = humanoid:GetState()
-	if state == Enum.HumanoidStateType.Dead then
+	if state == Enum.HumanoidStateType.Dead or state == Enum.HumanoidStateType.Climbing or state == Enum.HumanoidStateType.Swimming then
 		return "idle"
 	end
 	if state == Enum.HumanoidStateType.Jumping then

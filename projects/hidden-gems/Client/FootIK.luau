@@ -76,8 +76,15 @@ end
 -- Returns `delta, nil` when the foot should move, or `nil, reason` when it should stay.
 function FootIK.plan(restY: number, groundY, sole: number?)
 	local s = sole or FootIK.SOLE
+	if type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then s = FootIK.SOLE end
+	if type(restY) ~= "number" or restY ~= restY or math.abs(restY) == math.huge then
+		return nil, "bad numbers"
+	end
 	if groundY == nil then
 		return nil, "no ground"
+	end
+	if type(groundY) ~= "number" or groundY ~= groundY or math.abs(groundY) == math.huge then
+		return nil, "bad numbers"
 	end
 	local delta = (groundY + s) - restY
 	if math.abs(delta) <= FootIK.TOLERANCE then
@@ -170,7 +177,8 @@ function FootIK.step(state, leg, dt: number): boolean
 
 	-- the fade, so a step eases in and out instead of snapping
 	local weight = state[leg.name .. "Weight"]
-	local rate = if FootIK.FADE > 0 then dt / FootIK.FADE else 1
+	local stepDt = tonumber(dt) or 0; if stepDt ~= stepDt or math.abs(stepDt) == math.huge or stepDt < 0 then stepDt = 0 end
+	local rate = if FootIK.FADE > 0 then stepDt / FootIK.FADE else 1
 	if wanted > weight then
 		weight = math.min(wanted, weight + rate)
 	elseif wanted < weight then
@@ -197,6 +205,9 @@ function FootIK.start(character)
 	end
 	if humanoid.RigType ~= Enum.HumanoidRigType.R6 then
 		return nil, "not R6"
+	end
+	if type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health then
+		return nil, "dead"
 	end
 	if humanoid.Health <= 0 then
 		return nil, "dead"

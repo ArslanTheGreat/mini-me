@@ -432,6 +432,7 @@ player.CharacterRemoving:Connect(function(character)
 		clearHost()
 		active = false
 		galeActive = false
+		publish()
 	end
 end)
 

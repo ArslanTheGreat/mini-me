@@ -65,6 +65,13 @@ end
 
 local function forgetCharacter()
 	restoreArms()
+	if armState.character then
+		armState.character:SetAttribute("HG_RunArmsWeight", 0)
+		armState.character:SetAttribute("HG_RunArmsClipLeft", 0)
+		armState.character:SetAttribute("HG_RunArmsClipRight", 0)
+		armState.character:SetAttribute("HG_RunArmsExtraLeft", 0)
+		armState.character:SetAttribute("HG_RunArmsExtraRight", 0)
+	end
 	armState.character = nil
 	armState.left = nil
 	armState.right = nil
@@ -93,6 +100,9 @@ local function clipPitch(joint, sign)
 		return 0
 	end
 	local tr = joint.Transform
+	if tr.XVector.X ~= tr.XVector.X or tr.XVector.Y ~= tr.XVector.Y or math.abs(tr.XVector.X) == math.huge or math.abs(tr.XVector.Y) == math.huge then
+		return 0
+	end
 	local z = math.atan2(tr.XVector.Y, tr.XVector.X)
 	return sign * math.deg(z)
 end
@@ -148,6 +158,10 @@ local function armFrame(dt)
 		if armState.character then
 			forgetCharacter()
 		end
+		return
+	end
+	if type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health then
+		forgetCharacter()
 		return
 	end
 	if humanoid.Health <= 0 then
