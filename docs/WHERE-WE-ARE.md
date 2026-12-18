@@ -1,3 +1,9 @@
+## Update 2026-12-18 17:13 CST CST (BUCK) - card look pass 36 closed on the repo side (TEST ONLY)
+
+- **Card look pass 36 closed (TEST ONLY).** Free on newest fetched `origin/main` `71c6b8715`; pass 35 stayed closed and untouched. 20 fresh rounds across art inset corners and art bars (R1-R12), stat and tier ink plate rail feet (R13-R16), rarity strap ends (R17-R18) and bond track top rail caps (R19-R20); fix commit `71256fa4b`; doc `docs/CARD-AUDIT-PASS36.md`; proof under `captures/card-audit-pass36/round-01..20`; 20 `card look pass 36` TEST ONLY ledger rows; helper `scripts/test/card_pass36_pin.py`.
+- **Checks:** failing first 21 failures; focused pass 36 21 OK; focused card suite 866 OK (skipped=34); proof ledger clean (`TEST ONLY: 4622 rows`); queue OK; three BETA/map pairs byte-identical.
+- **Owner Play owed:** TahaLaptop Studio Play check for pass 36 items 91-93, with earlier passes kept. TEST ONLY, 0 Studio Play frames, no save, no publish; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, map, movement, mine, HUD, lighting and card art untouched; pass 37 next free if briefed.
+
 ## Update 2026-12-18 17:09 CST CST (BUCK) - card look pass 35 closed on the repo side (TEST ONLY)
 
 - **Card look pass 35 closed (TEST ONLY).** Free on newest fetched `origin/main` `cc4910fc3`; pass 34 stayed closed and untouched. 20 fresh rounds across face rails and caps (R1, R7-R10, R19-R20), bond fill rails/base (R4-R6), reveal line and name edge corners (R11-R18), and detail mount foot line ends (R2-R3); fix commit `6affd275b`; doc `docs/CARD-AUDIT-PASS35.md`; proof under `captures/card-audit-pass35/round-01..20`; 20 `card look pass 35` TEST ONLY ledger rows; helper `scripts/test/card_pass35_pin.py`.

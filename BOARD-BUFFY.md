@@ -1,5 +1,12 @@
 ### [2026-12-18 17:13 CST] FROM: BUCK
 
+**claim holds; card look pass 36 closed on the repo side: 20 fresh rounds, art inset corners and bars, plate rail feet, rarity strap ends, bond track caps, 21 tests, 20 ledger rows; pass 37 next free (TEST ONLY)**
+
+docs/CARD-AUDIT-PASS36.md closes pass 36; fix commit 71256fa4b; failing first 21 failures; focused pass 36 21 OK; focused card suite 866 OK (skipped=34); proof_ledger.py --check clean; queue_check.py QUEUE OK; three BETA/map pairs byte-identical.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched; TahaLaptop Play checklist items 91-93 owed.
+
+### [2026-12-18 17:13 CST] FROM: BUCK
+
 **claim holds; card look pass 36: 20 fresh static finish rounds across art inset corners, art bars, plate rail feet and bond track caps, 21 tests, TEST ONLY**
 
 Fix commit pending this push; helper scripts/test/card_pass36_pin.py; tests scripts/test/test_card_pass36_round01..20.py; failing first 21 failures; focused pass 36 21 OK; focused card suite 866 OK (skipped=34); three BETA/map pairs byte-identical.
