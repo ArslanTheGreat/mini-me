@@ -969,6 +969,12 @@ function CardArt.draw(parent, g, opts)
 	local tierUnderline = frame(root, "Tier underline", UDim2.fromOffset(10, 102), UDim2.fromOffset(76, 2), rank.colour)
 	tierUnderline.BackgroundTransparency = 0.35
 	tierUnderline.ZIndex = 4
+	local tierUnderlineCapLeft = frame(root, "Tier underline cap left", UDim2.fromOffset(9, 101), UDim2.fromOffset(1, 4), FRAME_RIM)
+	tierUnderlineCapLeft.BackgroundTransparency = 0.5
+	tierUnderlineCapLeft.ZIndex = 5
+	local tierUnderlineCapRight = frame(root, "Tier underline cap right", UDim2.fromOffset(86, 101), UDim2.fromOffset(1, 4), FRAME_RIM)
+	tierUnderlineCapRight.BackgroundTransparency = 0.5
+	tierUnderlineCapRight.ZIndex = 5
 
 	-- 2c. the framed text box: 84 x 28 at 6, 106, 1 px border, down to the inner bottom pad
 	local textBox = frame(root, "Text box", UDim2.fromOffset(CardArt.TEXT_BOX.x, CardArt.TEXT_BOX.y),
@@ -1041,6 +1047,12 @@ function CardArt.draw(parent, g, opts)
 	local statUnderline = frame(root, "Stat underline", UDim2.fromOffset(10, 132), UDim2.fromOffset(76, 2), rank.colour)
 	statUnderline.BackgroundTransparency = 0.4
 	statUnderline.ZIndex = 4
+	local statUnderlineCapLeft = frame(root, "Stat underline cap left", UDim2.fromOffset(9, 131), UDim2.fromOffset(1, 4), FRAME_RIM)
+	statUnderlineCapLeft.BackgroundTransparency = 0.5
+	statUnderlineCapLeft.ZIndex = 5
+	local statUnderlineCapRight = frame(root, "Stat underline cap right", UDim2.fromOffset(86, 131), UDim2.fromOffset(1, 4), FRAME_RIM)
+	statUnderlineCapRight.BackgroundTransparency = 0.5
+	statUnderlineCapRight.ZIndex = 5
 	local statPlate = frame(root, "Stat plate", UDim2.fromOffset(11, 122), UDim2.fromOffset(74, 11), INK)
 	statPlate.BackgroundTransparency = 0.4
 	statPlate.ZIndex = 4
@@ -1726,6 +1738,12 @@ function CardArt.page(parent, g, opts)
 	local sentenceAccent = frame(page, "Description accent", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.88, 0.008), rank.colour)
 	sentenceAccent.BackgroundTransparency = 0.55
 	sentenceAccent.ZIndex = 3
+	local sentenceAccentCapLeft = frame(page, "Description accent cap left", UDim2.fromScale(0.057, 0.336), UDim2.fromScale(0.006, 0.016), FRAME_RIM)
+	sentenceAccentCapLeft.BackgroundTransparency = 0.5
+	sentenceAccentCapLeft.ZIndex = 4
+	local sentenceAccentCapRight = frame(page, "Description accent cap right", UDim2.fromScale(0.937, 0.336), UDim2.fromScale(0.006, 0.016), FRAME_RIM)
+	sentenceAccentCapRight.BackgroundTransparency = 0.5
+	sentenceAccentCapRight.ZIndex = 4
 	local descriptionStrap = frame(page, "Description strap", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.03, 0.38), rank.colour)
 	descriptionStrap.BackgroundTransparency = 0.4
 	descriptionStrap.ZIndex = 4

@@ -243,6 +243,10 @@ for i, row in ipairs(PickaxeLadder.rows) do
 	if type(row) ~= "table" then
 		continue
 	end
+	-- Pass 54 round 02: a non-string ladder key must not index PROFILES at module load.
+	if type(row.key) ~= "string" then
+		row.key = ""
+	end
 	local k = if #PickaxeLadder.rows > 1 then (i - 1) / (#PickaxeLadder.rows - 1) else 1
 	-- Pass 52 round 03: malformed glow channels must not error Color3.fromRGB.
 	local glow = row.glow
