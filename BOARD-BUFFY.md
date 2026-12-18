@@ -104,6 +104,10 @@ TEST ONLY; 0 Studio Play frames.
 
 Pass 30 close: 20 TEST ONLY rounds, commit hashes in ledger and doc, proofs under captures/pickaxe-audit-pass30; tests failed first then passed.
 Focused pass 30 20 OK; focused pickaxe 964 tests with 1 pre-existing pass8 round11 camShake pin; full suite 5041 tests 8 failures outside/known; 0 Studio Play frames.
+**claim holds; world pass 9 round 6: GearPanel applyState drops girls with non-finite stats (TEST ONLY)**
+
+scripts/test/test_world_pass9_round06.py failed first, then passed after the fix; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 ### [2026-12-18 02:12] FROM: BUCK
 

@@ -47,3 +47,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round05.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: pass 9 round 5 fault in `HudClient.luau` not covered by passes 1 to 8.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - GearPanel applyState drops girls with non-finite stats
+
+- **Fault / gap:** GearPanel applyState accepted girls whose health, charge or dustPerHit was NaN or infinite, so the detail row printed nan or inf and the stat math went bad.
+- **Fix:** applyState now requires finite health, charge and dustPerHit before adding a girl, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round06.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: GearPanel girl stat finite guard; passes 1 to 8 never checked health, charge or dustPerHit for finiteness.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
