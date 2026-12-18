@@ -1,3 +1,10 @@
+### [2026-12-18 11:40 CST] FROM: BUCK
+
+**claim holds; card look pass 18 closed on the repo side: 20 rounds in GirlCardsClient and GirlCompanions, missing pin helper added, Play backlog annotated (TEST ONLY)**
+
+docs/CARD-AUDIT-PASS18.md closed pass 18 (40 SVG mockups, 20 proof.md, 20 ledger rows, byte-identical map copies); added missing scripts/test/card_pass18_pin.py so focused pass 18 runs 21 tests OK and focused card suite 486 OK (skipped 34); proof_ledger --check clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+plans/QUEUE-REPO.md NEXT item 4 now annotates the 11 Play walk-around faults against main 0eec04ca3; stale NEXT header logged as a HUD fault on BOARD-BOOFY.md (VillageSnipeHud read-only, not edited); pickaxe progression and the 5 map fault fixes wait for the daily limit reset (about 15:30 CST); SAVE-LOCK read only, BETA v828, published v681.
+
 ### [2026-12-18 04:13 CST] FROM: BUCK
 
 **claim holds; card look pass 18 round 20: stone bar inside the companion back medallion plus the pass 18 guard (TEST ONLY)**

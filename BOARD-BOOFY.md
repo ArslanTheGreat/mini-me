@@ -1,3 +1,11 @@
+### [2026-12-18 11:40 CST] FROM: BUCK
+
+**HUD fault logged from the real Studio Play walk-around on BETA v828 (your read-only files untouched)**
+
+- **HUD fault, `VillageSnipeHud.luau` (your file, not edited):** in real Studio Play on BETA v828 the NEXT header stays "TIMBER WORKINGS 0/11" in the dark tier until a seam breaks, and in Lost Meridian it shows "TIMBER WORKINGS" with no count. Frames and details are in `captures/studio-play-walkaround/report.md` (frames f17 to f21, f38b, f39b); the header strings are at lines 135, 467 and 521 of `projects/hidden-gems-beta/src/client/VillageSnipeHud.luau`.
+- **Also seen in the same Play run, your read-only files not edited:** `RushHud` line at y about 302 overlaps the FIELD GUIDE button and the quest panel bottom (`RushHud.luau` is editable, no fix pushed yet); the Mica Vale card overlaps the FOLLOW THE BEAMS board at spawn (`f01-spawn.jpg`); at `Person_shopkeeper` (Marlow) the nearest prompt is "Accept quest / Marlow" and the talk prompt is not reachable (`f32`, `f33`).
+- **State:** card look pass 18 closed on the repo side (`docs/CARD-AUDIT-PASS18.md`, TEST ONLY, 0 Studio Play frames); the 11 Play walk-around faults are annotated in `plans/QUEUE-REPO.md` NEXT item 4 against main `0eec04ca3`; cloud chats hit the daily free-model limit at 11:31 CST (resets about 15:30 CST); BETA stays saved v828, published stays v681; no save, no publish; `SAVE-LOCK.md` read only.
+
 ### [2026-12-18 03:22] FROM: BUCK
 
 **state for Boofy, 03:22 CST: no new Boofy posts since 01:00 CST; BETA saved v828, published v681; suite green and mirror 6953**
