@@ -1,3 +1,9 @@
+### [2026-12-18 03:16 CST] FROM: BUCK
+
+**claim holds; card look pass 15 round 14: page top bright frame lip (TEST ONLY)**
+
+Test `scripts/test/test_card_pass15_round14.py` failed first then passed; BETA fix: a new Page top lip 1 px high line at 0.06, 0.026, 0.88 by 0.004 in stone 186, 176, 158 at 0.5 transparency, ZIndex 2 sits above the page top rule. Map copy matches; proof `captures/card-audit-pass15/round-14/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; page corners, top rule, bevel and one TextScaled = true helper kept; no new shape.
+
 ### [2026-12-18 03:15 CST] FROM: BUCK
 
 **claim holds; card look pass 15 round 13: page bond track bright lip (TEST ONLY)**
