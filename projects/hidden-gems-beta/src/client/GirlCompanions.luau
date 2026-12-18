@@ -436,7 +436,9 @@ end
 -- `-4.4` and further out put the lead card straight over the face from any front view. They trail now: right, a
 -- little high, and behind.
 local OFFSETS = {
-	[1] = CFrame.new(3.2, 3.4, 4.4),
+	-- Play walk-around fix: the lead Mica card sat at (3.2, 3.4, 4.4) and covered the FOLLOW THE
+	-- BEAMS board at spawn. It sits further right and lower now, clear of the board; cards stay on.
+	[1] = CFrame.new(5.6, 1.2, 4.4),
 	[2] = CFrame.new(4.4, 2.9, 6.6),
 	[3] = CFrame.new(5.6, 2.5, 8.2),
 }
