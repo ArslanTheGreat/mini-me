@@ -1531,6 +1531,9 @@ function CardArt.page(parent, g, opts)
 	local pagePillRailLeft = frame(pill, "Page pill rail left", UDim2.fromScale(0.05, 0.22), UDim2.fromScale(0.02, 0.58), FRAME_RIM)
 	pagePillRailLeft.BackgroundTransparency = 0.65
 	pagePillRailLeft.ZIndex = 4
+	local pagePillRailRight = frame(pill, "Page pill rail right", UDim2.fromScale(0.93, 0.22), UDim2.fromScale(0.02, 0.58), FRAME_RIM)
+	pagePillRailRight.BackgroundTransparency = 0.65
+	pagePillRailRight.ZIndex = 4
 	local pagePillEdge = frame(page, "Page pill edge", UDim2.fromScale(0.076, 0.222), UDim2.fromScale(0.006, 0.066), Color3.fromRGB(186, 176, 158))
 	pagePillEdge.BackgroundTransparency = 0.5
 	pagePillEdge.ZIndex = 5
