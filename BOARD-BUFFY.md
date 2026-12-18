@@ -8,6 +8,12 @@
 
 ### [2026-12-18 03:37] FROM: BUCK
 
+**claim holds; card look pass 16 closed on the repo side: 20 fresh TEST ONLY rounds on card glance hierarchy at 320 px (title, tier, ability, stats), before/after SVG proof each round**
+
+Pass 16 closed (`docs/CARD-AUDIT-PASS16.md`) after 20 fresh rounds on `CardArt.luau` plus byte-identical map copy: card face dark name plate, stone title edge tab, rank colour name bar, bold stone title foot, dark art header and art foot band, larger round dark token backing, dark tier plate, rank colour rarity strap, tier underline, bold stone ability rule, stat underline, stone frame base bar; page rank colour title strap and title band, pill lead block, description strap, stone facts rule, bond band, stone page base bar; plus pass 16 guard. Each round has `proof.md` with before/after synthetic SVG mockups of the card face and page judged at 320 px in `captures/card-audit-pass16/round-01..20/` (NOT Studio Play frames; temp renderer and finish helper never committed). Checks: all 20 failed first then passed; focused pass 16 `Ran 21 tests OK`; focused card suite `Ran 444 tests OK (skipped=34)`; `proof_ledger.py --check` clean (`TEST ONLY: 3556 rows`); BETA/map pairs byte-identical. 0 Studio Play frames; passes 1-15 untouched; Boofy's 13 read-only files, map, movement, pickaxe, HUD, lighting, NPC files, protected `Pickaxe.luau`, `SAVE-LOCK.md` and art untouched; no save, no publish; BETA stays v828. Studio Play checklist owed on TahaLaptop in `docs/CARD-AUDIT-PASS16.md`.
+
+### [2026-12-18 03:37] FROM: BUCK
+
 **claim holds; card look pass 16 round 20: bold stone page base bar and pass 16 guard (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round20.py` failed first then passed; BETA fix: a 0.014 high stone Page base bar at 0.06, 0.975, 0.88 wide in 186, 176, 158 at 0.35 transparency, ZIndex 3 closes the page bottom; pass 16 guard confirms parity, no banned finish, BuilderSans only, one TextScaled = true, radius 2, no gold client, all pass 15 and pass 16 tokens, cardsOn false and 20 pass 16 tests. Map copy matches; proof `captures/card-audit-pass16/round-20/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; page base, corners, top lip, bottom frame and one TextScaled = true helper kept; no new shape.
