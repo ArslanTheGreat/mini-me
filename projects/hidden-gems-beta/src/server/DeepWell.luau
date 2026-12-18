@@ -1063,10 +1063,18 @@ function DeepWell.start()
 		end)
 	end
 
+	-- Pass 29 round 16: guard the GetState invoker assignment inside pcall.
+	local okGetStateInvoke = pcall(function()
 	getState.OnServerInvoke = function(player)
 		return DeepWell.state(player)
 	end
+	end)
+	if not okGetStateInvoke then
+		warn("[DeepWell] GetState invoker failed")
+	end
 
+	-- Pass 29 round 17: guard the Pull invoker assignment inside pcall.
+	local okPullInvoke = pcall(function()
 	pull.OnServerInvoke = function(player, count)
 		local result = if count == 10 then DeepWell.pullMany(player, 10) else DeepWell.pull(player)
 		if result.ok and result.bulk then
@@ -1082,6 +1090,10 @@ function DeepWell.start()
 			reveal:FireClient(player, result)
 		end
 		return result
+	end
+	end)
+	if not okPullInvoke then
+		warn("[DeepWell] Pull invoker failed")
 	end
 
 	local function load(player: Player)
@@ -1127,13 +1139,19 @@ function DeepWell.start()
 	end
 
 	for _, player in ipairs(Players:GetPlayers()) do
-		task.spawn(load, player)
+		-- Pass 29 round 18: guard each player load spawn inside pcall.
+		pcall(function()
+			task.spawn(load, player)
+		end)
 	end
 	-- Pass 27 round 20: guard the PlayerAdded connection inside pcall.
 	local okPlayerAdded = pcall(function()
 	Players.PlayerAdded:Connect(function(player)
 		load(player)
-		open:FireClient(player, DeepWell.state(player))
+		-- Pass 29 round 19: guard the open send inside pcall.
+		pcall(function()
+			open:FireClient(player, DeepWell.state(player))
+		end)
 	end)
 	end)
 	-- Pass 27 round 20: guard the PlayerRemoving connection inside pcall.
@@ -1147,7 +1165,10 @@ function DeepWell.start()
 	end)
 	end)
 
-	spawnGirls()
+	-- Pass 29 round 20: guard the girl spawn call inside pcall.
+	pcall(function()
+		spawnGirls()
+	end)
 	-- the girls turn to players through People.stand now
 	-- periodic save, so a crash does not lose a pull
 	task.spawn(function()

@@ -19,8 +19,9 @@ class MapPass34Round19(unittest.TestCase):
     def test_look_classify_guard(self) -> None:
         for raw in pair("RusticLook"):
             block = raw[raw.index('local function classify(p)'):raw.index('local function paintTarget(inst)')]
-            self.assertIn('if typeof(p) ~= "Instance" then', block)
-            self.assertLess(block.index('if typeof(p) ~= "Instance" then'), block.index('local n = string.lower(p.Name)'), block)
+            # World pass 17 round 6: the guard also rejects a non-BasePart Instance in the same check.
+            self.assertIn('if typeof(p) ~= "Instance" or not p:IsA("BasePart") then', block)
+            self.assertLess(block.index('if typeof(p) ~= "Instance" or not p:IsA("BasePart") then'), block.index('local n = string.lower(p.Name)'), block)
             self.assertIn('return P.stoneGrey, M.Slate', block)
             self.assertLess(block.index('return P.stoneGrey, M.Slate'), block.index('local n = string.lower(p.Name)'), block)
 
