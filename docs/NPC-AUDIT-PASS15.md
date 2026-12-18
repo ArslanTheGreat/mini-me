@@ -39,4 +39,4 @@ highest NPC audit pass on newest main was pass 14 close `ff5c0536`).
 
 - **Fault / gap:** DeepWell.start checked `control == nil or control:IsA("BindableFunction")` inside a pcall and then only created the control when the pcall failed or the class was wrong. A missing control passed the check and the next line indexed nil, so start errored. Fix: Add `control == nil` to the creation branch so a missing control is created.
 - **Test:** `scripts/test/test_npc_pass15_round01.py` failed first on old source, then passed; focused checks green.
-- **Proof:** TEST ONLY, 0 Studio Play frames. Commit `PENDING`.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Commit `250a32f9`.
