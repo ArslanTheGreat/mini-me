@@ -1,0 +1,10 @@
+{
+ "pass": 23,
+ "round": 11,
+ "kind": "TEST ONLY",
+ "commit": "d2344b5e1",
+ "test": "scripts/test/test_world_pass23_round11.py",
+ "fix": {
+  "RusticLook.deck": "RusticLook.deck did size + Vector3.new with no guard, so a non-Vector3 size or bad parent errored. Now returns false unless cf, size and parent have valid types and cf and size are finite."
+ }
+}

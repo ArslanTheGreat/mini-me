@@ -1,0 +1,442 @@
+{
+  "play_probe": "Play ToolMeshes=5 starter:MeshPart:rbxassetid://135832411190704; steel:MeshPart:rbxassetid://135832411190704; titanium:MeshPart:rbxassetid://135832411190704; obsidian:MeshPart:rbxassetid://135832411190704; void:MeshPart:rbxassetid://135832411190704 root=4003.453125, 5.0546875, 807.4453125",
+  "tiers": [
+    {
+      "tier": 1,
+      "key": "wood",
+      "name": "Wood Pickaxe",
+      "output": [
+        "[Pick] Wood Pickaxe: mesh template ReplicatedStorage.ToolMeshes.starter",
+        "[ToolOwn] Mundane_Lion tools: pickaxe(wood) sack(timber) lantern(timber) spyglass(timber) shield(timber) bandage(timber), 1 retired",
+        "[Pick] Wood Pickaxe equipped: 3.30 x 0.28 x 2.23 studs, joint on Handle, track 0.67 s"
+      ],
+      "probe": "tier=1 tool=Wood Pickaxe Tier=wood HandleKind=mesh MeshTemplate=starter Handle=MeshPart Size=3.300 x 0.285 x 2.225 MeshId=rbxassetid://135832411190704 Material=Enum.Material.Plastic Color=0.737255, 0.603922, 0.439216 SA=yes ColorMap=rbxassetid://122650003477605",
+      "rest_camera": {
+        "position": [
+          3987.16,
+          0.147,
+          799.451
+        ],
+        "look_at": [
+          3987.095,
+          5.612,
+          800.51
+        ]
+      },
+      "rest": [
+        [
+          "captures\\studio-play-pickaxe-mesh\\wood-rest-1.jpg"
+        ],
+        [
+          174047
+        ]
+      ],
+      "swing_activate": "activated Wood Pickaxe",
+      "swing_camera": {
+        "position": [
+          3982.272,
+          8.718,
+          795.165
+        ],
+        "look_at": [
+          3988.202,
+          7.318,
+          799.628
+        ]
+      },
+      "swing": [
+        [
+          "captures\\studio-play-pickaxe-mesh\\wood-swing-1.jpg"
+        ],
+        [
+          505456
+        ]
+      ]
+    },
+    {
+      "tier": 2,
+      "key": "stone",
+      "name": "Stone Pickaxe",
+      "output": [
+        "[Pick] Stone Pickaxe: mesh template ReplicatedStorage.ToolMeshes.starter",
+        "[ToolOwn] Mundane_Lion tools: pickaxe(stone) sack(timber) lantern(timber) spyglass(timber) shield(timber) bandage(timber), 1 retired",
+        "[Pick] Stone Pickaxe equipped: 3.30 x 0.28 x 2.23 studs, joint on Handle, track 0.67 s"
+      ],
+      "probe": "tier=2 tool=Stone Pickaxe Tier=stone HandleKind=mesh MeshTemplate=starter Handle=MeshPart Size=3.300 x 0.285 x 2.225 MeshId=rbxassetid://135832411190704 Material=Enum.Material.Plastic Color=0.580392, 0.596078, 0.588235 SA=yes ColorMap=rbxassetid://122650003477605",
+      "rest_camera": {
+        "position": [
+          3994.411,
+          7.802,
+          799.496
+        ],
+        "look_at": [
+          3989.135,
+          5.624,
+          799.671
+        ]
+      },
+      "rest": [
+        [
+          "captures\\studio-play-pickaxe-mesh\\stone-rest-1.jpg"
+        ],
+        [
+          494277
+        ]
+      ],
+      "swing_activate": "activated Stone Pickaxe",
+      "swing_camera": {
+        "position": [
+          3982.28,
+          8.657,
+          795.168
+        ],
+        "look_at": [
+          3988.209,
+          7.257,
+          799.631
+        ]
+      },
+      "swing": [
+        [
+          "captures\\studio-play-pickaxe-mesh\\stone-swing-1.jpg"
+        ],
+        [
+          509008
+        ]
+      ]
+    },
+    {
+      "tier": 3,
+      "key": "copper",
+      "name": "Copper Pickaxe",
+      "output": [
+        "[Pick] Copper Pickaxe: mesh template ReplicatedStorage.ToolMeshes.steel",
+        "[ToolOwn] Mundane_Lion tools: pickaxe(copper) sack(timber) lantern(timber) spyglass(timber) shield(timber) bandage(timber), 1 retired",
+        "[Pick] Copper Pickaxe equipped: 3.30 x 0.28 x 2.23 studs, joint on Handle, track 0.67 s"
+      ],
+      "probe": "tier=3 tool=Copper Pickaxe Tier=copper HandleKind=mesh MeshTemplate=steel Handle=MeshPart Size=3.300 x 0.285 x 2.225 MeshId=rbxassetid://135832411190704 Material=Enum.Material.Plastic Color=0.690196, 0.454902, 0.305882 SA=yes ColorMap=rbxassetid://122650003477605",
+      "rest_camera": {
+        "position": [
+          3994.192,
+          4.485,
+          798.496
+        ],
+        "look_at": [
+          3988.67,
+          5.344,
+          799.583
+        ]
+      },
+      "rest": [
+        [
+          "captures\\studio-play-pickaxe-mesh\\copper-rest-1.jpg"
+        ],
+        [
+          397327
+        ]
+      ],
+      "swing_activate": "activated Copper Pickaxe",
+      "swing_camera": {
+        "position": [
+          3982.282,
+          8.659,
+          795.168
+        ],
+        "look_at": [
+          3988.212,
+          7.259,
+          799.632
+        ]
+      },
+      "swing": [
+        [
+          "captures\\studio-play-pickaxe-mesh\\copper-swing-1.jpg"
+        ],
+        [
+          510567
+        ]
+      ]
+    },
+    {
+      "tier": 4,
+      "key": "iron",
+      "name": "Iron Pickaxe",
+      "output": [
+        "[Pick] Iron Pickaxe: mesh template ReplicatedStorage.ToolMeshes.steel",
+        "[ToolOwn] Mundane_Lion tools: pickaxe(iron) sack(timber) lantern(timber) spyglass(timber) shield(timber) bandage(timber), 1 retired",
+        "[Pick] Iron Pickaxe equipped: 3.30 x 0.28 x 2.23 studs, joint on Handle, track 0.67 s"
+      ],
+      "probe": "tier=4 tool=Iron Pickaxe Tier=iron HandleKind=mesh MeshTemplate=steel Handle=MeshPart Size=3.300 x 0.285 x 2.225 MeshId=rbxassetid://135832411190704 Material=Enum.Material.Plastic Color=0.556863, 0.580392, 0.596078 SA=yes ColorMap=rbxassetid://122650003477605",
+      "rest_camera": {
+        "position": [
+          3984.385,
+          5.056,
+          794.786
+        ],
+        "look_at": [
+          3987.498,
+          7.156,
+          799.007
+        ]
+      },
+      "rest": [
+        [
+          "captures\\studio-play-pickaxe-mesh\\iron-rest-1.jpg"
+        ],
+        [
+          367368
+        ]
+      ],
+      "swing_activate": "activated Iron Pickaxe",
+      "swing_camera": {
+        "position": [
+          3982.282,
+          8.63,
+          795.168
+        ],
+        "look_at": [
+          3988.212,
+          7.23,
+          799.632
+        ]
+      },
+      "swing": [
+        [
+          "captures\\studio-play-pickaxe-mesh\\iron-swing-1.jpg"
+        ],
+        [
+          512592
+        ]
+      ]
+    },
+    {
+      "tier": 5,
+      "key": "gold",
+      "name": "Gold Pickaxe",
+      "output": [
+        "[Pick] Gold Pickaxe: mesh template ReplicatedStorage.ToolMeshes.titanium",
+        "[ToolOwn] Mundane_Lion tools: pickaxe(gold) sack(timber) lantern(timber) spyglass(timber) shield(timber) bandage(timber), 1 retired",
+        "[Pick] Gold Pickaxe equipped: 3.30 x 0.28 x 2.23 studs, joint on Handle, track 0.67 s"
+      ],
+      "probe": "tier=5 tool=Gold Pickaxe Tier=gold HandleKind=mesh MeshTemplate=titanium Handle=MeshPart Size=3.300 x 0.285 x 2.225 MeshId=rbxassetid://135832411190704 Material=Enum.Material.Plastic Color=0.690196, 0.580392, 0.360784 SA=yes ColorMap=rbxassetid://122650003477605",
+      "rest_camera": {
+        "position": [
+          3994.417,
+          7.781,
+          799.497
+        ],
+        "look_at": [
+          3989.147,
+          5.592,
+          799.676
+        ]
+      },
+      "rest": [
+        [
+          "captures\\studio-play-pickaxe-mesh\\gold-rest-1.jpg"
+        ],
+        [
+          496136
+        ]
+      ],
+      "swing_activate": "activated Gold Pickaxe",
+      "swing_camera": {
+        "position": [
+          3982.282,
+          8.619,
+          795.168
+        ],
+        "look_at": [
+          3988.212,
+          7.219,
+          799.632
+        ]
+      },
+      "swing": [
+        [
+          "captures\\studio-play-pickaxe-mesh\\gold-swing-1.jpg"
+        ],
+        [
+          509931
+        ]
+      ]
+    },
+    {
+      "tier": 6,
+      "key": "crystal",
+      "name": "Crystal Pickaxe",
+      "output": [
+        "[Pick] Crystal Pickaxe: mesh template ReplicatedStorage.ToolMeshes.titanium",
+        "[ToolOwn] Mundane_Lion tools: pickaxe(crystal) sack(timber) lantern(timber) spyglass(timber) shield(timber) bandage(timber), 1 retired",
+        "[Pick] Crystal Pickaxe equipped: 3.30 x 0.28 x 2.23 studs, joint on Handle, track 0.67 s"
+      ],
+      "probe": "tier=6 tool=Crystal Pickaxe Tier=crystal HandleKind=mesh MeshTemplate=titanium Handle=MeshPart Size=3.300 x 0.285 x 2.225 MeshId=rbxassetid://135832411190704 Material=Enum.Material.Plastic Color=0.517647, 0.611765, 0.643137 SA=yes ColorMap=rbxassetid://122650003477605",
+      "rest_camera": {
+        "position": [
+          3994.192,
+          4.444,
+          798.601
+        ],
+        "look_at": [
+          3988.656,
+          5.309,
+          799.586
+        ]
+      },
+      "rest": [
+        [
+          "captures\\studio-play-pickaxe-mesh\\crystal-rest-1.jpg"
+        ],
+        [
+          396426
+        ]
+      ],
+      "swing_activate": "activated Crystal Pickaxe",
+      "swing_camera": {
+        "position": [
+          3982.282,
+          8.627,
+          795.168
+        ],
+        "look_at": [
+          3988.212,
+          7.227,
+          799.632
+        ]
+      },
+      "swing": [
+        [
+          "captures\\studio-play-pickaxe-mesh\\crystal-swing-1.jpg"
+        ],
+        [
+          511253
+        ]
+      ]
+    },
+    {
+      "tier": 7,
+      "key": "obsidian",
+      "name": "Obsidian Pickaxe",
+      "output": [
+        "[Pick] Obsidian Pickaxe: mesh template ReplicatedStorage.ToolMeshes.obsidian",
+        "[ToolOwn] Mundane_Lion tools: pickaxe(obsidian) sack(timber) lantern(timber) spyglass(timber) shield(timber) bandage(timber), 1 retired",
+        "[Pick] Obsidian Pickaxe equipped: 3.30 x 0.28 x 2.23 studs, joint on Handle, track 0.67 s"
+      ],
+      "probe": "tier=7 tool=Obsidian Pickaxe Tier=obsidian HandleKind=mesh MeshTemplate=obsidian Handle=MeshPart Size=3.300 x 0.285 x 2.225 MeshId=rbxassetid://135832411190704 Material=Enum.Material.Slate Color=0.211765, 0.227451, 0.25098 SA=no ColorMap=-",
+      "rest_camera": {
+        "position": [
+          3990.158,
+          0.801,
+          798.029
+        ],
+        "look_at": [
+          3987.574,
+          5.632,
+          799.043
+        ]
+      },
+      "rest": [
+        [
+          "captures\\studio-play-pickaxe-mesh\\obsidian-rest-1.jpg"
+        ],
+        [
+          208163
+        ]
+      ],
+      "swing_activate": "activated Obsidian Pickaxe",
+      "swing_camera": {
+        "position": [
+          3982.282,
+          8.688,
+          795.168
+        ],
+        "look_at": [
+          3988.212,
+          7.288,
+          799.632
+        ]
+      },
+      "swing": [
+        [
+          "captures\\studio-play-pickaxe-mesh\\obsidian-swing-1.jpg"
+        ],
+        [
+          509196
+        ]
+      ]
+    },
+    {
+      "tier": 8,
+      "key": "uranium",
+      "name": "Uranium Pickaxe",
+      "output": [
+        "[Pick] Uranium Pickaxe: mesh template ReplicatedStorage.ToolMeshes.void",
+        "[ToolOwn] Mundane_Lion tools: pickaxe(uranium) sack(timber) lantern(timber) spyglass(timber) shield(timber) bandage(timber), 1 retired",
+        "[Pick] Uranium Pickaxe equipped: 3.30 x 0.28 x 2.23 studs, joint on Handle, track 0.67 s"
+      ],
+      "probe": "tier=8 tool=Uranium Pickaxe Tier=uranium HandleKind=mesh MeshTemplate=void Handle=MeshPart Size=3.300 x 0.285 x 2.225 MeshId=rbxassetid://135832411190704 Material=Enum.Material.Slate Color=0.517647, 0.580392, 0.494118 SA=no ColorMap=-",
+      "rest_camera": {
+        "position": [
+          3994.392,
+          7.901,
+          799.408
+        ],
+        "look_at": [
+          3989.147,
+          5.652,
+          799.668
+        ]
+      },
+      "rest": [
+        [
+          "captures\\studio-play-pickaxe-mesh\\uranium-rest-1.jpg"
+        ],
+        [
+          495320
+        ]
+      ],
+      "swing_activate": "activated Uranium Pickaxe",
+      "swing_camera": {
+        "position": [
+          3982.282,
+          8.686,
+          795.168
+        ],
+        "look_at": [
+          3988.212,
+          7.286,
+          799.632
+        ]
+      },
+      "swing": [
+        [
+          "captures\\studio-play-pickaxe-mesh\\uranium-swing-1.jpg"
+        ],
+        [
+          511315
+        ]
+      ]
+    }
+  ],
+  "card": [
+    [
+      "captures\\studio-play-pickaxe-mesh\\card-default-1.jpg"
+    ],
+    [
+      517923
+    ]
+  ],
+  "talk": {
+    "open_check": "visible=true catcher=true who=TARN ASH line1=Mind the seams on the way down. line2=The well keeps its own counsel. line3= TalkOpen=true TalkText=Mind the seams on the way down. | The well keeps its own counsel. rect=1054,933,340,110",
+    "after_close": "visible=false catcher=false who= line1= line2= line3= TalkOpen=false TalkText= rect=1054,933,340,110",
+    "files": [
+      [
+        "captures\\studio-play-pickaxe-mesh\\talkbox-open-1.jpg"
+      ],
+      [
+        519627
+      ]
+    ],
+    "method": "real HG_Talk RemoteEvent FireClient with Tarn Ash PersonLine lines; prompt InputHoldBegin did not fire in scripted Play"
+  }
+}

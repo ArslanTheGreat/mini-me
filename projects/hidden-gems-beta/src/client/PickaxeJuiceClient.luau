@@ -778,7 +778,15 @@ local function clearLook()
 				end
 			end
 		end
+		-- Pass 56 round 01: a malformed spark list must not be walked by the look reset.
+		if type(p.sparks) ~= "table" then
+			p.sparks = {}
+		end
 		for _, slot in ipairs(p.sparks or {}) do
+			-- Pass 56 round 01: a malformed spark slot must not be indexed by the look reset.
+			if type(slot) ~= "table" then
+				continue
+			end
 			slot.token += 1
 			if slot.tween then
 				slot.tween:Cancel()
@@ -789,7 +797,21 @@ local function clearLook()
 				slot.part.CFrame = PARK
 			end
 		end
+		-- Pass 56 round 02: a malformed star list must not be walked by the look reset.
+		if type(p.stars) ~= "table" then
+			p.stars = {}
+		end
 		for _, slot in ipairs(p.stars or {}) do
+			-- Pass 56 round 02: a malformed star slot or tween/part list must not be read.
+			if type(slot) ~= "table" then
+				continue
+			end
+			if type(slot.tweens) ~= "table" then
+				slot.tweens = {}
+			end
+			if type(slot.parts) ~= "table" then
+				slot.parts = {}
+			end
 			slot.token += 1
 			for _, tween in ipairs(slot.tweens) do
 				pcall(function()
@@ -805,7 +827,18 @@ local function clearLook()
 				end
 			end
 		end
+		-- Pass 56 round 03: malformed dust lists must not be walked by the look reset.
+		if type(p.dust) ~= "table" then
+			p.dust = {}
+		end
+		if type(p.breakDust) ~= "table" then
+			p.breakDust = {}
+		end
 		for _, slot in ipairs(p.dust or {}) do
+			-- Pass 56 round 03: a malformed dust slot must not be indexed.
+			if type(slot) ~= "table" then
+				continue
+			end
 			slot.token += 1
 			if slot.tween then
 				slot.tween:Cancel()
@@ -817,6 +850,10 @@ local function clearLook()
 			end
 		end
 		for _, slot in ipairs(p.breakDust or {}) do
+			-- Pass 56 round 03: a malformed break dust slot must not be indexed.
+			if type(slot) ~= "table" then
+				continue
+			end
 			slot.token += 1
 			if slot.tween then
 				slot.tween:Cancel()
@@ -826,8 +863,16 @@ local function clearLook()
 				slot.part.Transparency = 1
 				slot.part.CFrame = PARK
 			end
+		end
+		-- Pass 56 round 04: a malformed ring list must not be walked by the look reset.
+		if type(p.rings) ~= "table" then
+			p.rings = {}
 		end
 		for _, slot in ipairs(p.rings or {}) do
+			-- Pass 56 round 04: a malformed ring slot must not be indexed by the look reset.
+			if type(slot) ~= "table" then
+				continue
+			end
 			slot.token += 1
 			if slot.tween then
 				slot.tween:Cancel()
@@ -838,7 +883,21 @@ local function clearLook()
 				slot.part.CFrame = PARK
 			end
 		end
+		-- Pass 56 round 05: a malformed crack list must not be walked by the look reset.
+		if type(p.cracks) ~= "table" then
+			p.cracks = {}
+		end
 		for _, slot in ipairs(p.cracks or {}) do
+			-- Pass 56 round 05: a malformed crack slot or tween/part list must not be read.
+			if type(slot) ~= "table" then
+				continue
+			end
+			if type(slot.tweens) ~= "table" then
+				slot.tweens = {}
+			end
+			if type(slot.parts) ~= "table" then
+				slot.parts = {}
+			end
 			slot.token += 1
 			for _, tween in ipairs(slot.tweens) do
 				pcall(function()
@@ -854,7 +913,15 @@ local function clearLook()
 				end
 			end
 		end
+		-- Pass 56 round 06: a malformed weak-spot list must not be walked by the look reset.
+		if type(p.weakSpots) ~= "table" then
+			p.weakSpots = {}
+		end
 		for _, slot in ipairs(p.weakSpots or {}) do
+			-- Pass 56 round 06: a malformed weak-spot slot must not be indexed by the look reset.
+			if type(slot) ~= "table" then
+				continue
+			end
 			slot.token += 1
 			if slot.tween then
 				slot.tween:Cancel()
@@ -2181,6 +2248,10 @@ local function showBannerNow(text: string)
 	end
 	bannerTween = TweenService:Create(banner, TweenInfo.new(0.18), { TextTransparency = 0, BackgroundTransparency = 0.12 })
 	bannerTween:Play()
+	-- Pass 56 round 08: a non-table CONFIG must not be indexed for banner seconds.
+	if type(CONFIG) ~= "table" then
+		CONFIG = {}
+	end
 	-- Pass 34 round 12: a non-number, non-string bannerSeconds must not be passed to tonumber.
 	if type(CONFIG.bannerSeconds) ~= "number" and type(CONFIG.bannerSeconds) ~= "string" then
 		CONFIG.bannerSeconds = nil
@@ -2253,6 +2324,11 @@ local function coreNear(at: Vector3)
 	end
 	local best, bestDistance = nil, 6
 	for inst in pairs(taggedCores) do
+		-- Pass 56 round 07: a non-Instance tagged core key must not be read for a parent or class.
+		if typeof(inst) ~= "Instance" then
+			taggedCores[inst] = nil
+			continue
+		end
 		if not inst.Parent then
 			taggedCores[inst] = nil
 		elseif inst.Name == "GemCore" and inst:IsA("BasePart") then

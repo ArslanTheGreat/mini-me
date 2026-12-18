@@ -52,7 +52,8 @@ local function pageFor(floor)
 	return page
 end
 
-for _, row in ipairs(GemkinPools.rows) do
+local rows = if type(GemkinPools.rows) == "table" then GemkinPools.rows else {}
+for _, row in ipairs(rows) do
 	local page = pageFor(row.floor)
 	local kind
 	for _, entry in ipairs(page.kinds) do

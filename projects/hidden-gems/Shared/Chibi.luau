@@ -33,6 +33,14 @@ local IRIS = {
 }
 
 local function part(parent, name, size, colour, cf, shape, material)
+	if typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or typeof(cf) ~= "CFrame"
+		or (shape ~= nil and typeof(shape) ~= "EnumItem") or (material ~= nil and typeof(material) ~= "EnumItem")
+		or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z
+		or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge
+		or cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z
+		or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Size = size
@@ -222,6 +230,9 @@ function Chibi.build(parent, girl, cf, scale, anchored)
 	if typeof(cf) ~= "CFrame" then
 		return nil
 	end
+	if type(girl.id) ~= "string" or girl.id == "" then
+		return nil
+	end
 	local s = if type(scale) == "number" and scale == scale and math.abs(scale) ~= math.huge and scale > 0 then scale else 1
 	local model = Instance.new("Model")
 	model.Name = "Chibi_" .. girl.id
@@ -233,7 +244,13 @@ function Chibi.build(parent, girl, cf, scale, anchored)
 
 	-- her own five colours: hair, cloth, skin, eye and the thin family trim
 	local skin = girl.skinColour or girl.skin
+	if typeof(skin) ~= "Color3" then
+		skin = Color3.fromRGB(232, 196, 168)
+	end
 	local cloth = girl.clothColour or girl.cloth
+	if typeof(cloth) ~= "Color3" then
+		cloth = Color3.fromRGB(186, 146, 84)
+	end
 	local trim = girl.trimColour or girl.familyColour or Color3.fromRGB(186, 146, 84)
 	local headSize = Chibi.HEAD * s
 	local bodyTop = 1.04 * s -- body runs from the feet to here, and the head sits on it

@@ -81,6 +81,9 @@ function CuttingHouse.rateFor(core, gradeBonus)
 	if not row then
 		return nil
 	end
+	if type(row) ~= "table" then
+		return nil
+	end
 	local shards = row[CuttingHouse.gradeNameFor(core, gradeBonus)]
 	if not shards then
 		return nil
@@ -370,7 +373,13 @@ function CuttingHouse.build(solidGroundY)
 	return holder
 end
 
+local started = false
+
 function CuttingHouse.start()
+	if started then
+		return
+	end
+	started = true
 	local y = 4
 	local ray = RaycastParams.new()
 	ray.FilterType = Enum.RaycastFilterType.Exclude
