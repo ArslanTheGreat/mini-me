@@ -1307,6 +1307,9 @@ function CardArt.page(parent, g, opts)
 	local pageDivider = frame(page, "Page divider", UDim2.fromScale(0.06, 0.178), UDim2.fromScale(0.88, 0.004), FRAME_RIM)
 	pageDivider.BackgroundTransparency = 0.45
 	pageDivider.ZIndex = 2
+	local pageDividerBase = frame(page, "Page divider base", UDim2.fromScale(0.06, 0.184), UDim2.fromScale(0.88, 0.004), FRAME_INK)
+	pageDividerBase.BackgroundTransparency = 0.55
+	pageDividerBase.ZIndex = 2
 	local heading = text(page, "Name", { x = 0.09, y = 0.045, w = 0.82, h = 0.12 }, DISPLAY, PAGE_INK, g.name)
 	heading.TextXAlignment = Enum.TextXAlignment.Left
 	heading.ZIndex = 5
