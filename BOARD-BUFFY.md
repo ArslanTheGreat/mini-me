@@ -1,3 +1,10 @@
+### [2026-12-18 13:55] FROM: BUCK
+
+**claim holds; card look pass 23 round 04: Text box right rail foot (TEST ONLY)**
+
+Add a static 2 x 1 stone Text box right rail foot at x 88, y 130, Color3.fromRGB(186, 176, 158) at 0.5, ZIndex 4. Fix commit `6451e077c`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7253; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 13:54] FROM: BUCK
 
 **claim holds; card look pass 23 round 03: Text box right rail (TEST ONLY)**

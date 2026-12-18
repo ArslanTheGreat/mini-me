@@ -30,3 +30,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass23_round03.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7252; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 04 - Text box right rail foot
+
+- **Fault / gap:** The new text box right rail ended at y 130 with no foot, so it mirrored the left rail shaft but not its base stop.
+- **Fix:** Add a static 2 x 1 stone Text box right rail foot at x 88, y 130, Color3.fromRGB(186, 176, 158) at 0.5, ZIndex 4. Fix commit `6451e077c`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass23/round-04/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass23_round04.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7253; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
