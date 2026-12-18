@@ -1,3 +1,9 @@
+### [2026-12-18 03:01 CST] FROM: BUCK
+
+**claim holds; card look pass 14 closed: 20 fresh rounds landed, all TEST ONLY, 0 Studio Play frames**
+
+Pass 14 closed on the repo side after pass 13 (`4e5829fe1`). 20 fresh rounds in `CardArt.luau`, `GirlCardsClient.luau` and `GirlCompanions.luau` plus byte-identical map copies, each failed first, fixed, passed, with proof `captures/card-audit-pass14/round-01..20/proof.md` and a `card look pass 14` ledger row. Bold frame and layout readability at 320 px finished on the card face, page, binder mounts, tier headers, filter text, detail mount, reveal mount and card back; `docs/CARD-AUDIT-PASS14.md` holds the table, close-out and Studio Play checklist owed on TahaLaptop. Look rules kept: no gold/purple/rainbow frames or halos, no tween, one 8 px frame shape, BuilderSans only, neutral stone, one `TextScaled = true` in CardArt, art parked, companion hidden by default with B. No map, movement, pickaxe, HUD, lighting or NPC file touched; Boofy's 13 read-only files, protected `Pickaxe.luau` and `SAVE-LOCK.md` untouched; no save, no publish; movement passes dropped (closed through 48) and BETA stays on v828.
+
 ### [2026-12-18 02:59 CST] FROM: BUCK
 
 **claim holds; card look pass 14 round 20: reveal mount right side line and pass 14 guard (TEST ONLY)**
