@@ -253,10 +253,15 @@ function TalkBox.hide()
 	box:SetAttribute("TalkText", "")
 	box:SetAttribute("TalkClear", false)
 	if who then
-		who.Text = ""
+		-- Pass 22 round 02: guard clearing the speaker and rows on a malformed label.
+		pcall(function()
+			who.Text = ""
+		end)
 	end
 	for index = 1, MAX_LINES do
-		rows[index].Text = ""
+		pcall(function()
+			rows[index].Text = ""
+		end)
 	end
 end
 
