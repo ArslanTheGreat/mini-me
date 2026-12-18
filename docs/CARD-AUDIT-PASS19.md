@@ -125,3 +125,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-15/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass19_round15.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - Grid tap valid id guard
+
+- **Fault / gap:** A grid card tap callback could send a table or non-finite girl id to SetParty and openDetail.
+- **Fix:** Return early from the grid card tap callback when girl.id is not a string or finite number. Fix commit `e4a163d79`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-16/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round16.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
