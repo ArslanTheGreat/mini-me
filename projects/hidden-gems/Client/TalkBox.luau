@@ -562,7 +562,14 @@ local function bindRemote(event)
 end
 
 local function watch()
-	local live = ReplicatedStorage:FindFirstChild("HG_Talk")
+	-- Pass 22 round 07: guard the live remote lookup inside pcall.
+	local okFind, live = pcall(function()
+		local live = ReplicatedStorage:FindFirstChild("HG_Talk")
+		return live
+	end)
+	if not okFind then
+		live = nil
+	end
 	-- Pass 16 round 13: guard the live remote IsA inside pcall.
 	local okLive, isLive = pcall(function()
 		return live:IsA("RemoteEvent")
