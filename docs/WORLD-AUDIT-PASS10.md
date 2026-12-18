@@ -151,3 +151,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round18.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: non-string name in MoodLight words; Light pass 2 round 14 guarded non-instance entries and tone() only.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - WorldPaint and RusticLook restore the dimmed window glass palette
+
+- **Fault / gap:** Light pass 2 round 8 dimmed window, pane and glass parts from 132,168,156 (luma 0.63, above the 0.60 world-part cap) to 112,142,132 (luma 0.53) in WorldPaint and RusticLook, but main had the bright glass back, so every town window was a hot pane again.
+- **Fix:** Restored `Color3.fromRGB(112, 142, 132)` for the glass rule in both files and the WorldPaint `PALETTE_LIST` entry, in BETA and the map copies; all copies byte-identical.
+- **Test:** `scripts/test/test_world_pass10_round19.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: regression check restoring Light pass 2 round 8 palette on main; world passes 1-9 never checked glass luma.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
