@@ -189,6 +189,7 @@ local function drawEdge()
 		if string.match(slotId, "%S") == nil then
 			slot.Name = "Slot" .. " ?"
 		end
+		slot.Name = string.gsub(slot.Name, "%c+", " ")
 		-- margin from the edge, gap between the cards: two never touch and never clip
 		slot.AnchorPoint = Vector2.new(1, 0)
 		slot.Position = UDim2.new(1, 0, 0, 20 + (i - 1) * (CardArt.H + 10))
@@ -250,6 +251,15 @@ local function drawEdge()
 		edgeMountFoot.BorderSizePixel = 0
 		edgeMountFoot.ZIndex = 1
 		edgeMountFoot.Parent = edgeMount
+		local edgeMountFootLine = Instance.new("Frame")
+		edgeMountFootLine.Name = "Edge mount foot line"
+		edgeMountFootLine.Position = UDim2.new(0, 4, 1, -4)
+		edgeMountFootLine.Size = UDim2.new(1, -8, 0, 1)
+		edgeMountFootLine.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+		edgeMountFootLine.BackgroundTransparency = 0.75
+		edgeMountFootLine.BorderSizePixel = 0
+		edgeMountFootLine.ZIndex = 1
+		edgeMountFootLine.Parent = edgeMount
 		local edgeMountLeft = Instance.new("Frame")
 		edgeMountLeft.Name = "Edge mount side left"
 		edgeMountLeft.Position = UDim2.new(0, 1, 0, 2)
@@ -820,6 +830,15 @@ detailMountLip.BackgroundTransparency = 0.45
 detailMountLip.BorderSizePixel = 0
 detailMountLip.ZIndex = 38
 detailMountLip.Parent = detailMount
+local detailMountRail = Instance.new("Frame")
+detailMountRail.Name = "Detail mount rail top"
+detailMountRail.Position = UDim2.fromOffset(10, 3)
+detailMountRail.Size = UDim2.new(1, -20, 0, 1)
+detailMountRail.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailMountRail.BackgroundTransparency = 0.75
+detailMountRail.BorderSizePixel = 0
+detailMountRail.ZIndex = 38
+detailMountRail.Parent = detailMount
 local detailMountBase = Instance.new("Frame")
 detailMountBase.Name = "Detail mount base"
 detailMountBase.Position = UDim2.new(0, 2, 1, -2)
@@ -1009,6 +1028,11 @@ function drawPageNow()
 	end
 	for id in pairs(byId) do
 		if type(id) == "number" and (id ~= id or id == math.huge or id == -math.huge) then
+			byId[id] = nil
+		end
+	end
+	for id, _ in pairs(byId) do
+		if type(id) ~= "string" and type(id) ~= "number" then
 			byId[id] = nil
 		end
 	end
@@ -1441,6 +1465,15 @@ cinemaNameEdge.BackgroundTransparency = 0.45
 cinemaNameEdge.BorderSizePixel = 0
 cinemaNameEdge.ZIndex = 41
 cinemaNameEdge.Parent = cinema
+local cinemaNameEdgeRight = Instance.new("Frame")
+cinemaNameEdgeRight.Name = "Reveal name edge right"
+cinemaNameEdgeRight.Position = UDim2.new(1, -14, 1, -116)
+cinemaNameEdgeRight.Size = UDim2.new(0, 2, 0, 78)
+cinemaNameEdgeRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+cinemaNameEdgeRight.BackgroundTransparency = 0.45
+cinemaNameEdgeRight.BorderSizePixel = 0
+cinemaNameEdgeRight.ZIndex = 41
+cinemaNameEdgeRight.Parent = cinema
 
 local cinemaLine = Instance.new("TextLabel")
 cinemaLine.BackgroundTransparency = 1

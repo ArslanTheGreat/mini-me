@@ -770,6 +770,12 @@ function CardArt.draw(parent, g, opts)
 	local namePlateBase = frame(root, "Name plate base", UDim2.fromOffset(10, 34), UDim2.fromOffset(76, 1), FRAME_INK)
 	namePlateBase.BackgroundTransparency = 0.5
 	namePlateBase.ZIndex = 4
+	local namePlateLeft = frame(root, "Name plate left", UDim2.fromOffset(10, 12), UDim2.fromOffset(1, 21), FRAME_RIM)
+	namePlateLeft.BackgroundTransparency = 0.65
+	namePlateLeft.ZIndex = 4
+	local namePlateRight = frame(root, "Name plate right", UDim2.fromOffset(85, 12), UDim2.fromOffset(1, 21), FRAME_RIM)
+	namePlateRight.BackgroundTransparency = 0.65
+	namePlateRight.ZIndex = 4
 	local titleEdge = frame(root, "Title edge", UDim2.fromOffset(7, 9), UDim2.fromOffset(3, 26), Color3.fromRGB(186, 176, 158))
 	titleEdge.BackgroundTransparency = 0.25
 	titleEdge.ZIndex = 3
@@ -820,6 +826,12 @@ function CardArt.draw(parent, g, opts)
 	local artInsetRight = frame(art, "Art inset right", UDim2.fromOffset(80, 3), UDim2.fromOffset(1, 44), FRAME_RIM)
 	artInsetRight.BackgroundTransparency = 0.65
 	artInsetRight.ZIndex = 4
+	local artInsetTop = frame(art, "Art inset top", UDim2.fromOffset(3, 3), UDim2.fromOffset(78, 1), FRAME_RIM)
+	artInsetTop.BackgroundTransparency = 0.65
+	artInsetTop.ZIndex = 4
+	local artInsetBottom = frame(art, "Art inset bottom", UDim2.fromOffset(3, 46), UDim2.fromOffset(78, 1), FRAME_RIM)
+	artInsetBottom.BackgroundTransparency = 0.65
+	artInsetBottom.ZIndex = 4
 	local artInsetLine = Instance.new("UIStroke")
 	artInsetLine.Name = "Art inset line"
 	artInsetLine.Color = FRAME_RIM
@@ -933,6 +945,9 @@ function CardArt.draw(parent, g, opts)
 	local textBoxSide = frame(root, "Text box side", UDim2.fromOffset(8, 108), UDim2.fromOffset(1, 24), FRAME_RIM)
 	textBoxSide.BackgroundTransparency = 0.55
 	textBoxSide.ZIndex = 4
+	local textBoxRight = frame(root, "Text box right", UDim2.fromOffset(87, 108), UDim2.fromOffset(1, 24), FRAME_RIM)
+	textBoxRight.BackgroundTransparency = 0.55
+	textBoxRight.ZIndex = 4
 	local textBoxRail = frame(root, "Text box rail", UDim2.fromOffset(7, 110), UDim2.fromOffset(2, 20), Color3.fromRGB(186, 176, 158))
 	textBoxRail.BackgroundTransparency = 0.5
 	textBoxRail.ZIndex = 4
@@ -1088,6 +1103,9 @@ function CardArt.draw(parent, g, opts)
 	local rankTick = frame(root, "Rank tick", UDim2.fromOffset(69, 94), UDim2.fromOffset(1, 8), FRAME_RIM)
 	rankTick.BackgroundTransparency = 0.4
 	rankTick.ZIndex = 4
+	local rarityDivider = frame(root, "Rarity divider", UDim2.fromOffset(68, 94), UDim2.fromOffset(1, 8), FRAME_INK)
+	rarityDivider.BackgroundTransparency = 0.55
+	rarityDivider.ZIndex = 4
 	local rankBadge = line(root, "Rank", CardArt.RANK_BADGE.x, CardArt.RANK_BADGE.y, CardArt.RANK_BADGE.w, CardArt.RANK_BADGE.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)
 	rankBadge.ZIndex = 5
@@ -1262,6 +1280,12 @@ function CardArt.page(parent, g, opts)
 	local pageTopLip = frame(page, "Page top lip", UDim2.fromScale(0.06, 0.026), UDim2.fromScale(0.88, 0.004), Color3.fromRGB(186, 176, 158))
 	pageTopLip.BackgroundTransparency = 0.5
 	pageTopLip.ZIndex = 2
+	local pageSideLeft = frame(page, "Page side left", UDim2.fromScale(0.02, 0.06), UDim2.fromScale(0.004, 0.88), FRAME_RIM)
+	pageSideLeft.BackgroundTransparency = 0.65
+	pageSideLeft.ZIndex = 2
+	local pageSideRight = frame(page, "Page side right", UDim2.fromScale(0.976, 0.06), UDim2.fromScale(0.004, 0.88), FRAME_RIM)
+	pageSideRight.BackgroundTransparency = 0.65
+	pageSideRight.ZIndex = 2
 
 	local band = frame(page, "Page band", UDim2.fromScale(0.02, 0.04), UDim2.fromScale(0.025, 0.92), rank.colour)
 	band.ZIndex = 3
@@ -1310,6 +1334,12 @@ function CardArt.page(parent, g, opts)
 	local pageDividerBase = frame(page, "Page divider base", UDim2.fromScale(0.06, 0.184), UDim2.fromScale(0.88, 0.004), FRAME_INK)
 	pageDividerBase.BackgroundTransparency = 0.55
 	pageDividerBase.ZIndex = 2
+	local pageDividerLeft = frame(page, "Page divider left", UDim2.fromScale(0.06, 0.178), UDim2.fromScale(0.004, 0.010), FRAME_RIM)
+	pageDividerLeft.BackgroundTransparency = 0.5
+	pageDividerLeft.ZIndex = 3
+	local pageDividerRight = frame(page, "Page divider right", UDim2.fromScale(0.936, 0.178), UDim2.fromScale(0.004, 0.010), FRAME_RIM)
+	pageDividerRight.BackgroundTransparency = 0.5
+	pageDividerRight.ZIndex = 3
 	local heading = text(page, "Name", { x = 0.09, y = 0.045, w = 0.82, h = 0.12 }, DISPLAY, PAGE_INK, g.name)
 	heading.TextXAlignment = Enum.TextXAlignment.Left
 	heading.ZIndex = 5
@@ -1325,6 +1355,7 @@ function CardArt.page(parent, g, opts)
 			heading.Text = headingFallback
 		end
 	end
+	heading.Text = string.gsub(heading.Text, "%c+", " ")
 
 	if string.match(heading.Text, "%S") == nil then
 		heading.Text = "?"
@@ -1411,6 +1442,9 @@ function CardArt.page(parent, g, opts)
 	local sentenceFoot = frame(sentenceBox, "Description foot", UDim2.fromScale(0.04, 0.94), UDim2.fromScale(0.92, 0.04), FRAME_RIM)
 	sentenceFoot.BackgroundTransparency = 0.6
 	sentenceFoot.ZIndex = 2
+	local sentenceFootInner = frame(sentenceBox, "Description foot inner", UDim2.fromScale(0.04, 0.92), UDim2.fromScale(0.92, 0.02), FRAME_INK)
+	sentenceFootInner.BackgroundTransparency = 0.55
+	sentenceFootInner.ZIndex = 3
 	local sentenceSide = frame(sentenceBox, "Description side", UDim2.fromScale(0.04, 0.12), UDim2.fromScale(0.015, 0.76), FRAME_RIM)
 	sentenceSide.BackgroundTransparency = 0.55
 	sentenceSide.ZIndex = 2
@@ -1468,6 +1502,22 @@ function CardArt.page(parent, g, opts)
 	local factsPlate = frame(page, "Facts plate", UDim2.fromScale(0.08, 0.755), UDim2.fromScale(0.84, 0.10), INK)
 	factsPlate.BackgroundTransparency = 0.4
 	factsPlate.ZIndex = 4
+	if type(g.family) ~= "string" or type(g.role) ~= "string" or type(g.rarity) ~= "string" then
+		local safeFactsRow = {}
+		for key, value in pairs(g) do
+			safeFactsRow[key] = value
+		end
+		if type(safeFactsRow.family) ~= "string" then
+			safeFactsRow.family = ""
+		end
+		if type(safeFactsRow.role) ~= "string" then
+			safeFactsRow.role = ""
+		end
+		if type(safeFactsRow.rarity) ~= "string" then
+			safeFactsRow.rarity = "Rough"
+		end
+		g = safeFactsRow
+	end
 	local facts = text(page, "Facts", { x = 0.09, y = 0.765, w = 0.82, h = 0.08 }, Enum.Font.BuilderSans, rank.colour,
 		string.format("%s gem   -   %s trade   -   %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left
@@ -1502,6 +1552,12 @@ function CardArt.page(parent, g, opts)
 	local bondTrackLip = frame(bondTrack, "Bond track lip", UDim2.fromScale(0.02, 0.18), UDim2.fromScale(0.96, 0.28), Color3.fromRGB(186, 176, 158))
 	bondTrackLip.BackgroundTransparency = 0.65
 	bondTrackLip.ZIndex = 4
+	local bondTrackLeft = frame(bondTrack, "Bond track left", UDim2.fromScale(0.02, 0.18), UDim2.fromScale(0.02, 0.64), FRAME_RIM)
+	bondTrackLeft.BackgroundTransparency = 0.6
+	bondTrackLeft.ZIndex = 4
+	local bondTrackRight = frame(bondTrack, "Bond track right", UDim2.fromScale(0.96, 0.18), UDim2.fromScale(0.02, 0.64), FRAME_RIM)
+	bondTrackRight.BackgroundTransparency = 0.6
+	bondTrackRight.ZIndex = 4
 	local bondTrackBase = frame(bondTrack, "Bond track base", UDim2.fromScale(0.02, 0.78), UDim2.fromScale(0.96, 0.1), FRAME_INK)
 	bondTrackBase.BackgroundTransparency = 0.55
 	bondTrackBase.ZIndex = 4

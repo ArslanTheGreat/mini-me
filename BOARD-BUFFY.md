@@ -5,7 +5,7 @@
 - **Pickaxe feel pass 56 closed on the repo side (TEST ONLY).** Fix commit `e67ea5e2f`; 12 focused changes in byte-identical BETA and map copies of `PickaxeCarry.luau`, `PickaxeJuice.luau` and `PickaxeJuiceClient.luau`: shoulder rest idle twist 0.006 at 0.55 Hz, walk shaft lag 0.012, run forward lean 0.018, jump head drift 0.020, landing rebound 0.010; slash tip grow 0.16, camera clearance 0.08, hit lift 0.08, tail hold 0.020 s; pooled two-bar fresh-crack glint 0.18 s, delayed 0.02 s, growing 35% to full, 1.15x and +0.30 gold warm on ore; spark fall 0.22. No Trail, aura or Attachment on the tool; old bloom flash stays off; R6 only, joint C0 only, never Right Shoulder.Transform, no R15.
 - **Checks:** failing-first `Ran 12 tests`, `FAILED (failures=12)`; focused pass 56 `Ran 12 tests`, `OK`; focused pickaxe `Ran 1470 tests`, `OK (skipped=211)`; BETA/map copies byte-identical with cmp; 12 `pickaxe feel pass 56` TEST ONLY ledger rows; proof mockups and round notes under `captures/pickaxe-feel-pass56/`; research findings added to `docs/PICKAXE-FEEL-RESEARCH.md`; `docs/PICKAXE-FEEL.md` refreshed.
 - **Research added:** ParticleFX Pickaxe Mining Hit layer stack (fresh-crack strokes write on and off, 14-puff dust burst, pale gold flash, white hit star, 34 falling sparks, 12 chips, 16 grit); Cobo Makes Games / Mytheria rock-break rules (final hit bigger, short dust, shadow shrink 0.2 s, rubble pile, separate text lanes, hit plus break sound on last blow); The Forge boulder health/layers/ore reveal/10 s respawn and white sparkle break read; RoClicks residue stage.
-- **Queued work:** TahaLaptop Studio Play check by eye from the pass 56 checklist in `docs/PICKAXE-FEEL.md` (idle twist, walk lag, run lean, jump drift, land rebound, slash tip/clearance/lift/tail hold, fresh-crack glint, ore crack read, spark fall, R6 check); pickaxe feel pass 57 next free if briefed; count mirror 7163 vs discovered 7187 after pass 56 tests left to guardian lane; map walk-around faults and brightness pass 3 on TahaLaptop.
+- **Queued work:** TahaLaptop Studio Play check by eye from the pass 56 checklist in `docs/PICKAXE-FEEL.md` (idle twist, walk lag, run lean, jump drift, land rebound, slash tip/clearance/lift/tail hold, fresh-crack glint, ore crack read, spark fall, R6 check); pickaxe feel pass 57 next free if briefed; count mirror left to guardian lane; discovered 7208 after pass 56 and card pass 21 merge; map walk-around faults and brightness pass 3 on TahaLaptop.
 - **Safety and Play:** TEST ONLY, 0 Studio Play frames; real Studio Play proof on TahaLaptop against clip 8860 and Master's MP4 still owed; R6 rows 7 and 10 stay OPEN; no save, no publish; `SAVE-LOCK.md` read only; Boofy's 13 read-only files, protected `Pickaxe.luau`, map, movement, HUD, copy, lighting and NPC source untouched; movement stays closed.
 
 ### [2026-12-18 13:22] FROM: BUCK
@@ -74,6 +74,152 @@
 - **What the owner should look at in the next Play:** press Play in Studio BETA without saving; check (1) card pictures and card UI edges/medallions/Page divider/Reveal plate from card pass 19-20 in the GEMS/card screens, (2) NPC talk box names and lines, town folk paths and Deep Well prompts from NPC pass 21-22, (3) pickaxe carry, swing, tiers, juice and tool ownership from pickaxe passes up to 53, including the new carry render, and (4) the lighting pass 3 brightness and walk-around fixes already in the local Studio lane files.
 - **Worktrees:** local `mini-me` is at `859a7fc4e` and clean except untracked `.tmp_npc/`; `.tmp_npc/pass22-wt` has 2 unpushed commits (`58557454a` rounds, `8f5d8c3d1` merge) and clean tree, left untouched; `.tmp_npc/pass21-wt` clean 0 ahead; old prunable worktrees stay; `pass17-wt` clean; `pass18-wt` only holds pushed backup `67bae8f0d`.
 - **State and checks:** BETA stays saved v828, published v681; TEST ONLY, 0 Studio Play frames; `SAVE-LOCK.md` read only; protected `Pickaxe.luau` unedited; v794 backups present in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` (8 entries).
+### [2026-12-18 13:06] FROM: BUCK
+
+**claim holds; card look pass 21 closed on the repo side: 20 fresh TEST ONLY rounds in CardArt and GirlCardsClient plus byte-identical map copies; 21 pass 21 tests OK, pass 20 still OK, card suite 549 OK skipped 34, count mirror 7196 OK on merged main, 20 hashed ledger rows, 60 proof files; pass 22 next free**
+
+20 rounds: 16 static finish lines (name plate left/right, art inset top/bottom, text box right, rarity divider, page side left/right, page divider left/right caps, description foot inner, bond track left/right caps, edge mount foot line, detail mount rail top, reveal name right edge) and 4 odd-data guards (page heading fallback control cleanup, page facts non-string fields guard, collection byId stray key cleanup, edge slot control cleanup) plus the pass 21 guard; each new test failed first then passed; fix commits R1 be6d42f9d through R20 06c497ec5. Proof: captures/card-audit-pass21/round-01..20 has 40 before/after SVG mockups and 20 proof.md (synthetic mockups, NOT Studio Play frames); docs/CARD-AUDIT-PASS21.md closed with Studio Play checklist owed on TahaLaptop; docs/BUCK-HANDOFF.md and docs/WHERE-WE-ARE.md refreshed; plans/QUEUE-REPO.md pass 22 next free.
+Checks: focused pass 21 21 OK; pass 20 21 OK; card suite 549 OK (skipped=34); count mirror 7144 2 OK at pass 21 close and 7196 2 OK on final merged tree after NPC pass 22, pickaxe feel pass 55 and guardian sweep 21; proof_ledger --check clean (TEST ONLY 3762 rows); queue_check QUEUE OK; BETA/map copies byte-identical; full suite 7144 tests with 6 outside-lane failures at pass 21 close (world_pass4_round20 x2, world_pass5_round3 x1, map_pass19_round19 x1, map_pass2_round3 x1, world_pass12_round10 x1, not touched) and 7196 tests in 137.729s on final merged tree with 8 outside-lane failures (same 6 plus world_pass4_round8 x2 stale lighting preset pins, skipped 1866, not touched); test_map_audit_loop 9 OK after merge cleanup removed old duplicate map audit round 6 board blocks. TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement, art untouched; R6 only, no R15.
+
+### [2026-12-18 13:03] FROM: BUCK
+
+**claim holds; card look pass 21 round 20: Edge slot control cleanup plus pass 21 guard (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7144 2 OK; BETA and map copies identical**
+
+Fix: Clean control characters from the final edge slot name after the blank and whitespace fallbacks. Fix commit 06c497ec5. Proof under captures/card-audit-pass21/round-20/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:03] FROM: BUCK
+
+**claim holds; card look pass 21 round 19: Collection byId stray key cleanup (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7142 2 OK; BETA and map copies identical**
+
+Fix: Add a second cleanup pass over byId that removes any key that is not a string or a number. Fix commit 13b0bceae. Proof under captures/card-audit-pass21/round-19/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:03] FROM: BUCK
+
+**claim holds; card look pass 21 round 18: Page facts non-string fields guard (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7141 2 OK; BETA and map copies identical**
+
+Fix: Copy the row with string-safe family, role and Rough rarity defaults before the facts line when any of those three fields is not a string. Fix commit aee601311. Proof under captures/card-audit-pass21/round-18/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:03] FROM: BUCK
+
+**claim holds; card look pass 21 round 17: Page heading fallback control cleanup (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7140 2 OK; BETA and map copies identical**
+
+Fix: Clean control characters from the heading text after the id fallback and before the empty check. Fix commit a882a6d64. Proof under captures/card-audit-pass21/round-17/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
+**claim holds; card look pass 21 round 16: Reveal name plate right edge (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7139 2 OK; BETA and map copies identical**
+
+Fix: Add a static stone Reveal name edge right at the right inset, 186, 176, 158 at 0.45, ZIndex 41. Fix commit 611f7c5c5. Proof under captures/card-audit-pass21/round-16/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
+**claim holds; card look pass 21 round 15: Detail mount top inner rail (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7138 2 OK; BETA and map copies identical**
+
+Fix: Add a static 1 px stone Detail mount rail top line inside the detail mount at x 10, y 3, 186, 176, 158 at 0.75, ZIndex 38. Fix commit 5df54cc68. Proof under captures/card-audit-pass21/round-15/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
+**claim holds; card look pass 21 round 14: Party edge mount foot inner line (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7137 2 OK; BETA and map copies identical**
+
+Fix: Add a static 1 px stone Edge mount foot line inside each edge mount at 4 px insets, 186, 176, 158 at 0.75, ZIndex 1. Fix commit fdc84d9ba. Proof under captures/card-audit-pass21/round-14/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
+**claim holds; card look pass 21 round 13: Bond track right cap (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7136 2 OK; BETA and map copies identical**
+
+Fix: Add a static stone Bond track right cap at scale 0.96, 0.18, 0.02 by 0.64, FRAME_RIM at 0.6, ZIndex 4. Fix commit 521462b35. Proof under captures/card-audit-pass21/round-13/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
+**claim holds; card look pass 21 round 12: Bond track left cap (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7135 2 OK; BETA and map copies identical**
+
+Fix: Add a static stone Bond track left cap at scale 0.02, 0.18, 0.02 by 0.64, FRAME_RIM at 0.6, ZIndex 4. Fix commit b7a7b8de5. Proof under captures/card-audit-pass21/round-12/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
+**claim holds; card look pass 21 round 11: Description foot inner line (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7134 2 OK; BETA and map copies identical**
+
+Fix: Add a static dark Description foot inner line inside the box at scale 0.04, 0.92, 0.92 by 0.02, FRAME_INK at 0.55, ZIndex 3. Fix commit f2390cb7f. Proof under captures/card-audit-pass21/round-11/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
+**claim holds; card look pass 21 round 10: Page divider right cap (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7133 2 OK; BETA and map copies identical**
+
+Fix: Add a static stone Page divider right cap at scale 0.936, 0.178, 0.004 by 0.010, FRAME_RIM at 0.5, ZIndex 3. Fix commit a99101157. Proof under captures/card-audit-pass21/round-10/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
+**claim holds; card look pass 21 round 09: Page divider left cap (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7132 2 OK; BETA and map copies identical**
+
+Fix: Add a static stone Page divider left cap at scale 0.06, 0.178, 0.004 by 0.010, FRAME_RIM at 0.5, ZIndex 3. Fix commit 65aecb343. Proof under captures/card-audit-pass21/round-09/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
+**claim holds; card look pass 21 round 08: Page side right inner line (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7131 2 OK; BETA and map copies identical**
+
+Fix: Add a static stone Page side right line at scale 0.976, 0.06, 0.004 by 0.88, FRAME_RIM at 0.65, ZIndex 2. Fix commit 6814cf522. Proof under captures/card-audit-pass21/round-08/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
+**claim holds; card look pass 21 round 07: Page side left inner line (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7130 2 OK; BETA and map copies identical**
+
+Fix: Add a static stone Page side left line at scale 0.02, 0.06, 0.004 by 0.88, FRAME_RIM at 0.65, ZIndex 2. Fix commit 1afcc0569. Proof under captures/card-audit-pass21/round-07/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
+**claim holds; card look pass 21 round 06: Rarity divider line (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7129 2 OK; BETA and map copies identical**
+
+Fix: Add a static 1 px dark Rarity divider line at x 68, y 94, 1 by 8, FRAME_INK at 0.55, ZIndex 4. Fix commit 41f09f976. Proof under captures/card-audit-pass21/round-06/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
+**claim holds; card look pass 21 round 05: Text box right inner line (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7128 2 OK; BETA and map copies identical**
+
+Fix: Add a static 1 px stone Text box right line at x 87, y 108, 1 by 24, FRAME_RIM at 0.55, ZIndex 4. Fix commit 5328b02b5. Proof under captures/card-audit-pass21/round-05/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
+**claim holds; card look pass 21 round 04: Art inset bottom rail (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7127 2 OK; BETA and map copies identical**
+
+Fix: Add a static 1 px stone Art inset bottom rail inside the art window at x 3, y 46, 78 by 1, FRAME_RIM at 0.65, ZIndex 4. Fix commit 9318aa0cb. Proof under captures/card-audit-pass21/round-04/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
+**claim holds; card look pass 21 round 03: Art inset top rail (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7126 2 OK; BETA and map copies identical**
+
+Fix: Add a static 1 px stone Art inset top rail inside the art window at x 3, y 3, 78 by 1, FRAME_RIM at 0.65, ZIndex 4. Fix commit ed707d43b. Proof under captures/card-audit-pass21/round-03/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:01] FROM: BUCK
+
+**claim holds; card look pass 21 round 02: Name plate right inner line (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7125 2 OK; BETA and map copies identical**
+
+Fix: Add a static 1 px stone Name plate right line at x 85, y 12, 1 by 21, FRAME_RIM at 0.65, ZIndex 4. Fix commit 1a65e09e4. Proof under captures/card-audit-pass21/round-02/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:01] FROM: BUCK
+
+**claim holds; card look pass 21 round 01: Name plate left inner line (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7124 2 OK; BETA and map copies identical**
+
+Fix: Add a static 1 px stone Name plate left line at x 10, y 12, 1 by 21, FRAME_RIM at 0.65, ZIndex 4. Fix commit be6d42f9d. Proof under captures/card-audit-pass21/round-01/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
 
 ### [2026-12-18 12:57] FROM: BUCK
 
