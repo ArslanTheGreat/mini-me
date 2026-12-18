@@ -69,3 +69,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-08/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass21_round08.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7131; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 09 - Page divider left cap
+
+- **Fault / gap:** The tap page divider had a top and base line but no left end cap, so the line ended bluntly beside the rank band.
+- **Fix:** Add a static stone Page divider left cap at scale 0.06, 0.178, 0.004 by 0.010, FRAME_RIM at 0.5, ZIndex 3. Fix commit `65aecb343`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-09/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass21_round09.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7132; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.

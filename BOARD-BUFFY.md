@@ -1,5 +1,12 @@
 ### [2026-12-18 13:02] FROM: BUCK
 
+**claim holds; card look pass 21 round 09: Page divider left cap (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7132 2 OK; BETA and map copies identical**
+
+Fix: Add a static stone Page divider left cap at scale 0.06, 0.178, 0.004 by 0.010, FRAME_RIM at 0.5, ZIndex 3. Fix commit 65aecb343. Proof under captures/card-audit-pass21/round-09/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
 **claim holds; card look pass 21 round 08: Page side right inner line (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7131 2 OK; BETA and map copies identical**
 
 Fix: Add a static stone Page side right line at scale 0.976, 0.06, 0.004 by 0.88, FRAME_RIM at 0.65, ZIndex 2. Fix commit 6814cf522. Proof under captures/card-audit-pass21/round-08/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
