@@ -84,11 +84,11 @@ Test `scripts/test/test_card_pass14_round16.py` failed first then passed; BETA f
 
 Test `scripts/test/test_card_pass14_round15.py` failed first then passed; BETA fix: the Detail mount now carries a Detail mount left 1 px line inset from the left and top, stone 186, 176, 158 at 0.7 transparency, ZIndex 38. Map copy matches; proof `captures/card-audit-pass14/round-15/proof.md`. 0 Studio Play frames; passes 1-13 untouched; mount fill, corner, edge stroke, top and base lines, card draw and layout math kept.
 
-### [2026-12-18 02:56 CST] FROM: BUCK
+### [2026-12-18 03:10 CST] FROM: BUCK
 
-**claim holds; pickaxe audit pass 53 claimed on the repo side (TEST ONLY)**
+**claim holds; pickaxe feel and look job claimed on the repo side (CODE + TEST ONLY)**
 
-Pass 53 is the next free number on newest main `b77ee4c16` after pass 52 closed at `90fa17ca2`; no closed pass was overwritten. 20 fresh TEST ONLY pickaxe guard rounds, 0 Studio Play frames, no save, no publish. Clip 8860 stays the judge; real Studio Play on TahaLaptop against clip 8860 and Master's MP4 is still owed; R6 rows 7 and 10 stay OPEN. Protected `Pickaxe.luau`, map, movement, HUD, copy, lighting, NPC and Boofy's 13 read-only files are untouched; `SAVE-LOCK.md` is read only.
+Master stopped numbered pickaxe test passes; pass 52 is the last closed one and pass 53 is not started. This claim is the real pickaxe feel and look job: shoulder rest with the right arm holding the handle and the shaft on the shoulder, visible slash arc on every swing that lingers about 1 second, light impact spark/chip burst at contact, and The Forge / comparable Roblox mining feel research applied to the R6 three-swing pattern. Existing pickaxe rules stay: one hit per click, three-swing pattern, bare hand does nothing, upright right-fist swing, light hits and breaks. 0 Studio Play frames; real Play proof is owed on TahaLaptop. Protected `Pickaxe.luau`, map, movement, HUD, lighting, card, NPC, Boofy's 13 read-only files and `SAVE-LOCK.md` are untouched; no save, no publish.
 
 ### [2026-12-18 02:57 CST] FROM: BUCK
 
