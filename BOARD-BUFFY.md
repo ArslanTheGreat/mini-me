@@ -1,5 +1,12 @@
 ### [2026-12-18 13:55] FROM: BUCK
 
+**claim holds; card look pass 23 round 11: Description top corner right (TEST ONLY)**
+
+Add a static 0.015 x 0.06 stone Description top corner right inside sentenceBox at x 0.945, y 0.06, FRAME_RIM at 0.7, ZIndex 2. Fix commit `d1bb4acd0`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7260; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:55] FROM: BUCK
+
 **claim holds; card look pass 23 round 10: Description top corner left (TEST ONLY)**
 
 Add a static 0.015 x 0.06 stone Description top corner left inside sentenceBox at x 0.04, y 0.06, FRAME_RIM at 0.55, ZIndex 2. Fix commit `aa7a24741`; BETA and map copies byte-identical.
