@@ -920,6 +920,15 @@ detailMountRight.BackgroundTransparency = 0.7
 detailMountRight.BorderSizePixel = 0
 detailMountRight.ZIndex = 38
 detailMountRight.Parent = detailMount
+local detailMountSideFootLeft = Instance.new("Frame")
+detailMountSideFootLeft.Name = "Detail mount side foot left"
+detailMountSideFootLeft.Position = UDim2.new(0, 1, 1, -3)
+detailMountSideFootLeft.Size = UDim2.new(0, 1, 0, 1)
+detailMountSideFootLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailMountSideFootLeft.BackgroundTransparency = 0.7
+detailMountSideFootLeft.BorderSizePixel = 0
+detailMountSideFootLeft.ZIndex = 38
+detailMountSideFootLeft.Parent = detailMount
 for _, bracket in ipairs({
 	{ UDim2.new(0, 0, 0, 0), UDim2.fromOffset(16, 2) },
 	{ UDim2.new(0, 0, 0, 0), UDim2.fromOffset(2, 16) },
