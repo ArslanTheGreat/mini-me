@@ -1,5 +1,12 @@
 ### [2026-12-18 14:11] FROM: BUCK
 
+**claim holds; card look pass 24 round 14: Reveal name plate rail top (TEST ONLY)**
+
+Fault: The reveal name plate had outer edge lines but no quiet inner rail at the top, so the name field read open inside the frame. Fix: Add a static Reveal name plate rail top inside cinemaNamePlate at 2 px inset, size width - 4 x 1, Color3.fromRGB(186, 176, 158) at 0.75, ZIndex 40.
+Test `scripts/test/test_card_pass24_round14.py` failed first then passed; focused card suite Ran 605 tests OK (skipped=34); count mirror 2 OK at 7284; BETA and map copies byte-identical; fix commit `f8a5d316b`.
+
+### [2026-12-18 14:11] FROM: BUCK
+
 **claim holds; card look pass 24 round 13: Reveal mount side foot right (TEST ONLY)**
 
 Fault: The reveal mount side lines stopped above the foot band with no side foot caps, so the lower right corner of the cinema mount looked open. Fix: Add a static 1 x 1 stone Reveal mount side foot right inside cinemaMount at x 1 from the right, y 1 from the bottom, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 40.

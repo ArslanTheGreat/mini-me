@@ -109,3 +109,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-13/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass24_round13.py` failed first, then passed; focused card suite `Ran 604 tests OK (skipped=34)`; count mirror 2 OK at 7283; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - Reveal name plate rail top
+
+- **Fault / gap:** The reveal name plate had outer edge lines but no quiet inner rail at the top, so the name field read open inside the frame.
+- **Fix:** Add a static Reveal name plate rail top inside cinemaNamePlate at 2 px inset, size width - 4 x 1, Color3.fromRGB(186, 176, 158) at 0.75, ZIndex 40. Fix commit `f8a5d316b`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-14/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass24_round14.py` failed first, then passed; focused card suite `Ran 605 tests OK (skipped=34)`; count mirror 2 OK at 7284; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
