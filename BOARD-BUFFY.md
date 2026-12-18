@@ -1,5 +1,12 @@
 ### [2026-12-18 02:07] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 30 rounds 6-9: Mining roll, tier and grade non-number guards**
+
+Mining safeRoll, coreRoll, oddsOneIn and gradeName refuse non-number, non-string inputs before tonumber (TEST ONLY).
+Tests pass30 round06-09 failed first, pass now; map copy synced; 0 Studio Play frames.
+
+### [2026-12-18 02:07] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 30 round 4: ToolUse sack Haul sanitize**
 
 ToolUse sack job refuses non-number Haul and clamps NaN or infinite to 0 before increment (TEST ONLY).

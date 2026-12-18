@@ -22,6 +22,10 @@ end
 
 -- Pass 24 round 17: a non-finite or out-of-range roll must fall back to 0 instead of failing the pick assert.
 local function safeRoll(roll: number): number
+	-- Pass 30 round 06: a non-number, non-string roll must not be passed to tonumber.
+	if type(roll) ~= "number" and type(roll) ~= "string" then
+		roll = 0
+	end
 	local r = tonumber(roll)
 	if not r or r ~= r or math.abs(r) == math.huge or r < 0 or r >= 1 then
 		return 0
@@ -51,6 +55,10 @@ end
 
 function Mining.gradeName(grade: number): string
 	local names = Config.gradeNames
+	-- Pass 30 round 09: a non-number, non-string grade must not be passed to tonumber.
+	if type(grade) ~= "number" and type(grade) ~= "string" then
+		grade = 1
+	end
 	-- Pass 24 round 14: a non-number, NaN or infinite grade must not index nil or error math.floor.
 	local n = tonumber(grade)
 	if not n or n ~= n or math.abs(n) == math.huge then
@@ -60,6 +68,10 @@ function Mining.gradeName(grade: number): string
 end
 
 function Mining.coreRoll(roll: number): boolean
+	-- Pass 30 round 07: a non-number, non-string roll must not be passed to tonumber.
+	if type(roll) ~= "number" and type(roll) ~= "string" then
+		roll = 0
+	end
 	-- Pass 24 round 16: a non-finite or out-of-range roll is not a core drop.
 	local r = tonumber(roll)
 	if not r or r ~= r or math.abs(r) == math.huge or r < 0 or r >= 1 then
@@ -69,6 +81,10 @@ function Mining.coreRoll(roll: number): boolean
 end
 
 function Mining.oddsOneIn(tier: number): number
+	-- Pass 30 round 08: a non-number, non-string tier must not be passed to tonumber.
+	if type(tier) ~= "number" and type(tier) ~= "string" then
+		tier = 1
+	end
 	local n = tonumber(tier)
 	-- Pass 24 round 15: a non-number, NaN or infinite tier must read as tier 1.
 	if not n or n ~= n or math.abs(n) == math.huge then
