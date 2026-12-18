@@ -138,7 +138,14 @@ local function customLinesFor(model): { string }?
 	end
 	local out = {}
 	local seenLine = {}
-	for piece in string.gmatch(raw, "([^/]+)") do
+	-- Pass 32 round 17: guard the lines string.gmatch inside pcall.
+	local okGmatch, iter = pcall(function()
+		return string.gmatch(raw, "([^/]+)")
+	end)
+	if not okGmatch or not iter then
+		return nil
+	end
+	for piece in iter do
 		local line = clipLine(piece)
 		if line ~= "" and not seenLine[line] then
 			seenLine[line] = true
@@ -1031,7 +1038,10 @@ function NpcTalk.start()
 								previous.who:SetAttribute("HG_TalkHold", nil)
 							end)
 						end
-						last[player] = { who = model, at = now }
+						-- Pass 32 round 18: guard the last press write inside pcall.
+						pcall(function()
+							last[player] = { who = model, at = now }
+						end)
 						-- Pass 24 round 06: guard the talk hold write inside pcall.
 						pcall(function()
 							model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)

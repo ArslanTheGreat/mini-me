@@ -322,7 +322,14 @@ function People.build(cfg): Model?
 		warn("[People] refused a missing or malformed person cfg")
 		return nil
 	end
-	local idText = trimmed(cfg.id) or ""
+	-- Pass 32 round 20: guard the id trim inside pcall.
+	local okId, idText = pcall(function()
+		local idText = trimmed(cfg.id) or ""
+		return idText
+	end)
+	if not okId or type(idText) ~= "string" then
+		idText = ""
+	end
 	if idText == "" then
 		warn("[People] refused a missing or malformed person cfg")
 		return nil
