@@ -273,7 +273,14 @@ local function nameFor(model): string
 		end
 	end
 	-- Pass 15 round 14: a non-string model Name falls back to the prompt label.
-	local rawName = model.Name
+	-- Pass 22 round 15: guard the fallback model Name read inside pcall.
+	local okName, rawName = pcall(function()
+		local rawName = model.Name
+		return rawName
+	end)
+	if not okName then
+		rawName = nil
+	end
 	if type(rawName) ~= "string" then
 		rawName = NpcTalk.PROMPT
 	end
@@ -288,7 +295,14 @@ local function nameFor(model): string
 end
 
 local function lastLineFor(model)
-	local said = model:FindFirstChild("HG_LastLine")
+	-- Pass 22 round 16: guard the HG_LastLine lookup inside pcall.
+	local okFind, said = pcall(function()
+		local said = model:FindFirstChild("HG_LastLine")
+		return said
+	end)
+	if not okFind then
+		said = nil
+	end
 	if said then
 		-- Pass 17 round 8: guard the said IsA check inside pcall.
 		local okSaid, isSaid = pcall(function()
@@ -433,9 +447,19 @@ function NpcTalk.start()
 	end
 
 	local dressed, prompts, totalPrompts = 0, 0, 0
-	for _, model in ipairs(workspace:GetDescendants()) do
+	-- Pass 22 round 13: guard the workspace descendant scans inside pcall.
+	local okModels, models = pcall(function()
+		return workspace:GetDescendants()
+	end)
+	if not okModels or type(models) ~= "table" then
+		models = {}
+	end
+	for _, model in ipairs(models) do
 		if isPerson(model) then
-			model:SetAttribute("HG_TalkDressed", true)
+			-- Pass 22 round 14: guard the dressed attribute write inside pcall.
+			pcall(function()
+				model:SetAttribute("HG_TalkDressed", true)
+			end)
 			local prompt = model:FindFirstChild("HG_TalkPrompt")
 			if prompt then
 				-- Pass 17 round 9: guard the existing prompt IsA check inside pcall.
@@ -590,23 +614,44 @@ function NpcTalk.start()
 		end
 	end
 	local orphans = {}
-	for _, item in ipairs(workspace:GetDescendants()) do
+	local okItems, items = pcall(function()
+		return workspace:GetDescendants()
+	end)
+	if not okItems or type(items) ~= "table" then
+		items = {}
+	end
+	for _, item in ipairs(items) do
 		-- Pass 18 round 18: guard the orphan prompt IsA check inside pcall.
 		local okItem, isPrompt = pcall(function()
 			return item:IsA("ProximityPrompt")
 		end)
 		if item.Name == "HG_TalkPrompt" and okItem and isPrompt then
-			local parent = item.Parent
-			if parent and not isPerson(parent) then
-				table.insert(orphans, item)
-				if parent:GetAttribute("HG_TalkDressed") == true then
-					parent:SetAttribute("HG_TalkDressed", nil)
+			-- Pass 22 round 17: guard orphan parent reads, attribute writes and destroy inside pcall.
+			local okParent, parent = pcall(function()
+				return item.Parent
+			end)
+			if okParent then
+				if parent and not isPerson(parent) then
+					table.insert(orphans, item)
+					local okDressed, dressed = pcall(function()
+						if parent:GetAttribute("HG_TalkDressed") == true then
+							return true
+						end
+						return false
+					end)
+					if okDressed and dressed then
+						pcall(function()
+							parent:SetAttribute("HG_TalkDressed", nil)
+						end)
+					end
 				end
 			end
 		end
 	end
 	for _, item in ipairs(orphans) do
-		item:Destroy()
+		pcall(function()
+			item:Destroy()
+		end)
 	end
 	for prompt in pairs(wiredPrompts) do
 		if not prompt.Parent then

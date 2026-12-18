@@ -154,7 +154,12 @@ local function shortName(text)
 		end
 		cut = string.gsub(cut, "%s+$", "")
 		cut = string.gsub(cut, "[,;:]+$", "")
-		one = cut .. "..."
+		-- Pass 22 round 01: fall back to Villager when the clipped name is only punctuation.
+		if cut == "" then
+			one = ""
+		else
+			one = cut .. "..."
+		end
 	else
 		one = string.gsub(one, "[,;:]+$", "")
 	end
@@ -248,10 +253,15 @@ function TalkBox.hide()
 	box:SetAttribute("TalkText", "")
 	box:SetAttribute("TalkClear", false)
 	if who then
-		who.Text = ""
+		-- Pass 22 round 02: guard clearing the speaker and rows on a malformed label.
+		pcall(function()
+			who.Text = ""
+		end)
 	end
 	for index = 1, MAX_LINES do
-		rows[index].Text = ""
+		pcall(function()
+			rows[index].Text = ""
+		end)
 	end
 end
 
@@ -359,10 +369,18 @@ local function place()
 		return
 	end
 	local vp = viewport()
-	local r = HudLayout.talkBox(vp)
-	box.Position = UDim2.fromOffset(r.x, r.y)
-	box.Size = UDim2.fromOffset(r.w, r.h)
-	box:SetAttribute("TalkRect", string.format("%d,%d,%d,%d", r.x, r.y, r.w, r.h))
+	-- Pass 22 round 05: guard the layout rect read and box placement.
+	local okRect, r = pcall(function()
+		return HudLayout.talkBox(vp)
+	end)
+	if not okRect or type(r) ~= "table" then
+		return
+	end
+	pcall(function()
+		box.Position = UDim2.fromOffset(r.x, r.y)
+		box.Size = UDim2.fromOffset(r.w, r.h)
+		box:SetAttribute("TalkRect", string.format("%d,%d,%d,%d", r.x, r.y, r.w, r.h))
+	end)
 end
 
 -- Show up to three short lines from one person. No lines means the conversation is over.
@@ -410,7 +428,15 @@ function TalkBox.say(name, lines)
 	if shownName == "" then
 		shownName = "Villager"
 	end
-	who.Text = string.upper(HudLayout.displayName(shownName))
+	-- Pass 22 round 06: guard the display-name layout call and fall back to the shown name.
+	local okWho = pcall(function()
+		who.Text = string.upper(HudLayout.displayName(shownName))
+	end)
+	if not okWho then
+		pcall(function()
+			who.Text = string.upper(shownName)
+		end)
+	end
 	place()
 	box.Visible = true
 	catcher.Visible = true
@@ -451,7 +477,13 @@ local function tallEnough(gui): boolean
 end
 
 local function panelOpen(): boolean
-	local edge = playerGui:GetAttribute("EdgeMenu")
+	-- Pass 22 round 03: guard the EdgeMenu attribute read inside pcall.
+	local okEdge, edge = pcall(function()
+		return playerGui:GetAttribute("EdgeMenu")
+	end)
+	if not okEdge then
+		edge = nil
+	end
 	if type(edge) == "string" and edge ~= "" then
 		return true
 	end
@@ -480,14 +512,21 @@ local function panelOpen(): boolean
 			return gui:IsA("ScreenGui")
 		end)
 		if okGui and isGui then
-			for _, child in ipairs(gui:GetDescendants()) do
-				-- Pass 17 round 11: guard the panel child IsA check inside pcall.
-				local okChild, isChild = pcall(function()
-					return child:IsA("GuiObject")
-				end)
-				if okChild and isChild and child.Visible and tallEnough(child) then
-					return true
+			-- Pass 22 round 04: guard the panel descendant scan inside pcall.
+			local okPanel, open = pcall(function()
+				for _, child in ipairs(gui:GetDescendants()) do
+					-- Pass 17 round 11: guard the panel child IsA check inside pcall.
+					local okChild, isChild = pcall(function()
+						return child:IsA("GuiObject")
+					end)
+					if okChild and isChild and child.Visible and tallEnough(child) then
+						return true
+					end
 				end
+				return false
+			end)
+			if okPanel and open then
+				return true
 			end
 		end
 	end
@@ -523,7 +562,14 @@ local function bindRemote(event)
 end
 
 local function watch()
-	local live = ReplicatedStorage:FindFirstChild("HG_Talk")
+	-- Pass 22 round 07: guard the live remote lookup inside pcall.
+	local okFind, live = pcall(function()
+		local live = ReplicatedStorage:FindFirstChild("HG_Talk")
+		return live
+	end)
+	if not okFind then
+		live = nil
+	end
 	-- Pass 16 round 13: guard the live remote IsA inside pcall.
 	local okLive, isLive = pcall(function()
 		return live:IsA("RemoteEvent")
