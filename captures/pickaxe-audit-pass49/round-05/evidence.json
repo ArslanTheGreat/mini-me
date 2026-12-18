@@ -1,0 +1,21 @@
+{
+  "pass": 49,
+  "round": 5,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeClip.patternStep refuses malformed FPS",
+  "fault": "patternStep divided row.totalFrames by PickaxeClip.FPS without checking FPS was a positive finite number, so malformed FPS poisoned the swing end time.",
+  "fix": "patternStep now resets a non-number, NaN, non-positive or infinite FPS to 30 before the divide.",
+  "new_vs_earlier_passes": "Fresh pass 49 guard; trailWindow guarded FPS, but patternStep still divided by the raw value.",
+  "pass_note": "Pass 49 was claimed as free on newest main after pass 48 closed at b12d83e76; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass49_round05.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass49_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1325 tests in 0.820s OK (skipped=211)",
+  "stale_pins": "29 tests OK",
+  "commit": "129cc3a7b",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

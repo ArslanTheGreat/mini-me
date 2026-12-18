@@ -1,0 +1,21 @@
+{
+  "pass": 49,
+  "round": 10,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient.pickNow refuses a non-table profile order",
+  "fault": "pickNow walked Juice.ORDER with ipairs without checking it was a table, so a malformed profile order errored while reading an equipped pickaxe tier.",
+  "fix": "pickNow now resets a non-table Juice.ORDER to an empty table before walking it.",
+  "new_vs_earlier_passes": "Fresh pass 49 guard; PickaxeJuice.profile guarded ORDER, but the client tier scan walked it unguarded.",
+  "pass_note": "Pass 49 was claimed as free on newest main after pass 48 closed at b12d83e76; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass49_round10.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass49_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1325 tests in 0.820s OK (skipped=211)",
+  "stale_pins": "29 tests OK",
+  "commit": "129cc3a7b",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

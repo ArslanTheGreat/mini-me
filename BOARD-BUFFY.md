@@ -1,3 +1,129 @@
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 close: 20 TEST ONLY rounds, proofs, ledger, doc and handoff**
+
+Pass 49 was free on newest main after pass 48 closed at `b12d83e76`; no pass was overwritten. 20 fresh rounds in `PickaxeClip`, `PickaxeJuiceClient`, `ToolOwn` and `PhysicalMining`; fix commit `129cc3a7b`; proofs `captures/pickaxe-audit-pass49/round-01..20`; doc Pass 49 and 20 ledger rows. Focused pass 49 20 OK; focused pickaxe 1325 tests OK (skipped=211); stale pins 29 tests OK; BETA and map copies byte-identical with cmp; TEST ONLY, 0 Studio Play frames, no save, no publish. Real Studio Play on TahaLaptop against clip 8860 and Master's MP4 still owed; R6 rows 7 and 10 stay OPEN; protected Pickaxe.luau untouched. Full suite and outside-lane failures recorded in docs/BUCK-HANDOFF.md and captures/pickaxe-audit-pass49/final-check/checks.log.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 01: PickaxeClip.contactFramesText refuses a non-table contact frame list (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round01.py failed first then passed; BETA fix: contactFramesText now returns an empty string before the loop when PATTERN_CONTACT_FRAMES is not a table. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 02: PickaxeClip.describePattern refuses a non-table strike list (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round02.py failed first then passed; BETA fix: describePattern now returns pattern unavailable before the loop when STRIKES is not a table. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 03: PickaxeClip.patternTap refuses a non-table or empty STRIKES list (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round03.py failed first then passed; BETA fix: patternTap now returns ignore, 0 before the clamp when STRIKES is not a table or is empty. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 04: PickaxeClip.patternStep refuses a missing strike row (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round04.py failed first then passed; BETA fix: patternStep now clears activeStage and elapsed and returns end, 0, fromStage before reading totalFrames when row is not a table. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 05: PickaxeClip.patternStep refuses malformed FPS (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round05.py failed first then passed; BETA fix: patternStep now resets a non-number, NaN, non-positive or infinite FPS to 30 before the divide. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 06: PickaxeClip.patternStep refuses malformed PATTERN_RESET_SECONDS (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round06.py failed first then passed; BETA fix: patternStep now resets a non-number, NaN, non-positive or infinite PATTERN_RESET_SECONDS to 1.0 before the pause compare. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 07: PickaxeClip.nextStage refuses a NaN or infinite next stage (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round07.py failed first then passed; BETA fix: nextStage now returns 1 when nextStage is NaN or infinite before returning the row. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 08: PickaxeJuiceClient.fxFolder clears a non-Folder HG_Juice child (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round08.py failed first then passed; BETA fix: fxFolder now destroys a non-Folder same-named child and creates a fresh Folder. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 09: PickaxeJuiceClient.poolIntact refuses malformed pool slots (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round09.py failed first then passed; BETA fix: poolIntact now returns false before indexing when hitPool or its flash, chips, numbers, slash or sparks fields are not tables. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 10: PickaxeJuiceClient.pickNow refuses a non-table profile order (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round10.py failed first then passed; BETA fix: pickNow now resets a non-table Juice.ORDER to an empty table before walking it. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 11: PickaxeJuiceClient.criticalColour refuses a non-table CONFIG (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round11.py failed first then passed; BETA fix: criticalColour now returns the fallback Color3 before reading CONFIG when CONFIG is not a table. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 12: PickaxeJuiceClient.soundIdNow refuses a non-table CONFIG (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round12.py failed first then passed; BETA fix: soundIdNow now returns the fallback sound id before reading CONFIG when CONFIG is not a table. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 13: PickaxeJuiceClient.ensureHitSounds refuses a non-table CONFIG (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round13.py failed first then passed; BETA fix: ensureHitSounds now returns an empty sound list before reading CONFIG.soundVolume when CONFIG is not a table. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 14: PickaxeJuiceClient.bindBannerCamera refuses a non-Camera CurrentCamera (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round14.py failed first then passed; BETA fix: bindBannerCamera now clears a non-Camera Instance to nil before the compare and connection. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 15: PickaxeJuiceClient.showBanner refuses non-string banner text (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round15.py failed first then passed; BETA fix: showBanner now returns before queueing when text is not a string. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 16: ToolOwn.toolName refuses a missing tier row (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round16.py failed first then passed; BETA fix: toolName now returns HG_Tool_pickaxe before reading name when forPick returns a missing or malformed tier row. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 17: ToolOwn.sync refuses a non-table Tools.IDS list (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round17.py failed first then passed; BETA fix: ToolOwn.sync now resets a non-table Tools.IDS to an empty table before the retire loop. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 18: ToolOwn.holders refuses a non-Instance character (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round18.py failed first then passed; BETA fix: holders now clears a non-Instance character to nil before inserting it. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 19: ToolOwn.ours refuses a non-table Tools.IDS list (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round19.py failed first then passed; BETA fix: ours now returns false before walking the list when Tools.IDS is not a table. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 round 20: PhysicalMining.looseCore refuses a missing spawned core (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass49_round20.py failed first then passed; BETA fix: looseCore now returns false, no core when spawnCore returns no Instance before reading core.Name. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
+
 ### [2026-12-18 00:58 Central] FROM: BUCK
 
 **claim holds; pickaxe audit pass 49 claimed: 20 fresh pickaxe rounds (TEST ONLY)**

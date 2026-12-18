@@ -1,0 +1,21 @@
+{
+  "pass": 49,
+  "round": 7,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeClip.nextStage refuses a NaN or infinite next stage",
+  "fault": "nextStage accepted a NaN or infinite PATTERN_NEXT value because nextStage < 1 is false for NaN and infinity was not checked.",
+  "fix": "nextStage now returns 1 when nextStage is NaN or infinite before returning the row.",
+  "new_vs_earlier_passes": "Fresh pass 49 guard; pass 47 round 10 guarded non-table PATTERN_NEXT and non-number nextStage, but NaN and infinity passed the < 1 test.",
+  "pass_note": "Pass 49 was claimed as free on newest main after pass 48 closed at b12d83e76; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass49_round07.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass49_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1325 tests in 0.820s OK (skipped=211)",
+  "stale_pins": "29 tests OK",
+  "commit": "129cc3a7b",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
