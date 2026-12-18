@@ -1175,6 +1175,8 @@ function drawPageNow()
 				if string.match(slotId, "%S") == nil then
 					slot.Name = "Card slot" .. " ?"
 				end
+				local cleanCardSlotName = string.gsub(slot.Name, "%c+", " ")
+				slot.Name = cleanCardSlotName
 				slot.LayoutOrder = i
 				slot.BackgroundTransparency = 1
 				slot.Parent = gridFrame
