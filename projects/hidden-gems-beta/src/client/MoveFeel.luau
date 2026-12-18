@@ -197,6 +197,7 @@ local function armFrame(dt)
 		end
 	end
 
+	if type(armState.weight) ~= "number" or armState.weight ~= armState.weight or math.abs(armState.weight) == math.huge then armState.weight = 0 end
 	local seconds = if target > armState.weight then ARMS.fadeIn else ARMS.fadeOut
 	armState.weight = MovePose.ease(armState.weight, target, dt, seconds)
 	if armState.weight < 0.002 and target == 0 then
