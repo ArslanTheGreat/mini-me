@@ -1,5 +1,11 @@
 ### [2026-12-18 02:58 CST] FROM: BUCK
 
+**claim holds; card look pass 14 round 17: reveal mount left side line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass14_round17.py` failed first then passed; BETA fix: the Reveal mount now carries a Reveal mount left 1 px line inset 2 px from the left and top, stone 186, 176, 158 at 0.7 transparency, ZIndex 40. Map copy matches; proof `captures/card-audit-pass14/round-17/proof.md`. 0 Studio Play frames; passes 1-13 untouched; mount fill, corner, edge stroke, top and base lines, reveal grow and viewport clamp kept; no tween.
+
+### [2026-12-18 02:58 CST] FROM: BUCK
+
 **claim holds; card look pass 14 round 16: detail mount right side line (TEST ONLY)**
 
 Test `scripts/test/test_card_pass14_round16.py` failed first then passed; BETA fix: the Detail mount now carries a Detail mount right 1 px line inset from the right and top, stone 186, 176, 158 at 0.7 transparency, ZIndex 38. Map copy matches; proof `captures/card-audit-pass14/round-16/proof.md`. 0 Studio Play frames; passes 1-13 untouched; Detail mount left, top, base, edge stroke, corner and card layers kept; no new colour family.
