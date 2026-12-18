@@ -995,6 +995,9 @@ function CardArt.draw(parent, g, opts)
 	local textBoxBaseCornerLeft = frame(root, "Text box base corner left", UDim2.fromOffset(8, 131), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
 	textBoxBaseCornerLeft.BackgroundTransparency = 0.6
 	textBoxBaseCornerLeft.ZIndex = 4
+	local textBoxBaseCornerRight = frame(root, "Text box base corner right", UDim2.fromOffset(86, 131), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	textBoxBaseCornerRight.BackgroundTransparency = 0.6
+	textBoxBaseCornerRight.ZIndex = 4
 	local abilityPlate = frame(root, "Ability plate", UDim2.fromOffset(11, 108), UDim2.fromOffset(74, 11), INK)
 	abilityPlate.BackgroundTransparency = 0.4
 	abilityPlate.ZIndex = 4
