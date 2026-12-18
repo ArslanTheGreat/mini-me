@@ -152,7 +152,8 @@ end
 
 local function blinkEyes(entry)
 	local eyes = entry.eyes
-	if not eyes or #eyes == 0 then
+	-- Pass 31 round 09: guard the eyes table check.
+	if type(eyes) ~= "table" or #eyes == 0 then
 		return
 	end
 	local clock = finite(entry.clock) and entry.clock or 0
@@ -321,7 +322,14 @@ function People.build(cfg): Model?
 		warn("[People] refused a missing or malformed person cfg")
 		return nil
 	end
-	local idText = trimmed(cfg.id) or ""
+	-- Pass 32 round 20: guard the id trim inside pcall.
+	local okId, idText = pcall(function()
+		local idText = trimmed(cfg.id) or ""
+		return idText
+	end)
+	if not okId or type(idText) ~= "string" then
+		idText = ""
+	end
 	if idText == "" then
 		warn("[People] refused a missing or malformed person cfg")
 		return nil
@@ -352,7 +360,16 @@ function People.build(cfg): Model?
 	if not FACE_STYLES[areaFace] then
 		areaFace = "round"
 	end
-	local asked = if type(cfg.face) == "string" then string.lower(trimmed(cfg.face) or "") else ""
+	-- Pass 31 round 08: guard the face lookup string.lower call inside pcall.
+	local okAsked, asked = pcall(function()
+		if type(cfg.face) == "string" then
+			return string.lower(trimmed(cfg.face) or "")
+		end
+		return ""
+	end)
+	if not okAsked or type(asked) ~= "string" then
+		asked = ""
+	end
 	local faceStyle = if FACE_STYLES[asked] then asked else areaFace
 	local accent = cfg.accent
 	local hair = cfg.hair
@@ -369,26 +386,44 @@ function People.build(cfg): Model?
 		accent = AREA_ACCENT[areaName] or shirt
 	end
 
-	local desc = Instance.new("HumanoidDescription")
-	desc.HeadColor = skin
-	desc.TorsoColor = shirt
-	desc.LeftArmColor = shirt
-	desc.RightArmColor = shirt
-	desc.LeftLegColor = trousers
-	desc.RightLegColor = trousers
-	desc.HeightScale = safeScale(cfg.height)
-	desc.WidthScale = safeScale(cfg.width)
-	desc.DepthScale = safeScale(cfg.width)
-	desc.HeadScale = 1
-	desc.BodyTypeScale = 0
-	desc.ProportionScale = 0
-	desc.GraphicTShirt = 0
-	if clothingId(cfg.shirtId) then
-		desc.Shirt = math.floor(cfg.shirtId)
+	-- Pass 31 round 04: guard the HumanoidDescription creation inside pcall.
+	local okDescNew, desc = pcall(function()
+		return Instance.new("HumanoidDescription")
+	end)
+	if not okDescNew or not desc then
+		pcall(function()
+			warn("[People] HumanoidDescription failed for " .. tostring(idText))
+		end)
+		return nil
 	end
-	if clothingId(cfg.pantsId) then
-		desc.Pants = math.floor(cfg.pantsId)
-	end
+	-- Pass 31 round 05: guard the description colour writes inside pcall.
+	pcall(function()
+		desc.HeadColor = skin
+		desc.TorsoColor = shirt
+		desc.LeftArmColor = shirt
+		desc.RightArmColor = shirt
+		desc.LeftLegColor = trousers
+		desc.RightLegColor = trousers
+	end)
+	-- Pass 31 round 06: guard the description scale writes inside pcall.
+	pcall(function()
+		desc.HeightScale = safeScale(cfg.height)
+		desc.WidthScale = safeScale(cfg.width)
+		desc.DepthScale = safeScale(cfg.width)
+		desc.HeadScale = 1
+		desc.BodyTypeScale = 0
+		desc.ProportionScale = 0
+		desc.GraphicTShirt = 0
+	end)
+	-- Pass 31 round 07: guard the description shirt and pants writes inside pcall.
+	pcall(function()
+		if clothingId(cfg.shirtId) then
+			desc.Shirt = math.floor(cfg.shirtId)
+		end
+		if clothingId(cfg.pantsId) then
+			desc.Pants = math.floor(cfg.pantsId)
+		end
+	end)
 
 	local ok, model = pcall(function()
 		return Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)

@@ -1,0 +1,10 @@
+{
+ "pass": 19,
+ "round": 15,
+ "kind": "TEST ONLY",
+ "commit": "2117eba6b",
+ "test": "scripts/test/test_world_pass19_round15.py",
+ "fix": {
+  "CreatureLife.belongsToPlayer Called Players:GetPlayerFromCharacter and FindFirstChildOfClass on any value, so a non-Instance model errored the ownership test.": "CreatureLife.belongsToPlayer Returns false unless model is an Instance."
+ }
+}

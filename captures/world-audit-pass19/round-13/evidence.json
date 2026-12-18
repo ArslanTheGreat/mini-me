@@ -1,0 +1,10 @@
+{
+ "pass": 19,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "2117eba6b",
+ "test": "scripts/test/test_world_pass19_round13.py",
+ "fix": {
+  "GreatTreeRoute.deck Took cx, cy, cz, w and d with no finite guard before building the deck and rails.": "GreatTreeRoute.deck Returns unless all five values are finite numbers."
+ }
+}

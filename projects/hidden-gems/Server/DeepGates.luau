@@ -31,6 +31,9 @@ local started = false
 local last = {}
 
 local function saveToast(player: Player, text: string)
+	if typeof(player) ~= "Instance" or type(text) ~= "string" then
+		return
+	end
 	local ok, Save = pcall(function()
 		return require(script.Parent:WaitForChild("Save", 5))
 	end)
@@ -53,6 +56,9 @@ end
 
 local function travel(player: Player, promptName: string)
 	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return
+	end
+	if type(promptName) ~= "string" then
 		return
 	end
 	local route = ROUTES[promptName]
@@ -114,6 +120,9 @@ function DeepGates.start()
 				prompt.MaxActivationDistance = 14
 			end
 			prompt.Triggered:Connect(function(player: Player)
+				if typeof(player) ~= "Instance" then
+					return
+				end
 				local now = os.clock()
 				local prev = last[player]
 				if prev and now - prev < COOLDOWN then

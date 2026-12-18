@@ -1,0 +1,10 @@
+{
+ "pass": 19,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "2117eba6b",
+ "test": "scripts/test/test_world_pass19_round10.py",
+ "fix": {
+  "WorldPaint.classifyDark Read p.Name and p.Position straight off any value, so a non-BasePart errored the dark classifier.": "WorldPaint.classifyDark Returns shadow slate unless p is an Instance BasePart."
+ }
+}

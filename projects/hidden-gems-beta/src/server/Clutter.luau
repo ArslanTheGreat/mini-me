@@ -54,7 +54,7 @@ local function distToSegment(p, a, b)
 end
 
 local function blocked(pos)
-	if typeof(pos) ~= "Vector3" then
+	if typeof(pos) ~= "Vector3" or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
 		return true
 	end
 	for _, c in ipairs(corridors) do
@@ -75,6 +75,9 @@ local function blocked(pos)
 end
 
 local function bx(name, cf, size, colour, material, collide)
+	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(folder) ~= "Instance" then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -95,7 +98,13 @@ local function bx(name, cf, size, colour, material, collide)
 end
 
 local function cyl(name, cf, radius, height, colour, material, collide)
+	if type(radius) ~= "number" or type(height) ~= "number" or radius ~= radius or height ~= height or math.abs(radius) == math.huge or math.abs(height) == math.huge then
+		return nil
+	end
 	local p = bx(name, cf, Vector3.new(height, radius * 2, radius * 2), colour, material, collide)
+	if not p then
+		return nil
+	end
 	p.Shape = Enum.PartType.Cylinder
 	return p
 end
@@ -156,7 +165,9 @@ local function ropeHook(cf, s)
 	for i = 1, 3 do
 		local p = bx("Coiled rope", cf * CFrame.new(0, 1.7 - i * 0.22, 0) * CFrame.Angles(0, 0, math.rad(90)),
 			Vector3.new(0.18, 1.0 - i * 0.12, 1.0 - i * 0.12), C.cloth, M.Fabric, false)
-		p.Shape = Enum.PartType.Cylinder
+		if p then
+			p.Shape = Enum.PartType.Cylinder
+		end
 	end
 end
 
@@ -391,7 +402,7 @@ local function groundTop(x, z, fromY)
 end
 
 local function clusterOn(fn, pos, face, s, seat, ...)
-	if type(fn) ~= "function" or typeof(pos) ~= "Vector3" then
+	if type(fn) ~= "function" or typeof(pos) ~= "Vector3" or type(face) ~= "number" or face ~= face or math.abs(face) == math.huge then
 		return 0
 	end
 	if blocked(pos) then

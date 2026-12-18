@@ -1,0 +1,10 @@
+{
+ "pass": 18,
+ "round": 2,
+ "kind": "TEST ONLY",
+ "commit": "111e91e44",
+ "test": "scripts/test/test_world_pass18_round02.py",
+ "fix": {
+  "RusticFinish.goods Had no input guard while sibling builders plant and petals rejected malformed or non-finite pos, size and seed.": "RusticFinish.goods Returns unless pos and size are finite Vector3 values and s is a finite number before the goods math."
+ }
+}

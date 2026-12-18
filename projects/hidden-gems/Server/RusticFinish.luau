@@ -29,7 +29,7 @@ local added = 0
 local started = false
 
 local function part(name, cf, size, colour, material, collide)
-	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") then
+	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(folder) ~= "Instance" then
 		return nil
 	end
 	local p = Instance.new("Part")
@@ -65,6 +65,7 @@ local DOME_NAMES = { MapDome = true, MuseumDome = true, ArchiveDome = true, Vaul
 local function cap(pos, radius, s)
 	if typeof(pos) ~= "Vector3" or type(radius) ~= "number" or type(s) ~= "number"
 		or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z
+		or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge
 		or radius ~= radius or s ~= s or math.abs(radius) == math.huge or math.abs(s) == math.huge then
 		return
 	end
@@ -138,12 +139,18 @@ local function petals(pos, size, s)
 end
 
 local function goods(pos, size, s)
+	if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return
+	end
 	part("Goods box", CFrame.new(pos.X, pos.Y, pos.Z) * CFrame.Angles(0, math.rad(s % 40), 0),
 		Vector3.new(size.X * 1.6, size.Y * 1.6, size.Z * 1.6), P.cloth, M.Fabric)
 	part("Goods band", CFrame.new(pos.X, pos.Y + size.Y * 0.4, pos.Z), Vector3.new(size.X * 1.7, 0.14, size.Z * 1.7), P.brass, M.CorrodedMetal)
 end
 
 local function housing(pos, size, s)
+	if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return
+	end
 	local w = math.max(size.X, 0.8)
 	part("Lamp housing", CFrame.new(pos.X, pos.Y, pos.Z), Vector3.new(w * 1.5, w * 1.8, w * 1.5), P.slateDark, M.Metal)
 	part("Lamp band", CFrame.new(pos.X, pos.Y + w * 0.8, pos.Z), Vector3.new(w * 1.7, 0.18, w * 1.7), P.brass, M.Metal)

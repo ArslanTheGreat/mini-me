@@ -1,0 +1,10 @@
+{
+ "pass": 19,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "2117eba6b",
+ "test": "scripts/test/test_world_pass19_round19.py",
+ "fix": {
+  "CuttingHouse.makePart Created a Part and assigned name, cf, size, colour, material and parent with no guard.": "CuttingHouse.makePart Returns nil unless name is a string, cf a CFrame, size a Vector3, colour a Color3, material an EnumItem and parent an Instance."
+ }
+}

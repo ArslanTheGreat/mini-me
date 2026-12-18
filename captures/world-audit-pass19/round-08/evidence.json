@@ -1,0 +1,10 @@
+{
+ "pass": 19,
+ "round": 8,
+ "kind": "TEST ONLY",
+ "commit": "2117eba6b",
+ "test": "scripts/test/test_world_pass19_round08.py",
+ "fix": {
+  "WorldPaint.classifyBuilt Read p.Name, p.Size and p.Color straight off any value, so a non-BasePart errored the built classifier.": "WorldPaint.classifyBuilt Returns the stone palette unless p is an Instance BasePart."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 19,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "2117eba6b",
+ "test": "scripts/test/test_world_pass19_round04.py",
+ "fix": {
+  "RusticLook.deck Assigned post.CanCollide raw on the part builder result, so a nil post errored the deck build.": "RusticLook.deck Checks post before setting CanCollide."
+ }
+}
