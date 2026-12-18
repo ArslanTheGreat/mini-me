@@ -52,7 +52,7 @@ class CardPass15Round20(unittest.TestCase):
                       '"Page pill edge"', '"Page stat lip"', '"Bond track lip"', '"Page top lip"',
                       '"Title accent"', '"Art rank line"', '"Frame top lip"',
                       '"Page title accent"', '"Description accent"', '"Page stat right"',
-                      'local cardsOn = false'):
+                      'local cardsOn = true'):
             self.assertIn(token, all_body, token)
         for n in range(1, 21):
             self.assertTrue((TESTS / f"test_card_pass15_round{n:02d}.py").exists(), n)

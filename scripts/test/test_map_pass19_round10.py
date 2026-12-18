@@ -36,7 +36,7 @@ class MapPass19Round10(unittest.TestCase):
     def test_early_return_precedes_gui_creation(self) -> None:
         for source in (self.beta, self.map):
             self.assertLess(source.index("if not remotes then"), source.index('folder.Name = "GirlCompanions"'))
-            self.assertIn("local cardsOn = false", source)
+            self.assertIn("local cardsOn = true", source)
             self.assertIn("Enum.KeyCode.B", source)
 
     def test_map_copy_matches(self) -> None:

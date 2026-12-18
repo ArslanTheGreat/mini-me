@@ -20,9 +20,9 @@ class MapPass18Round1(unittest.TestCase):
         self.beta = text(BETA)
         self.map = text(MAP)
 
-    def test_cards_default_off_but_b_still_toggles(self) -> None:
+    def test_cards_default_on_but_b_still_toggles(self) -> None:
         for source in (self.beta, self.map):
-            self.assertIn("local cardsOn = false", source)
+            self.assertIn("local cardsOn = true", source)
             self.assertIn("Enum.KeyCode.B", source)
             self.assertIn("cardsOn = not cardsOn", source)
             self.assertIn("c.gui.Enabled = cardsOn", source)

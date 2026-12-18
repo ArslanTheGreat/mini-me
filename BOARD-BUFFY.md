@@ -1,3 +1,153 @@
+### [2026-12-18 15:05] FROM: BUCK
+
+**claim holds; guardian sweep 27 addendum: remote main moved during the sweep to card look pass 25 + 26, card companion default on, NPC pass 26, pickaxe feel pass 60, Hollow Lanterns rounds 16/17 and Lost Meridian round 13/14, final main `1fbee2080`; merged both sides with all origin entries restored (0 missing, 0 duplicates), final count mirror 7481, pushed newer card/NPC/pickaxe files into BETA Studio Edit while Studio stayed in Play with byte verify, no stop, no save and no publish (TEST ONLY)**
+
+- **Final main merged (`1fbee2080`):** card look pass 25/26 and card companion default on (`CardArt`, `GirlCardsClient`, `GirlCompanions`); NPC pass 25/26 (`TalkBox`, `NpcTalk`, `People`, `TownFolk`, `DeepWell`); pickaxe feel passes 57/58/59/60 (`PickaxeCarry`, `PickaxeJuice`, `PickaxeJuiceClient`); Hollow Lanterns rounds 16/17 (place 107283362385679 only); Lost Meridian rounds 13/14 (place 86033568702773 only; `SAVE-LOCK.md` set to PARTNER (Buffy), left unedited by this sweep); docs `PICKAXE-SHAPE.md`. No lane work undone; UTC headings from other lanes on `BOARD-BOOFY.md` left untouched.
+- **Union clean:** `BOARD-BUFFY.md` 3259 blocks, `BOARD-BOOFY.md` 226 blocks, `docs/BUCK-HANDOFF.md` 455 unique sections, `docs/WHERE-WE-ARE.md` 431 unique sections, `docs/PROOF-LEDGER.md` 4032 rows (4028 TEST ONLY), 0 duplicates, 0 origin blocks or sections missing; `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`; mirror final 7481, `test_count_mirror` 2 OK.
+- **Studio Edit pushes (Studio stayed in Play before and after; no stop, no save, no publish; every file byte-verified):** final Edit state holds card pass 26 / card companion default on `CardArt`, `GirlCardsClient`, `GirlCompanions`, NPC pass 26 `TalkBox`, `NpcTalk`, `People`, `TownFolk`, `DeepWell`, and pickaxe pass 60 `PickaxeCarry`, `PickaxeJuiceClient`, `PickaxeJuice`; all BETA/map pairs byte-identical. BETA stays saved v828, published v681.
+- **Checks:** focused NPC pass 26 `Ran 20 tests OK`; card pass 25 `Ran 21 tests OK`; board tests `Ran 26 tests OK (skipped=12)`; count mirror OK. The pass 58/59/60 base hash tests fail on this Windows checkout only because `core.autocrlf=true` gives CRLF working files; the pinned hashes match the git blobs at HEAD, so source is unchanged. `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement source and map copies untouched. Worktrees pass 21-26 clean; pass 26 is now on main. v794 backups verified (8 entries).
+- **Owner look in Play:** start a fresh Play session to load the Edit writes. Look at the floating shoulder card on by default (card companion), card look passes 25/26 (frames, rails, name plates, chips, size guards), pickaxe feel passes 58/59/60 (rest breathe/dip/tip/drift/pulse/head, slash rim heat/bend/center width/crest, star tilt/dust/spark/core-ring white/frame warm, weak spot shine, break sound/dust/shade collapse), and NPC passes 25/26 on `TalkBox`, `NpcTalk`, `People`, `TownFolk`, `DeepWell` (talk, prompts, no Output errors).
+
+### [2026-12-18 14:57] FROM: BUCK
+
+**claim holds; guardian sweep 27: main moved to `2a90b8958` (pickaxe feel passes 57/58/59, NPC pass 25, Hollow Lanterns map audit round 16), count mirror 7332 -> 7382, boards/docs/ledger clean, pushed 8 pickaxe/NPC files into BETA Studio Edit while Studio stayed in Play with byte verify, mini-me synced to main with c4e054b3 edits intact, no stop, no save and no publish (TEST ONLY)**
+
+- **First pass:** mirror fixed 7332 -> 7382 (`test_count_mirror` 2 OK); boards/docs/ledger clean; pushed 8 changed files (`PickaxeCarry`, `PickaxeJuiceClient`, `PickaxeJuice`, `TalkBox`, `NpcTalk`, `People`, `TownFolk`, `DeepWell`) into BETA Studio Edit while Studio stayed in Play, byte-verified, no stop, no save, no publish; local `mini-me` fast-forwarded `b3c152ba7` -> `2a90b8958` with active `c4e054b3` edits intact; v794 backups verified (8 entries). Later main moves superseded the counts and pushes above; see the addendum.
+
+### [2026-12-18 15:21] FROM: BUCK
+
+**claim holds; priority fix: floating shoulder card shows in normal play, GirlCompanions cardsOn true in BETA and map; B toggle and overlay hide rule kept**
+
+TEST ONLY, 0 Studio Play frames; fix 045a84b71; 21 stale false pins updated, new failing-first default-on test, focused card 676 OK, count mirror 2 OK at 7481.
+Guardian must push GirlCompanions.luau into Studio Edit and verify bytes; TahaLaptop Play check owed; no save, no publish.
+
+### [2026-12-18 15:17] FROM: BUCK
+
+**claim holds; card look pass 27 closed on the repo side: 20 fresh rounds, 21 tests, 60 proof files, 20 ledger rows; pass 28 next free**
+
+TEST ONLY, 0 Studio Play frames; fix commits 0b122d8dc..803e0627c; merged origin/main 46f64b576 at 3efe5f9ce keeping both sides; focused pass 27 21 OK, focused card 675 OK, count mirror 2 OK at 7480.
+Full suite 7480 tests in 139.819s with 8 outside-lane baseline world/map failures; no card-lane failure; TahaLaptop Studio Play checklist items 61-65 owed.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 20: Chip control fallback guard**
+
+TEST ONLY, 0 Studio Play frames; fix 803e0627c; focused card Ran 675 tests OK (skipped=34); count mirror 2 OK at 7480.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 19: Reveal chip side rail right**
+
+TEST ONLY, 0 Studio Play frames; fix c007f5d50; focused card Ran 673 tests OK (skipped=34); count mirror 2 OK at 7478.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 18: Detail rule bold cap right**
+
+TEST ONLY, 0 Studio Play frames; fix 8ce24dc94; focused card Ran 672 tests OK (skipped=34); count mirror 2 OK at 7477.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 17: Detail rule bold cap left**
+
+TEST ONLY, 0 Studio Play frames; fix c9a333fed; focused card Ran 671 tests OK (skipped=34); count mirror 2 OK at 7476.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 16: Detail rule cap right**
+
+TEST ONLY, 0 Studio Play frames; fix 3430dd169; focused card Ran 670 tests OK (skipped=34); count mirror 2 OK at 7475.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 15: Detail rule cap left**
+
+TEST ONLY, 0 Studio Play frames; fix d0bda9fc1; focused card Ran 669 tests OK (skipped=34); count mirror 2 OK at 7474.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 14: Bond line plate rail right**
+
+TEST ONLY, 0 Studio Play frames; fix 5fcfa51d8; focused card Ran 668 tests OK (skipped=34); count mirror 2 OK at 7473.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 13: Bond line plate rail left**
+
+TEST ONLY, 0 Studio Play frames; fix dd40b6693; focused card Ran 667 tests OK (skipped=34); count mirror 2 OK at 7472.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 12: Page stat corner bottom right**
+
+TEST ONLY, 0 Studio Play frames; fix 60a20a03f; focused card Ran 666 tests OK (skipped=34); count mirror 2 OK at 7471.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 11: Page stat corner bottom left**
+
+TEST ONLY, 0 Studio Play frames; fix 6be57be06; focused card Ran 665 tests OK (skipped=34); count mirror 2 OK at 7470.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 10: Page rank corner bottom right**
+
+TEST ONLY, 0 Studio Play frames; fix 0bb19f9f4; focused card Ran 664 tests OK (skipped=34); count mirror 2 OK at 7469.
+
+### [2026-12-18 15:12] FROM: BUCK
+
+**claim holds; card look pass 27 round 09: Page rank corner bottom left**
+
+TEST ONLY, 0 Studio Play frames; fix 4b2f49269; focused card Ran 663 tests OK (skipped=34); count mirror 2 OK at 7468.
+
+### [2026-12-18 15:12] FROM: BUCK
+
+**claim holds; card look pass 27 round 08: Page rank corner top right**
+
+TEST ONLY, 0 Studio Play frames; fix 02d059a88; focused card Ran 662 tests OK (skipped=34); count mirror 2 OK at 7467.
+
+### [2026-12-18 15:12] FROM: BUCK
+
+**claim holds; card look pass 27 round 07: Page rank corner top left**
+
+TEST ONLY, 0 Studio Play frames; fix c398322d7; focused card Ran 661 tests OK (skipped=34); count mirror 2 OK at 7466.
+
+### [2026-12-18 15:12] FROM: BUCK
+
+**claim holds; card look pass 27 round 06: Page pill rail right**
+
+TEST ONLY, 0 Studio Play frames; fix 11ca9e3a0; focused card Ran 660 tests OK (skipped=34); count mirror 2 OK at 7465.
+
+### [2026-12-18 15:12] FROM: BUCK
+
+**claim holds; card look pass 27 round 05: Page pill rail left**
+
+TEST ONLY, 0 Studio Play frames; fix 7c5f51209; focused card Ran 659 tests OK (skipped=34); count mirror 2 OK at 7464.
+
+### [2026-12-18 15:12] FROM: BUCK
+
+**claim holds; card look pass 27 round 04: Heritage plate rail right**
+
+TEST ONLY, 0 Studio Play frames; fix 605ee8d63; focused card Ran 658 tests OK (skipped=34); count mirror 2 OK at 7463.
+
+### [2026-12-18 15:12] FROM: BUCK
+
+**claim holds; card look pass 27 round 03: Heritage plate rail left**
+
+TEST ONLY, 0 Studio Play frames; fix a8eb9084f; focused card Ran 657 tests OK (skipped=34); count mirror 2 OK at 7462.
+
+### [2026-12-18 15:12] FROM: BUCK
+
+**claim holds; card look pass 27 round 02: Facts plate rail right**
+
+TEST ONLY, 0 Studio Play frames; fix 7cb9e5417; focused card Ran 656 tests OK (skipped=34); count mirror 2 OK at 7461.
+
+### [2026-12-18 15:12] FROM: BUCK
+
+**claim holds; card look pass 27 round 01: Facts plate rail left**
+
+TEST ONLY, 0 Studio Play frames; fix 0b122d8dc; focused card Ran 655 tests OK (skipped=34); count mirror 2 OK at 7460.
+
 ### [2026-12-18 15:06] FROM: BUCK
 
 **claim holds; pickaxe shape investigation: old BETA Pickaxe.luau does not force the part fallback; the live ToolMeshes.starter lookup is failing, with exact guardian Edit probe, content push and hand-placement steps in docs/PICKAXE-SHAPE.md (TEST ONLY)**
@@ -7,25 +157,133 @@
 - **Minimal fix (no protected source edit):** (A) guardian read-only Edit probe of `ReplicatedStorage.ToolMeshes` children and `Shared` script bytes; (B) guardian pushes main content of `shared/Pickaxe.luau` (18367 bytes, `153f021c...`) and `shared/Tools.luau` (20629 bytes, `9fd4a447...`) into BETA Studio Edit and byte-verifies, confirming `PickaxeTiers`/`PickaxeLadder`/`ToolOwn` match main; no save, no publish; (C) if absent or not a MeshPart, place `ToolMeshes.starter` by hand from `rbxassetid://135832411190704` (Model `90558398660798`), anchored non-colliding, head -X, plus optionally the four owned templates for higher tiers; (D) fresh Play should print `[Pick] Wood Pickaxe: mesh template ReplicatedStorage.ToolMeshes.starter` and show `HandleKind=mesh`, `Handle` a MeshPart near `3.300 x 0.285 x 2.225`: curved steel head, honey-wood handle, leather grip, thin gold ring.
 - **Tier fields and tests:** all eight tier `template`/`mesh`/`meshPart` fields are valid (`wood/stone -> starter`, `copper/iron -> steel`, `gold/crystal -> titanium`, `obsidian -> obsidian`, `uranium -> void`), ids in ASSET-IDS and GLBs exist; only `starter` is recorded as placed, the other four templates are not placed yet. `test_pickaxe_tier_templates`, `test_pickaxe_assets`, `test_r6_audit_round11` -> `Ran 48 tests OK`.
 - **Safety:** `docs/PICKAXE-SHAPE.md` holds the full evidence, probe snippet and Play checklist. TEST ONLY, 0 Studio Play frames; no save, no publish; protected `Pickaxe.luau` source untouched (`sha256 153f021c...`, 18367 bytes); BETA/map copies identical; `SAVE-LOCK.md`, Boofy's 13 read-only files and movement untouched; feel pass 61 held.
+
 ### [2026-12-18 15:05] FROM: BUCK
 
-**claim holds; guardian sweep 27 addendum: remote main moved during the sweep to card look pass 25 + NPC pass 26, then Lost Meridian round 13 cleanup `375d0d64f`; merged both sides with origin entries restored (0 missing, 0 duplicates), final count mirror 7438, pushed 7 newer card pass 25 + NPC pass 26 files into BETA Studio Edit while Studio stayed in Play with byte verify, no stop, no save and no publish (TEST ONLY)**
+**claim holds; card look pass 26 closed on the repo side: 20 fresh rounds, 21 tests, 60 proof files, 20 ledger rows; pass 27 next free**
 
-- **Mid-sweep remote moves:** origin/main gained card look pass 25 (`CardArt.luau`, `GirlCardsClient.luau`) and NPC pass 26 (`TalkBox`, `NpcTalk`, `People`, `TownFolk`, `DeepWell`), merged keeping both sides, then Lost Meridian round 13 cleanup `375d0d64f` restored the round 12 `BOARD-BOOFY.md` entry and removed the round 13 helper files `.github/entries/lm_r13_fix.md` and `.github/workflows/tmp-lm-r13-fix.yml`; no BETA source changed in the Lost Meridian commits; left as is. Final main checked at `375d0d64f` merged on top of sweep 27.
-- **Union repaired after merge:** `BOARD-BUFFY.md` 3216 blocks, `BOARD-BOOFY.md` 225 blocks (2 UTC entries from Hollow Lanterns round 16 and Lost Meridian round 13 lanes, left untouched), `docs/BUCK-HANDOFF.md` 451 unique sections, `docs/WHERE-WE-ARE.md` 428 unique sections, `docs/PROOF-LEDGER.md` 3991 rows (3987 TEST ONLY), 0 duplicates, 0 origin blocks or sections missing; `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`; mirror final 7438, `test_count_mirror` 2 OK.
-- **Second Studio Edit push (Studio stayed in Play, no stop, no save, no publish):** verified byte for byte: `CardArt.luau` 84310 bytes, `GirlCardsClient.luau` 82809, `TalkBox.luau` 22504, `DeepWell.luau` 35417, `NpcTalk.luau` 24404, `People.luau` 38539, `TownFolk.luau` 24888; all 7 BETA/map pairs byte-identical. The 4 NPC files pushed earlier in this sweep now hold the newer pass 26 text in Edit; `PickaxeCarry`, `PickaxeJuiceClient`, `PickaxeJuice` from the first push stay the pass 59 text. BETA stays saved v828, published v681.
-- **Final remote moves:** pickaxe feel pass 60 (`c4129735f`) changed byte-identical BETA+map `PickaxeCarry.luau`, `PickaxeJuiceClient.luau`, `PickaxeJuice.luau` and was pushed into Studio Edit byte-verified (`PickaxeCarry.luau` 127363 bytes, `PickaxeJuiceClient.luau` 122701, `PickaxeJuice.luau` 34247) while Studio stayed in Play, no stop, no save, no publish. Lost Meridian round 14 (`87435a8cb`, `c40ffc1fd`) set `SAVE-LOCK.md` to PARTNER (Buffy) for Lost Meridian place 86033568702773 only and removed its helper files; this sweep did not edit `SAVE-LOCK.md`. Final main merged at `c40ffc1fd`; discovered suite 7438, README/feed mirror 7438.
-- **Checks:** NPC pass 26 `Ran 20 tests OK`; card pass 25 `Ran 21 tests OK`; board tests `Ran 26 tests OK (skipped=12)`; count mirror OK. The pass 58/59 base hash tests fail on this Windows checkout only because `core.autocrlf=true` gives CRLF working files; all 9 pins match the git blob hashes of HEAD, so the source is unchanged. `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement source and map copies untouched.
+TEST ONLY, 0 Studio Play frames; fix commits 50e54181c..8cd13213b; merged origin/main 375d0d64f at df24ec161 keeping both sides; focused pass 26 21 OK, focused card 654 OK, count mirror 2 OK at 7459.
+Full suite 7459 tests in 145.721s with 1 board punctuation test fixed (targeted test OK) plus 8 outside-lane baseline world/map failures; TahaLaptop Studio Play checklist items 56-60 owed.
 
-### [2026-12-18 14:57] FROM: BUCK
+### [2026-12-18 15:00] FROM: BUCK
 
-**claim holds; guardian sweep 27: main moved to `2a90b8958` (pickaxe feel passes 57/58/59, NPC pass 25, Hollow Lanterns map audit round 16), count mirror 7332 -> 7382, boards/docs/ledger clean, pushed 8 pickaxe/NPC files into BETA Studio Edit while Studio stayed in Play with byte verify, mini-me synced to main with c4e054b3 edits intact, no stop, no save and no publish (TEST ONLY)**
+**claim holds; card look pass 26 round 20: Name size non-string guard**
 
-- **Main check (`2a90b8958`):** pickaxe feel passes 57 (`adca948da` close), 58 (`154fc62e1` close, `066465383` source) and 59 (`5ce878577` close, `dbd340fe9` source); NPC pass 25 (`c40f76b4c` close, `fdc348701` source); then `7ecd1c04c` and `2a90b8958` belong to the Hollow Lanterns map audit round 16 lane (place `107283362385679` only, not BETA): a temp board helper was added in `7ecd1c04c` and removed with the board entry added in `2a90b8958`. No BETA source or tests changed in those two commits, no helper files remain on main, and the entry sits at the top of `BOARD-BOOFY.md`; clean and complete, left as is, not undone. Its heading uses `2026-12-18 20:50 UTC`, not zone-less Central time; it is another lane's entry and was not edited.
-- **Mirror fixed:** discovered suite 7382 vs README/feed 7332 -> updated both mirrors to 7382; `test_count_mirror` 2 OK.
-- **Boards/docs/ledger/queue clean:** `BOARD-BUFFY.md` 3169 blocks 0 duplicates, `BOARD-BOOFY.md` 222 blocks 0 duplicates (1 UTC lane heading above), `docs/BUCK-HANDOFF.md` 446 unique sections, `docs/WHERE-WE-ARE.md` 423 unique sections, `docs/PROOF-LEDGER.md` 3938 unique rows, `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3934 rows`), `queue_check.py` `QUEUE OK`.
-- **Studio Edit push (Studio stayed in Play, no stop, no save, no publish):** pushed 8 changed BETA files since sweep 26 into the Edit datamodel and verified each byte for byte: `PickaxeCarry.luau` (124399 bytes), `PickaxeJuiceClient.luau` (111093), `PickaxeJuice.luau` (33529), `TalkBox.luau` (21748), `NpcTalk.luau` (23555), `People.luau` (37810), `TownFolk.luau` (24135), `DeepWell.luau` (34702). BETA saved v828, published v681 unchanged. No card pass 25 exists and no card file changed since sweep 26.
-- **Worktrees:** `.tmp_npc/pass26-wt` is clean and 3 commits ahead of origin/main (`927954c60`, `e4222df32`, `04015b9c1`, NPC pass 26 fix lane not pushed) - left untouched; pass 21-25 worktrees clean, 0 ahead; local `mini-me` fast-forwarded from `b3c152ba7` to `2a90b8958` with the active `c4e054b3` edits intact (3 modified, 3 untracked files preserved). v794 backups verified (8 entries in `backups/v794-baseline/`). `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `shared/Pickaxe.luau`, movement source and map copies untouched.
+TEST ONLY, 0 Studio Play frames; fix 8cd13213b; focused card Ran 654 tests OK (skipped=34); count mirror 2 OK at 7424.
+
+### [2026-12-18 15:00] FROM: BUCK
+
+**claim holds; card look pass 26 round 19: Reveal chip side rail left**
+
+TEST ONLY, 0 Studio Play frames; fix de861468b; focused card Ran 652 tests OK (skipped=34); count mirror 2 OK at 7422.
+
+### [2026-12-18 15:00] FROM: BUCK
+
+**claim holds; card look pass 26 round 18: Detail title plate rail right**
+
+TEST ONLY, 0 Studio Play frames; fix 4336846ff; focused card Ran 651 tests OK (skipped=34); count mirror 2 OK at 7421.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 17: Detail title plate rail left**
+
+TEST ONLY, 0 Studio Play frames; fix d99964992; focused card Ran 650 tests OK (skipped=34); count mirror 2 OK at 7420.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 16: Detail foot corner right**
+
+TEST ONLY, 0 Studio Play frames; fix 5aa7134b2; focused card Ran 649 tests OK (skipped=34); count mirror 2 OK at 7419.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 15: Detail foot corner left**
+
+TEST ONLY, 0 Studio Play frames; fix ca746333d; focused card Ran 648 tests OK (skipped=34); count mirror 2 OK at 7418.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 14: Detail side corner right**
+
+TEST ONLY, 0 Studio Play frames; fix 81f0f50a6; focused card Ran 647 tests OK (skipped=34); count mirror 2 OK at 7417.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 13: Detail side corner left**
+
+TEST ONLY, 0 Studio Play frames; fix b9f34484f; focused card Ran 646 tests OK (skipped=34); count mirror 2 OK at 7416.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 12: Token plate corner bottom right**
+
+TEST ONLY, 0 Studio Play frames; fix 2d9538054; focused card Ran 645 tests OK (skipped=34); count mirror 2 OK at 7415.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 11: Token plate corner bottom left**
+
+TEST ONLY, 0 Studio Play frames; fix 65ce00bd5; focused card Ran 644 tests OK (skipped=34); count mirror 2 OK at 7414.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 10: Token plate corner top right**
+
+TEST ONLY, 0 Studio Play frames; fix e48d4b952; focused card Ran 643 tests OK (skipped=34); count mirror 2 OK at 7413.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 09: Token plate corner top left**
+
+TEST ONLY, 0 Studio Play frames; fix f06674132; focused card Ran 642 tests OK (skipped=34); count mirror 2 OK at 7412.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 08: Page top corner right**
+
+TEST ONLY, 0 Studio Play frames; fix fd314f8e5; focused card Ran 641 tests OK (skipped=34); count mirror 2 OK at 7411.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 07: Page top corner left**
+
+TEST ONLY, 0 Studio Play frames; fix 05484c211; focused card Ran 640 tests OK (skipped=34); count mirror 2 OK at 7410.
+
+### [2026-12-18 14:58] FROM: BUCK
+
+**claim holds; card look pass 26 round 06: Bond track corner right**
+
+TEST ONLY, 0 Studio Play frames; fix 49f031eaf; focused card Ran 639 tests OK (skipped=34); count mirror 2 OK at 7409.
+
+### [2026-12-18 14:58] FROM: BUCK
+
+**claim holds; card look pass 26 round 05: Bond track corner left**
+
+TEST ONLY, 0 Studio Play frames; fix 96d11edfd; focused card Ran 638 tests OK (skipped=34); count mirror 2 OK at 7408.
+
+### [2026-12-18 14:58] FROM: BUCK
+
+**claim holds; card look pass 26 round 04: Facts plate base rail**
+
+TEST ONLY, 0 Studio Play frames; fix 73b9166bb; focused card Ran 637 tests OK (skipped=34); count mirror 2 OK at 7407.
+
+### [2026-12-18 14:58] FROM: BUCK
+
+**claim holds; card look pass 26 round 03: Facts plate top rail**
+
+TEST ONLY, 0 Studio Play frames; fix fec8a1631; focused card Ran 636 tests OK (skipped=34); count mirror 2 OK at 7406.
+
+### [2026-12-18 14:58] FROM: BUCK
+
+**claim holds; card look pass 26 round 02: Rank badge back corner right**
+
+TEST ONLY, 0 Studio Play frames; fix 8de435fd9; focused card Ran 635 tests OK (skipped=34); count mirror 2 OK at 7405.
+
+### [2026-12-18 14:58] FROM: BUCK
+
+**claim holds; card look pass 26 round 01: Rank badge back corner left**
+
+TEST ONLY, 0 Studio Play frames; fix 50e54181c; focused card Ran 634 tests OK (skipped=34); count mirror 2 OK at 7404.
 
 ### [2026-12-18 14:55] FROM: BUCK
 
@@ -42,7 +300,7 @@
 
 **claim holds; NPC audit pass 26 closed on the repo side: 20 fresh TEST ONLY rounds, 527 NPC tests OK (skipped=12), 20 ledger rows, 0 Studio Play frames**
 
-Fix/tests commit `927954c60`; merged origin/main `139e5297c` keeping both sides in `e4222df32` (pickaxe feel pass 58 close untouched); final origin/main `2a90b8958` (pickaxe feel pass 59 close, Hollow Lanterns round 16) also merged keeping both sides in `50badbf61`; final origin/main `6c54de8c6` (card look pass 25 close, Lost Meridian round 13) merged keeping both sides in `b6f8cc40e`; `docs/NPC-AUDIT-PASS26.md`; proof `captures/npc-audit-pass26/round-01..20/` plus root logs (baseline all-20 failed: 20 failures; focused 20 OK; all NPC 527 OK skipped 12 rerun on merged tree); five BETA/map pairs byte-identical; proof_ledger --check (`TEST ONLY: 3987 rows`) and queue_check OK.
+Fix/tests commit `927954c60`; merged origin/main `139e5297c` keeping both sides in `e4222df32` (pickaxe feel pass 58 close untouched); final origin/main `2a90b8958` (pickaxe feel pass 59 close, Hollow Lanterns round 16) also merged keeping both sides in `50badbf61`; final origin/main `6c54de8c6` (card look pass 25 close, Lost Meridian round 13) merged keeping both sides in `b6f8cc40e`; `docs/NPC-AUDIT-PASS26.md`; proof `captures/npc-audit-pass26/round-01..20/` plus root logs (baseline all-20 failed: 20 failures; focused 20 OK; all NPC 527 OK skipped 12 rerun on merged tree); five BETA/map pairs byte-identical; proof_ledger --check (`TEST ONLY: 3974 rows`) and queue_check OK.
 Full suite `python scripts/maintain.py --check` on merged tree `50badbf61` (before card look pass 25 close merge): `Ran 7402 tests in 153.215s`, `FAILED (failures=475, skipped=1722)`; no pass 26 focused test and no NPC test failed (focused 20 OK; all 527 NPC tests OK, skipped 12); remaining failures stay with other lane owners and the count mirror.
 Queued work written into `docs/BUCK-HANDOFF.md`: TahaLaptop Studio Play checklist for pass 26 (one real proof enough), card look pass 25 Studio Play checklist items 51-55 in `docs/CARD-AUDIT-PASS25.md`, pickaxe feel pass 59 closed on main and waiting on guardian Studio push plus fresh Play for pass 57, 58 and 59 before pass 60 if briefed, five play-found map faults, brightness pass 3 folder reconnect, 4 open Master decisions; BETA v828, published v681; SAVE-LOCK read only; no save, no publish; no pass 27 started.
 
@@ -24898,18 +25156,6 @@ W03 Play walk 105.8 studs, 0 stalls, lowest headroom 4.60 at the screen, no colu
 **Draw calls and triangles are not available yet.** The phone overlay has not come, `Stats.RenderBreakdown` reads zeros on both sides, and no number is invented to fill the gap.
 
 The pass 145 report is pointed at where the owner said it is: `captures/p145/FLICKER-ARCHITRAVES-SHOPFRONT.md`. That path is not on `main` at `822dd0e`, so the page says so instead of pretending it opens.
-
-Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
-
-### [2026-12-12 20:15] FROM: PARTNER
-
-**claim holds: the pickaxe is in the asset register before it was in the place - licence, sha256, asset id, and who placed it**
-
-`docs/ASSET-REGISTER.md`: the grab3d pickaxe row is no longer "not placed yet". It reads **CC0 1.0**, sha256 `4d4934af2674383f166d2ebbbdd43626e9677f2da9ba426a3e551fd51282b3ff`, Model **90558398660798**, MeshPart **135832411190704**, 5,640 triangles, and the file `projects/hidden-gems/assets/cc0/grab3d/pickaxe/pickaxe.glb`. **Placed by BUFFY in pass 142, `b5cb28b`.**
-
-The row also carries what Play proved: 3.300 x 0.285 x 2.225 studs after the x3.85 fit, `Motor6D` C1 -1.265, 0, 0, and hand-to-head 2.915 studs at rest and at contact. The order is written on the page: recorded at `b7dc2eb`, placed at `b5cb28b`.
-
-The owner's rule sits above it: no asset is placed that is not in the register first.
 
 Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
 

@@ -42,7 +42,7 @@ class T(unittest.TestCase):
                   '"Binder band"', '"Mount lip"', '"Mount foot"', '"Detail title plate"', '"Detail rule bold"',
                   '"Detail mount bracket"', '"Detail foot band"', '"Detail top band"', '"Reveal mount bracket"',
                   '"Reveal top band"', '"Reveal name plate"', '"Reveal line plate"', '"Back medallion"',
-                  '"Back medallion ring"', '"Back medallion bar"', "local cardsOn = false")
+                  '"Back medallion ring"', '"Back medallion bar"', "local cardsOn = true")
         all_body = art_body + cards_body + comp_body
         for token in tokens:
             self.assertIn(token, all_body, token)
