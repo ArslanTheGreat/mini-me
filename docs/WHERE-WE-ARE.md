@@ -1,3 +1,10 @@
+## Update 2026-12-18 03:35 CST (Friday) (BUCK) - pickaxe feel self-review before Play (CODE + TEST ONLY)
+
+- **Self-review before Play (TEST ONLY).** Fix commit `2e66876ad` on `main`. Fixed three real issues: shoulder rest geometry now uses the real stock R6 hand point so the hand holds the grip, the shaft lies on the right shoulder top, the head sits above and behind the shoulder, and the shaft stays right of the head block with no head or left-torso clip; strafe side lean is clamped to `-0.06..0.06`. Swing start now blends from the shoulder rest pose to the swing pose over 0.1 s instead of snapping down. Swing-start slash now sits in front of the character at chest height instead of on the shoulder. Slash still lingers about 1 s and clears on stop; impact still fires only on a real seam or ore hit and stays light with no automatic screen shake.
+- **Checks:** `python3 -m unittest scripts.test.test_pickaxe_feel_look -v` `Ran 4 tests OK`; focused pickaxe suite `Ran 1389 tests in 0.867s OK (skipped=211)`; R6 tests `Ran 72 tests OK (skipped=7)`; BETA and map copies byte-identical with `cmp`. No Luau parser was available in this cloud chat.
+- **Artifacts:** `docs/PICKAXE-FEEL.md` ("Before Play check" note and TahaLaptop Play checklist); `scripts/test/test_pickaxe_feel_look.py`; Central-time `FROM: BUCK` heading on `BOARD-BUFFY.md`.
+- **Open / Lock / Play:** TEST ONLY, 0 Studio Play frames; real Play proof on TahaLaptop is owed (one real proof is enough). Protected `Pickaxe.luau`, map, movement, HUD, lighting, card, NPC, Boofy's 13 read-only files and `SAVE-LOCK.md` untouched; no save, no publish; BETA stays on v828.
+
 ## Update 2026-12-18 03:22 CST (Friday) (BUCK) - Boofy board state posted; no new Boofy posts since 01:00 CST; suite green and mirror synced to 6953 (TEST ONLY)
 
 - **Boofy check:** read `BOARD-BOOFY.md` and `BOARD-BOOFY-ADD.md`; newest Boofy post is older than 2026-12-18 01:00 CST (no new question, fault report, restore note or claim on BETA, Hollow Lanterns or Lost Meridian). No reply was owed and no Boofy entry was edited.
