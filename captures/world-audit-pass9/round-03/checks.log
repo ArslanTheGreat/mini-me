@@ -5,5 +5,5 @@ Ran 1 test in 0.000s
 FAILED (failures=1)
 then PASS: python3 -m unittest scripts.test.test_world_pass9_round03 -> OK
 map copy byte-identical: Ultimate.luau
-fix commit: b4430405
+fix commit: d45225dd
 TEST ONLY, 0 Studio Play frames

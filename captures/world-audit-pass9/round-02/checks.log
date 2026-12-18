@@ -5,5 +5,5 @@ Ran 1 test in 0.000s
 FAILED (failures=1)
 then PASS: python3 -m unittest scripts.test.test_world_pass9_round02 -> OK
 map copy byte-identical: ToolInput.luau
-fix commit: eeda14e1
+fix commit: 3f9eeb98
 TEST ONLY, 0 Studio Play frames
