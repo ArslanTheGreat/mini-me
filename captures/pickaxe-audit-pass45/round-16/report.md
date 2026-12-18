@@ -17,7 +17,7 @@
 - Before fix: exit 1 (test failed first)
 - After fix: exit 0
 - Focused pass 45: `Ran 20 tests in 0.008s OK`
-- Focused pickaxe suite: `Ran 1264 tests in 0.762s FAILED (failures=3, errors=1, skipped=211) with 0 pass 45 failures (4 outside-lane stale pins from origin pass 44 source)` (after origin merge; rerun in final check)
+- Focused pickaxe suite: `Ran 1264 tests in 0.748s FAILED (failures=4, errors=1, skipped=211) with 0 pass 45 failures (5 outside-lane items: pass335 board heading lost on origin main plus 4 stale pins from origin pass 44 source)` (after origin merge; rerun in final check)
 - BETA and map copies byte-identical with `cmp`
 - Commit: `2e6169c7`
 - Proof folder: `captures/pickaxe-audit-pass45/round-16`
