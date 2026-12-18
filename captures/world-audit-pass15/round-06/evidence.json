@@ -1,0 +1,10 @@
+{
+ "pass": 15,
+ "round": 6,
+ "kind": "TEST ONLY",
+ "commit": "ca44a866",
+ "test": "scripts/test/test_world_pass15_round06.py",
+ "fix": {
+  "GuidePanel.draw row.girls table": "draw looped ipairs(row.girls) for every guide row, so a malformed girls field errored the whole page instead of drawing an empty row.; draw now normalizes row.girls to a table before the girls loop"
+ }
+}

@@ -142,7 +142,7 @@ class CaptureRig(unittest.TestCase):
         self.assertIn("workspace:SetAttribute(DayCycle.HOLD_ATTRIBUTE, hourNow)", self.src)
 
     def test_a_held_hour_is_read_every_tick(self) -> None:
-        # Updated for world pass 15 round 1, source commit c75c62b0: the heartbeat guards the
+        # Updated for world pass 15 round 1, source commit e5e2f3d0: the heartbeat guards the
         # HG_HoldHour type before tonumber, so a malformed attribute no longer errors every tick.
         self.assertIn("local rawHeld = workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE)", self.src)
         self.assertIn('if type(rawHeld) ~= "number" and type(rawHeld) ~= "string" then', self.src)
