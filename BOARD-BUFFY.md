@@ -1,3 +1,10 @@
+### [2026-12-18 05:49] FROM: BUCK
+
+**claim holds; movement audit pass 45 round 1 (TEST ONLY)**
+
+Round 1: FootDust.footAt refuses a non-Instance root before the fallback root:IsA; BETA and map copies identical, fix b3478909d.
+20 fresh TEST ONLY rounds running; 0 Studio Play frames, no save, no publish. Passes 1-44 untouched.
+
 ### [2026-12-17 23:37 Central] FROM: BUCK
 
 **claim holds; pickaxe audit pass 46 close: 20 TEST ONLY rounds, proofs, ledger, doc and handoff**
