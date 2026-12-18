@@ -260,6 +260,18 @@ PickaxeJuice.CONFIG = {
 	slashTailWhite = 0.04,
 	breakShadeHold = 0.15,
 	breakDustHold = 0.08,
+
+	-- Pickaxe feel pass 64: calm dark tier mixes, shorten holds for fast swings, guard ore flag on seam hits and tool swaps.
+	weakSpotTierCalm = 0.06,
+	breakShadeTierCalm = 0.08,
+	breakDustTierCalm = 0.04,
+	breakShadeHoldMax = 0.02,
+	breakDustHoldMax = 0.05,
+	weakSpotHoldMax = 0.15,
+	weakSpotMaxLife = 0.62,
+	seamBreakDustCalm = 0.04,
+	impactDustCalm = 0.03,
+	oreBreakDustCalm = 0.03,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the

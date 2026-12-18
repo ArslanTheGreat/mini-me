@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">Pickaxe feel pass 64 look check</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">Compare the code look against the expected pickaxe feel on dark tiers, ore/seam handoff and fast swings. Source mockup, not live Play.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">tier mixes calmed on obsidian/uranium</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#10141b"/>
+      <circle cx="78" cy="104" r="21" fill="#eadfff" stroke="none" stroke-width="2" opacity="1.0"/>
+      <circle cx="146" cy="104" r="21" fill="#fbf8f1" stroke="none" stroke-width="2" opacity="1.0"/>
+      <rect x="199.0" y="72" width="46" height="74" rx="3" fill="#302a2d" opacity="1.0"/>
+      <text x="20" y="168" fill="#8fd694">weak spot 6% warm off-white calm</text>
+      <text x="20" y="188" fill="#8fd694">shade 8% dark neutral calm</text>
+      <text x="20" y="208" fill="#9aa4b2">dust 4% + ore 3% base/warm dust calm</text>
+
+      <text x="12" y="218" fill="#9aa4b2">tier hint stays faint, not purple or grey</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">holds and life capped for fast swings</text>
+            <rect x="20" y="44" width="290" height="150" rx="8" fill="#12161d"/>
+      <rect x="34" y="70" width="260" height="16" rx="4" fill="#12161d"/>
+      <rect x="34" y="70" width="5" height="16" fill="#ffd27a" opacity="0.85"/>
+      <text x="37" y="102" text-anchor="middle" fill="#9aa4b2" font-size="10">shade hold max 0.004 s</text>
+      <rect x="39.2" y="70" width="156" height="16" fill="#6b7a90" opacity="0.85"/>
+      <text x="117" y="102" text-anchor="middle" fill="#9aa4b2" font-size="10">height 0.12</text>
+      <rect x="195.2" y="70" width="104" height="16" fill="#4a5568" opacity="0.85"/>
+      <text x="247" y="102" text-anchor="middle" fill="#9aa4b2" font-size="10">width 0.08</text>
+      <rect x="34" y="132" width="260" height="16" rx="4" fill="#12161d"/>
+      <rect x="34" y="132" width="13" height="16" fill="#ffd27a" opacity="0.85"/>
+      <text x="40" y="164" text-anchor="middle" fill="#9aa4b2" font-size="10">dust hold max 0.021 s</text>
+      <rect x="47.0" y="132" width="247" height="16" fill="#6b7a90" opacity="0.85"/>
+      <text x="170" y="164" text-anchor="middle" fill="#9aa4b2" font-size="10">fade 0.42</text>
+      <text x="20" y="208" fill="#8fd694">weak spot total life 0.62 s + 0.05 pad</text>
+
+      <text x="12" y="218" fill="#9aa4b2">all cues clear before the fastest 0.703 s swing gap</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">ore flag cleaned at hit start and tool swap</text>
+            <rect x="20" y="44" width="290" height="150" rx="8" fill="#12161d"/>
+      <text x="32" y="72" fill="#8fd694">onImpact: clearOreCue() first</text>
+      <text x="32" y="94" fill="#dbe2ea">seam hit after ore starts clean</text>
+      <text x="32" y="120" fill="#8fd694">bindTool / releaseTool / clearLook:</text>
+      <text x="32" y="142" fill="#dbe2ea">state.impactOreHit = false</text>
+      <text x="32" y="170" fill="#9aa4b2">seam break dust calm 4% keeps neutral</text>
+
+      <text x="12" y="218" fill="#9aa4b2">seam hit right after ore stays neutral</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: calmer tier mixes on obsidian/uranium, holds and life capped for fast swings, ore flag cleaned on hit start and tool swaps</text>  </g>
+</svg>
