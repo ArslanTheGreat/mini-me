@@ -1,5 +1,5 @@
-Pass 45 final checks - 2026-12-17 23:36 CST - TEST ONLY, 0 Studio Play frames
-HEAD=f6a4b47eb (merge origin/main f6a4b47eb includes origin 034b6e831); refresh close commit follows
+Pass 45 final checks - 2026-12-17 23:39 CST - TEST ONLY, 0 Studio Play frames
+HEAD=7f445c649 (merge origin/main 7f445c649 includes origin 9e78bdb13); refresh close commit follows
 --- map copy cmp
 cmp OK PickaxeSwing.luau
 cmp OK MineLifeClient.luau
@@ -14,20 +14,20 @@ Ran 20 tests in 0.008s
 OK
 pass45_exit=0
 --- origin pass44 kept
-Ran 20 tests in 0.004s
+Ran 20 tests in 0.003s
 
 OK
 pass44_exit=0
 --- pass43
-FAIL: test_round_19_guard (scripts.test.test_pickaxe_pass43_round19.PickaxePass43Round19Test.test_round_19_guard)
 Ran 20 tests in 0.005s
-FAILED (failures=1)
-pass43_exit=1
+
+OK
+pass43_exit=0
 --- pass42
-FAIL: test_round_16 (scripts.test.test_pickaxe_pass42_round16.PickaxePass42Round16Test.test_round_16)
 Ran 20 tests in 0.008s
-FAILED (failures=1)
-pass42_exit=1
+
+OK
+pass42_exit=0
 --- pass41
 Ran 20 tests in 0.007s
 
@@ -39,7 +39,7 @@ Ran 20 tests in 0.007s
 OK
 pass40_exit=0
 --- pass39
-Ran 20 tests in 0.007s
+Ran 20 tests in 0.008s
 
 OK
 pass39_exit=0
@@ -49,7 +49,7 @@ Ran 20 tests in 0.011s
 OK
 pass38_exit=0
 --- pass37
-Ran 20 tests in 0.004s
+Ran 20 tests in 0.005s
 
 OK
 pass37_exit=0
@@ -59,20 +59,16 @@ Ran 20 tests in 0.010s
 OK
 pass35_exit=0
 --- focused pickaxe
-ERROR: test_prompt_tier_gate_sanitizes_values (test_pickaxe_pass9_round15.PickaxePass9Round15Test.test_prompt_tier_gate_sanitizes_values)
 FAIL: test_round19_board_heading_keeps_the_claim_and_older_headings (test_pickaxe_pass335.PickaxePass335Audit.test_round19_board_heading_keeps_the_claim_and_older_headings)
-FAIL: test_round_16 (test_pickaxe_pass42_round16.PickaxePass42Round16Test.test_round_16)
-FAIL: test_round_19_guard (test_pickaxe_pass43_round19.PickaxePass43Round19Test.test_round_19_guard)
-FAIL: test_the_clip_is_the_same_on_every_rung (test_pickaxe_retime.TimingTest.test_the_clip_is_the_same_on_every_rung)
-Ran 1264 tests in 0.748s
-FAILED (failures=4, errors=1, skipped=211)
+Ran 1264 tests in 0.752s
+FAILED (failures=1, skipped=211)
 --- map pass6 round3
 map6r3_exit=1
 FAIL: test_seams_all_and_face_use_rotated_corners (scripts.test.test_map_pass6_round3.MapPass6Round3.test_seams_all_and_face_use_rotated_corners)
-Ran 3 tests in 0.013s
+Ran 3 tests in 0.008s
 FAILED (failures=1)
 --- ledger
-PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3036 rows
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3096 rows
 ledger_exit=0
 --- baseline
 BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
@@ -81,10 +77,10 @@ baseline_exit=0
 queues: 4, all with DONE, NOW and NEXT, none idle
 QUEUE OK
 queue_exit=0
---- full suite (same code tree, /tmp/final45b_full.log)
-Ran 6323 tests in 139.057s
-FAILED (failures=82, errors=1, skipped=1584)
-0 pass 45 failures; all failures/errors outside lane and not edited
+--- full suite (same code tree, /tmp/final45c_full.log)
+Ran 6343 tests in 135.838s
+FAILED (failures=80, skipped=1584)
+0 pass 45 failures; all 80 failures outside lane and not edited
 --- board headings
 pass45=21
 --- conflict markers
