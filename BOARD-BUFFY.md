@@ -4,6 +4,10 @@
 
 frame treats infinite Health dead; Gale.play accepts a non-table payload; FootIK.step sanitizes stored weight; Parkour.canClimb rejects non-finite distance and top; stale pass 16 pins updated; tests first.
 R6 C0 only, gait R3 and locked baseline untouched, TEST ONLY, 0 Studio Play frames.
+**claim holds; world pass 9 round 3: Ultimate.canFire rejects non-finite charge and clock values (TEST ONLY)**
+
+scripts/test/test_world_pass9_round03.py failed first, then passed after the fix; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 ### [2026-12-18 02:10] FROM: BUCK
 

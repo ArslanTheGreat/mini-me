@@ -23,3 +23,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round02.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: ToolInput tool cooldown finite guard; pass 8 never touched cooldownOf.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - Ultimate.canFire rejects non-finite charge and clock values
+
+- **Fault / gap:** `Ultimate.canFire` passed a NaN charge as full and NaN/infinite clocks into the cooldown check, and an infinite readyAt reached `%d` formatting.
+- **Fix:** Added finite charge, readyAt and now guards returning still charging or cooling down before the format, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round03.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: pass 9 round 3 fault in `Ultimate.luau` not covered by passes 1 to 8.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
