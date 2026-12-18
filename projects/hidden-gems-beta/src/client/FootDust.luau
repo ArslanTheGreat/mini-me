@@ -464,6 +464,8 @@ local function landingSurface(character, root): (Vector3?, Vector3?, Enum.Materi
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { character }
+	params.RespectCanCollide = true
+	params.IgnoreWater = true
 	local hit = workspace:Raycast(root.Position + Vector3.new(0, 1, 0), Vector3.new(0, -8, 0), params)
 	if hit then
 		return hit.Position, hit.Normal, hit.Material
