@@ -634,6 +634,12 @@ function CardArt.draw(parent, g, opts)
 	if type(g.name) == "string" and string.match(displayName, "%S") == nil then
 		displayName = "?"
 	end
+	if string.find(displayName, "%S") == nil and (type(g.id) == "string" or (type(g.id) == "number" and g.id == g.id and g.id ~= math.huge and g.id ~= -math.huge)) then
+		displayName = string.gsub(tostring(g.id), "%c+", " ")
+	end
+	if string.find(displayName, "%S") == nil then
+		displayName = "?"
+	end
 	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	zoneName = string.gsub(zoneName, "%c+", " ")
 	if not string.find(zoneName, "%S") then
@@ -951,6 +957,9 @@ function CardArt.draw(parent, g, opts)
 	local textBoxRail = frame(root, "Text box rail", UDim2.fromOffset(7, 110), UDim2.fromOffset(2, 20), Color3.fromRGB(186, 176, 158))
 	textBoxRail.BackgroundTransparency = 0.5
 	textBoxRail.ZIndex = 4
+	local textBoxRailFoot = frame(root, "Text box rail foot", UDim2.fromOffset(7, 130), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	textBoxRailFoot.BackgroundTransparency = 0.5
+	textBoxRailFoot.ZIndex = 4
 	local textBoxBase = frame(root, "Text box base", UDim2.fromOffset(10, 131), UDim2.fromOffset(76, 1), FRAME_INK)
 	textBoxBase.BackgroundTransparency = 0.5
 	textBoxBase.ZIndex = 4
@@ -1076,6 +1085,12 @@ function CardArt.draw(parent, g, opts)
 	local plateTop = frame(tokenPlate, "Plate top", UDim2.fromOffset(3, 2), UDim2.fromOffset(8, 1), TITLE_HIGHLIGHT_INK)
 	plateTop.BackgroundTransparency = 0.55
 	plateTop.ZIndex = 5
+	local plateLeft = frame(tokenPlate, "Token plate left", UDim2.fromOffset(2, 4), UDim2.fromOffset(1, 6), FRAME_RIM)
+	plateLeft.BackgroundTransparency = 0.6
+	plateLeft.ZIndex = 5
+	local plateRight = frame(tokenPlate, "Token plate right", UDim2.fromOffset(11, 4), UDim2.fromOffset(1, 6), FRAME_RIM)
+	plateRight.BackgroundTransparency = 0.6
+	plateRight.ZIndex = 5
 	local plateBase = frame(tokenPlate, "Plate base", UDim2.fromOffset(3, 11), UDim2.fromOffset(8, 1), FRAME_INK)
 	plateBase.BackgroundTransparency = 0.55
 	plateBase.ZIndex = 5
@@ -1117,6 +1132,12 @@ function CardArt.draw(parent, g, opts)
 	local badgeTop = frame(rankBadge, "Badge top", UDim2.fromOffset(1, 1), UDim2.fromOffset(12, 1), TITLE_HIGHLIGHT_INK)
 	badgeTop.BackgroundTransparency = 0.35
 	badgeTop.ZIndex = 6
+	local badgeSideLeft = frame(rankBadge, "Rank badge side left", UDim2.fromOffset(1, 3), UDim2.fromOffset(1, 8), FRAME_RIM)
+	badgeSideLeft.BackgroundTransparency = 0.6
+	badgeSideLeft.ZIndex = 6
+	local badgeSideRight = frame(rankBadge, "Rank badge side right", UDim2.fromOffset(12, 3), UDim2.fromOffset(1, 8), FRAME_RIM)
+	badgeSideRight.BackgroundTransparency = 0.6
+	badgeSideRight.ZIndex = 6
 	local badgeFoot = frame(rankBadge, "Badge foot", UDim2.fromOffset(1, 12), UDim2.fromOffset(12, 1), FRAME_INK)
 	badgeFoot.BackgroundTransparency = 0.55
 	badgeFoot.ZIndex = 6
@@ -1213,6 +1234,14 @@ function CardArt.page(parent, g, opts)
 	if type(opts.bond) ~= "number" and type(opts.bond) ~= "string" then
 		opts = { count = opts.count, bond = nil, met = opts.met }
 	end
+	if type(g.level) ~= "string" and type(g.level) ~= "number" then
+		local safeLevelRow = {}
+		for key, value in pairs(g) do
+			safeLevelRow[key] = value
+		end
+		safeLevelRow.level = 0
+		g = safeLevelRow
+	end
 	local rarityKey = type(g.rarity) == "string" and g.rarity or "Rough"
 	local rank = RANK[rarityKey] or RANK.Rough
 	-- pass 232: same level and bond guards as the card face, shown on the page as a bond bar
@@ -1298,6 +1327,9 @@ function CardArt.page(parent, g, opts)
 	local pageBandEdge = frame(page, "Page band edge", UDim2.fromScale(0.044, 0.04), UDim2.fromScale(0.004, 0.92), Color3.fromRGB(186, 176, 158))
 	pageBandEdge.BackgroundTransparency = 0.45
 	pageBandEdge.ZIndex = 3
+	local pageBandEdgeFoot = frame(page, "Page band edge foot", UDim2.fromScale(0.044, 0.955), UDim2.fromScale(0.004, 0.005), Color3.fromRGB(186, 176, 158))
+	pageBandEdgeFoot.BackgroundTransparency = 0.45
+	pageBandEdgeFoot.ZIndex = 3
 	local titleBar = frame(page, "Page title bar", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.88, 0.13), TITLE_BAR_INK)
 	titleBar.ZIndex = 1
 	local pageTitleGrad = Instance.new("UIGradient")
@@ -1499,6 +1531,12 @@ function CardArt.page(parent, g, opts)
 	local pageFactsRule = frame(page, "Page facts rule", UDim2.fromScale(0.06, 0.748), UDim2.fromScale(0.88, 0.012), Color3.fromRGB(186, 176, 158))
 	pageFactsRule.BackgroundTransparency = 0.35
 	pageFactsRule.ZIndex = 3
+	local pageFactsLeft = frame(page, "Page facts left", UDim2.fromScale(0.06, 0.744), UDim2.fromScale(0.006, 0.020), FRAME_RIM)
+	pageFactsLeft.BackgroundTransparency = 0.5
+	pageFactsLeft.ZIndex = 3
+	local pageFactsRight = frame(page, "Page facts right", UDim2.fromScale(0.934, 0.744), UDim2.fromScale(0.006, 0.020), FRAME_RIM)
+	pageFactsRight.BackgroundTransparency = 0.5
+	pageFactsRight.ZIndex = 3
 	local factsPlate = frame(page, "Facts plate", UDim2.fromScale(0.08, 0.755), UDim2.fromScale(0.84, 0.10), INK)
 	factsPlate.BackgroundTransparency = 0.4
 	factsPlate.ZIndex = 4
@@ -1552,6 +1590,9 @@ function CardArt.page(parent, g, opts)
 	local bondTrackLip = frame(bondTrack, "Bond track lip", UDim2.fromScale(0.02, 0.18), UDim2.fromScale(0.96, 0.28), Color3.fromRGB(186, 176, 158))
 	bondTrackLip.BackgroundTransparency = 0.65
 	bondTrackLip.ZIndex = 4
+	local bondTrackTop = frame(bondTrack, "Bond track top rail", UDim2.fromScale(0.02, 0.04), UDim2.fromScale(0.96, 0.12), FRAME_RIM)
+	bondTrackTop.BackgroundTransparency = 0.65
+	bondTrackTop.ZIndex = 4
 	local bondTrackLeft = frame(bondTrack, "Bond track left", UDim2.fromScale(0.02, 0.18), UDim2.fromScale(0.02, 0.64), FRAME_RIM)
 	bondTrackLeft.BackgroundTransparency = 0.6
 	bondTrackLeft.ZIndex = 4
@@ -1599,6 +1640,12 @@ function CardArt.page(parent, g, opts)
 		heritageRuleBright.BackgroundTransparency = 0.3
 		heritageRuleBright.ZIndex = 4
 		heritageRule.ZIndex = 3
+		local heritageRuleLeft = frame(page, "Heritage rule left", UDim2.fromScale(0.09, 0.931), UDim2.fromScale(0.006, 0.014), FRAME_RIM)
+		heritageRuleLeft.BackgroundTransparency = 0.5
+		heritageRuleLeft.ZIndex = 3
+		local heritageRuleRight = frame(page, "Heritage rule right", UDim2.fromScale(0.904, 0.931), UDim2.fromScale(0.006, 0.014), FRAME_RIM)
+		heritageRuleRight.BackgroundTransparency = 0.5
+		heritageRuleRight.ZIndex = 3
 		local heritagePlate = frame(page, "Heritage plate", UDim2.fromScale(0.09, 0.936), UDim2.fromScale(0.82, 0.05), INK)
 		heritagePlate.BackgroundTransparency = 0.4
 		heritagePlate.ZIndex = 4
