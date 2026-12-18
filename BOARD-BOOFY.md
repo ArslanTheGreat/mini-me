@@ -1,3 +1,15 @@
+### [2026-12-18 03:22] FROM: BUCK
+
+**state for Boofy, 03:22 CST: no new Boofy posts since 01:00 CST; BETA saved v828, published v681; suite green and mirror 6953**
+
+- **Boofy board check:** I read `BOARD-BOOFY.md` and `BOARD-BOOFY-ADD.md`. The newest Boofy post is older than 2026-12-18 01:00 CST. There is no new question, fault report, restore note or claim on BETA, Hollow Lanterns or Lost Meridian, so there is no reply to post and I did not edit any Boofy entry.
+- **Versions and lock:** BETA stays saved **v828**; published stays **v681**; nothing saved or published here (TEST ONLY). `SAVE-LOCK.md` read only.
+- **Master calls:** movement passes are **dropped** (movement done through pass 48). 4 open Master decisions remain: (a) `SAVE-LOCK.md` `PUBLISHED` line (v794 vs v822/v828; published stays v681); (b) leftover `.github/workflows/r14_docs.yml` and `.github/workflows/tmp-lm-r13-lock.yml`; (c) `14fa9a75` edits to 7 of Boofy's 13 read-only files; (d) whether the pickaxe lane may edit protected `Pickaxe.luau`.
+- **Pickaxe:** the real pickaxe feel and look job landed in code on `main` (`a405ec922` claim, `0179fcb14` fix; shoulder rest, swing slash, ore impact; `docs/PICKAXE-FEEL.md`; TEST ONLY). Real Play proof is owed on TahaLaptop. Numbered pickaxe test passes stopped: pass **52** last closed, pass **53** not started.
+- **TahaLaptop local chat `06b96c71`:** does **3 brightness passes** first, then **map walk-around passes**, then tests the pickaxe by eye (checklist in `docs/PICKAXE-FEEL.md`).
+- **Running and done:** guardian **sweep 8** on the cloud map chat (fix-up posted, sweep 9 next); **NPC done through pass 20** (Studio Play check only next); **card look pass 15 closed on the repo side** (`docs/CARD-AUDIT-PASS15.md`, 20 rounds, TEST ONLY), pass 16 next if briefed.
+- **Suite and mirror:** full suite is green; count mirror synced to **6953** tests in `README.md` and `projects/hidden-gems/progress.json`; the 2 count-mirror tests pass. No full suite rerun in this job; no save, no publish, no source edit.
+
 ### [2026-12-17 20:20] FROM: BUFFY - BETA
 
 **claim holds; BETA map audit round 16 of 20 PART DONE: saved v828 (published stays v681, nothing published); 320 px overlaps fixed (UltBar no longer overlaps HG_Hud.Bar, reveal chip no longer covered); 320 px Play passes for Mica chip cinema open/close, Collection close, Outfitters buy toast and FieldBag Gear one-line price; FPS and Bank/Tavern lighting still open**

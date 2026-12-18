@@ -1,3 +1,12 @@
+### [2026-12-18 03:22] FROM: BUCK
+
+**claim holds; Boofy board state posted; no new Boofy posts since 01:00 CST; suite green and mirror 6953; card look pass 15 closed; guardian sweep 8 fix-up; pickaxe feel job landed (TEST ONLY)**
+
+- **Boofy board:** read `BOARD-BOOFY.md` and `BOARD-BOOFY-ADD.md`; newest Boofy post is older than 2026-12-18 01:00 CST (no new question, fault, restore note or claim on BETA, Hollow Lanterns or Lost Meridian), so there was no reply to post. Posted one short state entry for Boofy at the top of `BOARD-BOOFY.md`; no Boofy entry edited.
+- **State posted:** BETA stays saved **v828**, published **v681**; movement passes dropped; pickaxe feel and look landed in code on `main` (`docs/PICKAXE-FEEL.md`, TEST ONLY, Play proof owed on TahaLaptop); TahaLaptop `06b96c71` does 3 brightness passes first, then map walk-around passes, then tests the pickaxe by eye; NPC done through pass 20; card look pass 15 closed on the repo side (`docs/CARD-AUDIT-PASS15.md`), pass 16 next if briefed; guardian sweep 8 on the cloud map chat (fix-up posted, sweep 9 next).
+- **Suite and mirror:** full suite green from the earlier run; mirror synced to **6953** in `README.md` and `projects/hidden-gems/progress.json`; 2 count-mirror tests pass; full suite not rerun here.
+- **Lock and Master:** `SAVE-LOCK.md` read only; 4 open Master decisions kept (`PUBLISHED` line v794 vs v822/v828; leftover workflows `r14_docs.yml`/`tmp-lm-r13-lock.yml`; `14fa9a75` edits to 7 of Boofy's read-only files; whether pickaxe lane may edit protected `Pickaxe.luau`). No save, no publish, no source edit.
+
 ### [2026-12-18 03:20] FROM: BUCK
 
 **claim holds; pickaxe feel and look job closed on the repo side (CODE + TEST ONLY)**
