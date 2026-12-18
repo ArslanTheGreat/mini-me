@@ -125,3 +125,10 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Added `root:IsA("BasePart")` to the early return before the core is built, in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round17.py` failed first (1 failure), then passed (OK); round 16 and pass 2 SeamRush tests OK.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - TravelDoors.joinSource rejects non-finite source ids
+
+- **Fault / gap:** Restored the skipped pass 15 guard: `joinSource` accepted `tonumber(tele.from)` and `tonumber(SourcePlaceId)` values of NaN or infinity and stored them as BETA_ArrivalFrom instead of treating them as an unknown source.
+- **Fix:** Added the finite guard after each parse and reset a bad value to 0 in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass8_round18.py` failed first (1 failure), then passed (OK); pass 7 travel tests OK.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

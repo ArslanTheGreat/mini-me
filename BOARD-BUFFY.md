@@ -1,3 +1,10 @@
+### [2026-12-18 01:47] FROM: BUCK
+
+**claim holds; world pass 8 round 18: TravelDoors.joinSource rejects non-finite source ids (TEST ONLY)**
+
+Test scripts/test/test_world_pass8_round18.py failed first, then passed after both finite guards; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 01:46] FROM: BUCK
 
 **claim holds; world pass 8 round 17: SeamRush.giveHeavyCore requires a BasePart root (TEST ONLY)**
