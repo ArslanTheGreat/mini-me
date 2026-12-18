@@ -1576,6 +1576,9 @@ function CardArt.page(parent, g, opts)
 	local bondTrackLip = frame(bondTrack, "Bond track lip", UDim2.fromScale(0.02, 0.18), UDim2.fromScale(0.96, 0.28), Color3.fromRGB(186, 176, 158))
 	bondTrackLip.BackgroundTransparency = 0.65
 	bondTrackLip.ZIndex = 4
+	local bondTrackTop = frame(bondTrack, "Bond track top rail", UDim2.fromScale(0.02, 0.04), UDim2.fromScale(0.96, 0.12), FRAME_RIM)
+	bondTrackTop.BackgroundTransparency = 0.65
+	bondTrackTop.ZIndex = 4
 	local bondTrackLeft = frame(bondTrack, "Bond track left", UDim2.fromScale(0.02, 0.18), UDim2.fromScale(0.02, 0.64), FRAME_RIM)
 	bondTrackLeft.BackgroundTransparency = 0.6
 	bondTrackLeft.ZIndex = 4
