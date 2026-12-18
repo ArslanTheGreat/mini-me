@@ -107,7 +107,11 @@ local function push(player: Player)
 	local p = profiles[player]
 	if not p then return end
 	p.dust = walletShards(player)
-	local before = p.lastDust or 0
+	-- Pass 14 round 18: a corrupt lastDust falls back to 0 before the threshold check.
+	local before = p.lastDust
+	if type(before) ~= "number" or before ~= before or math.abs(before) == math.huge then
+		before = 0
+	end
 	p.lastDust = p.dust
 	player:SetAttribute("DW_Shards", p.dust)
 	player:SetAttribute("DW_PityA", p.pityA)
@@ -193,6 +197,10 @@ function DeepWell.addDust(player: Player, amount: number)
 		return 0
 	end
 	-- the Miner girl is the small mining bonus: one more Shards on every seam
+	-- Pass 14 round 19: a corrupt non-table collection cannot error the Miner bonus test.
+	if type(p.collection) ~= "table" then
+		p.collection = {}
+	end
 	local miners = p.collection["miner"]
 	if type(miners) == "number" and miners == miners and math.abs(miners) ~= math.huge and miners > 0 then
 		amount += 1

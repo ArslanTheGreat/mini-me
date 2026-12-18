@@ -385,7 +385,13 @@ local function rigOf(model: Model): { [string]: { joint: Motor6D, base: CFrame }
 	for key, name in pairs(JOINT_NAMES) do
 		local joint = model:FindFirstChild(name, true)
 		if joint and joint:IsA("Motor6D") then
-			rig[key] = { joint = joint, base = joint.C0 }
+			-- Pass 14 round 2: only keep a joint whose C0 base reads cleanly.
+			local okBase, base = pcall(function()
+				return joint.C0
+			end)
+			if okBase and base ~= nil then
+				rig[key] = { joint = joint, base = base }
+			end
 		end
 	end
 	return rig
@@ -418,7 +424,11 @@ local function place(model: Model, floorCF: CFrame)
 		local sizeY = foot.Size and foot.Size.Y
 		if finite(sizeY) and finite(foot.Position.Y) then
 			local feetY = foot.Position.Y - sizeY / 2
-			local rootY = root.Position.Y
+			-- Pass 14 round 5: read the root position inside pcall before using it for the floor offset.
+			local okRoot, rootPos = pcall(function()
+				return root.Position
+			end)
+			local rootY = if okRoot and rootPos then rootPos.Y else nil
 			if finite(feetY) and finite(rootY) then
 				offset = rootY - feetY
 			end
@@ -688,7 +698,16 @@ local function animateWalk(entry, dt: number, moving: boolean)
 	entry.clock = entry.clock + dt
 	blinkEyes(entry)
 	local speed = 0
-	local velocity = entry.root and entry.root.AssemblyLinearVelocity
+	local velocity = nil
+	if entry.root and entry.root:IsA("BasePart") then
+		-- Pass 14 round 3: read the root velocity inside pcall so a malformed root cannot error the walk.
+		local okVel, vel = pcall(function()
+			return entry.root.AssemblyLinearVelocity
+		end)
+		if okVel then
+			velocity = vel
+		end
+	end
 	if velocity and finite(velocity.Magnitude) then
 		speed = math.min(velocity.Magnitude, 12)
 	end
@@ -824,6 +843,10 @@ RunService.Heartbeat:Connect(function(dt)
 			-- Pass 12 round 4: a corrupt waypoint index restarts at the first waypoint.
 			if type(entry.index) ~= "number" or entry.index ~= entry.index or math.abs(entry.index) == math.huge or entry.index < 1 or entry.index > #entry.waypoints or entry.index ~= math.floor(entry.index) then
 				entry.index = 1
+			end
+			-- Pass 14 round 4: a corrupt pause timer cannot error the heartbeat math.
+			if type(entry.pause) ~= "number" or entry.pause ~= entry.pause or math.abs(entry.pause) == math.huge then
+				entry.pause = 0
 			end
 			if nearest and best < 4 then
 				local flat = Vector3.new(nearest.X - anchor.X, 0, nearest.Z - anchor.Z).Magnitude

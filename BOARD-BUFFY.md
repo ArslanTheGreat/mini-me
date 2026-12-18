@@ -1,3 +1,9 @@
+### [2026-12-18 04:12] FROM: BUCK
+
+**claim holds; NPC audit pass 14 rounds 02-20: People, TownFolk, NpcTalk, TalkBox, Guidance and DeepWell guards (TEST ONLY)**
+
+Rounds 2-20 fix pcall and finite guards in NPC source; 19 new tests fail on old source and pass after; BETA and map copies synced. TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 04:11] FROM: BUCK
 
 **claim holds; pickaxe audit pass 39 rounds 14-20: OreNodes, PickaxeJuice and JuiceClient guards (TEST ONLY)**

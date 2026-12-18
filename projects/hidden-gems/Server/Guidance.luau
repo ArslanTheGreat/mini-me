@@ -246,7 +246,12 @@ local function snapshot(s): any
 	end
 	local daily = {}
 	for index, slot in ipairs(s.daily) do
-		daily[index] = { win = slot.win, have = slot.have, paid = slot.paid }
+		-- Pass 14 round 20: a corrupt non-table daily slot is saved as a fresh blank slot.
+		if type(slot) == "table" then
+			daily[index] = { win = slot.win, have = slot.have, paid = slot.paid }
+		else
+			daily[index] = { win = 0, have = 0, paid = false }
+		end
 	end
 	return {
 		version = 1,
@@ -311,7 +316,8 @@ local function restore(player: Player, saved: any): any
 	s.earned = math.max(0, math.floor(finiteNumber(saved.earned, 0)))
 	s.pulls = math.max(0, math.floor(finiteNumber(saved.pulls, 0)))
 	s.kills = math.max(0, math.floor(finiteNumber(saved.kills, 0)))
-	s.lastDust = finiteNumber(saved.lastDust, s.lastDust)
+	-- Pass 14 round 15: a negative saved lastDust is clamped to 0.
+	s.lastDust = math.max(0, finiteNumber(saved.lastDust, s.lastDust))
 	if type(saved.daily) == "table" then
 		for index in ipairs(DAILY) do
 			local slot = saved.daily[index]
@@ -941,7 +947,12 @@ local function sweepCheck(player: Player)
 		if okAll and type(entries) == "table" then
 			gotAll = true
 			for _, entry in ipairs(entries) do
-				note(entry.model or entry)
+				-- Pass 14 round 16: only a table seam entry can carry a model field.
+				local item = entry
+				if type(entry) == "table" then
+					item = entry.model or entry
+				end
+				note(item)
 			end
 		end
 	end
@@ -1205,6 +1216,10 @@ local function tick()
 				end
 			end
 		local ch = player.Character
+		-- Pass 14 round 17: only an Instance character can be searched for the root.
+		if ch ~= nil and typeof(ch) ~= "Instance" then
+			ch = nil
+		end
 		local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
 		local rootY = nil
 		if root and root:IsA("BasePart") then
