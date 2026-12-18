@@ -8,6 +8,9 @@ local FloorPatch = {}
 local slate = Color3.fromRGB(74, 70, 66)
 
 local function slab(cf, parent)
+	if typeof(cf) ~= "CFrame" or typeof(parent) ~= "Instance" then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = "Patch floor"
 	p.Anchored = true
@@ -69,6 +72,14 @@ local function patch(at: Vector3, folder, made: { number })
 end
 
 local function line(from: Vector3, to: Vector3, folder, made: { number })
+	if typeof(from) ~= "Vector3" or typeof(to) ~= "Vector3" then
+		return
+	end
+	if from.X ~= from.X or from.Y ~= from.Y or from.Z ~= from.Z or to.X ~= to.X or to.Y ~= to.Y or to.Z ~= to.Z
+		or math.abs(from.X) == math.huge or math.abs(from.Y) == math.huge or math.abs(from.Z) == math.huge
+		or math.abs(to.X) == math.huge or math.abs(to.Y) == math.huge or math.abs(to.Z) == math.huge then
+		return
+	end
 	local delta = to - from
 	local steps = math.max(1, math.ceil(delta.Magnitude / 6))
 	for i = 0, steps do

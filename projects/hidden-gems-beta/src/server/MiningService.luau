@@ -168,6 +168,49 @@ local function coin()
 	return math.random()
 end
 
+-- Play walk-around fix: a seam shows its grade on the wall, so the prompt-path core must carry
+-- that grade and the break must pay the seam's tier Shards, the same as PhysicalMining's path.
+local function seamGradeNumber(model): number?
+	local names = if type(Config) == 'table' and type(Config.gradeNames) == 'table' and #Config.gradeNames > 0 then Config.gradeNames else { 'I', 'II', 'III', 'IV', 'V' }
+	local function whole(value): number?
+		if type(value) == 'number' and value == value and math.abs(value) ~= math.huge and value >= 1 then
+			return math.clamp(math.floor(value), 1, #names)
+		end
+		return nil
+	end
+	local shown = model:GetAttribute('Grade')
+	local number = whole(shown)
+	if number then
+		return number
+	end
+	if type(shown) == 'string' and shown ~= '' then
+		for index, name in ipairs(names) do
+			if name == shown then
+				return index
+			end
+		end
+		number = whole(tonumber(shown))
+		if number then
+			return number
+		end
+	end
+	return whole(model:GetAttribute('GradeNumber'))
+end
+
+local function seamShardAmount(model): number
+	local tier = model:GetAttribute('SeamTier')
+	if type(tier) ~= 'string' or tier == '' then
+		tier = 'timber'
+	end
+	local economy = if type(Config) == 'table' and type(Config.economy) == 'table' then Config.economy else {}
+	local byTier = if type(economy.shardsPerTier) == 'table' then economy.shardsPerTier else {}
+	local amount = tonumber(byTier[tier]) or tonumber(economy.shardsPerSeam) or 5
+	if amount ~= amount or math.abs(amount) == math.huge or amount <= 0 then
+		amount = 5
+	end
+	return math.max(1, math.floor(amount + 0.5))
+end
+
 local function reward(player, model, quiet)
 	Save.profile(player)
 	-- PhysicalMining owns the loose core and its Take prompt; its hit call must not also add a core to the bag.
@@ -185,14 +228,40 @@ local function reward(player, model, quiet)
 		kind = 'tier1'
 	end
 	local core = Mining.makeCore(kind, coin(), coin())
+	local forced = seamGradeNumber(model)
+	if type(core) == 'table' and forced then
+		core.grade = forced
+		core.gradeName = Config.gradeNames[forced]
+		core.label = 'Tier ' .. tostring(core.tier) .. ' core (' .. tostring(core.gradeName) .. ')'
+	end
 	-- Pass 88: the miner owns the list, so the payout and the bench always agree.
 	local held = MiningService.addCores(player, core)
 	if not held then
 		Save.toast(player, 'Bag is full')
-		return
+	else
+		Save.push(player)
+		Save.toast(player, 'Found a ' .. core.label)
 	end
-	Save.push(player)
-	Save.toast(player, 'Found a ' .. core.label)
+	-- Play walk-around fix: the prompt path paid no Shards at all, so BETA_Shards stayed 0 after
+	-- PaidDust=true. Pay the seam tier's Shards and advance the quest count like the strike path.
+	local tier = model:GetAttribute('SeamTier')
+	if type(tier) ~= 'string' or tier == '' then
+		tier = 'timber'
+	end
+	pcall(function()
+		local DeepWell = require(script.Parent:WaitForChild('DeepWell'))
+		if type(DeepWell) == 'table' and type(DeepWell.addDust) == 'function' then
+			local amount = seamShardAmount(model)
+			local total = DeepWell.addDust(player, amount)
+			print(string.format("[Shards] seam %s paid %d, Shards now %s", tostring(model.Name), amount, tostring(total)))
+		end
+	end)
+	pcall(function()
+		local Guidance = require(script.Parent:WaitForChild('Guidance'))
+		if type(Guidance) == 'table' and type(Guidance.seamBroke) == 'function' then
+			Guidance.seamBroke(player, tier)
+		end
+	end)
 	-- Save the moment the core is cut, not when the player leaves. A phone player who
 	-- closes the app right here keeps the core.
 	local saved = Save.save(player)

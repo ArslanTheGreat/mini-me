@@ -67,6 +67,9 @@ end
 
 -- The row for a model, and the row's name. `nil` means this model is not a creature.
 local function kindOf(model): (any, string?)
+	if typeof(model) ~= "Instance" then
+		return nil
+	end
 	local named = model:GetAttribute("Kind")
 	if type(named) == "string" then
 		local row = ALIASES[slug(named)]
@@ -178,14 +181,20 @@ local function callSound(model, anchor)
 end
 
 local function nearestPlayer(position)
+	if typeof(position) ~= "Vector3" then
+		return nil, math.huge
+	end
 	local best, bestDistance = nil, math.huge
 	for _, player in ipairs(Players:GetPlayers()) do
 		local character = player.Character
 		local root = character and character:FindFirstChild("HumanoidRootPart")
-		if root then
-			local distance = (root.Position - position).Magnitude
-			if distance < bestDistance then
-				best, bestDistance = character, distance
+		if root and root:IsA("BasePart") then
+			local p = root.Position
+			if p.X == p.X and p.Y == p.Y and p.Z == p.Z and math.abs(p.X) ~= math.huge and math.abs(p.Y) ~= math.huge and math.abs(p.Z) ~= math.huge then
+				local distance = (p - position).Magnitude
+				if distance < bestDistance then
+					best, bestDistance = character, distance
+				end
 			end
 		end
 	end
@@ -194,6 +203,11 @@ end
 
 -- A waypoint a short walk from home, at the same height, so a beetle stays on its ledge.
 local function waypoint(home, range)
+	if typeof(home) ~= "Vector3" or type(range) ~= "number" or range ~= range or math.abs(range) == math.huge
+		or home.X ~= home.X or home.Y ~= home.Y or home.Z ~= home.Z
+		or math.abs(home.X) == math.huge or math.abs(home.Y) == math.huge or math.abs(home.Z) == math.huge then
+		return home
+	end
 	local angle = math.random() * math.pi * 2
 	local radius = range * (0.35 + math.random() * 0.65)
 	return home + Vector3.new(math.cos(angle) * radius, 0, math.sin(angle) * radius)
