@@ -1245,6 +1245,7 @@ function CardArt.page(parent, g, opts)
 			trimOf(g), heritageText)
 		heritageLine.TextXAlignment = Enum.TextXAlignment.Left
 		heritageLine.TextTransparency = 0.25
+		heritageLine.TextColor3 = tint(trimOf(g), PAGE_INK, 0.55)
 		heritageLine.ZIndex = 5
 	end
 	return page
