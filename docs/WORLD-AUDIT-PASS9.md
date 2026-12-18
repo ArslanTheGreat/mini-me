@@ -63,3 +63,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round07.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: GemkinPanel answer.line type guard; round 5 of pass 1 only fixed upgrade note line, not openPanel.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - TravelDoors portal loop rejects non-BasePart root
+
+- **Fault / gap:** The TravelDoors portal nearest-player loop read (root :: any).Position after finding any child named HumanoidRootPart, so a Folder or malformed child errored the portal step.
+- **Fix:** startPortalLoop nils a non-BasePart root before the nearest-player distance, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round08.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: TravelDoors portal nearest-player root type guard; pass 8 round 14 was SprintBar only.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

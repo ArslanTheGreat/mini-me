@@ -738,6 +738,9 @@ local function startPortalLoop(holder: Instance)
 				for _, player in ipairs(Players:GetPlayers()) do
 					local char = player.Character
 					local root = char and char:FindFirstChild("HumanoidRootPart")
+					if root and not root:IsA("BasePart") then
+						root = nil
+					end
 					if root then
 						d = math.min(d, (r.centre.Position - (root :: any).Position).Magnitude)
 					end
