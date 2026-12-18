@@ -254,7 +254,7 @@ local function placeRow(p)
 	for i,btn in buttons do
 		local r=p.bar.buttons[i]
 		btn.Size=UDim2.fromOffset(r.w,r.h)
-		btn.Position=UDim2.fromOffset(r.x-p.bar.row.x,0)
+		btn.Position=UDim2.fromOffset(r.x-p.bar.row.x,r.y-p.bar.row.y)
 	end
 end
 
@@ -481,7 +481,6 @@ end)
 RunService.RenderStepped:Connect(function()
 	local ch = player.Character
 	local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
-	if root and not root:IsA("BasePart") then root = nil end
 	local camera = workspace.CurrentCamera
 	if not root or not camera then return end
 	local origin = root.Position

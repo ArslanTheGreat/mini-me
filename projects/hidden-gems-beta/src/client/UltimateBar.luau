@@ -22,14 +22,15 @@ local RadiantRing = require(script.Parent:WaitForChild("RadiantRing"))
 local gui = Instance.new("ScreenGui")
 gui.Name = "HG_Ultimate"
 gui.ResetOnSpawn = false
-gui.IgnoreGuiInset = true
+gui.IgnoreGuiInset = false
 gui.DisplayOrder = 5
 gui.Parent = playerGui
 
 local panel = Instance.new("Frame")
 panel.Name = "HG_UltBar"
 panel.Size = UDim2.fromOffset(Ultimate.SHOW.width, Ultimate.SHOW.height)
-panel.Position = UDim2.new(0, 12, 0, 110)
+-- Round 16: draw in the safe area below the wallet bar so the ultimate bar never overlaps HG_Hud.Bar.
+panel.Position = UDim2.new(0, 12, 0, 96)
 panel.BackgroundColor3 = Color3.fromRGB(16, 18, 24)
 panel.BackgroundTransparency = 0.15
 panel.BorderSizePixel = 0

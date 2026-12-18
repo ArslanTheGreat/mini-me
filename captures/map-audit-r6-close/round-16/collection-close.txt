@@ -1,0 +1,4 @@
+toast: ERR: sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Tools.ExecuteLuauTool:285: sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Util.CommandExecution:80: Failed to parse command code
+collection open: vis=true edge=CARDS do=60 close=213,6 100x26
+tap close: Success
+collection after: vis=false edge=nil do=0 core=false title="Tier 1 core"

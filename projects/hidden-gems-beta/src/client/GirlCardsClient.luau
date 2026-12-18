@@ -53,9 +53,18 @@ local openDetail
 local gui = Instance.new("ScreenGui")
 gui.Name = "GirlCards"
 gui.ResetOnSpawn = false
-gui.IgnoreGuiInset = true
+-- Round 16: draw in the safe area like the bag and HUD so the collection page and edge card
+-- are not shifted 58 px above the screen on a 320 px phone.
+gui.IgnoreGuiInset = false
 gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 gui.Parent = player:WaitForChild("PlayerGui")
+
+-- Round 16: the collection page and the reveal cinema are modal; they draw above the HUD and mark
+-- EdgeMenu so the HUD hides while they are open (the same rule the bag and the shop use).
+local page, cinema, closePage
+local function syncLayer()
+	gui.DisplayOrder = if (page and page.Visible) or (cinema and cinema.Visible) then 60 else 0
+end
 
 local function girlById(id)
 	local list = type(state.girls) == "table" and state.girls or {}
@@ -78,7 +87,8 @@ end
 local edge = Instance.new("Frame")
 edge.Name = "Party edge"
 edge.AnchorPoint = Vector2.new(1, 0)
-edge.Position = UDim2.new(1, -HudLayout.MARGIN, 0, 96)
+-- Round 16: below the FINAL/PICK top controls so the edge card never sits under them.
+edge.Position = UDim2.new(1, -HudLayout.MARGIN, 0, 160)
 -- pass 231: the edge stack follows the wider 96 x 140 card face
 edge.Size = UDim2.new(0, CardArt.W + 4, 0, CardArt.H + 4)
 edge.BackgroundTransparency = 1
@@ -213,11 +223,12 @@ end
 
 -- ---------------------------------------------------------------- the collection page
 -- Grouped by rarity, top tier first, with a family filter and a count per tier. Phone first.
-local page = Instance.new("Frame")
+page = Instance.new("Frame")
 page.Name = "Collection"
 page.Size = UDim2.fromScale(1, 1)
 page.BackgroundColor3 = Color3.fromRGB(14, 12, 16)
 page.BackgroundTransparency = 0
+page.Active = true
 page.Visible = false
 page.ZIndex = 30
 page.Parent = gui
@@ -286,7 +297,7 @@ binderRule.Parent = page
 local pageClose = CloseButton.make(page)
 pageClose.ZIndex = 32
 pageClose.Activated:Connect(function()
-	page.Visible = false
+	closePage()
 end)
 pageClose.Activated:Connect(function()
 	detailGirlId = nil
@@ -917,7 +928,7 @@ function drawPageNow()
 end
 
 -- ---------------------------------------------------------------- the reveal cinematic
-local cinema = Instance.new("TextButton")
+cinema = Instance.new("TextButton")
 cinema.Name = "Reveal"
 cinema.Text = ""
 cinema.AutoButtonColor = false
@@ -998,6 +1009,22 @@ chipStroke.Thickness = 1
 chipStroke.Transparency = 0.25
 chipStroke.Parent = revealChip
 
+-- Round 16: on a narrow phone the chip sits under the FINAL bar, clear of the field guide button.
+local function placeRevealChip()
+	local w = gui.AbsoluteSize.X
+	if w > 0 and w < 390 then
+		revealChip.AnchorPoint = Vector2.new(0, 0)
+		revealChip.Position = UDim2.fromOffset(
+			HudLayout.MARGIN - gui.AbsolutePosition.X,
+			60 - gui.AbsolutePosition.Y)
+	else
+		revealChip.AnchorPoint = Vector2.new(1, 1)
+		revealChip.Position = UDim2.new(1, -14, 1, -132)
+	end
+end
+placeRevealChip()
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeRevealChip)
+
 local pendingGirl = nil
 local playReveal -- defined below, after the reveal UI
 
@@ -1010,6 +1037,7 @@ local function announceCard(girlId)
 		return
 	end
 	pendingGirl = girlId
+	placeRevealChip()
 	-- pass 130: ASCII only. The middle dot rendered as two broken characters in the place (`-`).
 	local chipName = girl and type(girl.name) == "string" and girl.name or ""
 	chipName = string.gsub(chipName, "%c+", " ")
@@ -1036,7 +1064,8 @@ local function announceCard(girlId)
 		chipViewW = 320
 	end
 	local chipW = math.max(140, math.min(220, chipViewW - 28))
-	revealChip.Size = UDim2.fromOffset(chipW, 42)
+	-- Round 16: narrow phones use a 34 px chip in the gap between the wallet bar and ultimate bar.
+	revealChip.Size = UDim2.fromOffset(chipW, if chipViewW < 390 then 34 else 42)
 	revealChip.Visible = not cinema.Visible
 	print("[Cards] " .. tostring(girlId) .. " ready, chip in the corner, nothing opened over the player")
 end
@@ -1058,6 +1087,7 @@ local function endReveal()
 		skipConn = nil
 	end
 	playerGui:SetAttribute("HG_RevealCardOpen", false)
+	syncLayer()
 	revealChip.Visible = pendingGirl ~= nil
 end
 
@@ -1104,6 +1134,7 @@ playReveal = function(girlId)
 	revealChip.Visible = false
 	playerGui:SetAttribute("HG_RevealCardOpen", true)
 	cinema.Visible = true
+	syncLayer()
 	cinema.BackgroundTransparency = 0.85
 	cinemaCard.Size = UDim2.new(0, CINEMA_START_W, 0, CINEMA_START_W * CardArt.H / CardArt.W)
 	local t0 = os.clock()
@@ -1173,18 +1204,37 @@ function refreshAllNow()
 end
 
 -- Pass 90: the CARDS button is gone. C still opens the page, and the bag has a CARDS slot that calls this.
-local function togglePage(on)
-	if type(on) == "boolean" then
-		page.Visible = on
-	else
-		page.Visible = not page.Visible
+closePage = function()
+	page.Visible = false
+	if playerGui:GetAttribute("EdgeMenu") == "CARDS" then
+		playerGui:SetAttribute("EdgeMenu", nil)
 	end
-	if page.Visible then
-		layoutFilters()
-		drawPageNow()
-	elseif detail then
-		detail.Visible = false
-		detailGirlId = nil
+	syncLayer()
+end
+local function openPage()
+	if _G.HG_closePanels then _G.HG_closePanels() end
+	if _G.HG_bagOpen and _G.HG_openBag then _G.HG_openBag() end
+	page.Visible = true
+	playerGui:SetAttribute("EdgeMenu", "CARDS")
+	syncLayer()
+	layoutFilters()
+	drawPageNow()
+end
+local function togglePage(on)
+	local show = if type(on) == "boolean" then on else not page.Visible
+	if show then
+		if page.Visible then
+			layoutFilters()
+			drawPageNow()
+		else
+			openPage()
+		end
+	else
+		closePage()
+		if detail then
+			detail.Visible = false
+			detailGirlId = nil
+		end
 	end
 end
 
@@ -1200,7 +1250,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	if input.KeyCode == Enum.KeyCode.Escape and detail and detail.Visible then
 		detail.Visible = false
 	elseif input.KeyCode == Enum.KeyCode.Escape and page.Visible then
-		page.Visible = false
+		closePage()
 		detailGirlId = nil
 		if detail then
 			detail.Visible = false

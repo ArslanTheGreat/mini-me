@@ -81,9 +81,10 @@ local function placeButton()
 	local size = snipe.AbsoluteSize
 	local vp = HudLayout.viewport(size.X, size.Y)
 	local bar = HudLayout.bottomBar(vp)
+	local gp = HudLayout.guidePanel(vp)
 	local y = bar.row.y - HudLayout.TALK_GAP - HudLayout.TALK_H - HudLayout.TALK_GAP - TOUCH
-	if HudLayout.crosses(HudLayout.rect(HudLayout.MARGIN, y, 128, TOUCH), HudLayout.guideRect()) then
-		y = HudLayout.guideRect().y - HudLayout.TALK_GAP - TOUCH
+	if HudLayout.crosses(HudLayout.rect(HudLayout.MARGIN, y, 128, TOUCH), gp) then
+		y = gp.y - HudLayout.TALK_GAP - TOUCH
 	end
 	button.Position = UDim2.fromOffset(HudLayout.MARGIN, math.max(HudLayout.MARGIN, y))
 end

@@ -1,0 +1,20 @@
+boot: aded > started > players ready > done > village cavern > cavern failed: ServerScriptService.BetaServer.Boot:74: Script timeout: exhausted allowed execution time
+dev: already 319x547
+HUD:
+Bar=12,8 108x52 | UltBar=12,96 296x44 | TopBar=126,8 81x28 | PickChip=263,8 44x44 | GUIDE=12,141 128x44 | GuideBtn=12,311 150x32 | Quest=12,193 217x114 | GCEdge=231,160 76x134 | Health=16,344 250x42 | BAG=66,392 44x44 | SET=164,441 44x44 | Chip=12,60 196x34
+gc/shop: gc=true shop=true
+tier1: sent
+after tier1: cinema=false core=true title="Tier 1 core" attr=nil chip=false do=0
+announce: sent
+after announce: cinema=false core=false title="Tier 1 core" attr=nil chip=true do=0 chipRect=12,60 196x34 center=110,77 top=Players.Kura_YamixX.PlayerGui.GirlCards.CardChip
+tap chip: Success
+cinema open: cinema=true core=false title="Tier 1 core" attr=true chip=false do=60 cinemaRect=0,0 319x489
+tap dismiss: Success
+after dismiss: cinema=false core=false title="Tier 1 core" attr=false chip=false do=0
+open collection: ERR: sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Tools.ExecuteLuauTool:285: sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Util.CommandExecution:80: AssistantCommand:1: attempt to call a nil value
+tap collection close: Success
+after collection: vis=false edge=nil do=0
+buy: buy=true Not enough Shards and Glimmer toast=Took Tier 1 core (I), 1 cores in the bag
+toast state:
+label="Took" 253,264 54x24 fits=true
+shot saved

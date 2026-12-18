@@ -1,0 +1,6 @@
+BETA round 16 320 px layout (Play camera 319x547, Gui safe height 489):
+Bar=12,8 108x52 | UltBar=12,96 296x44 | TopBar=126,8 81x28 | PickChip=263,8 44x44
+GUIDE=12,141 128x44 | GuideBtn=12,311 150x32 | Quest=12,193 217x114
+GCEdge=231,160 76x134 | Health=16,344 250x42 | BAG=66,392 44x44 | SET=164,441 44x44
+Chip=12,60 196x34 (narrow), top hit at centre 110,77 = GirlCards.CardChip
+No overlaps: Bar ends y60; Chip 60..94; UltBar 96..140; GUIDE starts 141.

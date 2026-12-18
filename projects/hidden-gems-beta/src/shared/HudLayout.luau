@@ -82,7 +82,10 @@ function HudLayout.guidePanel(vp)
 		width = math.min(width, cardRoom)
 	end
 	local h = if width < 460 then 114 else 96
-	local y = math.max(12, math.min(214, vp.h - h - 12))
+	-- Round 16: on a short narrow portrait phone the guide stack sits higher so the two-row bar
+	-- and the lifted health bar fit under it with no overlap.
+	local maxY = if vp.w < 390 and vp.h > vp.w and vp.h < 620 then 193 else 214
+	local y = math.max(12, math.min(maxY, vp.h - h - 12))
 	return rect(HudLayout.ControlEdge, y, width, h)
 end
 
@@ -239,11 +242,30 @@ function HudLayout.bottomBar(vp, count: number?)
 	-- JumpButton at the right edge and stays clear of the thumbstick above it.
 	local gap, h = 5, HudLayout.MIN_TOUCH
 	local w = h
+	-- Round 16: on a narrow phone the six-button row runs under the Roblox JumpButton. Two rows of
+	-- three sit in the gap between the thumbstick art and the jump button instead, clear of both.
+	if n == #HudLayout.BUTTONS and vp.w < 390 and vp.h >= 380 then
+		local cols = 3
+		local rowGap = 5
+		local stickEnd = 51
+		local jumpLeft = math.max(stickEnd + w, vp.w - 95)
+		local blockW = cols*w + (cols-1)*gap
+		local blockH = 2*h + rowGap
+		local bx = math.floor(stickEnd + ((jumpLeft - stickEnd) - blockW) / 2)
+		local by = math.floor(vp.h - 4 - blockH)
+		local buttons = {}
+		for i = 1, n do
+			local col = (i - 1) % cols
+			local row = math.floor((i - 1) / cols)
+			buttons[i] = rect(bx + col*(w+gap), by + row*(h+rowGap), w, h)
+		end
+		return {row=rect(bx,by,blockW,blockH),buttons=buttons,side=h,shortSide=h,gap=gap,twoRow=true}
+	end
 	local width = n*w+(n-1)*gap
 	local x,y = HudLayout.Edge, vp.h-HudLayout.Edge-h
 	local buttons = {}
 	for i=1,n do buttons[i]=rect(x+(i-1)*(w+gap),y,w,h) end
-	return {row=rect(x,y,width,h),buttons=buttons,side=h,shortSide=h,gap=gap}
+	return {row=rect(x,y,width,h),buttons=buttons,side=h,shortSide=h,gap=gap,twoRow=false}
 end
 
 function HudLayout.plan(vp,topInset)
@@ -276,7 +298,8 @@ function HudLayout.plan(vp,topInset)
 	local bar = H.bottomBar(vp)
 	local x = math.floor((vp.w-w)/2)
 	local qx = x+t+g
-	local baseY = bar.row.y-g
+	-- Round 16: the two-row phone bar moves its row rect up; keep the base line above the single row.
+	local baseY = vp.h-e-t-g
 	local stick=rect(x,baseY-t,t,t)
 	local quest = rect(qx,baseY-H.QuestHeight,math.min(H.QuestMax,math.floor(w*H.QuestShare),w-3*t-4*g-H.NoticeMin),H.QuestHeight)
 	local guide = rect(qx+quest.w+g,baseY-t,t,t)
@@ -286,6 +309,13 @@ function HudLayout.plan(vp,topInset)
 	local bag = rect(qx,vp.h-e-H.BagHeight,w-2*(t+g),H.BagHeight)
 	local mine=rect(nx,baseY-H.MineHeight,H.MineWidth,H.MineHeight)
 	local above=guide.y-H.NoticeRowHeight-H.NoticeClearance-g-H.MineHeight
+	if bar.twoRow then
+		-- Round 16: clear of the jump button and the two-row bar, above the lifted health bar.
+		local healthTop = vp.h - 145
+		mine = rect(vp.w - H.MARGIN - H.MineWidth, healthTop - g - H.MineHeight, H.MineWidth, H.MineHeight)
+		above = mine.y - g - H.NoticeHeight
+		notice = rect(mine.x, above, H.MineWidth, H.NoticeHeight)
+	end
 	local shared=above<vp.h*(1+H.ClearShare)/2
 	if not shared then mine.y=above end
 	local header=rect(x,base+H.TOP_HEIGHT+H.StripGap,w,H.HeadHeight)

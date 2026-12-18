@@ -1,0 +1,3 @@
+trigger: sent Bought Copper Pickaxe
+toast: label [Bought] at 253,264 54x24 fits=true
+shot saved
