@@ -13,5 +13,6 @@
     "projects/hidden-gems-beta/src/client/TalkBox.luau",
     "projects/hidden-gems/Client/TalkBox.luau",
     "scripts/test/test_npc_pass22_round03.py"
-  ]
+  ],
+  "follow_up_commit": "923b75e64"
 }

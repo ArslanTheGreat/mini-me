@@ -7,4 +7,5 @@
 - **Test:** `scripts/test/test_npc_pass22_round03.py` (fix commit `58557454a`)
 - **Before fix:** exit 1
 - **After fix:** exit 0 (Ran 1 test OK)
+- **Follow-up:** `923b75e64` keeps the existing `local edge = playerGui:GetAttribute("EdgeMenu")` pin line inside the pcall; `test_world_pass7_round11` stays green.
 - **Regression:** all NPC tests up to this round passed (`OK (skipped=12)`)
