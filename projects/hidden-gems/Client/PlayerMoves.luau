@@ -609,7 +609,7 @@ local function stepSprint(dt)
 	if type(stanceRequest) ~= "string" then
 		stanceRequest = "stand"
 	end
-	stanceRequest = string.lower(stanceRequest)
+	stanceRequest = string.match(string.lower(stanceRequest), "^%s*(.-)%s*$") or "stand"
 	if stanceRequest ~= "stand" and stanceRequest ~= "crouch" and stanceRequest ~= "prone" then
 		stanceRequest = "stand"
 	end
@@ -797,7 +797,7 @@ _G.HG_sprint = press
 -- value stays. This function is the same write with a name check, for a button that prefers a call.
 local STANCE_NAMES = { stand = true, crouch = true, prone = true }
 local function requestStance(name)
-	local s = if type(name) == "string" then string.lower(name) else "stand"
+	local s = if type(name) == "string" then string.match(string.lower(name), "^%s*(.-)%s*$") or "stand" else "stand"
 	if not STANCE_NAMES[s] then
 		s = "stand"
 	end
@@ -811,7 +811,7 @@ _G.HG_stance = requestStance
 local STANCE_NEXT = { stand = "crouch", crouch = "prone", prone = "stand" }
 local cKeyHeld = false
 local function cycleStance()
-	local current = string.lower(tostring(player:GetAttribute("HG_StanceRequest") or "stand"))
+	local current = string.match(string.lower(tostring(player:GetAttribute("HG_StanceRequest") or "stand")), "^%s*(.-)%s*$") or "stand"
 	local nextStance = STANCE_NEXT[current] or "crouch"
 	return requestStance(nextStance)
 end
