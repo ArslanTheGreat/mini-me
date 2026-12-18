@@ -1,4 +1,4 @@
-"""Pass 38 round 16: OreNodes.dress refuses a non-number pick requirement from Config"""
+"""Pass 38 round 16: MineLife.healthOf refuses a non-Instance player"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -10,13 +10,13 @@ def code_only(text: str) -> str:
 
 class PickaxePass38Round16Test(unittest.TestCase):
     def test_round_16(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/OreNodes.luau").read_text(encoding="utf-8"))
-        fn = code[code.index('function OreNodes.dress'):code.index('function OreNodes.start')]
-        self.assertIn('if type(need) ~= "number" and type(need) ~= "string" then', fn)
-        self.assertIn('need = nil', fn)
-        self.assertNotEqual(-1, fn.find('if type(need) ~= "number" and type(need) ~= "string" then'), 'if type(need) ~= "number" and type(need) ~= "string" then')
-        self.assertNotEqual(-1, fn.find('tonumber(need)'), 'tonumber(need)')
-        self.assertLess(fn.find('if type(need) ~= "number" and type(need) ~= "string" then'), fn.find('tonumber(need)'), "guard must come before the read")
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/MineLife.luau").read_text(encoding="utf-8"))
+        fn = code[code.index('local function healthOf'):code.index('local function hurt')]
+        self.assertIn('if typeof(player) ~= "Instance" then', fn)
+        self.assertIn('return MAX_HEALTH', fn)
+        self.assertNotEqual(-1, fn.find('if typeof(player) ~= "Instance" then'), 'if typeof(player) ~= "Instance" then')
+        self.assertNotEqual(-1, fn.find('player:GetAttribute("Mine_Health")'), 'player:GetAttribute("Mine_Health")')
+        self.assertLess(fn.find('if typeof(player) ~= "Instance" then'), fn.find('player:GetAttribute("Mine_Health")'), "guard must come before the read")
 
 
 if __name__ == "__main__":

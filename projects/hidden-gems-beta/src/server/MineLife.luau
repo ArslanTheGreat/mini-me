@@ -384,6 +384,10 @@ end
 
 -- ---------------------------------------------------------------- health
 local function healthOf(player: Player): number
+	-- Pass 38 round 16: a non-Instance player must not be read for health.
+	if typeof(player) ~= "Instance" then
+		return MAX_HEALTH
+	end
 	local h = player:GetAttribute("Mine_Health")
 	-- Pass 6 round 13: a NaN health attribute must not poison the bar or the hurt math.
 	if type(h) == "number" and h == h then

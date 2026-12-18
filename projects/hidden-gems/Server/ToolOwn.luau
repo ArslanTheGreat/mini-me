@@ -420,6 +420,10 @@ end
 local equipBusy = {}
 
 function ToolOwn.equip(player, id): string
+	-- Pass 38 round 14: a non-Instance player must not be read for a character.
+	if typeof(player) ~= "Instance" then
+		return "no player"
+	end
 	-- Pass 6 round 18: a hostile client cannot overlap two Equip calls on one player.
 	if equipBusy[player] then
 		return "equip busy"

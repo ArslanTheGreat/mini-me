@@ -32,6 +32,10 @@ function OreNodes.letter(index: number): string
 		n = 1
 	end
 	local letters = OreNodes.LETTERS
+	-- Pass 38 round 13: a non-table LETTERS list must not be measured for length.
+	if type(letters) ~= "table" then
+		return "I"
+	end
 	local at = ((math.max(1, n) - 1) % #letters) + 1
 	return letters[at]
 end
