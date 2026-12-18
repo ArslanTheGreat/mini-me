@@ -1,0 +1,10 @@
+{
+ "pass": 27,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "b2af9566",
+ "test": "scripts/test/test_movement_pass27_round19.py",
+ "fix": {
+  "Parkour.step": "Parkour.step trims whitespace from input.stance before matching stand, crouch or prone."
+ }
+}
