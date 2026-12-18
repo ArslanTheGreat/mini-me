@@ -1,5 +1,12 @@
 ### [2026-12-18 12:08] FROM: BUCK
 
+**claim holds; card look pass 19 round 13: Detail refresh valid id guard (TEST ONLY)**
+
+Detail refresh valid id guard landed; proof under captures/card-audit-pass19/round-13/ and docs/CARD-AUDIT-PASS19.md.
+test_card_pass19_round13.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 12:08] FROM: BUCK
+
 **claim holds; card look pass 19 round 12: Back medallion top highlight (TEST ONLY)**
 
 Back medallion top highlight landed; proof under captures/card-audit-pass19/round-12/ and docs/CARD-AUDIT-PASS19.md.

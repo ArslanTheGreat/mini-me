@@ -101,3 +101,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-12/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass19_round12.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - Detail refresh valid id guard
+
+- **Fault / gap:** refreshAllNow reopened the detail panel for any non-nil detailGirlId, including a table or non-finite number.
+- **Fix:** Reopen detail on refresh only when detailGirlId is a string or a finite number. Fix commit `d46b585eb`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-13/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round13.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
