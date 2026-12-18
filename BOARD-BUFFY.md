@@ -1,5 +1,12 @@
 ### [2026-12-18 00:17] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 23 round 8: PickaxeClient.tierNow rejects an infinite BETA_Pick (TEST ONLY)**
+
+PickaxeClient.tierNow returns 0 for an infinite BETA_Pick before the clamp; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
+Focused test test_pickaxe_pass23_round08.py fails on old source and passes after the fix.
+
+### [2026-12-18 00:17] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 23 round 7: PickaxeSwing.playR6 refuses a non-number raw Health (TEST ONLY)**
 
 PickaxeSwing.playR6 refuses a non-number raw Health before the tonumber read; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
