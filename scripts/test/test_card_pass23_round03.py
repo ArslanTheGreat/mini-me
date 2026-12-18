@@ -10,7 +10,7 @@ TESTS = ROOT / 'scripts' / 'test'
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, ART, MAP_ART, 'Text box right rail', '\tlocal textBoxRightRail = frame(root, "Text box right rail", UDim2.fromOffset(88, 110), UDim2.fromOffset(2, 20), Color3.fromRGB(186, 176, 158))\n\ttextBoxRightRail.BackgroundTransparency = 0.5\n\ttextBoxRightRail.ZIndex = 4\n', '\tlocal textBoxRight = frame(root, "Text box right", UDim2.fromOffset(87, 108), UDim2.fromOffset(1, 24), FRAME_RIM)\n\ttextBoxRight.BackgroundTransparency = 0.55\n\ttextBoxRight.ZIndex = 4\n', '\tlocal textBoxRail = frame(root, "Text box rail"')
+        check_pin(self, ART, MAP_ART, '"Text box right rail"', '\tlocal textBoxRightRail = frame(root, "Text box right rail", UDim2.fromOffset(88, 110), UDim2.fromOffset(2, 20), Color3.fromRGB(186, 176, 158))\n\ttextBoxRightRail.BackgroundTransparency = 0.5\n\ttextBoxRightRail.ZIndex = 4\n', '\tlocal textBoxRight = frame(root, "Text box right", UDim2.fromOffset(87, 108), UDim2.fromOffset(1, 24), FRAME_RIM)\n\ttextBoxRight.BackgroundTransparency = 0.55\n\ttextBoxRight.ZIndex = 4\n', '\tlocal textBoxRail = frame(root, "Text box rail"')
 
 
 if __name__ == "__main__":

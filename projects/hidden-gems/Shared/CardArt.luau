@@ -957,6 +957,9 @@ function CardArt.draw(parent, g, opts)
 	local textBoxRightRail = frame(root, "Text box right rail", UDim2.fromOffset(88, 110), UDim2.fromOffset(2, 20), Color3.fromRGB(186, 176, 158))
 	textBoxRightRail.BackgroundTransparency = 0.5
 	textBoxRightRail.ZIndex = 4
+	local textBoxRightRailFoot = frame(root, "Text box right rail foot", UDim2.fromOffset(88, 130), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	textBoxRightRailFoot.BackgroundTransparency = 0.5
+	textBoxRightRailFoot.ZIndex = 4
 	local textBoxRail = frame(root, "Text box rail", UDim2.fromOffset(7, 110), UDim2.fromOffset(2, 20), Color3.fromRGB(186, 176, 158))
 	textBoxRail.BackgroundTransparency = 0.5
 	textBoxRail.ZIndex = 4
