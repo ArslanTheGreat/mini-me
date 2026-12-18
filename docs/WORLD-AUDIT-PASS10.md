@@ -135,3 +135,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round16.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: FloorPatch own-slab ray block; pass 8 round 16 only guarded folder lookups and pass 7 round 9 only fixed the slab helper.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - WorldMotionClient registers each part once before the delayed collect
+
+- **Fault / gap:** `DescendantAdded` called `addPart` as soon as a part appeared, and the delayed `collect()` walked the whole workspace and called `addPart` on the same parts again, so moving and cast entries were duplicated and double-ticked each frame.
+- **Fix:** Added a weak-key `registered` set in `addPart`; a part already seen returns before classification, in BETA and the map copy; both copies byte-identical.
+- **Test:** `scripts/test/test_world_pass10_round17.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: duplicate part registration between DescendantAdded and collect; passes 1-9 never touched WorldMotionClient.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
