@@ -157,3 +157,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-19/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass20_round19.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - Back medallion foot line plus pass 20 guard
+
+- **Fault / gap:** The companion back medallion had a top highlight but no dark foot line, and pass 20 had no single guard for parity, polish rules and all 20 tests.
+- **Fix:** Add a static dark Back medallion foot line inside the medallion at scale 0.5, 0.82, 23, 19, 16 at 0.35, ZIndex 1; add the pass 20 guard test. Fix commit `e0496b7b3`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-20/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass20_round20.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
