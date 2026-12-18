@@ -1658,6 +1658,14 @@ function CardArt.page(parent, g, opts)
 	bondLinePlate.ZIndex = 4
 	bondLine.TextStrokeColor3 = TITLE_BAR_INK
 	bondLine.TextStrokeTransparency = 0.35
+	if g.heritage ~= nil and type(g.heritage) ~= "string" then
+		local safeHeritageRow = {}
+		for key, value in pairs(g) do
+			safeHeritageRow[key] = value
+		end
+		safeHeritageRow.heritage = nil
+		g = safeHeritageRow
+	end
 	-- Pass 108: heritage is a plain label on the tap page only. It never shows on the card face.
 	if g.heritage and g.heritage ~= "" then
 		if type(g.heritage) ~= "string" then
