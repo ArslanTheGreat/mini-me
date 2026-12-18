@@ -1,0 +1,10 @@
+{
+ "pass": 19,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "2117eba6b",
+ "test": "scripts/test/test_world_pass19_round16.py",
+ "fix": {
+  "CreatureLife.clearOfSeams Read point.X and point.Z with no type or finiteness guard, so a bad point errored the seam clearance test.": "CreatureLife.clearOfSeams Returns false unless point is a finite Vector3."
+ }
+}

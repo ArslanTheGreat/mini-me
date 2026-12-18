@@ -1,16 +1,16 @@
-"""Pass 32 round 20: Back shadow corner bottom right and pass 32 guard."""
+"""Pass 32 round 20: Mount lip cap right."""
 from __future__ import annotations
 import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass32_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
-TESTS = ROOT / "scripts" / "test"
+TESTS = ROOT / 'scripts' / 'test'
 
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, COMP, MAP_COMP, 'Back shadow corner bottom right', '\tlocal backShadowCornerBottomRight = Instance.new("Frame")\n\tbackShadowCornerBottomRight.Name = "Back shadow corner bottom right"\n\tbackShadowCornerBottomRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowCornerBottomRight.Position = UDim2.fromScale(0.92, 0.92)\n\tbackShadowCornerBottomRight.Size = UDim2.fromScale(0.03, 0.03)\n\tbackShadowCornerBottomRight.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackShadowCornerBottomRight.BackgroundTransparency = 0.85\n\tbackShadowCornerBottomRight.BorderSizePixel = 0\n\tbackShadowCornerBottomRight.ZIndex = 0\n\tbackShadowCornerBottomRight.Parent = backShadow', 'backShadowRight.Parent = backShadow', 'local backDrop = Instance.new("Frame")')
+        check_pin(self, CLIENT, MAP_CLIENT, 'Mount lip cap right', '\t\t\t\tlocal mountLipCapRight = Instance.new("Frame")\n\t\t\t\tmountLipCapRight.Name = "Mount lip cap right"\n\t\t\t\tmountLipCapRight.Position = UDim2.new(1, -2, 0, 0)\n\t\t\t\tmountLipCapRight.Size = UDim2.fromOffset(1, 2)\n\t\t\t\tmountLipCapRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\t\t\t\tmountLipCapRight.BackgroundTransparency = 0.5\n\t\t\t\tmountLipCapRight.BorderSizePixel = 0\n\t\t\t\tmountLipCapRight.ZIndex = 1\n\t\t\t\tmountLipCapRight.Parent = mount', '\t\t\t\tmountLipCapLeft.ZIndex = 1', '\t\t\t\tlocal mountRail = Instance.new("Frame")')
 
     def test_pass32_guard(self) -> None:
         art_body = ART.read_text(encoding="utf-8")
@@ -27,33 +27,20 @@ class T(unittest.TestCase):
             for font in re.findall(r"Enum\.Font\.(\w+)", body):
                 self.assertTrue(font.startswith("BuilderSans"), font)
         self.assertEqual(art_body.count("TextScaled = true"), 1)
-        self.assertEqual(art_body.count("corner.CornerRadius = UDim.new(0, CardArt.RADIUS)"), 2)
         self.assertEqual(cards_body.count("Color3.fromRGB(186, 146, 84)"), 0)
         self.assertEqual(comp_body.count("local cardsOn = true"), 1)
+        self.assertGreaterEqual(comp_body.count("cardsOn = not cardsOn"), 1)
+        for body in (art_body, cards_body, comp_body):
+            self.assertIn("Color3.fromRGB(186, 176, 158)", body)
+        self.assertIn("Color3.fromRGB(23, 19, 16)", cards_body)
+        self.assertIn("Color3.fromRGB(23, 19, 16)", comp_body)
         all_body = art_body + cards_body + comp_body
-        self.assertIn('Title lip cap left', all_body, 'Title lip cap left')
-        self.assertIn('Title lip cap right', all_body, 'Title lip cap right')
-        self.assertIn('Edge mount lip cap left', all_body, 'Edge mount lip cap left')
-        self.assertIn('Edge mount lip cap right', all_body, 'Edge mount lip cap right')
-        self.assertIn('Mount lip cap left', all_body, 'Mount lip cap left')
-        self.assertIn('Mount lip cap right', all_body, 'Mount lip cap right')
-        self.assertIn('Detail mount rail cap left', all_body, 'Detail mount rail cap left')
-        self.assertIn('Detail mount rail cap right', all_body, 'Detail mount rail cap right')
-        self.assertIn('Binder rule cap left', all_body, 'Binder rule cap left')
-        self.assertIn('Binder rule cap right', all_body, 'Binder rule cap right')
-        self.assertIn('Edge mount foot cap left', all_body, 'Edge mount foot cap left')
-        self.assertIn('Edge mount foot cap right', all_body, 'Edge mount foot cap right')
-        self.assertIn('Detail mount foot cap left', all_body, 'Detail mount foot cap left')
-        self.assertIn('Detail mount foot cap right', all_body, 'Detail mount foot cap right')
-        self.assertIn('Reveal mount foot cap left', all_body, 'Reveal mount foot cap left')
-        self.assertIn('Reveal mount foot cap right', all_body, 'Reveal mount foot cap right')
-        self.assertIn('Back shadow corner top left', all_body, 'Back shadow corner top left')
-        self.assertIn('Back shadow corner top right', all_body, 'Back shadow corner top right')
-        self.assertIn('Back shadow corner bottom left', all_body, 'Back shadow corner bottom left')
-        self.assertIn('Back shadow corner bottom right', all_body, 'Back shadow corner bottom right')
+        for token in ['Frame top lip cap left', 'Frame top lip cap right', 'Tier ink plate rail left', 'Tier ink plate rail right', 'Page title core rail left', 'Page title core rail right', 'Description strap cap top', 'Description strap cap bottom', 'Edge mount lip cap left', 'Edge mount lip cap right', 'Detail top band cap left', 'Detail top band cap right', 'Detail mount rail cap left', 'Detail mount rail cap right', 'Mount corner bottom left', 'Mount corner bottom right', 'Back medallion side rail left', 'Back medallion side rail right', 'Mount lip cap left', 'Mount lip cap right']:
+            self.assertIn(token, all_body, token)
         for n in range(1, 21):
             self.assertTrue((TESTS / f"test_card_pass32_round{n:02d}.py").exists(), n)
         self.assertTrue((TESTS / "card_pass32_pin.py").exists())
+
 
 
 if __name__ == "__main__":

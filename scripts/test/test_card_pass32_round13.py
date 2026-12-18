@@ -1,14 +1,16 @@
-"""Pass 32 round 13: Detail mount foot left."""
+"""Pass 32 round 13: Detail mount rail cap left."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass32_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, CLIENT, MAP_CLIENT, 'Detail mount foot cap left', 'local detailMountFootCapLeft = Instance.new("Frame")\ndetailMountFootCapLeft.Name = "Detail mount foot cap left"\ndetailMountFootCapLeft.Position = UDim2.new(0, 2, 1, -4)\ndetailMountFootCapLeft.Size = UDim2.fromOffset(2, 1)\ndetailMountFootCapLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\ndetailMountFootCapLeft.BackgroundTransparency = 0.65\ndetailMountFootCapLeft.BorderSizePixel = 0\ndetailMountFootCapLeft.ZIndex = 38\ndetailMountFootCapLeft.Parent = detailMount', 'detailMountFootLine.Parent = detailMount', 'local detailMountLeft = Instance.new("Frame")')
+        check_pin(self, CLIENT, MAP_CLIENT, 'Detail mount rail cap left', 'local detailMountRailCapLeft = Instance.new("Frame")\ndetailMountRailCapLeft.Name = "Detail mount rail cap left"\ndetailMountRailCapLeft.Position = UDim2.fromOffset(8, 2)\ndetailMountRailCapLeft.Size = UDim2.fromOffset(2, 3)\ndetailMountRailCapLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\ndetailMountRailCapLeft.BackgroundTransparency = 0.65\ndetailMountRailCapLeft.BorderSizePixel = 0\ndetailMountRailCapLeft.ZIndex = 38\ndetailMountRailCapLeft.Parent = detailMount', 'detailMountRail.Parent = detailMount', 'local detailMountRailCapRight = Instance.new("Frame")')
 
 
 if __name__ == "__main__":

@@ -2850,6 +2850,13 @@ function PickaxeCarry.attach(tool, character)
 	end
 	local arm = character:FindFirstChild("Right Arm")
 	local torso = character:FindFirstChild("Torso")
+	-- Pass 54 round 19: non-Instance arm or torso children must not be walked for a shoulder.
+	if arm ~= nil and typeof(arm) ~= "Instance" then
+		arm = nil
+	end
+	if torso ~= nil and typeof(torso) ~= "Instance" then
+		torso = nil
+	end
 	local shoulder = if torso then torso:FindFirstChild("Right Shoulder") else nil
 	if shoulder and (not shoulder:IsA("Motor6D") or shoulder.Part0 ~= torso or shoulder.Part1 ~= arm) then
 		shoulder = findRightShoulder(character, torso, arm)

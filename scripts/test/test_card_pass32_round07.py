@@ -1,14 +1,16 @@
-"""Pass 32 round 07: Detail mount rail left."""
+"""Pass 32 round 07: Description strap cap top."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass32_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, CLIENT, MAP_CLIENT, 'Detail mount rail cap left', 'local detailMountRailCapLeft = Instance.new("Frame")\ndetailMountRailCapLeft.Name = "Detail mount rail cap left"\ndetailMountRailCapLeft.Position = UDim2.fromOffset(8, 3)\ndetailMountRailCapLeft.Size = UDim2.fromOffset(2, 1)\ndetailMountRailCapLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\ndetailMountRailCapLeft.BackgroundTransparency = 0.65\ndetailMountRailCapLeft.BorderSizePixel = 0\ndetailMountRailCapLeft.ZIndex = 38\ndetailMountRailCapLeft.Parent = detailMount', 'detailMountRail.Parent = detailMount', 'local detailMountBase = Instance.new("Frame")')
+        check_pin(self, ART, MAP_ART, 'Description strap cap top', '\tlocal descriptionStrapCapTop = frame(page, "Description strap cap top", UDim2.fromScale(0.058, 0.333), UDim2.fromScale(0.034, 0.014), FRAME_RIM)\n\tdescriptionStrapCapTop.BackgroundTransparency = 0.5\n\tdescriptionStrapCapTop.ZIndex = 5', '\tdescriptionStrap.ZIndex = 4', '\tlocal descriptionStrapCapBottom')
 
 
 if __name__ == "__main__":

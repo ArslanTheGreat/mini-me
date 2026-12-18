@@ -963,12 +963,24 @@ function CardArt.draw(parent, g, opts)
 	local tierInkPlate = frame(root, "Tier ink plate", UDim2.fromOffset(11, 93), UDim2.fromOffset(56, 10), INK)
 	tierInkPlate.BackgroundTransparency = 0.3
 	tierInkPlate.ZIndex = 5
+	local tierInkPlateRailLeft = frame(tierInkPlate, "Tier ink plate rail left", UDim2.fromScale(0.02, 0.15), UDim2.fromScale(0.02, 0.70), FRAME_RIM)
+	tierInkPlateRailLeft.BackgroundTransparency = 0.65
+	tierInkPlateRailLeft.ZIndex = 6
+	local tierInkPlateRailRight = frame(tierInkPlate, "Tier ink plate rail right", UDim2.fromScale(0.96, 0.15), UDim2.fromScale(0.02, 0.70), FRAME_RIM)
+	tierInkPlateRailRight.BackgroundTransparency = 0.65
+	tierInkPlateRailRight.ZIndex = 6
 	local rarityStrap = frame(root, "Rarity strap", UDim2.fromOffset(6, 91), UDim2.fromOffset(84, 3), rank.colour)
 	rarityStrap.BackgroundTransparency = 0.55
 	rarityStrap.ZIndex = 3
 	local tierUnderline = frame(root, "Tier underline", UDim2.fromOffset(10, 102), UDim2.fromOffset(76, 2), rank.colour)
 	tierUnderline.BackgroundTransparency = 0.35
 	tierUnderline.ZIndex = 4
+	local tierUnderlineCapLeft = frame(root, "Tier underline cap left", UDim2.fromOffset(9, 101), UDim2.fromOffset(1, 4), FRAME_RIM)
+	tierUnderlineCapLeft.BackgroundTransparency = 0.5
+	tierUnderlineCapLeft.ZIndex = 5
+	local tierUnderlineCapRight = frame(root, "Tier underline cap right", UDim2.fromOffset(86, 101), UDim2.fromOffset(1, 4), FRAME_RIM)
+	tierUnderlineCapRight.BackgroundTransparency = 0.5
+	tierUnderlineCapRight.ZIndex = 5
 
 	-- 2c. the framed text box: 84 x 28 at 6, 106, 1 px border, down to the inner bottom pad
 	local textBox = frame(root, "Text box", UDim2.fromOffset(CardArt.TEXT_BOX.x, CardArt.TEXT_BOX.y),
@@ -1041,6 +1053,12 @@ function CardArt.draw(parent, g, opts)
 	local statUnderline = frame(root, "Stat underline", UDim2.fromOffset(10, 132), UDim2.fromOffset(76, 2), rank.colour)
 	statUnderline.BackgroundTransparency = 0.4
 	statUnderline.ZIndex = 4
+	local statUnderlineCapLeft = frame(root, "Stat underline cap left", UDim2.fromOffset(9, 131), UDim2.fromOffset(1, 4), FRAME_RIM)
+	statUnderlineCapLeft.BackgroundTransparency = 0.5
+	statUnderlineCapLeft.ZIndex = 5
+	local statUnderlineCapRight = frame(root, "Stat underline cap right", UDim2.fromOffset(86, 131), UDim2.fromOffset(1, 4), FRAME_RIM)
+	statUnderlineCapRight.BackgroundTransparency = 0.5
+	statUnderlineCapRight.ZIndex = 5
 	local statPlate = frame(root, "Stat plate", UDim2.fromOffset(11, 122), UDim2.fromOffset(74, 11), INK)
 	statPlate.BackgroundTransparency = 0.4
 	statPlate.ZIndex = 4
@@ -1108,6 +1126,12 @@ function CardArt.draw(parent, g, opts)
 	local frameTopLip = frame(root, "Frame top lip", UDim2.fromOffset(15, 4), UDim2.fromOffset(66, 1), Color3.fromRGB(186, 176, 158))
 	frameTopLip.BackgroundTransparency = 0.5
 	frameTopLip.ZIndex = 2
+	local frameTopLipCapLeft = frame(root, "Frame top lip cap left", UDim2.fromOffset(14, 3), UDim2.fromOffset(1, 3), FRAME_RIM)
+	frameTopLipCapLeft.BackgroundTransparency = 0.5
+	frameTopLipCapLeft.ZIndex = 2
+	local frameTopLipCapRight = frame(root, "Frame top lip cap right", UDim2.fromOffset(81, 3), UDim2.fromOffset(1, 3), FRAME_RIM)
+	frameTopLipCapRight.BackgroundTransparency = 0.5
+	frameTopLipCapRight.ZIndex = 2
 
 	-- 2d. one static 1 px shine line in the rank colour, on the top edge of the strip: quiet, no tween
 	local shine = frame(root, "Rarity shine", UDim2.fromOffset(CardArt.SHINE.x, CardArt.SHINE.y),
@@ -1565,6 +1589,12 @@ function CardArt.page(parent, g, opts)
 	local pageTitleCore = frame(page, "Page title core", UDim2.fromScale(0.09, 0.05), UDim2.fromScale(0.82, 0.10), INK)
 	pageTitleCore.BackgroundTransparency = 0.3
 	pageTitleCore.ZIndex = 2
+	local pageTitleCoreRailLeft = frame(pageTitleCore, "Page title core rail left", UDim2.fromScale(0.008, 0.14), UDim2.fromScale(0.012, 0.72), FRAME_RIM)
+	pageTitleCoreRailLeft.BackgroundTransparency = 0.65
+	pageTitleCoreRailLeft.ZIndex = 3
+	local pageTitleCoreRailRight = frame(pageTitleCore, "Page title core rail right", UDim2.fromScale(0.98, 0.14), UDim2.fromScale(0.012, 0.72), FRAME_RIM)
+	pageTitleCoreRailRight.BackgroundTransparency = 0.65
+	pageTitleCoreRailRight.ZIndex = 3
 	heading.TextStrokeColor3 = TITLE_BAR_INK
 	heading.TextStrokeTransparency = 0.45
 
@@ -1714,9 +1744,21 @@ function CardArt.page(parent, g, opts)
 	local sentenceAccent = frame(page, "Description accent", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.88, 0.008), rank.colour)
 	sentenceAccent.BackgroundTransparency = 0.55
 	sentenceAccent.ZIndex = 3
+	local sentenceAccentCapLeft = frame(page, "Description accent cap left", UDim2.fromScale(0.057, 0.336), UDim2.fromScale(0.006, 0.016), FRAME_RIM)
+	sentenceAccentCapLeft.BackgroundTransparency = 0.5
+	sentenceAccentCapLeft.ZIndex = 4
+	local sentenceAccentCapRight = frame(page, "Description accent cap right", UDim2.fromScale(0.937, 0.336), UDim2.fromScale(0.006, 0.016), FRAME_RIM)
+	sentenceAccentCapRight.BackgroundTransparency = 0.5
+	sentenceAccentCapRight.ZIndex = 4
 	local descriptionStrap = frame(page, "Description strap", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.03, 0.38), rank.colour)
 	descriptionStrap.BackgroundTransparency = 0.4
 	descriptionStrap.ZIndex = 4
+	local descriptionStrapCapTop = frame(page, "Description strap cap top", UDim2.fromScale(0.058, 0.333), UDim2.fromScale(0.034, 0.014), FRAME_RIM)
+	descriptionStrapCapTop.BackgroundTransparency = 0.5
+	descriptionStrapCapTop.ZIndex = 5
+	local descriptionStrapCapBottom = frame(page, "Description strap cap bottom", UDim2.fromScale(0.058, 0.706), UDim2.fromScale(0.034, 0.014), FRAME_RIM)
+	descriptionStrapCapBottom.BackgroundTransparency = 0.5
+	descriptionStrapCapBottom.ZIndex = 5
 	local sentencePlate = frame(page, "Sentence plate", UDim2.fromScale(0.09, 0.35), UDim2.fromScale(0.82, 0.36), INK)
 	sentencePlate.BackgroundTransparency = 0.35
 	sentencePlate.ZIndex = 2

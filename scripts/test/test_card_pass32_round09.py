@@ -1,14 +1,16 @@
-"""Pass 32 round 09: Mount foot cap left."""
+"""Pass 32 round 09: Edge mount lip cap left."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass32_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, CLIENT, MAP_CLIENT, 'Mount foot cap left', '\t\t\t\tlocal mountFootCapLeft = Instance.new("Frame")\n\t\t\t\tmountFootCapLeft.Name = "Mount foot cap left"\n\t\t\t\tmountFootCapLeft.Position = UDim2.new(0, 2, 1, -4)\n\t\t\t\tmountFootCapLeft.Size = UDim2.fromOffset(2, 1)\n\t\t\t\tmountFootCapLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\t\t\t\tmountFootCapLeft.BackgroundTransparency = 0.65\n\t\t\t\tmountFootCapLeft.BorderSizePixel = 0\n\t\t\t\tmountFootCapLeft.ZIndex = 1\n\t\t\t\tmountFootCapLeft.Parent = mount', 'mountFootLine.Parent = mount', 'local mountTop = Instance.new("Frame")')
+        check_pin(self, CLIENT, MAP_CLIENT, 'Edge mount lip cap left', '\t\tlocal edgeMountLipCapLeft = Instance.new("Frame")\n\t\tedgeMountLipCapLeft.Name = "Edge mount lip cap left"\n\t\tedgeMountLipCapLeft.Position = UDim2.new(0, 1, 0, 0)\n\t\tedgeMountLipCapLeft.Size = UDim2.fromOffset(1, 2)\n\t\tedgeMountLipCapLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\t\tedgeMountLipCapLeft.BackgroundTransparency = 0.5\n\t\tedgeMountLipCapLeft.BorderSizePixel = 0\n\t\tedgeMountLipCapLeft.ZIndex = 1\n\t\tedgeMountLipCapLeft.Parent = edgeMount', '\t\tedgeMountLip.Parent = edgeMount', '\t\tlocal edgeMountLipCapRight')
 
 
 if __name__ == "__main__":

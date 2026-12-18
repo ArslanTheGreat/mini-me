@@ -1,14 +1,16 @@
-"""Pass 32 round 04: Edge mount lip right."""
+"""Pass 32 round 04: Tier ink plate rail right."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass32_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, CLIENT, MAP_CLIENT, 'Edge mount lip cap right', '\t\tlocal edgeMountLipCapRight = Instance.new("Frame")\n\t\tedgeMountLipCapRight.Name = "Edge mount lip cap right"\n\t\tedgeMountLipCapRight.Position = UDim2.new(1, -2, 0, 0)\n\t\tedgeMountLipCapRight.Size = UDim2.fromOffset(2, 2)\n\t\tedgeMountLipCapRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\t\tedgeMountLipCapRight.BackgroundTransparency = 0.50\n\t\tedgeMountLipCapRight.BorderSizePixel = 0\n\t\tedgeMountLipCapRight.ZIndex = 1\n\t\tedgeMountLipCapRight.Parent = edgeMount', 'edgeMountLip.Parent = edgeMount', 'local edgeMountBase = Instance.new("Frame")')
+        check_pin(self, ART, MAP_ART, 'Tier ink plate rail right', '\tlocal tierInkPlateRailRight = frame(tierInkPlate, "Tier ink plate rail right", UDim2.fromScale(0.96, 0.15), UDim2.fromScale(0.02, 0.70), FRAME_RIM)\n\ttierInkPlateRailRight.BackgroundTransparency = 0.65\n\ttierInkPlateRailRight.ZIndex = 6', '\ttierInkPlateRailLeft.ZIndex = 6', '\tlocal rarityStrap = frame')
 
 
 if __name__ == "__main__":

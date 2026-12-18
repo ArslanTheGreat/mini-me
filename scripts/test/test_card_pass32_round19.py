@@ -1,14 +1,16 @@
-"""Pass 32 round 19: Back shadow corner bottom left."""
+"""Pass 32 round 19: Mount lip cap left."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass32_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, COMP, MAP_COMP, 'Back shadow corner bottom left', '\tlocal backShadowCornerBottomLeft = Instance.new("Frame")\n\tbackShadowCornerBottomLeft.Name = "Back shadow corner bottom left"\n\tbackShadowCornerBottomLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowCornerBottomLeft.Position = UDim2.fromScale(0.08, 0.92)\n\tbackShadowCornerBottomLeft.Size = UDim2.fromScale(0.03, 0.03)\n\tbackShadowCornerBottomLeft.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackShadowCornerBottomLeft.BackgroundTransparency = 0.85\n\tbackShadowCornerBottomLeft.BorderSizePixel = 0\n\tbackShadowCornerBottomLeft.ZIndex = 0\n\tbackShadowCornerBottomLeft.Parent = backShadow', 'backShadowRight.Parent = backShadow', 'local backDrop = Instance.new("Frame")')
+        check_pin(self, CLIENT, MAP_CLIENT, 'Mount lip cap left', '\t\t\t\tlocal mountLipCapLeft = Instance.new("Frame")\n\t\t\t\tmountLipCapLeft.Name = "Mount lip cap left"\n\t\t\t\tmountLipCapLeft.Position = UDim2.new(0, 1, 0, 0)\n\t\t\t\tmountLipCapLeft.Size = UDim2.fromOffset(1, 2)\n\t\t\t\tmountLipCapLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\t\t\t\tmountLipCapLeft.BackgroundTransparency = 0.5\n\t\t\t\tmountLipCapLeft.BorderSizePixel = 0\n\t\t\t\tmountLipCapLeft.ZIndex = 1\n\t\t\t\tmountLipCapLeft.Parent = mount', '\t\t\t\tmountCornerTopRight.Parent = mount', '\t\t\t\tlocal mountLipCapRight = Instance.new("Frame")')
 
 
 if __name__ == "__main__":

@@ -94,16 +94,18 @@ local function viewport()
 end
 
 local function tooLong(text, limit)
-	local n = utf8.len(text)
-	if n == nil then
+	-- Pass 31 round 01: guard the utf8.len call inside pcall.
+	local okN, n = pcall(utf8.len, text)
+	if not okN or n == nil then
 		return #text > limit
 	end
 	return n > limit
 end
 
 local function clipChars(text, limit)
-	local n = utf8.len(text)
-	if n == nil or n <= limit then
+	-- Pass 31 round 02: guard the utf8.len call inside pcall.
+	local okN, n = pcall(utf8.len, text)
+	if not okN or n == nil or n <= limit then
 		return text
 	end
 	local stop = utf8.offset(text, limit + 1)
@@ -271,7 +273,10 @@ function TalkBox.hide()
 			end)
 		end
 	end
-	giveWalkBack()
+	-- Pass 32 round 19: guard the giveWalkBack call inside pcall.
+	pcall(function()
+		giveWalkBack()
+	end)
 	-- Pass 23 round 02: guard the talk box attribute clears on a malformed box.
 	pcall(function()
 		box:SetAttribute("TalkOpen", false)
@@ -415,9 +420,10 @@ local function build()
 			limit.Parent = row
 			rows[index] = row
 		end)
-		if not okRow then
-			rows[index] = nil
-		end
+		-- Pass 33 round 19: guard the whole row cleanup branch inside pcall.
+		pcall(function()
+			if not okRow then rows[index] = nil end
+		end)
 	end
 
 	-- the one shared close button, 100 x 26, top right, 6 px inside

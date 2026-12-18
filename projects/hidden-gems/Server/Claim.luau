@@ -493,6 +493,9 @@ function Claim.restorePlots()
 end
 
 function Claim.claim(player: Player, plot)
+	if typeof(player) == "Instance" and not player:IsA("Player") then
+		return false
+	end
 	if not player or typeof(player) ~= "Instance" or type(plot) ~= "table" then
 		return false
 	end
@@ -582,6 +585,9 @@ local function payTrickle(plot)
 end
 
 function Claim.payNow(index: number?)
+	if index ~= nil and (type(index) ~= "number" or index ~= index or index == math.huge or index == -math.huge or index ~= math.floor(index)) then
+		return "bad index"
+	end
 	for _, plot in ipairs(plots) do
 		if not index or plot.index == index then
 			payTrickle(plot)
@@ -622,6 +628,9 @@ local function setPendingText(plot)
 end
 
 function Claim.collect(player: Player, plot)
+	if typeof(player) == "Instance" and not player:IsA("Player") then
+		return false
+	end
 	if typeof(player) ~= "Instance" or type(plot) ~= "table" then
 		return false
 	end

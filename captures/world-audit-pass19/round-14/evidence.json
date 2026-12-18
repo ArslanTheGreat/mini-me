@@ -1,0 +1,10 @@
+{
+ "pass": 19,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "2117eba6b",
+ "test": "scripts/test/test_world_pass19_round14.py",
+ "fix": {
+  "GreatTreeRoute.stairZ Took x, y0, z0, y1, z1 and width with no finite guard before the step math.": "GreatTreeRoute.stairZ Returns unless all six values are finite numbers."
+ }
+}

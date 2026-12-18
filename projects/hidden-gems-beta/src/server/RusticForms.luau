@@ -232,7 +232,7 @@ end
 
 -- hide a part of the old look. Collision untouched, as every pass since 60 has done it.
 local function hide(part)
-	if typeof(part) ~= "Instance" then
+	if typeof(part) ~= "Instance" or not part:IsA("BasePart") then
 		return
 	end
 	part.Transparency = 1

@@ -1,0 +1,10 @@
+{
+ "pass": 18,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "111e91e44",
+ "test": "scripts/test/test_world_pass18_round01.py",
+ "fix": {
+  "RusticFinish.part Validated name, cf, size, colour and material but not folder, so a nil or non-Instance folder errored when parenting the part.": "RusticFinish.part Also requires folder to be an Instance before creating the part; returns nil."
+ }
+}

@@ -196,7 +196,7 @@ local function makeCard(slot, girl)
 	backShadowCornerTopLeft.AnchorPoint = Vector2.new(0.5, 0.5)
 	backShadowCornerTopLeft.Position = UDim2.fromScale(0.08, 0.08)
 	backShadowCornerTopLeft.Size = UDim2.fromScale(0.03, 0.03)
-	backShadowCornerTopLeft.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backShadowCornerTopLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
 	backShadowCornerTopLeft.BackgroundTransparency = 0.85
 	backShadowCornerTopLeft.BorderSizePixel = 0
 	backShadowCornerTopLeft.ZIndex = 0
@@ -204,9 +204,9 @@ local function makeCard(slot, girl)
 	local backShadowCornerTopRight = Instance.new("Frame")
 	backShadowCornerTopRight.Name = "Back shadow corner top right"
 	backShadowCornerTopRight.AnchorPoint = Vector2.new(0.5, 0.5)
-	backShadowCornerTopRight.Position = UDim2.fromScale(0.92, 0.08)
+	backShadowCornerTopRight.Position = UDim2.fromScale(0.89, 0.08)
 	backShadowCornerTopRight.Size = UDim2.fromScale(0.03, 0.03)
-	backShadowCornerTopRight.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backShadowCornerTopRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
 	backShadowCornerTopRight.BackgroundTransparency = 0.85
 	backShadowCornerTopRight.BorderSizePixel = 0
 	backShadowCornerTopRight.ZIndex = 0
@@ -214,9 +214,9 @@ local function makeCard(slot, girl)
 	local backShadowCornerBottomLeft = Instance.new("Frame")
 	backShadowCornerBottomLeft.Name = "Back shadow corner bottom left"
 	backShadowCornerBottomLeft.AnchorPoint = Vector2.new(0.5, 0.5)
-	backShadowCornerBottomLeft.Position = UDim2.fromScale(0.08, 0.92)
+	backShadowCornerBottomLeft.Position = UDim2.fromScale(0.08, 0.91)
 	backShadowCornerBottomLeft.Size = UDim2.fromScale(0.03, 0.03)
-	backShadowCornerBottomLeft.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backShadowCornerBottomLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
 	backShadowCornerBottomLeft.BackgroundTransparency = 0.85
 	backShadowCornerBottomLeft.BorderSizePixel = 0
 	backShadowCornerBottomLeft.ZIndex = 0
@@ -224,9 +224,9 @@ local function makeCard(slot, girl)
 	local backShadowCornerBottomRight = Instance.new("Frame")
 	backShadowCornerBottomRight.Name = "Back shadow corner bottom right"
 	backShadowCornerBottomRight.AnchorPoint = Vector2.new(0.5, 0.5)
-	backShadowCornerBottomRight.Position = UDim2.fromScale(0.92, 0.92)
+	backShadowCornerBottomRight.Position = UDim2.fromScale(0.89, 0.91)
 	backShadowCornerBottomRight.Size = UDim2.fromScale(0.03, 0.03)
-	backShadowCornerBottomRight.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backShadowCornerBottomRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
 	backShadowCornerBottomRight.BackgroundTransparency = 0.85
 	backShadowCornerBottomRight.BorderSizePixel = 0
 	backShadowCornerBottomRight.ZIndex = 0
@@ -482,6 +482,26 @@ local function makeCard(slot, girl)
 	backMedallionFoot.BorderSizePixel = 0
 	backMedallionFoot.ZIndex = 1
 	backMedallionFoot.Parent = backMedallion
+	local backMedallionSideLeft = Instance.new("Frame")
+	backMedallionSideLeft.Name = "Back medallion side rail left"
+	backMedallionSideLeft.AnchorPoint = Vector2.new(0.5, 0.5)
+	backMedallionSideLeft.Position = UDim2.fromScale(0.35, 0.5)
+	backMedallionSideLeft.Size = UDim2.fromScale(0.02, 0.64)
+	backMedallionSideLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backMedallionSideLeft.BackgroundTransparency = 0.55
+	backMedallionSideLeft.BorderSizePixel = 0
+	backMedallionSideLeft.ZIndex = 1
+	backMedallionSideLeft.Parent = backMedallion
+	local backMedallionSideRight = Instance.new("Frame")
+	backMedallionSideRight.Name = "Back medallion side rail right"
+	backMedallionSideRight.AnchorPoint = Vector2.new(0.5, 0.5)
+	backMedallionSideRight.Position = UDim2.fromScale(0.63, 0.5)
+	backMedallionSideRight.Size = UDim2.fromScale(0.02, 0.64)
+	backMedallionSideRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backMedallionSideRight.BackgroundTransparency = 0.55
+	backMedallionSideRight.BorderSizePixel = 0
+	backMedallionSideRight.ZIndex = 1
+	backMedallionSideRight.Parent = backMedallion
 	for _, bracket in ipairs({
 		{ 0.06, 0.08, 0.10, 0.012 }, { 0.06, 0.08, 0.012, 0.06 },
 		{ 0.84, 0.08, 0.10, 0.012 }, { 0.938, 0.08, 0.012, 0.06 },

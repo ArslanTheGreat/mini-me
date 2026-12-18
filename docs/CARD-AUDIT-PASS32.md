@@ -1,206 +1,179 @@
-# Card look pass 32 - title lip caps, mount and foot caps, back shadow corners, and Mount foot cap replacements (TEST ONLY)
+# Card look pass 32 - card flow static finish across face, page, binder, detail, reveal and companion (TEST ONLY)
 
-Pass 32 follows origin card look pass 31 (`docs/CARD-AUDIT-PASS31.md`) and pass 30 (`docs/CARD-AUDIT-PASS30.md`), with pass 29 and 28 kept untouched. Origin closed card look pass 31 while this side worked. Origin pass 31 included `Binder rule cap left` and `Binder rule cap right` (its rounds 11 and 12), which overlapped the two binder cap rounds from this side. Origin pass 31 and its files, tests, proof, ledger rows and headings were kept untouched. This side merged origin at `cb096f13d`, dropped its duplicate binder cap fix in favor of origin's 1 x 3 caps, and renumbered its work to pass 32. Two fresh replacement rounds (Mount foot cap left and right, R09 and R10) took the binder slot, so pass 32 has 20 rounds: 18 kept finish rounds plus 2 fresh replacements.
+Pass 32 follows the closed pass 31 (`docs/CARD-AUDIT-PASS31.md`) on the floating-cards lane. Pass 32 was free on newest fetched `origin/main` `26d351549`; pass 31 stayed closed and untouched. 20 fresh rounds in byte-identical `CardArt.luau`, `GirlCardsClient.luau` and `GirlCompanions.luau` BETA+map copies, each with a test that failed first then a real fix, focused pass, proof under `captures/card-audit-pass32/round-01..20`, one `card look pass 32` TEST ONLY ledger row, and the committed helper `scripts/test/card_pass32_pin.py`.
 
-Every round has a focused test that failed first: all 21 pass 32 tests (20 round tests plus the shared pass 32 guard) failed on the merged baseline without these 18 carry-over fixes and 2 replacements (`captures/card-audit-pass32/failing-first.log`); the 2 fresh replacement rounds also failed 2 of 2 on the merged tree before their caps were added (`captures/card-audit-pass32/replacement-failing-first.log`). Each round records proof under `captures/card-audit-pass32/round-01..20/`, one `card look pass 32` TEST ONLY ledger row and a short note of what to look for. Carried fixes are in merge `cb096f13d`; the two Mount foot caps and all pass 32 tests/proof are in fix commit `16457a9c5`.
+Style rules kept: no tween, no gold, purple, rainbow, glow or halo added; BuilderSans only; stone `186,176,158` and ink `23,19,16`; one `TextScaled = true` in CardArt; the companion card hides with B; card art untouched; cards readable and bold at 320 px. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; `SAVE-LOCK.md`, Boofy's 13 read-only files and protected `Pickaxe.luau` untouched; no movement work; no mine interior work.
 
-Rules kept: R6 only, no R15, joint C0 only, no Right Shoulder.Transform, movement stays closed, protected `Pickaxe.luau` untouched, `SAVE-LOCK.md` read only and untouched, Boofy's 13 read-only files untouched, no other lane file touched, no save and no publish, feminine card art left alone. Master order kept: the main BETA map mine is off limits; no mine, mine seam, mine lighting, mine mouth or seam colour file or test was edited, inspected or walked. Static polish rules kept: no tween, no animated finish, no gold, purple or rainbow frame or halo, no distinct frame shape, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours and ink, subtle rank cues only, no placeholder or clipped text; companion shows by default with B; cards stay readable and bold at 320 px. All rounds TEST ONLY, 0 Studio Play frames.
+## Round 01 - Frame top lip cap left
 
-## Rounds 01-20
-
-## Round 01 - Title lip cap left
-
-- **Fault / gap:** The Title lip stopped short of the left title post, leaving an open notch at the left end.
-- **Fix:** Add static Title lip cap left in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** The small card face at the top of a card: the left end of the title lip now meets the left post with a tiny stone cap.
-- **Proof:** `captures/card-audit-pass32/round-01/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round01.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The card frame top lip started bare on the left with no end cap.
+- **Fix:** Add a static stone Frame top lip cap left at 14, 3, 1 x 3, stone 186,176,158 at 0.5, ZIndex 2. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-01/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round01.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 02 - Title lip cap right
+## Round 02 - Frame top lip cap right
 
-- **Fault / gap:** The Title lip stopped short of the right title post, leaving an open notch at the right end.
-- **Fix:** Add static Title lip cap right in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** The small card face at the top of a card: the right end of the title lip now meets the right post with a tiny stone cap.
-- **Proof:** `captures/card-audit-pass32/round-02/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round02.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The card frame top lip ended bare on the right with no end cap.
+- **Fix:** Add a static stone Frame top lip cap right at 81, 3, 1 x 3, stone 186,176,158 at 0.5, ZIndex 2. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-02/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round02.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 03 - Edge mount lip left
+## Round 03 - Tier ink plate rail left
 
-- **Fault / gap:** The Edge mount lip ended flat on the left with no end cap, so the left end read open.
-- **Fix:** Add static Edge mount lip left in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** The party edge card mount: a small stone block now closes the left top corner beside the lip.
-- **Proof:** `captures/card-audit-pass32/round-03/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round03.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The tier ink plate on the rarity strip had dark fill but an open left edge.
+- **Fix:** Add a static stone Tier ink plate rail left inside tierInkPlate at 0.02 x, 0.15 to 0.85 y, stone 186,176,158 at 0.65, ZIndex 6. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-03/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round03.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 04 - Edge mount lip right
+## Round 04 - Tier ink plate rail right
 
-- **Fault / gap:** The Edge mount lip ended flat on the right with no end cap, so the right end read open.
-- **Fix:** Add static Edge mount lip right in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** The party edge card mount: a small stone block now closes the right top corner beside the lip.
-- **Proof:** `captures/card-audit-pass32/round-04/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round04.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The tier ink plate on the rarity strip had an open right edge.
+- **Fix:** Add a static stone Tier ink plate rail right inside tierInkPlate at 0.96 x, 0.15 to 0.85 y, stone 186,176,158 at 0.65, ZIndex 6. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-04/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round04.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 05 - Mount lip left
+## Round 05 - Page title core rail left
 
-- **Fault / gap:** The Mount lip ended flat on the left with no end cap, so the left end read open.
-- **Fix:** Add static Mount lip left in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** Each card mount in the collection grid: a small stone block now closes the left top corner beside the lip.
-- **Proof:** `captures/card-audit-pass32/round-05/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round05.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The page title core plate started bare on the left edge.
+- **Fix:** Add a static stone Page title core rail left inside pageTitleCore at 0.008 x, 0.14 to 0.86 y, stone 186,176,158 at 0.65, ZIndex 3. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-05/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round05.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 06 - Mount lip right
+## Round 06 - Page title core rail right
 
-- **Fault / gap:** The Mount lip ended flat on the right with no end cap, so the right end read open.
-- **Fix:** Add static Mount lip right in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** Each card mount in the collection grid: a small stone block now closes the right top corner beside the lip.
-- **Proof:** `captures/card-audit-pass32/round-06/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round06.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The page title core plate ended bare on the right edge.
+- **Fix:** Add a static stone Page title core rail right inside pageTitleCore at 0.98 x, 0.14 to 0.86 y, stone 186,176,158 at 0.65, ZIndex 3. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-06/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round06.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 07 - Detail mount rail left
+## Round 07 - Description strap cap top
 
-- **Fault / gap:** The Detail mount rail ended flat on the left with no end cap, so the left end read open.
-- **Fix:** Add static Detail mount rail left in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** The detail card mount: a small stone end cap now closes the left end of the inner top rail.
-- **Proof:** `captures/card-audit-pass32/round-07/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round07.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The description strap on the page had no top cap where it met the accent rule.
+- **Fix:** Add a static stone Description strap cap top at 0.058, 0.333, size 0.034 x 0.014, stone 186,176,158 at 0.5, ZIndex 5. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-07/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round07.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 08 - Detail mount rail right
+## Round 08 - Description strap cap bottom
 
-- **Fault / gap:** The Detail mount rail ended flat on the right with no end cap, so the right end read open.
-- **Fix:** Add static Detail mount rail right in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** The detail card mount: a small stone end cap now closes the right end of the inner top rail.
-- **Proof:** `captures/card-audit-pass32/round-08/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round08.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The description strap on the page had no bottom cap.
+- **Fix:** Add a static stone Description strap cap bottom at 0.058, 0.706, size 0.034 x 0.014, stone 186,176,158 at 0.5, ZIndex 5. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-08/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round08.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 09 - Mount foot cap left (replacement round after origin pass 31 overlapped binder rule caps)
+## Round 09 - Edge mount lip cap left
 
-- **Fault / gap:** The Mount foot line stopped short of the left side with no end cap, so the foot line read open.
-- **Fix:** Add static Mount foot cap left in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** The bottom of each card mount in the collection grid: a small stone cap now closes the left end of the thin foot line.
-- **Proof:** `captures/card-audit-pass32/round-09/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round09.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The outgoing edge card mount lip started bare on the left.
+- **Fix:** Add a static stone Edge mount lip cap left inside edgeMount at x 1, y 0, 1 x 2, stone 186,176,158 at 0.5, ZIndex 1. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-09/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round09.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 10 - Mount foot cap right (replacement round after origin pass 31 overlapped binder rule caps)
+## Round 10 - Edge mount lip cap right
 
-- **Fault / gap:** The Mount foot line stopped short of the right side with no end cap, so the foot line read open.
-- **Fix:** Add static Mount foot cap right in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** The bottom of each card mount in the collection grid: a small stone cap now closes the right end of the thin foot line.
-- **Proof:** `captures/card-audit-pass32/round-10/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round10.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The outgoing edge card mount lip ended bare on the right.
+- **Fix:** Add a static stone Edge mount lip cap right inside edgeMount at x 1, -2, y 0, 1 x 2, stone 186,176,158 at 0.5, ZIndex 1. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-10/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round10.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 11 - Edge mount foot left
+## Round 11 - Detail top band cap left
 
-- **Fault / gap:** The Edge mount foot ended flat on the left with no end cap, so the left end read open.
-- **Fix:** Add static Edge mount foot left in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** The bottom of the party edge card mount: a small stone cap now closes the left end of the thin foot line.
-- **Proof:** `captures/card-audit-pass32/round-11/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round11.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The detail top band started bare on the left with no end cap.
+- **Fix:** Add a static stone Detail top band cap left inside detailTopBand at x 0, y -1, 1 x 4, stone 186,176,158 at 0.55, ZIndex 39. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-11/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round11.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 12 - Edge mount foot right
+## Round 12 - Detail top band cap right
 
-- **Fault / gap:** The Edge mount foot ended flat on the right with no end cap, so the right end read open.
-- **Fix:** Add static Edge mount foot right in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** The bottom of the party edge card mount: a small stone cap now closes the right end of the thin foot line.
-- **Proof:** `captures/card-audit-pass32/round-12/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round12.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The detail top band ended bare on the right with no end cap.
+- **Fix:** Add a static stone Detail top band cap right inside detailTopBand at x 1, -1, y -1, 1 x 4, stone 186,176,158 at 0.55, ZIndex 39. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-12/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round12.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 13 - Detail mount foot left
+## Round 13 - Detail mount rail cap left
 
-- **Fault / gap:** The Detail mount foot ended flat on the left with no end cap, so the left end read open.
-- **Fix:** Add static Detail mount foot left in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** The bottom of the detail card mount: a small stone cap now closes the left end of the thin foot line.
-- **Proof:** `captures/card-audit-pass32/round-13/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round13.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The detail mount top rail started bare on the left.
+- **Fix:** Add a static stone Detail mount rail cap left inside detailMount at x 8, y 2, 2 x 3, stone 186,176,158 at 0.65, ZIndex 38. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-13/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round13.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 14 - Detail mount foot right
+## Round 14 - Detail mount rail cap right
 
-- **Fault / gap:** The Detail mount foot ended flat on the right with no end cap, so the right end read open.
-- **Fix:** Add static Detail mount foot right in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** The bottom of the detail card mount: a small stone cap now closes the right end of the thin foot line.
-- **Proof:** `captures/card-audit-pass32/round-14/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round14.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The detail mount top rail ended bare on the right.
+- **Fix:** Add a static stone Detail mount rail cap right inside detailMount at x 1, -10, y 2, 2 x 3, stone 186,176,158 at 0.65, ZIndex 38. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-14/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round14.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 15 - Reveal mount foot left
+## Round 15 - Mount corner bottom left
 
-- **Fault / gap:** The Reveal mount foot ended flat on the left with no end cap, so the left end read open.
-- **Fix:** Add static Reveal mount foot left in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** The bottom of the full-screen reveal mount: a small stone cap now closes the left end of the thin foot line.
-- **Proof:** `captures/card-audit-pass32/round-15/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round15.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The binder card mount left side stopped at the bottom with an open bottom left corner.
+- **Fix:** Add a static stone Mount corner bottom left inside mount at x 1, y 1, -2, 1 x 2, stone 186,176,158 at 0.6, ZIndex 1. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-15/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round15.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 16 - Reveal mount foot right
+## Round 16 - Mount corner bottom right
 
-- **Fault / gap:** The Reveal mount foot ended flat on the right with no end cap, so the right end read open.
-- **Fix:** Add static Reveal mount foot right in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** The bottom of the full-screen reveal mount: a small stone cap now closes the right end of the thin foot line.
-- **Proof:** `captures/card-audit-pass32/round-16/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round16.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The binder card mount right side stopped at the bottom with an open bottom right corner.
+- **Fix:** Add a static stone Mount corner bottom right inside mount at x 1, -2, y 1, -2, 1 x 2, stone 186,176,158 at 0.6, ZIndex 1. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-16/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round16.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 17 - Back shadow corner top left
+## Round 17 - Back medallion side rail left
 
-- **Fault / gap:** The card back shadow rails left the top left corner open with no corner block.
-- **Fix:** Add static Back shadow corner top left in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** The top left corner of the card back shadow: a small stone corner block now joins the shadow rails.
-- **Proof:** `captures/card-audit-pass32/round-17/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round17.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The companion back medallion top and foot markers had no left side rail.
+- **Fix:** Add a static stone Back medallion side rail left inside backMedallion at 0.36, 0.5, size 0.02 x 0.64, stone 186,176,158 at 0.55, ZIndex 1. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-17/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round17.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 18 - Back shadow corner top right
+## Round 18 - Back medallion side rail right
 
-- **Fault / gap:** The card back shadow rails left the top right corner open with no corner block.
-- **Fix:** Add static Back shadow corner top right in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** The top right corner of the card back shadow: a small stone corner block now joins the shadow rails.
-- **Proof:** `captures/card-audit-pass32/round-18/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round18.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The companion back medallion top and foot markers had no right side rail.
+- **Fix:** Add a static stone Back medallion side rail right inside backMedallion at 0.64, 0.5, size 0.02 x 0.64, stone 186,176,158 at 0.55, ZIndex 1. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-18/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round18.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 19 - Back shadow corner bottom left
+## Round 19 - Mount lip cap left
 
-- **Fault / gap:** The card back shadow rails left the bottom left corner open with no corner block.
-- **Fix:** Add static Back shadow corner bottom left in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** The bottom left corner of the card back shadow: a small stone corner block now joins the shadow rails.
-- **Proof:** `captures/card-audit-pass32/round-19/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round19.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The binder card mount lip started bare on the left.
+- **Fix:** Add a static stone Mount lip cap left inside mount at x 1, y 0, 1 x 2, stone 186,176,158 at 0.5, ZIndex 1. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-19/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round19.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
-## Round 20 - Back shadow corner bottom right
+## Round 20 - Mount lip cap right
 
-- **Fault / gap:** The card back shadow rails left the bottom right corner open with no corner block.
-- **Fix:** Add static Back shadow corner bottom right in the card files (BETA and map copies byte-identical). Fix commit `16457a9c5`.
-- **What to look for:** The bottom right corner of the card back shadow: a small stone corner block now joins the shadow rails.
-- **Proof:** `captures/card-audit-pass32/round-20/` has synthetic before and after SVG mockups (NOT Studio Play frames) and `proof.md`.
-- **Test:** `scripts/test/test_card_pass32_round20.py` failed first, then passed; `cmp` clean for all three card pairs.
+- **Fault / gap:** The binder card mount lip ended bare on the right.
+- **Fix:** Add a static stone Mount lip cap right inside mount at x 1, -2, y 0, 1 x 2, stone 186,176,158 at 0.5, ZIndex 1. Fix commit `87f11b22a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass32/round-20/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass32_round20.py` failed first, then passed; failing first `Ran 21 tests FAILED (failures=21)`; focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
 ## Close-out
 
-- **Files:** `CardArt.luau` (R01-R02 title lip caps), `GirlCardsClient.luau` (R03-R16 edge, mount, detail mount and foot-line caps plus R09-R10 Mount foot caps), `GirlCompanions.luau` (R17-R20 back shadow corners), with matching map copies. Origin pass 31 binder rule caps (1 x 3) are kept; this side's duplicate 3 x 3 binder caps were dropped.
-- **Merge:** origin pass 31 and NPC pass 30 merged keeping both sides at `cb096f13d`; origin pass 31 files, tests, proof, ledger rows and board headings stay untouched.
-- **Proof:** 60 files under `captures/card-audit-pass32/round-01..20/` plus `failing-first.log` and `replacement-failing-first.log`; helper `scripts/test/card_pass32_pin.py`; 20 round tests; shared pass 32 guard.
-- **Checks:** focused pass 32 `Ran 21 tests OK`; focused pass 31 `Ran 22 tests OK` (21 round tests plus companion overlap test); focused pass 30/29/28 `Ran 21 tests OK` each; focused card suite `Ran 782 tests OK (skipped=34)`; count mirror `Ran 2 tests OK` at 7701; all three card BETA/map pairs byte-identical; `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 4236 rows`); `queue_check.py` `QUEUE OK`; `test_queue_check` 8 OK; board heading test OK; `maintain.py --check --tests 7701` consistent. Cloud tests only; full suite not required for this pass.
-- **Scope:** TEST ONLY, 0 Studio Play frames; no save, no publish; `SAVE-LOCK.md` read only and untouched; Boofy's 13 read-only files untouched; protected `Pickaxe.luau` unedited; R6 only, no R15; movement stays closed; mine work off limits and untouched; art left alone.
+- **Outcome:** pass 32 is closed on the repo side. 20 fresh static finish rounds plus the pass 32 guard test in round 20 make 21 new tests; baseline all 21 failed first (`Ran 21 tests`, `FAILED (failures=21)`). Fix commit `87f11b22a`; helper `scripts/test/card_pass32_pin.py`; 20 round tests `scripts/test/test_card_pass32_round01..20.py`; 60 proof files under `captures/card-audit-pass32/round-01..20/` (40 SVG mockups and 20 `proof.md`) plus root logs; 20 hashed `card look pass 32` TEST ONLY ledger rows; per-push Central-time `FROM: BUCK` headings on `BOARD-BUFFY.md` with topic starting `claim holds;`. Pass 31 stayed closed and was not overwritten.
+- **Checks:** focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 4316 rows`); `queue_check.py` `QUEUE OK`; all three card BETA/map source pairs byte-identical with `cmp`.
+- **Scope:** TEST ONLY, 0 Studio Play frames; no save, no publish; `SAVE-LOCK.md` read only and untouched; Boofy's 13 read-only files untouched; protected `Pickaxe.luau` unedited; no movement work; no mine interior work; card art untouched.
 
 ## Studio Play checklist owed on TahaLaptop (earlier passes kept, plus pass 32 additions)
 
-Origin pass 31 items 74-76 stay as written in `docs/CARD-AUDIT-PASS31.md`; pass 30 items 74-78 stay as written in `docs/CARD-AUDIT-PASS30.md`; origin pass 29 items 71-73 stay as written in `docs/CARD-AUDIT-PASS29.md`; pass 28 and earlier checklists stay as written. Pass 32 adds:
+Pass 31 checklist items 74-76 in `docs/CARD-AUDIT-PASS31.md`, pass 30 items 74-78 in `docs/CARD-AUDIT-PASS30.md`, pass 29 items 71-73 in `docs/CARD-AUDIT-PASS29.md`, and earlier passes in their docs stay as written. Pass 32 adds:
 
-79. Card face at 320 px: Title lip caps left and right (R01-R02) close the two ends of the title lip with tiny stone caps, with no gap and no thick edge.
-80. Party edge and card grid mounts at 320 px: Edge mount lip caps left and right (R03-R04), Mount lip caps left and right (R05-R06), Edge mount foot caps left and right (R11-R12) and Mount foot caps left and right replacement caps (R09-R10) sit quiet, with no clipped cards, no double thick border and no overlap with origin pass 31 mount corners.
-81. Detail and reveal mounts at 320 px: Detail mount rail caps left and right (R07-R08), Detail mount foot caps left and right (R13-R14) and Reveal mount foot caps left and right (R15-R16) close the rail and foot line ends with no overlap and no thick edge.
-82. Companion card backs at 320 px: Back shadow corners top left, top right, bottom left and bottom right (R17-R20) join the shadow rails to top and base as small stone corners; no shadow smudge, no clipped card back, companion stays shown by default with B; origin pass 31 companion offsets stay clear of the beam board.
+79. Card face and page at 320 px: Frame top lip caps left/right (R1, R2), Tier ink plate rails left/right (R3, R4), Page title core rails left/right (R5, R6) and Description strap caps top/bottom (R7, R8) sit quiet with no clipped text.
+80. Binder and detail at 320 px: Edge mount lip caps left/right (R9, R10), Detail top band caps left/right (R11, R12), Detail mount rail caps left/right (R13, R14), Mount corners bottom left/right (R15, R16) and Mount lip caps left/right (R19, R20) close their rails with no overlap.
+81. Companion at 320 px: Back medallion side rails left/right (R17, R18) sit quiet; the companion card still hides with B and card art is untouched.

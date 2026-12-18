@@ -80,6 +80,13 @@ for i, row in ipairs(Ladder.rows) do
 	if type(Ladder.MAX_SPEED) ~= "number" or Ladder.MAX_SPEED ~= Ladder.MAX_SPEED or Ladder.MAX_SPEED <= 0 or math.abs(Ladder.MAX_SPEED) == math.huge then
 		Ladder.MAX_SPEED = 1.5
 	end
+	-- Pass 54 round 03: malformed ladder price values must not reach the tier record.
+	if type(row.price) ~= "number" or row.price ~= row.price or math.abs(row.price) == math.huge or row.price < 0 then
+		row.price = 0
+	end
+	if type(row.glimmer) ~= "number" or row.glimmer ~= row.glimmer or math.abs(row.glimmer) == math.huge or row.glimmer < 0 then
+		row.glimmer = 0
+	end
 	PickaxeTiers.tiers[i] = {
 		key = row.key,
 		pick = i,

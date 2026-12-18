@@ -1,0 +1,10 @@
+{
+ "pass": 19,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "2117eba6b",
+ "test": "scripts/test/test_world_pass19_round09.py",
+ "fix": {
+  "WorldPaint.classifyNature Read p.Name, p.Position and p.Color straight off any value, so a non-BasePart errored the nature classifier.": "WorldPaint.classifyNature Returns moss leafy grass unless p is an Instance BasePart."
+ }
+}

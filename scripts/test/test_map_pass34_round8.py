@@ -19,8 +19,8 @@ class MapPass34Round8(unittest.TestCase):
     def test_shapes_part_guard(self) -> None:
         for raw in pair("RusticShapes"):
             block = raw[raw.index('local function part(name, cf, size, colour, material, transparency)'):raw.index('local function seed(pos)')]
-            self.assertIn('if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or (transparency ~= nil and type(transparency) ~= "number") then', block)
-            self.assertLess(block.index('if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or (transparency ~= nil and type(transparency) ~= "number") then'), block.index('local p = Instance.new("Part")'), block)
+            self.assertIn('if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or (transparency ~= nil and type(transparency) ~= "number") or typeof(folder) ~= "Instance" then', block)
+            self.assertLess(block.index('if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or (transparency ~= nil and type(transparency) ~= "number") or typeof(folder) ~= "Instance" then'), block.index('local p = Instance.new("Part")'), block)
             self.assertIn('return nil', block)
             self.assertLess(block.index('return nil'), block.index('local p = Instance.new("Part")'), block)
 

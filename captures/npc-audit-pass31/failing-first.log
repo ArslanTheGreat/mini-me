@@ -1,0 +1,165 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_round01_guard (scripts.test.test_npc_pass31_round01.NpcPass31Round01.test_round01_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round01.py", line 18, in test_round01_guard
+    self.assertIn('local okN, n = pcall(utf8.len, text)', flat, path)
+AssertionError: 'local okN, n = pcall(utf8.len, text)' not found in 'local function tooLong(text, limit) local n = utf8.len(text) if n == nil then return #text > limit end return n > limit end' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+======================================================================
+FAIL: test_round02_guard (scripts.test.test_npc_pass31_round02.NpcPass31Round02.test_round02_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round02.py", line 18, in test_round02_guard
+    self.assertIn('local okN, n = pcall(utf8.len, text)', flat, path)
+AssertionError: 'local okN, n = pcall(utf8.len, text)' not found in 'local function clipChars(text, limit) local n = utf8.len(text) if n == nil or n <= limit then return text end local stop = utf8.offset(text, limit + 1) if not stop then return text end return string.sub(text, 1, stop - 1) end' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+======================================================================
+FAIL: test_round03_guard (scripts.test.test_npc_pass31_round03.NpcPass31Round03.test_round03_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round03.py", line 18, in test_round03_guard
+    self.assertIn('local okWire = pcall(function() wiredPrompts[prompt] = true end)', flat, path)
+AssertionError: 'local okWire = pcall(function() wiredPrompts[prompt] = true end)' not found in 'if not wiredPrompts[prompt] then local okConnect, connection = pcall(function() return prompt.Triggered:Connect(function(player) local remote = activeRemote or remote local okRemote, isRemote = pcall(function() return remote:IsA("RemoteEvent") end) if not okRemote or not isRemote then return end local displayName = nameFor(model) local said = lastLineFor(model) local previous = last[player] local now = os.clock() local previousAt = previous and previous.at local recent = type(previousAt) == "number" and previousAt == previousAt and math.abs(previousAt) ~= math.huge if previous and previous.who == model and recent and now - previousAt < NpcTalk.SECOND_PRESS then last[player] = nil pcall(function() said.Value = "" end) pcall(function() model:SetAttribute("HG_TalkHold", nil) end) pcall(function() remote:FireClient(player, displayName, {}) end) pcall(function() model:SetAttribute("HG_TalkClosed", safeCount(model:GetAttribute("HG_TalkClosed")) + 1) end) closed += 1 pcall(function() workspace:SetAttribute("HG_TalkClosed", closed) end) return end if previous and previous.who and previous.who ~= model and previous.who.Parent then local oldSaid = previous.who:FindFirstChild("HG_LastLine") local okOld, isOld = pcall(function() return oldSaid:IsA("StringValue") end) if oldSaid and okOld and isOld then pcall(function() oldSaid.Value = "" end) end pcall(function() previous.who:SetAttribute("HG_TalkHold", nil) end) end last[player] = { who = model, at = now } pcall(function() model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS) end) local lines = NpcTalk.linesFor(model.Name, model) pcall(function() said.Value = table.concat(lines, " / ") end) pcall(function() model:SetAttribute("HG_TalkCount", safeCount(model:GetAttribute("HG_TalkCount")) + 1) end) pcall(function() remote:FireClient(player, displayName, lines) end) end) end) if okConnect then wiredPrompts[prompt] = true end end' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+======================================================================
+FAIL: test_round04_guard (scripts.test.test_npc_pass31_round04.NpcPass31Round04.test_round04_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round04.py", line 18, in test_round04_guard
+    self.assertIn('local okDescNew, desc = pcall(function() return Instance.new("HumanoidDescription") end)', flat, path)
+AssertionError: 'local okDescNew, desc = pcall(function() return Instance.new("HumanoidDescription") end)' not found in 'local accent = cfg.accent local hair = cfg.hair if not validColour(accent) then accent = nil end if not validColour(hair) then hair = nil end if accent == nil and hair == nil then accent = AREA_ACCENT[areaName] or shirt end if accent == nil and hair ~= nil then accent = AREA_ACCENT[areaName] or shirt end local desc = Instance.new("HumanoidDescription")' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/People.luau
+
+======================================================================
+FAIL: test_round05_guard (scripts.test.test_npc_pass31_round05.NpcPass31Round05.test_round05_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round05.py", line 18, in test_round05_guard
+    self.assertIn('pcall(function() desc.HeadColor = skin desc.TorsoColor = shirt desc.LeftArmColor = shirt desc.RightArmColor = shirt desc.LeftLegColor = trousers desc.RightLegColor = trousers end)', flat, path)
+AssertionError: 'pcall(function() desc.HeadColor = skin desc.TorsoColor = shirt desc.LeftArmColor = shirt desc.RightArmColor = shirt desc.LeftLegColor = trousers desc.RightLegColor = trousers end)' not found in 'local accent = cfg.accent local hair = cfg.hair if not validColour(accent) then accent = nil end if not validColour(hair) then hair = nil end if accent == nil and hair == nil then accent = AREA_ACCENT[areaName] or shirt end if accent == nil and hair ~= nil then accent = AREA_ACCENT[areaName] or shirt end local desc = Instance.new("HumanoidDescription") desc.HeadColor = skin desc.TorsoColor = shirt desc.LeftArmColor = shirt desc.RightArmColor = shirt desc.LeftLegColor = trousers desc.RightLegColor = trousers desc.HeightScale = safeScale(cfg.height) desc.WidthScale = safeScale(cfg.width) desc.DepthScale = safeScale(cfg.width) desc.HeadScale = 1 desc.BodyTypeScale = 0 desc.ProportionScale = 0 desc.GraphicTShirt = 0' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/People.luau
+
+======================================================================
+FAIL: test_round06_guard (scripts.test.test_npc_pass31_round06.NpcPass31Round06.test_round06_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round06.py", line 18, in test_round06_guard
+    self.assertIn('pcall(function() desc.HeightScale = safeScale(cfg.height) desc.WidthScale = safeScale(cfg.width) desc.DepthScale = safeScale(cfg.width) desc.HeadScale = 1 desc.BodyTypeScale = 0 desc.ProportionScale = 0 desc.GraphicTShirt = 0 end)', flat, path)
+AssertionError: 'pcall(function() desc.HeightScale = safeScale(cfg.height) desc.WidthScale = safeScale(cfg.width) desc.DepthScale = safeScale(cfg.width) desc.HeadScale = 1 desc.BodyTypeScale = 0 desc.ProportionScale = 0 desc.GraphicTShirt = 0 end)' not found in 'local accent = cfg.accent local hair = cfg.hair if not validColour(accent) then accent = nil end if not validColour(hair) then hair = nil end if accent == nil and hair == nil then accent = AREA_ACCENT[areaName] or shirt end if accent == nil and hair ~= nil then accent = AREA_ACCENT[areaName] or shirt end local desc = Instance.new("HumanoidDescription") desc.HeadColor = skin desc.TorsoColor = shirt desc.LeftArmColor = shirt desc.RightArmColor = shirt desc.LeftLegColor = trousers desc.RightLegColor = trousers desc.HeightScale = safeScale(cfg.height) desc.WidthScale = safeScale(cfg.width) desc.DepthScale = safeScale(cfg.width) desc.HeadScale = 1 desc.BodyTypeScale = 0 desc.ProportionScale = 0 desc.GraphicTShirt = 0' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/People.luau
+
+======================================================================
+FAIL: test_round07_guard (scripts.test.test_npc_pass31_round07.NpcPass31Round07.test_round07_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round07.py", line 18, in test_round07_guard
+    self.assertIn('pcall(function() if clothingId(cfg.shirtId) then desc.Shirt = math.floor(cfg.shirtId) end if clothingId(cfg.pantsId) then desc.Pants = math.floor(cfg.pantsId) end end)', flat, path)
+AssertionError: 'pcall(function() if clothingId(cfg.shirtId) then desc.Shirt = math.floor(cfg.shirtId) end if clothingId(cfg.pantsId) then desc.Pants = math.floor(cfg.pantsId) end end)' not found in 'if clothingId(cfg.shirtId) then desc.Shirt = math.floor(cfg.shirtId) end if clothingId(cfg.pantsId) then desc.Pants = math.floor(cfg.pantsId) end' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/People.luau
+
+======================================================================
+FAIL: test_round08_guard (scripts.test.test_npc_pass31_round08.NpcPass31Round08.test_round08_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round08.py", line 18, in test_round08_guard
+    self.assertIn('local okAsked, asked = pcall(function()', flat, path)
+AssertionError: 'local okAsked, asked = pcall(function()' not found in 'local areaFace = AREA_FACE[areaName] or "round" if not FACE_STYLES[areaFace] then areaFace = "round" end local asked = if type(cfg.face) == "string" then string.lower(trimmed(cfg.face) or "") else "" local faceStyle = if FACE_STYLES[asked] then asked else areaFace' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/People.luau
+
+======================================================================
+FAIL: test_round09_guard (scripts.test.test_npc_pass31_round09.NpcPass31Round09.test_round09_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round09.py", line 18, in test_round09_guard
+    self.assertIn('if type(eyes) ~= "table" or #eyes == 0 then', block, path)
+AssertionError: 'if type(eyes) ~= "table" or #eyes == 0 then' not found in 'local function blinkEyes(entry)\n\tlocal eyes = entry.eyes\n\tif not eyes or #eyes == 0 then\n\t\treturn\n\tend\n\tlocal clock = finite(entry.clock) and entry.clock or 0\n\tlocal phase = finite(entry.phase) and entry.phase or 0\n\tlocal cycle = (clock + phase * 0.7) % 8.8\n\tlocal shut = (cycle > 4.05 and cycle < 4.2) or cycle > 8.7\n\tfor _, eye in ipairs(eyes) do\n\t\t\n\t\tlocal okEye, alive = pcall(function()\n\t\t\tif eye.frame and eye.frame.Parent then\n\t\t\t\treturn true\n\t\t\tend\n\t\t\treturn false\n\t\tend)\n\t\tif okEye and alive then\n\t\t\t\n\t\t\tlocal w = finite(eye.width) and eye.width or 0.1\n\t\t\tlocal h = finite(eye.height) and eye.height or 0.14\n\t\t\t\n\t\t\tpcall(function()\n\t\t\t\teye.frame.Size = UDim2.fromScale(w, if shut then 0.02 else h)\n\t\t\tend)\n\t\tend\n\tend\nend\n\n' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/People.luau
+
+======================================================================
+FAIL: test_round10_guard (scripts.test.test_npc_pass31_round10.NpcPass31Round10.test_round10_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round10.py", line 18, in test_round10_guard
+    self.assertIn('local okParams, params = pcall(function()', flat, path)
+AssertionError: 'local okParams, params = pcall(function()' not found in 'local function floorAt(x: number, z: number, fromY: number): number? if type(x) ~= "number" or type(z) ~= "number" or type(fromY) ~= "number" then return nil end if x ~= x or z ~= z or fromY ~= fromY then return nil end if math.abs(x) == math.huge or math.abs(z) == math.huge or math.abs(fromY) == math.huge then return nil end local params = RaycastParams.new() params.FilterType = Enum.RaycastFilterType.Exclude local okFolkFolder, folkFolder = pcall(function() local folkFolder = workspace:FindFirstChild("TownFolk") return folkFolder end) if not okFolkFolder then folkFolder = nil end params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {} params.RespectCanCollide = true params.IgnoreWater = true local okRay, hit = pcall(function() return workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -60, 0), params) end) if not okRay then hit = nil end if not hit then return nil end local okPos, pos = pcall(function() return hit.Position end) if not okPos or not pos then return nil end local okY, y = pcall(function() local y = pos.Y return y end) if not okY then y = nil end if type(y) ~= "number" or y ~= y or math.abs(y) == math.huge then return nil end return y end' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/TownFolk.luau
+
+======================================================================
+FAIL: test_round11_guard (scripts.test.test_npc_pass31_round11.NpcPass31Round11.test_round11_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round11.py", line 18, in test_round11_guard
+    self.assertIn('local okParams, params = pcall(function()', flat, path)
+AssertionError: 'local okParams, params = pcall(function()' not found in 'local function clearAt(x: number, y: number, z: number): boolean if type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number" then return false end if x ~= x or y ~= y or z ~= z then return false end if math.abs(x) == math.huge or math.abs(y) == math.huge or math.abs(z) == math.huge then return false end local params = OverlapParams.new() params.FilterType = Enum.RaycastFilterType.Exclude local okFolkFolder, folkFolder = pcall(function() local folkFolder = workspace:FindFirstChild("TownFolk") return folkFolder end) if not okFolkFolder then folkFolder = nil end params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {} local okBox, parts = pcall(function() return workspace:GetPartBoundsInBox(CFrame.new(x, y + 2.8, z), Vector3.new(4.2, 4.8, 4.2), params) end) if not okBox then parts = nil end if type(parts) ~= "table" then return false end for _, part in ipairs(parts) do local okPart, isPart = pcall(function() return part:IsA("BasePart") end) if okPart and isPart then local okFields, tr, collide = pcall(function() return part.Transparency, part.CanCollide end) if not okFields then return false end if collide or type(tr) ~= "number" or tr ~= tr or math.abs(tr) == math.huge or tr < 1 then return false end end end return true end' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/TownFolk.luau
+
+======================================================================
+FAIL: test_round12_guard (scripts.test.test_npc_pass31_round12.NpcPass31Round12.test_round12_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round12.py", line 18, in test_round12_guard
+    self.assertIn('local okWallet, current = pcall(walletShards, player)', flat, path)
+AssertionError: 'local okWallet, current = pcall(walletShards, player)' not found in '' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/DeepWell.luau
+
+======================================================================
+FAIL: test_round13_guard (scripts.test.test_npc_pass31_round13.NpcPass31Round13.test_round13_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round13.py", line 18, in test_round13_guard
+    self.assertIn('pcall(function() push(player) end)', flat, path)
+AssertionError: 'pcall(function() push(player) end)' not found in 'p.dust = balance push(player) saveProfile(player) return p.dust end' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/DeepWell.luau
+
+======================================================================
+FAIL: test_round14_guard (scripts.test.test_npc_pass31_round14.NpcPass31Round14.test_round14_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round14.py", line 18, in test_round14_guard
+    self.assertIn('local okWallet, dust = pcall(walletShards, player)', flat, path)
+AssertionError: 'local okWallet, dust = pcall(walletShards, player)' not found in 'local function paidPull(player: Player, cost: number, run: () -> any) local allowed, why, wait = beginPaidPull(player) if not allowed then return { ok = false, reason = why, wait = wait, dust = walletShards(player), cost = cost } end' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/DeepWell.luau
+
+======================================================================
+FAIL: test_round15_guard (scripts.test.test_npc_pass31_round15.NpcPass31Round15.test_round15_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round15.py", line 18, in test_round15_guard
+    self.assertIn('local okWallet, dust = pcall(walletShards, player)', flat, path)
+AssertionError: 'local okWallet, dust = pcall(walletShards, player)' not found in 'local ok, result = pcall(run) endPaidPull(player, ok and type(result) == "table" and result.ok == true) if not ok then warn("[DeepWell] pull failed: " .. tostring(result)) return { ok = false, reason = "pull failed", dust = walletShards(player), cost = cost } end return result end' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/DeepWell.luau
+
+======================================================================
+FAIL: test_round16_guard (scripts.test.test_npc_pass31_round16.NpcPass31Round16.test_round16_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round16.py", line 18, in test_round16_guard
+    self.assertIn('local okWallet, balance = pcall(walletShards, player)', flat, path)
+AssertionError: 'local okWallet, balance = pcall(walletShards, player)' not found in 'return paidPull(player, DeepWell.COST, function() local balance = walletShards(player) if balance < DeepWell.COST then return { ok = false, reason = "not enough shards", dust = balance, cost = DeepWell.COST } end local spendOk, spent = pcall(function() return WalletModule().spend(player, "shards", DeepWell.COST, "deepwell pull") end) if not spendOk or spent == false then return { ok = false, reason = "wallet refused", dust = balance, cost = DeepWell.COST } end pcall(function() WalletModule().add(player, "lumen", Config.economy.lumen.perPull, "deepwell pull") end) p.dust = walletShards(player) local r = rollOnce(player) push(player) saveProfile(player) r.ok = true r.dust = p.dust return r end) end' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/DeepWell.luau
+
+======================================================================
+FAIL: test_round17_guard (scripts.test.test_npc_pass31_round17.NpcPass31Round17.test_round17_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round17.py", line 18, in test_round17_guard
+    self.assertIn('local okDust, dustNow = pcall(walletShards, player)', flat, path)
+AssertionError: 'local okDust, dustNow = pcall(walletShards, player)' not found in 'return paidPull(player, DeepWell.COST, function() local balance = walletShards(player) if balance < DeepWell.COST then return { ok = false, reason = "not enough shards", dust = balance, cost = DeepWell.COST } end local spendOk, spent = pcall(function() return WalletModule().spend(player, "shards", DeepWell.COST, "deepwell pull") end) if not spendOk or spent == false then return { ok = false, reason = "wallet refused", dust = balance, cost = DeepWell.COST } end pcall(function() WalletModule().add(player, "lumen", Config.economy.lumen.perPull, "deepwell pull") end) p.dust = walletShards(player) local r = rollOnce(player) push(player) saveProfile(player) r.ok = true r.dust = p.dust return r end) end' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/DeepWell.luau
+
+======================================================================
+FAIL: test_round18_guard (scripts.test.test_npc_pass31_round18.NpcPass31Round18.test_round18_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round18.py", line 18, in test_round18_guard
+    self.assertIn('pcall(function() push(player) end)', flat, path)
+AssertionError: 'pcall(function() push(player) end)' not found in 'return paidPull(player, DeepWell.COST, function() local balance = walletShards(player) if balance < DeepWell.COST then return { ok = false, reason = "not enough shards", dust = balance, cost = DeepWell.COST } end local spendOk, spent = pcall(function() return WalletModule().spend(player, "shards", DeepWell.COST, "deepwell pull") end) if not spendOk or spent == false then return { ok = false, reason = "wallet refused", dust = balance, cost = DeepWell.COST } end pcall(function() WalletModule().add(player, "lumen", Config.economy.lumen.perPull, "deepwell pull") end) p.dust = walletShards(player) local r = rollOnce(player) push(player) saveProfile(player) r.ok = true r.dust = p.dust return r end) end' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/DeepWell.luau
+
+======================================================================
+FAIL: test_round19_guard (scripts.test.test_npc_pass31_round19.NpcPass31Round19.test_round19_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round19.py", line 18, in test_round19_guard
+    self.assertIn('local okSeedBal, seedBal = pcall(walletShards, seedWho)', flat, path)
+AssertionError: 'local okSeedBal, seedBal = pcall(walletShards, seedWho)' not found in 'if action == "Seed" then local seedWho = player or game:GetService("Players"):GetPlayers()[1] pcall(function() WalletModule().add(seedWho, "shards", 60, "test seed") end) return tostring(walletShards(seedWho)) end' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/DeepWell.luau
+
+======================================================================
+FAIL: test_round20_guard (scripts.test.test_npc_pass31_round20.NpcPass31Round20.test_round20_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass31_round20.py", line 18, in test_round20_guard
+    self.assertIn('local okPull, result = pcall(DeepWell.pull, who)', flat, path)
+AssertionError: 'local okPull, result = pcall(DeepWell.pull, who)' not found in 'if action == "Pull" then local result = DeepWell.pull(who) return string.format("ok=%s reason=%s shards=%s", tostring(result.ok), tostring(result.reason), tostring(result.dust)) end' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/DeepWell.luau
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.044s
+
+FAILED (failures=20)

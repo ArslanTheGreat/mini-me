@@ -1,0 +1,10 @@
+{
+ "pass": 18,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "111e91e44",
+ "test": "scripts/test/test_world_pass18_round10.py",
+ "fix": {
+  "Clutter.blocked Checked only typeof(pos), so a NaN or infinite Vector3 passed the corridor test and poisoned placement.": "Clutter.blocked Treats a Vector3 with a non-finite coordinate as blocked."
+ }
+}

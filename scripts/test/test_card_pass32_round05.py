@@ -1,14 +1,16 @@
-"""Pass 32 round 05: Mount lip left."""
+"""Pass 32 round 05: Page title core rail left."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass32_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, CLIENT, MAP_CLIENT, 'Mount lip cap left', '\t\t\t\tlocal mountLipCapLeft = Instance.new("Frame")\n\t\t\t\tmountLipCapLeft.Name = "Mount lip cap left"\n\t\t\t\tmountLipCapLeft.Position = UDim2.fromOffset(0, 0)\n\t\t\t\tmountLipCapLeft.Size = UDim2.fromOffset(2, 2)\n\t\t\t\tmountLipCapLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\t\t\t\tmountLipCapLeft.BackgroundTransparency = 0.55\n\t\t\t\tmountLipCapLeft.BorderSizePixel = 0\n\t\t\t\tmountLipCapLeft.ZIndex = 1\n\t\t\t\tmountLipCapLeft.Parent = mount', 'mountLip.Parent = mount', 'local mountRail = Instance.new("Frame")')
+        check_pin(self, ART, MAP_ART, 'Page title core rail left', '\tlocal pageTitleCoreRailLeft = frame(pageTitleCore, "Page title core rail left", UDim2.fromScale(0.008, 0.14), UDim2.fromScale(0.012, 0.72), FRAME_RIM)\n\tpageTitleCoreRailLeft.BackgroundTransparency = 0.65\n\tpageTitleCoreRailLeft.ZIndex = 3', '\tpageTitleCore.ZIndex = 2', '\tlocal pageTitleCoreRailRight')
 
 
 if __name__ == "__main__":
