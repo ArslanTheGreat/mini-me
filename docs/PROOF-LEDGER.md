@@ -2575,3 +2575,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | pickaxe pass 37 | 18 | Fault: PickaxeJuice.hitStreakWave raw streak guard. Fix: hitStreakWave refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |
 | pickaxe pass 37 | 19 | Fault: PickaxeJuice.hitStreakTilt raw streak guard. Fix: hitStreakTilt refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |
 | pickaxe pass 37 | 20 | Fault: PickaxeJuice.hitStreakBarHeight raw streak guard. Fix: hitStreakBarHeight refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |
+| world pass 12 | 01 | Fault: WalletLogic.held passed wallet[kind] straight into math.floor and a positive test, so a string or table value errored the HUD list and a non-finite number printed inf. Fix: read raw and accept only a finite positive number before flooring, in BETA and the map copy. | c5d2dd43 | TEST ONLY |
