@@ -1,5 +1,5 @@
-Pass 46 final checks - 2026-12-17 23:44 CST - TEST ONLY, 0 Studio Play frames
-HEAD=768e05401 (merge origin/main 768e05401 includes origin 0a75ad6f9); refresh close commit follows
+Pass 46 final checks - 2026-12-17 23:47 CST - TEST ONLY, 0 Studio Play frames
+HEAD=cc23b54d5 (merge origin/main cc23b54d5 includes origin 6e034961b); close refresh commit follows
 --- map copy cmp
 cmp OK PickaxeSwing.luau
 cmp OK MineLifeClient.luau
@@ -13,7 +13,7 @@ Ran 20 tests in 0.008s
 
 OK
 pass46_exit=0
---- origin pass45 kept
+--- origin pass45 round 01 kept
 Ran 1 test in 0.000s
 
 OK
@@ -59,13 +59,13 @@ Ran 20 tests in 0.004s
 OK
 pass37_exit=0
 --- pass35
-Ran 20 tests in 0.009s
+Ran 20 tests in 0.010s
 
 OK
 pass35_exit=0
 --- focused pickaxe
 FAIL: test_round19_board_heading_keeps_the_claim_and_older_headings (test_pickaxe_pass335.PickaxePass335Audit.test_round19_board_heading_keeps_the_claim_and_older_headings)
-Ran 1265 tests in 0.758s
+Ran 1265 tests in 0.683s
 FAILED (failures=1, skipped=211)
 --- map pass6 round3
 map6r3_exit=1
@@ -73,7 +73,7 @@ FAIL: test_seams_all_and_face_use_rotated_corners (scripts.test.test_map_pass6_r
 Ran 3 tests in 0.010s
 FAILED (failures=1)
 --- ledger
-PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3096 rows
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3116 rows
 ledger_exit=0
 --- baseline
 BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
@@ -82,10 +82,10 @@ baseline_exit=0
 queues: 4, all with DONE, NOW and NEXT, none idle
 QUEUE OK
 queue_exit=0
---- full suite (same code tree, /tmp/final46_full.log)
-Ran 6344 tests in 136.514s
-FAILED (failures=80, skipped=1584)
-0 pass 46 failures; all 80 failures outside lane and not edited
+--- full suite (same code tree, /tmp/final46d_full.log)
+Ran 6402 tests in 138.842s
+FAILED (failures=82, skipped=1584)
+0 pass 46 failures; all 82 failures outside lane and not edited
 --- board headings
 pass46=21 pass45=1
 --- conflict markers

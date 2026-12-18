@@ -17,7 +17,7 @@
 - Before fix: exit 1 (test failed first)
 - After fix: exit 0
 - Focused pass 46: `Ran 20 tests in 0.008s OK`
-- Focused pickaxe suite: `Ran 1265 tests in 0.758s FAILED (failures=1, skipped=211) with 0 pass 46 failures (1 outside-lane item: test_pickaxe_pass335 board heading lost on origin main)` (after origin merge; rerun in final check)
+- Focused pickaxe suite: `Ran 1265 tests in 0.683s FAILED (failures=1, skipped=211) with 0 pass 46 failures (1 outside-lane item: test_pickaxe_pass335 board heading lost on origin main)` (after origin merge; rerun in final check)
 - BETA and map copies byte-identical with `cmp`
 - Commit: `81872815`
 - Proof folder: `captures/pickaxe-audit-pass46/round-06`
