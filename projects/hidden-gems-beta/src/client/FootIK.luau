@@ -66,6 +66,9 @@ end
 -- A planted foot already sits at its target when the next frame reads it, so plan sees "flat". That
 -- means stay planted, not let go, unless the body is airborne or the bar is empty.
 function FootIK.planted(weight: number, reason: string?, airborne: boolean): boolean
+	if type(weight) ~= "number" or weight ~= weight or math.abs(weight) == math.huge then
+		weight = 0
+	end
 	return weight > 0 and reason == "flat" and not airborne
 end
 
