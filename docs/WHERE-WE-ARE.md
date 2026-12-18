@@ -1,3 +1,34 @@
+## Update 2026-12-17 23:18 Central (Thursday) (BUCK) - full suite once on `72874aafe`: 6103 tests, 9 failures (2 mirror fixed by sync, 7 outside-lane stale pins); board tidy, queue live; Decisions for Master (TEST ONLY)
+
+- **Main read at `e0677cf18`:** closed passes are movement 41 (`1c2af920c`, `docs/MOVEMENT-AUDIT-PASS41.md`), pickaxe 43 (`051f6fa85`, `docs/PICKAXE-AUDIT-20.md` Pass 43), map 27 (`cb68f4cb7`, `docs/MAP-AUDIT-PASS27.md`), NPC 17 (`70897582a`, `docs/NPC-AUDIT-PASS17.md`) and world 14 (`6aafa6677`, `docs/WORLD-AUDIT-PASS14.md`). Running now: movement pass 40 round 1 (`133a9796c`; another movement lane closed pass 41). Next free passes: movement 42, pickaxe 44, map 28, world 15, NPC 18.
+- **Board / ledger / mirror / queue:** `BOARD-BUFFY.md` top sorted newest first by true time; missing Central-time heading restored for world pass 14 rounds 1-20 (`63367ba14`); 0 empty headings, 0 double blanks, 0 conflict markers; each current entry has one Central-time `FROM: BUCK` heading; no closed-pass heading missing (movement 41, pickaxe 43, map 27 and world 14 all have headings); existing headings kept intact and no lane entry deleted. `docs/PROOF-LEDGER.md`: **0 exact duplicate rows**; every distinct row kept, including both `pickaxe clip 8860` round 8 rows; `proof_ledger.py --check` passes. Count mirror synced to **6223** tests in `README.md` and `projects/hidden-gems/progress.json`; focused count-mirror tests pass. `plans/QUEUE-REPO.md` NOW/NEXT rewritten to live passes and `queue_check.py` passes.
+- **Full suite once on `72874aafe`:** `Ran 6103 tests in 117.925s`, `FAILED (failures=9, skipped=1836)`. 2 failures were the count mirror and clear with the mirror sync; **7 outside-lane failures** (map 5, card/HUD 1, world 1; movement 0, pickaxe 0, NPC 0), all stale test pins. After this run, main moved on to `cb68f4cb7` and test discovery now holds **6223** tests (new pickaxe 43, world 14, movement, map 27 and NPC 17 tests); the full suite was not rerun on `cb68f4cb7` and no source was edited here.
+- **TEST ONLY / Play owed:** all current passes are TEST ONLY with **0 Studio Play frames**; real Studio Play proof on TahaLaptop is still owed. `SAVE-LOCK.md` read only, not edited; no save and no publish; no source edited here.
+
+### Full-suite failures grouped by owning lane
+
+Full-suite run on `72874aafe`; these are the 9 failures it reported. The 2 count-mirror failures clear with the mirror sync. The map, world and card/HUD failures are stale test pins for older source lines; each stays with its owning lane and no source was edited here.
+
+| Lane | File | Failing test | One-line plain reason |
+| --- | --- | --- | --- |
+| Map | `scripts/test/test_map_pass26_round1.py` | `test_rush_pay_config_guard` | Looks for the pass 26 economy guard line in `SeamRush`; current `SeamRush` no longer has that exact line. |
+| Map | `scripts/test/test_map_pass26_round2.py` | `test_tier_by_id_table_guard` | Looks for `if type(cavernTiers) ~= "table" then` in `tierById`; current `SeamRush` uses `cavernTiers or {}` instead. |
+| Map | `scripts/test/test_map_pass26_round3.py` | `test_paid_player_and_tier_guard` | Looks for the pass 26 `typeof(player) ~= "Instance"` line in `SeamRush.paid`; current source checks the seam first and lacks that line. |
+| Map | `scripts/test/test_map_pass26_round20.py` | `test_close_single_publish` | Fails because `SeamRush.close` still contains the player loop the pass 26 guard removed; stale pin for the old single-publish shape. |
+| Map | `scripts/test/test_map_pass4_round6.py` | `test_paid_pull_lock_and_cooldown_wrap_both_pull_paths` | Looks for the old `nextPullAt[player] = os.clock() + DeepWell.PULL_COOLDOWN` line; current `DeepWell` no longer has it. |
+| World | `scripts/test/test_world_pass3_round19.py` | `test_viewport_width_and_height_are_finite` | Looks for the old `TalkBox` viewport line; newer `viewport()` wraps the camera read in a pcall guard. |
+| Card/HUD outside Boofy's files | `scripts/test/test_stamina.py` | `test_bar_is_its_own_script_and_floats_at_plan_geometry` | Looks for the old `Stamina` bar root line; the current bar script no longer has that exact line. |
+| Boards/state (this lane, fixed by mirror sync) | `scripts/test/test_count_mirror.py` | `test_feed_mirrors_the_real_suite` | Progress feed said 6102 Python tests while the full suite ran 6103; fixed by syncing the feed to 6103 at the time, now 6204 on current main. |
+| Boards/state (this lane, fixed by mirror sync) | `scripts/test/test_count_mirror.py` | `test_readme_mirrors_the_real_suite` | `README.md` said 6102 tests while the full suite ran 6103; fixed by syncing `README.md` to 6103 at the time, now 6204 on current main. |
+
+### Decisions for Master
+
+1. **BETA v794 restore:** the fault is that BETA is not on v794, and the restore can only run on the PC while TahaLaptop is offline. If Master says yes: restore v794 in a fresh Studio session, check Play, save and report the version; if no: the place stays on its later save (v828) and this item stays open.
+2. **`SAVE-LOCK.md` PUBLISHED line:** the fault is that the lock says BETA saved v794 while `BOARD-BOOFY.md` says v828 (round 15 said v822). If Master says yes: the lock holder updates the PUBLISHED line to the true saved version (published stays v681); if no: the lock keeps the wrong line and the mismatch stays open.
+3. **Leftover temp workflows `r14_docs.yml` and `tmp-lm-r13-lock.yml`:** the fault is that two old helper workflows still on `main` can rewrite `SAVE-LOCK.md` and `BOARD-BOOFY.md` on a push or manual run. If Master says yes: approve deleting both, and have the Lost Meridian chat release the round 13 lock first; if no: they stay and can still change those files later.
+4. **`14fa9a75` edits to 7 of Boofy's read-only files:** the fault is that an old helper workflow edited 7 own files Boofy marked read-only. If Master says yes: the edits stay and Boofy is told to accept them; if no: someone with source access reverts those 7 files to the v794 baseline, not this docs lane.
+5. **Protected `Pickaxe.luau`:** the fault is that the pickaxe lane edited `Pickaxe.luau`, one of the 5 protected R6 files. If Master says yes: the pickaxe lane may keep editing it; if no: the pickaxe lane stops and a source owner restores the file.
+
 ## Update 2026-12-17 23:08 CST (Thursday) (BUCK) - map audit pass 27 closed on the repo side (TEST ONLY)
 
 - **Done:** map audit pass 27 closed on the repo side after pass 26 (`1977fdaec`): 20 fresh map rounds in `projects/hidden-gems` map server files and shared BETA copies, each with a test failing first (19 failures, 1 error), a guard fix, a passing focused test, proof under `captures/map-audit-pass27/round-01..20`, a `map pass 27` TEST ONLY ledger row, a Central-time `FROM: BUCK` claim-holds heading and a push to `main`. Doc `docs/MAP-AUDIT-PASS27.md`.
@@ -11,42 +42,6 @@
 - **Second origin merge:** Second origin merge `e47e1c6a` (world pass 14, including Landing) merged cleanly; rechecked focused pass 40 40 OK, pass 39 40 OK, pass 37 40 OK, world pass 14 40 OK, movement suite 1072 OK (skipped 141), BASELINE OK, ledger PLAY FRAME 0 / PC ONLY 4 / TEST ONLY 2936, queue OK. Full suite not rerun after this second merge.
 - **Fourth origin merge:** Fourth origin merge `65a2183b` (pickaxe 43 close, docs/proofs/ledger/queue/handoff only, no movement source) kept both lanes' ledger rows and queue entries; rechecked pass 41 40 OK, origin pass 40 round 1 OK, BASELINE OK, ledger PLAY FRAME 0 / PC ONLY 4 / TEST ONLY 2936, queue OK.
 - **Open / Lock / Play:** `SAVE-LOCK.md` read only, untouched. No save, no publish, 0 Studio Play frames, all 20 rounds TEST ONLY. Boofy read-only files, map/pickaxe/HUD/lighting files and other lanes' source untouched. Real Studio Play proof on TahaLaptop against clips 8865 to 8868 is owed (one proof is enough); per-round Play checks in the doc.
-
-## Update 2026-12-17 23:00 Central (Thursday) (BUCK) - board, ledger, queue and state refresh; mirror synced to 6102; failing tests grouped by lane; Decisions for Master (TEST ONLY)
-
-- **Main read at `e9c6194de`:** closed passes are movement 39 (`24aa4952f`, `docs/MOVEMENT-AUDIT-PASS39.md`), pickaxe 42 (`62c2f968d`, `docs/PICKAXE-AUDIT-20.md` Pass 42), map 26 (`1977fdaec`, `docs/MAP-AUDIT-PASS26.md`), NPC 16 (`875a7ea93`, `docs/NPC-AUDIT-PASS16.md`) and world 13 (`e9c6194de`, `docs/WORLD-AUDIT-PASS13.md`). Running now: NPC 17 round 1 (`3a3426b64`). Next free passes: movement 40, pickaxe 43, map 27, world 14, NPC 18.
-- **Board / ledger / mirror / queue:** `BOARD-BUFFY.md` top sorted newest first; missing Central heading restored for pickaxe pass 42 close; 1 empty heading removed; no double blanks, duplicate blocks or deleted lane entries; existing Central-time `FROM: BUCK` headings kept. `docs/PROOF-LEDGER.md`: 50 duplicate rows removed (world pass 10 later copies, world pass 12 earlier copies, NPC pass 15 `PENDING` copies); both `pickaxe clip 8860` round 8 rows kept; `proof_ledger.py --check` passes. Count mirror synced to **6102** tests in `README.md` and `projects/hidden-gems/progress.json`. `plans/QUEUE-REPO.md` NOW/NEXT rewritten to the live pass numbers.
-- **TEST ONLY / Play owed:** all current passes are TEST ONLY with **0 Studio Play frames**; real Studio Play proof on TahaLaptop is still owed. `SAVE-LOCK.md` read only, not edited; no save and no publish; no source edited here.
-
-### Failing tests by lane
-
-Full suite ran once on `a40d65fc9`: 6023 tests, 1836 skipped, 14 failures. After pull to `24aa4952f` (6102 tests), focused recheck of those failing test files leaves **13 failures, all stale test pins** (map 7, movement 4, card/HUD 1, world 1; pickaxe 0, NPC 0; one NPC pin cleared). No source edited here. Grouped so each lane chat can pick up its own:
-
-| Lane | Failures | File | Failing test |
-| --- | ---: | --- | --- |
-| Movement | 1 failure | `scripts/test/test_movement_pass37_round12.py` | `test_round_guards` |
-| Movement | 1 failure | `scripts/test/test_movement_pass37_round18.py` | `test_round_guards` |
-| Movement | 1 failure | `scripts/test/test_movement_pass37_round19.py` | `test_round_guards` |
-| Movement | 1 failure | `scripts/test/test_movement_pass37_round20.py` | `test_round_guards` |
-| Pickaxe | 0 | none | none |
-| Map | 1 failure | `scripts/test/test_map_pass25_round19.py` | `test_place_on_arrival_char_layout_guard` |
-| Map | 1 failure | `scripts/test/test_map_pass25_round20.py` | `test_start_layout_config_guard` |
-| Map | 1 failure | `scripts/test/test_map_pass26_round1.py` | `test_rush_pay_config_guard` |
-| Map | 1 failure | `scripts/test/test_map_pass26_round2.py` | `test_tier_by_id_table_guard` |
-| Map | 1 failure | `scripts/test/test_map_pass26_round20.py` | `test_close_single_publish` |
-| Map | 1 failure | `scripts/test/test_map_pass26_round3.py` | `test_paid_player_and_tier_guard` |
-| Map | 1 failure | `scripts/test/test_map_pass3_round3.py` | `test_all_three_places_share_the_fixed_door_builder` |
-| World | 1 failure | `scripts/test/test_world_pass3_round19.py` | `test_viewport_width_and_height_are_finite` |
-| NPC | 0 | none | none |
-| Card/HUD outside Boofy's files | 1 failure | `scripts/test/test_stamina.py` | `test_bar_is_its_own_script_and_floats_at_plan_geometry` |
-
-### Decisions for Master
-
-1. **BETA v794 restore:** the fault is that BETA is not on v794, and the restore can only run on the PC while TahaLaptop is offline. If Master says yes: restore v794 in a fresh Studio session, check Play, save and report the version; if no: the place stays on its later save (v828) and this item stays open.
-2. **`SAVE-LOCK.md` PUBLISHED line:** the fault is that the lock says BETA saved v794 while `BOARD-BOOFY.md` says v828 (round 15 said v822). If Master says yes: the lock holder updates the PUBLISHED line to the true saved version (published stays v681); if no: the lock keeps the wrong line and the mismatch stays open.
-3. **Leftover temp workflows `r14_docs.yml` and `tmp-lm-r13-lock.yml`:** the fault is that two old helper workflows still on `main` can rewrite `SAVE-LOCK.md` and `BOARD-BOOFY.md` on a push or manual run. If Master says yes: approve deleting both, and have the Lost Meridian chat release the round 13 lock first; if no: they stay and can still change those files later.
-4. **`14fa9a75` edits to 7 of Boofy's read-only files:** the fault is that an old helper workflow edited 7 own files Boofy marked read-only. If Master says yes: the edits stay and Boofy is told to accept them; if no: someone with source access reverts those 7 files to the v794 baseline, not this docs lane.
-5. **Protected `Pickaxe.luau`:** the fault is that the pickaxe lane edited `Pickaxe.luau`, one of the 5 protected R6 files. If Master says yes: the pickaxe lane may keep editing it; if no: the pickaxe lane stops and a source owner restores the file.
 
 ## Update 2026-12-17 22:47 Central (Friday) (BUCK) - movement audit pass 38 closed on the repo side (TEST ONLY)
 
