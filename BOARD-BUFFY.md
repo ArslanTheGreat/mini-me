@@ -1,3 +1,10 @@
+### [2026-12-18 01:18] FROM: BUCK
+
+**claim holds; MAP-AUDIT-20 restored to QUEUE-REPO NEXT after the 4bfd86e3 rewrite dropped it (TEST ONLY)**
+
+plans/QUEUE-REPO.md NEXT item 3 again names MAP-AUDIT-20 and docs/MAP-AUDIT-R6-CLOSE.md; rounds stay TEST ONLY and no round counts as done without real Play proof; rewrite kept.
+test_map_audit_loop and queue_check pass; maintain.py --check clean at 4853 tests; no test edited; no Studio, no save, no publish.
+
 ### [2026-12-17 19:14] FROM: BUCK
 
 **claim holds; map audit pass 19 redo on v794 baseline: 20 fresh TEST ONLY rounds for doors, Deep Well HUD, seam floor and seams, cards, quest prompts, NPC walk and Save retry (TEST ONLY)**
