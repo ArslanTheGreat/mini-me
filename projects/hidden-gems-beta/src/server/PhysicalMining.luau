@@ -841,6 +841,10 @@ local seedNow = if os.time then os.time() else 0
 local coreRollSeed = ((seedNow + CORE_ROLL_SEED) % (CORE_SEED_MAX - 1)) + 1
 
 local function seededRoll(seed: number): (number, number)
+	-- Pass 25 round 20: a non-finite seed must fall back to the base roll seed.
+	if type(seed) ~= "number" or seed ~= seed or math.abs(seed) == math.huge then
+		seed = CORE_ROLL_SEED
+	end
 	local x = math.floor(seed) % CORE_SEED_MAX
 	if x <= 0 then
 		x += CORE_SEED_MAX - 1
@@ -1167,11 +1171,19 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if not aim or aim.Magnitude < 0.1 then
 		local ch = player.Character
 		local root = ch and ch:FindFirstChild("HumanoidRootPart")
+		-- Pass 25 round 16: a non-BasePart root must not be cast for its look vector.
+		if root and not root:IsA("BasePart") then
+			root = nil
+		end
 		aim = if root then (root :: BasePart).CFrame.LookVector else Vector3.new(0, 0, -1)
 	end
 	-- Pass 9 round 19: NaN components defeat Magnitude < 0.1; sanitize before Unit.
 	if aim.X ~= aim.X or aim.Y ~= aim.Y or aim.Z ~= aim.Z or aim.Magnitude < 0.1 then
 		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		-- Pass 25 round 16: a non-BasePart root must not be cast for its look vector.
+		if root and not root:IsA("BasePart") then
+			root = nil
+		end
 		local look = root and (root :: BasePart).CFrame.LookVector
 		if typeof(look) == "Vector3" and look.X == look.X and look.Y == look.Y and look.Z == look.Z and look.Magnitude >= 0.1 then
 			aim = look

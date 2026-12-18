@@ -1981,3 +1981,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | pickaxe pass 25 | 13 | Fault: MineLife.swingReach read root.Position from a non-BasePart root and errored. Fix: swingReach returns no hits for a non-BasePart root before the position read. | pending | TEST ONLY |
 | pickaxe pass 25 | 14 | Fault: MineLife.hurt read root.Position from a non-BasePart root and errored. Fix: hurt returns for a non-BasePart root before the position read. | pending | TEST ONLY |
 | pickaxe pass 25 | 15 | Fault: MineLife Swing listener cast a non-BasePart arm or root for its echo spot. Fix: the listener clears a non-BasePart hand part before reading Position. | pending | TEST ONLY |
+| pickaxe pass 25 | 16 | Fault: PhysicalMining.strike cast a non-BasePart root for its look-vector fallback. Fix: strike clears a non-BasePart root before both look-vector fallback reads. | pending | TEST ONLY |
+| pickaxe pass 25 | 20 | Fault: PhysicalMining.seededRoll accepted a non-finite seed and returned a NaN core roll. Fix: seededRoll falls back to CORE_ROLL_SEED for a non-number, NaN or infinite seed before the modulus. | pending | TEST ONLY |
