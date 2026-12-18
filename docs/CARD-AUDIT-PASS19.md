@@ -45,3 +45,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-05/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass19_round05.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 06 - Party edge mount lip
+
+- **Fault / gap:** The party edge card mounts had thin 1 px top marks, so the edge card read weaker than the bold binder mounts at 320 px.
+- **Fix:** Add a static 2 px stone Edge mount lip at the top inside each edge mount, 186, 176, 158 at 0.45, ZIndex 1. Fix commit `2db8233ea`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-06/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round06.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
