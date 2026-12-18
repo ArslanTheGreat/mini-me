@@ -317,7 +317,7 @@ local function bestGem(player: Player)
 	pcall(function()
 		profile = Save.profile(player)
 	end)
-	if not profile or not profile.cores then
+	if type(profile) ~= "table" or type(profile.cores) ~= "table" then
 		return nil
 	end
 	local best, bestRung = nil, 0
@@ -347,11 +347,11 @@ local function bestGirl(player: Player)
 	pcall(function()
 		state = DeepWell.state(player)
 	end)
-	if not state then
+	if type(state) ~= "table" or type(state.collection) ~= "table" or type(DeepWell.GIRLS) ~= "table" then
 		return nil
 	end
 	for _, girl in ipairs(DeepWell.GIRLS) do
-		if (state.collection[girl.id] or 0) > 0 then
+		if type(girl) == "table" and (state.collection[girl.id] or 0) > 0 then
 			return girl
 		end
 	end
@@ -511,7 +511,9 @@ function Claim.claim(player: Player, plot)
 	plot.ownerName = player.DisplayName
 	byPlayer[player] = plot
 	savedOwner[plot.index] = { owner = player.UserId, name = player.DisplayName }
-	plot.claimPrompt.Enabled = false
+	if plot.claimPrompt then
+		plot.claimPrompt.Enabled = false
+	end
 	setLine(plot.sign, 1, plot.ownerName .. " - PLOT " .. plot.index, Color3.fromRGB(255, 236, 190))
 	local rate = refreshShelf(plot)
 	setLine(plot.sign, 3, string.format("trickle %.1f Shards a minute", rate), Color3.fromRGB(255, 214, 120))

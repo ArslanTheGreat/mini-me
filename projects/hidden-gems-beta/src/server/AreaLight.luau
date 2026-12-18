@@ -227,6 +227,12 @@ function Light.check()
 		local l = d:FindFirstChildWhichIsA("PointLight") or d:FindFirstChildWhichIsA("SpotLight")
 		if l then
 			checked += 1
+			local hostPos = d.Position
+			if typeof(hostPos) ~= "Vector3" or hostPos.X ~= hostPos.X or hostPos.Y ~= hostPos.Y or hostPos.Z ~= hostPos.Z or math.abs(hostPos.X) == math.huge or math.abs(hostPos.Y) == math.huge or math.abs(hostPos.Z) == math.huge then
+				wrong += 1
+				l.Enabled = false
+				continue
+			end
 			local hit = workspace:Raycast(d.Position, Vector3.new(0, -120, 0), params)
 			local dist = hit and (d.Position.Y - hit.Position.Y) or 999
 			if dist > 20 and not string.find(string.lower(d.Name), "sky") then

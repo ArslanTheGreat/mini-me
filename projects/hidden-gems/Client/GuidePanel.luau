@@ -172,6 +172,9 @@ end
 
 local function fit()
 	local viewport = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(360, 640)
+	if typeof(viewport) ~= "Vector2" then
+		viewport = Vector2.new(360, 640)
+	end
 	local w = math.max(finiteNumber(viewport.X, 360), finiteNumber(snipe.AbsoluteSize.X, 0))
 	local h = math.max(finiteNumber(viewport.Y, 640), finiteNumber(snipe.AbsoluteSize.Y, 0))
 	panel.Size = UDim2.fromOffset(HudLayout.bagWidth(w), math.clamp(math.floor(h * 0.72), 250, 380))
@@ -293,13 +296,15 @@ draw = function()
 		note.Text = string.format("%d Shards  -  this page is yours, tap a girl you hold for her card", shards)
 	end
 	local order = 0
+	local gradeNames = if type(Config.gradeNames) == "table" then Config.gradeNames else {}
 	for _, row in ipairs(data.rows) do
 		order += 1
-		local grade = Config.gradeNames[row.tier] or tostring(row.tier)
+		local grade = gradeNames[row.tier] or tostring(row.tier)
 		local head = label(list, "Kind", string.format("%s  -  grade %s", tostring(row.kind), tostring(grade)), 12, gold, Enum.Font.BuilderSansBold)
 		head.LayoutOrder = order
 		head.Size = UDim2.new(1, -6, 0, HEAD_H)
-		for _, girl in ipairs(row.girls) do
+		local rowGirls = if type(row.girls) == "table" then row.girls else {}
+		for _, girl in ipairs(rowGirls) do
 			order += 1
 			local chips = state and state.chips
 			local chipData = nil

@@ -63,6 +63,13 @@ end
 local function screenWidth(): number
 	local camera = workspace.CurrentCamera
 	-- A missing camera early in load must not assume a 1280 screen: a 320 phone then gets a 296 px panel.
+	if not camera then
+		return 320
+	end
+	local viewport = camera.ViewportSize
+	if typeof(viewport) ~= "Vector2" then
+		return 320
+	end
 	return finiteNumber(camera and camera.ViewportSize.X or 320, 320)
 end
 local function panelWidth(): number
