@@ -1,5 +1,12 @@
 ### [2026-12-18 14:10] FROM: BUCK
 
+**claim holds; card look pass 24 round 06: Page stat corner left (TEST ONLY)**
+
+Fault: The page stat strip had a top edge and side rails but no corner piece between the top edge at 0.18 and the side rail at 0.24, so the left corner read open. Fix: Add a static Page stat corner left inside statStrip at scale 0.04, 0.18, size 0.015 x 0.06, FRAME_RIM at 0.6, ZIndex 2.
+Test `scripts/test/test_card_pass24_round06.py` failed first then passed; focused card suite Ran 597 tests OK (skipped=34); count mirror 2 OK at 7276; BETA and map copies byte-identical; fix commit `3f9004bb5`.
+
+### [2026-12-18 14:10] FROM: BUCK
+
 **claim holds; card look pass 24 round 05: Rank badge back foot (TEST ONLY)**
 
 Fault: The rank badge back had rounded corners but no quiet foot line, so the badge bottom faded into the art edge. Fix: Add a static 14 x 1 stone Rank badge back foot inside rankBadgeBack at x 2, y 15, FRAME_RIM at 0.55, ZIndex 4.
