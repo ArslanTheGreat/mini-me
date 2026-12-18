@@ -277,7 +277,8 @@ end
 local function reachNow(): number
 	local tool = toolOnCharacter()
 	local r = tool and tool:GetAttribute("Reach")
-	if type(r) == "number" and r > 0 then
+	-- Pass 23 round 19: a NaN or infinite Reach must fall back to 13.
+	if type(r) == "number" and r == r and r > 0 and math.abs(r) ~= math.huge then
 		return r
 	end
 	return 13
