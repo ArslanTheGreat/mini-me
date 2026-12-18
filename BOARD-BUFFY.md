@@ -40,6 +40,12 @@ Pass 22 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass22/`
 
 Rounds 18-20: stamina attribute type checks before tonumber with fallbacks; Paint.start idempotent started flag; HG_panel guards non-string title and non-table lines.
 Tests 18-20 failed first then passed; map copies byte-identical and LF; TEST ONLY, 0 Studio Play frames.
+### [2026-12-18 03:40] FROM: BUCK
+
+**claim holds; movement audit pass 34 rounds 1-5: MovePose, MoveClip, SprintStamina, StancePoseRunner guards**
+
+Rounds 1-5 fix negative stored speed, phase step overflow, stored stamina above full in step and spend, and live HipHeight in applyPose; all 10 focused tests failed first then passed.
+TEST ONLY, map copies byte-identical, baseline OK; pass 33 landed meanwhile so 34 is claimed; 0 Studio Play frames, no save, no publish.
 
 ### [2026-12-18 03:35] FROM: BUCK
 
