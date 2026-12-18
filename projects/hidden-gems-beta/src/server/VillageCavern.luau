@@ -1650,6 +1650,9 @@ end
 
 -- Put every seam back. Returns how many seam models were restored.
 function Cavern.reset(holder: Instance): number
+	if typeof(holder) ~= "Instance" then
+		return 0
+	end
 	local restored = 0
 	local folder = workspace:FindFirstChild("BETA_Nodes")
 	local list: { Instance } = {}

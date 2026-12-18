@@ -1,3 +1,33 @@
+### [2026-12-17 22:12 Central] FROM: BUCK
+
+**claim holds; map audit pass 24 rounds 1-5: Guide unlocked/owned/pageFloor/buy/starter guards (TEST ONLY)**
+
+R1 `Guide.unlocked` guards a non-table profile; R2 `Guide.ownedOf` guards profile and inventory tables; R3 `Guide.pageFloor` checks value type before tonumber; R4 `Guide.buy` keeps p.guide a table; R5 `Guide.giveStarter` guards profile, inventory, gemkin, cards, met and party tables. Tests 1-5 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:12 Central] FROM: BUCK
+
+**claim holds; map audit pass 24 rounds 6-10: GemGrowth progress/cost/share/row and GemkinMine channel guards (TEST ONLY)**
+
+R6 `Growth.progress` guards steps config; R7 `Growth.cost` guards maxLevel and levelCost; R8 `Growth.share` guards idleWorkRate and rateStep; R9 `Growth.row` sanitizes maxLevel, rateStep and refillStep; R10 `GemkinMine.channelOf` guards a non-string effect. Tests 6-10 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:12 Central] FROM: BUCK
+
+**claim holds; map audit pass 24 rounds 11-15: GemkinMine damage/work/endurance/swing and HG_Warp Places guards (TEST ONLY)**
+
+R11 `GemkinMine.damage` guards swing, seamHealth and progress; R12 `GemkinMine.work` guards nil ore/player and non-number seconds; R13 `enduranceFactor` sanitizes endurance config and ref; R14 `GemkinMine.swing` guards tierReference, luckK and ctx; R15 `HG_Warp.onTriggered` guards Warp.Places table. Tests 11-15 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:12 Central] FROM: BUCK
+
+**claim holds; map audit pass 24 rounds 16-20: HG_Warp place id, OreRevamp seam/map guards and VillageCavern reset guard (TEST ONLY)**
+
+R16 `HG_Warp.onTriggered` refuses non-number or non-finite place id; R17 `OreRevamp.seamHealthOf` guards oreHealth and qualitySeams config; R18 `OreRevamp.fractionOf` guards state and health numbers; R19 `Ore.onMap` guards node Instance and Warp.Places; R20 both `VillageCavern` copies guard reset holder Instance. Tests 16-20 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:12 Central] FROM: BUCK
+
+**claim holds; map audit pass 24 close: 20 fresh rounds, proofs and docs (TEST ONLY)**
+
+Pass 24 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass24/`, 20 `map pass 24` ledger rows and doc `docs/MAP-AUDIT-PASS24.md`; 0 Studio Play frames. Fixes: R1-R5 `Guide.luau` unlocked/ownedOf/pageFloor/buy/giveStarter guards; R6-R9 `GemGrowth` progress/cost/share/row config guards; R10-R14 `GemkinMine` channelOf/damage/work/enduranceFactor/swing guards; R15-R16 `HG_Warp.onTriggered` Places and place id guards; R17-R19 `OreRevamp` seamHealthOf/fractionOf/onMap guards; R20 both `VillageCavern` copies reset holder guard. Focused `test_map_pass24_round1..20` Ran 20 tests OK; full suite Ran 5732 tests, 12 failures before mirror sync (2 mirror fixed by 5732 sync, 10 baseline outside pass 24); real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; no save, no publish.
+
 ### [2026-12-18 04:12] FROM: BUCK
 
 **claim holds; NPC audit pass 14 rounds 02-20: People, TownFolk, NpcTalk, TalkBox, Guidance and DeepWell guards (TEST ONLY)**

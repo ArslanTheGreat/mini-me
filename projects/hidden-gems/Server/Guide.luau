@@ -29,6 +29,9 @@ local function unlocked(p, floor)
 	if Guidebook.isFree(floor) then
 		return true
 	end
+	if type(p) ~= "table" then
+		return false
+	end
 	local book = p.guide
 	if type(book) ~= "table" then
 		return false
@@ -39,6 +42,9 @@ end
 -- the girls she holds: the list the Gemkin screen draws, from GemGrowth and the copies in her bag
 local function ownedOf(p)
 	local seen = {}
+	if type(p) ~= "table" then
+		return seen
+	end
 	local ok, Growth = pcall(function()
 		return require(script.Parent.Parent:WaitForChild("GemGrowth"))
 	end)
@@ -47,7 +53,8 @@ local function ownedOf(p)
 			seen[row.id] = true
 		end
 	end
-	for key in p.inventory or {} do
+	local inventory = if type(p.inventory) == "table" then p.inventory else {}
+	for key in inventory do
 		local id = if type(key) == "string" then string.match(key, "^copy:(.+)$") else nil
 		if id and Roster.byId[id] then
 			seen[id] = true
@@ -88,7 +95,7 @@ function Guide.state(player)
 end
 
 local function pageFloor(value)
-	local n = tonumber(value)
+	local n = if type(value) == "number" or type(value) == "string" then tonumber(value) else nil
 	if n == nil or n ~= n or n == math.huge or n == -math.huge or n ~= math.floor(n) then
 		return nil
 	end
@@ -122,7 +129,7 @@ function Guide.buy(player, floor)
 			return Guide.state(player), "Not enough Shards"
 		end
 	end
-	p.guide = p.guide or {}
+	p.guide = if type(p.guide) == "table" then p.guide else {}
 	p.guide[tostring(floor)] = true
 	Save().push(player)
 	Save().save(player)
@@ -146,17 +153,21 @@ function Guide.giveStarter(player)
 			return false
 		end
 		local p = Save().profile(player)
+		if type(p) ~= "table" then
+			task.wait(0.5)
+			continue
+		end
 		if p.freeGirl ~= nil then
 			return false
 		end
-		p.inventory = p.inventory or {}
+		if type(p.inventory) ~= "table" then p.inventory = {} end
 		p.inventory["copy:" .. id] = (p.inventory["copy:" .. id] or 0) + 1
-		p.gemkin = p.gemkin or {}
+		if type(p.gemkin) ~= "table" then p.gemkin = {} end
 		p.gemkin[id] = p.gemkin[id] or 0
-		p.cards = p.cards or {}
-		p.cards.met = p.cards.met or {}
+		if type(p.cards) ~= "table" then p.cards = {} end
+		if type(p.cards.met) ~= "table" then p.cards.met = {} end
 		p.cards.met[id] = p.cards.met[id] or 1
-		p.cards.party = p.cards.party or {}
+		if type(p.cards.party) ~= "table" then p.cards.party = {} end
 		if #p.cards.party == 0 then
 			p.cards.party = { id }
 		end
