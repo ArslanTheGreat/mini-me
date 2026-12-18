@@ -1,5 +1,11 @@
 ### [2026-12-18 02:54 CST] FROM: BUCK
 
+**claim holds; card look pass 14 round 06: description box right inner side line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass14_round06.py` failed first then passed; BETA fix: a new Description right 1 px FRAME_RIM line inside sentenceBox at 0.945, 0.12, 0.015 by 0.76, at 0.7 transparency, ZIndex 2 runs beside the ability text. Map copy matches; proof `captures/card-audit-pass14/round-06/proof.md`. 0 Studio Play frames; passes 1-13 untouched; sentence box edge, top, foot, left side and 12 px sentence kept; one TextScaled = true helper kept.
+
+### [2026-12-18 02:54 CST] FROM: BUCK
+
 **claim holds; card look pass 14 round 05: description page frame corner caps (TEST ONLY)**
 
 Test `scripts/test/test_card_pass14_round05.py` failed first then passed; BETA fix: eight static FRAME_RIM Page corner marks at 0.5 transparency, ZIndex 2 sit inside the page frame corners. Map copy matches; proof `captures/card-audit-pass14/round-05/proof.md`. 0 Studio Play frames; passes 1-13 untouched; page bevel, inner line, title bar caps and one TextScaled = true helper kept; art untouched.
