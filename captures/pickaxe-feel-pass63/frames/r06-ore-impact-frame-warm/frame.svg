@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R06 ore impact frame warms toward gold</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG oreImpactFrameWarm 0.06; impactFrameFlash reads state.impactOreHit and mixes the frame colour 6% toward gold 255,214,120.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 63 - same impact frame on ore</text>
+            <rect x="20" y="50" width="290" height="110" rx="8" fill="#12161d"/>
+      <rect x="120" y="70" width="90" height="40" rx="6" fill="#fff6e4"/>
+      <text x="165" y="128" text-anchor="middle" fill="#9aa4b2">screen flash</text>
+      <text x="20" y="180" fill="#9aa4b2">ore hit had no gold flash</text>
+
+      <text x="12" y="218" fill="#9aa4b2">impactFrameFlash did not read impactOreHit</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 63 - 6% ore gold</text>
+            <rect x="20" y="50" width="290" height="110" rx="8" fill="#12161d"/>
+      <rect x="120" y="70" width="90" height="40" rx="6" fill="#ffe6b8"/>
+      <text x="165" y="128" text-anchor="middle" fill="#9aa4b2">warm gold flash</text>
+      <text x="20" y="180" fill="#8fd694">oreFlashWarm = 0.06 toward 255,214,120</text>
+
+      <text x="12" y="218" fill="#9aa4b2">BackgroundColor3 lerp after frame warm</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Seam hit keeps the same flash.</text>
+      <text x="18" y="86">Ore hit warms a little toward gold.</text>
+      <text x="18" y="108">Runs after frameWarm and hot mix.</text>
+      <text x="18" y="130">Clamp 0 to 0.25.</text>
+      <text x="18" y="152">Cap 3 frames per second unchanged.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">whole ore flash reads warm</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: ore hit screen flash leans slightly warm gold, seam hit stays the same</text>  </g>
+</svg>

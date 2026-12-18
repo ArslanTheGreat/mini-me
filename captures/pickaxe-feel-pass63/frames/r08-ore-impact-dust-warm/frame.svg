@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R08 ore impact dust warms toward gold</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG oreImpactDustWarm 0.08; impactDust checks state.impactOreHit (now set before dust) and mixes safeColour 8% toward gold 255,214,120.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 63 - plain dust stayed grey on ore</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <circle cx="70" cy="112" r="13" fill="#b9ad99" opacity="0.85"/>
+      <circle cx="122" cy="112" r="13" fill="#b9ad99" opacity="0.85"/>
+      <circle cx="174" cy="112" r="13" fill="#b9ad99" opacity="0.85"/>
+      <circle cx="226" cy="112" r="13" fill="#b9ad99" opacity="0.85"/>
+      <text x="20" y="180" fill="#9aa4b2">ore warm only in break dust and star</text>
+
+      <text x="12" y="218" fill="#9aa4b2">impactDust ignored ore flag</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 63 - 8% ore gold</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <circle cx="70" cy="112" r="14" fill="#e3c48e" opacity="0.85"/>
+      <circle cx="122" cy="112" r="14" fill="#e3c48e" opacity="0.85"/>
+      <circle cx="174" cy="112" r="14" fill="#e3c48e" opacity="0.85"/>
+      <circle cx="226" cy="112" r="14" fill="#e3c48e" opacity="0.85"/>
+      <text x="20" y="180" fill="#8fd694">safeColour:Lerp(255,214,120, 0.08)</text>
+
+      <text x="12" y="218" fill="#9aa4b2">ore impact dust warms in the same hit</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Seam impact dust stays neutral grey.</text>
+      <text x="18" y="86">Ore impact dust gets 8% gold.</text>
+      <text x="18" y="108">Clamp 0 to 0.3.</text>
+      <text x="18" y="130">Runs after hit-colour 20% mix.</text>
+      <text x="18" y="152">Still 4 puffs, 0.36 s, plain pool.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">ore hit reads warm from the first dust puff</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: ore impact dust looks warm gold, seam impact dust stays neutral</text>  </g>
+</svg>
