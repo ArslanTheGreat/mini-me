@@ -1,0 +1,9 @@
+Pass 45 round 20 TEST ONLY
+command: python3 -m unittest scripts/test/test_pickaxe_pass45_round20.py
+before fix: exit 1
+after fix: exit 0
+focused pass 45: python3 -m unittest scripts/test/test_pickaxe_pass45_round*.py -> Ran 20 tests in 0.008s OK
+focused pickaxe: python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -> Ran 1264 tests in 0.762s FAILED (failures=3, errors=1, skipped=211) with 0 pass 45 failures (4 outside-lane stale pins from origin pass 44 source)
+map copy: cmp OK
+commit: 81872815
+studio play frames: 0

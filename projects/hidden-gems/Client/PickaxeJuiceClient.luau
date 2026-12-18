@@ -1127,7 +1127,7 @@ local function soundIdNow(): string
 end
 
 local function ensureHitSounds(root)
-	-- Pass 44 round 08: a non-Instance root must not be read or used as a Sound parent.
+	-- Pass 45 round 08: a non-Instance root must not be read or used as a Sound parent.
 	if root ~= nil and typeof(root) ~= "Instance" then
 		return {}
 	end
