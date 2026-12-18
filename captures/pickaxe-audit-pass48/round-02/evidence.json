@@ -1,0 +1,21 @@
+{
+  "pass": 48,
+  "round": 2,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeHit.inRange refuses a malformed FACING_MIN constant",
+  "fault": "PickaxeHit.inRange compared facing to PickaxeHit.FACING_MIN without checking it was a finite number, so a malformed constant could error the facing compare.",
+  "fix": "inRange now resets a non-number, NaN or infinite FACING_MIN to 0.1 before the facing compare.",
+  "new_vs_earlier_passes": "Fresh pass 48 guard; earlier passes guarded distance, facing and reach arguments, but the FACING_MIN constant itself had no guard.",
+  "pass_note": "Pass 48 was free on newest main at 0dff0740a; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass48_round02.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass48_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1305 tests in 0.779s OK (skipped=211)",
+  "stale_pins": "28 tests OK",
+  "commit": "7b7ae6581",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
