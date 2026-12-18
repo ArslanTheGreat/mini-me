@@ -31,3 +31,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round03.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: pass 9 round 3 fault in `Ultimate.luau` not covered by passes 1 to 8.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - VillageSnipeHud RenderStepped rejects a non-BasePart root
+
+- **Fault / gap:** The HUD loop read `root.Position` after finding any child named HumanoidRootPart or a PrimaryPart, so a malformed character errored every frame.
+- **Fix:** Nilled a non-BasePart root before the camera check and before `root.Position`, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round04.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: pass 9 round 4 fault in `VillageSnipeHud.luau` not covered by passes 1 to 8.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
