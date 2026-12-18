@@ -1,5 +1,11 @@
 ### [2026-12-18 02:39 CST] FROM: BUCK
 
+**claim holds; card look pass 13 round 05: page heritage line above page base (TEST ONLY)**
+
+Test `scripts/test/test_card_pass13_round05.py` failed first then passed; BETA fix: heritageLine.Position = UDim2.fromScale(0.09, 0.938) and Size = UDim2.fromScale(0.82, 0.044) keep the heritage strip above the page base line. Map copy matches; proof `captures/card-audit-pass13/round-05/proof.md`. 0 Studio Play frames; passes 1-12 untouched; page base line and the 12 px heritage type kept; no art or portrait change.
+
+### [2026-12-18 02:39 CST] FROM: BUCK
+
 **claim holds; card look pass 13 round 04: page heritage line fixed 12 px (TEST ONLY)**
 
 Test `scripts/test/test_card_pass13_round04.py` failed first then passed; BETA fix: heritageLine.TextScaled = false and heritageLine.TextSize = CardArt.LINE_SIZE hold the page heritage line at 12 px. Map copy matches; proof `captures/card-audit-pass13/round-04/proof.md`. 0 Studio Play frames; passes 1-12 untouched; one TextScaled = true helper in CardArt kept; heritage text content and colour untouched.
