@@ -143,3 +143,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round17.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: duplicate part registration between DescendantAdded and collect; passes 1-9 never touched WorldMotionClient.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - MoodLight.words rejects a non-string name
+
+- **Fault / gap:** `words(name)` did `string.gsub(name or "", ...)`, so a number or table name from a caller errored the allowlist check and broke the whole mood scan.
+- **Fix:** `MoodLight.words` uses `""` unless `type(name) == "string"` before the camel-case split, in BETA and the map copy; both copies byte-identical.
+- **Test:** `scripts/test/test_world_pass10_round18.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: non-string name in MoodLight words; Light pass 2 round 14 guarded non-instance entries and tone() only.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

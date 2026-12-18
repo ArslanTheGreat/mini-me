@@ -54,7 +54,8 @@ end
 -- called Wash Line still matches the allowlist entry "washline" while Scoreboard never matches
 -- "core".
 function MoodLight.words(name: string): { string }
-	local text = string.gsub(name or "", "(%l)(%u)", "%1 %2")
+	local text = if type(name) == "string" then name else ""
+	text = string.gsub(text, "(%l)(%u)", "%1 %2")
 	text = string.gsub(text, "(%u)(%u%l)", "%1 %2")
 	local out = {}
 	for word in string.gmatch(string.lower(text), "[%a%d]+") do
