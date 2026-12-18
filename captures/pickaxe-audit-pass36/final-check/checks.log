@@ -1,12 +1,15 @@
 PICKAXE AUDIT PASS 36 FINAL CHECK
 STATUS: TEST ONLY - 0 Studio Play frames; Studio Play not reachable from cloud chat
-FIX COMMITS: a3bbe152 and a04c4dfa; MERGE: 60e6094e
-RENUMBERED: pass 35 claimed and completed rounds 1-20 by another lane (7598154c, bf11248e, 2900016b, c89acc63); this cycle is pass 36
+FIX COMMITS: a3bbe152 and a04c4dfa
+RENUMBERED: pass 35 claimed and completed rounds 1-20 by another lane; this cycle is pass 36
 OVERLAP REPLACED: rounds 03, 09, 10 keep pass 35 fixes and use fresh PickaxeCarry.motionNow config guards
+
+$ git log -1 --oneline
+00a80f18 Merge remote-tracking branch 'origin/main'
 
 $ python3 -m unittest discover -s scripts/test -p "test_pickaxe_pass36_round*.py"
 ----------------------------------------------------------------------
-Ran 20 tests in 0.010s
+Ran 20 tests in 0.009s
 
 OK
 
@@ -18,13 +21,13 @@ OK
 
 $ python3 -m unittest discover -s scripts/test -p "test_pickaxe_pass335.py"
 ----------------------------------------------------------------------
-Ran 20 tests in 0.165s
+Ran 20 tests in 0.144s
 
 OK
 
 $ python3 -m unittest discover -s scripts/test -p "test_pickaxe*.py"
 ----------------------------------------------------------------------
-Ran 1084 tests in 0.632s
+Ran 1084 tests in 0.680s
 
 OK (skipped=211)
 
@@ -42,13 +45,13 @@ queues: 4, all with DONE, NOW and NEXT, none idle
 QUEUE OK
 
 $ python3 scripts/proof_ledger.py --check
-PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2366 rows
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2426 rows
 
 $ python3 scripts/baseline.py verify
 BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
 
 $ python3 -m unittest discover -s scripts/test  # full suite
 FULL_EXIT:1
-Ran 5460 tests in 111.017s
-FAILED (failures=63, skipped=1584)
+Ran 5541 tests in 111.610s
+FAILED (failures=69, skipped=1584)
 --- lane failures

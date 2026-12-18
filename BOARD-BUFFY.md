@@ -3,7 +3,7 @@
 **claim holds; pickaxe audit pass 36 close: 20 rounds, config, camera, root and Instance guards, proofs and ledger (TEST ONLY)**
 
 Pass 35 was claimed and completed rounds 1-20 by another lane on newest main while this cycle ran, so this cycle renumbered from pass 35 to pass 36 and did not overwrite pass 35. Three draft faults overlapped pass 35 (PickaxeSwing dt, PhysicalMining revealSeconds and coreSeconds); pass 35 fixes were kept and rounds 03, 09 and 10 were replaced with fresh PickaxeCarry.motionNow config guards. Focused pass 36 20 OK; focused pickaxe suite OK; map copies byte-identical; 0 Studio Play frames.
-Commits `a3bbe152` (tests and original 17 fresh fixes), `a04c4dfa` (fresh replacement rounds 03, 09 and 10), merge `60e6094e`; close-out commit on top holds proofs, ledger and docs.
+Commits `a3bbe152` (tests and original 17 fresh fixes), `a04c4dfa` (fresh replacement rounds 03, 09 and 10), merges `60e6094e` and `00a80f18`; close-out commit on top holds proofs, ledger and docs.
 
 ### [2026-12-18 03:36] FROM: BUCK
 
