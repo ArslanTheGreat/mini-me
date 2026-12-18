@@ -1,5 +1,11 @@
 ### [2026-12-18 02:41 CST] FROM: BUCK
 
+**claim holds; card look pass 13 round 12: party edge card mount sleeve (TEST ONLY)**
+
+Test `scripts/test/test_card_pass13_round12.py` failed first then passed; BETA fix: each edge card slot now gets an Edge mount frame 4 px larger than the card at -2, -2, dark stone at 0.08, corner 10 and a 1 px 110, 103, 92 stroke at 0.35, ZIndex 0 behind the card. Map copy matches; proof `captures/card-audit-pass13/round-12/proof.md`. 0 Studio Play frames; passes 1-12 untouched; slot size, card draw, bond bar and name label kept; one 8 px frame shape on the card itself untouched.
+
+### [2026-12-18 02:41 CST] FROM: BUCK
+
 **claim holds; card look pass 13 round 11: selected family filter stronger fill (TEST ONLY)**
 
 Test `scripts/test/test_card_pass13_round11.py` failed first then passed; BETA fix: the active family filter fill now uses stone 40, 34, 30 in makeFilter and in the Activated loop, others stay 26, 22, 26. Map copy matches; proof `captures/card-audit-pass13/round-11/proof.md`. 0 Studio Play frames; passes 1-12 untouched; neutral stone colours and 0.15 transparency kept; no gold, purple or new frame.
