@@ -20,12 +20,21 @@ local function pick(weights: { number }, roll: number): number
 	return #weights
 end
 
+-- Pass 24 round 17: a non-finite or out-of-range roll must fall back to 0 instead of failing the pick assert.
+local function safeRoll(roll: number): number
+	local r = tonumber(roll)
+	if not r or r ~= r or math.abs(r) == math.huge or r < 0 or r >= 1 then
+		return 0
+	end
+	return r
+end
+
 function Mining.rollTier(roll: number): number
-	return pick(Config.tierWeights, roll)
+	return pick(Config.tierWeights, safeRoll(roll))
 end
 
 function Mining.rollGrade(roll: number): number
-	return pick(Config.gradeWeights, roll)
+	return pick(Config.gradeWeights, safeRoll(roll))
 end
 
 -- PASS 301: WHAT A CORE PAYS IN FRAGMENTS, BY GRADE. Grade I pays 1 and grade II pays 2; a grade never pays
@@ -37,17 +46,33 @@ function Mining.fragments(gradeName: string): number
 end
 
 function Mining.gradeName(grade: number): string
-	return Config.gradeNames[math.clamp(math.floor(grade), 1, #Config.gradeNames)]
+	local names = Config.gradeNames
+	-- Pass 24 round 14: a non-number, NaN or infinite grade must not index nil or error math.floor.
+	local n = tonumber(grade)
+	if not n or n ~= n or math.abs(n) == math.huge then
+		n = 1
+	end
+	return names[math.clamp(math.floor(n), 1, #names)]
 end
 
 function Mining.coreRoll(roll: number): boolean
-	return roll < Config.coreChance
+	-- Pass 24 round 16: a non-finite or out-of-range roll is not a core drop.
+	local r = tonumber(roll)
+	if not r or r ~= r or math.abs(r) == math.huge or r < 0 or r >= 1 then
+		return false
+	end
+	return r < Config.coreChance
 end
 
 function Mining.oddsOneIn(tier: number): number
+	local n = tonumber(tier)
+	-- Pass 24 round 15: a non-number, NaN or infinite tier must read as tier 1.
+	if not n or n ~= n or math.abs(n) == math.huge then
+		n = 1
+	end
 	local total = 0
 	for _, w in ipairs(Config.tierWeights) do total += w end
-	local w = Config.tierWeights[math.clamp(tier, 1, #Config.tierWeights)]
+	local w = Config.tierWeights[math.clamp(math.floor(n), 1, #Config.tierWeights)]
 	if w <= 0 then return math.huge end
 	return total / w
 end
