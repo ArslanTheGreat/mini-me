@@ -1,0 +1,15 @@
+{
+  "pass": 33,
+  "round": 16,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "test": "scripts/test/test_pickaxe_pass33_round16.py",
+  "before_fix": "exit 1 (expected fail on pre-fix source)",
+  "after_fix": "exit 0 (pass)",
+  "focused_pass33_tests": "Ran 20 tests in 0.008s OK",
+  "commit": "4f0ca2f9",
+  "title": "PickaxeCarry step teardown death connection leak",
+  "new_vs_earlier_passes": "Pass 28 round 9 kept the died connection cleanup; teardown paths besides detach leaked the connection.",
+  "map_copy_identical": true
+}

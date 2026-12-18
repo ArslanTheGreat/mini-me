@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_round_01_guard (__main__.PickaxePass33Round01Test.test_round_01_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/520f720bed90542be625c5b7/scripts/test/test_pickaxe_pass33_round01.py", line 26, in test_round_01_guard
+    self.assertIn(reset, fn)
+AssertionError: 'lastImpactAt, lastImpactTier, lastImpactColour, lastImpactClock = nil, nil, nil, nil' not found in 'local function releaseTool()\n\tstate.shakeToken += 1\n\tstate.impactToken += 1\n\tif state.barTween then\n\t\tstate.barTween:Cancel()\n\t\tstate.barTween = nil\n\tend\n\tstate.nextSlash = 0\n\ttable.clear(impactTimes)\n\tstate.hitHeat = 0\n\tstate.hitStreak = 0\n\tstate.lastHitClock = nil\n\timpactFrame.Visible = false\n\timpactFrame.BackgroundTransparency = 1\n\timpactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228)\n\timpactBar.Visible = false\n\timpactBar.BackgroundTransparency = 1\n\timpactBar.Size = UDim2.new(0, 0, 0, 0)\n\timpactBar.Position = UDim2.fromScale(0.5, 0.5)\n\timpactBar.BackgroundColor3 = Color3.fromRGB(255, 238, 196)\n\timpactTint.Enabled = false\n\tclearLook()\n\tstate.tool = nil\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

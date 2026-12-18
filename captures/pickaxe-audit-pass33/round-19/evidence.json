@@ -1,0 +1,15 @@
+{
+  "pass": 33,
+  "round": 19,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "test": "scripts/test/test_pickaxe_pass33_round19.py",
+  "before_fix": "exit 1 (expected fail on pre-fix source)",
+  "after_fix": "exit 0 (pass)",
+  "focused_pass33_tests": "Ran 20 tests in 0.008s OK",
+  "commit": "090359da",
+  "title": "PickaxeJuice.hitStreakFlash raw streak type",
+  "new_vs_earlier_passes": "Pass 25 round 12 guarded hitStreakFlash token table; the raw streak type before tonumber was not guarded.",
+  "map_copy_identical": true
+}

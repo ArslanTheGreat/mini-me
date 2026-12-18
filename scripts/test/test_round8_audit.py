@@ -25,7 +25,9 @@ class Round8Audit(unittest.TestCase):
         self.assertIn("local function ensureHitSounds(root)", text)
         self.assertIn("sound.TimePosition = 0", text)
         self.assertIn("sound:Play()", text)
-        self.assertNotIn("sound:Destroy()", text)
+        hit = text[text.index("local function hitSound()"):]
+        self.assertNotIn("sound:Destroy()", hit, "a hit must not destroy a pooled sound")
+        self.assertIn("sound:Destroy()", text, "release and stale-pool cleanup destroy the old pooled sound")
         self.assertNotIn("task.delay(1.2", text)
 
     def test_impact_debug_prints_are_off_by_default(self) -> None:

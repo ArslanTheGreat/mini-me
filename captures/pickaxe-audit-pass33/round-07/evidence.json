@@ -1,0 +1,15 @@
+{
+  "pass": 33,
+  "round": 7,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "test": "scripts/test/test_pickaxe_pass33_round07.py",
+  "before_fix": "exit 1 (expected fail on pre-fix source)",
+  "after_fix": "exit 0 (pass)",
+  "focused_pass33_tests": "Ran 20 tests in 0.008s OK",
+  "commit": "af080533",
+  "title": "MineLife.hurt flat push zero guard",
+  "new_vs_earlier_passes": "Pass 11 guarded hurt push type; a purely vertical or zero horizontal push made flatPush.Unit unreliable.",
+  "map_copy_identical": true
+}

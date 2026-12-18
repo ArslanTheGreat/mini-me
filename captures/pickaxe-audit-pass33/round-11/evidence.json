@@ -1,0 +1,15 @@
+{
+  "pass": 33,
+  "round": 11,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "test": "scripts/test/test_pickaxe_pass33_round11.py",
+  "before_fix": "exit 1 (expected fail on pre-fix source)",
+  "after_fix": "exit 0 (pass)",
+  "focused_pass33_tests": "Ran 20 tests in 0.008s OK",
+  "commit": "a88e9464",
+  "title": "PhysicalMining.report stage clamp",
+  "new_vs_earlier_passes": "Pass 23 round 16 guarded report Stage label bounds at one edge; an out-of-range staged value reached STAGES indexing.",
+  "map_copy_identical": true
+}
