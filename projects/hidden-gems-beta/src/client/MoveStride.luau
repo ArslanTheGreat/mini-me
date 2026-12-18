@@ -193,18 +193,19 @@ local function restore(entry, writeBase: boolean)
 end
 
 local function stanceAllows(character): boolean
+	if typeof(character) ~= "Instance" then character = nil end
 	local raw = player:GetAttribute("HG_Stance")
-	if type(raw) ~= "string" then
+	if type(raw) ~= "string" and character then
 		raw = character:GetAttribute("HG_Stance")
 	end
 	if type(raw) == "string" then raw = string.match(string.lower(raw), "^%s*(.-)%s*$") or "" end
 	if type(raw) == "string" and raw ~= "stand" then
 		return false
 	end
-	if player:GetAttribute("HG_Climb") == true or character:GetAttribute("HG_Climb") == true then
+	if player:GetAttribute("HG_Climb") == true or (character and character:GetAttribute("HG_Climb") == true) then
 		return false
 	end
-	if player:GetAttribute("HG_Vault") == true or character:GetAttribute("HG_Vault") == true then
+	if player:GetAttribute("HG_Vault") == true or (character and character:GetAttribute("HG_Vault") == true) then
 		return false
 	end
 	return true

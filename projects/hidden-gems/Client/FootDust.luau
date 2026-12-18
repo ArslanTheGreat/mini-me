@@ -768,6 +768,7 @@ end
 
 local function step(dt: number): ()
 	if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end; updateChunks(dt)
+	if type(state.wasAir) ~= "boolean" then state.wasAir = false end
 	if not CONFIG.enabled then
 		return
 	end
@@ -831,11 +832,13 @@ local function step(dt: number): ()
 	local grounded = not air and (hstate == Enum.HumanoidStateType.Running or hstate == Enum.HumanoidStateType.Landed)
 
 	if air then
+		local rootY = root.Position.Y; if rootY ~= rootY or math.abs(rootY) == math.huge then rootY = state.airPeak or 0 end
 		if not state.wasAir then
-			state.airPeak = root.Position.Y
+			state.airPeak = rootY
 			state.airTime = 0
 		end
-		state.airPeak = math.max(state.airPeak or root.Position.Y, root.Position.Y)
+		if type(state.airPeak) ~= "number" or state.airPeak ~= state.airPeak or math.abs(state.airPeak) == math.huge then state.airPeak = rootY end
+		state.airPeak = math.max(state.airPeak or rootY, rootY)
 		state.airTime += dt
 		state.wasAir = true
 		state.clock = 0

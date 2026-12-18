@@ -337,7 +337,7 @@ class MovementPass16Test(unittest.TestCase):
     # ------------------------------------------------------------------ round 13
     def test_round13_stride_stance_allows_steps_aside_for_vault(self) -> None:
         allows = self.section(self.stride_code, "local function stanceAllows", "local function writeLeg")
-        self.assertIn("player:GetAttribute(\"HG_Vault\") == true or character:GetAttribute(\"HG_Vault\") == true", allows)
+        self.assertIn("player:GetAttribute(\"HG_Vault\") == true or (character and character:GetAttribute(\"HG_Vault\") == true)", allows)
         self.assertIn("HG_Climb", allows)
         def allows(vault: bool, climb: bool, stance: str) -> bool:
             if stance != "stand":
