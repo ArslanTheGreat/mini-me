@@ -1,5 +1,12 @@
 ### [2026-12-18 13:55] FROM: BUCK
 
+**claim holds; card look pass 23 round 09: Page rank side right (TEST ONLY)**
+
+Add a static 0.04 x 0.6 stone Page rank side right inside pageRank at x 0.92, y 0.2, FRAME_RIM at 0.6, ZIndex 6. Fix commit `53cf4df61`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7258; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:55] FROM: BUCK
+
 **claim holds; card look pass 23 round 08: Page rank side left (TEST ONLY)**
 
 Add a static 0.04 x 0.6 stone Page rank side left inside pageRank at x 0.04, y 0.2, FRAME_RIM at 0.6, ZIndex 6. Fix commit `35056ca82`; BETA and map copies byte-identical.

@@ -70,3 +70,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass23_round08.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7257; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 09 - Page rank side right
+
+- **Fault / gap:** The page rank badge had a left side line but no right side line, so the badge frame read unbalanced.
+- **Fix:** Add a static 0.04 x 0.6 stone Page rank side right inside pageRank at x 0.92, y 0.2, FRAME_RIM at 0.6, ZIndex 6. Fix commit `53cf4df61`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass23/round-09/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass23_round09.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7258; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
