@@ -1,5 +1,11 @@
 ### [2026-12-18 02:40 CST] FROM: BUCK
 
+**claim holds; card look pass 13 round 09: description box inner side line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass13_round09.py` failed first then passed; BETA fix: a new Description side 1 px stone line inside sentenceBox at 0.04, 0.12, 0.015 by 0.76, FRAME_RIM at 0.55, ZIndex 2 runs beside the ability text. Map copy matches; proof `captures/card-audit-pass13/round-09/proof.md`. 0 Studio Play frames; passes 1-12 untouched; sentence box edge, top and foot stay; the one TextScaled = true helper and all text pins untouched.
+
+### [2026-12-18 02:40 CST] FROM: BUCK
+
 **claim holds; card look pass 13 round 08: page title bar end cap (TEST ONLY)**
 
 Test `scripts/test/test_card_pass13_round08.py` failed first then passed; BETA fix: a new Page title end 1 px dark cap at 0.934, 0.05, 0.004 by 0.11, FRAME_INK at 0.5, ZIndex 2 closes the title bar right edge. Map copy matches; proof `captures/card-audit-pass13/round-08/proof.md`. 0 Studio Play frames; passes 1-12 untouched; start cap, bar highlight, base and divider stay in order; one TextScaled = true helper kept.
