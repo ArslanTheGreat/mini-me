@@ -919,6 +919,13 @@ openDetail = function(target)
 	end
 	local row = CardArt.byId[girl.id] or girl
 	if type(row) ~= "table" then
+		detailGirlId = nil
+		if detailTitle ~= nil then
+			detailTitle.Text = "CARD"
+		end
+		if detail then
+			detail.Visible = false
+		end
 		return
 	end
 	detailGirlId = girl.id
