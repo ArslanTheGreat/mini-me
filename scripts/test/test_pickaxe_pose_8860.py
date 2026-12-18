@@ -123,8 +123,8 @@ class PickaxePose8860Test(unittest.TestCase):
         self.spec = SPEC.read_text(encoding="utf-8")
 
     def test_stage1_keys_are_the_clip_8860_rows_4_7_12(self) -> None:
-        self.assertEqual({0, 4, 7, 12, 20}, set(self.keys))
-        self.assertEqual({0, 4, 7, 12, 20}, set(self.wrists))
+        self.assertEqual({0, 4, 7, 9, 12, 15, 20}, set(self.keys))
+        self.assertEqual({0, 4, 7, 9, 12, 15, 20}, set(self.wrists))
         for frame in (0, 20):
             key = self.keys[frame]
             self.assertEqual((0.0, 0.0, 0.0, 0.0),
@@ -277,7 +277,7 @@ print("POSE8860 OK")
             "PickaxeClip.CONTACT_TIME = 7 / 30",
             "PickaxeClip.FOLLOW_FRAME = 12",
             "PickaxeClip.FOLLOW_TIME = 12 / 30",
-            "PickaxeClip.PATTERN_HOLD_FRAMES = { 0, 0, 0 }",
+            "PickaxeClip.PATTERN_HOLD_FRAMES = { 2, 2, 2 }",
             "PickaxeClip.PATTERN_CONTACT_FRAMES = { 7, 7, 7 }",
             "PickaxeClip.PATTERN_NEXT = { 2, 3, 1 }",
             "PickaxeClip.PATTERN_RESET_SECONDS = 1.0",

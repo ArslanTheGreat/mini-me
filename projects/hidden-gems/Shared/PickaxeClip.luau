@@ -92,7 +92,9 @@ PickaxeClip.WRIST_DEG = {
 	[0] = 0,
 	[4] = -15,
 	[7] = 10,
+	[9] = 10,
 	[12] = 16,
+	[15] = 8,
 	[20] = 0,
 }
 
@@ -104,14 +106,19 @@ PickaxeClip.WRIST_DEG = {
 --   click 2  left diagonal   the same chop with a roll to the character's left
 --   click 3  right diagonal  the same chop with the opposite roll to the right
 --   click 4  straight down   the pattern wraps back to stage 1
--- Every swing has the same weight and timing: 20 frames, contact 7, follow 12, no hold after the clip.
+-- Every swing has the same weight and timing: 20 frames, contact 7, hold 7..9, follow 12, settle 15, rest 20.
+-- The 2-frame contact hold lets the hit read before the follow-through. The settle key at frame 15
+-- lifts the pick a little before the last 5 frames return to the shoulder rest, so the arm does not snap.
 -- The pattern advances once per click and resets to straight down after the third click, after
 -- PATTERN_RESET_SECONDS (1.0 s) with no click, and on respawn or re-equip (`patternReset`).
 -- The tier gap from the cadence work stays in PickaxeLadder and the server cooldown; the clip itself stays
 -- 20 frames with contact on frame 7.
 PickaxeClip.PATTERN_COUNT = 3
 PickaxeClip.PATTERN_SWING_FRAMES = 20
-PickaxeClip.PATTERN_HOLD_FRAMES = { 0, 0, 0 }
+PickaxeClip.CONTACT_HOLD_FRAMES = 2
+PickaxeClip.HOLD_FRAME = 9
+PickaxeClip.SETTLE_FRAME = 15
+PickaxeClip.PATTERN_HOLD_FRAMES = { 2, 2, 2 }
 PickaxeClip.PATTERN_TOTAL_FRAMES = 20
 PickaxeClip.PATTERN_TOTAL_SECONDS = 20 / 30
 PickaxeClip.PATTERN_CONTACT_FRAMES = { 7, 7, 7 }
@@ -132,7 +139,9 @@ PickaxeClip.STRIKES = {
 		id = "down",
 		name = "straight down",
 		frames = PickaxeClip.PATTERN_SWING_FRAMES,
-		holdFrames = 0,
+		holdFrames = PickaxeClip.CONTACT_HOLD_FRAMES,
+		holdFrame = PickaxeClip.HOLD_FRAME,
+		settleFrame = PickaxeClip.SETTLE_FRAME,
 		totalFrames = PickaxeClip.PATTERN_TOTAL_FRAMES,
 		contactFrame = 7,
 		contactTime = 7 / PickaxeClip.FPS,
@@ -142,7 +151,9 @@ PickaxeClip.STRIKES = {
 			strikeKey(0, 0, 0, 0, 0),
 			strikeKey(4, 60, 0, -45, 0),
 			strikeKey(7, -30, -40, -45, 30),
+			strikeKey(9, -30, -40, -45, 30),
 			strikeKey(12, -30, 0, -65, 30),
+			strikeKey(15, -18, 0, -35, 18),
 			strikeKey(20, 0, 0, 0, 0),
 		},
 	},
@@ -151,7 +162,9 @@ PickaxeClip.STRIKES = {
 		id = "left",
 		name = "left diagonal",
 		frames = PickaxeClip.PATTERN_SWING_FRAMES,
-		holdFrames = 0,
+		holdFrames = PickaxeClip.CONTACT_HOLD_FRAMES,
+		holdFrame = PickaxeClip.HOLD_FRAME,
+		settleFrame = PickaxeClip.SETTLE_FRAME,
 		totalFrames = PickaxeClip.PATTERN_TOTAL_FRAMES,
 		contactFrame = 7,
 		contactTime = 7 / PickaxeClip.FPS,
@@ -161,7 +174,9 @@ PickaxeClip.STRIKES = {
 			strikeKey(0, 0, 0, 0, 0),
 			strikeKey(4, 60, -25, -45, 0),
 			strikeKey(7, -30, 55, -45, 30),
+			strikeKey(9, -30, 55, -45, 30),
 			strikeKey(12, -30, 30, -65, 30),
+			strikeKey(15, -18, 18, -35, 18),
 			strikeKey(20, 0, 0, 0, 0),
 		},
 	},
@@ -170,7 +185,9 @@ PickaxeClip.STRIKES = {
 		id = "right",
 		name = "right diagonal",
 		frames = PickaxeClip.PATTERN_SWING_FRAMES,
-		holdFrames = 0,
+		holdFrames = PickaxeClip.CONTACT_HOLD_FRAMES,
+		holdFrame = PickaxeClip.HOLD_FRAME,
+		settleFrame = PickaxeClip.SETTLE_FRAME,
 		totalFrames = PickaxeClip.PATTERN_TOTAL_FRAMES,
 		contactFrame = 7,
 		contactTime = 7 / PickaxeClip.FPS,
@@ -180,7 +197,9 @@ PickaxeClip.STRIKES = {
 			strikeKey(0, 0, 0, 0, 0),
 			strikeKey(4, 60, 25, -45, 0),
 			strikeKey(7, -30, -55, -45, 30),
+			strikeKey(9, -30, -55, -45, 30),
 			strikeKey(12, -30, -30, -65, 30),
+			strikeKey(15, -18, -18, -35, 18),
 			strikeKey(20, 0, 0, 0, 0),
 		},
 	},

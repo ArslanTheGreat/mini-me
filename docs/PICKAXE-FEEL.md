@@ -80,8 +80,39 @@ Full notes are in `docs/FORGE-PICKAXE-RESEARCH.md` and `docs/PICKAXE-FEEL-RESEAR
 ## Tests run (repo side, TEST ONLY)
 
 - `python3 -m unittest scripts.test.test_pickaxe_feel_look -v`
+- `python3 -m unittest scripts.test.test_pickaxe_feel_weight -v` (new timing and arc pins)
 - `python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'`
+- `python3 -m unittest discover -s scripts/test -p 'test_r6*.py'`
 - Map copies checked byte-identical with `cmp`.
+
+Last run on 18 Dec 2026: `test_pickaxe_feel_weight.py` 6 tests OK; focused pickaxe suite
+1395 tests OK (211 skipped); R6 suite 72 tests OK (7 skipped); map copies byte-identical.
+
+## Swing weight pass (18 Dec 2026)
+
+Code only, 0 Studio Play frames. This pass makes the three swings read heavier and cleaner
+without changing the contact point or the one-hit-per-click rule.
+
+- **Timing kept on the 20-frame, 30 fps clip (0.667 s).** Wind-up frames 0-4 (0.133 s),
+  fast strike frames 4-7 (0.100 s), contact frame 7 at 0.233 s, contact hold frames 7-9
+  (2 frames, 0.067 s), follow-through frames 9-12 (0.100 s), settle frames 12-15 (0.100 s),
+  recover frames 15-20 (0.167 s). Contact frame 7 and follow frame 12 are unchanged.
+- **Hold and settle keys.** Each `STRIKES` row now has a hold key at frame 9 that repeats the
+  contact pose, and a settle key at frame 15 that lifts the pick a little before the last
+  five frames return to rest. Stage 1 settle is pitch -18, roll 0, elbow -35, waist 18;
+  stage 2 roll +18; stage 3 roll -18. Wrist keys are 9 = 10 and 15 = 8. `PATTERN_HOLD_FRAMES`
+  is `{ 2, 2, 2 }` and `CONTACT_HOLD_FRAMES = 2`.
+- **Direction-matched slash arcs.** `PickaxeJuice.ARC_DIRECTION` adds tilt -14 and side
+  -0.28 for the left diagonal, tilt +14 and side +0.28 for the right diagonal, and a small
+  lift of 0.06. The existing -25/+25 stage tilt and -3/+3 extra tilt stay, so the diagonals
+  read stronger. The arc still lingers 1.0 s, and the impact burst stays at the contact
+  point and light, with no automatic screen shake.
+- **What was matched.** The Forge publishes no exact swing frames; its public pages confirm
+  tap = one swing, optional hold-to-mine, and stat-driven damage. Comparable Roblox game-feel
+  guidance gives wind-up 80-200 ms, light hitstop 35-50 ms, and follow-through 300-800 ms.
+  This pass matches the short low forward chop with a 133 ms wind-up, 100 ms strike, 67 ms
+  contact hold (light/medium hitstop range), 100 ms follow-through, 100 ms settle and 167 ms
+  recover. The hold is visual only; server damage still lands once at contact frame 7.
 
 ## Before Play check
 
@@ -161,11 +192,13 @@ Use one real Play session. One real proof is enough. Look at these and correct b
 4. **Shoulder rest, jump**: jump and land. The pickaxe stays on the shoulder in the air and
    on landing.
 5. **Swing start and return**: click once. The pickaxe comes off the shoulder into the right
-   fist in front. After the swing stops, it returns to the shoulder rest. Repeat three
-   clicks and check the down, left diagonal, right diagonal pattern.
-6. **Slash linger**: each swing leaves a visible slash arc. It stays visible for about one
-   second, then fades out. It is light and clean, with no heavy glow and no screen shake.
-   Check a swing that misses a rock too.
+   fist in front. The strike is fast, the pick holds on contact for a short beat, then
+   settles back to the shoulder rest. Repeat three clicks and check the down, left diagonal,
+   right diagonal pattern.
+6. **Slash linger**: each swing leaves a visible slash arc. The left and right diagonals
+   tilt and sit a little to the swing side. It stays visible for about one second, then fades
+   out. It is light and clean, with no heavy glow and no screen shake. Check a swing that
+   misses a rock too.
 7. **Impact at hit**: hit a rock seam and an ore node. A small spark/chip burst appears at
    the contact point, with no screen shake.
 8. **Rules**: one hit per click; bare hand does nothing; the pickaxe stays upright in the

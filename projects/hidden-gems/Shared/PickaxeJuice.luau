@@ -270,6 +270,35 @@ function PickaxeJuice.swingFeel(stage): any
 	return PickaxeJuice.STAGE_SWING[n]
 end
 
+-- Pickaxe feel pass 9: the slash arc follows the swing direction. Down is a level chop;
+-- left and right diagonals tilt the arc and move it a little to the swing side so the arc
+-- reads as the same motion as the arm. The arc still lingers about one second.
+PickaxeJuice.ARC_DIRECTION = {
+	{ key = "down", tilt = 0, side = 0, lift = 0, span = 1.0 },
+	{ key = "left", tilt = -14, side = -0.28, lift = 0.06, span = 1.0 },
+	{ key = "right", tilt = 14, side = 0.28, lift = 0.06, span = 1.0 },
+}
+
+function PickaxeJuice.arcDirection(stage): any
+	-- Pass 29 round 11: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
+	local n = tonumber(stage) or 1
+	if not n or n ~= n or n == math.huge or n == -math.huge then
+		n = 1
+	end
+	-- Pass 47 round 06: a non-table or empty ARC_DIRECTION must not be counted.
+	if type(PickaxeJuice.ARC_DIRECTION) ~= "table" or #PickaxeJuice.ARC_DIRECTION < 1 then
+		return nil
+	end
+	n = math.clamp(math.floor(n), 1, #PickaxeJuice.ARC_DIRECTION)
+	if type(PickaxeJuice.ARC_DIRECTION[n]) ~= "table" then
+		return nil
+	end
+	return PickaxeJuice.ARC_DIRECTION[n]
+end
+
 function PickaxeJuice.hitHot(stage): Color3
 	local row = PickaxeJuice.swingFeel(stage)
 	local c = if type(row) == "table" then row.hot else nil

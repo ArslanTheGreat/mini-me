@@ -154,7 +154,7 @@ class PickaxeGripSwingTest(unittest.TestCase):
         self.assertIn("fireImpact(character, state)", self.swing)
         self.assertIn("PickaxeClip.CONTACT_FRAME = 7", self.clip)
         self.assertIn("PickaxeClip.CONTACT_TIME = 7 / 30", self.clip)
-        self.assertIn("PickaxeClip.PATTERN_HOLD_FRAMES = { 0, 0, 0 }", self.clip)
+        self.assertIn("PickaxeClip.PATTERN_HOLD_FRAMES = { 2, 2, 2 }", self.clip)
         self.assertIn("PickaxeClip.PATTERN_TOTAL_FRAMES = 20", self.clip)
         self.assertIn("PickaxeClip.PATTERN_RESET_SECONDS = 1.0", self.clip)
 

@@ -593,6 +593,7 @@ local function slash(at: Vector3, colour: Color3)
 	end
 	local feel = Juice.stageFeel(stage)
 	local swing = Juice.swingFeel(stage)
+	local arc = Juice.arcDirection(stage)
 	local sweep = finiteNumber(swing and swing.sweep, 0)
 	local afterglow = math.clamp(finiteNumber(swing and swing.afterglow, 1), 0.7, 1.3)
 	seconds = seconds * afterglow
@@ -664,10 +665,23 @@ local function slash(at: Vector3, colour: Color3)
 		end
 	end
 	local center = at - look * 0.45 + Vector3.new(0, 0.2, 0)
+	local arcSide = finiteNumber(arc and arc.side, 0)
+	local arcLift = finiteNumber(arc and arc.lift, 0)
+	local arcTilt = finiteNumber(arc and arc.tilt, 0)
+	local arcSpan = math.clamp(finiteNumber(arc and arc.span, 1), 0.7, 1.3)
+	local right = look:Cross(Vector3.new(0, 1, 0))
+	if right.Magnitude < 0.05 then
+		right = Vector3.new(1, 0, 0)
+	else
+		right = right.Unit
+	end
+	center = center + right * arcSide + Vector3.new(0, arcLift, 0)
 	span = span * feel.spanScale
+	span = span * arcSpan
 	span = span * Juice.hitStreakSpan(state.hitHeat)
 	local tiltDeg = if stage == 2 then -25 elseif stage == 3 then 25 else 0
 	tiltDeg = tiltDeg + feel.extraTilt
+	tiltDeg = tiltDeg + arcTilt
 	tiltDeg = tiltDeg * Juice.hitStreakTilt(state.hitHeat)
 	local radius = slashRadius * feel.radiusScale
 	local length = slashLength * feel.lengthScale
