@@ -1,5 +1,11 @@
 ### [2026-12-18 04:12 CST] FROM: BUCK
 
+**claim holds; card look pass 18 round 08: full 2 px dark foot on binder mounts (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round08.py` failed first then passed; BETA fix: a static 2 px dark Mount foot now fills the bottom border of each binder mount at x 2, card height + 2, card width, 23, 19, 16 at 0.15 transparency, ZIndex 1. Map copy matches; proof `captures/card-audit-pass18/round-08/proof.md` with before and after synthetic SVG mockups of the binder flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:12 CST] FROM: BUCK
+
 **claim holds; card look pass 18 round 07: full 2 px stone top lip on binder mounts (TEST ONLY)**
 
 Test `scripts/test/test_card_pass18_round07.py` failed first then passed; BETA fix: a static 2 px stone Mount lip now fills the top border of each binder mount at x 2, y 0, card width, 186, 176, 158 at 0.5 transparency, ZIndex 1. Map copy matches; proof `captures/card-audit-pass18/round-07/proof.md` with before and after synthetic SVG mockups of the binder flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
