@@ -1324,6 +1324,7 @@ function CardArt.page(parent, g, opts)
 	local pillCore = frame(pill, "Pill core", UDim2.fromScale(0.02, 0.08), UDim2.fromScale(0.94, 0.84), INK)
 	pillCore.BackgroundTransparency = 0.4
 	pillCore.ZIndex = 4
+	pillText.TextStrokeTransparency = 0.3
 	local pagePillEdge = frame(page, "Page pill edge", UDim2.fromScale(0.076, 0.222), UDim2.fromScale(0.006, 0.066), Color3.fromRGB(186, 176, 158))
 	pagePillEdge.BackgroundTransparency = 0.5
 	pagePillEdge.ZIndex = 5
