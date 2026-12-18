@@ -1228,6 +1228,14 @@ function CardArt.page(parent, g, opts)
 	if type(opts.bond) ~= "number" and type(opts.bond) ~= "string" then
 		opts = { count = opts.count, bond = nil, met = opts.met }
 	end
+	if type(g.level) ~= "string" and type(g.level) ~= "number" then
+		local safeLevelRow = {}
+		for key, value in pairs(g) do
+			safeLevelRow[key] = value
+		end
+		safeLevelRow.level = 0
+		g = safeLevelRow
+	end
 	local rarityKey = type(g.rarity) == "string" and g.rarity or "Rough"
 	local rank = RANK[rarityKey] or RANK.Rough
 	-- pass 232: same level and bond guards as the card face, shown on the page as a bond bar
