@@ -67,6 +67,9 @@ end
 
 -- The row for a model, and the row's name. `nil` means this model is not a creature.
 local function kindOf(model): (any, string?)
+	if typeof(model) ~= "Instance" then
+		return nil
+	end
 	local named = model:GetAttribute("Kind")
 	if type(named) == "string" then
 		local row = ALIASES[slug(named)]
@@ -102,6 +105,9 @@ local herd = {}
 -- Pass 3 round 6: a name equality also refused the real town lion model `Mundane_Lion` whenever the
 -- owner/test account `Mundane_Lion` was in the server. Ownership is model identity only, never a name.
 local function belongsToPlayer(model): boolean
+	if typeof(model) ~= "Instance" then
+		return false
+	end
 	if Players:GetPlayerFromCharacter(model) then
 		return true
 	end
@@ -164,6 +170,9 @@ end
 
 -- One sound per creature, played only when it is not already playing, so a call cannot stack.
 local function callSound(model, anchor)
+	if typeof(model) ~= "Instance" then
+		return nil
+	end
 	local holder = model:FindFirstChild("HGCall")
 	if holder and holder:IsA("Sound") then
 		return holder
@@ -178,14 +187,20 @@ local function callSound(model, anchor)
 end
 
 local function nearestPlayer(position)
+	if typeof(position) ~= "Vector3" then
+		return nil, math.huge
+	end
 	local best, bestDistance = nil, math.huge
 	for _, player in ipairs(Players:GetPlayers()) do
 		local character = player.Character
 		local root = character and character:FindFirstChild("HumanoidRootPart")
-		if root then
-			local distance = (root.Position - position).Magnitude
-			if distance < bestDistance then
-				best, bestDistance = character, distance
+		if root and root:IsA("BasePart") then
+			local p = root.Position
+			if p.X == p.X and p.Y == p.Y and p.Z == p.Z and math.abs(p.X) ~= math.huge and math.abs(p.Y) ~= math.huge and math.abs(p.Z) ~= math.huge then
+				local distance = (p - position).Magnitude
+				if distance < bestDistance then
+					best, bestDistance = character, distance
+				end
 			end
 		end
 	end
@@ -194,6 +209,11 @@ end
 
 -- A waypoint a short walk from home, at the same height, so a beetle stays on its ledge.
 local function waypoint(home, range)
+	if typeof(home) ~= "Vector3" or type(range) ~= "number" or range ~= range or math.abs(range) == math.huge
+		or home.X ~= home.X or home.Y ~= home.Y or home.Z ~= home.Z
+		or math.abs(home.X) == math.huge or math.abs(home.Y) == math.huge or math.abs(home.Z) == math.huge then
+		return home
+	end
 	local angle = math.random() * math.pi * 2
 	local radius = range * (0.35 + math.random() * 0.65)
 	return home + Vector3.new(math.cos(angle) * radius, 0, math.sin(angle) * radius)
@@ -223,6 +243,10 @@ local function collectSeams()
 end
 
 local function clearOfSeams(point): boolean
+	if typeof(point) ~= "Vector3" or point.X ~= point.X or point.Y ~= point.Y or point.Z ~= point.Z
+		or math.abs(point.X) == math.huge or math.abs(point.Y) == math.huge or math.abs(point.Z) == math.huge then
+		return false
+	end
 	for _, seam in ipairs(seams) do
 		if Vector2.new(seam.X - point.X, seam.Z - point.Z).Magnitude < SEAM_CLEAR then
 			return false
@@ -233,6 +257,9 @@ end
 
 -- A waypoint that stands clear of every seam, or home if eight tries all land near one.
 local function safeWaypoint(home, range)
+	if typeof(home) ~= "Vector3" or type(range) ~= "number" or range ~= range or math.abs(range) == math.huge or range < 0 then
+		return home
+	end
 	for _ = 1, 8 do
 		local point = waypoint(home, range)
 		if clearOfSeams(point) then
@@ -244,6 +271,13 @@ end
 
 -- A creature never leaves its own area: the target is clamped to `range` of home, measured flat.
 local function inArea(home, point, range)
+	if typeof(home) ~= "Vector3" or typeof(point) ~= "Vector3" or type(range) ~= "number" or range ~= range or math.abs(range) == math.huge or range < 0
+		or home.X ~= home.X or home.Y ~= home.Y or home.Z ~= home.Z
+		or point.X ~= point.X or point.Y ~= point.Y or point.Z ~= point.Z
+		or math.abs(home.X) == math.huge or math.abs(home.Y) == math.huge or math.abs(home.Z) == math.huge
+		or math.abs(point.X) == math.huge or math.abs(point.Y) == math.huge or math.abs(point.Z) == math.huge then
+		return point
+	end
 	local flat = Vector2.new(point.X - home.X, point.Z - home.Z)
 	if flat.Magnitude <= range then
 		return point
@@ -333,6 +367,12 @@ local function collect()
 end
 
 local function step(entry, dt, now)
+	if type(entry) ~= "table" or typeof(entry.model) ~= "Instance" then
+		return
+	end
+	if type(entry.kind) ~= "table" then
+		return
+	end
 	local model = entry.model
 	if not model.Parent or entry.quiet then
 		return

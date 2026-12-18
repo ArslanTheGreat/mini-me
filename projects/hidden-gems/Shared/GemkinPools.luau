@@ -64,7 +64,7 @@ Pools.rowWeight = 2 * (Pools.rarityWeight.Common + Pools.rarityWeight.Uncommon +
 -- the area an ore stands in: the deep cavern by its region or floor, a cave mouth by its region, and the
 -- rest by how far east it sits along the ore route.
 function Pools.areaOf(node)
-	if not node then
+	if typeof(node) ~= "Instance" then
 		return "road"
 	end
 	local region = node:GetAttribute("Region")
@@ -236,7 +236,7 @@ Pools.kinds = { Outcrop = true, Cluster = true, Seam = true, Gem = true, Shard =
 
 -- the kind lives in the node name: HG_Ore_<kind>_<nn>, and HG_Ore_Unique_Waterfall
 function Pools.kindOf(node)
-	if not node then
+	if typeof(node) ~= "Instance" then
 		return nil
 	end
 	local kind = string.match(node.Name, "^HG_Ore_(%a+)_")
@@ -322,7 +322,7 @@ end
 -- The floor an ore node belongs to. Its Region tag wins when it has one; a node with no tag is deep when it
 -- sits in the deep caverns or under the deep line, and otherwise open air above the fields or a cave below them.
 function Pools.floorOf(node)
-	if not node then
+	if typeof(node) ~= "Instance" then
 		return nil
 	end
 	local region = node:GetAttribute("Region")
@@ -369,7 +369,7 @@ end
 
 -- the row an ore node reads, or nil when this kind and tier give nothing on this floor
 function Pools.rowFor(node)
-	if not node then
+	if typeof(node) ~= "Instance" then
 		return nil
 	end
 	local kind = Pools.kindOf(node)

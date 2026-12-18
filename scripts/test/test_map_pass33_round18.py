@@ -19,8 +19,8 @@ class MapPass33Round18(unittest.TestCase):
     def test_rustic_finish_part_guard(self) -> None:
         for raw in pair("RusticFinish"):
             block = raw[raw.index('local function part('):raw.index('local function seed(pos)')]
-            self.assertIn('if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") then', block)
-            self.assertLess(block.index('if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") then'), block.index('local p = Instance.new("Part")'), block)
+            self.assertIn('if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(folder) ~= "Instance" then', block)
+            self.assertLess(block.index('if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(folder) ~= "Instance" then'), block.index('local p = Instance.new("Part")'), block)
             self.assertIn('return nil', block)
             self.assertLess(block.index('return nil'), block.index('local p = Instance.new("Part")'), block)
 

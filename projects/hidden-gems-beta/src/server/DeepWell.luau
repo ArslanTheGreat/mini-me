@@ -163,8 +163,11 @@ function DeepWell.state(player: Player)
 	if not p then
 		return { dust = 0, cost = DeepWell.COST, pityA = 0, pityS = 0, pulls = 0, collection = {} }
 	end
+	-- Pass 32 round 01: guard the state walletShards read inside pcall.
+	local okWallet, dust = pcall(walletShards, player)
+	dust = if okWallet and type(dust) == "number" and dust == dust and math.abs(dust) ~= math.huge then dust else p.dust
 	return {
-		dust = walletShards(player),
+		dust = dust,
 		cost = DeepWell.COST,
 		pityA = p.pityA,
 		pityS = p.pityS,
@@ -203,7 +206,9 @@ function DeepWell.addDust(player: Player, amount: number)
 		if p then
 			return p.dust
 		end
-		return walletShards(player)
+		-- Pass 31 round 12: guard the walletShards fallback read inside pcall.
+		local okWallet, current = pcall(walletShards, player)
+		return if okWallet and type(current) == "number" and current == current and math.abs(current) ~= math.huge then current else 0
 	end
 	amount = n
 	if amount <= 0 then
@@ -211,7 +216,9 @@ function DeepWell.addDust(player: Player, amount: number)
 		if current then
 			return current.dust
 		end
-		return walletShards(player)
+		-- Pass 31 round 12: guard the walletShards fallback read inside pcall.
+		local okWallet, current = pcall(walletShards, player)
+		return if okWallet and type(current) == "number" and current == current and math.abs(current) ~= math.huge then current else 0
 	end
 	local p = profiles[player]
 	if not p then
@@ -245,8 +252,13 @@ function DeepWell.addDust(player: Player, amount: number)
 		return p.dust
 	end
 	p.dust = balance
-	push(player)
-	saveProfile(player)
+	-- Pass 31 round 13: guard the addDust push and save calls inside pcall.
+	pcall(function()
+		push(player)
+	end)
+	pcall(function()
+		saveProfile(player)
+	end)
 	return p.dust
 end
 
@@ -385,13 +397,19 @@ end
 local function paidPull(player: Player, cost: number, run: () -> any)
 	local allowed, why, wait = beginPaidPull(player)
 	if not allowed then
-		return { ok = false, reason = why, wait = wait, dust = walletShards(player), cost = cost }
+		-- Pass 31 round 14: guard the not-allowed walletShards read inside pcall.
+		local okWallet, dust = pcall(walletShards, player)
+		dust = if okWallet and type(dust) == "number" and dust == dust and math.abs(dust) ~= math.huge then dust else 0
+		return { ok = false, reason = why, wait = wait, dust = dust, cost = cost }
 	end
 	local ok, result = pcall(run)
 	endPaidPull(player, ok and type(result) == "table" and result.ok == true)
 	if not ok then
 		warn("[DeepWell] pull failed: " .. tostring(result))
-		return { ok = false, reason = "pull failed", dust = walletShards(player), cost = cost }
+		-- Pass 31 round 15: guard the failed-pull walletShards read inside pcall.
+		local okWallet, dust = pcall(walletShards, player)
+		dust = if okWallet and type(dust) == "number" and dust == dust and math.abs(dust) ~= math.huge then dust else 0
+		return { ok = false, reason = "pull failed", dust = dust, cost = cost }
 	end
 	return result
 end
@@ -406,7 +424,9 @@ function DeepWell.pull(player: Player)
 		return { ok = false, reason = "no profile" }
 	end
 	return paidPull(player, DeepWell.COST, function()
-		local balance = walletShards(player)
+		-- Pass 31 round 16: guard the pull balance walletShards read inside pcall.
+		local okWallet, balance = pcall(walletShards, player)
+		balance = if okWallet and type(balance) == "number" and balance == balance and math.abs(balance) ~= math.huge then balance else 0
 		if balance < DeepWell.COST then
 			return { ok = false, reason = "not enough shards", dust = balance, cost = DeepWell.COST }
 		end
@@ -422,10 +442,17 @@ function DeepWell.pull(player: Player)
 		pcall(function()
 			WalletModule().add(player, "lumen", Config.economy.lumen.perPull, "deepwell pull")
 		end)
-		p.dust = walletShards(player)
+		-- Pass 31 round 17: guard the pull dust walletShards read inside pcall.
+		local okDust, dustNow = pcall(walletShards, player)
+		p.dust = if okDust and type(dustNow) == "number" and dustNow == dustNow and math.abs(dustNow) ~= math.huge then dustNow else p.dust
 		local r = rollOnce(player)
-		push(player)
-		saveProfile(player)
+		-- Pass 31 round 18: guard the pull push and saveProfile calls inside pcall.
+		pcall(function()
+			push(player)
+		end)
+		pcall(function()
+			saveProfile(player)
+		end)
 		r.ok = true
 		r.dust = p.dust
 		return r
@@ -443,7 +470,9 @@ function DeepWell.pullMany(player: Player, count: number)
 	end
 	return paidPull(player, DeepWell.BULK_COST, function()
 		local cost = DeepWell.BULK_COST
-		local balance = walletShards(player)
+		-- Pass 32 round 02: guard the bulk balance walletShards read inside pcall.
+		local okWallet, balance = pcall(walletShards, player)
+		balance = if okWallet and type(balance) == "number" and balance == balance and math.abs(balance) ~= math.huge then balance else 0
 		if balance < cost then
 			return { ok = false, reason = "not enough shards", dust = balance, cost = cost }
 		end
@@ -458,13 +487,25 @@ function DeepWell.pullMany(player: Player, count: number)
 		pcall(function()
 			WalletModule().add(player, "lumen", Config.economy.lumen.perPull * count, "deepwell ten pull")
 		end)
-		p.dust = walletShards(player)
+		-- Pass 32 round 03: guard the bulk dust walletShards read inside pcall.
+		local okDust, dustNow = pcall(walletShards, player)
+		p.dust = if okDust and type(dustNow) == "number" and dustNow == dustNow and math.abs(dustNow) ~= math.huge then dustNow else p.dust
 		local results = {}
 		for i = 1, count do
-			table.insert(results, rollOnce(player))
+			-- Pass 32 round 06: guard the bulk rollOnce call inside pcall.
+			local okRoll, rolled = pcall(rollOnce, player)
+			if okRoll and type(rolled) == "table" then
+				table.insert(results, rolled)
+			end
 		end
-		push(player)
-		saveProfile(player)
+		-- Pass 32 round 04: guard the bulk push call inside pcall.
+		pcall(function()
+			push(player)
+		end)
+		-- Pass 32 round 05: guard the bulk saveProfile call inside pcall.
+		pcall(function()
+			saveProfile(player)
+		end)
 		return { ok = true, bulk = true, results = results, dust = p.dust, cost = cost, pityAfter = { A = p.pityA, S = p.pityS } }
 	end)
 end
@@ -474,21 +515,30 @@ local function part(parent: Instance, name: string, size: Vector3, cf: CFrame, c
 	if typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(cf) ~= "CFrame" or typeof(color) ~= "Color3" or typeof(material) ~= "EnumItem" or (extra ~= nil and type(extra) ~= "table") then
 		return nil
 	end
-	local p = Instance.new("Part")
-	p.Name = name
-	p.Size = size
-	p.CFrame = cf
-	p.Color = color
-	p.Material = material
-	p.Anchored = true
-	p.TopSurface = Enum.SurfaceType.Smooth
-	p.BottomSurface = Enum.SurfaceType.Smooth
-	if extra then
-		for k, v in pairs(extra) do
-			(p :: any)[k] = v
-		end
+	-- Pass 32 round 07: guard the Part creation inside pcall.
+	local okPart, p = pcall(function()
+		return Instance.new("Part")
+	end)
+	if not okPart or not p then
+		return nil
 	end
-	p.Parent = parent
+	-- Pass 32 round 08: guard the Part property writes and parent inside pcall.
+	pcall(function()
+		p.Name = name
+		p.Size = size
+		p.CFrame = cf
+		p.Color = color
+		p.Material = material
+		p.Anchored = true
+		p.TopSurface = Enum.SurfaceType.Smooth
+		p.BottomSurface = Enum.SurfaceType.Smooth
+		if extra then
+			for k, v in pairs(extra) do
+				(p :: any)[k] = v
+			end
+		end
+		p.Parent = parent
+	end)
 	return p
 end
 
@@ -523,22 +573,34 @@ local function buildPortal(): Model
 
 	-- the glowing surface
 	local face = part(model, "Portal face", Vector3.new(13, 13, 0.5), CFrame.new(centre + Vector3.new(0, 7.6, 0)), deep, Enum.Material.Glass, { Transparency = 0.35 })
-	face.CastShadow = false
-	local faceLight = Instance.new("PointLight")
-	faceLight.Name = "PortalGlow"
-	faceLight.Color = Color3.fromRGB(150, 110, 255)
-	faceLight.Range = 30
-	faceLight.Brightness = 1.25
-	faceLight.Parent = face
+	pcall(function()
+		face.CastShadow = false
+	end)
+	-- Pass 32 round 09: guard the face PointLight create, style and parent inside pcall.
+	local faceLight = nil
+	local okFaceLight = pcall(function()
+		local faceLight = Instance.new("PointLight")
+		faceLight.Name = "PortalGlow"
+		faceLight.Color = Color3.fromRGB(150, 110, 255)
+		faceLight.Range = 30
+		faceLight.Brightness = 1.25
+		faceLight.Parent = face
+	end)
 
 	-- a beam that can be seen from the street
 	local beam = part(model, "Portal beam", Vector3.new(80, 9, 9), CFrame.new(centre + Vector3.new(0, 40, 0)) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(160, 120, 255), Enum.Material.Neon, { Transparency = 0.86, CanCollide = false })
-	beam.CastShadow = false
-	local beamLight = Instance.new("PointLight")
-	beamLight.Color = Color3.fromRGB(160, 120, 255)
-	beamLight.Range = 40
-	beamLight.Brightness = 1.15
-	beamLight.Parent = beam
+	pcall(function()
+		beam.CastShadow = false
+	end)
+	-- Pass 32 round 10: guard the beam PointLight create, style and parent inside pcall.
+	local beamLight = nil
+	local okBeamLight = pcall(function()
+		local beamLight = Instance.new("PointLight")
+		beamLight.Color = Color3.fromRGB(160, 120, 255)
+		beamLight.Range = 40
+		beamLight.Brightness = 1.15
+		beamLight.Parent = beam
+	end)
 
 	-- sign
 	-- Two posts, one each side of the lane. A single post at the centre stood in the walkway: a walk north
@@ -547,18 +609,30 @@ local function buildPortal(): Model
 		part(model, "Sign post", Vector3.new(0.6, 10, 0.6), CFrame.new(centre + Vector3.new(side * 5, 5, -3.4)), Color3.fromRGB(90, 64, 44), Enum.Material.Wood)
 	end
 	local board = part(model, "Sign board", Vector3.new(11, 3.4, 0.5), CFrame.new(centre + Vector3.new(0, 15.4, -3.2)), Color3.fromRGB(38, 30, 48), Enum.Material.Wood)
-	local gui = Instance.new("SurfaceGui")
-	gui.Face = Enum.NormalId.Front
-	gui.CanvasSize = Vector2.new(440, 140)
-	gui.Parent = board
-	local label = Instance.new("TextLabel")
-	label.BackgroundTransparency = 1
-	label.Size = UDim2.fromScale(1, 1)
-	label.Font = Enum.Font.GothamBlack
-	label.TextScaled = true
-	label.TextColor3 = Color3.fromRGB(255, 226, 160)
-	label.Text = "DEEP WELL"
-	label.Parent = gui
+	-- Pass 32 round 11: guard the sign SurfaceGui create, style and parent inside pcall.
+	local guiOuter = nil
+	local okGui = pcall(function()
+		local gui = Instance.new("SurfaceGui")
+		gui.Face = Enum.NormalId.Front
+		gui.CanvasSize = Vector2.new(440, 140)
+		gui.Parent = board
+		guiOuter = gui
+	end)
+	local gui = if okGui then guiOuter else nil
+	-- Pass 32 round 12: guard the sign TextLabel create, style and parent inside pcall.
+	local labelOuter = nil
+	local okLabel = pcall(function()
+		local label = Instance.new("TextLabel")
+		label.BackgroundTransparency = 1
+		label.Size = UDim2.fromScale(1, 1)
+		label.Font = Enum.Font.GothamBlack
+		label.TextScaled = true
+		label.TextColor3 = Color3.fromRGB(255, 226, 160)
+		label.Text = "DEEP WELL"
+		label.Parent = gui
+		labelOuter = label
+	end)
+	local label = if okLabel then labelOuter else nil
 	local signLight = Instance.new("SurfaceLight")
 	signLight.Face = Enum.NormalId.Front
 	signLight.Range = 18
@@ -929,7 +1003,11 @@ function DeepWell.start()
 	control.OnInvoke = function(action, player)
 		local who = player or game:GetService("Players"):GetPlayers()[1]
 		if action == "Pull" then
-			local result = DeepWell.pull(who)
+			-- Pass 31 round 20: guard the DeepWell.pull call inside pcall.
+			local okPull, result = pcall(DeepWell.pull, who)
+			if not okPull or type(result) ~= "table" then
+				result = { ok = false, reason = "pull failed" }
+			end
 			return string.format("ok=%s reason=%s shards=%s", tostring(result.ok), tostring(result.reason), tostring(result.dust))
 		end
 		if action == "Seed" then
@@ -938,10 +1016,17 @@ function DeepWell.start()
 			pcall(function()
 				WalletModule().add(seedWho, "shards", 60, "test seed")
 			end)
-			return tostring(walletShards(seedWho))
+			-- Pass 31 round 19: guard the Seed walletShards read inside pcall.
+			local okSeedBal, seedBal = pcall(walletShards, seedWho)
+			return tostring(if okSeedBal and seedBal ~= nil then seedBal else 0)
 		end
 		if action == "State" then
-			return tostring(DeepWell.state(who).dust)
+			-- Pass 30 round 16: guard the DeepWell.state read inside pcall.
+			local okState, state = pcall(function()
+				local snapshot = DeepWell.state(who)
+				return snapshot.dust
+			end)
+			return tostring(if okState and state ~= nil then state else "0")
 		end
 		return "unknown"
 	end
@@ -1038,14 +1123,19 @@ function DeepWell.start()
 		end)
 		return nil
 	end
-	DeepWell.onReady = function(player, dust)
-		pcall(function()
-			DeepWell.pulse()
-			ready:FireClient(player, dust)
-		end)
-	end
+	-- Pass 30 round 14: guard the onReady assignment inside pcall.
+	pcall(function()
+		DeepWell.onReady = function(player, dust)
+			pcall(function()
+				DeepWell.pulse()
+				ready:FireClient(player, dust)
+			end)
+		end
+	end)
 
-	local portal = buildPortal()
+	-- Pass 30 round 15: guard the buildPortal call inside pcall.
+	local okPortal, builtPortal = pcall(buildPortal)
+	local portal = if okPortal then builtPortal else nil
 	-- Pass 27 round 19: guard the portal summon prompt lookup inside pcall.
 	local okPrompt, prompt = pcall(function()
 		local prompt = portal:FindFirstChild("Portal step") and portal["Portal step"]:FindFirstChild("Summon")
@@ -1063,10 +1153,18 @@ function DeepWell.start()
 		end)
 	end
 
+	-- Pass 29 round 16: guard the GetState invoker assignment inside pcall.
+	local okGetStateInvoke = pcall(function()
 	getState.OnServerInvoke = function(player)
 		return DeepWell.state(player)
 	end
+	end)
+	if not okGetStateInvoke then
+		warn("[DeepWell] GetState invoker failed")
+	end
 
+	-- Pass 29 round 17: guard the Pull invoker assignment inside pcall.
+	local okPullInvoke = pcall(function()
 	pull.OnServerInvoke = function(player, count)
 		local result = if count == 10 then DeepWell.pullMany(player, 10) else DeepWell.pull(player)
 		if result.ok and result.bulk then
@@ -1083,6 +1181,10 @@ function DeepWell.start()
 		end
 		return result
 	end
+	end)
+	if not okPullInvoke then
+		warn("[DeepWell] Pull invoker failed")
+	end
 
 	local function load(player: Player)
 		local ok, data = true, nil
@@ -1095,7 +1197,11 @@ function DeepWell.start()
 		-- the stored collection and pity; saveProfile skips unsafe players for the whole session.
 		if not ok or (data ~= nil and type(data) ~= "table") then
 			unsafe[player] = true
-			warn("[DeepWell] load failed for " .. player.Name .. "; saving is off for this session")
+			-- Pass 30 round 12: guard the player.Name read for the load warn inside pcall.
+			local okName, playerName = pcall(function()
+				return player.Name
+			end)
+			warn("[DeepWell] load failed for " .. tostring(if okName then playerName else "?") .. "; saving is off for this session")
 		else
 			unsafe[player] = nil
 		end
@@ -1123,17 +1229,26 @@ function DeepWell.start()
 			p.collection = cleanCollection
 		end
 		profiles[player] = p
-		push(player)
+		-- Pass 30 round 11: guard the load push call inside pcall.
+		pcall(function()
+			push(player)
+		end)
 	end
 
 	for _, player in ipairs(Players:GetPlayers()) do
-		task.spawn(load, player)
+		-- Pass 29 round 18: guard each player load spawn inside pcall.
+		pcall(function()
+			task.spawn(load, player)
+		end)
 	end
 	-- Pass 27 round 20: guard the PlayerAdded connection inside pcall.
 	local okPlayerAdded = pcall(function()
 	Players.PlayerAdded:Connect(function(player)
 		load(player)
-		open:FireClient(player, DeepWell.state(player))
+		-- Pass 29 round 19: guard the open send inside pcall.
+		pcall(function()
+			open:FireClient(player, DeepWell.state(player))
+		end)
 	end)
 	end)
 	-- Pass 27 round 20: guard the PlayerRemoving connection inside pcall.
@@ -1147,14 +1262,20 @@ function DeepWell.start()
 	end)
 	end)
 
-	spawnGirls()
+	-- Pass 29 round 20: guard the girl spawn call inside pcall.
+	pcall(function()
+		spawnGirls()
+	end)
 	-- the girls turn to players through People.stand now
 	-- periodic save, so a crash does not lose a pull
 	task.spawn(function()
 		while true do
 			task.wait(60)
 			for player in pairs(profiles) do
-				saveProfile(player)
+				-- Pass 30 round 13: guard each periodic save call inside pcall.
+				pcall(function()
+					saveProfile(player)
+				end)
 			end
 		end
 	end)

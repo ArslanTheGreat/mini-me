@@ -94,16 +94,18 @@ local function viewport()
 end
 
 local function tooLong(text, limit)
-	local n = utf8.len(text)
-	if n == nil then
+	-- Pass 31 round 01: guard the utf8.len call inside pcall.
+	local okN, n = pcall(utf8.len, text)
+	if not okN or n == nil then
 		return #text > limit
 	end
 	return n > limit
 end
 
 local function clipChars(text, limit)
-	local n = utf8.len(text)
-	if n == nil or n <= limit then
+	-- Pass 31 round 02: guard the utf8.len call inside pcall.
+	local okN, n = pcall(utf8.len, text)
+	if not okN or n == nil or n <= limit then
 		return text
 	end
 	local stop = utf8.offset(text, limit + 1)
@@ -271,7 +273,10 @@ function TalkBox.hide()
 			end)
 		end
 	end
-	giveWalkBack()
+	-- Pass 32 round 19: guard the giveWalkBack call inside pcall.
+	pcall(function()
+		giveWalkBack()
+	end)
 	-- Pass 23 round 02: guard the talk box attribute clears on a malformed box.
 	pcall(function()
 		box:SetAttribute("TalkOpen", false)
@@ -295,11 +300,17 @@ function TalkBox.hide()
 end
 
 local function build()
-	screen = Instance.new("ScreenGui")
-	screen.Name = "HG_TalkScreen"
-	screen.ResetOnSpawn = false
-	screen.IgnoreGuiInset = true
-	screen.DisplayOrder = 41
+	-- Pass 29 round 01: guard creating, naming and styling the talk screen inside pcall.
+	local okScreen = pcall(function()
+		screen = Instance.new("ScreenGui")
+		screen.Name = "HG_TalkScreen"
+		screen.ResetOnSpawn = false
+		screen.IgnoreGuiInset = true
+		screen.DisplayOrder = 41
+	end)
+	if not okScreen then
+		screen = nil
+	end
 	-- Pass 26 round 03: guard attaching the talk screen inside pcall.
 	pcall(function()
 		screen.Parent = playerGui
@@ -325,13 +336,19 @@ local function build()
 		catcher.Activated:Connect(TalkBox.hide)
 	end)
 
-	box = Instance.new("Frame")
-	box.Name = "HG_TalkBox"
-	box.Visible = false
-	box.ZIndex = 2
-	box.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
-	box.BackgroundTransparency = 0.08
-	box.BorderSizePixel = 0
+	-- Pass 29 round 02: guard creating, naming and styling the talk box inside pcall.
+	local okBox = pcall(function()
+		box = Instance.new("Frame")
+		box.Name = "HG_TalkBox"
+		box.Visible = false
+		box.ZIndex = 2
+		box.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
+		box.BackgroundTransparency = 0.08
+		box.BorderSizePixel = 0
+	end)
+	if not okBox then
+		box = nil
+	end
 	-- Pass 26 round 03: guard attaching the talk box inside pcall.
 	pcall(function()
 		box.Parent = screen
@@ -409,8 +426,15 @@ local function build()
 	end
 
 	-- the one shared close button, 100 x 26, top right, 6 px inside
-	local close = CloseButton.make(box)
-	close.ZIndex = 4
+	-- Pass 29 round 03: guard building the shared close button inside pcall.
+	local close = nil
+	local okClose = pcall(function()
+		close = CloseButton.make(box)
+		close.ZIndex = 4
+	end)
+	if not okClose then
+		close = nil
+	end
 	-- Pass 25 round 01: guard the close button connection inside pcall.
 	pcall(function()
 		close.Activated:Connect(TalkBox.hide)
@@ -479,7 +503,13 @@ function TalkBox.say(name, lines)
 			break
 		end
 		if type(lines[index]) == "string" then
-			local line = short(lines[index])
+			-- Pass 29 round 04: guard short(line) inside pcall; a failed line is skipped.
+			local okLine, line = pcall(function()
+				return short(lines[index])
+			end)
+			if not okLine or type(line) ~= "string" then
+				line = ""
+			end
 			if line ~= "" and not seenLine[line] then
 				seenLine[line] = true
 				shown[#shown + 1] = line
@@ -500,7 +530,13 @@ function TalkBox.say(name, lines)
 	end
 	local shownName = ""
 	if type(name) == "string" then
-		shownName = shortName(name)
+		-- Pass 29 round 05: guard shortName(name) inside pcall.
+		local okShort, shorted = pcall(function()
+			shownName = shortName(name)
+		end)
+		if not okShort or type(shownName) ~= "string" then
+			shownName = ""
+		end
 	end
 	if shownName == "" then
 		shownName = "Villager"
@@ -704,7 +740,10 @@ local function watch()
 		return live:IsA("RemoteEvent")
 	end)
 	if live and live ~= boundRemote and okLive and isLive then
-		bindRemote(live)
+		-- Pass 30 round 09: guard the bindRemote call inside pcall.
+		pcall(function()
+			bindRemote(live)
+		end)
 	end
 	-- Pass 24 round 03: guard the watch box.Visible read inside pcall.
 	local okOpen, open = pcall(function()
@@ -721,7 +760,11 @@ local function watch()
 		TalkBox.hide()
 		return
 	end
-	if panelOpen() then
+	-- Pass 29 round 06: guard the panelOpen check inside pcall.
+	local okPanel, panelShown = pcall(function()
+		return panelOpen()
+	end)
+	if okPanel and panelShown then
 		TalkBox.hide()
 		return
 	end

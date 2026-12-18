@@ -138,7 +138,14 @@ local function customLinesFor(model): { string }?
 	end
 	local out = {}
 	local seenLine = {}
-	for piece in string.gmatch(raw, "([^/]+)") do
+	-- Pass 32 round 17: guard the lines string.gmatch inside pcall.
+	local okGmatch, iter = pcall(function()
+		return string.gmatch(raw, "([^/]+)")
+	end)
+	if not okGmatch or not iter then
+		return nil
+	end
+	for piece in iter do
 		local line = clipLine(piece)
 		if line ~= "" and not seenLine[line] then
 			seenLine[line] = true
@@ -176,8 +183,9 @@ function NpcTalk.linesFor(name: string, model: any?): { string }
 	end
 	local out = {}
 	for index = 1, math.min(#chosen, NpcTalk.MAX_LINES) do
-		local line = clipLine(chosen[index])
-		if line ~= "" then
+		-- Pass 30 round 10: guard the line clip call inside pcall.
+		local okLine, line = pcall(clipLine, chosen[index])
+		if okLine and line ~= "" then
 			table.insert(out, line)
 		end
 	end
@@ -371,7 +379,11 @@ local function nameFor(model): string
 	end
 	if type(displayName) == "string" then
 		local shown = trim(displayName)
-		if shown ~= "" and shown ~= "Humanoid" and shown ~= model.Name then
+		-- Pass 29 round 14: guard the raw model Name compare inside pcall.
+		local okRawName, rawModelName = pcall(function()
+			return model.Name
+		end)
+		if shown ~= "" and shown ~= "Humanoid" and (not okRawName or shown ~= rawModelName) then
 			return shown
 		end
 	end
@@ -445,9 +457,18 @@ local function lastLineFor(model)
 		end
 	end
 	if not said then
-		said = Instance.new("StringValue")
-		said.Name = "HG_LastLine"
-		said.Value = ""
+		-- Pass 29 round 15: guard the detached fallback last-line value inside pcall.
+		local okFallback, fallback = pcall(function()
+			local fresh = Instance.new("StringValue")
+			fresh.Name = "HG_LastLine"
+			fresh.Value = ""
+			return fresh
+		end)
+		if okFallback then
+			said = fallback
+		else
+			said = nil
+		end
 	end
 	return said
 end
@@ -1017,7 +1038,10 @@ function NpcTalk.start()
 								previous.who:SetAttribute("HG_TalkHold", nil)
 							end)
 						end
-						last[player] = { who = model, at = now }
+						-- Pass 32 round 18: guard the last press write inside pcall.
+						pcall(function()
+							last[player] = { who = model, at = now }
+						end)
 						-- Pass 24 round 06: guard the talk hold write inside pcall.
 						pcall(function()
 							model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
@@ -1037,7 +1061,17 @@ function NpcTalk.start()
 					end)
 				end)
 				if okConnect then
-					wiredPrompts[prompt] = true
+					-- Pass 31 round 03: guard the wired prompt write and drop the connection on failure.
+					local okWire = pcall(function()
+						wiredPrompts[prompt] = true
+					end)
+					if not okWire then
+						pcall(function()
+							if connection then
+								connection:Disconnect()
+							end
+						end)
+					end
 				end
 			end
 			dressed += 1

@@ -1,0 +1,527 @@
+.............ssss.....FFssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss...sss.............sss...........................................F..sss...sssssssssssssssssssssssssssssssssssssssss.FFF.................................
+======================================================================
+FAIL: test_starter_rock_pays_first_reward_and_one_fixed_core (scripts.test.test_first_two_minutes_audit.StarterRockAuditTest.test_starter_rock_pays_first_reward_and_one_fixed_core)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_first_two_minutes_audit.py", line 625, in test_starter_rock_pays_first_reward_and_one_fixed_core
+    output = _run(_phys_spec())
+             ^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_first_two_minutes_audit.py", line 52, in _run
+    raise AssertionError(run.stdout + run.stderr)
+AssertionError: [Mining] the Swing remote runs PhysicalMining.strike
+[Mining] starter rock ready (Cavern=true, SeamTier=tutorial, Kind=tutorial, Hits=3, Pick=1, Regrow=5, Spent=false, MineStr=0, Stage=0, DamageStage=0, StageName=INTACT)
+[Mining] starter rock ready (already set)
+BAD starter strike 1 landed: nil
+BAD starter strike 2 landed: nil
+BAD starter strike 3 landed: nil
+BAD starter rock hits 1,2,3
+BAD physical break calls MiningService._hit quiet=true
+BAD break pays 5 Shards + 250 guide Shards = 255, got 0
+BAD guide pays 20 Glimmer, got 0
+BAD Guidance.seamBroke called once
+BAD one loose GemCore spawned
+BAD final starter wallet is 255 Shards + 20 Glimmer
+AUDIT_STARTER shards=0 glimmer=0 cores=0 pickups=0 quiet=nil
+BAD=10
+/tmp/tmpe2ynowpy/audit.spec.luau:4009: starter rock audit failed
+stacktrace:
+[C] function error
+/tmp/tmpe2ynowpy/audit.spec.luau:4009
+
+
+======================================================================
+FAIL: test_free_wood_pickaxe_and_stone_upgrade_in_hand (scripts.test.test_first_two_minutes_audit.ToolOwnAuditTest.test_free_wood_pickaxe_and_stone_upgrade_in_hand)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_first_two_minutes_audit.py", line 906, in test_free_wood_pickaxe_and_stone_upgrade_in_hand
+    output = _run(_tool_spec())
+             ^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_first_two_minutes_audit.py", line 52, in _run
+    raise AssertionError(run.stdout + run.stderr)
+AssertionError: [ToolOwn] ready: pickaxe, sack, lantern, spyglass, shield, bandage, equip remote up
+/tmp/tmpuuspdkr5/audit.spec.luau:326: BAD existing character gets the free Wood Pickaxe in hand
+stacktrace:
+[C] function error
+/tmp/tmpuuspdkr5/audit.spec.luau:326 function want
+/tmp/tmpuuspdkr5/audit.spec.luau:1548
+
+
+======================================================================
+FAIL: test_earn_then_spend_updates_every_shards_display (scripts.test.test_map_pass3_round14.MapPass3Round14.test_earn_then_spend_updates_every_shards_display)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass3_round14.py", line 143, in test_earn_then_spend_updates_every_shards_display
+    self.run_headless(SPEC, "WALLET SHARDS DISPLAY OK add=38 topup=50 spend=0 glimmer=20")
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass3_round14.py", line 127, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmp0ah60hvy/wallet.spec.luau:48: BAD cut adds 38 Shards
+stacktrace:
+[C] function error
+/tmp/tmp0ah60hvy/wallet.spec.luau:48 function want
+/tmp/tmp0ah60hvy/wallet.spec.luau:327
+
+
+======================================================================
+FAIL: test_make_core_grade_is_a_number_and_the_name_matches (scripts.test.test_module_contract.ModuleContract.test_make_core_grade_is_a_number_and_the_name_matches)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_module_contract.py", line 127, in test_make_core_grade_is_a_number_and_the_name_matches
+    out = self._run(folder, folder / "spec.luau")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_module_contract.py", line 94, in _run
+    self.assertEqual(result.returncode, 0, f"{spec.name} failed:\n{result.stdout}\n{result.stderr}")
+AssertionError: 1 != 0 : spec.luau failed:
+ok   makeCore is a function
+ok   oddsOneIn is a function
+ok   core 1: grade is a number 1..5
+ok   core 1: gradeName matches grade
+ok   core 2: grade is a number 1..5
+ok   core 2: gradeName matches grade
+ok   core 3: grade is a number 1..5
+ok   core 3: gradeName matches grade
+ok   core 4: grade is a number 1..5
+ok   core 4: gradeName matches grade
+ok   core 5: grade is a number 1..5
+ok   core 5: gradeName matches grade
+ok   core 6: grade is a number 1..5
+ok   core 6: gradeName matches grade
+ok   core 7: grade is a number 1..5
+ok   core 7: gradeName matches grade
+ok   core 8: grade is a number 1..5
+ok   core 8: gradeName matches grade
+ok   core 9: grade is a number 1..5
+ok   core 9: gradeName matches grade
+ok   core 10: grade is a number 1..5
+ok   core 10: gradeName matches grade
+ok   core 11: grade is a number 1..5
+ok   core 11: gradeName matches grade
+ok   core 12: grade is a number 1..5
+ok   core 12: gradeName matches grade
+ok   core 13: grade is a number 1..5
+ok   core 13: gradeName matches grade
+ok   core 14: grade is a number 1..5
+ok   core 14: gradeName matches grade
+ok   core 15: grade is a number 1..5
+ok   core 15: gradeName matches grade
+ok   core 16: grade is a number 1..5
+ok   core 16: gradeName matches grade
+ok   core 17: grade is a number 1..5
+ok   core 17: gradeName matches grade
+ok   core 18: grade is a number 1..5
+ok   core 18: gradeName matches grade
+ok   core 19: grade is a number 1..5
+ok   core 19: gradeName matches grade
+ok   core 20: grade is a number 1..5
+ok   core 20: gradeName matches grade
+ok   core 21: grade is a number 1..5
+ok   core 21: gradeName matches grade
+ok   core 22: grade is a number 1..5
+ok   core 22: gradeName matches grade
+ok   core 23: grade is a number 1..5
+ok   core 23: gradeName matches grade
+ok   core 24: grade is a number 1..5
+ok   core 24: gradeName matches grade
+ok   core 25: grade is a number 1..5
+ok   core 25: gradeName matches grade
+ok   core 26: grade is a number 1..5
+ok   core 26: gradeName matches grade
+ok   core 27: grade is a number 1..5
+ok   core 27: gradeName matches grade
+ok   core 28: grade is a number 1..5
+ok   core 28: gradeName matches grade
+ok   core 29: grade is a number 1..5
+ok   core 29: gradeName matches grade
+ok   core 30: grade is a number 1..5
+ok   core 30: gradeName matches grade
+ok   core 31: grade is a number 1..5
+ok   core 31: gradeName matches grade
+ok   core 32: grade is a number 1..5
+ok   core 32: gradeName matches grade
+ok   core 33: grade is a number 1..5
+ok   core 33: gradeName matches grade
+ok   core 34: grade is a number 1..5
+ok   core 34: gradeName matches grade
+ok   core 35: grade is a number 1..5
+ok   core 35: gradeName matches grade
+ok   core 36: grade is a number 1..5
+ok   core 36: gradeName matches grade
+ok   core 37: grade is a number 1..5
+ok   core 37: gradeName matches grade
+ok   core 38: grade is a number 1..5
+ok   core 38: gradeName matches grade
+ok   core 39: grade is a number 1..5
+ok   core 39: gradeName matches grade
+ok   core 40: grade is a number 1..5
+ok   core 40: gradeName matches grade
+ok   core 41: grade is a number 1..5
+ok   core 41: gradeName matches grade
+ok   core 42: grade is a number 1..5
+ok   core 42: gradeName matches grade
+ok   core 43: grade is a number 1..5
+ok   core 43: gradeName matches grade
+ok   core 44: grade is a number 1..5
+ok   core 44: gradeName matches grade
+ok   core 45: grade is a number 1..5
+ok   core 45: gradeName matches grade
+ok   core 46: grade is a number 1..5
+ok   core 46: gradeName matches grade
+ok   core 47: grade is a number 1..5
+ok   core 47: gradeName matches grade
+ok   core 48: grade is a number 1..5
+ok   core 48: gradeName matches grade
+ok   core 49: grade is a number 1..5
+ok   core 49: gradeName matches grade
+ok   core 50: grade is a number 1..5
+ok   core 50: gradeName matches grade
+ok   core 51: grade is a number 1..5
+ok   core 51: gradeName matches grade
+ok   core 52: grade is a number 1..5
+ok   core 52: gradeName matches grade
+ok   core 53: grade is a number 1..5
+ok   core 53: gradeName matches grade
+ok   core 54: grade is a number 1..5
+ok   core 54: gradeName matches grade
+ok   core 55: grade is a number 1..5
+ok   core 55: gradeName matches grade
+ok   core 56: grade is a number 1..5
+ok   core 56: gradeName matches grade
+ok   core 57: grade is a number 1..5
+ok   core 57: gradeName matches grade
+ok   core 58: grade is a number 1..5
+ok   core 58: gradeName matches grade
+ok   core 59: grade is a number 1..5
+ok   core 59: gradeName matches grade
+ok   core 60: grade is a number 1..5
+ok   core 60: gradeName matches grade
+ok   core 61: grade is a number 1..5
+ok   core 61: gradeName matches grade
+ok   core 62: grade is a number 1..5
+ok   core 62: gradeName matches grade
+ok   core 63: grade is a number 1..5
+ok   core 63: gradeName matches grade
+ok   core 64: grade is a number 1..5
+ok   core 64: gradeName matches grade
+ok   core 65: grade is a number 1..5
+ok   core 65: gradeName matches grade
+ok   core 66: grade is a number 1..5
+ok   core 66: gradeName matches grade
+ok   core 67: grade is a number 1..5
+ok   core 67: gradeName matches grade
+ok   core 68: grade is a number 1..5
+ok   core 68: gradeName matches grade
+ok   core 69: grade is a number 1..5
+ok   core 69: gradeName matches grade
+ok   core 70: grade is a number 1..5
+ok   core 70: gradeName matches grade
+ok   core 71: grade is a number 1..5
+ok   core 71: gradeName matches grade
+ok   core 72: grade is a number 1..5
+ok   core 72: gradeName matches grade
+ok   core 73: grade is a number 1..5
+ok   core 73: gradeName matches grade
+ok   core 74: grade is a number 1..5
+ok   core 74: gradeName matches grade
+ok   core 75: grade is a number 1..5
+ok   core 75: gradeName matches grade
+ok   core 76: grade is a number 1..5
+ok   core 76: gradeName matches grade
+ok   core 77: grade is a number 1..5
+ok   core 77: gradeName matches grade
+ok   core 78: grade is a number 1..5
+ok   core 78: gradeName matches grade
+ok   core 79: grade is a number 1..5
+ok   core 79: gradeName matches grade
+ok   core 80: grade is a number 1..5
+ok   core 80: gradeName matches grade
+ok   core 81: grade is a number 1..5
+ok   core 81: gradeName matches grade
+ok   core 82: grade is a number 1..5
+ok   core 82: gradeName matches grade
+ok   core 83: grade is a number 1..5
+ok   core 83: gradeName matches grade
+ok   core 84: grade is a number 1..5
+ok   core 84: gradeName matches grade
+ok   core 85: grade is a number 1..5
+ok   core 85: gradeName matches grade
+ok   core 86: grade is a number 1..5
+ok   core 86: gradeName matches grade
+ok   core 87: grade is a number 1..5
+ok   core 87: gradeName matches grade
+ok   core 88: grade is a number 1..5
+ok   core 88: gradeName matches grade
+ok   core 89: grade is a number 1..5
+ok   core 89: gradeName matches grade
+ok   core 90: grade is a number 1..5
+ok   core 90: gradeName matches grade
+ok   core 91: grade is a number 1..5
+ok   core 91: gradeName matches grade
+ok   core 92: grade is a number 1..5
+ok   core 92: gradeName matches grade
+ok   core 93: grade is a number 1..5
+ok   core 93: gradeName matches grade
+ok   core 94: grade is a number 1..5
+ok   core 94: gradeName matches grade
+ok   core 95: grade is a number 1..5
+ok   core 95: gradeName matches grade
+ok   core 96: grade is a number 1..5
+ok   core 96: gradeName matches grade
+ok   core 97: grade is a number 1..5
+ok   core 97: gradeName matches grade
+ok   core 98: grade is a number 1..5
+ok   core 98: gradeName matches grade
+ok   core 99: grade is a number 1..5
+ok   core 99: gradeName matches grade
+ok   core 100: grade is a number 1..5
+ok   core 100: gradeName matches grade
+ok   core 101: grade is a number 1..5
+ok   core 101: gradeName matches grade
+ok   core 102: grade is a number 1..5
+ok   core 102: gradeName matches grade
+ok   core 103: grade is a number 1..5
+ok   core 103: gradeName matches grade
+ok   core 104: grade is a number 1..5
+ok   core 104: gradeName matches grade
+ok   core 105: grade is a number 1..5
+ok   core 105: gradeName matches grade
+ok   core 106: grade is a number 1..5
+ok   core 106: gradeName matches grade
+ok   core 107: grade is a number 1..5
+ok   core 107: gradeName matches grade
+ok   core 108: grade is a number 1..5
+ok   core 108: gradeName matches grade
+ok   core 109: grade is a number 1..5
+ok   core 109: gradeName matches grade
+ok   core 110: grade is a number 1..5
+ok   core 110: gradeName matches grade
+ok   core 111: grade is a number 1..5
+ok   core 111: gradeName matches grade
+ok   core 112: grade is a number 1..5
+ok   core 112: gradeName matches grade
+ok   core 113: grade is a number 1..5
+ok   core 113: gradeName matches grade
+ok   core 114: grade is a number 1..5
+ok   core 114: gradeName matches grade
+ok   core 115: grade is a number 1..5
+ok   core 115: gradeName matches grade
+ok   core 116: grade is a number 1..5
+ok   core 116: gradeName matches grade
+ok   core 117: grade is a number 1..5
+ok   core 117: gradeName matches grade
+ok   core 118: grade is a number 1..5
+ok   core 118: gradeName matches grade
+ok   core 119: grade is a number 1..5
+ok   core 119: gradeName matches grade
+ok   core 120: grade is a number 1..5
+ok   core 120: gradeName matches grade
+ok   core 121: grade is a number 1..5
+ok   core 121: gradeName matches grade
+ok   core 122: grade is a number 1..5
+ok   core 122: gradeName matches grade
+ok   core 123: grade is a number 1..5
+ok   core 123: gradeName matches grade
+ok   core 124: grade is a number 1..5
+ok   core 124: gradeName matches grade
+ok   core 125: grade is a number 1..5
+ok   core 125: gradeName matches grade
+ok   core 126: grade is a number 1..5
+ok   core 126: gradeName matches grade
+ok   core 127: grade is a number 1..5
+ok   core 127: gradeName matches grade
+ok   core 128: grade is a number 1..5
+ok   core 128: gradeName matches grade
+ok   core 129: grade is a number 1..5
+ok   core 129: gradeName matches grade
+ok   core 130: grade is a number 1..5
+ok   core 130: gradeName matches grade
+ok   core 131: grade is a number 1..5
+ok   core 131: gradeName matches grade
+ok   core 132: grade is a number 1..5
+ok   core 132: gradeName matches grade
+ok   core 133: grade is a number 1..5
+ok   core 133: gradeName matches grade
+ok   core 134: grade is a number 1..5
+ok   core 134: gradeName matches grade
+ok   core 135: grade is a number 1..5
+ok   core 135: gradeName matches grade
+ok   core 136: grade is a number 1..5
+ok   core 136: gradeName matches grade
+ok   core 137: grade is a number 1..5
+ok   core 137: gradeName matches grade
+ok   core 138: grade is a number 1..5
+ok   core 138: gradeName matches grade
+ok   core 139: grade is a number 1..5
+ok   core 139: gradeName matches grade
+ok   core 140: grade is a number 1..5
+ok   core 140: gradeName matches grade
+ok   core 141: grade is a number 1..5
+ok   core 141: gradeName matches grade
+ok   core 142: grade is a number 1..5
+ok   core 142: gradeName matches grade
+ok   core 143: grade is a number 1..5
+ok   core 143: gradeName matches grade
+ok   core 144: grade is a number 1..5
+ok   core 144: gradeName matches grade
+ok   core 145: grade is a number 1..5
+ok   core 145: gradeName matches grade
+ok   core 146: grade is a number 1..5
+ok   core 146: gradeName matches grade
+ok   core 147: grade is a number 1..5
+ok   core 147: gradeName matches grade
+ok   core 148: grade is a number 1..5
+ok   core 148: gradeName matches grade
+ok   core 149: grade is a number 1..5
+ok   core 149: gradeName matches grade
+ok   core 150: grade is a number 1..5
+ok   core 150: gradeName matches grade
+ok   core 151: grade is a number 1..5
+ok   core 151: gradeName matches grade
+ok   core 152: grade is a number 1..5
+ok   core 152: gradeName matches grade
+ok   core 153: grade is a number 1..5
+ok   core 153: gradeName matches grade
+ok   core 154: grade is a number 1..5
+ok   core 154: gradeName matches grade
+ok   core 155: grade is a number 1..5
+ok   core 155: gradeName matches grade
+ok   core 156: grade is a number 1..5
+ok   core 156: gradeName matches grade
+ok   core 157: grade is a number 1..5
+ok   core 157: gradeName matches grade
+ok   core 158: grade is a number 1..5
+ok   core 158: gradeName matches grade
+ok   core 159: grade is a number 1..5
+ok   core 159: gradeName matches grade
+ok   core 160: grade is a number 1..5
+ok   core 160: gradeName matches grade
+ok   core 161: grade is a number 1..5
+ok   core 161: gradeName matches grade
+ok   core 162: grade is a number 1..5
+ok   core 162: gradeName matches grade
+ok   core 163: grade is a number 1..5
+ok   core 163: gradeName matches grade
+ok   core 164: grade is a number 1..5
+ok   core 164: gradeName matches grade
+ok   core 165: grade is a number 1..5
+ok   core 165: gradeName matches grade
+ok   core 166: grade is a number 1..5
+ok   core 166: gradeName matches grade
+ok   core 167: grade is a number 1..5
+ok   core 167: gradeName matches grade
+ok   core 168: grade is a number 1..5
+ok   core 168: gradeName matches grade
+ok   core 169: grade is a number 1..5
+ok   core 169: gradeName matches grade
+ok   core 170: grade is a number 1..5
+ok   core 170: gradeName matches grade
+ok   core 171: grade is a number 1..5
+ok   core 171: gradeName matches grade
+ok   core 172: grade is a number 1..5
+ok   core 172: gradeName matches grade
+ok   core 173: grade is a number 1..5
+ok   core 173: gradeName matches grade
+ok   core 174: grade is a number 1..5
+ok   core 174: gradeName matches grade
+ok   core 175: grade is a number 1..5
+ok   core 175: gradeName matches grade
+ok   core 176: grade is a number 1..5
+ok   core 176: gradeName matches grade
+ok   core 177: grade is a number 1..5
+ok   core 177: gradeName matches grade
+ok   core 178: grade is a number 1..5
+ok   core 178: gradeName matches grade
+ok   core 179: grade is a number 1..5
+ok   core 179: gradeName matches grade
+ok   core 180: grade is a number 1..5
+ok   core 180: gradeName matches grade
+ok   core 181: grade is a number 1..5
+ok   core 181: gradeName matches grade
+ok   core 182: grade is a number 1..5
+ok   core 182: gradeName matches grade
+ok   core 183: grade is a number 1..5
+ok   core 183: gradeName matches grade
+ok   core 184: grade is a number 1..5
+ok   core 184: gradeName matches grade
+ok   core 185: grade is a number 1..5
+ok   core 185: gradeName matches grade
+ok   core 186: grade is a number 1..5
+ok   core 186: gradeName matches grade
+ok   core 187: grade is a number 1..5
+ok   core 187: gradeName matches grade
+ok   core 188: grade is a number 1..5
+ok   core 188: gradeName matches grade
+ok   core 189: grade is a number 1..5
+ok   core 189: gradeName matches grade
+ok   core 190: grade is a number 1..5
+ok   core 190: gradeName matches grade
+ok   core 191: grade is a number 1..5
+ok   core 191: gradeName matches grade
+ok   core 192: grade is a number 1..5
+ok   core 192: gradeName matches grade
+ok   core 193: grade is a number 1..5
+ok   core 193: gradeName matches grade
+ok   core 194: grade is a number 1..5
+ok   core 194: gradeName matches grade
+ok   core 195: grade is a number 1..5
+ok   core 195: gradeName matches grade
+ok   core 196: grade is a number 1..5
+ok   core 196: gradeName matches grade
+ok   core 197: grade is a number 1..5
+ok   core 197: gradeName matches grade
+ok   core 198: grade is a number 1..5
+ok   core 198: gradeName matches grade
+ok   core 199: grade is a number 1..5
+ok   core 199: gradeName matches grade
+ok   core 200: grade is a number 1..5
+ok   core 200: gradeName matches grade
+ok   explicit core has a name
+ok   explicit core label names tier and grade
+ok   explicit core keeps its kind
+FAIL a roll of 1.5 is refused nil
+ok   oddsOneIn(1) is total/weight
+ok   oddsOneIn(5) is total/weight
+mining spec: 407 passed, 1 failed
+
+/tmp/tmppt0wietb/spec.luau:36: mining spec failed
+stacktrace:
+[C] function error
+/tmp/tmppt0wietb/spec.luau:36
+
+
+======================================================================
+FAIL: test_mining_is_the_recovered_file (scripts.test.test_module_contract.ModuleContract.test_mining_is_the_recovered_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_module_contract.py", line 111, in test_mining_is_the_recovered_file
+    self.assertIn(fragment_rule, shipped, "src/shared/Mining.luau must keep the PASS 301 fragment rule")
+AssertionError: b'-- PASS 301: WHAT A CORE PAYS IN FRAGMENTS, BY GRADE. Grade I pays 1 and grade II pays 2; a grade never pays\n-- less than the grade below it, so III, IV and V hold at 2 until the board sets them. One row per grade name.\nMining.FRAGMENTS = { I = 1, II = 2, III = 2, IV = 2, V = 2 }\n\nfunction Mining.fragments(gradeName: string): number\n\treturn Mining.FRAGMENTS[gradeName] or 1\nend\n\n' not found in b'-- ReplicatedStorage/Shared/Mining  [ModuleScript]  enabled=True\n--!strict\n-- Deterministic mining math. Pure Luau: no Roblox globals, so it can be tested alone.\n-- Hit-based, as the vision says. A node breaks after N swings by one player.\n\nlocal Config = require(script.Parent.Config)\n\nlocal Mining = {}\n\nlocal function pick(weights: { number }, roll: number): number\n\tassert(roll >= 0 and roll < 1, \'roll must be in [0, 1)\')\n\tlocal total = 0\n\t-- Pass 51 round 08: malformed weight entries must not error the weighted pick.\n\tfor _, w in ipairs(weights) do\n\t\tif type(w) == "number" and w == w and math.abs(w) ~= math.huge then\n\t\t\ttotal += w\n\t\tend\n\tend\n\tlocal threshold = roll * total\n\tlocal running = 0\n\tfor index, w in ipairs(weights) do\n\t\tif type(w) == "number" and w == w and math.abs(w) ~= math.huge then\n\t\t\trunning += w\n\t\t\tif threshold < running then return index end\n\t\tend\n\tend\n\treturn #weights\nend\n\n-- Pass 24 round 17: a non-finite or out-of-range roll must fall back to 0 instead of failing the pick assert.\nlocal function safeRoll(roll: number): number\n\t-- Pass 30 round 06: a non-number, non-string roll must not be passed to tonumber.\n\tif type(roll) ~= "number" and type(roll) ~= "string" then\n\t\troll = 0\n\tend\n\tlocal r = tonumber(roll)\n\tif not r or r ~= r or math.abs(r) == math.huge or r < 0 or r >= 1 then\n\t\treturn 0\n\tend\n\treturn r\nend\n\nfunction Mining.rollTier(roll: number): number\n\t-- Pass 48 round 03: a non-table or empty tierWeights must not error the weighted pick.\n\tif type(Config.tierWeights) ~= "table" or #Config.tierWeights < 1 then\n\t\treturn 1\n\tend\n\treturn pick(Config.tierWeights, safeRoll(roll))\nend\n\nfunction Mining.rollGrade(roll: number): number\n\t-- Pass 48 round 04: a non-table or empty gradeWeights must not error the weighted pick.\n\tif type(Config.gradeWeights) ~= "table" or #Config.gradeWeights < 1 then\n\t\treturn 1\n\tend\n\treturn pick(Config.gradeWeights, safeRoll(roll))\nend\n\n-- PASS 301: WHAT A CORE PAYS IN FRAGMENTS, BY GRADE. Grade I pays 1 and grade II pays 2; a grade never pays\n-- less than the grade below it, so III, IV and V hold at 2 until the board sets them. One row per grade name.\nMining.FRAGMENTS = { I = 1, II = 2, III = 2, IV = 2, V = 2 }\n\nfunction Mining.fragments(gradeName: string): number\n\t-- Pass 27 round 1: a non-string grade name must not index FRAGMENTS with a NaN or table key.\n\tif type(gradeName) ~= "string" then\n\t\treturn 1\n\tend\n\treturn Mining.FRAGMENTS[gradeName] or 1\nend\n\nfunction Mining.gradeName(grade: number): string\n\tlocal names = Config.gradeNames\n\t-- Pass 48 round 05: a non-table or empty gradeNames list must not be measured or indexed.\n\tif type(names) ~= "table" or #names < 1 then\n\t\treturn "I"\n\tend\n\t-- Pass 30 round 09: a non-number, non-string grade must not be passed to tonumber.\n\tif type(grade) ~= "number" and type(grade) ~= "string" then\n\t\tgrade = 1\n\tend\n\t-- Pass 24 round 14: a non-number, NaN or infinite grade must not index nil or error math.floor.\n\tlocal n = tonumber(grade)\n\tif not n or n ~= n or math.abs(n) == math.huge then\n\t\tn = 1\n\tend\n\t-- Pass 51 round 10: a non-string grade row must not be returned as a grade name.\n\tlocal index = math.clamp(math.floor(n), 1, #names)\n\tif type(names[index]) ~= "string" then\n\t\tnames[index] = "I"\n\tend\n\treturn names[math.clamp(math.floor(n), 1, #names)]\nend\n\nfunction Mining.coreRoll(roll: number): boolean\n\t-- Pass 30 round 07: a non-number, non-string roll must not be passed to tonumber.\n\tif type(roll) ~= "number" and type(roll) ~= "string" then\n\t\troll = 0\n\tend\n\t-- Pass 24 round 16: a non-finite or out-of-range roll is not a core drop.\n\tlocal r = tonumber(roll)\n\tif not r or r ~= r or math.abs(r) == math.huge or r < 0 or r >= 1 then\n\t\treturn false\n\tend\n\t-- Pass 48 round 06: a non-number, NaN, infinite or out-of-range coreChance must not reach the compare.\n\tif type(Config.coreChance) ~= "number" or Config.coreChance ~= Config.coreChance or math.abs(Config.coreChance) == math.huge or Config.coreChance < 0 or Config.coreChance > 1 then\n\t\treturn false\n\tend\n\treturn r < Config.coreChance\nend\n\nfunction Mining.oddsOneIn(tier: number): number\n\t-- Pass 30 round 08: a non-number, non-string tier must not be passed to tonumber.\n\tif type(tier) ~= "number" and type(tier) ~= "string" then\n\t\ttier = 1\n\tend\n\tlocal n = tonumber(tier)\n\t-- Pass 24 round 15: a non-number, NaN or infinite tier must read as tier 1.\n\tif not n or n ~= n or math.abs(n) == math.huge then\n\t\tn = 1\n\tend\n\t-- Pass 48 round 07: a non-table or empty tierWeights list must not error the odds sum.\n\tif type(Config.tierWeights) ~= "table" or #Config.tierWeights < 1 then\n\t\treturn math.huge\n\tend\n\tlocal total = 0\n\t-- Pass 51 round 09: malformed weight entries must not error the odds sum or compare.\n\tfor _, w in ipairs(Config.tierWeights) do\n\t\tif type(w) == "number" and w == w and math.abs(w) ~= math.huge then\n\t\t\ttotal += w\n\t\tend\n\tend\n\tlocal w = Config.tierWeights[math.clamp(math.floor(n), 1, #Config.tierWeights)]\n\tif type(w) ~= "number" or w ~= w or math.abs(w) == math.huge then\n\t\treturn math.huge\n\tend\n\tif w <= 0 then return math.huge end\n\treturn total / w\nend\n\nfunction Mining.nodeKind(kind: string)\n\t-- Pass 28 round 2: a non-string kind must not index Config.nodes with a NaN or table key.\n\tif type(kind) ~= "string" then\n\t\tassert(false, \'unknown node kind \' .. tostring(kind))\n\tend\n\t-- Pass 48 round 08: a non-table Config.nodes must not be indexed by the kind.\n\tif type(Config.nodes) ~= "table" then\n\t\tassert(false, \'unknown node kind \' .. tostring(kind))\n\tend\n\tlocal def = Config.nodes[kind]\n\t-- Pass 51 round 11: a non-table Config.nodes row must not be returned as a node def.\n\tif type(def) ~= "table" then\n\t\tassert(false, \'unknown node kind \' .. tostring(kind))\n\tend\n\tassert(def, \'unknown node kind \' .. tostring(kind))\n\treturn def\nend\n\nfunction Mining.makeCore(kind: string, rTier: number, rGrade: number)\n\tlocal tier = Mining.rollTier(rTier)\n\tlocal grade = Mining.rollGrade(rGrade)\n\treturn {\n\t\ttier = tier,\n\t\tgrade = grade,\n\t\tgradeName = Mining.gradeName(grade),\n\t\tlabel = \'Tier \' .. tier .. \' core (\' .. Mining.gradeName(grade) .. \')\',\n\t\tfromKind = kind,\n\t}\nend\n\nreturn Mining\n' : src/shared/Mining.luau must keep the PASS 301 fragment rule
+
+======================================================================
+FAIL: test_nodes_adopts_and_never_destroys (scripts.test.test_module_contract.ModuleContract.test_nodes_adopts_and_never_destroys)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_module_contract.py", line 131, in test_nodes_adopts_and_never_destroys
+    out = self._run(BETA, BETA / "tests" / "nodes.spec.luau")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_module_contract.py", line 94, in _run
+    self.assertEqual(result.returncode, 0, f"{spec.name} failed:\n{result.stdout}\n{result.stderr}")
+AssertionError: 1 != 0 : nodes.spec.luau failed:
+FAIL build returns 3 children got 0
+FAIL build returns the count as the second value got 0
+FAIL the children are the folder's own 
+ok   nothing was destroyed
+ok   the folder still has its 3 children
+ok   no folder gives an empty list
+ok   no folder gives a count of 0
+ok   no folder, nothing destroyed
+nodes spec: 5 passed, 3 failed
+
+/workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/tests/nodes.spec.luau:52: nodes spec failed
+stacktrace:
+[C] function error
+/workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/tests/nodes.spec.luau:52
+
+
+----------------------------------------------------------------------
+Ran 244 tests in 0.366s
+
+FAILED (failures=6, skipped=122)

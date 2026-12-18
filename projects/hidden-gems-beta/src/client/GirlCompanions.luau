@@ -191,6 +191,46 @@ local function makeCard(slot, girl)
 	backShadowRight.BorderSizePixel = 0
 	backShadowRight.ZIndex = 0
 	backShadowRight.Parent = backShadow
+	local backShadowCornerTopLeft = Instance.new("Frame")
+	backShadowCornerTopLeft.Name = "Back shadow corner top left"
+	backShadowCornerTopLeft.AnchorPoint = Vector2.new(0.5, 0.5)
+	backShadowCornerTopLeft.Position = UDim2.fromScale(0.08, 0.08)
+	backShadowCornerTopLeft.Size = UDim2.fromScale(0.03, 0.03)
+	backShadowCornerTopLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backShadowCornerTopLeft.BackgroundTransparency = 0.85
+	backShadowCornerTopLeft.BorderSizePixel = 0
+	backShadowCornerTopLeft.ZIndex = 0
+	backShadowCornerTopLeft.Parent = backShadow
+	local backShadowCornerTopRight = Instance.new("Frame")
+	backShadowCornerTopRight.Name = "Back shadow corner top right"
+	backShadowCornerTopRight.AnchorPoint = Vector2.new(0.5, 0.5)
+	backShadowCornerTopRight.Position = UDim2.fromScale(0.89, 0.08)
+	backShadowCornerTopRight.Size = UDim2.fromScale(0.03, 0.03)
+	backShadowCornerTopRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backShadowCornerTopRight.BackgroundTransparency = 0.85
+	backShadowCornerTopRight.BorderSizePixel = 0
+	backShadowCornerTopRight.ZIndex = 0
+	backShadowCornerTopRight.Parent = backShadow
+	local backShadowCornerBottomLeft = Instance.new("Frame")
+	backShadowCornerBottomLeft.Name = "Back shadow corner bottom left"
+	backShadowCornerBottomLeft.AnchorPoint = Vector2.new(0.5, 0.5)
+	backShadowCornerBottomLeft.Position = UDim2.fromScale(0.08, 0.91)
+	backShadowCornerBottomLeft.Size = UDim2.fromScale(0.03, 0.03)
+	backShadowCornerBottomLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backShadowCornerBottomLeft.BackgroundTransparency = 0.85
+	backShadowCornerBottomLeft.BorderSizePixel = 0
+	backShadowCornerBottomLeft.ZIndex = 0
+	backShadowCornerBottomLeft.Parent = backShadow
+	local backShadowCornerBottomRight = Instance.new("Frame")
+	backShadowCornerBottomRight.Name = "Back shadow corner bottom right"
+	backShadowCornerBottomRight.AnchorPoint = Vector2.new(0.5, 0.5)
+	backShadowCornerBottomRight.Position = UDim2.fromScale(0.89, 0.91)
+	backShadowCornerBottomRight.Size = UDim2.fromScale(0.03, 0.03)
+	backShadowCornerBottomRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backShadowCornerBottomRight.BackgroundTransparency = 0.85
+	backShadowCornerBottomRight.BorderSizePixel = 0
+	backShadowCornerBottomRight.ZIndex = 0
+	backShadowCornerBottomRight.Parent = backShadow
 	local backDrop = Instance.new("Frame")
 	backDrop.Name = "Back drop"
 	backDrop.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -247,6 +287,26 @@ local function makeCard(slot, girl)
 		dropCorner.ZIndex = 0
 		dropCorner.Parent = backDrop
 	end
+	local backDropSideLeft = Instance.new("Frame")
+	backDropSideLeft.Name = "Back drop side rail left"
+	backDropSideLeft.AnchorPoint = Vector2.new(0.5, 0.5)
+	backDropSideLeft.Position = UDim2.fromScale(0.066, 0.5)
+	backDropSideLeft.Size = UDim2.fromScale(0.012, 0.78)
+	backDropSideLeft.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backDropSideLeft.BackgroundTransparency = 0.85
+	backDropSideLeft.BorderSizePixel = 0
+	backDropSideLeft.ZIndex = 0
+	backDropSideLeft.Parent = backDrop
+	local backDropSideRight = Instance.new("Frame")
+	backDropSideRight.Name = "Back drop side rail right"
+	backDropSideRight.AnchorPoint = Vector2.new(0.5, 0.5)
+	backDropSideRight.Position = UDim2.fromScale(0.934, 0.5)
+	backDropSideRight.Size = UDim2.fromScale(0.012, 0.78)
+	backDropSideRight.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backDropSideRight.BackgroundTransparency = 0.85
+	backDropSideRight.BorderSizePixel = 0
+	backDropSideRight.ZIndex = 0
+	backDropSideRight.Parent = backDrop
 	local back = Instance.new("Frame")
 	back.Name = "Card back"
 	back.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -422,6 +482,26 @@ local function makeCard(slot, girl)
 	backMedallionFoot.BorderSizePixel = 0
 	backMedallionFoot.ZIndex = 1
 	backMedallionFoot.Parent = backMedallion
+	local backMedallionSideLeft = Instance.new("Frame")
+	backMedallionSideLeft.Name = "Back medallion side rail left"
+	backMedallionSideLeft.AnchorPoint = Vector2.new(0.5, 0.5)
+	backMedallionSideLeft.Position = UDim2.fromScale(0.35, 0.5)
+	backMedallionSideLeft.Size = UDim2.fromScale(0.02, 0.64)
+	backMedallionSideLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backMedallionSideLeft.BackgroundTransparency = 0.55
+	backMedallionSideLeft.BorderSizePixel = 0
+	backMedallionSideLeft.ZIndex = 1
+	backMedallionSideLeft.Parent = backMedallion
+	local backMedallionSideRight = Instance.new("Frame")
+	backMedallionSideRight.Name = "Back medallion side rail right"
+	backMedallionSideRight.AnchorPoint = Vector2.new(0.5, 0.5)
+	backMedallionSideRight.Position = UDim2.fromScale(0.63, 0.5)
+	backMedallionSideRight.Size = UDim2.fromScale(0.02, 0.64)
+	backMedallionSideRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backMedallionSideRight.BackgroundTransparency = 0.55
+	backMedallionSideRight.BorderSizePixel = 0
+	backMedallionSideRight.ZIndex = 1
+	backMedallionSideRight.Parent = backMedallion
 	for _, bracket in ipairs({
 		{ 0.06, 0.08, 0.10, 0.012 }, { 0.06, 0.08, 0.012, 0.06 },
 		{ 0.84, 0.08, 0.10, 0.012 }, { 0.938, 0.08, 0.012, 0.06 },
@@ -465,10 +545,13 @@ end
 -- PASS 201: BEHIND THE SHOULDER, NOT IN FRONT OF THE FACE. `-Z` is the way the body looks, so three offsets at
 -- `-4.4` and further out put the lead card straight over the face from any front view. They trail now: right, a
 -- little high, and behind.
+-- pass 30 Play walk-around fix kept: the lead Mica card sat at (3.2, 3.4, 4.4) and covered the FOLLOW THE
+-- BEAMS board at spawn. It sits further right and lower now; pass 31 lowers the other two cards too; cards stay on.
+-- pass 31: lower the floating cards clear of the town beam board at spawn
 local OFFSETS = {
-	[1] = CFrame.new(3.2, 3.4, 4.4),
-	[2] = CFrame.new(4.4, 2.9, 6.6),
-	[3] = CFrame.new(5.6, 2.5, 8.2),
+	[1] = CFrame.new(5.6, 1.2, 4.4),
+	[2] = CFrame.new(5.0, 0.7, 6.6),
+	[3] = CFrame.new(6.2, 0.5, 8.2),
 }
 
 local function rebuildCards()

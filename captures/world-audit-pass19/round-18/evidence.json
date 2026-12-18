@@ -1,0 +1,10 @@
+{
+ "pass": 19,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "2117eba6b",
+ "test": "scripts/test/test_world_pass19_round18.py",
+ "fix": {
+  "DeepGates.travel Guarded player but not promptName before indexing ROUTES, so a non-string prompt name could error the route lookup.": "DeepGates.travel Returns unless promptName is a string before the route lookup."
+ }
+}

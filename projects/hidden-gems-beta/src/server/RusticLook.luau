@@ -170,7 +170,7 @@ end
 
 -- ------------------------------------------------------------------ 1. repaint
 local function classify(p)
-	if typeof(p) ~= "Instance" then
+	if typeof(p) ~= "Instance" or not p:IsA("BasePart") then
 		return P.stoneGrey, M.Slate
 	end
 	local n = string.lower(p.Name)
@@ -403,6 +403,9 @@ function Look.LocalAtmosphere()
 end
 
 local function flicker(p, light, base, speed, phase)
+	if typeof(light) ~= "Instance" then
+		return
+	end
 	if type(base) ~= "number" or base ~= base or math.abs(base) == math.huge then
 		base = 1
 	end
@@ -430,7 +433,7 @@ function Look.flickerStart()
 		end
 		local t = os.clock() - t0
 		for _, l in ipairs(lights) do
-			if type(l) ~= "table" or not l.light or not l.light.Parent then
+			if type(l) ~= "table" or typeof(l.light) ~= "Instance" or not l.light.Parent then
 				continue
 			end
 			l.light.Brightness = l.base * (0.86 + 0.14 * math.sin(t * l.speed + l.phase))
@@ -445,6 +448,9 @@ local function lanternAt(cf, parent, big)
 	part("Lantern hook", cf * CFrame.new(0, 6.2, 1.9), Vector3.new(0.14, 0.9, 0.14), P.rust, M.CorrodedMetal, wood)
 	part("Lantern cage", cf * CFrame.new(0, 5.45, 1.9), Vector3.new(0.9, 1.15, 0.9), P.rust, M.CorrodedMetal, wood)
 	local pane = part("Lantern pane", cf * CFrame.new(0, 5.45, 1.9), Vector3.new(0.5, 0.7, 0.5), P.glass, M.Glass, wood)
+	if not pane then
+		return post
+	end
 	local light = Instance.new("PointLight")
 	light.Color = P.flame
 	light.Brightness = big and 1.15 or 1.15
@@ -457,11 +463,20 @@ local function lanternAt(cf, parent, big)
 end
 
 local function brazierAt(cf, parent)
+	if typeof(cf) ~= "CFrame" or typeof(parent) ~= "Instance" then
+		return nil
+	end
 	local iron = folder("Braziers", parent)
+	if typeof(iron) ~= "Instance" then
+		return nil
+	end
 	local bowl = part("Brazier bowl", cf * CFrame.new(0, 1.9, 0), Vector3.new(2.2, 1.1, 2.2), P.rust, M.CorrodedMetal, iron)
 	part("Brazier leg", cf * CFrame.new(0.7, 0.9, 0), Vector3.new(0.24, 1.8, 0.24), P.rust, M.CorrodedMetal, iron)
 	part("Brazier leg", cf * CFrame.new(-0.7, 0.9, 0), Vector3.new(0.24, 1.8, 0.24), P.rust, M.CorrodedMetal, iron)
 	local fire = part("Brazier fire", cf * CFrame.new(0, 2.5, 0), Vector3.new(1.5, 0.7, 1.5), P.flame, M.Neon, iron)
+	if not fire then
+		return bowl
+	end
 	local light = Instance.new("PointLight")
 	light.Color = P.flame
 	light.Brightness = 1.15
@@ -569,6 +584,9 @@ end
 
 -- ------------------------------------------------------------------ 3. three heights
 local function strap(cf, parent)
+	if typeof(cf) ~= "CFrame" or typeof(parent) ~= "Instance" then
+		return
+	end
 	part("Iron strap", cf, Vector3.new(1.4, 0.18, 1.4), P.rust, M.CorrodedMetal, parent)
 end
 
@@ -580,6 +598,9 @@ local function deck(cf, size, parent)
 	end
 	local heights = folder("Walkways", parent)
 	local top = part("Timber deck", cf, size, P.timberMid, M.WoodPlanks, heights)
+	if not top then
+		return false
+	end
 	top.CanCollide = true
 	top.CanQuery = true
 	local halfX, halfZ = size.X / 2 - 1, size.Z / 2 - 1
@@ -588,8 +609,10 @@ local function deck(cf, size, parent)
 			local px, pz = cf.X + sx * halfX, cf.Z + sz * halfZ
 			local y = groundAt(px, pz, cf.Y) or (cf.Y - 9)
 			local height = math.max(cf.Y - size.Y / 2 - y, 1)
-			local post = part("Deck post", CFrame.new(px, y + height / 2, pz), Vector3.new(0.7, height, 0.7), P.timberDark, M.WoodPlanks, heights)
-		post.CanCollide = true
+			local post = 			local post = part("Deck post", CFrame.new(px, y + height / 2, pz), Vector3.new(0.7, height, 0.7), P.timberDark, M.WoodPlanks, heights)
+		if post then
+			post.CanCollide = true
+		end
 			strap(CFrame.new(px, cf.Y - size.Y / 2 - 1.2, pz), heights)
 			-- knee brace, slanted in to the post
 			part("Deck brace", CFrame.new(px - sx * 1.6, cf.Y - 2.2, pz) * CFrame.Angles(0, 0, sx * 0.6), Vector3.new(0.4, 3.2, 0.4), P.timberDark, M.WoodPlanks, heights)
@@ -598,24 +621,35 @@ local function deck(cf, size, parent)
 	-- rail on the open edges
 	for _, sx in ipairs({ -1, 1 }) do
 		local rail = part("Deck rail", cf * CFrame.new(sx * (size.X / 2 - 0.2), size.Y / 2 + 1.8, 0), Vector3.new(0.3, 0.3, size.Z - 1), P.timberDark, M.WoodPlanks, heights)
-		rail.CanCollide = true
+		if rail then
+			rail.CanCollide = true
+		end
 	end
 	stats.props += 1
 	return true
 end
 
 local function stair(fromCf, steps, rise, run, parent)
+	if typeof(fromCf) ~= "CFrame" or type(steps) ~= "number" or steps ~= steps or math.abs(steps) == math.huge or type(rise) ~= "number" or rise ~= rise or math.abs(rise) == math.huge or type(run) ~= "number" or run ~= run or math.abs(run) == math.huge or typeof(parent) ~= "Instance" then
+		return 0
+	end
 	local made = 0
 	for i = 1, steps do
 		local cf = fromCf * CFrame.new(0, rise * i, run * i)
 		local step = part("Timber step", cf, Vector3.new(7, 0.5, math.abs(run) + 0.6), P.timberMid, M.WoodPlanks, parent)
-		step.CanCollide = true
-		step.CanQuery = true
+		if step then
+			step.CanCollide = true
+			step.CanQuery = true
+		end
 		if i % 3 == 0 then
 			local sp = part("Step post", cf * CFrame.new(3.2, 1.8, 0), Vector3.new(0.4, 3.6, 0.4), P.timberDark, M.WoodPlanks, parent)
-			sp.CanCollide = true
+			if sp then
+				sp.CanCollide = true
+			end
 			local sr = part("Step rail", cf * CFrame.new(3.2, 3.4, 0), Vector3.new(0.3, 0.3, math.abs(run) * 3), P.timberDark, M.WoodPlanks, parent)
-			sr.CanCollide = true
+			if sr then
+				sr.CanCollide = true
+			end
 		end
 		made += 1
 	end
@@ -624,9 +658,18 @@ local function stair(fromCf, steps, rise, run, parent)
 end
 
 local function ropeBridge(cf, length, parent)
+	if typeof(cf) ~= "CFrame" or type(length) ~= "number" or length ~= length or math.abs(length) == math.huge or typeof(parent) ~= "Instance" then
+		return
+	end
 	local bridge = folder("Rope bridges", parent)
+	if typeof(bridge) ~= "Instance" then
+		return
+	end
 	local deckSize = Vector3.new(6, 0.5, length)
 	local bdeck = part("Bridge deck", cf, deckSize, P.timberMid, M.WoodPlanks, bridge)
+	if not bdeck then
+		return
+	end
 	bdeck.CanCollide = true
 	bdeck.CanQuery = true
 	for i = 0, math.floor(length / 8) do
@@ -710,6 +753,9 @@ local function windlass(x, z, top, parent)
 end
 
 local function scaffold(x, y, z, parent)
+	if type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number" or typeof(parent) ~= "Instance" or x ~= x or y ~= y or z ~= z or math.abs(x) == math.huge or math.abs(y) == math.huge or math.abs(z) == math.huge then
+		return false
+	end
 	local cf = CFrame.new(x, y, z)
 	local g = folder("Scaffold", parent)
 	for _, sx in ipairs({ -1, 1 }) do
@@ -826,6 +872,9 @@ local function cratesAndSacks(x, z, top, parent)
 end
 
 local function mossPatch(x, y, z, sx, sz, parent)
+	if type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number" or type(sx) ~= "number" or type(sz) ~= "number" or typeof(parent) ~= "Instance" or x ~= x or y ~= y or z ~= z or sx ~= sx or sz ~= sz or math.abs(x) == math.huge or math.abs(y) == math.huge or math.abs(z) == math.huge or math.abs(sx) == math.huge or math.abs(sz) == math.huge then
+		return
+	end
 	part("Moss patch", CFrame.new(x, y, z) * CFrame.Angles(0, math.random(-1, 1) * 0.2, 0), Vector3.new(sx, 0.18, sz), P.moss, M.LeafyGrass, parent)
 end
 
@@ -915,6 +964,9 @@ local function sackPile(x, z, top, parent)
 end
 
 local function herbBundle(x, y, z, parent)
+	if type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number" or typeof(parent) ~= "Instance" or x ~= x or y ~= y or z ~= z or math.abs(x) == math.huge or math.abs(y) == math.huge or math.abs(z) == math.huge then
+		return
+	end
 	part("Herb bundle", CFrame.new(x, y, z) * CFrame.Angles(0.2, 0, 0.1), Vector3.new(0.5, 1.6, 0.4), P.moss, M.LeafyGrass, parent)
 	part("Herb tie", CFrame.new(x, y + 0.6, z), Vector3.new(0.24, 0.16, 0.24), P.stoneWarm, M.Fabric, parent)
 end

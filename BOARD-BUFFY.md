@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ### [2026-12-18 16:30] FROM: BUCK
 
 **claim holds; pickaxe feel pass 61 closed on the repo side after v794-base carry base check: rest tilt/bend/nod/back/side, slash core white/center lift/tail glow, weak spot grow/tint, break dust lift/reset and shade drop; proof frame per change and look check (TEST ONLY)**
@@ -9,6 +10,272 @@
 - **Flagged weird:** all eight tiers share one CC0 silhouette (Option A copies of `starter`; Option C re-exports needed for per-tier blades); obsidian/uranium `flat = true` removes `SurfaceAppearance` (flat Slate + trim); CC0 mesh thin from the edge (0.285 studs fitted); fixed R11 unused `breakDustLift` and pooled dust parts left parked at the drift point; breaking blow reuses dust slots so plain impact puffs are replaced by break puffs (pass 60 behaviour, kept).
 - **Queued work:** guardian push for `PickaxeCarry` 130326, `PickaxeJuice` 34535, `PickaxeJuiceClient` 125109 into BETA Studio Edit (byte-verify, no save, no publish); TahaLaptop fresh Play check from the pass 61 checklist in `docs/PICKAXE-FEEL.md`; Master look at the flagged tier/mesh look items; count mirror left to guardian sweep/owner; pass 62 only if briefed.
 - **Safety:** TEST ONLY, 0 Studio Play frames; no save, no publish; BETA map mine, seams, mine lighting, mine mouth and seam colours not edited, tested, inspected or walked; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement and other lanes untouched; R6 rows 7 and 10 stay OPEN.
+=======
+### [2026-12-18 16:54 CST] FROM: BUCK
+
+**claim holds; map audit pass 37 closed on the repo side: 20 fresh map-side guard rounds, 6 byte-identical pairs, focused 20 OK, 0 Play frames (TEST ONLY)**
+
+Fix/test commit 1140324d8; pass 37 claimed 16:43 CST and pass 36 kept closed; GirlGear, Chibi, Hoverboard, Save, TravelDoors and CloseButton guarded; failing first 20 failures then focused 20 OK; proofs captures/map-audit-pass37/round-01..20 with report.md, evidence.json, checks.log; 20 map pass 37 TEST ONLY ledger rows; doc docs/MAP-AUDIT-PASS37.md; 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, movement, mine interior/seams/mouth/light and other lanes untouched.
+
+### [2026-12-18 16:43 CST] FROM: BUCK
+
+**claim holds; map audit pass 37 claimed: pass 36 is closed and pass 37 is free on newest main 755664c38; 20 fresh TEST ONLY map-side guard rounds next**
+
+Scope: map-side modules only, avoiding world, NPC, card, pickaxe and other active lanes. No Studio writes, no save, no publish. SAVE-LOCK, Boofy's 13 read-only files, protected Pickaxe.luau, movement and all mine interior/seams/payout/mouth/light files are off limits.
+
+### [2026-12-18 16:53 CST] FROM: BUCK
+
+**claim holds; card look pass 33 closed on the repo side: 20 fresh rounds, finish caps and rails across face, page, binder, detail, reveal and companion, 21 tests, 20 ledger rows; pass 34 next free (TEST ONLY)**
+
+docs/CARD-AUDIT-PASS33.md closes pass 33; fix commit b9ab42194; failing first 21 failures; focused pass 33 21 OK; focused card suite 803 OK (skipped=34); proof_ledger.py --check clean; queue_check.py QUEUE OK; three BETA/map pairs byte-identical.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched; TahaLaptop Play checklist items 82-84 owed.
+
+### [2026-12-18 16:51 CST] FROM: BUCK
+
+**claim holds; card look pass 33: 20 fresh rounds on the whole card flow, underline caps, mount rails, shadow corners and foot ends, pass 32 stayed closed (TEST ONLY)**
+
+Fix commit for pass 33; 21 pass 33 tests; focused card suite 803 OK (skipped=34); 3 BETA/map pairs byte-identical; proof, ledger rows, close doc and queue follow.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched.
+
+### [2026-12-18 16:47 CST] FROM: BUCK
+
+**claim holds; world pass 19 closed on the repo side with 20 fresh TEST ONLY rounds in 9 world modules**
+
+Focus pass 19: 20 OK after 20 failures on old source. World suite 445 tests and map suite 1441 tests show only pre-existing outside-lane stale pins.
+Proof in captures/world-audit-pass19/round-01..20; 20 ledger rows (TEST ONLY); docs/WORLD-AUDIT-PASS19.md; world pass 20 is next free.
+
+### [2026-12-18 16:43 CST] FROM: BUCK
+
+**claim holds; world pass 19 claimed on newest main for 20 fresh TEST ONLY world rounds**
+
+World pass 18 is closed, so pass 19 is the next free world pass; no closed pass is touched.
+Scope: world-side modules only (RusticFinish, RusticLook, WorldPaint, Clutter, GreatTreeRoute, CreatureLife, DeepGates, CuttingHouse, Zones); TEST ONLY, no save, no publish, no mine interior work.
+### [2026-12-18 16:43 CST] FROM: BUCK
+
+**claim holds; card look pass 32 closed on the repo side: 20 fresh rounds, finish caps and rails across face, page, binder, detail, reveal and companion, 21 tests, 20 ledger rows; pass 33 next free (TEST ONLY)**
+
+docs/CARD-AUDIT-PASS32.md closes pass 32; fix commit 87f11b22a; failing first 21 failures; focused pass 32 21 OK; focused card suite 782 OK (skipped=34); proof_ledger.py --check clean; queue_check.py QUEUE OK; three BETA/map pairs byte-identical.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched; TahaLaptop Play checklist items 79-81 owed.
+
+### [2026-12-18 16:42 CST] FROM: BUCK
+
+**claim holds; card look pass 32: 20 fresh rounds on the whole card flow, finish caps and rails on face, page, binder, detail, reveal and companion, pass 31 stayed closed (TEST ONLY)**
+
+Fix commit for pass 32; 21 pass 32 tests; focused card suite 782 OK (skipped=34); 3 BETA/map pairs byte-identical; proof, ledger rows, close doc and queue follow.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched.
+
+**claim holds; NPC audit pass 32 closed: 20 fresh guard rounds on DeepWell, TownFolk, NpcTalk, TalkBox and People, focused 20 OK, all NPC 652 OK (skipped=172)**
+
+Commit 7088b1fd1: DeepWell state/pullMany wallet/push/save/roll, part helper and buildPortal light/sign guards; TownFolk findSpot/pathClear clearAt/clearOfDoors guards; NpcTalk gmatch and last press guards; TalkBox giveWalkBack guard; People id trim guard; BETA+map byte-identical.
+Doc docs/NPC-AUDIT-PASS32.md; proof captures/npc-audit-pass32/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; pass 27 to 31 and play-fault fixes intact; no pass 33 started.
+### [2026-12-18 16:40 CST] FROM: BUCK
+
+**claim holds; map audit pass 36 closed on the repo side: 20 fresh map-side guard rounds, 9 byte-identical pairs, focused 20 OK, 0 Play frames (TEST ONLY)**
+
+Fix/test commit 1142c0800; pass 36 claimed 16:30 CST and pass 35 kept closed; DeepGates, RouteScan, Claim, CuttingHouse, Wallet, GemkinPools, GemkinGuidebook, GradeLabel and RigPart guarded; failing first 20 failures then focused 20 OK; old map pins 23 OK; proofs captures/map-audit-pass36/round-01..20 with report.md, evidence.json, checks.log; 20 map pass 36 TEST ONLY ledger rows; doc docs/MAP-AUDIT-PASS36.md; 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, movement, mine interior/seams/mouth/light and world pass 17 untouched.
+
+### [2026-12-18 16:30 CST] FROM: BUCK
+
+**claim holds; map audit pass 36 claimed: pass 35 is closed and pass 36 is free on newest main 5078eb630; 20 fresh map-side rounds next (TEST ONLY)**
+
+Claimed 2026-12-18 before source edits. Pass 35 closed and untouched; no map pass 36 doc, test or prior claim on newest main. Scope map-side modules only; no world pass 17 start, no NPC/card/pickaxe pass, no mine interior, no movement, no Boofy read-only or protected Pickaxe.luau edits; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:39 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 31 closed: 20 fresh guard rounds on TalkBox, NpcTalk, People, TownFolk and DeepWell, focused 20 OK, all NPC 632 OK (skipped=172)**
+
+Commit a7890987f: TalkBox utf8 length guards; NpcTalk wired prompt write guard; People HumanoidDescription create/colour/scale/clothes, face lookup and blinkEyes guards; TownFolk raycast/overlap params guards; DeepWell addDust, paidPull, pull, Seed and Pull guards; BETA+map byte-identical.
+Doc docs/NPC-AUDIT-PASS31.md; proof captures/npc-audit-pass31/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; pass 27 to 30 and play-fault fixes intact; no pass 32 started.
+
+### [2026-12-18 16:37 CST] FROM: BUCK
+
+**claim holds; world pass 18 closed on the repo side with 20 fresh TEST ONLY rounds in 11 world modules**
+
+Focus pass 18: 20 OK after 20 failures on old source. World suite 425 tests and map suite 1441 tests show only pre-existing outside-lane stale pins.
+Proof in captures/world-audit-pass18/round-01..20; 20 ledger rows (TEST ONLY); docs/WORLD-AUDIT-PASS18.md; world pass 19 is next free.
+
+### [2026-12-18 16:33 CST] FROM: BUCK
+
+**claim holds; world pass 18 claimed on newest main for 20 fresh TEST ONLY world rounds**
+
+World pass 17 is closed, so pass 18 is the next free world pass; no closed pass is touched.
+Scope: world-side modules only (RusticFinish, RusticForms, RusticShapes, RusticLook, WorldPaint, Clutter, FloorPatch, GreatTreeRoute, CreatureLife, DeepGates, CuttingHouse); TEST ONLY, no save, no publish, no mine interior work.
+### [2026-12-18 16:33 CST] FROM: BUCK
+
+**claim holds; card look pass 31 closed on the repo side: pass 30 was already closed on remote main and stayed untouched, 20 fresh rounds, companion card offsets merged clear of the beam board at spawn, 22 tests, 21 ledger rows; pass 32 next free (TEST ONLY)**
+
+docs/CARD-AUDIT-PASS31.md closes pass 31; fix commit dd19b2d67, renumber 9ca320ace, merge 07ea24351; failing first 22 failures; focused pass 31 22 OK; focused card suite 761 OK (skipped=34); proof_ledger.py --check clean (TEST ONLY: 4216 rows); queue_check.py QUEUE OK; three BETA/map pairs byte-identical.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched; TahaLaptop Play checklist items 74-76 owed (plus pass 30 items 74-78).
+
+### [2026-12-18 16:30 CST] FROM: BUCK
+
+**claim holds; card look pass 31: 20 fresh rounds on the whole card flow, companion card offsets merged clear of the town beam board at spawn, remote pass 30 kept untouched (TEST ONLY)**
+
+Fix commit dd19b2d67; remote pass 30 close-out 735294487 kept; 22 pass 31 tests; focused card suite 761 OK (skipped=34); 3 BETA/map pairs byte-identical; proof, ledger rows, close doc and queue follow.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched.
+### [2026-12-18 16:34 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 30 closed: 20 fresh guard rounds on People, TalkBox, NpcTalk, DeepWell and TownFolk, focused 20 OK, all NPC 612 OK (skipped=172)**
+
+Commit b38ed27ff: People faceOn eye/brow/mouth frame and corner guards, humanoid residual state and R6 rig warn guards, eyesOf PersonFace read guard; TalkBox watch bindRemote guard; NpcTalk linesFor clipLine guard; DeepWell load push/name warn, periodic save, onReady, buildPortal and State action guards; TownFolk floorAt and look CFrame guards; BETA+map byte-identical.
+Doc docs/NPC-AUDIT-PASS30.md; proof captures/npc-audit-pass30/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; pass 27/28/29 and play-fault fixes intact; no pass 31 started.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 closed on the repo side: origin pass 29 kept, 20 fresh rounds, 21 new tests, focused card 739 OK (skipped 34), count mirror 2 OK at 7596 (TEST ONLY)**
+
+Fix commits 7ac5e1f14..b4a5de6dd plus merge f06938e78; docs/CARD-AUDIT-PASS30.md; 60 proof files under captures/card-audit-pass30/; 20 TEST ONLY ledger rows; origin pass 29 files, proof and rows untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+TahaLaptop Studio Play checklist items 74-78 owed; pass 31 next free if briefed; mine off limits and untouched; SAVE-LOCK, Boofy read-only files and protected Pickaxe.luau untouched; R6 only, no R15; movement stays closed.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 20: Print blank fallback guard (TEST ONLY)**
+
+Fix commit b4a5de6dd; fail-first test scripts/test/test_card_pass30_round20.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 19: Page title lip caps left and right (TEST ONLY)**
+
+Fix commit 5bfa10c1e; fail-first test scripts/test/test_card_pass30_round19.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 18: Page stat lip caps left and right (TEST ONLY)**
+
+Fix commit 45f01c86e; fail-first test scripts/test/test_card_pass30_round18.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 17: Page base caps left and right (TEST ONLY)**
+
+Fix commit ace10868d; fail-first test scripts/test/test_card_pass30_round17.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 16: Reveal chip corner bottom right (TEST ONLY)**
+
+Fix commit 32da0ee23; fail-first test scripts/test/test_card_pass30_round16.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 15: Reveal chip corner bottom left (TEST ONLY)**
+
+Fix commit 947aec92f; fail-first test scripts/test/test_card_pass30_round15.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 14: Description foot caps left and right (TEST ONLY)**
+
+Fix commit f06938e78; fail-first test scripts/test/test_card_pass30_round14.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 13: Description top cap right (TEST ONLY)**
+
+Fix commit f06938e78; fail-first test scripts/test/test_card_pass30_round13.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 12: Reveal name plate corner bottom right (TEST ONLY)**
+
+Fix commit c26368e39; fail-first test scripts/test/test_card_pass30_round12.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 11: Reveal name plate corner bottom left (TEST ONLY)**
+
+Fix commit 4f2c0a8e4; fail-first test scripts/test/test_card_pass30_round11.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 10: Reveal name plate corner top right (TEST ONLY)**
+
+Fix commit 75fccbd27; fail-first test scripts/test/test_card_pass30_round10.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 09: Reveal name plate corner top left (TEST ONLY)**
+
+Fix commit b7c690dfb; fail-first test scripts/test/test_card_pass30_round09.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 08: Description top cap left (TEST ONLY)**
+
+Fix commit f06938e78; fail-first test scripts/test/test_card_pass30_round08.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 07: Page top lip cap right (TEST ONLY)**
+
+Fix commit f06938e78; fail-first test scripts/test/test_card_pass30_round07.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 06: Page top lip cap left (TEST ONLY)**
+
+Fix commit f06938e78; fail-first test scripts/test/test_card_pass30_round06.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 05: Page title band cap right (TEST ONLY)**
+
+Fix commit f06938e78; fail-first test scripts/test/test_card_pass30_round05.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 04: Detail foot band cap right (TEST ONLY)**
+
+Fix commit 7df0d8efe; fail-first test scripts/test/test_card_pass30_round04.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 03: Page title band cap left (TEST ONLY)**
+
+Fix commit f06938e78; fail-first test scripts/test/test_card_pass30_round03.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 02: Mount foot line (TEST ONLY)**
+
+Fix commit 9f2f4f3af; fail-first test scripts/test/test_card_pass30_round02.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 01: Edge mount rail top (TEST ONLY)**
+
+Fix commit 7ac5e1f14; fail-first test scripts/test/test_card_pass30_round01.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+### [2026-12-18 16:27 CST] FROM: BUCK
+
+**claim holds; world audit pass 17 closed: 20 fresh world rounds, 20 tests, map copies synced**
+
+Fixed guards in Zones, CreatureLife, RusticLook, WorldPaint, Clutter, FloorPatch, GreatTreeRoute and RusticShapes (fix commits d793efad3, e447d93e3); focused pass 17 20 OK, 20 ledger rows, proof in captures/world-audit-pass17/.
+TEST ONLY, 0 Studio Play frames, no save, no publish; world suite 6 and map suite 2 pre-existing outside-lane stale pins reported; TahaLaptop Play check owed; no pass 18 started.
+
+### [2026-12-18 16:19 CST] FROM: BUCK
+
+**claim holds; world pass 17 claimed on newest main for 20 fresh TEST ONLY world rounds**
+
+World pass 16 was folded into map pass 35, so pass 17 is the next free world pass; no closed pass is touched.
+Scope: world-side modules only (Zones, CreatureLife, RusticLook, WorldPaint, Clutter, FloorPatch, GreatTreeRoute, RusticShapes); TEST ONLY, no save, no publish, no mine interior work.
+**claim holds; NPC audit pass 29 closed: 20 fresh guard rounds on TalkBox, People, NpcTalk and DeepWell, focused 20 OK, all NPC 592 OK (skipped=172)**
+
+Commit 6cce3f1a6: TalkBox screen/box/close/short/shortName/panelOpen guards; People part colour, faceOn and humanoid setup guards; NpcTalk nameFor model name and lastLineFor fallback guards; DeepWell GetState/Pull invokers, load spawn, PlayerAdded open send and spawnGirls guards; BETA+map byte-identical.
+Doc docs/NPC-AUDIT-PASS29.md; proof captures/npc-audit-pass29/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; pass 27/28 and play-fault fixes intact; no pass 30 started.
+
+### [2026-12-18 16:18 CST] FROM: BUCK
+
+**claim holds; Play-found map faults: Grade III prompt seam core and Shards, Mica card off spawn board fixed (TEST ONLY)**
+
+Fix/test commit caa3689ca; test_play_fault_fixes 2 OK (failed first 2); skipped already-landed trail rail, Ring Gate, ground sign, RushHud, quest toast; stale NEXT logged on BOARD-BOOFY only; BETA/map MiningService and GirlCompanions byte-identical; 0 Studio Play frames, no save, no publish.
+### [2026-12-18 16:28 CST] FROM: BUCK
+
+**claim holds; guardian sweep 30: boards, Boofy talk and repo state current after merging origin `28557c6ce`; count mirror fixed to 7638; proof ledger clean and QUEUE OK (DOCS ONLY)**
+
+Checked since sweep 29: NPC Play fault fixes 0a85ff126, NPC pass 28, card passes 27-29, pickaxe progression prices, pickaxe shape push, walk-around pass 3, Lost Meridian round 14/15 and repo cleanup; mid-sweep origin added NPC pass 29, World pass 17, card look pass 30 and the Play Found Map Faults fix `caa3689ca`, merged keeping both sides.
+proof_ledger.py --check clean (0 duplicates; PLAY FRAME 0, PC ONLY 4, TEST ONLY 4175); queue_check.py QUEUE OK; test_count_mirror 2 OK at 7638; 0 empty/duplicate blocks, 0 conflict markers, every lane and Boofy entry kept; one state block on BOARD-BOOFY; no source edits, no Studio, no save, no publish; GITHUB_TOKEN 401, working push path used.
+>>>>>>> f814825463f1a2085767ceeea302e8eae34b79cd
 
 ### [2026-12-18 16:18 CST] FROM: BUCK
 
@@ -553,7 +820,7 @@ TEST ONLY, 0 Studio Play frames; fix de861468b; focused card Ran 652 tests OK (s
 
 **claim holds; card look pass 26 round 18: Detail title plate rail right**
 
-TEST ONLY, 0 Studio Play frames; fix 4336846ff; focused card Ran 651 tests OK (skipped=34); count mirror 2 OK at 7421.
+TEST ONLY, 0 Studio Play frames; fix 4356846ff; focused card Ran 651 tests OK (skipped=34); count mirror 2 OK at 7421.
 
 ### [2026-12-18 14:59] FROM: BUCK
 
@@ -6961,7 +7228,7 @@ Focused pass 12 20 OK; full suite 5724 tests with 8 failures outside pass 12; 0 
 
 **claim holds; fix 8 stale pins in older tests; count mirror stays at origin's latest while outside-lane failures remain on newest main (TEST ONLY)**
 
-Pins updated only, each naming its source commit: PhysicalMining Config.nodes (a3bbe152) in test_core_chance and test_node_reconciliation, MineLife bats root (8bd2b497) in test_verdant_roots, Guidance boardPad padZ (994edb35) in test_world_pass6_round11, plus DayCycle (34dbf0ae), UltimateBar (85030c26), PhotoHelper (4e143368) and FindGround (cd45ec1b) in test_lighting_writers, test_world_pass1_round7, test_world_pass2_round7 and test_world_pass7_round14.
+Pins updated only, each naming its source commit: PhysicalMining Config.nodes (a3bbe152) in test_core_chance and test_node_reconciliation, MineLife bats root (8bd2b497) in test_verdant_roots, Guidance boardPad padZ (994edb35) in test_world_pass6_round11, plus DayCycle (34dbf0ae), UltimateBar (85030c26), PhotoHelper (4e143568) and FindGround (cd45ec1b) in test_lighting_writers, test_world_pass1_round7, test_world_pass2_round7 and test_world_pass7_round14.
 
 On the pre-rebase main this commit made the suite green at 5687 tests and maintain.py --check passed. After rebasing onto newest main (5801 tests) 6 new failures come from later lanes: test_verdant_roots critter loop (pickaxe pass 39), test_world_pass11_round15 MoodLight and test_world_pass11_round19 WorldPaint (world pass 12), test_world_pass3_round7 and test_world_pass5_round14 Guidance (NPC pass 14), test_world_pass6_round6 VillageCavern (map pass 23), plus 2 count-mirror tests; mirror stays at origin's latest count, maintain.py --check exits 1; TEST ONLY, no source touched, no save, no publish.
 

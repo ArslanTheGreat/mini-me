@@ -1,0 +1,10 @@
+{
+ "pass": 18,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "111e91e44",
+ "test": "scripts/test/test_world_pass18_round16.py",
+ "fix": {
+  "CreatureLife.callSound Called model:FindFirstChild straight off any value, so a non-Instance model errored the call sound lookup.": "CreatureLife.callSound Returns nil unless model is an Instance before the child lookup."
+ }
+}

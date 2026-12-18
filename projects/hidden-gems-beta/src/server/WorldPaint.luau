@@ -69,11 +69,17 @@ local function hashOf(p)
 end
 
 local function luma(c)
+	if typeof(c) ~= "Color3" then
+		return 0
+	end
 	return 0.2126 * c.R + 0.7152 * c.G + 0.0722 * c.B
 end
 
 -- Built work: the same family as the look pass, so the new paint matches the town.
 local function classifyBuilt(p)
+	if typeof(p) ~= "Instance" or not p:IsA("BasePart") then
+		return P.stoneGrey, M.Slate
+	end
 	local n = string.lower(p.Name)
 	local size = p.Size
 	local flat = size.Y <= 1.6 and (size.X * size.Z) >= 40
@@ -155,6 +161,9 @@ end
 
 -- Nature: moss, timber greens, warm stone, muted water. Never a pale sheet.
 local function classifyNature(p)
+	if typeof(p) ~= "Instance" or not p:IsA("BasePart") then
+		return P.moss, M.LeafyGrass
+	end
 	local n = string.lower(p.Name)
 	if string.find(n, "water") or string.find(n, "fall") or string.find(n, "stream")
 		or string.find(n, "pool") or string.find(n, "spray") or string.find(n, "mist") then
@@ -190,6 +199,9 @@ end
 
 -- The dark three: keep the gloom. Nothing here goes above a third of full brightness.
 local function classifyDark(p)
+	if typeof(p) ~= "Instance" or not p:IsA("BasePart") then
+		return P.shadow, M.Slate
+	end
 	local n = string.lower(p.Name)
 	if string.find(n, "water") or string.find(n, "pool") then
 		return Color3.fromRGB(46, 62, 62), M.Glass
@@ -216,6 +228,9 @@ local function classifyDark(p)
 end
 
 local function classify(p, mode)
+	if typeof(p) ~= "Instance" or not p:IsA("BasePart") then
+		return P.stoneGrey, M.Slate
+	end
 	if mode == "dark" then
 		return classifyDark(p)
 	elseif mode == "nature" then
@@ -231,6 +246,9 @@ local PALETTE_LIST = {
 	P.water, Color3.fromRGB(112, 142, 132),
 }
 local function inCharacter(d)
+	if typeof(d) ~= "Instance" then
+		return false
+	end
 	local model = d:FindFirstAncestorOfClass("Model")
 	while model do
 		if model:FindFirstChildOfClass("Humanoid") then
@@ -259,10 +277,7 @@ local function modeOfAncestors(d)
 end
 
 local function isPlain(d)
-	if typeof(d) ~= "Instance" then
-		return false
-	end
-	if d:IsA("Terrain") then
+	if typeof(d) ~= "Instance" or not d:IsA("BasePart") or d:IsA("Terrain") then
 		return false
 	end
 	if d.Material == M.Neon then
@@ -290,6 +305,9 @@ local function modeFor(name)
 end
 
 local function paintGroup(group, mode, tag)
+	if typeof(group) ~= "Instance" then
+		return 0, 0, 0, {}
+	end
 	local painted, matched, neon = 0, 0, 0
 	local plainNames = {}
 	for _, d in ipairs(group:GetDescendants()) do
@@ -322,6 +340,9 @@ local function paintGroup(group, mode, tag)
 end
 
 local function runBatch(index, names)
+	if type(names) ~= "table" then
+		return 0
+	end
 	local painted, matched, neon, found, missing = 0, 0, 0, 0, {}
 	for _, name in ipairs(names) do
 		local group = workspace:FindFirstChild(name, true)
