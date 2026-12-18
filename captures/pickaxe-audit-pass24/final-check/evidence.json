@@ -1,0 +1,16 @@
+{
+  "pass": 24,
+  "status": "TEST ONLY",
+  "rounds": 20,
+  "play_frames": 0,
+  "play_claim": false,
+  "focused_pickaxe_suite": "Ran 844 tests ... OK (skipped=223)",
+  "full_suite": "Ran 4811 tests in 84.239s FAILED (failures=4, skipped=1901)",
+  "outside_lane_failures": [
+    "test_count_mirror x2",
+    "test_r6_audit_round12",
+    "test_sprint_wind"
+  ],
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
