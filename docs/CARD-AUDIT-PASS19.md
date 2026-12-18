@@ -93,3 +93,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-11/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass19_round11.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - Back medallion top highlight
+
+- **Fault / gap:** The companion back medallion had a dark core, ring and bar, but no quiet top highlight to give the plate depth at billboard size.
+- **Fix:** Add a static stone Back medallion top highlight inside the medallion at scale 0.5, 0.18 size 0.3 by 0.04, 0.55 light, ZIndex 1. Fix commit `d6d399236`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-12/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round12.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
