@@ -18,7 +18,7 @@ class NpcPass2Round05(unittest.TestCase):
             code = H.code_only(H.text(path))
             self.assertIn("entry.pause", code, path)
             self.assertIn("best < 4", code, path)
-            self.assertIn("MoveTo(root.Position)", code, path)
+            self.assertIn("MoveTo(anchor)", code, path)
         spec = r"""
 ACTIVE_PLAYERS = {
   { Character = { FindFirstChild = function(_, n)

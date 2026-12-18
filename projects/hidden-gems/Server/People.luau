@@ -292,7 +292,7 @@ function People.build(cfg): Model?
 	local head = model:FindFirstChild("Head")
 	local torso = model:FindFirstChild("Torso")
 	local root = model:FindFirstChild("HumanoidRootPart")
-	if root then
+	if root and root:IsA("BasePart") then
 		model.PrimaryPart = root
 	end
 
@@ -450,6 +450,15 @@ function People.stand(model: Model, home: CFrame)
 	if not model or not model:IsA("Model") then
 		return nil
 	end
+	local safeHome = nil
+	if home ~= nil then
+		local ok, look = pcall(function()
+			return home.LookVector
+		end)
+		if ok and look and finite(look.X) and finite(look.Z) and (look.X * look.X + look.Z * look.Z) > 0.000001 then
+			safeHome = home
+		end
+	end
 	local root = model:FindFirstChild("HumanoidRootPart")
 	if root and root:IsA("BasePart") then
 		root.Anchored = true
@@ -490,7 +499,7 @@ function People.stand(model: Model, home: CFrame)
 	end
 	local entry = {
 		model = model,
-		home = home,
+		home = safeHome,
 		root = root,
 		rig = rigOf(model),
 		eyes = eyesOf(model),
@@ -539,14 +548,16 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 	end
 	local MIN_SEGMENT = 0.5
 	local first, second = waypoints[1], waypoints[2]
-	if (second - first).Magnitude < MIN_SEGMENT then
+	local firstGap = (second - first).Magnitude
+	if not finite(firstGap) or (second - first).Magnitude < MIN_SEGMENT then
 		warn("[People] walkLoop refused identical first two waypoints")
 		return nil
 	end
 	for index = 1, #waypoints do
 		local a = waypoints[index]
 		local b = waypoints[index % #waypoints + 1]
-		if (b - a).Magnitude < MIN_SEGMENT then
+		local span = (b - a).Magnitude
+		if not finite(span) or (b - a).Magnitude < MIN_SEGMENT then
 			warn("[People] walkLoop refused a zero-length waypoint segment")
 			return nil
 		end
@@ -799,7 +810,7 @@ RunService.Heartbeat:Connect(function(dt)
 			end
 			if (entry.pause or 0) > 0 then
 				entry.pause = entry.pause - dt
-				entry.humanoid:MoveTo(root.Position)
+				entry.humanoid:MoveTo(anchor)
 				animateWalk(entry, dt, false)
 				turnBody(entry, dt, nearest, best)
 			else
@@ -811,7 +822,7 @@ RunService.Heartbeat:Connect(function(dt)
 			if (entry.rest or 0) > 0 then
 				entry.rest = entry.rest - dt
 				if entry.rest > 0 then
-					entry.humanoid:MoveTo(root.Position)
+					entry.humanoid:MoveTo(anchor)
 					turnBody(entry, dt, nearest, best)
 				else
 					entry.rest = nil
