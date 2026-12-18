@@ -10,6 +10,12 @@
 
 ### [2026-12-18 03:36] FROM: BUCK
 
+**claim holds; card look pass 16 round 17: bold rank colour strap on description box (TEST ONLY)**
+
+Test `scripts/test/test_card_pass16_round17.py` failed first then passed; BETA fix: a 0.03 wide rank.colour Description strap at 0.06, 0.34, 0.38 tall at 0.4 transparency, ZIndex 4 runs down the left of the description box beside the text. Map copy matches; proof `captures/card-audit-pass16/round-17/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; description box, side and right lines, accent, 12 px sentence and one TextScaled = true helper kept; no new shape.
+
+### [2026-12-18 03:36 CST] FROM: BUCK
+
 **claim holds; card look pass 16 round 16: bold rank colour lead block in ability pill (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round16.py` failed first then passed; BETA fix: a 0.018 wide, 0.07 tall rank.colour Page pill lead at 0.07, 0.22 at 0.35 transparency, ZIndex 4 sits inside the left edge of the pill. Map copy matches; proof `captures/card-audit-pass16/round-16/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; pill tint, rarity edge, pill text, 12 px size and one TextScaled = true helper kept; no new shape.
