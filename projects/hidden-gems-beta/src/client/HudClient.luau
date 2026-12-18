@@ -144,6 +144,12 @@ end
 
 -- ---------------------------------------------------------------- bench and well panels
 local function panel(title, lines)
+	if type(title) ~= "string" then
+		title = "Panel"
+	end
+	if type(lines) ~= "table" then
+		lines = {}
+	end
 	local p = Instance.new("Frame")
 	p.Name = "Panel " .. title
 	p.AnchorPoint = Vector2.new(0.5, 0.5)
