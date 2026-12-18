@@ -23,7 +23,8 @@ class UltimateBarFiniteNumbersTest(unittest.TestCase):
         self.assertIn('finiteNumber(tonumber(player:GetAttribute("HG_UltCharge")), 0)', block)
         self.assertIn('finiteNumber(tonumber(player:GetAttribute("HG_UltReadyAt")), 0)', block)
         self.assertNotIn('tonumber(player:GetAttribute("HG_UltCharge")) or 0', block)
-        self.assertIn("seconds = finiteNumber(tonumber(payload.seconds), Ultimate.CINEMATIC)", src)
+        self.assertIn('if type(rawSeconds) ~= "number" and type(rawSeconds) ~= "string" then', src)
+        self.assertIn("seconds = finiteNumber(tonumber(rawSeconds), Ultimate.CINEMATIC)", src)
         self.assertNotIn("seconds = tonumber(payload.seconds) or Ultimate.CINEMATIC", src)
 
     def test_map_copy_matches(self) -> None:

@@ -58,6 +58,12 @@ Tests 2-6 failed on old source and pass; stale pass4 round05 pin updated for raw
 
 19 fresh rounds each failed on old source then passed; all map copies byte-identical; movement pass suite 912 OK (skipped 141).
 R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
+### [2026-12-18 04:15] FROM: BUCK
+
+**claim holds; world pass 12 close: 20 rounds fixed, world stale pins updated, proofs, ledger and doc (TEST ONLY)**
+
+Closed pass 12: 20 fresh TEST ONLY world rounds with real hashes, 20 ledger rows and proof pages; updated world-lane pins for pass 11 r15/r19, pass 1 r7, pass 2 r7 and pass 7 r14.
+Focused pass 12 20 OK; full suite 5724 tests with 8 failures outside pass 12; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-18 04:06] FROM: BUCK
 
@@ -137,7 +143,6 @@ Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save o
 **claim holds; NPC audit pass 14 round 01: People.place reads floorCF.LookVector inside pcall (TEST ONLY)**
 
 Pass 14 claimed; round 1 test fails on old source and passes after the fix. People BETA and map copies stay byte-identical. TEST ONLY, 0 Studio Play frames.
->>>>>>> 570aa228 (NPC pass 14 round 1: People.place reads home LookVector inside pcall (TEST ONLY))
 
 
 ### [2026-12-18 03:56] FROM: BUCK

@@ -20,7 +20,7 @@ class T(unittest.TestCase):
             block = s[s.index("function Paint.start()"):]
             guard = "if started then\n\t\treturn\n\tend"
             self.assertIn(guard, block, str(p))
-            self.assertLess(block.index(guard), block.index('if workspace:GetAttribute("HG_PaintOff") then'), str(p))
+            self.assertLess(block.index(guard), block.index('if workspace:GetAttribute("HG_PaintOff") == true then'), str(p))
             self.assertIn("started = true", block, str(p))
             self.assertGreater(block.index("started = true"), block.index("local plain = Paint.audit()"), str(p))
             self.assertLess(block.index("started = true"), block.index("return Paint"))
