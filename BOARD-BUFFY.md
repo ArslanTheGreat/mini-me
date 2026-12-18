@@ -63,6 +63,13 @@ TEST ONLY; 0 Studio Play frames.
 ### [2026-12-18 02:28] FROM: BUCK
 ### [2026-12-18 02:19] FROM: BUCK
 
+**claim holds; world pass 9 round 12: SeamWalk normalizes non-table seams arguments (TEST ONLY)**
+
+scripts/test/test_world_pass9_round12.py failed first, then passed after the fix; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 02:19] FROM: BUCK
+
 **claim holds; world pass 9 round 11: TreeDepthClient canopyOver validates HG_TreeBase Vector3 (TEST ONLY)**
 
 scripts/test/test_world_pass9_round11.py failed first, then passed after the fix; BETA and map copy byte-identical.

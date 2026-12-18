@@ -95,3 +95,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round11.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: TreeDepthClient HG_TreeBase attribute finite guard in canopyOver; pass 8 never audited tree depth.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - SeamWalk normalizes non-table seams arguments
+
+- **Fault / gap:** SeamWalk.clearance, next and pullOut passed seams straight to ipairs or seams or {}, so a string, number or other non-table argument errored.
+- **Fix:** Each entry point now normalizes a non-table seams argument to an empty table before any read, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round12.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: SeamWalk non-table seams guard in all three entry points; pass 8 never touched SeamWalk.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

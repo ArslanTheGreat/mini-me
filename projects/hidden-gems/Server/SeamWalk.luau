@@ -37,6 +37,9 @@ end
 
 -- How far (x, z) is from the nearest seam, flat. A body at the centre of a seam reads 0.
 function SeamWalk.clearance(x, z, seams)
+	if type(seams) ~= "table" then
+		seams = {}
+	end
 	if not finite(x) or not finite(z) then
 		return 0
 	end
@@ -59,6 +62,9 @@ end
 -- The next point for a body at (px, pz) that wants to move by (wx, wz).
 -- Returns nx, nz, kind, clearance. `kind` is one of: step, slide, away, escape, hold.
 function SeamWalk.next(px, pz, wx, wz, hx, hz, range, seams, clear)
+	if type(seams) ~= "table" then
+		seams = {}
+	end
 	if not finite(px) or not finite(pz) then
 		return 0, 0, "hold", 0
 	end
@@ -133,6 +139,9 @@ end
 -- the pull back into the area, a call hop. Returns nx, nz, clearance. If nothing within reach is clear, the
 -- clearest point found is returned, so a body never jumps further from home for nothing.
 function SeamWalk.pullOut(x, z, hx, hz, range, seams, clear)
+	if type(seams) ~= "table" then
+		seams = {}
+	end
 	if not finite(x) or not finite(z) or not finite(hx) or not finite(hz) or not finite(range) or range <= 0 then
 		return x, z, 0
 	end
