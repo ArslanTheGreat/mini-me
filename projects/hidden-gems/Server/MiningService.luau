@@ -88,6 +88,10 @@ end
 
 function MiningService.takeCores(player, n)
 	local list = MiningService.cores(player)
+	-- Pass 29 round 18: a non-number, non-string count must not be passed to tonumber.
+	if type(n) ~= "number" and type(n) ~= "string" then
+		n = 1
+	end
 	-- Pass 9 round 17: NaN, fractional or non-positive take counts must become one whole core, not an error.
 	local raw = tonumber(n) or 1
 	if not (raw >= 1) then

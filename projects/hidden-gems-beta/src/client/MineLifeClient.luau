@@ -466,6 +466,10 @@ local function startStrike(stage: number)
 		if type(liveHum.Health) == "number" and not (liveHum.Health > 0) then
 			return
 		end
+		-- Pass 29 round 17: a non-number or infinite Health at contact must not send the blow.
+		if type(liveHum.Health) ~= "number" or math.abs(liveHum.Health) == math.huge then
+			return
+		end
 		-- Pass 10 round 10: a body that sits or ragdolls mid-swing does not send the contact blow.
 		if liveHum.Sit == true or liveHum.PlatformStand == true then
 			return
@@ -510,6 +514,11 @@ local function swing()
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 	-- Pass 8 round 6: dead/NaN health and seated/ragdolled input must do nothing before the pattern advances.
 	if not hum or (type(hum.Health) == "number" and not (hum.Health > 0)) then
+		return
+	end
+	-- Pass 29 round 16: a non-number, NaN or infinite Health must not advance the pattern.
+	local liveHealth = hum.Health
+	if type(liveHealth) ~= "number" or liveHealth ~= liveHealth or math.abs(liveHealth) == math.huge then
 		return
 	end
 	if hum.Sit == true or hum.PlatformStand == true then

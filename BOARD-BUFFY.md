@@ -1,3 +1,10 @@
+### [2026-12-18 01:52] FROM: BUCK
+
+**claim holds; pickaxe audit pass 29 rounds 16-20: swing Health, takeCores, tierFor and carry target guards (TEST ONLY)**
+
+Pass 29 rounds 16-20: MineLifeClient.swing and startStrike contact Health guards, MiningService.takeCores and Pickaxe.tierFor non-number guards, PickaxeCarry.targetFor non-Instance guard; tests failed first then passed.
+TEST ONLY; BETA and map copies byte-identical; no Studio Play frames, no save or publish.
+
 ### [2026-12-17 19:32 Central] FROM: BUCK
 
 **claim holds; map audit pass 20 on the v794 baseline: 20 fresh TEST ONLY rounds for Deep Well arrival light, gate/return safety, floor patch, grade III ore, Deep Well HUD, seam rushes, doors, companions, Gemkin and cutting house (TEST ONLY)**

@@ -231,6 +231,10 @@ function PickaxeCarry.isSwinging(character): boolean
 end
 
 function PickaxeCarry.targetFor(tool, character): number
+	-- Pass 29 round 20: a non-Instance tool or character must not be read for its parent or class.
+	if typeof(tool) ~= "Instance" or typeof(character) ~= "Instance" then
+		return 0
+	end
 	if not tool or not character or not character.Parent then
 		return 0
 	end

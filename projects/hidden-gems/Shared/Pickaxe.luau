@@ -363,6 +363,10 @@ end
 
 -- a number from the game (BETA_Pick) reads as a tier key from the eight-tier ladder
 function Pickaxe.tierFor(pick)
+	-- Pass 29 round 19: a non-number, non-string pick must not be passed to tonumber.
+	if type(pick) ~= "number" and type(pick) ~= "string" then
+		pick = nil
+	end
 	local n = tonumber(pick)
 	-- Pass 7 round 2: NaN is a number but not a pick level; it must read as no tier, not wood.
 	if not n or not (n >= 1) then
