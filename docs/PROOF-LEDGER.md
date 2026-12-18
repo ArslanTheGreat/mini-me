@@ -2222,3 +2222,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | npc pass 10 | 19 | Fault: DeepWell.addDust compared p.collection['miner'] > 0 without checking it was a finite number, so corrupt state errored.. Fix: read the Miner count into a local and add the bonus only for a finite positive number. | 92b7ad88 | TEST ONLY |
 | npc pass 10 | 20 | Fault: TownFolk.start passed cfg.look.X and cfg.look.Z straight to CFrame.lookAt without checking them, so a bad look row could face a NaN target.. Fix: require finite look X and Z and fall back to x - 1, z. | 92b7ad88 | TEST ONLY |
 
+| world pass 10 | 6 | Fault: AreaLight point() parented street pools onto existing Lantern parts outside HG_AreaLight while Light.check walked folder children, so floating street pools passed the rig check. Fix: added a hosts list filled in spot() and point(), reset in start(), and check walks hosts, in BETA and map copies. | PENDING | TEST ONLY |

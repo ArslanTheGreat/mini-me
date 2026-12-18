@@ -11,6 +11,7 @@ local Light = {}
 local folder = nil
 local lights = 0
 local started = false
+local hosts = {}
 
 local WARM = Color3.fromRGB(246, 190, 120)
 local WARM_HOT = Color3.fromRGB(255, 200, 130)
@@ -38,6 +39,7 @@ local function spot(name, pos, brightness, range, colour, angle)
 	s.Shadows = false
 	s.Parent = p
 	lights += 1
+	table.insert(hosts, p)
 	return p
 end
 
@@ -63,6 +65,7 @@ local function point(name, pos, brightness, range, colour, parent)
 	l.Shadows = false
 	l.Parent = host
 	lights += 1
+	table.insert(hosts, host)
 	return host
 end
 
@@ -87,6 +90,7 @@ function Light.start()
 	if started then
 		return
 	end
+	hosts = {}
 	local old = workspace:FindFirstChild("HG_AreaLight")
 	if old then
 		old:Destroy()
@@ -212,7 +216,7 @@ function Light.check()
 	params.FilterDescendantsInstances = { folder }
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
-	for _, d in ipairs(folder:GetChildren()) do
+	for _, d in ipairs(hosts) do
 		local l = d:FindFirstChildWhichIsA("PointLight") or d:FindFirstChildWhichIsA("SpotLight")
 		if l then
 			checked += 1

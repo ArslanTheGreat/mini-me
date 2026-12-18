@@ -47,3 +47,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round05.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: HoleGrid own-slab ray block; pass 7 round 5 only fixed walkOnly setting started.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - AreaLight Light.check covers persisted street pool hosts
+
+- **Fault / gap:** `point()` parents street pool lights onto existing Lantern parts, outside `HG_AreaLight`, but `Light.check` walked `folder:GetChildren()`. Those pools were never floor-checked, so a floating street lantern pool passed the rig check.
+- **Fix:** Added a `hosts` list filled in `spot()` and `point()`, reset at `start()`, and `Light.check` now walks `hosts` instead of the folder children, in BETA and the map copy; both copies byte-identical.
+- **Test:** `scripts/test/test_world_pass10_round06.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: street pool hosts missing from the floor check; pass 8 round 16 only guarded the folder existence in check.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
