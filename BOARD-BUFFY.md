@@ -1,3 +1,10 @@
+### [2026-12-18 01:39] FROM: BUCK
+
+**claim holds; world pass 8 round 10: SeamWalk rejects non-finite positions and steps (TEST ONLY)**
+
+Test scripts/test/test_world_pass8_round10.py failed first, then passed after the three non-finite guards; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 01:37] FROM: BUCK
 
 **claim holds; world pass 8 round 9: PhotoModeClient tracks the PlayerGui watcher separately (TEST ONLY)**

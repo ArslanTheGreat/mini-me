@@ -33,6 +33,9 @@ end
 
 -- How far (x, z) is from the nearest seam, flat. A body at the centre of a seam reads 0.
 function SeamWalk.clearance(x, z, seams)
+	if x ~= x or z ~= z or x == math.huge or x == -math.huge or z == math.huge or z == -math.huge then
+		return 0
+	end
 	local best = math.huge
 	for _, seam in ipairs(seams or {}) do
 		local dx, dz = seam.x - x, seam.z - z
@@ -49,6 +52,9 @@ end
 function SeamWalk.next(px, pz, wx, wz, hx, hz, range, seams, clear)
 	local need = clear or SeamWalk.CLEAR
 	local length = math.sqrt(wx * wx + wz * wz)
+	if length ~= length or length == math.huge then
+		return px, pz, "hold", SeamWalk.clearance(px, pz, seams)
+	end
 
 	local function try(x, z)
 		local nx, nz = clamp(hx, hz, x, z, range)
@@ -110,6 +116,9 @@ end
 -- clearest point found is returned, so a body never jumps further from home for nothing.
 function SeamWalk.pullOut(x, z, hx, hz, range, seams, clear)
 	local need = clear or SeamWalk.CLEAR
+	if x ~= x or z ~= z or x == math.huge or x == -math.huge or z == math.huge or z == -math.huge then
+		return hx, hz, SeamWalk.clearance(hx, hz, seams)
+	end
 	-- rings outward from where the body stands, 16 directions a ring, so the nearest clear point wins and a
 	-- body moves as little as it can. A straight line toward home was not enough: with seams on both sides the
 	-- whole line can stay inside 4.00 (14 of 96 cases measured that).

@@ -69,3 +69,10 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Added a separate `guiConn` that connects the PlayerGui watcher whenever the gui is present and not already bound, and disconnects and clears it in `show()` in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round09.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - SeamWalk rejects non-finite positions and steps
+
+- **Fault / gap:** Restored the skipped pass 14 safety guards: `clearance(NaN, z)` returned `math.huge` (reads clear of every seam), `next` with a NaN or infinite step returned NaN coordinates instead of hold, and `pullOut` from a non-finite position walked NaN rings instead of returning the home point.
+- **Fix:** Added the non-finite early returns in `SeamWalk.clearance` (0), `SeamWalk.next` (hold at start) and `SeamWalk.pullOut` (home point with its clearance) in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass8_round10.py` failed first (1 failure), then passed (OK); existing seam walk test OK.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
