@@ -519,12 +519,36 @@ local function clickSpeak(player, model)
 	if not okSaid then
 		said = nil
 	end
-	local previous = last[player]
-	local now = os.clock()
-	local previousAt = previous and previous.at
+	-- Pass 36 round 12: guard the previous press read inside pcall.
+	local okPrevious, previous = pcall(function()
+		local previous = last[player]
+		return previous
+	end)
+	if not okPrevious then
+		previous = nil
+	end
+	-- Pass 36 round 11: guard the now clock read inside pcall.
+	local okNow, now = pcall(function()
+		local now = os.clock()
+		return now
+	end)
+	if not okNow then
+		now = 0
+	end
+	-- Pass 36 round 09: guard the previous press time read inside pcall.
+	local okPrevAt, previousAt = pcall(function()
+		local previousAt = previous and previous.at
+		return previousAt
+	end)
+	if not okPrevAt then
+		previousAt = nil
+	end
 	local recent = type(previousAt) == "number" and previousAt == previousAt and math.abs(previousAt) ~= math.huge
 	if previous and previous.who == model and recent and now - previousAt < NpcTalk.SECOND_PRESS then
-		last[player] = nil
+		-- Pass 36 round 10: guard the second press last clear inside pcall.
+		pcall(function()
+			last[player] = nil
+		end)
 		pcall(function()
 			said.Value = ""
 		end)
