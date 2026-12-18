@@ -1,0 +1,10 @@
+{
+ "pass": 21,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "cca737b10",
+ "test": "scripts/test/test_world_pass21_round18.py",
+ "fix": {
+  "TravelDoors._corral Checked types but not finiteness, so a NaN or infinite size or position reached the part properties.": "TravelDoors._corral Also rejects non-finite size and position coordinates before creating the part."
+ }
+}

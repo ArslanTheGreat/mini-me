@@ -1,0 +1,10 @@
+{
+ "pass": 21,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "cca737b10",
+ "test": "scripts/test/test_world_pass21_round07.py",
+ "fix": {
+  "Clutter.timberProp Multiplied cf with no guard, so a non-CFrame errored the timber prop build.": "Clutter.timberProp Returns unless cf is a CFrame."
+ }
+}

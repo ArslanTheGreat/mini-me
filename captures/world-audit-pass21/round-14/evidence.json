@@ -1,0 +1,10 @@
+{
+ "pass": 21,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "cca737b10",
+ "test": "scripts/test/test_world_pass21_round14.py",
+ "fix": {
+  "Clutter.pulleyBasket Multiplied cf with no guard, so a non-CFrame errored the pulley basket build.": "Clutter.pulleyBasket Returns unless cf is a CFrame."
+ }
+}
