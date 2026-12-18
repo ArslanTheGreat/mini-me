@@ -1813,6 +1813,9 @@ function CardArt.page(parent, g, opts)
 	local bondLinePlateRailRight = frame(bondLinePlate, "Bond line plate rail right", UDim2.fromScale(0.96, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
 	bondLinePlateRailRight.BackgroundTransparency = 0.6
 	bondLinePlateRailRight.ZIndex = 5
+	local bondLinePlateCornerTopLeft = frame(bondLinePlate, "Bond line plate corner top left", UDim2.fromScale(0.02, 0.10), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	bondLinePlateCornerTopLeft.BackgroundTransparency = 0.6
+	bondLinePlateCornerTopLeft.ZIndex = 5
 	bondLine.TextStrokeColor3 = TITLE_BAR_INK
 	bondLine.TextStrokeTransparency = 0.35
 	if g.heritage ~= nil and type(g.heritage) ~= "string" then
