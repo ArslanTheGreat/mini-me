@@ -209,7 +209,6 @@ function People.build(cfg): Model?
 		warn("[People] refused a missing or malformed person cfg")
 		return nil
 	end
-	cfg.id = idText
 	local areaName = if type(cfg.area) == "string" then trimmed(cfg.area) else nil
 	if areaName then
 		areaName = string.lower(areaName)
@@ -238,17 +237,19 @@ function People.build(cfg): Model?
 	end
 	local asked = if type(cfg.face) == "string" then string.lower(trimmed(cfg.face) or "") else ""
 	local faceStyle = if FACE_STYLES[asked] then asked else areaFace
-	if not validColour(cfg.accent) then
-		cfg.accent = nil
+	local accent = cfg.accent
+	local hair = cfg.hair
+	if not validColour(accent) then
+		accent = nil
 	end
-	if not validColour(cfg.hair) then
-		cfg.hair = nil
+	if not validColour(hair) then
+		hair = nil
 	end
-	if cfg.accent == nil and cfg.hair == nil then
-		cfg.accent = AREA_ACCENT[areaName] or shirt
+	if accent == nil and hair == nil then
+		accent = AREA_ACCENT[areaName] or shirt
 	end
-	if cfg.accent == nil and cfg.hair ~= nil then
-		cfg.accent = AREA_ACCENT[areaName] or shirt
+	if accent == nil and hair ~= nil then
+		accent = AREA_ACCENT[areaName] or shirt
 	end
 
 	local desc = Instance.new("HumanoidDescription")
@@ -276,13 +277,13 @@ function People.build(cfg): Model?
 		return Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)
 	end)
 	if not ok or not model or not model:IsA("Model") or not model:FindFirstChildOfClass("Humanoid") then
-		warn("[People] R6 rig failed for " .. tostring(cfg.id) .. ": " .. tostring(model))
+		warn("[People] R6 rig failed for " .. tostring(idText) .. ": " .. tostring(model))
 		desc:Destroy()
 		return nil
 	end
 	desc:Destroy()
 
-	model.Name = "Person_" .. cfg.id
+	model.Name = "Person_" .. idText
 	local humanoid = model:FindFirstChildOfClass("Humanoid")
 	local head = model:FindFirstChild("Head")
 	local torso = model:FindFirstChild("Torso")
@@ -311,7 +312,7 @@ function People.build(cfg): Model?
 		end
 	end
 	if head and head:IsA("BasePart") then
-		faceOn(head, cfg.accent or cfg.hair or shirt, cfg.hair or cfg.accent or shirt, faceStyle)
+		faceOn(head, accent or hair or shirt, hair or accent or shirt, faceStyle)
 	end
 
 	for _, d in ipairs(model:GetDescendants()) do
@@ -326,7 +327,7 @@ function People.build(cfg): Model?
 		humanoid.Health = 1e6
 		humanoid.BreakJointsOnDeath = false
 		local shownName = trimmed(cfg.name)
-		humanoid.DisplayName = if shownName and shownName ~= "" then shownName else cfg.id
+		humanoid.DisplayName = if shownName and shownName ~= "" then shownName else idText
 		humanoid.NameDisplayDistance = 0
 		humanoid.HealthDisplayDistance = 0
 		humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
@@ -355,10 +356,10 @@ function People.build(cfg): Model?
 			end
 		end
 	end
-	model:SetAttribute("PersonId", cfg.id)
+	model:SetAttribute("PersonId", idText)
 	local nameText = trimmed(cfg.name)
 	local roleText = trimmed(cfg.role)
-	model:SetAttribute("PersonName", if nameText and nameText ~= "" then nameText else cfg.id)
+	model:SetAttribute("PersonName", if nameText and nameText ~= "" then nameText else idText)
 	model:SetAttribute("PersonRole", if roleText and roleText ~= "" then roleText else "idle")
 	model:SetAttribute("PersonArea", areaName)
 	model:SetAttribute("PersonFace", faceStyle)

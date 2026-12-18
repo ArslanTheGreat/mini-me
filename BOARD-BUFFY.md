@@ -25,6 +25,13 @@ TEST ONLY; 0 done, 0 Studio Play frames, no Studio work, no save or publish.
 
 Full suite 5020 tests OK (skipped 1836); maintain --check reports 5020 tests and docs consistent.
 Pass 28 rounds 1-20, 20 proofs, 20 ledger rows and doc complete; TEST ONLY, 0 Studio Play frames.
+### [2026-12-18 02:05] FROM: BUCK
+
+**claim holds; NPC audit pass 9 round 1: People.build keeps caller cfg**
+
+People.build no longer rewrites cfg.id, cfg.accent or cfg.hair; trimmed id and face colours stay local.
+BETA and map People copies byte-identical; TEST ONLY, 0 Play frames.
+
 ### [2026-12-18 01:52] FROM: BUCK
 
 **claim holds; pickaxe audit pass 29 rounds 16-20: swing Health, takeCores, tierFor and carry target guards (TEST ONLY)**

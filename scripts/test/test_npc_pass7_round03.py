@@ -19,8 +19,8 @@ class NpcPass7Round03(unittest.TestCase):
     def test_hair_only_accent(self) -> None:
         for path in (H.BETA / "server" / "People.luau", H.MAP / "Server" / "People.luau"):
             code = H.code_only(H.text(path))
-            self.assertIn("if cfg.accent == nil and cfg.hair ~= nil then", code, path)
-            self.assertIn("cfg.accent = AREA_ACCENT[areaName] or shirt", code, path)
+            self.assertIn("if accent == nil and hair ~= nil then", code, path)
+            self.assertIn("accent = AREA_ACCENT[areaName] or shirt", code, path)
         spec = r"""
 local model = People.build({ id = "bram", name = "Bram", role = "forge", area = "forge",
   skin = Color3.fromRGB(214, 170, 134), hair = Color3.fromRGB(4, 5, 6), lines = { "Hi." } })
