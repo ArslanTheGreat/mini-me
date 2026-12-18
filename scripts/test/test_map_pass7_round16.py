@@ -162,7 +162,8 @@ class MapPass7Round16(unittest.TestCase):
     def test_setfor_uses_tokens_and_removal_clears_them(self) -> None:
         setfor = self.raw[self.raw.index("local function setFor"):self.raw.index("-- what each tool does")]
         self.assertIn("local useTokens = {}", self.raw)
-        self.assertIn("local token = (byName[name] or 0) + 1", setfor)
+        self.assertIn("local previous = byName[name]", setfor)
+        self.assertIn("local token = previous + 1", setfor)
         self.assertIn("byName[name] = token", setfor)
         self.assertIn("useTokens[player] == byName and byName[name] == token", setfor)
         start = self.raw[self.raw.index("function ToolUse.start()"):]
