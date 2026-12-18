@@ -21,6 +21,9 @@ local function findGate(name)
 end
 
 local function isOpen(player, gate, link)
+	if typeof(player) ~= "Instance" or typeof(gate) ~= "Instance" or type(link) ~= "table" then
+		return false
+	end
 	if testOpen and testOpen:IsA("BoolValue") and testOpen.Value then return true end
 	if player:GetAttribute(link.UnlockAttribute) == true then return true end
 	if gate:GetAttribute("Open") == true then return true end

@@ -42,15 +42,24 @@ local function profile(player)
 end
 
 function Inventory.def(itemId)
+	if type(itemId) ~= "string" then
+		return nil
+	end
 	return Equipment.items[itemId]
 end
 
 function Inventory.owned(player, itemId)
+	if typeof(player) ~= "Instance" or type(itemId) ~= "string" then
+		return false
+	end
 	return (profile(player).inventory[itemId] or 0) > 0
 end
 
 -- The list the client draws. Only ids, names and slots leave the server.
 function Inventory.state(player)
+	if typeof(player) ~= "Instance" then
+		return { items = {} }
+	end
 	local p = profile(player)
 	local items = {}
 	for itemId, count in pairs(p.inventory) do
@@ -77,12 +86,22 @@ function Inventory.state(player)
 end
 
 function Inventory.push(player)
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	if player.Parent then
 		inventoryChanged:FireClient(player, Inventory.state(player))
 	end
 end
 
 function Inventory.give(player, itemId, count)
+	if typeof(player) ~= "Instance" or type(itemId) ~= "string" then
+		return false, 'Bad request.'
+	end
+	if type(count) ~= "number" or count ~= count or count == math.huge or count == -math.huge or count < 1 then
+		count = 1
+	end
+	count = math.floor(count)
 	if not Inventory.def(itemId) then
 		return false, 'Unknown item.'
 	end
@@ -121,6 +140,9 @@ end
 -- Set the movement the equipped items give. Called on equip and again on every spawn,
 -- because a new character starts at the default walk speed.
 function Inventory.applyEffects(player)
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass('Humanoid')
 	if not humanoid then
@@ -148,6 +170,9 @@ function Inventory.applyEffects(player)
 end
 
 function Inventory.equip(player, itemId)
+	if typeof(player) ~= "Instance" or type(itemId) ~= "string" then
+		return false, 'Bad request.'
+	end
 	if not Inventory.owned(player, itemId) then
 		return false, 'You do not own that.'
 	end
@@ -167,6 +192,9 @@ function Inventory.equip(player, itemId)
 end
 
 function Inventory.unequip(player, slot)
+	if typeof(player) ~= "Instance" or type(slot) ~= "string" then
+		return false
+	end
 	local p = profile(player)
 	if not p.equipped[slot] then
 		return false
@@ -182,6 +210,9 @@ function Inventory.unequip(player, slot)
 end
 
 function Inventory.toggle(player, itemId)
+	if typeof(player) ~= "Instance" or type(itemId) ~= "string" then
+		return false, 'Bad request.'
+	end
 	local def = Inventory.def(itemId)
 	if not def then
 		return false, 'Unknown item.'
@@ -194,6 +225,9 @@ end
 
 -- Grant the dev loadout from Config.devAllow. Every other player gets nothing.
 function Inventory.onPlayerAdded(player)
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	local p = profile(player)
 	local granted = false
 	if Config.devAllow[player.UserId] then

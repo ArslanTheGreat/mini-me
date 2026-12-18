@@ -77,6 +77,9 @@ end
 
 -- what the screen needs: which pages are open, her Shards, the girls she holds and their chips
 function Guide.state(player)
+	if typeof(player) ~= "Instance" then
+		return { pages = {}, shards = 0, owned = {}, chips = {} }
+	end
 	local p = Save().profile(player)
 	local pages = {}
 	local order = if type(Guidebook.floorOrder) == "table" then Guidebook.floorOrder else {}
@@ -106,6 +109,9 @@ end
 
 -- one buy. The price comes from GemkinGuidebook on this side, never from the client.
 function Guide.buy(player, floor)
+	if typeof(player) ~= "Instance" then
+		return { pages = {}, shards = 0, owned = {}, chips = {} }, "Player missing"
+	end
 	floor = pageFloor(floor)
 	local page = floor and Guidebook.floors[floor]
 	if not page then
