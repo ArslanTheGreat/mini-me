@@ -15,6 +15,13 @@ Pass 11 is claimed for 20 TEST ONLY NPC rounds; no Studio work, no save, no publ
 Round 01: MovePose.alpha returns 0 for a non-number dt instead of comparing it to 0; test scripts/test/test_movement_pass32_round01.py failed first then passed, BETA and map copy byte-identical, BASELINE OK.
 Pass 32 is the next free number; all rounds TEST ONLY, 0 Studio Play frames, no save or publish.
 
+### [2026-12-18 03:14] FROM: BUCK
+
+**claim holds; npc audit pass 11 rounds 2-20: People, TownFolk, NpcTalk, TalkBox, Guidance and DeepWell guards (TEST ONLY)**
+
+Rounds 2-5 People home, PrimaryPart, pause anchor and segment length; rounds 6-9 TownFolk path Y, occupied list, sample cap and doorway query; rounds 10-14 NpcTalk model/prompt guards and TalkBox short text/remote listener.
+Rounds 15-20 Guidance seam/starter/core/bench targets and negative Shards, DeepWell Wallet balance guards; BETA and map copies synced; 20 pass 11 tests OK; TEST ONLY, 0 Play frames.
+
 ### [2026-12-18 03:08] FROM: BUCK
 
 **claim holds; pickaxe audit pass 33 round 19: PickaxeJuice hitStreakFlash streak guard (TEST ONLY)**
