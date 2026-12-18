@@ -1,0 +1,10 @@
+{
+ "pass": 48,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "3e7fd284b",
+ "test": "scripts/test/test_movement_pass48_round09.py",
+ "fix": {
+  "FootDust.step": "FootDust.step read player.Character and called FindFirstChildOfClass without checking the character was an Instance; a non-Instance truthy value errored each frame. FootDust.step now clears a non-Instance player.Character to nil before FindFirstChildOfClass and the root guards."
+ }
+}

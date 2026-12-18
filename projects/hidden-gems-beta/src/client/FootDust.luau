@@ -669,6 +669,7 @@ local function showCrater(fallHeight: number, position: Vector3?, normal: Vector
 	slot:SetAttribute("Size", size)
 	slot:SetAttribute("Fall", fallHeight)
 	local character = player.Character
+	if character and typeof(character) ~= "Instance" then character = nil end
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local thrown = throwChunks(point, normal, root)
 	slot:SetAttribute("Chunks", thrown)
@@ -737,6 +738,7 @@ end
 local function landed(fallHeight: number, position: Vector3?, normal: Vector3?, material: Enum.Material?): ()
 	if type(fallHeight) ~= "number" or fallHeight ~= fallHeight or math.abs(fallHeight) == math.huge or fallHeight < 0 then fallHeight = 0 end
 	local character = player.Character
+	if character and typeof(character) ~= "Instance" then character = nil end
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if not (character and root) then
 		return
@@ -787,6 +789,7 @@ local function step(dt: number): ()
 		return
 	end
 	local character = player.Character
+	if character and typeof(character) ~= "Instance" then character = nil end
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if not (character and humanoid and root) then

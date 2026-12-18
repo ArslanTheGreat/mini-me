@@ -1,0 +1,36 @@
+Pass 48 first run on old source: Ran 40 tests in 2.870s FAILED (failures=20)
+Pass 48 focused after fixes: Ran 40 tests in 2.991s OK
+Movement pass suite: Ran 1314 tests in 71.764s OK (skipped=141)
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+QUEUE OK
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3236 rows before merge; TEST ONLY: 3256 rows after merge
+Full suite before merge on 82c500da5:
+Ran 6606 tests in 149.861s
+FAILED (failures=4, skipped=1836)
+Focused after merge aafde6cff: Ran 40 tests in 2.833s OK
+Full suite after merge aafde6cff:
+Ran 6626 tests in 144.793s
+FAILED (failures=4, skipped=1836)
+Remaining failures:
+- count mirror x2 (README and progress feed say 6586 vs suite 6626)
+- test_world_pass7_round12 ground ray flags (world lane, outside)
+- test_world_pass9_round16 TalkBox savedWalk fallback (world lane, outside)
+Own-lane movement pass 48: all 40 tests pass; no own-lane stale pins met
+maintain.py --write: not run (suite not green; board owns count mirror)
+Studio Play frames: 0; TahaLaptop proof against clips 8865-8868 owed
+Focused after final merge 8eab03f0d: Ran 40 tests in 2.868s OK
+Final full suite after second merge on 8eab03f0d:
+Ran 6646 tests in 144.323s
+FAILED (failures=4, skipped=1836)
+Final remaining failures:
+- count mirror x2 (README and progress feed say 6586 vs suite 6646)
+- test_world_pass7_round12 ground ray flags (world lane, outside)
+- test_world_pass9_round16 TalkBox savedWalk fallback (world lane, outside)
+Final proof ledger: PLAY FRAME 0; PC ONLY 4; TEST ONLY 3276
+Final merged tree 77d141c24 (after map 31 close and pickaxe 49 claim):
+Focused pass 48: Ran 40 tests in 3.031s OK
+Proof ledger: PLAY FRAME 0; PC ONLY 4; TEST ONLY 3296
+Full suite: Ran 6666 tests in 147.350s FAILED (failures=4, skipped=1836)
+- 2 count mirror (README/progress 6586 vs suite 6666)
+- 2 outside-lane world stale pins (test_world_pass7_round12, test_world_pass9_round16)
+SAVE-LOCK.md read only; no save, no publish; Boofy read-only and map/pickaxe/HUD/lighting files untouched

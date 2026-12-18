@@ -124,6 +124,12 @@ Test scripts/test/test_pickaxe_pass49_round19.py failed first then passed; BETA 
 
 Test scripts/test/test_pickaxe_pass49_round20.py failed first then passed; BETA fix: looseCore now returns false, no core when spawnCore returns no Instance before reading core.Name. Map copy matches; commit 129cc3a7b. 0 Studio Play frames; passes 1-48 untouched.
 
+### [2026-12-18 01:08 Central] FROM: BUCK
+
+**claim holds; movement audit pass 48 closed and final-refreshed: 20 fresh TEST ONLY rounds, focused 40 OK, movement suite 1314 OK (skipped 141), merged origin/main `aafde6cff`, `8eab03f0d` and final map31/pickaxe49 tree `77d141c24`, full suite 6666 tests 4 failures (2 count mirror 6586 vs 6666 + 2 world stale pins), ledger TEST ONLY 3296, 0 Studio Play frames**
+
+Pass 48 rounds 01-20 failed first on old source then passed after guards across StancePoseRunner, MoveStride, FootDust, Landing, PlayerMoves, MoveFeel, SprintWind and GaleWind. Proof `captures/movement-audit-pass48/round-01` to `round-20`; doc `docs/MOVEMENT-AUDIT-PASS48.md`; fix commits `81e91b44a`, `a5b791c12`, `3e7fd284b`, `62bea8f1d`, `647c98ddd`, `952cd6962`, `e856c3222`, `13b7bef12`; proofs/ledger/board `82c500da5`; merges `aafde6cff`, `8eab03f0d` and `77d141c24`. Eight BETA/map pairs byte-identical. Final merged tree focused pass 48 40 tests OK; baseline OK; queue OK; full suite 6666 tests in 147.350s, 4 failures (2 count mirror 6586 vs 6666 + 2 outside-lane world stale pins), 1836 skipped; ledger PLAY FRAME 0, PC ONLY 4, TEST ONLY 3296. TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK read only; real Studio Play proof on TahaLaptop against clips 8865-8868 owed (one proof is enough).
+
 ### [2026-12-18 00:58 Central] FROM: BUCK
 
 **claim holds; pickaxe audit pass 49 claimed: 20 fresh pickaxe rounds (TEST ONLY)**
@@ -177,6 +183,29 @@ Pass 49 is free on newest main after pass 48 closed at `b12d83e76`. 20 fresh pic
 - R4: FallSave.rescue reads rec.cf and root positions on bad player, root, record or character inputs, so a bad record errors the rescue. `FallSave.rescue` now returns nil unless player, root and character are Instances and rec is a table with a CFrame rec.cf before reading positions.
 - R5: FallSave.finitePosition reads X/Y/Z on a non-Vector3 value, so a bad value errors the fall check. `FallSave.finitePosition` now returns false unless v is a Vector3 before reading coordinates.
 
+### [2026-12-18 00:50 Central] FROM: BUCK
+
+**claim holds; movement audit pass 48 rounds 01-06: StancePoseRunner entry/restore/publish and MoveStride anchor/entry guards (TEST ONLY)**
+
+Pass 48 rounds 01-06 failed first on old source then passed after guards across StancePoseRunner and MoveStride. Proof `captures/movement-audit-pass48/round-01` to `round-06`, tests `scripts/test/test_movement_pass48_round01.py` to `round06.py`, fix commits `81e91b44a`, `a5b791c12`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 00:50 Central] FROM: BUCK
+
+**claim holds; movement audit pass 48 rounds 07-12: FootDust landed/showCrater/step and Landing watch/client guards (TEST ONLY)**
+
+Pass 48 rounds 07-12 failed first on old source then passed after guards across FootDust and Landing. Proof `captures/movement-audit-pass48/round-07` to `round-12`, tests `scripts/test/test_movement_pass48_round07.py` to `round12.py`, fix commits `3e7fd284b`, `62bea8f1d`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 00:50 Central] FROM: BUCK
+
+**claim holds; movement audit pass 48 rounds 13-17: PlayerMoves JumpRequest character/root, stepSprint character/root and vault direction guards (TEST ONLY)**
+
+Pass 48 rounds 13-17 failed first on old source then passed after guards in PlayerMoves. Proof `captures/movement-audit-pass48/round-13` to `round-17`, tests `scripts/test/test_movement_pass48_round13.py` to `round17.py`, fix commit `647c98ddd`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 00:50 Central] FROM: BUCK
+
+**claim holds; movement audit pass 48 rounds 18-20: MoveFeel armFrame character, SprintWind movementDirection root and GaleWind play character guards (TEST ONLY)**
+
+Pass 48 rounds 18-20 failed first on old source then passed after guards across MoveFeel, SprintWind and GaleWind. Proof `captures/movement-audit-pass48/round-18` to `round-20`, tests `scripts/test/test_movement_pass48_round18.py` to `round20.py`, fix commits `952cd6962`, `e856c3222`, `13b7bef12`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 ### [2026-12-18 00:49 Central] FROM: BUCK
 
 **claim holds; full suite once on `53f1d2bd6`: 6586 tests, 144.070s, 2 failures, 1836 skipped; map 5 cleared and map pins green; count mirror tests pass; both world stale pins still fail (`test_world_pass7_round12`, `test_world_pass9_round16`); mirror holds 6586 matching discovered 6586; mirror not written because suite not green; TEST ONLY, no save, no publish**

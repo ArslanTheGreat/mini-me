@@ -1,0 +1,10 @@
+{
+ "pass": 48,
+ "round": 8,
+ "kind": "TEST ONLY",
+ "commit": "3e7fd284b",
+ "test": "scripts/test/test_movement_pass48_round08.py",
+ "fix": {
+  "FootDust.showCrater": "FootDust.showCrater read player.Character and called FindFirstChild before throwChunks without checking the character was an Instance. FootDust.showCrater now clears a non-Instance player.Character to nil before FindFirstChild and throwChunks."
+ }
+}

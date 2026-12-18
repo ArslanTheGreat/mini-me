@@ -1,0 +1,10 @@
+{
+ "pass": 48,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "647c98ddd",
+ "test": "scripts/test/test_movement_pass48_round14.py",
+ "fix": {
+  "PlayerMoves JumpRequest root": "PlayerMoves JumpRequest read root.AssemblyLinearVelocity after only a truthy root check; a Folder named HumanoidRootPart errored on the air jump. PlayerMoves JumpRequest now clears a non-BasePart root to nil before reading velocity and writing the jump velocity."
+ }
+}

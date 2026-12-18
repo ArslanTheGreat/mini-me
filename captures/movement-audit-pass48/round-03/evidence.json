@@ -1,0 +1,10 @@
+{
+ "pass": 48,
+ "round": 3,
+ "kind": "TEST ONLY",
+ "commit": "81e91b44a",
+ "test": "scripts/test/test_movement_pass48_round03.py",
+ "fix": {
+  "StancePoseRunner.publish": "StancePoseRunner.publish read entry.character and wrote attributes through character:SetAttribute without checking character was an Instance; a partial or corrupt entry errored on publish. StancePoseRunner.publish now returns before metrics and attribute writes when entry.character is not an Instance."
+ }
+}

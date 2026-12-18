@@ -269,6 +269,7 @@ function Landing.start(player)
 	end
 	local character = player.Character or player.CharacterAdded:Wait()
 	local function watch(char)
+		if typeof(char) ~= "Instance" then return end
 		detach()
 		state.character = char
 		state.lastY = nil
@@ -278,6 +279,7 @@ function Landing.start(player)
 		state.burst = 0
 		local humanoid = char:WaitForChild("Humanoid")
 		local root = char:WaitForChild("HumanoidRootPart")
+		if not root:IsA("BasePart") then return end
 		if state.character ~= char then
 			return
 		end
@@ -349,6 +351,7 @@ function Landing.client(player)
 		end)
 	end
 	player.CharacterAdded:Connect(function(char)
+		if typeof(char) ~= "Instance" then return end
 		local h = char:WaitForChild("Humanoid")
 		last = h.Health
 		h.HealthChanged:Connect(function(now)

@@ -1,0 +1,10 @@
+{
+ "pass": 48,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "647c98ddd",
+ "test": "scripts/test/test_movement_pass48_round16.py",
+ "fix": {
+  "PlayerMoves.stepSprint root": "PlayerMoves.stepSprint accepted any truthy root then read root.CFrame and root.AssemblyLinearVelocity; a Folder named HumanoidRootPart errored. PlayerMoves.stepSprint now clears a non-BasePart root to nil before probe, CFrame and velocity reads."
+ }
+}

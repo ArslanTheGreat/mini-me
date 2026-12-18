@@ -82,6 +82,7 @@ local UP = Vector3.new(0, 1, 0)
 -- vertical plane through the anchor and moves the sole by exactly the leg length.
 local function legAnchor(joint)
 	if typeof(joint) ~= "Instance" or not joint:IsA("Motor6D") then return Vector3.zero end
+	if typeof(joint.C0) ~= "CFrame" or typeof(joint.C1) ~= "CFrame" then return Vector3.zero end
 	local center = (joint.C0 * joint.C1:Inverse()).Position
 	return center + Vector3.new(0, MovePose.GAIT.reach * 0.5, 0)
 end
@@ -183,6 +184,7 @@ local function restore(entry, writeBase: boolean)
 		return
 	end
 	if type(writeBase) ~= "boolean" then writeBase = false end
+	if type(entry.joints) ~= "table" or type(entry.baseC0) ~= "table" then entry.wrote = {}; entry.active = false; publish(entry.character, false); return end
 	if writeBase then
 		for _, key in ipairs({ "left", "right" }) do
 			local joint = entry.joints[key]
@@ -219,6 +221,7 @@ end
 
 local function writeLeg(entry, key: string, offset: number, lifted: number, axisRight: number, axisForward: number)
 	if type(entry) ~= "table" or type(key) ~= "string" then return end
+	if type(entry.joints) ~= "table" or type(entry.baseC0) ~= "table" or (entry.anchors ~= nil and type(entry.anchors) ~= "table") then return end
 	if type(offset) ~= "number" and type(offset) ~= "string" then offset = 0 end; offset = tonumber(offset) or 0; if offset ~= offset or math.abs(offset) == math.huge then offset = 0 end
 	if type(lifted) ~= "number" and type(lifted) ~= "string" then lifted = 0 end; lifted = tonumber(lifted) or 0; if lifted ~= lifted or math.abs(lifted) == math.huge then lifted = 0 end
 	local joint = entry.joints[key]

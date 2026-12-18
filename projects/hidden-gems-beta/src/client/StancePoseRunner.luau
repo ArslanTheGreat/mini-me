@@ -95,6 +95,7 @@ local function restorePose(entry)
 	if not entry then
 		return
 	end
+	if type(entry.wrote) ~= "table" or type(entry.joints) ~= "table" or type(entry.baseC0) ~= "table" then entry.wrote = {}; entry.active = false; entry.stance = "stand"; return end
 	for key in pairs(entry.wrote) do
 		local joint = entry.joints[key]
 		local base = entry.baseC0[key]
@@ -120,6 +121,7 @@ end
 
 local function applyPose(entry, key, row)
 	if type(row) ~= "table" then return end
+	if type(entry) ~= "table" or type(entry.joints) ~= "table" or type(entry.baseC0) ~= "table" or type(entry.wrote) ~= "table" then return end
 	local joints = entry.joints
 	local base = entry.baseC0
 
@@ -178,6 +180,7 @@ end
 local function publish(entry, key)
 	if type(entry) ~= "table" then return end
 	local character = entry.character
+	if typeof(character) ~= "Instance" then return end
 	local metrics = StancePose.metrics(key)
 	local currentHip = if entry.humanoid and entry.humanoid.Parent then entry.humanoid.HipHeight else entry.baseHipHeight
 	if type(currentHip) ~= "number" or currentHip ~= currentHip or math.abs(currentHip) == math.huge then currentHip = entry.baseHipHeight end
