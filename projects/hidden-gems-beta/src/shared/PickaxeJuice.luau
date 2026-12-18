@@ -482,6 +482,10 @@ function PickaxeJuice.hitStreakFlash(streak): number
 end
 
 function PickaxeJuice.hitStreakHeat(streak): number
+	-- Pass 37 round 13: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -491,6 +495,10 @@ function PickaxeJuice.hitStreakHeat(streak): number
 end
 
 function PickaxeJuice.hitStreakSlashStagger(streak): number
+	-- Pass 37 round 14: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -500,6 +508,10 @@ function PickaxeJuice.hitStreakSlashStagger(streak): number
 end
 
 function PickaxeJuice.hitStreakBarHold(streak): number
+	-- Pass 37 round 15: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -509,6 +521,10 @@ function PickaxeJuice.hitStreakBarHold(streak): number
 end
 
 function PickaxeJuice.hitStreakCore(streak): number
+	-- Pass 37 round 16: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -518,6 +534,10 @@ function PickaxeJuice.hitStreakCore(streak): number
 end
 
 function PickaxeJuice.hitStreakScale(streak): number
+	-- Pass 37 round 17: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -527,6 +547,10 @@ function PickaxeJuice.hitStreakScale(streak): number
 end
 
 function PickaxeJuice.hitStreakWave(streak): number
+	-- Pass 37 round 18: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -536,6 +560,10 @@ function PickaxeJuice.hitStreakWave(streak): number
 end
 
 function PickaxeJuice.hitStreakTilt(streak): number
+	-- Pass 37 round 19: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -545,6 +573,10 @@ function PickaxeJuice.hitStreakTilt(streak): number
 end
 
 function PickaxeJuice.hitStreakBarHeight(streak): number
+	-- Pass 37 round 20: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0

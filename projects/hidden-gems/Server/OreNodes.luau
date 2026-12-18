@@ -23,12 +23,16 @@ OreNodes.SIX = 6
 -- The letter a node wears. A node already wearing a letter keeps it; one that does not gets the next letter
 -- in order, so six nodes cover I to V and one letter twice.
 function OreNodes.letter(index: number): string
-	-- Pass 38 round 13: a non-number or non-finite index must not reach math.max.
-	if type(index) ~= "number" or index ~= index or math.abs(index) == math.huge then
+	-- Pass 37 round 2: a non-number, non-string index must not reach math.max.
+	if type(index) ~= "number" and type(index) ~= "string" then
 		index = 1
 	end
+	local n = tonumber(index)
+	if not n or n ~= n or math.abs(n) == math.huge then
+		n = 1
+	end
 	local letters = OreNodes.LETTERS
-	local at = ((math.max(1, index) - 1) % #letters) + 1
+	local at = ((math.max(1, n) - 1) % #letters) + 1
 	return letters[at]
 end
 
@@ -36,6 +40,10 @@ end
 
 -- Every map folder the place holds, in name order, so a report reads the same twice.
 function OreNodes.folders(root: any): { any }
+	-- Pass 37 round 3: a non-Instance root must not be read for its children.
+	if typeof(root) ~= "Instance" then
+		root = workspace
+	end
 	local parent = root or workspace
 	-- Pass 38 round 14: a non-Instance root must not be walked for folders.
 	if typeof(parent) ~= "Instance" then
@@ -80,8 +88,10 @@ function OreNodes.dress(node: any, index: number): string
 	local number = GradeLabel.number(shown)
 	node:SetAttribute("GradeNumber", number)
 	if node:GetAttribute("Pick") == nil then
-		local need = Config.economy and Config.economy.pickByGrade and Config.economy.pickByGrade[number]
-		-- Pass 38 round 16: a non-number, non-string pick requirement must not be passed to tonumber.
+		local grades = Config.economy and Config.economy.pickByGrade
+		-- Pass 37 round 5: a non-table pickByGrade table must not be indexed by grade number.
+		local need = if type(grades) == "table" then grades[number] else nil
+		-- Pass 37 round 4: a non-number, non-string pick requirement must not be passed to tonumber.
 		if type(need) ~= "number" and type(need) ~= "string" then
 			need = nil
 		end

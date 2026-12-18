@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "32817776",
+ "test": "scripts/test/test_world_pass11_round07.py",
+ "fix": {
+  "SeamFloor keeps existing floor before rebuild": "Moved the old HG_SeamFloor destroy and new folder creation after the existing-floor early return, keeping the map-only HG_Beta_PlaceInfo branch and the pinned part and ray lines."
+ }
+}

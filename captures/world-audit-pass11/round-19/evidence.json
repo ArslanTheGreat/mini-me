@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "3ef5c38e",
+ "test": "scripts/test/test_world_pass11_round19.py",
+ "fix": {
+  "WorldPaint.start is idempotent": "Added a module started flag, an early return at the top of Paint.start, and started = true after the audit and total print at the end."
+ }
+}

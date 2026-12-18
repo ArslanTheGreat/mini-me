@@ -41,7 +41,12 @@ function Cinema.play(opts: any): boolean
 	if type(rawSeconds) ~= "number" and type(rawSeconds) ~= "string" then
 		rawSeconds = nil
 	end
-	local seconds = tonumber(rawSeconds) or Cinema.SECONDS
+	local seconds
+	if rawSeconds == nil then
+		seconds = Cinema.SECONDS
+	else
+		seconds = tonumber(opts.seconds) or Cinema.SECONDS
+	end
 	if seconds ~= seconds or seconds == math.huge or seconds == -math.huge or seconds <= 0 or seconds > 20 then
 		seconds = Cinema.SECONDS
 	end

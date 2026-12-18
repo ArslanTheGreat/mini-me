@@ -120,31 +120,41 @@ local function update()
 	if not root then
 		return
 	end
+	local function show(value, seconds)
+		value = math.clamp(value, 0, 1)
+		if lastValue ~= value then
+			lastValue = value
+			fill.Size = UDim2.new(1, 0, value, 0)
+		end
+		seconds = math.clamp(seconds, 0, MAX_SECONDS)
+		local text = string.format(CONFIG.secondsFormat, seconds)
+		if lastText ~= text then
+			lastText = text
+			label.Text = text
+		end
+	end
 	local rawStamina = player:GetAttribute("HG_Stamina")
+	local rawSeconds = player:GetAttribute("HG_StaminaSeconds")
+	if (type(rawStamina) == "number" or type(rawStamina) == "string")
+		and (type(rawSeconds) == "number" or type(rawSeconds) == "string") then
+		local value = finiteNumber(tonumber(player:GetAttribute("HG_Stamina")), 1)
+		local seconds = finiteNumber(tonumber(player:GetAttribute("HG_StaminaSeconds")), value * MAX_SECONDS)
+		show(value, seconds)
+		return
+	end
 	local value
 	if type(rawStamina) == "number" or type(rawStamina) == "string" then
 		value = finiteNumber(tonumber(player:GetAttribute("HG_Stamina")), 1)
 	else
 		value = 1
 	end
-	value = math.clamp(value, 0, 1)
-	if lastValue ~= value then
-		lastValue = value
-		fill.Size = UDim2.new(1, 0, value, 0)
-	end
-	local rawSeconds = player:GetAttribute("HG_StaminaSeconds")
 	local seconds
 	if type(rawSeconds) == "number" or type(rawSeconds) == "string" then
 		seconds = finiteNumber(tonumber(player:GetAttribute("HG_StaminaSeconds")), value * MAX_SECONDS)
 	else
 		seconds = value * MAX_SECONDS
 	end
-	seconds = math.clamp(seconds, 0, MAX_SECONDS)
-	local text = string.format(CONFIG.secondsFormat, seconds)
-	if lastText ~= text then
-		lastText = text
-		label.Text = text
-	end
+	show(value, seconds)
 end
 
 RunService.RenderStepped:Connect(update)

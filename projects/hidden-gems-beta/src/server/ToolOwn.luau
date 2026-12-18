@@ -25,6 +25,11 @@ local DEFAULT_TOOLS = "sack,lantern,spyglass,shield,bandage"
 
 local function retiredFolder()
 	local folder = ServerStorage:FindFirstChild("HG_ToolRetired")
+	-- Pass 37 round 6: a same-named child that is not a Folder must not receive retired tools.
+	if folder and not folder:IsA("Folder") then
+		folder:Destroy()
+		folder = nil
+	end
 	if not folder then
 		folder = Instance.new("Folder")
 		folder.Name = "HG_ToolRetired"
