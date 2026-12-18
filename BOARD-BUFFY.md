@@ -27,6 +27,13 @@ Full suite 5020 tests OK (skipped 1836); maintain --check reports 5020 tests and
 Pass 28 rounds 1-20, 20 proofs, 20 ledger rows and doc complete; TEST ONLY, 0 Studio Play frames.
 ### [2026-12-18 02:05] FROM: BUCK
 
+**claim holds; NPC audit pass 9 round 1 proof and pass 9 doc (TEST ONLY)**
+
+Round 1 proof in captures/npc-audit-pass9/round-01 with fix commit 70d8abef; pass 9 doc and ledger row added.
+TEST ONLY; 0 Studio Play frames.
+
+### [2026-12-18 02:05] FROM: BUCK
+
 **claim holds; NPC audit pass 9 round 1: People.build keeps caller cfg**
 
 People.build no longer rewrites cfg.id, cfg.accent or cfg.hair; trimmed id and face colours stay local.
