@@ -803,20 +803,31 @@ function TownFolk.start()
 					end)
 					continue
 				end
-				if not pathClear(loopPath, occupied) then
+				-- Pass 37 round 15: guard the walk path clearance check inside pcall.
+				local okPathClear, pathClearOk = pcall(function()
+					if not pathClear(loopPath, occupied) then
+						return false
+					end
+					return true
+				end)
+				if not okPathClear or not pathClearOk then
 					-- Pass 36 round 06: guard the walk path blocked print inside pcall.
 					pcall(function()
-						-- Pass 36 round 06: guard the walk path blocked print inside pcall.
-					pcall(function()
 						print(string.format("[Folk] %s skipped: walk path blocked", cfg.name))
-					end)
 					end)
 					loopPath = nil
 				end
 			end
 			if not loopPath then
 				-- Pass 20 round 11: a walker whose loop is missing or blocked still appears, standing on a clear spot.
-				local sx, sz = findSpot(cfg.x, cfg.z, occupied)
+				-- Pass 37 round 13: guard the blocked-loop fallback findSpot call inside pcall.
+				local okFallbackSpot, sx, sz = pcall(function()
+					local sx, sz = findSpot(cfg.x, cfg.z, occupied)
+					return sx, sz
+				end)
+				if not okFallbackSpot then
+					sx, sz = nil, nil
+				end
 				if not sx then
 					-- Pass 36 round 07: guard the no clear spot print inside pcall.
 					pcall(function()
@@ -954,13 +965,23 @@ function TownFolk.start()
 		pcall(function()
 			print(string.format("[Folk] %s (%s) at %.0f,%.0f,%.0f clear %s nearest doorway %s %.0f studs rig R6", cfg.name, cfg.role, spot.X, spot.Y, spot.Z, tostring(clear), doorName, doorDist))
 		end)
-		if cfg.loop and loopPath then
+		-- Pass 37 round 14: guard the walker loop condition inside pcall.
+		local okLoopOn, isLoopOn = pcall(function()
+			if cfg.loop and loopPath then
+				return true
+			end
+			return false
+		end)
+		if okLoopOn and isLoopOn then
 			for _, wp in ipairs(loopPath) do
 				table.insert(occupied, { x = wp.X, z = wp.Z })
 			end
-			for _, wp in ipairs(pathSamples(loopPath)) do
-				table.insert(occupied, { x = wp.X, z = wp.Z })
-			end
+			-- Pass 37 round 16: guard the loop path sample scan inside pcall.
+			local okSamples = pcall(function()
+				for _, wp in ipairs(pathSamples(loopPath)) do
+					table.insert(occupied, { x = wp.X, z = wp.Z })
+				end
+			end)
 		else
 			table.insert(occupied, { x = x, z = z })
 		end

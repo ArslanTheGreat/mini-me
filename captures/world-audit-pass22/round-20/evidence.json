@@ -1,0 +1,10 @@
+{
+ "pass": 22,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "f85a4be87",
+ "test": "scripts/test/test_world_pass22_round20.py",
+ "fix": {
+  "RusticLook.shrine": "RusticLook.shrine set light.Parent to flame without checking flame, so a nil part errored before flicker ran. Now wraps the candle light and flicker in if flame then."
+ }
+}

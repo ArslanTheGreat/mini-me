@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R02 break shade tier mix calms toward dark neutral</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG breakShadeTierCalm 0.08; breakShade mixes shadeColour 8% toward 54,46,38 after shadeTierBoost and before oreWarm.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 64 - 14% tier shade</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <rect x="81.0" y="70" width="58" height="90" rx="3" fill="#3a2a48" opacity="1.0"/>
+      <rect x="136.0" y="70" width="58" height="90" rx="3" fill="#2f3a34" opacity="1.0"/>
+      <rect x="191.0" y="70" width="58" height="90" rx="3" fill="#343233" opacity="1.0"/>
+      <text x="20" y="180" fill="#9aa4b2">shade can look purple or grey on dark rock</text>
+
+      <text x="12" y="218" fill="#9aa4b2">no dark neutral calm</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 64 - 8% dark neutral calm</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <rect x="81.0" y="70" width="58" height="90" rx="3" fill="#302a2d" opacity="1.0"/>
+      <rect x="136.0" y="70" width="58" height="90" rx="3" fill="#2b2f2b" opacity="1.0"/>
+      <rect x="191.0" y="70" width="58" height="90" rx="3" fill="#2d2b2a" opacity="1.0"/>
+      <text x="20" y="180" fill="#8fd694">8% toward 54,46,38 before ore gold warm</text>
+
+      <text x="12" y="218" fill="#9aa4b2">shadeCalm mix after shadeTierBoost</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Runs before oreWarm mix.</text>
+      <text x="18" y="86">Still dark shadow on dark rock.</text>
+      <text x="18" y="108">Tier hint stays faint.</text>
+      <text x="18" y="130">Ore gold warm still works on top.</text>
+      <text x="18" y="152">Same collapse shape and sink.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">break shadow stays neutral dark with a light tier hint</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: break shadow keeps a light tier hint but is not strongly purple or grey</text>  </g>
+</svg>
