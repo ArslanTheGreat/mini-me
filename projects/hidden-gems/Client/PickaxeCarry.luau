@@ -623,6 +623,10 @@ end
 
 function PickaxeCarry.idleLift(clock: number): number
 	local t = if isFiniteNumber(clock) then clock else 0
+	-- Pass 32 round 13: a non-number, non-string IDLE_BREATH must not be passed to tonumber.
+	if type(PickaxeCarry.IDLE_BREATH) ~= "number" and type(PickaxeCarry.IDLE_BREATH) ~= "string" then
+		PickaxeCarry.IDLE_BREATH = nil
+	end
 	local amp = tonumber(PickaxeCarry.IDLE_BREATH) or 0.012
 	if not isFiniteNumber(amp) then
 		amp = 0.012
@@ -1041,6 +1045,10 @@ local function feelPose(st, clock, weight)
 	end
 	local idleCut = math.clamp(1 - (pace + run) * idleMoveCut, 0.2, 1)
 	idle = idle * idleCut
+	-- Pass 32 round 16: a non-number, non-string WALK_RATE must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_RATE) ~= "number" and type(PickaxeCarry.WALK_RATE) ~= "string" then
+		PickaxeCarry.WALK_RATE = nil
+	end
 	local walkRate = tonumber(PickaxeCarry.WALK_RATE) or 9.5
 	if not isFiniteNumber(walkRate) then
 		walkRate = 9.5
@@ -1486,6 +1494,10 @@ function PickaxeCarry.step(dt)
 	end
 	local step = if type(dt) == "number" and dt == dt and dt > 0 and dt ~= math.huge then math.min(dt, 0.1) else (1 / 60)
 	local stepClamped = step
+	-- Pass 32 round 14: a non-number, non-string BLEND_SECONDS must not be passed to tonumber.
+	if type(PickaxeCarry.BLEND_SECONDS) ~= "number" and type(PickaxeCarry.BLEND_SECONDS) ~= "string" then
+		PickaxeCarry.BLEND_SECONDS = nil
+	end
 	local blend = tonumber(PickaxeCarry.BLEND_SECONDS)
 	if not blend or blend ~= blend or blend <= 0 or math.abs(blend) == math.huge then
 		blend = 0.2
@@ -1654,6 +1666,10 @@ function PickaxeCarry.step(dt)
 	character:SetAttribute("HG_PickCarryBackStart", math.floor((feel and feel.backStart or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryLean", math.floor((feel and feel.lean or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarrySwingLift", math.floor((feel and feel.swingLift or 0) * 100) / 100)
+	-- Pass 32 round 15: a non-number, non-string stage attribute must not be passed to tonumber.
+	if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
+		rawStage = 1
+	end
 	local stageShown = tonumber(rawStage) or 1
 	if stageShown ~= stageShown or stageShown == math.huge or stageShown == -math.huge then
 		stageShown = 1

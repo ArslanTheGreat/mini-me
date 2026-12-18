@@ -673,6 +673,10 @@ function PickaxeJuice.isRare(grade): boolean
 	if not g or g ~= g or math.abs(g) == math.huge then
 		return false
 	end
+	-- Pass 32 round 12: a non-number, non-string CONFIG.rareGrade must not be passed to tonumber.
+	if type(PickaxeJuice.CONFIG.rareGrade) ~= "number" and type(PickaxeJuice.CONFIG.rareGrade) ~= "string" then
+		PickaxeJuice.CONFIG.rareGrade = nil
+	end
 	local rare = tonumber(PickaxeJuice.CONFIG.rareGrade)
 	if not rare or rare ~= rare or math.abs(rare) == math.huge then
 		rare = 4

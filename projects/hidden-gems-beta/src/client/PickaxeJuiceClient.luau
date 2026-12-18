@@ -131,6 +131,10 @@ end
 
 -- Pass 20 round 10: a non-number, NaN or non-positive pool size must fall back to a safe whole count.
 local function poolCount(value, fallback, cap): number
+	-- Pass 32 round 06: a non-number, non-string pool size must not be passed to tonumber.
+	if type(value) ~= "number" and type(value) ~= "string" then
+		value = nil
+	end
 	local n = tonumber(value) or fallback
 	if not n or n ~= n or n <= 0 or math.abs(n) == math.huge then
 		n = fallback
@@ -152,6 +156,10 @@ local function ensurePool()
 	local ball = Instance.new("Part")
 	ball.Name = "HG_HitFlash"
 	ball.Shape = Enum.PartType.Ball
+	-- Pass 32 round 07: a non-number, non-string flashSize must not be passed to tonumber.
+	if type(CONFIG.flashSize) ~= "number" and type(CONFIG.flashSize) ~= "string" then
+		CONFIG.flashSize = nil
+	end
 	-- Pass 21 round 9: a corrupted flashSize must fall back before the pooled flash Size.
 	local poolFlashSize = tonumber(CONFIG.flashSize) or 1.6
 	if poolFlashSize ~= poolFlashSize or poolFlashSize <= 0 or math.abs(poolFlashSize) == math.huge then
@@ -466,6 +474,10 @@ local function slash(at: Vector3, colour: Color3)
 	if not made.slash or #made.slash == 0 then
 		return
 	end
+	-- Pass 32 round 08: a non-number, non-string slashSeconds must not be passed to tonumber.
+	if type(CONFIG.slashSeconds) ~= "number" and type(CONFIG.slashSeconds) ~= "string" then
+		CONFIG.slashSeconds = nil
+	end
 	local seconds = tonumber(CONFIG.slashSeconds) or 1.0
 	if seconds ~= seconds or seconds <= 0 or math.abs(seconds) == math.huge then
 		seconds = 1.0
@@ -496,6 +508,10 @@ local function slash(at: Vector3, colour: Color3)
 	hotMix = math.clamp(hotMix + streak, 0, 0.95)
 	hotMix = math.clamp(hotMix * Juice.hitStreakHot(state.hitHeat), 0, 0.95)
 	hotMix = math.clamp(hotMix * Juice.hitStreakSlash(state.hitHeat), 0, 0.95)
+	-- Pass 32 round 09: a non-number, non-string nextSlash must not be passed to tonumber.
+	if type(state.nextSlash) ~= "number" and type(state.nextSlash) ~= "string" then
+		state.nextSlash = 0
+	end
 	-- Pass 20 round 12: a corrupted nextSlash index must not index a nil slash slot.
 	local rawNext = tonumber(state.nextSlash)
 	if not rawNext or rawNext ~= rawNext or math.abs(rawNext) == math.huge then
@@ -611,6 +627,10 @@ local function sparks(at: Vector3, colour: Color3)
 		return
 	end
 	local made = ensurePool()
+	-- Pass 32 round 10: a non-number, non-string sparkCount must not be passed to tonumber.
+	if type(CONFIG.sparkCount) ~= "number" and type(CONFIG.sparkCount) ~= "string" then
+		CONFIG.sparkCount = nil
+	end
 	local count = tonumber(CONFIG.sparkCount) or 12
 	if count ~= count or math.abs(count) == math.huge then
 		count = 12
@@ -712,6 +732,10 @@ local function impactFrameFlash()
 		end
 	end
 	impactTimes = kept
+	-- Pass 32 round 11: a non-number, non-string impactFrameMaxPerSecond must not be passed to tonumber.
+	if type(CONFIG.impactFrameMaxPerSecond) ~= "number" and type(CONFIG.impactFrameMaxPerSecond) ~= "string" then
+		CONFIG.impactFrameMaxPerSecond = nil
+	end
 	-- Pass 19 round 10: a corrupted rate limit must fall back to the 3 per second default.
 	local maxPerSecond = tonumber(CONFIG.impactFrameMaxPerSecond) or 3
 	if maxPerSecond ~= maxPerSecond or maxPerSecond < 1 or math.abs(maxPerSecond) == math.huge then

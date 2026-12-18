@@ -364,6 +364,10 @@ function PickaxeClip.patternReset(state)
 	if not state then
 		return PickaxeClip.newPattern()
 	end
+	-- Pass 32 round 03: a non-table state must not be written as a pattern.
+	if type(state) ~= "table" then
+		return PickaxeClip.newPattern()
+	end
 	state.nextStage = 1
 	state.activeStage = 0
 	state.elapsed = 0
@@ -377,6 +381,14 @@ end
 function PickaxeClip.patternTap(state)
 	if not state then
 		return "ignore", 0
+	end
+	-- Pass 32 round 01: a non-table state must not be indexed for its stages.
+	if type(state) ~= "table" then
+		return "ignore", 0
+	end
+	-- Pass 32 round 04: a non-number, non-string activeStage must not be passed to tonumber.
+	if type(state.activeStage) ~= "number" and type(state.activeStage) ~= "string" then
+		state.activeStage = 0
 	end
 	-- Pass 10 round 6: a corrupted activeStage must not report busy or crash the pattern.
 	local activeStage = tonumber(state.activeStage)
@@ -410,6 +422,14 @@ end
 function PickaxeClip.patternStep(state, dt: number)
 	if not state then
 		return "idle", 0, 0
+	end
+	-- Pass 32 round 02: a non-table state must not be indexed for its clocks.
+	if type(state) ~= "table" then
+		return "idle", 0, 0
+	end
+	-- Pass 32 round 05: a non-number, non-string dt must not be passed to tonumber.
+	if type(dt) ~= "number" and type(dt) ~= "string" then
+		dt = 0
 	end
 	-- Pass 8 round 2: NaN or nil dt must not poison elapsed/idle and stall the pattern.
 	local step = tonumber(dt)

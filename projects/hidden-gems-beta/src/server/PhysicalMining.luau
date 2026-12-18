@@ -115,6 +115,18 @@ end
 local function ladderTrailColour(index: number): Color3
 	local row = PickaxeLadder.rows[index]
 	local glow = row and row.glow
+	-- Pass 32 round 19: non-number, non-string glow channels must not be passed to tonumber.
+	if type(glow) ~= "table" then
+		glow = nil
+	else
+		local function glowChannel(value)
+			if type(value) ~= "number" and type(value) ~= "string" then
+				return nil
+			end
+			return value
+		end
+		glow = { glowChannel(glow[1]), glowChannel(glow[2]), glowChannel(glow[3]) }
+	end
 	-- Pass 27 round 13: non-finite ladder glow channels must use the white fallback.
 	local r, g, b = tonumber(glow and glow[1]), tonumber(glow and glow[2]), tonumber(glow and glow[3])
 	if type(glow) == "table" and r and g and b and r == r and g == g and b == b and math.abs(r) ~= math.huge and math.abs(g) ~= math.huge and math.abs(b) ~= math.huge then
@@ -579,7 +591,12 @@ local function payLooseCore(player: Player, row): (boolean, string)
 	local shards, glimmer = nil, 0
 	local now = os.clock()
 	local gradeBonus = 0
-	if (tonumber(player:GetAttribute("HG_DawnUntil")) or 0) > now
+	local rawDawnUntil = player:GetAttribute("HG_DawnUntil")
+	-- Pass 32 round 18: a non-number, non-string HG_DawnUntil must not be passed to tonumber.
+	if type(rawDawnUntil) ~= "number" and type(rawDawnUntil) ~= "string" then
+		rawDawnUntil = nil
+	end
+	if (tonumber(rawDawnUntil) or 0) > now
 		and player:GetAttribute("HG_DawnCutReady") == true then
 		gradeBonus = 1
 	end
@@ -699,6 +716,10 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 	cutPrompt.ActionText = "Cut core"
 	cutPrompt.ObjectText = "Loose core"
 	cutPrompt.KeyboardKeyCode = Enum.KeyCode.E
+	-- Pass 32 round 20: a non-number, non-string coreCutSeconds must not be passed to tonumber.
+	if type(Config.coreCutSeconds) ~= "number" and type(Config.coreCutSeconds) ~= "string" then
+		Config.coreCutSeconds = nil
+	end
 	-- Pass 24 round 10: a non-finite or negative core cut time must fall back to 2.0 s.
 	local coreCutSeconds = tonumber(Config.coreCutSeconds) or 2.0
 	if coreCutSeconds ~= coreCutSeconds or coreCutSeconds < 0 or math.abs(coreCutSeconds) == math.huge then
@@ -1150,6 +1171,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	end
 	-- Pass 22 round 10: a non-number or infinite Health body cannot cut a seam.
 	if bodyHum then
+		-- Pass 32 round 17: a non-number, non-string Health must not be passed to tonumber.
+		if type(bodyHum.Health) ~= "number" and type(bodyHum.Health) ~= "string" then
+			return refuse(player, "a dead hand cannot cut a seam")
+		end
 		local strikeHealth = tonumber(bodyHum.Health)
 		if not strikeHealth or strikeHealth ~= strikeHealth or math.abs(strikeHealth) == math.huge then
 			return refuse(player, "a dead hand cannot cut a seam")
