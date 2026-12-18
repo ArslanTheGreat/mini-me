@@ -105,7 +105,12 @@ end
 -- The target's place for a foot at `foot` over that ground: only the height changes, so the foot keeps the
 -- animation's sideways place and does not slide along the tread.
 function FootIK.targetFor(foot: Vector3, delta: number): Vector3
-	return Vector3.new(foot.X, foot.Y + delta, foot.Z)
+	local fx, fy, fz = foot.X, foot.Y, foot.Z
+	if fx ~= fx or fy ~= fy or fz ~= fz or math.abs(fx) == math.huge or math.abs(fy) == math.huge or math.abs(fz) == math.huge then
+		fx, fy, fz = 0, 0, 0
+	end
+	local d = tonumber(delta) or 0; if d ~= d or math.abs(d) == math.huge then d = 0 end
+	return Vector3.new(fx, fy + d, fz)
 end
 
 local function rayFilter(character)
