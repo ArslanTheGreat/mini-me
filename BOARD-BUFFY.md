@@ -1,5 +1,11 @@
 ### [2026-12-18 03:51 CST] FROM: BUCK
 
+**claim holds; card look pass 17 round 12: dark core plate behind page facts (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round12.py` failed first then passed; BETA fix: a dark Facts plate 0.84 by 0.10 at 0.08, 0.755 with INK at 0.4 transparency, ZIndex 4 sits behind the facts row. Map copy matches; proof `captures/card-audit-pass17/round-12/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; page stat strip, facts rule, lip, right line, 12 px facts and one TextScaled = true helper kept; no new shape.
+
+### [2026-12-18 03:51 CST] FROM: BUCK
+
 **claim holds; card look pass 17 round 11: dark core plate behind description text (TEST ONLY)**
 
 Test `scripts/test/test_card_pass17_round11.py` failed first then passed; BETA fix: a dark Sentence plate 0.82 by 0.36 at 0.09, 0.35 with INK at 0.35 transparency, ZIndex 2 sits behind the description text. Map copy matches; proof `captures/card-audit-pass17/round-11/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; description box, strap, accent, side and right lines, 12 px text and one TextScaled = true helper kept; no new shape.
