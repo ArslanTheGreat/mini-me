@@ -142,7 +142,8 @@ local function applyPose(entry, key, row)
 
 	local targetHip = entry.baseHipHeight + row.hipOffset
 	if entry.humanoid and entry.humanoid.Parent then
-		if math.abs(entry.humanoid.HipHeight - targetHip) > 0.0001 then
+		local liveHip = entry.humanoid.HipHeight
+		if type(liveHip) ~= "number" or liveHip ~= liveHip or math.abs(liveHip) == math.huge or math.abs(liveHip - targetHip) > 0.0001 then
 			entry.humanoid.HipHeight = targetHip
 		end
 		entry.wroteHip = true
