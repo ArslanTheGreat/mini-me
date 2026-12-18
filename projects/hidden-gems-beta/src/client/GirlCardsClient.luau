@@ -1586,6 +1586,16 @@ cinemaNameRailTop.BackgroundTransparency = 0.75
 cinemaNameRailTop.BorderSizePixel = 0
 cinemaNameRailTop.ZIndex = 40
 cinemaNameRailTop.Parent = cinemaNamePlate
+
+local cinemaNameRailBottom = Instance.new("Frame")
+cinemaNameRailBottom.Name = "Reveal name plate rail bottom"
+cinemaNameRailBottom.Position = UDim2.new(0, 2, 1, -3)
+cinemaNameRailBottom.Size = UDim2.new(1, -4, 0, 1)
+cinemaNameRailBottom.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+cinemaNameRailBottom.BackgroundTransparency = 0.75
+cinemaNameRailBottom.BorderSizePixel = 0
+cinemaNameRailBottom.ZIndex = 40
+cinemaNameRailBottom.Parent = cinemaNamePlate
 local cinemaNameEdge = Instance.new("Frame")
 cinemaNameEdge.Name = "Reveal name edge"
 cinemaNameEdge.Position = UDim2.new(0, 12, 1, -116)
