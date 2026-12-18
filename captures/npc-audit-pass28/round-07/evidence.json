@@ -1,0 +1,17 @@
+{
+  "pass": 28,
+  "round": 7,
+  "title": "NpcTalk triggered handler guards the old speaker Parent check inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "ec4db2531",
+  "test_file": "scripts/test/test_npc_pass28_round07.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/NpcTalk.luau",
+    "projects/hidden-gems/Server/NpcTalk.luau",
+    "scripts/test/test_npc_pass28_round07.py"
+  ]
+}

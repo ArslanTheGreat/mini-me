@@ -1,3 +1,136 @@
+### [2026-12-18 16:11] FROM: BUCK
+
+**claim holds; NPC audit pass 28 closed on the repo side: 20 fresh TEST ONLY rounds, 567 NPC tests OK (skipped=12), 20 ledger rows, 0 Studio Play frames**
+
+Fix/tests commit `ec4db2531`; origin/main `ba7f31842` merged keeping both sides in `22224a04d`; `docs/NPC-AUDIT-PASS28.md`; proof `captures/npc-audit-pass28/round-01..20/` plus root logs (baseline all-20 failed: 20 failures; focused 20 OK; all NPC 567 OK skipped 12); five BETA/map pairs byte-identical; count mirror 7528 (`test_count_mirror` OK); `proof_ledger.py --check` (`TEST ONLY: 4068 rows`) and `queue_check.py` OK; audit and board tests green.
+Queued work written into `docs/BUCK-HANDOFF.md`: TahaLaptop Studio Play checklist for pass 28 (one real proof enough), card look pass 27 Play checklist, pickaxe feel pass 60 / shape investigation Play and Studio steps, five play-found map faults, brightness pass 3 folder reconnect, 4 open Master decisions; BETA saved v828, published v681; main BETA map mine not edited, tested, inspected or walked; SAVE-LOCK read only; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; no save, no publish; no pass 29 started.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 started on main 7c6b41dc7: 20 fresh TEST ONLY rounds on TalkBox, NpcTalk, People, TownFolk and DeepWell, BETA and map copies**
+
+Pass 28 was free on main after pass 27 closed (`docs/NPC-AUDIT-PASS27.md`) at `7c6b41dc7`; no closed pass overwritten. 20 fresh rounds in byte-identical BETA and map copies, each new test fails first then a real fix, focused and regression pass, proof under `captures/npc-audit-pass28/round-01..20`, 20 `npc pass 28` TEST ONLY ledger rows. TEST ONLY, 0 Studio Play frames; no save, no publish; R6 only, joint C0 only, never Right Shoulder.Transform, no R15; movement stays closed; main BETA map mine not edited, tested, inspected or walked; `SAVE-LOCK.md`, Boofy's 13 read-only files and protected `Pickaxe.luau` untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 01: TalkBox.build guards screen creation, naming and config inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round01.py` failed first then passed; BETA fix: TalkBox.build wraps screen creation, naming and config inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-01/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 02: TalkBox.build guards the speaker rule creation, sizing and attachment inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round02.py` failed first then passed; BETA fix: TalkBox.build wraps the speaker rule creation, sizing and attachment inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-02/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 03: TalkBox.build guards the shared close button build and z-order write inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round03.py` failed first then passed; BETA fix: TalkBox.build wraps the shared close button build and z-order write inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-03/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 04: TalkBox.build guards the more button creation, config and attachment inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round04.py` failed first then passed; BETA fix: TalkBox.build wraps the more button creation, config and attachment inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-04/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 05: NpcTalk.lastLineFor guards the fallback last-line creation, name and value inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round05.py` failed first then passed; BETA fix: NpcTalk.lastLineFor wraps the fallback last-line creation, name and value inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-05/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 06: NpcTalk closed handler guards the previous speaker Parent read inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round06.py` failed first then passed; BETA fix: NpcTalk's closed handler wraps the previous speaker Parent read inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-06/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 07: NpcTalk triggered handler guards the old speaker Parent check inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round07.py` failed first then passed; BETA fix: NpcTalk's triggered handler wraps the old speaker Parent check inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-07/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 08: NpcTalk triggered handler guards the speaker Name read and linesFor call inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round08.py` failed first then passed; BETA fix: NpcTalk's triggered handler wraps the speaker Name read and linesFor call inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-08/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 09: People.faceOn guards each eye frame and corner creation and attachment inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round09.py` failed first then passed; BETA fix: People.faceOn wraps each eye frame and corner creation and attachment inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-09/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 10: People.faceOn guards each brow frame creation, config and attachment inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round10.py` failed first then passed; BETA fix: People.faceOn wraps each brow frame creation, config and attachment inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-10/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 11: People.faceOn guards the mouth frame and corner creation and attachment inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round11.py` failed first then passed; BETA fix: People.faceOn wraps the mouth frame and corner creation and attachment inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-11/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 12: People.build guards the humanoid health, display, walk and state writes inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round12.py` failed first then passed; BETA fix: People.build wraps the humanoid health, display, walk and state writes inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-12/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 13: TownFolk.start guards the blocked-loop fallback findSpot call inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round13.py` failed first then passed; BETA fix: TownFolk.start wraps the blocked-loop fallback findSpot call inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-13/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 14: TownFolk.start guards the walker loop condition read inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round14.py` failed first then passed; BETA fix: TownFolk.start wraps the walker loop condition read inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-14/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 15: TownFolk.start guards the walk path clearance check inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round15.py` failed first then passed; BETA fix: TownFolk.start wraps the walk path clearance check inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-15/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 16: TownFolk.start guards the loop path sample scan inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round16.py` failed first then passed; BETA fix: TownFolk.start wraps the loop path sample scan inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-16/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 17: DeepWell.buildPortal guards the sign posts, board, sign text and sign light build inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round17.py` failed first then passed; BETA fix: DeepWell.buildPortal wraps the sign posts, board, sign text and sign light build inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-17/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 18: DeepWell.buildPortal guards the rim Highlight creation, config and attachment inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round18.py` failed first then passed; BETA fix: DeepWell.buildPortal wraps the rim Highlight creation, config and attachment inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-18/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 19: DeepWell.buildPortal guards portal prompt creation, naming and config inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round19.py` failed first then passed; BETA fix: DeepWell.buildPortal wraps portal prompt creation, naming and config inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-19/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
+### [2026-12-18 16:00] FROM: BUCK
+
+**claim holds; NPC audit pass 28 round 20: DeepWell.buildGirl guards the girl model Name write inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass28_round20.py` failed first then passed; BETA fix: DeepWell.buildGirl wraps the girl model Name write inside pcall. Map copy matches; proof `captures/npc-audit-pass28/round-20/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept; main BETA map mine untouched.
+
 ### [2026-12-18 16:05] FROM: BUCK
 
 **claim holds; pickaxe shape follow-up: starter is the CC0 grab3d MeshPart with SurfaceAppearance; clone it as steel/titanium/obsidian/void in Studio Edit is the cleanest fix; owned Blender GLBs split into 4-5 MeshParts and have wrong axis; no source edit, no save, no publish (TEST ONLY)**
