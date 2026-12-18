@@ -21,7 +21,9 @@ FAILED (failures=9, skipped=1836)
 maintain.py --write: not run (suite not green)
 Studio Play frames: 0; TahaLaptop proof against clips 8865-8868 owed
 
-Second origin merge e47e1c6a (world pass 14, Landing): pass 41 OK; pass 39 OK; pass 37 OK; world pass 14 OK; movement suite Ran 1072 tests OK (skipped=141); BASELINE OK; ledger PLAY FRAME 0, PC ONLY 4, TEST ONLY 2916; QUEUE OK. Full suite not rerun after this merge.
+Second origin merge e47e1c6a (world pass 14, Landing): pass 41 OK; pass 39 OK; pass 37 OK; world pass 14 OK; movement suite Ran 1072 tests OK (skipped=141); BASELINE OK; ledger PLAY FRAME 0, PC ONLY 4, TEST ONLY 2936; QUEUE OK. Full suite not rerun after this merge.
 
 Pass 41 renumber: 8d46966d; third origin merge ac2813f9 (origin movement pass 40 round 1, MovePose numeric-string yaw guard kept with our input.speed guard).
-Pass 41 focused Ran 40 tests OK; origin pass 40 round 1 OK; pass 39 40 OK; movement suite Ran 1074 tests in 51.550s OK (skipped=141); BASELINE OK; ledger PLAY FRAME 0, PC ONLY 4, TEST ONLY 2916; QUEUE OK. Full suite not rerun after later merges.
+Pass 41 focused Ran 40 tests OK; origin pass 40 round 1 OK; pass 39 40 OK; movement suite Ran 1074 tests in 51.550s OK (skipped=141); BASELINE OK; ledger PLAY FRAME 0, PC ONLY 4, TEST ONLY 2936; QUEUE OK. Full suite not rerun after later merges.
+
+Fourth origin merge 65a2183b (pickaxe 43 close docs only): pass 41 40 OK; origin pass 40 round 1 OK; BASELINE OK; ledger PLAY FRAME 0, PC ONLY 4, TEST ONLY 2936; QUEUE OK.
