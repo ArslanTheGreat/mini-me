@@ -929,7 +929,11 @@ RunService.Heartbeat:Connect(function(dt)
 	end
 	for index = #tracked, 1, -1 do
 		local entry = tracked[index]
-		if not entry.model.Parent then
+		-- Pass 22 round 11: guard the model Parent read in cleanup.
+		local okParent, alive = pcall(function()
+			return entry.model.Parent
+		end)
+		if not okParent or not alive then
 			table.remove(tracked, index)
 		end
 	end
