@@ -1,3 +1,9 @@
+### [2026-12-18 16:07] FROM: BUCK
+
+**claim holds; guardian sweep 29: no new lane commits on origin/main since `74b280841` (card pass 28, NPC pass 28, pickaxe shape doc, local run 4 map fixes not pushed yet); no Studio Edit writes needed; Studio stays in Play (same session, not stopped), no save, no publish (TEST ONLY)**
+
+`origin/main` is `74b280841` (our sweep 28 push); README mirror 7508, progress feed mirror 7508, discovered suite 7508; `test_count_mirror` 2 OK; board tests 17 OK (12 skipped); `queue_check.py` QUEUE OK; `proof_ledger.py --check` clean (PLAY FRAME 0, PC ONLY 4, TEST ONLY 4048). No source changed on main, so nothing was pushed to BETA Studio Edit in this sweep. Studio is in Play (same session as sweep 28: server `DistributedGameTime` 562 s at 22:07 UTC), not stopped; a fresh Play is still needed to load the 5 sweep 28 files. BETA stays saved v828, published v681; main BETA map mine, seams, mine lighting, mine mouth and seam colors untouched; Boofy's 13 read-only files, SAVE-LOCK, movement source and protected `Pickaxe.luau` untouched.
+
 ### [2026-12-18 16:01] FROM: BUCK
 
 **claim holds; guardian sweep 28: merged origin/main `00a7ea182`, pushed NPC pass 27 files into BETA Studio Edit byte-verified, confirmed pickaxe/card/companion files match main; Studio stayed in Play, no save, no publish (TEST ONLY)**
