@@ -288,7 +288,14 @@ local function floorAt(x: number, z: number, fromY: number): number?
 	end
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
-	local folkFolder = workspace:FindFirstChild("TownFolk")
+	-- Pass 25 round 13: guard the TownFolk folder lookup inside pcall.
+	local okFolkFolder, folkFolder = pcall(function()
+		local folkFolder = workspace:FindFirstChild("TownFolk")
+		return folkFolder
+	end)
+	if not okFolkFolder then
+		folkFolder = nil
+	end
 	params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
@@ -335,7 +342,14 @@ local function clearAt(x: number, y: number, z: number): boolean
 	end
 	local params = OverlapParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
-	local folkFolder = workspace:FindFirstChild("TownFolk")
+	-- Pass 25 round 14: guard the TownFolk folder lookup inside pcall.
+	local okFolkFolder, folkFolder = pcall(function()
+		local folkFolder = workspace:FindFirstChild("TownFolk")
+		return folkFolder
+	end)
+	if not okFolkFolder then
+		folkFolder = nil
+	end
 	params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}
 	-- Pass 21 round 15: guard the overlap query so a bad workspace fails closed.
 	local okBox, parts = pcall(function()
@@ -614,7 +628,14 @@ function TownFolk.start()
 		end
 	end
 	started = true
-	local holder = workspace:FindFirstChild("TownFolk")
+	-- Pass 25 round 15: guard the TownFolk folder lookup on restart inside pcall.
+	local okHolder, holder = pcall(function()
+		local holder = workspace:FindFirstChild("TownFolk")
+		return holder
+	end)
+	if not okHolder then
+		holder = nil
+	end
 	if holder then
 		-- Pass 20 round 14: guard the old folder destroy on a restart.
 		pcall(function()
@@ -720,8 +741,15 @@ function TownFolk.start()
 		end
 		-- Pass 14 round 8: only read a table look target, so a malformed cfg.look is ignored, not an error.
 		local safeLook = if type(cfg.look) == "table" then cfg.look else nil
-		local lookX = safeLook and safeLook.X
-		local lookZ = safeLook and safeLook.Z
+		-- Pass 25 round 16: guard the look target field reads inside pcall.
+		local okLook, lookX, lookZ = pcall(function()
+			local lookX = safeLook and safeLook.X
+			local lookZ = safeLook and safeLook.Z
+			return lookX, lookZ
+		end)
+		if not okLook then
+			lookX, lookZ = nil, nil
+		end
 		if type(lookX) ~= "number" or type(lookZ) ~= "number" or lookX ~= lookX or lookZ ~= lookZ
 			or math.abs(lookX) == math.huge or math.abs(lookZ) == math.huge then
 			lookX, lookZ = x - 1, z

@@ -373,8 +373,11 @@ function People.build(cfg): Model?
 			return d:IsA("BasePart")
 		end)
 		if okPart and isPart then
-			d.CanQuery = false
-			d.CanTouch = false
+			-- Pass 25 round 09: guard the build query and touch writes inside pcall.
+			pcall(function()
+				d.CanQuery = false
+				d.CanTouch = false
+			end)
 		end
 	end
 
@@ -471,7 +474,14 @@ local function place(model: Model, floorCF: CFrame)
 	if not finite(fx) or not finite(fy) or not finite(fz) then
 		return
 	end
-	local root = model:FindFirstChild("HumanoidRootPart")
+	-- Pass 25 round 11: guard the root lookup inside pcall.
+	local okFindRoot, root = pcall(function()
+		local root = model:FindFirstChild("HumanoidRootPart")
+		return root
+	end)
+	if not okFindRoot then
+		root = nil
+	end
 	-- Pass 17 round 3: guard the root IsA check inside pcall.
 	local okRoot, isRoot = pcall(function()
 		return root:IsA("BasePart")
@@ -596,7 +606,14 @@ function People.stand(model: Model, home: CFrame)
 	-- Pass 13 round 3: place uses the validated safeHome, never the raw home value.
 	place(model, safeHome)
 	local scanScale = 1
-	local area = model:GetAttribute("PersonArea")
+	-- Pass 25 round 12: guard the PersonArea attribute read inside pcall.
+	local okArea, area = pcall(function()
+		local area = model:GetAttribute("PersonArea")
+		return area
+	end)
+	if not okArea then
+		area = nil
+	end
 	if area == "street" then
 		scanScale = 1.3
 	elseif area == "forge" then
@@ -605,7 +622,14 @@ function People.stand(model: Model, home: CFrame)
 		scanScale = 0.8
 	end
 	local breathScale = 1
-	local role = model:GetAttribute("PersonRole")
+	-- Pass 25 round 12: guard the PersonRole attribute read inside pcall.
+	local okRole, role = pcall(function()
+		local role = model:GetAttribute("PersonRole")
+		return role
+	end)
+	if not okRole then
+		role = nil
+	end
 	if role == "sit" then
 		breathScale = 0.65
 	elseif role == "walk" then
@@ -725,7 +749,10 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 			return d:IsA("BasePart")
 		end)
 		if okPart and isPart then
-			d.CanCollide = false
+			-- Pass 25 round 10: guard the walker collision write inside pcall.
+			pcall(function()
+				d.CanCollide = false
+			end)
 		end
 	end
 	-- Pass 24 round 11: guard the walker speed write inside pcall.

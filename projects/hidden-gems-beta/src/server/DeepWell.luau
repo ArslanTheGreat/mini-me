@@ -126,10 +126,13 @@ local function push(player: Player)
 		before = 0
 	end
 	p.lastDust = p.dust
-	player:SetAttribute("DW_Shards", p.dust)
-	player:SetAttribute("DW_PityA", p.pityA)
-	player:SetAttribute("DW_PityS", p.pityS)
-	player:SetAttribute("DW_Pulls", p.pulls)
+	-- Pass 25 round 17: guard the well progress attribute writes inside pcall.
+	pcall(function()
+		player:SetAttribute("DW_Shards", p.dust)
+		player:SetAttribute("DW_PityA", p.pityA)
+		player:SetAttribute("DW_PityS", p.pityS)
+		player:SetAttribute("DW_Pulls", p.pulls)
+	end)
 	local parts = {}
 	local collection = if type(p.collection) == "table" then p.collection else {}
 	-- Pass 17 round 20: guard a non-table GIRLS list and non-table entry.
@@ -139,7 +142,10 @@ local function push(player: Player)
 			table.insert(parts, girl.id .. ":" .. tostring(collection[girl.id] or 0))
 		end
 	end
-	player:SetAttribute("DW_Collection", table.concat(parts, ","))
+	-- Pass 25 round 17: guard the collection attribute write inside pcall.
+	pcall(function()
+		player:SetAttribute("DW_Collection", table.concat(parts, ","))
+	end)
 	-- the first time the balance covers a pull, the well calls out
 	if before < DeepWell.COST and p.dust >= DeepWell.COST and DeepWell.onReady then
 		-- Pass 13 round 20: call onReady only when it is a function.
@@ -487,8 +493,11 @@ local function part(parent: Instance, name: string, size: Vector3, cf: CFrame, c
 end
 
 local function buildPortal(): Model
-	local old = workspace:FindFirstChild("DeepWellPortal")
-	if old then old:Destroy() end
+	-- Pass 25 round 18: guard the old portal lookup and destroy inside pcall.
+	pcall(function()
+		local old = workspace:FindFirstChild("DeepWellPortal")
+		if old then old:Destroy() end
+	end)
 	local model = Instance.new("Model")
 	model.Name = "DeepWellPortal"
 
@@ -867,7 +876,14 @@ end
 -- ---------------------------------------------------------------- start
 function DeepWell.start()
 	-- Studio test door, the same pattern as CuttingControl: fire one pull with no portal walk
-	local control = game:GetService("ServerStorage"):FindFirstChild("DeepWellControl")
+	-- Pass 25 round 19: guard the DeepWellControl lookup inside pcall.
+	local okFindControl, control = pcall(function()
+		local control = game:GetService("ServerStorage"):FindFirstChild("DeepWellControl")
+		return control
+	end)
+	if not okFindControl then
+		control = nil
+	end
 	-- Pass 13 round 16: a wrong-class DeepWellControl is replaced, not reused.
 	local okControl, isControl = pcall(function()
 		return control == nil or control:IsA("BindableFunction")
@@ -875,7 +891,10 @@ function DeepWell.start()
 	-- Pass 15 round 1: a missing control is created, never indexed as nil.
 	if control == nil or not okControl or not isControl then
 		if control then
-			control:Destroy()
+			-- Pass 25 round 19: guard the old control destroy inside pcall.
+			pcall(function()
+				control:Destroy()
+			end)
 		end
 		control = Instance.new("BindableFunction")
 		control.Name = "DeepWellControl"
@@ -905,8 +924,20 @@ function DeepWell.start()
 		store = DataStoreService:GetDataStore(STORE)
 	end)
 
-	local remotes = ReplicatedStorage:FindFirstChild("DeepWellRemotes")
-	if remotes then remotes:Destroy() end
+	-- Pass 25 round 20: guard the DeepWellRemotes lookup inside pcall.
+	local okFindRemotes, remotes = pcall(function()
+		local remotes = ReplicatedStorage:FindFirstChild("DeepWellRemotes")
+		return remotes
+	end)
+	if not okFindRemotes then
+		remotes = nil
+	end
+	if remotes then
+		-- Pass 25 round 20: guard the old remotes destroy inside pcall.
+		pcall(function()
+			remotes:Destroy()
+		end)
+	end
 	remotes = Instance.new("Folder")
 	remotes.Name = "DeepWellRemotes"
 	remotes.Parent = ReplicatedStorage
