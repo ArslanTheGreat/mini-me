@@ -245,3 +245,181 @@ recorded in the current BETA place.
   copies stay byte-identical at `153f021c...`.
 - The live BETA Edit contents were not read here; Step A is the missing read-only proof.
 - `SAVE-LOCK.md`, Boofy's 13 read-only files and movement stay untouched.
+
+## 5. Follow-up 2026-12-18 16:05 CST - starter mesh truth and the missing steel/titanium/obsidian/void templates
+
+Repo and Roblox asset investigation only. TEST ONLY, 0 Studio Play frames, no source edit, no
+save, no publish. The guardian push `00aebd286` (15:30 CST) and the walk-around check
+(15:37 CST) are read and kept. Protected `Pickaxe.luau` is still `18367` bytes, sha256
+`153f021c...`, in BETA and map.
+
+### 5.1 What the place has now
+
+- Guardian read-only Edit probe (15:30 CST): `ReplicatedStorage.ToolMeshes` is a Folder with
+  one child `starter`: MeshPart, MeshId `rbxassetid://135832411190704`, Size
+  `0.857 x 0.074 x 0.578`, `Anchored = true`, `CanCollide = false`, `CanTouch = false`,
+  `CanQuery = false`, `Massless = true`, child `SurfaceAppearance`, no scripts, parent
+  `ReplicatedStorage` (not Workspace).
+- Main content was written into Studio Edit and byte-verified: `Shared.Pickaxe` 18367 bytes
+  sha256 `153f021c...`, `Shared.Tools` 20629 bytes sha256 `9fd4a447...`; `PickaxeTiers`,
+  `PickaxeLadder` and `ToolOwn` already matched main and were not written.
+- Guardian live Play (session started before those Edit writes) read Wood Pickaxe
+  `HandleKind=mesh`, `MeshTemplate=starter`, `Handle=MeshPart`, Size
+  `3.300 x 0.285 x 2.225`, MeshId `rbxassetid://135832411190704`. Output had
+  `[Pick] Wood Pickaxe: mesh template ReplicatedStorage.ToolMeshes.starter`.
+- Only `starter` exists. Copper and higher tiers still print the fallback, for example
+  `Copper Pickaxe: no mesh in ReplicatedStorage.ToolMeshes.steel, part fallback stands in
+  (shaft 3.30 x 0.18 x 0.18, head 2.20)`; that is the plain block on a stick.
+- No fresh Play look confirmation from Master yet.
+
+### 5.2 The real `starter` mesh and whether a texture or SurfaceAppearance is needed
+
+`starter` is the CC0 grab3d pickaxe, not a flat block and not textureless:
+
+- Roblox asset API (`economy.roblox.com/v2/assets/<id>/details`, 18 Dec 2026):
+  `135832411190704` is a Mesh (`AssetTypeId 4`, name `mesh`), creator `Mundane_Lion`, created
+  `2026-12-13T00:34:28Z`; model `90558398660798` is `HG Pickaxe grab3d CC0 timber`, Model
+  (`AssetTypeId 10`), created `2026-12-13T00:34:34Z`.
+- Repo `projects/hidden-gems/assets/cc0/grab3d/pickaxe/pickaxe.glb` (526,068 bytes, sha256
+  `4d4934af...`): one mesh, one primitive, one material `pickaxe_body_pbr`, three embedded
+  PBR images (base colour, normal, metallic-roughness; 2K per its README).
+- Its authored dimensions are X `-0.47..+0.387` (0.857 studs long), Y `0..0.074` (0.074
+  thick), Z `-0.289..+0.289` (0.578 across the head). The stylised curved steel head,
+  honey-wood handle, leather grip and gold ring come from that mesh and its colour map.
+- So `TextureID` empty, `Material = Plastic`, grey `Color = (163, 162, 165)` and raw Size
+  `0.857 x 0.074 x 0.578` (shown as `0.86 x 0.07 x 0.58`) are normal for this MeshPart. Its
+  look comes from the child `SurfaceAppearance` maps, which override `TextureID`, `Material`
+  and `Color`. The 0.074 Y side is the pickaxe's thin side at its true 0.857 m size, not a
+  flat plate. `Pickaxe.fit` scales the longest axis x3.85 to `3.300 x 0.285 x 2.225`.
+- **No texture upload or mesh replacement is needed** while the child `SurfaceAppearance`
+  has non-empty maps. The guardian probe printed only the child's class, so add this
+  read-only check in Edit (command bar) and keep the lines with the proof:
+
+```lua
+local starter = game.ReplicatedStorage.ToolMeshes:FindFirstChild("starter")
+local sa = starter and starter:FindFirstChildOfClass("SurfaceAppearance")
+print("starter", starter and starter.ClassName, starter and starter.MeshId, starter and tostring(starter.Size))
+print("sa", sa and sa.ColorMap, sa and sa.NormalMap, sa and sa.MetalnessMap, sa and sa.RoughnessMap,
+  sa and tostring(sa.Color), sa and tostring(sa.Transparency), sa and sa.AlphaMode)
+```
+
+  Expected: `ColorMap`, `NormalMap`, `MetalnessMap` and `RoughnessMap` each print a non-empty
+  `rbxassetid://...`; `Color` white; `Transparency` 0. If any map is empty or the mesh looks
+  untextured grey in fresh Play, insert Model `90558398660798` again, take its MeshPart with
+  its `SurfaceAppearance`, rename it `starter`, and set the flags in 5.4; a script cannot
+  write `MeshPart.MeshId`.
+
+### 5.3 The four owned Blender pickaxes are not single-MeshPart drop-ins
+
+All five owned ids are Approved Model assets created 2026-12-12 (Roblox API, 18 Dec 2026):
+`86947868246397` Starter, `140627048036560` Steel, `90872020148274` Titanium,
+`118844165238489` Obsidian, `112812882707286` Void-Forged. Their GLBs under
+`projects/hidden-gems/assets/original/pickaxes/` are 3.58 MB to 3.98 MB and are not one-piece
+MeshParts:
+
+| key | GLB primitive count / materials | embedded textures | authored axes in GLB |
+| --- | --- | --- | --- |
+| `starter` | 4: `dark_oak`, `leather`, `forged_iron`, `gem_crystal` | 12 (3 PBR maps each, 1024) | handle along Y, head at +Y, pick tip -Z, thin along X |
+| `steel` | 4: same four | 12 | same |
+| `titanium` | 4: same four | 12 | same |
+| `obsidian` | 5: same four + `cave_rock` | 15 (1024) | same |
+| `void` | 5: same four + `cave_rock` | 15 (2048 maps) | same |
+
+- **They split on import.** `docs/GLB-MODELS.md` records one material per MeshPart; extra
+  material slots become extra MeshParts. Inserting one owned Model gives 4 or 5 MeshParts,
+  not the "single MeshPart" that `docs/PICKAXE-TIERS-PLAY-RUNBOOK.md` Step 1 expects.
+  `Pickaxe.build` clones exactly one `MeshPart` template as `Handle`, so cloning one chunk
+  would show only that material's faces (for example the handle without the head).
+- **Their axis is wrong for the grip.** The GLBs run along Y (head at +Y, about 1.15 m
+  after node scale); `Pickaxe.gripFrames` and `C1 = +0.3833 * Size.X` expect the placed
+  mesh's long axis along X with the head at -X and the butt at +X (the CC0 layout).
+  Rotating a template's CFrame does not rotate mesh-local axes, because `HGGrip` sets the
+  part frame from `C0`/`C1`. A clean owned template needs a re-export rotated in mesh data.
+- The owned meshes do carry their own textures (12 or 15 embedded maps), so a single-material
+  re-export would also need a SurfaceAppearance; they are not texture-free.
+
+### 5.4 Options for the missing `steel`, `titanium`, `obsidian`, `void`
+
+| option | what it does | source change | verdict |
+| --- | --- | --- | --- |
+| **A. Clone `starter` under the four names in Studio Edit** | Place 4 exact copies of the CC0 MeshPart as `steel`, `titanium`, `obsidian`, `void`. All 8 tiers use the CC0 mesh; existing `PickaxeTiers.LOOK` + `Tools.applyPickaxeLook` already tint each tier, add wrap/collar/pommel trim and use flat Slate for obsidian/uranium. | none | **Recommended now.** Zero repo edit, zero model/feel edit, all tiers print the mesh path and show a real pickaxe with distinct colour/material. |
+| **B. Change every rung's `borrow` to `starter`** | Edit `PickaxeLadder.rows` so all eight tiers name `starter`; same visual result as A through the ladder instead of the place. | `PickaxeLadder.luau` data edit + pins/docs | Not needed today. It changes the tier template identity, breaks `test_pickaxe_tier_templates` pins (`WANT_BORROW`, all five `OWNED_MESHES` used) and needs a guardian push of Ladder. Keep only as fallback if Master wants the ladder itself to read `starter` for all eight. |
+| **C. Add four owned MeshPart templates from the current uploads** | Place `steel`, `titanium`, `obsidian`, `void` from the owned Blender GLBs. | none for placement, but blocked by 5.3 | Blocked: import gives 4-5 MeshParts and wrong axis. Needs new single-primitive, single-atlas, head-at-`-X` GLB re-exports, new Model uploads, new `ASSET-IDS.md` / register / ladder id rows and Master approval. |
+
+### 5.5 Recommended fix - exact Studio Edit steps (guardian, BETA Studio Edit)
+
+No repository source, no `PickaxeLadder` edit, no `Pickaxe.luau` edit, no save, no publish.
+
+1. Run the read-only `SurfaceAppearance` probe in 5.2 and keep the lines.
+2. In Studio **Edit** (not only the running Play datamodel), select
+   `ReplicatedStorage.ToolMeshes.starter` and duplicate it four times. Rename the four new
+   children to the exact names `steel`, `titanium`, `obsidian`, `void`. Leave `starter`
+   unchanged. Do not rotate, do not resize, do not change MeshId, do not add `TextureID`.
+3. Each of the five children must read:
+
+| property / child | required value |
+| --- | --- |
+| parent | `ReplicatedStorage.ToolMeshes` (Folder) |
+| Name | `starter`, `steel`, `titanium`, `obsidian`, `void` (exact, lowercase) |
+| ClassName | `MeshPart` (`IsA("MeshPart") = true`) |
+| MeshId | `rbxassetid://135832411190704` (all five, the CC0 grab3d mesh) |
+| Size | `Vector3.new(0.857, 0.074, 0.578)` (keep the starter's exact size) |
+| Anchored | `true` |
+| CanCollide / CanTouch / CanQuery | `false` / `false` / `false` |
+| Massless | `true` |
+| Transparency | `0` |
+| child | exactly one `SurfaceAppearance` with maps from `starter`; no scripts, no extra parts |
+| TextureID / Material / Color | leave as `starter` has them (empty / `Plastic` / grey); `SurfaceAppearance` supplies the look |
+
+4. Read back all five in Edit with this read-only snippet and keep the lines:
+
+```lua
+for _, name in ipairs({"starter", "steel", "titanium", "obsidian", "void"}) do
+  local p = game.ReplicatedStorage.ToolMeshes:FindFirstChild(name)
+  local sa = p and p:FindFirstChildOfClass("SurfaceAppearance")
+  print(name, p and p.ClassName, p and p:IsA("MeshPart"), p and p.MeshId, p and tostring(p.Size),
+    p and p.Anchored, p and p.CanCollide, p and p.CanQuery, sa and "SurfaceAppearance" or "no SA")
+end
+```
+
+5. Start a **fresh** Play (a Play session that began before the Edit duplicates does not see
+   them). Check `Output` and the tool attributes. Expected first build line per rung:
+   - Wood / Stone: `[Pick] <name>: mesh template ReplicatedStorage.ToolMeshes.starter`
+   - Copper / Iron: `[Pick] <name>: mesh template ReplicatedStorage.ToolMeshes.steel`
+   - Gold / Crystal: `[Pick] <name>: mesh template ReplicatedStorage.ToolMeshes.titanium`
+   - Obsidian: `[Pick] Obsidian Pickaxe: mesh template ReplicatedStorage.ToolMeshes.obsidian`
+   - Uranium: `[Pick] Uranium Pickaxe: mesh template ReplicatedStorage.ToolMeshes.void`
+   No tier prints `part fallback stands in`.
+6. Each tool should read `HandleKind = mesh`, `MeshTemplate` = its template name, and
+   `Handle` a MeshPart near `3.300 x 0.285 x 2.225` with MeshId
+   `rbxassetid://135832411190704`. The existing tier look still applies: wood tint
+   `188,154,112`, stone `148,152,150`, copper `176,116,78`, iron `142,148,152`, gold
+   `176,148,92`, crystal `132,156,164`, obsidian `54,58,64` with `flat = true` (removes the
+   cloned `SurfaceAppearance`, Material `Slate`), uranium `132,148,126` with `flat = true`
+   (`Slate`); trim/wrap parts are the same `HG_Look_Wrap`, `HG_Look_Collar`, `HG_Look_Pommel`.
+   Use the Server view `player:SetAttribute("BETA_Pick", n)` to check a tier quickly.
+7. No save and no publish. If Master confirms the look, the next Play proof can be the
+   pass 57-60 checklist and the tier look check in `docs/PICKAXE-FEEL.md`.
+
+### 5.6 What Master must approve
+
+1. **Option A now:** clone `starter` to `steel`, `titanium`, `obsidian`, `void` in BETA
+   Edit so all eight tiers show the CC0 pickaxe with the existing tier tint and trim. This
+   keeps every code file, the pickaxe model and the feel scripts unchanged; the four higher
+   templates then have the same silhouette as `starter`, separated by colour/material.
+2. **Option C later, only if per-tier blade shapes are wanted:** approve new single-material
+   GLB re-exports of the owned Blender picks (one primitive/atlas, head at -X, butt at +X),
+   new Model uploads and new `ASSET-IDS.md` / register / ladder id rows. Until then the owned
+   uploaded GLBs cannot be used as single-MeshPart templates.
+3. **Fresh Play look:** confirm Wood Pickaxe on the CC0 starter shows the textured curved
+   pickaxe (not a grey flat plate). If it does not, approve re-inserting Model
+   `90558398660798` to refresh `SurfaceAppearance` maps as in 5.2.
+4. No pass 61 and no model/feel edit until Master approves.
+
+### 5.7 Checks run for this follow-up (repo side, TEST ONLY)
+
+- `python3 scripts/proof_ledger.py --check` and `python3 scripts/queue_check.py` after the
+  docs edits and origin merge.
+- Focused pinned tests: `test_pickaxe_tier_templates`, `test_pickaxe_assets`,
+  `test_pickaxe_tier_look`, `test_claim_heading`, `test_post_heading`.
+- Protected `Pickaxe.luau` sha256 `153f021c...`, 18367 bytes, BETA and map copies equal.
