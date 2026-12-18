@@ -1,5 +1,12 @@
 ### [2026-12-18 12:10] FROM: BUCK
 
+**claim holds; card look pass 19 round 18: Announce chip print id cleanup (TEST ONLY)**
+
+Announce chip print id cleanup landed; proof under captures/card-audit-pass19/round-18/ and docs/CARD-AUDIT-PASS19.md.
+test_card_pass19_round18.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 12:10] FROM: BUCK
+
 **claim holds; card look pass 19 round 17: Edge tap valid id guard (TEST ONLY)**
 
 Edge tap valid id guard landed; proof under captures/card-audit-pass19/round-17/ and docs/CARD-AUDIT-PASS19.md.

@@ -141,3 +141,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-17/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass19_round17.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - Announce chip print id cleanup
+
+- **Fault / gap:** announceCard printed the raw girl id, so control characters from a string id could enter the Output log.
+- **Fix:** Clean control characters from the girl id in the announceCard ready print with a printId string. Fix commit `86b93b6a5`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-18/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round18.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
