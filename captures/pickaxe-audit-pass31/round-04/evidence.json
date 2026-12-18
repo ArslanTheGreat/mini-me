@@ -1,0 +1,19 @@
+{
+  "pass": 31,
+  "round": 4,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuice.hitStreakGlow",
+  "fault": "PickaxeJuice.hitStreakGlow passed a table or boolean streak to tonumber, which errored.",
+  "fix": "hitStreakGlow resets a non-number, non-string streak to 0 before tonumber.",
+  "new_vs_earlier_passes": "Pass 29 round 9 guarded hitStreakReach and pass 30 guarded Hot, Bar, Pitch, Afterglow, Warm and Span; Glow was still unguarded.",
+  "test": "scripts/test/test_pickaxe_pass31_round04.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass31_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 984 tests in 0.435s FAILED (failures=1, skipped=223); pre-existing test_pickaxe_pass8_round11 camShake pin, not pass 31",
+  "commit": "81508ab1",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

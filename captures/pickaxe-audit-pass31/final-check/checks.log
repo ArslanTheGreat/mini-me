@@ -1,0 +1,26 @@
+PICKAXE AUDIT PASS 31 FINAL CHECK
+STATUS: TEST ONLY - 0 done, 0 Studio Play frames, no Studio work, no save or publish
+R1 b830c1ee; R2-R6 81508ab1; R7-R12 efaff930; R13-R17 6107e5bf; R18-R20 5b01f15c
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass31_round*.py'
+Ran 20 tests in 0.006s
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'
+Ran 984 tests in 0.435s
+FAILED (failures=1, skipped=223) - pre-existing test_pickaxe_pass8_round11 camShake pin
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2187 rows
+
+$ python3 scripts/maintain.py --check
+maintain: test suite failed: Ran 5180 tests in 101.568s FAILED (failures=96, errors=1, skipped=1836)
+failures: 2 count mirror, 1 pre-existing pickaxe pass8 round11 camShake pin, 94 outside-lane card/world/map/footsteps tests
+no count mirror written because full suite is not green
+
+$ cmp changed BETA sources vs projects/hidden-gems map copies
+identical (7 files)
