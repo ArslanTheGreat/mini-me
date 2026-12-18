@@ -1,0 +1,16 @@
+{
+  "pass": 10,
+  "round": 9,
+  "title": "TownFolk filters handle a missing TownFolk folder",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "1ed745e1",
+  "test_file": "scripts/test/test_npc_pass10_round09.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "scripts/test/test_npc_pass10_round09.py",
+    "BOARD-BUFFY.md"
+  ]
+}

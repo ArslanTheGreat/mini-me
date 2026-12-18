@@ -30,6 +30,14 @@ Tests fail first then pass; maps byte-identical; TEST ONLY, 0 Studio Play frames
 DayCycle.apply restored EnvironmentDiffuseScale 0.20, EnvironmentSpecularScale 0.14 and GeographicLatitude 52 with drift checks in BETA and map copy.
 test_world_pass10_round01 failed first then passed; TEST ONLY, 0 Studio Play frames, no save.
 
+### [2026-12-18 02:55] FROM: BUCK
+
+**claim holds; NPC pass 10 close: 20 rounds, proofs, ledger, doc and final check (TEST ONLY)**
+
+Proofs under captures/npc-audit-pass10/round-01..20 with fix hashes 70cdadbd, d4cd4d4f, 1ed745e1, a8190d2e, 84511e20 and 92b7ad88; 20 npc pass 10 TEST ONLY ledger rows; doc and queue updated.
+Focused pass 10 and all NPC 207 tests OK; queue OK; ledger TEST ONLY 2207 rows; full suite 5212 tests has 96 failures and 1 error outside NPC lane plus 2 count mirror so maintain --write not run; 0 Studio Play frames.
+
+
 ### [2026-12-18 02:48] FROM: BUCK
 
 **claim holds; movement audit pass 31 rounds 02-06: pose scale, yaw ease, clip fields and sprint state guards**

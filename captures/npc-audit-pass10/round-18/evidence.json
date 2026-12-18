@@ -1,0 +1,16 @@
+{
+  "pass": 10,
+  "round": 18,
+  "title": "DeepWell.copyCollection rejects corrupt counts",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "92b7ad88",
+  "test_file": "scripts/test/test_npc_pass10_round18.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "scripts/test/test_npc_pass10_round18.py",
+    "BOARD-BUFFY.md"
+  ]
+}

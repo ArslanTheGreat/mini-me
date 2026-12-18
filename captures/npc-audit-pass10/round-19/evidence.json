@@ -1,0 +1,16 @@
+{
+  "pass": 10,
+  "round": 19,
+  "title": "DeepWell.addDust guards the Miner bonus count",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "92b7ad88",
+  "test_file": "scripts/test/test_npc_pass10_round19.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "scripts/test/test_npc_pass10_round19.py",
+    "BOARD-BUFFY.md"
+  ]
+}
