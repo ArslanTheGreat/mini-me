@@ -1,3 +1,10 @@
+### [2026-12-17 19:19] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 03: MovePose.step sanitizes stored sprint and speed before easing (TEST ONLY)**
+
+Round 03 test failed on old source and passes with fix 14b28ffa; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-17 19:18] FROM: BUCK
 
 **claim holds; movement audit pass 27 round 02: MovePose.step sanitizes corrupted beat state (TEST ONLY)**
