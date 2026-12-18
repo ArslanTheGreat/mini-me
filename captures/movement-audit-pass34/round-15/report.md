@@ -1,6 +1,6 @@
 # Movement audit pass 34 round 15 (TEST ONLY)
 
-Fix commit: 06e2c553
+Fix commit: cbb88707
 
 Round 15: PlayerMoves.probeVault - PlayerMoves.probeVault refuses a non-finite root position. Fault: A NaN or infinite root position reached workspace:Raycast. Fix: probeVault checks finiteVector(root.Position) before the first ray. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

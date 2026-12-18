@@ -1,6 +1,6 @@
 # Movement audit pass 34 round 16 (TEST ONLY)
 
-Fix commit: 477272c0
+Fix commit: 4f7b2c7f
 
 Round 16: PlayerMoves.stepSprint - PlayerMoves.stepSprint treats an infinite Humanoid Health as dead. Fault: An infinite Health bypassed the > 0 dead check and kept sprint running. Fix: stepSprint clears sprint, burst and jump state for infinite Health. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 
