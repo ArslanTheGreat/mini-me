@@ -321,7 +321,11 @@ function People.build(cfg): Model?
 	-- Stock R6 body colours: head and bare arms are skin, covered by classic shirt and pants.
 	for _, name in ipairs({ "Head", "Left Arm", "Right Arm" }) do
 		local p = model:FindFirstChild(name)
-		if p and p:IsA("BasePart") then
+		-- Pass 18 round 1: guard the arm and head part IsA check inside pcall.
+		local okPart, isPart = pcall(function()
+			return p:IsA("BasePart")
+		end)
+		if p and okPart and isPart then
 			p.Color = skin
 			p.Material = Enum.Material.SmoothPlastic
 		end
