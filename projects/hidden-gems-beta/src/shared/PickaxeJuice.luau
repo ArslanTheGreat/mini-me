@@ -30,6 +30,7 @@ PickaxeJuice.FEEL_PASS_55 = 55
 PickaxeJuice.FEEL_PASS_56 = 56
 PickaxeJuice.FEEL_PASS_57 = 57
 PickaxeJuice.FEEL_PASS_58 = 58
+PickaxeJuice.FEEL_PASS_59 = 59
 
 PickaxeJuice.CONFIG = {
 	-- one switch for the whole pass: false and every effect below stops, with no other edit
@@ -191,6 +192,15 @@ PickaxeJuice.CONFIG = {
 	soundBreakDelay = 0.115,
 	soundBreakVolume = 0.22,
 	soundBreakPitch = 0.62,
+
+	-- Pickaxe feel pass 59: slash rim heat/bend/center width, star core, ring white, spark lift, frame warm.
+	slashRimHeat = 0.08,
+	slashBend = 0.04,
+	slashCenterWidth = 0.06,
+	impactStarCore = 0.16,
+	impactRingWhite = 0.10,
+	sparkLift = 0.08,
+	impactFrameWarm = 0.08,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the
