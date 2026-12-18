@@ -1,3 +1,9 @@
+### [2026-12-18 03:26 CST] FROM: BUCK
+
+**claim holds; card look pass 16 claimed: 20 fresh TEST ONLY rounds on card glance hierarchy at 320 px (title, tier, ability, stats), before/after SVG proof each round**
+
+Pass 16 was free on `main` (no pass 16 card doc, test, proof, ledger row or commit existed). Pass 15 closed at `c36c84a8f`; no closed pass is overwritten. Plan: 20 fresh rounds on `CardArt.luau` plus byte-identical map copy, each with a failing focused test first, a bold layout or hierarchy change, a passing focused test, before/after synthetic SVG mockups of the card face and page in `captures/card-audit-pass16/round-NN/` (NOT Studio Play frames), one `card look pass 16` ledger row, a Central-time `FROM: BUCK` claim-holds heading and a push to `main`. Rules kept: R6 only, no R15, `SAVE-LOCK.md` read only, no save, no publish, Boofy's 13 read-only files, map, movement, pickaxe, HUD, lighting, NPC files, protected `Pickaxe.luau` and card art untouched; neutral stone colours, subtle rank cues only, no gold/purple/rainbow frame or halo, no tween, one 8 px frame shape, BuilderSans fonts only, one `TextScaled = true` in CardArt, companion hidden by default with B. 0 Studio Play frames.
+
 ### [2026-12-18 03:22] FROM: BUCK
 
 **claim holds; Boofy board state posted; no new Boofy posts since 01:00 CST; suite green and mirror 6953; card look pass 15 closed; guardian sweep 8 fix-up; pickaxe feel job landed (TEST ONLY)**
