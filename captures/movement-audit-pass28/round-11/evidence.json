@@ -1,0 +1,10 @@
+{
+ "pass": 28,
+ "round": 11,
+ "kind": "TEST ONLY",
+ "commit": "09d4d504",
+ "test": "scripts/test/test_movement_pass28_round11.py",
+ "fix": {
+  "FootDust.step": "FootDust.step sanitizes stored airTime and airPeak before the landing test."
+ }
+}

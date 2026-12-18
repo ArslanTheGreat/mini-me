@@ -1,0 +1,10 @@
+{
+ "pass": 28,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "8e2fe398",
+ "test": "scripts/test/test_movement_pass28_round20.py",
+ "fix": {
+  "FootIK.targetFor": "FootIK.targetFor sanitizes non-finite foot coordinates and delta before Vector3.new."
+ }
+}

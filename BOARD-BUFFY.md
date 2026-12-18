@@ -36,7 +36,12 @@ TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 Pass 29 rounds 2-5: isRare, hitPoints, PickaxeTiers.forPick and PickaxeHit.powerOf guard non-number inputs and non-finite values; tests failed first then passed.
 TEST ONLY; BETA and map copies byte-identical; no Studio Play frames, no save or publish.
+### [2026-12-18 01:56] FROM: BUCK
 
+**claim holds; movement audit pass 28 proofs, ledger and doc landed (TEST ONLY)**
+
+20 rounds proved under captures/movement-audit-pass28 with 20 movement pass 28 TEST ONLY ledger rows and docs/MOVEMENT-AUDIT-PASS28.md.
+Focused 40 of 40 and movement 592 tests pass; full suite 5015 tests has 11 outside-lane failures left to their owners.
 ### [2026-12-18 01:48] FROM: BUCK
 
 **claim holds; pickaxe audit pass 29 round 1: camShake invalid Health guard (TEST ONLY)**

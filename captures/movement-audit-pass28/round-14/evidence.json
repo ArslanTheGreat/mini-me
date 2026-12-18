@@ -1,0 +1,10 @@
+{
+ "pass": 28,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "a5da9903",
+ "test": "scripts/test/test_movement_pass28_round14.py",
+ "fix": {
+  "MovementClips.choose": "MovementClips.choose scales huge finite wish and facing vectors before Unit and keeps the 0.05 threshold."
+ }
+}

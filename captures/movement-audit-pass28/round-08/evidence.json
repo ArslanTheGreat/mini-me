@@ -1,0 +1,10 @@
+{
+ "pass": 28,
+ "round": 8,
+ "kind": "TEST ONLY",
+ "commit": "fc93737e",
+ "test": "scripts/test/test_movement_pass28_round08.py",
+ "fix": {
+  "PlayerMoves requestStance/cycleStance/stepSprint": "PlayerMoves stance names trim whitespace in requestStance, stepSprint and cycleStance."
+ }
+}
