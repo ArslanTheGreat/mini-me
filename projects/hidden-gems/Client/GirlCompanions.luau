@@ -299,6 +299,22 @@ local function makeCard(slot, girl)
 	backInsetFoot.BorderSizePixel = 0
 	backInsetFoot.ZIndex = 0
 	backInsetFoot.Parent = backInset
+	for _, bracket in ipairs({
+		{ 0.06, 0.08, 0.10, 0.012 }, { 0.06, 0.08, 0.012, 0.06 },
+		{ 0.84, 0.08, 0.10, 0.012 }, { 0.938, 0.08, 0.012, 0.06 },
+		{ 0.06, 0.90, 0.10, 0.012 }, { 0.06, 0.86, 0.012, 0.06 },
+		{ 0.84, 0.90, 0.10, 0.012 }, { 0.938, 0.86, 0.012, 0.06 },
+	}) do
+		local cornerMark = Instance.new("Frame")
+		cornerMark.Name = "Back corner"
+		cornerMark.Position = UDim2.fromScale(bracket[1], bracket[2])
+		cornerMark.Size = UDim2.fromScale(bracket[3], bracket[4])
+		cornerMark.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+		cornerMark.BackgroundTransparency = 0.7
+		cornerMark.BorderSizePixel = 0
+		cornerMark.ZIndex = 0
+		cornerMark.Parent = backInset
+	end
 	local holder = Instance.new("Frame")
 	holder.Name = "Card holder"
 	holder.Size = UDim2.fromScale(1, 1)
