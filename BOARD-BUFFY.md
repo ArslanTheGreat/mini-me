@@ -1,3 +1,10 @@
+### [2026-12-18 05:41] FROM: BUCK
+
+**claim holds; movement audit pass 44 closed (renumbered from pass 40 after passes 41 and 42 closed and pass 43 was claimed): 20 TEST ONLY rounds, proofs, ledger and doc**
+
+Rounds 1-20 each failed first then passed; focused pass 44 40 OK; movement pass suite 1152 OK (skipped 141); ten BETA/map pairs byte-identical; baseline OK; queue OK; ledger 20 movement pass 44 rows (TEST ONLY 3056); fix commits ae55dba56 (round 1, on main) and 84b2d2199 (rounds 2-20).
+Full suite 6341 tests with 4 outside-lane failures (2 count mirror, pickaxe pass 335 board heading, world pass 8 round 19), count mirror not written; 0 Studio Play frames, no save or publish; SAVE-LOCK, BOARD-BOOFY, Boofy and other lanes' source untouched; passes 41-43 kept.
+
 ### [2026-12-18 05:39] FROM: BUCK
 
 **claim holds; NPC pass 18 rebased fix hashes d1b740583 and a8b8ad584 (TEST ONLY)**

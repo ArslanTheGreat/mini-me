@@ -3086,3 +3086,23 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 15 | 18 | Fault: GearPanel.screenWidth camera.ViewportSize type - screenWidth indexed camera.ViewportSize.X with no Vector2 check, so a camera object with a missing or malformed ViewportSize errored panel layout at load. Fix: screenWidth now requires camera and a Vector2 ViewportSize before reading X in BETA and the map copy; both copies byte-identical. | ca44a866 | TEST ONLY |
 | world pass 15 | 19 | Fault: GuidePanel.fit camera.ViewportSize type - fit read viewport.X and viewport.Y with no Vector2 check, so a camera object with a missing or malformed ViewportSize errored the panel fit. Fix: fit now replaces a non-Vector2 viewport with Vector2.new(360, 640) before the size math in BETA and the map copy; both copies byte-identical. | ca44a866 | TEST ONLY |
 | world pass 15 | 20 | Fault: HudClient.pop button Instance - pop called button:FindFirstChildOfClass with no Instance check, so a malformed or destroyed button entry errored the press pop. Fix: pop now returns unless button is an Instance before finding the UIStroke in BETA and the map copy; both copies byte-identical. | ca44a866 | TEST ONLY |
+| movement pass 44 | 1 | Fault: MovePose.step - MovePose.step accepts a numeric-string stored state.yaw instead of resetting it to 0. Fix in `ae55dba56`. | ae55dba56 | TEST ONLY |
+| movement pass 44 | 2 | Fault: MovePose.alpha - MovePose.alpha rejects an infinite dt instead of returning full alpha. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
+| movement pass 44 | 3 | Fault: MoveClip.strideFor - MoveClip.strideFor falls back to walk for a non-string name instead of indexing tables with it. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
+| movement pass 44 | 4 | Fault: MoveClip.pose - MoveClip.pose normalizes a non-string name to walk before the upgrade pose lookup. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
+| movement pass 44 | 5 | Fault: Parkour.step - Parkour.step resets a non-boolean input.jump to false so a truthy string cannot trigger a jump. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
+| movement pass 44 | 6 | Fault: Parkour.step - Parkour.step resets a non-boolean input.dash to false so a truthy string cannot start a dash. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
+| movement pass 44 | 7 | Fault: MoveFeel.clipPitch - MoveFeel.clipPitch sanitizes a non-number or non-finite sign to 0. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
+| movement pass 44 | 8 | Fault: MoveFeel.forgetCharacter - MoveFeel.forgetCharacter clears arm attributes only when the stored character is an Instance. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
+| movement pass 44 | 9 | Fault: FootDust.crossed - FootDust.crossed returns false for non-number or non-finite operands. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
+| movement pass 44 | 10 | Fault: FootDust.footAt - FootDust.footAt ignores a non-string side before building the leg name. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
+| movement pass 44 | 11 | Fault: FootIK.step - FootIK.step refuses a nil or non-table leg before leg.name. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
+| movement pass 44 | 12 | Fault: FootIK.step - FootIK.step refuses a non-string leg.name before concatenating the state key. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
+| movement pass 44 | 13 | Fault: MoveStride.aimRotation - MoveStride.aimRotation returns identity for a non-Vector3 or non-finite direction. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
+| movement pass 44 | 14 | Fault: MoveStride.legAnchor - MoveStride.legAnchor returns zero for a non-Instance or non-Motor6D joint. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
+| movement pass 44 | 15 | Fault: SprintWind.isSidePoint - SprintWind.isSidePoint returns false for a non-string point. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
+| movement pass 44 | 16 | Fault: SprintWind.pointOffset - SprintWind.pointOffset returns zero for a non-table ring. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
+| movement pass 44 | 17 | Fault: Locomotion.watch - Locomotion.watch refuses a non-Instance character before WaitForChild. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
+| movement pass 44 | 18 | Fault: Locomotion._play - Locomotion._play normalizes a non-string name to idle before publishing. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
+| movement pass 44 | 19 | Fault: PlayerMoves.writeStamina - PlayerMoves.writeStamina replaces a non-table stamina state before indexing it. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
+| movement pass 44 | 20 | Fault: PlayerMoves.setJumps - PlayerMoves.setJumps ignores a non-Instance character before SetAttribute. Fix in `84b2d2199`. | 84b2d2199 | TEST ONLY |
