@@ -46,8 +46,10 @@ end
 
 -- The grade a core pays: Radiant - Dawn Hold's next cut lifts it by one letter.
 function CuttingHouse.gradeNameFor(core, gradeBonus)
+	local raw = Config.gradeNames
 	local letters = Config.gradeNames or { "I", "II", "III", "IV", "V" }
-	local name = core and core.gradeName or "I"
+	letters = if type(raw) == "table" and #raw > 0 then raw else { "I", "II", "III", "IV", "V" }
+	local name = if type(core) == "table" and core.gradeName ~= nil then core.gradeName else "I"
 	local at = 1
 	for index, value in ipairs(letters) do
 		if value == tostring(name) then
@@ -62,6 +64,9 @@ end
 -- The rate for one core, straight from Config.
 function CuttingHouse.rateFor(core, gradeBonus)
 	if type(core) ~= "table" then
+		return nil
+	end
+	if type(Economy) ~= "table" or type(Economy.shardPerCut) ~= "table" or #Economy.shardPerCut == 0 then
 		return nil
 	end
 	local rawTier = safeNumber(core.tier, 1)
@@ -86,6 +91,9 @@ end
 
 -- Cut one core. Returns ok and a short result line.
 function CuttingHouse.cut(player)
+	if typeof(player) ~= "Instance" then
+		return false, "no player"
+	end
 	-- Pass 88: no Save here at all. The miner owns the core list, so this can never be out of step.
 	local Mining = require(script.Parent:WaitForChild("MiningService"))
 	local Wallet_ = Wallet()

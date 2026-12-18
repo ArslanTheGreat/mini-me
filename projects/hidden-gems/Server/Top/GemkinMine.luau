@@ -55,14 +55,20 @@ end
 function GemkinMine.levelOf(p, id)
 	local step = Growth.level(p, id)
 	local minLevel = if type(G.minLevel) == "number" and G.minLevel == G.minLevel then G.minLevel else 1
+	if minLevel == math.huge or minLevel == -math.huge then minLevel = 1 end
 	local maxLevel = if type(G.maxLevel) == "number" and G.maxLevel == G.maxLevel then G.maxLevel else 100
+	if maxLevel == math.huge or maxLevel == -math.huge then maxLevel = 100 end
 	local rawTop = if type(C) == "table" then C.maxLevel else nil
 	local top = math.max(1, if type(rawTop) == "number" and rawTop == rawTop then rawTop else 1)
+	if top == math.huge or top == -math.huge then top = 1 end
 	local level = minLevel + (maxLevel - minLevel) * (math.clamp(step, 0, top) / top)
 	return level, step
 end
 -- her real stats: the roster numbers times her level multiplier
 function GemkinMine.stats(p, id)
+	if type(Roster) ~= "table" or type(Roster.byId) ~= "table" or type(id) ~= "string" then
+		return nil
+	end
 	local row = Roster.byId[id]
 	local mining = row and row.mining
 	if not mining then

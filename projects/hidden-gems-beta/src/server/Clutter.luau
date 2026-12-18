@@ -41,21 +41,30 @@ local corridors = {
 }
 
 local function distToSegment(p, a, b)
+	if typeof(p) ~= "Vector3" or typeof(a) ~= "Vector3" or typeof(b) ~= "Vector3" then
+		return math.huge
+	end
 	local ab = b - a
 	local t = math.clamp((p - a):Dot(ab) / math.max(ab:Dot(ab), 0.001), 0, 1)
 	return (p - (a + ab * t)).Magnitude
 end
 
 local function blocked(pos)
+	if typeof(pos) ~= "Vector3" then
+		return true
+	end
 	for _, c in ipairs(corridors) do
-		if distToSegment(pos, c[1], c[2]) < c[3] then
+		if type(c) == "table" and typeof(c[1]) == "Vector3" and typeof(c[2]) == "Vector3" and type(c[3]) == "number" and distToSegment(pos, c[1], c[2]) < c[3] then
 			return true
 		end
 	end
-	for _, g in ipairs(Roster.placed()) do
-		local spot = Roster.spot(g)
-		if spot and (pos - spot).Magnitude < 4.5 then
-			return true
+	local placed = if type(Roster.placed) == "function" then Roster.placed() else nil
+	if type(placed) == "table" then
+		for _, g in ipairs(placed) do
+			local spot = if type(Roster.spot) == "function" then Roster.spot(g) else nil
+			if typeof(spot) == "Vector3" and (pos - spot).Magnitude < 4.5 then
+				return true
+			end
 		end
 	end
 	return false
@@ -344,6 +353,11 @@ end
 
 -- ---------------------------------------------------------------- placement
 local function groundTop(x, z, fromY)
+	if type(x) ~= "number" or x ~= x or x == math.huge or x == -math.huge
+		or type(z) ~= "number" or z ~= z or z == math.huge or z == -math.huge
+		or type(fromY) ~= "number" or fromY ~= fromY or fromY == math.huge or fromY == -math.huge then
+		return nil
+	end
 	local exclude = { folder }
 	for _ = 1, 24 do
 		local params = RaycastParams.new()
@@ -369,6 +383,9 @@ local function groundTop(x, z, fromY)
 end
 
 local function clusterOn(fn, pos, face, s, seat, ...)
+	if type(fn) ~= "function" or typeof(pos) ~= "Vector3" then
+		return 0
+	end
 	if blocked(pos) then
 		return 0
 	end
