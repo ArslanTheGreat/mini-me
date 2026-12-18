@@ -360,9 +360,9 @@ function MovePoseRunner.attach(character)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then
 		return refuse(character, "no Humanoid")
-	end; if type(humanoid.Health) == "number" and not (humanoid.Health > 0) then return refuse(character, "dead Humanoid") end
+	end; if type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health or math.abs(humanoid.Health) == math.huge or not (humanoid.Health > 0) then return refuse(character, "dead Humanoid") end
 	local root = character:FindFirstChild("HumanoidRootPart")
-	if not root then
+	if not root or not root:IsA("BasePart") then
 		return refuse(character, "no HumanoidRootPart")
 	end
 	-- Stock R6 `Animate` clips own every joint; this runner never writes a joint.

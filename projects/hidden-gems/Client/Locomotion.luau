@@ -94,7 +94,9 @@ local function pick(): string
 	if state == Enum.HumanoidStateType.Freefall then
 		return "fall"
 	end
-	if humanoid.MoveDirection.Magnitude > 0.1 or root.AssemblyLinearVelocity.Magnitude > MOVE_SPEED then
+	local moveMag = humanoid.MoveDirection.Magnitude; if type(moveMag) ~= "number" or moveMag ~= moveMag or math.abs(moveMag) == math.huge then moveMag = 0 end
+	local velMag = root.AssemblyLinearVelocity.Magnitude; if type(velMag) ~= "number" or velMag ~= velMag or math.abs(velMag) == math.huge then velMag = 0 end
+	if moveMag > 0.1 or velMag > MOVE_SPEED then
 		local sprint = player:GetAttribute("HG_Sprint") == true
 			or humanoid.WalkSpeed >= ((Config.sprintSpeed or 26) - 1)
 		return sprint and "run" or "walk"
