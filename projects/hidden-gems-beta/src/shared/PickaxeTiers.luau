@@ -84,6 +84,10 @@ PickaxeTiers.SEAM_HITS = 3
 PickaxeTiers.CORE_CUT_SECONDS = 2.0
 
 function PickaxeTiers.forPick(pick): any
+	-- Pass 29 round 4: a non-number, non-string pick level must not be passed to tonumber.
+	if type(pick) ~= "number" and type(pick) ~= "string" then
+		pick = 1
+	end
 	local n = tonumber(pick) or 1
 	-- Pass 23 round 4: a non-finite pick level must read as the first tier, not the top.
 	if n ~= n or math.abs(n) == math.huge then

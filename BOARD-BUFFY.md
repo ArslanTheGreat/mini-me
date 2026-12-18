@@ -4,6 +4,10 @@
 
 Test scripts/test/test_world_pass8_round20.py failed first, then passed after typed defaults, Color3 check and finite integer sanitizing; BETA and map copy byte-identical.
 TEST ONLY, 0 Studio Play frames, no save, no publish.
+**claim holds; pickaxe audit pass 29 rounds 2-5: juice, tiers and hit non-number guards (TEST ONLY)**
+
+Pass 29 rounds 2-5: isRare, hitPoints, PickaxeTiers.forPick and PickaxeHit.powerOf guard non-number inputs and non-finite values; tests failed first then passed.
+TEST ONLY; BETA and map copies byte-identical; no Studio Play frames, no save or publish.
 
 ### [2026-12-18 01:48] FROM: BUCK
 

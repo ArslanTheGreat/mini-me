@@ -526,8 +526,22 @@ end
 -- more when the pick is tier 2 or better and the third hit lands. This is a read of the server's own rule,
 -- not a second roll, and it is why the floating number is 1 or 2 and never a random value.
 function PickaxeJuice.hitPoints(pick, hits): number
+	-- Pass 29 round 3: a non-number, non-string pick or hit count must not be passed to tonumber.
+	if type(pick) ~= "number" and type(pick) ~= "string" then
+		pick = 1
+	end
+	if type(hits) ~= "number" and type(hits) ~= "string" then
+		hits = 0
+	end
 	local p = tonumber(pick) or 1
 	local h = tonumber(hits) or 0
+	-- Pass 29 round 3: a NaN or infinite pick or hit count must fall back before the rules.
+	if p ~= p or math.abs(p) == math.huge then
+		p = 1
+	end
+	if h ~= h or math.abs(h) == math.huge then
+		h = 0
+	end
 	-- Pass 19 round 8: fractional pick and hit counts floor before the tier and third-hit rules.
 	p = math.floor(p)
 	h = math.floor(h)
@@ -538,8 +552,20 @@ function PickaxeJuice.hitPoints(pick, hits): number
 end
 
 function PickaxeJuice.isRare(grade): boolean
+	-- Pass 29 round 2: a non-number, non-string grade must not be passed to tonumber.
+	if type(grade) ~= "number" and type(grade) ~= "string" then
+		return false
+	end
 	local g = tonumber(grade)
-	return g ~= nil and g >= PickaxeJuice.CONFIG.rareGrade
+	-- Pass 29 round 2: a NaN or infinite grade is not a rare ore.
+	if not g or g ~= g or math.abs(g) == math.huge then
+		return false
+	end
+	local rare = tonumber(PickaxeJuice.CONFIG.rareGrade)
+	if not rare or rare ~= rare or math.abs(rare) == math.huge then
+		rare = 4
+	end
+	return g >= rare
 end
 
 return PickaxeJuice

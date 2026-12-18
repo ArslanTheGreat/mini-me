@@ -29,6 +29,10 @@ PickaxeHit.FACING_MIN = 0.1
 -- Pass 335: `not (n >= 1)` also catches NaN, so a malformed value still clamps to 1 as the old
 -- `math.max(1, math.floor(...))` strike clamp did instead of returning NaN.
 function PickaxeHit.powerOf(value: any): number
+	-- Pass 29 round 5: a non-number, non-string value must not be passed to tonumber.
+	if type(value) ~= "number" and type(value) ~= "string" then
+		value = 1
+	end
 	local n = tonumber(value)
 	if not n or not (n >= 1) then
 		return 1
