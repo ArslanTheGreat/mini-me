@@ -183,7 +183,7 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	if humanoid.AutoRotate then
 		humanoid.AutoRotate = false
 	end
-	local moving = (moveX * moveX + moveZ * moveZ) > 0.0001
+	if type(moveX) ~= "number" and type(moveX) ~= "string" then moveX = 0 end; if type(moveZ) ~= "number" and type(moveZ) ~= "string" then moveZ = 0 end; moveX = tonumber(moveX) or 0; if moveX ~= moveX or math.abs(moveX) == math.huge then moveX = 0 end; moveZ = tonumber(moveZ) or 0; if moveZ ~= moveZ or math.abs(moveZ) == math.huge then moveZ = 0 end; local moving = (moveX * moveX + moveZ * moveZ) > 0.0001
 	local travel = math.deg(math.atan2(-moveX, -moveZ))
 	local camera = workspace.CurrentCamera
 	local cameraYaw = 0 -- pass 5: no camera reads world forward, not travel
@@ -315,11 +315,11 @@ function MovePoseRunner.easeFov(character, state, dt)
 	local camera = workspace.CurrentCamera
 	if not camera then
 		MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0; state.outFov = MovePoseRunner.fov; return state.outFov
-	end
+	end; if type(state.outSprint) ~= "number" and type(state.outSprint) ~= "string" then state.outSprint = 0 end; state.outSprint = tonumber(state.outSprint) or 0; if state.outSprint ~= state.outSprint or math.abs(state.outSprint) == math.huge then state.outSprint = 0 end
 	-- PASS 12: only the local player's camera and FOV globals are touched; remote publishes base
 	local target = MovePose.FOV.base + (MovePose.FOV.sprint - MovePose.FOV.base) * (state.outSprint or 0)
 	MovePoseRunner.fov = MovePose.ease(MovePoseRunner.fov, target, dt or 1 / 60, MovePose.FOV.seconds)
-	MovePoseRunner.fovKick = MovePose.ease(MovePoseRunner.fovKick or 0, (MovePose.FOV.kick or 4) * (tonumber(player:GetAttribute("HG_SprintBurst")) or 0), dt or 1 / 60, MovePose.FOV.kickSeconds or 0.25)
+	if type(player:GetAttribute("HG_SprintBurst")) ~= "number" and type(player:GetAttribute("HG_SprintBurst")) ~= "string" then player:SetAttribute("HG_SprintBurst", 0) end; MovePoseRunner.fovKick = MovePose.ease(MovePoseRunner.fovKick or 0, (MovePose.FOV.kick or 4) * (tonumber(player:GetAttribute("HG_SprintBurst")) or 0), dt or 1 / 60, MovePose.FOV.kickSeconds or 0.25)
 	local shown = MovePoseRunner.fov + MovePoseRunner.fovKick; state.outFov = shown
 	if type(camera.FieldOfView) ~= "number" or camera.FieldOfView ~= camera.FieldOfView or math.abs(camera.FieldOfView) == math.huge then camera.FieldOfView = shown end; if math.abs(camera.FieldOfView - shown) > 0.05 then camera.FieldOfView = shown end
 	return shown
