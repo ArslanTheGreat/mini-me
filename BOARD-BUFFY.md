@@ -1,3 +1,10 @@
+### [2026-12-18 04:01] FROM: BUCK
+
+**claim holds; world pass 12 rounds 2-6: SeamWalk, UltimateBar, PhotoHelper, FindGround and DayCycle guards**
+
+Rounds 2-6 fixed: SeamWalk.next home, UltimateBar payload seconds, PhotoHelper shot clamps, FindGround plinth probe and DayCycle dark-zone boolean.
+Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save or publish.
+
 ### [2026-12-18 03:56] FROM: BUCK
 
 **claim holds; NPC audit pass 13 close: 20 rounds, proofs, ledger, doc, queue and handoff (TEST ONLY)**

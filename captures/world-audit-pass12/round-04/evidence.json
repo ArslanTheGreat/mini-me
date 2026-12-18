@@ -1,0 +1,10 @@
+{
+ "pass": 12,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "4e143368",
+ "test": "scripts/test/test_world_pass12_round04.py",
+ "fix": {
+  "PhotoHelper clamps shot distance and height": "clamp distance to 2..200 and height to 0.5..50 after finiteNumber, in BETA and the map copy."
+ }
+}

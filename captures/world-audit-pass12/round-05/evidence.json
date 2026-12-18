@@ -1,0 +1,10 @@
+{
+ "pass": 12,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "cd45ec1b",
+ "test": "scripts/test/test_world_pass12_round05.py",
+ "fix": {
+  "FindGround plinth check excludes the plinth itself": "probe below the plinth at Y - 0.4 for 1.0 and exclude both folder and plinth, in BETA and the map copy."
+ }
+}

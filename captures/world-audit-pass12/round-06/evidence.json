@@ -1,0 +1,10 @@
+{
+ "pass": 12,
+ "round": 6,
+ "kind": "TEST ONLY",
+ "commit": "34dbf0ae",
+ "test": "scripts/test/test_world_pass12_round06.py",
+ "fix": {
+  "DayCycle.apply requires boolean true for HG_DarkZone": "require the attribute to be boolean true, in BETA and the map copy."
+ }
+}
