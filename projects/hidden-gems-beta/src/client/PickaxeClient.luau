@@ -194,6 +194,10 @@ noticeMutedUntil = os.clock() + 1.0
 
 local function refresh()
 	local char = player.Character
+	-- Pass 34 round 18: a non-Instance character must not error before the notice gate.
+	if typeof(char) ~= "Instance" then
+		char = nil
+	end
 	local hum = char and char:FindFirstChildOfClass("Humanoid")
 	-- Pass 7 round 12: a dead body must not show the no-pickaxe notice either.
 	if not char or not hum or (type(hum.Health) == "number" and hum.Health <= 0) then
@@ -295,6 +299,10 @@ player.CharacterAdded:Connect(function(char)
 	notice.Visible = false
 	task.wait(0.6)
 	if player.Character ~= char then
+		return
+	end
+	-- Pass 34 round 19: a non-Instance character must not be read for Parent after the wait.
+	if typeof(char) ~= "Instance" then
 		return
 	end
 	-- Pass 20 round 13: the wait can span a removed body; do not read a destroyed character.

@@ -144,6 +144,7 @@ local function newInstance(className)
         Position = Vector3.new(0, 0, 0),
         Size = Vector3.new(1, 1, 1),
         Transparency = 0,
+        LocalTransparencyModifier = 0,
         CFrame = CFrame.new(0, 0, 0),
     }
     setmetatable(self, {
@@ -252,6 +253,7 @@ HG.CLOCK = 0
 os = { clock = function() return HG.CLOCK end }
 typeof = function(v)
     if type(v) == "table" then
+        if rawget(v, "ClassName") ~= nil then return "Instance" end
         local t = rawget(v, "__type")
         if t then return t end
     end
@@ -294,6 +296,7 @@ local function makePlayer(name, pick, withTool)
         tool.Parent = character
     end
     local p = {
+        ClassName = "Player",
         Name = name,
         UserId = 1,
         Character = character,
@@ -373,9 +376,9 @@ local player2 = makePlayer("TierTester", 1, true)
 HG.CLOCK = 20
 local r = Mining.strike(player2, aim)
 want(r == false, "tier 2 seam refuses a tier 1 player")
-want(player2:GetAttribute("HG_LastRefusal") == "This seam needs a Guild pick.",
+want(player2:GetAttribute("HG_LastRefusal") == "This seam needs a Stone Pickaxe.",
     "refusal names the tier: " .. tostring(player2:GetAttribute("HG_LastRefusal")))
-want(player2:GetAttribute("BETA_Toast") == "This seam needs a Guild pick.",
+want(player2:GetAttribute("BETA_Toast") == "This seam needs a Stone Pickaxe.",
     "toast names the tier: " .. tostring(player2:GetAttribute("BETA_Toast")))
 want(seam2:GetAttribute("MineStr") == nil, "refused tier leaves the seam untouched")
 want((HG.IMPACT or 0) == 0, "refused tier sends no pickaxe juice")
@@ -519,7 +522,7 @@ class BareHandHeadlessTest(unittest.TestCase):
     def test_bare_hands_are_refused_and_pick_refusal_is_only_tier(self) -> None:
         output = _run_spec()
         self.assertIn("BARE_BLOCK mineStr=nil shards=0 impact=0", output)
-        self.assertIn("REFUSAL=This seam needs a Guild pick.", output)
+        self.assertIn("REFUSAL=This seam needs a Stone Pickaxe.", output)
         self.assertIn("BAD=0", output)
 
     def test_stat_hit_lands_with_power_one_hit_per_click_and_range(self) -> None:

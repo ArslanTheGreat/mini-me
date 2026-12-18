@@ -465,6 +465,10 @@ end
 -- Pass 3 round 8: the equipped pickaxe Tier is the authority; BETA_Pick is only the fallback.
 local function pickNow(): number
 	local character = player.Character
+	-- Pass 34 round 14: a non-Instance character must not be walked for tools.
+	if typeof(character) ~= "Instance" then
+		character = nil
+	end
 	if character then
 		for _, child in ipairs(character:GetChildren()) do
 			if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
@@ -669,6 +673,10 @@ local function sparks(at: Vector3, colour: Color3)
 		count = 12
 	end
 	count = math.clamp(math.floor(count), 1, #made.sparks)
+	-- Pass 34 round 09: a non-number, non-string sparkSeconds must not be passed to tonumber.
+	if type(CONFIG.sparkSeconds) ~= "number" and type(CONFIG.sparkSeconds) ~= "string" then
+		CONFIG.sparkSeconds = nil
+	end
 	local seconds = tonumber(CONFIG.sparkSeconds) or 0.38
 	if seconds ~= seconds or seconds <= 0 or math.abs(seconds) == math.huge then
 		seconds = 0.38
@@ -889,9 +897,23 @@ local function shake(heavy: boolean)
 	if rawRow ~= nil and type(rawRow) ~= "table" then
 		rawRow = nil
 	end
+	local rawSeconds = rawRow and rawRow.seconds
+	-- Pass 34 round 07: a non-number, non-string row seconds must not be passed to tonumber.
+	if type(rawSeconds) ~= "number" and type(rawSeconds) ~= "string" then
+		if rawRow then
+			rawRow["seconds"] = nil
+		end
+	end
 	local rowSeconds = tonumber(rawRow and rawRow.seconds) or (if heavy then 0.20 else 0.12)
 	if rowSeconds ~= rowSeconds or rowSeconds <= 0 or math.abs(rowSeconds) == math.huge then
 		rowSeconds = if heavy then 0.20 else 0.12
+	end
+	local rawAmplitude = rawRow and rawRow.amplitude
+	-- Pass 34 round 08: a non-number, non-string row amplitude must not be passed to tonumber.
+	if type(rawAmplitude) ~= "number" and type(rawAmplitude) ~= "string" then
+		if rawRow then
+			rawRow["amplitude"] = nil
+		end
 	end
 	local rowAmplitude = tonumber(rawRow and rawRow.amplitude) or (if heavy then 0.16 else 0.06)
 	if rowAmplitude ~= rowAmplitude or math.abs(rowAmplitude) == math.huge then
@@ -924,10 +946,20 @@ local function flash(at: Vector3, colour: Color3)
 	if not Juice.on("flash") then
 		return
 	end
+	-- Pass 34 round 04: a non-number, non-string flashSeconds must not be passed to tonumber.
+	local rawFlashSeconds = rawget(CONFIG, "flashSeconds")
+	if type(rawFlashSeconds) ~= "number" and type(rawFlashSeconds) ~= "string" then
+		CONFIG["flashSeconds"] = nil
+	end
 	-- Pass 19 round 11: a corrupted flash timer or size must fall back before TweenInfo and Size.
 	local flashSeconds = tonumber(CONFIG.flashSeconds) or 0.18
 	if flashSeconds ~= flashSeconds or flashSeconds <= 0 or math.abs(flashSeconds) == math.huge then
 		flashSeconds = 0.18
+	end
+	-- Pass 34 round 05: a non-number, non-string flashSize must not be passed to tonumber.
+	local rawFlashSize = rawget(CONFIG, "flashSize")
+	if type(rawFlashSize) ~= "number" and type(rawFlashSize) ~= "string" then
+		CONFIG["flashSize"] = nil
 	end
 	local flashSize = tonumber(CONFIG.flashSize) or 1.6
 	if flashSize ~= flashSize or flashSize <= 0 or math.abs(flashSize) == math.huge then
@@ -965,6 +997,10 @@ local function chips(at: Vector3, colour: Color3)
 	end
 	local made = ensurePool()
 	local chipCount = poolCount(CONFIG.chipCount, 12, 32)
+	-- Pass 34 round 10: a non-number, non-string chipSeconds must not be passed to tonumber.
+	if type(CONFIG.chipSeconds) ~= "number" and type(CONFIG.chipSeconds) ~= "string" then
+		CONFIG.chipSeconds = nil
+	end
 	-- Pass 20 round 11: a corrupted chip timer must fall back before TweenInfo and the late hide delay.
 	local chipSeconds = tonumber(CONFIG.chipSeconds) or 0.5
 	if chipSeconds ~= chipSeconds or chipSeconds <= 0 or math.abs(chipSeconds) == math.huge then
@@ -1143,10 +1179,19 @@ local function floatNumber(at: Vector3, points: number, critical: boolean)
 		slot.labelTween:Cancel()
 		slot.labelTween = nil
 	end
+	-- Pass 34 round 11: a non-number, non-string numberSeconds must not be passed to tonumber.
+	if type(CONFIG.numberSeconds) ~= "number" and type(CONFIG.numberSeconds) ~= "string" then
+		CONFIG.numberSeconds = nil
+	end
 	-- Pass 19 round 16: corrupted number timing, rise and sizes must fall back before TweenInfo and TextSize.
 	local numberSeconds = tonumber(CONFIG.numberSeconds) or 0.7
 	if numberSeconds ~= numberSeconds or numberSeconds <= 0 or math.abs(numberSeconds) == math.huge then
 		numberSeconds = 0.7
+	end
+	-- Pass 34 round 06: a non-number, non-string numberRise must not be passed to tonumber.
+	local rawNumberRise = rawget(CONFIG, "numberRise")
+	if type(rawNumberRise) ~= "number" and type(rawNumberRise) ~= "string" then
+		CONFIG["numberRise"] = nil
 	end
 	local numberRise = tonumber(CONFIG.numberRise) or 2.4
 	if numberRise ~= numberRise or math.abs(numberRise) == math.huge then
@@ -1276,6 +1321,10 @@ local function showBannerNow(text: string)
 	end
 	bannerTween = TweenService:Create(banner, TweenInfo.new(0.18), { TextTransparency = 0, BackgroundTransparency = 0.12 })
 	bannerTween:Play()
+	-- Pass 34 round 12: a non-number, non-string bannerSeconds must not be passed to tonumber.
+	if type(CONFIG.bannerSeconds) ~= "number" and type(CONFIG.bannerSeconds) ~= "string" then
+		CONFIG.bannerSeconds = nil
+	end
 	-- Pass 19 round 17: a corrupted banner seconds value must fall back before task.delay.
 	local bannerSeconds = tonumber(CONFIG.bannerSeconds) or 2.4
 	if bannerSeconds ~= bannerSeconds or bannerSeconds <= 0 or math.abs(bannerSeconds) == math.huge then
@@ -1426,7 +1475,15 @@ local function onImpact(at, _tier, hitColour, breaking)
 		return
 	end
 	local character = state.character
+	-- Pass 34 round 20: a non-Instance character must not be read for a Humanoid.
+	if typeof(character) ~= "Instance" then
+		character = nil
+	end
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	-- Pass 34 round 13: a non-number, non-string Health must not be passed to tonumber.
+	if humanoid and type(humanoid.Health) ~= "number" and type(humanoid.Health) ~= "string" then
+		humanoid = nil
+	end
 	-- Pass 22 round 12: a non-number or infinite Health body must not play hit juice.
 	local liveHealth = humanoid and tonumber(humanoid.Health)
 	if not character or player.Character ~= character or not humanoid or not liveHealth or liveHealth ~= liveHealth or liveHealth <= 0 or math.abs(liveHealth) == math.huge then
@@ -1510,6 +1567,10 @@ end
 -- ---------------------------------------------------------------- equip, unequip, death
 
 local function bindTool(tool)
+	-- Pass 34 round 16: a non-Instance tool must not call :IsA.
+	if typeof(tool) ~= "Instance" then
+		return
+	end
 	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return
 	end
@@ -1546,6 +1607,10 @@ local function releaseTool()
 end
 
 local function watchCharacter(character)
+	-- Pass 34 round 15: a non-Instance character must not be watched for children.
+	if typeof(character) ~= "Instance" then
+		return
+	end
 	-- Pass 4 round 14: a delayed CharacterAdded must not bind an old rig after a fast respawn.
 	if player.Character ~= character then
 		return
@@ -1608,6 +1673,10 @@ end
 -- Pass 4 round 10: follow a rebuilt MineLifeRemotes folder and rebind Impact and CorePop once.
 local boundJuiceRemotes = remotes
 local function bindJuiceRemotes(folder)
+	-- Pass 34 round 17: a non-Instance remotes child must not call :IsA.
+	if typeof(folder) ~= "Instance" then
+		return
+	end
 	-- Pass 6 round 9: a same-named child that is not a Folder must not be bound as the remotes folder.
 	if folder and not folder:IsA("Folder") then
 		return
