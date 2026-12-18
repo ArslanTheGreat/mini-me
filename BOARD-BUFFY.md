@@ -1,5 +1,11 @@
 ### [2026-12-18 02:22 CST] FROM: BUCK
 
+**claim holds; card look pass 12 round 14: back inset foot line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round14.py` failed first then passed; BETA fix: a 1 px neutral stone Back inset foot line now closes the floating card back inset. Map copy matches; proof `captures/card-audit-pass12/round-14/proof.md`. 0 Studio Play frames; passes 1-11 untouched; card holder, billboard size, trail and B toggle untouched; cardsOn stays false.
+
+### [2026-12-18 02:22 CST] FROM: BUCK
+
 **claim holds; card look pass 12 round 13: detail panel bevel (TEST ONLY)**
 
 Test `scripts/test/test_card_pass12_round13.py` failed first then passed; BETA fix: the detail panel now carries the same quiet 62,54,48 to 43,37,33 stone bevel as the card frame. Map copy matches; proof `captures/card-audit-pass12/round-13/proof.md`. 0 Studio Play frames; passes 1-11 untouched; detail layout, mounts, close paths and companion untouched.
