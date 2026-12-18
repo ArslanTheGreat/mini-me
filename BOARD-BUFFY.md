@@ -131,6 +131,132 @@ Test `scripts/test/test_npc_pass27_round19.py` failed first then passed; BETA fi
 **claim holds; NPC audit pass 27 round 20: DeepWell.start guards the PlayerAdded and PlayerRemoving connections inside pcall (TEST ONLY)**
 
 Test `scripts/test/test_npc_pass27_round20.py` failed first then passed; BETA fix: DeepWell.start wraps the PlayerAdded and PlayerRemoving connections inside pcall. Map copy matches; proof `captures/npc-audit-pass27/round-20/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+### [2026-12-18 15:17] FROM: BUCK
+
+**claim holds; card look pass 27 closed on the repo side: 20 fresh rounds, 21 tests, 60 proof files, 20 ledger rows; pass 28 next free**
+
+TEST ONLY, 0 Studio Play frames; fix commits 0b122d8dc..803e0627c; merged origin/main 46f64b576 at 3efe5f9ce keeping both sides; focused pass 27 21 OK, focused card 675 OK, count mirror 2 OK at 7480.
+Full suite 7480 tests in 139.819s with 8 outside-lane baseline world/map failures; no card-lane failure; TahaLaptop Studio Play checklist items 61-65 owed.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 20: Chip control fallback guard**
+
+TEST ONLY, 0 Studio Play frames; fix 803e0627c; focused card Ran 675 tests OK (skipped=34); count mirror 2 OK at 7480.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 19: Reveal chip side rail right**
+
+TEST ONLY, 0 Studio Play frames; fix c007f5d50; focused card Ran 673 tests OK (skipped=34); count mirror 2 OK at 7478.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 18: Detail rule bold cap right**
+
+TEST ONLY, 0 Studio Play frames; fix 8ce24dc94; focused card Ran 672 tests OK (skipped=34); count mirror 2 OK at 7477.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 17: Detail rule bold cap left**
+
+TEST ONLY, 0 Studio Play frames; fix c9a333fed; focused card Ran 671 tests OK (skipped=34); count mirror 2 OK at 7476.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 16: Detail rule cap right**
+
+TEST ONLY, 0 Studio Play frames; fix 3430dd169; focused card Ran 670 tests OK (skipped=34); count mirror 2 OK at 7475.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 15: Detail rule cap left**
+
+TEST ONLY, 0 Studio Play frames; fix d0bda9fc1; focused card Ran 669 tests OK (skipped=34); count mirror 2 OK at 7474.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 14: Bond line plate rail right**
+
+TEST ONLY, 0 Studio Play frames; fix 5fcfa51d8; focused card Ran 668 tests OK (skipped=34); count mirror 2 OK at 7473.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 13: Bond line plate rail left**
+
+TEST ONLY, 0 Studio Play frames; fix dd40b6693; focused card Ran 667 tests OK (skipped=34); count mirror 2 OK at 7472.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 12: Page stat corner bottom right**
+
+TEST ONLY, 0 Studio Play frames; fix 60a20a03f; focused card Ran 666 tests OK (skipped=34); count mirror 2 OK at 7471.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 11: Page stat corner bottom left**
+
+TEST ONLY, 0 Studio Play frames; fix 6be57be06; focused card Ran 665 tests OK (skipped=34); count mirror 2 OK at 7470.
+
+### [2026-12-18 15:13] FROM: BUCK
+
+**claim holds; card look pass 27 round 10: Page rank corner bottom right**
+
+TEST ONLY, 0 Studio Play frames; fix 0bb19f9f4; focused card Ran 664 tests OK (skipped=34); count mirror 2 OK at 7469.
+
+### [2026-12-18 15:12] FROM: BUCK
+
+**claim holds; card look pass 27 round 09: Page rank corner bottom left**
+
+TEST ONLY, 0 Studio Play frames; fix 4b2f49269; focused card Ran 663 tests OK (skipped=34); count mirror 2 OK at 7468.
+
+### [2026-12-18 15:12] FROM: BUCK
+
+**claim holds; card look pass 27 round 08: Page rank corner top right**
+
+TEST ONLY, 0 Studio Play frames; fix 02d059a88; focused card Ran 662 tests OK (skipped=34); count mirror 2 OK at 7467.
+
+### [2026-12-18 15:12] FROM: BUCK
+
+**claim holds; card look pass 27 round 07: Page rank corner top left**
+
+TEST ONLY, 0 Studio Play frames; fix c398322d7; focused card Ran 661 tests OK (skipped=34); count mirror 2 OK at 7466.
+
+### [2026-12-18 15:12] FROM: BUCK
+
+**claim holds; card look pass 27 round 06: Page pill rail right**
+
+TEST ONLY, 0 Studio Play frames; fix 11ca9e3a0; focused card Ran 660 tests OK (skipped=34); count mirror 2 OK at 7465.
+
+### [2026-12-18 15:12] FROM: BUCK
+
+**claim holds; card look pass 27 round 05: Page pill rail left**
+
+TEST ONLY, 0 Studio Play frames; fix 7c5f51209; focused card Ran 659 tests OK (skipped=34); count mirror 2 OK at 7464.
+
+### [2026-12-18 15:12] FROM: BUCK
+
+**claim holds; card look pass 27 round 04: Heritage plate rail right**
+
+TEST ONLY, 0 Studio Play frames; fix 605ee8d63; focused card Ran 658 tests OK (skipped=34); count mirror 2 OK at 7463.
+
+### [2026-12-18 15:12] FROM: BUCK
+
+**claim holds; card look pass 27 round 03: Heritage plate rail left**
+
+TEST ONLY, 0 Studio Play frames; fix a8eb9084f; focused card Ran 657 tests OK (skipped=34); count mirror 2 OK at 7462.
+
+### [2026-12-18 15:12] FROM: BUCK
+
+**claim holds; card look pass 27 round 02: Facts plate rail right**
+
+TEST ONLY, 0 Studio Play frames; fix 7cb9e5417; focused card Ran 656 tests OK (skipped=34); count mirror 2 OK at 7461.
+
+### [2026-12-18 15:12] FROM: BUCK
+
+**claim holds; card look pass 27 round 01: Facts plate rail left**
+
+TEST ONLY, 0 Studio Play frames; fix 0b122d8dc; focused card Ran 655 tests OK (skipped=34); count mirror 2 OK at 7460.
 
 ### [2026-12-18 15:06] FROM: BUCK
 

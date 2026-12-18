@@ -846,6 +846,24 @@ detailRule.BackgroundTransparency = 0.55
 detailRule.BorderSizePixel = 0
 detailRule.ZIndex = 39
 detailRule.Parent = detailPanel
+local detailRuleCapLeft = Instance.new("Frame")
+detailRuleCapLeft.Name = "Detail rule cap left"
+detailRuleCapLeft.Position = UDim2.fromOffset(0, -1)
+detailRuleCapLeft.Size = UDim2.fromOffset(3, 3)
+detailRuleCapLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailRuleCapLeft.BackgroundTransparency = 0.55
+detailRuleCapLeft.BorderSizePixel = 0
+detailRuleCapLeft.ZIndex = 39
+detailRuleCapLeft.Parent = detailRule
+local detailRuleCapRight = Instance.new("Frame")
+detailRuleCapRight.Name = "Detail rule cap right"
+detailRuleCapRight.Position = UDim2.new(1, -3, 0, -1)
+detailRuleCapRight.Size = UDim2.fromOffset(3, 3)
+detailRuleCapRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailRuleCapRight.BackgroundTransparency = 0.55
+detailRuleCapRight.BorderSizePixel = 0
+detailRuleCapRight.ZIndex = 39
+detailRuleCapRight.Parent = detailRule
 local detailRuleBold = Instance.new("Frame")
 detailRuleBold.Name = "Detail rule bold"
 detailRuleBold.Position = UDim2.fromOffset(DETAIL_PAD, DETAIL_HEADER_H - 3)
@@ -855,6 +873,24 @@ detailRuleBold.BackgroundTransparency = 0.45
 detailRuleBold.BorderSizePixel = 0
 detailRuleBold.ZIndex = 39
 detailRuleBold.Parent = detailPanel
+local detailRuleBoldCapLeft = Instance.new("Frame")
+detailRuleBoldCapLeft.Name = "Detail rule bold cap left"
+detailRuleBoldCapLeft.Position = UDim2.fromOffset(0, -1)
+detailRuleBoldCapLeft.Size = UDim2.fromOffset(3, 4)
+detailRuleBoldCapLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailRuleBoldCapLeft.BackgroundTransparency = 0.55
+detailRuleBoldCapLeft.BorderSizePixel = 0
+detailRuleBoldCapLeft.ZIndex = 39
+detailRuleBoldCapLeft.Parent = detailRuleBold
+local detailRuleBoldCapRight = Instance.new("Frame")
+detailRuleBoldCapRight.Name = "Detail rule bold cap right"
+detailRuleBoldCapRight.Position = UDim2.new(1, -3, 0, -1)
+detailRuleBoldCapRight.Size = UDim2.fromOffset(3, 4)
+detailRuleBoldCapRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailRuleBoldCapRight.BackgroundTransparency = 0.55
+detailRuleBoldCapRight.BorderSizePixel = 0
+detailRuleBoldCapRight.ZIndex = 39
+detailRuleBoldCapRight.Parent = detailRuleBold
 local detailFoot = Instance.new("Frame")
 detailFoot.Name = "Detail foot"
 detailFoot.AnchorPoint = Vector2.new(0.5, 1)
@@ -1855,6 +1891,15 @@ chipRailLeft.BackgroundTransparency = 0.7
 chipRailLeft.BorderSizePixel = 0
 chipRailLeft.ZIndex = 40
 chipRailLeft.Parent = revealChip
+local chipRailRight = Instance.new("Frame")
+chipRailRight.Name = "Reveal chip side rail right"
+chipRailRight.Position = UDim2.new(1, -7, 0, 10)
+chipRailRight.Size = UDim2.new(0, 1, 1, -20)
+chipRailRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+chipRailRight.BackgroundTransparency = 0.7
+chipRailRight.BorderSizePixel = 0
+chipRailRight.ZIndex = 40
+chipRailRight.Parent = revealChip
 -- Round 16: on a narrow phone the chip sits under the FINAL bar, clear of the field guide button.
 local function placeRevealChip()
 	local w = gui.AbsoluteSize.X
@@ -1917,6 +1962,12 @@ local function announceCard(girlId)
 	end
 	if string.find(revealChip.Text, "%c") then
 		revealChip.Text = string.gsub(revealChip.Text, "%c+", " ")
+	end
+	-- pass 27: clean control bytes before the fallback chip id visible check
+	local chipDisplay = string.gsub(revealChip.Text, "%c+", " ")
+	local chipRest = string.gsub(chipDisplay, "^New card:%s*", "")
+	if not string.find(chipRest, "%S") or string.match(chipRest, "^%-%s*tap$") then
+		revealChip.Text = "New card: ?  -  tap"
 	end
 	local chipViewW = (workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize.X) or 320
 	if chipViewW ~= chipViewW or chipViewW < 1 then
