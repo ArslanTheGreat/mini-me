@@ -1,3 +1,10 @@
+### [2026-12-18 15:21] FROM: BUCK
+
+**claim holds; priority fix: floating shoulder card shows in normal play, GirlCompanions cardsOn true in BETA and map; B toggle and overlay hide rule kept**
+
+TEST ONLY, 0 Studio Play frames; fix 045a84b71; 21 stale false pins updated, new failing-first default-on test, focused card 676 OK, count mirror 2 OK at 7481.
+Guardian must push GirlCompanions.luau into Studio Edit and verify bytes; TahaLaptop Play check owed; no save, no publish.
+
 ### [2026-12-18 15:17] FROM: BUCK
 
 **claim holds; card look pass 27 closed on the repo side: 20 fresh rounds, 21 tests, 60 proof files, 20 ledger rows; pass 28 next free**
