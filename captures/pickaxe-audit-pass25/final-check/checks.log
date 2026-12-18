@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 25 FINAL CHECK
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+ROUNDS: 20 (captures/pickaxe-audit-pass25/round-01..20)
+COMMITS: R1 e7c464aa; R2 e5b6b903; R3 d246c9c5; R4-R6 d66fe383; R7 aff550b1; R8-R10 87799949; R11 ed908fb3; R12-R15 8587a0d3; R16,R20 8152b08d; R17-R18 c697b8cd; R19 a33c50cd; proof 39fc02f6
+
+$ python3 scripts/test/test_pickaxe_pass25_roundNN.py  # before fix, all 20
+exit 1 (expected fail on pre-fix source for all 20)
+
+$ python3 scripts/test/test_pickaxe_pass25_roundNN.py  # after fix, all 20
+exit 0 (pass for all 20)
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'
+Ran 864 tests in 0.406s
+OK (skipped=223)
+
+$ python3 scripts/queue_check.py
+QUEUE OK
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 1979 rows
+
+$ python3 scripts/maintain.py --check
+Ran 4853 tests in 87.154s
+FAILED (failures=2, skipped=1901) - both count-mirror tests (README says 4812, suite holds 4853); count mirror left to drift-fix chat
+
+$ cmp projects/hidden-gems-beta/src vs projects/hidden-gems map copy
+identical (10 changed BETA sources)
