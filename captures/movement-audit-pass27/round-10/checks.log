@@ -1,0 +1,10 @@
+FAIL on old source: scripts/test/test_movement_pass27_round10.py
+----------------------------------------------------------------------
+Ran 2 tests in 0.135s
+
+FAILED (failures=1)
+then PASS: python3 -m unittest scripts.test.test_movement_pass27_round10 -> OK
+baseline.py verify -> BASELINE OK
+map copy byte-identical: MoveFeel.r6Shoulders
+fix commit: 5d83305d
+TEST ONLY, 0 Studio Play frames
