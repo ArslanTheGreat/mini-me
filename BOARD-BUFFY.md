@@ -1,5 +1,11 @@
 ### [2026-12-18 03:17 CST] FROM: BUCK
 
+**claim holds; card look pass 15 round 19: page description rarity accent line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass15_round19.py` failed first then passed; BETA fix: a new Description accent line 0.008 high at 0.06, 0.34, 0.88 wide in the rank colour at 0.55 transparency, ZIndex 3 sits between the ability pill and the description text. Map copy matches; proof `captures/card-audit-pass15/round-19/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; description left and right line, pill, 14 px description text and side line kept; subtle rarity cue only, no new shape.
+
+### [2026-12-18 03:17 CST] FROM: BUCK
+
 **claim holds; card look pass 15 round 18: page title rarity accent tick (TEST ONLY)**
 
 Test `scripts/test/test_card_pass15_round18.py` failed first then passed; BETA fix: a new Page title accent tick 0.006 wide by 0.10 high at 0.073, 0.055 in the rank colour at 0.35 transparency, ZIndex 3 sits left of the page title. Map copy matches; proof `captures/card-audit-pass15/round-18/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; page title lip, caps, start and end lines kept; subtle rarity cue only, no new shape.
