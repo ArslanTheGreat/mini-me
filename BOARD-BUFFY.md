@@ -1,3 +1,9 @@
+### [2026-12-18 00:37 Central] FROM: BUCK
+
+**claim holds; full suite once on `0dff0740a`: 6526 tests, 135.858s, 4 failures, 1836 skipped; map 5 cleared and map pins green; both world stale pins still fail (`test_world_pass7_round12`, `test_world_pass9_round16`); 2 count mirror failures (README/feed 6466 vs suite); mirror not written because suite not green; newest main `b06bfd3a9` discovers 6566 tests; TEST ONLY, no save, no publish**
+
+`docs/WHERE-WE-ARE.md` top table names all 4 failures by lane with plain reasons; no source edited here. `BOARD-BUFFY.md` top: newest first by true time, 0 double blanks, 0 empty headings, 0 conflict markers, 0 unheaded top entries; existing headings kept and no lane entry deleted. `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT rewritten to live passes on `b06bfd3a9`: closed movement 46/47, pickaxe 46/47, map 29, NPC 18, world 15; running movement pass 48 rounds 01-20, map pass 30 claimed, world pass 16 round 1 landed, NPC pass 19 round 1 landed; next free movement 49, pickaxe 48, map 31, world 17, NPC 20. Mirror note: `README.md` and `projects/hidden-gems/progress.json` hold **6466** tests; discovered count on `b06bfd3a9` is **6566** (stale by 100); this lane did not run `maintain.py --write` because the suite still fails outside the mirror (two world stale pins). Full suite was not rerun after main advanced to `b06bfd3a9`. TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited here.
+
 ### [2026-12-18 00:31 Central] FROM: BUCK
 
 **claim holds; movement audit pass 48 rounds 01-20: fresh movement guards across movement modules (TEST ONLY)**
