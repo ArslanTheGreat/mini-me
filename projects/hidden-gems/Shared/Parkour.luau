@@ -241,6 +241,7 @@ function Parkour.step(state, input, dt)
 	if type(state) ~= "table" then return { mode = "off", speed = CFG.walk, dir = { x = 0, z = -1 }, lift = 0, height = 0, jump = false, allowedJump = input.grounded == true, ended = nil, stance = "stand", stamina = 0, staminaScale = 0, stanceHeight = 0 } end
 	if type(dt) ~= "number" and type(dt) ~= "string" then dt = 0 end; dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
 	if type(state.mode) ~= "string" or not table.find(Parkour.MODES, state.mode) or state.mode == "off" then state.mode = "ground" end
+	state.height = tonumber(state.height) or 0; if state.height ~= state.height or math.abs(state.height) == math.huge or state.height < 0 then state.height = 0 end
 
 	local base = if input.sprint then CFG.sprint else CFG.walk
 	local dir = unit(input.move) or state.dir
@@ -373,6 +374,7 @@ function Parkour.step(state, input, dt)
 	elseif state.mode == "vault" then
 		local V = CFG.vault
 		state.speed = math.max(state.speed, V.speed)
+		if type(state.vaultDir) ~= "table" then state.vaultDir = nil end
 		if state.vaultDir then
 			-- The stick took over at the start: steering during the vault cannot turn the arc.
 			state.dir = state.vaultDir
