@@ -1147,6 +1147,9 @@ function CardArt.draw(parent, g, opts)
 	local plateFootRail = frame(tokenPlate, "Token plate foot rail", UDim2.fromOffset(3, 10), UDim2.fromOffset(8, 1), FRAME_RIM)
 	plateFootRail.BackgroundTransparency = 0.6
 	plateFootRail.ZIndex = 5
+	local plateCornerTopLeft = frame(tokenPlate, "Token plate corner top left", UDim2.fromOffset(2, 3), UDim2.fromOffset(1, 1), FRAME_RIM)
+	plateCornerTopLeft.BackgroundTransparency = 0.6
+	plateCornerTopLeft.ZIndex = 5
 	token(root, rank.token, rank.colour)
 
 	-- 5. her name: BuilderSansBold at the measured size, wrapped to two lines, never cut
