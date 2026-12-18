@@ -940,10 +940,18 @@ local function slash(at: Vector3, colour: Color3)
 		-- Pickaxe feel pass 58 round 08: the trailing slash segments taper thinner as they linger.
 		local tailThin = math.clamp(finiteNumber(CONFIG.slashTailThin, 0.10), 0, 0.4)
 		arc.Size = Vector3.new(arc.Size.X, arc.Size.Y * (1 - (1 - t) * tailThin), arc.Size.Z)
+		-- Pickaxe feel pass 59 round 08: the middle of the slash thickens slightly so the crescent reads fuller.
+		local centerWidth = math.clamp(finiteNumber(CONFIG.slashCenterWidth, 0.06), 0, 0.2)
+		local centerBand = 1 - math.abs(t - 0.5) * 2
+		arc.Size = Vector3.new(arc.Size.X, arc.Size.Y * (1 + centerBand * centerWidth), arc.Size.Z)
 		arc.CFrame = basis * CFrame.new(radial.X * radius, radial.Y * radius, -0.08) * CFrame.Angles(0, 0, -theta)
 		-- Pickaxe feel pass 58 round 07: the trailing slash edge lifts slightly as it lingers.
 		local tailLift = math.clamp(finiteNumber(CONFIG.slashTailLift, 0.07), 0, 0.25)
 		arc.CFrame = arc.CFrame + Vector3.new(0, (1 - t) * tailLift, 0)
+		-- Pickaxe feel pass 59 round 07: the slash bows upward through its centre as it lingers.
+		local slashBend = math.clamp(finiteNumber(CONFIG.slashBend, 0.04), 0, 0.15)
+		local bendBand = 1 - math.abs(t - 0.5) * 2
+		arc.CFrame = arc.CFrame + Vector3.new(0, bendBand * slashBend, 0)
 		arc.Color = safeColour
 		local segmentMix = 0.45 + 0.55 * math.abs(t - 0.5) * 2
 		arc.Color = safeColour:Lerp(hotColour, math.clamp(hotMix * segmentMix, 0, 0.95))
@@ -966,6 +974,9 @@ local function slash(at: Vector3, colour: Color3)
 		-- Pickaxe feel pass 55 round 06: the outer rim of the arc glints so the crescent reads clean.
 		local rimGlow = math.clamp(finiteNumber(CONFIG.slashRimGlow, 0.14), 0, 0.35)
 		local rim = math.abs(t - 0.5) * 2
+		-- Pickaxe feel pass 59 round 06: the outer slash rim warms toward the hot colour as it lingers.
+		local rimHeat = math.clamp(finiteNumber(CONFIG.slashRimHeat, 0.08), 0, 0.3)
+		arc.Color = arc.Color:Lerp(hotColour, rim * rimHeat)
 		arc.Transparency = math.max(0.02, arc.Transparency - rim * rimGlow)
 		local stagger = math.clamp(finiteNumber(CONFIG.slashStagger, 0.012), 0, 0.05)
 		local order = if sweep < 0 then count - i else i - 1
@@ -1096,6 +1107,9 @@ local function sparks(at: Vector3, colour: Color3)
 			-- Pickaxe feel pass 56 round 11: sparks arc and fall instead of flying flat.
 			local sparkFall = math.clamp(finiteNumber(CONFIG.sparkFall, 0.22), 0, 0.6)
 			endPos = endPos + Vector3.new(0, -sparkFall, 0)
+			-- Pickaxe feel pass 59 round 11: sparks lift a little before they drop so they arc instead of sliding down.
+			local sparkLift = math.clamp(finiteNumber(CONFIG.sparkLift, 0.08), 0, 0.3)
+			endPos = endPos + Vector3.new(0, sparkLift, 0)
 			local endCF = CFrame.lookAt(endPos, endPos + dir) * CFrame.Angles(0, 0, math.rad(spinDeg * (if i % 2 == 0 then 1 else -1)))
 			local delay = (i - 1) * stagger
 			local function launch()
@@ -1191,6 +1205,9 @@ local function impactFrameFlash()
 	impactTint.Contrast = math.clamp(impactTint.Contrast * scale, 0, 0.8)
 	impactTint.Saturation = math.clamp(impactTint.Saturation * scale, -0.6, 0.1)
 	local warm = math.clamp((scale - 1) * 1.6 + finiteNumber(swing and swing.barWarm, 0) + Juice.hitStreakWarm(state.hitHeat), 0, 0.55)
+	-- Pickaxe feel pass 59 round 12: the impact frame warms a little more so the flash sinks into the hit colour.
+	local frameWarm = math.clamp(finiteNumber(CONFIG.impactFrameWarm, 0.08), 0, 0.3)
+	warm = math.clamp(warm + frameWarm, 0, 0.55)
 	impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228):Lerp(hot, warm)
 	if Juice.on("impactBar") then
 		if state.barTween then
@@ -2252,6 +2269,9 @@ local function impactStar(at: Vector3, colour: Color3, oreHit: boolean)
 			bar.CFrame = basis * CFrame.Angles(0, 0, math.rad(45 + angle + roll))
 			bar.CFrame = bar.CFrame * CFrame.Angles(0, 0, math.rad(starTilt))
 			bar.Color = starColour
+			-- Pickaxe feel pass 59 round 09: the star flash core mixes toward white so it pops off dark rock.
+			local starCore = math.clamp(finiteNumber(CONFIG.impactStarCore, 0.16), 0, 0.5)
+			bar.Color = bar.Color:Lerp(Color3.fromRGB(255, 255, 255), starCore)
 			bar.Transparency = 0.05
 			local tween = TweenService:Create(bar, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 				Size = Vector3.new(size * 1.7, width * 0.35, 0.02),
@@ -2586,6 +2606,9 @@ local function impactRing(at: Vector3, colour: Color3, oreHit: boolean)
 		local breakScale = math.clamp(finiteNumber(CONFIG.breakImpactScale, 1.25), 1, 1.6)
 		size = size * breakScale
 	end
+	-- Pickaxe feel pass 59 round 10: the shockwave ring mixes toward white so it reads clean on dark rock.
+	local ringWhite = math.clamp(finiteNumber(CONFIG.impactRingWhite, 0.10), 0, 0.4)
+	ringColour = ringColour:Lerp(Color3.fromRGB(255, 255, 255), ringWhite)
 	slot.token += 1
 	local token = slot.token
 	if slot.tween then
@@ -2938,5 +2961,6 @@ print("[Juice] feel pass 55 ready: slash rim/start lift, impact shockwave ring, 
 print("[Juice] feel pass 56 ready: slash tip/clearance/lift/tail hold, fresh-crack glint, spark fall")
 print("[Juice] feel pass 57 ready: slash tip flare/tilt/lead heat, crack fork/white core, chip fall, break pop")
 print("[Juice] feel pass 58 ready: slash core heat/tail lift/tail taper, star tilt, dust drift, chip spin, break sound")
+print("[Juice] feel pass 59 ready: slash rim heat/bend/center width, star core, ring white, spark lift, frame warm")
 
 return "PickaxeJuiceClient ready"

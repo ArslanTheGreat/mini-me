@@ -509,3 +509,64 @@ swing frames, VFX timings or sound values.
   pins and layer values only. The shoulder-rest breathe/dip/tip/tuck/tip, slash core/tail
   lift/taper, star tilt, dust drift, chip spin and break sound knock still need a real Studio
   Play check on TahaLaptop.
+
+## Pass 59 research: The Forge Critical Mining visuals and rock-break timing
+
+### The Forge Critical Mining: two weak spot looks and scaling
+
+- AllThings.How's Critical Mining guide names two visual versions of the weak point: a white
+  glowing spot (the Critical Mining Hit Point) and shiny crack-like markings that stand out
+  from the rock or crystal texture. The weak point only appears while the player is actively
+  mining, moves to a new random spot after strikes, and disappears after a missed swing or a
+  short pause. A critical hit deals about 2x a normal pickaxe hit; on a high-damage tool such
+  as the Dragon Head Pickaxe a critical can add roughly 1500-2000 extra damage in one swing.
+  Critical damage scales with pickaxe base damage, mining potions, damage runes and the Master
+  Miner skill. Players can chain multiple criticals on one node. Tips say stand directly in
+  front of the weak point, use vertical positioning, and reduce visual clutter.
+  <https://allthings.how/how-critical-mining-works-in-the-forge>
+- Take-away for our R6 lane: we still cannot edit seam health, weak-point gates or protected
+  `Pickaxe.luau`. Pass 59 makes the existing pooled impact read closer to those two cues:
+  the star flash mixes 16% toward white (`impactStarCore = 0.16`), the shockwave ring mixes 10%
+  toward white (`impactRingWhite = 0.10`), and the forked crack keeps its white core and ore
+  gold warm mix. A seam keeps the warm-white read; an ore node keeps the 1.15x warmer gold
+  read. Visual clarity stays the goal, without adding a Trail, Aura or Attachment.
+
+### Mytheria rock break: dust, shadow and the final sound
+
+- Cobo Makes Games's Mytheria rock-break breakdown (60 fps capture) says the breaking blow
+  gets a dust puff for about three frames, the rock shadow collapses into the ground over
+  0.2 s (height first), a small rubble pile stays behind, drops fly to the player in about
+  eight frames, damage and pickup text stay in separate lanes, and the rock hit sound and the
+  break sound play together on the final strike. The article warns that playing only a break
+  sound on the last hit makes the final blow feel hollow.
+  <https://cobomakesgames.com/blog/rock-break>
+- Take-away: our low break knock already layers under the main tick and tail tick, and pass 59
+  keeps that layered sound intact while sharpening the break pop (crack and ring scale 1.25)
+  and the whitened star/ring core. We cannot shrink seam model shadows or add rubble piles
+  because seam models are map/protected content; pooled dust growth and drift stay the safe
+  match for the three-frame dust puff.
+
+### Adam Does Roblox game-feel stack: fast layers, shake only for big moments
+
+- The Adam Does Roblox vault game-feel deep dive lists a feedback stack that answers within
+  about 100 ms: scale pop, colour flash, sound, count-up numbers, particle burst, motion to
+  destination and shake. Its rule of thumb is every input gets at least a pop and a sound,
+  every reward gets motion and a number, and only big moments get shake because shake tires
+  players when overused.
+  <https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/08%20Animation%20and%20VFX/Deep%20Dives/Lighting%20VFX%20and%20Audio/Game%20Feel%20and%20Juice%20-%20Deep%20Dive.md>
+- Take-away: pass 59 adds fast, cheap layers to the existing hit: whiter star and ring,
+  sparks that lift before dropping (`sparkLift = 0.08`), and a slightly warmer impact frame
+  (`impactFrameWarm = 0.08`). Shake stays opt-in via `/shake`, and no movement or hit-stop
+  change is made because movement stays closed.
+
+### Pass 59 notes and still unverified
+
+- The Forge still publishes no official animation frames or VFX timing data; the weak spot
+  descriptions, 2x multiplier and Dragon Head example are from public guides. Mytheria is a
+  non-Roblox game captured at 60 fps, so its three-frame dust and 0.2 s shadow are reference
+  pacing, not our engine values. Our arc stays on the locked 20-frame, 30 fps clip with
+  `slashSeconds = 1.0`.
+- All pass 59 work is repo-side `TEST ONLY`: 0 Studio Play frames. Focused tests prove source
+  pins and layer values only. The shoulder-rest drift/lift/roll/tip/back, slash rim heat/bend/
+  center width, star core, ring white, spark lift and frame warm still need a real Studio Play
+  check on TahaLaptop.
