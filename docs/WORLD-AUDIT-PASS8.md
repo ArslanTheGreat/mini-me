@@ -20,3 +20,10 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Added the `if Cinema.playing() then return end` guard at the top of `fire()` before the remote lookup, keeping the V key guard, in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round02.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - QualityClient setLow sees the real ROW and paintRow
+
+- **Fault / gap:** `ROW` and `paintRow` were declared after `setLow`, so the closure read different (global) names. Pressing G while the settings panel was open toggled quality without repainting the QUALITY/HIGH/LOW row.
+- **Fix:** Declared `local ROW = nil` and `local paintRow` before `setLow`, assigned `paintRow = function()` later and removed the duplicate `local ROW` declaration in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass8_round03.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.

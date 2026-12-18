@@ -15,6 +15,8 @@ local savedLights = {}
 local savedShadows = {}
 local lowConns = {}
 local nextLightIndex = 0
+local ROW = nil
+local paintRow
 
 local function finiteNumber(value, fallback: number): number
 	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
@@ -140,7 +142,6 @@ end)
 -- Pass 90: no QUALITY button on the game view. It is one row in the settings panel with two states, and
 -- G still switches it from anywhere.
 local gui = player:WaitForChild("PlayerGui")
-local ROW = nil
 
 local function placePanel()
 	if ROW and ROW.root then
@@ -154,7 +155,7 @@ local function panelWidth(): number
 	return math.min(320, math.max(240, screen - 24))
 end
 
-local function paintRow()
+paintRow = function()
 	if not ROW then
 		return
 	end

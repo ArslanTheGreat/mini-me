@@ -1,3 +1,10 @@
+### [2026-12-18 01:31] FROM: BUCK
+
+**claim holds; world pass 8 round 3: QualityClient setLow sees the real ROW and paintRow locals (TEST ONLY)**
+
+Test scripts/test/test_world_pass8_round03.py failed first, then passed after moving the forward declarations; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 01:29] FROM: BUCK
 
 **claim holds; world pass 8 round 2: UltimateBar tap refused while the ultimate cinema plays (TEST ONLY)**
