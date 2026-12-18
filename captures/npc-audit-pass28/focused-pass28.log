@@ -1,0 +1,25 @@
+test_round01_guard (scripts.test.test_npc_pass28_round01.NpcPass28Round01.test_round01_guard) ... ok
+test_round02_guard (scripts.test.test_npc_pass28_round02.NpcPass28Round02.test_round02_guard) ... ok
+test_round03_guard (scripts.test.test_npc_pass28_round03.NpcPass28Round03.test_round03_guard) ... ok
+test_round04_guard (scripts.test.test_npc_pass28_round04.NpcPass28Round04.test_round04_guard) ... ok
+test_round05_guard (scripts.test.test_npc_pass28_round05.NpcPass28Round05.test_round05_guard) ... ok
+test_round06_guard (scripts.test.test_npc_pass28_round06.NpcPass28Round06.test_round06_guard) ... ok
+test_round07_guard (scripts.test.test_npc_pass28_round07.NpcPass28Round07.test_round07_guard) ... ok
+test_round08_guard (scripts.test.test_npc_pass28_round08.NpcPass28Round08.test_round08_guard) ... ok
+test_round09_guard (scripts.test.test_npc_pass28_round09.NpcPass28Round09.test_round09_guard) ... ok
+test_round10_guard (scripts.test.test_npc_pass28_round10.NpcPass28Round10.test_round10_guard) ... ok
+test_round11_guard (scripts.test.test_npc_pass28_round11.NpcPass28Round11.test_round11_guard) ... ok
+test_round12_guard (scripts.test.test_npc_pass28_round12.NpcPass28Round12.test_round12_guard) ... ok
+test_round13_guard (scripts.test.test_npc_pass28_round13.NpcPass28Round13.test_round13_guard) ... ok
+test_round14_guard (scripts.test.test_npc_pass28_round14.NpcPass28Round14.test_round14_guard) ... ok
+test_round15_guard (scripts.test.test_npc_pass28_round15.NpcPass28Round15.test_round15_guard) ... ok
+test_round16_guard (scripts.test.test_npc_pass28_round16.NpcPass28Round16.test_round16_guard) ... ok
+test_round17_guard (scripts.test.test_npc_pass28_round17.NpcPass28Round17.test_round17_guard) ... ok
+test_round18_guard (scripts.test.test_npc_pass28_round18.NpcPass28Round18.test_round18_guard) ... ok
+test_round19_guard (scripts.test.test_npc_pass28_round19.NpcPass28Round19.test_round19_guard) ... ok
+test_round20_guard (scripts.test.test_npc_pass28_round20.NpcPass28Round20.test_round20_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.018s
+
+OK

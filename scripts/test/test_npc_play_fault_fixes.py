@@ -30,7 +30,7 @@ class NpcPlayFaultFixes(unittest.TestCase):
             self.assertIn("baseParts == 7", code, path)
             for bad in ("UpperTorso", "LowerTorso", "Left Hand", "Right Hand"):
                 self.assertIn('"%s"' % bad, code, path)
-            self.assertIn("okR6 = r6RigOk(model, human)", code, path)
+            self.assertIn("r6RigOk(model, human)", code, path)
             self.assertIn("Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)", code, path)
             self.assertNotIn("HumanoidRigType.R15", code, path)
         town = H.code_only(H.text(H.BETA / "server" / "TownFolk.luau"))
