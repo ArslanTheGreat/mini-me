@@ -14,3 +14,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass26_round01.py` failed first, then passed; focused card suite `Ran 634 tests OK (skipped=34)`; count mirror 2 OK at 7404; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 02 - Rank badge back corner right
+
+- **Fault / gap:** The rank badge back foot ended at x 16 while the back edge sat at x 17, leaving the bottom right corner open.
+- **Fix:** Add a static 1 x 1 stone Rank badge back corner right inside rankBadgeBack at x 16, y 15, FRAME_RIM at 0.55, ZIndex 4. Fix commit `8de435fd9`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass26/round-02/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass26_round02.py` failed first, then passed; focused card suite `Ran 635 tests OK (skipped=34)`; count mirror 2 OK at 7405; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
