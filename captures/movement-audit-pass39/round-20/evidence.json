@@ -1,0 +1,10 @@
+{
+ "pass": 39,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "8ce7b55af268be224ce380ec5161ad58def7a2e7",
+ "test": "scripts/test/test_movement_pass39_round20.py",
+ "fix": {
+  "PlayerMoves.writeStamina boolean flags": "writeStamina guards exhausted and sprinting flag types before compare and SetAttribute."
+ }
+}
