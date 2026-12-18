@@ -314,7 +314,7 @@ end
 local function follow()
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
-	if host and host.Parent == character and root then
+	if host and host.Parent == character and root and root:IsA("BasePart") then
 		local dir = movementDirection(root)
 		host.CFrame = CFrame.lookAt(root.Position, root.Position + dir)
 	end

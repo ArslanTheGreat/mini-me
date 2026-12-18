@@ -593,6 +593,7 @@ local function showCrater(fallHeight: number, position: Vector3?, normal: Vector
 	if not build() or not position or not normal then
 		return false
 	end
+	if (type(position) ~= "userdata" and type(position) ~= "table") or (type(normal) ~= "userdata" and type(normal) ~= "table") then return false end
 	local px, py, pz = position.X, position.Y, position.Z
 	local nx, ny, nz = normal.X, normal.Y, normal.Z
 	if px ~= px or py ~= py or pz ~= pz or nx ~= nx or ny ~= ny or nz ~= nz

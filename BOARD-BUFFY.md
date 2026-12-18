@@ -1,5 +1,12 @@
 ### [2026-12-18 03:15] FROM: BUCK
 
+**claim holds; movement audit pass 32 rounds 18-20: FootDust crater, SprintWind follow and GaleWind root guards (TEST ONLY)**
+
+showCrater rejects non-vector position and normal; SprintWind.follow requires a BasePart root; GaleWind.play refuses a non-BasePart root; tests 18-20 failed first then passed, map copies byte-identical.
+TEST ONLY, 0 Studio Play frames, no save or publish.
+
+### [2026-12-18 03:15] FROM: BUCK
+
 **claim holds; movement audit pass 32 rounds 13-17: FootIK, MoveFeel and PlayerMoves foot, root, stance and climb guards (TEST ONLY)**
 
 targetFor sanitizes table components; FootIK.step clamps stored Weight; MoveFeel armFrame requires a BasePart root; writeParkour sanitizes stance; probeClimbWall uses flatUnit; tests 13-17 failed first then passed.

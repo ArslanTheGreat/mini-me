@@ -56,6 +56,7 @@ function Gale.play(payload: any): boolean
 	if math.abs(humanoid.Health) == math.huge then
 		return false
 	end
+	if not root:IsA("BasePart") then return false end
 	stop()
 	local state = { links = {}, untilAt = os.clock() + seconds }
 	active = state
