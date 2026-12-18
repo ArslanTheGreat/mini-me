@@ -333,8 +333,20 @@ local function sprintAllowed(hum)
 		return true
 	end
 	local look = camera.CFrame.LookVector
+	local lx, lz = look.X, look.Z
+	if lx ~= lx or lz ~= lz or math.abs(lx) == math.huge or math.abs(lz) == math.huge then
+		return true
+	end
 	local flat = Vector3.new(look.X, 0, look.Z)
 	if flat.Magnitude < 0.001 then
+		return true
+	end
+	local flatMag = flat.Magnitude
+	if flatMag ~= flatMag or flatMag == math.huge then
+		return true
+	end
+	local md = hum.MoveDirection
+	if md.X ~= md.X or md.Z ~= md.Z or math.abs(md.X) == math.huge or math.abs(md.Z) == math.huge then
 		return true
 	end
 	return hum.MoveDirection:Dot(flat.Unit) > BACKWARD_DOT
