@@ -98,6 +98,10 @@ local function pickaxeCurrent(player, id, tool)
 end
 
 local function wantedIds(player): ({ [string]: boolean }, { string })
+	-- Pass 28 round 20: a non-Instance player must not be read for its attributes.
+	if typeof(player) ~= "Instance" then
+		return {}, {}
+	end
 	local want = {}
 	local order = {}
 	local pick = tonumber(player:GetAttribute("BETA_Pick"))

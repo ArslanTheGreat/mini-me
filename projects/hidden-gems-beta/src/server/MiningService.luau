@@ -23,6 +23,10 @@ local function profile(player)
 end
 
 function MiningService.cores(player)
+	-- Pass 28 round 18: a non-Instance player must not be read for UserId.
+	if typeof(player) ~= "Instance" then
+		return {}
+	end
 	-- Pass 25 round 17: a non-table HG_CORES container must be replaced before it is indexed.
 	if type(_G.HG_CORES) ~= "table" then
 		_G.HG_CORES = {}
@@ -444,6 +448,10 @@ end
 
 -- Called by the physical strike before the first chip hides a shard, so the fresh look is captured.
 function MiningService.remember(model)
+	-- Pass 28 round 19: a non-Instance model must not be walked for descendants.
+	if typeof(model) ~= "Instance" then
+		return
+	end
 	local s = nodeState(model)
 	rememberLook(model, s)
 end

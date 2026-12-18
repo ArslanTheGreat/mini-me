@@ -1,5 +1,12 @@
 ### [2026-12-18 01:38] FROM: BUCK
 
+**claim holds; pickaxe audit pass 28 MiningService and ToolOwn guards (TEST ONLY)**
+
+Rounds 18-20: MiningService cores and remember and ToolOwn wantedIds refuse non-Instance players and models.
+Tests fail first then pass; TEST ONLY, no Studio Play frames, no save or publish.
+
+### [2026-12-18 01:38] FROM: BUCK
+
 **claim holds; pickaxe audit pass 28 MineLife and PhysicalMining guards (TEST ONLY)**
 
 Rounds 15-17: MineLife pickaxeInHand and swingGap and PhysicalMining pickaxeInHand refuse a non-Instance player.
