@@ -1,0 +1,10 @@
+{
+ "pass": 47,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "1ab8a19f4",
+ "test": "scripts/test/test_movement_pass47_round14.py",
+ "fix": {
+  "PlayerMoves.stepSprint": "The vault start takes plan.dir or obstacle dir, but only checks type after; a non-table truthy plan.dir reaches math.abs(dir.x) and errors. PlayerMoves.stepSprint now resets a non-table vault dir to the default {x=0,z=-1} before the field guard and parkourVault copy."
+ }
+}

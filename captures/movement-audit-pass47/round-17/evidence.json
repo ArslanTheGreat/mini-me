@@ -1,0 +1,10 @@
+{
+ "pass": 47,
+ "round": 17,
+ "kind": "TEST ONLY",
+ "commit": "2684b3dd0",
+ "test": "scripts/test/test_movement_pass47_round17.py",
+ "fix": {
+  "MoveStride.pivotApply": "MoveStride.pivotApply multiplies base, rotation and pivot with no type guard; a bad base or pivot from a stale rig errors in the render loop. MoveStride.pivotApply now returns CFrame.identity unless base and rotation are CFrames and pivot is a Vector3."
+ }
+}

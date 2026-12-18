@@ -91,6 +91,7 @@ function FootIK.plan(restY: number, groundY, sole: number?)
 		return nil, "bad numbers"
 	end
 	local delta = (groundY + s) - restY
+	if delta ~= delta or math.abs(delta) == math.huge then return nil, "bad numbers" end
 	if math.abs(delta) <= FootIK.TOLERANCE then
 		return nil, "flat"
 	end

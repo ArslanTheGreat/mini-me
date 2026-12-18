@@ -87,6 +87,7 @@ screen.Parent = gui
 
 local function humanoid()
 	local c = player.Character
+	if typeof(c) ~= "Instance" then return nil end
 	return c and c:FindFirstChildOfClass("Humanoid")
 end
 
@@ -215,6 +216,7 @@ end
 
 local function probeVault(hum, root, character)
 	if typeof(hum) ~= "Instance" or typeof(root) ~= "Instance" or typeof(character) ~= "Instance" then return nil end
+	if not root:IsA("BasePart") then return nil end
 	local V = Parkour.CFG.vault
 	local function finiteNumber(n)
 		return type(n) == "number" and n == n and math.abs(n) ~= math.huge
@@ -467,6 +469,7 @@ end
 -- runs forward from chest height at most `reach` 3.0 studs; the top is the hit part's box top above the feet.
 local function probeClimbWall(hum, root, character)
 	if typeof(hum) ~= "Instance" or typeof(root) ~= "Instance" or typeof(character) ~= "Instance" then return nil end
+	if not root:IsA("BasePart") then return nil end
 	local function finiteNumber(n)
 		return type(n) == "number" and n == n and math.abs(n) ~= math.huge
 	end
@@ -786,6 +789,7 @@ local function stepSprint(dt)
 		if not parkourVault then
 			local obs = vaultObstacle or lastVaultObstacle
 			local dir = plan.dir or (obs and obs.dir) or { x = 0, z = -1 }
+			if type(dir) ~= "table" then dir = { x = 0, z = -1 } end
 			if type(plan.vaultHeight) ~= "number" and type(plan.vaultHeight) ~= "string" then plan.vaultHeight = nil end; if type(obs) == "table" and type(obs.height) ~= "number" and type(obs.height) ~= "string" then obs.height = nil end; if type(plan.speed) ~= "number" and type(plan.speed) ~= "string" then plan.speed = nil end; if type(dir) == "table" then if type(dir.x) ~= "number" and type(dir.x) ~= "string" then dir.x = 0 end; if type(dir.z) ~= "number" and type(dir.z) ~= "string" then dir.z = -1 end; dir.x = tonumber(dir.x) or 0; if dir.x ~= dir.x or math.abs(dir.x) == math.huge then dir.x = 0 end; dir.z = tonumber(dir.z) or -1; if dir.z ~= dir.z or math.abs(dir.z) == math.huge then dir.z = -1 end end
 			parkourVault = {
 				baseY = root.Position.Y,

@@ -1,0 +1,10 @@
+{
+ "pass": 47,
+ "round": 2,
+ "kind": "TEST ONLY",
+ "commit": "04f0bf703",
+ "test": "scripts/test/test_movement_pass47_round02.py",
+ "fix": {
+  "FootDust.seq": "FootDust.seq builds keypoints from min and max; non-number, NaN or infinite values reach NumberSequenceKeypoint.new and the midpoint. FootDust.seq now sanitizes min and max through numeric-string conversion and finite fallbacks and orders the range before the keypoints."
+ }
+}

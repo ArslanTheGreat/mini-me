@@ -113,6 +113,7 @@ local function restorePose(entry)
 end
 
 local function pivotRotate(joint, base, angle: number)
+	if typeof(base) ~= "CFrame" then return CFrame.identity end
 	if type(angle) ~= "number" and type(angle) ~= "string" then angle = 0 end; angle = tonumber(angle) or 0; if angle ~= angle or math.abs(angle) == math.huge then angle = 0 end; local pivot = base.Position
 	return CFrame.new(pivot) * CFrame.Angles(angle, 0, 0) * CFrame.new(-pivot) * base
 end
@@ -175,6 +176,7 @@ local function readStance(character): string
 end
 
 local function publish(entry, key)
+	if type(entry) ~= "table" then return end
 	local character = entry.character
 	local metrics = StancePose.metrics(key)
 	local currentHip = if entry.humanoid and entry.humanoid.Parent then entry.humanoid.HipHeight else entry.baseHipHeight
