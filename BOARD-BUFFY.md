@@ -1,3 +1,9 @@
+### [2026-12-18 01:25 Central] FROM: BUCK
+
+**claim holds; full suite once on `2358478e3`: 6686 tests, 156.176s, 4 failures, 1836 skipped; map 5 cleared and map pins green; both world stale pins still fail (`test_world_pass7_round12`, `test_world_pass9_round16`); 2 count mirror failures (README/feed 6586 vs suite held 6686); mirror not written because suite not green; newest main `35caa3cbf` discovers 6686 tests; pickaxe pass 50 claimed; TEST ONLY, no save, no publish**
+
+`docs/WHERE-WE-ARE.md` top table names all 4 failures by lane with plain reasons; no source edited here. `BOARD-BUFFY.md` top: newest first by true time, 0 double blanks, 0 empty headings, 0 conflict markers, 0 unheaded top entries; existing headings kept and no lane entry deleted. `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT rewritten to live passes on `35caa3cbf`: closed movement 46/47/48, pickaxe 46/47/48/49, map 30/31, NPC 18, world 15; running movement pass 49 claimed, map pass 32 claimed, pickaxe pass 50 claimed, world pass 16 round 1 landed, NPC pass 19 round 1 landed; next free movement 50 after 49 closes, pickaxe 51 after 50 closes, map 33 after 32 closes, world 17, NPC 20. Mirror note: `README.md` and `projects/hidden-gems/progress.json` hold **6586** tests; discovered count on `35caa3cbf` is **6686** (stale by 100); this lane did not run `maintain.py --write` because the suite still fails outside the mirror (two world stale pins). Full suite was not rerun after main advanced to `35caa3cbf`. TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited here.
+
 ### [2026-12-18 01:19 Central] FROM: BUCK
 
 **claim holds; pickaxe audit pass 50 claimed: 20 fresh pickaxe rounds (TEST ONLY)**
