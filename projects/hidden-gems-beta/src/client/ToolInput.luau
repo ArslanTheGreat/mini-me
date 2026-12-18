@@ -224,6 +224,10 @@ local function showSpyglass(onNow: boolean)
 	if typeof(camera) ~= "Instance" then
 		camera = nil
 	end
+	-- Pass 55 round 12: a non-Camera CurrentCamera must not be read for FieldOfView.
+	if camera ~= nil and typeof(camera) == "Instance" and not camera:IsA("Camera") then
+		camera = nil
+	end
 	if onNow and camera then
 		-- Pass 7 round 4: follow the live camera. A camera swap restores the old camera and saves the
 		-- new camera's own base FOV before zooming it, so neither camera is left wrong.
@@ -243,6 +247,10 @@ local function showSpyglass(onNow: boolean)
 		local cam = spyglassCamera or camera or workspace.CurrentCamera
 		-- Pass 42 round 16: a non-Instance Camera must not be read for FieldOfView.
 		if cam ~= nil and typeof(cam) ~= "Instance" then
+			cam = nil
+		end
+		-- Pass 55 round 13: a non-Camera restore camera must not be read for FieldOfView.
+		if cam ~= nil and typeof(cam) == "Instance" and not cam:IsA("Camera") then
 			cam = nil
 		end
 		-- Pass 44 round 12: a non-number, NaN or infinite stored FOV must not be restored.

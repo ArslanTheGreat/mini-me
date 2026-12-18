@@ -1,9 +1,15 @@
 ### [2026-12-18 17:08] FROM: BUCK
 
-**claim holds; card look pass 35 closed on the repo side: origin passes 31-34 kept untouched, duplicates dropped, 20 rounds (14 kept + 6 fresh Art inset corner and Description strap replacements), 21 tests, focused card 845 OK (skipped 34), count mirror 2 OK at 8054 (TEST ONLY)**
+**claim holds; card look pass 35 closed on the repo side: origin passes 31-34 kept untouched, duplicates dropped, 20 rounds (14 kept + 6 fresh Art inset corner and Description strap replacements), 21 tests, focused card 845 OK (skipped 34), count mirror 2 OK at 8074 (TEST ONLY)**
 
 Fix commit df61ad5ec; merge origin 5db4f9ed1 keeping both sides; docs/CARD-AUDIT-PASS35.md; 60 proof files under captures/card-audit-pass35/; 20 TEST ONLY ledger rows; origin pass 31/32/33/34 files, tests, proof and rows untouched; pass 30 and earlier kept; TEST ONLY, 0 Studio Play frames, no save, no publish.
 TahaLaptop Studio Play checklist items 88-91 owed (plus origin passes 31-34 and earlier items); pass 36 next free if briefed; mine off limits and untouched; SAVE-LOCK, Boofy read-only files and protected Pickaxe.luau untouched; R6 only, no R15; movement stays closed.
+### [2026-12-18 17:07 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 55 closed: 20 fresh guard rounds in 8 pickaxe lane files, focused 20 OK, focused pickaxe 1576 OK (skipped=227) (TEST ONLY)**
+
+Fix commit 2e3f1f063: PickaxeTiers key/name guard; PickaxeSwing root, hold contact, pattern totals and impact source/startedWall guards; PickaxeClient fit and retryCarry guards; ToolUse folder/remote guards; ToolOwn retiredFolder and templateKind guards; ToolInput non-Camera spyglass guards; PickaxeCarry Handle guard; PickaxeJuiceClient fxFolder, hitPool, clearLook numbers/slash, floatNumber billboard and rebind guards.
+Doc docs/PICKAXE-AUDIT-20.md Pass 55; proof captures/pickaxe-audit-pass55/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; protected Pickaxe.luau, mine, movement, HUD, SAVE-LOCK and Boofy read-only files untouched; pass 56 next free.
 ### [2026-12-18 17:07] FROM: BUCK
 
 **claim holds; pickaxe feel pass 62 closed on the repo side after v794-base carry base check: separate break dust pool, break/weak-spot contrast on dark and tier-tinted rock, slash rim/lead white; proof frame per change and look check (TEST ONLY)**
@@ -946,7 +952,7 @@ TEST ONLY, 0 Studio Play frames; fix b9f34484f; focused card Ran 646 tests OK (s
 
 **claim holds; card look pass 26 round 12: Token plate corner bottom right**
 
-TEST ONLY, 0 Studio Play frames; fix 2d9538054; focused card Ran 645 tests OK (skipped=34); count mirror 2 OK at 7415.
+TEST ONLY, 0 Studio Play frames; fix 2d9538074; focused card Ran 645 tests OK (skipped=34); count mirror 2 OK at 7415.
 
 ### [2026-12-18 14:59] FROM: BUCK
 
