@@ -1,0 +1,10 @@
+{
+ "pass": 32,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "b66be9c7",
+ "test": "scripts/test/test_movement_pass32_round09.py",
+ "fix": {
+  "StancePose.normalize": "StancePose.normalize trims whitespace before lowercasing."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 32,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "5cf438bf",
+ "test": "scripts/test/test_movement_pass32_round20.py",
+ "fix": {
+  "GaleWind.play": "GaleWind.play refuses a non-BasePart HumanoidRootPart."
+ }
+}

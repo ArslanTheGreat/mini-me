@@ -444,6 +444,10 @@ function PickaxeCarry.dropDepthFor(stage): number
 end
 
 function PickaxeCarry.dropReturnFor(stage): number
+	-- Pass 35 round 1: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1

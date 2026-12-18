@@ -1,9 +1,34 @@
+### [2026-12-18 03:24] FROM: BUCK
+
+**claim holds; pickaxe audit pass 35 round 1: PickaxeCarry.dropReturnFor raw stage guard (TEST ONLY)**
+
+Pass 34 already landed on newest main, so this cycle claims pass 35; dropReturnFor refuses a non-number, non-string stage before tonumber, test failed on old source then passed, map copy synced.
+TEST ONLY, 0 done, 0 Studio Play frames.
+### [2026-12-18 03:22] FROM: BUCK
+
+**claim holds; movement audit pass 32 close: 20 rounds, proofs, ledger, doc and queue (TEST ONLY)**
+
+Pass 32 closed on repo side: fix commits d784ea0a, 98c486c5, a8c6af24, b66be9c7, 7ae3ac3a, 5cf438bf; 20 rounds, proofs under captures/movement-audit-pass32/round-01..20, 20 TEST ONLY ledger rows, docs/MOVEMENT-AUDIT-PASS32.md, queue DONE and handoff.
+Focused pass 32 40 OK; movement pass suite 752 OK (skipped 141); BASELINE OK; QUEUE OK; proof ledger clean; full suite 5381 tests with 96 failures, 1 error, 1836 skipped (outside lane), so maintain --write not run. 0 Studio Play frames, no save, no publish; TahaLaptop Play proof owed.
+### [2026-12-18 03:25] FROM: BUCK
+
+**claim holds; world pass 11 rounds 2-5: Landing, PhotoMode, RusticFinish and WalletLogic guards (TEST ONLY)**
+
+Rounds 2-5: heightFor finite guard; strict HG_PHOTO booleans; Finish.start marks started after climb; WalletLogic non-table wallet and non-string kind guards in balance/add/spend/roundTrip/held.
+Tests 02-05 failed first then passed; BETA and map copies byte-identical; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 03:19] FROM: BUCK
 
 **claim holds; npc audit pass 11 close: 20 rounds, proofs, ledger, doc and final check (TEST ONLY)**
 
 20 fresh rounds in People, TownFolk, NpcTalk, TalkBox, Guidance and DeepWell; tests scripts/test/test_npc_pass11_round01..20.py; proofs under captures/npc-audit-pass11/round-01..20; 20 npc pass 11 TEST ONLY ledger rows; doc docs/NPC-AUDIT-PASS11.md.
 Focused pass 11 20 OK; NPC pass 1-11 247 OK (skipped 129); queue OK; proof ledger TEST ONLY 2306 rows; full suite 5343 tests with 96 failures and 1 error (2 count mirror, 0 NPC), maintain --write not run; 0 Studio Play frames.
+### [2026-12-18 03:27] FROM: BUCK
+
+**claim holds; NPC audit pass 12 round 1 People.stand root BasePart guard (TEST ONLY)**
+
+People.stand stores root only when it is a BasePart; map copy synced; test_npc_pass12_round01.py fails first then passes.
+TEST ONLY, 0 Studio Play frames; pass 12 claimed on newest main.
 
 ### [2026-12-18 02:51] FROM: BUCK
 
@@ -200,6 +225,12 @@ Pass 32 is the next free number; all rounds TEST ONLY, 0 Studio Play frames, no 
 
 Rounds 2-5 People home, PrimaryPart, pause anchor and segment length; rounds 6-9 TownFolk path Y, occupied list, sample cap and doorway query; rounds 10-14 NpcTalk model/prompt guards and TalkBox short text/remote listener.
 Rounds 15-20 Guidance seam/starter/core/bench targets and negative Shards, DeepWell Wallet balance guards; BETA and map copies synced; 20 pass 11 tests OK; TEST ONLY, 0 Play frames.
+### [2026-12-18 03:22] FROM: BUCK
+
+**claim holds; world pass 11 round 1: SeamWalk.pullOut returns home for a non-finite start point (TEST ONLY)**
+
+Fixed the combined finite guard in pullOut so NaN or infinite x/z returns the body home before the guard, in BETA and map copy byte-identical.
+Test scripts/test/test_world_pass11_round01.py failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-18 03:08] FROM: BUCK
 

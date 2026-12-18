@@ -234,7 +234,6 @@ function Finish.start()
 	if started then
 		return
 	end
-	started = true
 	added = 0
 	local old = workspace:FindFirstChild("HG_RusticFinish")
 	if old then
@@ -246,6 +245,7 @@ function Finish.start()
 	Finish.domes()
 	Finish.sweep()
 	Finish.climb()
+	started = true
 	print(string.format("[Finish] done: %d new parts this pass", added))
 end
 

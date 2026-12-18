@@ -1,0 +1,10 @@
+{
+ "pass": 32,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "7ae3ac3a",
+ "test": "scripts/test/test_movement_pass32_round14.py",
+ "fix": {
+  "FootIK.step": "FootIK.step clamps a stored per-leg Weight to 0..1."
+ }
+}

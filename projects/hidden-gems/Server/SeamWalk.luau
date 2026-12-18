@@ -142,6 +142,12 @@ function SeamWalk.pullOut(x, z, hx, hz, range, seams, clear)
 	if type(seams) ~= "table" then
 		seams = {}
 	end
+	if type(x) ~= "number" or type(z) ~= "number" then
+		return hx, hz, SeamWalk.clearance(hx, hz, seams)
+	end
+	if x ~= x or z ~= z or x == math.huge or x == -math.huge or z == math.huge or z == -math.huge then
+		return hx, hz, SeamWalk.clearance(hx, hz, seams)
+	end
 	if not finite(x) or not finite(z) or not finite(hx) or not finite(hz) or not finite(range) or range <= 0 then
 		return x, z, 0
 	end
@@ -149,9 +155,6 @@ function SeamWalk.pullOut(x, z, hx, hz, range, seams, clear)
 		clear = nil
 	end
 	local need = clear or SeamWalk.CLEAR
-	if x ~= x or z ~= z or x == math.huge or x == -math.huge or z == math.huge or z == -math.huge then
-		return hx, hz, SeamWalk.clearance(hx, hz, seams)
-	end
 	-- rings outward from where the body stands, 16 directions a ring, so the nearest clear point wins and a
 	-- body moves as little as it can. A straight line toward home was not enough: with seams on both sides the
 	-- whole line can stay inside 4.00 (14 of 96 cases measured that).
