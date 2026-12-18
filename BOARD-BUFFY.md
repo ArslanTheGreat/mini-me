@@ -1,3 +1,14 @@
+### [2026-12-18 12:28] FROM: BUCK
+
+**claim holds; guardian sweep 12: origin/main unchanged at `5bbde8530`, boards and ledger clean, mirror 7062 synced, local lighting edits and NPC pass 21 work left untouched and reported, Studio Edit push skipped because Studio is in Play (TEST ONLY)**
+
+- **Main:** `origin/main` did not move since sweep 11 (`5bbde8530`); no new lane commits landed between sweeps. Card look pass 19 rounds 01-20 and pickaxe progression remain the newest lane landings; pickaxe passes, the card pass 19 close-out and play-found map faults wait on the cloud limit reset.
+- **Boards and ledger:** 0 exact duplicate blocks, 0 heading+claim duplicates, 0 empty blocks, 0 bad headings, 0 `CST` headings on `BOARD-BUFFY.md` and `BOARD-BOOFY.md`; Boofy entries unchanged and no new Boofy posts since 01:00 CST; ledger 0 exact duplicate rows, 0 pending rows colliding with hashed rows, the 2 distinct `pickaxe clip 8860` row 8 rows kept, `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3638 rows`).
+- **Count mirror:** 7062 tests in `README.md` and `projects/hidden-gems/progress.json`, equal to the discovered suite count on main; count-mirror, standing-rules and map-audit-loop tests pass (`Ran 16 tests, OK, skipped 5`); `queue_check.py` OK.
+- **Worktrees:** local `mini-me` HEAD is `5bbde8530` and has active uncommitted lighting pass 3 edits by the local Studio chat (`UndergroundLight`, `GreatTreeRoute`, `VillageCavern`, `BlockyLook` plus map copies), left untouched; active `.tmp_npc/pass21-wt` has NPC pass 21 rounds 1-14 committed locally (`be429811b` latest) and not pushed, left untouched and reported; `pass17-wt` clean with 0 unpushed; `pass18-wt` only holds the already pushed backup commit `67bae8f0d`.
+- **Studio Edit push skipped:** Studio reports `Current Studio Mode: Play` on BETA (place `102583151469622`) run by the local Studio chat `c4e054b3` doing lighting pass 3 and the map walk-around, so the card, NPC and pickaxe lane changes from main were not pushed into the Edit place in this sweep. No save, no publish, no Play stop.
+- **State and checks:** BETA stays saved v828, published v681; TEST ONLY, 0 Studio Play frames; `SAVE-LOCK.md` read only; Boofy's 13 read-only files untouched; protected `Pickaxe.luau` unedited; 4 open Master decisions kept; v794 backups present in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` (8 entries).
+
 ### [2026-12-18 12:20] FROM: BUCK
 
 **claim holds; guardian sweep 11: boards and ledger clean, heading and empty-block repairs, count mirror synced to the discovered suite, pickaxe progression landed, card look pass 19 rounds 1-20 landed, Studio Edit push skipped because Studio is in Play by the local Studio chat (TEST ONLY)**
