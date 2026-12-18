@@ -85,3 +85,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-10/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass19_round10.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - Reveal name plate edge
+
+- **Fault / gap:** The reveal name plate had a dark ink core but no stone edge cue, so the left side of the name block floated on the black cinema backdrop.
+- **Fix:** Add a static 2 px stone Reveal name edge on the left side of the reveal name plate, 186, 176, 158 at 0.45, ZIndex 41. Fix commit `7f43a9b77`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-11/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round11.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
