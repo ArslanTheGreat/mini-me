@@ -1,5 +1,11 @@
 ### [2026-12-18 03:37 CST] FROM: BUCK
 
+**claim holds; card look pass 16 round 19: bold stone band across bond track (TEST ONLY)**
+
+Test `scripts/test/test_card_pass16_round19.py` failed first then passed; BETA fix: a stone Bond band at 0.04, 0.34, 0.92 by 0.32 inside the bond track in 186, 176, 158 at 0.55 transparency, ZIndex 4 runs across the middle of the bar. Map copy matches; proof `captures/card-audit-pass16/round-19/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; bond track, fill, lip, line and one TextScaled = true helper kept; no new shape.
+
+### [2026-12-18 03:37 CST] FROM: BUCK
+
 **claim holds; card look pass 16 round 18: bold stone rule above page stat strip (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round18.py` failed first then passed; BETA fix: a 0.012 high stone Page facts rule at 0.06, 0.748, 0.88 wide in 186, 176, 158 at 0.35 transparency, ZIndex 3 sits between the description box and the stat strip. Map copy matches; proof `captures/card-audit-pass16/round-18/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; stat strip edge, lip, right line, facts stroke and one TextScaled = true helper kept; no new shape.
