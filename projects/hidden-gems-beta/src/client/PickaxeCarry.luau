@@ -360,6 +360,10 @@ function PickaxeCarry.returnHoldFor(stage): number
 end
 
 function PickaxeCarry.releaseUrgencyFor(stage): number
+	-- Pass 31 round 14: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
@@ -377,6 +381,10 @@ function PickaxeCarry.releaseUrgencyFor(stage): number
 end
 
 function PickaxeCarry.returnBlendFor(stage): number
+	-- Pass 31 round 15: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
@@ -394,6 +402,10 @@ function PickaxeCarry.returnBlendFor(stage): number
 end
 
 function PickaxeCarry.dropBlendFor(stage): number
+	-- Pass 31 round 16: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1

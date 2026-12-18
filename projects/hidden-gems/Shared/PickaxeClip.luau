@@ -223,6 +223,10 @@ local function sampleR6Keys(keys, time: number)
 	local frame = t * PickaxeClip.FPS
 	-- Pass 21 round 3: a corrupted key angle must not error math.clamp or poison the sample.
 	local function angle(value)
+		-- Pass 31 round 13: a non-number, non-string key angle must not be passed to tonumber.
+		if type(value) ~= "number" and type(value) ~= "string" then
+			value = 0
+		end
 		local n = tonumber(value)
 		if not n or n ~= n or math.abs(n) == math.huge then
 			return 0

@@ -30,6 +30,10 @@ local CONFIG = Juice.CONFIG
 local DEBUG = false
 
 local function finiteNumber(value, fallback: number): number
+	-- Pass 31 round 17: a non-number, non-string value must not be passed to tonumber.
+	if type(value) ~= "number" and type(value) ~= "string" then
+		return fallback
+	end
 	local n = tonumber(value)
 	if not n or n ~= n or n == math.huge or n == -math.huge then
 		return fallback
