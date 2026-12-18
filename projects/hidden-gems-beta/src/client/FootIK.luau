@@ -150,7 +150,7 @@ function FootIK.step(state, leg, dt: number): boolean
 	params.RespectCanCollide = true
 	local hit = workspace:Raycast(origin, dir * length, params)
 
-	local sole = state[leg.name .. "Sole"]
+	local sole = state[leg.name .. "Sole"]; if type(sole) ~= "number" or sole ~= sole or math.abs(sole) == math.huge then sole = FootIK.SOLE end
 	local groundY = hit and hit.Position.Y or nil
 	local delta, reason = FootIK.plan(to.Y, groundY, sole)
 	local weightNow = state[leg.name .. "Weight"] or 0
@@ -160,7 +160,7 @@ function FootIK.step(state, leg, dt: number): boolean
 		delta = nil
 	elseif delta == nil and groundY ~= nil and FootIK.planted(weightNow, reason, airborne) then
 		-- Stay planted: keep the target on the ground under the foot instead of flicking off for a frame.
-		delta = (groundY + (sole or FootIK.SOLE)) - to.Y
+		delta = (groundY + sole) - to.Y
 	end
 
 	local wanted = if delta then 1 else 0
@@ -262,7 +262,7 @@ function FootIK.start(character)
 	end
 
 	state.connection = game:GetService("RunService").Heartbeat:Connect(function(dt)
-		if not state.root.Parent or not state.humanoid.Parent or state.humanoid.Health <= 0 then
+		if not state.root.Parent or not state.humanoid.Parent or type(state.humanoid.Health) ~= "number" or state.humanoid.Health ~= state.humanoid.Health or math.abs(state.humanoid.Health) == math.huge or state.humanoid.Health <= 0 then
 			FootIK.stop(character)
 			return
 		end
