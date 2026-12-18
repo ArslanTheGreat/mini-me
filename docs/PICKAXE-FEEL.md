@@ -815,6 +815,114 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 67 feel and look pass (19 Dec 2026)
+
+Pass 67 picks up the pass 66 watch items and makes two visible feel wins: the first-hit chip
+now reads as a tilted spinning block flake (not a round stray dot), and the slash crescent now
+turns with its bow slope, tapers with lead reach and tail draw, and keeps a subtle lit centre.
+Changes are in byte-identical BETA and map copies of `PickaxeJuice.luau` and
+`PickaxeJuiceClient.luau` (`PickaxeCarry.luau` unchanged from merged main). Keeps the
+known-good base hold, v794-base carry build and arm-follow fix, R6 only, joint `C0` only, no
+`Right Shoulder.Transform`, no R15, no movement changes. TEST ONLY, 0 Studio Play frames, no
+save, no publish. Fix commit `f89fbbd0b`.
+
+### Base check first (known-good v794-base carry build and pre-feel movement)
+
+- `scripts/test/test_pickaxe_feel_pass67_base.py` runs first and passes (`Ran 3 tests`, `OK`):
+  six `baseline/pickaxe-v794` script hashes unchanged and `PickaxeCarry` still absent from v794
+  as its README says; pre-feel movement files match `2e66876ad` hashes; protected `Pickaxe.luau`
+  unchanged (`153f021c...`, 18367 bytes, BETA=map); arm-follow fix `2d14acdb3` intact; hold
+  constants and 20-frame/contact-7/three-swing clip unchanged; BETA and map copies byte-identical.
+- Focused pre-feel movement tests `test_move_pose`, `test_move_stride`, `test_move_pose_runner`,
+  `test_locomotion_owner` with the pass 67 base -> `Ran 65 tests`, `OK`.
+
+### First-hit chip reads as a struck flake, not a stray dot (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+- `part.Shape = Enum.PartType.Block` in the first-hit chip branch: the pooled weak spot part was
+  a Ball, so the chip read as a round dot. After the branch, `part.Shape = Enum.PartType.Ball`
+  restores the ball for the hit-two weak spot; no new pool or part.
+- `firstSeamChipWide = 1.25`: chip flake X size is 1.25x base (about 0.2375), wider than tall.
+- `firstSeamChipFlat = 0.55`: chip flake Z depth is 0.55x base (about 0.1045), so the thin face
+  turns toward the player.
+- `firstSeamChipTilt = 20`: chip CFrame tilts 20 degrees so it reads angled and struck.
+- `firstSeamChipEdge = 0.04`: chip mixes 4% toward warm off-white `255,244,226` after the 30%
+  white core and before the dark tier hint, matching the weak spot edge palette.
+- `firstSeamChipSpin = 45`: chip tween adds a 45 degree CFrame twist while it fades, so the
+  flake reads struck and moving, not a static dot. The size pop, alpha, cleanup cap and gap
+  clearance from pass 66 are unchanged: default total 0.23 s, worst case 0.55 s, clearing before
+  a fast second hit. Dark hint stays 5% on obsidian/uranium only.
+
+### Slash crescent reads curved from the side and keeps a subtle warm centre (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+- `slashCrescentTurn = 8`: after bow and belly, each arc segment turns around local Y by
+  `rad(8 * cos(pi * t))`, following the bow slope so the curve reads smooth from the side and
+  not skewed flat pieces.
+- `slashLeadReach = 0.06`: leading segment moves 0.06 outward along its radial so the swing
+  reads eager.
+- `slashTailDraw = 0.04`: trailing segments pull 0.04 inward along radial so the crescent
+  tapers into its tail.
+- `slashBowSoft = 0.03`: after the 3% white and 4% hot bow mixes, the bowed centre pulls 3% back
+  toward base colour so the warm centre stays subtle on strong hit streaks.
+- `slashBowGlint = 0.02`: bowed centre transparency lowers by `bendBand * 0.02` after crest
+  glint, so the curve reads clean without a flash.
+- `slashBowStage = 0.15`: `bowWhite` scales 1.15x on stage 2 and 3 before clamping back to 0.2,
+  so later combo hits catch a touch more bow light. Ends/knots/span/seconds/stage tilts stay
+  unchanged; no Trail, Aura, Attachment or new part.
+
+New print: `[Juice] feel pass 67 ready: first seam chip reads as a tilted spinning flake,
+crescent follows its curve with lead reach, tail draw and soft centre`. Pass 66 watch items
+still hold: chip reads stronger and not a stray dot, chip clears before a fast hit two, crescent
+not side-warped, warm centre subtle, chip dark hint stays a hint; pass 64-65 hint and beat
+items and the weak spot gap stay as before.
+
+### Captures and look check (`captures/pickaxe-feel-pass67/`)
+
+- One proof frame per change: `frames/r01-chip-block-shape/` .. `frames/r12-bow-stage/`, each
+  with `frame.svg` and `note.md` (what to look for plus looks right or off); `NOTES.md` lists
+  all 12. `look-check.svg` and `LOOK-CHECK.md` check each change against `docs/PICKAXE-SHAPE.md`
+  and the pass 66 watch items.
+- Still flagged weird (model/content, not fixed by effect scripts): all eight tiers share one
+  CC0 silhouette (Option A copies of `starter`; Option C re-exports needed); obsidian and
+  uranium use `flat = true` and remove cloned `SurfaceAppearance`; CC0 mesh thin from the edge
+  (0.285 studs fitted).
+- New watch items: the chip must read as a small tilted flake and hit-two weak spot as a round
+  bloom again (ball restored); flake twist must read as a struck chip, not a spinning square;
+  crescent must look smooth from side and front and lead/tail reach must not break the arc;
+  centre glint and stage boost must stay subtle; chip dark hint must stay a hint. Frames are
+  source-based SVG mockups, not live Studio Play screenshots; live look is owed on TahaLaptop.
+  BETA map mine, seams, mine lighting, mine mouth and seam colours not touched.
+
+### Tests run for pass 67 (repo side, TEST ONLY)
+
+- Failing-first on the 12 new pass 67 tests before the patch:
+  `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass67_round*.py'` ->
+  `Ran 12 tests`, `FAILED (failures=12)`.
+- After fix: `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass67_*.py'`
+  -> `Ran 15 tests`, `OK` (base + 12).
+- Focused pickaxe suite `python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -q`:
+  `Ran 1701 tests`, `OK (skipped=211)`.
+- Pre-feel movement tests with the pass 67 base: `Ran 65 tests`, `OK`.
+- `cmp` shows three BETA/map pairs byte-identical; 13 `pickaxe feel pass 67` `TEST ONLY` ledger
+  rows; one Central-time `FROM: BUCK` heading on `BOARD-BUFFY.md`; logs and frames under
+  `captures/pickaxe-feel-pass67/`. Luau binary was not on this VM, so no analyzer run.
+
+### Play check for pass 67 by eye (owed on TahaLaptop)
+
+1. Hit a seam once: check the chip reads as a small tilted flat flake that twists a little as
+   it fades, not a round stray dot. Hit the seam again: check the weak spot is a round tiered
+   bloom again (ball shape restored).
+2. Mine fast on uranium: check the chip still clears before hit two and the weak spot still
+   clears 0.063 s before the next fast swing.
+3. Swing at a seam from the front and the side: check the crescent curve reads smooth, not
+   skewed or warped; check the leading tip reaches out and the tail draws in without breaking
+   the arc.
+4. Check the bowed centre glint is subtle on stage 1, and stage 2/3 bow white is a touch
+   brighter but still subtle on strong streaks.
+5. Use obsidian and uranium picks: check the chip's 5% dark hint stays a hint, and other six
+   tiers stay warm with no tier mix.
+6. Re-check pass 64-66 watch items: hints subtle, shade beat 0.02 s, dust beat 0.03 s, weak spot
+   hold 0.04 s, and the carried-forward content flags.
+
 ## Pass 66 feel and look pass (19 Dec 2026)
 
 Pass 66 picks two visible feel wins on top of passes 54-65: the first hit on a seam now reads
