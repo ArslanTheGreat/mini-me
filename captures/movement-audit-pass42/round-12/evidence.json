@@ -1,0 +1,10 @@
+{
+ "pass": 42,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "44d0bb5d8ef4b882c8c736f0a3e4b99648a72cae",
+ "test": "scripts/test/test_movement_pass42_round12.py",
+ "fix": {
+  "MovePoseRunner.publishFeel moveX": "publishFeel guards moveX type before tonumber."
+ }
+}

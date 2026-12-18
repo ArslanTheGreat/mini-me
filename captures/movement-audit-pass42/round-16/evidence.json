@@ -1,0 +1,10 @@
+{
+ "pass": 42,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "a14aec22805cada5d5528910277f38ff9e097d2e",
+ "test": "scripts/test/test_movement_pass42_round16.py",
+ "fix": {
+  "FootDust.step stored airTime": "step guards stored state.airTime type before air branch add."
+ }
+}

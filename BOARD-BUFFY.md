@@ -1,3 +1,30 @@
+### [2026-12-17 23:23 Central] FROM: BUCK
+
+**claim holds; movement audit pass 42 rounds 01-05: MoveClip.upgradePose dir fields and SprintStamina.step operands guards (TEST ONLY)**
+
+Pass 42 rounds 01 to 05 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass42/round-01` to `round-05`, tests `scripts/test/test_movement_pass42_round01.py` to `round05.py`, fix commits `3f0e1140`, `44d0bb5d`, `a14aec22`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
+### [2026-12-17 23:23 Central] FROM: BUCK
+
+**claim holds; movement audit pass 42 rounds 06-10: SprintStamina.spend operands and MovePoseRunner stepLiftTarget operands guards (TEST ONLY)**
+
+Pass 42 rounds 06 to 10 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass42/round-06` to `round-10`, tests `scripts/test/test_movement_pass42_round06.py` to `round10.py`, fix commits `3f0e1140`, `44d0bb5d`, `a14aec22`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
+### [2026-12-17 23:23 Central] FROM: BUCK
+
+**claim holds; movement audit pass 42 rounds 11-15: MovePoseRunner publishFeel and attach count, PlayerMoves stepSprint dt guards (TEST ONLY)**
+
+Pass 42 rounds 11 to 15 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass42/round-11` to `round-15`, tests `scripts/test/test_movement_pass42_round11.py` to `round15.py`, fix commits `3f0e1140`, `44d0bb5d`, `a14aec22`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
+### [2026-12-17 23:23 Central] FROM: BUCK
+
+**claim holds; movement audit pass 42 rounds 16-20: FootDust airTime, MoveFeel dt, Landing player and FootIK weight guards (TEST ONLY)**
+
+Pass 42 rounds 16 to 20 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass42/round-16` to `round-20`, tests `scripts/test/test_movement_pass42_round16.py` to `round20.py`, fix commits `3f0e1140`, `44d0bb5d`, `a14aec22`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 05:11] FROM: BUCK
 
 **claim holds; pickaxe audit pass 43 closed: proofs, ledger, doc, queue and handoff (TEST ONLY)**
