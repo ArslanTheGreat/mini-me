@@ -150,3 +150,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass23_round18.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7267; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - Reveal viewport infinity guard
+
+- **Fault / gap:** The reveal heartbeat accepted an infinite viewport width or height, so the size guard only caught NaN and low values while infinity flowed into the width math.
+- **Fix:** Clamp infinite viewport width and height to the 320 and 480 fallbacks inside the reveal heartbeat before the max width math. Fix commit `b5c3facd3`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass23/round-19/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass23_round19.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7268; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+

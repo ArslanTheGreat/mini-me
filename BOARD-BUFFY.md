@@ -1,5 +1,12 @@
 ### [2026-12-18 13:56] FROM: BUCK
 
+**claim holds; card look pass 23 round 19: Reveal viewport infinity guard (TEST ONLY)**
+
+Clamp infinite viewport width and height to the 320 and 480 fallbacks inside the reveal heartbeat before the max width math. Fix commit `b5c3facd3`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7268; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:56] FROM: BUCK
+
 **claim holds; card look pass 23 round 18: Page heritage non-string guard (TEST ONLY)**
 
 Copy the page row with heritage cleared when heritage is present and not a string, before the existing heritage branch runs. Fix commit `3b14004bb`; BETA and map copies byte-identical.
