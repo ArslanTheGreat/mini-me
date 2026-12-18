@@ -13,3 +13,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-01/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass21_round01.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7124; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 02 - Name plate right inner line
+
+- **Fault / gap:** The name plate had a left inner line but no right inner line, so the name block read unbalanced at 320 px.
+- **Fix:** Add a static 1 px stone Name plate right line at x 85, y 12, 1 by 21, FRAME_RIM at 0.65, ZIndex 4. Fix commit `1a65e09e4`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-02/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass21_round02.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7125; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
