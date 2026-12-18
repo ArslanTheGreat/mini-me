@@ -1,5 +1,12 @@
 ### [2026-12-17 19:21] FROM: BUCK
 
+**claim holds; movement audit pass 27 round 21: FootDust.landingSurface sets RespectCanCollide and IgnoreWater (TEST ONLY)**
+
+Round 21 test failed on old source and passes with fix 83a878ed; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:21] FROM: BUCK
+
 **claim holds; movement audit pass 27 round 20: FootDust.step sanitizes corrupted gait phase (TEST ONLY)**
 
 Round 20 test failed on old source and passes with fix f916c018; BETA and map copy byte-identical; baseline OK.
