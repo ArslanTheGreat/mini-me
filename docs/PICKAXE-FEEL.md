@@ -815,6 +815,138 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 64 feel and look pass (18 Dec 2026)
+
+Pass 64 adds 12 small feel/look changes on top of passes 54-63. It tunes the three items
+flagged for a look at the end of pass 63: the ~14% tier mixes on obsidian (purple) and
+uranium (grey), a seam hit right after an ore hit staying neutral, and the break holds not
+smearing into a fast next swing. Changes are in byte-identical BETA and map copies of
+`PickaxeJuice.luau` and `PickaxeJuiceClient.luau` (`PickaxeCarry.luau` is unchanged from
+merged main). It keeps the known-good base hold, the v794-base carry build and the arm-follow
+fix, R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15, and no movement
+changes. TEST ONLY, 0 Studio Play frames, no save, no publish. Fix commit `795ddc35b`.
+
+### Base check first (known-good v794-base carry build and pre-feel movement)
+
+- `scripts/test/test_pickaxe_feel_pass64_base.py` runs first and passes (`Ran 3 tests`, `OK`):
+  - the six `baseline/pickaxe-v794` scripts checked are unchanged, and `PickaxeCarry` is still
+    absent from the v794 snapshot as its README says;
+  - the pre-feel movement files still match the `2e66876ad` hashes; protected `Pickaxe.luau` is
+    unchanged (`153f021c...`, 18367 bytes, BETA=map);
+  - the arm-follow fix `2d14acdb3` stays intact;
+  - pickaxe hold constants and 20-frame/contact-7/three-swing clip stay locked;
+  - BETA and map copies of the three pickaxe feel files are byte-identical.
+- Focused pre-feel movement tests `test_move_pose`, `test_move_stride`, `test_move_pose_runner`,
+  `test_locomotion_owner` with the pass 64 base -> `Ran 65 tests`, `OK`.
+
+### Tier mixes calmed on obsidian and uranium (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+Pass 63 raised the held tier hint to about 14% on the weak spot and break shade. Pass 64 adds
+a guarded calm mix after each one so the hints stay faint and do not read too purple on
+obsidian or too grey on uranium.
+
+- `weakSpotTierCalm = 0.06`: after the pass 63 edge white, the weak-spot colour mixes 6% toward
+  warm off-white `255,244,226` to temper strong tier colours while keeping a light hint.
+- `breakShadeTierCalm = 0.08`: after the pass 63 shade tier boost and before the ore gold warm,
+  the shade colour mixes 8% toward dark neutral `54,46,38`, so the break shadow stays dark
+  grey-brown instead of purple or grey.
+- `breakDustTierCalm = 0.04`: break dust mixes 4% back toward base dust `150,138,122` after the
+  pass 63 tier tint, so break puffs stay rock-coloured with a small tier hint.
+
+### Ore flag cleaned on hit start and tool swaps (PickaxeJuiceClient.luau)
+
+- New helper `clearOreCue()` sets `state.impactOreHit = false`. `onImpact` calls it at the top,
+  before CONFIG/argument validation and the duplicate check, so a seam hit right after an ore
+  hit always starts with the flag false even if the previous call exited early. The literal
+  end-of-hit clear after `floatNumber` and the `clearLook` clear are kept.
+- `bindTool` clears `state.impactOreHit = false` at its start before ToolId checks, and
+  `releaseTool` clears it before token bumps, so a tool swap cannot carry a stale ore cue.
+- `seamBreakDustCalm = 0.04`: break dust has a seam-only branch when `state.impactOreHit ~= true`
+  that mixes 4% back toward base dust `150,138,122`, keeping seam break puffs neutral after an
+  ore break. The ore branch is separate.
+
+### Dust calm and fast-swing caps (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+- `oreBreakDustCalm = 0.03`: ore break dust mixes 3% toward warm dust `188,166,130` after the
+  tier calm when `state.impactOreHit == true`, so ore dust stays warm gold but looks like dust,
+  not flat paint.
+- `impactDustCalm = 0.03`: plain impact dust mixes 3% back toward base dust after the white
+  lift, so it stays neutral rock dust on coloured tiers while keeping the ore warm cue.
+- `breakShadeHoldMax = 0.02`: caps the pass 63 break shade hold share to 2% (about 0.004 s on
+  the 0.20 s collapse); with the 0.05 cleanup pad total is about 0.254 s.
+- `breakDustHoldMax = 0.05`: caps the pass 63 break dust hold share to 5% (about 0.021 s on the
+  0.42 s fade); with the 0.05 cleanup pad total is about 0.491 s.
+- `weakSpotHoldMax = 0.15`: caps the weak spot hold share to 15% (about 0.083 s at 0.55 s life).
+- `weakSpotMaxLife = 0.62`: caps the weak spot hold delay to `max(0, spotMaxLife - seconds)`, so
+  total life with the 0.05 cleanup pad is 0.67 s, under the fastest 0.703 s swing gap
+  (`PickaxeLadder` gap for uranium).
+
+All cues finish inside the fastest 0.703 s swing gap, so the holds do not smear into a fast
+next swing. The shapes, colour mixes and hold order stay as in pass 63. New print:
+`[Juice] feel pass 64 ready: tier calm mixes, hold caps and weak spot life cap, ore flag cleared
+on hit start and tool swap, seam dust calm, ore dust calm`.
+
+### Captures and look check (`captures/pickaxe-feel-pass64/`)
+
+- One proof frame per visible change: `frames/r01-weak-spot-tier-calm/` ..
+  `frames/r12-weak-spot-life-cap/`, each with `frame.svg` and `note.md` (what to look for and
+  whether it looks right or is off); `NOTES.md` lists all 12. `look-check.svg` and
+  `LOOK-CHECK.md` compare the look with `docs/PICKAXE-SHAPE.md` and the tier look table.
+- Still flagged weird (model/content, not fixed by effect scripts): all eight tiers share one
+  CC0 silhouette (Option A copies of `starter`; Option C re-exports needed for per-tier
+  blades); obsidian and uranium use `flat = true` and remove the cloned `SurfaceAppearance`
+  (flat `Slate` + trim); the CC0 mesh is thin from the edge (0.285 studs after fit).
+- New watch items: confirm the calmed tier mixes still show a hint on obsidian and uranium and
+  do not become plain white/grey; confirm a seam hit straight after an ore hit and after a tool
+  swap stays neutral; confirm the shorter holds (shade about 0.004 s, dust about 0.021 s) still
+  read as beats; confirm the capped weak spot life clears before a fast uranium swing.
+- Frames are source-based SVG mockups, not live Studio Play screenshots; this VM has no
+  Studio bridge. Live look is still owed on TahaLaptop. The BETA map mine, seams, mine
+  lighting, mine mouth and seam colours were not touched, tested, inspected or walked.
+
+### Research note
+
+`docs/PICKAXE-FEEL-RESEARCH.md` adds the pass 64 fit notes: calm mixes after strong tier tints
+so cues do not read purple/grey on obsidian/uranium, one ore-flag clear helper at the top of
+each hit plus clears at equip/unequip so a seam hit after ore stays neutral, seam and ore dust
+calm mixes, and hold/life caps so break cues and weak spot fit inside the fastest 0.703 s
+swing gap. The Forge/Metheria/ParticleFX and rock-break sources are the same ones cited in
+passes 54-63; no new claim or URL was added.
+
+### Tests run for pass 64 (repo side, TEST ONLY)
+
+- Failing-first on the 12 new pass 64 tests before applying the patch:
+  `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass64_round*.py'` ->
+  `Ran 12 tests`, `FAILED (failures=12)`.
+- After fix: `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass64_*.py'`
+  -> `Ran 15 tests`, `OK` (base + 12 rounds).
+- Focused pickaxe suite `python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -q`:
+  `Ran 1636 tests`, `OK (skipped=211)`.
+- Pre-feel movement `test_move_pose`, `test_move_stride`, `test_move_pose_runner`,
+  `test_locomotion_owner` with the pass 64 base: `Ran 65 tests`, `OK`.
+- BETA and map copies byte-identical with `cmp`; 13 `pickaxe feel pass 64` `TEST ONLY` ledger
+  rows; one Central-time `FROM: BUCK` heading on `BOARD-BUFFY.md`; logs and frames under
+  `captures/pickaxe-feel-pass64/`. Luau binary was not on this VM, so no analyzer run; proof is
+  Python source checks plus `cmp`.
+
+### Play check for pass 64 by eye (owed on TahaLaptop)
+
+1. Hold obsidian and uranium picks on dark rock: check the weak spot and break shade still
+   show a light tier hint but are not strongly purple or grey; check wood, gold and crystal
+   still look right.
+2. Hit an ore node to a break, then immediately hit a seam. Check the seam impact dust, break
+   dust and break shade stay neutral (no leftover gold). Swap pickaxe right after an ore break
+   and hit a seam; check the same.
+3. On a break, check the dark shade still shows a tiny beat before it sinks and collapses, and
+   the break puffs show a small beat before drifting; confirm the shorter holds (about 0.004 s
+   shade, 0.021 s dust) read and do not stick into a fast next swing.
+4. Hit a seam to show the weak spot, then hit fast: check the weak spot clears before the next
+   hit lands (total life capped at 0.62 s plus cleanup).
+5. Check ore break dust still reads warm gold but dustier, and plain impact dust stays
+   rock-coloured.
+6. Re-check the carried-forward flags: shared tier silhouette, flat Slate on obsidian/uranium,
+   thin CC0 edge.
+
 ## Pass 63 feel and look pass (18 Dec 2026)
 
 Pass 63 adds 12 small feel/look changes on top of passes 54-62. It tunes the two items

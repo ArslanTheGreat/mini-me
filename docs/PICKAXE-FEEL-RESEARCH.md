@@ -689,3 +689,28 @@ swing frames, VFX timings or sound values.
 - No new claim or URL is added here; pass 63 is repo-side `TEST ONLY`, 0 Studio Play frames.
   The frames under `captures/pickaxe-feel-pass63/` are source-based SVG mockups. Live Play
   look is still owed on TahaLaptop.
+
+## Pass 64 fit notes (18 Dec 2026)
+
+- **Calm strong tier tints.** Pass 63 lifted the held tier hint to about 14% on the weak spot
+  and break shade. On obsidian (purple glow) and uranium (white glow over flat Slate) that can
+  read too purple or too grey. Pass 64 adds small calm mixes after the tint: weak spot 6%
+  toward warm off-white, break shade 8% toward dark neutral before the ore gold warm, break
+  dust 4% back toward base dust. The hint stays, the cast is softer.
+- **Seam hit after an ore hit must start clean.** The ore flag (`state.impactOreHit`) is now
+  cleared by a small `clearOreCue()` helper at the top of `onImpact`, before validation and
+  duplicate checks, in addition to the end-of-hit clear and the `clearLook` clear. `bindTool`
+  and `releaseTool` clear it at tool swaps. Seam break dust also returns 4% toward base dust so
+  a seam break after an ore break stays neutral. Plain impact dust returns 3% to base dust and
+  ore break dust returns 3% to warm dust so dusts stay dusty, not painted.
+- **Fit holds inside the fastest swing gap.** Fastest swing gap is 0.703 s (`PickaxeLadder`
+  uranium). Pass 63 holds extended cue life. Pass 64 caps the hold shares: break shade 2%
+  (about 0.004 s, total about 0.254 s with pad), break dust 5% (about 0.021 s, total about
+  0.491 s with pad), weak spot hold 15% (about 0.083 s), and weak spot total life 0.62 s
+  (total 0.67 s with pad). Everything clears before the next fast contact.
+- **What is still content, not effect code.** Shared CC0 silhouette across all eight tiers,
+  flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0
+  edge need model/texture or tier-look work in their own lanes.
+- No new claim or URL is added here; pass 64 is repo-side `TEST ONLY`, 0 Studio Play frames.
+  The frames under `captures/pickaxe-feel-pass64/` are source-based SVG mockups. Live Play
+  look is still owed on TahaLaptop.

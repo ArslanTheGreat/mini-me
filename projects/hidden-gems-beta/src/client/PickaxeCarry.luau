@@ -324,6 +324,10 @@ function PickaxeCarry.targetFor(tool, character): number
 		return 0
 	end
 	local handle = tool:FindFirstChild("Handle")
+	-- Pass 56 round 09: a non-Instance Handle child must not call :IsA.
+	if handle ~= nil and typeof(handle) ~= "Instance" then
+		handle = nil
+	end
 	if not handle or not handle:IsA("BasePart") then
 		return 0
 	end
@@ -339,6 +343,10 @@ function PickaxeCarry.targetFor(tool, character): number
 		return 0
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
+	-- Pass 56 round 10: a non-Instance Humanoid child must not be read for health.
+	if hum ~= nil and typeof(hum) ~= "Instance" then
+		hum = nil
+	end
 	if not hum then
 		return 0
 	end
@@ -2515,6 +2523,10 @@ end
 local function resolve(st)
 	local tool = st.tool
 	local handle = tool:FindFirstChild("Handle")
+	-- Pass 56 round 11: a non-Instance Handle child must not call :IsA in resolve.
+	if handle ~= nil and typeof(handle) ~= "Instance" then
+		handle = nil
+	end
 	if not handle or not handle:IsA("BasePart") then
 		return nil
 	end
@@ -2523,6 +2535,13 @@ local function resolve(st)
 	end
 	local arm = st.character:FindFirstChild("Right Arm")
 	local torso = st.character:FindFirstChild("Torso")
+	-- Pass 56 round 12: non-Instance arm or torso children must not call :IsA in resolve.
+	if arm ~= nil and typeof(arm) ~= "Instance" then
+		arm = nil
+	end
+	if torso ~= nil and typeof(torso) ~= "Instance" then
+		torso = nil
+	end
 	if not arm or not torso then
 		return nil
 	end
@@ -2530,6 +2549,10 @@ local function resolve(st)
 		return nil
 	end
 	local joint = handle:FindFirstChild("HGGrip") or arm:FindFirstChild("HGGrip")
+	-- Pass 56 round 13: a non-Instance HGGrip child must not call :IsA in resolve.
+	if joint ~= nil and typeof(joint) ~= "Instance" then
+		joint = nil
+	end
 	if not joint or not joint:IsA("Motor6D") then
 		return nil
 	end
@@ -2541,6 +2564,10 @@ local function resolve(st)
 	st.torso = torso
 	st.joint = joint
 	local shoulder = torso:FindFirstChild("Right Shoulder")
+	-- Pass 56 round 14: a non-Instance shoulder child must not call :IsA in resolve.
+	if shoulder ~= nil and typeof(shoulder) ~= "Instance" then
+		shoulder = nil
+	end
 	if shoulder and (not shoulder:IsA("Motor6D") or shoulder.Part0 ~= torso or shoulder.Part1 ~= arm) then
 		shoulder = findRightShoulder(st.character, torso, arm)
 	end
