@@ -1,0 +1,25 @@
+{
+  "round": 11,
+  "pass": 38,
+  "label": "map pass 38",
+  "module": "TravelDoors",
+  "function": "succeed door data",
+  "fault": "door without name or place key reaches string.format %s and %d",
+  "fix": "Return unless door.name is a string and Places[door.key] is a number.",
+  "guard": "if type(door.name) ~= \"string\" or type(Places[door.key]) ~= \"number\" then",
+  "test": "scripts.test.test_map_pass38_round11",
+  "test_file": "scripts/test/test_map_pass38_round11.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 38 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "588d2f3ec",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass38/round-11/report.md"
+}

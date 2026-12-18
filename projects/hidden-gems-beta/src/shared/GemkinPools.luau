@@ -122,6 +122,9 @@ local ROWS = {
 }
 
 local function wordFor(share)
+	if type(share) ~= "number" or share ~= share or math.abs(share) == math.huge then
+		return "exceptional"
+	end
 	if share >= 0.30 then
 		return "frequent"
 	end
@@ -135,6 +138,12 @@ local function wordFor(share)
 end
 
 function Pools.keyFor(map, floor, kind, tier, zone)
+	if type(floor) ~= "number" or floor ~= floor or math.abs(floor) == math.huge then
+		floor = 0
+	end
+	if type(tier) ~= "number" or tier ~= tier or math.abs(tier) == math.huge then
+		tier = 0
+	end
 	return string.format("%s|%d|%s|%d|%s", map or "*", floor, kind, tier, zone or "*")
 end
 

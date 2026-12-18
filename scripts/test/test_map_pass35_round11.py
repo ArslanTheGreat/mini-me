@@ -14,7 +14,7 @@ class MapPass35Round11(unittest.TestCase):
             s = p.read_text(encoding="utf-8")
             a = s.index('local function _corral(')
             block = s[a:s.index('local function groundAt(', a)]
-            guard = 'if typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(at) ~= "Vector3" or typeof(colour) ~= "Color3" or typeof(material) ~= "EnumItem" then\n\t\treturn nil\n\tend'
+            guard = 'if typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(at) ~= "Vector3" or typeof(colour) ~= "Color3" or typeof(material) ~= "EnumItem" or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then\n\t\treturn nil\n\tend'
             self.assertIn(guard, block, str(p))
             self.assertLess(block.index(guard), block.index('local p = Instance.new("Part")'), str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"))

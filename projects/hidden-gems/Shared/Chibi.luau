@@ -197,6 +197,12 @@ end
 
 -- light or dark version of a colour, for the collar and the edges
 local function lighten(c, amount)
+	if typeof(c) ~= "Color3" then
+		return c
+	end
+	if type(amount) ~= "number" or amount ~= amount or math.abs(amount) == math.huge then
+		amount = 0
+	end
 	return Color3.new(
 		math.clamp(c.R + amount, 0, 1),
 		math.clamp(c.G + amount, 0, 1),
@@ -363,8 +369,14 @@ end
 
 -- every girl in the roster, so a 44th row is checked the moment it is added
 function Chibi.checkAll(roster)
+	if type(roster) ~= "table" or type(roster.all) ~= "table" then
+		return 0, {}
+	end
 	local bad, total = {}, 0
-	for _, girl in ipairs(roster.all or {}) do
+	for _, girl in ipairs(roster.all) do
+		if type(girl) ~= "table" then
+			continue
+		end
 		total = total + 1
 		for _, msg in ipairs(Chibi.check(girl)) do
 			table.insert(bad, girl.id .. ": " .. msg)
@@ -377,12 +389,16 @@ Chibi.lighten = lighten
 
 -- a slow bob and a slight lean, driven on the client, so she reads alive without a Humanoid
 function Chibi.animate(model, seed)
+	if typeof(model) ~= "Instance" then
+		return nil
+	end
 	local root = model.PrimaryPart
 	if not root then
 		return nil
 	end
 	local base = root.CFrame
-	local phase = (seed or 0) * 0.7
+	local seedValue = if type(seed) == "number" and seed == seed and math.abs(seed) ~= math.huge then seed else 0
+	local phase = seedValue * 0.7
 	local t0 = os.clock()
 	local conn
 	conn = RunService.Heartbeat:Connect(function()

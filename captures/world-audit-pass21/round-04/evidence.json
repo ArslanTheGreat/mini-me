@@ -1,0 +1,10 @@
+{
+ "pass": 21,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "cca737b10",
+ "test": "scripts/test/test_world_pass21_round04.py",
+ "fix": {
+  "Clutter.slateStack Used math.rad(s) and cf math with no guard, so bad values errored the slate stack build.": "Clutter.slateStack Returns unless cf is a CFrame and s is a finite number."
+ }
+}

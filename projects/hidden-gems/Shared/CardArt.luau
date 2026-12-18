@@ -1155,9 +1155,21 @@ function CardArt.draw(parent, g, opts)
 	local bandRule = frame(root, "Band rule", UDim2.fromOffset(9, 6), UDim2.fromOffset(1, 128), FRAME_INK)
 	bandRule.BackgroundTransparency = 0.6
 	bandRule.ZIndex = 3
+	local bandRuleCapTop = frame(root, "Band rule cap top", UDim2.fromOffset(8, 5), UDim2.fromOffset(3, 1), FRAME_RIM)
+	bandRuleCapTop.BackgroundTransparency = 0.55
+	bandRuleCapTop.ZIndex = 4
+	local bandRuleCapBottom = frame(root, "Band rule cap bottom", UDim2.fromOffset(8, 134), UDim2.fromOffset(3, 1), FRAME_RIM)
+	bandRuleCapBottom.BackgroundTransparency = 0.55
+	bandRuleCapBottom.ZIndex = 4
 	local bandLip = frame(root, "Band lip", UDim2.fromOffset(8, 6), UDim2.fromOffset(1, 128), Color3.fromRGB(186, 176, 158))
 	bandLip.BackgroundTransparency = 0.4
 	bandLip.ZIndex = 4
+	local bandLipCapTop = frame(root, "Band lip cap top", UDim2.fromOffset(7, 5), UDim2.fromOffset(3, 1), FRAME_RIM)
+	bandLipCapTop.BackgroundTransparency = 0.4
+	bandLipCapTop.ZIndex = 5
+	local bandLipCapBottom = frame(root, "Band lip cap bottom", UDim2.fromOffset(7, 134), UDim2.fromOffset(3, 1), FRAME_RIM)
+	bandLipCapBottom.BackgroundTransparency = 0.4
+	bandLipCapBottom.ZIndex = 5
 
 	-- 4. the shape token in the top right corner of the art, on a dark round medallion plate
 	local tokenPlate = frame(root, "Token plate", UDim2.fromOffset(CardArt.TOKEN_PLATE.x, CardArt.TOKEN_PLATE.y),

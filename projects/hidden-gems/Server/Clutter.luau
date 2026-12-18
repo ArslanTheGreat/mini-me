@@ -187,16 +187,25 @@ local function ropeHook(cf, s)
 end
 
 local function bucket(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
 	cyl("Bucket", cf * CFrame.new(0, 0.4, 0), 0.4, 0.7, C.timber, M.WoodPlanks, false)
 	bx("Bucket handle", cf * CFrame.new(0, 0.8, 0), Vector3.new(0.7, 0.06, 0.06), C.iron, M.Metal, false)
 end
 
 local function broom(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
 	bx("Broom stick", cf * CFrame.new(0, 0.9, 0) * CFrame.Angles(0, 0, math.rad(8)), Vector3.new(0.1, 1.9, 0.1), C.timber, M.Wood, false)
 	bx("Broom head", cf * CFrame.new(0.15, 0.1, 0), Vector3.new(0.4, 0.6, 0.7), C.cloth, M.Fabric, false)
 end
 
 local function stump(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
 	cyl("Stump", cf * CFrame.new(0, 0.4, 0), 0.7, 0.8, C.beam, M.Wood, true)
 	bx("Axe handle", cf * CFrame.new(0.1, 0.95, 0) * CFrame.Angles(math.rad(18), 0, math.rad(14)), Vector3.new(0.1, 1.2, 0.1), C.timberPale, M.Wood, false)
 	bx("Axe head", cf * CFrame.new(0.22, 1.5, 0) * CFrame.Angles(0, 0, math.rad(14)), Vector3.new(0.3, 0.35, 0.12), C.iron, M.Metal, false)
@@ -204,6 +213,9 @@ local function stump(cf, s)
 end
 
 local function slateStack(cf, s)
+	if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then
+		return
+	end
 	for i = 1, 4 do
 		bx("Slate stack", cf * CFrame.new((i % 2) * 0.12, i * 0.12, 0) * CFrame.Angles(0, math.rad((s + i * 9) % 14 - 7), 0),
 			Vector3.new(1.8 - i * 0.1, 0.1, 1.2), C.slate, M.Slate, false)
@@ -263,6 +275,9 @@ local function scaleBeam(cf, s)
 end
 
 local function ledger(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
 	bx("Ledger stand", cf * CFrame.new(0, 0.7, 0), Vector3.new(0.16, 1.4, 0.16), C.beam, M.Wood, true)
 	bx("Ledger board", cf * CFrame.new(0, 1.45, 0) * CFrame.Angles(math.rad(-18), 0, 0), Vector3.new(1.0, 0.08, 0.7), C.timberPale, M.WoodPlanks, false)
 	bx("Ledger page", cf * CFrame.new(0, 1.5, 0) * CFrame.Angles(math.rad(-18), 0, 0), Vector3.new(0.85, 0.03, 0.6), Color3.fromRGB(226, 216, 196), M.SmoothPlastic, false)
@@ -281,6 +296,9 @@ local function coreCrate(cf, s)
 end
 
 local function queueRail(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
 	for i = 0, 3 do
 		bx("Queue rail post", cf * CFrame.new(0, 0.9, i * 2.2), Vector3.new(0.18, 1.8, 0.18), C.beam, M.Wood, true)
 	end
@@ -309,6 +327,9 @@ local function mineRail(cf, s)
 end
 
 local function timberProp(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
 	bx("Timber prop", cf * CFrame.new(0, 1.6, 0), Vector3.new(0.5, 3.2, 0.5), C.beam, M.Wood, true)
 	bx("Timber cap", cf * CFrame.new(0, 3.3, 0), Vector3.new(0.8, 0.3, 0.8), C.timberDark, M.Wood, false)
 	bx("Prop wedge", cf * CFrame.new(0.3, 0.2, 0) * CFrame.Angles(0, 0, math.rad(12)), Vector3.new(0.4, 0.4, 0.4), C.timberPale, M.Wood, false)
@@ -316,6 +337,9 @@ local function timberProp(cf, s)
 end
 
 local function packWall(cf, s)
+	if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then
+		return
+	end
 	for i = 1, 5 do
 		bx("Pack stone", cf * CFrame.new((i % 3) * 1.2 - 1.2, math.floor((i - 1) / 3) * 1.0 + 0.5, 0) * CFrame.Angles(0, math.rad((s + i * 23) % 30 - 15), 0),
 			Vector3.new(1.3, 1.0, 1.6), (i % 2 == 0) and C.stone or C.stonePale, M.Slate, true)
@@ -323,6 +347,9 @@ local function packWall(cf, s)
 end
 
 local function ladder(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
 	for _, ox in ipairs({ -0.4, 0.4 }) do
 		bx("Ladder rail", cf * CFrame.new(ox, 2.0, 0), Vector3.new(0.12, 4.0, 0.12), C.timberPale, M.Wood, false)
 	end
@@ -333,6 +360,9 @@ local function ladder(cf, s)
 end
 
 local function winch(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
 	bx("Winch frame", cf * CFrame.new(0, 1.2, 0), Vector3.new(1.6, 0.2, 1.0), C.beam, M.Wood, true)
 	cyl("Winch drum", cf * CFrame.new(0, 1.5, 0) * CFrame.Angles(0, 0, math.rad(90)), 0.35, 1.4, C.timberDark, M.Wood, true)
 	bx("Winch handle", cf * CFrame.new(0.9, 1.5, 0.4) * CFrame.Angles(0, math.rad(20), 0), Vector3.new(0.1, 1.0, 0.1), C.iron, M.Metal, false)
@@ -341,6 +371,9 @@ local function winch(cf, s)
 end
 
 local function stoneGrades(cf, s)
+	if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then
+		return
+	end
 	for i = 1, 6 do
 		bx("Graded stone", cf * CFrame.new((i % 3) * 0.7 - 0.7, 0.2 + math.floor((i - 1) / 3) * 0.35, (i % 2) * 0.6 - 0.3)
 			* CFrame.Angles(0, math.rad(s + i * 37), math.rad((i % 5) - 2)), Vector3.new(0.6, 0.35, 0.5),
@@ -350,6 +383,9 @@ local function stoneGrades(cf, s)
 end
 
 local function bootTrack(cf, s)
+	if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then
+		return
+	end
 	for i = 1, 6 do
 		bx("Boot print", cf * CFrame.new((i % 2) * 0.4 - 0.2, 0.03, i * 0.9) * CFrame.Angles(0, math.rad((s + i * 11) % 20 - 10), 0),
 			Vector3.new(0.3, 0.03, 0.55), Color3.fromRGB(70, 62, 54), M.SmoothPlastic, false)
@@ -357,6 +393,9 @@ local function bootTrack(cf, s)
 end
 
 local function canaryLamp(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
 	bx("Lamp hook", cf * CFrame.new(0, 2.1, 0), Vector3.new(0.1, 0.4, 0.1), C.iron, M.Metal, false)
 	bx("Canary cage", cf * CFrame.new(0, 1.6, 0), Vector3.new(0.45, 0.6, 0.45), C.iron, M.CorrodedMetal, false)
 	bx("Cage lamp", cf * CFrame.new(0, 1.6, 0), Vector3.new(0.25, 0.35, 0.25), C.core, M.Neon, false)
@@ -378,6 +417,9 @@ local function ropeCoil(cf, s)
 end
 
 local function pulleyBasket(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
 	bx("Pulley arm", cf * CFrame.new(0, 3.0, 0), Vector3.new(1.4, 0.16, 0.16), C.beam, M.Wood, false)
 	cyl("Pulley wheel", cf * CFrame.new(0.6, 2.8, 0) * CFrame.Angles(0, 0, math.rad(90)), 0.25, 0.12, C.timberDark, M.Wood, false)
 	bx("Pulley rope", cf * CFrame.new(0.6, 1.9, 0), Vector3.new(0.05, 1.8, 0.05), C.cloth, M.Fabric, false)
@@ -398,6 +440,9 @@ local function shrine(cf, s)
 end
 
 local function lookoutSeat(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
 	bx("Seat plank", cf * CFrame.new(0, 0.5, 0), Vector3.new(1.8, 0.16, 0.7), C.timberPale, M.WoodPlanks, true)
 	bx("Seat leg", cf * CFrame.new(-0.7, 0.25, 0), Vector3.new(0.18, 0.5, 0.6), C.beam, M.Wood, true)
 	bx("Seat leg", cf * CFrame.new(0.7, 0.25, 0), Vector3.new(0.18, 0.5, 0.6), C.beam, M.Wood, true)
