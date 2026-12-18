@@ -175,6 +175,7 @@ end
 local function setGaleRate(on: boolean)
 	for _, emitter in ipairs(emitters) do
 		local count = tonumber(emitter:GetAttribute("Count")) or 0
+		if count ~= count or math.abs(count) == math.huge or count < 0 then count = 0 end
 		if on then
 			local life = emitter.Lifetime
 			local lo, hi = tonumber(life.Min) or 0, tonumber(life.Max) or 0
@@ -350,6 +351,7 @@ local function startBurst()
 	lastBurst = 0
 	for _, emitter in ipairs(emitters) do
 		local count = tonumber(emitter:GetAttribute("Count")) or 0
+		if count ~= count or math.abs(count) == math.huge or count < 0 then count = 0 end
 		emitter.Enabled = true
 		emitter:Emit(count)
 		emitted += count

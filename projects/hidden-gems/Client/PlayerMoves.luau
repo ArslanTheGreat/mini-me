@@ -125,6 +125,7 @@ local function setJumps(character)
 end
 
 local function bindJump(character)
+	if typeof(character) ~= "Instance" then return end
 	local hum = character and character:FindFirstChildOfClass("Humanoid")
 	if not hum then
 		return
@@ -595,6 +596,16 @@ local function stepSprint(dt)
 	dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
 	local hum = humanoid()
 	if not hum or not hum.Parent or (type(hum.Health) == "number" and not (hum.Health > 0)) or hum.Sit == true or hum.PlatformStand == true then
+		active = false
+		burstLeft = 0
+		lastSprint = false
+		lastBurst = 0
+		player:SetAttribute("HG_Sprint", false)
+		player:SetAttribute("HG_SprintBurst", 0)
+		parkourJump = false
+		return
+	end
+	if type(hum.Health) == "number" and math.abs(hum.Health) == math.huge then
 		active = false
 		burstLeft = 0
 		lastSprint = false
