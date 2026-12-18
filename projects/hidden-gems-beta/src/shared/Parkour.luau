@@ -217,9 +217,8 @@ function Parkour.canVault(obstacle): boolean
 	if (tonumber(obstacle.clear) or 0) < V.clear - 1e-6 then
 		return false
 	end
-	if obstacle.flat == false or obstacle.floorBehind == false then
-		return false
-	end
+	if obstacle.flat ~= nil and obstacle.flat ~= true then return false end
+	if obstacle.floorBehind ~= nil and obstacle.floorBehind ~= true then return false end
 	return true
 end
 
