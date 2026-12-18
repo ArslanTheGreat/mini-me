@@ -132,3 +132,10 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Added the finite guard after each parse and reset a bad value to 0 in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round18.py` failed first (1 failure), then passed (OK); pass 7 travel tests OK.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - VillageReveal clamps the parsed core tier
+
+- **Fault / gap:** `show()` took the digits from the toast straight into `string.format("tier %d of %d", tier, ...)` and pair lookups; a huge digit string parsed to infinity or an out-of-range tier and could error or index nil.
+- **Fix:** Added a finite guard falling back to 1 and clamped `math.floor(tier)` to the smaller of `#TIER_COLORS` and `#Config.tierWeights` before formatting, colour lookup and odds in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass8_round19.py` failed first (1 failure), then passed (OK); pass 2, pass 6 and pass 7 VillageReveal tests OK.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

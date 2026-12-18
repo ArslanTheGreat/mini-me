@@ -232,7 +232,11 @@ local function show(text: string)
 	end
 	local tierText, gradeText = string.match(text, "Tier (%d+) core %((%w+)%)")
 	local tier = tierText and tonumber(tierText) or 1
-	local tierColor = TIER_COLORS[math.clamp(tier, 1, #TIER_COLORS)]
+	if type(tier) ~= "number" or tier ~= tier or tier == math.huge or tier == -math.huge then
+		tier = 1
+	end
+	tier = math.clamp(math.floor(tier), 1, math.min(#TIER_COLORS, #Config.tierWeights))
+	local tierColor = TIER_COLORS[tier]
 	local gradeRung = 1
 	for index, name in ipairs(Config.gradeNames) do
 		if name == gradeText then

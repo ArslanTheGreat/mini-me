@@ -1,0 +1,10 @@
+{
+ "pass": 8,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "74bb933c",
+ "test": "scripts/test/test_world_pass8_round18.py",
+ "fix": {
+  "TravelDoors": "joinSource rejects NaN and infinite tele.from and SourcePlaceId, resetting each to 0."
+ }
+}
