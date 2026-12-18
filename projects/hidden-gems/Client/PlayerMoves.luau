@@ -332,7 +332,7 @@ UserInputService.JumpRequest:Connect(function()
 		return
 	end
 	local now = os.clock()
-	local galeUntil = tonumber(player:GetAttribute("HG_GaleUntil")) or 0; if galeUntil ~= galeUntil or math.abs(galeUntil) == math.huge then galeUntil = 0 end
+	if type(player:GetAttribute("HG_GaleUntil")) ~= "number" and type(player:GetAttribute("HG_GaleUntil")) ~= "string" then player:SetAttribute("HG_GaleUntil", 0) end; local galeUntil = tonumber(player:GetAttribute("HG_GaleUntil")) or 0; if galeUntil ~= galeUntil or math.abs(galeUntil) == math.huge then galeUntil = 0 end
 	if galeUntil ~= lastGaleUntil then
 		lastGaleUntil = galeUntil
 		galeJumpUsed = false
@@ -411,7 +411,7 @@ local function burstSpeed(left)
 end
 
 local function writeStamina()
-	local raw = tonumber(stamina.value) or 0; if raw ~= raw or math.abs(raw) == math.huge then raw = 0 end
+	if type(stamina) == "table" and type(stamina.value) ~= "number" and type(stamina.value) ~= "string" then stamina.value = 0 end; local raw = tonumber(stamina.value) or 0; if raw ~= raw or math.abs(raw) == math.huge then raw = 0 end
 	raw = math.clamp(raw, 0, 1)
 	local value = math.floor(raw * 1000 + 0.5) / 1000
 	if lastStamina ~= value then
@@ -535,7 +535,7 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_Stance", stance)
 		end
 	end
-	local height = tonumber(plan.stanceHeight) or 0; if height ~= height or math.abs(height) == math.huge then height = 0 end
+	if type(plan.stanceHeight) ~= "number" and type(plan.stanceHeight) ~= "string" then plan.stanceHeight = 0 end; local height = tonumber(plan.stanceHeight) or 0; if height ~= height or math.abs(height) == math.huge then height = 0 end
 	if lastStanceHeight ~= height then
 		lastStanceHeight = height
 		player:SetAttribute("HG_StanceHeight", height)
@@ -543,12 +543,12 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_StanceHeight", height)
 		end
 	end
-	local speed = tonumber(plan.speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
+	if type(plan.speed) ~= "number" and type(plan.speed) ~= "string" then plan.speed = 0 end; local speed = tonumber(plan.speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
 	if lastStanceSpeed ~= speed then
 		lastStanceSpeed = speed
 		player:SetAttribute("HG_StanceSpeed", speed)
 	end
-	local staminaScale = tonumber(plan.stamina) or 0; if staminaScale ~= staminaScale or math.abs(staminaScale) == math.huge then staminaScale = 0 end
+	if type(plan.stamina) ~= "number" and type(plan.stamina) ~= "string" then plan.stamina = 0 end; local staminaScale = tonumber(plan.stamina) or 0; if staminaScale ~= staminaScale or math.abs(staminaScale) == math.huge then staminaScale = 0 end
 	if lastStanceStamina ~= staminaScale then
 		lastStanceStamina = staminaScale
 		player:SetAttribute("HG_StanceStamina", staminaScale)
@@ -566,7 +566,7 @@ local function writeParkour(character, plan)
 		lastClimbPhase = phase
 		player:SetAttribute("HG_ClimbPhase", phase)
 	end
-	local top = tonumber(plan.climbTop) or 0; if top ~= top or math.abs(top) == math.huge then top = 0 end
+	if type(plan.climbTop) ~= "number" and type(plan.climbTop) ~= "string" then plan.climbTop = 0 end; local top = tonumber(plan.climbTop) or 0; if top ~= top or math.abs(top) == math.huge then top = 0 end
 	if lastClimbTop ~= top then
 		lastClimbTop = top
 		player:SetAttribute("HG_ClimbTop", top)
@@ -579,7 +579,7 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_Vault", vaulting)
 		end
 	end
-	local vaultHeight = if vaulting then (tonumber(plan.vaultHeight) or 0) else 0; if vaultHeight ~= vaultHeight or math.abs(vaultHeight) == math.huge then vaultHeight = 0 end
+	if type(plan.vaultHeight) ~= "number" and type(plan.vaultHeight) ~= "string" then plan.vaultHeight = 0 end; local vaultHeight = if vaulting then (tonumber(plan.vaultHeight) or 0) else 0; if vaultHeight ~= vaultHeight or math.abs(vaultHeight) == math.huge then vaultHeight = 0 end
 	if lastVaultHeight ~= vaultHeight then
 		lastVaultHeight = vaultHeight
 		player:SetAttribute("HG_VaultHeight", vaultHeight)
@@ -776,6 +776,7 @@ local function stepSprint(dt)
 		if not parkourVault then
 			local obs = vaultObstacle or lastVaultObstacle
 			local dir = plan.dir or (obs and obs.dir) or { x = 0, z = -1 }
+			if type(plan.vaultHeight) ~= "number" and type(plan.vaultHeight) ~= "string" then plan.vaultHeight = nil end; if type(obs) == "table" and type(obs.height) ~= "number" and type(obs.height) ~= "string" then obs.height = nil end; if type(plan.speed) ~= "number" and type(plan.speed) ~= "string" then plan.speed = nil end
 			parkourVault = {
 				baseY = root.Position.Y,
 				height = tonumber(plan.vaultHeight) or (obs and tonumber(obs.height)) or Parkour.CFG.vault.rise,
