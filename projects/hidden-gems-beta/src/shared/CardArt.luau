@@ -913,6 +913,9 @@ function CardArt.draw(parent, g, opts)
 	local textRule = frame(root, "Text rule", UDim2.fromOffset(CardArt.TEXT_RULE.x, CardArt.TEXT_RULE.y),
 		UDim2.fromOffset(CardArt.TEXT_RULE.w, CardArt.TEXT_RULE.h), FRAME_INK)
 	textRule.ZIndex = 4
+	local statUnderline = frame(root, "Stat underline", UDim2.fromOffset(10, 132), UDim2.fromOffset(76, 2), rank.colour)
+	statUnderline.BackgroundTransparency = 0.4
+	statUnderline.ZIndex = 4
 	local frameFoot = frame(root, "Frame foot", UDim2.fromOffset(CardArt.FRAME_FOOT.x, CardArt.FRAME_FOOT.y),
 		UDim2.fromOffset(CardArt.FRAME_FOOT.w, CardArt.FRAME_FOOT.h), FRAME_INK)
 	frameFoot.ZIndex = 2
