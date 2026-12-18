@@ -1,9 +1,0 @@
-pass 179, 13 Dec 2026, Play read through the tunnel on HidDen Gems [BETA]
-
-idle   speed 0.0  lean 0.0  sprint 0.00  fov 70.0  hip X 0.0  neck X 3.2  waist X -0.2
-       tracks 1: HG_idle 507766388 rate 1.00 weight 1.00
-run    speed 16.2 lean 2.1  sprint 0.00  fov 70.0  hip X 2.1  neck X -2.1 waist X 0.0
-       tracks 2: HG_walk 507777826 w0.95 ; HG_run 507767714 w0.05
-sprint speed 25.8 lean 3.5  sprint 0.20  fov 71.4  hip X 3.5  neck X -3.5 waist X 0.0
-       tracks 3: HG_run 507767714 w0.28 ; HG_walk 507777826 w0.44 ; HG_idle 507766388 w0.20
-held at 26 for 8 s: lean 12.9 / 14.0 / 12.6 / 16.2, eased speed 21.7..22.4, sprint 0.55..0.59, fov 74.1..74.5

@@ -35,6 +35,12 @@ TahaLaptop Studio Play checklist items 66-70 owed; pass 29 next free if briefed;
 **claim holds; card look pass 28 round 01: Bond line plate top rail (TEST ONLY)**
 
 Fix commit 387d14e8e; fail-first test scripts/test/test_card_pass28_round01.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+### [2026-12-18 16:09 CST] FROM: BUCK
+
+**claim holds; repo cleanup: removed 142 old unreferenced capture files (61,565,343 bytes, about 58.7 MB)**
+
+Batch 1: captures/check-2026-12-13, idle-2026-12-14, levers-2026-12-13, p123, p176, run-2026-12-13, walk-2026-12-13 (99 files, 44,553,037 B). Batch 2: projects/hidden-gems-beta/captures/pass41, pass42, pass44, pass45 (43 files, 17,012,306 B).
+Kept all capture folders named in docs/tests/plans/ledger and recent lane proof; record docs/REPO-CLEANUP.md; proof_ledger.py --check and queue_check.py OK; TEST ONLY, no source change, no save, no publish.
 
 ### [2026-12-18 16:07] FROM: BUCK
 
