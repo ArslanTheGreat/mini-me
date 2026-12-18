@@ -1,9 +1,17 @@
+<<<<<<< HEAD
 ## Update 2026-12-18 03:53 CST (Friday) (BUCK) - brightness pass 1 from TahaLaptop `ca2731ae` landed on `main` (CODE + TEST ONLY)
 
 - **Brightness pass 1 landed on `main` (TEST ONLY).** Merged `ca2731ae` from backup branch `backup/guardian-local-main-2026-12-17` with Master's calls applied. Both `VillageCavern.luau` copies set `crestLight` and `ml` to 24 / 0.8 and keep all other main-only lines. BETA `CaveLight.luau` keeps main's LF line endings and bounds/tuning and gets pass 1's DeepHall preset (clock 18.5, brightness 0.55); the map `Shared/CaveLight.luau` copy keeps its other values because the copies already differed on main.
 - **Look and proof:** BETA and map `BlockyLook.luau` both use blank slots (asset IDs 0) and are byte-identical. All 59 capture files are added under `captures/lighting-brightness-pass1/` and `captures/studio-play-walkaround/`. `BOARD-BUFFY.md` keeps main and adds the pass 1 block plus this heading.
 - **Checks:** focused lighting/look tests `Ran 77 tests in 0.225s`, `OK (skipped=51)`; shared BETA/map byte check 35 of 40 identical with the same 5 pre-existing differences (`CaveLight.luau`, `Config.luau`, `GemkinData.luau`, `HudLayout.luau`, `Roster.luau`); `BlockyLook.luau` byte-identical; `CaveLight.luau` copies stay different because they already differed on main.
 - **Safety:** TEST ONLY, no save, no publish; `SAVE-LOCK.md` read only; Boofy's 13 read-only files, `BOARD-BOOFY.md` and protected `Pickaxe.luau` untouched; 4 open Master decisions unchanged.
+=======
+## Update 2026-12-18 03:50 CST (Friday) (BUCK) - pickaxe feel weight pass: contact hold, settle key and direction-matched slash arcs (CODE + TEST ONLY)
+
+- **Pickaxe feel weight pass (TEST ONLY).** Fix commit `bddfb89d6` on `main`. Three-swing timing stays on the 20-frame, 30 fps clip (0.667 s) with contact frame 7 and follow frame 12 unchanged. Each swing now has wind-up frames 0-4, fast strike 4-7, contact hold 7-9 (2 frames, 0.067 s), follow 9-12, settle 12-15 and recover 15-20. `PickaxeClip` adds `CONTACT_HOLD_FRAMES = 2`, `HOLD_FRAME = 9`, `SETTLE_FRAME = 15`, `PATTERN_HOLD_FRAMES = { 2, 2, 2 }`, a hold key at frame 9 that repeats the contact pose, and a settle key at frame 15 (pitch -18, roll 0/+18/-18, elbow -35, waist 18) before rest at frame 20. `PickaxeJuice.ARC_DIRECTION` adds tilt -14/+14 and side -0.28/+0.28 for the left/right diagonals, with a small lift 0.06; the slash still lingers 1.0 s and the impact stays light at the contact point with no automatic screen shake. `docs/PICKAXE-FEEL.md` records the matched timing and research note.
+- **Tests:** new `scripts/test/test_pickaxe_feel_weight.py` pins the timing and arc numbers; old hold pins updated to 2. `test_pickaxe_feel_weight.py` `Ran 6 tests OK`; focused pickaxe suite `Ran 1395 tests OK (skipped=211)`; R6 suite `Ran 72 tests OK (skipped=7)`; BETA and map copies byte-identical for `PickaxeClip`, `PickaxeJuice` and `PickaxeJuiceClient`.
+- **Open / Lock / Play:** TEST ONLY, 0 Studio Play frames; real Play proof is owed on TahaLaptop (one real proof is enough). Protected `Pickaxe.luau`, map, movement, HUD, lighting, card, NPC, Boofy's 13 read-only files and `SAVE-LOCK.md` untouched; no save, no publish; BETA stays on v828.
+>>>>>>> 8be9ea90c (Board and handoff: pickaxe feel weight pass (TEST ONLY))
 
 ## Update 2026-12-18 03:48 CST (Friday) (BUCK) - suite green at 6974 tests: old map audit round 6 board entries reformatted, count mirror synced to 6974, 2 count-mirror tests pass (TEST ONLY)
 
