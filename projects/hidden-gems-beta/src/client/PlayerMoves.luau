@@ -353,12 +353,15 @@ local function burstSpeed(left)
 end
 
 local function writeStamina()
-	local value = math.floor(stamina.value * 1000 + 0.5) / 1000
+	local raw = tonumber(stamina.value) or 0; if raw ~= raw or math.abs(raw) == math.huge then raw = 0 end
+	raw = math.clamp(raw, 0, 1)
+	local value = math.floor(raw * 1000 + 0.5) / 1000
 	if lastStamina ~= value then
 		lastStamina = value
 		player:SetAttribute("HG_Stamina", value)
 	end
-	local seconds = math.floor(SprintStamina.seconds(stamina) * 10 + 0.5) / 10
+	local secRaw = tonumber(SprintStamina.seconds(stamina)) or 0; if secRaw ~= secRaw or math.abs(secRaw) == math.huge then secRaw = 0 end
+	local seconds = math.floor(secRaw * 10 + 0.5) / 10
 	if lastStaminaSeconds ~= seconds then
 		lastStaminaSeconds = seconds
 		player:SetAttribute("HG_StaminaSeconds", seconds)
