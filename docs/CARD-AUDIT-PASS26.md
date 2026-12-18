@@ -78,3 +78,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass26_round09.py` failed first, then passed; focused card suite `Ran 642 tests OK (skipped=34)`; count mirror 2 OK at 7412; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - Token plate corner top right
+
+- **Fault / gap:** The token plate top line ended at x 11 while the right side line started at y 4, leaving the top right corner open.
+- **Fix:** Add a static 1 x 1 stone Token plate corner top right inside tokenPlate at x 11, y 3, FRAME_RIM at 0.6, ZIndex 5. Fix commit `e48d4b952`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass26/round-10/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass26_round10.py` failed first, then passed; focused card suite `Ran 643 tests OK (skipped=34)`; count mirror 2 OK at 7413; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
