@@ -1,3 +1,9 @@
+### [2026-12-18 02:51] FROM: BUCK
+
+**claim holds; round 16 CRLF fix and map parity restored**
+
+Converted the 9 BETA files from 0b30f7d8 back to LF with round 16 content kept; synced the 6 identical-before map copies to LF and restored the dropped VillageSnipeHud world pass 9 BasePart guard.
+Updated stale pins in card pass 6/10/11, map pass3 round5 and pickaxe pass8 round11; full suite 5165 OK (skipped 1836), maintain --write --check clean; TEST ONLY.
 ### [2026-12-18 03:17] FROM: BUCK
 
 **claim holds; pickaxe audit pass 33 close: proofs, ledger, doc and old sound pool pin (TEST ONLY)**

@@ -20,17 +20,18 @@ def src(path=CLIENT):
 class CardPass10Round11(unittest.TestCase):
     def test_toggle_page_boolean_guard(self) -> None:
         body = src(CLIENT)
+        # 0b30f7d8 round 16: togglePage now routes through openPage/closePage with the same boolean guard.
         clean = (
             'local function togglePage(on)\n'
-            '\tif type(on) == "boolean" then\n'
-            '\t\tpage.Visible = on\n'
-            '\telse\n'
-            '\t\tpage.Visible = not page.Visible\n'
-            '\tend'
+            '\tlocal show = if type(on) == "boolean" then on else not page.Visible\n'
+            '\tif show then\n'
+            '\t\tif page.Visible then\n'
+            '\t\t\tlayoutFilters()\n'
+            '\t\t\tdrawPageNow()'
         )
         self.assertIn(clean, body)
         self.assertLess(body.index("-- Pass 90: the CARDS button is gone. C still opens the page, and the bag has a CARDS slot that calls this."), body.index(clean))
-        self.assertLess(body.index(clean), body.index('\tif page.Visible then\n\t\tlayoutFilters()'))
+        self.assertLess(body.index(clean), body.index('\t\telse\n\t\t\topenPage()'))
         self.assertEqual(body.count('type(on) == "boolean"'), 1)
         self.assertEqual(CLIENT.read_text(encoding="utf-8"), MAP_CLIENT.read_text(encoding="utf-8"))
 

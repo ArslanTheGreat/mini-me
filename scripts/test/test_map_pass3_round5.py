@@ -60,8 +60,9 @@ class MapPass3Round5(unittest.TestCase):
         self.assertIn('local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))',
                       self.code)
         self.assertIn("local pageClose = CloseButton.make(page)", self.code)
-        self.assertIn("pageClose.Activated:Connect(function()\n\tpage.Visible = false\nend)", self.code)
-        self.assertIn("if input.KeyCode == Enum.KeyCode.Escape and page.Visible then\n\t\tpage.Visible = false",
+        # 0b30f7d8 round 16: CloseButton and Escape both close through closePage().
+        self.assertIn("pageClose.Activated:Connect(function()\n\tclosePage()\nend)", self.code)
+        self.assertIn("if input.KeyCode == Enum.KeyCode.Escape and page.Visible then\n\t\tclosePage()",
                       self.code)
         self.assertNotIn("Enum.KeyCode.C", self.code, "C still belongs to stance")
         self.assertNotIn("[C] to close", self.code, "the hint no longer names a dead key")

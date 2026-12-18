@@ -27,7 +27,8 @@ class CardPass11Round09(unittest.TestCase):
         )
         self.assertIn(clean, body)
         self.assertLess(body.index('if processed or UserInputService:GetFocusedTextBox() ~= nil then\n\t\treturn\n\tend'), body.index(clean))
-        self.assertLess(body.index(clean), body.index('\t\tpage.Visible = false'))
+        # 0b30f7d8 round 16: the page close goes through closePage().
+        self.assertLess(body.index(clean), body.index('\t\tclosePage()\n\t\tdetailGirlId = nil'))
         self.assertEqual(body.count('KeyCode.Escape and detail and detail.Visible'), 1)
         self.assertEqual(CLIENT.read_text(encoding="utf-8"), MAP_CLIENT.read_text(encoding="utf-8"))
 

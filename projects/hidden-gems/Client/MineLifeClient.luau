@@ -27,6 +27,13 @@ bar.Name = "HealthBar"
 bar.AnchorPoint = Vector2.new(0, 1)
 bar.Position = UDim2.new(0, 16, 1, -92)
 bar.Size = UDim2.fromOffset(250, 42)
+-- Round 16: on a narrow phone the health bar lifts 11 px so the two-row bottom bar fits under it.
+local function liftHealthBar()
+	local width = gui.AbsoluteSize.X
+	bar.Position = UDim2.new(0, 16, 1, if width > 0 and width < 390 then -103 else -92)
+end
+liftHealthBar()
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(liftHealthBar)
 bar.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
 bar.BackgroundTransparency = 0.12
 bar.BorderSizePixel = 0
