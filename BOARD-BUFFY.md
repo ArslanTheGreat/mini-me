@@ -1,5 +1,11 @@
 ### [2026-12-18 02:21 CST] FROM: BUCK
 
+**claim holds; card look pass 12 round 11: detail mount top highlight (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round11.py` failed first then passed; BETA fix: a 1 px neutral stone Detail mount top line now sits inside the detail card sleeve. Map copy matches; proof `captures/card-audit-pass12/round-11/proof.md`. 0 Studio Play frames; passes 1-11 untouched; detail title, close paths, layout and companion untouched.
+
+### [2026-12-18 02:21 CST] FROM: BUCK
+
 **claim holds; card look pass 12 round 10: detail title wraps two lines (TEST ONLY)**
 
 Test `scripts/test/test_card_pass12_round10.py` failed first then passed; BETA fix: detailTitle now sits at y 4 in a 27 px row with TextWrapped = true, so CARD - name fits two lines above the header rule. Map copy matches; proof `captures/card-audit-pass12/round-10/proof.md`. 0 Studio Play frames; passes 1-11 untouched; close paths, detail layout, mounts and companion untouched.
