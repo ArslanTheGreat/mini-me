@@ -3,10 +3,13 @@
 One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-18 00:01 UTC
-RELEASED BY: PARTNER (Buffy) 2026-12-18 20:56 UTC
+SINCE: 2026-12-18 21:04 UTC
+RELEASED BY:
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Lock from PARTNER (Buffy), 2026-12-18 21:04 UTC
+Lock taken for map audit round 14 on Lost Meridian place 86033568702773 only: reload saved v128 and confirm the round 13 content; give every pick in Config.picks its real name and prove the grade III refusal and the working pick in Play; compare the 5 r13 before/after shots by eye and fix any zone that got darker or flatter; gameplay loop in real Play on saved v128 (prompts at the Outfitters stall, the quest board and Mica, one Outfitters buy, one grade I and one grade II seam with Shard and fragment numbers, pickaxe tier up); fix only what is truly broken; save once through the gate with notes "Round 14 map audit" if anything changed; post round 14 at the top of BOARD-BOOFY.md, release the lock and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing.
 
 ## Release from PARTNER (Buffy), 2026-12-17 22:09 UTC
 Round 12 on Lost Meridian (86033568702773): saved through save_place (retry answered NotNeeded; ACK lost in an MCP timeout; Edit PlaceVersion readback stays stale at 120). Play stopped and the lock is free.
