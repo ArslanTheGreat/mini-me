@@ -166,3 +166,20 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass27_round20.py` failed first, then passed; focused card suite `Ran 675 tests OK (skipped=34)`; count mirror 2 OK at 7480; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Close-out
+
+- **Outcome:** pass 27 is closed on the repo side. 20 fresh rounds (19 static finish rounds and 1 odd-data guard) plus the pass 27 guard test in round 20 make 21 new tests. Fix commits run from R1 `0b122d8dc` to R20 `803e0627c`; helper `scripts/test/card_pass27_pin.py`; 20 round tests under `scripts/test/test_card_pass27_round01..20.py`; 60 proof files under `captures/card-audit-pass27/round-01..20/` (40 SVG mockups and 20 `proof.md`); 20 hashed `card look pass 27` TEST ONLY ledger rows; per-round and close-out Central-time `FROM: BUCK` headings on `BOARD-BUFFY.md`.
+- **Checks:** focused pass 27 `Ran 21 tests OK`; focused pass 26/25/24/23 `Ran 21 tests OK` each; focused card suite `Ran 675 tests OK (skipped=34)`; count mirror `Ran 2 tests OK` at 7480; `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 4027 rows`); `queue_check.py` `QUEUE OK`; `test_queue_check` `Ran 8 tests OK`; `test_map_audit_loop` `Ran 9 tests OK`; `test_pickaxe_pass335` round 19 board heading `Ran 1 test OK`; `maintain.py --check --tests 7480` consistent; all three card BETA/map source pairs byte-identical. Full suite on the merged tree: `Ran 7480 tests in 139.819s`, `FAILED (failures=8, skipped=1883)` = the outside-lane baseline world/map failures (`test_world_pass4_round20` x2, `test_world_pass4_round8` x2, `test_world_pass5_round3` x1, `test_map_pass19_round19` x1, `test_map_pass2_round3` x1, `test_world_pass12_round10` x1), not touched; no card-lane failure.
+- **Merge close:** merged origin/main `46f64b576` (pickaxe shape investigation docs/board/handoff only) at `3efe5f9ce` keeping both sides on `BOARD-BUFFY.md`; mirror stayed at discovered 7480 tests.
+- **Scope:** TEST ONLY, 0 Studio Play frames; no save, no publish; `SAVE-LOCK.md` read only and untouched; Boofy's 13 read-only files untouched; protected `Pickaxe.luau` unedited; R6 only, no R15; movement stays closed.
+
+## Studio Play checklist owed on TahaLaptop (pass 26 and earlier kept, plus pass 27 additions)
+
+Pass 26 checklist items 56-60 stay as written in `docs/CARD-AUDIT-PASS26.md`, pass 25 items 51-55 stay as written in `docs/CARD-AUDIT-PASS25.md`, pass 24 items 46-50 stay as written in `docs/CARD-AUDIT-PASS24.md`, pass 23 items 41-45 stay as written in `docs/CARD-AUDIT-PASS23.md`, pass 22 items 36-40 stay as written in `docs/CARD-AUDIT-PASS22.md`, and pass 21 items 30-35 stay as written in `docs/CARD-AUDIT-PASS21.md`. Pass 27 adds:
+
+61. Card face at 320 px: Facts plate rails left/right (R1, R2), Heritage plate rails left/right (R3, R4), Bond line plate rails left/right (R13, R14) and Page pill rails left/right (R5, R6) sit quiet inside their plates with no clipped text and no thick edge.
+62. Tap page at 320 px: Page pill rails (R5, R6), Page rank corner top/bottom left/right (R7-R10) and Page stat corner bottom left/right (R11, R12) close quietly with no overlap on pill text, rank letter or stat line and no edge gap.
+63. Detail panel at 320 px: Detail rule caps left/right (R15, R16) and Detail rule bold caps left/right (R17, R18) cap the header rules quietly with no new thick edge or title overlap.
+64. Reveal chip at 320 px: Reveal chip side rail right (R19) sits quiet inside the chip with no clipped chip label and no new frame edge.
+65. Bad-data safety at 320 px: a whitespace-only chip name with a control-only id falls back to a visible `?` chip name after control cleanup (R20); no chip shows a blank name or an Output error.
+
