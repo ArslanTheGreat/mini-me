@@ -1,30 +1,30 @@
-### [2026-12-17 22:11 Central] FROM: BUCK
+### [2026-12-17 22:18 Central] FROM: BUCK
 
-**claim holds; movement audit pass 36 rounds 16-20: FootDust sound and Landing Dawn/death/health guards (TEST ONLY)**
+**claim holds; movement audit pass 37 rounds 16-20: FootDust sound and Landing Dawn/death/health guards (TEST ONLY)**
 
 R16 FootDust.playStep SoundPlays attribute type; R17 FootDust.step protectUntil type; R18 Landing.landed HG_DawnUntil attribute type; R19 Landing.countDeath stored death count types/finite/sign; R20 Landing.landed Humanoid.Health type/finite before damage.
-Pass 36 tests 16-20 pass; movement suite 912 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+Pass 37 tests 16-20 pass; movement suite 912 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
 
-### [2026-12-17 22:11 Central] FROM: BUCK
+### [2026-12-17 22:18 Central] FROM: BUCK
 
-**claim holds; movement audit pass 36 rounds 11-15: MoveClip pose phase, Landing fallSpeed, FootIK delta/dt and FootDust spawnedAt guards (TEST ONLY)**
+**claim holds; movement audit pass 37 rounds 11-15: MoveClip pose phase, Landing fallSpeed, FootIK delta/dt and FootDust spawnedAt guards (TEST ONLY)**
 
 R11 MoveClip.pose p type; R12 Landing.start stored state.fallSpeed guard; R13 FootIK.targetFor delta type; R14 FootIK.step dt type; R15 FootDust.showCrater stored state.spawnedAt guard.
-Pass 36 tests 11-15 pass; movement suite 912 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+Pass 37 tests 11-15 pass; movement suite 912 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
 
-### [2026-12-17 22:11 Central] FROM: BUCK
+### [2026-12-17 22:18 Central] FROM: BUCK
 
-**claim holds; movement audit pass 36 rounds 06-10: Parkour.canClimb normal/distance/top and Parkour.step climb fields guards (TEST ONLY)**
+**claim holds; movement audit pass 37 rounds 06-10: Parkour.canClimb normal/distance/top and Parkour.step climb fields guards (TEST ONLY)**
 
 R06 Parkour.canClimb normal x/y/z types; R07 canClimb distance type; R08 canClimb top type; R09 Parkour.step climb start wall top/distance types; R10 Parkour.step stored climbTop/climbDistance types.
-Pass 36 tests 06-10 pass; movement suite 912 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+Pass 37 tests 06-10 pass; movement suite 912 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
 
-### [2026-12-17 22:11 Central] FROM: BUCK
+### [2026-12-17 22:18 Central] FROM: BUCK
 
-**claim holds; movement audit pass 36 rounds 01-05: MoveStride evidence and MovementClips choose operand guards (TEST ONLY)**
+**claim holds; movement audit pass 37 rounds 01-05: MoveStride evidence and MovementClips choose operand guards (TEST ONLY)**
 
 R01 MoveStride.publish phase/separation types; R02 MoveStride.publish cadence/speed types; R03 MovementClips.choose speed type; R04 choose wishWorld X/Z field types; R05 choose facing X/Z field types.
-Pass 36 tests 01-05 pass; movement suite 912 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+Pass 37 tests 01-05 pass; movement suite 912 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 21:55 Central] FROM: BUCK
 

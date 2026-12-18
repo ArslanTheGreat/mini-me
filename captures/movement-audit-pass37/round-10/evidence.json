@@ -1,0 +1,10 @@
+{
+ "pass": 37,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "043d17fe",
+ "test": "scripts/test/test_movement_pass37_round10.py",
+ "fix": {
+  "Parkour.step stored climb": "Parkour.step guards stored climbTop and climbDistance types before tonumber."
+ }
+}

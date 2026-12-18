@@ -1,8 +1,0 @@
-Focused pass 36: python3 -m unittest discover -s scripts/test -p 'test_movement_pass36_round*.py' -> Ran 40 tests OK
-Movement pass suite: python3 -m unittest discover -s scripts/test -p 'test_movement_pass*.py' -> Ran 912 tests OK (skipped=141)
-Baseline: python3 scripts/baseline.py verify -> BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
-Proof ledger: python3 scripts/proof_ledger.py --check -> PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2617 rows
-Queue: python3 scripts/queue_check.py -> queues: 4, all with DONE, NOW and NEXT, none idle; QUEUE OK
-Full suite: python3 -m unittest discover -s scripts/test -> Ran 5752 tests in 115.206s; FAILED (failures=12, skipped=1836)
-Failures: 2 count mirror (test_count_mirror) plus 10 outside pass 36: test_core_chance, test_node_reconciliation, test_verdant_roots, test_world_pass6_round11, test_world_pass11_round15, test_world_pass7_round14, test_world_pass2_round7, test_world_pass6_round6, test_lighting_writers, test_world_pass1_round7. All pass 36 tests pass. maintain.py --write not run.
-TEST ONLY, 0 Studio Play frames, no save, no publish.

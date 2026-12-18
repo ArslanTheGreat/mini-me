@@ -1,0 +1,10 @@
+{
+ "pass": 37,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "043d17fe",
+ "test": "scripts/test/test_movement_pass37_round04.py",
+ "fix": {
+  "MovementClips.choose wishWorld fields": "MovementClips.choose guards wishWorld table X and Z field types before tonumber."
+ }
+}
