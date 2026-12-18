@@ -1,5 +1,12 @@
 ### [2026-12-18 13:56] FROM: BUCK
 
+**claim holds; card look pass 23 round 18: Page heritage non-string guard (TEST ONLY)**
+
+Copy the page row with heritage cleared when heritage is present and not a string, before the existing heritage branch runs. Fix commit `3b14004bb`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7267; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:56] FROM: BUCK
+
 **claim holds; card look pass 23 round 17: Reveal line edge bottom (TEST ONLY)**
 
 Add a static 1 px stone Reveal line edge bottom inside cinemaLinePlate at x 6, y 25, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 41. Fix commit `0420b30dc`; BETA and map copies byte-identical.

@@ -142,3 +142,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass23_round17.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7266; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 18 - Page heritage non-string guard
+
+- **Fault / gap:** The page reached the heritage branch with a non-string heritage value and returned early instead of dropping only that field, so bad heritage data took the whole page down the early path.
+- **Fix:** Copy the page row with heritage cleared when heritage is present and not a string, before the existing heritage branch runs. Fix commit `3b14004bb`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass23/round-18/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass23_round18.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7267; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
