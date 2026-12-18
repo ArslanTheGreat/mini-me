@@ -398,6 +398,17 @@ local function makeFilter(name, label)
 	st.Color = (name == "ALL") and Color3.fromRGB(214, 201, 176) or Color3.fromRGB(70, 62, 58)
 	st.Thickness = 1.2
 	st.Parent = b
+	local mark = Instance.new("Frame")
+	mark.Name = "Filter mark"
+	mark.AnchorPoint = Vector2.new(0.5, 1)
+	mark.Position = UDim2.new(0.5, 0, 1, -4)
+	mark.Size = UDim2.new(1, -16, 0, 3)
+	mark.BackgroundColor3 = Color3.fromRGB(246, 240, 230)
+	mark.BackgroundTransparency = 0.2
+	mark.BorderSizePixel = 0
+	mark.Visible = (name == "ALL")
+	mark.ZIndex = 33
+	mark.Parent = b
 	b.Activated:Connect(function()
 		familyFilter = name
 		for fname, fb in pairs(filterButtons) do
@@ -407,6 +418,10 @@ local function makeFilter(name, label)
 			end
 			fb.Font = if fname == familyFilter then Enum.Font.BuilderSansBold else Enum.Font.BuilderSans
 			fb.BackgroundColor3 = if fname == familyFilter then Color3.fromRGB(40, 34, 30) else Color3.fromRGB(26, 22, 26)
+			local mark = fb:FindFirstChild("Filter mark")
+			if mark then
+				mark.Visible = (fname == familyFilter)
+			end
 		end
 		drawPageNow()
 	end)
