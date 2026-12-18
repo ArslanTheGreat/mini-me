@@ -639,3 +639,28 @@ swing frames, VFX timings or sound values.
   The frames under `captures/pickaxe-feel-pass61/` are source-based mockups. Live Play look
   (tier silhouette flags, flat Slate on obsidian/uranium, thin CC0 edge, slash core, weak spot
   grow/tint, break dust lift and shade drop) still needs a real Studio Play check on TahaLaptop.
+
+## Pass 62 fit notes (18 Dec 2026)
+
+- **Hit dust and break dust are two layers, not one.** The pass 60/61 breaking blow called
+  `impactDust` then `breakDust` on the same four pooled parts, so the break puffs replaced the
+  plain impact puffs. Pass 62 gives break dust its own four `HG_BreakDust` parts and token /
+  tween slots. Both puffs now read together: a small plain puff at the hit point and a wider
+  drifting break puff.
+- **Break and weak-spot cues need contrast on dark and tier-tinted rock.** Tier look uses flat
+  `Slate` on obsidian and uranium, and mine rock is dark. Pass 62 fits the existing cue shapes:
+  weak spot gets a white core (0.22) plus an 8% held-tier glow hint and holds 18% of its life
+  before fading; break dust gets hit-colour tint (0.18), ore gold warmth (0.12) and warm white
+  lift (0.06); the dark break shade gets a warm grey edge lift (0.12) and 10% held-tier glow
+  hint. Slash rim and lead tip get small warm white lifts (0.04 and 0.05). These are small
+  contrast lifts, not new assets, trails, auras or screen flashes.
+- **Ore break read apart from a seam break.** `onImpact` sets `state.impactOreHit = oreHit`
+  around the break block only, so `breakDust` can warm ore puffs without changing its pinned
+  call signature or the seam path.
+- **What is still content, not effect code.** Shared CC0 silhouette across all eight tiers
+  (Option A copies of `starter`), flat `Slate` with no `SurfaceAppearance` on obsidian and
+  uranium, and the thin 0.285 stud CC0 edge need model/texture or tier-look work in their own
+  lanes. Pass 62 only helps the effects read against those surfaces.
+- No new claim or URL is added here; pass 62 is repo-side `TEST ONLY`, 0 Studio Play frames.
+  The frames under `captures/pickaxe-feel-pass62/` are source-based SVG mockups. Live Play look
+  is still owed on TahaLaptop.
