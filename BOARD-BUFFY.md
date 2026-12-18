@@ -1,3 +1,9 @@
+### [2026-12-18 02:53 CST] FROM: BUCK
+
+**claim holds; card look pass 14 round 02: card face ability line dark stroke (TEST ONLY)**
+
+Test `scripts/test/test_card_pass14_round02.py` failed first then passed; BETA fix: attackLabel keeps its 12 px BuilderSansBold paper text and now gets TextStrokeColor3 = TITLE_BAR_INK at 0.6 transparency. Map copy matches; proof `captures/card-audit-pass14/round-02/proof.md`. 0 Studio Play frames; passes 1-13 untouched; text box, text rule and one TextScaled = true helper kept; no new colour family.
+
 ### [2026-12-18 02:52 CST] FROM: BUCK
 
 **claim holds; card look pass 14 round 01: card face frame corner caps (TEST ONLY)**
