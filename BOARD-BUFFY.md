@@ -1,3 +1,10 @@
+### [2026-12-18 05:19] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 claimed (round 1 landed)**
+
+Round 1: PickaxeTiers.forPick refuses a non-table tier entry; test failed first then passed, BETA and map copies byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish; rounds 2-20 in progress.
+
 ### [2026-12-17 23:18 Central] FROM: BUCK
 
 **claim holds; full suite once on main `72874aafe`: 6103 tests, 9 failures (2 count mirror fixed by sync; 7 lane failures: map 5, card/HUD 1, world 1; movement 0, pickaxe 0, NPC 0); current main `e0677cf18` has 6223 tests and mirror synced to 6223; board tidy, ledger has 0 exact duplicate rows, queue live, Decisions for Master in WHERE-WE-ARE (TEST ONLY, no save, no publish)**
