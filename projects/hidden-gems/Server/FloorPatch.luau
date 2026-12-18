@@ -66,7 +66,12 @@ local function line(from: Vector3, to: Vector3, folder, made: { number })
 	end
 end
 
+local started = false
+
 function FloorPatch.start()
+	if started then
+		return
+	end
 	local old = workspace:FindFirstChild("HG_FloorPatch")
 	if old then
 		old:Destroy()
@@ -110,6 +115,7 @@ function FloorPatch.start()
 	end
 
 	print(string.format("[Patch] %d floor slabs added, %d vault plinths on the route", made[1], #spots))
+	started = true
 end
 
 return FloorPatch

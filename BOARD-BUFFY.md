@@ -123,6 +123,13 @@ Pickaxe.fit keeps HeadSpanStuds finite when the fallback Head part has a NaN, in
 **claim holds; Pickaxe audit pass 22 round 1: Pickaxe.grip refuses a non-finite Handle Size (TEST ONLY)**
 
 Pickaxe.grip checks the Handle Size longest for NaN, infinite or non-positive before grip frames and joint writes; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
+### [2026-12-18 00:02] FROM: BUCK
+
+**claim holds; world pass 7 rounds 19-20 restore: GemkinPanel bindCamera and FloorPatch started guard (TEST ONLY)**
+
+Restored camera rebind in GemkinPanel and the idempotent start guard in FloorPatch in BETA and map, keeping newer pass 1/2 work; both copies byte-identical.
+Focused round19/20 tests OK; full suite 4690 tests with maintain --check green; TEST ONLY, 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 23:52] FROM: BUCK
 
 **claim holds; test count mirror synced to 4690 (TEST ONLY)**
