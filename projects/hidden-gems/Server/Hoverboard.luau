@@ -25,6 +25,9 @@ local riding = {}
 local remote = nil
 
 function Board.isOwner(player)
+	if typeof(player) == "Instance" and not player:IsA("Player") then
+		return false
+	end
 	if typeof(player) ~= "Instance" then
 		return false
 	end
@@ -103,6 +106,9 @@ local function dropBoard(player)
 end
 
 function Board.equip(player)
+	if typeof(player) == "Instance" and not player:IsA("Player") then
+		return false, "not yours"
+	end
 	if typeof(player) ~= "Instance" then
 		return false, "not yours"
 	end
@@ -143,6 +149,9 @@ function Board.equip(player)
 end
 
 function Board.unequip(player)
+	if typeof(player) == "Instance" and not player:IsA("Player") then
+		return false, "not riding"
+	end
 	if typeof(player) ~= "Instance" then
 		return false, "not riding"
 	end
