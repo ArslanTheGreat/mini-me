@@ -1034,6 +1034,16 @@ function drawPageNow()
 					leadCap.BorderSizePixel = 0
 					leadCap.ZIndex = 2
 					leadCap.Parent = mount
+					local leadFoot = Instance.new("Frame")
+					leadFoot.Name = "Lead foot"
+					leadFoot.AnchorPoint = Vector2.new(0.5, 1)
+					leadFoot.Position = UDim2.new(0.5, 0, 1, 0)
+					leadFoot.Size = UDim2.new(1, -16, 0, 4)
+					leadFoot.BackgroundColor3 = Color3.fromRGB(246, 240, 230)
+					leadFoot.BackgroundTransparency = 0.2
+					leadFoot.BorderSizePixel = 0
+					leadFoot.ZIndex = 2
+					leadFoot.Parent = mount
 				end
 				local inner = Instance.new("Frame")
 				inner.Size = UDim2.fromScale(1, 1)
