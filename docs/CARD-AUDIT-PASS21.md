@@ -117,3 +117,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-14/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass21_round14.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7137; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - Detail mount top inner rail
+
+- **Fault / gap:** The detail mount had a bold lip but no quiet inner rail under it, so the top edge looked heavier than the card mounts.
+- **Fix:** Add a static 1 px stone Detail mount rail top line inside the detail mount at x 10, y 3, 186, 176, 158 at 0.75, ZIndex 38. Fix commit `5df54cc68`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-15/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass21_round15.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7138; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
