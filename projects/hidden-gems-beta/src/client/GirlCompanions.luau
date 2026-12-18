@@ -247,6 +247,26 @@ local function makeCard(slot, girl)
 		dropCorner.ZIndex = 0
 		dropCorner.Parent = backDrop
 	end
+	local backDropSideLeft = Instance.new("Frame")
+	backDropSideLeft.Name = "Back drop side rail left"
+	backDropSideLeft.AnchorPoint = Vector2.new(0.5, 0.5)
+	backDropSideLeft.Position = UDim2.fromScale(0.066, 0.5)
+	backDropSideLeft.Size = UDim2.fromScale(0.012, 0.78)
+	backDropSideLeft.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backDropSideLeft.BackgroundTransparency = 0.85
+	backDropSideLeft.BorderSizePixel = 0
+	backDropSideLeft.ZIndex = 0
+	backDropSideLeft.Parent = backDrop
+	local backDropSideRight = Instance.new("Frame")
+	backDropSideRight.Name = "Back drop side rail right"
+	backDropSideRight.AnchorPoint = Vector2.new(0.5, 0.5)
+	backDropSideRight.Position = UDim2.fromScale(0.934, 0.5)
+	backDropSideRight.Size = UDim2.fromScale(0.012, 0.78)
+	backDropSideRight.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backDropSideRight.BackgroundTransparency = 0.85
+	backDropSideRight.BorderSizePixel = 0
+	backDropSideRight.ZIndex = 0
+	backDropSideRight.Parent = backDrop
 	local back = Instance.new("Frame")
 	back.Name = "Card back"
 	back.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -465,10 +485,11 @@ end
 -- PASS 201: BEHIND THE SHOULDER, NOT IN FRONT OF THE FACE. `-Z` is the way the body looks, so three offsets at
 -- `-4.4` and further out put the lead card straight over the face from any front view. They trail now: right, a
 -- little high, and behind.
+-- pass 30: lower the floating cards clear of the town beam board at spawn
 local OFFSETS = {
-	[1] = CFrame.new(3.2, 3.4, 4.4),
-	[2] = CFrame.new(4.4, 2.9, 6.6),
-	[3] = CFrame.new(5.6, 2.5, 8.2),
+	[1] = CFrame.new(3.8, 0.9, 4.4),
+	[2] = CFrame.new(5.0, 0.7, 6.6),
+	[3] = CFrame.new(6.2, 0.5, 8.2),
 }
 
 local function rebuildCards()
