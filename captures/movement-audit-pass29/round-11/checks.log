@@ -1,0 +1,13 @@
+FAIL on old source: scripts/test/test_movement_pass29_round11.py
+----------------------------------------------------------------------
+Ran 2 tests in 0.109s
+
+FAILED (failures=1)
+then PASS: python3 -m unittest discover -s scripts/test -p 'test_movement_pass29_round11.py' -> OK
+Ran 2 tests in 0.095s
+
+OK
+baseline.py verify -> BASELINE OK
+map copy byte-identical: MoveStride.stanceAllows
+fix commit: 167a1e5b
+TEST ONLY, 0 Studio Play frames

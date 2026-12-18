@@ -1,0 +1,10 @@
+{
+ "pass": 29,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "167a1e5b",
+ "test": "scripts/test/test_movement_pass29_round16.py",
+ "fix": {
+  "Locomotion.build": "Locomotion.build requires HumanoidRootPart to be a BasePart before accepting a character."
+ }
+}

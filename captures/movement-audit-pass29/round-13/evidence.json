@@ -1,0 +1,10 @@
+{
+ "pass": 29,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "167a1e5b",
+ "test": "scripts/test/test_movement_pass29_round13.py",
+ "fix": {
+  "MoveFeel.armFrame": "MoveFeel.armFrame sanitizes a non-number, NaN or infinite horizontal speed before the sprint arm gate."
+ }
+}
