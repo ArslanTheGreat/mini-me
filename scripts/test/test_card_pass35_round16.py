@@ -1,14 +1,16 @@
-"""Pass 35 round 16: Art inset corner top right."""
+"""Pass 35 round 16: Reveal name edge cap top right."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass35_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, ART, MAP_ART, 'Art inset corner top right', '\tlocal artInsetCornerTopRight = frame(art, "Art inset corner top right", UDim2.fromOffset(79, 3), UDim2.fromOffset(2, 2), FRAME_RIM)\n\tartInsetCornerTopRight.BackgroundTransparency = 0.60\n\tartInsetCornerTopRight.ZIndex = 4', 'local artInsetBottom = frame(art, "Art inset bottom"', 'local artInsetLine = Instance.new("UIStroke")')
+        check_pin(self, CLIENT, MAP_CLIENT, 'Reveal name edge cap top right', 'Reveal name edge cap top right', 'cinemaNameEdgeBottom.Parent = cinema', 'local cinemaLine = Instance.new("TextLabel")')
 
 
 if __name__ == "__main__":

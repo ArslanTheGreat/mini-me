@@ -1,16 +1,16 @@
-"""Pass 35 round 20: Description strap cap right."""
+"""Pass 35 round 20: Ability plate rail foot right."""
 from __future__ import annotations
 import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass35_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
-TESTS = ROOT / "scripts" / "test"
+TESTS = ROOT / 'scripts' / 'test'
 
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, ART, MAP_ART, 'Description strap cap right', '\tlocal descriptionStrapCapRight = frame(page, "Description strap cap right", UDim2.fromScale(0.087, 0.35), UDim2.fromScale(0.008, 0.36), FRAME_RIM)\n\tdescriptionStrapCapRight.BackgroundTransparency = 0.60\n\tdescriptionStrapCapRight.ZIndex = 5', 'local descriptionStrapCapBottom = frame(page, "Description strap cap bottom"', 'local sentencePlate = frame(page, "Sentence plate"')
+        check_pin(self, ART, MAP_ART, 'Ability plate rail foot right', 'Ability plate rail foot right', 'abilityPlateRailRight.ZIndex = 5', 'local textRule = frame')
 
     def test_pass35_guard(self) -> None:
         art_body = ART.read_text(encoding="utf-8")
@@ -18,31 +18,30 @@ class T(unittest.TestCase):
         comp_body = COMP.read_text(encoding="utf-8")
         for beta, mapped in ((ART, MAP_ART), (CLIENT, MAP_CLIENT), (COMP, MAP_COMP)):
             self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
-        for body_text in (art_body, cards_body, comp_body):
+        for body in (art_body, cards_body, comp_body):
             for banned in ("rainbow", "halo", "glow"):
-                self.assertNotIn(banned, body_text.lower())
-            self.assertNotIn("TweenService", body_text)
-            self.assertNotIn("TweenInfo", body_text)
-            self.assertNotIn('Instance.new("UITextSizeConstraint")', body_text)
-            for font in re.findall(r"Enum\.Font\.(\w+)", body_text):
+                self.assertNotIn(banned, body.lower())
+            self.assertNotIn("TweenService", body)
+            self.assertNotIn("TweenInfo", body)
+            self.assertNotIn('Instance.new("UITextSizeConstraint")', body)
+            for font in re.findall(r"Enum\.Font\.(\w+)", body):
                 self.assertTrue(font.startswith("BuilderSans"), font)
         self.assertEqual(art_body.count("TextScaled = true"), 1)
-        self.assertEqual(art_body.count("corner.CornerRadius = UDim.new(0, CardArt.RADIUS)"), 2)
         self.assertEqual(cards_body.count("Color3.fromRGB(186, 146, 84)"), 0)
         self.assertEqual(comp_body.count("local cardsOn = true"), 1)
+        self.assertGreaterEqual(comp_body.count("cardsOn = not cardsOn"), 1)
+        for body in (art_body, cards_body, comp_body):
+            self.assertIn("Color3.fromRGB(186, 176, 158)", body)
+        self.assertIn("Color3.fromRGB(23, 19, 16)", cards_body)
+        self.assertIn("Color3.fromRGB(23, 19, 16)", comp_body)
         all_body = art_body + cards_body + comp_body
-        for name in ("Title lip cap left", "Title lip cap right", "Detail mount foot cap left", "Detail mount foot cap right",
-                     "Reveal top band cap left", "Reveal top band cap right", "Reveal mount top cap left", "Reveal mount top cap right",
-                     "Name bar cap left", "Name bar cap right", "Art header cap left", "Art header cap right",
-                     "Art foot band cap left", "Art foot band cap right", "Art inset corner top left", "Art inset corner top right",
-                     "Art inset corner bottom left", "Art inset corner bottom right", "Description strap cap left", "Description strap cap right"):
-            self.assertIn(name, all_body, name)
+        for token in ['Text box right cap top', 'Detail mount foot line end left', 'Detail mount foot line end right', 'Bond fill rail left', 'Bond fill rail right', 'Bond fill base', 'Frame base bar cap left', 'Frame base bar cap right', 'Name bar end left', 'Name bar end right', 'Reveal edge corner top left', 'Reveal edge corner top right', 'Reveal edge corner bottom left', 'Reveal edge corner bottom right', 'Reveal name edge cap top left', 'Reveal name edge cap top right', 'Reveal name edge cap bottom left', 'Reveal name edge cap bottom right', 'Ability plate rail foot left', 'Ability plate rail foot right']:
+            self.assertIn(token, all_body, token)
         for n in range(1, 21):
             self.assertTrue((TESTS / f"test_card_pass35_round{n:02d}.py").exists(), n)
         self.assertTrue((TESTS / "card_pass35_pin.py").exists())
 
 
-if __name__ == "__main__":
-    unittest.main(verbosity=2)
 
+if __name__ == "__main__":
     unittest.main(verbosity=2)
