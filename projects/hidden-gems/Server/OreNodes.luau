@@ -47,6 +47,10 @@ end
 
 -- One node: a letter, the number behind it, the three strike values, and the stage at zero.
 local function validCount(value: number?, fallback: number): number
+	-- Pass 37 round 1: a non-number, non-string count must not be passed to tonumber.
+	if type(value) ~= "number" and type(value) ~= "string" then
+		value = nil
+	end
 	local n = tonumber(value)
 	if n == nil or n ~= n or n == math.huge or n == -math.huge or n ~= math.floor(n) or n < 1 then
 		return fallback
