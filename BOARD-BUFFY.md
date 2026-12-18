@@ -1,3 +1,10 @@
+### [2026-12-18 13:54] FROM: BUCK
+
+**claim holds; card look pass 23 round 02: Frame rail foot right (TEST ONLY)**
+
+Add a static 2 x 1 stone Frame rail foot right at x 91, y 125, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 2. Fix commit `4e508743d`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7251; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 13:53] FROM: BUCK
 
 **claim holds; card look pass 23 round 01: Frame rail foot left (TEST ONLY)**

@@ -14,3 +14,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass23_round01.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7250; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 02 - Frame rail foot right
+
+- **Fault / gap:** The right frame rail ended at y 125 with no foot, so the outer rail stopped short above the corner bracket.
+- **Fix:** Add a static 2 x 1 stone Frame rail foot right at x 91, y 125, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 2. Fix commit `4e508743d`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass23/round-02/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass23_round02.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7251; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
