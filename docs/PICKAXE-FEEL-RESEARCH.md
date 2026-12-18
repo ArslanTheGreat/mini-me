@@ -570,3 +570,44 @@ swing frames, VFX timings or sound values.
   pins and layer values only. The shoulder-rest drift/lift/roll/tip/back, slash rim heat/bend/
   center width, star core, ring white, spark lift and frame warm still need a real Studio Play
   check on TahaLaptop.
+
+### Pass 60 research fit: moving weak-spot shine and break dust with shadow collapse
+
+- The Forge Critical Mining (AllThings.How) describes two weak-spot visuals: a white glowing
+  spot (Critical Mining Hit Point) or shiny crack markings. The spot only shows while the
+  player is actively mining, relocates to a new random spot after strikes, and disappears
+  after a missed swing or a pause; a critical hit deals about 2x damage and scales with
+  pickaxe base damage, potions, runes and Master Miner. It is damage-only and does not change
+  ore luck.
+  <https://allthings.how/how-critical-mining-works-in-the-forge>
+- Pass 60 fit: we cannot touch seam health, hit gates or protected `Pickaxe.luau`, so the
+  weak spot is visual only. A pooled `HG_HitWeakSpot` Neon ball fades in near the hit point
+  from the second hit on a seam (`weakSpotHits = 2`, `weakSpotSize = 0.34`, 0.55 s fade) and
+  relocates after each hit by a golden-angle offset (`weakSpotMove = 0.42`) so it reads as
+  moving; it hides on the breaking blow and in `clearLook`. No Trail, Aura or Attachment is
+  added, and ore yield, hit points and seam attributes are unchanged.
+- Mytheria rock break (Cobo Makes Games, 60 fps capture) uses a dust puff of about three
+  frames, a shadow frozen at the break that collapses into the ground over 0.2 s with height
+  collapsing first and width second, a tidy rubble pile left behind, drops flying in about
+  eight frames, separate damage and pickup text lanes, and the rock hit sound plus break
+  sound together on the final strike.
+  <https://cobomakesgames.com/blog/rock-break>
+- Pass 60 fit: the existing breaking blow already fires the low break knock under the hit
+  tick and scales the crack/ring; pass 60 adds a four-puff dust ring from the existing pooled
+  dust parts (`breakDustCount = 4`, `breakDustSeconds = 0.42`, `breakDustSize = 0.30`,
+  `breakDustDrift = 0.22`) and a dark pooled `HG_BreakShade` plane facing the camera that
+  collapses height first (0.6 of 0.20 s) then width while fading (`breakShadeSeconds = 0.20`,
+  `breakShadeWidth = 0.9`, `breakShadeHeight = 1.1`). We do not add new rubble geometry,
+  pickup-flight, text lanes or seam health changes in this visual-only pass.
+
+### Pass 60 notes and still unverified
+
+- The Forge still publishes no official VFX timing data; the weak-spot description and
+  multiplier are from public guides. Mytheria's three-frame dust and 0.2 s shadow are
+  reference pacing from a non-Roblox 60 fps capture, not engine values; our dust runs 0.42 s
+  and our shade 0.20 s on the existing pooled parts. The arc stays on the locked 20-frame,
+  30 fps clip with `slashSeconds = 1.0`.
+- All pass 60 work is repo-side `TEST ONLY`: 0 Studio Play frames. Focused tests prove source
+  pins and guard strings only. The shoulder-rest pulse/push/lift/side/head, slash crest/rise/
+  tail heat, moving weak-spot shine, break dust puff and height-then-width shade collapse
+  still need a real Studio Play check on TahaLaptop.

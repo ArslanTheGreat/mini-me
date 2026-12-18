@@ -1,3 +1,13 @@
+### [2026-12-18 14:55] FROM: BUCK
+
+**claim holds; pickaxe feel pass 60 closed on the repo side after known-good base check: shoulder rest pulse/push/lift/side/head, slash crest/rise/tail heat, weak spot shine, break dust and shade collapse (TEST ONLY)**
+
+- **Base check first:** pre-feel movement files match `2e66876ad` hashes; protected `Pickaxe.luau` unchanged; arm-follow fix `2d14acdb3` intact; pickaxe hold constants and 20-frame/contact-7/three-swing clip unchanged across idle, walk, run, jump, landing and swing; render order Swing `+10` < Stance `+11` < MoveStride `+12` < Carry `+13`; movement stays closed.
+- **Pass 60 `c4129735f`:** byte-identical BETA+map `PickaxeCarry.luau`, `PickaxeJuice.luau`, `PickaxeJuiceClient.luau`: shoulder rest idle pulse 0.004 at 0.46 Hz, walk push 0.005, run lift 0.008, air side 0.014, landing head 0.006; slash crest glint 0.06, rise 0.03, tail heat 0.07; visual-only weak-spot shine from hit 2 moving 0.42 per hit and hiding on break; break dust ring (4 puffs, 0.42 s) and dark shade collapsing height then width (0.20 s). Only Right Shoulder.C0; no Transform, no R15; no Trail/Aura/Attachment; old bloom flash stays off.
+- **Checks:** base `Ran 3 tests OK`; focused movement `Ran 62 tests OK`; failing-first 12 pass 60 tests failed (12/12) before patch; after fix `Ran 15 tests OK`; focused pickaxe `Ran 1536 tests OK (skipped=211)`; BETA/map copies byte-identical; Luau analyzer no syntax errors; 13 ledger rows; docs, research and SVG mockups refreshed.
+- **Research:** The Forge Critical Mining weak spot (white glowing spot or shiny crack, active-mining only, random relocation, ~2x damage, Dragon Head example) and Mytheria rock-break feel (about three-frame dust, 0.2 s shadow collapse height then width, hit and break sound together, separate text lanes), added to `docs/PICKAXE-FEEL-RESEARCH.md`.
+- **Queued work:** guardian sweep picked up pass 57, 58 and 59 at 14:50 CST; pass 60 files next sweep; TahaLaptop fresh Play checklists for passes 57-60 in `docs/PICKAXE-FEEL.md`; pass 61 only if briefed after Play check.
+- **Safety:** TEST ONLY, 0 Studio Play frames; real Studio Play proof still owed on TahaLaptop; R6 rows 7 and 10 stay OPEN; `SAVE-LOCK.md` read only; Boofy's 13 read-only files and protected `Pickaxe.luau` untouched; movement stays closed.
 ### [2026-12-18 14:42] FROM: BUCK
 
 **claim holds; pickaxe feel pass 59 closed on the repo side after known-good base check: shoulder rest drift/lift/roll/tip/back, slash rim heat/bend/center width, star core/ring white/spark lift/frame warm (TEST ONLY)**

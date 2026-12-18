@@ -815,6 +815,110 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 60 feel and look pass (18 Dec 2026)
+
+Pass 60 adds 12 small feel/look changes on top of passes 54-59, plus two research ideas, in
+byte-identical BETA and map copies of `PickaxeCarry.luau`, `PickaxeJuice.luau` and
+`PickaxeJuiceClient.luau`. It keeps the known-good base hold and arm-follow fix, R6 only, joint
+`C0` only, no `Right Shoulder.Transform`, no R15, and no movement changes. TEST ONLY, 0 Studio
+Play frames.
+
+### Shoulder rest while idle, walking, running, jumping and landing
+
+- `IDLE_REST_PULSE = 0.004` at `IDLE_REST_PULSE_RATE = 0.46` Hz: a small roll pulse on top of the
+  drift, breathe, sway, twist and nod (`bend += sin(t * 0.46) * 0.004`).
+- `WALK_REST_PUSH = 0.005`: the shaft settles slightly forward and back with each step
+  (`back -= walkWave * 0.005`).
+- `RUN_REST_LIFT = 0.008`: the pick head lifts a little on each run flight phase
+  (`lift += max(0, sprintWave) * 0.008`).
+- `AIR_REST_SIDE = 0.014`: the pick head drifts slightly to the side while airborne
+  (`side -= air * 0.014`).
+- `LAND_REST_HEAD = 0.006`: the head rolls with the landing settle
+  (`headBack += sin(land * pi) * 0.006`).
+
+All five are guarded, additive terms in `PickaxeCarry.feelPose`; the carry still never gates on
+movement state, and the right hand stays on the grip with the shaft on the shoulder.
+
+### Lingering slash (about 1 s, one per swing, fades out)
+
+- `slashCrestGlint = 0.06`: the slash crest band glints a touch brighter while it lingers.
+- `slashRise = 0.03`: the whole slash sits a little higher as it lingers.
+- `slashTailHeat = 0.07`: the trailing slash tail carries a little heat as it lingers.
+
+The arc still lasts `slashSeconds = 1.0`, fades out, draws once per swing and adds no Trail,
+Aura or Attachment. The 20-frame, 30 fps clip and contact frame 7 are unchanged.
+
+### Impact on seams and ore nodes
+
+- `weakSpot = true`, `weakSpotHits = 2`, `weakSpotSeconds = 0.55`, `weakSpotSize = 0.34`,
+  `weakSpotMove = 0.42`: from the second hit on a seam a brief pooled white-warm shine
+  (`HG_HitWeakSpot`, Neon ball) fades in near the hit point, then relocates after each hit on a
+  golden-angle offset so it reads as a moving weak spot. It hides on the breaking blow and
+  clears with `clearLook`; `seamHits` is a weak-keyed client table. The Forge Critical Mining
+  reference (white glowing spot, moves after strikes, active mining only). Visual only: no
+  damage, seam health or protected `Pickaxe.luau` change.
+- `breakDust = true`, `breakDustCount = 4`, `breakDustSeconds = 0.42`, `breakDustSize = 0.30`,
+  `breakDustDrift = 0.22`: the breaking blow throws a short wider four-puff dust ring from the
+  existing pooled dust parts, drifting outward and upward (Mytheria rock break).
+- `breakShade = true`, `breakShadeSeconds = 0.20`, `breakShadeWidth = 0.9`,
+  `breakShadeHeight = 1.1`: the breaking blow drops a flat dark pooled shade (`HG_BreakShade`)
+  facing the camera that collapses in height first (0.6 of the 0.20 s) and then collapses in
+  width while fading out (Mytheria shadow collapse).
+
+Existing layers stay: star flash, forked fresh crack, shockwave ring, dust, falling sparks and
+chips, impact frames, layered hit sound and the breaking-blow low knock from pass 58; ore keeps
+its warmer 1.15x crack/star/ring read. Old bloom ball stays off (`flash = false`); camera shake
+stays opt-in through `/shake`.
+
+### Research added to docs/PICKAXE-FEEL-RESEARCH.md
+
+The Forge Critical Mining weak spot from AllThings.How (white glowing spot or shiny crack
+appears during active mining, moves to a new random spot after strikes, ~2x damage, scales with
+pickaxe and bonuses, disappears on a miss or pause) now has a visual-only R6 fit: a pooled
+weak-spot shine from hit 2 that relocates each hit. Mytheria rock-break feel (about three frames
+of break dust, shadow collapse 0.2 s height first then width, rubble left behind, hit and break
+sound together on the final blow) now has a pooled break dust puff and a height-then-width shade
+collapse on the breaking blow. URLs are in the research doc.
+
+### Tests run for pass 60 (repo side, TEST ONLY)
+
+- Base check on current main: `python3 -m unittest scripts.test.test_pickaxe_feel_pass60_base`
+  -> `Ran 3 tests`, `OK`; focused movement tests `test_move_pose`, `test_move_stride`,
+  `test_move_pose_runner`, `test_locomotion_owner` -> `Ran 62 tests`, `OK`.
+- Failing-first on the 12 new pass 60 tests before applying the patch: `Ran 12 tests`,
+  `FAILED (failures=12)`.
+- After fix: `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass60_*.py'`
+  -> `Ran 15 tests`, `OK`.
+- Focused pickaxe suite `python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -q`:
+  `Ran 1536 tests`, `OK (skipped=211)`.
+- BETA and map copies byte-identical with `cmp`; Luau analyzer found no syntax errors; 13 `pickaxe feel pass 60`
+  `TEST ONLY` ledger rows; one Central-time zone-less `FROM: BUCK` heading on `BOARD-BUFFY.md`.
+  Proof logs and SVG frame mockups are under `captures/pickaxe-feel-pass60/`.
+
+### Play check for pass 60 by eye (owed on TahaLaptop)
+
+1. First check the arm-follow fix in Studio: right arm holds and follows the pickaxe in rest,
+   walk, run, jump, landing and swing; the pickaxe stays in the right hand and never floats.
+2. Idle: the pick head pulses a small roll on top of the slow drift, breathe, sway, twist and
+   nod; it stays on the shoulder.
+3. Walk: the shaft pushes slightly forward and back with each step while the head lifts on
+   toe-off.
+4. Run: the head lifts a little on each flight phase and rolls on push-off.
+5. Jump and land: the head drifts slightly to the side in the air and rolls with the landing
+   settle.
+6. Swing as down, left and right: the slash crest glints, the whole arc sits a touch higher and
+   the trailing tail keeps a little heat while it lingers about one second; one slash per swing
+   and none added on a hit mid-swing; no Trail, Aura or Attachment.
+7. Mine a seam: the first hit shows no shine; from the second hit a brief white-warm weak-spot
+   ball fades in near the hit and moves to a new spot after each hit; it vanishes on the
+   breaking blow. It is visual only and never changes ore, damage or seam health.
+8. Hit an ore node: the warm gold 1.15x star/crack/ring read still stands out from a seam hit.
+9. Break a seam or node: a wider four-puff dust ring drifts out and up, and a dark flat shade
+   facing the camera collapses in height first then in width over about 0.2 s; the low break
+   knock still arrives under the trailing hit tick.
+10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
+    click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
+
 ## Pass 59 feel and look pass (18 Dec 2026)
 
 Pass 59 adds 12 small feel/look changes on top of passes 54-58, in byte-identical BETA and map
