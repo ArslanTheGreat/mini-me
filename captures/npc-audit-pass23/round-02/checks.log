@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_hide_attributes_pcall (scripts.test.test_npc_pass23_round02.NpcPass23Round02.test_hide_attributes_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass23-wt\scripts\test\test_npc_pass23_round02.py", line 13, in test_hide_attributes_pcall
+    self.assertIn('pcall(function() box:SetAttribute("TalkOpen", false) box:SetAttribute("TalkLines", 0) box:SetAttribute("TalkWho", "") box:SetAttribute("TalkSpeaker", "") box:SetAttribute("TalkText", "") box:SetAttribute("TalkClear", false) end)', flat, path)
+AssertionError: 'pcall(function() box:SetAttribute("TalkOpen", false) box:SetAttribute("TalkLines", 0) box:SetAttribute("TalkWho", "") box:SetAttribute("TalkSpeaker", "") box:SetAttribute("TalkText", "") box:SetAttribute("TalkClear", false) end)' not found in 'function TalkBox.hide() if not box then return end local wasOpen = box ~= nil and box.Visible if box then pcall(function() box.Visible = false end) end if catcher then pcall(function() catcher.Visible = false end) end hideAt = 0 if wasOpen and remote and type(remote.FireServer) == "function" then if not quietClose then pcall(function() remote:FireServer("closed") end) end end giveWalkBack() box:SetAttribute("TalkOpen", false) box:SetAttribute("TalkLines", 0) box:SetAttribute("TalkWho", "") box:SetAttribute("TalkSpeaker", "") box:SetAttribute("TalkText", "") box:SetAttribute("TalkClear", false) if who then pcall(function() who.Text = "" end) end for index = 1, MAX_LINES do pcall(function() rows[index].Text = "" end) end end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass23-wt\projects\hidden-gems-beta\src\client\TalkBox.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.023s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.097s
+
+OK
+
+REGRESSION:
+...ssssssssssss..................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 449 tests in 8.184s
+
+OK (skipped=12)

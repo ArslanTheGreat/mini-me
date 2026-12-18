@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_player_removing_handler_pcall (scripts.test.test_npc_pass23_round12.NpcPass23Round12.test_player_removing_handler_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass23-wt\scripts\test\test_npc_pass23_round12.py", line 13, in test_player_removing_handler_pcall
+    self.assertIn('pcall(function() said.Value = "" end)', flat, path)
+AssertionError: 'pcall(function() said.Value = "" end)' not found in 'Players.PlayerRemoving:Connect(function(player) local previous = last[player] if previous and previous.who and previous.who.Parent then local said = previous.who:FindFirstChild("HG_LastLine") local okSaid, isSaid = pcall(function() return said:IsA("StringValue") end) if said and okSaid and isSaid then said.Value = "" end previous.who:SetAttribute("HG_TalkHold", nil) end last[player] = nil end) end local okConnect, connection = pcall(function() return' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass23-wt\projects\hidden-gems-beta\src\server\NpcTalk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.022s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.095s
+
+OK
+
+REGRESSION:
+...ssssssssssss............................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 459 tests in 8.764s
+
+OK (skipped=12)

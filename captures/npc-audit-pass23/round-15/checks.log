@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_idle_root_parent_pcall (scripts.test.test_npc_pass23_round15.NpcPass23Round15.test_idle_root_parent_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass23-wt\scripts\test\test_npc_pass23_round15.py", line 13, in test_idle_root_parent_pcall
+    self.assertIn("local okRootAlive, rootAlive = pcall(function() if entry.root and entry.root.Parent then return true end return false end)", flat, path)
+AssertionError: 'local okRootAlive, rootAlive = pcall(function() if entry.root and entry.root.Parent then return true end return false end)' not found in 'local function animateIdle(entry, dt: number, nearest: Vector3?, best: number) local rig = entry.rig if not rig then return end if not finite(entry.clock) then entry.clock = 0 end entry.clock = entry.clock + dt blinkEyes(entry) local rootPos = nil if entry.root and entry.root.Parent then local okPos, pos = pcall(function() return entry.root.Position end) if okPos and pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then rootPos = pos end end local attentive = nearest and best < 12 and rootPos and finite(nearest.Y) and math.abs(nearest.Y - rootPos.Y) <= 4 local breath = math.sin((entry.clock or 0) * 1.6 + (entry.phase or 0)) * (entry.breathScale or 1) * (if attentive then 0.45 else 1) if rig.leftShoulder then rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(0, 0, math.rad(2.0) * breath) end if rig.rightShoulder then rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(0, 0, math.rad(-2.0) * breath) end local sway = math.sin((entry.clock or 0) * 0.9 + (entry.phase or 0)) * (entry.swayScale or 1) if attentive then sway = 0 end if rig.leftHip then rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(0, 0, math.rad(1.4) * sway) end if rig.rightHip then rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(0, 0, math.rad(1.4) * sway) end local scanScale = entry.scanScale or 1 local wantedYaw = math.sin((entry.clock or 0) * 0.35 + (entry.phase or 0)) * 0.28 * scanScale if nearest and best < 12 and rootPos and finite(nearest.Y) and math.abs(nearest.Y - rootPos.Y) <= 4 then local offset = nearest - rootPos local okLocal, localPoint = pcall(function() return entry.root.CFrame:VectorToObjectSpace(offset) end) if not okLocal then localPoint = nil end if localPoint and finite(localPoint.X) and finite(localPoint.Z) then wantedYaw = math.clamp(math.atan2(-localPoint.X, -localPoint.Z), -0.9, 0.9) end end local blend = math.clamp(dt * 5, 0, 1) entry.headYaw = (entry.headYaw or 0) + (wantedYaw - (entry.headYaw or 0)) * blend if rig.neck then rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(0, entry.headYaw or 0, 0) end end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass23-wt\projects\hidden-gems-beta\src\server\People.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.080s
+
+OK
+
+REGRESSION:
+...ssssssssssss...............................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 462 tests in 9.030s
+
+OK (skipped=12)

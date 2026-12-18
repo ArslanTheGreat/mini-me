@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_second_press_close_pcall (scripts.test.test_npc_pass23_round10.NpcPass23Round10.test_second_press_close_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass23-wt\scripts\test\test_npc_pass23_round10.py", line 13, in test_second_press_close_pcall
+    self.assertIn('pcall(function() said.Value = "" end)', flat, path)
+AssertionError: 'pcall(function() said.Value = "" end)' not found in 'if previous and previous.who == model and recent and now - previousAt < NpcTalk.SECOND_PRESS then last[player] = nil said.Value = "" model:SetAttribute("HG_TalkHold", nil) pcall(function() remote:FireClient(player, displayName, {}) end) model:SetAttribute("HG_TalkClosed", safeCount(model:GetAttribute("HG_TalkClosed")) + 1) closed += 1 workspace:SetAttribute("HG_TalkClosed", closed) return end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass23-wt\projects\hidden-gems-beta\src\server\NpcTalk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.090s
+
+OK
+
+REGRESSION:
+...ssssssssssss..........................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 457 tests in 8.772s
+
+OK (skipped=12)

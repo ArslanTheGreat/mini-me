@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_closed_handler_pcall (scripts.test.test_npc_pass23_round11.NpcPass23Round11.test_closed_handler_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass23-wt\scripts\test\test_npc_pass23_round11.py", line 13, in test_closed_handler_pcall
+    self.assertIn('pcall(function() said.Value = "" end)', flat, path)
+AssertionError: 'pcall(function() said.Value = "" end)' not found in 'if action == "closed" then local previous = last[player] if previous and previous.who and previous.who.Parent then local said = previous.who:FindFirstChild("HG_LastLine") local okSaid, isSaid = pcall(function() return said:IsA("StringValue") end) if said and okSaid and isSaid then said.Value = "" end previous.who:SetAttribute("HG_TalkHold", nil) end last[player] = nil end end) end)' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass23-wt\projects\hidden-gems-beta\src\server\NpcTalk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.094s
+
+OK
+
+REGRESSION:
+...ssssssssssss...........................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 458 tests in 8.809s
+
+OK (skipped=12)

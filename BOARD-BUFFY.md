@@ -1,3 +1,10 @@
+### [2026-12-18 13:23 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 23 closed on the repo side: 20 fresh TEST ONLY rounds, 467 NPC tests OK (skipped=12), 20 ledger rows, 0 Studio Play frames**
+
+Fix/tests commit `99e83f365`; `docs/NPC-AUDIT-PASS23.md`; proof `captures/npc-audit-pass23/round-01..20/` plus root logs (baseline all-20 failed: 20 failures); five BETA/map pairs byte-identical; focused pass 23 20 OK; all NPC 1-23 467 OK skipped 12; proof_ledger --check and queue_check OK.
+Queued work written into `docs/BUCK-HANDOFF.md`: TahaLaptop Studio Play checklist for pass 23 (one real proof enough), pickaxe passes continue after pass 53, five play-found map faults, brightness pass 3 folder reconnect, 4 open Master decisions; BETA v828, published v681; SAVE-LOCK read only; no save, no publish; no pass 24 started.
+
 ### [2026-12-18 13:09 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 23 started on main 4b4457e9d: 20 fresh TEST ONLY rounds on TalkBox, NpcTalk, People, TownFolk and DeepWell, BETA and map copies**
