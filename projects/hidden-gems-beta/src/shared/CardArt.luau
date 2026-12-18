@@ -385,6 +385,9 @@ end
 local function abilityParts(g)
 	local raw = type(g.ability) == "string" and g.ability or ""
 	local full = string.gsub(raw, "%c+", " ")
+	if raw ~= "" and string.find(full, "%S") == nil then
+		full = "?"
+	end
 	local head, rest = string.match(full, "^([^:]+):%s*(.+)$")
 	if head and rest and string.find(head, "%S") then
 		return head, rest
