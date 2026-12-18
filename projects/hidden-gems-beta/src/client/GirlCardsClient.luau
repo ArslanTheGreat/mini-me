@@ -861,6 +861,8 @@ function drawPageNow()
 			head.TextScaled = false
 			head.TextXAlignment = Enum.TextXAlignment.Left
 			head.TextColor3 = CardArt.rarityInk[tier] or Color3.fromRGB(214, 201, 176)
+			head.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
+			head.TextStrokeTransparency = 0.5
 			head.Text = string.format("%s   %d / %d", string.upper(tier), owned, ofTier)
 			head.TextTruncate = Enum.TextTruncate.AtEnd
 			head.Parent = block
