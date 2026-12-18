@@ -1,10 +1,10 @@
-### [2026-12-18 03:37 CST] FROM: BUCK
+### [2026-12-18 03:37] FROM: BUCK
 
 **claim holds; card look pass 16 round 19: bold stone band across bond track (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round19.py` failed first then passed; BETA fix: a stone Bond band at 0.04, 0.34, 0.92 by 0.32 inside the bond track in 186, 176, 158 at 0.55 transparency, ZIndex 4 runs across the middle of the bar. Map copy matches; proof `captures/card-audit-pass16/round-19/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; bond track, fill, lip, line and one TextScaled = true helper kept; no new shape.
 
-### [2026-12-18 03:37 CST] FROM: BUCK
+### [2026-12-18 03:37] FROM: BUCK
 
 **claim holds; card look pass 16 round 18: bold stone rule above page stat strip (TEST ONLY)**
 
@@ -14,10 +14,10 @@ Test `scripts/test/test_card_pass16_round18.py` failed first then passed; BETA f
 
 **claim holds; guardian sweep 9: boards normalized and restored, docs checked, ledger clean, queue current for guardian sweeps, pickaxe self-review, card look pass 16 and TahaLaptop brightness passes (TEST ONLY)**
 
-- **Boards:** normalized the stray `03:26 CST` heading to zone-less Central time `03:26`; kept every distinct block on `BOARD-BUFFY.md` and `BOARD-BOOFY.md`; added the `c77b196c8` Boofy board state and `894097778` card look pass 16 claim blocks plus newest main entries through `818a13698` (card look pass 16 claimed at `894097778`, 03:26 CST, rounds 01-16 landed); 0 bad headings, 0 empty headings, 0 inversions, 0 duplicate blocks, 0 conflict markers; Boofy entries kept unchanged.
+- **Boards:** normalized the stray `03:26 CST` heading to zone-less Central time `03:26`; kept every distinct block on `BOARD-BUFFY.md` and `BOARD-BOOFY.md`; added the `c77b196c8` Boofy board state and `894097778` card look pass 16 claim blocks plus newest main entries through `ac9ae3b14` (card look pass 16 claimed at `894097778`, 03:26 CST, rounds 01-19 landed); 0 bad headings, 0 empty headings, 0 inversions, 0 duplicate blocks, 0 conflict markers; Boofy entries kept unchanged.
 - **Docs:** rechecked `docs/BUCK-HANDOFF.md` and `docs/WHERE-WE-ARE.md`; no newly dropped entries found beyond the superseded older sweep 8 draft heading and stale pass 52 duplicate; kept the 4 open Master decisions (SAVE-LOCK `PUBLISHED` line v794 vs saved v828, leftover temp workflows `r14_docs.yml` and `tmp-lm-r13-lock.yml`, `14fa9a75` edits to 7 of Boofy's read-only files, whether the pickaxe lane may edit protected `Pickaxe.luau`); BETA stays on v828; movement stays dropped (closed through 48); added this sweep 9 update.
-- **Ledger:** `docs/PROOF-LEDGER.md` left intact: 0 exact duplicate rows, intro/grouping kept, `python3 scripts/proof_ledger.py --check` rc 0 (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3552 rows`).
-- **Queue:** `plans/QUEUE-REPO.md` NOW/NEXT updated to newest main `818a13698`; cloud map chat is the guardian sweeps lane (sweep 8 posted; sweep 9 posted on top; sweep 10 next); pickaxe chat is on the pickaxe feel self-review (running now); card look pass 15 closed and pass 16 claimed/running; board lane verifies tests; local TahaLaptop chat does 3 brightness passes (pass 1 done `ca2731ae`, pass 2 running), then map walk-around passes, then tests the pickaxe by eye; map pass 35 closed and no map pass 36; movement DONE and out; `python3 scripts/queue_check.py` rc 0 (`QUEUE OK`).
+- **Ledger:** `docs/PROOF-LEDGER.md` left intact: 0 exact duplicate rows, intro/grouping kept, `python3 scripts/proof_ledger.py --check` rc 0 (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3555 rows`).
+- **Queue:** `plans/QUEUE-REPO.md` NOW/NEXT updated to newest main `ac9ae3b14`; cloud map chat is the guardian sweeps lane (sweep 8 posted; sweep 9 posted on top; sweep 10 next); pickaxe chat is on the pickaxe feel self-review (running now); card look pass 15 closed and pass 16 claimed/running; board lane verifies tests; local TahaLaptop chat does 3 brightness passes (pass 1 done `ca2731ae`, pass 2 running), then map walk-around passes, then tests the pickaxe by eye; map pass 35 closed and no map pass 36; movement DONE and out; `python3 scripts/queue_check.py` rc 0 (`QUEUE OK`).
 - **Mirror and checks:** count mirror stays synced at **6953** and owned by the board lane; `README.md` and `projects/hidden-gems/progress.json` not edited; `SAVE-LOCK.md` read only (`HOLDER: PARTNER (Buffy)`, `SINCE: 2026-12-18 00:01 UTC`, `PUBLISHED` v794 line untouched). TEST ONLY, 0 Studio Play frames, no save, no publish, no map pass 36.
 
 ### [2026-12-18 03:36] FROM: BUCK
@@ -26,7 +26,7 @@ Test `scripts/test/test_card_pass16_round18.py` failed first then passed; BETA f
 
 Test `scripts/test/test_card_pass16_round17.py` failed first then passed; BETA fix: a 0.03 wide rank.colour Description strap at 0.06, 0.34, 0.38 tall at 0.4 transparency, ZIndex 4 runs down the left of the description box beside the text. Map copy matches; proof `captures/card-audit-pass16/round-17/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; description box, side and right lines, accent, 12 px sentence and one TextScaled = true helper kept; no new shape.
 
-### [2026-12-18 03:36 CST] FROM: BUCK
+### [2026-12-18 03:36] FROM: BUCK
 
 **claim holds; card look pass 16 round 16: bold rank colour lead block in ability pill (TEST ONLY)**
 
