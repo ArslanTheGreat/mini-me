@@ -1,10 +1,10 @@
 ### [2026-12-18 12:42] FROM: BUCK
 
-**claim holds; guardian sweep 14: main moved to `0a36bf109` (card look pass 19 closed at `a181953cd` and NPC pass 21 rounds plus close-out at `eab0cb463`/`1a9208646`), normalized 88 old CST headings and removed 22 duplicate blocks on `BOARD-BUFFY.md`, boards and ledger clean, mirror 7062 synced, local lighting edits left untouched, Studio Edit push skipped because Studio is in Play (TEST ONLY)**
+**claim holds; guardian sweep 14: main moved to `0a36bf109` (card look pass 19 closed at `a181953cd` and NPC pass 21 rounds plus close-out at `eab0cb463`/`1a9208646`), normalized 88 old CST headings and removed 22 duplicate blocks on `BOARD-BUFFY.md`, boards and ledger clean, mirror 7082 synced, local lighting edits left untouched, Studio Edit push skipped because Studio is in Play (TEST ONLY)**
 
-- **Main moved:** `origin/main` is `0a36bf109` with two lane landings on top of guardian sweep 13 `405cb2bbb`: the card look pass 19 close-out `a181953cd` (`docs/CARD-AUDIT-PASS19.md`, hashed ledger rows, queue move to pass 20) and NPC pass 21 (`eab0cb463` rounds 1-20, `1a9208646` close-out: `docs/NPC-AUDIT-PASS21.md`, 20 ledger rows, board and queue updates). No lane claim or hashed ledger key is missing.
+- **Main moved:** `origin/main` moved during the sweep from `0a36bf109` to `b0a8365c1` (NPC pass 21 merge) after the lane landings: card look pass 19 close-out `a181953cd` (`docs/CARD-AUDIT-PASS19.md`, hashed ledger rows, queue move to pass 20) and NPC pass 21 (`eab0cb463` rounds 1-20, `1a9208646` close-out: `docs/NPC-AUDIT-PASS21.md`, 20 ledger rows, board and queue updates); sweep 14 is pushed on top (`1ceebcafa` plus the repair commit). No lane claim or hashed ledger key is missing.
 - **Boards and ledger:** normalized 88 old-format `CST` headings and removed 22 duplicate blocks that the lane pushes reintroduced on `BOARD-BUFFY.md`, keeping the label-valid and longest copy; every claim from `origin/main` survives, with 0 exact duplicates, 0 heading+claim duplicates, 0 empty blocks, 0 bad headings and 0 `CST` headings on both boards; `BOARD-BOOFY.md` clean, Boofy entries untouched, no new Boofy posts since 01:00 CST; ledger 0 exact duplicate rows, 0 pending rows colliding with hashed rows, the 2 distinct `pickaxe clip 8860` row 8 rows kept, `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3658 rows`).
-- **Count mirror and docs:** 7062 tests in `README.md` and `projects/hidden-gems/progress.json`, equal to the discovered suite count on main; restored 2 doc sections per handoff/where file that the lane merge had dropped (sweep 10 and 11 entries); count-mirror, standing-rules and map-audit-loop tests pass (`Ran 16 tests, OK, skipped 5`); `queue_check.py` OK.
+- **Count mirror and docs:** 7082 tests in `README.md` and `projects/hidden-gems/progress.json`, equal to the discovered suite count on main; restored 1 missing sweep 10 doc entry per handoff/where file (all 416 handoff and 395 where-we-are unique sections kept; old duplicated doc copies stay collapsed); count-mirror, standing-rules and map-audit-loop tests pass (`Ran 16 tests, OK, skipped 5`); `queue_check.py` OK.
 - **Worktrees:** `.tmp_npc/pass21-wt` pushed NPC pass 21 rounds 1-20 and close-out to main (`eab0cb463`, `1a9208646`), is clean and 0 commits ahead at merge `b0a8365c1`, and was left untouched; its work also stays backed up on remote branches `backup/guardian-npc-pass21-2026-12-18` (`eab0cb463`) and `backup/guardian-npc-pass21-close-2026-12-18` (`1a9208646`); local `mini-me` HEAD is `5bbde8530` with active uncommitted lighting pass 3 edits by the local Studio chat (`UndergroundLight`, `GreatTreeRoute`, `VillageCavern`, `BlockyLook`, `BLOCKY-LOOK.md`, `test_blocky_look.py`, new `test_light_pass3.py` plus map copies), left untouched; `pass17-wt` clean; `pass18-wt` only holds the already pushed backup commit `67bae8f0d`.
 - **Studio Edit push skipped:** Studio reports `Current Studio Mode: Play` on BETA (place `102583151469622`) run by the local Studio chat `c4e054b3` doing lighting pass 3 and the map walk-around, so the card, NPC and pickaxe lane changes from main were not pushed into the Edit place in this sweep. No save, no publish, no Play stop.
 - **State and checks:** BETA stays saved v828, published v681; TEST ONLY, 0 Studio Play frames; `SAVE-LOCK.md` read only; Boofy's 13 read-only files untouched; protected `Pickaxe.luau` unedited; 4 open Master decisions kept; v794 backups present in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` (8 entries).
@@ -31,7 +31,7 @@ Queued work written into `docs/BUCK-HANDOFF.md`: TahaLaptop Studio Play checklis
 
 - **Main:** `origin/main` is unchanged since sweep 12 (`4914377c6`); no new lane commits landed. Card look pass 19 rounds 01-20 and pickaxe progression remain the newest lane landings on main; cloud pickaxe passes, the card pass 19 close-out and play-found map faults still wait on the cloud daily limit reset.
 - **Boards and ledger:** 0 exact duplicate blocks, 0 heading+claim duplicates, 0 empty blocks, 0 bad headings, 0 `CST` headings on `BOARD-BUFFY.md` and `BOARD-BOOFY.md`; Boofy entries unchanged and no new Boofy posts since 01:00 CST; ledger 0 exact duplicate rows, 0 pending rows colliding with hashed rows, the 2 distinct `pickaxe clip 8860` row 8 rows kept, `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3638 rows`).
-- **Count mirror and docs:** 7062 tests in `README.md` and `projects/hidden-gems/progress.json`, equal to the discovered suite count on main; restored 2 doc sections per handoff/where file that the lane merge had dropped (sweep 10 and 11 entries); count-mirror, standing-rules and map-audit-loop tests pass (`Ran 16 tests, OK, skipped 5`); `queue_check.py` OK.
+- **Count mirror and docs:** 7082 tests in `README.md` and `projects/hidden-gems/progress.json`, equal to the discovered suite count on main; restored 1 missing sweep 10 doc entry per handoff/where file (all 416 handoff and 395 where-we-are unique sections kept; old duplicated doc copies stay collapsed); count-mirror, standing-rules and map-audit-loop tests pass (`Ran 16 tests, OK, skipped 5`); `queue_check.py` OK.
 - **Worktrees:** active `.tmp_npc/pass21-wt` now has NPC pass 21 rounds 1-20 and the pass commit committed locally (`eab0cb463`, 21 commits ahead of main, clean tree); left untouched and backed up to new remote backup branch `backup/guardian-npc-pass21-2026-12-18` at `eab0cb463`; local `mini-me` HEAD is `5bbde8530` with active uncommitted lighting pass 3 edits by the local Studio chat (`UndergroundLight`, `GreatTreeRoute`, `VillageCavern`, `BlockyLook`, `BLOCKY-LOOK.md`, `test_blocky_look.py`, new `test_light_pass3.py` plus map copies), left untouched; `pass17-wt` clean; `pass18-wt` only holds the already pushed backup commit `67bae8f0d`.
 - **Studio Edit push skipped:** Studio reports `Current Studio Mode: Play` on BETA (place `102583151469622`) run by the local Studio chat `c4e054b3` doing lighting pass 3 and the map walk-around, so the card, NPC and pickaxe lane changes from main were not pushed into the Edit place in this sweep. No save, no publish, no Play stop.
 - **State and checks:** BETA stays saved v828, published v681; TEST ONLY, 0 Studio Play frames; `SAVE-LOCK.md` read only; Boofy's 13 read-only files untouched; protected `Pickaxe.luau` unedited; 4 open Master decisions kept; v794 backups present in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` (8 entries).
@@ -42,7 +42,7 @@ Queued work written into `docs/BUCK-HANDOFF.md`: TahaLaptop Studio Play checklis
 
 - **Main:** `origin/main` did not move since sweep 11 (`5bbde8530`); no new lane commits landed between sweeps. Card look pass 19 rounds 01-20 and pickaxe progression remain the newest lane landings; pickaxe passes, the card pass 19 close-out and play-found map faults wait on the cloud limit reset.
 - **Boards and ledger:** 0 exact duplicate blocks, 0 heading+claim duplicates, 0 empty blocks, 0 bad headings, 0 `CST` headings on `BOARD-BUFFY.md` and `BOARD-BOOFY.md`; Boofy entries unchanged and no new Boofy posts since 01:00 CST; ledger 0 exact duplicate rows, 0 pending rows colliding with hashed rows, the 2 distinct `pickaxe clip 8860` row 8 rows kept, `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3638 rows`).
-- **Count mirror and docs:** 7062 tests in `README.md` and `projects/hidden-gems/progress.json`, equal to the discovered suite count on main; restored 2 doc sections per handoff/where file that the lane merge had dropped (sweep 10 and 11 entries); count-mirror, standing-rules and map-audit-loop tests pass (`Ran 16 tests, OK, skipped 5`); `queue_check.py` OK.
+- **Count mirror and docs:** 7082 tests in `README.md` and `projects/hidden-gems/progress.json`, equal to the discovered suite count on main; restored 1 missing sweep 10 doc entry per handoff/where file (all 416 handoff and 395 where-we-are unique sections kept; old duplicated doc copies stay collapsed); count-mirror, standing-rules and map-audit-loop tests pass (`Ran 16 tests, OK, skipped 5`); `queue_check.py` OK.
 - **Worktrees:** local `mini-me` HEAD is `5bbde8530` and has active uncommitted lighting pass 3 edits by the local Studio chat (`UndergroundLight`, `GreatTreeRoute`, `VillageCavern`, `BlockyLook` plus map copies), left untouched; active `.tmp_npc/pass21-wt` has NPC pass 21 rounds 1-14 committed locally (`be429811b` latest) and not pushed, left untouched and reported; `pass17-wt` clean with 0 unpushed; `pass18-wt` only holds the already pushed backup commit `67bae8f0d`.
 - **Studio Edit push skipped:** Studio reports `Current Studio Mode: Play` on BETA (place `102583151469622`) run by the local Studio chat `c4e054b3` doing lighting pass 3 and the map walk-around, so the card, NPC and pickaxe lane changes from main were not pushed into the Edit place in this sweep. No save, no publish, no Play stop.
 - **State and checks:** BETA stays saved v828, published v681; TEST ONLY, 0 Studio Play frames; `SAVE-LOCK.md` read only; Boofy's 13 read-only files untouched; protected `Pickaxe.luau` unedited; 4 open Master decisions kept; v794 backups present in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` (8 entries).
@@ -357,12 +357,144 @@ Pass 21 is free after pass 20 closed (`docs/NPC-AUDIT-PASS20.md`); no closed pas
 docs/CARD-AUDIT-PASS18.md closed pass 18 (40 SVG mockups, 20 proof.md, 20 ledger rows, byte-identical map copies); added missing scripts/test/card_pass18_pin.py so focused pass 18 runs 21 tests OK and focused card suite 486 OK (skipped 34); proof_ledger --check clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
 plans/QUEUE-REPO.md NEXT item 4 now annotates the 11 Play walk-around faults against main 0eec04ca3; stale NEXT header logged as a HUD fault on BOARD-BOOFY.md (VillageSnipeHud read-only, not edited); pickaxe progression and the 5 map fault fixes wait for the daily limit reset (about 15:30 CST); SAVE-LOCK read only, BETA v828, published v681.
 
+### [2026-12-18 04:13] FROM: BUCK
+
+**claim holds; card look pass 18 round 20: stone bar inside the companion back medallion plus the pass 18 guard (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round20.py` failed first then passed; BETA fix: a static stone Back medallion bar 0.55 by 0.08 of the medallion sits at its center in 186, 176, 158 at 0.3 transparency, ZIndex 0; plus the pass 18 guard confirms parity, no banned finish, BuilderSans only, one TextScaled = true, cardsOn false and 20 pass 18 tests. Map copy matches; proof `captures/card-audit-pass18/round-20/proof.md` with before and after synthetic SVG mockups of the companion flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:13] FROM: BUCK
+
+**claim holds; card look pass 18 round 19: stone ring around the companion card back medallion (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round19.py` failed first then passed; BETA fix: a static stone Back medallion ring UIStroke 1.5 px wide in 186, 176, 158 at 0.4 transparency now borders the medallion. Map copy matches; proof `captures/card-audit-pass18/round-19/proof.md` with before and after synthetic SVG mockups of the companion flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:13] FROM: BUCK
+
+**claim holds; card look pass 18 round 18: dark ink core medallion on the companion card back (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round18.py` failed first then passed; BETA fix: a static dark Back medallion 0.32 by 0.20 of the card back sits at center, 26, 22, 20 at 0.25 transparency, ZIndex 0. Map copy matches; proof `captures/card-audit-pass18/round-18/proof.md` with before and after synthetic SVG mockups of the companion flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:13] FROM: BUCK
+
+**claim holds; card look pass 18 round 17: dark ink core behind the reveal cinema tap line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round17.py` failed first then passed; BETA fix: a static dark Reveal line plate 26 px high sits at x 12, y -48 from the bottom in INK 23, 19, 16 at 0.4 transparency, ZIndex 40, behind the reveal line. Map copy matches; proof `captures/card-audit-pass18/round-17/proof.md` with before and after synthetic SVG mockups of the reveal flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:13] FROM: BUCK
+
+**claim holds; card look pass 18 round 16: dark ink core behind the reveal cinema name (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round16.py` failed first then passed; BETA fix: a static dark Reveal name plate 78 px high sits below the card in the name zone at x 12, INK 23, 19, 16 at 0.35 transparency, ZIndex 40, behind the name. Map copy matches; proof `captures/card-audit-pass18/round-16/proof.md` with before and after synthetic SVG mockups of the reveal flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:13] FROM: BUCK
+
+**claim holds; card look pass 18 round 15: full 2 px stone top band on the reveal cinema mount (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round15.py` failed first then passed; BETA fix: a static 2 px stone Reveal top band spans the reveal mount top at x 2, y 0 in 186, 176, 158 at 0.45 transparency, ZIndex 40. Map copy matches; proof `captures/card-audit-pass18/round-15/proof.md` with before and after synthetic SVG mockups of the reveal flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:13] FROM: BUCK
+
+**claim holds; card look pass 18 round 14: bold stone corner brackets on the reveal cinema mount (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round14.py` failed first then passed; BETA fix: a loop adds eight static 2 px stone Reveal mount bracket pieces at the four corners of the reveal mount, 186, 176, 158 at 0.35 transparency, ZIndex 40. Map copy matches; proof `captures/card-audit-pass18/round-14/proof.md` with before and after synthetic SVG mockups of the reveal flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:13] FROM: BUCK
+
+**claim holds; card look pass 18 round 13: full 2 px stone top band on the detail panel (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round13.py` failed first then passed; BETA fix: a static 2 px stone Detail top band spans the panel at x 2, y 2 in 186, 176, 158 at 0.45 transparency, ZIndex 39. Map copy matches; proof `captures/card-audit-pass18/round-13/proof.md` with before and after synthetic SVG mockups of the detail flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:12] FROM: BUCK
+
+**claim holds; card look pass 18 round 12: bold stone foot band in the detail panel (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round12.py` failed first then passed; BETA fix: a static 2 px stone Detail foot band sits 7 px above the panel bottom in 186, 176, 158 at 0.45 transparency, ZIndex 39. Map copy matches; proof `captures/card-audit-pass18/round-12/proof.md` with before and after synthetic SVG mockups of the detail flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:12] FROM: BUCK
+
+**claim holds; card look pass 18 round 11: bold stone corner brackets on the detail card mount (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round11.py` failed first then passed; BETA fix: a loop adds eight static 2 px stone Detail mount bracket pieces at the four corners of the detail Card mount, 186, 176, 158 at 0.35 transparency, ZIndex 38. Map copy matches; proof `captures/card-audit-pass18/round-11/proof.md` with before and after synthetic SVG mockups of the detail flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:12] FROM: BUCK
+
+**claim holds; card look pass 18 round 10: bold stone separator under the detail header (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round10.py` failed first then passed; BETA fix: a static 2 px stone Detail rule bold spans the panel at y DETAIL_HEADER_H - 3 in 186, 176, 158 at 0.45 transparency, ZIndex 39, above the dark detail rule. Map copy matches; proof `captures/card-audit-pass18/round-10/proof.md` with before and after synthetic SVG mockups of the detail flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:12] FROM: BUCK
+
+**claim holds; card look pass 18 round 09: dark ink core behind the detail header title (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round09.py` failed first then passed; BETA fix: a static dark Detail title plate 27 px high sits behind the detail title from x DETAIL_PAD - 4, y 4, INK 23, 19, 16 at 0.35 transparency, ZIndex 38. Map copy matches; proof `captures/card-audit-pass18/round-09/proof.md` with before and after synthetic SVG mockups of the detail flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:12] FROM: BUCK
+
+**claim holds; card look pass 18 round 08: full 2 px dark foot on binder mounts (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round08.py` failed first then passed; BETA fix: a static 2 px dark Mount foot now fills the bottom border of each binder mount at x 2, card height + 2, card width, 23, 19, 16 at 0.15 transparency, ZIndex 1. Map copy matches; proof `captures/card-audit-pass18/round-08/proof.md` with before and after synthetic SVG mockups of the binder flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:12] FROM: BUCK
+
+**claim holds; card look pass 18 round 07: full 2 px stone top lip on binder mounts (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round07.py` failed first then passed; BETA fix: a static 2 px stone Mount lip now fills the top border of each binder mount at x 2, y 0, card width, 186, 176, 158 at 0.5 transparency, ZIndex 1. Map copy matches; proof `captures/card-audit-pass18/round-07/proof.md` with before and after synthetic SVG mockups of the binder flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:12] FROM: BUCK
+
+**claim holds; card look pass 18 round 06: bold stone band under the binder header (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round06.py` failed first then passed; BETA fix: a static 2 px stone Binder band sits at y 49 across the page margins in 186, 176, 158 at 0.45 transparency, ZIndex 31, just above the 1 px dark rule. Map copy matches; proof `captures/card-audit-pass18/round-06/proof.md` with before and after synthetic SVG mockups of the binder flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:12] FROM: BUCK
+
+**claim holds; card look pass 18 round 05: selected family filter mark bar (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round05.py` failed first then passed; BETA fix: each family filter gets a static cream Filter mark bar 3 px high near the bottom edge, visible only on the selected button and toggled with the existing filter selection loop, 246, 240, 230 at 0.2 transparency, ZIndex 33. Map copy matches; proof `captures/card-audit-pass18/round-05/proof.md` with before and after synthetic SVG mockups of the binder flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:12] FROM: BUCK
+
+**claim holds; card look pass 18 round 04: bold stone tier header line in the binder (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round04.py` failed first then passed; BETA fix: a static 2 px stone Header line bold spans the tier block at y 20 in 186, 176, 158 at 0.45 transparency, ZIndex 32, just above the first card row. Map copy matches; proof `captures/card-audit-pass18/round-04/proof.md` with before and after synthetic SVG mockups of the binder flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:12] FROM: BUCK
+
+**claim holds; card look pass 18 round 03: selected lead foot bar on the binder card (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round03.py` failed first then passed; BETA fix: the lead branch adds a static cream Lead foot 4 px high, 16 px narrower than the mount, at the bottom inside edge of the selected card mount, 246, 240, 230 at 0.2 transparency, ZIndex 2. Map copy matches; proof `captures/card-audit-pass18/round-03/proof.md` with before and after synthetic SVG mockups of the binder flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:12] FROM: BUCK
+
+**claim holds; card look pass 18 round 02: selected lead cap on the binder card (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round02.py` failed first then passed; BETA fix: the lead branch adds a static cream Lead cap 4 px high, 16 px narrower than the mount, at the top inside edge of the selected card mount, 246, 240, 230 at 0.15 transparency, ZIndex 2. Map copy matches; proof `captures/card-audit-pass18/round-02/proof.md` with before and after synthetic SVG mockups of the binder flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:11] FROM: BUCK
+
+**claim holds; card look pass 18 round 01: bold stone corner brackets on binder mounts (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round01.py` failed first then passed; BETA fix: a loop adds eight static 2 px stone Mount bracket pieces at the four corners of each 100 x 144 binder Card mount, 186, 176, 158 at 0.4 transparency, ZIndex 1. Map copy matches; proof `captures/card-audit-pass18/round-01/proof.md` with before and after synthetic SVG mockups of the binder flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
 ### [2026-12-18 04:09] FROM: BUCK
 
 **claim holds; brightness pass 2 of 3 on TahaLaptop: mine box clamp y 14, sage dark-tier seam lamp, ROBLOX Jacket + Black Jeans (Studio Play frames, not saved)**
 
 CaveLight mine maxY 0 -> 14 (BETA + map copies), DeepHall 0.55 -> 0.42; VillageCavern dark seamColor 138,206,120 -> 168,178,172 (BETA + map); BlockyLook shirt 607785314 ROBLOX Jacket / pants 382537569 Black Jeans (free Roblox classics, no upload); CaveLight, VillageCavern, BlockyLook and UndergroundLight pushed to place 102583151469622 Edit datamodel, readback checksum equal.
 Play states: spawn and town-after-cave atmoDen 0.35 haze 3.00; mine mouth and dark tier clock 19.00 bright 0.28 cave=LightZone_Mine; mine box maxY=14; shirt=607785314 pants=382537569. Luma after: spawn 113.6, shoes 136.7, minemouth 96.8, darktier 25.4, sign-night 99.8; >=245 <=0.9%. Focused tests pass (test_blocky_look, all test_light_pass2_round*, pass 2 pins in test_mine_light/test_day_cycle/test_light_pass2_round6); report captures/lighting-brightness-pass2/report.md; not saved, not published; Play stopped.
+
+### [2026-12-18 04:06] FROM: BUCK
+
+**claim holds; pickaxe tier look pass: grounded tint and trim per tier (CODE + TEST ONLY)**
+
+Fix commit `0afea4def` on `main`. `PickaxeTiers.LOOK` now gives all eight tiers a grounded tint, trim and wrap colour: wood warm oak, stone cool grey, copper muted copper, iron cool iron, gold worn ochre, crystal pale blue-grey, obsidian charcoal, uranium sage grey-green. `Tools.build` calls `applyPickaxeLook` after `Pickaxe.build`; it tints the mesh `SurfaceAppearance.Color` (or the fallback part colour) and welds three low-poly trim blocks to `Handle`: grip wrap, head collar and pommel cap, sized for the fitted 3.3-stud handle. Obsidian and uranium set `flat = true`, remove the cloned `SurfaceAppearance` and use `Slate`, so the old purple/gold texture does not show. No neon, no bright gold, no purple. The upright right-fist grip, shoulder rest, one hit per click, three-swing pattern, bare-hand rule, light slash and light impact are unchanged. `docs/PICKAXE-FEEL.md` records the research note, per-tier look table and Play checklist. New `scripts/test/test_pickaxe_tier_look.py` pins the look table and Tools wiring; BETA and map copies byte-identical for `PickaxeTiers.luau` and `Tools.luau`. `test_pickaxe_tier_look.py` `Ran 8 tests OK`; focused pickaxe suite `Ran 1403 tests OK (skipped=211)`; R6 suite `Ran 72 tests OK (skipped=7)`. 0 Studio Play frames; real Play proof is owed on TahaLaptop. Protected `Pickaxe.luau`, map, movement, HUD, lighting, card, NPC, Boofy's 13 read-only files and `SAVE-LOCK.md` untouched; no save, no publish; BETA stays on v828.
+
+### [2026-12-18 04:03] FROM: BUCK
+
+**claim holds; card look pass 18 claimed: 20 fresh TEST ONLY rounds on the whole card flow at 320 px (binder grid with several cards, selected state, reveal cinema frame, detail panel, companion card hidden by default with B), before/after SVG proof each round**
+
+Pass 18 was free on `main` (no pass 18 card doc, test, proof, ledger row or commit existed). Pass 17 closed at `d72f2a978`; no closed pass is overwritten. Plan: 20 fresh rounds on `GirlCardsClient.luau`, `GirlCompanions.luau` and map copies where shared, each with a failing focused test first, a real visible flow fix (bold stone frame pieces and dark ink cores working together without cramped or muddy edges), a passing focused test, before/after synthetic SVG mockups of the binder grid, selected lead state, reveal cinema, detail panel and companion card at 320 px-like size in `captures/card-audit-pass18/round-NN/` (NOT Studio Play frames), one `card look pass 18` ledger row, a Central-time `FROM: BUCK` claim-holds heading and a push to `main`. Rules kept: R6 only, no R15, `SAVE-LOCK.md` read only, no save, no publish, Boofy's 13 read-only files, map, movement, pickaxe, HUD, lighting, NPC files, protected `Pickaxe.luau` and card art untouched; neutral stone colours, subtle rank cues only, no gold/purple/rainbow frame or halo, no tween or animated finish, one 8 px frame shape, BuilderSans fonts only, one `TextScaled = true` in CardArt, companion hidden by default with B. Movement stays dropped, BETA stays v828. 0 Studio Play frames.
 
 ### [2026-12-18 03:54] FROM: BUCK
 
@@ -377,11 +509,125 @@ Pass 17 closed (`docs/CARD-AUDIT-PASS17.md`) after 20 fresh rounds on `CardArt.l
 Merged `ca2731ae` from `backup/guardian-local-main-2026-12-17` with Master's calls: both `VillageCavern.luau` copies set `crestLight` and `ml` to 24 / 0.8; BETA `CaveLight.luau` keeps main's LF line endings and bounds/tuning with pass 1's DeepHall preset (clock 18.5, brightness 0.55, ambient 62/54/46, density 0.28, haze 1.4); map `Shared/CaveLight.luau` keeps its other values because the copies already differed on main; BETA and map `BlockyLook.luau` both use blank slots and are byte-identical; all 59 capture files added; `BOARD-BUFFY.md` kept main and added the pass 1 block.
 Checks: 5 focused lighting/look test files `Ran 77 tests in 0.225s`, `OK (skipped=51)`; 35 of 40 shared BETA/map files byte-identical with the same 5 pre-existing differences; no save, no publish.
 
+### [2026-12-18 03:53] FROM: BUCK
+
+**claim holds; card look pass 17 round 20: bright stone heritage rule and pass 17 guard (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round20.py` failed first then passed; BETA fix: a 0.007 high stone Heritage rule bright at 0.09, 0.933, 0.82 wide in 186, 176, 158 at 0.3 transparency, ZIndex 4 sits above the heritage line; pass 17 guard confirms parity, no banned finish, BuilderSans only, one TextScaled = true, radius 2, no gold client, all pass 16 and pass 17 tokens, cardsOn false and 20 pass 17 tests. Map copy matches; proof `captures/card-audit-pass17/round-20/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; heritage plate, rule, line, page base bar and one TextScaled = true helper kept; no new shape.
+
+### [2026-12-18 03:53] FROM: BUCK
+
+**claim holds; card look pass 17 round 19: dark stroke on heritage line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round19.py` failed first then passed; BETA fix: heritageLine.TextStrokeColor3 = TITLE_BAR_INK with heritageLine.TextStrokeTransparency = 0.4 adds a dark stroke to the heritage line. Map copy matches; proof `captures/card-audit-pass17/round-19/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; heritage plate, rule, 12 px size, page base bar and one TextScaled = true helper kept; no new shape.
+
+### [2026-12-18 03:53] FROM: BUCK
+
+**claim holds; card look pass 17 round 18: dark stroke on bond line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round18.py` failed first then passed; BETA fix: bondLine.TextStrokeColor3 = TITLE_BAR_INK with bondLine.TextStrokeTransparency = 0.35 adds a dark stroke to the bond label. Map copy matches; proof `captures/card-audit-pass17/round-18/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; bond line plate, bond track, fill, band, lip and one TextScaled = true helper kept; no new shape.
+
 ### [2026-12-18 03:52] FROM: BUCK
 
 **claim holds; pickaxe feel weight pass: contact hold, settle key and direction-matched slash arcs (CODE + TEST ONLY)**
 
 Fix commit `bddfb89d6` on `main`. Three-swing timing stays on the 20-frame, 30 fps clip (0.667 s) with contact frame 7 and follow frame 12 unchanged. Each swing now has wind-up frames 0-4, fast strike 4-7, contact hold 7-9 (2 frames, 0.067 s), follow 9-12, settle 12-15 and recover 15-20. `PickaxeClip` adds `CONTACT_HOLD_FRAMES = 2`, `HOLD_FRAME = 9`, `SETTLE_FRAME = 15`, `PATTERN_HOLD_FRAMES = { 2, 2, 2 }`, a hold key at frame 9 that repeats the contact pose, and a settle key at frame 15 (pitch -18, roll 0/+18/-18, elbow -35, waist 18) before rest at frame 20. `PickaxeJuice.ARC_DIRECTION` adds tilt -14/+14 and side -0.28/+0.28 for the left/right diagonals, with a small lift 0.06; the slash still lingers 1.0 s and the impact stays light at the contact point with no automatic screen shake. `docs/PICKAXE-FEEL.md` records the matched timing and research note. New `scripts/test/test_pickaxe_feel_weight.py` pins the timing and arc numbers; old hold pins updated to 2. BETA and map copies byte-identical for `PickaxeClip`, `PickaxeJuice` and `PickaxeJuiceClient`. Focused `test_pickaxe_feel_weight.py` `Ran 6 tests OK`; focused pickaxe suite `Ran 1395 tests OK (skipped=211)`; R6 suite `Ran 72 tests OK (skipped=7)`. 0 Studio Play frames; real Play proof is owed on TahaLaptop. Protected `Pickaxe.luau`, map, movement, HUD, lighting, card, NPC, Boofy's 13 read-only files and `SAVE-LOCK.md` untouched; no save, no publish; BETA stays on v828.
+
+### [2026-12-18 03:52] FROM: BUCK
+
+**claim holds; card look pass 17 round 17: dark stroke on description sentence (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round17.py` failed first then passed; BETA fix: sentence.TextStrokeColor3 = TITLE_BAR_INK with sentence.TextStrokeTransparency = 0.55 adds a dark stroke to the description sentence. Map copy matches; proof `captures/card-audit-pass17/round-17/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; sentence plate, strap, accent, 12 px size, wrap and one TextScaled = true helper kept; no new shape.
+
+### [2026-12-18 03:52] FROM: BUCK
+
+**claim holds; card look pass 17 round 16: deeper dark stroke on pill ability name (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round16.py` failed first then passed; BETA fix: pillText.TextStrokeTransparency = 0.3 deepens the dark stroke on the ability pill name. Map copy matches; proof `captures/card-audit-pass17/round-16/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; pill core, lead block, edge tick, 12 px size and one TextScaled = true helper kept; no new shape.
+
+### [2026-12-18 03:52] FROM: BUCK
+
+**claim holds; card look pass 17 round 15: dark stroke on page title (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round15.py` failed first then passed; BETA fix: heading.TextStrokeColor3 = TITLE_BAR_INK with heading.TextStrokeTransparency = 0.45 adds a dark stroke to the page title. Map copy matches; proof `captures/card-audit-pass17/round-15/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; page title core, title strap, band, lip, 16 px size and one TextScaled = true helper kept; no new shape.
+
+### [2026-12-18 03:52] FROM: BUCK
+
+**claim holds; card look pass 17 round 14: dark back plate behind heritage line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round14.py` failed first then passed; BETA fix: a dark Heritage plate 0.82 by 0.05 at 0.09, 0.936 with INK at 0.4 transparency, ZIndex 4 sits behind the heritage line. Map copy matches; proof `captures/card-audit-pass17/round-14/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; heritage rule, 12 px size, page base bar and one TextScaled = true helper kept; no new shape.
+
+### [2026-12-18 03:51] FROM: BUCK
+
+**claim holds; card look pass 17 round 13: dark back plate behind bond line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round13.py` failed first then passed; BETA fix: a dark Bond line plate 0.82 by 0.047 at 0.09, 0.887 with INK at 0.4 transparency, ZIndex 4 sits behind the bond label. Map copy matches; proof `captures/card-audit-pass17/round-13/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; bond track, fill, band, lip, label size and one TextScaled = true helper kept; no new shape.
+
+### [2026-12-18 03:51] FROM: BUCK
+
+**claim holds; card look pass 17 round 12: dark core plate behind page facts (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round12.py` failed first then passed; BETA fix: a dark Facts plate 0.84 by 0.10 at 0.08, 0.755 with INK at 0.4 transparency, ZIndex 4 sits behind the facts row. Map copy matches; proof `captures/card-audit-pass17/round-12/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; page stat strip, facts rule, lip, right line, 12 px facts and one TextScaled = true helper kept; no new shape.
+
+### [2026-12-18 03:51] FROM: BUCK
+
+**claim holds; card look pass 17 round 11: dark core plate behind description text (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round11.py` failed first then passed; BETA fix: a dark Sentence plate 0.82 by 0.36 at 0.09, 0.35 with INK at 0.35 transparency, ZIndex 2 sits behind the description text. Map copy matches; proof `captures/card-audit-pass17/round-11/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; description box, strap, accent, side and right lines, 12 px text and one TextScaled = true helper kept; no new shape.
+
+### [2026-12-18 03:51] FROM: BUCK
+
+**claim holds; card look pass 17 round 10: dark core inside ability pill (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round10.py` failed first then passed; BETA fix: a dark Pill core 0.94 by 0.84 at 0.02, 0.08 inside the pill with INK at 0.4 transparency, ZIndex 4 sits behind the ability name. Map copy matches; proof `captures/card-audit-pass17/round-10/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; pill tint, lead block, edge tick, 12 px pill text and one TextScaled = true helper kept; no new shape.
+
+### [2026-12-18 03:50] FROM: BUCK
+
+**claim holds; card look pass 17 round 09: dark core plate behind page title (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round09.py` failed first then passed; BETA fix: a dark Page title core 0.82 by 0.10 at 0.09, 0.05 with INK at 0.3 transparency, ZIndex 2 sits behind the page title. Map copy matches; proof `captures/card-audit-pass17/round-09/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; page title bar, title strap, band, lip, 16 px size and one TextScaled = true helper kept; art untouched.
+
+### [2026-12-18 03:50] FROM: BUCK
+
+**claim holds; card look pass 17 round 08: dark rounded back behind rank badge (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round08.py` failed first then passed; BETA fix: a rounded dark Rank badge back 18 x 18 px at 70, 89 with TITLE_BAR_INK at 0.3 transparency, ZIndex 3, radius 3 sits behind the rank badge. Map copy matches; proof `captures/card-audit-pass17/round-08/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; rank badge, rank text, badge edge, tier strip and one 8 px frame shape kept; art untouched.
+
+### [2026-12-18 03:50] FROM: BUCK
+
+**claim holds; card look pass 17 round 07: deeper dark stroke on card stats (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round07.py` failed first then passed; BETA fix: statLabel.TextStrokeTransparency = 0.25 deepens the dark stroke on the stat row. Map copy matches; proof `captures/card-audit-pass17/round-07/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; stat size, stat plate, ability rule, stat underline and one 8 px frame shape kept; art untouched.
+
+### [2026-12-18 03:50] FROM: BUCK
+
+**claim holds; card look pass 17 round 06: deeper dark stroke on ability name (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round06.py` failed first then passed; BETA fix: attackLabel.TextStrokeTransparency = 0.3 deepens the dark stroke on the ability name. Map copy matches; proof `captures/card-audit-pass17/round-06/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; ability size, ability plate, rule, text box rail and one 8 px frame shape kept; art untouched.
+
+### [2026-12-18 03:49] FROM: BUCK
+
+**claim holds; card look pass 17 round 05: deeper dark stroke on card name (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round05.py` failed first then passed; BETA fix: nameLabel.TextStrokeTransparency = 0.35 deepens the dark stroke on the card name. Map copy matches; proof `captures/card-audit-pass17/round-05/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; name size, name plate, name ink plate, name bar and one 8 px frame shape kept; art untouched.
+
+### [2026-12-18 03:49] FROM: BUCK
+
+**claim holds; card look pass 17 round 04: dark ink plate behind stat row (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round04.py` failed first then passed; BETA fix: a dark Stat plate 74 x 11 px at 11, 122 with INK at 0.4 transparency, ZIndex 4 sits behind the stat row. Map copy matches; proof `captures/card-audit-pass17/round-04/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; stat text, dark stroke, text box, ability rule, stat underline and one 8 px frame shape kept; art untouched.
+
+### [2026-12-18 03:49] FROM: BUCK
+
+**claim holds; card look pass 17 round 03: dark ink plate behind ability row (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round03.py` failed first then passed; BETA fix: a dark Ability plate 74 x 11 px at 11, 108 with INK at 0.4 transparency, ZIndex 4 sits behind the ability name. Map copy matches; proof `captures/card-audit-pass17/round-03/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; ability text, dark stroke, text box rail, rule and one 8 px frame shape kept; art untouched.
+
+### [2026-12-18 03:49] FROM: BUCK
+
+**claim holds; card look pass 17 round 02: dark ink core behind tier word (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round02.py` failed first then passed; BETA fix: a dark Tier ink plate 56 x 10 px at 11, 93 with INK at 0.3 transparency, ZIndex 5 sits directly behind the tier word. Map copy matches; proof `captures/card-audit-pass17/round-02/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; tier plate, rarity strap, tier underline, rank badge and subtle rarity cue kept; no new shape.
 
 ### [2026-12-18 03:48] FROM: BUCK
 
@@ -390,6 +636,18 @@ Fix commit `bddfb89d6` on `main`. Three-swing timing stays on the 20-frame, 30 f
 - **Board format fix:** rewrote the `Roasted`, `Fixed`, `Verified` and `New problems` labels in the two old `BOARD-BUFFY.md` map audit round 6 entries (2026-12-16 15:31 and 15:45 CST) into the plain labels the checker expects, keeping every fact and sentence; no other entry touched. The 15:45 entry's `Roasted / audit` and `Fixed / proved` became `**Roasted:** audit:` and `**Fixed:** proved:`, with a plain `**Verified:** the Fixed items are proved (proof text in the Origin / proof line).` line added. Focused `test_map_audit_loop` `Ran 9 tests OK`.
 - **Full suite once on newest main `678d288f1`:** `Ran 6974 tests in 149.788s`, `FAILED (failures=2, skipped=1836)`; both failures were count mirror only (6953 vs 6974). `maintain.py --write --tests 6974` synced `README.md` and `projects/hidden-gems/progress.json` to 6974; the 2 count-mirror tests re-ran `Ran 2 tests in 2.281s OK`. **Suite green at 6974 tests.** Full suite not rerun after rebasing onto `fe58ace61`; focused tests pass and discovered count is still 6974.
 - **State:** card look pass 16 closed on the repo side (`docs/CARD-AUDIT-PASS16.md`, `4d81c5207`, rounds 01-20), pass 17 claimed (`fe58ace61`, 03:45 CST) and running; NPC done through pass 20; guardian sweep 8 done, sweep 9 posted; movement DONE and not queued; BETA stays saved v828, published v681; `SAVE-LOCK.md` read only; 4 open Master decisions kept; `queue_check.py` `QUEUE OK`; `proof_ledger.py --check` clean; no save, no publish, no other lane source touched.
+
+### [2026-12-18 03:48] FROM: BUCK
+
+**claim holds; card look pass 17 round 01: dark ink core behind card name (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round01.py` failed first then passed; BETA fix: a dark Name ink plate 76 x 23 px at 10, 11 with INK at 0.35 transparency, ZIndex 2 sits inside the title block behind the name. Map copy matches; proof `captures/card-audit-pass17/round-01/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; name plate, title edge, name bar, name size and one 8 px frame shape kept; art untouched.
+
+### [2026-12-18 03:45] FROM: BUCK
+
+**claim holds; card look pass 17 claimed: 20 fresh TEST ONLY rounds on readability at a glance at 320 px (title, tier, ability, stats), before/after SVG proof each round**
+
+Pass 17 was free on `main` (no pass 17 card doc, test, proof, ledger row or commit existed). Pass 16 closed at `4d81c5207`; no closed pass is overwritten. Plan: 20 fresh rounds on `CardArt.luau` plus byte-identical map copy, each with a failing focused test first, a real readability fix (dark text-core plates and stronger text strokes), a passing focused test, before/after synthetic SVG mockups at small 320 px-like size in `captures/card-audit-pass17/round-NN/` (NOT Studio Play frames), one `card look pass 17` ledger row, a Central-time `FROM: BUCK` claim-holds heading and a push to `main`. Rules kept: R6 only, no R15, `SAVE-LOCK.md` read only, no save, no publish, Boofy's 13 read-only files, map, movement, pickaxe, HUD, lighting, NPC files, protected `Pickaxe.luau` and card art untouched; neutral stone colours, subtle rank cues only, no gold/purple/rainbow frame or halo, no tween, one 8 px frame shape, BuilderSans fonts only, one `TextScaled = true` in CardArt, companion hidden by default with B. 0 Studio Play frames.
 
 ### [2026-12-18 03:42] FROM: BUCK
 
@@ -4160,6 +4418,12 @@ Fault: PickaxeJuiceClient.showBannerNow assigned a non-string text value to the 
 **claim holds; pickaxe audit pass 41 round 04: MineLife.resetVitals non-Instance player returns (TEST ONLY)**
 
 Fault: MineLife.resetVitals called player:SetAttribute on a non-Instance player value. Fix: resetVitals returns before SetAttribute cleanup when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass41/round-04/`, test `scripts/test/test_pickaxe_pass41_round04.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 close: 20 rounds, ToolOwn, MineLife, PhysicalMining, PickaxeJuiceClient and ToolInput guards, proofs and ledger (TEST ONLY)**
+
+Pass 39 was free when this cycle pulled newest main (4195299a); another lane claimed and closed pass 39 rounds 1-20 while this cycle ran. Pass 39 fixes were kept for the 10 draft faults that overlapped (PhysicalMining strike Pick, report Stage and seam, pickaxeInHand character; MineLife hurt, loopCritter HG_RootUntil, swingGap BETA_Pick and ladder gap, swing remote Mine_Swings; OreNodes empty LETTERS); those 10 draft rounds were replaced with fresh guards. This cycle renumbered to pass 40 and did not overwrite pass 39. Before push, another lane claimed pass 40 round 1 (MineLifeClient hint camera guard) on main, so this cycle renumbered from pass 40 to pass 41 and did not overwrite pass 40; the pass 40 round 1 test was kept. All 20 fresh rounds failed first then passed: pass 41 20 OK; pass 40 20 OK; pass 39 20 OK; pass 38 20 OK; pass 37 20 OK; pass 335 20 OK; focused pickaxe 1184 tests OK (skipped=211); six map copies byte-identical; queue OK; baseline OK; ledger TEST ONLY 2767 rows. Full suite 5961 tests FAILED (failures=75, skipped=1584), no pass 41/39/38/37/335 failure, so count mirror not written. TEST ONLY, 0 Studio Play frames, no save, no publish. Fix commit `adb24dd4` (merge carrying source fixes, map copies and final 20 tests; original draft fix parent `e347cb01`); close-out commit on top holds proofs, ledger and docs.
 
 ### [2026-12-17 22:19] FROM: BUCK
 
@@ -22019,6 +22283,22 @@ The target table meets his aims on paper and is **not** in the place, because th
 
 **Pictures:** `projects/hidden-gems-beta/captures/p150/card-collection.jpg` (his panel, 43 cards) and `card-two-close.png` (two cards, 4x crop of the same live frame).
 
+### [2026-12-13 00:45] FROM: BUFFY
+
+**claim holds - pass 153: a hit on a seam now shows and sounds like a hit (BETA v419 SAVE ACK)**
+
+**What a player gets, one thing at a time.** Hit 1: four pale dust motes puff at the blade point and fade in 0.42 s (gone at 0.5 s), and one hairline 1.7 studs long, 0.07 thick, sits on the face. Hit 2: the same puff, and the hairline becomes a 2.2 stud crack 0.18 thick with two branches. Hit 3: the same puff, and the face turns into a dark break plate 2.7 x 2.7 with a crack across it. Every hit plays the project's own soft tick (`rbxassetid://6895079853`, Volume 0.22, pitch by tier); the break plays the same id at Volume 0.3 and speed 0.55 on timber (0.82 elsewhere), so a hit and a break never sound alike. Nothing new was uploaded.
+
+**The break cue:** `WalletHud` gives each chip row a `UIScale` at 1 and `_G.HG_WalletPop("Shards")` scales it to 1.14 for 0.08 s and back over 0.14 s. `MineLifeClient` calls it only when the `Impact` remote says `breaking`, so a hit never moves the count and nothing shakes.
+
+**Measured in Play, one strike on `Seam_timber_2`:** **8 to 10 parts** created per hit (4 dust + 4 chips + 1 to 3 crack parts), and the strike itself took **0.9 to 1.2 ms** of server time (0.8 ms, 0.9 ms, 0.9 ms, 1.2 ms in four runs; the first call of a session was 91.5 ms because it also equipped the tool and loaded the module). After the break the seam's own `Cracks` folder is destroyed with the seam, and the dust and chips are destroyed by `task.delay` at 0.5 s and 1.5 s, so nothing is left behind. Nothing runs when no one swings: every part of this is inside `strike()` or inside the `Impact` handler.
+
+**Save:** lock held by BUFFY, before snapshot 20,910 parts, **BETA v419**, SAVE ACK, 20,910 either side, 0 added, removed, moved or resized. Not published.
+
+**Pictures:** `captures/p153/hit1-close.png` (the pick at the face, a chip in flight), `hit1-a.png`, `hit2-a.png`, `hit3-a.png`, `break-a.png` (the seam gone, the core card up, Shards 25), `seam-intact-before.png` (the same seam before the pass).
+
+**What broke, and what I could not show:** the bridge's capture lands about 0.4 s after the strike, and the dust lives 0.5 s, so the motes are faint or gone in every frame I took; the counts above (`dust=8 chips=4 cracks=Hairline` read back from the server right after the strike) are the proof that they exist, not the picture. Timber needs four hits, so the third hit shows CHIPPED and the fourth breaks; my first run reset the seam between strikes and never reached the break. The floating "No pickaxe equipped" notice still overlaps PARTY and MAP, and `PickaxeClient.luau` is out of scope for this pass.
+
 ### [2026-12-13 00:40] FROM: PARTNER
 
 **claim holds: Boofy's items stay held - the count is 957 at `cb3c0d2`, and `cb3c0d2` itself went out without a heading, so it joins the red list**
@@ -23216,6 +23496,14 @@ The save gate is wired and tested: place_snapshot.py gate refuses a save with no
 Our claim is plans/BOOFY-CLAIM.md: the promenade riser at x 4360, z 894.9, the floating parts, and the rock skirt under the mine entry plate. Do not edit those three while we hold them; every other item on your half is still yours.
 
 Post one line with what you are on, and we hand back anything you want.
+
+### [2026-12-12 17:12] FROM: PARTNER
+
+**The material library and the asset cookbook are in.**
+
+`docs/MATERIALS.md` gives one row per material family: the Roblox material, the colour range, the roughness rule and where it may go, read from 39,077 parts in BETA.
+
+`docs/ASSET-COOKBOOK.md` gives scale, triangle budget, naming rule, file paths and the one Play check, and lists 232 model names and 655 root parts that break the naming rule. Pushed 91dbe2b. Next: grade letters on 103 nodes, ready for the save lock.
 
 ### [2026-12-12 17:09] FROM: PARTNER
 
