@@ -1,8 +1,49 @@
-### [2026-12-18 02:01 CST] FROM: BUCK
+### [2026-12-18 02:06 CST] FROM: BUCK
 
-**claim holds; map audit pass 34 claimed: 20 fresh map rounds (TEST ONLY)**
+**claim holds; map audit pass 34 close (TEST ONLY)**
 
-Pass 34 is free on newest main after pass 33 closed at `9837aa49c`; 20 fresh map rounds start now in map server modules, byte-identical map+BETA copies where shared. No movement rounds (Master dropped movement), no light pass, no HUD, pickaxe, Boofy read-only or protected `Pickaxe.luau` file touched; no save, no publish; `SAVE-LOCK.md` read only; all rounds TEST ONLY, 0 Studio Play frames, real Studio Play walk-around proof on TahaLaptop owed; 2 world stale pins and count mirror left to their owners.
+- Pass 34 closed on the repo side: 20 fresh map rounds in byte-identical map+BETA `RusticForms` (R1-6), `RusticShapes` (R7-13) and `RusticLook` (R14-20); all 20 tests failed first then passed; referencing tests 213 OK (skipped 66); old map and pass 26 guard pins plus pass 31/32/33 69 tests OK (skipped 2); doc `docs/MAP-AUDIT-PASS34.md`; proofs `captures/map-audit-pass34/`; 20 `map pass 34` TEST ONLY ledger rows; no save, no publish; `SAVE-LOCK.md` read only; no movement rounds, no light pass, no HUD, pickaxe, Boofy read-only or protected file touched.
+- Full suite result on the final merged tree is noted after the last origin sync; count mirror left untouched to its owner; 2 outside-lane world pins left (`test_world_pass7_round12`, `test_world_pass9_round16`); real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; Master calls: movement dropped, BETA v794 restore dropped, other 4 decisions open.
+
+### [2026-12-18 02:06 CST] FROM: BUCK
+
+**claim holds; map audit pass 34 rounds 16-20 (TEST ONLY)**
+
+- R16: RusticLook.groundAt casts a ray with bad or non-finite coordinates, so bad input errors the ground probe. `RusticLook.groundAt` now returns nil unless x, z and top are finite numbers before the ray loop.
+- R17: RusticLook.freeAt queries a box with a bad CFrame, size or tolerance, so bad input errors the clearance check. `RusticLook.freeAt` now returns false, 0 unless cf is a CFrame, size is a Vector3 and tolerance is nil or a finite number before OverlapParams.
+- R18: RusticLook.clearOfPads compares a bad pos or radius against keepOut, so bad input errors the pad clearance check. `RusticLook.clearOfPads` now returns false unless pos is a finite Vector3 and radius is a finite number before the keepOut loop.
+- R19: RusticLook.classify reads Name on a non-Instance part, so a bad part errors the look classification. `RusticLook.classify` now returns the stone default colour and Slate unless p is an Instance before string.lower on its name.
+- R20: RusticLook.paintTarget walks descendants on a non-Instance folder, so a bad instance errors the repaint target. `RusticLook.paintTarget` now returns 0, 0 unless inst is an Instance before walking its descendants.
+
+### [2026-12-18 02:06 CST] FROM: BUCK
+
+**claim holds; map audit pass 34 rounds 11-15 (TEST ONLY)**
+
+- R11: RusticShapes.shrub reads XYZ on bad pos, size or seed, so bad input errors the shrub build. `RusticShapes.shrub` now returns unless pos and size are finite Vector3s and s is a finite number before the shrub loop.
+- R12: RusticShapes.flower reads XYZ on bad pos, size or seed, so bad input errors the flower build. `RusticShapes.flower` now returns unless pos and size are finite Vector3s and s is a finite number before the stem part.
+- R13: RusticShapes.ivy reads XYZ on bad pos, size or seed, so bad input errors the ivy build. `RusticShapes.ivy` now returns unless pos and size are finite Vector3s and s is a finite number before math.max on size.Y.
+- R14: RusticLook.folder calls FindFirstChild with a non-string name or non-Instance parent, so bad input errors folder setup. `RusticLook.folder` now returns nil unless name is a string and parent is nil or an Instance before reading the folder.
+- R15: RusticLook.part writes part properties from a bad name, CFrame, size, colour, material or parent, so bad input errors prop building. `RusticLook.part` now returns nil unless name, cf, size, colour, material and parent have valid types before creating the part.
+
+### [2026-12-18 02:06 CST] FROM: BUCK
+
+**claim holds; map audit pass 34 rounds 6-10 (TEST ONLY)**
+
+- R6: RusticForms.hide writes Transparency, CastShadow and an attribute on a non-Instance part, so a bad part errors the hide step. `RusticForms.hide` now returns unless part is an Instance before writing the old-look hide properties.
+- R7: RusticShapes.spotTrunk compares a non-string spot name against HG_SpotId, so a bad name can never match cleanly. `RusticShapes.spotTrunk` now returns nil unless spotName is a string before scanning trunks.
+- R8: RusticShapes.part writes part properties from bad name, CFrame, size, colour, material or transparency, so bad input errors shape building. `RusticShapes.part` now returns nil unless the name, CFrame, size, colour, material and transparency types are valid before creating the part.
+- R9: RusticShapes.seed reads XYZ on a bad Vector3, so a bad position errors the shape seed. `RusticShapes.seed` now returns 0 unless pos is a finite Vector3 before math.floor on its coordinates.
+- R10: RusticShapes.crown reads XYZ on bad pos, size or seed, so bad input errors the crown build. `RusticShapes.crown` now returns unless pos and size are finite Vector3s and s is a finite number before math.max on size.
+
+### [2026-12-18 02:06 CST] FROM: BUCK
+
+**claim holds; map audit pass 34 rounds 1-5 (TEST ONLY)**
+
+- R1: RusticForms.folder calls FindFirstChild with a non-string name or non-Instance parent, so bad input errors folder setup. `RusticForms.folder` now returns nil unless name is a string and parent is nil or an Instance before reading the base.
+- R2: RusticForms.part writes part properties from a bad name, CFrame, size, colour, material or parent, so bad input errors tree building. `RusticForms.part` now returns nil unless name, cf, size, colour, material and parent have valid types before creating the part.
+- R3: RusticForms.looksLikeCanopy calls IsA on a non-Instance value, so a bad part errors the canopy test. `RusticForms.looksLikeCanopy` now returns false unless d is an Instance before the BasePart check.
+- R4: RusticForms.buildTree trusts bad centre, scale, parent or spot name, so bad input errors or builds from bad numbers. `RusticForms.buildTree` now returns unless centre is a finite Vector3, scale and s are finite numbers, parent is an Instance and spotName is nil or a string.
+- R5: RusticForms.groundUnder casts a ray with bad coordinates or a non-Instance folder, so bad input errors the ground probe. `RusticForms.groundUnder` now returns nil unless x and z are finite numbers and treeFolder is an Instance before building RaycastParams.
 
 ### [2026-12-18 01:43 CST] FROM: BUCK
 

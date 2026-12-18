@@ -33,6 +33,9 @@ local root = nil
 local added = 0
 
 local function folder(name, parent)
+	if type(name) ~= "string" or (parent ~= nil and typeof(parent) ~= "Instance") then
+		return nil
+	end
 	local base = if typeof(parent) == "Instance" then parent else root
 	if typeof(base) ~= "Instance" then
 		base = workspace
@@ -51,6 +54,9 @@ local function folder(name, parent)
 end
 
 local function part(name, cf, size, colour, material, parent)
+	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(parent) ~= "Instance" then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -91,6 +97,9 @@ local function isBark(c)
 end
 
 local function looksLikeCanopy(d)
+	if typeof(d) ~= "Instance" then
+		return false
+	end
 	if not d:IsA("BasePart") then
 		return false
 	end
@@ -110,6 +119,9 @@ local groups = { "Foliage", "HG_Giant_Trees", "HG_TreeSpots" }
 
 -- one gnarled tree per cluster of canopies
 local function buildTree(centre, scale, dead, parent, s, spotName)
+	if typeof(centre) ~= "Vector3" or type(scale) ~= "number" or scale ~= scale or math.abs(scale) == math.huge or scale <= 0 or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge or typeof(parent) ~= "Instance" or (spotName ~= nil and type(spotName) ~= "string") or centre.X ~= centre.X or centre.Y ~= centre.Y or centre.Z ~= centre.Z or math.abs(centre.X) == math.huge or math.abs(centre.Y) == math.huge or math.abs(centre.Z) == math.huge then
+		return
+	end
 	local h = (dead and 14 or 20) * scale
 	local lean = CFrame.Angles(math.rad(((s % 9) - 4) * 1.6), math.rad(s % 360), math.rad(((s % 7) - 3) * 1.4))
 	local base = CFrame.new(centre) * lean
@@ -187,6 +199,9 @@ local SKY = 300
 -- The ground under a spot, or nil. Collidable only, so a leaf is not a floor, and never a part this
 -- pass built, so a tree cannot stand on the tree next to it.
 local function groundUnder(x, z, treeFolder)
+	if type(x) ~= "number" or type(z) ~= "number" or typeof(treeFolder) ~= "Instance" or x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then
+		return nil
+	end
 	local params = RaycastParams.new()
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
@@ -217,6 +232,9 @@ end
 
 -- hide a part of the old look. Collision untouched, as every pass since 60 has done it.
 local function hide(part)
+	if typeof(part) ~= "Instance" then
+		return
+	end
 	part.Transparency = 1
 	part.CastShadow = false
 	part:SetAttribute("HG_HidBy", "RusticForms")

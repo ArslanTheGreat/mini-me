@@ -60,6 +60,9 @@ local stats = { repainted = 0, matched = 0, skipped = 0, pale = 0, lanterns = 0,
 
 -- ------------------------------------------------------------------ helpers
 local function folder(name, parent)
+	if type(name) ~= "string" or (parent ~= nil and typeof(parent) ~= "Instance") then
+		return nil
+	end
 	local f = (parent or root):FindFirstChild(name)
 	if not f then
 		f = Instance.new("Folder")
@@ -70,6 +73,9 @@ local function folder(name, parent)
 end
 
 local function part(name, cf, size, colour, material, parent)
+	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(parent) ~= "Instance" then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -92,6 +98,9 @@ rayParams.IgnoreWater = true
 rayParams.RespectCanCollide = true
 
 local function groundAt(x, z, top)
+	if type(x) ~= "number" or type(z) ~= "number" or type(top) ~= "number" or x ~= x or z ~= z or top ~= top or math.abs(x) == math.huge or math.abs(z) == math.huge or math.abs(top) == math.huge then
+		return nil
+	end
 	local ignore = { root }
 	local from = Vector3.new(x, top, z)
 	for _ = 1, 4 do
@@ -114,6 +123,9 @@ end
 
 -- Is this box clear of built geometry? Decoration, characters and lights are ignored.
 local function freeAt(cf, size, tolerance)
+	if typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or (tolerance ~= nil and (type(tolerance) ~= "number" or tolerance ~= tolerance or math.abs(tolerance) == math.huge)) then
+		return false, 0
+	end
 	local params = OverlapParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { root }
@@ -143,6 +155,9 @@ local function collectKeepOut()
 end
 
 local function clearOfPads(pos, radius)
+	if typeof(pos) ~= "Vector3" or type(radius) ~= "number" or radius ~= radius or math.abs(radius) == math.huge or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
+		return false
+	end
 	for _, k in ipairs(keepOut) do
 		local dx = math.abs(pos.X - k.pos.X)
 		local dz = math.abs(pos.Z - k.pos.Z)
@@ -155,6 +170,9 @@ end
 
 -- ------------------------------------------------------------------ 1. repaint
 local function classify(p)
+	if typeof(p) ~= "Instance" then
+		return P.stoneGrey, M.Slate
+	end
 	local n = string.lower(p.Name)
 	local size = p.Size
 	local longest = math.max(size.X, math.max(size.Y, size.Z))
@@ -248,6 +266,9 @@ local function classify(p)
 end
 
 local function paintTarget(inst)
+	if typeof(inst) ~= "Instance" then
+		return 0, 0
+	end
 	local changed, matched = 0, 0
 	for _, d in ipairs(inst:GetDescendants()) do
 		if d:IsA("BasePart") and not d:IsA("Terrain") then
