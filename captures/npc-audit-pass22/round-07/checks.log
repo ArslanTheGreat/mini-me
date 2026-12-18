@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_watch_live_lookup_pcall (scripts.test.test_npc_pass22_round07.NpcPass22Round07.test_watch_live_lookup_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\scripts\test\test_npc_pass22_round07.py", line 13, in test_watch_live_lookup_pcall
+    self.assertIn('local okFind, live = pcall(function() local live = ReplicatedStorage:FindFirstChild("HG_Talk") return live end)', flat, path)
+AssertionError: 'local okFind, live = pcall(function() local live = ReplicatedStorage:FindFirstChild("HG_Talk") return live end)' not found in 'local function watch() local live = ReplicatedStorage:FindFirstChild("HG_Talk") local okLive, isLive = pcall(function() return live:IsA("RemoteEvent") end) if live and live ~= boundRemote and okLive and isLive then bindRemote(live) end if not box or not box.Visible then return end if type(hideAt) ~= "number" or hideAt ~= hideAt or math.abs(hideAt) == math.huge then hideAt = 0 end if os.clock() > hideAt then TalkBox.hide() return end if panelOpen() then TalkBox.hide() return end local hum = humanoid() if savedHumanoid and savedHumanoid ~= hum then TalkBox.hide() return end if hum and not savedHumanoid then savedHumanoid = hum local okSpeed, speed = pcall(function() return hum.WalkSpeed end) if okSpeed and type(speed) == "number" and speed == speed and speed > 0 and speed ~= math.huge and speed ~= -math.huge then savedWalk = speed else savedWalk = FALLBACK_WALK end end if hum then pcall(function() if hum.WalkSpeed ~= 0 then hum.WalkSpeed = 0 end end) end place() local vp = viewport() local okLayout, mine, bar, guide, bag = pcall(function() return HudLayout.talkBox(vp), HudLayout.bottomBar(vp).row, HudLayout.guideRect(), HudLayout.bagRect(vp, HudLayout.BAG_PANEL_H) end) if not okLayout then return end local okClear, clear = pcall(function() return not (HudLayout.crosses(mine, bar) or HudLayout.crosses(mine, guide) or HudLayout.crosses(mine, bag)) end) if okClear then box:SetAttribute("TalkClear", clear) end end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\projects\hidden-gems-beta\src\client\TalkBox.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.097s
+
+OK
+
+REGRESSION:
+...ssssssssssss...................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 434 tests in 7.604s
+
+OK (skipped=12)

@@ -33,3 +33,33 @@ EXIT=0
 PROTECTED_DIFF_DONE
 === discovered
 DISCOVERED 7143
+=== pass54 tests
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.010s
+
+OK
+EXIT=0
+=== focused pickaxe
+----------------------------------------------------------------------
+Ran 1446 tests in 1.019s
+
+OK (skipped=211)
+EXIT=0
+=== proof ledger check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3730 rows
+EXIT=0
+=== queue check
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+EXIT=0
+=== baseline verify
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+EXIT=0
+=== map cmp
+MAP_IDENTICAL
+EXIT=0
+=== protected diff vs FETCH_HEAD
+PROTECTED_DIFF_DONE
+=== discovered
+DISCOVERED 7163

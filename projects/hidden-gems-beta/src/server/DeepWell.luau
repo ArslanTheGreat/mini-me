@@ -621,6 +621,10 @@ local function buildGirl(girl): Model?
 	local look = GIRL_LOOK[girl.id] or {}
 	local trait = GIRL_TRAITS[girl.id] or {}
 	local girlLines = { girl.line }
+	-- Pass 22 round 20: keep the first dialog line a string.
+	if type(girlLines[1]) ~= "string" then
+		girlLines[1] = ""
+	end
 	-- Pass 20 round 16: only a string extra line is added to the dialog list.
 	if type(girl.line2) == "string" then
 		table.insert(girlLines, girl.line2)
@@ -711,7 +715,14 @@ function DeepWell.pulse()
 	local beam = portal:FindFirstChild("Portal beam")
 	local _light = face and face:FindFirstChild("PortalGlow")
 	local rings = {}
-	for _, child in ipairs(portal:GetChildren()) do
+	-- Pass 22 round 19: guard the portal child scan inside pcall.
+	local okChildren, children = pcall(function()
+		return portal:GetChildren()
+	end)
+	if not okChildren or type(children) ~= "table" then
+		children = {}
+	end
+	for _, child in ipairs(children) do
 		-- Pass 17 round 18: guard the ring stone IsA check inside pcall.
 		local okChild, isPart = pcall(function()
 			return child:IsA("BasePart")

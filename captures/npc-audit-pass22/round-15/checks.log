@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_namefor_raw_name_pcall (scripts.test.test_npc_pass22_round15.NpcPass22Round15.test_namefor_raw_name_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\scripts\test\test_npc_pass22_round15.py", line 13, in test_namefor_raw_name_pcall
+    self.assertIn("local okName, rawName = pcall(function() local rawName = model.Name return rawName end)", flat, path)
+AssertionError: 'local okName, rawName = pcall(function() local rawName = model.Name return rawName end)' not found in 'local function nameFor(model): string local okAttr, attr = pcall(function() return model:GetAttribute("PersonName") end) if not okAttr then attr = nil end if type(attr) == "string" then local shown = trim(attr) if shown ~= "" then return shown end end local okHuman, humanoid = pcall(function() return model:FindFirstChildOfClass("Humanoid") end) if not okHuman then humanoid = nil end local okDisplay, displayName = pcall(function() return humanoid and humanoid.DisplayName or "" end) if not okDisplay then displayName = "" end if type(displayName) == "string" then local shown = trim(displayName) if shown ~= "" and shown ~= "Humanoid" and shown ~= model.Name then return shown end end local rawName = model.Name if type(rawName) ~= "string" then rawName = NpcTalk.PROMPT end local label = string.gsub(rawName, "^Person_", "") label = string.gsub(label, "^Girl_", "") label = string.gsub(label, "_", " ") label = trim(label) if label == "" then return NpcTalk.PROMPT end return titleName(label) end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\projects\hidden-gems-beta\src\server\NpcTalk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.040s
+
+OK
+
+REGRESSION:
+...ssssssssssss...........................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 442 tests in 8.392s
+
+OK (skipped=12)

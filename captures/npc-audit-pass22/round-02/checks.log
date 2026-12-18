@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_hide_text_clear_pcall (scripts.test.test_npc_pass22_round02.NpcPass22Round02.test_hide_text_clear_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\scripts\test\test_npc_pass22_round02.py", line 13, in test_hide_text_clear_pcall
+    self.assertIn('if who then pcall(function() who.Text = "" end) end', flat, path)
+AssertionError: 'if who then pcall(function() who.Text = "" end) end' not found in 'function TalkBox.hide() if not box then return end local wasOpen = box ~= nil and box.Visible if box then box.Visible = false end if catcher then catcher.Visible = false end hideAt = 0 if wasOpen and remote and type(remote.FireServer) == "function" then if not quietClose then pcall(function() remote:FireServer("closed") end) end end giveWalkBack() box:SetAttribute("TalkOpen", false) box:SetAttribute("TalkLines", 0) box:SetAttribute("TalkWho", "") box:SetAttribute("TalkSpeaker", "") box:SetAttribute("TalkText", "") box:SetAttribute("TalkClear", false) if who then who.Text = "" end for index = 1, MAX_LINES do rows[index].Text = "" end end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\projects\hidden-gems-beta\src\client\TalkBox.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.049s
+
+OK
+
+REGRESSION:
+...ssssssssssss..............................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 429 tests in 7.420s
+
+OK (skipped=12)

@@ -153,7 +153,14 @@ local function blinkEyes(entry)
 	local cycle = (clock + phase * 0.7) % 8.8
 	local shut = (cycle > 4.05 and cycle < 4.2) or cycle > 8.7
 	for _, eye in ipairs(eyes) do
-		if eye.frame and eye.frame.Parent then
+		-- Pass 22 round 10: guard the eye frame Parent read inside pcall.
+		local okEye, alive = pcall(function()
+			if eye.frame and eye.frame.Parent then
+				return true
+			end
+			return false
+		end)
+		if okEye and alive then
 			-- Pass 13 round 4: a corrupt eye width or height falls back to the default size.
 			local w = finite(eye.width) and eye.width or 0.1
 			local h = finite(eye.height) and eye.height or 0.14
@@ -503,9 +510,16 @@ local function place(model: Model, floorCF: CFrame)
 	params.IgnoreWater = true
 	params.RespectCanCollide = true
 	local floorY = fy
-	local hit = workspace:Raycast(Vector3.new(fx, fy + 6, fz), Vector3.new(0, -40, 0), params)
-	if hit and hit.Position and finite(hit.Position.Y) and math.abs(hit.Position.Y - fy) <= 4 then
-		floorY = hit.Position.Y
+	-- Pass 22 round 08: guard the floor raycast and hit Position read inside pcall.
+	local okFloorHit, useHit, hitY = pcall(function()
+		local hit = workspace:Raycast(Vector3.new(fx, fy + 6, fz), Vector3.new(0, -40, 0), params)
+		if hit and hit.Position and finite(hit.Position.Y) and math.abs(hit.Position.Y - fy) <= 4 then
+			return true, hit.Position.Y
+		end
+		return false, nil
+	end)
+	if okFloorHit and useHit and finite(hitY) then
+		floorY = hitY
 	end
 	-- Pass 14 round 1: read the look vector inside pcall so a malformed home CFrame cannot error place.
 	local okLook, look = pcall(function()
@@ -915,7 +929,11 @@ RunService.Heartbeat:Connect(function(dt)
 	end
 	for index = #tracked, 1, -1 do
 		local entry = tracked[index]
-		if not entry.model.Parent then
+		-- Pass 22 round 11: guard the model Parent read in cleanup.
+		local okParent, alive = pcall(function()
+			return entry.model.Parent
+		end)
+		if not okParent or not alive then
 			table.remove(tracked, index)
 		end
 	end
@@ -964,7 +982,14 @@ RunService.Heartbeat:Connect(function(dt)
 			if not isPart then
 				hrp = nil
 			end
-			local pos = hrp and hrp.Position
+			-- Pass 22 round 09: guard the player HRP Position read inside pcall.
+			local okPos, pos = pcall(function()
+				local pos = hrp and hrp.Position
+				return pos
+			end)
+			if not okPos then
+				pos = nil
+			end
 			if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
 				local d = (pos - anchor).Magnitude
 				if finite(d) and d < best then
@@ -1011,23 +1036,32 @@ RunService.Heartbeat:Connect(function(dt)
 			end
 			if (entry.pause or 0) > 0 then
 				entry.pause = entry.pause - dt
-				entry.humanoid:MoveTo(anchor)
+				-- Pass 22 round 12: guard every walker MoveTo call inside pcall.
+				pcall(function()
+					entry.humanoid:MoveTo(anchor)
+				end)
 				animateWalk(entry, dt, false)
 				turnBody(entry, dt, nearest, best)
 			else
 			if entry.paused then
 				entry.paused = false
-				entry.humanoid:MoveTo(entry.waypoints[entry.index])
+				pcall(function()
+					entry.humanoid:MoveTo(entry.waypoints[entry.index])
+				end)
 				entry.stuckFor = 0
 			end
 			if (entry.rest or 0) > 0 then
 				entry.rest = entry.rest - dt
 				if entry.rest > 0 then
-					entry.humanoid:MoveTo(anchor)
+					pcall(function()
+						entry.humanoid:MoveTo(anchor)
+					end)
 					turnBody(entry, dt, nearest, best)
 				else
 					entry.rest = nil
-					entry.humanoid:MoveTo(entry.waypoints[entry.index])
+					pcall(function()
+						entry.humanoid:MoveTo(entry.waypoints[entry.index])
+					end)
 					entry.stuckFor = 0
 				end
 				animateWalk(entry, dt, false)
@@ -1059,7 +1093,9 @@ RunService.Heartbeat:Connect(function(dt)
 							local flat = Vector3.new(dir.X, 0, dir.Z)
 							local flatUnit = if flat.Magnitude > 0.1 then flat / flat.Magnitude else nil
 							if flatUnit then
-								entry.humanoid:MoveTo(anchor + flatUnit * 3)
+								pcall(function()
+									entry.humanoid:MoveTo(anchor + flatUnit * 3)
+								end)
 							end
 							entry.nudges = (entry.nudges or 0) + 1
 							if entry.nudges > 8 then
@@ -1068,7 +1104,9 @@ RunService.Heartbeat:Connect(function(dt)
 									local here = anchor
 									local step = Vector3.new(here.X + flatUnit.X * 4, target.Y + 2.6, here.Z + flatUnit.Z * 4)
 									entry.root.CFrame = CFrame.new(step, Vector3.new(target.X, target.Y, target.Z))
-									entry.humanoid:MoveTo(target)
+									pcall(function()
+										entry.humanoid:MoveTo(target)
+									end)
 								end
 							end
 						end
