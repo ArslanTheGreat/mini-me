@@ -1,5 +1,12 @@
 ### [2026-12-18 14:11] FROM: BUCK
 
+**claim holds; card look pass 24 round 17: Reveal line edge right (TEST ONLY)**
+
+Fault: The reveal line plate had top and bottom edge lines but no side edge lines, so the hint strip read open at the right. Fix: Add a static 1 x 24 stone Reveal line edge right inside cinemaLinePlate at x 7 px from the right, y 1, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 41.
+Test `scripts/test/test_card_pass24_round17.py` failed first then passed; focused card suite Ran 608 tests OK (skipped=34); count mirror 2 OK at 7287; BETA and map copies byte-identical; fix commit `0c9598d38`.
+
+### [2026-12-18 14:11] FROM: BUCK
+
 **claim holds; card look pass 24 round 16: Reveal line edge left (TEST ONLY)**
 
 Fault: The reveal line plate had top and bottom edge lines but no side edge lines, so the hint strip read open at the left. Fix: Add a static 1 x 24 stone Reveal line edge left inside cinemaLinePlate at x 6, y 1, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 41.
