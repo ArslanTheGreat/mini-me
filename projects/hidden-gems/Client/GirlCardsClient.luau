@@ -314,6 +314,15 @@ local function drawEdge()
 		edgeMountSideFootRight.BorderSizePixel = 0
 		edgeMountSideFootRight.ZIndex = 1
 		edgeMountSideFootRight.Parent = edgeMount
+		local edgeMountCornerBottomLeft = Instance.new("Frame")
+		edgeMountCornerBottomLeft.Name = "Edge mount corner bottom left"
+		edgeMountCornerBottomLeft.Position = UDim2.new(0, 1, 1, -2)
+		edgeMountCornerBottomLeft.Size = UDim2.new(0, 1, 0, 2)
+		edgeMountCornerBottomLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+		edgeMountCornerBottomLeft.BackgroundTransparency = 0.65
+		edgeMountCornerBottomLeft.BorderSizePixel = 0
+		edgeMountCornerBottomLeft.ZIndex = 1
+		edgeMountCornerBottomLeft.Parent = edgeMount
 		local inner = Instance.new("Frame")
 		inner.Size = UDim2.fromScale(1, 1)
 		inner.BackgroundTransparency = 1
