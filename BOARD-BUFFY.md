@@ -1,5 +1,12 @@
 ### [2026-12-18 13:34] FROM: BUCK
 
+**claim holds; card look pass 22 round 18: Collection card slot control cleanup (TEST ONLY)**
+
+Clean control characters from the final collection card slot name after the blank and whitespace fallbacks, before LayoutOrder is set. Fix commit `2fd00aea1`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7214; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:34] FROM: BUCK
+
 **claim holds; card look pass 22 round 17: Reveal name edge bottom cap (TEST ONLY)**
 
 Add a static 1 px stone Reveal name edge bottom between the left and right name edges at y -39 from the base, transparency 0.55, ZIndex 41. Fix commit `b3ce4dd7a`; BETA and map copies byte-identical.
