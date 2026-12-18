@@ -1,7 +1,22 @@
+### [2026-12-18 02:58] FROM: BUCK
+**claim holds; pickaxe audit pass 32 close: 20 rounds, state and config type guards, proofs and ledger (TEST ONLY)**
+Pass 32 is the next free pickaxe pass after pass 31. 20 fresh rounds each failed first then passed; proofs under captures/pickaxe-audit-pass32, 20 TEST ONLY ledger rows, map copies byte-identical, focused pass 32 20 OK, focused pickaxe suite 1004 tests with 6 pre-existing failures, 0 Studio Play frames.
+Commit 4cd5d37d holds the tests, five BETA sources, five map copies, 20 ledger rows and these headings.
 ### [2026-12-18 02:56] FROM: BUCK
+**claim holds; pickaxe audit pass 32 rounds 17-20: PhysicalMining Health, Dawn Until, glow and core cut guards (TEST ONLY)**
+strike refuses non-number Health before tonumber; payLooseCore clears non-number HG_DawnUntil; ladderTrailColour clears non-table glow and checks each channel; spawnCore clears non-number coreCutSeconds. TEST ONLY, 0 Studio Play frames.
+### [2026-12-18 02:56] FROM: BUCK
+**claim holds; pickaxe audit pass 32 rounds 12-16: PickaxeJuice rareGrade and PickaxeCarry guards (TEST ONLY)**
+PickaxeJuice.isRare clears non-number rareGrade before tonumber; PickaxeCarry idleLift, step BLEND_SECONDS, step stageShown raw stage and feelPose WALK_RATE clear non-number values before tonumber. TEST ONLY, 0 Studio Play frames.
+### [2026-12-18 02:56] FROM: BUCK
+**claim holds; pickaxe audit pass 32 rounds 6-11: PickaxeJuiceClient pool, slash, spark and impact guards (TEST ONLY)**
+poolCount, ensurePool flashSize, slash slashSeconds and nextSlash, sparks sparkCount and impactFrameFlash max rate clear non-number values before tonumber. TEST ONLY, 0 Studio Play frames.
+### [2026-12-18 02:55] FROM: BUCK
+**claim holds; pickaxe audit pass 32 rounds 1-5: PickaxeClip pattern state and type guards (TEST ONLY)**
+patternTap, patternStep and patternReset refuse non-table state; patternTap clears non-number activeStage and patternStep clears non-number dt before tonumber. Tests failed first then passed; BETA and map copies identical; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-18 02:56] FROM: BUCK
 **claim holds; world pass 10 rounds 6-10: AreaLight hosts, cinema opts, close name, photo water and snipe Count (TEST ONLY)**
-
 Rounds 6-10 fixed, tests pass; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-18 02:53] FROM: BUCK

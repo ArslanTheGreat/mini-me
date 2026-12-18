@@ -1,0 +1,19 @@
+{
+  "pass": 32,
+  "round": 5,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeClip.patternStep dt type",
+  "fault": "PickaxeClip.patternStep passed a table or boolean dt to tonumber, which errored.",
+  "fix": "patternStep resets a non-number, non-string dt to 0 before tonumber.",
+  "new_vs_earlier_passes": "Pass 8 round 2 and pass 26 round 9 guarded nil, NaN and infinite dt after tonumber; the raw type was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass32_round05.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass32_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1004 tests in 0.648s FAILED (failures=6, skipped=211); pre-existing pass335 rounds 7-11 and pass8 round11 camShake pin, not pass 32",
+  "commit": "4cd5d37d",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

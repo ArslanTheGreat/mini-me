@@ -1,0 +1,19 @@
+{
+  "pass": 32,
+  "round": 3,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeClip.patternReset state type",
+  "fault": "PickaxeClip.patternReset wrote fields on a non-table state and errored.",
+  "fix": "patternReset returns a new pattern when state is not a table.",
+  "new_vs_earlier_passes": "Pass 8 round 4 and pass 21 guarded state fields; a non-table state was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass32_round03.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass32_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1004 tests in 0.648s FAILED (failures=6, skipped=211); pre-existing pass335 rounds 7-11 and pass8 round11 camShake pin, not pass 32",
+  "commit": "4cd5d37d",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
