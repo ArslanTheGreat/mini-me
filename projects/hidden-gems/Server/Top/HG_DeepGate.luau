@@ -25,10 +25,15 @@ local function refreshZone()
 	end
 end
 
+local function hasStringTarget(gate)
+	local target = if typeof(gate) == "Instance" and gate:IsA("Model") then gate:GetAttribute("Target") else nil
+	return type(target) == "string" and target ~= ""
+end
+
 local function gateCount()
 	local n = 0
 	for _, m in ipairs(holder and holder:GetChildren() or {}) do
-		if m:IsA("Model") and m:GetAttribute("Target") then
+		if hasStringTarget(m) then
 			n += 1
 		end
 	end
@@ -49,6 +54,9 @@ local function finitePosition(v)
 end
 
 local function send(player, gate)
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	local targetName = gate:GetAttribute("Target")
 	local target = type(targetName) == "string" and holder and holder:FindFirstChild(targetName)
 	if not target then
@@ -63,8 +71,11 @@ local function send(player, gate)
 		return
 	end
 	local character = player.Character
-	local root = character and character:FindFirstChild("HumanoidRootPart")
-	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if typeof(character) ~= "Instance" then
+		return
+	end
+	local root = character:FindFirstChild("HumanoidRootPart")
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not (root and root:IsA("BasePart") and humanoid and humanoid.Health > 0) then
 		return
 	end
@@ -92,7 +103,7 @@ end
 if holder then
 	local wired = 0
 	for _, gate in ipairs(holder:GetChildren()) do
-		if gate:IsA("Model") and gate:GetAttribute("Target") then
+		if hasStringTarget(gate) then
 			local prompt = gate:FindFirstChild("DeepPrompt", true)
 			if prompt and prompt:IsA("ProximityPrompt") then
 				prompt.Triggered:Connect(function(player)

@@ -5,7 +5,10 @@
 -- collidable, every edge has a hand rail at 3.6 studs, and the six waiting girls stand at six stops.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local TreeRoute = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("TreeRoute"))
+local okTree, TreeRouteModule = pcall(function()
+	return require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("TreeRoute"))
+end)
+local TreeRoute = if okTree and type(TreeRouteModule) == "table" then TreeRouteModule else { stops = {} }
 
 local Route = {}
 
@@ -125,9 +128,18 @@ end
 
 local function buildStops()
 	local placed, lines = 0, {}
-	for _, s in ipairs(TreeRoute.stops) do
-		placed += 1
-		table.insert(lines, string.format("%s at the %s (%.0f, %.0f, %.0f)", s.id, s.name, s.pos.X, s.pos.Y, s.pos.Z))
+	local stops = if type(TreeRoute.stops) == "table" then TreeRoute.stops else {}
+	for _, s in ipairs(stops) do
+		if type(s) == "table" and typeof(s.pos) == "Vector3"
+			and s.pos.X == s.pos.X and s.pos.Y == s.pos.Y and s.pos.Z == s.pos.Z
+			and math.abs(s.pos.X) ~= math.huge and math.abs(s.pos.Y) ~= math.huge and math.abs(s.pos.Z) ~= math.huge then
+			placed += 1
+			table.insert(lines, string.format("%s at the %s (%.0f, %.0f, %.0f)",
+				tostring(s.id or "stop"), tostring(s.name or "stop"), s.pos.X, s.pos.Y, s.pos.Z))
+		end
+	end
+	if #lines == 0 then
+		table.insert(lines, "none found")
 	end
 	print("[Route] stops: " .. table.concat(lines, " | "))
 	return placed

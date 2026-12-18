@@ -105,15 +105,18 @@ local function make()
 		local players = Players:GetPlayers()
 		local player = players[1]
 		local char = player and player.Character
+		if typeof(char) ~= "Instance" then
+			char = nil
+		end
 		local root = char and char:FindFirstChild("HumanoidRootPart")
-		local eye = root and (root :: BasePart).Position
+		local eye = if root and root:IsA("BasePart") then root.Position else nil
 		for i = #hums, 1, -1 do
 			local hum = hums[i]
 			local host = hum.sound.Parent
-			if not host then
+			if not host or not host:IsA("BasePart") then
 				table.remove(hums, i)
 			elseif eye then
-				local d = ((host :: BasePart).Position - eye).Magnitude
+				local d = (host.Position - eye).Magnitude
 				hum.sound.Volume = hum.base * math.clamp(1 - d / 30, 0, 1)
 			end
 		end
@@ -143,14 +146,26 @@ local function slotFor()
 	return slots[nextSlot]
 end
 
+local function finitePoint(at): boolean
+	if typeof(at) ~= "Vector3" then
+		return false
+	end
+	return at.X == at.X and at.Y == at.Y and at.Z == at.Z
+		and math.abs(at.X) ~= math.huge and math.abs(at.Y) ~= math.huge and math.abs(at.Z) ~= math.huge
+end
+
 -- one puff of dust at a point, in the tier's tint; no instance is made
 function MineAir.dust(at: Vector3, tint: Color3?, amount: number?): ()
+	if not finitePoint(at) then
+		return
+	end
+	local n = if type(amount) == "number" and amount == amount and math.abs(amount) ~= math.huge then amount else 10
 	local slot = slotFor()
 	slot.host.CFrame = CFrame.new(at)
-	if tint then
+	if typeof(tint) == "Color3" then
 		slot.emitter.Color = ColorSequence.new(tint)
 	end
-	slot.emitter:Emit(math.max(1, math.floor((amount or 10) + 0.5)))
+	slot.emitter:Emit(math.max(1, math.floor(n + 0.5)))
 	emits += 1
 	if folder then
 		folder:SetAttribute("Emits", emits)
@@ -159,9 +174,12 @@ end
 
 -- a landed pick: dust and the pitched strike in one slot, so the sound is where the dust is
 function MineAir.hit(at: Vector3, tier: string?, tint: Color3?): ()
+	if not finitePoint(at) then
+		return
+	end
 	local slot = slotFor()
 	slot.host.CFrame = CFrame.new(at)
-	if tint then
+	if typeof(tint) == "Color3" then
 		slot.emitter.Color = ColorSequence.new(tint)
 	end
 	slot.emitter:Emit(12)
@@ -178,9 +196,12 @@ end
 
 -- a core coming down: a small low settle, not a hit
 function MineAir.settle(at: Vector3, tint: Color3?): ()
+	if not finitePoint(at) then
+		return
+	end
 	local slot = slotFor()
 	slot.host.CFrame = CFrame.new(at)
-	if tint then
+	if typeof(tint) == "Color3" then
 		slot.emitter.Color = ColorSequence.new(tint)
 	end
 	slot.emitter:Emit(6)
@@ -197,6 +218,9 @@ end
 
 -- the hum of a loose core, one sound on the core itself; the loop sets its volume
 function MineAir.hum(core: BasePart, tier: string?, _tint: Color3?): ()
+	if typeof(core) ~= "Instance" or not core:IsA("BasePart") then
+		return
+	end
 	local sound = Instance.new("Sound")
 	sound.Name = "Hum"
 	sound.SoundId = CLIP

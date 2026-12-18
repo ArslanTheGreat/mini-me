@@ -36,6 +36,9 @@ end
 local FILL_SHARE_LIMIT = 0.34
 
 function RouteScan.run(fill: boolean?)
+	if fill ~= true then
+		fill = nil
+	end
 	local found, filled = 0, 0
 	local report = {}
 	for _, region in ipairs(REGIONS) do
@@ -47,6 +50,8 @@ function RouteScan.run(fill: boolean?)
 			while z <= z1 do
 				cells += 1
 				local params = RaycastParams.new()
+				params.RespectCanCollide = true
+				params.IgnoreWater = true
 				params.FilterType = Enum.RaycastFilterType.Exclude
 				params.FilterDescendantsInstances = {}
 				local hit = workspace:Raycast(Vector3.new(x, floor + up + 12, z), Vector3.new(0, -(up + 40), 0), params)

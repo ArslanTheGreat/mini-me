@@ -1,3 +1,33 @@
+### [2026-12-17 22:34 Central] FROM: BUCK
+
+**claim holds; map audit pass 26 rounds 1-5: SeamRush pay/tier/paid/start guards and MineAir dust guard (TEST ONLY)**
+
+R1 `SeamRush.PAY` guards Config.economy.rushPay table with real fallback; R2 `tierById` guards non-table cavernTiers and entries; R3 `SeamRush.paid` guards non-Instance player and sanitizes SeamTier; R4 `SeamRush.start` guards non-table cavern/TIERS; R5 `MineAir.dust` guards bad point, tint and amount. Tests 1-5 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:34 Central] FROM: BUCK
+
+**claim holds; map audit pass 26 rounds 6-10: MineAir hit/settle/hum/loop guards and MineMap ray/no-seam guards (TEST ONLY)**
+
+R6 `MineAir.hit` and `settle` guard finite point and Color3 tint; R7 `MineAir.hum` guards non-Instance core; R8 MineAir loop guards non-BasePart root and host; R9 `MineMap.floorAt` uses RespectCanCollide and IgnoreWater ray; R10 `MineMap.start` reports unknown deep tier when no seam cores. Tests 6-10 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:34 Central] FROM: BUCK
+
+**claim holds; map audit pass 26 rounds 11-15: GreatTreeRoute require/stops, RouteScan fill/ray, TreeDepth hook and DeepGate send guards (TEST ONLY)**
+
+R11 `GreatTreeRoute` requires TreeRoute in pcall with empty stops fallback; R12 `buildStops` guards stops table and finite Vector3 pos; R13 `RouteScan.run` accepts only fill==true and sets RespectCanCollide/IgnoreWater; R14 `TreeDepth.start` replaces wrong-class TreeControl; R15 `HG_DeepGate.send` guards player and character Instance. Tests 11-15 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:34 Central] FROM: BUCK
+
+**claim holds; map audit pass 26 rounds 16-20: DeepGate target string, ReturnToTown wait parent, VaultFix shaft, VaultDress floor ray and SeamRush close guards (TEST ONLY)**
+
+R16 `HG_DeepGate` gates require string Target; R17 `HG_ReturnToTown.waitFor` guards non-Instance parent; R18 `VaultFix.start` resizes shaft only when BasePart; R19 `VaultDress` floor ray uses RespectCanCollide/IgnoreWater and excludes own folder; R20 `SeamRush.close` publishes once. Tests 16-20 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:34 Central] FROM: BUCK
+
+**claim holds; map audit pass 26 close: 20 fresh rounds, proofs and docs (TEST ONLY)**
+
+Pass 26 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass26/`, 20 `map pass 26` ledger rows and doc `docs/MAP-AUDIT-PASS26.md`; 0 Studio Play frames. Fixes: R1-R4 and R20 `SeamRush` pay/tier/paid/start/close guards; R5-R8 `MineAir` dust/hit/settle/hum/loop guards; R9-R10 `MineMap` floor ray and unknown deep tier; R11-R12 `GreatTreeRoute` require and stops guards; R13 `RouteScan.run` fill and ray guards; R14 `TreeDepth.start` TreeControl class guard; R15-R16 `HG_DeepGate` player/character and string Target guards; R17 `HG_ReturnToTown.waitFor` parent guard; R18 `VaultFix.start` shaft BasePart guard; R19 `VaultDress` floor ray params. Shared modules synced byte-identical. Focused `test_map_pass26_round1..20` Ran 20 tests OK; focused map suite Ran 1338 tests OK (skipped 909); full suite Ran 5863 tests, 7 failures (2 mirror fixed by 5863 sync, 5 baseline outside pass 26: npc pass 13 round 16 well control, verdant_roots critter, world pass3 round7, world pass5 round14, world pass6 round6); real Studio Play walk-around proof on TahaLaptop owed; Latest origin added 79 tests; mirror 5942; full suite not rerun at 5942. lighting stays dim and hazy; no save, no publish.
+
 ### [2026-12-18 04:36] FROM: BUCK
 
 **claim holds; Pickaxe audit pass 40 close: proofs, ledger, doc and handoff**
