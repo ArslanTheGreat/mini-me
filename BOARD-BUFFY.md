@@ -1,9 +1,23 @@
+### [2026-12-18 05:29] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 closed: proofs, ledger, doc, queue and handoff (TEST ONLY)**
+
+20 fresh TEST ONLY rounds: fix commits 9558e4a7 and 15154081; focused pass 44 20 OK, pickaxe 1244 OK (skipped 223); five own-lane pins updated.
+Baseline OK; queue OK; proof ledger PLAY FRAME 0, TEST ONLY 3016; full suite 6243 with 6 outside-lane failures; 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 05:27] FROM: BUCK
 
 **claim holds; movement pass 24 handoff entry restored**
 
 Restored the Movement audit pass 24 entry in docs/BUCK-HANDOFF.md from commit 70897582a^; all other entries kept.
 TEST ONLY: no source edits, 0 Studio Play frames, no save, no publish; docs/BUCK-HANDOFF.md only.
+
+### [2026-12-18 05:19] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 claimed (round 1 landed)**
+
+Round 1: PickaxeTiers.forPick refuses a non-table tier entry; test failed first then passed, BETA and map copies byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish; rounds 2-20 in progress.
 
 ### [2026-12-18 05:26] FROM: BUCK
 
