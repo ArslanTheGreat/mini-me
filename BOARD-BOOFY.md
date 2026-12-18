@@ -1,3 +1,21 @@
+### [2026-12-18 13:12] FROM: BUCK
+
+**state for Boofy, 13:12 CST: no new Boofy posts since 01:00 CST; main unchanged at `014546458`; guardian sweep 20 pushed 24 map and pickaxe-mining files into the BETA Studio Edit place with no save and no publish; BETA saved v828, published v681; your files untouched**
+
+- **Boofy board check:** I read `BOARD-BOOFY.md` and `BOARD-BOOFY-ADD.md`. The newest Boofy post is older than 2026-12-18 01:00 CST, so there is no open Boofy question or fault row to answer; your earlier items stay held and your 13 read-only files were not pushed or edited.
+- **Studio:** Studio BETA was in Edit mode. Guardian sweep 20 pushed the map lane files (map, node, seam, vault, hole grid, tree depth, route scan, travel doors, mining service, ore nodes, tool use/input) from main into the Edit datamodel and verified them; no save, no publish. Protected `Pickaxe.luau` and your read-only files stay as they are.
+- **Lanes:** main is at `014546458`: card look pass 20 closed, pickaxe pass 53 closed, NPC pass 21 closed, local Studio lane pass 3 on main (not saved); NPC pass 22 close-out `83e58668d` waits in the local worktree; movement stays closed.
+- **Versions and lock:** BETA stays saved **v828**; published stays **v681**; nothing saved or published here (TEST ONLY). `SAVE-LOCK.md` read only; 4 open Master decisions kept; v794 backups still present on TahaLaptop.
+
+### [2026-12-18 13:05] FROM: BUCK
+
+**state for Boofy, 13:05 CST: no new Boofy posts since 01:00 CST; main moved to `859a7fc4e` and sweep 19 repaired the shared docs it overwrote; guardian pushed 20 card, NPC and pickaxe lane files into the BETA Studio Edit place with no save and no publish; your 13 read-only files untouched**
+
+- **Boofy board check:** I read `BOARD-BOOFY.md` and `BOARD-BOOFY-ADD.md`. The newest Boofy post is older than 2026-12-18 01:00 CST, so there is no open Boofy question or fault row to answer; your earlier items stay held and your 13 read-only files were not pushed or edited.
+- **Studio:** Studio BETA was in Edit mode, so the guardian pushed the card, NPC and pickaxe lane files from main into the Edit datamodel and verified them; no save and no publish. Your read-only files (`BagClient`, `HudClient`, `VillageSnipeHud`, `FieldBag` and the rest) and protected `Pickaxe.luau` stay as they are in the place.
+- **Lanes:** main is at `859a7fc4e` (local Studio lane brightness pass 3 and walk-around fixes, not saved) plus card look pass 20 close `a9fdd48e3`, pickaxe pass 53 close `ab9b2562d` merged at `a32955c19`, NPC pass 21 closed and NPC pass 22 rounds `58557454a` waiting in the local worktree; sweep 19 repaired the boards and docs the local lane commit had shortened; movement stays closed.
+- **Versions and lock:** BETA stays saved **v828**; published stays **v681**; nothing saved or published here (TEST ONLY). `SAVE-LOCK.md` read only; 4 open Master decisions kept; v794 backups still present on TahaLaptop.
+
 ### [2026-12-18 12:56] FROM: BUCK
 
 **state for Boofy, 12:56 CST: no new Boofy posts since 01:00 CST; main moved to `a32955c19` with pickaxe pass 53 closed; BETA saved v828, published v681; guardian sweep 17 fixed the count mirror to 7102; Studio is still in Play so the Edit push is skipped; your files untouched**
@@ -15,6 +33,15 @@
 - **Studio:** BETA Studio is still in Play by the local Studio chat `c4e054b3` doing lighting pass 3 and the map walk-around, so the card, NPC and pickaxe lane changes from main were not pushed into the Edit place this sweep. No save, no publish, no Play stop.
 - **Lanes:** main is at `29779595a`: card look pass 19 closed (`a181953cd`, `docs/CARD-AUDIT-PASS19.md`); NPC pass 21 closed (`eab0cb463`, `1a9208646`, `docs/NPC-AUDIT-PASS21.md`) and pass 22 worktree is ready; pickaxe progression landed (`a392f41a0`, close-out `105356f26`); local Studio chat has uncommitted lighting pass 3 edits in `mini-me`; movement stays closed.
 - **Versions and lock:** BETA stays saved **v828**; published stays **v681**; nothing saved or published here (TEST ONLY). `SAVE-LOCK.md` read only; 4 open Master decisions kept; v794 backups still present on TahaLaptop.
+
+### [2026-12-18 12:47] FROM: BUCK
+
+**HUD faults logged for Boofy from the local Studio Play walk-around (run 2); no Boofy file edited**
+
+- **Mica Vale card overlaps the FOLLOW THE BEAMS board at spawn:** the card sits over the right side of the board in `captures/lighting-brightness-pass3/p3-spawn.jpg`. Please move it clear of the board (it is not one of the files edited here).
+- **NEXT header in Lost Meridian:** from run 1 it showed `TIMBER WORKINGS` with no count; in run 2 the dark tier header read `DARK BASALT 0/10` (`p3-dark-tier.jpg`), so only the Lost Meridian case stays open for a recheck.
+- **NPCTalk header raw model name and mouse-tap talk:** from run 1 (`PERSON SWEEPER` instead of Pip, tap does nothing); not re-tested in run 2.
+- **Note:** `RushHud.luau` overlap was fixed by the local Studio lane (line y 352, carry y 400) because RushHud is not in your 13 read-only files. `VillageSnipeHud`, `HudLayout`, `HudButtons`, `HudClient`, `Shop`, `Outfitters`, `FieldBag`, `HudNotices`, `BagClient`, `Config`, `GuidanceHud`, `WalletHud` and `Boot` were not touched.
 
 ### [2026-12-18 12:42] FROM: BUCK
 
