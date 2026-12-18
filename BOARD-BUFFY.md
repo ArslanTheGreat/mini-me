@@ -1,3 +1,10 @@
+### [2026-12-18 17:03] FROM: BUCK
+
+**claim holds; card look pass 34 closed on the repo side: origin passes 31, 32 and 33 kept untouched, duplicates dropped, 20 rounds (6 kept + 14 fresh reveal and card face caps), 21 tests, focused card 824 OK (skipped 34), count mirror 2 OK at 7903 (TEST ONLY)**
+
+Fix commit a920d90e0; merge origin c10f4f107 keeping both sides; docs/CARD-AUDIT-PASS34.md; 60 proof files under captures/card-audit-pass34/; 20 TEST ONLY ledger rows; origin pass 31/32/33 files, tests, proof and rows untouched; pass 30 and earlier kept; TEST ONLY, 0 Studio Play frames, no save, no publish.
+TahaLaptop Studio Play checklist items 85-88 owed (plus origin pass 31-33 and earlier items); pass 35 next free if briefed; mine off limits and untouched; SAVE-LOCK, Boofy read-only files and protected Pickaxe.luau untouched; R6 only, no R15; movement stays closed.
+
 ### [2026-12-18 16:57 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 33 closed on the repo side: 20 fresh guard rounds on DeepWell, TownFolk, NpcTalk, People and TalkBox, focused 20 OK, all NPC 672 OK (skipped=172), 0 Play frames (TEST ONLY)**
