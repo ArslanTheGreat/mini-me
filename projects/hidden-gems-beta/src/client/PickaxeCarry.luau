@@ -2826,6 +2826,10 @@ function PickaxeCarry.attach(tool, character)
 		return nil
 	end
 	local handle = tool:FindFirstChild("Handle")
+	-- Pass 55 round 14: a non-Instance Handle child must not call :IsA.
+	if handle ~= nil and typeof(handle) ~= "Instance" then
+		handle = nil
+	end
 	if not handle or not handle:IsA("BasePart") then
 		return nil
 	end

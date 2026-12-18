@@ -82,6 +82,10 @@ local impactTimes = {}
 -- one folder for every part this file makes, so cleanup is one destroy
 local function fxFolder(): Folder
 	local folder = workspace:FindFirstChild("HG_Juice")
+	-- Pass 55 round 15: a non-Instance HG_Juice child must not call :IsA.
+	if folder ~= nil and typeof(folder) ~= "Instance" then
+		folder = nil
+	end
 	-- Pass 49 round 08: a same-named child that is not a Folder must not receive the effect pool.
 	if folder and not folder:IsA("Folder") then
 		folder:Destroy()
@@ -247,6 +251,10 @@ local function ensurePool()
 	local slashSegments = poolCount(CONFIG.slashSegments, 7, 16)
 	local sparkCount = poolCount(CONFIG.sparkCount, 12, 24)
 	local folder = fxFolder()
+	-- Pass 55 round 16: a non-table hit pool must not be indexed for its folder.
+	if hitPool ~= nil and type(hitPool) ~= "table" then
+		hitPool = nil
+	end
 	if hitPool and hitPool.folder == folder and poolIntact() then
 		return hitPool
 	end
@@ -675,7 +683,14 @@ local function clearLook()
 				slot.part.CFrame = PARK
 			end
 		end
+		-- Pass 55 round 17: a malformed number list or number slot must not be walked by the look reset.
+		if type(p.numbers) ~= "table" then
+			p.numbers = {}
+		end
 		for _, slot in ipairs(p.numbers) do
+			if type(slot) ~= "table" then
+				continue
+			end
 			if slot.tween then
 				slot.tween:Cancel()
 				slot.tween = nil
@@ -696,7 +711,20 @@ local function clearLook()
 				end
 			end
 		end
+		-- Pass 55 round 18: a malformed slash list or slash slot must not be walked by the look reset.
+		if type(p.slash) ~= "table" then
+			p.slash = {}
+		end
 		for _, slot in ipairs(p.slash or {}) do
+			if type(slot) ~= "table" then
+				continue
+			end
+			if type(slot.tweens) ~= "table" then
+				slot.tweens = {}
+			end
+			if type(slot.parts) ~= "table" then
+				slot.parts = {}
+			end
 			slot.token += 1
 			for _, tween in ipairs(slot.tweens) do
 				pcall(function()
@@ -1934,6 +1962,10 @@ local function floatNumber(at: Vector3, points: number, critical: boolean)
 	end
 	local numberSize = math.clamp(finiteNumber(CONFIG.numberSize, 26), 8, 72)
 	local criticalSize = math.clamp(finiteNumber(CONFIG.criticalSize, 34), 8, 96)
+	-- Pass 55 round 19: a missing number billboard must not be written before the Instance check.
+	if typeof(slot.billboard) ~= "Instance" then
+		return
+	end
 	host.CFrame = CFrame.new(at)
 	slot.billboard.Enabled = true
 	label.TextSize = if critical then criticalSize else numberSize
@@ -3267,10 +3299,17 @@ local function bindJuiceRemotes(folder)
 	close(state.remoteConnections)
 	boundJuiceRemotes = folder
 	local impact = folder:WaitForChild("Impact", 20)
+	-- Pass 55 round 20: non-Instance Impact or CorePop children must not call :IsA.
+	if impact ~= nil and typeof(impact) ~= "Instance" then
+		impact = nil
+	end
 	if impact and impact:IsA("RemoteEvent") then
 		keepRemote(impact.OnClientEvent:Connect(onImpact))
 	end
 	local pop = folder:WaitForChild("CorePop", 20)
+	if pop ~= nil and typeof(pop) ~= "Instance" then
+		pop = nil
+	end
 	if pop and pop:IsA("RemoteEvent") then
 		keepRemote(pop.OnClientEvent:Connect(onCorePop))
 	end

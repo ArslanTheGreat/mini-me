@@ -25,6 +25,10 @@ local DEFAULT_TOOLS = "sack,lantern,spyglass,shield,bandage"
 
 local function retiredFolder()
 	local folder = ServerStorage:FindFirstChild("HG_ToolRetired")
+	-- Pass 55 round 10: a non-Instance retired tool child must not call :IsA.
+	if folder ~= nil and typeof(folder) ~= "Instance" then
+		folder = nil
+	end
 	-- Pass 37 round 6: a same-named child that is not a Folder must not receive retired tools.
 	if folder and not folder:IsA("Folder") then
 		folder:Destroy()
@@ -77,7 +81,14 @@ local function templateKind(name)
 		return nil
 	end
 	local folder = ReplicatedStorage:FindFirstChild("ToolMeshes")
+	-- Pass 55 round 11: non-Instance template children must not be indexed or call :IsA.
+	if folder ~= nil and typeof(folder) ~= "Instance" then
+		folder = nil
+	end
 	local part = folder and folder:FindFirstChild(name)
+	if part ~= nil and typeof(part) ~= "Instance" then
+		part = nil
+	end
 	if part and part:IsA("MeshPart") then
 		return "mesh"
 	end
