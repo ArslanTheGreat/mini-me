@@ -161,12 +161,31 @@ end
 -- The speed multiplier for a pick level. It is a gap factor: the clip length never changes.
 function PickaxeLadder.speedFor(pick: number): number
 	local row = PickaxeLadder.row(pick)
+	-- Pass 47 round 13: a missing row or non-number speed must not be read.
+	if type(row) ~= "table" or type(row.speed) ~= "number" or row.speed ~= row.speed or row.speed <= 0 or math.abs(row.speed) == math.huge then
+		return 1
+	end
+	-- Pass 47 round 14: a non-finite or non-positive MAX_SPEED must fall back.
+	if type(PickaxeLadder.MAX_SPEED) ~= "number" or PickaxeLadder.MAX_SPEED ~= PickaxeLadder.MAX_SPEED or PickaxeLadder.MAX_SPEED <= 0 or math.abs(PickaxeLadder.MAX_SPEED) == math.huge then
+		PickaxeLadder.MAX_SPEED = 1.5
+	end
 	return math.min(PickaxeLadder.MAX_SPEED, row.speed)
 end
 
 -- Seconds between two swings for a pick level, never under the floor, so the strikes never overlap.
 function PickaxeLadder.gapFor(pick: number): number
 	local row = PickaxeLadder.row(pick)
+	-- Pass 47 round 15: a missing row or non-positive speed must not divide.
+	if type(row) ~= "table" or type(row.speed) ~= "number" or row.speed ~= row.speed or row.speed <= 0 or math.abs(row.speed) == math.huge then
+		return PickaxeLadder.GAP_BASE
+	end
+	-- Pass 47 round 16: non-finite or non-positive gap bounds must fall back.
+	if type(PickaxeLadder.GAP_BASE) ~= "number" or PickaxeLadder.GAP_BASE ~= PickaxeLadder.GAP_BASE or PickaxeLadder.GAP_BASE <= 0 or math.abs(PickaxeLadder.GAP_BASE) == math.huge then
+		PickaxeLadder.GAP_BASE = 0.900
+	end
+	if type(PickaxeLadder.GAP_MIN) ~= "number" or PickaxeLadder.GAP_MIN ~= PickaxeLadder.GAP_MIN or PickaxeLadder.GAP_MIN <= 0 or math.abs(PickaxeLadder.GAP_MIN) == math.huge then
+		PickaxeLadder.GAP_MIN = 0.70
+	end
 	local raw = PickaxeLadder.GAP_BASE / math.max(0.01, row.speed)
 	local gap = math.floor(raw * 1000 + 0.5) / 1000
 	return math.max(PickaxeLadder.GAP_MIN, math.min(PickaxeLadder.GAP_BASE, gap))

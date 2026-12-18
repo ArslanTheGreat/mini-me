@@ -14,6 +14,10 @@ local Seams = {}
 -- The point on a box closest to `at`, clamped to the box. The engine's `CFrame * Vector3` raises in this
 -- Studio build, so the point is taken in the box's own space and brought back with `PointToWorldSpace`.
 function Seams.closestOnBox(box: CFrame, size: Vector3, at: Vector3): Vector3
+	-- Pass 47 round 20: non-CFrame box or non-Vector3 size/point must not be used.
+	if typeof(box) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(at) ~= "Vector3" then
+		return if typeof(at) == "Vector3" then at else Vector3.zero
+	end
 	local localPoint = box:PointToObjectSpace(at)
 	local half = size * 0.5
 	local clamped = Vector3.new(

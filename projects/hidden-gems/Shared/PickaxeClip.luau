@@ -206,6 +206,13 @@ PickaxeClip.R6_ROOT = "RootJoint"
 -- PASS 332: `twist` is the clip's torso twist (`Waist`), applied on `RootJoint` as yaw beside the capped
 -- pitch; `wrist` comes from `WRIST_DEG`. `elbow`, `wrist` and `twist` follow the clip in the sample.
 local function wristOf(key)
+	-- Pass 47 round 11: a non-table WRIST_DEG or key must not be indexed.
+	if type(PickaxeClip.WRIST_DEG) ~= "table" or type(key) ~= "table" then
+		return 0
+	end
+	if type(key.frame) ~= "number" then
+		return 0
+	end
 	return PickaxeClip.WRIST_DEG[key.frame] or 0
 end
 
@@ -283,12 +290,20 @@ local function sampleR6Keys(keys, time: number)
 end
 
 function PickaxeClip.sampleR6(time: number)
+	-- Pass 47 round 08: a non-table or empty KEYS must not be counted or indexed.
+	if type(PickaxeClip.KEYS) ~= "table" or #PickaxeClip.KEYS < 1 then
+		return { ["frame"] = 0, pitch = 0, roll = 0, rootPitch = 0, twist = 0, shoulder = 0, elbow = 0, wrist = 0, waist = 0 }
+	end
 	return sampleR6Keys(PickaxeClip.KEYS, time)
 end
 
 -- The same R6 sample for one of the three pattern swings: 1 straight down, 2 left diagonal, 3 right diagonal.
 function PickaxeClip.sampleStrikeR6(stage: number, time: number)
 	local row = PickaxeClip.strike(stage)
+	-- Pass 47 round 09: a missing strike row or key list must not be sampled.
+	if type(row) ~= "table" or type(row.keys) ~= "table" or #row.keys < 1 then
+		return { ["frame"] = 0, pitch = 0, roll = 0, rootPitch = 0, twist = 0, shoulder = 0, elbow = 0, wrist = 0, waist = 0 }
+	end
 	return sampleR6Keys(row.keys, time)
 end
 
@@ -316,6 +331,10 @@ local function normalizeStage(stage): number
 	if n == math.huge then
 		n = 1
 	end
+	-- Pass 47 round 12: a non-table or empty STRIKES must not be counted.
+	if type(PickaxeClip.STRIKES) ~= "table" or #PickaxeClip.STRIKES < 1 then
+		return 1
+	end
 	return math.clamp(math.floor(n), 1, #PickaxeClip.STRIKES)
 end
 
@@ -327,6 +346,14 @@ end
 -- The next stage after `stage`: 1 -> 2 -> 3 -> 1, so the fourth click is straight down again.
 function PickaxeClip.nextStage(stage: number)
 	local n = normalizeStage(stage)
+	-- Pass 47 round 10: a non-table PATTERN_NEXT must not be indexed.
+	if type(PickaxeClip.PATTERN_NEXT) ~= "table" then
+		return 1
+	end
+	local nextStage = PickaxeClip.PATTERN_NEXT[n]
+	if type(nextStage) ~= "number" or nextStage < 1 then
+		return 1
+	end
 	return PickaxeClip.PATTERN_NEXT[n]
 end
 
