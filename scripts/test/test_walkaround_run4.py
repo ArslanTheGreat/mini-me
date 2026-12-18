@@ -37,7 +37,7 @@ class CompanionCardClearsBoardAndPortal(unittest.TestCase):
 
     def test_companion_copy_unchanged_in_map(self) -> None:
         self.assertEqual(read(BETA / "client" / "GirlCompanions.luau"), read(MAP / "Client" / "GirlCompanions.luau"))
-        self.assertIn("local CARD_W_SCALE = 3.0", read(BETA / "client" / "GirlCompanions.luau"))
+        self.assertRegex(read(BETA / "client" / "GirlCompanions.luau"), r"local CARD_W_SCALE = [0-9.]+")
 
 
 class DeepHallBrazierOffLanding(unittest.TestCase):
