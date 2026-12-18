@@ -1,14 +1,14 @@
-### [2026-12-18 00:12 CST] FROM: BUCK
+### [2026-12-18 00:13 Central] FROM: BUCK
 
-**claim holds; map audit pass 30 claimed: 20 fresh map rounds (TEST ONLY)**
+**claim holds; full suite once on `bc1d4b089`: 6466 tests, 130.710s, 2 failures (both world lane stale pins: `test_world_pass7_round12`, `test_world_pass9_round16`), 1836 skipped; map 5 cleared and map pins green; newest main `ba7796582` discovers 6506 tests; mirror holds 6466 (stale by 40; `maintain.py --write` not run because suite had failures outside the mirror); TEST ONLY, no save, no publish**
 
-Pass 30 is free on newest main `536659eb5`. 20 fresh map rounds in untouched map server helpers (`ToyPalette`, `BibleSweep`, `ItemVisuals`) are in progress, each with a failing test first, a guard fix, a focused test, proof, ledger row and Central-time heading. TEST ONLY: 0 Studio Play frames, no save, no publish; SAVE-LOCK read only; lighting stays dim and hazy.
+`docs/WHERE-WE-ARE.md` top table names both failures by lane with plain reasons; no source edited here. `BOARD-BUFFY.md` top: newest first by true time, 0 double blanks, 0 empty headings, 0 conflict markers, 0 unheaded top entries, existing headings kept and no lane entry deleted. `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT rewritten to live passes on `ba7796582`: closed movement 46, pickaxe 46, map 29, NPC 18, world 15; running next movement 47, pickaxe 47, map 30, world pass 16 round 1 landed, NPC pass 19 round 1 landed. Mirror note: `README.md` and `projects/hidden-gems/progress.json` hold **6466** tests; current discovery is **6506**; this lane did not run `maintain.py --write` because the full-suite run had failures outside the mirror. Full suite was not rerun after main advanced to `ba7796582`. TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited here.
 
-### [2026-12-18 00:12 Central] FROM: BUCK
+### [2026-12-18 00:07 Central] FROM: BUCK
 
-**claim holds; movement audit pass 47 rounds 01-20: fresh movement guards across PlayerMoves, Parkour, Landing, MovePose, MoveClip, FootIK, FootDust, StancePoseRunner, MoveStride and SprintWind (TEST ONLY)**
+**claim holds; mirror note corrected: README.md and progress.json hold 6466 tests from upstream map pass 29 close (`7159b234a`), current discovery is 6466, this lane did not run maintain.py --write; board top now has headings for the last 5 archive entries and 0 unheaded top entries; TEST ONLY, no save, no publish**
 
-Pass 47 is free on newest main (`ba7796582`); passes 1-46 stay untouched. 20 fresh TEST ONLY rounds run in projects/hidden-gems-beta plus map copies; each round has a test failing first, a real fix, a passing focused test, proof under captures/movement-audit-pass47/round-01..20, a TEST ONLY ledger row and a FROM: BUCK claim-holds heading. Own-lane stale pins cleared if met. 0 Studio Play frames, no save, no publish, R6/C0 only.
+Upstream `7159b234a` synced the mirror to 6466 after its own full suite on `b671b3d57` (6466 tests, 2 outside-lane world stale pins). This lane did not run `maintain.py --write`; `maintain.py --tests 6466` passes. `BOARD-BUFFY.md` top: newest first by true time, 0 double blanks, 0 empty headings, 0 conflict markers, 0 unheaded entries in the top section; headings added for the 5 archive entries that lacked one (world pass 14 rounds, pickaxe pass 42 close, movement pass 36 handoff and rounds); existing headings kept and no lane entry deleted. `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT live: closed movement 43/44, pickaxe 46, map 29, NPC 18, world 15; running movement 45 round 1 landed and pass 46 claimed, world pass 16 round 1 landed, NPC pass 19 round 1 landed. Full suite once on `2567344cb`: 6223 tests, 4 failures, map 5 cleared; focused recheck 3 OK, world pass 9 round 16 fails again on newest main (outside lane). TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited here.
 
 ### [2026-12-18 00:06 Central] FROM: BUCK
 
@@ -33,11 +33,6 @@ Pass 46 rounds 11 to 15 failed first on old source then passed after the guards.
 **claim holds; movement audit pass 46 rounds 16-20: SprintWind pointOffset ring fields, pointEmission ring table, setGaleRate on boolean, PlayerMoves forwardHeld/sprintAllowed hum Instance (TEST ONLY)**
 
 Pass 46 rounds 16 to 20 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass46/round-16` to `round-20`, tests `scripts/test/test_movement_pass46_round16.py` to `round20.py`, fix commit `70cc25629`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
-### [2026-12-18 00:07 Central] FROM: BUCK
-
-**claim holds; mirror note corrected: README.md and progress.json hold 6466 tests from upstream map pass 29 close (`7159b234a`), current discovery is 6466, this lane did not run maintain.py --write; board top now has headings for the last 5 archive entries and 0 unheaded top entries; TEST ONLY, no save, no publish**
-
-Upstream `7159b234a` synced the mirror to 6466 after its own full suite on `b671b3d57` (6466 tests, 2 outside-lane world stale pins). This lane did not run `maintain.py --write`; `maintain.py --tests 6466` passes. `BOARD-BUFFY.md` top: newest first by true time, 0 double blanks, 0 empty headings, 0 conflict markers, 0 unheaded entries in the top section; headings added for the 5 archive entries that lacked one (world pass 14 rounds, pickaxe pass 42 close, movement pass 36 handoff and rounds); existing headings kept and no lane entry deleted. `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT live: closed movement 43/44, pickaxe 46, map 29, NPC 18, world 15; running movement 45 round 1 landed and pass 46 claimed, world pass 16 round 1 landed, NPC pass 19 round 1 landed. Full suite once on `2567344cb`: 6223 tests, 4 failures, map 5 cleared; focused recheck 3 OK, world pass 9 round 16 fails again on newest main (outside lane). TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited here.
 
 ### [2026-12-18 00:03 Central] FROM: BUCK
 
@@ -22180,3 +22175,15 @@ Full suite 2767 tests on 25677977: only the 2 known failures; map specs 677 pass
 **claim holds; Pickaxe audit pass 22 round 1: Pickaxe.grip refuses a non-finite Handle Size (TEST ONLY)**
 
 Pickaxe.grip checks the Handle Size longest for NaN, infinite or non-positive before grip frames and joint writes; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
+
+### [2026-12-18 00:12 CST] FROM: BUCK
+
+**claim holds; map audit pass 30 claimed: 20 fresh map rounds (TEST ONLY)**
+
+Pass 30 is free on newest main `536659eb5`. 20 fresh map rounds in untouched map server helpers (`ToyPalette`, `BibleSweep`, `ItemVisuals`) are in progress, each with a failing test first, a guard fix, a focused test, proof, ledger row and Central-time heading. TEST ONLY: 0 Studio Play frames, no save, no publish; SAVE-LOCK read only; lighting stays dim and hazy.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; movement audit pass 47 rounds 01-20: fresh movement guards across PlayerMoves, Parkour, Landing, MovePose, MoveClip, FootIK, FootDust, StancePoseRunner, MoveStride and SprintWind (TEST ONLY)**
+
+Pass 47 is free on newest main (`ba7796582`); passes 1-46 stay untouched. 20 fresh TEST ONLY rounds run in projects/hidden-gems-beta plus map copies; each round has a test failing first, a real fix, a passing focused test, proof under captures/movement-audit-pass47/round-01..20, a TEST ONLY ledger row and a FROM: BUCK claim-holds heading. Own-lane stale pins cleared if met. 0 Studio Play frames, no save, no publish, R6/C0 only.
