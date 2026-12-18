@@ -178,6 +178,11 @@ function Parkour.canClimb(wall): boolean
 	if not C.on or type(wall) ~= "table" then
 		return false
 	end
+	local n = wall.normal
+	if type(n) ~= "table" then return false end
+	local nx, ny, nz = tonumber(n.x) or 0, tonumber(n.y) or 0, tonumber(n.z) or 0
+	if nx ~= nx or ny ~= ny or nz ~= nz or math.abs(nx) == math.huge or math.abs(ny) == math.huge or math.abs(nz) == math.huge then return false end
+	if nx * nx + ny * ny + nz * nz < 1e-12 then return false end
 	local distance = tonumber(wall.distance)
 	if distance == nil or distance < 0 or distance > C.reach + 1e-6 then
 		return false
