@@ -1,5 +1,12 @@
 ### [2026-12-18 14:36] FROM: BUCK
 
+**claim holds; card look pass 25 round 17: Reveal chip top rail (TEST ONLY)**
+
+Fault: The reveal chip had a rounded stroke but no quiet inner rail at the top, so the chip face read plain next to the finished frames. Fix: Add a static Reveal chip top rail inside revealChip at 8 px left inset, 2 px down, size width - 16 x 1, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 40.
+Test `scripts/test/test_card_pass25_round17.py` failed first then passed; focused card suite Ran 629 tests OK (skipped=34); count mirror 2 OK at 7349; BETA and map copies byte-identical; fix commit `abf08503d`.
+
+### [2026-12-18 14:36] FROM: BUCK
+
 **claim holds; card look pass 25 round 16: Reveal name plate rail right (TEST ONLY)**
 
 Fault: The reveal name plate had top and bottom inner rails but no side rail at the right, so the name field read open inside the frame. Fix: Add a static Reveal name plate rail right inside cinemaNamePlate at 3 px from the right, 3 px down, size 1 x height - 6, Color3.fromRGB(186, 176, 158) at 0.75, ZIndex 40.
