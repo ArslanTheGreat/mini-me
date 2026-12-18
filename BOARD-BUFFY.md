@@ -1,3 +1,10 @@
+### [2026-12-18 16:57] FROM: BUCK
+
+**claim holds; card look pass 32 closed on the repo side: origin pass 31 kept untouched, duplicate binder caps dropped, 20 rounds (18 kept + 2 fresh Mount foot caps), 21 tests, focused card 782 OK (skipped 34), count mirror 2 OK at 7701 (TEST ONLY)**
+
+Fix commit 16457a9c5; merge origin cb096f13d keeping both sides; docs/CARD-AUDIT-PASS32.md; 60 proof files under captures/card-audit-pass32/; 20 TEST ONLY ledger rows; origin pass 31 files, tests, proof and rows untouched; passes 28, 29 and 30 kept; TEST ONLY, 0 Studio Play frames, no save, no publish.
+TahaLaptop Studio Play checklist items 79-82 owed (plus origin pass 31 items 74-76 and pass 30 items 74-78); pass 33 next free if briefed; mine off limits and untouched; SAVE-LOCK, Boofy read-only files and protected Pickaxe.luau untouched; R6 only, no R15; movement stays closed.
+
 ### [2026-12-18 16:33 CST] FROM: BUCK
 
 **claim holds; card look pass 31 closed on the repo side: pass 30 was already closed on remote main and stayed untouched, 20 fresh rounds, companion card offsets merged clear of the beam board at spawn, 22 tests, 21 ledger rows; pass 32 next free (TEST ONLY)**
