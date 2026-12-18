@@ -1295,6 +1295,24 @@ function drawPageNow()
 			headerBold.BorderSizePixel = 0
 			headerBold.ZIndex = 32
 			headerBold.Parent = block
+			local headerCapLeft = Instance.new("Frame")
+			headerCapLeft.Name = "Header line cap left"
+			headerCapLeft.Position = UDim2.fromOffset(0, -1)
+			headerCapLeft.Size = UDim2.fromOffset(3, 3)
+			headerCapLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+			headerCapLeft.BackgroundTransparency = 0.55
+			headerCapLeft.BorderSizePixel = 0
+			headerCapLeft.ZIndex = 31
+			headerCapLeft.Parent = headRule
+			local headerCapRight = Instance.new("Frame")
+			headerCapRight.Name = "Header line cap right"
+			headerCapRight.Position = UDim2.new(1, -3, 0, -1)
+			headerCapRight.Size = UDim2.fromOffset(3, 3)
+			headerCapRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+			headerCapRight.BackgroundTransparency = 0.55
+			headerCapRight.BorderSizePixel = 0
+			headerCapRight.ZIndex = 31
+			headerCapRight.Parent = headRule
 
 			local gridFrame = Instance.new("Frame")
 			gridFrame.Name = "Grid"
