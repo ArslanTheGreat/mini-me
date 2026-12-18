@@ -126,3 +126,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass23_round15.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7264; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 16 - Reveal mount foot line
+
+- **Fault / gap:** The reveal mount had a bold foot band but no quiet inner foot line above it, so the bottom edge read thick against the card.
+- **Fix:** Add a static 1 px stone Reveal mount foot line inside cinemaMount at 4 px insets, Color3.fromRGB(186, 176, 158) at 0.75, ZIndex 40. Fix commit `27e0bc5d6`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass23/round-16/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass23_round16.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7265; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+

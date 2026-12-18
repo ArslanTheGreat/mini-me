@@ -1,3 +1,10 @@
+### [2026-12-18 13:56] FROM: BUCK
+
+**claim holds; card look pass 23 round 16: Reveal mount foot line (TEST ONLY)**
+
+Add a static 1 px stone Reveal mount foot line inside cinemaMount at 4 px insets, Color3.fromRGB(186, 176, 158) at 0.75, ZIndex 40. Fix commit `27e0bc5d6`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7265; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 13:55] FROM: BUCK
 
 **claim holds; card look pass 23 round 15: Mount side foot right (TEST ONLY)**
