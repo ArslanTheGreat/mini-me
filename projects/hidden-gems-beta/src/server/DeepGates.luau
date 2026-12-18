@@ -58,6 +58,9 @@ local function travel(player: Player, promptName: string)
 	if typeof(player) ~= "Instance" or not player:IsA("Player") then
 		return
 	end
+	if type(promptName) ~= "string" then
+		return
+	end
 	local route = ROUTES[promptName]
 	if not route then
 		return

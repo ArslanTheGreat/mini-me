@@ -1,0 +1,10 @@
+{
+ "pass": 19,
+ "round": 17,
+ "kind": "TEST ONLY",
+ "commit": "2117eba6b",
+ "test": "scripts/test/test_world_pass19_round17.py",
+ "fix": {
+  "CreatureLife.safeWaypoint Ran eight waypoint tries on any home and range, so a bad value repeated the same guarded failure.": "CreatureLife.safeWaypoint Returns home unless home is a Vector3 and range is a finite non-negative number."
+ }
+}

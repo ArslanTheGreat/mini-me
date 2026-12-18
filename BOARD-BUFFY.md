@@ -12,6 +12,19 @@ TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-o
 Fix commit for pass 33; 21 pass 33 tests; focused card suite 803 OK (skipped=34); 3 BETA/map pairs byte-identical; proof, ledger rows, close doc and queue follow.
 TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched.
 
+### [2026-12-18 16:47 CST] FROM: BUCK
+
+**claim holds; world pass 19 closed on the repo side with 20 fresh TEST ONLY rounds in 9 world modules**
+
+Focus pass 19: 20 OK after 20 failures on old source. World suite 445 tests and map suite 1441 tests show only pre-existing outside-lane stale pins.
+Proof in captures/world-audit-pass19/round-01..20; 20 ledger rows (TEST ONLY); docs/WORLD-AUDIT-PASS19.md; world pass 20 is next free.
+
+### [2026-12-18 16:43 CST] FROM: BUCK
+
+**claim holds; world pass 19 claimed on newest main for 20 fresh TEST ONLY world rounds**
+
+World pass 18 is closed, so pass 19 is the next free world pass; no closed pass is touched.
+Scope: world-side modules only (RusticFinish, RusticLook, WorldPaint, Clutter, GreatTreeRoute, CreatureLife, DeepGates, CuttingHouse, Zones); TEST ONLY, no save, no publish, no mine interior work.
 ### [2026-12-18 16:43 CST] FROM: BUCK
 
 **claim holds; card look pass 32 closed on the repo side: 20 fresh rounds, finish caps and rails across face, page, binder, detail, reveal and companion, 21 tests, 20 ledger rows; pass 33 next free (TEST ONLY)**
@@ -781,7 +794,7 @@ TEST ONLY, 0 Studio Play frames; fix de861468b; focused card Ran 652 tests OK (s
 
 **claim holds; card look pass 26 round 18: Detail title plate rail right**
 
-TEST ONLY, 0 Studio Play frames; fix 4336846ff; focused card Ran 651 tests OK (skipped=34); count mirror 2 OK at 7421.
+TEST ONLY, 0 Studio Play frames; fix 4356846ff; focused card Ran 651 tests OK (skipped=34); count mirror 2 OK at 7421.
 
 ### [2026-12-18 14:59] FROM: BUCK
 
@@ -7189,7 +7202,7 @@ Focused pass 12 20 OK; full suite 5724 tests with 8 failures outside pass 12; 0 
 
 **claim holds; fix 8 stale pins in older tests; count mirror stays at origin's latest while outside-lane failures remain on newest main (TEST ONLY)**
 
-Pins updated only, each naming its source commit: PhysicalMining Config.nodes (a3bbe152) in test_core_chance and test_node_reconciliation, MineLife bats root (8bd2b497) in test_verdant_roots, Guidance boardPad padZ (994edb35) in test_world_pass6_round11, plus DayCycle (34dbf0ae), UltimateBar (85030c26), PhotoHelper (4e143368) and FindGround (cd45ec1b) in test_lighting_writers, test_world_pass1_round7, test_world_pass2_round7 and test_world_pass7_round14.
+Pins updated only, each naming its source commit: PhysicalMining Config.nodes (a3bbe152) in test_core_chance and test_node_reconciliation, MineLife bats root (8bd2b497) in test_verdant_roots, Guidance boardPad padZ (994edb35) in test_world_pass6_round11, plus DayCycle (34dbf0ae), UltimateBar (85030c26), PhotoHelper (4e143568) and FindGround (cd45ec1b) in test_lighting_writers, test_world_pass1_round7, test_world_pass2_round7 and test_world_pass7_round14.
 
 On the pre-rebase main this commit made the suite green at 5687 tests and maintain.py --check passed. After rebasing onto newest main (5801 tests) 6 new failures come from later lanes: test_verdant_roots critter loop (pickaxe pass 39), test_world_pass11_round15 MoodLight and test_world_pass11_round19 WorldPaint (world pass 12), test_world_pass3_round7 and test_world_pass5_round14 Guidance (NPC pass 14), test_world_pass6_round6 VillageCavern (map pass 23), plus 2 count-mirror tests; mirror stays at origin's latest count, maintain.py --check exits 1; TEST ONLY, no source touched, no save, no publish.
 

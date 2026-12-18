@@ -65,6 +65,7 @@ local DOME_NAMES = { MapDome = true, MuseumDome = true, ArchiveDome = true, Vaul
 local function cap(pos, radius, s)
 	if typeof(pos) ~= "Vector3" or type(radius) ~= "number" or type(s) ~= "number"
 		or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z
+		or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge
 		or radius ~= radius or s ~= s or math.abs(radius) == math.huge or math.abs(s) == math.huge then
 		return
 	end
