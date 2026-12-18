@@ -30,7 +30,7 @@ class T(unittest.TestCase):
         self.assertEqual(art_body.count("TextScaled = true"), 1)
         self.assertEqual(art_body.count("corner.CornerRadius = UDim.new(0, CardArt.RADIUS)"), 2)
         self.assertEqual(cards_body.count("Color3.fromRGB(186, 146, 84)"), 0)
-        self.assertEqual(comp_body.count("local cardsOn = false"), 1)
+        self.assertEqual(comp_body.count("local cardsOn = true"), 1)
         all_body = art_body + cards_body + comp_body
         for token in ['Facts plate rail left', 'Facts plate rail right', 'Heritage plate rail left', 'Heritage plate rail right', 'Page pill rail left', 'Page pill rail right', 'Page rank corner top left', 'Page rank corner top right', 'Page rank corner bottom left', 'Page rank corner bottom right', 'Page stat corner bottom left', 'Page stat corner bottom right', 'Bond line plate rail left', 'Bond line plate rail right', 'Detail rule cap left', 'Detail rule cap right', 'Detail rule bold cap left', 'Detail rule bold cap right', 'Reveal chip side rail right', '-- pass 27: clean control bytes before the fallback chip id visible check']:
             self.assertIn(token, all_body, token)

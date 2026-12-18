@@ -60,7 +60,7 @@ class CardPass14Round20(unittest.TestCase):
                       'b.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)',
                       '"Detail mount left"', '"Detail mount right"',
                       '"Reveal mount left"', '"Back drop corner"', '"Back frame corner"',
-                      '"Reveal mount right"', 'local cardsOn = false'):
+                      '"Reveal mount right"', 'local cardsOn = true'):
             self.assertIn(token, all_body, token)
         for n in range(1, 21):
             self.assertTrue((TESTS / f"test_card_pass14_round{n:02d}.py").exists(), n)

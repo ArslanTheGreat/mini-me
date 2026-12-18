@@ -33,7 +33,7 @@ class CardPass1Round13(unittest.TestCase):
 
     def test_toggle_draw_path_and_loop_guard_stay(self) -> None:
         body = src()
-        self.assertIn("local cardsOn = false", body, "the floating card starts hidden; B shows it")
+        self.assertIn("local cardsOn = true", body, "the floating card starts shown; B hides it")
         self.assertIn("Enum.KeyCode.B", body)
         self.assertEqual(body.count("CardArt.draw(holder"), 1, "one draw path for the floating card")
         self.assertIn("local show = cardsOn and not overlayOpen()", body)

@@ -131,6 +131,29 @@ Test `scripts/test/test_npc_pass27_round19.py` failed first then passed; BETA fi
 **claim holds; NPC audit pass 27 round 20: DeepWell.start guards the PlayerAdded and PlayerRemoving connections inside pcall (TEST ONLY)**
 
 Test `scripts/test/test_npc_pass27_round20.py` failed first then passed; BETA fix: DeepWell.start wraps the PlayerAdded and PlayerRemoving connections inside pcall. Map copy matches; proof `captures/npc-audit-pass27/round-20/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+### [2026-12-18 15:05] FROM: BUCK
+
+**claim holds; guardian sweep 27 addendum: remote main moved during the sweep to card look pass 25 + 26, card companion default on, NPC pass 26, pickaxe feel pass 60, Hollow Lanterns rounds 16/17 and Lost Meridian round 13/14, final main `1fbee2080`; merged both sides with all origin entries restored (0 missing, 0 duplicates), final count mirror 7481, pushed newer card/NPC/pickaxe files into BETA Studio Edit while Studio stayed in Play with byte verify, no stop, no save and no publish (TEST ONLY)**
+
+- **Final main merged (`1fbee2080`):** card look pass 25/26 and card companion default on (`CardArt`, `GirlCardsClient`, `GirlCompanions`); NPC pass 25/26 (`TalkBox`, `NpcTalk`, `People`, `TownFolk`, `DeepWell`); pickaxe feel passes 57/58/59/60 (`PickaxeCarry`, `PickaxeJuice`, `PickaxeJuiceClient`); Hollow Lanterns rounds 16/17 (place 107283362385679 only); Lost Meridian rounds 13/14 (place 86033568702773 only; `SAVE-LOCK.md` set to PARTNER (Buffy), left unedited by this sweep); docs `PICKAXE-SHAPE.md`. No lane work undone; UTC headings from other lanes on `BOARD-BOOFY.md` left untouched.
+- **Union clean:** `BOARD-BUFFY.md` 3259 blocks, `BOARD-BOOFY.md` 226 blocks, `docs/BUCK-HANDOFF.md` 455 unique sections, `docs/WHERE-WE-ARE.md` 431 unique sections, `docs/PROOF-LEDGER.md` 4032 rows (4028 TEST ONLY), 0 duplicates, 0 origin blocks or sections missing; `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`; mirror final 7481, `test_count_mirror` 2 OK.
+- **Studio Edit pushes (Studio stayed in Play before and after; no stop, no save, no publish; every file byte-verified):** final Edit state holds card pass 26 / card companion default on `CardArt`, `GirlCardsClient`, `GirlCompanions`, NPC pass 26 `TalkBox`, `NpcTalk`, `People`, `TownFolk`, `DeepWell`, and pickaxe pass 60 `PickaxeCarry`, `PickaxeJuiceClient`, `PickaxeJuice`; all BETA/map pairs byte-identical. BETA stays saved v828, published v681.
+- **Checks:** focused NPC pass 26 `Ran 20 tests OK`; card pass 25 `Ran 21 tests OK`; board tests `Ran 26 tests OK (skipped=12)`; count mirror OK. The pass 58/59/60 base hash tests fail on this Windows checkout only because `core.autocrlf=true` gives CRLF working files; the pinned hashes match the git blobs at HEAD, so source is unchanged. `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement source and map copies untouched. Worktrees pass 21-26 clean; pass 26 is now on main. v794 backups verified (8 entries).
+- **Owner look in Play:** start a fresh Play session to load the Edit writes. Look at the floating shoulder card on by default (card companion), card look passes 25/26 (frames, rails, name plates, chips, size guards), pickaxe feel passes 58/59/60 (rest breathe/dip/tip/drift/pulse/head, slash rim heat/bend/center width/crest, star tilt/dust/spark/core-ring white/frame warm, weak spot shine, break sound/dust/shade collapse), and NPC passes 25/26 on `TalkBox`, `NpcTalk`, `People`, `TownFolk`, `DeepWell` (talk, prompts, no Output errors).
+
+### [2026-12-18 14:57] FROM: BUCK
+
+**claim holds; guardian sweep 27: main moved to `2a90b8958` (pickaxe feel passes 57/58/59, NPC pass 25, Hollow Lanterns map audit round 16), count mirror 7332 -> 7382, boards/docs/ledger clean, pushed 8 pickaxe/NPC files into BETA Studio Edit while Studio stayed in Play with byte verify, mini-me synced to main with c4e054b3 edits intact, no stop, no save and no publish (TEST ONLY)**
+
+- **First pass:** mirror fixed 7332 -> 7382 (`test_count_mirror` 2 OK); boards/docs/ledger clean; pushed 8 changed files (`PickaxeCarry`, `PickaxeJuiceClient`, `PickaxeJuice`, `TalkBox`, `NpcTalk`, `People`, `TownFolk`, `DeepWell`) into BETA Studio Edit while Studio stayed in Play, byte-verified, no stop, no save, no publish; local `mini-me` fast-forwarded `b3c152ba7` -> `2a90b8958` with active `c4e054b3` edits intact; v794 backups verified (8 entries). Later main moves superseded the counts and pushes above; see the addendum.
+
+### [2026-12-18 15:21] FROM: BUCK
+
+**claim holds; priority fix: floating shoulder card shows in normal play, GirlCompanions cardsOn true in BETA and map; B toggle and overlay hide rule kept**
+
+TEST ONLY, 0 Studio Play frames; fix 045a84b71; 21 stale false pins updated, new failing-first default-on test, focused card 676 OK, count mirror 2 OK at 7481.
+Guardian must push GirlCompanions.luau into Studio Edit and verify bytes; TahaLaptop Play check owed; no save, no publish.
+
 ### [2026-12-18 15:17] FROM: BUCK
 
 **claim holds; card look pass 27 closed on the repo side: 20 fresh rounds, 21 tests, 60 proof files, 20 ledger rows; pass 28 next free**
@@ -267,6 +290,7 @@ TEST ONLY, 0 Studio Play frames; fix 0b122d8dc; focused card Ran 655 tests OK (s
 - **Minimal fix (no protected source edit):** (A) guardian read-only Edit probe of `ReplicatedStorage.ToolMeshes` children and `Shared` script bytes; (B) guardian pushes main content of `shared/Pickaxe.luau` (18367 bytes, `153f021c...`) and `shared/Tools.luau` (20629 bytes, `9fd4a447...`) into BETA Studio Edit and byte-verifies, confirming `PickaxeTiers`/`PickaxeLadder`/`ToolOwn` match main; no save, no publish; (C) if absent or not a MeshPart, place `ToolMeshes.starter` by hand from `rbxassetid://135832411190704` (Model `90558398660798`), anchored non-colliding, head -X, plus optionally the four owned templates for higher tiers; (D) fresh Play should print `[Pick] Wood Pickaxe: mesh template ReplicatedStorage.ToolMeshes.starter` and show `HandleKind=mesh`, `Handle` a MeshPart near `3.300 x 0.285 x 2.225`: curved steel head, honey-wood handle, leather grip, thin gold ring.
 - **Tier fields and tests:** all eight tier `template`/`mesh`/`meshPart` fields are valid (`wood/stone -> starter`, `copper/iron -> steel`, `gold/crystal -> titanium`, `obsidian -> obsidian`, `uranium -> void`), ids in ASSET-IDS and GLBs exist; only `starter` is recorded as placed, the other four templates are not placed yet. `test_pickaxe_tier_templates`, `test_pickaxe_assets`, `test_r6_audit_round11` -> `Ran 48 tests OK`.
 - **Safety:** `docs/PICKAXE-SHAPE.md` holds the full evidence, probe snippet and Play checklist. TEST ONLY, 0 Studio Play frames; no save, no publish; protected `Pickaxe.luau` source untouched (`sha256 153f021c...`, 18367 bytes); BETA/map copies identical; `SAVE-LOCK.md`, Boofy's 13 read-only files and movement untouched; feel pass 61 held.
+
 ### [2026-12-18 15:05] FROM: BUCK
 
 **claim holds; card look pass 26 closed on the repo side: 20 fresh rounds, 21 tests, 60 proof files, 20 ledger rows; pass 27 next free**
@@ -393,6 +417,7 @@ TEST ONLY, 0 Studio Play frames; fix 8de435fd9; focused card Ran 635 tests OK (s
 **claim holds; card look pass 26 round 01: Rank badge back corner left**
 
 TEST ONLY, 0 Studio Play frames; fix 50e54181c; focused card Ran 634 tests OK (skipped=34); count mirror 2 OK at 7404.
+
 ### [2026-12-18 14:55] FROM: BUCK
 
 **claim holds; pickaxe feel pass 60 closed on the repo side after known-good base check: shoulder rest pulse/push/lift/side/head, slash crest/rise/tail heat, weak spot shine, break dust and shade collapse (TEST ONLY)**
@@ -403,6 +428,7 @@ TEST ONLY, 0 Studio Play frames; fix 50e54181c; focused card Ran 634 tests OK (s
 - **Research:** The Forge Critical Mining weak spot (white glowing spot or shiny crack, active-mining only, random relocation, ~2x damage, Dragon Head example) and Mytheria rock-break feel (about three-frame dust, 0.2 s shadow collapse height then width, hit and break sound together, separate text lanes), added to `docs/PICKAXE-FEEL-RESEARCH.md`.
 - **Queued work:** guardian sweep picked up pass 57, 58 and 59 at 14:50 CST; pass 60 files next sweep; TahaLaptop fresh Play checklists for passes 57-60 in `docs/PICKAXE-FEEL.md`; pass 61 only if briefed after Play check.
 - **Safety:** TEST ONLY, 0 Studio Play frames; real Studio Play proof still owed on TahaLaptop; R6 rows 7 and 10 stay OPEN; `SAVE-LOCK.md` read only; Boofy's 13 read-only files and protected `Pickaxe.luau` untouched; movement stays closed.
+
 ### [2026-12-18 14:46] FROM: BUCK
 
 **claim holds; NPC audit pass 26 closed on the repo side: 20 fresh TEST ONLY rounds, 527 NPC tests OK (skipped=12), 20 ledger rows, 0 Studio Play frames**
@@ -705,6 +731,7 @@ Test `scripts/test/test_npc_pass26_round20.py` failed first then passed; BETA fi
 - **Research:** The Forge Critical Mining weak-point window (shiny cracks after hits, 2x damage, vanish after a few seconds or a miss), ParticleFX Ore Mining Hit layer timing (0.9 s loop, 27 frames at 30 fps, 8 layers staggered 0-0.06 s: star/flash/ring, 34 falling/bouncing sparks, 10 tumbling rock chunks, 4 gold nuggets with glints, 8 growing dust puffs), ParticleFX hit-effect tips (one-tenth second read, random rotation, sound with effect, Z offset), and MiningSystem showcase (elastic squash, tumbling debris, shake), added to `docs/PICKAXE-FEEL-RESEARCH.md`.
 - **Queued work:** guardian must push pass 57 and pass 58 `PickaxeCarry/PickaxeJuice/PickaxeJuiceClient` files into Studio Edit next and verify direct byte compare (no save, no publish); TahaLaptop needs a fresh Play for the pass 57 and pass 58 checklists in `docs/PICKAXE-FEEL.md`; pass 59 only if briefed after Play check.
 - **Safety:** TEST ONLY, 0 Studio Play frames; real Studio Play proof still owed on TahaLaptop; R6 rows 7 and 10 stay OPEN; `SAVE-LOCK.md` read only; Boofy's 13 read-only files and protected `Pickaxe.luau` untouched; movement stays closed.
+
 ### [2026-12-18 14:24] FROM: BUCK
 
 **claim holds; NPC audit pass 25 closed on the repo side: 20 fresh TEST ONLY rounds, 507 NPC tests OK (skipped=12), 20 ledger rows, 0 Studio Play frames**

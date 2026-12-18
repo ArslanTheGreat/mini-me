@@ -29,9 +29,9 @@ class T(unittest.TestCase):
         self.assertEqual(art_body.count('TextScaled = true'), 1)
         self.assertEqual(art_body.count('corner.CornerRadius = UDim.new(0, CardArt.RADIUS)'), 2)
         self.assertEqual(cards_body.count('Color3.fromRGB(186, 146, 84)'), 0)
-        self.assertEqual(comp_body.count('local cardsOn = false'), 1)
+        self.assertEqual(comp_body.count('local cardsOn = true'), 1)
         all_body = art_body + cards_body + comp_body
-        for token in ('"Text box top"', '"Text box base"', '"Plate base"', '"Page pill top"', '"Bond track base"', '"Edge mount lip"', '"Edge mount foot"', '"Detail side left"', '"Detail side right"', '"Reveal foot band"', '"Reveal name edge"', '"Back medallion top"', '"Page base edge"', 'detailGirlId ~= nil and (type(detailGirlId) == "string"', 'if detailTitle ~= nil then', 'if input.KeyCode == Enum.KeyCode.Escape then\n\t\tdetailGirlId = nil', '\t\t\t\t\t\tif not (type(girl.id) == "string" or (type(girl.id) == "number" and girl.id == girl.id', '\t\t\tif not (type(girl.id) == "string" or (type(girl.id) == "number" and girl.id == girl.id', 'local printId = string.gsub(tostring(girlId), "%c+", " ")', 'level = math.max(0, math.min(999, math.floor(level)))', 'bondPercent = math.max(0, math.min(100, math.floor(bondPercent)))', 'local cardsOn = false'):
+        for token in ('"Text box top"', '"Text box base"', '"Plate base"', '"Page pill top"', '"Bond track base"', '"Edge mount lip"', '"Edge mount foot"', '"Detail side left"', '"Detail side right"', '"Reveal foot band"', '"Reveal name edge"', '"Back medallion top"', '"Page base edge"', 'detailGirlId ~= nil and (type(detailGirlId) == "string"', 'if detailTitle ~= nil then', 'if input.KeyCode == Enum.KeyCode.Escape then\n\t\tdetailGirlId = nil', '\t\t\t\t\t\tif not (type(girl.id) == "string" or (type(girl.id) == "number" and girl.id == girl.id', '\t\t\tif not (type(girl.id) == "string" or (type(girl.id) == "number" and girl.id == girl.id', 'local printId = string.gsub(tostring(girlId), "%c+", " ")', 'level = math.max(0, math.min(999, math.floor(level)))', 'bondPercent = math.max(0, math.min(100, math.floor(bondPercent)))', 'local cardsOn = true'):
             self.assertIn(token, all_body, token)
         for n in range(1, 21):
             self.assertTrue((TESTS / f'test_card_pass19_round{n:02d}.py').exists(), n)

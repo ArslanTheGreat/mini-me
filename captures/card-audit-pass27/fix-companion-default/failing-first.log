@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_default_on_toggle_and_overlay_rule (scripts.test.test_card_companions_default.CardCompanionDefault.test_default_on_toggle_and_overlay_rule)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7ab9e6be384213fbdc77376d/scripts/test/test_card_companions_default.py", line 22, in test_default_on_toggle_and_overlay_rule
+    self.assertEqual(body.count("local cardsOn = true"), 1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

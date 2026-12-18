@@ -30,7 +30,7 @@ class T(unittest.TestCase):
         self.assertEqual(art_body.count("TextScaled = true"), 1)
         self.assertEqual(art_body.count("corner.CornerRadius = UDim.new(0, CardArt.RADIUS)"), 2)
         self.assertEqual(cards_body.count("Color3.fromRGB(186, 146, 84)"), 0)
-        self.assertEqual(comp_body.count("local cardsOn = false"), 1)
+        self.assertEqual(comp_body.count("local cardsOn = true"), 1)
         all_body = art_body + cards_body + comp_body
         for token in ['Name plate base corner left', 'Name plate base corner right', 'Text box base corner left', 'Text box base corner right', 'Description foot corner left', 'Description foot corner right', 'Page title corner left', 'Page title corner right', 'Rarity divider cap top', 'Rarity divider cap bottom', 'Edge mount corner bottom left', 'Edge mount corner bottom right', 'Detail title plate rail top', 'Detail title plate rail bottom', 'Reveal name plate rail left', 'Reveal name plate rail right', 'Reveal chip top rail', 'Reveal chip bottom rail', 'displayName = string.gsub(tostring(displayName), "%c+", " ")', 'if chipViewW == math.huge then']:
             self.assertIn(token, all_body, token)

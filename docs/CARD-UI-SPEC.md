@@ -194,7 +194,7 @@ are unchanged; the frame and the anatomy around them changed.
 | layer order | card plate and rim, frame hairline, footer plate, name bar, name rule, rarity strip, stat strip, art window, band, token, name, rarity word, level |
 | rarity cue | unchanged and subtle: 3 px rank edge band, 10 x 10 shape token, rarity word; no gold, no purple frame, no effect ring or foil, no per-rarity frame shape |
 | description page | `CardArt.page` (expanded description under the girl card): 2 px rim on `#12100E`, name bar with a 2% rank band, ability pill, framed description box 92% x 29% at 4%, 32%, stat strip 92% x 23% at 4%, 64% with gem/trade/rank and `LEVEL n - BOND p%`, heritage line at 7%, 89% |
-| layout | approved layout kept: girl card above the expanded description; a slot under 72 x 130 never scales the card down and the panel uses two columns (`HudLayout.cardColumns`); companion card stays hidden by default, B shows or hides it |
+| layout | approved layout kept: girl card above the expanded description; a slot under 72 x 130 never scales the card down and the panel uses two columns (`HudLayout.cardColumns`); companion card shows by default, B shows or hides it |
 
 The page `TextScaled` rule is unchanged: only the page's `text()` helper sets `TextScaled = true`;
 no card face label is scaled. The proof for this pass is `captures/card-look-redesign/proof.md`
@@ -385,7 +385,7 @@ TahaLaptop). Extra research is in `docs/CARD-LOOK-RESEARCH.md` section 7; close-
 | collection | `Card mount` binder sleeve behind each grid card, `CardArt.W + 4` x `CardArt.H + 4` at -2, -2, dark neutral fill, 10 px sleeve corner, 1 px stone rim; lead girl gets a 2 px cream rim; page `Binder depth` gradient; hint "tap a card to flip" |
 | flip detail | tap a met girl leads with her and opens `Card detail`: stone panel, 2 px rim, 1 px hairline, CLOSE button, scrolling body, full card on top and `CardArt.page` below with an 8 px gap; tap outside, CLOSE and Escape close |
 | 320 / 720 fit | `detailMetrics(viewW, viewH)`: 320 x 568 -> panel 296 x 544, card 128 x 187, page 268 x 280; 720 x 1024 -> panel 420 x 700, card 188 x 274, page 392 x 333; card never under 96 x 140, page never under 267 px tall (bond row >= 12 px), shorter screens scroll |
-| companion | `local cardsOn = false` in `GirlCompanions` (BETA and map); B toggles; hidden by default |
+| companion | `local cardsOn = true` in `GirlCompanions` (BETA and map); B toggles; shown by default |
 | proof | `scripts/test/test_card_look_pass2.py` 12 tests OK; card suite 315 OK (skipped=34); UI contract 2 OK; full suite 4542 OK before late lane merges (skipped=1863), 4559 tests after merge; synthetic mockups in `captures/card-look-redesign/`; TEST ONLY, 0 Studio Play frames |
 
 ## 23. Pass 10 - plate caps, page feet and odd-data safety (TEST ONLY)

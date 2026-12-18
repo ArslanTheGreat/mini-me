@@ -183,3 +183,8 @@ Pass 26 checklist items 56-60 stay as written in `docs/CARD-AUDIT-PASS26.md`, pa
 64. Reveal chip at 320 px: Reveal chip side rail right (R19) sits quiet inside the chip with no clipped chip label and no new frame edge.
 65. Bad-data safety at 320 px: a whitespace-only chip name with a control-only id falls back to a visible `?` chip name after control cleanup (R20); no chip shows a blank name or an Output error.
 
+## Priority fix before pass 28 - floating shoulder card default on (TEST ONLY)
+
+- **Fault:** `GirlCompanions.luau` had `local cardsOn = false` in both BETA and map copies, so the floating shoulder card was hidden in normal play until B was pressed.
+- **Fix:** Set `local cardsOn = true` in both copies; B still toggles `cardsOn = not cardsOn` both ways; the `overlayOpen()` hide rule stays for reveal cards, the cinema, the Deep Well reveal and an open edge panel, and all three `local show = cardsOn and not overlayOpen()` sites stay. Updated all 21 tests/pins that asserted the old false default and `docs/CARD-UI-SPEC.md`; added failing-first test `scripts/test/test_card_companions_default.py`. Fix commit `045a84b71`; proof under `captures/card-audit-pass27/fix-companion-default/`. Guardian must push `GirlCompanions.luau` into Studio; Play check owed on TahaLaptop. TEST ONLY, 0 Studio Play frames, no save, no publish.
+

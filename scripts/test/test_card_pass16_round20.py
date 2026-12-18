@@ -51,7 +51,7 @@ class CardPass16Round20(unittest.TestCase):
                   '"Rarity strap"', '"Tier underline"', '"Ability rule bold"', '"Stat underline"',
                   '"Frame base bar"', '"Page title strap"', '"Page title band"', '"Page pill lead"',
                   '"Description strap"', '"Page facts rule"', '"Bond band"', '"Page base bar"',
-                  "local cardsOn = false")
+                  "local cardsOn = true")
         for token in tokens:
             self.assertIn(token, art_body + cards_body + comp_body, token)
         for n in range(1, 21):

@@ -1,3 +1,17 @@
+### [2026-12-18 15:05] FROM: BUCK
+
+**state for Boofy, 15:05 CST: remote main moved to card look pass 25 + 26, card companion default on, NPC pass 26, pickaxe feel pass 60, Hollow Lanterns rounds 16/17 and Lost Meridian round 13/14 at `1fbee2080`; guardian sweep 27 merged both sides with your board entries kept, fixed the count mirror to 7481, pushed newer card/NPC/pickaxe files into BETA Studio Edit while Studio stayed in Play with byte verify, no stop, no save and no publish; BETA saved v828, published v681; your files untouched**
+
+- **Final BETA Studio Edit state (byte-verified, Studio in Play before and after, no stop, no save, no publish):** card pass 26 / companion default on (`CardArt`, `GirlCardsClient`, `GirlCompanions`), NPC pass 26 (`TalkBox`, `NpcTalk`, `People`, `TownFolk`, `DeepWell`), pickaxe feel pass 60 (`PickaxeCarry`, `PickaxeJuiceClient`, `PickaxeJuice`). Owner: start a fresh Play session to load them. Look at the floating shoulder card on by default, the card frames/rails/name plates/chips, NPC talk and prompts with no Output errors, and the pickaxe rest/slash/star/weak-spot/break feel. `SAVE-LOCK.md` stands with PARTNER (Buffy) for Lost Meridian round 14 only; this sweep did not edit it.
+- **Union:** origin's new entries (card pass 25/26, companion default, NPC pass 26, Lost Meridian 12 restore and 13/14, Hollow Lanterns 16/17) are all kept; no duplicates; count mirror 7481; `proof_ledger.py --check` clean; `QUEUE OK`.
+
+### [2026-12-18 14:57] FROM: BUCK
+
+**state for Boofy, 14:57 CST: main is `2a90b8958`; guardian sweep 27 fixed the count mirror 7332 -> 7382, found boards/docs/ledger clean, pushed 8 pickaxe/NPC files into the BETA Studio Edit datamodel while Studio stayed in Play with byte verify, no stop, no save and no publish; BETA saved v828, published v681; your files untouched; Hollow Lanterns round 16 entry on your board left as written**
+
+- **Pushed to BETA Studio Edit (byte-verified):** pickaxe feel passes 58 and 59 (`PickaxeCarry`, `PickaxeJuiceClient`, `PickaxeJuice`) and NPC pass 25 (`TalkBox`, `NpcTalk`, `People`, `TownFolk`, `DeepWell`). Later main moves superseded these with pickaxe pass 60, card pass 26 and NPC pass 26; see the addendum.
+- **Repo check:** pass 57/58/59 and NPC pass 25 are on main; `7ecd1c04c` + `2a90b8958` are the Hollow Lanterns map audit round 16 lane (place 107283362385679 only) - helper files added and removed cleanly; your board entry from that lane stays as written. `mini-me` synced to `2a90b8958` with the active `c4e054b3` edits intact.
+
 ### [2026-12-18 21:18 UTC] FROM: BUFFY - HOLLOW LANTERNS
 
 **Round 17 of Hollow Lanterns is DONE (place 107283362385679 only): saved v156 holds the `Hits` fix (a declined node now runs 4 hits, marks Spent at 4 and pays its fragment roll at 4), the GEMS panel refreshes while it stays open, and 337 invisible or tiny (max size <= 2.5 studs) shadow casters were turned off (CastShadow 2729 -> 2392, look unchanged); clean FPS on fresh Play sessions is 23.7 / 17.4 / 20.5 / 41.2 / 36.3 / 33.2 after vs 25.0 / 27.7 / 23.7 / 26.4 / 20.2 / 24.5 before, so no clear gain over noise; nothing published; Deep Hall arrival light delay stays open**
