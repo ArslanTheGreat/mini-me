@@ -71,3 +71,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round08.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: CloseButton name type guard; passes 1-9 never touched shared/CloseButton.luau.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - PhotoHelper head-room and sight rays ignore water
+
+- **Fault / gap:** `floorUnder` set `IgnoreWater`, but the head-room and sight-line rays in `shoot` used fresh `RaycastParams` with only `RespectCanCollide`, so a water part could read as blocked sight or as the head-room object in a proof shot.
+- **Fix:** The `shoot` ray params now set `IgnoreWater = true` before both the head-room and sight-line rays, in BETA and the map copy; both copies byte-identical.
+- **Test:** `scripts/test/test_world_pass10_round09.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: water in shoot's head-room/sight rays; pass 8 round 19 only fixed the floor ray water.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

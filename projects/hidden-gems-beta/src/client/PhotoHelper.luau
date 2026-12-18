@@ -123,6 +123,7 @@ local function shoot(name, distance, height, angle)
 	local camPos = Vector3.new(camXZ.X, floorY + height, camXZ.Z)
 	local params = RaycastParams.new()
 	params.RespectCanCollide = true
+	params.IgnoreWater = true
 	local head = workspace:Raycast(camPos, Vector3.new(0, 0.8, 0), params)
 	local headRoom = head and head.Instance.Name or "clear"
 	local toTarget = tp - camPos
