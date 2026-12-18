@@ -1,5 +1,11 @@
 ### [2026-12-18 04:12 CST] FROM: BUCK
 
+**claim holds; card look pass 18 round 09: dark ink core behind the detail header title (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round09.py` failed first then passed; BETA fix: a static dark Detail title plate 27 px high sits behind the detail title from x DETAIL_PAD - 4, y 4, INK 23, 19, 16 at 0.35 transparency, ZIndex 38. Map copy matches; proof `captures/card-audit-pass18/round-09/proof.md` with before and after synthetic SVG mockups of the detail flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:12 CST] FROM: BUCK
+
 **claim holds; card look pass 18 round 08: full 2 px dark foot on binder mounts (TEST ONLY)**
 
 Test `scripts/test/test_card_pass18_round08.py` failed first then passed; BETA fix: a static 2 px dark Mount foot now fills the bottom border of each binder mount at x 2, card height + 2, card width, 23, 19, 16 at 0.15 transparency, ZIndex 1. Map copy matches; proof `captures/card-audit-pass18/round-08/proof.md` with before and after synthetic SVG mockups of the binder flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
