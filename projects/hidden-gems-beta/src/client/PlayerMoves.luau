@@ -781,7 +781,7 @@ local function stepSprint(dt)
 end
 
 local function press(on)
-	requested = on
+	on = on == true; requested = on
 	if not on then
 		active = false
 		burstLeft = 0
