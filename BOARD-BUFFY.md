@@ -1,3 +1,10 @@
+### [2026-12-17 19:18] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 02: MovePose.step sanitizes corrupted beat state (TEST ONLY)**
+
+Round 02 test failed on old source and passes with fix 9a508eb9; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 01:18] FROM: BUCK
 
 **claim holds; MAP-AUDIT-20 restored to QUEUE-REPO NEXT after the 4bfd86e3 rewrite dropped it (TEST ONLY)**
