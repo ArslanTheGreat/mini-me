@@ -205,6 +205,10 @@ local function gripOnEquip(tool, player)
 	local lastChar = nil
 	tool.Equipped:Connect(function()
 		local char = player.Character
+		-- Pass 56 round 17: a non-Instance equipped character must not reach Pickaxe.grip.
+		if char ~= nil and typeof(char) ~= "Instance" then
+			char = nil
+		end
 		lastChar = char
 		Pickaxe.grip(tool, char)
 		-- the engine's RightGrip weld can arrive a frame after this signal, so grip once more after it
@@ -216,6 +220,10 @@ local function gripOnEquip(tool, player)
 	end)
 	tool.Unequipped:Connect(function()
 		local char = lastChar or player.Character
+		-- Pass 56 round 18: a non-Instance unequipped character must not reach Pickaxe.ungrip.
+		if char ~= nil and typeof(char) ~= "Instance" then
+			char = nil
+		end
 		if char then
 			Pickaxe.ungrip(tool, char)
 		end

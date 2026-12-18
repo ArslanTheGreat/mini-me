@@ -228,6 +228,10 @@ local function slateStack(cf, s)
 	if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then
 		return
 	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	for i = 1, 4 do
 		bx("Slate stack", cf * CFrame.new((i % 2) * 0.12, i * 0.12, 0) * CFrame.Angles(0, math.rad((s + i * 9) % 14 - 7), 0),
 			Vector3.new(1.8 - i * 0.1, 0.1, 1.2), C.slate, M.Slate, false)
@@ -364,6 +368,10 @@ local function packWall(cf, s)
 	if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then
 		return
 	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	for i = 1, 5 do
 		bx("Pack stone", cf * CFrame.new((i % 3) * 1.2 - 1.2, math.floor((i - 1) / 3) * 1.0 + 0.5, 0) * CFrame.Angles(0, math.rad((s + i * 23) % 30 - 15), 0),
 			Vector3.new(1.3, 1.0, 1.6), (i % 2 == 0) and C.stone or C.stonePale, M.Slate, true)
@@ -406,6 +414,10 @@ local function stoneGrades(cf, s)
 	if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then
 		return
 	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	for i = 1, 6 do
 		bx("Graded stone", cf * CFrame.new((i % 3) * 0.7 - 0.7, 0.2 + math.floor((i - 1) / 3) * 0.35, (i % 2) * 0.6 - 0.3)
 			* CFrame.Angles(0, math.rad(s + i * 37), math.rad((i % 5) - 2)), Vector3.new(0.6, 0.35, 0.5),
@@ -416,6 +428,10 @@ end
 
 local function bootTrack(cf, s)
 	if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
 		return
 	end
 	for i = 1, 6 do

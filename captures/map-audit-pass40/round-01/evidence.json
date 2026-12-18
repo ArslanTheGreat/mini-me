@@ -1,0 +1,25 @@
+{
+  "round": 1,
+  "pass": 40,
+  "label": "map pass 40",
+  "module": "DeepGates",
+  "function": "DeepGates.start max distance",
+  "fault": "non-number MaxActivationDistance from a stale prompt reaches the < 12 compare",
+  "fix": "Check that MaxActivationDistance is a finite number before the compare.",
+  "guard": "if type(prompt.MaxActivationDistance) == \"number\" and prompt.MaxActivationDistance == prompt.MaxActivationDistance and math.abs(prompt.MaxActivationDistance) ~= math.huge and prompt.MaxActivationDistance < 12 then",
+  "test": "scripts.test.test_map_pass40_round1",
+  "test_file": "scripts/test/test_map_pass40_round1.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 40 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "2afb5a3d0",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass40/round-01/report.md"
+}

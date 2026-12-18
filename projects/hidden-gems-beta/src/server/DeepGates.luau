@@ -122,11 +122,14 @@ function DeepGates.start()
 		if prompt and prompt:IsA("ProximityPrompt") then
 			prompt.Enabled = true
 			prompt.RequiresLineOfSight = false
-			if prompt.MaxActivationDistance < 12 then
+			if type(prompt.MaxActivationDistance) == "number" and prompt.MaxActivationDistance == prompt.MaxActivationDistance and math.abs(prompt.MaxActivationDistance) ~= math.huge and prompt.MaxActivationDistance < 12 then
 				prompt.MaxActivationDistance = 14
 			end
 			prompt.Triggered:Connect(function(player: Player)
 				if typeof(player) ~= "Instance" then
+					return
+				end
+				if not player:IsA("Player") then
 					return
 				end
 				local now = os.clock()

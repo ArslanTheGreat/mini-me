@@ -1,0 +1,25 @@
+{
+  "round": 18,
+  "pass": 40,
+  "label": "map pass 40",
+  "module": "GemkinGuidebook",
+  "function": "GemkinGuidebook rows",
+  "fault": "non-table GemkinPools.rows reaches ipairs at load",
+  "fix": "Use an empty list when GemkinPools.rows is not a table before the row loop.",
+  "guard": "local rows = if type(GemkinPools.rows) == \"table\" then GemkinPools.rows else {}\nfor _, row in ipairs(rows) do",
+  "test": "scripts.test.test_map_pass40_round18",
+  "test_file": "scripts/test/test_map_pass40_round18.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 40 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "2afb5a3d0",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass40/round-18/report.md"
+}

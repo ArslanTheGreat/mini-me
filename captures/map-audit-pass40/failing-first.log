@@ -1,0 +1,165 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round1.MapPass40Round1.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round1.py", line 16, in test_guard
+    self.assertIn('if type(prompt.MaxActivationDistance) == "number" and prompt.MaxActivationDistance == prompt.MaxActivationDistance and math.abs(prompt.MaxActivationDistance) ~= math.huge and prompt.MaxActivationDistance < 12 then', block, str(p))
+AssertionError: 'if type(prompt.MaxActivationDistance) == "number" and prompt.MaxActivationDistance == prompt.MaxActivationDistance and math.abs(prompt.MaxActivationDistance) ~= math.huge and prompt.MaxActivationDistance < 12 then' not found in 'function DeepGates.start()\n\tif started then\n\t\treturn "DeepGates already started"\n\tend\n\tstarted = true\n\tlocal town = workspace:FindFirstChild(TOWN_NAME)\n\tif not town then\n\t\tprint("[DeepGates] no " .. TOWN_NAME .. " here (map place); ring gates skipped")\n\t\treturn "DeepGates skipped"\n\tend\n\tlocal floorNow = workspace.FallenPartsDestroyHeight\n\tif type(floorNow) ~= "number" or floorNow ~= floorNow or floorNow > FALL_FLOOR then\n\t\tworkspace.FallenPartsDestroyHeight = FALL_FLOOR\n\t\tprint(string.format("[DeepGates] FallenPartsDestroyHeight %s -> %d for the deep area", tostring(floorNow), FALL_FLOOR))\n\tend\n\tlocal promptNames = { "DescendPrompt", "AscendPrompt" }\n\tlocal wired = 0\n\tfor _, promptName in ipairs(promptNames) do\n\t\tlocal prompt = town:FindFirstChild(promptName, true)\n\t\tif prompt and prompt:IsA("ProximityPrompt") then\n\t\t\tprompt.Enabled = true\n\t\t\tprompt.RequiresLineOfSight = false\n\t\t\tif prompt.MaxActivationDistance < 12 then\n\t\t\t\tprompt.MaxActivationDistance = 14\n\t\t\tend\n\t\t\tprompt.Triggered:Connect(function(player: Player)\n\t\t\t\tif typeof(player) ~= "Instance" then\n\t\t\t\t\treturn\n\t\t\t\tend\n\t\t\t\tlocal now = os.clock()\n\t\t\t\tlocal prev = last[player]\n\t\t\t\tif prev and now - prev < COOLDOWN then\n\t\t\t\t\treturn\n\t\t\t\tend\n\t\t\t\tlast[player] = now\n\t\t\t\ttravel(player, promptName)\n\t\t\tend)\n\t\t\twired += 1\n\t\t\tprint(string.format("[DeepGates] wired %s at %s", promptName, prompt:GetFullName()))\n\t\telse\n\t\t\twarn("[DeepGates] missing prompt " .. promptName .. " under " .. town:GetFullName())\n\t\tend\n\tend\n\tPlayers.PlayerRemoving:Connect(function(player)\n\t\tlast[player] = nil\n\tend)\n\tprint(string.format("[DeepGates] %d of %d ring gate prompts ready", wired, #promptNames))\n\treturn "DeepGates ready"\nend\n\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/DeepGates.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round2.MapPass40Round2.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round2.py", line 16, in test_guard
+    self.assertIn('if not player:IsA("Player") then\n\t\t\t\t\treturn\n\t\t\t\tend', block, str(p))
+AssertionError: 'if not player:IsA("Player") then\n\t\t\t\t\treturn\n\t\t\t\tend' not found in 'prompt.Triggered:Connect(function(player: Player)\n\t\t\t\tif typeof(player) ~= "Instance" then\n\t\t\t\t\treturn\n\t\t\t\tend\n\t\t\t\tlocal now = os.clock()\n\t\t\t\tlocal prev = last[player]\n\t\t\t\tif prev and now - prev < COOLDOWN then\n\t\t\t\t\treturn\n\t\t\t\tend\n\t\t\t\tlast[player] = now\n\t\t\t\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/DeepGates.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round3.MapPass40Round3.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round3.py", line 16, in test_guard
+    self.assertIn('local okPivot, pivot = pcall(function()\n\t\treturn node:GetPivot()\n\tend)\n\tif not okPivot or typeof(pivot) ~= "CFrame" then\n\t\treturn "road"\n\tend', block, str(p))
+AssertionError: 'local okPivot, pivot = pcall(function()\n\t\treturn node:GetPivot()\n\tend)\n\tif not okPivot or typeof(pivot) ~= "CFrame" then\n\t\treturn "road"\n\tend' not found in 'function Pools.areaOf(node)\n\tif typeof(node) ~= "Instance" then\n\t\treturn "road"\n\tend\n\tlocal region = node:GetAttribute("Region")\n\tif region == "DeepCavern" then\n\t\treturn "deep"\n\tend\n\tif Pools.floorOf(node) == 2 then\n\t\treturn "deep"\n\tend\n\tif region == "ShallowCave" then\n\t\treturn "caves"\n\tend\n\tlocal x = node:GetPivot().Position.X\n\tif x < 5200 then\n\t\treturn "gate"\n\telseif x < 5800 then\n\t\treturn "fields"\n\telseif x < 6300 then\n\t\treturn "road"\n\tend\n\treturn "trail"\nend\n\n\n\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/shared/GemkinPools.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round4.MapPass40Round4.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round4.py", line 16, in test_guard
+    self.assertIn('local okPivot, pivot = pcall(function()\n\t\treturn node:GetPivot()\n\tend)\n\tif not okPivot or typeof(pivot) ~= "CFrame" then\n\t\treturn nil\n\tend', block, str(p))
+AssertionError: 'local okPivot, pivot = pcall(function()\n\t\treturn node:GetPivot()\n\tend)\n\tif not okPivot or typeof(pivot) ~= "CFrame" then\n\t\treturn nil\n\tend' not found in 'function Pools.floorOf(node)\n\tif typeof(node) ~= "Instance" then\n\t\treturn nil\n\tend\n\tlocal region = node:GetAttribute("Region")\n\tif region and FLOOR_OF_REGION[region] ~= nil then\n\t\treturn FLOOR_OF_REGION[region]\n\tend\n\tlocal p = node:GetPivot().Position\n\tlocal min, max = deepBounds()\n\tif min and p.X >= min.X and p.X <= max.X and p.Y >= min.Y and p.Y <= max.Y and p.Z >= min.Z and p.Z <= max.Z then\n\t\treturn 2\n\tend\n\tlocal economy = Config.economy\n\tif economy and economy.deepY and p.Y <= economy.deepY then\n\t\treturn 2\n\tend\n\tif Pools.kindOf(node) == "Deep" then\n\t\treturn 2\n\tend\n\tlocal rules = Config.Gemkin and Config.Gemkin.guidebook\n\tlocal openAir = (rules and rules.openAirY) or 40\n\tif p.Y >= openAir then\n\t\treturn 0\n\tend\n\treturn 1\nend\n\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/shared/GemkinPools.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round5.MapPass40Round5.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round5.py", line 16, in test_guard
+    self.assertIn('if typeof(player) ~= "Instance" or not player:IsA("Player") then\n\t\treturn\n\tend', block, str(p))
+AssertionError: 'if typeof(player) ~= "Instance" or not player:IsA("Player") then\n\t\treturn\n\tend' not found in 'local function onPlayerAdded(player)\n\tif not byPlayer[player] then\n\t\tfor _, plot in ipairs(plots) do\n\t\t\tif plot.owner == player.UserId then\n\t\t\t\tbyPlayer[player] = plot\n\t\t\t\tplot.ownerName = player.DisplayName\n\t\t\t\tplot.claimPrompt.Enabled = false\n\t\t\t\tsetLine(plot.sign, 1, player.DisplayName .. " - PLOT " .. plot.index, Color3.fromRGB(255, 236, 190))\n\t\t\t\trefreshShelf(plot)\n\t\t\t\tsetLine(plot.sign, 3, string.format("trickle %.1f Shards a minute", plot.rate), Color3.fromRGB(255, 214, 120))\n\t\t\t\tlocal ago = math.min(Claim.OFFLINE_CAP, math.max(0, os.time() - (lastSeen[player.UserId] or os.time())))\n\t\t\t\tif ago > 60 and plot.rate > 0 then\n\t\t\t\t\tplot.pending = math.min(Claim.OFFLINE_CAP, ago) / 60 * plot.rate\n\t\t\t\t\tsetPendingText(plot)\n\t\t\t\t\tprint(string.format("[Claim] %s came back after %.1f h, %d Shards waiting", player.Name, ago / 3600,\n\t\t\t\t\t\tmath.floor(plot.pending)))\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\tend\nend\n\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/Claim.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round6.MapPass40Round6.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round6.py", line 16, in test_guard
+    self.assertIn('if started then\n\t\treturn\n\tend\n\tstarted = true', block, str(p))
+AssertionError: 'if started then\n\t\treturn\n\tend\n\tstarted = true' not found in 'function CuttingHouse.start()\n\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/CuttingHouse.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round7.MapPass40Round7.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round7.py", line 16, in test_guard
+    self.assertIn('if size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge or at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then\n\t\treturn nil\n\tend', block, str(p))
+AssertionError: 'if size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge or at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then\n\t\treturn nil\n\tend' not found in 'local function piece(model: Instance, name: string, size: Vector3, at: CFrame, colour: Color3, material: Enum.Material)\n\tif typeof(model) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(at) ~= "CFrame" or typeof(colour) ~= "Color3" or typeof(material) ~= "EnumItem" then\n\t\treturn nil\n\tend\n\tlocal found = model:FindFirstChild(name)\n\tif found and not found:IsA("BasePart") then\n\t\tfound.Name = name .. "_legacy" -- set aside, never deleted\n\t\tfound = nil\n\tend\n\tlocal p = found\n\tif not p then\n\t\tlocal made = Instance.new("Part")\n\t\tmade.Name = name\n\t\tp = made\n\tend\n\tp.Anchored = true\n\tp.Size = size\n\tp.CFrame = at\n\tp.Color = colour\n\tp.Material = material\n\tp.TopSurface = Enum.SurfaceType.Smooth\n\tp.BottomSurface = Enum.SurfaceType.Smooth\n\tif p.Parent ~= model then\n\t\tp.Parent = model\n\tend\n\treturn p\nend\n\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/TravelDoors.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round8.MapPass40Round8.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round8.py", line 16, in test_guard
+    self.assertIn('if type(name) ~= "string" or typeof(pos) ~= "Vector3" or type(brightness) ~= "number" or type(range) ~= "number" or typeof(colour) ~= "Color3" or (angle ~= nil and type(angle) ~= "number")\n\t\tor pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z\n\t\tor math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge\n\t\tor brightness ~= brightness or math.abs(brightness) == math.huge\n\t\tor range ~= range or math.abs(range) == math.huge\n\t\tor (angle ~= nil and (angle ~= angle or math.abs(angle) == math.huge)) then\n\t\treturn nil\n\tend', block, str(p))
+AssertionError: 'if type(name) ~= "string" or typeof(pos) ~= "Vector3" or type(brightness) ~= "number" or type(range) ~= "number" or typeof(colour) ~= "Color3" or (angle ~= nil and type(angle) ~= "number")\n\t\tor pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z\n\t\tor math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge\n\t\tor brightness ~= brightness or math.abs(brightness) == math.huge\n\t\tor range ~= range or math.abs(range) == math.huge\n\t\tor (angle ~= nil and (angle ~= angle or math.abs(angle) == math.huge)) then\n\t\treturn nil\n\tend' not found in 'local function spot(name, pos, brightness, range, colour, angle)\n\tlocal p = Instance.new("Part")\n\tp.Name = name\n\tp.Anchored = true\n\tp.CanCollide = false\n\tp.CanQuery = false\n\tp.CanTouch = false\n\tp.Transparency = 1\n\tp.CastShadow = false\n\tp.Size = Vector3.new(0.4, 0.4, 0.4)\n\tp.CFrame = CFrame.new(pos)\n\tp.Parent = folder\n\tlocal s = Instance.new("SpotLight")\n\ts.Brightness = brightness\n\ts.Range = range\n\ts.Color = colour\n\ts.Angle = angle or 60\n\ts.Face = Enum.NormalId.Bottom\n\ts.Shadows = false\n\ts.Parent = p\n\tlights += 1\n\ttable.insert(hosts, p)\n\treturn p\nend\n\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/AreaLight.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round9.MapPass40Round9.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round9.py", line 16, in test_guard
+    self.assertIn('if typeof(pos) ~= "Vector3" or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then\n\t\treturn nil\n\tend\n\tif type(brightness) ~= "number" or brightness ~= brightness or math.abs(brightness) == math.huge or type(range) ~= "number" or range ~= range or math.abs(range) == math.huge or typeof(colour) ~= "Color3" then\n\t\treturn nil\n\tend', block, str(p))
+AssertionError: 'if typeof(pos) ~= "Vector3" or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then\n\t\treturn nil\n\tend\n\tif type(brightness) ~= "number" or brightness ~= brightness or math.abs(brightness) == math.huge or type(range) ~= "number" or range ~= range or math.abs(range) == math.huge or typeof(colour) ~= "Color3" then\n\t\treturn nil\n\tend' not found in 'local function point(name, pos, brightness, range, colour, parent)\n\tif typeof(parent) ~= "Instance" then\n\t\tparent = nil\n\tend\n\tlocal host = parent\n\tif not host then\n\t\thost = Instance.new("Part")\n\t\thost.Name = name\n\t\thost.Anchored = true\n\t\thost.CanCollide = false\n\t\thost.CanQuery = false\n\t\thost.CanTouch = false\n\t\thost.Transparency = 1\n\t\thost.CastShadow = false\n\t\thost.Size = Vector3.new(0.3, 0.3, 0.3)\n\t\thost.CFrame = CFrame.new(pos)\n\t\thost.Parent = folder\n\tend\n\tlocal l = Instance.new("PointLight")\n\tl.Brightness = brightness\n\tl.Range = range\n\tl.Color = colour\n\tl.Shadows = false\n\tl.Parent = host\n\tlights += 1\n\ttable.insert(hosts, host)\n\treturn host\nend\n\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/AreaLight.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round10.MapPass40Round10.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round10.py", line 16, in test_guard
+    self.assertIn('if typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or typeof(cf) ~= "CFrame"\n\t\tor (shape ~= nil and typeof(shape) ~= "EnumItem") or (material ~= nil and typeof(material) ~= "EnumItem")\n\t\tor size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z\n\t\tor math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge\n\t\tor cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z\n\t\tor math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge then\n\t\treturn nil\n\tend', block, str(p))
+AssertionError: 'if typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or typeof(cf) ~= "CFrame"\n\t\tor (shape ~= nil and typeof(shape) ~= "EnumItem") or (material ~= nil and typeof(material) ~= "EnumItem")\n\t\tor size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z\n\t\tor math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge\n\t\tor cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z\n\t\tor math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge then\n\t\treturn nil\n\tend' not found in 'local function part(parent, name, size, colour, cf, shape, material)\n\tlocal p = Instance.new("Part")\n\tp.Name = name\n\tp.Size = size\n\tp.Color = colour\n\tp.Material = material or Enum.Material.SmoothPlastic\n\tp.Anchored = false\n\tp.CanCollide = false\n\tp.CanQuery = false\n\tp.CanTouch = false\n\tp.CastShadow = true\n\tp.Massless = true\n\tp.CFrame = cf\n\tif shape then\n\t\tp.Shape = shape\n\tend\n\tp.Parent = parent\n\treturn p\nend\n\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/shared/Chibi.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round11.MapPass40Round11.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round11.py", line 16, in test_guard
+    self.assertIn('if type(girl.id) ~= "string" or girl.id == "" then\n\t\treturn nil\n\tend', block, str(p))
+AssertionError: 'if type(girl.id) ~= "string" or girl.id == "" then\n\t\treturn nil\n\tend' not found in 'function Chibi.build(parent, girl, cf, scale, anchored)\n\tif typeof(parent) ~= "Instance" then\n\t\treturn nil\n\tend\n\tif type(girl) ~= "table" then\n\t\treturn nil\n\tend\n\tif typeof(cf) ~= "CFrame" then\n\t\treturn nil\n\tend\n\tlocal s = if type(scale) == "number" and scale == scale and math.abs(scale) ~= math.huge and scale > 0 then scale else 1\n\tlocal model = Instance.new("Model")\n\tmodel.Name = "Chibi_" .. girl.id\n\tmodel:SetAttribute("HG_Chibi", girl.id)\n\n\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/shared/Chibi.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round12.MapPass40Round12.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round12.py", line 16, in test_guard
+    self.assertIn('if typeof(skin) ~= "Color3" then\n\t\tskin = Color3.fromRGB(232, 196, 168)\n\tend\n\tlocal cloth = girl.clothColour or girl.cloth\n\tif typeof(cloth) ~= "Color3" then\n\t\tcloth = Color3.fromRGB(186, 146, 84)\n\tend', block, str(p))
+AssertionError: 'if typeof(skin) ~= "Color3" then\n\t\tskin = Color3.fromRGB(232, 196, 168)\n\tend\n\tlocal cloth = girl.clothColour or girl.cloth\n\tif typeof(cloth) ~= "Color3" then\n\t\tcloth = Color3.fromRGB(186, 146, 84)\n\tend' not found in 'function Chibi.build(parent, girl, cf, scale, anchored)\n\tif typeof(parent) ~= "Instance" then\n\t\treturn nil\n\tend\n\tif type(girl) ~= "table" then\n\t\treturn nil\n\tend\n\tif typeof(cf) ~= "CFrame" then\n\t\treturn nil\n\tend\n\tlocal s = if type(scale) == "number" and scale == scale and math.abs(scale) ~= math.huge and scale > 0 then scale else 1\n\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/shared/Chibi.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round13.MapPass40Round13.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round13.py", line 16, in test_guard
+    self.assertIn('if type(tier) ~= "string" then\n\t\treturn nil\n\tend', block, str(p))
+AssertionError: 'if type(tier) ~= "string" then\n\t\treturn nil\n\tend' not found in 'function GirlGear.dropFromSeam(player: Player, tier: string)\n\tif typeof(player) ~= "Instance" or not player:IsA("Player") then\n\t\treturn nil\n\tend\n\tlocal rank = ({ timber = 1, village = 1, dark = 2, vault = 3 })[tier] or 1\n\tlocal grade = if rank >= 3 then (math.random() < 0.35 and "S" or "A") elseif rank == 2 then "B" else "C"\n\tif math.random() > 0.5 then\n\t\treturn nil\n\tend\n\tlocal item = makeItem("hands", grade, "seam")\n\tpush(player, item)\n\treturn item\nend\n\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/GirlGear.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round14.MapPass40Round14.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round14.py", line 16, in test_guard
+    self.assertIn('if type(tier) ~= "string" then\n\t\treturn nil\n\tend', block, str(p))
+AssertionError: 'if type(tier) ~= "string" then\n\t\treturn nil\n\tend' not found in 'function GirlGear.dropFromBank(player: Player, tier: string)\n\tif typeof(player) ~= "Instance" or not player:IsA("Player") then\n\t\treturn nil\n\tend\n\tlocal grade = if tier == "vault" then "S" elseif tier == "dark" then "A" else "B"\n\tlocal item = makeItem("charm", grade, "bank")\n\tpush(player, item)\n\treturn item\nend\n\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/GirlGear.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round15.MapPass40Round15.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round15.py", line 16, in test_guard
+    self.assertIn('if type(kind) ~= "string" then\n\t\treturn nil\n\tend', block, str(p))
+AssertionError: 'if type(kind) ~= "string" then\n\t\treturn nil\n\tend' not found in 'function GirlGear.dropFromCreature(player: Player, kind: string)\n\tif typeof(player) ~= "Instance" or not player:IsA("Player") then\n\t\treturn nil\n\tend\n\tlocal grade = if kind == "worm" or kind == "crab" then "B" else "C"\n\tif math.random() > 0.6 then\n\t\tgrade = if grade == "B" then "A" else "B"\n\tend\n\tlocal item = makeItem("head", grade, "creature")\n\tpush(player, item)\n\treturn item\nend\n\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/GirlGear.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round16.MapPass40Round16.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round16.py", line 16, in test_guard
+    self.assertIn('if type(row) ~= "table" then\n\t\treturn nil\n\tend', block, str(p))
+AssertionError: 'if type(row) ~= "table" then\n\t\treturn nil\n\tend' not found in 'function CuttingHouse.rateFor(core, gradeBonus)\n\tif type(core) ~= "table" then\n\t\treturn nil\n\tend\n\tif type(Economy) ~= "table" or type(Economy.shardPerCut) ~= "table" or #Economy.shardPerCut == 0 then\n\t\treturn nil\n\tend\n\tlocal rawTier = safeNumber(core.tier, 1)\n\tif rawTier ~= rawTier or rawTier == math.huge or rawTier == -math.huge then\n\t\trawTier = 1\n\tend\n\tlocal tier = math.clamp(math.floor(rawTier), 1, #Economy.shardPerCut)\n\tlocal row = Economy.shardPerCut[tier]\n\tif not row then\n\t\treturn nil\n\tend\n\tlocal shards = row[CuttingHouse.gradeNameFor(core, gradeBonus)]\n\tif not shards then\n\t\treturn nil\n\tend\n\tlocal glimmer = 0\n\tif core.fromKind == "seam" then\n\t\tglimmer = Economy.glimmerPerSeamCut\n\t\tif type(glimmer) ~= "number" or glimmer ~= glimmer or glimmer == math.huge or glimmer == -math.huge or glimmer < 0 then\n\t\t\tglimmer = 0\n\t\telse\n\t\t\tglimmer = math.floor(glimmer)\n\t\tend\n\tend\n\treturn shards, glimmer\nend\n\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/CuttingHouse.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round17.MapPass40Round17.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round17.py", line 16, in test_guard
+    self.assertIn('if type(names) ~= "table" then\n\t\tnames = { key }\n\tend', block, str(p))
+AssertionError: 'if type(names) ~= "table" then\n\t\tnames = { key }\n\tend' not found in 'function RigPart.joint(model, key)\n\tif typeof(model) ~= "Instance" or type(key) ~= "string" then\n\t\treturn nil\n\tend\n\tif key == "" then\n\t\treturn nil\n\tend\n\tlocal names = RigPart.JOINTS[key] or { key }\n\tfor _, name in ipairs(names) do\n\t\tlocal found = model and model:FindFirstChild(name, true)\n\t\t' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/shared/RigPart.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round18.MapPass40Round18.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round18.py", line 16, in test_guard
+    self.assertIn('local rows = if type(GemkinPools.rows) == "table" then GemkinPools.rows else {}\nfor _, row in ipairs(rows) do', block, str(p))
+AssertionError: 'local rows = if type(GemkinPools.rows) == "table" then GemkinPools.rows else {}\nfor _, row in ipairs(rows) do' not found in 'local FREE = {}\nfor _, floor in ipairs(rules.freeFloors) do\n\tFREE[floor] = true\nend\n\nGuidebook.floorOrder = {}\nGuidebook.floors = {}\n\nlocal function pageFor(floor)\n\tlocal page = Guidebook.floors[floor]\n\tif page then\n\t\treturn page\n\tend\n\tpage = {\n\t\tid = floor,\n\t\tname = string.format("Floor %d - %s", floor, NAMES[floor] or "unmapped"),\n\t\tfree = FREE[floor] == true,\n\t\tprice = rules.price[floor] or 0,\n\t\tkinds = {},\n\t\trows = {},\n\t}\n\tGuidebook.floors[floor] = page\n\ttable.insert(Guidebook.floorOrder, floor)\n\treturn page\nend\n\nfor _, row in ipairs(GemkinPools.rows) do\n\tlocal page = pageFor(row.floor)\n\tlocal kind\n\tfor _, entry in ipairs(page.kinds) do\n\t\tif entry.kind == row.kind then\n\t\t\tkind = entry\n\t\t\tbreak\n\t\tend\n\tend\n\tif not kind then\n\t\tkind = { kind = row.kind, tiers = {} }\n\t\ttable.insert(page.kinds, kind)\n\tend\n\ttable.insert(kind.tiers, row.tier)\n\n\tlocal girls = {}\n\tfor _, girl in ipairs(row.girls) do\n\t\ttable.insert(girls, { id = girl.id, name = girl.name, word = girl.word })\n\tend\n\ttable.insert(page.rows, { kind = row.kind, tier = row.tier, girls = girls })\nend\n\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/shared/GemkinGuidebook.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round19.MapPass40Round19.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round19.py", line 16, in test_guard
+    self.assertIn('if type(t) ~= "number" or t ~= t or math.abs(t) == math.huge or t < 0 then\n\t\tt = 0.01\n\tend', block, str(p))
+AssertionError: 'if type(t) ~= "number" or t ~= t or math.abs(t) == math.huge or t < 0 then\n\t\tt = 0.01\n\tend' not found in 'local function colourClose(a, b, tol: number?): boolean\n\tif typeof(a) ~= "Color3" or typeof(b) ~= "Color3" then\n\t\treturn false\n\tend\n\tlocal t = tol or 0.01\n\treturn math.abs(a.R - b.R) <= t and math.abs(a.G - b.G) <= t and math.abs(a.B - b.B) <= t\nend\n\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/DayCycle.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_map_pass40_round20.MapPass40Round20.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass40_round20.py", line 16, in test_guard
+    self.assertIn('if typeof(player) ~= "Instance" or not player:IsA("Player") then\n\t\treturn false\n\tend', block, str(p))
+AssertionError: 'if typeof(player) ~= "Instance" or not player:IsA("Player") then\n\t\treturn false\n\tend' not found in 'function Save.save(player)\n\tlocal s = sessions[player]\n\tif not s or not s.writable or s.loading then return false end\n\twhile s.writing do task.wait() end\n\tif not s.writable or sessions[player] ~= s then return false end\n\ts.writing = true\n\tlocal ok, why = attempt(s, player)\n\ts.writing = false\n\tif ok then\n\t\tpending[s.key] = nil\n\t\tplayer:SetAttribute("HG_SaveState", "ready")\n\t\tpublish("ready")\n\t\tprint(string.format("[Save] wrote profile for %s %s", player.Name, Save.summary(player)))\n\t\treturn true\n\tend\n\tif why == "newer profile" then\n\t\ts.writable = false\n\t\tplayer:SetAttribute("HG_SaveState", "conflict")\n\t\tpublish("conflict")\n\t\twarn(string.format("[Save] %s stays unwritten: the store holds a newer profile", player.Name))\n\t\treturn false\n\tend\n\tremember(s)\n\tplayer:SetAttribute("HG_SaveState", "retry")\n\tpublish("retry")\n\twarn(string.format("[Save] write refused for %s (%s), kept for retry", player.Name, why))\n\treturn false\nend\n\n' : /workspace/chats/5a745508130e183a293dc2fd/projects/hidden-gems-beta/src/server/Save.luau
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.004s
+
+FAILED (failures=20)

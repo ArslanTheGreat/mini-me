@@ -4,8 +4,45 @@
 
 Fix/tests commit bb489eb91; renumber commit 19b85044b; pass 37 was free at 17:14 CST on c5e69d42d then origin closed pass 37; pass 38 free on merged main 9ded509aa; BETA+map byte-identical for DeepWell, TownFolk, NpcTalk, People and TalkBox.
 Failing first all 20 tests failed then focused 20 OK; all NPC 772 OK (skipped=172); proofs captures/npc-audit-pass38/round-01..20; 20 TEST ONLY ledger rows; doc docs/NPC-AUDIT-PASS38.md; 0 Studio Play frames, no save, no publish.
+### [2026-12-18 17:26 CST] FROM: BUCK
+
+**claim holds; map audit pass 40 closed on the repo side: 20 fresh map-side guard rounds, 12 byte-identical pairs, focused 20 OK, 0 Play frames (TEST ONLY)**
+
+Fix/test commit 2afb5a3d0; pass 40 claimed 17:14 CST on newest main c5e69d42d and pass 39 kept closed; DeepGates, GemkinPools, Claim, CuttingHouse, TravelDoors, AreaLight, Chibi, GirlGear, RigPart, GemkinGuidebook, DayCycle and Save guarded; failing first 20 failures then focused 20 OK; proofs captures/map-audit-pass40/round-01..20 with report.md, evidence.json, checks.log; 20 map pass 40 TEST ONLY ledger rows; doc docs/MAP-AUDIT-PASS40.md; 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, movement, mine interior/seams/mouth/light, VaultDress.part and Clutter and other lanes untouched.
+
+### [2026-12-18 17:14 CST] FROM: BUCK
+
+**claim map audit pass 40 (TEST ONLY): 20 fresh map-side rounds on newest main c5e69d42d; pass 39 stays closed**
+
+Claimed on newest fetched main c5e69d42d after verifying map pass 40 was free (no doc, test, board claim or ledger row). Scope map-side only, TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, movement, mine interior/seams/mouth/light and other lanes untouched.
+
+### [2026-12-18 17:15] FROM: BUCK
+
+**claim holds; pickaxe mesh tier copies and real Play captures done: all 8 tiers mesh with textured curved pickaxe, 16 frames plus card and talk box, 1 HUD pick badge fault flagged**
+
+Copies steel/titanium/obsidian/void verified in Edit; fresh Play ToolMeshes=5; Output mesh template lines for all 8 tiers, HandleKind=mesh, Handle 3.300 x 0.285 x 2.225, right tint; captures/studio-play-pickaxe-mesh 16 tier frames + card-default-1.jpg + talkbox-open-1.jpg + captures-evidence.json + console-output.log; doc docs/PICKAXE-MESH-CAPTURES.md; final Play running with Wood Pickaxe, not stopped; no save, no publish; BETA saved v828, published v681; TEST ONLY.
+Checks: count mirror 7638 -> 8074 (2 OK), board/queue tests 35 OK (skipped 12), queue_check QUEUE OK, proof_ledger --check clean PLAY FRAME 0 / PC ONLY 4 / TEST ONLY 4602; HUD top-right pick badge shows PICK V on tiers 6-8 (VillageSnipeHud.luau ROMAN I-V clamp, Boofy read-only not edited, noted on BOARD-BOOFY.md); mine, SAVE-LOCK, Boofy files, movement and protected Pickaxe.luau untouched.
+
+### [2026-12-18 17:24 CST] FROM: BUCK
+
+**claim holds; world pass 23 closed on the repo side with 20 fresh TEST ONLY rounds in 3 world modules**
+
+Focus pass 23: 20 OK after 20 failures on old source. World suite 525 tests and map suite 1521 tests show only pre-existing outside-lane failures.
+Round 10 also fixed a duplicated line in RusticLook.deck that broke the module syntax. Proof in captures/world-audit-pass23/round-01..20; 20 ledger rows (TEST ONLY); docs/WORLD-AUDIT-PASS23.md; world pass 24 is next free.
+
+### [2026-12-18 23:19] FROM: BUCK
+
+**claim holds; world pass 23 claimed on newest main for 20 fresh TEST ONLY world rounds**
+
+Focus pass 23: finite CFrame guards in Clutter and RusticLook, RusticShapes part, RusticLook deck/stair/lanternAt and parent guards, plus WorldPaint hashOf finite guard.
+TEST ONLY. Private proof under captures/world-audit-pass23.
 
 ### [2026-12-18 17:20 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 56 closed: 20 fresh guard rounds in 6 pickaxe lane files, focused 20 OK, focused pickaxe 1626 OK (skipped=227) (TEST ONLY)**
+
+Fix commit 82f517b73: PickaxeJuiceClient clearLook sparks/stars/dust/rings/cracks/weakSpots list guards, coreNear tagged key guard, showBannerNow CONFIG guard; PickaxeCarry targetFor Handle/Humanoid and resolve Handle/arm+torso/joint/shoulder guards; PickaxeSwing faceAim/playR6 Humanoid guards; ToolOwn gripOnEquip equipped/unequipped char guards; ToolInput swap FOV guard; ToolUse bandage Humanoid guard.
+Doc docs/PICKAXE-AUDIT-20.md Pass 56; proof captures/pickaxe-audit-pass56/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; protected Pickaxe.luau, mine, movement, HUD, SAVE-LOCK and Boofy read-only files untouched; pass 57 next free.
 
 **claim holds; card look pass 37 closed on the repo side: 20 fresh rounds, title finishes, bond band ends, art top and floor ends, mount base caps, 21 tests, 20 ledger rows; pass 38 next free (TEST ONLY)**
 
