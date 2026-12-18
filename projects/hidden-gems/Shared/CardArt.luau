@@ -1234,6 +1234,8 @@ function CardArt.page(parent, g, opts)
 		string.format("LV %d - BOND %d%%", level, bondPercent))
 	bondLine.TextXAlignment = Enum.TextXAlignment.Left
 	bondLine.ZIndex = 5
+	bondLine.TextScaled = false
+	bondLine.TextSize = CardArt.LINE_SIZE
 	-- Pass 108: heritage is a plain label on the tap page only. It never shows on the card face.
 	if g.heritage and g.heritage ~= "" then
 		if type(g.heritage) ~= "string" then
