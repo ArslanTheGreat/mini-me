@@ -476,7 +476,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- engages within half a stud of 26 and then eases over 0.45 s (`MovePose.EASE.sprint`).
 	-- `Humanoid:MoveTo` walks the character without setting `MoveDirection`, so a character that is moving with
 	-- no move vector reads its own velocity: the direction the body is really going is the direction to pose.
-	local moveX, moveZ = move.X, move.Z
+	local moveX, moveZ = move.X, move.Z; if type(moveX) ~= "number" or moveX ~= moveX or math.abs(moveX) == math.huge then moveX = 0 end; if type(moveZ) ~= "number" or moveZ ~= moveZ or math.abs(moveZ) == math.huge then moveZ = 0 end
 	if moveX == 0 and moveZ == 0 and speed > 0.1 then
 		local unit = if flat.Magnitude > 0.001 then flat.Unit else Vector3.zero
 		moveX, moveZ = unit.X, unit.Z
