@@ -42,6 +42,13 @@ and no white areas (only the small chest logo on the shirt). Applied in Studio P
 `GetAppliedDescription()` returned `Shirt = 607785314`, `Pants = 382537569`, and the spawn frame
 shows the dark jacket and dark jeans.
 
+## Brightness pass 3 (18 Dec 2026): pants slot blank again for dark shoes and legs
+
+The "Black Jeans" pants (`382537569`) rendered grey jeans with light tan shoes that read bright
+at noon in Studio Play. The pants slot is `0` again, so the stock R6 legs and feet keep their
+plain dark StarterCharacter colour and there is no bright shoe band. The shirt stays **ROBLOX
+Jacket** `607785314`. Both BETA and map copies of `Shared/BlockyLook.luau` are byte-identical.
+
 ## History: the earlier pair (no longer worn)
 
 | Garment | Catalog name | Asset ID | Type | What it gave the look |

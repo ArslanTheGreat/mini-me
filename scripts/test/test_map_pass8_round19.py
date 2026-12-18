@@ -31,7 +31,9 @@ class MapPass8Round19(unittest.TestCase):
 
     def test_old_overlapping_y_is_gone(self) -> None:
         self.assertNotIn("carry.Position = UDim2.fromOffset(12, 350)", self.rush)
-        self.assertEqual(1, self.rush.count("carry.Position = UDim2.fromOffset(12, 384)"))
+        # Walk-around pass 3 of 3 moved the carry line to y 400 (announcement line moved to y 352
+        # so it clears the quest panel and FIELD GUIDE button at y 314..346).
+        self.assertEqual(1, self.rush.count("carry.Position = UDim2.fromOffset(12, 400)"))
 
 
 if __name__ == "__main__":

@@ -50,7 +50,8 @@ end
 -- the announcement: one line under the field-work panel
 local line = Instance.new("Frame")
 line.Name = "RushLine"
-line.Position = UDim2.fromOffset(12, 302)
+-- Walk-around pass: y 302 overlapped the quest panel bottom and the FIELD GUIDE button (y 314..346).
+line.Position = UDim2.fromOffset(12, 352)
 line.Size = UDim2.fromOffset(clampedWidth(566), 42)
 line.BackgroundColor3 = Color3.fromRGB(46, 32, 14)
 line.BackgroundTransparency = 0.08
@@ -90,7 +91,7 @@ _ = labelLike
 local carry = Instance.new("Frame")
 carry.Name = "CarryLine"
 -- Pass 8 round 19: the carry line sits below the field guide button (y 320 to 352).
-carry.Position = UDim2.fromOffset(12, 384)
+carry.Position = UDim2.fromOffset(12, 400)
 carry.Size = UDim2.fromOffset(clampedWidth(430), 38)
 carry.BackgroundColor3 = GOLD
 carry.BackgroundTransparency = 0.05

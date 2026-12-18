@@ -160,6 +160,9 @@ function Route.start()
 	local baseY = 12
 	local zLine = 786
 
+	-- Walk-around pass: the landing step sat at y 12.2 with no way up from the street (y 0), so the
+	-- climb was unreachable. A timber stair now climbs from the street south of the step to it.
+	stairZ(4104, 0, 800, baseY, zLine + 2.6, 3.2)
 	-- the climb starts where the plaza already ends
 	part("Route landing step", CFrame.new(4104, baseY + 0.2, zLine), Vector3.new(4, 0.4, 4), P.plank, M.WoodPlanks, true)
 	flight(4104, baseY, 4120, 22.8, zLine, 3.2)

@@ -54,7 +54,10 @@ local function update(applyDay)
 	if here then
 		if applied ~= here then
 			applied = here
-			workspace:SetAttribute(ZoneLight.DARK_ATTRIBUTE, here)
+			-- Brightness pass 3: DayCycle yields only on boolean true (`HG_DarkZone == true`). This used
+			-- to store the area name string, so the surface clock never held and the server kept writing
+			-- day light over the cave fade every 0.25 s. The area name stays on player.HG_CaveArea.
+			workspace:SetAttribute(ZoneLight.DARK_ATTRIBUTE, true)
 			print(string.format("[ZoneLight] a player is in %s: the surface clock holds while the client fades", here))
 		end
 	elseif applied then
