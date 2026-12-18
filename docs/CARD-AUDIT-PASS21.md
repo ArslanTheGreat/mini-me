@@ -29,3 +29,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-03/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass21_round03.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7126; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 04 - Art inset bottom rail
+
+- **Fault / gap:** The art inset had a top rail but no bottom rail, so the picture window read open along the base.
+- **Fix:** Add a static 1 px stone Art inset bottom rail inside the art window at x 3, y 46, 78 by 1, FRAME_RIM at 0.65, ZIndex 4. Fix commit `9318aa0cb`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-04/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass21_round04.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7127; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
