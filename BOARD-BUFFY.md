@@ -124,6 +124,45 @@ holders returns an empty list early when player is not an Instance. TEST ONLY, 0
 **claim holds; pickaxe audit pass 36 round 20: ToolOwn.gripOnEquip refuses non-Instance tool or player (TEST ONLY)**
 
 gripOnEquip returns early when tool or player is not an Instance. TEST ONLY, 0 Studio Play frames.
+### [2026-12-18 03:31] FROM: BUCK
+
+**claim holds; pickaxe audit pass 35 rounds 18-20: PhysicalMining core timer config and PickaxeSwing dt raw guards (TEST ONLY)**
+
+spawnCore guards raw Config.revealSeconds and Config.coreSeconds before tonumber; PickaxeSwing PreSimulation guards raw dt before tonumber; tests 18-20 failed first then passed, map copies byte-identical.
+TEST ONLY, 0 done, 0 Studio Play frames.
+
+### [2026-12-18 03:31] FROM: BUCK
+
+**claim holds; pickaxe audit pass 35 rounds 13-17: ToolUse cooldown and bandage health, MineLife root timer raw guards (TEST ONLY)**
+
+onUse guards raw Cooldown, bandage guards raw Health and MaxHealth, hitCreature guards raw HG_RootUntil, loopCritter guards raw HG_RootSlowUntil; tests 13-17 failed first then passed, map copies byte-identical.
+TEST ONLY, 0 done, 0 Studio Play frames.
+
+### [2026-12-18 03:31] FROM: BUCK
+
+**claim holds; pickaxe audit pass 35 rounds 2-12: PickaxeCarry stage, idle rate and rhythm entry guards (TEST ONLY)**
+
+swingDropFor, swingLeanFor, leanBlendFor, leanDepthFor, leanReturnFor, swingLiftFor, swingLiftBlendFor, liftDepthFor, liftReturnFor refuse a non-number stage; idleLift guards raw IDLE_RATE and rhythmFor guards raw RHYTHM_RELEASE rows; tests 02-12 failed first then passed, map copy byte-identical.
+TEST ONLY, 0 done, 0 Studio Play frames.
+### [2026-12-18 03:32] FROM: BUCK
+
+**claim holds; NPC audit pass 12 rounds 6-10: TownFolk door clearance guards, NpcTalk remote, press and clipLine guards (TEST ONLY)**
+
+clearOfDoors rejects non-finite x/z and reads each door Position/Size inside pcall; NpcTalk disconnects old server listener, validates stored press time and trims spaces before a period; map copies synced.
+Tests round 06-10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; world pass 11 rounds 6-9: HoleGrid, SeamFloor, SeamRush and TravelDoors guards (TEST ONLY)**
+
+Rounds 6-9: strict walkOnly; existing-floor early return before SeamFloor rebuild; paid seam instance guard; portal heartbeat dt finite/non-negative guard.
+Tests 06-09 failed first then passed; map copies synced with map-only branches kept; TEST ONLY, 0 Studio Play frames.
+### [2026-12-18 03:30] FROM: BUCK
+
+**claim holds; NPC audit pass 12 rounds 2-5: People eye, head-look and walker index guards, TownFolk look target (TEST ONLY)**
+
+People.eyesOf keeps GuiObject eye frames, animateIdle guards head-look local point, heartbeat normalizes entry.index, TownFolk rejects zero-length look targets; map copies synced.
+Tests round 02-05 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-18 03:24] FROM: BUCK
 

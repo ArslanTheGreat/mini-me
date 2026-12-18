@@ -68,14 +68,6 @@ function SeamFloor.start()
 		return
 	end
 	local seamPos = seam.Position
-	local old = workspace:FindFirstChild("HG_SeamFloor")
-	if old then
-		old:Destroy()
-	end
-	local folder = Instance.new("Folder")
-	folder.Name = "HG_SeamFloor"
-	folder.Parent = workspace
-
 	-- how wide a floor is needed: shoulders, three steps in every direction
 	local params = floorParams({ seam.Parent })
 	local attr = seam.Parent and seam.Parent:GetAttribute("FloorY")
@@ -92,6 +84,13 @@ function SeamFloor.start()
 		started = true
 		return
 	end
+	local old = workspace:FindFirstChild("HG_SeamFloor")
+	if old then
+		old:Destroy()
+	end
+	local folder = Instance.new("Folder")
+	folder.Name = "HG_SeamFloor"
+	folder.Parent = workspace
 	local cx, cz = seamPos.X - 2, seamPos.Z
 	-- One solid floor slab, top flush with the tier floor. Everything else is non-colliding trim:
 	-- overlapping colliding steps, lips and a landing were thin ledges the player tripped on.

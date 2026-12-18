@@ -340,6 +340,9 @@ local function close(reason: string)
 end
 
 function SeamRush.paid(player: Player, seam: Model)
+	if not seam or typeof(seam) ~= "Instance" then
+		return
+	end
 	if not seam:GetAttribute("Rush") or seam:GetAttribute("RushPaid") then
 		return
 	end

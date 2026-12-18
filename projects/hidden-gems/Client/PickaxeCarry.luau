@@ -310,7 +310,12 @@ function PickaxeCarry.rhythmFor(stage): number
 	end
 	n = math.clamp(math.floor(n), 1, 3)
 	local rows = PickaxeCarry.RHYTHM_RELEASE
-	local value = if type(rows) == "table" and rows[n] ~= nil then tonumber(rows[n]) else 1.0
+	-- Pass 35 round 12: a non-number, non-string RHYTHM_RELEASE entry must not be passed to tonumber.
+	local raw = if type(rows) == "table" then rows[n] else nil
+	if type(raw) ~= "number" and type(raw) ~= "string" then
+		raw = nil
+	end
+	local value = if raw ~= nil then tonumber(raw) else 1.0
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 1.0
 	end
@@ -465,6 +470,10 @@ function PickaxeCarry.dropReturnFor(stage): number
 end
 
 function PickaxeCarry.swingDropFor(stage): number
+	-- Pass 35 round 2: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
@@ -482,6 +491,10 @@ function PickaxeCarry.swingDropFor(stage): number
 end
 
 function PickaxeCarry.swingLeanFor(stage): number
+	-- Pass 35 round 3: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
@@ -499,6 +512,10 @@ function PickaxeCarry.swingLeanFor(stage): number
 end
 
 function PickaxeCarry.leanBlendFor(stage): number
+	-- Pass 35 round 4: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
@@ -516,6 +533,10 @@ function PickaxeCarry.leanBlendFor(stage): number
 end
 
 function PickaxeCarry.leanDepthFor(stage): number
+	-- Pass 35 round 5: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
@@ -533,6 +554,10 @@ function PickaxeCarry.leanDepthFor(stage): number
 end
 
 function PickaxeCarry.leanReturnFor(stage): number
+	-- Pass 35 round 6: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
@@ -550,6 +575,10 @@ function PickaxeCarry.leanReturnFor(stage): number
 end
 
 function PickaxeCarry.swingLiftFor(stage): number
+	-- Pass 35 round 7: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
@@ -566,6 +595,10 @@ function PickaxeCarry.swingLiftFor(stage): number
 end
 
 function PickaxeCarry.swingLiftBlendFor(stage): number
+	-- Pass 35 round 8: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
@@ -583,6 +616,10 @@ function PickaxeCarry.swingLiftBlendFor(stage): number
 end
 
 function PickaxeCarry.liftDepthFor(stage): number
+	-- Pass 35 round 9: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
@@ -600,6 +637,10 @@ function PickaxeCarry.liftDepthFor(stage): number
 end
 
 function PickaxeCarry.liftReturnFor(stage): number
+	-- Pass 35 round 10: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
@@ -638,6 +679,10 @@ function PickaxeCarry.idleLift(clock: number): number
 	local amp = tonumber(PickaxeCarry.IDLE_BREATH) or 0.012
 	if not isFiniteNumber(amp) then
 		amp = 0.012
+	end
+	-- Pass 35 round 11: a non-number, non-string IDLE_RATE must not be passed to tonumber.
+	if type(PickaxeCarry.IDLE_RATE) ~= "number" and type(PickaxeCarry.IDLE_RATE) ~= "string" then
+		PickaxeCarry.IDLE_RATE = nil
 	end
 	local rate = tonumber(PickaxeCarry.IDLE_RATE) or 1.8
 	if not isFiniteNumber(rate) then

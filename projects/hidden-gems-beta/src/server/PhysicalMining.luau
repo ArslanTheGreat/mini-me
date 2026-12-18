@@ -758,9 +758,9 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 		print(string.format("[Mining] cut prompt fired by %s: %s", who.Name, line))
 		-- Pass 130: the cut face glows for 6 s (Config.revealSeconds), then settles and goes
 		-- Pass 24 round 11: non-finite or non-positive reveal and core lives must fall back to 6 s and 60 s.
-		-- Pass 36 round 09: a non-number, non-string Config.revealSeconds must not be passed to tonumber.
+		-- Pass 35 round 18: a non-number, non-string Config.revealSeconds must not be passed to tonumber.
 		if type(Config.revealSeconds) ~= "number" and type(Config.revealSeconds) ~= "string" then
-			Config["revealSeconds"] = nil
+			Config.revealSeconds = nil
 		end
 		local glowSeconds = tonumber(Config.revealSeconds) or 6
 		if glowSeconds ~= glowSeconds or glowSeconds <= 0 or glowSeconds > 3600 or math.abs(glowSeconds) == math.huge then
@@ -853,9 +853,9 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 		owner:SetAttribute("BETA_Toast", "Loose core: E cuts it, Q takes it")
 	end)
 	-- ORE-DROPS.md: a revealed core lives 60 s
-	-- Pass 36 round 10: a non-number, non-string Config.coreSeconds must not be passed to tonumber.
+	-- Pass 35 round 19: a non-number, non-string Config.coreSeconds must not be passed to tonumber.
 	if type(Config.coreSeconds) ~= "number" and type(Config.coreSeconds) ~= "string" then
-		Config["coreSeconds"] = nil
+		Config.coreSeconds = nil
 	end
 	local coreSeconds = tonumber(Config.coreSeconds) or 60
 	if coreSeconds ~= coreSeconds or coreSeconds <= 0 or coreSeconds > 86400 or math.abs(coreSeconds) == math.huge then

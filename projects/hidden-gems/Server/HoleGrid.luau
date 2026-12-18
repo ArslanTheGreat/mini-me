@@ -62,6 +62,9 @@ function HoleGrid.start(walkOnly: boolean?)
 	if started then
 		return
 	end
+	if walkOnly ~= true then
+		walkOnly = nil
+	end
 	local old = workspace:FindFirstChild("HG_HoleGrid")
 	if old then
 		old:Destroy()

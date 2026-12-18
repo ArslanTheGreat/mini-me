@@ -490,11 +490,11 @@ RunService.PreSimulation:Connect(function(dt)
 			active[character] = nil
 			continue
 		end
-		-- Pass 36 round 03: a non-number, non-string dt must not be passed to tonumber.
+		-- Pass 8 round 5: a NaN or negative dt must not poison the swing clock.
+		-- Pass 35 round 20: a non-number, non-string dt must not be passed to tonumber.
 		if type(dt) ~= "number" and type(dt) ~= "string" then
 			dt = 0
 		end
-		-- Pass 8 round 5: a NaN or negative dt must not poison the swing clock.
 		local step = tonumber(dt)
 		if not step or step ~= step or step < 0 then
 			step = 0

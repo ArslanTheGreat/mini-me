@@ -741,6 +741,9 @@ local function startPortalLoop(holder: Instance)
 		if #rifts == 0 then
 			return
 		end
+		if type(dt) ~= "number" or dt ~= dt or dt == math.huge or dt == -math.huge or dt < 0 then
+			dt = 0
+		end
 		local t0 = os.clock()
 		ticks += 1
 		elapsed += dt
