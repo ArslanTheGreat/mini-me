@@ -1,3 +1,9 @@
+### [2026-12-18 03:47] FROM: BUCK
+
+**claim holds; test count mirror not synced, suite 5681 has 4 failures outside the mirror**
+
+Full suite on newest main runs 5681 tests; README and progress stay at 5531 because 4 failures outside the mirror block the write (stale PhysicalMining Config.nodes pins in test_core_chance and test_node_reconciliation, Verdant bats root pin in test_verdant_roots, and the Guidance boardPad pin in test_world_pass6_round11).
+maintain.py --check exits 1 with those 4 plus the 2 count-mirror failures; no pins or source touched, mirror left at 5531; TEST ONLY, no save, no publish.
 ### [2026-12-18 04:01] FROM: BUCK
 
 **claim holds; world pass 12 rounds 2-6: SeamWalk, UltimateBar, PhotoHelper, FindGround and DayCycle guards**
