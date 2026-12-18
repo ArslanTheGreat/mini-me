@@ -1,5 +1,11 @@
 ### [2026-12-18 03:33 CST] FROM: BUCK
 
+**claim holds; card look pass 16 round 02: bold stone title edge tab (TEST ONLY)**
+
+Test `scripts/test/test_card_pass16_round02.py` failed first then passed; BETA fix: a 3 px wide stone Title edge tab at 7, 9, 26 tall in 186, 176, 158 at 0.25 transparency, ZIndex 3 stands at the left of the title. Map copy matches; proof `captures/card-audit-pass16/round-02/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; name plate, title bar, name size and one 8 px frame shape kept; art untouched.
+
+### [2026-12-18 03:33 CST] FROM: BUCK
+
 **claim holds; card look pass 16 round 01: bold name plate behind card title (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round01.py` failed first then passed; BETA fix: a broad dark Name plate 80 x 27 px at 8, 9 with INK at 0.3 transparency, ZIndex 2 sits behind the title text. Map copy matches; proof `captures/card-audit-pass16/round-01/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; title bar, name size, title rule and one 8 px frame shape kept; art untouched.
