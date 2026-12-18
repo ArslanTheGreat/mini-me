@@ -1,0 +1,185 @@
+test_round_01_guard (test_pickaxe_pass47_round01.PickaxePass47Round01Test.test_round_01_guard) ... FAIL
+test_round_02_guard (test_pickaxe_pass47_round02.PickaxePass47Round02Test.test_round_02_guard) ... FAIL
+test_round_03_guard (test_pickaxe_pass47_round03.PickaxePass47Round03Test.test_round_03_guard) ... FAIL
+test_round_04_guard (test_pickaxe_pass47_round04.PickaxePass47Round04Test.test_round_04_guard) ... FAIL
+test_round_05_guard (test_pickaxe_pass47_round05.PickaxePass47Round05Test.test_round_05_guard) ... FAIL
+test_round_06_guard (test_pickaxe_pass47_round06.PickaxePass47Round06Test.test_round_06_guard) ... FAIL
+test_round_07_guard (test_pickaxe_pass47_round07.PickaxePass47Round07Test.test_round_07_guard) ... FAIL
+test_round_08_guard (test_pickaxe_pass47_round08.PickaxePass47Round08Test.test_round_08_guard) ... FAIL
+test_round_09_guard (test_pickaxe_pass47_round09.PickaxePass47Round09Test.test_round_09_guard) ... FAIL
+test_round_10_guard (test_pickaxe_pass47_round10.PickaxePass47Round10Test.test_round_10_guard) ... FAIL
+test_round_11_guard (test_pickaxe_pass47_round11.PickaxePass47Round11Test.test_round_11_guard) ... FAIL
+test_round_12_guard (test_pickaxe_pass47_round12.PickaxePass47Round12Test.test_round_12_guard) ... FAIL
+test_round_13_guard (test_pickaxe_pass47_round13.PickaxePass47Round13Test.test_round_13_guard) ... FAIL
+test_round_14_guard (test_pickaxe_pass47_round14.PickaxePass47Round14Test.test_round_14_guard) ... FAIL
+test_round_15_guard (test_pickaxe_pass47_round15.PickaxePass47Round15Test.test_round_15_guard) ... FAIL
+test_round_16_guard (test_pickaxe_pass47_round16.PickaxePass47Round16Test.test_round_16_guard) ... FAIL
+test_round_17_guard (test_pickaxe_pass47_round17.PickaxePass47Round17Test.test_round_17_guard) ... FAIL
+test_round_18_guard (test_pickaxe_pass47_round18.PickaxePass47Round18Test.test_round_18_guard) ... FAIL
+test_round_19_guard (test_pickaxe_pass47_round19.PickaxePass47Round19Test.test_round_19_guard) ... FAIL
+test_round_20_guard (test_pickaxe_pass47_round20.PickaxePass47Round20Test.test_round_20_guard) ... FAIL
+
+======================================================================
+FAIL: test_round_01_guard (test_pickaxe_pass47_round01.PickaxePass47Round01Test.test_round_01_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round01.py", line 20, in test_round_01_guard
+    self.assertIn(guard, fn)
+AssertionError: 'if type(PickaxeJuice.CONFIG) ~= "table" then' not found in 'function PickaxeJuice.pitch(): number\n\tlocal c = PickaxeJuice.CONFIG\n\t\n\tlocal rawLow, rawHigh = c.soundPitchLow, c.soundPitchHigh\n\tif type(rawLow) ~= "number" and type(rawLow) ~= "string" then\n\t\trawLow = nil\n\tend\n\tif type(rawHigh) ~= "number" and type(rawHigh) ~= "string" then\n\t\trawHigh = nil\n\tend\n\tc = { soundPitchLow = rawLow, soundPitchHigh = rawHigh }\n\t\n\tlocal low = tonumber(c.soundPitchLow)\n\tlocal high = tonumber(c.soundPitchHigh)\n\tif not low or low ~= low or math.abs(low) == math.huge then\n\t\tlow = 0.92\n\tend\n\tif not high or high ~= high or math.abs(high) == math.huge then\n\t\thigh = 1.12\n\tend\n\tif high < low then\n\t\thigh = low\n\tend\n\treturn low + math.random() * (high - low)\nend\n\n\n\n\n'
+
+======================================================================
+FAIL: test_round_02_guard (test_pickaxe_pass47_round02.PickaxePass47Round02Test.test_round_02_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round02.py", line 20, in test_round_02_guard
+    self.assertIn(guard, fn)
+AssertionError: 'if type(PickaxeJuice.CONFIG) ~= "table" then' not found in 'function PickaxeJuice.isRare(grade): boolean\n\t\n\tif type(grade) ~= "number" and type(grade) ~= "string" then\n\t\treturn false\n\tend\n\tlocal g = tonumber(grade)\n\t\n\tif not g or g ~= g or math.abs(g) == math.huge then\n\t\treturn false\n\tend\n\t\n\tif type(PickaxeJuice.CONFIG.rareGrade) ~= "number" and type(PickaxeJuice.CONFIG.rareGrade) ~= "string" then\n\t\tPickaxeJuice.CONFIG.rareGrade = nil\n\tend\n\tlocal rare = tonumber(PickaxeJuice.CONFIG.rareGrade)\n\tif not rare or rare ~= rare or math.abs(rare) == math.huge then\n\t\trare = 4\n\tend\n\treturn g >= rare\nend\n\nreturn PickaxeJuice'
+
+======================================================================
+FAIL: test_round_03_guard (test_pickaxe_pass47_round03.PickaxePass47Round03Test.test_round_03_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round03.py", line 22, in test_round_03_guard
+    self.assertIn(guard, fn)
+AssertionError: 'if type(PickaxeJuice.CONFIG) ~= "table" then' not found in 'local function sparkCount(): number\n\t\n\tif type(PickaxeJuice.CONFIG.sparkCount) ~= "number" and type(PickaxeJuice.CONFIG.sparkCount) ~= "string" then\n\t\tPickaxeJuice.CONFIG.sparkCount = nil\n\tend\n\tlocal n = tonumber(PickaxeJuice.CONFIG.sparkCount)\n\tif not n or n ~= n or math.abs(n) == math.huge then\n\t\treturn 0\n\tend\n\treturn math.max(0, math.floor(n))'
+
+======================================================================
+FAIL: test_round_04_guard (test_pickaxe_pass47_round04.PickaxePass47Round04Test.test_round_04_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round04.py", line 20, in test_round_04_guard
+    self.assertIn(guard, fn)
+AssertionError: 'if type(PickaxeJuice.ORDER) ~= "table" or #PickaxeJuice.ORDER < 1 then' not found in 'function PickaxeJuice.profile(pick): any\n\t\n\tif type(pick) ~= "number" and type(pick) ~= "string" then\n\t\tpick = 1\n\tend\n\tlocal n = tonumber(pick)\n\t\n\tif not n or not (n >= 1) or n == math.huge then\n\t\tn = 1\n\tend\n\tn = math.clamp(math.floor(n), 1, #PickaxeJuice.ORDER)\n\tlocal first = PickaxeJuice.ORDER[1]\n\treturn PickaxeJuice.PROFILES[PickaxeJuice.ORDER[n]]\n\t\tor (first and PickaxeJuice.PROFILES[first])\n\t\tor PickaxeJuice.PROFILES.wood\nend\n\n\n\n'
+
+======================================================================
+FAIL: test_round_05_guard (test_pickaxe_pass47_round05.PickaxePass47Round05Test.test_round_05_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round05.py", line 20, in test_round_05_guard
+    self.assertIn(guard, fn)
+AssertionError: 'if type(PickaxeJuice.PROFILES) ~= "table" then' not found in 'function PickaxeJuice.profile(pick): any\n\t\n\tif type(pick) ~= "number" and type(pick) ~= "string" then\n\t\tpick = 1\n\tend\n\tlocal n = tonumber(pick)\n\t\n\tif not n or not (n >= 1) or n == math.huge then\n\t\tn = 1\n\tend\n\tn = math.clamp(math.floor(n), 1, #PickaxeJuice.ORDER)\n\tlocal first = PickaxeJuice.ORDER[1]\n\treturn PickaxeJuice.PROFILES[PickaxeJuice.ORDER[n]]\n\t\tor (first and PickaxeJuice.PROFILES[first])\n\t\tor PickaxeJuice.PROFILES.wood\nend\n\n\n\n'
+
+======================================================================
+FAIL: test_round_06_guard (test_pickaxe_pass47_round06.PickaxePass47Round06Test.test_round_06_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round06.py", line 20, in test_round_06_guard
+    self.assertIn(guard, fn)
+AssertionError: 'if type(PickaxeJuice.STAGE_FEEL) ~= "table" or #PickaxeJuice.STAGE_FEEL < 1 then' not found in 'function PickaxeJuice.stageFeel(stage): any\n\t\n\tif type(stage) ~= "number" and type(stage) ~= "string" then\n\t\tstage = 1\n\tend\n\tlocal n = tonumber(stage) or 1\n\tif not n or n ~= n or n == math.huge or n == -math.huge then\n\t\tn = 1\n\tend\n\tn = math.clamp(math.floor(n), 1, #PickaxeJuice.STAGE_FEEL)\n\treturn PickaxeJuice.STAGE_FEEL[n]\nend\n\n\n\n'
+
+======================================================================
+FAIL: test_round_07_guard (test_pickaxe_pass47_round07.PickaxePass47Round07Test.test_round_07_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round07.py", line 20, in test_round_07_guard
+    self.assertIn(guard, fn)
+AssertionError: 'if type(PickaxeJuice.STAGE_SWING) ~= "table" or #PickaxeJuice.STAGE_SWING < 1 then' not found in 'function PickaxeJuice.swingFeel(stage): any\n\t\n\tif type(stage) ~= "number" and type(stage) ~= "string" then\n\t\tstage = 1\n\tend\n\tlocal n = tonumber(stage) or 1\n\tif not n or n ~= n or n == math.huge or n == -math.huge then\n\t\tn = 1\n\tend\n\tn = math.clamp(math.floor(n), 1, #PickaxeJuice.STAGE_SWING)\n\treturn PickaxeJuice.STAGE_SWING[n]\nend\n\n'
+
+======================================================================
+FAIL: test_round_08_guard (test_pickaxe_pass47_round08.PickaxePass47Round08Test.test_round_08_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round08.py", line 20, in test_round_08_guard
+    self.assertIn(guard, fn)
+AssertionError: 'if type(PickaxeClip.KEYS) ~= "table" or #PickaxeClip.KEYS < 1 then' not found in 'function PickaxeClip.sampleR6(time: number)\n\treturn sampleR6Keys(PickaxeClip.KEYS, time)\nend\n\n\n'
+
+======================================================================
+FAIL: test_round_09_guard (test_pickaxe_pass47_round09.PickaxePass47Round09Test.test_round_09_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round09.py", line 20, in test_round_09_guard
+    self.assertIn(guard, fn)
+AssertionError: 'if type(row) ~= "table" or type(row.keys) ~= "table" or #row.keys < 1 then' not found in 'function PickaxeClip.sampleStrikeR6(stage: number, time: number)\n\tlocal row = PickaxeClip.strike(stage)\n\treturn sampleR6Keys(row.keys, time)\nend\n\n\n\n'
+
+======================================================================
+FAIL: test_round_10_guard (test_pickaxe_pass47_round10.PickaxePass47Round10Test.test_round_10_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round10.py", line 20, in test_round_10_guard
+    self.assertIn(guard, fn)
+AssertionError: 'if type(PickaxeClip.PATTERN_NEXT) ~= "table" then' not found in 'function PickaxeClip.nextStage(stage: number)\n\tlocal n = normalizeStage(stage)\n\treturn PickaxeClip.PATTERN_NEXT[n]\nend\n\n'
+
+======================================================================
+FAIL: test_round_11_guard (test_pickaxe_pass47_round11.PickaxePass47Round11Test.test_round_11_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round11.py", line 21, in test_round_11_guard
+    self.assertIn(guard, fn)
+AssertionError: 'if type(PickaxeClip.WRIST_DEG) ~= "table" or type(key) ~= "table" then' not found in 'local function wristOf(key)\n\treturn PickaxeClip.WRIST_DEG[key.frame] or 0\nend\n\n'
+
+======================================================================
+FAIL: test_round_12_guard (test_pickaxe_pass47_round12.PickaxePass47Round12Test.test_round_12_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round12.py", line 20, in test_round_12_guard
+    self.assertIn(guard, fn)
+AssertionError: 'if type(PickaxeClip.STRIKES) ~= "table" or #PickaxeClip.STRIKES < 1 then' not found in 'local function normalizeStage(stage): number\n\t\n\tif type(stage) ~= "number" and type(stage) ~= "string" then\n\t\tstage = 1\n\tend\n\t\n\tlocal n = tonumber(stage)\n\tif not n or not (n >= 1) then\n\t\tn = 1\n\tend\n\t\n\tif n == math.huge then\n\t\tn = 1\n\tend\n\treturn math.clamp(math.floor(n), 1, #PickaxeClip.STRIKES)\nend\n\n'
+
+======================================================================
+FAIL: test_round_13_guard (test_pickaxe_pass47_round13.PickaxePass47Round13Test.test_round_13_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round13.py", line 20, in test_round_13_guard
+    self.assertIn(guard, fn)
+AssertionError: 'if type(row) ~= "table" or type(row.speed) ~= "number" or row.speed ~= row.speed or row.speed <= 0 or math.abs(row.speed) == math.huge then' not found in 'function PickaxeLadder.speedFor(pick: number): number\n\tlocal row = PickaxeLadder.row(pick)\n\treturn math.min(PickaxeLadder.MAX_SPEED, row.speed)\nend\n\n\n'
+
+======================================================================
+FAIL: test_round_14_guard (test_pickaxe_pass47_round14.PickaxePass47Round14Test.test_round_14_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round14.py", line 20, in test_round_14_guard
+    self.assertIn(guard, fn)
+AssertionError: 'if type(PickaxeLadder.MAX_SPEED) ~= "number" or PickaxeLadder.MAX_SPEED ~= PickaxeLadder.MAX_SPEED or PickaxeLadder.MAX_SPEED <= 0 or math.abs(PickaxeLadder.MAX_SPEED) == math.huge then' not found in 'function PickaxeLadder.speedFor(pick: number): number\n\tlocal row = PickaxeLadder.row(pick)\n\treturn math.min(PickaxeLadder.MAX_SPEED, row.speed)\nend\n\n\n'
+
+======================================================================
+FAIL: test_round_15_guard (test_pickaxe_pass47_round15.PickaxePass47Round15Test.test_round_15_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round15.py", line 20, in test_round_15_guard
+    self.assertIn(guard, fn)
+AssertionError: 'if type(row) ~= "table" or type(row.speed) ~= "number" or row.speed ~= row.speed or row.speed <= 0 or math.abs(row.speed) == math.huge then' not found in 'function PickaxeLadder.gapFor(pick: number): number\n\tlocal row = PickaxeLadder.row(pick)\n\tlocal raw = PickaxeLadder.GAP_BASE / math.max(0.01, row.speed)\n\tlocal gap = math.floor(raw * 1000 + 0.5) / 1000\n\treturn math.max(PickaxeLadder.GAP_MIN, math.min(PickaxeLadder.GAP_BASE, gap))\nend\n\n\n'
+
+======================================================================
+FAIL: test_round_16_guard (test_pickaxe_pass47_round16.PickaxePass47Round16Test.test_round_16_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round16.py", line 21, in test_round_16_guard
+    self.assertIn(base_guard, fn)
+AssertionError: 'if type(PickaxeLadder.GAP_BASE) ~= "number" or PickaxeLadder.GAP_BASE ~= PickaxeLadder.GAP_BASE or PickaxeLadder.GAP_BASE <= 0 or math.abs(PickaxeLadder.GAP_BASE) == math.huge then' not found in 'function PickaxeLadder.gapFor(pick: number): number\n\tlocal row = PickaxeLadder.row(pick)\n\tlocal raw = PickaxeLadder.GAP_BASE / math.max(0.01, row.speed)\n\tlocal gap = math.floor(raw * 1000 + 0.5) / 1000\n\treturn math.max(PickaxeLadder.GAP_MIN, math.min(PickaxeLadder.GAP_BASE, gap))\nend\n\n\n'
+
+======================================================================
+FAIL: test_round_17_guard (test_pickaxe_pass47_round17.PickaxePass47Round17Test.test_round_17_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round17.py", line 20, in test_round_17_guard
+    self.assertIn(guard, fn)
+AssertionError: 'if type(PickaxeTiers.forPick(n)) ~= "table" then' not found in 'function Pickaxe.tierFor(pick)\n\t\n\tif type(pick) ~= "number" and type(pick) ~= "string" then\n\t\tpick = nil\n\tend\n\tlocal n = tonumber(pick)\n\t\n\tif not n or not (n >= 1) then\n\t\treturn nil\n\tend\n\t\n\tif n == math.huge then\n\t\treturn nil\n\tend\n\treturn PickaxeTiers.forPick(n).key\nend\n\n\n'
+
+======================================================================
+FAIL: test_round_18_guard (test_pickaxe_pass47_round18.PickaxePass47Round18Test.test_round_18_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round18.py", line 21, in test_round_18_guard
+    self.assertIn(tiers_guard, fn)
+AssertionError: 'if type(PickaxeTiers.tiers) ~= "table" then' not found in 'function Pickaxe.cooldown(tier)\n\tlocal record = PickaxeTiers.byKey(tier)\n\tif not record and type(tier) == "number" then\n\t\trecord = PickaxeTiers.forPick(tier)\n\tend\n\trecord = record or PickaxeTiers.tiers[1]\n\treturn record.gap or PickaxeTiers.HIT_INTERVAL\nend\n\n'
+
+======================================================================
+FAIL: test_round_19_guard (test_pickaxe_pass47_round19.PickaxePass47Round19Test.test_round_19_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round19.py", line 21, in test_round_19_guard
+    self.assertIn(tiers_guard, fn)
+AssertionError: 'if type(PickaxeTiers.tiers) ~= "table" then' not found in 'function Pickaxe.triangles(tier)\n\tlocal record = PickaxeTiers.byKey(tier) or PickaxeTiers.tiers[1]\n\treturn record.tris\nend\n\n'
+
+======================================================================
+FAIL: test_round_20_guard (test_pickaxe_pass47_round20.PickaxePass47Round20Test.test_round_20_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass47_round20.py", line 20, in test_round_20_guard
+    self.assertIn(guard, fn)
+AssertionError: 'if typeof(box) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(at) ~= "Vector3" then' not found in 'function Seams.closestOnBox(box: CFrame, size: Vector3, at: Vector3): Vector3\n\tlocal localPoint = box:PointToObjectSpace(at)\n\tlocal half = size * 0.5\n\tlocal clamped = Vector3.new(\n\t\tmath.clamp(localPoint.X, -half.X, half.X),\n\t\tmath.clamp(localPoint.Y, -half.Y, half.Y),\n\t\tmath.clamp(localPoint.Z, -half.Z, half.Z)\n\t)\n\treturn box:PointToWorldSpace(clamped)\nend\n\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.007s
+
+FAILED (failures=20)

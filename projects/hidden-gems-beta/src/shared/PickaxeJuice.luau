@@ -172,6 +172,10 @@ end
 
 -- Pass 21 round 7: a corrupted sparkCount must not reach the %d summary format.
 local function sparkCount(): number
+	-- Pass 47 round 03: a non-table CONFIG must not be indexed for spark count.
+	if type(PickaxeJuice.CONFIG) ~= "table" then
+		return math.max(0, 0)
+	end
 	-- Pass 31 round 02: a non-number, non-string CONFIG.sparkCount must not be passed to tonumber.
 	if type(PickaxeJuice.CONFIG.sparkCount) ~= "number" and type(PickaxeJuice.CONFIG.sparkCount) ~= "string" then
 		PickaxeJuice.CONFIG.sparkCount = nil
@@ -209,6 +213,10 @@ function PickaxeJuice.stageFeel(stage): any
 	if not n or n ~= n or n == math.huge or n == -math.huge then
 		n = 1
 	end
+	-- Pass 47 round 06: a non-table or empty STAGE_FEEL must not be counted.
+	if type(PickaxeJuice.STAGE_FEEL) ~= "table" or #PickaxeJuice.STAGE_FEEL < 1 then
+		return nil
+	end
 	n = math.clamp(math.floor(n), 1, #PickaxeJuice.STAGE_FEEL)
 	return PickaxeJuice.STAGE_FEEL[n]
 end
@@ -229,6 +237,10 @@ function PickaxeJuice.swingFeel(stage): any
 	local n = tonumber(stage) or 1
 	if not n or n ~= n or n == math.huge or n == -math.huge then
 		n = 1
+	end
+	-- Pass 47 round 07: a non-table or empty STAGE_SWING must not be counted.
+	if type(PickaxeJuice.STAGE_SWING) ~= "table" or #PickaxeJuice.STAGE_SWING < 1 then
+		return nil
 	end
 	n = math.clamp(math.floor(n), 1, #PickaxeJuice.STAGE_SWING)
 	return PickaxeJuice.STAGE_SWING[n]
@@ -601,6 +613,17 @@ function PickaxeJuice.feelSummary(): string
 end
 
 function PickaxeJuice.profile(pick): any
+	-- Pass 47 round 04: a non-table or empty ORDER must not be counted or indexed.
+	if type(PickaxeJuice.ORDER) ~= "table" or #PickaxeJuice.ORDER < 1 then
+		if type(PickaxeJuice.PROFILES) == "table" then
+			return PickaxeJuice.PROFILES.wood
+		end
+		return nil
+	end
+	-- Pass 47 round 05: a non-table PROFILES must not be indexed.
+	if type(PickaxeJuice.PROFILES) ~= "table" then
+		return nil
+	end
 	-- Pass 29 round 10: a non-number, non-string pick must not be passed to tonumber.
 	if type(pick) ~= "number" and type(pick) ~= "string" then
 		pick = 1
@@ -661,6 +684,10 @@ end
 
 -- the pitch of one hit, a small spread around 1
 function PickaxeJuice.pitch(): number
+	-- Pass 47 round 01: a non-table CONFIG must not be indexed for pitch bounds.
+	if type(PickaxeJuice.CONFIG) ~= "table" then
+		return 0.92
+	end
 	local c = PickaxeJuice.CONFIG
 	-- Pass 30 round 14: non-number, non-string pitch bounds must not be passed to tonumber.
 	local rawLow, rawHigh = c.soundPitchLow, c.soundPitchHigh
@@ -716,6 +743,10 @@ function PickaxeJuice.hitPoints(pick, hits): number
 end
 
 function PickaxeJuice.isRare(grade): boolean
+	-- Pass 47 round 02: a non-table CONFIG must not be read for rareGrade.
+	if type(PickaxeJuice.CONFIG) ~= "table" then
+		return false
+	end
 	-- Pass 29 round 2: a non-number, non-string grade must not be passed to tonumber.
 	if type(grade) ~= "number" and type(grade) ~= "string" then
 		return false

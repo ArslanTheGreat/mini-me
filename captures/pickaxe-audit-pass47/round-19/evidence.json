@@ -1,0 +1,21 @@
+{
+  "pass": 47,
+  "round": 19,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Pickaxe.triangles refuses a missing tier record before reading its triangles",
+  "fault": "triangles read record.tris after PickaxeTiers.byKey(tier) or PickaxeTiers.tiers[1] without checking tiers or record was a table.",
+  "fix": "triangles returns 0 when tiers is not a table or before reading record.tris when the record is not a table.",
+  "new_vs_earlier_passes": "Fresh pass 47 guard; triangles assumed both tiers and the selected record were tables.",
+  "pass_note": "Pass 47 was free on newest main at d12bc8dac; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass47_round19.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass47_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1285 tests in 0.763s OK (skipped=211)",
+  "stale_pins": "28 tests OK; pass 335 board heading test OK",
+  "commit": "5744b8a3a",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

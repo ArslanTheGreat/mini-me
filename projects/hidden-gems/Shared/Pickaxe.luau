@@ -376,6 +376,10 @@ function Pickaxe.tierFor(pick)
 	if n == math.huge then
 		return nil
 	end
+	-- Pass 47 round 17: a missing tier record must not be indexed for its key.
+	if type(PickaxeTiers.forPick(n)) ~= "table" then
+		return nil
+	end
 	return PickaxeTiers.forPick(n).key
 end
 
@@ -385,12 +389,26 @@ function Pickaxe.cooldown(tier)
 	if not record and type(tier) == "number" then
 		record = PickaxeTiers.forPick(tier)
 	end
+	-- Pass 47 round 18: a non-table tiers list or missing tier record must not be read for its gap.
+	if type(PickaxeTiers.tiers) ~= "table" then
+		return PickaxeTiers.HIT_INTERVAL
+	end
 	record = record or PickaxeTiers.tiers[1]
+	if type(record) ~= "table" then
+		return PickaxeTiers.HIT_INTERVAL
+	end
 	return record.gap or PickaxeTiers.HIT_INTERVAL
 end
 
 function Pickaxe.triangles(tier)
+	-- Pass 47 round 19: a non-table tiers list or missing tier record must not be read for triangles.
+	if type(PickaxeTiers.tiers) ~= "table" then
+		return 0
+	end
 	local record = PickaxeTiers.byKey(tier) or PickaxeTiers.tiers[1]
+	if type(record) ~= "table" then
+		return 0
+	end
 	return record.tris
 end
 

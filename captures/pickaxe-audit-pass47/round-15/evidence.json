@@ -1,0 +1,21 @@
+{
+  "pass": 47,
+  "round": 15,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeLadder.gapFor refuses a missing row or non-positive speed",
+  "fault": "gapFor divided by row.speed after PickaxeLadder.row(pick) without checking row was a table or speed was a positive finite number.",
+  "fix": "gapFor returns PickaxeLadder.GAP_BASE before the divide when the row is missing, speed is not a number, or speed is NaN, infinite, or <= 0.",
+  "new_vs_earlier_passes": "Fresh pass 47 guard; pass 2 round 18 derived the gap from row.speed and pass 44 round 20 guarded row(), but gapFor's row and speed reads were unguarded.",
+  "pass_note": "Pass 47 was free on newest main at d12bc8dac; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass47_round15.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass47_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1285 tests in 0.763s OK (skipped=211)",
+  "stale_pins": "28 tests OK; pass 335 board heading test OK",
+  "commit": "5744b8a3a",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

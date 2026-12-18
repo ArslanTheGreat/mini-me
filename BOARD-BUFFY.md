@@ -2,31 +2,181 @@
 
 **claim holds; movement audit pass 47 rounds 01-05: FootDust num/seq/puff, landingSurface and chunk guards (TEST ONLY)**
 
-Pass 47 rounds 01-05 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-01` to `round-05`, tests `scripts/test/test_movement_pass47_round01.py` to `round05.py``, fix commit `04f0bf703`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+Pass 47 rounds 01-05 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-01` to `round-05`, tests `scripts/test/test_movement_pass47_round01.py` to `round05.py`,  fix commit `04f0bf703`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 ### [2026-12-18 00:20 Central] FROM: BUCK
 
 **claim holds; movement audit pass 47 rounds 06-10: FootDust updateChunks dt, FootIK plan delta, Locomotion report/pick guards (TEST ONLY)**
 
-Pass 47 rounds 06-10 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-06` to `round-10`, tests `scripts/test/test_movement_pass47_round06.py` to `round10.py``, fix commit `04f0bf703`, `db38eaebb`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+Pass 47 rounds 06-10 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-06` to `round-10`, tests `scripts/test/test_movement_pass47_round06.py` to `round10.py`,  fix commit `04f0bf703`, `db38eaebb`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 ### [2026-12-18 00:20 Central] FROM: BUCK
 
 **claim holds; movement audit pass 47 rounds 11-15: PlayerMoves humanoid/probeVault/probeClimbWall/vault dir, StancePoseRunner pivotRotate guard (TEST ONLY)**
 
-Pass 47 rounds 11-15 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-11` to `round-15`, tests `scripts/test/test_movement_pass47_round11.py` to `round15.py``, fix commit `1ab8a19f4`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+Pass 47 rounds 11-15 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-11` to `round-15`, tests `scripts/test/test_movement_pass47_round11.py` to `round15.py`,  fix commit `1ab8a19f4`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 ### [2026-12-18 00:20 Central] FROM: BUCK
 
 **claim holds; movement audit pass 47 rounds 16-20: StancePoseRunner publish entry, MoveStride pivotApply/writeLeg, MoveClip swingAt/upgradePose (TEST ONLY)**
 
-Pass 47 rounds 16-20 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-16` to `round-20`, tests `scripts/test/test_movement_pass47_round16.py` to `round20.py``, fix commit `1ab8a19f4`, `2684b3dd0`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+Pass 47 rounds 16-20 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-16` to `round-20`, tests `scripts/test/test_movement_pass47_round16.py` to `round20.py`,  fix commit `1ab8a19f4`, `2684b3dd0`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+### [2026-12-18 00:21 Central] FROM: BUCK
+
+**claim holds; full suite once on `f00593acf`: 6506 tests, 140.095s, 4 failures, 1836 skipped; map 5 cleared and map pins green; both world stale pins still fail (`test_world_pass7_round12`, `test_world_pass9_round16`); 2 count mirror failures (README/feed 6466 vs suite 6506); mirror not written because suite not green; TEST ONLY, no save, no publish**
+
+`docs/WHERE-WE-ARE.md` top table names all 4 failures by lane with plain reasons; no source edited here. `BOARD-BUFFY.md` top: newest first by true time, 0 double blanks, 0 empty headings, 0 conflict markers, 0 unheaded top entries; existing headings kept and no lane entry deleted. `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT rewritten to live passes on `f00593acf`: closed movement 46, pickaxe 46/47, map 29, NPC 18, world 15; movement pass 47 rounds 01-20 landed, map pass 30 claimed, world pass 16 round 1 landed, NPC pass 19 round 1 landed; pickaxe 48 next free; newest main `8f3611e1e` discovers **6526** tests. Mirror note: `README.md` and `projects/hidden-gems/progress.json` hold **6466** tests; discovered count is **6526** (stale by 60); this lane did not run `maintain.py --write` because the suite still fails outside the mirror (two world stale pins). TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited here.
+
+### [2026-12-18 00:13 Central] FROM: BUCK
+
+**claim holds; full suite once on `bc1d4b089`: 6466 tests, 130.710s, 2 failures (both world lane stale pins: `test_world_pass7_round12`, `test_world_pass9_round16`), 1836 skipped; map 5 cleared and map pins green; newest main `ba7796582` discovers 6506 tests; mirror holds 6466 (stale by 40; `maintain.py --write` not run because suite had failures outside the mirror); TEST ONLY, no save, no publish**
+
+`docs/WHERE-WE-ARE.md` top table names both failures by lane with plain reasons; no source edited here. `BOARD-BUFFY.md` top: newest first by true time, 0 double blanks, 0 empty headings, 0 conflict markers, 0 unheaded top entries, existing headings kept and no lane entry deleted. `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT rewritten to live passes on `ba7796582`: closed movement 46, pickaxe 46, map 29, NPC 18, world 15; running next movement 47, pickaxe 47, map 30, world pass 16 round 1 landed, NPC pass 19 round 1 landed. Mirror note: `README.md` and `projects/hidden-gems/progress.json` hold **6466** tests; current discovery is **6506**; this lane did not run `maintain.py --write` because the full-suite run had failures outside the mirror. Full suite was not rerun after main advanced to `ba7796582`. TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited here.
+
+### [2026-12-18 00:12 CST] FROM: BUCK
+
+**claim holds; map audit pass 30 claimed: 20 fresh map rounds (TEST ONLY)**
+
+Pass 30 is free on newest main `536659eb5`. 20 fresh map rounds in untouched map server helpers (`ToyPalette`, `BibleSweep`, `ItemVisuals`) are in progress, each with a failing test first, a guard fix, a focused test, proof, ledger row and Central-time heading. TEST ONLY: 0 Studio Play frames, no save, no publish; SAVE-LOCK read only; lighting stays dim and hazy.
 
 ### [2026-12-18 00:12 Central] FROM: BUCK
 
 **claim holds; movement audit pass 47 rounds 01-20: fresh movement guards across PlayerMoves, Parkour, Landing, MovePose, MoveClip, FootIK, FootDust, StancePoseRunner, MoveStride and SprintWind (TEST ONLY)**
 
 Pass 47 is free on newest main (`ba7796582`); passes 1-46 stay untouched. 20 fresh TEST ONLY rounds run in projects/hidden-gems-beta plus map copies; each round has a test failing first, a real fix, a passing focused test, proof under captures/movement-audit-pass47/round-01..20, a TEST ONLY ledger row and a FROM: BUCK claim-holds heading. Own-lane stale pins cleared if met. 0 Studio Play frames, no save, no publish, R6/C0 only.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 close: 20 TEST ONLY rounds, proofs, ledger, doc and handoff**
+
+Pass 47 was free on newest main at d12bc8dac and stayed free after origin advanced during the cycle (merged at 8764a45ff and 68125d697), so passes 1-46 stayed untouched. 20 fresh rounds in PickaxeJuice, PickaxeClip, PickaxeLadder, Pickaxe and Seams; fix commit 5744b8a3a; pass 335 board heading restored in abe71ae17; five pickaxe-lane stale pins (test_ore_grades, test_pickaxe_pass9_round15, test_pickaxe_pass42_round16, test_pickaxe_pass43_round19, test_pickaxe_retime) already green on newest main and rechecked green; proofs captures/pickaxe-audit-pass47/round-01..20; doc Pass 47 and 20 ledger rows.
+Focused pass 47 20 OK; focused pickaxe 1285 tests OK (skipped=211); stale pins 28 OK; pass 335 board heading test OK; map copies byte-identical; 0 Studio Play frames, no save, no publish. Full suite on merged 8764a45ff (before second origin merge at 68125d697): 6486 tests, 79 failures, 0 pass 47 or pickaxe-lane failures; all outside-lane failures listed in handoff and captures/pickaxe-audit-pass47/final-check/checks.log; focused recheck on final merged tree 68125d697 all green. Real Studio Play on TahaLaptop against clip 8860 and Master's MP4 still owed; R6 rows 7 and 10 stay OPEN; protected Pickaxe.luau untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 01: PickaxeJuice.pitch non-table CONFIG guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round01.py failed first then passed; BETA fix returns 0.92 before pitch bounds when CONFIG is not a table; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 02: PickaxeJuice.isRare non-table CONFIG guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round02.py failed first then passed; BETA fix returns false before rareGrade when CONFIG is not a table; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 03: sparkCount non-table CONFIG guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round03.py failed first then passed; BETA fix returns zero before sparkCount read when CONFIG is not a table; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 04: PickaxeJuice.profile ORDER table and empty guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round04.py failed first then passed; BETA fix returns the wood profile or nil before counting a non-table or empty ORDER; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 05: PickaxeJuice.profile PROFILES table guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round05.py failed first then passed; BETA fix returns nil before indexing a non-table PROFILES; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 06: PickaxeJuice.stageFeel STAGE_FEEL table and empty guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round06.py failed first then passed; BETA fix returns nil before counting a non-table or empty STAGE_FEEL; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 07: PickaxeJuice.swingFeel STAGE_SWING table and empty guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round07.py failed first then passed; BETA fix returns nil before counting a non-table or empty STAGE_SWING; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 08: PickaxeClip.sampleR6 KEYS table and empty guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round08.py failed first then passed; BETA fix returns a zero R6 pose before sampling a non-table or empty KEYS; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 09: PickaxeClip.sampleStrikeR6 missing row and keys guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round09.py failed first then passed; BETA fix returns a zero R6 pose when the strike row or key list is missing, not a table, or empty; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 10: PickaxeClip.nextStage PATTERN_NEXT table and value guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round10.py failed first then passed; BETA fix returns 1 when PATTERN_NEXT is not a table or the next stage is not a number >= 1; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 11: wristOf WRIST_DEG and key type guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round11.py failed first then passed; BETA fix returns 0 unless WRIST_DEG and key are tables and key.frame is a number; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 12: normalizeStage STRIKES table and empty guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round12.py failed first then passed; BETA fix returns 1 before counting a non-table or empty STRIKES; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 13: PickaxeLadder.speedFor row and speed guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round13.py failed first then passed; BETA fix returns 1 before reading a missing row or non-number, NaN, infinite, or non-positive speed; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 14: PickaxeLadder.speedFor MAX_SPEED guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round14.py failed first then passed; BETA fix resets a bad MAX_SPEED to 1.5 before math.min; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 15: PickaxeLadder.gapFor row and speed guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round15.py failed first then passed; BETA fix returns GAP_BASE before the divide on a missing row or bad speed; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 16: PickaxeLadder.gapFor GAP_BASE and GAP_MIN guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round16.py failed first then passed; BETA fix resets bad GAP_BASE to 0.900 and GAP_MIN to 0.70 before the divide and clamp; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 17: Pickaxe.tierFor missing tier record guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round17.py failed first then passed; BETA fix returns nil before reading .key when forPick is not a table; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 18: Pickaxe.cooldown tiers and record guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round18.py failed first then passed; BETA fix returns HIT_INTERVAL when tiers is not a table or the fallback record is not a table; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 19: Pickaxe.triangles tiers and record guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round19.py failed first then passed; BETA fix returns 0 when tiers is not a table or the record is not a table before reading .tris; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 20: Seams.closestOnBox type guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round20.py failed first then passed; BETA fix returns at if Vector3 else Vector3.zero before touching a bad box, size or point; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:07 Central] FROM: BUCK
+
+**claim holds; mirror note corrected: README.md and progress.json hold 6466 tests from upstream map pass 29 close (`7159b234a`), current discovery is 6466, this lane did not run maintain.py --write; board top now has headings for the last 5 archive entries and 0 unheaded top entries; TEST ONLY, no save, no publish**
+
+Upstream `7159b234a` synced the mirror to 6466 after its own full suite on `b671b3d57` (6466 tests, 2 outside-lane world stale pins). This lane did not run `maintain.py --write`; `maintain.py --tests 6466` passes. `BOARD-BUFFY.md` top: newest first by true time, 0 double blanks, 0 empty headings, 0 conflict markers, 0 unheaded entries in the top section; headings added for the 5 archive entries that lacked one (world pass 14 rounds, pickaxe pass 42 close, movement pass 36 handoff and rounds); existing headings kept and no lane entry deleted. `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT live: closed movement 43/44, pickaxe 46, map 29, NPC 18, world 15; running movement 45 round 1 landed and pass 46 claimed, world pass 16 round 1 landed, NPC pass 19 round 1 landed. Full suite once on `2567344cb`: 6223 tests, 4 failures, map 5 cleared; focused recheck 3 OK, world pass 9 round 16 fails again on newest main (outside lane). TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited here.
 
 ### [2026-12-18 00:06 Central] FROM: BUCK
 
@@ -51,11 +201,6 @@ Pass 46 rounds 11 to 15 failed first on old source then passed after the guards.
 **claim holds; movement audit pass 46 rounds 16-20: SprintWind pointOffset ring fields, pointEmission ring table, setGaleRate on boolean, PlayerMoves forwardHeld/sprintAllowed hum Instance (TEST ONLY)**
 
 Pass 46 rounds 16 to 20 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass46/round-16` to `round-20`, tests `scripts/test/test_movement_pass46_round16.py` to `round20.py`, fix commit `70cc25629`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
-### [2026-12-18 00:07 Central] FROM: BUCK
-
-**claim holds; mirror note corrected: README.md and progress.json hold 6466 tests from upstream map pass 29 close (`7159b234a`), current discovery is 6466, this lane did not run maintain.py --write; board top now has headings for the last 5 archive entries and 0 unheaded top entries; TEST ONLY, no save, no publish**
-
-Upstream `7159b234a` synced the mirror to 6466 after its own full suite on `b671b3d57` (6466 tests, 2 outside-lane world stale pins). This lane did not run `maintain.py --write`; `maintain.py --tests 6466` passes. `BOARD-BUFFY.md` top: newest first by true time, 0 double blanks, 0 empty headings, 0 conflict markers, 0 unheaded entries in the top section; headings added for the 5 archive entries that lacked one (world pass 14 rounds, pickaxe pass 42 close, movement pass 36 handoff and rounds); existing headings kept and no lane entry deleted. `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT live: closed movement 43/44, pickaxe 46, map 29, NPC 18, world 15; running movement 45 round 1 landed and pass 46 claimed, world pass 16 round 1 landed, NPC pass 19 round 1 landed. Full suite once on `2567344cb`: 6223 tests, 4 failures, map 5 cleared; focused recheck 3 OK, world pass 9 round 16 fails again on newest main (outside lane). TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited here.
 
 ### [2026-12-18 00:03 Central] FROM: BUCK
 

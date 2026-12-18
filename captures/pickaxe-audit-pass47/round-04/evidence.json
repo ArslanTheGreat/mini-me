@@ -1,0 +1,21 @@
+{
+  "pass": 47,
+  "round": 4,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuice.profile refuses a non-table or empty ORDER before counting it",
+  "fault": "profile computed #PickaxeJuice.ORDER and indexed ORDER[n] without checking ORDER was a non-empty table.",
+  "fix": "profile returns PickaxeJuice.PROFILES.wood when PROFILES is a table, else nil, before counting ORDER.",
+  "new_vs_earlier_passes": "Fresh pass 47 guard; pass 2 round 5 pinned the fallback chain and pass 10 round 3 sanitized pick, but ORDER had no table or empty guard.",
+  "pass_note": "Pass 47 was free on newest main at d12bc8dac; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass47_round04.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass47_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1285 tests in 0.763s OK (skipped=211)",
+  "stale_pins": "28 tests OK; pass 335 board heading test OK",
+  "commit": "5744b8a3a",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -1,0 +1,21 @@
+{
+  "pass": 47,
+  "round": 17,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Pickaxe.tierFor refuses a missing tier record before reading its key",
+  "fault": "tierFor returned PickaxeTiers.forPick(n).key without checking forPick returned a table.",
+  "fix": "tierFor returns nil before reading .key when PickaxeTiers.forPick(n) is not a table.",
+  "new_vs_earlier_passes": "Fresh pass 47 guard; pass 7 round 2 and pass 23 round 3 guarded pick values and kept the exact return line, but a missing tier record was unguarded.",
+  "pass_note": "Pass 47 was free on newest main at d12bc8dac; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass47_round17.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass47_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1285 tests in 0.763s OK (skipped=211)",
+  "stale_pins": "28 tests OK; pass 335 board heading test OK",
+  "commit": "5744b8a3a",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
