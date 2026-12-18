@@ -1,5 +1,9 @@
 ### [2026-12-18 04:11] FROM: BUCK
 
+**claim holds; pickaxe audit pass 39 rounds 2-6: MineLife hurt, root timer, swing gap and swing counter guards (TEST ONLY)**
+
+Rounds 2-6: MineLife.hurt non-Instance player, loopCritter raw HG_RootUntil, swingGap raw BETA_Pick and gap entry, Swing listener raw Mine_Swings.
+Tests 2-6 failed on old source and pass; stale pass4 round05 pin updated for rawPick; map copies identical.
 **claim holds; movement audit pass 36 rounds 2-20: Parkour, PlayerMoves, FootDust, FootIK, Stance, Stride, Feel, Wind and Locomotion guards (TEST ONLY)**
 
 19 fresh rounds each failed on old source then passed; all map copies byte-identical; movement pass suite 912 OK (skipped 141).
