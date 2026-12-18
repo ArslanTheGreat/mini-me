@@ -310,10 +310,23 @@ local function applyState(s)
 	end
 	for i = 1, 3 do
 		local data = rowFor(girl, i)
+		local partName, statName, gradeName, itemLabel = "SOCKET", "", "--", "empty"
+		local accent = Color3.fromRGB(70, 68, 80)
+		local value, carried = 0, 0
+		if data then
+			partName = if type(data.part) == "string" and data.part ~= "" then string.upper(data.part) else "SOCKET"
+			statName = if type(data.stat) == "string" then data.stat else ""
+			gradeName = if type(data.grade) == "string" and data.grade ~= "" then data.grade else "--"
+			itemLabel = if type(data.label) == "string" then data.label else "empty"
+			value = if type(data.value) == "number" and data.value == data.value and data.value ~= math.huge and data.value ~= -math.huge then math.floor(data.value) else 0
+			carried = if type(data.carried) == "number" and data.carried == data.carried and data.carried ~= math.huge and data.carried ~= -math.huge then math.floor(data.carried) else 0
+			if typeof(data.colour) == "Color3" then
+				accent = data.colour
+			end
+		end
 		local row = rows[i]
 		if not row then
-			local accent = data and data.colour or Color3.fromRGB(70, 68, 80)
-			row = makeRow(i, data and string.upper(data.part) or "SOCKET", accent)
+			row = makeRow(i, partName, accent)
 			row.button.Activated:Connect(function()
 				local socket = (rowFor(liveGirl(), i) or {}).id
 				if not socket then
@@ -329,14 +342,14 @@ local function applyState(s)
 			end)
 		end
 		if data then
-			row.part.Text = string.upper(data.part) .. "  -  " .. string.upper(data.stat)
-			row.grade.Text = if data.grade ~= "" then data.grade else "--"
-			row.chip.BackgroundColor3 = data.colour
-			row.item.Text = data.label
-			if data.value > 0 then
-				row.stat.Text = string.format("+%d %s", data.value, data.stat)
+			row.part.Text = partName .. "  -  " .. string.upper(statName)
+			row.grade.Text = gradeName
+			row.chip.BackgroundColor3 = accent
+			row.item.Text = itemLabel
+			if value > 0 then
+				row.stat.Text = string.format("+%d %s", value, statName)
 			else
-				row.stat.Text = string.format("%d carried", data.carried or 0)
+				row.stat.Text = string.format("%d carried", carried)
 			end
 		else
 			row.part.Text = "SOCKET"

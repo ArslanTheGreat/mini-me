@@ -139,3 +139,10 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Added a finite guard falling back to 1 and clamped `math.floor(tier)` to the smaller of `#TIER_COLORS` and `#Config.tierWeights` before formatting, colour lookup and odds in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round19.py` failed first (1 failure), then passed (OK); pass 2, pass 6 and pass 7 VillageReveal tests OK.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - GearPanel sanitizes socket row fields
+
+- **Fault / gap:** Gear rows passed remote socket fields straight into `string.upper`, `Text`, `Color3` background and `%d` formatting; a malformed `part`, `stat`, `grade`, `label`, `colour`, `value` or `carried` could error or blank a row.
+- **Fix:** Added typed defaults for strings, `Color3` fallback for colour, and finite integer sanitizing for value and carried before building or updating the row in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass8_round20.py` failed first (1 failure), then passed (OK); round 5 and UI contract tests OK.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

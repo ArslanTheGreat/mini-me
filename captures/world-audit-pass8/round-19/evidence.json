@@ -1,0 +1,10 @@
+{
+ "pass": 8,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "5e4df6e9",
+ "test": "scripts/test/test_world_pass8_round19.py",
+ "fix": {
+  "VillageReveal": "Sanitizes and clamps the parsed toast tier before formatting, colour lookup and odds."
+ }
+}
