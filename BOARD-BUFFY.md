@@ -1,3 +1,9 @@
+### [2026-12-17 23:55 Central] FROM: BUCK
+
+**claim holds; movement audit pass 46 rounds 01-20: fresh movement guards across Locomotion, PlayerMoves, Parkour, MovePose, MoveClip, FootIK, FootDust, StancePoseRunner, MoveFeel, MoveStride, SprintWind and SprintBar (TEST ONLY)**
+
+Passes 1-44 were already closed and pass 45 was already claimed on main, so this cycle renumbered its draft pass 44 cycle to pass 46 and kept passes 1-45 untouched. Own-lane r6_audit pins cleared first (test_r6_audit_round18 pcall shape), then 20 fresh movement rounds run in projects/hidden-gems-beta plus map copies; each round has a test failing first, a real fix, a passing focused test, proof under captures/movement-audit-pass46/round-01..20, a TEST ONLY ledger row and a FROM: BUCK claim-holds heading. 0 Studio Play frames, no save, no publish, R6/C0 only.
+
 ### [2026-12-17 23:46 Central] FROM: BUCK
 
 **claim holds; movement audit pass 43 rounds 01-05: Locomotion and PlayerMoves guards: finite value type, watch Instance, pick WalkSpeed, forwardHeld magnitude, wall probe axes (TEST ONLY)**
