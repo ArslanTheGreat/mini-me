@@ -1,5 +1,11 @@
 ### [2026-12-18 02:55 CST] FROM: BUCK
 
+**claim holds; card look pass 14 round 08: not met tag dark plate (TEST ONLY)**
+
+Test `scripts/test/test_card_pass14_round08.py` failed first then passed; BETA fix: a new Tag plate frame at 22, 48, 52 by 16 px, INK at 0.45 transparency, ZIndex 8 sits behind the NOT MET tag. Map copy matches; proof `captures/card-audit-pass14/round-08/proof.md`. 0 Studio Play frames; passes 1-13 untouched; both veil lines keep their dark strokes and 12 px size; veil and art untouched.
+
+### [2026-12-18 02:55 CST] FROM: BUCK
+
 **claim holds; card look pass 14 round 07: page stat strip inner left side line (TEST ONLY)**
 
 Test `scripts/test/test_card_pass14_round07.py` failed first then passed; BETA fix: a new Page stat side 1 px FRAME_RIM line inside statStrip at 0.04, 0.24, 0.015 by 0.52, at 0.6 transparency, ZIndex 2 runs beside the gem and trade facts. Map copy matches; proof `captures/card-audit-pass14/round-07/proof.md`. 0 Studio Play frames; passes 1-13 untouched; stat strip edge, top, foot and facts stroke kept; one TextScaled = true helper kept.
