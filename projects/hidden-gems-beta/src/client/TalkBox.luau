@@ -30,6 +30,7 @@ local TalkBox = {}
 local MAX_LINES = 3
 local MAX_LINE = 46
 local MAX_NAME = 18
+local MAX_SCAN = 60
 local IDLE_SECONDS = 20
 local FALLBACK_WALK = 18
 local FONT = Enum.Font.BuilderSansBold
@@ -46,6 +47,7 @@ local hideAt = 0
 local savedWalk = nil
 local savedHumanoid = nil
 local remote = nil
+local boundRemote = nil
 local quietClose = false
 
 local function humanoid()
@@ -285,7 +287,8 @@ function TalkBox.say(name, lines)
 	end
 	shown = {}
 	local seenLine = {}
-	for index = 1, #lines do
+	local scan = math.min(#lines, MAX_SCAN)
+	for index = 1, scan do
 		if #shown >= MAX_LINES then
 			break
 		end
@@ -368,7 +371,22 @@ local function panelOpen(): boolean
 	return false
 end
 
+local function bindRemote(event)
+	if not event or event == boundRemote then
+		return
+	end
+	boundRemote = event
+	remote = event
+	if event:IsA("RemoteEvent") then
+		event.OnClientEvent:Connect(TalkBox.say)
+	end
+end
+
 local function watch()
+	local live = ReplicatedStorage:FindFirstChild("HG_Talk")
+	if live and live ~= boundRemote and live:IsA("RemoteEvent") then
+		bindRemote(live)
+	end
 	if not box or not box.Visible then
 		return
 	end
@@ -408,9 +426,7 @@ local function watch()
 end
 
 remote = ReplicatedStorage:WaitForChild("HG_Talk", 30)
-if remote and remote:IsA("RemoteEvent") then
-	remote.OnClientEvent:Connect(TalkBox.say)
-end
+bindRemote(remote)
 
 player.CharacterRemoving:Connect(function()
 	-- The saved speed belongs to the old body; never carry it across a respawn.

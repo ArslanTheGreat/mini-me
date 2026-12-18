@@ -131,7 +131,10 @@ local function now()
 end
 
 local function wordsLeft(seconds: number): string
-	local s = math.max(0, math.floor(seconds))
+	local s = 0
+	if type(seconds) == "number" and seconds == seconds and math.abs(seconds) ~= math.huge then
+		s = math.max(0, math.floor(seconds))
+	end
 	if s < 60 then
 		return "resets in under a minute"
 	end
@@ -179,6 +182,10 @@ local function profileOf(player: Player): (any, any)
 end
 
 local function blankState(player: Player): any
+	local startDust = player:GetAttribute(DUST_ATTR)
+	if type(startDust) ~= "number" or startDust ~= startDust or math.abs(startDust) == math.huge then
+		startDust = 0
+	end
 	local s = {
 		step = 1,
 		accepted = true, -- the first step is always waiting for a brand new player
@@ -192,7 +199,7 @@ local function blankState(player: Player): any
 		earned = 0,
 		pulls = 0,
 		kills = 0,
-		lastDust = player:GetAttribute(DUST_ATTR) or 0,
+		lastDust = startDust,
 		daily = {},
 		sweepTier = "",
 	}
@@ -1109,7 +1116,10 @@ local function tick()
 		end
 		local pulls = player:GetAttribute(PULL_ATTR)
 		if type(pulls) == "number" and pulls == pulls and pulls ~= math.huge and pulls ~= -math.huge then
-			s.pulls = pulls
+			if pulls >= 0 then
+				pulls = math.floor(pulls)
+				s.pulls = pulls
+			end
 		end
 					local pick = player:GetAttribute("BETA_Pick")
 			if type(pick) == "number" and pick >= 2 then
@@ -1127,7 +1137,14 @@ local function tick()
 			end
 		local ch = player.Character
 		local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
-		if root and (root :: BasePart).Position.Y < -55 then
+		local rootY = nil
+		if root and root:IsA("BasePart") then
+			local pos = root.Position
+			if pos and type(pos.Y) == "number" and pos.Y == pos.Y and math.abs(pos.Y) ~= math.huge then
+				rootY = pos.Y
+			end
+		end
+		if rootY and rootY < -55 then
 			-- Pass 5 round 18: only count the dark tier while its step is accepted, so a player who
 			-- went down early does not finish the step the moment they accept it.
 			local step = STEPS[s.step]

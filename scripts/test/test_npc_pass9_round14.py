@@ -20,7 +20,7 @@ class NpcPass9Round14(unittest.TestCase):
             start = code[code.index("function NpcTalk.start"):]
             self.assertIn("local orphans = {}", start, path)
             self.assertIn('if item.Name == "HG_TalkPrompt" and item:IsA("ProximityPrompt") then', start, path)
-            self.assertIn("if parent and parent:IsA(\"Model\") and not isPerson(parent) then", start, path)
+            self.assertIn("if parent and not isPerson(parent) then", start, path)
             self.assertIn("table.insert(orphans, item)", start, path)
             self.assertIn("for _, item in ipairs(orphans) do", start, path)
             self.assertIn("item:Destroy()", start, path)
