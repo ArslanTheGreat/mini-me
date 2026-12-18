@@ -210,6 +210,10 @@ function MovePose.step(state, input, dt: number)
 	local sprintInput = input.sprintInput == true
 	local wasSprint = state.sprintInput == true
 	state.sprintInput = sprintInput
+	if type(state.beatLeft) ~= "number" or state.beatLeft ~= state.beatLeft or math.abs(state.beatLeft) == math.huge then state.beatLeft = 0 end
+	if state.beatLeft < 0 then state.beatLeft = 0 end
+	if type(state.beatSeconds) ~= "number" or state.beatSeconds ~= state.beatSeconds or math.abs(state.beatSeconds) == math.huge or state.beatSeconds <= 0 then state.beatSeconds = MovePose.BEAT.seconds end
+	if type(state.beat) ~= "number" or state.beat ~= state.beat or math.abs(state.beat) == math.huge then state.beat = 0 end
 	state.sprint = MovePose.ease(state.sprint, if sprint then 1 else 0, dt, MovePose.EASE.sprint)
 	if sprintInput and not wasSprint then
 		state.beat = MovePose.BEAT.start
