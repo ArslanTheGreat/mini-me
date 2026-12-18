@@ -151,6 +151,23 @@ local equippedChar = setmetatable({}, { __mode = "k" })
 local pendingFit = setmetatable({}, { __mode = "k" })
 local watchingId = setmetatable({}, { __mode = "k" })
 
+local function retryCarry(tool, char)
+	-- HGGrip and Right Shoulder can replicate a frame or two after Tool.Equipped; retry without gating on fitDone.
+	if not tool or not char then
+		return
+	end
+	task.delay(0.05, function()
+		if tool.Parent == char and char.Parent and player.Character == char then
+			PickaxeCarry.attach(tool, char)
+		end
+	end)
+	task.delay(0.35, function()
+		if tool.Parent == char and char.Parent and player.Character == char then
+			PickaxeCarry.attach(tool, char)
+		end
+	end)
+end
+
 local function bindTool(tool)
 	-- Pass 28 round 11: a non-Instance tool must not be tested with :IsA.
 	if typeof(tool) ~= "Instance" then
@@ -177,6 +194,7 @@ local function bindTool(tool)
 		PickaxeSwing.attach(tool, char)
 		PickaxeSwing.idle(char)
 		PickaxeCarry.attach(tool, char)
+		retryCarry(tool, char)
 		local handle = tool:FindFirstChild("Handle")
 		-- Pass 30 round 20: a Handle that is not a BasePart must not be read for Size.
 		local shownHandle = if handle and handle:IsA("BasePart") then handle else nil
@@ -199,6 +217,7 @@ local function bindTool(tool)
 			PickaxeSwing.attach(tool, charNow)
 			PickaxeSwing.idle(charNow)
 			PickaxeCarry.attach(tool, charNow)
+			retryCarry(tool, charNow)
 		end
 	end
 end

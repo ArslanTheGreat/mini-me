@@ -261,7 +261,7 @@ hits. `MineLifeClient` sends the `Swing` remote at the contact frame, and the se
 `PhysicalMining.strike`.
 - **Writer order for `Right Shoulder.C0`**: `MoveFeel` at `Character + 1` skips the right
 shoulder when a Tool is carried; `PickaxeSwing` at `Character + 10` owns the shoulder during
-a swing; `PickaxeCarry` at `Character + 11` owns the shoulder rest and skips the write while
+a swing; `PickaxeCarry` at `Character + 13` owns the shoulder rest and skips the write while
 `HG_SwingFrameNow` or `HG_ComboPhase == "active"`. `StancePoseRunner` at `Character + 11`
 writes only `RootJoint`, `Neck` and the hips. `MoveStride` at `Character + 12` writes only
 the hips. `MovePoseRunner` writes no joint `C0`. No other player script writes
@@ -317,6 +317,65 @@ and copy the file to `projects/hidden-gems/Client/PickaxeCarry.luau`.
 - The shoulder rest uses the stock R6 arm, which has no elbow. The hand reaches the grip in
   front of the chest; the arm is straight. If Master wants a bent elbow, that needs a rig
   change and is outside this job.
+
+## Studio Play arm-follow bug fix (18 Dec 2026)
+
+Code, tests and docs only. `TEST ONLY`, 0 Studio Play frames, no save and no publish. Fix commit
+`2d14acdb3`. BETA and map copies of `PickaxeCarry.luau`, `PickaxeClient.luau` and
+`PickaxeSwing.luau` stay byte-identical.
+
+### Root cause
+
+`PickaxeCarry.step` kept writing `HGGrip.C0` every frame (the pickaxe moved) while the
+`Right Shoulder.C0` write was skipped or reset to base (the arm stayed still):
+
+- `resolve` and `attach` required `Torso:FindFirstChild("Right Shoulder")` with exact
+  `Part0 == Torso` and `Part1 == Right Arm`. A live R6 shoulder that did not match left
+  `st.shoulder = nil`, while the `HGGrip` write still ran.
+- `carryShoulderC0` returned `nil` when the captured base C0 was already posed (horizontal
+  arm rest vector, `|vy| < 0.05`), so the step wrote the stock base every frame.
+- `PickaxeCarry` and `StancePoseRunner` both bound at `Character + 11`; Swing could capture a
+  carry-posed shoulder as its rest anchor; and a late-replicating `HGGrip` skipped the
+  `fitDone`-gated Carry retry.
+- Studio did not hold fixed main: deploy notes show sweep 19's 2558-line `PickaxeCarry`
+  (103821 bytes) or sweep 21's pass 54 copy (106763 bytes) versus pass 56 112568 bytes and
+  fixed main 2814 lines / 115474 bytes, sha256
+  `e2f456f53aa33e693002f9e2110db9090ba235d4b02d73f2eb69cc5fc7571ce5`.
+
+### Fix
+
+- `findRightShoulder` prefers the direct child with matching parts, then searches
+  `character:GetDescendants()` for a `Right Shoulder` Motor6D, then accepts a same-named
+  Motor6D even when part refs are incomplete. `resolve` and `attach` use it.
+- `canonicalShoulderC0` / `canonicalShoulderC1` hold stock R6 values. `restShoulderBase`
+  accepts only a true rest C0; any posed base captured from carry or swing is rebuilt from
+  canonical stock R6, so the carry target is always finite and the arm follows the grip.
+- If no shoulder exists yet, `step` restores `HGGrip` and keeps the pickaxe in the right hand
+  instead of sliding it alone.
+- `PickaxeCarry.RENDER_PRIORITY` moves to `Character + 13` (after Swing `+10`, Stance `+11`,
+  MoveStride `+12`). `PickaxeSwing.attach` and `playR6` use canonical stock R6 when the
+  anchor is missing or posed.
+- `PickaxeClient.retryCarry` calls `PickaxeCarry.attach` at `+0.05 s` and `+0.35 s` after
+  equip and binds, without the `fitDone` gate.
+
+Only `Right Shoulder.C0` moves for the arm; no `Right Shoulder.Transform`, no R15, no
+`Handle.CFrame`; protected `Pickaxe.luau` untouched. The arm holds and follows the pickaxe in
+rest, walk, run, jump and swing, and the pickaxe stays in the right hand through `HGGrip`.
+
+### Tests run for the fix (repo side, TEST ONLY)
+
+- Failing-first `python3 -m unittest scripts.test.test_pickaxe_carry_arm_follow`:
+  `Ran 6 tests`, `FAILED (failures=6)`.
+- After fix: `Ran 6 tests`, `OK`; focused pickaxe suite:
+  `Ran 1476 tests in 0.923s`, `OK (skipped=211)`.
+- BETA/map copies byte-identical for the three files; Luau analyzer found no syntax errors.
+
+### Studio Play check owed (TahaLaptop, after guardian pushes the three files)
+
+1. Rest: right arm holds the pickaxe in front of the chest, pickaxe follows the arm.
+2. Walk, run and jump: the arm keeps following the pickaxe; the pickaxe never floats or moves alone.
+3. Swing: the arm swings the pickaxe from the stock rest shoulder; the pickaxe stays in the right hand.
+4. Output: no Carry or Swing errors; R6 only, joint C0 only.
 
 ## Pass 54 feel and look pass (18 Dec 2026)
 

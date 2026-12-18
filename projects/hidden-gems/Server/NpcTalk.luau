@@ -108,7 +108,14 @@ local function clipLine(value: any): string
 end
 
 local function customLinesFor(model): { string }?
-	local raw = model:GetAttribute("PersonLine")
+	-- Pass 24 round 08: guard the PersonLine attribute read inside pcall.
+	local okLine, raw = pcall(function()
+		local raw = model:GetAttribute("PersonLine")
+		return raw
+	end)
+	if not okLine then
+		raw = nil
+	end
 	if type(raw) ~= "string" then
 		return nil
 	end
@@ -630,18 +637,30 @@ function NpcTalk.start()
 								return oldSaid:IsA("StringValue")
 							end)
 							if oldSaid and okOld and isOld then
-								oldSaid.Value = ""
+								-- Pass 24 round 05: guard the old line clear inside pcall.
+								pcall(function()
+									oldSaid.Value = ""
+								end)
 							end
-							previous.who:SetAttribute("HG_TalkHold", nil)
+							-- Pass 24 round 05: guard the old speaker hold clear inside pcall.
+							pcall(function()
+								previous.who:SetAttribute("HG_TalkHold", nil)
+							end)
 						end
 						last[player] = { who = model, at = now }
-						model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
+						-- Pass 24 round 06: guard the talk hold write inside pcall.
+						pcall(function()
+							model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
+						end)
 						local lines = NpcTalk.linesFor(model.Name, model)
 						-- Pass 19 round 13: guard the said line write inside pcall.
 						pcall(function()
 							said.Value = table.concat(lines, " / ")
 						end)
-						model:SetAttribute("HG_TalkCount", safeCount(model:GetAttribute("HG_TalkCount")) + 1)
+						-- Pass 24 round 07: guard the talk count write inside pcall.
+						pcall(function()
+							model:SetAttribute("HG_TalkCount", safeCount(model:GetAttribute("HG_TalkCount")) + 1)
+						end)
 						pcall(function()
 							remote:FireClient(player, displayName, lines)
 						end)

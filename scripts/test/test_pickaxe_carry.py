@@ -70,7 +70,7 @@ class PickaxeCarryTest(unittest.TestCase):
         self.assertGreaterEqual(blend, 0.15)
         self.assertLessEqual(blend, 0.25)
         self.assertIn("PickaxeCarry.RENDER_NAME = \"HG_PickaxeCarry\"", self.carry)
-        self.assertIn("PickaxeCarry.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 11", self.carry)
+        self.assertIn("PickaxeCarry.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 13", self.carry)
         self.assertIn("PickaxeCarry.CARRY_OFFSET = Vector3.new(0.35, 0.75, 0.65)", self.carry)
         self.assertIn("PickaxeCarry.CARRY_HEAD_DIR = Vector3.new(0.25, 0.86, 0.44).Unit", self.carry)
         offset = vec3(self.carry, "CARRY_OFFSET")

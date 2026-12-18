@@ -235,7 +235,14 @@ function TalkBox.hide()
 	if not box then
 		return
 	end
-	local wasOpen = box ~= nil and box.Visible
+	-- Pass 24 round 01: guard the open-state box.Visible read inside pcall.
+	local okOpen, wasOpen = pcall(function()
+		local wasOpen = box ~= nil and box.Visible
+		return wasOpen
+	end)
+	if not okOpen then
+		wasOpen = false
+	end
 	if box then
 		-- Pass 23 round 01: guard the box visibility write on a malformed UI.
 		pcall(function()
@@ -462,11 +469,14 @@ function TalkBox.say(name, lines)
 	end)
 	hideAt = os.clock() + IDLE_SECONDS
 	stopWalk()
-	box:SetAttribute("TalkOpen", true)
-	box:SetAttribute("TalkLines", #shown)
-	box:SetAttribute("TalkWho", who.Text)
-	box:SetAttribute("TalkSpeaker", shownName)
-	box:SetAttribute("TalkText", table.concat(shown, " | "))
+	-- Pass 24 round 02: guard the talk box attribute writes inside pcall.
+	pcall(function()
+		box:SetAttribute("TalkOpen", true)
+		box:SetAttribute("TalkLines", #shown)
+		box:SetAttribute("TalkWho", who.Text)
+		box:SetAttribute("TalkSpeaker", shownName)
+		box:SetAttribute("TalkText", table.concat(shown, " | "))
+	end)
 end
 
 build()
@@ -476,7 +486,11 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	if processed then
 		return
 	end
-	if input.KeyCode == Enum.KeyCode.Escape and box and box.Visible then
+	-- Pass 24 round 03: guard the Escape handler box.Visible read inside pcall.
+	local okEscape, escapeVisible = pcall(function()
+		return input.KeyCode == Enum.KeyCode.Escape and box and box.Visible
+	end)
+	if okEscape and escapeVisible then
 		TalkBox.hide()
 	end
 end)
@@ -509,7 +523,14 @@ local function panelOpen(): boolean
 	if type(edge) == "string" and edge ~= "" then
 		return true
 	end
-	local snipe = playerGui:FindFirstChild("SnipeHud")
+	-- Pass 24 round 04: guard the SnipeHud lookup inside pcall.
+	local okSnipe, snipe = pcall(function()
+		local snipe = playerGui:FindFirstChild("SnipeHud")
+		return snipe
+	end)
+	if not okSnipe then
+		snipe = nil
+	end
 	if snipe then
 		for _, name in ipairs({ "HG_Guidebook", "HG_Gemkin", "HG_Settings" }) do
 			-- Pass 19 round 16: guard the snipe frame lookup inside pcall.
@@ -528,7 +549,14 @@ local function panelOpen(): boolean
 		end
 	end
 	for _, name in ipairs(panels) do
-		local gui = playerGui:FindFirstChild(name)
+		-- Pass 24 round 04: guard the panel FindFirstChild lookup inside pcall.
+		local okGuiFind, gui = pcall(function()
+			local gui = playerGui:FindFirstChild(name)
+			return gui
+		end)
+		if not okGuiFind then
+			gui = nil
+		end
 		-- Pass 16 round 12: guard the panel Gui IsA inside pcall.
 		local okGui, isGui = pcall(function()
 			return gui:IsA("ScreenGui")
@@ -599,7 +627,11 @@ local function watch()
 	if live and live ~= boundRemote and okLive and isLive then
 		bindRemote(live)
 	end
-	if not box or not box.Visible then
+	-- Pass 24 round 03: guard the watch box.Visible read inside pcall.
+	local okOpen, open = pcall(function()
+		return not box or not box.Visible
+	end)
+	if not okOpen or open then
 		return
 	end
 	-- Pass 15 round 18: a corrupt hide timer cannot error the watch loop.
@@ -669,7 +701,14 @@ player.CharacterRemoving:Connect(function()
 	-- The saved speed belongs to the old body; never carry it across a respawn.
 	savedWalk = nil
 	savedHumanoid = nil
-	if box and box.Visible then
+	-- Pass 24 round 03: guard the CharacterRemoving box.Visible read inside pcall.
+	local okVisible, visible = pcall(function()
+		if box and box.Visible then
+			return true
+		end
+		return false
+	end)
+	if okVisible and visible then
 		TalkBox.hide()
 	end
 end)
