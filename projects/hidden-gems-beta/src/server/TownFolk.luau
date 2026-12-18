@@ -797,7 +797,7 @@ function TownFolk.start()
 				local okFloorY, floorYNow = pcall(floorAt, x, z, 20)
 				floorY = if okFloorY then floorYNow else nil
 				if not floorY then
-					-- Pass 37 round 04: guard the no floor under loop start print inside pcall.
+					-- Pass 38 round 04: guard the no floor under loop start print inside pcall.
 					pcall(function()
 						print(string.format("[Folk] %s skipped: no floor under loop start", cfg.name))
 					end)
@@ -829,7 +829,7 @@ function TownFolk.start()
 				local okFloorY, floorYNow = pcall(floorAt, x, z, 20)
 				floorY = if okFloorY then floorYNow else nil
 				if not floorY then
-					-- Pass 37 round 05: guard the no floor print inside pcall.
+					-- Pass 38 round 05: guard the no floor print inside pcall.
 					pcall(function()
 						print(string.format("[Folk] %s skipped: no floor", cfg.name))
 					end)
@@ -850,7 +850,7 @@ function TownFolk.start()
 			local okFloorY, floorYNow = pcall(floorAt, x, z, 20)
 			floorY = if okFloorY then floorYNow else nil
 			if not floorY then
-				-- Pass 37 round 05: guard the no floor print inside pcall.
+				-- Pass 38 round 05: guard the no floor print inside pcall.
 				pcall(function()
 					print(string.format("[Folk] %s skipped: no floor", cfg.name))
 				end)

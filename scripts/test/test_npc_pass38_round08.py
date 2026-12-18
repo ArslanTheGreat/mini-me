@@ -1,11 +1,11 @@
-"""NPC pass 37 round 07: NpcTalk trigger guards now clock read inside pcall"""
+"""NPC pass 38 round 08: NpcTalk trigger guards second press last clear inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass37Round07(unittest.TestCase):
-    def test_round07_guard(self) -> None:
+class NpcPass38Round08(unittest.TestCase):
+    def test_round08_guard(self) -> None:
         pairs = [
             (H.BETA / "server/NpcTalk.luau", H.MAP / "Server/NpcTalk.luau"),
         ]
@@ -15,8 +15,7 @@ class NpcPass37Round07(unittest.TestCase):
                 code = H.code_only(H.text(path))
                 block = code[code.index('if not wiredPrompts[prompt] then'):code.rindex('if previous and previous.who and previous.who ~= model')]
                 flat = " ".join(block.split())
-                self.assertIn('local okNowTrigger, now = pcall(function() local nowTrigger = os.clock() return nowTrigger end)', flat, path)
-                self.assertIn('if not okNowTrigger then now = 0 end', flat, path)
+                self.assertIn('if previous and previous.who == model and recent and now - previousAt < NpcTalk.SECOND_PRESS then pcall(function() last[player] = nil end)', flat, path)
 
 
 if __name__ == "__main__":

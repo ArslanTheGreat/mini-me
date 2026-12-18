@@ -1,10 +1,10 @@
-"""NPC pass 37 round 03: DeepWell.paidPull guards endPaidPull call inside pcall"""
+"""NPC pass 38 round 03: DeepWell.paidPull guards endPaidPull call inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass37Round03(unittest.TestCase):
+class NpcPass38Round03(unittest.TestCase):
     def test_round03_guard(self) -> None:
         pairs = [
             (H.BETA / "server/DeepWell.luau", H.MAP / "Server/DeepWell.luau"),

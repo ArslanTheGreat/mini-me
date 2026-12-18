@@ -1,10 +1,10 @@
-"""NPC pass 37 round 18: TalkBox startup guards PlayerGui wait inside pcall"""
+"""NPC pass 38 round 18: TalkBox startup guards PlayerGui wait inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass37Round18(unittest.TestCase):
+class NpcPass38Round18(unittest.TestCase):
     def test_round18_guard(self) -> None:
         pairs = [
             (H.BETA / "client/TalkBox.luau", H.MAP / "Client/TalkBox.luau"),

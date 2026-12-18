@@ -1,10 +1,10 @@
-"""NPC pass 37 round 16: TalkBox.say guards empty lines hide call inside pcall"""
+"""NPC pass 38 round 16: TalkBox.say guards empty lines hide call inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass37Round16(unittest.TestCase):
+class NpcPass38Round16(unittest.TestCase):
     def test_round16_guard(self) -> None:
         pairs = [
             (H.BETA / "client/TalkBox.luau", H.MAP / "Client/TalkBox.luau"),

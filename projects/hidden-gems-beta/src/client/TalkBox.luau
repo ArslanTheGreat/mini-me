@@ -20,7 +20,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
--- Pass 37 round 18: guard the PlayerGui wait inside pcall.
+-- Pass 38 round 18: guard the PlayerGui wait inside pcall.
 local playerGui = nil
 local okPlayerGui = pcall(function()
 	playerGui = player:WaitForChild("PlayerGui")
@@ -176,7 +176,7 @@ local function shortName(text)
 end
 
 local function stopWalk()
-	-- Pass 37 round 19: guard the stopWalk humanoid call inside pcall.
+	-- Pass 38 round 19: guard the stopWalk humanoid call inside pcall.
 	local okHum, hum = pcall(humanoid)
 	if not okHum then
 		hum = nil
@@ -209,7 +209,7 @@ local function stopWalk()
 end
 
 local function giveWalkBack()
-	-- Pass 37 round 20: guard the giveWalkBack humanoid call inside pcall.
+	-- Pass 38 round 20: guard the giveWalkBack humanoid call inside pcall.
 	local okHum, hum = pcall(humanoid)
 	if not okHum then
 		hum = nil
@@ -507,7 +507,7 @@ function TalkBox.say(name, lines)
 	end
 	if type(lines) ~= "table" or #lines == 0 then
 		quietClose = true
-		-- Pass 37 round 16: guard the empty lines hide call inside pcall.
+		-- Pass 38 round 16: guard the empty lines hide call inside pcall.
 		pcall(function()
 			TalkBox.hide()
 		end)
@@ -537,7 +537,7 @@ function TalkBox.say(name, lines)
 	end
 	if #shown == 0 then
 		quietClose = true
-		-- Pass 37 round 17: guard the empty shown hide call inside pcall.
+		-- Pass 38 round 17: guard the empty shown hide call inside pcall.
 		pcall(function()
 			TalkBox.hide()
 		end)

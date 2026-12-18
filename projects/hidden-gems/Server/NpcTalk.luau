@@ -364,7 +364,7 @@ local function nameFor(model): string
 		attr = nil
 	end
 	if type(attr) == "string" then
-		-- Pass 37 round 09: guard the attr trim call inside pcall.
+		-- Pass 38 round 09: guard the attr trim call inside pcall.
 		local okShownAttr, shown = pcall(function()
 			local shown = trim(attr)
 			return shown
@@ -391,7 +391,7 @@ local function nameFor(model): string
 		displayName = ""
 	end
 	if type(displayName) == "string" then
-		-- Pass 37 round 10: guard the displayName trim call inside pcall.
+		-- Pass 38 round 10: guard the displayName trim call inside pcall.
 		local okShownDisplay, shown = pcall(function()
 			local shown = trim(displayName)
 			return shown
@@ -438,7 +438,7 @@ local function nameFor(model): string
 	local label = string.gsub(rawName, "^Person_", "")
 	label = string.gsub(label, "^Girl_", "")
 	label = string.gsub(label, "_", " ")
-	-- Pass 37 round 11: guard the final label trim call inside pcall.
+	-- Pass 38 round 11: guard the final label trim call inside pcall.
 	local okLabel, trimmedLabel = pcall(function()
 		local trimmedLabel = trim(label)
 		return trimmedLabel
@@ -1080,7 +1080,7 @@ function NpcTalk.start()
 						if not okSaid then
 							said = nil
 						end
-						-- Pass 37 round 06: guard the trigger previous press read inside pcall.
+						-- Pass 38 round 06: guard the trigger previous press read inside pcall.
 						local okPrevTrigger, previous = pcall(function()
 							local previous = last[player]
 							return previous
@@ -1088,7 +1088,7 @@ function NpcTalk.start()
 						if not okPrevTrigger then
 							previous = nil
 						end
-						-- Pass 37 round 07: guard the trigger now clock read inside pcall.
+						-- Pass 38 round 07: guard the trigger now clock read inside pcall.
 						local okNowTrigger, now = pcall(function()
 							local nowTrigger = os.clock()
 							return nowTrigger
@@ -1107,7 +1107,7 @@ function NpcTalk.start()
 						end
 						local recent = type(previousAt) == "number" and previousAt == previousAt and math.abs(previousAt) ~= math.huge
 						if previous and previous.who == model and recent and now - previousAt < NpcTalk.SECOND_PRESS then
-							-- Pass 37 round 08: guard the trigger last clear inside pcall.
+							-- Pass 38 round 08: guard the trigger last clear inside pcall.
 							pcall(function()
 								last[player] = nil
 							end)

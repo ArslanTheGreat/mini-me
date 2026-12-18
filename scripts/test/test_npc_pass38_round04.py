@@ -1,10 +1,10 @@
-"""NPC pass 37 round 04: TownFolk.start guards no floor under loop start print inside pcall"""
+"""NPC pass 38 round 04: TownFolk.start guards no floor under loop start print inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass37Round04(unittest.TestCase):
+class NpcPass38Round04(unittest.TestCase):
     def test_round04_guard(self) -> None:
         pairs = [
             (H.BETA / "server/TownFolk.luau", H.MAP / "Server/TownFolk.luau"),

@@ -1,11 +1,11 @@
-"""NPC pass 37 round 14: People.build guards second malformed cfg warn inside pcall"""
+"""NPC pass 38 round 12: People.walkLoop guards zero-length segment warn inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass37Round14(unittest.TestCase):
-    def test_round14_guard(self) -> None:
+class NpcPass38Round12(unittest.TestCase):
+    def test_round12_guard(self) -> None:
         pairs = [
             (H.BETA / "server/People.luau", H.MAP / "Server/People.luau"),
         ]
@@ -13,9 +13,9 @@ class NpcPass37Round14(unittest.TestCase):
             self.assertEqual(H.text(beta), H.text(map_path))
             for path in (beta, map_path):
                 code = H.code_only(H.text(path))
-                block = code[code.index('function People.build'):code.index('local function place')]
+                block = code[code.index('function People.walkLoop'):code.index('local function animateWalk')]
                 flat = " ".join(block.split())
-                self.assertIn('if idText == "" then pcall(function() warn("[People] refused a missing or malformed person cfg") end) return nil end', flat, path)
+                self.assertIn('pcall(function() warn("[People] walkLoop refused a zero-length waypoint segment") end)', flat, path)
 
 
 if __name__ == "__main__":
