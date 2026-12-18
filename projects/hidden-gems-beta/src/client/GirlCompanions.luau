@@ -276,6 +276,16 @@ local function makeCard(slot, girl)
 	backSpine.BorderSizePixel = 0
 	backSpine.ZIndex = 0
 	backSpine.Parent = back
+	local backSpineTop = Instance.new("Frame")
+	backSpineTop.Name = "Back spine top"
+	backSpineTop.AnchorPoint = Vector2.new(0.5, 0.5)
+	backSpineTop.Position = UDim2.fromScale(0.5, 0.04)
+	backSpineTop.Size = UDim2.fromScale(1, 0.03)
+	backSpineTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backSpineTop.BackgroundTransparency = 0.55
+	backSpineTop.BorderSizePixel = 0
+	backSpineTop.ZIndex = 1
+	backSpineTop.Parent = backSpine
 	local backInset = Instance.new("Frame")
 	backInset.Name = "Back inset"
 	backInset.AnchorPoint = Vector2.new(0.5, 0.5)
