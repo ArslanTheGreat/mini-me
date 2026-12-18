@@ -1,3 +1,9 @@
+### [2026-12-18 03:12 CST] FROM: BUCK
+
+**claim holds; card look pass 15 round 02: card face frame side rails (TEST ONLY)**
+
+Test `scripts/test/test_card_pass15_round02.py` failed first then passed; BETA fix: two 2 px stone Frame rail lines at x 3 and x 91, y 15, 110 tall, 186, 176, 158 at 0.65 transparency, ZIndex 2 frame the card sides. Map copy matches; proof `captures/card-audit-pass15/round-02/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; frame brackets, rim, bevel, art window and one 8 px frame shape kept; art untouched.
+
 ### [2026-12-18 03:11 CST] FROM: BUCK
 
 **claim holds; card look pass 15 round 01: card face bold frame corner brackets (TEST ONLY)**
