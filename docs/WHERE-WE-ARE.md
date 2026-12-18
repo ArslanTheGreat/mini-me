@@ -4,6 +4,15 @@
 - **Checks:** failing first 11/11; focused new layout 11 OK; focused card suite 919 OK (skipped=34) on merged main; count mirror 2 OK at 8368; BETA/map pairs identical; proof ledger clean (TEST ONLY 4880 rows after 6 new rows); `QUEUE OK`; `maintain.py --check --tests 8368` consistent. Fix commit `8dc9ed831`; origin 10 commits merged at `5633a36c3` keeping both sides.
 - **Docs and proof:** `docs/CARD-REDESIGN.md`; TEST ONLY synthetic frames under `captures/card-redesign/`; 6 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; mine, SAVE-LOCK, Boofy read-only files, movement and protected Pickaxe.luau untouched. Owed: Master/TahaLaptop Play check of the new layout and shoulder clearance; card look pass 40 next free.
 
+## Update 2026-12-18 17:39 CST (Friday) (BUCK) - main pickaxe feel pass 66 pushed into BETA Studio Edit byte-exact, Play stayed running (TEST ONLY)
+
+- **Origin merged first keeping both sides:** origin/main `8975ec38c` (pickaxe feel pass 66, card pass 38, NPC pass 38) merged clean; count mirror synced 8342 -> 8357 (2 OK).
+- **Pushed to Edit (place 102583151469622), read back byte-exact:** PickaxeJuice 36680 B sha 1c9f31c56646112d, PickaxeJuiceClient 148919 B sha 0e3a595817c69143. PickaxeCarry 131702 B, CardArt 120036 B, GirlCardsClient 125518 B and GirlCompanions 31781 B already matched main.
+- **Left alone:** protected `Pickaxe.luau` stays Edit 18367 B (not pushed); ToolMeshes still 5; no save, no publish; BETA saved v828, published v681; mine, seams, mine lighting, mine mouth and seam colours untouched; Boofy's 13 read-only files, `SAVE-LOCK.md`, movement source untouched.
+- **Play and checks:** Studio stayed in Play (never stopped), 2 players present; count mirror 8357 (2 OK), board/queue tests pass, `QUEUE OK`, proof ledger clean. Owed: Master fresh Play check of pickaxe feel pass 66, card pass 38 and NPC pass 38 look; HUD `PICK V` badge on tiers 6-8 stays a Boofy read-only fault on `BOARD-BOOFY.md`.
+
+
+
 ## Update 2026-12-19 07:35 CST (Saturday) (BUCK) - pickaxe feel pass 66 closed on the repo side after v794-base carry base check: first seam hit shows a small warm chip, slash crescent bows toward camera with a deeper warm lit centre; pass 64-65 watch items still hold; proof frame per change and look check (TEST ONLY)
 
 - **Pass 66 closed (TEST ONLY).** Fix commit `5d2529685` in byte-identical BETA and map copies of `PickaxeJuice.luau` (36680 B) and `PickaxeJuiceClient.luau` (148919 B): first seam hit chip 0.19 size, 0.18 s fade, 12% hit tint, 30% white core, 5% dark tier hint on obsidian/uranium only, 1.55x pop, 0.06 lift, 0.06 start alpha, max life 0.55 s with 0.05 pad (default total 0.23 s, 0.153 s before fastest 0.703 s gap); weak spot still starts on hit 2. Swing arc: `slashCrescentBow 0.05` toward camera, `slashCrescentBelly 0.06` mid depth, `slashBowWhite 0.03`, `slashBowHeat 0.04` at bowed centre. R6 only, `Right Shoulder.C0` only, no Transform, no R15, no Trail/Aura/Attachment, movement closed.

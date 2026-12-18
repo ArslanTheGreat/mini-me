@@ -8,6 +8,13 @@
 - **Proof and docs:** `docs/CARD-REDESIGN.md`; TEST ONLY synthetic SVG frames and notes under `captures/card-redesign/` (`card-face.svg`, `card-view-320.svg`, `card-view-720.svg`, `floating-card.svg`, `proof.md`, `fail-first.txt`, logs); 6 `card redesign pass 39` TEST ONLY ledger rows. 0 Studio Play frames, no save, no publish; mine, SAVE-LOCK, Boofy's 13 read-only files, movement source and protected Pickaxe.luau untouched; R6 only, no R15.
 - **Owed / next:** Master/TahaLaptop Play check of the new layout at spawn and in the tap view, at 320 x 400 and 720; verify the closer shoulder card stays clear of the FOLLOW THE BEAMS board/HUD (offset can move out on x). Card look pass 40 next free if briefed.
 
+### [2026-12-18 17:39] FROM: BUCK
+
+**claim holds; main pickaxe feel pass 66 pushed into BETA Studio Edit byte-exact, Play stayed running**
+
+Origin/main 8975ec38c merged keeping both sides (pass 66, card pass 38, NPC pass 38); count mirror synced 8342 -> 8357 (2 OK); pushed PickaxeJuice 36680 B sha 1c9f31c56646112d and PickaxeJuiceClient 148919 B sha 0e3a595817c69143 into Edit (place 102583151469622) and read both back byte-exact; PickaxeCarry 131702 B, CardArt 120036 B, GirlCardsClient 125518 B and GirlCompanions 31781 B already matched main; protected Pickaxe.luau left untouched (Edit 18367 B, not pushed); ToolMeshes still 5; Play never stopped; no save, no publish; BETA saved v828, published v681; TEST ONLY.
+Board/queue/push/map-audit/ledger tests pass, queue_check QUEUE OK, proof_ledger --check clean; mine, seams, mine lighting, mine mouth, seam colours, SAVE-LOCK, Boofy read-only files and movement untouched; Master fresh Play check of pickaxe feel pass 66 (first seam hit warm chip, slash crescent bows toward camera with deeper warm centre), card pass 38 and NPC pass 38 look owed.
+
 ### [2026-12-19 07:35] FROM: BUCK
 
 **claim holds; pickaxe feel pass 66 closed on the repo side after v794-base carry base check: first seam hit shows a small warm chip, slash crescent bows toward camera with a deeper warm lit centre; pass 64-65 watch items still hold; proof frame per change and look check (TEST ONLY)**
