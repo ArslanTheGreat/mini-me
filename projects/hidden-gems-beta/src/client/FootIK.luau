@@ -80,7 +80,7 @@ end
 -- Returns `delta, nil` when the foot should move, or `nil, reason` when it should stay.
 function FootIK.plan(restY: number, groundY, sole: number?)
 	local s = sole or FootIK.SOLE
-	if type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then s = FootIK.SOLE end
+	if type(s) ~= "number" or s ~= s or math.abs(s) == math.huge or s < 0 then s = FootIK.SOLE end
 	if type(restY) ~= "number" or restY ~= restY or math.abs(restY) == math.huge then
 		return nil, "bad numbers"
 	end
@@ -170,6 +170,7 @@ function FootIK.step(state, leg, dt: number): boolean
 	local delta, reason = FootIK.plan(to.Y, groundY, sole)
 	local weightNow = tonumber(state[leg.name .. "Weight"]) or 0; if weightNow ~= weightNow or math.abs(weightNow) == math.huge then weightNow = 0 end; state[leg.name .. "Weight"] = weightNow
 	weightNow = math.clamp(weightNow, 0, 1); state[leg.name .. "Weight"] = weightNow
+	if state.humanoid ~= nil and typeof(state.humanoid) ~= "Instance" then state.humanoid = nil end
 	local airborne = state.humanoid ~= nil and FootIK.airborne(state.humanoid:GetState())
 	if airborne then
 		-- Jumping, falling, climbing, swimming or dead: do not plant a foot on the ground.

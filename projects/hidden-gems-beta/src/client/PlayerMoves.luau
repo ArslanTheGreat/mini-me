@@ -216,6 +216,7 @@ local function probeVault(hum, root, character)
 	local function finiteVector(v)
 		return v ~= nil and finiteNumber(v.X) and finiteNumber(v.Y) and finiteNumber(v.Z)
 	end
+	if not finiteVector(root.Position) then return nil end
 	local move = hum.MoveDirection
 	local flat = Vector3.new(move.X, 0, move.Z)
 	local dir
@@ -521,6 +522,7 @@ local function probeClimbWall(hum, root, character)
 end
 
 local function writeParkour(character, plan)
+	if type(plan) ~= "table" then return end
 	local stance = plan.stance; if stance ~= "stand" and stance ~= "crouch" and stance ~= "prone" then stance = "stand" end
 	if lastStance ~= stance then
 		lastStance = stance

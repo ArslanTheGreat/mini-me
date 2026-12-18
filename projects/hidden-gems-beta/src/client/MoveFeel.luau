@@ -136,7 +136,11 @@ local function publishArms(character, weight, clipLeft, clipRight, extraLeft, ex
 		return v
 	end
 	local function round1(v)
-		return math.floor(finiteValue(v) * 10 + 0.5) / 10
+		local x = finiteValue(v) * 10
+		if x < 0 then
+			return -math.floor(-x + 0.5) / 10
+		end
+		return math.floor(x + 0.5) / 10
 	end
 	character:SetAttribute("HG_RunArmsWeight", math.floor(finiteValue(weight) * 100 + 0.5) / 100)
 	character:SetAttribute("HG_RunArmsGain", ARMS.gain)
