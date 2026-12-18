@@ -1,0 +1,19 @@
+{
+  "pass": 30,
+  "round": 4,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "ToolUse.sack Haul",
+  "fault": "ToolUse sack job passed a table or boolean Haul to tonumber and let NaN or infinite poison the haul.",
+  "fix": "sack reads raw Haul, rejects non-number and non-string values, resets non-finite or negative values to 0 and stores whole haul + 1.",
+  "new_vs_earlier_passes": "Pass 29 guarded tonumber inputs in Pickaxe, PickaxeHit, PickaxeJuice, PickaxeTiers, PickaxeLadder, PickaxeCarry and ToolOwn; ToolUse sack Haul was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass30_round04.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass30_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 964 tests in 0.424s FAILED (failures=1, skipped=223); pre-existing test_pickaxe_pass8_round11 camShake pin, not pass 30",
+  "commit": "16d0410d",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

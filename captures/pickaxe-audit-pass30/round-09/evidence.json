@@ -1,0 +1,19 @@
+{
+  "pass": 30,
+  "round": 9,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Mining.gradeName",
+  "fault": "Mining.gradeName passed a table or boolean grade to tonumber despite the pass 24 comment.",
+  "fix": "gradeName resets a non-number, non-string grade to 1 after reading Config.gradeNames and before tonumber.",
+  "new_vs_earlier_passes": "Pass 24 round 14 sanitized finite grade values after tonumber; boolean and table grades still errored at tonumber.",
+  "test": "scripts/test/test_pickaxe_pass30_round09.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass30_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 964 tests in 0.424s FAILED (failures=1, skipped=223); pre-existing test_pickaxe_pass8_round11 camShake pin, not pass 30",
+  "commit": "df52c73c",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

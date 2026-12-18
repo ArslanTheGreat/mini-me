@@ -19,6 +19,11 @@ Guidance keeps map-specific branches; DeepWell copies byte-identical; TEST ONLY,
 Rounds 14-17 proof files, pass 9 doc sections and ledger rows with fix commit 296918b1.
 TEST ONLY; 0 Studio Play frames.
 
+**claim holds; pickaxe audit pass 30 close: 20 rounds, proofs, doc and ledger (TEST ONLY)**
+
+Pass 30 close: 20 TEST ONLY rounds, commit hashes in ledger and doc, proofs under captures/pickaxe-audit-pass30; tests failed first then passed.
+Focused pass 30 20 OK; focused pickaxe 964 tests with 1 pre-existing pass8 round11 camShake pin; full suite 5041 tests 8 failures outside/known; 0 Studio Play frames.
+
 ### [2026-12-18 02:12] FROM: BUCK
 
 **claim holds; world pass 9 rounds 1-5: proofs and ledger hashes after rebase (TEST ONLY)**

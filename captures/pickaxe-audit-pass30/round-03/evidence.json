@@ -1,0 +1,19 @@
+{
+  "pass": 30,
+  "round": 3,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeSwing.stop",
+  "fault": "PickaxeSwing.stop let a non-Instance character index the active table.",
+  "fix": "stop returns for a non-Instance character before release or the active clear.",
+  "new_vs_earlier_passes": "Pass 26 rounds 5-8 guarded attach, release, playR6 and faceAim; stop was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass30_round03.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass30_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 964 tests in 0.424s FAILED (failures=1, skipped=223); pre-existing test_pickaxe_pass8_round11 camShake pin, not pass 30",
+  "commit": "d6b9d146",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
