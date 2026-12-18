@@ -1,0 +1,44 @@
+name: tmp-hl-r16-board
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/r16_entry.md'
+      - '.github/workflows/tmp-hl-r16-board.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Prepend round 16 entry and remove helpers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          board = Path('BOARD-BOOFY.md').read_bytes()
+          nl = b'\r\n' if b'\r\n' in board else b'\n'
+          text = board.decode('utf-8')
+          entry = Path('.github/r16_entry.md').read_text(encoding='utf-8').replace('\r\n', '\n')
+          if 'Hollow Lanterns map audit round 16 of 20' in text:
+              print('already present')
+          else:
+              sep = '\r\n' if nl == b'\r\n' else '\n'
+              new = entry.replace('\n', sep) + sep + text
+              Path('BOARD-BOOFY.md').write_bytes(new.encode('utf-8'))
+              print('inserted', len(new))
+          PY
+          rm -f .github/r16_entry.md .github/workflows/tmp-hl-r16-board.yml
+          git config user.name "Buffy"
+          git config user.email "buffy@users.noreply.github.com"
+          git add -A
+          git commit -m "Hollow Lanterns map audit round 16: board entry and helper cleanup"
+          git push origin HEAD:main
