@@ -1,3 +1,9 @@
+## Update 2026-12-18 17:11 CST (Friday) (BUCK) - map audit pass 39 closed on the repo side (TEST ONLY)
+
+- **Done:** map audit pass 39 was free on newest fetched main `30a0a22b3`, claimed 17:04 CST and closed with 20 fresh map-side guard rounds at `8ef1c5cd5` across `DeepGates`, `GemkinGuidebook`, `GradeLabel`, `RigPart`, `Claim`, `CuttingHouse`, `GemkinPools`, `TravelDoors`, `Wallet`, `VaultDress` and `Chibi`. BETA and map copies are byte-identical for all eleven pairs. Proof `captures/map-audit-pass39/round-01..20/` (`report.md`, `evidence.json`, `checks.log`), doc `docs/MAP-AUDIT-PASS39.md`, 20 `map pass 39` TEST ONLY ledger rows; pass 38 and other lanes untouched.
+- **Checks:** focused pass 39 failed first (`FAILED (failures=20)`) then `Ran 20 tests OK`; old map pass pins `Ran 1492 tests`, `FAILED (failures=63, errors=1, skipped=805)` with all 63 failures and one stale DeepWell pin error pre-existing outside the eleven edited modules and no pass 39 failure; `proof_ledger.py --check` and `queue_check.py` clean.
+- **Open / Play:** TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, HUD/lighting, movement and mine interior/seams/payout/mouth/light untouched. One real Studio Play proof on TahaLaptop is still owed; map pass 40 is next free if briefed.
+
 ## Update 2026-12-18 17:03 CST (Friday) (BUCK) - NPC audit pass 34 closed on the repo side: 20 fresh TEST ONLY guard rounds, focused 20 OK, all NPC 692 OK (skipped=172), 0 Play frames
 
 - **Pass 34 closed (TEST ONLY).** `docs/NPC-AUDIT-PASS34.md`: pass 34 free on newest main `aec4d9168`; 20 fresh guard rounds on DeepWell, TownFolk, NpcTalk, People and TalkBox, commit `d91df526d`. Fixes cover buildGirl/spawnGirls/pulse guards, clearOfDoors/cacheDoors guards, trigger/start/nameFor guards, build/eyesOf/walkLoop guards and watch/ready guards. BETA/map copies byte-identical for all five files.

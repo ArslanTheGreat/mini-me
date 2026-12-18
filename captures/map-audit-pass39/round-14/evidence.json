@@ -1,0 +1,25 @@
+{
+  "round": 14,
+  "pass": 39,
+  "label": "map pass 39",
+  "module": "GemkinPools",
+  "function": "Pools.keyFor",
+  "fault": "non-string map, kind or zone reaches string.format %s",
+  "fix": "Normalise non-string map and zone to * and kind to empty before formatting the key.",
+  "guard": "if type(map) ~= \"string\" then\n\t\tmap = \"*\"\n\tend\n\tif type(kind) ~= \"string\" then\n\t\tkind = \"\"\n\tend\n\tif type(zone) ~= \"string\" then\n\t\tzone = \"*\"\n\tend",
+  "test": "scripts.test.test_map_pass39_round14",
+  "test_file": "scripts/test/test_map_pass39_round14.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 39 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "8ef1c5cd5",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass39/round-14/report.md"
+}

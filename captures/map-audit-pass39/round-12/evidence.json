@@ -1,0 +1,25 @@
+{
+  "round": 12,
+  "pass": 39,
+  "label": "map pass 39",
+  "module": "CuttingHouse",
+  "function": "CuttingHouse.cut core",
+  "fault": "non-table core reaches core.label, core.tier and core.gradeName",
+  "fix": "Treat a non-table taken core as uncuttable and return before use.",
+  "guard": "if type(core) ~= \"table\" then\n\t\ttoast(\"This core cannot be cut yet\")\n\t\treturn false, \"no core\"\n\tend",
+  "test": "scripts.test.test_map_pass39_round12",
+  "test_file": "scripts/test/test_map_pass39_round12.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 39 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "8ef1c5cd5",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass39/round-12/report.md"
+}
