@@ -355,7 +355,10 @@ end
 -- cfg: id, name, role, skin, shirt, trousers, accent, shirtId, pantsId, lines { }
 function People.build(cfg): Model?
 	if type(cfg) ~= "table" or type(cfg.id) ~= "string" then
-		warn("[People] refused a missing or malformed person cfg")
+		-- Pass 38 round 09: guard the malformed cfg warn inside pcall.
+		pcall(function()
+			warn("[People] refused a missing or malformed person cfg")
+		end)
 		return nil
 	end
 	-- Pass 32 round 20: guard the id trim inside pcall.
@@ -367,7 +370,10 @@ function People.build(cfg): Model?
 		idText = ""
 	end
 	if idText == "" then
-		warn("[People] refused a missing or malformed person cfg")
+		-- Pass 38 round 10: guard the blank id warn inside pcall.
+		pcall(function()
+			warn("[People] refused a missing or malformed person cfg")
+		end)
 		return nil
 	end
 	-- Pass 35 round 15: guard the area trim call inside pcall.
@@ -770,7 +776,13 @@ end
 local function rigOf(model: Model): { [string]: { joint: Motor6D, base: CFrame } }
 	local rig = {}
 	for key, name in pairs(JOINT_NAMES) do
-		local joint = model:FindFirstChild(name, true)
+		-- Pass 38 round 11: guard the joint FindFirstChild call inside pcall.
+		local okFindJoint, joint = pcall(function()
+			return model:FindFirstChild(name, true)
+		end)
+		if not okFindJoint then
+			joint = nil
+		end
 		-- Pass 16 round 3: guard the joint IsA check inside pcall.
 		local okJoint, isJoint = pcall(function()
 			return joint:IsA("Motor6D")
@@ -822,8 +834,15 @@ local function place(model: Model, floorCF: CFrame)
 	if not root or not okRoot or not isRoot then
 		return
 	end
-	local foot = model:FindFirstChild("Left Leg") or model:FindFirstChild("Right Leg")
-		or model:FindFirstChild("LeftFoot") or model:FindFirstChild("RightFoot")
+	-- Pass 38 round 12: guard the R6 foot lookup inside pcall.
+	local okFindFoot, foot = pcall(function()
+		local foot = model:FindFirstChild("Left Leg") or model:FindFirstChild("Right Leg")
+			or model:FindFirstChild("LeftFoot") or model:FindFirstChild("RightFoot")
+		return foot
+	end)
+	if not okFindFoot then
+		foot = nil
+	end
 	local offset = 3
 	-- Pass 18 round 4: guard the foot IsA check inside pcall.
 	local okFootPart, isFoot = pcall(function()
@@ -1091,7 +1110,10 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 		local b = waypoints[index % #waypoints + 1]
 		local span = (b - a).Magnitude
 		if not finite(span) or (b - a).Magnitude < MIN_SEGMENT then
-			warn("[People] walkLoop refused a zero-length waypoint segment")
+			-- Pass 38 round 13: guard the zero-length segment warn inside pcall.
+			pcall(function()
+				warn("[People] walkLoop refused a zero-length waypoint segment")
+			end)
 			return nil
 		end
 	end

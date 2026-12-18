@@ -345,7 +345,11 @@ local function isPerson(model): boolean
 		end
 		parent = nextParent
 	end
-	return Players:GetPlayerFromCharacter(model) == nil
+	-- Pass 38 round 05: guard the PlayerFromCharacter check inside pcall.
+	local okPlayer, freeModel = pcall(function()
+		return Players:GetPlayerFromCharacter(model) == nil
+	end)
+	return if okPlayer then freeModel == true else false
 end
 
 local function titleName(value: string): string
@@ -948,7 +952,10 @@ function NpcTalk.start()
 				end)
 				if okNestedName and isNestedPrompt then
 					if okNested and isNested then
-						table.insert(nestedPrompts, d)
+						-- Pass 38 round 06: guard the nested prompt insert inside pcall.
+						pcall(function()
+							table.insert(nestedPrompts, d)
+						end)
 					else
 						pcall(function()
 							d:Destroy()
@@ -1012,7 +1019,16 @@ function NpcTalk.start()
 			end
 			totalPrompts += 1
 			-- Pass 23 round 09: guard each prompt property write inside pcall.
-			local keepObjectText = prompt and prompt.Name == "TalkPrompt"
+			-- Pass 38 round 07: guard the prompt Name check inside pcall.
+			local okKeep, keepObjectText = pcall(function()
+				local keepObjectText = prompt and prompt.Name == "TalkPrompt"
+				return keepObjectText
+			end)
+			if not okKeep then
+				keepObjectText = false
+			else
+				keepObjectText = keepObjectText == true
+			end
 			pcall(function()
 				prompt.ActionText = "Talk"
 			end)
@@ -1211,7 +1227,10 @@ function NpcTalk.start()
 			end)
 			if okParent then
 				if parent and not isPerson(parent) then
-					table.insert(orphans, item)
+					-- Pass 38 round 08: guard the orphan prompt insert inside pcall.
+					pcall(function()
+						table.insert(orphans, item)
+					end)
 					local okDressed, dressed = pcall(function()
 						if parent:GetAttribute("HG_TalkDressed") == true then
 							return true

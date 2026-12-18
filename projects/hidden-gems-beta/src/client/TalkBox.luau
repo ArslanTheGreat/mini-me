@@ -82,7 +82,10 @@ local function viewport()
 		return workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or nil
 	end)
 	if not okSize or size == nil then
-		size = Vector2.new(1280, 720)
+		-- Pass 38 round 01: guard the fallback viewport size build inside pcall.
+		pcall(function()
+			size = Vector2.new(1280, 720)
+		end)
 	end
 	-- Pass 12 round 11: read a malformed ViewportSize inside pcall before using its fields.
 	local ok, sx, sy = pcall(function()
@@ -169,7 +172,11 @@ local function shortName(text)
 end
 
 local function stopWalk()
-	local hum = humanoid()
+	-- Pass 38 round 02: guard the humanoid lookup inside pcall.
+	local okHum, hum = pcall(humanoid)
+	if not okHum then
+		hum = nil
+	end
 	if not hum then
 		return
 	end
@@ -398,7 +405,10 @@ local function build()
 		rule.Parent = box
 	end)
 	if not okRule then
-		warn("[TalkBox] who rule failed")
+		-- Pass 38 round 03: guard the speaker rule failure warn inside pcall.
+		pcall(function()
+			warn("[TalkBox] who rule failed")
+		end)
 	end
 
 	for index = 1, MAX_LINES do
@@ -488,7 +498,11 @@ local function place()
 	if not box then
 		return
 	end
-	local vp = viewport()
+	-- Pass 38 round 04: guard the viewport read inside pcall.
+	local okVp, vp = pcall(viewport)
+	if not okVp then
+		return
+	end
 	-- Pass 22 round 05: guard the layout rect read and box placement.
 	local okRect, r = pcall(function()
 		return HudLayout.talkBox(vp)

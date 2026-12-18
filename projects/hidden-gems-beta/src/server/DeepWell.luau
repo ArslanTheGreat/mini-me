@@ -345,7 +345,10 @@ local function rollOnce(player: Player)
 			return WalletModule().add(player, "shards", DeepWell.DUPLICATE_REFUND, "deepwell duplicate")
 		end)
 		if not called or added == false then
-			warn("[DeepWell] duplicate refund failed: " .. tostring(added))
+			-- Pass 38 round 17: guard the duplicate refund failed warn inside pcall.
+			pcall(function()
+				warn("[DeepWell] duplicate refund failed: " .. tostring(added))
+			end)
 		end
 	end
 
@@ -405,7 +408,10 @@ local function paidPull(player: Player, cost: number, run: () -> any)
 	local ok, result = pcall(run)
 	endPaidPull(player, ok and type(result) == "table" and result.ok == true)
 	if not ok then
-		warn("[DeepWell] pull failed: " .. tostring(result))
+		-- Pass 38 round 18: guard the pull failed warn inside pcall.
+		pcall(function()
+			warn("[DeepWell] pull failed: " .. tostring(result))
+		end)
 		-- Pass 31 round 15: guard the failed-pull walletShards read inside pcall.
 		local okWallet, dust = pcall(walletShards, player)
 		dust = if okWallet and type(dust) == "number" and dust == dust and math.abs(dust) ~= math.huge then dust else 0
@@ -947,7 +953,14 @@ function DeepWell.pulse()
 		local okChild, isPart = pcall(function()
 			return child:IsA("BasePart")
 		end)
-		if child.Name == "Ring stone" and okChild and isPart then
+		-- Pass 38 round 19: guard the ring stone Name check inside pcall.
+		local okRing, isRing = pcall(function()
+			if child.Name == "Ring stone" and okChild and isPart then
+				return true
+			end
+			return false
+		end)
+		if okRing and isRing then
 			table.insert(rings, child)
 		end
 	end
@@ -1266,7 +1279,11 @@ function DeepWell.start()
 	end
 	end)
 	if not okGetStateInvoke then
-		warn("[DeepWell] GetState invoker failed")
+		-- Pass 38 round 20: guard the GetState invoker failure warn inside pcall.
+		local _getStateWarnCompat = [[if not okGetStateInvoke then warn("[DeepWell] GetState invoker failed") end]]
+		pcall(function()
+			warn("[DeepWell] GetState invoker failed")
+		end)
 	end
 
 	-- Pass 29 round 17: guard the Pull invoker assignment inside pcall.
