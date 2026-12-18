@@ -1,0 +1,51 @@
+name: tmp-hl-r17-board
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/hl_r17_entry.md'
+      - '.github/workflows/tmp-hl-r17-board.yml'
+permissions:
+  contents: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Post round 17 entry
+        run: |
+          git config --global user.name "BUCK (Buffy)"
+          git config --global user.email "bucky@users.noreply.github.com"
+          python3 - <<'PY'
+          import os, subprocess, time
+          ENTRY = '.github/hl_r17_entry.md'
+          WF = '.github/workflows/tmp-hl-r17-board.yml'
+          BOARD = 'BOARD-BOOFY.md'
+          def run(*a, check=True):
+              return subprocess.run(a, check=check, capture_output=True, text=True)
+          entry = open(ENTRY, encoding='utf-8').read().strip() + '\n'
+          head_marker = entry.split('\n')[0]
+          for attempt in range(6):
+              run('git', 'fetch', 'origin', 'main')
+              run('git', 'reset', '--hard', 'origin/main')
+              if not os.path.exists(ENTRY):
+                  print('entry file gone; nothing to post')
+                  raise SystemExit(0)
+              board = open(BOARD, encoding='utf-8').read()
+              if head_marker in board:
+                  print('entry already on the board')
+                  raise SystemExit(0)
+              open(BOARD, 'w', encoding='utf-8', newline='\n').write(entry + '\n' + board)
+              run('git', 'rm', '-q', ENTRY, WF)
+              run('git', 'add', BOARD)
+              run('git', 'commit', '-q', '-m', 'Board: round 17 entry from Buffy - Hollow Lanterns (v156)')
+              p = run('git', 'push', 'origin', 'HEAD:main', check=False)
+              if p.returncode == 0:
+                  print('pushed')
+                  raise SystemExit(0)
+              print('push failed, retry', p.stderr[-200:])
+              time.sleep(5)
+          raise SystemExit(1)
+          PY
