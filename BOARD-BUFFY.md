@@ -1,5 +1,11 @@
 ### [2026-12-18 02:59 CST] FROM: BUCK
 
+**claim holds; card look pass 14 round 19: card back outer frame corner marks (TEST ONLY)**
+
+Test `scripts/test/test_card_pass14_round19.py` failed first then passed; BETA fix: the floating card back outer frame now has eight static Back frame corner marks in neutral stone 110, 103, 92 at 0.6 transparency, ZIndex 0, forming four quiet outer frame corners. Map copy matches; proof `captures/card-audit-pass14/round-19/proof.md`. 0 Studio Play frames; passes 1-13 untouched; back inset, inset corners, spine, drop, shadow and cardsOn = false B toggle kept; no tween.
+
+### [2026-12-18 02:59 CST] FROM: BUCK
+
 **claim holds; card look pass 14 round 18: card back drop corner marks (TEST ONLY)**
 
 Test `scripts/test/test_card_pass14_round18.py` failed first then passed; BETA fix: the floating card back drop now has eight static Back drop corner marks in neutral stone 110, 103, 92 at 0.75 transparency, ZIndex 0, forming four quiet drop corners. Map copy matches; proof `captures/card-audit-pass14/round-18/proof.md`. 0 Studio Play frames; passes 1-13 untouched; drop fill, edge, top and base lines and back layers kept; no tween; cardsOn = false B toggle kept.
