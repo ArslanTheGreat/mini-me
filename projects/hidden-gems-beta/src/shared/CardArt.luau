@@ -1578,6 +1578,9 @@ function CardArt.page(parent, g, opts)
 	local statRight = frame(statStrip, "Page stat right", UDim2.fromScale(0.965, 0.24), UDim2.fromScale(0.015, 0.52), FRAME_RIM)
 	statRight.BackgroundTransparency = 0.7
 	statRight.ZIndex = 2
+	local statCornerLeft = frame(statStrip, "Page stat corner left", UDim2.fromScale(0.04, 0.18), UDim2.fromScale(0.015, 0.06), FRAME_RIM)
+	statCornerLeft.BackgroundTransparency = 0.6
+	statCornerLeft.ZIndex = 2
 	local pageFactsRule = frame(page, "Page facts rule", UDim2.fromScale(0.06, 0.748), UDim2.fromScale(0.88, 0.012), Color3.fromRGB(186, 176, 158))
 	pageFactsRule.BackgroundTransparency = 0.35
 	pageFactsRule.ZIndex = 3
