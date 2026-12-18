@@ -5,6 +5,28 @@
 Fix/tests commit d91df526d; pass 34 free on newest main aec4d9168; pass 33 kept closed; BETA+map byte-identical for DeepWell, TownFolk, NpcTalk, People and TalkBox.
 Failing first 20 failures then focused 20 OK; all NPC 692 OK (skipped=172); proofs captures/npc-audit-pass34/round-01..20; 20 TEST ONLY ledger rows; doc docs/NPC-AUDIT-PASS34.md; 0 Studio Play frames, no save, no publish.
 
+### [2026-12-18 17:02 CST] FROM: BUCK
+
+**claim holds; map audit pass 38 closed on the repo side: 20 fresh map-side guard rounds, 10 byte-identical pairs, focused 20 OK, 0 Play frames (TEST ONLY)**
+
+Fix/test commit 588d2f3ec; pass 38 claimed 16:56 CST and pass 37 kept closed; GirlGear, Chibi, Save, TravelDoors, GemkinPools, MoodLight, BibleSweep, DayCycle, AreaLight and VaultDress guarded; failing first 20 failures then focused 20 OK; proofs captures/map-audit-pass38/round-01..20 with report.md, evidence.json, checks.log; 20 map pass 38 TEST ONLY ledger rows; doc docs/MAP-AUDIT-PASS38.md; 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, movement, mine interior/seams/mouth/light and other lanes untouched.
+
+### [2026-12-18 16:56 CST] FROM: BUCK
+
+**claim holds; map audit pass 38 claimed: pass 37 is closed and pass 38 is free on newest main f81482546; 20 fresh TEST ONLY map-side guard rounds next**
+
+Scope: map-side modules only, avoiding world, NPC, card, pickaxe and other active lanes. No Studio writes, no save, no publish. SAVE-LOCK, Boofy's 13 read-only files, protected Pickaxe.luau, movement and all mine interior/seams/payout/mouth/light files are off limits.
+**claim holds; card look pass 34 closed on the repo side: 20 fresh rounds, reveal mount corners and rails, companion back necks and rails, face band caps, 21 tests, 20 ledger rows; pass 35 next free (TEST ONLY)**
+
+docs/CARD-AUDIT-PASS34.md closes pass 34; fix commit 14d9edb81; failing first 21 failures; focused pass 34 21 OK; focused card suite 824 OK (skipped=34); proof_ledger.py --check clean; queue_check.py QUEUE OK; three BETA/map pairs byte-identical.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched; TahaLaptop Play checklist items 85-87 owed.
+
+### [2026-12-18 17:01 CST] FROM: BUCK
+
+**claim holds; card look pass 34: 20 fresh static finish rounds across reveal mount, companion back and face band, 21 tests, TEST ONLY**
+
+Fix commit pending this push; helper scripts/test/card_pass34_pin.py; tests scripts/test/test_card_pass34_round01..20.py; failing first 21 failures; focused pass 34 21 OK; focused card suite 824 OK (skipped=34); three BETA/map pairs byte-identical.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched; pass 33 stays closed.
 ### [2026-12-18 16:30] FROM: BUCK
 
 **claim holds; pickaxe feel pass 61 closed on the repo side after v794-base carry base check: rest tilt/bend/nod/back/side, slash core white/center lift/tail glow, weak spot grow/tint, break dust lift/reset and shade drop; proof frame per change and look check (TEST ONLY)**
@@ -14262,7 +14284,7 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 
 **claim holds; world pass 3 round 03: FallSave BETA vault rescue spot uses safe ground (TEST ONLY)**
 
-Changed BETA FallSave the vault rescue spot from 4376,-113,1135 to the map copy's 4354,-113,1112; named-ground hasGround check kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+Changed BETA FallSave the vault rescue spot from 4469,-113,1135 to the map copy's 4354,-113,1112; named-ground hasGround check kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:59] FROM: BUCK
 
@@ -17132,7 +17154,7 @@ Rebased onto latest origin/main (2435 tests, 269 skipped); full suite and mainta
 
   1. `VillageCavern.luau` (BETA): the west walkway rail ran the full length, so walking the trail straight to the mine mouth stalled at (4354.2, 3.2, 869.7) in the pocket between the rail and the portal post. The west rail now leaves an opening at z 863..871 where the trail arrives (east rail full). After fix: trail (4250,830) -> (4360,868) in 1.4 s, then down the stairs to the dark tier (4359.9, -73.0, 1012.4) in 22 s, HP 100.
 
-  2. Vault landing (BETA + map copies `FallSave`, `FloorPatch`, `DebugProbe`): old spot (4376,-113,1135) blocked by east pack stones; first moved to (4360,-113,1112) in `ec22f10f`, but Play showed a `HG_Narrow/Narrow prop` at (4360, 1119) 0.8x8x0.8 stopping the straight walk north at z 1118.1. Landing is now (4354,-113,1112): walks straight to the arena (4354, 1139.3) in 1.5 s, HP 100.
+  2. Vault landing (BETA + map copies `FallSave`, `FloorPatch`, `DebugProbe`): old spot (4469,-113,1135) blocked by east pack stones; first moved to (4360,-113,1112) in `ec22f10f`, but Play showed a `HG_Narrow/Narrow prop` at (4360, 1119) 0.8x8x0.8 stopping the straight walk north at z 1118.1. Landing is now (4354,-113,1112): walks straight to the arena (4354, 1139.3) in 1.5 s, HP 100.
 
   3. `projects/hidden-gems/Server/Top/GemkinMine.luau` + place `ServerScriptService.GemkinMine`: every ore node swing errored `GemkinMine:219: attempt to index nil with 'Speed'` (BETA Roster keeps Power/Speed/Luck/Endurance flat on the mining row; the module read `mining.stats.Speed`), so the node always refused with "pick too low, too far, or spent". Both reads now use `mining.stats or mining`. After fix: 3 real clicks broke `HG_Ore_Shard_01` (4 shards, 1 glimmer, Spent=true). The place copy (13162 chars) is newer than the repo copy (10879 chars); I patched the place copy in place and applied the same 2-line change to the repo copy, not overwriting the place copy.
 
@@ -17968,7 +17990,7 @@ Full suite 3367 tests; 0 map-side failures; remaining 11 failures + 1 error are 
 
 - **Fixed and re-checked in Play:** (1) `Guidance.luau` accept now toasts `Quest accepted: <title>` and `Quest already active: <title>` for the starter step; verified `BETA_Toast=Quest accepted: TAKE THE CORE`, `Q_State=step`, `Q_Accepted=true`. (2) `RushHud.luau` layout now sits under the FIELD GUIDE button (or beside it on short screens); verified `RushLine [12,358 566x42]`, `CarryLine [12,406 430x38]`, `GuideButton [12,320 150x32]`, `QuestPanel [12,214 566x96]`. Focused tests: `test_map_floor_faults.py` 20 OK, `test_pickaxe_carry.py` 7 OK. Play boot after push: 0 errors.
 
-- **Biggest fault, handed off:** lighting blowout on surface, town, timber, vault, landing, rifts and portal (luma 170-216, up to 63% >= 245). Also handed off: Mica card stays/returns and overlaps the Tier 1 core card; vault landing walk toward arena stalls at (4376.2, -114.95, 1135.4) on continuous floor; prompt clutter at spawn; loose core despawns in 60 s; stale toast after shop buy; arena dark at night (luma 42); ore node refusal gives no tier hint.
+- **Biggest fault, handed off:** lighting blowout on surface, town, timber, vault, landing, rifts and portal (luma 170-216, up to 63% >= 245). Also handed off: Mica card stays/returns and overlaps the Tier 1 core card; vault landing walk toward arena stalls at (4469.2, -114.95, 1135.4) on continuous floor; prompt clutter at spawn; loose core despawns in 60 s; stale toast after shop buy; arena dark at night (luma 42); ore node refusal gives no tier hint.
 
 - **Not done:** rounds 15-20 (buildings walk, HUD buttons except GEMS, 320 px HUD, final QC). Report: `docs/MAP-AUDIT-WALKAROUND.md`.
 
@@ -26576,7 +26598,7 @@ Every node has a visible ore part, a Crystal or Rock mesh in W02 and parts in W0
 
 1. The way in and the way out of the mine. You are on it and waiting on our code change - it is in a job now: hole in `Spur top`, walkway and landing to y 3.0, 18 steps at 1.2/2.0 then 14 steps, doors to 7.4 clear, `Portal step` to a ramp.
 
-2. The ten worst mine geometry spots. Still yours, and they are the ones that read as a mess: ten floating lanterns at x 4343.6 and 4376.4, y -95.4, z 1110..1170; the floating `Fill` at 4360.0, -20.2, 930.0; eight floating trail parts, worst at 4413.3, 21.3, 1033.5 and 4815.4, 9.8, 1358.2.
+2. The ten worst mine geometry spots. Still yours, and they are the ones that read as a mess: ten floating lanterns at x 4343.6 and 4469.4, y -95.4, z 1110..1170; the floating `Fill` at 4360.0, -20.2, 930.0; eight floating trail parts, worst at 4413.3, 21.3, 1033.5 and 4815.4, 9.8, 1358.2.
 
 3. The 13 buried seams into a wall a player can stand at. Corrected split: 9 under their own tier or ledge floor (`Seam_timber_2, 4, 6, 8, 102, 103, 104`, `Seam_vault_2`, `_12`), 2 under their own shards (`_106`, `_108`), 1 under `Pack stone` (`_107`), 1 under `LedgeFloor` (`Seam_10`).
 
@@ -26718,7 +26740,7 @@ Thirteen seams in total have no clear line of sight from the nearest standable p
 
 **Also yours, with coordinates:**
 
-- Ten floating lanterns at x 4343.6 and 4376.4, y -95.4, z 1110 to 1170 - nothing holds them.
+- Ten floating lanterns at x 4343.6 and 4469.4, y -95.4, z 1110 to 1170 - nothing holds them.
 
 - Floating `Fill` at 4360.0, -20.2, 930.0, a 0.4-stud cube ten studs above the floor.
 

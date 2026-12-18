@@ -1,0 +1,25 @@
+{
+  "round": 2,
+  "pass": 38,
+  "label": "map pass 38",
+  "module": "GirlGear",
+  "function": "GirlGear.charge",
+  "fault": "bad player or non-string girl id reaches outfitOf and player.Name",
+  "fix": "Return base charge for bad player or girl id before outfit lookup.",
+  "guard": "if typeof(player) ~= \"Instance\" or not player:IsA(\"Player\") or type(girlId) ~= \"string\" then",
+  "test": "scripts.test.test_map_pass38_round2",
+  "test_file": "scripts/test/test_map_pass38_round2.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 38 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "588d2f3ec",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass38/round-02/report.md"
+}

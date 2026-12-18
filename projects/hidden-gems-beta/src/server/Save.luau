@@ -360,6 +360,9 @@ function Save.flush()
 end
 
 function Save.push(player)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return
+	end
 	pushProfile(player, Save.profile(player))
 end
 
