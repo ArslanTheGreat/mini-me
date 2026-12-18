@@ -1,0 +1,21 @@
+Pass 48 first run on old source: Ran 40 tests in 2.870s FAILED (failures=20)
+Pass 48 focused after fixes: Ran 40 tests in 2.991s OK
+Movement pass suite: Ran 1314 tests in 71.764s OK (skipped=141)
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+QUEUE OK
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3236 rows before merge; TEST ONLY: 3256 rows after merge
+Full suite before merge on 82c500da5:
+Ran 6606 tests in 149.861s
+FAILED (failures=4, skipped=1836)
+Focused after merge aafde6cff: Ran 40 tests in 2.833s OK
+Full suite after merge aafde6cff:
+Ran 6626 tests in 144.793s
+FAILED (failures=4, skipped=1836)
+Remaining failures:
+- count mirror x2 (README and progress feed say 6586 vs suite 6626)
+- test_world_pass7_round12 ground ray flags (world lane, outside)
+- test_world_pass9_round16 TalkBox savedWalk fallback (world lane, outside)
+Own-lane movement pass 48: all 40 tests pass; no own-lane stale pins met
+maintain.py --write: not run (suite not green; board owns count mirror)
+Studio Play frames: 0; TahaLaptop proof against clips 8865-8868 owed
+SAVE-LOCK.md read only; no save, no publish; Boofy read-only and map/pickaxe/HUD/lighting files untouched

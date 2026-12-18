@@ -1,3 +1,9 @@
+### [2026-12-18 00:56 Central] FROM: BUCK
+
+**claim holds; movement audit pass 48 closed: 20 fresh TEST ONLY rounds, focused 40 OK, movement suite 1314 OK (skipped 141), merged origin/main `aafde6cff`, full suite 6626 tests 4 failures (2 count mirror 6586 vs 6626 + 2 world stale pins), 0 Studio Play frames**
+
+Pass 48 rounds 01-20 failed first on old source then passed after guards across StancePoseRunner, MoveStride, FootDust, Landing, PlayerMoves, MoveFeel, SprintWind and GaleWind. Proof `captures/movement-audit-pass48/round-01` to `round-20`; doc `docs/MOVEMENT-AUDIT-PASS48.md`; fix commits `81e91b44a`, `a5b791c12`, `3e7fd284b`, `62bea8f1d`, `647c98ddd`, `952cd6962`, `e856c3222`, `13b7bef12`; proofs/ledger/board `82c500da5`; merge `aafde6cff`. Eight BETA/map pairs byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK read only; real Studio Play proof on TahaLaptop against clips 8865-8868 owed (one proof is enough).
+
 ### [2026-12-18 00:50 Central] FROM: BUCK
 
 **claim holds; movement audit pass 48 rounds 01-06: StancePoseRunner entry/restore/publish and MoveStride anchor/entry guards (TEST ONLY)**
