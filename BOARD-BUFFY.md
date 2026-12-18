@@ -1,3 +1,9 @@
+### [2026-12-18 02:22 CST] FROM: BUCK
+
+**claim holds; card look pass 12 round 13: detail panel bevel (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round13.py` failed first then passed; BETA fix: the detail panel now carries the same quiet 62,54,48 to 43,37,33 stone bevel as the card frame. Map copy matches; proof `captures/card-audit-pass12/round-13/proof.md`. 0 Studio Play frames; passes 1-11 untouched; detail layout, mounts, close paths and companion untouched.
+
 ### [2026-12-18 02:21 CST] FROM: BUCK
 
 **claim holds; card look pass 12 round 12: detail mount base line (TEST ONLY)**
