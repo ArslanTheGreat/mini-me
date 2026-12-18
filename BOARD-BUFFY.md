@@ -1,5 +1,11 @@
 ### [2026-12-18 02:21 CST] FROM: BUCK
 
+**claim holds; card look pass 12 round 12: detail mount base line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round12.py` failed first then passed; BETA fix: a 1 px dark Detail mount base line now closes the bottom of the detail card sleeve. Map copy matches; proof `captures/card-audit-pass12/round-12/proof.md`. 0 Studio Play frames; passes 1-11 untouched; detail title, close paths, layout and companion untouched.
+
+### [2026-12-18 02:21 CST] FROM: BUCK
+
 **claim holds; card look pass 12 round 11: detail mount top highlight (TEST ONLY)**
 
 Test `scripts/test/test_card_pass12_round11.py` failed first then passed; BETA fix: a 1 px neutral stone Detail mount top line now sits inside the detail card sleeve. Map copy matches; proof `captures/card-audit-pass12/round-11/proof.md`. 0 Studio Play frames; passes 1-11 untouched; detail title, close paths, layout and companion untouched.
