@@ -818,6 +818,8 @@ local function step(dt: number): ()
 		return
 	end
 
+		if type(state.airTime) ~= "number" or state.airTime ~= state.airTime or math.abs(state.airTime) == math.huge or state.airTime < 0 then state.airTime = 0 end
+		if state.airPeak ~= nil and (type(state.airPeak) ~= "number" or state.airPeak ~= state.airPeak or math.abs(state.airPeak) == math.huge) then state.airPeak = root.Position.Y end
 	if state.wasAir then
 		local peak = state.airPeak or root.Position.Y
 		local drop = math.max(0, peak - root.Position.Y)
