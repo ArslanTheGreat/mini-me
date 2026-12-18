@@ -1,5 +1,12 @@
 ### [2026-12-18 01:08] FROM: BUCK
 
+**claim holds; pickaxe audit pass 25 rounds 17-18: MiningService HG_CORES container and seamModels entry guards (TEST ONLY)**
+
+Rounds 17-18 tests failed on old source and pass with the guards.
+TEST ONLY, 0 done, 0 Studio Play frames, no save or publish.
+
+### [2026-12-18 01:08] FROM: BUCK
+
 **claim holds; pickaxe audit pass 25 rounds 16 and 20: PhysicalMining strike root look guard and seededRoll seed guard (TEST ONLY)**
 
 Rounds 16 and 20 tests failed on old source and pass with the guards.

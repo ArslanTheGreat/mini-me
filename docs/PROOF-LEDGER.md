@@ -1983,3 +1983,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | pickaxe pass 25 | 15 | Fault: MineLife Swing listener cast a non-BasePart arm or root for its echo spot. Fix: the listener clears a non-BasePart hand part before reading Position. | pending | TEST ONLY |
 | pickaxe pass 25 | 16 | Fault: PhysicalMining.strike cast a non-BasePart root for its look-vector fallback. Fix: strike clears a non-BasePart root before both look-vector fallback reads. | pending | TEST ONLY |
 | pickaxe pass 25 | 20 | Fault: PhysicalMining.seededRoll accepted a non-finite seed and returned a NaN core roll. Fix: seededRoll falls back to CORE_ROLL_SEED for a non-number, NaN or infinite seed before the modulus. | pending | TEST ONLY |
+| pickaxe pass 25 | 17 | Fault: MiningService.cores indexed _G.HG_CORES without checking the container is a table. Fix: cores replaces a non-table HG_CORES container with an empty table before the index. | pending | TEST ONLY |
+| pickaxe pass 25 | 18 | Fault: MiningService.seamModels read entry.model from a non-table seam entry and errored. Fix: seamModels only reads entry.model from a table entry. | pending | TEST ONLY |

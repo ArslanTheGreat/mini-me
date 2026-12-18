@@ -23,6 +23,10 @@ local function profile(player)
 end
 
 function MiningService.cores(player)
+	-- Pass 25 round 17: a non-table HG_CORES container must be replaced before it is indexed.
+	if type(_G.HG_CORES) ~= "table" then
+		_G.HG_CORES = {}
+	end
 	local list = _G.HG_CORES[player.UserId]
 	-- Pass 22 round 9: a non-table saved cores value must not reach pairs or the bag.
 	if list ~= nil and type(list) ~= "table" then
@@ -323,7 +327,8 @@ local function seamModels()
 		local ok, entries = pcall(Seams.all)
 		if ok and type(entries) == 'table' then
 			for _, entry in ipairs(entries) do
-				local model = entry and entry.model
+				-- Pass 25 round 18: a non-table seam entry must not error its model read.
+				local model = if type(entry) == "table" then entry.model else nil
 				if model and not seen[model] then
 					seen[model] = true
 					table.insert(out, model)
