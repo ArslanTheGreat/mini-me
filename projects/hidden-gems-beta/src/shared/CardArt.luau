@@ -954,6 +954,12 @@ function CardArt.draw(parent, g, opts)
 	local textBoxRight = frame(root, "Text box right", UDim2.fromOffset(87, 108), UDim2.fromOffset(1, 24), FRAME_RIM)
 	textBoxRight.BackgroundTransparency = 0.55
 	textBoxRight.ZIndex = 4
+	local textBoxRightRail = frame(root, "Text box right rail", UDim2.fromOffset(88, 110), UDim2.fromOffset(2, 20), Color3.fromRGB(186, 176, 158))
+	textBoxRightRail.BackgroundTransparency = 0.5
+	textBoxRightRail.ZIndex = 4
+	local textBoxRightRailFoot = frame(root, "Text box right rail foot", UDim2.fromOffset(88, 130), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	textBoxRightRailFoot.BackgroundTransparency = 0.5
+	textBoxRightRailFoot.ZIndex = 4
 	local textBoxRail = frame(root, "Text box rail", UDim2.fromOffset(7, 110), UDim2.fromOffset(2, 20), Color3.fromRGB(186, 176, 158))
 	textBoxRail.BackgroundTransparency = 0.5
 	textBoxRail.ZIndex = 4
@@ -1027,6 +1033,12 @@ function CardArt.draw(parent, g, opts)
 	local frameRailRight = frame(root, "Frame rail right", UDim2.fromOffset(91, 15), UDim2.fromOffset(2, 110), Color3.fromRGB(186, 176, 158))
 	frameRailRight.BackgroundTransparency = 0.65
 	frameRailRight.ZIndex = 2
+	local frameRailFootLeft = frame(root, "Frame rail foot left", UDim2.fromOffset(3, 125), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	frameRailFootLeft.BackgroundTransparency = 0.65
+	frameRailFootLeft.ZIndex = 2
+	local frameRailFootRight = frame(root, "Frame rail foot right", UDim2.fromOffset(91, 125), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	frameRailFootRight.BackgroundTransparency = 0.65
+	frameRailFootRight.ZIndex = 2
 	local frameTopLip = frame(root, "Frame top lip", UDim2.fromOffset(15, 4), UDim2.fromOffset(66, 1), Color3.fromRGB(186, 176, 158))
 	frameTopLip.BackgroundTransparency = 0.5
 	frameTopLip.ZIndex = 2
@@ -1049,6 +1061,9 @@ function CardArt.draw(parent, g, opts)
 	local band = frame(root, "Band", UDim2.fromOffset(CardArt.BAND.x, CardArt.BAND.y),
 		UDim2.fromOffset(CardArt.BAND.w, CardArt.BAND.h), rank.colour)
 	band.ZIndex = 3
+	local bandCap = frame(root, "Band top cap", UDim2.fromOffset(CardArt.BAND.x, CardArt.BAND.y), UDim2.fromOffset(CardArt.BAND.w, 1), rank.colour)
+	bandCap.BackgroundTransparency = 0.4
+	bandCap.ZIndex = 4
 	local bandFoot = frame(root, "Band foot", UDim2.fromOffset(CardArt.BAND_FOOT.x, CardArt.BAND_FOOT.y),
 		UDim2.fromOffset(CardArt.BAND_FOOT.w, CardArt.BAND_FOOT.h), rank.colour)
 	bandFoot.BackgroundTransparency = 0.45
@@ -1094,6 +1109,9 @@ function CardArt.draw(parent, g, opts)
 	local plateBase = frame(tokenPlate, "Plate base", UDim2.fromOffset(3, 11), UDim2.fromOffset(8, 1), FRAME_INK)
 	plateBase.BackgroundTransparency = 0.55
 	plateBase.ZIndex = 5
+	local plateFootRail = frame(tokenPlate, "Token plate foot rail", UDim2.fromOffset(3, 10), UDim2.fromOffset(8, 1), FRAME_RIM)
+	plateFootRail.BackgroundTransparency = 0.6
+	plateFootRail.ZIndex = 5
 	token(root, rank.token, rank.colour)
 
 	-- 5. her name: BuilderSansBold at the measured size, wrapped to two lines, never cut
@@ -1327,6 +1345,9 @@ function CardArt.page(parent, g, opts)
 	local pageBandEdge = frame(page, "Page band edge", UDim2.fromScale(0.044, 0.04), UDim2.fromScale(0.004, 0.92), Color3.fromRGB(186, 176, 158))
 	pageBandEdge.BackgroundTransparency = 0.45
 	pageBandEdge.ZIndex = 3
+	local pageBandEdgeCap = frame(page, "Page band edge cap", UDim2.fromScale(0.044, 0.04), UDim2.fromScale(0.004, 0.005), Color3.fromRGB(186, 176, 158))
+	pageBandEdgeCap.BackgroundTransparency = 0.45
+	pageBandEdgeCap.ZIndex = 3
 	local pageBandEdgeFoot = frame(page, "Page band edge foot", UDim2.fromScale(0.044, 0.955), UDim2.fromScale(0.004, 0.005), Color3.fromRGB(186, 176, 158))
 	pageBandEdgeFoot.BackgroundTransparency = 0.45
 	pageBandEdgeFoot.ZIndex = 3
@@ -1459,6 +1480,12 @@ function CardArt.page(parent, g, opts)
 	local pageRankFoot = frame(pageRank, "Page rank foot", UDim2.fromScale(0.08, 0.8), UDim2.fromScale(0.84, 0.12), TITLE_BAR_INK)
 	pageRankFoot.BackgroundTransparency = 0.55
 	pageRankFoot.ZIndex = 6
+	local pageRankSideLeft = frame(pageRank, "Page rank side left", UDim2.fromScale(0.04, 0.2), UDim2.fromScale(0.04, 0.6), FRAME_RIM)
+	pageRankSideLeft.BackgroundTransparency = 0.6
+	pageRankSideLeft.ZIndex = 6
+	local pageRankSideRight = frame(pageRank, "Page rank side right", UDim2.fromScale(0.92, 0.2), UDim2.fromScale(0.04, 0.6), FRAME_RIM)
+	pageRankSideRight.BackgroundTransparency = 0.6
+	pageRankSideRight.ZIndex = 6
 
 	local sentenceBox = frame(page, "Description box", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.88, 0.38), TEXT_BOX_INK)
 	sentenceBox.ZIndex = 1
@@ -1480,9 +1507,15 @@ function CardArt.page(parent, g, opts)
 	local sentenceSide = frame(sentenceBox, "Description side", UDim2.fromScale(0.04, 0.12), UDim2.fromScale(0.015, 0.76), FRAME_RIM)
 	sentenceSide.BackgroundTransparency = 0.55
 	sentenceSide.ZIndex = 2
+	local sentenceCornerLeft = frame(sentenceBox, "Description top corner left", UDim2.fromScale(0.04, 0.06), UDim2.fromScale(0.015, 0.06), FRAME_RIM)
+	sentenceCornerLeft.BackgroundTransparency = 0.55
+	sentenceCornerLeft.ZIndex = 2
 	local sentenceRight = frame(sentenceBox, "Description right", UDim2.fromScale(0.945, 0.12), UDim2.fromScale(0.015, 0.76), FRAME_RIM)
 	sentenceRight.BackgroundTransparency = 0.7
 	sentenceRight.ZIndex = 2
+	local sentenceCornerRight = frame(sentenceBox, "Description top corner right", UDim2.fromScale(0.945, 0.06), UDim2.fromScale(0.015, 0.06), FRAME_RIM)
+	sentenceCornerRight.BackgroundTransparency = 0.7
+	sentenceCornerRight.ZIndex = 2
 	local sentenceAccent = frame(page, "Description accent", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.88, 0.008), rank.colour)
 	sentenceAccent.BackgroundTransparency = 0.55
 	sentenceAccent.ZIndex = 3
@@ -1625,6 +1658,14 @@ function CardArt.page(parent, g, opts)
 	bondLinePlate.ZIndex = 4
 	bondLine.TextStrokeColor3 = TITLE_BAR_INK
 	bondLine.TextStrokeTransparency = 0.35
+	if g.heritage ~= nil and type(g.heritage) ~= "string" then
+		local safeHeritageRow = {}
+		for key, value in pairs(g) do
+			safeHeritageRow[key] = value
+		end
+		safeHeritageRow.heritage = nil
+		g = safeHeritageRow
+	end
 	-- Pass 108: heritage is a plain label on the tap page only. It never shows on the card face.
 	if g.heritage and g.heritage ~= "" then
 		if type(g.heritage) ~= "string" then

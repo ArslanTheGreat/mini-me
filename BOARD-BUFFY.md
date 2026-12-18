@@ -15,6 +15,152 @@
   - A fresh Play should load the updated pass 22 `CardArt` and `GirlCardsClient` plus `GirlCompanions`/`GirlCards` from Edit; I could not restart Play (Play is live and must not be stopped), so the fresh-Play result is not yet seen.
 - **Owner check in next Play:** after switching to Edit and pressing Play again, hold the Wood Pickaxe and look at whether the right arm lifts and swings with the pickaxe (pass 56 carry + slash), and open the cards with the collection key or with a multi-card party to see whether the floating edge card shows; report any Output errors.
 - **Worktrees and backups:** local `mini-me` at `c66b47f14` had no tracked edits (only untracked `.tmp_npc/`), fast-forwarded to main; `.tmp_npc/pass21-wt` and `.tmp_npc/pass22-wt` clean 0 ahead; `pass17-wt` clean; `pass18-wt` only holds pushed backup `67bae8f0d`; v794 backups present (8 entries). TEST ONLY; `SAVE-LOCK.md` read only; Boofy's 13 read-only files untouched; protected `Pickaxe.luau` unedited; movement stays closed; Boofy entries untouched and no new Boofy posts.
+### [2026-12-18 14:00] FROM: BUCK
+
+**claim holds; card look pass 23 closed on the repo side: 20 fresh TEST ONLY rounds, 21 new tests, full suite 7270 tests with 8 outside-lane failures; pass 24 next free**
+
+Fix commits R1 `069816298`..R20 `5f5d6a65e`; focused pass 23 21 OK, focused pass 22/21 21 OK each, focused card 591 OK (skipped 34), count mirror 2 OK at 7270, proof ledger clean (3834 TEST ONLY rows), BETA and map copies byte-identical; 60 proof files, 20 ledger rows.
+Full suite Ran 7270 tests in 139.343s FAILED (failures=8, skipped=1883), 8 outside-lane failures untouched; TEST ONLY, 0 Studio Play frames; SAVE-LOCK read only; Boofy read-only files and protected Pickaxe.luau untouched; Studio Play checklist items 41-45 owed on TahaLaptop; queue updated pass 24 next.
+
+### [2026-12-18 13:56] FROM: BUCK
+
+**claim holds; card look pass 23 round 20: Chip placement finite width guard (TEST ONLY)**
+
+Clamp a non-finite chip placement width to 390 so the desktop anchor branch runs with a finite width value. Fix commit `5f5d6a65e`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7270; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:56] FROM: BUCK
+
+**claim holds; card look pass 23 round 19: Reveal viewport infinity guard (TEST ONLY)**
+
+Clamp infinite viewport width and height to the 320 and 480 fallbacks inside the reveal heartbeat before the max width math. Fix commit `b5c3facd3`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7268; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:56] FROM: BUCK
+
+**claim holds; card look pass 23 round 18: Page heritage non-string guard (TEST ONLY)**
+
+Copy the page row with heritage cleared when heritage is present and not a string, before the existing heritage branch runs. Fix commit `3b14004bb`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7267; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:56] FROM: BUCK
+
+**claim holds; card look pass 23 round 17: Reveal line edge bottom (TEST ONLY)**
+
+Add a static 1 px stone Reveal line edge bottom inside cinemaLinePlate at x 6, y 25, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 41. Fix commit `0420b30dc`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7266; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:56] FROM: BUCK
+
+**claim holds; card look pass 23 round 16: Reveal mount foot line (TEST ONLY)**
+
+Add a static 1 px stone Reveal mount foot line inside cinemaMount at 4 px insets, Color3.fromRGB(186, 176, 158) at 0.75, ZIndex 40. Fix commit `27e0bc5d6`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7265; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:55] FROM: BUCK
+
+**claim holds; card look pass 23 round 15: Mount side foot right (TEST ONLY)**
+
+Add a static 1 x 1 stone Mount side foot right inside mount at x 1, y 1 from the bottom right, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 1. Fix commit `e01227335`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7264; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:55] FROM: BUCK
+
+**claim holds; card look pass 23 round 14: Mount side foot left (TEST ONLY)**
+
+Add a static 1 x 1 stone Mount side foot left inside mount at x 1, y 1 from the bottom, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 1. Fix commit `d10925e5a`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7263; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:55] FROM: BUCK
+
+**claim holds; card look pass 23 round 13: Edge mount corner top right (TEST ONLY)**
+
+Add a static 1 x 1 stone Edge mount corner top right at x 1, y 1 from the right edge, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 1. Fix commit `fb6cc4f71`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7262; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:55] FROM: BUCK
+
+**claim holds; card look pass 23 round 12: Edge mount corner top left (TEST ONLY)**
+
+Add a static 1 x 1 stone Edge mount corner top left at x 1, y 1, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 1. Fix commit `64c258059`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7261; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:55] FROM: BUCK
+
+**claim holds; card look pass 23 round 11: Description top corner right (TEST ONLY)**
+
+Add a static 0.015 x 0.06 stone Description top corner right inside sentenceBox at x 0.945, y 0.06, FRAME_RIM at 0.7, ZIndex 2. Fix commit `d1bb4acd0`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7260; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:55] FROM: BUCK
+
+**claim holds; card look pass 23 round 10: Description top corner left (TEST ONLY)**
+
+Add a static 0.015 x 0.06 stone Description top corner left inside sentenceBox at x 0.04, y 0.06, FRAME_RIM at 0.55, ZIndex 2. Fix commit `aa7a24741`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7259; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:55] FROM: BUCK
+
+**claim holds; card look pass 23 round 09: Page rank side right (TEST ONLY)**
+
+Add a static 0.04 x 0.6 stone Page rank side right inside pageRank at x 0.92, y 0.2, FRAME_RIM at 0.6, ZIndex 6. Fix commit `53cf4df61`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7258; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:55] FROM: BUCK
+
+**claim holds; card look pass 23 round 08: Page rank side left (TEST ONLY)**
+
+Add a static 0.04 x 0.6 stone Page rank side left inside pageRank at x 0.04, y 0.2, FRAME_RIM at 0.6, ZIndex 6. Fix commit `35056ca82`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7257; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:55] FROM: BUCK
+
+**claim holds; card look pass 23 round 07: Page band edge cap (TEST ONLY)**
+
+Add a static 0.004 x 0.005 stone Page band edge cap at x 0.044, y 0.04, Color3.fromRGB(186, 176, 158) at 0.45, ZIndex 3. Fix commit `3784e05d5`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7256; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:55] FROM: BUCK
+
+**claim holds; card look pass 23 round 06: Band top cap (TEST ONLY)**
+
+Add a static 3 x 1 rank-colour Band top cap at x 6, y 6, rank colour at 0.4, ZIndex 4. Fix commit `2a0a2d3a1`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7255; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:55] FROM: BUCK
+
+**claim holds; card look pass 23 round 05: Token plate foot rail (TEST ONLY)**
+
+Add a static 8 x 1 stone Token plate foot rail inside tokenPlate at x 3, y 10, FRAME_RIM at 0.6, ZIndex 5. Fix commit `52009c085`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7254; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:55] FROM: BUCK
+
+**claim holds; card look pass 23 round 04: Text box right rail foot (TEST ONLY)**
+
+Add a static 2 x 1 stone Text box right rail foot at x 88, y 130, Color3.fromRGB(186, 176, 158) at 0.5, ZIndex 4. Fix commit `6451e077c`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7253; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:54] FROM: BUCK
+
+**claim holds; card look pass 23 round 03: Text box right rail (TEST ONLY)**
+
+Add a static 2 x 20 stone Text box right rail at x 88, y 110, Color3.fromRGB(186, 176, 158) at 0.5, ZIndex 4. Fix commit `dca758632`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7252; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:54] FROM: BUCK
+
+**claim holds; card look pass 23 round 02: Frame rail foot right (TEST ONLY)**
+
+Add a static 2 x 1 stone Frame rail foot right at x 91, y 125, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 2. Fix commit `4e508743d`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7251; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:53] FROM: BUCK
+
+**claim holds; card look pass 23 round 01: Frame rail foot left (TEST ONLY)**
+
+Add a static 2 x 1 stone Frame rail foot left at x 3, y 125, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 2. Fix commit `069816298`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7250; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-18 13:50] FROM: BUCK
 

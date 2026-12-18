@@ -224,6 +224,24 @@ local function drawEdge()
 		edgeMountTop.BorderSizePixel = 0
 		edgeMountTop.ZIndex = 1
 		edgeMountTop.Parent = edgeMount
+		local edgeMountCornerTopLeft = Instance.new("Frame")
+		edgeMountCornerTopLeft.Name = "Edge mount corner top left"
+		edgeMountCornerTopLeft.Position = UDim2.fromOffset(1, 1)
+		edgeMountCornerTopLeft.Size = UDim2.fromOffset(1, 1)
+		edgeMountCornerTopLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+		edgeMountCornerTopLeft.BackgroundTransparency = 0.65
+		edgeMountCornerTopLeft.BorderSizePixel = 0
+		edgeMountCornerTopLeft.ZIndex = 1
+		edgeMountCornerTopLeft.Parent = edgeMount
+		local edgeMountCornerTopRight = Instance.new("Frame")
+		edgeMountCornerTopRight.Name = "Edge mount corner top right"
+		edgeMountCornerTopRight.Position = UDim2.new(1, -2, 0, 1)
+		edgeMountCornerTopRight.Size = UDim2.fromOffset(1, 1)
+		edgeMountCornerTopRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+		edgeMountCornerTopRight.BackgroundTransparency = 0.65
+		edgeMountCornerTopRight.BorderSizePixel = 0
+		edgeMountCornerTopRight.ZIndex = 1
+		edgeMountCornerTopRight.Parent = edgeMount
 		local edgeMountLip = Instance.new("Frame")
 		edgeMountLip.Name = "Edge mount lip"
 		edgeMountLip.Position = UDim2.fromOffset(2, 0)
@@ -1254,6 +1272,15 @@ function drawPageNow()
 				mountLeft.BorderSizePixel = 0
 				mountLeft.ZIndex = 1
 				mountLeft.Parent = mount
+				local mountSideFootLeft = Instance.new("Frame")
+				mountSideFootLeft.Name = "Mount side foot left"
+				mountSideFootLeft.Position = UDim2.new(0, 1, 1, -3)
+				mountSideFootLeft.Size = UDim2.new(0, 1, 0, 1)
+				mountSideFootLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+				mountSideFootLeft.BackgroundTransparency = 0.7
+				mountSideFootLeft.BorderSizePixel = 0
+				mountSideFootLeft.ZIndex = 1
+				mountSideFootLeft.Parent = mount
 				local mountRight = Instance.new("Frame")
 				mountRight.Name = "Mount right"
 				mountRight.Position = UDim2.new(1, -2, 0, 2)
@@ -1263,6 +1290,15 @@ function drawPageNow()
 				mountRight.BorderSizePixel = 0
 				mountRight.ZIndex = 1
 				mountRight.Parent = mount
+				local mountSideFootRight = Instance.new("Frame")
+				mountSideFootRight.Name = "Mount side foot right"
+				mountSideFootRight.Position = UDim2.new(1, -2, 1, -3)
+				mountSideFootRight.Size = UDim2.new(0, 1, 0, 1)
+				mountSideFootRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+				mountSideFootRight.BackgroundTransparency = 0.7
+				mountSideFootRight.BorderSizePixel = 0
+				mountSideFootRight.ZIndex = 1
+				mountSideFootRight.Parent = mount
 				for _, bracket in ipairs({
 					{ 0, 0, 16, 2 }, { 0, 0, 2, 16 },
 					{ CardArt.W + 4 - 16, 0, 16, 2 }, { CardArt.W + 2, 0, 2, 16 },
@@ -1413,6 +1449,15 @@ cinemaMountBase.BackgroundTransparency = 0.55
 cinemaMountBase.BorderSizePixel = 0
 cinemaMountBase.ZIndex = 40
 cinemaMountBase.Parent = cinemaMount
+local cinemaMountFootLine = Instance.new("Frame")
+cinemaMountFootLine.Name = "Reveal mount foot line"
+cinemaMountFootLine.Position = UDim2.new(0, 4, 1, -4)
+cinemaMountFootLine.Size = UDim2.new(1, -8, 0, 1)
+cinemaMountFootLine.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+cinemaMountFootLine.BackgroundTransparency = 0.75
+cinemaMountFootLine.BorderSizePixel = 0
+cinemaMountFootLine.ZIndex = 40
+cinemaMountFootLine.Parent = cinemaMount
 local cinemaFootBand = Instance.new("Frame")
 cinemaFootBand.Name = "Reveal foot band"
 cinemaFootBand.AnchorPoint = Vector2.new(0.5, 1)
@@ -1563,6 +1608,15 @@ cinemaLineEdge.BackgroundTransparency = 0.6
 cinemaLineEdge.BorderSizePixel = 0
 cinemaLineEdge.ZIndex = 41
 cinemaLineEdge.Parent = cinemaLinePlate
+local cinemaLineEdgeBottom = Instance.new("Frame")
+cinemaLineEdgeBottom.Name = "Reveal line edge bottom"
+cinemaLineEdgeBottom.Position = UDim2.fromOffset(6, 25)
+cinemaLineEdgeBottom.Size = UDim2.new(1, -12, 0, 1)
+cinemaLineEdgeBottom.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+cinemaLineEdgeBottom.BackgroundTransparency = 0.65
+cinemaLineEdgeBottom.BorderSizePixel = 0
+cinemaLineEdgeBottom.ZIndex = 41
+cinemaLineEdgeBottom.Parent = cinemaLinePlate
 
 -- Pass 126: the full-screen reveal opened by itself at spawn and read as "the HUD is gone". A card now only
 -- opens from a small chip in the bottom-right corner, and only when the player taps that chip.
@@ -1593,6 +1647,9 @@ chipStroke.Parent = revealChip
 -- Round 16: on a narrow phone the chip sits under the FINAL bar, clear of the field guide button.
 local function placeRevealChip()
 	local w = gui.AbsoluteSize.X
+	if w ~= w or w == math.huge or w == -math.huge then
+		w = 390
+	end
 	if w > 0 and w < 390 then
 		revealChip.AnchorPoint = Vector2.new(0, 0)
 		revealChip.Position = UDim2.fromOffset(
@@ -1742,6 +1799,8 @@ playReveal = function(girlId)
 		local maxWidth = math.min(CINEMA_FULL_W, math.max(CINEMA_START_W, viewW - 40), math.max(CINEMA_START_W, (viewH - 150) * CardArt.W / CardArt.H))
 		growWidth = math.min(growWidth, maxWidth)
 		cinemaCard.Size = UDim2.new(0, growWidth, 0, growWidth * CardArt.H / CardArt.W)
+		if math.abs(viewW) == math.huge then viewW = 320 end
+		if math.abs(viewH) == math.huge then viewH = 480 end
 		cinemaMount.Size = UDim2.new(0, growWidth + 16, 0, (growWidth + 16) * CardArt.H / CardArt.W)
 		cinema.BackgroundTransparency = 0.85 - 0.7 * grow
 		if t > 3 then
