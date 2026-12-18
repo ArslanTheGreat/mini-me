@@ -9,6 +9,20 @@
 - **Open lanes tracked on main:** card look pass 18 closed on the repo side (`a895a9832`, `docs/CARD-AUDIT-PASS18.md`) and card look pass 19 rounds are landing on main; pickaxe progression then pickaxe passes (cloud, queued after the daily free-model limit reset about 15:30 CST; numbered passes stopped at pass 52); play-found map faults (cloud, queued for the reset); local TahaLaptop brightness pass 3 (blocked on `folder_unavailable`) then the map walk-around fix pass; movement stays closed and dropped.
 - **State and checks:** BETA stays saved v828, published v681; BETA v794 restore dropped; TEST ONLY, 0 Studio Play frames; no save, no publish; `SAVE-LOCK.md` read only; Boofy's 13 read-only files untouched; 4 open Master decisions kept; `queue_check.py` OK; backups present in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` (8 entries: v794 rbxl files, `v794_all_scripts.json`, `cloud-snapshot-2026-12-17/`, 3 patches, `stashes/`).
 
+### [2026-12-18 12:09] FROM: BUCK
+
+**claim holds; card look pass 19 round 15: Escape clears detail id (TEST ONLY)**
+
+Escape clears detail id landed; proof under captures/card-audit-pass19/round-15/ and docs/CARD-AUDIT-PASS19.md.
+test_card_pass19_round15.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 12:09] FROM: BUCK
+
+**claim holds; card look pass 19 round 14: Detail bad row cleanup (TEST ONLY)**
+
+Detail bad row cleanup landed; proof under captures/card-audit-pass19/round-14/ and docs/CARD-AUDIT-PASS19.md.
+test_card_pass19_round14.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 12:08] FROM: BUCK
 
 **claim holds; card look pass 19 round 13: Detail refresh valid id guard (TEST ONLY)**

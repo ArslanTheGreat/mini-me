@@ -919,6 +919,13 @@ openDetail = function(target)
 	end
 	local row = CardArt.byId[girl.id] or girl
 	if type(row) ~= "table" then
+		detailGirlId = nil
+		if detailTitle ~= nil then
+			detailTitle.Text = "CARD"
+		end
+		if detail then
+			detail.Visible = false
+		end
 		return
 	end
 	detailGirlId = girl.id
@@ -1666,6 +1673,9 @@ _G.HG_openCards = togglePage
 UserInputService.InputBegan:Connect(function(input, processed)
 	if processed or UserInputService:GetFocusedTextBox() ~= nil then
 		return
+	end
+	if input.KeyCode == Enum.KeyCode.Escape then
+		detailGirlId = nil
 	end
 	if input.KeyCode == Enum.KeyCode.Escape and detail and detail.Visible then
 		detail.Visible = false
