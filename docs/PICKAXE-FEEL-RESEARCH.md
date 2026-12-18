@@ -159,3 +159,79 @@ guides, not from those titles.
   not guaranteed.
 - All pass 1 work is repo-side and `TEST ONLY`: 0 Studio Play frames. The feel of the carry
   blend, slash, sparks and impact frame still needs real Studio Play frames on TahaLaptop.
+
+## 8. Pass 54 research update (18 Dec 2026)
+
+Read for pickaxe feel pass 54. Master redirected the pickaxe passes from guard-only rounds to
+feel and look work: the shoulder hold, the lingering slash on every swing, the impact animation
+on seams and ore nodes, and continued research into The Forge and comparable Roblox games.
+
+### The Forge: mining read and critical hits
+
+- The Forge shows a mining weak spot while a node is being worked: a white glowing spot or
+  shiny crack-like markings on the rock or crystal. Hitting that spot in time counts as a
+  critical mining hit and does about 2x normal pickaxe damage; high-tier picks can add roughly
+  1500-2000 extra damage on a critical. <https://allthings.how/how-critical-mining-works-in-the-forge>
+- The Forge boulder health bar sheds layers as durability drops; chunk shape reveals what ore
+  is inside around halfway, and small boulders break in one hit with a strong enough pickaxe.
+  Boulders respawn about ten seconds after being destroyed. This supports readable hit
+  feedback on every blow and a distinct read for ore nodes, not only seams.
+  <https://vgtimes.com/guides/143254-the-forge-beginners-guide-top-tips-and-tricks-for-new-players.html>
+- The Forge still publishes no exact swing frame numbers, hit VFX timing or sound values. The
+  useful take-away for our R6 locked clip is the read: every landed hit should show a clear
+  contact mark, and ore nodes should read a little richer than plain rock.
+
+### Impact layer stack
+
+- ParticleFX Studio's Pickaxe Mining Hit stack: star flash, hot sparks that arc and fall, rock
+  chips knocked back to bounce, a puff of rock dust and a fresh crack. Ore Mining Hit adds a
+  white impact star, flash and ring, hot sparks, rock chunks, gold nuggets that fly and bounce,
+  and a dust puff. <https://particlefx.studio/effects/pickaxe-mining-hit>
+  <https://particlefx.studio/effects/ore-mining-hit>
+- Roblox hit-effect guidance: a hit effect has about a tenth of a second to read, should show
+  where the weapon met the target, and should vary its rotation per hit so repeated hits do not
+  look stamped. Put the hit sound with the effect so sound and visual read as one beat.
+  <https://particlefx.studio/roblox/hit-effects>
+- FlipFX impact frames break into flash (ColorCorrection or full-screen frame), silhouette,
+  freeze, burst (star/shockwave at contact) and a short camera kick. Most read well under a
+  quarter second; repeated hits need lighter versions so the eye does not tire.
+  <https://flipfx.app/guides/roblox-impact-frames>
+- Pass 54 adds a pooled 0.14 s two-bar Neon star and a 0.36 s four-block dust puff at contact.
+  Repeated hits vary the star roll from the clock, and ore nodes get a warmer gold star at 1.2x
+  size. The old 1.6-stud bloom flash stays off (`CONFIG.flash = false`); the short impact frame
+  and centre bar stay as before.
+
+### Slash layers and timing
+
+- FlipFX slash anatomy lists the arc, a thin bright core line inside the arc, the trail, debris
+  and the impact flash. The arc is the part players see first; the core is often a brighter
+  layer. The slash should stay synced to the swing. <https://flipfx.app/guides/roblox-slash-vfx>
+- Roblox game-feel guidance says trails should never run through the wind-up, and smear or
+  glint accents belong on the fastest strike frames. Our locked rule keeps no Trail, aura or
+  Attachment on the tool, so the slash stays a pooled arc in front of the player.
+  <https://github.com/VuxSussy/Eclipse-Animator-MCP/blob/main/r6-guide/references/weight-and-feel.md>
+- Pass 54 adds a brighter centre band (core glow 0.22) and a leading-edge glint (0.18) to the
+  existing 7-part arc, and moves the swing-start slash a little to the swing side (0.28) for
+  the left and right diagonals. The arc still lingers 1.0 s and fades out, and a swing still
+  draws one slash only.
+
+### Shoulder carry motion and layered sound
+
+- R6 locomotion reference: a run bounces lowest just after foot contact and highest in flight;
+  walk and run read better when the torso and limbs have small counter-motions; effects should
+  meet the motion, not bury it. <https://github.com/VuxSussy/Eclipse-Animator-MCP/blob/main/r6-guide/references/weight-and-feel.md>
+- Game-feel guide structure: anticipation, impact with flash and burst, follow-through; hit
+  feedback should layer channels (visual, audio, camera/UI) and scale them by importance.
+  <https://github.com/AntB08/Roblox/blob/claude/roblox-knowledge-base/knowledge/05-game-feel-vfx-audio-animation.md>
+- Pass 54 adds five small shoulder-rest motions in `PickaxeCarry.feelPose`: idle rest roll
+  (0.010 at 0.9 Hz), walk counter-sway (0.014), run stride bounce (0.020), air tuck roll
+  (0.018) and landing settle roll (0.014). They add to the existing carry pose and never gate
+  on movement state.
+- Pass 54 layers the hit sound with a second pooled tick at +35 ms (volume x0.55, pitch x1.35)
+  on the same sound id. No new audio asset is uploaded and no sound is added to the tool.
+
+### Still unverified
+
+- The Forge and comparable games still publish no exact animation frames or VFX timings.
+- All pass 54 work is repo-side `TEST ONLY`: 0 Studio Play frames. The star size, dust density,
+  shoulder-rest roll and layered sound need a real Studio Play check on TahaLaptop.
