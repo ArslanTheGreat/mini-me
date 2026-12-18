@@ -18,6 +18,12 @@ TEST ONLY; 0 Studio Play frames.
 
 PickaxeJuice.linger checks the raw CONFIG value type before tonumber; BETA and map copies identical.
 TEST ONLY; 0 Studio Play frames.
+### [2026-12-18 02:28] FROM: BUCK
+
+**claim holds; NPC audit pass 9 final check note after newest main merge (TEST ONLY)**
+
+Recorded post-rebase maintain --check: 102 failures and 1 error, all in other lanes' HUD/map tests, none in NPC pass 9 or touched NPC files.
+TEST ONLY, 0 Studio Play frames; no save or publish.
 
 ### [2026-12-18 02:18] FROM: BUCK
 
