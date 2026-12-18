@@ -812,6 +812,17 @@ function CardArt.draw(parent, g, opts)
 		cornerMark.BackgroundTransparency = 0.35
 		cornerMark.ZIndex = 4
 	end
+	for _, bracket in ipairs({
+		{ 11, 45, 8, 2 }, { 11, 45, 2, 8 },
+		{ 77, 45, 8, 2 }, { 85, 45, 2, 8 },
+		{ 11, 83, 8, 2 }, { 11, 77, 2, 8 },
+		{ 77, 83, 8, 2 }, { 85, 77, 2, 8 },
+	}) do
+		local artBracket = frame(root, "Art bracket", UDim2.fromOffset(bracket[1], bracket[2]),
+			UDim2.fromOffset(bracket[3], bracket[4]), Color3.fromRGB(186, 176, 158))
+		artBracket.BackgroundTransparency = 0.45
+		artBracket.ZIndex = 4
+	end
 
 	-- 2b. the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
 	local rarityStrip = frame(root, "Rarity strip", UDim2.fromOffset(CardArt.RARITY_BAR.x, CardArt.RARITY_BAR.y),
