@@ -1,0 +1,82 @@
+"""Walk-around run 4 non-mine Play fixes.
+
+1) The Mica Vale companion card (GirlCompanions) covered the FOLLOW THE BEAMS board at spawn
+   and the Lost Meridian portal near the portal. The lead card is moved to the lower right and
+   drawn smaller so it clears both; the map copy stays byte-identical.
+2) The deep hall bright yellow cube was the RusticLook brazier placed on the Landing2 stand spot
+   (4095, -81, 600); that target moves to the landing corner (4103, -81, 604).
+3) The floating outlines were always-on-top Highlight rims from other districts: ToyPalette
+   ToyRim and the DeepWell portal Rim now use Occluded depth mode so walls hide them.
+"""
+
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+BETA = ROOT / "projects" / "hidden-gems-beta" / "src"
+MAP = ROOT / "projects" / "hidden-gems"
+RUN4 = ROOT / "captures" / "studio-play-walkaround" / "run4"
+
+
+def read(path: Path) -> str:
+    return path.read_text(encoding="utf-8")
+
+
+class CompanionCardClearsBoardAndPortal(unittest.TestCase):
+    def test_lead_card_is_lower_right_and_smaller(self) -> None:
+        for path in (BETA / "client" / "GirlCompanions.luau", MAP / "Client" / "GirlCompanions.luau"):
+            src = read(path)
+            with self.subTest(path=path.name):
+                self.assertIn("local LEAD_SCALE = 0.65", src)
+                self.assertIn("CFrame.new(5.6, 1.2, 4.4)", src, "origin pass 31 lead offset kept")
+                self.assertNotIn("CFrame.new(3.2, 3.4, 4.4)", src, "old lead card position covered the board and portal")
+                self.assertIn("if i == 1 then", src)
+                self.assertIn("UDim2.fromScale(sc.X.Scale * LEAD_SCALE, sc.Y.Scale * LEAD_SCALE)", src)
+
+    def test_companion_copy_unchanged_in_map(self) -> None:
+        self.assertEqual(read(BETA / "client" / "GirlCompanions.luau"), read(MAP / "Client" / "GirlCompanions.luau"))
+        self.assertIn("local CARD_W_SCALE = 3.0", read(BETA / "client" / "GirlCompanions.luau"))
+
+
+class DeepHallBrazierOffLanding(unittest.TestCase):
+    def test_brazier_target_moved_to_landing_corner(self) -> None:
+        for path in (BETA / "server" / "RusticLook.luau", MAP / "Server" / "RusticLook.luau"):
+            src = read(path)
+            with self.subTest(path=path.name):
+                self.assertNotIn("{ Vector3.new(4095, -81, 600) }", src, "brazier must not sit on the deep hall landing spot")
+                self.assertIn("{ Vector3.new(4103, -81, 604) }", src)
+
+    def test_rustic_look_copy_unchanged_in_map(self) -> None:
+        self.assertEqual(read(BETA / "server" / "RusticLook.luau"), read(MAP / "Server" / "RusticLook.luau"))
+
+
+class FloatingOutlinesOccluded(unittest.TestCase):
+    def test_toy_rim_is_occluded(self) -> None:
+        for path in (BETA / "server" / "ToyPalette.luau", MAP / "Server" / "ToyPalette.luau"):
+            src = read(path)
+            with self.subTest(path=path.name):
+                self.assertIn("h.Name = \"ToyRim\"", src)
+                self.assertIn("h.DepthMode = Enum.HighlightDepthMode.Occluded", src)
+        self.assertEqual(read(BETA / "server" / "ToyPalette.luau"), read(MAP / "Server" / "ToyPalette.luau"))
+
+    def test_deep_well_portal_rim_is_occluded(self) -> None:
+        for path in (BETA / "server" / "DeepWell.luau", MAP / "Server" / "DeepWell.luau"):
+            src = read(path)
+            with self.subTest(path=path.name):
+                self.assertIn("rim.OutlineColor = Color3.fromRGB(180, 150, 255)", src)
+                self.assertIn("rim.OutlineTransparency = 0.05\n\trim.DepthMode = Enum.HighlightDepthMode.Occluded", src)
+        self.assertEqual(read(BETA / "server" / "DeepWell.luau"), read(MAP / "Server" / "DeepWell.luau"))
+
+
+class Run4ProofFrames(unittest.TestCase):
+    def test_proof_frames_exist(self) -> None:
+        for name in ("w-spawn.jpg", "w-portal.jpg", "w-deep-hall.jpg"):
+            path = RUN4 / name
+            with self.subTest(frame=name):
+                self.assertTrue(path.is_file() and path.stat().st_size > 10000, "%s missing in run4" % name)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
