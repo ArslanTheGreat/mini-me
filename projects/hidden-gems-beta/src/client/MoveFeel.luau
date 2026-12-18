@@ -157,6 +157,7 @@ local function armFrame(dt)
 	end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	local root = character:FindFirstChild("HumanoidRootPart")
+	if root and not root:IsA("BasePart") then root = nil end
 	if not humanoid or not root then
 		if armState.character then
 			forgetCharacter()

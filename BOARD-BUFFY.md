@@ -1,5 +1,12 @@
 ### [2026-12-18 03:15] FROM: BUCK
 
+**claim holds; movement audit pass 32 rounds 13-17: FootIK, MoveFeel and PlayerMoves foot, root, stance and climb guards (TEST ONLY)**
+
+targetFor sanitizes table components; FootIK.step clamps stored Weight; MoveFeel armFrame requires a BasePart root; writeParkour sanitizes stance; probeClimbWall uses flatUnit; tests 13-17 failed first then passed.
+TEST ONLY, 0 Studio Play frames, no save or publish.
+
+### [2026-12-18 03:15] FROM: BUCK
+
 **claim holds; movement audit pass 32 rounds 09-12: StancePose normalize and Parkour wall, cooldown and fall speed guards (TEST ONLY)**
 
 StancePose.normalize trims whitespace; Parkour.wallNormal rejects a non-table wall; Parkour.step sanitizes cooldown values and input.fallSpeed; tests 09-12 failed first then passed, map copies byte-identical.

@@ -107,6 +107,7 @@ end
 function FootIK.targetFor(foot: Vector3, delta: number): Vector3
 	if type(foot) ~= "userdata" and type(foot) ~= "table" then foot = Vector3.zero end
 	local fx, fy, fz = foot.X, foot.Y, foot.Z
+	fx, fy, fz = tonumber(fx) or 0, tonumber(fy) or 0, tonumber(fz) or 0
 	if fx ~= fx or fy ~= fy or fz ~= fz or math.abs(fx) == math.huge or math.abs(fy) == math.huge or math.abs(fz) == math.huge then
 		fx, fy, fz = 0, 0, 0
 	end
@@ -164,6 +165,7 @@ function FootIK.step(state, leg, dt: number): boolean
 	local groundY = hit and hit.Position.Y or nil
 	local delta, reason = FootIK.plan(to.Y, groundY, sole)
 	local weightNow = tonumber(state[leg.name .. "Weight"]) or 0; if weightNow ~= weightNow or math.abs(weightNow) == math.huge then weightNow = 0 end; state[leg.name .. "Weight"] = weightNow
+	weightNow = math.clamp(weightNow, 0, 1); state[leg.name .. "Weight"] = weightNow
 	local airborne = state.humanoid ~= nil and FootIK.airborne(state.humanoid:GetState())
 	if airborne then
 		-- Jumping, falling, climbing, swimming or dead: do not plant a foot on the ground.

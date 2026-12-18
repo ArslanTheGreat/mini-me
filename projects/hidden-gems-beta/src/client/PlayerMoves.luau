@@ -465,16 +465,16 @@ local function probeClimbWall(hum, root, character)
 	if not finiteVector(move) then return nil end
 	local flat = Vector3.new(move.X, 0, move.Z)
 	local dir
-	if flat.Magnitude > 0.1 then
-		dir = flat.Unit
-	else
-		local look = root.CFrame.LookVector
-		flat = Vector3.new(look.X, 0, look.Z)
-		if flat.Magnitude < 0.01 then
-			return nil
-		end
-		dir = flat.Unit
-	end
+				if flat.Magnitude > 0.1 then
+				dir = flatUnit(flat.X, flat.Z); if not dir then return nil end
+			else
+				local look = root.CFrame.LookVector
+				flat = Vector3.new(look.X, 0, look.Z)
+				if flat.Magnitude < 0.01 then
+					return nil
+				end
+				dir = flatUnit(flat.X, flat.Z); if not dir then return nil end
+			end
 	local reach = Parkour.CFG.climb.reach
 	local params = paramsFor(character)
 	local origin = root.Position + Vector3.new(0, 0.4, 0)
@@ -521,7 +521,7 @@ local function probeClimbWall(hum, root, character)
 end
 
 local function writeParkour(character, plan)
-	local stance = plan.stance or "stand"
+	local stance = plan.stance; if stance ~= "stand" and stance ~= "crouch" and stance ~= "prone" then stance = "stand" end
 	if lastStance ~= stance then
 		lastStance = stance
 		player:SetAttribute("HG_Stance", stance)
