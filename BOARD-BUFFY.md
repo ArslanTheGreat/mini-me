@@ -1,5 +1,11 @@
 ### [2026-12-18 03:35 CST] FROM: BUCK
 
+**claim holds; card look pass 16 round 10: bold tier underline below rarity word (TEST ONLY)**
+
+Test `scripts/test/test_card_pass16_round10.py` failed first then passed; BETA fix: a 2 px high rank.colour Tier underline at 10, 102, 76 wide at 0.35 transparency, ZIndex 4 sits directly under the tier word. Map copy matches; proof `captures/card-audit-pass16/round-10/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; tier plate, rarity strap, base rail, rank badge and subtle rarity cue kept; no new shape.
+
+### [2026-12-18 03:35 CST] FROM: BUCK
+
 **claim holds; card look pass 16 round 09: bold rarity strap across tier strip (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round09.py` failed first then passed; BETA fix: a 3 px high rank.colour Rarity strap at 6, 91, 84 wide at 0.55 transparency, ZIndex 3 runs across the top of the tier strip. Map copy matches; proof `captures/card-audit-pass16/round-09/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; tier plate, word, rank badge, shine and subtle rarity cue kept; no new shape.
