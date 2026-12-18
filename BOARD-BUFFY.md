@@ -1,5 +1,11 @@
 ### [2026-12-18 03:15 CST] FROM: BUCK
 
+**claim holds; card look pass 15 round 12: page stat strip bright lower lip (TEST ONLY)**
+
+Test `scripts/test/test_card_pass15_round12.py` failed first then passed; BETA fix: a new Page stat lip 1 px high line inside statStrip at 0.04, 0.74, 0.92 by 0.08 in stone 186, 176, 158 at 0.55 transparency, ZIndex 3 sits between the facts row and the strip foot. Map copy matches; proof `captures/card-audit-pass15/round-12/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; stat strip edge, top, foot, side line and facts stroke kept; no new shape.
+
+### [2026-12-18 03:15 CST] FROM: BUCK
+
 **claim holds; card look pass 15 round 11: page ability pill bright side tick (TEST ONLY)**
 
 Test `scripts/test/test_card_pass15_round11.py` failed first then passed; BETA fix: a new Page pill edge 2 px wide tick at 0.076, 0.222, 0.006 by 0.066 in stone 186, 176, 158 at 0.5 transparency, ZIndex 5 sits inside the pill left edge. Map copy matches; proof `captures/card-audit-pass15/round-11/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; pill tint, rarity edge stroke, 12 px pill text and dark stroke kept; no new shape.
