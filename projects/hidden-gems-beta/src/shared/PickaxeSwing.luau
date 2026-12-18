@@ -375,6 +375,10 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	end
 	character:SetAttribute("HG_SwingDone", false)
 	local stage = 1
+	-- Pass 48 round 14: a malformed PATTERN_COUNT must not break the stage clamp.
+	if type(PickaxeClip.PATTERN_COUNT) ~= "number" or PickaxeClip.PATTERN_COUNT ~= PickaxeClip.PATTERN_COUNT or math.abs(PickaxeClip.PATTERN_COUNT) == math.huge or PickaxeClip.PATTERN_COUNT < 1 then
+		PickaxeClip.PATTERN_COUNT = 3
+	end
 	local requestedStage = character:GetAttribute("HG_ComboStage")
 	if type(requestedStage) == "number" and requestedStage >= 1 then
 		stage = math.clamp(math.floor(requestedStage), 1, PickaxeClip.PATTERN_COUNT)
@@ -386,6 +390,11 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	-- Pass 22 round 4: a non-string kind must not reach the %s log format.
 	local swingKind = if type(kind) == "string" and kind ~= "" then kind else "swing"
 	local strike = PickaxeClip.strike(stage)
+	-- Pass 48 round 13: a missing strike row must refuse the swing before reading its fields.
+	if type(strike) ~= "table" then
+		print("[Swing] no strike row: swing refused")
+		return 0
+	end
 	local startedWall = workspace:GetServerTimeNow()
 	local state = {
 		kind = swingKind,

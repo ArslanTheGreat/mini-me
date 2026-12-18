@@ -937,6 +937,10 @@ local function popCore(seam: Model, player: Player, tier: string)
 	end
 	local def = kind and Config.nodes and Config.nodes[kind] or nil
 	local roll = nextCoreRoll()
+	-- Pass 48 round 09: a non-number, NaN, infinite or out-of-range coreChance must not error the roll compare.
+	if type(Config.coreChance) ~= "number" or Config.coreChance ~= Config.coreChance or math.abs(Config.coreChance) == math.huge or Config.coreChance < 0 or Config.coreChance > 1 then
+		Config.coreChance = 1 / 3
+	end
 	if not (def and def.guaranteedCore) and roll >= Config.coreChance then
 		return
 	end
@@ -944,6 +948,10 @@ local function popCore(seam: Model, player: Player, tier: string)
 	-- Pass 146: a map node shows its grade as one roman letter (the owner's rule), the mine as a number.
 	-- Both are turned into the same 1 to 5 before the core is made, so a seam on a map pays the same as a
 	-- seam in the town.
+	-- Pass 48 round 10: a non-table or empty gradeNames list must not be measured or indexed by popCore.
+	if type(Config.gradeNames) ~= "table" or #Config.gradeNames < 1 then
+		Config.gradeNames = { "I", "II", "III", "IV", "V" }
+	end
 	local shown = seam:GetAttribute("Grade")
 	local forced = nil
 	-- Pass 10 round 14: a NaN, negative or infinite grade must not poison the core grade.
@@ -1098,6 +1106,10 @@ local function nearestSeam(player: Player, dir: Vector3): (Model?, number, strin
 	-- Pass 24 round 8: a non-BasePart or non-finite root must not feed the seam distance scan.
 	if not root:IsA("BasePart") then return nil, 0, "no character to swing from", nil end
 	local folders = seamFolders()
+	-- Pass 48 round 11: a non-table folder list must not be measured for length.
+	if type(folders) ~= "table" then
+		folders = {}
+	end
 	if #folders == 0 then return nil, 0, "no seam in this place: no model carries a SeamTier attribute", nil end
 	local Seams = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams"))
 	local eye = root.Position
@@ -1117,7 +1129,12 @@ local function nearestSeam(player: Player, dir: Vector3): (Model?, number, strin
 				local pos = m:GetPivot().Position
 				local okBox, box, size = pcall(seamBox, m)
 				if okBox and box and size then
-					pos = Seams.closestOnBox(box, size, eye)
+					-- Pass 48 round 12: a non-function closestOnBox must not error the seam scan.
+					if type(Seams.closestOnBox) == "function" then
+						pos = Seams.closestOnBox(box, size, eye)
+					else
+						pos = box.Position
+					end
 				end
 				local delta = pos - eye
 				local d = delta.Magnitude

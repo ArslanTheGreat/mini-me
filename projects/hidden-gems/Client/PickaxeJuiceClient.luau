@@ -1243,6 +1243,10 @@ local function floatNumber(at: Vector3, points: number, critical: boolean)
 		return
 	end
 	local made = ensurePool()
+	-- Pass 48 round 16: a missing or empty number pool must not become a zero modulus.
+	if not made or type(made.numbers) ~= "table" or #made.numbers == 0 then
+		return
+	end
 	made.nextNumber = made.nextNumber % #made.numbers + 1
 	local slot = made.numbers[made.nextNumber]
 	local host, label = slot.part, slot.label
@@ -1309,6 +1313,10 @@ local function bannerWidth(): number
 	local camera = workspace.CurrentCamera
 	-- Pass 36 round 02: a non-Instance CurrentCamera must not be read for ViewportSize.
 	if typeof(camera) ~= "Instance" then
+		camera = nil
+	end
+	-- Pass 48 round 15: a non-Camera Instance must not be read for ViewportSize.
+	if typeof(camera) == "Instance" and not camera:IsA("Camera") then
 		camera = nil
 	end
 	local screen = camera and camera.ViewportSize.X or 0
@@ -1591,6 +1599,10 @@ local function onImpact(at, _tier, hitColour, breaking)
 		return
 	end
 	-- Pass 6 round 16: a late Impact after the pickaxe is put away must not play hit juice.
+	-- Pass 48 round 17: a truthy non-Instance state.tool must not be read for Parent.
+	if state.tool ~= nil and typeof(state.tool) ~= "Instance" then
+		return
+	end
 	if not state.tool then
 		return
 	end

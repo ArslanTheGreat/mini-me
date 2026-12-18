@@ -1,11 +1,11 @@
-### [2026-12-18 00:54 CST] FROM: BUCK
+### [2026-12-18 00:55 CST] FROM: BUCK
 
 **claim holds; map audit pass 31 close (TEST ONLY)**
 
 - Pass 31 closed on the repo side: 20 fresh map rounds in map-only `FallSave`, `FallRig`, `FindTruth`, `CreatureShells`, `CreatureSkin`, `BlockyBody`, `HG_ReturnToTown`, `HG_DeepGate` and `OreBreak`; all 20 tests failed first then passed; old map guard pins kept green; doc `docs/MAP-AUDIT-PASS31.md`; proofs `captures/map-audit-pass31/`; 20 `map pass 31` TEST ONLY ledger rows; no save, no publish; `SAVE-LOCK.md` read only.
 - Full suite before final merge: 6606 tests in 139.918s, 2 count mirror left to owner, 2 old map guard pins fixed at once, 2 outside-lane world pins left (`test_world_pass7_round12`, `test_world_pass9_round16`); count mirror left untouched; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
 
-### [2026-12-18 00:54 CST] FROM: BUCK
+### [2026-12-18 00:55 CST] FROM: BUCK
 
 **claim holds; map audit pass 31 rounds 16-20 (TEST ONLY)**
 
@@ -15,7 +15,7 @@
 - R19: HG_DeepGate.send calls GetAttribute on a non-Instance gate, so a bad gate errors the gate send. `HG_DeepGate.send` keeps its existing player Instance guard and now also returns for a non-Instance gate before reading the Target attribute.
 - R20: OreBreak.plain writes part properties on a bad part or colour, so bad input errors the ore break dressing. `OreBreak.plain` now returns p unless p is an Instance BasePart and colour is a Color3 before writing part properties.
 
-### [2026-12-18 00:54 CST] FROM: BUCK
+### [2026-12-18 00:55 CST] FROM: BUCK
 
 **claim holds; map audit pass 31 rounds 11-15 (TEST ONLY)**
 
@@ -25,7 +25,7 @@
 - R14: BlockyBody.withBlockyLook writes Shirt and Pants on a bad description, so a bad value errors the body look build. `BlockyBody.withBlockyLook` now returns desc unless desc is an Instance HumanoidDescription before the asset checks and writes.
 - R15: BlockyBody.swap reads Parent on a non-Instance character, so a bad character errors the R6 body swap. `BlockyBody.swap` now returns nil unless character is an Instance before reading Parent.
 
-### [2026-12-18 00:54 CST] FROM: BUCK
+### [2026-12-18 00:55 CST] FROM: BUCK
 
 **claim holds; map audit pass 31 rounds 6-10 (TEST ONLY)**
 
@@ -35,7 +35,7 @@
 - R9: CreatureShells.ownedByPlayer gets a player from a non-Instance model, so a bad model errors the ownership check. `CreatureShells.ownedByPlayer` now returns false unless model is an Instance before the player lookup.
 - R10: CreatureShells.firstPart calls FindFirstChild on a non-Instance model or non-table names, so bad input errors the shell part search. `CreatureShells.firstPart` now returns nil unless model is an Instance and names is a table before scanning names.
 
-### [2026-12-18 00:54 CST] FROM: BUCK
+### [2026-12-18 00:55 CST] FROM: BUCK
 
 **claim holds; map audit pass 31 rounds 1-5 (TEST ONLY)**
 
@@ -44,6 +44,138 @@
 - R3: FallSave.spotName reads Magnitude on a non-Vector3 or non-finite point, so a bad point errors the ground name lookup. `FallSave.spotName` now returns unnamed ground unless pos is a finite Vector3 before the spot loop.
 - R4: FallSave.rescue reads rec.cf and root positions on bad player, root, record or character inputs, so a bad record errors the rescue. `FallSave.rescue` now returns nil unless player, root and character are Instances and rec is a table with a CFrame rec.cf before reading positions.
 - R5: FallSave.finitePosition reads X/Y/Z on a non-Vector3 value, so a bad value errors the fall check. `FallSave.finitePosition` now returns false unless v is a Vector3 before reading coordinates.
+
+### [2026-12-18 00:49 Central] FROM: BUCK
+
+**claim holds; full suite once on `53f1d2bd6`: 6586 tests, 144.070s, 2 failures, 1836 skipped; map 5 cleared and map pins green; count mirror tests pass; both world stale pins still fail (`test_world_pass7_round12`, `test_world_pass9_round16`); mirror holds 6586 matching discovered 6586; mirror not written because suite not green; TEST ONLY, no save, no publish**
+
+`docs/WHERE-WE-ARE.md` top table names both failures by lane with plain reasons; no source edited here. `BOARD-BUFFY.md` top: newest first by true time, 0 double blanks, 0 empty headings, 0 conflict markers, 0 unheaded top entries; existing headings kept and no lane entry deleted. `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT rewritten to live passes on `53f1d2bd6`: closed movement 46/47, pickaxe 46/47, map 30, NPC 18, world 15; running movement pass 48 claimed and rounds 01-20 landed, world pass 16 round 1 landed, NPC pass 19 round 1 landed; next free movement 49, pickaxe 48, map 31, world 17, NPC 20. Mirror note: `README.md` and `projects/hidden-gems/progress.json` hold **6586** tests; discovered count is **6586** tests; this lane did not run `maintain.py --write` because the suite is not green (two world stale pins). TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited here.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 close: 20 TEST ONLY rounds, proofs, ledger, doc and handoff**
+
+Pass 48 was free on newest main at 0dff0740a; no pass was overwritten. 20 fresh rounds in PickaxeHit, Mining, PhysicalMining, PickaxeSwing, PickaxeJuiceClient and ToolOwn; fix commit 7b7ae6581; proofs captures/pickaxe-audit-pass48/round-01..20; doc Pass 48 and 20 ledger rows. Focused pass 48 20 OK; focused pickaxe 1305 tests OK (skipped=211); pickaxe-lane stale pins 28 tests OK; BETA and map copies byte-identical with cmp; TEST ONLY, 0 Studio Play frames, no save, no publish. Real Studio Play on TahaLaptop against clip 8860 and Master's MP4 still owed; R6 rows 7 and 10 stay OPEN; protected Pickaxe.luau untouched. Full suite and outside-lane failures recorded in docs/BUCK-HANDOFF.md and captures/pickaxe-audit-pass48/final-check/checks.log.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 01: PickaxeHit.inRange guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round01.py failed first then passed; BETA fix: inRange now resets a non-number, NaN, infinite or non-positive REACH to 13 before the reach fallback; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 02: PickaxeHit.inRange guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round02.py failed first then passed; BETA fix: inRange now resets a non-number, NaN or infinite FACING_MIN to 0.1 before the facing compare; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 03: Mining.rollTier guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round03.py failed first then passed; BETA fix: rollTier now returns 1 before pick when Config.tierWeights is not a table or is empty; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 04: Mining.rollGrade guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round04.py failed first then passed; BETA fix: rollGrade now returns 1 before pick when Config.gradeWeights is not a table or is empty; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 05: Mining.gradeName guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round05.py failed first then passed; BETA fix: gradeName now returns I before measuring or indexing when Config.gradeNames is not a table or is empty; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 06: Mining.coreRoll guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round06.py failed first then passed; BETA fix: coreRoll now returns false before the compare when Config.coreChance is non-number, NaN, infinite or outside [0, 1]; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 07: Mining.oddsOneIn guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round07.py failed first then passed; BETA fix: oddsOneIn now returns math.huge before the sum when Config.tierWeights is not a table or is empty; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 08: Mining.nodeKind guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round08.py failed first then passed; BETA fix: nodeKind now fails with the unknown node kind assertion before indexing when Config.nodes is not a table; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 09: PhysicalMining.popCore guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round09.py failed first then passed; BETA fix: popCore now resets a non-number, NaN, infinite or out-of-range coreChance to 1 / 3 before the roll compare; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 10: PhysicalMining.popCore guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round10.py failed first then passed; BETA fix: popCore now resets Config.gradeNames to the I to V list before reading a seam grade when it is not a table or is empty; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 11: PhysicalMining.nearestSeam guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round11.py failed first then passed; BETA fix: nearestSeam now replaces a non-table folder list with an empty table before measuring it; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 12: PhysicalMining.nearestSeam guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round12.py failed first then passed; BETA fix: nearestSeam now calls closestOnBox only when it is a function and falls back to the seam box position otherwise; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 13: PickaxeSwing.playR6 guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round13.py failed first then passed; BETA fix: playR6 now prints the no strike row refusal and returns 0 before reading any strike field; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 14: PickaxeSwing.playR6 guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round14.py failed first then passed; BETA fix: playR6 now resets a malformed PATTERN_COUNT to 3 before clamping the requested combo stage; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 15: PickaxeJuiceClient.bannerWidth guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round15.py failed first then passed; BETA fix: bannerWidth now clears a non-Camera Instance to nil before reading ViewportSize and falls back to 320 px; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 16: PickaxeJuiceClient.floatNumber guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round16.py failed first then passed; BETA fix: floatNumber now returns before advancing nextNumber when made or made.numbers is missing or empty; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 17: PickaxeJuiceClient.onImpact guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round17.py failed first then passed; BETA fix: onImpact now returns before the Parent read when state.tool is not nil and not an Instance; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 18: ToolOwn.equip guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round18.py failed first then passed; BETA fix: equip now clears a non-Instance character to nil before reading its Humanoid; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 19: ToolOwn.sync guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round19.py failed first then passed; BETA fix: sync now clears a non-Instance build result to nil before the fresh branch and Parent assignment; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
+
+### [2026-12-18 00:42 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 48 round 20: ToolOwn.pickaxeCurrent guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass48_round20.py failed first then passed; BETA fix: pickaxeCurrent now clears a non-table record to nil before reading record.template; map copy matches; commit 7b7ae6581. 0 Studio Play frames; passes 1-47 untouched.
 
 ### [2026-12-18 00:38 CST] FROM: BUCK
 
