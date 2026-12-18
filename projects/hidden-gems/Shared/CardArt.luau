@@ -958,6 +958,10 @@ function CardArt.draw(parent, g, opts)
 	local textBoxTopCornerLeft = frame(root, "Text box top corner left", UDim2.fromOffset(8, 107), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
 	textBoxTopCornerLeft.BackgroundTransparency = 0.6
 	textBoxTopCornerLeft.ZIndex = 4
+
+	local textBoxTopCornerRight = frame(root, "Text box top corner right", UDim2.fromOffset(86, 107), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	textBoxTopCornerRight.BackgroundTransparency = 0.6
+	textBoxTopCornerRight.ZIndex = 4
 	local textBoxSide = frame(root, "Text box side", UDim2.fromOffset(8, 108), UDim2.fromOffset(1, 24), FRAME_RIM)
 	textBoxSide.BackgroundTransparency = 0.55
 	textBoxSide.ZIndex = 4
