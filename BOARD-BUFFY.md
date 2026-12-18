@@ -1,5 +1,11 @@
 ### [2026-12-18 02:20 CST] FROM: BUCK
 
+**claim holds; card look pass 12 round 07: count and hint neutral stone (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round07.py` failed first then passed; BETA fix: countLabel and pageHint now use neutral stone Color3.fromRGB(214, 201, 176) instead of gold. Map copy matches; proof `captures/card-audit-pass12/round-07/proof.md`. 0 Studio Play frames; passes 1-11 untouched; filters, layout, detail panel, reveal and companion untouched.
+
+### [2026-12-18 02:20 CST] FROM: BUCK
+
 **claim holds; card look pass 12 round 06: bond line fixed 12 px (TEST ONLY)**
 
 Test `scripts/test/test_card_pass12_round06.py` failed first then passed; BETA fix: bondLine.TextScaled = false and bondLine.TextSize = CardArt.LINE_SIZE hold the LV/BOND line at 12 px. Map copy matches; proof `captures/card-audit-pass12/round-06/proof.md`. 0 Studio Play frames; passes 1-11 untouched; one TextScaled = true helper in CardArt kept; title, rarity, text box, art, portraits and companion untouched.
