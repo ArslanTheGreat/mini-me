@@ -175,8 +175,8 @@ print(string.format("STAMINA OK sprint=%.1fs lockedWalkFrames=%d emptyToFull=%.3
         self.assertIn("local want = wantsSprint and staminaSprint", code)
         self.assertIn('player:SetAttribute("HG_Stamina", value)', code)
         self.assertIn('player:SetAttribute("HG_StaminaSeconds", seconds)', code)
-        self.assertIn('player:SetAttribute("HG_StaminaExhausted", stamina.exhausted)', code)
-        self.assertIn('player:SetAttribute("HG_StaminaSprinting", stamina.sprinting)', code)
+        self.assertIn('player:SetAttribute("HG_StaminaExhausted", exhausted)', code)
+        self.assertIn('player:SetAttribute("HG_StaminaSprinting", sprinting)', code)
         self.assertIn('player:SetAttribute("HG_Sprint", active)', code)
 
         # Speeds, burst and no-backward rule untouched from Pass 308.

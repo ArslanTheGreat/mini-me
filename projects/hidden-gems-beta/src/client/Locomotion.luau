@@ -41,11 +41,17 @@ local function report()
 	if not humanoid then
 		return
 	end
+	local function finite(value)
+		local v = tonumber(value) or 0; if v ~= v or math.abs(v) == math.huge then v = 0 end
+		return v
+	end
+	local walkSpeed = finite(humanoid.WalkSpeed)
+	local jumpValue = finite(if humanoid.UseJumpPower and humanoid.JumpPower or humanoid.JumpHeight)
 	player:SetAttribute("HG_MoveState", current)
 	player:SetAttribute("HG_MoveWanted", wanted)
-	player:SetAttribute("HG_MoveWalkSpeed", humanoid.WalkSpeed)
-	lastWalkSpeed = humanoid.WalkSpeed
-	player:SetAttribute("HG_MoveJump", humanoid.UseJumpPower and humanoid.JumpPower or humanoid.JumpHeight)
+	player:SetAttribute("HG_MoveWalkSpeed", walkSpeed)
+	lastWalkSpeed = walkSpeed
+	player:SetAttribute("HG_MoveJump", jumpValue)
 end
 
 local function build(char): boolean
