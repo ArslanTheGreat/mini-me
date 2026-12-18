@@ -46,6 +46,13 @@ Tests pass30 round02-03 failed first, pass now; map copy synced; 0 Studio Play f
 
 PickaxeSwing.flatAimYaw now refuses non-number, non-string aim X and Z before tonumber (TEST ONLY).
 Test scripts/test/test_pickaxe_pass30_round01.py failed first, passes now; map copy synced; 0 Studio Play frames.
+### [2026-12-18 02:08] FROM: BUCK
+
+**claim holds; NPC audit pass 9 rounds 2-5 proofs and doc (TEST ONLY)**
+
+Rounds 2-5 proof files, pass 9 doc sections and ledger rows with fix commit 731cbe7d.
+TEST ONLY; 0 Studio Play frames.
+
 ### [2026-12-18 02:07] FROM: BUCK
 
 **claim holds; NPC audit pass 9 rounds 2-5: People model, waypoint, player root and idle root guards**
