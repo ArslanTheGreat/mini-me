@@ -797,9 +797,17 @@ local function motionNow(st, step)
 		st.wasAir = false
 		landed = true
 	end
+	-- Pass 36 round 09: a non-number, non-string LAND_RECOVER must not be passed to tonumber.
+	if type(PickaxeCarry.LAND_RECOVER) ~= "number" and type(PickaxeCarry.LAND_RECOVER) ~= "string" then
+		PickaxeCarry.LAND_RECOVER = nil
+	end
 	local landRecover = tonumber(PickaxeCarry.LAND_RECOVER) or 0.22
 	if not isFiniteNumber(landRecover) or landRecover <= 0 then
 		landRecover = 0.22
+	end
+	-- Pass 36 round 09: a non-number, non-string LAND_HOLD must not be passed to tonumber.
+	if type(PickaxeCarry.LAND_HOLD) ~= "number" and type(PickaxeCarry.LAND_HOLD) ~= "string" then
+		PickaxeCarry.LAND_HOLD = nil
 	end
 	local landHold = tonumber(PickaxeCarry.LAND_HOLD) or 0.06
 	if not isFiniteNumber(landHold) or landHold < 0 then
@@ -808,9 +816,17 @@ local function motionNow(st, step)
 	if landed then
 		st.land = 1
 		st.landHold = 0
+		-- Pass 36 round 09: a non-number, non-string LAND_FALL_MAX must not be passed to tonumber.
+		if type(PickaxeCarry.LAND_FALL_MAX) ~= "number" and type(PickaxeCarry.LAND_FALL_MAX) ~= "string" then
+			PickaxeCarry.LAND_FALL_MAX = nil
+		end
 		local fallMax = tonumber(PickaxeCarry.LAND_FALL_MAX) or 22
 		if not isFiniteNumber(fallMax) or fallMax <= 0 then
 			fallMax = 22
+		end
+		-- Pass 36 round 09: a non-number, non-string LAND_FALL_BOOST must not be passed to tonumber.
+		if type(PickaxeCarry.LAND_FALL_BOOST) ~= "number" and type(PickaxeCarry.LAND_FALL_BOOST) ~= "string" then
+			PickaxeCarry.LAND_FALL_BOOST = nil
 		end
 		local fallBoost = tonumber(PickaxeCarry.LAND_FALL_BOOST) or 0.35
 		if not isFiniteNumber(fallBoost) or fallBoost < 0 then
@@ -833,13 +849,25 @@ local function motionNow(st, step)
 		accel = (speed - st.lastSpeed) / stepClamped
 	end
 	st.lastSpeed = speed
+	-- Pass 36 round 03: a non-number, non-string ACCEL_SPEED must not be passed to tonumber.
+	if type(PickaxeCarry.ACCEL_SPEED) ~= "number" and type(PickaxeCarry.ACCEL_SPEED) ~= "string" then
+		PickaxeCarry.ACCEL_SPEED = nil
+	end
 	local accelAt = tonumber(PickaxeCarry.ACCEL_SPEED) or 24
 	if not isFiniteNumber(accelAt) or accelAt <= 0 then
 		accelAt = 24
 	end
+	-- Pass 36 round 03: a non-number, non-string ACCEL_DEADZONE must not be passed to tonumber.
+	if type(PickaxeCarry.ACCEL_DEADZONE) ~= "number" and type(PickaxeCarry.ACCEL_DEADZONE) ~= "string" then
+		PickaxeCarry.ACCEL_DEADZONE = nil
+	end
 	local accelDead = tonumber(PickaxeCarry.ACCEL_DEADZONE) or 4
 	if not isFiniteNumber(accelDead) or accelDead < 0 then
 		accelDead = 4
+	end
+	-- Pass 36 round 03: a non-number, non-string ACCEL_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.ACCEL_BLEND) ~= "number" and type(PickaxeCarry.ACCEL_BLEND) ~= "string" then
+		PickaxeCarry.ACCEL_BLEND = nil
 	end
 	local accelBlend = tonumber(PickaxeCarry.ACCEL_BLEND) or 0.12
 	if not isFiniteNumber(accelBlend) or accelBlend <= 0 then
@@ -850,7 +878,15 @@ local function motionNow(st, step)
 		accelRaw = math.clamp(accel / accelAt, -1, 1)
 	end
 	st.accel = smoothValue(st.accel, accelRaw, stepClamped, accelBlend)
+	-- Pass 36 round 03: a non-number, non-string WALK_SPEED must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_SPEED) ~= "number" and type(PickaxeCarry.WALK_SPEED) ~= "string" then
+		PickaxeCarry.WALK_SPEED = nil
+	end
 	local walkAt = tonumber(PickaxeCarry.WALK_SPEED) or 2
+	-- Pass 36 round 03: a non-number, non-string SPRINT_SPEED must not be passed to tonumber.
+	if type(PickaxeCarry.SPRINT_SPEED) ~= "number" and type(PickaxeCarry.SPRINT_SPEED) ~= "string" then
+		PickaxeCarry.SPRINT_SPEED = nil
+	end
 	local sprintAt = tonumber(PickaxeCarry.SPRINT_SPEED) or 18
 	if not isFiniteNumber(walkAt) then
 		walkAt = 2
@@ -861,13 +897,25 @@ local function motionNow(st, step)
 	local walkTarget = math.clamp((speed - walkAt) / 4, 0, 1)
 	local runTarget = math.clamp((speed - sprintAt) / 8, 0, 1)
 	local airTarget = if airborne then 1 else 0
+	-- Pass 36 round 03: a non-number, non-string MOTION_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.MOTION_BLEND) ~= "number" and type(PickaxeCarry.MOTION_BLEND) ~= "string" then
+		PickaxeCarry.MOTION_BLEND = nil
+	end
 	local blend = tonumber(PickaxeCarry.MOTION_BLEND) or 0.14
 	if not isFiniteNumber(blend) then
 		blend = 0.14
 	end
+	-- Pass 36 round 03: a non-number, non-string AIR_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.AIR_BLEND) ~= "number" and type(PickaxeCarry.AIR_BLEND) ~= "string" then
+		PickaxeCarry.AIR_BLEND = nil
+	end
 	local airBlend = tonumber(PickaxeCarry.AIR_BLEND) or 0.16
 	if not isFiniteNumber(airBlend) then
 		airBlend = 0.16
+	end
+	-- Pass 36 round 03: a non-number, non-string RUN_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.RUN_BLEND) ~= "number" and type(PickaxeCarry.RUN_BLEND) ~= "string" then
+		PickaxeCarry.RUN_BLEND = nil
 	end
 	local runBlend = tonumber(PickaxeCarry.RUN_BLEND) or 0.20
 	if not isFiniteNumber(runBlend) or runBlend <= 0 then
@@ -939,13 +987,25 @@ local function motionNow(st, step)
 	end
 	st.lastRunMag = runNow
 	st.air = smoothValue(st.air, airTarget, stepClamped, airBlend)
+	-- Pass 36 round 10: a non-number, non-string STRAFE_SPEED must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_SPEED) ~= "number" and type(PickaxeCarry.STRAFE_SPEED) ~= "string" then
+		PickaxeCarry.STRAFE_SPEED = nil
+	end
 	local strafeAt = tonumber(PickaxeCarry.STRAFE_SPEED) or 3
 	if not isFiniteNumber(strafeAt) or strafeAt <= 0 then
 		strafeAt = 3
 	end
+	-- Pass 36 round 10: a non-number, non-string STRAFE_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_BLEND) ~= "number" and type(PickaxeCarry.STRAFE_BLEND) ~= "string" then
+		PickaxeCarry.STRAFE_BLEND = nil
+	end
 	local strafeBlend = tonumber(PickaxeCarry.STRAFE_BLEND) or 0.12
 	if not isFiniteNumber(strafeBlend) or strafeBlend <= 0 then
 		strafeBlend = 0.12
+	end
+	-- Pass 36 round 10: a non-number, non-string STRAFE_DEADZONE must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_DEADZONE) ~= "number" and type(PickaxeCarry.STRAFE_DEADZONE) ~= "string" then
+		PickaxeCarry.STRAFE_DEADZONE = nil
 	end
 	local strafeDead = tonumber(PickaxeCarry.STRAFE_DEADZONE) or 0.6
 	if not isFiniteNumber(strafeDead) or strafeDead < 0 then
@@ -957,6 +1017,10 @@ local function motionNow(st, step)
 	end
 	local strafeTarget = math.clamp(strafeRaw, -1, 1)
 	st.strafe = smoothValue(st.strafe, strafeTarget, stepClamped, strafeBlend)
+	-- Pass 36 round 10: a non-number, non-string STRAFE_FLIP_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_FLIP_BLEND) ~= "number" and type(PickaxeCarry.STRAFE_FLIP_BLEND) ~= "string" then
+		PickaxeCarry.STRAFE_FLIP_BLEND = nil
+	end
 	local strafeFlipBlend = tonumber(PickaxeCarry.STRAFE_FLIP_BLEND) or 0.08
 	if not isFiniteNumber(strafeFlipBlend) or strafeFlipBlend <= 0 then
 		strafeFlipBlend = 0.08
@@ -971,6 +1035,10 @@ local function motionNow(st, step)
 	if strafeSign ~= 0 then
 		st.lastStrafeSign = strafeSign
 	end
+	-- Pass 36 round 10: a non-number, non-string STRAFE_STOP_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_STOP_BLEND) ~= "number" and type(PickaxeCarry.STRAFE_STOP_BLEND) ~= "string" then
+		PickaxeCarry.STRAFE_STOP_BLEND = nil
+	end
 	local strafeSettleBlend = tonumber(PickaxeCarry.STRAFE_STOP_BLEND) or 0.11
 	if not isFiniteNumber(strafeSettleBlend) or strafeSettleBlend <= 0 then
 		strafeSettleBlend = 0.11
@@ -982,6 +1050,10 @@ local function motionNow(st, step)
 		st.strafeSettle = smoothValue(st.strafeSettle, 0, stepClamped, strafeSettleBlend)
 	end
 	st.lastStrafeMag = strafeNow
+	-- Pass 36 round 10: a non-number, non-string STRAFE_PUSH_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_PUSH_BLEND) ~= "number" and type(PickaxeCarry.STRAFE_PUSH_BLEND) ~= "string" then
+		PickaxeCarry.STRAFE_PUSH_BLEND = nil
+	end
 	local strafePushBlend = tonumber(PickaxeCarry.STRAFE_PUSH_BLEND) or 0.10
 	if not isFiniteNumber(strafePushBlend) or strafePushBlend <= 0 then
 		strafePushBlend = 0.10
@@ -993,9 +1065,17 @@ local function motionNow(st, step)
 		st.strafePush = smoothValue(st.strafePush, 0, stepClamped, strafePushBlend)
 	end
 	st.lastStrafeOn = strafeOn
+	-- Pass 36 round 10: a non-number, non-string BACK_SPEED must not be passed to tonumber.
+	if type(PickaxeCarry.BACK_SPEED) ~= "number" and type(PickaxeCarry.BACK_SPEED) ~= "string" then
+		PickaxeCarry.BACK_SPEED = nil
+	end
 	local backAt = tonumber(PickaxeCarry.BACK_SPEED) or 3
 	if not isFiniteNumber(backAt) or backAt <= 0 then
 		backAt = 3
+	end
+	-- Pass 36 round 10: a non-number, non-string BACK_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.BACK_BLEND) ~= "number" and type(PickaxeCarry.BACK_BLEND) ~= "string" then
+		PickaxeCarry.BACK_BLEND = nil
 	end
 	local backBlend = tonumber(PickaxeCarry.BACK_BLEND) or 0.14
 	if not isFiniteNumber(backBlend) or backBlend <= 0 then
@@ -1003,6 +1083,10 @@ local function motionNow(st, step)
 	end
 	local backTarget = math.clamp((-forwardSpeed - backAt) / 4, 0, 1)
 	st.back = smoothValue(st.back, backTarget, stepClamped, backBlend)
+	-- Pass 36 round 10: a non-number, non-string BACK_START_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.BACK_START_BLEND) ~= "number" and type(PickaxeCarry.BACK_START_BLEND) ~= "string" then
+		PickaxeCarry.BACK_START_BLEND = nil
+	end
 	local backStartBlend = tonumber(PickaxeCarry.BACK_START_BLEND) or 0.10
 	if not isFiniteNumber(backStartBlend) or backStartBlend <= 0 then
 		backStartBlend = 0.10
@@ -1012,6 +1096,10 @@ local function motionNow(st, step)
 		st.backStart = 1
 	else
 		st.backStart = smoothValue(st.backStart, 0, stepClamped, backStartBlend)
+	end
+	-- Pass 36 round 10: a non-number, non-string BACK_SETTLE_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.BACK_SETTLE_BLEND) ~= "number" and type(PickaxeCarry.BACK_SETTLE_BLEND) ~= "string" then
+		PickaxeCarry.BACK_SETTLE_BLEND = nil
 	end
 	local backSettleBlend = tonumber(PickaxeCarry.BACK_SETTLE_BLEND) or 0.10
 	if not isFiniteNumber(backSettleBlend) or backSettleBlend <= 0 then
@@ -1023,6 +1111,10 @@ local function motionNow(st, step)
 		st.backSettle = smoothValue(st.backSettle, 0, stepClamped, backSettleBlend)
 	end
 	st.lastBack = backNow
+	-- Pass 36 round 10: a non-number, non-string TURN_SPEED must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_SPEED) ~= "number" and type(PickaxeCarry.TURN_SPEED) ~= "string" then
+		PickaxeCarry.TURN_SPEED = nil
+	end
 	local turnAt = tonumber(PickaxeCarry.TURN_SPEED) or 120
 	if not isFiniteNumber(turnAt) or turnAt <= 0 then
 		turnAt = 120
