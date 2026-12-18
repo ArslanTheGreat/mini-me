@@ -19,6 +19,14 @@ local COOL = Color3.fromRGB(150, 160, 190)
 local SEAM = Color3.fromRGB(150, 220, 210)
 
 local function spot(name, pos, brightness, range, colour, angle)
+	if type(name) ~= "string" or typeof(pos) ~= "Vector3" or type(brightness) ~= "number" or type(range) ~= "number" or typeof(colour) ~= "Color3" or (angle ~= nil and type(angle) ~= "number")
+		or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z
+		or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge
+		or brightness ~= brightness or math.abs(brightness) == math.huge
+		or range ~= range or math.abs(range) == math.huge
+		or (angle ~= nil and (angle ~= angle or math.abs(angle) == math.huge)) then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -44,6 +52,12 @@ local function spot(name, pos, brightness, range, colour, angle)
 end
 
 local function point(name, pos, brightness, range, colour, parent)
+	if typeof(pos) ~= "Vector3" or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
+		return nil
+	end
+	if type(brightness) ~= "number" or brightness ~= brightness or math.abs(brightness) == math.huge or type(range) ~= "number" or range ~= range or math.abs(range) == math.huge or typeof(colour) ~= "Color3" then
+		return nil
+	end
 	if typeof(parent) ~= "Instance" then
 		parent = nil
 	end

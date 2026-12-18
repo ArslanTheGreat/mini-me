@@ -196,6 +196,9 @@ local function piece(model: Instance, name: string, size: Vector3, at: CFrame, c
 	if typeof(model) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(at) ~= "CFrame" or typeof(colour) ~= "Color3" or typeof(material) ~= "EnumItem" then
 		return nil
 	end
+	if size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge or at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return nil
+	end
 	local found = model:FindFirstChild(name)
 	if found and not found:IsA("BasePart") then
 		found.Name = name .. "_legacy" -- set aside, never deleted
