@@ -155,7 +155,7 @@ end
 
 -- The wall normal in a plain table. A wall standing vertical has normal.y = 0. Missing x/z components are 0.
 local function wallNormal(wall)
-	local n = wall and wall.normal
+	if type(wall) ~= "table" then return 0, 0, 0 end; local n = wall.normal
 	if type(n) ~= "table" then
 		return 0, 0, 0
 	end
@@ -245,6 +245,7 @@ function Parkour.step(state, input, dt)
 	state.dir = dir
 	local rawSpeed = tonumber(input.speed) or base; if rawSpeed ~= rawSpeed or math.abs(rawSpeed) == math.huge then rawSpeed = base end
 	local inSpeed = math.max(rawSpeed, CFG.walk)
+	local fallSpeed = tonumber(input.fallSpeed) or 0; if fallSpeed ~= fallSpeed or math.abs(fallSpeed) == math.huge then fallSpeed = 0 end
 
 	-- Every flag off: nothing is touched. No timer, no cooldown, no energy, no height. This is the shipped-off case.
 	if not Parkour.anyOn() then
@@ -257,7 +258,7 @@ function Parkour.step(state, input, dt)
 
 	if type(state.cooldown) ~= "table" then state.cooldown = {} end
 	for _, key in ipairs(COOLDOWNS) do
-		state.cooldown[key] = math.max(0, (state.cooldown[key] or 0) - dt)
+		local cd = tonumber(state.cooldown[key]) or 0; if cd ~= cd or math.abs(cd) == math.huge or cd < 0 then cd = 0 end; state.cooldown[key] = math.max(0, cd - dt)
 	end
 	local stateT = tonumber(state.t) or 0; if stateT ~= stateT or math.abs(stateT) == math.huge or stateT < 0 then stateT = 0 end; state.t = stateT
 	state.t = math.max(0, (state.t or 0) - dt)
@@ -515,7 +516,7 @@ function Parkour.step(state, input, dt)
 			state.cooldown.roll = CFG.roll.cooldown
 			state.height = 0
 		elseif CFG.roll.on and state.mode == "ground" and grounded and landed
-			and (input.fallSpeed or 0) >= CFG.roll.minFall and state.cooldown.roll <= 0 then
+			and fallSpeed >= CFG.roll.minFall and state.cooldown.roll <= 0 then
 			state.mode = "roll"
 			state.t = CFG.roll.time
 			state.cooldown.roll = CFG.roll.cooldown

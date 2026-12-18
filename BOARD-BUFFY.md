@@ -1,5 +1,12 @@
 ### [2026-12-18 03:15] FROM: BUCK
 
+**claim holds; movement audit pass 32 rounds 09-12: StancePose normalize and Parkour wall, cooldown and fall speed guards (TEST ONLY)**
+
+StancePose.normalize trims whitespace; Parkour.wallNormal rejects a non-table wall; Parkour.step sanitizes cooldown values and input.fallSpeed; tests 09-12 failed first then passed, map copies byte-identical.
+TEST ONLY, 0 Studio Play frames, no save or publish.
+
+### [2026-12-18 03:15] FROM: BUCK
+
 **claim holds; movement audit pass 32 rounds 05-08: MoveClip phase speed and SprintStamina stored guards (TEST ONLY)**
 
 phaseStep clamps negative speed; SprintStamina.step clamps negative stored value and pause; spend resets a non-boolean exhausted flag; tests 05-08 failed first then passed, BETA and map copies byte-identical.

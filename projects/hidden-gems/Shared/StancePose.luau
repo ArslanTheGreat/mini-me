@@ -43,7 +43,7 @@ function StancePose.normalize(name): string
 	if type(name) ~= "string" then
 		return "stand"
 	end
-	local key = string.lower(name)
+	local key = string.match(string.lower(name), "^%s*(.-)%s*$") or "stand"
 	if key == "crouch" or key == "prone" then
 		return key
 	end
