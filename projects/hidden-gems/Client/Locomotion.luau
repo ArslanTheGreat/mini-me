@@ -41,6 +41,7 @@ local function report()
 	if not humanoid then
 		return
 	end
+	if typeof(humanoid) ~= "Instance" then return end
 	local function finite(value)
 		if type(value) ~= "number" and type(value) ~= "string" then value = 0 end; local v = tonumber(value) or 0; if v ~= v or math.abs(v) == math.huge then v = 0 end
 		return v
@@ -89,6 +90,7 @@ local function pick(): string
 	if not humanoid then
 		return "idle"
 	end
+	if typeof(humanoid) ~= "Instance" then return "idle" end
 	local state = humanoid:GetState()
 	if state == Enum.HumanoidStateType.Dead or state == Enum.HumanoidStateType.Climbing or state == Enum.HumanoidStateType.Swimming then
 		return "idle"
@@ -102,6 +104,7 @@ local function pick(): string
 	if state == Enum.HumanoidStateType.Freefall then
 		return "fall"
 	end
+	if not root or not root:IsA("BasePart") then return "idle" end
 	local moveMag = humanoid.MoveDirection.Magnitude; if type(moveMag) ~= "number" or moveMag ~= moveMag or math.abs(moveMag) == math.huge then moveMag = 0 end
 	local velMag = root.AssemblyLinearVelocity.Magnitude; if type(velMag) ~= "number" or velMag ~= velMag or math.abs(velMag) == math.huge then velMag = 0 end
 	if moveMag > 0.1 or velMag > MOVE_SPEED then
