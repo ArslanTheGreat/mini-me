@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_cheer_guard (scripts.test.test_npc_pass21_round17.NpcPass21Round17.test_cheer_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\scripts\test\test_npc_pass21_round17.py", line 12, in test_cheer_guard
+    self.assertIn('if type(girlId) ~= "string" then', cheer, path)
+AssertionError: 'if type(girlId) ~= "string" then' not found in 'function DeepWell.cheer(girlId: string)\n\tlocal model = DeepWell.girls[girlId]\n\tif model and model.Parent then\n\t\tmodel:SetAttribute("CheerUntil", os.clock() + 3.5)\n\tend\nend\n\n\n' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\projects\hidden-gems-beta\src\server\DeepWell.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.051s
+
+OK
+
+REGRESSION:
+...ssssssssssss.........................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 424 tests in 7.085s
+
+OK (skipped=12)

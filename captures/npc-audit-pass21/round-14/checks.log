@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_floor_at_raycast_pcall (scripts.test.test_npc_pass21_round14.NpcPass21Round14.test_floor_at_raycast_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\scripts\test\test_npc_pass21_round14.py", line 12, in test_floor_at_raycast_pcall
+    self.assertIn("local okRay, hit = pcall(function()", block, path)
+AssertionError: 'local okRay, hit = pcall(function()' not found in 'local function floorAt(x: number, z: number, fromY: number): number?\n\tif type(x) ~= "number" or type(z) ~= "number" or type(fromY) ~= "number" then\n\t\treturn nil\n\tend\n\tif x ~= x or z ~= z or fromY ~= fromY then\n\t\treturn nil\n\tend\n\tif math.abs(x) == math.huge or math.abs(z) == math.huge or math.abs(fromY) == math.huge then\n\t\treturn nil\n\tend\n\tlocal params = RaycastParams.new()\n\tparams.FilterType = Enum.RaycastFilterType.Exclude\n\tlocal folkFolder = workspace:FindFirstChild("TownFolk")\n\tparams.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}\n\tparams.RespectCanCollide = true\n\tparams.IgnoreWater = true\n\tlocal hit = workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -60, 0), params)\n\tif not hit then\n\t\treturn nil\n\tend\n\t\n\tlocal okPos, pos = pcall(function()\n\t\treturn hit.Position\n\tend)\n\tif not okPos or not pos then\n\t\treturn nil\n\tend\n\tlocal y = pos.Y\n\tif type(y) ~= "number" or y ~= y or math.abs(y) == math.huge then\n\t\treturn nil\n\tend\n\treturn y\nend\n\n' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\projects\hidden-gems-beta\src\server\TownFolk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.026s
+
+OK
+
+REGRESSION:
+...ssssssssssss......................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 421 tests in 7.201s
+
+OK (skipped=12)

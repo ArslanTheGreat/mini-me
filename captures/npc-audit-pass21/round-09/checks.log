@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_name_for_attribute_pcall (scripts.test.test_npc_pass21_round09.NpcPass21Round09.test_name_for_attribute_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\scripts\test\test_npc_pass21_round09.py", line 12, in test_name_for_attribute_pcall
+    self.assertIn("local okAttr, attr = pcall(function()", block, path)
+AssertionError: 'local okAttr, attr = pcall(function()' not found in 'local function nameFor(model): string\n\tlocal attr = model:GetAttribute("PersonName")\n\tif type(attr) == "string" then\n\t\tlocal shown = trim(attr)\n\t\tif shown ~= "" then\n\t\t\treturn shown\n\t\tend\n\tend\n\tlocal humanoid = model:FindFirstChildOfClass("Humanoid")\n\t\n\tlocal okDisplay, displayName = pcall(function()\n\t\treturn humanoid and humanoid.DisplayName or ""\n\tend)\n\tif not okDisplay then\n\t\tdisplayName = ""\n\tend\n\tif type(displayName) == "string" then\n\t\tlocal shown = trim(displayName)\n\t\tif shown ~= "" and shown ~= "Humanoid" and shown ~= model.Name then\n\t\t\treturn shown\n\t\tend\n\tend\n\t\n\tlocal rawName = model.Name\n\tif type(rawName) ~= "string" then\n\t\trawName = NpcTalk.PROMPT\n\tend\n\tlocal label = string.gsub(rawName, "^Person_", "")\n\tlabel = string.gsub(label, "^Girl_", "")\n\tlabel = string.gsub(label, "_", " ")\n\tlabel = trim(label)\n\tif label == "" then\n\t\treturn NpcTalk.PROMPT\n\tend\n\treturn titleName(label)\nend\n\n' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\projects\hidden-gems-beta\src\server\NpcTalk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.101s
+
+OK
+
+REGRESSION:
+...ssssssssssss.................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 416 tests in 7.563s
+
+OK (skipped=12)

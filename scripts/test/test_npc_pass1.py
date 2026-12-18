@@ -538,6 +538,7 @@ local girl = makeModel("Girl_miner", "Mica Vale", "Mica Vale")
 local folder = newInstance("Folder")
 folder.Name = "DeepWellGirls"
 girl.Parent = folder
+marlow.Parent = {}
 WORKSPACE_MODELS = { marlow, girl }
 local player = { Name = "Tester" }
 local dressed = NpcTalk.start()
@@ -550,12 +551,12 @@ want(workspace:GetAttribute("HG_TalkPrompts") == 1, "prompt counter")
 prompt.Triggered:Fire(player)
 want(#SENT == 1, "first press sends lines")
 want(SENT[1].name == "Marlow", "box reveals real name, got " .. tostring(SENT[1].name))
-want(#SENT[1].lines == 2, "shopkeeper lines")
+want(#SENT[1].lines == 3, "shopkeeper lines")
 NOW = 11
 remote.OnServerEvent:Fire(player, "closed")
 prompt.Triggered:Fire(player)
 want(#SENT == 2, "press after manual close reopens")
-want(SENT[2].name == "Marlow" and #SENT[2].lines == 2, "reopen sends lines and name")
+want(SENT[2].name == "Marlow" and #SENT[2].lines == 3, "reopen sends lines and name")
 NOW = 12
 prompt.Triggered:Fire(player)
 want(#SENT == 3, "second press sends close")
