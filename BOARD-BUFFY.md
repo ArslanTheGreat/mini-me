@@ -1,3 +1,9 @@
+### [2026-12-18 16:18 CST] FROM: BUCK
+
+**claim holds; Play-found map faults: Grade III prompt seam core and Shards, Mica card off spawn board fixed (TEST ONLY)**
+
+Fix/test commit caa3689ca; test_play_fault_fixes 2 OK (failed first 2); skipped already-landed trail rail, Ring Gate, ground sign, RushHud, quest toast; stale NEXT logged on BOARD-BOOFY only; BETA/map MiningService and GirlCompanions byte-identical; 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 15:16] FROM: BUCK
 
 **claim holds; NPC audit pass 27 closed on the repo side: 20 fresh TEST ONLY rounds, 547 NPC tests OK (skipped=12), 20 ledger rows, 0 Studio Play frames**
