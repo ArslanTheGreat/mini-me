@@ -34,10 +34,18 @@ local function safeRoll(roll: number): number
 end
 
 function Mining.rollTier(roll: number): number
+	-- Pass 48 round 03: a non-table or empty tierWeights must not error the weighted pick.
+	if type(Config.tierWeights) ~= "table" or #Config.tierWeights < 1 then
+		return 1
+	end
 	return pick(Config.tierWeights, safeRoll(roll))
 end
 
 function Mining.rollGrade(roll: number): number
+	-- Pass 48 round 04: a non-table or empty gradeWeights must not error the weighted pick.
+	if type(Config.gradeWeights) ~= "table" or #Config.gradeWeights < 1 then
+		return 1
+	end
 	return pick(Config.gradeWeights, safeRoll(roll))
 end
 
@@ -55,6 +63,10 @@ end
 
 function Mining.gradeName(grade: number): string
 	local names = Config.gradeNames
+	-- Pass 48 round 05: a non-table or empty gradeNames list must not be measured or indexed.
+	if type(names) ~= "table" or #names < 1 then
+		return "I"
+	end
 	-- Pass 30 round 09: a non-number, non-string grade must not be passed to tonumber.
 	if type(grade) ~= "number" and type(grade) ~= "string" then
 		grade = 1
@@ -77,6 +89,10 @@ function Mining.coreRoll(roll: number): boolean
 	if not r or r ~= r or math.abs(r) == math.huge or r < 0 or r >= 1 then
 		return false
 	end
+	-- Pass 48 round 06: a non-number, NaN, infinite or out-of-range coreChance must not reach the compare.
+	if type(Config.coreChance) ~= "number" or Config.coreChance ~= Config.coreChance or math.abs(Config.coreChance) == math.huge or Config.coreChance < 0 or Config.coreChance > 1 then
+		return false
+	end
 	return r < Config.coreChance
 end
 
@@ -90,6 +106,10 @@ function Mining.oddsOneIn(tier: number): number
 	if not n or n ~= n or math.abs(n) == math.huge then
 		n = 1
 	end
+	-- Pass 48 round 07: a non-table or empty tierWeights list must not error the odds sum.
+	if type(Config.tierWeights) ~= "table" or #Config.tierWeights < 1 then
+		return math.huge
+	end
 	local total = 0
 	for _, w in ipairs(Config.tierWeights) do total += w end
 	local w = Config.tierWeights[math.clamp(math.floor(n), 1, #Config.tierWeights)]
@@ -100,6 +120,10 @@ end
 function Mining.nodeKind(kind: string)
 	-- Pass 28 round 2: a non-string kind must not index Config.nodes with a NaN or table key.
 	if type(kind) ~= "string" then
+		assert(false, 'unknown node kind ' .. tostring(kind))
+	end
+	-- Pass 48 round 08: a non-table Config.nodes must not be indexed by the kind.
+	if type(Config.nodes) ~= "table" then
 		assert(false, 'unknown node kind ' .. tostring(kind))
 	end
 	local def = Config.nodes[kind]

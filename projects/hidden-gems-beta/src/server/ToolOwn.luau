@@ -104,6 +104,10 @@ local function pickaxeCurrent(player, id, tool)
 		return false
 	end
 	local record = pickaxeRecord(tier)
+	-- Pass 48 round 20: a non-table tier record must not be indexed for its template.
+	if type(record) ~= "table" then
+		record = nil
+	end
 	local wanted = record and record.template
 	if not wanted then
 		return true
@@ -380,6 +384,10 @@ function ToolOwn.sync(player): string
 				continue
 			end
 			local fresh = Tools.build(id, tier)
+			-- Pass 48 round 19: a non-Instance build result must not be given a Parent.
+			if fresh ~= nil and typeof(fresh) ~= "Instance" then
+				fresh = nil
+			end
 			if fresh then
 				fresh.Parent = bag
 				-- measure the mesh once it is in the world, then scale it to TARGET_STUDS
@@ -467,6 +475,10 @@ function ToolOwn.equip(player, id): string
 	equipBusy[player] = true
 	local ok, result = pcall(function()
 		local char = player.Character
+		-- Pass 48 round 18: a non-Instance character must not be walked for a Humanoid.
+		if char ~= nil and typeof(char) ~= "Instance" then
+			char = nil
+		end
 		local humanoid = char and char:FindFirstChildOfClass("Humanoid")
 		if not humanoid then
 			return "no humanoid"

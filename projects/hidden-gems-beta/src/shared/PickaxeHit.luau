@@ -56,6 +56,10 @@ function PickaxeHit.inRange(distance: any, facing: any, reach: any?): boolean
 	if type(facing) ~= "number" and type(facing) ~= "string" then
 		return false
 	end
+	-- Pass 48 round 01: a non-number, NaN, infinite or non-positive REACH must not poison the fallback reach.
+	if type(PickaxeHit.REACH) ~= "number" or PickaxeHit.REACH ~= PickaxeHit.REACH or math.abs(PickaxeHit.REACH) == math.huge or PickaxeHit.REACH <= 0 then
+		PickaxeHit.REACH = 13
+	end
 	local maxReach = tonumber(reach)
 	-- Pass 7 round 3: a NaN or non-positive reach must fall back to the default reach.
 	if not maxReach or not (maxReach > 0) then
@@ -73,6 +77,10 @@ function PickaxeHit.inRange(distance: any, facing: any, reach: any?): boolean
 	-- Pass 10 round 18: negative, NaN or infinite distance or facing is not a hit.
 	if d ~= d or f ~= f or d < 0 or d == math.huge or d == -math.huge or f == math.huge or f == -math.huge then
 		return false
+	end
+	-- Pass 48 round 02: a non-number, NaN or infinite FACING_MIN must not error the facing compare.
+	if type(PickaxeHit.FACING_MIN) ~= "number" or PickaxeHit.FACING_MIN ~= PickaxeHit.FACING_MIN or math.abs(PickaxeHit.FACING_MIN) == math.huge then
+		PickaxeHit.FACING_MIN = 0.1
 	end
 	return d <= maxReach and f > PickaxeHit.FACING_MIN
 end
