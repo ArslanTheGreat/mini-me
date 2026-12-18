@@ -792,3 +792,26 @@ swing frames, VFX timings or sound values.
   flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0 edge
   need model/texture or tier-look work in their own lanes. No new claim or URL is added; pass 67
   is repo-side `TEST ONLY`, 0 Studio Play frames. Live Play look is still owed on TahaLaptop.
+
+## Pass 68 fit notes (19 Dec 2026)
+
+- **Pass 67 watch items answered.** The chip could still read as a square turning flat, so
+  pass 68 adds `firstSeamChipPitch = 12` after the 20 degree tilt (off-plane flake). The crescent
+  lead reach and tail draw could leave a small notch at each end, so `slashLeadFollow = 0.03`
+  and `slashTailFollow = 0.02` move the next segments with them. The centre glint and stage bow
+  light had wide config clamps (0.1 and 0.2), so `slashBowGlintCap = 0.03` and
+  `slashBowWhiteMax = 0.045` keep them subtle. The dark tier chip hint had a 0.2 clamp, so
+  `firstSeamChipDarkCap = 0.06` keeps it a hint (5% default on obsidian/uranium only).
+- **Next visible win: the breaking blow swing arc read the same as a normal hit.** Pass 68 adds
+  breaking-only arc lifts in `slash`: `slashBreakSpan = 0.08`, `slashBreakBow = 0.03`,
+  `slashBreakLead = 0.03`, `slashBreakTail = 0.02`, `slashBreakWhite = 0.03` and
+  `slashBreakRim = 0.03`. They run only when `state.impactBreaking == true`, are clamped and run
+  before the existing colour and transparency lines. No new part, tween, Trail, Aura or
+  Attachment; normal hits are identical to pass 67.
+- **Pass 67 watch items still hold.** Chip cap 0.55 s with pad clears before hit two; Ball
+  restores for the weak spot; crescent turn 8 stays; hint 5% stays; stage 2/3 lift stays at 1.15x
+  and is now capped.
+- **What is still content, not effect code.** Shared CC0 silhouette across all eight tiers,
+  flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0 edge
+  need model/texture or tier-look work in their own lanes. No new claim or URL is added; pass 68
+  is repo-side `TEST ONLY`, 0 Studio Play frames. Live Play look is still owed on TahaLaptop.
