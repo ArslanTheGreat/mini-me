@@ -200,6 +200,12 @@ Pass 32 is the next free number; all rounds TEST ONLY, 0 Studio Play frames, no 
 
 Rounds 2-5 People home, PrimaryPart, pause anchor and segment length; rounds 6-9 TownFolk path Y, occupied list, sample cap and doorway query; rounds 10-14 NpcTalk model/prompt guards and TalkBox short text/remote listener.
 Rounds 15-20 Guidance seam/starter/core/bench targets and negative Shards, DeepWell Wallet balance guards; BETA and map copies synced; 20 pass 11 tests OK; TEST ONLY, 0 Play frames.
+### [2026-12-18 03:22] FROM: BUCK
+
+**claim holds; world pass 11 round 1: SeamWalk.pullOut returns home for a non-finite start point (TEST ONLY)**
+
+Fixed the combined finite guard in pullOut so NaN or infinite x/z returns the body home before the guard, in BETA and map copy byte-identical.
+Test scripts/test/test_world_pass11_round01.py failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-18 03:08] FROM: BUCK
 
