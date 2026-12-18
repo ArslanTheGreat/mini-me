@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340">
+  <rect width="1100" height="340" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R08 lingering slash: trailing tail stays a touch more visible</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">slashTailGlow 0.05 lowers arc.Transparency on the trailing end by (1 - t) * 0.05 while it fades.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before - tail fades early</text>
+            <path d="M56 148 Q150 78 250 112" fill="none" stroke="#ffcf7a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M196 116 Q224 108 250 112" fill="none" stroke="#ffd27a" stroke-width="6" stroke-linecap="round" opacity="0.38"/>
+      <text x="12" y="198" fill="#9aa4b2">tail alpha 0.38 fading</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after - tail holds a touch</text>
+            <path d="M56 148 Q150 78 250 112" fill="none" stroke="#ffcf7a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M180 122 Q220 108 256 112" fill="none" stroke="#ffe0a0" stroke-width="7" stroke-linecap="round" opacity="0.62"/>
+      <text x="12" y="198" fill="#9aa4b2">arc.Transparency -= (1 - t) * tailGlow</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Tail fades within the same 1.0 s.</text>
+      <text x="18" y="86">No smoke, Trail, Aura or Attachment.</text>
+      <text x="18" y="108">Left and right diagonals keep their side tilt.</text>
+      <text x="12" y="198" fill="#9aa4b2">tail stays readable a moment longer, not heavy</text>
+    </g>
+<text x="24" y="320" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: the trailing end of each slash stays visible a little longer before it fades out.</text>  </g>
+</svg>

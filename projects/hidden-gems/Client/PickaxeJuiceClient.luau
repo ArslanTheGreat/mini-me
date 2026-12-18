@@ -1052,6 +1052,9 @@ local function slash(at: Vector3, colour: Color3)
 		local slashBend = math.clamp(finiteNumber(CONFIG.slashBend, 0.04), 0, 0.15)
 		local bendBand = 1 - math.abs(t - 0.5) * 2
 		arc.CFrame = arc.CFrame + Vector3.new(0, bendBand * slashBend, 0)
+		-- Pickaxe feel pass 61 round 07: the slash centre lifts a touch more as it lingers.
+		local centerLift = math.clamp(finiteNumber(CONFIG.slashCenterLift, 0.02), 0, 0.1)
+		arc.CFrame = arc.CFrame + Vector3.new(0, bendBand * centerLift, 0)
 		arc.Color = safeColour
 		local segmentMix = 0.45 + 0.55 * math.abs(t - 0.5) * 2
 		arc.Color = safeColour:Lerp(hotColour, math.clamp(hotMix * segmentMix, 0, 0.95))
@@ -1065,12 +1068,18 @@ local function slash(at: Vector3, colour: Color3)
 		local tailAlpha = math.clamp(finiteNumber(CONFIG.slashTailAlpha, 0.38), 0.08, 0.9)
 	tailAlpha = tailAlpha * Juice.hitStreakTail(state.hitHeat)
 		arc.Transparency = math.min(1, arc.Transparency + (tailAlpha - arc.Transparency) * (1 - t))
+		-- Pickaxe feel pass 61 round 08: the trailing slash tail stays a touch more visible while it lingers.
+		local tailGlow = math.clamp(finiteNumber(CONFIG.slashTailGlow, 0.05), 0, 0.2)
+		arc.Transparency = math.max(0.02, arc.Transparency - (1 - t) * tailGlow)
 		-- Pickaxe feel pass 54 round 06: a brighter centre band reads as the slash core line.
 		local coreGlow = math.clamp(finiteNumber(CONFIG.slashCoreGlow, 0.22), 0, 0.5)
 		local coreBand = 1 - math.abs(t - 0.5) * 2
 		-- Pickaxe feel pass 58 round 06: the slash core warms toward the hot colour as it lingers.
 		local coreHeat = math.clamp(finiteNumber(CONFIG.slashCoreHeat, 0.10), 0, 0.35)
 		arc.Color = arc.Color:Lerp(hotColour, coreBand * coreHeat)
+		-- Pickaxe feel pass 61 round 06: the slash core mixes a touch toward white so it reads clean on dark rock.
+		local coreWhite = math.clamp(finiteNumber(CONFIG.slashCoreWhite, 0.05), 0, 0.2)
+		arc.Color = arc.Color:Lerp(Color3.fromRGB(255, 248, 232), coreBand * coreWhite)
 		arc.Transparency = math.max(0.02, arc.Transparency - coreGlow * coreBand)
 		-- Pickaxe feel pass 60 round 06: the slash crest band glints a touch brighter as it lingers.
 		local crestGlint = math.clamp(finiteNumber(CONFIG.slashCrestGlint, 0.06), 0, 0.2)
@@ -2758,7 +2767,7 @@ local function impactRing(at: Vector3, colour: Color3, oreHit: boolean)
 end
 
 -- Pickaxe feel pass 60 round 09/10: a brief weak-spot shine shows on a seam partway through mining and moves after each hit (The Forge critical mining).
-local function weakSpot(at: Vector3, _colour: Color3, seam, breakingHit: boolean)
+local function weakSpot(at: Vector3, colour: Color3, seam, breakingHit: boolean)
 	if not Juice.on("weakSpot") then
 		return
 	end
@@ -2812,15 +2821,22 @@ local function weakSpot(at: Vector3, _colour: Color3, seam, breakingHit: boolean
 	end
 	local size = math.clamp(finiteNumber(CONFIG.weakSpotSize, 0.34), 0.12, 0.8)
 	local move = math.clamp(finiteNumber(CONFIG.weakSpotMove, 0.42), 0, 1)
+	-- Pickaxe feel pass 61 round 09: the weak spot grows a little on each later hit.
+	local grow = 1 + math.min(math.max(count - needHits, 0), 4) * math.clamp(finiteNumber(CONFIG.weakSpotGrow, 0.05), 0, 0.2)
 	local angle = math.rad((count * 137.5) % 360)
 	local offset = Vector3.new(math.cos(angle) * move, 0.22 + ((count % 3) - 1) * move * 0.35, math.sin(angle) * move)
 	local spotColour = if typeof(CONFIG.weakSpotColour) == "Color3" then CONFIG.weakSpotColour else Color3.fromRGB(255, 250, 224)
-	part.Size = Vector3.new(size * 0.65, size * 0.65, size * 0.65)
+	-- Pickaxe feel pass 61 round 10: the weak spot picks up a little of the hit colour.
+	local tint = math.clamp(finiteNumber(CONFIG.weakSpotTint, 0.12), 0, 0.4)
+	if typeof(colour) == "Color3" then
+		spotColour = spotColour:Lerp(colour, tint)
+	end
+	part.Size = Vector3.new(size * 0.65 * grow, size * 0.65 * grow, size * 0.65 * grow)
 	part.CFrame = CFrame.new(at + offset)
 	part.Color = spotColour
 	part.Transparency = 0.05
 	slot.tween = TweenService:Create(part, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-		Size = Vector3.new(size * 1.35, size * 1.35, size * 1.35),
+		Size = Vector3.new(size * 1.35 * grow, size * 1.35 * grow, size * 1.35 * grow),
 		Transparency = 1,
 	})
 	slot.tween:Play()
@@ -2859,6 +2875,11 @@ local function breakDust(at: Vector3, _colour: Color3)
 		CONFIG.breakDustDrift = nil
 	end
 	local drift = math.clamp(finiteNumber(CONFIG.breakDustDrift, 0.22), 0, 0.6)
+	-- Pickaxe feel pass 61 round 11: break dust now uses breakDustLift so the puffs rise as configured.
+	if type(CONFIG.breakDustLift) ~= "number" and type(CONFIG.breakDustLift) ~= "string" then
+		CONFIG.breakDustLift = nil
+	end
+	local lift = math.clamp(finiteNumber(CONFIG.breakDustLift, 0.10), 0, 0.4)
 	local count = math.clamp(math.floor(finiteNumber(CONFIG.breakDustCount, 4)), 1, #made.dust)
 	local dustColour = if typeof(CONFIG.breakDustColour) == "Color3" then CONFIG.breakDustColour else Color3.fromRGB(150, 138, 122)
 	for i = 1, count do
@@ -2866,6 +2887,7 @@ local function breakDust(at: Vector3, _colour: Color3)
 		if type(slot) == "table" and slot.part and slot.part.Parent then
 			local puff = slot.part
 			slot.token += 1
+			local token = slot.token
 			if slot.tween then
 				slot.tween:Cancel()
 				slot.tween = nil
@@ -2874,6 +2896,7 @@ local function breakDust(at: Vector3, _colour: Color3)
 			local dir = Vector3.new(math.cos(angle), 0.15, math.sin(angle))
 			puff.Size = Vector3.new(size, size, size)
 			puff.CFrame = CFrame.new(at + dir * 0.12)
+			puff.CFrame = puff.CFrame + Vector3.new(0, lift, 0)
 			puff.Color = dustColour
 			puff.Transparency = 0.22
 			slot.tween = TweenService:Create(puff, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
@@ -2882,6 +2905,14 @@ local function breakDust(at: Vector3, _colour: Color3)
 				Transparency = 1,
 			})
 			slot.tween:Play()
+			-- Pickaxe feel pass 61 round 11: reset the pooled dust part after it fades so it never stays parked at the drift point.
+			task.delay(seconds + 0.05, function()
+				if slot.token == token and puff.Parent then
+					puff.Transparency = 1
+					puff.CFrame = PARK
+					puff.Size = Vector3.new(0.22, 0.22, 0.22)
+				end
+			end)
 		end
 	end
 end
@@ -2938,10 +2969,14 @@ local function breakShade(at: Vector3)
 	local widthSeconds = seconds - heightSeconds
 	part.Size = Vector3.new(width, height, 0.02)
 	part.CFrame = CFrame.lookAt(at, at + look)
+	-- Pickaxe feel pass 61 round 12: the shade sinks a touch as it collapses so it reads grounded.
+	local drop = math.clamp(finiteNumber(CONFIG.breakShadeDrop, 0.06), 0, 0.25)
+	local sunk = part.CFrame - Vector3.new(0, drop, 0)
 	part.Color = shadeColour
 	part.Transparency = baseAlpha
 	slot.tween = TweenService:Create(part, TweenInfo.new(heightSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
 		Size = Vector3.new(width, 0.12, 0.02),
+		CFrame = sunk,
 	})
 	slot.tween:Play()
 	task.delay(heightSeconds, function()
@@ -2954,6 +2989,7 @@ local function breakShade(at: Vector3)
 		end
 		slot.tween = TweenService:Create(part, TweenInfo.new(widthSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
 			Size = Vector3.new(0.12, 0.12, 0.02),
+			CFrame = sunk,
 			Transparency = 1,
 		})
 		slot.tween:Play()
@@ -3283,5 +3319,6 @@ print("[Juice] feel pass 57 ready: slash tip flare/tilt/lead heat, crack fork/wh
 print("[Juice] feel pass 58 ready: slash core heat/tail lift/tail taper, star tilt, dust drift, chip spin, break sound")
 print("[Juice] feel pass 59 ready: slash rim heat/bend/center width, star core, ring white, spark lift, frame warm")
 print("[Juice] feel pass 60 ready: shoulder rest pulse/push/lift/side/head, slash crest/rise/tail heat, weak spot shine, break dust and shade collapse")
+print("[Juice] feel pass 61 ready: shoulder rest tilt/bend/nod/back/side, slash core white/center lift/tail glow, weak spot grow/tint, break dust lift and shade drop")
 
 return "PickaxeJuiceClient ready"
