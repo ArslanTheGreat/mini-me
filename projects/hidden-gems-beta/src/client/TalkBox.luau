@@ -48,6 +48,7 @@ local savedWalk = nil
 local savedHumanoid = nil
 local remote = nil
 local boundRemote = nil
+local boundConnection = nil
 local quietClose = false
 
 local function humanoid()
@@ -76,8 +77,8 @@ local function short(text)
 	one = string.gsub(one, "%s+$", "")
 	local clean = string.gsub(one, "[,;:]+$", "")
 	if clean ~= one then
-		one = clean
-		if not string.match(one, "[%.%!%?]$") then
+		one = string.gsub(clean, "%s+$", "")
+		if one ~= "" and not string.match(one, "[%.%!%?]$") then
 			one = one .. "."
 		end
 	end
@@ -375,10 +376,16 @@ local function bindRemote(event)
 	if not event or event == boundRemote then
 		return
 	end
+	if boundConnection and type(boundConnection.Disconnect) == "function" then
+		pcall(function()
+			boundConnection:Disconnect()
+		end)
+	end
+	boundConnection = nil
 	boundRemote = event
 	remote = event
 	if event:IsA("RemoteEvent") then
-		event.OnClientEvent:Connect(TalkBox.say)
+		boundConnection = event.OnClientEvent:Connect(TalkBox.say)
 	end
 end
 

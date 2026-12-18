@@ -111,8 +111,8 @@ end
 -- The lines for a person. Own PersonLine text wins; otherwise the first role word picks lines.
 function NpcTalk.linesFor(name: string, model: any?): { string }
 	if model then
-		local custom = customLinesFor(model)
-		if custom then
+		local ok, custom = pcall(customLinesFor, model)
+		if ok and custom then
 			return custom
 		end
 	end
@@ -369,6 +369,11 @@ function NpcTalk.start()
 	end
 	for _, item in ipairs(orphans) do
 		item:Destroy()
+	end
+	for prompt in pairs(wiredPrompts) do
+		if not prompt.Parent then
+			wiredPrompts[prompt] = nil
+		end
 	end
 	workspace:SetAttribute("HG_TalkPrompts", totalPrompts)
 	workspace:SetAttribute("HG_TalkClosed", closed)
