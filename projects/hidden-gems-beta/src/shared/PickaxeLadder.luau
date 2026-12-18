@@ -225,6 +225,13 @@ function PickaxeLadder.prices()
 	for i, row in ipairs(PickaxeLadder.rows) do
 		-- Pass 44 round 6: a non-table entry must not be indexed for its prices.
 		if type(row) == "table" then
+			-- Pass 53 round 07: malformed price or glimmer values must not reach the price table.
+			if type(row.price) ~= "number" or row.price ~= row.price or math.abs(row.price) == math.huge or row.price < 0 then
+				row.price = 0
+			end
+			if type(row.glimmer) ~= "number" or row.glimmer ~= row.glimmer or math.abs(row.glimmer) == math.huge or row.glimmer < 0 then
+				row.glimmer = 0
+			end
 			out[i] = { shards = row.price, glimmer = row.glimmer }
 		end
 	end
