@@ -64,6 +64,13 @@ local function capture(character)
 		end
 		return nil
 	end
+	if type(humanoid.HipHeight) ~= "number" or humanoid.HipHeight ~= humanoid.HipHeight or math.abs(humanoid.HipHeight) == math.huge then
+		if warnedCharacter ~= character then
+			warnedCharacter = character
+			warn(string.format("[Stance] non-finite HipHeight on %s: no stance pose", tostring(character.Name)))
+		end
+		return nil
+	end
 	local baseC0 = {}
 	for key, joint in pairs(joints) do
 		baseC0[key] = joint.C0
