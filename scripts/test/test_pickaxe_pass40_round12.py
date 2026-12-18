@@ -1,4 +1,4 @@
-"""Pass 40 round 12: PhysicalMining.report clears a non-Instance seam"""
+"""Pass 40 round 12: PickaxeJuiceClient.showBannerNow non-string text returns"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -10,14 +10,12 @@ def code_only(text: str) -> str:
 
 class PickaxePass40Round12Test(unittest.TestCase):
     def test_round_12(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/PhysicalMining.luau").read_text(encoding="utf-8"))
-        fn = code[code.index('function PhysicalMining.report'):code.index('return PhysicalMining')]
-        self.assertIn('if typeof(seam) ~= "Instance" then', fn)
-        self.assertIn('seam = nil', fn)
-        self.assertNotEqual(-1, fn.find('if typeof(seam) ~= "Instance" then'), 'if typeof(seam) ~= "Instance" then')
-        self.assertNotEqual(-1, fn.find('seam:GetAttribute("MineStr")'), 'seam:GetAttribute("MineStr")')
-        self.assertLess(fn.find('if typeof(seam) ~= "Instance" then'), fn.find('seam:GetAttribute("MineStr")'), "guard must come before the read")
-
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau").read_text(encoding="utf-8"))
+        fn = code[code.index('local function showBannerNow(text: string)'):code.index('local function showBanner(text: string)')]
+        for s in ['if type(text) ~= "string" then', 'return', 'banner.Text = text']:
+            self.assertIn(s, fn)
+        self.assertLess(fn.index('if type(text) ~= "string" then'), fn.index('banner.Text = text'), "guard must come before the read")
+        self.assertLess(fn.index('return'), fn.index('banner.Text = text'))
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,4 +1,4 @@
-"""Pass 40 round 3: MineLife.loopCritter refuses a non-number raw HG_RootUntil timer"""
+"""Pass 40 round 3: ToolOwn.pickaxeCurrent non-Instance player returns false"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -10,14 +10,12 @@ def code_only(text: str) -> str:
 
 class PickaxePass40Round03Test(unittest.TestCase):
     def test_round_03(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/MineLife.luau").read_text(encoding="utf-8"))
-        fn = code[code.index('local function loopCritter'):code.index('local function startWorm')]
-        self.assertIn('if type(rawRootUntil) ~= "number" and type(rawRootUntil) ~= "string" then', fn)
-        self.assertIn('rawRootUntil = nil', fn)
-        self.assertNotEqual(-1, fn.find('if type(rawRootUntil) ~= "number" and type(rawRootUntil) ~= "string" then'), 'if type(rawRootUntil) ~= "number" and type(rawRootUntil) ~= "string" then')
-        self.assertNotEqual(-1, fn.find('tonumber(rawRootUntil)'), 'tonumber(rawRootUntil)')
-        self.assertLess(fn.find('if type(rawRootUntil) ~= "number" and type(rawRootUntil) ~= "string" then'), fn.find('tonumber(rawRootUntil)'), "guard must come before the read")
-
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/ToolOwn.luau").read_text(encoding="utf-8"))
+        fn = code[code.index('local function pickaxeCurrent(player, id, tool)'):code.index('local function wantedIds(player)')]
+        for s in ['if typeof(player) ~= "Instance" then', 'return false', 'player:GetAttribute("BETA_Pick")']:
+            self.assertIn(s, fn)
+        self.assertLess(fn.index('if typeof(player) ~= "Instance" then'), fn.index('player:GetAttribute("BETA_Pick")'), "guard must come before the read")
+        self.assertLess(fn.index('return false'), fn.index('player:GetAttribute("BETA_Pick")'))
 
 if __name__ == "__main__":
     unittest.main()

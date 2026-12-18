@@ -1,4 +1,4 @@
-"""Pass 40 round 7: OreNodes.letter refuses an empty LETTERS table"""
+"""Pass 40 round 7: PickaxeJuiceClient.rememberCore non-Instance instance is ignored"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -10,14 +10,12 @@ def code_only(text: str) -> str:
 
 class PickaxePass40Round07Test(unittest.TestCase):
     def test_round_07(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/OreNodes.luau").read_text(encoding="utf-8"))
-        fn = code[code.index('function OreNodes.letter'):code.index('function OreNodes.folders')]
-        self.assertIn('if #letters == 0 then', fn)
-        self.assertIn('return "I"', fn)
-        self.assertNotEqual(-1, fn.find('if #letters == 0 then'), 'if #letters == 0 then')
-        self.assertNotEqual(-1, fn.find('math.max(1, n)'), 'math.max(1, n)')
-        self.assertLess(fn.find('if #letters == 0 then'), fn.find('math.max(1, n)'), "guard must come before the read")
-
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau").read_text(encoding="utf-8"))
+        fn = code[code.index('local function rememberCore(inst)'):code.index('for _, inst in ipairs(CollectionService:GetTagged("GemCore"))')]
+        for s in ['if typeof(inst) ~= "Instance" then', 'return', 'inst:IsA("BasePart")']:
+            self.assertIn(s, fn)
+        self.assertLess(fn.index('if typeof(inst) ~= "Instance" then'), fn.index('inst:IsA("BasePart")'), "guard must come before the read")
+        self.assertLess(fn.index('return'), fn.index('inst:IsA("BasePart")'))
 
 if __name__ == "__main__":
     unittest.main()

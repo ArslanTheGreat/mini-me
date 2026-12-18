@@ -21,7 +21,8 @@ class NpcPass11Round14(unittest.TestCase):
             block = code[code.index("local function bindRemote"):code.index("local function watch()")]
             self.assertIn('if boundConnection and type(boundConnection.Disconnect) == "function" then', block, path)
             self.assertIn("boundConnection:Disconnect()", block, path)
-            self.assertIn("boundConnection = event.OnClientEvent:Connect(TalkBox.say)", block, path)
+            self.assertIn("return event.OnClientEvent:Connect(TalkBox.say)", block, path)
+            self.assertIn("boundConnection = connection", block, path)
 
 
 if __name__ == "__main__":

@@ -407,7 +407,7 @@ local function healthOf(player: Player): number
 end
 
 local function hurt(player: Player, amount: number, from: Vector3)
-	-- Pass 40 round 14: a non-Instance player must not be read for a character.
+	-- Pass 39 round 2: a non-Instance player must not be read for a character.
 	if typeof(player) ~= "Instance" then
 		return
 	end
@@ -459,6 +459,10 @@ local function hurt(player: Player, amount: number, from: Vector3)
 end
 
 local function resetVitals(player: Player)
+	-- Pass 40 round 04: a non-Instance player must not be read for SetAttribute.
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	player:SetAttribute("Mine_Health", MAX_HEALTH)
 	player:SetAttribute("Mine_LastHit", 0)
 	lastHit[player] = nil
@@ -604,12 +608,12 @@ local function loopCritter(creature, points: { Vector3 }, speed: number, hover: 
 		local t = 0
 		while creature.model.Parent do
 			local now = os.clock()
+			-- Pass 39 round 3: a non-number, non-string HG_RootUntil must not be passed to tonumber.
 			local rawRootUntil = creature.model:GetAttribute("HG_RootUntil")
-			-- Pass 40 round 03: a non-number, non-string HG_RootUntil must not be passed to tonumber.
 			if type(rawRootUntil) ~= "number" and type(rawRootUntil) ~= "string" then
-				rawRootUntil = nil
+				creature.model:SetAttribute("HG_RootUntil", nil)
 			end
-			local rootUntil = tonumber(rawRootUntil) or 0
+			local rootUntil = tonumber(creature.model:GetAttribute("HG_RootUntil")) or 0
 			-- Pass 35 round 17: a non-number, non-string HG_RootSlowUntil must not be passed to tonumber.
 			local rawSlowUntil = creature.model:GetAttribute("HG_RootSlowUntil")
 			if type(rawSlowUntil) ~= "number" and type(rawSlowUntil) ~= "string" then
@@ -805,8 +809,8 @@ local function swingGap(player: Player): number
 			end
 		end
 		if type(pick) ~= "number" then
+			-- Pass 39 round 4: a non-number, non-string BETA_Pick must not be passed to tonumber.
 			local rawPick = player:GetAttribute("BETA_Pick")
-			-- Pass 40 round 04: a non-number, non-string BETA_Pick must not be passed to tonumber.
 			if type(rawPick) ~= "number" and type(rawPick) ~= "string" then
 				rawPick = nil
 			end
@@ -817,8 +821,8 @@ local function swingGap(player: Player): number
 			pick = 1
 		end
 		local pickIndex = math.clamp(math.floor(pick), 1, #gaps)
+		-- Pass 39 round 5: a non-number, non-string gap entry must not be passed to tonumber.
 		local rawGap = gaps[pickIndex]
-		-- Pass 40 round 05: a non-number, non-string ladder gap must not be passed to tonumber.
 		if type(rawGap) ~= "number" and type(rawGap) ~= "string" then
 			rawGap = nil
 		end
@@ -910,12 +914,12 @@ local function startRemotes()
 		swingAt[player] = now
 		-- Pass 4 round 4: count only swings that pass the cooldown, not taps that were dropped.
 		-- Pass 21 round 16: a corrupted Mine_Swings counter must not error or poison the count.
+		-- Pass 39 round 6: a non-number, non-string Mine_Swings must not be passed to tonumber.
 		local rawSwings = player:GetAttribute("Mine_Swings")
-		-- Pass 40 round 06: a non-number, non-string Mine_Swings must not be passed to tonumber.
 		if type(rawSwings) ~= "number" and type(rawSwings) ~= "string" then
-			rawSwings = nil
+			player:SetAttribute("Mine_Swings", nil)
 		end
-		local swings = tonumber(rawSwings)
+		local swings = tonumber(player:GetAttribute("Mine_Swings"))
 		if not swings or swings ~= swings or swings < 0 or math.abs(swings) == math.huge then
 			swings = 0
 		end

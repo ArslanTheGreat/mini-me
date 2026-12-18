@@ -18,8 +18,9 @@ class NpcPass10Round06(unittest.TestCase):
         for path in (H.BETA / "server" / "TownFolk.luau", H.MAP / "Server" / "TownFolk.luau"):
             code = H.code_only(H.text(path))
             block = code[code.index("local function nearestDoorway"):code.index("local function clearOfDoors")]
-            self.assertIn("if d and d.Parent and d.Position then", block, path)
-            self.assertIn("local here = d.Position", block, path)
+            self.assertIn("if d and d.Parent then", block, path)
+            self.assertIn("local okPos, here = pcall(function()", block, path)
+            self.assertIn("return d.Position", block, path)
             self.assertIn("finite(here.X) and finite(here.Y) and finite(here.Z)", block, path)
             self.assertIn('if type(px) == "number" and type(pz) == "number" and finite(px) and finite(pz) then', block, path)
             self.assertNotIn("local dist = (d.Position - pos).Magnitude", block, path)

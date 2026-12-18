@@ -896,6 +896,10 @@ local function shake(heavy: boolean)
 		return
 	end
 	local character = state.character
+	-- Pass 39 round 20: a non-Instance shake character must not be walked for a Humanoid.
+	if character and typeof(character) ~= "Instance" then
+		character = nil
+	end
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then
 		return
@@ -955,6 +959,10 @@ local function flash(at: Vector3, colour: Color3)
 	if not Juice.on("flash") then
 		return
 	end
+	-- Pass 39 round 17: a non-Vector3 flash origin must not reach CFrame.new.
+	if typeof(at) ~= "Vector3" then
+		return
+	end
 	-- Pass 34 round 04: a non-number, non-string flashSeconds must not be passed to tonumber.
 	local rawFlashSeconds = rawget(CONFIG, "flashSeconds")
 	if type(rawFlashSeconds) ~= "number" and type(rawFlashSeconds) ~= "string" then
@@ -1002,6 +1010,10 @@ end
 
 local function chips(at: Vector3, colour: Color3)
 	if not Juice.on("chips") then
+		return
+	end
+	-- Pass 39 round 18: a non-Vector3 chip origin must not reach CFrame.new.
+	if typeof(at) ~= "Vector3" then
 		return
 	end
 	local made = ensurePool()
@@ -1178,6 +1190,10 @@ local function floatNumber(at: Vector3, points: number, critical: boolean)
 	if not Juice.on("numbers") then
 		return
 	end
+	-- Pass 39 round 19: a non-Vector3 number origin must not reach CFrame.new.
+	if typeof(at) ~= "Vector3" then
+		return
+	end
 	local made = ensurePool()
 	made.nextNumber = made.nextNumber % #made.numbers + 1
 	local slot = made.numbers[made.nextNumber]
@@ -1330,6 +1346,10 @@ clearBanner = function()
 end
 
 local function showBannerNow(text: string)
+	-- Pass 40 round 12: a non-string banner text must not reach the label.
+	if type(text) ~= "string" then
+		return
+	end
 	local token = bannerToken
 	bannerBusy = true
 	banner.Text = text
@@ -1387,6 +1407,10 @@ end
 -- only that short list and never the whole workspace tree.
 local taggedCores = {}
 local function rememberCore(inst)
+	-- Pass 40 round 07: a non-Instance instance must not call IsA.
+	if typeof(inst) ~= "Instance" then
+		return
+	end
 	if inst and inst:IsA("BasePart") and inst.Name == "GemCore" then
 		taggedCores[inst] = true
 	end
@@ -1400,6 +1424,10 @@ CollectionService:GetInstanceRemovedSignal("GemCore"):Connect(function(inst)
 end)
 
 local function coreNear(at: Vector3)
+	-- Pass 40 round 10: a non-Vector3 hit position must not be subtracted from core points.
+	if typeof(at) ~= "Vector3" then
+		return nil
+	end
 	local best, bestDistance = nil, 6
 	for inst in pairs(taggedCores) do
 		if not inst.Parent then

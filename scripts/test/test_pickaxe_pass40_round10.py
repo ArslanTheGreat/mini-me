@@ -1,4 +1,4 @@
-"""Pass 40 round 10: PhysicalMining.pickaxeInHand refuses a non-Instance character"""
+"""Pass 40 round 10: PickaxeJuiceClient.coreNear non-Vector3 at returns nil"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -10,14 +10,12 @@ def code_only(text: str) -> str:
 
 class PickaxePass40Round10Test(unittest.TestCase):
     def test_round_10(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/PhysicalMining.luau").read_text(encoding="utf-8"))
-        fn = code[code.index('local function pickaxeInHand'):code.index('local function ladderModule')]
-        self.assertIn('if typeof(char) ~= "Instance" then', fn)
-        self.assertIn('return nil', fn)
-        self.assertNotEqual(-1, fn.find('if typeof(char) ~= "Instance" then'), 'if typeof(char) ~= "Instance" then')
-        self.assertNotEqual(-1, fn.find('char:GetChildren()'), 'char:GetChildren()')
-        self.assertLess(fn.find('if typeof(char) ~= "Instance" then'), fn.find('char:GetChildren()'), "guard must come before the read")
-
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau").read_text(encoding="utf-8"))
+        fn = code[code.index('local function coreNear(at: Vector3)'):code.index('local function onCorePop(at, _rank)')]
+        for s in ['if typeof(at) ~= "Vector3" then', 'return nil', '(inst.Position - at).Magnitude']:
+            self.assertIn(s, fn)
+        self.assertLess(fn.index('if typeof(at) ~= "Vector3" then'), fn.index('(inst.Position - at).Magnitude'), "guard must come before the read")
+        self.assertLess(fn.index('return nil'), fn.index('(inst.Position - at).Magnitude'))
 
 if __name__ == "__main__":
     unittest.main()

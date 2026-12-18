@@ -41,6 +41,14 @@ end
 -- the name a tool of this id has when it is correct. The pickaxe carries the display name from the tier
 -- table, because that name is what the player reads on screen; identity is the ToolId attribute, not a key.
 local function toolName(id, player)
+	-- Pass 40 round 02: a non-string tool id must not reach the name join.
+	if type(id) ~= "string" then
+		return "HG_Tool_"
+	end
+	-- Pass 40 round 01: a non-Instance player must not be read for BETA_Pick.
+	if typeof(player) ~= "Instance" then
+		player = nil
+	end
 	if id == "pickaxe" then
 		return PickaxeTiers.forPick(player and player:GetAttribute("BETA_Pick")).name
 	end
@@ -69,6 +77,10 @@ end
 
 -- a pickaxe is current only when its tier, name, borrowed template and handle kind all match the ladder
 local function pickaxeCurrent(player, id, tool)
+	-- Pass 40 round 03: a non-Instance player must not be read for BETA_Pick.
+	if typeof(player) ~= "Instance" then
+		return false
+	end
 	-- Pass 40 round 17: a non-Instance tool must not be read for its name or attributes.
 	if typeof(tool) ~= "Instance" then
 		return false
@@ -435,6 +447,10 @@ function ToolOwn.equip(player, id): string
 	-- Pass 38 round 14: a non-Instance player must not be read for a character.
 	if typeof(player) ~= "Instance" then
 		return "no player"
+	end
+	-- Pass 39 round 13: a non-string tool id must not be compared or used as a key.
+	if type(id) ~= "string" then
+		return "no tool"
 	end
 	-- Pass 6 round 18: a hostile client cannot overlap two Equip calls on one player.
 	if equipBusy[player] then

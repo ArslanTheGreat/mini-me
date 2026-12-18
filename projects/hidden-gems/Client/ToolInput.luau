@@ -68,6 +68,10 @@ end
 local lastUse: { [string]: number } = {}
 
 local function ready(id: string, tool: Tool): boolean
+	-- Pass 40 round 14: a non-string tool id must not be used as a table key.
+	if type(id) ~= "string" then
+		return false
+	end
 	local now = os.clock()
 	local last = lastUse[id] or -100
 	if now - last < cooldownOf(tool) then

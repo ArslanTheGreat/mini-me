@@ -53,7 +53,14 @@ local quietClose = false
 
 local function humanoid()
 	local character = player.Character
-	return character and character:FindFirstChildOfClass("Humanoid") or nil
+	if not character then
+		return nil
+	end
+	-- Pass 14 round 14: a malformed character value is ignored before FindFirstChildOfClass.
+	local okChar, hum = pcall(function()
+		return character:FindFirstChildOfClass("Humanoid")
+	end)
+	return if okChar then hum else nil
 end
 
 local function finiteNumber(value, fallback: number): number
@@ -371,6 +378,17 @@ end)
 -- the bag key does when a player presses it while talking.
 local panels = { "HG_Bag", "HG_Gems", "HG_Shop" }
 
+local function tallEnough(gui): boolean
+	if not gui then
+		return false
+	end
+	-- Pass 14 round 12: read a GuiObject height inside pcall before comparing it.
+	local okSize, sy = pcall(function()
+		return gui.AbsoluteSize.Y
+	end)
+	return okSize and type(sy) == "number" and sy == sy and math.abs(sy) ~= math.huge and sy > 200
+end
+
 local function panelOpen(): boolean
 	local edge = playerGui:GetAttribute("EdgeMenu")
 	if type(edge) == "string" and edge ~= "" then
@@ -380,7 +398,7 @@ local function panelOpen(): boolean
 	if snipe then
 		for _, name in ipairs({ "HG_Guidebook", "HG_Gemkin", "HG_Settings" }) do
 			local frame = snipe:FindFirstChild(name, true)
-			if frame and frame:IsA("GuiObject") and frame.Visible and frame.AbsoluteSize.Y > 200 then
+			if frame and frame:IsA("GuiObject") and frame.Visible and tallEnough(frame) then
 				return true
 			end
 		end
@@ -389,7 +407,7 @@ local function panelOpen(): boolean
 		local gui = playerGui:FindFirstChild(name)
 		if gui and gui:IsA("ScreenGui") then
 			for _, child in ipairs(gui:GetDescendants()) do
-				if child:IsA("GuiObject") and child.Visible and child.AbsoluteSize.Y > 200 then
+				if child:IsA("GuiObject") and child.Visible and tallEnough(child) then
 					return true
 				end
 			end
@@ -416,7 +434,13 @@ local function bindRemote(event)
 	if okRemote and isRemote then
 		-- Pass 13 round 7: only a validated RemoteEvent becomes the live talk remote.
 		remote = event
-		boundConnection = event.OnClientEvent:Connect(TalkBox.say)
+		-- Pass 14 round 13: a bad OnClientEvent connect cannot error the bind.
+		local okConnect, connection = pcall(function()
+			return event.OnClientEvent:Connect(TalkBox.say)
+		end)
+		if okConnect then
+			boundConnection = connection
+		end
 	end
 end
 

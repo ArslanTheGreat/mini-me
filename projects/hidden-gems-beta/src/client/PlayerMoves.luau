@@ -210,6 +210,7 @@ local function flatUnit(vx, vz)
 end
 
 local function probeVault(hum, root, character)
+	if typeof(hum) ~= "Instance" or typeof(root) ~= "Instance" or typeof(character) ~= "Instance" then return nil end
 	local V = Parkour.CFG.vault
 	local function finiteNumber(n)
 		return type(n) == "number" and n == n and math.abs(n) ~= math.huge
@@ -456,6 +457,7 @@ end
 -- ITEM 5: the wall probe for climb. It returns plain numbers only, so Parkour can stay rules-only. The ray
 -- runs forward from chest height at most `reach` 3.0 studs; the top is the hit part's box top above the feet.
 local function probeClimbWall(hum, root, character)
+	if typeof(hum) ~= "Instance" or typeof(root) ~= "Instance" or typeof(character) ~= "Instance" then return nil end
 	local function finiteNumber(n)
 		return type(n) == "number" and n == n and math.abs(n) ~= math.huge
 	end
@@ -524,6 +526,7 @@ end
 
 local function writeParkour(character, plan)
 	if type(plan) ~= "table" then return end
+	local mode = if type(plan.mode) == "string" then plan.mode else "ground" end
 	local stance = plan.stance; if stance ~= "stand" and stance ~= "crouch" and stance ~= "prone" then stance = "stand" end
 	if lastStance ~= stance then
 		lastStance = stance
@@ -550,7 +553,7 @@ local function writeParkour(character, plan)
 		lastStanceStamina = staminaScale
 		player:SetAttribute("HG_StanceStamina", staminaScale)
 	end
-	local climbing = plan.mode == "climb" or plan.mode == "mantle"
+	local climbing = mode == "climb" or mode == "mantle"
 	if lastClimb ~= climbing then
 		lastClimb = climbing
 		player:SetAttribute("HG_Climb", climbing)
@@ -558,7 +561,7 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_Climb", climbing)
 		end
 	end
-	local phase = plan.climbPhase or "none"
+	local phase = plan.climbPhase or "none"; if type(phase) ~= "string" then phase = "none" end
 	if lastClimbPhase ~= phase then
 		lastClimbPhase = phase
 		player:SetAttribute("HG_ClimbPhase", phase)
@@ -568,7 +571,7 @@ local function writeParkour(character, plan)
 		lastClimbTop = top
 		player:SetAttribute("HG_ClimbTop", top)
 	end
-	local vaulting = plan.mode == "vault"
+	local vaulting = mode == "vault"
 	if lastVault ~= vaulting then
 		lastVault = vaulting
 		player:SetAttribute("HG_Vault", vaulting)
@@ -586,9 +589,9 @@ local function writeParkour(character, plan)
 		lastVaultSpeed = vaultSpeed
 		player:SetAttribute("HG_VaultSpeed", vaultSpeed)
 	end
-	if lastParkourMode ~= plan.mode then
-		lastParkourMode = plan.mode
-		player:SetAttribute("HG_ParkourMode", plan.mode)
+	if lastParkourMode ~= mode then
+		lastParkourMode = mode
+		player:SetAttribute("HG_ParkourMode", mode)
 	end
 end
 

@@ -209,9 +209,9 @@ local function pickaxeInHand(player: Player): Tool?
 		return nil
 	end
 	local char = player.Character
-	-- Pass 40 round 10: a non-Instance character must not be walked for tools.
-	if typeof(char) ~= "Instance" then
-		return nil
+	-- Pass 39 round 7: a non-Instance character must not be walked for tools.
+	if char and typeof(char) ~= "Instance" then
+		char = nil
 	end
 	if not char then
 		return nil
@@ -1048,6 +1048,10 @@ local function nearestSeam(player: Player, dir: Vector3): (Model?, number, strin
 	if typeof(player) ~= "Instance" then
 		return nil, 0, "no player", nil
 	end
+	-- Pass 40 round 05: a non-Vector3 aim must not be used for Dot.
+	if typeof(dir) ~= "Vector3" then
+		return nil, 0, "no aim", nil
+	end
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then return nil, 0, "no character to swing from", nil end
@@ -1142,6 +1146,10 @@ local function oreModule()
 	return oreModuleCache or nil
 end
 local function oreNodeNear(player: Player, dir: Vector3): (Model?, Vector3?)
+	-- Pass 40 round 06: a non-Instance player must not be read for a character.
+	if typeof(player) ~= "Instance" then
+		return nil, nil
+	end
 	local folder = oreFolder()
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
@@ -1300,12 +1308,12 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		return refuse(player, string.format("%s (aim %.2f,%.2f,%.2f)", why, aim.X, aim.Y, aim.Z))
 	end
 	-- The only seam refusal is the tier requirement: a seam that needs a pick level the player has not got.
-	local rawNeed = seam:GetAttribute("Pick")
-	-- Pass 40 round 01: a non-number, non-string Pick attribute must not be passed to tonumber.
-	if type(rawNeed) ~= "number" and type(rawNeed) ~= "string" then
-		rawNeed = nil
+	-- Pass 39 round 8: a non-number, non-string Pick attribute must not be passed to tonumber.
+	local rawPick = seam:GetAttribute("Pick")
+	if type(rawPick) ~= "number" and type(rawPick) ~= "string" then
+		seam:SetAttribute("Pick", nil)
 	end
-	local need = tonumber(rawNeed) or 1
+	local need = tonumber(seam:GetAttribute("Pick")) or 1
 	-- Pass 6 round 20: a NaN or negative Pick requirement must fall back to 1.
 	if type(need) ~= "number" or not (need >= 1) then
 		need = 1
@@ -1655,19 +1663,19 @@ function PhysicalMining.hitsByTier()
 end
 
 function PhysicalMining.report(seam: Model?): string
-	-- Pass 40 round 12: a non-Instance seam must not be read for attributes.
-	if typeof(seam) ~= "Instance" then
+	-- Pass 39 round 10: a non-Instance seam must not be read for attributes or its name.
+	if seam and typeof(seam) ~= "Instance" then
 		seam = nil
 	end
 	if seam then
 		local hits = seam:GetAttribute("MineStr") or 0
 		local needed = seam:GetAttribute("Hits") or 4
+		-- Pass 39 round 9: a non-number, non-string Stage attribute must not be passed to tonumber.
 		local rawStage = seam:GetAttribute("Stage")
-		-- Pass 40 round 02: a non-number, non-string Stage attribute must not be passed to tonumber.
 		if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
-			rawStage = nil
+			seam:SetAttribute("Stage", nil)
 		end
-		local stage = tonumber(rawStage) or 0
+		local stage = tonumber(seam:GetAttribute("Stage")) or 0
 		-- Pass 22 round 11: a NaN or infinite Stage must not become a NaN table index.
 		if stage ~= stage or math.abs(stage) == math.huge then
 			stage = 0

@@ -1,4 +1,4 @@
-"""Pass 40 round 5: MineLife.swingGap refuses a non-number ladder gap entry"""
+"""Pass 40 round 5: PhysicalMining.nearestSeam non-Vector3 dir returns no aim"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -10,14 +10,12 @@ def code_only(text: str) -> str:
 
 class PickaxePass40Round05Test(unittest.TestCase):
     def test_round_05(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/MineLife.luau").read_text(encoding="utf-8"))
-        fn = code[code.index('local function swingGap'):code.index('local function startRemotes')]
-        self.assertIn('if type(rawGap) ~= "number" and type(rawGap) ~= "string" then', fn)
-        self.assertIn('rawGap = nil', fn)
-        self.assertNotEqual(-1, fn.find('if type(rawGap) ~= "number" and type(rawGap) ~= "string" then'), 'if type(rawGap) ~= "number" and type(rawGap) ~= "string" then')
-        self.assertNotEqual(-1, fn.find('tonumber(rawGap)'), 'tonumber(rawGap)')
-        self.assertLess(fn.find('if type(rawGap) ~= "number" and type(rawGap) ~= "string" then'), fn.find('tonumber(rawGap)'), "guard must come before the read")
-
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/PhysicalMining.luau").read_text(encoding="utf-8"))
+        fn = code[code.index('local function nearestSeam(player: Player, dir: Vector3)'):code.index('local function refuse(player: Player, why: string)')]
+        for s in ['if typeof(dir) ~= "Vector3" then', 'return nil, 0, "no aim", nil', 'delta.Unit:Dot(dir)']:
+            self.assertIn(s, fn)
+        self.assertLess(fn.index('if typeof(dir) ~= "Vector3" then'), fn.index('delta.Unit:Dot(dir)'), "guard must come before the read")
+        self.assertLess(fn.index('return nil, 0, "no aim", nil'), fn.index('delta.Unit:Dot(dir)'))
 
 if __name__ == "__main__":
     unittest.main()

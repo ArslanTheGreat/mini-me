@@ -1,4 +1,4 @@
-"""Pass 40 round 2: PhysicalMining.report refuses a non-number raw Stage attribute"""
+"""Pass 40 round 2: ToolOwn.toolName non-string id returns a safe prefix"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -10,14 +10,12 @@ def code_only(text: str) -> str:
 
 class PickaxePass40Round02Test(unittest.TestCase):
     def test_round_02(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/PhysicalMining.luau").read_text(encoding="utf-8"))
-        fn = code[code.index('function PhysicalMining.report'):code.index('return PhysicalMining')]
-        self.assertIn('if type(rawStage) ~= "number" and type(rawStage) ~= "string" then', fn)
-        self.assertIn('rawStage = nil', fn)
-        self.assertNotEqual(-1, fn.find('if type(rawStage) ~= "number" and type(rawStage) ~= "string" then'), 'if type(rawStage) ~= "number" and type(rawStage) ~= "string" then')
-        self.assertNotEqual(-1, fn.find('tonumber(rawStage)'), 'tonumber(rawStage)')
-        self.assertLess(fn.find('if type(rawStage) ~= "number" and type(rawStage) ~= "string" then'), fn.find('tonumber(rawStage)'), "guard must come before the read")
-
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/ToolOwn.luau").read_text(encoding="utf-8"))
+        fn = code[code.index('local function toolName(id, player)'):code.index('local function pickaxeRecord(tier)')]
+        for s in ['if type(id) ~= "string" then', 'return "HG_Tool_"', 'if id == "pickaxe" then']:
+            self.assertIn(s, fn)
+        self.assertLess(fn.index('if type(id) ~= "string" then'), fn.index('if id == "pickaxe" then'), "guard must come before the read")
+        self.assertLess(fn.index('return "HG_Tool_"'), fn.index('if id == "pickaxe" then'))
 
 if __name__ == "__main__":
     unittest.main()

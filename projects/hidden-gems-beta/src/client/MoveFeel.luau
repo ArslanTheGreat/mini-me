@@ -96,6 +96,7 @@ function MoveFeel.targetRoll()
 end
 
 local function clipPitch(joint, sign)
+	if typeof(joint) ~= "Instance" then return 0 end
 	if not joint or not joint:IsA("Motor6D") then
 		return 0
 	end
@@ -126,9 +127,7 @@ local function r6Shoulders(character)
 end
 
 local function publishArms(character, weight, clipLeft, clipRight, extraLeft, extraRight)
-	if not character then
-		return
-	end
+	if typeof(character) ~= "Instance" then return end
 	local function finiteValue(v)
 		if type(v) ~= "number" or v ~= v or math.abs(v) == math.huge then
 			return 0

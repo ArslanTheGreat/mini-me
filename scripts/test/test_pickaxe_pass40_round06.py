@@ -1,4 +1,4 @@
-"""Pass 40 round 6: MineLife swing listener refuses a non-number raw Mine_Swings attribute"""
+"""Pass 40 round 6: PhysicalMining.oreNodeNear non-Instance player returns nil"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -10,14 +10,12 @@ def code_only(text: str) -> str:
 
 class PickaxePass40Round06Test(unittest.TestCase):
     def test_round_06(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/MineLife.luau").read_text(encoding="utf-8"))
-        fn = code[code.index('swing.OnServerEvent:Connect(function(player, dir)'):code.index('local function startBatBites')]
-        self.assertIn('if type(rawSwings) ~= "number" and type(rawSwings) ~= "string" then', fn)
-        self.assertIn('rawSwings = nil', fn)
-        self.assertNotEqual(-1, fn.find('if type(rawSwings) ~= "number" and type(rawSwings) ~= "string" then'), 'if type(rawSwings) ~= "number" and type(rawSwings) ~= "string" then')
-        self.assertNotEqual(-1, fn.find('tonumber(rawSwings)'), 'tonumber(rawSwings)')
-        self.assertLess(fn.find('if type(rawSwings) ~= "number" and type(rawSwings) ~= "string" then'), fn.find('tonumber(rawSwings)'), "guard must come before the read")
-
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/PhysicalMining.luau").read_text(encoding="utf-8"))
+        fn = code[code.index('local function oreNodeNear(player: Player, dir: Vector3)'):code.index('function PhysicalMining.strike(player: Player, dir: Vector3?)')]
+        for s in ['if typeof(player) ~= "Instance" then', 'return nil, nil', 'local ch = player.Character']:
+            self.assertIn(s, fn)
+        self.assertLess(fn.index('if typeof(player) ~= "Instance" then'), fn.index('local ch = player.Character'), "guard must come before the read")
+        self.assertLess(fn.index('return nil, nil'), fn.index('local ch = player.Character'))
 
 if __name__ == "__main__":
     unittest.main()

@@ -164,8 +164,7 @@ class ForgeHitSourceTest(unittest.TestCase):
         self.assertIn("if not PickaxeHit.powerMeets(tierPick, need) then", self.mining)
         # Refusal text and the existing pick-level source are unchanged.
         self.assertIn('local line = string.format("This seam needs a %s.", Config.picks[need] or "better pick")', self.mining)
-        self.assertIn('local rawNeed = seam:GetAttribute("Pick")', self.mining)
-        self.assertIn('local need = tonumber(rawNeed) or 1', self.mining)
+        self.assertIn('local need = tonumber(seam:GetAttribute("Pick")) or 1', self.mining)
         self.assertIn("local tierPick = math.max(1, math.floor(pick))", self.mining)
         # No new stat or balance number is added by the hit module.
         self.assertIn("PickaxeHit.REACH = 13", self.hit)
