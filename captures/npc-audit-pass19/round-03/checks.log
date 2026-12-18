@@ -1,0 +1,8 @@
+AFTER FIX:
+test_blink_eye_size_write_pcall (scripts.test.test_npc_pass19_round03.NpcPass19Round03.test_blink_eye_size_write_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0

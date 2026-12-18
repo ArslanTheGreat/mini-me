@@ -1,0 +1,8 @@
+AFTER FIX:
+test_in_town_folk_parent_pcall (scripts.test.test_npc_pass19_round09.NpcPass19Round09.test_in_town_folk_parent_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0

@@ -136,6 +136,129 @@ Pass 12 is free on main after pass 11 closed at `docs/CARD-AUDIT-PASS11.md`; no 
 
 Pass 12 is free on main after pass 11 closed at `docs/CARD-AUDIT-PASS11.md`; no pass 12 card work exists on main or on any branch. 20 fresh rounds start now on the card itself (card face, description page, binder mounts, detail panel, reveal and card back) in `projects/hidden-gems-beta` plus byte-identical map copies where shared, each with a test failing first, a real fix, a passing focused test, proof under `captures/card-audit-pass12/round-01..20`, a `card look pass 12` ledger row and a Central-time `FROM: BUCK` heading. Master's look rules kept: subtle rarity cues, no gold/purple/rainbow frames or halos, feminine card art left alone, no tween or animated finish, one 8 px frame shape, BuilderSans fonts only, neutral stone colours, one `TextScaled = true` in CardArt, no placeholder or clipped text; companion card stays hidden by default with B. No map, movement, pickaxe, HUD, lighting or NPC file touched; Boofy's 13 read-only files, `Pickaxe.luau`, `SAVE-LOCK.md`, saves and publish untouched; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-18 02:20 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 close (TEST ONLY)**
+
+- Pass 19 was already open on newest main (round 1 `419d07b67`/`690b52169`); this run continued it and closed rounds 2-20 in `People`, `NpcTalk`, `TalkBox` and `DeepWell` (byte-identical map copies). Fix commit `b37155b1c`; proofs `captures/npc-audit-pass19/round-01..20`; 20 `npc pass 19` TEST ONLY ledger rows; doc `docs/NPC-AUDIT-PASS19.md`; three own-lane pins updated (`test_npc_pass18_round17`, `test_npc_pass12_round08`, `test_npc_pass7_round14`).
+- Tests: failing-first `Ran 20 tests FAILED (failures=19)`; focused pass 19 `Ran 20 tests OK`; all NPC pass 1-19 `Ran 387 tests OK (skipped=129)`; related 19 OK (skipped=10); `QUEUE OK`; proof ledger `PLAY FRAME: 0; PC ONLY: 4; TEST ONLY: 3454 after rebase with newest main`. 20 NPC passes complete on the repo side; next free NPC pass is 20.
+- TEST ONLY, 0 Studio Play frames; real Studio Play proof on TahaLaptop owed (one real proof is enough); no save, no publish; `SAVE-LOCK.md` read only; R6 stock body only, joint `C0` only, never `Right Shoulder.Transform`, no R15; HUD, lighting, movement, pickaxe, map, Boofy read-only and protected `Pickaxe.luau` files untouched; count mirror and 2 world stale pins left to owners.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 20: DeepWell.pulse delayed light restore guards the Brightness write inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round20.py` failed first then passed; Test failed first then passed; BETA fix: wrap the delayed item.Brightness restore inside pcall while keeping the parent check. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-20/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 19: DeepWell.pulse guards the beam IsA check inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round19.py` failed first then passed; Test failed first then passed; BETA fix: call beam:IsA inside pcall before bumping the beam. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-19/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 18: DeepWell.pulse bump helper guards the part IsA check inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round18.py` failed first then passed; Test failed first then passed; BETA fix: call part:IsA inside pcall in the bump helper. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-18/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 17: TalkBox.say guards the row text writes inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round17.py` failed first then passed; Test failed first then passed; BETA fix: wrap each row text write inside pcall. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-17/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 16: TalkBox.panelOpen guards the snipe frame lookup inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round16.py` failed first then passed; Test failed first then passed; BETA fix: wrap snipe:FindFirstChild(name, true) inside pcall and skip on failure. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-16/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 15: TalkBox.humanoid reads player.Character inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round15.py` failed first then passed; Test failed first then passed; BETA fix: read player.Character inside pcall and return nil when the read fails. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-15/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 14: TalkBox.giveWalkBack reads the WalkSpeed for TalkWalk inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round14.py` failed first then passed; Test failed first then passed; BETA fix: read hum.WalkSpeed inside pcall for the TalkWalk attribute and use -1 on a failed read. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-14/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 13: NpcTalk triggered handler guards the said line write inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round13.py` failed first then passed; Test failed first then passed; BETA fix: wrap the said.Value line write inside pcall. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-13/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 12: NpcTalk.start guards the prompt Triggered connect inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round12.py` failed first then passed; Test failed first then passed; BETA fix: wrap the prompt Triggered connect inside pcall and mark wired only on success. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-12/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 11: NpcTalk.start guards the OnServerEvent connect inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round11.py` failed first then passed; Test failed first then passed; BETA fix: wrap the OnServerEvent connect inside pcall and store remote state only on success. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-11/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 10: NpcTalk.isPerson guards the DeepWellGirls parent reads inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round10.py` failed first then passed; Test failed first then passed; BETA fix: read the start parent and each parent Name and Parent inside pcall and keep the girls skip. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-10/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 09: NpcTalk.inTownFolk guards the parent Name and Parent reads inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round09.py` failed first then passed; Test failed first then passed; BETA fix: read model parent and each parent Name and Parent inside pcall and fail closed. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-09/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 08: NpcTalk.nameFor reads the humanoid DisplayName inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round08.py` failed first then passed; Test failed first then passed; BETA fix: read humanoid.DisplayName inside pcall and fall back to empty. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-08/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 07: NpcTalk triggered handler guards the oldSaid IsA check inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round07.py` failed first then passed; Test failed first then passed; BETA fix: call oldSaid:IsA inside pcall and clear only a validated StringValue. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-07/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 06: People heartbeat reads the HG_TalkHold attribute inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round06.py` failed first then passed; Test failed first then passed; BETA fix: read HG_TalkHold inside pcall and treat a failed read as no hold. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-06/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 05: People.turnBody guards the root CFrame read and Lerp write inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round05.py` failed first then passed; Test failed first then passed; BETA fix: wrap the root.CFrame Lerp read and write inside pcall. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-05/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 04: People.turnBody guards the root Parent read inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round04.py` failed first then passed; Test failed first then passed; BETA fix: read root.Parent inside pcall and return when the read fails. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-04/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 03: People.blinkEyes guards the eye size write inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round03.py` failed first then passed; Test failed first then passed; BETA fix: wrap the eye.frame.Size write inside pcall. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-03/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 02: People.animateIdle reads the root Position inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round02.py` failed first then passed; Test failed first then passed; BETA fix: read entry.root.Position inside pcall and keep the idle yaw when the read fails. Map copy byte-identical; commit `b37155b1c`. Proof `captures/npc-audit-pass19/round-02/`. 0 Studio Play frames; passes 1-18 untouched.
+
+
 ### [2026-12-18 02:01 CST] FROM: BUCK
 
 **claim holds; map audit pass 34 claimed: 20 fresh map rounds (TEST ONLY)**

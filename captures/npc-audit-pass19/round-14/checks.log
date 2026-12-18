@@ -1,0 +1,8 @@
+AFTER FIX:
+test_give_walk_back_talk_walk_pcall (scripts.test.test_npc_pass19_round14.NpcPass19Round14.test_give_walk_back_talk_walk_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0

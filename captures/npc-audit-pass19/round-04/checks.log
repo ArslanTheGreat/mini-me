@@ -1,0 +1,8 @@
+AFTER FIX:
+test_turn_body_root_parent_pcall (scripts.test.test_npc_pass19_round04.NpcPass19Round04.test_turn_body_root_parent_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0

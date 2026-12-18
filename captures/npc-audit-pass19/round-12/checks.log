@@ -1,0 +1,8 @@
+AFTER FIX:
+test_prompt_triggered_connect_pcall (scripts.test.test_npc_pass19_round12.NpcPass19Round12.test_prompt_triggered_connect_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+exit=0
