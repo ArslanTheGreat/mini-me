@@ -1,3 +1,129 @@
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 close: 20 TEST ONLY rounds, proofs, ledger, doc and handoff**
+
+Pass 50 was free on newest main after pass 49 closed at `0f2e3cf7d`; no pass was overwritten. 20 fresh rounds in `PickaxeClip`, `PickaxeSwing`, `PickaxeJuice`, `PickaxeJuiceClient`, `PickaxeClient`, `ToolOwn`, `PhysicalMining`, `Seams` and `Tools`; fix commit `358d53af6`; proofs `captures/pickaxe-audit-pass50/round-01..20`; doc Pass 50 and 20 ledger rows. Focused pass 50 20 OK; focused pickaxe 1345 tests OK (skipped=211); stale pins 29 tests OK; BETA and map copies byte-identical with cmp; TEST ONLY, 0 Studio Play frames, no save, no publish. Real Studio Play on TahaLaptop against clip 8860 and Master's MP4 still owed; R6 rows 7 and 10 stay OPEN; protected Pickaxe.luau untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 01: PickaxeClip.patternStep refuses malformed totalFrames (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round01.py failed first then passed; BETA fix: patternStep now clears activeStage and elapsed and returns end, 0, fromStage before the divide when row.totalFrames is not a positive finite number. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 02: PickaxeJuiceClient.ensurePool refuses a non-table CONFIG (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round02.py failed first then passed; BETA fix: ensurePool now replaces a non-table CONFIG with an empty table before reading pool counts and flash settings. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 03: PickaxeJuiceClient.clearLook refuses a non-table CONFIG (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round03.py failed first then passed; BETA fix: clearLook now replaces a non-table CONFIG with an empty table before sanitizing the slash shape. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 04: PickaxeJuiceClient.onImpact refuses a non-table CONFIG (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round04.py failed first then passed; BETA fix: onImpact now returns before the enabled check when CONFIG is not a table. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 05: PickaxeSwing.holdTime refuses malformed PickaxeClip.LENGTH (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round05.py failed first then passed; BETA fix: holdTime now resets malformed PickaxeClip.LENGTH to 20 / 30 before the math.min clamp. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 06: PickaxeSwing PreSimulation refuses malformed FPS (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round06.py failed first then passed; BETA fix: PreSimulation now resets malformed PickaxeClip.FPS to 30 before the contact comparison. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 07: PickaxeSwing PreSimulation refuses malformed LENGTH (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round07.py failed first then passed; BETA fix: PreSimulation now resets malformed PickaxeClip.LENGTH to 20 / 30 before the end comparison. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 08: PickaxeSwing.length refuses malformed LENGTH (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round08.py failed first then passed; BETA fix: PickaxeSwing.length now resets malformed PickaxeClip.LENGTH to 20 / 30 before returning it. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 09: ToolOwn.wantedIds refuses a non-table Tools.IDS (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round09.py failed first then passed; BETA fix: wantedIds now resets a non-table Tools.IDS to an empty table before the HG_Tools scan. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 10: ToolOwn.start refuses a non-table Tools.IDS at startup print (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round10.py failed first then passed; BETA fix: ToolOwn.start now resets a non-table Tools.IDS to an empty table before the ready print. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 11: PickaxeClient.tierNow refuses malformed PickaxeTiers.MAX_TIER (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round11.py failed first then passed; BETA fix: tierNow now resets malformed PickaxeTiers.MAX_TIER to 8 before math.clamp. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 12: PhysicalMining.seamFolders refuses a missing or non-function Seams.folders (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round12.py failed first then passed; BETA fix: seamFolders now captures the Seams module and returns an empty list unless Seams.folders is a function. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 13: PhysicalMining.nearestSeam refuses a non-Instance folder entry (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round13.py failed first then passed; BETA fix: nearestSeam now skips a non-Instance folder entry with continue before GetChildren. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 14: PhysicalMining.strike refuses a non-table Config in the refusal line (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round14.py failed first then passed; BETA fix: The refusal block now resets a non-table Config to an empty table before reading picks. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 15: PhysicalMining.strike refuses a non-table Config.picks (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round15.py failed first then passed; BETA fix: The refusal block now resets a non-table Config.picks to an empty table before reading the pick name. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 16: Seams.closestOnBox refuses a non-finite point (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round16.py failed first then passed; BETA fix: closestOnBox now returns Vector3.zero before the transform when any at component is NaN or infinite. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 17: Tools.triangles refuses a non-table shape.tiers (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round17.py failed first then passed; BETA fix: Tools.triangles now returns 0 before indexing when shape.tiers is not a table. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 18: PickaxeJuice.windowFrames refuses a zero fallback end frame (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round18.py failed first then passed; BETA fix: windowFrames now replaces a zero fallback endFrame with 12 before the final finite validation. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 19: PickaxeJuice.stageFeel refuses a malformed feel row (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round19.py failed first then passed; BETA fix: stageFeel now returns nil before the return when the selected STAGE_FEEL row is not a table. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
+### [2026-12-18 01:30 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 round 20: PickaxeJuice.swingFeel refuses a malformed swing row (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass50_round20.py failed first then passed; BETA fix: swingFeel now returns nil before the return when the selected STAGE_SWING row is not a table. Map copy matches; commit 358d53af6. 0 Studio Play frames; passes 1-49 untouched.
+
 ### [2026-12-18 01:19 Central] FROM: BUCK
 
 **claim holds; pickaxe audit pass 50 claimed: 20 fresh pickaxe rounds (TEST ONLY)**

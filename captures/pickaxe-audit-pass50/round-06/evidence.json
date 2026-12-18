@@ -1,0 +1,23 @@
+{
+  "pass": 50,
+  "round": 6,
+  "status": "TEST ONLY",
+  "title": "PickaxeSwing PreSimulation refuses malformed FPS",
+  "fault": "The lag-frame contact clamp divided by raw PickaxeClip.FPS, so malformed FPS broke the one-frame lag catch-up.",
+  "fix": "PreSimulation now resets malformed PickaxeClip.FPS to 30 before the contact comparison.",
+  "new_vs_earlier": "Fresh pass 50 guard; pass 49 round 05 guarded patternStep FPS and pass 30 guarded trailWindow, but PreSimulation was raw.",
+  "pass_note": "Pass 50 was claimed as free on newest main after pass 49 closed at 0f2e3cf7d; no pass was overwritten.",
+  "proof_dir": "captures/pickaxe-audit-pass50/round-06",
+  "test": "scripts/test/test_pickaxe_pass50_round06.py",
+  "source": "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau",
+  "map_copy": "projects/hidden-gems/Shared/PickaxeSwing.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass50_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1345 tests in 0.791s OK (skipped=211)",
+  "stale_pins": "Ran 29 tests in 0.057s OK",
+  "commit": "358d53af6",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

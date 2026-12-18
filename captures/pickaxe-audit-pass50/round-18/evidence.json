@@ -1,0 +1,23 @@
+{
+  "pass": 50,
+  "round": 18,
+  "status": "TEST ONLY",
+  "title": "PickaxeJuice.windowFrames refuses a zero fallback end frame",
+  "fault": "When FOLLOW_FRAME was bad and both fallback frame counts were bad or missing, the fallback sum became 0 and skipped the 12-frame fallback, leaving an empty trail window.",
+  "fix": "windowFrames now replaces a zero fallback endFrame with 12 before the final finite validation.",
+  "new_vs_earlier": "Fresh pass 50 guard; pass 39 guarded raw fallback types, but a zero sum from two bad fallbacks was accepted.",
+  "pass_note": "Pass 50 was claimed as free on newest main after pass 49 closed at 0f2e3cf7d; no pass was overwritten.",
+  "proof_dir": "captures/pickaxe-audit-pass50/round-18",
+  "test": "scripts/test/test_pickaxe_pass50_round18.py",
+  "source": "projects/hidden-gems-beta/src/shared/PickaxeJuice.luau",
+  "map_copy": "projects/hidden-gems/Shared/PickaxeJuice.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass50_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1345 tests in 0.791s OK (skipped=211)",
+  "stale_pins": "Ran 29 tests in 0.057s OK",
+  "commit": "358d53af6",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}
