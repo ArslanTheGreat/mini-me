@@ -150,3 +150,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass25_round18.py` failed first, then passed; focused card suite `Ran 630 tests OK (skipped=34)`; count mirror 2 OK at 7350; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - Draw name control fallback guard
+
+- **Fault / gap:** When g.name was blank or control-only and g.id was a string with control characters, draw fell back to the raw id without cleaning it, so control bytes reached the name label.
+- **Fix:** After the existing id fallback, clean control characters from displayName and fall back to ? if nothing visible remains before the zone name is read. Fix commit `ca16b481f`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass25/round-19/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass25_round19.py` failed first, then passed; focused card suite `Ran 631 tests OK (skipped=34)`; count mirror 2 OK at 7351; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+

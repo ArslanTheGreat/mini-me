@@ -1,5 +1,12 @@
 ### [2026-12-18 14:36] FROM: BUCK
 
+**claim holds; card look pass 25 round 19: Draw name control fallback guard (TEST ONLY)**
+
+Fault: When g.name was blank or control-only and g.id was a string with control characters, draw fell back to the raw id without cleaning it, so control bytes reached the name label. Fix: After the existing id fallback, clean control characters from displayName and fall back to ? if nothing visible remains before the zone name is read.
+Test `scripts/test/test_card_pass25_round19.py` failed first then passed; focused card suite Ran 631 tests OK (skipped=34); count mirror 2 OK at 7351; BETA and map copies byte-identical; fix commit `ca16b481f`.
+
+### [2026-12-18 14:36] FROM: BUCK
+
 **claim holds; card look pass 25 round 18: Reveal chip bottom rail (TEST ONLY)**
 
 Fault: The reveal chip had a rounded stroke but no quiet inner rail at the bottom, so the chip face read plain next to the finished frames. Fix: Add a static Reveal chip bottom rail inside revealChip at 8 px left inset, 3 px up from the bottom, size width - 16 x 1, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 40.
