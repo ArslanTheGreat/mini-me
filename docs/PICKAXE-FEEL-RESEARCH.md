@@ -297,3 +297,91 @@ mining/game-feel detail.
 - The Forge and comparable games still publish no exact animation frames or VFX timings.
 - All pass 55 work is repo-side `TEST ONLY`: 0 Studio Play frames. The rim glint, start lift,
   shockwave ring size, dust lift and low sound tail need a real Studio Play check on TahaLaptop.
+
+## 10. Pass 56 research update (18 Dec 2026)
+
+Read for pickaxe feel pass 56, continuing the feel/look lane: shoulder rest motion in all five
+states, the lingering slash, seam and ore impact, and more The Forge and similar mining games.
+
+### ParticleFX Pickaxe Mining Hit: layer order and fresh crack
+
+The Pickaxe Mining Hit effect page lists 6 particle emitters and 2 glowing strokes over a 0.7 s
+loop, 21 frames at 30 fps:
+
+- Fresh Crack A and B are glowing stroke lines traced along a path. Their start and end are
+  keyframed, so the crack writes itself on, then off.
+- Rock Dust is one burst of 14 smoke puffs from a disc at 0.04 s; puffs grow, spin and slow with
+  drag, white to pale orange.
+- Flash is one pale gold particle at 0.04 s; Hit Star is one white particle at 0.04 s that swells
+  then shrinks.
+- Sparks are 34 streaks at 0.04 s that fall under gravity, bounce and slow; Rock Chips are 12
+  debris pieces and Grit is 16 pieces, both falling and spinning, grey to orange.
+  <https://particlefx.studio/effects/pickaxe-mining-hit>
+- Take-away for our R6 lane: a fresh contact crack is a separate read from the star, and it
+  should be drawn on, not popped in fully. Pass 56 adds one pooled two-bar Neon fresh-crack
+  glint (`impactCrack`, `HG_HitCrack`) that grows from 35% to full length over 0.18 s after a
+  0.02 s delay, behind the flash and star. Ore nodes scale it 1.15x and mix it 0.30 toward gold.
+  Sparks now drop 0.22 studs at the end of their arc (`sparkFall`) so they read as falling, not
+  flat lanes.
+
+### Mytheria rock break: final blow and readable residue
+
+Cobo Makes Games breaks down a rock break at 60 fps in Mytheria:
+
+- Give the final hit more than the others, then move cleanly to the reward. A dust puff on the
+  breaking blow lasts about three frames (about 0.05 s at 60 fps).
+- The rock shadow shrinks into the ground over 0.2 s, height first, then width; a small rubble
+  pile stays behind; drops fly to the player fast.
+- Damage number and pickup text take separate lanes so they never overlap.
+- The breaking blow plays the rock's hit sound and the break sound together. Playing only a
+  break sound makes the final strike feel hollow.
+  <https://cobomakesgames.com/blog/rock-break>
+- Take-away: our lane already keeps the hit sound and chips on the breaking blow and keeps the
+  number and banner apart. Pass 56 adds the fresh-crack residue read (a short 0.18 s crack that
+  writes on and fades) so each hit leaves a mark without touching the seam part or adding a
+  decal. The impact layers stay staggered: impact only goes down in intensity, never brighter
+  in the middle, as RoClicks notes in its residue stage.
+  <https://roclicks.gg/resources/vfx/impact-recipe>
+
+### The Forge: boulder health, layers and break read
+
+- VGTimes says each boulder has a health bar; as durability drops, part of the boulder
+  disappears, and once the chunk is more than halfway gone the player can see the ore type.
+  Rocks come in small, medium and large; small ones can break in one hit with a strong pick,
+  while the others shed layers. Boulders are static and respawn about 10 s after they break,
+  and one rock can hold one to four ore types, usually 3-5 ore pieces.
+  <https://vgtimes.com/guides/143254-the-forge-beginners-guide-top-tips-and-tricks-for-new-players.html>
+- The community wiki lists each rock's minimum Mining Damage (Boulder 100 HP, 13+ Mining
+  Damage) and notes that rocks with a white sparkle effect have increased luck.
+  <https://forge-roblox.fandom.com/wiki/Mining>
+- NerdsChalk describes the break read as the node exploding into white sparkles when HP reaches
+  zero, then giving materials. <https://nerdschalk.com/mining-in-the-forge-all-you-need-to-know>
+- AllThings.How notes Critical Mining weak points spawn randomly while mining and add extra
+  mining damage, which speeds up nodes you can already break but does not bypass the Mine
+  Power requirement. <https://allthings.how/the-forge-pickaxes-every-stat-cost-and-location-june-2026>
+- Take-away: the Forge makes the crack and break sparkle white and gold against dark rock, and
+  changes the read as durability drops. Our lane cannot touch seam health, the protected
+  `Pickaxe.luau` or add decals to seams, so pass 56 keeps the fresh crack pooled in front of
+  the hit point and keeps ore hits warmer and larger than seam hits.
+
+### Slash and shoulder rest refinements
+
+- ParticleFX's sword slash page repeats that the arc should sit a few studs in front of the
+  character and rotate per hit so swings do not look identical. Pass 56 keeps the pass 55
+  swing-start placement, stretches the leading segment (`slashTipGrow = 0.16`), pushes the arc
+  toward the camera (`slashClearance = 0.08`) so it clears the seam face, lifts hit slashes
+  (`slashHitLift = 0.08`) and holds the trailing segments 20 ms longer (`slashTailDelay`).
+  <https://particlefx.studio/roblox/sword-slash-vfx>
+- R6 locomotion guidance says the run bounces lowest after contact and highest in flight, and
+  small counter-motions keep weight readable. Pass 56 adds five shoulder-rest refinements in
+  `PickaxeCarry.feelPose`: idle twist 0.006 at 0.55 Hz, walk shaft lag 0.012, run forward lean
+  0.018, air head drift 0.020, landing rebound roll 0.010. They add to passes 54 and 55 and
+  never gate on movement state. <https://github.com/VuxSussy/Eclipse-Animator-MCP/blob/main/r6-guide/references/weight-and-feel.md>
+
+### Still unverified
+
+- The Forge and comparable games still publish no exact animation frames or VFX timings; the
+  numbers above are their own layer counts or timing notes, not open engine data.
+- All pass 56 work is repo-side `TEST ONLY`: 0 Studio Play frames. The fresh-crack glint, spark
+  fall, slash tip grow and clearance, tail hold and shoulder rest twist/lag/lean/drift/rebound
+  need a real Studio Play check on TahaLaptop.

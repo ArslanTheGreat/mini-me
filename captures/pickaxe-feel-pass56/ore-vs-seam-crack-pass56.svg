@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" viewBox="0 0 980 300">
+<rect width="100%" height="100%" fill="#10141c"/>
+<text x="24" y="34" fill="#f2e6c8" font-family="Arial" font-size="22" font-weight="700">Pass 56 seam vs ore read: warm crack, richer ore, old bloom off</text>
+<g font-family="Arial" text-anchor="middle">
+<rect x="20" y="52" width="300" height="210" rx="10" fill="#1a2230" stroke="#3b4a60"/>
+<text x="170" y="80" fill="#ffd978" font-size="16" font-weight="700">Seam hit</text>
+<path d="M 122 138 L 164 166 L 152 182 L 200 190" stroke="#fff4dc" stroke-width="7" fill="none" stroke-linecap="round"/>
+<circle cx="170" cy="166" r="42" fill="none" stroke="#ffe7a8" stroke-width="6" opacity="0.7"/>
+<text x="170" y="240" fill="#b9c6d8" font-size="12">white-warm crack + ring 1.5</text>
+<rect x="340" y="52" width="300" height="210" rx="10" fill="#1a2230" stroke="#3b4a60"/>
+<text x="490" y="80" fill="#ffd978" font-size="16" font-weight="700">Ore node hit</text>
+<path d="M 436 132 L 484 160 L 470 180 L 526 188" stroke="#ffd678" stroke-width="8" fill="none" stroke-linecap="round"/>
+<circle cx="490" cy="162" r="52" fill="none" stroke="#ffd678" stroke-width="7" opacity="0.8"/>
+<text x="490" y="240" fill="#b9c6d8" font-size="12">1.15x larger, +30% gold warm</text>
+<rect x="660" y="52" width="300" height="210" rx="10" fill="#1a2230" stroke="#3b4a60"/>
+<text x="810" y="80" fill="#ffd978" font-size="16" font-weight="700">Rules kept</text>
+<text x="810" y="122" fill="#f2e6c8" font-size="14">old 1.6 bloom ball OFF</text>
+<text x="810" y="154" fill="#f2e6c8" font-size="14">shake only with /shake</text>
+<text x="810" y="186" fill="#f2e6c8" font-size="14">R6 only, joint C0 only</text>
+<text x="810" y="218" fill="#f2e6c8" font-size="14">one hit per click</text>
+<text x="810" y="246" fill="#b9c6d8" font-size="11">no Trail, aura or Attachment</text>
+</g>
+</svg>
