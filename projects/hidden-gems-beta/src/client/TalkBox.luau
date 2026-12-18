@@ -94,16 +94,18 @@ local function viewport()
 end
 
 local function tooLong(text, limit)
-	local n = utf8.len(text)
-	if n == nil then
+	-- Pass 31 round 01: guard the utf8.len call inside pcall.
+	local okN, n = pcall(utf8.len, text)
+	if not okN or n == nil then
 		return #text > limit
 	end
 	return n > limit
 end
 
 local function clipChars(text, limit)
-	local n = utf8.len(text)
-	if n == nil or n <= limit then
+	-- Pass 31 round 02: guard the utf8.len call inside pcall.
+	local okN, n = pcall(utf8.len, text)
+	if not okN or n == nil or n <= limit then
 		return text
 	end
 	local stop = utf8.offset(text, limit + 1)

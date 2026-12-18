@@ -203,7 +203,9 @@ function DeepWell.addDust(player: Player, amount: number)
 		if p then
 			return p.dust
 		end
-		return walletShards(player)
+		-- Pass 31 round 12: guard the walletShards fallback read inside pcall.
+		local okWallet, current = pcall(walletShards, player)
+		return if okWallet and type(current) == "number" and current == current and math.abs(current) ~= math.huge then current else 0
 	end
 	amount = n
 	if amount <= 0 then
@@ -211,7 +213,9 @@ function DeepWell.addDust(player: Player, amount: number)
 		if current then
 			return current.dust
 		end
-		return walletShards(player)
+		-- Pass 31 round 12: guard the walletShards fallback read inside pcall.
+		local okWallet, current = pcall(walletShards, player)
+		return if okWallet and type(current) == "number" and current == current and math.abs(current) ~= math.huge then current else 0
 	end
 	local p = profiles[player]
 	if not p then
@@ -245,8 +249,13 @@ function DeepWell.addDust(player: Player, amount: number)
 		return p.dust
 	end
 	p.dust = balance
-	push(player)
-	saveProfile(player)
+	-- Pass 31 round 13: guard the addDust push and save calls inside pcall.
+	pcall(function()
+		push(player)
+	end)
+	pcall(function()
+		saveProfile(player)
+	end)
 	return p.dust
 end
 
@@ -385,13 +394,19 @@ end
 local function paidPull(player: Player, cost: number, run: () -> any)
 	local allowed, why, wait = beginPaidPull(player)
 	if not allowed then
-		return { ok = false, reason = why, wait = wait, dust = walletShards(player), cost = cost }
+		-- Pass 31 round 14: guard the not-allowed walletShards read inside pcall.
+		local okWallet, dust = pcall(walletShards, player)
+		dust = if okWallet and type(dust) == "number" and dust == dust and math.abs(dust) ~= math.huge then dust else 0
+		return { ok = false, reason = why, wait = wait, dust = dust, cost = cost }
 	end
 	local ok, result = pcall(run)
 	endPaidPull(player, ok and type(result) == "table" and result.ok == true)
 	if not ok then
 		warn("[DeepWell] pull failed: " .. tostring(result))
-		return { ok = false, reason = "pull failed", dust = walletShards(player), cost = cost }
+		-- Pass 31 round 15: guard the failed-pull walletShards read inside pcall.
+		local okWallet, dust = pcall(walletShards, player)
+		dust = if okWallet and type(dust) == "number" and dust == dust and math.abs(dust) ~= math.huge then dust else 0
+		return { ok = false, reason = "pull failed", dust = dust, cost = cost }
 	end
 	return result
 end
@@ -406,7 +421,9 @@ function DeepWell.pull(player: Player)
 		return { ok = false, reason = "no profile" }
 	end
 	return paidPull(player, DeepWell.COST, function()
-		local balance = walletShards(player)
+		-- Pass 31 round 16: guard the pull balance walletShards read inside pcall.
+		local okWallet, balance = pcall(walletShards, player)
+		balance = if okWallet and type(balance) == "number" and balance == balance and math.abs(balance) ~= math.huge then balance else 0
 		if balance < DeepWell.COST then
 			return { ok = false, reason = "not enough shards", dust = balance, cost = DeepWell.COST }
 		end
@@ -422,10 +439,17 @@ function DeepWell.pull(player: Player)
 		pcall(function()
 			WalletModule().add(player, "lumen", Config.economy.lumen.perPull, "deepwell pull")
 		end)
-		p.dust = walletShards(player)
+		-- Pass 31 round 17: guard the pull dust walletShards read inside pcall.
+		local okDust, dustNow = pcall(walletShards, player)
+		p.dust = if okDust and type(dustNow) == "number" and dustNow == dustNow and math.abs(dustNow) ~= math.huge then dustNow else p.dust
 		local r = rollOnce(player)
-		push(player)
-		saveProfile(player)
+		-- Pass 31 round 18: guard the pull push and saveProfile calls inside pcall.
+		pcall(function()
+			push(player)
+		end)
+		pcall(function()
+			saveProfile(player)
+		end)
 		r.ok = true
 		r.dust = p.dust
 		return r
@@ -929,7 +953,11 @@ function DeepWell.start()
 	control.OnInvoke = function(action, player)
 		local who = player or game:GetService("Players"):GetPlayers()[1]
 		if action == "Pull" then
-			local result = DeepWell.pull(who)
+			-- Pass 31 round 20: guard the DeepWell.pull call inside pcall.
+			local okPull, result = pcall(DeepWell.pull, who)
+			if not okPull or type(result) ~= "table" then
+				result = { ok = false, reason = "pull failed" }
+			end
 			return string.format("ok=%s reason=%s shards=%s", tostring(result.ok), tostring(result.reason), tostring(result.dust))
 		end
 		if action == "Seed" then
@@ -938,7 +966,9 @@ function DeepWell.start()
 			pcall(function()
 				WalletModule().add(seedWho, "shards", 60, "test seed")
 			end)
-			return tostring(walletShards(seedWho))
+			-- Pass 31 round 19: guard the Seed walletShards read inside pcall.
+			local okSeedBal, seedBal = pcall(walletShards, seedWho)
+			return tostring(if okSeedBal and seedBal ~= nil then seedBal else 0)
 		end
 		if action == "State" then
 			-- Pass 30 round 16: guard the DeepWell.state read inside pcall.

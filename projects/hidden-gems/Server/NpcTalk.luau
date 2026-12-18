@@ -1051,7 +1051,17 @@ function NpcTalk.start()
 					end)
 				end)
 				if okConnect then
-					wiredPrompts[prompt] = true
+					-- Pass 31 round 03: guard the wired prompt write and drop the connection on failure.
+					local okWire = pcall(function()
+						wiredPrompts[prompt] = true
+					end)
+					if not okWire then
+						pcall(function()
+							if connection then
+								connection:Disconnect()
+							end
+						end)
+					end
 				end
 			end
 			dressed += 1

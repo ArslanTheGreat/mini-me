@@ -286,8 +286,15 @@ local function floorAt(x: number, z: number, fromY: number): number?
 	if math.abs(x) == math.huge or math.abs(z) == math.huge or math.abs(fromY) == math.huge then
 		return nil
 	end
-	local params = RaycastParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
+	-- Pass 31 round 10: guard raycast params creation inside pcall.
+	local okParams, params = pcall(function()
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		return params
+	end)
+	if not okParams or not params then
+		return nil
+	end
 	-- Pass 25 round 13: guard the TownFolk folder lookup inside pcall.
 	local okFolkFolder, folkFolder = pcall(function()
 		local folkFolder = workspace:FindFirstChild("TownFolk")
@@ -296,9 +303,12 @@ local function floorAt(x: number, z: number, fromY: number): number?
 	if not okFolkFolder then
 		folkFolder = nil
 	end
-	params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}
-	params.RespectCanCollide = true
-	params.IgnoreWater = true
+	-- Pass 31 round 10: guard the raycast params field writes inside pcall.
+	pcall(function()
+		params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}
+		params.RespectCanCollide = true
+		params.IgnoreWater = true
+	end)
 	-- Pass 21 round 14: guard the floor raycast so a bad workspace cannot stop placement.
 	local okRay, hit = pcall(function()
 		return workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -60, 0), params)
@@ -340,8 +350,15 @@ local function clearAt(x: number, y: number, z: number): boolean
 	if math.abs(x) == math.huge or math.abs(y) == math.huge or math.abs(z) == math.huge then
 		return false
 	end
-	local params = OverlapParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
+	-- Pass 31 round 11: guard overlap params creation inside pcall.
+	local okParams, params = pcall(function()
+		local params = OverlapParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		return params
+	end)
+	if not okParams or not params then
+		return false
+	end
 	-- Pass 25 round 14: guard the TownFolk folder lookup inside pcall.
 	local okFolkFolder, folkFolder = pcall(function()
 		local folkFolder = workspace:FindFirstChild("TownFolk")
@@ -350,7 +367,10 @@ local function clearAt(x: number, y: number, z: number): boolean
 	if not okFolkFolder then
 		folkFolder = nil
 	end
-	params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}
+	-- Pass 31 round 11: guard the overlap params field write inside pcall.
+	pcall(function()
+		params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}
+	end)
 	-- Pass 21 round 15: guard the overlap query so a bad workspace fails closed.
 	local okBox, parts = pcall(function()
 		return workspace:GetPartBoundsInBox(CFrame.new(x, y + 2.8, z), Vector3.new(4.2, 4.8, 4.2), params)
