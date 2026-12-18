@@ -1267,6 +1267,8 @@ function CardArt.page(parent, g, opts)
 		heritageLine.ZIndex = 5
 		heritageLine.TextScaled = false
 		heritageLine.TextSize = CardArt.LINE_SIZE
+		heritageLine.Position = UDim2.fromScale(0.09, 0.938)
+		heritageLine.Size = UDim2.fromScale(0.82, 0.044)
 	end
 	return page
 end
