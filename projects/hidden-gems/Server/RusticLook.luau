@@ -916,7 +916,12 @@ function Look.clutter()
 end
 
 -- ------------------------------------------------------------------ run
+local started = false
+
 function Look.start()
+	if started then
+		return
+	end
 	pcall(Look.LocalAtmosphere)
 	if workspace:GetAttribute("HG_LookOff") then
 		print("[Look] HG_LookOff is set: before-frame mode, nothing painted or built; the air is still made")
@@ -942,6 +947,7 @@ function Look.start()
 	print("[Look] stage 5: clutter")
 	Look.clutter()
 	Look.flickerStart()
+	started = true
 	print(string.format("[Look] done: repainted %d, matched %d, lanterns %d, braziers %d, props %d, clutter %d, lights %d",
 		stats.repainted, stats.matched, stats.lanterns, stats.braziers, stats.props, stats.clutter, #lights))
 end
