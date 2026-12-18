@@ -54,7 +54,7 @@ local function equippedTool(): Tool?
 end
 
 local function cooldownOf(tool: Tool): number
-	-- Pass 40 round 09: a non-Instance tool must not be read for Cooldown.
+	-- Pass 41 round 09: a non-Instance tool must not be read for Cooldown.
 	if typeof(tool) ~= "Instance" then
 		return 0.4
 	end
@@ -68,7 +68,7 @@ end
 local lastUse: { [string]: number } = {}
 
 local function ready(id: string, tool: Tool): boolean
-	-- Pass 40 round 14: a non-string tool id must not be used as a table key.
+	-- Pass 41 round 14: a non-string tool id must not be used as a table key.
 	if type(id) ~= "string" then
 		return false
 	end
@@ -151,7 +151,7 @@ end
 
 -- ---------------------------------------------------------------- what the server says, shown on the client
 local function handleOf(tool: Tool): BasePart?
-	-- Pass 40 round 08: a non-Instance tool must not be read for a Handle.
+	-- Pass 41 round 08: a non-Instance tool must not be read for a Handle.
 	if typeof(tool) ~= "Instance" then
 		return nil
 	end

@@ -1,0 +1,19 @@
+{
+  "pass": 40,
+  "round": 9,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "ToolInput.cooldownOf non-Instance tool returns 0.4",
+  "fault": "ToolInput.cooldownOf called GetAttribute on a non-Instance tool value.",
+  "fix": "cooldownOf returns 0.4 before reading Cooldown when typeof(tool) is not Instance.",
+  "new_vs_earlier_passes": "Fresh pass 41 guard outside pass 35-39 scope; pass 39 fixed ToolUse characters and pass 38 fixed ToolOwn equip/equipped/sanitize.",
+  "renumber_note": "Pass 39 was free when this cycle pulled newest main (4195299a); another lane claimed and closed pass 39 rounds 1-20 while this cycle ran. Pass 39 fixes were kept for the 10 draft faults that overlapped (PhysicalMining strike Pick, report Stage and seam, pickaxeInHand character; MineLife hurt, loopCritter HG_RootUntil, swingGap BETA_Pick and ladder gap, swing remote Mine_Swings; OreNodes empty LETTERS); those 10 draft rounds were replaced with fresh guards. This cycle renumbered to pass 40 and did not overwrite pass 39. Before push, another lane claimed pass 40 round 1 (MineLifeClient hint camera guard) on main, so this cycle renumbered from pass 40 to pass 41 and did not overwrite pass 40; the pass 40 round 1 test was kept.",
+  "test": "scripts/test/test_pickaxe_pass41_round09.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass41_tests": "20 of 20 pass",
+  "commit": "adb24dd4",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -459,7 +459,7 @@ local function hurt(player: Player, amount: number, from: Vector3)
 end
 
 local function resetVitals(player: Player)
-	-- Pass 40 round 04: a non-Instance player must not be read for SetAttribute.
+	-- Pass 41 round 04: a non-Instance player must not be read for SetAttribute.
 	if typeof(player) ~= "Instance" then
 		return
 	end
@@ -681,7 +681,7 @@ end
 
 -- ---------------------------------------------------------------- combat hooks
 local function swingReach(player: Player, dir: Vector3?): { number }
-	-- Pass 40 round 13: a non-Instance player must not be read for a character.
+	-- Pass 41 round 13: a non-Instance player must not be read for a character.
 	if typeof(player) ~= "Instance" then
 		return {}
 	end
@@ -762,7 +762,7 @@ local function swingGap(player: Player): number
 		return PickaxeLadder.GAP_BASE
 	end
 	local ch = player.Character
-	-- Pass 40 round 15: a non-Instance character must not be walked for tools.
+	-- Pass 41 round 15: a non-Instance character must not be walked for tools.
 	if ch and typeof(ch) ~= "Instance" then
 		ch = nil
 	end
@@ -790,7 +790,7 @@ local function swingGap(player: Player): number
 	if type(gaps) == "table" and #gaps > 0 then
 		local pick = nil
 		local ch2 = player.Character
-		-- Pass 40 round 15: a non-Instance character must not be walked for tools.
+		-- Pass 41 round 15: a non-Instance character must not be walked for tools.
 		if ch2 and typeof(ch2) ~= "Instance" then
 			ch2 = nil
 		end

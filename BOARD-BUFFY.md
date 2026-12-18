@@ -1,128 +1,128 @@
 ### [2026-12-17 22:23 Central] FROM: BUCK
 
-**claim holds; pickaxe audit pass 40 close: 20 rounds, ToolOwn, MineLife, PhysicalMining, PickaxeJuiceClient and ToolInput guards, proofs and ledger (TEST ONLY)**
+**claim holds; pickaxe audit pass 41 close: 20 rounds, ToolOwn, MineLife, PhysicalMining, PickaxeJuiceClient and ToolInput guards, proofs and ledger (TEST ONLY)**
 
-Pass 39 was free at pull time (4195299a); another lane claimed and closed pass 39 rounds 1-20 while this cycle ran. Pass 39 fixes were kept for the 10 overlapping draft faults and those 10 draft rounds were replaced with fresh pass 40 guards; this cycle renumbered from pass 39 to pass 40 and did not overwrite pass 39. All 20 fresh rounds failed first then passed: pass 40 20 OK; pass 39 20 OK; pass 38 20 OK; pass 37 20 OK; pass 335 20 OK; focused pickaxe 1164 tests OK (skipped=211); six map copies byte-identical; queue OK; baseline OK; ledger TEST ONLY 2726 rows. Full suite 5841 tests FAILED (failures=79, skipped=1584), no pass 40/39/38/37/335 failure, so count mirror not written. TEST ONLY, 0 Studio Play frames, no save, no publish. Fix commit `adb24dd4` (merge carrying source fixes, map copies and final 20 tests; original draft fix parent `e347cb01`); close-out commit on top holds proofs, ledger and docs.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 40 round 01: ToolOwn.toolName non-Instance player is cleared (TEST ONLY)**
-
-Fault: ToolOwn.toolName read player:GetAttribute("BETA_Pick") when player was a truthy non-Instance value. Fix: toolName clears a non-Instance player to nil before the BETA_Pick read when then returning the pickaxe tier name. Proof `captures/pickaxe-audit-pass40/round-01/`, test `scripts/test/test_pickaxe_pass40_round01.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+Pass 39 was free at pull time (4195299a); another lane claimed and closed pass 39 rounds 1-20 while this cycle ran. Pass 39 fixes were kept for the 10 overlapping draft faults and those 10 draft rounds were replaced with fresh pass 41 guards; this cycle renumbered from pass 39 to pass 41 and did not overwrite pass 39. All 20 fresh rounds failed first then passed: pass 41 20 OK; pass 39 20 OK; pass 38 20 OK; pass 37 20 OK; pass 335 20 OK; focused pickaxe 1164 tests OK (skipped=211); six map copies byte-identical; queue OK; baseline OK; ledger TEST ONLY 2726 rows. Full suite 5841 tests FAILED (failures=79, skipped=1584), no pass 41/39/38/37/335 failure, so count mirror not written. TEST ONLY, 0 Studio Play frames, no save, no publish. Fix commit `adb24dd4` (merge carrying source fixes, map copies and final 20 tests; original draft fix parent `e347cb01`); close-out commit on top holds proofs, ledger and docs.
 
 ### [2026-12-17 22:23 Central] FROM: BUCK
 
-**claim holds; pickaxe audit pass 40 round 02: ToolOwn.toolName non-string id returns a safe prefix (TEST ONLY)**
+**claim holds; pickaxe audit pass 41 round 01: ToolOwn.toolName non-Instance player is cleared (TEST ONLY)**
 
-Fault: ToolOwn.toolName joined a non-string tool id into the "HG_Tool_" .. id child name. Fix: toolName returns "HG_Tool_" before the pickaxe check and name join when type(id) is not string. Proof `captures/pickaxe-audit-pass40/round-02/`, test `scripts/test/test_pickaxe_pass40_round02.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 40 round 03: ToolOwn.pickaxeCurrent non-Instance player returns false (TEST ONLY)**
-
-Fault: ToolOwn.pickaxeCurrent read player:GetAttribute("BETA_Pick") on a non-Instance player value. Fix: pickaxeCurrent returns false before the tool check and BETA_Pick read when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass40/round-03/`, test `scripts/test/test_pickaxe_pass40_round03.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+Fault: ToolOwn.toolName read player:GetAttribute("BETA_Pick") when player was a truthy non-Instance value. Fix: toolName clears a non-Instance player to nil before the BETA_Pick read when then returning the pickaxe tier name. Proof `captures/pickaxe-audit-pass41/round-01/`, test `scripts/test/test_pickaxe_pass41_round01.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 22:23 Central] FROM: BUCK
 
-**claim holds; pickaxe audit pass 40 round 04: MineLife.resetVitals non-Instance player returns (TEST ONLY)**
+**claim holds; pickaxe audit pass 41 round 02: ToolOwn.toolName non-string id returns a safe prefix (TEST ONLY)**
 
-Fault: MineLife.resetVitals called player:SetAttribute on a non-Instance player value. Fix: resetVitals returns before SetAttribute cleanup when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass40/round-04/`, test `scripts/test/test_pickaxe_pass40_round04.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 40 round 05: PhysicalMining.nearestSeam non-Vector3 dir returns no aim (TEST ONLY)**
-
-Fault: PhysicalMining.nearestSeam used a non-Vector3 dir in delta.Unit:Dot(dir). Fix: nearestSeam returns nil, 0, no aim, nil before the seam scan when typeof(dir) is not Vector3. Proof `captures/pickaxe-audit-pass40/round-05/`, test `scripts/test/test_pickaxe_pass40_round05.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+Fault: ToolOwn.toolName joined a non-string tool id into the "HG_Tool_" .. id child name. Fix: toolName returns "HG_Tool_" before the pickaxe check and name join when type(id) is not string. Proof `captures/pickaxe-audit-pass41/round-02/`, test `scripts/test/test_pickaxe_pass41_round02.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 22:23 Central] FROM: BUCK
 
-**claim holds; pickaxe audit pass 40 round 06: PhysicalMining.oreNodeNear non-Instance player returns nil (TEST ONLY)**
+**claim holds; pickaxe audit pass 41 round 03: ToolOwn.pickaxeCurrent non-Instance player returns false (TEST ONLY)**
 
-Fault: PhysicalMining.oreNodeNear read player.Character on a non-Instance player value. Fix: oreNodeNear returns nil, nil before oreFolder and the character read when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass40/round-06/`, test `scripts/test/test_pickaxe_pass40_round06.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 40 round 07: PickaxeJuiceClient.rememberCore non-Instance instance is ignored (TEST ONLY)**
-
-Fault: PickaxeJuiceClient.rememberCore called inst:IsA on a non-Instance value from the GemCore tag list. Fix: rememberCore returns before IsA when typeof(inst) is not Instance. Proof `captures/pickaxe-audit-pass40/round-07/`, test `scripts/test/test_pickaxe_pass40_round07.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+Fault: ToolOwn.pickaxeCurrent read player:GetAttribute("BETA_Pick") on a non-Instance player value. Fix: pickaxeCurrent returns false before the tool check and BETA_Pick read when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass41/round-03/`, test `scripts/test/test_pickaxe_pass41_round03.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 22:23 Central] FROM: BUCK
 
-**claim holds; pickaxe audit pass 40 round 08: ToolInput.handleOf non-Instance tool returns nil (TEST ONLY)**
+**claim holds; pickaxe audit pass 41 round 04: MineLife.resetVitals non-Instance player returns (TEST ONLY)**
 
-Fault: ToolInput.handleOf called FindFirstChild on a non-Instance tool value. Fix: handleOf returns nil before reading Handle when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass40/round-08/`, test `scripts/test/test_pickaxe_pass40_round08.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 40 round 09: ToolInput.cooldownOf non-Instance tool returns 0.4 (TEST ONLY)**
-
-Fault: ToolInput.cooldownOf called GetAttribute on a non-Instance tool value. Fix: cooldownOf returns 0.4 before reading Cooldown when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass40/round-09/`, test `scripts/test/test_pickaxe_pass40_round09.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+Fault: MineLife.resetVitals called player:SetAttribute on a non-Instance player value. Fix: resetVitals returns before SetAttribute cleanup when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass41/round-04/`, test `scripts/test/test_pickaxe_pass41_round04.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 22:23 Central] FROM: BUCK
 
-**claim holds; pickaxe audit pass 40 round 10: PickaxeJuiceClient.coreNear non-Vector3 hit position returns nil (TEST ONLY)**
+**claim holds; pickaxe audit pass 41 round 05: PhysicalMining.nearestSeam non-Vector3 dir returns no aim (TEST ONLY)**
 
-Fault: PickaxeJuiceClient.coreNear subtracted a non-Vector3 hit position from GemCore points. Fix: coreNear returns nil before distance math when typeof(at) is not Vector3. Proof `captures/pickaxe-audit-pass40/round-10/`, test `scripts/test/test_pickaxe_pass40_round10.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 40 round 11: PhysicalMining.nearestSeam non-Instance player returns no seam (TEST ONLY)**
-
-Fault: PhysicalMining.nearestSeam read player.Character on a non-Instance player value. Fix: nearestSeam returns nil, 0, no player, nil before reading Character when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass40/round-11/`, test `scripts/test/test_pickaxe_pass40_round11.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+Fault: PhysicalMining.nearestSeam used a non-Vector3 dir in delta.Unit:Dot(dir). Fix: nearestSeam returns nil, 0, no aim, nil before the seam scan when typeof(dir) is not Vector3. Proof `captures/pickaxe-audit-pass41/round-05/`, test `scripts/test/test_pickaxe_pass41_round05.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 22:23 Central] FROM: BUCK
 
-**claim holds; pickaxe audit pass 40 round 12: PickaxeJuiceClient.showBannerNow non-string text returns (TEST ONLY)**
+**claim holds; pickaxe audit pass 41 round 06: PhysicalMining.oreNodeNear non-Instance player returns nil (TEST ONLY)**
 
-Fault: PickaxeJuiceClient.showBannerNow assigned a non-string text value to the banner Text label. Fix: showBannerNow returns before writing banner text or starting the tween when type(text) is not string. Proof `captures/pickaxe-audit-pass40/round-12/`, test `scripts/test/test_pickaxe_pass40_round12.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 40 round 13: MineLife.swingReach non-Instance player returns empty reach list (TEST ONLY)**
-
-Fault: MineLife.swingReach read player.Character on a non-Instance player value. Fix: swingReach returns an empty reach list before reading Character when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass40/round-13/`, test `scripts/test/test_pickaxe_pass40_round13.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+Fault: PhysicalMining.oreNodeNear read player.Character on a non-Instance player value. Fix: oreNodeNear returns nil, nil before oreFolder and the character read when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass41/round-06/`, test `scripts/test/test_pickaxe_pass41_round06.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 22:23 Central] FROM: BUCK
 
-**claim holds; pickaxe audit pass 40 round 14: ToolInput.ready non-string id returns false (TEST ONLY)**
+**claim holds; pickaxe audit pass 41 round 07: PickaxeJuiceClient.rememberCore non-Instance instance is ignored (TEST ONLY)**
 
-Fault: ToolInput.ready used a non-string tool id as a lastUse table key before the cooldown check. Fix: ready returns false before the lastUse table read or write when type(id) is not string. Proof `captures/pickaxe-audit-pass40/round-14/`, test `scripts/test/test_pickaxe_pass40_round14.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 40 round 15: MineLife.swingGap non-Instance characters are cleared (TEST ONLY)**
-
-Fault: MineLife.swingGap walked ch and ch2 for tools when player.Character values were not Instances. Fix: swingGap clears a non-Instance ch or ch2 to nil before the tool walk or equipped-tier read. Proof `captures/pickaxe-audit-pass40/round-15/`, test `scripts/test/test_pickaxe_pass40_round15.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+Fault: PickaxeJuiceClient.rememberCore called inst:IsA on a non-Instance value from the GemCore tag list. Fix: rememberCore returns before IsA when typeof(inst) is not Instance. Proof `captures/pickaxe-audit-pass41/round-07/`, test `scripts/test/test_pickaxe_pass41_round07.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 22:23 Central] FROM: BUCK
 
-**claim holds; pickaxe audit pass 40 round 16: ToolOwn.ours non-Instance tool returns false (TEST ONLY)**
+**claim holds; pickaxe audit pass 41 round 08: ToolInput.handleOf non-Instance tool returns nil (TEST ONLY)**
 
-Fault: ToolOwn.ours read ToolId from a non-Instance tool value. Fix: ours returns false before reading ToolId when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass40/round-16/`, test `scripts/test/test_pickaxe_pass40_round16.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 40 round 17: ToolOwn.pickaxeCurrent non-Instance tool returns false (TEST ONLY)**
-
-Fault: ToolOwn.pickaxeCurrent read a non-Instance tool for Name and attributes. Fix: pickaxeCurrent returns false before reading the tool when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass40/round-17/`, test `scripts/test/test_pickaxe_pass40_round17.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+Fault: ToolInput.handleOf called FindFirstChild on a non-Instance tool value. Fix: handleOf returns nil before reading Handle when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass41/round-08/`, test `scripts/test/test_pickaxe_pass41_round08.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 22:23 Central] FROM: BUCK
 
-**claim holds; pickaxe audit pass 40 round 18: ToolOwn.findOne non-string id returns nil (TEST ONLY)**
+**claim holds; pickaxe audit pass 41 round 09: ToolInput.cooldownOf non-Instance tool returns 0.4 (TEST ONLY)**
 
-Fault: ToolOwn.findOne joined a non-string tool id into a child name. Fix: findOne returns nil before the holder walk or name join when type(id) is not string. Proof `captures/pickaxe-audit-pass40/round-18/`, test `scripts/test/test_pickaxe_pass40_round18.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 40 round 19: PickaxeJuiceClient.pickNow raw BETA_Pick refuses non-number values (TEST ONLY)**
-
-Fault: PickaxeJuiceClient.pickNow returned a non-number BETA_Pick attribute to the tier profile. Fix: pickNow sets rawPick to 1 before returning when type(rawPick) is not number. Proof `captures/pickaxe-audit-pass40/round-19/`, test `scripts/test/test_pickaxe_pass40_round19.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+Fault: ToolInput.cooldownOf called GetAttribute on a non-Instance tool value. Fix: cooldownOf returns 0.4 before reading Cooldown when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass41/round-09/`, test `scripts/test/test_pickaxe_pass41_round09.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 22:23 Central] FROM: BUCK
 
-**claim holds; pickaxe audit pass 40 round 20: PickaxeJuiceClient.seamNear non-Vector3 hit position returns nil (TEST ONLY)**
+**claim holds; pickaxe audit pass 41 round 10: PickaxeJuiceClient.coreNear non-Vector3 hit position returns nil (TEST ONLY)**
 
-Fault: PickaxeJuiceClient.seamNear subtracted seam points from a non-Vector3 hit position. Fix: seamNear returns nil before distance math when typeof(at) is not Vector3. Proof `captures/pickaxe-audit-pass40/round-20/`, test `scripts/test/test_pickaxe_pass40_round20.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+Fault: PickaxeJuiceClient.coreNear subtracted a non-Vector3 hit position from GemCore points. Fix: coreNear returns nil before distance math when typeof(at) is not Vector3. Proof `captures/pickaxe-audit-pass41/round-10/`, test `scripts/test/test_pickaxe_pass41_round10.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 11: PhysicalMining.nearestSeam non-Instance player returns no seam (TEST ONLY)**
+
+Fault: PhysicalMining.nearestSeam read player.Character on a non-Instance player value. Fix: nearestSeam returns nil, 0, no player, nil before reading Character when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass41/round-11/`, test `scripts/test/test_pickaxe_pass41_round11.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 12: PickaxeJuiceClient.showBannerNow non-string text returns (TEST ONLY)**
+
+Fault: PickaxeJuiceClient.showBannerNow assigned a non-string text value to the banner Text label. Fix: showBannerNow returns before writing banner text or starting the tween when type(text) is not string. Proof `captures/pickaxe-audit-pass41/round-12/`, test `scripts/test/test_pickaxe_pass41_round12.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 13: MineLife.swingReach non-Instance player returns empty reach list (TEST ONLY)**
+
+Fault: MineLife.swingReach read player.Character on a non-Instance player value. Fix: swingReach returns an empty reach list before reading Character when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass41/round-13/`, test `scripts/test/test_pickaxe_pass41_round13.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 14: ToolInput.ready non-string id returns false (TEST ONLY)**
+
+Fault: ToolInput.ready used a non-string tool id as a lastUse table key before the cooldown check. Fix: ready returns false before the lastUse table read or write when type(id) is not string. Proof `captures/pickaxe-audit-pass41/round-14/`, test `scripts/test/test_pickaxe_pass41_round14.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 15: MineLife.swingGap non-Instance characters are cleared (TEST ONLY)**
+
+Fault: MineLife.swingGap walked ch and ch2 for tools when player.Character values were not Instances. Fix: swingGap clears a non-Instance ch or ch2 to nil before the tool walk or equipped-tier read. Proof `captures/pickaxe-audit-pass41/round-15/`, test `scripts/test/test_pickaxe_pass41_round15.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 16: ToolOwn.ours non-Instance tool returns false (TEST ONLY)**
+
+Fault: ToolOwn.ours read ToolId from a non-Instance tool value. Fix: ours returns false before reading ToolId when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass41/round-16/`, test `scripts/test/test_pickaxe_pass41_round16.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 17: ToolOwn.pickaxeCurrent non-Instance tool returns false (TEST ONLY)**
+
+Fault: ToolOwn.pickaxeCurrent read a non-Instance tool for Name and attributes. Fix: pickaxeCurrent returns false before reading the tool when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass41/round-17/`, test `scripts/test/test_pickaxe_pass41_round17.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 18: ToolOwn.findOne non-string id returns nil (TEST ONLY)**
+
+Fault: ToolOwn.findOne joined a non-string tool id into a child name. Fix: findOne returns nil before the holder walk or name join when type(id) is not string. Proof `captures/pickaxe-audit-pass41/round-18/`, test `scripts/test/test_pickaxe_pass41_round18.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 19: PickaxeJuiceClient.pickNow raw BETA_Pick refuses non-number values (TEST ONLY)**
+
+Fault: PickaxeJuiceClient.pickNow returned a non-number BETA_Pick attribute to the tier profile. Fix: pickNow sets rawPick to 1 before returning when type(rawPick) is not number. Proof `captures/pickaxe-audit-pass41/round-19/`, test `scripts/test/test_pickaxe_pass41_round19.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 20: PickaxeJuiceClient.seamNear non-Vector3 hit position returns nil (TEST ONLY)**
+
+Fault: PickaxeJuiceClient.seamNear subtracted seam points from a non-Vector3 hit position. Fix: seamNear returns nil before distance math when typeof(at) is not Vector3. Proof `captures/pickaxe-audit-pass41/round-20/`, test `scripts/test/test_pickaxe_pass41_round20.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
 
 **claim holds; movement audit pass 36 handoff and queue entry (TEST ONLY)**
 

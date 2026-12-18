@@ -1044,11 +1044,11 @@ end
 -- Returns the seam, its facing score, and why a blow was refused when it is nil. Silence is not allowed: the
 -- caller prints this reason and puts it on the player as `HG_LastRefusal`.
 local function nearestSeam(player: Player, dir: Vector3): (Model?, number, string, Vector3?)
-	-- Pass 40 round 11: a non-Instance player must not be read for a character.
+	-- Pass 41 round 11: a non-Instance player must not be read for a character.
 	if typeof(player) ~= "Instance" then
 		return nil, 0, "no player", nil
 	end
-	-- Pass 40 round 05: a non-Vector3 aim must not be used for Dot.
+	-- Pass 41 round 05: a non-Vector3 aim must not be used for Dot.
 	if typeof(dir) ~= "Vector3" then
 		return nil, 0, "no aim", nil
 	end
@@ -1146,7 +1146,7 @@ local function oreModule()
 	return oreModuleCache or nil
 end
 local function oreNodeNear(player: Player, dir: Vector3): (Model?, Vector3?)
-	-- Pass 40 round 06: a non-Instance player must not be read for a character.
+	-- Pass 41 round 06: a non-Instance player must not be read for a character.
 	if typeof(player) ~= "Instance" then
 		return nil, nil
 	end
