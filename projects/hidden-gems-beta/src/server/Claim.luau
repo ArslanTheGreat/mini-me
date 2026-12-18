@@ -38,6 +38,15 @@ local function corner()
 end
 
 local function part(parent, name, size, cf, colour, material, extra)
+	if typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(cf) ~= "CFrame"
+		or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem")
+		or (extra ~= nil and type(extra) ~= "table")
+		or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z
+		or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge
+		or cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z
+		or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Size = size
@@ -99,6 +108,9 @@ end
 
 local function setLine(signBoard, index: number, text: string, colour: Color3?)
 	if not signBoard then
+		return
+	end
+	if typeof(signBoard) ~= "Instance" or type(index) ~= "number" or index ~= index or math.abs(index) == math.huge or type(text) ~= "string" then
 		return
 	end
 	for _, d in ipairs(signBoard:GetDescendants()) do
@@ -497,6 +509,9 @@ function Claim.claim(player: Player, plot)
 		return false
 	end
 	if not player or typeof(player) ~= "Instance" or type(plot) ~= "table" then
+		return false
+	end
+	if type(plot.index) ~= "number" or plot.index ~= plot.index or math.abs(plot.index) == math.huge then
 		return false
 	end
 	if plot.owner and plot.owner ~= player.UserId then

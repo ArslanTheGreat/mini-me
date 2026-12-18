@@ -21,3 +21,9 @@ Ran 17 tests in 0.023s
 
 OK (skipped=12)
 studio play frames: 0
+--- after origin/main merge 2e47bdb1a ---
+proof ledger: PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 4768 rows
+queue: QUEUE OK
+focused pass 56: Ran 20 tests in 0.004s OK
+focused pickaxe: Ran 1656 tests in 0.944s OK (skipped=227)
+BETA/map cmp: 6 pairs byte-identical

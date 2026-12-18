@@ -10,6 +10,9 @@ function RigPart.part(model, name)
 	if typeof(model) ~= "Instance" or type(name) ~= "string" then
 		return nil
 	end
+	if name == "" then
+		return nil
+	end
 	local found = model:FindFirstChild(name)
 	if found and found:IsA("BasePart") then
 		return found
@@ -27,6 +30,9 @@ RigPart.JOINTS = {
 
 function RigPart.joint(model, key)
 	if typeof(model) ~= "Instance" or type(key) ~= "string" then
+		return nil
+	end
+	if key == "" then
 		return nil
 	end
 	local names = RigPart.JOINTS[key] or { key }

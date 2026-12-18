@@ -247,6 +247,31 @@ PickaxeJuice.CONFIG = {
 	weakSpotHold = 0.18,
 	slashRimWhite = 0.04,
 	slashLeadWhite = 0.05,
+
+	-- Pickaxe feel pass 63: stronger tier hints on dark tiers, full-flash ore flag, impact dust white, slash tail white, break holds.
+	weakSpotTierBoost = 0.06,
+	weakSpotEdgeWhite = 0.04,
+	breakShadeTierBoost = 0.04,
+	breakDustTierTint = 0.05,
+	oreBreakShadeWarm = 0.10,
+	oreImpactFrameWarm = 0.06,
+	oreImpactDustWarm = 0.08,
+	impactDustWhite = 0.05,
+	slashTailWhite = 0.04,
+	breakShadeHold = 0.15,
+	breakDustHold = 0.08,
+
+	-- Pickaxe feel pass 64: calm dark tier mixes, shorten holds for fast swings, guard ore flag on seam hits and tool swaps.
+	weakSpotTierCalm = 0.06,
+	breakShadeTierCalm = 0.08,
+	breakDustTierCalm = 0.04,
+	breakShadeHoldMax = 0.02,
+	breakDustHoldMax = 0.05,
+	weakSpotHoldMax = 0.15,
+	weakSpotMaxLife = 0.62,
+	seamBreakDustCalm = 0.04,
+	impactDustCalm = 0.03,
+	oreBreakDustCalm = 0.03,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the

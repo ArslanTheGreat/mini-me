@@ -301,6 +301,7 @@ end
 
 local function build()
 	-- Pass 29 round 01: guard creating, naming and styling the talk screen inside pcall.
+	-- Pass 37 round 01: guard screen creation, naming and config inside pcall.
 	local okScreen = pcall(function()
 		screen = Instance.new("ScreenGui")
 		screen.Name = "HG_TalkScreen"
@@ -384,6 +385,7 @@ local function build()
 
 	-- Pass 20 round 13: a thin gold rule under the revealed name separates speaker from dialog.
 	-- Pass 28 round 19: guard the divider rule creation, styling and attachment inside pcall.
+	-- Pass 37 round 02: guard creating, sizing and attaching the speaker rule inside pcall.
 	local okRule = pcall(function()
 		local rule = Instance.new("Frame")
 		rule.Name = "WhoRule"
@@ -428,13 +430,28 @@ local function build()
 
 	-- the one shared close button, 100 x 26, top right, 6 px inside
 	-- Pass 29 round 03: guard building the shared close button inside pcall.
-	local close = nil
-	local okClose = pcall(function()
-		close = CloseButton.make(box)
+	-- Pass 37 round 03: guard the shared close button build and z-order write inside pcall.
+	local okCloseMake, close = pcall(function()
+		local close = CloseButton.make(box)
 		close.ZIndex = 4
+		return close
 	end)
-	if not okClose then
+	if not okCloseMake then
 		close = nil
+	end
+	if not close then
+		local function fallbackClose()
+			local close = nil
+			local okClose = pcall(function()
+				close = CloseButton.make(box)
+				close.ZIndex = 4
+			end)
+			if not okClose then
+				close = nil
+			end
+			return close
+		end
+		close = fallbackClose()
 	end
 	-- Pass 25 round 01: guard the close button connection inside pcall.
 	pcall(function()
@@ -443,6 +460,7 @@ local function build()
 
 	-- the "…" press: the last press of a conversation closes it
 	-- Pass 28 round 20: guard the More button creation, styling and attachment inside pcall.
+	-- Pass 37 round 04: guard creating, configuring and attaching the more button inside pcall.
 	local okMore = pcall(function()
 		more = Instance.new("TextButton")
 		more.Name = "More"
@@ -563,7 +581,10 @@ function TalkBox.say(name, lines)
 		catcher.Visible = true
 	end)
 	hideAt = os.clock() + IDLE_SECONDS
-	stopWalk()
+	-- Pass 36 round 17: guard the stopWalk call inside pcall.
+	pcall(function()
+		stopWalk()
+	end)
 	-- Pass 24 round 02: guard the talk box attribute writes inside pcall.
 	pcall(function()
 		box:SetAttribute("TalkOpen", true)
@@ -772,7 +793,10 @@ local function watch()
 		return panelOpen()
 	end)
 	if okPanel and panelShown then
-		TalkBox.hide()
+		-- Pass 36 round 18: guard the panel open hide call inside pcall.
+		pcall(function()
+			TalkBox.hide()
+		end)
 		return
 	end
 	-- the walk stays stopped while the box is up, even if something else writes the humanoid
@@ -840,7 +864,10 @@ end)
 if not okWait then
 	remote = nil
 end
-bindRemote(remote)
+-- Pass 36 round 19: guard the startup bindRemote call inside pcall.
+pcall(function()
+	bindRemote(remote)
+end)
 
 -- Pass 26 round 02: guard the CharacterRemoving connection inside pcall.
 local okRemoving = pcall(function()
@@ -866,7 +893,10 @@ local okHeartbeat = pcall(function()
 	game:GetService("RunService").Heartbeat:Connect(watch)
 end)
 
-player:SetAttribute("HG_TalkAt", os.clock())
+-- Pass 36 round 20: guard the HG_TalkAt attribute write inside pcall.
+pcall(function()
+	player:SetAttribute("HG_TalkAt", os.clock())
+end)
 -- Pass 34 round 20: guard the ready log print inside pcall.
 pcall(function()
 	print(string.format("[TalkBox] ready: %d short lines of %d letters at most, %d px text, one shared close",

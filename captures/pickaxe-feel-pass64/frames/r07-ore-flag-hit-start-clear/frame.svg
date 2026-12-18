@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R07 ore flag is cleared at the top of onImpact</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuiceClient defines clearOreCue() setting state.impactOreHit = false and calls it at the top of onImpact before validation and duplicate checks; end-of-hit literal clear stays.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 64 - stale flag risk</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <text x="32" y="80" fill="#ffd27a">ore hit</text>
+      <text x="32" y="104" fill="#ffd27a">seam hit next (bad early return)</text>
+      <text x="32" y="128" fill="#ef7b7b">flag could stay true if prior call exited</text>
+      <text x="32" y="158" fill="#9aa4b2">seam dust would look warm gold</text>
+
+      <text x="12" y="218" fill="#9aa4b2">no clear before validation/dedupe</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 64 - clearOreCue at top</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <text x="32" y="76" fill="#8fd694">local function onImpact</text>
+      <text x="32" y="98" fill="#8fd694">1. clearOreCue()   // false</text>
+      <text x="32" y="120" fill="#9aa4b2">2. CONFIG / arg checks / duplicate</text>
+      <text x="32" y="142" fill="#ffd27a">3. set impactOreHit = oreHit</text>
+      <text x="32" y="164" fill="#9aa4b2">4. cues ... 5. clear after floatNumber</text>
+
+      <text x="12" y="218" fill="#9aa4b2">stale true cleared before any early return</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Seam hit right after ore stays neutral.</text>
+      <text x="18" y="86">Helper holds the single clear line.</text>
+      <text x="18" y="108">End clear after floatNumber kept.</text>
+      <text x="18" y="130">clearLook still clears on respawn.</text>
+      <text x="18" y="152">Tool swaps clear in R08.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">no stale ore cue can leak to the next seam hit</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: a seam hit after an ore hit always starts with the ore flag false, even if the prior call exited early</text>  </g>
+</svg>
