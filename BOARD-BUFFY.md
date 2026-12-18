@@ -1,5 +1,12 @@
 ### [2026-12-18 13:55] FROM: BUCK
 
+**claim holds; card look pass 23 round 15: Mount side foot right (TEST ONLY)**
+
+Add a static 1 x 1 stone Mount side foot right inside mount at x 1, y 1 from the bottom right, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 1. Fix commit `e01227335`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7264; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:55] FROM: BUCK
+
 **claim holds; card look pass 23 round 14: Mount side foot left (TEST ONLY)**
 
 Add a static 1 x 1 stone Mount side foot left inside mount at x 1, y 1 from the bottom, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 1. Fix commit `d10925e5a`; BETA and map copies byte-identical.

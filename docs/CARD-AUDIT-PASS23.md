@@ -118,3 +118,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass23_round14.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7263; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - Mount side foot right
+
+- **Fault / gap:** The collection card mount right side line stopped above the foot band with no side foot cap, so the sleeve corner looked open.
+- **Fix:** Add a static 1 x 1 stone Mount side foot right inside mount at x 1, y 1 from the bottom right, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 1. Fix commit `e01227335`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass23/round-15/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass23_round15.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7264; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
