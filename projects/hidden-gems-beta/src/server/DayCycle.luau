@@ -59,7 +59,11 @@ end
 
 -- The light for any hour, as plain numbers, so a test can read it without a running game.
 function DayCycle.preset(hour)
-	local h = ((hour or 0) % 24)
+	local h = tonumber(hour) or 0
+	if h ~= h or h == math.huge or h == -math.huge then
+		h = 0
+	end
+	h = h % 24
 	local a, b, t = KEYS[1], KEYS[2], 0
 	for i = 1, #KEYS - 1 do
 		if h >= KEYS[i].h and h <= KEYS[i + 1].h then
@@ -196,6 +200,9 @@ DayCycle.MOUTH_Y = -6 -- kept for the tools that read it; the zone test lives in
 -- The capture rig calls this: HG_HoldHour freezes the clock at one hour so a proof shot is never dark.
 function DayCycle.setHour(hour, hold)
 	local h = math.clamp(tonumber(hour) or 12, 0, 24)
+	if h ~= h or h == math.huge or h == -math.huge then
+		h = 12
+	end
 	hourNow = h % 24
 	if hold ~= false then
 		workspace:SetAttribute(DayCycle.HOLD_ATTRIBUTE, hourNow)
@@ -213,6 +220,9 @@ function DayCycle.start()
 	workspace:SetAttribute("HG_DayCycle", true)
 	-- begin at eight in the morning, not at dusk: the first thing a player sees is a lit village
 	local startHour = tonumber(workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE)) or 8.0
+	if startHour ~= startHour or startHour == math.huge or startHour == -math.huge then
+		startHour = 8.0
+	end
 	hourNow = startHour % 24
 	DayCycle.apply(hourNow, true)
 	local written = 1

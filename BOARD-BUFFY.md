@@ -1,3 +1,10 @@
+### [2026-12-18 01:41] FROM: BUCK
+
+**claim holds; world pass 8 round 12: DayCycle guards non-finite hours without changing the palette (TEST ONLY)**
+
+Test scripts/test/test_world_pass8_round12.py failed first, then passed after finite fallbacks in preset, setHour and start; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 01:40] FROM: BUCK
 
 **claim holds; world pass 8 round 11: AreaLight rig check ray excludes its own folder (TEST ONLY)**

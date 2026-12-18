@@ -83,3 +83,10 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Built one `RaycastParams` excluding `folder`, with `RespectCanCollide` and `IgnoreWater`, and passed it to the floor ray in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round11.py` failed first (1 failure), then passed (OK); pass 1 light cap test OK.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - DayCycle guards non-finite hours
+
+- **Fault / gap:** `DayCycle.preset(NaN)` returned a NaN-hour preset (NaN sky and ambient values), `setHour(NaN)` stored NaN and `start()` with a NaN or infinite HOLD attribute began the clock at NaN. Light constants and palette were left untouched.
+- **Fix:** Added finite fallbacks: preset to 0, setHour to 12 and start HOLD to 8.0 in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass8_round12.py` failed first (1 failure), then passed (OK); pass 1 DayCycle test and day cycle suite OK (skipped=7).
+- **Proof:** TEST ONLY, 0 Studio Play frames.

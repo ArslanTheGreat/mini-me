@@ -1,0 +1,10 @@
+{
+ "pass": 8,
+ "round": 11,
+ "kind": "TEST ONLY",
+ "commit": "137ad019",
+ "test": "scripts/test/test_world_pass8_round11.py",
+ "fix": {
+  "AreaLight": "Light.check uses RaycastParams excluding the rig folder with RespectCanCollide and IgnoreWater."
+ }
+}
