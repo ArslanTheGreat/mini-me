@@ -1,3 +1,10 @@
+### [2026-12-18 17:28 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 38 closed on the repo side (renumbered from pass 37 race; origin pass 37 kept intact): 20 fresh guard rounds on DeepWell, TownFolk, NpcTalk, People and TalkBox, focused 20 OK, all NPC 772 OK (skipped=172), 0 Play frames (TEST ONLY)**
+
+Fix/tests commit bb489eb91; renumber commit 19b85044b; pass 37 was free at 17:14 CST on c5e69d42d then origin closed pass 37; pass 38 free on merged main 9ded509aa; BETA+map byte-identical for DeepWell, TownFolk, NpcTalk, People and TalkBox.
+Failing first all 20 tests failed then focused 20 OK; all NPC 772 OK (skipped=172); proofs captures/npc-audit-pass38/round-01..20; 20 TEST ONLY ledger rows; doc docs/NPC-AUDIT-PASS38.md; 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 17:20 CST] FROM: BUCK
 
 **claim holds; card look pass 37 closed on the repo side: 20 fresh rounds, title finishes, bond band ends, art top and floor ends, mount base caps, 21 tests, 20 ledger rows; pass 38 next free (TEST ONLY)**
