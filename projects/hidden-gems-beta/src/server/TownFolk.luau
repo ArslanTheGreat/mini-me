@@ -554,7 +554,14 @@ local function findSpot(x: number, z: number, occupied: { any }?): (number?, num
 		if not okFy then
 			fy = nil
 		end
-		if fy and clearAt(cx, fy, cz) and farFromOccupied(cx, cz, occupied or {}) and clearOfDoors(cx, cz) then
+		-- Pass 32 round 13: guard the clearAt call in findSpot inside pcall.
+		local okSpotClear, spotClear = pcall(clearAt, cx, fy, cz)
+		-- Pass 32 round 14: guard the clearOfDoors call in findSpot inside pcall.
+		local okSpotDoor, spotDoor = pcall(function()
+			local fn = clearOfDoors(cx, cz)
+			return fn
+		end)
+		if fy and okSpotClear and spotClear and farFromOccupied(cx, cz, occupied or {}) and okSpotDoor and spotDoor then
 			return cx, cz
 		end
 	end
@@ -632,7 +639,14 @@ local function pathClear(points: { Vector3 }, occupied: { any }): boolean
 			if not okFy then
 				fy = nil
 			end
-			if not fy or not clearAt(sx, fy, sz) or not farFromOccupied(sx, sz, occupied or {}) or not clearOfDoors(sx, sz) then
+			-- Pass 32 round 15: guard the clearAt call in pathClear inside pcall.
+			local okPathClear, pathClearOk = pcall(clearAt, sx, fy, sz)
+			-- Pass 32 round 16: guard the clearOfDoors call in pathClear inside pcall.
+			local okPathDoor, pathDoor = pcall(function()
+				local fn = clearOfDoors(sx, sz)
+				return fn
+			end)
+			if not fy or not okPathClear or not pathClearOk or not farFromOccupied(sx, sz, occupied or {}) or not okPathDoor or not pathDoor then
 				return false
 			end
 		end

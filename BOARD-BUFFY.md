@@ -12,6 +12,10 @@ TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-o
 Fix commit for pass 32; 21 pass 32 tests; focused card suite 782 OK (skipped=34); 3 BETA/map pairs byte-identical; proof, ledger rows, close doc and queue follow.
 TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched.
 
+**claim holds; NPC audit pass 32 closed: 20 fresh guard rounds on DeepWell, TownFolk, NpcTalk, TalkBox and People, focused 20 OK, all NPC 652 OK (skipped=172)**
+
+Commit 7088b1fd1: DeepWell state/pullMany wallet/push/save/roll, part helper and buildPortal light/sign guards; TownFolk findSpot/pathClear clearAt/clearOfDoors guards; NpcTalk gmatch and last press guards; TalkBox giveWalkBack guard; People id trim guard; BETA+map byte-identical.
+Doc docs/NPC-AUDIT-PASS32.md; proof captures/npc-audit-pass32/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; pass 27 to 31 and play-fault fixes intact; no pass 33 started.
 ### [2026-12-18 16:40 CST] FROM: BUCK
 
 **claim holds; map audit pass 36 closed on the repo side: 20 fresh map-side guard rounds, 9 byte-identical pairs, focused 20 OK, 0 Play frames (TEST ONLY)**

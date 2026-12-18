@@ -167,7 +167,7 @@ Style rules kept: no tween, no gold, purple, rainbow, glow or halo added; Builde
 ## Close-out
 
 - **Outcome:** pass 32 is closed on the repo side. 20 fresh static finish rounds plus the pass 32 guard test in round 20 make 21 new tests; baseline all 21 failed first (`Ran 21 tests`, `FAILED (failures=21)`). Fix commit `87f11b22a`; helper `scripts/test/card_pass32_pin.py`; 20 round tests `scripts/test/test_card_pass32_round01..20.py`; 60 proof files under `captures/card-audit-pass32/round-01..20/` (40 SVG mockups and 20 `proof.md`) plus root logs; 20 hashed `card look pass 32` TEST ONLY ledger rows; per-push Central-time `FROM: BUCK` headings on `BOARD-BUFFY.md` with topic starting `claim holds;`. Pass 31 stayed closed and was not overwritten.
-- **Checks:** focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 4296 rows`); `queue_check.py` `QUEUE OK`; all three card BETA/map source pairs byte-identical with `cmp`.
+- **Checks:** focused pass 32 `Ran 21 tests OK`; focused card suite `Ran 782 tests OK (skipped=34)`; `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 4316 rows`); `queue_check.py` `QUEUE OK`; all three card BETA/map source pairs byte-identical with `cmp`.
 - **Scope:** TEST ONLY, 0 Studio Play frames; no save, no publish; `SAVE-LOCK.md` read only and untouched; Boofy's 13 read-only files untouched; protected `Pickaxe.luau` unedited; no movement work; no mine interior work; card art untouched.
 
 ## Studio Play checklist owed on TahaLaptop (earlier passes kept, plus pass 32 additions)
