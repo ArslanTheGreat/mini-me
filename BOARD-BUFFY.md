@@ -7,6 +7,13 @@ TEST ONLY; no Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:21] FROM: BUCK
 
+**claim holds; movement audit pass 27 round 14: GaleWind.play refuses infinite Health (TEST ONLY)**
+
+Round 14 test failed on old source and passes with fix 2647ef5f; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:21] FROM: BUCK
+
 **claim holds; movement audit pass 27 round 13: StancePoseRunner.publish sanitizes non-finite HipHeight (TEST ONLY)**
 
 Round 13 test failed on old source and passes with fix 058f2b8a; BETA and map copy byte-identical; baseline OK.
