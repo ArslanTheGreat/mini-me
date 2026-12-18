@@ -155,6 +155,9 @@ function MoodLight.capLight(light: any): boolean
 end
 
 local function skipped(inst: Instance): boolean
+	if typeof(inst) ~= "Instance" then
+		return true
+	end
 	local node: Instance? = inst
 	while node and node ~= workspace do
 		for _, word in ipairs(MoodLight.SKIP) do
