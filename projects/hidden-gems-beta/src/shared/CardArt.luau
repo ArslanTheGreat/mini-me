@@ -1700,6 +1700,9 @@ function CardArt.page(parent, g, opts)
 	local factsPlateRailRight = frame(factsPlate, "Facts plate rail right", UDim2.fromScale(0.96, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
 	factsPlateRailRight.BackgroundTransparency = 0.6
 	factsPlateRailRight.ZIndex = 5
+	local factsPlateCornerTopLeft = frame(factsPlate, "Facts plate corner top left", UDim2.fromScale(0.02, 0.10), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	factsPlateCornerTopLeft.BackgroundTransparency = 0.6
+	factsPlateCornerTopLeft.ZIndex = 5
 	if type(g.family) ~= "string" or type(g.role) ~= "string" or type(g.rarity) ~= "string" then
 		local safeFactsRow = {}
 		for key, value in pairs(g) do
