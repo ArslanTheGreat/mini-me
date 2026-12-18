@@ -14,6 +14,13 @@ TEST ONLY, 0 Studio Play frames, no save or publish.
 
 ### [2026-12-18 02:49] FROM: BUCK
 
+**claim holds; NPC pass 10 rounds 17-20: Guidance state, DeepWell collection and Miner guards, TownFolk look guard**
+
+Guidance.blankState sanitizes start Shards; DeepWell.copyCollection and addDust sanitize counts; TownFolk.start validates look coordinates.
+Tests 17-20 pass; DeepWell and TownFolk BETA and map copies byte-identical; Guidance keeps map branches with the same fixes; TEST ONLY, 0 Play frames.
+
+### [2026-12-18 02:49] FROM: BUCK
+
 **claim holds; NPC pass 10 rounds 12-16: TalkBox remote and scan guards, Guidance time, pulls and root guards**
 
 TalkBox rebinds a replaced HG_Talk remote and caps the line scan to 60; Guidance.wordsLeft, pulls and dark-tier root are guarded; three old NPC pins updated to the new conditions.

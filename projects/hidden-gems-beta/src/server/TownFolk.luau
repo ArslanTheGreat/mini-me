@@ -549,8 +549,14 @@ function TownFolk.start()
 			continue
 		end
 		model.Parent = holder
+		local lookX = cfg.look and cfg.look.X
+		local lookZ = cfg.look and cfg.look.Z
+		if type(lookX) ~= "number" or type(lookZ) ~= "number" or lookX ~= lookX or lookZ ~= lookZ
+			or math.abs(lookX) == math.huge or math.abs(lookZ) == math.huge then
+			lookX, lookZ = x - 1, z
+		end
 		local spot = Vector3.new(x, floorY + 3.0, z)
-		local look = CFrame.lookAt(spot, Vector3.new(cfg.look.X, floorY + 3.0, cfg.look.Z))
+		local look = CFrame.lookAt(spot, Vector3.new(lookX, floorY + 3.0, lookZ))
 
 		if cfg.role == "sit" then
 			People.sit(model, look * CFrame.new(0, -1.2, 0))

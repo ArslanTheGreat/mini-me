@@ -65,8 +65,8 @@ local function copyCollection(src)
 		return out
 	end
 	for id, count in pairs(src) do
-		if type(id) == "string" and type(count) == "number" then
-			out[id] = count
+		if type(id) == "string" and type(count) == "number" and count == count and math.abs(count) ~= math.huge and count >= 0 then
+			out[id] = math.floor(count)
 		end
 	end
 	return out
@@ -179,7 +179,8 @@ function DeepWell.addDust(player: Player, amount: number)
 		return 0
 	end
 	-- the Miner girl is the small mining bonus: one more Shards on every seam
-	if (p.collection["miner"] or 0) > 0 then
+	local miners = p.collection["miner"]
+	if type(miners) == "number" and miners == miners and math.abs(miners) ~= math.huge and miners > 0 then
 		amount += 1
 	end
 	local ok, balance = pcall(function()
