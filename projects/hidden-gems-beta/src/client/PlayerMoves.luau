@@ -310,6 +310,7 @@ end
 UserInputService.JumpRequest:Connect(function()
 	parkourJump = true
 	local character = player.Character
+	if character and typeof(character) ~= "Instance" then character = nil end
 	local hum = character and character:FindFirstChildOfClass("Humanoid")
 	if not (character and hum) then
 		return
@@ -361,6 +362,7 @@ UserInputService.JumpRequest:Connect(function()
 	-- PASS 316: only the second jump stamps the tuck time. MovePoseRunner reads this to play the 0.20 s tuck.
 	character:SetAttribute("HG_DoubleJumpAt", now)
 	local root = character:FindFirstChild("HumanoidRootPart")
+	if root and not root:IsA("BasePart") then root = nil end
 	local velocity = if root then root.AssemblyLinearVelocity else Vector3.zero
 	hum:ChangeState(Enum.HumanoidStateType.Jumping)
 	if root then
@@ -642,7 +644,9 @@ local function stepSprint(dt)
 		return
 	end
 	local character = player.Character
+	if character and typeof(character) ~= "Instance" then character = nil end
 	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if root and not root:IsA("BasePart") then root = nil end
 	local allowed = sprintAllowed(hum)
 	local wantsSprint = requested and allowed
 
@@ -709,7 +713,7 @@ local function stepSprint(dt)
 		wallProbeCache = nil
 	end
 	-- The stick takes over during a vault, so its captured direction is what Parkour sees until it ends.
-	local moveInput = if currentlyVaulting and parkour.dir then
+	local moveInput = if currentlyVaulting and type(parkour.dir) == "table" then
 		{ x = parkour.dir.x, z = parkour.dir.z }
 	else
 		{ x = hum.MoveDirection.X, z = hum.MoveDirection.Z }
