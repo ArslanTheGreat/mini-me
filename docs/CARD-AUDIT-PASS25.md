@@ -166,3 +166,20 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass25_round20.py` failed first, then passed; focused card suite `Ran 633 tests OK (skipped=34)`; count mirror 2 OK at 7353; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Close-out
+
+- **Outcome:** pass 25 is closed on the repo side. 20 fresh rounds (18 static finish rounds and 2 odd-data guards) plus the pass 25 guard in round 20 make 21 new tests. Fix commits run from R1 `b24c8c483` to R20 `88103bc40`; helper `scripts/test/card_pass25_pin.py`; 20 round tests under `scripts/test/test_card_pass25_round01..20.py`; 60 proof files under `captures/card-audit-pass25/round-01..20/` (40 SVG mockups and 20 `proof.md`); 20 hashed `card look pass 25` TEST ONLY ledger rows; per-round Central-time `FROM: BUCK` headings on `BOARD-BUFFY.md`.
+- **Checks:** focused pass 25 `Ran 21 tests OK`; focused pass 24 `Ran 21 tests OK`; focused pass 23 `Ran 21 tests OK`; focused pass 22 `Ran 21 tests OK`; focused card suite `Ran 633 tests OK (skipped=34)`; count mirror `Ran 2 tests OK` at 7388; `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3941 rows`); `queue_check.py` `QUEUE OK`; `test_map_audit_loop` `Ran 9 tests OK`; `maintain.py --check --tests 7388` consistent; all three card BETA/map source pairs byte-identical. Full suite on the merged tree before mirror sync: `Ran 7388 tests in 139.721s`, `FAILED (failures=10, skipped=1883)` = 2 count mirror failures fixed by the 7388 sync plus 8 outside-lane baseline world/map failures (`test_world_pass4_round20` x2, `test_world_pass4_round8` x2, `test_world_pass5_round3` x1, `test_map_pass19_round19` x1, `test_map_pass2_round3` x1, `test_world_pass12_round10` x1), not touched; no card-lane failure.
+- **Merge close on current main:** merged origin/main `139e5297c` into this lane at `c50bf89fa`, keeping both sides on `BOARD-BUFFY.md`. Mirror synced to 7388. Full suite 7388 tests with 8 outside-lane failures and 2 mirror failures fixed by the sync.
+- **Scope:** TEST ONLY, 0 Studio Play frames; no save, no publish; `SAVE-LOCK.md` read only and untouched; Boofy's 13 read-only files untouched; protected `Pickaxe.luau` unedited; R6 only, no R15; movement stays closed.
+
+## Studio Play checklist owed on TahaLaptop (pass 24 and earlier kept, plus pass 25 additions)
+
+Pass 24 checklist items 46-50 stay as written in `docs/CARD-AUDIT-PASS24.md`, pass 23 items 41-45 stay as written in `docs/CARD-AUDIT-PASS23.md`, pass 22 items 36-40 stay as written in `docs/CARD-AUDIT-PASS22.md`, and pass 21 items 30-35 stay as written in `docs/CARD-AUDIT-PASS21.md`. Pass 25 adds:
+
+51. Card face at 320 px: Name plate base corner left/right (R1, R2), Text box base corner left/right (R3, R4), Description foot corner left/right (R5, R6), Page title corner left/right (R7, R8) and Rarity divider cap top/bottom (R9, R10) close their corners quietly with no clipped name, text or art and no thick edge.
+52. Tap page at 320 px: Description foot corners (R5, R6) and Page title corners (R7, R8) sit inside the page with no overlap on sentence or title text and no edge gap.
+53. Party edge mount at 320 px: Edge mount corner bottom left/right (R11, R12) cap the bottom outer corners quietly with no thick edge or HUD overlap.
+54. Detail panel and reveal cinema at 320 px: Detail title plate rail top/bottom (R13, R14), Reveal name plate rail left/right (R15, R16) and Reveal chip top/bottom rail (R17, R18) sit quiet inside their frames with no clipped title, name or chip text and no new frame edge.
+55. Bad-data safety at 320 px: a control-character draw name fallback is cleaned before the name label (R19), and an infinite camera viewport width falls back to 320 px and the 34 px chip height (R20); no card, page or chip shows an Output error or missing text.
+
