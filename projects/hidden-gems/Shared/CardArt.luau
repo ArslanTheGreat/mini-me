@@ -1420,6 +1420,9 @@ function CardArt.page(parent, g, opts)
 	local bondTrackLip = frame(bondTrack, "Bond track lip", UDim2.fromScale(0.02, 0.18), UDim2.fromScale(0.96, 0.28), Color3.fromRGB(186, 176, 158))
 	bondTrackLip.BackgroundTransparency = 0.65
 	bondTrackLip.ZIndex = 4
+	local bondBand = frame(bondTrack, "Bond band", UDim2.fromScale(0.04, 0.34), UDim2.fromScale(0.92, 0.32), Color3.fromRGB(186, 176, 158))
+	bondBand.BackgroundTransparency = 0.55
+	bondBand.ZIndex = 4
 	local bondFill = frame(bondTrack, "Bond fill", UDim2.fromScale(0, 0), UDim2.fromScale(math.clamp(rawBond, 0, 1), 1), rank.colour)
 	bondFill.ZIndex = 3
 	local bondFillCorner = Instance.new("UICorner")
