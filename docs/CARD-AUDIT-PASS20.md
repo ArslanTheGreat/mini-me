@@ -37,3 +37,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-04/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass20_round04.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 05 - Ability pill base line
+
+- **Fault / gap:** The tap page ability pill had a top highlight but no dark inner base line, so the pill looked soft at 320 px.
+- **Fix:** Add a static dark Page pill base line inside the ability pill at scale 0.05, 0.80 size 0.9 by 0.12, FRAME_INK at 0.55, ZIndex 4. Fix commit `ba31cdf19`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-05/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass20_round05.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
