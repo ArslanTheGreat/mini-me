@@ -102,3 +102,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass22_round12.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7208; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - Edge mount side foot right
+
+- **Fault / gap:** The party edge mount right side ended at the foot with no small cap, so the side line read open at the base.
+- **Fix:** Add a static 1 x 1 stone Edge mount side foot right cap inside each edge mount at x -2 from the right, y -3 from the base, transparency 0.7, ZIndex 1. Fix commit `d60795de3`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass22/round-13/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass22_round13.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7209; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
