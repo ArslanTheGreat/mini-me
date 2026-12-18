@@ -24,6 +24,10 @@ local player = Players.LocalPlayer
 local TOOLS = { "sack", "lantern", "spyglass", "shield", "bandage" }
 
 local function isToolId(id: string): boolean
+	-- Pass 44 round 11: a non-table TOOLS list must not be walked with ipairs.
+	if type(TOOLS) ~= "table" then
+		return false
+	end
 	for _, name in ipairs(TOOLS) do
 		if name == id then
 			return true
@@ -232,8 +236,13 @@ local function showSpyglass(onNow: boolean)
 		if cam ~= nil and typeof(cam) ~= "Instance" then
 			cam = nil
 		end
-		if cam then
-			cam.FieldOfView = spyglassBase
+		-- Pass 44 round 12: a non-number, NaN or infinite stored FOV must not be restored.
+		local base = spyglassBase
+		if type(base) ~= "number" or base ~= base or math.abs(base) == math.huge then
+			base = nil
+		end
+		if cam and base then
+			cam.FieldOfView = base
 		end
 		spyglassBase = nil
 		spyglassCamera = nil

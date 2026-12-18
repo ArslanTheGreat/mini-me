@@ -117,7 +117,8 @@ function PickaxeTiers.byKey(key): any
 		return nil
 	end
 	for _, tier in ipairs(PickaxeTiers.tiers) do
-		if tier.key == key then
+		-- Pass 44 round 2: a non-table tier entry must not be indexed for its key.
+		if type(tier) == "table" and tier.key == key then
 			return tier
 		end
 	end

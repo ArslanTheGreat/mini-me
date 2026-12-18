@@ -129,12 +129,17 @@ local holder = nil
 
 local function nodeState(model)
 	local s = state[model]
+	-- Pass 44 round 15: a truthy non-table state entry must be replaced before indexing.
+	if type(s) ~= "table" then
+		s = nil
+	end
 	if not s then
 		-- lastHit is the ORE-DROPS rhythm: one hit a player every 0.4 s on this seam
 		s = { hits = {}, respawnAt = 0, lastHit = {}, look = nil }
 		state[model] = s
 	end
-	if not s.lastHit then
+	-- Pass 44 round 16: a truthy non-table lastHit map must be replaced before indexing.
+	if type(s.lastHit) ~= "table" then
 		s.lastHit = {}
 	end
 	return s
@@ -174,7 +179,11 @@ local function reward(player, model, quiet)
 	if model:GetAttribute('Rush') then
 		return
 	end
-	local kind = model:GetAttribute('Kind') or 'tier1'
+	-- Pass 44 round 18: a non-string Kind attribute must not reach Mining.makeCore.
+	local kind = model:GetAttribute('Kind')
+	if type(kind) ~= 'string' or kind == '' then
+		kind = 'tier1'
+	end
 	local core = Mining.makeCore(kind, coin(), coin())
 	-- Pass 88: the miner owns the list, so the payout and the bench always agree.
 	local held = MiningService.addCores(player, core)
@@ -261,7 +270,12 @@ local function onPrompt(player, model, quiet)
 	profile = { pick = pick }
 	if (profile.pick or 1) < need then
 		-- Pass 336: same article rule as PhysicalMining.strike (Iron and Obsidian take "an").
-		local picked = Config.picks[need]
+		-- Pass 44 round 17: a non-table Config.picks must not be indexed.
+		local picks = Config.picks
+		if type(picks) ~= 'table' then
+			picks = {}
+		end
+		local picked = picks[need]
 		local article = if picked and (string.sub(picked, 1, 1) == 'I' or string.sub(picked, 1, 1) == 'O') then 'an' else 'a'
 		Save.toast(player, 'This seam needs ' .. article .. ' ' .. (picked or 'better pick') .. '.')
 		return
