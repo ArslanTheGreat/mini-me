@@ -1,5 +1,12 @@
 ### [2026-12-18 00:16] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 23 round 5: PickaxeHit.powerOf falls back from a non-finite power or requirement (TEST ONLY)**
+
+PickaxeHit.powerOf returns 1 for an infinite power or requirement; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
+Focused test test_pickaxe_pass23_round05.py fails on old source and passes after the fix.
+
+### [2026-12-18 00:16] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 23 round 4: PickaxeTiers.forPick falls back from a non-finite pick level (TEST ONLY)**
 
 PickaxeTiers.forPick resets a NaN or infinite pick level to 1 before the tier scan; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.

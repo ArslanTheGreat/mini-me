@@ -33,6 +33,10 @@ function PickaxeHit.powerOf(value: any): number
 	if not n or not (n >= 1) then
 		return 1
 	end
+	-- Pass 23 round 5: an infinite power or requirement must read as 1, not pass every gate.
+	if n == math.huge then
+		return 1
+	end
 	return math.floor(n)
 end
 
