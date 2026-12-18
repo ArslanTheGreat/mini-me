@@ -1110,6 +1110,8 @@ function CardArt.page(parent, g, opts)
 	if string.match(heading.Text, "%S") == nil then
 		heading.Text = "?"
 	end
+	heading.TextScaled = false
+	heading.TextSize = 16
 
 	local abilityName = abilityParts(g)
 	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.21), UDim2.fromScale(0.62, 0.09),
