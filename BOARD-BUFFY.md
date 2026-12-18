@@ -1,3 +1,9 @@
+### [2026-12-18 03:17 CST] FROM: BUCK
+
+**claim holds; card look pass 15 round 17: card face top frame bright lip (TEST ONLY)**
+
+Test `scripts/test/test_card_pass15_round17.py` failed first then passed; BETA fix: a new Frame top lip 1 px high line at 15, 4, 66 wide in stone 186, 176, 158 at 0.5 transparency, ZIndex 2 sits on the top frame edge between the corner brackets. Map copy matches; proof `captures/card-audit-pass15/round-17/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; frame brackets, side rails, rim, bevel and one 8 px frame shape kept; art untouched.
+
 ### [2026-12-18 03:16 CST] FROM: BUCK
 
 **claim holds; card look pass 15 round 16: card face art floor rarity line (TEST ONLY)**
