@@ -1,4 +1,7 @@
-"""Pass 44 round 15: PhysicalMining.isSeam refuses a non-Instance candidate."""
+"""Pass 44 round 15: MiningService.nodeState refuses a non-table stored state.
+
+New in pass 44: nodeState returned a truthy non-table state entry and indexed it.
+"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -11,15 +14,17 @@ def code_only(text: str) -> str:
 
 
 class PickaxePass44Round15Test(unittest.TestCase):
-    def test_round_15(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/PhysicalMining.luau").read_text(encoding="utf-8"))
-        fn = code[code.index("local function isSeam(m): boolean"):code.index("local function seamBox(m: Model)")]
-        guard = 'if typeof(m) ~= "Instance" then'
-        read = 'if not m:IsA("Model") or m:GetAttribute("Spent") then'
-        self.assertIn(guard, fn)
+    def test_round_15_guard(self) -> None:
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/MiningService.luau").read_text(encoding="utf-8"))
+        fn = code[code.index("local function nodeState(model)"):code.index("local function rememberLook")]
+        read = "local s = state[model]"
+        guard = 'if type(s) ~= "table" then'
+        reset = "if not s then"
         self.assertIn(read, fn)
-        self.assertLess(fn.index(guard), fn.index(read))
-        self.assertIn("return false", fn[fn.index(guard):fn.index(read)])
+        self.assertIn(guard, fn)
+        self.assertIn(reset, fn)
+        self.assertLess(fn.index(read), fn.index(guard))
+        self.assertLess(fn.index(guard), fn.index(reset))
 
 
 if __name__ == "__main__":

@@ -24,7 +24,9 @@ class NpcPass14Round12(unittest.TestCase):
             # Pass 16 source commit aba5500e: the snipe frame IsA is guarded inside pcall.
             self.assertIn("local okFrame, isFrame = pcall(function()", block, path)
             self.assertIn("if okFrame and isFrame and frame.Visible and tallEnough(frame) then", block, path)
-            self.assertIn("if child:IsA(\"GuiObject\") and child.Visible and tallEnough(child) then", block, path)
+            # Pass 17 source commit f185fd21: the panel child IsA is guarded inside pcall.
+            self.assertIn("local okChild, isChild = pcall(function()", block, path)
+            self.assertIn("if okChild and isChild and child.Visible and tallEnough(child) then", block, path)
             self.assertNotIn("and child.AbsoluteSize.Y > 200", block, path)
 
 

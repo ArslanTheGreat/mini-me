@@ -15,10 +15,14 @@ class T(unittest.TestCase):
             self.assertIn("local FALLBACK_WALK = 18", s, str(p))
             stop = s[s.index("local function stopWalk()"):s.index("local function giveWalkBack()")]
             watch = s[s.index("local function watch()"):s.index("\tlocal vp = viewport()", s.index("local function watch()"))]
-            for name, body in (("stopWalk", stop), ("watch", watch)):
-                self.assertIn("savedWalk = hum.WalkSpeed", body, f"{p} {name}")
+            # NPC pass 17 round 12 (ba3e6dfb5) reads WalkSpeed inside pcall in stopWalk.
+            self.assertIn("local okSpeed, speed = pcall(function()", stop, f"{p} stopWalk")
+            self.assertIn("return hum.WalkSpeed", stop, f"{p} stopWalk")
+            self.assertIn("if okSpeed and type(speed) == \"number\" and speed == speed and speed > 0 and speed ~= math.huge and speed ~= -math.huge then", stop, f"{p} stopWalk")
+            for name, body, saved in (("stopWalk", stop, "savedWalk = speed"), ("watch", watch, "savedWalk = hum.WalkSpeed")):
+                self.assertIn(saved, body, f"{p} {name}")
                 self.assertIn("else\n\t\t\tsavedWalk = FALLBACK_WALK\n\t\tend", body, f"{p} {name}")
-                self.assertLess(body.index("savedWalk = hum.WalkSpeed"), body.index("savedWalk = FALLBACK_WALK"), f"{p} {name}")
+                self.assertLess(body.index(saved), body.index("savedWalk = FALLBACK_WALK"), f"{p} {name}")
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"))
 
 

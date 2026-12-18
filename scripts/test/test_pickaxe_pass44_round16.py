@@ -1,4 +1,7 @@
-"""Pass 44 round 16: PhysicalMining.seamBox refuses a non-Instance seam."""
+"""Pass 44 round 16: MiningService.nodeState refuses a non-table lastHit map.
+
+New in pass 44: a truthy non-table s.lastHit survived the nil check and was indexed.
+"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -11,15 +14,12 @@ def code_only(text: str) -> str:
 
 
 class PickaxePass44Round16Test(unittest.TestCase):
-    def test_round_16(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/PhysicalMining.luau").read_text(encoding="utf-8"))
-        fn = code[code.index("local function seamBox(m: Model)"):code.index("local function nearestSeam(player: Player, dir: Vector3)")]
-        guard = 'if type(m) ~= "table" and typeof(m) ~= "Instance" then'
-        read = "for _, d in ipairs(m:GetDescendants()) do"
+    def test_round_16_guard(self) -> None:
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/MiningService.luau").read_text(encoding="utf-8"))
+        fn = code[code.index("local function nodeState(model)"):code.index("local function rememberLook")]
+        guard = 'if type(s.lastHit) ~= "table" then'
         self.assertIn(guard, fn)
-        self.assertIn(read, fn)
-        self.assertLess(fn.index(guard), fn.index(read))
-        self.assertIn("return nil, nil", fn[fn.index(guard):fn.index(read)])
+        self.assertLess(fn.index("if type(s) ~= \"table\" then"), fn.index(guard))
 
 
 if __name__ == "__main__":

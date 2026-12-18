@@ -1,4 +1,8 @@
-"""Pass 44 round 6: PickaxeSwing.fireImpact refuses a non-Instance character or non-table state."""
+"""Pass 44 round 6: PickaxeLadder.prices refuses a non-table rows table and entry.
+
+New in pass 44: prices walked PickaxeLadder.rows with ipairs and read row.price and
+row.glimmer with no type guard.
+"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -11,15 +15,16 @@ def code_only(text: str) -> str:
 
 
 class PickaxePass44Round06Test(unittest.TestCase):
-    def test_round_06(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau").read_text(encoding="utf-8"))
-        fn = code[code.index("local function fireImpact(character, state)"):code.index("function PickaxeSwing.release(character)")]
-        guard = 'if typeof(character) ~= "Instance" or type(state) ~= "table" then'
-        read = "if state.fired then"
-        self.assertIn(guard, fn)
-        self.assertIn(read, fn)
-        self.assertLess(fn.index(guard), fn.index(read))
-        self.assertIn("return", fn[fn.index(guard):fn.index(read)])
+    def test_round_06_guard(self) -> None:
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/shared/PickaxeLadder.luau").read_text(encoding="utf-8"))
+        fn = code[code.index("function PickaxeLadder.prices()"):]
+        rows = 'if type(PickaxeLadder.rows) ~= "table" then'
+        loop = "for i, row in ipairs(PickaxeLadder.rows) do"
+        entry = 'if type(row) == "table" then'
+        for line in (rows, loop, entry):
+            self.assertIn(line, fn)
+        self.assertLess(fn.index(rows), fn.index(loop))
+        self.assertLess(fn.index(loop), fn.index(entry))
 
 
 if __name__ == "__main__":

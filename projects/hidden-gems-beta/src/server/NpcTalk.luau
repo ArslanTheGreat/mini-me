@@ -222,9 +222,17 @@ end
 
 local function lastLineFor(model)
 	local said = model:FindFirstChild("HG_LastLine")
-	if said and not said:IsA("StringValue") then
-		said:Destroy()
-		said = nil
+	if said then
+		-- Pass 17 round 8: guard the said IsA check inside pcall.
+		local okSaid, isSaid = pcall(function()
+			return said:IsA("StringValue")
+		end)
+		if not okSaid or not isSaid then
+			pcall(function()
+				said:Destroy()
+			end)
+			said = nil
+		end
 	end
 	if not said then
 		said = Instance.new("StringValue")
@@ -327,9 +335,17 @@ function NpcTalk.start()
 		if isPerson(model) then
 			model:SetAttribute("HG_TalkDressed", true)
 			local prompt = model:FindFirstChild("HG_TalkPrompt")
-			if prompt and not prompt:IsA("ProximityPrompt") then
-				prompt:Destroy()
-				prompt = nil
+			if prompt then
+				-- Pass 17 round 9: guard the existing prompt IsA check inside pcall.
+				local okPrompt, isPrompt = pcall(function()
+					return prompt:IsA("ProximityPrompt")
+				end)
+				if not okPrompt or not isPrompt then
+					pcall(function()
+						prompt:Destroy()
+					end)
+					prompt = nil
+				end
 			end
 			local children = {}
 			for _, child in ipairs(model:GetChildren()) do
@@ -337,8 +353,16 @@ function NpcTalk.start()
 			end
 			for _, child in ipairs(children) do
 				if child ~= prompt and child.Name == "HG_TalkPrompt" then
-					if prompt == nil and child:IsA("ProximityPrompt") then
-						prompt = child
+					-- Pass 17 round 10: guard the child IsA check inside pcall.
+					local okChild, isChild = pcall(function()
+						return child:IsA("ProximityPrompt")
+					end)
+					if okChild and isChild then
+						if prompt == nil then
+							prompt = child
+						else
+							child:Destroy()
+						end
 					else
 						child:Destroy()
 					end

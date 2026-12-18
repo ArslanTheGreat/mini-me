@@ -1,4 +1,8 @@
-"""Pass 44 round 4: PickaxeSwing.shakeOn refuses a non-Instance character."""
+"""Pass 44 round 4: PickaxeLadder.byKey refuses a non-table rows table and entry.
+
+New in pass 44: byKey walked PickaxeLadder.rows with ipairs and read row.key with
+no type guard.
+"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -11,15 +15,16 @@ def code_only(text: str) -> str:
 
 
 class PickaxePass44Round04Test(unittest.TestCase):
-    def test_round_04(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau").read_text(encoding="utf-8"))
-        fn = code[code.index("local function shakeOn(character): boolean"):code.index("local function holdTime(character): number?")]
-        guard = 'if typeof(character) ~= "Instance" then'
-        read = "local player = Players:GetPlayerFromCharacter(character)"
-        self.assertIn(guard, fn)
-        self.assertIn(read, fn)
-        self.assertLess(fn.index(guard), fn.index(read))
-        self.assertIn("return false", fn[fn.index(guard):fn.index(read)])
+    def test_round_04_guard(self) -> None:
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/shared/PickaxeLadder.luau").read_text(encoding="utf-8"))
+        fn = code[code.index("function PickaxeLadder.byKey(key: string)"):code.index("function PickaxeLadder.meshFor")]
+        rows = 'if type(PickaxeLadder.rows) ~= "table" then'
+        loop = "for i, row in ipairs(PickaxeLadder.rows) do"
+        entry = 'if type(row) == "table" and row.key == key then'
+        for line in (rows, loop, entry):
+            self.assertIn(line, fn)
+        self.assertLess(fn.index(rows), fn.index(loop))
+        self.assertLess(fn.index(loop), fn.index(entry))
 
 
 if __name__ == "__main__":

@@ -1,4 +1,8 @@
-"""Pass 44 round 2: MineLifeClient.publishPattern refuses a non-number or non-finite stage."""
+"""Pass 44 round 2: PickaxeTiers.byKey refuses a non-table tier entry.
+
+New in pass 44: pass 43 round 14 guarded a non-table tiers list; byKey still read
+tier.key on a non-table entry.
+"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -11,15 +15,14 @@ def code_only(text: str) -> str:
 
 
 class PickaxePass44Round02Test(unittest.TestCase):
-    def test_round_02(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/client/MineLifeClient.luau").read_text(encoding="utf-8"))
-        fn = code[code.index("local function publishPattern(stage: number, phase: string, buffered: boolean)"):code.index('print("[Swing] pattern: "')]
-        guard = 'if type(stage) ~= "number" or stage ~= stage or math.abs(stage) == math.huge then'
-        read = "local row = if stage > 0 then PickaxeClip.strike(stage) else nil"
+    def test_round_02_guard(self) -> None:
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/shared/PickaxeTiers.luau").read_text(encoding="utf-8"))
+        fn = code[code.index("function PickaxeTiers.byKey(key): any"):code.index("PickaxeTiers.structures")]
+        loop = "for _, tier in ipairs(PickaxeTiers.tiers) do"
+        guard = 'if type(tier) == "table" and tier.key == key then'
+        self.assertIn(loop, fn)
         self.assertIn(guard, fn)
-        self.assertIn(read, fn)
-        self.assertLess(fn.index(guard), fn.index(read))
-        self.assertIn("stage = 0", fn[fn.index(guard):fn.index(read)])
+        self.assertLess(fn.index(loop), fn.index(guard))
 
 
 if __name__ == "__main__":

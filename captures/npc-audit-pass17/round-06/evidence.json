@@ -1,0 +1,17 @@
+{
+  "pass": 17,
+  "round": 6,
+  "title": "TownFolk.start guards the Humanoid count IsA check inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "ba3e6dfb5",
+  "test_file": "scripts/test/test_npc_pass17_round06.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/TownFolk.luau",
+    "projects/hidden-gems/Server/TownFolk.luau",
+    "scripts/test/test_npc_pass17_round06.py"
+  ]
+}

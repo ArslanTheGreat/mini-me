@@ -76,6 +76,9 @@ function Finish.domes()
 	if not folder then
 		return 0
 	end
+	if not folder.Parent then
+		return 0
+	end
 	local hidden, built, done = 0, 0, 0
 	local found = {}
 	for _, d in ipairs(workspace:GetDescendants()) do
@@ -136,6 +139,9 @@ function Finish.sweep()
 	if not folder then
 		return
 	end
+	if not folder.Parent then
+		return
+	end
 	local town = Vector3.new(4050, 30, 820)
 	for _, g in ipairs(SWEEP) do
 		local hidden, built, skipped = 0, 0, 0
@@ -169,6 +175,9 @@ end
 -- ---------------------------------------------------------------- the climb joins
 function Finish.climb()
 	if not folder then
+		return 0
+	end
+	if not folder.Parent then
 		return 0
 	end
 	local route = workspace:FindFirstChild("HG_TreeRoute")

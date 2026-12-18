@@ -96,17 +96,25 @@ function Seams.faceOf(entry, at: Vector3): Vector3
 	if type(entry) ~= "table" then
 		return if typeof(at) == "Vector3" then at else Vector3.zero
 	end
-	if entry.box and entry.size then
+	-- Pass 44 round 10: a box or size of the wrong type must not reach closestOnBox.
+	if typeof(entry.box) == "CFrame" and typeof(entry.size) == "Vector3" then
 		return Seams.closestOnBox(entry.box, entry.size, at)
 	end
-	return entry.point
+	-- Pass 44 round 10: a non-Vector3 point must not be returned as a hit point.
+	if typeof(entry.point) == "Vector3" then
+		return entry.point
+	end
+	return if typeof(at) == "Vector3" then at else Vector3.zero
 end
 
 -- The same list as bare models, for a caller that only needs the instances.
 function Seams.models(): { Model }
 	local out = {}
 	for _, entry in ipairs(Seams.all()) do
-		table.insert(out, entry.model)
+		-- Pass 44 round 8: a non-table or non-Instance entry must not be inserted as a model.
+		if type(entry) == "table" and typeof(entry.model) == "Instance" then
+			table.insert(out, entry.model)
+		end
 	end
 	return out
 end
@@ -116,10 +124,13 @@ end
 function Seams.folders(): { Instance }
 	local seen, out = {}, {}
 	for _, entry in ipairs(Seams.all()) do
-		local parent = entry.model.Parent
-		if parent and not seen[parent] then
-			seen[parent] = true
-			table.insert(out, parent)
+		-- Pass 44 round 9: a non-table or non-Instance entry must not be read for a parent.
+		if type(entry) == "table" and typeof(entry.model) == "Instance" then
+			local parent = entry.model.Parent
+			if parent and not seen[parent] then
+				seen[parent] = true
+				table.insert(out, parent)
+			end
 		end
 	end
 	return out

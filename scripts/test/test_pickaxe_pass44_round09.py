@@ -1,4 +1,8 @@
-"""Pass 44 round 9: PhysicalMining.sibling refuses a non-string sibling name."""
+"""Pass 44 round 9: Seams.folders skips a non-table or non-Instance entry.
+
+New in pass 44: folders read entry.model.Parent with no type guard on the entry or
+model.
+"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -11,15 +15,17 @@ def code_only(text: str) -> str:
 
 
 class PickaxePass44Round09Test(unittest.TestCase):
-    def test_round_09(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/PhysicalMining.luau").read_text(encoding="utf-8"))
-        fn = code[code.index("local function sibling(name: string)"):code.index("local function part(parent, name, size, cf, color, material, extra)")]
-        guard = 'if type(name) ~= "string" then'
-        read = "script.Parent:FindFirstChild(name)"
+    def test_round_09_guard(self) -> None:
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/shared/Seams.luau").read_text(encoding="utf-8"))
+        fn = code[code.index("function Seams.folders(): { Instance }"):code.index("function Seams.nearest")]
+        loop = "for _, entry in ipairs(Seams.all()) do"
+        guard = 'if type(entry) == "table" and typeof(entry.model) == "Instance" then'
+        parent = "local parent = entry.model.Parent"
+        self.assertIn(loop, fn)
         self.assertIn(guard, fn)
-        self.assertIn(read, fn)
-        self.assertLess(fn.index(guard), fn.index(read))
-        self.assertIn("return nil", fn[fn.index(guard):fn.index(read)])
+        self.assertIn(parent, fn)
+        self.assertLess(fn.index(loop), fn.index(guard))
+        self.assertLess(fn.index(guard), fn.index(parent))
 
 
 if __name__ == "__main__":

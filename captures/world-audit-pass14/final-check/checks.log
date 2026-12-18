@@ -1,0 +1,46 @@
+== pass 14 focused ==
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.002s
+
+OK
+== world pass suite ==
+AssertionError: 'local size = camera and camera.ViewportSize or Vector2.new(1280, 720)' not found in 'local function viewport()\n\t-- Pass 15 round 17: read the camera ViewportSize inside pcall so a malformed camera is ignored.\n\tlocal okSize, size = pcall(function()\n\t\treturn workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or nil\n\tend)\n\tif not okSize or size == nil then\n\t\tsize = Vector2.new(1280, 720)\n\tend\n\t-- Pass 12 round 11: read a malformed ViewportSize inside pcall before using its fields.\n\tlocal ok, sx, sy = pcall(function()\n\t\treturn size.X, size.Y\n\tend)\n\tlocal w = if ok then finiteNumber(sx, 1280) else 1280\n\tlocal h = if ok then finiteNumber(sy, 720) else 720\n\treturn HudLayout.viewport(w, h)\nend\n\nlocal function tooLong(text, limit)\n\tlocal n = utf8.len(text)\n\tif n == nil then\n\t\treturn #text > limit\n\tend\n\treturn n > limit\nend\n\nlocal function clipChars(text, limit)\n\tlocal n = utf8.len(text)\n\tif n == nil or n <= limit then\n\t\treturn text\n\tend\n\tlocal stop = utf8.offset(text, limit + 1)\n\tif not stop then\n\t\treturn text\n\tend\n\treturn string.sub(text, 1, stop - 1)\nend\n\n' : /workspace/chats/98d1492ad9c472fdcea7358b/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+----------------------------------------------------------------------
+Ran 364 tests in 0.046s
+
+FAILED (failures=1)
+== byte-identical pairs ==
+SAME client/GearPanel
+SAME client/GuidePanel
+SAME client/HudClient
+SAME client/PhotoHelper
+SAME client/PhotoModeClient
+SAME client/SprintBar
+SAME client/TravelDoorsClient
+SAME client/VillageReveal
+SAME server/AreaLight
+SAME server/Claim
+SAME server/DayCycle
+SAME server/FindGround
+SAME server/MoodLight
+SAME server/RusticLook
+SAME server/SeamWalk
+SAME shared/Landing
+SAME shared/WalletLogic
+== queue ==
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+== proof ledger ==
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2916 rows
+
+== full suite ==
+Ran 6142 tests in 119.443s FAILED (failures=10, skipped=1836); 0 pass 14 failures
+outside-lane failures (reported, not edited):
+- test_count_mirror (2)
+- test_map_pass26_round1, round2, round3, round20 (SeamRush guards not on main)
+- test_map_pass4_round6 (DeepWell cooldown pin)
+- test_pickaxe_feel_pass2_round15 (spark bias)
+- test_stamina (bar geometry pin)
+- test_world_pass3_round19 (TalkBox viewport pin)

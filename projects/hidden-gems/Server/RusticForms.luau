@@ -8,7 +8,10 @@
 -- Nothing the game needs is moved or deleted: an old canopy or trunk is hidden (transparency 1,
 -- shadow off) and the new form is built around it, collision untouched. Every count is printed.
 
-local TreeSpots = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("TreeSpots"))
+local okSpots, TreeSpotsModule = pcall(function()
+	return require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("TreeSpots"))
+end)
+local TreeSpots = if okSpots and type(TreeSpotsModule) == "table" then TreeSpotsModule else {}
 
 local Forms = {}
 
@@ -30,11 +33,19 @@ local root = nil
 local added = 0
 
 local function folder(name, parent)
-	local f = (parent or root):FindFirstChild(name)
+	local base = if typeof(parent) == "Instance" then parent else root
+	if typeof(base) ~= "Instance" then
+		base = workspace
+	end
+	local f = base:FindFirstChild(name)
+	if f and not f:IsA("Folder") then
+		f:Destroy()
+		f = nil
+	end
 	if not f then
 		f = Instance.new("Folder")
 		f.Name = name
-		f.Parent = parent or root
+		f.Parent = base
 	end
 	return f
 end
@@ -186,7 +197,7 @@ local function occupied()
 	if depth then
 		for _, t in ipairs(depth:GetChildren()) do
 			local trunk = t:FindFirstChild("Tree trunk", true)
-			if trunk then
+			if trunk and trunk:IsA("BasePart") then
 				table.insert(spots, trunk.Position)
 			end
 		end
@@ -225,10 +236,14 @@ function Forms.trees()
 	local rebuilt, hidden, treeParts, noGround, held = 0, 0, 0, 0, 0
 	local treeFolder = folder("Trees")
 	local taken = occupied()
-	local made = TreeSpots.seed()
-	local spots = TreeSpots.spotsFor("RusticForms")
+	local made = if type(TreeSpots.seed) == "function" then TreeSpots.seed() else 0
+	local spotList = if type(TreeSpots.spotsFor) == "function" then TreeSpots.spotsFor("RusticForms") else nil
+	local spots = if type(spotList) == "table" then spotList else {}
 	local canopies, trunks = oldLook()
 	for _, spot in ipairs(spots) do
+		if typeof(spot) ~= "Instance" or not spot:IsA("BasePart") then
+			continue
+		end
 		local x, z = spot.Position.X, spot.Position.Z
 		local busy = false
 		for _, s in ipairs(taken) do
@@ -387,6 +402,9 @@ end
 
 function Forms.start()
 	root = workspace:FindFirstChild("HG_RusticLook")
+	if root and not root:IsA("Folder") then
+		root = workspace
+	end
 	if not root then
 		root = workspace
 	end

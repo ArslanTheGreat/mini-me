@@ -56,7 +56,8 @@ local function setFor(player, name, seconds)
 	-- Pass 7 round 16: a token per player and tool name, so an old delayed clear cannot turn off a
 	-- newer use of the same tool early.
 	local byName = useTokens[player]
-	if not byName then
+	-- Pass 44 round 13: a non-table token map must be replaced before indexing.
+	if type(byName) ~= "table" then
 		byName = {}
 		useTokens[player] = byName
 	end
@@ -216,7 +217,8 @@ local function onUse(player, id)
 	end
 	local now = os.clock()
 	local mine = lastUse[player]
-	if not mine then
+	-- Pass 44 round 14: a non-table cooldown map must be replaced before indexing.
+	if type(mine) ~= "table" then
 		mine = {}
 		lastUse[player] = mine
 	end

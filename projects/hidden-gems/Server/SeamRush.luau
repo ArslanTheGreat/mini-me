@@ -16,7 +16,8 @@ SeamRush.OPEN = 90 -- open for ninety seconds
 SeamRush.CLAIM = Vector3.new(4232, 3, 791) -- Marlow's shop counter
 SeamRush.CLAIM_RADIUS = 14
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
-SeamRush.PAY = Config.economy.rushPay
+local economy = if type(Config) == "table" and type(Config.economy) == "table" then Config.economy else {}
+SeamRush.PAY = if type(economy.rushPay) == "table" then economy.rushPay else { timber = 30, dark = 45, vault = 75, village = 30 }
 SeamRush.NAMES = { timber = "TIMBER WORKINGS", dark = "DARK BASALT", vault = "THE VAULT", village = "WELLMOUTH OUTCROP" }
 -- set this before the first cycle and that exact spot is used, so a test can pick open ground
 SeamRush.FIRST_SPOT = nil
@@ -30,8 +31,11 @@ local carrier = {} -- player -> { part = BasePart, speed = number, applied = num
 
 local cavernTiers: any = nil
 local function tierById(id: string)
-	for _, tier in ipairs(cavernTiers or {}) do
-		if tier.id == id then
+	if type(cavernTiers) ~= "table" then
+		return nil
+	end
+	for _, tier in ipairs(cavernTiers) do
+		if type(tier) == "table" and tier.id == id then
 			return tier
 		end
 	end
@@ -326,9 +330,7 @@ local function close(reason: string)
 	end
 	local a = active
 	active = nil
-	for _, player in ipairs(Players:GetPlayers()) do
-		publish("", 0, "", false)
-	end
+	publish("", 0, "", false)
 	if a.model and a.model.Parent then
 		a.model:Destroy()
 	end
@@ -340,6 +342,9 @@ local function close(reason: string)
 end
 
 function SeamRush.paid(player: Player, seam: Model)
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	if not seam or typeof(seam) ~= "Instance" then
 		return
 	end

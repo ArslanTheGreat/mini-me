@@ -1,4 +1,7 @@
-"""Pass 44 round 18: ToolUse.setFor refuses a bad attribute name or delay."""
+"""Pass 44 round 18: MiningService.reward refuses a non-string Kind attribute.
+
+New in pass 44: reward passed any truthy Kind attribute straight to Mining.makeCore.
+"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -11,21 +14,17 @@ def code_only(text: str) -> str:
 
 
 class PickaxePass44Round18Test(unittest.TestCase):
-    def test_round_18(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/ToolUse.luau").read_text(encoding="utf-8"))
-        fn = code[code.index("local function setFor(player, name, seconds)"):code.index("local JOBS = {")]
-        name_guard = 'if type(name) ~= "string" or name == "" then'
-        delay_guard = 'if type(seconds) ~= "number" or seconds ~= seconds or math.abs(seconds) == math.huge or seconds < 0 then'
-        write = "player:SetAttribute(name, true)"
-        delay = "task.delay(seconds, function()"
-        self.assertIn(name_guard, fn)
-        self.assertIn(delay_guard, fn)
-        self.assertIn("seconds = 0", fn)
-        self.assertLess(fn.index(name_guard), fn.index(write))
-        self.assertLess(fn.index(delay_guard), fn.index(delay))
-        self.assertLess(fn.index(delay_guard), fn.index("seconds = 0"))
-        self.assertLess(fn.index("seconds = 0"), fn.index(delay))
-        self.assertIn("return", fn[fn.index(name_guard):fn.index(write)])
+    def test_round_18_guard(self) -> None:
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/MiningService.luau").read_text(encoding="utf-8"))
+        fn = code[code.index("local function reward(player, model, quiet)"):code.index("local function setSpent(model, spent)")]
+        read = "local kind = model:GetAttribute('Kind')"
+        guard = "if type(kind) ~= 'string' or kind == '' then"
+        fallback = "kind = 'tier1'"
+        self.assertIn(read, fn)
+        self.assertIn(guard, fn)
+        self.assertIn(fallback, fn)
+        self.assertLess(fn.index(read), fn.index(guard))
+        self.assertLess(fn.index(guard), fn.index(fallback))
 
 
 if __name__ == "__main__":

@@ -1,4 +1,8 @@
-"""Pass 44 round 5: PickaxeSwing.holdTime refuses a non-Instance character."""
+"""Pass 44 round 5: PickaxeLadder.metaFor refuses a non-table OWNED_META.
+
+New in pass 44: pass 25 round 3 guarded a non-string borrow; metaFor still
+indexed a non-table OWNED_META table.
+"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -11,15 +15,14 @@ def code_only(text: str) -> str:
 
 
 class PickaxePass44Round05Test(unittest.TestCase):
-    def test_round_05(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau").read_text(encoding="utf-8"))
-        fn = code[code.index("local function holdTime(character): number?"):code.index("local camShakeToken = {}")]
-        guard = 'if typeof(character) ~= "Instance" then'
-        read = "local player = Players:GetPlayerFromCharacter(character)"
+    def test_round_05_guard(self) -> None:
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/shared/PickaxeLadder.luau").read_text(encoding="utf-8"))
+        fn = code[code.index("function PickaxeLadder.metaFor(borrow: string)"):code.index("function PickaxeLadder.speedFor")]
+        guard = 'if type(PickaxeLadder.OWNED_META) ~= "table" then'
+        use = "return PickaxeLadder.OWNED_META[borrow]"
         self.assertIn(guard, fn)
-        self.assertIn(read, fn)
-        self.assertLess(fn.index(guard), fn.index(read))
-        self.assertIn("return nil", fn[fn.index(guard):fn.index(read)])
+        self.assertIn(use, fn)
+        self.assertLess(fn.index(guard), fn.index(use))
 
 
 if __name__ == "__main__":

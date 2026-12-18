@@ -1,0 +1,17 @@
+{
+  "pass": 17,
+  "round": 8,
+  "title": "NpcTalk.lastLineFor guards the said IsA check inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "ba3e6dfb5",
+  "test_file": "scripts/test/test_npc_pass17_round08.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/NpcTalk.luau",
+    "projects/hidden-gems/Server/NpcTalk.luau",
+    "scripts/test/test_npc_pass17_round08.py"
+  ]
+}

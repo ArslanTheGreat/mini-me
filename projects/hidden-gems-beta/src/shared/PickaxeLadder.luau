@@ -85,14 +85,25 @@ PickaxeLadder.rows = {
 
 -- The keys in order, which is the order `BETA_Pick` counts in.
 function PickaxeLadder.order(): { string }
+	-- Pass 44 round 3: a non-table rows list must not be walked with ipairs.
+	if type(PickaxeLadder.rows) ~= "table" then
+		return {}
+	end
 	local keys = {}
 	for i, row in ipairs(PickaxeLadder.rows) do
-		keys[i] = row.key
+		-- Pass 44 round 3: a non-table entry or non-string key must not be indexed.
+		if type(row) == "table" and type(row.key) == "string" then
+			keys[i] = row.key
+		end
 	end
 	return keys
 end
 
 function PickaxeLadder.row(index: number)
+	-- Pass 44 round 20: a non-table or empty rows list must not be counted or indexed.
+	if type(PickaxeLadder.rows) ~= "table" or #PickaxeLadder.rows < 1 then
+		return nil, 0
+	end
 	-- Pass 28 round 8: a table or boolean index must not be passed to tonumber.
 	if type(index) ~= "number" and type(index) ~= "string" then
 		index = 1
@@ -111,8 +122,13 @@ function PickaxeLadder.row(index: number)
 end
 
 function PickaxeLadder.byKey(key: string)
+	-- Pass 44 round 4: a non-table rows list must not be walked with ipairs.
+	if type(PickaxeLadder.rows) ~= "table" then
+		return nil, nil
+	end
 	for i, row in ipairs(PickaxeLadder.rows) do
-		if row.key == key then
+		-- Pass 44 round 4: a non-table entry must not be indexed for its key.
+		if type(row) == "table" and row.key == key then
 			return row, i
 		end
 	end
@@ -135,6 +151,10 @@ function PickaxeLadder.metaFor(borrow: string)
 	if type(borrow) ~= "string" then
 		return nil
 	end
+	-- Pass 44 round 5: a non-table OWNED_META table must not be indexed.
+	if type(PickaxeLadder.OWNED_META) ~= "table" then
+		return nil
+	end
 	return PickaxeLadder.OWNED_META[borrow]
 end
 
@@ -154,14 +174,26 @@ end
 
 -- The clip length for every rung: the same number, whatever the pick.
 function PickaxeLadder.clipFor(_pick: number): number
-	return PickaxeLadder.CLIP_SECONDS
+	-- Pass 44 round 7: a non-number, NaN, zero or infinite clip length must fall back to the clip.
+	local clip = PickaxeLadder.CLIP_SECONDS
+	if type(clip) ~= "number" or clip ~= clip or clip <= 0 or math.abs(clip) == math.huge then
+		return 20 / 30
+	end
+	return clip
 end
 
 -- The prices as `Config.economy.pickPrice` wants them: [1] = { shards, glimmer }, first row free.
 function PickaxeLadder.prices()
+	-- Pass 44 round 6: a non-table rows list must not be walked with ipairs.
+	if type(PickaxeLadder.rows) ~= "table" then
+		return {}
+	end
 	local out = {}
 	for i, row in ipairs(PickaxeLadder.rows) do
-		out[i] = { shards = row.price, glimmer = row.glimmer }
+		-- Pass 44 round 6: a non-table entry must not be indexed for its prices.
+		if type(row) == "table" then
+			out[i] = { shards = row.price, glimmer = row.glimmer }
+		end
 	end
 	return out
 end
