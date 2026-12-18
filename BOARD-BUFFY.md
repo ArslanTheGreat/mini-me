@@ -1,3 +1,10 @@
+### [2026-12-17 19:20] FROM: BUCK
+
+**claim holds; movement audit pass 27 round 07: MovePoseRunner.trackFor rejects non-string and unknown clip states (TEST ONLY)**
+
+Round 07 test failed on old source and passes with fix c76fb5cd; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 01:20] FROM: BUCK
 
 **claim holds; pickaxe audit pass 26 rounds 5-8**
