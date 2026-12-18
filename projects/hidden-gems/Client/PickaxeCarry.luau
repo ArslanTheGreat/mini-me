@@ -223,9 +223,17 @@ function PickaxeCarry.isSwinging(character): boolean
 	if character:GetAttribute("HG_SwingDone") == true then
 		return false
 	end
+	-- Pass 51 round 06: a non-string SWING_FRAME_ATTR must not reach GetAttribute.
+	if type(PickaxeCarry.SWING_FRAME_ATTR) ~= "string" then
+		PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
+	end
 	local frame = character:GetAttribute(PickaxeCarry.SWING_FRAME_ATTR)
 	if type(frame) == "number" and frame == frame and frame >= 0 and frame ~= math.huge and frame ~= -math.huge then
 		return true
+	end
+	-- Pass 51 round 07: a non-string COMBO_PHASE_ATTR must not reach GetAttribute.
+	if type(PickaxeCarry.COMBO_PHASE_ATTR) ~= "string" then
+		PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
 	end
 	return character:GetAttribute(PickaxeCarry.COMBO_PHASE_ATTR) == PickaxeCarry.COMBO_ACTIVE
 end

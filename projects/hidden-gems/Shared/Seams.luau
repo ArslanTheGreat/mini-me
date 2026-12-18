@@ -23,6 +23,11 @@ function Seams.closestOnBox(box: CFrame, size: Vector3, at: Vector3): Vector3
 		or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
 		return Vector3.zero
 	end
+	-- Pass 51 round 12: a non-finite box size must not poison the closest point.
+	if size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z
+		or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return Vector3.zero
+	end
 	local localPoint = box:PointToObjectSpace(at)
 	local half = size * 0.5
 	local clamped = Vector3.new(
@@ -160,6 +165,10 @@ function Seams.nearest(at: Vector3, maxDistance: number?): (Model?, number, stri
 	end
 	local best, bestDistance, bestTier, bestFace = nil, maxDistance or math.huge, "", nil
 	for _, entry in ipairs(Seams.all()) do
+		-- Pass 51 round 13: a non-table seam entry must not be read for spent.
+		if type(entry) ~= "table" then
+			continue
+		end
 		if not entry.spent then
 			local face = Seams.faceOf(entry, at)
 			local distance = (face - at).Magnitude

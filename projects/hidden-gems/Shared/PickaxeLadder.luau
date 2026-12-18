@@ -155,6 +155,10 @@ function PickaxeLadder.metaFor(borrow: string)
 	if type(PickaxeLadder.OWNED_META) ~= "table" then
 		return nil
 	end
+	-- Pass 51 round 20: a missing or non-table metadata row must not be returned.
+	if type(PickaxeLadder.OWNED_META[borrow]) ~= "table" then
+		return nil
+	end
 	return PickaxeLadder.OWNED_META[borrow]
 end
 

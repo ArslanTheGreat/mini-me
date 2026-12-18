@@ -10,12 +10,19 @@ local Mining = {}
 local function pick(weights: { number }, roll: number): number
 	assert(roll >= 0 and roll < 1, 'roll must be in [0, 1)')
 	local total = 0
-	for _, w in ipairs(weights) do total += w end
+	-- Pass 51 round 08: malformed weight entries must not error the weighted pick.
+	for _, w in ipairs(weights) do
+		if type(w) == "number" and w == w and math.abs(w) ~= math.huge then
+			total += w
+		end
+	end
 	local threshold = roll * total
 	local running = 0
 	for index, w in ipairs(weights) do
-		running += w
-		if threshold < running then return index end
+		if type(w) == "number" and w == w and math.abs(w) ~= math.huge then
+			running += w
+			if threshold < running then return index end
+		end
 	end
 	return #weights
 end
@@ -76,6 +83,11 @@ function Mining.gradeName(grade: number): string
 	if not n or n ~= n or math.abs(n) == math.huge then
 		n = 1
 	end
+	-- Pass 51 round 10: a non-string grade row must not be returned as a grade name.
+	local index = math.clamp(math.floor(n), 1, #names)
+	if type(names[index]) ~= "string" then
+		names[index] = "I"
+	end
 	return names[math.clamp(math.floor(n), 1, #names)]
 end
 
@@ -111,8 +123,16 @@ function Mining.oddsOneIn(tier: number): number
 		return math.huge
 	end
 	local total = 0
-	for _, w in ipairs(Config.tierWeights) do total += w end
+	-- Pass 51 round 09: malformed weight entries must not error the odds sum or compare.
+	for _, w in ipairs(Config.tierWeights) do
+		if type(w) == "number" and w == w and math.abs(w) ~= math.huge then
+			total += w
+		end
+	end
 	local w = Config.tierWeights[math.clamp(math.floor(n), 1, #Config.tierWeights)]
+	if type(w) ~= "number" or w ~= w or math.abs(w) == math.huge then
+		return math.huge
+	end
 	if w <= 0 then return math.huge end
 	return total / w
 end
@@ -127,6 +147,10 @@ function Mining.nodeKind(kind: string)
 		assert(false, 'unknown node kind ' .. tostring(kind))
 	end
 	local def = Config.nodes[kind]
+	-- Pass 51 round 11: a non-table Config.nodes row must not be returned as a node def.
+	if type(def) ~= "table" then
+		assert(false, 'unknown node kind ' .. tostring(kind))
+	end
 	assert(def, 'unknown node kind ' .. tostring(kind))
 	return def
 end
