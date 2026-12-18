@@ -1,10 +1,10 @@
-"""NPC pass 34 round 16: TownFolk.start guards the loop path sample scan inside pcall"""
+"""NPC pass 35 round 16: TownFolk.start guards the loop path sample scan inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass34Round16(unittest.TestCase):
+class NpcPass35Round16(unittest.TestCase):
     def test_round16_guard(self) -> None:
         pairs = [
             (H.BETA / "server/TownFolk.luau", H.MAP / "Server/TownFolk.luau"),

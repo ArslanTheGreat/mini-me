@@ -1,10 +1,10 @@
-"""NPC pass 34 round 05: NpcTalk.lastLineFor guards the fallback last-line creation, name and value inside pcall"""
+"""NPC pass 35 round 05: NpcTalk.lastLineFor guards the fallback last-line creation, name and value inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass34Round05(unittest.TestCase):
+class NpcPass35Round05(unittest.TestCase):
     def test_round05_guard(self) -> None:
         pairs = [
             (H.BETA / "server/NpcTalk.luau", H.MAP / "Server/NpcTalk.luau"),

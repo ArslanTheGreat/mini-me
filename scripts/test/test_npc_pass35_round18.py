@@ -1,10 +1,10 @@
-"""NPC pass 34 round 18: DeepWell.buildPortal guards the rim Highlight creation, config and attachment inside pcall"""
+"""NPC pass 35 round 18: DeepWell.buildPortal guards the rim Highlight creation, config and attachment inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass34Round18(unittest.TestCase):
+class NpcPass35Round18(unittest.TestCase):
     def test_round18_guard(self) -> None:
         pairs = [
             (H.BETA / "server/DeepWell.luau", H.MAP / "Server/DeepWell.luau"),

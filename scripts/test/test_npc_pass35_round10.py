@@ -1,10 +1,10 @@
-"""NPC pass 34 round 10: People.faceOn guards each brow frame creation, config and attachment inside pcall"""
+"""NPC pass 35 round 10: People.faceOn guards each brow frame creation, config and attachment inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass34Round10(unittest.TestCase):
+class NpcPass35Round10(unittest.TestCase):
     def test_round10_guard(self) -> None:
         pairs = [
             (H.BETA / "server/People.luau", H.MAP / "Server/People.luau"),

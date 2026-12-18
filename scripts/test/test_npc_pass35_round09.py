@@ -1,10 +1,10 @@
-"""NPC pass 34 round 09: People.faceOn guards each eye frame and corner creation and attachment inside pcall"""
+"""NPC pass 35 round 09: People.faceOn guards each eye frame and corner creation and attachment inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass34Round09(unittest.TestCase):
+class NpcPass35Round09(unittest.TestCase):
     def test_round09_guard(self) -> None:
         pairs = [
             (H.BETA / "server/People.luau", H.MAP / "Server/People.luau"),

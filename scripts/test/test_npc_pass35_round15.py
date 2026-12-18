@@ -1,10 +1,10 @@
-"""NPC pass 34 round 15: TownFolk.start guards the walk path clearance check inside pcall"""
+"""NPC pass 35 round 15: TownFolk.start guards the walk path clearance check inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass34Round15(unittest.TestCase):
+class NpcPass35Round15(unittest.TestCase):
     def test_round15_guard(self) -> None:
         pairs = [
             (H.BETA / "server/TownFolk.luau", H.MAP / "Server/TownFolk.luau"),

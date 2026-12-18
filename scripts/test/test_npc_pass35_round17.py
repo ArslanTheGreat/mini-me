@@ -1,10 +1,10 @@
-"""NPC pass 34 round 17: DeepWell.buildPortal guards the sign posts, board, sign text and sign light build inside pcall"""
+"""NPC pass 35 round 17: DeepWell.buildPortal guards the sign posts, board, sign text and sign light build inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass34Round17(unittest.TestCase):
+class NpcPass35Round17(unittest.TestCase):
     def test_round17_guard(self) -> None:
         pairs = [
             (H.BETA / "server/DeepWell.luau", H.MAP / "Server/DeepWell.luau"),

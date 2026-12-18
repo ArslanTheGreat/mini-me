@@ -1,10 +1,10 @@
-"""NPC pass 34 round 06: NpcTalk closed handler guards the previous speaker Parent read inside pcall"""
+"""NPC pass 35 round 06: NpcTalk closed handler guards the previous speaker Parent read inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass34Round06(unittest.TestCase):
+class NpcPass35Round06(unittest.TestCase):
     def test_round06_guard(self) -> None:
         pairs = [
             (H.BETA / "server/NpcTalk.luau", H.MAP / "Server/NpcTalk.luau"),

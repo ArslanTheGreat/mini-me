@@ -1,11 +1,11 @@
-"""NPC pass 34 round 14: TownFolk.start guards the walker loop condition read inside pcall"""
+"""NPC pass 35 round 13: TownFolk.start guards the blocked-loop fallback findSpot call inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass34Round14(unittest.TestCase):
-    def test_round14_guard(self) -> None:
+class NpcPass35Round13(unittest.TestCase):
+    def test_round13_guard(self) -> None:
         pairs = [
             (H.BETA / "server/TownFolk.luau", H.MAP / "Server/TownFolk.luau"),
         ]
@@ -15,10 +15,9 @@ class NpcPass34Round14(unittest.TestCase):
                 code = H.code_only(H.text(path))
                 block = code[code.index('function TownFolk.start()'):code.index('TownFolk.FOLK = FOLK')]
                 flat = " ".join(block.split())
-                self.assertIn('local okLoopOn, isLoopOn = pcall(function() if cfg.loop and loopPath then return true end return false end)', flat, path)
-                self.assertIn('if okLoopOn and isLoopOn then', flat, path)
-                self.assertIn('if cfg.loop and loopPath then', block, path)
-                self.assertIn('for _, wp in ipairs(loopPath) do', block, path)
+                self.assertIn('local okFallbackSpot, sx, sz = pcall(function() local sx, sz = findSpot(cfg.x, cfg.z, occupied) return sx, sz end)', flat, path)
+                self.assertIn('if not okFallbackSpot then sx, sz = nil, nil end', flat, path)
+                self.assertIn('local sx, sz = findSpot(cfg.x, cfg.z, occupied)', block, path)
 
 
 if __name__ == "__main__":

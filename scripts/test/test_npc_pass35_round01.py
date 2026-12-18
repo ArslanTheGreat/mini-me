@@ -1,10 +1,10 @@
-"""NPC pass 34 round 01: TalkBox.build guards screen creation, naming and config inside pcall"""
+"""NPC pass 35 round 01: TalkBox.build guards screen creation, naming and config inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass34Round01(unittest.TestCase):
+class NpcPass35Round01(unittest.TestCase):
     def test_round01_guard(self) -> None:
         pairs = [
             (H.BETA / "client/TalkBox.luau", H.MAP / "Client/TalkBox.luau"),

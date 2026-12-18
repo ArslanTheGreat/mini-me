@@ -1,10 +1,10 @@
-"""NPC pass 34 round 12: People.build guards the humanoid health, display, walk and state writes inside pcall"""
+"""NPC pass 35 round 12: People.build guards the humanoid health, display, walk and state writes inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass34Round12(unittest.TestCase):
+class NpcPass35Round12(unittest.TestCase):
     def test_round12_guard(self) -> None:
         pairs = [
             (H.BETA / "server/People.luau", H.MAP / "Server/People.luau"),

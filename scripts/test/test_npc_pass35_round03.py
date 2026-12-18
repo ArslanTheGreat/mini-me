@@ -1,10 +1,10 @@
-"""NPC pass 34 round 03: TalkBox.build guards the shared close button build and z-order write inside pcall"""
+"""NPC pass 35 round 03: TalkBox.build guards the shared close button build and z-order write inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass34Round03(unittest.TestCase):
+class NpcPass35Round03(unittest.TestCase):
     def test_round03_guard(self) -> None:
         pairs = [
             (H.BETA / "client/TalkBox.luau", H.MAP / "Client/TalkBox.luau"),

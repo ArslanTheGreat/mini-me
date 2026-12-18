@@ -1,10 +1,10 @@
-"""NPC pass 34 round 02: TalkBox.build guards the speaker rule creation, sizing and attachment inside pcall"""
+"""NPC pass 35 round 02: TalkBox.build guards the speaker rule creation, sizing and attachment inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
 
 
-class NpcPass34Round02(unittest.TestCase):
+class NpcPass35Round02(unittest.TestCase):
     def test_round02_guard(self) -> None:
         pairs = [
             (H.BETA / "client/TalkBox.luau", H.MAP / "Client/TalkBox.luau"),
