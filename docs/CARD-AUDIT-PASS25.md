@@ -78,3 +78,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass25_round09.py` failed first, then passed; focused card suite `Ran 621 tests OK (skipped=34)`; count mirror 2 OK at 7341; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - Rarity divider cap bottom
+
+- **Fault / gap:** The rarity divider vertical line ended at y 102 with no bottom cap, so its foot read open beside the rank badge.
+- **Fix:** Add a static 3 x 1 stone Rarity divider cap bottom at x 67, y 102, FRAME_RIM at 0.55, ZIndex 4. Fix commit `681af4c15`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass25/round-10/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass25_round10.py` failed first, then passed; focused card suite `Ran 622 tests OK (skipped=34)`; count mirror 2 OK at 7342; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
