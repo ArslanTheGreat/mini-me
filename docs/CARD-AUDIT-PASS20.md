@@ -61,3 +61,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-07/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass20_round07.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 08 - Party edge mount left rail
+
+- **Fault / gap:** The party edge mount had top and foot bands but no side rails, so its left edge read open against the dark HUD.
+- **Fix:** Add a static 1 px stone Edge mount side left rail inside each edge mount, 186, 176, 158 at 0.7, ZIndex 1. Fix commit `e78b642f5`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-08/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass20_round08.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
