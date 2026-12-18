@@ -5,11 +5,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass31_pin import COMP, MAP_COMP
 
-NEW = """-- pass 31: lower the floating cards clear of the town beam board at spawn
+NEW = """-- pass 39: bring the wider floating cards closer to the camera, still right of the shoulder
 local OFFSETS = {
-	[1] = CFrame.new(5.6, 1.2, 4.4),
-	[2] = CFrame.new(5.0, 0.7, 6.6),
-	[3] = CFrame.new(6.2, 0.5, 8.2),
+	[1] = CFrame.new(5.4, 1.3, 5.4),
+	[2] = CFrame.new(5.0, 0.9, 7.4),
+	[3] = CFrame.new(6.2, 0.7, 8.6),
 }"""
 
 
