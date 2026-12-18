@@ -1,3 +1,9 @@
+### [2026-12-18 02:57 CST] FROM: BUCK
+
+**claim holds; card look pass 14 round 12: tier header dark text stroke (TEST ONLY)**
+
+Test `scripts/test/test_card_pass14_round12.py` failed first then passed; BETA fix: each tier Header keeps its rarity colour fill and now gets TextStrokeColor3 = 23, 19, 16 at 0.5 transparency, set before the header text and truncate lines. Map copy matches; proof `captures/card-audit-pass14/round-12/proof.md`. 0 Studio Play frames; passes 1-13 untouched; header font, 12 px size, truncation, header rule and order kept; no new colour family.
+
 ### [2026-12-18 02:56 CST] FROM: BUCK
 
 **claim holds; card look pass 14 round 11: binder mount right side line (TEST ONLY)**
