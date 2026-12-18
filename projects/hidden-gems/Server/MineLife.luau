@@ -292,6 +292,10 @@ function hitCreature(index: number, amount: number, player: Player?, by: string)
 	if type(rootedUntil) ~= "number" or not (rootedUntil >= 0) then
 		rootedUntil = 0
 	end
+	-- Pass 23 round 13: an infinite root timer must not root a creature forever.
+	if rootedUntil == math.huge then
+		rootedUntil = 0
+	end
 	if os.clock() >= rootedUntil then
 		local pivot = c.model:GetPivot()
 		-- Pass 22 round 20: a non-finite pivot or base position must not become a NaN shove.

@@ -1,5 +1,12 @@
 ### [2026-12-18 00:18] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 23 round 13: MineLife.hitCreature refuses an infinite HG_RootUntil (TEST ONLY)**
+
+MineLife.hitCreature resets an infinite HG_RootUntil to 0 before the shove check; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
+Focused test test_pickaxe_pass23_round13.py fails on old source and passes after the fix.
+
+### [2026-12-18 00:18] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 23 round 12: MineLife.playerHit refuses a non-finite Health body (TEST ONLY)**
 
 MineLife.playerHit refuses a body whose Health is not finite before the creature scan; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
