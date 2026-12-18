@@ -163,20 +163,26 @@ end
 
 -- The one write the client can ask for: check the copies, spend them, raise the step. Server only.
 function Growth.upgrade(p,id)
+	if type(p) ~= "table" then return false, "No profile" end
+	if type(p.inventory) ~= "table" then p.inventory = {} end
+	if type(p.gemkin) ~= "table" then p.gemkin = {} end
 	local row = if type(id) == "string" then Roster.byId[id] else nil
 	if not row then return false, "No such Gemkin" end
 	local name = tostring(row.name or id)
 	local level = Growth.level(p,id)
-	if level >= C.maxLevel then return false, name.." is at the top step" end
-	local cost = C.levelCost[level+1]
+	local rawMax = if type(C) == "table" then C.maxLevel else nil
+	local maxLevel = if type(rawMax) == "number" and rawMax == rawMax and rawMax == math.floor(rawMax) and rawMax > 0 then rawMax else 5
+	if level >= maxLevel then return false, name.." is at the top step" end
+	local rawCost = if type(C) == "table" and type(C.levelCost) == "table" then C.levelCost[level+1] else nil
+	local cost = if type(rawCost) == "number" and rawCost == rawCost and rawCost ~= math.huge and rawCost ~= -math.huge and rawCost >= 0 then math.floor(rawCost) else nil
+	if not cost then return false, name.." cannot be upgraded" end
 	local count = copiesOf(p,id)
 	if count < cost then
 		return false, string.format("%d more copies for %s", cost-count, name)
 	end
 	p.inventory["copy:"..id] = count-cost
-	p.gemkin = p.gemkin or {}
 	p.gemkin[id] = level+1
-	return true, string.format("%s is now step %d of %d, %d copies spent", name, level+1, C.maxLevel, cost)
+	return true, string.format("%s is now step %d of %d, %d copies spent", name, level+1, maxLevel, cost)
 end
 
 return Growth

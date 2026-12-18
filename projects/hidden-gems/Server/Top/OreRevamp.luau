@@ -324,9 +324,11 @@ local function payRoll(s, player, m, index, swing, isLastSeam)
 			if found then
 				grant(p, "copy:" .. found, 1)
 				-- PASS 186: a copy the pack has never met is marked met here, or she can never be set to mine
-				p.cards = p.cards or {}
-				p.cards.met = p.cards.met or {}
-				p.cards.met[found] = true
+				if type(p) == "table" then
+					p.cards = if type(p.cards) == "table" then p.cards else {}
+					p.cards.met = if type(p.cards.met) == "table" then p.cards.met else {}
+					p.cards.met[found] = true
+				end
 			end
 		end
 	end
@@ -436,23 +438,25 @@ end
 
 local function grade(p,id)
 	local row = Roster.byId[id]
-	if row and p.cards and p.cards.met and p.cards.met[id] then
+	if row and type(p) == "table" and type(p.cards) == "table" and type(p.cards.met) == "table" and p.cards.met[id] then
 		return Roster.tierRank[row.rarity]
 	end
 end
 local function join(player)
 	local p = Save.profile(player)
-	if not ready(player) then return end
-	p.idle = p.idle or {}
-	p.team = p.team or {}
-	p.idle.copies = p.idle.copies or {}
+	if type(p) ~= "table" or not ready(player) then return end
+	if type(p.idle) ~= "table" then p.idle = {} end
+	if type(p.team) ~= "table" then p.team = {} end
+	if type(p.idle.copies) ~= "table" then p.idle.copies = {} end
 	sessions[player] = {profile=p}
 end
 function Ore.assign(player,m,ids)
 	local session = sessions[player]
 	if not session or not ready(player) then return false end
 	local p = session.profile
+	if type(p) ~= "table" then return false end
 	local idle = p.idle
+	if type(idle) ~= "table" or type(idle.copies) ~= "table" then return false end
 	if m == nil then
 		p.team, idle.ore, session.active = {},nil,nil
 		return true
@@ -487,7 +491,9 @@ function Ore.onMap(m)
 end
 local function tickTeam(player,session,dt)
 	local p = session.profile
+	if type(p) ~= "table" then return end
 	local idle = p.idle
+	if type(idle) ~= "table" or type(idle.copies) ~= "table" then return end
 	local s = index[idle.ore]
 	if not s or not ready(player) or not Ore.onMap(s.m) or s.m:GetAttribute("Spent") then
 		session.active=nil
@@ -500,7 +506,8 @@ local function tickTeam(player,session,dt)
 		copy.used,copy.refill=0,nil
 	end
 	local workers = 0
-	for _,g in ipairs(p.team) do
+	for _,g in ipairs(if type(p.team) == "table" then p.team else {}) do
+		if type(g) ~= "table" then continue end
 		local rank=grade(p,g.id)
 		if rank then
 			g.grade=rank

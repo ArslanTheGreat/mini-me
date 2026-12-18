@@ -33,6 +33,9 @@ if #anchors == 0 then
 end
 
 function GemkinMine.levelMultiplier(level)
+	if type(level) ~= "number" or level ~= level or level == math.huge or level == -math.huge then
+		return anchors[1].mult
+	end
 	if level <= anchors[1].level then
 		return anchors[1].mult
 	end
@@ -176,11 +179,14 @@ end
 function GemkinMine.bonus(id, ctx)
 	local out = { progress = 0, luck = 0, endurance = 0, fired = {} }
 	local list = GemkinMine.abilities[id]
-	if not list then
+	if not list or type(ctx) ~= "table" then
 		return out
 	end
+	local qualityMax = if type(G.qualityMax) == "number" and G.qualityMax == G.qualityMax and G.qualityMax > 0 and G.qualityMax ~= math.huge then G.qualityMax else 20
+	local percentDivisor = if type(G.percentDivisor) == "number" and G.percentDivisor == G.percentDivisor and G.percentDivisor > 0 and G.percentDivisor ~= math.huge then G.percentDivisor else 100
 	for _, a in ipairs(list) do
 		local fires = false
+		local q = if type(a.quality) == "number" and a.quality == a.quality and a.quality ~= math.huge and a.quality ~= -math.huge then a.quality else 0
 		if a.kind == "passive" then
 			-- always on, and never rolled: a passive is the floor of her talent
 			fires = true
@@ -188,13 +194,14 @@ function GemkinMine.bonus(id, ctx)
 			fires = false
 		elseif a.kind == "triggered" then
 			-- the listed event: the swing beat. The mine already lands a power blow every third hit.
-			fires = (ctx.swing % 3 == 0) and math.random() <= a.quality / G.qualityMax
+			fires = type(ctx.swing) == "number" and ctx.swing == ctx.swing and (ctx.swing % 3 == 0) and math.random() <= q / qualityMax
 		else
 			-- conditional: only when its condition is true, then the quality roll out of 20
-			fires = met(a.condition, ctx) and math.random() <= a.quality / G.qualityMax
+			fires = met(a.condition, ctx) and math.random() <= q / qualityMax
 		end
 		if fires then
-			out[a.channel] += a.percent / G.percentDivisor
+			local percent = if type(a.percent) == "number" and a.percent == a.percent and a.percent ~= math.huge and a.percent ~= -math.huge then a.percent else 0
+			out[a.channel] += percent / percentDivisor
 			table.insert(out.fired, a.name)
 		end
 	end
@@ -227,8 +234,12 @@ function GemkinMine.swingCycle(p, id)
 	-- PASS 186: the cycle reads her base Speed, not the level-boosted one. The level multiplier is counted once,
 	-- in Power, so a level 100 Mica cuts 2.50x and not 3.66x.
 	local refs = G.tierReference or {}
-	local ref = refs[mining.tier] or refs[1] or 20
-	local cycle = (G.cycleSeconds or 0.58) / (1 + (G.speedWeight or 0.5) * (mining.stats or mining).Speed / ref)
+	local rawRef = refs[mining.tier] or refs[1] or 20
+	local ref = if type(rawRef) == "number" and rawRef == rawRef and rawRef ~= math.huge and rawRef ~= -math.huge and rawRef > 0 then rawRef else 20
+	local statsRow = mining.stats or mining
+	local rawSpeed = statsRow.Speed
+	local speed = if type(rawSpeed) == "number" and rawSpeed == rawSpeed and rawSpeed ~= math.huge and rawSpeed ~= -math.huge then rawSpeed else 0
+	local cycle = (G.cycleSeconds or 0.58) / (1 + (G.speedWeight or 0.5) * speed / ref)
 	-- PASS 186: never slower than the fixed 0.40 s beat the game had before, so no girl is worse off: the
 	-- cycle is capped at the old beat, never stretched past it.
 	return math.min(Config.hitInterval or 0.4, cycle)
@@ -279,7 +290,9 @@ end
 
 -- a rare roll bent by her Luck, relative and never added to the roll itself
 function GemkinMine.rareChance(base, swing)
-	return math.clamp((base or 0) * (1 + (swing.luck or 0)), 0, 1)
+	local b = if type(base) == "number" and base == base and base ~= math.huge and base ~= -math.huge then base else 0
+	local luck = if type(swing) == "table" and type(swing.luck) == "number" and swing.luck == swing.luck and swing.luck ~= math.huge and swing.luck ~= -math.huge then swing.luck else 0
+	return math.clamp(b * (1 + luck), 0, 1)
 end
 
 -- ---------------------------------------------------------------- the one number on her card

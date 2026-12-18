@@ -114,8 +114,9 @@ local function push(player: Player)
 	player:SetAttribute("DW_PityS", p.pityS)
 	player:SetAttribute("DW_Pulls", p.pulls)
 	local parts = {}
+	local collection = if type(p.collection) == "table" then p.collection else {}
 	for _, girl in ipairs(DeepWell.GIRLS) do
-		table.insert(parts, girl.id .. ":" .. tostring(p.collection[girl.id] or 0))
+		table.insert(parts, girl.id .. ":" .. tostring(collection[girl.id] or 0))
 	end
 	player:SetAttribute("DW_Collection", table.concat(parts, ","))
 	-- the first time the balance covers a pull, the well calls out
@@ -143,7 +144,7 @@ function DeepWell.state(player: Player)
 end
 
 local function safeWhole(value, cap): number
-	local n = tonumber(value)
+	local n = if type(value) == "number" or type(value) == "string" then tonumber(value) else nil
 	if n == nil or n ~= n or n == math.huge or n == -math.huge or n < 0 then
 		return 0
 	end
@@ -163,7 +164,7 @@ end
 
 -- One door for every Shards payout that already exists. The wallet owns the number.
 function DeepWell.addDust(player: Player, amount: number)
-	local n = tonumber(amount)
+	local n = if type(amount) == "number" or type(amount) == "string" then tonumber(amount) else nil
 	if n == nil or n ~= n or n == math.huge or n == -math.huge then
 		local p = profiles[player]
 		if p then

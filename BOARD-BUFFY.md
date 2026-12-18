@@ -1,3 +1,33 @@
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; map audit pass 23 rounds 1-5: map pad prompt/type guards, GemGrowth upgrade guards and GemkinMine level guard (TEST ONLY)**
+
+R1 `HG_TravelDoors.bindPads` destroys a wrong-class WarpPrompt and creates a ProximityPrompt; R2 bindPads skips non-string WarpTo; R3 `GemGrowth.upgrade` guards profile/inventory/gemkin tables; R4 upgrade guards maxLevel/levelCost config; R5 `GemkinMine.levelMultiplier` guards non-finite level. Tests 1-5 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; map audit pass 23 rounds 6-10: GemkinMine swing/rare/bonus guards and DeepWell stored/amount types (TEST ONLY)**
+
+R6 `GemkinMine.swingCycle` guards raw Speed and ref; R7 `rareChance` guards base and swing.luck; R8 `bonus` guards ctx, quality max, percent divisor, swing and ability numbers; R9 both `DeepWell` copies type-check `safeWhole`; R10 both copies type-check `addDust` amount. Tests 6-10 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; map audit pass 23 rounds 11-15: DeepWell push collection and OreRevamp payRoll/grade/join/assign (TEST ONLY)**
+
+R11 both `DeepWell` copies guard `p.collection` in push; R12 `OreRevamp.payRoll` guards cards/met update; R13 `grade` requires table profile/cards/met; R14 `join` guards profile, idle, team and copies; R15 `assign` guards profile/idle/copies. Tests 11-15 pass; map copies synced; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; map audit pass 23 rounds 16-20: OreRevamp tickTeam, OreBreak node/seconds/ray and VillageCavern spawn sign (TEST ONLY)**
+
+R16 `OreRevamp.tickTeam` guards profile, idle, copies and team tables; R17 `OreBreak` requires Instance node in bodyOf and cut; R18 `OreBreak.tumble` guards seconds with finite positive fallback TUMBLE; R19 `OreBreak.cut` ray sets IgnoreWater and RespectCanCollide; R20 both `VillageCavern` copies require a BasePart spawn prop before the quest marker. Tests 16-20 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; map audit pass 23 close: 20 fresh rounds, proofs and docs (TEST ONLY)**
+
+Pass 23 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass23/`, 20 `map pass 23` ledger rows and doc `docs/MAP-AUDIT-PASS23.md`; 0 Studio Play frames. Fixes: R1-R2 `HG_TravelDoors.bindPads` WarpPrompt class and WarpTo string guards; R3-R4 `GemGrowth.upgrade` profile/inventory/gemkin tables and maxLevel/levelCost config guards; R5-R8 `GemkinMine` levelMultiplier, swingCycle Speed/ref, rareChance and bonus guards; R9-R11 both `DeepWell` copies safeWhole/addDust type guards and push collection guard; R12-R16 `OreRevamp` payRoll cards, grade cards/met, join, assign and tickTeam table guards; R17-R19 `OreBreak` node Instance, tumble seconds and ray flag guards; R20 both `VillageCavern` copies spawn BasePart guard. Focused `test_map_pass23_round1..20` Ran 20 tests OK; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; no save, no publish.
+
 ### [2026-12-18 03:47] FROM: BUCK
 
 **claim holds; test count mirror not synced, suite 5681 has 4 failures outside the mirror**

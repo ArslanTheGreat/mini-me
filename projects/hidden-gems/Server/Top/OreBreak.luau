@@ -39,6 +39,9 @@ end
 
 -- the body of the node: the big dark part, never the trigger and never the bright vein
 local function bodyOf(node)
+	if typeof(node) ~= "Instance" then
+		return nil
+	end
 	local trigger = node:FindFirstChild("Trigger")
 	local best
 	for _, p in ipairs(node:GetChildren()) do
@@ -89,9 +92,10 @@ local function thud(at)
 end
 
 local function tumble(slab, from, land, spin, seconds, onLand)
+	local stepSeconds = if type(seconds) == "number" and seconds == seconds and seconds > 0 and seconds ~= math.huge then seconds else TUMBLE
 	local start = os.clock()
 	while true do
-		local t = (os.clock() - start) / seconds
+		local t = (os.clock() - start) / stepSeconds
 		if t >= 1 or not slab.Parent then
 			break
 		end
@@ -112,6 +116,9 @@ local active = {}
 
 -- cut: build the stump and the slabs at the node and let them fall. Returns the numbers, never a reward.
 function OreBreak.cut(node)
+	if typeof(node) ~= "Instance" then
+		return nil
+	end
 	local rock = bodyOf(node)
 	if not rock then
 		return nil
@@ -164,6 +171,8 @@ function OreBreak.cut(node)
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { node, group }
+	params.IgnoreWater = true
+	params.RespectCanCollide = true
 	local slabs = {}
 	for i = 1, PIECES do
 		local slab = plain(Instance.new("Part"), CREAM)

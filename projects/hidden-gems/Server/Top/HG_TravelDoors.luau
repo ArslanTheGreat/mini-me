@@ -373,9 +373,16 @@ local function bindPads()
 	local names = { Wellmouth="Wellmouth", HollowLanterns="Hollow Lanterns", LostMeridian="Lost Meridian" }
 	for _,pad in ipairs(workspace:GetDescendants()) do
 		if not pad:IsA("BasePart") or not pad.Name:match("^HG_Warp_") then continue end
-		local key=pad:GetAttribute("WarpTo")
-		if not key then continue end
-		local prompt=pad:FindFirstChild("WarpPrompt") or Instance.new("ProximityPrompt")
+		local key = pad:GetAttribute("WarpTo")
+		if type(key) ~= "string" then continue end
+		local prompt = pad:FindFirstChild("WarpPrompt")
+		if prompt and not prompt:IsA("ProximityPrompt") then
+			prompt:Destroy()
+			prompt = nil
+		end
+		if not prompt then
+			prompt = Instance.new("ProximityPrompt")
+		end
 		prompt.Name="WarpPrompt"
 		prompt.ActionText=Cfg.prompt.action
 		prompt.ObjectText=names[key] or key
