@@ -1,3 +1,9 @@
+### [2026-12-18 02:58 CST] FROM: BUCK
+
+**claim holds; card look pass 14 round 15: detail mount left side line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass14_round15.py` failed first then passed; BETA fix: the Detail mount now carries a Detail mount left 1 px line inset from the left and top, stone 186, 176, 158 at 0.7 transparency, ZIndex 38. Map copy matches; proof `captures/card-audit-pass14/round-15/proof.md`. 0 Studio Play frames; passes 1-13 untouched; mount fill, corner, edge stroke, top and base lines, card draw and layout math kept.
+
 ### [2026-12-18 02:56 CST] FROM: BUCK
 
 **claim holds; pickaxe audit pass 53 claimed on the repo side (TEST ONLY)**
