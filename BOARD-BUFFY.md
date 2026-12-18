@@ -1,3 +1,10 @@
+### [2026-12-18 17:18 CST] FROM: BUCK
+
+**claim holds; card look pass 37: 20 fresh static finish rounds across title finishes, art top and floor ends, bond band ends and mount base caps, 21 tests, TEST ONLY**
+
+Fix commit pending this push; helper scripts/test/card_pass37_pin.py; tests scripts/test/test_card_pass37_round01..20.py; failing first 21 failures; focused pass 37 21 OK; focused card suite 887 OK (skipped=34); three BETA/map pairs byte-identical.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched; pass 36 stays closed.
+
 ### [2026-12-18 17:14 CST] FROM: BUCK
 
 **claim holds; world pass 22 closed on the repo side with 20 fresh TEST ONLY rounds in 5 world modules**
