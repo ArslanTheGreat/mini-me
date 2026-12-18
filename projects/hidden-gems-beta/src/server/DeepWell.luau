@@ -654,10 +654,14 @@ local function buildGirl(girl): Model?
 	-- the name MineLife and the palette sweep look for
 	model.Name = "Girl_" .. girl.id
 
+	-- Pass 21 round 20: store only sanitized string attributes for the girl.
+	local girlName = if type(girl.name) == "string" and girl.name ~= "" then girl.name else girl.id
+	local girlLine = if type(girl.line) == "string" then girl.line else ""
+	local girlRole = if type(girl.role) == "string" then girl.role else ""
 	model:SetAttribute("GirlId", girl.id)
-	model:SetAttribute("GirlName", girl.name)
-	model:SetAttribute("GirlLine", girl.line)
-	model:SetAttribute("GirlRole", girl.role)
+	model:SetAttribute("GirlName", girlName)
+	model:SetAttribute("GirlLine", girlLine)
+	model:SetAttribute("GirlRole", girlRole)
 	return model
 end
 
@@ -759,21 +763,39 @@ function DeepWell.pulse()
 	bumpLight(face, 2.5)
 	bumpLight(beam, 1.4)
 	for _, ring in ipairs(rings) do
-		local was = ring.Color
-		ring.Color = Color3.fromRGB(255, 236, 200)
-		task.delay(0.7, function()
-			if ring.Parent then
-				ring.Color = was
-			end
+		-- Pass 21 round 18: guard the ring colour read, write and delayed restore.
+		local okRing, was = pcall(function()
+			return ring.Color
 		end)
+		if okRing then
+			pcall(function()
+				ring.Color = Color3.fromRGB(255, 236, 200)
+			end)
+			task.delay(0.7, function()
+				local okParent, alive = pcall(function()
+					return ring.Parent
+				end)
+				if okParent and alive then
+					pcall(function()
+						ring.Color = was
+					end)
+				end
+			end)
+		end
 	end
 	print("[DeepWell] portal pulses for the pull price")
 end
 
 function DeepWell.cheer(girlId: string)
+	-- Pass 21 round 17: ignore a non-string girl id and guard the cheer attribute write.
+	if type(girlId) ~= "string" then
+		return
+	end
 	local model = DeepWell.girls[girlId]
 	if model and model.Parent then
-		model:SetAttribute("CheerUntil", os.clock() + 3.5)
+		pcall(function()
+			model:SetAttribute("CheerUntil", os.clock() + 3.5)
+		end)
 	end
 end
 

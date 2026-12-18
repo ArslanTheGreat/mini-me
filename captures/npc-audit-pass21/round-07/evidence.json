@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 7,
+  "title": "People ignores a legacy boolean HG_TalkHold instead of freezing the walker",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "eab0cb463",
+  "test_file": "scripts/test/test_npc_pass21_round07.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/People.luau",
+    "projects/hidden-gems/projects/hidden-gems/Server/People.luau",
+    "scripts/test/test_npc_pass21_round07.py"
+  ]
+}

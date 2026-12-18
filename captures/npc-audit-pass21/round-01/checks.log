@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_npctalk_parses_and_speed_clamps (scripts.test.test_npc_pass21_round01.NpcPass21Round01.test_npctalk_parses_and_speed_clamps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\scripts\test\test_npc_pass21_round01.py", line 11, in test_npctalk_parses_and_speed_clamps
+    self.assertEqual(1, src.count("NpcTalk.LINES = {"), path)
+AssertionError: 1 != 2 : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\projects\hidden-gems-beta\src\server\NpcTalk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.027s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.109s
+
+OK
+
+REGRESSION:
+...ssssssssssss.........................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 408 tests in 6.520s
+
+OK (skipped=12)

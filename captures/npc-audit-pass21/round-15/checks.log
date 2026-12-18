@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_clear_at_query_pcall (scripts.test.test_npc_pass21_round15.NpcPass21Round15.test_clear_at_query_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\scripts\test\test_npc_pass21_round15.py", line 12, in test_clear_at_query_pcall
+    self.assertIn("local okBox, parts = pcall(function()", block, path)
+AssertionError: 'local okBox, parts = pcall(function()' not found in 'local function clearAt(x: number, y: number, z: number): boolean\n\tif type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number" then\n\t\treturn false\n\tend\n\tif x ~= x or y ~= y or z ~= z then\n\t\treturn false\n\tend\n\tif math.abs(x) == math.huge or math.abs(y) == math.huge or math.abs(z) == math.huge then\n\t\treturn false\n\tend\n\tlocal params = OverlapParams.new()\n\tparams.FilterType = Enum.RaycastFilterType.Exclude\n\tlocal folkFolder = workspace:FindFirstChild("TownFolk")\n\tparams.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}\n\tlocal parts = workspace:GetPartBoundsInBox(CFrame.new(x, y + 2.8, z), Vector3.new(4.2, 4.8, 4.2), params)\n\t\n\tif type(parts) ~= "table" then\n\t\treturn false\n\tend\n\tfor _, part in ipairs(parts) do\n\t\t\n\t\tlocal okPart, isPart = pcall(function()\n\t\t\treturn part:IsA("BasePart")\n\t\tend)\n\t\tif okPart and isPart then\n\t\t\t\n\t\t\tlocal okFields, tr, collide = pcall(function()\n\t\t\t\treturn part.Transparency, part.CanCollide\n\t\t\tend)\n\t\t\tif not okFields then\n\t\t\t\treturn false\n\t\t\tend\n\t\t\tif collide or type(tr) ~= "number" or tr ~= tr or math.abs(tr) == math.huge or tr < 1 then\n\t\t\t\treturn false\n\t\t\tend\n\t\tend\n\tend\n\treturn true\nend\n\n' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\projects\hidden-gems-beta\src\server\TownFolk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.029s
+
+OK
+
+REGRESSION:
+...ssssssssssss.......................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 422 tests in 7.288s
+
+OK (skipped=12)
