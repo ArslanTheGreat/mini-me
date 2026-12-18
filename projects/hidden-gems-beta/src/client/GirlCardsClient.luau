@@ -929,6 +929,15 @@ detailFootBandCapLeft.BackgroundTransparency = 0.45
 detailFootBandCapLeft.BorderSizePixel = 0
 detailFootBandCapLeft.ZIndex = 39
 detailFootBandCapLeft.Parent = detailPanel
+local detailFootBandCapRight = Instance.new("Frame")
+detailFootBandCapRight.Name = "Detail foot band cap right"
+detailFootBandCapRight.Position = UDim2.new(1, -(DETAIL_PAD + 3), 1, -7)
+detailFootBandCapRight.Size = UDim2.fromOffset(3, 2)
+detailFootBandCapRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailFootBandCapRight.BackgroundTransparency = 0.45
+detailFootBandCapRight.BorderSizePixel = 0
+detailFootBandCapRight.ZIndex = 39
+detailFootBandCapRight.Parent = detailPanel
 
 local detailFootCornerLeft = Instance.new("Frame")
 detailFootCornerLeft.Name = "Detail foot corner left"
