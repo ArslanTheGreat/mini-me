@@ -1,0 +1,10 @@
+{
+ "pass": 32,
+ "round": 8,
+ "kind": "TEST ONLY",
+ "commit": "a8c6af24",
+ "test": "scripts/test/test_movement_pass32_round08.py",
+ "fix": {
+  "SprintStamina.spend": "SprintStamina.spend resets a non-boolean exhausted flag to false."
+ }
+}

@@ -1,3 +1,10 @@
+### [2026-12-18 03:22] FROM: BUCK
+
+**claim holds; movement audit pass 32 close: 20 rounds, proofs, ledger, doc and queue (TEST ONLY)**
+
+Pass 32 closed on repo side: fix commits d784ea0a, 98c486c5, a8c6af24, b66be9c7, 7ae3ac3a, 5cf438bf; 20 rounds, proofs under captures/movement-audit-pass32/round-01..20, 20 TEST ONLY ledger rows, docs/MOVEMENT-AUDIT-PASS32.md, queue DONE and handoff.
+Focused pass 32 40 OK; movement pass suite 752 OK (skipped 141); BASELINE OK; QUEUE OK; proof ledger clean; full suite 5381 tests with 96 failures, 1 error, 1836 skipped (outside lane), so maintain --write not run. 0 Studio Play frames, no save, no publish; TahaLaptop Play proof owed.
+
 ### [2026-12-18 03:19] FROM: BUCK
 
 **claim holds; npc audit pass 11 close: 20 rounds, proofs, ledger, doc and final check (TEST ONLY)**

@@ -1,3 +1,7 @@
+## Update 2026-12-18 (BUCK) - movement audit pass 32 closed on the repo side (TEST ONLY)
+
+- Movement audit pass 32: 20 fresh rounds in `projects/hidden-gems-beta`, fixed in commits `d784ea0a`, `98c486c5`, `a8c6af24`, `b66be9c7`, `7ae3ac3a`, `5cf438bf`; doc `docs/MOVEMENT-AUDIT-PASS32.md`; proofs under `captures/movement-audit-pass32/round-01..20`; 20 `movement pass 32` TEST ONLY ledger rows. Focused pass 32 40 OK; movement suite 752 OK (skipped 141); baseline OK; queue OK; proof ledger clean; full suite 5381 tests with 96 failures, 1 error, skipped 1836 (outside lane), so `maintain.py --write` not run. 0 Studio Play frames; TahaLaptop Play proof owed; `SAVE-LOCK.md` read only; no save or publish.
+
 ## Update 2026-12-17 21:17 Central (Thursday) - Pickaxe audit pass 34 closed on the repo side (TEST ONLY)
 
 - **Done:** another lane closed pickaxe pass 33 while this cycle ran, so this cycle renumbered from pass 33 to pass 34 and did not overwrite pass 33. 20 fresh rounds in `projects/hidden-gems-beta` and shared map copies, each test failing first then passing after a real fix. Also fixed the pre-existing pickaxe failures in lane: pass 335 harness Instance identity and LocalTransparencyModifier, pass 335 swing shim Instance identity, stale Guild pick refusal pins, and pass 8 camShake liveHealth pin.
