@@ -31,6 +31,9 @@ local started = false
 local last = {}
 
 local function saveToast(player: Player, text: string)
+	if typeof(player) ~= "Instance" or type(text) ~= "string" then
+		return
+	end
 	local ok, Save = pcall(function()
 		return require(script.Parent:WaitForChild("Save", 5))
 	end)

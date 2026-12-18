@@ -26,6 +26,10 @@ local P = {
 local folder = nil
 local count = 0
 
+local function finiteNumber(v)
+	return type(v) == "number" and v == v and math.abs(v) ~= math.huge
+end
+
 local function part(name, cf, size, colour, material, collide)
 	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(folder) ~= "Instance" then
 		return nil
@@ -65,6 +69,9 @@ end
 
 -- a flight of steps from (x0,y0) to (x1,y1) along +X, at depth z
 local function flight(x0, y0, x1, y1, z, width)
+	if not (finiteNumber(x0) and finiteNumber(y0) and finiteNumber(x1) and finiteNumber(y1) and finiteNumber(z) and finiteNumber(width)) then
+		return
+	end
 	local dy = y1 - y0
 	local dx = x1 - x0
 	local steps = math.max(2, math.ceil(math.abs(dy) / 0.6))
@@ -105,9 +112,15 @@ end
 
 -- a rope bridge along +X or -Z, with gaps between the planks
 local function bridge(ax, ay, az, bx, by, bz, width)
+	if not (finiteNumber(ax) and finiteNumber(ay) and finiteNumber(az) and finiteNumber(bx) and finiteNumber(by) and finiteNumber(bz) and finiteNumber(width)) then
+		return
+	end
 	local from = Vector3.new(ax, ay, az)
 	local to = Vector3.new(bx, by, bz)
 	local span = (to - from).Magnitude
+	if span <= 0.001 then
+		return
+	end
 	local dir = (to - from).Unit
 	local planks = math.floor(span / 1.1)
 	for i = 1, planks do
