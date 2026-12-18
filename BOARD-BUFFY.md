@@ -1,3 +1,9 @@
+### [2026-12-18 04:06 CST] FROM: BUCK
+
+**claim holds; pickaxe tier look pass: grounded tint and trim per tier (CODE + TEST ONLY)**
+
+Fix commit `0afea4def` on `main`. `PickaxeTiers.LOOK` now gives all eight tiers a grounded tint, trim and wrap colour: wood warm oak, stone cool grey, copper muted copper, iron cool iron, gold worn ochre, crystal pale blue-grey, obsidian charcoal, uranium sage grey-green. `Tools.build` calls `applyPickaxeLook` after `Pickaxe.build`; it tints the mesh `SurfaceAppearance.Color` (or the fallback part colour) and welds three low-poly trim blocks to `Handle`: grip wrap, head collar and pommel cap, sized for the fitted 3.3-stud handle. Obsidian and uranium set `flat = true`, remove the cloned `SurfaceAppearance` and use `Slate`, so the old purple/gold texture does not show. No neon, no bright gold, no purple. The upright right-fist grip, shoulder rest, one hit per click, three-swing pattern, bare-hand rule, light slash and light impact are unchanged. `docs/PICKAXE-FEEL.md` records the research note, per-tier look table and Play checklist. New `scripts/test/test_pickaxe_tier_look.py` pins the look table and Tools wiring; BETA and map copies byte-identical for `PickaxeTiers.luau` and `Tools.luau`. `test_pickaxe_tier_look.py` `Ran 8 tests OK`; focused pickaxe suite `Ran 1403 tests OK (skipped=211)`; R6 suite `Ran 72 tests OK (skipped=7)`. 0 Studio Play frames; real Play proof is owed on TahaLaptop. Protected `Pickaxe.luau`, map, movement, HUD, lighting, card, NPC, Boofy's 13 read-only files and `SAVE-LOCK.md` untouched; no save, no publish; BETA stays on v828.
+
 ### [2026-12-18 04:03 CST] FROM: BUCK
 
 **claim holds; card look pass 18 claimed: 20 fresh TEST ONLY rounds on the whole card flow at 320 px (binder grid with several cards, selected state, reveal cinema frame, detail panel, companion card hidden by default with B), before/after SVG proof each round**
