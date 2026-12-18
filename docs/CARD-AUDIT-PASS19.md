@@ -157,3 +157,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-19/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass19_round19.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - Page base edge line plus pass 19 guard
+
+- **Fault / gap:** The tap page base bar ended without a dark edge line, and pass 19 had no single guard for parity, polish rules, markers and all 20 tests.
+- **Fix:** Add a static 1 px dark Page base edge at scale 0.06, 0.990 size 0.88 by 0.003, 0.55 dark, ZIndex 2; add the pass 19 guard test. Fix commit `405efe270`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-20/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round20.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
