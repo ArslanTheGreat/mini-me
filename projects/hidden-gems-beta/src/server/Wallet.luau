@@ -110,6 +110,9 @@ function Wallet.start()
 		end
 	end
 	local function watch(player: Player)
+		if typeof(player) ~= "Instance" or not player:IsA("Player") then
+			return
+		end
 		if seen[player] then
 			return
 		end
