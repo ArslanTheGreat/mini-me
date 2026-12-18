@@ -109,4 +109,22 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass9_round17.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames. Commit `296918b1`.
 
+## Round 18 - Guidance reused QuestPrompt keeps Priority 10
+
+- **Fault / gap:** Guidance.attach set Priority 10 only on a newly created QuestPrompt, so a reused existing QuestPrompt kept the default priority and could lose the E key to NpcTalk's Talk prompt. Fix: set prompt.Priority = 10 in the reuse branch too, keeping the new-prompt branch unchanged.
+- **Test:** `scripts/test/test_npc_pass9_round18.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Commit `cc43a322`.
+
+## Round 19 - DeepWell.spawnGirls clears stale girl references
+
+- **Fault / gap:** DeepWell.spawnGirls replaced the DeepWellGirls folder but did not clear DeepWell.girls first, so a girl that failed to build on respawn left a destroyed model in the lookup table. Fix: reset DeepWell.girls = {} before destroying the old folder and rebuilding the girls.
+- **Test:** `scripts/test/test_npc_pass9_round19.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Commit `cc43a322`.
+
+## Round 20 - DeepWell.cheer ignores a stale or destroyed girl model
+
+- **Fault / gap:** DeepWell.cheer set CheerUntil on any truthy DeepWell.girls entry, so a destroyed or stale girl model was written after a rebuild. Fix: require model and model.Parent before setting CheerUntil.
+- **Test:** `scripts/test/test_npc_pass9_round20.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Commit `cc43a322`.
+
 <!-- NEXT-ROUND -->
