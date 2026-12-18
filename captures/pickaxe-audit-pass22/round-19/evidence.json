@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 19,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "ToolUse.start sets started only after the remote exists",
+  "fault": "Fault: ToolUse.start set started = true before finding or creating the remote folder and event, so a throw in setup would leave ToolUse marked started with no connection. Fix: start sets started = true right before connecting OnServerEvent.",
+  "fix": "start sets started = true right before connecting OnServerEvent.",
+  "test": "scripts/test/test_pickaxe_pass22_round19.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "02a4b1cd",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

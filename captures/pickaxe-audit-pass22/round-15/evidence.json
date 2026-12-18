@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 15,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient.onImpact uses a finite hitColour only",
+  "fault": "Fault: PickaxeJuiceClient.onImpact passed a NaN or infinite hit Colour channel into the slash and flash. Fix: onImpact starts from the profile glow and uses hitColour only when all three channels are finite numbers.",
+  "fix": "onImpact starts from the profile glow and uses hitColour only when all three channels are finite numbers.",
+  "test": "scripts/test/test_pickaxe_pass22_round15.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "dfb5a7a2",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

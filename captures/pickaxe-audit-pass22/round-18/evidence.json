@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 18,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeCarry.attach requires the grip joint to bind the real arm",
+  "fault": "Fault: PickaxeCarry.attach accepted a grip joint when Right Arm was missing or not a BasePart, or when the joint Part0 was some other part. Fix: attach requires a BasePart arm and joint.Part0 equal to that arm.",
+  "fix": "attach requires a BasePart arm and joint.Part0 equal to that arm.",
+  "test": "scripts/test/test_pickaxe_pass22_round18.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "e1d1b387",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

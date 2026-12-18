@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 17,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeLadder.row clamps an infinite index to 1",
+  "fault": "Fault: PickaxeLadder.row accepted +inf because it passes n >= 1, then indexed rows with math.clamp(math.floor(+inf), ...). Fix: row resets an infinite index to 1 before math.floor.",
+  "fix": "row resets an infinite index to 1 before math.floor.",
+  "test": "scripts/test/test_pickaxe_pass22_round17.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "c85d3061",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

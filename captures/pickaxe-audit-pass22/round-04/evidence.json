@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 4,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeSwing.playR6 falls back from a non-string kind",
+  "fault": "Fault: PickaxeSwing.playR6 accepted a table or number kind into state and the %s log format. Fix: playR6 reads a non-empty string kind with a swing fallback before state.",
+  "fix": "playR6 reads a non-empty string kind with a swing fallback before state.",
+  "test": "scripts/test/test_pickaxe_pass22_round04.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "ab1ec6e7",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

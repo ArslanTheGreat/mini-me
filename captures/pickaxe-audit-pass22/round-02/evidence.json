@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 2,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Pickaxe.fit sanitizes a non-finite fallback Head Size",
+  "fault": "Fault: Pickaxe.fit read a non-finite fallback Head Size into HeadSpanStuds. Fix: fit only uses the Head longest when it is finite and positive, else the Handle Z span.",
+  "fix": "fit only uses the Head longest when it is finite and positive, else the Handle Z span.",
+  "test": "scripts/test/test_pickaxe_pass22_round02.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "2fc349b4",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

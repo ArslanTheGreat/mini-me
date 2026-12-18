@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 8,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife.loopCritter sanitizes a non-finite HG_RootSlowUntil",
+  "fault": "Fault: MineLife.loopCritter accepted an infinite HG_RootSlowUntil attribute and kept the creature slow forever. Fix: loopCritter resets a non-number, NaN or infinite slow timer to 0.",
+  "fix": "loopCritter resets a non-number, NaN or infinite slow timer to 0.",
+  "test": "scripts/test/test_pickaxe_pass22_round08.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "56902f7a",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

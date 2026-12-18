@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 6,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife.swingReach refuses a non-finite root position",
+  "fault": "Fault: MineLife.swingReach measured every creature offset from a non-finite root position. Fix: swingReach returns no hits when a root position axis is NaN or infinite.",
+  "fix": "swingReach returns no hits when a root position axis is NaN or infinite.",
+  "test": "scripts/test/test_pickaxe_pass22_round06.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "cdabdd6f",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

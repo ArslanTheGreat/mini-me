@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 20,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife.hitCreature skips the shove on a non-finite pivot or base position",
+  "fault": "Fault: MineLife.hitCreature built the shove vector and PivotTo from a non-finite pivot or base position. Fix: hitCreature reads both positions and only does the shove when every axis is finite.",
+  "fix": "hitCreature reads both positions and only does the shove when every axis is finite.",
+  "test": "scripts/test/test_pickaxe_pass22_round20.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "6628d7af",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

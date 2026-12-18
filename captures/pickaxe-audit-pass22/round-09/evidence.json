@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 9,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MiningService.cores replaces a non-table saved cores value",
+  "fault": "Fault: MiningService.cores reused a non-table HG_CORES or profile cores value, so pairs errored. Fix: cores replaces a non-table cached or saved list with a new empty table before normalising or saving.",
+  "fix": "cores replaces a non-table cached or saved list with a new empty table before normalising or saving.",
+  "test": "scripts/test/test_pickaxe_pass22_round09.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "9d11dbe1",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 3,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeSwing.measure ignores a non-finite Handle Size",
+  "fault": "Fault: PickaxeSwing.measure computed the head-end attribute from a non-finite Handle Size. Fix: measure returns before writing proof attributes when a Handle Size axis is NaN or infinite.",
+  "fix": "measure returns before writing proof attributes when a Handle Size axis is NaN or infinite.",
+  "test": "scripts/test/test_pickaxe_pass22_round03.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "dcf94ee1",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 14,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient.slash validates the fallback root look vector",
+  "fault": "Fault: PickaxeJuiceClient.slash fell back to root.CFrame.LookVector without validating it, so a NaN, infinite or zero fallback look reached the slash CFrame. Fix: slash validates the fallback look with the same check and falls back to (0, 0, -1).",
+  "fix": "slash validates the fallback look with the same check and falls back to (0, 0, -1).",
+  "test": "scripts/test/test_pickaxe_pass22_round14.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "03cabf16",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

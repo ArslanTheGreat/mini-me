@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 11,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.report sanitizes a non-finite Stage attribute",
+  "fault": "Fault: PhysicalMining.report indexed STAGES with a NaN Stage attribute, which errors on a NaN table key. Fix: report reads Stage through tonumber and resets a NaN or infinite value to 0 before the lookup.",
+  "fix": "report reads Stage through tonumber and resets a NaN or infinite value to 0 before the lookup.",
+  "test": "scripts/test/test_pickaxe_pass22_round11.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "a46bfb5d",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

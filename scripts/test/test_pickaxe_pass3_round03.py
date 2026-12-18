@@ -17,7 +17,7 @@ class PickaxePass3Round03Test(unittest.TestCase):
         impact = code[code.index("local function onImpact"):code.index("local function bindTool")]
         self.assertIn("local character = state.character", impact)
         self.assertIn('local humanoid = character and character:FindFirstChildOfClass("Humanoid")', impact)
-        self.assertIn("if not character or player.Character ~= character or not humanoid or humanoid.Health <= 0 then", impact)
+        self.assertIn("if not character or player.Character ~= character or not humanoid or not liveHealth or liveHealth ~= liveHealth or liveHealth <= 0 or math.abs(liveHealth) == math.huge then", impact)
         self.assertLess(impact.index("player.Character ~= character"), impact.index("flash(at, colour)"))
         died = code[code.index("humanoid.Died:Connect"):code.index("character.ChildAdded:Connect")]
         self.assertIn("state.character = nil", died)

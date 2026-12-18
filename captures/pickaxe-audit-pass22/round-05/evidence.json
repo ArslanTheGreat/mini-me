@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 5,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife.hurt refuses a non-finite root position or hit origin",
+  "fault": "Fault: MineLife.hurt built the knockback push from a non-finite root position or hit origin. Fix: hurt refuses a non-finite root position or non-Vector3/non-finite origin before the push.",
+  "fix": "hurt refuses a non-finite root position or non-Vector3/non-finite origin before the push.",
+  "test": "scripts/test/test_pickaxe_pass22_round05.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "c4a699eb",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

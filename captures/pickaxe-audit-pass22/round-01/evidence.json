@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 1,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Pickaxe.grip refuses a non-finite Handle Size",
+  "fault": "Fault: Pickaxe.grip wrote C0/C1 and the HGGrip joint from a non-finite or zero Handle Size. Fix: grip checks the Handle Size longest for NaN, infinite or non-positive and returns nil before grip frames.",
+  "fix": "grip checks the Handle Size longest for NaN, infinite or non-positive and returns nil before grip frames.",
+  "test": "scripts/test/test_pickaxe_pass22_round01.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "07e9ed35",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

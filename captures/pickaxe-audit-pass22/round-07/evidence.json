@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 7,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife.pickaxeInHand ignores a disabled or hidden pickaxe",
+  "fault": "Fault: MineLife.pickaxeInHand accepted a disabled tool or a Hidden Handle as a pickaxe in hand. Fix: pickaxeInHand requires Enabled ~= false and finite Handle and LocalTransparencyModifier below 1.",
+  "fix": "pickaxeInHand requires Enabled ~= false and finite Handle and LocalTransparencyModifier below 1.",
+  "test": "scripts/test/test_pickaxe_pass22_round07.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "d121bb22",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

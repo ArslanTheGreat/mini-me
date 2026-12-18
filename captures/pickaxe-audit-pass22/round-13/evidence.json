@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 13,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient.onCorePop refuses a non-finite pop position",
+  "fault": "Fault: PickaxeJuiceClient.onCorePop built a pending key and queued a banner from a NaN or infinite Vector3. Fix: onCorePop returns before pendingKey when an at axis is NaN or infinite.",
+  "fix": "onCorePop returns before pendingKey when an at axis is NaN or infinite.",
+  "test": "scripts/test/test_pickaxe_pass22_round13.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "0928c998",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
