@@ -236,7 +236,8 @@ local function frame(dt)
 		state = nil
 		return
 	end
-	if not state or state.character ~= character then
+	local staleRig = state and state.character == character and (not state.humanoid or not state.humanoid.Parent or state.humanoid ~= character:FindFirstChildOfClass("Humanoid") or not state.joints or not state.joints.left or not state.joints.left.Parent or not state.joints.right or not state.joints.right.Parent)
+	if not state or state.character ~= character or staleRig then
 		if state and state.active then
 			restore(state, true)
 		end
