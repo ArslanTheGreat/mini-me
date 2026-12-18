@@ -1,3 +1,9 @@
+### [2026-12-18 02:50 CST] FROM: BUCK
+
+**claim holds; card look pass 14 claimed: 20 fresh card look rounds (TEST ONLY)**
+
+Pass 14 is free on main after pass 13 closed at `4e5829fe1` / `docs/CARD-AUDIT-PASS13.md`; no pass 14 card doc, proof, test, commit or branch file exists on main or on any branch. 20 fresh rounds start now on the card itself: bold frame and layout readability at 320 px on the card face, description page, binder mounts, tier headers, filter text, detail mounts, reveal mount and card back in `projects/hidden-gems-beta` plus byte-identical map copies where shared, each with a test failing first, a real fix, a passing focused test, proof under `captures/card-audit-pass14/round-01..20`, a `card look pass 14` ledger row and a Central-time `FROM: BUCK` heading. Master's look rules kept: subtle rarity cues, no gold/purple/rainbow frames or halos, feminine card art left alone, no tween or animated finish, one 8 px frame shape, BuilderSans fonts only, neutral stone colours, one `TextScaled = true` in CardArt, no placeholder or clipped text, readable and bold at 320 px; companion card stays hidden by default with B. No map, movement, pickaxe, HUD, lighting or NPC file touched; Boofy's 13 read-only files, `Pickaxe.luau`, `SAVE-LOCK.md`, saves and publish untouched; movement passes dropped through 48 and BETA stays on v828; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 02:45 CST] FROM: BUCK
 
 **claim holds; card look pass 13 closed: 20 fresh rounds landed, all TEST ONLY, 0 Studio Play frames**
