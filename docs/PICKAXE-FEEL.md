@@ -489,3 +489,86 @@ the research doc.
    and the seam hash check is still light enough to read.
 8. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform` and no R15; one hit per
    click; bare hand refused.
+
+## Pass 56 feel and look pass (18 Dec 2026)
+
+Code, tests and SVG frame mockups only. `TEST ONLY`, 0 Studio Play frames, no save and no
+publish. Fix commit `e67ea5e2f`. Proof mockups are under `captures/pickaxe-feel-pass56/`:
+`shoulder-rest-pass56.svg`, `slash-pass56.svg`, `impact-crack-pass56.svg`,
+`ore-vs-seam-crack-pass56.svg`, plus `round-01..12/proof.md`, `failing-first.log`,
+`focused-pass56.log` and `focused-pickaxe.log`.
+
+### Shoulder rest in all five states (PickaxeCarry.luau)
+
+Five added motions in `feelPose` sit on top of passes 54 and 55. They never gate on movement
+state and still write R6 `Right Shoulder.C0` only.
+
+- Idle: `IDLE_REST_TWIST = 0.006` at `IDLE_REST_TWIST_RATE = 0.55` Hz adds a slow twist on `bend`
+  so the pick head drifts, not just rolls.
+- Walk: `WALK_REST_LAG = 0.012` lags the shaft a touch behind each step on `back`.
+- Run: `RUN_REST_LEAN = 0.018` braces the head forward on `bend` with each sprint step.
+- Jump: `AIR_REST_DRIFT = 0.020` trails the head back a touch in the air on `headBack`.
+- Landing: `LAND_REST_REBOUND = 0.010` rolls the head through the landing settle on `bend`.
+
+### Lingering slash (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+- `slashTipGrow = 0.16`: the leading slash segment stretches up to 16% longer so the tip reads
+  longer on the swing side.
+- `slashClearance = 0.08`: the arc sits 0.08 studs toward the camera so it clears the seam face.
+- `slashHitLift = 0.08`: hit slashes sit 0.08 studs higher at chest height.
+- `slashTailDelay = 0.020`: trailing segments wait up to 20 ms longer before they fade, so the
+  tail lingers. The arc still lasts `slashSeconds = 1.0`, fades out, draws once per swing and
+  adds no Trail, aura or Attachment. The 20-frame, 30 fps clip and contact frame 7 are unchanged.
+
+### Impact on seams and ore nodes (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+- `impactCrack = true`: one pooled two-bar Neon fresh-crack glint (`HG_HitCrack`) writes itself
+  on from 35% to full length over `impactCrackSeconds = 0.18`, after `impactCrackDelay = 0.02`
+  s so the flash and star read first. It sits in the pool integrity check and look reset.
+- Ore nodes: `oreImpactCrackScale = 1.15` makes the crack 1.15x larger and `oreImpactCrackWarm = 0.30`
+  mixes it toward gold `255/214/120`; seams keep the warm-white crack `255/244/220`.
+- `sparkFall = 0.22`: the end point of each spark drops 0.22 studs, so sparks arc and fall
+  instead of flying flat.
+- Hit order stays staggered: flash and star, dust, fresh crack at +20 ms, shockwave ring at
+  +30 ms, sparks and chips, impact frame, hit sound. The pass 55 ring, dust lift and layered
+  sound stay. Old 1.6-stud bloom ball stays off (`CONFIG.flash = false`); camera shake stays
+  opt-in through `/shake`.
+
+### Research added to docs/PICKAXE-FEEL-RESEARCH.md
+
+ParticleFX Pickaxe Mining Hit layer stack (fresh-crack strokes write on and off, 14-puff dust
+burst, pale gold flash, white hit star, 34 sparks fall with gravity, 12 rock chips and 16 grit);
+Cobo Makes Games / Mytheria rock-break frame rules (final hit bigger, short dust puff, shadow
+shrinks over 0.2 s, rubble pile, separate text lanes, hit plus break sound on the final blow);
+The Forge boulder health, layer shedding, ore reveal past halfway, white sparkle break read and
+10 s respawn; RoClicks residue stage and cause/effect stagger. Sources are in the research doc.
+
+### Tests run for pass 56 (repo side, TEST ONLY)
+
+- Failing-first on the 12 new tests: `Ran 12 tests`, `FAILED (failures=12)`.
+- `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass56_round*.py'`:
+  `Ran 12 tests`, `OK`.
+- Focused pickaxe suite `python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -q`:
+  `Ran 1470 tests`, `OK (skipped=211)`.
+- BETA and map copies byte-identical with `cmp`; twelve `pickaxe feel pass 56` `TEST ONLY` ledger
+  rows; one Central-time zone-less `FROM: BUCK` heading on `BOARD-BUFFY.md`.
+
+### Play check for pass 56 by eye (owed on TahaLaptop)
+
+1. Idle: the pick head on the right shoulder drifts with a slow twist plus the existing roll and
+   nod, not stiff and not floating off the shoulder.
+2. Walk and sprint: the shaft lags a touch behind the steps and the head braces forward on the
+   sprint stride while the shaft stays on the shoulder and the hand holds the handle.
+3. Jump and land: the head trails slightly back in the air and rolls back through the landing
+   settle.
+4. Swing as down, left and right: the leading slash tip reads longer, the arc clears the seam
+   face toward the camera and sits a little higher; the tail lingers a touch longer; it still
+   lasts about one second, fades out, and draws one slash per swing even on a miss.
+5. Hit a seam: a short fresh-crack glint writes itself on about 20 ms after the star flash,
+   between the dust and the shockwave ring; sparks arc and fall before they fade.
+6. Hit an ore node: the fresh-crack glint is a little larger and warmer gold than the seam
+   glint, matching the warmer ore star and ring.
+7. Check that the old white bloom ball stays off, camera shake stays off unless `/shake` is on,
+   and the seam hash check is still light enough to read.
+8. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform` and no R15; one hit per
+   click; bare hand refused.

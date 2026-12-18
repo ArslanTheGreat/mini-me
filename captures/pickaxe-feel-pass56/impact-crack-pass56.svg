@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" viewBox="0 0 980 300">
+<rect width="100%" height="100%" fill="#10141c"/>
+<text x="24" y="34" fill="#f2e6c8" font-family="Arial" font-size="22" font-weight="700">Pass 56 impact: fresh-crack glint, falling sparks, ring and dust stay</text>
+<g font-family="Arial" text-anchor="middle">
+<rect x="20" y="52" width="223" height="210" rx="10" fill="#1a2230" stroke="#3b4a60"/>
+<text x="132" y="78" fill="#ffd978" font-size="15" font-weight="700">0 ms: flash + star</text>
+<rect x="116" y="116" width="12" height="68" rx="4" fill="#fff3d6" transform="rotate(45 122 150)"/>
+<rect x="116" y="116" width="12" height="68" rx="4" fill="#fff3d6" transform="rotate(-45 122 150)"/>
+<text x="132" y="248" fill="#b9c6d8" font-size="11">star 0.14 s, roll varies</text>
+<rect x="255" y="52" width="223" height="210" rx="10" fill="#1a2230" stroke="#3b4a60"/>
+<text x="367" y="78" fill="#ffd978" font-size="15" font-weight="700">+20 ms: crack draws on</text>
+<path d="M 330 128 L 372 158 L 360 174 L 406 186" stroke="#fff4dc" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M 352 144 L 374 122" stroke="#fff4dc" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/>
+<text x="367" y="248" fill="#b9c6d8" font-size="11">two bars grow 35% → full, 0.18 s</text>
+<rect x="490" y="52" width="223" height="210" rx="10" fill="#1a2230" stroke="#3b4a60"/>
+<text x="602" y="78" fill="#ffd978" font-size="15" font-weight="700">+30 ms: ring + dust</text>
+<circle cx="602" cy="150" r="46" fill="none" stroke="#ffe7a8" stroke-width="7" opacity="0.7"/>
+<rect x="582" y="166" width="14" height="14" rx="3" fill="#968a7a" opacity="0.75"/>
+<rect x="612" y="162" width="14" height="14" rx="3" fill="#968a7a" opacity="0.75"/>
+<rect x="598" y="180" width="14" height="14" rx="3" fill="#968a7a" opacity="0.75"/>
+<text x="602" y="248" fill="#b9c6d8" font-size="11">ring 0.20 s, dust lifts</text>
+<rect x="725" y="52" width="223" height="210" rx="10" fill="#1a2230" stroke="#3b4a60"/>
+<text x="836" y="78" fill="#ffd978" font-size="15" font-weight="700">Sparks fall</text>
+<path d="M 800 136 L 824 170" stroke="#ffd978" stroke-width="4" stroke-linecap="round"/>
+<path d="M 836 128 L 846 174" stroke="#ffd978" stroke-width="4" stroke-linecap="round"/>
+<path d="M 870 138 L 858 172" stroke="#ffd978" stroke-width="4" stroke-linecap="round"/>
+<path d="M 782 190 L 890 190" stroke="#968a7a" stroke-width="3"/>
+<text x="836" y="248" fill="#b9c6d8" font-size="11">arc ends drop 0.22</text>
+</g>
+</svg>
