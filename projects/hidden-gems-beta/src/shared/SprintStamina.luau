@@ -109,6 +109,7 @@ SprintStamina.stepCost = SprintStamina.spend
 
 function SprintStamina.seconds(state: any): number
 	if type(state) == "table" and type(state.value) ~= "number" and type(state.value) ~= "string" then state.value = 0 end
+	if type(state) == "table" then local rawValue = tonumber(state.value) or 0; if rawValue ~= rawValue or math.abs(rawValue) == math.huge or rawValue < 0 then state.value = 0 end end
 	local v = if type(state) == "table" then tonumber(state.value) or 0 else 0; if v ~= v or math.abs(v) == math.huge then v = 0 end; return v * SprintStamina.CONFIG.sprintSeconds
 end
 

@@ -1,3 +1,10 @@
+### [2026-12-18 04:06] FROM: BUCK
+
+**claim holds; movement audit pass 36 round 1: SprintStamina.seconds clamps negative stored value (TEST ONLY)**
+
+Pass 36 claimed after pass 35 closed on newest main; round 1 test failed first then passed; map copy byte-identical.
+R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
+
 ### [2026-12-18 04:05] FROM: BUCK
 
 **claim holds; world pass 12 rounds 12-16: BagClient, AreaLight, SeamRush, TravelDoors and WorldPaint guards**
