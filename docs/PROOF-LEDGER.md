@@ -2924,4 +2924,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | movement pass 40 | 17 | Fault: A table or boolean dir.x errored in vault movement arithmetic. Fix: stepSprint guards vault start dir.x type and finiteness before store. | 8ce7b55a | TEST ONLY |
 | movement pass 40 | 18 | Fault: A table or boolean dir.z errored in vault movement arithmetic. Fix: stepSprint guards vault start dir.z type and finiteness before store. | 8ce7b55a | TEST ONLY |
 | movement pass 40 | 19 | Fault: A non-table stamina errored when writeStamina read its fields. Fix: writeStamina replaces non-table stamina with a safe default table before reading fields. | 8ce7b55a | TEST ONLY |
-| movement pass 40 | 20 | Fault: A table or boolean stored runner.headingSigned errored in heading arithmetic. Fix: turn guards stored runner.headingSigned type, numeric string and finiteness before arithmetic. | MERGEHASH | TEST ONLY |
+| movement pass 40 | 20 | Fault: A table or boolean stored runner.headingSigned errored in heading arithmetic. Fix: turn guards stored runner.headingSigned type, numeric string and finiteness before arithmetic. | 58e3dc94 | TEST ONLY |
