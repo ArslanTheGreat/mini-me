@@ -96,6 +96,10 @@ local function holdTime(character): number?
 	end
 	-- Pass 27 round 14: a non-finite hold time must not pin the proof pose at the clip end.
 	if type(hold) == "number" and hold == hold and hold >= 0 and math.abs(hold) ~= math.huge then
+		-- Pass 50 round 05: a malformed LENGTH must not error in the hold clamp.
+		if type(PickaxeClip.LENGTH) ~= "number" or PickaxeClip.LENGTH ~= PickaxeClip.LENGTH or PickaxeClip.LENGTH <= 0 or math.abs(PickaxeClip.LENGTH) == math.huge then
+			PickaxeClip.LENGTH = 20 / 30
+		end
 		return math.min(hold, PickaxeClip.LENGTH)
 	end
 	return nil
@@ -543,6 +547,10 @@ RunService.PreSimulation:Connect(function(dt)
 		end
 		-- Pass 9 round 8: a lag frame that jumps more than one frame over contact shows the contact pose first.
 		local contactAt = state.contactTime or PickaxeClip.CONTACT_TIME
+		-- Pass 50 round 06: a malformed FPS must not break the lag-frame contact clamp.
+		if type(PickaxeClip.FPS) ~= "number" or PickaxeClip.FPS ~= PickaxeClip.FPS or PickaxeClip.FPS <= 0 or math.abs(PickaxeClip.FPS) == math.huge then
+			PickaxeClip.FPS = 30
+		end
 		if not state.fired and state.elapsed >= contactAt - PickaxeSwing.CLOCK_EPS
 			and state.elapsed - contactAt > 1 / PickaxeClip.FPS then
 			state.elapsed = contactAt
@@ -560,6 +568,10 @@ RunService.PreSimulation:Connect(function(dt)
 		if state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) - PickaxeSwing.CLOCK_EPS and not state.fired then
 			fireImpact(character, state)
 			state.measureContact = true
+		end
+		-- Pass 50 round 07: a malformed LENGTH must not break the swing end check.
+		if type(PickaxeClip.LENGTH) ~= "number" or PickaxeClip.LENGTH ~= PickaxeClip.LENGTH or PickaxeClip.LENGTH <= 0 or math.abs(PickaxeClip.LENGTH) == math.huge then
+			PickaxeClip.LENGTH = 20 / 30
 		end
 		if state.elapsed >= PickaxeClip.LENGTH - PickaxeSwing.CLOCK_EPS then
 			character:SetAttribute("HG_SwingDone", state.fired)
@@ -580,6 +592,10 @@ function PickaxeSwing.stop(character)
 end
 
 function PickaxeSwing.length(_kind)
+	-- Pass 50 round 08: a malformed LENGTH must not be returned to timing callers.
+	if type(PickaxeClip.LENGTH) ~= "number" or PickaxeClip.LENGTH ~= PickaxeClip.LENGTH or PickaxeClip.LENGTH <= 0 or math.abs(PickaxeClip.LENGTH) == math.huge then
+		PickaxeClip.LENGTH = 20 / 30
+	end
 	return PickaxeClip.LENGTH
 end
 

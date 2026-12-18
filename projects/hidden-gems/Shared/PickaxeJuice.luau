@@ -218,6 +218,10 @@ function PickaxeJuice.stageFeel(stage): any
 		return nil
 	end
 	n = math.clamp(math.floor(n), 1, #PickaxeJuice.STAGE_FEEL)
+	-- Pass 50 round 19: a missing or malformed feel row must read as no row.
+	if type(PickaxeJuice.STAGE_FEEL[n]) ~= "table" then
+		return nil
+	end
 	return PickaxeJuice.STAGE_FEEL[n]
 end
 
@@ -243,6 +247,10 @@ function PickaxeJuice.swingFeel(stage): any
 		return nil
 	end
 	n = math.clamp(math.floor(n), 1, #PickaxeJuice.STAGE_SWING)
+	-- Pass 50 round 20: a missing or malformed swing row must read as no row.
+	if type(PickaxeJuice.STAGE_SWING[n]) ~= "table" then
+		return nil
+	end
 	return PickaxeJuice.STAGE_SWING[n]
 end
 
@@ -659,6 +667,10 @@ function PickaxeJuice.windowFrames(): (number, number)
 			PickaxeClip.FOLLOW_FRAMES = nil
 		end
 		endFrame = (tonumber(PickaxeClip.CONTACT_FRAME) or 0) + (tonumber(PickaxeClip.FOLLOW_FRAMES) or 0)
+	end
+	-- Pass 50 round 18: a zero fallback total must not leave the trail window empty.
+	if endFrame == 0 then
+		endFrame = 12
 	end
 	if endFrame ~= endFrame or endFrame < 0 or math.abs(endFrame) == math.huge then
 		endFrame = 12

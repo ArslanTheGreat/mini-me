@@ -156,6 +156,10 @@ local function wantedIds(player): ({ [string]: boolean }, { string })
 	if type(list) ~= "string" then
 		list = DEFAULT_TOOLS
 	end
+	-- Pass 50 round 09: a non-table Tools.IDS must not be walked by wantedIds.
+	if type(Tools.IDS) ~= "table" then
+		Tools.IDS = {}
+	end
 	for id in string.gmatch(list, "[^,%s]+") do
 		if id ~= "pickaxe" then
 			local known = false
@@ -644,6 +648,10 @@ function ToolOwn.start()
 		end)
 	end
 
+	-- Pass 50 round 10: a non-table Tools.IDS must not reach table.concat at start.
+	if type(Tools.IDS) ~= "table" then
+		Tools.IDS = {}
+	end
 	print("[ToolOwn] ready: " .. table.concat(Tools.IDS, ", ") .. ", equip remote up")
 	return "ToolOwn ready"
 end

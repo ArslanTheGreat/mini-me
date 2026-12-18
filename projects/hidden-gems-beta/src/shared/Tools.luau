@@ -158,6 +158,10 @@ function Tools.triangles(id, tier)
 	if not shape then
 		return 0
 	end
+	-- Pass 50 round 17: a non-table shape.tiers must not be indexed.
+	if type(shape.tiers) ~= "table" then
+		return 0
+	end
 	-- Pass 25 round 5: a non-string tier must not index shape.tiers with a NaN key.
 	local tierKey = if type(tier) == "string" then tier else "timber"
 	local parts = shape.tiers[tierKey] or shape.tiers.timber

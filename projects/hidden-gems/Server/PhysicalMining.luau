@@ -1032,7 +1032,12 @@ end
 -- The mine keeps its outcrops under `VillageCavern/Tier_*`, so the old fixed list of `BETA_Nodes` and
 -- `HG_Ore_*` found nothing here.
 local function seamFolders(): { any }
-	return require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams")).folders()
+	local Seams = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams"))
+	-- Pass 50 round 12: a missing or non-function folders reader must return an empty list.
+	if type(Seams) ~= "table" or type(Seams.folders) ~= "function" then
+		return {}
+	end
+	return Seams.folders()
 end
 
 -- The mine marks its outcrops `Cavern`; a map node carries a letter `Grade` (I to V) and no `Cavern`.
@@ -1124,6 +1129,10 @@ local function nearestSeam(player: Player, dir: Vector3): (Model?, number, strin
 	local best, bestScore, bestFace = nil, -1, nil
 	local nearestName, nearestD, seen = nil, math.huge, 0
 	for _, folder in ipairs(folders) do
+		-- Pass 50 round 13: a non-Instance folder entry must be skipped before GetChildren.
+		if typeof(folder) ~= "Instance" then
+			continue
+		end
 		for _, m in ipairs(folder:GetChildren()) do
 			if isSeam(m) then
 				seen += 1
@@ -1411,6 +1420,14 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	need = math.max(1, math.floor(need))
 	local tierPick = math.max(1, math.floor(pick))
 	if not PickaxeHit.powerMeets(tierPick, need) then
+		-- Pass 50 round 14: a non-table Config must not be indexed for the seam refusal line.
+		if type(Config) ~= "table" then
+			Config = {}
+		end
+		-- Pass 50 round 15: a non-table Config.picks must not be indexed for the seam refusal line.
+		if type(Config.picks) ~= "table" then
+			Config.picks = {}
+		end
 		local line = string.format("This seam needs a %s.", Config.picks[need] or "better pick")
 		-- Pass 336: tiers 4 and 7 start with a vowel sound (Iron, Obsidian), so the article is "an".
 		local picked = Config.picks[need]

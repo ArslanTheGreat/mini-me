@@ -152,6 +152,10 @@ local function poolCount(value, fallback, cap): number
 end
 
 local function ensurePool()
+	-- Pass 50 round 02: a non-table CONFIG must not be indexed by the pool setup.
+	if type(CONFIG) ~= "table" then
+		CONFIG = {}
+	end
 	local chipCount = poolCount(CONFIG.chipCount, 12, 32)
 	local slashSlots = poolCount(CONFIG.slashSlots, 2, 4)
 	local slashSegments = poolCount(CONFIG.slashSegments, 7, 16)
@@ -364,6 +368,10 @@ local function clearLook()
 	-- PASS 307: the hit pool stays; its slots go back out of sight, so the pool is made once per session
 	clearBanner()
 	stopHitSounds()
+	-- Pass 50 round 03: a non-table CONFIG must not be written by the look reset.
+	if type(CONFIG) ~= "table" then
+		CONFIG = {}
+	end
 	-- Pass 27 round 12: sanitize the slash shape before resetting pooled arcs to it.
 	CONFIG.slashLength = math.max(0.05, finiteNumber(CONFIG.slashLength, 0.74))
 	CONFIG.slashThickness = math.max(0.01, finiteNumber(CONFIG.slashThickness, 0.16))
@@ -1603,6 +1611,10 @@ local function runFx(name: string, fn, ...)
 end
 
 local function onImpact(at, _tier, hitColour, breaking)
+	-- Pass 50 round 04: a non-table CONFIG must not be read for the enabled switch.
+	if type(CONFIG) ~= "table" then
+		return
+	end
 	if not CONFIG.enabled then
 		return
 	end

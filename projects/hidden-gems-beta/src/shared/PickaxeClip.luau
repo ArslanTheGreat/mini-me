@@ -532,6 +532,13 @@ function PickaxeClip.patternStep(state, dt: number)
 		if type(PickaxeClip.FPS) ~= "number" or PickaxeClip.FPS ~= PickaxeClip.FPS or PickaxeClip.FPS <= 0 or math.abs(PickaxeClip.FPS) == math.huge then
 			PickaxeClip.FPS = 30
 		end
+		-- Pass 50 round 01: a malformed totalFrames must end the active swing safely.
+		if type(row.totalFrames) ~= "number" or row.totalFrames ~= row.totalFrames or row.totalFrames <= 0 or math.abs(row.totalFrames) == math.huge then
+			state.activeStage = 0
+			state.elapsed = 0
+			state.lastAction = "end"
+			return "end", 0, fromStage
+		end
 		local totalTime = row.totalFrames / PickaxeClip.FPS
 		state.elapsed += step
 		if state.elapsed >= totalTime - PATTERN_EPS then

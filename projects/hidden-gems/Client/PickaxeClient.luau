@@ -75,6 +75,10 @@ local function tierNow(): number
 	if t == math.huge then
 		return 0
 	end
+	-- Pass 50 round 11: a malformed ladder max must not break the tier clamp.
+	if type(PickaxeTiers.MAX_TIER) ~= "number" or PickaxeTiers.MAX_TIER ~= PickaxeTiers.MAX_TIER or PickaxeTiers.MAX_TIER < 1 or PickaxeTiers.MAX_TIER == math.huge then
+		PickaxeTiers.MAX_TIER = 8
+	end
 	-- Pass 9 round 11: a fractional or over-max tier must display as the whole ladder tier it means.
 	return math.clamp(math.floor(t), 1, PickaxeTiers.MAX_TIER)
 end

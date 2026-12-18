@@ -18,6 +18,11 @@ function Seams.closestOnBox(box: CFrame, size: Vector3, at: Vector3): Vector3
 	if typeof(box) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(at) ~= "Vector3" then
 		return if typeof(at) == "Vector3" then at else Vector3.zero
 	end
+	-- Pass 50 round 16: a non-finite point must not poison the closest box point.
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z
+		or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return Vector3.zero
+	end
 	local localPoint = box:PointToObjectSpace(at)
 	local half = size * 0.5
 	local clamped = Vector3.new(
