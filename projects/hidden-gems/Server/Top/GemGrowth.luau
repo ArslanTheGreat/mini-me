@@ -27,7 +27,10 @@ end
 -- the copies and writes the step, and this function only reads that number. Nothing is inferred from the
 -- copy count, so the step a player sees is the step the server bought for them.
 function Growth.level(p,id)
-	if p.gemkin and type(p.gemkin[id]) == "number" then
+	if type(p) ~= "table" or type(p.gemkin) ~= "table" then
+		return 0
+	end
+	if type(p.gemkin[id]) == "number" then
 		return stepOf(p.gemkin[id])
 	end
 	return 0
@@ -52,8 +55,10 @@ end
 
 -- effect two: the wait before a spent idle seam comes back, from the crew's best step.
 function Growth.refill(p)
+	if type(p) ~= "table" then return math.max(C.refillFloor, 1) end
 	local best = 0
-	for _,worker in ipairs(p.team or {}) do
+	for _,worker in ipairs(if type(p.team) == "table" then p.team else {}) do
+		if type(worker) ~= "table" then continue end
 		local level = Growth.level(p,worker.id)
 		if level > best then best = level end
 	end
@@ -61,11 +66,14 @@ function Growth.refill(p)
 end
 
 function Growth.cut(p,node,q)
+	if type(p) ~= "table" then return end
+	if type(p.inventory) ~= "table" then p.inventory = {} end
 	local chance = 0
-	for _,worker in ipairs(p.team or {}) do
+	for _,worker in ipairs(if type(p.team) == "table" then p.team else {}) do
+		if type(worker) ~= "table" or type(worker.id) ~= "string" then continue end
 		local id = worker.id
 		local row = Roster.byId[id]
-		if row and p.cards and p.cards.met[id] and E.idleGrades[Roster.tierRank[row.rarity]] >= q then
+		if row and type(p.cards) == "table" and type(p.cards.met) == "table" and p.cards.met[id] and E.idleGrades[Roster.tierRank[row.rarity]] >= q then
 			chance += C.gradeStep*Growth.level(p,id)
 		end
 	end
@@ -85,8 +93,9 @@ function Growth.bag(p)
 		local variant,grade = key:match("^gem:(.+):([IV]+)$")
 		if variant then gems[variant.." · "..grade]=count end
 	end
-	for _,core in ipairs(p.cores or {}) do
-		local key=(core.variant or core.Variant or "Core").." · "..(core.gradeName or Config.gradeNames[core.grade] or "—")
+	for _,core in ipairs(if type(p.cores) == "table" then p.cores else {}) do
+		if type(core) ~= "table" then continue end
+		local key=(core.variant or core.Variant or "Core").." · "..(core.gradeName or (type(core.grade) == "number" and Config.gradeNames[core.grade]) or "—")
 		gems[key]=(gems[key] or 0)+1
 	end
 	local wallet = if type(p.wallet) == "table" then p.wallet else {}

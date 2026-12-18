@@ -59,6 +59,9 @@ local function tell(player, text)
 end
 
 local function readableName(key)
+	if type(key) ~= "string" then
+		return "Travel"
+	end
 	local name = READABLE[key]
 	if name then
 		return name

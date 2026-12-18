@@ -33,8 +33,8 @@ class MapPass19Round2(unittest.TestCase):
                 "p.refundOwed = safeWhole(p.refundOwed, 1000000000)",
             ):
                 self.assertIn(phrase, load)
-            self.assertLess(load.index("p.dust = tonumber(data.dust) or 0"), load.index("p.dust = safeWhole(p.dust"))
-            self.assertLess(load.index("p.refundOwed = tonumber(data.refundOwed) or 0"), load.index("p.refundOwed = safeWhole(p.refundOwed"))
+            self.assertLess(load.index("p.dust = storedNumber(data.dust)"), load.index("p.dust = safeWhole(p.dust"))
+            self.assertLess(load.index("p.refundOwed = storedNumber(data.refundOwed)"), load.index("p.refundOwed = safeWhole(p.refundOwed"))
 
     def test_map_copy_matches(self) -> None:
         self.assertEqual(self.map, self.beta)

@@ -151,6 +151,13 @@ local function safeWhole(value, cap): number
 	return n
 end
 
+local function storedNumber(value): number
+	if type(value) == "number" or type(value) == "string" then
+		return tonumber(value) or 0
+	end
+	return 0
+end
+
 -- One door for every Shards payout that already exists. The wallet owns the number.
 function DeepWell.addDust(player: Player, amount: number)
 	local n = tonumber(amount)
@@ -751,11 +758,11 @@ function DeepWell.start()
 		end
 		local p = blank()
 		if type(data) == "table" then
-			p.dust = tonumber(data.dust) or 0
-			p.pityA = tonumber(data.pityA) or 0
-			p.pityS = tonumber(data.pityS) or 0
-			p.pulls = tonumber(data.pulls) or 0
-			p.refundOwed = tonumber(data.refundOwed) or 0
+			p.dust = storedNumber(data.dust)
+			p.pityA = storedNumber(data.pityA)
+			p.pityS = storedNumber(data.pityS)
+			p.pulls = storedNumber(data.pulls)
+			p.refundOwed = storedNumber(data.refundOwed)
 			p.dust = safeWhole(p.dust, 1000000000000)
 			p.pityA = safeWhole(p.pityA, 40)
 			p.pityS = safeWhole(p.pityS, 200)

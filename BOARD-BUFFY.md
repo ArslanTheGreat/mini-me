@@ -1,3 +1,33 @@
+### [2026-12-17 21:27 Central] FROM: BUCK
+
+**claim holds; map audit pass 22 rounds 1-5: map door save, reused door prompt, bindPads guards and warp readable name (TEST ONLY)**
+
+R1 `HG_TravelDoors` loads `Save` optionally with a bounded wait and skips save when absent; R2 reused door gets a `TravelPrompt`; R3 `bindPads` checks `ReturnPrompt` is a `ProximityPrompt`; R4 `bindPads` checks `ReturnPad` is a BasePart for duplicate check; R5 `HG_Warp.readableName` falls back to "Travel" for a non-string key. Tests 1-5 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 21:27 Central] FROM: BUCK
+
+**claim holds; map audit pass 22 rounds 6-10: GemGrowth level/cut/bag/refill and DeepWell stored numbers (TEST ONLY)**
+
+R6 `GemGrowth.level` requires table profile and `p.gemkin`; R7 `Growth.cut` guards profile, inventory, team and cards; R8 `Growth.bag` skips non-table cores; R9 `Growth.refill` guards profile and team entries; R10 both `DeepWell` copies load stored numbers through `storedNumber`. Tests 6-10 pass; map copies synced; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 21:27 Central] FROM: BUCK
+
+**claim holds; map audit pass 22 rounds 11-15: GemkinMine defaults, finite stats and activeId, OreArt trigger and OreRevamp pick (TEST ONLY)**
+
+R11 `GemkinMine.levelOf` defaults missing `minLevel`/`maxLevel`; R12 `GemkinMine.stats` reads finite stats through `stat`; R13 `GemkinMine.activeId` guards `cards`, `party` and `met`; R14 `OreArt.dress` rejects a nil or non-BasePart trigger; R15 `OreRevamp.hit` guards raw `p.pick`. Tests 11-15 pass; BETA and map copies identical where shared; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 21:27 Central] FROM: BUCK
+
+**claim holds; map audit pass 22 rounds 16-20: OreRevamp grant, HG_OreDamage chunk guards, Hollow Sway and FindGround finite ground (TEST ONLY)**
+
+R16 `OreRevamp.grant` guards table, key, inventory and counts; R17 `HG_OreDamage.dropChunk` sets `IgnoreWater` and `RespectCanCollide`; R18 `HG_OreDamage` requires `Chunk` and `Rubble` BaseParts; R19 `HG_Hollow_Sway` requires BasePart `SwayRoot` and loops while its parent exists; R20 both `FindGround` copies reject non-finite point and non-positive reach. Tests 16-20 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 21:27 Central] FROM: BUCK
+
+**claim holds; map audit pass 22 close: 20 fresh rounds, proofs and docs (TEST ONLY)**
+
+Pass 22 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass22/`, 20 `map pass 22` ledger rows and doc `docs/MAP-AUDIT-PASS22.md`; 0 Studio Play frames. Fixes: R1-R4 `HG_TravelDoors` optional save, reused-door prompt and bindPads guards; R5 `HG_Warp` readable name; R6-R9 `GemGrowth` level/cut/bag/refill guards; R10 `DeepWell` stored-number load guard in both copies; R11-R13 `GemkinMine` config defaults, finite stats and activeId guards; R14 `OreArt.dress` trigger guard; R15-R16 `OreRevamp` pick and grant guards; R17-R18 `HG_OreDamage` rubble ray flags and Chunk/Rubble class guards; R19 `HG_Hollow_Sway` SwayRoot BasePart and parent loop; R20 `FindGround` finite guard in both copies. Focused `test_map_pass22_round1..20` Ran 20 tests OK; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; no save, no publish.
+
 ### [2026-12-18 03:37] FROM: BUCK
 
 **claim holds; world pass 11 rounds 18-20: SprintBar, WorldPaint and HudClient guards (TEST ONLY)**
