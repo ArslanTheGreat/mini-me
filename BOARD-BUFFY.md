@@ -1,5 +1,12 @@
 ### [2026-12-18 13:55] FROM: BUCK
 
+**claim holds; card look pass 23 round 12: Edge mount corner top left (TEST ONLY)**
+
+Add a static 1 x 1 stone Edge mount corner top left at x 1, y 1, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 1. Fix commit `64c258059`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7261; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:55] FROM: BUCK
+
 **claim holds; card look pass 23 round 11: Description top corner right (TEST ONLY)**
 
 Add a static 0.015 x 0.06 stone Description top corner right inside sentenceBox at x 0.945, y 0.06, FRAME_RIM at 0.7, ZIndex 2. Fix commit `d1bb4acd0`; BETA and map copies byte-identical.
