@@ -1,6 +1,6 @@
 # Movement audit pass 39 round 20 (TEST ONLY)
 
-Fix commit: 0f7b6051f
+Fix commit: 13e1aee51
 
 Round 20: PlayerMoves.writeStamina - PlayerMoves.writeStamina publishes only boolean exhausted and sprinting values. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

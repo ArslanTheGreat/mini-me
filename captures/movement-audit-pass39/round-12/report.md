@@ -1,6 +1,6 @@
 # Movement audit pass 39 round 12 (TEST ONLY)
 
-Fix commit: a029bacc9
+Fix commit: 761efb719
 
 Round 12: FootIK.step - FootIK.step keeps only Instance entries in the raycast filter list. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

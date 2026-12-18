@@ -1,6 +1,6 @@
 # Movement audit pass 39 round 18 (TEST ONLY)
 
-Fix commit: 0f7b6051f
+Fix commit: 13e1aee51
 
 Round 18: PlayerMoves.writeAttributes - PlayerMoves.writeAttributes sanitizes a non-finite speed before publishing and writing WalkSpeed. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

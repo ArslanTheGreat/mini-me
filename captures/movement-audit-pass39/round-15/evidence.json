@@ -2,7 +2,7 @@
  "pass": 39,
  "round": 15,
  "kind": "TEST ONLY",
- "commit": "a029bacc9",
+ "commit": "761efb719",
  "test": "scripts/test/test_movement_pass39_round15.py",
  "fix": {
   "MoveFeel.r6Shoulders": "MoveFeel.r6Shoulders refuses a non-Instance character before character:FindFirstChild."

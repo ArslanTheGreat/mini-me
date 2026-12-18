@@ -1,6 +1,6 @@
 # Movement audit pass 39 round 11 (TEST ONLY)
 
-Fix commit: a029bacc9
+Fix commit: 761efb719
 
 Round 11: FootDust.step - FootDust.step sanitizes a non-finite live root.Position.Y in the air branch before tracking airPeak. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

@@ -1,6 +1,6 @@
 # Movement audit pass 39 round 03 (TEST ONLY)
 
-Fix commit: bd8896320
+Fix commit: ed7597ed7
 
 Round 03: MoveClip.directionFor - MoveClip.directionFor accepts a numeric-string angle before the nearest heading instead of reading forward. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

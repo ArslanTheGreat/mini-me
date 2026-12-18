@@ -2,7 +2,7 @@
  "pass": 39,
  "round": 6,
  "kind": "TEST ONLY",
- "commit": "bd8896320",
+ "commit": "ed7597ed7",
  "test": "scripts/test/test_movement_pass39_round06.py",
  "fix": {
   "Parkour.step": "Parkour.step resets a non-boolean stored state.boosting to false before the boost block."
