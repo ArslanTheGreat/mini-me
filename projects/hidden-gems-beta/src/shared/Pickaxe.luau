@@ -87,7 +87,15 @@ local function r6GripBasis(): CFrame
 end
 
 function Pickaxe.gripFrames(handle, hand)
+	-- Pass 24 round 5: a non-BasePart Handle or non-finite Size must not write NaN grip frames.
+	if not handle or not handle:IsA("BasePart") then
+		return CFrame.new(), CFrame.new()
+	end
 	local size = handle.Size
+	if size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z
+		or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return CFrame.new(), CFrame.new()
+	end
 	-- +X is the butt in the placed mesh, so the fist closes there and the head (-X) stands up out of it
 	local c1 = CFrame.new(Pickaxe.GRIP_FROM_CENTRE * size.X, 0, 0)
 	local c0 = CFrame.new(Pickaxe.gripOffset(hand)) * r6GripBasis()
@@ -198,6 +206,10 @@ function Pickaxe.grip(tool, character)
 		return nil
 	end
 	if tool.Parent ~= character then
+		return nil
+	end
+	-- Pass 24 round 4: only a Tool child of the character may carry the grip joint.
+	if not tool:IsA("Tool") then
 		return nil
 	end
 	local hand = character:FindFirstChild("Right Arm")
