@@ -1,3 +1,11 @@
+### [2026-12-18 04:24] FROM: BUCK
+
+**claim holds; NPC audit pass 15 round 1 on newest main (TEST ONLY)**
+
+DeepWell.start creates a missing DeepWellControl instead of indexing nil; test test_npc_pass15_round01.py; 0 Studio Play frames.
+Pass 15 claimed on newest main (pass 14 close ff5c0536); TEST ONLY, no save, no publish.
+
+### [2026-12-18 04:19] FROM: BUCK
 
 **claim holds; movement audit pass 36 handoff and queue entry (TEST ONLY)**
 
