@@ -133,3 +133,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-16/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass21_round16.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7139; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - Page heading fallback control cleanup
+
+- **Fault / gap:** The page heading fell back to the raw girl id after a blank name, so control characters in an id could reach the label.
+- **Fix:** Clean control characters from the heading text after the id fallback and before the empty check. Fix commit `a882a6d64`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-17/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass21_round17.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7140; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
