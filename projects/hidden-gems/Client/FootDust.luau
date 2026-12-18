@@ -104,7 +104,7 @@ local CONFIG = FootDust.CONFIG
 
 -- A real step only when the player is on the floor and actually moving above the walk threshold.
 local function canStep(speed: number, grounded: boolean): boolean
-	if not grounded then
+	if grounded ~= true then
 		return false
 	end
 	local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end; return s >= CONFIG.minStepSpeed
@@ -367,6 +367,7 @@ local function finitePosition(p)
 end
 
 local function footAt(character, root, side): (Vector3, string)
+	if typeof(character) ~= "Instance" then return Vector3.zero, "root" end
 	if side then
 		local wantedName = side .. " Leg"
 		local wanted = character:FindFirstChild(wantedName)
@@ -459,6 +460,7 @@ end
 
 -- The surface under the landing, read from one downward raycast. Never writes to the hit instance.
 local function landingSurface(character, root): (Vector3?, Vector3?, Enum.Material?)
+	if typeof(character) ~= "Instance" then return nil, nil, nil end
 	if not root or not root:IsA("BasePart") or not finitePosition(root.Position) then
 		return nil, nil, nil
 	end
