@@ -70,7 +70,7 @@ MovePoseRunner.CLIP_NAMES = { "idle", "walk", "run", "jump", "fall" }
 --   both sat at 1.00 while the body stood in a column. On a state change the other track is stopped at 0 and then
 --   DESTROYED, and its stored reference is dropped. A track is built again only when its state comes back.
 function MovePoseRunner.trackFor(character, state)
-	local cached = MovePoseRunner.TRACKS[character]
+	if type(state) ~= "string" or not LocomotionSet.IDS[state] then return nil end; local cached = MovePoseRunner.TRACKS[character]
 	cached = cached or {}
 	MovePoseRunner.TRACKS[character] = cached
 	local track = cached[state]
