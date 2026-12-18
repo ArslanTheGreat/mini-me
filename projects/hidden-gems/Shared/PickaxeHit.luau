@@ -46,6 +46,16 @@ end
 
 -- In range: the target is within reach and in front of the swing arc.
 function PickaxeHit.inRange(distance: any, facing: any, reach: any?): boolean
+	-- Pass 29 round 6: non-number, non-string reach, distance or facing must not be passed to tonumber.
+	if type(reach) ~= "number" and type(reach) ~= "string" then
+		reach = nil
+	end
+	if type(distance) ~= "number" and type(distance) ~= "string" then
+		return false
+	end
+	if type(facing) ~= "number" and type(facing) ~= "string" then
+		return false
+	end
 	local maxReach = tonumber(reach)
 	-- Pass 7 round 3: a NaN or non-positive reach must fall back to the default reach.
 	if not maxReach or not (maxReach > 0) then

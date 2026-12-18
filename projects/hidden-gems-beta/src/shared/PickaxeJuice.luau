@@ -226,11 +226,18 @@ function PickaxeJuice.hitHot(stage): Color3
 end
 
 function PickaxeJuice.hitStreakReach(streak, base): number
+	-- Pass 29 round 9: a non-number, non-string streak or base must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
 	end
 	s = math.clamp(s, 0, 0.24)
+	if type(base) ~= "number" and type(base) ~= "string" then
+		base = 2.4
+	end
 	local b = tonumber(base)
 	if not b or b ~= b or math.abs(b) == math.huge then
 		b = 2.4
@@ -466,6 +473,10 @@ function PickaxeJuice.feelSummary(): string
 end
 
 function PickaxeJuice.profile(pick): any
+	-- Pass 29 round 10: a non-number, non-string pick must not be passed to tonumber.
+	if type(pick) ~= "number" and type(pick) ~= "string" then
+		pick = 1
+	end
 	local n = tonumber(pick)
 	-- Pass 10 round 3: NaN or infinite pick ids fall back to the first profile.
 	if not n or not (n >= 1) or n == math.huge then

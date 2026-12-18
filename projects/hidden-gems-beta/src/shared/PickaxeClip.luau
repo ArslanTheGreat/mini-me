@@ -210,6 +210,10 @@ local function wristOf(key)
 end
 
 local function sampleR6Keys(keys, time: number)
+	-- Pass 29 round 8: a non-number, non-string time must not be passed to tonumber.
+	if type(time) ~= "number" and type(time) ~= "string" then
+		time = 0
+	end
 	-- Pass 8 round 1: a nil or NaN time must not leave `out` nil and crash at `out.frame`.
 	local t = tonumber(time)
 	if not t or t ~= t then
@@ -295,6 +299,10 @@ end
 
 -- The three pattern swings, normalised to 1..3. Stage 0 or no stage is straight down.
 local function normalizeStage(stage): number
+	-- Pass 29 round 7: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	-- Pass 8 round 3: NaN is truthy in Luau, so `tonumber(stage) or 1` let it through.
 	local n = tonumber(stage)
 	if not n or not (n >= 1) then
