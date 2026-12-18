@@ -34,6 +34,12 @@ local KINDS = {
 local crests = {}
 
 local function closest(base, options)
+	if typeof(base) ~= "Color3" or type(options) ~= "table" then
+		return Color3.new(1, 1, 1)
+	end
+	if #options == 0 then
+		return base
+	end
 	local best, bestD = options[1], 1e9
 	for _, c in ipairs(options) do
 		local d = (base.R - c.R) ^ 2 + (base.G - c.G) ^ 2 + (base.B - c.B) ^ 2
@@ -46,6 +52,9 @@ local function closest(base, options)
 end
 
 local function dress(model, kind)
+	if typeof(model) ~= "Instance" or type(kind) ~= "string" then
+		return
+	end
 	if model:GetAttribute("Skinned") then
 		return
 	end

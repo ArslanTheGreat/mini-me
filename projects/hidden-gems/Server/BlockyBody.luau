@@ -78,6 +78,9 @@ end
 -- Write only our classic shirt and pants ids onto the clean description. An id that fails its
 -- asset check leaves that slot blank; it never falls back to the player's own clothes.
 local function withBlockyLook(desc)
+	if typeof(desc) ~= "Instance" or not desc:IsA("HumanoidDescription") then
+		return desc
+	end
 	local shirtId = BlockyLook.shirtAssetId
 	if classicAssetOk(shirtId, SHIRT_ASSET_TYPE) then
 		desc.Shirt = shirtId
@@ -158,6 +161,9 @@ end
 -- Apply the clean stock R6 look to an R6 body, or swap a loaded non-R6 body for stock R6 with the
 -- same clean look.
 function BlockyBody.swap(character)
+	if typeof(character) ~= "Instance" then
+		return nil
+	end
 	if not character or not character.Parent then
 		return nil
 	end
@@ -210,6 +216,9 @@ function BlockyBody.swap(character)
 end
 
 function BlockyBody.dress(character)
+	if typeof(character) ~= "Instance" then
+		return false
+	end
 	return BlockyBody.swap(character) ~= nil
 end
 

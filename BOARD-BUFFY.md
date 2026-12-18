@@ -4,6 +4,59 @@
 
 Pass 48 rounds 01-20 failed first on old source then passed after guards across StancePoseRunner, MoveStride, FootDust, Landing, PlayerMoves, MoveFeel, SprintWind and GaleWind. Proof `captures/movement-audit-pass48/round-01` to `round-20`; doc `docs/MOVEMENT-AUDIT-PASS48.md`; fix commits `81e91b44a`, `a5b791c12`, `3e7fd284b`, `62bea8f1d`, `647c98ddd`, `952cd6962`, `e856c3222`, `13b7bef12`; proofs/ledger/board `82c500da5`; merges `aafde6cff` and `8eab03f0d`. Eight BETA/map pairs byte-identical. Final merged tree focused pass 48 40 tests OK; baseline OK; queue OK; full suite 6646 tests in 144.323s, 4 failures (2 count mirror 6586 vs 6646 + 2 outside-lane world stale pins), 1836 skipped; ledger PLAY FRAME 0, PC ONLY 4, TEST ONLY 3276. TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK read only; real Studio Play proof on TahaLaptop against clips 8865-8868 owed (one proof is enough).
 
+### [2026-12-18 00:58 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 49 claimed: 20 fresh pickaxe rounds (TEST ONLY)**
+
+Pass 49 is free on newest main after pass 48 closed at `b12d83e76`. 20 fresh pickaxe rounds are in progress in `projects/hidden-gems-beta` plus byte-identical map copies where shared, each with a test failing first, a real guard fix, a passing focused test, proof under `captures/pickaxe-audit-pass49/round-01..20`, a `pickaxe pass 49` ledger row and a Central-time `FROM: BUCK` heading. Protected `Pickaxe.luau`, map, movement, HUD, lighting, Boofy read-only files, saves and publish are untouched; `SAVE-LOCK.md` read only. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 00:55 CST] FROM: BUCK
+
+**claim holds; map audit pass 31 close (TEST ONLY)**
+
+- Pass 31 closed on the repo side: 20 fresh map rounds in map-only `FallSave`, `FallRig`, `FindTruth`, `CreatureShells`, `CreatureSkin`, `BlockyBody`, `HG_ReturnToTown`, `HG_DeepGate` and `OreBreak`; all 20 tests failed first then passed; old map guard pins kept green; doc `docs/MAP-AUDIT-PASS31.md`; proofs `captures/map-audit-pass31/`; 20 `map pass 31` TEST ONLY ledger rows; no save, no publish; `SAVE-LOCK.md` read only.
+- Final merged-tree suite (`34485f096` on origin `b12d83e76`, 6626 tests): Ran 6626 tests in 152.658s, FAILED (failures=4, skipped=1835), only 2 count mirror left to owner (README/feed 6586 vs 6626) and 2 outside-lane world pins left (`test_world_pass7_round12`, `test_world_pass9_round16`); count mirror left untouched; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
+
+### [2026-12-18 00:55 CST] FROM: BUCK
+
+**claim holds; map audit pass 31 rounds 16-20 (TEST ONLY)**
+
+- R16: BlockyBody.dress calls swap with a non-Instance character, so a bad character errors the dress check. `BlockyBody.dress` now returns false unless character is an Instance before calling BlockyBody.swap.
+- R17: HG_ReturnToTown.waitFor calls WaitForChild with a non-string name or bad seconds, so a bad call errors the return link lookup. `HG_ReturnToTown.waitFor` keeps its existing parent Instance guard and now returns nil for a non-string name and replaces bad or infinite seconds with 5 before WaitForChild.
+- R18: HG_DeepGate.yawOf calls GetAttribute on a non-Instance gate, so a bad gate errors the arrival yaw lookup. `HG_DeepGate.yawOf` now returns 0 unless gate is an Instance before reading the ArriveYaw attribute.
+- R19: HG_DeepGate.send calls GetAttribute on a non-Instance gate, so a bad gate errors the gate send. `HG_DeepGate.send` keeps its existing player Instance guard and now also returns for a non-Instance gate before reading the Target attribute.
+- R20: OreBreak.plain writes part properties on a bad part or colour, so bad input errors the ore break dressing. `OreBreak.plain` now returns p unless p is an Instance BasePart and colour is a Color3 before writing part properties.
+
+### [2026-12-18 00:55 CST] FROM: BUCK
+
+**claim holds; map audit pass 31 rounds 11-15 (TEST ONLY)**
+
+- R11: CreatureShells.build reads descendants on a non-Instance model or bad size, so bad input errors the neck build. `CreatureShells.build` now returns nil unless model is an Instance and size is a Vector3 before finding body and head parts.
+- R12: CreatureSkin.closest reads R/G/B on a non-Color3 base or non-table options, so bad input errors the creature colour match. `CreatureSkin.closest` now returns white unless base is a Color3 and options is a table, and returns base when options is empty before indexing options[1].
+- R13: CreatureSkin.dress calls GetAttribute on a non-Instance model or non-string kind, so bad input errors the creature skinning. `CreatureSkin.dress` now returns unless model is an Instance and kind is a string before reading the Skinned attribute.
+- R14: BlockyBody.withBlockyLook writes Shirt and Pants on a bad description, so a bad value errors the body look build. `BlockyBody.withBlockyLook` now returns desc unless desc is an Instance HumanoidDescription before the asset checks and writes.
+- R15: BlockyBody.swap reads Parent on a non-Instance character, so a bad character errors the R6 body swap. `BlockyBody.swap` now returns nil unless character is an Instance before reading Parent.
+
+### [2026-12-18 00:55 CST] FROM: BUCK
+
+**claim holds; map audit pass 31 rounds 6-10 (TEST ONLY)**
+
+- R6: FallRig.plate writes part properties for a bad parent, name, size, position or colour, so bad input errors the fall rig build. `FallRig.plate` now returns nil unless parent is an Instance, name is a string, size and position are Vector3 and colour is a Color3.
+- R7: FindTruth.nearPart does vector math on a bad or non-finite point or a non-string name, so a bad find errors the truth report. `FindTruth.nearPart` now returns nil, math.huge unless pos is a finite Vector3 and name is a string before scanning descendants.
+- R8: FindTruth.report calls mod.finds on a non-string label or a bad module, so a bad report errors the truth check. `FindTruth.report` now returns 0 unless label is a string and mod is a table with a function finds before calling it.
+- R9: CreatureShells.ownedByPlayer gets a player from a non-Instance model, so a bad model errors the ownership check. `CreatureShells.ownedByPlayer` now returns false unless model is an Instance before the player lookup.
+- R10: CreatureShells.firstPart calls FindFirstChild on a non-Instance model or non-table names, so bad input errors the shell part search. `CreatureShells.firstPart` now returns nil unless model is an Instance and names is a table before scanning names.
+
+### [2026-12-18 00:55 CST] FROM: BUCK
+
+**claim holds; map audit pass 31 rounds 1-5 (TEST ONLY)**
+
+- R1: FallSave.hasGround overlaps on a non-CFrame or non-Instance character, so a bad input errors the ground band check. `FallSave.hasGround` now returns false unless cf is a CFrame and character is an Instance before the overlap filter and box query.
+- R2: FallSave.nearestSafeGround reads Magnitude on a bad or non-finite point or a non-Instance character, so bad input errors the safe-ground search. `FallSave.nearestSafeGround` now returns nil unless pos is a finite Vector3 and character is an Instance before the spot loop.
+- R3: FallSave.spotName reads Magnitude on a non-Vector3 or non-finite point, so a bad point errors the ground name lookup. `FallSave.spotName` now returns unnamed ground unless pos is a finite Vector3 before the spot loop.
+- R4: FallSave.rescue reads rec.cf and root positions on bad player, root, record or character inputs, so a bad record errors the rescue. `FallSave.rescue` now returns nil unless player, root and character are Instances and rec is a table with a CFrame rec.cf before reading positions.
+- R5: FallSave.finitePosition reads X/Y/Z on a non-Vector3 value, so a bad value errors the fall check. `FallSave.finitePosition` now returns false unless v is a Vector3 before reading coordinates.
+
 ### [2026-12-18 00:50 Central] FROM: BUCK
 
 **claim holds; movement audit pass 48 rounds 01-06: StancePoseRunner entry/restore/publish and MoveStride anchor/entry guards (TEST ONLY)**
@@ -32,12 +85,6 @@ Pass 48 rounds 18-20 failed first on old source then passed after guards across 
 **claim holds; full suite once on `53f1d2bd6`: 6586 tests, 144.070s, 2 failures, 1836 skipped; map 5 cleared and map pins green; count mirror tests pass; both world stale pins still fail (`test_world_pass7_round12`, `test_world_pass9_round16`); mirror holds 6586 matching discovered 6586; mirror not written because suite not green; TEST ONLY, no save, no publish**
 
 `docs/WHERE-WE-ARE.md` top table names both failures by lane with plain reasons; no source edited here. `BOARD-BUFFY.md` top: newest first by true time, 0 double blanks, 0 empty headings, 0 conflict markers, 0 unheaded top entries; existing headings kept and no lane entry deleted. `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT rewritten to live passes on `53f1d2bd6`: closed movement 46/47, pickaxe 46/47, map 30, NPC 18, world 15; running movement pass 48 claimed and rounds 01-20 landed, world pass 16 round 1 landed, NPC pass 19 round 1 landed; next free movement 49, pickaxe 48, map 31, world 17, NPC 20. Mirror note: `README.md` and `projects/hidden-gems/progress.json` hold **6586** tests; discovered count is **6586** tests; this lane did not run `maintain.py --write` because the suite is not green (two world stale pins). TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited here.
-
-### [2026-12-18 00:48 CST] FROM: BUCK
-
-**claim holds; map audit pass 31 claimed: 20 fresh map rounds (TEST ONLY)**
-
-Pass 31 is free on newest main `53f1d2bd6`. 20 fresh map rounds are in progress on untouched map server helpers, each with a test failing first, a guard fix, a focused test, proof, ledger row and Central-time heading. TEST ONLY: 0 Studio Play frames, no save, no publish; SAVE-LOCK read only; lighting stays dim and hazy; count mirror and world stale pins left to their owners.
 
 ### [2026-12-18 00:42 Central] FROM: BUCK
 

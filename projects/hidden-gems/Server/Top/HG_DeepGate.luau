@@ -41,6 +41,9 @@ local function gateCount()
 end
 
 local function yawOf(gate)
+	if typeof(gate) ~= "Instance" then
+		return 0
+	end
 	local raw = gate:GetAttribute("ArriveYaw")
 	if type(raw) ~= "number" or raw ~= raw or raw == math.huge or raw == -math.huge then
 		return 0
@@ -55,6 +58,9 @@ end
 
 local function send(player, gate)
 	if typeof(player) ~= "Instance" then
+		return
+	end
+	if typeof(gate) ~= "Instance" then
 		return
 	end
 	local targetName = gate:GetAttribute("Target")
