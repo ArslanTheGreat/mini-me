@@ -2,7 +2,7 @@
  "pass": 9,
  "round": 17,
  "kind": "TEST ONLY",
- "commit": "2bf2a3a1",
+ "commit": "c7693e32",
  "test": "scripts/test/test_world_pass9_round17.py",
  "fix": {
   "CloseButton.luau": "make now resets a non-number or non-finite y to CloseButton.INSET before the existing position line, in BETA and the map copy."

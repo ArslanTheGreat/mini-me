@@ -2,7 +2,7 @@
  "pass": 9,
  "round": 6,
  "kind": "TEST ONLY",
- "commit": "d11f57bb",
+ "commit": "357a4570",
  "test": "scripts/test/test_world_pass9_round06.py",
  "fix": {
   "GearPanel.luau": "applyState now requires finite health, charge and dustPerHit before adding a girl, in BETA and the map copy."

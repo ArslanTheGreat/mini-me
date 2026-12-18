@@ -5,5 +5,5 @@ Ran 1 test in 0.000s
 FAILED (failures=1)
 then PASS: python3 -m unittest scripts.test.test_world_pass9_round09 -> OK
 map copy byte-identical: SeamRush.luau
-fix commit: 0e01c745
+fix commit: 3f24be92
 TEST ONLY, 0 Studio Play frames

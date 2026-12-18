@@ -2,7 +2,7 @@
  "pass": 9,
  "round": 12,
  "kind": "TEST ONLY",
- "commit": "4a22649a",
+ "commit": "d03b7f67",
  "test": "scripts/test/test_world_pass9_round12.py",
  "fix": {
   "SeamWalk.luau": "Each entry point now normalizes a non-table seams argument to an empty table before any read, in BETA and the map copy."

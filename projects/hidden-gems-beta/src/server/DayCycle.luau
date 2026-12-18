@@ -204,6 +204,9 @@ function DayCycle.setHour(hour, hold)
 		raw = 12
 	end
 	local h = math.clamp(raw, 0, 24)
+	if h ~= h or h == math.huge or h == -math.huge then
+		h = 12
+	end
 	hourNow = h % 24
 	if hold ~= false then
 		workspace:SetAttribute(DayCycle.HOLD_ATTRIBUTE, hourNow)

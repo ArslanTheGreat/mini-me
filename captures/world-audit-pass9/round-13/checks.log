@@ -5,5 +5,5 @@ Ran 1 test in 0.000s
 FAILED (failures=1)
 then PASS: python3 -m unittest scripts.test.test_world_pass9_round13 -> OK
 map copy byte-identical: WalletLogic.luau
-fix commit: f6f946f0
+fix commit: 58f2f2b5
 TEST ONLY, 0 Studio Play frames

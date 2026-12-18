@@ -1,6 +1,6 @@
 # World audit pass 9 round 13 (TEST ONLY)
 
-Fix commit: f6f946f0
+Fix commit: 58f2f2b5
 
 Round 13: add and spend now validate amount is a finite number greater than zero before any math.floor or balance arithmetic, in BETA and the map copy. BETA and map copy byte-identical. Test failed first on old source, then passed. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

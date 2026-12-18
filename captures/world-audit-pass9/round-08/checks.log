@@ -5,5 +5,5 @@ Ran 1 test in 0.000s
 FAILED (failures=1)
 then PASS: python3 -m unittest scripts.test.test_world_pass9_round08 -> OK
 map copy byte-identical: TravelDoors.luau
-fix commit: a03fdd9d
+fix commit: cee8b647
 TEST ONLY, 0 Studio Play frames

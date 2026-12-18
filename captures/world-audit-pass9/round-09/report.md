@@ -1,6 +1,6 @@
 # World audit pass 9 round 09 (TEST ONLY)
 
-Fix commit: 0e01c745
+Fix commit: 3f24be92
 
 Round 09: freeSpot now validates FIRST_SPOT is a finite Vector3 and otherwise falls through to a normal spot, in BETA and the map copy. BETA and map copy byte-identical. Test failed first on old source, then passed. TEST ONLY, 0 Studio Play frames, no save, no publish.
 
