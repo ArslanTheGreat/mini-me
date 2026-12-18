@@ -189,6 +189,7 @@ local function drawEdge()
 		if string.match(slotId, "%S") == nil then
 			slot.Name = "Slot" .. " ?"
 		end
+		slot.Name = string.gsub(slot.Name, "%c+", " ")
 		-- margin from the edge, gap between the cards: two never touch and never clip
 		slot.AnchorPoint = Vector2.new(1, 0)
 		slot.Position = UDim2.new(1, 0, 0, 20 + (i - 1) * (CardArt.H + 10))
