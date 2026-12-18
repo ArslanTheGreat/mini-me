@@ -125,6 +125,13 @@ Round 02 test fails on old source and passes with the fix; focused pass 27 test 
 Round 01 test fails on old source and passes with the fix; focused pass 27 test OK; commit db7a169f; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 
+### [2026-12-18 01:32] FROM: BUCK
+
+**claim holds; world pass 8 round 4: BagClient guards nil camera and non-finite viewport width (TEST ONLY)**
+
+Test scripts/test/test_world_pass8_round04.py failed first, then passed after the finite width and bindCamera fix; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 01:31] FROM: BUCK
 
 **claim holds; world pass 8 round 3: QualityClient setLow sees the real ROW and paintRow locals (TEST ONLY)**
