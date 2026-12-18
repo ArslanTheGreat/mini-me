@@ -272,6 +272,10 @@ local FOLK = {
 	},
 }
 
+local function finite(value: any): boolean
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
 local function floorAt(x: number, z: number, fromY: number): number?
 	if type(x) ~= "number" or type(z) ~= "number" or type(fromY) ~= "number" then
 		return nil
@@ -284,7 +288,8 @@ local function floorAt(x: number, z: number, fromY: number): number?
 	end
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { workspace:FindFirstChild("TownFolk") }
+	local folkFolder = workspace:FindFirstChild("TownFolk")
+	params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
 	local hit = workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -60, 0), params)
@@ -310,7 +315,8 @@ local function clearAt(x: number, y: number, z: number): boolean
 	end
 	local params = OverlapParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { workspace:FindFirstChild("TownFolk") }
+	local folkFolder = workspace:FindFirstChild("TownFolk")
+	params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}
 	local parts = workspace:GetPartBoundsInBox(CFrame.new(x, y + 2.8, z), Vector3.new(4.2, 4.8, 4.2), params)
 	for _, part in ipairs(parts) do
 		if part:IsA("BasePart") then
@@ -339,11 +345,21 @@ end
 
 local function nearestDoorway(pos: Vector3): (string, number)
 	local best, bestDist = "none", 1e9
-	for _, d in ipairs(doors) do
-		local dist = (d.Position - pos).Magnitude
-		if dist < bestDist then
-			bestDist = dist
-			best = d.Name
+	local px = pos and pos.X
+	local pz = pos and pos.Z
+	if type(px) == "number" and type(pz) == "number" and finite(px) and finite(pz) then
+		for _, d in ipairs(doors) do
+			if d and d.Parent and d.Position then
+				local here = d.Position
+				if finite(here.X) and finite(here.Y) and finite(here.Z) then
+					local dx, dz = here.X - px, here.Z - pz
+					local dist = math.sqrt(dx * dx + dz * dz)
+					if dist < bestDist then
+						bestDist = dist
+						best = d.Name
+					end
+				end
+			end
 		end
 	end
 	return best, bestDist
@@ -400,6 +416,16 @@ local function findSpot(x: number, z: number, occupied: { any }?): (number?, num
 	return nil, nil
 end
 
+local function pathPointOk(point: any): boolean
+	if point == nil then
+		return false
+	end
+	local ok, x, z = pcall(function()
+		return point.X, point.Z
+	end)
+	return ok and finite(x) and finite(z)
+end
+
 local function pathSamples(points: { Vector3 })
 	local out = {}
 	if type(points) ~= "table" or #points < 2 then
@@ -409,6 +435,9 @@ local function pathSamples(points: { Vector3 })
 	for index = 1, #points do
 		local a = points[index]
 		local b = points[index % #points + 1]
+		if not pathPointOk(a) or not pathPointOk(b) then
+			return out
+		end
 		local dx, dz = b.X - a.X, b.Z - a.Z
 		local length = math.sqrt(dx * dx + dz * dz)
 		local samples = math.max(1, math.ceil(length / step))
@@ -428,6 +457,9 @@ local function pathClear(points: { Vector3 }, occupied: { any }): boolean
 	for index = 1, #points do
 		local a = points[index]
 		local b = points[index % #points + 1]
+		if not pathPointOk(a) or not pathPointOk(b) then
+			return false
+		end
 		local dx, dz = b.X - a.X, b.Z - a.Z
 		local length = math.sqrt(dx * dx + dz * dz)
 		local samples = math.max(1, math.ceil(length / step))
