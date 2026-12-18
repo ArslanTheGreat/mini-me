@@ -551,7 +551,10 @@ function TalkBox.say(name, lines)
 			who.Text = string.upper(shownName)
 		end)
 	end
-	place()
+	-- Pass 35 round 17: guard the say place call inside pcall.
+	pcall(function()
+		place()
+	end)
 	-- Pass 23 round 03: guard showing the box and catcher on a malformed UI.
 	pcall(function()
 		box.Visible = true
@@ -758,7 +761,10 @@ local function watch()
 		hideAt = 0
 	end
 	if os.clock() > hideAt then
-		TalkBox.hide()
+		-- Pass 35 round 18: guard the timeout hide call inside pcall.
+		pcall(function()
+			TalkBox.hide()
+		end)
 		return
 	end
 	-- Pass 29 round 06: guard the panelOpen check inside pcall.
@@ -777,7 +783,10 @@ local function watch()
 	end
 	if savedHumanoid and savedHumanoid ~= hum then
 		-- A new body owns its own walk speed; close the old life's talk instead of freezing the new rig.
-		TalkBox.hide()
+		-- Pass 35 round 19: guard the humanoid change hide call inside pcall.
+		pcall(function()
+			TalkBox.hide()
+		end)
 		return
 	end
 	if hum and not savedHumanoid then

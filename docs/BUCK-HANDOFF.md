@@ -9,6 +9,15 @@
 **Artifacts:** `docs/PICKAXE-AUDIT-20.md` `## Pass 55`; `captures/pickaxe-audit-pass55/round-01..20/` each with `report.md`, `evidence.json`, `checks.log`, plus README, failing-first, focused logs and final-check; 20 `pickaxe pass 55` TEST ONLY ledger rows; Central-time `claim holds;` heading on `BOARD-BUFFY.md`; queue updated.
 
 **Queued / owed:** TahaLaptop Studio Play against clip 8860 and Master's MP4 still owed; R6 rows 7 and 10 stay OPEN; pickaxe audit pass 56 is next free if briefed; no Studio writes, no save, no publish, 0 Studio Play frames; protected `Pickaxe.luau`, mine, movement, HUD, `SAVE-LOCK.md` and Boofy's 13 read-only files untouched.
+## Update 2026-12-18 17:08 CST (Friday) (BUCK) - NPC audit pass 35 closed on the repo side: 20 fresh TEST ONLY guard rounds on DeepWell, TownFolk, NpcTalk, People and TalkBox, focused 20 OK, all NPC 712 OK (skipped=172), 0 Play frames
+
+**Pass 35 closed (TEST ONLY).** Pass 35 was free on newest main `30a0a22b3` (no NPC pass 35 doc, test or board claim). Claimed 2026-12-18 17:08 CST; pass 34 closed and untouched; pass 27 to 34 guards and play-fault fixes `0a85ff126` intact; outfits untouched. Commit `4737f3189` adds 20 guard rounds: DeepWell pulse light and ring delayed task.delay, start summary print and load warn pcalls; TownFolk start spot report and summary prints, spot Vector3 and pathSamples point pcalls; NpcTalk clickSpeak last write and linesFor, trigger previous press time and start dressed write pcalls; People stand and walkLoop rigOf/eyesOf, build area trim and accent/hair colour checks, walkLoop speed tonumber pcalls; TalkBox say place and watch timeout/humanoid change hide pcalls. DeepWell, TownFolk, NpcTalk, People and TalkBox BETA/map copies byte-identical with `cmp`.
+
+**Checks:** failing first `Ran 20 tests FAILED (failures=17, errors=3)` (all 20 failed); focused pass 35 `Ran 20 tests in 0.032s OK`; all NPC `python3 -m unittest discover -s scripts/test -t . -p 'test_npc*.py'` -> `Ran 712 tests in 0.806s OK (skipped=172)`; `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`. No Luau binary on this VM so headless Luau specs skip; proof is Python source checks. TEST ONLY, 0 Studio Play frames, no save, no publish; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement and mine files untouched.
+
+**Artifacts:** `docs/NPC-AUDIT-PASS35.md`; `captures/npc-audit-pass35/round-01..20/` each with `report.md`, `evidence.json`, `checks.log`, plus `README.md`, `failing-first.log`, `focused-pass35.log`, `all-npc.log`; 20 `npc pass 35` TEST ONLY ledger rows; Central-time `FROM: BUCK` board heading; queue updated.
+
+**Queued / owed:** TahaLaptop Studio Play check for pass 27, pass 28 and the five play-fault checks in `docs/NPC-PLAY-FAULT-FIXES.md` (one real proof enough); no NPC pass 36 started (next free if briefed); owner decision on uniform black TownFolk outfits still open; pass 35 close-out pushed to main.
 
 ## Update 2026-12-18 17:06 CST (Friday) (BUCK) - world audit pass 21 closed on the repo side: 20 fresh rounds in 5 world modules, focused pass 21 20 OK, 20 ledger rows (TEST ONLY)
 
