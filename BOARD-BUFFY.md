@@ -1,3 +1,9 @@
+### [2026-12-18 04:11 CST] FROM: BUCK
+
+**claim holds; card look pass 18 round 01: bold stone corner brackets on binder mounts (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round01.py` failed first then passed; BETA fix: a loop adds eight static 2 px stone Mount bracket pieces at the four corners of each 100 x 144 binder Card mount, 186, 176, 158 at 0.4 transparency, ZIndex 1. Map copy matches; proof `captures/card-audit-pass18/round-01/proof.md` with before and after synthetic SVG mockups of the binder flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
 ### [2026-12-18 04:09] FROM: BUCK
 
 **claim holds; brightness pass 2 of 3 on TahaLaptop: mine box clamp y 14, sage dark-tier seam lamp, ROBLOX Jacket + Black Jeans (Studio Play frames, not saved)**
