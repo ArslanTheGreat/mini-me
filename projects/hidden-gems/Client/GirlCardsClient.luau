@@ -1465,6 +1465,15 @@ cinemaLinePlate.BackgroundTransparency = 0.4
 cinemaLinePlate.BorderSizePixel = 0
 cinemaLinePlate.ZIndex = 40
 cinemaLinePlate.Parent = cinema
+local cinemaLineEdge = Instance.new("Frame")
+cinemaLineEdge.Name = "Reveal line edge"
+cinemaLineEdge.Position = UDim2.fromOffset(6, 0)
+cinemaLineEdge.Size = UDim2.new(1, -12, 0, 1)
+cinemaLineEdge.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+cinemaLineEdge.BackgroundTransparency = 0.6
+cinemaLineEdge.BorderSizePixel = 0
+cinemaLineEdge.ZIndex = 41
+cinemaLineEdge.Parent = cinemaLinePlate
 
 -- Pass 126: the full-screen reveal opened by itself at spawn and read as "the HUD is gone". A card now only
 -- opens from a small chip in the bottom-right corner, and only when the player taps that chip.
