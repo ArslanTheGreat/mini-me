@@ -273,7 +273,10 @@ function TalkBox.hide()
 			end)
 		end
 	end
-	giveWalkBack()
+	-- Pass 32 round 19: guard the giveWalkBack call inside pcall.
+	pcall(function()
+		giveWalkBack()
+	end)
 	-- Pass 23 round 02: guard the talk box attribute clears on a malformed box.
 	pcall(function()
 		box:SetAttribute("TalkOpen", false)

@@ -105,6 +105,9 @@ local herd = {}
 -- Pass 3 round 6: a name equality also refused the real town lion model `Mundane_Lion` whenever the
 -- owner/test account `Mundane_Lion` was in the server. Ownership is model identity only, never a name.
 local function belongsToPlayer(model): boolean
+	if typeof(model) ~= "Instance" then
+		return false
+	end
 	if Players:GetPlayerFromCharacter(model) then
 		return true
 	end
@@ -240,6 +243,10 @@ local function collectSeams()
 end
 
 local function clearOfSeams(point): boolean
+	if typeof(point) ~= "Vector3" or point.X ~= point.X or point.Y ~= point.Y or point.Z ~= point.Z
+		or math.abs(point.X) == math.huge or math.abs(point.Y) == math.huge or math.abs(point.Z) == math.huge then
+		return false
+	end
 	for _, seam in ipairs(seams) do
 		if Vector2.new(seam.X - point.X, seam.Z - point.Z).Magnitude < SEAM_CLEAR then
 			return false
@@ -250,6 +257,9 @@ end
 
 -- A waypoint that stands clear of every seam, or home if eight tries all land near one.
 local function safeWaypoint(home, range)
+	if typeof(home) ~= "Vector3" or type(range) ~= "number" or range ~= range or math.abs(range) == math.huge or range < 0 then
+		return home
+	end
 	for _ = 1, 8 do
 		local point = waypoint(home, range)
 		if clearOfSeams(point) then

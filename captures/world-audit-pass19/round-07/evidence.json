@@ -1,0 +1,10 @@
+{
+ "pass": 19,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "2117eba6b",
+ "test": "scripts/test/test_world_pass19_round07.py",
+ "fix": {
+  "RusticLook.mossPatch Took five numbers and parent with no guard before CFrame.new and Vector3.new.": "RusticLook.mossPatch Returns unless x, y, z, sx and sz are finite numbers and parent is an Instance."
+ }
+}

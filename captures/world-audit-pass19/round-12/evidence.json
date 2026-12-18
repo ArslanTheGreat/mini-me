@@ -1,0 +1,10 @@
+{
+ "pass": 19,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "2117eba6b",
+ "test": "scripts/test/test_world_pass19_round12.py",
+ "fix": {
+  "Clutter.ropeHook Assigned p.Shape raw on each bx result, so a nil part from the stronger bx guard errored the rope hook.": "Clutter.ropeHook Sets Shape only when p is present."
+ }
+}

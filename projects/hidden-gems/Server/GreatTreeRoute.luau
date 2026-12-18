@@ -52,6 +52,9 @@ end
 
 -- a deck with a beam skirt and a rail at 3.6 studs
 local function deck(cx, cy, cz, w, d)
+	if not (finiteNumber(cx) and finiteNumber(cy) and finiteNumber(cz) and finiteNumber(w) and finiteNumber(d)) then
+		return
+	end
 	part("Route deck", CFrame.new(cx, cy, cz), Vector3.new(w, 0.4, d), P.plank, M.WoodPlanks, true)
 	for _, ox in ipairs({ -w / 2 + 0.3, w / 2 - 0.3 }) do
 		part("Route beam", CFrame.new(cx + ox, cy - 0.35, cz), Vector3.new(0.5, 0.5, d), P.beam, M.Wood, true)
@@ -92,6 +95,9 @@ end
 
 -- a flight of steps from (x0,y0) to (x1,y1) along -Z or +Z, at fixed x
 local function stairZ(x, y0, z0, y1, z1, width)
+	if not (finiteNumber(x) and finiteNumber(y0) and finiteNumber(z0) and finiteNumber(y1) and finiteNumber(z1) and finiteNumber(width)) then
+		return
+	end
 	local dy = y1 - y0
 	local dz = z1 - z0
 	local steps = math.max(2, math.ceil(math.abs(dy) / 0.6))
