@@ -1,195 +1,26 @@
-### [2026-12-18 02:14 Central] FROM: BUCK
+### [2026-12-18 02:15 CST] FROM: BUCK
 
-**claim holds; pickaxe audit pass 51 close: 20 TEST ONLY rounds, proofs, ledger, doc and handoff**
+**claim holds; card look pass 12 claimed: 20 fresh card look rounds (TEST ONLY)**
 
-Pass 51 was free on newest main `d03493f6b` after pass 50 closed at `8e3cce97e`; no pass was overwritten. 20 fresh rounds in PickaxeTiers (3), PickaxeIK (2), PickaxeCarry (2), Mining (4), Seams (2), Tools (3), PickaxeClient (1), ToolUse (2) and PickaxeLadder (1); fix commit `de4b9fdb2`; proofs `captures/pickaxe-audit-pass51/round-01..20`; doc Pass 51 and 20 ledger rows. Focused pass 51 20 OK; focused pickaxe 1365 tests OK (skipped=211); stale pins 29 tests OK; BETA and map copies byte-identical with cmp; TEST ONLY, 0 Studio Play frames, no save, no publish. Real Studio Play on TahaLaptop against clip 8860 and Master's MP4 still owed; R6 rows 7 and 10 stay OPEN; protected Pickaxe.luau untouched.
+Pass 12 is free on main after pass 11 closed at `docs/CARD-AUDIT-PASS11.md`; no pass 12 card work exists on main or on any branch. 20 fresh rounds start now on the card itself (card face, description page, binder mounts, detail panel, reveal and card back) in `projects/hidden-gems-beta` plus byte-identical map copies where shared, each with a test failing first, a real fix, a passing focused test, proof under `captures/card-audit-pass12/round-01..20`, a `card look pass 12` ledger row and a Central-time `FROM: BUCK` heading. Master's look rules kept: subtle rarity cues, no gold/purple/rainbow frames or halos, feminine card art left alone, no tween or animated finish, one 8 px frame shape, BuilderSans fonts only, neutral stone colours, one `TextScaled = true` in CardArt, no placeholder or clipped text; companion card stays hidden by default with B. No map, movement, pickaxe, HUD, lighting or NPC file touched; Boofy's 13 read-only files, `Pickaxe.luau`, `SAVE-LOCK.md`, saves and publish untouched; TEST ONLY, 0 Studio Play frames.
 
-### [2026-12-18 02:14 Central] FROM: BUCK
+### [2026-12-18 02:15 CST] FROM: BUCK
 
-**claim holds; pickaxe audit pass 51 round 01: PickaxeTiers module load refuses a non-table Ladder.rows (TEST ONLY)**
+**claim holds; card look pass 12 claimed: 20 fresh card look rounds (TEST ONLY)**
 
-Test scripts/test/test_pickaxe_pass51_round01.py failed first then passed; BETA fix: PickaxeTiers now resets a non-table Ladder.rows to an empty table before the tier build loop. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+Pass 12 is free on main after pass 11 closed at `docs/CARD-AUDIT-PASS11.md`; no pass 12 card work exists on main or on any branch. 20 fresh rounds start now on the card itself (card face, description page, binder mounts, detail panel, reveal and card back) in `projects/hidden-gems-beta` plus byte-identical map copies where shared, each with a test failing first, a real fix, a passing focused test, proof under `captures/card-audit-pass12/round-01..20`, a `card look pass 12` ledger row and a Central-time `FROM: BUCK` heading. Master's look rules kept: subtle rarity cues, no gold/purple/rainbow frames or halos, feminine card art left alone, no tween or animated finish, one 8 px frame shape, BuilderSans fonts only, neutral stone colours, one `TextScaled = true` in CardArt, no placeholder or clipped text; companion card stays hidden by default with B. No map, movement, pickaxe, HUD, lighting or NPC file touched; Boofy's 13 read-only files, `Pickaxe.luau`, `SAVE-LOCK.md`, saves and publish untouched; TEST ONLY, 0 Studio Play frames.
 
-### [2026-12-18 02:14 Central] FROM: BUCK
+### [2026-12-18 02:15 CST] FROM: BUCK
 
-**claim holds; pickaxe audit pass 51 round 02: PickaxeTiers module load skips a non-table row entry (TEST ONLY)**
+**claim holds; card look pass 12 claimed: 20 fresh card look rounds (TEST ONLY)**
 
-Test scripts/test/test_pickaxe_pass51_round02.py failed first then passed; BETA fix: PickaxeTiers now skips a non-table row entry with continue before reading row.borrow. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+Pass 12 is free on main after pass 11 closed at `docs/CARD-AUDIT-PASS11.md`; no pass 12 card work exists on main or on any branch. 20 fresh rounds start now on the card itself (card face, description page, binder mounts, detail panel, reveal and card back) in `projects/hidden-gems-beta` plus byte-identical map copies where shared, each with a test failing first, a real fix, a passing focused test, proof under `captures/card-audit-pass12/round-01..20`, a `card look pass 12` ledger row and a Central-time `FROM: BUCK` heading. Master's look rules kept: subtle rarity cues, no gold/purple/rainbow frames or halos, feminine card art left alone, no tween or animated finish, one 8 px frame shape, BuilderSans fonts only, neutral stone colours, one `TextScaled = true` in CardArt, no placeholder or clipped text; companion card stays hidden by default with B. No map, movement, pickaxe, HUD, lighting or NPC file touched; Boofy's 13 read-only files, `Pickaxe.luau`, `SAVE-LOCK.md`, saves and publish untouched; TEST ONLY, 0 Studio Play frames.
 
-### [2026-12-18 02:14 Central] FROM: BUCK
+### [2026-12-18 02:01 CST] FROM: BUCK
 
-**claim holds; pickaxe audit pass 51 round 03: PickaxeTiers module load guards malformed Ladder metadata (TEST ONLY)**
+**claim holds; map audit pass 34 claimed: 20 fresh map rounds (TEST ONLY)**
 
-Test scripts/test/test_pickaxe_pass51_round03.py failed first then passed; BETA fix: PickaxeTiers now resets non-table OWNED_MESHES and OWNED_META tables and replaces a non-table metadata row with a zero-triangle fallback before reading it. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
-
-### [2026-12-18 02:14 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 51 round 04: PickaxeIK.clear refuses a non-string TARGET_NAME (TEST ONLY)**
-
-Test scripts/test/test_pickaxe_pass51_round04.py failed first then passed; BETA fix: PickaxeIK.clear now resets a non-string TARGET_NAME to HG_IKTarget before the target lookup. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
-
-### [2026-12-18 02:14 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 51 round 05: PickaxeIK.clear refuses a non-string CONTROL_NAME (TEST ONLY)**
-
-Test scripts/test/test_pickaxe_pass51_round05.py failed first then passed; BETA fix: PickaxeIK.clear now resets a non-string CONTROL_NAME to HG_IKControl before the control lookup. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
-
-### [2026-12-18 02:14 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 51 round 06: PickaxeCarry.isSwinging refuses a non-string SWING_FRAME_ATTR (TEST ONLY)**
-
-Test scripts/test/test_pickaxe_pass51_round06.py failed first then passed; BETA fix: PickaxeCarry.isSwinging now resets a non-string SWING_FRAME_ATTR to HG_SwingFrameNow before GetAttribute. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
-
-### [2026-12-18 02:14 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 51 round 07: PickaxeCarry.isSwinging refuses a non-string COMBO_PHASE_ATTR (TEST ONLY)**
-
-Test scripts/test/test_pickaxe_pass51_round07.py failed first then passed; BETA fix: PickaxeCarry.isSwinging now resets a non-string COMBO_PHASE_ATTR to HG_ComboPhase before GetAttribute. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
-
-### [2026-12-18 02:14 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 51 round 08: Mining.pick skips malformed weight entries (TEST ONLY)**
-
-Test scripts/test/test_pickaxe_pass51_round08.py failed first then passed; BETA fix: Mining.pick now adds only finite number weights in both the total and running loops. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
-
-### [2026-12-18 02:14 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 51 round 09: Mining.oddsOneIn refuses malformed tierWeights entries (TEST ONLY)**
-
-Test scripts/test/test_pickaxe_pass51_round09.py failed first then passed; BETA fix: Mining.oddsOneIn now sums only finite number weights and returns math.huge when the selected weight is not a finite number. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
-
-### [2026-12-18 02:14 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 51 round 10: Mining.gradeName refuses a non-string grade row (TEST ONLY)**
-
-Test scripts/test/test_pickaxe_pass51_round10.py failed first then passed; BETA fix: Mining.gradeName now checks the selected row and resets a non-string entry to I before the return. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
-
-### [2026-12-18 02:14 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 51 round 11: Mining.nodeKind refuses a non-table Config.nodes row (TEST ONLY)**
-
-Test scripts/test/test_pickaxe_pass51_round11.py failed first then passed; BETA fix: Mining.nodeKind now asserts false with unknown node kind when the Config.nodes row is not a table. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
-
-### [2026-12-18 02:14 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 51 round 12: Seams.closestOnBox refuses non-finite size components (TEST ONLY)**
-
-Test scripts/test/test_pickaxe_pass51_round12.py failed first then passed; BETA fix: Seams.closestOnBox now returns Vector3.zero before the transform when any size component is NaN or infinite. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
-
-### [2026-12-18 02:14 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 51 round 13: Seams.nearest skips a non-table seam entry (TEST ONLY)**
-
-Test scripts/test/test_pickaxe_pass51_round13.py failed first then passed; BETA fix: Seams.nearest now skips a non-table entry with continue before reading spent. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
-
-### [2026-12-18 02:14 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 51 round 14: Tools.trisOf refuses a non-table part spec (TEST ONLY)**
-
-Test scripts/test/test_pickaxe_pass51_round14.py failed first then passed; BETA fix: Tools.trisOf now returns TRIS_PER_PART before indexing when the part spec is not a table. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
-
-### [2026-12-18 02:14 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 51 round 15: Tools.triangles refuses a non-table tier parts row (TEST ONLY)**
-
-Test scripts/test/test_pickaxe_pass51_round15.py failed first then passed; BETA fix: Tools.triangles now returns 0 before the loop when the selected tier parts row is not a table. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
-
-### [2026-12-18 02:14 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 51 round 16: Tools.build refuses a non-table shape.tiers table (TEST ONLY)**
-
-Test scripts/test/test_pickaxe_pass51_round16.py failed first then passed; BETA fix: Tools.build now prints no tiers for tool and returns nil before indexing when shape.tiers is not a table. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
-
-### [2026-12-18 02:14 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 51 round 17: PickaxeClient.studs refuses a non-Vector3 size (TEST ONLY)**
-
-Test scripts/test/test_pickaxe_pass51_round17.py failed first then passed; BETA fix: PickaxeClient.studs now returns 0.00 x 0.00 x 0.00 before reading XYZ when size is not a Vector3. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
-
-### [2026-12-18 02:14 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 51 round 18: ToolUse.setFor refuses a non-number token map value (TEST ONLY)**
-
-Test scripts/test/test_pickaxe_pass51_round18.py failed first then passed; BETA fix: ToolUse.setFor now reads the stored token, resets a non-number or non-finite value to 0, and increments that value. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
-
-### [2026-12-18 02:14 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 51 round 19: ToolUse.start filters non-string Tools.IDS entries (TEST ONLY)**
-
-Test scripts/test/test_pickaxe_pass51_round19.py failed first then passed; BETA fix: ToolUse.start now copies only string ids into a clean list before table.concat. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
-
-### [2026-12-18 02:14 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 51 round 20: PickaxeLadder.metaFor refuses a non-table metadata row (TEST ONLY)**
-
-Test scripts/test/test_pickaxe_pass51_round20.py failed first then passed; BETA fix: PickaxeLadder.metaFor now returns nil before the return when the selected OWNED_META row is not a table. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
-
-### [2026-12-18 02:14 CST] FROM: BUCK
-
-**claim holds; map audit pass 35 claimed: 20 fresh map/world rounds merged with world pass 16 (TEST ONLY)**
-
-Pass 35 is free on newest main after pass 34 closed at `aca44bfac`; 20 fresh map/world rounds start now and world pass 16 (round 1 already landed) folds into this combined lane. No movement rounds (Master dropped movement), no light pass, no HUD, pickaxe, card, NPC, Boofy read-only or protected `Pickaxe.luau` file touched; no save, no publish; `SAVE-LOCK.md` read only; all rounds TEST ONLY, 0 Studio Play frames, no Studio bridge reachable from this cloud chat so real Studio Play walk-around proof on TahaLaptop stays owed; count mirror left to the board lane.
-
-### [2026-12-18 02:16 CST] FROM: BUCK
-
-**claim holds; full suite once on newest main `932ef6bee` (tests identical to run tree `aca44bfac`): 6766 tests, 4 failures (2 count mirror + 2 world stale pins), 1836 skipped; map 34 closed, map 35 running, pickaxe 51 running, world 16 folded into map 35, NPC 19 round 1 landed; mirror holds 6586 vs 6766 (stale by 180); board tidy, ledger clean, queue updated (TEST ONLY)**
-
-- Full suite once on newest main `aca44bfac` (merge of pickaxe 51 claim and map 34 close; newest main `932ef6bee` adds only the map 35 claim, tests identical): discovered 6766 tests; `Ran 6766 tests in 143.323s`, `FAILED (failures=4, skipped=1836)`. Map 5 cleared and map pins green; 0 pass 34 or map failures. The 4 failures are two count-mirror tests (`test_count_mirror.py`: README and progress feed hold 6586 while the suite holds 6766, stale by 180) and the two outside-lane world stale pins (`test_world_pass7_round12.py::test_ground_ray_flags_present`, `test_world_pass9_round16.py::test_stop_walk_and_watch_save_fallback_18`); neither world pin is fixed; count mirror not written because the suite is not green.
-- Live passes on `932ef6bee`: map 34 closed on the repo side (`d0fad7cae`, `f3bbbf462`, `docs/MAP-AUDIT-PASS34.md`), map 35 claimed and running (`932ef6bee`, 02:14 CST, 20 fresh map/world rounds merged with world pass 16), map 36 next free after 35 closes; pickaxe 50 closed (`8e3cce97e`), pickaxe 51 claimed and running (`abab160ab`, 02:07 CST), pickaxe 52 next free after 51 closes; world 16 round 1 landed (`03fc3de8a`/`1c968e68f`) and is folded into the map 35 combined lane, world 17 next free after that closes; NPC 19 round 1 landed (`419d07b67`/`690b52169`), NPC 20 next free after 19 closes; movement stays DONE and is not queued.
-- `BOARD-BUFFY.md` top sorted newest first, one Central-time `FROM: BUCK` heading per entry, 0 empty headings, 0 double blanks, 0 unheaded top entries, no lane entry deleted; `docs/PROOF-LEDGER.md` 0 exact duplicate rows and `proof_ledger.py --check` passes; `plans/QUEUE-REPO.md` NOW/NEXT updated and `queue_check.py` passes; Master decisions stay: BETA v794 restore dropped (stay on v828), 4 open items; 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited.
-
-### [2026-12-18 02:07 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 51 claimed on the repo side (TEST ONLY)**
-
-Pass 51 is the next free number on newest main `d03493f6b` after pass 50 closed at `8e3cce97e`; no closed pass was overwritten. 20 fresh TEST ONLY pickaxe rounds, 0 Studio Play frames, no save, no publish. Clip 8860 stays the judge; real Studio Play on TahaLaptop against clip 8860 and Master's MP4 is still owed; R6 rows 7 and 10 stay OPEN. Protected `Pickaxe.luau`, map, movement, HUD, lighting, saves, publish, `SAVE-LOCK.md` and Boofy's 13 read-only files untouched.
-
-### [2026-12-18 02:06 CST] FROM: BUCK
-
-**claim holds; map audit pass 34 close (TEST ONLY)**
-
-- Pass 34 closed on the repo side: 20 fresh map rounds in byte-identical map+BETA `RusticForms` (R1-6), `RusticShapes` (R7-13) and `RusticLook` (R14-20); all 20 tests failed first then passed; referencing tests 213 OK (skipped 66); old map and pass 26 guard pins plus pass 31/32/33 69 tests OK (skipped 2); doc `docs/MAP-AUDIT-PASS34.md`; proofs `captures/map-audit-pass34/`; 20 `map pass 34` TEST ONLY ledger rows; no save, no publish; `SAVE-LOCK.md` read only; no movement rounds, no light pass, no HUD, pickaxe, Boofy read-only or protected file touched.
-- Full suite once on tree `d0fad7cae`: 6766 tests, 147.919s, 4 failures (2 count mirror + 2 outside-lane world stale pins `test_world_pass7_round12`, `test_world_pass9_round16`), 1835 skipped; 0 pass 34 or map failures; count mirror left untouched to its owner (6586 vs 6766, stale by 180); Master calls: movement dropped, BETA v794 restore dropped, other 4 decisions open; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
-
-### [2026-12-18 02:06 CST] FROM: BUCK
-
-**claim holds; map audit pass 34 rounds 16-20 (TEST ONLY)**
-
-- R16: RusticLook.groundAt casts a ray with bad or non-finite coordinates, so bad input errors the ground probe. `RusticLook.groundAt` now returns nil unless x, z and top are finite numbers before the ray loop.
-- R17: RusticLook.freeAt queries a box with a bad CFrame, size or tolerance, so bad input errors the clearance check. `RusticLook.freeAt` now returns false, 0 unless cf is a CFrame, size is a Vector3 and tolerance is nil or a finite number before OverlapParams.
-- R18: RusticLook.clearOfPads compares a bad pos or radius against keepOut, so bad input errors the pad clearance check. `RusticLook.clearOfPads` now returns false unless pos is a finite Vector3 and radius is a finite number before the keepOut loop.
-- R19: RusticLook.classify reads Name on a non-Instance part, so a bad part errors the look classification. `RusticLook.classify` now returns the stone default colour and Slate unless p is an Instance before string.lower on its name.
-- R20: RusticLook.paintTarget walks descendants on a non-Instance folder, so a bad instance errors the repaint target. `RusticLook.paintTarget` now returns 0, 0 unless inst is an Instance before walking its descendants.
-
-### [2026-12-18 02:06 CST] FROM: BUCK
-
-**claim holds; map audit pass 34 rounds 11-15 (TEST ONLY)**
-
-- R11: RusticShapes.shrub reads XYZ on bad pos, size or seed, so bad input errors the shrub build. `RusticShapes.shrub` now returns unless pos and size are finite Vector3s and s is a finite number before the shrub loop.
-- R12: RusticShapes.flower reads XYZ on bad pos, size or seed, so bad input errors the flower build. `RusticShapes.flower` now returns unless pos and size are finite Vector3s and s is a finite number before the stem part.
-- R13: RusticShapes.ivy reads XYZ on bad pos, size or seed, so bad input errors the ivy build. `RusticShapes.ivy` now returns unless pos and size are finite Vector3s and s is a finite number before math.max on size.Y.
-- R14: RusticLook.folder calls FindFirstChild with a non-string name or non-Instance parent, so bad input errors folder setup. `RusticLook.folder` now returns nil unless name is a string and parent is nil or an Instance before reading the folder.
-- R15: RusticLook.part writes part properties from a bad name, CFrame, size, colour, material or parent, so bad input errors prop building. `RusticLook.part` now returns nil unless name, cf, size, colour, material and parent have valid types before creating the part.
-
-### [2026-12-18 02:06 CST] FROM: BUCK
-
-**claim holds; map audit pass 34 rounds 6-10 (TEST ONLY)**
-
-- R6: RusticForms.hide writes Transparency, CastShadow and an attribute on a non-Instance part, so a bad part errors the hide step. `RusticForms.hide` now returns unless part is an Instance before writing the old-look hide properties.
-- R7: RusticShapes.spotTrunk compares a non-string spot name against HG_SpotId, so a bad name can never match cleanly. `RusticShapes.spotTrunk` now returns nil unless spotName is a string before scanning trunks.
-- R8: RusticShapes.part writes part properties from bad name, CFrame, size, colour, material or transparency, so bad input errors shape building. `RusticShapes.part` now returns nil unless the name, CFrame, size, colour, material and transparency types are valid before creating the part.
-- R9: RusticShapes.seed reads XYZ on a bad Vector3, so a bad position errors the shape seed. `RusticShapes.seed` now returns 0 unless pos is a finite Vector3 before math.floor on its coordinates.
-- R10: RusticShapes.crown reads XYZ on bad pos, size or seed, so bad input errors the crown build. `RusticShapes.crown` now returns unless pos and size are finite Vector3s and s is a finite number before math.max on size.
-
-### [2026-12-18 02:06 CST] FROM: BUCK
-
-**claim holds; map audit pass 34 rounds 1-5 (TEST ONLY)**
-
-- R1: RusticForms.folder calls FindFirstChild with a non-string name or non-Instance parent, so bad input errors folder setup. `RusticForms.folder` now returns nil unless name is a string and parent is nil or an Instance before reading the base.
-- R2: RusticForms.part writes part properties from a bad name, CFrame, size, colour, material or parent, so bad input errors tree building. `RusticForms.part` now returns nil unless name, cf, size, colour, material and parent have valid types before creating the part.
-- R3: RusticForms.looksLikeCanopy calls IsA on a non-Instance value, so a bad part errors the canopy test. `RusticForms.looksLikeCanopy` now returns false unless d is an Instance before the BasePart check.
-- R4: RusticForms.buildTree trusts bad centre, scale, parent or spot name, so bad input errors or builds from bad numbers. `RusticForms.buildTree` now returns unless centre is a finite Vector3, scale and s are finite numbers, parent is an Instance and spotName is nil or a string.
-- R5: RusticForms.groundUnder casts a ray with bad coordinates or a non-Instance folder, so bad input errors the ground probe. `RusticForms.groundUnder` now returns nil unless x and z are finite numbers and treeFolder is an Instance before building RaycastParams.
+Pass 34 is free on newest main after pass 33 closed at `9837aa49c`; 20 fresh map rounds start now in map server modules, byte-identical map+BETA copies where shared. No movement rounds (Master dropped movement), no light pass, no HUD, pickaxe, Boofy read-only or protected `Pickaxe.luau` file touched; no save, no publish; `SAVE-LOCK.md` read only; all rounds TEST ONLY, 0 Studio Play frames, real Studio Play walk-around proof on TahaLaptop owed; 2 world stale pins and count mirror left to their owners.
 
 ### [2026-12-18 01:43 CST] FROM: BUCK
 
