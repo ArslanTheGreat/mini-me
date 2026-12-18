@@ -1,5 +1,12 @@
 ### [2026-12-18 14:36] FROM: BUCK
 
+**claim holds; card look pass 25 round 18: Reveal chip bottom rail (TEST ONLY)**
+
+Fault: The reveal chip had a rounded stroke but no quiet inner rail at the bottom, so the chip face read plain next to the finished frames. Fix: Add a static Reveal chip bottom rail inside revealChip at 8 px left inset, 3 px up from the bottom, size width - 16 x 1, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 40.
+Test `scripts/test/test_card_pass25_round18.py` failed first then passed; focused card suite Ran 630 tests OK (skipped=34); count mirror 2 OK at 7350; BETA and map copies byte-identical; fix commit `c9609ddc6`.
+
+### [2026-12-18 14:36] FROM: BUCK
+
 **claim holds; card look pass 25 round 17: Reveal chip top rail (TEST ONLY)**
 
 Fault: The reveal chip had a rounded stroke but no quiet inner rail at the top, so the chip face read plain next to the finished frames. Fix: Add a static Reveal chip top rail inside revealChip at 8 px left inset, 2 px down, size width - 16 x 1, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 40.

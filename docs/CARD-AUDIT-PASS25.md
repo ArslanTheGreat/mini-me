@@ -142,3 +142,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass25_round17.py` failed first, then passed; focused card suite `Ran 629 tests OK (skipped=34)`; count mirror 2 OK at 7349; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 18 - Reveal chip bottom rail
+
+- **Fault / gap:** The reveal chip had a rounded stroke but no quiet inner rail at the bottom, so the chip face read plain next to the finished frames.
+- **Fix:** Add a static Reveal chip bottom rail inside revealChip at 8 px left inset, 3 px up from the bottom, size width - 16 x 1, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 40. Fix commit `c9609ddc6`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass25/round-18/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass25_round18.py` failed first, then passed; focused card suite `Ran 630 tests OK (skipped=34)`; count mirror 2 OK at 7350; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
