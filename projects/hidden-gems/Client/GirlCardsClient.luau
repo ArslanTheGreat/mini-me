@@ -2143,6 +2143,9 @@ local function announceCard(girlId)
 	revealChip.Size = UDim2.fromOffset(chipW, if chipViewW < 390 then 34 else 42)
 	revealChip.Visible = not cinema.Visible
 	local printId = string.gsub(tostring(girlId), "%c+", " ")
+	if not string.find(printId, "%S") then
+		printId = "?"
+	end
 	print("[Cards] " .. printId .. " ready, chip in the corner, nothing opened over the player")
 end
 
