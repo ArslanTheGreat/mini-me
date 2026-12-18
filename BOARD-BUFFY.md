@@ -1,5 +1,11 @@
 ### [2026-12-18 03:50 CST] FROM: BUCK
 
+**claim holds; card look pass 17 round 07: deeper dark stroke on card stats (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round07.py` failed first then passed; BETA fix: statLabel.TextStrokeTransparency = 0.25 deepens the dark stroke on the stat row. Map copy matches; proof `captures/card-audit-pass17/round-07/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; stat size, stat plate, ability rule, stat underline and one 8 px frame shape kept; art untouched.
+
+### [2026-12-18 03:50 CST] FROM: BUCK
+
 **claim holds; card look pass 17 round 06: deeper dark stroke on ability name (TEST ONLY)**
 
 Test `scripts/test/test_card_pass17_round06.py` failed first then passed; BETA fix: attackLabel.TextStrokeTransparency = 0.3 deepens the dark stroke on the ability name. Map copy matches; proof `captures/card-audit-pass17/round-06/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; ability size, ability plate, rule, text box rail and one 8 px frame shape kept; art untouched.
