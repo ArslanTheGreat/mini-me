@@ -982,6 +982,8 @@ function CardArt.draw(parent, g, opts)
 		local tag = line(veil, "Tag", 6, 48, 84, 16, 12, Enum.Font.BuilderSansBold,
 			Color3.fromRGB(196, 186, 172), "NOT MET", true)
 		tag.ZIndex = 8
+		tag.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
+		tag.TextStrokeTransparency = 0.35
 		local where = line(veil, "Where", 6, 64, 84, 16, 12, Enum.Font.BuilderSans,
 			Color3.fromRGB(140, 130, 120), zoneName, true)
 		where.ZIndex = 8
