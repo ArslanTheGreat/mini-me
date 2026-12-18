@@ -1,5 +1,12 @@
 ### [2026-12-17 19:21] FROM: BUCK
 
+**claim holds; movement audit pass 27 round 16: PlayerMoves.probeVault scales huge finite move and look vectors before Unit (TEST ONLY)**
+
+Round 16 test failed on old source and passes with fix 8b9f4a6a; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:21] FROM: BUCK
+
 **claim holds; movement audit pass 27 round 15: Locomotion.pick reads seated and PlatformStand bodies as idle (TEST ONLY)**
 
 Round 15 test failed on old source and passes with fix a2be7352; BETA and map copy byte-identical; baseline OK.
