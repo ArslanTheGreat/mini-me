@@ -660,6 +660,15 @@ detailSideLeft.BackgroundTransparency = 0.7
 detailSideLeft.BorderSizePixel = 0
 detailSideLeft.ZIndex = 38
 detailSideLeft.Parent = detailPanel
+local detailSideRight = Instance.new("Frame")
+detailSideRight.Name = "Detail side right"
+detailSideRight.Position = UDim2.new(1, -3, 0, DETAIL_HEADER_H + 4)
+detailSideRight.Size = UDim2.new(0, 1, 1, -(DETAIL_HEADER_H + 8))
+detailSideRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailSideRight.BackgroundTransparency = 0.7
+detailSideRight.BorderSizePixel = 0
+detailSideRight.ZIndex = 38
+detailSideRight.Parent = detailPanel
 
 local detailTitle = Instance.new("TextLabel")
 detailTitle.Name = "Detail title"
