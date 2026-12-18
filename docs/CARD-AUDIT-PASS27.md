@@ -54,3 +54,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass27_round06.py` failed first, then passed; focused card suite `Ran 660 tests OK (skipped=34)`; count mirror 2 OK at 7465; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 07 - Page rank corner top left
+
+- **Fault / gap:** The page rank badge top rail started at x 0.08 while the left side started at y 0.20, leaving the top left corner open.
+- **Fix:** Add a static Page rank corner top left inside pageRank at scale 0.04, 0.08, size 0.04 x 0.12, FRAME_RIM at 0.6, ZIndex 6. Fix commit `c398322d7`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass27/round-07/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass27_round07.py` failed first, then passed; focused card suite `Ran 661 tests OK (skipped=34)`; count mirror 2 OK at 7466; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
