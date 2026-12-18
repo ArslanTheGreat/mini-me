@@ -831,7 +831,7 @@ local function step(dt: number): ()
 	end
 
 	local velocity = root.AssemblyLinearVelocity
-	local speed = (velocity * Vector3.new(1, 0, 1)).Magnitude
+	local speed = (velocity * Vector3.new(1, 0, 1)).Magnitude; if type(speed) ~= "number" or speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
 	if not grounded or not canStep(speed, grounded) then
 		state.clock = 0
 		state.phase = 0
