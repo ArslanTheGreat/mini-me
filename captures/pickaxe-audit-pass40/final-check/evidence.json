@@ -1,0 +1,22 @@
+{
+  "pass": 40,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "fix_commits": [
+    "a4ca5b54"
+  ],
+  "merge_commit": "a4ca5b54",
+  "renumber_note": "Pass 39 was free when this cycle pulled newest main (4195299a); while this cycle ran another lane claimed pass 39 round 1 (PickaxeCarry.reset) on main. This cycle renumbered to pass 40, did not overwrite pass 39, and kept the pass 39 round 1 test.",
+  "focused_pass40": "20 tests OK",
+  "pass39_round1": "1 test OK",
+  "pass38": "20 tests OK",
+  "pass37": "20 tests OK",
+  "pass335": "20 tests OK",
+  "focused_pickaxe_suite": "1145 tests OK (skipped=211)",
+  "map_copies": "6 identical",
+  "queue": "QUEUE OK",
+  "baseline": "BASELINE OK",
+  "proof_ledger_after_rows": "TEST ONLY 2626 rows; PLAY FRAME 0 rows",
+  "full_suite": "5744 tests FAILED (failures=86, errors=1, skipped=1584), no pass 40/39/38/37/335 failure; count mirror not written"
+}

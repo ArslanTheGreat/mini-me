@@ -1,0 +1,19 @@
+{
+  "pass": 40,
+  "round": 7,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "OreNodes.letter empty LETTERS list returns I",
+  "fault": "OreNodes.letter computed modulo and indexed math on an empty OreNodes.LETTERS table.",
+  "fix": "OreNodes.letter returns I before modulo or index math when #letters is zero.",
+  "new_vs_earlier_passes": "Fresh pass 40 guard; pass 38 covered PickaxeCarry config fields and pass 39 round 1 covered PickaxeCarry.reset character walk, so this target was still unguarded.",
+  "renumber_note": "Pass 39 was free when this cycle pulled newest main (4195299a); while this cycle ran another lane claimed pass 39 round 1 (PickaxeCarry.reset) on main. This cycle renumbered to pass 40, did not overwrite pass 39, and kept the pass 39 round 1 test.",
+  "test": "scripts/test/test_pickaxe_pass40_round07.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass40_tests": "20 of 20 pass",
+  "commit": "a4ca5b54",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

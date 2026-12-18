@@ -1,0 +1,52 @@
+FIX: a4ca5b54 (merge carrying pass 40 fixes, pass 40 tests and map copies; original local fix parent e347cb01)
+$ pass40
+----------------------------------------------------------------------
+Ran 20 tests in 0.007s
+
+OK
+$ pass39 round 1 (origin lane kept)
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+$ pass38
+----------------------------------------------------------------------
+Ran 20 tests in 0.011s
+
+OK
+$ pass37
+----------------------------------------------------------------------
+Ran 20 tests in 0.004s
+
+OK
+$ pass335
+----------------------------------------------------------------------
+Ran 20 tests in 0.148s
+
+OK
+$ pickaxe suite
+----------------------------------------------------------------------
+Ran 1145 tests in 0.751s
+
+OK (skipped=211)
+$ map cmp
+identical: projects/hidden-gems/Client/PickaxeJuiceClient.luau
+identical: projects/hidden-gems/Server/PhysicalMining.luau
+identical: projects/hidden-gems/Server/MineLife.luau
+identical: projects/hidden-gems/Server/OreNodes.luau
+identical: projects/hidden-gems/Client/ToolInput.luau
+identical: projects/hidden-gems/Server/ToolOwn.luau
+$ queue
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+$ ledger before pass 40 rows
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2606 rows
+$ baseline
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+$ full suite
+FULL_EXIT:1
+Ran 5744 tests in 119.525s
+FAILED (failures=86, errors=1, skipped=1584)
+--- no pass 40/39/38/37/335 failure
+$ python3 scripts/proof_ledger.py --check (after pass 40 ledger rows)
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2626 rows

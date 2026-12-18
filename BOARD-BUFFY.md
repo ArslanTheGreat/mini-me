@@ -1,3 +1,129 @@
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 close: 20 rounds, PhysicalMining, MineLife, OreNodes, ToolInput, ToolOwn and PickaxeJuiceClient guards, proofs and ledger (TEST ONLY)**
+
+Pass 39 was free at pull time (4195299a); while this cycle ran another lane claimed pass 39 round 1 (PickaxeCarry.reset) on main, so this cycle renumbered from pass 39 to pass 40 and did not overwrite pass 39. All 20 fresh rounds failed first then passed: pass 40 20 OK; origin pass 39 round 1 1 OK; pass 38 20 OK; pass 37 20 OK; pass 335 20 OK; focused pickaxe 1145 tests OK (skipped=211); six map copies byte-identical; queue OK; baseline OK; ledger TEST ONLY 2626 rows. Full suite 5744 tests FAILED (failures=86, errors=1, skipped=1584), no pass 40/39/38/37/335 failure, so count mirror not written. TEST ONLY, 0 Studio Play frames, no save, no publish. Fix commit `a4ca5b54` (merge carrying source fixes, tests and map copies; original local fix parent `e347cb01`); close-out commit on top holds proofs, ledger and docs.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 01: PhysicalMining.strike raw Pick requirement refuses non-number values (TEST ONLY)**
+
+Fault: PhysicalMining.strike passed a non-number, non-string Pick attribute to tonumber. Fix: A rawNeed local is cleared to nil before tonumber(rawNeed) or 1 when the Pick attribute is not a number or string. Proof `captures/pickaxe-audit-pass40/round-01/`, test `scripts/test/test_pickaxe_pass40_round01.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 02: PhysicalMining.report raw Stage attribute refuses non-number values (TEST ONLY)**
+
+Fault: PhysicalMining.report passed a non-number, non-string Stage attribute to tonumber. Fix: A rawStage local is cleared to nil before tonumber(rawStage) or 0 when Stage is not a number or string. Proof `captures/pickaxe-audit-pass40/round-02/`, test `scripts/test/test_pickaxe_pass40_round02.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 03: MineLife.loopCritter raw HG_RootUntil refuses non-number values (TEST ONLY)**
+
+Fault: MineLife.loopCritter passed a non-number, non-string HG_RootUntil attribute to tonumber. Fix: A rawRootUntil local is cleared to nil before tonumber(rawRootUntil) or 0 when HG_RootUntil is not a number or string. Proof `captures/pickaxe-audit-pass40/round-03/`, test `scripts/test/test_pickaxe_pass40_round03.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 04: MineLife.swingGap raw BETA_Pick fallback refuses non-number values (TEST ONLY)**
+
+Fault: MineLife.swingGap passed a non-number, non-string BETA_Pick attribute to tonumber when no equipped tier was found. Fix: A rawPick local is cleared to nil before tonumber(rawPick) or 1 when BETA_Pick is not a number or string. Proof `captures/pickaxe-audit-pass40/round-04/`, test `scripts/test/test_pickaxe_pass40_round04.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 05: MineLife.swingGap raw ladder gap refuses non-number values (TEST ONLY)**
+
+Fault: MineLife.swingGap passed a non-number, non-string gaps[pickIndex] ladder entry to tonumber. Fix: A rawGap local is cleared to nil before tonumber(rawGap) when the ladder gap is not a number or string, falling back to GAP_BASE. Proof `captures/pickaxe-audit-pass40/round-05/`, test `scripts/test/test_pickaxe_pass40_round05.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 06: MineLife swing remote raw Mine_Swings refuses non-number values (TEST ONLY)**
+
+Fault: The MineLife swing remote listener passed a non-number, non-string Mine_Swings attribute to tonumber. Fix: A rawSwings local is cleared to nil before tonumber(rawSwings) when Mine_Swings is not a number or string. Proof `captures/pickaxe-audit-pass40/round-06/`, test `scripts/test/test_pickaxe_pass40_round06.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 07: OreNodes.letter empty LETTERS list returns I (TEST ONLY)**
+
+Fault: OreNodes.letter computed modulo and indexed math on an empty OreNodes.LETTERS table. Fix: OreNodes.letter returns I before modulo or index math when #letters is zero. Proof `captures/pickaxe-audit-pass40/round-07/`, test `scripts/test/test_pickaxe_pass40_round07.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 08: ToolInput.handleOf non-Instance tool returns nil (TEST ONLY)**
+
+Fault: ToolInput.handleOf called FindFirstChild on a non-Instance tool value. Fix: handleOf returns nil before reading Handle when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass40/round-08/`, test `scripts/test/test_pickaxe_pass40_round08.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 09: ToolInput.cooldownOf non-Instance tool returns 0.4 (TEST ONLY)**
+
+Fault: ToolInput.cooldownOf called GetAttribute on a non-Instance tool value. Fix: cooldownOf returns 0.4 before reading Cooldown when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass40/round-09/`, test `scripts/test/test_pickaxe_pass40_round09.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 10: PhysicalMining.pickaxeInHand non-Instance character returns nil (TEST ONLY)**
+
+Fault: PhysicalMining.pickaxeInHand walked GetChildren on a non-Instance player.Character value. Fix: pickaxeInHand returns nil before walking children when typeof(char) is not Instance. Proof `captures/pickaxe-audit-pass40/round-10/`, test `scripts/test/test_pickaxe_pass40_round10.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 11: PhysicalMining.nearestSeam non-Instance player returns no seam (TEST ONLY)**
+
+Fault: PhysicalMining.nearestSeam read player.Character on a non-Instance player value. Fix: nearestSeam returns nil, 0, no player, nil before reading Character when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass40/round-11/`, test `scripts/test/test_pickaxe_pass40_round11.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 12: PhysicalMining.report non-Instance seam clears the seam (TEST ONLY)**
+
+Fault: PhysicalMining.report read GetAttribute on a non-Instance seam value. Fix: report clears seam to nil before reading attributes when typeof(seam) is not Instance. Proof `captures/pickaxe-audit-pass40/round-12/`, test `scripts/test/test_pickaxe_pass40_round12.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 13: MineLife.swingReach non-Instance player returns empty reach list (TEST ONLY)**
+
+Fault: MineLife.swingReach read player.Character on a non-Instance player value. Fix: swingReach returns an empty reach list before reading Character when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass40/round-13/`, test `scripts/test/test_pickaxe_pass40_round13.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 14: MineLife.hurt non-Instance player returns (TEST ONLY)**
+
+Fault: MineLife.hurt read player.Character on a non-Instance player value. Fix: hurt returns before reading Character when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass40/round-14/`, test `scripts/test/test_pickaxe_pass40_round14.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 15: MineLife.swingGap non-Instance characters are cleared (TEST ONLY)**
+
+Fault: MineLife.swingGap walked ch and ch2 for tools when player.Character values were not Instances. Fix: swingGap clears a non-Instance ch or ch2 to nil before the tool walk or equipped-tier read. Proof `captures/pickaxe-audit-pass40/round-15/`, test `scripts/test/test_pickaxe_pass40_round15.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 16: ToolOwn.ours non-Instance tool returns false (TEST ONLY)**
+
+Fault: ToolOwn.ours read ToolId from a non-Instance tool value. Fix: ours returns false before reading ToolId when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass40/round-16/`, test `scripts/test/test_pickaxe_pass40_round16.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 17: ToolOwn.pickaxeCurrent non-Instance tool returns false (TEST ONLY)**
+
+Fault: ToolOwn.pickaxeCurrent read a non-Instance tool for Name and attributes. Fix: pickaxeCurrent returns false before reading the tool when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass40/round-17/`, test `scripts/test/test_pickaxe_pass40_round17.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 18: ToolOwn.findOne non-string id returns nil (TEST ONLY)**
+
+Fault: ToolOwn.findOne joined a non-string tool id into a child name. Fix: findOne returns nil before the holder walk or name join when type(id) is not string. Proof `captures/pickaxe-audit-pass40/round-18/`, test `scripts/test/test_pickaxe_pass40_round18.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 19: PickaxeJuiceClient.pickNow raw BETA_Pick refuses non-number values (TEST ONLY)**
+
+Fault: PickaxeJuiceClient.pickNow returned a non-number BETA_Pick attribute to the tier profile. Fix: pickNow sets rawPick to 1 before returning when type(rawPick) is not number. Proof `captures/pickaxe-audit-pass40/round-19/`, test `scripts/test/test_pickaxe_pass40_round19.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:13 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 40 round 20: PickaxeJuiceClient.seamNear non-Vector3 hit position returns nil (TEST ONLY)**
+
+Fault: PickaxeJuiceClient.seamNear subtracted seam points from a non-Vector3 hit position. Fix: seamNear returns nil before distance math when typeof(at) is not Vector3. Proof `captures/pickaxe-audit-pass40/round-20/`, test `scripts/test/test_pickaxe_pass40_round20.py`, commit `a4ca5b54`. TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 04:06] FROM: BUCK
 
 **claim holds; pickaxe audit pass 39 round 1: PickaxeCarry.reset guards non-Instance player.Character (TEST ONLY)**
