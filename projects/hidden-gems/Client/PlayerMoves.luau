@@ -411,7 +411,7 @@ local function burstSpeed(left)
 end
 
 local function writeStamina()
-	if type(stamina) == "table" and type(stamina.value) ~= "number" and type(stamina.value) ~= "string" then stamina.value = 0 end; local raw = tonumber(stamina.value) or 0; if raw ~= raw or math.abs(raw) == math.huge then raw = 0 end
+	if type(stamina) ~= "table" then stamina = { value = 0, pause = 0, exhausted = false, sprinting = false } end; if type(stamina) == "table" and type(stamina.value) ~= "number" and type(stamina.value) ~= "string" then stamina.value = 0 end; local raw = tonumber(stamina.value) or 0; if raw ~= raw or math.abs(raw) == math.huge then raw = 0 end
 	raw = math.clamp(raw, 0, 1)
 	local value = math.floor(raw * 1000 + 0.5) / 1000
 	if lastStamina ~= value then
@@ -424,7 +424,7 @@ local function writeStamina()
 		lastStaminaSeconds = seconds
 		player:SetAttribute("HG_StaminaSeconds", seconds)
 	end
-	if lastStaminaExhausted ~= stamina.exhausted then
+	if type(stamina.exhausted) ~= "boolean" then stamina.exhausted = false end; if type(stamina.sprinting) ~= "boolean" then stamina.sprinting = false end; if lastStaminaExhausted ~= stamina.exhausted then
 		lastStaminaExhausted = stamina.exhausted
 		player:SetAttribute("HG_StaminaExhausted", stamina.exhausted)
 	end
@@ -435,7 +435,7 @@ local function writeStamina()
 end
 
 local function writeAttributes(hum, speed)
-	writeStamina()
+	if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; speed = tonumber(speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end; writeStamina()
 	if lastSprint ~= active then
 		lastSprint = active
 		player:SetAttribute("HG_Sprint", active)
@@ -758,7 +758,7 @@ local function stepSprint(dt)
 			}
 		end
 		local moveDt = dt or 0
-		local dy = (plan.lift or 0) * moveDt
+		if type(plan.lift) == "string" then plan.lift = tonumber(plan.lift) or 0 end; if type(plan.lift) ~= "number" or plan.lift ~= plan.lift or math.abs(plan.lift) == math.huge then plan.lift = 0 end; local dy = (plan.lift or 0) * moveDt
 		local remain = (parkourClimb.top or 0) - (parkourClimb.climbed or 0)
 		if remain < 0 then
 			remain = 0
@@ -766,7 +766,7 @@ local function stepSprint(dt)
 		dy = math.min(dy, remain)
 		parkourClimb.climbed = (parkourClimb.climbed or 0) + dy
 		local dir = plan.dir or parkourClimb.dir or { x = 0, z = -1 }
-		local df = (plan.climbForward or 0) * moveDt
+		if type(plan.climbForward) == "string" then plan.climbForward = tonumber(plan.climbForward) or 0 end; if type(plan.climbForward) ~= "number" or plan.climbForward ~= plan.climbForward or math.abs(plan.climbForward) == math.huge then plan.climbForward = 0 end; local df = (plan.climbForward or 0) * moveDt
 		root.CFrame = root.CFrame + Vector3.new(dir.x * df, dy, dir.z * df)
 		root.AssemblyLinearVelocity = Vector3.zero
 	elseif not climbing then
@@ -776,7 +776,7 @@ local function stepSprint(dt)
 		if not parkourVault then
 			local obs = vaultObstacle or lastVaultObstacle
 			local dir = plan.dir or (obs and obs.dir) or { x = 0, z = -1 }
-			if type(plan.vaultHeight) ~= "number" and type(plan.vaultHeight) ~= "string" then plan.vaultHeight = nil end; if type(obs) == "table" and type(obs.height) ~= "number" and type(obs.height) ~= "string" then obs.height = nil end; if type(plan.speed) ~= "number" and type(plan.speed) ~= "string" then plan.speed = nil end
+			if type(plan.vaultHeight) ~= "number" and type(plan.vaultHeight) ~= "string" then plan.vaultHeight = nil end; if type(obs) == "table" and type(obs.height) ~= "number" and type(obs.height) ~= "string" then obs.height = nil end; if type(plan.speed) ~= "number" and type(plan.speed) ~= "string" then plan.speed = nil end; if type(dir) == "table" then if type(dir.x) ~= "number" and type(dir.x) ~= "string" then dir.x = 0 end; if type(dir.z) ~= "number" and type(dir.z) ~= "string" then dir.z = -1 end; dir.x = tonumber(dir.x) or 0; if dir.x ~= dir.x or math.abs(dir.x) == math.huge then dir.x = 0 end; dir.z = tonumber(dir.z) or -1; if dir.z ~= dir.z or math.abs(dir.z) == math.huge then dir.z = -1 end end
 			parkourVault = {
 				baseY = root.Position.Y,
 				height = tonumber(plan.vaultHeight) or (obs and tonumber(obs.height)) or Parkour.CFG.vault.rise,
