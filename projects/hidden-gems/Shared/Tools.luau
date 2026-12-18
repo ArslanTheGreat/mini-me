@@ -147,6 +147,10 @@ local SHAPE = {
 
 -- one part is a Block: 12 triangles. Keep this in step with the builder.
 function Tools.triangles(id, tier)
+	-- Pass 28 round 3: a non-string id must not index SHAPE with a NaN or table key.
+	if type(id) ~= "string" then
+		return 0
+	end
 	if id == "pickaxe" then
 		return Pickaxe.triangles(tier or "timber")
 	end
@@ -168,6 +172,10 @@ function Tools.triangles(id, tier)
 end
 
 function Tools.cooldown(id, tier)
+	-- Pass 28 round 4: a non-string id must not index SHAPE with a NaN or table key.
+	if type(id) ~= "string" then
+		return 1
+	end
 	if id == "pickaxe" then
 		return Pickaxe.cooldown(tier or "timber")
 	end
@@ -176,6 +184,10 @@ function Tools.cooldown(id, tier)
 end
 
 function Tools.reach(id)
+	-- Pass 28 round 5: a non-string id must not index SHAPE with a NaN or table key.
+	if type(id) ~= "string" then
+		return 6
+	end
 	if id == "pickaxe" then
 		-- Pass 26 round 11: the tool reach matches the 13-stud reach Pickaxe.build and PickaxeHit use.
 		return 13
@@ -213,6 +225,11 @@ end
 
 -- One Tool per call, same contract as the pickaxe.
 function Tools.build(id, tier)
+	-- Pass 28 round 6: a non-string id must not index SHAPE with a NaN or table key.
+	if type(id) ~= "string" then
+		print("[Tools] no such tool: " .. tostring(id))
+		return nil
+	end
 	if id == "pickaxe" then
 		local tool = Pickaxe.build(tier)
 		if not tool then
@@ -267,6 +284,10 @@ function Tools.build(id, tier)
 end
 
 function Tools.describe(id, tier)
+	-- Pass 28 round 7: a non-string id must not index SHAPE with a NaN or table key.
+	if type(id) ~= "string" then
+		return "unknown tool " .. tostring(id)
+	end
 	if id == "pickaxe" then
 		return Pickaxe.describe(tier)
 	end

@@ -82,6 +82,10 @@ function Mining.oddsOneIn(tier: number): number
 end
 
 function Mining.nodeKind(kind: string)
+	-- Pass 28 round 2: a non-string kind must not index Config.nodes with a NaN or table key.
+	if type(kind) ~= "string" then
+		assert(false, 'unknown node kind ' .. tostring(kind))
+	end
 	local def = Config.nodes[kind]
 	assert(def, 'unknown node kind ' .. tostring(kind))
 	return def

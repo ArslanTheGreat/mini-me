@@ -86,6 +86,10 @@ end
 local camShakeToken = {}
 
 local function camShake(character)
+	-- Pass 28 round 14: a non-Instance character must not be read for a Humanoid.
+	if typeof(character) ~= "Instance" then
+		return
+	end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then
 		return
@@ -545,6 +549,10 @@ local function forget(character)
 end
 
 local function watchCharacter(character)
+	-- Pass 28 round 13: a non-Instance character must not be read for a Humanoid.
+	if typeof(character) ~= "Instance" then
+		return
+	end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if humanoid then
 		humanoid.Died:Connect(function()

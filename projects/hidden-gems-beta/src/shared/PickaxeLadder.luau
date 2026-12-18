@@ -93,6 +93,10 @@ function PickaxeLadder.order(): { string }
 end
 
 function PickaxeLadder.row(index: number)
+	-- Pass 28 round 8: a table or boolean index must not be passed to tonumber.
+	if type(index) ~= "number" and type(index) ~= "string" then
+		index = 1
+	end
 	-- Pass 7 round 1: a NaN index must not fall through math.clamp into a nil row.
 	local n = tonumber(index)
 	if not n or not (n >= 1) then
