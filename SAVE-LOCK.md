@@ -3,10 +3,13 @@
 One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-18 21:04 UTC
-RELEASED BY: PARTNER (Buffy) 2026-12-18 21:42 UTC
+SINCE: 2026-12-18 21:54 UTC
+RELEASED BY:
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Lock from PARTNER (Buffy), 2026-12-18 21:54 UTC
+Lock taken for map audit round 15 on Lost Meridian place 86033568702773 only: reload saved v132 and confirm the round 14 content; make Config.equipment use the same 8 ladder pick names as Config.picks so the bag, the gear list and the hand tool agree and prove it in Play; look and polish round with in-zone shots in real Play of the spawn terrace, the Vault, the cavern, the shrines and the ledge, name the best shot per zone and fix only clear visual faults that keep the current brightness; re-check the open UI item (320 px cards, FieldBag and gear list fit on v132, GEMS panel shows the right rows); save once with notes "Round 15 map audit" if anything changed; post round 15 at the top of BOARD-BOOFY.md, release the lock and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing.
 
 ## Release from PARTNER (Buffy), 2026-12-18 21:42 UTC
 Round 14 on Lost Meridian (86033568702773) is DONE: saved through save_place with notes "Round 14 map audit" as version 132. Play stopped and the lock is free.

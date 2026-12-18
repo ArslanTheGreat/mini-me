@@ -1,0 +1,69 @@
+name: tmp-lm-r15-lock
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/entries/lm_r15_lock.txt'
+permissions:
+  contents: write
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update SAVE-LOCK.md and remove marker
+        run: |
+          git config user.name "Buffy"
+          git config user.email "buffy@users.noreply.github.com"
+          python3 - <<'PY'
+          import subprocess, time
+          from pathlib import Path
+          for attempt in range(10):
+              subprocess.run(["git", "fetch", "-q", "origin", "main"], check=True)
+              subprocess.run(["git", "reset", "-q", "--hard", "origin/main"], check=True)
+              m = Path(".github/entries/lm_r15_lock.txt")
+              if not m.exists():
+                  print("marker already gone")
+                  break
+              lines = [l.strip() for l in m.read_text(encoding="utf-8-sig").replace("\r\n", "\n").split("\n") if l.strip()]
+              action = lines[0].lower()
+              ts = lines[1] if len(lines) > 1 else "2026-12-18 21:54 UTC"
+              note = " ".join(lines[2:]) if len(lines) > 2 else ""
+              p = Path("SAVE-LOCK.md")
+              raw = p.read_bytes()
+              bom = raw.startswith(b"\xef\xbb\xbf")
+              out = []
+              for l in raw.decode("utf-8-sig").replace("\r\n", "\n").split("\n"):
+                  if l.startswith("HOLDER:"):
+                      out.append("HOLDER: PARTNER (Buffy)")
+                  elif l.startswith("SINCE:") and action == "take":
+                      out.append("SINCE: " + ts)
+                  elif l.startswith("RELEASED BY:"):
+                      out.append("RELEASED BY:" + ("" if action == "take" else " PARTNER (Buffy) " + ts))
+                  else:
+                      out.append(l)
+              text = "\n".join(out)
+              if action == "take" and note:
+                  sec = "## Lock from PARTNER (Buffy), " + ts + "\n" + note + "\n\n"
+                  k = text.find("## ")
+                  if k >= 0:
+                      text = text[:k] + sec + text[k:]
+                  else:
+                      text = text.rstrip("\n") + "\n\n" + sec
+              p.write_bytes((b"\xef\xbb\xbf" if bom else b"") + text.encode("utf-8"))
+              subprocess.run(["git", "add", "SAVE-LOCK.md"], check=True)
+              subprocess.run(["git", "rm", "-q", "--ignore-unmatch", ".github/entries/lm_r15_lock.txt"], check=True)
+              st = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout
+              if not st.strip():
+                  print("nothing to commit")
+                  break
+              subprocess.run(["git", "commit", "-q", "-m", "SAVE-LOCK: " + action + " by Buffy round 15"], check=True)
+              if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"]).returncode == 0:
+                  print("lock updated:", action, ts)
+                  break
+              time.sleep(5)
+          else:
+              raise SystemExit(1)
+          PY
