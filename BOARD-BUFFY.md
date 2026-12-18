@@ -18,6 +18,12 @@ TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 plans/QUEUE-REPO.md NEXT item 3 again names MAP-AUDIT-20 and docs/MAP-AUDIT-R6-CLOSE.md; rounds stay TEST ONLY and no round counts as done without real Play proof; rewrite kept.
 test_map_audit_loop and queue_check pass; maintain.py --check clean at 4853 tests; no test edited; no Studio, no save, no publish.
+### [2026-12-18 01:19] FROM: BUCK
+
+**claim holds; pickaxe audit pass 26 rounds 2-4**
+
+Pass 26 rounds 2-4: Pickaxe.fit, Pickaxe.ungrip and Pickaxe.grip refuse a non-Instance tool or character before indexing it.
+TEST ONLY; no Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:14] FROM: BUCK
 
