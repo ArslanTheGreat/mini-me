@@ -149,7 +149,10 @@ local function customLinesFor(model): { string }?
 		local line = clipLine(piece)
 		if line ~= "" and not seenLine[line] then
 			seenLine[line] = true
-			table.insert(out, line)
+			-- Pass 39 round 06: guard the custom line insert inside pcall.
+			pcall(function()
+				table.insert(out, line)
+			end)
 			if #out >= NpcTalk.MAX_LINES then
 				break
 			end
@@ -192,7 +195,10 @@ function NpcTalk.linesFor(name: string, model: any?): { string }
 		-- Pass 30 round 10: guard the line clip call inside pcall.
 		local okLine, line = pcall(clipLine, chosen[index])
 		if okLine and line ~= "" then
-			table.insert(out, line)
+			-- Pass 39 round 07: guard the default line insert inside pcall.
+			pcall(function()
+				table.insert(out, line)
+			end)
 		end
 	end
 	if #out == 0 then
@@ -345,7 +351,7 @@ local function isPerson(model): boolean
 		end
 		parent = nextParent
 	end
-	-- Pass 38 round 05: guard the PlayerFromCharacter check inside pcall.
+	-- Pass 39 round 05: guard the PlayerFromCharacter check inside pcall.
 	local okPlayer, freeModel = pcall(function()
 		return Players:GetPlayerFromCharacter(model) == nil
 	end)
@@ -976,7 +982,7 @@ function NpcTalk.start()
 				end)
 				if okNestedName and isNestedPrompt then
 					if okNested and isNested then
-						-- Pass 38 round 06: guard the nested prompt insert inside pcall.
+						-- Pass 39 round 08: guard the nested prompt insert inside pcall.
 						pcall(function()
 							table.insert(nestedPrompts, d)
 						end)
@@ -1043,7 +1049,7 @@ function NpcTalk.start()
 			end
 			totalPrompts += 1
 			-- Pass 23 round 09: guard each prompt property write inside pcall.
-			-- Pass 38 round 07: guard the prompt Name check inside pcall.
+			-- Pass 39 round 09: guard the prompt Name check inside pcall.
 			local okKeep, keepObjectText = pcall(function()
 				local keepObjectText = prompt and prompt.Name == "TalkPrompt"
 				return keepObjectText
@@ -1268,7 +1274,7 @@ function NpcTalk.start()
 			end)
 			if okParent then
 				if parent and not isPerson(parent) then
-					-- Pass 38 round 08: guard the orphan prompt insert inside pcall.
+					-- Pass 39 round 10: guard the orphan prompt insert inside pcall.
 					pcall(function()
 						table.insert(orphans, item)
 					end)

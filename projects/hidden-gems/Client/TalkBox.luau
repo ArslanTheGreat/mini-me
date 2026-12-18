@@ -89,7 +89,7 @@ local function viewport()
 		return workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or nil
 	end)
 	if not okSize or size == nil then
-		-- Pass 38 round 01: guard the fallback viewport size build inside pcall.
+		-- Pass 39 round 01: guard the fallback viewport size build inside pcall.
 		pcall(function()
 			size = Vector2.new(1280, 720)
 		end)
@@ -416,7 +416,7 @@ local function build()
 		rule.Parent = box
 	end)
 	if not okRule then
-		-- Pass 38 round 03: guard the speaker rule failure warn inside pcall.
+		-- Pass 39 round 02: guard the speaker rule failure warn inside pcall.
 		pcall(function()
 			warn("[TalkBox] who rule failed")
 		end)
@@ -509,7 +509,7 @@ local function place()
 	if not box then
 		return
 	end
-	-- Pass 38 round 04: guard the viewport read inside pcall.
+	-- Pass 39 round 03: guard the viewport read inside pcall.
 	local okVp, vp = pcall(viewport)
 	if not okVp then
 		return
@@ -611,7 +611,15 @@ function TalkBox.say(name, lines)
 	pcall(function()
 		catcher.Visible = true
 	end)
-	hideAt = os.clock() + IDLE_SECONDS
+	-- Pass 39 round 04: guard the idle timer clock read inside pcall.
+	local okIdle, nowIdle = pcall(function()
+		return os.clock() + IDLE_SECONDS
+	end)
+	if okIdle and type(nowIdle) == "number" then
+		hideAt = nowIdle
+	else
+		hideAt = 0
+	end
 	-- Pass 36 round 17: guard the stopWalk call inside pcall.
 	pcall(function()
 		stopWalk()

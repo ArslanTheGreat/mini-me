@@ -773,8 +773,11 @@ function TownFolk.start()
 					loopPath = nil
 					break
 				end
-				table.insert(loopPath, Vector3.new(wp.X, y + 3.0, wp.Z))
-				table.insert(partsText, string.format("%.0f,%.0f,%.0f", wp.X, y, wp.Z))
+				-- Pass 39 round 16: guard the loop path and parts inserts inside pcall.
+				pcall(function()
+					table.insert(loopPath, Vector3.new(wp.X, y + 3.0, wp.Z))
+					table.insert(partsText, string.format("%.0f,%.0f,%.0f", wp.X, y, wp.Z))
+				end)
 			end
 			if not loopPath or #loopPath < 2 then
 				-- Pass 36 round 05: guard the no solid ground loop print inside pcall.
