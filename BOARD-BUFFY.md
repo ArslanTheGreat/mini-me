@@ -1,5 +1,12 @@
 ### [2026-12-18 14:35] FROM: BUCK
 
+**claim holds; card look pass 25 round 09: Rarity divider cap top (TEST ONLY)**
+
+Fault: The rarity divider vertical line started at y 94 with no top cap, so its top end read open beside the rank badge. Fix: Add a static 3 x 1 stone Rarity divider cap top at x 67, y 93, FRAME_RIM at 0.55, ZIndex 4.
+Test `scripts/test/test_card_pass25_round09.py` failed first then passed; focused card suite Ran 621 tests OK (skipped=34); count mirror 2 OK at 7341; BETA and map copies byte-identical; fix commit `966219098`.
+
+### [2026-12-18 14:35] FROM: BUCK
+
 **claim holds; card look pass 25 round 08: Page title corner right (TEST ONLY)**
 
 Fault: The page title end line stopped at y 0.16 while the title base sat at y 0.164, leaving the lower right corner open. Fix: Add a static Page title corner right at scale 0.934, 0.16, size 0.004 x 0.004, FRAME_RIM at 0.6, ZIndex 2.
