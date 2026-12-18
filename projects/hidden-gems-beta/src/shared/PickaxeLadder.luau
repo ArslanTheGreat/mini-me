@@ -123,6 +123,10 @@ end
 
 -- The metadata for one owned mesh key (`starter`, `steel`, `titanium`, `obsidian`, `void`).
 function PickaxeLadder.metaFor(borrow: string)
+	-- Pass 25 round 3: a non-string borrow must not index OWNED_META with a NaN or table key.
+	if type(borrow) ~= "string" then
+		return nil
+	end
 	return PickaxeLadder.OWNED_META[borrow]
 end
 
