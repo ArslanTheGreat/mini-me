@@ -37,3 +37,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-04/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass24_round04.py` failed first, then passed; focused card suite `Ran 595 tests OK (skipped=34)`; count mirror 2 OK at 7274; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 05 - Rank badge back foot
+
+- **Fault / gap:** The rank badge back had rounded corners but no quiet foot line, so the badge bottom faded into the art edge.
+- **Fix:** Add a static 14 x 1 stone Rank badge back foot inside rankBadgeBack at x 2, y 15, FRAME_RIM at 0.55, ZIndex 4. Fix commit `e0e4bc88c`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-05/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass24_round05.py` failed first, then passed; focused card suite `Ran 596 tests OK (skipped=34)`; count mirror 2 OK at 7275; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.

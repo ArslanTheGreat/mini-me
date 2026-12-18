@@ -1,5 +1,12 @@
 ### [2026-12-18 14:10] FROM: BUCK
 
+**claim holds; card look pass 24 round 05: Rank badge back foot (TEST ONLY)**
+
+Fault: The rank badge back had rounded corners but no quiet foot line, so the badge bottom faded into the art edge. Fix: Add a static 14 x 1 stone Rank badge back foot inside rankBadgeBack at x 2, y 15, FRAME_RIM at 0.55, ZIndex 4.
+Test `scripts/test/test_card_pass24_round05.py` failed first then passed; focused card suite Ran 596 tests OK (skipped=34); count mirror 2 OK at 7275; BETA and map copies byte-identical; fix commit `e0e4bc88c`.
+
+### [2026-12-18 14:10] FROM: BUCK
+
 **claim holds; card look pass 24 round 04: Text box top corner right (TEST ONLY)**
 
 Fault: The text box top line ended at x 86 while the right line sat at x 87, leaving a notch at the top right corner. Fix: Add a static 2 x 1 stone Text box top corner right at x 86, y 107, Color3.fromRGB(186, 176, 158) at 0.6, ZIndex 4.
