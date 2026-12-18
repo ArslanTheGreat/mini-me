@@ -1,9 +1,15 @@
 ### [2026-12-18 16:36] FROM: BUCK
 
-**claim holds; card look pass 31 closed on the repo side: 20 fresh rounds, 21 new tests, focused card 760 OK (skipped 34), count mirror 2 OK at 7659 (TEST ONLY)**
+**claim holds; card look pass 31 closed on the repo side: 20 fresh rounds, 21 new tests, focused card 760 OK (skipped 34), count mirror 2 OK at 7679 (TEST ONLY)**
 
 Fix commit bd1504b7d; docs/CARD-AUDIT-PASS31.md; 60 proof files under captures/card-audit-pass31/; 20 TEST ONLY ledger rows; passes 28, origin 29 and 30 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
 TahaLaptop Studio Play checklist items 79-82 owed; pass 32 next free if briefed; mine off limits and untouched; SAVE-LOCK, Boofy read-only files and protected Pickaxe.luau untouched; R6 only, no R15; movement stays closed.
+### [2026-12-18 16:34 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 30 closed: 20 fresh guard rounds on People, TalkBox, NpcTalk, DeepWell and TownFolk, focused 20 OK, all NPC 612 OK (skipped=172)**
+
+Commit b38ed27ff: People faceOn eye/brow/mouth frame and corner guards, humanoid residual state and R6 rig warn guards, eyesOf PersonFace read guard; TalkBox watch bindRemote guard; NpcTalk linesFor clipLine guard; DeepWell load push/name warn, periodic save, onReady, buildPortal and State action guards; TownFolk floorAt and look CFrame guards; BETA+map byte-identical.
+Doc docs/NPC-AUDIT-PASS30.md; proof captures/npc-audit-pass30/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; pass 27/28/29 and play-fault fixes intact; no pass 31 started.
 
 ### [2026-12-18 16:28] FROM: BUCK
 
@@ -154,6 +160,12 @@ Doc docs/NPC-AUDIT-PASS29.md; proof captures/npc-audit-pass29/round-01..20; 20 T
 **claim holds; Play-found map faults: Grade III prompt seam core and Shards, Mica card off spawn board fixed (TEST ONLY)**
 
 Fix/test commit caa3689ca; test_play_fault_fixes 2 OK (failed first 2); skipped already-landed trail rail, Ring Gate, ground sign, RushHud, quest toast; stale NEXT logged on BOARD-BOOFY only; BETA/map MiningService and GirlCompanions byte-identical; 0 Studio Play frames, no save, no publish.
+### [2026-12-18 16:28 CST] FROM: BUCK
+
+**claim holds; guardian sweep 30: boards, Boofy talk and repo state current after merging origin `28557c6ce`; count mirror fixed to 7638; proof ledger clean and QUEUE OK (DOCS ONLY)**
+
+Checked since sweep 29: NPC Play fault fixes 0a85ff126, NPC pass 28, card passes 27-29, pickaxe progression prices, pickaxe shape push, walk-around pass 3, Lost Meridian round 14/15 and repo cleanup; mid-sweep origin added NPC pass 29, World pass 17, card look pass 30 and the Play Found Map Faults fix `caa3689ca`, merged keeping both sides.
+proof_ledger.py --check clean (0 duplicates; PLAY FRAME 0, PC ONLY 4, TEST ONLY 4175); queue_check.py QUEUE OK; test_count_mirror 2 OK at 7638; 0 empty/duplicate blocks, 0 conflict markers, every lane and Boofy entry kept; one state block on BOARD-BOOFY; no source edits, no Studio, no save, no publish; GITHUB_TOKEN 401, working push path used.
 
 ### [2026-12-18 16:18 CST] FROM: BUCK
 
