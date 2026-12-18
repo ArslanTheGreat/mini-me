@@ -1,0 +1,25 @@
+{
+  "round": 8,
+  "pass": 38,
+  "label": "map pass 38",
+  "module": "Chibi",
+  "function": "Chibi.lighten",
+  "fault": "non-Color3 colour or bad amount reaches c.R and math.clamp",
+  "fix": "Return colour for non-Color3; normalise bad amount to 0.",
+  "guard": "if typeof(c) ~= \"Color3\" then",
+  "test": "scripts.test.test_map_pass38_round8",
+  "test_file": "scripts/test/test_map_pass38_round8.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 38 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "588d2f3ec",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass38/round-08/report.md"
+}
