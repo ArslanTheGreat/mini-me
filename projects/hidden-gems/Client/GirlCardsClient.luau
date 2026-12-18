@@ -920,6 +920,25 @@ detailMountRight.BackgroundTransparency = 0.7
 detailMountRight.BorderSizePixel = 0
 detailMountRight.ZIndex = 38
 detailMountRight.Parent = detailMount
+local detailMountSideFootLeft = Instance.new("Frame")
+detailMountSideFootLeft.Name = "Detail mount side foot left"
+detailMountSideFootLeft.Position = UDim2.new(0, 1, 1, -3)
+detailMountSideFootLeft.Size = UDim2.new(0, 1, 0, 1)
+detailMountSideFootLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailMountSideFootLeft.BackgroundTransparency = 0.7
+detailMountSideFootLeft.BorderSizePixel = 0
+detailMountSideFootLeft.ZIndex = 38
+detailMountSideFootLeft.Parent = detailMount
+
+local detailMountSideFootRight = Instance.new("Frame")
+detailMountSideFootRight.Name = "Detail mount side foot right"
+detailMountSideFootRight.Position = UDim2.new(1, -2, 1, -3)
+detailMountSideFootRight.Size = UDim2.new(0, 1, 0, 1)
+detailMountSideFootRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailMountSideFootRight.BackgroundTransparency = 0.7
+detailMountSideFootRight.BorderSizePixel = 0
+detailMountSideFootRight.ZIndex = 38
+detailMountSideFootRight.Parent = detailMount
 for _, bracket in ipairs({
 	{ UDim2.new(0, 0, 0, 0), UDim2.fromOffset(16, 2) },
 	{ UDim2.new(0, 0, 0, 0), UDim2.fromOffset(2, 16) },
@@ -1486,6 +1505,25 @@ cinemaMountRight.BackgroundTransparency = 0.7
 cinemaMountRight.BorderSizePixel = 0
 cinemaMountRight.ZIndex = 40
 cinemaMountRight.Parent = cinemaMount
+local cinemaMountSideFootLeft = Instance.new("Frame")
+cinemaMountSideFootLeft.Name = "Reveal mount side foot left"
+cinemaMountSideFootLeft.Position = UDim2.new(0, 2, 1, -3)
+cinemaMountSideFootLeft.Size = UDim2.new(0, 1, 0, 1)
+cinemaMountSideFootLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+cinemaMountSideFootLeft.BackgroundTransparency = 0.7
+cinemaMountSideFootLeft.BorderSizePixel = 0
+cinemaMountSideFootLeft.ZIndex = 40
+cinemaMountSideFootLeft.Parent = cinemaMount
+
+local cinemaMountSideFootRight = Instance.new("Frame")
+cinemaMountSideFootRight.Name = "Reveal mount side foot right"
+cinemaMountSideFootRight.Position = UDim2.new(1, -2, 1, -3)
+cinemaMountSideFootRight.Size = UDim2.new(0, 1, 0, 1)
+cinemaMountSideFootRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+cinemaMountSideFootRight.BackgroundTransparency = 0.7
+cinemaMountSideFootRight.BorderSizePixel = 0
+cinemaMountSideFootRight.ZIndex = 40
+cinemaMountSideFootRight.Parent = cinemaMount
 for _, bracket in ipairs({
 	{ UDim2.new(0, 0, 0, 0), UDim2.fromOffset(18, 2) },
 	{ UDim2.new(0, 0, 0, 0), UDim2.fromOffset(2, 18) },
@@ -1539,6 +1577,25 @@ cinemaNamePlate.BackgroundTransparency = 0.35
 cinemaNamePlate.BorderSizePixel = 0
 cinemaNamePlate.ZIndex = 40
 cinemaNamePlate.Parent = cinema
+local cinemaNameRailTop = Instance.new("Frame")
+cinemaNameRailTop.Name = "Reveal name plate rail top"
+cinemaNameRailTop.Position = UDim2.fromOffset(2, 2)
+cinemaNameRailTop.Size = UDim2.new(1, -4, 0, 1)
+cinemaNameRailTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+cinemaNameRailTop.BackgroundTransparency = 0.75
+cinemaNameRailTop.BorderSizePixel = 0
+cinemaNameRailTop.ZIndex = 40
+cinemaNameRailTop.Parent = cinemaNamePlate
+
+local cinemaNameRailBottom = Instance.new("Frame")
+cinemaNameRailBottom.Name = "Reveal name plate rail bottom"
+cinemaNameRailBottom.Position = UDim2.new(0, 2, 1, -3)
+cinemaNameRailBottom.Size = UDim2.new(1, -4, 0, 1)
+cinemaNameRailBottom.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+cinemaNameRailBottom.BackgroundTransparency = 0.75
+cinemaNameRailBottom.BorderSizePixel = 0
+cinemaNameRailBottom.ZIndex = 40
+cinemaNameRailBottom.Parent = cinemaNamePlate
 local cinemaNameEdge = Instance.new("Frame")
 cinemaNameEdge.Name = "Reveal name edge"
 cinemaNameEdge.Position = UDim2.new(0, 12, 1, -116)
@@ -1617,6 +1674,25 @@ cinemaLineEdgeBottom.BackgroundTransparency = 0.65
 cinemaLineEdgeBottom.BorderSizePixel = 0
 cinemaLineEdgeBottom.ZIndex = 41
 cinemaLineEdgeBottom.Parent = cinemaLinePlate
+local cinemaLineEdgeLeft = Instance.new("Frame")
+cinemaLineEdgeLeft.Name = "Reveal line edge left"
+cinemaLineEdgeLeft.Position = UDim2.fromOffset(6, 1)
+cinemaLineEdgeLeft.Size = UDim2.new(0, 1, 0, 24)
+cinemaLineEdgeLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+cinemaLineEdgeLeft.BackgroundTransparency = 0.65
+cinemaLineEdgeLeft.BorderSizePixel = 0
+cinemaLineEdgeLeft.ZIndex = 41
+cinemaLineEdgeLeft.Parent = cinemaLinePlate
+
+local cinemaLineEdgeRight = Instance.new("Frame")
+cinemaLineEdgeRight.Name = "Reveal line edge right"
+cinemaLineEdgeRight.Position = UDim2.new(1, -7, 0, 1)
+cinemaLineEdgeRight.Size = UDim2.new(0, 1, 0, 24)
+cinemaLineEdgeRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+cinemaLineEdgeRight.BackgroundTransparency = 0.65
+cinemaLineEdgeRight.BorderSizePixel = 0
+cinemaLineEdgeRight.ZIndex = 41
+cinemaLineEdgeRight.Parent = cinemaLinePlate
 
 -- Pass 126: the full-screen reveal opened by itself at spawn and read as "the HUD is gone". A card now only
 -- opens from a small chip in the bottom-right corner, and only when the player taps that chip.
@@ -1650,11 +1726,19 @@ local function placeRevealChip()
 	if w ~= w or w == math.huge or w == -math.huge then
 		w = 390
 	end
+	local px = gui.AbsolutePosition.X
+	local py = gui.AbsolutePosition.Y
+	if px ~= px or px == math.huge or px == -math.huge then
+		px = 0
+	end
+	if py ~= py or py == math.huge or py == -math.huge then
+		py = 0
+	end
 	if w > 0 and w < 390 then
 		revealChip.AnchorPoint = Vector2.new(0, 0)
 		revealChip.Position = UDim2.fromOffset(
-			HudLayout.MARGIN - gui.AbsolutePosition.X,
-			60 - gui.AbsolutePosition.Y)
+			HudLayout.MARGIN - px,
+			60 - py)
 	else
 		revealChip.AnchorPoint = Vector2.new(1, 1)
 		revealChip.Position = UDim2.new(1, -14, 1, -132)
@@ -1775,6 +1859,10 @@ playReveal = function(girlId)
 		nameW = 320
 	end
 	cinemaName.TextSize = if nameW < 300 then 20 elseif nameW < 360 then 23 else 26
+	if math.abs(nameW) == math.huge then
+		nameW = 320
+		cinemaName.TextSize = 23
+	end
 	revealChip.Visible = false
 	playerGui:SetAttribute("HG_RevealCardOpen", true)
 	cinema.Visible = true
