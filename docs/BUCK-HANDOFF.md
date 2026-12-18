@@ -2080,3 +2080,18 @@ clips 8865 to 8868 (lean into turn, knee lift, stride, planted feet, reversal) i
 ## Update 2026-12-18 - Movement audit pass 34 close (repo side, TEST ONLY)
 
 Pass 33 landed on newest main while this cycle was in progress, so pass 34 was claimed as the next free number above the highest. 20 fresh rounds in projects/hidden-gems-beta across MovePose, MoveClip, SprintStamina, StancePoseRunner, Parkour, FootIK, MoveFeel, PlayerMoves and SprintWind; fix commits 58c86248 (rounds 1-5), 12116d9a (rounds 6-10), cbb88707 (rounds 11-15) and 4f7b2c7f (rounds 16-20); doc docs/MOVEMENT-AUDIT-PASS34.md; proofs under captures/movement-audit-pass34/round-01..20. Focused pass 34 40 tests OK; movement pass suite 832 tests OK (skipped 141); baseline OK; queue OK; 20 `movement pass 34` TEST ONLY ledger rows; stale pins updated in test_movement_pass24, test_movement_pass25_round09 and test_movement_pass25_round20. Full suite 5581 tests with 7 outside-lane failures (including world pass 7 round 16 and count mirrors), Pillow missing, so `maintain.py --write` was not run. All 20 rounds are TEST ONLY, 0 Studio Play frames, no save, no publish. Real Studio Play on Master's MP4 clips 8865 to 8868 (lean into turn, knee lift, stride, planted feet, reversal) is still owed.
+
+
+## Update 2026-12-18 - Pickaxe audit pass 40 close (repo side, TEST ONLY)
+
+Pass 40 claimed and closed on newest main (pass 39 close f498e09a; no pass 40 existed): 20 fresh
+pickaxe rounds across MineLifeClient, PickaxeSwing, ToolOwn, PickaxeJuiceClient and ToolUse.
+Fix commits 6b36a7f2 (round 1), cd9c3f3e (rounds 2-10), cc66e1a4 (rounds 11-13), 46898419
+(rounds 14-15) and e8de7bd0 (rounds 16-20); doc docs/PICKAXE-AUDIT-20.md Pass 40 section; proofs
+under captures/pickaxe-audit-pass40/round-01..20 and final-check. Focused pass 40 20 OK; focused
+pickaxe 1164 OK (skipped 223); five BETA/map source pairs byte-identical; baseline OK; queue OK;
+proof ledger PLAY FRAME 0, PC ONLY 4, TEST ONLY 2767. Full suite 5902 tests with 7 outside-lane
+failures (count mirror x2, npc pass13 round16, verdant roots, world pass3 round7, world pass5
+round14, world pass6 round6); maintain --check exit 1 for the same suite, no count mirror written.
+All 20 rounds TEST ONLY, 0 Studio Play frames, no save, no publish. Real Studio Play on Master's
+clip 8860 and MP4 is still owed; R6 rows 7 and 10 stay OPEN.

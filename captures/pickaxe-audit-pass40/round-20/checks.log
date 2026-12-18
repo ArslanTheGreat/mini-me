@@ -1,0 +1,9 @@
+commit: e8de7bd0
+test: scripts/test/test_pickaxe_pass40_round20.py
+command: python3 -m unittest scripts/test/test_pickaxe_pass40_round20.py
+old source: test failed before the fix (exit 1)
+result: OK
+map_copy: byte-identical (projects/hidden-gems-beta/src/server/ToolUse.luau, projects/hidden-gems/Server/ToolUse.luau)
+studio_play_frames: 0
+save: none
+publish: none

@@ -1,0 +1,21 @@
+{
+  "pass": 40,
+  "round": 13,
+  "test_only": true,
+  "studio_play_frames": 0,
+  "commit": "cc66e1a4",
+  "title": "PickaxeSwing.r6JointOf refuses a non-Instance character",
+  "fault": "r6JointOf called character:GetDescendants on a non-Instance character.",
+  "fix": "r6JointOf returns nil when character is not an Instance.",
+  "new_in_pass_40": "pass 26 round 6 guarded playR6's character; r6JointOf was still unguarded.",
+  "sources": [
+    "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau",
+    "projects/hidden-gems/Shared/PickaxeSwing.luau"
+  ],
+  "test": "scripts/test/test_pickaxe_pass40_round13.py",
+  "focused_result": "OK",
+  "saved": false,
+  "published": false,
+  "changed_swing_pose": false,
+  "changed_hit_design": false
+}

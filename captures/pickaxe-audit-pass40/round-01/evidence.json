@@ -1,0 +1,21 @@
+{
+  "pass": 40,
+  "round": 1,
+  "test_only": true,
+  "studio_play_frames": 0,
+  "commit": "6b36a7f2",
+  "title": "MineLifeClient.bindHintCamera refuses a non-Instance CurrentCamera",
+  "fault": "bindHintCamera read workspace.CurrentCamera and called GetPropertyChangedSignal on a non-Instance value.",
+  "fix": "bindHintCamera clears a non-Instance CurrentCamera to nil before the equality check and viewport signal.",
+  "new_in_pass_40": "pass 36 round 2 guarded PickaxeJuiceClient banner camera reads; MineLifeClient's hint camera was not guarded.",
+  "sources": [
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/Client/MineLifeClient.luau"
+  ],
+  "test": "scripts/test/test_pickaxe_pass40_round01.py",
+  "focused_result": "OK",
+  "saved": false,
+  "published": false,
+  "changed_swing_pose": false,
+  "changed_hit_design": false
+}

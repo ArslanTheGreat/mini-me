@@ -1,0 +1,21 @@
+{
+  "pass": 40,
+  "round": 19,
+  "test_only": true,
+  "studio_play_frames": 0,
+  "commit": "e8de7bd0",
+  "title": "PickaxeJuiceClient.onImpact clears a non-Instance seam",
+  "fault": "onImpact called seam:GetAttribute on a seam from seamNear that was not an Instance.",
+  "fix": "onImpact clears a non-Instance seam to nil before MineStr and LastHitPoints reads.",
+  "new_in_pass_40": "pass 40 round 18 guarded state.character in impactFrameFlash; the seam value was still unguarded.",
+  "sources": [
+    "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau",
+    "projects/hidden-gems/Client/PickaxeJuiceClient.luau"
+  ],
+  "test": "scripts/test/test_pickaxe_pass40_round19.py",
+  "focused_result": "OK",
+  "saved": false,
+  "published": false,
+  "changed_swing_pose": false,
+  "changed_hit_design": false
+}

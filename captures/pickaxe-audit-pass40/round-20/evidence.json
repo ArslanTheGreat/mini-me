@@ -1,0 +1,21 @@
+{
+  "pass": 40,
+  "round": 20,
+  "test_only": true,
+  "studio_play_frames": 0,
+  "commit": "e8de7bd0",
+  "title": "ToolUse.onUse refuses a non-Instance player",
+  "fault": "onUse read player.Name on a non-Instance player before any guard.",
+  "fix": "onUse returns early when player is not an Instance.",
+  "new_in_pass_40": "pass 39 round 12 guarded onUse's character; the player itself was still unguarded.",
+  "sources": [
+    "projects/hidden-gems-beta/src/server/ToolUse.luau",
+    "projects/hidden-gems/Server/ToolUse.luau"
+  ],
+  "test": "scripts/test/test_pickaxe_pass40_round20.py",
+  "focused_result": "OK",
+  "saved": false,
+  "published": false,
+  "changed_swing_pose": false,
+  "changed_hit_design": false
+}
