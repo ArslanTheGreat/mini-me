@@ -777,8 +777,8 @@ function PickaxeJuice.pitch(): number
 end
 
 -- The hit points one blow takes off a seam, read from the rule the server already runs: one hit, plus one
--- more when the pick is tier 2 or better and the third hit lands. This is a read of the server's own rule,
--- not a second roll, and it is why the floating number is 1 or 2 and never a random value.
+-- more on a heavy blow from tier 2 up, and every tier pair above Stone takes more per blow. This is a read of
+-- the server's own rule, not a second roll, and it is why the floating number is 1 or 2 and never random.
 function PickaxeJuice.hitPoints(pick, hits): number
 	-- Pass 29 round 3: a non-number, non-string pick or hit count must not be passed to tonumber.
 	if type(pick) ~= "number" and type(pick) ~= "string" then
@@ -800,6 +800,13 @@ function PickaxeJuice.hitPoints(pick, hits): number
 	p = math.floor(p)
 	h = math.floor(h)
 	if p >= 2 and h > 0 and h % 3 == 0 then
+		return 2
+	end
+	-- Pickaxe progression: tier 3+ hits heavier on every blow; Stone lands its heavy blow after the first hit.
+	if p >= 3 and h > 0 then
+		return 2
+	end
+	if p >= 2 and h > 0 and h ~= 1 then
 		return 2
 	end
 	return 1

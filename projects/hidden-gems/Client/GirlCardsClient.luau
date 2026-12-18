@@ -221,6 +221,15 @@ local function drawEdge()
 		edgeMountTop.BorderSizePixel = 0
 		edgeMountTop.ZIndex = 1
 		edgeMountTop.Parent = edgeMount
+		local edgeMountLip = Instance.new("Frame")
+		edgeMountLip.Name = "Edge mount lip"
+		edgeMountLip.Position = UDim2.fromOffset(2, 0)
+		edgeMountLip.Size = UDim2.new(1, -4, 0, 2)
+		edgeMountLip.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+		edgeMountLip.BackgroundTransparency = 0.45
+		edgeMountLip.BorderSizePixel = 0
+		edgeMountLip.ZIndex = 1
+		edgeMountLip.Parent = edgeMount
 		local edgeMountBase = Instance.new("Frame")
 		edgeMountBase.Name = "Edge mount base"
 		edgeMountBase.Position = UDim2.new(0, 2, 1, -2)
@@ -230,6 +239,15 @@ local function drawEdge()
 		edgeMountBase.BorderSizePixel = 0
 		edgeMountBase.ZIndex = 1
 		edgeMountBase.Parent = edgeMount
+		local edgeMountFoot = Instance.new("Frame")
+		edgeMountFoot.Name = "Edge mount foot"
+		edgeMountFoot.Position = UDim2.new(0, 2, 1, -2)
+		edgeMountFoot.Size = UDim2.new(1, -4, 0, 2)
+		edgeMountFoot.BackgroundColor3 = Color3.fromRGB(23, 19, 16)
+		edgeMountFoot.BackgroundTransparency = 0.15
+		edgeMountFoot.BorderSizePixel = 0
+		edgeMountFoot.ZIndex = 1
+		edgeMountFoot.Parent = edgeMount
 		local inner = Instance.new("Frame")
 		inner.Size = UDim2.fromScale(1, 1)
 		inner.BackgroundTransparency = 1
@@ -242,6 +260,9 @@ local function drawEdge()
 		button.AutoButtonColor = false
 		button.Parent = slot
 		button.Activated:Connect(function()
+			if not (type(girl.id) == "string" or (type(girl.id) == "number" and girl.id == girl.id and girl.id ~= math.huge and girl.id ~= -math.huge)) then
+				return
+			end
 			local list = table.clone(type(state.party) == "table" and state.party or {})
 			local mine = table.find(list, girl.id)
 			if mine then
@@ -633,6 +654,24 @@ detailTopBand.BackgroundTransparency = 0.45
 detailTopBand.BorderSizePixel = 0
 detailTopBand.ZIndex = 39
 detailTopBand.Parent = detailPanel
+local detailSideLeft = Instance.new("Frame")
+detailSideLeft.Name = "Detail side left"
+detailSideLeft.Position = UDim2.fromOffset(2, DETAIL_HEADER_H + 4)
+detailSideLeft.Size = UDim2.new(0, 1, 1, -(DETAIL_HEADER_H + 8))
+detailSideLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailSideLeft.BackgroundTransparency = 0.7
+detailSideLeft.BorderSizePixel = 0
+detailSideLeft.ZIndex = 38
+detailSideLeft.Parent = detailPanel
+local detailSideRight = Instance.new("Frame")
+detailSideRight.Name = "Detail side right"
+detailSideRight.Position = UDim2.new(1, -3, 0, DETAIL_HEADER_H + 4)
+detailSideRight.Size = UDim2.new(0, 1, 1, -(DETAIL_HEADER_H + 8))
+detailSideRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailSideRight.BackgroundTransparency = 0.7
+detailSideRight.BorderSizePixel = 0
+detailSideRight.ZIndex = 38
+detailSideRight.Parent = detailPanel
 
 local detailTitle = Instance.new("TextLabel")
 detailTitle.Name = "Detail title"
@@ -883,6 +922,13 @@ openDetail = function(target)
 	end
 	local row = CardArt.byId[girl.id] or girl
 	if type(row) ~= "table" then
+		detailGirlId = nil
+		if detailTitle ~= nil then
+			detailTitle.Text = "CARD"
+		end
+		if detail then
+			detail.Visible = false
+		end
 		return
 	end
 	detailGirlId = girl.id
@@ -1166,6 +1212,9 @@ function drawPageNow()
 					button.AutoButtonColor = false
 					button.Parent = slot
 					button.Activated:Connect(function()
+						if not (type(girl.id) == "string" or (type(girl.id) == "number" and girl.id == girl.id and girl.id ~= math.huge and girl.id ~= -math.huge)) then
+							return
+						end
 						local list = { girl.id }
 						local party = type(state.party) == "table" and state.party or {}
 						for _, id in ipairs(party) do
@@ -1250,6 +1299,16 @@ cinemaMountBase.BackgroundTransparency = 0.55
 cinemaMountBase.BorderSizePixel = 0
 cinemaMountBase.ZIndex = 40
 cinemaMountBase.Parent = cinemaMount
+local cinemaFootBand = Instance.new("Frame")
+cinemaFootBand.Name = "Reveal foot band"
+cinemaFootBand.AnchorPoint = Vector2.new(0.5, 1)
+cinemaFootBand.Position = UDim2.new(0.5, 0, 1, -2)
+cinemaFootBand.Size = UDim2.new(1, -4, 0, 2)
+cinemaFootBand.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+cinemaFootBand.BackgroundTransparency = 0.45
+cinemaFootBand.BorderSizePixel = 0
+cinemaFootBand.ZIndex = 40
+cinemaFootBand.Parent = cinemaMount
 local cinemaMountLeft = Instance.new("Frame")
 cinemaMountLeft.Name = "Reveal mount left"
 cinemaMountLeft.Position = UDim2.new(0, 2, 0, 2)
@@ -1321,6 +1380,15 @@ cinemaNamePlate.BackgroundTransparency = 0.35
 cinemaNamePlate.BorderSizePixel = 0
 cinemaNamePlate.ZIndex = 40
 cinemaNamePlate.Parent = cinema
+local cinemaNameEdge = Instance.new("Frame")
+cinemaNameEdge.Name = "Reveal name edge"
+cinemaNameEdge.Position = UDim2.new(0, 12, 1, -116)
+cinemaNameEdge.Size = UDim2.new(0, 2, 0, 78)
+cinemaNameEdge.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+cinemaNameEdge.BackgroundTransparency = 0.45
+cinemaNameEdge.BorderSizePixel = 0
+cinemaNameEdge.ZIndex = 41
+cinemaNameEdge.Parent = cinema
 
 local cinemaLine = Instance.new("TextLabel")
 cinemaLine.BackgroundTransparency = 1
@@ -1430,7 +1498,8 @@ local function announceCard(girlId)
 	-- Round 16: narrow phones use a 34 px chip in the gap between the wallet bar and ultimate bar.
 	revealChip.Size = UDim2.fromOffset(chipW, if chipViewW < 390 then 34 else 42)
 	revealChip.Visible = not cinema.Visible
-	print("[Cards] " .. tostring(girlId) .. " ready, chip in the corner, nothing opened over the player")
+	local printId = string.gsub(tostring(girlId), "%c+", " ")
+	print("[Cards] " .. printId .. " ready, chip in the corner, nothing opened over the player")
 end
 
 local cinemaToken = 0
@@ -1563,7 +1632,7 @@ function refreshAllNow()
 	refreshCompanion()
 	drawEdge()
 	drawPageNow()
-	if detail and detail.Visible and detailGirlId ~= nil then
+	if detail and detail.Visible and detailGirlId ~= nil and (type(detailGirlId) == "string" or (type(detailGirlId) == "number" and detailGirlId == detailGirlId and detailGirlId ~= math.huge and detailGirlId ~= -math.huge)) then
 		openDetail(detailGirlId)
 	end
 end
@@ -1611,6 +1680,9 @@ _G.HG_openCards = togglePage
 UserInputService.InputBegan:Connect(function(input, processed)
 	if processed or UserInputService:GetFocusedTextBox() ~= nil then
 		return
+	end
+	if input.KeyCode == Enum.KeyCode.Escape then
+		detailGirlId = nil
 	end
 	if input.KeyCode == Enum.KeyCode.Escape and detail and detail.Visible then
 		detail.Visible = false
