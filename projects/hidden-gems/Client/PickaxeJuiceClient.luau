@@ -958,6 +958,12 @@ local function profileNow()
 	return Juice.profile(pickNow())
 end
 
+-- Pickaxe feel pass 65 round 01: dark flat Slate tiers keep a small tier hint after the pass 64 calm mixes.
+local function isDarkTier(): boolean
+	local key = profileNow().key
+	return key == "obsidian" or key == "uranium"
+end
+
 -- ---------------------------------------------------------------- the hit
 
 local function slash(at: Vector3, colour: Color3)
@@ -2512,6 +2518,9 @@ local function impactStar(at: Vector3, colour: Color3, oreHit: boolean)
 			-- Pickaxe feel pass 59 round 09: the star flash core mixes toward white so it pops off dark rock.
 			local starCore = math.clamp(finiteNumber(CONFIG.impactStarCore, 0.16), 0, 0.5)
 			bar.Color = bar.Color:Lerp(Color3.fromRGB(255, 255, 255), starCore)
+			-- Pickaxe feel pass 65 round 09: the star picks up a small held tier hint so it reads with the tier.
+			local starTierTint = math.clamp(finiteNumber(CONFIG.impactStarTierTint, 0.04), 0, 0.2)
+			bar.Color = bar.Color:Lerp(profileNow().glow, starTierTint)
 			bar.Transparency = 0.05
 			local tween = TweenService:Create(bar, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 				Size = Vector3.new(size * 1.7, width * 0.35, 0.02),
@@ -2582,6 +2591,9 @@ local function impactDust(at: Vector3, colour: Color3)
 	-- Pickaxe feel pass 64 round 10: plain impact dust returns a little toward base rock dust so it stays neutral on coloured tiers.
 	local dustCalm = math.clamp(finiteNumber(CONFIG.impactDustCalm, 0.03), 0, 0.2)
 	safeColour = safeColour:Lerp(dustColour, dustCalm)
+	-- Pickaxe feel pass 65 round 12: plain impact dust picks up a small held tier hint so it matches the other hit cues.
+	local dustTierTint = math.clamp(finiteNumber(CONFIG.impactDustTierTint, 0.03), 0, 0.2)
+	safeColour = safeColour:Lerp(profileNow().glow, dustTierTint)
 	for i = 1, count do
 		local slot = made.dust[i]
 		if type(slot) == "table" and slot.part and slot.part.Parent then
@@ -2711,6 +2723,9 @@ local function impactCrack(at: Vector3, colour: Color3, oreHit: boolean)
 		end
 		crackColour = crackColour:Lerp(Color3.fromRGB(255, 214, 120), math.clamp(oreWarm, 0, 1))
 	end
+	-- Pickaxe feel pass 65 round 11: the crack picks up a small held tier hint after the ore warm, so it reads with the tier.
+	local crackTierTint = math.clamp(finiteNumber(CONFIG.impactCrackTierTint, 0.03), 0, 0.2)
+	crackColour = crackColour:Lerp(profileNow().glow, crackTierTint)
 	if breakingHit then
 		-- Pickaxe feel pass 57 round 12: the breaking blow pops the crack larger.
 		local breakScale = math.clamp(finiteNumber(CONFIG.breakImpactScale, 1.25), 1, 1.6)
@@ -2860,6 +2875,9 @@ local function impactRing(at: Vector3, colour: Color3, oreHit: boolean)
 	-- Pickaxe feel pass 59 round 10: the shockwave ring mixes toward white so it reads clean on dark rock.
 	local ringWhite = math.clamp(finiteNumber(CONFIG.impactRingWhite, 0.10), 0, 0.4)
 	ringColour = ringColour:Lerp(Color3.fromRGB(255, 255, 255), ringWhite)
+	-- Pickaxe feel pass 65 round 10: the ring picks up a small held tier hint so it reads with the tier.
+	local ringTierTint = math.clamp(finiteNumber(CONFIG.impactRingTierTint, 0.04), 0, 0.2)
+	ringColour = ringColour:Lerp(profileNow().glow, ringTierTint)
 	slot.token += 1
 	local token = slot.token
 	if slot.tween then
@@ -2982,6 +3000,11 @@ local function weakSpot(at: Vector3, colour: Color3, seam, breakingHit: boolean)
 	-- Pickaxe feel pass 64 round 01: calm the tier mix a little toward warm off-white so obsidian is not too purple and uranium not too grey.
 	local tierCalm = math.clamp(finiteNumber(CONFIG.weakSpotTierCalm, 0.06), 0, 0.2)
 	spotColour = spotColour:Lerp(Color3.fromRGB(255, 244, 226), tierCalm)
+	-- Pickaxe feel pass 65 round 02: dark tiers add back a small tier hint so the weak spot reads on obsidian and uranium, not plain white or grey.
+	if isDarkTier() then
+		local darkHint = math.clamp(finiteNumber(CONFIG.weakSpotDarkHint, 0.06), 0, 0.2)
+		spotColour = spotColour:Lerp(profileNow().glow, darkHint)
+	end
 	part.Size = Vector3.new(size * 0.65 * grow, size * 0.65 * grow, size * 0.65 * grow)
 	part.CFrame = CFrame.new(at + offset)
 	part.Color = spotColour
@@ -2996,6 +3019,12 @@ local function weakSpot(at: Vector3, colour: Color3, seam, breakingHit: boolean)
 	-- Pickaxe feel pass 64 round 12: cap total weak spot life so it finishes before the fastest next swing.
 	local spotMaxLife = math.clamp(finiteNumber(CONFIG.weakSpotMaxLife, 0.62), 0.2, 1.2)
 	holdDelay = math.min(holdDelay, math.max(0, spotMaxLife - seconds))
+	-- Pickaxe feel pass 65 round 07: leave extra gap before the fastest 0.703 s swing so the weak spot clears in time.
+	local gapMargin = math.clamp(finiteNumber(CONFIG.weakSpotGapMargin, 0.03), 0, 0.15)
+	holdDelay = math.min(holdDelay, math.max(0, spotMaxLife - seconds - gapMargin))
+	-- Pickaxe feel pass 65 round 08: keep a short minimum beat so the capped weak spot still reads.
+	local spotBeat = math.clamp(finiteNumber(CONFIG.weakSpotBeatMin, 0.03), 0, 0.1)
+	holdDelay = math.max(holdDelay, math.min(spotBeat, math.max(0, spotMaxLife - seconds - gapMargin)))
 	slot.tween = TweenService:Create(part, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, false, holdDelay), {
 		Size = Vector3.new(size * 1.35 * grow, size * 1.35 * grow, size * 1.35 * grow),
 		Transparency = 1,
@@ -3073,6 +3102,11 @@ local function breakDust(at: Vector3, colour: Color3)
 		local seamCalm = math.clamp(finiteNumber(CONFIG.seamBreakDustCalm, 0.04), 0, 0.2)
 		dustColour = dustColour:Lerp(Color3.fromRGB(150, 138, 122), seamCalm)
 	end
+	-- Pickaxe feel pass 65 round 04: dark tiers add back a small tier hint so break dust reads on obsidian and uranium.
+	if isDarkTier() then
+		local darkHint = math.clamp(finiteNumber(CONFIG.breakDustDarkHint, 0.03), 0, 0.2)
+		dustColour = dustColour:Lerp(profileNow().glow, darkHint)
+	end
 	-- Pickaxe feel pass 63 round 12: the break puff holds a moment before it drifts and fades.
 	local hold = math.clamp(finiteNumber(CONFIG.breakDustHold, 0.08), 0, 0.2)
 	local holdDelay = seconds * hold
@@ -3080,6 +3114,9 @@ local function breakDust(at: Vector3, colour: Color3)
 	local dustHoldMax = math.clamp(finiteNumber(CONFIG.breakDustHoldMax, 0.05), 0, 0.2)
 	hold = math.min(hold, dustHoldMax)
 	holdDelay = seconds * hold
+	-- Pickaxe feel pass 65 round 06: a short beat floor keeps the capped break dust hold readable without smearing a fast swing.
+	local dustBeat = math.clamp(finiteNumber(CONFIG.breakDustBeat, 0.03), 0, 0.08)
+	holdDelay = math.max(holdDelay, math.min(dustBeat, seconds * 0.1))
 	for i = 1, count do
 		local slot = made.breakDust[i]
 		if type(slot) == "table" and slot.part and slot.part.Parent then
@@ -3174,6 +3211,11 @@ local function breakShade(at: Vector3)
 	-- Pickaxe feel pass 64 round 02: calm the shade tier mix toward dark neutral so obsidian is not too purple and uranium not too grey.
 	local shadeCalm = math.clamp(finiteNumber(CONFIG.breakShadeTierCalm, 0.08), 0, 0.2)
 	shadeColour = shadeColour:Lerp(Color3.fromRGB(54, 46, 38), shadeCalm)
+	-- Pickaxe feel pass 65 round 03: dark tiers add back a small tier hint so the break shade reads on obsidian and uranium.
+	if isDarkTier() then
+		local darkHint = math.clamp(finiteNumber(CONFIG.breakShadeDarkHint, 0.05), 0, 0.2)
+		shadeColour = shadeColour:Lerp(profileNow().glow, darkHint)
+	end
 	-- Pickaxe feel pass 63 round 05: the ore break shade warms a little toward gold while impactOreHit is set.
 	if state.impactOreHit == true then
 		local oreWarm = math.clamp(finiteNumber(CONFIG.oreBreakShadeWarm, 0.10), 0, 0.3)
@@ -3189,6 +3231,9 @@ local function breakShade(at: Vector3)
 	local shadeHoldMax = math.clamp(finiteNumber(CONFIG.breakShadeHoldMax, 0.02), 0, 0.2)
 	hold = math.min(hold, shadeHoldMax)
 	holdDelay = seconds * hold
+	-- Pickaxe feel pass 65 round 05: a short beat floor keeps the capped shade hold readable without smearing a fast swing.
+	local shadeBeat = math.clamp(finiteNumber(CONFIG.breakShadeBeat, 0.02), 0, 0.08)
+	holdDelay = math.max(holdDelay, math.min(shadeBeat, seconds * 0.25))
 	part.Size = Vector3.new(width, height, 0.02)
 	part.CFrame = CFrame.lookAt(at, at + look)
 	-- Pickaxe feel pass 61 round 12: the shade sinks a touch as it collapses so it reads grounded.
@@ -3573,5 +3618,6 @@ print("[Juice] feel pass 61 ready: shoulder rest tilt/bend/nod/back/side, slash 
 print("[Juice] feel pass 62 ready: separate break dust pool, break dust tint/warm/white, shade edge/tier, weak spot white/tier/hold, slash rim/lead white")
 print("[Juice] feel pass 63 ready: weak spot tier boost/edge white, shade tier boost/ore warm/hold, break dust tier tint/hold, ore flag full flash, impact dust warm/white, slash tail white")
 print("[Juice] feel pass 64 ready: tier calm mixes, hold caps and weak spot life cap, ore flag cleared on hit start and tool swap, seam dust calm, ore dust calm")
+print("[Juice] feel pass 65 ready: dark tier hint restored on obsidian and uranium, short hold beats read, weak spot clears before fast swing, star ring crack and impact dust carry tier hint")
 
 return "PickaxeJuiceClient ready"
