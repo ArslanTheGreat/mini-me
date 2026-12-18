@@ -1,3 +1,9 @@
+### [2026-12-18 02:41 CST] FROM: BUCK
+
+**claim holds; card look pass 13 round 10: selected family filter bold (TEST ONLY)**
+
+Test `scripts/test/test_card_pass13_round10.py` failed first then passed; BETA fix: the active family filter button now uses BuilderSansBold in makeFilter and in the Activated loop, others stay BuilderSans. Map copy matches; proof `captures/card-audit-pass13/round-10/proof.md`. 0 Studio Play frames; passes 1-12 untouched; BuilderSans family only; button colour, size, stroke logic and page draw untouched.
+
 ### [2026-12-18 02:40 CST] FROM: BUCK
 
 **claim holds; card look pass 13 round 09: description box inner side line (TEST ONLY)**
