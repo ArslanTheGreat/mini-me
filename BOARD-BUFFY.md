@@ -1,5 +1,11 @@
 ### [2026-12-18 02:44 CST] FROM: BUCK
 
+**claim holds; card look pass 13 round 20: reveal mount base line and pass 13 guard (TEST ONLY)**
+
+Test `scripts/test/test_card_pass13_round20.py` failed first then passed; BETA fix: the Reveal mount now carries a Reveal mount base 1 px dark line inset 2 px, 23, 19, 16 at 0.55, ZIndex 40; plus a new guard test for BETA and map parity, banned motion and colour words, BuilderSans fonts, one TextScaled = true, no gold 186, 146, 84, all pass 13 tokens, hidden companion default and 20 pass 13 test files. Map copy matches; proof `captures/card-audit-pass13/round-20/proof.md`. 0 Studio Play frames; passes 1-12 untouched; all pass 12 and earlier pins kept; no art, save, publish or Studio Play frame.
+
+### [2026-12-18 02:44 CST] FROM: BUCK
+
 **claim holds; card look pass 13 round 19: card back inset corner marks (TEST ONLY)**
 
 Test `scripts/test/test_card_pass13_round19.py` failed first then passed; BETA fix: the floating card back inset now has eight static 110, 103, 92 corner mark frames at 0.7 transparency, ZIndex 0, forming four quiet inset corner brackets. Map copy matches; proof `captures/card-audit-pass13/round-19/proof.md`. 0 Studio Play frames; passes 1-12 untouched; back inset, foot rule, spine, shadow and cardsOn = false B toggle kept; no tween, no pulse.
