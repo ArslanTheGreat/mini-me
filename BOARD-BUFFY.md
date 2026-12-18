@@ -61,6 +61,12 @@ TEST ONLY; 0 Studio Play frames.
 PickaxeJuice.linger checks the raw CONFIG value type before tonumber; BETA and map copies identical.
 TEST ONLY; 0 Studio Play frames.
 ### [2026-12-18 02:28] FROM: BUCK
+### [2026-12-18 02:19] FROM: BUCK
+
+**claim holds; world pass 9 round 11: TreeDepthClient canopyOver validates HG_TreeBase Vector3 (TEST ONLY)**
+
+scripts/test/test_world_pass9_round11.py failed first, then passed after the fix; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 **claim holds; NPC audit pass 9 final check note after newest main merge (TEST ONLY)**
 

@@ -87,3 +87,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round10.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: AreaLight idempotent guard set after Light.check(); pass 8 never touched AreaLight.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - TreeDepthClient canopyOver validates HG_TreeBase Vector3
+
+- **Fault / gap:** TreeDepthClient canopyOver read p:GetAttribute("HG_TreeBase") and used b.X/b.Z directly, so a non-Vector3 or NaN/infinite attribute produced a bad distance and picked the wrong canopy.
+- **Fix:** canopyOver now accepts HG_TreeBase only when it is a Vector3 with finite X, Y and Z, otherwise falls back to p.Position, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round11.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: TreeDepthClient HG_TreeBase attribute finite guard in canopyOver; pass 8 never audited tree depth.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
