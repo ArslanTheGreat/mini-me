@@ -134,6 +134,10 @@ end
 PickaxeJuice.ORDER = PickaxeLadder.order()
 
 function PickaxeJuice.on(name: string): boolean
+	-- Pass 25 round 2: a non-string name must not index CONFIG with a NaN or table key.
+	if type(name) ~= "string" then
+		return false
+	end
 	if not PickaxeJuice.CONFIG.enabled then
 		return false
 	end
