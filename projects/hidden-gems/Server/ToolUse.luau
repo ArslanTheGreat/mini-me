@@ -58,7 +58,17 @@ end
 -- what each tool does, for the sending player only
 local JOBS = {
 	sack = function(player, _tool)
-		player:SetAttribute("Haul", (tonumber(player:GetAttribute("Haul")) or 0) + 1)
+		-- Pass 30 round 04: a non-number, NaN or infinite Haul must not error or poison the haul.
+		local rawHaul = player:GetAttribute("Haul")
+		if type(rawHaul) ~= "number" and type(rawHaul) ~= "string" then
+			rawHaul = 0
+		end
+		local haul = tonumber(rawHaul)
+		if not haul or haul ~= haul or math.abs(haul) == math.huge or haul < 0 then
+			haul = 0
+		end
+		haul = math.floor(haul)
+		player:SetAttribute("Haul", haul + 1)
 		print(string.format("[ToolUse] %s sack hauls, Haul now %d", player.Name, player:GetAttribute("Haul")))
 		return true
 	end,

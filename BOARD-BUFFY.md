@@ -1,5 +1,12 @@
 ### [2026-12-18 02:07] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 30 round 4: ToolUse sack Haul sanitize**
+
+ToolUse sack job refuses non-number Haul and clamps NaN or infinite to 0 before increment (TEST ONLY).
+Test pass30 round04 failed first, passes now; map copy synced; 0 Studio Play frames.
+
+### [2026-12-18 02:07] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 30 rounds 2-3: PickaxeSwing detach and stop non-Instance guards**
 
 PickaxeSwing.detach and stop refuse non-Instance characters before anchor and active table writes (TEST ONLY).
