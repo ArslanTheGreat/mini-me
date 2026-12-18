@@ -1,5 +1,12 @@
 ### [2026-12-18 02:07] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 30 rounds 5 and 10-16, 19: PickaxeJuice non-number guards**
+
+PickaxeJuice hitStreakHot/Bar/Pitch/Afterglow/Warm/Span, pitch bounds, hitHot channel and trailWindow FPS guard non-number inputs (TEST ONLY).
+Tests pass30 round05,10-16,19 failed first, pass now; map copy synced; 0 Studio Play frames.
+
+### [2026-12-18 02:07] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 30 rounds 6-9: Mining roll, tier and grade non-number guards**
 
 Mining safeRoll, coreRoll, oddsOneIn and gradeName refuse non-number, non-string inputs before tonumber (TEST ONLY).

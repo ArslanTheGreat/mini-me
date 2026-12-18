@@ -221,6 +221,10 @@ function PickaxeJuice.hitHot(stage): Color3
 	local row = PickaxeJuice.swingFeel(stage)
 	local c = if type(row) == "table" then row.hot else nil
 	local function channel(v, fallback)
+		-- Pass 30 round 15: a non-number, non-string channel must not be passed to tonumber.
+		if type(v) ~= "number" and type(v) ~= "string" then
+			return fallback
+		end
 		local n = tonumber(v)
 		if not n or n ~= n or n == math.huge or n == -math.huge then
 			return fallback
@@ -254,6 +258,13 @@ function PickaxeJuice.hitStreakReach(streak, base): number
 end
 
 function PickaxeJuice.hitStreakBar(streak, width): number
+	-- Pass 30 round 10: non-number, non-string streak or width must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
+	if type(width) ~= "number" and type(width) ~= "string" then
+		width = 0.72
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -267,6 +278,10 @@ function PickaxeJuice.hitStreakBar(streak, width): number
 end
 
 function PickaxeJuice.hitStreakPitch(streak): number
+	-- Pass 30 round 11: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -276,6 +291,10 @@ function PickaxeJuice.hitStreakPitch(streak): number
 end
 
 function PickaxeJuice.hitStreakAfterglow(streak): number
+	-- Pass 30 round 12: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -285,6 +304,10 @@ function PickaxeJuice.hitStreakAfterglow(streak): number
 end
 
 function PickaxeJuice.hitStreakWarm(streak): number
+	-- Pass 30 round 13: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -312,6 +335,10 @@ function PickaxeJuice.hitStreakGlow(streak): number
 end
 
 function PickaxeJuice.hitStreakHot(streak): number
+	-- Pass 30 round 05: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -339,6 +366,10 @@ function PickaxeJuice.hitStreakVolume(streak): number
 end
 
 function PickaxeJuice.hitStreakSpan(streak): number
+	-- Pass 30 round 19: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -514,6 +545,10 @@ end
 -- The trail runs the clip's own strike window: frame 0 through the last follow-through frame, so a
 -- retimed clip moves this window with it and no hard-coded offset goes stale.
 function PickaxeJuice.trailWindow(): (number, number)
+	-- Pass 30 round 16: a non-number, non-string clip FPS must not be passed to tonumber.
+	if type(PickaxeClip.FPS) ~= "number" and type(PickaxeClip.FPS) ~= "string" then
+		PickaxeClip.FPS = 30
+	end
 	-- Pass 19 round 9: a non-finite or non-positive clip FPS must not poison the trail window.
 	local fps = tonumber(PickaxeClip.FPS) or 30
 	if fps ~= fps or fps <= 0 or math.abs(fps) == math.huge then
@@ -526,6 +561,15 @@ end
 -- the pitch of one hit, a small spread around 1
 function PickaxeJuice.pitch(): number
 	local c = PickaxeJuice.CONFIG
+	-- Pass 30 round 14: non-number, non-string pitch bounds must not be passed to tonumber.
+	local rawLow, rawHigh = c.soundPitchLow, c.soundPitchHigh
+	if type(rawLow) ~= "number" and type(rawLow) ~= "string" then
+		rawLow = nil
+	end
+	if type(rawHigh) ~= "number" and type(rawHigh) ~= "string" then
+		rawHigh = nil
+	end
+	c = { soundPitchLow = rawLow, soundPitchHigh = rawHigh }
 	-- Pass 19 round 7: a non-finite or inverted pitch spread must fall back before the roll.
 	local low = tonumber(c.soundPitchLow)
 	local high = tonumber(c.soundPitchHigh)
