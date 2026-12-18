@@ -153,7 +153,14 @@ local function blinkEyes(entry)
 	local cycle = (clock + phase * 0.7) % 8.8
 	local shut = (cycle > 4.05 and cycle < 4.2) or cycle > 8.7
 	for _, eye in ipairs(eyes) do
-		if eye.frame and eye.frame.Parent then
+		-- Pass 22 round 10: guard the eye frame Parent read inside pcall.
+		local okEye, alive = pcall(function()
+			if eye.frame and eye.frame.Parent then
+				return true
+			end
+			return false
+		end)
+		if okEye and alive then
 			-- Pass 13 round 4: a corrupt eye width or height falls back to the default size.
 			local w = finite(eye.width) and eye.width or 0.1
 			local h = finite(eye.height) and eye.height or 0.14
