@@ -1,8 +1,9 @@
-"""Pass 14 round 4: v794 GaleWind.stop clears the visual timer and active flag only.
+"""Pass 14 round 4: GaleWind.stop clears the visual timer, active flag and every Gale attribute.
 
 Master made v794 movement the new baseline on 2026-12-17; later pass 17-23 movement file changes are
-superseded. In v794 `stop()` clears `HG_GaleVisualUntil` and `HG_GaleWindActive`; it does not reset
-`HG_GaleAirJump`, `HG_GaleWindSeconds` or `HG_GaleWindParts`.
+superseded. In v794 `stop()` cleared `HG_GaleVisualUntil` and `HG_GaleWindActive` and did not reset
+`HG_GaleAirJump`, `HG_GaleWindSeconds` or `HG_GaleWindParts`. Pass 25 round 14 (fix commit f3c774bd)
+clears all five attributes to 0.
 """
 
 from __future__ import annotations
@@ -22,7 +23,9 @@ class MapPass14Round4(unittest.TestCase):
     def test_stop_clears_visual_until_and_active(self) -> None:
         self.assertIn('player:SetAttribute("HG_GaleVisualUntil", 0)', self.stop)
         self.assertIn('player:SetAttribute("HG_GaleWindActive", false)', self.stop)
-        self.assertNotIn("HG_GaleAirJump", self.stop)
+        self.assertIn('player:SetAttribute("HG_GaleAirJump", 0)', self.stop)
+        self.assertIn('player:SetAttribute("HG_GaleWindSeconds", 0)', self.stop)
+        self.assertIn('player:SetAttribute("HG_GaleWindParts", 0)', self.stop)
 
     def test_active_false_follows_visual_clear(self) -> None:
         self.assertIn('player:SetAttribute("HG_GaleVisualUntil", 0)', self.stop)
@@ -36,12 +39,16 @@ class MapPass14Round4(unittest.TestCase):
         def stop() -> None:
             attrs["HG_GaleVisualUntil"] = 0
             attrs["HG_GaleWindActive"] = False
+            attrs["HG_GaleWindSeconds"] = 0
+            attrs["HG_GaleAirJump"] = 0
+            attrs["HG_GaleWindParts"] = 0
 
         stop()
         self.assertFalse(attrs["HG_GaleWindActive"])
         self.assertEqual(0, attrs["HG_GaleVisualUntil"])
-        self.assertEqual(1, attrs["HG_GaleAirJump"])
-        self.assertEqual(6.0, attrs["HG_GaleWindSeconds"])
+        self.assertEqual(0, attrs["HG_GaleAirJump"])
+        self.assertEqual(0, attrs["HG_GaleWindSeconds"])
+        self.assertEqual(0, attrs["HG_GaleWindParts"])
 
 
 if __name__ == "__main__":

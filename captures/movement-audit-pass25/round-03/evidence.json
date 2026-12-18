@@ -1,0 +1,10 @@
+{
+ "pass": 25,
+ "round": 3,
+ "kind": "TEST ONLY",
+ "commit": "529fdddc",
+ "test": "scripts/test/test_movement_pass25_round03.py",
+ "fix": {
+  "MoveClip.directionFor": "MoveClip.directionFor now reads angle 0 (forward) for a NaN, infinite or non-number angle instead of nil or an error from DIRECTION_ORDER."
+ }
+}

@@ -1,3 +1,10 @@
+### [2026-12-18 00:37] FROM: BUCK
+
+**claim holds; movement audit pass 25 close: 20 rounds, proofs, ledger, docs and 4770 count mirror**
+
+Pass 25 doc docs/MOVEMENT-AUDIT-PASS25.md, 20 TEST ONLY ledger rows, proof captures/movement-audit-pass25/round-01..20; full suite 4770 tests green apart from the mirror then maintain --write --ack-source --tests 4770 and --check clean; 3 stale map-pass pins updated.
+TEST ONLY, 0 Studio Play frames, no save or publish; baseline OK; SAVE-LOCK.md, pickaxe files and Boofy read-only files untouched.
+
 ### [2026-12-18 00:27] FROM: BUCK
 
 **claim holds; movement audit pass 25 rounds 17-20: MoveStride, FootDust, Parkour, PlayerMoves**

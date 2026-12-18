@@ -1,0 +1,10 @@
+{
+ "pass": 25,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "529fdddc",
+ "test": "scripts/test/test_movement_pass25_round14.py",
+ "fix": {
+  "GaleWind.stop": "GaleWind.stop now also clears HG_GaleWindSeconds, HG_GaleAirJump and HG_GaleWindParts to 0 beside the visual-until and active flags."
+ }
+}

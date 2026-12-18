@@ -1,0 +1,10 @@
+{
+ "pass": 25,
+ "round": 2,
+ "kind": "TEST ONLY",
+ "commit": "529fdddc",
+ "test": "scripts/test/test_movement_pass25_round02.py",
+ "fix": {
+  "MoveClip.settleScale": "MoveClip.settleScale now returns 0 for a NaN, infinite or non-number stop-settle time instead of NaN into the walk and run stop pose."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 25,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "529fdddc",
+ "test": "scripts/test/test_movement_pass25_round05.py",
+ "fix": {
+  "MoveClip.phaseStep": "MoveClip.phaseStep now resets a non-finite phase to 0, ignores non-finite or negative dt, and sanitizes speed before the step."
+ }
+}

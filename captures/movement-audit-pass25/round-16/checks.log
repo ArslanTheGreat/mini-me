@@ -1,0 +1,6 @@
+FAIL on old source: scripts/test/test_movement_pass25_round16.py
+then PASS: python3 -m unittest scripts.test.test_movement_pass25_round16 -> Ran 2 tests OK
+baseline.py verify -> BASELINE OK
+map copy byte-identical: Locomotion.pick
+fix commit: 529fdddc
+TEST ONLY, 0 Studio Play frames

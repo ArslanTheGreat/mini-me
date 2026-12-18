@@ -1,0 +1,10 @@
+{
+ "pass": 25,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "529fdddc",
+ "test": "scripts/test/test_movement_pass25_round12.py",
+ "fix": {
+  "StancePoseRunner.round2": "StancePoseRunner.round2 now returns 0 for a NaN, infinite or non-number value instead of writing NaN into the six stance proof attributes."
+ }
+}

@@ -2,4 +2,6 @@
 
 Fix commit: bcb28fed
 
-MovePose.alpha returns 0 for non-finite ease seconds instead of NaN. Test failed first on old source, then passed. TEST ONLY, 0 Studio Play frames, no save or publish.
+Round 01: MovePose.alpha now rejects or clears non-finite ease seconds. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+Play check: Walk, turn, sprint, stop and FOV ease normally; pass NaN or inf as ease seconds via probe and the eased value holds instead of NaN.

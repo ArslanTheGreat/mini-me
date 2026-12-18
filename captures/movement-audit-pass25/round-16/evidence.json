@@ -1,0 +1,10 @@
+{
+ "pass": 25,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "529fdddc",
+ "test": "scripts/test/test_movement_pass25_round16.py",
+ "fix": {
+  "Locomotion.pick": "Locomotion.pick now returns idle for HumanoidStateType.Climbing and Swimming as well as Dead, so climb and swim cannot read walk or run."
+ }
+}

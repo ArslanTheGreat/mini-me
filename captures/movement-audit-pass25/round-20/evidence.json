@@ -1,0 +1,10 @@
+{
+ "pass": 25,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "f3c774bd",
+ "test": "scripts/test/test_movement_pass25_round20.py",
+ "fix": {
+  "PlayerMoves.stepSprint": "PlayerMoves.stepSprint now clears parkourJump in both early-return guards (missing, dead, seated, PlatformStand, or non-number Health) before returning."
+ }
+}

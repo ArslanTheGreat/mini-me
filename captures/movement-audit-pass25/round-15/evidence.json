@@ -1,0 +1,10 @@
+{
+ "pass": 25,
+ "round": 15,
+ "kind": "TEST ONLY",
+ "commit": "529fdddc",
+ "test": "scripts/test/test_movement_pass25_round15.py",
+ "fix": {
+  "SprintWind CharacterRemoving": "SprintWind CharacterRemoving now publishes after clearing the host and flags, so HG_SprintWindActive and the part and emitter counts read 0 at once."
+ }
+}
