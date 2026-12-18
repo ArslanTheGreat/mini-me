@@ -280,6 +280,26 @@ local function applyState(s)
 	end
 	s.girls = girls
 	state = s
+	local keep = {}
+	for _, girl in ipairs(girls) do
+		keep[girl.id] = true
+	end
+	local stale = {}
+	for id in pairs(tabs) do
+		if not keep[id] then
+			table.insert(stale, id)
+		end
+	end
+	for _, id in ipairs(stale) do
+		local tab = tabs[id]
+		if tab then
+			tab:Destroy()
+		end
+		tabs[id] = nil
+	end
+	if not keep[activeGirl] then
+		activeGirl = girls[1] and girls[1].id or activeGirl
+	end
 	if #girls == 0 then
 		return
 	end
