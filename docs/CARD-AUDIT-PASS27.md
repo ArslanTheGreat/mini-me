@@ -150,3 +150,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass27_round18.py` failed first, then passed; focused card suite `Ran 672 tests OK (skipped=34)`; count mirror 2 OK at 7477; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - Reveal chip side rail right
+
+- **Fault / gap:** The reveal chip had top, bottom and left inner rails but no right side rail, so the chip face read open at its right edge.
+- **Fix:** Add a static Reveal chip side rail right inside revealChip at 7 px from the right, 10 px down, size 1 x height - 20, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 40. Fix commit `c007f5d50`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass27/round-19/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass27_round19.py` failed first, then passed; focused card suite `Ran 673 tests OK (skipped=34)`; count mirror 2 OK at 7478; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
