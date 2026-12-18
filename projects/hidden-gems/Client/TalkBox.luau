@@ -496,14 +496,21 @@ local function panelOpen(): boolean
 			return gui:IsA("ScreenGui")
 		end)
 		if okGui and isGui then
-			for _, child in ipairs(gui:GetDescendants()) do
-				-- Pass 17 round 11: guard the panel child IsA check inside pcall.
-				local okChild, isChild = pcall(function()
-					return child:IsA("GuiObject")
-				end)
-				if okChild and isChild and child.Visible and tallEnough(child) then
-					return true
+			-- Pass 22 round 04: guard the panel descendant scan inside pcall.
+			local okPanel, open = pcall(function()
+				for _, child in ipairs(gui:GetDescendants()) do
+					-- Pass 17 round 11: guard the panel child IsA check inside pcall.
+					local okChild, isChild = pcall(function()
+						return child:IsA("GuiObject")
+					end)
+					if okChild and isChild and child.Visible and tallEnough(child) then
+						return true
+					end
 				end
+				return false
+			end)
+			if okPanel and open then
+				return true
 			end
 		end
 	end
