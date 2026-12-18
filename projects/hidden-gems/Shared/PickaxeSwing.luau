@@ -610,6 +610,10 @@ function PickaxeSwing.faceAim(character, aim): boolean
 	if hum and type(hum.Health) == "number" and math.abs(hum.Health) == math.huge then
 		return false
 	end
+	-- Pass 25 round 19: a non-number Health body is not a living body to turn on a click.
+	if hum and type(hum.Health) ~= "number" then
+		return false
+	end
 	if hum and (hum.Sit == true or hum.PlatformStand == true) then
 		return false
 	end
