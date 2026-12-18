@@ -1,0 +1,17 @@
+{
+  "pass": 24,
+  "round": 4,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Pickaxe.grip refuses a non-Tool instance",
+  "fault": "Fault: Pickaxe.grip accepted a non-Tool child of the character as the tool for HGGrip. Fix: grip returns nil unless the child is a Tool before finding the arm and handle.",
+  "fix": "grip returns nil unless the child is a Tool before finding the arm and handle.",
+  "test": "scripts/test/test_pickaxe_pass24_round04.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 844 tests in 0.375s ... OK (skipped=223)",
+  "commit": "1d127ad2",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -1,0 +1,17 @@
+{
+  "pass": 24,
+  "round": 16,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Mining.coreRoll rejects a non-finite roll",
+  "fault": "Fault: Mining.coreRoll returned true for an infinite or negative roll and errored on non-number input. Fix: coreRoll accepts only a finite roll in [0, 1) and returns false otherwise.",
+  "fix": "coreRoll accepts only a finite roll in [0, 1) and returns false otherwise.",
+  "test": "scripts/test/test_pickaxe_pass24_round16.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 844 tests in 0.375s ... OK (skipped=223)",
+  "commit": "afdef799",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

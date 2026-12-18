@@ -1,0 +1,17 @@
+{
+  "pass": 24,
+  "round": 2,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLifeClient Pickup rejects a non-finite rank colour",
+  "fault": "Fault: MineLifeClient Pickup accepted a rank Color3 with a non-finite channel and passed it to showPickupHint. Fix: Pickup returns when any rank channel is NaN or infinite before the tier check.",
+  "fix": "Pickup returns when any rank channel is NaN or infinite before the tier check.",
+  "test": "scripts/test/test_pickaxe_pass24_round02.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 844 tests in 0.375s ... OK (skipped=223)",
+  "commit": "164b5522",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
