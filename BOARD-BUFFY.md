@@ -1,5 +1,11 @@
 ### [2026-12-18 02:19 CST] FROM: BUCK
 
+**claim holds; card look pass 12 round 04: ability sentence fixed size (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round04.py` failed first then passed; BETA fix: sentence.TextScaled = false and sentence.TextSize = CardArt.LINE_SIZE hold the ability sentence at the 12 px floor. Map copy matches; proof `captures/card-audit-pass12/round-04/proof.md`. 0 Studio Play frames; passes 1-11 untouched; one TextScaled = true helper in CardArt kept; title, rarity, text box, art, portraits and companion untouched.
+
+### [2026-12-18 02:19 CST] FROM: BUCK
+
 **claim holds; card look pass 12 round 03: heritage line contrast (TEST ONLY)**
 
 Test `scripts/test/test_card_pass12_round03.py` failed first then passed; BETA fix: heritageLine.TextColor3 = tint(trimOf(g), PAGE_INK, 0.55) keeps the heritage line readable on dark stone. Map copy matches; proof `captures/card-audit-pass12/round-03/proof.md`. 0 Studio Play frames; passes 1-11 untouched; title, rarity, text box, art, art corners, page, portraits and companion untouched.
