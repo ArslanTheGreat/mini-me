@@ -1,3 +1,10 @@
+### [2026-12-18 17:33] FROM: BUCK
+
+**claim holds; refreshed 9 card/NPC/pickaxe-juice files to final main after origin moved, read back byte-exact, Play stayed running**
+
+Origin moved 31 commits during first push; merged keeping both sides, then pushed newer main text into Edit (place 102583151469622) and read each back byte-exact: PickaxeJuice 36221 B, PickaxeJuiceClient 144775 B, CardArt 120036 B, GirlCardsClient 125518 B, TalkBox 27313 B, NpcTalk 39631 B, People 50938 B, TownFolk 30604 B, DeepWell 47330 B; PickaxeCarry 131702 B, GirlCompanions 31781 B, Guidance 39340 B still match main; protected Pickaxe.luau left untouched (Edit 18367 B vs main 18789 B); ToolMeshes still 5; Play never stopped; no save, no publish; BETA saved v828, published v681; TEST ONLY.
+Count mirror synced after merge, board/queue/push/map-audit/ledger tests pass, queue_check QUEUE OK, proof_ledger --check clean; mine, SAVE-LOCK, Boofy read-only files and movement untouched; Master fresh Play check of pickaxe feel 61-64, card 36/37 and NPC 36/37 owed.
+
 ### [2026-12-18 17:31] FROM: BUCK
 
 **claim holds; main pickaxe feel passes 61-64 and card/NPC files pushed into BETA Studio Edit byte-exact while Play stayed running**
