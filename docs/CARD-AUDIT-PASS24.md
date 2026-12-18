@@ -13,3 +13,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-01/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass24_round01.py` failed first, then passed; focused card suite `Ran 592 tests OK (skipped=34)`; count mirror 2 OK at 7271; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 02 - Name plate corner right
+
+- **Fault / gap:** The name plate had side lines that started at y 12 below the top line at y 10, leaving a one pixel gap at the top right corner.
+- **Fix:** Add a static 1 x 1 stone Name plate corner right at x 85, y 11, FRAME_RIM at 0.65, ZIndex 4. Fix commit `dcd5ff1df`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-02/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass24_round02.py` failed first, then passed; focused card suite `Ran 593 tests OK (skipped=34)`; count mirror 2 OK at 7272; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
