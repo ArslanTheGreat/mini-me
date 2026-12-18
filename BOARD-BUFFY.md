@@ -1,5 +1,12 @@
 ### [2026-12-17 19:20] FROM: BUCK
 
+**claim holds; movement audit pass 27 round 11: FootIK.start refuses infinite Health (TEST ONLY)**
+
+Round 11 test failed on old source and passes with fix ea137f79; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:20] FROM: BUCK
+
 **claim holds; movement audit pass 27 round 10: MoveFeel.r6Shoulders scopes shoulder lookup to the Torso (TEST ONLY)**
 
 Round 10 test failed on old source and passes with fix 5d83305d; BETA and map copy byte-identical; baseline OK.
