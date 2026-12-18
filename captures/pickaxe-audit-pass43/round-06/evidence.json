@@ -1,0 +1,19 @@
+{
+  "pass": 43,
+  "round": 6,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeSwing.fireImpact refuses a non-Instance character or non-table state",
+  "fault": "PickaxeSwing.fireImpact read state.fired and wrote character attributes without guarding character or state.",
+  "fix": "fireImpact returns before state.fired and SetAttribute when character is not an Instance or state is not a table.",
+  "new_vs_earlier_passes": "Fresh pass 43 guard; pass 9 round 7 and pass 34/pass 29 covered contact timing and health, not fireImpact inputs.",
+  "renumber_note": "Pass 42 was already claimed and closed by another lane on origin/main before this cycle landed; this cycle claimed pass 43 and kept all pass 42 tests, fixes, proofs and ledger rows untouched. An initial round 17 draft for ToolUse.setFor non-Instance player overlapped pass 42 round 18 and was replaced with PhysicalMining.refuse.",
+  "test": "scripts/test/test_pickaxe_pass43_round06.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass43_tests": "20 of 20 pass",
+  "commit": "81872815",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

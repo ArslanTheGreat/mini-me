@@ -1,0 +1,19 @@
+{
+  "pass": 43,
+  "round": 13,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.ensureRemotes refuses a non-Instance folder",
+  "fault": "PhysicalMining.ensureRemotes called folder:FindFirstChild on a non-Instance folder.",
+  "fix": "ensureRemotes returns before the REMOTE_NAMES loop when typeof(folder) is not Instance.",
+  "new_vs_earlier_passes": "Fresh pass 43 guard; pass 4 round 14 filled missing remotes and pass 5 round 15 replaced non-RemoteEvent children, not a malformed folder.",
+  "renumber_note": "Pass 42 was already claimed and closed by another lane on origin/main before this cycle landed; this cycle claimed pass 43 and kept all pass 42 tests, fixes, proofs and ledger rows untouched. An initial round 17 draft for ToolUse.setFor non-Instance player overlapped pass 42 round 18 and was replaced with PhysicalMining.refuse.",
+  "test": "scripts/test/test_pickaxe_pass43_round13.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass43_tests": "20 of 20 pass",
+  "commit": "81872815",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

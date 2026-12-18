@@ -1,0 +1,75 @@
+Pass 43 final checks - 2026-12-17 23:14 CST - TEST ONLY, 0 Studio Play frames
+HEAD=2e6169c7
+--- map copy cmp
+cmp OK PickaxeSwing.luau
+cmp OK MineLifeClient.luau
+cmp OK PickaxeJuiceClient.luau
+cmp OK PhysicalMining.luau
+cmp OK ToolUse.luau
+cmp OK MineLife.luau
+--- pass43
+----------------------------------------------------------------------
+Ran 20 tests in 0.008s
+
+OK
+pass43_exit=0
+--- pass42
+Ran 20 tests in 0.008s
+
+OK
+pass42_exit=0
+--- pass41
+Ran 20 tests in 0.007s
+
+OK
+pass41_exit=0
+--- pass40
+Ran 20 tests in 0.007s
+
+OK
+pass40_exit=0
+--- pass39
+Ran 20 tests in 0.007s
+
+OK
+pass39_exit=0
+--- pass38
+Ran 20 tests in 0.011s
+
+OK
+pass38_exit=0
+--- pass37
+Ran 20 tests in 0.004s
+
+OK
+pass37_exit=0
+--- pass35
+Ran 20 tests in 0.009s
+
+OK
+pass35_exit=0
+--- focused pickaxe
+----------------------------------------------------------------------
+Ran 1224 tests in 0.745s
+
+OK (skipped=211)
+focused_pickaxe_exit=0
+--- map pass6 round3
+Ran 3 tests in 0.012s
+
+OK
+map6r3_exit=0
+--- ledger
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2966 rows
+ledger_exit=0
+--- baseline
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+baseline_exit=0
+--- queue
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+queue_exit=0
+--- board pass43 headings
+21
+--- conflict markers
+none
