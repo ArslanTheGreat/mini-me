@@ -1,7 +1,7 @@
 --!nonstrict
 -- StarterPlayerScripts/BetaClient/PickaxeCarry
 -- Pickaxe feel pass 1: the pickaxe rests on the right shoulder unless the player is hitting something.
--- R6 only, joint C0 only. Never writes the shoulder joint transform, never uses R15, never writes Handle.CFrame.
+-- R6 only, joint C0 only. Right Shoulder.C0 only for the arm; never writes Right Shoulder.Transform, never uses R15, never writes Handle.CFrame.
 -- The carry pose blends on top of the swing's HGGrip C0 write; the swing keeps its contract:
 -- one hit per click, three-swing pattern, contact frame 7 (7/30 s), 30 fps, 20 frames.
 
@@ -13,7 +13,7 @@ local player = Players.LocalPlayer
 local PickaxeCarry = {}
 
 PickaxeCarry.RENDER_NAME = "HG_PickaxeCarry"
-PickaxeCarry.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 11
+PickaxeCarry.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 13
 PickaxeCarry.BLEND_SECONDS = 0.2
 PickaxeCarry.OFF_BLEND_SECONDS = 0.12
 PickaxeCarry.RETURN_BLEND_SECONDS = 0.24
@@ -2098,6 +2098,57 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 	return armCFrame:Inverse() * carryInTorso
 end
 
+local function canonicalShoulderC0(): CFrame
+	-- Stock R6 Right Shoulder C0 from StarterCharacter.rbxmx (arm hangs straight down at rest).
+	return CFrame.new(1, 0.5, 0) * CFrame.Angles(0, math.pi * 0.5, 0)
+end
+
+local function canonicalShoulderC1(): CFrame
+	-- Stock R6 Right Shoulder C1 from StarterCharacter.rbxmx.
+	return CFrame.new(-0.5, 0.5, 0) * CFrame.Angles(0, math.pi * 0.5, 0)
+end
+
+local function restShoulderBase(candidate, shoulder): boolean
+	-- A carry/swing pose lies horizontal; only a true rest C0 keeps the arm hanging down.
+	if not finiteCFrame(candidate) then
+		return false
+	end
+	local c1 = if shoulder and finiteCFrame(shoulder.C1) then shoulder.C1 else canonicalShoulderC1()
+	local armRest = candidate * c1:Inverse()
+	local restVec = armRest:PointToWorldSpace(Vector3.new(0, -0.82, 0)) - candidate.Position
+	local ok, vec = finiteVector3(restVec)
+	if not ok or not vec then
+		return false
+	end
+	return vec.Magnitude >= 0.05 and math.abs(vec.Y) >= 0.05
+end
+
+local function findRightShoulder(character, torso, arm)
+	local candidate = if torso then torso:FindFirstChild("Right Shoulder") else nil
+	if candidate and candidate:IsA("Motor6D") then
+		local part0Ok = candidate.Part0 == nil or candidate.Part0 == torso
+		local part1Ok = candidate.Part1 == nil or candidate.Part1 == arm
+		if part0Ok and part1Ok then
+			return candidate
+		end
+	end
+	if typeof(character) == "Instance" then
+		for _, item in ipairs(character:GetDescendants()) do
+			if item.Name == "Right Shoulder" and item:IsA("Motor6D") then
+				local part0Ok = item.Part0 == nil or item.Part0 == torso
+				local part1Ok = item.Part1 == nil or item.Part1 == arm
+				if part0Ok and part1Ok then
+					return item
+				end
+			end
+		end
+	end
+	if candidate and candidate:IsA("Motor6D") then
+		return candidate
+	end
+	return nil
+end
+
 local function carryShoulderC0(st, feel): CFrame?
 	if not st or not st.torso or not st.shoulder or not finiteCFrame(st.shoulderBaseC0) then
 		return nil
@@ -2126,14 +2177,24 @@ local function carryShoulderC0(st, feel): CFrame?
 	local handRest = armRest:PointToWorldSpace(Vector3.new(0, -armHalf, 0))
 	local vRest = handRest - pivot
 	local reach = vRest.Magnitude
-	if reach < 0.05 then
-		return nil
+	local vx, vy = vRest.X, vRest.Y
+	if reach < 0.05 or math.abs(vy) < 0.05 then
+		-- A posed base captured mid-carry/mid-swing cannot give a rest arm vector. Rebuild from stock R6.
+		base = canonicalShoulderC0()
+		c1 = canonicalShoulderC1()
+		pivot = base.Position
+		shoulderPos = torsoPos + pivot
+		d = grip - shoulderPos
+		armRest = base * c1:Inverse()
+		handRest = armRest:PointToWorldSpace(Vector3.new(0, -armHalf, 0))
+		vRest = handRest - pivot
+		reach = vRest.Magnitude
+		vx, vy = vRest.X, vRest.Y
+	end
+	if reach < 0.05 or math.abs(vy) < 0.05 then
+		return canonicalShoulderC0()
 	end
 	d = d.Unit * reach
-	local vx, vy = vRest.X, vRest.Y
-	if math.abs(vy) < 0.05 then
-		return nil
-	end
 	local b = d.Unit
 	local e = Vector3.new(1, 0, 0)
 	local ePerp = e - b * e:Dot(b)
@@ -2186,11 +2247,17 @@ local function resolve(st)
 	st.joint = joint
 	local shoulder = torso:FindFirstChild("Right Shoulder")
 	if shoulder and (not shoulder:IsA("Motor6D") or shoulder.Part0 ~= torso or shoulder.Part1 ~= arm) then
-		shoulder = nil
+		shoulder = findRightShoulder(st.character, torso, arm)
+	end
+	if not shoulder then
+		shoulder = findRightShoulder(st.character, torso, arm)
 	end
 	if shoulder then
 		if not finiteCFrame(st.shoulderBaseC0) and finiteCFrame(shoulder.C0) then
 			st.shoulderBaseC0 = shoulder.C0
+		end
+		if not restShoulderBase(st.shoulderBaseC0, shoulder) then
+			st.shoulderBaseC0 = canonicalShoulderC0()
 		end
 		st.shoulder = shoulder
 	else
@@ -2243,6 +2310,11 @@ function PickaxeCarry.step(dt)
 		clearAttributes(character, tool)
 		dropDiedConn(st)
 		state = nil
+		return
+	end
+	if not st.shoulder then
+		-- No R6 Right Shoulder yet: keep the pickaxe at its rest grip in the right hand, never slide it alone.
+		restore(st)
 		return
 	end
 	local step = if type(dt) == "number" and dt == dt and dt > 0 and dt ~= math.huge then math.min(dt, 0.1) else (1 / 60)
@@ -2544,9 +2616,15 @@ function PickaxeCarry.attach(tool, character)
 	local torso = character:FindFirstChild("Torso")
 	local shoulder = if torso then torso:FindFirstChild("Right Shoulder") else nil
 	if shoulder and (not shoulder:IsA("Motor6D") or shoulder.Part0 ~= torso or shoulder.Part1 ~= arm) then
-		shoulder = nil
+		shoulder = findRightShoulder(character, torso, arm)
 	end
-	local shoulderBaseC0 = if shoulder and finiteCFrame(shoulder.C0) then shoulder.C0 else nil
+	if not shoulder then
+		shoulder = findRightShoulder(character, torso, arm)
+	end
+	if not shoulder then
+		return nil
+	end
+	local shoulderBaseC0 = if finiteCFrame(shoulder.C0) and restShoulderBase(shoulder.C0, shoulder) then shoulder.C0 else canonicalShoulderC0()
 	local joint = handle:FindFirstChild("HGGrip")
 	if not joint and arm then
 		joint = arm:FindFirstChild("HGGrip")

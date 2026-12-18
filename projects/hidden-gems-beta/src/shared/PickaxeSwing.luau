@@ -53,6 +53,34 @@ local function r6JointOf(character, name: string)
 	return nil
 end
 
+local function canonicalShoulderC0(): CFrame
+	return CFrame.new(1, 0.5, 0) * CFrame.Angles(0, math.pi * 0.5, 0)
+end
+
+local function canonicalShoulderC1(): CFrame
+	return CFrame.new(-0.5, 0.5, 0) * CFrame.Angles(0, math.pi * 0.5, 0)
+end
+
+local function restShoulderBase(candidate, shoulder): boolean
+	if typeof(candidate) ~= "CFrame" then
+		return false
+	end
+	local pos = candidate.Position
+	if pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z then
+		return false
+	end
+	local c1 = canonicalShoulderC1()
+	if shoulder and typeof(shoulder.C1) == "CFrame" then
+		local cp = shoulder.C1.Position
+		if cp.X == cp.X and cp.Y == cp.Y and cp.Z == cp.Z then
+			c1 = shoulder.C1
+		end
+	end
+	local armRest = candidate * c1:Inverse()
+	local restVec = armRest:PointToWorldSpace(Vector3.new(0, -0.82, 0)) - pos
+	return restVec.Magnitude >= 0.05 and math.abs(restVec.Y) >= 0.05
+end
+
 local function toolOf(character)
 	-- Pass 40 round 11: a non-Instance character must not be walked for tools.
 	if typeof(character) ~= "Instance" then
@@ -290,6 +318,9 @@ function PickaxeSwing.attach(tool, character)
 	local joint = r6JointOf(character, PickaxeClip.R6_SHOULDER)
 	if joint and anchors[character] == nil then
 		anchors[character] = joint.C0
+		if not restShoulderBase(anchors[character], joint) then
+			anchors[character] = canonicalShoulderC0()
+		end
 	end
 	return joint
 end
@@ -406,6 +437,9 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	end
 	-- Shoulder rest blend: remember the pose the arm is in before the swing resets to the stock base.
 	local startC0 = if shoulder:IsA("Motor6D") then shoulder.C0 else nil
+	if anchors[character] == nil then
+		anchors[character] = canonicalShoulderC0()
+	end
 	if anchors[character] and shoulder:IsA("Motor6D") then
 		shoulder.C0 = anchors[character]
 	end
