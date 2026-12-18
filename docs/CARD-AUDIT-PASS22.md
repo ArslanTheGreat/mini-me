@@ -86,3 +86,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass22_round10.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7206; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - Bond track top rail
+
+- **Fault / gap:** The bond track had a lip and end caps but no quiet top rail, so the meter top edge read open.
+- **Fix:** Add a static stone Bond track top rail inside bondTrack at scale 0.02, 0.04, 0.96 by 0.12, FRAME_RIM at 0.65, ZIndex 4. Fix commit `afc032506`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass22/round-11/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass22_round11.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7207; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
