@@ -446,3 +446,66 @@ swing frames, VFX timings or sound values.
 - All pass 57 work is repo-side `TEST ONLY`: 0 Studio Play frames. The base check and focused
   tests prove source pins and geometry only; the shoulder rest motion, slash tip flare/tilt/heat,
   forked crack, white core, chip fall and break pop need a real Studio Play check on TahaLaptop.
+
+## Pass 58 research: The Forge critical mining and similar Roblox hit layers
+
+### The Forge: critical weak point window and rock/crystal hits
+
+- Game8's Critical Mining guide says a rock or crystal hit can spawn a weak point: a shiny crack
+  that is easy to spot. Hitting the weak point deals double the pickaxe damage, so a rock takes
+  fewer swings. The weak point disappears if the rock is not hit for a few seconds or if the
+  weak point is missed, and the player should stand in front and face it.
+  <https://game8.co/games/The-Forge/archives/575147>
+- Take-away for our R6 lane: we cannot change seam health, add weak-point hit gates or edit the
+  protected `Pickaxe.luau`. Pass 58 keeps the impact read readable at a glance instead: the
+  fresh-crack glint still forks (`impactCrackBranch = 0.55`), the crack core keeps its 18% white
+  mix, and the breaking blow pops the crack and shockwave ring by `breakImpactScale = 1.25`.
+  A seam hit stays warm white; an ore hit stays 1.15x and warmer gold (`oreImpactStarWarm = 0.35`).
+
+### ParticleFX Ore Mining Hit: layer timing and secondary motion
+
+- The ParticleFX Ore Mining Hit breakdown is a 0.9 s loop, 27 frames at 30 fps, with 8 layers:
+  impact flash (pale gold) and impact star (white) at 0.05 s, a glowing ring stroke, 34 sparks
+  that fall, bounce and slow with drag (white to orange), 10 rock chunks that tumble and bounce,
+  4 gold nuggets with glint sub-particles, and 8 dust puffs that grow, spin and slow. Start
+  times are staggered from 0 s to 0.06 s so layers arrive one after another.
+  <https://particlefx.studio/effects/ore-mining-hit>
+- Take-away: our 1.0 s locked slash/impact cadence is close to that 0.9 s read. Pass 58 adds
+  secondary motion to existing pooled layers instead of new emitters: star bars tilt 12 degrees
+  (`impactStarTilt = 12`), dust puffs drift 0.18 studs wider (`dustDrift = 0.18`), and chips
+  spin 40 degrees as they drop (`chipSpin = 40`). No new parts, Trail, Aura or Attachment are
+  added to the tool; the pooled crack still forks and the ring still scales on a break.
+
+### ParticleFX hit effects: fast read, rotation and sound alignment
+
+- ParticleFX's Roblox hit-effect guide says a hit has about a tenth of a second to read, should
+  sit at the contact point, and should not look stamped: randomize rotation per hit. It also
+  recommends putting the hit sound with the effect so they arrive together, keeping camera shake
+  for heavy hits only, and using a Z offset so the effect draws in front of the body. For bigger
+  reads, crits should be a little larger than normal hits.
+  <https://particlefx.studio/roblox/hit-effects>
+- Take-away: pass 58 tilts the star per hit (12 degrees) so repeats do not stamp, keeps slash
+  clearance and hit lift from pass 56 so the arc reads in front of the seam face, and keeps the
+  layered hit sound plus a new low break knock at 0.115 s (`soundBreakDelay = 0.115`, volume 0.22,
+  pitch 0.62) only on the breaking blow. Shake stays opt-in via `/shake`.
+
+### Similar Roblox mining showcase: elastic squash, tumbling debris, damage pop
+
+- The DevWithARat MiningSystem showcase describes client-predicted hit juice with server checks:
+  rocks squash and bounce with Elastic tweening on hit, 3D debris parts spawn and tumble on
+  every hit and break, subtle shake fires on hit with heavy shake on break, and floating damage
+  numbers arc with gravity and fade. <https://github.com/DevWithARat/MiningSystem>
+- Take-away: our chips already fall (pass 57) and now spin (pass 58); our number popup already
+  arcs. We do not tween seam models (map/protected seam rules) and keep camera shake opt-in.
+  The closest safe match is the extra break sound knock under the existing tail tick, plus the
+  wider break crack and ring from pass 57.
+
+### Pass 58 notes and still unverified
+
+- The Forge still publishes no official animation frames or VFX timings; the critical-window
+  behavior above comes from a public guide. ParticleFX's 0.9 s loop is a reference look, not our
+  engine data; our arc stays on the locked 20-frame, 30 fps clip with `slashSeconds = 1.0`.
+- All pass 58 work is repo-side `TEST ONLY`: 0 Studio Play frames. Focused tests prove source
+  pins and layer values only. The shoulder-rest breathe/dip/tip/tuck/tip, slash core/tail
+  lift/taper, star tilt, dust drift, chip spin and break sound knock still need a real Studio
+  Play check on TahaLaptop.
