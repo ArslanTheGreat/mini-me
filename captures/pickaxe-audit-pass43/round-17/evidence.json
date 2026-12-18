@@ -1,0 +1,18 @@
+{
+  "pass": 43,
+  "round": 17,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuice.on refuses a non-table CONFIG",
+  "fault": "PickaxeJuice.on indexed a non-table CONFIG for enabled.",
+  "fix": "on returns false when PickaxeJuice.CONFIG is not a table.",
+  "new_vs_earlier_passes": "New in pass 43: pass 25 round 2 guarded the name; CONFIG itself was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass43_round17.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass43_tests": "20 of 20 pass",
+  "commit": "e9478e41",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
