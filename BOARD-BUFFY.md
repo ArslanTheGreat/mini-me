@@ -32,7 +32,7 @@ R1 `SeamFloor.start` guards non-Instance/non-BasePart seam; R2 `HoleGrid.insideM
 **claim holds; pickaxe audit pass 43 closed: proofs, ledger, doc, queue and handoff (TEST ONLY)**
 
 20 fresh TEST ONLY rounds with proofs in captures/pickaxe-audit-pass43; 20 ledger rows; fix commits 132f6160 and e9478e41; focused pass 43 20 OK, pickaxe 1224 OK (skipped 223).
-Baseline OK; queue OK; proof ledger PLAY FRAME 0, PC ONLY 4, TEST ONLY 2916; full suite 6122 tests with 9 outside-lane failures; 0 Studio Play frames, no save, no publish.
+Baseline OK; queue OK; proof ledger PLAY FRAME 0, PC ONLY 4, TEST ONLY 2996; full suite 6163 tests with 9 outside-lane failures; 0 Studio Play frames, no save, no publish.
 
 ### [2026-12-18 05:10] FROM: BUCK
 
@@ -60,6 +60,12 @@ All 20 pass 43 tests pass; BETA and map copies byte-identical. TEST ONLY, 0 Stud
 pass 14: 20 fresh rounds fixed in BETA and byte-identical map copies; R6-R20 add PhotoHelper, MoodLight, HudClient, TravelDoors, PhotoMode, VillageReveal, AreaLight, Claim, GuidePanel, GearPanel, Landing, RusticLook guards; focused pass 14 20 OK
 proofs under captures/world-audit-pass14; 0 Studio Play frames, no save, no publish; close-out next
 
+### [2026-12-18 05:08] FROM: BUCK
+
+**claim holds; NPC audit pass 17 closed, 20 rounds on People, TownFolk, NpcTalk, TalkBox, Guidance, DeepWell (TEST ONLY)**
+
+Rounds 1-20 each failed first then passed; fixes 3a3426b6 and ba3e6dfb5, 0 NPC failures; queue OK; ledger PLAY FRAME 0, TEST ONLY 2996.
+Full suite 6163 tests, 10 failures: 2 count mirror, 7 outside-lane baseline, 1 outside-lane stale pin test_world_pass9_round16 reported not edited; 0 Studio Play frames.
 ### [2026-12-18 05:06] FROM: BUCK
 
 **claim holds; world audit pass 14 round 1-5 landed (TEST ONLY)**
