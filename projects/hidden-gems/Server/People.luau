@@ -532,8 +532,11 @@ local function waypointOk(wp: any): boolean
 	if wp == nil then
 		return false
 	end
-	local x, y, z = wp.X, wp.Y, wp.Z
-	return type(x) == "number" and type(y) == "number" and type(z) == "number"
+	-- Pass 13 round 1: read waypoint fields inside pcall so a non-table waypoint is refused, not an error.
+	local ok, x, y, z = pcall(function()
+		return wp.X, wp.Y, wp.Z
+	end)
+	return ok and type(x) == "number" and type(y) == "number" and type(z) == "number"
 		and finite(x) and finite(y) and finite(z)
 end
 
