@@ -400,6 +400,9 @@ function Look.flickerStart()
 		end
 		local t = os.clock() - t0
 		for _, l in ipairs(lights) do
+			if type(l) ~= "table" or not l.light or not l.light.Parent then
+				continue
+			end
 			l.light.Brightness = l.base * (0.86 + 0.14 * math.sin(t * l.speed + l.phase))
 		end
 	end)

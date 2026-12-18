@@ -471,7 +471,7 @@ local function bindCamera()
 		guideViewportConn = nil
 	end
 	boundCamera = camera
-	if camera then
+	if camera and camera.GetPropertyChangedSignal then
 		guideViewportConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
 			fit()
 			placeButton()
