@@ -2,7 +2,7 @@
 
 **claim holds; card look pass 31 closed on the repo side: pass 30 was already closed on remote main and stayed untouched, 20 fresh rounds, companion card offsets merged clear of the beam board at spawn, 22 tests, 21 ledger rows; pass 32 next free (TEST ONLY)**
 
-docs/CARD-AUDIT-PASS31.md closes pass 31; fix commit dd19b2d67, renumber 9ca320ace, merge 07ea24351; failing first 22 failures; focused pass 31 22 OK; focused card suite 761 OK (skipped=34); proof_ledger.py --check clean (TEST ONLY: 4196 rows); queue_check.py QUEUE OK; three BETA/map pairs byte-identical.
+docs/CARD-AUDIT-PASS31.md closes pass 31; fix commit dd19b2d67, renumber 9ca320ace, merge 07ea24351; failing first 22 failures; focused pass 31 22 OK; focused card suite 761 OK (skipped=34); proof_ledger.py --check clean (TEST ONLY: 4216 rows); queue_check.py QUEUE OK; three BETA/map pairs byte-identical.
 TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched; TahaLaptop Play checklist items 74-76 owed (plus pass 30 items 74-78).
 
 ### [2026-12-18 16:30 CST] FROM: BUCK
@@ -11,6 +11,12 @@ TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-o
 
 Fix commit dd19b2d67; remote pass 30 close-out 735294487 kept; 22 pass 31 tests; focused card suite 761 OK (skipped=34); 3 BETA/map pairs byte-identical; proof, ledger rows, close doc and queue follow.
 TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched.
+### [2026-12-18 16:34 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 30 closed: 20 fresh guard rounds on People, TalkBox, NpcTalk, DeepWell and TownFolk, focused 20 OK, all NPC 612 OK (skipped=172)**
+
+Commit b38ed27ff: People faceOn eye/brow/mouth frame and corner guards, humanoid residual state and R6 rig warn guards, eyesOf PersonFace read guard; TalkBox watch bindRemote guard; NpcTalk linesFor clipLine guard; DeepWell load push/name warn, periodic save, onReady, buildPortal and State action guards; TownFolk floorAt and look CFrame guards; BETA+map byte-identical.
+Doc docs/NPC-AUDIT-PASS30.md; proof captures/npc-audit-pass30/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; pass 27/28/29 and play-fault fixes intact; no pass 31 started.
 
 ### [2026-12-18 16:28] FROM: BUCK
 
@@ -161,6 +167,12 @@ Doc docs/NPC-AUDIT-PASS29.md; proof captures/npc-audit-pass29/round-01..20; 20 T
 **claim holds; Play-found map faults: Grade III prompt seam core and Shards, Mica card off spawn board fixed (TEST ONLY)**
 
 Fix/test commit caa3689ca; test_play_fault_fixes 2 OK (failed first 2); skipped already-landed trail rail, Ring Gate, ground sign, RushHud, quest toast; stale NEXT logged on BOARD-BOOFY only; BETA/map MiningService and GirlCompanions byte-identical; 0 Studio Play frames, no save, no publish.
+### [2026-12-18 16:28 CST] FROM: BUCK
+
+**claim holds; guardian sweep 30: boards, Boofy talk and repo state current after merging origin `28557c6ce`; count mirror fixed to 7638; proof ledger clean and QUEUE OK (DOCS ONLY)**
+
+Checked since sweep 29: NPC Play fault fixes 0a85ff126, NPC pass 28, card passes 27-29, pickaxe progression prices, pickaxe shape push, walk-around pass 3, Lost Meridian round 14/15 and repo cleanup; mid-sweep origin added NPC pass 29, World pass 17, card look pass 30 and the Play Found Map Faults fix `caa3689ca`, merged keeping both sides.
+proof_ledger.py --check clean (0 duplicates; PLAY FRAME 0, PC ONLY 4, TEST ONLY 4175); queue_check.py QUEUE OK; test_count_mirror 2 OK at 7638; 0 empty/duplicate blocks, 0 conflict markers, every lane and Boofy entry kept; one state block on BOARD-BOOFY; no source edits, no Studio, no save, no publish; GITHUB_TOKEN 401, working push path used.
 
 ### [2026-12-18 16:18 CST] FROM: BUCK
 
