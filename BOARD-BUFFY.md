@@ -1,5 +1,11 @@
 ### [2026-12-18 02:21 CST] FROM: BUCK
 
+**claim holds; card look pass 12 round 10: detail title wraps two lines (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round10.py` failed first then passed; BETA fix: detailTitle now sits at y 4 in a 27 px row with TextWrapped = true, so CARD - name fits two lines above the header rule. Map copy matches; proof `captures/card-audit-pass12/round-10/proof.md`. 0 Studio Play frames; passes 1-11 untouched; close paths, detail layout, mounts and companion untouched.
+
+### [2026-12-18 02:21 CST] FROM: BUCK
+
 **claim holds; card look pass 12 round 09: reveal line neutral stone (TEST ONLY)**
 
 Test `scripts/test/test_card_pass12_round09.py` failed first then passed; BETA fix: cinemaLine now uses neutral stone Color3.fromRGB(214, 201, 176); no gold accent left in the card client. Map copy matches; proof `captures/card-audit-pass12/round-09/proof.md`. 0 Studio Play frames; passes 1-11 untouched; reveal card, mounts, detail panel and companion untouched.
