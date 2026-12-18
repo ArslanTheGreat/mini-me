@@ -1530,6 +1530,8 @@ local function announceCard(girlId)
 		local chipFallback = (type(girlId) == "string" or type(girlId) == "number") and tostring(girlId) or ""
 		revealChip.Text = "New card: " .. chipFallback .. "  -  tap"
 	end
+	local chipFallbackClean = string.gsub(revealChip.Text, "%c+", " ")
+	revealChip.Text = chipFallbackClean
 	if not string.find(chipName, "%S") then
 		local chipId = (type(girlId) == "string" or (type(girlId) == "number" and girlId == girlId and girlId ~= math.huge and girlId ~= -math.huge)) and tostring(girlId) or ""
 		if not string.find(chipId, "%S") then
