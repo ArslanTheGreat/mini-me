@@ -1,5 +1,11 @@
 ### [2026-12-18 02:19 CST] FROM: BUCK
 
+**claim holds; card look pass 12 round 05: page title fixed 16 px (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round05.py` failed first then passed; BETA fix: heading.TextScaled = false and heading.TextSize = 16 hold the girl name on the description page at 16 px. Map copy matches; proof `captures/card-audit-pass12/round-05/proof.md`. 0 Studio Play frames; passes 1-11 untouched; one TextScaled = true helper in CardArt kept; title, rarity, text box, art, portraits and companion untouched.
+
+### [2026-12-18 02:19 CST] FROM: BUCK
+
 **claim holds; card look pass 12 round 04: ability sentence fixed size (TEST ONLY)**
 
 Test `scripts/test/test_card_pass12_round04.py` failed first then passed; BETA fix: sentence.TextScaled = false and sentence.TextSize = CardArt.LINE_SIZE hold the ability sentence at the 12 px floor. Map copy matches; proof `captures/card-audit-pass12/round-04/proof.md`. 0 Studio Play frames; passes 1-11 untouched; one TextScaled = true helper in CardArt kept; title, rarity, text box, art, portraits and companion untouched.
