@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R04 ore break dust reads warm gold</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG oreBreakDustWarm 0.12; onImpact sets state.impactOreHit = oreHit around the break cue and breakDust mixes ore puffs toward gold.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 62 - ore break same as seam</text>
+            <rect x="20" y="50" width="290" height="130" rx="8" fill="#12161d"/>
+      <circle cx="72" cy="110" r="15" fill="#b3a081" opacity="0.85"/>
+      <circle cx="122" cy="110" r="15" fill="#b3a081" opacity="0.85"/>
+      <circle cx="172" cy="110" r="15" fill="#b3a081" opacity="0.85"/>
+      <circle cx="222" cy="110" r="15" fill="#b3a081" opacity="0.85"/>
+      <text x="20" y="196" fill="#9aa4b2">no ore flag reached breakDust</text>
+
+      <text x="12" y="218" fill="#9aa4b2">state.impactOreHit did not exist</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 62 - ore break warms</text>
+            <rect x="20" y="50" width="140" height="130" rx="8" fill="#12161d"/>
+      <text x="36" y="74" fill="#9aa4b2">seam break</text>
+      <circle cx="50" cy="104" r="12" fill="#b5a487" opacity="0.85"/>
+      <circle cx="90" cy="104" r="12" fill="#b5a487" opacity="0.85"/>
+      <circle cx="50" cy="140" r="12" fill="#b5a487" opacity="0.85"/>
+      <circle cx="90" cy="140" r="12" fill="#b5a487" opacity="0.85"/>
+      <rect x="170" y="50" width="140" height="130" rx="8" fill="#12161d"/>
+      <text x="188" y="74" fill="#ffd27a">ore break +gold</text>
+      <circle cx="200" cy="104" r="12" fill="#ffd678" opacity="0.85"/>
+      <circle cx="240" cy="104" r="12" fill="#ffd678" opacity="0.85"/>
+      <circle cx="200" cy="140" r="12" fill="#ffd678" opacity="0.85"/>
+      <circle cx="240" cy="140" r="12" fill="#ffd678" opacity="0.85"/>
+      <line x1="150" y1="124" x2="170" y2="124" stroke="#ffd27a" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="20" y="196" fill="#8fd694">oreBreakDustWarm 0.12 toward 255,214,120</text>
+
+      <text x="12" y="218" fill="#9aa4b2">state.impactOreHit set around break block</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">onImpact sets impactOreHit = oreHit.</text>
+      <text x="18" y="86">Reset after break block and in clearLook.</text>
+      <text x="18" y="108">breakDust checks state.impactOreHit == true.</text>
+      <text x="18" y="130">Ore mix 0 to 0.4 clamp.</text>
+      <text x="18" y="152">Seams keep oreWarm at zero.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">ore cue reads apart from seam</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: ore break puffs look warmer gold than seam break puffs</text>  </g>
+</svg>
