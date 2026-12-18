@@ -1313,6 +1313,9 @@ function CardArt.page(parent, g, opts)
 	local pageBandEdge = frame(page, "Page band edge", UDim2.fromScale(0.044, 0.04), UDim2.fromScale(0.004, 0.92), Color3.fromRGB(186, 176, 158))
 	pageBandEdge.BackgroundTransparency = 0.45
 	pageBandEdge.ZIndex = 3
+	local pageBandEdgeFoot = frame(page, "Page band edge foot", UDim2.fromScale(0.044, 0.955), UDim2.fromScale(0.004, 0.005), Color3.fromRGB(186, 176, 158))
+	pageBandEdgeFoot.BackgroundTransparency = 0.45
+	pageBandEdgeFoot.ZIndex = 3
 	local titleBar = frame(page, "Page title bar", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.88, 0.13), TITLE_BAR_INK)
 	titleBar.ZIndex = 1
 	local pageTitleGrad = Instance.new("UIGradient")
