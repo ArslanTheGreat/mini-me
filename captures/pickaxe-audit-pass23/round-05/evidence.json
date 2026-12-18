@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 5,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeHit.powerOf falls back from a non-finite power or requirement",
+  "fault": "Fault: PickaxeHit.powerOf accepted +inf through n >= 1 and returned math.floor(+inf), so an infinite power met every gate. Fix: powerOf returns 1 for an infinite power or requirement.",
+  "fix": "powerOf returns 1 for an infinite power or requirement.",
+  "test": "scripts/test/test_pickaxe_pass23_round05.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 823 tests ... OK (skipped=223)",
+  "commit": "529d6795",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

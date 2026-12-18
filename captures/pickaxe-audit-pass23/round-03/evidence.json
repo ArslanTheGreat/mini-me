@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 3,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Pickaxe.tierFor rejects an infinite pick level",
+  "fault": "Fault: Pickaxe.tierFor accepted +inf through n >= 1 and mapped it to the top ladder tier. Fix: tierFor returns nil for an infinite pick level before forPick.",
+  "fix": "tierFor returns nil for an infinite pick level before forPick.",
+  "test": "scripts/test/test_pickaxe_pass23_round03.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 823 tests ... OK (skipped=223)",
+  "commit": "2fadaca2",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

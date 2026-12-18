@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 14,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife.loopCritter refuses an infinite HG_RootUntil",
+  "fault": "Fault: MineLife.loopCritter accepted an infinite HG_RootUntil and held the creature in place forever. Fix: loopCritter resets a non-finite root timer to 0 before the move check.",
+  "fix": "loopCritter resets a non-finite root timer to 0 before the move check.",
+  "test": "scripts/test/test_pickaxe_pass23_round14.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 823 tests ... OK (skipped=223)",
+  "commit": "40715918",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

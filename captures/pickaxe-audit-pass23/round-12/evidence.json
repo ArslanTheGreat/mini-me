@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 12,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife.playerHit refuses a non-finite Health body",
+  "fault": "Fault: MineLife.playerHit accepted a NaN or infinite Health body as living and hit creatures. Fix: playerHit refuses a body whose Health is not finite before the creature scan.",
+  "fix": "playerHit refuses a body whose Health is not finite before the creature scan.",
+  "test": "scripts/test/test_pickaxe_pass23_round12.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 823 tests ... OK (skipped=223)",
+  "commit": "4f40b1ca",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

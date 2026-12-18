@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 2,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Pickaxe.build refuses a non-finite template Handle Size",
+  "fault": "Fault: Pickaxe.build wrote GripC0 and GripC1 from a non-finite or zero template Handle Size. Fix: build checks the Handle Size longest for NaN, infinite or non-positive and returns nil before grip frames.",
+  "fix": "build checks the Handle Size longest for NaN, infinite or non-positive and returns nil before grip frames.",
+  "test": "scripts/test/test_pickaxe_pass23_round02.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 823 tests ... OK (skipped=223)",
+  "commit": "6e7f5255",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 20,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLifeClient.startStrike refuses an infinite Health body",
+  "fault": "Fault: MineLifeClient.startStrike accepted an infinite Health body as living and started a swing. Fix: startStrike resets the pattern and returns for an infinite Health body before the pattern loop.",
+  "fix": "startStrike resets the pattern and returns for an infinite Health body before the pattern loop.",
+  "test": "scripts/test/test_pickaxe_pass23_round20.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 823 tests ... OK (skipped=223)",
+  "commit": "fc26659f",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

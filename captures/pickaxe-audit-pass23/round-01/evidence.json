@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 1,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Pickaxe.grip refuses a non-BasePart Right Arm",
+  "fault": "Fault: Pickaxe.grip accepted a non-BasePart Right Arm child as the HGGrip Motor6D Part0. Fix: grip returns nil when Right Arm is not a BasePart before grip frames and joint writes.",
+  "fix": "grip returns nil when Right Arm is not a BasePart before grip frames and joint writes.",
+  "test": "scripts/test/test_pickaxe_pass23_round01.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 823 tests ... OK (skipped=223)",
+  "commit": "f7837dd7",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

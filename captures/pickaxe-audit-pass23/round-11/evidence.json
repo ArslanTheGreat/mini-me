@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 11,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife Swing listener refuses a non-finite Health body",
+  "fault": "Fault: MineLife Swing listener accepted a NaN or infinite Health body as living and hit creatures. Fix: the listener refuses a body whose Health is not finite before the seated check.",
+  "fix": "the listener refuses a body whose Health is not finite before the seated check.",
+  "test": "scripts/test/test_pickaxe_pass23_round11.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 823 tests ... OK (skipped=223)",
+  "commit": "35f5e5f3",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

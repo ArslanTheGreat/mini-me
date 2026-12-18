@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 18,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.strike resets an infinite Pick requirement to 1",
+  "fault": "Fault: PhysicalMining.strike accepted an infinite Pick requirement through need >= 1, so the seam could never be mined. Fix: strike resets an infinite Pick requirement to 1 before the floor and power check.",
+  "fix": "strike resets an infinite Pick requirement to 1 before the floor and power check.",
+  "test": "scripts/test/test_pickaxe_pass23_round18.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 823 tests ... OK (skipped=223)",
+  "commit": "220de765",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

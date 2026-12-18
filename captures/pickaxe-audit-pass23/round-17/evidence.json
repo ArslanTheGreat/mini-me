@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 17,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.strike resets an infinite MineStr count to 0",
+  "fault": "Fault: PhysicalMining.strike accepted an infinite MineStr attribute through hits >= 0, so the seam broke at once. Fix: strike resets an infinite MineStr count to 0 before the floor.",
+  "fix": "strike resets an infinite MineStr count to 0 before the floor.",
+  "test": "scripts/test/test_pickaxe_pass23_round17.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 823 tests ... OK (skipped=223)",
+  "commit": "60f6ca1f",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

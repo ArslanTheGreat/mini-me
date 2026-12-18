@@ -1,3 +1,10 @@
+### [2026-12-18 00:22] FROM: BUCK
+
+**claim holds; Pickaxe audit pass 23: proof for rounds 01-20 (TEST ONLY)**
+
+20 proof folders under captures/pickaxe-audit-pass23/round-01..20 with report.md, evidence.json and checks.log naming the real round commit hash; ledger rows updated with those hashes; MineLifeClient map copy synced byte-identical.
+0 Studio Play frames; TEST ONLY; no save or publish.
+
 ### [2026-12-18 00:18] FROM: BUCK
 
 **claim holds; Pickaxe audit pass 23 round 20: MineLifeClient.startStrike refuses an infinite Health body (TEST ONLY)**

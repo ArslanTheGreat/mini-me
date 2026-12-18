@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 13,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife.hitCreature refuses an infinite HG_RootUntil",
+  "fault": "Fault: MineLife.hitCreature accepted an infinite HG_RootUntil and rooted the creature forever. Fix: hitCreature resets an infinite root timer to 0 before the shove check.",
+  "fix": "hitCreature resets an infinite root timer to 0 before the shove check.",
+  "test": "scripts/test/test_pickaxe_pass23_round13.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 823 tests ... OK (skipped=223)",
+  "commit": "e7f09a1a",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

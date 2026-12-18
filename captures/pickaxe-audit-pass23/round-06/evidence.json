@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 6,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeClip.normalizeStage rejects an infinite stage",
+  "fault": "Fault: PickaxeClip.normalizeStage accepted +inf through n >= 1 and clamped it to the last pattern swing. Fix: normalizeStage resets an infinite stage to 1 before the clamp.",
+  "fix": "normalizeStage resets an infinite stage to 1 before the clamp.",
+  "test": "scripts/test/test_pickaxe_pass23_round06.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 823 tests ... OK (skipped=223)",
+  "commit": "d843b66b",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

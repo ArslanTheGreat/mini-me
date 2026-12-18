@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 4,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeTiers.forPick falls back from a non-finite pick level",
+  "fault": "Fault: PickaxeTiers.forPick accepted an infinite pick level and returned the top tier. Fix: forPick resets a NaN or infinite pick level to 1 before the tier scan.",
+  "fix": "forPick resets a NaN or infinite pick level to 1 before the tier scan.",
+  "test": "scripts/test/test_pickaxe_pass23_round04.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 823 tests ... OK (skipped=223)",
+  "commit": "939bf34d",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
