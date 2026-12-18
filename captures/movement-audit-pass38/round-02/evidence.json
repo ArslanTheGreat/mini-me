@@ -1,0 +1,10 @@
+{
+ "pass": 38,
+ "round": 2,
+ "kind": "TEST ONLY",
+ "commit": "79890cf223887ed9759b29df209c33e72074bbd0",
+ "test": "scripts/test/test_movement_pass38_round02.py",
+ "fix": {
+  "FootDust.canStep speed": "canStep guards speed type before tonumber."
+ }
+}

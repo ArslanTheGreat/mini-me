@@ -403,14 +403,22 @@ local function panelOpen(): boolean
 	if snipe then
 		for _, name in ipairs({ "HG_Guidebook", "HG_Gemkin", "HG_Settings" }) do
 			local frame = snipe:FindFirstChild(name, true)
-			if frame and frame:IsA("GuiObject") and frame.Visible and tallEnough(frame) then
+			-- Pass 16 round 11: guard the snipe frame IsA inside pcall.
+			local okFrame, isFrame = pcall(function()
+				return frame:IsA("GuiObject")
+			end)
+			if okFrame and isFrame and frame.Visible and tallEnough(frame) then
 				return true
 			end
 		end
 	end
 	for _, name in ipairs(panels) do
 		local gui = playerGui:FindFirstChild(name)
-		if gui and gui:IsA("ScreenGui") then
+		-- Pass 16 round 12: guard the panel Gui IsA inside pcall.
+		local okGui, isGui = pcall(function()
+			return gui:IsA("ScreenGui")
+		end)
+		if okGui and isGui then
 			for _, child in ipairs(gui:GetDescendants()) do
 				if child:IsA("GuiObject") and child.Visible and tallEnough(child) then
 					return true
@@ -451,7 +459,11 @@ end
 
 local function watch()
 	local live = ReplicatedStorage:FindFirstChild("HG_Talk")
-	if live and live ~= boundRemote and live:IsA("RemoteEvent") then
+	-- Pass 16 round 13: guard the live remote IsA inside pcall.
+	local okLive, isLive = pcall(function()
+		return live:IsA("RemoteEvent")
+	end)
+	if live and live ~= boundRemote and okLive and isLive then
 		bindRemote(live)
 	end
 	if not box or not box.Visible then

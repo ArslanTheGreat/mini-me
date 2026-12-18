@@ -1,0 +1,11 @@
+Focused pass 38 on final merged tree: python3 -m unittest discover -s scripts/test -p 'test_movement_pass38_round*.py' -> Ran 40 tests OK
+Pass 26 round 10 pin on final merged tree: python3 -m unittest discover -s scripts/test -p 'test_movement_pass26_round10.py' -> Ran 2 tests OK
+Movement pass suite on final merged tree: python3 -m unittest discover -s scripts/test -p 'test_movement_pass*.py' -> Ran 992 tests OK (skipped=141)
+Baseline on final merged tree: python3 scripts/baseline.py verify -> BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+Map copies: shared MovePose, Parkour and client FootDust, FootIK, SprintWind, PlayerMoves byte-identical
+Proof ledger on final merged tree: python3 scripts/proof_ledger.py --check -> PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2866 rows
+Queue on final merged tree: python3 scripts/queue_check.py -> QUEUE OK
+Full suite on base 027715437 plus pass 38 before final origin/main merge: python3 -m unittest discover -s scripts/test -> Ran 5962 tests in 120.825s; FAILED (failures=7, skipped=1836)
+Failures: 2 count mirror (README and progress feed say 5843, suite holds 5962) plus 5 outside pass 38: test_npc_pass13_round16 well control class, test_verdant_roots critter loop, test_world_pass3_round7 restore, test_world_pass5_round14 sweep, test_world_pass6_round6 strict types. All pass 38 tests pass. maintain.py --write not run.
+Fix commits 79890cf2, 671ca50d, b8813f54; proofs/ledger/board bcac1c08; merge origin/main 8465b947c at 781b9a75e. TEST ONLY, 0 Studio Play frames, no save, no publish. Full suite not rerun after final origin merge; focused pass 38, pass 26 pin, movement suite, baseline, ledger and queue rechecked after it.
+Second origin/main merge 38e7d9d15 at 1742a9aff: focused pass 38 40 OK; pass 26 pin 2 OK; baseline OK; proof ledger PLAY FRAME 0 / PC ONLY 4 / TEST ONLY 2866; queue OK. Full suite not rerun after second merge.

@@ -1,0 +1,15 @@
+maintain: optional library missing: Pillow - any test that needs it stops at import, so read those as a missing library, not as broken code. Install it with: pip install --user pillow
+maintain: test suite failed:
+======================================================================
+FAIL: test_viewport_width_and_height_are_finite (test_world_pass3_round19.TalkBoxViewportTest.test_viewport_width_and_height_are_finite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/659092f8c48b3a5532a6ec96/scripts/test/test_world_pass3_round19.py", line 27, in test_viewport_width_and_height_are_finite
+    self.assertIn("local size = camera and camera.ViewportSize or Vector2.new(1280, 720)", block, path)
+AssertionError: 'local size = camera and camera.ViewportSize or Vector2.new(1280, 720)' not found in 'local function viewport()\n\t-- Pass 15 round 17: read the camera ViewportSize inside pcall so a malformed camera is ignored.\n\tlocal okSize, size = pcall(function()\n\t\treturn workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or nil\n\tend)\n\tif not okSize or size == nil then\n\t\tsize = Vector2.new(1280, 720)\n\tend\n\t-- Pass 12 round 11: read a malformed ViewportSize inside pcall before using its fields.\n\tlocal ok, sx, sy = pcall(function()\n\t\treturn size.X, size.Y\n\tend)\n\tlocal w = if ok then finiteNumber(sx, 1280) else 1280\n\tlocal h = if ok then finiteNumber(sy, 720) else 720\n\treturn HudLayout.viewport(w, h)\nend\n\nlocal function tooLong(text, limit)\n\tlocal n = utf8.len(text)\n\tif n == nil then\n\t\treturn #text > limit\n\tend\n\treturn n > limit\nend\n\nlocal function clipChars(text, limit)\n\tlocal n = utf8.len(text)\n\tif n == nil or n <= limit then\n\t\treturn text\n\tend\n\tlocal stop = utf8.offset(text, limit + 1)\n\tif not stop then\n\t\treturn text\n\tend\n\treturn string.sub(text, 1, stop - 1)\nend\n\n' : /workspace/chats/659092f8c48b3a5532a6ec96/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+----------------------------------------------------------------------
+Ran 6063 tests in 124.005s
+
+FAILED (failures=16, skipped=1836)
+MAINTAIN_EXIT=1

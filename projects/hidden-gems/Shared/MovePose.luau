@@ -281,8 +281,8 @@ MovePose.STEP_LIFT = { height = 0.18, rise = 0.08, fall = 0.12, minRise = 0.15, 
 
 -- Every pose angle eases in over 0.30 s and back out over 0.35 s.
 function MovePose.easePose(current: number, target: number, dt: number): number
-	if type(current) ~= "number" or current ~= current or math.abs(current) == math.huge then current = 0 end
-	if type(target) ~= "number" or target ~= target or math.abs(target) == math.huge then target = 0 end
+	if type(current) ~= "number" and type(current) ~= "string" then current = 0 end; current = tonumber(current) or 0; if current ~= current or math.abs(current) == math.huge then current = 0 end
+	if type(target) ~= "number" and type(target) ~= "string" then target = 0 end; target = tonumber(target) or 0; if target ~= target or math.abs(target) == math.huge then target = 0 end
 	if current == target then
 		return current
 	end
@@ -294,8 +294,8 @@ end
 -- The step lift rises in 0.08 s and falls back in 0.12 s.
 function MovePose.easeLift(current: number, target: number, dt: number): number
 	local step = MovePose.STEP_LIFT
-	if type(current) ~= "number" or current ~= current or math.abs(current) == math.huge then current = 0 end
-	if type(target) ~= "number" or target ~= target or math.abs(target) == math.huge then target = 0 end
+	if type(current) ~= "number" and type(current) ~= "string" then current = 0 end; current = tonumber(current) or 0; if current ~= current or math.abs(current) == math.huge then current = 0 end
+	if type(target) ~= "number" and type(target) ~= "string" then target = 0 end; target = tonumber(target) or 0; if target ~= target or math.abs(target) == math.huge then target = 0 end
 	local seconds = if target > current then step.rise else step.fall
 	return MovePose.ease(current, target, dt, seconds)
 end
@@ -525,7 +525,7 @@ end
 -- PASS 13: symmetric proof rounding. Half-way ties move away from zero on both signs,
 -- while non-tie values keep the same one-decimal / two-decimal result as before.
 function MovePose.roundProof(value: number, scale: number?): number
-	scale = tonumber(scale) or 10; if scale ~= scale or math.abs(scale) == math.huge or scale <= 0 then scale = 10 end
+	if type(scale) ~= "number" and type(scale) ~= "string" then scale = 10 end; scale = tonumber(scale) or 10; if scale ~= scale or math.abs(scale) == math.huge or scale <= 0 then scale = 10 end
 	if type(value) ~= "number" and type(value) ~= "string" then value = 0 end
 	local factor = scale or 10; local scaled = (tonumber(value) or 0) * factor; if scaled ~= scaled or math.abs(scaled) == math.huge then scaled = 0 end
 	if scaled < 0 then

@@ -990,6 +990,10 @@ function PhysicalMining.looseCore(player: Player, tier: string?)
 		return false, "no player"
 	end
 	local ch = player.Character
+	-- Pass 42 rounds 5 and 6: a non-Instance character must not be read for its root.
+	if ch and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then
 		return false, "no root"
@@ -1085,6 +1089,10 @@ local function nearestSeam(player: Player, dir: Vector3): (Model?, number, strin
 		return nil, 0, "no aim", nil
 	end
 	local ch = player.Character
+	-- Pass 42 rounds 5 and 6: a non-Instance character must not be read for its root.
+	if ch and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then return nil, 0, "no character to swing from", nil end
 	-- Pass 24 round 8: a non-BasePart or non-finite root must not feed the seam distance scan.
@@ -1188,6 +1196,10 @@ local function oreNodeNear(player: Player, dir: Vector3): (Model?, Vector3?)
 	end
 	local folder = oreFolder()
 	local ch = player.Character
+	-- Pass 42 rounds 5 and 6: a non-Instance character must not be read for its root.
+	if ch and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not folder or not root then
 		return nil, nil
@@ -1233,6 +1245,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	end
 	-- Pass 4 round 1: a dead body cannot cut a seam.
 	local body = player.Character
+	-- Pass 42 round 7: a non-Instance body must not be walked for a Humanoid.
+	if body ~= nil and typeof(body) ~= "Instance" then
+		body = nil
+	end
 	local bodyHum = body and body:FindFirstChildOfClass("Humanoid")
 	if bodyHum and type(bodyHum.Health) == "number" and bodyHum.Health <= 0 then
 		return refuse(player, "a dead hand cannot cut a seam")
@@ -1278,6 +1294,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	end
 	if not aim or aim.Magnitude < 0.1 then
 		local ch = player.Character
+		-- Pass 42 round 8: a non-Instance character must not be read for its root.
+		if ch and typeof(ch) ~= "Instance" then
+			ch = nil
+		end
 		local root = ch and ch:FindFirstChild("HumanoidRootPart")
 		-- Pass 25 round 16: a non-BasePart root must not be cast for its look vector.
 		if root and not root:IsA("BasePart") then
@@ -1287,7 +1307,12 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	end
 	-- Pass 9 round 19: NaN components defeat Magnitude < 0.1; sanitize before Unit.
 	if aim.X ~= aim.X or aim.Y ~= aim.Y or aim.Z ~= aim.Z or aim.Magnitude < 0.1 then
-		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		local nanCh = player.Character
+		-- Pass 42 round 9: a non-Instance character must not be read for its root.
+		if nanCh ~= nil and typeof(nanCh) ~= "Instance" then
+			nanCh = nil
+		end
+		local root = nanCh and nanCh:FindFirstChild("HumanoidRootPart")
 		-- Pass 25 round 16: a non-BasePart root must not be cast for its look vector.
 		if root and not root:IsA("BasePart") then
 			root = nil
@@ -1329,6 +1354,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 			sound(oreNode, face, "village")
 		end
 		local nd = player.Character
+		-- Pass 42 round 10: a non-Instance character must not be read for its root.
+		if nd ~= nil and typeof(nd) ~= "Instance" then
+			nd = nil
+		end
 		local ndRoot = nd and nd:FindFirstChild("HumanoidRootPart")
 		if ndRoot then
 			pcall(function()
@@ -1457,6 +1486,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 
 	-- a small nudge back, and the break gets 60 ms of hit-stop on the client
 	local ch = player.Character
+	-- Pass 42 rounds 5 and 6: a non-Instance character must not be read for its root.
+	if ch and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if root then
 		pcall(function()

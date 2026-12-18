@@ -530,6 +530,10 @@ local function slash(at: Vector3, colour: Color3)
 	local safeColour = if typeof(colour) == "Color3" then colour else profileNow().glow
 	local stage = 1
 	local character = state.character
+	-- Pass 42 round 12: a non-Instance state character must not be read for stage attributes.
+	if character ~= nil and typeof(character) ~= "Instance" then
+		character = nil
+	end
 	if character then
 		local rawStage = character:GetAttribute("HG_ImpactStage") or character:GetAttribute("HG_ComboStage")
 		-- Pass 33 round 05: a non-number, non-string stage attribute must not be passed to tonumber.
@@ -597,9 +601,17 @@ local function slash(at: Vector3, colour: Color3)
 	local span = math.rad(slashSpanDeg)
 	local count = #slot.parts
 	local camera = workspace.CurrentCamera
+	-- Pass 42 round 11: a non-Instance CurrentCamera must not be read for CFrame.
+	if camera ~= nil and typeof(camera) ~= "Instance" then
+		camera = nil
+	end
 	local look = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
 	if typeof(look) ~= "Vector3" or look.X ~= look.X or look.Y ~= look.Y or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Y) == math.huge or math.abs(look.Z) == math.huge or look.Magnitude < 0.05 then
 		local root = character and character:FindFirstChild("HumanoidRootPart")
+		-- Pass 42 round 13: a non-BasePart fallback root must not be read for its look vector.
+		if root and not root:IsA("BasePart") then
+			root = nil
+		end
 		look = if root then root.CFrame.LookVector else Vector3.new(0, 0, -1)
 		-- Pass 22 round 14: a NaN, infinite or zero fallback root look must not poison the slash CFrame.
 		if typeof(look) ~= "Vector3" or look.X ~= look.X or look.Y ~= look.Y or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Y) == math.huge or math.abs(look.Z) == math.huge or look.Magnitude < 0.05 then
@@ -974,6 +986,10 @@ local function flash(at: Vector3, colour: Color3)
 	if typeof(at) ~= "Vector3" then
 		return
 	end
+	-- Pass 42 round 14: a non-Color3 flash colour must not reach ball.Color.
+	if typeof(colour) ~= "Color3" then
+		colour = profileNow().glow
+	end
 	-- Pass 34 round 04: a non-number, non-string flashSeconds must not be passed to tonumber.
 	local rawFlashSeconds = rawget(CONFIG, "flashSeconds")
 	if type(rawFlashSeconds) ~= "number" and type(rawFlashSeconds) ~= "string" then
@@ -1026,6 +1042,10 @@ local function chips(at: Vector3, colour: Color3)
 	-- Pass 39 round 18: a non-Vector3 chip origin must not reach CFrame.new.
 	if typeof(at) ~= "Vector3" then
 		return
+	end
+	-- Pass 42 round 15: a non-Color3 chip colour must not reach chip.Color.
+	if typeof(colour) ~= "Color3" then
+		colour = profileNow().glow
 	end
 	local made = ensurePool()
 	local chipCount = poolCount(CONFIG.chipCount, 12, 32)

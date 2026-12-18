@@ -420,6 +420,10 @@ local function hurt(player: Player, amount: number, from: Vector3)
 		return
 	end
 	local ch = player.Character
+	-- Pass 42 round 20: a non-Instance character must not be read for its root.
+	if ch and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then return end
 	-- Pass 25 round 14: a non-BasePart root must not be read for its Position.

@@ -27,8 +27,8 @@ class MovementPass26Round01Test(unittest.TestCase):
         start = p.index("function MovePose.easeLift")
         end = p.index("MovePose.TUCK", start)
         fn = p[start:end]
-        cur = 'if type(current) ~= "number" or current ~= current or math.abs(current) == math.huge then current = 0 end'
-        tgt = 'if type(target) ~= "number" or target ~= target or math.abs(target) == math.huge then target = 0 end'
+        cur = 'if type(current) ~= "number" and type(current) ~= "string" then current = 0 end; current = tonumber(current) or 0; if current ~= current or math.abs(current) == math.huge then current = 0 end'
+        tgt = 'if type(target) ~= "number" and type(target) ~= "string" then target = 0 end; target = tonumber(target) or 0; if target ~= target or math.abs(target) == math.huge then target = 0 end'
         self.assertIn(cur, fn)
         self.assertIn(tgt, fn)
         self.assertLess(fn.index(cur), fn.index("local seconds = if target > current"))

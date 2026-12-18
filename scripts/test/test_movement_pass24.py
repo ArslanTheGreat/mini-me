@@ -139,8 +139,8 @@ class MovementPass24Test(unittest.TestCase):
     def test_round05_movepose_easepose_nonfinite(self) -> None:
         p = code(SRC / "shared" / "MovePose.luau")
         ep = self.section(p, "function MovePose.easePose", "function MovePose.easeLift")
-        self.assertIn('if type(current) ~= "number" or current ~= current or math.abs(current) == math.huge then current = 0 end', ep)
-        self.assertIn('if type(target) ~= "number" or target ~= target or math.abs(target) == math.huge then target = 0 end', ep)
+        self.assertIn('if type(current) ~= "number" and type(current) ~= "string" then current = 0 end; current = tonumber(current) or 0; if current ~= current or math.abs(current) == math.huge then current = 0 end', ep)
+        self.assertIn('if type(target) ~= "number" and type(target) ~= "string" then target = 0 end; target = tonumber(target) or 0; if target ~= target or math.abs(target) == math.huge then target = 0 end', ep)
         def clean(v):
             if not isinstance(v, (int, float)) or v != v or abs(v) == math.inf:
                 return 0.0

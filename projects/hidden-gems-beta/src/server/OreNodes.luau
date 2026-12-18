@@ -96,6 +96,10 @@ function OreNodes.dress(node: any, index: number): string
 	local number = GradeLabel.number(shown)
 	node:SetAttribute("GradeNumber", number)
 	if node:GetAttribute("Pick") == nil then
+		-- Pass 42 round 19: a non-table Config.economy must not be indexed for pickByGrade.
+		if Config.economy ~= nil and type(Config.economy) ~= "table" then
+			Config.economy = nil
+		end
 		local grades = Config.economy and Config.economy.pickByGrade
 		-- Pass 37 round 5: a non-table pickByGrade table must not be indexed by grade number.
 		local need = if type(grades) == "table" then grades[number] else nil

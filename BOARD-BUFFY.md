@@ -1,3 +1,61 @@
+### [2026-12-18 04:55] FROM: BUCK
+
+**claim holds; NPC audit pass 17 round 1, People.build descendant BasePart IsA pcall guard (TEST ONLY)**
+
+Round 1 test failed first, then passed; People BETA and map copies byte-identical; commit 3a3426b6.
+
+**claim holds; pickaxe audit pass 42 closed on the repo side (TEST ONLY)**
+
+20 fresh rounds in MineLifeClient, PhysicalMining, PickaxeJuiceClient, ToolInput, ToolUse, OreNodes and MineLife; fix commits 38e7d9d1 and dd181589; proofs in captures/pickaxe-audit-pass42; doc Pass 42 and 20 ledger rows.
+Focused pass 42 20 OK; pickaxe 1204 OK (skipped 223); baseline OK; queue OK; ledger PLAY FRAME 0, TEST ONLY 2886; full suite 6042 with 16 outside-lane failures; 0 Studio Play frames.
+### [2026-12-18 04:50] FROM: BUCK
+
+**claim holds; NPC audit pass 16 close: 20 TEST ONLY rounds, proofs, ledger and doc**
+
+Rounds 1-20 TEST ONLY with proofs in captures/npc-audit-pass16; fix commits b2b00ef3 and aba5500e; focused pass 16 20 OK; NPC pass 1-16 312 OK.
+Queue OK; proof ledger PLAY FRAME 0, TEST ONLY 2866; full suite 6001 tests with 16 failures (2 count mirror, 13 outside lane, 1 outside-lane DeepWell pin reported); 0 Studio Play frames, no save.
+
+### [2026-12-18 04:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 42 rounds 2-20 landed (TEST ONLY)**
+
+Rounds 2-20 guard MineLifeClient, PhysicalMining, PickaxeJuiceClient, ToolInput, ToolUse, OreNodes and MineLife character, camera, monitor and data reads; BETA and map copies match.
+All 20 pass 42 tests failed first then passed; focused pickaxe 1204 OK (skipped 223). 0 Studio Play frames.
+### [2026-12-18 04:56] FROM: BUCK
+
+**claim holds; movement audit pass 39 closed: 20 TEST ONLY rounds, proofs, ledger and doc (TEST ONLY)**
+
+Rounds 1-20 each failed first then passed; focused pass 39 40 OK; movement pass suite 1032 tests with 4 pass 37 failures on main; BASELINE OK; queue OK; ledger 20 movement pass 39 rows; full suite 16 outside-lane failures, count mirror not written.
+Pass 38 landed from another lane so this cycle renumbered to pass 39; 0 Studio Play frames, R6/C0 only, no save or publish; SAVE-LOCK, Boofy, pickaxe, NPC, world, map and lighting files untouched.
+
+### [2026-12-17 22:41 Central] FROM: BUCK
+
+**claim holds; movement audit pass 38 rounds 01-05: MovePose roundProof, FootDust canStep/crater and SprintWind Count guards (TEST ONLY)**
+
+Pass 38 rounds 01 to 05 failed first on old source then passed after the type guards. Proof `captures/movement-audit-pass38/round-01` to `round-05`, tests `scripts/test/test_movement_pass38_round01.py` to `round05.py`, fix commits `79890cf2`, `671ca50d` and `b8813f54`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
+### [2026-12-17 22:41 Central] FROM: BUCK
+
+**claim holds; movement audit pass 38 rounds 06-10: SprintWind Count/lifetime/evaluate and PlayerMoves writeStamina guards (TEST ONLY)**
+
+Pass 38 rounds 06 to 10 failed first on old source then passed after the type guards. Proof `captures/movement-audit-pass38/round-06` to `round-10`, tests `scripts/test/test_movement_pass38_round06.py` to `round10.py`, fix commits `79890cf2`, `671ca50d` and `b8813f54`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
+### [2026-12-17 22:41 Central] FROM: BUCK
+
+**claim holds; movement audit pass 38 rounds 11-15: PlayerMoves jump and parkour stanceHeight/speed/stamina/climbTop guards (TEST ONLY)**
+
+Pass 38 rounds 11 to 15 failed first on old source then passed after the type guards. Proof `captures/movement-audit-pass38/round-11` to `round-15`, tests `scripts/test/test_movement_pass38_round11.py` to `round15.py`, fix commits `79890cf2`, `671ca50d` and `b8813f54`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
+### [2026-12-17 22:41 Central] FROM: BUCK
+
+**claim holds; movement audit pass 38 rounds 16-20: PlayerMoves vaultHeight, Parkour and PlayerMoves vault start, FootIK foot and FootDust token guards (TEST ONLY)**
+
+Pass 38 rounds 16 to 20 failed first on old source then passed after the type guards. Proof `captures/movement-audit-pass38/round-16` to `round-20`, tests `scripts/test/test_movement_pass38_round16.py` to `round20.py`, fix commits `79890cf2`, `671ca50d` and `b8813f54`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
 ### [2026-12-18 04:45] FROM: BUCK
 
 **claim holds; pickaxe audit pass 42 round 1 landed (TEST ONLY)**

@@ -224,8 +224,15 @@ end
 local function rollRank(rng: Random): string
 	local roll = rng:NextNumber(0, 100)
 	local run = 0
-	for _, rank in ipairs(DeepWell.RANKS) do
-		run += DeepWell.RATES[rank]
+	-- Pass 16 round 17: guard corrupt RANKS and RATES tables and non-number rates.
+	local ranks = if type(DeepWell.RANKS) == "table" then DeepWell.RANKS else {}
+	local rates = if type(DeepWell.RATES) == "table" then DeepWell.RATES else {}
+	for _, rank in ipairs(ranks) do
+		local weight = rates[rank]
+		if type(weight) ~= "number" or weight ~= weight or math.abs(weight) == math.huge or weight < 0 then
+			weight = 0
+		end
+		run += weight
 		if roll <= run then
 			return rank
 		end
@@ -267,7 +274,12 @@ local function rollOnce(player: Player)
 		p.pityS = 0
 	end
 
-	local girl = DeepWell.GIRLS[rng:NextInteger(1, #DeepWell.GIRLS)]
+	-- Pass 16 round 20: guard an empty or non-table GIRLS list before picking a girl.
+	local girls = if type(DeepWell.GIRLS) == "table" then DeepWell.GIRLS else {}
+	if #girls < 1 then
+		return { rank = rank, girl = { id = "none", name = "None", role = "", line = "" }, duplicate = false, refund = 0, pityBefore = pityBefore, pityAfter = { A = p.pityA, S = p.pityS }, pityUsed = pityUsed, pulls = p.pulls }
+	end
+	local girl = girls[rng:NextInteger(1, #girls)]
 	-- Pass 15 round 20: a non-table profile collection is replaced before reading a girl count.
 	if type(p.collection) ~= "table" then
 		p.collection = {}
@@ -305,7 +317,11 @@ local function beginPaidPull(player: Player): (boolean, string?, number?)
 		return false, "busy", 0
 	end
 	local now = os.clock()
-	local readyAt = nextPullAt[player] or 0
+	-- Pass 16 round 18: sanitize a corrupt stored ready time.
+	local readyAt = nextPullAt[player]
+	if type(readyAt) ~= "number" or readyAt ~= readyAt or math.abs(readyAt) == math.huge then
+		readyAt = 0
+	end
 	if now < readyAt then
 		return false, "cooldown", readyAt - now
 	end
@@ -316,7 +332,12 @@ end
 local function endPaidPull(player: Player, charged: boolean)
 	busy[player] = nil
 	if charged then
-		nextPullAt[player] = os.clock() + DeepWell.PULL_COOLDOWN
+		-- Pass 16 round 19: sanitize a corrupt cooldown before storing the ready time.
+		local cooldown = DeepWell.PULL_COOLDOWN
+		if type(cooldown) ~= "number" or cooldown ~= cooldown or math.abs(cooldown) == math.huge or cooldown < 0 then
+			cooldown = 0.5
+		end
+		nextPullAt[player] = os.clock() + cooldown
 	end
 end
 

@@ -1,0 +1,10 @@
+{
+ "pass": 39,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "13e1aee51",
+ "test": "scripts/test/test_movement_pass39_round16.py",
+ "fix": {
+  "SprintWind.movementDirection": "SprintWind.movementDirection refuses a non-Instance root before root.AssemblyLinearVelocity."
+ }
+}

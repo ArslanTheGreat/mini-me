@@ -107,7 +107,7 @@ local function canStep(speed: number, grounded: boolean): boolean
 	if grounded ~= true then
 		return false
 	end
-	local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end; return s >= CONFIG.minStepSpeed
+	if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end; return s >= CONFIG.minStepSpeed
 end
 
 -- PASS 328: THE INDENTATION AND THE CHUNKS. The old big dark CrackedLava disc is gone. The pooled slot
@@ -391,7 +391,7 @@ local function footAt(character, root, side): (Vector3, string)
 end
 
 local function stopStepSounds(): ()
-	local token = tonumber(state.soundToken) or 0; if token ~= token or math.abs(token) == math.huge then token = 0 end; state.soundToken = token + 1
+	if type(state.soundToken) ~= "number" and type(state.soundToken) ~= "string" then state.soundToken = 0 end; local token = tonumber(state.soundToken) or 0; if token ~= token or math.abs(token) == math.huge then token = 0 end; state.soundToken = token + 1
 	if sound and sound.IsPlaying then
 		sound:Stop()
 	end
@@ -598,6 +598,7 @@ local function showCrater(fallHeight: number, position: Vector3?, normal: Vector
 	if (type(position) ~= "userdata" and type(position) ~= "table") or (type(normal) ~= "userdata" and type(normal) ~= "table") then return false end
 	local px, py, pz = position.X, position.Y, position.Z
 	local nx, ny, nz = normal.X, normal.Y, normal.Z
+	if type(px) ~= "number" then px = 0 end; if type(py) ~= "number" then py = 0 end; if type(pz) ~= "number" then pz = 0 end; if type(nx) ~= "number" then nx = 0 end; if type(ny) ~= "number" then ny = 0 end; if type(nz) ~= "number" then nz = 0 end
 	if px ~= px or py ~= py or pz ~= pz or nx ~= nx or ny ~= ny or nz ~= nz
 		or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge
 		or math.abs(nx) == math.huge or math.abs(ny) == math.huge or math.abs(nz) == math.huge then
@@ -605,6 +606,7 @@ local function showCrater(fallHeight: number, position: Vector3?, normal: Vector
 	end
 	local fvx, fvy, fvz = 0, 0, 0
 	if type(foot) == "userdata" or type(foot) == "table" then
+		if type(foot) == "table" then if type(foot.X) ~= "number" and type(foot.X) ~= "string" then foot.X = 0 end; if type(foot.Y) ~= "number" and type(foot.Y) ~= "string" then foot.Y = 0 end; if type(foot.Z) ~= "number" and type(foot.Z) ~= "string" then foot.Z = 0 end end
 		fvx, fvy, fvz = tonumber(foot.X) or 0, tonumber(foot.Y) or 0, tonumber(foot.Z) or 0; if fvx ~= fvx or math.abs(fvx) == math.huge then fvx = 0 end; if fvy ~= fvy or math.abs(fvy) == math.huge then fvy = 0 end; if fvz ~= fvz or math.abs(fvz) == math.huge then fvz = 0 end
 	end
 	if fallHeight < CRATER.minFall then
@@ -766,6 +768,7 @@ end
 
 local function step(dt: number): ()
 	if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end; updateChunks(dt)
+	if type(state.wasAir) ~= "boolean" then state.wasAir = false end
 	if not CONFIG.enabled then
 		return
 	end
@@ -829,11 +832,13 @@ local function step(dt: number): ()
 	local grounded = not air and (hstate == Enum.HumanoidStateType.Running or hstate == Enum.HumanoidStateType.Landed)
 
 	if air then
+		local rootY = root.Position.Y; if rootY ~= rootY or math.abs(rootY) == math.huge then rootY = state.airPeak or 0 end
 		if not state.wasAir then
-			state.airPeak = root.Position.Y
+			state.airPeak = rootY
 			state.airTime = 0
 		end
-		state.airPeak = math.max(state.airPeak or root.Position.Y, root.Position.Y)
+		if type(state.airPeak) ~= "number" or state.airPeak ~= state.airPeak or math.abs(state.airPeak) == math.huge then state.airPeak = rootY end
+		state.airPeak = math.max(state.airPeak or rootY, rootY)
 		state.airTime += dt
 		state.wasAir = true
 		state.clock = 0

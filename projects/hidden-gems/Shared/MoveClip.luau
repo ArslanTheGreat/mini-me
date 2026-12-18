@@ -145,6 +145,7 @@ end
 function MoveClip.settleScale(t: number): number
 	local cfg = MoveClip.UPGRADE_CFG
 	local seconds = cfg.settleSeconds
+	if type(t) == "string" then t = tonumber(t) or 0 end
 	if type(t) ~= "number" or t ~= t or math.abs(t) == math.huge then
 		return 0
 	end
@@ -310,7 +311,7 @@ MoveClip.DIRECTION_ORDER = { "forward", "forwardLeft", "left", "backLeft", "back
 -- `right` and not `left`: measured with the absolute angle only, right, back-right and forward-right all fell on
 -- their left-hand names.
 function MoveClip.directionFor(angleDegrees: number): string
-	if type(angleDegrees) ~= "number" or angleDegrees ~= angleDegrees or math.abs(angleDegrees) == math.huge then angleDegrees = 0 end
+	if type(angleDegrees) == "string" then angleDegrees = tonumber(angleDegrees) or 0 end; if type(angleDegrees) ~= "number" or angleDegrees ~= angleDegrees or math.abs(angleDegrees) == math.huge then angleDegrees = 0 end
 	local index = (math.floor(angleDegrees / 45 + 0.5) % 8) + 1
 	return MoveClip.DIRECTION_ORDER[index]
 end

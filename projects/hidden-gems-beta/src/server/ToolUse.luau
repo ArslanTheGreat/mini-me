@@ -27,6 +27,10 @@ local REMOTE_NAME = "HG_ToolUse"
 local lastUse = {} -- [player] = { [id] = os.clock() }
 
 local function known(id)
+	-- Pass 42 round 17: a non-table Tools.IDS must not be walked with ipairs.
+	if type(Tools.IDS) ~= "table" then
+		return false
+	end
 	for _, knownId in ipairs(Tools.IDS) do
 		if knownId == id then
 			return true
@@ -38,6 +42,10 @@ end
 local useTokens = {} -- [player] = { [name] = token }
 
 local function setFor(player, name, seconds)
+	-- Pass 42 round 18: a non-Instance player must not be written.
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	-- Pass 43 round 18: a non-string attribute name or non-finite delay must not reach SetAttribute or task.delay.
 	if type(name) ~= "string" or name == "" then
 		return
