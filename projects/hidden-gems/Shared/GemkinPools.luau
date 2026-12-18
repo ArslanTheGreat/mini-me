@@ -144,6 +144,15 @@ function Pools.keyFor(map, floor, kind, tier, zone)
 	if type(tier) ~= "number" or tier ~= tier or math.abs(tier) == math.huge then
 		tier = 0
 	end
+	if type(map) ~= "string" then
+		map = "*"
+	end
+	if type(kind) ~= "string" then
+		kind = ""
+	end
+	if type(zone) ~= "string" then
+		zone = "*"
+	end
 	return string.format("%s|%d|%s|%d|%s", map or "*", floor, kind, tier, zone or "*")
 end
 
@@ -360,6 +369,9 @@ end
 
 function Pools.find(floor, kind, tier, map, zone)
 	if type(floor) ~= "number" or type(kind) ~= "string" or type(tier) ~= "number" then
+		return nil
+	end
+	if floor ~= floor or math.abs(floor) == math.huge or tier ~= tier or math.abs(tier) == math.huge then
 		return nil
 	end
 	local m = map or "*"

@@ -394,13 +394,30 @@ function People.build(cfg): Model?
 	local skin = cfg.skin or AREA_SKIN[areaName] or Color3.fromRGB(232, 196, 168)
 	local shirt = cfg.shirt or AREA_SHIRT[areaName] or Color3.fromRGB(72, 104, 148)
 	local trousers = cfg.trousers or AREA_TROUSERS[areaName] or Color3.fromRGB(58, 62, 74)
-	if not validColour(skin) then
+	-- Pass 36 round 13: guard the skin colour check inside pcall.
+	local okSkinCheck = pcall(function()
+		if not validColour(skin) then
+			skin = AREA_SKIN[areaName] or Color3.fromRGB(232, 196, 168)
+		end
+	end)
+	if not okSkinCheck then
 		skin = AREA_SKIN[areaName] or Color3.fromRGB(232, 196, 168)
 	end
-	if not validColour(shirt) then
+	-- Pass 36 round 14: guard the shirt and trousers colour checks inside pcall.
+	local okShirtCheck = pcall(function()
+		if not validColour(shirt) then
+			shirt = AREA_SHIRT[areaName] or Color3.fromRGB(72, 104, 148)
+		end
+	end)
+	if not okShirtCheck then
 		shirt = AREA_SHIRT[areaName] or Color3.fromRGB(72, 104, 148)
 	end
-	if not validColour(trousers) then
+	local okTrousersCheck = pcall(function()
+		if not validColour(trousers) then
+			trousers = AREA_TROUSERS[areaName] or Color3.fromRGB(58, 62, 74)
+		end
+	end)
+	if not okTrousersCheck then
 		trousers = AREA_TROUSERS[areaName] or Color3.fromRGB(58, 62, 74)
 	end
 	local areaFace = AREA_FACE[areaName] or "round"
@@ -1063,7 +1080,10 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 	local first, second = waypoints[1], waypoints[2]
 	local firstGap = (second - first).Magnitude
 	if not finite(firstGap) or (second - first).Magnitude < MIN_SEGMENT then
-		warn("[People] walkLoop refused identical first two waypoints")
+		-- Pass 36 round 16: guard the identical waypoint warn inside pcall.
+		pcall(function()
+			warn("[People] walkLoop refused identical first two waypoints")
+		end)
 		return nil
 	end
 	for index = 1, #waypoints do
@@ -1078,7 +1098,14 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 	local path = {}
 	for index = 1, #waypoints do
 		local wp = waypoints[index]
-		path[index] = Vector3.new(wp.X, wp.Y, wp.Z)
+		-- Pass 36 round 15: guard the path point creation inside pcall.
+		local okPoint, point = pcall(function()
+			local point = Vector3.new(wp.X, wp.Y, wp.Z)
+			return point
+		end)
+		if okPoint then
+			path[index] = point
+		end
 	end
 	waypoints = path
 	-- Pass 26 round 11: guard the walker Humanoid lookup inside pcall.
