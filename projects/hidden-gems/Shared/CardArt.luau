@@ -925,6 +925,9 @@ function CardArt.draw(parent, g, opts)
 	local statUnderline = frame(root, "Stat underline", UDim2.fromOffset(10, 132), UDim2.fromOffset(76, 2), rank.colour)
 	statUnderline.BackgroundTransparency = 0.4
 	statUnderline.ZIndex = 4
+	local statPlate = frame(root, "Stat plate", UDim2.fromOffset(11, 122), UDim2.fromOffset(74, 11), INK)
+	statPlate.BackgroundTransparency = 0.4
+	statPlate.ZIndex = 4
 	local frameFoot = frame(root, "Frame foot", UDim2.fromOffset(CardArt.FRAME_FOOT.x, CardArt.FRAME_FOOT.y),
 		UDim2.fromOffset(CardArt.FRAME_FOOT.w, CardArt.FRAME_FOOT.h), FRAME_INK)
 	frameFoot.ZIndex = 2
