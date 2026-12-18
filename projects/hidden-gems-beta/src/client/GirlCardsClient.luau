@@ -1569,6 +1569,9 @@ local function endReveal()
 end
 
 playReveal = function(girlId)
+	if not (type(girlId) == "string" or (type(girlId) == "number" and girlId == girlId and girlId ~= math.huge and girlId ~= -math.huge)) then
+		return
+	end
 	local girl = girlById(girlId)
 	if not girl then
 		return
