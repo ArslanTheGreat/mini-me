@@ -86,18 +86,20 @@ local function useTool(source: string)
 	if type(id) ~= "string" then
 		return
 	end
-	if not ready(id, tool) then
-		return
-	end
 	-- the server opens HG_ToolUse in ReplicatedStorage; a folder of the same name is accepted too
+	-- Pass 33 round 06: resolve the remote before ready spends the local cooldown.
 	local use = ReplicatedStorage:FindFirstChild("HG_ToolUse")
 	if not use then
 		local folder = ReplicatedStorage:FindFirstChild("HG_ToolRemotes")
 		use = folder and folder:FindFirstChild("HG_ToolUse")
 	end
-	if use and use:IsA("RemoteEvent") then
-		use:FireServer(id)
+	if not (use and use:IsA("RemoteEvent")) then
+		return
 	end
+	if not ready(id, tool) then
+		return
+	end
+	use:FireServer(id)
 	-- one line so the log shows the tap reached us
 	print(string.format("[Tool] %s used from %s", id, source))
 end

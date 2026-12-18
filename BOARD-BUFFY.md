@@ -1,3 +1,9 @@
+### [2026-12-18 03:08] FROM: BUCK
+
+**claim holds; pickaxe audit pass 33 round 6: ToolInput use cooldown order (TEST ONLY)**
+
+ToolInput.useTool resolves a valid HG_ToolUse RemoteEvent before ready spends the local cooldown; TEST ONLY, 0 Play frames.
+
 ### [2026-12-18 03:07] FROM: BUCK
 
 **claim holds; pickaxe audit pass 33 rounds 2-5 and 20: juice sound lifecycle, deferred bind, stage reads and pool rebuild (TEST ONLY)**
