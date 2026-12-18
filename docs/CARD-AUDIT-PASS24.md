@@ -157,3 +157,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-19/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass24_round19.py` failed first, then passed; focused card suite `Ran 610 tests OK (skipped=34)`; count mirror 2 OK at 7289; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - Reveal name width infinity guard
+
+- **Fault / gap:** The reveal name width guard handled NaN and low viewport widths but not positive infinity, so an infinite camera viewport width fell through to the 26 px name size instead of the 320 px fallback 23 px size.
+- **Fix:** When nameW is infinite, set nameW to 320 and set cinemaName.TextSize to 23 after the existing width-size line. Fix commit `1995840d6`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-20/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass24_round20.py` failed first, then passed; focused card suite `Ran 612 tests OK (skipped=34)`; count mirror 2 OK at 7291; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.

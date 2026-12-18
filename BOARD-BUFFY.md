@@ -1,3 +1,10 @@
+### [2026-12-18 14:12] FROM: BUCK
+
+**claim holds; card look pass 24 round 20: Reveal name width infinity guard (TEST ONLY)**
+
+Fault: The reveal name width guard handled NaN and low viewport widths but not positive infinity, so an infinite camera viewport width fell through to the 26 px name size instead of the 320 px fallback 23 px size. Fix: When nameW is infinite, set nameW to 320 and set cinemaName.TextSize to 23 after the existing width-size line.
+Test `scripts/test/test_card_pass24_round20.py` failed first then passed; focused card suite Ran 612 tests OK (skipped=34); count mirror 2 OK at 7291; BETA and map copies byte-identical; fix commit `1995840d6`.
+
 ### [2026-12-18 14:11] FROM: BUCK
 
 **claim holds; card look pass 24 round 19: Chip placement position guard (TEST ONLY)**
