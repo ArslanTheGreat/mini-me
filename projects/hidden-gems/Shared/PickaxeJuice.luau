@@ -31,6 +31,7 @@ PickaxeJuice.FEEL_PASS_56 = 56
 PickaxeJuice.FEEL_PASS_57 = 57
 PickaxeJuice.FEEL_PASS_58 = 58
 PickaxeJuice.FEEL_PASS_59 = 59
+PickaxeJuice.FEEL_PASS_60 = 60
 
 PickaxeJuice.CONFIG = {
 	-- one switch for the whole pass: false and every effect below stops, with no other edit
@@ -201,6 +202,30 @@ PickaxeJuice.CONFIG = {
 	impactRingWhite = 0.10,
 	sparkLift = 0.08,
 	impactFrameWarm = 0.08,
+
+	-- Pickaxe feel pass 60: slash crest/rise/tail heat, weak spot shine, break dust and shade collapse.
+	slashCrestGlint = 0.06,
+	slashRise = 0.03,
+	slashTailHeat = 0.07,
+	weakSpot = true,
+	weakSpotHits = 2,
+	weakSpotSeconds = 0.55,
+	weakSpotSize = 0.34,
+	weakSpotMove = 0.42,
+	weakSpotColour = Color3.fromRGB(255, 250, 224),
+	breakDust = true,
+	breakDustCount = 4,
+	breakDustSeconds = 0.42,
+	breakDustSize = 0.30,
+	breakDustDrift = 0.22,
+	breakDustLift = 0.10,
+	breakDustColour = Color3.fromRGB(150, 138, 122),
+	breakShade = true,
+	breakShadeSeconds = 0.20,
+	breakShadeWidth = 0.9,
+	breakShadeHeight = 1.1,
+	breakShadeColour = Color3.fromRGB(26, 22, 18),
+	breakShadeTransparency = 0.35,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the
