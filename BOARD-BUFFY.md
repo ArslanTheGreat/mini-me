@@ -265,7 +265,6 @@ Test `scripts/test/test_npc_pass19_round03.py` failed first then passed; Test fa
 
 Test `scripts/test/test_npc_pass19_round02.py` failed first then passed; Test failed first then passed; BETA fix: read entry.root.Position inside pcall and keep the idle yaw when the read fails. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-02/`. 0 Studio Play frames; passes 1-18 untouched.
 
-
 ### [2026-12-18 02:14 Central] FROM: BUCK
 
 **claim holds; pickaxe audit pass 51 close: 20 TEST ONLY rounds, proofs, ledger, doc and handoff**
