@@ -2371,6 +2371,9 @@ function PickaxeCarry.reset()
 	end
 	state = nil
 	local current = player.Character
+	if current and typeof(current) ~= "Instance" then
+		current = nil
+	end
 	if current then
 		clearAttributes(current, nil)
 		for _, child in ipairs(current:GetChildren()) do

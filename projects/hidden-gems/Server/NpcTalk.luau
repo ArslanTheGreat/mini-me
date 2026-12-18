@@ -122,7 +122,8 @@ function NpcTalk.linesFor(name: string, model: any?): { string }
 	for _, role in ipairs(ROLE_ORDER) do
 		if string.find(lower, role, 1, true) then
 			local lines = NpcTalk.LINES[role]
-			if lines then
+			-- Pass 14 round 10: only a table role line list can be chosen.
+			if type(lines) == "table" then
 				chosen = lines
 				break
 			end
@@ -154,7 +155,11 @@ local function inTownFolk(model): boolean
 end
 
 local function isPerson(model): boolean
-	if not model:IsA("Model") or not model:FindFirstChildOfClass("Humanoid") then
+	-- Pass 14 round 9: a non-Instance model is not a person.
+	local okModel, isModel = pcall(function()
+		return model:IsA("Model")
+	end)
+	if not okModel or not isModel or not model:FindFirstChildOfClass("Humanoid") then
 		return false
 	end
 	if string.sub(model.Name, 1, 5) == "Girl_" then
@@ -232,6 +237,10 @@ local last = {}
 local closed = 0
 
 function NpcTalk.start()
+	-- Pass 14 round 11: a corrupt prompt range falls back to the default ten studs.
+	if type(NpcTalk.REACH) ~= "number" or NpcTalk.REACH ~= NpcTalk.REACH or math.abs(NpcTalk.REACH) == math.huge or NpcTalk.REACH <= 0 then
+		NpcTalk.REACH = 10
+	end
 	local remote = ReplicatedStorage:FindFirstChild(NpcTalk.REMOTE)
 	if remote and not remote:IsA("RemoteEvent") then
 		remote:Destroy()

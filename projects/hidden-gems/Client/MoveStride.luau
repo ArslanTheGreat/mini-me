@@ -103,6 +103,7 @@ local function aimRotation(direction: Vector3)
 end
 
 local function capture(character)
+	if typeof(character) ~= "Instance" then return nil end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid or humanoid.RigType ~= Enum.HumanoidRigType.R6 then
 		return nil
@@ -145,7 +146,7 @@ local function capture(character)
 end
 
 local function publish(character, active: boolean, phase: number?, separation: number?, cadence: number?, speed: number?)
-	if not character or not character.Parent then
+	if typeof(character) ~= "Instance" or not character.Parent then
 		return
 	end
 	character:SetAttribute("HG_StrideActive", active)

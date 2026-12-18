@@ -407,6 +407,10 @@ local function healthOf(player: Player): number
 end
 
 local function hurt(player: Player, amount: number, from: Vector3)
+	-- Pass 39 round 2: a non-Instance player must not be read for a character.
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then return end
@@ -600,6 +604,11 @@ local function loopCritter(creature, points: { Vector3 }, speed: number, hover: 
 		local t = 0
 		while creature.model.Parent do
 			local now = os.clock()
+			-- Pass 39 round 3: a non-number, non-string HG_RootUntil must not be passed to tonumber.
+			local rawRootUntil = creature.model:GetAttribute("HG_RootUntil")
+			if type(rawRootUntil) ~= "number" and type(rawRootUntil) ~= "string" then
+				creature.model:SetAttribute("HG_RootUntil", nil)
+			end
 			local rootUntil = tonumber(creature.model:GetAttribute("HG_RootUntil")) or 0
 			-- Pass 35 round 17: a non-number, non-string HG_RootSlowUntil must not be passed to tonumber.
 			local rawSlowUntil = creature.model:GetAttribute("HG_RootSlowUntil")
@@ -784,14 +793,24 @@ local function swingGap(player: Player): number
 			end
 		end
 		if type(pick) ~= "number" then
-			pick = tonumber(player:GetAttribute("BETA_Pick")) or 1
+			-- Pass 39 round 4: a non-number, non-string BETA_Pick must not be passed to tonumber.
+			local rawPick = player:GetAttribute("BETA_Pick")
+			if type(rawPick) ~= "number" and type(rawPick) ~= "string" then
+				rawPick = nil
+			end
+			pick = tonumber(rawPick) or 1
 		end
 		-- Pass 26 round 15: a NaN or infinite BETA_Pick must read as the base pick.
 		if type(pick) ~= "number" or pick ~= pick or math.abs(pick) == math.huge then
 			pick = 1
 		end
 		local pickIndex = math.clamp(math.floor(pick), 1, #gaps)
-		local fallback = tonumber(gaps[pickIndex])
+		-- Pass 39 round 5: a non-number, non-string gap entry must not be passed to tonumber.
+		local rawGap = gaps[pickIndex]
+		if type(rawGap) ~= "number" and type(rawGap) ~= "string" then
+			rawGap = nil
+		end
+		local fallback = tonumber(rawGap)
 		if fallback and fallback > 0 then
 			return fallback
 		end
@@ -879,6 +898,11 @@ local function startRemotes()
 		swingAt[player] = now
 		-- Pass 4 round 4: count only swings that pass the cooldown, not taps that were dropped.
 		-- Pass 21 round 16: a corrupted Mine_Swings counter must not error or poison the count.
+		-- Pass 39 round 6: a non-number, non-string Mine_Swings must not be passed to tonumber.
+		local rawSwings = player:GetAttribute("Mine_Swings")
+		if type(rawSwings) ~= "number" and type(rawSwings) ~= "string" then
+			player:SetAttribute("Mine_Swings", nil)
+		end
 		local swings = tonumber(player:GetAttribute("Mine_Swings"))
 		if not swings or swings ~= swings or swings < 0 or math.abs(swings) == math.huge then
 			swings = 0

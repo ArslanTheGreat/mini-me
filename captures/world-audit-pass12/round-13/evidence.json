@@ -1,0 +1,10 @@
+{
+ "pass": 12,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "5a14ec71",
+ "test": "scripts/test/test_world_pass12_round13.py",
+ "fix": {
+  "AreaLight Light.start resets the light counter": "set lights = 0 before hosts = {} at the top of Light.start, in BETA and the map copy."
+ }
+}

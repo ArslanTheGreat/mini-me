@@ -619,6 +619,14 @@ function PickaxeJuice.windowFrames(): (number, number)
 	-- Pass 20 round 9: a NaN, infinite or non-number FOLLOW_FRAME must fall back before the trail window.
 	local endFrame = tonumber(PickaxeClip.FOLLOW_FRAME)
 	if not endFrame or endFrame ~= endFrame or endFrame < 0 or math.abs(endFrame) == math.huge then
+		-- Pass 39 round 15: a non-number, non-string CONTACT_FRAME must not be passed to tonumber in the fallback.
+		if type(PickaxeClip.CONTACT_FRAME) ~= "number" and type(PickaxeClip.CONTACT_FRAME) ~= "string" then
+			PickaxeClip.CONTACT_FRAME = nil
+		end
+		-- Pass 39 round 16: a non-number, non-string FOLLOW_FRAMES must not be passed to tonumber in the fallback.
+		if type(PickaxeClip.FOLLOW_FRAMES) ~= "number" and type(PickaxeClip.FOLLOW_FRAMES) ~= "string" then
+			PickaxeClip.FOLLOW_FRAMES = nil
+		end
 		endFrame = (tonumber(PickaxeClip.CONTACT_FRAME) or 0) + (tonumber(PickaxeClip.FOLLOW_FRAMES) or 0)
 	end
 	if endFrame ~= endFrame or endFrame < 0 or math.abs(endFrame) == math.huge then

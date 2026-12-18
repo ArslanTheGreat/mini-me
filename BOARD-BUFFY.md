@@ -25,6 +25,90 @@ Pass 37 tests 06-10 pass; movement suite 912 OK (skipped 141); maps byte-identic
 
 R01 MoveStride.publish phase/separation types; R02 MoveStride.publish cadence/speed types; R03 MovementClips.choose speed type; R04 choose wishWorld X/Z field types; R05 choose facing X/Z field types.
 Pass 37 tests 01-05 pass; movement suite 912 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+### [2026-12-17 22:12 Central] FROM: BUCK
+
+**claim holds; map audit pass 24 rounds 1-5: Guide unlocked/owned/pageFloor/buy/starter guards (TEST ONLY)**
+
+R1 `Guide.unlocked` guards a non-table profile; R2 `Guide.ownedOf` guards profile and inventory tables; R3 `Guide.pageFloor` checks value type before tonumber; R4 `Guide.buy` keeps p.guide a table; R5 `Guide.giveStarter` guards profile, inventory, gemkin, cards, met and party tables. Tests 1-5 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:12 Central] FROM: BUCK
+
+**claim holds; map audit pass 24 rounds 6-10: GemGrowth progress/cost/share/row and GemkinMine channel guards (TEST ONLY)**
+
+R6 `Growth.progress` guards steps config; R7 `Growth.cost` guards maxLevel and levelCost; R8 `Growth.share` guards idleWorkRate and rateStep; R9 `Growth.row` sanitizes maxLevel, rateStep and refillStep; R10 `GemkinMine.channelOf` guards a non-string effect. Tests 6-10 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:12 Central] FROM: BUCK
+
+**claim holds; map audit pass 24 rounds 11-15: GemkinMine damage/work/endurance/swing and HG_Warp Places guards (TEST ONLY)**
+
+R11 `GemkinMine.damage` guards swing, seamHealth and progress; R12 `GemkinMine.work` guards nil ore/player and non-number seconds; R13 `enduranceFactor` sanitizes endurance config and ref; R14 `GemkinMine.swing` guards tierReference, luckK and ctx; R15 `HG_Warp.onTriggered` guards Warp.Places table. Tests 11-15 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:12 Central] FROM: BUCK
+
+**claim holds; map audit pass 24 rounds 16-20: HG_Warp place id, OreRevamp seam/map guards and VillageCavern reset guard (TEST ONLY)**
+
+R16 `HG_Warp.onTriggered` refuses non-number or non-finite place id; R17 `OreRevamp.seamHealthOf` guards oreHealth and qualitySeams config; R18 `OreRevamp.fractionOf` guards state and health numbers; R19 `Ore.onMap` guards node Instance and Warp.Places; R20 both `VillageCavern` copies guard reset holder Instance. Tests 16-20 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:12 Central] FROM: BUCK
+
+**claim holds; map audit pass 24 close: 20 fresh rounds, proofs and docs (TEST ONLY)**
+
+Pass 24 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass24/`, 20 `map pass 24` ledger rows and doc `docs/MAP-AUDIT-PASS24.md`; 0 Studio Play frames. Fixes: R1-R5 `Guide.luau` unlocked/ownedOf/pageFloor/buy/giveStarter guards; R6-R9 `GemGrowth` progress/cost/share/row config guards; R10-R14 `GemkinMine` channelOf/damage/work/enduranceFactor/swing guards; R15-R16 `HG_Warp.onTriggered` Places and place id guards; R17-R19 `OreRevamp` seamHealthOf/fractionOf/onMap guards; R20 both `VillageCavern` copies reset holder guard. Focused `test_map_pass24_round1..20` Ran 20 tests OK; full suite Ran 5732 tests, 12 failures before mirror sync (2 mirror fixed by 5732 sync, 10 baseline outside pass 24); real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; no save, no publish.
+
+### [2026-12-18 04:12] FROM: BUCK
+
+**claim holds; NPC audit pass 14 rounds 02-20: People, TownFolk, NpcTalk, TalkBox, Guidance and DeepWell guards (TEST ONLY)**
+
+Rounds 2-20 fix pcall and finite guards in NPC source; 19 new tests fail on old source and pass after; BETA and map copies synced. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 04:11] FROM: BUCK
+
+**claim holds; pickaxe audit pass 39 rounds 14-20: OreNodes, PickaxeJuice and JuiceClient guards (TEST ONLY)**
+
+Rounds 14-20: OreNodes empty LETTERS, windowFrames raw CONTACT_FRAME and FOLLOW_FRAMES fallbacks, JuiceClient flash/chips/floatNumber origins and shake character.
+Tests 14-20 failed on old source and pass; focused pickaxe suite 1144 OK; map copies identical.
+
+### [2026-12-18 04:11] FROM: BUCK
+
+**claim holds; pickaxe audit pass 39 rounds 7-13: PhysicalMining, ToolUse and ToolOwn guards (TEST ONLY)**
+
+Rounds 7-13: PhysicalMining pickaxeInHand character, strike raw Pick, report raw Stage and seam; ToolUse bandage and onUse characters; ToolOwn.equip non-string id.
+Tests 7-13 failed on old source and pass; map copies identical.
+
+### [2026-12-18 04:11] FROM: BUCK
+
+**claim holds; pickaxe audit pass 39 rounds 2-6: MineLife hurt, root timer, swing gap and swing counter guards (TEST ONLY)**
+
+Rounds 2-6: MineLife.hurt non-Instance player, loopCritter raw HG_RootUntil, swingGap raw BETA_Pick and gap entry, Swing listener raw Mine_Swings.
+Tests 2-6 failed on old source and pass; stale pass4 round05 pin updated for rawPick; map copies identical.
+**claim holds; movement audit pass 36 rounds 2-20: Parkour, PlayerMoves, FootDust, FootIK, Stance, Stride, Feel, Wind and Locomotion guards (TEST ONLY)**
+
+19 fresh rounds each failed on old source then passed; all map copies byte-identical; movement pass suite 912 OK (skipped 141).
+R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
+
+### [2026-12-18 04:06] FROM: BUCK
+
+**claim holds; pickaxe audit pass 39 round 1: PickaxeCarry.reset guards non-Instance player.Character (TEST ONLY)**
+
+Round 1 test: scripts/test/test_pickaxe_pass39_round01.py (failed on old source, passes now).
+Fix: PickaxeCarry.reset nil-guards a non-Instance character before attribute cleanup; BETA and map copies identical.
+**claim holds; movement audit pass 36 round 1: SprintStamina.seconds clamps negative stored value (TEST ONLY)**
+
+Pass 36 claimed after pass 35 closed on newest main; round 1 test failed first then passed; map copy byte-identical.
+R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
+### [2026-12-18 04:07] FROM: BUCK
+
+**claim holds; world pass 12 rounds 17-20: Claim, RusticLook and HoleGrid guards**
+
+Rounds 17-20 fixed: Claim.collect finite pending, RusticLook repaint counters, HoleGrid inclusive mine bounds with map branch kept and Claim.simulateReturn hours.
+Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save or publish.
+
+### [2026-12-18 04:05] FROM: BUCK
+
+**claim holds; world pass 12 rounds 12-16: BagClient, AreaLight, SeamRush, TravelDoors and WorldPaint guards**
+
+Rounds 12-16 fixed: SnipeHud type, AreaLight light counter, SeamRush forced tier, TravelDoors sourceId type and WorldPaint paint-off boolean.
+Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 21:55 Central] FROM: BUCK
 
@@ -75,6 +159,13 @@ Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save o
 
 Rounds 2-6 fixed: SeamWalk.next home, UltimateBar payload seconds, PhotoHelper shot clamps, FindGround plinth probe and DayCycle dark-zone boolean.
 Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save or publish.
+### [2026-12-18 04:11] FROM: BUCK
+
+**claim holds; NPC audit pass 14 round 01: People.place reads floorCF.LookVector inside pcall (TEST ONLY)**
+
+Pass 14 claimed; round 1 test fails on old source and passes after the fix. People BETA and map copies stay byte-identical. TEST ONLY, 0 Studio Play frames.
+>>>>>>> 570aa228 (NPC pass 14 round 1: People.place reads home LookVector inside pcall (TEST ONLY))
+
 
 ### [2026-12-18 03:56] FROM: BUCK
 

@@ -319,7 +319,11 @@ local function clearAt(x: number, y: number, z: number): boolean
 	params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}
 	local parts = workspace:GetPartBoundsInBox(CFrame.new(x, y + 2.8, z), Vector3.new(4.2, 4.8, 4.2), params)
 	for _, part in ipairs(parts) do
-		if part:IsA("BasePart") then
+		-- Pass 14 round 6: ignore a non-Instance overlap entry before IsA.
+		local okPart, isPart = pcall(function()
+			return part:IsA("BasePart")
+		end)
+		if okPart and isPart then
 			local tr = part.Transparency
 			if part.CanCollide or type(tr) ~= "number" or tr ~= tr or math.abs(tr) == math.huge or tr < 1 then
 				return false
@@ -354,9 +358,12 @@ local function nearestDoorway(pos: Vector3): (string, number)
 	end
 	if type(px) == "number" and type(pz) == "number" and finite(px) and finite(pz) then
 		for _, d in ipairs(doors) do
-			if d and d.Parent and d.Position then
-				local here = d.Position
-				if finite(here.X) and finite(here.Y) and finite(here.Z) then
+			if d and d.Parent then
+				-- Pass 14 round 7: read the door Position inside pcall so a malformed door is skipped.
+				local okPos, here = pcall(function()
+					return d.Position
+				end)
+				if okPos and here and finite(here.X) and finite(here.Y) and finite(here.Z) then
 					local dx, dz = here.X - px, here.Z - pz
 					local dist = math.sqrt(dx * dx + dz * dz)
 					if dist < bestDist then
@@ -597,8 +604,10 @@ function TownFolk.start()
 			continue
 		end
 		model.Parent = holder
-		local lookX = cfg.look and cfg.look.X
-		local lookZ = cfg.look and cfg.look.Z
+		-- Pass 14 round 8: only read a table look target, so a malformed cfg.look is ignored, not an error.
+		local safeLook = if type(cfg.look) == "table" then cfg.look else nil
+		local lookX = safeLook and safeLook.X
+		local lookZ = safeLook and safeLook.Z
 		if type(lookX) ~= "number" or type(lookZ) ~= "number" or lookX ~= lookX or lookZ ~= lookZ
 			or math.abs(lookX) == math.huge or math.abs(lookZ) == math.huge then
 			lookX, lookZ = x - 1, z

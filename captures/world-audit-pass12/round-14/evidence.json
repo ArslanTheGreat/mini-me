@@ -1,0 +1,10 @@
+{
+ "pass": 12,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "3125fd34",
+ "test": "scripts/test/test_world_pass12_round14.py",
+ "fix": {
+  "SeamRush.openNow rejects unknown or non-string forced tiers": "clear tierId to nil unless it is a string listed in SeamRush.NAMES before picking a tier, in BETA and the map copy."
+ }
+}

@@ -23,7 +23,7 @@ local HudLayout = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild(
 local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
 
 local snipe = gui:WaitForChild("SnipeHud", 30)
-if not snipe then
+if not snipe or not snipe:IsA("GuiObject") then
 	return "BagClient: no SnipeHud"
 end
 

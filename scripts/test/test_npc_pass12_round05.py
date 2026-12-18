@@ -17,7 +17,7 @@ class NpcPass12Round05(unittest.TestCase):
     def test_round(self) -> None:
         for path in (H.BETA / "server" / "TownFolk.luau", H.MAP / "Server" / "TownFolk.luau"):
             code = H.code_only(H.text(path))
-            block = code[code.index("local lookX = cfg.look and cfg.look.X"):code.index("local spot = Vector3.new(x, floorY + 3.0, z)")]
+            block = code[code.index("local safeLook"):code.index("local spot = Vector3.new(x, floorY + 3.0, z)")]
             self.assertIn("local lookDX, lookDZ = lookX - x, lookZ - z", block, path)
             self.assertIn("(lookDX * lookDX + lookDZ * lookDZ) < 0.000001 then", block, path)
             self.assertIn("lookX, lookZ = x - 1, z", block, path)

@@ -281,7 +281,7 @@ function Look.repaint()
 		print("[Look] no HG_Town_G0, nothing painted")
 		return
 	end
-	stats.repainted, stats.matched = 0, 0
+	stats.repainted, stats.matched, stats.skipped, stats.pale = 0, 0, 0, 0
 	for _, g in ipairs(town:GetChildren()) do
 		if NEVER[g.Name] or NATURE[g.Name] then
 			stats.skipped += 1

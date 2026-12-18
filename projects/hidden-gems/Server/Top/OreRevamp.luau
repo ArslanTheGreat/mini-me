@@ -195,16 +195,26 @@ end
 
 -- the pool of one seam: the grade's pool spread over the seams the node takes
 local function seamHealthOf(q)
-	local pool = (E.oreHealth and E.oreHealth[q]) or 120
-	local seams = math.max(1, E.qualitySeams[q] or 1)
+	local rawPool = if type(E.oreHealth) == "table" then E.oreHealth[q] else nil
+	local pool = if type(rawPool) == "number" and rawPool == rawPool and rawPool ~= math.huge and rawPool ~= -math.huge and rawPool > 0 then rawPool else 120
+	local rawSeams = if type(E.qualitySeams) == "table" then E.qualitySeams[q] else nil
+	local seamsRaw = if type(rawSeams) == "number" and rawSeams == rawSeams and rawSeams ~= math.huge and rawSeams ~= -math.huge then rawSeams else 1
+	local seams = math.max(1, seamsRaw)
 	return pool / seams
 end
 
 local function fractionOf(s)
-	if not s.seamHealth or s.seamHealth <= 0 then
+	if type(s) ~= "table" then
 		return 0
 	end
-	return math.clamp(s.health / s.seamHealth, 0, 1)
+	local seamHealth, health = s.seamHealth, s.health
+	if type(seamHealth) ~= "number" or seamHealth ~= seamHealth or seamHealth <= 0 or seamHealth == math.huge then
+		return 0
+	end
+	if type(health) ~= "number" or health ~= health or health == math.huge or health == -math.huge then
+		return 0
+	end
+	return math.clamp(health / seamHealth, 0, 1)
 end
 
 local function reset(s)
@@ -487,7 +497,13 @@ function Ore.assign(player,m,ids)
 	return true
 end
 function Ore.onMap(m)
-	return Config.Warp.Places[m:GetAttribute("Map")] == game.PlaceId
+	if typeof(m) ~= "Instance" then
+		return false
+	end
+	local warp = if type(Config) == "table" then Config.Warp else nil
+	local places = if type(warp) == "table" and type(warp.Places) == "table" then warp.Places else {}
+	local key = m:GetAttribute("Map")
+	return type(key) == "string" and places[key] == game.PlaceId
 end
 local function tickTeam(player,session,dt)
 	local p = session.profile

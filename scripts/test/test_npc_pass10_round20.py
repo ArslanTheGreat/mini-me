@@ -18,8 +18,9 @@ class NpcPass10Round20(unittest.TestCase):
         for path in (H.BETA / "server" / "TownFolk.luau", H.MAP / "Server" / "TownFolk.luau"):
             code = H.code_only(H.text(path))
             start = code[code.index("function TownFolk.start"):]
-            self.assertIn("local lookX = cfg.look and cfg.look.X", start, path)
-            self.assertIn("local lookZ = cfg.look and cfg.look.Z", start, path)
+            self.assertIn("local safeLook = if type(cfg.look) == \"table\" then cfg.look else nil", start, path)
+            self.assertIn("local lookX = safeLook and safeLook.X", start, path)
+            self.assertIn("local lookZ = safeLook and safeLook.Z", start, path)
             self.assertIn('if type(lookX) ~= "number" or type(lookZ) ~= "number" or lookX ~= lookX or lookZ ~= lookZ', start, path)
             self.assertIn("lookX, lookZ = x - 1, z", start, path)
             self.assertIn("local look = CFrame.lookAt(spot, Vector3.new(lookX, floorY + 3.0, lookZ))", start, path)

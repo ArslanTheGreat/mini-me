@@ -90,6 +90,10 @@ local JOBS = {
 	end,
 	bandage = function(player, _tool)
 		local char = player.Character
+		-- Pass 39 round 11: a non-Instance character must not be walked for a Humanoid.
+		if char and typeof(char) ~= "Instance" then
+			char = nil
+		end
 		local hum = char and char:FindFirstChildOfClass("Humanoid")
 		if not hum then
 			print(string.format("[ToolUse] %s bandage: no Humanoid, nothing healed", player.Name))
@@ -158,6 +162,10 @@ local function onUse(player, id)
 	end
 	-- Pass 4 round 17: a dead or missing Humanoid cannot use a tool.
 	local char = player.Character
+	-- Pass 39 round 12: a non-Instance character must not be walked for a Humanoid.
+	if char and typeof(char) ~= "Instance" then
+		char = nil
+	end
 	local hum = char and char:FindFirstChildOfClass("Humanoid")
 	if char and (not hum or (type(hum.Health) == "number" and hum.Health <= 0)) then
 		print(string.format("[ToolUse] %s has no living Humanoid, %s refused", player.Name, id))
