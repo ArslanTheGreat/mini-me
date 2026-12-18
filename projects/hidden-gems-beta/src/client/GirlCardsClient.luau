@@ -334,6 +334,15 @@ binderRule.BackgroundTransparency = 0.5
 binderRule.BorderSizePixel = 0
 binderRule.ZIndex = 31
 binderRule.Parent = page
+local binderBand = Instance.new("Frame")
+binderBand.Name = "Binder band"
+binderBand.Position = UDim2.new(0, HudLayout.MARGIN, 0, 49)
+binderBand.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, 2)
+binderBand.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+binderBand.BackgroundTransparency = 0.45
+binderBand.BorderSizePixel = 0
+binderBand.ZIndex = 31
+binderBand.Parent = page
 
 -- Pass 3 round 5: the bag's CARDS page opens full screen and C now cycles stance, so a phone needs
 -- the one shared CLOSE button, 100 x 26, top right, 6 px inside.
