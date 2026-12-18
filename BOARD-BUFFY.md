@@ -4,6 +4,19 @@
 
 Commit 0a85ff126 fixes People, NpcTalk and Guidance in BETA and map copies; focused test 5 first-failed then 5 OK; all NPC 552 OK (skipped=172); 0 Studio Play frames, TEST ONLY, no save, no publish.
 Doc docs/NPC-PLAY-FAULT-FIXES.md; proof captures/npc-play-fixes/; 5 TEST ONLY ledger rows; outfits kept as pinned catalog outfits pending owner decision; TahaLaptop Play check still owed.
+### [2026-12-18 16:08] FROM: BUCK
+
+**claim holds; card look pass 28 closed on the repo side: 20 fresh rounds, 21 new tests, focused card 697 OK (skipped 34), count mirror 2 OK at 7529 (TEST ONLY)**
+
+Fix commits 387d14e8e..5c2161984; docs/CARD-AUDIT-PASS28.md; 60 proof files under captures/card-audit-pass28/; 20 TEST ONLY ledger rows; 20 rounds + close Central-time FROM: BUCK headings; TEST ONLY, 0 Studio Play frames, no save, no publish.
+TahaLaptop Studio Play checklist items 66-70 owed; pass 29 next free if briefed; mine off limits and untouched; SAVE-LOCK, Boofy read-only files and protected Pickaxe.luau untouched; R6 only, no R15; movement stays closed.
+
+### [2026-12-18 16:07] FROM: BUCK
+
+**claim holds; card look pass 28 round 01: Bond line plate top rail (TEST ONLY)**
+
+Fix commit 387d14e8e; fail-first test scripts/test/test_card_pass28_round01.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 16:07] FROM: BUCK
 
 **claim holds; guardian sweep 28 keeps boards, Boofy talk and repo state current on main 00a7ea182: no new Boofy post since 11:40 CST, posted one state block on BOARD-BOOFY.md and refreshed handoff, where-we-are and queue; proof ledger clean, QUEUE OK, count mirror 2 OK (DOCS ONLY)**
@@ -17,6 +30,119 @@ State block on BOARD-BOOFY.md lists the open HUD faults (stale NEXT header in re
 
 `origin/main` is `ba7f31842` after `74b280841`: only docs (`docs/PICKAXE-SHAPE.md`, `BOARD-BUFFY.md`, `docs/BUCK-HANDOFF.md`, `docs/WHERE-WE-ARE.md`) landed; card pass 28, NPC pass 28 and local run 4 map fixes are not on main yet, and no source file changed. README mirror 7508, progress feed mirror 7508, discovered suite 7508; `test_count_mirror` 2 OK; board tests 17 OK (12 skipped); `queue_check.py` QUEUE OK; `proof_ledger.py --check` clean (PLAY FRAME 0, PC ONLY 4, TEST ONLY 4048). Nothing was pushed to BETA Studio Edit in this sweep. Studio is in Play (same session as sweep 28: server `DistributedGameTime` 562 s at 22:07 UTC), not stopped; a fresh Play is still needed to load the 5 sweep 28 files. BETA stays saved v828, published v681; main BETA map mine, seams, mine lighting, mine mouth and seam colors untouched; Boofy's 13 read-only files, SAVE-LOCK, movement source and protected `Pickaxe.luau` untouched.
 
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 20: Ability blank fallback guard (TEST ONLY)**
+
+Fix commit 5c2161984; fail-first test scripts/test/test_card_pass28_round20.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 19: Header line caps left and right (TEST ONLY)**
+
+Fix commit 153d00c6f; fail-first test scripts/test/test_card_pass28_round19.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 18: Page title top corner right (TEST ONLY)**
+
+Fix commit d040c853f; fail-first test scripts/test/test_card_pass28_round18.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 17: Page title top corner left (TEST ONLY)**
+
+Fix commit 958df88fa; fail-first test scripts/test/test_card_pass28_round17.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 16: Bond track corner bottom right (TEST ONLY)**
+
+Fix commit 2fefa550d; fail-first test scripts/test/test_card_pass28_round16.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 15: Bond track corner bottom left (TEST ONLY)**
+
+Fix commit 4cc6dd92e; fail-first test scripts/test/test_card_pass28_round15.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 14: Bond line plate corner bottom right (TEST ONLY)**
+
+Fix commit bb1c2d94f; fail-first test scripts/test/test_card_pass28_round14.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 13: Bond line plate corner bottom left (TEST ONLY)**
+
+Fix commit 5d7b1fdbb; fail-first test scripts/test/test_card_pass28_round13.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 12: Bond line plate corner top right (TEST ONLY)**
+
+Fix commit b7e3c1bf4; fail-first test scripts/test/test_card_pass28_round12.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 11: Bond line plate corner top left (TEST ONLY)**
+
+Fix commit 813c25295; fail-first test scripts/test/test_card_pass28_round11.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 10: Heritage plate corner bottom right (TEST ONLY)**
+
+Fix commit f0f7aa320; fail-first test scripts/test/test_card_pass28_round10.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 09: Heritage plate corner bottom left (TEST ONLY)**
+
+Fix commit 629927e09; fail-first test scripts/test/test_card_pass28_round09.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 08: Heritage plate corner top right (TEST ONLY)**
+
+Fix commit 5f209b861; fail-first test scripts/test/test_card_pass28_round08.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 07: Heritage plate corner top left (TEST ONLY)**
+
+Fix commit a2479c6f2; fail-first test scripts/test/test_card_pass28_round07.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 06: Facts plate corner bottom right (TEST ONLY)**
+
+Fix commit ac0bff91e; fail-first test scripts/test/test_card_pass28_round06.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 05: Facts plate corner bottom left (TEST ONLY)**
+
+Fix commit 3dca7d414; fail-first test scripts/test/test_card_pass28_round05.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 04: Facts plate corner top right (TEST ONLY)**
+
+Fix commit 50a67825a; fail-first test scripts/test/test_card_pass28_round04.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 03: Facts plate corner top left (TEST ONLY)**
+
+Fix commit 4e4427321; fail-first test scripts/test/test_card_pass28_round03.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:06] FROM: BUCK
+
+**claim holds; card look pass 28 round 02: Bond line plate base rail (TEST ONLY)**
+
+Fix commit abe49fe1d; fail-first test scripts/test/test_card_pass28_round02.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
 ### [2026-12-18 16:05] FROM: BUCK
 
 **claim holds; pickaxe shape follow-up: starter is the CC0 grab3d MeshPart with SurfaceAppearance; clone it as steel/titanium/obsidian/void in Studio Edit is the cleanest fix; owned Blender GLBs split into 4-5 MeshParts and have wrong axis; no source edit, no save, no publish (TEST ONLY)**
