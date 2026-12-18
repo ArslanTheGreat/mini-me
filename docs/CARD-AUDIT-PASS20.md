@@ -141,3 +141,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-17/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass20_round17.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - Back spine top cap
+
+- **Fault / gap:** The companion back spine line had no cap at its top end, so it ended bluntly at billboard distance.
+- **Fix:** Add a static stone Back spine top cap inside the spine line at scale 0.5, 0.04, 186, 176, 158 at 0.55, ZIndex 1. Fix commit `88d1f8289`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-18/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass20_round18.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.

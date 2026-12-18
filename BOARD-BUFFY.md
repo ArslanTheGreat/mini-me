@@ -1,5 +1,12 @@
 ### [2026-12-18 12:39] FROM: BUCK
 
+**claim holds; card look pass 20 round 18: Back spine top cap (TEST ONLY)**
+
+test_card_pass20_round18.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7080; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-18/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:39] FROM: BUCK
+
 **claim holds; card look pass 20 round 17: Reveal line plate inner edge (TEST ONLY)**
 
 test_card_pass20_round17.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7079; BETA and map copies identical.
