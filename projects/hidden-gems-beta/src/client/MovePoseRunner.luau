@@ -591,10 +591,10 @@ function MovePoseRunner.stepLiftTarget(runner, moveX, moveZ, speed)
 	if not speed or speed < MovePoseRunner.QUIET_SPEED then
 		return 0
 	end
-	local x = moveX or 0
-	local z = moveZ or 0
+	local x = tonumber(moveX) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
+	local z = tonumber(moveZ) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
 	local len = math.sqrt(x * x + z * z)
-	if len < 0.0001 then
+	if len < 0.0001 or len ~= len or math.abs(len) == math.huge then
 		return 0
 	end
 	local unit = Vector3.new(x / len, 0, z / len)
@@ -632,10 +632,10 @@ function MovePoseRunner.publishFeel(runner, moveX, moveZ)
 	character:SetAttribute("HG_PoseLift", MovePose.roundProof(state.outLift or 0, 100))
 	local side = 0
 	local camera = workspace.CurrentCamera
-	local x = moveX or 0
-	local z = moveZ or 0
+	local x = tonumber(moveX) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
+	local z = tonumber(moveZ) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
 	local len = math.sqrt(x * x + z * z)
-	if len > 0.0001 then
+	if len > 0.0001 and len < math.huge and len == len then
 		local flat
 		if camera then
 			local look = camera.CFrame.LookVector
@@ -722,7 +722,7 @@ function MovePoseRunner.flatYaw(camera, fallback)
 		return fallback
 	end
 	local flip = if look.Y > 0 then -1 else 1
-	local ax = -up.X * flip
+	if up.X ~= up.X or up.Z ~= up.Z or look.Y ~= look.Y or math.abs(up.X) == math.huge or math.abs(up.Z) == math.huge or math.abs(look.Y) == math.huge then return fallback end; local ax = -up.X * flip
 	local az = -up.Z * flip
 	if az > 0 then
 		return math.deg(math.atan(ax / az))
