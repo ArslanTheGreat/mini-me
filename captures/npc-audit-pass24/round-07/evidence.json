@@ -1,0 +1,17 @@
+{
+  "pass": 24,
+  "round": 7,
+  "title": "NpcTalk trigger guards the HG_TalkCount write inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "146f662eb",
+  "test_file": "scripts/test/test_npc_pass24_round07.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/NpcTalk.luau",
+    "projects/hidden-gems/Server/NpcTalk.luau",
+    "scripts/test/test_npc_pass24_round07.py"
+  ]
+}

@@ -309,7 +309,14 @@ local function floorAt(x: number, z: number, fromY: number): number?
 	if not okPos or not pos then
 		return nil
 	end
-	local y = pos.Y
+	-- Pass 24 round 13: guard the hit Position Y read inside pcall.
+	local okY, y = pcall(function()
+		local y = pos.Y
+		return y
+	end)
+	if not okY then
+		y = nil
+	end
 	if type(y) ~= "number" or y ~= y or math.abs(y) == math.huge then
 		return nil
 	end
@@ -690,7 +697,14 @@ function TownFolk.start()
 			end
 		end
 
-		local model = People.build(cfg)
+		-- Pass 24 round 14: guard the People.build call inside pcall.
+		local okBuild, model = pcall(function()
+			local model = People.build(cfg)
+			return model
+		end)
+		if not okBuild then
+			model = nil
+		end
 		if not model then
 			continue
 		end
@@ -722,11 +736,20 @@ function TownFolk.start()
 		local look = CFrame.lookAt(spot, Vector3.new(lookX, floorY + 3.0, lookZ))
 
 		if cfg.role == "sit" then
-			People.sit(model, look * CFrame.new(0, -1.2, 0))
+			-- Pass 24 round 16: guard the People.sit call inside pcall.
+			pcall(function()
+				People.sit(model, look * CFrame.new(0, -1.2, 0))
+			end)
 		elseif cfg.loop and loopPath then
-			People.walkLoop(model, loopPath, cfg.speed or 4.5)
+			-- Pass 24 round 16: guard the People.walkLoop call inside pcall.
+			pcall(function()
+				People.walkLoop(model, loopPath, cfg.speed or 4.5)
+			end)
 		else
-			People.stand(model, look)
+			-- Pass 24 round 15: guard the People.stand call inside pcall.
+			pcall(function()
+				People.stand(model, look)
+			end)
 		end
 
 		local doorName, doorDist = nearestDoorway(spot)
