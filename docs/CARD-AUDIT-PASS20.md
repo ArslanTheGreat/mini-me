@@ -77,3 +77,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-09/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass20_round09.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - Binder mount top inner rail
+
+- **Fault / gap:** The binder card mount had a bold lip but no quiet inner rail under it, so the top edge looked thick and flat.
+- **Fix:** Add a static 1 px stone Mount rail top line inside each binder mount at x 10, y 3, 186, 176, 158 at 0.75, ZIndex 1. Fix commit `7edf19fe2`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-10/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass20_round10.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
