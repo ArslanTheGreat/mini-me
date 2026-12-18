@@ -1,6 +1,6 @@
 # Movement audit pass 34 round 04 (TEST ONLY)
 
-Fix commit: 90fad383
+Fix commit: 58c86248
 
 Round 04: SprintStamina.spend - SprintStamina.spend clamps a stored state.value above 1 to 1. Fault: A stored value above full kept the bar above 100% while a held action drained. Fix: spend clamps state.value above 1 to 1 before the drain branch. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

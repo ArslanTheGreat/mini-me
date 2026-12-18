@@ -1,6 +1,6 @@
 # Movement audit pass 34 round 08 (TEST ONLY)
 
-Fix commit: ec72d50c
+Fix commit: 12116d9a
 
 Round 08: FootIK.step - FootIK.step requires BasePart root, foot and torso. Fault: A Folder rig part passed the Parent check and errored on Position. Fix: step requires root, foot and torso to be BaseParts before reading positions. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

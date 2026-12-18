@@ -2,7 +2,7 @@
  "pass": 34,
  "round": 1,
  "kind": "TEST ONLY",
- "commit": "90fad383",
+ "commit": "58c86248",
  "test": "scripts/test/test_movement_pass34_round01.py",
  "fix": {
   "MovePose.step": "MovePose.step clamps a finite negative stored state.speed to 0."

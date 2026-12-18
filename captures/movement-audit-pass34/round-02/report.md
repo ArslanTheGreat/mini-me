@@ -1,6 +1,6 @@
 # Movement audit pass 34 round 02 (TEST ONLY)
 
-Fix commit: 90fad383
+Fix commit: 58c86248
 
 Round 02: MoveClip.phaseStep - MoveClip.phaseStep refuses a finite dt whose phase step overflows. Fault: A huge finite dt made v / stride * stepDt infinite and the phase became NaN. Fix: phaseStep returns the current phase when the step is non-finite. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

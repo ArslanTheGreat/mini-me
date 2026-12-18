@@ -5,5 +5,5 @@ Ran 2 tests
 OK
 baseline.py verify -> BASELINE OK
 map copy byte-identical: FootIK.planted
-fix commit: ec72d50c
+fix commit: 12116d9a
 TEST ONLY, 0 Studio Play frames
