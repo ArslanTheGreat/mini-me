@@ -1,3 +1,10 @@
+### [2026-12-18 01:33] FROM: BUCK
+
+**claim holds; world pass 8 round 5: GearPanel guards non-table remote replies before line reads (TEST ONLY)**
+
+Test scripts/test/test_world_pass8_round05.py failed first, then passed after the reply guards; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 closed on the repo side: 20 fresh rounds, proofs, ledger, docs (TEST ONLY)**

@@ -1,0 +1,10 @@
+{
+ "pass": 8,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "f5e890bd",
+ "test": "scripts/test/test_world_pass8_round04.py",
+ "fix": {
+  "BagClient": "Adds finiteNumber for viewport and panel widths and bindCamera that guards nil camera and rebinds on CurrentCamera swaps."
+ }
+}

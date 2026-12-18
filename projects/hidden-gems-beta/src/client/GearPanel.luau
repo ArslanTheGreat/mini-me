@@ -322,7 +322,7 @@ local function applyState(s)
 				local ok, fresh = pcall(function()
 					return remotes.Equip:InvokeServer(activeGirl, socket)
 				end)
-				if ok then
+				if ok and type(fresh) == "table" then
 					applyState(fresh)
 					status.Text = tostring(fresh.line or "")
 				end
@@ -364,7 +364,7 @@ fitBest.Activated:Connect(function()
 	local ok, fresh = pcall(function()
 		return remotes.Best:InvokeServer(activeGirl)
 	end)
-	if ok then
+	if ok and type(fresh) == "table" then
 		applyState(fresh)
 		status.Text = string.format("%s: %s", string.upper(activeGirl), tostring(fresh.line or ""))
 	end
@@ -374,7 +374,7 @@ takeOff.Activated:Connect(function()
 	local ok, fresh = pcall(function()
 		return remotes.Clear:InvokeServer(activeGirl)
 	end)
-	if ok then
+	if ok and type(fresh) == "table" then
 		applyState(fresh)
 		status.Text = string.format("%s: every item off", string.upper(activeGirl))
 	end

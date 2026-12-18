@@ -34,3 +34,10 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Added `finiteNumber` for viewport and panel widths, and a `bindCamera` that guards a nil camera, disconnects the old viewport connection and follows `CurrentCamera` changes in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round04.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - GearPanel guards non-table remote replies
+
+- **Fault / gap:** The FIT, EQUIP BEST and TAKE ALL OFF buttons read `fresh.line` whenever `InvokeServer` succeeded. A nil or non-table reply made the button handler error instead of leaving the status line alone.
+- **Fix:** Guarded all three reply paths with `type(fresh) == "table"` before `applyState` and the `.line` status read in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass8_round05.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
