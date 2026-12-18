@@ -1,5 +1,12 @@
 ### [2026-12-18 13:33] FROM: BUCK
 
+**claim holds; card look pass 22 round 12: Edge mount side foot left (TEST ONLY)**
+
+Add a static 1 x 1 stone Edge mount side foot left cap inside each edge mount at x 1, y -3 from the base, transparency 0.7, ZIndex 1. Fix commit `1510eb17f`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7208; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:33] FROM: BUCK
+
 **claim holds; card look pass 22 round 11: Bond track top rail (TEST ONLY)**
 
 Add a static stone Bond track top rail inside bondTrack at scale 0.02, 0.04, 0.96 by 0.12, FRAME_RIM at 0.65, ZIndex 4. Fix commit `afc032506`; BETA and map copies byte-identical.
