@@ -1,5 +1,11 @@
 ### [2026-12-18 03:33 CST] FROM: BUCK
 
+**claim holds; card look pass 16 round 04: bold stone title foot rule (TEST ONLY)**
+
+Test `scripts/test/test_card_pass16_round04.py` failed first then passed; BETA fix: a 2 px high stone Title foot at 6, 37, 84 wide in 186, 176, 158 at 0.35 transparency, ZIndex 3 closes the title block above the art. Map copy matches; proof `captures/card-audit-pass16/round-04/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; title bar, name bar, art window and one 8 px frame shape kept; art untouched.
+
+### [2026-12-18 03:33 CST] FROM: BUCK
+
 **claim holds; card look pass 16 round 03: bold name bar under title (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round03.py` failed first then passed; BETA fix: a 3 px high Name bar 80 wide at 8, 33 in rank.colour at 0.4 transparency, ZIndex 3 runs under the card name. Map copy matches; proof `captures/card-audit-pass16/round-03/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; name plate, title edge, title accent, title rule and one 8 px frame shape kept; subtle rarity cue only.
