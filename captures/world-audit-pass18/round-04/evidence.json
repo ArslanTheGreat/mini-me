@@ -1,0 +1,10 @@
+{
+ "pass": 18,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "111e91e44",
+ "test": "scripts/test/test_world_pass18_round04.py",
+ "fix": {
+  "RusticForms.hide Checked only Instance, so a Folder or other non-BasePart Instance errored at part.Transparency.": "RusticForms.hide Rejects a non-Instance or non-BasePart part before hiding it."
+ }
+}

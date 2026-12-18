@@ -1,0 +1,10 @@
+{
+ "pass": 18,
+ "round": 17,
+ "kind": "TEST ONLY",
+ "commit": "111e91e44",
+ "test": "scripts/test/test_world_pass18_round17.py",
+ "fix": {
+  "CreatureLife.inArea Had no type or finiteness guard on home, point and range, so a bad value errored the clamp or produced a NaN edge.": "CreatureLife.inArea Returns point unless home and point are finite Vector3 values and range is a finite non-negative number."
+ }
+}

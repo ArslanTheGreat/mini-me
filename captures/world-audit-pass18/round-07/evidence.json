@@ -1,0 +1,10 @@
+{
+ "pass": 18,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "111e91e44",
+ "test": "scripts/test/test_world_pass18_round07.py",
+ "fix": {
+  "RusticLook.stair Took fromCf, steps, rise, run and parent with no guard and assigned fields on a nil step, post or rail.": "RusticLook.stair Returns 0 unless the inputs are valid and finite and parent is an Instance; checks each step, post and rail before assigning fields."
+ }
+}

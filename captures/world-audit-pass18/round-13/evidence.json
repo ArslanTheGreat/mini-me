@@ -1,0 +1,10 @@
+{
+ "pass": 18,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "111e91e44",
+ "test": "scripts/test/test_world_pass18_round13.py",
+ "fix": {
+  "FloorPatch.hasGround Guarded the Vector3 type and reach but not the coordinates, so a NaN or infinite point went into the ray and overlap box.": "FloorPatch.hasGround Returns false when any coordinate of at is NaN or infinite."
+ }
+}
