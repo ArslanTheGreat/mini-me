@@ -251,7 +251,7 @@ function NpcTalk.start()
 			playersWired = true
 			Players.PlayerRemoving:Connect(function(player)
 				local previous = last[player]
-				if previous and previous.who then
+				if previous and previous.who and previous.who.Parent then
 					local said = previous.who:FindFirstChild("HG_LastLine")
 					if said and said:IsA("StringValue") then
 						said.Value = ""
@@ -265,7 +265,7 @@ function NpcTalk.start()
 		remote.OnServerEvent:Connect(function(player, action)
 			if action == "closed" then
 				local previous = last[player]
-				if previous and previous.who then
+				if previous and previous.who and previous.who.Parent then
 					local said = previous.who:FindFirstChild("HG_LastLine")
 					if said and said:IsA("StringValue") then
 						said.Value = ""
@@ -337,7 +337,7 @@ function NpcTalk.start()
 					workspace:SetAttribute("HG_TalkClosed", closed)
 					return
 				end
-				if previous and previous.who and previous.who ~= model then
+				if previous and previous.who and previous.who ~= model and previous.who.Parent then
 					local oldSaid = previous.who:FindFirstChild("HG_LastLine")
 					if oldSaid and oldSaid:IsA("StringValue") then
 						oldSaid.Value = ""
@@ -359,7 +359,7 @@ function NpcTalk.start()
 	for _, item in ipairs(workspace:GetDescendants()) do
 		if item.Name == "HG_TalkPrompt" and item:IsA("ProximityPrompt") then
 			local parent = item.Parent
-			if parent and parent:IsA("Model") and not isPerson(parent) then
+			if parent and not isPerson(parent) then
 				table.insert(orphans, item)
 				if parent:GetAttribute("HG_TalkDressed") == true then
 					parent:SetAttribute("HG_TalkDressed", nil)

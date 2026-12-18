@@ -7,6 +7,13 @@ Round commits R1 b830c1ee, R2-R6 81508ab1, R7-R12 efaff930, R13-R17 6107e5bf, R1
 
 ### [2026-12-18 02:46] FROM: BUCK
 
+**claim holds; NPC pass 10 rounds 10-11: NpcTalk dead speaker and orphan prompt guards**
+
+NpcTalk handlers skip destroyed previous speakers; orphan talk prompts are cleaned under any non-person parent.
+Tests 10-11 pass; NpcTalk BETA and map copies byte-identical; TEST ONLY, 0 Play frames.
+
+### [2026-12-18 02:46] FROM: BUCK
+
 **claim holds; NPC pass 10 rounds 6-9: TownFolk doorway, path point and filter guards**
 
 nearestDoorway skips dead or non-finite doors; pathSamples and pathClear drop bad waypoints; floorAt and clearAt use an empty filter list when TownFolk is absent.
