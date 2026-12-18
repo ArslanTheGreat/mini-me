@@ -1,0 +1,10 @@
+{
+ "pass": 18,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "111e91e44",
+ "test": "scripts/test/test_world_pass18_round18.py",
+ "fix": {
+  "CreatureLife.step Read entry.model and entry.kind straight off any entry, so a malformed entry errored the tick.": "CreatureLife.step Returns unless entry is a table with an Instance model and a table kind before the tick work."
+ }
+}

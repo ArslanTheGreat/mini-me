@@ -176,8 +176,9 @@ function NpcTalk.linesFor(name: string, model: any?): { string }
 	end
 	local out = {}
 	for index = 1, math.min(#chosen, NpcTalk.MAX_LINES) do
-		local line = clipLine(chosen[index])
-		if line ~= "" then
+		-- Pass 30 round 10: guard the line clip call inside pcall.
+		local okLine, line = pcall(clipLine, chosen[index])
+		if okLine and line ~= "" then
 			table.insert(out, line)
 		end
 	end
@@ -1050,7 +1051,17 @@ function NpcTalk.start()
 					end)
 				end)
 				if okConnect then
-					wiredPrompts[prompt] = true
+					-- Pass 31 round 03: guard the wired prompt write and drop the connection on failure.
+					local okWire = pcall(function()
+						wiredPrompts[prompt] = true
+					end)
+					if not okWire then
+						pcall(function()
+							if connection then
+								connection:Disconnect()
+							end
+						end)
+					end
 				end
 			end
 			dressed += 1

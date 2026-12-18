@@ -1,0 +1,10 @@
+{
+ "pass": 18,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "111e91e44",
+ "test": "scripts/test/test_world_pass18_round09.py",
+ "fix": {
+  "WorldPaint.runBatch Looped ipairs(names) straight away, so a non-table names argument errored the batch run.": "WorldPaint.runBatch Returns 0 unless names is a table."
+ }
+}

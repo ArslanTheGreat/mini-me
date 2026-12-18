@@ -616,17 +616,26 @@ local function deck(cf, size, parent)
 end
 
 local function stair(fromCf, steps, rise, run, parent)
+	if typeof(fromCf) ~= "CFrame" or type(steps) ~= "number" or steps ~= steps or math.abs(steps) == math.huge or type(rise) ~= "number" or rise ~= rise or math.abs(rise) == math.huge or type(run) ~= "number" or run ~= run or math.abs(run) == math.huge or typeof(parent) ~= "Instance" then
+		return 0
+	end
 	local made = 0
 	for i = 1, steps do
 		local cf = fromCf * CFrame.new(0, rise * i, run * i)
 		local step = part("Timber step", cf, Vector3.new(7, 0.5, math.abs(run) + 0.6), P.timberMid, M.WoodPlanks, parent)
-		step.CanCollide = true
-		step.CanQuery = true
+		if step then
+			step.CanCollide = true
+			step.CanQuery = true
+		end
 		if i % 3 == 0 then
 			local sp = part("Step post", cf * CFrame.new(3.2, 1.8, 0), Vector3.new(0.4, 3.6, 0.4), P.timberDark, M.WoodPlanks, parent)
-			sp.CanCollide = true
+			if sp then
+				sp.CanCollide = true
+			end
 			local sr = part("Step rail", cf * CFrame.new(3.2, 3.4, 0), Vector3.new(0.3, 0.3, math.abs(run) * 3), P.timberDark, M.WoodPlanks, parent)
-			sr.CanCollide = true
+			if sr then
+				sr.CanCollide = true
+			end
 		end
 		made += 1
 	end
@@ -635,9 +644,18 @@ local function stair(fromCf, steps, rise, run, parent)
 end
 
 local function ropeBridge(cf, length, parent)
+	if typeof(cf) ~= "CFrame" or type(length) ~= "number" or length ~= length or math.abs(length) == math.huge or typeof(parent) ~= "Instance" then
+		return
+	end
 	local bridge = folder("Rope bridges", parent)
+	if typeof(bridge) ~= "Instance" then
+		return
+	end
 	local deckSize = Vector3.new(6, 0.5, length)
 	local bdeck = part("Bridge deck", cf, deckSize, P.timberMid, M.WoodPlanks, bridge)
+	if not bdeck then
+		return
+	end
 	bdeck.CanCollide = true
 	bdeck.CanQuery = true
 	for i = 0, math.floor(length / 8) do

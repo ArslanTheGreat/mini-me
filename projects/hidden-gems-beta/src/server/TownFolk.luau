@@ -286,8 +286,15 @@ local function floorAt(x: number, z: number, fromY: number): number?
 	if math.abs(x) == math.huge or math.abs(z) == math.huge or math.abs(fromY) == math.huge then
 		return nil
 	end
-	local params = RaycastParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
+	-- Pass 31 round 10: guard raycast params creation inside pcall.
+	local okParams, params = pcall(function()
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		return params
+	end)
+	if not okParams or not params then
+		return nil
+	end
 	-- Pass 25 round 13: guard the TownFolk folder lookup inside pcall.
 	local okFolkFolder, folkFolder = pcall(function()
 		local folkFolder = workspace:FindFirstChild("TownFolk")
@@ -296,9 +303,12 @@ local function floorAt(x: number, z: number, fromY: number): number?
 	if not okFolkFolder then
 		folkFolder = nil
 	end
-	params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}
-	params.RespectCanCollide = true
-	params.IgnoreWater = true
+	-- Pass 31 round 10: guard the raycast params field writes inside pcall.
+	pcall(function()
+		params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}
+		params.RespectCanCollide = true
+		params.IgnoreWater = true
+	end)
 	-- Pass 21 round 14: guard the floor raycast so a bad workspace cannot stop placement.
 	local okRay, hit = pcall(function()
 		return workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -60, 0), params)
@@ -340,8 +350,15 @@ local function clearAt(x: number, y: number, z: number): boolean
 	if math.abs(x) == math.huge or math.abs(y) == math.huge or math.abs(z) == math.huge then
 		return false
 	end
-	local params = OverlapParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
+	-- Pass 31 round 11: guard overlap params creation inside pcall.
+	local okParams, params = pcall(function()
+		local params = OverlapParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		return params
+	end)
+	if not okParams or not params then
+		return false
+	end
 	-- Pass 25 round 14: guard the TownFolk folder lookup inside pcall.
 	local okFolkFolder, folkFolder = pcall(function()
 		local folkFolder = workspace:FindFirstChild("TownFolk")
@@ -350,7 +367,10 @@ local function clearAt(x: number, y: number, z: number): boolean
 	if not okFolkFolder then
 		folkFolder = nil
 	end
-	params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}
+	-- Pass 31 round 11: guard the overlap params field write inside pcall.
+	pcall(function()
+		params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}
+	end)
 	-- Pass 21 round 15: guard the overlap query so a bad workspace fails closed.
 	local okBox, parts = pcall(function()
 		return workspace:GetPartBoundsInBox(CFrame.new(x, y + 2.8, z), Vector3.new(4.2, 4.8, 4.2), params)
@@ -529,7 +549,11 @@ local function findSpot(x: number, z: number, occupied: { any }?): (number?, num
 		{ 15, 0 }, { -15, 0 }, { 0, 15 }, { 0, -15 }, { 15, 15 }, { -15, 15 }, { 15, -15 }, { -15, -15 } }
 	for _, off in ipairs(ring) do
 		local cx, cz = x + off[1], z + off[2]
-		local fy = floorAt(cx, cz, 20)
+		-- Pass 30 round 17: guard the floorAt call in findSpot inside pcall.
+		local okFy, fy = pcall(floorAt, cx, cz, 20)
+		if not okFy then
+			fy = nil
+		end
 		if fy and clearAt(cx, fy, cz) and farFromOccupied(cx, cz, occupied or {}) and clearOfDoors(cx, cz) then
 			return cx, cz
 		end
@@ -603,7 +627,11 @@ local function pathClear(points: { Vector3 }, occupied: { any }): boolean
 		for s = 0, samples - 1 do
 			local t = s / samples
 			local sx, sz = a.X + dx * t, a.Z + dz * t
-			local fy = floorAt(sx, sz, 20)
+			-- Pass 30 round 18: guard the floorAt call in pathClear inside pcall.
+			local okFy, fy = pcall(floorAt, sx, sz, 20)
+			if not okFy then
+				fy = nil
+			end
 			if not fy or not clearAt(sx, fy, sz) or not farFromOccupied(sx, sz, occupied or {}) or not clearOfDoors(sx, sz) then
 				return false
 			end
@@ -703,7 +731,9 @@ function TownFolk.start()
 				loopPath = nil
 			else
 				print(string.format("[Folk] loop %s: %s", cfg.name, table.concat(partsText, " -> ")))
-				floorY = floorAt(x, z, 20)
+				-- Pass 30 round 19: guard the floorY floorAt call inside pcall.
+				local okFloorY, floorYNow = pcall(floorAt, x, z, 20)
+				floorY = if okFloorY then floorYNow else nil
 				if not floorY then
 					print(string.format("[Folk] %s skipped: no floor under loop start", cfg.name))
 					continue
@@ -721,7 +751,9 @@ function TownFolk.start()
 					continue
 				end
 				x, z = sx, sz
-				floorY = floorAt(x, z, 20)
+				-- Pass 30 round 19: guard the floorY floorAt call inside pcall.
+				local okFloorY, floorYNow = pcall(floorAt, x, z, 20)
+				floorY = if okFloorY then floorYNow else nil
 				if not floorY then
 					print(string.format("[Folk] %s skipped: no floor", cfg.name))
 					continue
@@ -734,7 +766,9 @@ function TownFolk.start()
 				continue
 			end
 			x, z = sx, sz
-			floorY = floorAt(x, z, 20)
+			-- Pass 30 round 19: guard the floorY floorAt call inside pcall.
+			local okFloorY, floorYNow = pcall(floorAt, x, z, 20)
+			floorY = if okFloorY then floorYNow else nil
 			if not floorY then
 				print(string.format("[Folk] %s skipped: no floor", cfg.name))
 				continue
@@ -784,7 +818,14 @@ function TownFolk.start()
 			lookX, lookZ = x - 1, z
 		end
 		local spot = Vector3.new(x, floorY + 3.0, z)
-		local look = CFrame.lookAt(spot, Vector3.new(lookX, floorY + 3.0, lookZ))
+		-- Pass 30 round 20: guard the look CFrame call inside pcall.
+		local okLook, look = pcall(function()
+			local look = CFrame.lookAt(spot, Vector3.new(lookX, floorY + 3.0, lookZ))
+			return look
+		end)
+		if not okLook or not look then
+			look = CFrame.new(spot)
+		end
 
 		if cfg.role == "sit" then
 			-- Pass 24 round 16: guard the People.sit call inside pcall.

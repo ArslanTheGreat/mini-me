@@ -1,0 +1,10 @@
+{
+ "pass": 18,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "111e91e44",
+ "test": "scripts/test/test_world_pass18_round14.py",
+ "fix": {
+  "GreatTreeRoute.bridge Took seven numbers with no finiteness guard and divided by a zero-length span through dir.Unit.": "GreatTreeRoute.bridge Adds a finiteNumber helper; returns unless all six ends and width are finite numbers and the span is above 0.001."
+ }
+}

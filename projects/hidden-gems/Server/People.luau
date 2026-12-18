@@ -123,7 +123,14 @@ local function clothingId(value: any): number?
 end
 
 local function eyesOf(model: Model)
-	local style = model:GetAttribute("PersonFace")
+	-- Pass 30 round 08: guard the PersonFace attribute read inside pcall.
+	local okStyle, style = pcall(function()
+		local style = model:GetAttribute("PersonFace")
+		return style
+	end)
+	if not okStyle then
+		style = nil
+	end
 	local eyeWidth, eyeHeight = 0.1, 0.14
 	if style == "narrow" then
 		eyeWidth, eyeHeight = 0.09, 0.1
@@ -145,7 +152,8 @@ end
 
 local function blinkEyes(entry)
 	local eyes = entry.eyes
-	if not eyes or #eyes == 0 then
+	-- Pass 31 round 09: guard the eyes table check.
+	if type(eyes) ~= "table" or #eyes == 0 then
 		return
 	end
 	local clock = finite(entry.clock) and entry.clock or 0
@@ -196,34 +204,53 @@ local function faceOn(head: BasePart, accent: Color3, browColour: Color3, style:
 		return
 	end
 	for _, x in ipairs({ 0.31, 0.59 }) do
-		local e = Instance.new("Frame")
-		e.Name = if x < 0.5 then "EyeLeft" else "EyeRight"
-		e.BackgroundColor3 = Color3.fromRGB(48, 36, 34)
-		e.BorderSizePixel = 0
-		e.Position = UDim2.fromScale(x, eyeY)
-		e.Size = UDim2.fromScale(eyeWidth, eyeHeight)
-		e.Parent = gui
+		local eyeFrame = nil
+		-- Pass 30 round 01: guard eye Frame creation, style and parent inside pcall.
+		pcall(function()
+			local e = Instance.new("Frame")
+			e.Name = if x < 0.5 then "EyeLeft" else "EyeRight"
+			e.BackgroundColor3 = Color3.fromRGB(48, 36, 34)
+			e.BorderSizePixel = 0
+			e.Position = UDim2.fromScale(x, eyeY)
+			e.Size = UDim2.fromScale(eyeWidth, eyeHeight)
+			e.Parent = gui
+			eyeFrame = e
+		end)
+		-- Pass 30 round 02: guard eye UICorner creation inside pcall.
+		pcall(function()
+			local c = Instance.new("UICorner")
+			c.CornerRadius = UDim.new(1, 0)
+			c.Parent = eyeFrame
+		end)
+		-- Pass 30 round 03: guard brow Frame creation, style and parent inside pcall.
+		pcall(function()
+			local brow = Instance.new("Frame")
+			brow.Name = if x < 0.5 then "BrowLeft" else "BrowRight"
+			brow.BackgroundColor3 = browColour
+			brow.BorderSizePixel = 0
+			brow.Position = UDim2.fromScale(x - 0.02, eyeY - 0.09)
+			brow.Size = UDim2.fromScale(0.14, 0.035)
+			brow.Parent = gui
+		end)
+	end
+	local mouthFrame = nil
+	-- Pass 30 round 04: guard mouth Frame creation, style and parent inside pcall.
+	pcall(function()
+		local mouth = Instance.new("Frame")
+		mouth.Name = "Mouth"
+		mouth.BackgroundColor3 = accent
+		mouth.BorderSizePixel = 0
+		mouth.Position = UDim2.fromScale(0.4, mouthY)
+		mouth.Size = UDim2.fromScale(mouthWidth, 0.05)
+		mouth.Parent = gui
+		mouthFrame = mouth
+	end)
+	-- Pass 30 round 05: guard mouth UICorner creation inside pcall.
+	pcall(function()
 		local c = Instance.new("UICorner")
 		c.CornerRadius = UDim.new(1, 0)
-		c.Parent = e
-		local brow = Instance.new("Frame")
-		brow.Name = if x < 0.5 then "BrowLeft" else "BrowRight"
-		brow.BackgroundColor3 = browColour
-		brow.BorderSizePixel = 0
-		brow.Position = UDim2.fromScale(x - 0.02, eyeY - 0.09)
-		brow.Size = UDim2.fromScale(0.14, 0.035)
-		brow.Parent = gui
-	end
-	local mouth = Instance.new("Frame")
-	mouth.Name = "Mouth"
-	mouth.BackgroundColor3 = accent
-	mouth.BorderSizePixel = 0
-	mouth.Position = UDim2.fromScale(0.4, mouthY)
-	mouth.Size = UDim2.fromScale(mouthWidth, 0.05)
-	mouth.Parent = gui
-	local c = Instance.new("UICorner")
-	c.CornerRadius = UDim.new(1, 0)
-	c.Parent = mouth
+		c.Parent = mouthFrame
+	end)
 end
 
 local R6_BODY_PARTS = { "Head", "Torso", "Left Arm", "Right Arm", "Left Leg", "Right Leg" }
@@ -326,7 +353,16 @@ function People.build(cfg): Model?
 	if not FACE_STYLES[areaFace] then
 		areaFace = "round"
 	end
-	local asked = if type(cfg.face) == "string" then string.lower(trimmed(cfg.face) or "") else ""
+	-- Pass 31 round 08: guard the face lookup string.lower call inside pcall.
+	local okAsked, asked = pcall(function()
+		if type(cfg.face) == "string" then
+			return string.lower(trimmed(cfg.face) or "")
+		end
+		return ""
+	end)
+	if not okAsked or type(asked) ~= "string" then
+		asked = ""
+	end
 	local faceStyle = if FACE_STYLES[asked] then asked else areaFace
 	local accent = cfg.accent
 	local hair = cfg.hair
@@ -343,26 +379,44 @@ function People.build(cfg): Model?
 		accent = AREA_ACCENT[areaName] or shirt
 	end
 
-	local desc = Instance.new("HumanoidDescription")
-	desc.HeadColor = skin
-	desc.TorsoColor = shirt
-	desc.LeftArmColor = shirt
-	desc.RightArmColor = shirt
-	desc.LeftLegColor = trousers
-	desc.RightLegColor = trousers
-	desc.HeightScale = safeScale(cfg.height)
-	desc.WidthScale = safeScale(cfg.width)
-	desc.DepthScale = safeScale(cfg.width)
-	desc.HeadScale = 1
-	desc.BodyTypeScale = 0
-	desc.ProportionScale = 0
-	desc.GraphicTShirt = 0
-	if clothingId(cfg.shirtId) then
-		desc.Shirt = math.floor(cfg.shirtId)
+	-- Pass 31 round 04: guard the HumanoidDescription creation inside pcall.
+	local okDescNew, desc = pcall(function()
+		return Instance.new("HumanoidDescription")
+	end)
+	if not okDescNew or not desc then
+		pcall(function()
+			warn("[People] HumanoidDescription failed for " .. tostring(idText))
+		end)
+		return nil
 	end
-	if clothingId(cfg.pantsId) then
-		desc.Pants = math.floor(cfg.pantsId)
-	end
+	-- Pass 31 round 05: guard the description colour writes inside pcall.
+	pcall(function()
+		desc.HeadColor = skin
+		desc.TorsoColor = shirt
+		desc.LeftArmColor = shirt
+		desc.RightArmColor = shirt
+		desc.LeftLegColor = trousers
+		desc.RightLegColor = trousers
+	end)
+	-- Pass 31 round 06: guard the description scale writes inside pcall.
+	pcall(function()
+		desc.HeightScale = safeScale(cfg.height)
+		desc.WidthScale = safeScale(cfg.width)
+		desc.DepthScale = safeScale(cfg.width)
+		desc.HeadScale = 1
+		desc.BodyTypeScale = 0
+		desc.ProportionScale = 0
+		desc.GraphicTShirt = 0
+	end)
+	-- Pass 31 round 07: guard the description shirt and pants writes inside pcall.
+	pcall(function()
+		if clothingId(cfg.shirtId) then
+			desc.Shirt = math.floor(cfg.shirtId)
+		end
+		if clothingId(cfg.pantsId) then
+			desc.Pants = math.floor(cfg.pantsId)
+		end
+	end)
 
 	local ok, model = pcall(function()
 		return Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)
@@ -387,7 +441,10 @@ function People.build(cfg): Model?
 		end
 	end
 	if not ok or not okModel or not isModel or not okHuman then
-		warn("[People] R6 rig failed for " .. tostring(idText) .. ": " .. tostring(model))
+		-- Pass 30 round 07: guard the R6 rig failure warn inside pcall.
+		pcall(function()
+			warn("[People] R6 rig failed for " .. tostring(idText) .. ": " .. tostring(model))
+		end)
 		-- Pass 28 round 03: guard the description destroy inside pcall.
 		pcall(function()
 			desc:Destroy()
@@ -423,7 +480,10 @@ function People.build(cfg): Model?
 			end
 		end
 		if not okRetry or not okRetryModel or not isRetryModel or not okRetryHuman or not okR6 then
+			-- Pass 30 round 07: guard the R6 rig failure warn inside pcall.
+		pcall(function()
 			warn("[People] R6 rig failed for " .. tostring(idText) .. ": " .. tostring(model))
+		end)
 							pcall(function()
 					if model then
 						model:Destroy()
@@ -553,11 +613,14 @@ function People.build(cfg): Model?
 			humanoid.NameDisplayDistance = 0
 			humanoid.HealthDisplayDistance = 0
 		end)
-		humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
-		-- Pass 20 round 15: health bar stays off as well as the name over the head.
-		humanoid.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
-		humanoid.WalkSpeed = 5
-		humanoid.AutoRotate = true
+		-- Pass 30 round 06: guard the humanoid residual state writes inside pcall.
+		pcall(function()
+			humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+			-- Pass 20 round 15: health bar stays off as well as the name over the head.
+			humanoid.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
+			humanoid.WalkSpeed = 5
+			humanoid.AutoRotate = true
+		end)
 		-- Pass 29 round 13: guard the humanoid state enables inside pcall.
 		pcall(function()
 			humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, false)

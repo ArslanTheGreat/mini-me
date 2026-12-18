@@ -69,6 +69,9 @@ local function hashOf(p)
 end
 
 local function luma(c)
+	if typeof(c) ~= "Color3" then
+		return 0
+	end
 	return 0.2126 * c.R + 0.7152 * c.G + 0.0722 * c.B
 end
 
@@ -328,6 +331,9 @@ local function paintGroup(group, mode, tag)
 end
 
 local function runBatch(index, names)
+	if type(names) ~= "table" then
+		return 0
+	end
 	local painted, matched, neon, found, missing = 0, 0, 0, 0, {}
 	for _, name in ipairs(names) do
 		local group = workspace:FindFirstChild(name, true)
