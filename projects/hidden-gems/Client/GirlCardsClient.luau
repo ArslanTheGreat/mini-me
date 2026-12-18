@@ -966,6 +966,15 @@ function drawPageNow()
 				mountLeft.BorderSizePixel = 0
 				mountLeft.ZIndex = 1
 				mountLeft.Parent = mount
+				local mountRight = Instance.new("Frame")
+				mountRight.Name = "Mount right"
+				mountRight.Position = UDim2.new(1, -2, 0, 2)
+				mountRight.Size = UDim2.new(0, 1, 0, CardArt.H)
+				mountRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+				mountRight.BackgroundTransparency = 0.7
+				mountRight.BorderSizePixel = 0
+				mountRight.ZIndex = 1
+				mountRight.Parent = mount
 				if leadId ~= nil and girl.id == leadId then
 					mountEdge.Color = Color3.fromRGB(246, 240, 230)
 					mountEdge.Thickness = 2
