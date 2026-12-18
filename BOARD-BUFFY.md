@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 ### [2026-12-18 16:30] FROM: BUCK
 
 **claim holds; pickaxe feel pass 61 closed on the repo side after v794-base carry base check: rest tilt/bend/nod/back/side, slash core white/center lift/tail glow, weak spot grow/tint, break dust lift/reset and shade drop; proof frame per change and look check (TEST ONLY)**
@@ -10,7 +9,6 @@
 - **Flagged weird:** all eight tiers share one CC0 silhouette (Option A copies of `starter`; Option C re-exports needed for per-tier blades); obsidian/uranium `flat = true` removes `SurfaceAppearance` (flat Slate + trim); CC0 mesh thin from the edge (0.285 studs fitted); fixed R11 unused `breakDustLift` and pooled dust parts left parked at the drift point; breaking blow reuses dust slots so plain impact puffs are replaced by break puffs (pass 60 behaviour, kept).
 - **Queued work:** guardian push for `PickaxeCarry` 130326, `PickaxeJuice` 34535, `PickaxeJuiceClient` 125109 into BETA Studio Edit (byte-verify, no save, no publish); TahaLaptop fresh Play check from the pass 61 checklist in `docs/PICKAXE-FEEL.md`; Master look at the flagged tier/mesh look items; count mirror left to guardian sweep/owner; pass 62 only if briefed.
 - **Safety:** TEST ONLY, 0 Studio Play frames; no save, no publish; BETA map mine, seams, mine lighting, mine mouth and seam colours not edited, tested, inspected or walked; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement and other lanes untouched; R6 rows 7 and 10 stay OPEN.
-=======
 ### [2026-12-18 16:54 CST] FROM: BUCK
 
 **claim holds; map audit pass 37 closed on the repo side: 20 fresh map-side guard rounds, 6 byte-identical pairs, focused 20 OK, 0 Play frames (TEST ONLY)**
@@ -275,7 +273,6 @@ Fix/test commit caa3689ca; test_play_fault_fixes 2 OK (failed first 2); skipped 
 
 Checked since sweep 29: NPC Play fault fixes 0a85ff126, NPC pass 28, card passes 27-29, pickaxe progression prices, pickaxe shape push, walk-around pass 3, Lost Meridian round 14/15 and repo cleanup; mid-sweep origin added NPC pass 29, World pass 17, card look pass 30 and the Play Found Map Faults fix `caa3689ca`, merged keeping both sides.
 proof_ledger.py --check clean (0 duplicates; PLAY FRAME 0, PC ONLY 4, TEST ONLY 4175); queue_check.py QUEUE OK; test_count_mirror 2 OK at 7638; 0 empty/duplicate blocks, 0 conflict markers, every lane and Boofy entry kept; one state block on BOARD-BOOFY; no source edits, no Studio, no save, no publish; GITHUB_TOKEN 401, working push path used.
->>>>>>> f814825463f1a2085767ceeea302e8eae34b79cd
 
 ### [2026-12-18 16:18 CST] FROM: BUCK
 
