@@ -1017,6 +1017,12 @@ function CardArt.draw(parent, g, opts)
 	local abilityRule = frame(root, "Ability rule bold", UDim2.fromOffset(10, 120), UDim2.fromOffset(76, 2), Color3.fromRGB(186, 176, 158))
 	abilityRule.BackgroundTransparency = 0.35
 	abilityRule.ZIndex = 5
+	local abilityRuleCapLeft = frame(abilityRule, "Ability rule cap left", UDim2.fromOffset(0, -1), UDim2.fromOffset(2, 4), Color3.fromRGB(186, 176, 158))
+	abilityRuleCapLeft.BackgroundTransparency = 0.55
+	abilityRuleCapLeft.ZIndex = 5
+	local abilityRuleCapRight = frame(abilityRule, "Ability rule cap right", UDim2.new(1, -2, 0, -1), UDim2.fromOffset(2, 4), Color3.fromRGB(186, 176, 158))
+	abilityRuleCapRight.BackgroundTransparency = 0.55
+	abilityRuleCapRight.ZIndex = 5
 	local textRule = frame(root, "Text rule", UDim2.fromOffset(CardArt.TEXT_RULE.x, CardArt.TEXT_RULE.y),
 		UDim2.fromOffset(CardArt.TEXT_RULE.w, CardArt.TEXT_RULE.h), FRAME_INK)
 	textRule.ZIndex = 4
@@ -1219,6 +1225,18 @@ function CardArt.draw(parent, g, opts)
 	local badgeFoot = frame(rankBadge, "Badge foot", UDim2.fromOffset(1, 12), UDim2.fromOffset(12, 1), FRAME_INK)
 	badgeFoot.BackgroundTransparency = 0.55
 	badgeFoot.ZIndex = 6
+	local badgeCornerTopLeft = frame(rankBadge, "Rank badge corner top left", UDim2.fromOffset(1, 2), UDim2.fromOffset(1, 1), FRAME_RIM)
+	badgeCornerTopLeft.BackgroundTransparency = 0.6
+	badgeCornerTopLeft.ZIndex = 6
+	local badgeCornerTopRight = frame(rankBadge, "Rank badge corner top right", UDim2.fromOffset(12, 2), UDim2.fromOffset(1, 1), FRAME_RIM)
+	badgeCornerTopRight.BackgroundTransparency = 0.6
+	badgeCornerTopRight.ZIndex = 6
+	local badgeCornerBottomLeft = frame(rankBadge, "Rank badge corner bottom left", UDim2.fromOffset(1, 11), UDim2.fromOffset(1, 1), FRAME_RIM)
+	badgeCornerBottomLeft.BackgroundTransparency = 0.6
+	badgeCornerBottomLeft.ZIndex = 6
+	local badgeCornerBottomRight = frame(rankBadge, "Rank badge corner bottom right", UDim2.fromOffset(12, 11), UDim2.fromOffset(1, 1), FRAME_RIM)
+	badgeCornerBottomRight.BackgroundTransparency = 0.6
+	badgeCornerBottomRight.ZIndex = 6
 	if #rank.rank > 1 then
 		rankBadge.TextSize = 10
 	end
