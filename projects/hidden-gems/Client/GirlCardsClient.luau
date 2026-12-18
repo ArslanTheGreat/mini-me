@@ -1647,6 +1647,9 @@ chipStroke.Parent = revealChip
 -- Round 16: on a narrow phone the chip sits under the FINAL bar, clear of the field guide button.
 local function placeRevealChip()
 	local w = gui.AbsoluteSize.X
+	if w ~= w or w == math.huge or w == -math.huge then
+		w = 390
+	end
 	if w > 0 and w < 390 then
 		revealChip.AnchorPoint = Vector2.new(0, 0)
 		revealChip.Position = UDim2.fromOffset(
