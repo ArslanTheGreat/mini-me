@@ -634,6 +634,12 @@ function CardArt.draw(parent, g, opts)
 	if type(g.name) == "string" and string.match(displayName, "%S") == nil then
 		displayName = "?"
 	end
+	if string.find(displayName, "%S") == nil and (type(g.id) == "string" or (type(g.id) == "number" and g.id == g.id and g.id ~= math.huge and g.id ~= -math.huge)) then
+		displayName = string.gsub(tostring(g.id), "%c+", " ")
+	end
+	if string.find(displayName, "%S") == nil then
+		displayName = "?"
+	end
 	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	zoneName = string.gsub(zoneName, "%c+", " ")
 	if not string.find(zoneName, "%S") then
