@@ -1,5 +1,12 @@
 ### [2026-12-18 00:18] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 23 round 14: MineLife.loopCritter refuses an infinite HG_RootUntil (TEST ONLY)**
+
+MineLife.loopCritter resets a non-finite HG_RootUntil to 0 before the move check; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
+Focused test test_pickaxe_pass23_round14.py fails on old source and passes after the fix.
+
+### [2026-12-18 00:18] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 23 round 13: MineLife.hitCreature refuses an infinite HG_RootUntil (TEST ONLY)**
 
 MineLife.hitCreature resets an infinite HG_RootUntil to 0 before the shove check; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.

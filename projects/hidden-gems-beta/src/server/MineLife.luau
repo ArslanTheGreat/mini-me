@@ -568,6 +568,10 @@ local function loopCritter(creature, points: { Vector3 }, speed: number, hover: 
 			if not slowUntil or slowUntil ~= slowUntil or math.abs(slowUntil) == math.huge then
 				slowUntil = 0
 			end
+			-- Pass 23 round 14: an infinite root timer must not hold the creature in place forever.
+			if not rootUntil or rootUntil ~= rootUntil or math.abs(rootUntil) == math.huge then
+				rootUntil = 0
+			end
 			if now < rootUntil then
 				-- held by Verdant roots: no movement while locked
 			else
