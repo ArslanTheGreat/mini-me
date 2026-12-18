@@ -42,7 +42,7 @@ local function report()
 		return
 	end
 	local function finite(value)
-		local v = tonumber(value) or 0; if v ~= v or math.abs(v) == math.huge then v = 0 end
+		if type(value) ~= "number" and type(value) ~= "string" then value = 0 end; local v = tonumber(value) or 0; if v ~= v or math.abs(v) == math.huge then v = 0 end
 		return v
 	end
 	local walkSpeed = finite(humanoid.WalkSpeed)
@@ -104,14 +104,16 @@ local function pick(): string
 	local moveMag = humanoid.MoveDirection.Magnitude; if type(moveMag) ~= "number" or moveMag ~= moveMag or math.abs(moveMag) == math.huge then moveMag = 0 end
 	local velMag = root.AssemblyLinearVelocity.Magnitude; if type(velMag) ~= "number" or velMag ~= velMag or math.abs(velMag) == math.huge then velMag = 0 end
 	if moveMag > 0.1 or velMag > MOVE_SPEED then
+		local walkSpeedNow = humanoid.WalkSpeed; if type(walkSpeedNow) ~= "number" and type(walkSpeedNow) ~= "string" then walkSpeedNow = 0 end; walkSpeedNow = tonumber(walkSpeedNow) or 0; if walkSpeedNow ~= walkSpeedNow or math.abs(walkSpeedNow) == math.huge then walkSpeedNow = 0 end
 		local sprint = player:GetAttribute("HG_Sprint") == true
-			or humanoid.WalkSpeed >= ((Config.sprintSpeed or 26) - 1)
+			or walkSpeedNow >= ((Config.sprintSpeed or 26) - 1)
 		return sprint and "run" or "walk"
 	end
 	return "idle"
 end
 
 local function watch(char)
+	if typeof(char) ~= "Instance" then return end
 	player:SetAttribute("HG_MoveStage", 3)
 	char:WaitForChild("Humanoid", 15)
 	if player.Character ~= char then return end
