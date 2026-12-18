@@ -1,0 +1,123 @@
+# Pickaxe feel and look job
+
+Date: 18 Dec 2026. Lane: Buffy. Status: code and tests only, 0 Studio Play frames.
+Real Play proof is owed on TahaLaptop.
+
+Master stopped numbered pickaxe test passes. Pass 52 is the last closed pass; pass 53 is not
+started. This job is the real pickaxe feel and look work.
+
+## What changed
+
+### 1. Shoulder rest with the right arm holding the handle
+
+`projects/hidden-gems-beta/src/client/PickaxeCarry.luau` and the byte-identical map copy
+`projects/hidden-gems/Client/PickaxeCarry.luau`:
+
+- The right arm now poses through `Right Shoulder.C0` only. No `Right Shoulder.Transform`,
+  no R15, no direct `Handle.CFrame` write.
+- The hand holds the grip in front of the right chest. The shaft lies back over the right
+  shoulder. The head sits just above and behind the shoulder.
+- The pose is active while standing idle, walking, running, sprinting and jumping. It does
+  not gate on movement state.
+- While a swing is active (`HG_SwingFrameNow` or `HG_ComboPhase == "active"`), carry does
+  not write `Right Shoulder.C0`; `PickaxeSwing` owns the shoulder for the swing. When the
+  swing stops, carry blends the arm and pickaxe back to the shoulder rest.
+- Detach, death and reset restore both `HGGrip.C0` and the base `Right Shoulder.C0`.
+
+### 2. Visible slash on every swing
+
+`projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau` and the byte-identical map
+copy `projects/hidden-gems/Client/PickaxeJuiceClient.luau`:
+
+- Watches `HG_ComboPhase`. When it becomes `"active"` at swing start, it draws the slash arc
+  at the pickaxe head (or in front of the root if the handle is missing).
+- The slash uses the existing pooled arc and `CONFIG.slashSeconds = 1.0`, so it lingers
+  about one second and fades out.
+- A hit still draws sparks, chips, flash, impact frame and sound at the contact point. The
+  slash is not drawn twice for the same swing.
+- Camera shake stays opt-in through `/shake` (`HG_CamShake`). No automatic screen shake.
+  No heavy glow or new asset was added.
+
+### 3. Impact on ore nodes too
+
+`projects/hidden-gems-beta/src/server/PhysicalMining.luau` and the byte-identical map copy
+`projects/hidden-gems/Server/PhysicalMining.luau`:
+
+- The ore-node hit branch now fires the `Impact` remote to the player and nearby players,
+  with the face point and hit colour. Ore nodes now get the same light spark/chip burst as
+  seams.
+- Seam hits keep the existing `Impact` path.
+
+### 4. Existing pickaxe rules kept
+
+- One hit per click.
+- Repeating three-swing pattern: down, left diagonal, right diagonal (`PickaxeClip`).
+- Bare hand does nothing.
+- Upright in the right fist with the head above and forward while swinging.
+- Light hits and breaks.
+- Protected `Pickaxe.luau` was not edited. No map, movement, HUD, lighting, card or NPC
+  file was touched. Boofy's 13 read-only files and `SAVE-LOCK.md` were not touched. No save
+  and no publish.
+
+## Research summary: The Forge and comparable Roblox mining games
+
+Full notes are in `docs/FORGE-PICKAXE-RESEARCH.md` and `docs/PICKAXE-FEEL-RESEARCH.md`.
+
+- The Forge (Roblox): left click tap is one swing; optional hold-to-mine loops swings.
+  Mining is stat-driven (mining speed, mining power, luck). Rocks are HP boxes with a
+  minimum power gate. The exact animation frames and hitbox are not published.
+- Comparable Roblox mining games use a Tool with `Activated`, a debounce or animation gate
+  for one hit per swing, a contact marker at the hit frame, and a client-to-server hit
+  event. Stock R6 has no elbow or wrist joint, so the arm swing is shoulder rotation only.
+- Feel guidance: short anticipation, clear contact, follow-through, body weight, light
+  impact feedback on every hit, and no automatic camera shake for mining. A slash crescent
+  usually lasts 0.15 to 0.4 s; Master asked for about one second, so the arc lingers 1.0 s.
+- What fits our R6 three-swing pattern: keep the locked 20-frame clip and contact frame 7,
+  keep one hit per click, show the slash on every swing (not only on a hit), keep the
+  impact light (sparks, chips, short flash), and keep camera shake opt-in. The shoulder
+  rest uses the existing `HGGrip` and `Right Shoulder` Motor6D `C0` joints only.
+
+## Tests run (repo side, TEST ONLY)
+
+- `python3 -m unittest scripts.test.test_pickaxe_feel_look -v`
+- `python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'`
+- Map copies checked byte-identical with `cmp`.
+
+## Play checklist for TahaLaptop
+
+Use one real Play session. One real proof is enough. Look at these and correct by eye:
+
+1. **Shoulder rest, idle**: hold the pickaxe and stand still. The right arm holds the handle
+   in front of the right chest. The shaft lies on the right shoulder. The head is just above
+   and behind the shoulder. The pickaxe is not floating behind the back or pointing sideways.
+2. **Shoulder rest, walk**: walk forward. The pickaxe stays on the shoulder and does not
+   jump to the hand.
+3. **Shoulder rest, sprint**: sprint. The pickaxe stays on the shoulder with the arm still
+   holding the handle.
+4. **Shoulder rest, jump**: jump and land. The pickaxe stays on the shoulder in the air and
+   on landing.
+5. **Swing start and return**: click once. The pickaxe comes off the shoulder into the right
+   fist in front. After the swing stops, it returns to the shoulder rest. Repeat three
+   clicks and check the down, left diagonal, right diagonal pattern.
+6. **Slash linger**: each swing leaves a visible slash arc. It stays visible for about one
+   second, then fades out. It is light and clean, with no heavy glow and no screen shake.
+   Check a swing that misses a rock too.
+7. **Impact at hit**: hit a rock seam and an ore node. A small spark/chip burst appears at
+   the contact point, with no screen shake.
+8. **Rules**: one hit per click; bare hand does nothing; the pickaxe stays upright in the
+   right fist with the head above and forward while swinging; light hits and breaks still
+   work.
+9. **R6 check**: the rig is stock R6. Only joint `C0` moves. No `Right Shoulder.Transform`
+   and no R15.
+
+If the shoulder rest angle or the arm pose looks wrong in Play, adjust
+`PickaxeCarry.SHOULDER_GRIP` and `PickaxeCarry.SHOULDER_HEAD_DIR` in `PickaxeCarry.luau`
+and copy the file to `projects/hidden-gems/Client/PickaxeCarry.luau`.
+
+## What Master needs to know
+
+- Nothing in this job required editing protected `Pickaxe.luau`.
+- Real Play proof on TahaLaptop is still owed. The repo-side tests cannot prove the look.
+- The shoulder rest uses the stock R6 arm, which has no elbow. The hand reaches the grip in
+  front of the chest; the arm is straight. If Master wants a bent elbow, that needs a rig
+  change and is outside this job.

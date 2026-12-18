@@ -34,7 +34,10 @@ class Round08WiringParityScope(unittest.TestCase):
         self.assertNotIn("R15", c)
         self.assertNotIn("Handle.CFrame =", c)
         self.assertIn("joint.C0 = st.restC0:Lerp(carryC0, eased)", c)
-        self.assertNotIn("Right Shoulder", c)
+        # Master's shoulder rest order: Right Shoulder.C0 only, never Right Shoulder.Transform.
+        self.assertIn("Right Shoulder", c)
+        self.assertIn("st.shoulder.C0 =", c)
+        self.assertNotIn("Right Shoulder.Transform", c)
         self.assertNotIn(".Transform", code(CLIENT))
         self.assertNotIn("PickaxeCarry", code(SWING))
 

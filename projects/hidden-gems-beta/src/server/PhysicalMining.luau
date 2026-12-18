@@ -1383,6 +1383,22 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		else
 			sound(oreNode, face, "village")
 		end
+		local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
+		local fx = remotes and remotes:FindFirstChild("Impact")
+		if fx and not fx:IsA("RemoteEvent") then
+			fx = nil
+		end
+		if fx then
+			local hitColour = if typeof(tint) == "Color3" then tint else tool.trail
+			fx:FireClient(player, face, "ore", hitColour, false)
+			if Players and Players.GetPlayers then
+				for _, other in ipairs(Players:GetPlayers()) do
+					if other ~= player then
+						fx:FireClient(other, face, "ore", hitColour, false)
+					end
+				end
+			end
+		end
 		local nd = player.Character
 		-- Pass 42 round 10: a non-Instance character must not be read for its root.
 		if nd ~= nil and typeof(nd) ~= "Instance" then

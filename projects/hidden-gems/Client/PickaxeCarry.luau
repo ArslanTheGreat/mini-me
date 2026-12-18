@@ -47,6 +47,11 @@ PickaxeCarry.COMBO_ACTIVE = "active"
 PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
 PickaxeCarry.CARRY_OFFSET = Vector3.new(0.35, 0.75, 0.65)
 PickaxeCarry.CARRY_HEAD_DIR = Vector3.new(0.25, 0.86, 0.44).Unit
+-- Real shoulder rest: the right hand holds the grip in front of the chest, the shaft lies back
+-- over the right shoulder, and the head sits just above and behind the shoulder.
+PickaxeCarry.SHOULDER_GRIP = Vector3.new(0.40, 0.45, -1.70)
+PickaxeCarry.SHOULDER_HEAD_DIR = Vector3.new(0.35, 0.25, 0.90).Unit
+PickaxeCarry.SHOULDER_ARM_LENGTH = 1.82
 PickaxeCarry.FEEL_PASS = 8
 PickaxeCarry.IDLE_BREATH = 0.012
 PickaxeCarry.IDLE_RATE = 1.8
@@ -298,11 +303,17 @@ function PickaxeCarry.targetFor(tool, character): number
 end
 
 local state = nil
+local carryC1 = nil
 
 local function restore(st)
 	if st and st.joint and st.restC0 then
 		pcall(function()
 			st.joint.C0 = st.restC0
+		end)
+	end
+	if st and st.shoulder and finiteCFrame(st.shoulderBaseC0) then
+		pcall(function()
+			st.shoulder.C0 = st.shoulderBaseC0
 		end)
 	end
 end
@@ -1869,7 +1880,67 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 	local shoulder = torsoPos + safeOffset
 	local headEnd = shoulder + headAxis * 1.15
 	local carryInTorso = CFrame.lookAt(shoulder, headEnd)
+	-- Shoulder rest geometry: grip point in front of the right chest, shaft back over the shoulder.
+	local okGrip, rawGrip = finiteVector3(PickaxeCarry.SHOULDER_GRIP)
+	local gripBase = if okGrip and rawGrip then rawGrip else Vector3.new(0.40, 0.45, -1.70)
+	local okShaft, rawShaft = finiteVector3(PickaxeCarry.SHOULDER_HEAD_DIR)
+	local shaftAxis = if okShaft and rawShaft then rawShaft else Vector3.new(0.35, 0.25, 0.90).Unit
+	if shaftAxis.Magnitude < 0.05 then
+		shaftAxis = Vector3.new(0.35, 0.25, 0.90).Unit
+	else
+		shaftAxis = shaftAxis.Unit
+	end
+	local grip = torsoPos + gripBase + Vector3.new(side, lift - dip, back - pull)
+	local rawShaft = shaftAxis + Vector3.new(bend, headLift, headBack)
+	local shaft = if rawShaft.Magnitude < 0.05 then Vector3.new(0.35, 0.25, 0.90).Unit else rawShaft.Unit
+	local buttAxis = -shaft
+	local tipsAxis = Vector3.new(0, 0, 1) - shaft * shaft.Z
+	if tipsAxis.Magnitude < 0.05 then
+		tipsAxis = Vector3.new(0, 0, 1)
+	else
+		tipsAxis = tipsAxis.Unit
+	end
+	local acrossAxis = tipsAxis:Cross(buttAxis).Unit
+	local handleCF = CFrame.fromMatrix(grip + shaft * 1.265, buttAxis, acrossAxis, tipsAxis)
+	local c1 = if finiteCFrame(carryC1) then carryC1 else CFrame.new(1.265, 0, 0)
+	carryInTorso = handleCF * c1
 	return armCFrame:Inverse() * carryInTorso
+end
+
+local function carryShoulderC0(st, feel): CFrame?
+	if not st or not st.torso or not st.shoulder or not finiteCFrame(st.shoulderBaseC0) then
+		return nil
+	end
+	local base = st.shoulderBaseC0
+	local pivot = base.Position
+	local torsoPos = if finiteCFrame(st.torso.CFrame) then st.torso.CFrame.Position else Vector3.zero
+	local okGrip, rawGrip = finiteVector3(PickaxeCarry.SHOULDER_GRIP)
+	local gripBase = if okGrip and rawGrip then rawGrip else Vector3.new(0.40, 0.45, -1.70)
+	local side = if feel and isFiniteNumber(feel.side) then math.clamp(feel.side, -0.25, 0.25) else 0
+	local lift = if feel and isFiniteNumber(feel.lift) then math.clamp(feel.lift, -0.25, 0.25) else 0
+	local back = if feel and isFiniteNumber(feel.back) then math.clamp(feel.back, -0.2, 0.2) else 0
+	local dip = if feel and isFiniteNumber(feel.dip) then math.clamp(feel.dip, -0.15, 0.15) else 0
+	local pull = if feel and isFiniteNumber(feel.pull) then math.clamp(feel.pull, -0.2, 0.2) else 0
+	local grip = torsoPos + gripBase + Vector3.new(side, lift - dip, back - pull)
+	local shoulderPos = torsoPos + pivot
+	local dir = grip - shoulderPos
+	if dir.Magnitude < 0.05 then
+		return nil
+	end
+	dir = dir.Unit
+	local upAxis = -dir
+	local right = Vector3.new(1, 0, 0)
+	local xAxis = right - upAxis * right:Dot(upAxis)
+	if xAxis.Magnitude < 0.05 then
+		xAxis = Vector3.new(0, 0, 1) - upAxis * upAxis.Z
+	end
+	if xAxis.Magnitude < 0.05 then
+		return nil
+	end
+	xAxis = xAxis.Unit
+	local zAxis = xAxis:Cross(upAxis).Unit
+	local rot = CFrame.fromMatrix(Vector3.zero, xAxis, upAxis, zAxis)
+	return CFrame.new(pivot) * rot * CFrame.new(-pivot) * base
 end
 
 local function resolve(st)
@@ -1900,6 +1971,18 @@ local function resolve(st)
 	st.arm = arm
 	st.torso = torso
 	st.joint = joint
+	local shoulder = torso:FindFirstChild("Right Shoulder")
+	if shoulder and (not shoulder:IsA("Motor6D") or shoulder.Part0 ~= torso or shoulder.Part1 ~= arm) then
+		shoulder = nil
+	end
+	if shoulder then
+		if not finiteCFrame(st.shoulderBaseC0) and finiteCFrame(shoulder.C0) then
+			st.shoulderBaseC0 = shoulder.C0
+		end
+		st.shoulder = shoulder
+	else
+		st.shoulder = nil
+	end
 	local attr = joint:GetAttribute("GripC0")
 	if finiteCFrame(attr) then
 		st.restC0 = attr
@@ -1959,6 +2042,7 @@ function PickaxeCarry.step(dt)
 	if not blend or blend ~= blend or blend <= 0 or math.abs(blend) == math.huge then
 		blend = 0.2
 	end
+	local swingingNow = PickaxeCarry.isSwinging(character)
 	local target = PickaxeCarry.targetFor(st.tool, st.character)
 	local rawStage = character:GetAttribute("HG_ComboStage") or character:GetAttribute("HG_SwingStage") or 1
 	local rhythm = PickaxeCarry.rhythmFor(rawStage)
@@ -2122,12 +2206,21 @@ function PickaxeCarry.step(dt)
 	end
 	motionNow(st, step)
 	local feel = feelPose(st, os.clock(), weight)
+	carryC1 = joint.C1
 	local carryC0 = carryBasis(st.arm.CFrame, st.torso.CFrame, feel)
 	if not finiteCFrame(carryC0) then
 		restore(st)
 		return
 	end
 	joint.C0 = st.restC0:Lerp(carryC0, eased)
+	if not swingingNow and st.shoulder and finiteCFrame(st.shoulderBaseC0) then
+		local shoulderTarget = carryShoulderC0(st, feel)
+		if finiteCFrame(shoulderTarget) then
+			st.shoulder.C0 = st.shoulderBaseC0:Lerp(shoulderTarget, eased)
+		else
+			st.shoulder.C0 = st.shoulderBaseC0
+		end
+	end
 	local pose = if weight <= 0 then "grip" elseif target == 1 and weight >= 1 then "carry" elseif target == 1 then "blend" else "swing"
 	character:SetAttribute("HG_PickCarry", target)
 	character:SetAttribute("HG_PickCarryState", pose)
@@ -2235,6 +2328,12 @@ function PickaxeCarry.attach(tool, character)
 		return nil
 	end
 	local arm = character:FindFirstChild("Right Arm")
+	local torso = character:FindFirstChild("Torso")
+	local shoulder = if torso then torso:FindFirstChild("Right Shoulder") else nil
+	if shoulder and (not shoulder:IsA("Motor6D") or shoulder.Part0 ~= torso or shoulder.Part1 ~= arm) then
+		shoulder = nil
+	end
+	local shoulderBaseC0 = if shoulder and finiteCFrame(shoulder.C0) then shoulder.C0 else nil
 	local joint = handle:FindFirstChild("HGGrip")
 	if not joint and arm then
 		joint = arm:FindFirstChild("HGGrip")
@@ -2271,6 +2370,8 @@ function PickaxeCarry.attach(tool, character)
 		handle = handle,
 		joint = joint,
 		restC0 = rest,
+		shoulder = shoulder,
+		shoulderBaseC0 = shoulderBaseC0,
 		weight = 0,
 		lastTorsoPos = nil,
 		pace = 0,

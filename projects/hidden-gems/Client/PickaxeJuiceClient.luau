@@ -343,6 +343,8 @@ local state = {
 	characterConnections = {},
 	remoteConnections = {},
 	nextSlash = 0,
+	swingSlashDone = false,
+	lastComboPhase = nil,
 	impactToken = 0,
 	shakeToken = 0,
 	lastHitClock = nil,
@@ -486,6 +488,8 @@ local function clearLook()
 	state.hitStreak = 0
 	state.lastHitClock = nil
 	state.nextSlash = 0
+	state.swingSlashDone = false
+	state.lastComboPhase = nil
 	table.clear(impactTimes)
 	if state.barTween then
 		state.barTween:Cancel()
@@ -1637,6 +1641,51 @@ local function runFx(name: string, fn, ...)
 	end
 end
 
+local function pickaxeHeadPoint(): Vector3?
+	local tool = state.tool
+	if typeof(tool) ~= "Instance" then
+		return nil
+	end
+	local handle = tool:FindFirstChild("Handle")
+	if handle and handle:IsA("BasePart") then
+		local cf = handle.CFrame
+		local size = handle.Size
+		if typeof(cf) == "CFrame" and typeof(size) == "Vector3" then
+			local point = cf:PointToWorldSpace(Vector3.new(-size.X * 0.5, 0, 0))
+			if point.X == point.X and point.Y == point.Y and point.Z == point.Z and math.abs(point.X) ~= math.huge and math.abs(point.Y) ~= math.huge and math.abs(point.Z) ~= math.huge then
+				return point
+			end
+		end
+	end
+	local character = state.character
+	if typeof(character) ~= "Instance" then
+		return nil
+	end
+	local root = character:FindFirstChild("HumanoidRootPart")
+	if root and root:IsA("BasePart") then
+		local cf = root.CFrame
+		if typeof(cf) == "CFrame" then
+			local point = cf:PointToWorldSpace(Vector3.new(0, 1.2, -2.0))
+			if point.X == point.X and point.Y == point.Y and point.Z == point.Z and math.abs(point.X) ~= math.huge and math.abs(point.Y) ~= math.huge and math.abs(point.Z) ~= math.huge then
+				return point
+			end
+		end
+	end
+	return nil
+end
+
+local function swingSlash()
+	if state.swingSlashDone then
+		return
+	end
+	local at = pickaxeHeadPoint()
+	if not at then
+		return
+	end
+	state.swingSlashDone = true
+	runFx("slash", slash, at, profileNow().glow)
+end
+
 local function onImpact(at, _tier, hitColour, breaking)
 	-- Pass 50 round 04: a non-table CONFIG must not be read for the enabled switch.
 	if type(CONFIG) ~= "table" then
@@ -1716,7 +1765,9 @@ local function onImpact(at, _tier, hitColour, breaking)
 		colour = hitColour
 	end
 	flash(at, colour)
-	runFx("slash", slash, at, colour)
+	if not state.swingSlashDone then
+		runFx("slash", slash, at, colour)
+	end
 	runFx("sparks", sparks, at, colour)
 	runFx("impact frame", impactFrameFlash)
 	local chipsOk, chipsErr = pcall(chips, at, colour)
@@ -1771,6 +1822,8 @@ local function releaseTool()
 		state.barTween = nil
 	end
 	state.nextSlash = 0
+	state.swingSlashDone = false
+	state.lastComboPhase = nil
 	table.clear(impactTimes)
 	state.hitHeat = 0
 	state.hitStreak = 0
@@ -1834,6 +1887,17 @@ local function watchCharacter(character)
 			releaseTool()
 			print("[Juice] pickaxe put away: hit juice cleared")
 		end
+	end))
+	keep(character:GetAttributeChangedSignal("HG_ComboPhase"):Connect(function()
+		local phase = character:GetAttribute("HG_ComboPhase")
+		if phase == "active" then
+			if state.lastComboPhase ~= "active" then
+				swingSlash()
+			end
+		else
+			state.swingSlashDone = false
+		end
+		state.lastComboPhase = phase
 	end))
 	for _, child in ipairs(character:GetChildren()) do
 		if child:IsA("Tool") then
