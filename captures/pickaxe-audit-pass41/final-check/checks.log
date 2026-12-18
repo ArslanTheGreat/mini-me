@@ -26,7 +26,7 @@ Ran 20 tests in 0.181s
 OK
 $ pickaxe suite
 ----------------------------------------------------------------------
-Ran 1164 tests in 0.677s
+Ran 1184 tests in 0.693s
 
 OK (skipped=211)
 $ map cmp
@@ -45,8 +45,8 @@ $ baseline
 BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
 $ full suite
 FULL_EXIT:1
-Ran 5841 tests in 124.267s
-FAILED (failures=79, skipped=1584)
+Ran 5922 tests in 123.562s
+FAILED (failures=75, skipped=1584)
 --- no pass 41/39/38/37/335 failure
 $ python3 scripts/proof_ledger.py --check (after pass 41 ledger rows)
 PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2767 rows

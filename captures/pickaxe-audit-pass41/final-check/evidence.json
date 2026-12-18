@@ -13,10 +13,10 @@
   "pass38": "20 tests OK",
   "pass37": "20 tests OK",
   "pass335": "20 tests OK",
-  "focused_pickaxe_suite": "1164 tests OK (skipped=211)",
+  "focused_pickaxe_suite": "1184 tests OK (skipped=211)",
   "map_copies": "6 identical",
   "queue": "QUEUE OK",
   "baseline": "BASELINE OK",
   "proof_ledger_after_rows": "TEST ONLY 2767 rows; PLAY FRAME 0 rows",
-  "full_suite": "5841 tests FAILED (failures=79, skipped=1584), no pass 41/39/38/37/335 failure; count mirror not written"
+  "full_suite": "5922 tests FAILED (failures=75, skipped=1584), no pass 41/39/38/37/335 failure; count mirror not written"
 }
