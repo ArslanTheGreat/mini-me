@@ -173,6 +173,18 @@ local function poolIntact(): boolean
 			return false
 		end
 	end
+	-- Pickaxe feel pass 55: the shockwave ring slot must be intact too.
+	if type(hitPool.rings) ~= "table" then
+		return false
+	end
+	for _, slot in ipairs(hitPool.rings) do
+		if type(slot) ~= "table" then
+			return false
+		end
+		if not slot.part or not slot.part.Parent then
+			return false
+		end
+	end
 	return true
 end
 
@@ -264,8 +276,16 @@ local function ensurePool()
 				slot.part:Destroy()
 			end
 		end
+		for _, slot in ipairs(old.rings or {}) do
+			if type(slot) ~= "table" then
+				continue
+			end
+			if slot.part and slot.part.Parent then
+				slot.part:Destroy()
+			end
+		end
 	end
-	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0, slash = {}, sparks = {}, stars = {}, dust = {} }
+	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0, slash = {}, sparks = {}, stars = {}, dust = {}, rings = {} }
 
 	local ball = Instance.new("Part")
 	ball.Name = "HG_HitFlash"
@@ -419,6 +439,24 @@ local function ensurePool()
 		puff.Parent = folder
 		table.insert(made.dust, { part = puff, token = 0, tween = nil })
 	end
+	-- Pickaxe feel pass 55: one pooled flat shockwave ring that grows and fades.
+	local ringSlot = { part = nil, token = 0, tween = nil }
+	local ring = Instance.new("Part")
+	ring.Name = "HG_HitRing"
+	ring.Shape = Enum.PartType.Cylinder
+	ring.Size = Vector3.new(0.04, 0.3, 0.3)
+	ring.CFrame = PARK
+	ring.Color = Color3.fromRGB(255, 238, 196)
+	ring.Material = Enum.Material.Neon
+	ring.Transparency = 1
+	ring.Anchored = true
+	ring.CanCollide = false
+	ring.CanQuery = false
+	ring.CanTouch = false
+	ring.CastShadow = false
+	ring.Parent = folder
+	ringSlot.part = ring
+	table.insert(made.rings, ringSlot)
 	hitPool = made
 	return made
 end
@@ -580,6 +618,17 @@ local function clearLook()
 			end
 		end
 		for _, slot in ipairs(p.dust or {}) do
+			slot.token += 1
+			if slot.tween then
+				slot.tween:Cancel()
+				slot.tween = nil
+			end
+			if slot.part and slot.part.Parent then
+				slot.part.Transparency = 1
+				slot.part.CFrame = PARK
+			end
+		end
+		for _, slot in ipairs(p.rings or {}) do
 			slot.token += 1
 			if slot.tween then
 				slot.tween:Cancel()
@@ -833,6 +882,10 @@ local function slash(at: Vector3, colour: Color3)
 		arc.Transparency = math.max(0.02, arc.Transparency - coreGlow * coreBand)
 		-- Pickaxe feel pass 54 round 07: the leading segment gets a short glint.
 		arc.Transparency = math.max(0.02, arc.Transparency - lead * leadGlow)
+		-- Pickaxe feel pass 55 round 06: the outer rim of the arc glints so the crescent reads clean.
+		local rimGlow = math.clamp(finiteNumber(CONFIG.slashRimGlow, 0.14), 0, 0.35)
+		local rim = math.abs(t - 0.5) * 2
+		arc.Transparency = math.max(0.02, arc.Transparency - rim * rimGlow)
 		local stagger = math.clamp(finiteNumber(CONFIG.slashStagger, 0.012), 0, 0.05)
 		local order = if sweep < 0 then count - i else i - 1
 		local delay = order * stagger
@@ -1346,7 +1399,7 @@ local function ensureHitSounds(root)
 		end
 		hitSoundRoot = root
 		hitSounds = {}
-		for i = 1, 2 do
+		for i = 1, 3 do
 			local sound = Instance.new("Sound")
 			sound.Name = "HG_HitTick" .. i
 			sound.SoundId = soundIdNow()
@@ -1435,6 +1488,55 @@ local function hitSound()
 				layer:Stop()
 				layer.TimePosition = 0
 				layer:Play()
+			end
+		end)
+	end
+	-- Pickaxe feel pass 55 round 12: a quieter lower tail rounds off the hit sound after the main tick.
+	if Juice.on("soundTail") then
+		if type(CONFIG.soundTailDelay) ~= "number" and type(CONFIG.soundTailDelay) ~= "string" then
+			CONFIG.soundTailDelay = nil
+		end
+		local tailDelay = tonumber(CONFIG.soundTailDelay) or 0.075
+		if tailDelay ~= tailDelay or tailDelay < 0 or math.abs(tailDelay) == math.huge then
+			tailDelay = 0.075
+		end
+		if type(CONFIG.soundTailVolume) ~= "number" and type(CONFIG.soundTailVolume) ~= "string" then
+			CONFIG.soundTailVolume = nil
+		end
+		local tailVolume = tonumber(CONFIG.soundTailVolume) or 0.28
+		if tailVolume ~= tailVolume or tailVolume < 0 or math.abs(tailVolume) == math.huge then
+			tailVolume = 0.28
+		end
+		if type(CONFIG.soundTailPitch) ~= "number" and type(CONFIG.soundTailPitch) ~= "string" then
+			CONFIG.soundTailPitch = nil
+		end
+		local tailPitch = tonumber(CONFIG.soundTailPitch) or 0.78
+		if tailPitch ~= tailPitch or tailPitch <= 0 or math.abs(tailPitch) == math.huge then
+			tailPitch = 0.78
+		end
+		local tailCharacter = character
+		task.delay(tailDelay, function()
+			if state.character ~= tailCharacter or not tailCharacter or not tailCharacter.Parent then
+				return
+			end
+			local tailRoot = tailCharacter:FindFirstChild("HumanoidRootPart")
+			if not tailRoot then
+				return
+			end
+			local tailSounds = ensureHitSounds(tailRoot)
+			if #tailSounds == 0 then
+				return
+			end
+			local volumeNow = if type(CONFIG.soundVolume) == "number" and CONFIG.soundVolume == CONFIG.soundVolume and math.abs(CONFIG.soundVolume) ~= math.huge and CONFIG.soundVolume >= 0 then CONFIG.soundVolume else 0.18
+			hitSoundIndex = hitSoundIndex % #tailSounds + 1
+			local tail = tailSounds[hitSoundIndex]
+			if tail and tail.Parent then
+				tail.SoundId = soundIdNow()
+				tail.Volume = volumeNow * tailVolume * Juice.hitStreakVolume(state.hitHeat)
+				tail.PlaybackSpeed = Juice.pitch() * tailPitch
+				tail:Stop()
+				tail.TimePosition = 0
+				tail:Play()
 			end
 		end)
 	end
@@ -1867,6 +1969,24 @@ local function pickaxeHeadPoint(): Vector3?
 					swingSide = 0.28
 				end
 				point = point + cf.RightVector * (side * swingSide)
+				-- Pickaxe feel pass 55 round 07: the swing-start slash sits a touch higher off the shoulder.
+				if type(CONFIG.swingSlashLift) ~= "number" and type(CONFIG.swingSlashLift) ~= "string" then
+					CONFIG.swingSlashLift = nil
+				end
+				local swingLift = tonumber(CONFIG.swingSlashLift) or 0.10
+				if swingLift ~= swingLift or math.abs(swingLift) == math.huge then
+					swingLift = 0.10
+				end
+				point = point + cf.UpVector * swingLift
+				-- Pickaxe feel pass 55 round 08: the swing-start slash starts a little further out in front.
+				if type(CONFIG.swingSlashForward) ~= "number" and type(CONFIG.swingSlashForward) ~= "string" then
+					CONFIG.swingSlashForward = nil
+				end
+				local swingForward = tonumber(CONFIG.swingSlashForward) or 0.18
+				if swingForward ~= swingForward or math.abs(swingForward) == math.huge then
+					swingForward = 0.18
+				end
+				point = point + cf.LookVector * swingForward
 				if point.X == point.X and point.Y == point.Y and point.Z == point.Z and math.abs(point.X) ~= math.huge and math.abs(point.Y) ~= math.huge and math.abs(point.Z) ~= math.huge then
 					return point
 				end
@@ -2059,6 +2179,15 @@ local function impactDust(at: Vector3, colour: Color3)
 			end
 			local spin = math.rad((os.clock() * 53 + i * 37) % 360)
 			local dir = Vector3.new(math.cos(spin), 0.6 + (i % 3) * 0.15, math.sin(spin))
+			-- Pickaxe feel pass 55 round 11: dust lifts a little higher so it reads as a puff, not a flat spill.
+			if type(CONFIG.dustLift) ~= "number" and type(CONFIG.dustLift) ~= "string" then
+				CONFIG.dustLift = nil
+			end
+			local dustLift = tonumber(CONFIG.dustLift) or 0.08
+			if dustLift ~= dustLift or math.abs(dustLift) == math.huge then
+				dustLift = 0.08
+			end
+			dir = Vector3.new(dir.X, dir.Y + dustLift, dir.Z)
 			if dir.Magnitude < 0.05 then
 				dir = Vector3.new(0, 1, 0)
 			end
@@ -2080,6 +2209,110 @@ local function impactDust(at: Vector3, colour: Color3)
 				end
 			end)
 		end
+	end
+end
+
+-- Pickaxe feel pass 55: a short shockwave ring grows from the impact point and fades.
+local function impactRing(at: Vector3, colour: Color3, oreHit: boolean)
+	if not Juice.on("impactRing") then
+		return
+	end
+	if typeof(at) ~= "Vector3" then
+		return
+	end
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return
+	end
+	local made = ensurePool()
+	if not made.rings or #made.rings == 0 then
+		return
+	end
+	local slot = made.rings[1]
+	if type(slot) ~= "table" or not slot.part or not slot.part.Parent then
+		return
+	end
+	local part = slot.part
+	if type(CONFIG.impactRingSeconds) ~= "number" and type(CONFIG.impactRingSeconds) ~= "string" then
+		CONFIG.impactRingSeconds = nil
+	end
+	local seconds = tonumber(CONFIG.impactRingSeconds) or 0.20
+	if seconds ~= seconds or seconds <= 0 or math.abs(seconds) == math.huge then
+		seconds = 0.20
+	end
+	if type(CONFIG.impactRingSize) ~= "number" and type(CONFIG.impactRingSize) ~= "string" then
+		CONFIG.impactRingSize = nil
+	end
+	local size = tonumber(CONFIG.impactRingSize) or 1.5
+	if size ~= size or size <= 0 or math.abs(size) == math.huge then
+		size = 1.5
+	end
+	if type(CONFIG.impactRingDelay) ~= "number" and type(CONFIG.impactRingDelay) ~= "string" then
+		CONFIG.impactRingDelay = nil
+	end
+	local delay = tonumber(CONFIG.impactRingDelay) or 0.03
+	if delay ~= delay or delay < 0 or math.abs(delay) == math.huge then
+		delay = 0.03
+	end
+	local safeColour = if typeof(colour) == "Color3" then colour else profileNow().glow
+	local baseColour = if typeof(CONFIG.impactRingColour) == "Color3" then CONFIG.impactRingColour else Color3.fromRGB(255, 238, 196)
+	local ringColour = baseColour:Lerp(safeColour, 0.25)
+	if oreHit then
+		if type(CONFIG.oreImpactRingScale) ~= "number" and type(CONFIG.oreImpactRingScale) ~= "string" then
+			CONFIG.oreImpactRingScale = nil
+		end
+		local oreScale = tonumber(CONFIG.oreImpactRingScale) or 1.15
+		if oreScale ~= oreScale or oreScale <= 0 or math.abs(oreScale) == math.huge then
+			oreScale = 1.15
+		end
+		size = size * oreScale
+		if type(CONFIG.oreImpactRingWarm) ~= "number" and type(CONFIG.oreImpactRingWarm) ~= "string" then
+			CONFIG.oreImpactRingWarm = nil
+		end
+		local oreWarm = tonumber(CONFIG.oreImpactRingWarm) or 0.25
+		if oreWarm ~= oreWarm or math.abs(oreWarm) == math.huge then
+			oreWarm = 0.25
+		end
+		ringColour = ringColour:Lerp(Color3.fromRGB(255, 214, 120), math.clamp(oreWarm, 0, 1))
+	end
+	slot.token += 1
+	local token = slot.token
+	if slot.tween then
+		slot.tween:Cancel()
+		slot.tween = nil
+	end
+	local function show()
+		if slot.token ~= token or not part.Parent then
+			return
+		end
+		local camera = workspace.CurrentCamera
+		if camera ~= nil and typeof(camera) ~= "Instance" then
+			camera = nil
+		end
+		local look = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
+		if typeof(look) ~= "Vector3" or look.Magnitude < 0.05 then
+			look = Vector3.new(0, 0, -1)
+		end
+		local basis = CFrame.lookAt(at, at + look) * CFrame.Angles(0, math.rad(90), 0)
+		part.Size = Vector3.new(0.04, 0.24, 0.24)
+		part.CFrame = basis
+		part.Color = ringColour
+		part.Transparency = 0.25
+		slot.tween = TweenService:Create(part, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Size = Vector3.new(0.04, size, size),
+			Transparency = 1,
+		})
+		slot.tween:Play()
+		task.delay(seconds + 0.05, function()
+			if slot.token == token and part.Parent then
+				part.Transparency = 1
+				part.CFrame = PARK
+			end
+		end)
+	end
+	if delay > 0 then
+		task.delay(delay, show)
+	else
+		show()
 	end
 end
 
@@ -2165,6 +2398,7 @@ local function onImpact(at, _tier, hitColour, breaking)
 	local oreHit = _tier == "ore"
 	runFx("impact star", impactStar, at, colour, oreHit)
 	runFx("dust", impactDust, at, colour)
+	runFx("impact ring", impactRing, at, colour, oreHit)
 	if not state.swingSlashDone then
 		runFx("slash", slash, at, colour)
 	end
@@ -2382,5 +2616,6 @@ print(string.format("[Juice] ready: %s, hit juice only, %d tier profiles",
 print("[Juice] feel ready: " .. Juice.fxSummary())
 print("[Juice] feel pass 8 ready: " .. Juice.feelSummary())
 print("[Juice] feel pass 54 ready: slash core/lead glint, stage-side swing slash, impact star, dust puff, ore warm star, layered hit sound")
+print("[Juice] feel pass 55 ready: slash rim/start lift, impact shockwave ring, dust lift, low sound tail")
 
 return "PickaxeJuiceClient ready"
