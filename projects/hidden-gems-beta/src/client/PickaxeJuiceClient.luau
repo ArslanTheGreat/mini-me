@@ -510,6 +510,7 @@ local state = {
 	lastComboPhase = nil,
 	impactToken = 0,
 	impactBreaking = false,
+	impactBreakHit = false,
 	shakeToken = 0,
 	lastHitClock = nil,
 	hitStreak = 0,
@@ -704,6 +705,7 @@ local function clearLook()
 	impactTint.Enabled = false
 	state.hitHeat = 0
 	state.impactBreaking = false
+	state.impactBreakHit = false
 	state.hitStreak = 0
 	state.lastHitClock = nil
 	state.nextSlash = 0
@@ -935,7 +937,13 @@ local function slash(at: Vector3, colour: Color3)
 		-- Pickaxe feel pass 57 round 06: the leading slash tip flares thicker as well as longer.
 		local tipFlare = math.clamp(finiteNumber(CONFIG.slashTipFlare, 0.12), 0, 0.4)
 		arc.Size = Vector3.new(arc.Size.X, arc.Size.Y * (1 + lead * tipFlare), arc.Size.Z)
+		-- Pickaxe feel pass 58 round 08: the trailing slash segments taper thinner as they linger.
+		local tailThin = math.clamp(finiteNumber(CONFIG.slashTailThin, 0.10), 0, 0.4)
+		arc.Size = Vector3.new(arc.Size.X, arc.Size.Y * (1 - (1 - t) * tailThin), arc.Size.Z)
 		arc.CFrame = basis * CFrame.new(radial.X * radius, radial.Y * radius, -0.08) * CFrame.Angles(0, 0, -theta)
+		-- Pickaxe feel pass 58 round 07: the trailing slash edge lifts slightly as it lingers.
+		local tailLift = math.clamp(finiteNumber(CONFIG.slashTailLift, 0.07), 0, 0.25)
+		arc.CFrame = arc.CFrame + Vector3.new(0, (1 - t) * tailLift, 0)
 		arc.Color = safeColour
 		local segmentMix = 0.45 + 0.55 * math.abs(t - 0.5) * 2
 		arc.Color = safeColour:Lerp(hotColour, math.clamp(hotMix * segmentMix, 0, 0.95))
@@ -949,6 +957,9 @@ local function slash(at: Vector3, colour: Color3)
 		-- Pickaxe feel pass 54 round 06: a brighter centre band reads as the slash core line.
 		local coreGlow = math.clamp(finiteNumber(CONFIG.slashCoreGlow, 0.22), 0, 0.5)
 		local coreBand = 1 - math.abs(t - 0.5) * 2
+		-- Pickaxe feel pass 58 round 06: the slash core warms toward the hot colour as it lingers.
+		local coreHeat = math.clamp(finiteNumber(CONFIG.slashCoreHeat, 0.10), 0, 0.35)
+		arc.Color = arc.Color:Lerp(hotColour, coreBand * coreHeat)
 		arc.Transparency = math.max(0.02, arc.Transparency - coreGlow * coreBand)
 		-- Pickaxe feel pass 54 round 07: the leading segment gets a short glint.
 		arc.Transparency = math.max(0.02, arc.Transparency - lead * leadGlow)
@@ -1397,8 +1408,10 @@ local function chips(at: Vector3, colour: Color3)
 		-- Pickaxe feel pass 57 round 11: rock chips drop toward the floor as they fly out.
 		local chipFall = math.clamp(finiteNumber(CONFIG.chipFall, 0.24), 0, 0.8)
 		away = Vector3.new(away.X, away.Y - chipFall, away.Z)
+		-- Pickaxe feel pass 58 round 11: rock chips tumble as they fly out and drop.
+		local chipSpin = math.clamp(finiteNumber(CONFIG.chipSpin, 40), 0, 90)
 		slot.tween = TweenService:Create(chip, TweenInfo.new(chipSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-			CFrame = chip.CFrame * CFrame.new(away * 1.6),
+			CFrame = chip.CFrame * CFrame.new(away * 1.6) * CFrame.Angles(0, 0, math.rad(chipSpin)),
 			Transparency = 1,
 		})
 		slot.tween:Play()
@@ -1616,6 +1629,55 @@ local function hitSound()
 				tail:Stop()
 				tail.TimePosition = 0
 				tail:Play()
+			end
+		end)
+	end
+	-- Pickaxe feel pass 58 round 12: the breaking blow adds a short low knock under the trailing tick.
+	if state.impactBreakHit == true and Juice.on("soundBreak") then
+		if type(CONFIG.soundBreakDelay) ~= "number" and type(CONFIG.soundBreakDelay) ~= "string" then
+			CONFIG.soundBreakDelay = nil
+		end
+		local breakDelay = tonumber(CONFIG.soundBreakDelay) or 0.115
+		if breakDelay ~= breakDelay or breakDelay < 0 or math.abs(breakDelay) == math.huge then
+			breakDelay = 0.115
+		end
+		if type(CONFIG.soundBreakVolume) ~= "number" and type(CONFIG.soundBreakVolume) ~= "string" then
+			CONFIG.soundBreakVolume = nil
+		end
+		local breakVolume = tonumber(CONFIG.soundBreakVolume) or 0.22
+		if breakVolume ~= breakVolume or breakVolume < 0 or math.abs(breakVolume) == math.huge then
+			breakVolume = 0.22
+		end
+		if type(CONFIG.soundBreakPitch) ~= "number" and type(CONFIG.soundBreakPitch) ~= "string" then
+			CONFIG.soundBreakPitch = nil
+		end
+		local breakPitch = tonumber(CONFIG.soundBreakPitch) or 0.62
+		if breakPitch ~= breakPitch or breakPitch <= 0 or math.abs(breakPitch) == math.huge then
+			breakPitch = 0.62
+		end
+		local breakCharacter = character
+		task.delay(breakDelay, function()
+			if state.character ~= breakCharacter or not breakCharacter or not breakCharacter.Parent then
+				return
+			end
+			local breakRoot = breakCharacter:FindFirstChild("HumanoidRootPart")
+			if not breakRoot then
+				return
+			end
+			local breakSounds = ensureHitSounds(breakRoot)
+			if #breakSounds == 0 then
+				return
+			end
+			local volumeNow = if type(CONFIG.soundVolume) == "number" and CONFIG.soundVolume == CONFIG.soundVolume and math.abs(CONFIG.soundVolume) ~= math.huge and CONFIG.soundVolume >= 0 then CONFIG.soundVolume else 0.18
+			hitSoundIndex = hitSoundIndex % #breakSounds + 1
+			local knock = breakSounds[hitSoundIndex]
+			if knock and knock.Parent then
+				knock.SoundId = soundIdNow()
+				knock.Volume = volumeNow * breakVolume * Juice.hitStreakVolume(state.hitHeat)
+				knock.PlaybackSpeed = Juice.pitch() * breakPitch
+				knock:Stop()
+				knock.TimePosition = 0
+				knock:Play()
 			end
 		end)
 	end
@@ -2181,11 +2243,14 @@ local function impactStar(at: Vector3, colour: Color3, oreHit: boolean)
 	end
 	local basis = CFrame.lookAt(at, at + look)
 	local roll = (os.clock() * 137) % 360
+	-- Pickaxe feel pass 58 round 09: the star flash tilts a few degrees so it reads hand-struck, not stamped.
+	local starTilt = math.clamp(finiteNumber(CONFIG.impactStarTilt, 12), 0, 30)
 	for i, bar in ipairs(slot.parts) do
 		if bar and bar.Parent then
 			local angle = if i % 2 == 0 then 90 else 0
 			bar.Size = Vector3.new(size, width, 0.02)
 			bar.CFrame = basis * CFrame.Angles(0, 0, math.rad(45 + angle + roll))
+			bar.CFrame = bar.CFrame * CFrame.Angles(0, 0, math.rad(starTilt))
 			bar.Color = starColour
 			bar.Transparency = 0.05
 			local tween = TweenService:Create(bar, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
@@ -2275,8 +2340,10 @@ local function impactDust(at: Vector3, colour: Color3)
 			puff.CFrame = CFrame.new(at + dir * 0.15)
 			puff.Color = safeColour
 			puff.Transparency = 0.3
+			-- Pickaxe feel pass 58 round 10: dust puffs drift a little wider as they fade.
+			local dustDrift = math.clamp(finiteNumber(CONFIG.dustDrift, 0.18), 0, 0.5)
 			slot.tween = TweenService:Create(puff, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-				CFrame = puff.CFrame + dir * 1.2 + Vector3.new(0, 0.35, 0),
+				CFrame = puff.CFrame + dir * (1.2 + dustDrift) + Vector3.new(0, 0.35, 0),
 				Size = Vector3.new(size * 1.8, size * 1.8, size * 1.8),
 				Transparency = 1,
 			})
@@ -2657,7 +2724,9 @@ local function onImpact(at, _tier, hitColour, breaking)
 	if not chipsOk then
 		print("[Juice] chips failed: " .. tostring(chipsErr))
 	end
+	state.impactBreakHit = breaking == true
 	hitSound()
+	state.impactBreakHit = false
 	shake(breaking == true)
 	local seam = seamNear(at)
 	-- Pass 40 round 19: a non-Instance seam from the proximity scan must not be read for attributes.
@@ -2868,5 +2937,6 @@ print("[Juice] feel pass 54 ready: slash core/lead glint, stage-side swing slash
 print("[Juice] feel pass 55 ready: slash rim/start lift, impact shockwave ring, dust lift, low sound tail")
 print("[Juice] feel pass 56 ready: slash tip/clearance/lift/tail hold, fresh-crack glint, spark fall")
 print("[Juice] feel pass 57 ready: slash tip flare/tilt/lead heat, crack fork/white core, chip fall, break pop")
+print("[Juice] feel pass 58 ready: slash core heat/tail lift/tail taper, star tilt, dust drift, chip spin, break sound")
 
 return "PickaxeJuiceClient ready"
