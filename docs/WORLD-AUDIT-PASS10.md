@@ -127,3 +127,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round15.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: Landing rules discarded bad readings; passes 1-9 never touched Landing.luau.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - FloorPatch hasGround excludes its own patch folder from the ray
+
+- **Fault / gap:** The overlap check excluded the patch folder, but `hasGround` reused shared `rayParams` with no instances, so a patch slab laid earlier in the same pass counted as ground and stopped neighbouring patches.
+- **Fix:** `hasGround` sets `rayParams.FilterDescendantsInstances = { ignore }` before the ground ray, in BETA and the map copy; both copies byte-identical.
+- **Test:** `scripts/test/test_world_pass10_round16.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: FloorPatch own-slab ray block; pass 8 round 16 only guarded folder lookups and pass 7 round 9 only fixed the slab helper.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
