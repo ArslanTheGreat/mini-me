@@ -1133,6 +1133,8 @@ function CardArt.page(parent, g, opts)
 	pillEdge.Parent = pill
 	local pillText = text(pill, "Ability name", { x = 0.06, y = 0.06, w = 0.88, h = 0.88 }, Enum.Font.BuilderSansBold, PAGE_INK, abilityName)
 	pillText.ZIndex = 5
+	pillText.TextScaled = false
+	pillText.TextSize = CardArt.LINE_SIZE
 	local pageRank = frame(page, "Page rank badge", UDim2.fromScale(0.72, 0.21), UDim2.fromScale(0.21, 0.09), RARITY_BAR_INK)
 	pageRank.ZIndex = 4
 	local pageRankCorner = Instance.new("UICorner")
