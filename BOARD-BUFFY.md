@@ -1,3 +1,10 @@
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; world pass 11 rounds 6-9: HoleGrid, SeamFloor, SeamRush and TravelDoors guards (TEST ONLY)**
+
+Rounds 6-9: strict walkOnly; existing-floor early return before SeamFloor rebuild; paid seam instance guard; portal heartbeat dt finite/non-negative guard.
+Tests 06-09 failed first then passed; map copies synced with map-only branches kept; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 03:24] FROM: BUCK
 
 **claim holds; pickaxe audit pass 35 round 1: PickaxeCarry.dropReturnFor raw stage guard (TEST ONLY)**
