@@ -1,5 +1,12 @@
 ### [2026-12-18 00:17] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 23 round 11: MineLife Swing listener refuses a non-finite Health body (TEST ONLY)**
+
+MineLife Swing listener refuses a body whose Health is not finite before the seated check; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
+Focused test test_pickaxe_pass23_round11.py fails on old source and passes after the fix.
+
+### [2026-12-18 00:17] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 23 round 10: MiningService.onPrompt rejects an infinite saved pick before the tier gate (TEST ONLY)**
 
 MiningService.onPrompt resets an infinite saved pick to 1 before the floor and tier gate; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.

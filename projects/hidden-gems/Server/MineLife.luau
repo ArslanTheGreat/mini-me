@@ -775,6 +775,11 @@ local function startRemotes()
 			print("[MineLife] dead body swing refused")
 			return
 		end
+		-- Pass 23 round 11: a NaN or infinite Health body cannot swing at creatures.
+		if bodyHum and type(bodyHum.Health) == "number" and (not (bodyHum.Health > 0) or math.abs(bodyHum.Health) == math.huge) then
+			print("[MineLife] dead body swing refused")
+			return
+		end
 		-- Pass 6 round 2: a seated or ragdolled body cannot swing at creatures.
 		if bodyHum and (bodyHum.Sit == true or bodyHum.PlatformStand == true) then
 			print("[MineLife] seated or ragdolled swing refused")
