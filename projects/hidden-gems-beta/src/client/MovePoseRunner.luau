@@ -143,7 +143,7 @@ function MovePoseRunner.purge(character, wantedName)
 	end
 	local wanted = (MovePoseRunner.TRACKS[character] or {})[wantedName]
 	local removed = 0
-	for _ = 1, 6 do
+	for _ = 1, 32 do
 		local stray = nil
 		for _, live in ipairs(animator:GetPlayingAnimationTracks()) do
 			if live.WeightCurrent > 0.01 and live ~= wanted then
