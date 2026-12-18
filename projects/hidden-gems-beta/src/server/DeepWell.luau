@@ -941,7 +941,12 @@ function DeepWell.start()
 			return tostring(walletShards(seedWho))
 		end
 		if action == "State" then
-			return tostring(DeepWell.state(who).dust)
+			-- Pass 30 round 16: guard the DeepWell.state read inside pcall.
+			local okState, state = pcall(function()
+				local snapshot = DeepWell.state(who)
+				return snapshot.dust
+			end)
+			return tostring(if okState and state ~= nil then state else "0")
 		end
 		return "unknown"
 	end
@@ -1038,14 +1043,19 @@ function DeepWell.start()
 		end)
 		return nil
 	end
-	DeepWell.onReady = function(player, dust)
-		pcall(function()
-			DeepWell.pulse()
-			ready:FireClient(player, dust)
-		end)
-	end
+	-- Pass 30 round 14: guard the onReady assignment inside pcall.
+	pcall(function()
+		DeepWell.onReady = function(player, dust)
+			pcall(function()
+				DeepWell.pulse()
+				ready:FireClient(player, dust)
+			end)
+		end
+	end)
 
-	local portal = buildPortal()
+	-- Pass 30 round 15: guard the buildPortal call inside pcall.
+	local okPortal, builtPortal = pcall(buildPortal)
+	local portal = if okPortal then builtPortal else nil
 	-- Pass 27 round 19: guard the portal summon prompt lookup inside pcall.
 	local okPrompt, prompt = pcall(function()
 		local prompt = portal:FindFirstChild("Portal step") and portal["Portal step"]:FindFirstChild("Summon")
@@ -1107,7 +1117,11 @@ function DeepWell.start()
 		-- the stored collection and pity; saveProfile skips unsafe players for the whole session.
 		if not ok or (data ~= nil and type(data) ~= "table") then
 			unsafe[player] = true
-			warn("[DeepWell] load failed for " .. player.Name .. "; saving is off for this session")
+			-- Pass 30 round 12: guard the player.Name read for the load warn inside pcall.
+			local okName, playerName = pcall(function()
+				return player.Name
+			end)
+			warn("[DeepWell] load failed for " .. tostring(if okName then playerName else "?") .. "; saving is off for this session")
 		else
 			unsafe[player] = nil
 		end
@@ -1135,7 +1149,10 @@ function DeepWell.start()
 			p.collection = cleanCollection
 		end
 		profiles[player] = p
-		push(player)
+		-- Pass 30 round 11: guard the load push call inside pcall.
+		pcall(function()
+			push(player)
+		end)
 	end
 
 	for _, player in ipairs(Players:GetPlayers()) do
@@ -1175,7 +1192,10 @@ function DeepWell.start()
 		while true do
 			task.wait(60)
 			for player in pairs(profiles) do
-				saveProfile(player)
+				-- Pass 30 round 13: guard each periodic save call inside pcall.
+				pcall(function()
+					saveProfile(player)
+				end)
 			end
 		end
 	end)
