@@ -37,6 +37,9 @@ overlapParams.RespectCanCollide = true
 
 -- true when there is solid ground within `reach` under this point
 local function hasGround(at: Vector3, reach: number, ignore): boolean
+	if typeof(at) ~= "Vector3" or type(reach) ~= "number" or reach ~= reach or reach == math.huge or reach == -math.huge or reach < 0 then
+		return false
+	end
 	rayParams.FilterDescendantsInstances = { ignore }
 	local hit = workspace:Raycast(at + Vector3.new(0, 8, 0), Vector3.new(0, -(8 + reach), 0), rayParams)
 	if hit then return true end

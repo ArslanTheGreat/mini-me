@@ -352,7 +352,12 @@ local function puff(at: Vector3, count: number, sizeMin: number, sizeMax: number
 	if not build() or not emitter then
 		return
 	end
-	host.CFrame = CFrame.new(at)
+	if typeof(at) ~= "Vector3" and type(at) ~= "table" then return end
+	local ax, ay, az = at.X, at.Y, at.Z
+	if type(ax) ~= "number" and type(ax) ~= "string" then ax = 0 end; if type(ay) ~= "number" and type(ay) ~= "string" then ay = 0 end; if type(az) ~= "number" and type(az) ~= "string" then az = 0 end
+	ax, ay, az = tonumber(ax) or 0, tonumber(ay) or 0, tonumber(az) or 0
+	if ax ~= ax or ay ~= ay or az ~= az or math.abs(ax) == math.huge or math.abs(ay) == math.huge or math.abs(az) == math.huge then return end
+	host.CFrame = CFrame.new(Vector3.new(ax, ay, az))
 	emitter.Size = seq(sizeMin, sizeMax)
 	emitter.Lifetime = num(lifeMin, lifeMax)
 	emitter.Speed = num(speedMin, speedMax)

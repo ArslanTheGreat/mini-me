@@ -151,6 +151,7 @@ local function publish(character, active: boolean, phase: number?, separation: n
 	if typeof(character) ~= "Instance" or not character.Parent then
 		return
 	end
+	if type(active) ~= "boolean" then active = false end
 	character:SetAttribute("HG_StrideActive", active)
 	if active then
 		if type(phase) ~= "number" and type(phase) ~= "string" then phase = 0 end; phase = tonumber(phase) or 0; if phase ~= phase or math.abs(phase) == math.huge then phase = 0 end
@@ -179,6 +180,7 @@ local function restore(entry, writeBase: boolean)
 	if not entry then
 		return
 	end
+	if type(writeBase) ~= "boolean" then writeBase = false end
 	if writeBase then
 		for _, key in ipairs({ "left", "right" }) do
 			local joint = entry.joints[key]
@@ -219,6 +221,7 @@ local function writeLeg(entry, key: string, offset: number, lifted: number, axis
 	if not (joint and joint.Parent and base) then
 		return
 	end
+	if type(axisRight) ~= "number" and type(axisRight) ~= "string" then axisRight = 0 end; if type(axisForward) ~= "number" and type(axisForward) ~= "string" then axisForward = 1 end; axisRight = tonumber(axisRight) or 0; if axisRight ~= axisRight or math.abs(axisRight) == math.huge then axisRight = 0 end; axisForward = tonumber(axisForward) or 1; if axisForward ~= axisForward or math.abs(axisForward) == math.huge then axisForward = 1 end
 	local anchor = entry.anchors and entry.anchors[key]
 	local along = 0
 	if anchor then

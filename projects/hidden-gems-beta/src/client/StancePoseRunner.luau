@@ -111,7 +111,7 @@ local function restorePose(entry)
 end
 
 local function pivotRotate(joint, base, angle: number)
-	local pivot = base.Position
+	if type(angle) ~= "number" and type(angle) ~= "string" then angle = 0 end; angle = tonumber(angle) or 0; if angle ~= angle or math.abs(angle) == math.huge then angle = 0 end; local pivot = base.Position
 	return CFrame.new(pivot) * CFrame.Angles(angle, 0, 0) * CFrame.new(-pivot) * base
 end
 
@@ -120,18 +120,18 @@ local function applyPose(entry, key, row)
 	local base = entry.baseC0
 
 	if joints.root then
-		joints.root.C0 = pivotRotate(joints.root, base.root, -math.rad(row.torsoPitch))
+		if type(row.torsoPitch) ~= "number" and type(row.torsoPitch) ~= "string" then row.torsoPitch = 0 end; row.torsoPitch = tonumber(row.torsoPitch) or 0; if row.torsoPitch ~= row.torsoPitch or math.abs(row.torsoPitch) == math.huge then row.torsoPitch = 0 end; joints.root.C0 = pivotRotate(joints.root, base.root, -math.rad(row.torsoPitch))
 		joints.root.Transform = CFrame.identity
 		entry.wrote.root = true
 	end
 	if joints.neck and base.neck then
 		-- Every stance pins the neck; prone has neckPitch 0 and must still stop the Animator head nod.
-		local neckPitch = if row.neckPitch ~= 0 then math.rad(row.neckPitch) else 0
+		if type(row.neckPitch) ~= "number" and type(row.neckPitch) ~= "string" then row.neckPitch = 0 end; row.neckPitch = tonumber(row.neckPitch) or 0; if row.neckPitch ~= row.neckPitch or math.abs(row.neckPitch) == math.huge then row.neckPitch = 0 end; local neckPitch = if row.neckPitch ~= 0 then math.rad(row.neckPitch) else 0
 		joints.neck.C0 = pivotRotate(joints.neck, base.neck, neckPitch)
 		joints.neck.Transform = CFrame.identity
 		entry.wrote.neck = true
 	end
-	for _, side in ipairs({ "leftHip", "rightHip" }) do
+	if type(row.hipBend) ~= "number" and type(row.hipBend) ~= "string" then row.hipBend = 0 end; row.hipBend = tonumber(row.hipBend) or 0; if row.hipBend ~= row.hipBend or math.abs(row.hipBend) == math.huge then row.hipBend = 0 end; for _, side in ipairs({ "leftHip", "rightHip" }) do
 		local joint = joints[side]
 		local jointBase = base[side]
 		if joint and joint.Parent and jointBase then
@@ -141,7 +141,7 @@ local function applyPose(entry, key, row)
 		end
 	end
 
-	local targetHip = entry.baseHipHeight + row.hipOffset
+	if type(row.hipOffset) ~= "number" and type(row.hipOffset) ~= "string" then row.hipOffset = 0 end; row.hipOffset = tonumber(row.hipOffset) or 0; if row.hipOffset ~= row.hipOffset or math.abs(row.hipOffset) == math.huge then row.hipOffset = 0 end; local targetHip = entry.baseHipHeight + row.hipOffset
 	if entry.humanoid and entry.humanoid.Parent then
 		local liveHip = entry.humanoid.HipHeight
 		if type(liveHip) ~= "number" or liveHip ~= liveHip or math.abs(liveHip) == math.huge or math.abs(liveHip - targetHip) > 0.0001 then

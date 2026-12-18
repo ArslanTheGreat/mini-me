@@ -107,7 +107,7 @@ local function clipPitch(joint, sign)
 	end
 	if type(sign) ~= "number" and type(sign) ~= "string" then sign = 0 end; sign = tonumber(sign) or 0; if sign ~= sign or math.abs(sign) == math.huge then sign = 0 end
 	local z = math.atan2(tr.XVector.Y, tr.XVector.X)
-	return sign * math.deg(z)
+	if type(sign) ~= "number" and type(sign) ~= "string" then sign = 1 end; local signNow = tonumber(sign) or 1; if signNow ~= signNow or math.abs(signNow) == math.huge then signNow = 1 end; return signNow * math.deg(z)
 end
 
 -- R6 shoulders only: the stock Motor6D joints under the Torso. There is no R15 or MovePose

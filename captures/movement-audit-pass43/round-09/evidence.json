@@ -1,0 +1,10 @@
+{
+ "pass": 43,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "8bed3347ccb2d3b8068b5387e69a068f987dfb8d",
+ "test": "scripts/test/test_movement_pass43_round09.py",
+ "fix": {
+  "StancePoseRunner.hipBend": "StancePoseRunner.applyPose guards row.hipBend before math.rad"
+ }
+}

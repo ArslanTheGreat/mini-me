@@ -102,6 +102,7 @@ local lastValue = -1
 local lastText = ""
 
 local function finiteNumber(value, fallback)
+	if type(fallback) ~= "number" or fallback ~= fallback or math.abs(fallback) == math.huge then fallback = 0 end
 	if type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge then
 		return value
 	end

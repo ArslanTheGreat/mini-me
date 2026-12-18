@@ -165,7 +165,8 @@ end
 -- flags only: distance to the front face, height above the feet, clear air above the top, flat top and
 -- floor behind. It never reads the rig, HipHeight or any body part, and it never writes the world.
 local function forwardHeld(hum)
-	return hum.MoveDirection.Magnitude > 0.1
+	local moveMag = hum.MoveDirection.Magnitude; if type(moveMag) ~= "number" or moveMag ~= moveMag or math.abs(moveMag) == math.huge then moveMag = 0 end
+	return moveMag > 0.1
 		or UserInputService:IsKeyDown(Enum.KeyCode.W) or UserInputService:IsKeyDown(Enum.KeyCode.Up)
 end
 
@@ -674,7 +675,7 @@ local function stepSprint(dt)
 	if root and not currentlyClimbing and not currentlyVaulting and forwardDown and not jumpNow then
 		-- Pass 169: probe a wall at most 10 times a second, and only again when the facing direction changed.
 		local now = os.clock()
-		local dirX, dirZ = hum.MoveDirection.X, hum.MoveDirection.Z
+		local moveDir = hum.MoveDirection; local dirX, dirZ = moveDir.X, moveDir.Z; if type(dirX) ~= "number" and type(dirX) ~= "string" then dirX = 0 end; if type(dirZ) ~= "number" and type(dirZ) ~= "string" then dirZ = 0 end; dirX, dirZ = tonumber(dirX) or 0, tonumber(dirZ) or 0; if dirX ~= dirX or dirZ ~= dirZ or math.abs(dirX) == math.huge or math.abs(dirZ) == math.huge then dirX, dirZ = 0, 0 end
 		local flatMag = math.sqrt(dirX * dirX + dirZ * dirZ)
 		if flatMag <= 0.1 then
 			local look = root.CFrame.LookVector

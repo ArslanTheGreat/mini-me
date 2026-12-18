@@ -299,6 +299,7 @@ local function movementDirection(root)
 	if typeof(root) ~= "Instance" then return Vector3.new(0, 0, -1) end
 	local velocity = root.AssemblyLinearVelocity
 	local vx, vz = velocity.X, velocity.Z
+	if type(vx) ~= "number" and type(vx) ~= "string" then vx = 0 end; if type(vz) ~= "number" and type(vz) ~= "string" then vz = 0 end; vx, vz = tonumber(vx) or 0, tonumber(vz) or 0
 	if vx ~= vx or vz ~= vz or math.abs(vx) == math.huge or math.abs(vz) == math.huge then vx, vz = 0, 0 end
 	local flat = Vector3.new(vx, 0, vz)
 	local flatMag = flat.Magnitude
@@ -307,6 +308,7 @@ local function movementDirection(root)
 	end
 	local look = root.CFrame.LookVector
 	local lx, lz = look.X, look.Z
+	if type(lx) ~= "number" and type(lx) ~= "string" then lx = 0 end; if type(lz) ~= "number" and type(lz) ~= "string" then lz = 0 end; lx, lz = tonumber(lx) or 0, tonumber(lz) or 0
 	if lx ~= lx or lz ~= lz or math.abs(lx) == math.huge or math.abs(lz) == math.huge then lx, lz = 0, 0 end
 	local flatLook = Vector3.new(lx, 0, lz)
 	local lookMag = flatLook.Magnitude

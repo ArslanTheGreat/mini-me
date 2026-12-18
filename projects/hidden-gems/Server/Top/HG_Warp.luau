@@ -48,6 +48,9 @@ local function cooldownSeconds()
 end
 
 local function tell(player, text)
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	if Save and type(Save.toast) == "function" then
 		local ok = pcall(Save.toast, player, text)
 		if ok then
@@ -70,6 +73,9 @@ local function readableName(key)
 end
 
 local function onTriggered(pad, player)
+	if typeof(pad) ~= "Instance" or not pad:IsA("BasePart") or typeof(player) ~= "Instance" then
+		return
+	end
 	local key = pad:GetAttribute("WarpTo")
 	if type(key) ~= "string" then
 		return

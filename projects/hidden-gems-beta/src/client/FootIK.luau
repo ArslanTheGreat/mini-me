@@ -261,7 +261,7 @@ function FootIK.start(character)
 			return nil, "no " .. leg.name .. " leg"
 		end
 		state[leg.name .. "Foot"] = foot
-		state[leg.name .. "Sole"] = foot.Size.Y * 0.5
+		local soleNow = foot.Size.Y; if type(soleNow) ~= "number" or soleNow ~= soleNow or math.abs(soleNow) == math.huge or soleNow <= 0 then soleNow = FootIK.SOLE * 2 end; state[leg.name .. "Sole"] = soleNow * 0.5
 
 		local target = Instance.new("Part")
 		target.Name = "HG_FootTarget" .. leg.name
