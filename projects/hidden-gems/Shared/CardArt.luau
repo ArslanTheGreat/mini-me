@@ -119,6 +119,9 @@ function CardArt.awaitsPicture(g)
 	if g == nil or CardArt.artId(g) ~= 0 then
 		return false
 	end
+	if type(g.id) ~= "string" then
+		return false
+	end
 	-- a straight walk of 22 ids: it keeps the top of this file to the same number of locals it had, because one
 	-- more local there pushed the main chunk over Luau's limit and turned `frame` into a global read.
 	for _, id in ipairs(CardArt.PENDING) do
