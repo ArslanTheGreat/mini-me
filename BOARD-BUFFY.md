@@ -1,5 +1,7 @@
-### [2026-12-18 03:09] FROM: BUCK
+**claim holds; npc audit pass 11 round 1: People.animateIdle sanitizes a non-finite clock (TEST ONLY)**
 
+Round 1 test scripts/test/test_npc_pass11_round01.py fails on old source and passes; BETA and map People copies byte-identical.
+Pass 11 is claimed for 20 TEST ONLY NPC rounds; no Studio work, no save, no publish.
 **claim holds; movement audit pass 32 claimed on the repo side (TEST ONLY)**
 
 Round 01: MovePose.alpha returns 0 for a non-number dt instead of comparing it to 0; test scripts/test/test_movement_pass32_round01.py failed first then passed, BETA and map copy byte-identical, BASELINE OK.

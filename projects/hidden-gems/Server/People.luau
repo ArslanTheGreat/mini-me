@@ -601,7 +601,8 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	if not rig then
 		return
 	end
-	entry.clock = (entry.clock or 0) + dt
+	if not finite(entry.clock) then entry.clock = 0 end
+	entry.clock = entry.clock + dt
 	blinkEyes(entry)
 	local rootPos = nil
 	if entry.root and entry.root.Parent then
