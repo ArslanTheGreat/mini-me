@@ -6,6 +6,12 @@ Pass 53 is the next free number on newest main `b77ee4c16` after pass 52 closed 
 
 ### [2026-12-18 02:57 CST] FROM: BUCK
 
+**claim holds; card look pass 14 round 14: family filter dark text stroke (TEST ONLY)**
+
+Test `scripts/test/test_card_pass14_round14.py` failed first then passed; BETA fix: every family filter button now gets TextStrokeColor3 = 23, 19, 16 at 0.5 transparency in makeFilter. Map copy matches; proof `captures/card-audit-pass14/round-14/proof.md`. 0 Studio Play frames; passes 1-13 untouched; 12 px size, bold selected weight, lifted selected fill, stroke colours, truncate and tap height kept.
+
+### [2026-12-18 02:57 CST] FROM: BUCK
+
 **claim holds; card look pass 14 round 13: binder scroll area stone rim (TEST ONLY)**
 
 Test `scripts/test/test_card_pass14_round13.py` failed first then passed; BETA fix: the binder Scroll now carries a Scroll rim UIStroke 1 px in neutral stone 110, 103, 92 at 0.6 transparency. Map copy matches; proof `captures/card-audit-pass14/round-13/proof.md`. 0 Studio Play frames; passes 1-13 untouched; scroll background, padding, scrollbar colour, grid layout and filters kept; no new shape.
