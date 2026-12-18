@@ -366,15 +366,21 @@ local function build()
 	end
 
 	-- Pass 20 round 13: a thin gold rule under the revealed name separates speaker from dialog.
-	local rule = Instance.new("Frame")
-	rule.Name = "WhoRule"
-	rule.BackgroundColor3 = Color3.fromRGB(186, 146, 84)
-	rule.BackgroundTransparency = 0.35
-	rule.BorderSizePixel = 0
-	rule.Position = UDim2.new(0, 12, 0, 31)
-	rule.Size = UDim2.new(1, -24, 0, 1)
-	rule.ZIndex = 3
-	rule.Parent = box
+	-- Pass 28 round 19: guard the divider rule creation, styling and attachment inside pcall.
+	local okRule = pcall(function()
+		local rule = Instance.new("Frame")
+		rule.Name = "WhoRule"
+		rule.BackgroundColor3 = Color3.fromRGB(186, 146, 84)
+		rule.BackgroundTransparency = 0.35
+		rule.BorderSizePixel = 0
+		rule.Position = UDim2.new(0, 12, 0, 31)
+		rule.Size = UDim2.new(1, -24, 0, 1)
+		rule.ZIndex = 3
+		rule.Parent = box
+	end)
+	if not okRule then
+		warn("[TalkBox] who rule failed")
+	end
 
 	for index = 1, MAX_LINES do
 		-- Pass 27 round 05: guard creating and attaching each line row inside pcall.
@@ -411,18 +417,24 @@ local function build()
 	end)
 
 	-- the "…" press: the last press of a conversation closes it
-	more = Instance.new("TextButton")
-	more.Name = "More"
-	more.BackgroundTransparency = 1
-	more.Font = FONT
-	more.TextSize = TEXT
-	more.TextColor3 = Color3.fromRGB(245, 241, 230)
-	more.Text = "…"
-	more.AnchorPoint = Vector2.new(1, 1)
-	more.Position = UDim2.new(1, -6, 1, -6)
-	more.Size = UDim2.fromOffset(44, 26)
-	more.ZIndex = 4
-	more.Parent = box
+	-- Pass 28 round 20: guard the More button creation, styling and attachment inside pcall.
+	local okMore = pcall(function()
+		more = Instance.new("TextButton")
+		more.Name = "More"
+		more.BackgroundTransparency = 1
+		more.Font = FONT
+		more.TextSize = TEXT
+		more.TextColor3 = Color3.fromRGB(245, 241, 230)
+		more.Text = "…"
+		more.AnchorPoint = Vector2.new(1, 1)
+		more.Position = UDim2.new(1, -6, 1, -6)
+		more.Size = UDim2.fromOffset(44, 26)
+		more.ZIndex = 4
+		more.Parent = box
+	end)
+	if not okMore then
+		more = nil
+	end
 	-- Pass 25 round 01: guard the more button connection inside pcall.
 	pcall(function()
 		more.Activated:Connect(TalkBox.hide)

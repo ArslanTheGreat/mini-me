@@ -1,21 +1,16 @@
-"""Pass 29 round 12: Reveal name plate corner bottom right."""
+"""Pass 29 round 12: Reveal chip corner top left."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass29_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
+
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, CLIENT, MAP_CLIENT, 'Reveal name plate corner bottom right', """local cinemaNameCornerBottomRight = Instance.new("Frame")
-cinemaNameCornerBottomRight.Name = "Reveal name plate corner bottom right"
-cinemaNameCornerBottomRight.Position = UDim2.new(1, -3, 1, -3)
-cinemaNameCornerBottomRight.Size = UDim2.fromOffset(1, 1)
-cinemaNameCornerBottomRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
-cinemaNameCornerBottomRight.BackgroundTransparency = 0.75
-cinemaNameCornerBottomRight.BorderSizePixel = 0
-cinemaNameCornerBottomRight.ZIndex = 40
-cinemaNameCornerBottomRight.Parent = cinemaNamePlate""", 'cinemaNameCornerBottomLeft.Parent = cinemaNamePlate', 'local cinemaNameEdge = Instance.new("Frame")')
+        check_pin(self, CLIENT, MAP_CLIENT, 'Reveal chip corner top left', 'local chipCornerTopLeft = Instance.new("Frame")\nchipCornerTopLeft.Name = "Reveal chip corner top left"\nchipCornerTopLeft.Position = UDim2.new(0, 6, 0, 2)\nchipCornerTopLeft.Size = UDim2.fromOffset(2, 2)\nchipCornerTopLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\nchipCornerTopLeft.BackgroundTransparency = 0.7\nchipCornerTopLeft.BorderSizePixel = 0\nchipCornerTopLeft.ZIndex = 40\nchipCornerTopLeft.Parent = revealChip', 'chipRailRight.Parent = revealChip', 'local chipCornerTopRight = Instance.new("Frame")')
 
 
 if __name__ == "__main__":

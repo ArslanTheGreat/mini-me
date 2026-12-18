@@ -1017,6 +1017,12 @@ function CardArt.draw(parent, g, opts)
 	local abilityRule = frame(root, "Ability rule bold", UDim2.fromOffset(10, 120), UDim2.fromOffset(76, 2), Color3.fromRGB(186, 176, 158))
 	abilityRule.BackgroundTransparency = 0.35
 	abilityRule.ZIndex = 5
+	local abilityRuleCapLeft = frame(abilityRule, "Ability rule cap left", UDim2.fromOffset(0, -1), UDim2.fromOffset(2, 4), Color3.fromRGB(186, 176, 158))
+	abilityRuleCapLeft.BackgroundTransparency = 0.55
+	abilityRuleCapLeft.ZIndex = 5
+	local abilityRuleCapRight = frame(abilityRule, "Ability rule cap right", UDim2.new(1, -2, 0, -1), UDim2.fromOffset(2, 4), Color3.fromRGB(186, 176, 158))
+	abilityRuleCapRight.BackgroundTransparency = 0.55
+	abilityRuleCapRight.ZIndex = 5
 	local textRule = frame(root, "Text rule", UDim2.fromOffset(CardArt.TEXT_RULE.x, CardArt.TEXT_RULE.y),
 		UDim2.fromOffset(CardArt.TEXT_RULE.w, CardArt.TEXT_RULE.h), FRAME_INK)
 	textRule.ZIndex = 4
@@ -1219,6 +1225,18 @@ function CardArt.draw(parent, g, opts)
 	local badgeFoot = frame(rankBadge, "Badge foot", UDim2.fromOffset(1, 12), UDim2.fromOffset(12, 1), FRAME_INK)
 	badgeFoot.BackgroundTransparency = 0.55
 	badgeFoot.ZIndex = 6
+	local badgeCornerTopLeft = frame(rankBadge, "Rank badge corner top left", UDim2.fromOffset(1, 2), UDim2.fromOffset(1, 1), FRAME_RIM)
+	badgeCornerTopLeft.BackgroundTransparency = 0.6
+	badgeCornerTopLeft.ZIndex = 6
+	local badgeCornerTopRight = frame(rankBadge, "Rank badge corner top right", UDim2.fromOffset(12, 2), UDim2.fromOffset(1, 1), FRAME_RIM)
+	badgeCornerTopRight.BackgroundTransparency = 0.6
+	badgeCornerTopRight.ZIndex = 6
+	local badgeCornerBottomLeft = frame(rankBadge, "Rank badge corner bottom left", UDim2.fromOffset(1, 11), UDim2.fromOffset(1, 1), FRAME_RIM)
+	badgeCornerBottomLeft.BackgroundTransparency = 0.6
+	badgeCornerBottomLeft.ZIndex = 6
+	local badgeCornerBottomRight = frame(rankBadge, "Rank badge corner bottom right", UDim2.fromOffset(12, 11), UDim2.fromOffset(1, 1), FRAME_RIM)
+	badgeCornerBottomRight.BackgroundTransparency = 0.6
+	badgeCornerBottomRight.ZIndex = 6
 	if #rank.rank > 1 then
 		rankBadge.TextSize = 10
 	end
@@ -1402,6 +1420,12 @@ function CardArt.page(parent, g, opts)
 	local pageTopLip = frame(page, "Page top lip", UDim2.fromScale(0.06, 0.026), UDim2.fromScale(0.88, 0.004), Color3.fromRGB(186, 176, 158))
 	pageTopLip.BackgroundTransparency = 0.5
 	pageTopLip.ZIndex = 2
+	local pageTopLipCapLeft = frame(page, "Page top lip cap left", UDim2.fromScale(0.056, 0.024), UDim2.fromScale(0.006, 0.008), FRAME_RIM)
+	pageTopLipCapLeft.BackgroundTransparency = 0.55
+	pageTopLipCapLeft.ZIndex = 2
+	local pageTopLipCapRight = frame(page, "Page top lip cap right", UDim2.fromScale(0.938, 0.024), UDim2.fromScale(0.006, 0.008), FRAME_RIM)
+	pageTopLipCapRight.BackgroundTransparency = 0.55
+	pageTopLipCapRight.ZIndex = 2
 	local pageTopCornerLeft = frame(page, "Page top corner left", UDim2.fromScale(0.06, 0.030), UDim2.fromScale(0.004, 0.004), FRAME_RIM)
 	pageTopCornerLeft.BackgroundTransparency = 0.6
 	pageTopCornerLeft.ZIndex = 2
@@ -1468,6 +1492,12 @@ function CardArt.page(parent, g, opts)
 	local pageTitleBand = frame(page, "Page title band", UDim2.fromScale(0.06, 0.152), UDim2.fromScale(0.88, 0.014), rank.colour)
 	pageTitleBand.BackgroundTransparency = 0.45
 	pageTitleBand.ZIndex = 3
+	local pageTitleBandCapLeft = frame(page, "Page title band cap left", UDim2.fromScale(0.056, 0.148), UDim2.fromScale(0.006, 0.022), FRAME_RIM)
+	pageTitleBandCapLeft.BackgroundTransparency = 0.55
+	pageTitleBandCapLeft.ZIndex = 3
+	local pageTitleBandCapRight = frame(page, "Page title band cap right", UDim2.fromScale(0.938, 0.148), UDim2.fromScale(0.006, 0.022), FRAME_RIM)
+	pageTitleBandCapRight.BackgroundTransparency = 0.55
+	pageTitleBandCapRight.ZIndex = 3
 	local pageTitleCornerLeft = frame(page, "Page title corner left", UDim2.fromScale(0.066, 0.16), UDim2.fromScale(0.004, 0.004), FRAME_RIM)
 	pageTitleCornerLeft.BackgroundTransparency = 0.6
 	pageTitleCornerLeft.ZIndex = 2
@@ -1615,9 +1645,21 @@ function CardArt.page(parent, g, opts)
 	local sentenceTop = frame(sentenceBox, "Description top", UDim2.fromScale(0.04, 0.04), UDim2.fromScale(0.92, 0.02), TITLE_HIGHLIGHT_INK)
 	sentenceTop.BackgroundTransparency = 0.5
 	sentenceTop.ZIndex = 2
+	local sentenceTopCapLeft = frame(sentenceBox, "Description top cap left", UDim2.fromScale(0.032, 0.034), UDim2.fromScale(0.012, 0.032), FRAME_RIM)
+	sentenceTopCapLeft.BackgroundTransparency = 0.55
+	sentenceTopCapLeft.ZIndex = 2
+	local sentenceTopCapRight = frame(sentenceBox, "Description top cap right", UDim2.fromScale(0.956, 0.034), UDim2.fromScale(0.012, 0.032), FRAME_RIM)
+	sentenceTopCapRight.BackgroundTransparency = 0.7
+	sentenceTopCapRight.ZIndex = 2
 	local sentenceFoot = frame(sentenceBox, "Description foot", UDim2.fromScale(0.04, 0.94), UDim2.fromScale(0.92, 0.04), FRAME_RIM)
 	sentenceFoot.BackgroundTransparency = 0.6
 	sentenceFoot.ZIndex = 2
+	local sentenceFootCapLeft = frame(sentenceBox, "Description foot cap left", UDim2.fromScale(0.032, 0.932), UDim2.fromScale(0.012, 0.056), FRAME_RIM)
+	sentenceFootCapLeft.BackgroundTransparency = 0.55
+	sentenceFootCapLeft.ZIndex = 2
+	local sentenceFootCapRight = frame(sentenceBox, "Description foot cap right", UDim2.fromScale(0.956, 0.932), UDim2.fromScale(0.012, 0.056), FRAME_RIM)
+	sentenceFootCapRight.BackgroundTransparency = 0.7
+	sentenceFootCapRight.ZIndex = 2
 	local sentenceFootInner = frame(sentenceBox, "Description foot inner", UDim2.fromScale(0.04, 0.92), UDim2.fromScale(0.92, 0.02), FRAME_INK)
 	sentenceFootInner.BackgroundTransparency = 0.55
 	sentenceFootInner.ZIndex = 3

@@ -1,129 +1,38 @@
-### [2026-12-18 16:19] FROM: BUCK
+### [2026-12-18 16:18 CST] FROM: BUCK
 
-**claim holds; card look pass 29 closed on the repo side: 20 fresh rounds, 21 new tests, focused card 718 OK (skipped 34), count mirror 2 OK at 7555 (TEST ONLY)**
+**claim holds; card look pass 29 closed on the repo side: pass 28 stayed closed and untouched, 20 fresh rounds, 21 tests, 60 proof files, 20 ledger rows; pass 30 next free (TEST ONLY)**
 
-Fix commits 7ac5e1f14..b4a5de6dd; docs/CARD-AUDIT-PASS29.md; 60 proof files under captures/card-audit-pass29/; 20 TEST ONLY ledger rows; 20 rounds + close Central-time FROM: BUCK headings; TEST ONLY, 0 Studio Play frames, no save, no publish.
-TahaLaptop Studio Play checklist items 71-75 owed; pass 30 next free if briefed; mine off limits and untouched; SAVE-LOCK, Boofy read-only files and protected Pickaxe.luau untouched; R6 only, no R15; movement stays closed.
+docs/CARD-AUDIT-PASS29.md closes pass 29; fix commit d1970476f; focused pass 29 21 OK; focused pass 28 21 OK; focused card suite 718 OK (skipped=34); proof_ledger.py --check clean (TEST ONLY: 4093 rows); queue_check.py QUEUE OK; three BETA/map card source pairs byte-identical.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy's 13 read-only files, protected Pickaxe.luau, movement, map and card art untouched; TahaLaptop Play checklist items 71-73 owed.
 
-### [2026-12-18 16:19] FROM: BUCK
+### [2026-12-18 16:17 CST] FROM: BUCK
 
-**claim holds; card look pass 29 round 20: Print blank fallback guard (TEST ONLY)**
+**claim holds; card look pass 29 rounds 01-20: static finish in card face, binder, detail, reveal and companion plus pin helper (pass 28 already closed, kept untouched; TEST ONLY)**
 
-Fix commit b4a5de6dd; fail-first test scripts/test/test_card_pass29_round20.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+20 fresh rounds in byte-identical CardArt, GirlCardsClient and GirlCompanions BETA+map copies; each test failed first then a real fix; focused pass 29 21 OK; focused pass 28 21 OK; focused card suite 718 OK (skipped 34); no tween, gold, purple, rainbow, glow or halo added; BuilderSans only; stone 186,176,158 and ink 23,19,16; one TextScaled=true; companion hides with B; card art untouched.
+Pass 28 stayed closed on main 3972a373f and was not overwritten; TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy's 13 read-only files, protected Pickaxe.luau, movement and map untouched.
+**claim holds; NPC audit pass 28 closed: 20 fresh guard rounds on play-fault code paths, focused 20 OK, all NPC 572 OK (skipped=172)**
 
-### [2026-12-18 16:19] FROM: BUCK
+Commit 78e58e0d1: People r6RigOk/desc guards; NpcTalk clickSpeak/isCastNpc/MouseClick/attachClick/stale click prune guards; DeepWell OnInvoke + five remotes guards with early bail; TalkBox WhoRule + More button guards; BETA+map byte-identical.
+Doc docs/NPC-AUDIT-PASS28.md; proof captures/npc-audit-pass28/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; pass 27 and play-fault fixes intact; no pass 29 started.
+### [2026-12-18 16:16] FROM: BUCK
 
-**claim holds; card look pass 29 round 19: Page title lip caps left and right (TEST ONLY)**
+**claim holds; guardian push job: merged origin/main `3972a373f`; pushed card pass 28 `CardArt` 94992 and `GirlCardsClient` 89347 plus NPC Play fault fix `NpcTalk` 32019, `People` 42098 and `Guidance` 39340 into BETA Studio Edit, all byte-verified; 11 other files already matched main; count mirror fixed 7529 -> 7534; Studio stayed in Play, no save, no publish (TEST ONLY)**
 
-Fix commit 5bfa10c1e; fail-first test scripts/test/test_card_pass29_round19.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+Origin moved from `e8f5e0a04` through `8fd48de4a` and `727744f05` (card look pass 28 close-out, NPC Play fault fixes `0a85ff126`, merges) to `3972a373f` (repo cleanup `5e969f1f8`, `190ac60b6` and docs record); merged keeping both sides. Count mirror was stale at 7529 while the suite held 7534 (5 new `test_npc_play_fault_fixes.py` tests); README and the first progress feed check now say 7534; `test_count_mirror` 2 OK; board tests 17 OK (12 skipped); `queue_check.py` QUEUE OK; `proof_ledger.py --check` clean (PLAY FRAME 0, PC ONLY 4, TEST ONLY 4073).
 
-### [2026-12-18 16:19] FROM: BUCK
+BETA Studio Edit writes (main LF content; Studio in Play before and after; Play not stopped; no save, no publish):
+- `ReplicatedStorage.Shared.CardArt` 90384 -> 94992 bytes sha256 `5f1a537570266580787d85427ea4c844cab6cb928108578d326b108eed5bd305` (first diff byte 16430), read back byte-exact.
+- `StarterPlayer.StarterPlayerScripts.BetaClient.GirlCardsClient` 88523 -> 89347 bytes sha256 `f79b7a73692b16fecb4e20cf3a0a7c8b8caad54f324f7ebb30cb5f882ecc8337` (first diff byte 51137), read back byte-exact.
+- `ServerScriptService.BetaServer.NpcTalk` 25232 -> 32019 bytes sha256 `b3a252181e0ec3dd67269509a5b0573fc82341db0494740c3d03ffb2e3d652c6` (first diff byte 2366), read back byte-exact.
+- `ServerScriptService.BetaServer.People` 39264 -> 42098 bytes sha256 `eb2c7054a9d5c31a9c8eba870785c9583eb36e7c59e5ec3e047f6acb621459eb` (first diff byte 6714), read back byte-exact.
+- `ServerScriptService.BetaServer.Guidance` 25500 -> 39340 bytes sha256 `f90d6b3972f8f95defc605f0407aeef4cfacefebd0703fbc0b858412d7faf544` (first diff byte 1328), read back byte-exact.
 
-**claim holds; card look pass 29 round 18: Page stat lip caps left and right (TEST ONLY)**
+Already matched main (byte-exact VERIFY, no write): `GirlCompanions` 22670 with `local cardsOn = true` (sha `1b77fba340f7e0dc`), `Pickaxe` 18367 (`153f021c0278137f`), `Tools` 20629 (`9fd4a447163c380d`), `TalkBox` 23302 (`78f1966f0b4457d4`), `DeepWell` 36135 (`1b31ce8918f33f5c`), `TownFolk` 25169 (`0692701fe38b1b14`), `DeepGates` 5086 (`f4edf454954a05d8`), `VillageCavern` 71341 (`05ef6d6377777bd2`), `PickaxeCarry` 127363 (`ea1aa6bb5df7f030`), `PickaxeJuiceClient` 122701 (`ceb584466fdad7ab`), `PickaxeJuice` 34247 (`57fb8da1dd46af96`).
 
-Fix commit 45f01c86e; fail-first test scripts/test/test_card_pass29_round18.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+Studio Play state: Mode Play before and after. The same Play session from sweep 28 is still running (server `DistributedGameTime` 934.6 s, 1 player at 22:13 UTC). Play server holds old `Guidance` 25500, `NpcTalk` 24404, `People` 38539; a fresh Play is needed. BETA stays saved v828, published v681. Master BETA map mine, seams, mine lighting, mine mouth and seam colors untouched; Boofy's 13 read-only files, SAVE-LOCK, movement source and protected `Pickaxe.luau` untouched; no HUD faults found.
 
-### [2026-12-18 16:19] FROM: BUCK
-
-**claim holds; card look pass 29 round 17: Page base caps left and right (TEST ONLY)**
-
-Fix commit ace10868d; fail-first test scripts/test/test_card_pass29_round17.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-### [2026-12-18 16:19] FROM: BUCK
-
-**claim holds; card look pass 29 round 16: Reveal chip corner bottom right (TEST ONLY)**
-
-Fix commit 32da0ee23; fail-first test scripts/test/test_card_pass29_round16.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-### [2026-12-18 16:19] FROM: BUCK
-
-**claim holds; card look pass 29 round 15: Reveal chip corner bottom left (TEST ONLY)**
-
-Fix commit 947aec92f; fail-first test scripts/test/test_card_pass29_round15.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-### [2026-12-18 16:19] FROM: BUCK
-
-**claim holds; card look pass 29 round 14: Reveal chip corner top right (TEST ONLY)**
-
-Fix commit 9bcfa6f3b; fail-first test scripts/test/test_card_pass29_round14.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-### [2026-12-18 16:19] FROM: BUCK
-
-**claim holds; card look pass 29 round 13: Reveal chip corner top left (TEST ONLY)**
-
-Fix commit 40799371c; fail-first test scripts/test/test_card_pass29_round13.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-### [2026-12-18 16:19] FROM: BUCK
-
-**claim holds; card look pass 29 round 12: Reveal name plate corner bottom right (TEST ONLY)**
-
-Fix commit c26368e39; fail-first test scripts/test/test_card_pass29_round12.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-### [2026-12-18 16:19] FROM: BUCK
-
-**claim holds; card look pass 29 round 11: Reveal name plate corner bottom left (TEST ONLY)**
-
-Fix commit 4f2c0a8e4; fail-first test scripts/test/test_card_pass29_round11.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-### [2026-12-18 16:19] FROM: BUCK
-
-**claim holds; card look pass 29 round 10: Reveal name plate corner top right (TEST ONLY)**
-
-Fix commit 75fccbd27; fail-first test scripts/test/test_card_pass29_round10.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-### [2026-12-18 16:19] FROM: BUCK
-
-**claim holds; card look pass 29 round 09: Reveal name plate corner top left (TEST ONLY)**
-
-Fix commit b7c690dfb; fail-first test scripts/test/test_card_pass29_round09.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-### [2026-12-18 16:19] FROM: BUCK
-
-**claim holds; card look pass 29 round 08: Detail title plate corner bottom right (TEST ONLY)**
-
-Fix commit 52986f247; fail-first test scripts/test/test_card_pass29_round08.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-### [2026-12-18 16:19] FROM: BUCK
-
-**claim holds; card look pass 29 round 07: Detail title plate corner bottom left (TEST ONLY)**
-
-Fix commit 319130a63; fail-first test scripts/test/test_card_pass29_round07.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-### [2026-12-18 16:19] FROM: BUCK
-
-**claim holds; card look pass 29 round 06: Detail title plate corner top right (TEST ONLY)**
-
-Fix commit 1e46a4081; fail-first test scripts/test/test_card_pass29_round06.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-### [2026-12-18 16:19] FROM: BUCK
-
-**claim holds; card look pass 29 round 05: Detail title plate corner top left (TEST ONLY)**
-
-Fix commit 4e701fe04; fail-first test scripts/test/test_card_pass29_round05.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-### [2026-12-18 16:19] FROM: BUCK
-
-**claim holds; card look pass 29 round 04: Detail foot band cap right (TEST ONLY)**
-
-Fix commit 7df0d8efe; fail-first test scripts/test/test_card_pass29_round04.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-### [2026-12-18 16:19] FROM: BUCK
-
-**claim holds; card look pass 29 round 03: Detail foot band cap left (TEST ONLY)**
-
-Fix commit 537a28b02; fail-first test scripts/test/test_card_pass29_round03.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-### [2026-12-18 16:19] FROM: BUCK
-
-**claim holds; card look pass 29 round 02: Mount foot line (TEST ONLY)**
-
-Fix commit 9f2f4f3af; fail-first test scripts/test/test_card_pass29_round02.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-### [2026-12-18 16:19] FROM: BUCK
-
-**claim holds; card look pass 29 round 01: Edge mount rail top (TEST ONLY)**
-
-Fix commit 7ac5e1f14; fail-first test scripts/test/test_card_pass29_round01.py then pass; BETA and map copies identical; TEST ONLY, 0 Studio Play frames, no save, no publish.
+Master check in fresh Play: card pass 28 items 66-70 in `docs/CARD-AUDIT-PASS28.md` (bond line plate top/base rails and plate corners, bond track bottom corners, page title top corners, binder header line caps, ability pill shows `?` for control-only ability, cards readable at 320 px, floating card on by default); NPC Play faults: nine TownFolk seven-part R6 with no R15 or LEGO hands, Pip header reads PIP, mouse/tap on an NPC opens and closes the talk box, HG_Cast Bram Oakes talk box opens, shopkeeper shows both G quest and E talk prompts; Wood Pickaxe uses the mesh shape.
 
 ### [2026-12-18 16:11 CST] FROM: BUCK
 

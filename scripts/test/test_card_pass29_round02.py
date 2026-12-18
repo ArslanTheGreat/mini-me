@@ -1,21 +1,16 @@
-"""Pass 29 round 02: Mount foot line."""
+"""Pass 29 round 02: Ability rule cap right."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass29_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
+
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, CLIENT, MAP_CLIENT, 'Mount foot line', """\t\t\t\tlocal mountFootLine = Instance.new("Frame")
-\t\t\t\tmountFootLine.Name = "Mount foot line"
-\t\t\t\tmountFootLine.Position = UDim2.new(0, 4, 1, -4)
-\t\t\t\tmountFootLine.Size = UDim2.new(1, -8, 0, 1)
-\t\t\t\tmountFootLine.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
-\t\t\t\tmountFootLine.BackgroundTransparency = 0.75
-\t\t\t\tmountFootLine.BorderSizePixel = 0
-\t\t\t\tmountFootLine.ZIndex = 1
-\t\t\t\tmountFootLine.Parent = mount""", 'mountFoot.Parent = mount', 'local mountTop = Instance.new("Frame")')
+        check_pin(self, ART, MAP_ART, 'Ability rule cap right', '\tlocal abilityRuleCapRight = frame(abilityRule, "Ability rule cap right", UDim2.new(1, -2, 0, -1), UDim2.fromOffset(2, 4), Color3.fromRGB(186, 176, 158))\n\tabilityRuleCapRight.BackgroundTransparency = 0.55\n\tabilityRuleCapRight.ZIndex = 5', '\tabilityRuleCapLeft.ZIndex = 5', '\tlocal textRule = frame(root, "Text rule"')
 
 
 if __name__ == "__main__":

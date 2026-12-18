@@ -1,21 +1,16 @@
-"""Pass 29 round 01: Edge mount rail top."""
+"""Pass 29 round 01: Ability rule cap left."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass29_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
+
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, CLIENT, MAP_CLIENT, 'Edge mount rail top', """\t\tlocal edgeMountRailTop = Instance.new("Frame")
-\t\tedgeMountRailTop.Name = "Edge mount rail top"
-\t\tedgeMountRailTop.Position = UDim2.fromOffset(10, 3)
-\t\tedgeMountRailTop.Size = UDim2.new(1, -20, 0, 1)
-\t\tedgeMountRailTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
-\t\tedgeMountRailTop.BackgroundTransparency = 0.75
-\t\tedgeMountRailTop.BorderSizePixel = 0
-\t\tedgeMountRailTop.ZIndex = 1
-\t\tedgeMountRailTop.Parent = edgeMount""", 'edgeMountTop.Parent = edgeMount', 'local edgeMountCornerTopLeft = Instance.new("Frame")')
+        check_pin(self, ART, MAP_ART, 'Ability rule cap left', '\tlocal abilityRuleCapLeft = frame(abilityRule, "Ability rule cap left", UDim2.fromOffset(0, -1), UDim2.fromOffset(2, 4), Color3.fromRGB(186, 176, 158))\n\tabilityRuleCapLeft.BackgroundTransparency = 0.55\n\tabilityRuleCapLeft.ZIndex = 5', '\tabilityRule.ZIndex = 5', '\tlocal abilityRuleCapRight = frame(abilityRule, "Ability rule cap right"')
 
 
 if __name__ == "__main__":

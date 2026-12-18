@@ -1,0 +1,3 @@
+BEFORE FIX: FAIL: test_round04_guard (scripts.test.test_npc_pass28_round04.NpcPass28Round04.test_round04_guard)
+AFTER FIX: OK (focused pass28 Ran 20 tests in 0.018s)
+REGRESSION: all NPC Ran 572 tests OK (skipped=172)

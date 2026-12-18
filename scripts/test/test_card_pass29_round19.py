@@ -1,21 +1,16 @@
-"""Pass 29 round 19: Page title lip cap left and right."""
+"""Pass 29 round 19: Detail title plate corner bottom left."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass29_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
+
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, ART, MAP_ART, 'Page title lip cap left', """\tlocal pageTitleLipCapLeft = frame(page, "Page title lip cap left", UDim2.fromScale(0.060, 0.144), UDim2.fromScale(0.010, 0.020), Color3.fromRGB(186, 176, 158))
-\tpageTitleLipCapLeft.BackgroundTransparency = 0.5
-\tpageTitleLipCapLeft.ZIndex = 2
-\tlocal pageTitleLipCapRight = frame(page, "Page title lip cap right", UDim2.fromScale(0.930, 0.144), UDim2.fromScale(0.010, 0.020), Color3.fromRGB(186, 176, 158))
-\tpageTitleLipCapRight.BackgroundTransparency = 0.5
-\tpageTitleLipCapRight.ZIndex = 2""", 'pageTitleLip.ZIndex = 2', 'local pageTitleAccent = frame(page, "Page title accent"')
-        body = ART.read_text(encoding="utf-8")
-        self.assertEqual(body.count("Page title lip cap right"), 1)
-        self.assertEqual(ART.read_text(encoding="utf-8"), MAP_ART.read_text(encoding="utf-8"))
+        check_pin(self, CLIENT, MAP_CLIENT, 'Detail title plate corner bottom left', 'local detailTitlePlateCornerBottomLeft = Instance.new("Frame")\ndetailTitlePlateCornerBottomLeft.Name = "Detail title plate corner bottom left"\ndetailTitlePlateCornerBottomLeft.Position = UDim2.new(0, 6, 1, -3)\ndetailTitlePlateCornerBottomLeft.Size = UDim2.fromOffset(1, 1)\ndetailTitlePlateCornerBottomLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\ndetailTitlePlateCornerBottomLeft.BackgroundTransparency = 0.7\ndetailTitlePlateCornerBottomLeft.BorderSizePixel = 0\ndetailTitlePlateCornerBottomLeft.ZIndex = 39\ndetailTitlePlateCornerBottomLeft.Parent = detailTitlePlate', 'detailTitlePlateCornerTopRight.Parent = detailTitlePlate', 'local detailRule = Instance.new("Frame")')
 
 
 if __name__ == "__main__":

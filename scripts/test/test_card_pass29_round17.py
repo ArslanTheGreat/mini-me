@@ -1,21 +1,16 @@
-"""Pass 29 round 17: Page base cap left and right."""
+"""Pass 29 round 17: Detail title plate corner top left."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass29_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
+
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, ART, MAP_ART, 'Page base cap left', """\tlocal pageBaseCapLeft = frame(page, "Page base cap left", UDim2.fromScale(0.057, 0.975), UDim2.fromScale(0.006, 0.018), FRAME_RIM)
-\tpageBaseCapLeft.BackgroundTransparency = 0.5
-\tpageBaseCapLeft.ZIndex = 3
-\tlocal pageBaseCapRight = frame(page, "Page base cap right", UDim2.fromScale(0.937, 0.975), UDim2.fromScale(0.006, 0.018), FRAME_RIM)
-\tpageBaseCapRight.BackgroundTransparency = 0.5
-\tpageBaseCapRight.ZIndex = 3""", 'pageBaseEdge.ZIndex = 2', 'local pageTop = frame(page, "Page top"')
-        body = ART.read_text(encoding="utf-8")
-        self.assertEqual(body.count("Page base cap right"), 1)
-        self.assertEqual(ART.read_text(encoding="utf-8"), MAP_ART.read_text(encoding="utf-8"))
+        check_pin(self, CLIENT, MAP_CLIENT, 'Detail title plate corner top left', 'local detailTitlePlateCornerTopLeft = Instance.new("Frame")\ndetailTitlePlateCornerTopLeft.Name = "Detail title plate corner top left"\ndetailTitlePlateCornerTopLeft.Position = UDim2.new(0, 6, 0, 2)\ndetailTitlePlateCornerTopLeft.Size = UDim2.fromOffset(1, 1)\ndetailTitlePlateCornerTopLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\ndetailTitlePlateCornerTopLeft.BackgroundTransparency = 0.7\ndetailTitlePlateCornerTopLeft.BorderSizePixel = 0\ndetailTitlePlateCornerTopLeft.ZIndex = 39\ndetailTitlePlateCornerTopLeft.Parent = detailTitlePlate', 'detailTitlePlateRailRight.Parent = detailTitlePlate', 'local detailRule = Instance.new("Frame")')
 
 
 if __name__ == "__main__":
