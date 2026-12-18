@@ -1,0 +1,15 @@
+# Card look pass 19 - card finish rails, edge mounts, detail and reveal depth and odd-data guards (TEST ONLY)
+
+Pass 19 follows pass 18 (`docs/CARD-AUDIT-PASS18.md`) on the floating-cards lane. Every round starts from current main, writes a failing focused test first, applies a real fix, passes the focused test and count mirror, records proof here and under `captures/card-audit-pass19/`, adds one `card look pass 19` ledger row with the fix commit hash, posts a Central-time `FROM: BUCK` claim-holds heading on `BOARD-BUFFY.md`, commits and pushes to `main`.
+
+Pass 19 brief: finish the static frame depth on the card face and tap page, the party edge mounts, the detail panel and reveal mount, and the companion back medallion, then close odd-data gaps around detail refresh, bad art rows, Escape cleanup, grid and edge tap ids, input sanitizing and stat text formatting. SVG files are synthetic mockups drawn from the source numbers, NOT Studio Play frames.
+
+Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` untouched, `SAVE-LOCK.md` read only and untouched, Boofy's 13 read-only files untouched, no other lane file touched, no save and no publish, feminine card art left alone (art is parked until Master sends new cards). Static polish rules kept: no tween, no animated finish, no gold, purple or rainbow frame or halo, no distinct frame shape, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours and ink, subtle rank cues only, no placeholder or clipped text; companion card stays hidden by default with B; cards stay readable and bold at 320 px. All rounds TEST ONLY, 0 Studio Play frames.
+
+## Round 01 - Text box top inner line
+
+- **Fault / gap:** The card text box had edge and side marks but no quiet inner top line, so the ability row sat under a flat dark edge.
+- **Fix:** Add a static 1 px stone Text box top line at x 10, y 107 inside the card text box, 186, 176, 158 at 0.6, ZIndex 4. Fix commit `86c2b8e3f`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-01/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round01.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
