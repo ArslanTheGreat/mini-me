@@ -2,7 +2,7 @@
  "pass": 34,
  "round": 19,
  "kind": "TEST ONLY",
- "commit": "0dfc4e1c",
+ "commit": "477272c0",
  "test": "scripts/test/test_movement_pass34_round19.py",
  "fix": {
   "SprintWind.setGaleRate": "SprintWind.setGaleRate sanitizes a NaN, infinite or negative Count."

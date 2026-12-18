@@ -2,7 +2,7 @@
  "pass": 34,
  "round": 14,
  "kind": "TEST ONLY",
- "commit": "2a3009d0",
+ "commit": "06e2c553",
  "test": "scripts/test/test_movement_pass34_round14.py",
  "fix": {
   "PlayerMoves.writeParkour": "PlayerMoves.writeParkour returns for a non-table plan."

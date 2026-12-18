@@ -1,6 +1,6 @@
 # Movement audit pass 34 round 20 (TEST ONLY)
 
-Fix commit: 0dfc4e1c
+Fix commit: 477272c0
 
 Round 20: SprintWind.startBurst - SprintWind.startBurst sanitizes a NaN, infinite or negative Count. Fault: A corrupted emitter Count errored in Emit and poisoned the counters. Fix: startBurst clamps a non-finite or negative Count to 0 before Emit. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

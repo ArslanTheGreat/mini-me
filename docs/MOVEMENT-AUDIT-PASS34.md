@@ -20,16 +20,16 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 | 8 | `FootIK.step` | FootIK.step requires BasePart root, foot and torso. | `12116d9a` | TEST ONLY |
 | 9 | `FootIK.planted` | FootIK.planted treats a non-boolean airborne flag as airborne. | `12116d9a` | TEST ONLY |
 | 10 | `FootIK.step` | FootIK.step sanitizes a non-table state.filter. | `12116d9a` | TEST ONLY |
-| 11 | `FootIK.plan` | FootIK.plan clamps a finite negative sole thickness to FootIK.SOLE. | `2a3009d0` | TEST ONLY |
-| 12 | `FootIK.step` | FootIK.step clears a corrupted non-Instance state.humanoid. | `2a3009d0` | TEST ONLY |
-| 13 | `MoveFeel.publishArms` | MoveFeel.publishArms round1 rounds negative half-way ties away from zero. | `2a3009d0` | TEST ONLY |
-| 14 | `PlayerMoves.writeParkour` | PlayerMoves.writeParkour returns for a non-table plan. | `2a3009d0` | TEST ONLY |
-| 15 | `PlayerMoves.probeVault` | PlayerMoves.probeVault refuses a non-finite root position. | `2a3009d0` | TEST ONLY |
-| 16 | `PlayerMoves.stepSprint` | PlayerMoves.stepSprint treats an infinite Humanoid Health as dead. | `0dfc4e1c` | TEST ONLY |
-| 17 | `PlayerMoves.bindJump` | PlayerMoves.bindJump refuses a non-Instance character. | `0dfc4e1c` | TEST ONLY |
-| 18 | `MovePose.step` | MovePose.step treats non-boolean deferYaw and deferRows as false. | `0dfc4e1c` | TEST ONLY |
-| 19 | `SprintWind.setGaleRate` | SprintWind.setGaleRate sanitizes a NaN, infinite or negative Count. | `0dfc4e1c` | TEST ONLY |
-| 20 | `SprintWind.startBurst` | SprintWind.startBurst sanitizes a NaN, infinite or negative Count. | `0dfc4e1c` | TEST ONLY |
+| 11 | `FootIK.plan` | FootIK.plan clamps a finite negative sole thickness to FootIK.SOLE. | `06e2c553` | TEST ONLY |
+| 12 | `FootIK.step` | FootIK.step clears a corrupted non-Instance state.humanoid. | `06e2c553` | TEST ONLY |
+| 13 | `MoveFeel.publishArms` | MoveFeel.publishArms round1 rounds negative half-way ties away from zero. | `06e2c553` | TEST ONLY |
+| 14 | `PlayerMoves.writeParkour` | PlayerMoves.writeParkour returns for a non-table plan. | `06e2c553` | TEST ONLY |
+| 15 | `PlayerMoves.probeVault` | PlayerMoves.probeVault refuses a non-finite root position. | `06e2c553` | TEST ONLY |
+| 16 | `PlayerMoves.stepSprint` | PlayerMoves.stepSprint treats an infinite Humanoid Health as dead. | `477272c0` | TEST ONLY |
+| 17 | `PlayerMoves.bindJump` | PlayerMoves.bindJump refuses a non-Instance character. | `477272c0` | TEST ONLY |
+| 18 | `MovePose.step` | MovePose.step treats non-boolean deferYaw and deferRows as false. | `477272c0` | TEST ONLY |
+| 19 | `SprintWind.setGaleRate` | SprintWind.setGaleRate sanitizes a NaN, infinite or negative Count. | `477272c0` | TEST ONLY |
+| 20 | `SprintWind.startBurst` | SprintWind.startBurst sanitizes a NaN, infinite or negative Count. | `477272c0` | TEST ONLY |
 
 ## Round details
 
@@ -117,7 +117,7 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 **New in pass 34:** FootIK.plan clamps a finite negative sole thickness to FootIK.SOLE; not covered by passes 1 to 33.
 **Roasted:** A negative finite sole produced a below-ground delta.
 **Fixed:** plan clamps a negative sole to FootIK.SOLE before the delta.
-**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round11.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `2a3009d0`. Proof under `captures/movement-audit-pass34/round-11/`.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round11.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `06e2c553`. Proof under `captures/movement-audit-pass34/round-11/`.
 **Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the foot IK, arm proof rounding, parkour plan, jump bind and sprint wind stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
 **New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
 
@@ -125,7 +125,7 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 **New in pass 34:** FootIK.step clears a corrupted non-Instance state.humanoid; not covered by passes 1 to 33.
 **Roasted:** A string or number state.humanoid errored on GetState in the airborne read.
 **Fixed:** step clears a non-Instance state.humanoid to nil before the airborne read.
-**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round12.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `2a3009d0`. Proof under `captures/movement-audit-pass34/round-12/`.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round12.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `06e2c553`. Proof under `captures/movement-audit-pass34/round-12/`.
 **Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the foot IK, arm proof rounding, parkour plan, jump bind and sprint wind stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
 **New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
 
@@ -133,7 +133,7 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 **New in pass 34:** MoveFeel.publishArms round1 rounds negative half-way ties away from zero; not covered by passes 1 to 33.
 **Roasted:** -1.25 rounded to -1.2 instead of -1.3.
 **Fixed:** round1 uses symmetric negative rounding for half-way ties.
-**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round13.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `2a3009d0`. Proof under `captures/movement-audit-pass34/round-13/`.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round13.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `06e2c553`. Proof under `captures/movement-audit-pass34/round-13/`.
 **Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the foot IK, arm proof rounding, parkour plan, jump bind and sprint wind stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
 **New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
 
@@ -141,7 +141,7 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 **New in pass 34:** PlayerMoves.writeParkour returns for a non-table plan; not covered by passes 1 to 33.
 **Roasted:** A non-table plan errored on plan.stance.
 **Fixed:** writeParkour returns early when plan is not a table.
-**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round14.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `2a3009d0`. Proof under `captures/movement-audit-pass34/round-14/`.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round14.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `06e2c553`. Proof under `captures/movement-audit-pass34/round-14/`.
 **Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the foot IK, arm proof rounding, parkour plan, jump bind and sprint wind stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
 **New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
 
@@ -149,7 +149,7 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 **New in pass 34:** PlayerMoves.probeVault refuses a non-finite root position; not covered by passes 1 to 33.
 **Roasted:** A NaN or infinite root position reached workspace:Raycast.
 **Fixed:** probeVault checks finiteVector(root.Position) before the first ray.
-**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round15.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `2a3009d0`. Proof under `captures/movement-audit-pass34/round-15/`.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round15.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `06e2c553`. Proof under `captures/movement-audit-pass34/round-15/`.
 **Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the foot IK, arm proof rounding, parkour plan, jump bind and sprint wind stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
 **New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
 
@@ -157,7 +157,7 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 **New in pass 34:** PlayerMoves.stepSprint treats an infinite Humanoid Health as dead; not covered by passes 1 to 33.
 **Roasted:** An infinite Health bypassed the > 0 dead check and kept sprint running.
 **Fixed:** stepSprint clears sprint, burst and jump state for infinite Health.
-**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round16.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `0dfc4e1c`. Proof under `captures/movement-audit-pass34/round-16/`.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round16.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `477272c0`. Proof under `captures/movement-audit-pass34/round-16/`.
 **Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the foot IK, arm proof rounding, parkour plan, jump bind and sprint wind stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
 **New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
 
@@ -165,7 +165,7 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 **New in pass 34:** PlayerMoves.bindJump refuses a non-Instance character; not covered by passes 1 to 33.
 **Roasted:** A number or string character errored on FindFirstChildOfClass.
 **Fixed:** bindJump returns when typeof(character) is not Instance.
-**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round17.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `0dfc4e1c`. Proof under `captures/movement-audit-pass34/round-17/`.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round17.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `477272c0`. Proof under `captures/movement-audit-pass34/round-17/`.
 **Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the foot IK, arm proof rounding, parkour plan, jump bind and sprint wind stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
 **New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
 
@@ -173,7 +173,7 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 **New in pass 34:** MovePose.step treats non-boolean deferYaw and deferRows as false; not covered by passes 1 to 33.
 **Roasted:** A truthy string or number flag skipped the yaw and row eases.
 **Fixed:** step resets non-boolean deferYaw and deferRows to false.
-**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round18.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `0dfc4e1c`. Proof under `captures/movement-audit-pass34/round-18/`.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round18.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `477272c0`. Proof under `captures/movement-audit-pass34/round-18/`.
 **Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the foot IK, arm proof rounding, parkour plan, jump bind and sprint wind stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
 **New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
 
@@ -181,7 +181,7 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 **New in pass 34:** SprintWind.setGaleRate sanitizes a NaN, infinite or negative Count; not covered by passes 1 to 33.
 **Roasted:** A corrupted emitter Count wrote a NaN or negative Rate.
 **Fixed:** setGaleRate clamps a non-finite or negative Count to 0 before Rate.
-**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round19.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `0dfc4e1c`. Proof under `captures/movement-audit-pass34/round-19/`.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round19.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `477272c0`. Proof under `captures/movement-audit-pass34/round-19/`.
 **Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the foot IK, arm proof rounding, parkour plan, jump bind and sprint wind stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
 **New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
 
@@ -189,7 +189,7 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 **New in pass 34:** SprintWind.startBurst sanitizes a NaN, infinite or negative Count; not covered by passes 1 to 33.
 **Roasted:** A corrupted emitter Count errored in Emit and poisoned the counters.
 **Fixed:** startBurst clamps a non-finite or negative Count to 0 before Emit.
-**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round20.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `0dfc4e1c`. Proof under `captures/movement-audit-pass34/round-20/`.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round20.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `477272c0`. Proof under `captures/movement-audit-pass34/round-20/`.
 **Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the foot IK, arm proof rounding, parkour plan, jump bind and sprint wind stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
 **New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
 

@@ -1,6 +1,6 @@
 # Movement audit pass 34 round 14 (TEST ONLY)
 
-Fix commit: 2a3009d0
+Fix commit: 06e2c553
 
 Round 14: PlayerMoves.writeParkour - PlayerMoves.writeParkour returns for a non-table plan. Fault: A non-table plan errored on plan.stance. Fix: writeParkour returns early when plan is not a table. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

@@ -1,6 +1,6 @@
 # Movement audit pass 34 round 12 (TEST ONLY)
 
-Fix commit: 2a3009d0
+Fix commit: 06e2c553
 
 Round 12: FootIK.step - FootIK.step clears a corrupted non-Instance state.humanoid. Fault: A string or number state.humanoid errored on GetState in the airborne read. Fix: step clears a non-Instance state.humanoid to nil before the airborne read. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

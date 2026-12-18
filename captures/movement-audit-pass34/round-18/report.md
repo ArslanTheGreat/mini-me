@@ -1,6 +1,6 @@
 # Movement audit pass 34 round 18 (TEST ONLY)
 
-Fix commit: 0dfc4e1c
+Fix commit: 477272c0
 
 Round 18: MovePose.step - MovePose.step treats non-boolean deferYaw and deferRows as false. Fault: A truthy string or number flag skipped the yaw and row eases. Fix: step resets non-boolean deferYaw and deferRows to false. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

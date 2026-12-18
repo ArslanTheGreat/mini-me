@@ -2,7 +2,7 @@
  "pass": 34,
  "round": 12,
  "kind": "TEST ONLY",
- "commit": "2a3009d0",
+ "commit": "06e2c553",
  "test": "scripts/test/test_movement_pass34_round12.py",
  "fix": {
   "FootIK.step": "FootIK.step clears a corrupted non-Instance state.humanoid."

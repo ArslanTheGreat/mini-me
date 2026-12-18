@@ -1,6 +1,6 @@
 # Movement audit pass 34 round 17 (TEST ONLY)
 
-Fix commit: 0dfc4e1c
+Fix commit: 477272c0
 
 Round 17: PlayerMoves.bindJump - PlayerMoves.bindJump refuses a non-Instance character. Fault: A number or string character errored on FindFirstChildOfClass. Fix: bindJump returns when typeof(character) is not Instance. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 
