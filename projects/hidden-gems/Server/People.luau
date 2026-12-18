@@ -971,7 +971,14 @@ RunService.Heartbeat:Connect(function(dt)
 			if not isPart then
 				hrp = nil
 			end
-			local pos = hrp and hrp.Position
+			-- Pass 22 round 09: guard the player HRP Position read inside pcall.
+			local okPos, pos = pcall(function()
+				local pos = hrp and hrp.Position
+				return pos
+			end)
+			if not okPos then
+				pos = nil
+			end
 			if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
 				local d = (pos - anchor).Magnitude
 				if finite(d) and d < best then
