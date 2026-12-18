@@ -1507,6 +1507,9 @@ function CardArt.page(parent, g, opts)
 	local sentenceSide = frame(sentenceBox, "Description side", UDim2.fromScale(0.04, 0.12), UDim2.fromScale(0.015, 0.76), FRAME_RIM)
 	sentenceSide.BackgroundTransparency = 0.55
 	sentenceSide.ZIndex = 2
+	local sentenceCornerLeft = frame(sentenceBox, "Description top corner left", UDim2.fromScale(0.04, 0.06), UDim2.fromScale(0.015, 0.06), FRAME_RIM)
+	sentenceCornerLeft.BackgroundTransparency = 0.55
+	sentenceCornerLeft.ZIndex = 2
 	local sentenceRight = frame(sentenceBox, "Description right", UDim2.fromScale(0.945, 0.12), UDim2.fromScale(0.015, 0.76), FRAME_RIM)
 	sentenceRight.BackgroundTransparency = 0.7
 	sentenceRight.ZIndex = 2
