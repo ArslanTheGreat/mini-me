@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R03 break dust tier mix calms back toward base dust</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG breakDustTierCalm 0.04; breakDust mixes dustColour 4% back toward base dust 150,138,122 after the tier tint.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 64 - tier tint stays strong</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <circle cx="70" cy="108" r="15" fill="#cbb3d4" opacity="0.85"/>
+      <circle cx="122" cy="108" r="15" fill="#cbb3d4" opacity="0.85"/>
+      <circle cx="174" cy="108" r="15" fill="#cbb3d4" opacity="0.85"/>
+      <circle cx="226" cy="108" r="15" fill="#cbb3d4" opacity="0.85"/>
+      <text x="20" y="180" fill="#9aa4b2">obsidian dust looks lavender</text>
+
+      <text x="12" y="218" fill="#9aa4b2">no calm back to base dust</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 64 - 4% base dust calm</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <circle cx="70" cy="108" r="15" fill="#c2b2b2" opacity="0.85"/>
+      <circle cx="122" cy="108" r="15" fill="#c2b2b2" opacity="0.85"/>
+      <circle cx="174" cy="108" r="15" fill="#c2b2b2" opacity="0.85"/>
+      <circle cx="226" cy="108" r="15" fill="#c2b2b2" opacity="0.85"/>
+      <text x="20" y="180" fill="#8fd694">4% back toward 150,138,122 base dust</text>
+
+      <text x="12" y="218" fill="#9aa4b2">dustColour:Lerp(150,138,122, 0.04)</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Runs after tier tint and before ore/seam calm.</text>
+      <text x="18" y="86">Dust stays mostly warm grey-brown.</text>
+      <text x="18" y="108">Small tier hint remains.</text>
+      <text x="18" y="130">Clamp 0 to 0.2.</text>
+      <text x="18" y="152">Still separate HG_BreakDust pool.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">break dust stays rock-coloured with a small tier hint</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: break dust shows only a faint tier hint and stays rock-coloured on obsidian</text>  </g>
+</svg>

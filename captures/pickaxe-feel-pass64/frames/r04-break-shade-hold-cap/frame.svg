@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R04 break shade hold share is capped to 2%</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG breakShadeHoldMax 0.02; breakShade caps the hold share after the pass 63 hold value so the shade hold is at most about 0.004 s.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 64 - 15% hold (0.030 s)</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <rect x="34" y="92" width="260" height="16" rx="4" fill="#12161d"/>
+      <rect x="34" y="92" width="39" height="16" fill="#ffd27a" opacity="0.85"/>
+      <text x="54" y="124" text-anchor="middle" fill="#9aa4b2" font-size="10">hold 0.03</text>
+      <rect x="73.0" y="92" width="156" height="16" fill="#6b7a90" opacity="0.85"/>
+      <text x="151" y="124" text-anchor="middle" fill="#9aa4b2" font-size="10">height 0.12</text>
+      <rect x="229.0" y="92" width="104" height="16" fill="#4a5568" opacity="0.85"/>
+      <text x="281" y="124" text-anchor="middle" fill="#9aa4b2" font-size="10">width 0.08</text>
+      <text x="20" y="180" fill="#9aa4b2">total 0.25 s with cleanup pad</text>
+
+      <text x="12" y="218" fill="#9aa4b2">hold share 0.15</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 64 - cap 2% (0.004 s)</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <rect x="34" y="92" width="260" height="16" rx="4" fill="#12161d"/>
+      <rect x="34" y="92" width="5" height="16" fill="#ffd27a" opacity="0.85"/>
+      <text x="37" y="124" text-anchor="middle" fill="#9aa4b2" font-size="10">hold 0.004</text>
+      <rect x="39.2" y="92" width="156" height="16" fill="#6b7a90" opacity="0.85"/>
+      <text x="117" y="124" text-anchor="middle" fill="#9aa4b2" font-size="10">height 0.12</text>
+      <rect x="195.2" y="92" width="104" height="16" fill="#4a5568" opacity="0.85"/>
+      <text x="247" y="124" text-anchor="middle" fill="#9aa4b2" font-size="10">width 0.08</text>
+      <text x="20" y="180" fill="#8fd694">shadeHoldMax 0.02 caps the share</text>
+
+      <text x="12" y="218" fill="#9aa4b2">hold = min(hold, shadeHoldMax)</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Total stays about 0.254 s with pad.</text>
+      <text x="18" y="86">Well under fastest 0.703 s swing gap.</text>
+      <text x="18" y="108">Height then width order unchanged.</text>
+      <text x="18" y="130">Sink 0.06 and PARK reset kept.</text>
+      <text x="18" y="152">A tiny hold remains as a read beat.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">shade clears well before a fast next swing</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: break shade holds only a blink and finishes well before the fastest next swing</text>  </g>
+</svg>
