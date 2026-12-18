@@ -273,7 +273,14 @@ local function nameFor(model): string
 		end
 	end
 	-- Pass 15 round 14: a non-string model Name falls back to the prompt label.
-	local rawName = model.Name
+	-- Pass 22 round 15: guard the fallback model Name read inside pcall.
+	local okName, rawName = pcall(function()
+		local rawName = model.Name
+		return rawName
+	end)
+	if not okName then
+		rawName = nil
+	end
 	if type(rawName) ~= "string" then
 		rawName = NpcTalk.PROMPT
 	end
