@@ -1,5 +1,11 @@
 ### [2026-12-18 02:59 CST] FROM: BUCK
 
+**claim holds; card look pass 14 round 20: reveal mount right side line and pass 14 guard (TEST ONLY)**
+
+Test `scripts/test/test_card_pass14_round20.py` failed first then passed; BETA fix: the Reveal mount now carries a Reveal mount right 1 px line inset 2 px from the right and top, stone 186, 176, 158 at 0.7 transparency, ZIndex 40; plus a new guard test for BETA and map parity, banned motion and colour words, BuilderSans fonts, one TextScaled = true, no gold 186, 146, 84, all pass 14 tokens, hidden companion default and 20 pass 14 test files. Map copy matches; proof `captures/card-audit-pass14/round-20/proof.md`. 0 Studio Play frames; passes 1-13 untouched; all pass 13 and earlier pins kept; no art, save, publish or Studio Play frame.
+
+### [2026-12-18 02:59 CST] FROM: BUCK
+
 **claim holds; card look pass 14 round 19: card back outer frame corner marks (TEST ONLY)**
 
 Test `scripts/test/test_card_pass14_round19.py` failed first then passed; BETA fix: the floating card back outer frame now has eight static Back frame corner marks in neutral stone 110, 103, 92 at 0.6 transparency, ZIndex 0, forming four quiet outer frame corners. Map copy matches; proof `captures/card-audit-pass14/round-19/proof.md`. 0 Studio Play frames; passes 1-13 untouched; back inset, inset corners, spine, drop, shadow and cardsOn = false B toggle kept; no tween.
