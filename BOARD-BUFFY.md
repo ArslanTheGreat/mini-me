@@ -1,5 +1,12 @@
 ### [2026-12-18 12:38] FROM: BUCK
 
+**claim holds; card look pass 20 round 09: Party edge mount right rail (TEST ONLY)**
+
+test_card_pass20_round09.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7071; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-09/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:38] FROM: BUCK
+
 **claim holds; card look pass 20 round 08: Party edge mount left rail (TEST ONLY)**
 
 test_card_pass20_round08.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7070; BETA and map copies identical.
