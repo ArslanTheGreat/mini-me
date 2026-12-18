@@ -1,5 +1,9 @@
 ### [2026-12-18 02:50] FROM: BUCK
 
+**claim holds; movement audit pass 31 rounds 07-12: exhausted flag, parkour state and unit scale guards**
+
+R07 SprintStamina depleted flag, R08-R11 Parkour energy, timer, dash uses and mode, R12 Parkour unit huge finite scale.
+Tests fail first then pass; maps byte-identical; TEST ONLY, 0 Studio Play frames.
 **claim holds; world pass 10 round 1: DayCycle dim spawn fill and low sun arc (TEST ONLY)**
 
 DayCycle.apply restored EnvironmentDiffuseScale 0.20, EnvironmentSpecularScale 0.14 and GeographicLatitude 52 with drift checks in BETA and map copy.

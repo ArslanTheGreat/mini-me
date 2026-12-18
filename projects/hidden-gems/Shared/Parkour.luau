@@ -137,11 +137,16 @@ end
 local function unit(move)
 	local x = tonumber(move and move.x) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
 	local z = tonumber(move and move.z) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
-	local m = math.sqrt(x * x + z * z)
+	local scale = math.max(math.abs(x), math.abs(z))
+	if scale <= 0 then
+		return nil
+	end
+	local ux, uz = x / scale, z / scale
+	local m = math.sqrt(ux * ux + uz * uz)
 	if m < 0.01 then
 		return nil
 	end
-	return { x = x / m, z = z / m }
+	return { x = ux / m, z = uz / m }
 end
 
 local function clampSpeed(v)
@@ -233,6 +238,7 @@ function Parkour.step(state, input, dt)
 	local CFG = Parkour.CFG
 	input = input or {}
 	dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
+	if type(state.mode) ~= "string" or not table.find(Parkour.MODES, state.mode) or state.mode == "off" then state.mode = "ground" end
 
 	local base = if input.sprint then CFG.sprint else CFG.walk
 	local dir = unit(input.move) or state.dir
@@ -253,8 +259,11 @@ function Parkour.step(state, input, dt)
 	for _, key in ipairs(COOLDOWNS) do
 		state.cooldown[key] = math.max(0, (state.cooldown[key] or 0) - dt)
 	end
+	local stateT = tonumber(state.t) or 0; if stateT ~= stateT or math.abs(stateT) == math.huge or stateT < 0 then stateT = 0 end; state.t = stateT
 	state.t = math.max(0, (state.t or 0) - dt)
 	state.ended = nil
+	local uses = tonumber(state.uses) or CFG.dash.uses; if uses ~= uses or math.abs(uses) == math.huge or uses < 0 then uses = CFG.dash.uses end; state.uses = math.floor(uses)
+	local energy = tonumber(state.energy) or 1; if energy ~= energy or math.abs(energy) == math.huge or energy < 0 then energy = 1 end; state.energy = math.clamp(energy, 0, 1)
 
 	local grounded = input.grounded == true
 	local landed = grounded and not state.wasGrounded
