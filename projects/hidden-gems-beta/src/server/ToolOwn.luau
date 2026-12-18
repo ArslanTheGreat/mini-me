@@ -265,6 +265,10 @@ function ToolOwn.sanitize(player)
 		end
 	end
 	local char = player.Character
+	-- Pass 38 round 20: a non-Instance character must not be walked for held tools.
+	if char and typeof(char) ~= "Instance" then
+		char = nil
+	end
 	local inHand, picks = 0, 0
 	for _, child in ipairs(char and char:GetChildren() or {}) do
 		if child:IsA("Tool") then
@@ -387,6 +391,10 @@ function ToolOwn.equipped(player, id)
 		return nil
 	end
 	local char = player.Character
+	-- Pass 38 round 19: a non-Instance character must not be read for tools.
+	if typeof(char) ~= "Instance" then
+		return nil
+	end
 	if not char then
 		return nil
 	end

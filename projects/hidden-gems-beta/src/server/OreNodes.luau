@@ -23,6 +23,10 @@ OreNodes.SIX = 6
 -- The letter a node wears. A node already wearing a letter keeps it; one that does not gets the next letter
 -- in order, so six nodes cover I to V and one letter twice.
 function OreNodes.letter(index: number): string
+	-- Pass 38 round 13: a non-number or non-finite index must not reach math.max.
+	if type(index) ~= "number" or index ~= index or math.abs(index) == math.huge then
+		index = 1
+	end
 	local letters = OreNodes.LETTERS
 	local at = ((math.max(1, index) - 1) % #letters) + 1
 	return letters[at]
@@ -33,6 +37,10 @@ end
 -- Every map folder the place holds, in name order, so a report reads the same twice.
 function OreNodes.folders(root: any): { any }
 	local parent = root or workspace
+	-- Pass 38 round 14: a non-Instance root must not be walked for folders.
+	if typeof(parent) ~= "Instance" then
+		parent = workspace
+	end
 	local list = {}
 	for _, child in ipairs(parent:GetChildren()) do
 		if child:IsA("Folder") and string.sub(child.Name, 1, 7) == "HG_Ore_" then
@@ -59,6 +67,10 @@ local function validCount(value: number?, fallback: number): number
 end
 
 function OreNodes.dress(node: any, index: number): string
+	-- Pass 38 round 15: a non-Instance node must not be read for attributes.
+	if typeof(node) ~= "Instance" then
+		return ""
+	end
 	local shown = node:GetAttribute("Grade")
 	local worked = type(shown) == "string" and (string.upper(shown) == "I" or GradeLabel.number(shown) > 1)
 	if not worked then
@@ -69,6 +81,10 @@ function OreNodes.dress(node: any, index: number): string
 	node:SetAttribute("GradeNumber", number)
 	if node:GetAttribute("Pick") == nil then
 		local need = Config.economy and Config.economy.pickByGrade and Config.economy.pickByGrade[number]
+		-- Pass 38 round 16: a non-number, non-string pick requirement must not be passed to tonumber.
+		if type(need) ~= "number" and type(need) ~= "string" then
+			need = nil
+		end
 		need = tonumber(need) or 1
 		if need ~= need or need == math.huge or need == -math.huge or need < 1 then
 			need = 1

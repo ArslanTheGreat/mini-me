@@ -712,6 +712,10 @@ local function pickaxeInHand(player: Player): boolean
 		return false
 	end
 	local ch = player.Character
+	-- Pass 38 round 18: a non-Instance character must not be walked for tools.
+	if typeof(ch) ~= "Instance" then
+		return false
+	end
 	if not ch then
 		return false
 	end
@@ -1044,7 +1048,12 @@ local function startBatBites()
 			task.wait(0.6)
 			for _, c in ipairs(alive) do
 				local now = os.clock()
-				local rootUntil = tonumber(c.model:GetAttribute("HG_RootUntil")) or 0
+				local rawRootUntil = c.model:GetAttribute("HG_RootUntil")
+				-- Pass 38 round 17: a non-number, non-string HG_RootUntil must not be passed to tonumber.
+				if type(rawRootUntil) ~= "number" and type(rawRootUntil) ~= "string" then
+					rawRootUntil = nil
+				end
+				local rootUntil = tonumber(rawRootUntil) or 0
 				if c.kind == "bat" and os.clock() - c.hitAt > 2.2 and now >= rootUntil then
 					for _, player in ipairs(Players:GetPlayers()) do
 						local ch = player.Character
