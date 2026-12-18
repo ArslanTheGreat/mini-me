@@ -1079,6 +1079,9 @@ function CardArt.draw(parent, g, opts)
 	local plateTop = frame(tokenPlate, "Plate top", UDim2.fromOffset(3, 2), UDim2.fromOffset(8, 1), TITLE_HIGHLIGHT_INK)
 	plateTop.BackgroundTransparency = 0.55
 	plateTop.ZIndex = 5
+	local plateLeft = frame(tokenPlate, "Token plate left", UDim2.fromOffset(2, 4), UDim2.fromOffset(1, 6), FRAME_RIM)
+	plateLeft.BackgroundTransparency = 0.6
+	plateLeft.ZIndex = 5
 	local plateBase = frame(tokenPlate, "Plate base", UDim2.fromOffset(3, 11), UDim2.fromOffset(8, 1), FRAME_INK)
 	plateBase.BackgroundTransparency = 0.55
 	plateBase.ZIndex = 5
