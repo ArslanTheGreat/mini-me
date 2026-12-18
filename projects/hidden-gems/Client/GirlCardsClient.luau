@@ -239,6 +239,15 @@ local function drawEdge()
 		edgeMountBase.BorderSizePixel = 0
 		edgeMountBase.ZIndex = 1
 		edgeMountBase.Parent = edgeMount
+		local edgeMountFoot = Instance.new("Frame")
+		edgeMountFoot.Name = "Edge mount foot"
+		edgeMountFoot.Position = UDim2.new(0, 2, 1, -2)
+		edgeMountFoot.Size = UDim2.new(1, -4, 0, 2)
+		edgeMountFoot.BackgroundColor3 = Color3.fromRGB(23, 19, 16)
+		edgeMountFoot.BackgroundTransparency = 0.15
+		edgeMountFoot.BorderSizePixel = 0
+		edgeMountFoot.ZIndex = 1
+		edgeMountFoot.Parent = edgeMount
 		local inner = Instance.new("Frame")
 		inner.Size = UDim2.fromScale(1, 1)
 		inner.BackgroundTransparency = 1
