@@ -777,6 +777,12 @@ function CardArt.draw(parent, g, opts)
 	local titleLip = frame(root, "Title lip", UDim2.fromOffset(8, 7), UDim2.fromOffset(80, 1), Color3.fromRGB(186, 176, 158))
 	titleLip.BackgroundTransparency = 0.45
 	titleLip.ZIndex = 2
+	local titleLipCapLeft = frame(root, "Title lip cap left", UDim2.fromOffset(7, 7), UDim2.fromOffset(1, 1), FRAME_RIM)
+	titleLipCapLeft.BackgroundTransparency = 0.6
+	titleLipCapLeft.ZIndex = 2
+	local titleLipCapRight = frame(root, "Title lip cap right", UDim2.fromOffset(88, 7), UDim2.fromOffset(1, 1), FRAME_RIM)
+	titleLipCapRight.BackgroundTransparency = 0.6
+	titleLipCapRight.ZIndex = 2
 	local titleAccent = frame(root, "Title accent", UDim2.fromOffset(10, 34), UDim2.fromOffset(76, 2), rank.colour)
 	titleAccent.BackgroundTransparency = 0.5
 	titleAccent.ZIndex = 2

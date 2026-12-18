@@ -1,0 +1,15 @@
+"""Pass 31 round 11: Edge mount foot left."""
+from __future__ import annotations
+import sys, unittest
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from card_pass31_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
+
+
+class T(unittest.TestCase):
+    def test_round(self) -> None:
+        check_pin(self, CLIENT, MAP_CLIENT, 'Edge mount foot cap left', '\t\tlocal edgeMountFootCapLeft = Instance.new("Frame")\n\t\tedgeMountFootCapLeft.Name = "Edge mount foot cap left"\n\t\tedgeMountFootCapLeft.Position = UDim2.new(0, 2, 1, -4)\n\t\tedgeMountFootCapLeft.Size = UDim2.fromOffset(2, 1)\n\t\tedgeMountFootCapLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\t\tedgeMountFootCapLeft.BackgroundTransparency = 0.65\n\t\tedgeMountFootCapLeft.BorderSizePixel = 0\n\t\tedgeMountFootCapLeft.ZIndex = 1\n\t\tedgeMountFootCapLeft.Parent = edgeMount', 'edgeMountFootLine.Parent = edgeMount', 'local edgeMountLeft = Instance.new("Frame")')
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
