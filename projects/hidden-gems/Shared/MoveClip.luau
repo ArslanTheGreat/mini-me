@@ -125,12 +125,14 @@ end
 
 -- ITEM 12: ease in and out. Warp the phase so the swing slows near full stride and speeds through contact.
 function MoveClip.warpPhase(p: number): number
+	if type(p) ~= "number" or p ~= p or math.abs(p) == math.huge then p = 0 end
 	local cfg = MoveClip.UPGRADE_CFG
 	return p + cfg.warp * math.sin(4 * math.pi * p)
 end
 
 -- ITEM 12: the swing with a 5% overshoot at full stride, returning to 0 at contact.
 function MoveClip.swingAt(p: number): number
+	if type(p) ~= "number" or p ~= p or math.abs(p) == math.huge then p = 0 end
 	local cfg = MoveClip.UPGRADE_CFG
 	local u = MoveClip.warpPhase(p)
 	local base = math.sin(2 * math.pi * u)
