@@ -2494,3 +2494,23 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | movement pass 34 | 18 | Fault: A truthy string or number flag skipped the yaw and row eases. Fix: step resets non-boolean deferYaw and deferRows to false. | 4f7b2c7f | TEST ONLY |
 | movement pass 34 | 19 | Fault: A corrupted emitter Count wrote a NaN or negative Rate. Fix: setGaleRate clamps a non-finite or negative Count to 0 before Rate. | 4f7b2c7f | TEST ONLY |
 | movement pass 34 | 20 | Fault: A corrupted emitter Count errored in Emit and poisoned the counters. Fix: startBurst clamps a non-finite or negative Count to 0 before Emit. | 4f7b2c7f | TEST ONLY |
+| pickaxe pass 37 | 1 | Fault: OreNodes.validCount raw count guard. Fix: validCount refuses a non-number, non-string count before tonumber. | c404125f | TEST ONLY |
+| pickaxe pass 37 | 2 | Fault: OreNodes.letter raw index guard. Fix: letter refuses a non-number, non-string index before math.max and tonumber. | aaf51826 | TEST ONLY |
+| pickaxe pass 37 | 3 | Fault: OreNodes.folders non-Instance root guard. Fix: folders replaces a non-Instance root with workspace before GetChildren. | aaf51826 | TEST ONLY |
+| pickaxe pass 37 | 4 | Fault: OreNodes.dress raw pick requirement guard. Fix: dress refuses a non-number, non-string pickByGrade entry before tonumber. | aaf51826 | TEST ONLY |
+| pickaxe pass 37 | 5 | Fault: OreNodes.dress non-table pickByGrade guard. Fix: dress indexes pickByGrade only when it is a table. | aaf51826 | TEST ONLY |
+| pickaxe pass 37 | 6 | Fault: ToolOwn.retiredFolder non-Folder replacement. Fix: retiredFolder destroys a same-named non-Folder child before using the folder. | aaf51826 | TEST ONLY |
+| pickaxe pass 37 | 7 | Fault: PickaxeClip.patternTap raw nextStage guard. Fix: patternTap resets a non-number, non-string nextStage to 1 before tonumber. | ed51b06e | TEST ONLY |
+| pickaxe pass 37 | 8 | Fault: PickaxeClip.patternStep raw activeStage guard. Fix: patternStep resets a non-number, non-string activeStage to 0 before tonumber. | ed51b06e | TEST ONLY |
+| pickaxe pass 37 | 9 | Fault: PickaxeClip.patternStep raw elapsed guard. Fix: patternStep resets a non-number, non-string elapsed clock to 0 before tonumber. | ed51b06e | TEST ONLY |
+| pickaxe pass 37 | 10 | Fault: PickaxeClip.patternStep raw idle guard. Fix: patternStep resets a non-number, non-string idle clock to 0 before tonumber. | ed51b06e | TEST ONLY |
+| pickaxe pass 37 | 11 | Fault: PickaxeClip.patternStep raw loops guard. Fix: patternStep resets a non-number, non-string loops counter to 0 before tonumber. | ed51b06e | TEST ONLY |
+| pickaxe pass 37 | 12 | Fault: PickaxeClip.patternStep raw resets guard. Fix: patternStep resets a non-number, non-string resets counter to 0 before tonumber. | ed51b06e | TEST ONLY |
+| pickaxe pass 37 | 13 | Fault: PickaxeJuice.hitStreakHeat raw streak guard. Fix: hitStreakHeat refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |
+| pickaxe pass 37 | 14 | Fault: PickaxeJuice.hitStreakSlashStagger raw streak guard. Fix: hitStreakSlashStagger refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |
+| pickaxe pass 37 | 15 | Fault: PickaxeJuice.hitStreakBarHold raw streak guard. Fix: hitStreakBarHold refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |
+| pickaxe pass 37 | 16 | Fault: PickaxeJuice.hitStreakCore raw streak guard. Fix: hitStreakCore refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |
+| pickaxe pass 37 | 17 | Fault: PickaxeJuice.hitStreakScale raw streak guard. Fix: hitStreakScale refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |
+| pickaxe pass 37 | 18 | Fault: PickaxeJuice.hitStreakWave raw streak guard. Fix: hitStreakWave refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |
+| pickaxe pass 37 | 19 | Fault: PickaxeJuice.hitStreakTilt raw streak guard. Fix: hitStreakTilt refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |
+| pickaxe pass 37 | 20 | Fault: PickaxeJuice.hitStreakBarHeight raw streak guard. Fix: hitStreakBarHeight refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |

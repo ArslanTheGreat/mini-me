@@ -1,0 +1,15 @@
+{
+  "pass": 37,
+  "round": 15,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "test": "scripts/test/test_pickaxe_pass37_round15.py",
+  "before_fix": "exit 1 (expected fail on pre-fix source)",
+  "after_fix": "exit 0 (pass)",
+  "focused_pass37_tests": "Ran 20 tests in 0.003s OK",
+  "commit": "6dcb7344",
+  "title": "PickaxeJuice.hitStreakBarHold raw streak guard",
+  "new_vs_earlier_passes": "Pass 33 round 19 guarded hitStreakFlash raw streak type; hitStreakBarHold still passed the raw value to tonumber.",
+  "map_copy_identical": true
+}
