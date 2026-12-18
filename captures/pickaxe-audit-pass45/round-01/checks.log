@@ -1,9 +1,14 @@
-Pass 45 round 01 TEST ONLY
-command: python3 -m unittest scripts/test/test_pickaxe_pass45_round01.py
-before fix: exit 1
-after fix: exit 0
-focused pass 45: python3 -m unittest scripts/test/test_pickaxe_pass45_round*.py -> Ran 20 tests in 0.008s OK
-focused pickaxe: python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -> Ran 1264 tests in 0.752s FAILED (failures=1, skipped=211) with 0 pass 45 failures (1 outside-lane item: test_pickaxe_pass335 board heading lost on origin main)
-map copy: cmp OK
-commit: 81872815
-studio play frames: 0
+PICKAXE AUDIT PASS 45 ROUND 01
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass45_round01.py
+COMMIT: a8bade52
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass45_round01  # before fix
+FAILED (failures=1) exit 1 (expected fail on pre-fix source)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass45_round01  # after fix
+Ran 1 test
+OK exit 0
+
+$ cmp BETA and map copies
+identical

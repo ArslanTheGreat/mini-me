@@ -1,25 +1,30 @@
-# Pickaxe audit pass 45 round 01 (TEST ONLY)
+# Pickaxe Audit Pass 45 Round 01
 
-**Status:** TEST ONLY, 0 Studio Play frames, no save, no publish. Clip 8860 stays the judge.
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass45_round01.py
+COMMIT: a8bade52
 
-**Title:** MineLifeClient.healthColor refuses a non-number or NaN health
+Round 1: PickaxeJuice.linger refuses a non-table CONFIG.
 
-**Fault:** MineLifeClient.healthColor compared a raw h > 60, so a non-number health errored the colour choice.
+Fault: linger indexed PickaxeJuice.CONFIG[name] on a non-table CONFIG, so a corrupted
+CONFIG table errored before the timer fallback.
 
-**Fix:** healthColor sets a non-number or NaN h to 0 before the > 60 compare, so the low colour is returned.
+Fix: linger checks type(PickaxeJuice.CONFIG) == "table" after the name guard and returns
+the fallback when it is not.
 
-**New vs earlier passes:** Fresh pass 45 guard; pass 21 round 14 guarded drawHealth's NaN health and non-number attribute, not healthColor's local h compare.
+New: pass 43 round 14 guarded a non-table tiers list and round 17 guarded on(); linger
+still indexed a non-table CONFIG.
 
-**Renumber note:** Pass 42 and pass 43 were already claimed and closed by other lanes on origin/main before this cycle landed; this cycle renumbered its draft pass 43 cycle to pass 45 and kept all pass 42 and pass 43 tests, fixes, proofs and ledger rows untouched. An initial round 17 draft for ToolUse.setFor non-Instance player overlapped pass 42 round 18 and was replaced with PhysicalMining.refuse.
+$ python3 -m unittest scripts.test.test_pickaxe_pass45_round01  # before fix
+FAILED (failures=1) exit 1 (expected fail on pre-fix source)
 
-**Proof:**
-- Test: `scripts/test/test_pickaxe_pass45_round01.py`
-- Before fix: exit 1 (test failed first)
-- After fix: exit 0
-- Focused pass 45: `Ran 20 tests in 0.008s OK`
-- Focused pickaxe suite: `Ran 1264 tests in 0.752s FAILED (failures=1, skipped=211) with 0 pass 45 failures (1 outside-lane item: test_pickaxe_pass335 board heading lost on origin main)` (after origin merge; rerun in final check)
-- BETA and map copies byte-identical with `cmp`
-- Commit: `81872815`
-- Proof folder: `captures/pickaxe-audit-pass45/round-01`
+$ python3 -m unittest scripts.test.test_pickaxe_pass45_round01  # after fix
+Ran 1 test
+OK exit 0
 
-**Rules kept:** TEST ONLY, no Studio work, no save or publish; one hit per click and three-swing pattern unchanged; upright right-fist pick, slung idle/walk/run/jump rule and light hit/break rule unchanged; no map, movement, HUD, lighting or protected files changed.
+$ cmp projects/hidden-gems-beta/src/shared/PickaxeJuice.luau projects/hidden-gems/Shared/PickaxeJuice.luau
+identical
+
+Swing stays The Forge style: stat-driven hit by power vs ore need, one hit at the contact
+frame in range, pick head position is visual only; no swing pose values changed; R6 C0
+only, no RightShoulder.Transform, no R15. 0 Studio Play frames, no save, no publish.

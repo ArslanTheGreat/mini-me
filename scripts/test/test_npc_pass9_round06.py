@@ -18,7 +18,7 @@ class NpcPass9Round06(unittest.TestCase):
         for path in (H.BETA / "server" / "People.luau", H.MAP / "Server" / "People.luau"):
             code = H.code_only(H.text(path))
             turn = code[code.index("local function turnBody"):code.index("local function nearWalker")]
-            # Pass 18 source commit c761da9d9: the root Position read is guarded inside pcall.
+            # Pass 18 source commit a8b8ad584: the root Position read is guarded inside pcall.
             self.assertIn("local okHere, here = pcall(function()", turn, path)
             self.assertIn("return root.Position", turn, path)
             self.assertIn("if not okHere or not here or not finite(here.X) or not finite(here.Y) or not finite(here.Z) then", turn, path)
