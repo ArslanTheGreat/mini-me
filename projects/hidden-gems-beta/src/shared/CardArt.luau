@@ -823,6 +823,12 @@ function CardArt.draw(parent, g, opts)
 	local artFootBand = frame(root, "Art foot band", UDim2.fromOffset(6, 85), UDim2.fromOffset(84, 4), INK)
 	artFootBand.BackgroundTransparency = 0.45
 	artFootBand.ZIndex = 4
+	local tokenBacking = frame(root, "Token backing", UDim2.fromOffset(74, 35), UDim2.fromOffset(18, 18), INK)
+	tokenBacking.BackgroundTransparency = 0.2
+	tokenBacking.ZIndex = 2
+	local tokenBackingCorner = Instance.new("UICorner")
+	tokenBackingCorner.CornerRadius = UDim.new(1, 0)
+	tokenBackingCorner.Parent = tokenBacking
 
 	-- pass 11: four static picture-frame corner brackets inside the art window, like a TCG art border
 	for _, bracket in ipairs({
