@@ -51,7 +51,7 @@ end
 
 local function cooldownOf(tool: Tool): number
 	local cd = tool:GetAttribute("Cooldown")
-	if type(cd) ~= "number" or cd <= 0 then
+	if type(cd) ~= "number" or cd ~= cd or cd == math.huge or cd == -math.huge or cd <= 0 then
 		return 0.4
 	end
 	return cd

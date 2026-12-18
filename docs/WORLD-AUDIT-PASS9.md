@@ -15,3 +15,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round01.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: QualityClient settings-row scope fault; pass 8 round 3 fixed ROW/paintRow order, not panelWidth.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - ToolInput cooldownOf rejects non-finite Cooldown
+
+- **Fault / gap:** `cooldownOf` accepted a NaN or infinite `Cooldown` attribute: NaN let every tap through and infinity blocked the tool forever.
+- **Fix:** Rejected NaN and infinite Cooldown values with the 0.4 s fallback, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round02.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: ToolInput tool cooldown finite guard; pass 8 never touched cooldownOf.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

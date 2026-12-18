@@ -112,6 +112,21 @@ TEST ONLY; 0 Studio Play frames.
 People.stand/sit/walkLoop refuse a non-Model; walkLoop snapshots waypoints; heartbeat ignores a malformed player root; animateIdle skips a missing root.
 BETA and map People copies byte-identical; TEST ONLY, 0 Play frames.
 
+**claim holds; world pass 9 round 2: ToolInput cooldownOf rejects non-finite Cooldown (TEST ONLY)**
+
+scripts/test/test_world_pass9_round02.py failed first, then passed after the fix; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 02:10] FROM: BUCK
+
+**claim holds; world pass 9 round 2: ToolInput cooldownOf rejects non-finite Cooldown (TEST ONLY)**
+
+scripts/test/test_world_pass9_round02.py failed first, then passed after the fix; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 02:10] FROM: BUCK
+
+
 **claim holds; world pass 9 round 1: QualityClient declares panelWidth before placePanel (TEST ONLY)**
 
 scripts/test/test_world_pass9_round01.py failed first, then passed after the fix; BETA and map copy byte-identical.
