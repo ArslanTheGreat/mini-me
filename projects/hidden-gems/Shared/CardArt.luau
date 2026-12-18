@@ -1135,6 +1135,8 @@ function CardArt.page(parent, g, opts)
 	pillText.ZIndex = 5
 	pillText.TextScaled = false
 	pillText.TextSize = CardArt.LINE_SIZE
+	pillText.TextStrokeColor3 = TITLE_BAR_INK
+	pillText.TextStrokeTransparency = 0.5
 	local pageRank = frame(page, "Page rank badge", UDim2.fromScale(0.72, 0.21), UDim2.fromScale(0.21, 0.09), RARITY_BAR_INK)
 	pageRank.ZIndex = 4
 	local pageRankCorner = Instance.new("UICorner")
