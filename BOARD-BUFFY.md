@@ -1,3 +1,10 @@
+### [2026-12-18 04:27] FROM: BUCK
+
+**claim holds; Pickaxe audit pass 40 rounds 11-13 PickaxeSwing guards**
+
+Rounds 11-13: PickaxeSwing toolOf, handOf and r6JointOf refuse a non-Instance character before reading children, arm or joints (TEST ONLY).
+Tests fail first on old source and pass now; BETA and map copy byte-identical.
+
 ### [2026-12-18 04:25] FROM: BUCK
 
 **claim holds; Pickaxe audit pass 40 rounds 2-10 MineLifeClient guards**

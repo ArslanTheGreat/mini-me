@@ -32,11 +32,19 @@ local active = {} -- character -> state
 local anchors = {} -- character -> the joint pose at equip, so a swing cannot build on a swing
 
 local function handOf(character)
+	-- Pass 40 round 12: a non-Instance character must not be read for its arm.
+	if typeof(character) ~= "Instance" then
+		return nil
+	end
 	return character:FindFirstChild("Right Arm")
 end
 
 -- R6 joint lookup: the shoulder is the `Right Shoulder` Motor6D under the Torso.
 local function r6JointOf(character, name: string)
+	-- Pass 40 round 13: a non-Instance character must not be walked for its joints.
+	if typeof(character) ~= "Instance" then
+		return nil
+	end
 	for _, item in ipairs(character:GetDescendants()) do
 		if item.Name == name and item:IsA("Motor6D") then
 			return item
@@ -46,6 +54,10 @@ local function r6JointOf(character, name: string)
 end
 
 local function toolOf(character)
+	-- Pass 40 round 11: a non-Instance character must not be walked for tools.
+	if typeof(character) ~= "Instance" then
+		return nil
+	end
 	for _, child in ipairs(character:GetChildren()) do
 		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
 			local handle = child:FindFirstChild("Handle")
