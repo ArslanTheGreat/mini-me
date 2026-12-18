@@ -12,6 +12,7 @@ local player = Players.LocalPlayer
 local on = false
 local hidden = {}
 local watchConns = {}
+local guiConn = nil
 
 local function hideOne(d: Instance)
 	if hidden[d] then
@@ -48,14 +49,14 @@ local function hide() -- hides the current world and watches for new billboards 
 				hideOne(d)
 			end
 		end))
-		if gui then
-			table.insert(watchConns, gui.ChildAdded:Connect(function(g)
-				if on and g:IsA("ScreenGui") and g.Enabled and not hidden[g] then
-					hidden[g] = { kind = "enabled" }
-					g.Enabled = false
-				end
-			end))
-		end
+	end
+	if gui and not guiConn then
+		guiConn = gui.ChildAdded:Connect(function(g)
+			if on and g:IsA("ScreenGui") and g.Enabled and not hidden[g] then
+				hidden[g] = { kind = "enabled" }
+				g.Enabled = false
+			end
+		end)
 	end
 end
 
@@ -74,6 +75,10 @@ local function show()
 		c:Disconnect()
 	end
 	table.clear(watchConns)
+	if guiConn then
+		guiConn:Disconnect()
+		guiConn = nil
+	end
 end
 
 local function toggle()

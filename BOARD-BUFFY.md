@@ -1,3 +1,10 @@
+### [2026-12-18 01:37] FROM: BUCK
+
+**claim holds; world pass 8 round 9: PhotoModeClient tracks the PlayerGui watcher separately (TEST ONLY)**
+
+Test scripts/test/test_world_pass8_round09.py failed first, then passed after separate guiConn bind and clear; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-17 19:29] FROM: BUCK
 
 **claim holds; movement audit pass 27 closed: 20 fresh rounds rounds 2-21 plus round 1, proofs and final check (TEST ONLY)**

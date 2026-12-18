@@ -62,3 +62,10 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Added an early `if not box then return end` at the top of `TalkBox.hide()` in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round08.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - PhotoModeClient tracks the PlayerGui watcher separately
+
+- **Fault / gap:** Photo mode only connected `PlayerGui.ChildAdded` inside `if #watchConns == 0`. If the first `hide()` ran before PlayerGui existed, the workspace watcher filled the list and a later hide never watched new ScreenGuis.
+- **Fix:** Added a separate `guiConn` that connects the PlayerGui watcher whenever the gui is present and not already bound, and disconnects and clears it in `show()` in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass8_round09.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
