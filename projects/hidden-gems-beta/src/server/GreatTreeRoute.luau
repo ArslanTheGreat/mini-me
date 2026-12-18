@@ -27,7 +27,7 @@ local folder = nil
 local count = 0
 
 local function part(name, cf, size, colour, material, collide)
-	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") then
+	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(folder) ~= "Instance" then
 		return nil
 	end
 	local p = Instance.new("Part")

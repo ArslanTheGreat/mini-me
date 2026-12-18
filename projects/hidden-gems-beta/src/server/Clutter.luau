@@ -41,7 +41,11 @@ local corridors = {
 }
 
 local function distToSegment(p, a, b)
-	if typeof(p) ~= "Vector3" or typeof(a) ~= "Vector3" or typeof(b) ~= "Vector3" then
+	local function finite(v)
+		return v.X == v.X and v.Y == v.Y and v.Z == v.Z
+			and math.abs(v.X) ~= math.huge and math.abs(v.Y) ~= math.huge and math.abs(v.Z) ~= math.huge
+	end
+	if typeof(p) ~= "Vector3" or typeof(a) ~= "Vector3" or typeof(b) ~= "Vector3" or not finite(p) or not finite(a) or not finite(b) then
 		return math.huge
 	end
 	local ab = b - a
@@ -97,6 +101,10 @@ local function cyl(name, cf, radius, height, colour, material, collide)
 end
 
 local function seeded(x, z)
+	if type(x) ~= "number" or type(z) ~= "number"
+		or x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then
+		return 0
+	end
 	return math.abs(math.floor(x * 3.1 + z * 5.7))
 end
 

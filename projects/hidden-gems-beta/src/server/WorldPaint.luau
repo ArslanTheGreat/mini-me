@@ -216,6 +216,9 @@ local function classifyDark(p)
 end
 
 local function classify(p, mode)
+	if typeof(p) ~= "Instance" or not p:IsA("BasePart") then
+		return P.stoneGrey, M.Slate
+	end
 	if mode == "dark" then
 		return classifyDark(p)
 	elseif mode == "nature" then
@@ -231,6 +234,9 @@ local PALETTE_LIST = {
 	P.water, Color3.fromRGB(112, 142, 132),
 }
 local function inCharacter(d)
+	if typeof(d) ~= "Instance" then
+		return false
+	end
 	local model = d:FindFirstAncestorOfClass("Model")
 	while model do
 		if model:FindFirstChildOfClass("Humanoid") then
@@ -259,10 +265,7 @@ local function modeOfAncestors(d)
 end
 
 local function isPlain(d)
-	if typeof(d) ~= "Instance" then
-		return false
-	end
-	if d:IsA("Terrain") then
+	if typeof(d) ~= "Instance" or not d:IsA("BasePart") or d:IsA("Terrain") then
 		return false
 	end
 	if d.Material == M.Neon then
@@ -290,6 +293,9 @@ local function modeFor(name)
 end
 
 local function paintGroup(group, mode, tag)
+	if typeof(group) ~= "Instance" then
+		return 0, 0, 0, {}
+	end
 	local painted, matched, neon = 0, 0, 0
 	local plainNames = {}
 	for _, d in ipairs(group:GetDescendants()) do

@@ -351,6 +351,13 @@ end
 
 -- soft wide slabs with cut corners, a little transparent
 local function cloud(pos, size, s, mist)
+	if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge
+		or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z
+		or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z
+		or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge
+		or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return
+	end
 	local w = math.max(size.X, size.Z) * 1.25
 	local col = mist and P.mist or P.cloud
 	for i = 1, 2 do
