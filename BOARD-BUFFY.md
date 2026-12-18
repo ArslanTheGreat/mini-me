@@ -1,3 +1,10 @@
+### [2026-12-18 02:14] FROM: BUCK
+
+**claim holds; NPC audit pass 9 rounds 18-20: Guidance prompt priority and DeepWell girl state guards**
+
+Guidance reused QuestPrompt keeps Priority 10; DeepWell spawnGirls clears stale girl references; DeepWell.cheer skips a destroyed girl model.
+Guidance keeps map-specific branches; DeepWell copies byte-identical; TEST ONLY, 0 Play frames.
+
 ### [2026-12-18 02:13] FROM: BUCK
 
 **claim holds; NPC audit pass 9 rounds 14-17 proofs and doc (TEST ONLY)**

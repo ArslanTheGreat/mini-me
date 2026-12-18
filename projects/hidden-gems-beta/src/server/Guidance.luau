@@ -954,6 +954,7 @@ local function attach(inst: Instance?, label: string)
 		prompt.HoldDuration = 0
 		prompt.RequiresLineOfSight = false
 		prompt.MaxActivationDistance = 9
+		prompt.Priority = 10
 		prompt.KeyboardKeyCode = Enum.KeyCode.G
 		prompt.Enabled = false
 		if not wired[prompt] then

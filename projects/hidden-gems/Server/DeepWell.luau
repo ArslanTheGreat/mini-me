@@ -558,6 +558,7 @@ end
 DeepWell.girls = {}
 
 local function spawnGirls()
+	DeepWell.girls = {}
 	local old = workspace:FindFirstChild("DeepWellGirls")
 	if old then old:Destroy() end
 	local folder = Instance.new("Folder")
@@ -627,7 +628,7 @@ end
 
 function DeepWell.cheer(girlId: string)
 	local model = DeepWell.girls[girlId]
-	if model then
+	if model and model.Parent then
 		model:SetAttribute("CheerUntil", os.clock() + 3.5)
 	end
 end
