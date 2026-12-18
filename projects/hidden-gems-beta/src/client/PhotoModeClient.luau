@@ -65,6 +65,9 @@ end
 
 local function show()
 	for d, record in pairs(hidden) do
+		if type(record) ~= "table" then
+			continue
+		end
 		if d.Parent then
 			if record.kind == "distance" then
 				d.DisplayDistanceType = record.distance

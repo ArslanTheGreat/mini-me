@@ -1,75 +1,26 @@
-Pass 43 final checks - 2026-12-17 23:14 CST - TEST ONLY, 0 Studio Play frames
-HEAD=2e6169c7
---- map copy cmp
-cmp OK PickaxeSwing.luau
-cmp OK MineLifeClient.luau
-cmp OK PickaxeJuiceClient.luau
-cmp OK PhysicalMining.luau
-cmp OK ToolUse.luau
-cmp OK MineLife.luau
---- pass43
-----------------------------------------------------------------------
-Ran 20 tests in 0.008s
+PICKAXE AUDIT PASS 43 FINAL CHECK
+STATUS: TEST ONLY - 0 Studio Play frames, no save, no publish
 
-OK
-pass43_exit=0
---- pass42
-Ran 20 tests in 0.008s
-
-OK
-pass42_exit=0
---- pass41
-Ran 20 tests in 0.007s
-
-OK
-pass41_exit=0
---- pass40
-Ran 20 tests in 0.007s
-
-OK
-pass40_exit=0
---- pass39
-Ran 20 tests in 0.007s
-
-OK
-pass39_exit=0
---- pass38
-Ran 20 tests in 0.011s
-
-OK
-pass38_exit=0
---- pass37
+$ python3 -m unittest scripts/test/test_pickaxe_pass43_round01..20
 Ran 20 tests in 0.004s
+OK exit 0
 
-OK
-pass37_exit=0
---- pass35
-Ran 20 tests in 0.009s
+$ python3 -m unittest discover -s scripts/test -p "test_pickaxe*.py"
+Ran 1224 tests in 0.565s
+OK (skipped=223) exit 0
 
-OK
-pass35_exit=0
---- focused pickaxe
-----------------------------------------------------------------------
-Ran 1224 tests in 0.745s
+$ python3 scripts/baseline.py verify
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md exit 0
 
-OK (skipped=211)
-focused_pickaxe_exit=0
---- map pass6 round3
-Ran 3 tests in 0.012s
-
-OK
-map6r3_exit=0
---- ledger
-PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2966 rows
-ledger_exit=0
---- baseline
-BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
-baseline_exit=0
---- queue
+$ python3 scripts/queue_check.py
 queues: 4, all with DONE, NOW and NEXT, none idle
-QUEUE OK
-queue_exit=0
---- board pass43 headings
-21
---- conflict markers
-none
+QUEUE OK exit 0
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2916 rows exit 0
+
+$ python3 -m unittest discover -s scripts/test
+Ran 6122 tests in 116.195s
+FAILED (failures=9, skipped=1836) exit 1
+0 pass 43 failures; outside lane: 2 count mirror, map pass 26 r1/r2/r3/r20, map pass 4 r6, stamina, world pass 3 r19
+Count mirror not written because the full suite is not green.

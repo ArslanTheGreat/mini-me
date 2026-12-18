@@ -1,4 +1,8 @@
-"""Pass 43 round 1: MineLifeClient.healthColor refuses a non-number or NaN health."""
+"""Pass 43 round 1: MineLifeClient.swingGap refuses an infinite tool Cooldown.
+
+New in pass 43: earlier passes guarded Dead/NaN health and cooldown values elsewhere;
+swingGap still returned an infinite Cooldown as the gap between swings, freezing the pick.
+"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -11,15 +15,16 @@ def code_only(text: str) -> str:
 
 
 class PickaxePass43Round01Test(unittest.TestCase):
-    def test_round_01(self) -> None:
+    def test_round_01_guard(self) -> None:
         code = code_only((ROOT / "projects/hidden-gems-beta/src/client/MineLifeClient.luau").read_text(encoding="utf-8"))
-        fn = code[code.index("local function healthColor(h: number): Color3"):code.index("local lastShown = 100")]
-        guard = 'if type(h) ~= "number" or h ~= h then'
-        read = "if h > 60 then"
-        self.assertIn(guard, fn)
-        self.assertIn(read, fn)
-        self.assertLess(fn.index(guard), fn.index(read))
-        self.assertIn("h = 0", fn[fn.index(guard):fn.index(read)])
+        fn = code[code.index("local function swingGap(): number"):code.index("local function swing()")]
+        read = "local fromTool = tool and tool:GetAttribute(\"Cooldown\")"
+        guard = "if type(fromTool) == \"number\" and fromTool == fromTool and fromTool > 0 and math.abs(fromTool) ~= math.huge then"
+        use = "return fromTool"
+        for line in (read, guard, use):
+            self.assertIn(line, fn)
+        self.assertLess(fn.index(read), fn.index(guard))
+        self.assertLess(fn.index(guard), fn.index(use))
 
 
 if __name__ == "__main__":

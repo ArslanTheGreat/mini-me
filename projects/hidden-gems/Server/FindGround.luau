@@ -22,7 +22,10 @@ end
 local function solidGroundAt(at: Vector3, top: number, reach: number, ignore): boolean
 	if typeof(at) ~= "Vector3" or not (finiteNumber(at.X) and finiteNumber(at.Y) and finiteNumber(at.Z)) then return false end
 	if not finiteNumber(top) or not finiteNumber(reach) or reach <= 0 then return false end
-	overlapParams.FilterDescendantsInstances = ignore or {}
+	if type(ignore) ~= "table" then
+		ignore = {}
+	end
+	overlapParams.FilterDescendantsInstances = ignore
 	local parts = workspace:GetPartBoundsInBox(
 		CFrame.new(at.X, top - reach / 2, at.Z),
 		Vector3.new(2.5, reach, 2.5),

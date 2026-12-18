@@ -200,10 +200,10 @@ function MoveClip.pose(name: string, p: number, dir)
 		return nil
 	end
 	if dir then
-		local hip = tonumber(dir.hip) or 0; if hip ~= hip or math.abs(hip) == math.huge then hip = 0 end
-		local shoulder = tonumber(dir.shoulder) or 0; if shoulder ~= shoulder or math.abs(shoulder) == math.huge then shoulder = 0 end
-		local swing = tonumber(dir.swing) or 1; if swing ~= swing or math.abs(swing) == math.huge then swing = 1 end
-		local lean = tonumber(dir.lean); if lean ~= nil and (lean ~= lean or math.abs(lean) == math.huge) then lean = nil end
+		if type(dir.hip) ~= "number" and type(dir.hip) ~= "string" then dir.hip = 0 end; local hip = tonumber(dir.hip) or 0; if hip ~= hip or math.abs(hip) == math.huge then hip = 0 end
+		if type(dir.shoulder) ~= "number" and type(dir.shoulder) ~= "string" then dir.shoulder = 0 end; local shoulder = tonumber(dir.shoulder) or 0; if shoulder ~= shoulder or math.abs(shoulder) == math.huge then shoulder = 0 end
+		if type(dir.swing) ~= "number" and type(dir.swing) ~= "string" then dir.swing = 1 end; local swing = tonumber(dir.swing) or 1; if swing ~= swing or math.abs(swing) == math.huge then swing = 1 end
+		if type(dir.lean) ~= "number" and type(dir.lean) ~= "string" then dir.lean = nil end; local lean = tonumber(dir.lean); if lean ~= nil and (lean ~= lean or math.abs(lean) == math.huge) then lean = nil end
 		dir = { hip = hip, shoulder = shoulder, swing = swing, lean = lean }
 	end
 	local tau = math.pi * 2

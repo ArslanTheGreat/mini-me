@@ -65,6 +65,12 @@ local function findPart(name)
 end
 
 local function floorUnder(x, z, fromY, fallbackY)
+	if type(fromY) ~= "number" or fromY ~= fromY or math.abs(fromY) == math.huge then
+		fromY = 0
+	end
+	if type(fallbackY) ~= "number" or fallbackY ~= fallbackY or math.abs(fallbackY) == math.huge then
+		fallbackY = fromY
+	end
 	local params = RaycastParams.new()
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
@@ -83,7 +89,7 @@ local function releaseCamera()
 	end
 	local cam = workspace.CurrentCamera
 	if cam and cam.CameraType == Enum.CameraType.Scriptable then
-		if prior ~= nil and prior ~= Enum.CameraType.Scriptable then
+		if prior ~= nil and typeof(prior) == "EnumItem" and prior ~= Enum.CameraType.Scriptable then
 			cam.CameraType = prior
 		else
 			cam.CameraType = Enum.CameraType.Custom

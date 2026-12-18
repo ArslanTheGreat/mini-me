@@ -620,6 +620,9 @@ local function setPendingText(plot)
 end
 
 function Claim.collect(player: Player, plot)
+	if typeof(player) ~= "Instance" or type(plot) ~= "table" then
+		return false
+	end
 	if not plot.owner or plot.owner ~= player.UserId then
 		return false
 	end

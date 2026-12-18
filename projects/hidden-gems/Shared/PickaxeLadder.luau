@@ -122,6 +122,10 @@ end
 -- The mesh id a tier means: one of the five we own.
 function PickaxeLadder.meshFor(key: string): number?
 	local row = PickaxeLadder.byKey(key)
+	-- Pass 43 round 16: a non-table OWNED_MESHES table must not be indexed.
+	if type(PickaxeLadder.OWNED_MESHES) ~= "table" then
+		return nil
+	end
 	return row and PickaxeLadder.OWNED_MESHES[row.borrow] or nil
 end
 

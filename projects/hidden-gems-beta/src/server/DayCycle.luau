@@ -205,6 +205,9 @@ DayCycle.MOUTH_Y = -6 -- kept for the tools that read it; the zone test lives in
 
 -- The capture rig calls this: HG_HoldHour freezes the clock at one hour so a proof shot is never dark.
 function DayCycle.setHour(hour, hold)
+	if type(hour) ~= "number" and type(hour) ~= "string" then
+		hour = 12
+	end
 	local raw = tonumber(hour) or 12
 	if raw ~= raw or raw == math.huge or raw == -math.huge then
 		raw = 12

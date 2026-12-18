@@ -101,7 +101,7 @@ body.Parent = heart
 corner(body, 3)
 
 local function healthColor(h: number): Color3
-	-- Pass 43 round 01: a non-number or NaN health must read as the low colour, not error the compare.
+	-- Pass 44 round 01: a non-number or NaN health must read as the low colour, not error the compare.
 	if type(h) ~= "number" or h ~= h then
 		h = 0
 	end
@@ -364,7 +364,7 @@ local pattern = PickaxeClip.newPattern()
 local nextSwingAt = 0
 
 local function publishPattern(stage: number, phase: string, buffered: boolean)
-	-- Pass 43 round 02: a non-number, NaN or infinite stage must read as idle 0, not error the compare.
+	-- Pass 44 round 02: a non-number, NaN or infinite stage must read as idle 0, not error the compare.
 	if type(stage) ~= "number" or stage ~= stage or math.abs(stage) == math.huge then
 		stage = 0
 	end
@@ -545,13 +545,20 @@ end
 local function swingGap(): number
 	local tool = toolOnCharacter()
 	local fromTool = tool and tool:GetAttribute("Cooldown")
-	if type(fromTool) == "number" and fromTool > 0 then
+	-- Pass 43 round 1: an infinite tool Cooldown must not freeze the swing gap.
+	if type(fromTool) == "number" and fromTool == fromTool and fromTool > 0 and math.abs(fromTool) ~= math.huge then
 		return fromTool
 	end
 	local record = PickaxeTiers.forPick(pickTier())
 	local gap = record and record.gap
-	if type(gap) == "number" and gap > 0 then
+	-- Pass 43 round 2: a NaN or infinite tier gap must not reach the swing cooldown.
+	if type(gap) == "number" and gap == gap and gap > 0 and math.abs(gap) ~= math.huge then
 		return gap
+	end
+	-- Pass 43 round 3: a non-number, NaN or non-positive HIT_INTERVAL must fall back to 0.66.
+	local base = PickaxeTiers.HIT_INTERVAL
+	if type(base) ~= "number" or base ~= base or base <= 0 or math.abs(base) == math.huge then
+		return 0.66
 	end
 	return PickaxeTiers.HIT_INTERVAL or 0.66
 end
@@ -773,7 +780,7 @@ end
 
 -- Pass 3 round 13: follow a rebuilt MineLifeRemotes folder and rebind Impact, CorePop and Pickup once.
 local function bindMineRemotes(folder)
-	-- Pass 43 round 03: a non-Instance folder must not be bound or read with :IsA.
+	-- Pass 44 round 03: a non-Instance folder must not be bound or read with :IsA.
 	if folder ~= nil and typeof(folder) ~= "Instance" then
 		return
 	end

@@ -1,4 +1,7 @@
-"""Pass 43 round 9: PhysicalMining.sibling refuses a non-string sibling name."""
+"""Pass 43 round 9: MiningService.takeCores refuses a non-Instance player.
+
+New in pass 43: a fresh guard in the pickaxe, mining or tool lane.
+"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -11,15 +14,18 @@ def code_only(text: str) -> str:
 
 
 class PickaxePass43Round09Test(unittest.TestCase):
-    def test_round_09(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/PhysicalMining.luau").read_text(encoding="utf-8"))
-        fn = code[code.index("local function sibling(name: string)"):code.index("local function part(parent, name, size, cf, color, material, extra)")]
-        guard = 'if type(name) ~= "string" then'
-        read = "script.Parent:FindFirstChild(name)"
-        self.assertIn(guard, fn)
-        self.assertIn(read, fn)
-        self.assertLess(fn.index(guard), fn.index(read))
-        self.assertIn("return nil", fn[fn.index(guard):fn.index(read)])
+    def test_round_09_guard(self) -> None:
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/MiningService.luau").read_text(encoding="utf-8"))
+        fn = code[code.index('function MiningService.takeCores(player, n)'):code.index('local state = {}')]
+        lines = [
+        'if typeof(player) ~= "Instance" then',
+        'return nil',
+        'local list = MiningService.cores(player)',
+        ]
+        for line in lines:
+            self.assertIn(line, fn)
+        for earlier, later in zip(lines, lines[1:]):
+            self.assertLess(fn.index(earlier), fn.index(later), earlier)
 
 
 if __name__ == "__main__":

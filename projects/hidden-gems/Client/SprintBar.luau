@@ -43,7 +43,8 @@ SprintBar.CONFIG = {
 }
 
 local CONFIG = SprintBar.CONFIG
-local MAX_SECONDS = SprintStamina.CONFIG.sprintSeconds
+local RAW_SECONDS = if type(SprintStamina.CONFIG) == "table" then SprintStamina.CONFIG.sprintSeconds else nil
+local MAX_SECONDS = if type(RAW_SECONDS) == "number" and RAW_SECONDS == RAW_SECONDS and RAW_SECONDS ~= math.huge and RAW_SECONDS ~= -math.huge and RAW_SECONDS > 0 then RAW_SECONDS else 8.0
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "HG_SprintBar"

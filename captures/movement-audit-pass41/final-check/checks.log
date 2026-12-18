@@ -1,0 +1,29 @@
+Pass 41 focused: Ran 40 tests in 2.784s OK
+Pass 39 focused (origin kept): Ran 40 tests OK
+Movement pass suite: Ran 1072 tests in 51.341s OK (skipped=141)
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2916 rows
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+Full suite on merged tree:
+FAIL: test_feed_mirrors_the_real_suite (test_count_mirror.CountMirror.test_feed_mirrors_the_real_suite)
+FAIL: test_readme_mirrors_the_real_suite (test_count_mirror.CountMirror.test_readme_mirrors_the_real_suite)
+FAIL: test_rush_pay_config_guard (test_map_pass26_round1.MapPass26Round1.test_rush_pay_config_guard)
+FAIL: test_tier_by_id_table_guard (test_map_pass26_round2.MapPass26Round2.test_tier_by_id_table_guard)
+FAIL: test_close_single_publish (test_map_pass26_round20.MapPass26Round20.test_close_single_publish)
+FAIL: test_paid_player_and_tier_guard (test_map_pass26_round3.MapPass26Round3.test_paid_player_and_tier_guard)
+FAIL: test_paid_pull_lock_and_cooldown_wrap_both_pull_paths (test_map_pass4_round6.MapPass4Round6.test_paid_pull_lock_and_cooldown_wrap_both_pull_paths)
+FAIL: test_bar_is_its_own_script_and_floats_at_plan_geometry (test_stamina.StaminaTest.test_bar_is_its_own_script_and_floats_at_plan_geometry)
+FAIL: test_viewport_width_and_height_are_finite (test_world_pass3_round19.TalkBoxViewportTest.test_viewport_width_and_height_are_finite)
+Ran 6142 tests in 126.438s
+FAILED (failures=9, skipped=1836)
+
+maintain.py --write: not run (suite not green)
+Studio Play frames: 0; TahaLaptop proof against clips 8865-8868 owed
+
+Second origin merge e47e1c6a (world pass 14, Landing): pass 41 OK; pass 39 OK; pass 37 OK; world pass 14 OK; movement suite Ran 1072 tests OK (skipped=141); BASELINE OK; ledger PLAY FRAME 0, PC ONLY 4, TEST ONLY 2936; QUEUE OK. Full suite not rerun after this merge.
+
+Pass 41 renumber: 8d46966d; third origin merge ac2813f9 (origin movement pass 40 round 1, MovePose numeric-string yaw guard kept with our input.speed guard).
+Pass 41 focused Ran 40 tests OK; origin pass 40 round 1 OK; pass 39 40 OK; movement suite Ran 1074 tests in 51.550s OK (skipped=141); BASELINE OK; ledger PLAY FRAME 0, PC ONLY 4, TEST ONLY 2936; QUEUE OK. Full suite not rerun after later merges.
+
+Fourth origin merge 65a2183b (pickaxe 43 close docs only): pass 41 40 OK; origin pass 40 round 1 OK; BASELINE OK; ledger PLAY FRAME 0, PC ONLY 4, TEST ONLY 2936; QUEUE OK.

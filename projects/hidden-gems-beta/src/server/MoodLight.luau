@@ -120,6 +120,9 @@ function MoodLight.tone(c: Color3): Color3
 	if typeof(c) ~= "Color3" then
 		return c
 	end
+	if c.R ~= c.R or c.G ~= c.G or c.B ~= c.B or math.abs(c.R) == math.huge or math.abs(c.G) == math.huge or math.abs(c.B) == math.huge then
+		return Color3.new(0, 0, 0)
+	end
 	local l = luma(c)
 	if l <= MoodLight.MAX_LUMA + MoodLight.LUMA_EPSILON or l <= 0 then
 		return c

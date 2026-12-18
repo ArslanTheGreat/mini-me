@@ -92,6 +92,10 @@ end
 
 -- The nearest point on a seam's surface to `at`.
 function Seams.faceOf(entry, at: Vector3): Vector3
+	-- Pass 43 round 19: a non-table entry must not be indexed for its box or point.
+	if type(entry) ~= "table" then
+		return if typeof(at) == "Vector3" then at else Vector3.zero
+	end
 	if entry.box and entry.size then
 		return Seams.closestOnBox(entry.box, entry.size, at)
 	end
@@ -125,6 +129,15 @@ end
 -- The nearest seam to a point, measured to the nearest point on its surface. Returns the model, that distance,
 -- the tier and the face point itself.
 function Seams.nearest(at: Vector3, maxDistance: number?): (Model?, number, string?, Vector3?)
+	-- Pass 43 round 18: a non-Vector3 point or non-number maxDistance must not feed the distance scan.
+	if typeof(at) ~= "Vector3" then
+		return nil, math.huge, "", nil
+	end
+	if maxDistance ~= nil then
+		if type(maxDistance) ~= "number" or maxDistance ~= maxDistance or maxDistance <= 0 or math.abs(maxDistance) == math.huge then
+			maxDistance = nil
+		end
+	end
 	local best, bestDistance, bestTier, bestFace = nil, maxDistance or math.huge, "", nil
 	for _, entry in ipairs(Seams.all()) do
 		if not entry.spent then

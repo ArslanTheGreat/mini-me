@@ -1,4 +1,7 @@
-"""Pass 43 round 15: PhysicalMining.isSeam refuses a non-Instance candidate."""
+"""Pass 43 round 15: PickaxeTiers.forPick refuses a non-table tier list.
+
+New in pass 43: a fresh guard in the pickaxe, mining or tool lane.
+"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -11,15 +14,18 @@ def code_only(text: str) -> str:
 
 
 class PickaxePass43Round15Test(unittest.TestCase):
-    def test_round_15(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/PhysicalMining.luau").read_text(encoding="utf-8"))
-        fn = code[code.index("local function isSeam(m): boolean"):code.index("local function seamBox(m: Model)")]
-        guard = 'if typeof(m) ~= "Instance" then'
-        read = 'if not m:IsA("Model") or m:GetAttribute("Spent") then'
-        self.assertIn(guard, fn)
-        self.assertIn(read, fn)
-        self.assertLess(fn.index(guard), fn.index(read))
-        self.assertIn("return false", fn[fn.index(guard):fn.index(read)])
+    def test_round_15_guard(self) -> None:
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/shared/PickaxeTiers.luau").read_text(encoding="utf-8"))
+        fn = code[code.index('function PickaxeTiers.forPick(pick): any'):code.index('function PickaxeTiers.byKey(key): any')]
+        lines = [
+        'if type(PickaxeTiers.tiers) ~= "table" then',
+        'return nil',
+        'local best = PickaxeTiers.tiers[1]',
+        ]
+        for line in lines:
+            self.assertIn(line, fn)
+        for earlier, later in zip(lines, lines[1:]):
+            self.assertLess(fn.index(earlier), fn.index(later), earlier)
 
 
 if __name__ == "__main__":

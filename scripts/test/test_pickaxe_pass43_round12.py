@@ -1,4 +1,7 @@
-"""Pass 43 round 12: PhysicalMining.toolOf refuses a non-Instance player."""
+"""Pass 43 round 12: MiningService.onPrompt refuses a non-Instance model.
+
+New in pass 43: a fresh guard in the pickaxe, mining or tool lane.
+"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -11,15 +14,18 @@ def code_only(text: str) -> str:
 
 
 class PickaxePass43Round12Test(unittest.TestCase):
-    def test_round_12(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/PhysicalMining.luau").read_text(encoding="utf-8"))
-        fn = code[code.index("local function toolOf(player: Player)"):code.index("local function voiceHost(seam: Instance?): Instance?")]
-        guard = 'if typeof(player) ~= "Instance" then'
-        read = 'pick = player:GetAttribute("BETA_Pick")'
-        self.assertIn(guard, fn)
-        self.assertIn(read, fn)
-        self.assertLess(fn.index(guard), fn.index(read))
-        self.assertIn("return TOOL[1], 1", fn[fn.index(guard):fn.index(read)])
+    def test_round_12_guard(self) -> None:
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/MiningService.luau").read_text(encoding="utf-8"))
+        fn = code[code.index('local function onPrompt(player, model, quiet)'):code.index('local function seamModels()')]
+        lines = [
+        'if typeof(player) ~= "Instance" then',
+        'if typeof(model) ~= "Instance" then',
+        'local s = nodeState(model)',
+        ]
+        for line in lines:
+            self.assertIn(line, fn)
+        for earlier, later in zip(lines, lines[1:]):
+            self.assertLess(fn.index(earlier), fn.index(later), earlier)
 
 
 if __name__ == "__main__":

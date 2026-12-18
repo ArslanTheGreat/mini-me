@@ -493,6 +493,10 @@ local function pickNow(): number
 	if type(rawPick) ~= "number" then
 		rawPick = 1
 	end
+	-- Pass 43 round 4: a NaN or infinite BETA_Pick must read as the first pick.
+	if rawPick ~= rawPick or math.abs(rawPick) == math.huge then
+		rawPick = 1
+	end
 	if rawPick == 1 then
 		return rawPick
 	end
@@ -710,7 +714,12 @@ local function sparks(at: Vector3, colour: Color3)
 		seconds = 0.38
 	end
 	local safeColour = if typeof(colour) == "Color3" then colour else profileNow().glow
-	local rawStage = state.character and (state.character:GetAttribute("HG_ImpactStage") or state.character:GetAttribute("HG_ComboStage")) or 1
+	-- Pass 43 round 5: a non-Instance state character must not be read for stage attributes.
+	local stageChar = state.character
+	if stageChar ~= nil and typeof(stageChar) ~= "Instance" then
+		stageChar = nil
+	end
+	local rawStage = stageChar and (stageChar:GetAttribute("HG_ImpactStage") or stageChar:GetAttribute("HG_ComboStage")) or 1
 	-- Pass 33 round 05: a non-number, non-string stage attribute must not be passed to tonumber.
 	if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
 		rawStage = 1
@@ -1118,7 +1127,7 @@ local function soundIdNow(): string
 end
 
 local function ensureHitSounds(root)
-	-- Pass 43 round 08: a non-Instance root must not be read or used as a Sound parent.
+	-- Pass 44 round 08: a non-Instance root must not be read or used as a Sound parent.
 	if root ~= nil and typeof(root) ~= "Instance" then
 		return {}
 	end

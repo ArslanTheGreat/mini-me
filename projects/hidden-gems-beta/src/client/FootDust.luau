@@ -412,7 +412,7 @@ local function playStep(hard: boolean): ()
 	stopStepSounds()
 	local token = state.soundToken
 	local pitches = if chosen == hardSound then CONFIG.hardPitch else CONFIG.soundPitch
-	local pitch = tonumber(state.pitch) or 1; if pitch ~= pitch or math.abs(pitch) == math.huge then pitch = 1 end; state.pitch = pitch % #pitches + 1
+	if type(state.pitch) ~= "number" and type(state.pitch) ~= "string" then state.pitch = 1 end; local pitch = tonumber(state.pitch) or 1; if pitch ~= pitch or math.abs(pitch) == math.huge then pitch = 1 end; state.pitch = pitch % #pitches + 1
 	state.pitch = math.floor(state.pitch)
 	chosen.PlaybackSpeed = pitches[state.pitch]
 	chosen.TimePosition = 0
@@ -875,7 +875,7 @@ local function step(dt: number): ()
 	local k = math.clamp((speed - CONFIG.walkSpeed) / (CONFIG.sprintSpeed - CONFIG.walkSpeed), 0, 1)
 	local frames = CONFIG.walk.frames + (CONFIG.sprint.frames - CONFIG.walk.frames) * k
 	local cycle = frames / CONFIG.fps
-	local prev = tonumber(state.phase) or 0; if prev ~= prev or math.abs(prev) == math.huge then prev = 0 end
+	if type(state.phase) ~= "number" and type(state.phase) ~= "string" then state.phase = 0 end; local prev = tonumber(state.phase) or 0; if prev ~= prev or math.abs(prev) == math.huge then prev = 0 end
 	local nextPhase = (prev + dt / cycle) % 1
 	state.phase = nextPhase
 	local rightHit, leftHit = contactFrames(prev, nextPhase)

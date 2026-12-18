@@ -184,10 +184,10 @@ end
 -- One frame. `input` is { moveX, moveZ, speed, sprint, heading }; heading is the camera-relative ANGLES
 -- row from the runner, and without it the world-axis directionOf row is the fallback for direct callers.
 function MovePose.step(state, input, dt: number)
-	if type(input) ~= "table" then input = {} end; input = input or {}; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end; if type(state) ~= "table" then return state end; if type(state.yaw) ~= "number" or state.yaw ~= state.yaw or math.abs(state.yaw) == math.huge then state.yaw = 0 end; if type(input.deferYaw) ~= "boolean" then input.deferYaw = false end; if type(input.deferRows) ~= "boolean" then input.deferRows = false end
-	local speed = tonumber(input.speed) or 0; if speed ~= speed or math.abs(speed) == math.huge or speed < 0 then speed = 0 end
+	if type(input) ~= "table" then input = {} end; input = input or {}; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end; if type(state) ~= "table" then return state end; if type(state.yaw) == "string" then state.yaw = tonumber(state.yaw) or 0 end; if type(state.yaw) ~= "number" or state.yaw ~= state.yaw or math.abs(state.yaw) == math.huge then state.yaw = 0 end; if type(input.deferYaw) ~= "boolean" then input.deferYaw = false end; if type(input.deferRows) ~= "boolean" then input.deferRows = false end
+	if type(input.speed) ~= "number" and type(input.speed) ~= "string" then input.speed = 0 end; local speed = tonumber(input.speed) or 0; if speed ~= speed or math.abs(speed) == math.huge or speed < 0 then speed = 0 end
 	local sprint = input.sprint == true
-	local mx, mz = tonumber(input.moveX) or 0, tonumber(input.moveZ) or 0; if mx ~= mx or math.abs(mx) == math.huge then mx = 0 end; if mz ~= mz or math.abs(mz) == math.huge then mz = 0 end; local moving = mx * mx + mz * mz > 0.0001
+	if type(input.moveX) ~= "number" and type(input.moveX) ~= "string" then input.moveX = 0 end; if type(input.moveZ) ~= "number" and type(input.moveZ) ~= "string" then input.moveZ = 0 end; local mx, mz = tonumber(input.moveX) or 0, tonumber(input.moveZ) or 0; if mx ~= mx or math.abs(mx) == math.huge then mx = 0 end; if mz ~= mz or math.abs(mz) == math.huge then mz = 0 end; local moving = mx * mx + mz * mz > 0.0001
 
 	-- 1. the facing: the body turns the short way toward the move, it does not snap
 	local name, yaw = MovePose.directionOf(input.moveX, input.moveZ)
@@ -480,7 +480,7 @@ end
 function MovePose.axisStep(right: number, forward: number, targetRight: number, targetForward: number, dt: number): (number, number)
 	if type(right) ~= "number" and type(right) ~= "string" then right = 0 end; if type(forward) ~= "number" and type(forward) ~= "string" then forward = 1 end; if type(targetRight) ~= "number" and type(targetRight) ~= "string" then targetRight = 0 end; if type(targetForward) ~= "number" and type(targetForward) ~= "string" then targetForward = 1 end; local r0 = tonumber(right) or 0; if r0 ~= r0 or math.abs(r0) == math.huge then r0 = 0 end
 	local f0 = tonumber(forward) or 1; if f0 ~= f0 or math.abs(f0) == math.huge then f0 = 1 end
-	local alpha = MovePose.alpha(tonumber(dt) or 0, MovePose.AXIS_EASE)
+	if type(dt) ~= "number" and type(dt) ~= "string" then dt = 0 end; local alpha = MovePose.alpha(tonumber(dt) or 0, MovePose.AXIS_EASE)
 	local targetR = tonumber(targetRight) or 0; if targetR ~= targetR or math.abs(targetR) == math.huge then targetR = 0 end
 	local targetF = tonumber(targetForward) or 1; if targetF ~= targetF or math.abs(targetF) == math.huge then targetF = 1 end
 	local r = r0 + (targetR - r0) * alpha

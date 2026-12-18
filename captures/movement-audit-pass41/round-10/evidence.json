@@ -1,0 +1,10 @@
+{
+ "pass": 41,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "f8bde01f1dca94111c4ec4dcd4bed5f68b2d8109",
+ "test": "scripts/test/test_movement_pass39_round10.py",
+ "fix": {
+  "FootDust.step phase": "step guards stored state.phase type before tonumber."
+ }
+}

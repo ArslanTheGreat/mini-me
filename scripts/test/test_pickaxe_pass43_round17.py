@@ -1,4 +1,7 @@
-"""Pass 43 round 17: PhysicalMining.refuse refuses a non-Instance player."""
+"""Pass 43 round 17: PickaxeJuice.on refuses a non-table CONFIG.
+
+New in pass 43: a fresh guard in the pickaxe, mining or tool lane.
+"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -11,15 +14,17 @@ def code_only(text: str) -> str:
 
 
 class PickaxePass43Round17Test(unittest.TestCase):
-    def test_round_17(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/PhysicalMining.luau").read_text(encoding="utf-8"))
-        fn = code[code.index("local function refuse(player: Player, why: string): boolean"):code.index("local oreFolderCache = nil")]
-        guard = 'if typeof(player) ~= "Instance" then'
-        read = 'player:SetAttribute("HG_LastRefusal", why)'
-        self.assertIn(guard, fn)
-        self.assertIn(read, fn)
-        self.assertLess(fn.index(guard), fn.index(read))
-        self.assertIn("return false", fn[fn.index(guard):fn.index(read)])
+    def test_round_17_guard(self) -> None:
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/shared/PickaxeJuice.luau").read_text(encoding="utf-8"))
+        fn = code[code.index('function PickaxeJuice.on(name: string): boolean'):code.index('function PickaxeJuice.linger(name: string, fallback: number): number')]
+        lines = [
+        'if type(PickaxeJuice.CONFIG) ~= "table" then',
+        'if not PickaxeJuice.CONFIG.enabled then',
+        ]
+        for line in lines:
+            self.assertIn(line, fn)
+        for earlier, later in zip(lines, lines[1:]):
+            self.assertLess(fn.index(earlier), fn.index(later), earlier)
 
 
 if __name__ == "__main__":

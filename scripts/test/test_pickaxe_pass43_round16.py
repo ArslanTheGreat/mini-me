@@ -1,4 +1,7 @@
-"""Pass 43 round 16: PhysicalMining.seamBox refuses a non-Instance seam."""
+"""Pass 43 round 16: PickaxeLadder.meshFor refuses a non-table OWNED_MESHES.
+
+New in pass 43: a fresh guard in the pickaxe, mining or tool lane.
+"""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -11,15 +14,19 @@ def code_only(text: str) -> str:
 
 
 class PickaxePass43Round16Test(unittest.TestCase):
-    def test_round_16(self) -> None:
-        code = code_only((ROOT / "projects/hidden-gems-beta/src/server/PhysicalMining.luau").read_text(encoding="utf-8"))
-        fn = code[code.index("local function seamBox(m: Model)"):code.index("local function nearestSeam(player: Player, dir: Vector3)")]
-        guard = 'if type(m) ~= "table" and typeof(m) ~= "Instance" then'
-        read = "for _, d in ipairs(m:GetDescendants()) do"
-        self.assertIn(guard, fn)
-        self.assertIn(read, fn)
-        self.assertLess(fn.index(guard), fn.index(read))
-        self.assertIn("return nil, nil", fn[fn.index(guard):fn.index(read)])
+    def test_round_16_guard(self) -> None:
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/shared/PickaxeLadder.luau").read_text(encoding="utf-8"))
+        fn = code[code.index('function PickaxeLadder.meshFor(key: string): number?'):code.index('function PickaxeLadder.metaFor(borrow: string)')]
+        lines = [
+        'local row = PickaxeLadder.byKey(key)',
+        'if type(PickaxeLadder.OWNED_MESHES) ~= "table" then',
+        'return nil',
+        'return row and PickaxeLadder.OWNED_MESHES[row.borrow] or nil',
+        ]
+        for line in lines:
+            self.assertIn(line, fn)
+        for earlier, later in zip(lines, lines[1:]):
+            self.assertLess(fn.index(earlier), fn.index(later), earlier)
 
 
 if __name__ == "__main__":
