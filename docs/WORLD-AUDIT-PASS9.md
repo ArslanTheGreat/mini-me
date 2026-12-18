@@ -55,3 +55,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round06.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: GearPanel girl stat finite guard; passes 1 to 8 never checked health, charge or dustPerHit for finiteness.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - GemkinPanel openPanel guards non-string answer.line
+
+- **Fault / gap:** GemkinPanel openPanel assigned answer.line with `or`, so a non-string line (number or table) reached note.Text and errored or coerced in the Gemkin panel.
+- **Fix:** openPanel now uses answer.line only when it is a string, otherwise the Gemkin count fallback, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round07.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: GemkinPanel answer.line type guard; round 5 of pass 1 only fixed upgrade note line, not openPanel.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

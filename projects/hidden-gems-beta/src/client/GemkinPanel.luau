@@ -303,7 +303,7 @@ local function openPanel(id)
 		return
 	end
 	draw(answer)
-	note.Text = answer.line or string.format("%d Gemkin in your bag", #gemkinRows(answer))
+	note.Text = type(answer.line) == "string" and answer.line or string.format("%d Gemkin in your bag", #gemkinRows(answer))
 end
 
 close.Activated:Connect(closePanel)
