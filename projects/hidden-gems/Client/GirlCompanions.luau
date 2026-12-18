@@ -191,6 +191,16 @@ local function makeCard(slot, girl)
 	backDropBase.BorderSizePixel = 0
 	backDropBase.ZIndex = 0
 	backDropBase.Parent = backDrop
+	local backDropTop = Instance.new("Frame")
+	backDropTop.Name = "Back drop top"
+	backDropTop.AnchorPoint = Vector2.new(0.5, 0.5)
+	backDropTop.Position = UDim2.fromScale(0.5, 0.06)
+	backDropTop.Size = UDim2.fromScale(0.82, 0.02)
+	backDropTop.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backDropTop.BackgroundTransparency = 0.8
+	backDropTop.BorderSizePixel = 0
+	backDropTop.ZIndex = 0
+	backDropTop.Parent = backDrop
 	local back = Instance.new("Frame")
 	back.Name = "Card back"
 	back.AnchorPoint = Vector2.new(0.5, 0.5)
