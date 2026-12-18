@@ -1,0 +1,6 @@
+FAIL on old source: scripts/test/test_movement_pass27_round01.py (1 failure, guard missing)
+then PASS: python3 -m unittest scripts.test.test_movement_pass27_round01 -> Ran 2 tests OK
+baseline.py verify -> BASELINE OK
+map copy byte-identical: shared/MovePose.luau
+fix commit: 9203709b
+TEST ONLY, 0 Studio Play frames

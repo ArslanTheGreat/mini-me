@@ -67,6 +67,10 @@ TEST ONLY, 0 done, 0 Studio Play frames, no save or publish.
 
 Round 02 test failed on old source and passes with the guard.
 TEST ONLY, 0 done, 0 Studio Play frames, no save or publish.
+**claim holds; movement audit pass 27 round 1: MovePose.tuckAt non-finite elapsed guard**
+
+MovePose.tuckAt refuses a non-number, NaN or infinite elapsed time and returns 0 tuck before the 0.20 s window compare; test failed first then passed.
+TEST ONLY, 0 Studio Play frames, no save, no publish; fix 3bd57e96.
 
 ### [2026-12-18 01:04] FROM: BUCK
 
