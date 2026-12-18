@@ -1,0 +1,10 @@
+{
+ "pass": 43,
+ "round": 2,
+ "kind": "TEST ONLY",
+ "commit": "44971f97aea9d6c5d23de74f53b939d0b8e4cd32",
+ "test": "scripts/test/test_movement_pass43_round02.py",
+ "fix": {
+  "Locomotion.watch Instance guard": "Locomotion.watch refuses a non-Instance character before WaitForChild"
+ }
+}

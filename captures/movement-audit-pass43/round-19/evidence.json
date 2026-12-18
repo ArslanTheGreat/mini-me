@@ -1,0 +1,10 @@
+{
+ "pass": 43,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "c18597ec892cc2fca84b1a3a6484e9b4b3619e1c",
+ "test": "scripts/test/test_movement_pass43_round19.py",
+ "fix": {
+  "SprintWind look components": "SprintWind.movementDirection guards look X and Z types before the magnitude check"
+ }
+}
