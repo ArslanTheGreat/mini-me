@@ -1,5 +1,11 @@
 ### [2026-12-18 03:51 CST] FROM: BUCK
 
+**claim holds; card look pass 17 round 13: dark back plate behind bond line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round13.py` failed first then passed; BETA fix: a dark Bond line plate 0.82 by 0.047 at 0.09, 0.887 with INK at 0.4 transparency, ZIndex 4 sits behind the bond label. Map copy matches; proof `captures/card-audit-pass17/round-13/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; bond track, fill, band, lip, label size and one TextScaled = true helper kept; no new shape.
+
+### [2026-12-18 03:51 CST] FROM: BUCK
+
 **claim holds; card look pass 17 round 12: dark core plate behind page facts (TEST ONLY)**
 
 Test `scripts/test/test_card_pass17_round12.py` failed first then passed; BETA fix: a dark Facts plate 0.84 by 0.10 at 0.08, 0.755 with INK at 0.4 transparency, ZIndex 4 sits behind the facts row. Map copy matches; proof `captures/card-audit-pass17/round-12/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; page stat strip, facts rule, lip, right line, 12 px facts and one TextScaled = true helper kept; no new shape.
