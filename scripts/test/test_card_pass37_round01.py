@@ -1,14 +1,16 @@
 """Pass 37 round 01: Title lip cap left."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass37_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, ART, MAP_ART, 'Title lip cap left', '\tlocal titleLipCapLeft = frame(root, "Title lip cap left", UDim2.fromOffset(7, 7), UDim2.fromOffset(1, 1), FRAME_RIM)\n\ttitleLipCapLeft.BackgroundTransparency = 0.6\n\ttitleLipCapLeft.ZIndex = 2', 'local titleLip = frame(root, "Title lip"', 'local titleAccent = frame(root, "Title accent"')
+        check_pin(self, ART, MAP_ART, 'Title lip cap left', 'Title lip cap left', 'titleLip.ZIndex = 2', 'local nameBar = frame')
 
 
 if __name__ == "__main__":

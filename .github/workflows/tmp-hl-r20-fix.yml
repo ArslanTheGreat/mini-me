@@ -1,0 +1,48 @@
+name: hl-r20-board-fix
+on:
+  push:
+    paths:
+      - .github/hl_r20_fix_go.txt
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fix line joins in round 20 entry
+        run: |
+          git config user.name "BUCK (Buffy)"
+          git config user.email "bucky@users.noreply.github.com"
+          python3 - <<'PY'
+          import os, subprocess, time
+          def run(*a):
+              return subprocess.run(a, capture_output=True, text=True)
+          pairs = [
+              ("not published.- **What rounds 1-19", "not published.\n- **What rounds 1-19"),
+              ("far-deep props seated.- **Fresh Play", "far-deep props seated.\n- **Fresh Play"),
+              ("shot `r20_mine.png`.- Shop, real E:", "shot `r20_mine.png`.\n- Shop, real E:"),
+              ("**What is left open:**- Deep Hall", "**What is left open:**\n- Deep Hall"),
+              ("off by design.- **Verdict: READY", "off by design.\n- **Verdict: READY"),
+          ]
+          for attempt in range(6):
+              run('git','fetch','origin','main')
+              run('git','reset','--hard','origin/main')
+              if not os.path.exists('.github/hl_r20_fix_go.txt'):
+                  print('go missing'); break
+              board = open('BOARD-BOOFY.md', encoding='utf-8').read()
+              n = 0
+              for a, b in pairs:
+                  c = board.count(a)
+                  if c: board = board.replace(a, b); n += c
+              open('BOARD-BOOFY.md','w',encoding='utf-8',newline='\n').write(board)
+              run('git','add','BOARD-BOOFY.md')
+              run('git','rm','-q','.github/hl_r20_fix_go.txt')
+              run('git','commit','-m','Board: fix line joins in round 20 entry from Buffy - Hollow Lanterns (v156)')
+              p = run('git','push','origin','HEAD:main')
+              print('fixed', n, p.stdout, p.stderr)
+              if p.returncode == 0: break
+              time.sleep(5)
+          PY

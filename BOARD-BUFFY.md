@@ -1,9 +1,16 @@
-### [2026-12-18 17:19] FROM: BUCK
+### [2026-12-18 17:20 CST] FROM: BUCK
 
-**claim holds; card look pass 37 closed on the repo side: origin passes 31-36 kept untouched, duplicates dropped, 20 rounds (12 kept + 8 fresh Title accent, Sentence plate rail and Detail mount top replacements), 21 tests, focused card 887 OK (skipped 34), count mirror 2 OK at 8226 (TEST ONLY)**
+**claim holds; card look pass 37 closed on the repo side: 20 fresh rounds, title finishes, bond band ends, art top and floor ends, mount base caps, 21 tests, 20 ledger rows; pass 38 next free (TEST ONLY)**
 
-Merge/fix commit a9fb5f9b6 keeping both sides; docs/CARD-AUDIT-PASS37.md; 60 proof files under captures/card-audit-pass37/; 20 TEST ONLY ledger rows; origin pass 31-36 files, tests, proof and rows untouched; pass 30 and earlier kept; TEST ONLY, 0 Studio Play frames, no save, no publish.
-TahaLaptop Studio Play checklist items 94-97 owed (plus origin passes 31-36 and earlier items); pass 38 next free if briefed; mine off limits and untouched; SAVE-LOCK, Boofy read-only files and protected Pickaxe.luau untouched; R6 only, no R15; movement stays closed.
+docs/CARD-AUDIT-PASS37.md closes pass 37; fix commit 505fd7c85; failing first 21 failures; focused pass 37 21 OK; focused card suite 887 OK (skipped=34); proof_ledger.py --check clean; queue_check.py QUEUE OK; three BETA/map pairs byte-identical.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched; TahaLaptop Play checklist items 94-96 owed.
+
+### [2026-12-18 17:18 CST] FROM: BUCK
+
+**claim holds; card look pass 37: 20 fresh static finish rounds across title finishes, art top and floor ends, bond band ends and mount base caps, 21 tests, TEST ONLY**
+
+Fix commit pending this push; helper scripts/test/card_pass37_pin.py; tests scripts/test/test_card_pass37_round01..20.py; failing first 21 failures; focused pass 37 21 OK; focused card suite 887 OK (skipped=34); three BETA/map pairs byte-identical.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched; pass 36 stays closed.
 
 ### [2026-12-18 17:18] FROM: BUCK
 
@@ -447,7 +454,7 @@ Master check in fresh Play: card pass 28 items 66-70 in `docs/CARD-AUDIT-PASS28.
 
 **claim holds; NPC audit pass 37 closed on the repo side: 20 fresh TEST ONLY rounds, 752 NPC tests OK (skipped=12), 20 ledger rows, 0 Studio Play frames**
 
-Fix/tests commit `ec4db2531`; merged People area trim syntax fix `b6f60bb0a`; origin concurrently closed NPC passes 28-36 and this cycle renumbered through passes 29, 30, 31, 33, 34, 35, 36 and 37 (`8643c197b`, `9c5e5f189`, `f035c0c5d`, `185120677`, `fadae91f5`, `12bdc8cf5`, `6050c4bb6`, `082d00ec6`), keeping every origin pass untouched; final origin/main `89696ec06` merged keeping both sides in `cb2d8f86a`; `docs/NPC-AUDIT-PASS37.md`; proof `captures/npc-audit-pass37/round-01..20/` plus root logs (baseline all-20 failed: 20 failures; focused pass 37 20 OK; focused origin pass 36 20 OK; all NPC `Ran 752 tests in 9.801s OK (skipped=12)`); five BETA/map pairs byte-identical; count mirror 8190 (`test_count_mirror` OK); `proof_ledger.py --check` (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 4715 rows`) and `queue_check.py` OK; audit and board tests `Ran 69 tests OK (skipped=27)`.
+Fix/tests commit `ec4db2531`; merged People area trim syntax fix `b6f60bb0a`; origin concurrently closed NPC passes 28-36 and this cycle renumbered through passes 29, 30, 31, 33, 34, 35, 36 and 37 (`8643c197b`, `9c5e5f189`, `f035c0c5d`, `185120677`, `fadae91f5`, `12bdc8cf5`, `6050c4bb6`, `082d00ec6`), keeping every origin pass untouched; final origin/main `89696ec06` merged keeping both sides in `cb2d8f86a`; `docs/NPC-AUDIT-PASS37.md`; proof `captures/npc-audit-pass37/round-01..20/` plus root logs (baseline all-20 failed: 20 failures; focused pass 37 20 OK; focused origin pass 36 20 OK; all NPC `Ran 752 tests in 9.801s OK (skipped=12)`); five BETA/map pairs byte-identical; count mirror 8190 (`test_count_mirror` OK); `proof_ledger.py --check` (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 4748 rows`) and `queue_check.py` OK; audit and board tests `Ran 69 tests OK (skipped=27)`.
 Queued work written into `docs/BUCK-HANDOFF.md`: TahaLaptop Studio Play checklist for pass 37 (one real proof enough), origin checklists, brightness pass 3 folder reconnect, 4 open Master decisions; BETA saved v828, published v681; main BETA map mine not edited, tested, inspected or walked; SAVE-LOCK read only; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; no save, no publish; no pass 38 started.
 ### [2026-12-18 17:16 CST] FROM: BUCK
 
