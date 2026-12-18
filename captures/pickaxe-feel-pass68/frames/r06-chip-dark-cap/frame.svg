@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R06 dark tier chip hint is capped so it stays a hint</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG firstSeamChipDarkCap 0.06; weakSpot caps darkHint with math.min after CONFIG.firstSeamChipDarkHint clamp 0.2 on dark tiers only.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">old clamp - up to 0.20 tier mix</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <rect x="120" y="62" width="94" height="84" rx="8" fill="#34333c" stroke="#565d6a"/>
+      <rect x="151.0" y="97.0" width="30" height="18" rx="3" fill="#9b8bd6" opacity="1.0" transform="rotate(20 166 106)"/>
+      <text x="30" y="164" fill="#ef7b7b" font-size="12">chip could drift far from weak spot palette</text>
+      <text x="12" y="218" fill="#9aa4b2">too much tier colour</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 68 - capped at 0.06</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <rect x="120" y="62" width="94" height="84" rx="8" fill="#34333c" stroke="#565d6a"/>
+      <rect x="151.0" y="97.0" width="30" height="18" rx="3" fill="#f4e8d6" opacity="0.94" transform="rotate(20 166 106)"/>
+      <rect x="151.0" y="97.0" width="30" height="18" rx="3" fill="#9b8bd6" opacity="0.05" transform="rotate(20 166 106)"/>
+      <text x="30" y="164" fill="#8fd694" font-size="12">default 5% mix, max 6%, dark tiers only</text>
+      <text x="30" y="186" fill="#ffd27a" font-size="12">obsidian and uranium only</text>
+      <text x="12" y="218" fill="#9aa4b2">hint stays a hint</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#9aa4b2" font-size="12">Cap clamp 0..0.2, default 0.06.</text>
+      <text x="18" y="86" fill="#9aa4b2" font-size="12">Runs inside isDarkTier() block only.</text>
+      <text x="18" y="108" fill="#9aa4b2" font-size="12">Six other tiers get no tier mix.</text>
+      <text x="18" y="130" fill="#9aa4b2" font-size="12">Warm edge runs before dark hint.</text>
+      <text x="18" y="152" fill="#9aa4b2" font-size="12">Weak spot hit-two hint unchanged.</text>
+      <text x="12" y="218" fill="#9aa4b2">dark hint stays hint</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: R06 dark tier chip hint is capped so it stays a hint</text>  </g>
+</svg>
