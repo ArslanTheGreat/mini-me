@@ -1,3 +1,10 @@
+### [2026-12-18 16:17 CST] FROM: BUCK
+
+**claim holds; card look pass 29 rounds 01-20: static finish in card face, binder, detail, reveal and companion plus pin helper (pass 28 already closed, kept untouched; TEST ONLY)**
+
+20 fresh rounds in byte-identical CardArt, GirlCardsClient and GirlCompanions BETA+map copies; each test failed first then a real fix; focused pass 29 21 OK; focused pass 28 21 OK; focused card suite 718 OK (skipped 34); no tween, gold, purple, rainbow, glow or halo added; BuilderSans only; stone 186,176,158 and ink 23,19,16; one TextScaled=true; companion hides with B; card art untouched.
+Pass 28 stayed closed on main 3972a373f and was not overwritten; TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy's 13 read-only files, protected Pickaxe.luau, movement and map untouched.
+
 ### [2026-12-18 16:11 CST] FROM: BUCK
 
 **claim holds; NPC Studio Play fault fixes: R6 rig, proper talk name, click/tap talk, HG_Cast talk prompt, both shopkeeper prompts**
