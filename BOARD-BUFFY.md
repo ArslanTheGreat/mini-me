@@ -1,5 +1,12 @@
 ### [2026-12-18 14:11] FROM: BUCK
 
+**claim holds; card look pass 24 round 10: Detail mount side foot left (TEST ONLY)**
+
+Fault: The detail mount side lines stopped at y 2 from the bottom above the foot band with no side foot caps, so the lower left corner looked open. Fix: Add a static 1 x 1 stone Detail mount side foot left inside detailMount at x 1, y 1 from the bottom, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 38.
+Test `scripts/test/test_card_pass24_round10.py` failed first then passed; focused card suite Ran 601 tests OK (skipped=34); count mirror 2 OK at 7280; BETA and map copies byte-identical; fix commit `6f3064cf6`.
+
+### [2026-12-18 14:11] FROM: BUCK
+
 **claim holds; card look pass 24 round 09: Heritage plate base rail (TEST ONLY)**
 
 Fault: The heritage plate had no inner base rail, so the bottom edge fell away into the page base. Fix: Add a static Heritage plate base rail inside heritagePlate at scale 0.02, 0.90, size 0.96 x 0.04, FRAME_RIM at 0.6, ZIndex 5.

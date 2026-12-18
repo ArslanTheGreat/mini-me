@@ -77,3 +77,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-09/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass24_round09.py` failed first, then passed; focused card suite `Ran 600 tests OK (skipped=34)`; count mirror 2 OK at 7279; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - Detail mount side foot left
+
+- **Fault / gap:** The detail mount side lines stopped at y 2 from the bottom above the foot band with no side foot caps, so the lower left corner looked open.
+- **Fix:** Add a static 1 x 1 stone Detail mount side foot left inside detailMount at x 1, y 1 from the bottom, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 38. Fix commit `6f3064cf6`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-10/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass24_round10.py` failed first, then passed; focused card suite `Ran 601 tests OK (skipped=34)`; count mirror 2 OK at 7280; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
