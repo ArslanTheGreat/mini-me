@@ -130,7 +130,9 @@ local function drawEdge()
 	for i = 2, #party do
 		local g = girlById(party[i])
 		if g then
-			table.insert(others, g)
+			if type(g.id) == "string" or (type(g.id) == "number" and g.id == g.id and g.id ~= math.huge and g.id ~= -math.huge) then
+				table.insert(others, g)
+			end
 		end
 	end
 	edge.Visible = #others > 0
