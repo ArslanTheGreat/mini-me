@@ -338,7 +338,11 @@ function People.build(cfg): Model?
 	end
 
 	for _, d in ipairs(model:GetDescendants()) do
-		if d:IsA("BasePart") then
+		-- Pass 17 round 1: guard the descendant IsA check inside pcall.
+		local okPart, isPart = pcall(function()
+			return d:IsA("BasePart")
+		end)
+		if okPart and isPart then
 			d.CanQuery = false
 			d.CanTouch = false
 		end
