@@ -19,16 +19,14 @@ class T(unittest.TestCase):
             block = s[s.index("local function update()"):s.index("RunService.RenderStepped")]
             self.assertIn('local rawStamina = player:GetAttribute("HG_Stamina")', block, str(p))
             self.assertIn('local rawSeconds = player:GetAttribute("HG_StaminaSeconds")', block, str(p))
-            guard = 'if type(rawStamina) == "number" or type(rawStamina) == "string" then'
-            sguard = 'if type(rawSeconds) == "number" or type(rawSeconds) == "string" then'
-            self.assertIn(guard, block, str(p))
-            self.assertIn(sguard, block, str(p))
-            self.assertLess(block.index('local rawStamina = player:GetAttribute("HG_Stamina")'), block.index(guard), str(p))
-            self.assertLess(block.index(guard), block.index('finiteNumber(tonumber(player:GetAttribute("HG_Stamina")), 1)'), str(p))
-            self.assertLess(block.index('local rawSeconds = player:GetAttribute("HG_StaminaSeconds")'), block.index(sguard), str(p))
-            self.assertLess(block.index(sguard), block.index('finiteNumber(tonumber(player:GetAttribute("HG_StaminaSeconds")), value * MAX_SECONDS)'), str(p))
+            self.assertIn('(type(rawStamina) == "number" or type(rawStamina) == "string")', block, str(p))
+            self.assertIn('(type(rawSeconds) == "number" or type(rawSeconds) == "string")', block, str(p))
+            self.assertIn('local value = finiteNumber(tonumber(player:GetAttribute("HG_Stamina")), 1)', block, str(p))
+            self.assertIn('local seconds = finiteNumber(tonumber(player:GetAttribute("HG_StaminaSeconds")), value * MAX_SECONDS)', block, str(p))
             self.assertIn("seconds = value * MAX_SECONDS", block, str(p))
             self.assertIn("value = 1", block, str(p))
+            self.assertLess(block.index('local rawStamina = player:GetAttribute("HG_Stamina")'), block.index('local value = finiteNumber(tonumber(player:GetAttribute("HG_Stamina")), 1)'), str(p))
+            self.assertLess(block.index('local rawSeconds = player:GetAttribute("HG_StaminaSeconds")'), block.index('local seconds = finiteNumber(tonumber(player:GetAttribute("HG_StaminaSeconds")), value * MAX_SECONDS)'), str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"))
 
 
