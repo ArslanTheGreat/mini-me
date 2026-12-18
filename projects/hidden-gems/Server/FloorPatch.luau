@@ -11,6 +11,9 @@ local function slab(cf, parent)
 	if typeof(cf) ~= "CFrame" or typeof(parent) ~= "Instance" then
 		return nil
 	end
+	if cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = "Patch floor"
 	p.Anchored = true

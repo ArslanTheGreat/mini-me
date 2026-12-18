@@ -853,14 +853,16 @@ local function shrine(x, z, top, parent)
 	for i = -1, 1 do
 		part("Candle", cf * CFrame.new(i * 0.7, 1.35, 0.3), Vector3.new(0.22, 0.7, 0.22), P.plaster, M.Concrete, g)
 		local flame = part("Candle flame", cf * CFrame.new(i * 0.7, 1.78, 0.3), Vector3.new(0.16, 0.24, 0.16), P.flame, M.Neon, g)
-		local light = Instance.new("PointLight")
-		light.Color = P.flame
-		light.Brightness = 0.9
-		light.Range = 8
-		light.Shadows = false
-		light.Parent = flame
-		flicker(flame, light, 0.9, 3.1, i * 2)
-		stats.lanterns += 1
+		if flame then
+			local light = Instance.new("PointLight")
+			light.Color = P.flame
+			light.Brightness = 0.9
+			light.Range = 8
+			light.Shadows = false
+			light.Parent = flame
+			flicker(flame, light, 0.9, 3.1, i * 2)
+			stats.lanterns += 1
+		end
 	end
 	part("Shrine cloth", cf * CFrame.new(0, 2.6, 0.1), Vector3.new(2.2, 0.5, 0.14), P.plaster, M.Fabric, g)
 	stats.props += 1
