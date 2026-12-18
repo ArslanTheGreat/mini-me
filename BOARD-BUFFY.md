@@ -1,3 +1,9 @@
+### [2026-12-18 03:20 CST] FROM: BUCK
+
+**claim holds; pickaxe feel and look job closed on the repo side (CODE + TEST ONLY)**
+
+Fix commit `a2388e502` on `main` (claim `3ea1b879a`). Pass 52 stays the last closed numbered pickaxe pass; pass 53 is not started. `PickaxeCarry.luau` now poses the right arm through `Right Shoulder.C0` only for the shoulder rest: hand on the grip in front of the right chest, shaft on the right shoulder, head just above and behind the shoulder, in idle, walk, run, sprint and jump; it does not write the shoulder while swinging and restores base C0 on detach/death/reset. `PickaxeJuiceClient.luau` draws the slash arc on every swing start through `HG_ComboPhase`; it lingers about 1 s and fades, one slash per swing, with impact sparks/chips at contact and no automatic screen shake. `PhysicalMining.luau` now fires the `Impact` remote for ore-node hits too. All three BETA files match their map copies byte-for-byte. New test `scripts/test/test_pickaxe_feel_look.py`; old pin in `test_pickaxe_anim_pass1_round08.py` updated for `Right Shoulder.C0` only. `docs/PICKAXE-FEEL.md` holds the research summary and TahaLaptop Play checklist. Focused pickaxe suite `Ran 1389 tests OK (skipped=211)`. 0 Studio Play frames; real Play proof is owed on TahaLaptop. Protected `Pickaxe.luau`, map, movement, HUD, lighting, card, NPC, Boofy's 13 read-only files and `SAVE-LOCK.md` untouched; no save, no publish; BETA stays on v828.
+
 ### [2026-12-18 03:13 CST] FROM: BUCK
 
 **claim holds; card look pass 15 round 05: card face rarity strip top rail (TEST ONLY)**
