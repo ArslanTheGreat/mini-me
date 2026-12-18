@@ -907,6 +907,9 @@ function CardArt.draw(parent, g, opts)
 	local textBoxRail = frame(root, "Text box rail", UDim2.fromOffset(7, 110), UDim2.fromOffset(2, 20), Color3.fromRGB(186, 176, 158))
 	textBoxRail.BackgroundTransparency = 0.5
 	textBoxRail.ZIndex = 4
+	local abilityRule = frame(root, "Ability rule bold", UDim2.fromOffset(10, 120), UDim2.fromOffset(76, 2), Color3.fromRGB(186, 176, 158))
+	abilityRule.BackgroundTransparency = 0.35
+	abilityRule.ZIndex = 5
 	local textRule = frame(root, "Text rule", UDim2.fromOffset(CardArt.TEXT_RULE.x, CardArt.TEXT_RULE.y),
 		UDim2.fromOffset(CardArt.TEXT_RULE.w, CardArt.TEXT_RULE.h), FRAME_INK)
 	textRule.ZIndex = 4
