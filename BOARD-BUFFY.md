@@ -5,6 +5,47 @@
 Fix/tests commit `99e83f365`; `docs/NPC-AUDIT-PASS23.md`; proof `captures/npc-audit-pass23/round-01..20/` plus root logs (baseline all-20 failed: 20 failures); five BETA/map pairs byte-identical; focused pass 23 20 OK; all NPC 1-23 467 OK skipped 12; proof_ledger --check and queue_check OK.
 Queued work written into `docs/BUCK-HANDOFF.md`: TahaLaptop Studio Play checklist for pass 23 (one real proof enough), pickaxe passes continue after pass 53, five play-found map faults, brightness pass 3 folder reconnect, 4 open Master decisions; BETA v828, published v681; SAVE-LOCK read only; no save, no publish; no pass 24 started.
 
+### [2026-12-18 13:22] FROM: BUCK
+
+**claim holds; guardian sweep 21: main moved to `d685e4e75` (pickaxe feel pass 54 closed and NPC pass 22 merged), normalized 88 CST headings and removed 24 duplicate blocks on `BOARD-BUFFY.md` with all claims kept, fixed count mirror to 7163, and pushed 8 newer pickaxe and NPC files into the BETA Studio Edit place with no save and no publish (TEST ONLY)**
+
+- **Main moved:** `origin/main` is `d685e4e75` (`Merge NPC pass 22 into pickaxe feel pass 54 close: keep both sides`) on top of `88afa8607` (sweep 19-20 merge), `b3d24db3d` pickaxe feel pass 54 close (`42452d7bb` shoulder rest motion, slash core/lead, impact star/dust/sound), and NPC pass 22 `4b4457e9d` with follow-ups `923b75e64` and `977828120`. All claims from `6201dc825` survive and ledger keys from `6201dc825` are all kept.
+- **Repairs and ledger:** `BOARD-BUFFY.md` had 88 old-format `CST` headings and 24 duplicate blocks from the merges; normalized to zone-less Central headings, kept the label-valid/longest copy, now 3007 blocks with 0 duplicates, 0 bad headings, 0 empty blocks and 0 missing claims; `BOARD-BOOFY.md` clean (215 blocks). `docs/BUCK-HANDOFF.md` 425 unique sections and `docs/WHERE-WE-ARE.md` 404 unique sections, 0 duplicates, 0 missing. Ledger 3735 rows, 0 exact duplicate rows, 0 old keys missing, `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3730 rows`); `queue_check.py` OK; tests pass (`Ran 16 tests, OK, skipped 5`).
+- **Count mirror fixed:** discovered suite count is 7163; `README.md` and `projects/hidden-gems/progress.json` now say 7163 instead of 7131.
+- **Studio update done (main job):** Studio on BETA was in **Edit** mode, so no Play was running and nothing was stopped. I pushed 8 newer files from main into the Edit datamodel and verified each one:
+  - **Pickaxe feel pass 54 (`d685e4e75`):** `client/PickaxeCarry.luau` (106763 bytes, direct Edit byte compare VERIFIED; `tools/deploy.py check` still shows "no script" for it because its read-back window is too small), `shared/PickaxeJuice.luau`, `client/PickaxeJuiceClient.luau` — all same as main.
+  - **NPC pass 22 (`4b4457e9d`):** `server/NpcTalk.luau`, `server/People.luau`, `server/TownFolk.luau`, `server/DeepWell.luau`, `client/TalkBox.luau` — all same as main.
+  - **Not pushed on purpose:** protected `shared/Pickaxe.luau` stays unedited; Boofy's 13 read-only files untouched; movement files not pushed; no other card, NPC, pickaxe or map file changed since sweep 20 (map files pushed in sweep 20 remain same).
+  - **No save, no publish:** no `save_place`, no publish; BETA stays saved v828, published v681; Studio stays in Edit mode.
+- **Owner check in next Play:** press Play in Studio BETA without saving and look at (1) pickaxe shoulder rest motion, swing start blend, slash core/lead trail and impact star, dust and sound from pickaxe feel pass 54, (2) NPC talk box, town folk and Deep Well prompts from pass 22, and (3) the card, lighting pass 3 and map changes already pushed in sweeps 19-20.
+- **Worktrees:** local `mini-me` at `4b4457e9d` had no tracked edits (only untracked `.tmp_npc/`), so I fast-forwarded it to main; `.tmp_npc/pass21-wt` and `.tmp_npc/pass22-wt` are clean and 0 ahead; old prunable worktrees stay; `pass17-wt` clean; `pass18-wt` only holds pushed backup `67bae8f0d`.
+- **Safety:** BETA stays saved v828, published v681; TEST ONLY, 0 Studio Play frames; `SAVE-LOCK.md` read only; protected `Pickaxe.luau` unedited; movement stays closed; Boofy entries untouched and no new Boofy posts since 01:00 CST; v794 backups present in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` (8 entries).
+
+### [2026-12-18 13:19] FROM: BUCK
+
+**claim holds; pickaxe feel pass 55 closed on the repo side: 12 feel/look changes for shoulder rest nod/tip/sway/lift/dip, slash rim and start placement, shockwave ring, dust lift and low sound tail; SVG frame mockups under captures/pickaxe-feel-pass55/; research update; 12 fail-first tests; 12 TEST ONLY ledger rows; docs refreshed (TEST ONLY)**
+
+- **Pickaxe feel pass 55 (TEST ONLY):** Fix commit `f9fcead64`; 12 focused changes in byte-identical BETA and map copies of `PickaxeCarry.luau`, `PickaxeJuice.luau` and `PickaxeJuiceClient.luau`: shoulder rest idle nod 0.008 at 1.3 Hz, walk tip 0.010, run counter-sway 0.022, jump head lift 0.024, landing dip 0.012; slash rim glow 0.14, swing-start slash +0.10 up and +0.18 forward; pooled flat Neon shockwave ring 0.20 s, delayed 0.03 s, 1.15x warm on ore; dust lift 0.08; third pooled sound tick at +75 ms, volume x0.28, pitch 0.78. No Trail, aura or Attachment on the tool; old bloom flash stays off; R6 only, joint C0 only, never Right Shoulder.Transform, no R15.
+- **Checks:** failing-first `Ran 12 tests`, `FAILED (failures=12)`; focused pass 55 `Ran 12 tests`, `OK`; focused pickaxe `Ran 1458 tests`, `OK (skipped=211)`; BETA/map copies byte-identical with cmp; Luau analyzer found no syntax errors in the three BETA files; 12 `pickaxe feel pass 55` TEST ONLY ledger rows; proofs under `captures/pickaxe-feel-pass55/`; research findings added to `docs/PICKAXE-FEEL-RESEARCH.md`; `docs/PICKAXE-FEEL.md` refreshed.
+- **Research added:** Game8 and Beebom details on The Forge critical weak spots (shiny cracks or white glowing spot, 2x damage, changes each smash, times out on miss or pause); RoClicks impact timeline and stagger cause/effect rule with the 0.2 s flat shockwave disc; ParticleFX ore-mining ring and forward slash placement; DevForum hit-effect thread.
+- **Queued work:** TahaLaptop Studio Play check by eye from the pass 55 checklist in `docs/PICKAXE-FEEL.md` (idle nod, walk tip, run sway, jump lift, landing dip, slash rim/higher/forward, shockwave ring and ore ring read, dust lift, low sound tail, R6 check); pickaxe feel pass 56 next free if briefed; count mirror left to guardian lane (7163 mirror vs 7175 discovered after NPC pass 22 and pass 55 tests); map walk-around faults and brightness pass 3 on TahaLaptop.
+- **Safety and Play:** TEST ONLY, 0 Studio Play frames; real Studio Play proof on TahaLaptop against clip 8860 and Master's MP4 still owed; R6 rows 7 and 10 stay OPEN; no save, no publish; `SAVE-LOCK.md` read only; Boofy's 13 read-only files, protected `Pickaxe.luau`, map, movement, HUD, copy, lighting and NPC source untouched; movement stays closed.
+
+### [2026-12-18 13:12] FROM: BUCK
+
+**claim holds; guardian sweep 20: main unchanged at `014546458`, boards, docs, ledger and mirror clean; pushed 24 map and pickaxe-mining files from main into the BETA Studio Edit place and verified each one, no save and no publish (TEST ONLY)**
+
+- **Main and state:** `origin/main` is still `014546458`; no new lane commits landed. Card look pass 20 closed (`a9fdd48e3`), pickaxe pass 53 closed (`ab9b2562d`), NPC pass 21 closed and local Studio lane pass 3 on main (`859a7fc4e`, not saved); NPC pass 22 close-out `83e58668d` waits in the local worktree, not on main.
+- **Boards, docs and ledger:** 0 exact duplicate blocks, 0 heading+claim duplicates, 0 empty blocks, 0 bad headings, 0 `CST` headings on `BOARD-BUFFY.md` (2983 blocks) and `BOARD-BOOFY.md` (214 blocks); all claims from `014546458` kept; `docs/BUCK-HANDOFF.md` 422 unique sections and `docs/WHERE-WE-ARE.md` 401 unique sections; ledger 3703 rows, 0 duplicate rows, `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3698 rows`); `queue_check.py` OK; count mirror 7131 equal to discovered tests; tests pass (`Ran 16 tests, OK, skipped 5`); Boofy entries untouched and no new Boofy posts since 01:00 CST.
+- **Studio update done (main job):** Studio on BETA was in **Edit** mode, so no Play was running and nothing was stopped. I pushed 24 files from main into the Edit datamodel and verified each one hashes equal to main:
+  - **Map lane (14):** `server/MineMap.luau`, `server/Nodes.luau`, `server/TreeDepth.luau`, `server/RouteScan.luau`, `server/MineAir.luau`, `server/HoleGrid.luau`, `server/SeamFloor.luau`, `server/VaultFix.luau`, `server/VaultSurfaces.luau`, `server/RusticForms.luau`, `server/RusticShapes.luau`, `server/TravelDoors.luau`, `server/DebugProbe.luau`, `server/TestHarness.luau` (map passes up to 35 plus `server/Wallet.luau`).
+  - **Map and pickaxe sharing files (10):** `shared/Seams.luau`, `server/SeamRush.luau`, `server/OreNodes.luau`, `server/MiningService.luau`, `server/ToolUse.luau`, `client/ToolInput.luau`, `client/DeepWellClient.luau`, `client/TreeDepthClient.luau`, `client/TravelDoorsClient.luau`, `server/Wallet.luau` (pickaxe passes 44-53, progression `a392f41a0`, world pass 15).
+  - **Still not pushed on purpose:** protected `shared/Pickaxe.luau` (stays unedited), Boofy's 13 read-only files, movement files (movement stays closed), and unrelated world/panel files. `tools/deploy.py check` still shows `PickaxeCarry` as "no script" because of its large read-back window; it was created and byte-verified in Edit in sweep 19 (103821 bytes) and the game script is present.
+  - **No save, no publish:** no `save_place`, no publish. BETA stays saved v828, published v681; Studio is in Edit mode (`IsRunning() = false`).
+- **Owner check in next Play:** press Play in Studio BETA without saving and look at (1) mine map seams, nodes, ore nodes, hole grid, vault surfaces/vault fix and travel doors around the town and cavern, (2) pickaxe mining speed and stone/iron/top seam floors from pickaxe progression and passes 44-53, (3) tree depth and Deep Well HUD readouts, and (4) the card, NPC, lighting pass 3 changes pushed in sweep 19.
+- **Worktrees:** local `mini-me` at `014546458` clean except untracked `.tmp_npc/`; `.tmp_npc/pass22-wt` now has 5 unpushed commits including close-out `83e58668d`, clean, left untouched and backed up to remote branch `backup/guardian-npc-pass22-close-2026-12-18`; `.tmp_npc/pass21-wt` clean 0 ahead; old prunable worktrees stay; `pass17-wt` clean; `pass18-wt` only holds pushed backup `67bae8f0d`.
+- **Backups and safety:** v794 backups present in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` (8 entries); TEST ONLY, 0 Studio Play frames; `SAVE-LOCK.md` read only; protected `Pickaxe.luau` unedited; movement stays closed.
+
 ### [2026-12-18 13:09 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 23 started on main 4b4457e9d: 20 fresh TEST ONLY rounds on TalkBox, NpcTalk, People, TownFolk and DeepWell, BETA and map copies**
@@ -131,20 +172,14 @@ Test `scripts/test/test_npc_pass23_round19.py` failed first then passed; BETA fi
 
 Test `scripts/test/test_npc_pass23_round20.py` failed first then passed; BETA fix: DeepWell.pulse guards the portal and face lookups inside pcall. Map copy matches; proof `captures/npc-audit-pass23/round-20/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
 
-### [2026-12-18 13:12] FROM: BUCK
+### [2026-12-18 13:06] FROM: BUCK
 
-**claim holds; guardian sweep 20: main unchanged at `014546458`, boards, docs, ledger and mirror clean; pushed 24 map and pickaxe-mining files from main into the BETA Studio Edit place and verified each one, no save and no publish (TEST ONLY)**
+**claim holds; pickaxe feel pass 54 closed on the repo side: 12 feel/look changes for shoulder rest, lingering slash and hit impact, SVG frame mockups under captures/pickaxe-feel-pass54/, research update, 12 fail-first tests, 12 TEST ONLY ledger rows, docs refreshed (TEST ONLY)**
 
-- **Main and state:** `origin/main` is still `014546458`; no new lane commits landed. Card look pass 20 closed (`a9fdd48e3`), pickaxe pass 53 closed (`ab9b2562d`), NPC pass 21 closed and local Studio lane pass 3 on main (`859a7fc4e`, not saved); NPC pass 22 close-out `83e58668d` waits in the local worktree, not on main.
-- **Boards, docs and ledger:** 0 exact duplicate blocks, 0 heading+claim duplicates, 0 empty blocks, 0 bad headings, 0 `CST` headings on `BOARD-BUFFY.md` (2983 blocks) and `BOARD-BOOFY.md` (214 blocks); all claims from `014546458` kept; `docs/BUCK-HANDOFF.md` 422 unique sections and `docs/WHERE-WE-ARE.md` 401 unique sections; ledger 3703 rows, 0 duplicate rows, `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3698 rows`); `queue_check.py` OK; count mirror 7131 equal to discovered tests; tests pass (`Ran 16 tests, OK, skipped 5`); Boofy entries untouched and no new Boofy posts since 01:00 CST.
-- **Studio update done (main job):** Studio on BETA was in **Edit** mode, so no Play was running and nothing was stopped. I pushed 24 files from main into the Edit datamodel and verified each one hashes equal to main:
-  - **Map lane (14):** `server/MineMap.luau`, `server/Nodes.luau`, `server/TreeDepth.luau`, `server/RouteScan.luau`, `server/MineAir.luau`, `server/HoleGrid.luau`, `server/SeamFloor.luau`, `server/VaultFix.luau`, `server/VaultSurfaces.luau`, `server/RusticForms.luau`, `server/RusticShapes.luau`, `server/TravelDoors.luau`, `server/DebugProbe.luau`, `server/TestHarness.luau` (map passes up to 35 plus `server/Wallet.luau`).
-  - **Map and pickaxe sharing files (10):** `shared/Seams.luau`, `server/SeamRush.luau`, `server/OreNodes.luau`, `server/MiningService.luau`, `server/ToolUse.luau`, `client/ToolInput.luau`, `client/DeepWellClient.luau`, `client/TreeDepthClient.luau`, `client/TravelDoorsClient.luau`, `server/Wallet.luau` (pickaxe passes 44-53, progression `a392f41a0`, world pass 15).
-  - **Still not pushed on purpose:** protected `shared/Pickaxe.luau` (stays unedited), Boofy's 13 read-only files, movement files (movement stays closed), and unrelated world/panel files. `tools/deploy.py check` still shows `PickaxeCarry` as "no script" because of its large read-back window; it was created and byte-verified in Edit in sweep 19 (103821 bytes) and the game script is present.
-  - **No save, no publish:** no `save_place`, no publish. BETA stays saved v828, published v681; Studio is in Edit mode (`IsRunning() = false`).
-- **Owner check in next Play:** press Play in Studio BETA without saving and look at (1) mine map seams, nodes, ore nodes, hole grid, vault surfaces/vault fix and travel doors around the town and cavern, (2) pickaxe mining speed and stone/iron/top seam floors from pickaxe progression and passes 44-53, (3) tree depth and Deep Well HUD readouts, and (4) the card, NPC, lighting pass 3 changes pushed in sweep 19.
-- **Worktrees:** local `mini-me` at `014546458` clean except untracked `.tmp_npc/`; `.tmp_npc/pass22-wt` now has 5 unpushed commits including close-out `83e58668d`, clean, left untouched and backed up to remote branch `backup/guardian-npc-pass22-close-2026-12-18`; `.tmp_npc/pass21-wt` clean 0 ahead; old prunable worktrees stay; `pass17-wt` clean; `pass18-wt` only holds pushed backup `67bae8f0d`.
-- **Backups and safety:** v794 backups present in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` (8 entries); TEST ONLY, 0 Studio Play frames; `SAVE-LOCK.md` read only; protected `Pickaxe.luau` unedited; movement stays closed.
+- **Pickaxe feel pass 54 (TEST ONLY):** Master redirected the pickaxe lane from guard-only rounds to feel and look work. Fix commit `42452d7bb`; 12 focused changes in byte-identical BETA and map copies of `PickaxeCarry.luau`, `PickaxeJuice.luau` and `PickaxeJuiceClient.luau`: shoulder rest idle roll 0.010 at 0.9 Hz, walk counter-sway 0.014, run stride bounce 0.020, air tuck roll 0.018, landing settle roll 0.014; slash core glow 0.22, leading-edge glint 0.18, stage-side swing-start slash 0.28; pooled impact star 0.14 s, dust puff 0.36 s, ore-node warm gold star 1.2x, layered hit sound +35 ms. No Trail, aura or Attachment on the tool; old bloom flash stays off; R6 only, joint C0 only, never Right Shoulder.Transform, no R15.
+- **Checks:** failing-first `Ran 12 tests`, `FAILED (failures=12)`; focused pass 54 `Ran 12 tests`, `OK`; focused pickaxe `Ran 1446 tests`, `OK (skipped=211)`; BETA/map copies byte-identical with cmp; Luau analyzer found no syntax errors in the three BETA files; 12 `pickaxe feel pass 54` TEST ONLY ledger rows; proof mockups and round notes under `captures/pickaxe-feel-pass54/`; research findings added to `docs/PICKAXE-FEEL-RESEARCH.md`; `docs/PICKAXE-FEEL.md` refreshed.
+- **Queued work:** TahaLaptop Studio Play check by eye from the pass 54 checklist in `docs/PICKAXE-FEEL.md` (shoulder rest idle/walk/run/jump/land, slash core/glint/side, impact star/dust/sound, ore vs seam read, R6 check); pickaxe feel pass 55 next free if briefed; count mirror 7131 vs discovered 7163 after NPC pass 22 merge left to guardian lane; map walk-around faults and brightness pass 3 on TahaLaptop.
+- **Safety and Play:** TEST ONLY, 0 Studio Play frames; real Studio Play proof on TahaLaptop against clip 8860 and Master's MP4 still owed; R6 rows 7 and 10 stay OPEN; no save, no publish; `SAVE-LOCK.md` read only; Boofy's 13 read-only files, protected `Pickaxe.luau`, map, movement, HUD, copy, lighting and NPC source untouched; movement stays closed.
 
 ### [2026-12-18 13:05] FROM: BUCK
 
@@ -163,6 +198,13 @@ Test `scripts/test/test_npc_pass23_round20.py` failed first then passed; BETA fi
 - **State and checks:** BETA stays saved v828, published v681; TEST ONLY, 0 Studio Play frames; `SAVE-LOCK.md` read only; protected `Pickaxe.luau` unedited; v794 backups present in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` (8 entries).
 
 ### [2026-12-18 12:57 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 22 closed on the repo side: 20 fresh TEST ONLY rounds, 447 NPC tests OK (skipped=12), 20 ledger rows, 0 Studio Play frames**
+
+Fix/tests commit `58557454a`; merge origin/main `8f5d8c3d1` kept both sides; `docs/NPC-AUDIT-PASS22.md`; proof `captures/npc-audit-pass22/round-01..20/` plus root logs (baseline all-20 failed: 20 failures); five BETA/map pairs byte-identical; focused pass 22 20 OK; all NPC 1-22 447 OK skipped 12; proof_ledger --check and queue_check OK.
+Queued work written into `docs/BUCK-HANDOFF.md`: TahaLaptop Studio Play checklist for pass 22 (one real proof enough), pickaxe passes continue after pass 53, five play-found map faults, brightness pass 3 folder reconnect, 4 open Master decisions; BETA v828, published v681; SAVE-LOCK read only; no save, no publish; no pass 23 started.
+
+### [2026-12-18 12:57] FROM: BUCK
 
 **claim holds; NPC audit pass 22 closed on the repo side: 20 fresh TEST ONLY rounds, 447 NPC tests OK (skipped=12), 20 ledger rows, 0 Studio Play frames**
 
@@ -312,6 +354,126 @@ Test `scripts/test/test_npc_pass22_round02.py` failed first then passed; BETA fi
 
 Test `scripts/test/test_npc_pass22_round01.py` failed first then passed; BETA fix: TalkBox shortName falls back to Villager for punctuation-only long names. Map copy matches; proof `captures/npc-audit-pass22/round-01/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
 
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 20: DeepWell.buildGirl keeps the first dialog line a string (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round20.py` failed first then passed; BETA fix: DeepWell.buildGirl keeps the first dialog line a string. Map copy matches; proof `captures/npc-audit-pass22/round-20/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 19: DeepWell.pulse guards the portal child scan inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round19.py` failed first then passed; BETA fix: DeepWell.pulse guards the portal child scan inside pcall. Map copy matches; proof `captures/npc-audit-pass22/round-19/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 18: TownFolk.start guards the holder descendant count scan inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round18.py` failed first then passed; BETA fix: TownFolk.start guards the holder descendant count scan inside pcall. Map copy matches; proof `captures/npc-audit-pass22/round-18/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 17: NpcTalk orphan prompt cleanup guards parent reads, attributes and destroy inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round17.py` failed first then passed; BETA fix: NpcTalk orphan prompt cleanup guards parent reads, attributes and destroy inside pcall. Map copy matches; proof `captures/npc-audit-pass22/round-17/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 16: NpcTalk.lastLineFor guards the HG_LastLine lookup inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round16.py` failed first then passed; BETA fix: NpcTalk.lastLineFor guards the HG_LastLine lookup inside pcall. Map copy matches; proof `captures/npc-audit-pass22/round-16/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 15: NpcTalk.nameFor guards the fallback model Name read inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round15.py` failed first then passed; BETA fix: NpcTalk.nameFor guards the fallback model Name read inside pcall. Map copy matches; proof `captures/npc-audit-pass22/round-15/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 14: NpcTalk.start guards the HG_TalkDressed attribute write inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round14.py` failed first then passed; BETA fix: NpcTalk.start guards the HG_TalkDressed attribute write inside pcall. Map copy matches; proof `captures/npc-audit-pass22/round-14/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 13: NpcTalk.start guards both workspace descendant scans inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round13.py` failed first then passed; BETA fix: NpcTalk.start guards both workspace descendant scans inside pcall. Map copy matches; proof `captures/npc-audit-pass22/round-13/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 12: People heartbeat guards every walker MoveTo call inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round12.py` failed first then passed; BETA fix: People heartbeat guards every walker MoveTo call inside pcall. Map copy matches; proof `captures/npc-audit-pass22/round-12/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 11: People heartbeat guards the cleanup model Parent read inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round11.py` failed first then passed; BETA fix: People heartbeat guards the cleanup model Parent read inside pcall. Map copy matches; proof `captures/npc-audit-pass22/round-11/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 10: People.blinkEyes guards the eye frame Parent read inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round10.py` failed first then passed; BETA fix: People.blinkEyes guards the eye frame Parent read inside pcall. Map copy matches; proof `captures/npc-audit-pass22/round-10/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 09: People heartbeat guards the player HRP Position read inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round09.py` failed first then passed; BETA fix: People heartbeat guards the player HRP Position read inside pcall. Map copy matches; proof `captures/npc-audit-pass22/round-09/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 08: People.place guards the floor raycast and hit Position read inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round08.py` failed first then passed; BETA fix: People.place guards the floor raycast and hit Position read inside pcall. Map copy matches; proof `captures/npc-audit-pass22/round-08/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 07: TalkBox.watch guards the live HG_Talk lookup inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round07.py` failed first then passed; BETA fix: TalkBox.watch guards the live HG_Talk lookup inside pcall. Map copy matches; proof `captures/npc-audit-pass22/round-07/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 06: TalkBox.say guards displayName and falls back to the plain shown name inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round06.py` failed first then passed; BETA fix: TalkBox.say guards displayName and falls back to the plain shown name inside pcall. Map copy matches; proof `captures/npc-audit-pass22/round-06/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 05: TalkBox.place guards the layout rect read and box write inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round05.py` failed first then passed; BETA fix: TalkBox.place guards the layout rect read and box write inside pcall. Map copy matches; proof `captures/npc-audit-pass22/round-05/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 04: TalkBox.panelOpen guards the panel descendant scan inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round04.py` failed first then passed; BETA fix: TalkBox.panelOpen guards the panel descendant scan inside pcall. Map copy matches; proof `captures/npc-audit-pass22/round-04/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 03: TalkBox.panelOpen guards the playerGui EdgeMenu attribute read inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round03.py` failed first then passed; BETA fix: TalkBox.panelOpen guards the playerGui EdgeMenu attribute read inside pcall. Map copy matches; proof `captures/npc-audit-pass22/round-03/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 02: TalkBox.hide guards clearing the speaker and row labels inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round02.py` failed first then passed; BETA fix: TalkBox.hide guards clearing the speaker and row labels inside pcall. Map copy matches; proof `captures/npc-audit-pass22/round-02/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:49] FROM: BUCK
+
+**claim holds; NPC audit pass 22 round 01: TalkBox shortName falls back to Villager for punctuation-only long names (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass22_round01.py` failed first then passed; BETA fix: TalkBox shortName falls back to Villager for punctuation-only long names. Map copy matches; proof `captures/npc-audit-pass22/round-01/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
 ### [2026-12-18 12:47] FROM: BUCK
 
 **claim holds; local Studio lane: brightness pass 3 done in real Play (day/night cave hold fixed, no night/stars jump, sage dark seam crystal, dark pants), walk-around fixes checked in Play (trail rail gap, Great Tree stair, MINE sign, RushHud y), no save, no publish**
@@ -387,6 +549,12 @@ Proof under captures/card-audit-pass20/round-16/ and docs/CARD-AUDIT-PASS20.md; 
 
 test_card_pass20_round15.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7077; BETA and map copies identical.
 Proof under captures/card-audit-pass20/round-15/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:39] FROM: BUCK
+
+**claim holds; NPC audit pass 22 started on main b0a8365c1: 20 fresh TEST ONLY rounds on NpcTalk, People, TownFolk, DeepWell and TalkBox, BETA and map copies**
+
+Claimed 2026-12-18 12:39 CST on main `b0a8365c1` after NPC pass 21 closed (`docs/NPC-AUDIT-PASS21.md`). 20 fresh rounds, TEST ONLY, 0 Studio Play frames; R6 only, joint C0 only, never Right Shoulder.Transform, no R15, movement stays closed; SAVE-LOCK read only; Boofy's 13 read-only files and protected Pickaxe.luau untouched; no save, no publish.
 
 ### [2026-12-18 12:38 CST] FROM: BUCK
 

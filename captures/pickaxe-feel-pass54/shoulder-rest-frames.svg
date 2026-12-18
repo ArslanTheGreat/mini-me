@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+  <rect width="1400" height="820" fill="#11151c"/>
+  <text x="32" y="42" fill="#f4ead8" font-family="Arial, sans-serif" font-size="26" font-weight="bold">Pickaxe feel pass 54 - shoulder rest frame mockups (TEST ONLY, 0 Studio Play frames)</text>
+  <text x="32" y="70" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="16">R6 only, joint C0 only, never Right Shoulder.Transform, no R15. Right hand holds the handle; shaft rests on the right shoulder top.</text>
+
+  <!-- panel 1 idle -->
+  <g transform="translate(32,96)">
+    <rect width="320" height="330" rx="10" fill="#1b2230" stroke="#39465a"/>
+    <text x="18" y="30" fill="#ffd99a" font-family="Arial, sans-serif" font-size="19" font-weight="bold">1. Idle - rest roll 0.010</text>
+    <text x="18" y="53" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="14">idle rest roll at 0.9 Hz keeps the head alive</text>
+    <!-- ground -->
+    <line x1="20" y1="286" x2="300" y2="286" stroke="#39465a" stroke-width="2"/>
+    <!-- torso -->
+    <rect x="122" y="152" width="76" height="86" rx="8" fill="#c8b28e" stroke="#f0dfc0" stroke-width="2"/>
+    <!-- head -->
+    <rect x="138" y="112" width="44" height="44" rx="6" fill="#e7c9a4" stroke="#f0dfc0" stroke-width="2"/>
+    <!-- legs -->
+    <rect x="128" y="238" width="26" height="48" rx="5" fill="#62738a"/>
+    <rect x="166" y="238" width="26" height="48" rx="5" fill="#62738a"/>
+    <!-- right arm straight forward at shoulder height -->
+    <rect x="194" y="166" width="56" height="24" rx="8" fill="#e7c9a4" stroke="#f0dfc0" stroke-width="2"/>
+    <!-- handle: grip in front/right of chest, shaft back over right shoulder -->
+    <line x1="236" y1="178" x2="176" y2="106" stroke="#a8794a" stroke-width="10" stroke-linecap="round"/>
+    <text x="242" y="182" fill="#ffd99a" font-family="Arial, sans-serif" font-size="12">hand</text>
+    <!-- pick head above and behind right shoulder -->
+    <path d="M156 100 Q178 72 214 86" stroke="#bfc7cc" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <!-- roll arrow -->
+    <path d="M146 74 Q170 56 194 72" stroke="#7fd4ff" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <text x="18" y="314" fill="#7fd4ff" font-family="Arial, sans-serif" font-size="13">side += sin(t * 0.9) * 0.010 * weight</text>
+  </g>
+
+  <!-- panel 2 walk -->
+  <g transform="translate(372,96)">
+    <rect width="320" height="330" rx="10" fill="#1b2230" stroke="#39465a"/>
+    <text x="18" y="30" fill="#ffd99a" font-family="Arial, sans-serif" font-size="19" font-weight="bold">2. Walk - counter-sway 0.014</text>
+    <text x="18" y="53" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="14">head sways opposite the step; shaft stays put</text>
+    <line x1="20" y1="286" x2="300" y2="286" stroke="#39465a" stroke-width="2"/>
+    <rect x="122" y="152" width="76" height="86" rx="8" fill="#c8b28e" stroke="#f0dfc0" stroke-width="2"/>
+    <rect x="138" y="112" width="44" height="44" rx="6" fill="#e7c9a4" stroke="#f0dfc0" stroke-width="2"/>
+    <rect x="118" y="238" width="26" height="52" rx="5" fill="#62738a" transform="rotate(-14 131 238)"/>
+    <rect x="176" y="238" width="26" height="52" rx="5" fill="#62738a" transform="rotate(14 189 238)"/>
+    <rect x="194" y="166" width="56" height="24" rx="8" fill="#e7c9a4" stroke="#f0dfc0" stroke-width="2"/>
+    <line x1="236" y1="178" x2="176" y2="106" stroke="#a8794a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M156 100 Q178 72 214 86" stroke="#bfc7cc" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M214 66 Q182 52 150 68" stroke="#7fd4ff" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <text x="18" y="314" fill="#7fd4ff" font-family="Arial, sans-serif" font-size="13">side -= sin(t*rate) * 0.014 * pace * weight</text>
+  </g>
+
+  <!-- panel 3 run -->
+  <g transform="translate(712,96)">
+    <rect width="320" height="330" rx="10" fill="#1b2230" stroke="#39465a"/>
+    <text x="18" y="30" fill="#ffd99a" font-family="Arial, sans-serif" font-size="19" font-weight="bold">3. Run - bounce 0.020</text>
+    <text x="18" y="53" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="14">pick bobs with the sprint stride, highest in flight</text>
+    <line x1="20" y1="286" x2="300" y2="286" stroke="#39465a" stroke-width="2"/>
+    <rect x="122" y="146" width="76" height="86" rx="8" fill="#c8b28e" stroke="#f0dfc0" stroke-width="2"/>
+    <rect x="138" y="106" width="44" height="44" rx="6" fill="#e7c9a4" stroke="#f0dfc0" stroke-width="2"/>
+    <rect x="112" y="232" width="26" height="56" rx="5" fill="#62738a" transform="rotate(-24 125 232)"/>
+    <rect x="182" y="232" width="26" height="56" rx="5" fill="#62738a" transform="rotate(24 195 232)"/>
+    <rect x="194" y="160" width="56" height="24" rx="8" fill="#e7c9a4" stroke="#f0dfc0" stroke-width="2"/>
+    <line x1="236" y1="172" x2="176" y2="100" stroke="#a8794a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M156 94 Q178 66 214 80" stroke="#bfc7cc" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M78 142 L78 108" stroke="#7fd4ff" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M78 164 L78 190" stroke="#7fd4ff" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="18" y="314" fill="#7fd4ff" font-family="Arial, sans-serif" font-size="13">lift += abs(sin(t*runRate)) * 0.020 * run * weight</text>
+  </g>
+
+  <!-- panel 4 jump + land -->
+  <g transform="translate(1052,96)">
+    <rect width="320" height="330" rx="10" fill="#1b2230" stroke="#39465a"/>
+    <text x="18" y="30" fill="#ffd99a" font-family="Arial, sans-serif" font-size="19" font-weight="bold">4. Jump + Land - 0.018 / 0.014</text>
+    <text x="18" y="53" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="14">air tucks the head clear; landing settles it back</text>
+    <line x1="20" y1="286" x2="300" y2="286" stroke="#39465a" stroke-width="2"/>
+    <!-- airborne character raised -->
+    <g transform="translate(0,-26)">
+      <rect x="122" y="152" width="76" height="86" rx="8" fill="#c8b28e" stroke="#f0dfc0" stroke-width="2"/>
+      <rect x="138" y="112" width="44" height="44" rx="6" fill="#e7c9a4" stroke="#f0dfc0" stroke-width="2"/>
+      <rect x="124" y="238" width="26" height="42" rx="5" fill="#62738a" transform="rotate(-18 137 238)"/>
+      <rect x="170" y="238" width="26" height="42" rx="5" fill="#62738a" transform="rotate(18 183 238)"/>
+      <rect x="194" y="166" width="56" height="24" rx="8" fill="#e7c9a4" stroke="#f0dfc0" stroke-width="2"/>
+      <line x1="236" y1="178" x2="176" y2="106" stroke="#a8794a" stroke-width="10" stroke-linecap="round"/>
+      <path d="M156 100 Q178 72 214 86" stroke="#bfc7cc" stroke-width="12" fill="none" stroke-linecap="round"/>
+    </g>
+    <path d="M78 162 L78 128" stroke="#7fd4ff" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M238 252 Q256 238 272 252" stroke="#ffd99a" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <text x="18" y="314" fill="#7fd4ff" font-family="Arial, sans-serif" font-size="13">air: side += air * 0.018 | land: sin(land*pi) * 0.014</text>
+  </g>
+
+  <text x="32" y="466" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="15">Motion changes are additive in PickaxeCarry.feelPose and never gate on movement state. The rest pose stays active while idle, walking, running, sprinting and jumping.</text>
+  <text x="32" y="492" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="15">Swing still owns the shoulder while HG_SwingFrameNow or HG_ComboPhase == "active"; carry skips the shoulder write then and blends back to the rest on HG_SwingDone.</text>
+
+  <!-- bottom strip: values -->
+  <rect x="32" y="520" width="1336" height="250" rx="10" fill="#1b2230" stroke="#39465a"/>
+  <text x="52" y="552" fill="#ffd99a" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Motion key table (code only, by eye)</text>
+  <text x="52" y="586" fill="#f4ead8" font-family="Arial, sans-serif" font-size="15">Idle rest roll      IDLE_REST_ROLL = 0.010   IDLE_REST_RATE = 0.9 Hz   side += sin(t*0.9) * 0.010 * weight * driftCut</text>
+  <text x="52" y="618" fill="#f4ead8" font-family="Arial, sans-serif" font-size="15">Walk counter-sway   WALK_REST_SWAY = 0.014   side -= sin(t*walkRate) * 0.014 * pace * weight</text>
+  <text x="52" y="650" fill="#f4ead8" font-family="Arial, sans-serif" font-size="15">Run stride bounce   RUN_REST_BOB = 0.020      lift += abs(sin(t*sprintRate)) * 0.020 * run * weight</text>
+  <text x="52" y="682" fill="#f4ead8" font-family="Arial, sans-serif" font-size="15">Air tuck roll       AIR_REST_ROLL = 0.018     side += air * 0.018 * weight</text>
+  <text x="52" y="714" fill="#f4ead8" font-family="Arial, sans-serif" font-size="15">Landing settle      LAND_REST_ROLL = 0.014    side += sin(land*pi) * 0.014 * weight</text>
+  <text x="52" y="748" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="14">All six values are guarded against malformed config entries and fall back to the shown defaults.</text>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7fd4ff"/>
+    </marker>
+  </defs>
+</svg>

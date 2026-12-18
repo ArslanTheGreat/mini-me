@@ -25,6 +25,8 @@ local PickaxeLadder = require(script.Parent:WaitForChild("PickaxeLadder"))
 local PickaxeJuice = {}
 
 PickaxeJuice.FEEL_PASS = 8
+PickaxeJuice.FEEL_PASS_54 = 54
+PickaxeJuice.FEEL_PASS_55 = 55
 
 PickaxeJuice.CONFIG = {
 	-- one switch for the whole pass: false and every effect below stops, with no other edit
@@ -110,6 +112,44 @@ PickaxeJuice.CONFIG = {
 	hitStreakWindow = 0.9,
 	hitStreakStep = 0.08,
 	hitStreakMax = 0.24,
+
+	-- Pickaxe feel pass 54: slash core and lead glint, stage-side swing slash, impact star/dust and layered sound.
+	slashCoreGlow = 0.22,
+	slashLeadGlow = 0.18,
+	swingSlashSide = 0.28,
+	impactStar = true,
+	impactStarSeconds = 0.14,
+	impactStarSize = 0.9,
+	impactStarWidth = 0.12,
+	impactStarColour = Color3.fromRGB(255, 246, 228),
+	dust = true,
+	dustCount = 4,
+	dustSeconds = 0.36,
+	dustSize = 0.22,
+	dustColour = Color3.fromRGB(150, 138, 122),
+	oreImpactStarScale = 1.2,
+	oreImpactStarWarm = 0.35,
+	soundLayer = true,
+	soundLayerDelay = 0.035,
+	soundLayerVolume = 0.55,
+	soundLayerPitch = 1.35,
+
+	-- Pickaxe feel pass 55: slash rim/start placement, shockwave ring, dust lift and low sound tail.
+	slashRimGlow = 0.14,
+	swingSlashLift = 0.10,
+	swingSlashForward = 0.18,
+	impactRing = true,
+	impactRingSeconds = 0.20,
+	impactRingSize = 1.5,
+	impactRingDelay = 0.03,
+	impactRingColour = Color3.fromRGB(255, 238, 196),
+	oreImpactRingScale = 1.15,
+	oreImpactRingWarm = 0.25,
+	dustLift = 0.08,
+	soundTail = true,
+	soundTailDelay = 0.075,
+	soundTailVolume = 0.28,
+	soundTailPitch = 0.78,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the

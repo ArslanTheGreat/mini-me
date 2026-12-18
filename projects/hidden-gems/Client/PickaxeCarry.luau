@@ -56,6 +56,20 @@ PickaxeCarry.SHOULDER_HEAD_DIR = Vector3.new(0, 0.55, 1.32).Unit
 PickaxeCarry.SHOULDER_PIVOT = Vector3.new(1, 0.5, 0)
 PickaxeCarry.SHOULDER_ARM_LENGTH = 1.4115
 PickaxeCarry.FEEL_PASS = 8
+PickaxeCarry.FEEL_PASS_54 = 54
+PickaxeCarry.IDLE_REST_ROLL = 0.010
+PickaxeCarry.IDLE_REST_RATE = 0.9
+PickaxeCarry.WALK_REST_SWAY = 0.014
+PickaxeCarry.RUN_REST_BOB = 0.020
+PickaxeCarry.AIR_REST_ROLL = 0.018
+PickaxeCarry.LAND_REST_ROLL = 0.014
+PickaxeCarry.FEEL_PASS_55 = 55
+PickaxeCarry.IDLE_REST_NOD = 0.008
+PickaxeCarry.IDLE_REST_NOD_RATE = 1.3
+PickaxeCarry.WALK_REST_TIP = 0.010
+PickaxeCarry.RUN_REST_SWAY = 0.022
+PickaxeCarry.AIR_REST_LIFT = 0.024
+PickaxeCarry.LAND_REST_DIP = 0.012
 PickaxeCarry.IDLE_BREATH = 0.012
 PickaxeCarry.IDLE_RATE = 1.8
 PickaxeCarry.WALK_SPEED = 2
@@ -1586,6 +1600,92 @@ local function feelPose(st, clock, weight)
 	local driftCut = math.clamp(1 - (pace + run) * idleDriftMoveCut, 0.2, 1)
 	side = side + idleDrift * carryWeight * driftCut
 	bend = bend + idleBend * carryWeight * driftCut
+	-- Pickaxe feel pass 54 round 01: idle shoulder rest rolls gently so the pick head stays alive.
+	if type(PickaxeCarry.IDLE_REST_ROLL) ~= "number" and type(PickaxeCarry.IDLE_REST_ROLL) ~= "string" then
+		PickaxeCarry.IDLE_REST_ROLL = nil
+	end
+	local idleRestRoll = tonumber(PickaxeCarry.IDLE_REST_ROLL) or 0.010
+	if not isFiniteNumber(idleRestRoll) or idleRestRoll < 0 then
+		idleRestRoll = 0.010
+	end
+	if type(PickaxeCarry.IDLE_REST_RATE) ~= "number" and type(PickaxeCarry.IDLE_REST_RATE) ~= "string" then
+		PickaxeCarry.IDLE_REST_RATE = nil
+	end
+	local idleRestRate = tonumber(PickaxeCarry.IDLE_REST_RATE) or 0.9
+	if not isFiniteNumber(idleRestRate) or idleRestRate <= 0 then
+		idleRestRate = 0.9
+	end
+	side = side + math.sin(t * idleRestRate) * idleRestRoll * carryWeight * driftCut
+	-- Pickaxe feel pass 55 round 01: idle shoulder rest nods with a slower offset harmonic.
+	if type(PickaxeCarry.IDLE_REST_NOD) ~= "number" and type(PickaxeCarry.IDLE_REST_NOD) ~= "string" then
+		PickaxeCarry.IDLE_REST_NOD = nil
+	end
+	local idleRestNod = tonumber(PickaxeCarry.IDLE_REST_NOD) or 0.008
+	if not isFiniteNumber(idleRestNod) or idleRestNod < 0 then
+		idleRestNod = 0.008
+	end
+	if type(PickaxeCarry.IDLE_REST_NOD_RATE) ~= "number" and type(PickaxeCarry.IDLE_REST_NOD_RATE) ~= "string" then
+		PickaxeCarry.IDLE_REST_NOD_RATE = nil
+	end
+	local idleRestNodRate = tonumber(PickaxeCarry.IDLE_REST_NOD_RATE) or 1.3
+	if not isFiniteNumber(idleRestNodRate) or idleRestNodRate <= 0 then
+		idleRestNodRate = 1.3
+	end
+	headLift = headLift + math.cos(t * idleRestNodRate) * idleRestNod * carryWeight * driftCut
+	-- Pickaxe feel pass 54 round 02: walk counter-sway holds the pick head on the shoulder.
+	if type(PickaxeCarry.WALK_REST_SWAY) ~= "number" and type(PickaxeCarry.WALK_REST_SWAY) ~= "string" then
+		PickaxeCarry.WALK_REST_SWAY = nil
+	end
+	local walkRestSway = tonumber(PickaxeCarry.WALK_REST_SWAY) or 0.014
+	if not isFiniteNumber(walkRestSway) or walkRestSway < 0 then
+		walkRestSway = 0.014
+	end
+	side = side - walkWave * walkRestSway * pace * carryWeight
+	-- Pickaxe feel pass 55 round 02: walking tips the pick head with each step.
+	if type(PickaxeCarry.WALK_REST_TIP) ~= "number" and type(PickaxeCarry.WALK_REST_TIP) ~= "string" then
+		PickaxeCarry.WALK_REST_TIP = nil
+	end
+	local walkRestTip = tonumber(PickaxeCarry.WALK_REST_TIP) or 0.010
+	if not isFiniteNumber(walkRestTip) or walkRestTip < 0 then
+		walkRestTip = 0.010
+	end
+	headLift = headLift + walkWave * walkRestTip * pace * carryWeight
+	-- Pickaxe feel pass 54 round 03: run stride bounces the shoulder rest.
+	if type(PickaxeCarry.RUN_REST_BOB) ~= "number" and type(PickaxeCarry.RUN_REST_BOB) ~= "string" then
+		PickaxeCarry.RUN_REST_BOB = nil
+	end
+	local runRestBob = tonumber(PickaxeCarry.RUN_REST_BOB) or 0.020
+	if not isFiniteNumber(runRestBob) or runRestBob < 0 then
+		runRestBob = 0.020
+	end
+	lift = lift + math.abs(sprintWave) * runRestBob * run * carryWeight
+	-- Pickaxe feel pass 55 round 03: running counter-sways the shoulder rest with the stride.
+	if type(PickaxeCarry.RUN_REST_SWAY) ~= "number" and type(PickaxeCarry.RUN_REST_SWAY) ~= "string" then
+		PickaxeCarry.RUN_REST_SWAY = nil
+	end
+	local runRestSway = tonumber(PickaxeCarry.RUN_REST_SWAY) or 0.022
+	if not isFiniteNumber(runRestSway) or runRestSway < 0 then
+		runRestSway = 0.022
+	end
+	side = side - sprintWave * runRestSway * run * carryWeight
+	-- Pickaxe feel pass 54 round 04: air tuck rolls the pick head clear of the shoulder.
+	if type(PickaxeCarry.AIR_REST_ROLL) ~= "number" and type(PickaxeCarry.AIR_REST_ROLL) ~= "string" then
+		PickaxeCarry.AIR_REST_ROLL = nil
+	end
+	local airRestRoll = tonumber(PickaxeCarry.AIR_REST_ROLL) or 0.018
+	if not isFiniteNumber(airRestRoll) or airRestRoll < 0 then
+		airRestRoll = 0.018
+	end
+	side = side + air * airRestRoll * carryWeight
+	-- Pickaxe feel pass 55 round 04: jumping lifts the pick head a touch so it clears the shoulder.
+	if type(PickaxeCarry.AIR_REST_LIFT) ~= "number" and type(PickaxeCarry.AIR_REST_LIFT) ~= "string" then
+		PickaxeCarry.AIR_REST_LIFT = nil
+	end
+	local airRestLift = tonumber(PickaxeCarry.AIR_REST_LIFT) or 0.024
+	if not isFiniteNumber(airRestLift) or airRestLift < 0 then
+		airRestLift = 0.024
+	end
+	headLift = headLift + air * airRestLift * carryWeight
 	side = side + strafeWave * strafeSway * carryWeight
 	lift = lift + math.abs(strafeWave) * strafeBob * carryWeight
 	-- Pass 38 round 06: a non-number, non-string AIR_STRAFE_CUT must not be passed to tonumber.
@@ -1777,6 +1877,24 @@ local function feelPose(st, clock, weight)
 		landStrafeSway = 0.012
 	end
 	side = side + land * strafe * landStrafeSway * carryWeight
+	-- Pickaxe feel pass 54 round 05: landing settles the pick head back onto the shoulder.
+	if type(PickaxeCarry.LAND_REST_ROLL) ~= "number" and type(PickaxeCarry.LAND_REST_ROLL) ~= "string" then
+		PickaxeCarry.LAND_REST_ROLL = nil
+	end
+	local landRestRoll = tonumber(PickaxeCarry.LAND_REST_ROLL) or 0.014
+	if not isFiniteNumber(landRestRoll) or landRestRoll < 0 then
+		landRestRoll = 0.014
+	end
+	side = side + math.sin(land * math.pi) * landRestRoll * carryWeight
+	-- Pickaxe feel pass 55 round 05: landing dips the shoulder rest before it settles.
+	if type(PickaxeCarry.LAND_REST_DIP) ~= "number" and type(PickaxeCarry.LAND_REST_DIP) ~= "string" then
+		PickaxeCarry.LAND_REST_DIP = nil
+	end
+	local landRestDip = tonumber(PickaxeCarry.LAND_REST_DIP) or 0.012
+	if not isFiniteNumber(landRestDip) or landRestDip < 0 then
+		landRestDip = 0.012
+	end
+	lift = lift - math.sin(land * math.pi) * landRestDip * carryWeight
 	local accelOut = accel
 	-- Pass 38 round 10: a non-number, non-string LAND_REBOUND must not be passed to tonumber.
 	if type(PickaxeCarry.LAND_REBOUND) ~= "number" and type(PickaxeCarry.LAND_REBOUND) ~= "string" then
@@ -2553,6 +2671,7 @@ end
 
 print("[Pick] carry ready: pickaxe slung over the right shoulder unless swinging")
 print("[Pick] carry feel pass 8 ready: run stop, sprint head, strafe run lean, turn run sway, landing head, air rise, air walk cut, landing strafe sway, stage return timings, return back cut")
+print("[Pick] carry feel pass 54 ready: shoulder rest idle roll, walk counter-sway, run bounce, jump tuck roll, landing settle roll")
 
 return PickaxeCarry
 
