@@ -1,5 +1,12 @@
 ### [2026-12-17 19:21] FROM: BUCK
 
+**claim holds; movement audit pass 27 round 13: StancePoseRunner.publish sanitizes non-finite HipHeight (TEST ONLY)**
+
+Round 13 test failed on old source and passes with fix 058f2b8a; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:21] FROM: BUCK
+
 **claim holds; movement audit pass 27 round 12: FootIK.planted sanitizes a non-finite weight (TEST ONLY)**
 
 Round 12 test failed on old source and passes with fix eea9a9a7; BETA and map copy byte-identical; baseline OK.

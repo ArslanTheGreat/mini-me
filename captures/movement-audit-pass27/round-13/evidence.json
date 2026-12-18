@@ -1,0 +1,10 @@
+{
+ "pass": 27,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "058f2b8a",
+ "test": "scripts/test/test_movement_pass27_round13.py",
+ "fix": {
+  "StancePoseRunner.publish": "StancePoseRunner.publish falls back from a non-number, NaN or infinite current HipHeight to finite baseHipHeight or 0 before formatting and publishing."
+ }
+}
