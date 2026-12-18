@@ -1,5 +1,12 @@
 ### [2026-12-18 14:10] FROM: BUCK
 
+**claim holds; card look pass 24 round 04: Text box top corner right (TEST ONLY)**
+
+Fault: The text box top line ended at x 86 while the right line sat at x 87, leaving a notch at the top right corner. Fix: Add a static 2 x 1 stone Text box top corner right at x 86, y 107, Color3.fromRGB(186, 176, 158) at 0.6, ZIndex 4.
+Test `scripts/test/test_card_pass24_round04.py` failed first then passed; focused card suite Ran 595 tests OK (skipped=34); count mirror 2 OK at 7274; BETA and map copies byte-identical; fix commit `008e44299`.
+
+### [2026-12-18 14:10] FROM: BUCK
+
 **claim holds; card look pass 24 round 03: Text box top corner left (TEST ONLY)**
 
 Fault: The text box top line started at x 10 while the side line sat at x 8, leaving a two pixel notch at the top left corner. Fix: Add a static 2 x 1 stone Text box top corner left at x 8, y 107, Color3.fromRGB(186, 176, 158) at 0.6, ZIndex 4.
