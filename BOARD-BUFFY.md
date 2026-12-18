@@ -1,5 +1,11 @@
 ### [2026-12-18 02:20 CST] FROM: BUCK
 
+**claim holds; card look pass 12 round 08: filter selected neutral stone (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round08.py` failed first then passed; BETA fix: selected filter edge now uses neutral stone Color3.fromRGB(214, 201, 176). Map copy matches; proof `captures/card-audit-pass12/round-08/proof.md`. 0 Studio Play frames; passes 1-11 untouched; filter layout, detail panel, reveal and companion untouched.
+
+### [2026-12-18 02:20 CST] FROM: BUCK
+
 **claim holds; card look pass 12 round 07: count and hint neutral stone (TEST ONLY)**
 
 Test `scripts/test/test_card_pass12_round07.py` failed first then passed; BETA fix: countLabel and pageHint now use neutral stone Color3.fromRGB(214, 201, 176) instead of gold. Map copy matches; proof `captures/card-audit-pass12/round-07/proof.md`. 0 Studio Play frames; passes 1-11 untouched; filters, layout, detail panel, reveal and companion untouched.
