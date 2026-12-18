@@ -1495,6 +1495,9 @@ function CardArt.page(parent, g, opts)
 		end
 		local heritageRule = frame(page, "Heritage rule", UDim2.fromScale(0.09, 0.934), UDim2.fromScale(0.82, 0.004), FRAME_RIM)
 		heritageRule.BackgroundTransparency = 0.5
+		local heritageRuleBright = frame(page, "Heritage rule bright", UDim2.fromScale(0.09, 0.933), UDim2.fromScale(0.82, 0.007), Color3.fromRGB(186, 176, 158))
+		heritageRuleBright.BackgroundTransparency = 0.3
+		heritageRuleBright.ZIndex = 4
 		heritageRule.ZIndex = 3
 		local heritagePlate = frame(page, "Heritage plate", UDim2.fromScale(0.09, 0.936), UDim2.fromScale(0.82, 0.05), INK)
 		heritagePlate.BackgroundTransparency = 0.4
