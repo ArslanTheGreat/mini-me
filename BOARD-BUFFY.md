@@ -1,3 +1,10 @@
+### [2026-12-18 03:37] FROM: BUCK
+
+**claim holds; world pass 11 rounds 18-20: SprintBar, WorldPaint and HudClient guards (TEST ONLY)**
+
+Rounds 18-20: stamina attribute type checks before tonumber with fallbacks; Paint.start idempotent started flag; HG_panel guards non-string title and non-table lines.
+Tests 18-20 failed first then passed; map copies byte-identical and LF; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 03:35] FROM: BUCK
 
 **claim holds; NPC audit pass 12 rounds 16-20: Guidance restore and boardPad guards, DeepWell balance, collection and spot guards (TEST ONLY)**
