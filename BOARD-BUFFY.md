@@ -1,3 +1,9 @@
+### [2026-12-18 05:39] FROM: BUCK
+
+**claim holds; NPC pass 18 rebased fix hashes d1b740583 and a8b8ad584 (TEST ONLY)**
+
+Proofs, ledger, pins, doc, queue and handoff now name the real rebased fix commits; focused pass 18 20 OK, NPC pass 1-18 367 OK.
+Rebased tree full suite 6323 tests with 6 failures (2 count mirror and 4 outside-lane pins reported not edited), 0 NPC failures; 0 Studio Play frames.
 ### [2026-12-18 05:37] FROM: BUCK
 
 **claim holds; pickaxe audit pass 45 round 1 landed (TEST ONLY)**
