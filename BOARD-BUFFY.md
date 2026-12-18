@@ -1,5 +1,12 @@
 ### [2026-12-18 14:35] FROM: BUCK
 
+**claim holds; card look pass 25 round 06: Description foot corner right (TEST ONLY)**
+
+Fault: The description box right line stopped at y 0.88 while the foot band started at y 0.94, leaving the bottom right corner open. Fix: Add a static Description foot corner right inside sentenceBox at scale 0.945, 0.88, size 0.015 x 0.06, FRAME_RIM at 0.7, ZIndex 2.
+Test `scripts/test/test_card_pass25_round06.py` failed first then passed; focused card suite Ran 618 tests OK (skipped=34); count mirror 2 OK at 7338; BETA and map copies byte-identical; fix commit `71626f93b`.
+
+### [2026-12-18 14:35] FROM: BUCK
+
 **claim holds; card look pass 25 round 05: Description foot corner left (TEST ONLY)**
 
 Fault: The description box side line stopped at y 0.88 while the foot band started at y 0.94, leaving the bottom left corner open. Fix: Add a static Description foot corner left inside sentenceBox at scale 0.04, 0.88, size 0.015 x 0.06, FRAME_RIM at 0.55, ZIndex 2.
