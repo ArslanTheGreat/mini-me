@@ -18,9 +18,9 @@ class NpcPass13Round02(unittest.TestCase):
         for path in (H.BETA / "server" / "People.luau", H.MAP / "Server" / "People.luau"):
             code = H.code_only(H.text(path))
             block = code[code.index("local function place"):code.index("local function untrack")]
-            self.assertIn("local sizeY = foot.Size and foot.Size.Y", block, path)
-            self.assertIn("if finite(sizeY) and finite(foot.Position.Y) then", block, path)
-            self.assertIn("local feetY = foot.Position.Y - sizeY / 2", block, path)
+            self.assertIn("local okFoot, sizeY, footY = pcall(function()", block, path)
+            self.assertIn("if okFoot and finite(sizeY) and finite(footY) then", block, path)
+            self.assertIn("local feetY = footY - sizeY / 2", block, path)
             self.assertNotIn("local feetY = foot.Position.Y - foot.Size.Y / 2", block, path)
 
 

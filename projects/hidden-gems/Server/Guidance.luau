@@ -245,7 +245,9 @@ local function snapshot(s): any
 		end
 	end
 	local daily = {}
-	for index, slot in ipairs(s.daily) do
+	-- Pass 15 round 10: a non-table daily list is treated as empty.
+	local dailyList = if type(s.daily) == "table" then s.daily else {}
+	for index, slot in ipairs(dailyList) do
 		-- Pass 14 round 20: a corrupt non-table daily slot is saved as a fresh blank slot.
 		if type(slot) == "table" then
 			daily[index] = { win = slot.win, have = slot.have, paid = slot.paid }
@@ -962,7 +964,11 @@ local function sweepCheck(player: Player)
 			return
 		end
 		for _, m in ipairs(nodes:GetChildren()) do
-			if m:IsA("Model") and m:GetAttribute("Cavern") then
+			-- Pass 15 round 19: guard fallback node IsA inside pcall.
+			local okM, isModel = pcall(function()
+				return m:IsA("Model")
+			end)
+			if okM and isModel and m:GetAttribute("Cavern") then
 				note(m)
 			end
 		end

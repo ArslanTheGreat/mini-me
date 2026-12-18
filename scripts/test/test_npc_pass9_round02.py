@@ -20,10 +20,12 @@ class NpcPass9Round02(unittest.TestCase):
             stand = code[code.index("function People.stand"):code.index("function People.sit")]
             sit = code[code.index("function People.sit"):code.index("local function waypointOk")]
             loop = code[code.index("function People.walkLoop"):code.index("local function animateIdle")]
-            self.assertIn('if not model or not model:IsA("Model") then', stand, path)
+            self.assertIn("local okModel, isModel = pcall(function()", stand, path)
+            self.assertIn("if not okModel or not isModel then", stand, path)
             self.assertIn('if not model or not model:IsA("Model") then', sit, path)
-            self.assertIn('if not model or not model:IsA("Model") then', loop, path)
-            self.assertLess(loop.index('if not model or not model:IsA("Model") then'),
+            self.assertIn("local okModel, isModel = pcall(function()", loop, path)
+            self.assertIn("if not okModel or not isModel then", loop, path)
+            self.assertLess(loop.index("if not okModel or not isModel then"),
                             loop.index("model:FindFirstChildOfClass"), path)
         spec = r"""
 want(People.stand(nil, CFrame.new(0, 3, 0)) == nil, "stand refuses a missing model")

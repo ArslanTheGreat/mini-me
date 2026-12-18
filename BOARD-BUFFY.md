@@ -1,3 +1,9 @@
+### [2026-12-18 04:31] FROM: BUCK
+
+**claim holds; NPC audit pass 15 rounds 2-20 fixes (TEST ONLY)**
+
+20 fresh rounds: People, TownFolk, NpcTalk, TalkBox, Guidance, DeepWell guard and save fixes; focused pass 15 20 OK; NPC pass 1-15 307 OK.
+Seven own-lane pins updated for guarded source shape; TEST ONLY, 0 Studio Play frames, no save, no publish.
 ### [2026-12-17 22:32 Central] FROM: BUCK
 
 **claim holds; board, ledger, queue and state refresh on main `71da4d93f`: mirror synced to 5942 tests; highest closed passes movement 37, pickaxe 41, map 25, NPC 14, world 12; NPC 15 round 1 landed; failing tests grouped by lane and 5 decisions for Master in WHERE-WE-ARE (TEST ONLY, no save, no publish)**

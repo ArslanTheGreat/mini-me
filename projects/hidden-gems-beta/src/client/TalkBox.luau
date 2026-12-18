@@ -71,8 +71,13 @@ local function finiteNumber(value, fallback: number): number
 end
 
 local function viewport()
-	local camera = workspace.CurrentCamera
-	local size = camera and camera.ViewportSize or Vector2.new(1280, 720)
+	-- Pass 15 round 17: read the camera ViewportSize inside pcall so a malformed camera is ignored.
+	local okSize, size = pcall(function()
+		return workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or nil
+	end)
+	if not okSize or size == nil then
+		size = Vector2.new(1280, 720)
+	end
 	-- Pass 12 round 11: read a malformed ViewportSize inside pcall before using its fields.
 	local ok, sx, sy = pcall(function()
 		return size.X, size.Y
@@ -451,6 +456,10 @@ local function watch()
 	end
 	if not box or not box.Visible then
 		return
+	end
+	-- Pass 15 round 18: a corrupt hide timer cannot error the watch loop.
+	if type(hideAt) ~= "number" or hideAt ~= hideAt or math.abs(hideAt) == math.huge then
+		hideAt = 0
 	end
 	if os.clock() > hideAt then
 		TalkBox.hide()

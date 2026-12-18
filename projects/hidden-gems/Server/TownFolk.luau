@@ -324,8 +324,14 @@ local function clearAt(x: number, y: number, z: number): boolean
 			return part:IsA("BasePart")
 		end)
 		if okPart and isPart then
-			local tr = part.Transparency
-			if part.CanCollide or type(tr) ~= "number" or tr ~= tr or math.abs(tr) == math.huge or tr < 1 then
+			-- Pass 15 round 12: read the part fields inside pcall so a malformed part fails closed.
+			local okFields, tr, collide = pcall(function()
+				return part.Transparency, part.CanCollide
+			end)
+			if not okFields then
+				return false
+			end
+			if collide or type(tr) ~= "number" or tr ~= tr or math.abs(tr) == math.huge or tr < 1 then
 				return false
 			end
 		end
@@ -337,7 +343,11 @@ local doors: { BasePart } = {}
 local function cacheDoors()
 	doors = {}
 	for _, d in ipairs(workspace:GetDescendants()) do
-		if d:IsA("BasePart") then
+		-- Pass 15 round 11: guard descendant IsA inside pcall so a malformed entry is skipped.
+		local okPart, isPart = pcall(function()
+			return d:IsA("BasePart")
+		end)
+		if okPart and isPart then
 			local label = string.lower(d.Name)
 			if string.find(label, "door", 1, true) then
 				table.insert(doors, d)
@@ -554,7 +564,8 @@ function TownFolk.start()
 		local x, z = cfg.x, cfg.z
 		local floorY = nil
 		local loopPath = nil
-		if cfg.loop then
+		-- Pass 15 round 13: only a table cfg.loop is iterated.
+		if type(cfg.loop) == "table" then
 			loopPath = {}
 			local partsText = {}
 			for _, wp in ipairs(cfg.loop) do

@@ -17,7 +17,7 @@ class NpcPass13Round05(unittest.TestCase):
     def test_loop_waypoint_guard(self) -> None:
         for path in (H.BETA / "server" / "TownFolk.luau", H.MAP / "Server" / "TownFolk.luau"):
             code = H.code_only(H.text(path))
-            block = code[code.index("if cfg.loop then"):code.index("if not loopPath or #loopPath < 2 then")]
+            block = code[code.index('if type(cfg.loop) == "table" then'):code.index("if not loopPath or #loopPath < 2 then")]
             self.assertIn("if not pathPointOk(wp) then", block, path)
             self.assertLess(block.index("if not pathPointOk(wp) then"), block.index("local y = floorAt(wp.X, wp.Z, 20)"), path)
             self.assertIn("loopPath = nil", block.split("if not pathPointOk(wp) then", 1)[1].split("local y = floorAt", 1)[0], path)
