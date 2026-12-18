@@ -26,7 +26,7 @@ class MovementPass25Round20Test(unittest.TestCase):
         start = m.index("local function stepSprint(dt)")
         end = m.index("local character = player.Character", start)
         fn = m[start:end]
-        self.assertEqual(2, fn.count("parkourJump = false"), fn)
+        self.assertEqual(3, fn.count("parkourJump = false"), fn)
         self.assertIn('player:SetAttribute("HG_SprintBurst", 0)', fn)
         first_return = fn.index("return")
         self.assertLess(fn.index("parkourJump = false"), first_return)

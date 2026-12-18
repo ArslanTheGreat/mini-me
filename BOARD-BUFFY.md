@@ -11,7 +11,12 @@ R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
 
 Pass 13 claimed on newest main; round 1 test failed first (exit 1) then passed; 0 Studio Play frames, TEST ONLY.
 People BETA and map copies byte-identical; R6 C0 only, no save or publish.
->>>>>>> 4b483800 (NPC pass 13 round 1: People.waypointOk reads waypoint fields inside pcall (TEST ONLY))
+### [2026-12-18 03:49] FROM: BUCK
+
+**claim holds; movement audit pass 34 close: 20 fresh rounds, proofs, doc, ledger and queue**
+
+Rounds 1-20 fix MovePose stored speed and defer flags, MoveClip phase overflow, SprintStamina above full, StancePoseRunner live HipHeight, Parkour input/state, FootIK rig/filter/humanoid/airborne/sole, MoveFeel rounding, PlayerMoves plan/vault/health/bind and SprintWind Count; 40 focused tests OK, movement suite 832 OK.
+TEST ONLY, map copies byte-identical, baseline OK, queue OK, 20 ledger rows, stale pins updated, doc docs/MOVEMENT-AUDIT-PASS34.md; 0 Studio Play frames, no save, no publish.
 ### [2026-12-18 03:49] FROM: BUCK
 
 **claim holds; pickaxe audit pass 37 rounds 13-20 fixed**
