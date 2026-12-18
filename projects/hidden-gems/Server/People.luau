@@ -235,6 +235,65 @@ local function faceOn(head: BasePart, accent: Color3, browColour: Color3, style:
 	end)
 end
 
+local R6_BODY_PARTS = { "Head", "Torso", "Left Arm", "Right Arm", "Left Leg", "Right Leg" }
+local EXTRA_RIG_PARTS = {
+	"UpperTorso", "LowerTorso", "LeftUpperArm", "LeftLowerArm", "Left Hand",
+	"RightUpperArm", "RightLowerArm", "Right Hand", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot",
+	"RightUpperLeg", "RightLowerLeg", "RightFoot",
+}
+
+-- Fault 1 (Studio Play): the owner wants the classic seven-part blocky R6 body. Reject a rig that
+-- the platform created as R15 or that carries extra R15/LEGO-hand parts, so People.build never
+-- accepts it and hands an R15 townsperson to the player.
+local function r6RigOk(model, humanoid): boolean
+	if not model or not humanoid then
+		return false
+	end
+	local okRig, rig = pcall(function()
+		return humanoid.RigType
+	end)
+	if okRig and rig ~= nil and rig ~= Enum.HumanoidRigType.R6 then
+		return false
+	end
+	local okParts, parts = pcall(function()
+		return model:GetDescendants()
+	end)
+	if not okParts or type(parts) ~= "table" then
+		return false
+	end
+	local baseParts = 0
+	for _, d in ipairs(parts) do
+		local okPart, isPart = pcall(function()
+			return d:IsA("BasePart")
+		end)
+		if okPart and isPart then
+			baseParts += 1
+			local okName, name = pcall(function()
+				return d.Name
+			end)
+			if okName then
+				for _, bad in ipairs(EXTRA_RIG_PARTS) do
+					if name == bad then
+						return false
+					end
+				end
+			end
+		end
+	end
+	for _, name in ipairs(R6_BODY_PARTS) do
+		local okFind, part = pcall(function()
+			return model:FindFirstChild(name)
+		end)
+		local okPart, isPart = pcall(function()
+			return part:IsA("BasePart")
+		end)
+		if not okFind or not okPart or not isPart then
+			return false
+		end
+	end
+	return baseParts == 7
+end
+
 -- cfg: id, name, role, skin, shirt, trousers, accent, shirtId, pantsId, lines { }
 function People.build(cfg): Model?
 	if type(cfg) ~= "table" or type(cfg.id) ~= "string" then
@@ -318,16 +377,55 @@ function People.build(cfg): Model?
 		return model:IsA("Model")
 	end)
 	local okHuman = false
+	local okR6 = false
 	if okModel and isModel then
 		local okCall, human = pcall(function()
 			return model:FindFirstChildOfClass("Humanoid")
 		end)
 		okHuman = okCall and human ~= nil
+		if okHuman then
+			okR6 = r6RigOk(model, human)
+		end
 	end
 	if not ok or not okModel or not isModel or not okHuman then
 		warn("[People] R6 rig failed for " .. tostring(idText) .. ": " .. tostring(model))
 		desc:Destroy()
 		return nil
+	end
+	if not okR6 then
+		-- Fault 1 (Studio Play): rebuild once from the same clean R6 description; keep only a
+		-- seven-part R6 body and reject anything else.
+		pcall(function()
+			model:Destroy()
+		end)
+		local okRetry, retry = pcall(function()
+			return Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)
+		end)
+		model = if okRetry then retry else nil
+		okR6 = false
+		local okRetryModel, isRetryModel = pcall(function()
+			return model:IsA("Model")
+		end)
+		local okRetryHuman = false
+		if okRetry and okRetryModel and isRetryModel then
+			local okCall, human = pcall(function()
+				return model:FindFirstChildOfClass("Humanoid")
+			end)
+			okRetryHuman = okCall and human ~= nil
+			if okRetryHuman then
+				okR6 = r6RigOk(model, human)
+			end
+		end
+		if not okRetry or not okRetryModel or not isRetryModel or not okRetryHuman or not okR6 then
+			warn("[People] R6 rig failed for " .. tostring(idText) .. ": " .. tostring(model))
+			pcall(function()
+				if model then
+					model:Destroy()
+				end
+			end)
+			desc:Destroy()
+			return nil
+		end
 	end
 	desc:Destroy()
 

@@ -1111,7 +1111,8 @@ local function attach(inst: Instance?, label: string)
 		prompt.HoldDuration = 0
 		prompt.RequiresLineOfSight = false
 		prompt.MaxActivationDistance = 9
-		prompt.Priority = 10
+		pcall(function() prompt.Priority = 10 end)
+		pcall(function() prompt.Exclusivity = Enum.ProximityPromptExclusivity.OnePerButton end)
 		prompt.KeyboardKeyCode = Enum.KeyCode.G
 		prompt.Enabled = false
 		if not wired[prompt] then
@@ -1134,7 +1135,10 @@ local function attach(inst: Instance?, label: string)
 	prompt.RequiresLineOfSight = false
 	prompt.KeyboardKeyCode = Enum.KeyCode.G
 	prompt.Enabled = false
-	prompt.Priority = 10
+	pcall(function() prompt.Priority = 10 end)
+	-- Fault 5 (Studio Play): the shopkeeper quest prompt hid the talk prompt. OnePerButton shows
+	-- both prompts for different keys (G for the quest, E for talk).
+	pcall(function() prompt.Exclusivity = Enum.ProximityPromptExclusivity.OnePerButton end)
 	prompt.Parent = inst
 	wired[prompt] = true
 	prompt.Triggered:Connect(function(player)

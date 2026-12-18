@@ -385,6 +385,9 @@ end
 local function abilityParts(g)
 	local raw = type(g.ability) == "string" and g.ability or ""
 	local full = string.gsub(raw, "%c+", " ")
+	if raw ~= "" and string.find(full, "%S") == nil then
+		full = "?"
+	end
 	local head, rest = string.match(full, "^([^:]+):%s*(.+)$")
 	if head and rest and string.find(head, "%S") then
 		return head, rest
@@ -1459,6 +1462,12 @@ function CardArt.page(parent, g, opts)
 	local pageTitleCornerRight = frame(page, "Page title corner right", UDim2.fromScale(0.934, 0.16), UDim2.fromScale(0.004, 0.004), FRAME_RIM)
 	pageTitleCornerRight.BackgroundTransparency = 0.6
 	pageTitleCornerRight.ZIndex = 2
+	local pageTitleTopCornerRight = frame(page, "Page title top corner right", UDim2.fromScale(0.934, 0.04), UDim2.fromScale(0.006, 0.01), FRAME_RIM)
+	pageTitleTopCornerRight.BackgroundTransparency = 0.6
+	pageTitleTopCornerRight.ZIndex = 2
+	local pageTitleTopCornerLeft = frame(page, "Page title top corner left", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.006, 0.01), FRAME_RIM)
+	pageTitleTopCornerLeft.BackgroundTransparency = 0.6
+	pageTitleTopCornerLeft.ZIndex = 2
 	local pageDivider = frame(page, "Page divider", UDim2.fromScale(0.06, 0.178), UDim2.fromScale(0.88, 0.004), FRAME_RIM)
 	pageDivider.BackgroundTransparency = 0.45
 	pageDivider.ZIndex = 2
@@ -1700,6 +1709,18 @@ function CardArt.page(parent, g, opts)
 	local factsPlateRailRight = frame(factsPlate, "Facts plate rail right", UDim2.fromScale(0.96, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
 	factsPlateRailRight.BackgroundTransparency = 0.6
 	factsPlateRailRight.ZIndex = 5
+	local factsPlateCornerBottomRight = frame(factsPlate, "Facts plate corner bottom right", UDim2.fromScale(0.96, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	factsPlateCornerBottomRight.BackgroundTransparency = 0.6
+	factsPlateCornerBottomRight.ZIndex = 5
+	local factsPlateCornerBottomLeft = frame(factsPlate, "Facts plate corner bottom left", UDim2.fromScale(0.02, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	factsPlateCornerBottomLeft.BackgroundTransparency = 0.6
+	factsPlateCornerBottomLeft.ZIndex = 5
+	local factsPlateCornerTopRight = frame(factsPlate, "Facts plate corner top right", UDim2.fromScale(0.96, 0.10), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	factsPlateCornerTopRight.BackgroundTransparency = 0.6
+	factsPlateCornerTopRight.ZIndex = 5
+	local factsPlateCornerTopLeft = frame(factsPlate, "Facts plate corner top left", UDim2.fromScale(0.02, 0.10), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	factsPlateCornerTopLeft.BackgroundTransparency = 0.6
+	factsPlateCornerTopLeft.ZIndex = 5
 	if type(g.family) ~= "string" or type(g.role) ~= "string" or type(g.rarity) ~= "string" then
 		local safeFactsRow = {}
 		for key, value in pairs(g) do
@@ -1765,6 +1786,12 @@ function CardArt.page(parent, g, opts)
 	local bondTrackCornerRight = frame(bondTrack, "Bond track corner right", UDim2.fromScale(0.96, 0.16), UDim2.fromScale(0.02, 0.02), FRAME_RIM)
 	bondTrackCornerRight.BackgroundTransparency = 0.6
 	bondTrackCornerRight.ZIndex = 4
+	local bondTrackCornerBottomRight = frame(bondTrack, "Bond track corner bottom right", UDim2.fromScale(0.96, 0.80), UDim2.fromScale(0.02, 0.02), FRAME_RIM)
+	bondTrackCornerBottomRight.BackgroundTransparency = 0.6
+	bondTrackCornerBottomRight.ZIndex = 4
+	local bondTrackCornerBottomLeft = frame(bondTrack, "Bond track corner bottom left", UDim2.fromScale(0.02, 0.80), UDim2.fromScale(0.02, 0.02), FRAME_RIM)
+	bondTrackCornerBottomLeft.BackgroundTransparency = 0.6
+	bondTrackCornerBottomLeft.ZIndex = 4
 	local bondTrackBase = frame(bondTrack, "Bond track base", UDim2.fromScale(0.02, 0.78), UDim2.fromScale(0.96, 0.1), FRAME_INK)
 	bondTrackBase.BackgroundTransparency = 0.55
 	bondTrackBase.ZIndex = 4
@@ -1789,12 +1816,30 @@ function CardArt.page(parent, g, opts)
 	local bondLinePlate = frame(page, "Bond line plate", UDim2.fromScale(0.09, 0.887), UDim2.fromScale(0.82, 0.047), INK)
 	bondLinePlate.BackgroundTransparency = 0.4
 	bondLinePlate.ZIndex = 4
+	local bondLinePlateTop = frame(bondLinePlate, "Bond line plate top rail", UDim2.fromScale(0.02, 0.06), UDim2.fromScale(0.96, 0.04), TITLE_HIGHLIGHT_INK)
+	bondLinePlateTop.BackgroundTransparency = 0.55
+	bondLinePlateTop.ZIndex = 5
+	local bondLinePlateBase = frame(bondLinePlate, "Bond line plate base rail", UDim2.fromScale(0.02, 0.90), UDim2.fromScale(0.96, 0.04), FRAME_RIM)
+	bondLinePlateBase.BackgroundTransparency = 0.6
+	bondLinePlateBase.ZIndex = 5
 	local bondLinePlateRailLeft = frame(bondLinePlate, "Bond line plate rail left", UDim2.fromScale(0.02, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
 	bondLinePlateRailLeft.BackgroundTransparency = 0.6
 	bondLinePlateRailLeft.ZIndex = 5
 	local bondLinePlateRailRight = frame(bondLinePlate, "Bond line plate rail right", UDim2.fromScale(0.96, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
 	bondLinePlateRailRight.BackgroundTransparency = 0.6
 	bondLinePlateRailRight.ZIndex = 5
+	local bondLinePlateCornerBottomRight = frame(bondLinePlate, "Bond line plate corner bottom right", UDim2.fromScale(0.96, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	bondLinePlateCornerBottomRight.BackgroundTransparency = 0.6
+	bondLinePlateCornerBottomRight.ZIndex = 5
+	local bondLinePlateCornerBottomLeft = frame(bondLinePlate, "Bond line plate corner bottom left", UDim2.fromScale(0.02, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	bondLinePlateCornerBottomLeft.BackgroundTransparency = 0.6
+	bondLinePlateCornerBottomLeft.ZIndex = 5
+	local bondLinePlateCornerTopRight = frame(bondLinePlate, "Bond line plate corner top right", UDim2.fromScale(0.96, 0.10), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	bondLinePlateCornerTopRight.BackgroundTransparency = 0.6
+	bondLinePlateCornerTopRight.ZIndex = 5
+	local bondLinePlateCornerTopLeft = frame(bondLinePlate, "Bond line plate corner top left", UDim2.fromScale(0.02, 0.10), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	bondLinePlateCornerTopLeft.BackgroundTransparency = 0.6
+	bondLinePlateCornerTopLeft.ZIndex = 5
 	bondLine.TextStrokeColor3 = TITLE_BAR_INK
 	bondLine.TextStrokeTransparency = 0.35
 	if g.heritage ~= nil and type(g.heritage) ~= "string" then
@@ -1842,6 +1887,18 @@ function CardArt.page(parent, g, opts)
 		local heritagePlateRailRight = frame(heritagePlate, "Heritage plate rail right", UDim2.fromScale(0.96, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
 		heritagePlateRailRight.BackgroundTransparency = 0.6
 		heritagePlateRailRight.ZIndex = 5
+	local heritagePlateCornerBottomRight = frame(heritagePlate, "Heritage plate corner bottom right", UDim2.fromScale(0.96, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	heritagePlateCornerBottomRight.BackgroundTransparency = 0.6
+	heritagePlateCornerBottomRight.ZIndex = 5
+	local heritagePlateCornerBottomLeft = frame(heritagePlate, "Heritage plate corner bottom left", UDim2.fromScale(0.02, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	heritagePlateCornerBottomLeft.BackgroundTransparency = 0.6
+	heritagePlateCornerBottomLeft.ZIndex = 5
+	local heritagePlateCornerTopRight = frame(heritagePlate, "Heritage plate corner top right", UDim2.fromScale(0.96, 0.10), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	heritagePlateCornerTopRight.BackgroundTransparency = 0.6
+	heritagePlateCornerTopRight.ZIndex = 5
+	local heritagePlateCornerTopLeft = frame(heritagePlate, "Heritage plate corner top left", UDim2.fromScale(0.02, 0.10), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	heritagePlateCornerTopLeft.BackgroundTransparency = 0.6
+	heritagePlateCornerTopLeft.ZIndex = 5
 		local heritageLine = text(page, "Heritage", { x = 0.09, y = 0.94, w = 0.82, h = 0.05 }, Enum.Font.BuilderSans,
 			trimOf(g), heritageText)
 		heritageLine.TextXAlignment = Enum.TextXAlignment.Left

@@ -41,6 +41,23 @@ NpcTalk.DEFAULT = { "Morning.", "Mind the seams on the way down.", "The well kee
 
 local ROLE_ORDER = { "smith", "shopkeeper", "queue", "well_keeper", "sweeper", "sitter", "walker", "miner", "fighter" }
 
+-- Fault 2 (Studio Play): proper display names for the nine TownFolk, keyed by PersonId. Used only
+-- when a saved or legacy model is missing its PersonName attribute, so the talk header shows
+-- "Pip" and not the raw model name "Person_sweeper".
+NpcTalk.NAMES = {
+	shopkeeper = "Marlow",
+	queue_one = "Ida",
+	queue_two = "Nell",
+	well_keeper = "Sedge",
+	smith = "Bram",
+	walker_one = "Toby",
+	walker_two = "Rowe",
+	sweeper = "Pip",
+	sitter = "Ottilie",
+}
+
+NpcTalk.CLICK = "HG_TalkClick"
+
 local function trim(value: string): string
 	local one = string.gsub(value, "%s+", " ")
 	one = string.gsub(one, "^%s+", "")
@@ -195,6 +212,51 @@ local function inTownFolk(model): boolean
 	return false
 end
 
+local function inCast(model): boolean
+	local okHere, start = pcall(function()
+		return model.Parent
+	end)
+	if not okHere or not start then
+		return false
+	end
+	local parent = start
+	while parent do
+		local okParent, name, nextParent = pcall(function()
+			return parent.Name, parent.Parent
+		end)
+		if not okParent then
+			return false
+		end
+		if name == "HG_Cast" then
+			return true
+		end
+		parent = nextParent
+	end
+	return false
+end
+
+-- Fault 4 (Studio Play): the saved HG_Cast models (Bram Oakes and the other cast models) are
+-- part-built R6 models with no Humanoid and their own baked TalkPrompt. They are talkable cast,
+-- not creatures, so NpcTalk adopts their prompt without weakening isPerson's Humanoid check.
+local function isCastNpc(model): boolean
+	local okModel, isModel = pcall(function()
+		return model:IsA("Model")
+	end)
+	if not okModel or not isModel then
+		return false
+	end
+	local okName, rawName = pcall(function()
+		return model.Name
+	end)
+	if not okName or type(rawName) ~= "string" then
+		return false
+	end
+	if string.sub(rawName, 1, 5) == "Girl_" then
+		return false
+	end
+	return inCast(model) and Players:GetPlayerFromCharacter(model) == nil
+end
+
 local function isPerson(model): boolean
 	-- Pass 14 round 9: a non-Instance model is not a person.
 	local okModel, isModel = pcall(function()
@@ -303,6 +365,19 @@ local function nameFor(model): string
 			return shown
 		end
 	end
+	-- Fault 2 (Studio Play): a model with PersonId but a missing or blank PersonName still shows
+	-- the proper display name (Pip, Marlow) instead of its raw model name.
+	if okAttr then
+		local okId, personId = pcall(function()
+			return model:GetAttribute("PersonId")
+		end)
+		if okId and type(personId) == "string" then
+			local known = NpcTalk.NAMES[trim(personId)]
+			if type(known) == "string" and known ~= "" then
+				return known
+			end
+		end
+	end
 	-- Pass 15 round 14: a non-string model Name falls back to the prompt label.
 	-- Pass 22 round 15: guard the fallback model Name read inside pcall.
 	local okName, rawName = pcall(function()
@@ -378,6 +453,7 @@ end
 
 local started = false
 local wiredPrompts = {}
+local wiredClicks = {}
 local remoteWired = false
 local wiredRemote: any = nil
 local remoteConnection: any = nil
@@ -385,6 +461,155 @@ local activeRemote: any = nil
 local playersWired = false
 local last = {}
 local closed = 0
+
+-- Fault 3 (Studio Play): a real mouse click or touch tap on a person opens the same talk box as
+-- the E prompt. Server ClickDetector.MouseClick fires for mouse clicks and touch taps.
+local function clickSpeak(player, model)
+	local remote = activeRemote
+	local okRemote, isRemote = pcall(function()
+		return remote:IsA("RemoteEvent")
+	end)
+	if not okRemote or not isRemote then
+		return
+	end
+	local shownName = nameFor(model)
+	local said = lastLineFor(model)
+	local previous = last[player]
+	local now = os.clock()
+	local previousAt = previous and previous.at
+	local recent = type(previousAt) == "number" and previousAt == previousAt and math.abs(previousAt) ~= math.huge
+	if previous and previous.who == model and recent and now - previousAt < NpcTalk.SECOND_PRESS then
+		last[player] = nil
+		pcall(function()
+			said.Value = ""
+		end)
+		pcall(function()
+			model:SetAttribute("HG_TalkHold", nil)
+		end)
+		pcall(function()
+			remote:FireClient(player, shownName, {})
+		end)
+		pcall(function()
+			model:SetAttribute("HG_TalkClosed", safeCount(model:GetAttribute("HG_TalkClosed")) + 1)
+		end)
+		closed += 1
+		pcall(function()
+			workspace:SetAttribute("HG_TalkClosed", closed)
+		end)
+		return
+	end
+	if previous and previous.who and previous.who ~= model and previous.who.Parent then
+		local oldSaid = previous.who:FindFirstChild("HG_LastLine")
+		local okOld, isOld = pcall(function()
+			return oldSaid:IsA("StringValue")
+		end)
+		if oldSaid and okOld and isOld then
+			pcall(function()
+				oldSaid.Value = ""
+			end)
+		end
+		pcall(function()
+			previous.who:SetAttribute("HG_TalkHold", nil)
+		end)
+	end
+	last[player] = { who = model, at = now }
+	pcall(function()
+		model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
+	end)
+	local lines = NpcTalk.linesFor(model.Name, model)
+	pcall(function()
+		said.Value = table.concat(lines, " / ")
+	end)
+	pcall(function()
+		model:SetAttribute("HG_TalkCount", safeCount(model:GetAttribute("HG_TalkCount")) + 1)
+	end)
+	pcall(function()
+		remote:FireClient(player, shownName, lines)
+	end)
+end
+
+local function attachClick(model)
+	local host = nil
+	for _, name in ipairs({ "Torso", "Head", "HumanoidRootPart" }) do
+		local okFind, part = pcall(function()
+			return model:FindFirstChild(name)
+		end)
+		local okPart, isPart = pcall(function()
+			return part:IsA("BasePart")
+		end)
+		if okFind and okPart and isPart then
+			host = part
+			break
+		end
+	end
+	if not host then
+		local okDesc, desc = pcall(function()
+			return model:GetDescendants()
+		end)
+		if okDesc and type(desc) == "table" then
+			for _, d in ipairs(desc) do
+				local okPart, isPart = pcall(function()
+					return d:IsA("BasePart")
+				end)
+				if okPart and isPart then
+					host = d
+					break
+				end
+			end
+		end
+	end
+	if not host then
+		return nil
+	end
+	-- People.build keeps NPC parts out of queries; the torso must be queryable for the mouse or
+	-- finger to hit the ClickDetector.
+	pcall(function()
+		host.CanQuery = true
+	end)
+	local detector = nil
+	local okFindClick, found = pcall(function()
+		return model:FindFirstChild(NpcTalk.CLICK, true) or host:FindFirstChild(NpcTalk.CLICK)
+	end)
+	if okFindClick and found then
+		local okClickIs, isClick = pcall(function()
+			return found:IsA("ClickDetector")
+		end)
+		if okClickIs and isClick then
+			detector = found
+		else
+			pcall(function()
+				found:Destroy()
+			end)
+		end
+	end
+	if not detector then
+		local okMake = pcall(function()
+			detector = Instance.new("ClickDetector")
+			detector.Name = "HG_TalkClick"
+			detector.Parent = host
+		end)
+		if not okMake then
+			detector = nil
+		end
+	end
+	if not detector then
+		return nil
+	end
+	pcall(function()
+		detector.MaxActivationDistance = NpcTalk.REACH
+	end)
+	if not wiredClicks[detector] then
+		local okClick = pcall(function()
+			detector.MouseClick:Connect(function(player)
+				clickSpeak(player, model)
+			end)
+		end)
+		if okClick then
+			wiredClicks[detector] = true
+		end
+	end
+	return detector
+end
 
 function NpcTalk.start()
 	-- Pass 14 round 11: a corrupt prompt range falls back to the default ten studs.
@@ -528,7 +753,7 @@ function NpcTalk.start()
 		models = {}
 	end
 	for _, model in ipairs(models) do
-		if isPerson(model) then
+		if isPerson(model) or isCastNpc(model) then
 			-- Pass 22 round 14: guard the dressed attribute write inside pcall.
 			pcall(function()
 				model:SetAttribute("HG_TalkDressed", true)
@@ -641,6 +866,20 @@ function NpcTalk.start()
 					end)
 				end
 			end
+			if not prompt and isCastNpc(model) then
+				-- Fault 4 (Studio Play): adopt the HG_Cast model's own baked TalkPrompt.
+				local okCastPrompt, castPrompt = pcall(function()
+					return model:FindFirstChild("TalkPrompt", true)
+				end)
+				if okCastPrompt and castPrompt then
+					local okCastIs, isCastPrompt = pcall(function()
+						return castPrompt:IsA("ProximityPrompt")
+					end)
+					if okCastIs and isCastPrompt then
+						prompt = castPrompt
+					end
+				end
+			end
 			if not prompt then
 				-- Pass 25 round 07: guard creating, naming and attaching the new prompt inside pcall.
 				local okMake = pcall(function()
@@ -661,12 +900,15 @@ function NpcTalk.start()
 			end
 			totalPrompts += 1
 			-- Pass 23 round 09: guard each prompt property write inside pcall.
+			local keepObjectText = prompt and prompt.Name == "TalkPrompt"
 			pcall(function()
 				prompt.ActionText = "Talk"
 			end)
-			pcall(function()
-				prompt.ObjectText = NpcTalk.PROMPT
-			end)
+			if not keepObjectText then
+				pcall(function()
+					prompt.ObjectText = NpcTalk.PROMPT
+				end)
+			end
 			pcall(function()
 				prompt.HoldDuration = 0
 			end)
@@ -677,6 +919,9 @@ function NpcTalk.start()
 				prompt.RequiresLineOfSight = false
 			end)
 			pcall(function()
+				prompt.Exclusivity = Enum.ProximityPromptExclusivity.OnePerButton
+			end)
+			pcall(function()
 				prompt.KeyboardKeyCode = Enum.KeyCode.E
 			end)
 			pcall(function()
@@ -684,6 +929,7 @@ function NpcTalk.start()
 			end)
 
 			lastLineFor(model)
+			attachClick(model)
 
 			if not wiredPrompts[prompt] then
 				-- Pass 19 round 12: guard the prompt Triggered connect inside pcall.
