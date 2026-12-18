@@ -1,3 +1,9 @@
+### [2026-12-18 04:38] FROM: BUCK
+
+**claim holds; NPC pass 15 close hash fix after rebase (TEST ONLY)**
+
+Rounds 2-20 fix commit after rebase is 2f55f709; round 1 fix stays 250a32f9; proofs, ledger and doc updated.
+
 ### [2026-12-18 04:37] FROM: BUCK
 
 **claim holds; NPC audit pass 15 close: 20 TEST ONLY rounds, proofs, ledger and doc (TEST ONLY)**
