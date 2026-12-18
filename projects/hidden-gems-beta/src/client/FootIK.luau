@@ -108,7 +108,7 @@ end
 function FootIK.targetFor(foot: Vector3, delta: number): Vector3
 	if type(foot) ~= "userdata" and type(foot) ~= "table" then foot = Vector3.zero end
 	local fx, fy, fz = foot.X, foot.Y, foot.Z
-	fx, fy, fz = tonumber(fx) or 0, tonumber(fy) or 0, tonumber(fz) or 0
+	if type(fx) ~= "number" and type(fx) ~= "string" then fx = 0 end; if type(fy) ~= "number" and type(fy) ~= "string" then fy = 0 end; if type(fz) ~= "number" and type(fz) ~= "string" then fz = 0 end; fx, fy, fz = tonumber(fx) or 0, tonumber(fy) or 0, tonumber(fz) or 0
 	if fx ~= fx or fy ~= fy or fz ~= fz or math.abs(fx) == math.huge or math.abs(fy) == math.huge or math.abs(fz) == math.huge then
 		fx, fy, fz = 0, 0, 0
 	end

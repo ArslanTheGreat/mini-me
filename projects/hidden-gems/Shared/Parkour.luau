@@ -424,7 +424,7 @@ function Parkour.step(state, input, dt)
 		state.cooldown.vault = V.cooldown
 		state.height = V.rise
 		state.speed = math.max(state.speed, V.speed)
-		state.vaultHeight = math.clamp(tonumber(input.obstacle.height) or V.rise, V.minHeight, V.rise)
+		if type(input.obstacle.height) ~= "number" and type(input.obstacle.height) ~= "string" then input.obstacle.height = nil end; state.vaultHeight = math.clamp(tonumber(input.obstacle.height) or V.rise, V.minHeight, V.rise)
 		state.vaultDir = { x = state.dir.x, z = state.dir.z }
 		state.boosting = false
 	end
