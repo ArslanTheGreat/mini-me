@@ -1296,6 +1296,9 @@ function CardArt.page(parent, g, opts)
 	end
 	heading.TextScaled = false
 	heading.TextSize = 16
+	local pageTitleCore = frame(page, "Page title core", UDim2.fromScale(0.09, 0.05), UDim2.fromScale(0.82, 0.10), INK)
+	pageTitleCore.BackgroundTransparency = 0.3
+	pageTitleCore.ZIndex = 2
 
 	local abilityName = abilityParts(g)
 	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.21), UDim2.fromScale(0.62, 0.09),
