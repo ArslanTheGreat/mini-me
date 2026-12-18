@@ -71,10 +71,16 @@ class SprintWindTest(unittest.TestCase):
             self.assertIn(f'"{point}"', self.config)
         self.assertIn("for _, ring in ipairs(CONFIG.rings) do", self.code)
         self.assertIn("for _, point in ipairs(CONFIG.points) do", self.code)
-        self.assertIn("return Vector3.new(0, ring.height, -ring.front)", self.code)
-        self.assertIn("return Vector3.new(-ring.side, ring.height, 0)", self.code)
-        self.assertIn("return Vector3.new(ring.side, ring.height, 0)", self.code)
-        self.assertIn("return Vector3.new(0, ring.height, ring.back)", self.code)
+        # Pass 46 round 16 sanitizes ring fields through ringNumber before the Vector3 returns.
+        self.assertIn("local function ringNumber(value)", self.code)
+        self.assertIn("local height = ringNumber(ring.height)", self.code)
+        self.assertIn("local front = ringNumber(ring.front)", self.code)
+        self.assertIn("local side = ringNumber(ring.side)", self.code)
+        self.assertIn("local back = ringNumber(ring.back)", self.code)
+        self.assertIn("return Vector3.new(0, height, -front)", self.code)
+        self.assertIn("return Vector3.new(-side, height, 0)", self.code)
+        self.assertIn("return Vector3.new(side, height, 0)", self.code)
+        self.assertIn("return Vector3.new(0, height, back)", self.code)
 
     def test_thirty_two_streaks_side_heavy_at_the_brief_numbers(self) -> None:
         self.assertEqual(32.0, config_number(self.config, "streaks"))
