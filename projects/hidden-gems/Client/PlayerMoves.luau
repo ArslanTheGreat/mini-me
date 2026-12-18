@@ -193,20 +193,39 @@ local function paramsFor(character: Model): RaycastParams
 	return params
 end
 
+local function flatUnit(vx, vz)
+	if type(vx) ~= "number" or type(vz) ~= "number" or vx ~= vx or vz ~= vz then
+		return nil
+	end
+	local ax, az = math.abs(vx), math.abs(vz)
+	if ax == math.huge or az == math.huge then
+		return nil
+	end
+	local scale = math.max(ax, az)
+	if scale < 0.01 then
+		return nil
+	end
+	return Vector3.new(vx / scale, 0, vz / scale).Unit
+end
+
 local function probeVault(hum, root, character)
 	local V = Parkour.CFG.vault
 	local move = hum.MoveDirection
 	local flat = Vector3.new(move.X, 0, move.Z)
 	local dir
 	if flat.Magnitude > 0.1 then
-		dir = flat.Unit
+		local scaled = flatUnit(move.X, move.Z)
+		if not scaled then return nil end
+		dir = scaled
 	else
 		local look = root.CFrame.LookVector
 		flat = Vector3.new(look.X, 0, look.Z)
 		if flat.Magnitude < 0.01 then
 			return nil
 		end
-		dir = flat.Unit
+		local scaled = flatUnit(look.X, look.Z)
+		if not scaled then return nil end
+		dir = scaled
 	end
 	local params = paramsFor(character)
 	local floor = workspace:Raycast(root.Position, Vector3.new(0, -30, 0), params)
