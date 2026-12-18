@@ -180,6 +180,12 @@ function Pickaxe.build(tier)
 		then "mesh template ReplicatedStorage.ToolMeshes." .. templateName
 		else "no mesh in ReplicatedStorage.ToolMeshes." .. templateName .. ", part fallback stands in (shaft 3.30 x 0.18 x 0.18, head 2.20)"))
 
+	-- Pass 23 round 2: a non-finite template Handle Size must not write NaN grip frames.
+	local builtSize = handle.Size
+	local builtLongest = math.max(builtSize.X, builtSize.Y, builtSize.Z)
+	if builtLongest ~= builtLongest or math.abs(builtLongest) == math.huge or builtLongest <= 0 then
+		return nil
+	end
 	local c0, c1 = Pickaxe.gripFrames(handle)
 	tool:SetAttribute("GripC0", c0)
 	tool:SetAttribute("GripC1", c1)
@@ -197,6 +203,10 @@ function Pickaxe.grip(tool, character)
 	local hand = character:FindFirstChild("Right Arm")
 	local handle = tool:FindFirstChild("Handle")
 	if not hand or not handle or not handle:IsA("BasePart") then
+		return nil
+	end
+	-- Pass 23 round 1: a non-BasePart Right Arm must not become the joint Part0.
+	if not hand:IsA("BasePart") then
 		return nil
 	end
 	-- Pass 22 round 1: a non-finite Handle Size must not write a NaN C0/C1 or joint.
@@ -324,6 +334,10 @@ function Pickaxe.tierFor(pick)
 	local n = tonumber(pick)
 	-- Pass 7 round 2: NaN is a number but not a pick level; it must read as no tier, not wood.
 	if not n or not (n >= 1) then
+		return nil
+	end
+	-- Pass 23 round 3: an infinite pick level is not a tier either.
+	if n == math.huge then
 		return nil
 	end
 	return PickaxeTiers.forPick(n).key

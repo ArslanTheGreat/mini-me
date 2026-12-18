@@ -4,6 +4,12 @@
 
 README.md and projects/hidden-gems/progress.json mirror 4710 tests after full maintain.py --check on d3a10381; only test_count_mirror failed before the sync.
 Full suite after sync: Ran 4710 tests OK (skipped=1901). TEST ONLY, no Studio work, no save or publish.
+### [2026-12-18 00:15] FROM: BUCK
+
+**claim holds; Pickaxe audit pass 23 round 1: Pickaxe.grip refuses a non-BasePart Right Arm (TEST ONLY)**
+
+Pickaxe.grip returns nil when Right Arm is not a BasePart before grip frames and joint writes; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
+Focused test test_pickaxe_pass23_round01.py fails on old source and passes after the fix.
 
 ### [2026-12-18 00:04] FROM: BUCK
 
