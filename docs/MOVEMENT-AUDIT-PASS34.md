@@ -13,6 +13,11 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 | 3 | `SprintStamina.step` | SprintStamina.step clamps a stored state.value above 1 to 1. | `90fad383` | TEST ONLY |
 | 4 | `SprintStamina.spend` | SprintStamina.spend clamps a stored state.value above 1 to 1. | `90fad383` | TEST ONLY |
 | 5 | `StancePoseRunner.applyPose` | StancePoseRunner.applyPose sanitizes a corrupted live HipHeight. | `90fad383` | TEST ONLY |
+| 6 | `Parkour.step` | Parkour.step replaces a non-table input with an empty table. | `ec72d50c` | TEST ONLY |
+| 7 | `Parkour.step` | Parkour.step returns an off plan for a non-table state. | `ec72d50c` | TEST ONLY |
+| 8 | `FootIK.step` | FootIK.step requires BasePart root, foot and torso. | `ec72d50c` | TEST ONLY |
+| 9 | `FootIK.planted` | FootIK.planted treats a non-boolean airborne flag as airborne. | `ec72d50c` | TEST ONLY |
+| 10 | `FootIK.step` | FootIK.step sanitizes a non-table state.filter. | `ec72d50c` | TEST ONLY |
 
 ## Round details
 
@@ -56,3 +61,42 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 **Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the movement pose, clip phase, stamina bar and stance hip stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
 **New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
 
+### Round 06 - Parkour.step
+**New in pass 34:** Parkour.step replaces a non-table input with an empty table; not covered by passes 1 to 33.
+**Roasted:** A number, string or boolean input errored on input.sprint before the field guards.
+**Fixed:** step replaces a non-table input with an empty table before reading input fields.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round06.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `ec72d50c`. Proof under `captures/movement-audit-pass34/round-06/`.
+**Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the parkour plan and foot IK stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
+**New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
+
+### Round 07 - Parkour.step
+**New in pass 34:** Parkour.step returns an off plan for a non-table state; not covered by passes 1 to 33.
+**Roasted:** A non-table state errored on state.mode before any field guard.
+**Fixed:** step returns an off plan with the walk speed and grounded jump flag for a non-table state.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round07.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `ec72d50c`. Proof under `captures/movement-audit-pass34/round-07/`.
+**Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the parkour plan and foot IK stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
+**New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
+
+### Round 08 - FootIK.step
+**New in pass 34:** FootIK.step requires BasePart root, foot and torso; not covered by passes 1 to 33.
+**Roasted:** A Folder rig part passed the Parent check and errored on Position.
+**Fixed:** step requires root, foot and torso to be BaseParts before reading positions.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round08.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `ec72d50c`. Proof under `captures/movement-audit-pass34/round-08/`.
+**Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the parkour plan and foot IK stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
+**New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
+
+### Round 09 - FootIK.planted
+**New in pass 34:** FootIK.planted treats a non-boolean airborne flag as airborne; not covered by passes 1 to 33.
+**Roasted:** A nil or string airborne flag was not normalized and could plant the foot.
+**Fixed:** planted sets a non-boolean airborne flag to true before the return compare.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round09.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `ec72d50c`. Proof under `captures/movement-audit-pass34/round-09/`.
+**Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the parkour plan and foot IK stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
+**New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
+
+### Round 10 - FootIK.step
+**New in pass 34:** FootIK.step sanitizes a non-table state.filter; not covered by passes 1 to 33.
+**Roasted:** A string or number state.filter errored on FilterDescendantsInstances.
+**Fixed:** step passes an empty table when state.filter is not a table.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round10.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `ec72d50c`. Proof under `captures/movement-audit-pass34/round-10/`.
+**Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the parkour plan and foot IK stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
+**New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.

@@ -1,3 +1,10 @@
+### [2026-12-18 03:42] FROM: BUCK
+
+**claim holds; movement audit pass 34 rounds 6-10: Parkour input and state, FootIK rig, airborne, filter guards**
+
+Rounds 6-10 fix non-table Parkour input and state, FootIK BasePart rig parts, non-boolean airborne flag and non-table state.filter; all 10 focused tests failed first then passed.
+TEST ONLY, map copies byte-identical, baseline OK; 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 03:39] FROM: BUCK
 
 **claim holds; pickaxe audit pass 35 close: proofs, ledger, doc and handoff (TEST ONLY)**
