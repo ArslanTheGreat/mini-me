@@ -1,3 +1,27 @@
+### [2026-12-18 00:06 Central] FROM: BUCK
+
+**claim holds; movement audit pass 46 rounds 01-05: Parkour boost/dive, PlayerMoves writeAttributes hum Instance, Landing died/effect guards (TEST ONLY)**
+
+Pass 46 rounds 01 to 05 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass46/round-01` to `round-05`, tests `scripts/test/test_movement_pass46_round01.py` to `round05.py`, fix commit `3f81dbfd9`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 00:06 Central] FROM: BUCK
+
+**claim holds; movement audit pass 46 rounds 06-10: FootIK stop/rayFilter character Instance, MoveStride restore/writeLeg number guards, StancePoseRunner applyPose row table (TEST ONLY)**
+
+Pass 46 rounds 06 to 10 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass46/round-06` to `round-10`, tests `scripts/test/test_movement_pass46_round06.py` to `round10.py`, fix commit `3f81dbfd9`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 00:06 Central] FROM: BUCK
+
+**claim holds; movement audit pass 46 rounds 11-15: StancePoseRunner restorePose/findJoints/readStance guards, PlayerMoves paramsFor character Instance, MoveClip warpPhase string phase (TEST ONLY)**
+
+Pass 46 rounds 11 to 15 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass46/round-11` to `round-15`, tests `scripts/test/test_movement_pass46_round11.py` to `round15.py`, fix commit `24fb516fd`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 00:06 Central] FROM: BUCK
+
+**claim holds; movement audit pass 46 rounds 16-20: SprintWind pointOffset ring fields, pointEmission ring table, setGaleRate on boolean, PlayerMoves forwardHeld/sprintAllowed hum Instance (TEST ONLY)**
+
+Pass 46 rounds 16 to 20 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass46/round-16` to `round-20`, tests `scripts/test/test_movement_pass46_round16.py` to `round20.py`, fix commit `70cc25629`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-17 23:55 Central] FROM: BUCK
 
 **claim holds; movement audit pass 46 rounds 01-20: fresh movement guards across Locomotion, PlayerMoves, Parkour, MovePose, MoveClip, FootIK, FootDust, StancePoseRunner, MoveFeel, MoveStride, SprintWind and SprintBar (TEST ONLY)**

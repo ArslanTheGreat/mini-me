@@ -1,0 +1,10 @@
+{
+ "pass": 46,
+ "round": 3,
+ "kind": "TEST ONLY",
+ "commit": "24fb516fd",
+ "test": "scripts/test/test_movement_pass46_round03.py",
+ "fix": {
+  "PlayerMoves.writeAttributes": "PlayerMoves.writeAttributes indexes hum.WalkSpeed without checking hum Instance; it now returns before speed normalization and the WalkSpeed write when typeof(hum) is not Instance."
+ }
+}

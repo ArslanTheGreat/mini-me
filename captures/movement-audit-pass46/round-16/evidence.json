@@ -1,0 +1,10 @@
+{
+ "pass": 46,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "70cc25629",
+ "test": "scripts/test/test_movement_pass46_round16.py",
+ "fix": {
+  "SprintWind.pointOffset": "SprintWind.pointOffset passes raw ring.height/front/side/back to Vector3.new; it now sanitizes each field through ringNumber (numeric-string accepted, non-number/non-finite becomes 0) before Vector3.new."
+ }
+}
