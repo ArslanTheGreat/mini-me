@@ -185,9 +185,9 @@ end
 -- row from the runner, and without it the world-axis directionOf row is the fallback for direct callers.
 function MovePose.step(state, input, dt: number)
 	input = input or {}; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end; if type(state.yaw) ~= "number" or state.yaw ~= state.yaw or math.abs(state.yaw) == math.huge then state.yaw = 0 end
-	local speed = input.speed or 0
+	local speed = tonumber(input.speed) or 0; if speed ~= speed or math.abs(speed) == math.huge or speed < 0 then speed = 0 end
 	local sprint = input.sprint == true
-	local moving = (input.moveX or 0) * (input.moveX or 0) + (input.moveZ or 0) * (input.moveZ or 0) > 0.0001
+	local mx, mz = tonumber(input.moveX) or 0, tonumber(input.moveZ) or 0; if mx ~= mx or math.abs(mx) == math.huge then mx = 0 end; if mz ~= mz or math.abs(mz) == math.huge then mz = 0 end; local moving = mx * mx + mz * mz > 0.0001
 
 	-- 1. the facing: the body turns the short way toward the move, it does not snap
 	local name, yaw = MovePose.directionOf(input.moveX, input.moveZ)

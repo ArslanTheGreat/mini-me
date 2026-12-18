@@ -1,3 +1,9 @@
+### [2026-12-18 02:47] FROM: BUCK
+
+**claim holds; movement audit pass 31 round 01 starts on newest main**
+
+Round 01: MovePose.step sanitizes speed and move operands; test fails first then passes.
+TEST ONLY, 0 Studio Play frames, no save or publish.
 ### [2026-12-18 02:43] FROM: BUCK
 
 **claim holds; pickaxe audit pass 31 close: final check, 20 round summary and proofs (TEST ONLY)**
