@@ -32,6 +32,10 @@ function OreNodes.letter(index: number): string
 		n = 1
 	end
 	local letters = OreNodes.LETTERS
+	-- Pass 38 round 13: a non-table LETTERS list must not be measured for length.
+	if type(letters) ~= "table" then
+		return "I"
+	end
 	local at = ((math.max(1, n) - 1) % #letters) + 1
 	return letters[at]
 end
@@ -45,6 +49,10 @@ function OreNodes.folders(root: any): { any }
 		root = workspace
 	end
 	local parent = root or workspace
+	-- Pass 38 round 14: a non-Instance root must not be walked for folders.
+	if typeof(parent) ~= "Instance" then
+		parent = workspace
+	end
 	local list = {}
 	for _, child in ipairs(parent:GetChildren()) do
 		if child:IsA("Folder") and string.sub(child.Name, 1, 7) == "HG_Ore_" then
@@ -71,6 +79,10 @@ local function validCount(value: number?, fallback: number): number
 end
 
 function OreNodes.dress(node: any, index: number): string
+	-- Pass 38 round 15: a non-Instance node must not be read for attributes.
+	if typeof(node) ~= "Instance" then
+		return ""
+	end
 	local shown = node:GetAttribute("Grade")
 	local worked = type(shown) == "string" and (string.upper(shown) == "I" or GradeLabel.number(shown) > 1)
 	if not worked then

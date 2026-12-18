@@ -1,0 +1,15 @@
+PICKAXE AUDIT PASS 38 ROUND 03
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass38_round03.py
+COMMIT: 8bd2b497
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass38_round*.py'  # before fix
+Ran 20 tests in 0.017s
+FAILED (failures=20) exit 1 (expected fail on pre-fix source)
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass38_round*.py'  # after fix
+Ran 20 tests in 0.010s
+OK exit 0
+
+$ cmp BETA and map copies
+identical

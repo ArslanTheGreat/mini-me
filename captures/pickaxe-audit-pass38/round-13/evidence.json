@@ -1,0 +1,20 @@
+{
+  "pass": 38,
+  "round": 13,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "OreNodes.letter refuses a non-table LETTERS list",
+  "fault": "OreNodes.letter measured #letters on OreNodes.LETTERS when Config.gradeNames was not a table.",
+  "fix": "letter returns \"I\" before #letters when OreNodes.LETTERS is not a table.",
+  "new_vs_earlier_passes": "Pass 37 round 2 already fixed a non-number or non-string index while this cycle ran, so this round was replaced with the fresh non-table LETTERS guard.",
+  "renumber_note": "Pass 37 was claimed and completed by another lane while this cycle ran; this cycle is pass 38.",
+  "overlap_note": "Three draft faults overlapped pass 37 (OreNodes.letter index, folders root, dress pick requirement); those pass 37 fixes were kept and rounds 13, 14 and 16 were replaced with fresh guards.",
+  "test": "scripts/test/test_pickaxe_pass38_round13.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass38_tests": "20 of 20 pass",
+  "commit": "9b18ad05",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

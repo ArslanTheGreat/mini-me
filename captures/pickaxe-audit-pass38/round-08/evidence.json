@@ -1,0 +1,20 @@
+{
+  "pass": 38,
+  "round": 8,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeCarry.feelPose STRAFE_STOP and STRAFE_FLIP and STRAFE_PUSH and STRAFE_RUN_LEAN and PIVOT_DIP config reads refuse non-number values",
+  "fault": "PickaxeCarry.feelPose passed non-number, non-string STRAFE_STOP, STRAFE_FLIP, STRAFE_PUSH, STRAFE_RUN_LEAN, PIVOT_DIP to tonumber.",
+  "fix": "Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string.",
+  "new_vs_earlier_passes": "Fresh pass 38 guard on remaining unguarded PickaxeCarry.feelPose config fields; earlier pass 35 and pass 36 rounds covered different fields.",
+  "renumber_note": "Pass 37 was claimed and completed by another lane while this cycle ran; this cycle is pass 38.",
+  "overlap_note": "Three draft faults overlapped pass 37 (OreNodes.letter index, folders root, dress pick requirement); those pass 37 fixes were kept and rounds 13, 14 and 16 were replaced with fresh guards.",
+  "test": "scripts/test/test_pickaxe_pass38_round08.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass38_tests": "20 of 20 pass",
+  "commit": "8bd2b497",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

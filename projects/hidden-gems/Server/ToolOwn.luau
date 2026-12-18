@@ -270,6 +270,10 @@ function ToolOwn.sanitize(player)
 		end
 	end
 	local char = player.Character
+	-- Pass 38 round 20: a non-Instance character must not be walked for held tools.
+	if char and typeof(char) ~= "Instance" then
+		char = nil
+	end
 	local inHand, picks = 0, 0
 	for _, child in ipairs(char and char:GetChildren() or {}) do
 		if child:IsA("Tool") then
@@ -392,6 +396,10 @@ function ToolOwn.equipped(player, id)
 		return nil
 	end
 	local char = player.Character
+	-- Pass 38 round 19: a non-Instance character must not be read for tools.
+	if typeof(char) ~= "Instance" then
+		return nil
+	end
 	if not char then
 		return nil
 	end
@@ -412,6 +420,10 @@ end
 local equipBusy = {}
 
 function ToolOwn.equip(player, id): string
+	-- Pass 38 round 14: a non-Instance player must not be read for a character.
+	if typeof(player) ~= "Instance" then
+		return "no player"
+	end
 	-- Pass 6 round 18: a hostile client cannot overlap two Equip calls on one player.
 	if equipBusy[player] then
 		return "equip busy"
