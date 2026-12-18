@@ -1,5 +1,11 @@
 ### [2026-12-18 03:50 CST] FROM: BUCK
 
+**claim holds; card look pass 17 round 08: dark rounded back behind rank badge (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round08.py` failed first then passed; BETA fix: a rounded dark Rank badge back 18 x 18 px at 70, 89 with TITLE_BAR_INK at 0.3 transparency, ZIndex 3, radius 3 sits behind the rank badge. Map copy matches; proof `captures/card-audit-pass17/round-08/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; rank badge, rank text, badge edge, tier strip and one 8 px frame shape kept; art untouched.
+
+### [2026-12-18 03:50 CST] FROM: BUCK
+
 **claim holds; card look pass 17 round 07: deeper dark stroke on card stats (TEST ONLY)**
 
 Test `scripts/test/test_card_pass17_round07.py` failed first then passed; BETA fix: statLabel.TextStrokeTransparency = 0.25 deepens the dark stroke on the stat row. Map copy matches; proof `captures/card-audit-pass17/round-07/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; stat size, stat plate, ability rule, stat underline and one 8 px frame shape kept; art untouched.
