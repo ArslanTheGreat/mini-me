@@ -1783,6 +1783,15 @@ chipRailTop.BackgroundTransparency = 0.7
 chipRailTop.BorderSizePixel = 0
 chipRailTop.ZIndex = 40
 chipRailTop.Parent = revealChip
+local chipRailBottom = Instance.new("Frame")
+chipRailBottom.Name = "Reveal chip bottom rail"
+chipRailBottom.Position = UDim2.new(0, 8, 1, -3)
+chipRailBottom.Size = UDim2.new(1, -16, 0, 1)
+chipRailBottom.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+chipRailBottom.BackgroundTransparency = 0.7
+chipRailBottom.BorderSizePixel = 0
+chipRailBottom.ZIndex = 40
+chipRailBottom.Parent = revealChip
 -- Round 16: on a narrow phone the chip sits under the FINAL bar, clear of the field guide button.
 local function placeRevealChip()
 	local w = gui.AbsoluteSize.X
