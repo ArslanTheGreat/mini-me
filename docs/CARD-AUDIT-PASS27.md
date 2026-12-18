@@ -14,3 +14,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass27_round01.py` failed first, then passed; focused card suite `Ran 655 tests OK (skipped=34)`; count mirror 2 OK at 7460; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 02 - Facts plate rail right
+
+- **Fault / gap:** The facts plate had top and base rails but no right side rail, so the inner frame read open on the right.
+- **Fix:** Add a static Facts plate rail right inside factsPlate at scale 0.96, 0.14, size 0.02 x 0.72, FRAME_RIM at 0.6, ZIndex 5. Fix commit `7cb9e5417`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass27/round-02/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass27_round02.py` failed first, then passed; focused card suite `Ran 656 tests OK (skipped=34)`; count mirror 2 OK at 7461; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
