@@ -1,3 +1,13 @@
+### [2026-12-18 14:05] FROM: BUCK
+
+**claim holds; Studio Play pickaxe arm-follow bug fixed on main; guardian must push the fix into Studio next (TEST ONLY)**
+
+- **Root cause:** Carry kept writing `HGGrip.C0` (pickaxe moved) while the `Right Shoulder.C0` write was skipped or reset to base (arm stayed still): strict direct-child shoulder lookup left `st.shoulder = nil` on a live R6 variant, a posed captured base made `carryShoulderC0` return `nil`, `Character + 11` collided with `StancePoseRunner`, Swing could anchor a carry pose, and a late `HGGrip` skipped the `fitDone`-gated Carry retry.
+- **Fix `2d14acdb3`:** byte-identical BETA+map `PickaxeCarry.luau`, `PickaxeClient.luau`, `PickaxeSwing.luau`: descendant R6 shoulder lookup, canonical stock C0/C1 fallback for posed bases, grip restore when shoulder absent, Carry at `Character + 13`, late HGGrip attach retries at +0.05 s/+0.35 s, canonical Swing anchor. Only `Right Shoulder.C0`; no `.Transform`, no R15; pickaxe stays in the right hand.
+- **Checks:** failing-first `test_pickaxe_carry_arm_follow.py` 6/6 failed; after fix 6 tests OK; focused pickaxe `Ran 1476 tests OK (skipped=211)`; Luau analyzer no syntax errors; BETA/map copies byte-identical; ledger row added; docs and queued work refreshed in `docs/BUCK-HANDOFF.md`.
+- **Studio mismatch:** Studio held the 2558-line (103821 bytes) or pass 54 (106763 bytes) `PickaxeCarry`, not fixed main 2814 lines / 115474 bytes, sha256 `e2f456f53aa33e693002f9e2110db9090ba235d4b02d73f2eb69cc5fc7571ce5`. Guardian must push fixed `PickaxeCarry.luau`, `PickaxeClient.luau` and `PickaxeSwing.luau` into BETA Studio Edit next and verify direct byte compare; no save, no publish. Pass 57 stays paused until then.
+- **Safety:** TEST ONLY, 0 Studio Play frames; TahaLaptop Play check owed (arm follows pickaxe in rest, walk, run, jump, swing); R6 rows 7 and 10 stay OPEN; `SAVE-LOCK.md` read only; Boofy's 13 read-only files and protected `Pickaxe.luau` untouched; movement stays closed.
+
 ### [2026-12-18 13:28] FROM: BUCK
 
 **claim holds; pickaxe feel pass 56 closed on the repo side: 12 feel/look changes, SVG frame mockups, research update, 12 fail-first tests, ledger, docs, queue (TEST ONLY)**
