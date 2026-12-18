@@ -1,3 +1,10 @@
+### [2026-12-18 04:26] FROM: BUCK
+
+**claim holds; movement audit pass 37 round 1: MovePose.easeLift numeric strings (TEST ONLY)**
+
+R1 MovePose.easeLift accepts numeric-string current and target; test failed first, now passes; map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames; claim holds for pass 37 rounds 2-20.
+
 ### [2026-12-18 04:19] FROM: BUCK
 
 **claim holds; movement audit pass 36 handoff and queue entry (TEST ONLY)**
