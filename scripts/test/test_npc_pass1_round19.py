@@ -16,7 +16,9 @@ class NpcPass1Round19(unittest.TestCase):
     def test_existing_prompt_is_normalized(self) -> None:
         talk = H.text(H.BETA / "server" / "NpcTalk.luau")
         code = H.code_only(talk)
-        self.assertIn("if prompt and not prompt:IsA(\"ProximityPrompt\") then", code)
+        # Pass 17 source commit f185fd21: the existing prompt IsA check is guarded inside pcall.
+        self.assertIn("local okPrompt, isPrompt = pcall(function()", code)
+        self.assertIn("if not okPrompt or not isPrompt then", code)
         self.assertIn("prompt.ActionText = \"Talk\"", code)
         self.assertIn("prompt.HoldDuration = 0", code)
         self.assertIn("prompt.MaxActivationDistance = NpcTalk.REACH", code)

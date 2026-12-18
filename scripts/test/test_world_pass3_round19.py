@@ -24,7 +24,11 @@ class TalkBoxViewportTest(unittest.TestCase):
             self.assertIn("value == math.huge or value == -math.huge", helper, path)
             self.assertIn("return fallback", helper, path)
             block = src[src.index("local function viewport()"):src.index("local function short(text)")]
-            self.assertIn("local size = camera and camera.ViewportSize or Vector2.new(1280, 720)", block, path)
+            # NPC pass 15 round 17 (e9c04cee) reads ViewportSize inside pcall.
+            self.assertIn("local okSize, size = pcall(function()", block, path)
+            self.assertIn("return workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or nil", block, path)
+            self.assertIn("if not okSize or size == nil then", block, path)
+            self.assertIn("size = Vector2.new(1280, 720)", block, path)
             self.assertIn("local ok, sx, sy = pcall(function()", block, path)
             self.assertIn("return size.X, size.Y", block, path)
             self.assertIn("local w = if ok then finiteNumber(sx, 1280) else 1280", block, path)

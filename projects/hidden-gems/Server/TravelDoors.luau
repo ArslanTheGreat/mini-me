@@ -802,7 +802,10 @@ function Doors.start()
 	started = true
 	local byPlace = if type(Cfg.byPlace) == "table" then Cfg.byPlace else {}
 	local layout = byPlace[game.PlaceId]
-	if type(layout) ~= "table" or type(layout.doors) ~= "table" then
+	if type(layout) ~= "table" then
+		layout = nil
+	end
+	if not layout then
 		print(string.format("[TravelDoors] place %d has no door layout, nothing built", game.PlaceId))
 		return nil
 	end

@@ -1,0 +1,35 @@
+== pass 17 focused ==
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.011s
+
+OK
+exit=0
+== NPC pass 1-17 ==
+................................................................................................................................................................sss.....sssssss..sssssssss...s.ssssss...s..ssssss...sss...sssssss.s....sssssss..sss.ssssss..ssssssssssssssss.s.ssss.ss.s.ssssssssssssssss.ssssssssssssss....................
+----------------------------------------------------------------------
+Ran 332 tests in 0.193s
+
+OK (skipped=114)
+exit=0
+== queue_check ==
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+exit=0
+== proof_ledger ==
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2996 rows
+exit=0
+== full suite ==
+exit=1
+Ran 6163 tests in 124.068s
+FAILED (failures=10, skipped=1836)
+FAIL: test_feed_mirrors_the_real_suite (scripts.test.test_count_mirror.CountMirror.test_feed_mirrors_the_real_suite)
+FAIL: test_readme_mirrors_the_real_suite (scripts.test.test_count_mirror.CountMirror.test_readme_mirrors_the_real_suite)
+FAIL: test_rush_pay_config_guard (scripts.test.test_map_pass26_round1.MapPass26Round1.test_rush_pay_config_guard)
+FAIL: test_tier_by_id_table_guard (scripts.test.test_map_pass26_round2.MapPass26Round2.test_tier_by_id_table_guard)
+FAIL: test_close_single_publish (scripts.test.test_map_pass26_round20.MapPass26Round20.test_close_single_publish)
+FAIL: test_paid_player_and_tier_guard (scripts.test.test_map_pass26_round3.MapPass26Round3.test_paid_player_and_tier_guard)
+FAIL: test_paid_pull_lock_and_cooldown_wrap_both_pull_paths (scripts.test.test_map_pass4_round6.MapPass4Round6.test_paid_pull_lock_and_cooldown_wrap_both_pull_paths)
+FAIL: test_bar_is_its_own_script_and_floats_at_plan_geometry (scripts.test.test_stamina.StaminaTest.test_bar_is_its_own_script_and_floats_at_plan_geometry)
+FAIL: test_viewport_width_and_height_are_finite (scripts.test.test_world_pass3_round19.TalkBoxViewportTest.test_viewport_width_and_height_are_finite)
+FAIL: test_stop_walk_and_watch_save_fallback_18 (scripts.test.test_world_pass9_round16.T.test_stop_walk_and_watch_save_fallback_18)

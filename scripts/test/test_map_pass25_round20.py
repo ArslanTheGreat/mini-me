@@ -9,5 +9,7 @@ class MapPass25Round20(unittest.TestCase):
             block = s[s.index("function Doors.start()"):s.index("	local holder = workspace:FindFirstChild(Cfg.folder)")]
             self.assertIn('local byPlace = if type(Cfg.byPlace) == "table" then Cfg.byPlace else {}', block, rel)
             self.assertIn('local layout = byPlace[game.PlaceId]', block, rel)
-            self.assertIn('if type(layout) ~= "table" or type(layout.doors) ~= "table" then', block, rel)
+            self.assertIn('if type(layout) ~= "table" then', block, rel)
+            self.assertIn('if not layout then', block, rel)
+            self.assertIn('if type(layout.doors) ~= "table" then', block, rel)
             self.assertNotIn('Cfg.byPlace[game.PlaceId]', block, rel)

@@ -63,7 +63,7 @@ function SeamFloor.start()
 		return
 	end
 	local seam = seamPart()
-	if not seam then
+	if typeof(seam) ~= "Instance" or not seam:IsA("BasePart") then
 		print("[Seam] no seam shard found")
 		return
 	end

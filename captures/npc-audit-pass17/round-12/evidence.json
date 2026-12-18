@@ -1,0 +1,17 @@
+{
+  "pass": 17,
+  "round": 12,
+  "title": "TalkBox.stopWalk reads the Humanoid WalkSpeed inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "ba3e6dfb5",
+  "test_file": "scripts/test/test_npc_pass17_round12.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/client/TalkBox.luau",
+    "projects/hidden-gems/Client/TalkBox.luau",
+    "scripts/test/test_npc_pass17_round12.py"
+  ]
+}

@@ -123,7 +123,12 @@ function OreNodes.dress(node: any, index: number): string
 		node:SetAttribute("Pick", safePick)
 	end
 	if node:GetAttribute("Hits") == nil then
-		node:SetAttribute("Hits", Config.seamHits)
+		-- Pass 44 round 19: a non-number, non-string Config.seamHits must not be stamped raw.
+		local seamHits = Config.seamHits
+		if type(seamHits) ~= "number" and type(seamHits) ~= "string" then
+			seamHits = 4
+		end
+		node:SetAttribute("Hits", seamHits)
 	end
 	local safeHits = validCount(node:GetAttribute("Hits"), validCount(Config.seamHits, 1))
 	if safeHits ~= node:GetAttribute("Hits") then

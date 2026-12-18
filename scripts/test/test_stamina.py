@@ -234,7 +234,10 @@ print(string.format("STAMINA OK sprint=%.1fs lockedWalkFrames=%d emptyToFull=%.3
         self.assertIn("billboard.Parent = gui", self.bar)
         self.assertIn('gui.Name = "HG_SprintBar"', self.bar)
         self.assertIn("gui.Parent = playerGui", self.bar)
-        self.assertIn('root = character and character:FindFirstChild("HumanoidRootPart")', self.bar)
+        # World pass 13 rounds 1-5 (e5839569) wraps the root lookup in pcall.
+        self.assertIn("local okChar, root = pcall(function()", self.bar)
+        self.assertIn('return character and character:FindFirstChild("HumanoidRootPart")', self.bar)
+        self.assertIn("if not okChar then", self.bar)
         self.assertIn("billboard.Adornee = root", self.bar)
         self.assertIn('track.Name = "Track"', self.bar)
         self.assertIn('fill.Name = "Fill"', self.bar)

@@ -2,7 +2,7 @@ local TweenService = game:GetService("TweenService")
 local folder = workspace:WaitForChild("HG_HollowLanterns_Detail", 30)
 if folder then
 	for _, model in ipairs(folder:GetChildren()) do
-		if model:IsA("Model") and model:GetAttribute("Sway") then
+		if model:IsA("Model") and model:GetAttribute("Sway") == true then
 			local root = model:FindFirstChild("SwayRoot")
 			if root and root:IsA("BasePart") then
 				task.spawn(function()
@@ -11,10 +11,16 @@ if folder then
 					local b = base * CFrame.Angles(math.rad(-0.45), 0, math.rad(-0.25))
 					local info = TweenInfo.new(7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
 					while root.Parent do
-						TweenService:Create(root, info, { CFrame = a }):Play()
+						local ok1 = pcall(function()
+							TweenService:Create(root, info, { CFrame = a }):Play()
+						end)
+						if not ok1 or not root.Parent then break end
 						task.wait(7)
 						if not root.Parent then break end
-						TweenService:Create(root, info, { CFrame = b }):Play()
+						local ok2 = pcall(function()
+							TweenService:Create(root, info, { CFrame = b }):Play()
+						end)
+						if not ok2 or not root.Parent then break end
 						task.wait(7)
 					end
 				end)

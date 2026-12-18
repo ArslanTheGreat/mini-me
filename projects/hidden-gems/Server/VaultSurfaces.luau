@@ -9,6 +9,9 @@ local M = Enum.Material
 local IN = { x0 = 4310, x1 = 4390, y0 = -125, y1 = -88, z0 = 1095, z1 = 1195 }
 
 local function inVault(p)
+	if typeof(p) ~= "Vector3" then
+		return false
+	end
 	return p.X >= IN.x0 and p.X <= IN.x1 and p.Y >= IN.y0 and p.Y <= IN.y1 and p.Z >= IN.z0 and p.Z <= IN.z1
 end
 
