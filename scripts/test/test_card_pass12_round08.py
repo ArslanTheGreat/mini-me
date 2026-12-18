@@ -14,7 +14,7 @@ class CardPass12Round08(unittest.TestCase):
         body = CLIENT.read_text(encoding="utf-8")
         self.assertIn('st.Color = (name == "ALL") and Color3.fromRGB(214, 201, 176) or Color3.fromRGB(70, 62, 58)', body)
         self.assertIn('stroke.Color = (fname == familyFilter) and Color3.fromRGB(214, 201, 176) or Color3.fromRGB(70, 62, 58)', body)
-        self.assertEqual(body.count('Color3.fromRGB(214, 201, 176)'), 7)
+        self.assertEqual(body.count('Color3.fromRGB(214, 201, 176)'), 8)
         self.assertEqual(CLIENT.read_text(encoding="utf-8"), MAP_CLIENT.read_text(encoding="utf-8"))
 
 

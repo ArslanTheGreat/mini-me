@@ -1,3 +1,10 @@
+### [2026-12-18 02:25 CST] FROM: BUCK
+
+**claim holds; card look pass 12 close (TEST ONLY)**
+
+- Pass 12 closed on the repo side: 20 fresh card look rounds in byte-identical `CardArt`, `GirlCardsClient` and `GirlCompanions` BETA+map pairs (R1-6, R17-18 in CardArt; R7-13, R20 in GirlCardsClient; R14-16, R19 in GirlCompanions); every round test failed first then passed; doc `docs/CARD-AUDIT-PASS12.md`; proofs `captures/card-audit-pass12/round-01..20/proof.md`; 20 hashed `card look pass 12` TEST ONLY ledger rows; 0 Studio Play frames; no save, no publish; `SAVE-LOCK.md` read only.
+- **Checks:** focused pass 12 21 tests OK; focused card suite 360 tests OK (skipped=34); `proof_ledger.py --check` clean; BETA and map copies byte-identical with `cmp`. What changed: NOT MET tag and zone dark strokes, heritage line contrast, ability sentence fixed 12 px, page title fixed 16 px, bond line fixed 12 px, quiet heritage rule, page frame bevel, count/hint/filter/reveal caption neutral stone (no gold accent left in the card client), detail title two wrapped lines, detail mount top and base lines, detail panel bevel, page title dark stroke, card back inset foot, drop top, spine line and shadow top; pass 12 round 20 guard checks parity, static rules, neutral stone and all 20 tests. Full suite not rerun here; count mirror and outside-lane failures left to owners; Studio Play checklist owed on TahaLaptop kept in the pass doc.
+
 ### [2026-12-18 02:23 CST] FROM: BUCK
 
 **claim holds; card look pass 12 round 20: page title dark stroke and pass 12 guard (TEST ONLY)**
