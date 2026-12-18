@@ -196,7 +196,8 @@ class CoreChanceGuard(unittest.TestCase):
 
         pop = drop.split("local function popCore(", 1)[1].split("\nend", 1)[0]
         self.assertIn('local kind = seam:GetAttribute("Kind")', pop)
-        self.assertIn("local def = kind and Config.nodes[kind] or nil", pop)
+        # Pickaxe pass 36 round 12 (a3bbe152) guards a non-table Config.nodes before popCore reads it.
+        self.assertIn("local def = kind and Config.nodes and Config.nodes[kind] or nil", pop)
         self.assertIn("local roll = nextCoreRoll()", pop)
         self.assertIn("if not (def and def.guaranteedCore) and roll >= Config.coreChance then", pop)
         self.assertNotIn("math.random", pop, "popCore must not use the shared unseeded math.random stream")

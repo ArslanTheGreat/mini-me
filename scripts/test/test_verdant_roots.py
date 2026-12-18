@@ -99,7 +99,9 @@ class VerdantServerTest(unittest.TestCase):
         bite_start = self.mine.index("local function startBatBites")
         bite_end = self.mine.index("function MineLife.start", bite_start)
         bites = self.mine[bite_start:bite_end]
-        self.assertIn('tonumber(c.model:GetAttribute("HG_RootUntil"))', bites)
+        # Pickaxe pass 38 round 17 (8bd2b497) reads the raw attribute before a type guard and tonumber.
+        self.assertIn('local rawRootUntil = c.model:GetAttribute("HG_RootUntil")', bites)
+        self.assertIn("local rootUntil = tonumber(rawRootUntil) or 0", bites)
         self.assertIn("now >= rootUntil", bites)
         self.assertIn('c.kind == "bat"', bites)
 

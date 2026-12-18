@@ -1,4 +1,3 @@
-### [2026-12-18 04:19] FROM: BUCK
 
 **claim holds; movement audit pass 36 handoff and queue entry (TEST ONLY)**
 
@@ -53,6 +52,12 @@ Pass 24 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass24/`
 
 Round 1 3ae240b2 and rounds 2-20 44d9d566; 20 npc pass 14 TEST ONLY ledger rows; QUEUE OK; proof ledger PLAY FRAME 0, TEST ONLY 2626.
 Full suite 5801 tests with 15 failures and 1 error (2 count mirror, 13 outside lane including 2 stale Guidance pins reported, 0 NPC failures); maintain --check exit 1, no count mirror written; 0 Studio Play frames.
+### [2026-12-18 04:13] FROM: BUCK
+
+**claim holds; fix 8 stale pins in older tests; count mirror stays at origin's latest while outside-lane failures remain on newest main (TEST ONLY)**
+
+Pins updated only, each naming its source commit: PhysicalMining Config.nodes (a3bbe152) in test_core_chance and test_node_reconciliation, MineLife bats root (8bd2b497) in test_verdant_roots, Guidance boardPad padZ (994edb35) in test_world_pass6_round11, plus DayCycle (34dbf0ae), UltimateBar (85030c26), PhotoHelper (4e143368) and FindGround (cd45ec1b) in test_lighting_writers, test_world_pass1_round7, test_world_pass2_round7 and test_world_pass7_round14.
+On the pre-rebase main this commit made the suite green at 5687 tests and maintain.py --check passed. After rebasing onto newest main (5801 tests) 6 new failures come from later lanes: test_verdant_roots critter loop (pickaxe pass 39), test_world_pass11_round15 MoodLight and test_world_pass11_round19 WorldPaint (world pass 12), test_world_pass3_round7 and test_world_pass5_round14 Guidance (NPC pass 14), test_world_pass6_round6 VillageCavern (map pass 23), plus 2 count-mirror tests; mirror stays at origin's latest count, maintain.py --check exits 1; TEST ONLY, no source touched, no save, no publish.
 
 ### [2026-12-18 04:12] FROM: BUCK
 
