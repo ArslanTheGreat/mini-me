@@ -133,3 +133,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-16/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass19_round16.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - Edge tap valid id guard
+
+- **Fault / gap:** An edge card tap callback could clone the party list and call SetParty with a table or non-finite girl id.
+- **Fix:** Return early from the edge card tap callback when girl.id is not a string or finite number. Fix commit `347705f10`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-17/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round17.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.

@@ -1,3 +1,10 @@
+### [2026-12-18 12:10] FROM: BUCK
+
+**claim holds; card look pass 19 round 17: Edge tap valid id guard (TEST ONLY)**
+
+Edge tap valid id guard landed; proof under captures/card-audit-pass19/round-17/ and docs/CARD-AUDIT-PASS19.md.
+test_card_pass19_round17.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 12:09] FROM: BUCK
 
 **claim holds; card look pass 19 round 16: Grid tap valid id guard (TEST ONLY)**
