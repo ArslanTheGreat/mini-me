@@ -390,6 +390,8 @@ local function hurt(player: Player, amount: number, from: Vector3)
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then return end
+	-- Pass 25 round 14: a non-BasePart root must not be read for its Position.
+	if not root:IsA("BasePart") then return end
 	-- Pass 22 round 5: a non-finite root position or hit origin must not become a NaN knockback.
 	local origin = root.Position
 	if origin.X ~= origin.X or origin.Y ~= origin.Y or origin.Z ~= origin.Z
@@ -464,6 +466,10 @@ local function ownedGirl(player: Player): Model?
 	end)
 	if not DeepWell then return nil end
 	local state = DeepWell.state(player)
+	-- Pass 25 round 12: a non-table DeepWell state or collection must not error the girl scan.
+	if type(state) ~= "table" or type(state.collection) ~= "table" then
+		return nil
+	end
 	local folder = workspace:FindFirstChild("DeepWellGirls")
 	if not folder then return nil end
 	for _, id in ipairs({ "fighter", "miner" }) do
@@ -633,6 +639,8 @@ local function swingReach(player: Player, dir: Vector3?): { number }
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then return {} end
+	-- Pass 25 round 13: a non-BasePart root must not be read for its Position.
+	if not root:IsA("BasePart") then return {} end
 	local origin = root.Position
 	-- Pass 22 round 6: a non-finite root position must not make every offset NaN.
 	if origin.X ~= origin.X or origin.Y ~= origin.Y or origin.Z ~= origin.Z
@@ -821,6 +829,10 @@ local function startRemotes()
 		local hits = swingReach(player, dir)
 		local ch = player.Character
 		local handPart = ch and (ch:FindFirstChild("Right Arm") or ch:FindFirstChild("HumanoidRootPart"))
+		-- Pass 25 round 15: a non-BasePart arm or root must not be cast for the echo spot.
+		if handPart and not handPart:IsA("BasePart") then
+			handPart = nil
+		end
 		local spot = handPart and (handPart :: BasePart).Position or Vector3.new()
 		local took = false
 		-- Pass 5 round 6: hit from the end so a kill that removes a creature cannot shift the next index.
