@@ -27,6 +27,7 @@ local PickaxeJuice = {}
 PickaxeJuice.FEEL_PASS = 8
 PickaxeJuice.FEEL_PASS_54 = 54
 PickaxeJuice.FEEL_PASS_55 = 55
+PickaxeJuice.FEEL_PASS_56 = 56
 
 PickaxeJuice.CONFIG = {
 	-- one switch for the whole pass: false and every effect below stops, with no other edit
@@ -150,6 +151,22 @@ PickaxeJuice.CONFIG = {
 	soundTailDelay = 0.075,
 	soundTailVolume = 0.28,
 	soundTailPitch = 0.78,
+
+	-- Pickaxe feel pass 56: slash tip/clearance/lift/tail hold, fresh-crack glint and spark fall.
+	slashTipGrow = 0.16,
+	slashClearance = 0.08,
+	slashHitLift = 0.08,
+	slashTailDelay = 0.020,
+	impactCrack = true,
+	impactCrackSeconds = 0.18,
+	impactCrackLength = 0.7,
+	impactCrackWidth = 0.06,
+	impactCrackDelay = 0.02,
+	impactCrackGrowFrom = 0.35,
+	impactCrackColour = Color3.fromRGB(255, 244, 220),
+	oreImpactCrackScale = 1.15,
+	oreImpactCrackWarm = 0.30,
+	sparkFall = 0.22,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the

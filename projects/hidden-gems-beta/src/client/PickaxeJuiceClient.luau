@@ -185,6 +185,20 @@ local function poolIntact(): boolean
 			return false
 		end
 	end
+	-- Pickaxe feel pass 56: the fresh-crack glint pool must be intact too.
+	if type(hitPool.cracks) ~= "table" then
+		return false
+	end
+	for _, slot in ipairs(hitPool.cracks) do
+		if type(slot) ~= "table" or type(slot.parts) ~= "table" then
+			return false
+		end
+		for _, part in ipairs(slot.parts) do
+			if not part.Parent then
+				return false
+			end
+		end
+	end
 	return true
 end
 
@@ -285,7 +299,7 @@ local function ensurePool()
 			end
 		end
 	end
-	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0, slash = {}, sparks = {}, stars = {}, dust = {}, rings = {} }
+	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0, slash = {}, sparks = {}, stars = {}, dust = {}, rings = {}, cracks = {} }
 
 	local ball = Instance.new("Part")
 	ball.Name = "HG_HitFlash"
@@ -457,6 +471,25 @@ local function ensurePool()
 	ring.Parent = folder
 	ringSlot.part = ring
 	table.insert(made.rings, ringSlot)
+	-- Pickaxe feel pass 56: one pooled fresh-crack glint (two bars) writes on and fades.
+	local crackSlot = { parts = {}, token = 0, tweens = {} }
+	for _ = 1, 2 do
+		local bar = Instance.new("Part")
+		bar.Name = "HG_HitCrack"
+		bar.Size = Vector3.new(0.7, 0.06, 0.02)
+		bar.CFrame = PARK
+		bar.Color = Color3.fromRGB(255, 244, 220)
+		bar.Material = Enum.Material.Neon
+		bar.Transparency = 1
+		bar.Anchored = true
+		bar.CanCollide = false
+		bar.CanQuery = false
+		bar.CanTouch = false
+		bar.CastShadow = false
+		bar.Parent = folder
+		table.insert(crackSlot.parts, bar)
+	end
+	table.insert(made.cracks, crackSlot)
 	hitPool = made
 	return made
 end
@@ -637,6 +670,22 @@ local function clearLook()
 			if slot.part and slot.part.Parent then
 				slot.part.Transparency = 1
 				slot.part.CFrame = PARK
+			end
+		end
+		for _, slot in ipairs(p.cracks or {}) do
+			slot.token += 1
+			for _, tween in ipairs(slot.tweens) do
+				pcall(function()
+					tween:Cancel()
+				end)
+			end
+			table.clear(slot.tweens)
+			for _, bar in ipairs(slot.parts) do
+				if bar.Parent then
+					bar.Transparency = 1
+					bar.CFrame = PARK
+					bar.Size = Vector3.new(0.7, 0.06, 0.02)
+				end
 			end
 		end
 	end
@@ -843,6 +892,12 @@ local function slash(at: Vector3, colour: Color3)
 		right = right.Unit
 	end
 	center = center + right * arcSide + Vector3.new(0, arcLift, 0)
+	-- Pickaxe feel pass 56 round 07: the slash sits a hair toward the camera so it clears the seam face.
+	local slashClearance = math.clamp(finiteNumber(CONFIG.slashClearance, 0.08), 0, 0.3)
+	center = center - look * slashClearance
+	-- Pickaxe feel pass 56 round 08: hit slashes sit a little higher at chest height.
+	local slashHitLift = math.clamp(finiteNumber(CONFIG.slashHitLift, 0.08), 0, 0.3)
+	center = center + Vector3.new(0, slashHitLift, 0)
 	span = span * feel.spanScale
 	span = span * arcSpan
 	span = span * Juice.hitStreakSpan(state.hitHeat)
@@ -868,6 +923,9 @@ local function slash(at: Vector3, colour: Color3)
 		local pop = math.clamp(finiteNumber(swing and swing.pop, 1), 0.7, 1.4)
 		scaleFrom = math.clamp(1 + (scaleFrom - 1) * pop, 1, 1.6)
 		arc.Size = Vector3.new(length * scaleFrom, thin * scaleFrom, slashDepth * scaleFrom)
+		-- Pickaxe feel pass 56 round 06: the leading segment stretches so the slash tip reads longer.
+		local tipGrow = math.clamp(finiteNumber(CONFIG.slashTipGrow, 0.16), 0, 0.4)
+		arc.Size = Vector3.new(arc.Size.X * (1 + lead * tipGrow), arc.Size.Y, arc.Size.Z)
 		arc.CFrame = basis * CFrame.new(radial.X * radius, radial.Y * radius, -0.08) * CFrame.Angles(0, 0, -theta)
 		arc.Color = safeColour
 		local segmentMix = 0.45 + 0.55 * math.abs(t - 0.5) * 2
@@ -890,6 +948,9 @@ local function slash(at: Vector3, colour: Color3)
 		local order = if sweep < 0 then count - i else i - 1
 		local delay = order * stagger
 		delay = delay * Juice.hitStreakSlashStagger(state.hitHeat)
+		-- Pickaxe feel pass 56 round 12: trailing segments wait a touch longer so the slash tail lingers.
+		local tailHold = math.clamp(finiteNumber(CONFIG.slashTailDelay, 0.020), 0, 0.05)
+		delay = delay + (1 - t) * tailHold
 		local function startFade()
 			if slot.token ~= token then
 				return
@@ -1009,6 +1070,9 @@ local function sparks(at: Vector3, colour: Color3)
 			spark.Transparency = 0
 			local reach = Juice.hitStreakReach(streak, finiteNumber(CONFIG.sparkReach, 2.4))
 			local endPos = at + dir * reach
+			-- Pickaxe feel pass 56 round 11: sparks arc and fall instead of flying flat.
+			local sparkFall = math.clamp(finiteNumber(CONFIG.sparkFall, 0.22), 0, 0.6)
+			endPos = endPos + Vector3.new(0, -sparkFall, 0)
 			local endCF = CFrame.lookAt(endPos, endPos + dir) * CFrame.Angles(0, 0, math.rad(spinDeg * (if i % 2 == 0 then 1 else -1)))
 			local delay = (i - 1) * stagger
 			local function launch()
@@ -2212,6 +2276,139 @@ local function impactDust(at: Vector3, colour: Color3)
 	end
 end
 
+-- Pickaxe feel pass 56: a pooled fresh-crack glint writes itself on at the hit point and fades.
+local function impactCrack(at: Vector3, colour: Color3, oreHit: boolean)
+	if not Juice.on("impactCrack") then
+		return
+	end
+	if typeof(at) ~= "Vector3" then
+		return
+	end
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return
+	end
+	local made = ensurePool()
+	if not made.cracks or #made.cracks == 0 then
+		return
+	end
+	local slot = made.cracks[1]
+	if type(slot) ~= "table" or type(slot.parts) ~= "table" then
+		return
+	end
+	if type(CONFIG.impactCrackSeconds) ~= "number" and type(CONFIG.impactCrackSeconds) ~= "string" then
+		CONFIG.impactCrackSeconds = nil
+	end
+	local seconds = tonumber(CONFIG.impactCrackSeconds) or 0.18
+	if seconds ~= seconds or seconds <= 0 or math.abs(seconds) == math.huge then
+		seconds = 0.18
+	end
+	if type(CONFIG.impactCrackDelay) ~= "number" and type(CONFIG.impactCrackDelay) ~= "string" then
+		CONFIG.impactCrackDelay = nil
+	end
+	local delay = tonumber(CONFIG.impactCrackDelay) or 0.02
+	if delay ~= delay or delay < 0 or math.abs(delay) == math.huge then
+		delay = 0.02
+	end
+	if type(CONFIG.impactCrackLength) ~= "number" and type(CONFIG.impactCrackLength) ~= "string" then
+		CONFIG.impactCrackLength = nil
+	end
+	local length = tonumber(CONFIG.impactCrackLength) or 0.7
+	if length ~= length or length <= 0 or math.abs(length) == math.huge then
+		length = 0.7
+	end
+	if type(CONFIG.impactCrackWidth) ~= "number" and type(CONFIG.impactCrackWidth) ~= "string" then
+		CONFIG.impactCrackWidth = nil
+	end
+	local width = tonumber(CONFIG.impactCrackWidth) or 0.06
+	if width ~= width or width <= 0 or math.abs(width) == math.huge then
+		width = 0.06
+	end
+	if type(CONFIG.impactCrackGrowFrom) ~= "number" and type(CONFIG.impactCrackGrowFrom) ~= "string" then
+		CONFIG.impactCrackGrowFrom = nil
+	end
+	local growFrom = tonumber(CONFIG.impactCrackGrowFrom) or 0.35
+	if growFrom ~= growFrom or math.abs(growFrom) == math.huge then
+		growFrom = 0.35
+	end
+	growFrom = math.clamp(growFrom, 0.1, 1)
+	local safeColour = if typeof(colour) == "Color3" then colour else profileNow().glow
+	local baseColour = if typeof(CONFIG.impactCrackColour) == "Color3" then CONFIG.impactCrackColour else Color3.fromRGB(255, 244, 220)
+	local crackColour = baseColour:Lerp(safeColour, 0.3)
+	if oreHit then
+		if type(CONFIG.oreImpactCrackScale) ~= "number" and type(CONFIG.oreImpactCrackScale) ~= "string" then
+			CONFIG.oreImpactCrackScale = nil
+		end
+		local oreScale = tonumber(CONFIG.oreImpactCrackScale) or 1.15
+		if oreScale ~= oreScale or oreScale <= 0 or math.abs(oreScale) == math.huge then
+			oreScale = 1.15
+		end
+		length = length * oreScale
+		width = width * oreScale
+		if type(CONFIG.oreImpactCrackWarm) ~= "number" and type(CONFIG.oreImpactCrackWarm) ~= "string" then
+			CONFIG.oreImpactCrackWarm = nil
+		end
+		local oreWarm = tonumber(CONFIG.oreImpactCrackWarm) or 0.30
+		if oreWarm ~= oreWarm or math.abs(oreWarm) == math.huge then
+			oreWarm = 0.30
+		end
+		crackColour = crackColour:Lerp(Color3.fromRGB(255, 214, 120), math.clamp(oreWarm, 0, 1))
+	end
+	slot.token += 1
+	local token = slot.token
+	for _, tween in ipairs(slot.tweens) do
+		pcall(function()
+			tween:Cancel()
+		end)
+	end
+	table.clear(slot.tweens)
+	local camera = workspace.CurrentCamera
+	if camera ~= nil and typeof(camera) ~= "Instance" then
+		camera = nil
+	end
+	local look = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
+	if typeof(look) ~= "Vector3" or look.Magnitude < 0.05 then
+		look = Vector3.new(0, 0, -1)
+	end
+	local basis = CFrame.lookAt(at, at + look)
+	local roll = (os.clock() * 113) % 360
+	local function show()
+		if slot.token ~= token then
+			return
+		end
+		for i, bar in ipairs(slot.parts) do
+			if bar and bar.Parent then
+				local angle = if i % 2 == 0 then -38 else 32
+				local shift = if i % 2 == 0 then length * 0.16 else -length * 0.16
+				bar.Size = Vector3.new(length * growFrom, width, 0.02)
+				bar.CFrame = basis * CFrame.new(shift, 0, -0.02) * CFrame.Angles(0, 0, math.rad(angle + roll))
+				bar.Color = crackColour
+				bar.Transparency = 0.06
+				local tween = TweenService:Create(bar, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+					Size = Vector3.new(length, width * 0.5, 0.02),
+					Transparency = 1,
+				})
+				table.insert(slot.tweens, tween)
+				tween:Play()
+			end
+		end
+	end
+	if delay > 0 then
+		task.delay(delay, show)
+	else
+		show()
+	end
+	task.delay(delay + seconds + 0.05, function()
+		if slot.token == token then
+			for _, bar in ipairs(slot.parts) do
+				if bar.Parent then
+					bar.Transparency = 1
+					bar.CFrame = PARK
+				end
+			end
+		end
+	end)
+end
+
 -- Pickaxe feel pass 55: a short shockwave ring grows from the impact point and fades.
 local function impactRing(at: Vector3, colour: Color3, oreHit: boolean)
 	if not Juice.on("impactRing") then
@@ -2398,6 +2595,7 @@ local function onImpact(at, _tier, hitColour, breaking)
 	local oreHit = _tier == "ore"
 	runFx("impact star", impactStar, at, colour, oreHit)
 	runFx("dust", impactDust, at, colour)
+	runFx("impact crack", impactCrack, at, colour, oreHit)
 	runFx("impact ring", impactRing, at, colour, oreHit)
 	if not state.swingSlashDone then
 		runFx("slash", slash, at, colour)
@@ -2617,5 +2815,6 @@ print("[Juice] feel ready: " .. Juice.fxSummary())
 print("[Juice] feel pass 8 ready: " .. Juice.feelSummary())
 print("[Juice] feel pass 54 ready: slash core/lead glint, stage-side swing slash, impact star, dust puff, ore warm star, layered hit sound")
 print("[Juice] feel pass 55 ready: slash rim/start lift, impact shockwave ring, dust lift, low sound tail")
+print("[Juice] feel pass 56 ready: slash tip/clearance/lift/tail hold, fresh-crack glint, spark fall")
 
 return "PickaxeJuiceClient ready"
