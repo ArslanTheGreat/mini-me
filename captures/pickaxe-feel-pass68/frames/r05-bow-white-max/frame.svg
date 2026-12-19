@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R05 stage bow white is capped so later hits stay subtle</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG slashBowWhiteMax 0.045; slash caps bowWhite after the stage 2/3 1.15x scale and before the bow white colour mix.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">old clamp - up to 0.20 white</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+<rect x="60" y="100" width="52" height="30" rx="6" fill="#ffe7c2" opacity="0.2"/>      <text x="30" y="160" fill="#ef7b7b" font-size="12">strong config could wash centre white</text>
+      <text x="12" y="218" fill="#9aa4b2">too bright on stage 2/3</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 68 - capped at 0.045</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+<rect x="60" y="100" width="52" height="30" rx="6" fill="#ffe7c2" opacity="0.045"/>      <text x="30" y="160" fill="#8fd694" font-size="12">stage 1: 0.03; stage 2/3: 0.0345</text>
+      <text x="30" y="182" fill="#ffd27a" font-size="12">cap 0.045 leaves headroom</text>
+      <text x="12" y="218" fill="#9aa4b2">warm lift stays soft</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#9aa4b2" font-size="12">Default bowWhite 0.03 * 1.15 = 0.0345.</text>
+      <text x="18" y="86" fill="#9aa4b2" font-size="12">Cap clamp 0..0.2, default 0.045.</text>
+      <text x="18" y="108" fill="#9aa4b2" font-size="12">Cap runs before colour mix.</text>
+      <text x="18" y="130" fill="#9aa4b2" font-size="12">Stage 1 unchanged at 0.03.</text>
+      <text x="18" y="152" fill="#9aa4b2" font-size="12">bowSoft and bowGlint cap follow.</text>
+      <text x="12" y="218" fill="#9aa4b2">stage boost subtle</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: R05 stage bow white is capped so later hits stay subtle</text>  </g>
+</svg>

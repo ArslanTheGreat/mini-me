@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R01 chip pitches off plane so the twist reads struck, not square</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG firstSeamChipPitch 12; weakSpot adds CFrame.Angles(rad(chipPitch), 0, 0) after the 20 deg tilt and before chipColour.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 67 - flat in-plane spin</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <rect x="120" y="62" width="94" height="84" rx="8" fill="#3a3f49" stroke="#565d6a"/>
+      <rect x="145.0" y="97.0" width="30" height="18" rx="3" fill="#fff0d2" opacity="1.0" transform="rotate(20 160 106)"/>
+      <text x="30" y="162" fill="#ef7b7b" font-size="12">square face turns in plane only</text>
+      <text x="12" y="218" fill="#9aa4b2">can read as a spinning square</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 68 - pitched flake</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <rect x="120" y="62" width="94" height="84" rx="8" fill="#3a3f49" stroke="#565d6a"/>
+      <rect x="145.0" y="98.0" width="30" height="12" rx="3" fill="#fff0d2" opacity="1.0" transform="rotate(20 160 104) skewY(-10)"/>
+      <text x="30" y="162" fill="#8fd694" font-size="12">12 deg pitch shows thickness and angle</text>
+      <text x="30" y="184" fill="#ffd27a" font-size="12">adds to 20 deg tilt, pooled part kept</text>
+      <text x="12" y="218" fill="#9aa4b2">flips off plane, reads rock chip</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#9aa4b2" font-size="12">Pitch adds to tilt, does not replace it.</text>
+      <text x="18" y="86" fill="#9aa4b2" font-size="12">Clamp 0..30, default 12.</text>
+      <text x="18" y="108" fill="#9aa4b2" font-size="12">Runs before colour and tween.</text>
+      <text x="18" y="130" fill="#9aa4b2" font-size="12">Hit-two Ball restore unchanged.</text>
+      <text x="18" y="152" fill="#9aa4b2" font-size="12">Twist stays 45 deg in plane.</text>
+      <text x="12" y="218" fill="#9aa4b2">struck flake, not square</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: R01 chip pitches off plane so the twist reads struck, not square</text>  </g>
+</svg>

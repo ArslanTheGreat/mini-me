@@ -1171,6 +1171,11 @@ local function slash(at: Vector3, colour: Color3)
 	span = span * feel.spanScale
 	span = span * arcSpan
 	span = span * Juice.hitStreakSpan(state.hitHeat)
+	-- Pickaxe feel pass 68 round 07: the breaking blow widens the arc a little so the last hit reads stronger.
+	local breakSpan = math.clamp(finiteNumber(CONFIG.slashBreakSpan, 0.08), 0, 0.25)
+	if state.impactBreaking == true then
+		span = span * (1 + breakSpan)
+	end
 	local tiltDeg = if stage == 2 then -25 elseif stage == 3 then 25 else 0
 	tiltDeg = tiltDeg + feel.extraTilt
 	tiltDeg = tiltDeg + arcTilt
@@ -1188,6 +1193,8 @@ local function slash(at: Vector3, colour: Color3)
 		local leadOrder = if sweep < 0 then count - i else i - 1
 		local leadGlow = math.clamp(finiteNumber(CONFIG.slashLeadGlow, 0.18), 0, 0.4)
 		local lead = if leadOrder == 0 then 1 else 0
+		-- Pickaxe feel pass 68 round 02: the next segment follows the lead reach so the forward arc stays joined.
+		local leadFollow = if leadOrder == 1 then math.clamp(finiteNumber(CONFIG.slashLeadFollow, 0.03), 0, 0.15) else 0
 		local theta = -span / 2 + span * t
 		local radial = Vector3.new(math.sin(theta), math.cos(theta), 0)
 		local taper = math.clamp(finiteNumber(CONFIG.slashTaper, 0.55), 0, 0.9)
@@ -1212,6 +1219,11 @@ local function slash(at: Vector3, colour: Color3)
 		arc.CFrame = basis * CFrame.new(radial.X * radius, radial.Y * radius, -0.08) * CFrame.Angles(0, 0, -theta)
 		-- Pickaxe feel pass 66 round 09: the middle of the slash bows toward the camera so the crescent reads as a curve, not a flat bar.
 		local slashCrescentBow = math.clamp(finiteNumber(CONFIG.slashCrescentBow, 0.05), 0, 0.2)
+		-- Pickaxe feel pass 68 round 08: the breaking blow bows the crescent a little deeper.
+		if state.impactBreaking == true then
+			local breakBow = math.clamp(finiteNumber(CONFIG.slashBreakBow, 0.03), 0, 0.15)
+			slashCrescentBow = math.clamp(slashCrescentBow * (1 + breakBow), 0, 0.2)
+		end
 		arc.CFrame = arc.CFrame - look * (math.sin(math.pi * t) * slashCrescentBow)
 		-- Pickaxe feel pass 66 round 10: the bowed middle of the crescent is a little deeper so the arc reads fuller.
 		local slashCrescentBelly = math.clamp(finiteNumber(CONFIG.slashCrescentBelly, 0.06), 0, 0.25)
@@ -1221,10 +1233,24 @@ local function slash(at: Vector3, colour: Color3)
 		arc.CFrame = arc.CFrame * CFrame.Angles(0, math.rad(slashCrescentTurn * math.cos(math.pi * t)), 0)
 		-- Pickaxe feel pass 67 round 09: the leading tip reaches a little outward so the swing reads eager.
 		local leadReach = math.clamp(finiteNumber(CONFIG.slashLeadReach, 0.06), 0, 0.2)
+		-- Pickaxe feel pass 68 round 09: the breaking blow reaches the lead tip a little further.
+		if state.impactBreaking == true then
+			local breakLead = math.clamp(finiteNumber(CONFIG.slashBreakLead, 0.03), 0, 0.15)
+			leadReach = math.clamp(leadReach + breakLead, 0, 0.25)
+		end
 		arc.CFrame = arc.CFrame + radial * (lead * leadReach)
+		arc.CFrame = arc.CFrame + radial * leadFollow
 		-- Pickaxe feel pass 67 round 10: the trailing tail draws slightly inward so the crescent tapers into it.
 		local tailDraw = math.clamp(finiteNumber(CONFIG.slashTailDraw, 0.04), 0, 0.15)
+		-- Pickaxe feel pass 68 round 11: the breaking blow draws the tail in a little more.
+		if state.impactBreaking == true then
+			local breakTail = math.clamp(finiteNumber(CONFIG.slashBreakTail, 0.02), 0, 0.1)
+			tailDraw = math.clamp(tailDraw + breakTail, 0, 0.2)
+		end
+		-- Pickaxe feel pass 68 round 03: the segment before the tail follows the draw so the back arc stays joined.
+		local tailFollow = if leadOrder == count - 2 and count >= 3 then math.clamp(finiteNumber(CONFIG.slashTailFollow, 0.02), 0, 0.12) else 0
 		arc.CFrame = arc.CFrame - radial * ((1 - t) * tailDraw)
+		arc.CFrame = arc.CFrame - radial * tailFollow
 		-- Pickaxe feel pass 58 round 07: the trailing slash edge lifts slightly as it lingers.
 		local tailLift = math.clamp(finiteNumber(CONFIG.slashTailLift, 0.07), 0, 0.25)
 		arc.CFrame = arc.CFrame + Vector3.new(0, (1 - t) * tailLift, 0)
@@ -1271,6 +1297,8 @@ local function slash(at: Vector3, colour: Color3)
 		-- Pickaxe feel pass 67 round 12: later combo stages catch a touch more bow light, still capped at 0.2.
 		local slashBowStage = math.clamp(finiteNumber(CONFIG.slashBowStage, 0.15), 0, 0.5)
 		bowWhite = math.clamp(bowWhite * (1 + (if stage >= 2 then slashBowStage else 0)), 0, 0.2)
+		-- Pickaxe feel pass 68 round 05: cap the stage bow light so the centre stays subtle.
+		bowWhite = math.min(bowWhite, math.clamp(finiteNumber(CONFIG.slashBowWhiteMax, 0.045), 0, 0.2))
 		arc.Color = arc.Color:Lerp(Color3.fromRGB(255, 248, 232), bendBand * bowWhite)
 		-- Pickaxe feel pass 66 round 12: the bowed centre also warms slightly toward the hot hit colour.
 		local bowHeat = math.clamp(finiteNumber(CONFIG.slashBowHeat, 0.04), 0, 0.2)
@@ -1278,17 +1306,29 @@ local function slash(at: Vector3, colour: Color3)
 		-- Pickaxe feel pass 67 round 08: soften the bowed centre back toward the base colour so the warm centre stays subtle on strong streaks.
 		local bowSoft = math.clamp(finiteNumber(CONFIG.slashBowSoft, 0.03), 0, 0.15)
 		arc.Color = arc.Color:Lerp(safeColour, bendBand * bowSoft)
+		-- Pickaxe feel pass 68 round 10: the breaking blow adds a small warm white lift at the bowed centre.
+		if state.impactBreaking == true then
+			local breakWhite = math.clamp(finiteNumber(CONFIG.slashBreakWhite, 0.03), 0, 0.15)
+			arc.Color = arc.Color:Lerp(Color3.fromRGB(255, 248, 232), bendBand * breakWhite)
+		end
 		arc.Transparency = math.max(0.02, arc.Transparency - coreGlow * coreBand)
 		-- Pickaxe feel pass 60 round 06: the slash crest band glints a touch brighter as it lingers.
 		local crestGlint = math.clamp(finiteNumber(CONFIG.slashCrestGlint, 0.06), 0, 0.2)
 		arc.Transparency = math.max(0.02, arc.Transparency - coreBand * crestGlint)
 		-- Pickaxe feel pass 67 round 11: the bowed centre glints a touch brighter so the curve reads clean.
 		local bowGlint = math.clamp(finiteNumber(CONFIG.slashBowGlint, 0.02), 0, 0.1)
+		-- Pickaxe feel pass 68 round 04: cap the centre glint so it stays subtle.
+		bowGlint = math.min(bowGlint, math.clamp(finiteNumber(CONFIG.slashBowGlintCap, 0.03), 0, 0.1))
 		arc.Transparency = math.max(0.02, arc.Transparency - bendBand * bowGlint)
 		-- Pickaxe feel pass 54 round 07: the leading segment gets a short glint.
 		arc.Transparency = math.max(0.02, arc.Transparency - lead * leadGlow)
 		-- Pickaxe feel pass 55 round 06: the outer rim of the arc glints so the crescent reads clean.
 		local rimGlow = math.clamp(finiteNumber(CONFIG.slashRimGlow, 0.14), 0, 0.35)
+		-- Pickaxe feel pass 68 round 12: the breaking blow lifts the rim glint a touch.
+		if state.impactBreaking == true then
+			local breakRim = math.clamp(finiteNumber(CONFIG.slashBreakRim, 0.03), 0, 0.15)
+			rimGlow = math.clamp(rimGlow + breakRim, 0, 0.4)
+		end
 		local rim = math.abs(t - 0.5) * 2
 		-- Pickaxe feel pass 59 round 06: the outer slash rim warms toward the hot colour as it lingers.
 		local rimHeat = math.clamp(finiteNumber(CONFIG.slashRimHeat, 0.08), 0, 0.3)
@@ -3086,6 +3126,8 @@ local function weakSpot(at: Vector3, colour: Color3, seam, breakingHit: boolean)
 		-- Pickaxe feel pass 66 round 08: dark flat Slate tiers add a small tier hint so the chip reads on obsidian and uranium.
 		if isDarkTier() then
 			local darkHint = math.clamp(finiteNumber(CONFIG.firstSeamChipDarkHint, 0.05), 0, 0.2)
+			-- Pickaxe feel pass 68 round 06: cap the dark tier hint so the chip stays near the weak spot palette.
+			darkHint = math.min(darkHint, math.clamp(finiteNumber(CONFIG.firstSeamChipDarkCap, 0.06), 0, 0.2))
 			chipColour = chipColour:Lerp(profileNow().glow, darkHint)
 		end
 		-- Pickaxe feel pass 66 round 04: the chip pops a little larger as it fades so it reads as a struck flake.
@@ -3112,6 +3154,9 @@ local function weakSpot(at: Vector3, colour: Color3, seam, breakingHit: boolean)
 		-- Pickaxe feel pass 67 round 04: the flake sits tilted so it reads angled, not flat or round.
 		local chipTilt = math.clamp(finiteNumber(CONFIG.firstSeamChipTilt, 20), 0, 45)
 		part.CFrame = part.CFrame * CFrame.Angles(0, 0, math.rad(chipTilt))
+		-- Pickaxe feel pass 68 round 01: pitch the flake off plane so the twist reads as a struck chip, not a square turning flat.
+		local chipPitch = math.clamp(finiteNumber(CONFIG.firstSeamChipPitch, 12), 0, 30)
+		part.CFrame = part.CFrame * CFrame.Angles(math.rad(chipPitch), 0, 0)
 		part.Color = chipColour
 		part.Transparency = chipAlpha
 		-- Pickaxe feel pass 67 round 06: the flake twists a little as it fades so it reads as a struck chip.
@@ -3791,5 +3836,6 @@ print("[Juice] feel pass 64 ready: tier calm mixes, hold caps and weak spot life
 print("[Juice] feel pass 65 ready: dark tier hint restored on obsidian and uranium, short hold beats read, weak spot clears before fast swing, star ring crack and impact dust carry tier hint")
 print("[Juice] feel pass 66 ready: first seam hit chip reads stronger, slash crescent bows and catches warm light at its centre")
 print("[Juice] feel pass 67 ready: first seam chip reads as a tilted spinning flake, crescent follows its curve with lead reach, tail draw and soft centre")
+print("[Juice] feel pass 68 ready: chip pitches off plane, crescent joins follow lead and tail, glint and stage light stay capped, breaking blow arc reads stronger")
 
 return "PickaxeJuiceClient ready"
