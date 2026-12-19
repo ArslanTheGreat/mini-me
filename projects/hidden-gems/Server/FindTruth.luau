@@ -58,8 +58,8 @@ local function report(label, mod)
 			which = "part is wrong"
 			wrong += 1
 		end
-		table.insert(rows, string.format("[Find]   %s | %s | check (%.0f, %.0f, %.0f) | part %s | %.1f studs | %s",
-			f.id, f.name, f.pos.X, f.pos.Y, f.pos.Z,
+		table.insert(rows, string.format("[Find]   %s | %s | rank %s | check (%.0f, %.0f, %.0f) | part %s | %.1f studs | %s",
+			f.id, f.name, tostring(f.rank or "?"), f.pos.X, f.pos.Y, f.pos.Z,
 			part and string.format("(%.0f, %.0f, %.0f)", part.Position.X, part.Position.Y, part.Position.Z) or "none",
 			part and d or -1, which))
 	end
@@ -159,7 +159,7 @@ function Truth.start()
 		label.TextScaled = true
 		label.TextColor3 = Color3.fromRGB(246, 240, 230)
 		label.TextStrokeTransparency = 0.4
-		label.Text = f.name
+		label.Text = f.name .. "  -  " .. tostring(f.rank or "?")
 		label.Parent = billboard
 		built += 1
 	end
