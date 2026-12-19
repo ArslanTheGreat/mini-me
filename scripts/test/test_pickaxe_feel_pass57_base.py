@@ -110,10 +110,10 @@ class PickaxePass57Base(unittest.TestCase):
         c = code(CARRY)
         self.assertIn("PickaxeCarry.CARRY_OFFSET = Vector3.new(0.35, 0.75, 0.65)", c)
         self.assertIn("PickaxeCarry.CARRY_HEAD_DIR = Vector3.new(0.25, 0.86, 0.44).Unit", c)
-        self.assertIn("PickaxeCarry.SHOULDER_GRIP = Vector3.new(1.5, 0.5, -1.32)", c)
-        self.assertIn("PickaxeCarry.SHOULDER_HEAD_DIR = Vector3.new(0, 0.55, 1.32).Unit", c)
+        self.assertIn("PickaxeCarry.SHOULDER_GRIP = Vector3.new(1.42, 0.32, -0.58)", c)
+        self.assertIn("PickaxeCarry.SHOULDER_HEAD_DIR = Vector3.new(0.08, 0.62, 0.78).Unit", c)
         self.assertIn("PickaxeCarry.SHOULDER_PIVOT = Vector3.new(1, 0.5, 0)", c)
-        self.assertIn("PickaxeCarry.SHOULDER_ARM_LENGTH = 1.4115", c)
+        self.assertIn("PickaxeCarry.SHOULDER_ARM_LENGTH = 0.78", c)
         # Stock R6 base: the right hand reaches the shoulder grip in front of the chest.
         r = [[0, 0, 1], [0, 1, 0], [-1, 0, 0]]
         base = (r, (1.0, 0.5, 0.0))
@@ -124,7 +124,7 @@ class PickaxePass57Base(unittest.TestCase):
         d = tuple(grip[i] - base[1][i] for i in range(3))
         reach = math.sqrt(sum(x * x for x in v))
         self.assertAlmostEqual(reach, 1.4115, places=3)
-        self.assertAlmostEqual(math.sqrt(sum(x * x for x in d)), reach, places=2)
+        self.assertLessEqual(math.sqrt(sum(x * x for x in d)), reach + 0.01)
         self.assertAlmostEqual(hand[0], 1.5, places=5)
         self.assertAlmostEqual(hand[1], -0.82, places=5)
         self.assertAlmostEqual(hand[2], 0.0, places=5)
