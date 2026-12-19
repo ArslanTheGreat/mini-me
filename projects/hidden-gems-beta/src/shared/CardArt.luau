@@ -198,6 +198,7 @@ CardArt.FRAME_FOOT = { x = 6, y = 135, w = 84, h = 1 }
 CardArt.HERO = { x = 2, y = 2, w = 128, h = 112 }
 CardArt.DATA = { x = 2, y = 114, w = 128, h = 84 }
 CardArt.HERO_NAME = { x = 10, y = 3, w = 84, h = 32 }
+CardArt.HERO_STAT_W = 108
 
 local INK = Color3.fromRGB(18, 16, 14) -- #12100E, the card background
 local FRAME = Color3.fromRGB(54, 47, 40) -- #362F28, the stone frame plate
@@ -617,11 +618,12 @@ local function statText(level: number, bondPercent: number): string
 	end
 	bondPercent = math.max(0, math.min(100, math.floor(bondPercent)))
 	local full = string.format("LV %d - BOND %d%%", level, bondPercent)
+	local statW = CardArt.HERO_STAT_W or CardArt.STAT.w
 	local ok, bounds = pcall(function()
 		local TextService = game:GetService("TextService")
 		return TextService:GetTextSize(full, CardArt.LINE_SIZE, Enum.Font.BuilderSansExtraBold, Vector2.new(1000, 1000))
 	end)
-	if ok and typeof(bounds) == "Vector2" and bounds.X <= CardArt.STAT.w then
+	if ok and typeof(bounds) == "Vector2" and bounds.X <= statW then
 		return full
 	end
 	if level > 99 then

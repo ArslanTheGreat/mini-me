@@ -43,6 +43,7 @@ local cardsOn = true
 -- and keeps the card's own shape
 local CARD_W_SCALE = 4.0
 local CARD_H_SCALE = CARD_W_SCALE * CardArt.H / CardArt.W
+local MAX_CARDS = 3
 -- pass 40: no lead shrink; the full redesigned card clears the town board and the Lost Meridian
 -- portal by its lead offset instead of a smaller billboard
 
@@ -61,8 +62,12 @@ end
 
 local function partyKey()
 	local parts = {}
+	local seen = {}
 	for _, id in ipairs(partyList()) do
-		if type(id) == "string" then table.insert(parts, id) end
+		if type(id) == "string" and not seen[id] and #parts < MAX_CARDS then
+			seen[id] = true
+			table.insert(parts, id)
+		end
 	end
 	return parts
 end
@@ -623,6 +628,15 @@ local OFFSETS = {
 	[3] = CFrame.new(15.2, -1.7, 5.6),
 }
 
+local function offsetFor(index)
+	local i = tonumber(index)
+	if not i or i ~= i or i == math.huge or i == -math.huge then
+		i = 1
+	end
+	i = math.max(1, math.min(MAX_CARDS, math.floor(i)))
+	return OFFSETS[i] or OFFSETS[1]
+end
+
 local function rebuildCards()
 	for _, c in ipairs(cards) do
 		c.part:Destroy()
@@ -631,10 +645,11 @@ local function rebuildCards()
 	table.clear(smoothed)
 	local party = partyKey()
 	lastParty = table.concat(party, ",")
-	for i, id in ipairs(party) do
+	for _, id in ipairs(party) do
 		local girl = girlById(id)
-		if girl and i <= 3 then
-			table.insert(cards, makeCard(i, girl))
+		if girl and #cards < MAX_CARDS then
+			local slot = #cards + 1
+			table.insert(cards, makeCard(slot, girl))
 		end
 	end
 end
@@ -668,18 +683,29 @@ end
 local function overlayOpen(): boolean
 	local pg = player:FindFirstChild("PlayerGui")
 	if not pg then
-		return false
+		return true
 	end
 	local edge = pg:GetAttribute("EdgeMenu")
 	if type(edge) == "string" and string.find(edge, "%S") then
 		return true
 	end
+	if edge == true or (type(edge) == "number" and edge == edge and edge ~= 0) then
+		return true
+	end
 	if pg:GetAttribute("HG_RevealCardOpen") == true then
+		return true
+	end
+	local revealCard = pg:GetAttribute("HG_RevealCardOpen")
+	if revealCard == 1 or revealCard == "true" then
 		return true
 	end
 	local function shown(guiName: string, childName: string): boolean
 		local parent = pg:FindFirstChild(guiName)
-		if not parent or not parent:IsA("ScreenGui") or parent.Enabled == false then
+		if not parent then
+			return false
+		end
+		local parentOk = (parent:IsA("ScreenGui") and parent.Enabled ~= false) or (parent:IsA("GuiObject") and parent.Visible == true)
+		if not parentOk then
 			return false
 		end
 		local child = parent:FindFirstChild(childName)
@@ -784,7 +810,7 @@ task.spawn(function()
 			end
 		end
 		for i, c in ipairs(cards) do
-			local target = r.CFrame * (OFFSETS[i] or OFFSETS[1])
+			local target = r.CFrame * offsetFor(i)
 			local bob = CFrame.new(0, math.sin(t * 1.5 + i) * 0.12, 0)
 			target = target * bob
 			local now = smoothed[c.slot]
