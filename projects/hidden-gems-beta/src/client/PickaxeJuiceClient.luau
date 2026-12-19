@@ -260,6 +260,12 @@ local seamStageSeen = setmetatable({}, { __mode = "k" })
 local seamSlotIndex = setmetatable({}, { __mode = "k" })
 local seamSlotCount = 0
 local seamStageCue = { stage = 0, slot = 1, seam = nil }
+-- Pickaxe feel pass 89: slot owner per face, last-seen clock for pruning, reset listeners and cache limits.
+local seamSlotOwner = { nil, nil }
+local seamLastSeen = setmetatable({}, { __mode = "k" })
+local seamStageConns = setmetatable({}, { __mode = "k" })
+local SEAM_CACHE_SECONDS = 20
+local SEAM_CACHE_RANGE = 40
 
 -- Pass 6 round 17: a pool with a destroyed part must be rebuilt, not reused.
 local function poolIntact(): boolean
@@ -1353,6 +1359,21 @@ local function clearLook()
 	state.touchStart = nil
 	state.touchDragging = false
 	state.touchWall = nil
+	-- Pickaxe feel pass 89: look reset closes every seam reset listener and empties every seam cache.
+	for seam, conns in pairs(seamStageConns) do
+		if type(conns) == "table" then
+			for _, conn in ipairs(conns) do
+				pcall(function()
+					conn:Disconnect()
+				end)
+			end
+		end
+		seamStageConns[seam] = nil
+	end
+	table.clear(seamStageConns)
+	table.clear(seamLastSeen)
+	seamSlotOwner[1] = nil
+	seamSlotOwner[2] = nil
 	table.clear(seamHits)
 	-- Pickaxe feel pass 88: a look reset forgets every seam stage and face slot so the next hit starts fresh.
 	table.clear(seamStageSeen)
@@ -1583,6 +1604,107 @@ local function clearActiveSeamCue()
 	seamStageCue.slot = 1
 	state.impactStage = 0
 	state.impactSlot = 1
+end
+
+-- Pickaxe feel pass 89: drop one seam from every cache and close its reset listeners; optionally clear its cue slot.
+local function dropSeamCache(seam, clearCue: boolean)
+	if seam == nil then
+		return
+	end
+	local slot = seamSlotIndex[seam]
+	if clearCue and slot then
+		clearStageSlot(slot)
+	end
+	if slot and seamSlotOwner[slot] == seam then
+		seamSlotOwner[slot] = nil
+	end
+	seamSlotIndex[seam] = nil
+	seamHits[seam] = nil
+	seamStageSeen[seam] = nil
+	seamLastSeen[seam] = nil
+	if seamStageCue.seam == seam then
+		seamStageCue.seam = nil
+		seamStageCue.stage = 0
+		seamStageCue.slot = 1
+		state.impactStage = 0
+		state.impactSlot = 1
+	end
+	local conns = seamStageConns[seam]
+	if type(conns) == "table" then
+		for _, conn in ipairs(conns) do
+			pcall(function()
+				conn:Disconnect()
+			end)
+		end
+	end
+	seamStageConns[seam] = nil
+end
+
+-- Pickaxe feel pass 89: prune seams that are gone, far from the hit, or idle past the cache life.
+local function pruneSeamCaches(now: number, at: Vector3, keepSeam)
+	local stamp = tonumber(now) or 0
+	for seam, seen in pairs(seamLastSeen) do
+		if seam ~= keepSeam then
+			local drop = false
+			local ok, parent = pcall(function()
+				return seam ~= nil and typeof(seam) == "Instance" and seam.Parent ~= nil
+			end)
+			if not ok or not parent then
+				drop = true
+			elseif type(seen) == "number" and (stamp - seen) > SEAM_CACHE_SECONDS then
+				drop = true
+			elseif typeof(at) == "Vector3" then
+				local posOk, pos = pcall(function()
+					return seam:GetPivot().Position
+				end)
+				if posOk and typeof(pos) == "Vector3" and (pos - at).Magnitude > SEAM_CACHE_RANGE then
+					drop = true
+				end
+			end
+			if drop then
+				dropSeamCache(seam, true)
+			end
+		end
+	end
+end
+
+-- Pickaxe feel pass 89: when a seam resets to INTACT mid-look, clear its weak count, stage and cue at once.
+local function watchSeamStage(seam)
+	if seam == nil or typeof(seam) ~= "Instance" or seamStageConns[seam] ~= nil then
+		return
+	end
+	local conns = {}
+	local function onChange()
+		local ok, reset = pcall(function()
+			local st = seam:GetAttribute("Stage")
+			local dmg = seam:GetAttribute("DamageStage")
+			local nm = seam:GetAttribute("StageName")
+			return st == 0 or dmg == 0 or nm == "INTACT"
+		end)
+		if ok and reset then
+			seamHits[seam] = nil
+			seamStageSeen[seam] = nil
+			local slot = seamSlotIndex[seam]
+			if slot then
+				clearStageSlot(slot)
+			end
+			if seamStageCue.seam == seam then
+				seamStageCue.seam = nil
+				seamStageCue.stage = 0
+				seamStageCue.slot = 1
+				state.impactStage = 0
+				state.impactSlot = 1
+			end
+		end
+	end
+	pcall(function()
+		table.insert(conns, seam:GetAttributeChangedSignal("Stage"):Connect(onChange))
+		table.insert(conns, seam:GetAttributeChangedSignal("StageName"):Connect(onChange))
+		table.insert(conns, seam:GetAttributeChangedSignal("DamageStage"):Connect(onChange))
+	end)
+	if #conns > 0 then
+		seamStageConns[seam] = conns
+	end
 end
 
 local function slash(at: Vector3, colour: Color3)
@@ -4680,17 +4802,38 @@ local function onImpact(at, _tier, hitColour, breaking)
 	else
 		lastBreakShown = false
 	end
+	-- Pickaxe feel pass 89: prune gone, far or idle seams before this hit uses its slot.
+	pruneSeamCaches(now, at, hitSeam)
 	-- Pickaxe feel pass 88: track each seam's own stage and face slot. A stage drop means the old segment collapsed or reset, so its old cues clear and the new seam draws fresh. A miss clears the active seam cue.
 	local stageNow = seamStageNow(hitSeam, breaking == true)
+	if hitSeam ~= nil then
+		-- Pickaxe feel pass 89: bad data cannot jump a normal hit two stages forward; clamp to one stage ahead unless this is a break or Spent.
+		local spentNow = false
+		pcall(function()
+			spentNow = hitSeam:GetAttribute("Spent") == true
+		end)
+		local prevClamp = seamStageSeen[hitSeam]
+		if prevClamp ~= nil and breaking ~= true and not spentNow and stageNow > prevClamp + 1 then
+			stageNow = math.min(3, prevClamp + 1)
+		end
+	end
 	local stagePrev = hitSeam and seamStageSeen[hitSeam]
 	local slotNow = 1
 	if hitSeam ~= nil then
+		watchSeamStage(hitSeam)
 		slotNow = seamSlotIndex[hitSeam]
 		if slotNow == nil then
 			seamSlotCount = seamSlotCount + 1
 			slotNow = (seamSlotCount - 1) % 2 + 1
+			-- Pickaxe feel pass 89: a recycled slot drops the old owner's cues and state cleanly so returning to that seam starts fresh from its real stage.
+			local oldOwner = seamSlotOwner[slotNow]
+			if oldOwner ~= nil and oldOwner ~= hitSeam then
+				dropSeamCache(oldOwner, true)
+			end
+			seamSlotOwner[slotNow] = hitSeam
 			seamSlotIndex[hitSeam] = slotNow
 		end
+		seamLastSeen[hitSeam] = now
 	else
 		if seamStageCue.seam ~= nil then
 			seamHits[seamStageCue.seam] = nil
@@ -5218,6 +5361,7 @@ print("[Juice] feel pass 85 ready: panel hooks keep one wrapper, run original fi
 print("[Juice] feel pass 86 ready: HG_Juice stays below HUD and menus with sibling z-order, survives respawn, fails quietly when disabled and returns after re-enable, and rebuilds only its own layer when missing")
 print("[Juice] feel pass 87 ready: one click makes one look; a breaking hit gets the strong look once, a late or early break event is dropped, and the number follows this click's LastHitPoints")
 print("[Juice] feel pass 88 ready: crack, ring, weak spot, dust, shade and sound follow the seam Stage; per-seam stage and two face slots stay separate; reset, respawn and rejoin clear every seam cue; one sound per click")
+print("[Juice] feel pass 89 ready: two face slots recycle cleanly across many seams; bad stage data clamps or falls back; seam caches prune gone, idle and far seams; INTACT reset clears cues mid-look; no parts are made per hit")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))
