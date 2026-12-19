@@ -1,3 +1,8 @@
+## Card audit pass 45 (repo side, TEST ONLY, 2026-12-19 05:20 CST)
+
+Card audit pass 45 closed on main `af852372a`; fix/tests commit `ce8531822`. 20 fresh TEST ONLY real-data player-view rounds: face name/ability/rarity/stat fit and order with real Roster rows, detail picture/name/stat order and description wrap at 320/1920 with empty fallbacks, companion placement at 320-430/1280/1920 and spawn/respawn anchor/B state, collection count/grid fit/highlight and close/reopen. Failing first 20 tests then 20 OK; card suite 1038 OK (skipped=34); BETA/map card pairs byte-identical; 20 card audit pass 45 TEST ONLY ledger rows; proof captures/card-audit-pass45/; doc CARD-AUDIT-PASS45.md.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine untouched; TahaLaptop Studio Play check of pass 45 checklist owed.
+
 ## Update 2026-12-18 21:52 CST (Friday) (BUCK) - pickaxe feel pass 75 closed (TEST ONLY)
 
 - **Pass 75 closed:** fix commit `39bf171a5`; head-up over the shoulder carry blended across idle, walk, run, jump, land and windup (`blendPoseState` 0.12 s, head perturb 0.05, Y >= 0.86, head clearance x >= 1.02 / y >= 1.15, torso-space shoulder grip, 0.20 s swing blend); slash linger capped 1.10 s and cleanup covers the slowest tail; white hit bar runs its own full fade. Pass 73/74 values kept.

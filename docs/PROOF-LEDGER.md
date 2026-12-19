@@ -5280,3 +5280,23 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 | Card audit pass 44 | 18 | Server of(player) drops broken non-table save from pcall(saved). TEST ONLY. | 2e629addb | TEST ONLY |
 | Card audit pass 44 | 19 | Server push filters party to non-empty strings before table.concat attributes. TEST ONLY. | 2e629addb | TEST ONLY |
 | Card audit pass 44 | 20 | Server addBond logs reveal FireClient pcall failures; tests and proof: 20 tests failed first (failures=19, errors=1) then 20 OK, card suite 1018 OK (skipped 34), proof captures/card-audit-pass44/, doc CARD-AUDIT-PASS44, count mirror 8789 on merged tree. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 45 | 01 | Face ability label uses the real short ability name so the longest 60-char ability fits 108 px at 12 px. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 02 | Face name uses safe cleaned real names; Rook Halloway and all 43 Roster names wrap in 84 x 32 at 13 px. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 03 | Face stat line handles level 999 and bond 100% with compact text that fits 108 px at >= 10 px. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 04 | Face rarity label uppercases real rarities; LUSTROUS fits 62 px at >= 10 px. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 05 | Face order keeps picture above name, rarity, ability and stats inside DATA; worst-case face guard. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 06 | Face empty or missing name/ability/rarity/stat fields fall back to clean readable text. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 07 | Detail description wraps the longest real ability at 320 and 1920 widths and falls back when empty. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 08 | Detail page keeps picture, name, description and stat strip in player order at 320 and 1920. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 09 | Detail page name and CARD title keep the longest real name whole at 320 and 1920. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 10 | Phone 320-430 lead companion card sits inside the screen with the closer phone offset. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 11 | 1-3 companion cards fit laptop 1280 and wide 1920 with 1/2/3 viewport slots. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 12 | Spawn and respawn companion cards follow the root CFrame position and facing through the anchor helper. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 13 | After respawn the companion B hide/show state is applied again with applyCardVisibility. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 14 | Unified cardsVisible truth table drives B hide/show and overlay hiding on the same frame. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 15 | Detail card picture area, name and stat block ordering hold at 320 and 1920. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 16 | Companion phone and wide cards stay clear of top HUD and bottom bar safe bands. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 17 | Collection count reads right for 0, 1, many and all 43 met girls through binderSummary. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 18 | Grid metrics fit 1, many and all girls at 320, 1280 and 1920 with cells 132-220 px and readable names. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 19 | Open detail girl gets a selected-card highlight in the collection grid with Selected cap/foot. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 45 | 20 | Closing and reopening from each tier/family page keeps the filter and clears the selected highlight via redraw. Tests and proof: 20 tests failed first (failures=19) then 20 OK, card suite 1038 OK (skipped 34), proof captures/card-audit-pass45/, doc CARD-AUDIT-PASS45, count mirror 8809 on merged tree. TEST ONLY. | ce8531822 | TEST ONLY |
