@@ -19,6 +19,7 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local CollectionService = game:GetService("CollectionService")
 local Lighting = game:GetService("Lighting")
+local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -40,6 +41,41 @@ local function finiteNumber(value, fallback: number): number
 	end
 	return n
 end
+
+-- Pickaxe feel pass 82: a phone is a touch device or a small viewport; a missing camera reads as a phone only on touch.
+local function phoneNow(): boolean
+	local touch = false
+	if UserInputService then
+		local ok, value = pcall(function()
+			return UserInputService.TouchEnabled
+		end)
+		touch = ok and value == true
+	end
+	local camera = workspace.CurrentCamera
+	if camera ~= nil and typeof(camera) ~= "Instance" then
+		camera = nil
+	end
+	if camera and not camera:IsA("Camera") then
+		camera = nil
+	end
+	local width, height = 0, 0
+	if camera then
+		local ok, size = pcall(function()
+			return camera.ViewportSize
+		end)
+		if ok and typeof(size) == "Vector2" then
+			width = tonumber(size.X) or 0
+			height = tonumber(size.Y) or 0
+		end
+	end
+	if width ~= width or height ~= height or width < 0 or height < 0 or math.abs(width) == math.huge or math.abs(height) == math.huge then
+		width, height = 0, 0
+	end
+	local small = width > 0 and height > 0 and (math.min(width, height) <= 480 or math.max(width, height) <= 900)
+	return (touch and (small or width <= 0 or height <= 0)) or small
+end
+
+local TOUCH_DRAG_SLOP = 18
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "HG_Juice"
@@ -436,6 +472,10 @@ local function ensurePool()
 		-- Pass 21 round 10: a corrupted numberSize must fall back before the pooled label TextSize.
 		local poolNumberSize = math.clamp(finiteNumber(CONFIG.numberSize, 26), 8, 72)
 		label.TextSize = poolNumberSize
+		-- Pickaxe feel pass 82: on a phone the hit number stays readable.
+		if phoneNow() then
+			label.TextSize = math.max(poolNumberSize, 32)
+		end
 		label.TextColor3 = Color3.fromRGB(246, 240, 230)
 		label.TextStrokeTransparency = 1
 		label.TextTransparency = 1
@@ -629,6 +669,10 @@ local state = {
 	lastSwingWall = nil,
 	impactFrame = nil,
 	slashFrame = nil,
+	-- Pickaxe feel pass 82: touch drag memory so a swipe over the screen never starts a swing arc.
+	touchId = nil,
+	touchStart = nil,
+	touchDragging = false,
 	impactToken = 0,
 	impactBreaking = false,
 	impactOreHit = false,
@@ -976,6 +1020,10 @@ local function clearLook()
 	state.lastSwingWall = nil
 	state.impactFrame = nil
 	state.slashFrame = nil
+	-- Pickaxe feel pass 82: a look reset also clears any touch drag memory.
+	state.touchId = nil
+	state.touchStart = nil
+	state.touchDragging = false
 	table.clear(seamHits)
 	table.clear(impactTimes)
 	-- Pickaxe feel pass 79: a look reset on a tool swap also cancels the hit frame tween so the flash cannot outlive the look.
@@ -1208,6 +1256,11 @@ local function slash(at: Vector3, colour: Color3)
 	local slashLength = math.max(0.05, cfgNum(CONFIG.slashLength, 0.74))
 	local slashThickness = math.max(0.01, cfgNum(CONFIG.slashThickness, 0.16))
 	local slashDepth = math.max(0.01, cfgNum(CONFIG.slashDepth, 0.12))
+	-- Pickaxe feel pass 82: on a phone keep the slash arc readable with a radius and thickness floor.
+	if phoneNow() then
+		slashRadius = math.max(slashRadius, 1.8)
+		slashThickness = math.max(slashThickness, 0.20)
+	end
 	local span = math.rad(slashSpanDeg)
 	local count = #slot.parts
 	local camera = workspace.CurrentCamera
@@ -1842,6 +1895,11 @@ local function impactFrameFlash()
 	-- Pickaxe feel pass 73 round 11: the full-screen impact frame pops stronger so the hit reads clearly in Play.
 	local impactFramePop = math.clamp(finiteNumber(CONFIG.impactFramePop, 0.18), 0, 0.5)
 	scale = math.clamp(scale * (1 + impactFramePop), 0.75, 1.8)
+	-- Pickaxe feel pass 82: a phone flash keeps the screen readable and the hit bar stays inside the middle of the screen.
+	local onPhone = phoneNow()
+	if onPhone then
+		scale = math.min(scale, 1.0)
+	end
 	state.impactToken += 1
 	local token = state.impactToken
 	impactFrame.Visible = true
@@ -1856,6 +1914,12 @@ local function impactFrameFlash()
 	impactTint.Brightness = math.clamp(impactTint.Brightness * scale, 0, 0.6)
 	impactTint.Contrast = math.clamp(impactTint.Contrast * scale, 0, 0.8)
 	impactTint.Saturation = math.clamp(impactTint.Saturation * scale, -0.6, 0.1)
+	-- Pickaxe feel pass 82: on a phone the full-screen flash and tint stay light so they do not cover the view.
+	if onPhone then
+		impactFrame.BackgroundTransparency = math.max(impactFrame.BackgroundTransparency, 0.62)
+		impactTint.Brightness = math.min(impactTint.Brightness, 0.04)
+		impactTint.Contrast = math.min(impactTint.Contrast, 0.20)
+	end
 	local warm = math.clamp((scale - 1) * 1.6 + finiteNumber(swing and swing.barWarm, 0) + Juice.hitStreakWarm(state.hitHeat), 0, 0.55)
 	-- Pickaxe feel pass 59 round 12: the impact frame warms a little more so the flash sinks into the hit colour.
 	local frameWarm = math.clamp(finiteNumber(CONFIG.impactFrameWarm, 0.08), 0, 0.3)
@@ -1880,6 +1944,11 @@ local function impactFrameFlash()
 		local impactBarPop = math.clamp(finiteNumber(CONFIG.impactBarPop, 0.15), 0, 0.5)
 		barWidth = barWidth * (1 + impactBarPop)
 		barHeight = barHeight * (1 + impactBarPop)
+		-- Pickaxe feel pass 82: on a phone the hit bar stays capped to the middle of the screen and thick enough to read.
+		if onPhone then
+			barWidth = math.min(barWidth, 0.62)
+			barHeight = math.max(barHeight, 0.012)
+		end
 		local barSeconds = Juice.linger("impactBarSeconds", 0.14) * frameHold
 		barSeconds = barSeconds * Juice.hitStreakBarHold(state.hitHeat)
 		-- Pickaxe feel pass 77: an ore hit holds the white bar a little longer than a seam hit; cleanup uses the same barSeconds plus pad so the fade is never clipped.
@@ -2910,6 +2979,10 @@ end
 local function swingSlash()
 	-- Pickaxe feel pass 80: a bare hand or a tool with no exact tier key makes no swing-start arc and stays silent.
 	if tierKeyInHand() == nil then
+		return
+	end
+	-- Pickaxe feel pass 82: a drag over the screen never starts a swing arc.
+	if state.touchDragging == true then
 		return
 	end
 	if state.swingSlashDone then
@@ -4065,6 +4138,10 @@ local function releaseTool()
 	state.lastSwingWall = nil
 	state.impactFrame = nil
 	state.slashFrame = nil
+	-- Pickaxe feel pass 82: putting the tool away clears touch drag memory too.
+	state.touchId = nil
+	state.touchStart = nil
+	state.touchDragging = false
 	-- Pickaxe feel pass 78: putting the tool away also clears the break flag and break-hit flag so no stale break cue survives.
 	state.impactBreaking = false
 	state.impactBreakHit = false
@@ -4123,6 +4200,10 @@ local function watchCharacter(character)
 	state.lastSwingWall = nil
 	state.impactFrame = nil
 	state.slashFrame = nil
+	-- Pickaxe feel pass 82: a new life starts with no old touch drag memory, so the first tap is clean.
+	state.touchId = nil
+	state.touchStart = nil
+	state.touchDragging = false
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if humanoid then
 		keep(humanoid.Died:Connect(function()
@@ -4188,6 +4269,12 @@ local function watchCharacter(character)
 		if type(frame) ~= "number" or frame ~= frame or frame < 0 or math.abs(frame) == math.huge then
 			return
 		end
+		-- Pickaxe feel pass 82: a touch drag clears the frame memory and never starts an arc.
+		if state.touchDragging == true then
+			state.lastSwingFrame = nil
+			state.lastSwingWall = nil
+			return
+		end
 		-- Pickaxe feel pass 81: frames while the combo is idle are not swing frames and clear the frame memory instead of arming a late arc.
 		if character:GetAttribute("HG_ComboPhase") ~= "active" then
 			state.lastSwingFrame = nil
@@ -4230,6 +4317,37 @@ local function watchCharacter(character)
 			state.slashFrame = nil
 		end
 		state.lastComboPhase = phase
+	end))
+	-- Pickaxe feel pass 82: a touch drag over the screen never starts an arc; touch only clears this memory, swings still come from HG_ComboPhase.
+	keep(UserInputService.TouchStarted:Connect(function(input)
+		if typeof(input) ~= "Instance" then
+			return
+		end
+		state.touchId = input
+		state.touchStart = if typeof(input.Position) == "Vector2" then input.Position else nil
+		state.touchDragging = false
+	end))
+	keep(UserInputService.TouchMoved:Connect(function(input)
+		if typeof(input) ~= "Instance" then
+			return
+		end
+		if state.touchId ~= nil and input ~= state.touchId then
+			return
+		end
+		local startPos = state.touchStart
+		local pos = input.Position
+		if typeof(startPos) == "Vector2" and typeof(pos) == "Vector2" and (pos - startPos).Magnitude > TOUCH_DRAG_SLOP then
+			state.touchDragging = true
+			state.lastSwingFrame = nil
+			state.swingSlashDone = false
+		end
+	end))
+	keep(UserInputService.TouchEnded:Connect(function(input)
+		if typeof(input) == "Instance" and (state.touchId == nil or input == state.touchId) then
+			state.touchId = nil
+			state.touchStart = nil
+			state.touchDragging = false
+		end
 	end))
 	for _, child in ipairs(character:GetChildren()) do
 		-- Pickaxe feel pass 79: only a pickaxe binds on join and a swapped tier clears the old look first.
@@ -4362,5 +4480,6 @@ print("[Juice] feel pass 78 ready: break flag reaches slash and hit frame, new s
 print("[Juice] feel pass 79 ready: tier and tool swaps clear the old look and break flags, a non-pickaxe tool or late removal releases stale juice, a destroyed pickaxe releases once")
 print("[Juice] feel pass 80 ready: every tier key maps by exact string wood, stone, copper, iron, gold, crystal, obsidian, uranium; a valid tool tier uses its own profile row, the tier print reports the tool tier key, a bare hand makes no swing arc")
 print("[Juice] feel pass 81 ready: swing frame reader shared by watcher, arc and hit look; fresh frames after drops or late clicks start one arc; teleport, cancel and reset clear swing timing; spawn starts clean")
+print("[Juice] feel pass 82 ready: phone layout scales hit number, slash arc, hit bar and flash; touch drag clears swing arming; touch swings use the same combo phase and swing frame as mouse; bare hand stays silent")
 
 return "PickaxeJuiceClient ready"

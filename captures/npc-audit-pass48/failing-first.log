@@ -1,0 +1,225 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_round01_fault (test_npc_pass48_round01.NpcPass48Round01.test_round01_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round01.py", line 12, in test_round01_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 17, in check_guidance
+    assert start in code, f"missing section start {start!r} in {path}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'local NPC_HINTS = {' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round02_fault (test_npc_pass48_round02.NpcPass48Round02.test_round02_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round02.py", line 12, in test_round02_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 17, in check_guidance
+    assert start in code, f"missing section start {start!r} in {path}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'local function npcInfoFor(player: Player, spec: any)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round03_fault (test_npc_pass48_round03.NpcPass48Round03.test_round03_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round03.py", line 12, in test_round03_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 17, in check_guidance
+    assert start in code, f"missing section start {start!r} in {path}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'local function npcNameFor(model: Instance, spec: any)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round04_fault (test_npc_pass48_round04.NpcPass48Round04.test_round04_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round04.py", line 12, in test_round04_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 17, in check_guidance
+    assert start in code, f"missing section start {start!r} in {path}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'local function npcDirFor(player: Player, target: Vector3)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round05_fault (test_npc_pass48_round05.NpcPass48Round05.test_round05_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round05.py", line 12, in test_round05_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 17, in check_guidance
+    assert start in code, f"missing section start {start!r} in {path}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'local function npcHintFor(spec: any, info: any)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round06_fault (test_npc_pass48_round06.NpcPass48Round06.test_round06_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round06.py", line 12, in test_round06_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 24, in check_guidance
+    assert needle in block, f"missing {needle!r} in {path}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'local npcInfo = npcInfoFor(player, npcSpec)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round07_fault (test_npc_pass48_round07.NpcPass48Round07.test_round07_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round07.py", line 12, in test_round07_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 17, in check_guidance
+    assert start in code, f"missing section start {start!r} in {path}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'function Guidance.talkDone(player: Player, who: any)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round08_fault (test_npc_pass48_round08.NpcPass48Round08.test_round08_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round08.py", line 12, in test_round08_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 17, in check_guidance
+    assert start in code, f"missing section start {start!r} in {path}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'function Guidance.talkDone(player: Player, who: any)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round09_fault (test_npc_pass48_round09.NpcPass48Round09.test_round09_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round09.py", line 12, in test_round09_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 17, in check_guidance
+    assert start in code, f"missing section start {start!r} in {path}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'local function npcMatches(who: any, spec: any)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round10_fault (test_npc_pass48_round10.NpcPass48Round10.test_round10_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round10.py", line 12, in test_round10_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 18, in check_guidance
+    assert end in code, f"missing section end {end!r} in {path}"
+           ^^^^^^^^^^^
+AssertionError: missing section end 'function Guidance.talkDone(player: Player, who: any)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round11_fault (test_npc_pass48_round11.NpcPass48Round11.test_round11_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round11.py", line 12, in test_round11_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 24, in check_guidance
+    assert needle in block, f"missing {needle!r} in {path}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'npcDoneKey = if type(s.npcDoneKey) == "string" then s.npcDoneKey else ""' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round12_fault (test_npc_pass48_round12.NpcPass48Round12.test_round12_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round12.py", line 13, in test_round12_fault
+    check_fix((H.BETA / 'server/NpcTalk.luau', H.MAP / 'Server/NpcTalk.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 16, in check_fix
+    assert start in code, f"missing section start {start!r} in {beta}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'local function finishGuidance(player, model)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+======================================================================
+FAIL: test_round13_fault (test_npc_pass48_round13.NpcPass48Round13.test_round13_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round13.py", line 13, in test_round13_fault
+    check_fix((H.BETA / 'server/NpcTalk.luau', H.MAP / 'Server/NpcTalk.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'finishGuidance(player, model)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+======================================================================
+FAIL: test_round14_fault (test_npc_pass48_round14.NpcPass48Round14.test_round14_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round14.py", line 13, in test_round14_fault
+    check_fix((H.BETA / 'server/NpcTalk.luau', H.MAP / 'Server/NpcTalk.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'finishGuidance(player, model)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+======================================================================
+FAIL: test_round15_fault (test_npc_pass48_round15.NpcPass48Round15.test_round15_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round15.py", line 14, in test_round15_fault
+    check_fix(pair, **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'finishGuidance(player, previous.who)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+======================================================================
+FAIL: test_round16_fault (test_npc_pass48_round16.NpcPass48Round16.test_round16_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round16.py", line 14, in test_round16_fault
+    check_fix(pair, **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'model:SetAttribute("HG_TalkReturn", nil)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+======================================================================
+FAIL: test_round17_fault (test_npc_pass48_round17.NpcPass48Round17.test_round17_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round17.py", line 13, in test_round17_fault
+    check_fix((H.BETA / 'client/TalkBox.luau', H.MAP / 'Client/TalkBox.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'local cards = playerGui:FindFirstChild("GirlCards")' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+======================================================================
+FAIL: test_round18_fault (test_npc_pass48_round18.NpcPass48Round18.test_round18_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round18.py", line 13, in test_round18_fault
+    check_fix((H.BETA / 'client/TalkBox.luau', H.MAP / 'Client/TalkBox.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'cards:FindFirstChild("Card detail", true)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+======================================================================
+FAIL: test_round19_fault (test_npc_pass48_round19.NpcPass48Round19.test_round19_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round19.py", line 14, in test_round19_fault
+    check_fix(pair, **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 16, in check_fix
+    assert start in code, f"missing section start {start!r} in {beta}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'local function closeServerTalk()' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+======================================================================
+FAIL: test_round20_fault (test_npc_pass48_round20.NpcPass48Round20.test_round20_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass48_round20.py", line 13, in test_round20_fault
+    check_fix((H.BETA / 'client/TalkBox.luau', H.MAP / 'Client/TalkBox.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'box:SetAttribute("TalkPage", 1)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.008s
+
+FAILED (failures=20)

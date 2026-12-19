@@ -1,0 +1,1 @@
+pickaxe feel pass 82 phone touch pass closed on the repo side: Carry and Juice phoneNow detect small touch viewports, Carry compact shoulder rest with HG_PickCarryPhone, Juice phone hit number, slash arc floor, flash and hit bar caps, touch drag clears swing arming, clean first tap on touch; 20 new fail-first tests, focused pickaxe 1961 OK (skipped=227), movement 65 OK, TEST ONLY
