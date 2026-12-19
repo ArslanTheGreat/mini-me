@@ -65,6 +65,13 @@ PickaxeCarry.CARRY_BACK_CAP = 0.12
 PickaxeCarry.REST_OUT_DEG = 4
 PickaxeCarry.REST_CLEAR_SIDE = 0.04
 PickaxeCarry.REST_CLEAR_LIFT = 0.03
+-- Pickaxe feel pass 74: the idle rest uses the same R6 arm hit pose that reads head-up over the shoulder,
+-- in torso space, so the head stays along world up and matches the hit frames when the player is still.
+PickaxeCarry.REST_HIT_PITCH_DEG = 60
+PickaxeCarry.REST_HIT_ROLL_DEG = 0
+PickaxeCarry.REST_HEAD_UP = Vector3.new(0.10, 0.96, 0.25).Unit
+PickaxeCarry.REST_WORLD_UP_MIN = 0.45
+PickaxeCarry.FEEL_PASS_74 = 74
 PickaxeCarry.CARRY_BODY_SIDE_MIN = -0.06
 PickaxeCarry.CARRY_GAIT_SIDE_CAP = 0.10
 PickaxeCarry.CARRY_CAMERA_BACK_MAX = 0.08
@@ -2475,6 +2482,43 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 		restOutDeg = 4
 	end
 	handleCF = handleCF * CFrame.Angles(0, 0, math.rad(math.clamp(restOutDeg, -10, 10)))
+	-- Pickaxe feel pass 74: build the idle rest handle from the same R6 arm hit pose that reads head-up over the shoulder,
+	-- in torso space so it turns with the character and keeps the head along world up, clear of cheek, shoulder and torso.
+	local restHitPitchDeg = tonumber(PickaxeCarry.REST_HIT_PITCH_DEG) or 60
+	if not isFiniteNumber(restHitPitchDeg) then
+		restHitPitchDeg = 60
+	end
+	local restHitRollDeg = tonumber(PickaxeCarry.REST_HIT_ROLL_DEG) or 0
+	if not isFiniteNumber(restHitRollDeg) then
+		restHitRollDeg = 0
+	end
+	local restWorldUpMin = tonumber(PickaxeCarry.REST_WORLD_UP_MIN) or 0.45
+	if not isFiniteNumber(restWorldUpMin) then
+		restWorldUpMin = 0.45
+	end
+	local torsoRot = if finiteCFrame(torsoCFrame) then torsoCFrame.Rotation else CFrame.identity
+	local restHeadTorso = CFrame.Angles(math.rad(math.clamp(restHitPitchDeg, 0, 90)), 0, math.rad(math.clamp(restHitRollDeg, -45, 45))):VectorToWorldSpace(Vector3.new(0, math.cos(math.rad(45)), -math.sin(math.rad(45))))
+	local restHeadWorld = torsoRot:VectorToWorldSpace(PickaxeCarry.REST_HEAD_UP)
+	if restHeadWorld.Y < restWorldUpMin or restHeadWorld.Magnitude < 0.05 then
+		restHeadWorld = torsoRot:VectorToWorldSpace(restHeadTorso.Unit)
+	end
+	local okRestHead, passHead = finiteVector3(restHeadWorld)
+	if not okRestHead or not passHead or passHead.Magnitude < 0.05 then
+		passHead = Vector3.new(0.10, 0.96, 0.25).Unit
+	end
+	local passHeadWorld = passHead.Unit
+	local passGripWorld = torsoPos + torsoRot:VectorToWorldSpace(grip - torsoPos)
+	local passBack = torsoRot:VectorToWorldSpace(Vector3.new(0, 0, 1))
+	local passButt = -passHeadWorld
+	local passTips = passBack - passHeadWorld * passHeadWorld:Dot(passBack)
+	if passTips.Magnitude < 0.05 then
+		passTips = passBack
+	else
+		passTips = passTips.Unit
+	end
+	local passAcross = passTips:Cross(passButt).Unit
+	local passC1X = if finiteCFrame(carryC1) and isFiniteNumber(carryC1.Position.X) and math.abs(carryC1.Position.X) > 0.1 then carryC1.Position.X else 1.265
+	handleCF = CFrame.fromMatrix(passGripWorld + passHeadWorld * passC1X, passButt, passAcross, passTips) * CFrame.Angles(math.rad(math.clamp(restTiltDeg, -15, 15)), math.rad(math.clamp(restYawDeg, -15, 15)), math.rad(math.clamp(restRollDeg, -15, 15))) * CFrame.Angles(0, 0, math.rad(math.clamp(restOutDeg, -10, 10)))
 	local c1 = if finiteCFrame(carryC1) then carryC1 else CFrame.new(1.265, 0, 0)
 	carryInTorso = handleCF * c1
 	return armCFrame:Inverse() * carryInTorso
@@ -2686,6 +2730,21 @@ local function resolve(st)
 	return joint
 end
 
+local function dropStrayRightGrip(arm, handle, tool)
+	-- Pickaxe feel pass 74: an engine RightGrip weld can arrive late and hold the old hand C0 when idle, so clear it.
+	for _, holder in ipairs({ arm, handle, tool }) do
+		if holder and typeof(holder) == "Instance" then
+			for _, child in ipairs(holder:GetChildren()) do
+				if child.Name == "RightGrip" and (child:IsA("Weld") or child:IsA("Motor6D")) then
+					pcall(function()
+						child:Destroy()
+					end)
+				end
+			end
+		end
+	end
+end
+
 local function dropDiedConn(st)
 	if st and st.diedConn then
 		pcall(function()
@@ -2740,6 +2799,9 @@ function PickaxeCarry.step(dt)
 	end
 	local swingingNow = PickaxeCarry.isSwinging(character)
 	local target = PickaxeCarry.targetFor(st.tool, st.character)
+	if target == 1 or (not swingingNow) then
+		dropStrayRightGrip(st.arm, st.handle, st.tool)
+	end
 	local rawStage = character:GetAttribute("HG_ComboStage") or character:GetAttribute("HG_SwingStage") or 1
 	local rhythm = PickaxeCarry.rhythmFor(rawStage)
 	local rhythmReturn = PickaxeCarry.returnRhythmFor(rawStage)
@@ -2917,6 +2979,19 @@ function PickaxeCarry.step(dt)
 			st.shoulder.C0 = st.shoulderBaseC0
 		end
 	end
+	-- Pickaxe feel pass 74: keep the idle handle world pose fixed when the shoulder write moves the arm in the same frame.
+	if not swingingNow and finiteCFrame(st.arm.CFrame) and finiteCFrame(st.shoulder.C0) and finiteCFrame(st.shoulder.C1) and finiteCFrame(joint.C0) then
+		local predictedArm = st.torso.CFrame * st.shoulder.C0 * st.shoulder.C1:Inverse()
+		if finiteCFrame(predictedArm) then
+			local keepWorld = predictedArm:Inverse() * st.arm.CFrame
+			if finiteCFrame(keepWorld) then
+				joint.C0 = keepWorld * joint.C0
+			end
+		end
+	end
+	local idleRest = target == 1 and weight >= 1
+	character:SetAttribute("HG_PickCarryIdleRest", idleRest)
+	character:SetAttribute("HG_PickCarryHeadUp", if idleRest then 1 else 0)
 	local pose = if weight <= 0 then "grip" elseif target == 1 and weight >= 1 then "carry" elseif target == 1 then "blend" else "swing"
 	character:SetAttribute("HG_PickCarry", target)
 	character:SetAttribute("HG_PickCarryState", pose)
@@ -3234,6 +3309,7 @@ print("[Pick] carry feel pass 54 ready: shoulder rest idle roll, walk counter-sw
 
 print("[Carry] feel pass 72 ready: idle shoulder rest sits behind shoulder with rest tilt, yaw and roll; walk, run, jump and land offsets capped")
 print("[Carry] feel pass 73 ready: idle rest clear side, lift and outward roll; gait body and camera caps; head swing cap")
+print("[Carry] feel pass 74 ready: idle rest matches the head-up hit pose in torso space, stray RightGrip cleared, shoulder and arm C0 stay locked on C0")
 
 return PickaxeCarry
 

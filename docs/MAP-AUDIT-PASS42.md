@@ -38,7 +38,7 @@ All rounds are TEST ONLY with **0 Studio Play frames**: no Studio Play bridge or
 - Affected pins: `Ran 377 tests in 1.267s FAILED (failures=2, skipped=63)`; both failures are the pre-existing outside-lane card pin `test_walkaround_run4` on `GirlCompanions.luau`. Stale pin `test_world_pass4_round18` updated for the new hanging lantern height `y + 5.14`.
 - Map suite: `Ran 1552 tests in 0.496s FAILED (failures=9, errors=1, skipped=871)`; all failures and the error are pre-existing outside-lane pins in `DeepWell`, `People`, `Wallet` and `GirlCompanions`.
 - Fix/tests commit `67696f25b`; proof `captures/map-audit-pass42/round-01..20/` (`report.md`, `evidence.json`, `checks.log`) and `README.md`; 20 `map pass 42` TEST ONLY ledger rows.
-- Count mirror: 8659 tests before final origin merge (README and `projects/hidden-gems/progress.json`); board, queue and proof ledger checks pass.
+- Count mirror: 8674 tests after final origin merge (README and `projects/hidden-gems/progress.json`); board, queue and proof ledger checks pass.
 
 ## Open items for Master in Studio Play
 
