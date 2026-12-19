@@ -1,3 +1,10 @@
+### [2026-12-19 01:39 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 53 closed on the repo side: 20 fresh TEST ONLY TownFolk seat and walker loop fixes against the night map, 0 Play frames**
+
+Fix/tests 355279f63: Sedge, Ida, Nell and Pip seats clear of solid map props; Toby and Rowe loops clear of solid props, find plinths, find ground and the 14-stud meet radius.
+Focused 20 OK, all NPC 1072 OK (skipped=172), count mirror 9689 before merge; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 01:16 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 52 final origin merge: origin/main 24eb0380c kept both sides, final count mirror 9669, focused 20 OK and all NPC 1052 OK (TEST ONLY)**

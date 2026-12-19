@@ -1,0 +1,9 @@
+{
+  "round": 18,
+  "title": "Toby loop enters Pippa 14-stud meet radius",
+  "fault": "Toby's corner at (4140,770) is 12.00 studs from Pippa's find spot at (4136,758), inside the 14-stud meet radius.",
+  "fix": "Move the Toby loop clear of the Cutting find row.",
+  "fix_commit": "355279f63",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

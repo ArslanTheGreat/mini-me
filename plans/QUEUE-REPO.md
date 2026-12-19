@@ -1,3 +1,8 @@
+## 2026-12-19 01:39 CST (Saturday) - NPC audit pass 53 closed (TEST ONLY)
+
+- NPC audit pass 53 landed on `07f67ab99` with fix/tests `355279f63`: 20 fresh fail-first TownFolk seat and walker loop rounds against the night map (solid props, Clutter queue posts, Dais floor and footprint, plaza find plinths and ground, 14-stud meet radius, Cutting find row); focused 20 OK, all NPC 1072 OK (skipped=172), count mirror 9689 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass53/, doc NPC-AUDIT-PASS53.md.
+- Owed: TahaLaptop Studio Play check of pass 53 checklist in docs/NPC-AUDIT-PASS53.md; TEST ONLY, 0 Studio Play frames, no save, no publish; BETA/map TownFolk byte-identical; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and outfits untouched.
+
 ## 2026-12-19 01:16 CST (Saturday) - NPC audit pass 52 final origin merge (TEST ONLY)
 
 - Origin/main `24eb0380c` (map audit pass 53 and card audit pass 54) kept both sides in `453041fcf`; final count mirror 9669 (9649 from origin plus 20 pass 52 tests); after merge focused 20 OK, all NPC 1052 OK (skipped=172), map pass 52 wait pins 5 OK, proof ledger clean, QUEUE OK, heading tests 13 OK; fix/tests `5457c4811`, proofs `1211fa2ea`; TahaLaptop Studio Play checklist owed.

@@ -1,0 +1,9 @@
+{
+  "round": 9,
+  "title": "Rowe loop crosses Ivo find plinth",
+  "fault": "Rowe's top loop edge z=800 crosses Ivo find plinth at (4049,798) within body width.",
+  "fix": "Move the Rowe loop clear of the plaza find plinth row.",
+  "fix_commit": "355279f63",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

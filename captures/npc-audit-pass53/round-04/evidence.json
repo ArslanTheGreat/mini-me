@@ -1,0 +1,9 @@
+{
+  "round": 4,
+  "title": "Nell seat inside the solid Forge_Mass",
+  "fault": "Nell's FOLK seat at (4200,808) is inside the solid Forge_Mass building.",
+  "fix": "Move Nell's seat to (4208,798), clear of Forge_Mass and still beside the queue.",
+  "fix_commit": "355279f63",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
