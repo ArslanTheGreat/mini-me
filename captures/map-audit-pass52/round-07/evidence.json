@@ -1,0 +1,15 @@
+{
+  "pass": 52,
+  "round": 7,
+  "map_file": "projects/hidden-gems-beta/src/server/FindTruth.luau",
+  "map_copy": "projects/hidden-gems/Server/FindTruth.luau",
+  "function": "cardsModule() GirlCards",
+  "fault": "FindTruth waited for the GirlCards sibling with no timeout inside its boot pcall, so a missing sibling hung boot.",
+  "fix": "Wait for GirlCards with a 5 s timeout inside the existing pcall.",
+  "test": "scripts/test/test_map_pass52_round07.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "145476651",
+  "studio_play_frames": 0,
+  "test_only": true
+}

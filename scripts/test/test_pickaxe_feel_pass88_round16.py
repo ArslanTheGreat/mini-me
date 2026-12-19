@@ -26,7 +26,7 @@ class PickaxeFeelPass88Round16Test(unittest.TestCase):
     def test_round_16_clear_look(self):
         c = code(CLIENT)
         cl = fn(c, "local function clearLook()", "local function pickNow()")
-        for needle in ("table.clear(seamHits)", "table.clear(seamStageSeen)", "table.clear(seamSlotIndex)", "seamSlotCount = 0", "seamStageCue.stage = 0", "seamStageCue.slot = 1", "seamStageCue.seam = nil", "state.impactStage = 0", "state.impactSlot = 1"):
+        for needle in ("table.clear(seamHits)", "table.clear(seamStageSeen)", "table.clear(seamSlotIndex)", "seamSlotCount = 0", "seamStageCue.stage = 0", "seamStageCue.slot = 1", "seamStageCue.seam = nil", "state.impactStage = 0"):
             self.assertIn(needle, cl)
         self.assertIn("if type(p.weakSpots) ~= \"table\" then", cl)
         self.assertIn("for _, slot in ipairs(p.breakShades or {}) do", cl)

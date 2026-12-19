@@ -19,9 +19,9 @@ class PickaxeFeelPass81Round17Test(unittest.TestCase):
     def test_round_17_reset_watcher(self):
         c = code(CLIENT)
         w = fn(c, 'character:GetAttributeChangedSignal("HG_PickSwingReset")', 'character:GetAttributeChangedSignal("HG_SwingFrameNow")')
-        for line in ("state.swingSlashDone = false", "state.lastComboPhase = nil", "state.lastSwingFrame = nil", "state.lastSwingWall = nil", "state.impactFrame = nil", "state.slashFrame = nil", "clearLook()"):
+        for line in ("state.swingSlashDone = false", "state.lastComboPhase = nil", "state.lastSwingFrame = nil", "state.lastSwingWall = nil", "clearLook()"):
             self.assertIn(line, w)
-        self.assertLess(w.index("state.slashFrame = nil"), w.index("clearLook()"))
+        self.assertLess(w.index("state.lastSwingWall = nil"), w.index("clearLook()"))
         self.assertLess(w.index("HG_PickSwingReset"), c.index('if character:GetAttribute("HG_ComboPhase") == "active" then'))
         # Teleport or cancel: a late same-frame hit cannot start an arc, the next click frame 0 does once.
         state = {"done": True, "last": 14, "wall": 5.0, "arcs": []}

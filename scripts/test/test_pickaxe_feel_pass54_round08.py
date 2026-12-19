@@ -20,7 +20,7 @@ class PickaxeFeelPass54Round08Test(unittest.TestCase):
         head = code(CLIENT)
         head = head[head.index("local function pickaxeHeadPoint()"):head.index("local function swingSlash()")]
         for s in (
-            'local rawStage = character:GetAttribute("HG_ImpactStage") or character:GetAttribute("HG_ComboStage") or 1',
+            'local stage = swingStageNow(character, 1)',
             "local swingSide = tonumber(CONFIG.swingSlashSide) or 0.28",
             "point = point + cf.RightVector * (side * swingSide)",
             "if point.X == point.X and point.Y == point.Y and point.Z == point.Z",

@@ -23,7 +23,7 @@ class PickaxeFeelPass83Round10Test(unittest.TestCase):
         jh = fn(cj, "local function phoneNow(): boolean", "local TOUCH_DRAG_SLOP = 18")
         for line in ("local shortSide = width > 0 and height > 0 and math.min(width, height) <= minView", "local bothSmall = width > 0 and height > 0 and width <= maxView and height <= maxView", "local small = shortSide or bothSmall", "return touch and (small or width <= 0 or height <= 0)"):
             self.assertIn(line, ch)
-        for line in ("local shortSide = width > 0 and height > 0 and math.min(width, height) <= 480", "local bothSmall = width > 0 and height > 0 and width <= 900 and height <= 900", "local small = shortSide or bothSmall", "return touch and (small or width <= 0 or height <= 0)"):
+        for line in ("local shortSide = width > 0 and height > 0 and math.min(width, height) <= PHONE_LAYOUT.viewMin", "local bothSmall = width > 0 and height > 0 and width <= PHONE_LAYOUT.viewMax and height <= PHONE_LAYOUT.viewMax", "local small = shortSide or bothSmall", "return touch and (small or width <= 0 or height <= 0)"):
             self.assertIn(line, jh)
         self.assertIn("PickaxeCarry.PHONE_VIEW_MIN = 480", cc)
         self.assertIn("PickaxeCarry.PHONE_VIEW_MAX = 900", cc)

@@ -17,7 +17,7 @@ local benchPart = nil
 local cutting = {}
 
 local function Wallet()
-	return require(script.Parent:WaitForChild("Wallet"))
+	return require(script.Parent:WaitForChild("Wallet", 5))
 end
 
 local function makePart(name, cf, size, colour, material, parent)
@@ -127,7 +127,7 @@ function CuttingHouse.cut(player)
 	-- Pass 88: no Save here at all. The miner owns the core list, so this can never be out of step.
 	local Mining = require(script.Parent:WaitForChild("MiningService"))
 	local Wallet_ = Wallet()
-	local SaveMod = require(script.Parent:WaitForChild("Save"))
+	local SaveMod = require(script.Parent:WaitForChild("Save", 5))
 	local function toast(text)
 		SaveMod.toast(player, text)
 	end
@@ -138,7 +138,7 @@ function CuttingHouse.cut(player)
 	for _ in pairs(list) do
 		pairs_n += 1
 	end
-	local prow = require(script.Parent:WaitForChild("Save")).profile(player).cores
+	local prow = require(script.Parent:WaitForChild("Save", 5)).profile(player).cores
 	local prow_n = 0
 	for _ in pairs(prow) do
 		prow_n += 1
@@ -210,7 +210,7 @@ function CuttingHouse.cut(player)
 		player.Name, tostring(core.tier), tostring(core.gradeName), shards, glimmer, #Mining.cores(player), Wallet_.summary(player)))
 	pcall(function()
 		local okGuide, Guidance = pcall(function()
-			return require(script.Parent:WaitForChild("Guidance"))
+			return require(script.Parent:WaitForChild("Guidance", 5))
 		end)
 		if okGuide and Guidance and type(Guidance.coreCut) == "function" then
 			Guidance.coreCut(player)
@@ -300,7 +300,7 @@ function CuttingHouse.build(solidGroundY)
 	prompt.Parent = benchPart
 	local function bondOnCut(player)
 		local ok, GirlCards = pcall(function()
-			return require(script.Parent:WaitForChild("GirlCards"))
+			return require(script.Parent:WaitForChild("GirlCards", 5))
 		end)
 		if ok and GirlCards then
 			pcall(function()
@@ -324,11 +324,20 @@ function CuttingHouse.build(solidGroundY)
 		control.Name = "CuttingControl"
 		control.Parent = game:GetService("ServerStorage")
 	end
+	-- Pass 52: a probe with no player (fresh server, zero players) must answer quietly, not index nil.
+	local function probeWho(who)
+		local picked = who or game:GetService("Players"):GetPlayers()[1]
+		if typeof(picked) == "Instance" and picked:IsA("Player") then
+			return picked
+		end
+		return nil
+	end
 	control.OnInvoke = function(action, player, arg)
 		-- Pass 89: a probe may not call module functions, because it runs in its own VM with its own _G and
 		-- its own profile copy. Mining must start here, in the world, or the bench can never see the cores.
 		if action == "Mine" then
-			local who = player or game:GetService("Players"):GetPlayers()[1]
+			local who = probeWho(player)
+			if not who then return false, "no player" end
 			local Mining = require(script.Parent:WaitForChild("PhysicalMining"))
 			local c = who.Character
 			local r = c and c:FindFirstChild("HumanoidRootPart")
@@ -340,11 +349,12 @@ function CuttingHouse.build(solidGroundY)
 			return ok, string.format("cores=%d", #require(script.Parent:WaitForChild("MiningService")).cores(who))
 		end
 		if action == "Cut" then
-			local who = player or game:GetService("Players"):GetPlayers()[1]
+			local who = probeWho(player)
+			if not who then return false, "no player" end
 			local ok, line = CuttingHouse.cut(who)
 			if ok then
 				local gok, GirlCards = pcall(function()
-					return require(script.Parent:WaitForChild("GirlCards"))
+					return require(script.Parent:WaitForChild("GirlCards", 5))
 				end)
 				if gok and GirlCards then
 					pcall(function()
@@ -356,22 +366,25 @@ function CuttingHouse.build(solidGroundY)
 		end
 		if action == "Bond" then
 			-- Pass 129: bond through the world's own Cards module, so the reveal remote the client listens to is used
-			local who = player or game:GetService("Players"):GetPlayers()[1]
+			local who = probeWho(player)
+			if not who then return false, "no player" end
 			local id = tostring(arg or "tove")
-			local Cards = require(script.Parent:WaitForChild("GirlCards"))
+			local Cards = require(script.Parent:WaitForChild("GirlCards", 5))
 			local ok, line = pcall(function()
 				return Cards.addBond(who, id, 100, "cut")
 			end)
 			return tostring(ok) .. " " .. tostring(line)
 		end
 		if action == "SaveNow" then
-			local who = player or game:GetService("Players"):GetPlayers()[1]
-			local ok = require(script.Parent:WaitForChild("Save")).save(who)
+			local who = probeWho(player)
+			if not who then return false, "no player" end
+			local ok = require(script.Parent:WaitForChild("Save", 5)).save(who)
 			return tostring(ok) .. " " .. tostring(who:GetAttribute("HG_SaveState"))
 		end
 		if action == "FaceSeam" then
 			-- Pass 129: stand the player in front of the tutorial node, so three real clicks can hit one seam
-			local who = player or game:GetService("Players"):GetPlayers()[1]
+			local who = probeWho(player)
+			if not who then return false, "no player" end
 			local nodes = workspace:FindFirstChild("BETA_Nodes")
 			local char = who.Character
 			if not nodes or not char then return false, "no nodes or no character" end
@@ -395,21 +408,24 @@ function CuttingHouse.build(solidGroundY)
 		end
 		if action == "LooseCore" then
 			-- Pass 128: reveal one core in front of the player, so the cut prompt and the take prompt can be pressed
-			local who = player or game:GetService("Players"):GetPlayers()[1]
+			local who = probeWho(player)
+			if not who then return false, "no player" end
 			local ok, name = require(script.Parent:WaitForChild("PhysicalMining")).looseCore(who, tostring(arg or "timber"))
 			return tostring(ok) .. " " .. tostring(name)
 		end
 		if action == "GiveShards" then
 			-- Pass 128: a test hook for the shop, so a Play run can prove a purchase without a long dig
-			local who = player or game:GetService("Players"):GetPlayers()[1]
+			local who = probeWho(player)
+			if not who then return false, "no player" end
 			local n = tonumber(arg) or 100
-			local ok, balance = require(script.Parent:WaitForChild("Wallet")).add(who, "shards", n, "test hook")
+			local ok, balance = require(script.Parent:WaitForChild("Wallet", 5)).add(who, "shards", n, "test hook")
 			return tostring(ok) .. " " .. tostring(balance)
 		end
 		if action == "GiveCore" then
 			-- seeds the bag only; the cut itself still comes from the bench prompt
-			local who = player or game:GetService("Players"):GetPlayers()[1]
-			local Save_ = require(script.Parent:WaitForChild("Save"))
+			local who = probeWho(player)
+			if not who then return false, "no player" end
+			local Save_ = require(script.Parent:WaitForChild("Save", 5))
 			local profile = Save_.profile(who)
 			profile.cores = profile.cores or {}
 			table.insert(profile.cores, { tier = 1, gradeName = "I", fromKind = "seam", name = "Timber core (test)" })

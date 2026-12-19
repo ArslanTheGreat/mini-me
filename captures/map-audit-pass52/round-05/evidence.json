@@ -1,0 +1,15 @@
+{
+  "pass": 52,
+  "round": 5,
+  "map_file": "projects/hidden-gems-beta/src/server/TravelDoors.luau",
+  "map_copy": "projects/hidden-gems/Server/TravelDoors.luau",
+  "function": "top-level Shared",
+  "fault": "TravelDoors waited for the Shared folder with no timeout at top level, so a late Shared folder hung boot.",
+  "fix": "Wait for Shared with a 10 s timeout; the Config require keeps its pinned shape.",
+  "test": "scripts/test/test_map_pass52_round05.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "145476651",
+  "studio_play_frames": 0,
+  "test_only": true
+}

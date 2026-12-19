@@ -6,7 +6,7 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local okTree, TreeRouteModule = pcall(function()
-	return require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("TreeRoute"))
+	return require(ReplicatedStorage:WaitForChild("Shared", 5):WaitForChild("TreeRoute", 5))
 end)
 local TreeRoute = if okTree and type(TreeRouteModule) == "table" then TreeRouteModule else { stops = {} }
 

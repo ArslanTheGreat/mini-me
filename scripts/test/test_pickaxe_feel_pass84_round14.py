@@ -37,7 +37,7 @@ class PickaxeFeelPass84Round14Test(unittest.TestCase):
         self.assertIn("if state.impactBreaking == true then", f)
         self.assertIn("barWidth = barWidth * BREAK_BAR_WIDTH_GAIN", f)
         self.assertIn("barHeight = barHeight * BREAK_BAR_WIDTH_GAIN", f)
-        self.assertLess(f.index("barWidth = barWidth * BREAK_BAR_WIDTH_GAIN"), f.index("if onPhone then\n\t\t\tbarWidth = math.min(barWidth, 0.62)"))
+        self.assertLess(f.index("barWidth = barWidth * BREAK_BAR_WIDTH_GAIN"), f.index("if onPhone then\n\t\t\tbarWidth = math.min(barWidth, PHONE_LAYOUT.barWidthMax)"))
         self.assertIn("if state.impactOreHit == true then\n\t\t\tbarWidth = barWidth * ORE_BAR_WIDTH_GAIN", f)
         def bar(breaking, width=0.72 * 1.15, height=0.012 * 1.15, phone=True, scale=1.0):
             if breaking:

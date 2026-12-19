@@ -25,8 +25,9 @@ class PickaxeFeelPass81Round08Test(unittest.TestCase):
         self.assertIn("return nil", h)
         self.assertIn("return frame", h)
         sl = fn(c, "local function swingSlash()", "local function impactStar")
-        self.assertIn("state.slashFrame = swingFrameNow(state.character)", sl)
-        self.assertIn("state.slashFrame = swingFrameNow(state.character)", c)
+        self.assertIn("state.swingSlashDone = true", sl)
+        self.assertNotIn("state.slashFrame", sl)
+        self.assertNotIn("state.slashFrame = swingFrameNow(state.character)", c)
         oc = fn(c, "local function onImpact", "local function bindTool")
         self.assertIn("local hitFrame = swingFrameNow(character)", oc)
         # A bad frame never reaches the timing state.

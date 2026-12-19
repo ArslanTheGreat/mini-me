@@ -151,6 +151,8 @@ local loaded = {} -- player -> true once the save profile has answered
 local RETRY_SECONDS = 1.5
 local retryAt = {} -- player -> os.clock() time of the next late-profile retry
 local publishPlayer: any = nil -- forward pointer so a late profile refreshes the drawn hint
+local advancePlayer: any = nil -- Pass 51: forward pointer so a late profile finishes a ready saved step
+local setPromptsNow: any = nil -- Pass 51: forward pointer so a late profile refreshes the giver prompt
 local prompts = {} -- every quest giver's prompt
 local wired = {} -- prompts wired once
 local builtGivers = false
@@ -235,6 +237,7 @@ local function blankState(player: Player): any
 		daily = {},
 		sweepTier = "",
 		npcDoneKey = "",
+		talked = {},
 	}
 	for index, task in ipairs(DAILY) do
 		s.daily[index] = { win = math.floor(now() / task.period), have = 0, paid = false }
@@ -285,6 +288,14 @@ local function snapshot(s): any
 			daily[index] = { win = 0, have = 0, paid = false }
 		end
 	end
+	local talked = {}
+	if type(s.talked) == "table" then
+		for key, done in pairs(s.talked) do
+			if done == true and type(key) == "string" and stepIndex(key) <= #STEPS then
+				talked[key] = true
+			end
+		end
+	end
 	return {
 		version = 1,
 		step = s.step,
@@ -304,6 +315,7 @@ local function snapshot(s): any
 		sweepTier = s.sweepTier,
 		awardPartial = awardPartial,
 		npcDoneKey = if type(s.npcDoneKey) == "string" then s.npcDoneKey else "",
+		talked = talked,
 	}
 end
 
@@ -366,6 +378,13 @@ local function restore(player: Player, saved: any): any
 	end
 	if type(saved.npcDoneKey) == "string" then
 		s.npcDoneKey = saved.npcDoneKey
+	end
+	if type(saved.talked) == "table" then
+		for key, done in pairs(saved.talked) do
+			if done == true and type(key) == "string" and stepIndex(key) <= #STEPS then
+				s.talked[key] = true
+			end
+		end
 	end
 	return s
 end
@@ -456,6 +475,14 @@ local function hasSavedGuide(profile: any): boolean
 	return type(profile) == "table" and type(profile.guide) == "table" and type(profile.guide.step) == "number" and profile.guide.step == profile.guide.step and math.abs(profile.guide.step) ~= math.huge
 end
 
+local function hasProgress(s): boolean
+	if type(s) ~= "table" then
+		return false
+	end
+	return (tonumber(s.breaks) or 0) > 0 or (tonumber(s.taken) or 0) > 0 or (tonumber(s.cut) or 0) > 0
+		or s.bought == true or (tonumber(s.dark) or 0) > 0 or (tonumber(s.pulls) or 0) > 0
+end
+
 local function record(player: Player)
 	local s = state[player]
 	if s then
@@ -493,6 +520,19 @@ local function record(player: Player)
 		if publishPlayer then
 			pcall(publishPlayer, player)
 		end
+		if hasProgress(s) and type(profile) == "table" then
+			profile.guide = snapshot(s)
+		end
+		pcall(function()
+			if setPromptsNow then
+				setPromptsNow()
+			end
+		end)
+		pcall(function()
+			if advancePlayer then
+				advancePlayer(player)
+			end
+		end)
 		return s
 	end
 	local profile, _ = profileOf(player)
@@ -879,7 +919,8 @@ local function publish(player: Player)
 		setIf(player, "Q_State", if s.accepted then "step" else "offer")
 		local npcSpec = NPC_HINTS[step.key]
 		local npcInfo = npcInfoFor(player, npcSpec)
-		local npcDone = type(s.npcDoneKey) == "string" and s.npcDoneKey == step.key
+		local heard = s.accepted and type(s.talked) == "table" and s.talked[step.key] == true
+		local npcDone = (type(s.npcDoneKey) == "string" and s.npcDoneKey == step.key) or heard
 		if npcSpec and npcInfo and not npcDone then
 			setIf(player, "Q_NpcId", npcSpec.id)
 			setIf(player, "Q_NpcName", npcInfo.name)
@@ -907,7 +948,7 @@ local function publish(player: Player)
 		setIf(player, "Q_Accepted", true)
 		setIf(player, "Q_Where", "")
 		setIf(player, "Q_Beam", "")
-		setIf(player, "Q_Target", WELL_SPOT)
+		setIf(player, "Q_Target", nil)
 		setIf(player, "Q_State", "done")
 		setIf(player, "Q_NpcId", "")
 		setIf(player, "Q_NpcName", "")
@@ -963,6 +1004,8 @@ local function setPrompts()
 		end
 	end
 end
+
+setPromptsNow = setPrompts
 
 local function reportLine(player: Player): string
 	local s = record(player)
@@ -1103,6 +1146,8 @@ local function advance(player: Player)
 	publish(player)
 end
 
+advancePlayer = advance
+
 -- Pass 48: called by NpcTalk when a talk finishes, even while the guidance card is hidden.
 -- The server clears the hint for the current step only when the named NPC matches, and
 -- publishes straight away so a talk that ends mid-step never leaves a stale hint behind.
@@ -1111,6 +1156,20 @@ function Guidance.talkDone(player: Player, who: any): boolean
 	local step = STEPS[s.step]
 	if not step then
 		return false
+	end
+	-- Pass 51: remember the talk for every step that names this NPC, even a later step.
+	local remembered = false
+	if type(s.talked) ~= "table" then
+		s.talked = {}
+	end
+	for key, hint in pairs(NPC_HINTS) do
+		if npcMatches(who, hint) and s.talked[key] ~= true then
+			s.talked[key] = true
+			remembered = true
+		end
+	end
+	if remembered then
+		stash(player, s, true)
 	end
 	local spec = NPC_HINTS[step.key]
 	if not spec or not npcMatches(who, spec) then
@@ -1193,12 +1252,13 @@ end
 
 function Guidance.coreTaken(player: Player)
 	local s = record(player)
+	s.taken += 1
+	stash(player, s, true)
 	local step = STEPS[s.step]
 	if not step or step.key ~= "take_core" then
 		return false
 	end
 	s.accepted = true
-	s.taken += 1
 	print(string.format("[Guide] %s took a core, %d of %d", player.Name, math.min(s.taken, step.goal), step.goal))
 	advance(player)
 	return true
@@ -1206,12 +1266,13 @@ end
 
 function Guidance.coreCut(player: Player)
 	local s = record(player)
+	s.cut += 1
+	stash(player, s, true)
 	local step = STEPS[s.step]
 	if not step or step.key ~= "cut_core" then
 		return false
 	end
 	s.accepted = true
-	s.cut += 1
 	print(string.format("[Guide] %s cut a core, %d of %d", player.Name, math.min(s.cut, step.goal), step.goal))
 	advance(player)
 	return true

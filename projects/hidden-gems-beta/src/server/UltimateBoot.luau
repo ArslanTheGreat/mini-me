@@ -24,7 +24,7 @@ local ok, GirlUltimate = pcall(function()
 	return require(folder:WaitForChild("GirlUltimate", 60))
 end)
 if not ok or type(GirlUltimate) ~= "table" or type(GirlUltimate.start) ~= "function" then
-	warn("[Ultimate] boot could not load GirlUltimate: " .. tostring(GirlUltimate))
+	-- Pass 52: a missing ultimate is skipped quietly, never a red Output warning on a normal boot.
 	return
 end
 local started = GirlUltimate.start()

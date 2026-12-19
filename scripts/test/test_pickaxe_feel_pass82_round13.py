@@ -20,10 +20,10 @@ class PickaxeFeelPass82Round13Test(unittest.TestCase):
         c = code(CLIENT)
         sl = fn(c, "local function slash", "local function sparks")
         self.assertIn("if phoneNow() then", sl)
-        self.assertIn("slashRadius = math.max(slashRadius, 1.8)", sl)
-        self.assertIn("slashThickness = math.max(slashThickness, 0.20)", sl)
-        self.assertLess(sl.index("local slashThickness = math.max(0.01, cfgNum(CONFIG.slashThickness, 0.16))"), sl.index("slashRadius = math.max(slashRadius, 1.8)"))
-        self.assertLess(sl.index("slashThickness = math.max(slashThickness, 0.20)"), sl.index("local span = math.rad(slashSpanDeg)"))
+        self.assertIn("slashRadius = math.max(slashRadius, PHONE_LAYOUT.arcRadiusMin)", sl)
+        self.assertIn("slashThickness = math.max(slashThickness, PHONE_LAYOUT.arcThicknessMin)", sl)
+        self.assertLess(sl.index("local slashThickness = math.max(0.01, cfgNum(CONFIG.slashThickness, 0.16))"), sl.index("slashRadius = math.max(slashRadius, PHONE_LAYOUT.arcRadiusMin)"))
+        self.assertLess(sl.index("slashThickness = math.max(slashThickness, PHONE_LAYOUT.arcThicknessMin)"), sl.index("local span = math.rad(slashSpanDeg)"))
         self.assertLess(sl.index("local span = math.rad(slashSpanDeg)"), sl.index("local radius = slashRadius * feel.radiusScale"))
         def shape(phone, radius=2.0, thickness=0.16):
             if phone:

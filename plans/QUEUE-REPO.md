@@ -3,6 +3,20 @@
 - Card audit pass 54 landed on main `68d1e87dd` base with fix/tests `99d2eba96`: 20 fresh fail-first find spot map floor, bench clearance, reachability and crowding rounds; focused 20 OK; card suite 1218 OK (skipped=34); count mirror 9549 before origin merge; proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/card-audit-pass54/, doc CARD-AUDIT-PASS54.md; BETA/map Roster zone bases aligned.
 - Fixes: street and plaza zone bases at real map floor y=0, cutting base `(4148,0,760)` moving the row to z=758 clear of the bench plinth; all 23 ground spots on floor, inside zone bounds, clear of solids/pads/doors/bench and reachable within 14 studs; tree stops valid; mine data checked only as owner notes. Owed: TahaLaptop Studio Play check of pass 54 items 1-4; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
 
+## 2026-12-19 00:58 CST (Saturday) - NPC audit pass 51 second merge (TEST ONLY)
+
+- Origin/main `60c9852de` (map audit pass 52) kept both sides in `50815f6dd`; final count mirror 9589 (9569 from origin plus 20 pass 51 tests); after merge focused 20 OK, all NPC 1032 OK (skipped=172), old pins 30 OK (skipped=28), proof ledger clean, QUEUE OK, heading tests 13 OK; fix/tests `2bb3d3832`, proofs `ab177fa4a`; TahaLaptop Studio Play checklist owed.
+
+## 2026-12-19 00:57 CST (Saturday) - NPC audit pass 51 final merge (TEST ONLY)
+
+- Origin/main `8d3214049` kept both sides in `848c80090`; final count mirror 9569 (9549 from origin plus 20 pass 51 tests); after merge focused 20 OK, all NPC 1032 OK (skipped=172), old pins 30 OK (skipped=28), proof ledger clean, QUEUE OK, heading tests 13 OK; fix/tests `2bb3d3832`, proofs `ab177fa4a`; TahaLaptop Studio Play checklist owed.
+
+## 2026-12-19 00:53 CST (Saturday) - NPC audit pass 51 closed (TEST ONLY)
+
+- NPC audit pass 51 landed on `3d8dc0a80` with fix/tests `2bb3d3832`: 20 fresh fail-first first-minute onboarding rounds (Guidance 10, TalkBox 6, NpcTalk 4); focused 20 OK, all NPC 1032 OK (skipped=172), count mirror 9449 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass51/, doc NPC-AUDIT-PASS51.md.
+- Owed: TahaLaptop Studio Play check of pass 51 checklist in docs/NPC-AUDIT-PASS51.md; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
 ## 2026-12-19 00:47 CST - card audit pass 53 closed (TEST ONLY)
 
 - Card audit pass 53 landed on main `fd6f17622` base with fix/tests `ef1110f6e`: 20 fresh fail-first unlock trigger, duplicate meet and persistence rounds; focused 20 OK; card suite 1198 OK (skipped=34); count mirror 9489 before origin merge; proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/card-audit-pass53/, doc CARD-AUDIT-PASS53.md; BETA/map GirlCards.luau byte-identical.
@@ -804,3 +818,16 @@ a mine part or a chibi until the owner unparkes them.
 - Checked by `python3 scripts/queue_check.py`; the proof ledger is checked by `python3 scripts/proof_ledger.py --check` (prints `PLAY FRAME`, `PC ONLY` and `TEST ONLY` counts; `PC ONLY` rows do not fail, a missing `PLAY FRAME` path or an empty proof does).
 - Map audit pass 51 landed on main `a721795b2` (pass 50) with fix/tests `2889cc243`: 20 fresh fail-first non-mine scenery collision, touch, query and clearance rounds in RusticForms, RusticShapes, RusticLook, Clutter and GreatTreeRoute; focused 20 OK; own-lane pins 180 OK (stale pins refreshed in test_map_pass41_round20, test_map_pass44_round02/05/06 and test_map_pass34_round14/15); map suite 1761 tests with 68 failures (66 prior outside-lane plus 2 pass 49 pins broken by card pass 50) and 1 pre-existing error; count mirror 9409; proof ledger clean; queue_check OK; 20 map pass 51 TEST ONLY ledger rows; proof captures/map-audit-pass51/; doc docs/MAP-AUDIT-PASS51.md; all five BETA/map pairs byte-identical.
 - Pass 51 final merge: origin/main `fd6f17622` (card audit pass 52, pickaxe feel pass 87/88) merged keeping both sides in `c53c1ae50`; final count mirror 9489; after merge focused 20 OK, own-lane pins 180 OK, map suite 1761 tests with 68 failures (66 prior outside-lane plus 2 pass 49 pins broken by card pass 50) and 1 pre-existing error; proof ledger clean, `QUEUE OK`.
+- Map audit pass 52 landed on main `b12488306` (pass 51) with fix/tests `145476651`: 20 fresh fail-first non-mine boot-safety and Output-cleanliness rounds in Clutter, RusticForms, GreatTreeRoute, ZoneLight, TravelDoors, DayCycle, FindTruth, FloorPatch, TownFolk, BlockyBody, CuttingHouse, Claim, UltimateBoot and DeepGates; focused 20 OK; own-lane pins 180 OK; map suite 1781 tests with 68 failures (66 prior outside-lane plus 2 pass 49 pins broken by card pass 50) and 1 pre-existing error; related travel/blocky/lighting tests 45 OK (skipped 15); count mirror 9509; proof ledger clean; queue_check OK; 20 map pass 52 TEST ONLY ledger rows; proof captures/map-audit-pass52/; doc docs/MAP-AUDIT-PASS52.md; all 14 BETA/map pairs byte-identical.
+- Pass 52 final merge: origin/main `68d1e87dd` (card audit pass 53, pickaxe feel pass 89) merged keeping both sides in `913d2c6df`; final count mirror 9549; after merge focused 20 OK, own-lane pins 180 OK, map suite 1781 tests with 68 failures (66 prior outside-lane plus 2 pass 49 pins broken by card pass 50) and 1 pre-existing error; proof ledger clean, `QUEUE OK`.
+
+
+## Pickaxe feel pass 90
+
+Closed (TEST ONLY) at `5bca6000c`; doc `docs/PICKAXE-FEEL-PASS90.md`; 20 fail-first then 20 OK; focused pickaxe 2121 OK (skipped=227); movement 65 OK (skipped=1); count mirror 9549 on merged tree; proof ledger clean; QUEUE OK. Next pickaxe feel pass is pass 91 if briefed.
+
+
+## Pickaxe feel pass 91
+
+Closed (TEST ONLY) at `129dd5a23`; doc `docs/PICKAXE-FEEL-PASS91.md`; 20 fail-first then 20 OK; focused pickaxe 2141 OK (skipped=227); movement 65 OK (skipped=1); count mirror 9609 on merged tree; proof ledger clean; QUEUE OK. Next pickaxe feel pass is pass 92 if briefed.
+- Pass 52 final merge 2: origin/main `8d3214049` (pickaxe feel pass 90) merged keeping both sides in `83a4da1f2`; final count mirror 9609 on merged tree; after merge focused 20 OK, own-lane pins 180 OK, map suite 1781 tests with 68 failures (66 prior outside-lane plus 2 pass 49 pins broken by card pass 50) and 1 pre-existing error; proof ledger clean, `QUEUE OK`.

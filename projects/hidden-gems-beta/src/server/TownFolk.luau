@@ -14,7 +14,7 @@
 --           5346881935 Brown Pants.
 
 local TownFolk = {}
-local People = require(script.Parent:WaitForChild("People"))
+local People = require(script.Parent:WaitForChild("People", 5))
 
 local SKIN = {
 	Color3.fromRGB(232, 196, 168),

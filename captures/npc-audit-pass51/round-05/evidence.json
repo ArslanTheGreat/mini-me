@@ -1,0 +1,16 @@
+{
+  "pass": 51,
+  "round": 5,
+  "title": "Talking to a later step's NPC is forgotten until that step starts",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "2bb3d3832",
+  "test_file": "scripts/test/test_npc_pass51_round05.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/Guidance.luau",
+    "projects/hidden-gems/Server/Guidance.luau"
+  ]
+}

@@ -42,7 +42,7 @@ local function finiteNumber(value, fallback: number): number
 	return n
 end
 
--- Pickaxe feel pass 82: a phone is a touch device or a small viewport; a missing camera reads as a phone only on touch.
+-- Pickaxe feel pass 83: a phone needs touch input and a phone-sized viewport; a missing camera reads as a phone only on touch.
 local function phoneNow(): boolean
 	-- Pickaxe feel pass 83: Carry owns HG_PickCarryPhone during play, so carry and juice share one layout state mid-swing.
 	local character = player.Character
@@ -80,16 +80,18 @@ local function phoneNow(): boolean
 		width, height = 0, 0
 	end
 	-- Pickaxe feel pass 83: a phone needs touch input and a short side up to 480 or both sides up to 900; a small desktop window is not a phone.
-	local shortSide = width > 0 and height > 0 and math.min(width, height) <= 480
-	local bothSmall = width > 0 and height > 0 and width <= 900 and height <= 900
+	local shortSide = width > 0 and height > 0 and math.min(width, height) <= PHONE_LAYOUT.viewMin
+	local bothSmall = width > 0 and height > 0 and width <= PHONE_LAYOUT.viewMax and height <= PHONE_LAYOUT.viewMax
 	local small = shortSide or bothSmall
 	return touch and (small or width <= 0 or height <= 0)
 end
 
 local TOUCH_DRAG_SLOP = 18
--- Pickaxe feel pass 83: a lost touch is cleared after this many seconds; the phone layout table records the pass 82 floors and caps.
+-- Pickaxe feel pass 91: the phone layout table holds every phone floor, cap and view limit used below.
 local TOUCH_LOST_SECONDS = 0.75
 local PHONE_LAYOUT = {
+	viewMin = 480,
+	viewMax = 900,
 	numberMin = 32,
 	arcRadiusMin = 1.8,
 	arcThicknessMin = 0.20,
@@ -101,6 +103,10 @@ local PHONE_LAYOUT = {
 }
 -- Pickaxe feel pass 84: hit number accuracy, spread and cleanup; break bar and ore bar strength; screen-safe placement.
 local FEEL_PASS_84 = 84
+-- Pickaxe feel pass 90: swing stage reader shared with carry order and new pass marker; seam stage stays separate.
+local FEEL_PASS_90 = 90
+-- Pickaxe feel pass 91: clean-up marker; phone layout fields are live and dead state fields are removed.
+local FEEL_PASS_91 = 91
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -853,8 +859,6 @@ local state = {
 	lastComboPhase = nil,
 	-- Pickaxe feel pass 81: swing timing memory for frame drops, late clicks and hit look alignment.
 	lastSwingWall = nil,
-	impactFrame = nil,
-	slashFrame = nil,
 	-- Pickaxe feel pass 82: touch drag memory so a swipe over the screen never starts a swing arc.
 	touchId = nil,
 	touchStart = nil,
@@ -864,9 +868,8 @@ local state = {
 	impactBreaking = false,
 	impactOreHit = false,
 	impactBreakHit = false,
-	-- Pickaxe feel pass 88: active seam stage, face slot and seam for the stage cues.
+	-- Pickaxe feel pass 88: active seam stage and face slot for the stage cues.
 	impactStage = 0,
-	impactSlot = 1,
 	shakeToken = 0,
 	lastHitClock = nil,
 	hitStreak = 0,
@@ -1352,8 +1355,6 @@ local function clearLook()
 	state.lastComboPhase = nil
 	-- Pickaxe feel pass 81: a look reset also clears the swing timing memory so the next click starts at swing one.
 	state.lastSwingWall = nil
-	state.impactFrame = nil
-	state.slashFrame = nil
 	-- Pickaxe feel pass 82: a look reset also clears any touch drag memory.
 	state.touchId = nil
 	state.touchStart = nil
@@ -1383,7 +1384,6 @@ local function clearLook()
 	seamStageCue.slot = 1
 	seamStageCue.seam = nil
 	state.impactStage = 0
-	state.impactSlot = 1
 	table.clear(impactTimes)
 	-- Pickaxe feel pass 79: a look reset on a tool swap also cancels the hit frame tween so the flash cannot outlive the look.
 	if state.frameTween then
@@ -1503,6 +1503,34 @@ end
 
 -- ---------------------------------------------------------------- the hit
 
+-- Pickaxe feel pass 90: one swing stage reader for impact, combo and swing frame attributes; it never reads seam Stage, DamageStage or StageName.
+local function swingStageNow(character, current): number
+	if character == nil or typeof(character) ~= "Instance" then
+		return current or 1
+	end
+	local ok, raw = pcall(function()
+		local value = character:GetAttribute("HG_ImpactStage")
+		if value == nil then
+			value = character:GetAttribute("HG_ComboStage")
+		end
+		if value == nil then
+			value = character:GetAttribute("HG_SwingStage")
+		end
+		return value
+	end)
+	if not ok or raw == nil then
+		return current or 1
+	end
+	if type(raw) ~= "number" and type(raw) ~= "string" then
+		return current or 1
+	end
+	local n = tonumber(raw)
+	if n == nil or n ~= n or math.abs(n) == math.huge then
+		return current or 1
+	end
+	return math.clamp(math.floor(n), 1, 3)
+end
+
 -- Pickaxe feel pass 88: read the seam's own damage stage (Stage, DamageStage, StageName) instead of the swing stage.
 local function seamStageNow(seam, breakingHit: boolean): number
 	if seam == nil or typeof(seam) ~= "Instance" then
@@ -1603,7 +1631,6 @@ local function clearActiveSeamCue()
 	seamStageCue.stage = 0
 	seamStageCue.slot = 1
 	state.impactStage = 0
-	state.impactSlot = 1
 end
 
 -- Pickaxe feel pass 89: drop one seam from every cache and close its reset listeners; optionally clear its cue slot.
@@ -1627,7 +1654,6 @@ local function dropSeamCache(seam, clearCue: boolean)
 		seamStageCue.stage = 0
 		seamStageCue.slot = 1
 		state.impactStage = 0
-		state.impactSlot = 1
 	end
 	local conns = seamStageConns[seam]
 	if type(conns) == "table" then
@@ -1693,7 +1719,6 @@ local function watchSeamStage(seam)
 				seamStageCue.stage = 0
 				seamStageCue.slot = 1
 				state.impactStage = 0
-				state.impactSlot = 1
 			end
 		end
 	end
@@ -1744,16 +1769,8 @@ local function slash(at: Vector3, colour: Color3)
 		character = nil
 	end
 	if character then
-		local rawStage = character:GetAttribute("HG_ImpactStage") or character:GetAttribute("HG_ComboStage")
-		-- Pass 33 round 05: a non-number, non-string stage attribute must not be passed to tonumber.
-		if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
-			rawStage = 1
-		end
-		stage = tonumber(rawStage) or 1
-		if stage ~= stage or stage == math.huge or stage == -math.huge then
-			stage = 1
-		end
-		stage = math.clamp(math.floor(stage), 1, 3)
+		-- Pickaxe feel pass 91: one clamped swing stage read; the old raw row and second clamp are gone.
+		stage = swingStageNow(character, 1)
 	end
 	local feel = Juice.stageFeel(stage)
 	local swing = Juice.swingFeel(stage)
@@ -1825,8 +1842,8 @@ local function slash(at: Vector3, colour: Color3)
 	local slashDepth = math.max(0.01, cfgNum(CONFIG.slashDepth, 0.12))
 	-- Pickaxe feel pass 82: on a phone keep the slash arc readable with a radius and thickness floor.
 	if phoneNow() then
-		slashRadius = math.max(slashRadius, 1.8)
-		slashThickness = math.max(slashThickness, 0.20)
+		slashRadius = math.max(slashRadius, PHONE_LAYOUT.arcRadiusMin)
+		slashThickness = math.max(slashThickness, PHONE_LAYOUT.arcThicknessMin)
 	end
 	local span = math.rad(slashSpanDeg)
 	local count = #slot.parts
@@ -2280,16 +2297,8 @@ local function sparks(at: Vector3, colour: Color3)
 	if stageChar ~= nil and typeof(stageChar) ~= "Instance" then
 		stageChar = nil
 	end
-	local rawStage = stageChar and (stageChar:GetAttribute("HG_ImpactStage") or stageChar:GetAttribute("HG_ComboStage")) or 1
-	-- Pass 33 round 05: a non-number, non-string stage attribute must not be passed to tonumber.
-	if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
-		rawStage = 1
-	end
-	local stage = tonumber(rawStage) or 1
-	if stage ~= stage or stage == math.huge or stage == -math.huge then
-		stage = 1
-	end
-	stage = math.clamp(math.floor(stage), 1, 3)
+	-- Pickaxe feel pass 91: one clamped swing stage read; the old raw row and second clamp are gone.
+	local stage = swingStageNow(stageChar, 1)
 	local feel = Juice.stageFeel(stage)
 	local swing = Juice.swingFeel(stage)
 	local core = math.clamp(finiteNumber(swing and swing.core, 0.55), 0, 0.95)
@@ -2438,16 +2447,8 @@ local function impactFrameFlash()
 	if state.character ~= nil and typeof(state.character) ~= "Instance" then
 		state.character = nil
 	end
-	local rawStage = state.character and (state.character:GetAttribute("HG_ImpactStage") or state.character:GetAttribute("HG_ComboStage")) or 1
-	-- Pass 33 round 05: a non-number, non-string stage attribute must not be passed to tonumber.
-	if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
-		rawStage = 1
-	end
-	local stage = tonumber(rawStage) or 1
-	if stage ~= stage or stage == math.huge or stage == -math.huge then
-		stage = 1
-	end
-	stage = math.clamp(math.floor(stage), 1, 3)
+	-- Pickaxe feel pass 91: one clamped swing stage read; the old raw row and second clamp are gone.
+	local stage = swingStageNow(state.character, 1)
 	local feel = Juice.stageFeel(stage)
 	local swing = Juice.swingFeel(stage)
 	local frameHold = math.clamp(finiteNumber(swing and swing.frameHold, 1), 0.75, 1.35)
@@ -2491,9 +2492,9 @@ local function impactFrameFlash()
 		impactFrame.BackgroundTransparency = math.max(0.02, impactFrame.BackgroundTransparency - BREAK_FLASH_ALPHA_GAIN)
 	end
 	if onPhone then
-		impactFrame.BackgroundTransparency = math.max(impactFrame.BackgroundTransparency, 0.62)
-		impactTint.Brightness = math.min(impactTint.Brightness, 0.04)
-		impactTint.Contrast = math.min(impactTint.Contrast, 0.20)
+		impactFrame.BackgroundTransparency = math.max(impactFrame.BackgroundTransparency, PHONE_LAYOUT.flashTransparencyMin)
+		impactTint.Brightness = math.min(impactTint.Brightness, PHONE_LAYOUT.tintBrightnessMax)
+		impactTint.Contrast = math.min(impactTint.Contrast, PHONE_LAYOUT.tintContrastMax)
 	end
 	local warm = math.clamp((scale - 1) * 1.6 + finiteNumber(swing and swing.barWarm, 0) + Juice.hitStreakWarm(state.hitHeat), 0, 0.55)
 	-- Pickaxe feel pass 59 round 12: the impact frame warms a little more so the flash sinks into the hit colour.
@@ -2529,8 +2530,8 @@ local function impactFrameFlash()
 		end
 		-- Pickaxe feel pass 82: on a phone the hit bar stays capped to the middle of the screen and thick enough to read.
 		if onPhone then
-			barWidth = math.min(barWidth, 0.62)
-			barHeight = math.max(barHeight, 0.012)
+			barWidth = math.min(barWidth, PHONE_LAYOUT.barWidthMax)
+			barHeight = math.max(barHeight, PHONE_LAYOUT.barHeightMin)
 		end
 		local barSeconds = Juice.linger("impactBarSeconds", 0.14) * frameHold
 		barSeconds = barSeconds * Juice.hitStreakBarHold(state.hitHeat)
@@ -3594,11 +3595,8 @@ local function pickaxeHeadPoint(): Vector3?
 			if typeof(cf) == "CFrame" then
 				local point = cf:PointToWorldSpace(Vector3.new(0, 1.2, -2.0))
 				-- Pickaxe feel pass 54 round 08: diagonal swings start their slash a little to the swing side.
-				local rawStage = character:GetAttribute("HG_ImpactStage") or character:GetAttribute("HG_ComboStage") or 1
-				local stage = 1
-				if type(rawStage) == "number" and rawStage == rawStage and math.abs(rawStage) ~= math.huge then
-					stage = math.clamp(math.floor(rawStage), 1, 3)
-				end
+				-- Pickaxe feel pass 91: one clamped swing stage read; the old raw row and second clamp are gone.
+				local stage = swingStageNow(character, 1)
 				local side = if stage == 2 then -1 elseif stage == 3 then 1 else 0
 				if type(CONFIG.swingSlashSide) ~= "number" and type(CONFIG.swingSlashSide) ~= "string" then
 					CONFIG.swingSlashSide = nil
@@ -3693,8 +3691,7 @@ local function swingSlash()
 		return
 	end
 	state.swingSlashDone = true
-	-- Pickaxe feel pass 81: remember the swing frame that started the arc so it matches the hit look frame.
-	state.slashFrame = swingFrameNow(state.character)
+	-- Pickaxe feel pass 91: one arc per click; the dead slashFrame write is gone.
 	runFx("slash", slash, at, profileNow().glow)
 end
 
@@ -4727,7 +4724,6 @@ local function onImpact(at, _tier, hitColour, breaking)
 	end
 	-- Pickaxe feel pass 81: record the swing frame the hit landed on so the hit look reads the same frame as the swing-start arc.
 	local hitFrame = swingFrameNow(character)
-	state.impactFrame = hitFrame
 	local now = os.clock()
 	-- Pickaxe feel pass 87: one click makes one look. A late break event after a shown break hit, or a trailing normal event after a break event that arrived first, is the same click and is dropped.
 	local breakRepeat = breaking == true and lastBreakShown == true
@@ -4856,7 +4852,6 @@ local function onImpact(at, _tier, hitColour, breaking)
 		seamStageCue.slot = slotNow
 	end
 	state.impactStage = stageNow
-	state.impactSlot = slotNow
 	local hitsBefore = hitSeam and hitSeam:GetAttribute("MineStr")
 	flash(at, colour)
 	local oreHit = _tier == "ore"
@@ -4879,7 +4874,6 @@ local function onImpact(at, _tier, hitColour, breaking)
 		state.impactBreaking = breakingHit
 		runFx("slash", slash, at, colour)
 		-- Pickaxe feel pass 81: the fallback slash marks this swing done and keeps the hit frame so a late frame or combo phase cannot play a second arc.
-		state.slashFrame = hitFrame
 		state.swingSlashDone = true
 		state.impactBreaking = false
 	end
@@ -4981,8 +4975,6 @@ local function releaseTool()
 	state.lastComboPhase = nil
 	-- Pickaxe feel pass 81: putting the tool away clears the swing timing memory.
 	state.lastSwingWall = nil
-	state.impactFrame = nil
-	state.slashFrame = nil
 	-- Pickaxe feel pass 82: putting the tool away clears touch drag memory too.
 	state.touchId = nil
 	state.touchStart = nil
@@ -5047,8 +5039,6 @@ local function watchCharacter(character)
 	state.lastComboPhase = nil
 	state.lastSwingFrame = nil
 	state.lastSwingWall = nil
-	state.impactFrame = nil
-	state.slashFrame = nil
 	-- Pickaxe feel pass 82: a new life starts with no old touch drag memory, so the first tap is clean.
 	state.touchId = nil
 	state.touchStart = nil
@@ -5110,9 +5100,7 @@ local function watchCharacter(character)
 		state.lastComboPhase = nil
 		state.lastSwingFrame = nil
 		state.lastSwingWall = nil
-		state.impactFrame = nil
-		state.slashFrame = nil
-		clearLook()
+				clearLook()
 	end))
 	keep(character:GetAttributeChangedSignal("HG_SwingFrameNow"):Connect(function()
 		local frame = character:GetAttribute("HG_SwingFrameNow")
@@ -5145,9 +5133,7 @@ local function watchCharacter(character)
 		-- Pickaxe feel pass 81: only a swing that already had a frame resets and restarts here, so a first click arcs once from the combo phase.
 		if fresh and type(last) == "number" then
 			state.swingSlashDone = false
-			state.impactFrame = nil
-			state.slashFrame = nil
-			if character:GetAttribute("HG_ComboPhase") == "active" then
+							if character:GetAttribute("HG_ComboPhase") == "active" then
 				swingSlash()
 			end
 		end
@@ -5165,9 +5151,7 @@ local function watchCharacter(character)
 			-- Pickaxe feel pass 81: an idle combo phase clears the swing timing memory so a late frame cannot start an arc.
 			state.lastSwingFrame = nil
 			state.lastSwingWall = nil
-			state.impactFrame = nil
-			state.slashFrame = nil
-		end
+						end
 		state.lastComboPhase = phase
 	end))
 	-- Pickaxe feel pass 82: a touch drag over the screen never starts an arc; touch only clears this memory, swings still come from HG_ComboPhase.
@@ -5362,6 +5346,8 @@ print("[Juice] feel pass 86 ready: HG_Juice stays below HUD and menus with sibli
 print("[Juice] feel pass 87 ready: one click makes one look; a breaking hit gets the strong look once, a late or early break event is dropped, and the number follows this click's LastHitPoints")
 print("[Juice] feel pass 88 ready: crack, ring, weak spot, dust, shade and sound follow the seam Stage; per-seam stage and two face slots stay separate; reset, respawn and rejoin clear every seam cue; one sound per click")
 print("[Juice] feel pass 89 ready: two face slots recycle cleanly across many seams; bad stage data clamps or falls back; seam caches prune gone, idle and far seams; INTACT reset clears cues mid-look; no parts are made per hit")
+print("[Juice] feel pass 90 ready: swing stage reads HG_ImpactStage, HG_ComboStage then HG_SwingStage and never reads seam Stage; seam Stage stays 0-3; watchSeamStage writes no attributes and disconnects on drop, respawn, rejoin and reset")
+print("[Juice] feel pass 91 ready: clean-up pass; phone floors and caps read from one layout table, dead stage reads and state fields removed")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))

@@ -21,11 +21,11 @@ class PickaxeFeelPass82Round11Test(unittest.TestCase):
         st = fn(c, "local state = {", "local function close(list)")
         for line in ("touchId = nil,", "touchStart = nil,", "touchDragging = false,"):
             self.assertIn(line, st)
-        self.assertLess(st.index("slashFrame = nil,"), st.index("touchId = nil,"))
+        self.assertLess(st.index("lastSwingWall = nil,"), st.index("touchId = nil,"))
         cl = fn(c, "local function clearLook()", "local function pickNow()")
         for line in ("state.touchId = nil", "state.touchStart = nil", "state.touchDragging = false"):
             self.assertIn(line, cl)
-        self.assertLess(cl.index("state.slashFrame = nil"), cl.index("state.touchId = nil"))
+        self.assertLess(cl.index("state.lastSwingWall = nil"), cl.index("state.touchId = nil"))
         self.assertLess(cl.index("state.touchDragging = false"), cl.index("table.clear(seamHits)"))
         rt = fn(c, "local function releaseTool()", "local function watchDestroy(tool)")
         for line in ("state.touchId = nil", "state.touchStart = nil", "state.touchDragging = false"):

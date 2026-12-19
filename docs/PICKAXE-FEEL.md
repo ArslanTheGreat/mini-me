@@ -2686,3 +2686,13 @@ scale/colour/sound/particles/motion, shake only for big moments) with URLs in th
    trailing hit tick.
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
+
+
+## Pass 90 swing stage and seam stage separation, carry agreement (19 Dec 2026)
+
+Pass 90 keeps the two stage families apart and brings carry and juice to one swing stage order. Full pass doc: `docs/PICKAXE-FEEL-PASS90.md`. Fix commit `5bca6000c`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
+## Pass 91 clean-up and coverage after passes 73-90 (19 Dec 2026)
+
+Pass 91 removes dead state fields and old stage reads, makes every phone layout field live and fixes stale phone comments. Full pass doc: `docs/PICKAXE-FEEL-PASS91.md`. Fix commit `129dd5a23`. TEST ONLY, 0 Studio Play frames, no save, no publish.

@@ -27,7 +27,7 @@ class PickaxeFeelPass88Round02Test(unittest.TestCase):
         imp = fn(code(CLIENT), "local function onImpact", "local function bindTool")
         self.assertIn("local stageNow = seamStageNow(hitSeam, breaking == true)", imp)
         self.assertIn("state.impactStage = stageNow", imp)
-        self.assertIn("state.impactSlot = slotNow", imp)
+        self.assertIn("seamStageCue.slot = slotNow", imp)
         self.assertLess(imp.index("state.impactStage = stageNow"), imp.index("flash(at, colour)"))
         self.assertLess(imp.index("state.impactStage = stageNow"), imp.index('runFx("impact crack", impactCrack, at, colour, oreHit)'))
         self.assertLess(imp.index("state.impactStage = stageNow"), imp.index('runFx("impact ring", impactRing, at, colour, oreHit)'))
