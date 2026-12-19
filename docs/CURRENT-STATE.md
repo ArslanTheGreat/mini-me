@@ -1,3 +1,9 @@
+## Update 2026-12-18 23:42 CST (Friday) (BUCK) - pickaxe feel pass 83 closed (TEST ONLY)
+
+- **Pass 83 closed:** fix commit `a4418d2c5`; phone edge pass: touch-only phone threshold, shared `HG_PickCarryPhone` in Juice, latched `st.phone` through an active swing, per-hit number floor, `PHONE_LAYOUT` record, touch memory second finger / focus loss / lost touch / end outside screen / drag-to-tap, smooth rotation re-rest. `PickaxeJuice.luau` untouched; pass 82 and earlier values kept; stale pass 82 threshold tests refreshed.
+- **Checks:** 20 new tests OK (`Ran 20 tests in 0.024s OK`, failed first 15 failures and 5 errors); focused pickaxe `Ran 1981 tests in 1.675s OK (skipped=227)`; movement with base `Ran 65 tests in 0.279s OK`; count mirror 9149; proof under `captures/pickaxe-feel-pass83/`; doc `docs/PICKAXE-FEEL-PASS83.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
+- **Owed:** phone and Studio Play look on TahaLaptop and the owner's phone; content flags stay open owner calls. Earlier sections below stay as written.
+
 ## Update 2026-12-18 23:27 CST (Friday) (BUCK) - pickaxe feel pass 82 closed (TEST ONLY)
 
 - **Pass 82 closed:** fix commit `1e4e0da9c`; phone touch pass: Carry and Juice `phoneNow()` small touch viewport detection, Carry compact shoulder rest with `HG_PickCarryPhone`, Juice phone hit number floor, slash arc radius/thickness floor, flash transparency/tint/scale caps, hit bar width/height caps, touch drag handlers clear swing arming and frame memory, `swingSlash` and watcher return on drag, touch end, clearLook, release and spawn clear drag memory. `PickaxeJuice.luau` untouched; pass 81 and earlier values kept.

@@ -815,6 +815,16 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 83 phone edges: shared flag agreement, touch memory and rotation (19 Dec 2026)
+
+Pass 83 tests and hardens the pass 82 phone code. Full pass doc: `docs/PICKAXE-FEEL-PASS83.md`. Fix commit `a4418d2c5`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+- `phoneNow()` in Carry and Juice now requires touch and a phone viewport (short side 480 or both sides 900); small non-touch desktop windows are not phones, phones are caught in landscape, and touch tablets stay non-phone. Juice reads `HG_PickCarryPhone` first so both agree mid-swing.
+- Carry latches `st.phone` while `HG_ComboPhase == "active"` and recomputes after idle; rotation mid-carry re-rests smoothly through the eased `C0` lerp.
+- Juice applies the hit number floor 32 to every hit number, records the pass 82 floors and caps in `PHONE_LAYOUT`, and keeps desktop values unchanged.
+- Touch memory: second finger ignored, focus loss clears memory, lost touch clears after 0.75 s, stale touch cleared before the drag guard in `swingSlash` and the watcher, no stuck drag flag.
+- Stale pass 82 threshold tests refreshed (`round02`, `round03`, `round09`, `round10`). 20 new fail-first tests (failed first 15 failures and 5 errors; after fix 20 OK); focused pickaxe 1981 OK (skipped=227); movement 65 OK; count mirror 9149. Proof `captures/pickaxe-feel-pass83/`.
+
 ## Pass 82 phone touch: small screen layout, touch drag guard, clean first tap (19 Dec 2026)
 
 Pass 82 covers the phone player: touch input, drag and hold safety, and small screen layout. Full pass doc: `docs/PICKAXE-FEEL-PASS82.md`. Fix commit `1e4e0da9c`. TEST ONLY, 0 Studio Play frames, no save, no publish.
