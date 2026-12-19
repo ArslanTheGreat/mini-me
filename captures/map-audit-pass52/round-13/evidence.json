@@ -1,0 +1,15 @@
+{
+  "pass": 52,
+  "round": 13,
+  "map_file": "projects/hidden-gems-beta/src/server/CuttingHouse.luau",
+  "map_copy": "projects/hidden-gems/Server/CuttingHouse.luau",
+  "function": "card GirlCards waits",
+  "fault": "CuttingHouse bond and card handlers waited for the GirlCards sibling with no timeout, so a missing sibling hung the handler.",
+  "fix": "Add a 5 s timeout to all three GirlCards sibling waits.",
+  "test": "scripts/test/test_map_pass52_round13.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "145476651",
+  "studio_play_frames": 0,
+  "test_only": true
+}

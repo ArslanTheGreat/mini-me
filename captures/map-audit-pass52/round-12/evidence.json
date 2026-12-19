@@ -1,0 +1,15 @@
+{
+  "pass": 52,
+  "round": 12,
+  "map_file": "projects/hidden-gems-beta/src/server/CuttingHouse.luau",
+  "map_copy": "projects/hidden-gems/Server/CuttingHouse.luau",
+  "function": "cut and probe Save waits",
+  "fault": "CuttingHouse cut and probe handlers waited for the Save sibling with no timeout, so a missing sibling hung the handler.",
+  "fix": "Add a 5 s timeout to all four Save sibling waits.",
+  "test": "scripts/test/test_map_pass52_round12.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "145476651",
+  "studio_play_frames": 0,
+  "test_only": true
+}

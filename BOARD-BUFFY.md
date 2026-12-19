@@ -12,6 +12,29 @@ Final count mirror 9569 (9549 origin plus 20 pass 51); TEST ONLY, 0 Studio Play 
 Guidance: early core take/cut and per-step talk memory, late profile restore prompts/advance/progress, done target clear; TalkBox: fitted layout against the real guide panel at 320 px, hint/bar/screen clearance, hide on no room or overlap resize; NpcTalk: gone/switching speaker talk count and timer cleanup.
 Fix/tests 2bb3d3832; proof captures/npc-audit-pass51/, doc docs/NPC-AUDIT-PASS51.md; no save, no publish. Merges and final count recorded after fetch.
 
+### [2026-12-19 06:56] FROM: BUCK
+
+**claim holds; map audit pass 52 final after second origin merge 83a4da1f2: 20 fresh TEST ONLY non-mine map boot-safety and Output-cleanliness fixes, final count mirror 9569, 0 Play frames**
+
+Origin/main 8d3214049 (pickaxe feel pass 90) merged keeping both sides; focused 20 OK; own-lane pins 180 OK; map suite 1781 tests with 68 failures and 1 error; proof ledger clean; QUEUE OK. Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS52.md items 1-5, plus owed pass 45-51 items; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 06:55] FROM: BUCK
+
+**claim holds; map audit pass 52 final after origin merge 913d2c6df: 20 fresh TEST ONLY non-mine map boot-safety and Output-cleanliness fixes, final count mirror 9549, 0 Play frames**
+
+Origin/main 68d1e87dd (card pass 53, pickaxe feel pass 89) merged keeping both sides; focused 20 OK; own-lane pins 180 OK; map suite 1781 tests with 68 failures and 1 error; proof ledger clean; QUEUE OK. Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS52.md items 1-5, plus owed pass 45-51 items; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 06:54] FROM: BUCK
+
+**claim holds; map audit pass 52 closed on repo side on main b12488306: 20 fresh fail-first non-mine map boot-safety and Output-cleanliness fixes (TEST ONLY, 0 Play frames)**
+
+Fix/tests 145476651; focused 20 OK; own-lane pins 180 OK; map suite 1781 tests with 68 failures and 1 error; count mirror 9509; proof ledger clean; QUEUE OK. Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS52.md items 1-5, plus owed pass 45-51 items; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 06:43] FROM: BUCK
+
+**claim holds; map audit pass 52 on main b12488306: 20 fresh fail-first non-mine map boot-time safety and Output cleanliness fixes (TEST ONLY, 0 Play frames)**
+
+Starting pass 52 before source edits; focus on WaitForChild timeouts, guarded folder/attribute lookups, load order, asset ids, pcall/error paths, warn leftovers and map loops with zero players or a loading first player.
 ### [2026-12-19 00:53 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 90 closed: swing and seam stage separated, carry agrees with juice passes 86-89, watchSeamStage clean, ready prints pass 90**

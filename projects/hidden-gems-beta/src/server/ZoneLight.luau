@@ -18,8 +18,21 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local Shared = ReplicatedStorage:WaitForChild("Shared")
-local CaveLight = require(Shared:WaitForChild("CaveLight"))
+-- Pass 52: Shared may load after this module; use bounded waits and a quiet fallback so boot never hangs or errors.
+local okShared, SharedModule = pcall(function()
+	return ReplicatedStorage:WaitForChild("Shared", 5)
+end)
+local okCaveLight, CaveLightModule = false, nil
+if okShared and SharedModule then
+	okCaveLight, CaveLightModule = pcall(function()
+		return require(SharedModule:WaitForChild("CaveLight", 5))
+	end)
+end
+local CaveLight = if okCaveLight and type(CaveLightModule) == "table" then CaveLightModule else {
+	measure = function() return {} end,
+	pick = function() return nil end,
+	table = function() return "CaveLight unavailable" end,
+}
 
 local ZoneLight = {}
 

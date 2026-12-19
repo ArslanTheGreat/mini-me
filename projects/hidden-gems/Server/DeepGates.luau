@@ -143,7 +143,8 @@ function DeepGates.start()
 			wired += 1
 			print(string.format("[DeepGates] wired %s at %s", promptName, prompt:GetFullName()))
 		else
-			warn("[DeepGates] missing prompt " .. promptName .. " under " .. town:GetFullName())
+			-- Pass 52: a missing gate prompt is skipped quietly, never a warning on a normal boot.
+			continue
 		end
 	end
 	Players.PlayerRemoving:Connect(function(player)

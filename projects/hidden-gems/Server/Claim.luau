@@ -356,7 +356,7 @@ local GRADES = { "C", "B", "A", "S", "SS" }
 
 local function bestGem(player: Player)
 	local ok, Save = pcall(function()
-		return require(script.Parent:WaitForChild("Save"))
+		return require(script.Parent:WaitForChild("Save", 5))
 	end)
 	if not ok or not Save then
 		return nil

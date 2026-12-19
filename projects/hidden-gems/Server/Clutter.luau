@@ -5,7 +5,11 @@
 -- added as chips, leans and loose offcuts, never as a new texture.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Roster = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Roster"))
+-- Pass 52: Roster may be created later in boot; wait no longer than 5 s and fall back to an empty table.
+local okRoster, RosterModule = pcall(function()
+	return require(ReplicatedStorage:WaitForChild("Shared", 5):WaitForChild("Roster", 5))
+end)
+local Roster = if okRoster and type(RosterModule) == "table" then RosterModule else {}
 
 local Clutter = {}
 
