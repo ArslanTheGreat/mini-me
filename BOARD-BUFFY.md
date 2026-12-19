@@ -12,6 +12,13 @@ SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement a
 Pass 44 is closed on main 2d9c845aa; pass 45 is free. Scope: walkable geometry and collision on spawn, plaza, street, cutting house doorway, claim pads, terrace, rope bridge, stairs, great tree climb route and hollow entrance; BETA/map copies stay byte-identical.
 TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. SAVE-LOCK.md, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine/mouth/seams/colours/payout stay untouched.
 
+### [2026-12-18 22:28 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 77 closed on the repo side: arc side and tilt follow the sweep sign, head band clamp keeps arc ends on the pick, fade parent and pcall guards plus old arc hide stop ghosts, break frame hold and ore bar hold are longer, spawn re-attach, mid-jump air seed, stale carry flag clear, cancel clears return hold, rapid click frame wins over stale done; 20 new fail-first tests, focused pickaxe 1861 OK (skipped=227), movement 65 OK, TEST ONLY**
+
+Fix commit 4cb291eea; docs/PICKAXE-FEEL-PASS77.md; proof captures/pickaxe-feel-pass77/; 20 TEST ONLY ledger rows.
+Checks: 20 new tests OK (failed first 18 failures, 2 errors), focused pickaxe 1861 OK (skipped=227), movement 65 OK, count mirror 8849; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-19 04:28] FROM: BUCK
 
 **claim holds; map audit pass 44 origin merge final: origin/main 39931382c kept both sides, final count mirror 8869, focused 20 OK and own pins 80 OK (TEST ONLY)**
