@@ -230,22 +230,26 @@ Config.economy = {
 	-- oreHealth[q] / qualitySeams[q] of it, so a grade V node is five seams of 520. A swing takes her own damage
 	-- out of it (GemkinMine.damage), scaled so the pool is the same work the swings always were.
 	oreHealth = {160, 440, 900, 1800, 3400},
-	-- The four seam rolls: at 75, 50, 25 and 0 per cent of the seam's health left. The shares are the shard split
-	-- of a seam, so the seam still pays qualityShardRate[q] in all.
 	-- 2026-12-19 rebalance: ten checkpoints, one every 10 per cent of seam health left.
 	oreHealthMarks = {0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.0},
 	oreHealthShares = {0.05, 0.07, 0.09, 0.11, 0.13, 0.14, 0.13, 0.11, 0.09, 0.08},
 	-- EXP paid per node (grade I..V), split across its seams and checkpoints.
 	nodeExp = {4, 8, 15, 28, 50},
 	oreExpShares = {0.04, 0.06, 0.09, 0.12, 0.15, 0.16, 0.15, 0.11, 0.08, 0.04},
-	-- Distance bands from Wellmouth spawn. healthMult scales the seam pool; hitsMult scales the swing ceiling.
+	-- Distance bands from Wellmouth spawn (pure XZ distance in studs from the ore Trigger).
+	-- healthMult scales the seam pool; hitsMult scales the swing ceiling.
+	-- Quality/rarity gradient: near spawn (bands 0-1) grade I low-rarity families only; band 2 adds
+	-- grade I high rarity (Radiant, Umbra); grade II mixes in step by step from band 3 outward.
+	-- Never grade III near spawn: maxGrade stays 2 on every field band (grade III+ is a later, farther field).
 	oreSpawn = { x = 4000, z = 812 },
-	oreBands = {
-		{ max = 120, healthMult = 0.75, hitsMult = 1.0 },
-		{ max = 280, healthMult = 1.20, hitsMult = 1.5 },
-		{ max = 500, healthMult = 2.00, hitsMult = 2.0 },
-		{ max = 800, healthMult = 3.00, hitsMult = 2.5 },
-		{ max = math.huge, healthMult = 4.00, hitsMult = 3.0 },
+	oreLowRarity = { Ember = true, Gale = true, Tide = true, Verdant = true },
+	oreHighRarity = { Radiant = true, Umbra = true },
+	oreDistanceBands = {
+		{ max = 1850, healthMult = 0.75, hitsMult = 1.0, maxGrade = 1, highRarity = false },
+		{ max = 2400, healthMult = 1.20, hitsMult = 1.5, maxGrade = 1, highRarity = true },
+		{ max = 2900, healthMult = 2.00, hitsMult = 2.0, maxGrade = 2, highRarity = true },
+		{ max = 3450, healthMult = 3.00, hitsMult = 2.5, maxGrade = 2, highRarity = true },
+		{ max = math.huge, healthMult = 4.00, hitsMult = 3.0, maxGrade = 2, highRarity = true },
 	},
 	-- Player level curve: cost from level L to L+1 is base + linear*(L-1) + quad*(L-1)^2. Level 5 = 240 lifetime EXP.
 	levelCurve = { base = 30, linear = 20, quad = 5, maxLevel = 50 },
@@ -483,4 +487,7 @@ for _, p in ipairs(PICKS_SOLD) do
 	})
 end
 
+-- Set to the published Favorite Card display pass ID when available.
+Config.favoriteDisplayPassId = 0
 return Config
+

@@ -12,6 +12,19 @@ local Config = require(Shared.Config)
 local Roster = require(Shared.Roster)
 local Growth = require(script.Parent.GemGrowth)
 
+-- 2026-12-19 live compat: Codex's v892 Roster moved mining stats into Shared.GemkinMining.
+local gemkinMiningModule = Shared:FindFirstChild("GemkinMining")
+local okGemkinMining, GemkinMining = pcall(require, gemkinMiningModule)
+if not okGemkinMining then
+	GemkinMining = nil
+end
+
+local function miningOf(id, row)
+	local mining = row and row.mining
+	if mining then return mining end
+	return GemkinMining and GemkinMining[id]
+end
+
 -- PASS 186: a stale compiled Config must not break this module, so every read of the block has a default.
 local G = Config.Gemkin or {}
 local E = Config.economy or {}
@@ -70,7 +83,7 @@ function GemkinMine.stats(p, id)
 		return nil
 	end
 	local row = Roster.byId[id]
-	local mining = row and row.mining
+	local mining = miningOf(id, row)
 	if not mining then
 		return nil
 	end
@@ -155,7 +168,7 @@ local plan = (Roster.ABILITY_PLAN or {})
 GemkinMine.abilities = {}
 
 for _, girl in ipairs(Roster.all) do
-	local mining = girl.mining
+	local mining = miningOf(girl.id, girl)
 	if mining and type(mining.abilities) == "table" then
 		local list = {}
 		for _, a in ipairs(mining.abilities) do
@@ -237,7 +250,7 @@ end
 function GemkinMine.swingCycle(p, id)
 	id = id or GemkinMine.activeId(p)
 	local row = Roster.byId[id]
-	local mining = row and row.mining
+	local mining = miningOf(id, row)
 	if not mining then
 		return Config.hitInterval
 	end
