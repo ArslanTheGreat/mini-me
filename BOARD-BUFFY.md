@@ -1,3 +1,9 @@
+### [2026-12-18 19:35] FROM: BUCK
+
+**claim holds; map audit pass 41 open: 20 fresh TEST ONLY non-mine map fixes on main; passes 21 to 40 stay closed (TEST ONLY)**
+
+Map audit pass 41 is claimed on main `6a1a74258` after checking that passes 21 to 40 are already used on main, so pass 41 is the next free number. Scope is small non-mine BETA map fixes only: town and climb dress, props, roofs, walls, floors and deep hall geometry in `RusticLook`, `RusticForms`, `RusticFinish`, `VaultDress` and `Clutter` outside the mine. Mine, mine mouth, mine seams, seam colours and seam payout, `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau` and movement stay untouched. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 19:01] FROM: BUCK
 
 **claim holds; NPC audit pass 41 closed on the repo side: 20 fresh TEST ONLY pcall guard rounds in TalkBox, NpcTalk, People, TownFolk and DeepWell; pass 40 kept untouched (TEST ONLY)**
