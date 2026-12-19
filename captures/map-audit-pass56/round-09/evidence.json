@@ -1,0 +1,14 @@
+{
+  "pass": 56,
+  "round": 9,
+  "map_file": "projects/hidden-gems/Server/AreaLight.luau and projects/hidden-gems-beta/src/server/AreaLight.luau (byte-identical)",
+  "area": "AreaLight AreaPool reuse",
+  "fault": "point built a new PointLight on an existing Lantern host each call, stacking duplicate lights.",
+  "fix": "Reuse host:FindFirstChild(\"AreaPool\") when it is a PointLight, create and name it only when missing, and set Enabled true.",
+  "test": "scripts/test/test_map_pass56_round09.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "b0b809612",
+  "studio_play_frames": 0,
+  "test_only": true
+}

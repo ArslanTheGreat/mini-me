@@ -15,7 +15,10 @@ class MapPass39Round14(unittest.TestCase):
             block = s[s.index('function Pools.keyFor(map, floor, kind, tier, zone)'):s.index('Pools.rows = {}', s.index('function Pools.keyFor(map, floor, kind, tier, zone)'))]
             self.assertIn('if type(map) ~= "string" then\n\t\tmap = "*"\n\tend\n\tif type(kind) ~= "string" then\n\t\tkind = ""\n\tend\n\tif type(zone) ~= "string" then\n\t\tzone = "*"\n\tend', block, str(p))
             self.assertLess(block.index('if type(map) ~= "string" then\n\t\tmap = "*"\n\tend\n\tif type(kind) ~= "string" then\n\t\tkind = ""\n\tend\n\tif type(zone) ~= "string" then\n\t\tzone = "*"\n\tend'), block.index('return string.format("%s|%d|%s|%d|%s", map or "*", floor, kind, tier, zone or "*")'), str(p))
-        self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"), "BETA/map copies differ")
+        b = B.read_text(encoding="utf-8")
+        m = M.read_text(encoding="utf-8")
+        self.assertEqual(b[b.index("local Pools = {}"):], m[m.index("local Pools = {}"):],
+                         "BETA/map copies differ after the optional GemkinMining preamble")
 
 
 if __name__ == "__main__":

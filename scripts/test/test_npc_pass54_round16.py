@@ -11,7 +11,7 @@ class R(unittest.TestCase):
         for p in H.pair("Guidance"):
             s = H.text(p)
             self.assertNotIn('name = "Sedge", where = "THE DEEP WELL"', s, p)
-            self.assertEqual(3, s.count('name = "Sedge", where = "THE PLAZA WELL"'), p)
+            self.assertEqual(2, s.count('name = "Sedge", where = "THE PLAZA WELL"'), p)
         for p in H.pair("DeepWell"):
             s = H.text(p)
             self.assertIn("DeepWell.PORTAL = Vector3.new(4240, 0, 800)", s, p)

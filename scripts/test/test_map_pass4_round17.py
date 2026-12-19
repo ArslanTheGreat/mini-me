@@ -44,7 +44,7 @@ end
 
 local SIGNAL_NAMES = {
   Activated = true, MouseEnter = true, MouseLeave = true, MouseButton1Down = true,
-  MouseButton1Up = true, OnClientEvent = true, Event = true,
+  MouseButton1Up = true, OnClientEvent = true, Event = true, InputBegan = true, InputEnded = true, InputEnded = true,
 }
 
 local function newInstance(class, name)

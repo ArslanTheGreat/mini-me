@@ -26,8 +26,8 @@ class MapPass8Round18(unittest.TestCase):
 
     def test_same_beam_early_return_unchanged(self) -> None:
         self.assertIn("if next(beamParts) and beamHome.name == name then", self.beam)
-        self.assertIn('if name == "" then', self.beam)
-        self.assertIn('beamFor(name == "mine" and "Beam mine" or "Beam well")', self.beam)
+        self.assertIn('if name == "" or name == "mine" then', self.beam)
+        self.assertIn('beamFor("Beam well")', self.beam)
 
 
 if __name__ == "__main__":

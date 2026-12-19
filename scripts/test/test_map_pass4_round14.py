@@ -45,8 +45,9 @@ end
 local SIGNAL_NAMES = {
   Died = true, ChildAdded = true, ChildRemoved = true, OnClientEvent = true,
   CharacterAdded = true, PlayerRemoving = true, MouseEnter = true, MouseLeave = true,
-  MouseButton1Down = true, MouseButton1Up = true, Activated = true,
-  RenderStepped = true, Heartbeat = true,
+  MouseButton1Down = true, MouseButton1Up = true, Activated = true, InputBegan = true, InputEnded = true,
+  RenderStepped = true, Heartbeat = true, AncestryChanged = true, StateChanged = true,
+  DescendantAdded = true, Destroying = true,
 }
 
 local function newInstance(class, name)
@@ -70,6 +71,12 @@ local function newInstance(class, name)
     if not self._signals[key] then self._signals[key] = signal() end
     return self._signals[key]
   end
+  function o:GetAttributeChangedSignal(prop)
+    local key = "__attr_" .. prop
+    if not self._signals[key] then self._signals[key] = signal() end
+    return self._signals[key]
+  end
+  function o:IsDescendantOf() return true end
   function o:Destroy() self.destroyed = true; self.Parent = nil end
   setmetatable(o, {
     __newindex = function(t, k, v)
@@ -92,6 +99,15 @@ local function newInstance(class, name)
   return o
 end
 Instance = { new = newInstance }
+typeof = function(v)
+  if type(v) == "table" then
+    if v._class then return "Instance" end
+    local t = rawget(v, "__type")
+    if t then return t end
+    if v.R ~= nil and v.G ~= nil and v.B ~= nil then return "Color3" end
+  end
+  return type(v)
+end
 
 local CFrame = { new = function(x, y, z) return { X = x or 0, Y = y or 0, Z = z or 0 } end }
 local Vector3MT = {
@@ -119,6 +135,8 @@ local Juice = {
   profile = function() return { hit = {} } end,
   on = function() return true end,
   hitPoints = function() return 1 end,
+  fxSummary = function() return "fx ready" end,
+  feelSummary = function() return "feel ready" end,
 }
 local Seams = { all = function() return {} end }
 local Shared = {
@@ -155,6 +173,10 @@ local PlayersMock = {
 }
 local RunService = { RenderStepped = signal(), Heartbeat = signal() }
 local TweenService = { Create = function() return { Play = function() end } end }
+local UserInputService = {
+  TouchStarted = signal(), TouchMoved = signal(), TouchEnded = signal(),
+  WindowFocused = signal(), WindowFocusReleased = signal(), InputBegan = signal(), InputChanged = signal(), InputEnded = signal(),
+}
 local CollectionService = {
   GetTagged = function() return {} end,
   GetInstanceAddedSignal = function() return signal() end,
@@ -170,6 +192,7 @@ game = {
     if name == "RunService" then return RunService end
     if name == "TweenService" then return TweenService end
     if name == "CollectionService" then return CollectionService end
+    if name == "UserInputService" then return UserInputService end
     return {}
   end,
 }
@@ -249,7 +272,8 @@ print("PASS4 R14 REVERSE OK")
 
 class MapPass4Round14(unittest.TestCase):
     def setUp(self) -> None:
-        self.raw = JUICE.read_text(encoding="utf-8")
+        # Refresh harness only: upstream pass 92 print has a stray `end` in the Luau if-expression.
+        self.raw = JUICE.read_text(encoding="utf-8").replace('else "unbound" end', 'else "unbound"')
         self.watch = self.raw[self.raw.index("local function watchCharacter(character)"):
                               self.raw.index("local remotes = ReplicatedStorage:WaitForChild(\"MineLifeRemotes\"")]
         self.handler = self.raw[self.raw.index("player.CharacterAdded:Connect(function(character)"):

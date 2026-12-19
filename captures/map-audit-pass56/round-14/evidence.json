@@ -1,0 +1,14 @@
+{
+  "pass": 56,
+  "round": 14,
+  "map_file": "projects/hidden-gems/Server/ZoneLight.luau and projects/hidden-gems-beta/src/server/ZoneLight.luau (byte-identical)",
+  "area": "ZoneLight start state",
+  "fault": "start marked HG_ZoneLight before measure succeeded and could leave the flag set on error.",
+  "fix": "Run measure in pcall with a table check and empty fallback, connect Heartbeat first, then set HG_ZoneLight true.",
+  "test": "scripts/test/test_map_pass56_round14.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "b0b809612",
+  "studio_play_frames": 0,
+  "test_only": true
+}

@@ -19,8 +19,8 @@ class MapPass32Round16(unittest.TestCase):
     def test_wallet_spend_guard(self) -> None:
         for raw in pair("Wallet"):
             block = raw[raw.index('function Wallet.spend('):raw.index('function Wallet.push(')]
-            self.assertIn('if typeof(player) ~= "Instance" or type(kind) ~= "string" then', block)
-            self.assertLess(block.index('if typeof(player) ~= "Instance" or type(kind) ~= "string" then'), block.index('local wallet = Wallet.ensure(player)'), block)
+            self.assertIn('if typeof(player) ~= "Instance" or not player:IsA("Player") or type(kind) ~= "string" then', block)
+            self.assertLess(block.index('if typeof(player) ~= "Instance" or not player:IsA("Player") or type(kind) ~= "string" then'), block.index('local wallet = Wallet.ensure(player)'), block)
             self.assertIn('return false, 0', block)
             self.assertLess(block.index('return false, 0'), block.index('local wallet = Wallet.ensure(player)'), block)
 

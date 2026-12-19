@@ -1,0 +1,14 @@
+{
+  "pass": 56,
+  "round": 11,
+  "map_file": "projects/hidden-gems/Server/DayCycle.luau and projects/hidden-gems-beta/src/server/DayCycle.luau (byte-identical)",
+  "area": "DayCycle drift check",
+  "fault": "Drift detection ignored FogEnd, GlobalShadows and ShadowSoftness edits.",
+  "fix": "Compare FogEnd with 1200, require GlobalShadows true and compare ShadowSoftness with 0.3 in the drift check.",
+  "test": "scripts/test/test_map_pass56_round11.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "b0b809612",
+  "studio_play_frames": 0,
+  "test_only": true
+}

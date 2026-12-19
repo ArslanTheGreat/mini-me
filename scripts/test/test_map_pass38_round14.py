@@ -14,7 +14,10 @@ class MapPass38Round14(unittest.TestCase):
             s = p.read_text(encoding="utf-8")
             self.assertIn('if type(share) ~= "number" or share ~= share or math.abs(share) == math.huge then\n\t\treturn "exceptional"\n\tend', s, str(p))
             self.assertLess(s.index('if type(share) ~= "number" or share ~= share or math.abs(share) == math.huge then\n\t\treturn "exceptional"\n\tend'), s.rindex('if share >= 0.30 then'), str(p))
-        self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"), "BETA/map copies differ")
+        b = B.read_text(encoding="utf-8")
+        m = M.read_text(encoding="utf-8")
+        self.assertEqual(b[b.index("local Pools = {}"):], m[m.index("local Pools = {}"):],
+                         "BETA/map copies differ after the optional GemkinMining preamble")
 
 
 if __name__ == "__main__":

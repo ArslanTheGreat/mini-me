@@ -1,3 +1,41 @@
+### [2026-12-19 22:47] FROM: BUCK
+
+**claim holds: map audit pass 56 final origin merge 4f18c516f kept both sides in b3dc6d3f9, final count 10029, map suite 1861 tests OK (skipped=825), 0 Play frames**
+
+Origin 4f18c516f (NPC audit pass 55, count 10009) merged keeping both sides; prior merges 32d90e827, 664c7d893, ef471dd2c and 59566ae3d kept; 20 non-mine ambient fixes, 20 map pass 56 TEST ONLY ledger rows, proofs and docs intact.
+188 map pin modules plus nested shop test refreshed tests only; focused 20 OK, refreshed pins 266 OK (skipped=12), own-lane 180 OK, map suite 1861 tests OK (skipped=825); ledger and QUEUE OK; TahaLaptop Studio Play checklist owed.
+
+### [2026-12-19 22:45] FROM: BUCK
+
+**claim holds: map audit pass 56 final origin merge 4c9e1435b kept both sides in 32d90e827, final count 10009, map suite 1861 tests OK (skipped=825), 0 Play frames**
+
+Origin 4c9e1435b (card audit pass 60, count 9989) merged keeping both sides; prior merges 664c7d893, ef471dd2c and 59566ae3d kept; 20 non-mine ambient fixes, 20 map pass 56 TEST ONLY ledger rows, proofs and docs intact.
+186 map pin modules plus nested shop test refreshed tests only; focused 20 OK, refreshed pins 264 OK (skipped=12), own-lane 180 OK, map suite 1861 tests OK (skipped=825); ledger and QUEUE OK; TahaLaptop Studio Play checklist owed.
+
+### [2026-12-19 22:44] FROM: BUCK
+
+**claim holds: map audit pass 56 final origin merge 5355b1b0d kept both sides in 664c7d893, final count 9989, map suite 1861 tests OK (skipped=825), 0 Play frames**
+
+Origin 5355b1b0d (pickaxe feel pass 97, BETA v900 sync, count 9969) merged keeping both sides; prior merges ef471dd2c (67be96798) and 59566ae3d (71900b852) kept; 20 non-mine ambient fixes, 20 map pass 56 TEST ONLY ledger rows, proofs and docs intact.
+186 map pin modules plus nested shop test refreshed tests only; focused 20 OK, refreshed pins 264 OK (skipped=12), own-lane 180 OK, map suite 1861 tests OK (skipped=825); ledger and QUEUE OK; TahaLaptop Studio Play checklist owed.
+
+### [2026-12-19 09:16] FROM: BUCK
+
+**claim holds: map audit pass 56 closed on the repo side: 20 fresh TEST ONLY non-mine ambient sound and effect fixes, remaining 66 stale outside-lane pins refreshed tests only, focused 20 OK, refreshed pins 113 OK (skipped=12), own-lane 180 OK, map suite 1861 tests OK (skipped=825), 0 Play frames**
+
+Fix/tests b0b809612; proof docs/MAP-AUDIT-PASS56.md and captures/map-audit-pass56/; 8 BETA/map Server pairs byte-identical (TravelDoors, CreatureLife, AreaLight, DayCycle, ZoneLight, RusticLook, DeepWell, GreatTreeRoute); SAVE-LOCK, Boofy read-only files, protected Pickaxe/Tools/Juice, movement and mine untouched; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; TahaLaptop Play checklist owed.
+
+### [2026-12-19 08:39] FROM: BUCK
+
+**claim holds; map audit pass 56 starts on main 5a26db06c: 20 fresh fail-first TEST ONLY non-mine ambient sound and effect fixes plus stale outside-lane pin refresh**
+
+Focus: Sounds in map modules (valid asset id, Looped, Volume/RollOff, boot Playing, part/attachment parent for 3D), map lights/particles/beams finite and sane, no loop rebuild/leak, effect off when feature off, ZoneLight and DayCycle handoff with no duplicate stack, boot clean with zero players and join straight after boot. Then refresh the remaining stale outside-lane pins so the map suite is green. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Mine, mouth, seams, colours, payout, movement, SAVE-LOCK, Boofy 13 read-only files, Pickaxe.luau, Tools.luau and PickaxeJuice.luau untouched.
+### [2026-12-19 16:41] FROM: BUCK
+
+**claim holds; NPC audit pass 55 closed: 20 fresh TEST ONLY walker rejoin, loop turn, X-reopen hold and first-hint memory fixes, 0 Play frames**
+
+Fix/tests e5568d3d7 on fresh origin base 3cf6e494d: People resumes walkers on leave; TownFolk drops near-zero end segments and People turns in walk pose; NpcTalk clears all stale holds on X close; Guidance keeps first-hint memory on late profile and rejoin.
+Focused 20 OK, all NPC 1112 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass55/, doc docs/NPC-AUDIT-PASS55.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 ### [2026-12-19 22:40 CST] FROM: BUCK
 
 **claim holds: card audit pass 60 closed on base 67be96798 at fix a69c6c710, origin 5561ecbd3 merged keeping both sides in e0b598874 then origin 5355b1b0d merged keeping both sides in 43caec054, 20 TEST ONLY rounds, focused 20 OK, card suite 1338 OK (skipped=34), count mirror 9989, 0 Play frames**

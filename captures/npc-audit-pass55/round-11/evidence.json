@@ -1,0 +1,9 @@
+{
+  "round": 11,
+  "title": "NpcTalk release allows nil keepModel",
+  "fault": "A nil keepModel must clear all holds for the player.",
+  "fix": "Change guard to player == nil only.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

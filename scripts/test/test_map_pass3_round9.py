@@ -26,7 +26,8 @@ class MapPass3Round9(unittest.TestCase):
             "player:SetAttribute(\"BETA_Cores\", #p.cores)",
             "player:SetAttribute(\"BETA_Shards\", p.wallet.shards or 0)",
             "player:SetAttribute(\"W_Shards\", p.wallet.shards or 0)",
-            "player:SetAttribute(\"W_Glimmer\", p.wallet.glimmer or 0)",
+            "player:SetAttribute(\"W_EXP\", p.wallet.exp or 0)",
+            "player:SetAttribute(\"W_Level\", level)",
             "player:SetAttribute(\"W_Lumen\", p.wallet.lumen or 0)",
             "player:SetAttribute(\"BETA_Pick\", p.pick)",
         ):
@@ -63,33 +64,33 @@ class MapPass3Round9(unittest.TestCase):
         # Mirror the fixed pushProfile: a returning profile with saved wallet, cores and pick reaches
         # the first frame with all of those values, and a new profile reads clean zeros.
         def first_spawn_attrs(profile: dict) -> dict:
-            wallet = profile.get("wallet") or {"shards": 0, "glimmer": 0, "lumen": 0}
+            wallet = profile.get("wallet") or {"shards": 0, "exp": 0, "lumen": 0}
             return {
                 "BETA_Cores": len(profile.get("cores") or []),
                 "BETA_Shards": wallet.get("shards") or 0,
                 "W_Shards": wallet.get("shards") or 0,
-                "W_Glimmer": wallet.get("glimmer") or 0,
+                "W_EXP": wallet.get("exp") or 0,
                 "W_Lumen": wallet.get("lumen") or 0,
                 "BETA_Pick": profile.get("pick") or 1,
             }
 
-        saved = {"wallet": {"shards": 140, "glimmer": 20, "lumen": 3}, "cores": [{}, {}, {}, {}], "pick": 2}
+        saved = {"wallet": {"shards": 140, "exp": 20, "lumen": 3}, "cores": [{}, {}, {}, {}], "pick": 2}
         self.assertEqual({
             "BETA_Cores": 4,
             "BETA_Shards": 140,
             "W_Shards": 140,
-            "W_Glimmer": 20,
+            "W_EXP": 20,
             "W_Lumen": 3,
             "BETA_Pick": 2,
         }, first_spawn_attrs(saved))
-        fresh = {"wallet": {"shards": 0, "glimmer": 0, "lumen": 0}, "cores": [], "pick": 1}
+        fresh = {"wallet": {"shards": 0, "exp": 0, "lumen": 0}, "cores": [], "pick": 1}
         attrs = first_spawn_attrs(fresh)
         self.assertEqual(0, attrs["W_Shards"])
         self.assertEqual(0, attrs["BETA_Cores"])
         self.assertEqual(1, attrs["BETA_Pick"])
         # Wallet.push keeps the exact attribute names the read-only WalletHud and bag read.
-        self.assertIn('local ATTR = { shards = "W_Shards", glimmer = "W_Glimmer", lumen = "W_Lumen" }', self.wallet)
-        for attr in ("W_Shards", "W_Glimmer", "W_Lumen"):
+        self.assertIn('local ATTR = { shards = "W_Shards", exp = "W_EXP", lumen = "W_Lumen" }', self.wallet)
+        for attr in ("W_Shards", "W_EXP", "W_Lumen"):
             self.assertIn(attr, self.wallet)
         self.assertIn("BETA_Cores", self.push_profile)
         self.assertIn("BETA_Pick", self.push_profile)

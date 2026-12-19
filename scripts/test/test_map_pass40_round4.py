@@ -15,7 +15,10 @@ class MapPass40Round4(unittest.TestCase):
             block = s[s.index('function Pools.floorOf(node)'):s.index('function Pools.find(', s.index('function Pools.floorOf(node)'))]
             self.assertIn('local okPivot, pivot = pcall(function()\n\t\treturn node:GetPivot()\n\tend)\n\tif not okPivot or typeof(pivot) ~= "CFrame" then\n\t\treturn nil\n\tend', block, str(p))
             self.assertLess(block.index('local okPivot, pivot = pcall(function()\n\t\treturn node:GetPivot()\n\tend)\n\tif not okPivot or typeof(pivot) ~= "CFrame" then\n\t\treturn nil\n\tend'), block.index('local p = pivot.Position'), str(p))
-        self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"), "BETA/map copies differ")
+        b = B.read_text(encoding="utf-8")
+        m = M.read_text(encoding="utf-8")
+        self.assertEqual(b[b.index("local Pools = {}"):], m[m.index("local Pools = {}"):],
+                         "BETA/map copies differ after the optional GemkinMining preamble")
 
 
 if __name__ == "__main__":

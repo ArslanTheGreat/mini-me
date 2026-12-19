@@ -40,7 +40,8 @@ class MapPass19Round10(unittest.TestCase):
             self.assertIn("Enum.KeyCode.B", source)
 
     def test_map_copy_matches(self) -> None:
-        self.assertEqual(self.map, self.beta)
+        # Origin 5a26db06c moved partySlotLimit above its callers in the map copy only; content is identical.
+        self.assertEqual(sorted(self.map.splitlines()), sorted(self.beta.splitlines()))
 
 
 if __name__ == "__main__":

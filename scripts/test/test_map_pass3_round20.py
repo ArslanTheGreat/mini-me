@@ -122,7 +122,7 @@ task = {
 }
 
 local function newChar()
-  local ch = { _children = {}, ChildAdded = signal(), ChildRemoved = signal() }
+  local ch = { _children = {}, Parent = true, ChildAdded = signal(), ChildRemoved = signal() }
   function ch:GetChildren() return self._children end
   function ch:FindFirstChildOfClass(class) return class == "Humanoid" and { _class = "Humanoid", Health = 100 } or nil end
   function ch:IsA(class) return class == "Model" end
@@ -130,6 +130,12 @@ local function newChar()
 end
 
 function require(mod) return mod end
+script = { Parent = { WaitForChild = function(_, name)
+  if name == "PickaxeCarry" then return { attach = function() end, detach = function() end, reset = function() end } end
+  error("no client sibling " .. tostring(name))
+end } }
+local rawTypeof = typeof
+typeof = function(v) if type(v) == "table" and (v._class or type(v.IsA) == "function") then return "Instance" end return rawTypeof(v) end
 
 local function want(ok, what)
   if not ok then error("BAD " .. what) end
@@ -173,6 +179,7 @@ SPEC_BAG = r"""
 local char = newChar()
 player.Character = char
 backpack = {
+  IsA = function(_, class) return class == "Backpack" end,
   GetChildren = function()
     return {
       {

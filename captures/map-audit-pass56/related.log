@@ -1,0 +1,14 @@
+sssssss...................E..............................sssssss........
+======================================================================
+ERROR: test_guard (scripts.test.test_map_pass40_round9.MapPass40Round9.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test/test_map_pass40_round9.py", line 17, in test_guard
+    self.assertLess(block.index('if typeof(pos) ~= "Vector3" or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then\n\t\treturn nil\n\tend\n\tif type(brightness) ~= "number" or brightness ~= brightness or math.abs(brightness) == math.huge or type(range) ~= "number" or range ~= range or math.abs(range) == math.huge or typeof(colour) ~= "Color3" then\n\t\treturn nil\n\tend'), block.index('local l = Instance.new("PointLight")'), str(p))
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+----------------------------------------------------------------------
+Ran 72 tests in 0.044s
+
+FAILED (errors=1, skipped=14)

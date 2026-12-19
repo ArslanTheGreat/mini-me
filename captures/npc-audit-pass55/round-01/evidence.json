@@ -1,0 +1,9 @@
+{
+  "round": 1,
+  "title": "People player leave resume hook",
+  "fault": "A player leaving can leave a walker paused instead of resuming its loop.",
+  "fix": "Add resumeWalkersAfterLeave and connect it to PlayerRemoving.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

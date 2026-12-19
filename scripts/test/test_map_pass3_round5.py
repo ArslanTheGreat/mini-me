@@ -82,7 +82,7 @@ class MapPass3Round5(unittest.TestCase):
         self.assertIn("pageHint.Size = UDim2.new(1, -(HudLayout.MARGIN * 2 + 108), 0, 16)", self.code)
 
     def test_filters_relayout_on_open_and_viewport_resize(self) -> None:
-        self.assertIn("local scrollY = 52 + barH + 4", self.layout)
+        self.assertIn("local scrollY = 52 + tierBarH + 4 + barH + 4", self.layout)
         self.assertIn("scroll.Position = UDim2.fromOffset(HudLayout.MARGIN, scrollY)", self.layout)
         # Card pass 5 round 20 (596a1c2f) moved camera rebind to bindCamera; card pass 8 round 6
         # (460578a8) made the grid scroll height a clamped offset instead of a scale.

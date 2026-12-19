@@ -94,7 +94,7 @@ PROFILES[3] = {
 }
 Guidance.creatureDown(bought)
 want(bought._attrs.Q_Step == 5, "bought pick resumes at step 5, got " .. tostring(bought._attrs.Q_Step))
-want(bought._attrs.Q_Title == "BREAK FIVE SEAMS", "bought pick title is five seams")
+want(bought._attrs.Q_Title == "BREAK FIVE ORE SEAMS", "bought pick title is five ore seams")
 print("GUIDE REJOIN CORE OK step=3 wallet=2 pick=5")
 """
 

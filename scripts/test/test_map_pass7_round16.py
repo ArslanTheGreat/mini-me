@@ -93,6 +93,7 @@ task = {
 }
 local function newPlayer(name, id)
   local p = { Name = name, UserId = id, _attrs = {}, Parent = {} }
+  function p:IsA(c) return c == "Player" end
   function p:GetAttribute(k) return self._attrs[k] end
   function p:SetAttribute(k, v) self._attrs[k] = v end
   return p
@@ -101,6 +102,7 @@ local function equip(player, ids)
   EQUIPPED[player] = {}
   for _, id in ipairs(ids) do
     EQUIPPED[player][id] = {
+      IsA = function(_, class) return class == "Tool" end,
       GetAttribute = function(_, key)
         if key == "ToolId" then return id end
         if key == "Cooldown" then return 0 end
@@ -109,6 +111,8 @@ local function equip(player, ids)
     }
   end
 end
+local rawTypeof = typeof
+typeof = function(v) if type(v) == "table" and (v._class or type(v.IsA) == "function") then return "Instance" end return rawTypeof(v) end
 local function want(ok, what) if not ok then error("BAD " .. what) end end
 """
 

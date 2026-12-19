@@ -18,9 +18,9 @@ class NpcPass16Round16(unittest.TestCase):
         for path in (H.BETA / "server" / "Guidance.luau", H.MAP / "Server" / "Guidance.luau"):
             code = H.code_only(H.text(path))
             block = code[code.index("local function seamSpot"):code.index("local function starterSpot")]
-            self.assertIn("local okM, isModel = pcall(function()", block, path)
-            self.assertIn('return m:IsA("Model")', block, path)
-            self.assertIn("if okM and isModel and m:GetAttribute(\"Cavern\")", block, path)
+            self.assertIn("local function consider(m)", block, path)
+            self.assertIn('not m:IsA("Model")', block, path)
+            self.assertIn('m:GetAttribute("OreType") == nil', block, path)
 
 
 if __name__ == "__main__":

@@ -17,7 +17,10 @@ class MapPass36Round15(unittest.TestCase):
             guard = 'if typeof(node) ~= "Instance" then\n\t\treturn nil\n\tend'
             self.assertIn(guard, block, str(p))
             self.assertLess(block.index(guard), block.index('local kind = Pools.kindOf(node)'), str(p))
-        self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"), "BETA/map copies differ")
+        b = B.read_text(encoding="utf-8")
+        m = M.read_text(encoding="utf-8")
+        self.assertEqual(b[b.index("local Pools = {}"):], m[m.index("local Pools = {}"):],
+                         "BETA/map copies differ after the optional GemkinMining preamble")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,14 @@
+{
+  "pass": 56,
+  "round": 3,
+  "map_file": "projects/hidden-gems/Server/TravelDoors.luau and projects/hidden-gems-beta/src/server/TravelDoors.luau (byte-identical)",
+  "area": "legacy portal lights",
+  "fault": "Legacy _legacy portal lights stayed enabled, and new rim, floor and lamp lights did not force Enabled.",
+  "fix": "retireLegacyEffects disables _legacy Lights, and rimLight, floorLight and lamp set Enabled = true.",
+  "test": "scripts/test/test_map_pass56_round03.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "b0b809612",
+  "studio_play_frames": 0,
+  "test_only": true
+}
