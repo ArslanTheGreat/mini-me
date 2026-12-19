@@ -1,6 +1,15 @@
+## Update 2026-12-19 16:50 CST (Saturday) (BUCK) - NPC audit pass 55 merged pass 60 origin keeping both sides: count mirror 10009, focused 20 OK, all NPC 1112 OK (skipped=172), 0 Studio Play frames
+
+Fresh origin pass 60 merged after pass 55; both sides kept. Count mirror 10009; proof ledger clean; QUEUE OK; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Pass 55 fix/tests `e5568d3d7`, close-out `c41a49f55`.
+
 ## Update 2026-12-19 16:40 CST (Saturday) (BUCK) - NPC audit pass 55 closed (TEST ONLY): focused 20 OK, all NPC 1112 OK (skipped=172), count mirror 9989 after origin merge
 
 NPC audit pass 55 landed on `3cf6e494d` with fix/tests `e5568d3d7`; doc `docs/NPC-AUDIT-PASS55.md`, proof `captures/npc-audit-pass55/`; 20 TEST ONLY ledger rows; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
+## 2026-12-19 CST (Saturday) - card audit pass 60 closed (TEST ONLY)
+
+- Card audit pass 60 landed on `a69c6c710` from base `67be96798`; origin/main `5561ecbd3` merged keeping both sides in `e0b598874`: reveal end promotes a queued second find once, page reopen restores chosen filter styles and top scroll with filtered count attributes matching the real roster, B toggles cards during a reveal while hidden under it and never replays, and party swap drops missing companions and cleanly closes missing detail cards. Focused 20 OK; card suite 1338 OK (skipped=34); count mirror 9989 (origin 9969 + 20); proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/card-audit-pass60/; doc CARD-AUDIT-PASS60.md.
+- Second origin merge: origin/main `5355b1b0d` merged keeping both sides in `43caec054`; merged focused 20 OK, card suite 1338 OK (skipped=34), count mirror 9989, ledger and QUEUE clean.
+- Outside-lane Save.hydrate non-table cards change, HG_TalkOpen no writer and HUD 16-vs-14 notes reported only; owed one real TahaLaptop Studio Play check of pass 60 items 1-5 and pass 59 first-find 25 Shards + 3 Glimmer confirmation; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 ## 2026-12-19 16:36 CST (Saturday) - pickaxe feel pass 97 closed (TEST ONLY)
 
 - Pickaxe feel pass 97 landed on `d15e8dc5d`: every fresh equip path (join, respawn, phone tool tap while riding or prompt open, backpack pickup, death drop respawn, double tap) settles carry in the same place and starts no swing; carry attach resets swing once, same-tool double attach refreshes suspension, Juice bind clears timing and arc clock. Focused pass 97 20 OK; focused pickaxe 2261 tests 196 failures 55 errors skipped 227 (origin pin/parity faults outside lane); movement set 65 tests 1 failure skipped 11 (origin PickaxeSwing pin); count mirror 9969 after merging origin pass 59 keeping both sides; proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/pickaxe-feel-pass97/; doc PICKAXE-FEEL-PASS97.md.

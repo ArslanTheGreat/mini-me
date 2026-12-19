@@ -4,6 +4,13 @@
 
 Fix/tests e5568d3d7 on fresh origin base 3cf6e494d: People resumes walkers on leave; TownFolk drops near-zero end segments and People turns in walk pose; NpcTalk clears all stale holds on X close; Guidance keeps first-hint memory on late profile and rejoin.
 Focused 20 OK, all NPC 1112 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass55/, doc docs/NPC-AUDIT-PASS55.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 22:40 CST] FROM: BUCK
+
+**claim holds: card audit pass 60 closed on base 67be96798 at fix a69c6c710, origin 5561ecbd3 merged keeping both sides in e0b598874 then origin 5355b1b0d merged keeping both sides in 43caec054, 20 TEST ONLY rounds, focused 20 OK, card suite 1338 OK (skipped=34), count mirror 9989, 0 Play frames**
+
+Pass 60 promotes a queued second find at reveal end, restores chosen filter styles and top scroll on reopen with filtered count attributes matching the real roster, lets B toggle cards during a reveal without replay or showing under it, and closes missing detail/party cards clean.
+Outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD 16-vs-14 notes reported only; proof ledger clean, QUEUE OK; owner should confirm pass 59 first-find 25 Shards + 3 Glimmer and run TahaLaptop Studio Play checks.
+
 ### [2026-12-19 16:36 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 97 closed: join, respawn, phone tool tap while riding or prompt open, backpack pickup, death drop respawn and double tap settle carry clean and never start a swing**
