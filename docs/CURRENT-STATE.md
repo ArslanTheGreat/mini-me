@@ -1,6 +1,6 @@
 ## Update 2026-12-18 23:20 CST (Friday) (BUCK) - NPC audit pass 48 closed on the repo side: 20 fresh TEST ONLY guidance and talk-flow rounds, focused 20 OK, all NPC 972 OK (skipped=172), 0 Play frames
 
-- **Pass 48 closed (TEST ONLY).** `docs/NPC-AUDIT-PASS48.md`; started on `6e9efe5ec`; fix/tests commit `6d6ab1dae`; origin/main `cd4138b71` merged keeping both sides; 20 fresh play-facing rounds (Guidance 11, NpcTalk 5, TalkBox 4); final merged count mirror 9109; 0 Studio Play frames, no save, no publish.
+- **Pass 48 closed (TEST ONLY).** `docs/NPC-AUDIT-PASS48.md`; started on `6e9efe5ec`; fix/tests commit `6d6ab1dae`; origin/main `b594903fa` merged keeping both sides in `da4e43daa`; 20 fresh play-facing rounds (Guidance 11, NpcTalk 5, TalkBox 4); final merged count mirror 9129; 0 Studio Play frames, no save, no publish.
 - **Newest NPC pass:** pass 48 closed on the repo side (`docs/NPC-AUDIT-PASS48.md`, fix/tests commit `6d6ab1dae`): named-NPC guidance hints with live name/target/direction and talk-completion clearing, NpcTalk hooks on all close/switch/reset routes, TalkBox panel refusal for collection/card detail and second-talk page reset; focused 20 OK; all NPC 972 OK (skipped=172); BETA/map NpcTalk and TalkBox byte-identical; pass 47 and pass 27-46 guards kept; outfits untouched. TahaLaptop Studio Play check owed; no NPC pass 49 started.
 
 ## Update 2026-12-18 23:15 CST (Friday) (BUCK) - map audit pass 46 closed on the repo side: 20 fresh TEST ONLY non-mine edge and boundary fixes in town, terrace and paths, focused 20 OK, 0 Play frames

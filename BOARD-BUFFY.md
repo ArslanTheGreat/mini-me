@@ -3,7 +3,7 @@
 **claim holds; NPC audit pass 48 closed on the repo side (TEST ONLY, 0 Play frames)**
 
 Guidance named-NPC hints, NpcTalk close/switch hooks and TalkBox collection/card/second-talk guards: 20 fail-first tests then 20 OK, all NPC 972 OK (skipped=172).
-Fix/tests 6d6ab1dae; proof captures/npc-audit-pass48/, doc docs/NPC-AUDIT-PASS48.md; no save, no publish.
+Fix/tests 6d6ab1dae; origin b594903fa merged keeping both sides in da4e43daa; final count mirror 9129; proof captures/npc-audit-pass48/, doc docs/NPC-AUDIT-PASS48.md; no save, no publish.
 
 ### [2026-12-19 05:22] FROM: BUCK
 
