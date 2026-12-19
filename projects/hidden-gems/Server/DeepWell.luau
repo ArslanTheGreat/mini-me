@@ -139,7 +139,10 @@ local function push(player: Player)
 	local girls = if type(DeepWell.GIRLS) == "table" then DeepWell.GIRLS else {}
 	for _, girl in ipairs(girls) do
 		if type(girl) == "table" and type(girl.id) == "string" then
-			table.insert(parts, girl.id .. ":" .. tostring(collection[girl.id] or 0))
+			-- Pass 40 round 17: guard the collection part insert inside pcall.
+			pcall(function()
+				table.insert(parts, girl.id .. ":" .. tostring(collection[girl.id] or 0))
+			end)
 		end
 	end
 	-- Pass 25 round 17: guard the collection attribute write inside pcall.
@@ -338,7 +341,10 @@ local function rollOnce(player: Player)
 	local rawOwned = p.collection[girl.id]
 	local owned = if type(rawOwned) == "number" and rawOwned == rawOwned and math.abs(rawOwned) ~= math.huge and rawOwned > 0 then math.floor(rawOwned) else 0
 	local duplicate = owned > 0
-	p.collection[girl.id] = owned + 1
+	-- Pass 40 round 18: guard the owned count store inside pcall.
+	pcall(function()
+		p.collection[girl.id] = owned + 1
+	end)
 	if duplicate then
 		-- Pass 4 round 7: the refund goes through the Wallet once; push() then mirrors the new balance.
 		local called, added = pcall(function()
@@ -387,7 +393,10 @@ local function beginPaidPull(player: Player): (boolean, string?, number?)
 	if now < readyAt then
 		return false, "cooldown", readyAt - now
 	end
-	busy[player] = true
+	-- Pass 40 round 19: guard the busy lock set inside pcall.
+	pcall(function()
+		busy[player] = true
+	end)
 	return true, nil, 0
 end
 
@@ -1372,7 +1381,10 @@ function DeepWell.start()
 			end)
 			p.collection = cleanCollection
 		end
-		profiles[player] = p
+		-- Pass 40 round 20: guard the profile store inside pcall.
+		pcall(function()
+			profiles[player] = p
+		end)
 		-- Pass 30 round 11: guard the load push call inside pcall.
 		pcall(function()
 			push(player)

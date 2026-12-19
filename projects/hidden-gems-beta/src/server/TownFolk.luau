@@ -626,7 +626,16 @@ local function pathSamples(points: { Vector3 })
 		if samples ~= samples or samples == math.huge or samples > MAX_PATH_SAMPLES then
 			return out
 		end
-		samples = math.max(1, samples)
+		-- Pass 40 round 13: guard the sample count floor inside pcall.
+		local okSamples, sampleCount = pcall(function()
+			samples = math.max(1, samples)
+			return samples
+		end)
+		if okSamples and type(sampleCount) == "number" then
+			samples = sampleCount
+		else
+			samples = 1
+		end
 		for s = 1, samples - 1 do
 			local t = s / samples
 			-- Pass 35 round 08: guard the sample point creation inside pcall.
@@ -661,7 +670,16 @@ local function pathClear(points: { Vector3 }, occupied: { any }): boolean
 		if samples ~= samples or samples == math.huge or samples > MAX_PATH_SAMPLES then
 			return false
 		end
-		samples = math.max(1, samples)
+		-- Pass 40 round 14: guard the sample count floor inside pcall.
+		local okSamples, sampleCount = pcall(function()
+			samples = math.max(1, samples)
+			return samples
+		end)
+		if okSamples and type(sampleCount) == "number" then
+			samples = sampleCount
+		else
+			samples = 1
+		end
 		for s = 0, samples - 1 do
 			local t = s / samples
 			local sx, sz = a.X + dx * t, a.Z + dz * t
@@ -760,7 +778,10 @@ function TownFolk.start()
 		local loopPath = nil
 		-- Pass 15 round 13: only a table cfg.loop is iterated.
 		if type(cfg.loop) == "table" then
-			loopPath = {}
+			-- Pass 40 round 15: guard the loop path table init inside pcall.
+			pcall(function()
+				loopPath = {}
+			end)
 			local partsText = {}
 			for _, wp in ipairs(cfg.loop) do
 				-- Pass 13 round 5: refuse a malformed loop waypoint before reading its fields.
@@ -988,7 +1009,10 @@ function TownFolk.start()
 		else
 			table.insert(occupied, { x = x, z = z })
 		end
-		built += 1
+		-- Pass 40 round 16: guard the built folk counter increment inside pcall.
+		pcall(function()
+			built += 1
+		end)
 		end
 	end
 

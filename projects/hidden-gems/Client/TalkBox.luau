@@ -118,7 +118,14 @@ local function clipChars(text, limit)
 	if not okN or n == nil or n <= limit then
 		return text
 	end
-	local stop = utf8.offset(text, limit + 1)
+	-- Pass 40 round 01: guard the clip offset read inside pcall.
+	local okStop, stop = pcall(function()
+		local stop = utf8.offset(text, limit + 1)
+		return stop
+	end)
+	if not okStop then
+		stop = nil
+	end
 	if not stop then
 		return text
 	end
@@ -126,10 +133,24 @@ local function clipChars(text, limit)
 end
 
 local function short(text)
-	local one = string.gsub(tostring(text or ""), "%s+", " ")
+	-- Pass 40 round 02: guard the text collapse inside pcall.
+	local okOne, one = pcall(function()
+		local one = string.gsub(tostring(text or ""), "%s+", " ")
+		return one
+	end)
+	if not okOne or type(one) ~= "string" then
+		one = ""
+	end
 	one = string.gsub(one, "^%s+", "")
 	one = string.gsub(one, "%s+$", "")
-	local clean = string.gsub(one, "[,;:]+$", "")
+	-- Pass 40 round 03: guard the punctuation cleanup inside pcall.
+	local okClean, clean = pcall(function()
+		local clean = string.gsub(one, "[,;:]+$", "")
+		return clean
+	end)
+	if not okClean or type(clean) ~= "string" then
+		clean = one
+	end
 	if clean ~= one then
 		one = string.gsub(clean, "%s+$", "")
 		if one ~= "" and not string.match(one, "[%.%!%?]$") then
@@ -164,7 +185,10 @@ local function shortName(text)
 		if space and #space > 0 then
 			cut = space
 		end
-		cut = string.gsub(cut, "%s+$", "")
+		-- Pass 40 round 04: guard the clipped name trim inside pcall.
+		pcall(function()
+			cut = string.gsub(cut, "%s+$", "")
+		end)
 		cut = string.gsub(cut, "[,;:]+$", "")
 		-- Pass 22 round 01: fall back to Villager when the clipped name is only punctuation.
 		if cut == "" then

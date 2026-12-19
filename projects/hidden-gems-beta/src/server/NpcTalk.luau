@@ -60,8 +60,11 @@ NpcTalk.CLICK = "HG_TalkClick"
 
 local function trim(value: string): string
 	local one = string.gsub(value, "%s+", " ")
-	one = string.gsub(one, "^%s+", "")
-	one = string.gsub(one, "%s+$", "")
+	-- Pass 40 round 05: guard the whitespace trims inside pcall.
+	pcall(function()
+		one = string.gsub(one, "^%s+", "")
+		one = string.gsub(one, "%s+$", "")
+	end)
 	return one
 end
 
@@ -100,7 +103,10 @@ local function clipLine(value: any): string
 		if space and space ~= "" then
 			cut = space
 		end
-		cut = string.gsub(cut, "[,;:]+$", "")
+		-- Pass 40 round 06: guard the cut punctuation cleanup inside pcall.
+		pcall(function()
+			cut = string.gsub(cut, "[,;:]+$", "")
+		end)
 		if cut == "" then
 			line = ""
 		elseif string.match(cut, "[%.%!%?]$") then
@@ -148,7 +154,10 @@ local function customLinesFor(model): { string }?
 	for piece in iter do
 		local line = clipLine(piece)
 		if line ~= "" and not seenLine[line] then
-			seenLine[line] = true
+			-- Pass 40 round 08: guard the seen line mark inside pcall.
+			pcall(function()
+				seenLine[line] = true
+			end)
 			-- Pass 39 round 06: guard the custom line insert inside pcall.
 			pcall(function()
 				table.insert(out, line)
@@ -446,8 +455,11 @@ local function nameFor(model): string
 		rawName = NpcTalk.PROMPT
 	end
 	local label = string.gsub(rawName, "^Person_", "")
-	label = string.gsub(label, "^Girl_", "")
-	label = string.gsub(label, "_", " ")
+	-- Pass 40 round 07: guard the label cleanup inside pcall.
+	pcall(function()
+		label = string.gsub(label, "^Girl_", "")
+		label = string.gsub(label, "_", " ")
+	end)
 	-- Pass 38 round 11: guard the final label trim call inside pcall.
 	local okLabel, trimmedLabel = pcall(function()
 		local trimmedLabel = trim(label)

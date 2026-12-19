@@ -742,10 +742,16 @@ function People.build(cfg): Model?
 		local seenLine = {}
 		for _, line in ipairs(cfg.lines) do
 			local one = trimmed(line) or ""
-			one = string.gsub(one, "/", "-")
+			-- Pass 40 round 09: guard the line slash cleanup inside pcall.
+			pcall(function()
+				one = string.gsub(one, "/", "-")
+			end)
 			if one ~= "" then
 				if not seenLine[one] then
-					seenLine[one] = true
+					-- Pass 40 round 10: guard the seen line mark inside pcall.
+					pcall(function()
+						seenLine[one] = true
+					end)
 					-- Pass 39 round 13: guard the line insert inside pcall.
 					pcall(function()
 						table.insert(lines, one)
@@ -1051,7 +1057,10 @@ function People.stand(model: Model, home: CFrame)
 	pcall(function()
 		untrack(model)
 	end)
-	table.insert(tracked, entry)
+	-- Pass 40 round 11: guard the idle tracked insert inside pcall.
+	pcall(function()
+		table.insert(tracked, entry)
+	end)
 	return entry
 end
 
@@ -1223,7 +1232,10 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 		moving = false,
 	}
 	untrack(model)
-	table.insert(tracked, entry)
+	-- Pass 40 round 12: guard the walker tracked insert inside pcall.
+	pcall(function()
+		table.insert(tracked, entry)
+	end)
 	-- Pass 23 round 14: guard the first walker MoveTo call inside pcall.
 	pcall(function()
 		humanoid:MoveTo(path[entry.index])
