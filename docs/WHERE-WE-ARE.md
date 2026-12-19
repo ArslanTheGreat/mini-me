@@ -1,3 +1,8 @@
+## Update 2026-12-19 00:09 CST (Saturday) (BUCK) - pickaxe feel pass 85 closed (TEST ONLY)
+
+- **Pass 85 closed (TEST ONLY).** Fix commit `157a7775b`; BETA/map Juice byte-identical; Carry and PickaxeJuice untouched. Panel wrappers safe and idempotent with idle restore; clearNumberPool keeps newer same-frame numbers and bumps tokens; six pixel offsets and safe zones clear of bar and hotbar; ore shows 1; stat rule matches server for picks 1-8 and break hits.
+- **Checks:** failing first `Ran 20 tests in 0.028s FAILED (failures=13, errors=7)`; after fix `Ran 20 tests in 0.030s OK`; focused pickaxe `Ran 2021 tests in 1.652s OK (skipped=227)`; movement `Ran 65 tests in 0.356s OK`; count mirror 9269; proof `captures/pickaxe-feel-pass85/`; doc `docs/PICKAXE-FEEL-PASS85.md`.
+
 ## Update 2026-12-18 23:56 CST (Friday) (BUCK) - pickaxe feel pass 84 closed (TEST ONLY)
 
 - **Pass 84 closed (TEST ONLY).** Fix commit `da1a99813`; byte-identical BETA/map `PickaxeJuiceClient.luau`; `PickaxeCarry.luau` and `PickaxeJuice.luau` untouched. Hit number matches server stat rule from pre-hit MineStr for picks 1-8 and all swings; six spread offsets; clearNumberPool and panel open hooks; air miss and bare hand silent; break bar/flash stronger; ore bar longer; numberOrigin clamps to 24 px margin at 320 px; phone 32 and desktop 26/34 kept.

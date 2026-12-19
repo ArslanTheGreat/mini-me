@@ -1,3 +1,9 @@
+## Update 2026-12-19 00:09 CST (Saturday) (BUCK) - pickaxe feel pass 85 closed (TEST ONLY)
+
+- **Pass 85 closed:** fix commit `157a7775b`; panel wrapper hardening, number keep and token cancel, pixel spread and safe zones, ore hit 1 and stat-rule match in `PickaxeJuiceClient.luau` only. `PickaxeCarry.luau` and `PickaxeJuice.luau` untouched; pass 84 and earlier values kept.
+- **Checks:** 20 new tests OK (`Ran 20 tests in 0.030s OK`, failed first 13 failures and 7 errors); focused pickaxe `Ran 2021 tests in 1.652s OK (skipped=227)`; movement `Ran 65 tests in 0.356s OK`; count mirror 9269; proof `captures/pickaxe-feel-pass85/`; doc `docs/PICKAXE-FEEL-PASS85.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
+- **Owed:** phone and Studio Play check on TahaLaptop and owner's phone; open owner calls stay. Earlier sections below stay as written.
+
 ## Update 2026-12-18 23:56 CST (Friday) (BUCK) - pickaxe feel pass 84 closed (TEST ONLY)
 
 - **Pass 84 closed:** fix commit `da1a99813`; hit number accuracy, spread, cleanup, feedback strength and 320 px placement in `PickaxeJuiceClient.luau` only. `PickaxeCarry.luau` and `PickaxeJuice.luau` untouched; pass 83 and earlier values kept.

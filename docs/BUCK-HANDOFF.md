@@ -1,3 +1,10 @@
+## Update 2026-12-19 00:09 CST (Saturday) (BUCK) - pickaxe feel pass 85 closed (TEST ONLY)
+
+- **Pass 85 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS85.md`: fix commit `157a7775b`; byte-identical BETA/map `PickaxeJuiceClient.luau` (204896 B, sha256 `67a617527a997e75`). `PickaxeCarry.luau` and `PickaxeJuice.luau` untouched.
+- **Faults fixed:** panel wrappers safe (original first, pcall rethrow, args/returns, one wrapper, idle restore); clearNumberPool keeps newer serial and bumps token before cancel; pixel spread and safe zones clear of bar and hotbar at 320 px; ore shows 1; stat rule match picks 1-8 and break hits.
+- **Checks:** failing first `Ran 20 tests in 0.028s FAILED (failures=13, errors=7)`; after fix `Ran 20 tests in 0.030s OK`; focused pickaxe `Ran 2021 tests in 1.652s OK (skipped=227)`; movement `Ran 65 tests in 0.356s OK`; count mirror 9269; ledger, queue and heading checks clean; 20 TEST ONLY ledger rows; proof `captures/pickaxe-feel-pass85/` (24 source SVG mockups + notes).
+- **Owed / flags:** phone and Studio Play check on TahaLaptop and the owner's phone (pass 85 checklist in `docs/PICKAXE-FEEL-PASS85.md`); open owner calls stay; TEST ONLY, 0 Studio Play frames, no save, no publish; `SAVE-LOCK.md`, Boofy read-only files, `MineLifeClient.luau`, protected `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, movement and mine untouched.
+
 ## Update 2026-12-18 23:56 CST (Friday) (BUCK) - pickaxe feel pass 84 closed (TEST ONLY)
 
 - **Pass 84 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS84.md`: fix commit `da1a99813`; byte-identical BETA/map `PickaxeJuiceClient.luau` (200436 B, sha256 `5341e55afe41b158`). `PickaxeCarry.luau` untouched (sha256 `e0e403c4e56705da`); `PickaxeJuice.luau` untouched (sha256 `3a55f902fdc2262a`).
