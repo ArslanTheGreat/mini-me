@@ -1,3 +1,7 @@
+## 2026-12-19 03:30 CST (Saturday) - NPC audit pass 54 third origin merge (TEST ONLY)
+
+- Origin/main `71900b852` (card audit pass 58) kept both sides in `7371d233f`; final count mirror 9909 (origin 9889 + 20 pass 54 tests); after merge focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, BETA/map NpcTalk/TalkBox/TownFolk byte-identical, proof ledger clean, QUEUE OK, heading tests 11 OK; fix/tests `fdab0c453`, close `d456620f7`, prior merges `1b2c2556e`, `93896c0ae`; TahaLaptop Studio Play checklist owed.
+
 ## 2026-12-19 03:25 CST (Saturday) - NPC audit pass 54 second origin merge (TEST ONLY)
 
 - Origin/main `d5ae7c61b` (card audit pass 57) kept both sides in `93896c0ae`; final count mirror 9889 (origin 9869 + 20 pass 54 tests); after merge focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, BETA/map NpcTalk/TalkBox/TownFolk byte-identical, proof ledger clean, QUEUE OK, heading tests 11 OK; fix/tests `fdab0c453`, close `d456620f7`, prior merge `1b2c2556e`; TahaLaptop Studio Play checklist owed.

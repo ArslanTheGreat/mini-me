@@ -1,3 +1,7 @@
+## Update 2026-12-19 03:30 CST (Saturday) (BUCK) - NPC audit pass 54 third origin merge 71900b852 kept both sides (TEST ONLY): final count mirror 9909, focused 20 OK, all NPC 1092 OK (skipped=172)
+
+Merge `7371d233f` kept pass 54 fixes, tests, proofs and records beside origin card audit pass 58; doc `docs/NPC-AUDIT-PASS54.md`, proof `captures/npc-audit-pass54/`; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
+
 ## Update 2026-12-19 03:25 CST (Saturday) (BUCK) - NPC audit pass 54 second origin merge d5ae7c61b kept both sides (TEST ONLY): final count mirror 9889, focused 20 OK, all NPC 1092 OK (skipped=172)
 
 Merge `93896c0ae` kept pass 54 fixes, tests, proofs and records beside origin card audit pass 57; doc `docs/NPC-AUDIT-PASS54.md`, proof `captures/npc-audit-pass54/`; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.

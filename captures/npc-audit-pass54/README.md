@@ -19,3 +19,8 @@
 
 - Merge `93896c0ae` merged origin/main `d5ae7c61b` (card audit pass 57) keeping both sides.
 - Final count mirror 9889 (origin 9869 + 20 pass 54 tests); after merge focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, proof ledger clean, QUEUE OK, heading tests 11 OK.
+
+## Third origin merge
+
+- Merge `7371d233f` merged origin/main `71900b852` (card audit pass 58) keeping both sides.
+- Final count mirror 9909 (origin 9889 + 20 pass 54 tests); after merge focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, proof ledger clean, QUEUE OK, heading tests 11 OK.
