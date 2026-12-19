@@ -36,6 +36,11 @@ game = { GetService = function(_, name)
 end }
 PROFILES = {}
 SAVES = 0
+local rawTypeof = typeof
+local function typeof(v)
+  if type(v) == "table" and v._player then return "Instance" end
+  return rawTypeof(v)
+end
 local saveMock = {
   profile = function(player) return PROFILES[player.UserId] end,
   save = function(player) SAVES += 1 end,
@@ -47,7 +52,7 @@ end } }
 function require(mod) return mod end
 local function newPlayer(id, name)
   local attrs = {}
-  local p = { Name = name, UserId = id, _attrs = attrs }
+  local p = { Name = name, UserId = id, _attrs = attrs, _player = true }
   function p:GetAttribute(key) return attrs[key] end
   function p:SetAttribute(key, value) attrs[key] = value end
   return p

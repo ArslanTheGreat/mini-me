@@ -1,4 +1,4 @@
-"""Pass 19 round 12: GirlCards saved trusts non-table profile fields and corrupt bond/party values."""
+"""Pass 19 round 12: GirlCards saved trusts non-table profile fields and corrupt bond/party values (pin refreshed in map pass 55 for the current cleanPartyList shape)."""
 
 from __future__ import annotations
 
@@ -15,37 +15,41 @@ def text(path: pathlib.Path) -> str:
 
 
 class MapPass19Round12(unittest.TestCase):
-    def setUp(self) -> None:
-        self.beta = text(BETA)
-        self.map = text(MAP)
-
     def test_saved_normalizes_tables_bond_mode_and_party(self) -> None:
-        for source in (self.beta, self.map):
+        for source in (text(BETA), text(MAP)):
             saved = source[source.index("local function saved(player)"):source.index("local function of(player)")]
             for phrase in (
                 'if type(profile.cards) ~= "table" then',
                 "profile.cards = blank()",
-                "if type(c.met) ~= \"table\" then c.met = {} end",
-                "if type(c.bond) ~= \"table\" then c.bond = {} end",
-                "if type(c.mode) ~= \"table\" then c.mode = {} end",
-                "if type(c.revealed) ~= \"table\" then c.revealed = {} end",
-                "if type(c.party) ~= \"table\" then c.party = {} end",
-                "if not c.met[STARTER] then c.met[STARTER] = true end",
-                "local bond = tonumber(c.bond[g.id]) or 0",
-                "if bond ~= bond or bond == math.huge or bond == -math.huge or bond < 0 then bond = 0 end",
+                'local rawMet = type(c.met) == "table" and c.met or {}',
+                'local rawBond = type(c.bond) == "table" and c.bond or {}',
+                'local rawMode = type(c.mode) == "table" and c.mode or {}',
+                'local rawRevealed = type(c.revealed) == "table" and c.revealed or {}',
+                'local rawParty = type(c.party) == "table" and c.party or {}',
+                "local amount = finiteNumber(rawBond[g.id], 0)",
+                "if amount < 0 then amount = 0 end",
                 "local bar = g.bondMax or BOND_MAX",
-                "if bond > bar then bond = bar end",
-                "c.bond[g.id] = bond",
-                'if c.mode[g.id] ~= "card" then c.mode[g.id] = "card" end',
-                "c.revealed[g.id] = c.revealed[g.id] == true",
-                "local cleanParty, seen = {}, {}",
-                'if type(id) == "string" and c.met[id] and Roster.byId[id] and not seen[id] and #cleanParty < PARTY_MAX then',
-                "if #cleanParty == 0 then cleanParty = { STARTER } end",
-                "c.party = cleanParty",
+                "if amount > bar then amount = bar end",
+                "bond[g.id] = amount",
+                'mode[g.id] = rawMode[g.id] == "card" and "card" or "card"',
+                "revealed[g.id] = rawRevealed[g.id] == true",
+                "met[STARTER] = true",
+                "c.met, c.bond, c.mode, c.revealed = met, bond, mode, revealed",
+                "for _, k in ipairs(orderedListIds(rawParty)) do",
+                "c.party = cleanPartyList(keptParty, c.met)",
             ):
                 self.assertIn(phrase, saved)
             self.assertLess(saved.index('if type(profile.cards) ~= "table" then'), saved.index("local c = profile.cards"))
-            self.assertLess(saved.index("c.party = cleanParty"), saved.index("return c, Save"))
+            self.assertLess(saved.index("c.party = cleanPartyList(keptParty, c.met)"), saved.index("return c, Save"))
+            clean = source[source.index("local function cleanPartyList(list, met, fallback)"):source.index("local function blank()")]
+            for phrase in (
+                'if type(list) == "table" then',
+                "for _, k in ipairs(orderedListIds(list)) do",
+                'if type(id) == "string" and id ~= "" and Roster.byId[id] and not seen[id] and (met == nil or met[id] == true) and #party < PARTY_MAX then',
+                "if #party == 0 and fallback ~= false then",
+                "party = { STARTER }",
+            ):
+                self.assertIn(phrase, clean)
 
 
 if __name__ == "__main__":

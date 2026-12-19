@@ -16,7 +16,10 @@ class MapPass35Round9(unittest.TestCase):
             block = s[a:s.index('local function buildPortal(', a)]
             guard = 'if typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(cf) ~= "CFrame" or typeof(color) ~= "Color3" or typeof(material) ~= "EnumItem" or (extra ~= nil and type(extra) ~= "table") then\n\t\treturn nil\n\tend'
             self.assertIn(guard, block, str(p))
-            self.assertLess(block.index(guard), block.index('local p = Instance.new("Part")'), str(p))
+            made = 'local okPart, p = pcall(function()\n\t\treturn Instance.new("Part")\n\tend)'
+            self.assertIn(made, block, str(p))
+            self.assertLess(block.index(guard), block.index(made), str(p))
+            self.assertIn("if not okPart or not p then", block, str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"))
 
 
