@@ -1,3 +1,7 @@
+## 2026-12-19 00:57 CST (Saturday) - NPC audit pass 51 final merge (TEST ONLY)
+
+- Origin/main `8d3214049` kept both sides in `848c80090`; final count mirror 9569 (9549 from origin plus 20 pass 51 tests); after merge focused 20 OK, all NPC 1032 OK (skipped=172), old pins 30 OK (skipped=28), proof ledger clean, QUEUE OK, heading tests 13 OK; fix/tests `2bb3d3832`, proofs `ab177fa4a`; TahaLaptop Studio Play checklist owed.
+
 ## 2026-12-19 00:53 CST (Saturday) - NPC audit pass 51 closed (TEST ONLY)
 
 - NPC audit pass 51 landed on `3d8dc0a80` with fix/tests `2bb3d3832`: 20 fresh fail-first first-minute onboarding rounds (Guidance 10, TalkBox 6, NpcTalk 4); focused 20 OK, all NPC 1032 OK (skipped=172), count mirror 9449 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass51/, doc NPC-AUDIT-PASS51.md.
