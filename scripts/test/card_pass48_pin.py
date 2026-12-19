@@ -47,6 +47,10 @@ def roster_rows() -> list[dict[str, str]]:
 def roster_rank_map() -> dict[str, str]:
     """Parse the real Roster.rank table from Roster.luau."""
     src = read(ROSTER)
+    if "Roster.rankLetters = {" in src:
+        start = src.index("Roster.rankLetters = {") + len("Roster.rankLetters = {")
+        end = src.index("}", start)
+        return {name: value for name, value in re.findall(r'(\w+)\s*=\s*"([^"]+)"', src[start:end])}
     start = src.index("g.rank = ({") + len("g.rank = ({")
     end = src.index("})[g.rarity]", start)
     return {name: value for name, value in re.findall(r'(\w+)\s*=\s*"([^"]+)"', src[start:end])}

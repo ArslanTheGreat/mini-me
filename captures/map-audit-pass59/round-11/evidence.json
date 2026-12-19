@@ -1,0 +1,15 @@
+{
+  "round": 11,
+  "test": "test_map_pass59_round11",
+  "area": "Wildlife Stop and Sync per listener",
+  "commit": "6b6ad54f2",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass59/wildlife-headless-proof.log",
+    "captures/map-audit-pass59/respawn-proof.log",
+    "captures/map-audit-pass59/travel-hearing.log"
+  ]
+}

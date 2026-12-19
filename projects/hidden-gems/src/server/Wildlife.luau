@@ -222,6 +222,135 @@ local function make_label(root: BasePart, species: WildlifeData.Species, height:
 	return nil
 end
 
+-- Pass 59: each listener hears a cue in their own PlayerGui folder only while that listener
+-- is inside the cue range. One player cannot hear the other player's zone, and a respawn
+-- never stacks a second folder or cue sound.
+local WILDLIFE_AUDIO_FOLDER = "HiddenGemsWildlifeAudio"
+
+local function listener_position(player): Vector3?
+	if not player then
+		return nil
+	end
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not (root and root:IsA("BasePart")) then
+		return nil
+	end
+	local p = root.Position
+	if typeof(p) ~= "Vector3" then
+		return nil
+	end
+	if p.X ~= p.X or p.Y ~= p.Y or p.Z ~= p.Z then
+		return nil
+	end
+	if math.abs(p.X) == math.huge or math.abs(p.Y) == math.huge or math.abs(p.Z) == math.huge then
+		return nil
+	end
+	return p
+end
+
+local function listener_folder(player): Folder?
+	if not player then
+		return nil
+	end
+	local gui = player:FindFirstChild("PlayerGui")
+	if not (gui and gui:IsA("PlayerGui")) then
+		return nil
+	end
+	local keep = nil
+	for _, child in ipairs(gui:GetChildren()) do
+		if child.Name == WILDLIFE_AUDIO_FOLDER and child:IsA("Folder") then
+			if keep then child:Destroy() else keep = child end
+		end
+	end
+	if not keep then
+		keep = Instance.new("Folder")
+		keep.Name = WILDLIFE_AUDIO_FOLDER
+		keep.Parent = gui
+	end
+	return keep
+end
+
+local function make_listener_router(species, cue, pitch, range): any
+	local router = { active = {}, position = nil, range = range }
+	local function sound_for(player)
+		local existing = router.active[player]
+		local folder = listener_folder(player)
+		if not folder then
+			return nil
+		end
+		local targetName = "WildlifeCue_" .. species.id
+		local keep = nil
+		for _, child in ipairs(folder:GetChildren()) do
+			if child:IsA("Sound") and child.Name == targetName then
+				if keep == nil then keep = child else child:Destroy() end
+			end
+		end
+		if keep == nil then
+			keep = new_sound()
+			keep.Name = targetName
+			keep.Looped = false
+			keep.PlayOnRemove = false
+			keep.Parent = folder
+		elseif existing and existing ~= keep then
+			existing:Destroy()
+		end
+		keep.SoundId = cue.id
+		keep.PlaybackSpeed = cue.speed * pitch
+		router.active[player] = keep
+		return keep
+	end
+	function router:Play()
+		local position = self.position
+		if not position then
+			return
+		end
+		for _, player in ipairs(Players:GetPlayers()) do
+			local p = listener_position(player)
+			if p then
+				local distance = (position - p).Magnitude
+				if distance <= self.range then
+					local sound = sound_for(player)
+					if sound then
+						local gain = math.clamp(1 - (distance / self.range) * 0.8, 0.05, 1)
+						sound.Volume = cue.volume * gain
+						if sound.IsPlaying then sound:Stop() end
+						sound.TimePosition = 0
+						sound:Play()
+					end
+				else
+					local stale = self.active[player]
+					if stale and stale.IsPlaying then stale:Stop() end
+				end
+			end
+		end
+	end
+	function router:Stop()
+		for _, sound in pairs(self.active) do
+			if sound and sound.IsPlaying then sound:Stop() end
+		end
+	end
+	function router:Sync(position, range)
+		self.position = position
+		self.range = range
+		for player, sound in pairs(self.active) do
+			local p = listener_position(player)
+			if (not p or (position - p).Magnitude > range) and sound and sound.IsPlaying then
+				sound:Stop()
+			end
+		end
+	end
+	setmetatable(router, { __index = function(t, key)
+		if key == "IsPlaying" then
+			for _, sound in pairs(t.active) do
+				if sound and sound.IsPlaying then return true end
+			end
+			return false
+		end
+	end })
+	return router
+end
+
 local function build_one(species: WildlifeData.Species, index: number): State?
 	local model = Instance.new("Model")
 	model.Name = string.format("%s_%02d", species.name, index)
@@ -244,17 +373,15 @@ local function build_one(species: WildlifeData.Species, index: number): State?
 	local baseY = start.y + (if species.kind == "walker" then species.size * 0.88 else 0)
 	model:PivotTo(CFrame.new(start.x, baseY, start.z))
 
-	local ok, sound = pcall(Sfx.make, SoundAssets, body, species.cue, new_sound, TAPERED)
 	local pitch = WildlifeData.pitch_drift(species, index)
-	if ok and sound then
-		-- WaterLap is also a looping ambience cue. A creature call is a one-shot, so it
-		-- must explicitly clear the loop flag before the timed Play calls below.
-		sound.Looped = false
-		-- One cue, many creatures: the drift keeps two hoppers from sounding identical.
-		sound.PlaybackSpeed = SoundAssets.cue(species.cue).speed * pitch
+	local sound = nil
+	local okCue, cue = pcall(SoundAssets.cue, species.cue)
+	if okCue and type(cue) == "table" then
+		-- Pass 59: the cue is a listener router, not one world Sound heard by every client.
+		sound = make_listener_router(species, cue, pitch, cue_range(species))
 	else
 		-- A missing cue must not take the whole world down; the creature remains visible.
-		warn(string.format("[wildlife] cue %s unavailable: %s", species.cue, tostring(sound)))
+		warn(string.format("[wildlife] cue %s unavailable: %s", species.cue, tostring(cue)))
 		sound = nil
 	end
 
@@ -347,6 +474,9 @@ local function update(delta: number): ()
 			cf = cf * CFrame.Angles(0, 0, math.sin(now * 1.7 + species.phase) * math.rad(12))
 		end
 		state.model:PivotTo(cf)
+		if state.sound and state.sound.Sync then
+			state.sound:Sync(position, state.range)
+		end
 
 		-- Pass 58: a creature calls only while a player is in its zone. With nobody in range
 		-- the cue stays silent and cueAt moves forward, so an arrival never gets a queued burst.

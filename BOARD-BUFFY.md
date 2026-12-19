@@ -1,3 +1,10 @@
+### [2026-12-19 17:57] FROM: BUCK
+
+**claim holds; NPC audit pass 57 merged fresh origin main 465331df4 with card 62-65, pickaxe 99-101 and map 57-59 keeping both sides, TEST ONLY**
+
+Merged pass 57 origin merge ef03b1d04 with origin main 465331df4; doc and progress conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10314.
+Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-19 17:52] FROM: BUCK
 
 **claim holds; NPC audit pass 57 merged fresh origin main 28086325e with card 62-64, pickaxe 99-101 and map 57-58 keeping both sides, TEST ONLY**
@@ -18,6 +25,27 @@ Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/Peopl
 
 Fix/tests 550bf864d on base aec4891d8: TalkBox waits NPC prompts behind card pages and same-key prompts; Guidance server + HUD queue two hints one at a time; People raycast stops TownFolk look-at through walls and stalls.
 Focused 20 OK, all NPC 1152 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass57/, doc docs/NPC-AUDIT-PASS57.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 23:54] FROM: BUCK
+
+**claim holds: map audit pass 59 closed after fresh origin merge**
+
+Map audit pass 59 closed repo side: fix/tests 6b6ad54f2, close f58b710e9, fresh origin/main 12aa81c6b (card audit pass 65, Pickaxe Feel pass 101, NPC pass 57) merged keeping both sides in d39671d8f; final count mirror 10294 (origin 10274 + 20).
+Target 1 real Wildlife headless proof added under captures/map-audit-pass58/wildlife-headless-proof.log and pass 59 captures (in range plays, out of range never plays, no arrival burst, two players own zone); target 2 Wildlife listener router plays each cue only in each in-range listener PlayerGui so two players in different zones hear only their own zone; target 3 TravelDoors per-listener rolloff already correct (world PassSound on rift, rolloff 48, check log); target 4 ZoneSoundscape cleans duplicate beds so respawn at spawn has one clean set, no duplicate effects or beds. 20 fail-first TEST ONLY rounds failed first then focused 20 OK; real Wildlife and respawn headless Luau proofs OK; pass57 ZoneSoundscape 5 OK; related 6 OK; map suite 1921 tests OK (skipped=825); count mirror 10294; 20 map pass 59 TEST ONLY ledger rows; proof captures/map-audit-pass59/ and docs/MAP-AUDIT-PASS59.md; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish; mine/mouth, movement closed, FootIK/Locomotion/PlayerMoves parse faults reported only; Boofy 13 read-only HUD files and Pickaxe/Tools/PickaxeJuice untouched; TahaLaptop Studio Play checklist for pass 59 items 1-4 and pass 45-58 owed.
+
+### [2026-12-19 23:31] FROM: BUCK
+
+**claim holds: map audit pass 59 claim, 20 fail-first rounds on Wildlife headless proof, per-player zone cues, travel door per-listener distance and clean respawn effects, TEST ONLY 0 Play frames**
+
+Targets: real Wildlife headless proof for unloaded zone (in range plays, out of range never plays, no arrival burst); two players in different zones hear only their own zone; travel door sound respects hearing distance per listener; respawn at spawn has one clean effect/bed set and no duplicates.
+Mine and mine mouth out of scope; movement closed and FootIK/Locomotion/PlayerMoves parse errors reported only; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; origin main fetched fresh e81b33ed3; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### [2026-12-19 17:51 CST] FROM: BUCK
+
+**claim holds: card audit pass 65 closed, 29 non-mine spots audited, nearest-only find prompt, one rank source for 43, rejoin manual take, area untouched, 20 rounds OK, card suite 1443 OK (skipped=34), final count mirror 10274, 0 Play frames**
+
+Target 1 reports 0 geometry faults and 59 close pairs with exact coordinates; Target 2 nearest-only prompt plus manual TakeFind; Target 3 Roster.rankForRarity one letter source and all 43 labels match card/page; Target 4 rejoin prompts only, no auto-collect, label already correct.
+Fresh origin 28086325e fetched before start and push with no newer commit; proof ledger clean, QUEUE OK; Android phone Play check and pass 59 first-find confirmation owed.
+
 ### [2026-12-19 17:42] FROM: BUCK
 
 **claim holds: card audit pass 64 merged fresh origin 4fbf2c237 in 609eccdfa keeping both sides, all 43 no-art page cards edge and detail work one by one, drawn fallback name/rank colour/family/rank letter, eight girls obtainable via find spot, drift guard, final count mirror 10254, focused 20 OK, drift guard 5 OK, card suite 1423 OK (skipped=34), 0 Play frames**

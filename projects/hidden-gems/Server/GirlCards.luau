@@ -34,6 +34,7 @@ local FIRST_FIND_EXP = 3
 local LEGACY_IDS = { miner = "mica", fighter = "pippa" }
 
 local state = {} -- player -> { met, bond, party, mode, revealed }
+local findPrompts = {} -- player -> single nearest un-met find id shown in the prompt
 
 local function finiteNumber(value, fallback)
 	local n = tonumber(value)
@@ -441,6 +442,36 @@ function Cards.meet(player: Player, girlId: string)
 	return true
 end
 
+function Cards.takeFind(player, girlId)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return false
+	end
+	local s = of(player)
+	local g = Roster.byId[girlId]
+	if not g or s.met[girlId] == true then
+		return false
+	end
+	if player:GetAttribute("HG_FindPrompt") ~= girlId then
+		return false
+	end
+	local ch = player.Character
+	local root = ch and ch:FindFirstChild("HumanoidRootPart")
+	local spot = nil
+	for _, f in ipairs(findSpots) do
+		if f.girl.id == girlId then
+			spot = f
+		end
+	end
+	if not root or not spot then
+		return false
+	end
+	if (root.Position - spot.pos).Magnitude >= MEET_RADIUS then
+		return false
+	end
+	setFindPrompt(player, nil)
+	return Cards.meet(player, girlId)
+end
+
 function Cards.setParty(player: Player, list)
 	if typeof(player) ~= "Instance" or not player:IsA("Player") then
 		return false, "No player."
@@ -633,6 +664,16 @@ function Cards.ticks()
 	return watcherTicks
 end
 
+-- Pass 65: one find prompt per player, naming only the nearest un-met girl in radius. Nothing auto-collects.
+local function setFindPrompt(player, spot)
+	local id = spot and spot.girl and spot.girl.id or nil
+	if findPrompts[player] == id then
+		return
+	end
+	findPrompts[player] = id
+	player:SetAttribute("HG_FindPrompt", id)
+end
+
 local function watchFinds()
 	task.spawn(function()
 		while true do
@@ -643,12 +684,18 @@ local function watchFinds()
 				local root = ch and ch:FindFirstChild("HumanoidRootPart")
 				if root then
 					local s = of(player)
+					local best, bestDist = nil, math.huge
 					for _, f in ipairs(findSpots) do
 						local zone = Roster.zones[f.girl.zone]
 						if zone and zone.built and s.met[f.girl.id] ~= true and (root.Position - f.pos).Magnitude < MEET_RADIUS then
-							Cards.meet(player, f.girl.id)
+							local dist = (root.Position - f.pos).Magnitude
+							if dist < bestDist then
+								best = f
+								bestDist = dist
+							end
 						end
 					end
+					setFindPrompt(player, best)
 				end
 			end
 		end
@@ -699,7 +746,7 @@ end
 function Cards.start()
 	-- Pass 127: a second start must not pull the remotes out from under a client that is already waiting.
 	local folder = ReplicatedStorage:FindFirstChild("GirlCardRemotes")
-	if folder and folder:FindFirstChild("State") and folder:FindFirstChild("SetParty") and folder:FindFirstChild("SetMode") and folder:FindFirstChild("Reveal") and folder:FindFirstChild("Changed") then
+	if folder and folder:FindFirstChild("State") and folder:FindFirstChild("SetParty") and folder:FindFirstChild("SetMode") and folder:FindFirstChild("Reveal") and folder:FindFirstChild("Changed") and folder:FindFirstChild("TakeFind") then
 		revealEvent = folder:FindFirstChild("Reveal")
 		changedEvent = folder:FindFirstChild("Changed")
 		print("[Cards] remotes already in place, start skipped")
@@ -772,6 +819,18 @@ function Cards.start()
 	revealEvent.Name = "Reveal"
 	revealEvent.Parent = folder
 
+	local takeFindFn = Instance.new("RemoteFunction")
+	takeFindFn.Name = "TakeFind"
+	takeFindFn.Parent = folder
+	takeFindFn.OnServerInvoke = function(player, girlId)
+		local ok, result = pcall(function()
+			return Cards.takeFind(player, tostring(girlId))
+		end)
+		local fresh = Cards.state(player)
+		fresh.taken = ok and result == true
+		return fresh
+	end
+
 	changedEvent = Instance.new("RemoteEvent")
 	changedEvent.Name = "Changed"
 	changedEvent.Parent = folder
@@ -784,6 +843,7 @@ function Cards.start()
 	end)
 	Players.PlayerRemoving:Connect(function(player)
 		state[player] = nil
+		findPrompts[player] = nil
 	end)
 	for _, player in ipairs(Players:GetPlayers()) do
 		of(player)
