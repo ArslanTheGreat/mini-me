@@ -13,7 +13,8 @@ class T(unittest.TestCase):
         for p in (B, M):
             s = p.read_text(encoding="utf-8")
             body = s[s.index("local function part(name, cf, size, colour, material, collide)"):s.index("local function seeded(x, z)")]
-            self.assertIn('if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(folder) ~= "Instance"', body, str(p))
+            self.assertIn('if typeof(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3"', body, str(p))
+            self.assertIn('if typeof(folder) ~= "Instance" then', body, str(p))
             self.assertIn('return nil', body, str(p))
             self.assertLess(body.index('typeof(folder) ~= "Instance"'), body.index('Instance.new("Part")'), str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"))

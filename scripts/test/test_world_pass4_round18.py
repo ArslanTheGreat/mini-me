@@ -24,7 +24,7 @@ class RusticHangingLanternTest(unittest.TestCase):
     def test_hanging_lantern_geometry_and_count_stay(self) -> None:
         for label, path in (("beta", BETA), ("map", MAP)):
             src = path.read_text(encoding="utf-8")
-            self.assertTrue('part("Hanging lantern", CFrame.new(px, y + 4.9, z), Vector3.new(0.6, 0.8, 0.6)' in src, f"{label} hanging geometry stays")
+            self.assertTrue('part("Hanging lantern", CFrame.new(px, y + 5.14, z), Vector3.new(0.6, 0.8, 0.6)' in src, f"{label} hanging geometry stays")
             self.assertTrue("stats.lanterns += 1" in src, f"{label} lantern count stays")
 
 

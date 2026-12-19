@@ -44,9 +44,7 @@ local function part(name, cf, size, colour, material, collide)
 		or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
 		return nil
 	end
-	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(folder) ~= "Instance" or cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
-		return nil
-	end
+	if typeof(folder) ~= "Instance" then
 		return nil
 	end
 	local p = Instance.new("Part")
@@ -115,7 +113,7 @@ function Vault.start()
 			local s = seeded(z, side)
 			part("Pack stone", CFrame.new(cx + side * 26, floorY + 1.0, z) * CFrame.Angles(0, math.rad((s % 20) - 10), 0),
 				Vector3.new(2.6, 2.0, 3.4), (i % 2 == 0) and C.stone or C.stonePale, M.Slate, true)
-			part("Pack stone", CFrame.new(cx + side * 26, floorY + 3.0, z + 1.5) * CFrame.Angles(0, math.rad((s % 14) - 7), 0),
+			part("Pack stone", CFrame.new(cx + side * 26, floorY + 2.9, z + 1.5) * CFrame.Angles(0, math.rad((s % 14) - 7), 0),
 				Vector3.new(2.2, 1.8, 2.8), C.stone, M.Slate, true)
 		end
 	end
@@ -148,7 +146,7 @@ function Vault.start()
 	part("Cart load", CFrame.new(cx + 8, floorY + 1.5, cz - 8), Vector3.new(1.7, 0.4, 1.0), C.stone, M.Slate, false)
 	-- a lantern on a hook
 	part("Lantern hook", CFrame.new(cx - 22, floorY + 5.4, cz - 2), Vector3.new(0.12, 0.5, 0.12), C.iron, M.Metal, false)
-	local lantern = part("Vault lantern", CFrame.new(cx - 22, floorY + 4.6, cz - 2), Vector3.new(0.5, 0.7, 0.5), C.iron, M.Metal, false)
+	local lantern = part("Vault lantern", CFrame.new(cx - 22, floorY + 4.8, cz - 2), Vector3.new(0.5, 0.7, 0.5), C.iron, M.Metal, false)
 	local ll = Instance.new("PointLight")
 	ll.Color = Color3.fromRGB(246, 200, 140)
 	ll.Brightness = 1.15

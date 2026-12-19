@@ -60,12 +60,13 @@ local function deck(cx, cy, cz, w, d)
 		part("Route beam", CFrame.new(cx + ox, cy - 0.35, cz), Vector3.new(0.5, 0.5, d), P.beam, M.Wood, true)
 	end
 	local edges = {
-		{ cx, cz - d / 2, w, 0.3 }, { cx, cz + d / 2, w, 0.3 },
-		{ cx - w / 2, cz, 0.3, d }, { cx + w / 2, cz, 0.3, d },
+		{ cx, cz - d / 2, w, 0.3, "x" }, { cx, cz + d / 2, w, 0.3, "x" },
+		{ cx - w / 2, cz, d, 0.3, "z" }, { cx + w / 2, cz, d, 0.3, "z" },
 	}
 	for _, e in ipairs(edges) do
 		local len = e[3]
-		part("Handrail", CFrame.new(e[1], cy + 3.6, e[2]), Vector3.new(len, 0.22, 0.22), P.plankDark, M.Wood, true)
+		local railSize = if e[5] == "x" then Vector3.new(len, 0.22, 0.22) else Vector3.new(0.22, 0.22, len)
+		part("Handrail", CFrame.new(e[1], cy + 3.6, e[2]), railSize, P.plankDark, M.Wood, true)
 		part("Rail post", CFrame.new(e[1], cy + 1.8, e[2]), Vector3.new(0.24, 3.6, 0.24), P.beam, M.Wood, true)
 	end
 end
@@ -128,7 +129,7 @@ local function bridge(ax, ay, az, bx, by, bz, width)
 		return
 	end
 	local dir = (to - from).Unit
-	local planks = math.floor(span / 1.1)
+	local planks = math.max(1, math.floor(span / 1.1))
 	for i = 1, planks do
 		local at = from + dir * (span * (i - 0.5) / planks)
 		local cf = CFrame.lookAt(at, at + dir)
@@ -142,8 +143,13 @@ local function bridge(ax, ay, az, bx, by, bz, width)
 		for i = 1, 3 do
 			local at = from + dir * (span * i / 4) + off
 			part("Rail post", CFrame.new(at + Vector3.new(0, 1.8, 0)), Vector3.new(0.22, 3.6, 0.22), P.beam, M.Wood, true)
-			-- the rope itself, slack, not walked on
-			part("Rope", CFrame.lookAt(at + Vector3.new(0, -0.4, 0), at + dir) , Vector3.new(0.16, 0.16, 4), P.rope, M.Fabric, false)
+		end
+		-- slack rope under the handrail, one bay between each post pair and the ends
+		local bay = span / 4
+		local ropeY = Vector3.new(0, 3.2, 0)
+		for i = 0, 3 do
+			local midBay = from + dir * (span * (i + 0.5) / 4) + off + ropeY
+			part("Rope", CFrame.lookAt(midBay, midBay + dir), Vector3.new(0.16, 0.16, bay + 0.1), P.rope, M.Fabric, false)
 		end
 	end
 end
@@ -196,8 +202,7 @@ function Route.start()
 	part("Hollow trunk", CFrame.new(4156.2, 36, 779), Vector3.new(1.2, 12, 6), P.trunk, M.Wood, true)
 	part("Hollow trunk", CFrame.new(4163.8, 36, 779), Vector3.new(1.2, 12, 6), P.trunk, M.Wood, true)
 	part("Hollow floor", CFrame.new(4160, 33.4, 779), Vector3.new(7, 0.4, 6), P.plankDark, M.WoodPlanks, true)
-	bridge(4160, 33.6, 781, 4160, 33.6, 774, 2.4)
-	-- the last bridge out to the lookout and the stair to the top
+	-- the bridge out to the lookout and the stair to the top
 	bridge(4160, 33.6, 782, 4160, 33.6, 770, 2.4)
 	-- Z-axis stair from the bridge end (z=770) up to the lookout deck edge (z=765.5)
 	stairZ(4160, 33.6, 770, 40.2, 765.2, 3.2)
@@ -237,7 +242,7 @@ function Route.start()
 			local x = spot[1] + off[1]
 			local z = spot[3] + off[2]
 			local h = spot[2]
-			part("Route support", CFrame.new(x, h / 2, z), Vector3.new(0.7, h, 0.7), P.beam, M.Wood, false)
+			part("Route support", CFrame.new(x, h / 2, z), Vector3.new(0.7, h, 0.7), P.beam, M.Wood, true)
 		end
 	end
 

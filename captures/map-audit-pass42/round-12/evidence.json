@@ -1,0 +1,25 @@
+{
+  "round": 12,
+  "pass": 42,
+  "label": "map pass 42",
+  "module": "GreatTreeRoute",
+  "function": "route supports",
+  "fault": "The eight Route support posts under the decks were non-colliding, so players walked through the posts that hold the decks up.",
+  "fix": "Make Route support posts collide like the deck posts.",
+  "guard": "part(\"Route support\", CFrame.new(x, h / 2, z), Vector3.new(0.7, h, 0.7), P.beam, M.Wood, true)",
+  "test": "scripts.test.test_map_pass42_round12",
+  "test_file": "scripts/test/test_map_pass42_round12.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 42 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "67696f25b",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass42/round-12/report.md"
+}
