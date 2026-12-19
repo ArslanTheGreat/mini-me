@@ -1,3 +1,8 @@
+## 2026-12-19 16:40 CST (Saturday) - NPC audit pass 55 closed (TEST ONLY)
+
+- NPC audit pass 55 landed on base `3cf6e494d` with fix/tests `e5568d3d7`: 20 fresh fail-first rounds for People walker resume on player leave, TownFolk near-zero end-segment guard and walk-pose turn, NpcTalk all-hold clear on X close and leave, Guidance first-hint memory through late profile and rejoin; focused 20 OK, all NPC 1112 OK (skipped=172), count mirror 9949 before origin merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass55/, doc NPC-AUDIT-PASS55.md.
+- Owed: TahaLaptop Studio Play check of pass 55 checklist in docs/NPC-AUDIT-PASS55.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; People/TownFolk/NpcTalk/Guidance BETA/map byte-identical; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
+
 ## 2026-12-19 03:35 CST (Saturday) - NPC audit pass 54 fourth origin merge (TEST ONLY)
 
 - Origin/main `1c84d455c` (pickaxe feel pass 96) kept both sides in `293ab69bd`; final count mirror 9929 (origin 9909 + 20 pass 54 tests); after merge focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, BETA/map NpcTalk/TalkBox/TownFolk byte-identical, proof ledger clean, QUEUE OK, heading tests 11 OK; fix/tests `fdab0c453`, close `d456620f7`, prior merges `1b2c2556e`, `93896c0ae`, `7371d233f`; TahaLaptop Studio Play checklist owed.

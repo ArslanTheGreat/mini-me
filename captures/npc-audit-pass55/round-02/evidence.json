@@ -1,0 +1,9 @@
+{
+  "round": 2,
+  "title": "People resume clears pause and stuck state",
+  "fault": "Paused walker keeps pause, rest and stuck counters.",
+  "fix": "Clear paused, pause, rest, stuckFor, nudges, stuckCycles and set moving true.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

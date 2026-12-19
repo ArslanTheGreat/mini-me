@@ -1,0 +1,9 @@
+{
+  "round": 4,
+  "title": "People resume sends one MoveTo waypoint",
+  "fault": "Walker can stop dead or move twice if resume does not target one valid waypoint.",
+  "fix": "Guard entry.index and call MoveTo(entry.waypoints[idx]) once.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

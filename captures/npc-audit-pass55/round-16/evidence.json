@@ -1,0 +1,9 @@
+{
+  "round": 16,
+  "title": "Guidance hasTalkMemory tracks hint talk",
+  "fault": "First-hint memory needs a durable check in state.",
+  "fix": "Add hasTalkMemory for npcDoneKey and talked.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

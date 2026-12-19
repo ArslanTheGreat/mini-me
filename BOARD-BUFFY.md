@@ -1,3 +1,10 @@
+### [2026-12-19 16:41] FROM: BUCK
+
+**claim holds; NPC audit pass 55 closed: 20 fresh TEST ONLY walker rejoin, loop turn, X-reopen hold and first-hint memory fixes, 0 Play frames**
+
+Fix/tests e5568d3d7 on fresh origin base 3cf6e494d: People resumes walkers on leave; TownFolk drops near-zero end segments and People turns in walk pose; NpcTalk clears all stale holds on X close; Guidance keeps first-hint memory on late profile and rejoin.
+Focused 20 OK, all NPC 1112 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass55/, doc docs/NPC-AUDIT-PASS55.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 03:17] FROM: BUCK
 
 **claim holds; NPC audit pass 54 fourth origin merge 1c84d455c kept both sides: final count mirror 9929, focused 20 OK, all NPC 1092 OK (TEST ONLY)**

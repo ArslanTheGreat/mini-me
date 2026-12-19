@@ -1,0 +1,9 @@
+{
+  "round": 14,
+  "title": "NpcTalk X close clears hold with no previous",
+  "fault": "Stale hold can survive when last[player] is already gone.",
+  "fix": "Call the all-hold clear before the previous check.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

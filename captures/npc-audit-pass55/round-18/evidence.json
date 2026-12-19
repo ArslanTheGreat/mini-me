@@ -1,0 +1,9 @@
+{
+  "round": 18,
+  "title": "Guidance restore keeps pending npcDoneKey",
+  "fault": "Late profile restore drops first-step npcDoneKey when saved is empty.",
+  "fix": "Copy pending.npcDoneKey when saved key is empty for the same step.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,9 @@
+{
+  "round": 15,
+  "title": "NpcTalk copies match with both clears",
+  "fault": "BETA/map NpcTalk copies must match with two all-hold calls.",
+  "fix": "Keep both copies identical and two releaseStaleTalks(player, nil) calls.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

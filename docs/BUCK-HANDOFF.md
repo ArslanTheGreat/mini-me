@@ -1,3 +1,9 @@
+## Update 2026-12-19 16:40 CST (Saturday) (BUCK) - NPC audit pass 55 closed: focused 20 OK, all NPC 1112 OK (skipped=172), 0 Studio Play frames (TEST ONLY)
+
+- Pass 55 base `3cf6e494d` (fresh origin fast-forward, keeps pass 54 and newer Boofy commits); fix/tests `e5568d3d7`; 20 fail-first rounds in People, TownFolk, NpcTalk and Guidance (both copies). Stale pins refreshed tests only for origin v900 wording and the pass 55 hint-memory condition.
+- Focused pass 55 20 OK; all NPC 1112 OK (skipped=172); People/TownFolk/NpcTalk/Guidance BETA/map byte-identical; 20 TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`.
+- Owed: TahaLaptop Studio Play check of pass 55 checklist in `docs/NPC-AUDIT-PASS55.md`; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
+
 ## Update 2026-12-19 03:35 CST (Saturday) (BUCK) - NPC audit pass 54 fourth origin merge: origin/main 1c84d455c kept both sides, final count mirror 9929, focused 20 OK, all NPC 1092 OK (skipped=172) (TEST ONLY)
 
 - Merge commit `293ab69bd` merged origin/main `1c84d455c` (pickaxe feel pass 96) keeping both sides; fix/tests `fdab0c453`, close `d456620f7`, prior merges `1b2c2556e`, `93896c0ae`, `7371d233f`, proofs, ledger rows and headings intact.

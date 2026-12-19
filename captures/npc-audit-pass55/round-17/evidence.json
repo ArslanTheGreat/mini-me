@@ -1,0 +1,9 @@
+{
+  "round": 17,
+  "title": "Guidance restore keeps pending talked",
+  "fault": "Late profile restore drops talked entries earned while loading.",
+  "fix": "Merge pending.talked into restored s.talked.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

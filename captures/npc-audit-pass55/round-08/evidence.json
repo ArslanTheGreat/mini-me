@@ -1,0 +1,9 @@
+{
+  "round": 8,
+  "title": "TownFolk drops near-zero end segment",
+  "fault": "A near-zero wrap segment can stick or hop at the loop end.",
+  "fix": "Remove dense end point when within 0.5 studs of loop start.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
