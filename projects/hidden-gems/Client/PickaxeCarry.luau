@@ -82,6 +82,9 @@ PickaxeCarry.SWING_BLEND_SECONDS = 0.20
 PickaxeCarry.HEAD_CLEAR_SIDE = 1.02
 PickaxeCarry.HEAD_CLEAR_UP = 1.15
 PickaxeCarry.CARRY_C1_X = 1.265
+-- Pickaxe feel pass 76: guard the pass 75 blend code at its extremes and hand swing weight back smoothly when a swing is cancelled.
+PickaxeCarry.FEEL_PASS_76 = 76
+PickaxeCarry.SHOULDER_WAKE_SECONDS = 0.12
 PickaxeCarry.CARRY_BODY_SIDE_MIN = -0.06
 PickaxeCarry.CARRY_GAIT_SIDE_CAP = 0.10
 PickaxeCarry.CARRY_CAMERA_BACK_MAX = 0.08
@@ -2386,10 +2389,14 @@ end
 -- Pickaxe feel pass 75: smoothly blend the state feel offsets into each other every frame so idle, walk,
 -- run, jump, land and windup never snap the pickaxe between head-up and head-down poses.
 local function blendPoseState(st, feel, step)
-	if type(feel) ~= "table" then
+	-- Pickaxe feel pass 76: a non-table state or feel must not be indexed by the blend.
+	if type(st) ~= "table" or type(feel) ~= "table" then
 		return feel
 	end
 	local stepClamped = if isFiniteNumber(step) and step > 0 then math.min(step, 0.1) else (1 / 60)
+	if type(PickaxeCarry.STATE_BLEND_SECONDS) ~= "number" and type(PickaxeCarry.STATE_BLEND_SECONDS) ~= "string" then
+		PickaxeCarry.STATE_BLEND_SECONDS = nil
+	end
 	local stateBlend = math.clamp(tonumber(PickaxeCarry.STATE_BLEND_SECONDS) or 0.12, 0.04, 0.4)
 	if not isFiniteNumber(stateBlend) then
 		stateBlend = 0.12
@@ -2399,8 +2406,10 @@ local function blendPoseState(st, feel, step)
 		blended[key] = value
 	end
 	local function smoothOffset(storeKey, value)
+		-- Pickaxe feel pass 76: a NaN or infinite state offset must read as zero, not poison the carry pose.
 		if not isFiniteNumber(value) then
-			return value
+			st[storeKey] = 0
+			return 0
 		end
 		st[storeKey] = smoothValue(st[storeKey], value, stepClamped, stateBlend)
 		return st[storeKey]
@@ -2552,9 +2561,15 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 	local passHeadWorld = passHead.Unit
 	-- Pickaxe feel pass 75: blend the state head terms into the head-up axis with a tight cap so walk, run,
 	-- jump and land never flip the head down; keep the axis above REST_HEAD_MIN_UP in torso space.
+	if type(PickaxeCarry.REST_HEAD_MIN_UP) ~= "number" and type(PickaxeCarry.REST_HEAD_MIN_UP) ~= "string" then
+		PickaxeCarry.REST_HEAD_MIN_UP = nil
+	end
 	local headMinUp = math.clamp(tonumber(PickaxeCarry.REST_HEAD_MIN_UP) or 0.86, 0.7, 0.98)
 	if not isFiniteNumber(headMinUp) then
 		headMinUp = 0.86
+	end
+	if type(PickaxeCarry.BLEND_HEAD_PERTURB) ~= "number" and type(PickaxeCarry.BLEND_HEAD_PERTURB) ~= "string" then
+		PickaxeCarry.BLEND_HEAD_PERTURB = nil
 	end
 	local headPerturb = math.clamp(tonumber(PickaxeCarry.BLEND_HEAD_PERTURB) or 0.05, 0, 0.08)
 	if not isFiniteNumber(headPerturb) then
@@ -2569,33 +2584,76 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 	else
 		headLocal = headLocal.Unit
 	end
+	-- Pickaxe feel pass 76: normalising a clamped Y can drop it back under the limit, so lift Y by the horizontal part.
+	local function headUpClamp(v, minUp)
+		local hx, hy, hz = v.X, v.Y, v.Z
+		if not isFiniteNumber(hx) or not isFiniteNumber(hy) or not isFiniteNumber(hz) then
+			return PickaxeCarry.REST_HEAD_UP
+		end
+		if hy < minUp then
+			local horizontal = math.sqrt(hx * hx + hz * hz)
+			if horizontal < 1e-4 then
+				return Vector3.new(0, 1, 0)
+			end
+			local yMin = minUp / math.sqrt(math.max(1e-6, 1 - minUp * minUp))
+			hy = math.max(hy, horizontal * yMin)
+		end
+		local out = Vector3.new(hx, hy, hz)
+		if out.Magnitude < 0.05 then
+			return PickaxeCarry.REST_HEAD_UP
+		end
+		return out.Unit
+	end
 	if headLocal.Y < headMinUp then
-		headLocal = Vector3.new(headLocal.X, headMinUp, headLocal.Z).Unit
+		headLocal = headUpClamp(headLocal, headMinUp)
 	end
 	-- Pickaxe feel pass 75: keep the pickaxe head clear of the cheek, shoulder and torso in every blend pose.
+	if type(PickaxeCarry.HEAD_CLEAR_SIDE) ~= "number" and type(PickaxeCarry.HEAD_CLEAR_SIDE) ~= "string" then
+		PickaxeCarry.HEAD_CLEAR_SIDE = nil
+	end
 	local clearHeadSide = math.clamp(tonumber(PickaxeCarry.HEAD_CLEAR_SIDE) or 1.02, 0.9, 1.4)
 	if not isFiniteNumber(clearHeadSide) then
 		clearHeadSide = 1.02
+	end
+	if type(PickaxeCarry.HEAD_CLEAR_UP) ~= "number" and type(PickaxeCarry.HEAD_CLEAR_UP) ~= "string" then
+		PickaxeCarry.HEAD_CLEAR_UP = nil
 	end
 	local clearHeadUp = math.clamp(tonumber(PickaxeCarry.HEAD_CLEAR_UP) or 1.15, 0.8, 1.6)
 	if not isFiniteNumber(clearHeadUp) then
 		clearHeadUp = 1.15
 	end
 	local gripLocal = grip - torsoPos
+	if type(PickaxeCarry.CARRY_C1_X) ~= "number" and type(PickaxeCarry.CARRY_C1_X) ~= "string" then
+		PickaxeCarry.CARRY_C1_X = nil
+	end
 	local c1X = tonumber(PickaxeCarry.CARRY_C1_X) or 1.265
-	if not isFiniteNumber(c1X) or c1X < 0.5 then
+	if not isFiniteNumber(c1X) then
 		c1X = 1.265
 	end
+	-- Pickaxe feel pass 76: cap the carry length so the clearance push cannot go tiny or huge on a bad value.
+	c1X = math.clamp(c1X, 0.5, 2.0)
 	local headEndLocal = gripLocal + headLocal * c1X
 	if headEndLocal.X < clearHeadSide then
 		headLocal = Vector3.new(headLocal.X + (clearHeadSide - headEndLocal.X) / c1X, headLocal.Y, headLocal.Z).Unit
 		headEndLocal = gripLocal + headLocal * c1X
 	end
-	if headEndLocal.Y < clearHeadUp then
-		headLocal = Vector3.new(headLocal.X, headLocal.Y + (clearHeadUp - headEndLocal.Y) / c1X, headLocal.Z).Unit
+	-- Pickaxe feel pass 76: the side push moves along the normal, so re-clamp head up after it.
+	if headLocal.Y < headMinUp then
+		headLocal = headUpClamp(headLocal, headMinUp)
+		headEndLocal = gripLocal + headLocal * c1X
 	end
-	if headLocal.Y < headMinUp or headLocal.Magnitude < 0.05 then
+	if headEndLocal.Y < clearHeadUp then
+		local pushed = Vector3.new(headLocal.X, headLocal.Y + (clearHeadUp - headEndLocal.Y) / c1X, headLocal.Z)
+		if pushed.Magnitude >= 0.05 then
+			headLocal = pushed.Unit
+		end
+	end
+	-- Pickaxe feel pass 76: a non-finite or low final head axis falls back to the known head-up vector.
+	local okFinalHead, finalHead = finiteVector3(headLocal)
+	if not okFinalHead or not finalHead or finalHead.Magnitude < 0.05 or finalHead.Y < headMinUp then
 		headLocal = PickaxeCarry.REST_HEAD_UP
+	else
+		headLocal = finalHead.Unit
 	end
 	passHeadWorld = torsoRot:VectorToWorldSpace(headLocal).Unit
 	local passGripWorld = torsoPos + torsoRot:VectorToWorldSpace(grip - torsoPos)
@@ -2608,7 +2666,8 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 		passTips = passTips.Unit
 	end
 	local passAcross = passTips:Cross(passButt).Unit
-	local passC1X = if finiteCFrame(carryC1) and isFiniteNumber(carryC1.Position.X) and math.abs(carryC1.Position.X) > 0.1 then carryC1.Position.X else 1.265
+	-- Pickaxe feel pass 76: a bad carry handle X must not stretch the head offset past the clearance range.
+	local passC1X = if finiteCFrame(carryC1) and isFiniteNumber(carryC1.Position.X) and math.abs(carryC1.Position.X) > 0.1 then math.clamp(carryC1.Position.X, 0.5, 2.0) else 1.265
 	handleCF = CFrame.fromMatrix(passGripWorld + passHeadWorld * passC1X, passButt, passAcross, passTips) * CFrame.Angles(math.rad(math.clamp(restTiltDeg, -15, 15)), math.rad(math.clamp(restYawDeg, -15, 15)), math.rad(math.clamp(restRollDeg, -15, 15))) * CFrame.Angles(0, 0, math.rad(math.clamp(restOutDeg, -10, 10)))
 	local c1 = if finiteCFrame(carryC1) then carryC1 else CFrame.new(1.265, 0, 0)
 	carryInTorso = handleCF * c1
@@ -2695,6 +2754,11 @@ local function carryShoulderC0(st, feel): CFrame?
 	-- Pickaxe feel pass 75: the shoulder grip target turns with the torso like carryBasis does, so the arm and handle agree at every facing.
 	local torsoRot = if finiteCFrame(st.torso.CFrame) then st.torso.CFrame.Rotation else CFrame.identity
 	grip = torsoPos + torsoRot:VectorToWorldSpace(grip - torsoPos)
+	-- Pickaxe feel pass 76: a bad torso rotation must not leave a non-finite grip target for the arm solve.
+	local okRotGrip, rotGrip = finiteVector3(grip)
+	if not okRotGrip or not rotGrip then
+		grip = torsoPos + gripBase + Vector3.new(shoulderSide + clearSide, lift - dip + clearLift, back - pull)
+	end
 	local shoulderPos = torsoPos + pivot
 	local d = grip - shoulderPos
 	if d.Magnitude < 0.05 then
@@ -3013,6 +3077,9 @@ function PickaxeCarry.step(dt)
 	else
 		st.weight = math.max(0, st.weight - rate)
 	end
+	if type(PickaxeCarry.SWING_BLEND_SECONDS) ~= "number" and type(PickaxeCarry.SWING_BLEND_SECONDS) ~= "string" then
+		PickaxeCarry.SWING_BLEND_SECONDS = nil
+	end
 	if swingingNow then
 		-- Pickaxe feel pass 75: blend the carry handle into the windup over SWING_BLEND_SECONDS instead of snapping to the hand rest pose.
 		local swingBlend = math.clamp(tonumber(PickaxeCarry.SWING_BLEND_SECONDS) or 0.20, 0.08, 0.4)
@@ -3020,6 +3087,14 @@ function PickaxeCarry.step(dt)
 			swingBlend = 0.20
 		end
 		st.weight = math.max(0, smoothValue(st.weight, 0, step, swingBlend))
+		st.wasSwinging = true
+	elseif st.wasSwinging == true then
+		-- Pickaxe feel pass 76: a cancelled swing (release click, stun, tool removed) hands weight straight back to the carry.
+		st.wasSwinging = false
+		st.weight = math.clamp(st.weight, 0, 1)
+	end
+	if not isFiniteNumber(st.weight) then
+		st.weight = 0
 	end
 	if target == 0 and not swingingNow then
 		-- Pass 38 round 11: a non-number, non-string OFF_BLEND_SECONDS must not be passed to tonumber.
@@ -3060,6 +3135,22 @@ function PickaxeCarry.step(dt)
 	end
 	local weight = st.weight
 	local eased = PickaxeCarry.easeWeight(weight)
+	-- Pickaxe feel pass 76: wake the shoulder carry over SHOULDER_WAKE_SECONDS after a swing so an early cancel cannot pop the arm.
+	if type(st.shoulderWake) ~= "number" or st.shoulderWake ~= st.shoulderWake or math.abs(st.shoulderWake) == math.huge then
+		st.shoulderWake = 0
+	end
+	if swingingNow then
+		st.shoulderWake = 0
+	else
+		if type(PickaxeCarry.SHOULDER_WAKE_SECONDS) ~= "number" and type(PickaxeCarry.SHOULDER_WAKE_SECONDS) ~= "string" then
+			PickaxeCarry.SHOULDER_WAKE_SECONDS = nil
+		end
+		local wakeSeconds = math.clamp(tonumber(PickaxeCarry.SHOULDER_WAKE_SECONDS) or 0.12, 0.04, 0.4)
+		if not isFiniteNumber(wakeSeconds) then
+			wakeSeconds = 0.12
+		end
+		st.shoulderWake = smoothValue(st.shoulderWake, 1, step, wakeSeconds)
+	end
 	if not finiteCFrame(st.arm.CFrame) or not finiteCFrame(st.torso.CFrame) or not finiteCFrame(joint.C1) then
 		restore(st)
 		return
@@ -3078,6 +3169,9 @@ function PickaxeCarry.step(dt)
 		local shoulderTarget = carryShoulderC0(st, feel)
 		if finiteCFrame(shoulderTarget) then
 			st.shoulder.C0 = st.shoulderBaseC0:Lerp(shoulderTarget, eased)
+			if isFiniteNumber(st.shoulderWake) and st.shoulderWake < 1 then
+				st.shoulder.C0 = st.shoulderBaseC0:Lerp(st.shoulder.C0, math.clamp(st.shoulderWake, 0, 1))
+			end
 		else
 			st.shoulder.C0 = st.shoulderBaseC0
 		end
@@ -3415,6 +3509,7 @@ print("[Carry] feel pass 72 ready: idle shoulder rest sits behind shoulder with 
 print("[Carry] feel pass 73 ready: idle rest clear side, lift and outward roll; gait body and camera caps; head swing cap")
 print("[Carry] feel pass 74 ready: idle rest matches the head-up hit pose in torso space, stray RightGrip cleared, shoulder and arm C0 stay locked on C0")
 print("[Carry] feel pass 75 ready: idle, walk, run, jump, land and windup blend head-up over the shoulder with capped state offsets, head clear of cheek, shoulder and torso, torso-space shoulder grip, smooth swing blend")
+print("[Carry] feel pass 76 ready: pass 75 blend guarded at state, axis, clearance and grip extremes, early swing cancel hands weight and shoulder wake back smoothly")
 
 return PickaxeCarry
 

@@ -1108,6 +1108,10 @@ local function slash(at: Vector3, colour: Color3)
 	state.nextSlash = math.floor(rawNext)
 	state.nextSlash = state.nextSlash % #made.slash + 1
 	local slot = made.slash[state.nextSlash]
+	-- Pickaxe feel pass 76: a corrupted slot token must not error the next rapid swing.
+	if type(slot.token) ~= "number" or slot.token ~= slot.token or math.abs(slot.token) == math.huge then
+		slot.token = 0
+	end
 	slot.token += 1
 	local token = slot.token
 	for _, tween in ipairs(slot.tweens) do
@@ -1488,6 +1492,12 @@ local function slash(at: Vector3, colour: Color3)
 			startFade()
 		end
 	end
+	-- Pickaxe feel pass 76: a bad total life falls back to the arc life plus pad before cleanup.
+	local totalLife = seconds + maxDelay + cleanupPad
+	if not isFiniteNumber(totalLife) or totalLife <= 0 then
+		maxDelay = 0
+		cleanupPad = 0.05
+	end
 	task.delay(seconds + maxDelay + cleanupPad, function()
 		if slot.token == token then
 			for _, arc in ipairs(slot.parts) do
@@ -1799,6 +1809,10 @@ local function impactFrameFlash()
 	-- Pickaxe feel pass 75: the white hit bar runs its own full fade instead of being cut off when the short frame ends.
 	if barTween then
 		local barPad = math.clamp(finiteNumber(CONFIG.impactBarCleanupPad, 0.03), 0, 0.1)
+		-- Pickaxe feel pass 76: a bad bar time must not schedule a NaN cleanup when the bar fades.
+		if not isFiniteNumber(barCleanupSeconds) or barCleanupSeconds <= 0 then
+			barCleanupSeconds = 0
+		end
 		task.delay(barCleanupSeconds + barPad, function()
 			if state.impactToken ~= token or state.barTween ~= barTween then
 				return
@@ -3878,6 +3892,11 @@ local function releaseTool()
 	if state.barTween then
 		state.barTween:Cancel()
 		state.barTween = nil
+	end
+	-- Pickaxe feel pass 76: removing the tool mid-fade also cancels the frame tween so the flash cannot keep running.
+	if state.frameTween then
+		state.frameTween:Cancel()
+		state.frameTween = nil
 	end
 	state.nextSlash = 0
 	state.swingSlashDone = false
