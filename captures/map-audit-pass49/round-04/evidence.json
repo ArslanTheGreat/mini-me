@@ -1,0 +1,15 @@
+{
+  "pass": 49,
+  "round": 4,
+  "map_file": "projects/hidden-gems-beta/src/server/ServerGuard.luau",
+  "map_copy": "projects/hidden-gems/Server/ServerGuard.luau",
+  "function": "fixSpawns()",
+  "fault": "With no good village spawn the guard left no floor, so a join could land at 0,0,0.",
+  "fix": "Build a measured HG_SpawnFloor at VILLAGE_SPAWN when no village spawn exists.",
+  "test": "scripts/test/test_map_pass49_round04.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "ec55ee5bc",
+  "studio_play_frames": 0,
+  "test_only": true
+}

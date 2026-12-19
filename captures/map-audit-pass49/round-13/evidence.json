@@ -1,0 +1,15 @@
+{
+  "pass": 49,
+  "round": 13,
+  "map_file": "projects/hidden-gems-beta/src/server/ServerGuard.luau",
+  "map_copy": "projects/hidden-gems/Server/ServerGuard.luau",
+  "function": "Guard.start()",
+  "fault": "Spawn parts built after PlayerAdded stayed at the old height for that join.",
+  "fix": "Run fixSpawns again one second after a player joins.",
+  "test": "scripts/test/test_map_pass49_round13.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "ec55ee5bc",
+  "studio_play_frames": 0,
+  "test_only": true
+}
