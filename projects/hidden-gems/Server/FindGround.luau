@@ -69,7 +69,7 @@ function Ground.start()
 		step.CanQuery = false
 		step.CanTouch = false
 		step.Size = Vector3.new(7.5, 1.4, 7.5)
-		step.CFrame = CFrame.new(p.X, p.Y - 0.5, p.Z)
+		step.CFrame = CFrame.new(p.X, p.Y - 0.7, p.Z)
 		step.Color = (i % 2 == 0) and Color3.fromRGB(74, 70, 66) or Color3.fromRGB(88, 82, 76)
 		step.Material = M.Slate
 		step.Parent = folder
@@ -83,7 +83,7 @@ function Ground.start()
 			lip.CanQuery = false
 			lip.CanTouch = false
 			lip.Size = Vector3.new(0.9, 1.0, 7.2)
-			lip.CFrame = CFrame.new(p.X + sx * 3.9, p.Y - 0.3, p.Z)
+			lip.CFrame = CFrame.new(p.X + sx * 3.9, p.Y - 0.5, p.Z)
 			lip.Color = Color3.fromRGB(66, 62, 58)
 			lip.Material = M.Slate
 			lip.Parent = folder

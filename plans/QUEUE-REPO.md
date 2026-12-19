@@ -1,3 +1,11 @@
+## Update 2026-12-19 01:36 CST (BUCK) - card audit pass 55 merged origin 85a3cb4d9 keeping both sides: final count mirror 9729, focused 20 OK, 0 Play frames
+
+Merge `62b96024e` kept card audit pass 55 and origin map audit pass 54, NPC audit pass 52 and pickaxe feel pass 92. Final count mirror 9729 (9669 before merge + origin tests); merged tree focused pass 55 `Ran 20 tests OK`, card suite `Ran 1238 tests OK (skipped=34)`, count mirror tests OK, proof ledger clean, `QUEUE OK`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Owed: TahaLaptop Studio Play check of pass 55 items 1-5 in `docs/CARD-AUDIT-PASS55.md` plus mine spots and read-only HUD range question.
+
+## 2026-12-19 01:30 CST - card audit pass 55 closed (TEST ONLY)
+
+- Card audit pass 55 landed on main `24eb0380c` base with fix/tests `d59e43b3f`: 20 fresh fail-first find plinth, ground slab, crest glow and find builder rounds; focused 20 OK; card suite 1238 OK (skipped=34); count mirror 9669 before origin merge; proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/card-audit-pass55/, doc CARD-AUDIT-PASS55.md; BETA/map GirlCards, FindTruth and FindGround pairs byte-identical.
+- Fixes: ground slab 8 -> 2.8 studs with top flush at pos.y, clearing PortalPillar at Pippa/Tove and neighbour overlap; crest glow 7 -> 14.204 so floor radius is 14; named plinth/crest/label offsets; FindTruth flush 2.8 step, light 14.204, CanTouch false and started guard; FindGround flush step/lips. Owed: TahaLaptop Studio Play check of pass 55 items 1-5; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
 ## 2026-12-19 01:16 CST (Saturday) - NPC audit pass 52 final origin merge (TEST ONLY)
 
 - Origin/main `24eb0380c` (map audit pass 53 and card audit pass 54) kept both sides in `453041fcf`; final count mirror 9669 (9649 from origin plus 20 pass 52 tests); after merge focused 20 OK, all NPC 1052 OK (skipped=172), map pass 52 wait pins 5 OK, proof ledger clean, QUEUE OK, heading tests 13 OK; fix/tests `5457c4811`, proofs `1211fa2ea`; TahaLaptop Studio Play checklist owed.

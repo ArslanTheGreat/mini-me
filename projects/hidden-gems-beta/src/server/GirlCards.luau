@@ -17,6 +17,16 @@ local BOND_MAX = 100
 local PARTY_MAX = 3
 local STARTER = "mica"
 local MEET_RADIUS = 14
+-- Pass 55: the find plinth, ground slab, crest and glow all read these from the real floor base.
+local FIND_PLINTH_SIZE = 2.6
+local FIND_PLINTH_LIFT = 0.2
+local FIND_PLINTH_HEIGHT = 0.4
+local FIND_GROUND_SIZE = 2.8
+local FIND_GROUND_LIFT = 0.7
+local FIND_GROUND_HEIGHT = 1.4
+local FIND_CREST_LIFT = 2.4
+local FIND_LABEL_LIFT = 3.4
+local FIND_LIGHT_RANGE = math.sqrt(MEET_RADIUS * MEET_RADIUS + FIND_CREST_LIFT * FIND_CREST_LIFT)
 
 local state = {} -- player -> { met, bond, party, mode, revealed }
 
@@ -413,10 +423,10 @@ local function makeFind(g, pos)
 	plinth.CanCollide = false
 	plinth.CanQuery = true
 	plinth.CanTouch = false
-	plinth.Size = Vector3.new(2.6, 0.4, 2.6)
+	plinth.Size = Vector3.new(FIND_PLINTH_SIZE, FIND_PLINTH_HEIGHT, FIND_PLINTH_SIZE)
 	plinth.Color = Color3.fromRGB(132, 126, 116)
 	plinth.Material = Enum.Material.Slate
-	plinth.CFrame = CFrame.new(pos + Vector3.new(0, 0.2, 0))
+	plinth.CFrame = CFrame.new(pos + Vector3.new(0, FIND_PLINTH_LIFT, 0))
 	plinth.CanCollide = true
 	plinth.Parent = workspace
 
@@ -427,8 +437,8 @@ local function makeFind(g, pos)
 	ground.CanCollide = true
 	ground.CanQuery = true
 	ground.CanTouch = false
-	ground.Size = Vector3.new(8, 1.4, 8)
-	ground.CFrame = CFrame.new(pos + Vector3.new(0, -0.6, 0))
+	ground.Size = Vector3.new(FIND_GROUND_SIZE, FIND_GROUND_HEIGHT, FIND_GROUND_SIZE)
+	ground.CFrame = CFrame.new(pos + Vector3.new(0, -FIND_GROUND_LIFT, 0))
 	ground.Color = Color3.fromRGB(74, 70, 66)
 	ground.Material = Enum.Material.Slate
 	ground.Parent = workspace
@@ -441,19 +451,19 @@ local function makeFind(g, pos)
 	gem.Size = Vector3.new(0.55, 0.55, 0.55)
 	gem.Color = g.familyColour
 	gem.Material = Enum.Material.Glass
-	gem.CFrame = CFrame.new(pos + Vector3.new(0, 2.4, 0)) * CFrame.Angles(0, math.rad(45), math.rad(45))
+	gem.CFrame = CFrame.new(pos + Vector3.new(0, FIND_CREST_LIFT, 0)) * CFrame.Angles(0, math.rad(45), math.rad(45))
 	gem.Parent = workspace
 
 	local light = Instance.new("PointLight")
 	light.Color = g.familyColour
 	light.Brightness = 0.7
-	light.Range = 7
+	light.Range = FIND_LIGHT_RANGE
 	light.Parent = gem
 
 	local billboard = Instance.new("BillboardGui")
 	billboard.Name = "Find label"
 	billboard.Size = UDim2.fromScale(5, 1.4)
-	billboard.StudsOffset = Vector3.new(0, 3.4, 0)
+	billboard.StudsOffset = Vector3.new(0, FIND_LABEL_LIFT, 0)
 	billboard.MaxDistance = 60
 	billboard.LightInfluence = 0
 	billboard.Adornee = gem
