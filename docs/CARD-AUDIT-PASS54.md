@@ -1,6 +1,6 @@
 # Card audit pass 54 - 20 fresh fail-first find spot map alignment, reachability and crowding rounds (TEST ONLY)
 
-Pass 54 follows card audit pass 53 (`68d1e87dd`) and keeps earlier passes intact. Main was checked at `68d1e87dd`; no pass 54 artifacts existed. Twenty fresh fail-first rounds check all 43 find spots in `Roster.placed()` against the real map data and map module bounds: zone bounds and floor heights, solid props, reachable ground within the 14-stud meet radius, duplicate or crowded spots, overlap with Claim pads, TravelDoors and the Cutting bench, BETA/map mirror zone bases, and the mine spot data. Fix/tests commit `99d2eba96`; close-out commit follows. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+Pass 54 follows card audit pass 53 (`68d1e87dd`) and keeps earlier passes intact. Main was checked at `68d1e87dd`; no pass 54 artifacts existed. Twenty fresh fail-first rounds check all 43 find spots in `Roster.placed()` against the real map data and map module bounds: zone bounds and floor heights, solid props, reachable ground within the 14-stud meet radius, duplicate or crowded spots, overlap with Claim pads, TravelDoors and the Cutting bench, BETA/map mirror zone bases, and the mine spot data. Fix/tests commit `99d2eba96`; close-out commit `73c9b7138`; origin/main `eb0034655` merged keeping both sides in `d45b6b367`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
 ## Faults found and fixed
 
@@ -26,10 +26,11 @@ Pass 54 follows card audit pass 53 (`68d1e87dd`) and keeps earlier passes intact
 - Clean base `68d1e87dd`: `Ran 20 tests in 0.123s` `FAILED (failures=20)` (`captures/card-audit-pass54/fail-first.log`).
 - Focused pass 54 after fix: `Ran 20 tests in 1.013s` `OK` (`captures/card-audit-pass54/focused.log`).
 - Card suite after fix: `Ran 1218 tests in 1.431s` `OK (skipped=34)` (`captures/card-audit-pass54/card-suite.log`).
-- Count mirror: `9549` Python tests before origin merge (9529 before pass 54 + 20 new).
+- Count mirror: `9549` Python tests before origin merge (9529 before pass 54 + 20 new); `9629` Python tests final on the merged tree after origin/main `eb0034655` kept both sides in `d45b6b367`. Focused 20 OK and card suite 1218 OK (skipped=34) reconfirmed on the merged tree.
 - `python3 scripts/proof_ledger.py --check`: clean after rows added.
 - `python3 scripts/queue_check.py`: `QUEUE OK`.
 - Heading via `scripts/post_heading.py`, UTC timestamp changed to Central-time `FROM: BUCK` on `BOARD-BUFFY.md`; heading and count tests pass.
+- Origin/main `eb0034655` merged keeping both sides in `d45b6b367`; final count mirror `9629` on merged tree; focused 20 OK and card suite 1218 OK (skipped=34) on merged tree; proof ledger clean and `QUEUE OK`.
 - BETA and map `Roster.luau` zone bases identical; both copies compared.
 - 0 Studio Play frames, no Studio writes, no save, no publish; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, `Tools.luau`, movement, mine and card art untouched.
 
