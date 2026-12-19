@@ -11,6 +11,7 @@ All 20 rounds are source and focused-test proof only. No Studio Play bridge or P
 - Failing first: `fail-first.log` (`Ran 20 tests in 0.005s`, `FAILED (failures=20)`).
 - Focused pass 55: `focused.log` (`Ran 20 tests in 0.002s`, `OK`).
 - Refreshed pins: `pins-refreshed.log` (`Ran 6 tests in 0.016s`, `OK`).
-- Own-lane pins: `own-lane.log` (`Ran 180 tests in 0.027s`, `OK`).
-- Map suite: `map-suite.log` (`Ran 1841 tests in 0.822s`, `FAILED (failures=66, skipped=825)`, 0 errors); all 66 are prior outside-lane failures, listed in `docs/MAP-AUDIT-PASS55.md`.
+- Origin merge `da1f9688a` (origin `9059e9218`, card audit pass 55 and pickaxe feel pass 93) kept both sides; final count mirror 9769 (origin 9749 + 20); post-merge focused 20 OK and refreshed pins 6 OK.
+- Own-lane pins after merge: `own-lane.log` (`Ran 180 tests in 0.025s`, `OK`).
+- Map suite after merge: `map-suite.log` (`Ran 1841 tests in 0.895s`, `FAILED (failures=66, skipped=825)`, 0 errors); all 66 are prior outside-lane failures, listed in `docs/MAP-AUDIT-PASS55.md`.
 - Fix/tests commit `9d8caa054`; doc `docs/MAP-AUDIT-PASS55.md`; 20 `map pass 55` TEST ONLY ledger rows; proof rounds `round-01` to `round-20` each with `report.md`, `evidence.json` and `checks.log`.

@@ -51,8 +51,9 @@ All rounds are TEST ONLY with **0 Studio Play frames**: no Studio Play bridge or
 - Failing first: `Ran 20 tests in 0.005s FAILED (failures=20)` (`captures/map-audit-pass55/fail-first.log`).
 - Focused pass 55: `Ran 20 tests in 0.002s OK` (`focused.log`); Hoverboard BETA/map pair byte-identical (`cmp` OK); Ride and RideClient map-only.
 - Refreshed stale pins: `Ran 6 tests in 0.016s OK` (`pins-refreshed.log`).
-- Own-lane pins: `test_map_pass41*` to `test_map_pass49*` -> `Ran 180 tests in 0.027s OK` (`own-lane.log`).
-- Map suite: `python3 -m unittest discover -s scripts/test -p 'test_map_*.py'` -> `Ran 1841 tests in 0.822s FAILED (failures=66, skipped=825)` with **0 errors** (`map-suite.log`); the 66 remaining failures are prior outside-lane pins, listed below. No pass 42-55 or edited-module test failed.
+- Origin merge `da1f9688a` (origin `9059e9218`: card audit pass 55 and pickaxe feel pass 93) kept both sides; final count mirror 9769 (origin 9749 + 20). Post-merge focused pass 55 `Ran 20 tests in 0.002s OK`; refreshed pins `Ran 6 tests in 0.016s OK`.
+- Own-lane pins: `test_map_pass41*` to `test_map_pass49*` -> `Ran 180 tests in 0.025s OK` (`own-lane.log`).
+- Map suite after merge: `python3 -m unittest discover -s scripts/test -p 'test_map_*.py'` -> `Ran 1841 tests in 0.895s FAILED (failures=66, skipped=825)` with **0 errors** (`map-suite.log`); the 66 remaining failures are prior outside-lane pins, listed below. No pass 42-55 or edited-module test failed.
 - Fix/tests commit `9d8caa054`; proof `captures/map-audit-pass55/round-01..20/` (`report.md`, `evidence.json`, `checks.log`) and `README.md`; 20 `map pass 55` TEST ONLY ledger rows.
 
 ## Remaining map-suite failures (66, all prior outside-lane)
