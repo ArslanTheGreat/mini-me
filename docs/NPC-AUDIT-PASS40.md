@@ -4,7 +4,7 @@
 `SAVE-LOCK.md` read only, never edited. Pass 40 keeps R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15, no Boofy read-only file edit and no other lane edit.
 Pass 27 to 39 guards and the NPC Play fault fixes (`0a85ff126`) remain intact. No townsperson outfit was changed to uniform black; that decision stays with the owner.
 
-Pass 39 was closed on main at `e95035b16`. Origin/main had moved to `42d37a232` (pickaxe feel pass 72 and Lost Meridian round 18) with no NPC pass 40 artifacts, so pass 40 was free. Origin/main `42d37a232` was merged keeping both sides in `cd8d46946`; count mirror synced to 8510. Fix and test commit `0c5bb4f5f`. Origin/main moved again to `582196af9` (SAVE-LOCK take by Buffy round 19) during close-out and was merged keeping both sides in `524e5e95b`; origin round 19 lock entries stay intact.
+Pass 39 was closed on main at `e95035b16`. Origin/main had moved to `42d37a232` (pickaxe feel pass 72 and Lost Meridian round 18) with no NPC pass 40 artifacts, so pass 40 was free. Origin/main `42d37a232` was merged keeping both sides in `cd8d46946`; count mirror synced to 8523. Fix and test commit `0c5bb4f5f`. Origin/main moved again to `582196af9` (SAVE-LOCK take by Buffy round 19) during close-out and was merged keeping both sides in `524e5e95b`; origin round 19 lock entries stay intact. Origin/main moved again to `e60d7cbd1` (card redesign pass 41 close-out) during close-out and was merged keeping both sides in `5b5219003`; origin card pass 41 entries stay intact.
 
 ## What pass 40 adds
 
