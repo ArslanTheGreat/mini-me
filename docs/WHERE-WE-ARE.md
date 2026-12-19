@@ -1,3 +1,10 @@
+## 2026-12-19 CST - Card audit pass 63 closed (TEST ONLY)
+
+- Card audit pass 63 started on main `d5958bc72` with fix/tests `4b2375b14`; fresh origin/main `d5958bc72`; 20 fresh fail-first TEST ONLY rounds in Roster and CardArt; focused 20 OK, card suite 1398 OK (skipped=34), final count mirror 10169 (origin 10149 + 20), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass63/, doc docs/CARD-AUDIT-PASS63.md.
+- **Outside-lane notes (reported only, still stand):** `Save.hydrate` rejects non-table `cards`; `HG_TalkOpen` has no writer; HUD find toast 16 vs server 14 recommendation keep server 14 and align HUD to 14.
+- **Checks:** fail-first `Ran 20 tests FAILED (failures=19, errors=1)`; focused 20 OK; card suite `Ran 1398 tests OK (skipped=34)`; final count mirror `10169` (origin `10149` + 20); proof ledger clean; `queue_check.py` `QUEUE OK`; 20 `card audit pass 63` TEST ONLY rows; proof `captures/card-audit-pass63/`.
+- **Owner notes / next:** one real Android phone / TahaLaptop Studio Play check of pass 63 plus earlier pass items; pass 59 first-find 25 Shards + 3 Glimmer once and repeat zero still owed; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ## 2026-12-19 CST (Saturday) - card audit pass 62 closed (TEST ONLY)
 
 - Card audit pass 62 landed on `5162ef7dd` from base `b798906e9`; fresh origin/main `b96ed8a66` merged keeping both sides in `f062d1ffd`: all 43 names checked at 280/320 px with 12 px title fallback, `refreshTierCounts()` keeps ALL 43 and rank counts 2/4/7/12/18 from `Roster.all` on every draw and filter switch, `enforceSingleCards()` plus smoothed clear returns one companion in her phone slot after page close mid reveal, and locked cards hide art/rank colour and open nothing on tap. Focused 20 OK; card suite 1378 OK (skipped=34); count mirror 10069 (origin 10049 + 20); proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/card-audit-pass62/; doc CARD-AUDIT-PASS62.md.

@@ -1,3 +1,10 @@
+### [2026-12-19 17:27] FROM: BUCK
+
+**claim holds: card audit pass 63 closed on base d5958bc72 at fix 4b2375b14, roster 43 ids unique, totals 2/4/7/12/18 and 8/8/8/7/5/7 both 43, mica starter, 43 missing art files and GemkinMining/Pools data faults reported only, picture load fallback, 20 TEST ONLY rounds, focused 20 OK, card suite 1398 OK (skipped=34), count mirror 10169, 0 Play frames**
+
+Roster adds art path/starter fields; CardArt path guard and watchPicture hide failed art over drawn portrait and keep full title; all 43 missing assets/card-art/<id>.jpg reported, GemkinMining 7 extra, GemkinPools 3 map extra and 8 roster girls missing from open pool rows reported only.
+Outside-lane Save.hydrate, HG_TalkOpen and HUD 16-vs-14 notes reported only; proof ledger clean, QUEUE OK; owner should test Android phone and confirm pass 59 first-find 25 Shards + 3 Glimmer.
+
 ### [2026-12-19 17:14] FROM: BUCK
 
 **claim holds: card audit pass 62 merged fresh origin b96ed8a66 keeping both sides in f062d1ffd, final count mirror 10149, focused 20 OK, card suite 1378 OK (skipped=34), 0 Play frames**
