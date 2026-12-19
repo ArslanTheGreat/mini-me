@@ -857,3 +857,25 @@ swing frames, VFX timings or sound values.
   flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0 edge
   need model/texture or tier-look work in their own lanes. No new claim or URL is added; pass 70
   is repo-side `TEST ONLY`, 0 Studio Play frames. Live Play look is still owed on TahaLaptop.
+
+## Pass 71 fit notes (19 Dec 2026)
+
+- **Pass 70 watch items answered.** The break spark shower could still look messy or orange or
+  outstay a fast swing, so pass 71 caps `breakSparkReachMax = 0.35`,
+  `breakSparkWhiteMax = 0.12`, `breakSparkHotMax = 0.12` and `breakSparkLifeMax = 0.45`. The
+  span floor now applies only from stage 2 (`slashSpanFloorStage = 2`), total stagger is capped
+  at `slashBreakStaggerCeil = 0.016`, and stage 3 break body caps are held at
+  `slashBreakCenterStage = 0.09` and `slashBreakThickStage = 0.12`.
+- **Next visible win: stage 2 and 3 swing-start slash read too close to stage 1.** Pass 54 moved
+  the swing-start slash to its swing side (0.28) for stage 2/3, but the offset, lift and forward
+  start stayed fixed. Pass 71 adds `swingSlashSideStage = 0.04`, `swingSlashSideCap = 0.38`,
+  `swingSlashLiftStage = 0.03` and `swingSlashForwardStage = 0.04` in `pickaxeHeadPoint`, so
+  stage 2/3 starts sit further to their side (0.32), higher (0.13) and forward (0.22). Stage 1
+  and normal hits are identical to pass 70.
+- **Pass 67-70 watch items still hold.** Chip stays a small pitched flake and clears before hit
+  two; Ball restores for the weak spot; follow joins stay capped; glint, stage light and dark
+  hint caps stay; breaking arc and spark row stay under caps.
+- **What is still content, not effect code.** Shared CC0 silhouette across all eight tiers,
+  flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0 edge
+  need model/texture or tier-look work in their own lanes. No new claim or URL is added; pass 71
+  is repo-side `TEST ONLY`, 0 Studio Play frames. Live Play look is still owed on TahaLaptop.

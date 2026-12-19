@@ -815,6 +815,105 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 71 feel and look pass (19 Dec 2026)
+
+Pass 71 answers the pass 70 watch items and adds one visible win: the swing-start slash at
+stage 2 and 3 now starts further to its swing side, a little higher and a little further
+forward, so each diagonal hit reads wider. It also caps spark reach, white, heat and life, adds
+a total stagger ceil, applies the span floor only from stage 2 and holds stage 3 breaking arc
+body caps a touch tighter. Changes are in byte-identical BETA and map copies of
+`PickaxeJuice.luau` and `PickaxeJuiceClient.luau` (`PickaxeCarry.luau` unchanged from merged
+main). Keeps the known-good base hold, v794-base carry build and arm-follow fix, R6 only, joint
+`C0` only, no `Right Shoulder.Transform`, no R15, no movement changes. TEST ONLY, 0 Studio Play
+frames, no save, no publish.
+
+### Base check first (known-good v794-base carry build and pre-feel movement)
+
+- `scripts/test/test_pickaxe_feel_pass71_base.py` runs first and passes (`Ran 3 tests`, `OK`):
+  six `baseline/pickaxe-v794` script hashes unchanged and `PickaxeCarry` still absent from v794
+  as its README says; pre-feel movement files match `2e66876ad` hashes; protected `Pickaxe.luau`
+  unchanged (`153f021c...`, 18367 bytes, BETA=map); arm-follow fix `2d14acdb3` intact; hold
+  constants and 20-frame/contact-7/three-swing clip unchanged; BETA and map copies byte-identical.
+- Focused pre-feel movement tests `test_move_pose`, `test_move_stride`, `test_move_pose_runner`,
+  `test_locomotion_owner` with the pass 71 base -> `Ran 65 tests`, `OK`. Ran on merged origin
+  `269e38bd9` (already up to date).
+
+### Pass 70 watch items answered (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+- `slashSpanFloorStage = 2`: sets `spanFloor = 0` when `stage < 2` before the span floor max,
+  so stage 1 arcs keep their own width and only stage 2/3 use the 0.94 floor.
+- `slashBreakStaggerCeil = 0.016`: caps total `stagger` with `math.min` after the breakStagger
+  add, so the breaking arc always stays snappy (default 0.012 + 0.004 = 0.016).
+- `breakSparkReachMax = 0.35`: caps `breakSparkReach` after `breakSparkReach` (0.30), so the
+  shower never looks messy.
+- `breakSparkWhiteMax = 0.12`: caps `breakSparkWhite` after `breakSparkWhite` (0.08), so the
+  spark core never blows out.
+- `breakSparkHotMax = 0.12`: caps `breakSparkHot` after `breakSparkHot` (0.10), so the shower
+  never turns orange.
+- `breakSparkLifeMax = 0.45`: caps total spark `seconds` after the breakSparkLife multiply
+  (0.38 * 1.12 = 0.426 s), so sparks always fade before a fast next swing.
+- `slashBreakCenterStage = 0.09` and `slashBreakThickStage = 0.12`: when `stage >= 3`, hold the
+  breaking centre fill and thick boost under these caps after the pass 70 caps, so the stage 3
+  break arc stays clean.
+
+### Stage 2/3 swing-start slash shifts with the diagonal (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+In `pickaxeHeadPoint`; stage 1 and normal hits are identical to pass 70. No new part or tween.
+
+- `swingSlashSideStage = 0.04`: adds 0.04 to `swingSide` when stage >= 2, so stage 2 left and
+  stage 3 right starts sit further to their swing side.
+- `swingSlashSideCap = 0.38`: caps total `swingSide` with `math.min` after the stage shift, so
+  the start slash stays in the swing lane (default 0.28 + 0.04 = 0.32; stage 1 stays 0.28).
+- `swingSlashLiftStage = 0.03`: adds 0.03 to `swingLift` when stage >= 2 (0.10 to 0.13), so
+  later starts sit a touch higher.
+- `swingSlashForwardStage = 0.04`: adds 0.04 to `swingForward` when stage >= 2 (0.18 to 0.22),
+  so later starts sit a touch closer to the target.
+
+New print: `[Juice] feel pass 71 ready: spark reach, white, hot and life are capped, span floor
+starts at stage 2, stage 3 arc body caps tighter, and stage 2/3 swing-start slash shifts to the
+swing side`.
+
+### Captures and look check (`captures/pickaxe-feel-pass71/`)
+
+- One proof frame per change: `frames/r01-span-floor-stage/` .. `frames/r12-break-thick-stage/`,
+  each with `frame.svg` and `note.md` (what to look for plus looks right or off); `NOTES.md`
+  lists all 12. `look-check.svg` and `LOOK-CHECK.md` check each change against
+  `docs/PICKAXE-SHAPE.md`, the pass 70 watch items and the stage 2/3 swing-start slash shift.
+- Still flagged weird (model/content, not fixed by effect scripts): all eight tiers share one
+  CC0 silhouette (Option A copies of `starter`; Option C re-exports needed); obsidian and
+  uranium use `flat = true` and remove cloned `SurfaceAppearance`; CC0 mesh thin from the edge
+  (0.285 studs fitted).
+- New watch items: stage 2/3 swing-start slashes sit clearly to the swing side, higher and
+  forward without looking detached from the body; 0.38 side cap keeps them in the swing lane;
+  stage 3 break arc stays clean; spark caps keep the break shower warm and tidy and clear
+  before the next fast swing. Frames are source-based SVG mockups, not live Studio Play
+  screenshots; live look is owed on TahaLaptop. BETA map mine, seams, mine lighting, mine mouth
+  and seam colours not touched.
+
+### Tests run for pass 71 (repo side, TEST ONLY)
+
+- Failing-first on the 12 new pass 71 tests before the patch:
+  `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass71_round*.py'` ->
+  `Ran 12 tests`, `FAILED (failures=12)`.
+- After fix: `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass71_*.py'`
+  -> `Ran 15 tests`, `OK` (base + 12).
+- Focused pickaxe suite `python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -q`:
+  `Ran 1761 tests`, `OK (skipped=211)`.
+- Pre-feel movement tests with the pass 71 base: `Ran 65 tests`, `OK`.
+- `cmp` shows three BETA/map pairs byte-identical; 13 `pickaxe feel pass 71` `TEST ONLY` ledger
+  rows; one Central-time `FROM: BUCK` heading on `BOARD-BUFFY.md`; logs and frames under
+  `captures/pickaxe-feel-pass71/`. Luau binary was not on this VM, so no analyzer run.
+
+### Play check for pass 71 by eye (owed on TahaLaptop)
+
+1. Swing through stages 1, 2 and 3: check stage 2 and 3 swing-start slashes sit clearly to
+   their swing side, a little higher and forward, without looking detached from the body.
+2. Break a seam on stage 3: check the arc body and centre stay clean and snappy.
+3. Break a seam fast: check the spark shower stays warm and tidy, not orange, and sparks fade
+   before the next fast swing.
+4. Hit a seam once: check the chip is still a small pitched flake and clears before hit two.
+5. Re-check pass 64-70 watch items and the carried-forward content flags.
+
 ## Pass 70 feel and look pass (19 Dec 2026)
 
 Pass 70 answers the pass 69 watch items and adds one visible win: the breaking blow now throws a
