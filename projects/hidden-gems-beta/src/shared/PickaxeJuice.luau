@@ -337,6 +337,19 @@ PickaxeJuice.CONFIG = {
 	slashBreakTailThin = 0.06,
 	slashBreakCrest = 0.04,
 	slashBreakStagger = 0.004,
+	-- Pickaxe feel pass 70: caps for break joins, span floor, thick/centre/stagger, and breaking blow spark shower.
+	slashBreakFollow = 0.015,
+	slashBreakTailFollow = 0.01,
+	slashSpanFloor = 0.94,
+	slashBreakThickMax = 0.14,
+	slashBreakCenterMax = 0.10,
+	slashBreakStaggerMax = 0.005,
+	breakSparkUp = 0.12,
+	breakSparkReach = 0.30,
+	breakSparkSize = 0.12,
+	breakSparkHot = 0.10,
+	breakSparkWhite = 0.08,
+	breakSparkLife = 0.12,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the

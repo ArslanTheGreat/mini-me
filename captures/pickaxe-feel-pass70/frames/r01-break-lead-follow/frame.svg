@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R01 breaking blow adds a little lead follow so the wider tip stays joined</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG slashBreakFollow 0.015; slash adds 0.015 to leadFollow when breaking and leadFollow > 0, before slashFollowMax cap 0.04.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 69 - break lead 0.09, follow 0.03</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <ellipse cx="117.9" cy="150.0" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="125.9" cy="158.8" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="137.1" cy="165.5" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="150.4" cy="169.6" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="165.0" cy="171.0" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="179.6" cy="169.6" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="192.9" cy="165.5" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="208.6" cy="162.8" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="228.4" cy="157.6" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <text x="30" y="164" fill="#ef7b7b" font-size="12">tip reaches further than next segment follows</text>
+      <text x="12" y="218" fill="#9aa4b2">small step at lead on break</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 70 - break follow + 0.015</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <ellipse cx="117.9" cy="150.0" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="125.9" cy="158.8" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="137.1" cy="165.5" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="150.4" cy="169.6" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="165.0" cy="171.0" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="179.6" cy="169.6" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="192.9" cy="165.5" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="210.1" cy="164.1" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="228.4" cy="157.6" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <text x="30" y="164" fill="#8fd694" font-size="12">follow 0.03 + 0.015 = 0.045, capped 0.04</text>
+      <text x="30" y="186" fill="#ffd27a" font-size="12">only applied when leadFollow > 0</text>
+      <text x="12" y="218" fill="#9aa4b2">forward arc stays joined on break</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#9aa4b2" font-size="12">Clamp 0..0.03, default 0.015.</text>
+      <text x="18" y="86" fill="#9aa4b2" font-size="12">Runs only when breaking and follow > 0.</text>
+      <text x="18" y="108" fill="#9aa4b2" font-size="12">Follow max 0.04 still caps result.</text>
+      <text x="18" y="130" fill="#9aa4b2" font-size="12">Non-lead segments untouched.</text>
+      <text x="18" y="152" fill="#9aa4b2" font-size="12">Normal hits identical to pass 69.</text>
+      <text x="12" y="218" fill="#9aa4b2">tip stays joined</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: R01 breaking blow adds a little lead follow so the wider tip stays joined</text>  </g>
+</svg>
