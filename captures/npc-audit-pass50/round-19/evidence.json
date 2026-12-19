@@ -1,0 +1,16 @@
+{
+  "pass": 50,
+  "round": 19,
+  "title": "Role fallback talk lines skip duplicates.",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "6a54bf462",
+  "test_file": "scripts/test/test_npc_pass50_round19.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/NpcTalk.luau",
+    "projects/hidden-gems/Server/NpcTalk.luau"
+  ]
+}

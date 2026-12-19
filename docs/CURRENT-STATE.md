@@ -1,3 +1,8 @@
+## Update 2026-12-19 00:26 CST (Saturday) (BUCK) - NPC audit pass 50 closed on the repo side: 20 fresh TEST ONLY side-effect rounds, focused 20 OK, all NPC 1012 OK (skipped=172), 0 Play frames
+
+- **Pass 50 closed (TEST ONLY).** `docs/NPC-AUDIT-PASS50.md`; started on `395e31a4a`; fix/tests commit `6a54bf462`; 20 fresh play-facing rounds (Guidance 7, NpcTalk 6, TalkBox 7); stale pin refreshed in `test_map_pass5_round18`; count mirror 9289 before merge; 0 Studio Play frames, no save, no publish.
+- **Newest NPC pass:** pass 50 closed on the repo side (`docs/NPC-AUDIT-PASS50.md`, fix/tests commit `6a54bf462`): paging caps 24 and client 24 scan cap, TalkPage/TalkPages before visible and on close/death/removal, prompt+click duplicate tap ignored, box/catcher/More/Close Active and no grey flash, Guidance late Save retry cooldown/republish/mid-step keep/finite step/retry cleanup, SUMMON title, smith fallback Rush, Lost Meridian text kept; focused 20 OK; all NPC 1012 OK (skipped=172); proof ledger clean; `QUEUE OK`; heading tests 11 OK.
+
 ## Update 2026-12-18 23:58 CST (Friday) (BUCK) - NPC audit pass 49 closed on the repo side: 20 fresh TEST ONLY dialogue, paging, Guidance and phone talk rounds, focused 20 OK, all NPC 992 OK (skipped=172), 0 Play frames
 
 - **Pass 49 closed (TEST ONLY).** `docs/NPC-AUDIT-PASS49.md`; started on `d686ec117`; fix/tests commit `6642cf495`; 20 fresh play-facing rounds (Guidance 8, NpcTalk 4, TownFolk 1, People 1, TalkBox 5, DeepWell 1); stale pins refreshed; all real dialogue walked; origin/main `24e77736b` merged keeping both sides in `1e545fc15`; final count mirror 9269; 0 Studio Play frames, no save, no publish.

@@ -1,3 +1,9 @@
+## Update 2026-12-19 00:26 CST (Saturday) (BUCK) - NPC audit pass 50 closed on the repo side: 20 fresh TEST ONLY side-effect rounds, focused 20 OK, all NPC 1012 OK (skipped=172), 0 Play frames
+
+- **Pass 50 closed (TEST ONLY).** Fix/tests commit `6a54bf462`; started on `395e31a4a`; 20 fresh play-facing rounds (Guidance 7, NpcTalk 6, TalkBox 7) on pass 49 side effects: paging caps 24/12, TalkPage/TalkPages atomic open/clear/death/removal, ClickablePrompt/Active and grey flash, late Save retry/cooldown/publish, old labels including SUMMON title and Lost Meridian override. BETA and map copies of `NpcTalk` and `TalkBox` byte-identical; `Guidance` keeps its map place block and Lost Meridian override.
+- **Checks:** failing first `Ran 20 tests in 0.031s FAILED (failures=20)`; focused pass 50 `Ran 20 tests in 0.016s OK`; all NPC `Ran 1012 tests in 0.927s OK (skipped=172)`; 20 `npc pass 50` TEST ONLY ledger rows; proof `captures/npc-audit-pass50/round-01..20/`; doc `docs/NPC-AUDIT-PASS50.md`; count mirror 9289 before merge; proof ledger clean; `QUEUE OK`; heading tests 11 OK.
+- **Owed:** TahaLaptop Studio Play check of pass 50 checklist; 0 Studio Play frames, no save, no publish; `SAVE-LOCK.md`, Boofy read-only files, protected `Pickaxe.luau`, `Tools.luau`, movement and mine untouched; outfits untouched.
+
 ## Update 2026-12-18 23:58 CST (Friday) (BUCK) - NPC audit pass 49 closed on the repo side: 20 fresh TEST ONLY dialogue, paging, Guidance and phone talk rounds, focused 20 OK, all NPC 992 OK (skipped=172), 0 Play frames
 
 - **Pass 49 closed (TEST ONLY).** Fix/tests commit `6642cf495`; started on `d686ec117`; BETA and map copies of `NpcTalk`, `TalkBox`, `TownFolk`, `DeepWell` and `People` byte-identical; `Guidance` carries the same pass 49 changes in both copies and keeps the map place block and Lost Meridian line override.

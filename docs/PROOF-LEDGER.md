@@ -5776,3 +5776,29 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 
 - NPC audit pass 49 landed on main `d686ec117` with fix/tests `6642cf495`: 20 fresh fail-first play-facing rounds on real dialogue data, paging, Guidance controls/save/hints and the phone talk prompt, focused 20 OK, all NPC 992 OK (skipped=172), final count mirror 9269 on the merged tree (origin 24e77736b kept in 1e545fc15), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass49/, doc NPC-AUDIT-PASS49.md.
 - Owed: TahaLaptop Studio Play check of pass 49 checklist; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+| npc pass 50 | 1 | Fault: Guidance first_girl title said PULL while the prompt is Summon. Fix: title now SUMMON YOUR FIRST GIRL; Lost Meridian override text kept; stale pin refreshed. TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 2 | Fault: NpcTalk smith fallback said Swing fast, an old control word. Fix: now says Rush and you lose the edge. TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 3 | Fault: A fresh Save profile answering mid-step replaced live state with blank step 1. Fix: Guidance.record migrates into a fresh blank state and keeps existing step state unless a saved guide or legacy kind applies. TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 4 | Fault: Guidance retried a missing Save profile every tick with no throttle. Fix: retryAt cooldown with RETRY_SECONDS = 1.5, no loop or timer. TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 5 | Fault: hasSavedGuide accepted NaN or infinite guide.step. Fix: finite step required before restore. TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 6 | Fault: A late Save profile after the hint was drawn waited for the next tick to republish. Fix: publishPlayer forward pointer refreshes the hint at once. TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 7 | Fault: Guidance retryAt stayed set after successful load. Fix: cleared in every loaded branch. TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 8 | Fault: Death or respawn mid-talk left client TalkPage and TalkPages stale. Fix: resetPlayerTalk sends an empty talk close. TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 9 | Fault: Corrupt MAX_TOTAL above 24 was not clamped. Fix: MAX_TOTAL > 24 resets to 24. TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 10 | Fault: One phone tap firing both prompt and click opened then closed the talk. Fix: DOUBLE_EVENT = 0.35 dedupe in clickSpeak and prompt trigger. TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 11 | Fault: A speaker moved out of workspace kept the talk open because Parent was still set. Fix: closeLostSpeakers requires IsDescendantOf(workspace). TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 12 | Fault: TalkBox More flashed grey when pressed. Fix: more.AutoButtonColor = false. TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 13 | Fault: TalkBox Close flashed grey when pressed. Fix: close.AutoButtonColor = false locally; shared CloseButton untouched. TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 14 | Fault: TalkBox More tap could fall through and double close. Fix: more.Active = true. TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 15 | Fault: TalkBox Close tap could fall through and double close. Fix: close.Active = true. TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 16 | Fault: TalkBox outside-tap catcher was not Active on phone or PC. Fix: catcher.Active = true. TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 17 | Fault: TalkBox scanned up to 60 lines past the server 24-line paging cap. Fix: MAX_TOTAL_LINES = 24 and scan capped to it. TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 18 | Fault: TalkBox published TalkPage and TalkPages after box.Visible = true. Fix: page attributes publish before the box shows. TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 19 | Fault: NpcTalk role fallback lines did not skip duplicates, so a last page could repeat a line. Fix: linesFor tracks seen lines for the role fallback. TEST ONLY. | 6a54bf462 | TEST ONLY |
+| npc pass 50 | 20 | Fault: Guidance PlayerRemoving leaked the retryAt entry. Fix: PlayerRemoving clears retryAt[player]. TEST ONLY. | 6a54bf462 | TEST ONLY |
+
+## 2026-12-19 00:26 CST - NPC audit pass 50 closed (TEST ONLY)
+
+- NPC audit pass 50 landed on main `395e31a4a` with fix/tests `6a54bf462`: 20 fresh fail-first play-facing side-effect rounds on paging caps, TalkPage/TalkPages attributes, ClickablePrompt/Active and grey flash, Guidance save-load retry, and Guidance old labels; focused 20 OK, all NPC 1012 OK (skipped=172), count mirror 9289 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass50/, doc NPC-AUDIT-PASS50.md.
+- Owed: TahaLaptop Studio Play check of pass 50 checklist; TEST ONLY, 0 Studio Play frames, no save, no publish.

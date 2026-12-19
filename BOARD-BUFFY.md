@@ -1,3 +1,10 @@
+### [2026-12-19 00:26 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 50 closed on the repo side: 20 fresh TEST ONLY side-effect rounds, focused 20 OK, all NPC 1012 OK, 0 Play frames**
+
+Guidance 7, NpcTalk 6, TalkBox 7: paging caps, TalkPage/TalkPages, ClickablePrompt/Active and grey flash, late Save retry, old labels. Fix/tests 6a54bf462; proof captures/npc-audit-pass50/, doc docs/NPC-AUDIT-PASS50.md; no save, no publish.
+20 TEST ONLY ledger rows; proof ledger clean; QUEUE OK; heading tests 11 OK; origin merge and final count recorded after fetch.
+
 ### [2026-12-19 00:05 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 49 final merge: origin/main 24e77736b kept both sides, final count mirror 9269, focused 20 OK and all NPC 992 OK (TEST ONLY)**
