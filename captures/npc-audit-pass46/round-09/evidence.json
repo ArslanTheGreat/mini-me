@@ -1,0 +1,16 @@
+{
+  "pass": 46,
+  "round": 9,
+  "title": "NpcTalk death or respawn keeps the server talk hold and second press stale",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "35565fdc0",
+  "test_file": "scripts/test/test_npc_pass46_round09.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/NpcTalk.luau",
+    "projects/hidden-gems/Server/NpcTalk.luau"
+  ]
+}

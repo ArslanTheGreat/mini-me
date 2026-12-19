@@ -1,3 +1,8 @@
+## Update 2026-12-18 22:41 CST (Friday) (BUCK) - NPC audit pass 46 closed on the repo side: 20 fresh TEST ONLY play-facing NPC fault rounds, focused 20 OK, all NPC 932 OK (skipped=172), 0 Play frames
+
+- **Pass 46 closed (TEST ONLY).** `docs/NPC-AUDIT-PASS46.md`; started on `f058c631c`; fix/tests commit `35565fdc0`; origin/main `f908df5c3` merged keeping both sides in `2ed1fadc7`; 20 fresh play-facing rounds (TalkBox 5, NpcTalk 5, People 3, TownFolk 4, DeepWell 3); final count mirror 8929; 0 Studio Play frames, no save, no publish.
+- **Newest NPC pass:** pass 46 closed on the repo side (`docs/NPC-AUDIT-PASS46.md`, fix/tests commit `35565fdc0`, merge `2ed1fadc7` with origin pickaxe pass 78 and map/card closes kept): focused 20 OK; all NPC 932 OK (skipped=172); BETA/map byte-identical; pass 45 and pass 27-44 guards kept; outfits untouched. TahaLaptop Studio Play check owed; no NPC pass 47 started.
+
 ## Update 2026-12-18 22:38 CST (Friday) (BUCK) - pickaxe feel pass 78 closed (TEST ONLY)
 
 - **Pass 78 closed:** fix commit `46180166d`; review of pass 73-77 notes fixed live break cues (flag was cleared before slash and frame), rapid-click swing-start slash reset, tool-left impact clearLook, release break flags, removed character and leaving player cleanup, teleport and seat clear air/fall/land, disabled tool detach with stray grip clear, restore cancel clear, reset Backpack clear. `PickaxeJuice.luau` untouched; pass 73-77 values kept.
