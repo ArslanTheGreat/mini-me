@@ -836,3 +836,24 @@ swing frames, VFX timings or sound values.
   flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0 edge
   need model/texture or tier-look work in their own lanes. No new claim or URL is added; pass 69
   is repo-side `TEST ONLY`, 0 Studio Play frames. Live Play look is still owed on TahaLaptop.
+
+## Pass 70 fit notes (19 Dec 2026)
+
+- **Pass 69 watch items answered.** Breaking arc joins needed to track the wider tip and drawn
+  tail, so `slashBreakFollow = 0.015` and `slashBreakTailFollow = 0.01` add to the joins under
+  the pass 69 caps. A `slashSpanFloor = 0.94` keeps stage 3 arcs from reading short. Caps
+  `slashBreakThickMax = 0.14`, `slashBreakCenterMax = 0.10` and `slashBreakStaggerMax = 0.005`
+  stop the breaking arc body bloating and the extra trail feeling slow.
+- **Next visible win: breaking hit shower read the same as a normal hit.** Pass 68-69 made the
+  breaking slash arc stronger; the sparks still matched a normal hit. Pass 70 adds breaking-only
+  spark lifts in `sparks`: `breakSparkUp = 0.12`, `breakSparkReach = 0.30`,
+  `breakSparkSize = 0.12`, `breakSparkHot = 0.10`, `breakSparkWhite = 0.08`,
+  `breakSparkLife = 0.12`. Same pooled sparks, no new part, all clamped; normal hits identical
+  to pass 69.
+- **Pass 67-69 watch items still hold.** Chip stays a small pitched flake and clears before hit
+  two; Ball restores for the weak spot; follow joins stay capped; glint, stage light and dark
+  hint caps stay; breaking arc span, bow, lead, tail, white and rim stay under caps.
+- **What is still content, not effect code.** Shared CC0 silhouette across all eight tiers,
+  flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0 edge
+  need model/texture or tier-look work in their own lanes. No new claim or URL is added; pass 70
+  is repo-side `TEST ONLY`, 0 Studio Play frames. Live Play look is still owed on TahaLaptop.
