@@ -113,6 +113,21 @@ local NUMBER_SPREAD = {
 local BREAK_BAR_WIDTH_GAIN = 1.12
 local ORE_BAR_WIDTH_GAIN = 1.06
 local BREAK_FLASH_ALPHA_GAIN = 0.06
+-- Pickaxe feel pass 85: panel wrapper table, screen safe zones for numbers, and a single wrapper per HUD hook.
+local PANEL_OPEN_HOOKS = { "HG_openBag", "HG_openTools", "HG_openGems", "HG_openGemProfile" }
+local NUMBER_TOP_CLEARANCE = 52
+local NUMBER_BAR_CLEARANCE = 26
+local NUMBER_HOTBAR_CLEARANCE = 96
+-- Pickaxe feel pass 85: six screen pixel offsets so rapid numbers stay apart even near the screen centre.
+local NUMBER_PIXEL_SPREAD = {
+	{ x = 0, y = 0 },
+	{ x = 36, y = -34 },
+	{ x = -36, y = -34 },
+	{ x = 0, y = -64 },
+	{ x = 36, y = 34 },
+	{ x = -36, y = 34 },
+}
+local panelHookRecords = {}
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "HG_Juice"
@@ -776,59 +791,116 @@ local clearBanner = function() end
 local stopHitSounds = function() end
 
 -- Pickaxe feel pass 84: clear every pooled hit number at once and reset the spread so no stale number stays on screen.
-local function clearNumberPool()
+local function clearNumberPool(beforeSerial: number?): number
 	local pool = hitPool
 	if type(pool) ~= "table" or type(pool.numbers) ~= "table" then
 		state.numberSerial = 0
 		return 0
 	end
+	local cutoff = tonumber(beforeSerial)
+	if cutoff ~= nil and (cutoff ~= cutoff or math.abs(cutoff) == math.huge) then
+		cutoff = nil
+	end
 	local cleared = 0
+	local kept = 0
 	for _, slot in ipairs(pool.numbers) do
 		if type(slot) == "table" then
-			if slot.tween then
-				slot.tween:Cancel()
-				slot.tween = nil
+			-- Pickaxe feel pass 85: a number from a newer hit played while a panel hook ran is kept, not parked or hidden.
+			if cutoff ~= nil and type(slot.serial) == "number" and slot.serial > cutoff then
+				kept += 1
+			else
+				-- Pickaxe feel pass 85: bump the token before cancelling so a cancelled tween or late timer can never bring the label back.
+				slot.token = (if type(slot.token) == "number" then slot.token else 0) + 1
+				if slot.tween then
+					slot.tween:Cancel()
+					slot.tween = nil
+				end
+				if slot.labelTween then
+					slot.labelTween:Cancel()
+					slot.labelTween = nil
+				end
+				if slot.part and slot.part.Parent then
+					slot.part.CFrame = PARK
+				end
+				if slot.label and slot.label.Parent then
+					slot.label.Text = ""
+					slot.label.TextTransparency = 1
+					slot.label.TextStrokeTransparency = 1
+				end
+				if slot.billboard and slot.billboard.Parent then
+					slot.billboard.Enabled = false
+				end
+				slot.serial = nil
+				cleared += 1
 			end
-			if slot.labelTween then
-				slot.labelTween:Cancel()
-				slot.labelTween = nil
-			end
-			slot.token = (if type(slot.token) == "number" then slot.token else 0) + 1
-			if slot.part and slot.part.Parent then
-				slot.part.CFrame = PARK
-			end
-			if slot.label and slot.label.Parent then
-				slot.label.TextTransparency = 1
-				slot.label.TextStrokeTransparency = 1
-			end
-			if slot.billboard and slot.billboard.Parent then
-				slot.billboard.Enabled = false
-			end
-			cleared += 1
 		end
 	end
-	state.numberSerial = 0
+	if kept == 0 then
+		state.numberSerial = 0
+	end
 	return cleared
 end
 
 -- Pickaxe feel pass 84: wrap the HUD panel open hooks when present so opening a panel mid-number clears the numbers at once.
+-- Pickaxe feel pass 85: one wrapper per hook, original kept and restored when idle, original runs first, return values and arguments pass through, an error is re-raised after no clear.
 local function watchPanelOpen()
 	if type(_G) ~= "table" then
 		return 0
 	end
+	if state.tool == nil then
+		return 0
+	end
 	local wrapped = 0
-	for _, name in ipairs({ "HG_openBag", "HG_openTools", "HG_openGems", "HG_openGemProfile" }) do
-		local fn = _G[name]
-		if type(fn) == "function" and fn ~= clearNumberPool then
-			local original = fn
-			_G[name] = function(...)
-				clearNumberPool()
-				return original(...)
+	for _, name in ipairs(PANEL_OPEN_HOOKS) do
+		local current = _G[name]
+		local record = panelHookRecords[name]
+		if record ~= nil and current == record.wrapper then
+			-- already wrapped: never stack a second wrapper on the same hook
+			continue
+		end
+		if type(current) == "function" and current ~= clearNumberPool then
+			local original = current
+			local wrapper
+			wrapper = function(...)
+				-- Idle lane leaves the original hook untouched and clears nothing.
+				if state.tool == nil then
+					return original(...)
+				end
+				local beforeSerial = state.numberSerial
+				local result = table.pack(pcall(original, ...))
+				if result[1] then
+					-- Clear only after the panel hook actually succeeded, and keep numbers born during the hook.
+					clearNumberPool(beforeSerial)
+				else
+					-- The original hook error is passed back to its caller and no numbers are cleared on the failed open.
+					error(result[2], 0)
+				end
+				return table.unpack(result, 2, result.n)
 			end
+			panelHookRecords[name] = { original = original, wrapper = wrapper }
+			_G[name] = wrapper
 			wrapped += 1
 		end
 	end
 	return wrapped
+end
+
+local function unwrapPanelOpen(): number
+	if type(_G) ~= "table" then
+		return 0
+	end
+	local restored = 0
+	for _, name in ipairs(PANEL_OPEN_HOOKS) do
+		local record = panelHookRecords[name]
+		if record ~= nil then
+			if _G[name] == record.wrapper then
+				_G[name] = record.original
+			end
+			panelHookRecords[name] = nil
+			restored += 1
+		end
+	end
+	return restored
 end
 
 local function clearLook()
@@ -2706,9 +2778,31 @@ local function numberOrigin(at: Vector3, serial: number, onPhone: boolean): Vect
 	end
 	local margin = if onPhone then NUMBER_SCREEN_MARGIN else NUMBER_SCREEN_MARGIN / 2
 	local maxX = math.max(margin, width - margin)
-	local maxY = math.max(margin, height - margin)
-	local x = math.clamp(point.X, margin, maxX)
-	local y = math.clamp(point.Y, margin, maxY)
+	local top = math.min(margin, height / 2)
+	local bottom = math.max(margin, height - margin)
+	if onPhone then
+		-- Pickaxe feel pass 85: keep numbers below the top edge, above the hotbar and out of the centre hit bar band.
+		top = math.min(NUMBER_TOP_CLEARANCE, height * 0.25)
+		bottom = math.max(top, height - math.min(NUMBER_HOTBAR_CLEARANCE, height * 0.28))
+	end
+	local maxY = math.max(top, bottom)
+	-- Pickaxe feel pass 85: add the six screen pixel offsets before clamping so spread numbers never share one screen point.
+	local pixel = NUMBER_PIXEL_SPREAD[index]
+	local rawX = point.X + (pixel and finiteNumber(pixel.x, 0) or 0)
+	local rawY = point.Y + (pixel and finiteNumber(pixel.y, 0) or 0)
+	local x = math.clamp(rawX, margin, maxX)
+	local y = math.clamp(rawY, top, maxY)
+	if onPhone then
+		local middle = height * 0.5
+		local barHalf = math.min(NUMBER_BAR_CLEARANCE, height * 0.12)
+		if math.abs(y - middle) < barHalf then
+			y = if y < middle then middle - barHalf else middle + barHalf
+			y = math.clamp(y, top, maxY)
+			if math.abs(y - middle) < barHalf then
+				y = if y < middle then math.max(top, middle - barHalf) else math.min(maxY, middle + barHalf)
+			end
+		end
+	end
 	if x == point.X and y == point.Y then
 		return origin
 	end
@@ -2789,6 +2883,8 @@ local function floatNumber(at: Vector3, points: number, critical: boolean)
 	-- Pickaxe feel pass 84: fan rapid hit numbers apart and keep them inside the screen edge.
 	state.numberSerial = (if type(state.numberSerial) == "number" and state.numberSerial == state.numberSerial then state.numberSerial else 0) + 1
 	local numberAt = numberOrigin(at, state.numberSerial, phoneNow())
+	-- Pickaxe feel pass 85: stamp each number with its serial so a later panel clear keeps a newer hit from the same frame.
+	slot.serial = state.numberSerial
 	host.CFrame = CFrame.new(numberAt)
 	slot.billboard.Enabled = true
 	label.TextSize = if critical then criticalSize else numberSize
@@ -4319,6 +4415,10 @@ local function onImpact(at, _tier, hitColour, breaking)
 		end
 		-- Pickaxe feel pass 84: the server fires Impact before it writes the new MineStr and LastHitPoints, so a stale old value must not win over the exact stat rule.
 		points = hitNumberPoints(pickNow(), hitsBefore, dealt)
+		-- Pickaxe feel pass 85: an ore hit always shows 1, never a stale seam LastHitPoints.
+		if oreHit then
+			points = 1
+		end
 		floatNumber(at, points, points >= 2)
 	state.impactOreHit = false
 end
@@ -4343,6 +4443,8 @@ local function bindTool(tool)
 		clearLook()
 	end
 	state.tool = tool
+	-- Pickaxe feel pass 85: equip wraps panel hooks once; repeated equip or tier swap does not stack a second wrapper.
+	watchPanelOpen()
 	print(string.format("[Juice] %s in hand: hit juice on", tool.Name))
 	-- Pickaxe feel pass 80: report the tool's exact tier key, including case, on the state and the character attribute.
 	state.tierKey = tierKeyOf(tool)
@@ -4376,6 +4478,8 @@ local function releaseTool()
 	state.touchStart = nil
 	state.touchDragging = false
 	state.touchWall = nil
+	-- Pickaxe feel pass 85: an idle lane restores the Boofy panel hooks to their originals so no wrapper stays installed.
+	unwrapPanelOpen()
 	-- Pickaxe feel pass 78: putting the tool away also clears the break flag and break-hit flag so no stale break cue survives.
 	state.impactBreaking = false
 	state.impactBreakHit = false
@@ -4742,6 +4846,7 @@ print("[Juice] feel pass 81 ready: swing frame reader shared by watcher, arc and
 print("[Juice] feel pass 82 ready: phone layout scales hit number, slash arc, hit bar and flash; touch drag clears swing arming; touch swings use the same combo phase and swing frame as mouse; bare hand stays silent")
 print("[Juice] feel pass 83 ready: phone layout shares HG_PickCarryPhone, small desktop is not a phone, phone floors apply per hit number, second finger and lost touch clear cleanly, focus loss resets touch memory")
 print("[Juice] feel pass 84 ready: hit number matches the stat hit for every tier and swing, rapid numbers spread and clear, air misses stay silent, break and ore bars read stronger, numbers stay inside a 320 px screen, panel opens clear numbers")
+print("[Juice] feel pass 85 ready: panel hooks keep one wrapper, run original first, pass args and returns, rethrow errors, restore when idle; numbers keep newer same-frame hits and stay clear of bar and hotbar; ore hit shows 1")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))

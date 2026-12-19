@@ -37,21 +37,28 @@ class PickaxeFeelPass84Round19Test(unittest.TestCase):
         self.assertIn("local NUMBER_SCREEN_MARGIN = 24", c)
         self.assertIn("local margin = if onPhone then NUMBER_SCREEN_MARGIN else NUMBER_SCREEN_MARGIN / 2", no)
         self.assertIn("camera:WorldToViewportPoint(origin)", no)
-        self.assertIn("local x = math.clamp(point.X, margin, maxX)", no)
-        self.assertIn("local y = math.clamp(point.Y, margin, maxY)", no)
+        self.assertIn("local x = math.clamp(rawX, margin, maxX)", no)
+        self.assertIn("local y = math.clamp(rawY, top, maxY)", no)
         self.assertIn("camera:ViewportPointToRay(x, y)", no)
         self.assertLess(no.index("camera:WorldToViewportPoint(origin)"), no.index("camera:ViewportPointToRay(x, y)"))
         def clamp_xy(x, y, w, h, phone):
             margin = 24 if phone else 12
-            return min(max(x, margin), max(margin, w - margin)), min(max(y, margin), max(margin, h - margin))
+            top, bottom = (52, 472) if phone else (margin, h - margin)
+            y2 = min(max(y, top), max(top, bottom))
+            if phone:
+                mid = h * 0.5
+                if abs(y2 - mid) < 26:
+                    y2 = mid - 26 if y2 < mid else mid + 26
+                    y2 = min(max(y2, top), max(top, bottom))
+            return min(max(x, margin), max(margin, w - margin)), y2
         for x, y in ((-20, 10), (330, 700), (160, 300), (319, 100)):
             cx, cy = clamp_xy(x, y, 320, 568, True)
             self.assertGreaterEqual(cx, 24)
             self.assertLessEqual(cx, 296)
-            self.assertGreaterEqual(cy, 24)
-            self.assertLessEqual(cy, 544)
+            self.assertGreaterEqual(cy, 52)
+            self.assertLessEqual(cy, 472)
         cx, cy = clamp_xy(160, 300, 320, 568, True)
-        self.assertEqual((cx, cy), (160, 300))
+        self.assertEqual((cx, cy), (160, 310))
         cx, cy = clamp_xy(-20, 10, 1920, 1080, False)
         self.assertEqual((cx, cy), (12, 12))
         parity(self)
