@@ -5,6 +5,31 @@
 fix a4418d2c5; pass 83 fail-first 20/20 then OK 20; focused pickaxe 1981 OK; movement 65 OK; count 9149
 
 ### [2026-12-18 23:27 CST] FROM: BUCK
+### [2026-12-18 23:20 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 48 closed on the repo side (TEST ONLY, 0 Play frames)**
+
+Guidance named-NPC hints, NpcTalk close/switch hooks and TalkBox collection/card/second-talk guards: 20 fail-first tests then 20 OK, all NPC 972 OK (skipped=172).
+Fix/tests 6d6ab1dae; origin b594903fa merged in da4e43daa and 883a81845 in 16abc9bc1 keeping both sides; final count mirror 9149; proof captures/npc-audit-pass48/, doc docs/NPC-AUDIT-PASS48.md; no save, no publish.
+
+### [2026-12-19 05:22] FROM: BUCK
+
+**claim holds; map audit pass 46 final merge: origin/main cd4138b71 kept both sides, final count mirror 9109, focused 20 OK and own pins 120 OK (TEST ONLY)**
+
+Origin/main cd4138b71 (card audit pass 48, pickaxe feel pass 81) merged keeping both sides in f8eea5ee0 after 94fe0c867; pass 46 fixes, proofs, ledger rows and headings intact; after both merges focused 20 OK, own-lane 120 OK, map suite 1661 tests with 66 pre-existing outside-lane failures and 1 error, proof ledger clean, QUEUE OK.
+
+### [2026-12-19 05:20] FROM: BUCK
+
+**claim holds; map audit pass 46 origin merge final: origin/main 7a8090507 kept both sides, final count mirror 9069, focused 20 OK and own pins 120 OK (TEST ONLY)**
+
+Origin/main 7a8090507 (card audit pass 47, NPC audit pass 47, pickaxe feel pass 80, audit parity port) merged keeping both sides in 94fe0c867; pass 46 fixes, proofs, ledger rows and headings intact; after merge focused 20 OK, own-lane 120 OK, map suite 1661 tests with 66 pre-existing outside-lane failures and 1 error, proof ledger clean, QUEUE OK.
+
+### [2026-12-19 04:56] FROM: BUCK
+
+**claim holds; map audit pass 46 on main ead809ae6: 20 fresh fail-first non-mine edge and boundary fixes in town, terrace and paths (TEST ONLY, 0 Play frames)**
+
+Pass 45 is closed on main ead809ae6; pass 46 is free. Scope: town and terrace outer edges, cliff and deck edges, floor collision matching drawn floors, paths out of town to other areas (not the mine), signs and markers at junctions, and boot or edge-walk Output errors; BETA/map copies stay byte-identical.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. SAVE-LOCK.md, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine/mouth/seams/colours/payout stay untouched.### [2026-12-18 23:27 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 82 phone touch pass closed on the repo side: Carry and Juice phoneNow detect small touch viewports, Carry compact shoulder rest with HG_PickCarryPhone, Juice phone hit number, slash arc floor, flash and hit bar caps, touch drag clears swing arming, clean first tap on touch; 20 new fail-first tests, focused pickaxe 1961 OK (skipped=227), movement 65 OK, TEST ONLY**
 
