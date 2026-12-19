@@ -1,0 +1,2 @@
+FAIL FIRST on 4ac420981: Pass 47 round 11: CardArt.liveRow merges fresh state over the roster row and guards bad input.
+Result: FAIL on clean HEAD (see fail-first.log)

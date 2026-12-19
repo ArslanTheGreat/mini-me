@@ -503,6 +503,9 @@ local function drawEdge()
 				if type(state) ~= "table" then
 					state = previousState
 				end
+				if type(state) == "table" and state.ok == false then
+					state = previousState
+				end
 				refreshAllNow()
 				openDetail(girl)
 			end
@@ -1747,6 +1750,7 @@ openDetail = function(target)
 		if detailPage then detailPage:ClearAllChildren() end
 		return
 	end
+	row = CardArt.liveRow(girl, row)
 	local sameGirl = detail.Visible and detailGirlId == girl.id
 	detailGirlId = girl.id
 	local detailName = type(girl.name) == "string" and string.gsub(girl.name, "%c+", " ") or ""
@@ -1760,6 +1764,7 @@ openDetail = function(target)
 		detailTitle.Text = "CARD - " .. detailName
 	end
 	detail.Visible = true
+	local keepDetailY = nil
 	if not sameGirl then
 		detailScroll.CanvasPosition = Vector2.zero
 	end
@@ -1768,11 +1773,15 @@ openDetail = function(target)
 		if sameY ~= sameY or sameY == math.huge or sameY == -math.huge then
 			detailScroll.CanvasPosition = Vector2.new(0, 0)
 		end
+		keepDetailY = detailScroll.CanvasPosition.Y
 	end
 	layoutDetail()
 	local bondValue = CardArt.bondFraction(girl.bond)
-	CardArt.draw(detailCard, row, { met = girl.met, bond = bondValue })
+	CardArt.draw(detailCard, row, { met = girl.met, bond = bondValue, count = girl.level })
 	CardArt.page(detailPage, row, { met = girl.met, bond = bondValue, count = girl.level })
+	if keepDetailY ~= nil then
+		detailScroll.CanvasPosition = Vector2.new(0, math.max(0, math.min(math.max(0, detailScroll.CanvasSize.Y.Offset - detailScroll.AbsoluteSize.Y), keepDetailY)))
+	end
 	drawPageNow()
 end
 
@@ -2286,6 +2295,9 @@ function drawPageNow()
 							state = previousState
 						end
 						if type(state) ~= "table" then
+							state = previousState
+						end
+						if type(state) == "table" and state.ok == false then
 							state = previousState
 						end
 						refreshAllNow()
@@ -3166,13 +3178,22 @@ end)
 
 -- ---------------------------------------------------------------- wiring
 function refreshAllNow()
-	local fresh = StateFn:InvokeServer()
-	if type(fresh) == "table" then
+	local ok, fresh = pcall(function()
+		local fresh = StateFn:InvokeServer()
+		if type(fresh) == "table" then
+			state = fresh
+		end
+		return fresh
+	end)
+	if not ok or type(fresh) ~= "table" then
+		fresh = state
+	end
+	if ok and type(fresh) == "table" then
 		state = fresh
 	end
 	refreshCompanion()
-	drawEdge()
-	drawPageNow()
+	local edgeOk = pcall(drawEdge)
+	local pageOk = pcall(drawPageNow)
 	if detail and detail.Visible and detailGirlId ~= nil and (type(detailGirlId) == "string" or (type(detailGirlId) == "number" and detailGirlId == detailGirlId and detailGirlId ~= math.huge and detailGirlId ~= -math.huge)) then
 		openDetail(detailGirlId)
 	end
@@ -3279,6 +3300,9 @@ UserInputService.InputBegan:Connect(function(input, processed)
 			if type(state) ~= "table" then
 				state = previousState
 			end
+			if type(state) == "table" and state.ok == false then
+				state = previousState
+			end
 			refreshAllNow()
 		end
 	end
@@ -3311,13 +3335,22 @@ player.CharacterAdded:Connect(function()
 end)
 
 task.spawn(function()
-	local fresh = StateFn:InvokeServer()
-	if type(fresh) == "table" then
+	local ok, fresh = pcall(function()
+		local fresh = StateFn:InvokeServer()
+		if type(fresh) == "table" then
+			state = fresh
+		end
+		return fresh
+	end)
+	if not ok or type(fresh) ~= "table" then
+		fresh = state
+	end
+	if ok and type(fresh) == "table" then
 		state = fresh
 	end
 	refreshCompanion()
-	drawEdge()
-	drawPageNow()
+	local edgeOk = pcall(drawEdge)
+	local pageOk = pcall(drawPageNow)
 	-- gentle bob on the shoulder card, so it floats and never sits still
 	local t0 = os.clock()
 	RunService.Heartbeat:Connect(function()

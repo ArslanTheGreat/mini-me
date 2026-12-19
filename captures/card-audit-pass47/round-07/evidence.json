@@ -1,0 +1,7 @@
+{
+  "round": 7,
+  "test": "scripts/test/test_card_pass47_round07.py",
+  "title": "Pass 47 round 07: A rejected party reply does not replace the previous party state.",
+  "fail_first_base": "4ac420981",
+  "result": "fixed; test passes"
+}

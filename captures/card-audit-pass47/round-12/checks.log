@@ -1,0 +1,2 @@
+FAIL FIRST on 4ac420981: Pass 47 round 12: Reveal for a card hidden with B does not error and does not turn floating cards back on.
+Result: FAIL on clean HEAD (see fail-first.log)

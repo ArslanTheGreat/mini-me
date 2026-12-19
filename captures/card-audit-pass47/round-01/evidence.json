@@ -1,0 +1,7 @@
+{
+  "round": 1,
+  "test": "scripts/test/test_card_pass47_round01.py",
+  "title": "Pass 47 round 01: Refresh after a state push still redraws cards when StateFn fails.",
+  "fail_first_base": "4ac420981",
+  "result": "fixed; test passes"
+}

@@ -1,0 +1,7 @@
+{
+  "round": 12,
+  "test": "scripts/test/test_card_pass47_round12.py",
+  "title": "Pass 47 round 12: Reveal for a card hidden with B does not error and does not turn floating cards back on.",
+  "fail_first_base": "4ac420981",
+  "result": "fixed; test passes"
+}

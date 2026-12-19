@@ -1,0 +1,7 @@
+{
+  "round": 16,
+  "test": "scripts/test/test_card_pass47_round16.py",
+  "title": "Pass 47 round 16: Saving a party or bond change catches save failures with no red Output.",
+  "fail_first_base": "4ac420981",
+  "result": "fixed; test passes"
+}

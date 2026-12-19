@@ -17,7 +17,7 @@ def src() -> str:
 class CardPass5Round12(unittest.TestCase):
     def test_billboard_uses_bond_fraction(self) -> None:
         body = src()
-        self.assertIn("CardArt.draw(holder, CardArt.byId[girl.id] or girl, { met = girl.met, bond = CardArt.bondFraction(girl.bond) })", body)
+        self.assertIn("CardArt.draw(holder, CardArt.liveRow(girl), { met = girl.met, bond = CardArt.bondFraction(girl.bond), count = girl.level })", body)
         self.assertNotIn("bond = (girl.bond or 0) / 100", body)
         self.assertIn('local sig = tostring(girl.met) .. "|" .. tostring(girl.bond or 0)', body)
         self.assertEqual(body.count("CardArt.bondFraction(girl.bond)"), 1)

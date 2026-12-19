@@ -1,0 +1,2 @@
+FAIL FIRST on 4ac420981: Pass 47 round 13: Refreshing state after rejoin or respawn uses a pcall and keeps the last good state.
+Result: FAIL on clean HEAD (see fail-first.log)
