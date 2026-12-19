@@ -9,7 +9,7 @@ TreeRoute.stops = {
 	{ id = "brannoc", name = "rope bridge", pos = Vector3.new(4132.5, 23.0, 786) },
 	{ id = "ode", name = "second deck", pos = Vector3.new(4140.5, 23.0, 786) },
 	{ id = "sera", name = "bough landing", pos = Vector3.new(4160, 33.8, 786) },
-	{ id = "dora", name = "trunk hollow", pos = Vector3.new(4160, 33.8, 776) },
+	{ id = "dora", name = "trunk hollow", pos = Vector3.new(4160, 33.6, 779) },
 	{ id = "ede", name = "lookout", pos = Vector3.new(4160, 40.4, 762) },
 }
 

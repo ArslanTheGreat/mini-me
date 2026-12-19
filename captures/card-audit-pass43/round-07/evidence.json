@@ -1,0 +1,11 @@
+{
+  "round": 7,
+  "title": "Detail maxCardW at 320 and 1920",
+  "test": "scripts/test/test_card_pass43_round07.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "detailMetrics returns maxCardW; 320 gives 166x252 and 1920 gives 243x368.",
+  "proof": "captures/card-audit-pass43/round-07/checks.log"
+}

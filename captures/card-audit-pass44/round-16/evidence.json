@@ -1,0 +1,11 @@
+{
+  "round": 16,
+  "title": "closePage mid-grid scroll helper",
+  "test": "scripts/test/test_card_pass44_round16.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "resetCollectionScroll resets mid-grid scroll from closePage before EdgeMenu clear.",
+  "proof": "captures/card-audit-pass44/round-16/checks.log"
+}

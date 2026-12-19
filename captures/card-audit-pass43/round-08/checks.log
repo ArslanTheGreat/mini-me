@@ -1,0 +1,24 @@
+=== FAIL FIRST (HEAD 71de6f4ff) exit 1 ===
+test_detail_scroll_flags_reasserted (scripts.test.test_card_pass43_round08.T.test_detail_scroll_flags_reasserted) ... FAIL
+
+======================================================================
+FAIL: test_detail_scroll_flags_reasserted (scripts.test.test_card_pass43_round08.T.test_detail_scroll_flags_reasserted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass43-base/scripts/test/test_card_pass43_round08.py", line 14, in test_detail_scroll_flags_reasserted
+    self.assertIn("detailScroll.ScrollingDirection = Enum.ScrollingDirection.Y", layout)
+AssertionError: 'detailScroll.ScrollingDirection = Enum.ScrollingDirection.Y' not found in 'layoutDetail = function()\n\tlocal camera = workspace.CurrentCamera\n\tlocal viewW = (camera and camera.ViewportSize.X) or 320\n\tlocal viewH = (camera and camera.ViewportSize.Y) or 480\n\tlocal m = detailMetrics(viewW, viewH)\n\tdetailPanel.Size = UDim2.fromOffset(m.panelW, m.panelH)\n\tdetailScroll.Size = UDim2.new(1, 0, 1, -DETAIL_HEADER_H)\n\tdetailContent.Size = UDim2.fromOffset(m.innerW, m.contentH)\n\tdetailScroll.CanvasSize = UDim2.new(0, 0, 0, m.contentH)\n\tlocal maxScroll = math.max(0, m.contentH - (m.panelH - DETAIL_HEADER_H))\n\tif type(m.maxScroll) == "number" and m.maxScroll == m.maxScroll and m.maxScroll >= 0 then\n\t\tmaxScroll = m.maxScroll\n\tend\n\tlocal scrollY = detailScroll.CanvasPosition.Y\n\tif scrollY ~= scrollY or scrollY == math.huge or scrollY == -math.huge then\n\t\tscrollY = 0\n\tend\n\tdetailScroll.CanvasPosition = Vector2.new(0, math.max(0, math.min(maxScroll, scrollY)))\n\tdetailMount.Position = UDim2.fromOffset(math.floor((m.innerW - m.cardW) / 2) - 2, DETAIL_PAD - 2)\n\tdetailMount.Size = UDim2.fromOffset(m.cardW + 4, m.cardH + 4)\n\tdetailCard.Position = UDim2.fromOffset(math.floor((m.innerW - m.cardW) / 2), DETAIL_PAD)\n\tdetailCard.Size = UDim2.fromOffset(m.cardW, m.cardH)\n\tdetailPage.Position = UDim2.fromOffset(0, m.pageY)\n\tdetailPage.Size = UDim2.fromOffset(m.innerW, m.pageH)\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+=== AFTER FIX exit 0 ===
+test_detail_scroll_flags_reasserted (scripts.test.test_card_pass43_round08.T.test_detail_scroll_flags_reasserted) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+

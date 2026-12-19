@@ -1,0 +1,11 @@
+{
+  "round": 2,
+  "title": "faceRowsFit bounds and overlap guard",
+  "test": "scripts/test/test_card_pass43_round02.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "CardArt.faceRowsFit checks bounds and pairwise overlap.",
+  "proof": "captures/card-audit-pass43/round-02/checks.log"
+}

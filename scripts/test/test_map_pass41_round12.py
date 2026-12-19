@@ -12,7 +12,7 @@ class MapPass41Round12(unittest.TestCase):
     def test_fix(self):
         for p in (B, M):
             s = p.read_text(encoding="utf-8")
-            self.assertIn("r * CFrame.new(1.2 * scale, 0.55, 0) * CFrame.Angles(0, 0, math.rad(24))", s, str(p))
+            self.assertIn("r * CFrame.new(1.2 * scale, 0.55, 0) * CFrame.Angles(0, 0, math.rad(-24))", s, str(p))
             self.assertNotIn("r * CFrame.new(1.2 * scale, 0.25, 0)", s, str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"), "BETA/map copies differ")
 

@@ -5,8 +5,39 @@
 Fix commit 07dab79ad; docs/PICKAXE-FEEL-PASS76.md; proof captures/pickaxe-feel-pass76/; 20 TEST ONLY ledger rows.
 Checks: 20 new tests OK (failed first 18 failures, 2 errors), focused pickaxe 1841 OK (skipped=227), movement 65 OK, count mirror 8749; TEST ONLY, 0 Studio Play frames, no save, no publish.
 
+### [2026-12-18 22:07 CST] FROM: BUCK
+
+**claim holds; card audit pass 44 closed on the repo side: 20 fresh TEST ONLY guard rounds, focused 20 OK, card suite 1018 OK (skipped=34), count mirror 8789, 0 Play frames**
+
+Face finite rows/names/split/slack, detail finite viewport and resize reflow, 700/1280 card slot transitions and restore, B same-frame and HG_TalkOpen/EdgeMenu guards, closePage scroll and toggle reflow, server broken-save/clean-party/reveal guards; failing first 20 tests then 20 OK; BETA/map byte-identical; 20 card audit pass 44 TEST ONLY ledger rows; proof captures/card-audit-pass44/; doc CARD-AUDIT-PASS44.md.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine untouched; TahaLaptop Studio Play check of pass 44 checklist owed.
+
+### [2026-12-19 04:03] FROM: BUCK
+
+**claim holds; map audit pass 43 origin merge final: origin/main 08ead204c kept both sides, final count mirror 8769, pass 43 focused 20 OK and own pins 60 OK (TEST ONLY)**
+
+Origin/main 08ead204c (card audit pass 43 and pickaxe feel pass 75) merged into 041360710 keeping both sides and all pass 43 fixes, proofs, ledger rows and headings intact; final count mirror 8769, proof ledger clean, queue_check QUEUE OK.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement and mine/mouth/seams/colours/payout untouched; TahaLaptop Play checklist owed.
+
+### [2026-12-19 04:01] FROM: BUCK
+
+**claim holds; map audit pass 43 closed on the repo side: 20 fresh TEST ONLY non-mine map fixes, 8 byte-identical pairs, focused 20 OK, 0 Play frames (TEST ONLY)**
+
+Fix/tests commit fb1469564; 20 fresh TEST ONLY non-mine map rounds in GreatTreeRoute, TreeRoute, RusticFinish, RusticForms, RusticShapes, Claim, CuttingHouse and RusticLook; failing first Ran 20 tests FAILED (failures=20), focused pass 43 Ran 20 tests OK, own-lane pins Ran 60 tests OK, map suite Ran 1601 tests with 65 pre-existing outside-lane failures and 1 error, full suite Ran 8734 tests with 89 pre-existing failures and 2 errors; stale pin test_map_pass41_round12 updated.
+Proof captures/map-audit-pass43/round-01..20/, doc docs/MAP-AUDIT-PASS43.md, 20 map pass 43 TEST ONLY ledger rows, count mirror 8734, handoff/where/current-state/queue updated; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement and mine/mouth/seams/colours/payout untouched; TahaLaptop Play checklist owed; map pass 44 next free.
+
+### [2026-12-19 03:45] FROM: BUCK
+
+**claim holds; map audit pass 43 open: 20 fresh TEST ONLY non-mine map fixes on main; pass 42 stays closed (TEST ONLY)**
+
+Map audit pass 43 is claimed on fetched main 71de6f4ff after checking that map pass 42 is closed and pass 43 is free; scope is small non-mine map geometry, dress, signs, props, walkable floors and edges outside the mine.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; mine, mine mouth, seams, seam colours, payout, SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau and Tools.luau, movement and other lanes stay untouched.
 ### [2026-12-18 21:52 CST] FROM: BUCK
 
+**claim holds; card audit pass 43 closed on the repo side: 20 fresh TEST ONLY guard rounds, focused 20 OK, card suite 998 OK (skipped=34), final merged count mirror 8749, 0 Play frames**
+
+Face fit rows/split, detail layout and scroll at 320/1920, narrow viewport card limit and placement, B and overlay hide guards, collection scroll clamp/reset and toggle reflow, server pcall and table guards; failing first 20 tests then 20 OK; BETA/map copies byte-identical; 20 card audit pass 43 TEST ONLY ledger rows; proof captures/card-audit-pass43/; doc CARD-AUDIT-PASS43.md.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine untouched; Master/TahaLaptop Studio Play check of the pass 43 checklist still owed.
 **claim holds; pickaxe feel pass 75 closed on the repo side: idle, walk, run, jump, land and windup blend head-up over the shoulder with capped state offsets (0.05 gain, Y >= 0.86), head clear of cheek, shoulder and torso, torso-space shoulder grip, 0.20 s swing blend; slash linger capped 1.10 s with full tail cleanup, white hit bar runs its own full fade; 15 new tests, focused pickaxe 1821 OK (skipped=227), movement 65 OK, TEST ONLY**
 
 Fix commit 39bf171a5; docs/PICKAXE-FEEL-PASS75.md; proof captures/pickaxe-feel-pass75/; 13 TEST ONLY ledger rows.

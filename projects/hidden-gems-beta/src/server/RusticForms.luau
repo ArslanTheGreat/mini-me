@@ -130,7 +130,7 @@ local function buildTree(centre, scale, dead, parent, s, spotName)
 	for i = 0, 3 do
 		local a = math.rad(i * 90 + (s % 30))
 		local r = CFrame.new(centre) * CFrame.Angles(0, a, 0)
-		part("Root flare", r * CFrame.new(1.2 * scale, 0.55, 0) * CFrame.Angles(0, 0, math.rad(24)),
+		part("Root flare", r * CFrame.new(1.2 * scale, 0.55, 0) * CFrame.Angles(0, 0, math.rad(-24)),
 			Vector3.new(3.2 * scale, 0.55, 1.0 * scale), P.umber, M.Wood, parent)
 	end
 	-- lower trunk, leaning
@@ -364,8 +364,10 @@ function Forms.details()
 		if d:IsA("BasePart") and braces < 90 then
 			local n = string.lower(d.Name)
 			if (string.find(n, "fence") or string.find(n, "picket") or string.find(n, "paling")) and d.Size.Y > 1.5 and d.Size.Y < 8 then
-				part("Fence brace", d.CFrame * CFrame.Angles(0, 0, math.rad(28)), Vector3.new(d.Size.X * 0.9, 0.28, 0.28),
-					P.timberMid, M.WoodPlanks, detail)
+				local alongZ = d.Size.Z > d.Size.X
+				local braceLength = (if alongZ then d.Size.Z else d.Size.X) * 0.9
+				local braceCf = if alongZ then d.CFrame * CFrame.Angles(0, math.pi / 2, 0) * CFrame.Angles(0, 0, math.rad(28)) else d.CFrame * CFrame.Angles(0, 0, math.rad(28))
+				part("Fence brace", braceCf, Vector3.new(braceLength, 0.28, 0.28), P.timberMid, M.WoodPlanks, detail)
 				braces += 1
 			end
 		end

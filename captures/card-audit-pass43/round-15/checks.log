@@ -1,0 +1,24 @@
+=== FAIL FIRST (HEAD 71de6f4ff) exit 1 ===
+test_filters_scroll_clamp (scripts.test.test_card_pass43_round15.T.test_filters_scroll_clamp) ... FAIL
+
+======================================================================
+FAIL: test_filters_scroll_clamp (scripts.test.test_card_pass43_round15.T.test_filters_scroll_clamp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass43-base/scripts/test/test_card_pass43_round15.py", line 22, in test_filters_scroll_clamp
+    self.assertIn(token, block, token)
+AssertionError: 'local canvasH = (scroll.CanvasSize and scroll.CanvasSize.Y and scroll.CanvasSize.Y.Offset) or 0' not found in 'local function layoutFilters()\n\tlocal camera = workspace.CurrentCamera\n\tlocal screenW = math.max(page.AbsoluteSize.X, (camera and camera.ViewportSize.X) or 320)\n\tif screenW ~= screenW then\n\t\tscreenW = 320\n\tend\n\tif screenW < 1 or screenW == math.huge then\n\t\tscreenW = 320\n\tend\n\tlocal width = math.max(FILTER_MIN_W, screenW - HudLayout.MARGIN * 2)\n\tlocal count = math.max(1, #filterOrder)\n\tlocal cols = math.max(1, math.min(count, math.floor((width + FILTER_GAP) / (FILTER_MIN_W + FILTER_GAP))))\n\tlocal cellW = math.floor((width - FILTER_GAP * (cols - 1)) / cols)\n\tlocal rows = math.ceil(count / cols)\n\tlocal barH = rows * FILTER_H + (rows - 1) * FILTER_GAP\n\tfilterLayout.CellSize = UDim2.fromOffset(cellW, FILTER_H)\n\tfilterBar.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, barH)\n\tfor _, b in ipairs(filterOrder) do\n\t\tb.Size = UDim2.fromOffset(cellW, FILTER_H)\n\tend\n\tlocal scrollY = 52 + barH + 4\n\tlocal screenH = math.max(page.AbsoluteSize.Y, (camera and camera.ViewportSize.Y) or 480)\n\tif screenH ~= screenH or screenH < 1 then\n\t\tscreenH = 480\n\tend\n\tif screenH == math.huge then\n\t\tscreenH = 480\n\tend\n\tlocal scrollH = math.max(80, screenH - scrollY - 60)\n\tlocal maxScrollY = math.max(52, screenH - 80 - 60)\n\tif scrollY > maxScrollY then\n\t\tscrollY = maxScrollY\n\t\tscrollH = math.max(80, screenH - scrollY - 60)\n\tend\n\tlocal minScrollH = math.max(24, screenH - scrollY - 16)\n\tif scrollH > minScrollH then\n\t\tscrollH = minScrollH\n\tend\n\tfilterBar.Visible = scrollY >= 52 + barH + 4\n\tscroll.Position = UDim2.fromOffset(HudLayout.MARGIN, scrollY)\n\tscroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, scrollH)\nend\n' : local canvasH = (scroll.CanvasSize and scroll.CanvasSize.Y and scroll.CanvasSize.Y.Offset) or 0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+=== AFTER FIX exit 0 ===
+test_filters_scroll_clamp (scripts.test.test_card_pass43_round15.T.test_filters_scroll_clamp) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+

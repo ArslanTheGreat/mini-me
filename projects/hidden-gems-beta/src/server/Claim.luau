@@ -235,9 +235,9 @@ local function buildPlot(index: number, centre: Vector3)
 	local armBase = CFrame.new(armPivot) * CFrame.Angles(0, 0, math.rad(-2)) * CFrame.new(3.7, 0, 0)
 	local arm = part(model, "Hoist arm", Vector3.new(7.4, 0.5, 0.6), armBase,
 		Color3.fromRGB(168, 128, 84), Enum.Material.WoodPlanks)
-	local hook = part(model, "Hoist hook", Vector3.new(0.7, 0.7, 0.7), hoistAt + Vector3.new(6.2, 7.5, 0),
+	local hook = part(model, "Hoist hook", Vector3.new(0.7, 0.7, 0.7), hoistAt + Vector3.new(6.2, 6.9, 0),
 		Color3.fromRGB(212, 186, 120), Enum.Material.Metal)
-	local rope = part(model, "Hoist rope", Vector3.new(0.12, 2.6, 0.12), armBase * CFrame.new(3.6, -0.6, 0),
+	local rope = part(model, "Hoist rope", Vector3.new(0.12, 0.66, 0.12), hoistAt + Vector3.new(6.2, 7.57, 0),
 		Color3.fromRGB(60, 52, 44), Enum.Material.SmoothPlastic)
 
 	-- the sign post, with the owner board
@@ -264,7 +264,7 @@ local function buildPlot(index: number, centre: Vector3)
 	claimPrompt.RequiresLineOfSight = false
 	claimPrompt.Parent = claimPad
 
-	local collectPad = part(model, "Collect pad", Vector3.new(4, 1.2, 3), base + Vector3.new(4.2, 0.5, -half - 3),
+	local collectPad = part(model, "Collect pad", Vector3.new(4, 1.2, 3), base + Vector3.new(6.0, 0.5, -half - 3),
 		Color3.fromRGB(255, 214, 120), Enum.Material.WoodPlanks, { CanQuery = true, CanTouch = true })
 	local collectPrompt = Instance.new("ProximityPrompt")
 	collectPrompt.Name = "CollectPrompt"
@@ -380,7 +380,7 @@ local function clearShelf(plot)
 end
 
 local function addSlot(plot, tier: number, side: number, kind: string, colour: Color3)
-	local at = plot.shelfAt + Vector3.new(side * 1.5, 1.05 + (tier - 1) * 1.5, 0)
+	local at = plot.shelfAt + Vector3.new(side, 1.025 + (tier - 1) * 1.5, 0)
 	local holderSlot = Instance.new("Model")
 	holderSlot.Name = "Slot"
 	local gemPart = part(holderSlot, "Gem", Vector3.new(1.2, 1.2, 1.2), CFrame.new(at + Vector3.new(0, 0.6, 0)),

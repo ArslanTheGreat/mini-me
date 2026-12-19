@@ -70,7 +70,13 @@ local function saved(player)
 	return c, Save
 end
 local function of(player)
-	local c = saved(player)
+	local savedOk, c = pcall(saved, player)
+	if not savedOk then
+		c = nil
+	end
+	if c ~= nil and type(c) ~= "table" then
+		c = nil
+	end
 	if c then
 		state[player] = c
 		return c
@@ -107,6 +113,20 @@ local function push(player)
 	if not okState or type(s) ~= "table" then
 		return
 	end
+	if type(s.party) ~= "table" then s.party = { STARTER } end
+	if type(s.met) ~= "table" then s.met = {} end
+	if type(s.bond) ~= "table" then s.bond = {} end
+	if type(s.mode) ~= "table" then s.mode = {} end
+	local cleanParty = {}
+	for _, id in ipairs(s.party) do
+		if type(id) == "string" and id ~= "" then
+			table.insert(cleanParty, id)
+		end
+	end
+	if #cleanParty == 0 then
+		cleanParty = { STARTER }
+	end
+	s.party = cleanParty
 	local function setAttr(name, value)
 		pcall(function()
 			player:SetAttribute(name, value)
@@ -193,7 +213,12 @@ function Cards.addBond(player: Player, girlId: string, amount, source: string)
 		s.revealed[girlId] = true
 		print(string.format("[Cards] reveal %s fires once, card is now hers", g.name))
 		if revealEvent then
-			revealEvent:FireClient(player, Cards.state(player), girlId)
+			local revealOk, revealErr = pcall(function()
+				revealEvent:FireClient(player, Cards.state(player), girlId)
+			end)
+			if not revealOk then
+				print("[Cards] reveal failed: " .. tostring(revealErr))
+			end
 		end
 	end
 	-- Pass 12 round 6: one persist helper owns the push and save after a bond change too.

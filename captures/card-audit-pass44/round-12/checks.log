@@ -1,0 +1,24 @@
+=== FAIL FIRST (HEAD 08ead204c) exit 1 ===
+test_b_same_frame_visibility (scripts.test.test_card_pass44_round12.T.test_b_same_frame_visibility) ... FAIL
+
+======================================================================
+FAIL: test_b_same_frame_visibility (scripts.test.test_card_pass44_round12.T.test_b_same_frame_visibility)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass44-base/scripts/test/test_card_pass44_round12.py", line 17, in test_b_same_frame_visibility
+    self.assertIn("applyCardVisibility()", block)
+AssertionError: 'applyCardVisibility()' not found in 'if input.KeyCode == Enum.KeyCode.B then\n\t\tif overlayOpen() then\n\t\t\treturn\n\t\tend\n\t\tcardsOn = not cardsOn\n\t\tlocal show = cardsOn and not overlayOpen()\n\t\tfor i, c in ipairs(cards) do\n\t\t\tc.gui.Enabled = show\n\t\t\tif i > cardViewportLimit() then\n\t\t\t\tc.gui.Enabled = false\n\t\t\tend\n\t\tend\n\t\tprint(string.format("[Companions] floating cards %s", cardsOn and "on" or "off"))\n\tend\nend)\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+=== AFTER FIX exit 0 ===
+test_b_same_frame_visibility (scripts.test.test_card_pass44_round12.T.test_b_same_frame_visibility) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+

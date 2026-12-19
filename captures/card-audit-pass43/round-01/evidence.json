@@ -1,0 +1,11 @@
+{
+  "round": 1,
+  "title": "Face rows inside lower DATA half",
+  "test": "scripts/test/test_card_pass43_round01.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "CardArt.FACE_ROWS declares seven rows; all fit 128 x 84 DATA with no overlap.",
+  "proof": "captures/card-audit-pass43/round-01/checks.log"
+}

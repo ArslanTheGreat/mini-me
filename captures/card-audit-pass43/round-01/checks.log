@@ -1,0 +1,27 @@
+=== FAIL FIRST (HEAD 71de6f4ff) exit 1 ===
+test_face_rows_inside_data (scripts.test.test_card_pass43_round01.T.test_face_rows_inside_data) ... FAIL
+
+======================================================================
+FAIL: test_face_rows_inside_data (scripts.test.test_card_pass43_round01.T.test_face_rows_inside_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass43-base/scripts/test/test_card_pass43_round01.py", line 16, in test_face_rows_inside_data
+    rows = face_rows(src)
+           ^^^^^^^^^^^^^^
+  File "/tmp/pass43-base/scripts/test/card_pass43_pin.py", line 32, in face_rows
+    raise AssertionError("CardArt.FACE_ROWS is missing")
+AssertionError: CardArt.FACE_ROWS is missing
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+=== AFTER FIX exit 0 ===
+test_face_rows_inside_data (scripts.test.test_card_pass43_round01.T.test_face_rows_inside_data) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+

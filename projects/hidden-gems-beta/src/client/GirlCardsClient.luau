@@ -745,6 +745,14 @@ local function layoutFilters()
 	filterBar.Visible = scrollY >= 52 + barH + 4
 	scroll.Position = UDim2.fromOffset(HudLayout.MARGIN, scrollY)
 	scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, scrollH)
+	local canvasH = (scroll.CanvasSize and scroll.CanvasSize.Y and scroll.CanvasSize.Y.Offset) or 0
+	local viewH = (scroll.AbsoluteSize and scroll.AbsoluteSize.Y) or 0
+	local limit = math.max(0, canvasH - viewH)
+	local cur = scroll.CanvasPosition.Y
+	if cur ~= cur or cur == math.huge or cur == -math.huge then
+		cur = 0
+	end
+	scroll.CanvasPosition = Vector2.new(0, math.max(0, math.min(limit, cur)))
 end
 local boundCamera = nil
 local viewportConn = nil
@@ -1404,6 +1412,18 @@ detailPage.BackgroundTransparency = 1
 detailPage.ZIndex = 38
 detailPage.Parent = detailContent
 
+local function finiteViewport(viewW, viewH)
+	local w = tonumber(viewW) or 320
+	local h = tonumber(viewH) or 480
+	if w ~= w or w < 1 or w == math.huge or w == -math.huge then
+		w = 320
+	end
+	if h ~= h or h < 1 or h == math.huge or h == -math.huge then
+		h = 480
+	end
+	return w, h
+end
+
 local function detailMetrics(viewW, viewH)
 	if type(viewW) ~= "number" or viewW ~= viewW or viewW < 1 or viewW == math.huge then
 		viewW = 320
@@ -1411,6 +1431,7 @@ local function detailMetrics(viewW, viewH)
 	if type(viewH) ~= "number" or viewH ~= viewH or viewH < 1 or viewH == math.huge then
 		viewH = 480
 	end
+	viewW, viewH = finiteViewport(viewW, viewH)
 	local panelW = math.min(DETAIL_MAX_W, math.max(200, viewW - DETAIL_MARGIN * 2))
 	local panelH = math.max(160, math.min(DETAIL_MAX_H, viewH - DETAIL_MARGIN * 2))
 	local innerW = panelW - DETAIL_PAD * 2 - 4
@@ -1422,10 +1443,17 @@ local function detailMetrics(viewW, viewH)
 	local pageY = DETAIL_PAD + cardH + DETAIL_GAP
 	local contentH = pageY + pageH + DETAIL_PAD
 	local maxScroll = math.max(0, contentH - (panelH - DETAIL_HEADER_H))
+	local cardX = math.max(0, math.floor((innerW - cardW) / 2))
+	local cardY = DETAIL_PAD
 	return {
+		viewW = viewW,
+		viewH = viewH,
 		panelW = panelW,
 		panelH = panelH,
 		innerW = innerW,
+		maxCardW = maxCardW,
+		cardX = cardX,
+		cardY = cardY,
 		cardW = cardW,
 		cardH = cardH,
 		pageH = pageH,
@@ -1433,6 +1461,18 @@ local function detailMetrics(viewW, viewH)
 		contentH = contentH,
 		maxScroll = maxScroll,
 	}
+end
+
+local function clampDetailScroll(value, maxScroll)
+	local y = tonumber(value) or 0
+	if y ~= y or y == math.huge or y == -math.huge then
+		y = 0
+	end
+	local limit = tonumber(maxScroll) or 0
+	if limit ~= limit or limit < 0 or limit == math.huge then
+		limit = 0
+	end
+	return math.max(0, math.min(limit, y))
 end
 
 layoutDetail = function()
@@ -1444,6 +1484,8 @@ layoutDetail = function()
 	detailScroll.Size = UDim2.new(1, 0, 1, -DETAIL_HEADER_H)
 	detailContent.Size = UDim2.fromOffset(m.innerW, m.contentH)
 	detailScroll.CanvasSize = UDim2.new(0, 0, 0, m.contentH)
+	detailScroll.ScrollingDirection = Enum.ScrollingDirection.Y
+	detailScroll.ScrollingEnabled = true
 	local maxScroll = math.max(0, m.contentH - (m.panelH - DETAIL_HEADER_H))
 	if type(m.maxScroll) == "number" and m.maxScroll == m.maxScroll and m.maxScroll >= 0 then
 		maxScroll = m.maxScroll
@@ -1452,6 +1494,7 @@ layoutDetail = function()
 	if scrollY ~= scrollY or scrollY == math.huge or scrollY == -math.huge then
 		scrollY = 0
 	end
+	scrollY = clampDetailScroll(scrollY, maxScroll)
 	detailScroll.CanvasPosition = Vector2.new(0, math.max(0, math.min(maxScroll, scrollY)))
 	detailMount.Position = UDim2.fromOffset(math.floor((m.innerW - m.cardW) / 2) - 2, DETAIL_PAD - 2)
 	detailMount.Size = UDim2.fromOffset(m.cardW + 4, m.cardH + 4)
@@ -1466,6 +1509,29 @@ page:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
 		layoutDetail()
 	end
 end)
+
+local detailViewportConn = nil
+local detailBoundCamera = nil
+local function bindDetailViewport()
+	local camera = workspace.CurrentCamera
+	if camera == detailBoundCamera then
+		return
+	end
+	detailBoundCamera = camera
+	if detailViewportConn then
+		detailViewportConn:Disconnect()
+		detailViewportConn = nil
+	end
+	if camera then
+		detailViewportConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+			if detail and detail.Visible then
+				layoutDetail()
+			end
+		end)
+	end
+end
+bindDetailViewport()
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindDetailViewport)
 
 openDetail = function(target)
 	local girl = nil
@@ -1519,6 +1585,12 @@ openDetail = function(target)
 	detail.Visible = true
 	if not sameGirl then
 		detailScroll.CanvasPosition = Vector2.zero
+	end
+	if sameGirl then
+		local sameY = detailScroll.CanvasPosition.Y
+		if sameY ~= sameY or sameY == math.huge or sameY == -math.huge then
+			detailScroll.CanvasPosition = Vector2.new(0, 0)
+		end
 	end
 	layoutDetail()
 	local bondValue = CardArt.bondFraction(girl.bond)
@@ -2879,6 +2951,12 @@ function refreshAllNow()
 end
 
 -- Pass 90: the CARDS button is gone. C still opens the page, and the bag has a CARDS slot that calls this.
+local function resetCollectionScroll()
+	if scroll and scroll.CanvasPosition.Y ~= 0 then
+		scroll.CanvasPosition = Vector2.new(0, 0)
+	end
+end
+
 closePage = function()
 	page.Visible = false
 	if detail then
@@ -2888,6 +2966,8 @@ closePage = function()
 	if detailCard then detailCard:ClearAllChildren() end
 	if detailPage then detailPage:ClearAllChildren() end
 	if detailScroll then detailScroll.CanvasPosition = Vector2.zero end
+	if scroll then scroll.CanvasPosition = Vector2.zero end
+	resetCollectionScroll()
 	pcall(function()
 		if playerGui:GetAttribute("EdgeMenu") == "CARDS" then
 			playerGui:SetAttribute("EdgeMenu", nil)
@@ -2908,12 +2988,22 @@ local function openPage()
 	layoutFilters()
 	drawPageNow()
 end
+local function reflowVisibleDetail()
+	if page.Visible and detail and detail.Visible then
+		layoutDetail()
+	end
+end
+
 local function togglePage(on)
 	local show = if type(on) == "boolean" then on else not page.Visible
 	if show then
 		if page.Visible then
 			layoutFilters()
 			drawPageNow()
+			if detail and detail.Visible then
+				layoutDetail()
+			end
+			reflowVisibleDetail()
 		else
 			openPage()
 		end

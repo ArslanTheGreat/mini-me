@@ -1,0 +1,24 @@
+=== FAIL FIRST (HEAD 08ead204c) exit 1 ===
+test_saved_table_type_guard (scripts.test.test_card_pass44_round18.T.test_saved_table_type_guard) ... FAIL
+
+======================================================================
+FAIL: test_saved_table_type_guard (scripts.test.test_card_pass44_round18.T.test_saved_table_type_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass44-base/scripts/test/test_card_pass44_round18.py", line 16, in test_saved_table_type_guard
+    self.assertIn('if c ~= nil and type(c) ~= "table" then\n\t\tc = nil\n\tend', block)
+AssertionError: 'if c ~= nil and type(c) ~= "table" then\n\t\tc = nil\n\tend' not found in 'local function of(player)\n\tlocal savedOk, c = pcall(saved, player)\n\tif not savedOk then\n\t\tc = nil\n\tend\n\tif c then\n\t\tstate[player] = c\n\t\treturn c\n\tend\n\tlocal s = state[player]\n\tif not s then\n\t\ts = blank()\n\t\tstate[player] = s\n\tend\n\treturn s\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+=== AFTER FIX exit 0 ===
+test_saved_table_type_guard (scripts.test.test_card_pass44_round18.T.test_saved_table_type_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+

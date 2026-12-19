@@ -1,0 +1,24 @@
+=== FAIL FIRST (HEAD 71de6f4ff) exit 1 ===
+test_of_saved_pcall (scripts.test.test_card_pass43_round18.T.test_of_saved_pcall) ... FAIL
+
+======================================================================
+FAIL: test_of_saved_pcall (scripts.test.test_card_pass43_round18.T.test_of_saved_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass43-base/scripts/test/test_card_pass43_round18.py", line 14, in test_of_saved_pcall
+    self.assertIn("local savedOk, c = pcall(saved, player)", block)
+AssertionError: 'local savedOk, c = pcall(saved, player)' not found in 'local function of(player)\n\tlocal c = saved(player)\n\tif c then\n\t\tstate[player] = c\n\t\treturn c\n\tend\n\tlocal s = state[player]\n\tif not s then\n\t\ts = blank()\n\t\tstate[player] = s\n\tend\n\treturn s\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+=== AFTER FIX exit 0 ===
+test_of_saved_pcall (scripts.test.test_card_pass43_round18.T.test_of_saved_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+

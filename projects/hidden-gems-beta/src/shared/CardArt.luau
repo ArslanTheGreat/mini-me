@@ -201,6 +201,19 @@ CardArt.HERO_NAME = { x = 10, y = 3, w = 84, h = 32 }
 CardArt.HERO_RANK = { x = 98, y = 4, w = 20, h = 20 }
 CardArt.HERO_TOKEN = { x = 105, y = 26, w = 10, h = 10 }
 CardArt.HERO_STAT_W = 108
+-- pass 44: minimum face row size and finite-number guard for long or missing values
+CardArt.FACE_ROW_MIN = 1
+-- pass 43: explicit face rows inside DATA; tests keep every row inside the 128 x 84 lower half
+CardArt.HERO_STATS = { x = 10, y = 69, w = 108, h = 13 }
+CardArt.FACE_ROWS = {
+	{ name = "name", x = 10, y = 3, w = 84, h = 32 },
+	{ name = "rarity", x = 10, y = 36, w = 62, h = 13 },
+	{ name = "rank", x = 98, y = 4, w = 20, h = 20 },
+	{ name = "token", x = 105, y = 26, w = 10, h = 10 },
+	{ name = "rule", x = 10, y = 51, w = 108, h = 1 },
+	{ name = "ability", x = 10, y = 54, w = 108, h = 13 },
+	{ name = "stats", x = 10, y = 69, w = 108, h = 13 },
+}
 
 local INK = Color3.fromRGB(18, 16, 14) -- #12100E, the card background
 local FRAME = Color3.fromRGB(54, 47, 40) -- #362F28, the stone frame plate
@@ -696,6 +709,96 @@ local function fitLineSize(value, width, sizes, font)
 	return sizes[#sizes]
 end
 CardArt.fitLineSize = fitLineSize
+
+local function finiteNumber(value)
+	local n = tonumber(value)
+	return n ~= nil and n == n and n ~= math.huge and n ~= -math.huge
+end
+
+local function finiteRect(r)
+	if type(r) ~= "table" then
+		return false
+	end
+	return finiteNumber(r.x) and finiteNumber(r.y) and finiteNumber(r.w) and finiteNumber(r.h)
+end
+
+-- pass 43: the face split keeps the image on top and all text in the lower DATA box
+function CardArt.faceSplitOk()
+	if type(CardArt.HERO) ~= "table" or type(CardArt.DATA) ~= "table" then
+		return false
+	end
+	if not finiteRect(CardArt.HERO) or not finiteRect(CardArt.DATA) then
+		return false
+	end
+	return CardArt.HERO.x == CardArt.DATA.x
+		and CardArt.HERO.w == CardArt.DATA.w
+		and CardArt.DATA.y == CardArt.HERO.y + CardArt.HERO.h
+		and CardArt.HERO.h >= CardArt.DATA.h
+		and CardArt.DATA.y - (CardArt.HERO.y + CardArt.HERO.h) == 0
+end
+
+function CardArt.faceRowsFit()
+	if type(CardArt.FACE_ROWS) ~= "table" or type(CardArt.DATA) ~= "table" then
+		return false
+	end
+	local rows = CardArt.FACE_ROWS
+	local seen = {}
+	for i, row in ipairs(rows) do
+		if type(row) ~= "table" then
+			return false
+		end
+		if type(row.name) ~= "string" or row.name == "" or seen[row.name] then
+			return false
+		end
+		seen[row.name] = true
+		local x, y, w, h = tonumber(row.x), tonumber(row.y), tonumber(row.w), tonumber(row.h)
+		if not x or not y or not w or not h then
+			return false
+		end
+		if not finiteNumber(row.x) or not finiteNumber(row.y) or not finiteNumber(row.w) or not finiteNumber(row.h) then
+			return false
+		end
+		if w < CardArt.FACE_ROW_MIN or h < CardArt.FACE_ROW_MIN then
+			return false
+		end
+		if x < 0 or y < 0 or x + w > CardArt.DATA.w or y + h > CardArt.DATA.h then
+			return false
+		end
+		for j = i + 1, #rows do
+			local other = rows[j]
+			if type(other) == "table" then
+				local ox, oy, ow, oh = tonumber(other.x), tonumber(other.y), tonumber(other.w), tonumber(other.h)
+				if ox and oy and ow and oh then
+					local apart = x + w <= ox or ox + ow <= x or y + h <= oy or oy + oh <= y
+					if not apart then
+						return false
+					end
+				end
+			end
+		end
+	end
+	return true
+end
+
+function CardArt.faceBottomSlack()
+	if type(CardArt.DATA) ~= "table" or type(CardArt.HERO_STATS) ~= "table" then
+		return -1
+	end
+	local bottom = (tonumber(CardArt.HERO_STATS.y) or 0) + (tonumber(CardArt.HERO_STATS.h) or 0)
+	local slack = (tonumber(CardArt.DATA.h) or 0) - bottom
+	return math.max(0, slack)
+end
+
+function CardArt.faceSlackOk()
+	if not finiteRect(CardArt.DATA) or not finiteRect(CardArt.HERO_STATS) then
+		return false
+	end
+	if CardArt.HERO_STATS.w <= 0 or CardArt.HERO_STATS.h <= 0 then
+		return false
+	end
+	local slack = CardArt.DATA.h - (CardArt.HERO_STATS.y + CardArt.HERO_STATS.h)
+	return slack >= 2
+end
 
 -- pass 5: state bond is 0..100; bad, NaN or infinite values fall to 0 and clamp 0..1
 function CardArt.bondFraction(value)
