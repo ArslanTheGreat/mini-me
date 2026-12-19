@@ -6456,4 +6456,5 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 ## 2026-12-19 CST - Card audit pass 57 closed (TEST ONLY)
 
 - Card audit pass 57 started on main `0ee7be9ea` with fix/tests `714310680`: 20 fresh fail-first TEST ONLY rounds in GirlCardsClient, GirlCompanions, GirlCards, FindTruth and FindGround; focused 20 OK, card suite 1278 OK (skipped=34), count mirror 9829 before origin merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass57/, doc docs/CARD-AUDIT-PASS57.md.
+- Origin/main `212481683` (pickaxe feel passes 94 and 95) kept both sides in merge `09128312a`; final count mirror 9869 (origin 9849 + 20 pass 57 tests); merged tree focused 20 OK and card suite 1278 OK (skipped=34); proof ledger clean and QUEUE OK.
 - Owed: TahaLaptop Studio Play checklist in docs/CARD-AUDIT-PASS57.md items 1-5 plus pass 56/55 owed items; owner notes HG_TalkOpen no writer and HUD 16 vs server 14 recommendation (align HUD to 14); TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.

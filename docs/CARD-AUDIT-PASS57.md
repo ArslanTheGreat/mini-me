@@ -1,6 +1,6 @@
 # Card audit pass 57 - 20 fresh fail-first card reveal/hold, companion, cold-boot and find-report rounds (TEST ONLY)
 
-Pass 57 follows card audit pass 56 (`0ee7be9ea`) and keeps earlier passes intact. Pass 57 started on `0ee7be9ea`; origin/main was fetched fresh at the start and was unchanged; fix/tests commit `714310680`. 20 fresh fail-first rounds cover `GirlCardsClient.luau`, `GirlCompanions.luau`, `GirlCards.luau`, `FindTruth.luau` and `FindGround.luau`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+Pass 57 follows card audit pass 56 (`0ee7be9ea`) and keeps earlier passes intact. Pass 57 started on `0ee7be9ea`; origin/main was fetched fresh at the start and was unchanged; fix/tests commit `714310680`; origin/main later advanced to `212481683` (pickaxe feel passes 94 and 95) and was merged keeping both sides in `09128312a`; final count mirror `9869`. 20 fresh fail-first rounds cover `GirlCardsClient.luau`, `GirlCompanions.luau`, `GirlCards.luau`, `FindTruth.luau` and `FindGround.luau`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
 ## Findings and fixes
 
@@ -24,7 +24,8 @@ Pass 57 follows card audit pass 56 (`0ee7be9ea`) and keeps earlier passes intact
 - Clean base `0ee7be9ea`: 20 pass 57 tests failed first, `Ran 20 tests FAILED (failures=20)` (`captures/card-audit-pass57/fail-first.log`).
 - Focused pass 57 after fix: `Ran 20 tests OK` (`captures/card-audit-pass57/focused.log`).
 - Card suite after fix: `Ran 1278 tests OK (skipped=34)` (`captures/card-audit-pass57/card-suite.log`).
-- Count mirror: `9829` before origin merge (9809 base + 20 new tests); README and progress mirror updated; `test_count_mirror.py` passes.
+- Count mirror: `9829` before origin merge (9809 base + 20 new tests); final `9869` on merged tree `09128312a` (origin `9849` + 20 pass 57 tests); README and progress mirror updated; `test_count_mirror.py` passes.
+- Merged tree `09128312a` (origin/main `212481683`): focused pass 57 `Ran 20 tests OK` (`captures/card-audit-pass57/focused-merged.log`), card suite `Ran 1278 tests OK (skipped=34)` (`captures/card-audit-pass57/card-suite-merged.log`).
 - `python3 scripts/proof_ledger.py --check`: clean after 20 TEST ONLY rows added.
 - `python3 scripts/queue_check.py`: `QUEUE OK`.
 - Heading via `scripts/post_heading.py`: Central-time `FROM: BUCK` heading names the open claim.
