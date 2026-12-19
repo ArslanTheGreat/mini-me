@@ -6009,6 +6009,26 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 - Card audit pass 51 landed on main base `63e930868` with fix/tests `c83031174`: 20 fresh fail-first met and not-met collection state rounds; focused 20 OK, card suite 1158 OK (skipped=34), count mirror 9329, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass51/, doc CARD-AUDIT-PASS51.md, BETA/map CardArt and GirlCardsClient byte-identical.
 - Owed: TahaLaptop Studio Play check of pass 51 items 1-6 in docs/CARD-AUDIT-PASS51.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
 
+| Card audit pass 53 | 01 | Pass 53 round 01: the meet trigger has one named 14 stud radius shared by the find watcher. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 02 | Pass 53 round 02: only built find spots on the six real map zones trigger a meet. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 03 | Pass 53 round 03: starter mica unlocks by design for a new profile and all other girls start locked. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 04 | Pass 53 round 04: first meet sets met once, pushes state once and saves once. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 05 | Pass 53 round 05: first unlock clears the veil and detail placeholders with the live met state. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 06 | Pass 53 round 06: count, party edge and tier/family counts read the unlocked met state. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 07 | Pass 53 round 07: a duplicate meet for the same girl returns before push and persist. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 08 | Pass 53 round 08: two triggers in the same second cannot double print, push or save. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 09 | Pass 53 round 09: two players meeting the same girl keep separate state with no shared duplicate. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 10 | Pass 53 round 10: duplicate meet never adds a duplicate party entry or exceeds three slots. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 11 | Pass 53 round 11: a met girl stays met after respawn and rejoin from the saved profile. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 12 | Pass 53 round 12: the saved and snapshot met lists hold each known id once with no duplicates. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 13 | Pass 53 round 13: unknown saved met ids are dropped and never enter state or snapshot. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 14 | Pass 53 round 14: wrong-type saved met values are dropped, only boolean true counts. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 15 | Pass 53 round 15: the saved party list drops unknown ids, wrong types and duplicates. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 16 | Pass 53 round 16: two find spots inside the radius both trigger when zones overlap. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 17 | Pass 53 round 17: meeting two girls in one frame leaves a count of 2 / 43. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 18 | Pass 53 round 18: both girls in a two-girl unlock drop their veils and open detail unlocked. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 19 | Pass 53 round 19: duplicate meet fires no repeated Changed event or unlock spam. TEST ONLY. | ef1110f6e | TEST ONLY |
+| Card audit pass 53 | 20 | Pass 53 round 20: byte-identical server copies, card style untouched and the pass 53 meet rules. Tests and proof: 20 tests failed first on clean base fd6f17622 (failures=20) then 20 OK, card suite 1198 OK (skipped 34), proof captures/card-audit-pass53/, doc CARD-AUDIT-PASS53, count mirror 9489. TEST ONLY. | ef1110f6e | TEST ONLY |
 | map pass 51 | 1 | Fault: RusticForms.luau buildTree() Tree trunk: The 3.4-wide Tree trunk was built with CanCollide=false, so a player could walk straight through a big trunk. Fix: Set trunk.CanCollide = true; CanQuery and CanTouch stay false so the trunk never blocks a prompt or a touch handler. TEST ONLY. | 2889cc243 | TEST ONLY |
 | map pass 51 | 2 | Fault: RusticForms.luau buildTree() Tree trunk split: The split tree trunk was built with CanCollide=false, so the fork could be walked through. Fix: Set split.CanCollide = true; CanQuery and CanTouch stay false. TEST ONLY. | 2889cc243 | TEST ONLY |
 | map pass 51 | 3 | Fault: RusticForms.luau buildTree() Root flare: The thick root flares at every trunk base were built with CanCollide=false and could be walked through. Fix: Set rootFlare.CanCollide = true; the low 0.55 profile is stepped over, not through. TEST ONLY. | 2889cc243 | TEST ONLY |
@@ -6029,6 +6049,7 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 | map pass 51 | 18 | Fault: Clutter.luau lanternStand() Lantern stand post: The 0.16 x 3.2 lantern stand post on the street was collidable and snagged players. Fix: Make the Lantern stand post non-colliding; the stand is decoration only. TEST ONLY. | 2889cc243 | TEST ONLY |
 | map pass 51 | 19 | Fault: Clutter.luau pulleyBasket() Pulley post: The thin 0.2 x 3.0 pulley post stood at the first deck landing mouth and snagged the climb path. Fix: Make the Pulley post non-colliding so the landing mouth stays clear. TEST ONLY. | 2889cc243 | TEST ONLY |
 | map pass 51 | 20 | Fault: GreatTreeRoute.luau part() walk surfaces: GreatTreeRoute set CanQuery=false on every solid deck, step, landing and bridge, so camera and interaction rays ignored the walk surfaces. Fix: Set p.CanQuery = collide and true or false; invisible edge guards still reset CanQuery=false right after they are made. TEST ONLY. | 2889cc243 | TEST ONLY |
+
 ## 2026-12-19 00:37 CST - card audit pass 52 closed (TEST ONLY)
 
 - Card audit pass 52 landed on main base `943c86477` with fix/tests `bd2739f9b`: 20 fresh fail-first zone hint, locked detail and first-run rounds; focused 20 OK, card suite 1178 OK (skipped=34), count mirror 9389, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass52/, doc CARD-AUDIT-PASS52.md, BETA/map CardArt and GirlCardsClient byte-identical.
@@ -6058,3 +6079,7 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 
 - NPC audit pass 50 landed on main `395e31a4a` with fix/tests `6a54bf462`: 20 fresh fail-first play-facing side-effect rounds on paging caps, TalkPage/TalkPages attributes, ClickablePrompt/Active and grey flash, Guidance save-load retry, and Guidance old labels; focused 20 OK, all NPC 1012 OK (skipped=172), origin/main a721795b2 kept both sides in 00c1df51d then origin/main 7c084a8dd kept both sides in a9c5a2199, final count mirror 9429 on the merged tree (9409 origin plus 20 pass 50), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass50/, doc NPC-AUDIT-PASS50.md.
 - Owed: TahaLaptop Studio Play check of pass 50 checklist; TEST ONLY, 0 Studio Play frames, no save, no publish.
+## 2026-12-19 00:47 CST - card audit pass 53 closed (TEST ONLY)
+
+- Card audit pass 53 landed on main base `fd6f17622` with fix/tests `ef1110f6e`: 20 fresh fail-first meet trigger, unlock, duplicate meet and persistence rounds; focused 20 OK, card suite 1198 OK (skipped=34), count mirror 9489, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass53/, doc CARD-AUDIT-PASS53.md, BETA/map GirlCards.luau byte-identical.
+- Fixes: named MEET_RADIUS 14 and built-zone guard in watchFinds; duplicate Cards.meet returns before push/persist so no repeated Changed refresh or save; saved met values require boolean true and state/snapshot/party cleaning stays roster-only and deduplicated. Owed: TahaLaptop Studio Play check of pass 53 items 1-4 in docs/CARD-AUDIT-PASS53.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
