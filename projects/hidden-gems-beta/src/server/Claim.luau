@@ -33,6 +33,25 @@ local byPlayer = {}
 local lastSeen = {}
 local savedOwner = {}
 
+-- Pass 53: the control hooks act only for the owner or a devAllow tester, never the first normal player.
+local function controlPlayer()
+	for _, p in ipairs(Players:GetPlayers()) do
+		if type(Config.devAllow) == "table" and Config.devAllow[p.UserId] == true then
+			return p
+		end
+	end
+	return nil
+end
+local controlAt = 0
+local function controlReady()
+	local now = os.clock()
+	if now - controlAt < 0.25 then
+		return false
+	end
+	controlAt = now
+	return true
+end
+
 local function corner()
 	return Enum.Material.SmoothPlastic
 end
@@ -335,10 +354,27 @@ local function buildPlot(index: number, centre: Vector3)
 	}
 	table.insert(plots, plot)
 
+	local promptAt = setmetatable({}, { __mode = "k" })
 	claimPrompt.Triggered:Connect(function(player)
+		if typeof(player) ~= "Instance" or not player:IsA("Player") then
+			return
+		end
+		local now = os.clock()
+		if promptAt[player] and now - promptAt[player] < 0.3 then
+			return
+		end
+		promptAt[player] = now
 		Claim.claim(player, plot)
 	end)
 	collectPrompt.Triggered:Connect(function(player)
+		if typeof(player) ~= "Instance" or not player:IsA("Player") then
+			return
+		end
+		local now = os.clock()
+		if promptAt[player] and now - promptAt[player] < 0.3 then
+			return
+		end
+		promptAt[player] = now
 		Claim.collect(player, plot)
 	end)
 	return plot
@@ -880,14 +916,16 @@ function Claim.start()
 		return Claim.report()
 	end)
 	hook("Claim", function(index)
-		local player = Players:GetPlayers()[1]
+		if not controlReady() then return "too fast" end
+		local player = controlPlayer()
 		if not player then
 			return "no player"
 		end
 		return if Claim.claimFor(player, tonumber(index) or 1) then "claimed" else "not claimed"
 	end)
 	hook("Refresh", function()
-		local player = Players:GetPlayers()[1]
+		if not controlReady() then return "too fast" end
+		local player = controlPlayer()
 		local plot = player and byPlayer[player]
 		if not plot then
 			return "no plot"
@@ -897,6 +935,7 @@ function Claim.start()
 		return string.format("rate %.1f", rate)
 	end)
 	hook("Pay", function()
+		if not controlReady() then return "too fast" end
 		for _, plot in ipairs(plots) do
 			if plot.owner then
 				payTrickle(plot)
@@ -905,14 +944,16 @@ function Claim.start()
 		return "paid"
 	end)
 	hook("Simulate", function(hours)
-		local player = Players:GetPlayers()[1]
+		if not controlReady() then return "too fast" end
+		local player = controlPlayer()
 		if not player then
 			return "no player"
 		end
 		return Claim.simulateReturn(player, tonumber(hours) or 8)
 	end)
 	hook("Collect", function()
-		local player = Players:GetPlayers()[1]
+		if not controlReady() then return "too fast" end
+		local player = controlPlayer()
 		local plot = player and byPlayer[player]
 		if not plot then
 			return "no plot"

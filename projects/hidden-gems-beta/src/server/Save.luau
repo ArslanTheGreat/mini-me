@@ -26,6 +26,8 @@ local Logic = require(game.ReplicatedStorage.Shared.WalletLogic)
 
 -- writes the store refused, keyed by user id: { key, expected, snapshot, attempts }
 local pending = {}
+-- Pass 53: the client-ready handshake is logged once per player, never on every remote spam.
+local readySeen = setmetatable({}, { __mode = "k" })
 
 -- ---------------------------------------------------------------- the client link
 -- ReplicatedStorage.BetaClient is the folder a client waits for. This module creates it on boot, before
@@ -63,6 +65,13 @@ local function publish(state: string)
 		report.Name = "ClientReady"
 		report.Parent = folder
 		report.OnServerEvent:Connect(function(player)
+			if typeof(player) ~= "Instance" or not player:IsA("Player") then
+				return
+			end
+			if readySeen[player] then
+				return
+			end
+			readySeen[player] = true
 			print(string.format("[Save] client link ready for %s (version %s, save %s)", player.Name,
 				tostring(folder:FindFirstChild("Version") and folder.Version.Value or "?"), state))
 		end)
