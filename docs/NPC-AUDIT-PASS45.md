@@ -4,7 +4,7 @@
 `SAVE-LOCK.md` read only, never edited. Pass 45 keeps R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15, no Boofy read-only file edit and no other lane edit.
 Pass 27 to 44 guards and the NPC Play fault fixes (`0a85ff126`) remain intact. No townsperson outfit was changed to uniform black; that decision stays with the owner.
 
-Pass 44 closed on main at `928ac15dc`. This pass started on `71de6f4ff` (newest origin/main at start). Fix and test commit `cd40963a5`. Origin/main moved during the pass to `08ead204c` (map round 20, pickaxe feel pass 75, card audit pass 43 close-out) and was merged keeping both sides in `14a87593b`. Count mirror synced to 8769.
+Pass 44 closed on main at `928ac15dc`. This pass started on `71de6f4ff` (newest origin/main at start). Fix and test commit `cd40963a5`. Origin/main moved during the pass to `08ead204c` (map round 20, pickaxe feel pass 75, card audit pass 43 close-out) and was merged keeping both sides in `14a87593b`; origin/main then moved to `af852372a` (map audit pass 43, card audit pass 44) and was merged keeping both sides in `ed5033627`. Final count mirror 8809.
 
 ## What pass 45 adds
 
@@ -182,9 +182,9 @@ Pass 44 closed on main at `928ac15dc`. This pass started on `71de6f4ff` (newest 
 - All NPC tests after fix: `Ran 912 tests in 1.065s OK (skipped=172)` on this VM.
 - BETA/map copies for all five changed files byte-identical with `cmp`.
 - Proof under `captures/npc-audit-pass45/round-01..20/` with root logs.
-- 20 `npc pass 45` TEST ONLY ledger rows. Count mirror 8769.
+- 20 `npc pass 45` TEST ONLY ledger rows. Final count mirror 8809.
 - `scripts/proof_ledger.py --check` and `scripts/queue_check.py` pass at close.
-- Origin/main `08ead204c` merged keeping both sides in `14a87593b` (map round 20, pickaxe feel pass 75, card audit pass 43 kept).
+- Origin/main `08ead204c` merged keeping both sides in `14a87593b` (map round 20, pickaxe feel pass 75, card audit pass 43 kept); final origin/main `af852372a` merged keeping both sides in `ed5033627` (map audit pass 43, card audit pass 44 kept).
 
 ## Studio Play checks owed (TEST ONLY, 0 Studio Play frames)
 
