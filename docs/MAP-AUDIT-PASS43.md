@@ -4,7 +4,7 @@ Pass 43 is a 20-round non-mine map audit on fetched main `71de6f4ff`. Pass 42 is
 
 Scope is small non-mine map fixes only: geometry, dress, signs, props, walkable floors and edges outside the mine in `GreatTreeRoute`, `TreeRoute`, `RusticFinish`, `RusticForms`, `RusticShapes`, `Claim`, `CuttingHouse` and `RusticLook`. Each round adds a focused test that fails first, then a small fix in BETA source and the matching byte-identical map copy. The mine, mine mouth, mine seams, seam colours and seam payout were not edited, tested, walked, lit or recoloured.
 
-All rounds are TEST ONLY with **0 Studio Play frames**: no Studio Play bridge or PC is reachable from this cloud chat, so real Studio Play proof on TahaLaptop stays owed. No Studio writes, no save, no publish. `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, `Tools.luau`, movement, HUD, lighting and other lanes' active files were not touched. Count mirror is synced to 8734 before the final origin merge.
+All rounds are TEST ONLY with **0 Studio Play frames**: no Studio Play bridge or PC is reachable from this cloud chat, so real Studio Play proof on TahaLaptop stays owed. No Studio writes, no save, no publish. `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, `Tools.luau`, movement, HUD, lighting and other lanes' active files were not touched. Origin/main `08ead204c` (card audit pass 43 and pickaxe feel pass 75) was merged keeping both sides, and the final count mirror is 8769.
 
 ## Round table
 
@@ -38,7 +38,7 @@ All rounds are TEST ONLY with **0 Studio Play frames**: no Studio Play bridge or
 - Own-lane pins: `test_map_pass41*`, `test_map_pass42*` and `test_map_pass43*` -> `Ran 60 tests in 0.012s OK` (`own-lane-pins.log`); stale pin `test_map_pass41_round12` updated to the new root flare tilt `-24`.
 - Map suite: `python3 -m unittest discover -s scripts/test -t . -p 'test_map*.py'` -> `Ran 1601 tests in 1.232s FAILED (failures=65, errors=1, skipped=825)`; all failures and the error are pre-existing outside-lane pins and no pass 43 or edited-module test failed (`map-suite.log`).
 - Fix/tests commit `fb1469564`; proof `captures/map-audit-pass43/round-01..20/` (`report.md`, `evidence.json`, `checks.log`) and `README.md`; 20 `map pass 43` TEST ONLY ledger rows.
-- Count mirror: 8734 tests (README and `projects/hidden-gems/progress.json`); board, queue and proof ledger checks pass.
+- Count mirror: 8769 tests after the final origin merge `08ead204c` (README and `projects/hidden-gems/progress.json`); board, queue and proof ledger checks pass.
 
 ## Open items for Master in Studio Play
 
