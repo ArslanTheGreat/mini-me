@@ -1,0 +1,15 @@
+test_feed_mirrors_the_real_suite (scripts.test.test_count_mirror.CountMirror.test_feed_mirrors_the_real_suite) ... ok
+test_readme_mirrors_the_real_suite (scripts.test.test_count_mirror.CountMirror.test_readme_mirrors_the_real_suite) ... ok
+test_a_heading_that_ignores_the_claim_fails (scripts.test.test_claim_heading.ClaimHeading.test_a_heading_that_ignores_the_claim_fails) ... ok
+test_a_heading_that_names_the_claim_passes (scripts.test.test_claim_heading.ClaimHeading.test_a_heading_that_names_the_claim_passes) ... ok
+test_no_claim_means_no_rule (scripts.test.test_claim_heading.ClaimHeading.test_no_claim_means_no_rule) ... ok
+test_the_real_board_names_the_claim_while_it_is_open (scripts.test.test_claim_heading.ClaimHeading.test_the_real_board_names_the_claim_while_it_is_open) ... ok
+test_the_topic_is_the_bold_line_under_the_heading (scripts.test.test_claim_heading.ClaimHeading.test_the_topic_is_the_bold_line_under_the_heading) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.116s
+
+OK
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 6422 rows
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK

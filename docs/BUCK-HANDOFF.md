@@ -1,3 +1,8 @@
+## Update 2026-12-19 CST (Saturday) (BUCK) - card audit pass 60 closed (TEST ONLY)
+
+- **Pass 60 closed (TEST ONLY).** `docs/CARD-AUDIT-PASS60.md`: base `67be96798`, fix/tests `a69c6c710`, origin/main `5561ecbd3` merged keeping both sides in `e0b598874`. Fixed reveal-end promotion of a queued second find, reopen filter styles and scroll reset with filtered count attributes, B toggle during reveal without replay or showing under the reveal, and party-swap missing companion/detail cleanup. Byte-identical BETA/map `GirlCardsClient.luau` and `GirlCompanions.luau`; CardArt, protected files, HUD, movement, mine and save untouched.
+- **Checks:** fail-first `Ran 20 tests FAILED (failures=20)`; focused after fix and merge `Ran 20 tests OK`; card suite `Ran 1338 tests OK (skipped=34)`; count mirror `9989` (origin `9969` + 20); proof ledger clean; QUEUE OK; 20 TEST ONLY ledger rows; heading posted; proof `captures/card-audit-pass60/`; pass 43/44 B-guard pins refreshed for the intentional reveal toggle.
+- **Owed / notes:** one real TahaLaptop Studio Play check of pass 60 items 1-5 plus earlier pass items; pass 59 first-find 25 Shards + 3 Glimmer and repeat zero confirmation still owed; outside-lane Save.hydrate non-table cards change, HG_TalkOpen no writer and HUD 16-vs-14 notes reported only; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 ## Update 2026-12-19 16:36 CST (Saturday) (BUCK) - pickaxe feel pass 97 closed (TEST ONLY)
 
 - **Pass 97 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS97.md`: fix commit `d15e8dc5d`; byte-identical BETA/map `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`. Protected pickaxe, HUD, shop, tool owner, ride, map, movement, mine and `SAVE-LOCK.md` files untouched.
