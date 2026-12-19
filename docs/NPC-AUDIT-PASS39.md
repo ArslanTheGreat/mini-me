@@ -178,7 +178,7 @@ Pass 38 was free on newest main `a761ca6d9` when this cycle started. While this 
 - Failing first: `Ran 20 tests in 0.210s FAILED (failures=20)` (all 20 tests failed before the fix).
 - Focused pass 39: `Ran 20 tests in 0.217s OK`.
 - All NPC suite after merge: `Ran 792 tests in 9.652s OK (skipped=12)`.
-- Count mirror synced to 8460 tests (2 OK) on the final merged tree (8410 at pass 39 close before origin pass 68 merged).
+- Count mirror synced to 8475 tests (2 OK) on the final merged tree (8410 at pass 39 close before origin pass 68 merged).
 - `proof_ledger.py --check` and `queue_check.py` clean after close.
 - BETA and map copies byte-identical with `cmp` for TalkBox, NpcTalk, People, TownFolk and DeepWell.
 - Proof is Python source checks, not Studio Play.
