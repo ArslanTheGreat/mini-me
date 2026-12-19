@@ -1,0 +1,26 @@
+{
+  "round": 10,
+  "pass": 46,
+  "label": "map pass 46",
+  "module": "Claim",
+  "function": "buildPlot()",
+  "fault": "The Claim pad and Collect pad are drawn 0.4 studs tall but had no collision, so bodies clipped through the drawn pads.",
+  "fix": "Turn on CanCollide and CanQuery for both tap pads.",
+  "guard": "Enum.Material.WoodPlanks, { CanCollide = true, CanQuery = true, CanTouch = true })",
+  "test": "scripts.test.test_map_pass46_round10",
+  "test_file": "scripts/test/test_map_pass46_round10.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 46 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "ec943d64d",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "map_copy_note": "byte-identical",
+  "proof": "captures/map-audit-pass46/round-10/report.md"
+}

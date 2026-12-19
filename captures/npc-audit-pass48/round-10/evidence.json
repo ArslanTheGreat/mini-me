@@ -1,0 +1,16 @@
+{
+  "pass": 48,
+  "round": 10,
+  "title": "Advancing a step keeps the previous step's NPC hint done flag.",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "6d6ab1dae",
+  "test_file": "scripts/test/test_npc_pass48_round10.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/Guidance.luau",
+    "projects/hidden-gems/Server/Guidance.luau"
+  ]
+}

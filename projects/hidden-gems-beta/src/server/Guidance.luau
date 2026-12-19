@@ -96,6 +96,31 @@ local DAILY = {
 	{ key = "sweep", title = "CLEAR A WHOLE TIER", goal = 1, reward = 60, period = 30 * 60 },
 }
 
+-- Pass 48: every guidance step points at one named townsperson. The card hint uses the live
+-- person's name and spot, so it never keeps a wrong name after a rename and never points at a
+-- moved or missing person. The talk itself never gates the step; finishing it clears the hint.
+local NPC_HINTS = {
+	first_seam = { id = "smith", model = "Person_smith", name = "Bram", where = "THE FORGE" },
+	take_core = { id = "well_keeper", model = "Person_well_keeper", name = "Sedge", where = "THE DEEP WELL" },
+	cut_core = { id = "shopkeeper", model = "Person_shopkeeper", name = "Marlow", where = "THE SHOP" },
+	buy_pick = { id = "shopkeeper", model = "Person_shopkeeper", name = "Marlow", where = "THE SHOP" },
+	five_seams = { id = "smith", model = "Person_smith", name = "Bram", where = "THE FORGE" },
+	dark_tier = { id = "well_keeper", model = "Person_well_keeper", name = "Sedge", where = "THE DEEP WELL" },
+	first_girl = { id = "well_keeper", model = "Person_well_keeper", name = "Sedge", where = "THE DEEP WELL" },
+}
+
+local NPC_NAMES = {
+	shopkeeper = "Marlow",
+	queue_one = "Ida",
+	queue_two = "Nell",
+	well_keeper = "Sedge",
+	smith = "Bram",
+	walker_one = "Toby",
+	walker_two = "Rowe",
+	sweeper = "Pip",
+	sitter = "Ottilie",
+}
+
 local SPAWN = Vector3.new(4000, 0, 812)
 local DARK_SPOT = Vector3.new(4360, -73, 1010)
 local WELL_SPOT = Vector3.new(4240, 6, 800)
@@ -186,6 +211,7 @@ local function blankState(player: Player): any
 		lastDust = startDust,
 		daily = {},
 		sweepTier = "",
+		npcDoneKey = "",
 	}
 	for index, task in ipairs(DAILY) do
 		s.daily[index] = { win = math.floor(now() / task.period), have = 0, paid = false }
@@ -254,6 +280,7 @@ local function snapshot(s): any
 		daily = daily,
 		sweepTier = s.sweepTier,
 		awardPartial = awardPartial,
+		npcDoneKey = if type(s.npcDoneKey) == "string" then s.npcDoneKey else "",
 	}
 end
 
@@ -313,6 +340,9 @@ local function restore(player: Player, saved: any): any
 	end
 	if type(saved.sweepTier) == "string" then
 		s.sweepTier = saved.sweepTier
+	end
+	if type(saved.npcDoneKey) == "string" then
+		s.npcDoneKey = saved.npcDoneKey
 	end
 	return s
 end
@@ -421,6 +451,163 @@ local function record(player: Player)
 end
 
 -- ---------------------------------------------------------------- targets
+local function trimText(value: any): string
+	local ok, one = pcall(function()
+		local text = string.gsub(tostring(value or ""), "%s+", " ")
+		text = string.gsub(text, "^%s+", "")
+		text = string.gsub(text, "%s+$", "")
+		return text
+	end)
+	if not ok or type(one) ~= "string" then
+		return ""
+	end
+	return one
+end
+
+local function normalizeNpcId(who: any): string
+	if type(who) == "string" then
+		local ok, one = pcall(function()
+			local text = string.lower(trimText(who))
+			text = string.gsub(text, "^person_", "")
+			text = string.gsub(text, "^girl_", "")
+			return text
+		end)
+		return if ok and type(one) == "string" then one else ""
+	end
+	if typeof(who) ~= "Instance" then
+		return ""
+	end
+	local okAttr, attrId = pcall(function()
+		return who:GetAttribute("PersonId")
+	end)
+	local id = if okAttr and type(attrId) == "string" and trimText(attrId) ~= "" then string.lower(trimText(attrId)) else ""
+	if id ~= "" then
+		return id
+	end
+	local okName, rawName = pcall(function()
+		return who.Name
+	end)
+	if not okName or type(rawName) ~= "string" then
+		return ""
+	end
+	local okOne, one = pcall(function()
+		local text = string.lower(trimText(rawName))
+		text = string.gsub(text, "^person_", "")
+		text = string.gsub(text, "^girl_", "")
+		return text
+	end)
+	return if okOne and type(one) == "string" then one else ""
+end
+
+local function npcNameFor(model: Instance, spec: any): string
+	local okAttr, attrName = pcall(function()
+		return model:GetAttribute("PersonName")
+	end)
+	if okAttr and type(attrName) == "string" and trimText(attrName) ~= "" then
+		return trimText(attrName)
+	end
+	local id = normalizeNpcId(model)
+	local known = if id ~= "" then NPC_NAMES[id] else nil
+	if type(known) == "string" and known ~= "" then
+		return known
+	end
+	if spec and type(spec.name) == "string" and trimText(spec.name) ~= "" then
+		return trimText(spec.name)
+	end
+	return ""
+end
+
+local function npcDirFor(player: Player, target: Vector3): string
+	local ch = player.Character
+	local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
+	if not (root and root:IsA("BasePart")) then
+		return "NEARBY"
+	end
+	local from = root.Position
+	if not from then
+		return "NEARBY"
+	end
+	local dx, dz = target.X - from.X, target.Z - from.Z
+	local flat = math.sqrt(dx * dx + dz * dz)
+	if flat < 0.5 then
+		return "HERE"
+	end
+	local okFacing, lookX, lookZ, rightX, rightZ = pcall(function()
+		local cf = root.CFrame
+		local look, right = cf.LookVector, cf.RightVector
+		return look.X, look.Z, right.X, right.Z
+	end)
+	if not okFacing or type(lookX) ~= "number" or type(lookZ) ~= "number" or type(rightX) ~= "number" or type(rightZ) ~= "number" then
+		return "NEARBY"
+	end
+	local ahead = dx * lookX + dz * lookZ
+	local side = dx * rightX + dz * rightZ
+	if math.abs(ahead) >= math.abs(side) then
+		return if ahead >= 0 then "AHEAD" else "BEHIND"
+	end
+	return if side >= 0 then "RIGHT" else "LEFT"
+end
+
+local function npcInfoFor(player: Player, spec: any)
+	if type(spec) ~= "table" or type(spec.model) ~= "string" then
+		return nil
+	end
+	local folk = workspace:FindFirstChild("TownFolk")
+	local model = folk and folk:FindFirstChild(spec.model)
+	if not model then
+		return nil
+	end
+	local okModel, isModel = pcall(function()
+		return model:IsA("Model")
+	end)
+	if not okModel or not isModel then
+		return nil
+	end
+	local root = model:FindFirstChild("HumanoidRootPart") or model:FindFirstChild("Head") or model.PrimaryPart
+	if not (root and root:IsA("BasePart")) then
+		local okPivot, pivot = pcall(function()
+			return model:GetPivot().Position
+		end)
+		if not okPivot or not pivot then
+			return nil
+		end
+		root = nil
+		local target = pivot
+		local okFinite = type(target.X) == "number" and type(target.Y) == "number" and type(target.Z) == "number"
+		if not okFinite then
+			return nil
+		end
+		return { id = normalizeNpcId(model), name = npcNameFor(model, spec), target = target, dir = npcDirFor(player, target) }
+	end
+	local pos = root.Position
+	if not pos or type(pos.X) ~= "number" or type(pos.Y) ~= "number" or type(pos.Z) ~= "number" then
+		return nil
+	end
+	return { id = normalizeNpcId(model), name = npcNameFor(model, spec), target = pos, dir = npcDirFor(player, pos) }
+end
+
+local function npcHintFor(spec: any, info: any): string
+	if not info or type(info.name) ~= "string" or info.name == "" then
+		return ""
+	end
+	local where = if spec and type(spec.where) == "string" and spec.where ~= "" then spec.where else "TOWN"
+	return "Talk to " .. info.name .. " at " .. where .. "."
+end
+
+local function npcMatches(who: any, spec: any): boolean
+	if type(spec) ~= "table" then
+		return false
+	end
+	local id = normalizeNpcId(who)
+	if id == "" then
+		return false
+	end
+	if id == spec.id then
+		return true
+	end
+	return type(spec.model) == "string" and id == string.lower(spec.model)
+end
+
 local function seamSpot(player: Player): Vector3
 	local nodes = workspace:FindFirstChild("BETA_Nodes")
 	local ch = player.Character
@@ -610,6 +797,28 @@ local function publish(player: Player)
 			setIf(player, "Q_Target", spotFor(player, step))
 		end
 		setIf(player, "Q_State", if s.accepted then "step" else "offer")
+		local npcSpec = NPC_HINTS[step.key]
+		local npcInfo = npcInfoFor(player, npcSpec)
+		local npcDone = type(s.npcDoneKey) == "string" and s.npcDoneKey == step.key
+		if npcSpec and npcInfo and not npcDone then
+			setIf(player, "Q_NpcId", npcSpec.id)
+			setIf(player, "Q_NpcName", npcInfo.name)
+			setIf(player, "Q_NpcWhere", npcSpec.where)
+			setIf(player, "Q_NpcTarget", npcInfo.target)
+			setIf(player, "Q_NpcDir", npcInfo.dir)
+			setIf(player, "Q_NpcHint", npcHintFor(npcSpec, npcInfo))
+			setIf(player, "Q_NpcActive", true)
+			setIf(player, "Q_NpcDone", false)
+		else
+			setIf(player, "Q_NpcId", "")
+			setIf(player, "Q_NpcName", "")
+			setIf(player, "Q_NpcWhere", "")
+			setIf(player, "Q_NpcTarget", nil)
+			setIf(player, "Q_NpcDir", "")
+			setIf(player, "Q_NpcHint", "")
+			setIf(player, "Q_NpcActive", false)
+			setIf(player, "Q_NpcDone", npcDone and npcSpec ~= nil and npcInfo ~= nil)
+		end
 	else
 		setIf(player, "Q_Title", "FIELD WORK IS OPEN")
 		setIf(player, "Q_Line", "Three tasks, each with its own timer.")
@@ -620,6 +829,14 @@ local function publish(player: Player)
 		setIf(player, "Q_Beam", "")
 		setIf(player, "Q_Target", WELL_SPOT)
 		setIf(player, "Q_State", "done")
+		setIf(player, "Q_NpcId", "")
+		setIf(player, "Q_NpcName", "")
+		setIf(player, "Q_NpcWhere", "")
+		setIf(player, "Q_NpcTarget", nil)
+		setIf(player, "Q_NpcDir", "")
+		setIf(player, "Q_NpcHint", "")
+		setIf(player, "Q_NpcActive", false)
+		setIf(player, "Q_NpcDone", false)
 	end
 	publishDaily(player)
 end
@@ -796,10 +1013,34 @@ local function advance(player: Player)
 		s.accepted = false
 	end
 	if moved then
+		-- Pass 48: a new step starts with a fresh NPC hint, never the previous step's done flag.
+		s.npcDoneKey = ""
 		stash(player, s, true)
 	end
 	setPrompts()
 	publish(player)
+end
+
+-- Pass 48: called by NpcTalk when a talk finishes, even while the guidance card is hidden.
+-- The server clears the hint for the current step only when the named NPC matches, and
+-- publishes straight away so a talk that ends mid-step never leaves a stale hint behind.
+function Guidance.talkDone(player: Player, who: any): boolean
+	local s = record(player)
+	local step = STEPS[s.step]
+	if not step then
+		return false
+	end
+	local spec = NPC_HINTS[step.key]
+	if not spec or not npcMatches(who, spec) then
+		return false
+	end
+	if s.npcDoneKey == step.key then
+		return false
+	end
+	s.npcDoneKey = step.key
+	stash(player, s, true)
+	publish(player)
+	return true
 end
 
 function Guidance.accept(player: Player)

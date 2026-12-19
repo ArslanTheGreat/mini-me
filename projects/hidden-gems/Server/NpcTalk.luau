@@ -608,6 +608,19 @@ local function endTalkFace(model)
 	end)
 end
 
+-- Pass 48: a finished talk clears the matching named-NPC guidance hint on the server.
+-- It runs for every close route and does not look at whether the guidance card is visible.
+local function finishGuidance(player, model)
+	pcall(function()
+		local ok, Guidance = pcall(function()
+			return require(script.Parent:WaitForChild("Guidance", 2))
+		end)
+		if ok and Guidance and type(Guidance.talkDone) == "function" then
+			Guidance.talkDone(player, model)
+		end
+	end)
+end
+
 -- Fault 3 (Studio Play): a real mouse click or touch tap on a person opens the same talk box as
 -- the E prompt. Server ClickDetector.MouseClick fires for mouse clicks and touch taps.
 local function clickSpeak(player, model)
@@ -669,6 +682,7 @@ local function clickSpeak(player, model)
 		pcall(function()
 			endTalkFace(model)
 		end)
+		finishGuidance(player, model)
 		pcall(function()
 			remote:FireClient(player, shownName, {})
 		end)
@@ -706,6 +720,7 @@ local function clickSpeak(player, model)
 		pcall(function()
 			endTalkFace(previous.who)
 		end)
+		finishGuidance(player, previous.who)
 	end
 	-- Pass 35 round 09: guard the click last press write inside pcall.
 	pcall(function()
@@ -713,6 +728,10 @@ local function clickSpeak(player, model)
 	end)
 	pcall(function()
 		model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
+	end)
+	-- Pass 48: clear an old return window before this talk holds the walker.
+	pcall(function()
+		model:SetAttribute("HG_TalkReturn", nil)
 	end)
 	-- Pass 47 round 01: record the speaker so People can face this player, not the nearest one.
 	pcall(function()
@@ -877,6 +896,7 @@ local function resetPlayerTalk(player)
 			pcall(function()
 				endTalkFace(previous.who)
 			end)
+			finishGuidance(player, previous.who)
 		end
 	end
 	pcall(function()
@@ -1116,6 +1136,7 @@ function NpcTalk.start()
 						pcall(function()
 							endTalkFace(previous.who)
 						end)
+						finishGuidance(player, previous.who)
 					end
 					last[player] = nil
 				end
@@ -1452,6 +1473,7 @@ function NpcTalk.start()
 							pcall(function()
 								endTalkFace(model)
 							end)
+							finishGuidance(player, model)
 							pcall(function()
 								remote:FireClient(player, displayName, {})
 							end)
@@ -1490,6 +1512,7 @@ function NpcTalk.start()
 							pcall(function()
 								endTalkFace(previous.who)
 							end)
+							finishGuidance(player, previous.who)
 						end
 						-- Pass 32 round 18: guard the last press write inside pcall.
 						pcall(function()
@@ -1498,6 +1521,10 @@ function NpcTalk.start()
 						-- Pass 24 round 06: guard the talk hold write inside pcall.
 						pcall(function()
 							model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
+						end)
+						-- Pass 48: clear an old return window before this talk holds the walker.
+						pcall(function()
+							model:SetAttribute("HG_TalkReturn", nil)
 						end)
 						-- Pass 47 round 01: record the speaker for prompt-trigger talks too.
 						pcall(function()

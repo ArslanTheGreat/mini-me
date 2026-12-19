@@ -18,11 +18,11 @@ def pair(name: str) -> list[str]:
 class MapPass28Round6(unittest.TestCase):
     def test_ground_at_finite_guards(self) -> None:
         for raw in pair("TravelDoors"):
-            block = raw[raw.index("local function groundAt"):raw.index("local function piece(")]
+            block = raw[raw.index("local function floorAt"):raw.index("local function piece(")]
             self.assertIn('local safeFallback = if type(fallback) == "number" and fallback == fallback and math.abs(fallback) ~= math.huge then fallback else 0', block)
             self.assertIn('if type(x) ~= "number" or type(z) ~= "number" or x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then', block)
             self.assertIn('if typeof(ignore) ~= "Instance" then', block)
-            self.assertIn("return safeFallback", block)
+            self.assertIn("return floorAt(x, z, safeFallback, ignore) or safeFallback", block)
             self.assertIn("Vector3.new(x, safeFallback + 40, z)", block)
             self.assertNotIn("Vector3.new(x, fallback + 40, z)", block)
 

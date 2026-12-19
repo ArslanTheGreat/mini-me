@@ -1,0 +1,16 @@
+{
+  "pass": 47,
+  "round": 10,
+  "map_file": "projects/hidden-gems-beta/src/server/GreatTreeRoute.luau",
+  "map_copy": "projects/hidden-gems/Server/GreatTreeRoute.luau",
+  "function": "bridge()",
+  "fault": "Both Great Tree rope bridges had only 3.6 side rails and posts, low enough to jump off the span.",
+  "fix": "Add clear 8-tall Bridge side guards along both sides under the visible rails.",
+  "guard": "Bridge side guard",
+  "test": "scripts/test/test_map_pass47_round10.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "1a75f7633",
+  "studio_play_frames": 0,
+  "test_only": true
+}

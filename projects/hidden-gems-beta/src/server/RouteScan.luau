@@ -28,7 +28,10 @@ local function part(x: number, y: number, z: number)
 	local p = Instance.new("Part")
 	p.Name = "RouteFilled"
 	p.Anchored = true
-	p.Size = Vector3.new(GRID + 0.8, 1, GRID + 0.8)
+	p.CanTouch = false
+	-- Pass 46: a 4.8 slab on a 4 grid cell reached 0.4 past the hole into the next cell and over
+	-- any open edge beside it. One slab per cell, no overhang.
+	p.Size = Vector3.new(GRID, 1, GRID)
 	p.Position = Vector3.new(x, y - 0.5, z)
 	p.Material = Enum.Material.Slate
 	p.Color = Color3.fromRGB(78, 74, 70)
@@ -49,6 +52,9 @@ function RouteScan.run(fill: boolean?)
 	for _, region in ipairs(REGIONS) do
 		local name, x0, x1, z0, z1, floor, up = region[1], region[2], region[3], region[4], region[5], region[6], region[7]
 		local cells, gaps = 0, 0
+		-- Pass 46: count the whole region first. The old single pass started filling the first gaps
+		-- before the share crossed the limit, leaving slabs in a region whose floor guess was wrong.
+		local gapsAt = {}
 		local x = x0
 		while x <= x1 do
 			local z = z0
@@ -64,17 +70,17 @@ function RouteScan.run(fill: boolean?)
 				if not ok then
 					gaps += 1
 					found += 1
-					if fill then
-						local share = gaps / cells
-						if share <= FILL_SHARE_LIMIT then
-							part(x, floor, z)
-							filled += 1
-						end
-					end
+					table.insert(gapsAt, { x = x, z = z })
 				end
 				z += GRID
 			end
 			x += GRID
+		end
+		if fill and cells > 0 and (gaps / cells) <= FILL_SHARE_LIMIT then
+			for _, cell in ipairs(gapsAt) do
+				part(cell.x, floor, cell.z)
+				filled += 1
+			end
 		end
 		local share = if cells > 0 then gaps / cells else 0
 		table.insert(report, string.format("%s cells=%d gaps=%d share=%.0f%%%s", name, cells, gaps, share * 100,

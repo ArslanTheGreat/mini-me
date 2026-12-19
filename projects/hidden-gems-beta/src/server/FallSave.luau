@@ -22,6 +22,16 @@ local SPOTS = {
 	{ "village spawn", Vector3.new(3995, 4, 814) },
 	{ "plaza", Vector3.new(4019, 4, 795) },
 	{ "cutting bench", Vector3.new(4148, 2, 766) },
+	-- Pass 47: the terrace walk, the rope bridge and the far landing now have named safe spots.
+	{ "the terrace", Vector3.new(3760, 10, 862) },
+	{ "the rope bridge", Vector3.new(3760, 10, 904) },
+	{ "the far landing", Vector3.new(3760, 10, 948) },
+	-- Pass 47: the great tree climb decks, hollow and lookout now have named safe spots.
+	{ "the first tree deck", Vector3.new(4124, 23, 786) },
+	{ "the second tree deck", Vector3.new(4141, 23, 786) },
+	{ "the bough deck", Vector3.new(4160, 34, 786) },
+	{ "the hollow", Vector3.new(4160, 34, 779) },
+	{ "the lookout", Vector3.new(4160, 41, 762) },
 	{ "timber seam row", Vector3.new(4345, -29, 930) },
 	{ "deep well", Vector3.new(4080, 2, 700) },
 	{ "the vault", Vector3.new(4354, -113, 1112) },
@@ -50,11 +60,39 @@ local function hasGround(cf: CFrame, character): boolean
 	return #parts > 0
 end
 
+-- Pass 46: a named spot carries a guessed height, so a spot 2 studs above its floor failed the
+-- narrow hasGround band and was skipped as a rescue point. Measure the floor in a tall column and
+-- stand the root 3.2 above that measured top.
+local function safeCfAt(pos: Vector3, character): CFrame?
+	if typeof(pos) ~= "Vector3" or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
+		return nil
+	end
+	overlapParams.FilterDescendantsInstances = { character }
+	local parts = workspace:GetPartBoundsInBox(CFrame.new(pos.X, pos.Y, pos.Z), Vector3.new(2.5, 16, 2.5), overlapParams)
+	local top = nil
+	for _, p in ipairs(parts) do
+		if p:IsA("BasePart") and p.CanCollide then
+			local up = p.CFrame.UpVector
+			local reach = math.abs(up.Y) * p.Size.Y / 2 + math.abs(p.CFrame.RightVector.Y) * p.Size.X / 2 + math.abs(p.CFrame.LookVector.Y) * p.Size.Z / 2
+			local at = p.Position.Y + reach
+			-- Pass 47: only accept a floor near the spot, not a roof or other collidable part up to 8 studs
+			-- overhead, which used to win as the highest part and brought the player onto the roof.
+			if at <= pos.Y + 3 and (not top or at > top) then
+				top = at
+			end
+		end
+	end
+	if not top then
+		return nil
+	end
+	return CFrame.new(pos.X, top + 3.2, pos.Z)
+end
+
 local function nearestSafeGround(pos: Vector3, character): CFrame?
 	local best, bestD = nil, 1e9
 	for _, spot in ipairs(SPOTS) do
-		local cf = CFrame.new(spot[2] + Vector3.new(0, 3.2, 0))
-		if hasGround(cf, character) then
+		local cf = safeCfAt(spot[2], character)
+		if cf then
 			local d = (spot[2] - pos).Magnitude
 			if d < bestD then
 				best, bestD = cf, d
@@ -187,14 +225,24 @@ local function step()
 				cool[player] = now
 				rescue(player, root, rec, ch)
 			elseif now - (cool[player] or 0) > 0.6 and hum.FloorMaterial ~= Enum.Material.Air then
-				-- remember the ground every frame, from a short ray, and only ground above the dead line
-				params.FilterDescendantsInstances = { ch }
-				local hit = workspace:Raycast(root.Position, Vector3.new(0, -REACH, 0), params)
-				-- Pass 93: only ground under a standing foot is ground. A roof passed in mid fall is not,
-				-- and remembering one made the save fire 28 times at spawn.
-				if hit and hit.Position.Y > FLOOR_MIN and (root.Position.Y - hit.Position.Y) <= 8 then
-					local spot = spotName(hit.Position)
-					last[player] = { cf = CFrame.new(hit.Position + Vector3.new(0, 3.2, 0)), spot = spot }
+				-- Pass 46: rays lie about CanQuery=false floors. Remember the ground from an overlap
+				-- column under the feet, the same way hasGround checks it, and only above the dead line.
+				overlapParams.FilterDescendantsInstances = { ch }
+				local standing = workspace:GetPartBoundsInBox(CFrame.new(root.Position.X, root.Position.Y - 3, root.Position.Z), Vector3.new(2.5, 4, 2.5), overlapParams)
+				local top = nil
+				for _, p in ipairs(standing) do
+					if p:IsA("BasePart") and p.CanCollide then
+						local up = p.CFrame.UpVector
+						local reach = math.abs(up.Y) * p.Size.Y / 2 + math.abs(p.CFrame.RightVector.Y) * p.Size.X / 2 + math.abs(p.CFrame.LookVector.Y) * p.Size.Z / 2
+						local at = p.Position.Y + reach
+						if at > FLOOR_MIN and (root.Position.Y - at) <= 8 and (not top or at > top) then
+							top = at
+						end
+					end
+				end
+				if top then
+					local spot = spotName(Vector3.new(root.Position.X, top, root.Position.Z))
+					last[player] = { cf = CFrame.new(root.Position.X, top + 3.2, root.Position.Z), spot = spot }
 				end
 			end
 		end

@@ -236,9 +236,11 @@ function Finish.climb()
 					for _, sz in ipairs({ -1, 1 }) do
 						local x = d.Position.X + sx * (d.Size.X / 2)
 						local z = d.Position.Z + sz * (d.Size.Z / 2)
-						part("Rail return", CFrame.new(x - sx * 0.3, d.Position.Y + 3.6, z - sz * 0.3),
+						-- Pass 46: centred 0.45 in, so the 0.9 rail ends flush on the deck edge and does not
+						-- overhang 0.15 studs into open air at every corner.
+						part("Rail return", CFrame.new(x - sx * 0.45, d.Position.Y + 3.6, z - sz * 0.45),
 							Vector3.new(0.9, 0.22, 0.22), P.timberDark, M.Wood, true)
-						part("Rail return", CFrame.new(x - sx * 0.3, d.Position.Y + 3.6, z - sz * 0.3),
+						part("Rail return", CFrame.new(x - sx * 0.45, d.Position.Y + 3.6, z - sz * 0.45),
 							Vector3.new(0.22, 0.22, 0.9), P.timberDark, M.Wood, true)
 						corners += 2
 					end
@@ -246,8 +248,10 @@ function Finish.climb()
 			elseif d.Name == "Bridge plank" then
 				-- a staggered overlap at one end of every second plank
 				if wraps % 2 == 0 then
+					-- Pass 46: this overlap sat proud of the bridge deck as a collidable lip on the walking
+					-- lane. Same look on the plank, no collision, so a crossing is smooth.
 					part("Plank end", d.CFrame * CFrame.new(0, -0.06, d.Size.Z * 0.55) * CFrame.new(d.Size.X * 0.2, 0, 0),
-						Vector3.new(d.Size.X * 0.55, 0.18, 0.7), P.timberDark, M.Wood, true)
+						Vector3.new(d.Size.X * 0.55, 0.18, 0.7), P.timberDark, M.Wood, false)
 					plankEnds += 1
 				end
 				wraps += 1
@@ -265,18 +269,22 @@ function Finish.climb()
 			local w = d.Size.X + 1.4
 			local dp = d.Size.Z + 1.4
 			for _, sx in ipairs({ -1, 1 }) do
+				-- Pass 47: the eave sat 4.8 to 5.0 studs above the deck, at or below the player's head, so the
+				-- collidable roof slab bumped a walking player. Same look, no collision.
 				part("Deck roof", CFrame.new(d.Position.X + sx * w * 0.26, y - 0.5, d.Position.Z) * CFrame.Angles(0, 0, math.rad(-sx * 16)),
-					Vector3.new(w * 0.56, 0.26, dp), P.timberDark, M.Wood, true)
+					Vector3.new(w * 0.56, 0.26, dp), P.timberDark, M.Wood, false)
 			end
 			local ridgeY = d.Position.Y + 5.9
 			for _, c in ipairs({ { -1, -1 }, { -1, 1 }, { 1, -1 }, { 1, 1 } }) do
-				local px = d.Position.X + c[1] * (w / 2 - 0.4)
+				-- Pass 46: posts used the roof width, which is 0.7 wider than the deck, so every post
+				-- stood 0.3 studs outside the deck edge in open air. They now stand on the deck corners.
+				local px = d.Position.X + c[1] * (d.Size.X / 2 - 0.4)
 				local roofX = d.Position.X + c[1] * w * 0.26
 				local roofAngle = math.rad(-16 * c[1])
 				local roofY = ridgeY + (px - roofX) * math.sin(roofAngle) - 0.13 * math.cos(math.rad(16))
 				local postBottom = d.Position.Y + 0.1
 				local postHeight = math.max(0.4, roofY - postBottom)
-				part("Roof post", CFrame.new(px, postBottom + postHeight / 2, d.Position.Z + c[2] * (dp / 2 - 0.4)),
+				part("Roof post", CFrame.new(px, postBottom + postHeight / 2, d.Position.Z + c[2] * (d.Size.Z / 2 - 0.4)),
 					Vector3.new(0.28, postHeight, 0.28), P.timber, M.Wood, true)
 			end
 			roofs += 1

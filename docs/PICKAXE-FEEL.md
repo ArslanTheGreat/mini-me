@@ -815,6 +815,15 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 82 phone touch: small screen layout, touch drag guard, clean first tap (19 Dec 2026)
+
+Pass 82 covers the phone player: touch input, drag and hold safety, and small screen layout. Full pass doc: `docs/PICKAXE-FEEL-PASS82.md`. Fix commit `1e4e0da9c`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+- Carry and Juice add `phoneNow()` (touch and viewport checks); Carry reports `HG_PickCarryPhone` and scales the shoulder rest closer on a phone; Juice raises the hit number floor, adds a slash radius and thickness floor, and caps flash transparency, tint, scale and hit bar width on a phone.
+- Juice touch handlers track one input and an 18 px drag clears swing arming and frame memory; `swingSlash` and the frame watcher return on drag; touch end, clearLook, release and spawn clear drag memory.
+- Touch input path lives in read-only `MineLifeClient.luau` and HUD files; faults there (panel opened between touch begin and end, release swings on touch up, HUD tap swallow) are documented in the pass doc and not edited.
+- 20 new fail-first tests (failed first 18 failures and 2 errors; after fix 20 OK); focused pickaxe 1961 OK (skipped=227); movement 65 OK; count mirror 9089. Proof `captures/pickaxe-feel-pass82/`. `PickaxeJuice.luau` untouched. Tier silhouette, flat Slate contrast, thin edge, `Pickaxe.luau` and movement stay out.
+
 ## Pass 81 swing timing: one arc per swing, combo resets to swing one (19 Dec 2026)
 
 Pass 81 covers the timing feel between the click, the swing and the hit. Full pass doc: `docs/PICKAXE-FEEL-PASS81.md`. Fix commit `310aba9d5`. TEST ONLY, 0 Studio Play frames, no save, no publish.

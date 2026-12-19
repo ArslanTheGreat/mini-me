@@ -1,0 +1,26 @@
+{
+  "round": 9,
+  "pass": 46,
+  "label": "map pass 46",
+  "module": "Claim",
+  "function": "buildPlot()",
+  "fault": "The plot Pad is drawn 0.4 studs tall but had no collision, so feet sank through the visible pad.",
+  "fix": "Turn on CanCollide and CanQuery for the plot Pad.",
+  "guard": "Color3.fromRGB(212, 202, 186), Enum.Material.Slate, { CanCollide = true, CanQuery = true })",
+  "test": "scripts.test.test_map_pass46_round09",
+  "test_file": "scripts/test/test_map_pass46_round09.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 46 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "ec943d64d",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "map_copy_note": "byte-identical",
+  "proof": "captures/map-audit-pass46/round-09/report.md"
+}

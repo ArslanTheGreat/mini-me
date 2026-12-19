@@ -62,7 +62,7 @@ class MapPass3Round7(unittest.TestCase):
         arrival = self.src[self.src.index("local function placeOnArrival"):self.src.index("local function watchArrival")]
         self.assertIn("root.AssemblyLinearVelocity = Vector3.zero", arrival)
         self.assertIn("root.CFrame = CFrame.lookAt(at, look)", arrival)
-        self.assertIn("groundAt(p.X, p.Z, p.Y, char)", arrival)
+        self.assertIn("floorAt(p.X, p.Z, p.Y, char)", arrival)
         self.assertNotIn("Motor6D", arrival, "the body rig is not touched")
         self.assertNotIn(".C0", arrival)
         self.assertNotIn("Humanoid", arrival.replace("HumanoidRootPart", ""))

@@ -13,7 +13,7 @@ class MapPass45Round01(unittest.TestCase):
         for p in (B, M):
             s = p.read_text(encoding="utf-8")
             self.assertNotIn("\tfor _, e in ipairs(edges) do", s, str(p))
-            self.assertIn('["4124:22.8:786"] = { left = true, right = true },', s, str(p))
+            self.assertIn('["4124:22.8:786"] = { left = 3.2, right = 2.6 },', s, str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"), "BETA/map copies differ")
 
 
