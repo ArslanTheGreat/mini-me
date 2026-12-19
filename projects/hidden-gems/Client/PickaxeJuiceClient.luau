@@ -1173,6 +1173,9 @@ local function slash(at: Vector3, colour: Color3)
 	span = span * Juice.hitStreakSpan(state.hitHeat)
 	-- Pickaxe feel pass 68 round 07: the breaking blow widens the arc a little so the last hit reads stronger.
 	local breakSpan = math.clamp(finiteNumber(CONFIG.slashBreakSpan, 0.08), 0, 0.25)
+	-- Pickaxe feel pass 69 round 06: cap the breaking span boost so the final arc never over-widens into a clump.
+	local breakSpanMax = math.clamp(finiteNumber(CONFIG.slashBreakSpanMax, 0.10), 0, 0.25)
+	breakSpan = math.min(breakSpan, breakSpanMax)
 	if state.impactBreaking == true then
 		span = span * (1 + breakSpan)
 	end
@@ -1195,10 +1198,18 @@ local function slash(at: Vector3, colour: Color3)
 		local lead = if leadOrder == 0 then 1 else 0
 		-- Pickaxe feel pass 68 round 02: the next segment follows the lead reach so the forward arc stays joined.
 		local leadFollow = if leadOrder == 1 then math.clamp(finiteNumber(CONFIG.slashLeadFollow, 0.03), 0, 0.15) else 0
+		-- Pickaxe feel pass 69 round 01: cap the lead follow so the forward join cannot crowd the arc.
+		local slashFollowMax = math.clamp(finiteNumber(CONFIG.slashFollowMax, 0.04), 0, 0.15)
+		leadFollow = math.min(leadFollow, slashFollowMax)
 		local theta = -span / 2 + span * t
 		local radial = Vector3.new(math.sin(theta), math.cos(theta), 0)
 		local taper = math.clamp(finiteNumber(CONFIG.slashTaper, 0.55), 0, 0.9)
 		local thin = thickness * (1 - taper * (1 - t))
+		-- Pickaxe feel pass 69 round 07: the breaking blow thickens the whole arc a little so the final hit reads fuller.
+		if state.impactBreaking == true then
+			local breakThick = math.clamp(finiteNumber(CONFIG.slashBreakThick, 0.10), 0, 0.3)
+			thin = thin * (1 + breakThick)
+		end
 		local scaleFrom = math.clamp(finiteNumber(CONFIG.slashScaleFrom, 1.12), 1, 1.4)
 		local pop = math.clamp(finiteNumber(swing and swing.pop, 1), 0.7, 1.4)
 		scaleFrom = math.clamp(1 + (scaleFrom - 1) * pop, 1, 1.6)
@@ -1206,16 +1217,29 @@ local function slash(at: Vector3, colour: Color3)
 		-- Pickaxe feel pass 56 round 06: the leading segment stretches so the slash tip reads longer.
 		local tipGrow = math.clamp(finiteNumber(CONFIG.slashTipGrow, 0.16), 0, 0.4)
 		arc.Size = Vector3.new(arc.Size.X * (1 + lead * tipGrow), arc.Size.Y, arc.Size.Z)
+		-- Pickaxe feel pass 69 round 09: the breaking blow stretches the lead tip a little longer.
+		if state.impactBreaking == true then
+			local breakLeadFlare = math.clamp(finiteNumber(CONFIG.slashBreakLeadFlare, 0.08), 0, 0.25)
+			arc.Size = Vector3.new(arc.Size.X * (1 + lead * breakLeadFlare), arc.Size.Y, arc.Size.Z)
+		end
 		-- Pickaxe feel pass 57 round 06: the leading slash tip flares thicker as well as longer.
 		local tipFlare = math.clamp(finiteNumber(CONFIG.slashTipFlare, 0.12), 0, 0.4)
 		arc.Size = Vector3.new(arc.Size.X, arc.Size.Y * (1 + lead * tipFlare), arc.Size.Z)
 		-- Pickaxe feel pass 58 round 08: the trailing slash segments taper thinner as they linger.
 		local tailThin = math.clamp(finiteNumber(CONFIG.slashTailThin, 0.10), 0, 0.4)
+		-- Pickaxe feel pass 69 round 10: the breaking blow tapers the tail a little thinner.
+		if state.impactBreaking == true then
+			local breakTailThin = math.clamp(finiteNumber(CONFIG.slashBreakTailThin, 0.06), 0, 0.2)
+			tailThin = math.clamp(tailThin + breakTailThin, 0, 0.5)
+		end
 		arc.Size = Vector3.new(arc.Size.X, arc.Size.Y * (1 - (1 - t) * tailThin), arc.Size.Z)
 		-- Pickaxe feel pass 59 round 08: the middle of the slash thickens slightly so the crescent reads fuller.
 		local centerWidth = math.clamp(finiteNumber(CONFIG.slashCenterWidth, 0.06), 0, 0.2)
 		local centerBand = 1 - math.abs(t - 0.5) * 2
 		arc.Size = Vector3.new(arc.Size.X, arc.Size.Y * (1 + centerBand * centerWidth), arc.Size.Z)
+		-- Pickaxe feel pass 69 round 08: the breaking blow fills the middle of the arc a little wider.
+		local breakCenter = if state.impactBreaking == true then math.clamp(finiteNumber(CONFIG.slashBreakCenterWidth, 0.08), 0, 0.2) else 0
+		arc.Size = Vector3.new(arc.Size.X, arc.Size.Y * (1 + centerBand * breakCenter), arc.Size.Z)
 		arc.CFrame = basis * CFrame.new(radial.X * radius, radial.Y * radius, -0.08) * CFrame.Angles(0, 0, -theta)
 		-- Pickaxe feel pass 66 round 09: the middle of the slash bows toward the camera so the crescent reads as a curve, not a flat bar.
 		local slashCrescentBow = math.clamp(finiteNumber(CONFIG.slashCrescentBow, 0.05), 0, 0.2)
@@ -1249,6 +1273,9 @@ local function slash(at: Vector3, colour: Color3)
 		end
 		-- Pickaxe feel pass 68 round 03: the segment before the tail follows the draw so the back arc stays joined.
 		local tailFollow = if leadOrder == count - 2 and count >= 3 then math.clamp(finiteNumber(CONFIG.slashTailFollow, 0.02), 0, 0.12) else 0
+		-- Pickaxe feel pass 69 round 02: cap the tail follow so the back join cannot shorten the arc.
+		local tailFollowMax = math.clamp(finiteNumber(CONFIG.slashTailFollowMax, 0.03), 0, 0.12)
+		tailFollow = math.min(tailFollow, tailFollowMax)
 		arc.CFrame = arc.CFrame - radial * ((1 - t) * tailDraw)
 		arc.CFrame = arc.CFrame - radial * tailFollow
 		-- Pickaxe feel pass 58 round 07: the trailing slash edge lifts slightly as it lingers.
@@ -1261,6 +1288,11 @@ local function slash(at: Vector3, colour: Color3)
 		-- Pickaxe feel pass 61 round 07: the slash centre lifts a touch more as it lingers.
 		local centerLift = math.clamp(finiteNumber(CONFIG.slashCenterLift, 0.02), 0, 0.1)
 		arc.CFrame = arc.CFrame + Vector3.new(0, bendBand * centerLift, 0)
+		-- Pickaxe feel pass 69 round 11: the breaking blow lifts the crest of the arc a touch more.
+		if state.impactBreaking == true then
+			local breakCrest = math.clamp(finiteNumber(CONFIG.slashBreakCrest, 0.04), 0, 0.15)
+			arc.CFrame = arc.CFrame + Vector3.new(0, bendBand * breakCrest, 0)
+		end
 		arc.Color = safeColour
 		local segmentMix = 0.45 + 0.55 * math.abs(t - 0.5) * 2
 		arc.Color = safeColour:Lerp(hotColour, math.clamp(hotMix * segmentMix, 0, 0.95))
@@ -1309,6 +1341,9 @@ local function slash(at: Vector3, colour: Color3)
 		-- Pickaxe feel pass 68 round 10: the breaking blow adds a small warm white lift at the bowed centre.
 		if state.impactBreaking == true then
 			local breakWhite = math.clamp(finiteNumber(CONFIG.slashBreakWhite, 0.03), 0, 0.15)
+			-- Pickaxe feel pass 69 round 04: cap the breaking warm lift so it never reads as a flash.
+			local breakWhiteMax = math.clamp(finiteNumber(CONFIG.slashBreakWhiteMax, 0.035), 0, 0.15)
+			breakWhite = math.min(breakWhite, breakWhiteMax)
 			arc.Color = arc.Color:Lerp(Color3.fromRGB(255, 248, 232), bendBand * breakWhite)
 		end
 		arc.Transparency = math.max(0.02, arc.Transparency - coreGlow * coreBand)
@@ -1328,6 +1363,9 @@ local function slash(at: Vector3, colour: Color3)
 		if state.impactBreaking == true then
 			local breakRim = math.clamp(finiteNumber(CONFIG.slashBreakRim, 0.03), 0, 0.15)
 			rimGlow = math.clamp(rimGlow + breakRim, 0, 0.4)
+			-- Pickaxe feel pass 69 round 05: cap the breaking rim glow so the edge stays clean and not flashy.
+			local breakRimMax = math.clamp(finiteNumber(CONFIG.slashBreakRimMax, 0.18), 0, 0.4)
+			rimGlow = math.min(rimGlow, breakRimMax)
 		end
 		local rim = math.abs(t - 0.5) * 2
 		-- Pickaxe feel pass 59 round 06: the outer slash rim warms toward the hot colour as it lingers.
@@ -1338,6 +1376,11 @@ local function slash(at: Vector3, colour: Color3)
 		arc.Color = arc.Color:Lerp(Color3.fromRGB(255, 248, 232), rim * rimWhite)
 		arc.Transparency = math.max(0.02, arc.Transparency - rim * rimGlow)
 		local stagger = math.clamp(finiteNumber(CONFIG.slashStagger, 0.012), 0, 0.05)
+		-- Pickaxe feel pass 69 round 12: the breaking blow trails its segments a touch longer so the final arc sweeps out.
+		if state.impactBreaking == true then
+			local breakStagger = math.clamp(finiteNumber(CONFIG.slashBreakStagger, 0.004), 0, 0.02)
+			stagger = stagger + breakStagger
+		end
 		local order = if sweep < 0 then count - i else i - 1
 		local delay = order * stagger
 		delay = delay * Juice.hitStreakSlashStagger(state.hitHeat)
@@ -3132,6 +3175,9 @@ local function weakSpot(at: Vector3, colour: Color3, seam, breakingHit: boolean)
 		end
 		-- Pickaxe feel pass 66 round 04: the chip pops a little larger as it fades so it reads as a struck flake.
 		local chipGrow = math.clamp(finiteNumber(CONFIG.firstSeamChipGrow, 1.55), 1, 2.2)
+		-- Pickaxe feel pass 69 round 03: cap the chip grow so the flake stays small and still clears before hit two.
+		local chipGrowCap = math.clamp(finiteNumber(CONFIG.firstSeamChipGrowCap, 1.7), 1, 2.2)
+		chipGrow = math.min(chipGrow, chipGrowCap)
 		-- Pickaxe feel pass 66 round 05: the chip sits slightly above the hit point so it clears the seam face.
 		local chipLift = math.clamp(finiteNumber(CONFIG.firstSeamChipLift, 0.06), 0, 0.25)
 		-- Pickaxe feel pass 66 round 06: the chip starts close to opaque so it reads for its short life.
@@ -3837,5 +3883,6 @@ print("[Juice] feel pass 65 ready: dark tier hint restored on obsidian and urani
 print("[Juice] feel pass 66 ready: first seam hit chip reads stronger, slash crescent bows and catches warm light at its centre")
 print("[Juice] feel pass 67 ready: first seam chip reads as a tilted spinning flake, crescent follows its curve with lead reach, tail draw and soft centre")
 print("[Juice] feel pass 68 ready: chip pitches off plane, crescent joins follow lead and tail, glint and stage light stay capped, breaking blow arc reads stronger")
+print("[Juice] feel pass 69 ready: follow joins and breaking boosts are capped, breaking blow arc body is thicker, fuller, longer at the tip, thinner at the tail and lifted at the crest")
 
 return "PickaxeJuiceClient ready"
