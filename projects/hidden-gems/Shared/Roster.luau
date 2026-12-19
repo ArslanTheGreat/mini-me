@@ -58,9 +58,9 @@ Roster.familyCrest = {
 
 -- where she is found. built = the route exists in the world today.
 Roster.zones = {
-	street = { name = "Wellmouth street", base = Vector3.new(3880, 12.5, 902), built = true },
-	plaza = { name = "Wellmouth plaza", base = Vector3.new(4056, 12.5, 800), built = true },
-	cutting = { name = "Cutting House bench", base = Vector3.new(4148, 12.5, 764), built = true },
+	street = { name = "Wellmouth street", base = Vector3.new(3880, 0, 902), built = true },
+	plaza = { name = "Wellmouth plaza", base = Vector3.new(4056, 0, 800), built = true },
+	cutting = { name = "Cutting House bench", base = Vector3.new(4148, 0, 760), built = true },
 	cave = { name = "mine mouth", base = Vector3.new(4000, 12.5, 748), built = true },
 	deep = { name = "bottom of the mine", base = Vector3.new(4046, -18, 770), built = true },
 	tree = { name = "Great Tree route", base = Vector3.new(4160, 34, 786), built = true },
