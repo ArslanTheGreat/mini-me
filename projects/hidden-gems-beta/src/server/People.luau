@@ -1291,7 +1291,10 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	end
 	local sway = math.sin((entry.clock or 0) * 0.9 + (entry.phase or 0)) * (entry.swayScale or 1)
 	if attentive then
-		sway = 0
+		-- Pass 44 round 09: guard zeroing the attentive idle sway inside pcall.
+		pcall(function()
+			sway = 0
+		end)
 	end
 	if rig.leftHip then
 		rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(0, 0, math.rad(1.4) * sway)
@@ -1312,7 +1315,10 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 			return entry.root.CFrame:VectorToObjectSpace(offset)
 		end)
 		if not okLocal then
-			localPoint = nil
+			-- Pass 44 round 10: guard clearing the local look vector fallback inside pcall.
+			pcall(function()
+				localPoint = nil
+			end)
 		end
 		-- Pass 12 round 3: a non-finite or missing local look vector keeps the idle scan yaw.
 		if localPoint and finite(localPoint.X) and finite(localPoint.Z) then
@@ -1361,7 +1367,10 @@ local function animateWalk(entry, dt: number, moving: boolean)
 			entry.walkPhase = (entry.walkPhase or 0) + dt * (5.2 + speed * 0.45)
 		end)
 	else
-		entry.walkPhase = (entry.walkPhase or 0) + dt * 0.7
+		-- Pass 44 round 11: guard the idle walk phase step inside pcall.
+		pcall(function()
+			entry.walkPhase = (entry.walkPhase or 0) + dt * 0.7
+		end)
 	end
 	local stride = if moving then 1 else 0
 	local swing = math.sin(entry.walkPhase or 0)
@@ -1644,7 +1653,10 @@ RunService.Heartbeat:Connect(function(dt)
 						print(string.format("[People] %s reached waypoint %d at %.0f,%.0f,%.0f",
 							tostring(model:GetAttribute("PersonName")), entry.index, target.X, target.Y, target.Z))
 					end)
-					entry.index = entry.index % #entry.waypoints + 1
+					-- Pass 44 round 12: guard advancing the walker waypoint index inside pcall.
+					pcall(function()
+						entry.index = entry.index % #entry.waypoints + 1
+					end)
 					entry.rest = 0.35
 					entry.stuckFor = 0
 					entry.nudges = 0

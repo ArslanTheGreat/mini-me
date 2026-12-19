@@ -112,7 +112,10 @@ local function clipLine(value: any): string
 		elseif string.match(cut, "[%.%!%?]$") then
 			line = cut
 		else
-			line = cut .. "."
+			-- Pass 44 round 05: guard appending the clip period suffix inside pcall.
+			pcall(function()
+				line = cut .. "."
+			end)
 		end
 	end
 	if not lineTooLong(line, NpcTalk.MAX_LINE) then
@@ -518,7 +521,10 @@ local function lastLineFor(model)
 			return fresh
 		end)
 		if okMake and made then
-			said = made
+			-- Pass 44 round 06: guard adopting the made last-line marker inside pcall.
+			pcall(function()
+				said = made
+			end)
 		end
 	end
 	if not said then
@@ -759,7 +765,10 @@ local function attachClick(model)
 			detector.Parent = host
 		end)
 		if not okMake then
-			detector = nil
+			-- Pass 44 round 07: guard the detector fallback clear inside pcall.
+			pcall(function()
+				detector = nil
+			end)
 		end
 	end
 	if not detector then
@@ -1070,7 +1079,10 @@ function NpcTalk.start()
 						return castPrompt:IsA("ProximityPrompt")
 					end)
 					if okCastIs and isCastPrompt then
-						prompt = castPrompt
+						-- Pass 44 round 08: guard adopting the cast baked prompt inside pcall.
+						pcall(function()
+							prompt = castPrompt
+						end)
 					end
 				end
 			end

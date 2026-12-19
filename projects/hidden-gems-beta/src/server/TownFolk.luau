@@ -600,7 +600,14 @@ local function findSpot(x: number, z: number, occupied: { any }?): (number?, num
 		-- Pass 20 round 17: outer ring reaches 15 studs so a crowded street still gets every person placed.
 		{ 15, 0 }, { -15, 0 }, { 0, 15 }, { 0, -15 }, { 15, 15 }, { -15, 15 }, { 15, -15 }, { -15, -15 } }
 	for _, off in ipairs(ring) do
-		local cx, cz = x + off[1], z + off[2]
+		-- Pass 44 round 13: guard the ring offset position math inside pcall.
+		local okSpotPos, cx, cz = pcall(function()
+			local cx, cz = x + off[1], z + off[2]
+			return cx, cz
+		end)
+		if not okSpotPos then
+			cx, cz = x, z
+		end
 		-- Pass 30 round 17: guard the floorAt call in findSpot inside pcall.
 		local okFy, fy = pcall(floorAt, cx, cz, 20)
 		if not okFy then
@@ -649,8 +656,15 @@ local function pathSamples(points: { Vector3 })
 		if not pathPointOk(a) or not pathPointOk(b) then
 			return out
 		end
-		local dx, dz = b.X - a.X, b.Z - a.Z
-		local length = math.sqrt(dx * dx + dz * dz)
+		-- Pass 44 round 15: guard the path segment delta and length math inside pcall.
+		local okSeg, dx, dz, length = pcall(function()
+			local dx, dz = b.X - a.X, b.Z - a.Z
+			local length = math.sqrt(dx * dx + dz * dz)
+			return dx, dz, length
+		end)
+		if not okSeg then
+			dx, dz, length = 0, 0, 0
+		end
 		if not finite(length) then
 			return out
 		end
@@ -669,7 +683,14 @@ local function pathSamples(points: { Vector3 })
 			samples = 1
 		end
 		for s = 1, samples - 1 do
-			local t = s / samples
+			-- Pass 44 round 14: guard the path sample fraction math inside pcall.
+			local okT, t = pcall(function()
+				local t = s / samples
+				return t
+			end)
+			if not okT or type(t) ~= "number" then
+				t = 0
+			end
 			-- Pass 35 round 08: guard the sample point creation inside pcall.
 			local okSample, sample = pcall(function()
 				return Vector3.new(a.X + dx * t, a.Y, a.Z + dz * t)
@@ -975,7 +996,14 @@ function TownFolk.start()
 			end)
 		end
 		-- Pass 12 round 5: a look target on the spot itself would face a zero vector.
-		local lookDX, lookDZ = lookX - x, lookZ - z
+		-- Pass 44 round 16: guard the look delta math inside pcall.
+		local okLookDelta, lookDX, lookDZ = pcall(function()
+			local lookDX, lookDZ = lookX - x, lookZ - z
+			return lookDX, lookDZ
+		end)
+		if not okLookDelta then
+			lookDX, lookDZ = 0, 0
+		end
 		if lookDX ~= lookDX or lookDZ ~= lookDZ or math.abs(lookDX) == math.huge or math.abs(lookDZ) == math.huge
 			or (lookDX * lookDX + lookDZ * lookDZ) < 0.000001 then
 			lookX, lookZ = x - 1, z

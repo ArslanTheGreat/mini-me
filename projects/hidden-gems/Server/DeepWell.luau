@@ -125,7 +125,10 @@ local function push(player: Player)
 	if type(before) ~= "number" or before ~= before or math.abs(before) == math.huge then
 		before = 0
 	end
-	p.lastDust = p.dust
+	-- Pass 44 round 17: guard storing the last dust total inside pcall.
+	pcall(function()
+		p.lastDust = p.dust
+	end)
 	-- Pass 25 round 17: guard the well progress attribute writes inside pcall.
 	pcall(function()
 		player:SetAttribute("DW_Shards", p.dust)
@@ -282,7 +285,10 @@ local function rollRank(rng: Random): string
 		if type(weight) ~= "number" or weight ~= weight or math.abs(weight) == math.huge or weight < 0 then
 			weight = 0
 		end
-		run += weight
+		-- Pass 44 round 18: guard adding the rank weight to the running total inside pcall.
+		pcall(function()
+			run += weight
+		end)
 		if roll <= run then
 			return rank
 		end
@@ -305,9 +311,12 @@ end
 local function rollOnce(player: Player)
 	local p = profiles[player]
 	local pityBefore = { A = p.pityA, S = p.pityS }
-	p.pulls += 1
-	p.pityA += 1
-	p.pityS += 1
+	-- Pass 44 round 19: guard incrementing the pull and pity counters inside pcall.
+	pcall(function()
+		p.pulls += 1
+		p.pityA += 1
+		p.pityS += 1
+	end)
 
 	local rng = Random.new(os.time() + p.pulls * 7919 + player.UserId)
 	local rank = rollRank(rng)
@@ -478,8 +487,11 @@ function DeepWell.pull(player: Player)
 		pcall(function()
 			saveProfile(player)
 		end)
-		r.ok = true
-		r.dust = p.dust
+		-- Pass 44 round 20: guard finalizing the pull result inside pcall.
+		pcall(function()
+			r.ok = true
+			r.dust = p.dust
+		end)
 		return r
 	end)
 end

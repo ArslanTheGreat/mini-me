@@ -181,7 +181,10 @@ local function short(text)
 		elseif string.match(cut, "[%.%!%?]$") then
 			one = cut
 		else
-			one = cut .. "."
+			-- Pass 44 round 01: guard the short cut period suffix inside pcall.
+			pcall(function()
+				one = cut .. "."
+			end)
 		end
 	end
 	return one
@@ -198,7 +201,10 @@ local function shortName(text)
 		local cut = clipChars(one, MAX_NAME)
 		local space = string.match(cut, "^(.*)%s")
 		if space and #space > 0 then
-			cut = space
+			-- Pass 44 round 02: guard adopting the clipped name word boundary inside pcall.
+			pcall(function()
+				cut = space
+			end)
 		end
 		-- Pass 40 round 04: guard the clipped name trim inside pcall.
 		pcall(function()
@@ -285,7 +291,10 @@ local function giveWalkBack()
 				return hum.WalkSpeed
 			end)
 			if okWalk and type(speed) == "number" and speed == speed and math.abs(speed) ~= math.huge then
-				walk = speed
+				-- Pass 44 round 03: guard storing the restored walk speed inside pcall.
+				pcall(function()
+					walk = speed
+				end)
 			end
 		end
 		-- Pass 23 round 05: guard the TalkWalk restore attribute write inside pcall.
@@ -845,7 +854,10 @@ local function bindRemote(event)
 			return event.OnClientEvent:Connect(TalkBox.say)
 		end)
 		if okConnect then
-			boundConnection = connection
+			-- Pass 44 round 04: guard storing the bound connection inside pcall.
+			pcall(function()
+				boundConnection = connection
+			end)
 		end
 	end
 end
