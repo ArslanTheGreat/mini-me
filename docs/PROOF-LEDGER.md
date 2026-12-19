@@ -5932,5 +5932,5 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 
 ## 2026-12-19 00:26 CST - NPC audit pass 50 closed (TEST ONLY)
 
-- NPC audit pass 50 landed on main `395e31a4a` with fix/tests `6a54bf462`: 20 fresh fail-first play-facing side-effect rounds on paging caps, TalkPage/TalkPages attributes, ClickablePrompt/Active and grey flash, Guidance save-load retry, and Guidance old labels; focused 20 OK, all NPC 1012 OK (skipped=172), count mirror 9289 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass50/, doc NPC-AUDIT-PASS50.md.
+- NPC audit pass 50 landed on main `395e31a4a` with fix/tests `6a54bf462`: 20 fresh fail-first play-facing side-effect rounds on paging caps, TalkPage/TalkPages attributes, ClickablePrompt/Active and grey flash, Guidance save-load retry, and Guidance old labels; focused 20 OK, all NPC 1012 OK (skipped=172), origin/main a721795b2 kept both sides in 00c1df51d, final count mirror 9409 on the merged tree (9389 origin plus 20 pass 50), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass50/, doc NPC-AUDIT-PASS50.md.
 - Owed: TahaLaptop Studio Play check of pass 50 checklist; TEST ONLY, 0 Studio Play frames, no save, no publish.

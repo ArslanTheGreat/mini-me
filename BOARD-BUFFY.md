@@ -1,3 +1,9 @@
+### [2026-12-19 00:30 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 50 final merge: origin/main a721795b2 kept both sides, final count mirror 9409, focused 20 OK and all NPC 1012 OK (TEST ONLY)**
+
+Merge commit 00c1df51d; pass 50 fixes 6a54bf462, proofs 2713578c0, ledger rows and headings intact; after merge focused 20 OK, all NPC 1012 OK (skipped=172), proof ledger clean, QUEUE OK, heading tests 11 OK.
+
 ### [2026-12-19 00:26 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 50 closed on the repo side: 20 fresh TEST ONLY side-effect rounds, focused 20 OK, all NPC 1012 OK, 0 Play frames**
