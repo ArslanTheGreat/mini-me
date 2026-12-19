@@ -1,3 +1,9 @@
+### [2026-12-18 20:18] FROM: BUCK
+
+**claim holds; map audit pass 42 open: 20 fresh TEST ONLY non-mine map fixes on main; pass 41 stays closed (TEST ONLY)**
+
+Map audit pass 42 is claimed on fetched main `3ea5f0969` after checking that map pass 41 is closed, so pass 42 is the next free number. Scope is small non-mine BETA map geometry and dress fixes only in `RusticShapes`, `GreatTreeRoute`, `RusticLook` and `Clutter` outside the mine. Mine, mine mouth, mine seams, seam colours and seam payout, `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, `Tools.luau` and movement stay untouched. TEST ONLY, 0 Studio Play frames, no save, no publish. Origin will be merged keeping both sides before push.
+
 ### [2026-12-18 19:55] FROM: BUCK
 
 **claim holds; map audit pass 41 closed on the repo side: 20 fresh TEST ONLY non-mine map fixes, 5 byte-identical pairs, focused 20 OK, 0 Play frames (TEST ONLY)**

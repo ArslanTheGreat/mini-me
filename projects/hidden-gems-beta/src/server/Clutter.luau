@@ -207,7 +207,7 @@ local function broom(cf, s)
 		return
 	end
 	bx("Broom stick", cf * CFrame.new(0, 0.9, 0) * CFrame.Angles(0, 0, math.rad(8)), Vector3.new(0.1, 1.9, 0.1), C.timber, M.Wood, false)
-	bx("Broom head", cf * CFrame.new(0.15, 0.1, 0), Vector3.new(0.4, 0.6, 0.7), C.cloth, M.Fabric, false)
+	bx("Broom head", cf * CFrame.new(0.15, 0.25, 0), Vector3.new(0.4, 0.6, 0.7), C.cloth, M.Fabric, false)
 end
 
 local function stump(cf, s)
@@ -233,7 +233,7 @@ local function slateStack(cf, s)
 		return
 	end
 	for i = 1, 4 do
-		bx("Slate stack", cf * CFrame.new((i % 2) * 0.12, i * 0.12, 0) * CFrame.Angles(0, math.rad((s + i * 9) % 14 - 7), 0),
+		bx("Slate stack", cf * CFrame.new((i % 2) * 0.12, 0.05 + (i - 1) * 0.1, 0) * CFrame.Angles(0, math.rad((s + i * 9) % 14 - 7), 0),
 			Vector3.new(1.8 - i * 0.1, 0.1, 1.2), C.slate, M.Slate, false)
 	end
 end
@@ -244,7 +244,7 @@ local function lanternStand(cf, s)
 	end
 	bx("Lantern stand post", cf * CFrame.new(0, 1.6, 0), Vector3.new(0.16, 3.2, 0.16), C.beam, M.Wood, true)
 	bx("Lantern stand arm", cf * CFrame.new(0.5, 3.1, 0), Vector3.new(1.1, 0.14, 0.14), C.beam, M.Wood, false)
-	local housing = bx("Lantern housing", cf * CFrame.new(0.95, 2.7, 0), Vector3.new(0.4, 0.6, 0.4), C.slate, M.Metal, false)
+	local housing = bx("Lantern housing", cf * CFrame.new(0.95, 2.77, 0), Vector3.new(0.4, 0.6, 0.4), C.slate, M.Metal, false)
 	if not housing then
 		return
 	end
@@ -404,8 +404,8 @@ local function winch(cf, s)
 		return
 	end
 	bx("Winch frame", cf * CFrame.new(0, 1.2, 0), Vector3.new(1.6, 0.2, 1.0), C.beam, M.Wood, true)
-	cyl("Winch drum", cf * CFrame.new(0, 1.5, 0) * CFrame.Angles(0, 0, math.rad(90)), 0.35, 1.4, C.timberDark, M.Wood, true)
-	bx("Winch handle", cf * CFrame.new(0.9, 1.5, 0.4) * CFrame.Angles(0, math.rad(20), 0), Vector3.new(0.1, 1.0, 0.1), C.iron, M.Metal, false)
+	cyl("Winch drum", cf * CFrame.new(0, 1.5, 0), 0.35, 1.4, C.timberDark, M.Wood, true)
+	bx("Winch handle", cf * CFrame.new(0.75, 1.5, 0.3) * CFrame.Angles(0, math.rad(20), 0), Vector3.new(0.1, 1.0, 0.1), C.iron, M.Metal, false)
 	bx("Winch rope", cf * CFrame.new(0, 2.6, 0), Vector3.new(0.06, 2.4, 0.06), C.cloth, M.Fabric, false)
 	_ = s
 end

@@ -781,7 +781,7 @@ local function windlass(x, z, top, parent)
 	part("Windlass drum", cf * CFrame.new(0, 3.1, 0) * CFrame.Angles(0, 0, math.pi / 2), Vector3.new(1.1, 3.2, 1.1), P.timberMid, M.WoodPlanks, g)
 	part("Windlass rope", cf * CFrame.new(0, 2.2, 0), Vector3.new(0.2, 2.2, 0.2), P.stoneWarm, M.Fabric, g)
 	part("Windlass bucket", cf * CFrame.new(0, 1.0, 0), Vector3.new(1.1, 1.2, 1.1), P.rust, M.CorrodedMetal, g)
-	part("Windlass crank", cf * CFrame.new(1.9, 3.1, 0), Vector3.new(0.22, 0.22, 1.4), P.rust, M.CorrodedMetal, g)
+	part("Windlass crank", cf * CFrame.new(1.72, 3.1, 0), Vector3.new(0.22, 0.22, 1.4), P.rust, M.CorrodedMetal, g)
 	stats.props += 1
 	return true
 end
@@ -800,9 +800,9 @@ local function scaffold(x, y, z, parent)
 		part("Scaffold brace", cf * CFrame.new(0, i * 2.4 - 1.2, 0) * CFrame.Angles(0, 0, 0.7), Vector3.new(0.3, 5, 0.3), P.timberDark, M.WoodPlanks, g)
 		strap(cf * CFrame.new(2.2, i * 2.4, 0), g)
 	end
-	part("Ladder rail", cf * CFrame.new(-2.9, 3, 0), Vector3.new(0.22, 6, 0.22), P.timberDark, M.WoodPlanks, g)
-	part("Ladder rail", cf * CFrame.new(-2.9, 3, 1.0), Vector3.new(0.22, 6, 0.22), P.timberDark, M.WoodPlanks, g)
-	for i = 1, 6 do
+	part("Ladder rail", cf * CFrame.new(-2.9, 3.6, 0), Vector3.new(0.22, 7.2, 0.22), P.timberDark, M.WoodPlanks, g)
+	part("Ladder rail", cf * CFrame.new(-2.9, 3.6, 1.0), Vector3.new(0.22, 7.2, 0.22), P.timberDark, M.WoodPlanks, g)
+	for i = 1, 7 do
 		part("Ladder rung", cf * CFrame.new(-2.9, i, 0.5) * CFrame.Angles(math.pi / 2, 0, 0), Vector3.new(0.14, 1, 0.14), P.timberMid, M.WoodPlanks, g)
 	end
 	stats.props += 1
@@ -842,7 +842,7 @@ local function lanternString(x1, x2, z, y, parent)
 	local count = math.floor(span / 6)
 	for i = 1, count do
 		local px = x1 + (i - 0.5) * (span / count)
-		local pane = part("Hanging lantern", CFrame.new(px, y + 4.9, z), Vector3.new(0.6, 0.8, 0.6), P.glass, M.Glass, g)
+		local pane = part("Hanging lantern", CFrame.new(px, y + 5.14, z), Vector3.new(0.6, 0.8, 0.6), P.glass, M.Glass, g)
 		if not pane then
 			continue
 		end
@@ -1018,7 +1018,7 @@ local function ropeCoil(x, z, top, parent)
 	if not cf then
 		return false
 	end
-	part("Rope coil", cf * CFrame.new(0, 0.35, 0), Vector3.new(1.6, 0.6, 1.6), P.stoneWarm, M.Fabric, parent)
+	part("Rope coil", cf * CFrame.new(0, 0.3, 0), Vector3.new(1.6, 0.6, 1.6), P.stoneWarm, M.Fabric, parent)
 	part("Rope coil", cf * CFrame.new(0.2, 0.75, 0.1) * CFrame.Angles(0, 0.5, 0), Vector3.new(1.3, 0.4, 1.3), P.brass, M.Fabric, parent)
 	stats.clutter += 1
 	return true
