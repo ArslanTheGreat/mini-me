@@ -277,7 +277,7 @@ for i, row in ipairs(ROWS) do
 	g.trimColour = (own and own.trim) or g.familyColour
 	g.heritage = (own and own.heritage) or "Mixed"
 	g.crest = Roster.familyCrest[g.family]
-	g.rank = ({ Prism = "S", Radiant = "A", Lustrous = "B", Polished = "C", Rough = "D" })[g.rarity]
+	g.rank = Roster.rankForRarity(g.rarity)
 	g.level = Roster.tierRank[g.rarity] * 2 - 1
 	g.bondMax = Roster.tierMax[g.rarity] or 100
 	g.cutBond = Roster.tierBond[g.rarity].cut
