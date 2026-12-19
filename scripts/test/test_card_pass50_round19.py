@@ -1,0 +1,19 @@
+"""Pass 50 round 19: server state cleans party and finite bond before sending."""
+from __future__ import annotations
+import sys, unittest
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from card_pass50_pin import ART, MAP_ART, ROSTER, CLIENT, MAP_CLIENT, COMP, MAP_COMP, SERVER, MAP_SERVER, read, mirror, between, offsets, card_height
+
+
+class T(unittest.TestCase):
+    def test_state_clean_finite(self) -> None:
+        src = read(SERVER)
+        mirror(self, SERVER, MAP_SERVER)
+        block = between(src, "function Cards.state(player)", "-- Bond, the real one.")
+        for token in ("s.party = cleanPartyList(s.party, s.met)", "local safeBond = finiteNumber(s.bond[g.id], 0)", "bond = feedback" if False else "bond = safeBond", "party = table.clone(s.party)"):
+            self.assertIn(token, block, token)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

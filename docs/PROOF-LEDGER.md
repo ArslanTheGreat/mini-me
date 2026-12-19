@@ -5791,6 +5791,52 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 
 - Card audit pass 49 landed on main `cd4138b71` with fix/tests `17f97bb46`: 20 fresh fail-first phone-readability rounds on face/detail text sizes at 320-430 px, contrast pairs, growing numbers, rank badge legibility and long single words; focused 20 OK, card suite 1118 OK (skipped=34), count mirror 9209 on merged tree after second origin merge (origin/main `2e5c54a4a` kept both sides in `5e2ac8496`; then origin/main `fd1cda454` pickaxe feel pass 83 kept both sides in `53b9d9116`), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass49/, doc CARD-AUDIT-PASS49.md.
 - Owed: TahaLaptop Studio Play check of pass 49 items 1-6; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+| map pass 49 | 1 | Fault: ServerGuard.luau villageSpawn accepted any BasePart named HG_Spawn, including a stray under-map or far part, so a fresh join could drop into the void. Fix: Accept only a SpawnLocation above the dead line and within 60 studs of the village spawn; the map own spawn also needs a live SpawnLocation above the dead line. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 2 | Fault: ServerGuard.luau Levelling the spawn pad replaced its CFrame and dropped the authored yaw, so a fresh join could face a random way. Fix: Keep the spawn pad rotation when levelling its top to the floor. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 3 | Fault: ServerGuard.luau The floor under the spawn was found with a ray, which misses CanQuery=false floors. Fix: Measure the floor with a GetPartBoundsInBox overlap column and RespectCanCollide. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 4 | Fault: ServerGuard.luau With no good village spawn the guard left no floor, so a join could land at 0,0,0. Fix: Build a measured HG_SpawnFloor at VILLAGE_SPAWN when no village spawn exists. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 5 | Fault: ServerGuard.luau An existing HG_SpawnFloor kept its old size when the spawn pad changed size, so a leg could catch the rim. Fix: Set the plate size to the spawn footprint on every fixSpawns call. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 6 | Fault: ServerGuard.luau The no-floor fallback added 4 studs to VILLAGE_SPAWN, so the body started floating. Fix: Use VILLAGE_SPAWN directly as the fallback root point. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 7 | Fault: ServerGuard.luau A return to the village zeroed linear velocity but left angular velocity alive. Fix: Zero AssemblyAngularVelocity on the village return. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 8 | Fault: ServerGuard.luau The return used CFrame.new(target) and ignored the authored spawn facing. Fix: Apply the spawn pad rotation through facingFor to the return CFrame. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 9 | Fault: ServerGuard.luau A character that appeared at 0,0,0 or floating never got fixed until it fell below the dead line. Fix: Repair off-floor and origin spawns at once with needsSpawnFix. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 10 | Fault: ServerGuard.luau A join in the middle of a save load could float while HG_SaveState was nil or loading. Fix: Check HG_SaveState nil or loading and move a floating body to the measured floor. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 11 | Fault: ServerGuard.luau A spawn at a full town or an event NPC placed the player inside the NPC or a prop. Fix: Scan nearby offsets and pick a clear column with clearSpawnSpot. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 12 | Fault: ServerGuard.luau Spawn clearance checked only the floor, not head height or a roof over the pad. Fix: Add spotIsClear with a body-width, head-height overlap box. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 13 | Fault: ServerGuard.luau Spawn parts built after PlayerAdded stayed at the old height for that join. Fix: Run fixSpawns again one second after a player joins. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 14 | Fault: FallSave.luau A named safe spot under a roof passed the floor check and trapped the player. Fix: Require headroom above the floor in safeCfAt with hasHeadroom. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 15 | Fault: FallSave.luau When no named safe ground was found, rescue kept the bad ground and dropped the player again. Fix: Fall back to the first named spot, the village spawn, before keeping old ground. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 16 | Fault: FallSave.luau The rescue zeroed linear velocity but left angular velocity running. Fix: Zero AssemblyAngularVelocity before the rescue move. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 17 | Fault: FallSave.luau Only spawns under y -60 were disabled; a floating or blocked spawn above that stayed on. Fix: Disable every enabled spawn with no grounded, headroom-clear spot. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 18 | Fault: FallSave.luau An off-map spot such as 0,0,0 during a save load was remembered as ground. Fix: Remember only ground inside the map bounds with inWorldBounds. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 19 | Fault: FallSave.luau A character that came in at 0,0,0 or floating during a save load was not repaired after the one second wait. Fix: Place an off-floor join on the village spawn floor with its velocities cleared. | ec55ee5bc | TEST ONLY |
+| map pass 49 | 20 | Fault: FallSave.luau rescue checked only ground and could move a player into a spot whose headroom was blocked. Fix: Revalidate the rescue spot with spotUsable, ground plus headroom. | ec55ee5bc | TEST ONLY |
+| Card audit pass 50 | 01 | Pass 50 round 01: phone lead offset is the one the trail loop uses. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 02 | Pass 50 round 02: walls and props stop the floating card before it clips. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 03 | Pass 50 round 03: ground floor sets the lowest safe card centre. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 04 | Pass 50 round 04: cliff edge pulls the card back over ground. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 05 | Pass 50 round 05: card never sits inside the player head on small screens. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 06 | Pass 50 round 06: billboard faces the camera and the anchor stays upright. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 07 | Pass 50 round 07: fast turns and stairs never spin or poison the trail. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 08 | Pass 50 round 08: death and respawn hide the old card and restore state. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 09 | Pass 50 round 09: B hide and show uses one hide helper and stays off over overlays. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 10 | Pass 50 round 10: girl leaves party or order changes with no orphan or duplicate card. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 11 | Pass 50 round 11: a missing girl that arrives late rebuilds the card list. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 12 | Pass 50 round 12: duplicate and over-cap companion party entries are dropped. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 13 | Pass 50 round 13: companion card resolves roster and live fields before its signature. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 14 | Pass 50 round 14: floating card shows the same face draw as the collection card. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 15 | Pass 50 round 15: companion name rarity rank and colours update live. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 16 | Pass 50 round 16: server party cleaner skips nil holes wrong types duplicates and more than three. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 17 | Pass 50 round 17: rejoin keeps valid party data and drops odd saved values. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 18 | Pass 50 round 18: server snapshot stays small valid and cloned after cleaning. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 19 | Pass 50 round 19: server state cleans party and finite bond before sending. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 20 | Pass 50 round 20: server push cleans party and attributes with no error. Tests and proof: 20 tests failed first on clean base 52ac9c6f3 (failures=20) then 20 OK, card suite 1138 OK (skipped 34), proof captures/card-audit-pass50/, doc CARD-AUDIT-PASS50, count mirror 9309 after origin merge. TEST ONLY. | de7de092b | TEST ONLY |
+
+## 2026-12-19 00:03 CST - card audit pass 50 closed (TEST ONLY)
+
+- Card audit pass 50 landed on main `52ac9c6f3` with fix/tests `de7de092b`: Card audit pass 50 landed on main `52ac9c6f3` with fix/tests `de7de092b`: 20 fresh fail-first companion placement/facing/hide-show/live-data and server card-state rounds; phone lead offset used in loop, wall/prop/ground/cliff/head clearance, upright camera-facing anchors, dt guard, death/respawn hide, orphan sweep, late-girl rebuild, live roster+liveRow signature, ordered party cleaner, saved rejoin preservation, small cleaned snapshot, finite state and safe push. Focused 20 OK, card suite 1138 OK (skipped=34), count mirror 9309 after origin merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass50/, doc CARD-AUDIT-PASS50.md, BETA/map GirlCompanions and GirlCards byte-identical, stale pin test_card_audit_pass42_round17 refreshed.
+- Owed: TahaLaptop Studio Play check of pass 50 items 1-6 in docs/CARD-AUDIT-PASS50.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
 | npc pass 49 | 1 | Fault: first_seam said Swing while the rock prompt is Mine. Fix: Guidance first_seam now says Mine the glowing rock three times. TEST ONLY. | 6642cf495 | TEST ONLY |
 | npc pass 49 | 2 | Fault: take_core said TAKE while the core prompt is Take core. Fix: Guidance take_core now says Tap Take core on the floating core. TEST ONLY. | 6642cf495 | TEST ONLY |
 | npc pass 49 | 3 | Fault: cut_core said CUT while the bench prompt is Cut core. Fix: Guidance cut_core now says Hold Cut core at the town bench. TEST ONLY. | 6642cf495 | TEST ONLY |

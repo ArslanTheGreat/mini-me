@@ -1,0 +1,15 @@
+{
+  "pass": 49,
+  "round": 7,
+  "map_file": "projects/hidden-gems-beta/src/server/ServerGuard.luau",
+  "map_copy": "projects/hidden-gems/Server/ServerGuard.luau",
+  "function": "moveToVillage()",
+  "fault": "A return to the village zeroed linear velocity but left angular velocity alive.",
+  "fix": "Zero AssemblyAngularVelocity on the village return.",
+  "test": "scripts/test/test_map_pass49_round07.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "ec55ee5bc",
+  "studio_play_frames": 0,
+  "test_only": true
+}

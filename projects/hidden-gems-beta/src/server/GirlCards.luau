@@ -19,6 +19,45 @@ local STARTER = "mica"
 
 local state = {} -- player -> { met, bond, party, mode, revealed }
 
+local function finiteNumber(value, fallback)
+	local n = tonumber(value)
+	if not n or n ~= n or n == math.huge or n == -math.huge then
+		return fallback
+	end
+	return n
+end
+
+local function orderedListIds(list)
+	local keys = {}
+	if type(list) ~= "table" then
+		return keys
+	end
+	for k in pairs(list) do
+		if type(k) == "number" and k == k and k ~= math.huge and k ~= -math.huge and k == math.floor(k) then
+			table.insert(keys, k)
+		end
+	end
+	table.sort(keys)
+	return keys
+end
+
+local function cleanPartyList(list, met, fallback)
+	local party, seen = {}, {}
+	if type(list) == "table" then
+		for _, k in ipairs(orderedListIds(list)) do
+			local id = list[k]
+			if type(id) == "string" and id ~= "" and Roster.byId[id] and not seen[id] and (met == nil or met[id]) and #party < PARTY_MAX then
+				seen[id] = true
+				table.insert(party, id)
+			end
+		end
+	end
+	if #party == 0 and fallback ~= false then
+		party = { STARTER }
+	end
+	return party
+end
+
 local function blank()
 	local met, bond, mode, revealed = { [STARTER] = true }, {}, {}, {}
 	for _, g in ipairs(Roster.all) do
@@ -41,32 +80,34 @@ local function saved(player)
 		profile.cards = blank()
 	end
 	local c = profile.cards
-	if type(c.met) ~= "table" then c.met = {} end
-	if type(c.bond) ~= "table" then c.bond = {} end
-	if type(c.mode) ~= "table" then c.mode = {} end
-	if type(c.revealed) ~= "table" then c.revealed = {} end
-	if type(c.party) ~= "table" then c.party = {} end
-	if not c.met[STARTER] then c.met[STARTER] = true end
+	local rawMet = type(c.met) == "table" and c.met or {}
+	local rawBond = type(c.bond) == "table" and c.bond or {}
+	local rawMode = type(c.mode) == "table" and c.mode or {}
+	local rawRevealed = type(c.revealed) == "table" and c.revealed or {}
+	local rawParty = type(c.party) == "table" and c.party or {}
+	local met, bond, mode, revealed = {}, {}, {}, {}
 	-- a new row in the table must not break an old save
 	for _, g in ipairs(Roster.all) do
-		c.met[g.id] = c.met[g.id] and true or false
-		local bond = tonumber(c.bond[g.id]) or 0
-		if bond ~= bond or bond == math.huge or bond == -math.huge or bond < 0 then bond = 0 end
+		met[g.id] = rawMet[g.id] and true or false
+		local amount = finiteNumber(rawBond[g.id], 0)
+		if amount < 0 then amount = 0 end
 		local bar = g.bondMax or BOND_MAX
-		if bond > bar then bond = bar end
-		c.bond[g.id] = bond
-		if c.mode[g.id] ~= "card" then c.mode[g.id] = "card" end
-		c.revealed[g.id] = c.revealed[g.id] == true
+		if amount > bar then amount = bar end
+		bond[g.id] = amount
+		mode[g.id] = rawMode[g.id] == "card" and "card" or "card"
+		revealed[g.id] = rawRevealed[g.id] == true
 	end
-	local cleanParty, seen = {}, {}
-	for _, id in ipairs(c.party) do
-		if type(id) == "string" and c.met[id] and Roster.byId[id] and not seen[id] and #cleanParty < PARTY_MAX then
-			seen[id] = true
-			table.insert(cleanParty, id)
+	met[STARTER] = true
+	c.met, c.bond, c.mode, c.revealed = met, bond, mode, revealed
+	local keptParty = {}
+	for _, k in ipairs(orderedListIds(rawParty)) do
+		local id = rawParty[k]
+		if type(id) == "string" and Roster.byId[id] then
+			c.met[id] = true
+			table.insert(keptParty, id)
 		end
 	end
-	if #cleanParty == 0 then cleanParty = { STARTER } end
-	c.party = cleanParty
+	c.party = cleanPartyList(keptParty, c.met)
 	return c, Save
 end
 local function of(player)
@@ -132,6 +173,7 @@ local function push(player)
 		cleanParty = { STARTER }
 	end
 	s.party = cleanParty
+	s.party = cleanPartyList(s.party, s.met)
 	local function setAttr(name, value)
 		pcall(function()
 			player:SetAttribute(name, value)
@@ -140,9 +182,9 @@ local function push(player)
 	setAttr("Cards_party", table.concat(s.party, ","))
 	setAttr("Cards_active", s.party[1] or STARTER)
 	for _, g in ipairs(Roster.all) do
-		setAttr("Cards_bond_" .. g.id, s.bond[g.id] or 0)
+		setAttr("Cards_bond_" .. g.id, finiteNumber(s.bond[g.id], 0))
 		setAttr("Cards_met_" .. g.id, s.met[g.id] and true or false)
-		setAttr("Cards_mode_" .. g.id, s.mode[g.id] or "card")
+		setAttr("Cards_mode_" .. g.id, s.mode[g.id] == "card" and "card" or "card")
 	end
 	if changedEvent then
 		pcall(function()
@@ -157,12 +199,25 @@ function Cards.snapshot(player)
 	end
 	local s = of(player)
 	if type(s.party) ~= "table" then s.party = { STARTER } end
+	if type(s.met) ~= "table" then s.met = {} end
+	if type(s.bond) ~= "table" then s.bond = {} end
+	if type(s.revealed) ~= "table" then s.revealed = {} end
+	s.party = cleanPartyList(s.party, s.met)
 	local met = {}
+	local cleanBond, cleanRevealed = {}, {}
 	for _, g in ipairs(Roster.all) do
 		if s.met[g.id] then
 			table.insert(met, g.id)
 		end
+		local bar = g.bondMax or BOND_MAX
+		local amount = finiteNumber(s.bond[g.id], 0)
+		if amount < 0 then amount = 0 end
+		if amount > bar then amount = bar end
+		cleanBond[g.id] = amount
+		cleanRevealed[g.id] = s.revealed[g.id] == true
 	end
+	s.bond = cleanBond
+	s.revealed = cleanRevealed
 	return { met = met, party = table.clone(s.party), bond = table.clone(s.bond), revealed = table.clone(s.revealed) }
 end
 
@@ -171,6 +226,10 @@ function Cards.state(player)
 		return { girls = {}, party = {}, max = BOND_MAX, partyMax = PARTY_MAX, total = #Roster.all, counts = Roster.counts }
 	end
 	local s = of(player)
+	if type(s.party) ~= "table" then s.party = { STARTER } end
+	if type(s.met) ~= "table" then s.met = {} end
+	if type(s.bond) ~= "table" then s.bond = {} end
+	s.party = cleanPartyList(s.party, s.met)
 	local girls = {}
 	for _, g in ipairs(Roster.all) do
 		local seat = 0
@@ -179,6 +238,10 @@ function Cards.state(player)
 				seat = i
 			end
 		end
+		local bar = g.bondMax or BOND_MAX
+		local safeBond = finiteNumber(s.bond[g.id], 0)
+		if safeBond < 0 then safeBond = 0 end
+		if safeBond > bar then safeBond = bar end
 		table.insert(girls, {
 			id = g.id,
 			name = g.name,
@@ -191,14 +254,14 @@ function Cards.state(player)
 			level = g.level,
 			line = g.line,
 			met = s.met[g.id] and true or false,
-			bond = s.bond[g.id] or 0,
-		bondMax = g.bondMax or BOND_MAX,
+			bond = safeBond,
+		bondMax = bar,
 			revealed = s.revealed[g.id] and true or false,
-			mode = s.mode[g.id] or "card",
+			mode = s.mode[g.id] == "card" and "card" or "card",
 			seat = seat,
 		})
 	end
-	return { girls = girls, party = s.party, max = BOND_MAX, partyMax = PARTY_MAX, total = #Roster.all, counts = Roster.counts }
+	return { girls = girls, party = table.clone(s.party), max = BOND_MAX, partyMax = PARTY_MAX, total = #Roster.all, counts = Roster.counts }
 end
 
 -- Bond, the real one. A cut and a fight both call this, and the card is the reward.
@@ -272,13 +335,7 @@ function Cards.setParty(player: Player, list)
 	if type(list) ~= "table" then
 		return false, "A party needs at least one girl."
 	end
-	local nextParty, seen = {}, {}
-	for _, id in ipairs(list) do
-		if type(id) == "string" and s.met[id] and Roster.byId[id] and not seen[id] and #nextParty < PARTY_MAX then
-			seen[id] = true
-			table.insert(nextParty, id)
-		end
-	end
+	local nextParty = cleanPartyList(list, s.met, false)
 	if #nextParty == 0 then
 		return false, "A party needs at least one girl."
 	end

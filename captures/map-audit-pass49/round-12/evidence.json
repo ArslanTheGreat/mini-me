@@ -1,0 +1,15 @@
+{
+  "pass": 49,
+  "round": 12,
+  "map_file": "projects/hidden-gems-beta/src/server/ServerGuard.luau",
+  "map_copy": "projects/hidden-gems/Server/ServerGuard.luau",
+  "function": "spotIsClear()",
+  "fault": "Spawn clearance checked only the floor, not head height or a roof over the pad.",
+  "fix": "Add spotIsClear with a body-width, head-height overlap box.",
+  "test": "scripts/test/test_map_pass49_round12.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "ec55ee5bc",
+  "studio_play_frames": 0,
+  "test_only": true
+}

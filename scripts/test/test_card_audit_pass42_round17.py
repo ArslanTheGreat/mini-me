@@ -20,9 +20,9 @@ class T(unittest.TestCase):
                     "pcall(function()\n\t\t\tplayer:SetAttribute(name, value)\n\t\tend)",
                     'setAttr("Cards_party", table.concat(s.party, ","))',
                     'setAttr("Cards_active", s.party[1] or STARTER)',
-                    'setAttr("Cards_bond_" .. g.id, s.bond[g.id] or 0)',
+                    'setAttr("Cards_bond_" .. g.id, finiteNumber(s.bond[g.id], 0))',
                     'setAttr("Cards_met_" .. g.id, s.met[g.id] and true or false)',
-                    'setAttr("Cards_mode_" .. g.id, s.mode[g.id] or "card")',
+                    'setAttr("Cards_mode_" .. g.id, s.mode[g.id] == "card" and "card" or "card")',
                 ):
                     self.assertIn(token, block, token)
                 self.assertLess(block.index("local function setAttr(name, value)"), block.index('setAttr("Cards_party"'))
