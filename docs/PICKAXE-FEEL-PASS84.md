@@ -20,7 +20,7 @@ Shared CC0 tier silhouette, flat Slate contrast on obsidian and uranium, thin 0.
 - `scripts/test/test_pickaxe_feel_pass84_round01..20.py`. Failing first on pre-fix source: `Ran 20 tests in 0.060s FAILED (failures=14, errors=6)` (all 20 failed or errored). After fix: `Ran 20 tests in 0.024s OK`.
 - Focused pickaxe: `Ran 2001 tests in 1.880s OK (skipped=227)`.
 - Movement with base: `Ran 65 tests in 0.314s OK`.
-- Count mirror 9209 before merge; final merged tree count is recorded after the origin merge.
+- Count mirror 9249 before merge; 9249 final on the merged tree (origin map audit pass 48 and card audit pass 49 kept both sides).
 
 ## Proof (`captures/pickaxe-feel-pass84/`)
 24 source SVG mockups with `frame.svg` and `note.md` each (20 rounds plus hit-number, spread, cleanup, feedback), `NOTES.md`, `LOOK-CHECK.md`, `logs/`. Source mockups, not live Studio Play. 0 Studio Play frames.
