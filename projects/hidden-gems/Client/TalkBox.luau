@@ -387,6 +387,11 @@ function TalkBox.hide()
 		box:SetAttribute("TalkText", "")
 		box:SetAttribute("TalkClear", false)
 	end)
+	-- Pass 49: closing on the final page clears the page attributes too.
+	pcall(function()
+		box:SetAttribute("TalkPage", 0)
+		box:SetAttribute("TalkPages", 0)
+	end)
 	if who then
 		-- Pass 22 round 02: guard clearing the speaker and rows on a malformed label.
 		pcall(function()
@@ -427,6 +432,8 @@ local function build()
 		catcher.Name = "HG_TalkCatcher"
 		catcher.BackgroundTransparency = 1
 		catcher.Text = ""
+		-- Pass 49: a tap outside must not flash the full-screen catcher grey.
+		catcher.AutoButtonColor = false
 		catcher.Size = UDim2.fromScale(1, 1)
 		catcher.ZIndex = 1
 		catcher.Visible = false
@@ -453,6 +460,10 @@ local function build()
 	if not okBox then
 		box = nil
 	end
+	-- Pass 49: the box takes the tap, so a tap on the box never falls through to the catcher.
+	pcall(function()
+		box.Active = true
+	end)
 	-- Pass 26 round 03: guard attaching the talk box inside pcall.
 	pcall(function()
 		box.Parent = screen
@@ -615,6 +626,7 @@ local function build()
 				end
 				pcall(function()
 					box:SetAttribute("TalkPage", math.floor((nextStart - 1) / MAX_LINES) + 1)
+					box:SetAttribute("TalkPages", math.max(1, math.ceil(total / MAX_LINES)))
 					box:SetAttribute("TalkLines", #pageLines)
 					box:SetAttribute("TalkText", table.concat(pageLines, " | "))
 					hideAt = os.clock() + IDLE_SECONDS
@@ -737,6 +749,8 @@ function TalkBox.say(name, lines)
 			rows[index].Text = shown[index] or ""
 		end)
 	end
+	-- Pass 49: the page count matches the real pages behind the More button.
+	local pages = math.max(1, math.ceil((#shown + #moreLines) / MAX_LINES))
 	local shownName = ""
 	if type(name) == "string" then
 		-- Pass 29 round 05: guard shortName(name) inside pcall.
@@ -805,6 +819,9 @@ function TalkBox.say(name, lines)
 	-- Pass 48: a second talk always starts on page one instead of keeping the first talk's page.
 	pcall(function()
 		box:SetAttribute("TalkPage", 1)
+	end)
+	pcall(function()
+		box:SetAttribute("TalkPages", pages)
 	end)
 end
 

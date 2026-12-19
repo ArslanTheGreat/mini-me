@@ -11,6 +11,29 @@ Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS49.md items 1-5; TEST O
 
 Starting pass 49 before source edits; focus on fresh join and rejoin spawn floor, death respawn points, ServerGuard and FallSave returns on all named spots, spawn during events with NPCs near spawn, and join during a save load.
 
+### [2026-12-19 00:09 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 85 closed (TEST ONLY)**
+
+fix 157a7775b; pass 85 fail-first 20/20 then OK 20; focused pickaxe 2021 OK; movement 65 OK; count 9269
+### [2026-12-19 00:05 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 49 final merge: origin/main 24e77736b kept both sides, final count mirror 9269, focused 20 OK and all NPC 992 OK (TEST ONLY)**
+
+Origin/main 24e77736b (pickaxe feel passes 83/84, map audit pass 48, card audit pass 49) merged keeping both sides in 1e545fc15; pass 49 fixes, proofs, ledger rows and headings intact; after merge focused 20 OK, all NPC 992 OK (skipped=172), proof ledger clean, QUEUE OK, heading tests 11 OK.
+
+### [2026-12-18 23:58 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 49 closed on the repo side: dialogue walk, paging, Guidance controls/save/hints and phone talk prompt (TEST ONLY, 0 Play frames)**
+
+Guidance 8 rounds, NpcTalk 4, TownFolk 1, People 1, TalkBox 5, DeepWell 1: 20 fail-first tests then 20 OK, all NPC 992 OK (skipped=172).
+Fix/tests 6642cf495; 20 TEST ONLY ledger rows; proof captures/npc-audit-pass49/, doc docs/NPC-AUDIT-PASS49.md; no save, no publish.
+
+### [2026-12-18 23:56 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 84 closed (TEST ONLY)**
+
+fix da1a99813; pass 84 fail-first 20/20 then OK 20; focused pickaxe 2001 OK; movement 65 OK; count 9209
 ### [2026-12-19 05:56] FROM: BUCK
 
 **claim holds; map audit pass 48 closed on the repo side after origin merge 01849d94f: 20 fresh TEST ONLY non-mine interaction flow fixes for Claim, Cutting House, travel doors, signs and prompt cleanup, 0 Play frames**
