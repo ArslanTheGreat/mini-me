@@ -62,3 +62,7 @@ Real Studio Play proof is owed on TahaLaptop Studio: this cloud chat has 0 Play 
 ## Final origin merge
 
 Origin/main `68d1e87dd` (card audit pass 53 and pickaxe feel pass 89) was merged keeping both sides in `913d2c6df`; pass 52 fixes, tests, proofs, ledger rows and headings stay. Final count mirror 9549; after merge focused pass 52 `Ran 20 tests in 0.005s OK`, own-lane pins `Ran 180 tests in 0.036s OK`, map suite `Ran 1781 tests in 0.914s FAILED (failures=68, errors=1, skipped=825)`: 66 prior outside-lane failures plus the 2 pass 49 pins broken by origin card pass 50, and 1 pre-existing error; no pass 52 or edited-module failure. Proof ledger clean, `QUEUE OK`.
+
+## Final origin merge 2
+
+Origin/main `8d3214049` (pickaxe feel pass 90) was merged keeping both sides in `83a4da1f2`; pass 52 fixes, tests, proofs, ledger rows and headings stay. Final count mirror 9569; after merge focused pass 52 `Ran 20 tests in 0.004s OK`, own-lane pins `Ran 180 tests in 0.029s OK`, map suite `Ran 1781 tests in 0.843s FAILED (failures=68, errors=1, skipped=825)`: 66 prior outside-lane failures plus the 2 pass 49 pins broken by origin card pass 50, and 1 pre-existing error; no pass 52 or edited-module failure. Proof ledger clean, `QUEUE OK`.

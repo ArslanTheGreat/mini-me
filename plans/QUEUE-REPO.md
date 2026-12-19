@@ -806,3 +806,4 @@ a mine part or a chibi until the owner unparkes them.
 ## Pickaxe feel pass 90
 
 Closed (TEST ONLY) at `5bca6000c`; doc `docs/PICKAXE-FEEL-PASS90.md`; 20 fail-first then 20 OK; focused pickaxe 2121 OK (skipped=227); movement 65 OK (skipped=1); count mirror 9549 on merged tree; proof ledger clean; QUEUE OK. Next pickaxe feel pass is pass 91 if briefed.
+- Pass 52 final merge 2: origin/main `8d3214049` (pickaxe feel pass 90) merged keeping both sides in `83a4da1f2`; final count mirror 9569; after merge focused 20 OK, own-lane pins 180 OK, map suite 1781 tests with 68 failures (66 prior outside-lane plus 2 pass 49 pins broken by card pass 50) and 1 pre-existing error; proof ledger clean, `QUEUE OK`.
