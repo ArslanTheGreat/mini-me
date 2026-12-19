@@ -1,3 +1,11 @@
+## Update 2026-12-19 01:20 CST (Saturday) (BUCK) - pickaxe feel pass 92 closed (TEST ONLY)
+
+- **Pass 92 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS92.md`: fix commit `6d05e5962`; byte-identical BETA/map `PickaxeJuiceClient.luau`; `PickaxeCarry.luau` unchanged from pass 91. `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, server, movement, mine, Boofy's 13 read-only files, `MineLifeClient.luau` and `SAVE-LOCK.md` untouched.
+- **Faults fixed:** pool comment two->three; `soundEpoch` cancels delayed layer/tail/break after cleanup; GUI hide/remove/destroy stops pool; all play pitches clamp 0.5-2.0 on every play; pass 92 marker and ready print list pool size, built count, root state and cleanup; old sound-line pins refreshed.
+- **Checks:** failing first `Ran 20 tests in 0.047s FAILED (failures=19, errors=1)`; after fix `Ran 20 tests in 0.035s OK`; focused pickaxe `Ran 2161 tests in 2.962s OK (skipped=227)`; movement `Ran 65 tests in 0.283s OK (skipped=1)`; count mirror 9629 before merge; ledger, queue and heading checks clean; 20 TEST ONLY ledger rows; proof `captures/pickaxe-feel-pass92/`.
+- **Outside-lane sound finding:** WorldMotion, FootDust (Boofy read-only), TreeDepthClient, VillageSnipeHud, SprintWind, map HGReadout, server MineAir, TravelDoors, PhysicalMining, CreatureLife create their own sounds; not edited. Rare banner has no sound.
+- **Owed / flags:** phone and Studio Play check on TahaLaptop and the owner's phone (pass 92 checklist in `docs/PICKAXE-FEEL-PASS92.md`); open owner calls stay; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## Update 2026-12-19 01:08 CST (Saturday) (BUCK) - pickaxe feel pass 91 closed (TEST ONLY)
 
 - **Pass 91 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS91.md`: fix commit `129dd5a23`; byte-identical BETA/map `PickaxeCarry.luau` (sha256 `a050fbad9d7bf32e`) and `PickaxeJuiceClient.luau`. `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, server, movement, mine, Boofy's 13 read-only files, `MineLifeClient.luau` and `SAVE-LOCK.md` untouched.

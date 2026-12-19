@@ -2696,3 +2696,8 @@ Pass 90 keeps the two stage families apart and brings carry and juice to one swi
 ## Pass 91 clean-up and coverage after passes 73-90 (19 Dec 2026)
 
 Pass 91 removes dead state fields and old stage reads, makes every phone layout field live and fixes stale phone comments. Full pass doc: `docs/PICKAXE-FEEL-PASS91.md`. Fix commit `129dd5a23`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
+## Pass 92 pooled hit sounds (19 Dec 2026)
+
+Pass 92 hardens the pooled hit sounds: three-sound pool comment fixed, delayed layer/tail/break sounds cancelled by epoch and GUI guard, GUI hide/remove/destroy stops the pool, all play pitches clamp 0.5-2.0 on every play, cleanup covers unequip, tier swap, respawn, teleport, rejoin and GUI hide/destroy, and the ready print lists pool state. Full pass doc: `docs/PICKAXE-FEEL-PASS92.md`. Fix commit `6d05e5962`. TEST ONLY, 0 Studio Play frames, no save, no publish.

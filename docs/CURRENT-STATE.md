@@ -1,3 +1,7 @@
+## 2026-12-19 01:20 CST (Saturday) - pickaxe feel pass 92 closed (TEST ONLY)
+
+- Pickaxe feel pass 92 fix `6d05e5962`: pooled hit sound comment now three; delayed layer/tail/break sounds cancelled by `soundEpoch` and GUI alive/enabled guard; GUI hide/remove/destroy stops pool; all play pitches clamp 0.5-2.0; cleanup on unequip, tier swap, respawn, teleport, rejoin and player leaving; pass 92 marker and ready print list pool state. Outside-lane sound files listed in doc and untouched; rare banner has no sound. 20 fail-first then 20 OK; focused pickaxe 2161 OK (skipped=227); movement 65 OK (skipped=1); count mirror 9629 before merge; proof ledger clean; QUEUE OK. TEST ONLY, 0 Studio Play frames, no save, no publish; owed TahaLaptop and phone Studio Play check.
+
 ## 2026-12-19 01:08 CST (Saturday) - pickaxe feel pass 91 closed (TEST ONLY)
 
 - Pickaxe feel pass 91 fix `129dd5a23`: PHONE_LAYOUT now drives slash, flash, tint, bar and client phone limits; stale pass 82 comments fixed; dead state fields impactSlot, slashFrame, impactFrame removed; slash, sparks, impact frame and head point read stage once through swingStageNow; pass 91 markers and ready prints added. 20 fail-first then 20 OK; focused pickaxe 2141 OK (skipped=227); movement 65 OK (skipped=1); count mirror 9609 on merged tree (origin map audit pass 52 and NPC audit pass 51 kept both sides); proof ledger clean; QUEUE OK. TEST ONLY, 0 Studio Play frames, no save, no publish; owed TahaLaptop and phone Studio Play check.

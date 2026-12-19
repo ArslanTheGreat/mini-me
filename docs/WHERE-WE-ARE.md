@@ -1,3 +1,8 @@
+## 2026-12-19 01:20 CST (Saturday) - pickaxe feel pass 92 closed (TEST ONLY)
+
+- Pickaxe feel pass 92 landed on `6d05e5962`: pooled hit sound comment fixed; delayed layer/tail/break cancelled by `soundEpoch` and GUI guard; GUI hide/remove/destroy stops pool; every play pitch clamped 0.5-2.0; cleanup on unequip, tier swap, respawn, teleport, rejoin and GUI hide/destroy; pass 92 ready print lists pool state. Focused 20 OK, focused pickaxe 2161 OK (skipped=227), movement 65 OK (skipped=1), count mirror 9629 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/pickaxe-feel-pass92/, doc PICKAXE-FEEL-PASS92.md.
+- Owed: TahaLaptop and phone Studio Play check of pass 92 items 1-7; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## 2026-12-19 01:08 CST (Saturday) - pickaxe feel pass 91 closed (TEST ONLY)
 
 - Pickaxe feel pass 91 landed on main `129dd5a23`: clean-up pass over PickaxeCarry and PickaxeJuiceClient; all PHONE_LAYOUT fields live, stale phone comments fixed, dead impactSlot/slashFrame/impactFrame state removed, four old stage readers and second clamps removed, pass 91 markers and ready prints. Every helper called and every attribute read has a writer. Focused 20 OK, focused pickaxe 2141 OK (skipped=227), movement 65 OK (skipped=1), count mirror 9609 on merged tree (origin map audit pass 52 and NPC audit pass 51 kept both sides), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/pickaxe-feel-pass91/, doc PICKAXE-FEEL-PASS91.md.
