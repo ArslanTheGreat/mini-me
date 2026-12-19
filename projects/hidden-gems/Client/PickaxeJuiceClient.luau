@@ -113,6 +113,8 @@ local FEEL_PASS_93 = 93
 local FEEL_PASS_94 = 94
 -- Pickaxe feel pass 95: prompt open cancels swing look, late server hit keeps one arc, rapid pattern clicks start clean.
 local FEEL_PASS_95 = 95
+-- Pickaxe feel pass 96: world-state changes clear stale arc timing and keep tier glow clean across respawn, rejoin, zone teleport and suspended tier swaps.
+local FEEL_PASS_96 = 96
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -5264,6 +5266,8 @@ local function watchCharacter(character)
 	state.lastComboPhase = nil
 	state.lastSwingFrame = nil
 	state.lastSwingWall = nil
+	-- Pickaxe feel pass 96: a new life or rejoin also forgets the last arc clock so the first hit glow is fresh.
+	state.lastArcWall = nil
 	-- Pickaxe feel pass 82: a new life starts with no old touch drag memory, so the first tap is clean.
 	state.touchId = nil
 	state.touchStart = nil
@@ -5638,6 +5642,7 @@ print(string.format("[Juice] feel pass 92 ready: sound pool size 3, built %d at 
 print("[Juice] feel pass 93 ready: seat, hoverboard HG_Riding, platform stand, climb and swim cancel the held swing look at once, clear arc bar number and sound, and the next click starts at swing one; bare hand and miss stay silent")
 print("[Juice] feel pass 94 ready: HG_Riding true and HG_Ride non-empty id on player or character both cancel the held swing look at once for hoverboard, skates, bike and reli_bike; both signals watched, switching rides does not flicker, respawn reads the player ride again; no ride attribute is written")
 print("[Juice] feel pass 95 ready: card and talk prompt open cancel the held swing look, prompt close starts clean, tool swap or unequip clears the look and timing, rapid pattern clicks each arc once, a server hit one frame late keeps the hit look without a second arc, clicks while suspended stay silent")
+print("[Juice] feel pass 96 ready: respawn, rejoin and zone teleport clear the swing look and arc clock; tier swap while riding or prompt open keeps the held look silent and updates the tier glow for the next click; bare hand and miss stay silent; no attribute is written")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))
