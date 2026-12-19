@@ -1,0 +1,9 @@
+{
+  "round": 3,
+  "title": "People.place builds raycast params unguarded at boot",
+  "fault": "RaycastParams creation and field writes outside pcall could stop placement at boot.",
+  "fix": "place wraps params creation and fields in pcall and returns nil quietly on failure.",
+  "fix_commit": "5457c4811",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

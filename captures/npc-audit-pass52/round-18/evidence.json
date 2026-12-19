@@ -1,0 +1,9 @@
+{
+  "round": 18,
+  "title": "Guidance join and leave callbacks are unguarded",
+  "fault": "PlayerAdded and PlayerRemoving ran record, publish and setPrompts with no pcall, so one error could skip clearing leaving state.",
+  "fix": "Join work is wrapped in pcall; leave clears state, loaded and retry tables in pcall, then calls pcall(setPrompts).",
+  "fix_commit": "5457c4811",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

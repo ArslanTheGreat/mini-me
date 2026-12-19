@@ -818,6 +818,17 @@ local function travel(player: Player, door)
 	if typeof(player) ~= "Instance" or type(door) ~= "table" then
 		return
 	end
+	-- Pass 53: only a real Player can travel.
+	if not player:IsA("Player") then
+		return
+	end
+	if type(door.key) ~= "string" or type(Places[door.key]) ~= "number" or type(door.name) ~= "string" then
+		return
+	end
+	-- Pass 53: a player who left cannot start a save and teleport.
+	if player.Parent ~= Players then
+		return
+	end
 	local now = os.clock()
 	if lastTry[player] and now - lastTry[player] < Cfg.cooldown then
 		return
@@ -965,6 +976,9 @@ function Doors.start()
 		if prompt and not prompt:GetAttribute("TravelWired") then
 			prompt:SetAttribute("TravelWired", true)
 			prompt.Triggered:Connect(function(player)
+				if typeof(player) ~= "Instance" or not player:IsA("Player") then
+					return
+				end
 				travel(player, door)
 			end)
 		end

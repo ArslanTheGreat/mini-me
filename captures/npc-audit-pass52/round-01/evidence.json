@@ -1,0 +1,9 @@
+{
+  "round": 1,
+  "title": "People walkLoop leaves the old tracked entry on a repeated route",
+  "fault": "A second walkLoop on the same model added a duplicate tracked entry, so two movement updates and table growth ran for one NPC.",
+  "fix": "People.walkLoop calls untrack(model) before inserting its entry.",
+  "fix_commit": "5457c4811",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

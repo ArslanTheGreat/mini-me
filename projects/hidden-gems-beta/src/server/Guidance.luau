@@ -966,6 +966,8 @@ local function setPrompts()
 	for index = #prompts, 1, -1 do
 		local prompt = prompts[index]
 		if not prompt.Parent then
+			-- Pass 52 round 22: drop the dead prompt from the wired table too.
+			wired[prompt] = nil
 			table.remove(prompts, index)
 		else
 			prompt.Enabled = open
@@ -1121,6 +1123,10 @@ advancePlayer = advance
 -- The server clears the hint for the current step only when the named NPC matches, and
 -- publishes straight away so a talk that ends mid-step never leaves a stale hint behind.
 function Guidance.talkDone(player: Player, who: any): boolean
+	-- Pass 52 round 23: ignore a talk without a real player before touching state.
+	if typeof(player) ~= "Instance" then
+		return false
+	end
 	local s = record(player)
 	local step = STEPS[s.step]
 	if not step then
@@ -1158,6 +1164,10 @@ function Guidance.talkDone(player: Player, who: any): boolean
 end
 
 function Guidance.accept(player: Player)
+	-- Pass 52 round 24: ignore a quest accept prompt without a real player.
+	if typeof(player) ~= "Instance" then
+		return false
+	end
 	local s = record(player)
 	local step = STEPS[s.step]
 	if not step then
@@ -1650,15 +1660,21 @@ function Guidance.start()
 	end
 	started = true
 	Players.PlayerAdded:Connect(function(player)
-		record(player)
-		publish(player)
-		setPrompts()
+		-- Pass 52 round 21: a bad join callback cannot throw red into the server Output.
+		pcall(function()
+			record(player)
+			publish(player)
+			setPrompts()
+		end)
 	end)
 	Players.PlayerRemoving:Connect(function(player)
-		state[player] = nil
-		loaded[player] = nil
-		retryAt[player] = nil
-		setPrompts()
+		-- Pass 52 round 21: a leaving player always clears its tables even when prompts fail.
+		pcall(function()
+			state[player] = nil
+			loaded[player] = nil
+			retryAt[player] = nil
+		end)
+		pcall(setPrompts)
 	end)
 	for _, player in ipairs(Players:GetPlayers()) do
 		record(player)

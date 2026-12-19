@@ -1,0 +1,9 @@
+{
+  "round": 4,
+  "title": "TownFolk late People sibling errors at boot",
+  "fault": "WaitForChild('People', 5) timed out to nil and require(nil) threw red at boot.",
+  "fix": "TownFolk stores PeopleModule, requires only when present and start returns nil quietly when People is missing.",
+  "fix_commit": "5457c4811",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

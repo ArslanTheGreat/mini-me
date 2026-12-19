@@ -630,6 +630,10 @@ end
 -- Fault 3 (Studio Play): a real mouse click or touch tap on a person opens the same talk box as
 -- the E prompt. Server ClickDetector.MouseClick fires for mouse clicks and touch taps.
 local function clickSpeak(player, model)
+	-- Pass 52 round 19: a click or prompt event without a player is ignored before state writes.
+	if player == nil then
+		return
+	end
 	local remote = activeRemote
 	local okRemote, isRemote = pcall(function()
 		return remote:IsA("RemoteEvent")
@@ -1090,11 +1094,16 @@ function NpcTalk.start()
 							said.Value = ""
 						end)
 					end
+					-- Pass 52 round 17: a leaving player leaves no hold, user or return talk attribute.
+					pcall(function() previous.who:SetAttribute("HG_TalkHold", nil) end)
 					pcall(function()
-						previous.who:SetAttribute("HG_TalkHold", nil)
+						previous.who:SetAttribute("HG_TalkUserId", nil)
 					end)
 					pcall(function()
 						endTalkFace(previous.who)
+					end)
+					pcall(function()
+						previous.who:SetAttribute("HG_TalkReturn", nil)
 					end)
 				end
 				last[player] = nil
@@ -1155,6 +1164,10 @@ function NpcTalk.start()
 		-- Pass 19 round 11: guard the OnServerEvent connect inside pcall.
 		local okConnect, connection = pcall(function()
 			return remote.OnServerEvent:Connect(function(player, action)
+				-- Pass 52 round 18: only the exact string action from a real player can close a talk.
+				if player == nil or type(action) ~= "string" then
+					return
+				end
 				if action == "closed" then
 					local previous = last[player]
 					-- Pass 37 round 06: guard the closed handler previous speaker Parent read inside pcall.

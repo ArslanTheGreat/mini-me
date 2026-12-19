@@ -1,0 +1,15 @@
+{
+  "pass": 53,
+  "round": 2,
+  "map_file": "projects/hidden-gems-beta/src/server/CuttingHouse.luau",
+  "map_copy": "projects/hidden-gems/Server/CuttingHouse.luau",
+  "area": "CuttingControl rate limit",
+  "fault": "CuttingControl probes had no rate limit, so repeated calls could spam saves and currency grants.",
+  "fix": "Add a 0.25 s PROBE_COOLDOWN per player and answer \"too fast\" while it is active.",
+  "test": "scripts/test/test_map_pass53_round02.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "09f343d7e",
+  "studio_play_frames": 0,
+  "test_only": true
+}
