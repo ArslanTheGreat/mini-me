@@ -1638,6 +1638,54 @@ local function turnBody(entry, dt: number, nearest: Vector3?, best: number)
 	end
 end
 
+-- Pass 55 target 1: when a player leaves, resume every walker paused for that player.
+local function resumeWalkersAfterLeave(plr)
+	local leavingId = nil
+	pcall(function()
+		leavingId = if plr then plr.UserId else nil
+	end)
+	for _, entry in ipairs(tracked) do
+		if entry and entry.waypoints and entry.humanoid and entry.model then
+			local held = false
+			local okHold, hold = pcall(function()
+				return entry.model:GetAttribute("HG_TalkHold")
+			end)
+			local okUid, uid = pcall(function()
+				return entry.model:GetAttribute("HG_TalkUserId")
+			end)
+			if okHold and type(hold) == "number" and finite(hold) and hold > os.clock() then
+				if okUid and uid ~= nil and uid ~= leavingId then
+					held = true
+				end
+			end
+			if not held then
+				entry.paused = false
+				entry.pause = nil
+				entry.rest = nil
+				entry.stuckFor = 0
+				entry.nudges = 0
+				entry.stuckCycles = 0
+				entry.moving = true
+				local idx = entry.index
+				if type(idx) ~= "number" or idx ~= idx or math.abs(idx) == math.huge or idx < 1 or idx > #entry.waypoints then
+					idx = 1
+				end
+				pcall(function()
+					entry.humanoid:MoveTo(entry.waypoints[idx])
+				end)
+			end
+		end
+	end
+end
+
+pcall(function()
+	Players.PlayerRemoving:Connect(function(plr)
+		pcall(function()
+			resumeWalkersAfterLeave(plr)
+		end)
+	end)
+end)
+
 local function nearWalker(entry, anchor): boolean
 	for _, other in ipairs(tracked) do
 		if other ~= entry and other.waypoints and other.root and other.root.Parent and other.root:IsA("BasePart") then
@@ -1879,7 +1927,8 @@ RunService.Heartbeat:Connect(function(dt)
 					end)
 					entry.stuckFor = 0
 				end
-				animateWalk(entry, dt, false)
+				-- Pass 55 target 2: the turn point resumes in the walk pose, never one idle frame or a hop.
+				animateWalk(entry, dt, entry.moving == true)
 			else
 			local target = entry.waypoints[entry.index]
 			if waypointOk(target) then

@@ -29,7 +29,7 @@ NpcTalk.dressed = 0
 NpcTalk.LINES = {
 -- Pass 20 round 12: every fallback role has a full three-line exchange, each line at most 46 letters.
 	smith = { "Iron wants a slow hand.", "Rush and you lose the edge.", "Bring me a core and I will show you." },
-	shopkeeper = { "Good gear costs good Shards.", "Bring Glimmer and we will talk.", "Shards first. Then the good gear." },
+	shopkeeper = { "Good gear costs good Shards.", "Bring EXP and we will talk.", "Shards first. Then the good gear." },
 	queue = { "We wait our turn.", "The board calls us when it is ready.", "No one jumps the line in Wellmouth." },
 	well_keeper = { "The well is deep.", "The water is cold. Do not lean too far.", "Shards open the well. Lumen is its gift." },
 	sweeper = { "Dust everywhere.", "It hides the shine in the seams.", "Somebody must keep it clean." },
@@ -631,7 +631,8 @@ end
 -- the E prompt. Server ClickDetector.MouseClick fires for mouse clicks and touch taps.
 -- Pass 54 target 1: release any stale talk hold this player still has on another folk model.
 local function releaseStaleTalks(player: Player, keepModel: Instance?)
-	if player == nil or keepModel == nil then
+	-- Pass 55 target 3: a nil keepModel clears every stale hold for this player on an X close or leave.
+	if player == nil then
 		return
 	end
 	pcall(function()
@@ -950,6 +951,8 @@ local function resetPlayerTalk(player)
 			finishGuidance(player, previous.who)
 		end
 	end
+	-- Pass 55 target 3: a leave or respawn clears every stale hold for this player.
+	releaseStaleTalks(player, nil)
 	pcall(function()
 		last[player] = nil
 	end)
@@ -1197,6 +1200,8 @@ function NpcTalk.start()
 					return
 				end
 				if action == "closed" then
+					-- Pass 55 target 3: an X close drops every stale hold for this player at once.
+					releaseStaleTalks(player, nil)
 					local previous = last[player]
 					-- Pass 37 round 06: guard the closed handler previous speaker Parent read inside pcall.
 					local okClosedPrev, closedPrevAlive = pcall(function()

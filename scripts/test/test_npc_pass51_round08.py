@@ -17,7 +17,8 @@ class NpcPass51Round08(unittest.TestCase):
             'section': ('local function record(player: Player)', 'local function trimText(value: any): string'),
             'flat': (
                 'if setPromptsNow then setPromptsNow() end',
-                'if hasProgress(s) and type(profile) == "table" then profile.guide = snapshot(s) end',
+                'if type(profile) == "table" and (hasProgress(s) or hasTalkMemory(s)) then',
+                'profile.guide = snapshot(s)',
             ),
         })
         check_guidance(**{
