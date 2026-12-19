@@ -1,0 +1,15 @@
+{
+  "pass": 49,
+  "round": 1,
+  "map_file": "projects/hidden-gems-beta/src/server/ServerGuard.luau",
+  "map_copy": "projects/hidden-gems/Server/ServerGuard.luau",
+  "function": "villageSpawn()",
+  "fault": "villageSpawn accepted any BasePart named HG_Spawn, including a stray under-map or far part, so a fresh join could drop into the void.",
+  "fix": "Accept only a SpawnLocation above the dead line and within 60 studs of the village spawn; the map own spawn also needs a live SpawnLocation above the dead line.",
+  "test": "scripts/test/test_map_pass49_round01.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "ec55ee5bc",
+  "studio_play_frames": 0,
+  "test_only": true
+}

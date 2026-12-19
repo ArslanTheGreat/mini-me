@@ -1,0 +1,15 @@
+{
+  "pass": 49,
+  "round": 18,
+  "map_file": "projects/hidden-gems-beta/src/server/FallSave.luau",
+  "map_copy": "projects/hidden-gems/Server/FallSave.luau",
+  "function": "step()/inWorldBounds()",
+  "fault": "An off-map spot such as 0,0,0 during a save load was remembered as ground.",
+  "fix": "Remember only ground inside the map bounds with inWorldBounds.",
+  "test": "scripts/test/test_map_pass49_round18.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "ec55ee5bc",
+  "studio_play_frames": 0,
+  "test_only": true
+}

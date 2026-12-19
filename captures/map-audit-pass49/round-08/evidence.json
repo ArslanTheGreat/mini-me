@@ -1,0 +1,15 @@
+{
+  "pass": 49,
+  "round": 8,
+  "map_file": "projects/hidden-gems-beta/src/server/ServerGuard.luau",
+  "map_copy": "projects/hidden-gems/Server/ServerGuard.luau",
+  "function": "moveToVillage()",
+  "fault": "The return used CFrame.new(target) and ignored the authored spawn facing.",
+  "fix": "Apply the spawn pad rotation through facingFor to the return CFrame.",
+  "test": "scripts/test/test_map_pass49_round08.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "ec55ee5bc",
+  "studio_play_frames": 0,
+  "test_only": true
+}

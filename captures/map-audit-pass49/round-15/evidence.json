@@ -1,0 +1,15 @@
+{
+  "pass": 49,
+  "round": 15,
+  "map_file": "projects/hidden-gems-beta/src/server/FallSave.luau",
+  "map_copy": "projects/hidden-gems/Server/FallSave.luau",
+  "function": "rescue()",
+  "fault": "When no named safe ground was found, rescue kept the bad ground and dropped the player again.",
+  "fix": "Fall back to the first named spot, the village spawn, before keeping old ground.",
+  "test": "scripts/test/test_map_pass49_round15.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "ec55ee5bc",
+  "studio_play_frames": 0,
+  "test_only": true
+}
