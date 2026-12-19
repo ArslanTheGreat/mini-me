@@ -1,0 +1,15 @@
+{
+  "pass": 51,
+  "round": 20,
+  "map_file": "projects/hidden-gems-beta/src/server/GreatTreeRoute.luau",
+  "map_copy": "projects/hidden-gems/Server/GreatTreeRoute.luau",
+  "function": "part() walk surfaces",
+  "fault": "GreatTreeRoute set CanQuery=false on every solid deck, step, landing and bridge, so camera and interaction rays ignored the walk surfaces.",
+  "fix": "Set p.CanQuery = collide and true or false; invisible edge guards still reset CanQuery=false right after they are made.",
+  "test": "scripts/test/test_map_pass51_round20.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "2889cc243",
+  "studio_play_frames": 0,
+  "test_only": true
+}

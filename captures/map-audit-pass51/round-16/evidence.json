@@ -1,0 +1,15 @@
+{
+  "pass": 51,
+  "round": 16,
+  "map_file": "projects/hidden-gems-beta/src/server/RusticLook.luau",
+  "map_copy": "projects/hidden-gems/Server/RusticLook.luau",
+  "function": "cratesAndSacks()",
+  "fault": "The hoist crates and ore sacks were non-colliding, so the goods pile could be walked through.",
+  "fix": "Pass solid=true for both crates, the lid and both ore sacks; the crystal stays decoration.",
+  "test": "scripts/test/test_map_pass51_round16.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "2889cc243",
+  "studio_play_frames": 0,
+  "test_only": true
+}
