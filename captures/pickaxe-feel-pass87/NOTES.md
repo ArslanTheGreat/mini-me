@@ -9,4 +9,4 @@
 - Fix commit: `0b1ac7e8b`. `PickaxeJuice.luau` untouched (sha256 `3a55f902fdc2262a`, 39766 B). `PickaxeCarry.luau` untouched (sha256 `e0e403c4e56705da`, 162475 B). BETA and map copies of `PickaxeJuiceClient.luau` (209818 B, sha256 `e23dc37a2af357bf`) are byte-identical. Server `PhysicalMining.luau` untouched and BETA/map identical. 0 Studio Play frames, no save, no publish. Frames are source SVG mockups.
 - Failing first on pre-fix source: `Ran 20 tests in 0.038s FAILED (failures=16, errors=4)` (all 20 failed or errored).
 - After fix: `Ran 20 tests in 0.040s OK`; focused pickaxe `Ran 2061 tests in 1.950s OK (skipped=227)`; movement `Ran 65 tests in 0.215s OK (skipped=1)`.
-- Count mirror 9369 before merge; final merged count recorded after the origin merge.
+- Count mirror 9389 before merge; 9389 final on the merged tree (origin card audit pass 51 kept both sides).

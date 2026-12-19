@@ -1,13 +1,13 @@
 ## Update 2026-12-19 00:27 CST (Saturday) (BUCK) - pickaxe feel pass 87 closed (TEST ONLY)
 
 - **Pass 87 closed:** fix commit `0b1ac7e8b`; event order and one-look-per-click fix in `PickaxeJuiceClient.luau` only. `PickaxeCarry.luau`, `PickaxeJuice.luau`, server untouched; pass 86 and earlier values kept.
-- **Checks:** 20 new tests OK (`Ran 20 tests in 0.040s OK`, failed first 16 failures and 4 errors); focused pickaxe `Ran 2061 tests in 1.950s OK (skipped=227)`; movement `Ran 65 tests in 0.215s OK (skipped=1)`; count mirror 9369; proof `captures/pickaxe-feel-pass87/`; doc `docs/PICKAXE-FEEL-PASS87.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
+- **Checks:** 20 new tests OK (`Ran 20 tests in 0.040s OK`, failed first 16 failures and 4 errors); focused pickaxe `Ran 2061 tests in 1.950s OK (skipped=227)`; movement `Ran 65 tests in 0.215s OK (skipped=1)`; count mirror 9389; proof `captures/pickaxe-feel-pass87/`; doc `docs/PICKAXE-FEEL-PASS87.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
 - **Owed:** phone and Studio Play check on TahaLaptop and owner's phone; open owner calls stay. Earlier sections below stay as written.
 
 ## Update 2026-12-19 00:22 CST (BUCK) - card audit pass 51 closed on the repo side: 20 fresh TEST ONLY met and not-met collection state rounds, focused 20 OK, card suite 1158 OK (skipped=34), 0 Play frames
 
 - **Pass 51 closed (TEST ONLY).** `docs/CARD-AUDIT-PASS51.md`: main `63e930868`, fix/tests `c83031174`. Not-met cards clear Rank/Token/Word and AssetPath attributes, redact both face layers to locked placeholders, keep NOT MET and zone hint, open a locked detail from a not-met tap without changing the party, and show CARD - NOT MET in the title; CardArt.page redacts heading, pill, sentence, facts, bond line and heritage until met; tier/family filter tabs show roster totals 2/4/7/12/18 and 8/8/8/7/5/7; all-visible-met sets a countLabel Complete attribute; 43/43 fits 320 px; 43-card two-column grid scroll kept.
-- **Checks:** fail-first base `63e930868` `Ran 20 tests FAILED failures=20`; focused 20 OK; card suite `Ran 1158 tests OK (skipped=34)`; count mirror 9329 before origin merge, 9369 final on merged tree; proof ledger clean; `QUEUE OK`; heading/count tests; 20 TEST ONLY ledger rows; proof `captures/card-audit-pass51/`.
+- **Checks:** fail-first base `63e930868` `Ran 20 tests FAILED failures=20`; focused 20 OK; card suite `Ran 1158 tests OK (skipped=34)`; count mirror 9329 before origin merge, 9389 final on merged tree; proof ledger clean; `QUEUE OK`; heading/count tests; 20 TEST ONLY ledger rows; proof `captures/card-audit-pass51/`.
 - **Owed / flags:** TahaLaptop Studio Play check of pass 51 items 1-6 in docs/CARD-AUDIT-PASS51.md; server starter mica stays met by design (fresh live profile normally 1/43; 0-met fixture tested); TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
 ## Update 2026-12-19 00:20 CST (Saturday) (BUCK) - pickaxe feel pass 86 closed (TEST ONLY)
 
