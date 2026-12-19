@@ -38,7 +38,7 @@ All rounds are TEST ONLY with **0 Studio Play frames**: no Studio Play bridge or
 - Own-lane pins: `test_map_pass41*` to `test_map_pass45*` -> `Ran 100 tests in 0.013s OK` (`own-lane-pins.log`); stale pins refreshed in `test_light_pass3`, `test_map_pass2_round10`, `test_map_pass43_round10` and `test_map_pass43_round20`.
 - Map suite: `python3 -m unittest discover -s scripts/test -t . -p 'test_map*.py'` -> `Ran 1641 tests in 0.820s FAILED (failures=65, errors=1, skipped=825)`; all failures and the error are pre-existing outside-lane pins and no pass 45 or edited-module test failed (`map-suite.log`).
 - Fix/tests commit `85fc1188a`; proof `captures/map-audit-pass45/round-01..20/` (`report.md`, `evidence.json`, `checks.log`) and `README.md`; 20 `map pass 45` TEST ONLY ledger rows.
-- Count mirror: see the final count in `README.md` and `projects/hidden-gems/progress.json`; board, queue and proof ledger checks pass.
+- Origin/main `7724a3efa` (pickaxe feel pass 77 kept) merged keeping both sides in `f0861a3d3`; after merge focused pass 45 `Ran 20 tests OK`, own-lane pins `Ran 100 tests OK`, map suite `Ran 1641 tests FAILED (failures=65, errors=1, skipped=825)` all pre-existing outside-lane, and final count mirror 8909 in `README.md` and `projects/hidden-gems/progress.json`; board, queue and proof ledger checks pass.
 
 ## Open items for Master in Studio Play
 
