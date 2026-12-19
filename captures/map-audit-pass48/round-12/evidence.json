@@ -1,0 +1,15 @@
+{
+  "pass": 48,
+  "round": 12,
+  "map_file": "projects/hidden-gems-beta/src/server/CuttingHouse.luau",
+  "map_copy": "projects/hidden-gems/Server/CuttingHouse.luau",
+  "function": "cut()",
+  "fault": "A queued prompt press after death or a teleport could cut with no live character.",
+  "fix": "Refuse with \"no character\" unless a live Humanoid exists.",
+  "test": "scripts/test/test_map_pass48_round12.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "6676e5a9d",
+  "studio_play_frames": 0,
+  "test_only": true
+}

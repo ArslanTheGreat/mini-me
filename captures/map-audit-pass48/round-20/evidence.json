@@ -1,0 +1,15 @@
+{
+  "pass": 48,
+  "round": 20,
+  "map_file": "projects/hidden-gems-beta/src/server/Clutter.luau",
+  "map_copy": "projects/hidden-gems/Server/Clutter.luau",
+  "function": "carvedSign()",
+  "fault": "The carved sign looked interactable but had no read prompt.",
+  "fix": "Add a front-side SignPrompt Read action at 7 studs with line of sight true on the sign board (non-colliding, CanQuery true) and an HG_SignRead response.",
+  "test": "scripts/test/test_map_pass48_round20.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "6676e5a9d",
+  "studio_play_frames": 0,
+  "test_only": true
+}

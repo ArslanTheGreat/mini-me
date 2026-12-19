@@ -1,0 +1,15 @@
+{
+  "pass": 48,
+  "round": 3,
+  "map_file": "projects/hidden-gems-beta/src/server/Claim.luau",
+  "map_copy": "projects/hidden-gems/Server/Claim.luau",
+  "function": "onPlayerAdded",
+  "fault": "A returning owner with pending Shards from 60 seconds or less offline never got the collect prompt turned back on.",
+  "fix": "Call setPendingText on every join so the collect prompt and pending count refresh.",
+  "test": "scripts/test/test_map_pass48_round03.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "6676e5a9d",
+  "studio_play_frames": 0,
+  "test_only": true
+}
