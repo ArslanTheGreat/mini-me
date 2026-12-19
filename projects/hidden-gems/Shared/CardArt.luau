@@ -895,6 +895,11 @@ local function binderSummary(met, total): string
 	return string.format("%d / %d met", m, t)
 end
 CardArt.binderSummary = binderSummary
+CardArt.LOCKED_NAME = "? ? ?"
+CardArt.LOCKED_ABILITY = "? ? ?"
+CardArt.LOCKED_STATS = "LOCKED"
+CardArt.LOCKED_TITLE = "CARD - NOT MET"
+CardArt.LOCKED_PAGE = "Meet her in the mine to unlock this card."
 
 local function gridMetrics(count, width, gap)
 	local n = tonumber(count) or 0
@@ -1304,6 +1309,11 @@ function CardArt.draw(parent, g, opts)
 	root:SetAttribute("Rank", rank.rank)
 	root:SetAttribute("Token", rank.token)
 	root:SetAttribute("Word", word)
+	if not met then
+		root:SetAttribute("Rank", nil)
+		root:SetAttribute("Token", nil)
+		root:SetAttribute("Word", nil)
+	end
 	root.Parent = parent
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, CardArt.RADIUS)
@@ -2132,8 +2142,11 @@ textBoxRightCapTop.Parent = root
 		picture:SetAttribute("AssetPath", CardArt.artAssetPathFor(g))
 		picture.ScaleType = Enum.ScaleType.Crop
 		picture.ZIndex = 23
-		picture.Parent = hero
-	end
+					picture.Parent = hero
+			if not met then
+				picture:SetAttribute("AssetPath", nil)
+			end
+		end
 	local heroEdge = frame(cover, "Hero edge", UDim2.fromOffset(CardArt.HERO.x, CardArt.HERO.y + CardArt.HERO.h - 1),
 		UDim2.fromOffset(CardArt.HERO.w, 1), FRAME_INK)
 	heroEdge.ZIndex = 24
@@ -2227,6 +2240,17 @@ textBoxRightCapTop.Parent = root
 	heroStats.TextStrokeColor3 = TITLE_BAR_INK
 	heroStats.TextStrokeTransparency = 0.35
 	if not met then
+		nameLabel.Text = CardArt.LOCKED_NAME
+		wordLabel.Text = "?"
+		attackLabel.Text = CardArt.LOCKED_ABILITY
+		statLabel.Text = CardArt.LOCKED_STATS
+		heroName.Text = CardArt.LOCKED_NAME
+		heroRarity.Text = "?"
+		heroRank.Text = "?"
+		heroAbility.Text = CardArt.LOCKED_ABILITY
+		heroStats.Text = CardArt.LOCKED_STATS
+	end
+	if not met then
 		local coverVeil = frame(cover, "Redesign veil", UDim2.fromOffset(0, 0), UDim2.fromOffset(CardArt.W, CardArt.H), Color3.fromRGB(12, 10, 14))
 		coverVeil.BackgroundTransparency = 0.35
 		coverVeil.ZIndex = 28
@@ -2284,6 +2308,7 @@ function CardArt.page(parent, g, opts)
 		safeLevelRow.level = 0
 		g = safeLevelRow
 	end
+	local met = opts.met ~= false
 	local rarityKey = type(g.rarity) == "string" and g.rarity or "Rough"
 	local rank = RANK[rarityKey] or RANK.Rough
 	-- pass 232: same level and bond guards as the card face, shown on the page as a bond bar
@@ -2949,6 +2974,19 @@ function CardArt.page(parent, g, opts)
 	bondLinePlateCornerTopLeft.ZIndex = 5
 	bondLine.TextStrokeColor3 = TITLE_BAR_INK
 	bondLine.TextStrokeTransparency = 0.35
+	if not met then
+		heading.Text = "NOT MET"
+		pillText.Text = "LOCKED"
+		local lockedZone = type(g.zoneName) == "string" and string.gsub(g.zoneName, "%c+", " ") or ""
+		if not string.find(lockedZone, "%S") then
+			lockedZone = "?"
+		end
+		sentence.Text = CardArt.LOCKED_PAGE .. " " .. lockedZone
+		facts.Text = "HIDDEN"
+		bondLine.Text = "LV ? - BOND ?%"
+		bondFill.Size = UDim2.fromScale(0, 1)
+		return page
+	end
 	if g.heritage ~= nil and type(g.heritage) ~= "string" then
 		local safeHeritageRow = {}
 		for key, value in pairs(g) do

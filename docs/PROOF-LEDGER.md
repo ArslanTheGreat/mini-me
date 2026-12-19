@@ -5883,3 +5883,28 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 | map pass 50 | 18 | Fault: GreatTreeRoute.luau The climb mark ring copied a world CFrame with the mark tilt, so it could slide off the tilted mark. Fix: Attach the ring in the mark own CFrame with markCF. | 78ae71b29 | TEST ONLY |
 | map pass 50 | 19 | Fault: GreatTreeRoute.luau The climb mark label filled the whole billboard and could clip the last word at the edge. Fix: Inset the climb label to 0.92 x 0.8 at 0.04, 0.1. | 78ae71b29 | TEST ONLY |
 | map pass 50 | 20 | Fault: GreatTreeRoute.luau The climb mark billboard stayed light-influenced and went dark at night. Fix: Set LightInfluence 0 on the climb mark billboard. | 78ae71b29 | TEST ONLY |
+| Card audit pass 51 | 01 | Pass 51 round 01: fresh 0 met collection reads 0 / 43 met and marks completion state. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 02 | Pass 51 round 02: fresh not-met card face hides name ability and stats labels. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 03 | Pass 51 round 03: not-met cards clear hidden attributes and the asset path. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 04 | Pass 51 round 04: both old and new face layers redact hidden labels under the veil. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 05 | Pass 51 round 05: every not-met card keeps its NOT MET tag and zone hint under the veil. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 06 | Pass 51 round 06: not-met detail page redacts name ability stats and heritage. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 07 | Pass 51 round 07: a not-met detail title does not print her hidden name. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 08 | Pass 51 round 08: a not-met card can be tapped to open her locked detail without changing the party. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 09 | Pass 51 round 09: with 1 met girl only her veil drops and she keeps a normal detail. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 10 | Pass 51 round 10: a few met girls keep the visible count and owned / total tier headers exact. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 11 | Pass 51 round 11: when a whole tier is met its veil stays off and its details stay visible. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 12 | Pass 51 round 12: selected highlight and detail behave on both met and not-met cards. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 13 | Pass 51 round 13: all 43 met reads 43 / 43 met with no overflow and a completion marker. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 14 | Pass 51 round 14: all 43 cards in the two-column 320 px grid scroll without clipping the last card. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 15 | Pass 51 round 15: meeting a girl while the collection is on screen clears her veil and updates the count. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 16 | Pass 51 round 16: meeting a girl while her detail is open refreshes the title and unlocks the page. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 17 | Pass 51 round 17: tier filter buttons show the 2, 4, 7, 12 and 18 roster totals. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 18 | Pass 51 round 18: family filter buttons show their roster counts and fit at 320 px. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 19 | Pass 51 round 19: tier and family filter counts stay full-roster totals when some girls are not met. TEST ONLY. | c83031174 | TEST ONLY |
+| Card audit pass 51 | 20 | Pass 51 round 20: style guard, byte-identical copies and new locked constants stay intact. Tests and proof: 20 tests failed first on clean base 63e930868 (failures=20) then 20 OK, card suite 1158 OK (skipped 34), proof captures/card-audit-pass51/, doc CARD-AUDIT-PASS51, count mirror 9329. TEST ONLY. | c83031174 | TEST ONLY |
+
+## 2026-12-19 00:22 CST - card audit pass 51 closed (TEST ONLY)
+
+- Card audit pass 51 landed on main base `63e930868` with fix/tests `c83031174`: 20 fresh fail-first met and not-met collection state rounds; focused 20 OK, card suite 1158 OK (skipped=34), count mirror 9329, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass51/, doc CARD-AUDIT-PASS51.md, BETA/map CardArt and GirlCardsClient byte-identical.
+- Owed: TahaLaptop Studio Play check of pass 51 items 1-6 in docs/CARD-AUDIT-PASS51.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
