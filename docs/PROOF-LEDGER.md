@@ -6564,6 +6564,26 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 
 - Card audit pass 58 started on main `d5ae7c61b` with fix/tests `40b77dee4`: 20 fresh fail-first TEST ONLY rounds in GirlCardsClient, GirlCards and Roster; focused 20 OK, card suite 1298 OK (skipped=34), count mirror 9889 before origin merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass58/, doc docs/CARD-AUDIT-PASS58.md.
 - Owed: one real TahaLaptop Studio Play check in docs/CARD-AUDIT-PASS58.md items 1-5 plus earlier pass items; owner notes HG_TalkOpen no writer and HUD 16 vs server 14 recommendation (align HUD to 14); TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
+| npc pass 55 | 1 | Fault: A player leaving can leave a walker paused instead of resuming its loop. Fix: Add resumeWalkersAfterLeave and connect it to PlayerRemoving. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 2 | Fault: Paused walker keeps pause, rest and stuck counters. Fix: Clear paused, pause, rest, stuckFor, nudges, stuckCycles and set moving true. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 3 | Fault: Resume must not free a walker held by a different player. Fix: Check HG_TalkHold and HG_TalkUserId against leavingId. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 4 | Fault: Walker can stop dead or move twice if resume does not target one valid waypoint. Fix: Guard entry.index and call MoveTo(entry.waypoints[idx]) once. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 5 | Fault: BETA and map People copies must match. Fix: Keep both copies byte-identical with the leave resume hook. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 6 | Fault: Rest expiry animates one idle frame at the turn point. Fix: Call animateWalk with entry.moving == true. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 7 | Fault: Turn point must reset rest, stuck and nudge state before resuming. Fix: Keep rest nil, counters zero and MoveTo(next waypoint) in the rest branch. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 8 | Fault: A near-zero wrap segment can stick or hop at the loop end. Fix: Remove dense end point when within 0.5 studs of loop start. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 9 | Fault: The loop guard must run before accepting dense loopPath. Fix: Place the 0.5 stud guard before loopPath = dense. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 10 | Fault: BETA/map TownFolk copies must match and People must wrap waypoint index. Fix: Keep both copies identical and entry.index % #entry.waypoints + 1. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 11 | Fault: A nil keepModel must clear all holds for the player. Fix: Change guard to player == nil only. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 12 | Fault: X close must clear stale hold before reading previous. Fix: Call releaseStaleTalks(player, nil) at the top of closed. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 13 | Fault: Leave and respawn must clear every stale hold for the player. Fix: Call releaseStaleTalks(player, nil) before last[player] = nil in resetPlayerTalk. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 14 | Fault: Stale hold can survive when last[player] is already gone. Fix: Call the all-hold clear before the previous check. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 15 | Fault: BETA/map NpcTalk copies must match with two all-hold calls. Fix: Keep both copies identical and two releaseStaleTalks(player, nil) calls. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 16 | Fault: First-hint memory needs a durable check in state. Fix: Add hasTalkMemory for npcDoneKey and talked. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 17 | Fault: Late profile restore drops talked entries earned while loading. Fix: Merge pending.talked into restored s.talked. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 18 | Fault: Late profile restore drops first-step npcDoneKey when saved is empty. Fix: Copy pending.npcDoneKey when saved key is empty for the same step. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 19 | Fault: Talk-only first hint is not saved when profile arrives late. Fix: Save when hasProgress or hasTalkMemory, with Save.save. TEST ONLY. | e5568d3d7 | TEST ONLY |
+| npc pass 55 | 20 | Fault: BETA/map Guidance copies must match with hint persistence. Fix: Keep copies identical and snapshot/restore talked and npcDoneKey. TEST ONLY. | e5568d3d7 | TEST ONLY |
 
 | Card audit pass 59 | 01 | Pass 59 round 01: A duplicate find returns before the award and keeps one persist per real find. Fix: The duplicate guard stayed first in Cards.meet; awardFirstFind now runs once after the guard and before push/persist. TEST ONLY. | d608a117b | TEST ONLY |
 | Card audit pass 59 | 02 | Pass 59 round 02: A first find pays 25 Shards through the Wallet once. Fix: Added FIRST_FIND_SHARDS = 25 and Wallet.add(player, "shards", FIRST_FIND_SHARDS, source) inside awardFirstFind with source first find <id>. TEST ONLY. | d608a117b | TEST ONLY |

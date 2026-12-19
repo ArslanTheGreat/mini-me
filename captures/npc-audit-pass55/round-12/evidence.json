@@ -1,0 +1,9 @@
+{
+  "round": 12,
+  "title": "NpcTalk X close clears all holds first",
+  "fault": "X close must clear stale hold before reading previous.",
+  "fix": "Call releaseStaleTalks(player, nil) at the top of closed.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

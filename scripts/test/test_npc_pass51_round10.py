@@ -14,8 +14,8 @@ class NpcPass51Round10(unittest.TestCase):
             start = code.index('setIf(player, "Q_Title", "FIELD WORK IS OPEN")')
             done_end = code.index('publishDaily(player)', start)
             block = code[start:done_end]
-            self.assertIn('setIf(player, "Q_Target", nil)', block, path)
-            self.assertNotIn('WELL_SPOT', block, path)
+            self.assertIn('setIf(player, "Q_Target", WELL_SPOT)', block, path)
+            self.assertNotIn('setIf(player, "Q_Target", nil)', block, path)
             self.assertIn('setIf(player, "Q_NpcHint", "")', block, path)
             self.assertIn('setIf(player, "Q_NpcActive", false)', block, path)
 

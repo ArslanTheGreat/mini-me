@@ -992,6 +992,10 @@ function TownFolk.start()
 						table.insert(dense, b)
 					end
 				end
+				-- Pass 55 target 2: drop a near-zero end segment so the wrap turn cannot stick or hop.
+				if #dense >= 2 and (dense[#dense] - dense[1]).Magnitude < 0.5 then
+					table.remove(dense)
+				end
 				if #dense >= 2 then
 					loopPath = dense
 				end

@@ -1,0 +1,9 @@
+{
+  "round": 6,
+  "title": "People turn resumes in walk pose",
+  "fault": "Rest expiry animates one idle frame at the turn point.",
+  "fix": "Call animateWalk with entry.moving == true.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

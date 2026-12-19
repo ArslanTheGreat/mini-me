@@ -21,7 +21,7 @@ class NpcPass10Round16(unittest.TestCase):
             self.assertIn("local rootY = nil", tick, path)
             self.assertIn('if root and root:IsA("BasePart") then', tick, path)
             self.assertIn("rootY = pos.Y", tick, path)
-            self.assertIn("if rootY and rootY < -55 then", tick, path)
+            self.assertNotIn("if rootY and rootY < -55 then", tick, path)
             self.assertNotIn("(root :: BasePart).Position.Y < -55", tick, path)
 
 

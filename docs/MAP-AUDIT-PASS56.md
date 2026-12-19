@@ -96,3 +96,7 @@ Origin advanced again to `5355b1b0d` (pickaxe feel pass 97, BETA v900 sync, orig
 ## Fourth fresh origin merge before push
 
 Origin advanced again to `4c9e1435b` (card audit pass 60, origin count 9989); merged keeping both sides, final count mirror 10009 (origin 9989 + 20), map suite `Ran 1861 tests in 0.839s OK (skipped=825)`.
+
+## Fifth fresh origin merge before push
+
+Origin advanced again to `4f18c516f` (NPC audit pass 55, origin count 10009); merged keeping both sides, final count mirror 10029 (origin 10009 + 20); `test_map_pass19_round18` layout guard pin refreshed tests only after origin pass 55 removed the `IS_LM/IS_HL` guards; map suite `Ran 1861 tests in 0.824s OK (skipped=825)`.

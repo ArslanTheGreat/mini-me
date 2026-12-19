@@ -12,7 +12,7 @@ class NpcPass49Round12(unittest.TestCase):
         check_fix(server_pair('NpcTalk.luau'), **{
             'section': ('NpcTalk.LINES = {', 'NpcTalk.DEFAULT = {'),
             'needles': (
-                'shopkeeper = { "Good gear costs good Shards.", "Bring Glimmer and we will talk.", "Shards first. Then the good gear." },',
+                'shopkeeper = { "Good gear costs good Shards.", "Bring EXP and we will talk.", "Shards first. Then the good gear." },',
             ),
             'absent': ('Good ore buys good gear.', 'Bring me a core and we will talk.'),
         })

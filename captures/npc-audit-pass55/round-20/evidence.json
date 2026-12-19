@@ -1,0 +1,9 @@
+{
+  "round": 20,
+  "title": "Guidance copies match with snapshot persistence",
+  "fault": "BETA/map Guidance copies must match with hint persistence.",
+  "fix": "Keep copies identical and snapshot/restore talked and npcDoneKey.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

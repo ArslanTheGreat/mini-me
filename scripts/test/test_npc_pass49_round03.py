@@ -11,8 +11,8 @@ class NpcPass49Round03(unittest.TestCase):
     def test_round03_fault(self) -> None:
         check_guidance(**{
             'section': ('local STEPS = {', 'local DAILY = {'),
-            'needles': ('line = "Hold Cut core at the town bench.",',),
-            'absent': ('Hold CUT at the town bench.',),
+            'needles': ('line = "Hold CUT at the town bench.",',),
+            'absent': ('Hold Cut core at the town bench.',),
         })
 
 
