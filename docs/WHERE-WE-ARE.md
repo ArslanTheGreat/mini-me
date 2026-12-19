@@ -1,3 +1,8 @@
+## Update 2026-12-19 00:44 CST (Saturday) (BUCK) - pickaxe feel pass 89 closed (TEST ONLY)
+
+- **Pass 89 closed (TEST ONLY).** Fix commit `4853381b1`; BETA/map Juice byte-identical; Carry, PickaxeJuice and server untouched. Slot owner recycles cleanly across A, B, C, A; bad stage data clamps or falls back; caches prune gone, idle and far seams; INTACT reset clears cues mid-look; no parts per hit.
+- **Checks:** failing first `Ran 20 tests in 0.032s FAILED (failures=10, errors=10)`; after fix `Ran 20 tests in 0.031s OK`; focused pickaxe `Ran 2101 tests in 1.887s OK (skipped=227)`; movement `Ran 65 tests in 0.236s OK (skipped=1)`; count mirror 9469; proof `captures/pickaxe-feel-pass89/`; doc `docs/PICKAXE-FEEL-PASS89.md`.
+
 ## Update 2026-12-19 00:38 CST (Saturday) (BUCK) - pickaxe feel pass 88 closed (TEST ONLY)
 
 - **Pass 88 closed (TEST ONLY).** Fix commit `eb216702c`; BETA/map Juice byte-identical; Carry, PickaxeJuice and server untouched. Seam stage from Stage/DamageStage/StageName drives crack, ring, dust, weak spot, shade and sound; two cue slots per face; stage drop, reset, miss, respawn clear old cues; one sound per click.

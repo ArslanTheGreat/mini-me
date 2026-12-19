@@ -815,6 +815,17 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 89 two-seam slot recycling, bad stage data, long-session cache and speed (19 Dec 2026)
+
+Pass 89 hardens the pass 88 seam state for many seams and a long session. Full pass doc: `docs/PICKAXE-FEEL-PASS89.md`. Fix commit `4853381b1`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+- `seamSlotOwner` drops the old seam state and cue when a slot recycles for C; returning to A reads A's real stage.
+- Bad stage data clamps or falls back through pcall; a normal stage jump clamps to one stage ahead; break or Spent keeps stage 3.
+- `pruneSeamCaches` drops gone, idle over 20 s and far over 40 studs seams; `clearLook` clears all caches and listeners.
+- `watchSeamStage` listens to Stage, DamageStage and StageName; an INTACT reset mid-look clears weak spot, stage and cue.
+- No parts per hit; sound pool stays three; reset listeners disconnect on drop and reset.
+- 20 new fail-first tests (failed first 10 failures and 10 errors; after fix 20 OK); focused pickaxe 2101 OK (skipped=227); movement 65 OK; count mirror 9469. Proof `captures/pickaxe-feel-pass89/`.
+
 ## Pass 88 seam stage cues, clearing, per-face state and one sound per click (19 Dec 2026)
 
 Pass 88 makes the seam cues track the seam's own damage stage. Full pass doc: `docs/PICKAXE-FEEL-PASS88.md`. Fix commit `eb216702c`. TEST ONLY, 0 Studio Play frames, no save, no publish.
