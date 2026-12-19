@@ -28,12 +28,58 @@ bar.AnchorPoint = Vector2.new(0, 1)
 bar.Position = UDim2.new(0, 16, 1, -92)
 bar.Size = UDim2.fromOffset(250, 42)
 -- Round 16: on a narrow phone the health bar lifts 11 px so the two-row bottom bar fits under it.
+-- Round 19: on a desktop viewport the bar lifts clear of QuestPanel, right of GuideButton.
 local function liftHealthBar()
 	local width = gui.AbsoluteSize.X
-	bar.Position = UDim2.new(0, 16, 1, if width > 0 and width < 390 then -103 else -92)
+	local phone = width > 0 and width < 390
+	local yOffset = if phone then -103 else -92
+	bar.Position = UDim2.new(0, 16, 1, yOffset)
+	if phone then
+		return
+	end
+	local guide = playerGui:FindFirstChild("GuideHud")
+	local quest = guide and guide:FindFirstChild("QuestPanel")
+	if not (quest and quest:IsA("GuiObject")) then
+		return
+	end
+	local guiPos = gui.AbsolutePosition
+	local guiSize = gui.AbsoluteSize
+	local barW = bar.Size.X.Offset
+	local barH = bar.Size.Y.Offset
+	local barX = guiPos.X + 16
+	local barY = guiPos.Y + guiSize.Y + yOffset - barH
+	local qPos = quest.AbsolutePosition
+	local qSize = quest.AbsoluteSize
+	if not (barX < qPos.X + qSize.X and qPos.X < barX + barW and barY < qPos.Y + qSize.Y and qPos.Y < barY + barH) then
+		return
+	end
+	local button = guide and guide:FindFirstChild("GuideButton")
+	local buttonRight = if button and button:IsA("GuiObject") then button.AbsolutePosition.X + button.AbsoluteSize.X else qPos.X + 150
+	local gapX = 8
+	local gapY = 12
+	local x = math.max(16, buttonRight + gapX)
+	local top = qPos.Y - gapY - barH
+	bar.Position = UDim2.new(0, math.floor(x - guiPos.X), 1, math.floor(top - guiPos.Y - guiSize.Y + barH))
 end
 liftHealthBar()
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(liftHealthBar)
+task.spawn(function()
+	local guide = playerGui:WaitForChild("GuideHud", 15)
+	if not guide then
+		return
+	end
+	local quest = guide:WaitForChild("QuestPanel", 15)
+	if not quest then
+		return
+	end
+	for _, item in ipairs({ guide, quest }) do
+		if item:IsA("GuiObject") then
+			item:GetPropertyChangedSignal("AbsolutePosition"):Connect(liftHealthBar)
+			item:GetPropertyChangedSignal("AbsoluteSize"):Connect(liftHealthBar)
+		end
+	end
+	liftHealthBar()
+end)
 bar.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
 bar.BackgroundTransparency = 0.12
 bar.BorderSizePixel = 0

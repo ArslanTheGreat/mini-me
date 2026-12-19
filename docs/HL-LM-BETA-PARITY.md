@@ -1,6 +1,9 @@
 # Hollow Lanterns and Lost Meridian code parity with BETA
 
-Date: 2026-12-17. Scope: repo source only, against current `origin/main`. No Roblox Studio place
+Date: 2026-12-17. Scope: repo source only, against current `origin/main`.
+
+> 2026-12-19 update: the counts and file differences below are the 2026-12-17 baseline.
+> See `2026-12-19 audit parity port` at the end for the current pass and remaining differences. No Roblox Studio place
 was opened, edited, played, saved or published; `SAVE-LOCK.md`, `BOARD-BUFFY.md` and every BETA source
 file are untouched.
 
@@ -155,3 +158,41 @@ The other 131 files are already at parity with current BETA source, including:
   LM wording, CaveLight LM room fade, UndergroundLight surface restore, TravelDoors arrival placement and
   the map-exclusive girls in GemkinMine/Roster.
 - HL/LM live places have not been updated by this task, and no publish was made.
+## 2026-12-19 audit parity port (BETA rounds 19-20, Lost Meridian rounds 17-18)
+
+Repo source only, against `origin/main` `ead809ae6`. No Studio place was opened, saved, edited or
+published; `SAVE-LOCK.md`, `BOARD-BUFFY.md`, `BOARD-BOOFY.md` and the live map places were untouched.
+
+Ported:
+- BETA to the map tree: `Client/VillageSnipeHud.luau` (ROMAN I-VIII, clamp 1-8, NEXT header fix and
+  per-frame text cache; the map copy is now byte-identical to BETA), `Server/DeepWell.luau`
+  (`addDust` captures `Wallet.add` ok/added and the new Shards balance in both branches),
+  `Client/HudButtons.luau` (`CardArtIds` picture fallback, 36x36 row art and 268x128 profile banner),
+  `Client/MineLifeClient.luau` (desktop HealthBar lifts clear of QuestPanel at 991x452; 319x547 phone
+  stays clean), and `Client/GuidanceHud.luau` (per-frame label writes only when text changes).
+- Lost Meridian to BETA and the map tree: `Client/HudButtons.luau` (1 copy / N copies wording, GEMS panel
+  height clamp so CLOSE fully shows, and 46 px empty rows with a 48 px step), plus the per-frame text
+  caches in `Client/GuidanceHud.luau` and `Client/VillageSnipeHud.luau`.
+- Not applicable in repo source: the dead Bank `Deposit` and Tavern `Order` `ProximityPrompt.Enabled = false`
+  fix. Those prompts are saved place instances (`Workspace.HG_Town_G0.HG_Town_G6_Interiors.BankCounter.ProximityPrompt`
+  and `...TavernBar.ProximityPrompt`) and no `.luau` creates or references them, so the fix is a Studio sync
+  step, not a source edit.
+
+Current file comparison after this pass: BETA source has 40 shared, 64 server and 46 client `.luau` files
+(plus `starter/FieldBag.luau`); the map tree has 43 shared, 71 server and 52 client `.luau` files
+(plus its Top scripts). 129 copied files are identical; 21 copied files still differ:
+
+- Shared (5): `CaveLight` (map cave bounds/room measurement and guards), `Config` (place-keyed ids and save
+  stores), `GemkinData` (`MAP_GIRLS`/`mapOf`), `HudLayout` (map lacks BETA `guidePanel` and Round 15-16
+  layout additions), `Roster` (six map-exclusive girls, `miningById`, `ABILITY_PLAN`, `tierSize`, map areas).
+- Server (12): `BlockyBody`, `CreatureShells`, `CreatureSkin`, `FindTruth`, `Shop` (map copy keeps its own
+  argument/instance guards and shop rules), `FallRig`, `HoleGrid`, `SeamFloor`, `ServerGuard`,
+  `VillageCavern` (map guards skip BETA town builders; own spawn/dead line), `FallSave` (map safe spots and
+  rescue), `Guidance` (map spots, LM wording, `HG_Ores` lookup).
+- Client (4): `GuidanceHud` (map fixed layout without `HudLayout.guidePanel`/EdgeMenu hiding; fix 9 is in
+  both), `HudButtons` (BETA EdgeMenu integration, BaseW/BaseH attributes and viewport resize listener; map
+  simpler `closeAll`/`refresh`, extra "and N more Gemkin" row and profile fallbacks; fixes 4, 6, 7 and 8 are
+  in both), `UndergroundLight` (map cave sync/surface restore), `WalletHud` (map three-chip wallet HUD).
+
+Map-only files remain as listed above. The live Hollow Lanterns (`107283362385679`) and Lost Meridian
+(`86033568702773`) places still need a Studio sync later; this pass changed repo source only.

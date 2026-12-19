@@ -4,6 +4,19 @@
 
 Fix/tests commit e4b8642a4 on base 2afe2ff9c; 20 fail-first roster-data rounds failed first (failures=20), focused 20 OK, card suite 1098 OK (skipped=34); proof captures/card-audit-pass48/round-01..20/, doc docs/CARD-AUDIT-PASS48.md, 20 TEST ONLY ledger rows.
 TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy 13 read-only files, Pickaxe.luau, Tools.luau, movement and mine untouched; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS48 owed.
+### [2026-12-18 23:14 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 81 timing pass closed on the repo side: Carry teleport, cancel, idle stage, attach and reset start swing one and send HG_PickSwingReset; Juice shares swingFrameNow for watcher, arc and hit look, marks fallback slash done, tracks swing wall time, ignores idle frames and clears timing on reset, phase idle, spawn and release; 20 new fail-first tests, focused pickaxe 1941 OK (skipped=227), movement 65 OK, TEST ONLY**
+
+Pickaxe Feel Pass 81 closed on the repo side (TEST ONLY). Fix 310aba9d5; Carry and Juice timing reset to swing one after teleport, cancel, unequip, tier swap, respawn and reset; one arc per swing under rapid clicks and drops; 20 fail-first tests now OK; focused pickaxe 1941 OK (skipped=227); movement 65 OK; count mirror 9029; proof captures/pickaxe-feel-pass81/; doc docs/PICKAXE-FEEL-PASS81.md. Live Play look owed on TahaLaptop.
+PickaxeJuice.luau, protected Pickaxe.luau, Tools.luau, 13 Boofy read-only files, movement and mine untouched; BETA and map copies byte-identical; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 23:02 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 47 closed on the repo side: 20 fresh TEST ONLY facing, R6 motion, prompt and display copy rounds; focused 20 OK, all NPC 952 OK (skipped=172), 0 Play frames**
+
+Fix/tests 687bf0041; origin ab6301762 merged keeping both sides in eacfe9a85; 20 fail-first tests then OK; proof captures/npc-audit-pass47/; doc docs/NPC-AUDIT-PASS47.md; 20 npc pass 47 TEST ONLY ledger rows.
+Final count mirror 9029; TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine untouched; TahaLaptop Studio Play check owed; no NPC pass 48 started.
 
 ### [2026-12-18 23:00 CST] FROM: BUCK
 

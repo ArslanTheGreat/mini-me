@@ -230,10 +230,10 @@ function DeepWell.addDust(player: Player, amount: number)
 	if not p then
 		-- Pass 80: a seam paid 10 and the counter read 0, because this module had no profile for the
 		-- player. The wallet is the owner of Shards, so pay it even when the well is not running.
-		local ok, balance = pcall(function()
+		local ok, added, balance = pcall(function()
 			return WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust (no well profile)")
 		end)
-		if ok and type(balance) == "number" and balance == balance and math.abs(balance) ~= math.huge and balance >= 0 then
+		if ok and added ~= false and type(balance) == "number" and balance == balance and math.abs(balance) ~= math.huge and balance >= 0 then
 			return balance
 		end
 		return 0
@@ -250,10 +250,10 @@ function DeepWell.addDust(player: Player, amount: number)
 			amount += 1
 		end)
 	end
-	local ok, balance = pcall(function()
+	local ok, added, balance = pcall(function()
 		return WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust")
 	end)
-	if not ok or type(balance) ~= "number" or balance ~= balance or math.abs(balance) == math.huge then
+	if not ok or added == false or type(balance) ~= "number" or balance ~= balance or math.abs(balance) == math.huge then
 		return p.dust
 	end
 	-- Pass 13 round 15: a negative Wallet.add balance is not a paid reward.
@@ -984,6 +984,13 @@ local function spawnGirls()
 			end)
 			continue
 		end
+		-- Pass 47 round 18: girls hold portal-facing home pose and clear stale talk state on every spawn.
+		pcall(function()
+			model:SetAttribute("HG_HomeOnly", true)
+			model:SetAttribute("HG_TalkHold", nil)
+			model:SetAttribute("HG_TalkUserId", nil)
+			model:SetAttribute("HG_TalkReturn", nil)
+		end)
 		-- Pass 34 round 03: guard the girls table write inside pcall.
 		pcall(function()
 			DeepWell.girls[girl.id] = model
@@ -1190,6 +1197,13 @@ function DeepWell.cheer(girlId: string)
 	if model and model.Parent then
 		pcall(function()
 			model:SetAttribute("CheerUntil", os.clock() + 3.5)
+		end)
+		-- Pass 47 round 18: cheer keeps the girl on her portal home facing and clears any stale talk state.
+		pcall(function()
+			model:SetAttribute("HG_HomeOnly", true)
+			model:SetAttribute("HG_TalkHold", nil)
+			model:SetAttribute("HG_TalkUserId", nil)
+			model:SetAttribute("HG_TalkReturn", nil)
 		end)
 	end
 end
