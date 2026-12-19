@@ -1,0 +1,25 @@
+{
+  "round": 9,
+  "pass": 43,
+  "label": "map pass 43",
+  "module": "Claim",
+  "function": "buildPlot hoist rope and hook",
+  "fault": "The hoist rope hung from the middle of the arm at x + 2.5 while the hook sat at x + 6.2, so the rope missed the hook and its top pierced the arm.",
+  "fix": "Move the hook to y 6.9, place the rope at the hook X + 6.2 with height 0.66 and centre y 7.57 so it meets the arm underside and the hook top.",
+  "guard": "local rope = part(model, \"Hoist rope\", Vector3.new(0.12, 0.66, 0.12), hoistAt + Vector3.new(6.2, 7.57, 0)",
+  "test": "scripts.test.test_map_pass43_round09",
+  "test_file": "scripts/test/test_map_pass43_round09.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 43 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "fb1469564",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass43/round-09/report.md"
+}

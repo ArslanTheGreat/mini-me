@@ -209,6 +209,7 @@ function Route.start()
 	deck(4160, 40.2, 762, 7, 7)
 
 	-- the moment at the top: a lantern and a mark
+	part("Lookout lantern post", CFrame.new(4157.2, 41.55, 759.4), Vector3.new(0.4, 2.3, 0.4), P.beam, M.Wood, true)
 	local lantern = part("Lookout lantern", CFrame.new(4157.2, 43.2, 759.4), Vector3.new(0.7, 1.0, 0.7), P.brass, M.Metal, false)
 	local light = Instance.new("PointLight")
 	light.Color = Color3.fromRGB(240, 196, 120)
@@ -217,8 +218,8 @@ function Route.start()
 	light.Parent = lantern
 	local mark = part("Climb mark", CFrame.new(4162.4, 41.0, 759.6) * CFrame.Angles(0, math.rad(-20), 0),
 		Vector3.new(1.6, 1.6, 0.3), P.stone, M.Slate, false)
-	local ring = part("Climb mark ring", CFrame.new(4162.4, 41.0, 759.42) * CFrame.Angles(0, math.rad(-20), 0),
-		Vector3.new(1.0, 1.0, 0.34), P.brass, M.Metal, false)
+	local ring = part("Climb mark ring", CFrame.new(4162.4, 41.0, 759.42) * CFrame.Angles(0, math.rad(-20), 0) * CFrame.Angles(0, math.pi / 2, 0),
+		Vector3.new(0.34, 1.0, 1.0), P.brass, M.Metal, false)
 	ring.Shape = Enum.PartType.Cylinder
 	local board = Instance.new("BillboardGui")
 	board.Size = UDim2.fromScale(6, 1.6)

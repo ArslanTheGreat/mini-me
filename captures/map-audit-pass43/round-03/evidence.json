@@ -1,0 +1,25 @@
+{
+  "round": 3,
+  "pass": 43,
+  "label": "map pass 43",
+  "module": "TreeRoute",
+  "function": "TreeRoute.stops dora",
+  "fault": "The trunk hollow stop sat at z 776 on the back trunk wall and 0.2 studs above the hollow floor top at 33.6, not inside the hollow.",
+  "fix": "Move the dora stop to the hollow centre z 779 and floor top y 33.6.",
+  "guard": "pos = Vector3.new(4160, 33.6, 779)",
+  "test": "scripts.test.test_map_pass43_round03",
+  "test_file": "scripts/test/test_map_pass43_round03.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 43 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "fb1469564",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass43/round-03/report.md"
+}
