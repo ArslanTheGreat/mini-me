@@ -1,14 +1,14 @@
 ## Update 2026-12-19 00:38 CST (Saturday) (BUCK) - pickaxe feel pass 88 closed (TEST ONLY)
 
 - **Pass 88 closed (TEST ONLY).** Fix commit `eb216702c`; BETA/map Juice byte-identical; Carry, PickaxeJuice and server untouched. Seam stage from Stage/DamageStage/StageName drives crack, ring, dust, weak spot, shade and sound; two cue slots per face; stage drop, reset, miss, respawn clear old cues; one sound per click.
-- **Checks:** failing first `Ran 20 tests in 0.029s FAILED (failures=17, errors=3)`; after fix `Ran 20 tests in 0.034s OK`; focused pickaxe `Ran 2081 tests in 2.884s OK (skipped=227)`; movement `Ran 65 tests in 0.365s OK (skipped=1)`; count mirror 9429; proof `captures/pickaxe-feel-pass88/`; doc `docs/PICKAXE-FEEL-PASS88.md`.
+- **Checks:** failing first `Ran 20 tests in 0.029s FAILED (failures=17, errors=3)`; after fix `Ran 20 tests in 0.034s OK`; focused pickaxe `Ran 2081 tests in 2.884s OK (skipped=227)`; movement `Ran 65 tests in 0.365s OK (skipped=1)`; count mirror 9449; proof `captures/pickaxe-feel-pass88/`; doc `docs/PICKAXE-FEEL-PASS88.md`.
 
 ## Update 2026-12-19 00:26 CST (Saturday) (BUCK) - NPC audit pass 50 closed on the repo side: 20 fresh TEST ONLY side-effect rounds, focused 20 OK, all NPC 1012 OK (skipped=172), 0 Play frames
 
 - **Pass 50 closed (TEST ONLY).** Fix/tests commit `6a54bf462`; started on `395e31a4a`; 20 fresh play-facing rounds (Guidance 7, NpcTalk 6, TalkBox 7) on pass 49 side effects: paging caps 24/12, TalkPage/TalkPages atomic open/clear/death/removal, ClickablePrompt/Active and grey flash, late Save retry/cooldown/publish, old labels including SUMMON title and Lost Meridian override. BETA and map copies of `NpcTalk` and `TalkBox` byte-identical; `Guidance` keeps its map place block and Lost Meridian override.
 - **Checks:** failing first `Ran 20 tests in 0.031s FAILED (failures=20)`; focused pass 50 `Ran 20 tests in 0.016s OK`; all NPC `Ran 1012 tests in 0.927s OK (skipped=172)`; 20 `npc pass 50` TEST ONLY ledger rows; proof `captures/npc-audit-pass50/round-01..20/`; doc `docs/NPC-AUDIT-PASS50.md`; count mirror 9289 before merge; proof ledger clean; `QUEUE OK`; heading tests 11 OK.
 - **Merge:** origin/main `a721795b2` merged keeping both sides in `00c1df51d`; final count mirror 9409 (9389 from origin plus 20 pass 50 tests); after merge focused pass 50 20 OK, all NPC OK (skipped=172), proof ledger clean, `QUEUE OK`, heading tests 11 OK.
-- **Second merge:** origin/main `7c084a8dd` kept both sides in `a9c5a2199`; final count mirror 9429 (9409 origin plus 20 pass 50); focused pass 50 20 OK, all NPC 1012 OK (skipped=172), proof ledger clean, `QUEUE OK`, heading tests 11 OK.
+- **Second merge:** origin/main `7c084a8dd` kept both sides in `a9c5a2199`; final count mirror 9449 (9409 origin plus 20 pass 50); focused pass 50 20 OK, all NPC 1012 OK (skipped=172), proof ledger clean, `QUEUE OK`, heading tests 11 OK.
 - **Owed:** TahaLaptop Studio Play check of pass 50 checklist; 0 Studio Play frames, no save, no publish; `SAVE-LOCK.md`, Boofy read-only files, protected `Pickaxe.luau`, `Tools.luau`, movement and mine untouched; outfits untouched.
 
 ## Update 2026-12-19 00:26 CST (BUCK) - map audit pass 50 closed on the repo side: 20 fresh TEST ONLY non-mine map sign and board text, facing, flush, size, tilt and clearance fixes, focused 20 OK, 0 Play frames

@@ -824,7 +824,7 @@ Pass 88 makes the seam cues track the seam's own damage stage. Full pass doc: `d
 - Two cue slots and `seamSlotIndex` keep two seam faces separate in the same frame.
 - Stage drop, stage 0, a miss leaving the seam, `clearLook`, respawn and rejoin clear old seam cues and stage memory.
 - One hit sound per click, break knock once, ore once; echo returns before sound or cue.
-- 20 new fail-first tests (failed first 17 failures and 3 errors; after fix 20 OK); focused pickaxe 2081 OK (skipped=227); movement 65 OK; count mirror 9429. Proof `captures/pickaxe-feel-pass88/`.
+- 20 new fail-first tests (failed first 17 failures and 3 errors; after fix 20 OK); focused pickaxe 2081 OK (skipped=227); movement 65 OK; count mirror 9449. Proof `captures/pickaxe-feel-pass88/`.
 
 ## Pass 87 one click, one hit look and event order (19 Dec 2026)
 
