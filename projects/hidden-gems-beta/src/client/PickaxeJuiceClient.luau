@@ -115,6 +115,8 @@ local FEEL_PASS_94 = 94
 local FEEL_PASS_95 = 95
 -- Pickaxe feel pass 96: world-state changes clear stale arc timing and keep tier glow clean across respawn, rejoin, zone teleport and suspended tier swaps.
 local FEEL_PASS_96 = 96
+-- Pickaxe feel pass 97: every fresh bind clears swing timing and arc clock so equip paths settle clean and never start a swing by themselves.
+local FEEL_PASS_97 = 97
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -5134,6 +5136,9 @@ local function bindTool(tool)
 		clearLook()
 	end
 	state.tool = tool
+	-- Pickaxe feel pass 97: fresh equip from join, respawn, pickup, death respawn or double tap clears stale swing timing and arc clock, and never starts an arc.
+	state.swingSlashDone = false
+	state.lastArcWall = nil
 	-- Pickaxe feel pass 85: equip wraps panel hooks once; repeated equip or tier swap does not stack a second wrapper.
 	watchPanelOpen()
 	print(string.format("[Juice] %s in hand: hit juice on", tool.Name))
@@ -5650,6 +5655,7 @@ print("[Juice] feel pass 93 ready: seat, hoverboard HG_Riding, platform stand, c
 print("[Juice] feel pass 94 ready: HG_Riding true and HG_Ride non-empty id on player or character both cancel the held swing look at once for hoverboard, skates, bike and reli_bike; both signals watched, switching rides does not flicker, respawn reads the player ride again; no ride attribute is written")
 print("[Juice] feel pass 95 ready: card and talk prompt open cancel the held swing look, prompt close starts clean, tool swap or unequip clears the look and timing, rapid pattern clicks each arc once, a server hit one frame late keeps the hit look without a second arc, clicks while suspended stay silent")
 print("[Juice] feel pass 96 ready: respawn, rejoin and zone teleport clear the swing look and arc clock; tier swap while riding or prompt open keeps the held look silent and updates the tier glow for the next click; bare hand and miss stay silent; no attribute is written")
+print("[Juice] feel pass 97 ready: auto equip on join and respawn, phone tool button while riding or prompt open, backpack pickup, death drop respawn and double tap bind once with a clean look and no self-starting swing; bare hand and suspended clicks stay silent; no attribute is written")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))
