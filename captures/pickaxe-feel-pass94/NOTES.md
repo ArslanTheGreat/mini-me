@@ -28,4 +28,4 @@ Shared tier silhouette, flat Slate contrast, thin edge, protected `Pickaxe.luau`
 - After fix: `Ran 20 tests in 0.047s OK`.
 - Focused pickaxe: `Ran 2201 tests in 4.572s OK (skipped=227)`.
 - Movement: `Ran 65 tests in 0.441s OK (skipped=1)`.
-- Count mirror 9789 before merge; final merged count recorded in `docs/PICKAXE-FEEL-PASS94.md`.
+- Count mirror 9789 before merge; 9809 final on the merged tree (origin NPC audit pass 53 kept both sides).
