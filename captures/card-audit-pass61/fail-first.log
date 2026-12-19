@@ -1,0 +1,205 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_card_tap_claim_helper (scripts.test.test_card_pass61_round01.T.test_card_tap_claim_helper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round01.py", line 11, in test_card_tap_claim_helper
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_met_grid_double_tap_guard (scripts.test.test_card_pass61_round02.T.test_met_grid_double_tap_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round02.py", line 11, in test_met_grid_double_tap_guard
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_locked_grid_double_tap_guard (scripts.test.test_card_pass61_round03.T.test_locked_grid_double_tap_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round03.py", line 11, in test_locked_grid_double_tap_guard
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_edge_card_double_tap_guard (scripts.test.test_card_pass61_round04.T.test_edge_card_double_tap_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round04.py", line 11, in test_edge_card_double_tap_guard
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_single_open_not_zero_or_two (scripts.test.test_card_pass61_round05.T.test_single_open_not_zero_or_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round05.py", line 11, in test_single_open_not_zero_or_two
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_tier_grid_max_cells (scripts.test.test_card_pass61_round06.T.test_tier_grid_max_cells)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round06.py", line 11, in test_tier_grid_max_cells
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_family_grid_max_cells (scripts.test.test_card_pass61_round07.T.test_family_grid_max_cells)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round07.py", line 11, in test_family_grid_max_cells
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_rank_touch_minimum (scripts.test.test_card_pass61_round08.T.test_rank_touch_minimum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round08.py", line 11, in test_rank_touch_minimum
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_rank_row_clear_of_close (scripts.test.test_card_pass61_round09.T.test_rank_row_clear_of_close)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round09.py", line 11, in test_rank_row_clear_of_close
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_rank_labels_fit_and_count (scripts.test.test_card_pass61_round10.T.test_rank_labels_fit_and_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round10.py", line 11, in test_rank_labels_fit_and_count
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_touch_cooldown_helper (scripts.test.test_card_pass61_round11.T.test_touch_cooldown_helper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round11.py", line 11, in test_touch_cooldown_helper
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_multitouch_drag_not_reset (scripts.test.test_card_pass61_round12.T.test_multitouch_drag_not_reset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round12.py", line 11, in test_multitouch_drag_not_reset
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_touch_end_cooldown_stamp (scripts.test.test_card_pass61_round13.T.test_touch_end_cooldown_stamp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round13.py", line 11, in test_touch_end_cooldown_stamp
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_all_card_handlers_cooldown (scripts.test.test_card_pass61_round14.T.test_all_card_handlers_cooldown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round14.py", line 11, in test_all_card_handlers_cooldown
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_drag_threshold_and_release_guard (scripts.test.test_card_pass61_round15.T.test_drag_threshold_and_release_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round15.py", line 11, in test_drag_threshold_and_release_guard
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_close_talk_prompt_helper (scripts.test.test_card_pass61_round16.T.test_close_talk_prompt_helper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round16.py", line 11, in test_close_talk_prompt_helper
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_open_page_closes_talk_before_draw (scripts.test.test_card_pass61_round17.T.test_open_page_closes_talk_before_draw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round17.py", line 11, in test_open_page_closes_talk_before_draw
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_reveal_guard_first (scripts.test.test_card_pass61_round18.T.test_reveal_guard_first)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round18.py", line 11, in test_reveal_guard_first
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_talk_close_no_attribute_writer (scripts.test.test_card_pass61_round19.T.test_talk_close_no_attribute_writer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round19.py", line 11, in test_talk_close_no_attribute_writer
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_no_stuck_prompt_or_b_key (scripts.test.test_card_pass61_round20.T.test_no_stuck_prompt_or_b_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass61_round20.py", line 11, in test_no_stuck_prompt_or_b_key
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3854 chars]lse\nUserInputService.InputBegan:Connect(funct[151535 chars]d)\n' != '--!n[3854 chars]lse\n-- Pass 61: keep a short cooldown after a[154447 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.056s
+
+FAILED (failures=20)

@@ -935,7 +935,10 @@ local function filterLayoutMetrics(count, width)
 		w = 320
 	end
 	w = math.max(58, w - 24)
-	local cols = math.max(1, math.min(n, math.floor((w + 6) / (58 + 6))))
+	-- Pass 61: a rank label with its count needs about 69 px, so narrow phones use fewer wider cells.
+	local minTouch = 58
+	local minLabel = 69
+	local cols = math.max(1, math.min(n, math.floor((w + 6) / (minLabel + 6))))
 	local cellW = math.floor((w - 6 * (cols - 1)) / cols)
 	local rows = math.ceil(n / cols)
 	local barH = rows * 44 + (rows - 1) * 6
