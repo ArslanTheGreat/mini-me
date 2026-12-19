@@ -33,8 +33,8 @@ class NpcPass1Round07(unittest.TestCase):
                     d = math.dist(spots[a], spots[b])
                     self.assertGreaterEqual(d, 10.0, f"{a} and {b} are {d:.1f} studs apart")
         self.assertEqual({
-            "shopkeeper": (4232, 791), "queue_one": (4200, 790), "queue_two": (4200, 808),
-            "well_keeper": (4188, 776), "smith": (4170, 785), "sweeper": (4176, 812),
+            "shopkeeper": (4232, 791), "queue_one": (4198, 792), "queue_two": (4208, 798),
+            "well_keeper": (4180, 768), "smith": (4170, 785), "sweeper": (4176, 798),
             "sitter": (4218, 786),
         }, spots)
         # Walker loops stay at least 10 studs from every stander's spot.

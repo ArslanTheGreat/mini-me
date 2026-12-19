@@ -8,6 +8,19 @@ Merge `a38efc32f` kept card audit pass 56 and origin map audit pass 55, pickaxe 
 - **Checks:** failing first on clean base `e65305133` `Ran 20 tests` `FAILED (failures=20)`; focused pass 56 `Ran 20 tests OK`; card suite `Ran 1258 tests OK (skipped=34)`; 20 new tests -> count mirror 9749 before origin merge; proof ledger clean; `queue_check.py` `QUEUE OK`; 20 `card audit pass 56` TEST ONLY ledger rows; proof `captures/card-audit-pass56/`.
 - **Owner notes / next:** `GirlCompanions` reads `HG_TalkOpen` with no writer in repo (reported only); read-only HUD find toast 16 studs vs server 14 - recommendation keep server 14 and align HUD to 14 (HUD not edited); TahaLaptop Studio Play check of pass 56 items 1-4 plus pass 55 owed items; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
 
+## 2026-12-19 02:39 CST (Saturday) - NPC audit pass 53 second origin merge (TEST ONLY)
+
+- Origin/main `5a26db06c` (HOL/LM map leftover fixes in GaleWind, PlayerMoves, GirlCardsClient, GirlCompanions, GemkinPools and HudLayout) kept both sides in `e978e0c18`; final count mirror 9789; after merge focused 20 OK, all NPC 1072 OK (skipped=172), BETA/map TownFolk byte-identical, proof ledger clean, QUEUE OK; fix/tests `355279f63`, proofs `da7a88a74`, prior merge `306172870`; TahaLaptop Studio Play checklist owed.
+
+## 2026-12-19 01:50 CST (Saturday) - NPC audit pass 53 origin merge (TEST ONLY)
+
+- Origin/main `decc21371` (map audit pass 54 and 55, card audit pass 55, pickaxe feel pass 92 and 93) kept both sides in `306172870`; final count mirror 9789 (9769 from origin plus 20 pass 53 tests); after merge focused 20 OK, all NPC 1072 OK (skipped=172), old pins 2 OK, BETA/map TownFolk byte-identical, proof ledger clean, QUEUE OK; fix/tests `355279f63`, proofs `da7a88a74`; TahaLaptop Studio Play checklist owed.
+
+## 2026-12-19 01:39 CST (Saturday) - NPC audit pass 53 closed (TEST ONLY)
+
+- NPC audit pass 53 landed on `07f67ab99` with fix/tests `355279f63`: 20 fresh fail-first TownFolk seat and walker loop rounds against the night map (solid props, Clutter queue posts, Dais floor and footprint, plaza find plinths and ground, 14-stud meet radius, Cutting find row); focused 20 OK, all NPC 1072 OK (skipped=172), count mirror 9689 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass53/, doc NPC-AUDIT-PASS53.md.
+- Owed: TahaLaptop Studio Play check of pass 53 checklist in docs/NPC-AUDIT-PASS53.md; TEST ONLY, 0 Studio Play frames, no save, no publish; BETA/map TownFolk byte-identical; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and outfits untouched.
+
 ## Update 2026-12-19 01:36 CST (BUCK) - card audit pass 55 merged origin 85a3cb4d9 keeping both sides: final count mirror 9729, focused 20 OK, 0 Play frames
 
 Merge `62b96024e` kept card audit pass 55 and origin map audit pass 54, NPC audit pass 52 and pickaxe feel pass 92. Final count mirror 9729 (9669 before merge + origin tests); merged tree focused pass 55 `Ran 20 tests OK`, card suite `Ran 1238 tests OK (skipped=34)`, count mirror tests OK, proof ledger clean, `QUEUE OK`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Owed: TahaLaptop Studio Play check of pass 55 items 1-5 in `docs/CARD-AUDIT-PASS55.md` plus mine spots and read-only HUD range question.

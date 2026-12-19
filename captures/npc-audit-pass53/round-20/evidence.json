@@ -1,0 +1,9 @@
+{
+  "round": 20,
+  "title": "Rowe loop crosses plaza find ground pads",
+  "fault": "Rowe's top edge z=800 crosses the collidable 8x8 Find ground pads under the plaza find spots at z=798.",
+  "fix": "Move the Rowe loop south to z=764..780, clear of the find ground pads.",
+  "fix_commit": "355279f63",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

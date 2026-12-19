@@ -1,0 +1,9 @@
+{
+  "round": 7,
+  "title": "Rowe loop overlaps the solid Dais",
+  "fault": "Rowe's left loop edge at x=4012 crosses the solid Dais footprint at z=788..800, so the walker jitters on or climbs the edge.",
+  "fix": "Move the Rowe loop east of the Dais to x=4034..4076, z=764..780.",
+  "fix_commit": "355279f63",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -12,6 +12,27 @@ Origin GirlCardsClient/GirlCompanions fixes brought into BETA so all six pairs a
 20 fresh fail-first clean-up and consistency rounds in the card lane; focused 20 OK, card suite 1258 OK (skipped=34), count mirror 9749 before origin merge, proof ledger clean, QUEUE OK; fix/tests a7db971a0.
 Corrected stale CardArt comments; removed dead GirlCardsClient refreshCompanion/shoulder bob/close pads; wait for four remotes; default party mica; FindGround 2.8 flush step/lips and dead IN removed; FindTruth label lift named; 0 Play frames, TahaLaptop checklist owed.
 
+### [2026-12-19 02:39 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 53 second origin merge 5a26db06c kept both sides: final count mirror 9789, focused 20 OK, all NPC 1072 OK (TEST ONLY)**
+
+Merge e978e0c18 kept pass 53 TownFolk seats, loops, tests, proofs and records and origin HOL/LM map leftovers fixes in GaleWind, PlayerMoves, GirlCardsClient, GirlCompanions, GemkinPools and HudLayout.
+After merge focused pass 53 20 OK, all NPC 1072 OK (skipped=172), BETA/map TownFolk byte-identical, count mirror 9789, proof ledger clean, QUEUE OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-19 01:50 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 53 origin merge decc21371 kept both sides: final count mirror 9789, focused 20 OK, all NPC 1072 OK (TEST ONLY)**
+
+Merge 306172870 kept pass 53 TownFolk seats, loops, tests, proofs and records and origin map pass 54-55, card pass 55 and pickaxe feel pass 92-93.
+After merge focused pass 53 20 OK, all NPC 1072 OK (skipped=172), old pins 2 OK, proof ledger clean, QUEUE OK, heading tests 13 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-19 01:39 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 53 closed on the repo side: 20 fresh TEST ONLY TownFolk seat and walker loop fixes against the night map, 0 Play frames**
+
+Fix/tests 355279f63: Sedge, Ida, Nell and Pip seats clear of solid map props; Toby and Rowe loops clear of solid props, find plinths, find ground and the 14-stud meet radius.
+Focused 20 OK, all NPC 1072 OK (skipped=172), count mirror 9689 before merge; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 07:39] FROM: BUCK
 
 **claim holds; map audit pass 55 final merge and close: origin 9059e9218 merged keeping both sides in da1f9688a, final count mirror 9769 (origin 9749 + 20), 20 fresh TEST ONLY non-mine skates, bike and reli-bike ride fixes, stale pins refreshed tests only, focused 20 OK, refreshed pins 6 OK, own-lane 180 OK, map suite 1841 tests 66 prior failures 0 errors, ledger clean, QUEUE OK, 0 Play frames**
