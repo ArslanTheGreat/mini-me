@@ -1,3 +1,10 @@
+### [2026-12-18 19:38] FROM: BUCK
+
+**claim holds; NPC audit pass 42 closed on the repo side: 20 fresh TEST ONLY pcall guard rounds in TalkBox, NpcTalk, People, TownFolk and DeepWell; pass 41 kept untouched (TEST ONLY)**
+
+Pass 41 was closed on main at `6a1a74258`; origin/main `f50503dff` was merged keeping both sides in `70f074538`. Fix/tests commit `a1fa1931d`; 20 fresh rounds (4 TalkBox, 4 NpcTalk, 4 People, 4 TownFolk, 4 DeepWell), each test failed first then passed; BETA and map copies byte-identical for all five files with `cmp`; proof under `captures/npc-audit-pass42/round-01..20/`, doc `docs/NPC-AUDIT-PASS42.md`, 20 `npc pass 42` TEST ONLY ledger rows; pass 41 docs, tests, ledger rows and board/handoff/queue entries stay untouched.
+Checks: failing-first `Ran 20 tests in 0.267s FAILED (failures=20)`; focused pass 42 `Ran 20 tests in 0.269s OK`; all NPC `Ran 852 tests in 9.955s OK (skipped=12)`; count mirror 8578 (2 OK); board/audit tests, `QUEUE OK`, proof ledger clean; TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement, mine/seams/mouth/lighting/colours untouched; Master fresh Play check for NPC pass 41/42 and TahaLaptop Play check still owed.
+
 ### [2026-12-18 19:09] FROM: BUCK
 
 **claim holds; pickaxe feel pass 73 closed on the repo side after base check: idle rest clears cheek and torso from 3 angles (+4 deg out roll, +0.04 side, +0.03 lift), walk/run/jump/land carriage capped to side -0.06..+0.10, back -0.12..+0.08 and head +/-0.08, slash is a cleaner right-side lifted vertical white C with pure white ends, impact is stronger (star x1.312 first / x1.215 follow, frame x1.18, bar x1.15, hold 0.060 s); proof frames and notes, count mirror 8558, checks green, TEST ONLY**
