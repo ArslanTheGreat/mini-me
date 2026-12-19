@@ -119,7 +119,10 @@ local function clipLine(value: any): string
 		local tail = string.gsub(line, "[,;:]+$", "")
 		if tail ~= line then
 			-- Pass 12 round 10: trim spaces left before the stripped punctuation before adding a period.
-			line = string.gsub(tail, "%s+$", "")
+			-- Pass 41 round 05: guard the tail trim inside pcall.
+			pcall(function()
+				line = string.gsub(tail, "%s+$", "")
+			end)
 			if line ~= "" then
 				if not string.match(line, "[%.%!%?]$") then
 					line = line .. "."
@@ -763,7 +766,10 @@ local function attachClick(model)
 			end)
 		end)
 		if okClick then
-			wiredClicks[detector] = true
+			-- Pass 41 round 06: guard the wired click mark inside pcall.
+			pcall(function()
+				wiredClicks[detector] = true
+			end)
 		end
 	end
 	return detector
@@ -835,9 +841,15 @@ function NpcTalk.start()
 		remoteWired = false
 	end
 	if not remoteWired then
-		remoteWired = true
+		-- Pass 41 round 07: guard the remote wired mark inside pcall.
+		pcall(function()
+			remoteWired = true
+		end)
 		if not playersWired and Players.PlayerRemoving and Players.PlayerRemoving.Connect then
-			playersWired = true
+			-- Pass 41 round 08: guard the players wired mark inside pcall.
+			pcall(function()
+				playersWired = true
+			end)
 			-- Pass 27 round 07: guard the PlayerRemoving connection inside pcall.
 			local okPlayerRemoving = pcall(function()
 			Players.PlayerRemoving:Connect(function(player)

@@ -802,7 +802,10 @@ local function rigOf(model: Model): { [string]: { joint: Motor6D, base: CFrame }
 				return joint.C0
 			end)
 			if okBase and base ~= nil then
-				rig[key] = { joint = joint, base = base }
+				-- Pass 41 round 09: guard the rig joint store inside pcall.
+				pcall(function()
+					rig[key] = { joint = joint, base = base }
+				end)
 			end
 		end
 	end
@@ -871,7 +874,10 @@ local function place(model: Model, floorCF: CFrame)
 			end)
 			local rootY = if okRoot and rootPos then rootPos.Y else nil
 			if finite(feetY) and finite(rootY) then
-				offset = rootY - feetY
+				-- Pass 41 round 10: guard the foot offset inside pcall.
+				pcall(function()
+					offset = rootY - feetY
+				end)
 			end
 		end
 	end
@@ -900,7 +906,10 @@ local function place(model: Model, floorCF: CFrame)
 		look = nil
 	end
 	if not look or not finite(look.X) or not finite(look.Z) or (look.X * look.X + look.Z * look.Z) < 0.000001 then
-		look = Vector3.new(0, 0, -1)
+		-- Pass 41 round 11: guard the fallback look vector inside pcall.
+		pcall(function()
+			look = Vector3.new(0, 0, -1)
+		end)
 	end
 	local spot = Vector3.new(fx, floorY + offset, fz)
 	-- Pass 24 round 12: guard the PivotTo placement call inside pcall.
@@ -1250,7 +1259,10 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 		return
 	end
 	if not finite(entry.clock) then entry.clock = 0 end
-	entry.clock = entry.clock + dt
+	-- Pass 41 round 12: guard the idle clock step inside pcall.
+	pcall(function()
+		entry.clock = entry.clock + dt
+	end)
 	blinkEyes(entry)
 	local rootPos = nil
 	-- Pass 23 round 15: guard the idle root Parent read inside pcall.

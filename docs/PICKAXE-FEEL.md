@@ -891,7 +891,7 @@ model edits. TEST ONLY, 0 Studio Play frames, no save, no publish.
 - Failing-first 12 round tests `FAILED (failures=12)` before patch; after patch 12 round OK,
   base + 12 = `15 OK`; focused pickaxe `Ran 1791 tests OK (skipped=211)`; movement with base
   `Ran 65 tests OK`; new prints `[Carry] feel pass 73 ready: ...` and `[Juice] feel pass 73
-  ready: ...`; count mirror 8538 (`test_count_mirror` 2 OK); `proof_ledger.py --check` clean;
+  ready: ...`; count mirror 8558 (`test_count_mirror` 2 OK); `proof_ledger.py --check` clean;
   `queue_check.py` `QUEUE OK`; heading tests OK.
 - Still weird: source mockups only, 0 live Play frames here; shared CC0 tier silhouette, flat
   Slate on obsidian/uranium and thin 0.285 stud CC0 edge remain content flags outside effect

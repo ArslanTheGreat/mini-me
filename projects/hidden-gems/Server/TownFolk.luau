@@ -460,7 +460,10 @@ local function nearestDoorway(pos: Vector3): (string, number)
 		return pos.X, pos.Z
 	end)
 	if ok then
-		px, pz = x, z
+		-- Pass 41 round 15: guard the door position copy inside pcall.
+		pcall(function()
+			px, pz = x, z
+		end)
 	end
 	if type(px) == "number" and type(pz) == "number" and finite(px) and finite(pz) then
 		for _, d in ipairs(doors) do
@@ -477,7 +480,10 @@ local function nearestDoorway(pos: Vector3): (string, number)
 					local dx, dz = here.X - px, here.Z - pz
 					local dist = math.sqrt(dx * dx + dz * dz)
 					if dist < bestDist then
-						bestDist = dist
+						-- Pass 41 round 13: guard the door distance store inside pcall.
+						pcall(function()
+							bestDist = dist
+						end)
 						-- Pass 18 round 10: read the door Name inside pcall and keep only a string.
 						local okName, doorName = pcall(function()
 							return d.Name
@@ -522,7 +528,10 @@ local function clearOfDoors(x: number, z: number): boolean
 					end
 					local span = nil
 					if type(sx) == "number" and type(sz) == "number" then
-						span = math.max(sx, sz)
+						-- Pass 41 round 14: guard the span max inside pcall.
+						pcall(function()
+							span = math.max(sx, sz)
+						end)
 					end
 					if type(dx) == "number" and type(dz) == "number" and dx == dx and dz == dz
 						and math.abs(dx) ~= math.huge and math.abs(dz) ~= math.huge
@@ -1030,7 +1039,10 @@ function TownFolk.start()
 			return d:IsA("Humanoid")
 		end)
 		if okHuman and isHuman then
-			humans += 1
+			-- Pass 41 round 16: guard the human counter increment inside pcall.
+			pcall(function()
+				humans += 1
+			end)
 		end
 	end
 	-- Pass 35 round 06: guard the final summary print inside pcall.

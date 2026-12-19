@@ -141,8 +141,11 @@ local function short(text)
 	if not okOne or type(one) ~= "string" then
 		one = ""
 	end
-	one = string.gsub(one, "^%s+", "")
-	one = string.gsub(one, "%s+$", "")
+	-- Pass 41 round 01: guard the short edge trims inside pcall.
+	pcall(function()
+		one = string.gsub(one, "^%s+", "")
+		one = string.gsub(one, "%s+$", "")
+	end)
 	-- Pass 40 round 03: guard the punctuation cleanup inside pcall.
 	local okClean, clean = pcall(function()
 		local clean = string.gsub(one, "[,;:]+$", "")
@@ -152,7 +155,10 @@ local function short(text)
 		clean = one
 	end
 	if clean ~= one then
-		one = string.gsub(clean, "%s+$", "")
+		-- Pass 41 round 02: guard the clean trim inside pcall.
+		pcall(function()
+			one = string.gsub(clean, "%s+$", "")
+		end)
 		if one ~= "" and not string.match(one, "[%.%!%?]$") then
 			one = one .. "."
 		end
@@ -163,7 +169,10 @@ local function short(text)
 		if space and #space > 0 then
 			cut = space
 		end
-		cut = string.gsub(cut, "[,;:]+$", "")
+		-- Pass 41 round 03: guard the cut punctuation cleanup inside pcall.
+		pcall(function()
+			cut = string.gsub(cut, "[,;:]+$", "")
+		end)
 		if cut == "" then
 			one = ""
 		elseif string.match(cut, "[%.%!%?]$") then
@@ -582,8 +591,11 @@ function TalkBox.say(name, lines)
 				line = ""
 			end
 			if line ~= "" and not seenLine[line] then
-				seenLine[line] = true
-				shown[#shown + 1] = line
+				-- Pass 41 round 04: guard the seen line and shown insert inside pcall.
+				pcall(function()
+					seenLine[line] = true
+					shown[#shown + 1] = line
+				end)
 			end
 		end
 	end

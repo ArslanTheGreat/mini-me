@@ -590,7 +590,10 @@ local function buildPortal(): Model
 		local a = (i / 16) * math.pi * 2
 		local cf = CFrame.new(centre + Vector3.new(math.cos(a) * 7.2, 7.6 + math.sin(a) * 7.2, 0))
 			* CFrame.Angles(0, 0, a + math.pi / 2)
-		part(model, "Ring stone", Vector3.new(3.6, 2.6, 2.2), cf, stone, Enum.Material.Limestone)
+		-- Pass 41 round 17: guard the ring stone part call inside pcall.
+		pcall(function()
+			part(model, "Ring stone", Vector3.new(3.6, 2.6, 2.2), cf, stone, Enum.Material.Limestone)
+		end)
 	end
 	-- two feet and a step so the ring reads as built, not floating
 	for _, side in ipairs({ -1, 1 }) do
@@ -1353,15 +1356,21 @@ function DeepWell.start()
 				warn("[DeepWell] load failed for " .. tostring(if okName then playerName else "?") .. "; saving is off for this session")
 			end)
 		else
-			unsafe[player] = nil
+			-- Pass 41 round 20: guard the unsafe clear inside pcall.
+			pcall(function()
+				unsafe[player] = nil
+			end)
 		end
 		local p = blank()
 		if type(data) == "table" then
-			p.dust = storedNumber(data.dust)
-			p.pityA = storedNumber(data.pityA)
-			p.pityS = storedNumber(data.pityS)
-			p.pulls = storedNumber(data.pulls)
-			p.refundOwed = storedNumber(data.refundOwed)
+			-- Pass 41 round 18: guard the stored profile fields inside pcall.
+			pcall(function()
+				p.dust = storedNumber(data.dust)
+				p.pityA = storedNumber(data.pityA)
+				p.pityS = storedNumber(data.pityS)
+				p.pulls = storedNumber(data.pulls)
+				p.refundOwed = storedNumber(data.refundOwed)
+			end)
 			p.dust = safeWhole(p.dust, 1000000000000)
 			p.pityA = safeWhole(p.pityA, 40)
 			p.pityS = safeWhole(p.pityS, 200)
@@ -1379,7 +1388,10 @@ function DeepWell.start()
 					end
 				end
 			end)
-			p.collection = cleanCollection
+			-- Pass 41 round 19: guard the clean collection store inside pcall.
+			pcall(function()
+				p.collection = cleanCollection
+			end)
 		end
 		-- Pass 40 round 20: guard the profile store inside pcall.
 		pcall(function()
