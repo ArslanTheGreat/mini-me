@@ -1,0 +1,26 @@
+{
+  "round": 18,
+  "pass": 46,
+  "label": "map pass 46",
+  "module": "FallSave",
+  "function": "nearestSafeGround()",
+  "fault": "Named safe spots had guessed heights and a narrow hasGround band, so a spot 2 studs above its real floor failed and could leave no safe rescue ground.",
+  "fix": "Measure the floor in a 16-tall overlap column at each named spot and stand the root 3.2 above that measured top.",
+  "guard": "local function safeCfAt",
+  "test": "scripts.test.test_map_pass46_round18",
+  "test_file": "scripts/test/test_map_pass46_round18.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 46 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "ec943d64d",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": false,
+  "map_copy_note": "map place copy has its own guards and got the same fix",
+  "proof": "captures/map-audit-pass46/round-18/report.md"
+}

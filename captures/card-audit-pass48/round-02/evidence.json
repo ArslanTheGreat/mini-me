@@ -1,0 +1,7 @@
+{
+  "round": 2,
+  "test": "scripts/test/test_card_pass48_round02.py",
+  "title": "Pass 48 round 02: every one of the 43 girls shows her Roster.rank on the card.",
+  "fail_first_base": "2afe2ff9c",
+  "result": "fixed; test passes"
+}

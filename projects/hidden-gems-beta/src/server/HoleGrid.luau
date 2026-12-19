@@ -49,7 +49,9 @@ local function slabAt(at: Vector3, parent, folderName: string)
 	p.CanCollide = true
 	p.CanQuery = true
 	p.CanTouch = false
-	p.Size = Vector3.new(12, 1, 12)
+	-- Pass 46: a 12 x 12 slab on a 4 stud grid covered two cells beyond the hole and stuck out over
+	-- any open edge. One slab per hole cell.
+	p.Size = Vector3.new(4, 1, 4)
 	p.CFrame = CFrame.new(at.X, y, at.Z)
 	p.Color = slate
 	p.Material = Enum.Material.Slate

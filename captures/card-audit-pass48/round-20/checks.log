@@ -1,0 +1,21 @@
+FAIL FIRST on 2afe2ff9c: Pass 48 round 20: pass 45-47 hard-coded pins agree with Roster.luau, and card rank matches the roster.
+
+======================================================================
+FAIL: test_old_pins_match_roster (scripts.test.test_card_pass48_round20.T.test_old_pins_match_roster)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass48-base/scripts/test/test_card_pass48_round20.py", line 28, in test_old_pins_match_roster
+    self.assertEqual(card_ranks.get(row["rarity"]), ranks[row["rarity"]], row["id"])
+AssertionError: 'SS' != 'S'
+- SS
+? -
++ S
+ : sable
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.013s
+
+FAILED (failures=20)
+
+FOCUSED pass 48: Ran 20 tests in 0.011s
+OK

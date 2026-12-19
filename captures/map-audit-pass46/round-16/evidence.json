@@ -1,0 +1,26 @@
+{
+  "round": 16,
+  "pass": 46,
+  "label": "map pass 46",
+  "module": "ServerGuard",
+  "function": "moveToVillage()",
+  "fault": "moveToVillage used spot.Position + 4 on a SpawnLocation whose centre sits half a height below its top, so the body was placed above the floor and dropped.",
+  "fix": "Stand the root 3 studs above the measured HG_SpawnFloor top (or the spawn pad top), not the spawn centre.",
+  "guard": "Vector3.new(sx, top + 3.0, sz)",
+  "test": "scripts.test.test_map_pass46_round16",
+  "test_file": "scripts/test/test_map_pass46_round16.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 46 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "ec943d64d",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": false,
+  "map_copy_note": "map place copy has its own guards and got the same fix",
+  "proof": "captures/map-audit-pass46/round-16/report.md"
+}

@@ -81,3 +81,7 @@ Shared CC0 tier silhouette, flat Slate contrast on obsidian and uranium, thin 0.
 5. Tap with a bare hand: no arc, slash, hit look or Output about hits.
 6. Spawn or rejoin and tap at once: first swing looks clean, pattern starts at swing one.
 7. Carry and Output show `[Carry] feel pass 82 ready:` and `[Juice] feel pass 82 ready:`; R6 only, C0 only, no red errors.
+
+## Merge note
+
+Merged origin/main `b594903fa` keeping both sides (union markdown, their README and progress feed). Final merged tree count: 9129.

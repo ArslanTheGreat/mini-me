@@ -1,0 +1,7 @@
+{
+  "round": 20,
+  "test": "scripts/test/test_card_pass48_round20.py",
+  "title": "Pass 48 round 20: pass 45-47 hard-coded pins agree with Roster.luau, and card rank matches the roster.",
+  "fail_first_base": "2afe2ff9c",
+  "result": "fixed; test passes"
+}

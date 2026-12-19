@@ -1,0 +1,7 @@
+{
+  "round": 9,
+  "test": "scripts/test/test_card_pass48_round09.py",
+  "title": "Pass 48 round 09: the companion signature still watches live fields and its draw uses the roster fallback.",
+  "fail_first_base": "2afe2ff9c",
+  "result": "fixed; test passes"
+}

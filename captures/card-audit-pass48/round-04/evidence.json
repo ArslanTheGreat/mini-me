@@ -1,0 +1,7 @@
+{
+  "round": 4,
+  "test": "scripts/test/test_card_pass48_round04.py",
+  "title": "Pass 48 round 04: the detail page rank letter matches the girl's roster rank.",
+  "fail_first_base": "2afe2ff9c",
+  "result": "fixed; test passes"
+}

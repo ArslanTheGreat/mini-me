@@ -38,6 +38,9 @@ local corridors = {
 	{ Vector3.new(4104, 12, 786), Vector3.new(4160, 34, 786), 2.8 }, -- the climb line
 	{ Vector3.new(3988, 12, 792), Vector3.new(4004, 12, 750), 3.4 }, -- the way to the mine mouth
 	{ Vector3.new(4046, -18, 778), Vector3.new(4046, -18, 762), 3.0 }, -- the bottom walk
+	-- Pass 46: the gap between the plaza walk and the climb line is the junction itself, and it
+	-- had no corridor, so the carved sign could stand in it and block the turn.
+	{ Vector3.new(4090, 12, 800), Vector3.new(4104, 12, 786), 3.2 }, -- plaza to climb junction
 }
 
 local function distToSegment(p, a, b)
@@ -529,8 +532,10 @@ local function carvedSign(cf, s)
 	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
 		return
 	end
-	bx("Sign post", cf * CFrame.new(0, 1.5, 0), Vector3.new(0.22, 3.0, 0.22), C.beam, M.Wood, true)
-	bx("Sign board", cf * CFrame.new(0, 2.6, 0.1) * CFrame.Angles(0, math.rad(-12), math.rad(3)), Vector3.new(2.2, 0.9, 0.14), C.timberPale, M.WoodPlanks, true)
+	-- Pass 46: the post and board collided at a path junction. Same look, no collision, so the
+	-- sign never blocks the turn.
+	bx("Sign post", cf * CFrame.new(0, 1.5, 0), Vector3.new(0.22, 3.0, 0.22), C.beam, M.Wood, false)
+	bx("Sign board", cf * CFrame.new(0, 2.6, 0.1) * CFrame.Angles(0, math.rad(-12), math.rad(3)), Vector3.new(2.2, 0.9, 0.14), C.timberPale, M.WoodPlanks, false)
 	bx("Sign mark", cf * CFrame.new(0, 2.6, 0.1) * CFrame.Angles(0, math.rad(-12), math.rad(3)) * CFrame.new(0, 0, 0.09), Vector3.new(0.5, 0.5, 0.05), C.core, M.Neon, false)
 	_ = s
 end
@@ -672,7 +677,8 @@ function Clutter.start()
 
 	local climbParts = 0
 	local climbPlan = {
-		{ carvedSign, Vector3.new(4098, 12, 790), 160, 2 },
+		-- Pass 46: moved off the junction to the path side and turned so its mark faces the turn.
+		{ carvedSign, Vector3.new(4090, 12, 794), 112, 2 },
 		{ ropeCoil, Vector3.new(4125.8, 23.1, 788.2), 0, 2 },
 		{ pulleyBasket, Vector3.new(4139.4, 23.1, 787.7), 0, 2 },
 		{ shrine, Vector3.new(4162.8, 33.8, 788.6), 0, 2 },

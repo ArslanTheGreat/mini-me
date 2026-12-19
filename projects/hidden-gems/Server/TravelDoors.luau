@@ -384,7 +384,12 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	rimLight.Shadows = false
 
 	-- the spill: a faint disc on the floor about 4.5 studs out, lit from the door line so it dies away
-	local spill = piece(model, "Spill", Vector3.new(6, 0.06, 6), at(0, 0.06, -4.5), colour, Enum.Material.Neon)
+	-- Pass 46: it was pinned to the door ground, so on a step or slope the disc floated or sank.
+	-- Measure the ground at the approach point and lift the disc to that floor.
+	local frontAt = root:PointToWorldSpace(Vector3.new(0, 0, -4.5))
+	local approachGround = groundAt(frontAt.X, frontAt.Z, ground)
+	local spillLift = math.clamp(approachGround - ground, -0.5, 0.5) + 0.06
+	local spill = piece(model, "Spill", Vector3.new(6, 0.06, 6), at(0, spillLift, -4.5), colour, Enum.Material.Neon)
 	spill.Transparency = 0.82
 	spill.CanCollide = false
 	spill.CanQuery = false

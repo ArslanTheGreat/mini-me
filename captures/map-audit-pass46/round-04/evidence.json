@@ -1,0 +1,26 @@
+{
+  "round": 4,
+  "pass": 46,
+  "label": "map pass 46",
+  "module": "RusticFinish",
+  "function": "Finish.climb()",
+  "fault": "Rail return corners were centred 0.3 studs inside the edge with a 0.9 length, so each one projected 0.15 studs past the deck edge over open air.",
+  "fix": "Centre rail returns 0.45 studs inside the edge so the 0.9 rail ends flush at the deck edge.",
+  "guard": "x - sx * 0.45",
+  "test": "scripts.test.test_map_pass46_round04",
+  "test_file": "scripts/test/test_map_pass46_round04.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 46 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "ec943d64d",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "map_copy_note": "byte-identical",
+  "proof": "captures/map-audit-pass46/round-04/report.md"
+}
