@@ -1,0 +1,10 @@
+{
+  "round": 16,
+  "title": "openPage EdgeMenu order",
+  "test": "scripts/test/test_card_audit_pass42_round16.py",
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "openPage sets EdgeMenu CARDS before showing the page so floating cards hide on the same frame; closePage still clears it.",
+  "proof": "captures/card-audit-pass42/round-16/checks.log"
+}

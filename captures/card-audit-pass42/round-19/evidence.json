@@ -1,0 +1,10 @@
+{
+  "round": 19,
+  "title": "server remote pcall handlers",
+  "test": "scripts/test/test_card_audit_pass42_round19.py",
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "State, SetParty and SetMode remote handlers wrap work in pcall and return failedState with a safe table on error.",
+  "proof": "captures/card-audit-pass42/round-19/checks.log"
+}

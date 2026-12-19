@@ -198,6 +198,8 @@ CardArt.FRAME_FOOT = { x = 6, y = 135, w = 84, h = 1 }
 CardArt.HERO = { x = 2, y = 2, w = 128, h = 112 }
 CardArt.DATA = { x = 2, y = 114, w = 128, h = 84 }
 CardArt.HERO_NAME = { x = 10, y = 3, w = 84, h = 32 }
+CardArt.HERO_RANK = { x = 98, y = 4, w = 20, h = 20 }
+CardArt.HERO_TOKEN = { x = 105, y = 26, w = 10, h = 10 }
 CardArt.HERO_STAT_W = 108
 
 local INK = Color3.fromRGB(18, 16, 14) -- #12100E, the card background
@@ -607,6 +609,36 @@ end
 
 CardArt.heroNameSize = getHeroNameSize
 
+-- pass 42: a name too long for the 84 x 32 hero row at the 13 px floor is shortened at the end
+-- instead of spilling outside DATA. Normal names keep the full two-line wrap with no cut.
+local heroNameFits = nil
+heroNameFits = function(name: string): boolean
+	if type(name) ~= "string" then
+		return false
+	end
+	local safe = string.gsub(name, "%c+", " ")
+	if string.find(safe, "%S") == nil then
+		return true
+	end
+	local ok, fits = pcall(function()
+		local TextService = game:GetService("TextService")
+		local bounds = TextService:GetTextSize(safe, CardArt.NAME_MIN, Enum.Font.BuilderSansBold,
+			Vector2.new(CardArt.HERO_NAME.w, 1000))
+		if bounds.X > CardArt.HERO_NAME.w + 0.5 or bounds.Y > CardArt.HERO_NAME.h + 0.5 then
+			return false
+		end
+		for word in string.gmatch(safe, "%S+") do
+			local one = TextService:GetTextSize(word, CardArt.NAME_MIN, Enum.Font.BuilderSansBold, Vector2.new(1000, 1000))
+			if one.X > CardArt.HERO_NAME.w + 0.5 then
+				return false
+			end
+		end
+		return true
+	end)
+	return ok and fits == true
+end
+CardArt.heroNameFits = heroNameFits
+
 -- pass 232: keep the stat line whole on a narrow card; use the short bond form when the full line will not fit
 local function statText(level: number, bondPercent: number): string
 	if type(level) ~= "number" or level ~= level or level == math.huge or level == -math.huge then
@@ -633,6 +665,37 @@ local function statText(level: number, bondPercent: number): string
 end
 
 CardArt.statText = statText
+
+-- pass 42: shrink a face line through the given sizes until it fits its row; bad sizes or a
+-- measurement failure fall back to the smallest size so no label spills out of DATA.
+local function fitLineSize(value, width, sizes, font)
+	if type(sizes) ~= "table" or #sizes == 0 then
+		return CardArt.LINE_SIZE
+	end
+	local widestAllowed = tonumber(width) or 0
+	if widestAllowed ~= widestAllowed or widestAllowed < 1 or widestAllowed == math.huge then
+		return sizes[#sizes]
+	end
+	local safe = safeText(value)
+	if safe == "" then
+		return sizes[1]
+	end
+	local ok, picked = pcall(function()
+		local TextService = game:GetService("TextService")
+		for _, candidate in ipairs(sizes) do
+			local bounds = TextService:GetTextSize(safe, candidate, font, Vector2.new(1000, 1000))
+			if bounds.X <= widestAllowed + 0.5 then
+				return candidate
+			end
+		end
+		return sizes[#sizes]
+	end)
+	if ok and type(picked) == "number" and picked == picked and picked >= sizes[#sizes] and picked <= sizes[1] then
+		return picked
+	end
+	return sizes[#sizes]
+end
+CardArt.fitLineSize = fitLineSize
 
 -- pass 5: state bond is 0..100; bad, NaN or infinite values fall to 0 and clamp 0..1
 function CardArt.bondFraction(value)
@@ -832,6 +895,10 @@ function CardArt.draw(parent, g, opts)
 			return
 		end
 		scale.Scale = math.max(1, math.min(slot.X / CardArt.W, slot.Y / CardArt.H))
+		local scaleValue = scale.Scale
+		if scaleValue ~= scaleValue or scaleValue == math.huge or scaleValue < 1 then
+			scale.Scale = 1
+		end
 	end
 	fit()
 	local record = fits[parent]
@@ -1618,6 +1685,7 @@ textBoxRightCapTop.Parent = root
 	local data = frame(cover, "Data", UDim2.fromOffset(CardArt.DATA.x, CardArt.DATA.y),
 		UDim2.fromOffset(CardArt.DATA.w, CardArt.DATA.h), FOOTER_INK)
 	data.ZIndex = 22
+	data.ClipsDescendants = true
 	local dataTop = frame(cover, "Data accent", UDim2.fromOffset(CardArt.DATA.x, CardArt.DATA.y),
 		UDim2.fromOffset(CardArt.DATA.w, 2), rank.colour)
 	dataTop.BackgroundTransparency = 0.25
@@ -1625,16 +1693,22 @@ textBoxRightCapTop.Parent = root
 	local heroName = line(data, "Hero name", 10, 3, 84, 32, getHeroNameSize(displayName), Enum.Font.BuilderSansBold, PAPER, displayName)
 	heroName.TextWrapped = true
 	heroName.TextTruncate = Enum.TextTruncate.None
+	if not CardArt.heroNameFits(displayName) then
+		heroName.TextTruncate = Enum.TextTruncate.AtEnd
+	end
 	heroName.TextYAlignment = Enum.TextYAlignment.Center
 	heroName.TextStrokeColor3 = TITLE_BAR_INK
 	heroName.TextStrokeTransparency = 0.35
 	heroName.ZIndex = 27
 	heroName:SetAttribute("NameSize", heroName.TextSize)
 	local heroRarity = line(data, "Hero rarity", 10, 36, 62, 13, CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)
+	heroRarity.TextSize = CardArt.fitLineSize(word, 62, { CardArt.LINE_SIZE, 11, 10 }, Enum.Font.BuilderSans)
 	heroRarity.ZIndex = 27
 	heroRarity.TextStrokeColor3 = TITLE_BAR_INK
 	heroRarity.TextStrokeTransparency = 0.5
 	local heroRank = line(data, "Hero rank", 98, 4, 20, 20, CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)
+	heroRank.Position = UDim2.fromOffset(CardArt.HERO_RANK.x, CardArt.HERO_RANK.y)
+	heroRank.Size = UDim2.fromOffset(CardArt.HERO_RANK.w, CardArt.HERO_RANK.h)
 	heroRank.ZIndex = 27
 	heroRank.BackgroundColor3 = TITLE_BAR_INK
 	heroRank.BackgroundTransparency = 0
@@ -1654,6 +1728,8 @@ textBoxRightCapTop.Parent = root
 	heroRankEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	heroRankEdge.Parent = heroRank
 	local heroToken = frame(data, "Hero token", UDim2.fromOffset(105, 26), UDim2.fromOffset(10, 10), rank.colour)
+	heroToken.Position = UDim2.fromOffset(CardArt.HERO_TOKEN.x, CardArt.HERO_TOKEN.y)
+	heroToken.Size = UDim2.fromOffset(CardArt.HERO_TOKEN.w, CardArt.HERO_TOKEN.h)
 	heroToken.ZIndex = 27
 	if rank.token == "circle" or rank.token == "ring" then
 		local round = Instance.new("UICorner")
@@ -1681,10 +1757,12 @@ textBoxRightCapTop.Parent = root
 	dataRule.BackgroundTransparency = 0.55
 	dataRule.ZIndex = 26
 	local heroAbility = line(data, "Hero ability", 10, 54, 108, 13, CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, PAPER, attackName)
+	heroAbility.TextSize = CardArt.fitLineSize(attackName, 108, { CardArt.LINE_SIZE, 11, 10 }, Enum.Font.BuilderSansBold)
 	heroAbility.ZIndex = 27
 	heroAbility.TextStrokeColor3 = TITLE_BAR_INK
 	heroAbility.TextStrokeTransparency = 0.35
 	local heroStats = line(data, "Hero stats", 10, 69, 108, 13, CardArt.LINE_SIZE, Enum.Font.BuilderSansExtraBold, LINE_INK, statText(level, bondPercent))
+	heroStats.TextSize = CardArt.fitLineSize(playerStat, 108, { CardArt.LINE_SIZE, 11, 10 }, Enum.Font.BuilderSansExtraBold)
 	heroStats.ZIndex = 27
 	heroStats.TextStrokeColor3 = TITLE_BAR_INK
 	heroStats.TextStrokeTransparency = 0.35

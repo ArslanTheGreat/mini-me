@@ -1,0 +1,10 @@
+{
+  "round": 15,
+  "title": "truthy reveal strings",
+  "test": "scripts/test/test_card_audit_pass42_round15.py",
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "HG_RevealCardOpen 1 and True strings hide cards too; reveal, cinema, Deep Well and edge rules stay.",
+  "proof": "captures/card-audit-pass42/round-15/checks.log"
+}

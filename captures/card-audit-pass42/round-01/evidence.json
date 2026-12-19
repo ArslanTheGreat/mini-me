@@ -1,0 +1,10 @@
+{
+  "round": 1,
+  "title": "DATA clipping and face row bounds",
+  "test": "scripts/test/test_card_audit_pass42_round01.py",
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "Add data.ClipsDescendants = true; all face text rows stay inside DATA with no overlap at 132 x 200.",
+  "proof": "captures/card-audit-pass42/round-01/checks.log"
+}

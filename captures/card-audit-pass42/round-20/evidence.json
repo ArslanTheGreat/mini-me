@@ -1,0 +1,10 @@
+{
+  "round": 20,
+  "title": "server Studio hook pcall",
+  "test": "scripts/test/test_card_audit_pass42_round20.py",
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "Studio BindableFunction hook wrapper pcalls each hook and returns error text instead of throwing; all six hook names stay.",
+  "proof": "captures/card-audit-pass42/round-20/checks.log"
+}

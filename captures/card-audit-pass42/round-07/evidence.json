@@ -1,0 +1,10 @@
+{
+  "round": 7,
+  "title": "detail card scale fit guard",
+  "test": "scripts/test/test_card_audit_pass42_round07.py",
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "CardArt fit rejects NaN, infinite or sub-1 UIScale; detail card fills its 166 x 252 and 243 x 368 slots at both widths.",
+  "proof": "captures/card-audit-pass42/round-07/checks.log"
+}

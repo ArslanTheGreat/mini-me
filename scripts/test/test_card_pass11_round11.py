@@ -27,7 +27,7 @@ class CardPass11Round11(unittest.TestCase):
         self.assertLess(body.index('\tdetail.Visible = true'), body.index(clean))
         open_at = body.index('openDetail = function(target)')
         self.assertLess(body.index(clean), body.index('\tlayoutDetail()', open_at))
-        self.assertEqual(body.count('detailScroll.CanvasPosition = Vector2.zero'), 1)
+        self.assertEqual(body.count('detailScroll.CanvasPosition = Vector2.zero'), 2)
         self.assertEqual(CLIENT.read_text(encoding="utf-8"), MAP_CLIENT.read_text(encoding="utf-8"))
 
 

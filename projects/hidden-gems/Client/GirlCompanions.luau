@@ -138,6 +138,7 @@ local function makeCard(slot, girl)
 	gui.MaxDistance = 120
 	gui.Adornee = part
 	gui.Parent = part
+	gui.Enabled = false
 	local backShadow = Instance.new("Frame")
 	backShadow.Name = "Back shadow"
 	backShadow.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -618,6 +619,21 @@ end
 -- little high, and behind.
 -- pass 30 Play walk-around fix kept: the lead Mica card sat at (3.2, 3.4, 4.4) and covered the FOLLOW THE
 -- BEAMS board at spawn. It sits further right and lower now; pass 31 lowers the other two cards too; cards stay on.
+-- pass 42: reject a NaN or infinite CFrame from the trail math so a bad frame never makes a card vanish.
+local function finiteCFrame(value, fallback)
+	if typeof(value) ~= "CFrame" then
+		return fallback
+	end
+	local p = value.Position
+	local finiteX = p.X == p.X and p.X ~= math.huge and p.X ~= -math.huge
+	local finiteY = p.Y == p.Y and p.Y ~= math.huge and p.Y ~= -math.huge
+	local finiteZ = p.Z == p.Z and p.Z ~= math.huge and p.Z ~= -math.huge
+	if not finiteX or not finiteY or not finiteZ then
+		return fallback
+	end
+	return value
+end
+
 -- pass 39: bring the wider floating cards closer to the camera, still right of the shoulder
 -- pass 40: keep the full 4.0 card size; the lead card clears the FOLLOW THE BEAMS board and the
 -- Lost Meridian portal by moving further right and lower while staying close on z
@@ -699,6 +715,9 @@ local function overlayOpen(): boolean
 	if revealCard == 1 or revealCard == "true" then
 		return true
 	end
+	if revealCard == "1" or revealCard == "True" then
+		return true
+	end
 	local function shown(guiName: string, childName: string): boolean
 		local parent = pg:FindFirstChild(guiName)
 		if not parent then
@@ -711,6 +730,13 @@ local function overlayOpen(): boolean
 		local child = parent:FindFirstChild(childName)
 		return child ~= nil and child:IsA("GuiObject") and child.Visible == true
 	end
+	local function safeShown(guiName: string, childName: string): boolean
+		local ok, value = pcall(shown, guiName, childName)
+		if not ok then
+			return true
+		end
+		return value == true
+	end
 	if shown("VillageReveal", "Card") then
 		return true
 	end
@@ -718,6 +744,9 @@ local function overlayOpen(): boolean
 		return true
 	end
 	if shown("DeepWellGui", "Reveal") then
+		return true
+	end
+	if safeShown("HG_TalkScreen", "HG_TalkBox") then
 		return true
 	end
 	return false
@@ -813,6 +842,7 @@ task.spawn(function()
 			local target = r.CFrame * offsetFor(i)
 			local bob = CFrame.new(0, math.sin(t * 1.5 + i) * 0.12, 0)
 			target = target * bob
+			target = finiteCFrame(target, r.CFrame * offsetFor(1))
 			local now = smoothed[c.slot]
 			if not now then
 				now = target
@@ -820,6 +850,7 @@ task.spawn(function()
 				-- a slow lerp gives the card its lag and its turn as the player runs
 				now = now:Lerp(target, math.clamp(dt * 9, 0, 1))
 			end
+			now = finiteCFrame(now, target)
 			smoothed[c.slot] = now
 			c.part.CFrame = now
 		end

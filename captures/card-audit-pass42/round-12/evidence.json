@@ -1,0 +1,10 @@
+{
+  "round": 12,
+  "title": "openPage hook pcall",
+  "test": "scripts/test/test_card_audit_pass42_round12.py",
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "openPage wraps HG_closePanels and HG_openBag calls in pcall so a bad hook cannot block the collection opening.",
+  "proof": "captures/card-audit-pass42/round-12/checks.log"
+}

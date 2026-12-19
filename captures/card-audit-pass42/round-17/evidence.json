@@ -1,0 +1,10 @@
+{
+  "round": 17,
+  "title": "server push guard",
+  "test": "scripts/test/test_card_audit_pass42_round17.py",
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "Server push rejects nil/bad players, pcalls state lookup and wraps every SetAttribute in pcall.",
+  "proof": "captures/card-audit-pass42/round-17/checks.log"
+}

@@ -1,0 +1,10 @@
+{
+  "round": 3,
+  "title": "rank badge and token geometry",
+  "test": "scripts/test/test_card_audit_pass42_round03.py",
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "Add CardArt.HERO_RANK and CardArt.HERO_TOKEN constants used by draw; rank and token stay inside DATA and never overlap.",
+  "proof": "captures/card-audit-pass42/round-03/checks.log"
+}

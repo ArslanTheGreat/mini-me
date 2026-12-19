@@ -1,0 +1,10 @@
+{
+  "round": 4,
+  "title": "face line shrink-to-fit",
+  "test": "scripts/test/test_card_audit_pass42_round04.py",
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "Add CardArt.fitLineSize; rarity, ability and stats shrink 12 -> 11 -> 10 px before truncation inside 62/108 px rows.",
+  "proof": "captures/card-audit-pass42/round-04/checks.log"
+}
