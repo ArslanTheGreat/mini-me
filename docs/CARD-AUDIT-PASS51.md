@@ -17,7 +17,7 @@ Pass 51 follows card audit pass 50 (`63e930868`, fix/tests `c83031174`) and keep
 - Clean base `63e930868`: `Ran 20 tests in 0.011s` `FAILED (failures=20)` (`captures/card-audit-pass51/fail-first.log`).
 - Focused pass 51 after fix: `Ran 20 tests in 0.010s` `OK` (`captures/card-audit-pass51/focused.log`).
 - Card suite after fix: `Ran 1158 tests in 0.443s` `OK (skipped=34)` (`captures/card-audit-pass51/card-suite.log`).
-- Count mirror: `9329` Python tests (9309 before pass 51 + 20 new).
+- Count mirror: `9329` Python tests before origin merge (9309 before pass 51 + 20 new); `9369` Python tests final on merged tree after origin map pass 49 and pickaxe pass 86 tests.
 - BETA and map copies byte-identical: `CardArt.luau`, `GirlCardsClient.luau`. `GirlCompanions.luau`, `GirlCards.luau`, card art and server files untouched.
 - No tween, gold, new purple, rainbow, glow or halo; BuilderSans only; one `TextScaled = true` in CardArt; stone 186,176,158 and ink 23,19,16 kept; no banned `Color3.fromRGB(186, 146, 84)`; no `UITextSizeConstraint`.
 - `python3 scripts/proof_ledger.py --check`: clean after rows added.
