@@ -5440,3 +5440,23 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 | npc pass 46 | 18 | Fault: DeepWell start looked for Summon only under Portal step, so it stayed dead when buildPortal fell back to the model parent. Fix: start falls back to direct or recursive portal Summon prompt lookup before connecting Triggered. TEST ONLY. | 35565fdc0 | TEST ONLY |
 | npc pass 46 | 19 | Fault: DeepWell girls faced away from the portal after the pinned initial stand. Fix: spawnGirls stands each girl again facing a portalPoint at the portal X/Z on every spawn. TEST ONLY. | 35565fdc0 | TEST ONLY |
 | npc pass 46 | 20 | Fault: DeepWell girl whose stand failed stayed in the spawn folder at the origin on repeat spawns. Fix: spawnGirls records standOk, destroys the model and clears DeepWell.girls[girl.id] when stand fails. TEST ONLY. | 35565fdc0 | TEST ONLY |
+| Card audit pass 47 | 01 | Pass 47 round 01: Refresh after a state push still redraws cards when StateFn fails. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 02 | Pass 47 round 02: Companion face cards listen to the Reveal event and redraw. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 03 | Pass 47 round 03: Meeting a girl updates the collection count and edge stack from fresh state. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 04 | Pass 47 round 04: Detail uses a live row merged from fresh state before drawing. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 05 | Pass 47 round 05: Open detail keeps its open state and scroll position across a refresh. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 06 | Pass 47 round 06: Detail draw and page receive fresh level, met and bond values. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 07 | Pass 47 round 07: A rejected party reply does not replace the previous party state. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 08 | Pass 47 round 08: Floating cards keep their own slot offsets and never fall back to slot 1 over slot 2 or 3. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 09 | Pass 47 round 09: Viewport slot limit is one consistent helper for redraw and every frame at 320, 1280 and 1920. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 10 | Pass 47 round 10: Floating card draw uses live girl data, fresh level and reveal state in the signature. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 11 | Pass 47 round 11: CardArt.liveRow merges fresh state over the roster row and guards bad input. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 12 | Pass 47 round 12: Reveal for a card hidden with B does not error and does not turn floating cards back on. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 13 | Pass 47 round 13: Refreshing state after rejoin or respawn uses a pcall and keeps the last good state. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 14 | Pass 47 round 14: Server snapshot restores the saved met list and party order after rejoin. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 15 | Pass 47 round 15: Respawn clears the old trail positions before redrawing the same party and reapplying B. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 16 | Pass 47 round 16: Saving a party or bond change catches save failures with no red Output. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 17 | Pass 47 round 17: A live refresh keeps the detail panel visible for the same girl. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 18 | Pass 47 round 18: Open detail restores its clamped scroll position after a live redraw. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 19 | Pass 47 round 19: Open detail refresh reads fresh bond and level from live state. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 47 | 20 | Pass 47 round 20: A malformed live state payload cannot break the card redraw with red Output. Tests and proof: 20 tests failed first (failures=18, errors=2) then 20 OK, card suite 1078 OK (skipped 34), proof captures/card-audit-pass47/, doc CARD-AUDIT-PASS47, count mirror 8969 on merged tree. TEST ONLY. | 7ebb2786f | TEST ONLY |

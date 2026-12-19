@@ -1,3 +1,8 @@
+## Card audit pass 47 (repo side, TEST ONLY, 2026-12-19 07:05 CST)
+
+Card audit pass 47 closed on main `4ac420981`; fix/tests commit `7ebb2786f`. 20 fresh TEST ONLY live-session state rounds: meeting a girl updates face, edge, count and detail; party changes re-place cards at 320/1280/1920; bond reveal/level updates face and detail; rejoin/respawn restores saved met and party with B visibility; open detail refreshes stats/bond without closing or losing scroll. Failing first 20 tests then 20 OK; card suite 1078 OK (skipped=34); count mirror 8969 on merged tree; four card pairs byte-identical; 20 card audit pass 47 TEST ONLY ledger rows; proof captures/card-audit-pass47/; doc CARD-AUDIT-PASS47.md.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine untouched; TahaLaptop Studio Play check of pass 47 checklist owed.
+
 ## Card audit pass 46 (repo side, TEST ONLY, 2026-12-19 06:10 CST)
 
 Card audit pass 46 closed on main `39931382c`; fix/tests commit `4aef4c547`. 20 fresh TEST ONLY phone-touch rounds: tap buttons above card art, party edge tap opens detail, close touch pads, modal tap sinks, drag guard, elastic scroll stops, tab hit areas and no overlap at 320-430, canonical art paths and safe fallback, tier and family tabs with filtered count. Failing first 20 tests then 20 OK; card suite 1058 OK (skipped=34); count mirror 8949 on merged tree; BETA/map card pairs byte-identical; 20 card audit pass 46 TEST ONLY ledger rows; proof captures/card-audit-pass46/; doc CARD-AUDIT-PASS46.md.
