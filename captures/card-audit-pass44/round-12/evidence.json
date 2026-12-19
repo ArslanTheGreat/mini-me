@@ -1,0 +1,11 @@
+{
+  "round": 12,
+  "title": "B same-frame visibility apply",
+  "test": "scripts/test/test_card_pass44_round12.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "B toggle calls applyCardVisibility before printing for same-frame hide.",
+  "proof": "captures/card-audit-pass44/round-12/checks.log"
+}

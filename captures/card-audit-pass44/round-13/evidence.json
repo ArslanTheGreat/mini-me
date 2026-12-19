@@ -1,0 +1,11 @@
+{
+  "round": 13,
+  "title": "HG_TalkOpen early normalized helper",
+  "test": "scripts/test/test_card_pass44_round13.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "talkFlagOpen pcalls HG_TalkOpen and normalizes truthy strings before reveal checks.",
+  "proof": "captures/card-audit-pass44/round-13/checks.log"
+}

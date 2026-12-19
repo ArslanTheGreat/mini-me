@@ -1,0 +1,2 @@
+FAIL FIRST on af852372a: Pass 45 round 12: companion cards follow the spawned or respawned root position and facing.
+Result: FAIL on clean HEAD (see proof.md for full suite log)

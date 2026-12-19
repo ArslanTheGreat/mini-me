@@ -1,0 +1,7 @@
+{
+  "round": 20,
+  "test": "scripts/test/test_card_pass45_round20.py",
+  "title": "Pass 45 round 20: closing and reopening works from every tier/family page and clears the selected highlight.",
+  "fail_first_base": "af852372a",
+  "result": "fixed; test passes"
+}

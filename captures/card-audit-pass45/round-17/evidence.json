@@ -1,0 +1,7 @@
+{
+  "round": 17,
+  "test": "scripts/test/test_card_pass45_round17.py",
+  "title": "Pass 45 round 17: collection count reads right with 1, many and all girls met.",
+  "fail_first_base": "af852372a",
+  "result": "fixed; test passes"
+}

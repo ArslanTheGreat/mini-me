@@ -16,6 +16,77 @@ local People = {}
 local tracked: { any } = {}
 local walkerSeq = 0
 
+-- Pass 45 rounds 10 and 11: walkers collide with the floor and world, but not with players or each other.
+local PhysicsService = nil
+pcall(function()
+	PhysicsService = game:GetService("PhysicsService")
+end)
+local WALKER_GROUP = "HGNPCWalker"
+local PLAYER_GROUP = "HGPlayer"
+local groupsReady = false
+local function ensureCollisionGroups()
+	if groupsReady or not PhysicsService then
+		return
+	end
+	pcall(function()
+		PhysicsService:RegisterCollisionGroup(WALKER_GROUP)
+	end)
+	pcall(function()
+		PhysicsService:RegisterCollisionGroup(PLAYER_GROUP)
+	end)
+	pcall(function()
+		PhysicsService:CollisionGroupSetCollidable(WALKER_GROUP, "Default", true)
+	end)
+	pcall(function()
+		PhysicsService:CollisionGroupSetCollidable(WALKER_GROUP, WALKER_GROUP, false)
+	end)
+	pcall(function()
+		PhysicsService:CollisionGroupSetCollidable(WALKER_GROUP, PLAYER_GROUP, false)
+	end)
+	pcall(function()
+		PhysicsService:CollisionGroupSetCollidable(PLAYER_GROUP, "Default", true)
+	end)
+	groupsReady = true
+end
+local function tagPlayerCharacter(character)
+	if not character or not PhysicsService then
+		return
+	end
+	ensureCollisionGroups()
+	local okDesc, desc = pcall(function()
+		return character:GetDescendants()
+	end)
+	if not okDesc or type(desc) ~= "table" then
+		return
+	end
+	for _, d in ipairs(desc) do
+		local okPart, isPart = pcall(function()
+			return d:IsA("BasePart")
+		end)
+		if okPart and isPart then
+			pcall(function()
+				d.CollisionGroup = PLAYER_GROUP
+			end)
+		end
+	end
+end
+pcall(function()
+	ensureCollisionGroups()
+	for _, plr in ipairs(Players:GetPlayers()) do
+		tagPlayerCharacter(plr.Character)
+		plr.CharacterAdded:Connect(function(ch)
+			tagPlayerCharacter(ch)
+		end)
+	end
+end)
+pcall(function()
+	Players.PlayerAdded:Connect(function(plr)
+		plr.CharacterAdded:Connect(function(ch)
+			tagPlayerCharacter(ch)
+		end)
+	end)
+end)
+
 local WAYPOINT_RADIUS = 2.5
 
 local JOINT_NAMES = {
@@ -886,12 +957,32 @@ local function place(model: Model, floorCF: CFrame)
 	params.FilterDescendantsInstances = { model }
 	params.IgnoreWater = true
 	params.RespectCanCollide = true
+	-- Pass 45 round 12: ignore other NPCs so a walker never lands on another walker.
+	pcall(function()
+		local ignore = { model }
+		for _, entry in ipairs(tracked) do
+			if entry.model and entry.model ~= model then
+				table.insert(ignore, entry.model)
+			end
+		end
+		for _, folderName in ipairs({ "TownFolk", "DeepWellGirls" }) do
+			local folder = workspace:FindFirstChild(folderName)
+			if folder then
+				table.insert(ignore, folder)
+			end
+		end
+		params.FilterDescendantsInstances = ignore
+	end)
 	local floorY = fy
 	-- Pass 22 round 08: guard the floor raycast and hit Position read inside pcall.
 	local okFloorHit, useHit, hitY = pcall(function()
 		local hit = workspace:Raycast(Vector3.new(fx, fy + 6, fz), Vector3.new(0, -40, 0), params)
 		if hit and hit.Position and finite(hit.Position.Y) and math.abs(hit.Position.Y - fy) <= 4 then
-			return true, hit.Position.Y
+			-- Pass 45 round 09: reject steep side hits so nobody floats on a wall or prop edge.
+			local normal = hit.Normal
+			if normal == nil or type(normal.Y) ~= "number" or normal.Y >= 0.7 then
+				return true, hit.Position.Y
+			end
 		end
 		return false, nil
 	end)
@@ -1198,6 +1289,26 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 				-- Pass 25 round 10: guard the walker collision write inside pcall.
 				pcall(function()
 					d.CanCollide = false
+				end)
+			end
+		end
+	end)
+	-- Pass 45 round 10: restore leg collision so a walker stands on the floor instead of falling through.
+	-- Pass 45 round 11: put walkers in their own group so they do not block players or each other.
+	pcall(function()
+		ensureCollisionGroups()
+		for _, d in ipairs(model:GetDescendants()) do
+			local okPart, isPart = pcall(function()
+				return d:IsA("BasePart")
+			end)
+			if okPart and isPart then
+				pcall(function()
+					d.CollisionGroup = WALKER_GROUP
+				end)
+				pcall(function()
+					if d.Name == "Left Leg" or d.Name == "Right Leg" then
+						d.CanCollide = true
+					end
 				end)
 			end
 		end
@@ -1686,7 +1797,8 @@ RunService.Heartbeat:Connect(function(dt)
 								entry.nudges = 0
 								if flatUnit then
 									local here = anchor
-									local step = Vector3.new(here.X + flatUnit.X * 4, target.Y + 2.6, here.Z + flatUnit.Z * 4)
+									-- Pass 45 round 13: drop the stuck teleport at floor height, not 2.6 studs above it.
+									local step = Vector3.new(here.X + flatUnit.X * 4, target.Y, here.Z + flatUnit.Z * 4)
 									-- Pass 23 round 16: guard the stuck teleport CFrame write inside pcall.
 									pcall(function()
 										entry.root.CFrame = CFrame.new(step, Vector3.new(target.X, target.Y, target.Z))

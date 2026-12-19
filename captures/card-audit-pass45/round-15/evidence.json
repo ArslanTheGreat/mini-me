@@ -1,0 +1,7 @@
+{
+  "round": 15,
+  "test": "scripts/test/test_card_pass45_round15.py",
+  "title": "Pass 45 round 15: detail card picture sits above the name and stat strip at 320 and 1920.",
+  "fail_first_base": "af852372a",
+  "result": "fixed; test passes"
+}

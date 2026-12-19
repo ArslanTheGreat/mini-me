@@ -85,6 +85,7 @@ python3 scripts/lead.py init  # create the ledger
 python3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run
 # 8789 tests, stdlib only; this gate also runs the suite
 # 8749 tests, stdlib only; this gate also runs the suite
+# 8849 tests, stdlib only; this gate also runs the suite
 # 8364 tests, stdlib only; this gate also runs the suite
 # 8266 tests, stdlib only; this gate also runs the suite
 

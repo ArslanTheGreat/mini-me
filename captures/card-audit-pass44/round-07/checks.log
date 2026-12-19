@@ -1,0 +1,25 @@
+=== FAIL FIRST (HEAD 08ead204c) exit 1 ===
+test_same_card_scroll_guard (scripts.test.test_card_pass44_round07.T.test_same_card_scroll_guard) ... ERROR
+
+======================================================================
+ERROR: test_same_card_scroll_guard (scripts.test.test_card_pass44_round07.T.test_same_card_scroll_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass44-base/scripts/test/test_card_pass44_round07.py", line 14, in test_same_card_scroll_guard
+    start = block.index("if sameGirl then")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)
+
+=== AFTER FIX exit 0 ===
+test_same_card_scroll_guard (scripts.test.test_card_pass44_round07.T.test_same_card_scroll_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+

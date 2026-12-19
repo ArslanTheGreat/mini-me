@@ -1159,6 +1159,7 @@ detailClose.Activated:Connect(function()
 	detail.Visible = false
 	detailGirlId = nil
 end)
+drawPageNow()
 
 detailScroll = Instance.new("ScrollingFrame")
 detailScroll.Name = "Detail scroll"
@@ -1412,6 +1413,18 @@ detailPage.BackgroundTransparency = 1
 detailPage.ZIndex = 38
 detailPage.Parent = detailContent
 
+local function finiteViewport(viewW, viewH)
+	local w = tonumber(viewW) or 320
+	local h = tonumber(viewH) or 480
+	if w ~= w or w < 1 or w == math.huge or w == -math.huge then
+		w = 320
+	end
+	if h ~= h or h < 1 or h == math.huge or h == -math.huge then
+		h = 480
+	end
+	return w, h
+end
+
 local function detailMetrics(viewW, viewH)
 	if type(viewW) ~= "number" or viewW ~= viewW or viewW < 1 or viewW == math.huge then
 		viewW = 320
@@ -1419,6 +1432,7 @@ local function detailMetrics(viewW, viewH)
 	if type(viewH) ~= "number" or viewH ~= viewH or viewH < 1 or viewH == math.huge then
 		viewH = 480
 	end
+	viewW, viewH = finiteViewport(viewW, viewH)
 	local panelW = math.min(DETAIL_MAX_W, math.max(200, viewW - DETAIL_MARGIN * 2))
 	local panelH = math.max(160, math.min(DETAIL_MAX_H, viewH - DETAIL_MARGIN * 2))
 	local innerW = panelW - DETAIL_PAD * 2 - 4
@@ -1433,6 +1447,8 @@ local function detailMetrics(viewW, viewH)
 	local cardX = math.max(0, math.floor((innerW - cardW) / 2))
 	local cardY = DETAIL_PAD
 	return {
+		viewW = viewW,
+		viewH = viewH,
 		panelW = panelW,
 		panelH = panelH,
 		innerW = innerW,
@@ -1495,6 +1511,29 @@ page:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
 	end
 end)
 
+local detailViewportConn = nil
+local detailBoundCamera = nil
+local function bindDetailViewport()
+	local camera = workspace.CurrentCamera
+	if camera == detailBoundCamera then
+		return
+	end
+	detailBoundCamera = camera
+	if detailViewportConn then
+		detailViewportConn:Disconnect()
+		detailViewportConn = nil
+	end
+	if camera then
+		detailViewportConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+			if detail and detail.Visible then
+				layoutDetail()
+			end
+		end)
+	end
+end
+bindDetailViewport()
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindDetailViewport)
+
 openDetail = function(target)
 	local girl = nil
 	if type(target) == "table" then
@@ -1548,10 +1587,17 @@ openDetail = function(target)
 	if not sameGirl then
 		detailScroll.CanvasPosition = Vector2.zero
 	end
+	if sameGirl then
+		local sameY = detailScroll.CanvasPosition.Y
+		if sameY ~= sameY or sameY == math.huge or sameY == -math.huge then
+			detailScroll.CanvasPosition = Vector2.new(0, 0)
+		end
+	end
 	layoutDetail()
 	local bondValue = CardArt.bondFraction(girl.bond)
 	CardArt.draw(detailCard, row, { met = girl.met, bond = bondValue })
 	CardArt.page(detailPage, row, { met = girl.met, bond = bondValue, count = girl.level })
+	drawPageNow()
 end
 
 function drawPageNow()
@@ -1591,6 +1637,7 @@ function drawPageNow()
 		total += 1
 	end
 	countLabel.Text = string.format("%d / %d met", metCount, total)
+	countLabel.Text = CardArt.binderSummary(metCount, total)
 	local leadId = type(state.party) == "table" and state.party[1] or nil
 
 	local order = 0
@@ -1693,10 +1740,13 @@ function drawPageNow()
 			local cellH = math.floor(cellW * CardArt.H / CardArt.W + 0.5)
 			local rows = math.ceil(#group / cols)
 			local gridH = rows * (cellH + HudLayout.CARD_GAP) - HudLayout.CARD_GAP
+			local gridMetrics = CardArt.gridMetrics(#group, gridW, HudLayout.CARD_GAP)
+			cols, cellW, cellH, rows, gridH = gridMetrics.cols, gridMetrics.cellW, gridMetrics.cellH, gridMetrics.rows, gridMetrics.gridH
 			gridFrame.Size = UDim2.new(1, 0, 0, gridH)
 			block.Size = UDim2.new(1, 0, 0, 26 + gridH)
 			local layout = Instance.new("UIGridLayout")
 			layout.CellSize = UDim2.fromOffset(cellW, cellH)
+			layout.CellSize = UDim2.fromOffset(gridMetrics.cellW, gridMetrics.cellH)
 			layout.CellPadding = UDim2.fromOffset(HudLayout.CARD_GAP, HudLayout.CARD_GAP)
 			layout.SortOrder = Enum.SortOrder.LayoutOrder
 			layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
@@ -1960,6 +2010,8 @@ function drawPageNow()
 					mountBracket.ZIndex = 1
 					mountBracket.Parent = mount
 				end
+				local selected = detail and detail.Visible and detailGirlId ~= nil and girl.id == detailGirlId
+				slot:SetAttribute("CardSelected", selected)
 				if leadId ~= nil and girl.id == leadId then
 					mountEdge.Color = Color3.fromRGB(246, 240, 230)
 					mountEdge.Thickness = 2
@@ -1984,6 +2036,33 @@ function drawPageNow()
 					leadFoot.BorderSizePixel = 0
 					leadFoot.ZIndex = 2
 					leadFoot.Parent = mount
+				end
+				if selected then
+					mountEdge.Color = Color3.fromRGB(246, 240, 230)
+					mountEdge.Thickness = 2
+					mountEdge.Transparency = 0.05
+					if not (leadId ~= nil and girl.id == leadId) then
+						local selectedCap = Instance.new("Frame")
+						selectedCap.Name = "Selected cap"
+						selectedCap.AnchorPoint = Vector2.new(0.5, 0)
+						selectedCap.Position = UDim2.new(0.5, 0, 0, 0)
+						selectedCap.Size = UDim2.new(1, -16, 0, 4)
+						selectedCap.BackgroundColor3 = Color3.fromRGB(246, 240, 230)
+						selectedCap.BackgroundTransparency = 0.15
+						selectedCap.BorderSizePixel = 0
+						selectedCap.ZIndex = 2
+						selectedCap.Parent = mount
+						local selectedFoot = Instance.new("Frame")
+						selectedFoot.Name = "Selected foot"
+						selectedFoot.AnchorPoint = Vector2.new(0.5, 1)
+						selectedFoot.Position = UDim2.new(0.5, 0, 1, 0)
+						selectedFoot.Size = UDim2.new(1, -16, 0, 4)
+						selectedFoot.BackgroundColor3 = Color3.fromRGB(246, 240, 230)
+						selectedFoot.BackgroundTransparency = 0.2
+						selectedFoot.BorderSizePixel = 0
+						selectedFoot.ZIndex = 2
+						selectedFoot.Parent = mount
+					end
 				end
 				local inner = Instance.new("Frame")
 				inner.Size = UDim2.fromScale(1, 1)
@@ -2907,6 +2986,12 @@ function refreshAllNow()
 end
 
 -- Pass 90: the CARDS button is gone. C still opens the page, and the bag has a CARDS slot that calls this.
+local function resetCollectionScroll()
+	if scroll and scroll.CanvasPosition.Y ~= 0 then
+		scroll.CanvasPosition = Vector2.new(0, 0)
+	end
+end
+
 closePage = function()
 	page.Visible = false
 	if detail then
@@ -2917,6 +3002,7 @@ closePage = function()
 	if detailPage then detailPage:ClearAllChildren() end
 	if detailScroll then detailScroll.CanvasPosition = Vector2.zero end
 	if scroll then scroll.CanvasPosition = Vector2.zero end
+	resetCollectionScroll()
 	pcall(function()
 		if playerGui:GetAttribute("EdgeMenu") == "CARDS" then
 			playerGui:SetAttribute("EdgeMenu", nil)
@@ -2937,6 +3023,12 @@ local function openPage()
 	layoutFilters()
 	drawPageNow()
 end
+local function reflowVisibleDetail()
+	if page.Visible and detail and detail.Visible then
+		layoutDetail()
+	end
+end
+
 local function togglePage(on)
 	local show = if type(on) == "boolean" then on else not page.Visible
 	if show then
@@ -2946,6 +3038,7 @@ local function togglePage(on)
 			if detail and detail.Visible then
 				layoutDetail()
 			end
+			reflowVisibleDetail()
 		else
 			openPage()
 		end
@@ -2995,6 +3088,11 @@ UserInputService.InputBegan:Connect(function(input, processed)
 			end
 			refreshAllNow()
 		end
+	end
+	if input.KeyCode == Enum.KeyCode.Escape then
+		task.defer(function()
+			drawPageNow()
+		end)
 	end
 end)
 

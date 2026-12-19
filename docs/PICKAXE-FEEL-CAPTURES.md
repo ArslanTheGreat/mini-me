@@ -3,7 +3,11 @@
 This pointer lists where the pickaxe feel proof frames and notes live. No `PLAY FRAME` proof exists
 for this lane: all frames are source SVG mockups, 0 live Studio Play frames here. No save, no publish.
 
-- **Pass 75 (current, 2026-12-19):** `captures/pickaxe-feel-pass75/` - 16 frames under `frames/`
+- **Pass 76 (current, 2026-12-19):** `captures/pickaxe-feel-pass76/` - 24 frames under `frames/`
+  with `frame.svg` and `note.md` each (20 rounds plus blend-extremes, head-clearance-exact,
+  cancel-handback, rapid-swing), `NOTES.md`, `LOOK-CHECK.md`, `logs/`. Pass doc:
+  `docs/PICKAXE-FEEL-PASS76.md`.
+- **Pass 75 (2026-12-19):** `captures/pickaxe-feel-pass75/` - 16 frames under `frames/`
   with `frame.svg` and `note.md` each (blend states, head clearance, slash 3 angles, stronger
   impact, plus `r01`..`r12`), `NOTES.md`, `LOOK-CHECK.md`, `look-check.svg`, `logs/`,
   `make_frames.py`, `update_docs.py`. Pass doc: `docs/PICKAXE-FEEL-PASS75.md`.
@@ -16,7 +20,7 @@ for this lane: all frames are source SVG mockups, 0 live Studio Play frames here
   angles, slash 3 angles, stronger impact, body/camera carry bounds, `r01`..`r12`).
 - **Earlier passes (72, 70, ...):** `captures/pickaxe-feel-pass72/`, `captures/pickaxe-feel-pass70/`
   and earlier per-pass folders in the same pattern.
-- Live Play look for pass 73, pass 74 and pass 75 is owed on TahaLaptop; guardian push into BETA Studio Edit
+- Live Play look for pass 73, pass 74, pass 75 and pass 76 is owed on TahaLaptop; guardian push into BETA Studio Edit
   is owed (byte-verify, no save, no publish).
 
 ---

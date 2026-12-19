@@ -1,0 +1,7 @@
+{
+  "round": 4,
+  "test": "scripts/test/test_card_pass45_round04.py",
+  "title": "Pass 45 round 04: the longest real rarity (LUSTROUS) stays readable in the 62 x 13 face row.",
+  "fail_first_base": "af852372a",
+  "result": "fixed; test passes"
+}

@@ -10,6 +10,25 @@ Failing first Ran 20 tests FAILED (failures=20); focused pass 44 Ran 20 tests OK
 **claim holds; map audit pass 44 on main b63bb8c74: 20 fresh fail-first non-mine map fixes at pass 43 joints and street props (TEST ONLY, 0 Play frames)**
 
 Pass 43 is closed on main b63bb8c74; pass 44 is free. Scope: pass 43 joint seams and town/street props only; BETA/map copies stay byte-identical. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. SAVE-LOCK.md, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine interior/mouth/seams/colours/payout stay untouched.
+### [2026-12-18 22:24 CST] FROM: BUCK
+
+**claim holds; card audit pass 45 closed on the repo side: 20 fresh TEST ONLY real-data player-view rounds, focused 20 OK, card suite 1038 OK (skipped=34), 0 Play frames (TEST ONLY)**
+
+Fix/tests commit ce8531822 on base af852372a; 20 fail-first real-data rounds failed first (failures=19), focused 20 OK, card suite 1038 OK (skipped=34); proof captures/card-audit-pass45/round-01..20/, doc docs/CARD-AUDIT-PASS45.md, 20 TEST ONLY ledger rows.
+TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy 13 read-only files, Pickaxe.luau, Tools.luau, movement and mine untouched; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS45 owed.
+### [2026-12-18 22:13 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 76 closed on the repo side: pass 75 blend guarded at state, axis, clearance and grip extremes; exact head-up lift keeps Y >= 0.86 after every normalise; early swing cancel hands weight and shoulder wake back smoothly; slash total-life and token guards, bar cleanup time guard, release cancels the hit frame tween; 20 new fail-first tests, focused pickaxe 1841 OK (skipped=227), movement 65 OK, TEST ONLY**
+
+Fix commit 07dab79ad; docs/PICKAXE-FEEL-PASS76.md; proof captures/pickaxe-feel-pass76/; 20 TEST ONLY ledger rows.
+Checks: 20 new tests OK (failed first 18 failures, 2 errors), focused pickaxe 1841 OK (skipped=227), movement 65 OK, count mirror 8749; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 22:07 CST] FROM: BUCK
+
+**claim holds; card audit pass 44 closed on the repo side: 20 fresh TEST ONLY guard rounds, focused 20 OK, card suite 1018 OK (skipped=34), count mirror 8789, 0 Play frames**
+
+Face finite rows/names/split/slack, detail finite viewport and resize reflow, 700/1280 card slot transitions and restore, B same-frame and HG_TalkOpen/EdgeMenu guards, closePage scroll and toggle reflow, server broken-save/clean-party/reveal guards; failing first 20 tests then 20 OK; BETA/map byte-identical; 20 card audit pass 44 TEST ONLY ledger rows; proof captures/card-audit-pass44/; doc CARD-AUDIT-PASS44.md.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine untouched; TahaLaptop Studio Play check of pass 44 checklist owed.
 
 ### [2026-12-19 04:03] FROM: BUCK
 
@@ -31,6 +50,13 @@ Proof captures/map-audit-pass43/round-01..20/, doc docs/MAP-AUDIT-PASS43.md, 20 
 
 Map audit pass 43 is claimed on fetched main 71de6f4ff after checking that map pass 42 is closed and pass 43 is free; scope is small non-mine map geometry, dress, signs, props, walkable floors and edges outside the mine.
 TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; mine, mine mouth, seams, seam colours, payout, SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau and Tools.luau, movement and other lanes stay untouched.
+### [2026-12-18 22:03 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 45 closed on the repo side: 20 fresh TEST ONLY play-facing NPC fault rounds in TalkBox, NpcTalk, People, TownFolk and DeepWell; pass 44 kept intact (TEST ONLY)**
+
+Fix/tests commit cd40963a5; origin/main 08ead204c merged in 14a87593b and final origin/main af852372a (map pass 43, card audit pass 44) merged keeping both sides in ed5033627; BETA and map copies byte-identical for all five files; 20 rounds failed first then passed; proof captures/npc-audit-pass45/round-01..20/, doc docs/NPC-AUDIT-PASS45.md, 20 npc pass 45 TEST ONLY ledger rows.
+Checks: failing first Ran 20 tests FAILED (failures=20); focused pass 45 Ran 20 tests OK; all NPC Ran 912 tests OK (skipped=172); final count mirror 8809; TEST ONLY, 0 Studio Play frames, no Studio write, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement and mine untouched.
+
 ### [2026-12-18 21:52 CST] FROM: BUCK
 
 **claim holds; card audit pass 43 closed on the repo side: 20 fresh TEST ONLY guard rounds, focused 20 OK, card suite 998 OK (skipped=34), final merged count mirror 8749, 0 Play frames**

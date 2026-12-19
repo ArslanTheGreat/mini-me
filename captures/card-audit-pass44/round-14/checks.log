@@ -1,0 +1,24 @@
+=== FAIL FIRST (HEAD 08ead204c) exit 1 ===
+test_edge_attribute_pcall (scripts.test.test_card_pass44_round14.T.test_edge_attribute_pcall) ... FAIL
+
+======================================================================
+FAIL: test_edge_attribute_pcall (scripts.test.test_card_pass44_round14.T.test_edge_attribute_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass44-base/scripts/test/test_card_pass44_round14.py", line 22, in test_edge_attribute_pcall
+    self.assertIn(guard, block)
+AssertionError: 'local attrOk, attrEdge = pcall(function()\n\t\treturn pg:GetAttribute("EdgeMenu")\n\tend)\n\tif not attrOk then\n\t\treturn true\n\tend' not found in 'local function overlayOpen(): boolean\n\tlocal pg = player:FindFirstChild("PlayerGui")\n\tif not pg then\n\t\treturn true\n\tend\n\tlocal edge = pg:GetAttribute("EdgeMenu")\n\tif type(edge) == "string" and string.find(edge, "%S") then\n\t\treturn true\n\tend\n\tif edge == true or (type(edge) == "number" and edge == edge and edge ~= 0) then\n\t\treturn true\n\tend\n\tif pg:GetAttribute("HG_RevealCardOpen") == true then\n\t\treturn true\n\tend\n\tlocal revealCard = pg:GetAttribute("HG_RevealCardOpen")\n\tif revealCard == 1 or revealCard == "true" then\n\t\treturn true\n\tend\n\tif revealCard == "1" or revealCard == "True" then\n\t\treturn true\n\tend\n\tlocal function safeReveal(guiName: string, childName: string): boolean\n\t\tlocal ok, value = pcall(function()\n\t\t\tlocal parent = pg:FindFirstChild(guiName)\n\t\t\tif not parent then\n\t\t\t\treturn false\n\t\t\tend\n\t\t\tlocal parentOk = (parent:IsA("ScreenGui") and parent.Enabled ~= false) or (parent:IsA("GuiObject") and parent.Visible == true)\n\t\t\tif not parentOk then\n\t\t\t\treturn false\n\t\t\tend\n\t\t\tlocal child = parent:FindFirstChild(childName)\n\t\t\treturn child ~= nil and child:IsA("GuiObject") and child.Visible == true\n\t\tend)\n\t\tif not ok then\n\t\t\treturn true\n\t\tend\n\t\treturn value == true\n\tend\n\tlocal function shown(guiName: string, childName: string): boolean\n\t\tlocal parent = pg:FindFirstChild(guiName)\n\t\tif not parent then\n\t\t\treturn false\n\t\tend\n\t\tlocal parentOk = (parent:IsA("ScreenGui") and parent.Enabled ~= false) or (parent:IsA("GuiObject") and parent.Visible == true)\n\t\tif not parentOk then\n\t\t\treturn false\n\t\tend\n\t\tlocal child = parent:FindFirstChild(childName)\n\t\treturn child ~= nil and child:IsA("GuiObject") and child.Visible == true\n\tend\n\tlocal function safeShown(guiName: string, childName: string): boolean\n\t\tlocal ok, value = pcall(shown, guiName, childName)\n\t\tif not ok then\n\t\t\treturn true\n\t\tend\n\t\treturn value == true\n\tend\n\tif safeReveal("VillageReveal", "Card") or safeReveal("GirlCards", "Reveal") or safeReveal("DeepWellGui", "Reveal") then\n\t\treturn true\n\tend\n\tif shown("VillageReveal", "Card") then\n\t\treturn true\n\tend\n\tif shown("GirlCards", "Reveal") then\n\t\treturn true\n\tend\n\tif shown("DeepWellGui", "Reveal") then\n\t\treturn true\n\tend\n\tif safeShown("HG_TalkScreen", "HG_TalkBox") then\n\t\treturn true\n\tend\n\tlocal talkOpen = nil\n\tlocal talkOk = pcall(function()\n\t\ttalkOpen = pg:GetAttribute("HG_TalkOpen")\n\tend)\n\tif not talkOk then\n\t\treturn true\n\tend\n\tif talkOpen == true or talkOpen == 1 or talkOpen == "true" or talkOpen == "1" or talkOpen == "True" then\n\t\treturn true\n\tend\n\treturn false\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+=== AFTER FIX exit 0 ===
+test_edge_attribute_pcall (scripts.test.test_card_pass44_round14.T.test_edge_attribute_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+

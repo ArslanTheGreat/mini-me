@@ -1,0 +1,7 @@
+{
+  "round": 18,
+  "test": "scripts/test/test_card_pass45_round18.py",
+  "title": "Pass 45 round 18: grid cells fit their real text at 320, 1280 and 1920 for 1, many and all girls.",
+  "fail_first_base": "af852372a",
+  "result": "fixed; test passes"
+}

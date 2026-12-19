@@ -1,0 +1,7 @@
+{
+  "round": 16,
+  "test": "scripts/test/test_card_pass45_round16.py",
+  "title": "Pass 45 round 16: companion phone and wide cards stay clear of the top HUD and bottom bar.",
+  "fail_first_base": "af852372a",
+  "result": "fixed; test passes"
+}

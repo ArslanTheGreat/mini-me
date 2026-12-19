@@ -644,6 +644,8 @@ local OFFSETS = {
 	[3] = CFrame.new(15.2, -1.7, 5.6),
 }
 
+local PHONE_OFFSET_X = 13 / 5
+
 local function offsetFor(index)
 	local i = tonumber(index)
 	if not i or i ~= i or i == math.huge or i == -math.huge then
@@ -651,6 +653,31 @@ local function offsetFor(index)
 	end
 	i = math.max(1, math.min(MAX_CARDS, math.floor(i)))
 	return OFFSETS[i] or OFFSETS[1]
+end
+
+local function companionSlotCFrame(rootPart, index)
+	if typeof(rootPart) ~= "Instance" then
+		return nil
+	end
+	local cf = rootPart.CFrame
+	if typeof(cf) ~= "CFrame" then
+		return nil
+	end
+	local target = cf * offsetFor(index)
+	target = finiteCFrame(target, cf * offsetFor(1))
+	return finiteCFrame(target, nil)
+end
+
+local function viewportOffset(index, viewW)
+	local w = tonumber(viewW) or 1280
+	if w ~= w or w < 1 or w == math.huge then
+		w = 1280
+	end
+	local i = math.max(1, math.min(MAX_CARDS, math.floor(tonumber(index) or 1)))
+	if w < 430 and i == 1 then
+		return CFrame.new(PHONE_OFFSET_X, -1.7, 5.8)
+	end
+	return offsetFor(i)
 end
 
 local function cardViewportLimit(): number
@@ -663,6 +690,24 @@ local function cardViewportLimit(): number
 		return 1
 	end
 	if w < 1100 then
+		return 2
+	end
+	return MAX_CARDS
+end
+
+local function cardViewportSlots(viewW): number
+	local w = tonumber(viewW)
+	if w == nil then
+		local camera = workspace.CurrentCamera
+		w = (camera and camera.ViewportSize and tonumber(camera.ViewportSize.X)) or 1280
+	end
+	if w ~= w or w < 1 or w == math.huge or w == -math.huge then
+		w = 1280
+	end
+	if w < 700 then
+		return 1
+	end
+	if w < 1280 then
 		return 2
 	end
 	return MAX_CARDS
@@ -716,6 +761,12 @@ local function overlayOpen(): boolean
 	if not pg then
 		return true
 	end
+	local attrOk, attrEdge = pcall(function()
+		return pg:GetAttribute("EdgeMenu")
+	end)
+	if not attrOk then
+		return true
+	end
 	local edge = pg:GetAttribute("EdgeMenu")
 	if type(edge) == "string" and string.find(edge, "%S") then
 		return true
@@ -731,6 +782,25 @@ local function overlayOpen(): boolean
 		return true
 	end
 	if revealCard == "1" or revealCard == "True" then
+		return true
+	end
+	local function talkFlagOpen(): boolean
+		local ok, value = pcall(function()
+			return pg:GetAttribute("HG_TalkOpen")
+		end)
+		if not ok then
+			return true
+		end
+		if value == true or value == 1 then
+			return true
+		end
+		if type(value) == "string" then
+			local low = string.lower(string.match(value, "^%s*(.-)%s*$") or "")
+			return low == "true" or low == "1"
+		end
+		return false
+	end
+	if talkFlagOpen() then
 		return true
 	end
 	local function safeReveal(guiName: string, childName: string): boolean
@@ -795,7 +865,23 @@ local function overlayOpen(): boolean
 	if talkOpen == true or talkOpen == 1 or talkOpen == "true" or talkOpen == "1" or talkOpen == "True" then
 		return true
 	end
+	if talkFlagOpen() then
+		return true
+	end
 	return false
+end
+
+local function cardsVisible()
+	return cardsOn and not overlayOpen()
+end
+
+local function applyCardVisibility()
+	local show = cardsOn and not overlayOpen()
+	show = show and cardsVisible()
+	local limit = cardViewportSlots()
+	for i, c in ipairs(cards) do
+		c.gui.Enabled = show and i <= limit
+	end
 end
 
 -- ---------------------------------------------------------------- refresh
@@ -808,12 +894,14 @@ local function redraw()
 	end
 	refreshCardArt()
 	local show = cardsOn and not overlayOpen()
+	show = show and cardsVisible()
 	for i, c in ipairs(cards) do
 		c.gui.Enabled = show
 		if i > cardViewportLimit() then
 			c.gui.Enabled = false
 		end
 	end
+	applyCardVisibility()
 end
 
 local function refresh()
@@ -839,12 +927,14 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		end
 		cardsOn = not cardsOn
 		local show = cardsOn and not overlayOpen()
+		show = show and cardsVisible()
 		for i, c in ipairs(cards) do
 			c.gui.Enabled = show
 			if i > cardViewportLimit() then
 				c.gui.Enabled = false
 			end
 		end
+		applyCardVisibility()
 		print(string.format("[Companions] floating cards %s", cardsOn and "on" or "off"))
 	end
 end)
@@ -861,6 +951,7 @@ end)
 player.CharacterAdded:Connect(function()
 	task.wait(0.6)
 	refresh()
+	applyCardVisibility()
 end)
 
 -- ---------------------------------------------------------------- the trail
@@ -870,11 +961,20 @@ task.spawn(function()
 	local t0 = os.clock()
 	RunService.RenderStepped:Connect(function(dt)
 		local show = cardsOn and not overlayOpen()
+		show = show and cardsVisible()
 		for i, c in ipairs(cards) do
 			if c.gui.Enabled ~= show then
 				c.gui.Enabled = show
 			end
 			if i > cardViewportLimit() then
+				c.gui.Enabled = false
+			end
+		end
+		local slotLimit = cardViewportSlots()
+		for i, c in ipairs(cards) do
+			if i <= slotLimit and show and not c.gui.Enabled then
+				c.gui.Enabled = true
+			elseif i > slotLimit and c.gui.Enabled then
 				c.gui.Enabled = false
 			end
 		end
@@ -898,9 +998,13 @@ task.spawn(function()
 		end
 		for i, c in ipairs(cards) do
 			local target = r.CFrame * offsetFor(i)
+			local camera = workspace.CurrentCamera
+			target = r.CFrame * viewportOffset(i, camera and camera.ViewportSize.X or 1280)
 			local bob = CFrame.new(0, math.sin(t * 1.5 + i) * 0.12, 0)
 			target = target * bob
+			target = companionSlotCFrame(r, i) or target
 			target = finiteCFrame(target, r.CFrame * offsetFor(1))
+			target = companionSlotCFrame(r, 1) or target
 			local now = smoothed[c.slot]
 			if not now then
 				now = target
