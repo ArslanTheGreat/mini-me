@@ -1,0 +1,25 @@
+{
+  "round": 20,
+  "pass": 44,
+  "label": "map pass 44",
+  "module": "RusticLook",
+  "function": "lantern string posts",
+  "fault": "With the call passing y = streetY + 4, posts centred at y + 2.4 and 7.2 tall had bottoms 2.8 studs above the street.",
+  "fix": "Centre the posts at y + 1.0 with height 10 so their bottoms sit at y - 4 = streetY and their tops at y + 6 still reach the string.",
+  "guard": "part(\"String post\", CFrame.new(x1, y + 1.0, z), Vector3.new(0.4, 10, 0.4)",
+  "test": "scripts.test.test_map_pass44_round20",
+  "test_file": "scripts/test/test_map_pass44_round20.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 44 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "7f5b6634b",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass44/round-20/report.md"
+}

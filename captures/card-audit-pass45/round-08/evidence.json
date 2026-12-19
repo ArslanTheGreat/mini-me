@@ -1,0 +1,7 @@
+{
+  "round": 8,
+  "test": "scripts/test/test_card_pass45_round08.py",
+  "title": "Pass 45 round 08: detail page keeps picture top, name, description and stats in player order at 320 and 1920.",
+  "fail_first_base": "af852372a",
+  "result": "fixed; test passes"
+}

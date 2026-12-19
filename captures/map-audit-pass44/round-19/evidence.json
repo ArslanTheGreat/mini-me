@@ -1,0 +1,25 @@
+{
+  "round": 19,
+  "pass": 44,
+  "label": "map pass 44",
+  "module": "RusticLook",
+  "function": "rope bridge deck and slats",
+  "fault": "The bridge deck top was at +0.25, 0.20 below the terrace top at +0.45, and the slat top was at +0.39.",
+  "fix": "Raise the bridge deck by 0.2 so its top meets the terrace top, and raise the slats to local y 0.52 so their bottoms sit on the deck top.",
+  "guard": "part(\"Bridge deck\", cf * CFrame.new(0, 0.2, 0), deckSize",
+  "test": "scripts.test.test_map_pass44_round19",
+  "test_file": "scripts/test/test_map_pass44_round19.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 44 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "7f5b6634b",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass44/round-19/report.md"
+}

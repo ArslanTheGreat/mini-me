@@ -1,0 +1,7 @@
+{
+  "round": 1,
+  "test": "scripts/test/test_card_pass45_round01.py",
+  "title": "Pass 45 round 01: face ability shows a real, readable short label for the longest ability.",
+  "fail_first_base": "af852372a",
+  "result": "fixed; test passes"
+}

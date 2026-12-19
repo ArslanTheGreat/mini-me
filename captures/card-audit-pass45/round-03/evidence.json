@@ -1,0 +1,7 @@
+{
+  "round": 3,
+  "test": "scripts/test/test_card_pass45_round03.py",
+  "title": "Pass 45 round 03: the widest real stat line (level 999, bond 100%) fits the face stat row.",
+  "fail_first_base": "af852372a",
+  "result": "fixed; test passes"
+}

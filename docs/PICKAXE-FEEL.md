@@ -822,7 +822,7 @@ Pass 77 tightens the feel the owner judges in Studio Play. Full pass doc: `docs/
 - Arcs: swing and arc keys must match; `arcSide` and `tiltDeg` follow the sweep sign; lead and tail clamp inside `radius * 1.05` of the centre; `startFade` guards destroyed arcs and pcall play; a reused slot hides old arcs at once.
 - Impact: break frame hold 1.15 and ore bar hold 1.12 strengthen those cues; bar cleanup uses the full boosted bar plus pad.
 - Carry: clear blend, head-up and idle-rest flags on detach; spawn and respawn re-attach a pickaxe already in hand via `attachInCharacter` in pcall; mid-jump attach seeds air and wasAir from the Humanoid state; fresh cancel fields; detach and cancel clear `returnHold`; a rapid click frame wins over a stale done flag.
-- 20 new fail-first tests (failed first 18 failures and 2 errors; after fix 20 OK); focused pickaxe 1861 OK (skipped=227); movement 65 OK; count mirror 8849. Proof `captures/pickaxe-feel-pass77/`. `PickaxeJuice.luau` untouched. Tier silhouette, flat Slate contrast and thin edge stay open owner calls.
+- 20 new fail-first tests (failed first 18 failures and 2 errors; after fix 20 OK); focused pickaxe 1861 OK (skipped=227); movement 65 OK; count mirror 8849 (final merged tree 8889). Proof `captures/pickaxe-feel-pass77/`. `PickaxeJuice.luau` untouched. Tier silhouette, flat Slate contrast and thin edge stay open owner calls.
 
 ## Pass 76 guards on the carry blend and cancel handback (19 Dec 2026)
 

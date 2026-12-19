@@ -1,0 +1,2 @@
+FAIL FIRST on af852372a: Pass 45 round 17: collection count reads right with 1, many and all girls met.
+Result: FAIL on clean HEAD (see proof.md for full suite log)

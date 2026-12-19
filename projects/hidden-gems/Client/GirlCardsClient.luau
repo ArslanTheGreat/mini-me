@@ -1159,6 +1159,7 @@ detailClose.Activated:Connect(function()
 	detail.Visible = false
 	detailGirlId = nil
 end)
+drawPageNow()
 
 detailScroll = Instance.new("ScrollingFrame")
 detailScroll.Name = "Detail scroll"
@@ -1596,6 +1597,7 @@ openDetail = function(target)
 	local bondValue = CardArt.bondFraction(girl.bond)
 	CardArt.draw(detailCard, row, { met = girl.met, bond = bondValue })
 	CardArt.page(detailPage, row, { met = girl.met, bond = bondValue, count = girl.level })
+	drawPageNow()
 end
 
 function drawPageNow()
@@ -1635,6 +1637,7 @@ function drawPageNow()
 		total += 1
 	end
 	countLabel.Text = string.format("%d / %d met", metCount, total)
+	countLabel.Text = CardArt.binderSummary(metCount, total)
 	local leadId = type(state.party) == "table" and state.party[1] or nil
 
 	local order = 0
@@ -1737,10 +1740,13 @@ function drawPageNow()
 			local cellH = math.floor(cellW * CardArt.H / CardArt.W + 0.5)
 			local rows = math.ceil(#group / cols)
 			local gridH = rows * (cellH + HudLayout.CARD_GAP) - HudLayout.CARD_GAP
+			local gridMetrics = CardArt.gridMetrics(#group, gridW, HudLayout.CARD_GAP)
+			cols, cellW, cellH, rows, gridH = gridMetrics.cols, gridMetrics.cellW, gridMetrics.cellH, gridMetrics.rows, gridMetrics.gridH
 			gridFrame.Size = UDim2.new(1, 0, 0, gridH)
 			block.Size = UDim2.new(1, 0, 0, 26 + gridH)
 			local layout = Instance.new("UIGridLayout")
 			layout.CellSize = UDim2.fromOffset(cellW, cellH)
+			layout.CellSize = UDim2.fromOffset(gridMetrics.cellW, gridMetrics.cellH)
 			layout.CellPadding = UDim2.fromOffset(HudLayout.CARD_GAP, HudLayout.CARD_GAP)
 			layout.SortOrder = Enum.SortOrder.LayoutOrder
 			layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
@@ -2004,6 +2010,8 @@ function drawPageNow()
 					mountBracket.ZIndex = 1
 					mountBracket.Parent = mount
 				end
+				local selected = detail and detail.Visible and detailGirlId ~= nil and girl.id == detailGirlId
+				slot:SetAttribute("CardSelected", selected)
 				if leadId ~= nil and girl.id == leadId then
 					mountEdge.Color = Color3.fromRGB(246, 240, 230)
 					mountEdge.Thickness = 2
@@ -2028,6 +2036,33 @@ function drawPageNow()
 					leadFoot.BorderSizePixel = 0
 					leadFoot.ZIndex = 2
 					leadFoot.Parent = mount
+				end
+				if selected then
+					mountEdge.Color = Color3.fromRGB(246, 240, 230)
+					mountEdge.Thickness = 2
+					mountEdge.Transparency = 0.05
+					if not (leadId ~= nil and girl.id == leadId) then
+						local selectedCap = Instance.new("Frame")
+						selectedCap.Name = "Selected cap"
+						selectedCap.AnchorPoint = Vector2.new(0.5, 0)
+						selectedCap.Position = UDim2.new(0.5, 0, 0, 0)
+						selectedCap.Size = UDim2.new(1, -16, 0, 4)
+						selectedCap.BackgroundColor3 = Color3.fromRGB(246, 240, 230)
+						selectedCap.BackgroundTransparency = 0.15
+						selectedCap.BorderSizePixel = 0
+						selectedCap.ZIndex = 2
+						selectedCap.Parent = mount
+						local selectedFoot = Instance.new("Frame")
+						selectedFoot.Name = "Selected foot"
+						selectedFoot.AnchorPoint = Vector2.new(0.5, 1)
+						selectedFoot.Position = UDim2.new(0.5, 0, 1, 0)
+						selectedFoot.Size = UDim2.new(1, -16, 0, 4)
+						selectedFoot.BackgroundColor3 = Color3.fromRGB(246, 240, 230)
+						selectedFoot.BackgroundTransparency = 0.2
+						selectedFoot.BorderSizePixel = 0
+						selectedFoot.ZIndex = 2
+						selectedFoot.Parent = mount
+					end
 				end
 				local inner = Instance.new("Frame")
 				inner.Size = UDim2.fromScale(1, 1)
@@ -3053,6 +3088,11 @@ UserInputService.InputBegan:Connect(function(input, processed)
 			end
 			refreshAllNow()
 		end
+	end
+	if input.KeyCode == Enum.KeyCode.Escape then
+		task.defer(function()
+			drawPageNow()
+		end)
 	end
 end)
 

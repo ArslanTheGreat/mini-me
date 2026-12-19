@@ -1,0 +1,7 @@
+{
+  "round": 5,
+  "test": "scripts/test/test_card_pass45_round05.py",
+  "title": "Pass 45 round 05: face picture sits above the name and ability/stat block with real worst fields.",
+  "fail_first_base": "af852372a",
+  "result": "fixed; test passes"
+}

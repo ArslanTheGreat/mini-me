@@ -1,0 +1,7 @@
+{
+  "round": 7,
+  "test": "scripts/test/test_card_pass45_round07.py",
+  "title": "Pass 45 round 07: the real longest ability wraps inside the detail page at 320 and 1920 widths.",
+  "fail_first_base": "af852372a",
+  "result": "fixed; test passes"
+}
