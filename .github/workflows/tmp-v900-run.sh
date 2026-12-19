@@ -6,8 +6,7 @@ parts = []
 for i in range(4):
     t = Path(f'.github/workflows/tmp-v900-{i}').read_text()
     parts.append(t.split('\n', 1)[1])
-dup = 'd5+7z93n7nP3ufvcfe4+d5+7z93n7nP3ufvcfe4'
-parts[3] = parts[3].replace(dup, 'd5+7z93n7nP3ufvcfe4')
+parts[3] = parts[3][:5199] + parts[3][5219:]
 Path('/tmp/v900.b64').write_text(''.join(parts))
 PY
 mkdir -p /tmp/v900
