@@ -1,0 +1,7 @@
+{
+  "round": 1,
+  "test": "scripts/test/test_card_pass46_round01.py",
+  "title": "Pass 46 round 01: a tapped collection card button sits above the card art and opens detail.",
+  "fail_first_base": "39931382c",
+  "result": "fixed; test passes"
+}

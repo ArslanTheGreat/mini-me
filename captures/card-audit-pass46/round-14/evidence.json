@@ -1,0 +1,7 @@
+{
+  "round": 14,
+  "test": "scripts/test/test_card_pass46_round14.py",
+  "title": "Pass 46 round 14: a missing or wrong-case art path falls back to the drawn plate with no error.",
+  "fail_first_base": "39931382c",
+  "result": "fixed; test passes"
+}

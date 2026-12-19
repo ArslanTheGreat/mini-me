@@ -1,0 +1,2 @@
+FAIL FIRST on 39931382c: Pass 46 round 18: the met count follows the active tier and family filter.
+Result: FAIL on clean HEAD (see fail-first.log)

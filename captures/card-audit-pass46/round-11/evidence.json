@@ -1,0 +1,7 @@
+{
+  "round": 11,
+  "test": "scripts/test/test_card_pass46_round11.py",
+  "title": "Pass 46 round 11: all family and tier tabs keep 44 px height and readable labels at 320-430 px.",
+  "fail_first_base": "39931382c",
+  "result": "fixed; test passes"
+}

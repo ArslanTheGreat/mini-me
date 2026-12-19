@@ -1,0 +1,2 @@
+FAIL FIRST on 39931382c: Pass 46 round 19: tier and family tab selection stays readable and survives close/reopen.
+Result: FAIL on clean HEAD (see fail-first.log)

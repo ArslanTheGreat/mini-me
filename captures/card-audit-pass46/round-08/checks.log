@@ -1,0 +1,2 @@
+FAIL FIRST on 39931382c: Pass 46 round 08: detail scroll flings stop at the top and bottom with no elastic overscroll.
+Result: FAIL on clean HEAD (see fail-first.log)

@@ -1,0 +1,7 @@
+{
+  "round": 4,
+  "test": "scripts/test/test_card_pass46_round04.py",
+  "title": "Pass 46 round 04: visible card layers sink taps so they do not reach the world or board behind.",
+  "fail_first_base": "39931382c",
+  "result": "fixed; test passes"
+}
