@@ -625,6 +625,10 @@ local state = {
 	nextSlash = 0,
 	swingSlashDone = false,
 	lastComboPhase = nil,
+	-- Pickaxe feel pass 81: swing timing memory for frame drops, late clicks and hit look alignment.
+	lastSwingWall = nil,
+	impactFrame = nil,
+	slashFrame = nil,
 	impactToken = 0,
 	impactBreaking = false,
 	impactOreHit = false,
@@ -968,6 +972,10 @@ local function clearLook()
 	-- Pickaxe feel pass 78: a look reset also forgets the last swing frame so the next swing starts clean.
 	state.lastSwingFrame = nil
 	state.lastComboPhase = nil
+	-- Pickaxe feel pass 81: a look reset also clears the swing timing memory so the next click starts at swing one.
+	state.lastSwingWall = nil
+	state.impactFrame = nil
+	state.slashFrame = nil
 	table.clear(seamHits)
 	table.clear(impactTimes)
 	-- Pickaxe feel pass 79: a look reset on a tool swap also cancels the hit frame tween so the flash cannot outlive the look.
@@ -2887,6 +2895,18 @@ local function pickaxeHeadPoint(): Vector3?
 	return nil
 end
 
+-- Pickaxe feel pass 81: one reader for the swing frame attribute so the watcher, the swing-start arc and the hit look agree on the same frame.
+local function swingFrameNow(character)
+	if character == nil or typeof(character) ~= "Instance" then
+		return nil
+	end
+	local frame = character:GetAttribute("HG_SwingFrameNow")
+	if type(frame) ~= "number" or frame ~= frame or frame < 0 or math.abs(frame) == math.huge then
+		return nil
+	end
+	return frame
+end
+
 local function swingSlash()
 	-- Pickaxe feel pass 80: a bare hand or a tool with no exact tier key makes no swing-start arc and stays silent.
 	if tierKeyInHand() == nil then
@@ -2900,6 +2920,8 @@ local function swingSlash()
 		return
 	end
 	state.swingSlashDone = true
+	-- Pickaxe feel pass 81: remember the swing frame that started the arc so it matches the hit look frame.
+	state.slashFrame = swingFrameNow(state.character)
 	runFx("slash", slash, at, profileNow().glow)
 end
 
@@ -3896,6 +3918,9 @@ local function onImpact(at, _tier, hitColour, breaking)
 		clearLook()
 		return
 	end
+	-- Pickaxe feel pass 81: record the swing frame the hit landed on so the hit look reads the same frame as the swing-start arc.
+	local hitFrame = swingFrameNow(character)
+	state.impactFrame = hitFrame
 	local now = os.clock()
 	-- Pass 9 round 14: a late break echo for the last normal hit is the same hit, not a second burst of juice.
 	local breakEcho = breaking == true and lastImpactBreaking == false
@@ -3949,6 +3974,9 @@ local function onImpact(at, _tier, hitColour, breaking)
 	if not state.swingSlashDone then
 		state.impactBreaking = breakingHit
 		runFx("slash", slash, at, colour)
+		-- Pickaxe feel pass 81: the fallback slash marks this swing done and keeps the hit frame so a late frame or combo phase cannot play a second arc.
+		state.slashFrame = hitFrame
+		state.swingSlashDone = true
 		state.impactBreaking = false
 	end
 	runFx("sparks", sparks, at, colour)
@@ -4033,6 +4061,10 @@ local function releaseTool()
 	state.swingSlashDone = false
 	state.lastSwingFrame = nil
 	state.lastComboPhase = nil
+	-- Pickaxe feel pass 81: putting the tool away clears the swing timing memory.
+	state.lastSwingWall = nil
+	state.impactFrame = nil
+	state.slashFrame = nil
 	-- Pickaxe feel pass 78: putting the tool away also clears the break flag and break-hit flag so no stale break cue survives.
 	state.impactBreaking = false
 	state.impactBreakHit = false
@@ -4084,6 +4116,13 @@ local function watchCharacter(character)
 		return
 	end
 	state.character = character
+	-- Pickaxe feel pass 81: the first swing after spawn or rejoin starts with no stale frame counter or combo index.
+	state.swingSlashDone = false
+	state.lastComboPhase = nil
+	state.lastSwingFrame = nil
+	state.lastSwingWall = nil
+	state.impactFrame = nil
+	state.slashFrame = nil
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if humanoid then
 		keep(humanoid.Died:Connect(function()
@@ -4134,9 +4173,25 @@ local function watchCharacter(character)
 			disconnectAll()
 		end
 	end))
+	keep(character:GetAttributeChangedSignal("HG_PickSwingReset"):Connect(function()
+		-- Pickaxe feel pass 81: a teleport, swing cancel or reset clears the hit look and its swing timing so the next click starts at swing one.
+		state.swingSlashDone = false
+		state.lastComboPhase = nil
+		state.lastSwingFrame = nil
+		state.lastSwingWall = nil
+		state.impactFrame = nil
+		state.slashFrame = nil
+		clearLook()
+	end))
 	keep(character:GetAttributeChangedSignal("HG_SwingFrameNow"):Connect(function()
 		local frame = character:GetAttribute("HG_SwingFrameNow")
 		if type(frame) ~= "number" or frame ~= frame or frame < 0 or math.abs(frame) == math.huge then
+			return
+		end
+		-- Pickaxe feel pass 81: frames while the combo is idle are not swing frames and clear the frame memory instead of arming a late arc.
+		if character:GetAttribute("HG_ComboPhase") ~= "active" then
+			state.lastSwingFrame = nil
+			state.lastSwingWall = nil
 			return
 		end
 		-- Pickaxe feel pass 78: a new swing frame (0 or lower than the last) allows a fresh swing-start slash on rapid clicks.
@@ -4144,7 +4199,21 @@ local function watchCharacter(character)
 		if frame == 0 or (type(last) == "number" and frame < last) then
 			state.swingSlashDone = false
 		end
+		-- Pickaxe feel pass 81: frame drops or a late click after a long gap count as a fresh swing; an active combo gets its swing-start arc once.
+		local now = os.clock()
+		local gapFresh = type(state.lastSwingWall) == "number" and (now - state.lastSwingWall) > 0.25 and frame <= 3
+		local fresh = frame == 0 or (type(last) == "number" and frame < last) or gapFresh
+		-- Pickaxe feel pass 81: only a swing that already had a frame resets and restarts here, so a first click arcs once from the combo phase.
+		if fresh and type(last) == "number" then
+			state.swingSlashDone = false
+			state.impactFrame = nil
+			state.slashFrame = nil
+			if character:GetAttribute("HG_ComboPhase") == "active" then
+				swingSlash()
+			end
+		end
 		state.lastSwingFrame = frame
+		state.lastSwingWall = now
 	end))
 	keep(character:GetAttributeChangedSignal("HG_ComboPhase"):Connect(function()
 		local phase = character:GetAttribute("HG_ComboPhase")
@@ -4154,6 +4223,11 @@ local function watchCharacter(character)
 			end
 		else
 			state.swingSlashDone = false
+			-- Pickaxe feel pass 81: an idle combo phase clears the swing timing memory so a late frame cannot start an arc.
+			state.lastSwingFrame = nil
+			state.lastSwingWall = nil
+			state.impactFrame = nil
+			state.slashFrame = nil
 		end
 		state.lastComboPhase = phase
 	end))
@@ -4287,5 +4361,6 @@ print("[Juice] feel pass 77 ready: swing and arc keys must match, sweep sign set
 print("[Juice] feel pass 78 ready: break flag reaches slash and hit frame, new swing frame resets swing-start slash, ancestry and player leaving clean hit juice, tool left character clears look, release clears break flags")
 print("[Juice] feel pass 79 ready: tier and tool swaps clear the old look and break flags, a non-pickaxe tool or late removal releases stale juice, a destroyed pickaxe releases once")
 print("[Juice] feel pass 80 ready: every tier key maps by exact string wood, stone, copper, iron, gold, crystal, obsidian, uranium; a valid tool tier uses its own profile row, the tier print reports the tool tier key, a bare hand makes no swing arc")
+print("[Juice] feel pass 81 ready: swing frame reader shared by watcher, arc and hit look; fresh frames after drops or late clicks start one arc; teleport, cancel and reset clear swing timing; spawn starts clean")
 
 return "PickaxeJuiceClient ready"
