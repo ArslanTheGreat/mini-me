@@ -1,3 +1,7 @@
+## 2026-12-19 01:50 CST (Saturday) - NPC audit pass 53 origin merge (TEST ONLY)
+
+- Origin/main `decc21371` (map audit pass 54 and 55, card audit pass 55, pickaxe feel pass 92 and 93) kept both sides in `306172870`; final count mirror 9789 (9769 from origin plus 20 pass 53 tests); after merge focused 20 OK, all NPC 1072 OK (skipped=172), old pins 2 OK, BETA/map TownFolk byte-identical, proof ledger clean, QUEUE OK; fix/tests `355279f63`, proofs `da7a88a74`; TahaLaptop Studio Play checklist owed.
+
 ## 2026-12-19 01:39 CST (Saturday) - NPC audit pass 53 closed (TEST ONLY)
 
 - NPC audit pass 53 landed on `07f67ab99` with fix/tests `355279f63`: 20 fresh fail-first TownFolk seat and walker loop rounds against the night map (solid props, Clutter queue posts, Dais floor and footprint, plaza find plinths and ground, 14-stud meet radius, Cutting find row); focused 20 OK, all NPC 1072 OK (skipped=172), count mirror 9689 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass53/, doc NPC-AUDIT-PASS53.md.

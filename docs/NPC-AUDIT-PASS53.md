@@ -50,7 +50,7 @@ Scope is every TownFolk stander seat, home look target and walker loop against m
 - Old pins `test_npc_pass1_round07` and `test_npc_pass2_round20`: `Ran 2 tests OK`.
 - BETA/map `TownFolk.luau` byte-identical (`cmp` 0).
 - Count mirror 9689 before merge (9669 plus 20 pass 53 tests); 20 `npc pass 53` TEST ONLY ledger rows; proof ledger clean; `queue_check.py` `QUEUE OK`.
-- Fix/tests commit `355279f63`; proof commit recorded after close; TEST ONLY, 0 Studio Play frames.
+- Fix/tests commit `355279f63`; close-out commit `da7a88a74`; origin/main `decc21371` merged keeping both sides in `306172870`; final count mirror 9789 (9769 from origin plus 20 pass 53 tests); after merge focused 20 OK, all NPC 1072 OK (skipped=172), old pins 2 OK; TEST ONLY, 0 Studio Play frames.
 
 ## Owed on TahaLaptop Studio Play
 

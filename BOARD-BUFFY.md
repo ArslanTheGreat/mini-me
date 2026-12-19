@@ -1,3 +1,10 @@
+### [2026-12-19 01:50 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 53 origin merge decc21371 kept both sides: final count mirror 9789, focused 20 OK, all NPC 1072 OK (TEST ONLY)**
+
+Merge 306172870 kept pass 53 TownFolk seats, loops, tests, proofs and records and origin map pass 54-55, card pass 55 and pickaxe feel pass 92-93.
+After merge focused pass 53 20 OK, all NPC 1072 OK (skipped=172), old pins 2 OK, proof ledger clean, QUEUE OK, heading tests 13 OK; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-19 01:39 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 53 closed on the repo side: 20 fresh TEST ONLY TownFolk seat and walker loop fixes against the night map, 0 Play frames**
