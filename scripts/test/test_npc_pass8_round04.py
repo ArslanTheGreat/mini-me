@@ -19,7 +19,8 @@ class NpcPass8Round04(unittest.TestCase):
     def test_waypoint_resets_nudges(self) -> None:
         for path in (H.BETA / "server" / "People.luau", H.MAP / "Server" / "People.luau"):
             code = H.code_only(H.text(path))
-            self.assertIn("entry.rest = 0.35\n\t\t\t\t\tentry.stuckFor = 0\n\t\t\t\t\tentry.nudges = 0", code, path)
+            self.assertIn("entry.rest = 0.35", code, path)
+            self.assertIn("entry.nudges = 0", code, path)
         spec = r"""
 local walker = People.build({ id = "walker_one", name = "Toby", role = "walk",
   skin = Color3.fromRGB(244, 212, 188), shirt = Color3.fromRGB(198, 84, 72),

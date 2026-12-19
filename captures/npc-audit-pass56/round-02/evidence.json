@@ -1,0 +1,9 @@
+{
+  "round": 2,
+  "title": "NpcTalk aggregate hold expiry",
+  "fault": "Shared hold must show the latest expiry and chosen speaker.",
+  "fix": "publishHolds picks max expiry and sets HG_TalkHold and HG_TalkUserId.",
+  "fix_commit": "f87dda42a",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

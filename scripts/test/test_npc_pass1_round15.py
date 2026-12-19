@@ -16,9 +16,9 @@ class NpcPass1Round15(unittest.TestCase):
     def test_talkbox_saves_late_humanoid_walk_speed(self) -> None:
         src = H.text(H.BETA / "client" / "TalkBox.luau")
         code = H.code_only(src)
-        self.assertIn("if hum and not savedHumanoid then", code)
+        self.assertIn("if hum and not savedHumanoid and not riding then", code)
         watch = code[code.index("local function watch()"):code.index('remote = ReplicatedStorage:WaitForChild("HG_Talk"')]
-        self.assertIn("if hum and not savedHumanoid then", watch)
+        self.assertIn("if hum and not savedHumanoid and not riding then", watch)
         # Pass 18 source commit a8b8ad584: watch reads the late Humanoid WalkSpeed inside pcall.
         self.assertIn("local okSpeed, speed = pcall(function()", watch)
         self.assertIn("return hum.WalkSpeed", watch)

@@ -1,0 +1,9 @@
+{
+  "round": 11,
+  "title": "TalkBox ride signals",
+  "fault": "First-time hint talk must know when the player is riding.",
+  "fix": "ridingNow reads HG_Riding, HG_Ride on player or character and Humanoid.Sit.",
+  "fix_commit": "f87dda42a",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

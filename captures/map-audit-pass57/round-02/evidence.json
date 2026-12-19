@@ -1,0 +1,14 @@
+{
+  "pass": 57,
+  "round": 2,
+  "map_file": "projects/hidden-gems-beta/src/client/GaleWind.luau and projects/hidden-gems/Client/GaleWind.luau (byte-identical)",
+  "area": "GaleWind BETA/map parity",
+  "fault": "BETA GaleWind had the stray end while the map copy was valid, so the pair differed.",
+  "fix": "Sync BETA fix to map; both copies byte-identical with the valid payload expression.",
+  "test": "scripts/test/test_map_pass57_round02.py",
+  "failed_first": "Ran 20 tests FAILED (failures=14, errors=6; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae80b5c",
+  "studio_play_frames": 0,
+  "test_only": true
+}

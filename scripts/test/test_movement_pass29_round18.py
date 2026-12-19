@@ -22,7 +22,9 @@ class MovementPass29Round18Test(unittest.TestCase):
         start = s.index("function Gale.play(payload: any)")
         end = s.index("return Gale", start)
         fn = s[start:end]
-        self.assertIn('payload = if type(payload) == "table" then payload else {} end', fn)
+        # Refreshed pin: pass 57 fixes the stray end at line 44; the valid Luau if-expression has no end.
+        self.assertIn('payload = if type(payload) == "table" then payload else {}', fn)
+        self.assertNotIn('then payload else {} end', fn)
         self.assertNotIn("payload = payload or {}", fn)
 
         def play(payload):

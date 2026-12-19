@@ -1,0 +1,14 @@
+{
+  "pass": 57,
+  "round": 19,
+  "map_file": "projects/hidden-gems-beta/src/server/DayCycle.luau and projects/hidden-gems/Server/DayCycle.luau (byte-identical)",
+  "area": "DayCycle announcement order",
+  "fault": "The phase sound must follow the hour write and fire only after a real phase change.",
+  "fix": "announcePhase(p.hour, true) runs after HOUR_ATTRIBUTE write and before return true; announcePhase has one playPhaseSound call after the same-phase return.",
+  "test": "scripts/test/test_map_pass57_round19.py",
+  "failed_first": "Ran 20 tests FAILED (failures=14, errors=6; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae80b5c",
+  "studio_play_frames": 0,
+  "test_only": true
+}

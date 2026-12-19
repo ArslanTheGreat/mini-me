@@ -1,0 +1,9 @@
+{
+  "round": 5,
+  "title": "NpcTalk leave drops only own holds",
+  "fault": "Leave sweep used single user id and could drop another holder.",
+  "fix": "releaseStaleTalks checks hadHold and clears only this player; pair stays identical.",
+  "fix_commit": "f87dda42a",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

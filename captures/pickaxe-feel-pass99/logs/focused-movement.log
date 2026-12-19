@@ -1,0 +1,653 @@
+........................................................ssssss...............F..F...................F...................F...................F...................F.....................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.......s..................Fssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.F...F.......FF.............................F.F...........F.............................F.........F............................F...F.F....................F.F...................................................F..F....F.....................................F.............................................F.........................................F.F.....F.............................F.....................................F.F.F..F....................................................F.F.F.F.....................................................................................F.F.F.F.F.F.F...F.......................................F.F.F..............F...........................F.F.F.F.F.F...............................F.................F.F...................................................................F.F.......F.....................F........FF.......................F.F.F.F.....................................F.F.F.F.F.....F..................F...................F...................F............F.......F...................................s..
+======================================================================
+FAIL: test_round16_runner_pins_scope_attributes_order_sprint_lean (test_movement_pass10.MovementPass10Test.test_round16_runner_pins_scope_attributes_order_sprint_lean)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass10.py", line 819, in test_round16_runner_pins_scope_attributes_order_sprint_lean
+    self.assertLess(value, 12, f"{name} runs at or after MoveStride")
+AssertionError: 16 not less than 12 : PickaxeSwing.luau runs at or after MoveStride
+
+======================================================================
+FAIL: test_round19_report_feed_queue_board_movedoc_count_mirror (test_movement_pass10.MovementPass10Test.test_round19_report_feed_queue_board_movedoc_count_mirror)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass10.py", line 888, in test_round19_report_feed_queue_board_movedoc_count_mirror
+    self.assertRegex(readme, r"# \d+ tests, stdlib only; this gate also runs the suite")
+AssertionError: Regex didn't match: '# \\d+ tests, stdlib only; this gate also runs the suite' not found in '# mini-me â€” an autonomous venture studio\n\nA minimal input goes in; a researched, built, playtested and published product comes out.\n\nYou hand it a one-page idea â€” a PDF of rough notes is enough. Overnight it extracts the\nbrief, collects cited market evidence, writes a build plan, builds the thing, runs it,\njudges the result, fixes what failed, and publishes. It reports into Discord as it goes, and\nevery decision, spend entry and action lands in an append-only audit log.\n\nThis repository is the operating system that does it: the actual pipeline, not a demo. The\nbuild is deterministic, the spend cap is enforced in code rather than by prompt, and the\noperator panel runs on localhost.\n\n## Operating contract\n\n**Default to done.** You give the intent; the system owns routine upkeep. Tests, progress\nfeed/report, docs and mirrored counts, local link checks and listener health are part of the\nchange â€” not a separate chore you have to ask for. The system asks only for an irreversible\naction, a missing credential, or a real ambiguity.\n\n# 10069 tests, stdlib only\nCheck the current truth with `python3 scripts/maintain.py --check`; add `--listener` when the\nsupervised Discord listener should be checked too. After the test count changes, run\n`python3 scripts/maintain.py --write`. After a game-source change, update the feed prose and run\n`--write --ack-source` so the source/content freshness gate is acknowledged. Durable rules live\nin [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md), and the evaluated GitHub tool shortlist\nis in [`docs/tooling.md`](docs/tooling.md).\n\n```\ndocument â”€â–º initiative â”€â–º evidence brief â”€â–º plan queue â”€â–º build â”€â–º verify â”€â–º playtest\n                                                              â–²                   â”‚\n                                                              â””â”€â”€â”€â”€ fix brief â—„â”€â”€â”€â”˜\n                                                                                  â”‚\n                                                                     publish â—„â”€â”€â”€â”€â”˜\n```\n\n## What it actually does\n\n| Stage | Script | Output |\n|---|---|---|\n| Intake | `scripts/intake.py` | `.pdf`/`.docx`/`.txt`/`.md` â†’ `initiatives/<slug>.md` with front matter |\n| Research | `scripts/research.py` | Cited market brief plus per-feature evidence from Roblox search, GitHub and YouTube (`features`); config lives in `research/features/` |\n| Plan | `scripts/overnight.py` | Task queue per model tier, each task scoped to one playbook section |\n| Build | `scripts/roblox_build.py` | Rojo project materialised from `-- file: src/....luau` blocks, `rojo build` â†’ `.rbxlx` |\n| Verify | `scripts/lib/roblox.py` | `luau-analyze --!strict`, `luau` specs, `selene` lint |\n| Playtest | `scripts/playtest/` | Direct Studio MCP Play-mode client â†’ PNGs + `playtest-report.json`; see [visual capture](docs/visual-capture.md) |\n| Publish | `scripts/lib/actions.py` | Roblox Open Cloud publish, gated by Shield |\n| Inspect | `scripts/roblox_inspect.py` | Luau Execution task inside the published place: static world, boot error, veins and spawn (needs the Luau scopes) |\n| Report | `scripts/pipeline.py` | `digests/pipeline-<stamp>-<slug>.md`, posted into the run\'s thread in its department channel |\n| Progress | `scripts/pipeline.py` | One edited progress message per run, a build screenshot after verification, and the playtest\'s screenshots/clip, all in that thread |\n\nOne command chains those: `python3 scripts/pipeline.py run proposal.pdf --department roblox`.\n\n## Worked example\n\n`initiatives/hidden-gems.md` is generated from a real 40-page proposal (a gem-girl mining,\ncollection and idle-progression Roblox concept). The pipeline has taken it end to end in\ndry-run mode: intake â†’ evidence brief of 30 currently trending Roblox games with URLs â†’\nplan queue â†’ Rojo build producing `projects/hidden-gems/build/Hidden Gems.rbxlx` â†’ report at\n`digests/pipeline-20261207T010421Z-hidden-gems.md`. Publishing needs the operator\'s Open Cloud\nkey; playtesting and real screenshots need their Windows Studio machine.\n\n## Departments\n\nEach Shield department gets its own caps, playbook and Discord channel.\n\n| Department | Playbook | Monthly API cap | Ad credits |\n|---|---|---|---|\n| `roblox` | Game studio | $25 | 200/mo, 20/day |\n| `ai-videos` | Voice-first short-form | $20 | none |\n| `clipping` | Clip editing and repurposing | $10 | none |\n| `tiktok-shop` | Product content | $25 | none |\n| `trading` | Paper and backtest only | $5 | none |\n\nPhase-2 modules (ads agency, KDP colouring books, FBA research, B2B lead dossiers) are\nqueued in `playbooks/phase2-expansion.md` and fail closed: no Shield department exists for\nthem, so the gate blocks every call until an operator activates one.\n\n## Quickstart\n\nRequires Python 3.10+ and nothing else for the core loop; the Roblox toolchain is optional.\n\n```bash\ncp .env.example .env          # fill in only what you have; everything is optional\npython3 scripts/lead.py init  # create the ledger\npython3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run\npython3 scripts/maintain.py --check\npython3 scripts/discord.py progress --post       # build/nature report into #roblox\npython3 scripts/discord.py listen --post-changes # answer !progress and announce changes\nbash scripts/setup_tools.sh   # rojo, luau, selene and yt-dlp into .tools/ (gitignored)\n```\n\n`bash scripts/setup_host.sh` installs everything git does not carry, including the extras the\ncore script skips: DejaVu fonts in `.tools/sysroot`, PyAV, `ffmpeg` and Blender. It is safe to\nre-run; `--core`, `--no-blender` and `--no-ffmpeg` install less. The errors each missing piece\ncauses are listed in [the build toolchain notes](docs/roblox-setup.md#31-preview-stills-and-the-reveal-clip).\n\nKeyless YouTube research needs the optional yt-dlp tool: `bash scripts/setup_tools.sh yt-dlp`.\nWithout it, only the GitHub daily trending snapshot is available, and that is a trending table,\nnot a query index, so arbitrary searches fail instead of inventing rows. No YouTube API key is\nrequired. The setup script verifies yt-dlp against a pinned SHA-256 before running it.\n\nA live run needs one model-client command template per tier (`LEAD_ORCHESTRATOR_CMD`,\n`LEAD_TIER1_CMD`, `LEAD_TIER2_CMD`). Without them the pipeline still builds, verifies and\nreports â€” it just has no model to write or fix code.\n\n## Safety model\n\n- **Policy mode**, not a mood: `autopilot` (shipped) executes publish/upload/purchase after\n  review and journals each one; `strict` demands a single-use operator token. Both modes\n  enforce caps, halts, prohibited actions and simulation-only trading. There is no third\n  behaviour.\n- **Spend is priced per call** from each route\'s price table and booked against the\n  department cap; the call that crosses the cap is booked *and* halts the department, so an\n  overshoot is visible instead of hidden. The shipped rates are `0` because the planned\n  tiers are flat-rate or local â€” set real prices for metered models.\n- **No fabricated proof.** A missing tool, key or playtest backend is recorded as skipped,\n  never as passed. The pipeline\'s report has separate "proven" and "not proven" sections.\n- **Secrets stay in `.env`** (gitignored); each CLI loads it at startup without overriding\n  values already exported, and they never appear in logs, errors or the journal.\n- **Original work only.** No copyrighted franchises, trademark assets or artist-specific\n  styles; synthetic media disclosures stay on.\n\n## What is and is not proven\n\nVerified by running it here: the chained journal; Shield modes, caps and halts; per-call\nmodel pricing and the over-cap halt; the unattended queue with resume; document intake;\nthe live research brief; the per-feature research collector; the Rojo/Luau/Selene toolchain and\na real `.rbxlx`; the full pipeline dry run; the dashboard\'s per-run spend view; the Discord\nbot against the live guild (threads, progress edits and alerts); and real Roblox Open Cloud\npublishes â€” this repo published Hidden Gems place versions 7, 10â€“34 and 36â€“38 on 2026-12-07; v56 was place version 64 (v52 was place version 63); the current published place is version 125.\nVersions 10â€“12 were the save-safety, discovery, persistence and HUD passes; 13â€“34 add the safety\nfloor, spawn, edit-view map, explicit character auto-load, an equipped pickaxe, original vector\nportrait cards and a first-discovery reveal, a walking/mining NPC (Mica), and the headless\ninspector. Version 35 appeared between v34 and v36; this repo\'s next published pass was v36.\nVersion 36 was the first mesh pass; its inspector caught a `CFrame` bounds bug before a prop\nappeared, and v37 fixed it; v38 adds the layout-key warning and revalidates. The private test place is\n<https://www.roblox.com/games/10782124458>.\n\nThe v38 published place was booted successfully by the Open Cloud Luau inspector: the static\nedit-view map, floor, spawn, six-vein world, vein, pickaxe pad, shared modules and the pickaxe\nTool factory (Handle, Head, weld and grip) all asserted `ok`; Mica exists with a Humanoid and\nroot and moved 2.69â€“5.08 studs across inspector runs while striking a vein. All **nine cave props**\nwere present as anchored, non-collidable, textured MeshParts, tagged with **all five uploaded\nKayKit asset IDs**, sitting on the floor at nine distinct positions with 5.79 studs of minimum\ncentre clearance from the veins; 19 positional sound instances across four cue types were present on the veins and\npad with exact 6/6/6/1 counts and all 19 loaded. The separate client-local discovery cue also\nloaded (20 instances and five cue types total), and there were no Luau errors. That is a\nserver-side boot check, not a visual playtest; it does not prove a live player character\nreceives or swings the Tool, that the HUD paints on a client, or how the new props are framed\nin a real viewport.\n\nNot yet exercised: the real Windows Studio MCP run (the client is unit-tested against a fake\nstdio server), the vision review, and any live model\nrun. Hidden Gems is compiled, not visually played: no Studio, capture or visual verdict is\npossible on this Linux host. The new direct client and exact PC command are in\n[`docs/visual-capture.md`](docs/visual-capture.md).\n\n## Where things live\n\n- [`docs/visual-capture.md`](docs/visual-capture.md) â€” the two supported ways to give the agent real screenshots and clips from a Windows Studio machine.\n- [`CLAUDE.md`](CLAUDE.md) â€” the root spec: roles, loop, safety rules, commands.\n- [`AGENTS.md`](AGENTS.md) â€” sub-agent contracts and routing.\n- [`playbooks/`](playbooks) â€” one SOP per department, with a `Done Means` rubric.\n- [`docs/plan.md`](docs/plan.md) â€” the plan so far: phases, gates, milestones.\n- [`docs/notes.md`](docs/notes.md) â€” operator notes: decisions, gotchas, first-night checklist.\n- [`docs/roblox-setup.md`](docs/roblox-setup.md) â€” publishing credentials, Studio MCP playtests, toolchain.\n- [`docs/free-assets.md`](docs/free-assets.md) â€” free-asset research, the integrated CC0 KayKit props, and the Roblox-provided sounds wired into the mining loop.\n- [`docs/tooling.md`](docs/tooling.md) â€” evaluated GitHub tools, what is built in, and what is deliberately not adopted.\n\nNo credentials are in this repository.\n'
+
+======================================================================
+FAIL: test_round19_report_feed_queue_board_movedoc_count_mirror (test_movement_pass11.MovementPass11Test.test_round19_report_feed_queue_board_movedoc_count_mirror)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass11.py", line 722, in test_round19_report_feed_queue_board_movedoc_count_mirror
+    self.assertRegex(readme, r"# \d+ tests, stdlib only; this gate also runs the suite")
+AssertionError: Regex didn't match: '# \\d+ tests, stdlib only; this gate also runs the suite' not found in '# mini-me â€” an autonomous venture studio\n\nA minimal input goes in; a researched, built, playtested and published product comes out.\n\nYou hand it a one-page idea â€” a PDF of rough notes is enough. Overnight it extracts the\nbrief, collects cited market evidence, writes a build plan, builds the thing, runs it,\njudges the result, fixes what failed, and publishes. It reports into Discord as it goes, and\nevery decision, spend entry and action lands in an append-only audit log.\n\nThis repository is the operating system that does it: the actual pipeline, not a demo. The\nbuild is deterministic, the spend cap is enforced in code rather than by prompt, and the\noperator panel runs on localhost.\n\n## Operating contract\n\n**Default to done.** You give the intent; the system owns routine upkeep. Tests, progress\nfeed/report, docs and mirrored counts, local link checks and listener health are part of the\nchange â€” not a separate chore you have to ask for. The system asks only for an irreversible\naction, a missing credential, or a real ambiguity.\n\n# 10069 tests, stdlib only\nCheck the current truth with `python3 scripts/maintain.py --check`; add `--listener` when the\nsupervised Discord listener should be checked too. After the test count changes, run\n`python3 scripts/maintain.py --write`. After a game-source change, update the feed prose and run\n`--write --ack-source` so the source/content freshness gate is acknowledged. Durable rules live\nin [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md), and the evaluated GitHub tool shortlist\nis in [`docs/tooling.md`](docs/tooling.md).\n\n```\ndocument â”€â–º initiative â”€â–º evidence brief â”€â–º plan queue â”€â–º build â”€â–º verify â”€â–º playtest\n                                                              â–²                   â”‚\n                                                              â””â”€â”€â”€â”€ fix brief â—„â”€â”€â”€â”˜\n                                                                                  â”‚\n                                                                     publish â—„â”€â”€â”€â”€â”˜\n```\n\n## What it actually does\n\n| Stage | Script | Output |\n|---|---|---|\n| Intake | `scripts/intake.py` | `.pdf`/`.docx`/`.txt`/`.md` â†’ `initiatives/<slug>.md` with front matter |\n| Research | `scripts/research.py` | Cited market brief plus per-feature evidence from Roblox search, GitHub and YouTube (`features`); config lives in `research/features/` |\n| Plan | `scripts/overnight.py` | Task queue per model tier, each task scoped to one playbook section |\n| Build | `scripts/roblox_build.py` | Rojo project materialised from `-- file: src/....luau` blocks, `rojo build` â†’ `.rbxlx` |\n| Verify | `scripts/lib/roblox.py` | `luau-analyze --!strict`, `luau` specs, `selene` lint |\n| Playtest | `scripts/playtest/` | Direct Studio MCP Play-mode client â†’ PNGs + `playtest-report.json`; see [visual capture](docs/visual-capture.md) |\n| Publish | `scripts/lib/actions.py` | Roblox Open Cloud publish, gated by Shield |\n| Inspect | `scripts/roblox_inspect.py` | Luau Execution task inside the published place: static world, boot error, veins and spawn (needs the Luau scopes) |\n| Report | `scripts/pipeline.py` | `digests/pipeline-<stamp>-<slug>.md`, posted into the run\'s thread in its department channel |\n| Progress | `scripts/pipeline.py` | One edited progress message per run, a build screenshot after verification, and the playtest\'s screenshots/clip, all in that thread |\n\nOne command chains those: `python3 scripts/pipeline.py run proposal.pdf --department roblox`.\n\n## Worked example\n\n`initiatives/hidden-gems.md` is generated from a real 40-page proposal (a gem-girl mining,\ncollection and idle-progression Roblox concept). The pipeline has taken it end to end in\ndry-run mode: intake â†’ evidence brief of 30 currently trending Roblox games with URLs â†’\nplan queue â†’ Rojo build producing `projects/hidden-gems/build/Hidden Gems.rbxlx` â†’ report at\n`digests/pipeline-20261207T010421Z-hidden-gems.md`. Publishing needs the operator\'s Open Cloud\nkey; playtesting and real screenshots need their Windows Studio machine.\n\n## Departments\n\nEach Shield department gets its own caps, playbook and Discord channel.\n\n| Department | Playbook | Monthly API cap | Ad credits |\n|---|---|---|---|\n| `roblox` | Game studio | $25 | 200/mo, 20/day |\n| `ai-videos` | Voice-first short-form | $20 | none |\n| `clipping` | Clip editing and repurposing | $10 | none |\n| `tiktok-shop` | Product content | $25 | none |\n| `trading` | Paper and backtest only | $5 | none |\n\nPhase-2 modules (ads agency, KDP colouring books, FBA research, B2B lead dossiers) are\nqueued in `playbooks/phase2-expansion.md` and fail closed: no Shield department exists for\nthem, so the gate blocks every call until an operator activates one.\n\n## Quickstart\n\nRequires Python 3.10+ and nothing else for the core loop; the Roblox toolchain is optional.\n\n```bash\ncp .env.example .env          # fill in only what you have; everything is optional\npython3 scripts/lead.py init  # create the ledger\npython3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run\npython3 scripts/maintain.py --check\npython3 scripts/discord.py progress --post       # build/nature report into #roblox\npython3 scripts/discord.py listen --post-changes # answer !progress and announce changes\nbash scripts/setup_tools.sh   # rojo, luau, selene and yt-dlp into .tools/ (gitignored)\n```\n\n`bash scripts/setup_host.sh` installs everything git does not carry, including the extras the\ncore script skips: DejaVu fonts in `.tools/sysroot`, PyAV, `ffmpeg` and Blender. It is safe to\nre-run; `--core`, `--no-blender` and `--no-ffmpeg` install less. The errors each missing piece\ncauses are listed in [the build toolchain notes](docs/roblox-setup.md#31-preview-stills-and-the-reveal-clip).\n\nKeyless YouTube research needs the optional yt-dlp tool: `bash scripts/setup_tools.sh yt-dlp`.\nWithout it, only the GitHub daily trending snapshot is available, and that is a trending table,\nnot a query index, so arbitrary searches fail instead of inventing rows. No YouTube API key is\nrequired. The setup script verifies yt-dlp against a pinned SHA-256 before running it.\n\nA live run needs one model-client command template per tier (`LEAD_ORCHESTRATOR_CMD`,\n`LEAD_TIER1_CMD`, `LEAD_TIER2_CMD`). Without them the pipeline still builds, verifies and\nreports â€” it just has no model to write or fix code.\n\n## Safety model\n\n- **Policy mode**, not a mood: `autopilot` (shipped) executes publish/upload/purchase after\n  review and journals each one; `strict` demands a single-use operator token. Both modes\n  enforce caps, halts, prohibited actions and simulation-only trading. There is no third\n  behaviour.\n- **Spend is priced per call** from each route\'s price table and booked against the\n  department cap; the call that crosses the cap is booked *and* halts the department, so an\n  overshoot is visible instead of hidden. The shipped rates are `0` because the planned\n  tiers are flat-rate or local â€” set real prices for metered models.\n- **No fabricated proof.** A missing tool, key or playtest backend is recorded as skipped,\n  never as passed. The pipeline\'s report has separate "proven" and "not proven" sections.\n- **Secrets stay in `.env`** (gitignored); each CLI loads it at startup without overriding\n  values already exported, and they never appear in logs, errors or the journal.\n- **Original work only.** No copyrighted franchises, trademark assets or artist-specific\n  styles; synthetic media disclosures stay on.\n\n## What is and is not proven\n\nVerified by running it here: the chained journal; Shield modes, caps and halts; per-call\nmodel pricing and the over-cap halt; the unattended queue with resume; document intake;\nthe live research brief; the per-feature research collector; the Rojo/Luau/Selene toolchain and\na real `.rbxlx`; the full pipeline dry run; the dashboard\'s per-run spend view; the Discord\nbot against the live guild (threads, progress edits and alerts); and real Roblox Open Cloud\npublishes â€” this repo published Hidden Gems place versions 7, 10â€“34 and 36â€“38 on 2026-12-07; v56 was place version 64 (v52 was place version 63); the current published place is version 125.\nVersions 10â€“12 were the save-safety, discovery, persistence and HUD passes; 13â€“34 add the safety\nfloor, spawn, edit-view map, explicit character auto-load, an equipped pickaxe, original vector\nportrait cards and a first-discovery reveal, a walking/mining NPC (Mica), and the headless\ninspector. Version 35 appeared between v34 and v36; this repo\'s next published pass was v36.\nVersion 36 was the first mesh pass; its inspector caught a `CFrame` bounds bug before a prop\nappeared, and v37 fixed it; v38 adds the layout-key warning and revalidates. The private test place is\n<https://www.roblox.com/games/10782124458>.\n\nThe v38 published place was booted successfully by the Open Cloud Luau inspector: the static\nedit-view map, floor, spawn, six-vein world, vein, pickaxe pad, shared modules and the pickaxe\nTool factory (Handle, Head, weld and grip) all asserted `ok`; Mica exists with a Humanoid and\nroot and moved 2.69â€“5.08 studs across inspector runs while striking a vein. All **nine cave props**\nwere present as anchored, non-collidable, textured MeshParts, tagged with **all five uploaded\nKayKit asset IDs**, sitting on the floor at nine distinct positions with 5.79 studs of minimum\ncentre clearance from the veins; 19 positional sound instances across four cue types were present on the veins and\npad with exact 6/6/6/1 counts and all 19 loaded. The separate client-local discovery cue also\nloaded (20 instances and five cue types total), and there were no Luau errors. That is a\nserver-side boot check, not a visual playtest; it does not prove a live player character\nreceives or swings the Tool, that the HUD paints on a client, or how the new props are framed\nin a real viewport.\n\nNot yet exercised: the real Windows Studio MCP run (the client is unit-tested against a fake\nstdio server), the vision review, and any live model\nrun. Hidden Gems is compiled, not visually played: no Studio, capture or visual verdict is\npossible on this Linux host. The new direct client and exact PC command are in\n[`docs/visual-capture.md`](docs/visual-capture.md).\n\n## Where things live\n\n- [`docs/visual-capture.md`](docs/visual-capture.md) â€” the two supported ways to give the agent real screenshots and clips from a Windows Studio machine.\n- [`CLAUDE.md`](CLAUDE.md) â€” the root spec: roles, loop, safety rules, commands.\n- [`AGENTS.md`](AGENTS.md) â€” sub-agent contracts and routing.\n- [`playbooks/`](playbooks) â€” one SOP per department, with a `Done Means` rubric.\n- [`docs/plan.md`](docs/plan.md) â€” the plan so far: phases, gates, milestones.\n- [`docs/notes.md`](docs/notes.md) â€” operator notes: decisions, gotchas, first-night checklist.\n- [`docs/roblox-setup.md`](docs/roblox-setup.md) â€” publishing credentials, Studio MCP playtests, toolchain.\n- [`docs/free-assets.md`](docs/free-assets.md) â€” free-asset research, the integrated CC0 KayKit props, and the Roblox-provided sounds wired into the mining loop.\n- [`docs/tooling.md`](docs/tooling.md) â€” evaluated GitHub tools, what is built in, and what is deliberately not adopted.\n\nNo credentials are in this repository.\n'
+
+======================================================================
+FAIL: test_round19_count_mirror_and_full_suite_counts (test_movement_pass12.MovementPass12Test.test_round19_count_mirror_and_full_suite_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass12.py", line 434, in test_round19_count_mirror_and_full_suite_counts
+    self.assertIsNotNone(match)
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_round19_count_mirror_and_full_suite_counts (test_movement_pass13.MovementPass13Test.test_round19_count_mirror_and_full_suite_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass13.py", line 459, in test_round19_count_mirror_and_full_suite_counts
+    self.assertIsNotNone(match)
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_round19_count_mirror_and_full_suite_counts (test_movement_pass14.MovementPass14Test.test_round19_count_mirror_and_full_suite_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass14.py", line 476, in test_round19_count_mirror_and_full_suite_counts
+    self.assertIsNotNone(match)
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_the_stride_writer_runs_after_every_other_joint_writer (test_movement_pass2.MovementPass2Test.test_the_stride_writer_runs_after_every_other_joint_writer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass2.py", line 96, in test_the_stride_writer_runs_after_every_other_joint_writer
+    self.assertLess(value, 12, f"{name} runs at or after MoveStride and could overwrite the hips")
+AssertionError: 16 not less than 12 : PickaxeSwing.luau runs at or after MoveStride and could overwrite the hips
+
+======================================================================
+FAIL: test_round02_playermoves_wall_probe_cache_refreshes (test_movement_pass24.MovementPass24Test.test_round02_playermoves_wall_probe_cache_refreshes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass24.py", line 94, in test_round02_playermoves_wall_probe_cache_refreshes
+    self.same_map_copy("client/PlayerMoves.luau")
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass24.py", line 36, in same_map_copy
+    self.assertEqual(beta.read_bytes(), target.read_bytes(), f"map copy differs: {rel}")
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n' : map copy differs: client/PlayerMoves.luau
+
+======================================================================
+FAIL: test_round06_galewind_play_rejects_nonfinite_seconds (test_movement_pass24.MovementPass24Test.test_round06_galewind_play_rejects_nonfinite_seconds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass24.py", line 179, in test_round06_galewind_play_rejects_nonfinite_seconds
+    self.same_map_copy("client/GaleWind.luau")
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass24.py", line 36, in same_map_copy
+    self.assertEqual(beta.read_bytes(), target.read_bytes(), f"map copy differs: {rel}")
+AssertionError: b'--![1343 chars]se {} end\n\tlocal rawSeconds = payload.second[1649 chars]le\n' != b'--![1343 chars]se {}\n\tlocal rawSeconds = payload.seconds; l[1645 chars]le\n' : map copy differs: client/GaleWind.luau
+
+======================================================================
+FAIL: test_round14_playermoves_stepsprint_nonnumber_health (test_movement_pass24.MovementPass24Test.test_round14_playermoves_stepsprint_nonnumber_health)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass24.py", line 321, in test_round14_playermoves_stepsprint_nonnumber_health
+    self.same_map_copy("client/PlayerMoves.luau")
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass24.py", line 36, in same_map_copy
+    self.assertEqual(beta.read_bytes(), target.read_bytes(), f"map copy differs: {rel}")
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n' : map copy differs: client/PlayerMoves.luau
+
+======================================================================
+FAIL: test_round15_playermoves_burstspeed_nonfinite (test_movement_pass24.MovementPass24Test.test_round15_playermoves_burstspeed_nonfinite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass24.py", line 342, in test_round15_playermoves_burstspeed_nonfinite
+    self.same_map_copy("client/PlayerMoves.luau")
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass24.py", line 36, in same_map_copy
+    self.assertEqual(beta.read_bytes(), target.read_bytes(), f"map copy differs: {rel}")
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n' : map copy differs: client/PlayerMoves.luau
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass25_round13.MovementPass25Round13Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass25_round13.py", line 44, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![1343 chars]se {} end\n\tlocal rawSeconds = payload.second[1649 chars]le\n' != b'--![1343 chars]se {}\n\tlocal rawSeconds = payload.seconds; l[1645 chars]le\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass25_round14.MovementPass25Round14Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass25_round14.py", line 54, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![1343 chars]se {} end\n\tlocal rawSeconds = payload.second[1649 chars]le\n' != b'--![1343 chars]se {}\n\tlocal rawSeconds = payload.seconds; l[1645 chars]le\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass25_round20.MovementPass25Round20Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass25_round20.py", line 47, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass26_round15.MovementPass26Round15Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass26_round15.py", line 51, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass26_round20.MovementPass26Round20Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass26_round20.py", line 59, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass27_round14.MovementPass27Round14Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass27_round14.py", line 47, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![1343 chars]se {} end\n\tlocal rawSeconds = payload.second[1649 chars]le\n' != b'--![1343 chars]se {}\n\tlocal rawSeconds = payload.seconds; l[1645 chars]le\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass27_round16.MovementPass27Round16Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass27_round16.py", line 63, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass27_round17.MovementPass27Round17Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass27_round17.py", line 58, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass28_round07.MovementPass28Round07Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass28_round07.py", line 43, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass28_round08.MovementPass28Round08Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass28_round08.py", line 39, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass29_round14.MovementPass29Round14Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass29_round14.py", line 55, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass29_round15.MovementPass29Round15Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass29_round15.py", line 37, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass29_round18.MovementPass29Round18Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass29_round18.py", line 45, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![1343 chars]se {} end\n\tlocal rawSeconds = payload.second[1649 chars]le\n' != b'--![1343 chars]se {}\n\tlocal rawSeconds = payload.seconds; l[1645 chars]le\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass30_round12.MovementPass30Round12Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass30_round12.py", line 44, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass31_round15.MovementPass31Round15Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass31_round15.py", line 47, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass32_round16.MovementPass32Round16Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass32_round16.py", line 37, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass32_round17.MovementPass32Round17Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass32_round17.py", line 45, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass32_round20.MovementPass32Round20Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass32_round20.py", line 38, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![1343 chars]se {} end\n\tlocal rawSeconds = payload.second[1649 chars]le\n' != b'--![1343 chars]se {}\n\tlocal rawSeconds = payload.seconds; l[1645 chars]le\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass33_round15.MovementPass33Round15Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass33_round15.py", line 43, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/GaleWind.luau").read_bytes(), (MAP / "Client/GaleWind.luau").read_bytes())
+AssertionError: b'--![1343 chars]se {} end\n\tlocal rawSeconds = payload.second[1649 chars]le\n' != b'--![1343 chars]se {}\n\tlocal rawSeconds = payload.seconds; l[1645 chars]le\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass34_round14.MovementPass34Round14Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass34_round14.py", line 38, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass34_round15.MovementPass34Round15Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass34_round15.py", line 40, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass34_round16.MovementPass34Round16Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass34_round16.py", line 42, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass34_round17.MovementPass34Round17Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass34_round17.py", line 39, in test_map_copy_and_baseline
+    self.assertEqual(
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass36_round04.MovementPass36Round04Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass36_round04.py", line 38, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass36_round05.MovementPass36Round05Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass36_round05.py", line 39, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass36_round06.MovementPass36Round06Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass36_round06.py", line 38, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass36_round07.MovementPass36Round07Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass36_round07.py", line 38, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass38_round10.MovementPass38Round10Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass38_round10.py", line 46, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass38_round11.MovementPass38Round11Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass38_round11.py", line 46, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass38_round12.MovementPass38Round12Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass38_round12.py", line 46, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass38_round13.MovementPass38Round13Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass38_round13.py", line 46, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass38_round14.MovementPass38Round14Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass38_round14.py", line 46, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass38_round15.MovementPass38Round15Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass38_round15.py", line 46, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass38_round16.MovementPass38Round16Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass38_round16.py", line 46, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass38_round18.MovementPass38Round18Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass38_round18.py", line 46, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass39_round18.MovementPass39Round18Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass39_round18.py", line 37, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass39_round19.MovementPass39Round19Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass39_round19.py", line 34, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass39_round20.MovementPass39Round20Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass39_round20.py", line 35, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_writer_scope_and_restore_guards_after_pass4 (test_movement_pass4.MovementPass4Test.test_writer_scope_and_restore_guards_after_pass4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass4.py", line 614, in test_writer_scope_and_restore_guards_after_pass4
+    self.assertLess(value, 12, f"{name} runs at or after MoveStride")
+AssertionError: 16 not less than 12 : PickaxeSwing.luau runs at or after MoveStride
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass41_round14.MovementPass41Round14Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass41_round14.py", line 46, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass41_round15.MovementPass41Round15Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass41_round15.py", line 46, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass41_round16.MovementPass41Round16Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass41_round16.py", line 46, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass41_round17.MovementPass41Round17Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass41_round17.py", line 47, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass41_round18.MovementPass41Round18Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass41_round18.py", line 47, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass41_round19.MovementPass41Round19Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass41_round19.py", line 46, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass42_round15.MovementPass42Round15Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass42_round15.py", line 27, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass43_round04.MovementPass43Round04Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass43_round04.py", line 28, in test_map_copy_and_baseline
+    self.assertEqual((SRC / 'client/PlayerMoves.luau').read_bytes(), (MAP / 'Client/PlayerMoves.luau').read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass43_round05.MovementPass43Round05Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass43_round05.py", line 27, in test_map_copy_and_baseline
+    self.assertEqual((SRC / 'client/PlayerMoves.luau').read_bytes(), (MAP / 'Client/PlayerMoves.luau').read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass44_round19.MovementPass44Round19Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass44_round19.py", line 37, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass44_round20.MovementPass44Round20Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass44_round20.py", line 37, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass46_round03.MovementPass46Round03Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass46_round03.py", line 35, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass46_round14.MovementPass46Round14Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass46_round14.py", line 36, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass46_round18.MovementPass46Round18Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass46_round18.py", line 34, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass46_round19.MovementPass46Round19Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass46_round19.py", line 35, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass47_round11.MovementPass47Round11Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass47_round11.py", line 39, in test_map_copy_and_baseline
+    self.assertEqual((SRC / 'client/PlayerMoves.luau').read_bytes(), (MAP / 'Client/PlayerMoves.luau').read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass47_round12.MovementPass47Round12Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass47_round12.py", line 39, in test_map_copy_and_baseline
+    self.assertEqual((SRC / 'client/PlayerMoves.luau').read_bytes(), (MAP / 'Client/PlayerMoves.luau').read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass47_round13.MovementPass47Round13Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass47_round13.py", line 39, in test_map_copy_and_baseline
+    self.assertEqual((SRC / 'client/PlayerMoves.luau').read_bytes(), (MAP / 'Client/PlayerMoves.luau').read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass47_round14.MovementPass47Round14Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass47_round14.py", line 39, in test_map_copy_and_baseline
+    self.assertEqual((SRC / 'client/PlayerMoves.luau').read_bytes(), (MAP / 'Client/PlayerMoves.luau').read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass48_round13.MovementPass48Round13Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass48_round13.py", line 34, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass48_round14.MovementPass48Round14Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass48_round14.py", line 34, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass48_round15.MovementPass48Round15Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass48_round15.py", line 34, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass48_round16.MovementPass48Round16Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass48_round16.py", line 35, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass48_round17.MovementPass48Round17Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass48_round17.py", line 34, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/PlayerMoves.luau").read_bytes(), (MAP / "Client/PlayerMoves.luau").read_bytes())
+AssertionError: b'--![23726 chars]ound" end\n\tlocal stance = plan.stance; if st[19482 chars]")\n' != b'--![23726 chars]ound"\n\tlocal stance = plan.stance; if stance[19478 chars]")\n'
+
+======================================================================
+FAIL: test_map_copy_and_baseline (test_movement_pass48_round20.MovementPass48Round20Test.test_map_copy_and_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass48_round20.py", line 36, in test_map_copy_and_baseline
+    self.assertEqual((SRC / "client/GaleWind.luau").read_bytes(), (MAP / "Client/GaleWind.luau").read_bytes())
+AssertionError: b'--![1343 chars]se {} end\n\tlocal rawSeconds = payload.second[1649 chars]le\n' != b'--![1343 chars]se {}\n\tlocal rawSeconds = payload.seconds; l[1645 chars]le\n'
+
+======================================================================
+FAIL: test_writer_scope_restore_and_no_new_joint_writes (test_movement_pass5.MovementPass5Test.test_writer_scope_restore_and_no_new_joint_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass5.py", line 753, in test_writer_scope_restore_and_no_new_joint_writes
+    self.assertLess(value, 12, f"{name} runs at or after MoveStride")
+AssertionError: 16 not less than 12 : PickaxeSwing.luau runs at or after MoveStride
+
+======================================================================
+FAIL: test_writer_scope_restore_and_no_new_joint_writes_after_pass6 (test_movement_pass6.MovementPass6Test.test_writer_scope_restore_and_no_new_joint_writes_after_pass6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass6.py", line 798, in test_writer_scope_restore_and_no_new_joint_writes_after_pass6
+    self.assertLess(value, 12, f"{name} runs at or after MoveStride")
+AssertionError: 16 not less than 12 : PickaxeSwing.luau runs at or after MoveStride
+
+======================================================================
+FAIL: test_writer_scope_restore_and_pass7_edit_adds_nothing_new (test_movement_pass7.MovementPass7Test.test_writer_scope_restore_and_pass7_edit_adds_nothing_new)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass7.py", line 849, in test_writer_scope_restore_and_pass7_edit_adds_nothing_new
+    self.assertLess(value, 12, f"{name} runs at or after MoveStride")
+AssertionError: 16 not less than 12 : PickaxeSwing.luau runs at or after MoveStride
+
+======================================================================
+FAIL: test_scope_guards_and_sprint_lean_untouched (test_movement_pass8.MovementPass8Test.test_scope_guards_and_sprint_lean_untouched)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass8.py", line 890, in test_scope_guards_and_sprint_lean_untouched
+    self.assertLess(value, 12, f"{name} runs at or after MoveStride")
+AssertionError: 16 not less than 12 : PickaxeSwing.luau runs at or after MoveStride
+
+======================================================================
+FAIL: test_attribute_order_pinned_lines_scope_and_sprint_lean (test_movement_pass9.MovementPass9Test.test_attribute_order_pinned_lines_scope_and_sprint_lean)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_movement_pass9.py", line 934, in test_attribute_order_pinned_lines_scope_and_sprint_lean
+    self.assertLess(value, 12, f"{name} runs at or after MoveStride")
+AssertionError: 16 not less than 12 : PickaxeSwing.luau runs at or after MoveStride
+
+----------------------------------------------------------------------
+Ran 1395 tests in 56.536s
+
+FAILED (failures=80, skipped=148)

@@ -1,0 +1,9 @@
+{
+  "round": 6,
+  "title": "People walkerAlive and model cleanup binding",
+  "fault": "Unloaded zone can leave a tracked walker orphan.",
+  "fix": "walkerAlive checks workspace descent; bindModelCleanup hooks Destroying and AncestryChanged.",
+  "fix_commit": "f87dda42a",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

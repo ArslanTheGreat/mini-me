@@ -1,0 +1,9 @@
+{
+  "round": 12,
+  "title": "TalkBox stopWalk keeps ride speed",
+  "fault": "Opening a hint while riding zeroed WalkSpeed and blocked the ride.",
+  "fix": "stopWalk returns before saving or zeroing when ridingNow is true.",
+  "fix_commit": "f87dda42a",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -117,6 +117,10 @@ local FEEL_PASS_95 = 95
 local FEEL_PASS_96 = 96
 -- Pickaxe feel pass 97: every fresh bind clears swing timing and arc clock so equip paths settle clean and never start a swing by themselves.
 local FEEL_PASS_97 = 97
+-- Pickaxe feel pass 98: hit beat, break sound and arc follow the tier in hand; a tier swap clears old arcs and delayed old-tier sounds.
+local FEEL_PASS_98 = 98
+-- Pickaxe feel pass 99: put away mid-swing silences juice, missing or unknown tier falls back to wood, rejoin load clears old arc, lean and delayed sound.
+local FEEL_PASS_99 = 99
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -891,6 +895,10 @@ local state = {
 	frameTween = nil,
 	-- Pickaxe feel pass 84: hit number spread counter so rapid numbers fan out instead of stacking on one point.
 	numberSerial = 0,
+	-- Pickaxe feel pass 98: live tier key, tier epoch and impact tier lock so hit beat, break sound and arc use the tier actually equipped.
+	tierKey = nil,
+	tierEpoch = 0,
+	impactTier = nil,
 }
 
 -- Pickaxe feel pass 83: one place to clear every touch drag field so a lost, cancelled or second-finger touch cannot stick.
@@ -1513,8 +1521,9 @@ local function tierKeyOf(tool)
 		return nil
 	end
 	local raw = tool:GetAttribute("Tier")
+	-- Pickaxe feel pass 99: a missing or non-string tier on a bad or older save falls back to wood.
 	if type(raw) ~= "string" then
-		return nil
+		raw = "wood"
 	end
 	if type(Juice.ORDER) ~= "table" then
 		Juice.ORDER = {}
@@ -1523,6 +1532,10 @@ local function tierKeyOf(tool)
 		if key == raw then
 			return key
 		end
+	end
+	-- Pickaxe feel pass 99: an unknown tier key on a bad or older save falls back to wood.
+	if raw ~= nil then
+		return "wood"
 	end
 	return nil
 end
@@ -1539,6 +1552,45 @@ local function tierKeyInHand()
 		end
 	end
 	return nil
+end
+
+-- Pickaxe feel pass 98: one small pitch lift per tier profile so a hit, layer, tail and break knock all speak in the equipped tier's voice.
+local function tierPitchFor(key): number
+	if key == nil then
+		return 1
+	end
+	local row = if type(Juice.PROFILES) == "table" then Juice.PROFILES[key] else nil
+	if type(row) ~= "table" then
+		return 1
+	end
+	return math.clamp(0.96 + (finiteNumber(row.trailWidth, 1) - 1.00) * 0.16, 0.96, 1.08)
+end
+
+-- Pickaxe feel pass 98: apply a live tier change once, cancel old arcs and delayed old-tier sounds, and reset all swing timing memory.
+local function applyTierNow(key, force)
+	if not force and state.tierKey == key then
+		return false
+	end
+	state.tierKey = key
+	state.tierEpoch = (state.tierEpoch or 0) + 1
+	state.nextSlash = 0
+	state.swingSlashDone = false
+	state.lastSwingFrame = nil
+	state.lastSwingWall = nil
+	state.lastArcWall = nil
+	state.lastComboPhase = nil
+	state.impactTier = nil
+	clearLook()
+	return true
+end
+
+-- Pickaxe feel pass 98: read the tier in hand and apply a swap at once, so a click on the swap frame already uses the new tier.
+local function syncTierNow(): string?
+	local key = tierKeyInHand()
+	if key ~= nil and key ~= state.tierKey then
+		applyTierNow(key)
+	end
+	return key
 end
 
 -- Pass 3 round 8: the equipped pickaxe Tier is the authority; BETA_Pick is only the fallback.
@@ -3002,6 +3054,10 @@ local function hitSound()
 	if not Juice.on("sound") then
 		return
 	end
+	-- Pickaxe feel pass 99: no hit sound starts after the pickaxe has left the character, even if an impact event arrives late.
+	if state.tool == nil or typeof(state.tool) ~= "Instance" or state.tool.Parent ~= state.character then
+		return
+	end
 	local character = state.character
 	-- Pass 40 round 17: a non-Instance state character must not be read for its root.
 	if character ~= nil and typeof(character) ~= "Instance" then
@@ -3019,6 +3075,11 @@ local function hitSound()
 	if type(CONFIG.soundVolume) ~= "number" or CONFIG.soundVolume ~= CONFIG.soundVolume or math.abs(CONFIG.soundVolume) == math.huge or CONFIG.soundVolume < 0 then
 		CONFIG.soundVolume = 0.18
 	end
+	-- Pickaxe feel pass 98: lock this hit and every delayed layer, tail and break knock to the tier in hand now.
+	local soundTierKey = syncTierNow() or state.tierKey
+	local soundTierEpoch = state.tierEpoch or 0
+	local soundTierPitch = tierPitchFor(soundTierKey)
+	state.impactTier = soundTierKey
 	hitSoundIndex = hitSoundIndex % #sounds + 1
 	local sound = sounds[hitSoundIndex]
 	sound.SoundId = soundIdNow()
@@ -3027,7 +3088,7 @@ local function hitSound()
 	local soundStage = math.clamp(finiteNumber(state.impactStage, 0), 0, 3)
 	local soundStagePitch = 1 + soundStage * math.clamp(finiteNumber(CONFIG.soundStagePitch, 0.03), 0, 0.12)
 	local orePitch = if state.impactOreHit == true then math.clamp(finiteNumber(CONFIG.oreSoundPitch, 0.92), 0.7, 1.1) else 1
-	sound.PlaybackSpeed = soundPitch(Juice.pitch() * Juice.hitStreakPitch(state.hitHeat) * soundStagePitch * orePitch)
+	sound.PlaybackSpeed = soundPitch(Juice.pitch() * Juice.hitStreakPitch(state.hitHeat) * soundStagePitch * orePitch * soundTierPitch)
 	local hitSoundEpoch = soundEpoch
 	-- Pass 7 round 10: a pooled tick already playing must stop before it restarts from the top.
 	sound:Stop()
@@ -3056,9 +3117,17 @@ local function hitSound()
 		if layerPitch ~= layerPitch or layerPitch <= 0 or math.abs(layerPitch) == math.huge then
 			layerPitch = 1.35
 		end
+		layerPitch = layerPitch * soundTierPitch
 		local layerCharacter = character
 		task.delay(layerDelay, function()
 			if soundEpoch ~= hitSoundEpoch then
+				return
+			end
+			if (state.tierEpoch or 0) ~= soundTierEpoch or tierKeyInHand() ~= soundTierKey then
+				return
+			end
+			-- Pickaxe feel pass 99: a delayed layer never plays after the tool has left the character.
+			if state.tool == nil or typeof(state.tool) ~= "Instance" or state.tool.Parent ~= layerCharacter then
 				return
 			end
 			local guiOk, guiAlive = pcall(function()
@@ -3114,9 +3183,17 @@ local function hitSound()
 		if tailPitch ~= tailPitch or tailPitch <= 0 or math.abs(tailPitch) == math.huge then
 			tailPitch = 0.78
 		end
+		tailPitch = tailPitch * soundTierPitch
 		local tailCharacter = character
 		task.delay(tailDelay, function()
 			if soundEpoch ~= hitSoundEpoch then
+				return
+			end
+			if (state.tierEpoch or 0) ~= soundTierEpoch or tierKeyInHand() ~= soundTierKey then
+				return
+			end
+			-- Pickaxe feel pass 99: a delayed tail never plays after the tool has left the character.
+			if state.tool == nil or typeof(state.tool) ~= "Instance" or state.tool.Parent ~= tailCharacter then
 				return
 			end
 			local guiOk, guiAlive = pcall(function()
@@ -3172,9 +3249,17 @@ local function hitSound()
 		if breakPitch ~= breakPitch or breakPitch <= 0 or math.abs(breakPitch) == math.huge then
 			breakPitch = 0.62
 		end
+		breakPitch = breakPitch * soundTierPitch
 		local breakCharacter = character
 		task.delay(breakDelay, function()
 			if soundEpoch ~= hitSoundEpoch then
+				return
+			end
+			if (state.tierEpoch or 0) ~= soundTierEpoch or tierKeyInHand() ~= soundTierKey then
+				return
+			end
+			-- Pickaxe feel pass 99: a delayed break knock never plays after the tool has left the character.
+			if state.tool == nil or typeof(state.tool) ~= "Instance" or state.tool.Parent ~= breakCharacter then
 				return
 			end
 			local guiOk, guiAlive = pcall(function()
@@ -3839,6 +3924,8 @@ local function swingFrameNow(character)
 end
 
 local function swingSlash()
+	-- Pickaxe feel pass 98: a click on the swap frame syncs to the tier actually in hand before any arc can start.
+	syncTierNow()
 	-- The two-handed clip draws its own moving ribbon. Keep the old cue for fallback rigs.
 	local handle = typeof(state.tool) == "Instance" and state.tool:FindFirstChild("Handle")
 	if handle and handle:FindFirstChild("HG_HarvestArc") then return end
@@ -4903,6 +4990,8 @@ local function onImpact(at, _tier, hitColour, breaking, deposit, lostHP)
 		return
 	end
 	-- Pickaxe feel pass 81: record the swing frame the hit landed on so the hit look reads the same frame as the swing-start arc.
+	-- Pickaxe feel pass 98: a hit on the swap frame syncs first, so the beat, arc and break sound read the tier actually equipped.
+	local equippedKey = syncTierNow()
 	local hitFrame = swingFrameNow(character)
 	local now = os.clock()
 	-- Pickaxe feel pass 87: one click makes one look. A late break event after a shown break hit, or a trailing normal event after a break event that arrived first, is the same click and is dropped.
@@ -4943,9 +5032,11 @@ local function onImpact(at, _tier, hitColour, breaking, deposit, lostHP)
 	state.hitHeat = math.min(finiteNumber(CONFIG.hitStreakMax, 0.24), (state.hitStreak or 0) * finiteNumber(CONFIG.hitStreakStep, 0.08))
 	local colour = profileNow().glow
 	-- Pass 22 round 15: a NaN or infinite hit Colour channel must not reach the slash or flash.
-	if typeof(hitColour) == "Color3" and hitColour.R == hitColour.R and hitColour.G == hitColour.G and hitColour.B == hitColour.B and math.abs(hitColour.R) ~= math.huge and math.abs(hitColour.G) ~= math.huge and math.abs(hitColour.B) ~= math.huge then
+	-- Pickaxe feel pass 98: when an exact pickaxe tier is in hand, the equipped tier glow wins over an old-tier server hit colour.
+	if equippedKey == nil and typeof(hitColour) == "Color3" and hitColour.R == hitColour.R and hitColour.G == hitColour.G and hitColour.B == hitColour.B and math.abs(hitColour.R) ~= math.huge and math.abs(hitColour.G) ~= math.huge and math.abs(hitColour.B) ~= math.huge then
 		colour = hitColour
 	end
+	state.impactTier = equippedKey or state.tierKey
 	-- Pickaxe feel pass 84: a plain miss on air gives no hit bar, no flash and no number.
 	local hitSeam = seamNear(at)
 	if hitSeam ~= nil and typeof(hitSeam) ~= "Instance" then
@@ -5132,8 +5223,15 @@ local function bindTool(tool)
 		return
 	end
 	-- Pickaxe feel pass 79: binding a different pickaxe tool clears the old swing look before the tool swaps.
+	local tierNow = tierKeyOf(tool)
+	local toolChanged = state.tool ~= nil and state.tool ~= tool
+	-- Pickaxe feel pass 79: binding a different pickaxe tool clears the old swing look before the tool swaps.
 	if state.tool ~= nil and state.tool ~= tool then
 		clearLook()
+	end
+	-- Pickaxe feel pass 98: a tool or tier swap clears old arcs, swing timing and delayed old-tier sounds before the new tier binds.
+	if state.tierKey ~= tierNow or toolChanged then
+		applyTierNow(tierNow, toolChanged)
 	end
 	state.tool = tool
 	-- Pickaxe feel pass 97: fresh equip from join, respawn, pickup, death respawn or double tap clears stale swing timing and arc clock, and never starts an arc.
@@ -5198,11 +5296,32 @@ local function releaseTool()
 	impactTint.Enabled = false
 	clearLook()
 	-- Pickaxe feel pass 80: a released tool clears the reported tier key so no stale tier name crosses a swap.
+	-- Pickaxe feel pass 98: release bumps the tier epoch and drops the impact tier lock so no old-tier sound or arc survives unequip.
+	state.tierEpoch = (state.tierEpoch or 0) + 1
+	state.impactTier = nil
 	state.tierKey = nil
 	state.tool = nil
 end
 
 local toolDestroyConns = setmetatable({}, { __mode = "k" })
+
+local toolTierConns = setmetatable({}, { __mode = "k" })
+
+local function watchTier(tool)
+	-- Pickaxe feel pass 98: a Tier attribute change on the held pickaxe applies the swap at once and clears old arcs and sounds.
+	local old = toolTierConns[tool]
+	if old then
+		old:Disconnect()
+	end
+	toolTierConns[tool] = tool:GetAttributeChangedSignal("Tier"):Connect(function()
+		if state.tool == tool then
+			local keyNow = tierKeyOf(tool)
+			if keyNow ~= state.tierKey then
+				applyTierNow(keyNow)
+			end
+		end
+	end)
+end
 
 local function watchDestroy(tool)
 	-- Pickaxe feel pass 79: a pickaxe destroyed by the server while carried releases hit juice, with one connection per tool.
@@ -5216,6 +5335,7 @@ local function watchDestroy(tool)
 			print("[Juice] pickaxe destroyed: hit juice cleared")
 		end
 	end)
+	watchTier(tool)
 end
 
 -- Pickaxe feel pass 95: a card or talk prompt open cancels a held swing look and clears its timing so the next click after close starts at swing one.
@@ -5393,6 +5513,9 @@ local function watchCharacter(character)
 	end))
 	keep(character:GetAttributeChangedSignal("HG_PickSwingReset"):Connect(function()
 		-- Pickaxe feel pass 81: a teleport, swing cancel or reset clears the hit look and its swing timing so the next click starts at swing one.
+		-- Pickaxe feel pass 98: a reset also bumps the tier epoch so delayed old-tier sound callbacks cannot play after a swap reset.
+		state.tierEpoch = (state.tierEpoch or 0) + 1
+		state.impactTier = nil
 		state.swingSlashDone = false
 		state.lastComboPhase = nil
 		state.lastSwingFrame = nil
@@ -5585,6 +5708,20 @@ ReplicatedStorage.ChildRemoved:Connect(function(child)
 	end
 end)
 
+-- Pickaxe feel pass 99: a join or rejoin load with an old swing in flight starts with no leftover arc, lean or delayed sound.
+releaseTool()
+clearLook()
+disconnectAll()
+clearTouchMemory()
+state.swingSlashDone = false
+state.nextSlash = 0
+state.lastComboPhase = nil
+state.lastSwingFrame = nil
+state.lastSwingWall = nil
+state.lastArcWall = nil
+state.tierKey = nil
+state.tierEpoch = (state.tierEpoch or 0) + 1
+state.impactTier = nil
 if player.Character then
 	watchCharacter(player.Character)
 end
@@ -5656,6 +5793,8 @@ print("[Juice] feel pass 94 ready: HG_Riding true and HG_Ride non-empty id on pl
 print("[Juice] feel pass 95 ready: card and talk prompt open cancel the held swing look, prompt close starts clean, tool swap or unequip clears the look and timing, rapid pattern clicks each arc once, a server hit one frame late keeps the hit look without a second arc, clicks while suspended stay silent")
 print("[Juice] feel pass 96 ready: respawn, rejoin and zone teleport clear the swing look and arc clock; tier swap while riding or prompt open keeps the held look silent and updates the tier glow for the next click; bare hand and miss stay silent; no attribute is written")
 print("[Juice] feel pass 97 ready: auto equip on join and respawn, phone tool button while riding or prompt open, backpack pickup, death drop respawn and double tap bind once with a clean look and no self-starting swing; bare hand and suspended clicks stay silent; no attribute is written")
+print("[Juice] feel pass 98 ready: higher and lower tier swaps while held, a swing on the swap frame and two quick swings across a swap clear old arcs and delayed old-tier sounds; hit beat, break sound and arc use the tier actually equipped; bare hand and suspended clicks stay silent; no attribute is written")
+print("[Juice] feel pass 99 ready: put away mid-swing silences juice, missing or unknown tier falls back to wood without error, and a join or rejoin load clears leftover arc, lean and delayed sound")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))

@@ -1052,6 +1052,35 @@ local function untrack(model: Model)
 	end
 end
 
+-- Pass 56 target 2: a walker that leaves the workspace is dropped at once, so an unloaded zone
+-- never leaves an orphan entry in tracked and a return cannot resume a stale route.
+local function walkerAlive(entry: any): boolean
+	local okAlive, alive = pcall(function()
+		return entry ~= nil and entry.model ~= nil and entry.model.Parent ~= nil and entry.model:IsDescendantOf(workspace) == true
+	end)
+	return okAlive and alive == true
+end
+local function bindModelCleanup(model: Model)
+	pcall(function()
+		if not model.Destroying then
+			return
+		end
+		model.Destroying:Connect(function()
+			untrack(model)
+		end)
+	end)
+	pcall(function()
+		if not model.AncestryChanged then
+			return
+		end
+		model.AncestryChanged:Connect(function(_, parent)
+			if parent == nil then
+				untrack(model)
+			end
+		end)
+	end)
+end
+
 People.place = place
 
 -- A person who stays on the spot and turns to the nearest player.
@@ -1214,6 +1243,10 @@ function People.stand(model: Model, home: CFrame)
 	-- Pass 40 round 11: guard the idle tracked insert inside pcall.
 	pcall(function()
 		table.insert(tracked, entry)
+	end)
+	-- Pass 56 target 2: bind cleanup for the idle person too.
+	pcall(function()
+		bindModelCleanup(model)
 	end)
 	return entry
 end
@@ -1419,6 +1452,10 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 	-- Pass 40 round 12: guard the walker tracked insert inside pcall.
 	pcall(function()
 		table.insert(tracked, entry)
+	end)
+	-- Pass 56 target 2: drop the tracked walker the moment its model is destroyed or unloaded.
+	pcall(function()
+		bindModelCleanup(model)
 	end)
 	-- Pass 23 round 14: guard the first walker MoveTo call inside pcall.
 	pcall(function()
@@ -1644,8 +1681,14 @@ local function resumeWalkersAfterLeave(plr)
 	pcall(function()
 		leavingId = if plr then plr.UserId else nil
 	end)
-	for _, entry in ipairs(tracked) do
-		if entry and entry.waypoints and entry.humanoid and entry.model then
+	for i = #tracked, 1, -1 do
+		local entry = tracked[i]
+		if not walkerAlive(entry) then
+			-- Pass 56 target 2: an unloaded walker is removed, never resumed into an empty spot.
+			pcall(function()
+				table.remove(tracked, i)
+			end)
+		elseif entry and entry.waypoints and entry.humanoid and entry.model then
 			local held = false
 			local okHold, hold = pcall(function()
 				return entry.model:GetAttribute("HG_TalkHold")
@@ -1720,17 +1763,40 @@ local function nearWalker(entry, anchor): boolean
 	return false
 end
 
+-- Pass 56 target 4: true when a player stands on or beside a waypoint. The walker must not step
+-- into that player or wait there forever; it skips the occupied spot after a short pause.
+local function playerAtPoint(point: Vector3?, radius: number): boolean
+	if point == nil or not waypointOk(point) then
+		return false
+	end
+	local r2 = radius * radius
+	for _, player in ipairs(Players:GetPlayers()) do
+		local okPos, pos = pcall(function()
+			local ch = player.Character
+			local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
+			if hrp and hrp:IsA("BasePart") then
+				return hrp.Position
+			end
+			return nil
+		end)
+		if okPos and pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+			local dx, dz = pos.X - point.X, pos.Z - point.Z
+			if math.abs(pos.Y - point.Y) <= 3.5 and dx * dx + dz * dz <= r2 then
+				return true
+			end
+		end
+	end
+	return false
+end
+
 RunService.Heartbeat:Connect(function(dt)
 	if not finite(dt) or dt < 0 then
 		dt = 0
 	end
 	for index = #tracked, 1, -1 do
 		local entry = tracked[index]
-		-- Pass 22 round 11: guard the model Parent read in cleanup.
-		local okParent, alive = pcall(function()
-			return entry.model.Parent
-		end)
-		if not okParent or not alive then
+		-- Pass 56 target 2: an unloaded, destroyed or detached model is not a live walker.
+		if not walkerAlive(entry) then
 			table.remove(tracked, index)
 		end
 	end
@@ -1817,11 +1883,36 @@ RunService.Heartbeat:Connect(function(dt)
 			if type(entry.pause) ~= "number" or entry.pause ~= entry.pause or math.abs(entry.pause) == math.huge then
 				entry.pause = 0
 			end
+			local currentTarget = if entry.waypoints then entry.waypoints[entry.index] else nil
+			local targetBusy = playerAtPoint(currentTarget, 2.5)
 			if nearest and best < 4 then
 				local flat = Vector3.new(nearest.X - anchor.X, 0, nearest.Z - anchor.Z).Magnitude
 				if math.abs(nearest.Y - anchor.Y) <= 3.5 and flat < 4 then
-					entry.pause = 1.2
-					entry.paused = true
+					-- Pass 56 target 4: hold outside the player, then skip an occupied waypoint so nobody stalls forever.
+					if targetBusy then
+						entry.playerWait = (entry.playerWait or 0) + dt
+						if entry.playerWait > 1.2 then
+							entry.playerWait = 0
+							entry.index = entry.index % #entry.waypoints + 1
+							entry.pause = 0
+							entry.paused = false
+							entry.rest = nil
+							entry.stuckFor = 0
+							entry.nudges = 0
+							entry.stuckCycles = 0
+							entry.moving = true
+							pcall(function()
+								entry.humanoid:MoveTo(entry.waypoints[entry.index])
+							end)
+						else
+							entry.pause = 1.2
+							entry.paused = true
+						end
+					else
+						entry.playerWait = 0
+						entry.pause = 1.2
+						entry.paused = true
+					end
 				end
 			end
 			-- Pass 19 round 6: read the HG_TalkHold attribute inside pcall.
@@ -1943,15 +2034,29 @@ RunService.Heartbeat:Connect(function(dt)
 					pcall(function()
 						entry.index = entry.index % #entry.waypoints + 1
 					end)
-					-- Pass 47 round 11: stop at the waypoint before the rest so the body does not jitter.
-					pcall(function()
-						entry.humanoid:MoveTo(anchor)
-					end)
-					entry.moving = false
-					entry.rest = 0.35
-					entry.stuckFor = 0
-					entry.nudges = 0
-					entry.stuckCycles = 0
+					-- Pass 56 target 4: if a player is already on the arrival spot, move on at once instead of resting inside them.
+					if playerAtPoint(target, 2.5) then
+						entry.moving = true
+						entry.playerWait = 0
+						entry.rest = nil
+						entry.stuckFor = 0
+						entry.nudges = 0
+						entry.stuckCycles = 0
+						pcall(function()
+							entry.humanoid:MoveTo(entry.waypoints[entry.index])
+						end)
+					else
+						-- Pass 47 round 11: stop at the waypoint before the rest so the body does not jitter.
+						pcall(function()
+							entry.humanoid:MoveTo(anchor)
+						end)
+						entry.moving = false
+						entry.playerWait = 0
+						entry.rest = 0.35
+						entry.stuckFor = 0
+						entry.nudges = 0
+						entry.stuckCycles = 0
+					end
 				else
 					-- Pass 15 round 7: read the walker velocity inside pcall.
 					local okVel, velocity = pcall(function()

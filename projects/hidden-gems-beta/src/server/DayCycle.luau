@@ -28,6 +28,8 @@ DayCycle.STEP_SECONDS = 0.25
 DayCycle.HOLD_ATTRIBUTE = "HG_HoldHour" -- the capture rig sets this to freeze an hour
 DayCycle.HOUR_ATTRIBUTE = "HG_Hour" -- read-only mirror of the hour now showing
 DayCycle.UNDERGROUND_ATTRIBUTE = "HG_Underground"
+DayCycle.PHASE_ATTRIBUTE = "HG_DayPhase"
+DayCycle.PHASE_PLAYS_ATTRIBUTE = "HG_DayPhasePlays"
 
 local CYCLE_SECONDS = DayCycle.CYCLE_MINUTES * 60
 local HOURS_PER_STEP = 24 / CYCLE_SECONDS * DayCycle.STEP_SECONDS
@@ -55,6 +57,24 @@ local function lerpColour(a, b, t)
 		math.floor(lerp(a[1], b[1], t) + 0.5),
 		math.floor(lerp(a[2], b[2], t) + 0.5),
 		math.floor(lerp(a[3], b[3], t) + 0.5))
+end
+
+
+-- Pass 57: named phases for the one-shot transition sound. The sound plays once when a
+-- phase changes, never on start or rejoin into a phase that already changed.
+function DayCycle.phaseFor(hour)
+	if type(hour) ~= "number" and type(hour) ~= "string" then
+		hour = 0
+	end
+	local h = tonumber(hour) or 0
+	if h ~= h or h == math.huge or h == -math.huge then
+		h = 0
+	end
+	h = h % 24
+	if h >= 5 and h < 8 then return "dawn" end
+	if h >= 8 and h < 18 then return "day" end
+	if h >= 18 and h < 21 then return "dusk" end
+	return "night"
 end
 
 -- The light for any hour, as plain numbers, so a test can read it without a running game.
@@ -90,6 +110,104 @@ function DayCycle.preset(hour)
 		atmosHaze = lerp(a.haze, b.haze, t),
 		fogColour = lerpColour(a.fog, b.fog, t),
 	}
+end
+
+
+-- Pass 57: one reusable phase transition Sound, one Play per phase change.
+local PHASE_SOUND = {
+	id = "rbxasset://sounds/electronicpingshort.wav",
+	volume = 0.35,
+	speeds = { dawn = 0.9, day = 1.0, dusk = 0.8, night = 0.65 },
+}
+
+local lastPhase = nil
+local phasePlays = 0
+local phaseSound = nil
+
+local function ensurePhaseSound()
+	if phaseSound and phaseSound.Parent then
+		return phaseSound
+	end
+	if type(workspace.FindFirstChild) ~= "function" then
+		return nil
+	end
+	local existing = workspace:FindFirstChild("DayPhaseSound")
+	if existing and existing:IsA("Sound") then
+		phaseSound = existing
+	else
+		if existing then
+			existing.Name = "DayPhaseSound_legacy"
+		end
+		local made = nil
+		local ok = pcall(function()
+			made = Instance.new("Sound")
+			made.Name = "DayPhaseSound"
+			made.Looped = false
+			made.PlayOnRemove = false
+			made.Volume = PHASE_SOUND.volume
+			made.RollOffMinDistance = 40
+			made.RollOffMaxDistance = 10000
+			made.Parent = workspace
+		end)
+		phaseSound = if ok and made and made:IsA("Sound") then made else nil
+	end
+	if phaseSound then
+		phaseSound.Looped = false
+		phaseSound.PlayOnRemove = false
+		phaseSound.Volume = PHASE_SOUND.volume
+		phaseSound.RollOffMinDistance = 40
+		phaseSound.RollOffMaxDistance = 10000
+	end
+	return phaseSound
+end
+
+local function playPhaseSound(phase)
+	local speed = PHASE_SOUND.speeds[phase] or 1
+	if type(speed) ~= "number" or speed ~= speed or math.abs(speed) == math.huge or speed <= 0 then
+		speed = 1
+	end
+	local sound = ensurePhaseSound()
+	if not sound then
+		return false
+	end
+	sound.SoundId = PHASE_SOUND.id
+	sound.PlaybackSpeed = speed
+	sound.Volume = PHASE_SOUND.volume
+	sound.Looped = false
+	sound.PlayOnRemove = false
+	if sound.IsPlaying then
+		sound:Stop()
+	end
+	sound.TimePosition = 0
+	sound:Play()
+	phasePlays += 1
+	pcall(function()
+		workspace:SetAttribute(DayCycle.PHASE_PLAYS_ATTRIBUTE, phasePlays)
+	end)
+	return true
+end
+
+local function announcePhase(hour, allowPlay)
+	local phase = DayCycle.phaseFor(hour)
+	if lastPhase == nil then
+		-- First apply at start or rejoin adopts the phase already showing and never replays it.
+		lastPhase = phase
+		pcall(function()
+			workspace:SetAttribute(DayCycle.PHASE_ATTRIBUTE, phase)
+		end)
+		return false
+	end
+	if phase == lastPhase then
+		return false
+	end
+	lastPhase = phase
+	pcall(function()
+		workspace:SetAttribute(DayCycle.PHASE_ATTRIBUTE, phase)
+	end)
+	if allowPlay then
+		playPhaseSound(phase)
+	end
+	return true
 end
 
 local lastSignature = nil
@@ -210,6 +328,7 @@ function DayCycle.apply(hour, force)
 		end
 	end
 	workspace:SetAttribute(DayCycle.HOUR_ATTRIBUTE, math.floor(p.hour * 100 + 0.5) / 100)
+	announcePhase(p.hour, true)
 	-- Pass 135: the HG_Sky table is gone. Roblox attributes hold primitives only, so writing a dictionary threw
 	-- "Dictionary is not a supported attribute type" on every tick, and no client reads it any more: the light is
 	-- the server's and every player sees the same values.
@@ -315,6 +434,7 @@ function DayCycle.stop()
 		connection = nil
 	end
 	running = false
+	lastPhase = nil
 	workspace:SetAttribute("HG_DayCycle", false)
 	local okZone = pcall(function()
 		local ZoneLight = require(script.Parent:WaitForChild("ZoneLight", 5))

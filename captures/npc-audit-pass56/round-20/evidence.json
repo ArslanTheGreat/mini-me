@@ -1,0 +1,9 @@
+{
+  "round": 20,
+  "title": "TownFolk walkers inherit occupied guard",
+  "fault": "TownFolk loops run through People.walkLoop and need the guard in both copies.",
+  "fix": "Keep TownFolk copies identical and confirm People.walkLoop carries playerAtPoint skip.",
+  "fix_commit": "f87dda42a",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

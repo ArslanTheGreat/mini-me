@@ -1,0 +1,9 @@
+{
+  "round": 14,
+  "title": "TalkBox watch loop keeps ride speed",
+  "fault": "Per-frame watch loop zeroed WalkSpeed again while riding.",
+  "fix": "Watch loop skips save and zero while ridingNow is true.",
+  "fix_commit": "f87dda42a",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

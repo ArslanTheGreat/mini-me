@@ -1,0 +1,14 @@
+{
+  "pass": 57,
+  "round": 12,
+  "map_file": "projects/hidden-gems/src/client/ZoneSoundscape.luau (map-only module, no BETA copy)",
+  "area": "ZoneSoundscape no loop stacking",
+  "fault": "Repeated refresh checks must reuse the existing bed Sound and not create or Play a second loop.",
+  "fix": "ensure_bed returns the existing Sound; start_zone checks not sound.IsPlaying before one Play.",
+  "test": "scripts/test/test_map_pass57_round12.py",
+  "failed_first": "Ran 20 tests FAILED (failures=14, errors=6; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae80b5c",
+  "studio_play_frames": 0,
+  "test_only": true
+}
