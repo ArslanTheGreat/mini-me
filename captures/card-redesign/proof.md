@@ -25,3 +25,16 @@ large clear portrait of the girl edge to edge inside the frame, bottom half her 
   then LV/BOND. All old data is still there and readable at 12 px or larger.
 - Cards stay clear of the top bar and HUD; at 320 x 400 the card view scrolls rather than shrinking.
 - No new colours, no gold, no tween; BuilderSans only; the 8 px frame shape stays one shape.
+
+## Run 4 reconciliation (TEST ONLY)
+
+- The run 4 lead card shrink (`LEAD_SCALE = 0.65`) is removed. The lead card keeps the full
+  `CARD_W_SCALE = 4.0` big redesign size: **no lead shrink**.
+- The lead offset is now `[1] = CFrame.new(8.8, 0.4, 5.4)`: further right and lower than the
+  run 4 Play-cleared point (`8.4, 0.6, 4.4` with the small card), and closer to the camera on z
+  than pass 39 (`5.4` stays). Cards 2 and 3 keep `(5.0, 0.9, 7.4)` and `(6.2, 0.7, 8.6)`.
+- `floating-card.svg` now shows the full-size card lower right, clear of the FOLLOW THE BEAMS
+  board above it and the LOST MERIDIAN portal to the left, with the top bar and HUD clear.
+- `reconcile-fail-first.txt` is the failing-first log for
+  `scripts/test/test_card_redesign_run4_reconcile.py` before the fix.
+

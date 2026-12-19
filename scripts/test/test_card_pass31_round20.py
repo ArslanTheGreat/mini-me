@@ -37,7 +37,7 @@ class T(unittest.TestCase):
         all_body = art_body + cards_body + comp_body
         for token in ['Ability plate rail left', 'Ability plate rail right', 'Stat plate rail left', 'Stat plate rail right', 'Page pill corner top left', 'Page pill corner top right', 'Page pill corner bottom left', 'Page pill corner bottom right', 'Sentence plate rail left', 'Sentence plate rail right', 'Binder rule cap left', 'Binder rule cap right', 'Mount corner top left', 'Mount corner top right', 'Detail mount corner top left', 'Detail mount corner top right', 'Reveal chip corner bottom left', 'Reveal chip corner bottom right', 'Back drop side rail left', 'Back drop side rail right']:
             self.assertIn(token, all_body, token)
-        fix_block = '-- pass 39: bring the wider floating cards closer to the camera, still right of the shoulder\nlocal OFFSETS = {\n\t[1] = CFrame.new(5.4, 1.3, 5.4),\n\t[2] = CFrame.new(5.0, 0.9, 7.4),\n\t[3] = CFrame.new(6.2, 0.7, 8.6),\n}'
+        fix_block = '-- pass 39: bring the wider floating cards closer to the camera, still right of the shoulder\n-- pass 40: keep the full 4.0 card size; the lead card clears the FOLLOW THE BEAMS board and the\n-- Lost Meridian portal by moving further right and lower while staying close on z\nlocal OFFSETS = {\n\t[1] = CFrame.new(8.8, 0.4, 5.4),\n\t[2] = CFrame.new(5.0, 0.9, 7.4),\n\t[3] = CFrame.new(6.2, 0.7, 8.6),\n}'
         self.assertIn(fix_block, comp_body)
         self.assertNotIn("CFrame.new(3.2, 3.4, 4.4)", comp_body)
         for n in range(1, 21):
