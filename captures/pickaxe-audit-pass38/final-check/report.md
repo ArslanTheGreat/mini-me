@@ -1,0 +1,7 @@
+# Pickaxe audit pass 38 final check
+
+- **Status:** `TEST ONLY`. Studio Play is not reachable from this cloud chat.
+- **Play frames:** 0. No Play claim.
+- **Renumber and overlap:** Pass 37 was already claimed and completed rounds 1-20 by another lane on newest main while this cycle ran; this cycle is pass 38 and did not overwrite pass 37. Three draft faults overlapped pass 37 (OreNodes.letter index, OreNodes.folders root, OreNodes.dress pick requirement); pass 37 fixes were kept and rounds 13, 14 and 16 were replaced with fresh OreNodes.letter non-table LETTERS, ToolOwn.equip non-Instance player and MineLife.healthOf non-Instance player guards.
+- **Fix commits:** `8bd2b497` (rounds 1-12, 15 and 17-20 with tests and map copies) and `9b18ad05` (fresh replacement rounds 13, 14 and 16); merge `4df7d2c8` with newest main including NPC pass 13.
+- **Checks after merge:** all 20 pass 38 tests failed first; fresh replacements 13, 14 and 16 failed first (3 failures); pass 38 `Ran 20 tests in 0.010s OK`; pass 37 `Ran 20 tests in 0.004s OK`; pass 335 `Ran 20 tests in 0.126s OK`; focused pickaxe suite `Ran 1124 tests in 0.643s OK (skipped=211)`; four map copies identical; queue OK; baseline OK; full suite `Ran 5621 tests in 113.413s FAILED (failures=79, skipped=1584)`, all failures outside pass 38/37/335, so count mirror not written. Ledger count after adding pass 38 rows is checked in checks.log.

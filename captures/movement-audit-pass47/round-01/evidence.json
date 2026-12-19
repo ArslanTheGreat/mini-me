@@ -1,0 +1,10 @@
+{
+ "pass": 47,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "04f0bf703",
+ "test": "scripts/test/test_movement_pass47_round01.py",
+ "fix": {
+  "FootDust.num": "FootDust.num passes min and max straight to NumberRange.new; a non-number, NaN or infinite endpoint errors or builds a corrupt emitter size. FootDust.num now sanitizes min and max through numeric-string conversion and finite fallbacks, swaps an inverted range, then calls NumberRange.new."
+ }
+}

@@ -245,7 +245,7 @@ class MovementPass16Test(unittest.TestCase):
         self.assertIn("dead Humanoid", attach)
         self.assertIn("no Humanoid", attach)
         self.assertIn("no HumanoidRootPart", attach)
-        self.assertIn("type(humanoid.Health) == \"number\" and not (humanoid.Health > 0)", attach)
+        self.assertIn("type(humanoid.Health) ~= \"number\" or humanoid.Health ~= humanoid.Health or math.abs(humanoid.Health) == math.huge or not (humanoid.Health > 0)", attach)
         def refuse(health):
             if health is None:
                 return "no Humanoid"
@@ -337,7 +337,7 @@ class MovementPass16Test(unittest.TestCase):
     # ------------------------------------------------------------------ round 13
     def test_round13_stride_stance_allows_steps_aside_for_vault(self) -> None:
         allows = self.section(self.stride_code, "local function stanceAllows", "local function writeLeg")
-        self.assertIn("player:GetAttribute(\"HG_Vault\") == true or character:GetAttribute(\"HG_Vault\") == true", allows)
+        self.assertIn("player:GetAttribute(\"HG_Vault\") == true or (character and character:GetAttribute(\"HG_Vault\") == true)", allows)
         self.assertIn("HG_Climb", allows)
         def allows(vault: bool, climb: bool, stance: str) -> bool:
             if stance != "stand":
@@ -361,7 +361,7 @@ class MovementPass16Test(unittest.TestCase):
     # ------------------------------------------------------------------ round 14
     def test_round14_stride_nan_root_dt_and_look_guard(self) -> None:
         frame = self.section(self.stride_code, "local function frame(dt)", "local function pinHips")
-        self.assertIn("if type(dt) ~= \"number\" or dt ~= dt or dt < 0 then dt = 1 / 60 end", frame)
+        self.assertIn("if type(dt) ~= \"number\" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 1 / 60 end", frame)
         self.assertIn("local step = math.max(dt, 1 / 240)", frame)
         self.assertIn("state.lastPos = nil", frame)
         self.assertIn("restore(state, true)", frame[:frame.index("local last = state.lastPos or here")])
@@ -454,7 +454,7 @@ class MovementPass16Test(unittest.TestCase):
         self.assertIn("if humanoid.Health <= 0 then", self.feel_code)
         arm = self.section(self.feel_code, "local function armFrame(dt)", "RunService:BindToRenderStep")
         self.assertIn("forgetCharacter()", arm[arm.index(feel_guard):])
-        stance_guard = "if not humanoid or not humanoid.Parent or (type(humanoid.Health) ~= \"number\" or humanoid.Health ~= humanoid.Health or humanoid.Health <= 0) or humanoid.Sit == true or humanoid.PlatformStand == true then"
+        stance_guard = "if not humanoid or not humanoid.Parent or (type(humanoid.Health) ~= \"number\" or humanoid.Health ~= humanoid.Health or math.abs(humanoid.Health) == math.huge or humanoid.Health <= 0) or humanoid.Sit == true or humanoid.PlatformStand == true then"
         self.assertIn(stance_guard, self.stance_code)
         stance_frame = self.section(self.stance_code, "local function frame(_dt)", "player.CharacterRemoving")
         dead = stance_frame.index("humanoid.Health <= 0")
@@ -464,7 +464,7 @@ class MovementPass16Test(unittest.TestCase):
         self.assertIn(dust_dead, self.dust_code)
         self.assertIn("if humanoid.Health <= 0 then", self.dust_code)
         dust_step = self.section(self.dust_code, "local function step(dt: number): ()", "local running = false")
-        self.assertIn("if type(dt) ~= \"number\" or dt ~= dt or dt < 0 then dt = 0 end; updateChunks(dt)", dust_step)
+        self.assertIn("if type(dt) ~= \"number\" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end; updateChunks(dt)", dust_step)
         dead_block = dust_step[dust_step.index("if humanoid.Health <= 0 then"):]
         self.assertIn("state.phase = 0", dead_block)
         self.assertIn("stopStepSounds()", dead_block)

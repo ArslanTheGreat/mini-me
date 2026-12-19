@@ -1,0 +1,29 @@
+BEFORE FIX:
+E
+======================================================================
+ERROR: test_clip_line_utf8_length (scripts.test.test_npc_pass21_round08.NpcPass21Round08.test_clip_line_utf8_length)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\scripts\test\test_npc_pass21_round08.py", line 11, in test_clip_line_utf8_length
+    block = code[code.index("local function lineTooLong"):code.index("local function customLinesFor")]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.093s
+
+OK
+
+REGRESSION:
+...ssssssssssss................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 415 tests in 7.172s
+
+OK (skipped=12)

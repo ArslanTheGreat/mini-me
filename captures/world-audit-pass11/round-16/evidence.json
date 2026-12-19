@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "6b75b55c",
+ "test": "scripts/test/test_world_pass11_round16.py",
+ "fix": {
+  "PhotoHelper restores prior camera type": "holdCamera stores the prior CameraType in _G.HG_CAM_TYPE before forcing Scriptable, and releaseCamera clears and restores it when it is not nil or Scriptable, falling back to the pinned Custom line."
+ }
+}

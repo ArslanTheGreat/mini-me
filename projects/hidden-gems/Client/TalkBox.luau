@@ -20,7 +20,14 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
-local playerGui = player:WaitForChild("PlayerGui")
+-- Pass 38 round 18: guard the PlayerGui wait inside pcall.
+local playerGui = nil
+local okPlayerGui = pcall(function()
+	playerGui = player:WaitForChild("PlayerGui")
+end)
+if not okPlayerGui then
+	playerGui = nil
+end
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local HudLayout = require(Shared:WaitForChild("HudLayout"))
 local CloseButton = require(Shared:WaitForChild("CloseButton"))
@@ -30,7 +37,9 @@ local TalkBox = {}
 local MAX_LINES = 3
 local MAX_LINE = 46
 local MAX_NAME = 18
+local MAX_SCAN = 60
 local IDLE_SECONDS = 20
+local FALLBACK_WALK = 18
 local FONT = Enum.Font.BuilderSansBold
 local TEXT = HudLayout.CARD_NAME
 
@@ -45,11 +54,26 @@ local hideAt = 0
 local savedWalk = nil
 local savedHumanoid = nil
 local remote = nil
+local boundRemote = nil
+local boundConnection = nil
 local quietClose = false
 
 local function humanoid()
-	local character = player.Character
-	return character and character:FindFirstChildOfClass("Humanoid") or nil
+	-- Pass 19 round 15: read player.Character inside pcall.
+	local okRead, character = pcall(function()
+		return player.Character
+	end)
+	if not okRead then
+		character = nil
+	end
+	if not character then
+		return nil
+	end
+	-- Pass 14 round 14: a malformed character value is ignored before FindFirstChildOfClass.
+	local okChar, hum = pcall(function()
+		return character:FindFirstChildOfClass("Humanoid")
+	end)
+	return if okChar then hum else nil
 end
 
 local function finiteNumber(value, fallback: number): number
@@ -60,32 +84,98 @@ local function finiteNumber(value, fallback: number): number
 end
 
 local function viewport()
-	local camera = workspace.CurrentCamera
-	local size = camera and camera.ViewportSize or Vector2.new(1280, 720)
-	local w = finiteNumber(size.X, 1280)
-	local h = finiteNumber(size.Y, 720)
+	-- Pass 15 round 17: read the camera ViewportSize inside pcall so a malformed camera is ignored.
+	local okSize, size = pcall(function()
+		return workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or nil
+	end)
+	if not okSize or size == nil then
+		-- Pass 39 round 01: guard the fallback viewport size build inside pcall.
+		pcall(function()
+			size = Vector2.new(1280, 720)
+		end)
+	end
+	-- Pass 12 round 11: read a malformed ViewportSize inside pcall before using its fields.
+	local ok, sx, sy = pcall(function()
+		return size.X, size.Y
+	end)
+	local w = if ok then finiteNumber(sx, 1280) else 1280
+	local h = if ok then finiteNumber(sy, 720) else 720
 	return HudLayout.viewport(w, h)
 end
 
+local function tooLong(text, limit)
+	-- Pass 31 round 01: guard the utf8.len call inside pcall.
+	local okN, n = pcall(utf8.len, text)
+	if not okN or n == nil then
+		return #text > limit
+	end
+	return n > limit
+end
+
+local function clipChars(text, limit)
+	-- Pass 31 round 02: guard the utf8.len call inside pcall.
+	local okN, n = pcall(utf8.len, text)
+	if not okN or n == nil or n <= limit then
+		return text
+	end
+	-- Pass 40 round 01: guard the clip offset read inside pcall.
+	local okStop, stop = pcall(function()
+		local stop = utf8.offset(text, limit + 1)
+		return stop
+	end)
+	if not okStop then
+		stop = nil
+	end
+	if not stop then
+		return text
+	end
+	return string.sub(text, 1, stop - 1)
+end
+
 local function short(text)
-	local one = string.gsub(tostring(text or ""), "%s+", " ")
-	one = string.gsub(one, "^%s+", "")
-	one = string.gsub(one, "%s+$", "")
-	local clean = string.gsub(one, "[,;:]+$", "")
+	-- Pass 40 round 02: guard the text collapse inside pcall.
+	local okOne, one = pcall(function()
+		local one = string.gsub(tostring(text or ""), "%s+", " ")
+		return one
+	end)
+	if not okOne or type(one) ~= "string" then
+		one = ""
+	end
+	-- Pass 41 round 01: guard the short edge trims inside pcall.
+	pcall(function()
+		one = string.gsub(one, "^%s+", "")
+		one = string.gsub(one, "%s+$", "")
+	end)
+	-- Pass 40 round 03: guard the punctuation cleanup inside pcall.
+	local okClean, clean = pcall(function()
+		local clean = string.gsub(one, "[,;:]+$", "")
+		return clean
+	end)
+	if not okClean or type(clean) ~= "string" then
+		clean = one
+	end
 	if clean ~= one then
-		one = clean
-		if not string.match(one, "[%.%!%?]$") then
+		-- Pass 41 round 02: guard the clean trim inside pcall.
+		pcall(function()
+			one = string.gsub(clean, "%s+$", "")
+		end)
+		if one ~= "" and not string.match(one, "[%.%!%?]$") then
 			one = one .. "."
 		end
 	end
-	if #one > MAX_LINE then
-		local cut = string.sub(one, 1, MAX_LINE - 1)
+	if tooLong(one, MAX_LINE) then
+		local cut = clipChars(one, MAX_LINE - 1)
 		local space = string.match(cut, "^(.*)%s")
 		if space and #space > 0 then
 			cut = space
 		end
-		cut = string.gsub(cut, "[,;:]+$", "")
-		if string.match(cut, "[%.%!%?]$") then
+		-- Pass 41 round 03: guard the cut punctuation cleanup inside pcall.
+		pcall(function()
+			cut = string.gsub(cut, "[,;:]+$", "")
+		end)
+		if cut == "" then
+			one = ""
+		elseif string.match(cut, "[%.%!%?]$") then
 			one = cut
 		else
 			one = cut .. "."
@@ -98,169 +188,377 @@ local function shortName(text)
 	local one = string.gsub(tostring(text or ""), "%s+", " ")
 	one = string.gsub(one, "^%s+", "")
 	one = string.gsub(one, "%s+$", "")
-	if #one > MAX_NAME then
-		one = string.sub(one, 1, MAX_NAME) .. "..."
+	if tooLong(one, MAX_NAME) then
+		local cut = clipChars(one, MAX_NAME)
+		local space = string.match(cut, "^(.*)%s")
+		if space and #space > 0 then
+			cut = space
+		end
+		-- Pass 40 round 04: guard the clipped name trim inside pcall.
+		pcall(function()
+			cut = string.gsub(cut, "%s+$", "")
+		end)
+		cut = string.gsub(cut, "[,;:]+$", "")
+		-- Pass 22 round 01: fall back to Villager when the clipped name is only punctuation.
+		if cut == "" then
+			one = ""
+		else
+			one = cut .. "..."
+		end
+	else
+		one = string.gsub(one, "[,;:]+$", "")
 	end
 	return one
 end
 
 local function stopWalk()
-	local hum = humanoid()
+	-- Pass 38 round 19: guard the stopWalk humanoid call inside pcall.
+	local okHum, hum = pcall(humanoid)
+	if not okHum then
+		hum = nil
+	end
 	if not hum then
 		return
 	end
-	if not savedHumanoid then
+	if not savedHumanoid or savedHumanoid ~= hum then
 		savedHumanoid = hum
-		if type(hum.WalkSpeed) == "number" and hum.WalkSpeed == hum.WalkSpeed and hum.WalkSpeed > 0 and hum.WalkSpeed ~= math.huge then
-			savedWalk = hum.WalkSpeed
+		savedWalk = nil
+		-- Pass 17 round 12: read the Humanoid WalkSpeed inside pcall.
+		local okSpeed, speed = pcall(function()
+			return hum.WalkSpeed
+		end)
+		if okSpeed and type(speed) == "number" and speed == speed and speed > 0 and speed ~= math.huge and speed ~= -math.huge then
+			savedWalk = speed
+		else
+			savedWalk = FALLBACK_WALK
 		end
 	end
-	if hum.WalkSpeed ~= 0 then
-		hum.WalkSpeed = 0
-	end
-	box:SetAttribute("TalkWalk", 0)
+	pcall(function()
+		if hum.WalkSpeed ~= 0 then
+			hum.WalkSpeed = 0
+		end
+	end)
+	-- Pass 23 round 04: guard the TalkWalk attribute write inside pcall.
+	pcall(function()
+		box:SetAttribute("TalkWalk", 0)
+	end)
 end
 
 local function giveWalkBack()
-	local hum = humanoid()
-	if savedWalk and savedHumanoid and savedHumanoid == hum and hum.Parent then
-		hum.WalkSpeed = savedWalk
+	-- Pass 38 round 20: guard the giveWalkBack humanoid call inside pcall.
+	local okHum, hum = pcall(humanoid)
+	if not okHum then
+		hum = nil
+	end
+	-- Pass 12 round 12: never restore a non-finite saved walk speed.
+	if type(savedWalk) == "number" and savedWalk == savedWalk and math.abs(savedWalk) ~= math.huge
+		and savedHumanoid and savedHumanoid == hum then
+		-- Pass 18 round 19: guard the live Parent read and the WalkSpeed write inside pcall.
+		local okParent, alive = pcall(function()
+			return hum.Parent
+		end)
+		if okParent and alive then
+			pcall(function()
+				hum.WalkSpeed = savedWalk
+			end)
+		end
 	end
 	savedWalk = nil
 	savedHumanoid = nil
 	if box then
-		box:SetAttribute("TalkWalk", hum and hum.WalkSpeed or -1)
+		-- Pass 19 round 14: read the restored WalkSpeed inside pcall for the TalkWalk attribute.
+		local walk = -1
+		if hum then
+			local okWalk, speed = pcall(function()
+				return hum.WalkSpeed
+			end)
+			if okWalk and type(speed) == "number" and speed == speed and math.abs(speed) ~= math.huge then
+				walk = speed
+			end
+		end
+		-- Pass 23 round 05: guard the TalkWalk restore attribute write inside pcall.
+		pcall(function()
+			box:SetAttribute("TalkWalk", walk)
+		end)
 	end
 end
 
 -- The four ways out all land here.
 function TalkBox.hide()
-	local wasOpen = box ~= nil and box.Visible
+	if not box then
+		return
+	end
+	-- Pass 24 round 01: guard the open-state box.Visible read inside pcall.
+	local okOpen, wasOpen = pcall(function()
+		local wasOpen = box ~= nil and box.Visible
+		return wasOpen
+	end)
+	if not okOpen then
+		wasOpen = false
+	end
 	if box then
-		box.Visible = false
+		-- Pass 23 round 01: guard the box visibility write on a malformed UI.
+		pcall(function()
+			box.Visible = false
+		end)
 	end
 	if catcher then
-		catcher.Visible = false
+		-- Pass 23 round 01: guard the catcher visibility write on a malformed UI.
+		pcall(function()
+			catcher.Visible = false
+		end)
 	end
 	hideAt = 0
 	-- Tell the server the box was closed by hand, so the next E press opens fresh lines.
-	if wasOpen and remote and type(remote.FireServer) == "function" then
+	-- Pass 26 round 04: guard the close-message eligibility check inside pcall.
+	local okClose, canClose = pcall(function()
+		if wasOpen and remote and type(remote.FireServer) == "function" then
+			return true
+		end
+		return false
+	end)
+	if okClose and canClose then
 		if not quietClose then
 			pcall(function()
 				remote:FireServer("closed")
 			end)
 		end
 	end
-	giveWalkBack()
-	box:SetAttribute("TalkOpen", false)
-	box:SetAttribute("TalkLines", 0)
-	box:SetAttribute("TalkWho", "")
-	box:SetAttribute("TalkText", "")
+	-- Pass 32 round 19: guard the giveWalkBack call inside pcall.
+	pcall(function()
+		giveWalkBack()
+	end)
+	-- Pass 23 round 02: guard the talk box attribute clears on a malformed box.
+	pcall(function()
+		box:SetAttribute("TalkOpen", false)
+		box:SetAttribute("TalkLines", 0)
+		box:SetAttribute("TalkWho", "")
+		box:SetAttribute("TalkSpeaker", "")
+		box:SetAttribute("TalkText", "")
+		box:SetAttribute("TalkClear", false)
+	end)
 	if who then
-		who.Text = ""
+		-- Pass 22 round 02: guard clearing the speaker and rows on a malformed label.
+		pcall(function()
+			who.Text = ""
+		end)
 	end
 	for index = 1, MAX_LINES do
-		rows[index].Text = ""
+		pcall(function()
+			rows[index].Text = ""
+		end)
 	end
 end
 
 local function build()
-	screen = Instance.new("ScreenGui")
-	screen.Name = "HG_TalkScreen"
-	screen.ResetOnSpawn = false
-	screen.IgnoreGuiInset = true
-	screen.DisplayOrder = 41
-	screen.Parent = playerGui
+	-- Pass 29 round 01: guard creating, naming and styling the talk screen inside pcall.
+	-- Pass 37 round 01: guard screen creation, naming and config inside pcall.
+	local okScreen = pcall(function()
+		screen = Instance.new("ScreenGui")
+		screen.Name = "HG_TalkScreen"
+		screen.ResetOnSpawn = false
+		screen.IgnoreGuiInset = true
+		screen.DisplayOrder = 41
+	end)
+	if not okScreen then
+		screen = nil
+	end
+	-- Pass 26 round 03: guard attaching the talk screen inside pcall.
+	pcall(function()
+		screen.Parent = playerGui
+	end)
 
 	-- a tap outside the box: a full screen catcher BEHIND the box, so the box is never under its own catcher
-	catcher = Instance.new("TextButton")
-	catcher.Name = "HG_TalkCatcher"
-	catcher.BackgroundTransparency = 1
-	catcher.Text = ""
-	catcher.Size = UDim2.fromScale(1, 1)
-	catcher.ZIndex = 1
-	catcher.Visible = false
-	catcher.Parent = screen
-	catcher.Activated:Connect(TalkBox.hide)
+	-- Pass 27 round 02: guard creating, naming and attaching the catcher inside pcall.
+	local okCatcher = pcall(function()
+		catcher = Instance.new("TextButton")
+		catcher.Name = "HG_TalkCatcher"
+		catcher.BackgroundTransparency = 1
+		catcher.Text = ""
+		catcher.Size = UDim2.fromScale(1, 1)
+		catcher.ZIndex = 1
+		catcher.Visible = false
+		catcher.Parent = screen
+	end)
+	if not okCatcher then
+		catcher = nil
+	end
+	-- Pass 25 round 01: guard the catcher close connection inside pcall.
+	pcall(function()
+		catcher.Activated:Connect(TalkBox.hide)
+	end)
 
-	box = Instance.new("Frame")
-	box.Name = "HG_TalkBox"
-	box.Visible = false
-	box.ZIndex = 2
-	box.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
-	box.BackgroundTransparency = 0.08
-	box.BorderSizePixel = 0
-	box.Parent = screen
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 10)
-	corner.Parent = box
-	local stroke = Instance.new("UIStroke")
-	stroke.Color = Color3.fromRGB(186, 146, 84)
-	stroke.Parent = box
+	-- Pass 29 round 02: guard creating, naming and styling the talk box inside pcall.
+	local okBox = pcall(function()
+		box = Instance.new("Frame")
+		box.Name = "HG_TalkBox"
+		box.Visible = false
+		box.ZIndex = 2
+		box.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
+		box.BackgroundTransparency = 0.08
+		box.BorderSizePixel = 0
+	end)
+	if not okBox then
+		box = nil
+	end
+	-- Pass 26 round 03: guard attaching the talk box inside pcall.
+	pcall(function()
+		box.Parent = screen
+	end)
+	-- Pass 27 round 03: guard creating and attaching the box decorations inside pcall.
+	local okDecor = pcall(function()
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(0, 10)
+		corner.Parent = box
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = Color3.fromRGB(186, 146, 84)
+		stroke.Parent = box
+	end)
 
-	who = Instance.new("TextLabel")
-	who.Name = "Who"
-	who.BackgroundTransparency = 1
-	who.Position = UDim2.new(0, 12, 0, 6)
-	who.Size = UDim2.new(1, -(CloseButton.W + CloseButton.INSET * 2 + 12), 0, 26)
-	who.Font = FONT
-	who.TextSize = TEXT
-	who.TextXAlignment = Enum.TextXAlignment.Left
-	who.TextColor3 = Color3.fromRGB(255, 196, 96)
-	who.ZIndex = 3
-	who.Text = ""
-	who.Parent = box
+	-- Pass 27 round 04: guard creating, naming and attaching the speaker label inside pcall.
+	local okWhoMake = pcall(function()
+		who = Instance.new("TextLabel")
+		who.Name = "Who"
+		who.BackgroundTransparency = 1
+		who.Position = UDim2.new(0, 12, 0, 6)
+		who.Size = UDim2.new(1, -(CloseButton.W + CloseButton.INSET * 2 + 12), 0, 26)
+		who.Font = FONT
+		who.TextSize = TEXT
+		who.TextXAlignment = Enum.TextXAlignment.Left
+		who.TextColor3 = Color3.fromRGB(255, 196, 96)
+		who.ZIndex = 3
+		who.Text = ""
+		who.Parent = box
+	end)
+	if not okWhoMake then
+		who = nil
+	end
+
+	-- Pass 20 round 13: a thin gold rule under the revealed name separates speaker from dialog.
+	-- Pass 28 round 19: guard the divider rule creation, styling and attachment inside pcall.
+	-- Pass 37 round 02: guard creating, sizing and attaching the speaker rule inside pcall.
+	local okRule = pcall(function()
+		local rule = Instance.new("Frame")
+		rule.Name = "WhoRule"
+		rule.BackgroundColor3 = Color3.fromRGB(186, 146, 84)
+		rule.BackgroundTransparency = 0.35
+		rule.BorderSizePixel = 0
+		rule.Position = UDim2.new(0, 12, 0, 31)
+		rule.Size = UDim2.new(1, -24, 0, 1)
+		rule.ZIndex = 3
+		rule.Parent = box
+	end)
+	if not okRule then
+		-- Pass 39 round 02: guard the speaker rule failure warn inside pcall.
+		pcall(function()
+			warn("[TalkBox] who rule failed")
+		end)
+	end
 
 	for index = 1, MAX_LINES do
-		local row = Instance.new("TextLabel")
-		row.Name = "Line" .. index
-		row.BackgroundTransparency = 1
-		row.Position = UDim2.fromOffset(12, 34 + (index - 1) * 20)
-		row.Size = UDim2.new(1, -24, 0, 20)
-		row.Font = FONT
-		row.TextSize = TEXT
-		row.TextWrapped = true
-		row.TextXAlignment = Enum.TextXAlignment.Left
-		row.TextColor3 = Color3.fromRGB(245, 241, 230)
-		row.ZIndex = 3
-		row.Text = ""
-		row.Parent = box
-		local limit = Instance.new("UITextSizeConstraint")
-		limit.MaxTextSize = TEXT
-		limit.Parent = row
-		rows[index] = row
+		-- Pass 27 round 05: guard creating and attaching each line row inside pcall.
+		local okRow = pcall(function()
+			local row = Instance.new("TextLabel")
+			row.Name = "Line" .. index
+			row.BackgroundTransparency = 1
+			row.Position = UDim2.fromOffset(12, 34 + (index - 1) * 20)
+			row.Size = UDim2.new(1, -24, 0, 20)
+			row.Font = FONT
+			row.TextSize = TEXT
+			row.TextWrapped = true
+			row.TextXAlignment = Enum.TextXAlignment.Left
+			row.TextColor3 = Color3.fromRGB(245, 241, 230)
+			row.ZIndex = 3
+			row.Text = ""
+			row.Parent = box
+			local limit = Instance.new("UITextSizeConstraint")
+			limit.MaxTextSize = TEXT
+			limit.Parent = row
+			rows[index] = row
+		end)
+		-- Pass 33 round 19: guard the whole row cleanup branch inside pcall.
+		pcall(function()
+			if not okRow then rows[index] = nil end
+		end)
 	end
 
 	-- the one shared close button, 100 x 26, top right, 6 px inside
-	local close = CloseButton.make(box)
-	close.ZIndex = 4
-	close.Activated:Connect(TalkBox.hide)
+	-- Pass 29 round 03: guard building the shared close button inside pcall.
+	-- Pass 37 round 03: guard the shared close button build and z-order write inside pcall.
+	local okCloseMake, close = pcall(function()
+		local close = CloseButton.make(box)
+		close.ZIndex = 4
+		return close
+	end)
+	if not okCloseMake then
+		close = nil
+	end
+	if not close then
+		local function fallbackClose()
+			local close = nil
+			local okClose = pcall(function()
+				close = CloseButton.make(box)
+				close.ZIndex = 4
+			end)
+			if not okClose then
+				close = nil
+			end
+			return close
+		end
+		close = fallbackClose()
+	end
+	-- Pass 25 round 01: guard the close button connection inside pcall.
+	pcall(function()
+		close.Activated:Connect(TalkBox.hide)
+	end)
 
 	-- the "…" press: the last press of a conversation closes it
-	more = Instance.new("TextButton")
-	more.Name = "More"
-	more.BackgroundTransparency = 1
-	more.Font = FONT
-	more.TextSize = TEXT
-	more.TextColor3 = Color3.fromRGB(245, 241, 230)
-	more.Text = "…"
-	more.AnchorPoint = Vector2.new(1, 1)
-	more.Position = UDim2.new(1, -6, 1, -6)
-	more.Size = UDim2.fromOffset(44, 26)
-	more.ZIndex = 4
-	more.Parent = box
-	more.Activated:Connect(TalkBox.hide)
+	-- Pass 28 round 20: guard the More button creation, styling and attachment inside pcall.
+	-- Pass 37 round 04: guard creating, configuring and attaching the more button inside pcall.
+	local okMore = pcall(function()
+		more = Instance.new("TextButton")
+		more.Name = "More"
+		more.BackgroundTransparency = 1
+		more.Font = FONT
+		more.TextSize = TEXT
+		more.TextColor3 = Color3.fromRGB(245, 241, 230)
+		more.Text = "…"
+		more.AnchorPoint = Vector2.new(1, 1)
+		more.Position = UDim2.new(1, -6, 1, -6)
+		more.Size = UDim2.fromOffset(44, 26)
+		more.ZIndex = 4
+		more.Parent = box
+	end)
+	if not okMore then
+		more = nil
+	end
+	-- Pass 25 round 01: guard the more button connection inside pcall.
+	pcall(function()
+		more.Activated:Connect(TalkBox.hide)
+	end)
 end
 
 local function place()
 	if not box then
 		return
 	end
-	local vp = viewport()
-	local r = HudLayout.talkBox(vp)
-	box.Position = UDim2.fromOffset(r.x, r.y)
-	box.Size = UDim2.fromOffset(r.w, r.h)
-	box:SetAttribute("TalkRect", string.format("%d,%d,%d,%d", r.x, r.y, r.w, r.h))
+	-- Pass 39 round 03: guard the viewport read inside pcall.
+	local okVp, vp = pcall(viewport)
+	if not okVp then
+		return
+	end
+	-- Pass 22 round 05: guard the layout rect read and box placement.
+	local okRect, r = pcall(function()
+		return HudLayout.talkBox(vp)
+	end)
+	if not okRect or type(r) ~= "table" then
+		return
+	end
+	pcall(function()
+		box.Position = UDim2.fromOffset(r.x, r.y)
+		box.Size = UDim2.fromOffset(r.w, r.h)
+		box:SetAttribute("TalkRect", string.format("%d,%d,%d,%d", r.x, r.y, r.w, r.h))
+	end)
 end
 
 -- Show up to three short lines from one person. No lines means the conversation is over.
@@ -270,150 +568,414 @@ function TalkBox.say(name, lines)
 	end
 	if type(lines) ~= "table" or #lines == 0 then
 		quietClose = true
-		TalkBox.hide()
+		-- Pass 38 round 16: guard the empty lines hide call inside pcall.
+		pcall(function()
+			TalkBox.hide()
+		end)
 		quietClose = false
 		return
 	end
 	shown = {}
 	local seenLine = {}
-	for index = 1, #lines do
+	local scan = math.min(#lines, MAX_SCAN)
+	for index = 1, scan do
 		if #shown >= MAX_LINES then
 			break
 		end
 		if type(lines[index]) == "string" then
-			local line = short(lines[index])
+			-- Pass 29 round 04: guard short(line) inside pcall; a failed line is skipped.
+			local okLine, line = pcall(function()
+				return short(lines[index])
+			end)
+			if not okLine or type(line) ~= "string" then
+				line = ""
+			end
 			if line ~= "" and not seenLine[line] then
-				seenLine[line] = true
-				shown[#shown + 1] = line
+				-- Pass 41 round 04: guard the seen line and shown insert inside pcall.
+				pcall(function()
+					seenLine[line] = true
+					shown[#shown + 1] = line
+				end)
 			end
 		end
 	end
 	if #shown == 0 then
 		quietClose = true
-		TalkBox.hide()
+		-- Pass 38 round 17: guard the empty shown hide call inside pcall.
+		pcall(function()
+			TalkBox.hide()
+		end)
 		quietClose = false
 		return
 	end
 	for index = 1, MAX_LINES do
-		rows[index].Text = shown[index] or ""
+		-- Pass 19 round 17: guard the row text write inside pcall.
+		pcall(function()
+			rows[index].Text = shown[index] or ""
+		end)
 	end
 	local shownName = ""
 	if type(name) == "string" then
-		shownName = shortName(name)
+		-- Pass 29 round 05: guard shortName(name) inside pcall.
+		local okShort, shorted = pcall(function()
+			shownName = shortName(name)
+		end)
+		if not okShort or type(shownName) ~= "string" then
+			shownName = ""
+		end
 	end
 	if shownName == "" then
 		shownName = "Villager"
 	end
-	who.Text = string.upper(HudLayout.displayName(shownName))
-	place()
-	box.Visible = true
-	catcher.Visible = true
-	hideAt = os.clock() + IDLE_SECONDS
-	stopWalk()
-	box:SetAttribute("TalkOpen", true)
-	box:SetAttribute("TalkLines", #shown)
-	box:SetAttribute("TalkWho", who.Text)
-	box:SetAttribute("TalkText", table.concat(shown, " | "))
+	-- Pass 22 round 06: guard the display-name layout call and fall back to the shown name.
+	local okWho = pcall(function()
+		who.Text = string.upper(HudLayout.displayName(shownName))
+	end)
+	if not okWho then
+		pcall(function()
+			who.Text = string.upper(shownName)
+		end)
+	end
+	-- Pass 35 round 17: guard the say place call inside pcall.
+	pcall(function()
+		place()
+	end)
+	-- Pass 23 round 03: guard showing the box and catcher on a malformed UI.
+	pcall(function()
+		box.Visible = true
+	end)
+	pcall(function()
+		catcher.Visible = true
+	end)
+	-- Pass 39 round 04: guard the idle timer clock read inside pcall.
+	local okIdle, nowIdle = pcall(function()
+		return os.clock() + IDLE_SECONDS
+	end)
+	if okIdle and type(nowIdle) == "number" then
+		hideAt = nowIdle
+	else
+		hideAt = 0
+	end
+	-- Pass 36 round 17: guard the stopWalk call inside pcall.
+	pcall(function()
+		stopWalk()
+	end)
+	-- Pass 24 round 02: guard the talk box attribute writes inside pcall.
+	pcall(function()
+		box:SetAttribute("TalkOpen", true)
+		box:SetAttribute("TalkLines", #shown)
+		box:SetAttribute("TalkWho", who.Text)
+		box:SetAttribute("TalkSpeaker", shownName)
+		box:SetAttribute("TalkText", table.concat(shown, " | "))
+	end)
 end
 
 build()
 place()
 
-UserInputService.InputBegan:Connect(function(input, processed)
-	if processed then
-		return
-	end
-	if input.KeyCode == Enum.KeyCode.Escape and box and box.Visible then
-		TalkBox.hide()
-	end
+-- Pass 27 round 01: guard the Escape input connection inside pcall.
+local okInput = pcall(function()
+	UserInputService.InputBegan:Connect(function(input, processed)
+		if processed then
+			return
+		end
+		-- Pass 24 round 03: guard the Escape handler box.Visible read inside pcall.
+		local okEscape, escapeVisible = pcall(function()
+			return input.KeyCode == Enum.KeyCode.Escape and box and box.Visible
+		end)
+		if okEscape and escapeVisible then
+			TalkBox.hide()
+		end
+	end)
 end)
 
 -- The bag, the gems page and the shop all take the screen; when one opens the box gives way, which is what
 -- the bag key does when a player presses it while talking.
 local panels = { "HG_Bag", "HG_Gems", "HG_Shop" }
 
+local function tallEnough(gui): boolean
+	if not gui then
+		return false
+	end
+	-- Pass 14 round 12: read a GuiObject height inside pcall before comparing it.
+	local okSize, sy = pcall(function()
+		return gui.AbsoluteSize.Y
+	end)
+	return okSize and type(sy) == "number" and sy == sy and math.abs(sy) ~= math.huge and sy > 200
+end
+
 local function panelOpen(): boolean
-	local edge = playerGui:GetAttribute("EdgeMenu")
+	-- Pass 22 round 03: guard the EdgeMenu attribute read inside pcall and keep the old pin line.
+	local edge = nil
+	local okEdge, edgeValue = pcall(function()
+		local edge = playerGui:GetAttribute("EdgeMenu")
+		return edge
+	end)
+	if okEdge then
+		edge = edgeValue
+	end
 	if type(edge) == "string" and edge ~= "" then
 		return true
 	end
-	local snipe = playerGui:FindFirstChild("SnipeHud")
+	-- Pass 24 round 04: guard the SnipeHud lookup inside pcall.
+	local okSnipe, snipe = pcall(function()
+		local snipe = playerGui:FindFirstChild("SnipeHud")
+		return snipe
+	end)
+	if not okSnipe then
+		snipe = nil
+	end
 	if snipe then
 		for _, name in ipairs({ "HG_Guidebook", "HG_Gemkin", "HG_Settings" }) do
-			local frame = snipe:FindFirstChild(name, true)
-			if frame and frame:IsA("GuiObject") and frame.Visible and frame.AbsoluteSize.Y > 200 then
-				return true
+			-- Pass 19 round 16: guard the snipe frame lookup inside pcall.
+			local okFind, frame = pcall(function()
+				return snipe:FindFirstChild(name, true)
+			end)
+			if okFind and frame then
+				-- Pass 16 round 11: guard the snipe frame IsA inside pcall.
+				local okFrame, isFrame = pcall(function()
+					return frame:IsA("GuiObject")
+				end)
+				-- Pass 25 round 03: guard the snipe frame Visible read inside pcall.
+				local okVisible, visible = pcall(function()
+					if okFrame and isFrame and frame.Visible and tallEnough(frame) then
+						return true
+					end
+					return false
+				end)
+				if okVisible and visible then
+					return true
+				end
 			end
 		end
 	end
 	for _, name in ipairs(panels) do
-		local gui = playerGui:FindFirstChild(name)
-		if gui and gui:IsA("ScreenGui") then
-			for _, child in ipairs(gui:GetDescendants()) do
-				if child:IsA("GuiObject") and child.Visible and child.AbsoluteSize.Y > 200 then
-					return true
+		-- Pass 24 round 04: guard the panel FindFirstChild lookup inside pcall.
+		local okGuiFind, gui = pcall(function()
+			local gui = playerGui:FindFirstChild(name)
+			return gui
+		end)
+		if not okGuiFind then
+			gui = nil
+		end
+		-- Pass 16 round 12: guard the panel Gui IsA inside pcall.
+		local okGui, isGui = pcall(function()
+			return gui:IsA("ScreenGui")
+		end)
+		if okGui and isGui then
+			-- Pass 22 round 04: guard the panel descendant scan inside pcall.
+			local okPanel, open = pcall(function()
+				for _, child in ipairs(gui:GetDescendants()) do
+					-- Pass 17 round 11: guard the panel child IsA check inside pcall.
+					local okChild, isChild = pcall(function()
+						return child:IsA("GuiObject")
+					end)
+					-- Pass 25 round 04: guard the panel child Visible read inside pcall.
+					local okVisible, visible = pcall(function()
+						if okChild and isChild and child.Visible and tallEnough(child) then
+							return true
+						end
+						return false
+					end)
+					if okVisible and visible then
+						return true
+					end
 				end
+				return false
+			end)
+			if okPanel and open then
+				return true
 			end
 		end
 	end
 	return false
 end
 
-local function watch()
-	if not box or not box.Visible then
+local function bindRemote(event)
+	if not event or event == boundRemote then
 		return
+	end
+	-- Pass 25 round 02: guard the old connection Disconnect check and call inside pcall.
+	local okOld, canDisconnect = pcall(function()
+		if boundConnection and type(boundConnection.Disconnect) == "function" then
+			return true
+		end
+		return false
+	end)
+	if okOld and canDisconnect then
+		pcall(function()
+			boundConnection:Disconnect()
+		end)
+	end
+	boundConnection = nil
+	boundRemote = event
+	-- Pass 12 round 13: guard the IsA check so a non-Instance event cannot error the bind.
+	local okRemote, isRemote = pcall(function()
+		return event:IsA("RemoteEvent")
+	end)
+	if okRemote and isRemote then
+		-- Pass 13 round 7: only a validated RemoteEvent becomes the live talk remote.
+		remote = event
+		-- Pass 14 round 13: a bad OnClientEvent connect cannot error the bind.
+		local okConnect, connection = pcall(function()
+			return event.OnClientEvent:Connect(TalkBox.say)
+		end)
+		if okConnect then
+			boundConnection = connection
+		end
+	end
+end
+
+local function watch()
+	-- Pass 22 round 07: guard the live remote lookup inside pcall.
+	local okFind, live = pcall(function()
+		local live = ReplicatedStorage:FindFirstChild("HG_Talk")
+		return live
+	end)
+	if not okFind then
+		live = nil
+	end
+	-- Pass 16 round 13: guard the live remote IsA inside pcall.
+	local okLive, isLive = pcall(function()
+		return live:IsA("RemoteEvent")
+	end)
+	if live and live ~= boundRemote and okLive and isLive then
+		-- Pass 30 round 09: guard the bindRemote call inside pcall.
+		pcall(function()
+			bindRemote(live)
+		end)
+	end
+	-- Pass 24 round 03: guard the watch box.Visible read inside pcall.
+	local okOpen, open = pcall(function()
+		return not box or not box.Visible
+	end)
+	if not okOpen or open then
+		return
+	end
+	-- Pass 15 round 18: a corrupt hide timer cannot error the watch loop.
+	if type(hideAt) ~= "number" or hideAt ~= hideAt or math.abs(hideAt) == math.huge then
+		hideAt = 0
 	end
 	if os.clock() > hideAt then
-		TalkBox.hide()
+		-- Pass 35 round 18: guard the timeout hide call inside pcall.
+		pcall(function()
+			TalkBox.hide()
+		end)
 		return
 	end
-	if panelOpen() then
-		TalkBox.hide()
+	-- Pass 29 round 06: guard the panelOpen check inside pcall.
+	local okPanel, panelShown = pcall(function()
+		return panelOpen()
+	end)
+	if okPanel and panelShown then
+		-- Pass 36 round 18: guard the panel open hide call inside pcall.
+		pcall(function()
+			TalkBox.hide()
+		end)
 		return
 	end
 	-- the walk stays stopped while the box is up, even if something else writes the humanoid
-	local hum = humanoid()
+	-- Pass 34 round 18: guard the humanoid call inside pcall.
+	local okHum, hum = pcall(humanoid)
+	if not okHum then
+		hum = nil
+	end
 	if savedHumanoid and savedHumanoid ~= hum then
 		-- A new body owns its own walk speed; close the old life's talk instead of freezing the new rig.
-		TalkBox.hide()
+		-- Pass 35 round 19: guard the humanoid change hide call inside pcall.
+		pcall(function()
+			TalkBox.hide()
+		end)
 		return
 	end
 	if hum and not savedHumanoid then
 		savedHumanoid = hum
-		if type(hum.WalkSpeed) == "number" and hum.WalkSpeed == hum.WalkSpeed and hum.WalkSpeed > 0 and hum.WalkSpeed ~= math.huge then
-			savedWalk = hum.WalkSpeed
+		-- Pass 18 round 20: read the Humanoid WalkSpeed inside pcall.
+		local okSpeed, speed = pcall(function()
+			return hum.WalkSpeed
+		end)
+		if okSpeed and type(speed) == "number" and speed == speed and speed > 0 and speed ~= math.huge and speed ~= -math.huge then
+			savedWalk = speed
+		else
+			savedWalk = FALLBACK_WALK
 		end
 	end
-	if hum and hum.WalkSpeed ~= 0 then
-		hum.WalkSpeed = 0
+	-- Pass 18 round 20: write the stopped walk inside pcall.
+	if hum then
+		pcall(function()
+			if hum.WalkSpeed ~= 0 then
+				hum.WalkSpeed = 0
+			end
+		end)
 	end
+	-- Pass 21 round 19: re-place the open box when the viewport changes.
+	-- Pass 34 round 19: guard the place call inside pcall.
+	pcall(function()
+		place()
+	end)
 	local vp = viewport()
-	local mine = HudLayout.talkBox(vp)
-	local bar = HudLayout.bottomBar(vp).row
-	local guide = HudLayout.guideRect()
-	local bag = HudLayout.bagRect(vp, HudLayout.BAG_PANEL_H)
-	box:SetAttribute("TalkClear", not (HudLayout.crosses(mine, bar) or HudLayout.crosses(mine, guide)
-		or HudLayout.crosses(mine, bag)))
+	-- Pass 17 round 13: guard the layout calls inside pcall so corrupt layout data cannot error the watch loop.
+	local okLayout, mine, bar, guide, bag = pcall(function()
+		return HudLayout.talkBox(vp), HudLayout.bottomBar(vp).row, HudLayout.guideRect(), HudLayout.bagRect(vp, HudLayout.BAG_PANEL_H)
+	end)
+	if not okLayout then
+		return
+	end
+	local okClear, clear = pcall(function()
+		return not (HudLayout.crosses(mine, bar) or HudLayout.crosses(mine, guide) or HudLayout.crosses(mine, bag))
+	end)
+	if okClear then
+		-- Pass 23 round 06: guard the TalkClear attribute write inside pcall.
+		pcall(function()
+			box:SetAttribute("TalkClear", clear)
+		end)
+	end
 end
 
-remote = ReplicatedStorage:WaitForChild("HG_Talk", 30)
-if remote and remote:IsA("RemoteEvent") then
-	remote.OnClientEvent:Connect(TalkBox.say)
+-- Pass 26 round 01: guard the HG_Talk remote wait inside pcall.
+local okWait = pcall(function()
+	remote = ReplicatedStorage:WaitForChild("HG_Talk", 30)
+end)
+if not okWait then
+	remote = nil
 end
+-- Pass 36 round 19: guard the startup bindRemote call inside pcall.
+pcall(function()
+	bindRemote(remote)
+end)
 
-player.CharacterRemoving:Connect(function()
+-- Pass 26 round 02: guard the CharacterRemoving connection inside pcall.
+local okRemoving = pcall(function()
+	return player.CharacterRemoving:Connect(function()
 	-- The saved speed belongs to the old body; never carry it across a respawn.
 	savedWalk = nil
 	savedHumanoid = nil
-	if box and box.Visible then
+	-- Pass 24 round 03: guard the CharacterRemoving box.Visible read inside pcall.
+	local okVisible, visible = pcall(function()
+		if box and box.Visible then
+			return true
+		end
+		return false
+	end)
+	if okVisible and visible then
 		TalkBox.hide()
 	end
 end)
+end)
 
-game:GetService("RunService").Heartbeat:Connect(watch)
+-- Pass 26 round 02: guard the Heartbeat watch connection inside pcall.
+local okHeartbeat = pcall(function()
+	game:GetService("RunService").Heartbeat:Connect(watch)
+end)
 
-player:SetAttribute("HG_TalkAt", os.clock())
-print(string.format("[TalkBox] ready: %d short lines of %d letters at most, %d px text, one shared close",
-	MAX_LINES, MAX_LINE, TEXT))
+-- Pass 36 round 20: guard the HG_TalkAt attribute write inside pcall.
+pcall(function()
+	player:SetAttribute("HG_TalkAt", os.clock())
+end)
+-- Pass 34 round 20: guard the ready log print inside pcall.
+pcall(function()
+	print(string.format("[TalkBox] ready: %d short lines of %d letters at most, %d px text, one shared close",
+		MAX_LINES, MAX_LINE, TEXT))
+end)
 return TalkBox
 

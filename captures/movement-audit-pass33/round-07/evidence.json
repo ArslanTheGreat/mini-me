@@ -1,0 +1,10 @@
+{
+ "pass": 33,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "897647f6",
+ "test": "scripts/test/test_movement_pass33_round07.py",
+ "fix": {
+  "MoveStride.frame": "MoveStride.frame treats an infinite Humanoid Health as dead and restores the stock hips."
+ }
+}

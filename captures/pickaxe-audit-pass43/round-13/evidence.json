@@ -1,0 +1,18 @@
+{
+  "pass": 43,
+  "round": 13,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "OreNodes.letter refuses a non-string letter entry",
+  "fault": "OreNodes.letter returned a non-string or missing table entry as a grade letter.",
+  "fix": "letter checks the selected entry is a non-empty string and returns I otherwise.",
+  "new_vs_earlier_passes": "New in pass 43: pass 38 and pass 39 guarded non-table and empty LETTERS; the entry itself was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass43_round13.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass43_tests": "20 of 20 pass",
+  "commit": "e9478e41",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

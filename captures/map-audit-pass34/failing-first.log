@@ -1,0 +1,165 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_forms_folder_guard (scripts.test.test_map_pass34_round1.MapPass34Round1.test_forms_folder_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round1.py", line 22, in test_forms_folder_guard
+    self.assertIn('if type(name) ~= "string" or (parent ~= nil and typeof(parent) ~= "Instance") then', block)
+AssertionError: 'if type(name) ~= "string" or (parent ~= nil and typeof(parent) ~= "Instance") then' not found in 'local function folder(name, parent)\n\tlocal base = if typeof(parent) == "Instance" then parent else root\n\tif typeof(base) ~= "Instance" then\n\t\tbase = workspace\n\tend\n\tlocal f = base:FindFirstChild(name)\n\tif f and not f:IsA("Folder") then\n\t\tf:Destroy()\n\t\tf = nil\n\tend\n\tif not f then\n\t\tf = Instance.new("Folder")\n\t\tf.Name = name\n\t\tf.Parent = base\n\tend\n\treturn f\nend\n\n'
+
+======================================================================
+FAIL: test_forms_part_guard (scripts.test.test_map_pass34_round2.MapPass34Round2.test_forms_part_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round2.py", line 22, in test_forms_part_guard
+    self.assertIn('if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(parent) ~= "Instance" then', block)
+AssertionError: 'if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(parent) ~= "Instance" then' not found in 'local function part(name, cf, size, colour, material, parent)\n\tlocal p = Instance.new("Part")\n\tp.Name = name\n\tp.Anchored = true\n\tp.CanCollide = false\n\tp.CanQuery = false\n\tp.CanTouch = false\n\tp.CastShadow = true\n\tp.CFrame = cf\n\tp.Size = size\n\tp.Color = colour\n\tp.Material = material\n\tp.Parent = parent\n\tadded += 1\n\treturn p\nend\n\n'
+
+======================================================================
+FAIL: test_forms_looks_like_canopy_guard (scripts.test.test_map_pass34_round3.MapPass34Round3.test_forms_looks_like_canopy_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round3.py", line 22, in test_forms_looks_like_canopy_guard
+    self.assertIn('if typeof(d) ~= "Instance" then', block)
+AssertionError: 'if typeof(d) ~= "Instance" then' not found in 'local function looksLikeCanopy(d)\n\tif not d:IsA("BasePart") then\n\t\treturn false\n\tend\n\tlocal s = d.Size\n\t-- a `TreeSpot` is a 1-stud marker, not a canopy. A marker made a tree float 40 studs up.\n\tif math.max(s.X, s.Z) < 5 then\n\t\treturn false\n\tend\n\tif d:IsA("Part") and d.Shape == Enum.PartType.Ball then\n\t\treturn true\n\tend\n\tlocal round = math.abs(s.X - s.Z) < s.X * 0.45\n\treturn round and s.X > 5 and isGreen(d.Color)\nend\n\n'
+
+======================================================================
+FAIL: test_forms_build_tree_guard (scripts.test.test_map_pass34_round4.MapPass34Round4.test_forms_build_tree_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round4.py", line 22, in test_forms_build_tree_guard
+    self.assertIn('if typeof(centre) ~= "Vector3" or type(scale) ~= "number"', block)
+AssertionError: 'if typeof(centre) ~= "Vector3" or type(scale) ~= "number"' not found in 'local function buildTree(centre, scale, dead, parent, s, spotName)\n\tlocal h = (dead and 14 or 20) * scale\n\tlocal lean = CFrame.Angles(math.rad(((s % 9) - 4) * 1.6), math.rad(s % 360), math.rad(((s % 7) - 3) * 1.4))\n\tlocal base = CFrame.new(centre) * lean\n\tlocal trunkW = 3.4 * scale\n\t-- roots\n\tfor i = 0, 3 do\n\t\tlocal a = math.rad(i * 90 + (s % 30))\n\t\tlocal r = CFrame.new(centre) * CFrame.Angles(0, a, 0)\n\t\tpart("Root flare", r * CFrame.new(1.2 * scale, 0.25, 0) * CFrame.Angles(0, 0, math.rad(24)),\n\t\t\tVector3.new(3.2 * scale, 0.55, 1.0 * scale), P.umber, M.Wood, parent)\n\tend\n\t-- lower trunk, leaning\n\t-- the trunk carries the name of the spot that built it, so a crown can be bound to its own tree\n\tlocal trunk = part("Tree trunk", base * CFrame.new(0, h * 0.3, 0), Vector3.new(trunkW, h * 0.62, trunkW * 0.92), P.timberDark, M.Wood, parent)\n\tif spotName then\n\t\ttrunk:SetAttribute("HG_SpotId", spotName)\n\tend\n\t-- split: a second trunk off the first at sixty percent\n\tlocal splitA = math.rad(((s % 5) - 2) * 9)\n\tlocal split = part("Tree trunk split", base * CFrame.new(0, h * 0.62, 0) * CFrame.Angles(0, 0, splitA) * CFrame.new(0, h * 0.22, 0),\n\t\tVector3.new(trunkW * 0.62, h * 0.5, trunkW * 0.62), P.timberMid, M.Wood, parent)\n\tif spotName then\n\t\tsplit:SetAttribute("HG_SpotId", spotName)\n\tend\n\tlocal top = base * CFrame.new(0, h * 0.95, 0)\n\tif dead then\n\t\t-- bare, broken limbs only\n\t\tfor i = 1, 5 do\n\t\t\tlocal a = math.rad(i * 63 + (s % 20))\n\t\t\tlocal tilt = math.rad(28 + (i * 7) % 26)\n\t\t\tpart("Dead branch", top * CFrame.Angles(0, a, 0) * CFrame.Angles(tilt, 0, 0) * CFrame.new(0, 2.2 * scale, 0),\n\t\t\t\tVector3.new(0.6 * scale, 4.6 * scale, 0.6 * scale), P.umber, M.Wood, parent)\n\t\tend\n\t\treturn\n\tend\n\t-- flat layered canopy: five overlapping slabs, wide and heavy, olive over moss\n\tlocal layers = 5\n\tfor i = 1, layers do\n\t\tlocal w = (16 - i * 1.9) * scale\n\t\tlocal y = h * 0.62 + i * 1.55 * scale\n\t\tlocal off = CFrame.new(((s + i) % 5 - 2) * 0.7 * scale, y, ((s + i * 3) % 5 - 2) * 0.7 * scale)\n\t\tlocal tilt = CFrame.Angles(math.rad(((s + i * 11) % 7) - 3), math.rad((s + i * 37) % 360), math.rad(((s + i * 5) % 5) - 2))\n\t\tlocal colour = P.mossDeep\n\t\tif i % 3 == 0 then\n\t\t\tcolour = P.olive\n\t\telseif i % 3 == 2 then\n\t\t\tcolour = P.moss\n\t\tend\n\t\tpart("Canopy layer", base * off * tilt, Vector3.new(w, 2.4 * scale, w * 0.84), colour, M.LeafyGrass, parent)\n\tend\n\t-- heavy boughs under the canopy, so the crown has weight\n\tfor i = 1, 3 do\n\t\tlocal a = math.rad(i * 120 + (s % 40))\n\t\tpart("Tree bough", base * CFrame.Angles(0, a, 0) * CFrame.new(0, h * 0.66, 0) * CFrame.Angles(math.rad(62), 0, 0) * CFrame.new(0, 3.4 * scale, 0),\n\t\t\tVector3.new(0.9 * scale, 7 * scale, 0.9 * scale), P.timberMid, M.Wood, parent)\n\tend\n\t-- bare branch tips above the canopy\n\tfor i = 1, 3 do\n\t\tlocal a = math.rad(i * 120 + (s % 40))\n\t\tpart("Bare tip", top * CFrame.Angles(0, a, 0) * CFrame.Angles(math.rad(56), 0, 0) * CFrame.new(0, 3.4 * scale, 0),\n\t\t\tVector3.new(0.35 * scale, 1.4 * scale, 0.35 * scale), P.umber, M.Wood, parent)\n\tend\n\t-- hanging moss under the canopy edges\n\tfor i = 1, 4 do\n\t\tlocal a = math.rad(i * 90 + (s % 25))\n\t\tlocal len = (1.6 + (i * 0.7)) * scale\n\t\tpart("Hanging moss", base * CFrame.Angles(0, a, 0) * CFrame.new(3.4 * scale, h * 0.74 - len / 2, 0),\n\t\t\tVector3.new(0.5, len, 0.5), P.moss, M.LeafyGrass, parent)\n\tend\nend\n\n'
+
+======================================================================
+FAIL: test_forms_ground_under_guard (scripts.test.test_map_pass34_round5.MapPass34Round5.test_forms_ground_under_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round5.py", line 22, in test_forms_ground_under_guard
+    self.assertIn('if type(x) ~= "number" or type(z) ~= "number" or typeof(treeFolder) ~= "Instance" then', block)
+AssertionError: 'if type(x) ~= "number" or type(z) ~= "number" or typeof(treeFolder) ~= "Instance" then' not found in 'local function groundUnder(x, z, treeFolder)\n\tlocal params = RaycastParams.new()\n\tparams.RespectCanCollide = true\n\tparams.IgnoreWater = true\n\tparams.FilterType = Enum.RaycastFilterType.Exclude\n\tparams.FilterDescendantsInstances = { treeFolder }\n\tlocal hit = workspace:Raycast(Vector3.new(x, SKY, z), Vector3.new(0, -SKY * 2, 0), params)\n\tif hit then\n\t\treturn hit.Position.Y\n\tend\n\treturn nil\nend\n\n'
+
+======================================================================
+FAIL: test_forms_hide_guard (scripts.test.test_map_pass34_round6.MapPass34Round6.test_forms_hide_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round6.py", line 22, in test_forms_hide_guard
+    self.assertIn('if typeof(part) ~= "Instance" then', block)
+AssertionError: 'if typeof(part) ~= "Instance" then' not found in 'local function hide(part)\n\tpart.Transparency = 1\n\tpart.CastShadow = false\n\tpart:SetAttribute("HG_HidBy", "RusticForms")\nend\n\n'
+
+======================================================================
+FAIL: test_shapes_spot_trunk_guard (scripts.test.test_map_pass34_round7.MapPass34Round7.test_shapes_spot_trunk_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round7.py", line 22, in test_shapes_spot_trunk_guard
+    self.assertIn('if type(spotName) ~= "string" then', block)
+AssertionError: 'if type(spotName) ~= "string" then' not found in 'local function spotTrunk(spotName, spotPosition)\n\tlocal best, lowBase = nil, nil\n\tfor _, t in ipairs(trunks) do\n\t\tif t.Parent and t.Transparency < 1 and t:GetAttribute("HG_SpotId") == spotName then\n\t\t\t-- Pass R6: the spot\'s own ground-standing trunk, not the higher split section.\n\t\t\tlocal base = t.Position.Y - t.Size.Y / 2\n\t\t\tif lowBase == nil or base < lowBase then\n\t\t\t\tbest, lowBase = t, base\n\t\t\tend\n\t\tend\n\tend\n\tif best or not spotPosition then\n\t\treturn best\n\tend\n\tif typeof(spotPosition) ~= "Vector3" then\n\t\treturn best\n\tend\n\tif spotPosition.X ~= spotPosition.X or spotPosition.Y ~= spotPosition.Y or spotPosition.Z ~= spotPosition.Z\n\t\tor math.abs(spotPosition.X) == math.huge or math.abs(spotPosition.Z) == math.huge then\n\t\treturn best\n\tend\n\tlocal near, nearDist = nil, 10\n\tfor _, t in ipairs(trunks) do\n\t\tif t.Parent and t.Transparency < 1 and string.find(string.lower(t.Name), "trunk", 1, true) then\n\t\t\tlocal dx, dz = t.Position.X - spotPosition.X, t.Position.Z - spotPosition.Z\n\t\t\tlocal d = math.sqrt(dx * dx + dz * dz)\n\t\t\tif d <= nearDist then\n\t\t\t\tnear, nearDist = t, d\n\t\t\tend\n\t\tend\n\tend\n\treturn near\nend\n\n'
+
+======================================================================
+FAIL: test_shapes_part_guard (scripts.test.test_map_pass34_round8.MapPass34Round8.test_shapes_part_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round8.py", line 22, in test_shapes_part_guard
+    self.assertIn('if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or (transparency ~= nil and type(transparency) ~= "number") then', block)
+AssertionError: 'if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or (transparency ~= nil and type(transparency) ~= "number") then' not found in 'local function part(name, cf, size, colour, material, transparency)\n\tlocal p = Instance.new("Part")\n\tp.Name = name\n\tp.Anchored = true\n\tp.CanCollide = false\n\tp.CanQuery = false\n\tp.CanTouch = false\n\tp.CastShadow = (transparency == nil)\n\tp.CFrame = cf\n\tp.Size = size\n\tp.Color = colour\n\tp.Material = material or M.LeafyGrass\n\tp.Transparency = transparency or 0\n\tp.Parent = folder\n\tadded += 1\n\treturn p\nend\n\n'
+
+======================================================================
+FAIL: test_shapes_seed_guard (scripts.test.test_map_pass34_round9.MapPass34Round9.test_shapes_seed_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round9.py", line 22, in test_shapes_seed_guard
+    self.assertIn('if typeof(pos) ~= "Vector3"', block)
+AssertionError: 'if typeof(pos) ~= "Vector3"' not found in 'local function seed(pos)\n\treturn math.abs(math.floor(pos.X * 3.7 + pos.Z * 9.1 + pos.Y * 5.3))\nend\n\n'
+
+======================================================================
+FAIL: test_shapes_crown_guard (scripts.test.test_map_pass34_round10.MapPass34Round10.test_shapes_crown_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round10.py", line 22, in test_shapes_crown_guard
+    self.assertIn('if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number"', block)
+AssertionError: 'if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number"' not found in 'local function crown(pos, size, s)\n\tlocal w = math.max(size.X, size.Z)\n\tlocal layers = 5\n\tfor i = 1, layers do\n\t\tlocal wid = w * (1.45 - i * 0.13)\n\t\tlocal dep = w * (1.2 - i * 0.11)\n\t\t-- close over the trunk tip: every plate stays inside the 8 studs a trunk may sit below a\n\t\t-- crown, so a plate can never read as a crown with no trunk under it\n\t\tlocal y = pos.Y + math.min(i * 1.3, 6.0)\n\t\tlocal cf = CFrame.new(pos.X + (((s + i * 3) % 5) - 2) * 0.9, y, pos.Z + (((s + i * 7) % 5) - 2) * 0.9)\n\t\t\t* CFrame.Angles(math.rad(((s + i * 5) % 9) - 4), math.rad((s + i * 41) % 360), math.rad(((s + i * 3) % 7) - 3))\n\t\tpart("Crown plate", cf, Vector3.new(wid, 0.9, dep), (i % 3 == 0) and P.umber or ((i % 3 == 1) and P.olive or P.mossDeep), M.LeafyGrass)\n\t\t-- a notched outer plate, thrown off the edge so the silhouette is ragged\n\t\tif i <= 3 then\n\t\t\tlocal ex = CFrame.new(pos.X + (((s + i * 11) % 7) - 3) * 1.6, y - 0.5, pos.Z + (((s + i * 13) % 7) - 3) * 1.6)\n\t\t\t\t* CFrame.Angles(math.rad(((s + i) % 11) - 5), math.rad((s * 7 + i * 29) % 360), math.rad(((s + i * 2) % 13) - 6))\n\t\t\tpart("Crown notch", ex, Vector3.new(wid * 0.55, 0.7, dep * 0.5), P.olive, M.LeafyGrass)\n\t\tend\n\tend\nend\n\n-- Nothing beside a part of this pass, so a part that has no neighbour is a leftover.\n'
+
+======================================================================
+FAIL: test_shapes_shrub_guard (scripts.test.test_map_pass34_round11.MapPass34Round11.test_shapes_shrub_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round11.py", line 22, in test_shapes_shrub_guard
+    self.assertIn('if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number"', block)
+AssertionError: 'if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number"' not found in 'local function shrub(pos, size, s)\n\tlocal n = 3 + (s % 4)\n\tfor i = 1, n do\n\t\tlocal cf = CFrame.new(pos.X + (((s + i * 3) % 5) - 2) * 0.7, pos.Y - size.Y * 0.2 + (i % 2) * 0.4, pos.Z + (((s + i * 7) % 5) - 2) * 0.7)\n\t\t\t* CFrame.Angles(math.rad(((s + i * 13) % 50) - 25), math.rad((s * 5 + i * 47) % 360), math.rad(((s + i * 7) % 40) - 20))\n\t\tpart("Shrub plate", cf, Vector3.new(size.X * (0.9 - i * 0.08), 0.35, size.Z * (0.8 - i * 0.06)), (i % 2 == 0) and P.mossDeep or P.olive, M.LeafyGrass)\n\tend\nend\n\n'
+
+======================================================================
+FAIL: test_shapes_flower_guard (scripts.test.test_map_pass34_round12.MapPass34Round12.test_shapes_flower_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round12.py", line 22, in test_shapes_flower_guard
+    self.assertIn('if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number"', block)
+AssertionError: 'if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number"' not found in 'local function flower(pos, size, s)\n\tpart("Stem", CFrame.new(pos.X, pos.Y + 0.4, pos.Z), Vector3.new(0.12, 1.1, 0.12), P.mossDeep, M.LeafyGrass)\n\tlocal petals = 4 + (s % 2)\n\tlocal colour = ({ P.petalA, P.petalB, P.petalC, P.petalD })[(s % 4) + 1]\n\tfor i = 1, petals do\n\t\tlocal a = math.rad(i * (360 / petals) + (s % 40))\n\t\tlocal cf = CFrame.new(pos.X + math.cos(a) * 0.34, pos.Y + 1.0, pos.Z + math.sin(a) * 0.34)\n\t\t\t* CFrame.Angles(math.rad(18), -a, 0)\n\t\tpart("Petal", cf, Vector3.new(0.5, 0.08, 0.3), colour, M.SmoothPlastic)\n\tend\nend\n\n'
+
+======================================================================
+FAIL: test_shapes_ivy_guard (scripts.test.test_map_pass34_round13.MapPass34Round13.test_shapes_ivy_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round13.py", line 22, in test_shapes_ivy_guard
+    self.assertIn('if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number"', block)
+AssertionError: 'if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number"' not found in 'local function ivy(pos, size, s)\n\tlocal h = math.max(size.Y, 2)\n\tlocal strips = 2 + (s % 2)\n\tfor i = 1, strips do\n\t\tlocal len = h * (0.3 + ((s + i) % 4) * 0.1)\n\t\tlocal top = pos.Y + h * 0.4 - (i - 1) * h * 0.28\n\t\tlocal cf = CFrame.new(pos.X, top - len / 2, pos.Z) * CFrame.Angles(0, math.rad(((s + i) % 30) - 15), math.rad(((s + i * 3) % 8) - 4))\n\t\tpart("Ivy strip", cf, Vector3.new(size.X * 0.5, len, 0.16), (i % 2 == 0) and P.moss or P.mossDeep, M.LeafyGrass)\n\tend\n\t-- a few hanging ends\n\tfor i = 1, 3 do\n\t\tlocal cf = CFrame.new(pos.X + (((s + i * 5) % 7) - 3) * 0.5, pos.Y - h * 0.42 - 0.5, pos.Z + (((s + i * 3) % 5) - 2) * 0.3)\n\t\tpart("Ivy end", cf, Vector3.new(0.3, 1.1, 0.14), P.moss, M.LeafyGrass)\n\tend\nend\n\n'
+
+======================================================================
+FAIL: test_look_folder_guard (scripts.test.test_map_pass34_round14.MapPass34Round14.test_look_folder_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round14.py", line 22, in test_look_folder_guard
+    self.assertIn('if type(name) ~= "string" or (parent ~= nil and typeof(parent) ~= "Instance") then', block)
+AssertionError: 'if type(name) ~= "string" or (parent ~= nil and typeof(parent) ~= "Instance") then' not found in 'local function folder(name, parent)\n\tlocal f = (parent or root):FindFirstChild(name)\n\tif not f then\n\t\tf = Instance.new("Folder")\n\t\tf.Name = name\n\t\tf.Parent = parent or root\n\tend\n\treturn f\nend\n\n'
+
+======================================================================
+FAIL: test_look_part_guard (scripts.test.test_map_pass34_round15.MapPass34Round15.test_look_part_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round15.py", line 22, in test_look_part_guard
+    self.assertIn('if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(parent) ~= "Instance" then', block)
+AssertionError: 'if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(parent) ~= "Instance" then' not found in 'local function part(name, cf, size, colour, material, parent)\n\tlocal p = Instance.new("Part")\n\tp.Name = name\n\tp.Anchored = true\n\tp.CanCollide = false\n\tp.CanQuery = false\n\tp.CanTouch = false\n\tp.CastShadow = false\n\tp.CFrame = cf\n\tp.Size = size\n\tp.Color = colour\n\tp.Material = material\n\tp.Parent = parent\n\treturn p\nend\n\n'
+
+======================================================================
+FAIL: test_look_ground_at_guard (scripts.test.test_map_pass34_round16.MapPass34Round16.test_look_ground_at_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round16.py", line 22, in test_look_ground_at_guard
+    self.assertIn('if type(x) ~= "number" or type(z) ~= "number" or type(top) ~= "number"', block)
+AssertionError: 'if type(x) ~= "number" or type(z) ~= "number" or type(top) ~= "number"' not found in 'local function groundAt(x, z, top)\n\tlocal ignore = { root }\n\tlocal from = Vector3.new(x, top, z)\n\tfor _ = 1, 4 do\n\t\trayParams.FilterDescendantsInstances = ignore\n\t\tlocal result = workspace:Raycast(from, Vector3.new(0, -400, 0), rayParams)\n\t\tif not result then\n\t\t\treturn nil\n\t\tend\n\t\tlocal hit = result.Instance\n\t\t-- invisible guards and glows are not ground\n\t\tif hit.Transparency > 0.55 or hit.CanQuery == false then\n\t\t\ttable.insert(ignore, hit)\n\t\t\tfrom = result.Position - Vector3.new(0, 0.2, 0)\n\t\telse\n\t\t\treturn result.Position.Y\n\t\tend\n\tend\n\treturn nil\nend\n\n'
+
+======================================================================
+FAIL: test_look_free_at_guard (scripts.test.test_map_pass34_round17.MapPass34Round17.test_look_free_at_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round17.py", line 22, in test_look_free_at_guard
+    self.assertIn('if typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3"', block)
+AssertionError: 'if typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3"' not found in 'local function freeAt(cf, size, tolerance)\n\tlocal params = OverlapParams.new()\n\tparams.FilterType = Enum.RaycastFilterType.Exclude\n\tparams.FilterDescendantsInstances = { root }\n\tparams.MaxParts = 4\n\tlocal parts = workspace:GetPartBoundsInBox(cf, size, params)\n\tlocal blocked = 0\n\tfor _, p in ipairs(parts) do\n\t\tif p:IsA("BasePart") and not p:FindFirstAncestorOfClass("Model") then\n\t\t\tblocked += 1\n\t\tend\n\tend\n\treturn blocked <= (tolerance or 0), blocked\nend\n\n'
+
+======================================================================
+FAIL: test_look_clear_of_pads_guard (scripts.test.test_map_pass34_round18.MapPass34Round18.test_look_clear_of_pads_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round18.py", line 22, in test_look_clear_of_pads_guard
+    self.assertIn('if typeof(pos) ~= "Vector3" or type(radius) ~= "number"', block)
+AssertionError: 'if typeof(pos) ~= "Vector3" or type(radius) ~= "number"' not found in 'local function clearOfPads(pos, radius)\n\tfor _, k in ipairs(keepOut) do\n\t\tlocal dx = math.abs(pos.X - k.pos.X)\n\t\tlocal dz = math.abs(pos.Z - k.pos.Z)\n\t\tif dx < radius and dz < radius and math.abs(pos.Y - k.pos.Y) < 8 then\n\t\t\treturn false\n\t\tend\n\tend\n\treturn true\nend\n\n'
+
+======================================================================
+FAIL: test_look_classify_guard (scripts.test.test_map_pass34_round19.MapPass34Round19.test_look_classify_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round19.py", line 22, in test_look_classify_guard
+    self.assertIn('if typeof(p) ~= "Instance" then', block)
+AssertionError: 'if typeof(p) ~= "Instance" then' not found in 'local function classify(p)\n\tlocal n = string.lower(p.Name)\n\tlocal size = p.Size\n\tlocal longest = math.max(size.X, math.max(size.Y, size.Z))\n\tlocal flat = size.Y <= 1.6 and (size.X * size.Z) >= 40\n\tlocal tall = size.Y >= size.X * 1.4 and size.Y >= size.Z * 1.4\n\n\t-- windows: the only glass in town\n\tif string.find(n, "window") or string.find(n, "pane") or string.find(n, "glass") then\n\t\treturn Color3.fromRGB(112, 142, 132), M.Glass\n\tend\n\n\t-- ground and floors: always stone, never metal, never glass\n\tif flat or string.find(n, "floor") or string.find(n, "street") or string.find(n, "ground")\n\t\tor string.find(n, "plaza") or string.find(n, "path") or string.find(n, "ledge")\n\t\tor string.find(n, "bedrock") or string.find(n, "tread") or string.find(n, "ramp")\n\t\tor string.find(n, "kerb") or string.find(n, "step") then\n\t\tlocal c = p.Color\n\t\tlocal d = (c.R > c.B + 0.04) and P.stoneWarm or P.stoneGrey\n\t\treturn d, M.Slate\n\tend\n\n\t-- cloth and rope\n\tif string.find(n, "awning") or string.find(n, "cloth") or string.find(n, "banner")\n\t\tor string.find(n, "flag") or string.find(n, "sack") or string.find(n, "rope") or string.find(n, "net") then\n\t\treturn P.stoneWarm, M.Fabric\n\tend\n\n\t-- load-bearing iron: rust and pitting\n\tif (string.find(n, "bolt") or string.find(n, "strap") or string.find(n, "hinge") or string.find(n, "iron")\n\t\tor string.find(n, "chain") or string.find(n, "grate") or string.find(n, "hoist") or string.find(n, "band")\n\t\tor string.find(n, "bracket") or string.find(n, "axle") or string.find(n, "gaol"))\n\t\tand longest < 26 and p.Size.Y > 0.6 then\n\t\treturn P.rust, M.CorrodedMetal\n\tend\n\n\t-- an existing lamp body is warm glass, not a white box\n\tif string.find(n, "lantern") or string.find(n, "lamp") then\n\t\treturn P.flame, M.Glass\n\tend\n\n\t-- metal polished by hands\n\tif string.find(n, "bell") or string.find(n, "brass") or string.find(n, "handle")\n\t\tor string.find(n, "knob") or string.find(n, "candle") then\n\t\treturn P.brass, M.Metal\n\tend\n\n\tif string.find(n, "moss") or string.find(n, "vine") or string.find(n, "herb") or string.find(n, "leaf") then\n\t\treturn P.moss, M.LeafyGrass\n\tend\n\n\t-- walkway slabs and kerb caps are stone, never a pale sheet\n\tif string.find(n, "promenade") or string.find(n, "pad") or string.find(n, "cap") then\n\t\treturn P.stoneGrey, M.Slate\n\tend\n\n\t-- painted boards: fence panels, signs, hoardings\n\tif string.find(n, "panel") or string.find(n, "picket") or string.find(n, "paling")\n\t\tor string.find(n, "hoarding") or string.find(n, "sign") then\n\t\treturn P.timberMid, M.WoodPlanks\n\tend\n\n\t-- roofs: rusted sheet and dark timber, the strongest read on the skyline\n\tif string.find(n, "roof") or string.find(n, "shingle") or string.find(n, "tile") or string.find(n, "gutter") then\n\t\tif (p.Position.X + p.Position.Z) % 3 < 1.4 then\n\t\t\treturn P.rust, M.CorrodedMetal\n\t\tend\n\t\treturn P.timberDark, M.WoodPlanks\n\tend\n\n\t-- timber: posts, beams, planks, decks, and anything tall and narrow that is not stone\n\tif string.find(n, "plank") or string.find(n, "beam") or string.find(n, "post") or string.find(n, "rafter")\n\t\tor string.find(n, "deck") or string.find(n, "ladder") or string.find(n, "fence") or string.find(n, "shutter")\n\t\tor string.find(n, "barrel") or string.find(n, "crate") or string.find(n, "cart") or string.find(n, "sign")\n\t\tor string.find(n, "board") or string.find(n, "timber") or string.find(n, "rail") or tall then\n\t\treturn P.timberDark, M.WoodPlanks\n\tend\n\n\t-- No name clue: pick from the palette by where the part sits, so the town mixes plaster,\n\t-- grey stone, warm stone and timber the same way on every run.\n\tlocal h = math.floor(math.abs(p.Position.X) * 0.37 + math.abs(p.Position.Z) * 0.61 + math.abs(p.Position.Y) * 1.3) % 10\n\tif h < 3 then\n\t\treturn P.plaster, M.Concrete\n\telseif h < 5 then\n\t\treturn P.stoneGrey, M.Slate\n\telseif h < 7 then\n\t\treturn P.stoneWarm, M.Slate\n\telseif h < 9 then\n\t\treturn P.timberMid, M.WoodPlanks\n\tend\n\treturn P.timberDark, M.WoodPlanks\nend\n\n'
+
+======================================================================
+FAIL: test_look_paint_target_guard (scripts.test.test_map_pass34_round20.MapPass34Round20.test_look_paint_target_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/96c30f724c4c2697a5d4269e/.buffy-build/scripts/test/test_map_pass34_round20.py", line 22, in test_look_paint_target_guard
+    self.assertIn('if typeof(inst) ~= "Instance" then', block)
+AssertionError: 'if typeof(inst) ~= "Instance" then' not found in 'local function paintTarget(inst)\n\tlocal changed, matched = 0, 0\n\tfor _, d in ipairs(inst:GetDescendants()) do\n\t\tif d:IsA("BasePart") and not d:IsA("Terrain") then\n\t\t\tlocal before = d.Color\n\t\t\tlocal colour, material = classify(d)\n\t\t\tlocal beforePale = math.min(before.R, math.min(before.G, before.B))\n\t\t\tlocal pos = d.Position\n\t\t\tif beforePale > 0.66 and pos.Z > 840 and pos.Z < 960 and pos.Y > 3 and pos.Y < 26 then\n\t\t\t\tstats.pale += 1\n\t\t\tend\n\t\t\t-- guard: a near-white sheet reads as flat plastic. Paint it stone instead.\n\t\t\tlocal pale = math.min(colour.R, math.min(colour.G, colour.B))\n\t\t\tif pale > 0.72 and not d:FindFirstAncestorOfClass("Lighting") then\n\t\t\t\tcolour, material = P.stoneWarm, M.Slate\n\t\t\tend\n\t\t\tif d.Color ~= colour or d.Material ~= material then\n\t\t\t\td.Color = colour\n\t\t\t\td.Material = material\n\t\t\t\tchanged += 1\n\t\t\telse\n\t\t\t\tmatched += 1\n\t\t\tend\n\t\tend\n\tend\n\treturn changed, matched\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.006s
+
+FAILED (failures=20)

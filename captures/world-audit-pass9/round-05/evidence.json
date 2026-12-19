@@ -1,0 +1,10 @@
+{
+ "pass": 9,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "bb6ca9ae",
+ "test": "scripts/test/test_world_pass9_round05.py",
+ "fix": {
+  "HudClient.luau": "read now accepts only finite numbers and compact falls back to 0 on a non-finite value, in BETA and the map copy."
+ }
+}

@@ -1,0 +1,28 @@
+PICKAXE AUDIT PASS 32 FINAL CHECK
+STATUS: TEST ONLY - 0 done, 0 Studio Play frames, no Studio work, no save or publish
+Round fix commit: 4cd5d37d (all 20 tests, five BETA sources, five map copies, 20 ledger rows, round headings)
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass32_round*.py'
+Ran 20 tests in 0.007s
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'
+Ran 1004 tests in 0.591s
+FAILED (failures=6, skipped=211) - 5 pre-existing pass335 rounds 7-11 failures and 1 pre-existing pass8 round11 camShake pin, not pass 32
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2237 rows
+
+$ python3 scripts/baseline.py verify
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+
+$ cmp changed BETA sources vs projects/hidden-gems map copies
+identical (5 files: PickaxeClip, PickaxeJuice, PickaxeJuiceClient, PickaxeCarry, PhysicalMining)
+
+$ python3 -m unittest discover -s scripts/test
+Ran 5265 tests in 106.292s
+FAILED (failures=151, errors=1, skipped=1584) - outside-lane failures; no pass 32 failure; no count mirror written because the suite is not green

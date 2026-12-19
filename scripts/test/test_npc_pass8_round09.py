@@ -19,11 +19,13 @@ class NpcPass8Round09(unittest.TestCase):
     def test_switch_speaker_clears_old(self) -> None:
         for path in (H.BETA / "server" / "NpcTalk.luau", H.MAP / "Server" / "NpcTalk.luau"):
             code = H.code_only(H.text(path))
-            self.assertIn("previous.who ~= model then", code, path)
+            self.assertIn("previous.who ~= model and previous.who.Parent then", code, path)
             self.assertIn("oldSaid.Value = \"\"", code, path)
         spec = r"""
 local marlow = makeModel("Person_shopkeeper", "Marlow", "Marlow")
+marlow.Parent = {}
 local bram = makeModel("Person_smith", "Bram", "Bram")
+bram.Parent = {}
 WORKSPACE_MODELS = { marlow, bram }
 local player = { Name = "Tester" }
 NpcTalk.start()

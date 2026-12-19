@@ -1,0 +1,10 @@
+{
+ "pass": 37,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "e3835f1c",
+ "test": "scripts/test/test_movement_pass37_round13.py",
+ "fix": {
+  "FootIK.targetFor delta": "FootIK.targetFor guards delta type before tonumber."
+ }
+}

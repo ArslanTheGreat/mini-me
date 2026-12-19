@@ -251,7 +251,7 @@ local function buildFalls()
 	end
 
 	local function spray(name: string, at: Vector3, rate: number, speed: number, size: number, life: number, drift: Vector3): Part
-		local anchor = part(water, name, Vector3.new(1, 1, 1), CFrame.new(at) * CFrame.Angles(0, math.rad(180), 0), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, { Transparency = 1 })
+		local anchor = part(water, name, Vector3.new(1, 1, 1), CFrame.new(at) * CFrame.Angles(0, math.rad(180), 0), Color3.fromRGB(70, 78, 86), Enum.Material.SmoothPlastic, { Transparency = 1 })
 		local emitter = Instance.new("ParticleEmitter")
 		emitter.Name = "Spray"
 		emitter.Rate = rate
@@ -261,7 +261,7 @@ local function buildFalls()
 		emitter.EmissionDirection = Enum.NormalId.Front
 		emitter.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, size), NumberSequenceKeypoint.new(1, size * 0.2) })
 		emitter.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.3), NumberSequenceKeypoint.new(1, 1) })
-		emitter.Color = ColorSequence.new(Color3.fromRGB(160, 184, 196))
+		emitter.Color = ColorSequence.new(Color3.fromRGB(150, 166, 176))
 		emitter.LightEmission = 0.15
 		emitter.Drag = 1.4
 		emitter.Acceleration = drift
@@ -278,7 +278,7 @@ local function buildFalls()
 	mistEmitter.LightEmission = 0
 	mistEmitter.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.85), NumberSequenceKeypoint.new(0.5, 0.7), NumberSequenceKeypoint.new(1, 1) })
 
-	local soundPart = part(water, "WaterSound", Vector3.new(1, 1, 1), CFrame.new(face.centre.X, face.bottom - 2, face.z + 2), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, { Transparency = 1 })
+	local soundPart = part(water, "WaterSound", Vector3.new(1, 1, 1), CFrame.new(face.centre.X, face.bottom - 2, face.z + 2), Color3.fromRGB(70, 78, 86), Enum.Material.SmoothPlastic, { Transparency = 1 })
 	local sound = Instance.new("Sound")
 	sound.Name = "WaterLoop"
 	sound.SoundId = "rbxasset://sounds/action_swim.mp3"
@@ -314,7 +314,7 @@ local function buildSmoke()
 		end
 		if c.Parent and not c:GetAttribute("SmokeBuilt") then
 			c:SetAttribute("SmokeBuilt", true)
-			local anchor = part(FX, "SmokeAnchor", Vector3.new(1, 1, 1), c.CFrame * CFrame.new(0, c.Size.Y / 2 + 1, 0), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, { Transparency = 1 })
+			local anchor = part(FX, "SmokeAnchor", Vector3.new(1, 1, 1), c.CFrame * CFrame.new(0, c.Size.Y / 2 + 1, 0), Color3.fromRGB(70, 78, 86), Enum.Material.SmoothPlastic, { Transparency = 1 })
 			local emitter = Instance.new("ParticleEmitter")
 			emitter.Name = "Smoke"
 			emitter.Rate = 3
@@ -323,7 +323,7 @@ local function buildSmoke()
 			emitter.SpreadAngle = Vector2.new(12, 12)
 			emitter.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1.2), NumberSequenceKeypoint.new(1, 4.5) })
 			emitter.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.6), NumberSequenceKeypoint.new(1, 1) })
-			emitter.Color = ColorSequence.new(Color3.fromRGB(214, 214, 220))
+			emitter.Color = ColorSequence.new(Color3.fromRGB(170, 170, 176))
 			emitter.Acceleration = Vector3.new(1.6, 1.1, 1.2)
 			emitter.Drag = 0.6
 			emitter.Parent = anchor

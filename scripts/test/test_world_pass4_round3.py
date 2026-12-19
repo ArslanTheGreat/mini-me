@@ -20,7 +20,8 @@ class DeepWellClientViewportTest(unittest.TestCase):
         src = BETA.read_text(encoding="utf-8")
         self.assertTrue("return finiteNumber(camera and camera.ViewportSize.Y, 720)" in src, "beta viewportH must use finiteNumber")
         self.assertTrue("camera and camera.ViewportSize.Y or 720" not in src, "beta raw viewportH remains")
-        self.assertTrue("local function viewportH" not in MAP.read_text(encoding="utf-8"), "map intentionally has no viewportH")
+        self.assertTrue("local function viewportH" in MAP.read_text(encoding="utf-8"), "map now shares viewportH")
+        self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

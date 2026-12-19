@@ -1,0 +1,17 @@
+{
+  "pass": 24,
+  "round": 5,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Pickaxe.gripFrames refuses a non-BasePart Handle and non-finite Size",
+  "fault": "Fault: Pickaxe.gripFrames read Handle.Size from a non-BasePart or non-finite Handle and built NaN grip frames. Fix: gripFrames returns identity frames for a non-BasePart Handle or non-finite Size.",
+  "fix": "gripFrames returns identity frames for a non-BasePart Handle or non-finite Size.",
+  "test": "scripts/test/test_pickaxe_pass24_round05.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 844 tests in 0.375s ... OK (skipped=223)",
+  "commit": "1d127ad2",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

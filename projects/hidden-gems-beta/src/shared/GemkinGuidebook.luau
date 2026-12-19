@@ -10,6 +10,15 @@ local GemkinPools = require(script.Parent.GemkinPools)
 local Guidebook = {}
 -- PASS 186: a stale compiled Config must not break the page.
 local rules = (Config.Gemkin and Config.Gemkin.guidebook) or { freeFloors = { 0, 1 }, price = { [0] = 0, [1] = 0, [2] = 75 } }
+if type(rules) ~= "table" then
+	rules = { freeFloors = { 0, 1 }, price = { [0] = 0, [1] = 0, [2] = 75 } }
+end
+if type(rules.freeFloors) ~= "table" then
+	rules.freeFloors = { 0, 1 }
+end
+if type(rules.price) ~= "table" then
+	rules.price = {}
+end
 
 local NAMES = {
 	[0] = "Town and fields",
@@ -43,7 +52,8 @@ local function pageFor(floor)
 	return page
 end
 
-for _, row in ipairs(GemkinPools.rows) do
+local rows = if type(GemkinPools.rows) == "table" then GemkinPools.rows else {}
+for _, row in ipairs(rows) do
 	local page = pageFor(row.floor)
 	local kind
 	for _, entry in ipairs(page.kinds) do
@@ -83,11 +93,17 @@ end
 
 -- what the shop charges for one floor's page: 0 for a page the tutorial already gave
 function Guidebook.priceOf(floor)
+	if type(floor) ~= "number" or floor ~= floor or floor == math.huge or floor == -math.huge then
+		return 0
+	end
 	local page = Guidebook.floors[floor]
 	return if page then page.price else 0
 end
 
 function Guidebook.isFree(floor)
+	if type(floor) ~= "number" or floor ~= floor or floor == math.huge or floor == -math.huge then
+		return false
+	end
 	local page = Guidebook.floors[floor]
 	return page ~= nil and page.free
 end

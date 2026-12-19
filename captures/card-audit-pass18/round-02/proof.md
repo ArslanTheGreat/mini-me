@@ -1,0 +1,9 @@
+# Card look pass 18 round 02 - selected lead cap on the binder card
+
+**Status: TEST ONLY. 0 Studio Play frames.** No save, no publish. `SAVE-LOCK.md` read only.
+
+- **Flow fault at 320 px (selected state):** The selected lead girl had a 2 px cream rim only, so at 320 px in a 2-column grid the selected card did not read at the top edge.
+- **Fix:** the lead branch adds a static cream Lead cap 4 px high, 16 px narrower than the mount, at the top inside edge of the selected card mount, 246, 240, 230 at 0.15 transparency, ZIndex 2
+- **Before vs after:** synthetic SVG mockups, NOT Studio Play frames. binder mock [before-binder.svg](before-binder.svg) -> [after-binder.svg](after-binder.svg) (22474 -> 22570 bytes) drawn at 320 x 568 with the bold frames and dark ink cores together. Rendered pass 18 feature set: ['Mount bracket'] -> ['Mount bracket', 'Lead cap'].
+- **Test:** `scripts/test/test_card_pass18_round02.py` failed first on the old source in the pass 18 failing-first run, then passed after the fix. BETA and map copies are byte-identical (`cmp` clean).
+- **Scope:** card look files only; Boofy's 13 read-only files, map, movement, pickaxe, HUD, lighting and NPC files untouched; art left alone; no tween; BuilderSans only; neutral stone colours; subtle rank cues only; one 8 px frame shape; one `TextScaled = true` in CardArt; companion hidden by default with B. Existing frame shape, ink cores and sizes kept; no gold, purple or rainbow frame and no halo. SVG files are synthetic mockups, not Studio Play frames.

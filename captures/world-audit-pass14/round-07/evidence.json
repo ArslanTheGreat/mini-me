@@ -1,0 +1,10 @@
+{
+ "pass": 14,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "aafe5fdd",
+ "test": "scripts/test/test_world_pass14_round07.py",
+ "fix": {
+  "MoodLight.tone rejects non-finite Color3 channels": "tone computed luma and scale from raw channels, so a NaN or infinite channel returned a broken Color3. tone now returns black for NaN or infinite channels after the Color3 type check, in BETA and the map copy; both copies byte-identical."
+ }
+}

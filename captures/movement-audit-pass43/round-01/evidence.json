@@ -1,0 +1,10 @@
+{
+ "pass": 43,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "44971f97aea9d6c5d23de74f53b939d0b8e4cd32",
+ "test": "scripts/test/test_movement_pass43_round01.py",
+ "fix": {
+  "Locomotion.finite value type": "Locomotion.finite guards value type before tonumber in report"
+ }
+}

@@ -20,6 +20,9 @@ local function Wallet()
 end
 
 local function makePart(name, cf, size, colour, material, parent)
+	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or typeof(material) ~= "EnumItem" or typeof(parent) ~= "Instance" then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -33,10 +36,23 @@ local function makePart(name, cf, size, colour, material, parent)
 	return p
 end
 
+local function safeNumber(value, fallback)
+	if type(value) ~= "number" and type(value) ~= "string" then
+		return fallback
+	end
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge then
+		return fallback
+	end
+	return n
+end
+
 -- The grade a core pays: Radiant - Dawn Hold's next cut lifts it by one letter.
 function CuttingHouse.gradeNameFor(core, gradeBonus)
+	local raw = Config.gradeNames
 	local letters = Config.gradeNames or { "I", "II", "III", "IV", "V" }
-	local name = core and core.gradeName or "I"
+	letters = if type(raw) == "table" and #raw > 0 then raw else { "I", "II", "III", "IV", "V" }
+	local name = if type(core) == "table" and core.gradeName ~= nil then core.gradeName else "I"
 	local at = 1
 	for index, value in ipairs(letters) do
 		if value == tostring(name) then
@@ -44,15 +60,28 @@ function CuttingHouse.gradeNameFor(core, gradeBonus)
 			break
 		end
 	end
-	local step = math.max(0, math.floor(tonumber(gradeBonus) or 0))
+	local step = math.max(0, math.floor(safeNumber(gradeBonus, 0)))
 	return letters[math.min(at + step, #letters)] or tostring(name)
 end
 
 -- The rate for one core, straight from Config.
 function CuttingHouse.rateFor(core, gradeBonus)
-	local tier = math.clamp(math.floor(core.tier or 1), 1, #Economy.shardPerCut)
+	if type(core) ~= "table" then
+		return nil
+	end
+	if type(Economy) ~= "table" or type(Economy.shardPerCut) ~= "table" or #Economy.shardPerCut == 0 then
+		return nil
+	end
+	local rawTier = safeNumber(core.tier, 1)
+	if rawTier ~= rawTier or rawTier == math.huge or rawTier == -math.huge then
+		rawTier = 1
+	end
+	local tier = math.clamp(math.floor(rawTier), 1, #Economy.shardPerCut)
 	local row = Economy.shardPerCut[tier]
 	if not row then
+		return nil
+	end
+	if type(row) ~= "table" then
 		return nil
 	end
 	local shards = row[CuttingHouse.gradeNameFor(core, gradeBonus)]
@@ -62,12 +91,23 @@ function CuttingHouse.rateFor(core, gradeBonus)
 	local glimmer = 0
 	if core.fromKind == "seam" then
 		glimmer = Economy.glimmerPerSeamCut
+		if type(glimmer) ~= "number" or glimmer ~= glimmer or glimmer == math.huge or glimmer == -math.huge or glimmer < 0 then
+			glimmer = 0
+		else
+			glimmer = math.floor(glimmer)
+		end
 	end
 	return shards, glimmer
 end
 
 -- Cut one core. Returns ok and a short result line.
 function CuttingHouse.cut(player)
+	if typeof(player) == "Instance" and not player:IsA("Player") then
+		return false, "no player"
+	end
+	if typeof(player) ~= "Instance" then
+		return false, "no player"
+	end
 	-- Pass 88: no Save here at all. The miner owns the core list, so this can never be out of step.
 	local Mining = require(script.Parent:WaitForChild("MiningService"))
 	local Wallet_ = Wallet()
@@ -99,8 +139,12 @@ function CuttingHouse.cut(player)
 		toast("No cores to cut")
 		return false, "no cores"
 	end
+	if type(core) ~= "table" then
+		toast("This core cannot be cut yet")
+		return false, "no core"
+	end
 	local cutBonus = 0
-	if (tonumber(player:GetAttribute("HG_DawnUntil")) or 0) > os.clock()
+	if safeNumber(player:GetAttribute("HG_DawnUntil"), 0) > os.clock()
 		and player:GetAttribute("HG_DawnCutReady") == true then
 		cutBonus = 1
 	end
@@ -157,7 +201,7 @@ function CuttingHouse.build(solidGroundY)
 	holder.Name = "HG_CuttingHouse"
 	holder.Parent = workspace
 
-	local y = solidGroundY or 4
+	local y = safeNumber(solidGroundY, 4)
 	local base = CFrame.new(4148, y, 764)
 	local wood = Color3.fromRGB(126, 94, 64)
 	local dark = Color3.fromRGB(96, 70, 48)
@@ -329,11 +373,19 @@ function CuttingHouse.build(solidGroundY)
 	return holder
 end
 
+local started = false
+
 function CuttingHouse.start()
+	if started then
+		return
+	end
+	started = true
 	local y = 4
 	local ray = RaycastParams.new()
 	ray.FilterType = Enum.RaycastFilterType.Exclude
 	ray.FilterDescendantsInstances = { workspace:FindFirstChild("HG_CuttingHouse") }
+	ray.IgnoreWater = true
+	ray.RespectCanCollide = true
 	-- the bench must stand on the surface players walk on, so take the highest of the bench spot
 	-- and the approach spot: a roof or a floor slab above the bench must not bury it
 	local best = nil
@@ -357,6 +409,7 @@ function CuttingHouse.start()
 		drop.FilterType = Enum.RaycastFilterType.Exclude
 		drop.FilterDescendantsInstances = { house }
 		drop.IgnoreWater = true
+		drop.RespectCanCollide = true
 		local hit = workspace:Raycast(Vector3.new(cf.X, cf.Y + size.Y / 2 + 1, cf.Z), Vector3.new(0, -60, 0), drop)
 		if hit then
 			local gap = (cf.Y - size.Y / 2) - hit.Position.Y

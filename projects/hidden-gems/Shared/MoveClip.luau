@@ -116,19 +116,26 @@ MoveClip.JOINTS = {
 -- A is 0 straight forward or back or at rest, 12.5 at walk 18, 18 at sprint 26 in a full sideways move.
 function MoveClip.sideAngle(lat: number, speed: number): number
 	local cfg = MoveClip.UPGRADE_CFG
-	local l = math.clamp(tonumber(lat) or 0, -1, 1)
-	local q = math.clamp((tonumber(speed) or 0) / cfg.sideSpeed, 0, 1)
+	if type(lat) ~= "number" and type(lat) ~= "string" then lat = 0 end; if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; local rawLat = tonumber(lat) or 0; if rawLat ~= rawLat or math.abs(rawLat) == math.huge then rawLat = 0 end
+	local rawSpeed = tonumber(speed) or 0; if rawSpeed ~= rawSpeed or math.abs(rawSpeed) == math.huge then rawSpeed = 0 end
+	local l = math.clamp(rawLat, -1, 1)
+	local q = math.clamp(rawSpeed / cfg.sideSpeed, 0, 1)
 	return cfg.sideAngle * l * q
 end
 
 -- ITEM 12: ease in and out. Warp the phase so the swing slows near full stride and speeds through contact.
 function MoveClip.warpPhase(p: number): number
+	if type(p) == "string" then p = tonumber(p) or 0 end
+	if type(p) ~= "number" or p ~= p or math.abs(p) == math.huge then p = 0 end
+	if p > 1e6 or p < -1e6 then p = p % 1 end
 	local cfg = MoveClip.UPGRADE_CFG
 	return p + cfg.warp * math.sin(4 * math.pi * p)
 end
 
 -- ITEM 12: the swing with a 5% overshoot at full stride, returning to 0 at contact.
 function MoveClip.swingAt(p: number): number
+	if type(p) == "string" then p = tonumber(p) or 0 end
+	if type(p) ~= "number" or p ~= p or math.abs(p) == math.huge then p = 0 end
 	local cfg = MoveClip.UPGRADE_CFG
 	local u = MoveClip.warpPhase(p)
 	local base = math.sin(2 * math.pi * u)
@@ -140,7 +147,11 @@ end
 function MoveClip.settleScale(t: number): number
 	local cfg = MoveClip.UPGRADE_CFG
 	local seconds = cfg.settleSeconds
-	if not t or t <= 0 then
+	if type(t) == "string" then t = tonumber(t) or 0 end
+	if type(t) ~= "number" or t ~= t or math.abs(t) == math.huge then
+		return 0
+	end
+	if t <= 0 then
 		return 1
 	end
 	if t >= seconds then
@@ -156,6 +167,7 @@ function MoveClip.settleScale(t: number): number
 end
 
 function MoveClip.strideFor(name: string): number
+	if type(name) ~= "string" then name = "walk" end
 	local cfg = if MoveClip.UPGRADE == true then MoveClip.UPGRADE_CFG[name] else nil
 	local hip = cfg and cfg.hip or nil
 	if hip then
@@ -166,21 +178,37 @@ end
 
 function MoveClip.phaseStep(phase: number, dt: number, speed: number, name: string): number
 	local stride = MoveClip.strideFor(name)
+	if type(phase) ~= "number" and type(phase) ~= "string" then phase = 0 end; local p = tonumber(phase) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end
 	if not stride or stride <= 0 then
-		return phase
+		return p
 	end
-	local step = (tonumber(speed) or 0) / stride * dt
-	return (phase + step) % 1
+	if type(dt) ~= "number" and type(dt) ~= "string" then dt = 0 end; local stepDt = tonumber(dt) or 0; if stepDt ~= stepDt or math.abs(stepDt) == math.huge or stepDt < 0 then stepDt = 0 end
+	if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; local v = tonumber(speed) or 0; if v ~= v or math.abs(v) == math.huge then v = 0 end; if v < 0 then v = 0 end
+	local step = v / stride * stepDt
+	if step ~= step or math.abs(step) == math.huge then
+		return p
+	end
+	return (p + step) % 1
 end
 
 -- The pose for one state at one phase: a table of joint name -> CFrame.
 function MoveClip.pose(name: string, p: number, dir)
+	if type(name) ~= "string" then name = "walk" end
+	if type(dir) ~= "table" then dir = nil end
+	if type(p) ~= "number" and type(p) ~= "string" then p = 0 end; p = tonumber(p) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end; if math.abs(p) > 1e6 then p = p % 1 end
 	if MoveClip.UPGRADE == true then
 		return MoveClip.upgradePose(name, p, dir)
 	end
 	local n = MoveClip.NUMBERS[name]
 	if not n then
 		return nil
+	end
+	if dir then
+		if type(dir.hip) ~= "number" and type(dir.hip) ~= "string" then dir.hip = 0 end; local hip = tonumber(dir.hip) or 0; if hip ~= hip or math.abs(hip) == math.huge then hip = 0 end
+		if type(dir.shoulder) ~= "number" and type(dir.shoulder) ~= "string" then dir.shoulder = 0 end; local shoulder = tonumber(dir.shoulder) or 0; if shoulder ~= shoulder or math.abs(shoulder) == math.huge then shoulder = 0 end
+		if type(dir.swing) ~= "number" and type(dir.swing) ~= "string" then dir.swing = 1 end; local swing = tonumber(dir.swing) or 1; if swing ~= swing or math.abs(swing) == math.huge then swing = 1 end
+		if type(dir.lean) ~= "number" and type(dir.lean) ~= "string" then dir.lean = nil end; local lean = tonumber(dir.lean); if lean ~= nil and (lean ~= lean or math.abs(lean) == math.huge) then lean = nil end
+		dir = { hip = hip, shoulder = shoulder, swing = swing, lean = lean }
 	end
 	local tau = math.pi * 2
 	local c = math.cos(tau * p)
@@ -228,6 +256,8 @@ end
 
 -- ITEM 12: the upgraded R6 pose. Same six R6 joints, no new parts or joints. Only runs when UPGRADE is true.
 function MoveClip.upgradePose(name: string, p: number, dir)
+	if type(name) ~= "string" then name = "walk" end
+	if type(dir) ~= "table" then dir = nil end
 	local n = MoveClip.UPGRADE_NUMBERS[name]
 	if not n then
 		return nil
@@ -235,14 +265,14 @@ function MoveClip.upgradePose(name: string, p: number, dir)
 	local tau = math.pi * 2
 	local u = MoveClip.warpPhase(p)
 	local swing = MoveClip.swingAt(p)
-	local amount = if dir and type(dir.settleScale) == "number" then dir.settleScale else 1
+	local amount = if dir and type(dir.settleScale) == "number" then dir.settleScale else 1; if amount ~= amount or math.abs(amount) == math.huge then amount = 1 end
 	local c = math.cos(tau * u)
 	local liftLeft = math.max(0, math.sin(tau * u - math.pi / 2))
 	local liftRight = math.max(0, math.sin(tau * u + math.pi / 2))
 	local r = math.rad
 	local lean = n.lean * amount
-	local speed = tonumber(dir and dir.speed) or 0
-	local lat = math.clamp(tonumber(dir and dir.lat) or 0, -1, 1)
+	if dir then if type(dir.speed) ~= "number" and type(dir.speed) ~= "string" then dir.speed = 0 end end; local speed = tonumber(dir and dir.speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
+	if dir then if type(dir.lat) ~= "number" and type(dir.lat) ~= "string" then dir.lat = 0 end end; local lat = math.clamp(tonumber(dir and dir.lat) or 0, -1, 1); if lat ~= lat or math.abs(lat) == math.huge then lat = 0 end
 	-- The outward/inward angle A: +A on the leading hip Z (outward), -A on the trailing hip Z (inward).
 	local A = MoveClip.sideAngle(lat, speed) * amount
 	local hipX = n.hip * swing * amount
@@ -286,6 +316,7 @@ MoveClip.DIRECTION_ORDER = { "forward", "forwardLeft", "left", "backLeft", "back
 -- `right` and not `left`: measured with the absolute angle only, right, back-right and forward-right all fell on
 -- their left-hand names.
 function MoveClip.directionFor(angleDegrees: number): string
+	if type(angleDegrees) == "string" then angleDegrees = tonumber(angleDegrees) or 0 end; if type(angleDegrees) ~= "number" or angleDegrees ~= angleDegrees or math.abs(angleDegrees) == math.huge then angleDegrees = 0 end
 	local index = (math.floor(angleDegrees / 45 + 0.5) % 8) + 1
 	return MoveClip.DIRECTION_ORDER[index]
 end

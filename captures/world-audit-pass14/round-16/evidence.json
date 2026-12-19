@@ -1,0 +1,10 @@
+{
+ "pass": 14,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "84914163",
+ "test": "scripts/test/test_world_pass14_round16.py",
+ "fix": {
+  "GuidePanel.bindCamera checks camera signal method": "bindCamera called camera:GetPropertyChangedSignal without checking the method, erroring on a minimal camera. bindCamera now checks camera.GetPropertyChangedSignal before connecting ViewportSize, in BETA and the map copy; both copies byte-identical."
+ }
+}

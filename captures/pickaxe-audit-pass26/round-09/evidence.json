@@ -1,0 +1,19 @@
+{
+  "pass": 26,
+  "round": 9,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeClip.patternStep sanitizes an infinite dt",
+  "fault": "Fault: PickaxeClip.patternStep accepted a positive infinite dt and poisoned the idle and elapsed clocks.",
+  "fix": "patternStep resets an infinite step to 0 before advancing the clocks.",
+  "new_vs_earlier_passes": "Pass 8 round 2 and pass 21 rounds 1-2 guarded NaN, negative dt and corrupted clocks; an infinite dt was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass26_round09.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass26_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 884 tests ... FAILED (failures=2, skipped=223); the 2 failures are pre-existing pass23_round16/17 PhysicalMining guard-order pins, not pass 26",
+  "commit": "31b5d2a9",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

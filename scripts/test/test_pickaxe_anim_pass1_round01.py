@@ -31,7 +31,7 @@ class Round01ShoulderCarryCore(unittest.TestCase):
         c = code(CARRY)
         raw = text(CARRY)
         self.assertIn("PickaxeCarry.RENDER_NAME = \"HG_PickaxeCarry\"", c)
-        self.assertIn("PickaxeCarry.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 11", c)
+        self.assertIn("PickaxeCarry.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 13", c)
         self.assertIn("PickaxeCarry.BLEND_SECONDS = 0.2", c)
         self.assertIn("PickaxeCarry.CARRY_OFFSET = Vector3.new(0.35, 0.75, 0.65)", c)
         self.assertIn("PickaxeCarry.CARRY_HEAD_DIR = Vector3.new(0.25, 0.86, 0.44).Unit", c)

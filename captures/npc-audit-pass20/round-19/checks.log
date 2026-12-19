@@ -1,0 +1,16 @@
+BEFORE FIX:
+======================================================================
+FAIL: test_last_line_attach_is_guarded (scripts.test.test_npc_pass20_round19.NpcPass20Round19.test_last_line_attach_is_guarded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/d6e2ee0b954c866844ee7721/scripts/test/test_npc_pass20_round19.py", line 13, in test_last_line_attach_is_guarded
+    self.assertIn("local okMake, made = pcall(function()", block, path)
+AssertionError: 'local okMake, made = pcall(function()' not found in 'local function lastLineFor(model)\n\tlocal said = model:FindFirstChild("HG_LastLine")\n\tif said then\n\t\t\n\t\tlocal okSaid, isSaid = pcall(function()\n\t\t\treturn said:IsA("StringValue")\n\t\tend)\n\t\tif not okSaid or not isSaid then\n\t\t\tpcall(function()\n\t\t\t\tsaid:Destroy()\n\t\t\tend)\n\t\t\tsaid = nil\n\t\tend\n\tend\n\tif not said then\n\t\tsaid = Instance.new("StringValue")\n\t\tsaid.Name = "HG_LastLine"\n\t\tsaid.Value = ""\n\t\tsaid.Parent = model\n\tend\n\treturn said\nend\n\n' : /workspace/chats/d6e2ee0b954c866844ee7721/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+exit=0

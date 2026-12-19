@@ -1,0 +1,10 @@
+{
+ "pass": 10,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "dc04ba2b",
+ "test": "scripts/test/test_world_pass10_round07.py",
+ "fix": {
+  "UltimateCinema Cinema.play guards a non-table opts": "Normalized `opts` to `{}` when `type(opts) ~= \"table\"` before reading `opts.seconds`, in BETA and the map copy; both copies byte-identical."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 14,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "aafe5fdd",
+ "test": "scripts/test/test_world_pass14_round09.py",
+ "fix": {
+  "HudClient.placeStrip guards non-table resources": "placeStrip handed p.resources straight to H.pinLeft, so a malformed resources field errored the layout bind. placeStrip now replaces a non-table resources field with an empty table before pinLeft, in BETA and the map copy; both copies byte-identical."
+ }
+}

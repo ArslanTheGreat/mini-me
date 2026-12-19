@@ -1,0 +1,18 @@
+{
+  "pass": 44,
+  "round": 1,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeTiers.forPick refuses a non-table tier entry",
+  "fault": "PickaxeTiers.forPick read tier.pick on a non-table tier entry and returned a non-table best tier.",
+  "fix": "forPick compares tier.pick only when the entry and pick are typed, and returns nil when best is not a table.",
+  "new_vs_earlier_passes": "Pass 43 round 15 guarded a non-table tiers list; forPick still indexed a non-table tier entry.",
+  "test": "scripts/test/test_pickaxe_pass44_round01.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass44_tests": "1 of 1 pass",
+  "commit": "9558e4a7",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

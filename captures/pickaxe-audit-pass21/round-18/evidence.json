@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 18,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MiningService.onPrompt resets an infinite Hits count to 4",
+  "fault": "Fault: MiningService.onPrompt accepted a positive infinite Hits attribute through its >= 1 check, so math.floor(math.huge) kept needed infinite and the prompt seam could never break. Fix: onPrompt resets an infinite Hits count to 4 before the floor.",
+  "fix": "onPrompt resets an infinite Hits count to 4 before the floor.",
+  "test": "scripts/test/test_pickaxe_pass21_round18.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "9a7c2243",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 6,
+ "kind": "TEST ONLY",
+ "commit": "5999225e",
+ "test": "scripts/test/test_world_pass11_round06.py",
+ "fix": {
+  "HoleGrid normalizes non-boolean walkOnly": "Added if walkOnly ~= true then walkOnly = nil at the top of start, keeping the if walkOnly early return before started = true and the map-only HG_Beta_PlaceInfo branch."
+ }
+}

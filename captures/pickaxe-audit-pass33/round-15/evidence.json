@@ -1,0 +1,15 @@
+{
+  "pass": 33,
+  "round": 15,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "test": "scripts/test/test_pickaxe_pass33_round15.py",
+  "before_fix": "exit 1 (expected fail on pre-fix source)",
+  "after_fix": "exit 0 (pass)",
+  "focused_pass33_tests": "Ran 20 tests in 0.008s OK",
+  "commit": "85391efa",
+  "title": "ToolOwn.equipped non-string id",
+  "new_vs_earlier_passes": "Pass 32 round 10 guarded toolName string input; equipped did not guard the raw id type.",
+  "map_copy_identical": true
+}

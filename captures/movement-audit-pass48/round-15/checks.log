@@ -1,0 +1,6 @@
+FAIL on old source: scripts/test/test_movement_pass48_round15.py
+then PASS: python3 -m unittest discover -s scripts/test -p 'test_movement_pass48_round*.py' -> Ran 40 tests in 2.991s OK (includes round 15)
+baseline.py verify -> BASELINE OK
+map copy byte-identical
+fix commit: 647c98ddd
+TEST ONLY, 0 Studio Play frames

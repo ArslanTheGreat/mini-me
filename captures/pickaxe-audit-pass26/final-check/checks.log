@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 26 FINAL CHECK
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+ROUNDS: 20 (captures/pickaxe-audit-pass26/round-01..20)
+COMMITS: R1 79f8a7ec; R2-R4 6bef7705; R5-R8 7192a598; R9-R11,R13 31b5d2a9; R14-R16 600eea1b; R17-R19 4deeb269; R12,R20 de3795f1; proof d88e1f8a
+
+$ python3 scripts/test/test_pickaxe_pass26_roundNN.py  # before fix, all 20
+exit 1 (expected fail on pre-fix source for all 20)
+
+$ python3 scripts/test/test_pickaxe_pass26_roundNN.py  # after fix, all 20
+exit 0 (pass for all 20)
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'
+Ran 884 tests in 0.403s
+FAILED (failures=2, skipped=223) - pre-existing pass23_round16/17 PhysicalMining guard-order pins
+
+$ python3 scripts/queue_check.py
+QUEUE OK (4 queues)
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2019 rows
+
+$ python3 scripts/maintain.py --check
+Ran 4916 tests in 90.484s
+FAILED (failures=10, skipped=1871) - 2 pre-existing pickaxe pass 23 pins, 8 outside lane; count mirror tests pass in full suite; no mirror written by pass 26
+
+$ cmp projects/hidden-gems-beta/src vs projects/hidden-gems map copy
+identical (8 changed BETA sources)

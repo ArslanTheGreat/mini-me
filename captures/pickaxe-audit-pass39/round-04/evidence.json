@@ -1,0 +1,20 @@
+{
+  "pass": 39,
+  "round": 4,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife.swingGap refuses a non-number BETA_Pick",
+  "fault": "swingGap passed a table or boolean BETA_Pick attribute to tonumber.",
+  "fix": "swingGap reads rawPick and clears a non-number, non-string value to nil before tonumber.",
+  "new_vs_earlier_passes": "Pass 26 round 15 guarded NaN or infinite BETA_Pick after tonumber; the raw attribute type was not guarded.",
+  "renumber_note": "Pass 38 already landed on newest main from another lane; this cycle claimed pass 39 and did not overwrite pass 38.",
+  "test": "scripts/test/test_pickaxe_pass39_round04.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass39_tests": "20 of 20 pass",
+  "commit": "c65f24d4",
+  "changed_source": "projects/hidden-gems-beta/src/server/MineLife.luau",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

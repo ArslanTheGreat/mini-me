@@ -1,0 +1,19 @@
+{
+  "pass": 46,
+  "round": 8,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient.ensureHitSounds refuses a non-Instance root",
+  "fault": "PickaxeJuiceClient.ensureHitSounds built pooled Sounds and assigned sound.Parent = root for a non-Instance root.",
+  "fix": "ensureHitSounds returns an empty pool before the stale/rebuild path when root is not nil and not an Instance.",
+  "new_vs_earlier_passes": "Fresh pass 46 guard; pass 20 round 20 sanitized soundVolume and pass 33 round 3 cleaned old pools, not a malformed root.",
+  "renumber_note": "Pass 42 and pass 43 were already claimed and closed by other lanes on origin/main before this cycle landed; this cycle renumbered its draft pass 43 cycle to pass 46 and kept all pass 42 and pass 43 tests, fixes, proofs and ledger rows untouched. An initial round 17 draft for ToolUse.setFor non-Instance player overlapped pass 42 round 18 and was replaced with PhysicalMining.refuse.",
+  "test": "scripts/test/test_pickaxe_pass46_round08.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass43_tests": "20 of 20 pass",
+  "commit": "81872815",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

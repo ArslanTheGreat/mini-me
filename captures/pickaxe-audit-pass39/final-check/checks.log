@@ -1,0 +1,33 @@
+PICKAXE AUDIT PASS 39 FINAL CHECK
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+PASS: 39 (pass 38 already landed on newest main from another lane; pass 39 claimed at push time)
+FIX COMMITS: bdafaa02 c65f24d4 26aa413b f8b1354d
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass39_round*.py'
+Ran 20 tests in 0.005s
+OK exit 0
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'
+Ran 1144 tests in 0.379s
+OK (skipped=223) exit 0
+
+$ python3 scripts/baseline.py verify
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2626 rows
+
+$ cmp BETA and map copies (PickaxeCarry, MineLife, PhysicalMining, ToolUse, ToolOwn, OreNodes, PickaxeJuice, PickaxeJuiceClient)
+identical
+
+$ python3 -m unittest discover -s scripts/test
+Ran 5781 tests in 87.670s
+FAILED (failures=13, errors=1, skipped=1836) exit 1
+No pass 39 or pickaxe-lane failure. Failures outside lane: test_count_mirror (2), test_core_chance, test_node_reconciliation, test_verdant_roots (2), test_lighting_writers, test_world_pass11_round19 (error), test_world_pass11_round15, test_world_pass1_round7, test_world_pass2_round7, test_world_pass6_round11, test_world_pass6_round6, test_world_pass7_round14. Count mirror not written.
+
+$ python3 scripts/maintain.py --check
+exit 1: test suite failed (same 13 failures, 1 error); count mirror not written.

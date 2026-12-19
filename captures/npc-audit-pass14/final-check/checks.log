@@ -1,0 +1,35 @@
+NPC AUDIT PASS 14 FINAL CHECK
+STATUS: TEST ONLY - 0 Studio Play frames
+ROUND 1 COMMIT: 3ae240b2
+ROUNDS 2-20 COMMIT: 44d9d566
+
+$ python3 -m unittest scripts.test.test_npc_pass14_round01 .. round20
+----------------------------------------------------------------------
+Ran 20 tests in 0.008s
+
+OK
+EXIT=0
+
+$ python3 -m unittest discover -s scripts/test -p "test_npc_pass*.py"
+----------------------------------------------------------------------
+Ran 287 tests in 0.134s
+
+OK (skipped=129)
+EXIT=0
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+EXIT=0
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2626 rows
+EXIT=0
+
+$ python3 -m unittest discover -s scripts/test
+Ran 5801 tests - FAILED (failures=15, errors=1, skipped=1836)
+FAILURES: test_count_mirror feed, test_count_mirror readme, test_world_pass3_round7 and test_world_pass5_round14 (outside-lane stale pins for new Guidance guards, reported not edited), plus outside-lane world/lighting/verdant/core_chance/node_reconciliation failures and one world pass 11 round 19 error
+EXIT=1
+
+$ python3 scripts/maintain.py --check
+EXIT=1 (same full-suite failures; optional Pillow missing notice; count mirror not written)

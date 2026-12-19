@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 6,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeSwing.playR6 maps an infinite combo stage to stage 1",
+  "fault": "Fault: PickaxeSwing.playR6 accepted a positive infinite HG_ComboStage through >= 1 and clamped math.floor(math.huge) to the last pattern stage. Fix: playR6 maps an infinite combo stage back to stage 1 before building the strike row.",
+  "fix": "playR6 maps an infinite combo stage back to stage 1 before building the strike row.",
+  "test": "scripts/test/test_pickaxe_pass21_round06.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "f0aa7368",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

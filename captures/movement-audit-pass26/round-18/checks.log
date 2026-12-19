@@ -1,0 +1,6 @@
+FAIL on old source: scripts/test/test_movement_pass26_round18.py
+ then PASS: python3 -m unittest scripts.test.test_movement_pass26_round18 -> Ran 2 tests OK
+baseline.py verify -> BASELINE OK
+map copy byte-identical: MovePoseRunner.stepLiftTarget
+fix commit: 2c611b78
+TEST ONLY, 0 Studio Play frames

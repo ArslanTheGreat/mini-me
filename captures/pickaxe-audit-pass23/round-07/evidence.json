@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 7,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeSwing.playR6 refuses a non-number raw Health",
+  "fault": "Fault: PickaxeSwing.playR6 accepted a numeric-string Health through tonumber and then compared the raw string in hum.Health <= 0. Fix: playR6 refuses a non-number raw Health before the tonumber read.",
+  "fix": "playR6 refuses a non-number raw Health before the tonumber read.",
+  "test": "scripts/test/test_pickaxe_pass23_round07.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 823 tests ... OK (skipped=223)",
+  "commit": "6872c3c5",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 47,
+ "round": 8,
+ "kind": "TEST ONLY",
+ "commit": "db38eaebb",
+ "test": "scripts/test/test_movement_pass47_round08.py",
+ "fix": {
+  "Locomotion.report": "Locomotion.report checks only that humanoid is truthy before reading WalkSpeed; a non-Instance value from a stale build errors in the report. Locomotion.report now returns when typeof(humanoid) is not Instance before reading WalkSpeed or JumpPower."
+ }
+}

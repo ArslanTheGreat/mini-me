@@ -1,0 +1,10 @@
+{
+ "pass": 9,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "51b115f5",
+ "test": "scripts/test/test_world_pass9_round09.py",
+ "fix": {
+  "SeamRush.luau": "freeSpot now validates FIRST_SPOT is a finite Vector3 and otherwise falls through to a normal spot, in BETA and the map copy."
+ }
+}

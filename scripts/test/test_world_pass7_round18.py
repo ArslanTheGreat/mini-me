@@ -14,11 +14,11 @@ class T(unittest.TestCase):
             cut = block.find("\nend")
             if cut != -1:
                 block = block[:cut + 4]
-            self.assertIn("if workspace:GetAttribute(MoodLight.OFF_ATTRIBUTE) then", block, str(p))
+            self.assertIn("if workspace:GetAttribute(MoodLight.OFF_ATTRIBUTE) == true then", block, str(p))
             self.assertIn('print("[MoodLight] refresh off: HG_MoodOff is set")', block, str(p))
             self.assertIn("return { parts = 0, neon = 0, shiny = 0, lights = 0, errors = 0 }", block, str(p))
             self.assertIn("return MoodLight.scan()", block, str(p))
-            self.assertLess(block.index("if workspace:GetAttribute(MoodLight.OFF_ATTRIBUTE) then"), block.index("return MoodLight.scan()"), str(p))
+            self.assertLess(block.index("if workspace:GetAttribute(MoodLight.OFF_ATTRIBUTE) == true then"), block.index("return MoodLight.scan()"), str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"))
 
 if __name__ == "__main__":

@@ -1,0 +1,12 @@
+{
+  "pass": 9,
+  "round": 20,
+  "title": "DeepWell.cheer ignores a stale or destroyed girl model",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "2b79117e",
+  "test_file": "scripts/test/test_npc_pass9_round20.py",
+  "baseline_exit": 1,
+  "test_exit": 0
+}

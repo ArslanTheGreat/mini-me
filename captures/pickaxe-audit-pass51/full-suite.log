@@ -1,0 +1,1784 @@
+..............F.......................ssssss............................./workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/01_bmesh_loops.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/02_bevel_weighted.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/03_inset.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/04_loop_cut.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/05_extrude_normals.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/06_bridge_loops.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/07_boolean_cleanup.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/08_solidify.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/09_shrinkwrap.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/10_simple_deform.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/11_array.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/12_mirror.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/13_displace_texture.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/14_gn_scatter.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/15_curve_ropes.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/16_lathe_post.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/17_loft_blade.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/18_decimate_lod.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/19_uv_unwrap.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/20_vertex_colours.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/21_multi_material_join.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/22_roblox_export.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/01_bmesh_loops.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/02_bevel_weighted.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/03_inset.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/04_loop_cut.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/05_extrude_normals.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/06_bridge_loops.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/07_boolean_cleanup.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/08_solidify.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/09_shrinkwrap.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/10_simple_deform.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/11_array.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/12_mirror.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/13_displace_texture.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/14_gn_scatter.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/15_curve_ropes.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/16_lathe_post.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/17_loft_blade.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/18_decimate_lod.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/19_uv_unwrap.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/20_vertex_colours.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/21_multi_material_join.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/blender/cookbook/22_roblox_export.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........ssssssss......................  error: preview build failed: partial:world=5
+................................ssssssss.....................................................................................................................................................................................................................................................................................sssss.......ssssssssssssssssss.................................................................................FF.........ssssss.....ssssssssssssss....................sssssssssssss..................................................................................ssssssssssss...........ssss.....FF...........................................................ssssssssssssssssssssss...................................................sssssssssssss...F...........................................................sssssssssssssssssssssssssssssssssssss...sssssssssssssssssssssssssss..ssssssssssssssssssssssssssssssss..........Fssss................................s.......................ssssssssssssssssssssssssssss..sssssss..ssssssssss..ssssssss..sssssssss..sssssssssssssssssssssssssssssssssssssssss.........ssssssssssssssssssssssssssssssssssssssssssssss....ssssssssssssssssssssss..ssssssssssssssssssssssssF.FsssFF.sssssssssssssssssssssssssssssssssssssssssssssssssss...sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss...sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss...sssssssssssssssssssssssssssssssssss...sssssssss...ssssssssssssssssssssssssss..sssssssssssssssssssssssssss..........................................................................................................................................................................................................................................................sss.........sss.....................sss...................................................................................................................ssssss.........F.....sssssssss......FF....sss...............sssssssssssssssFF.F.Fsss.FF.FF...sssFF.sss.........ssssssssssssssssssssssssssssss.FFsssssssssssssssFF.sss.F..FFsssssssssssssssssssssssssssssssss.F.sss.FFssssssssssssF...FF...sssssssss.FF.FFsssFFF.FFsssssssssssssssF.FF.FssssssF..sssssssss...sssssssssssssssssssss......F..F..sss.F.ssssssssssssssssssssssssF..ssssssssssssssssss...sssssssssss...sssssssss...................ssssssssssss.FFF..........................................................ssssss........................................................................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.......s...................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................ssssssss..............ssssssssssss...................................................................................................................................................................................................F.........FF..................FF...............F..........F.F..........FF......................F.............FF.F....FF.....F....FF..FFF............................................sssssssssssssssssssssssss...........................................................................................sssssss.............................................................................................................................................................................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss........................................................................................................................................................................................................................................................................................................................................................ssssssssssssssssssssssssssssssssssssssss...................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.........................sss...............................................ssssssssssssssssssssssssssssssssssssssss.........../workspace/chats/1f72b22a7e518f5e252bc74b/repo/tools/place_manifest.py:193: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp1ei13tsd.json' mode='r' encoding='utf-8'>
+  before = json.load(open(args[0], encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/tools/place_manifest.py:194: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp6fjjjzr7.json' mode='r' encoding='utf-8'>
+  after = json.load(open(args[1], encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./workspace/chats/1f72b22a7e518f5e252bc74b/repo/tools/place_manifest.py:193: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpnqpz9d2o.json' mode='r' encoding='utf-8'>
+  before = json.load(open(args[0], encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/tools/place_manifest.py:194: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpy5ckvqmp.json' mode='r' encoding='utf-8'>
+  after = json.load(open(args[1], encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...../workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_place_manifest.py:47: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/manifests/SHARED.json' mode='r' encoding='utf-8'>
+  data = json.load(open(os.path.join(ROOT, 'manifests', 'SHARED.json'), encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./workspace/chats/1f72b22a7e518f5e252bc74b/repo/tools/place_manifest.py:135: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1f72b22a7e518f5e252bc74b/repo/manifests/SHARED.json' mode='r' encoding='utf-8'>
+  data = json.load(open(manifest_path, encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..s.........................................................................................sss.............................................ssss..................................................................ssss......................................................s...............sss.............................sssss....ssssssss.........ssss.......................................ssssssss........................sssss.....ss..........  no Studio instance is connected. Open the place in Studio and enable Assistant > MCP Servers > 'Enable Studio as MCP server'.
+.ssssssssss.........................  shots failed or were incomplete: 04-gallery (the Muse gallery did not become visible after the click)
+.  shots failed or were incomplete: 04-gallery (the Muse gallery button was not found on the HUD)
+.  shots failed or were incomplete: 01-spawn, 02-quarry, 03-vein, 04-gallery, 05-gate, 06-wilds (could not read the Muse gallery state; refusing to guess whether later shots are blocked)
+....sssssss..........................................sssss.ssss............................................................................................................................................................................................................................................................................................................................................................F...................................................F....
+======================================================================
+FAIL: test_every_src_luau_file_parses (test_all_luau_parse.AllLuauParseTests.test_every_src_luau_file_parses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_all_luau_parse.py", line 130, in test_every_src_luau_file_parses
+    self.fail(
+AssertionError: 5 Luau file(s) will not parse under projects/hidden-gems-beta/src:
+  projects/hidden-gems-beta/src/client/FootIK.luau:226:1 SyntaxError: Expected <eof>, got 'end'
+  projects/hidden-gems-beta/src/client/GaleWind.luau:83:1 SyntaxError: Expected <eof>, got 'end'
+  projects/hidden-gems-beta/src/client/Locomotion.luau:50:97 SyntaxError: Expected 'then' when parsing if then else expression, got ')'
+  projects/hidden-gems-beta/src/client/PlayerMoves.luau:611:1 SyntaxError: Expected <eof>, got 'end'
+  projects/hidden-gems-beta/src/server/TownFolk.luau:708:1 SyntaxError: Expected 'end' (to close 'function' at line 568), got <eof>; did you forget to close 'then' at line 699?
+`in`, `end`, `until`, `local`, `then` and `else` are reserved words in Luau and cannot be table keys; use a string key such as ["in"] = 0.18 instead.
+
+======================================================================
+FAIL: test_feed_mirrors_the_real_suite (test_count_mirror.CountMirror.test_feed_mirrors_the_real_suite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_count_mirror.py", line 61, in test_feed_mirrors_the_real_suite
+    self.assertEqual(
+AssertionError: 6786 != 6586 : the progress feed says 6586 Python tests, the suite holds 6786 - run scripts/maintain.py --write
+
+======================================================================
+FAIL: test_readme_mirrors_the_real_suite (test_count_mirror.CountMirror.test_readme_mirrors_the_real_suite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_count_mirror.py", line 53, in test_readme_mirrors_the_real_suite
+    self.assertEqual(
+AssertionError: 6786 != 6586 : README.md says 6586 tests, the suite holds 6786 - run scripts/maintain.py --write
+
+======================================================================
+FAIL: test_starter_rock_pays_first_reward_and_one_fixed_core (test_first_two_minutes_audit.StarterRockAuditTest.test_starter_rock_pays_first_reward_and_one_fixed_core)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_first_two_minutes_audit.py", line 625, in test_starter_rock_pays_first_reward_and_one_fixed_core
+    output = _run(_phys_spec())
+             ^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_first_two_minutes_audit.py", line 52, in _run
+    raise AssertionError(run.stdout + run.stderr)
+AssertionError: [Mining] the Swing remote runs PhysicalMining.strike
+[Mining] starter rock ready (Cavern=true, SeamTier=tutorial, Kind=tutorial, Hits=3, Pick=1, Regrow=5, Spent=false, MineStr=0, Stage=0, DamageStage=0, StageName=INTACT)
+[Mining] starter rock ready (already set)
+BAD starter strike 1 landed: nil
+BAD starter strike 2 landed: nil
+BAD starter strike 3 landed: nil
+BAD starter rock hits 1,2,3
+BAD physical break calls MiningService._hit quiet=true
+BAD break pays 5 Shards + 250 guide Shards = 255, got 0
+BAD guide pays 20 Glimmer, got 0
+BAD Guidance.seamBroke called once
+BAD one loose GemCore spawned
+BAD final starter wallet is 255 Shards + 20 Glimmer
+AUDIT_STARTER shards=0 glimmer=0 cores=0 pickups=0 quiet=nil
+BAD=10
+/tmp/tmp2kz2aq77/audit.spec.luau:3845: starter rock audit failed
+stacktrace:
+[C] function error
+/tmp/tmp2kz2aq77/audit.spec.luau:3845
+
+
+======================================================================
+FAIL: test_free_wood_pickaxe_and_stone_upgrade_in_hand (test_first_two_minutes_audit.ToolOwnAuditTest.test_free_wood_pickaxe_and_stone_upgrade_in_hand)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_first_two_minutes_audit.py", line 906, in test_free_wood_pickaxe_and_stone_upgrade_in_hand
+    output = _run(_tool_spec())
+             ^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_first_two_minutes_audit.py", line 52, in _run
+    raise AssertionError(run.stdout + run.stderr)
+AssertionError: [ToolOwn] ready: pickaxe, sack, lantern, spyglass, shield, bandage, equip remote up
+/tmp/tmpbrixv9og/audit.spec.luau:326: BAD existing character gets the free Wood Pickaxe in hand
+stacktrace:
+[C] function error
+/tmp/tmpbrixv9og/audit.spec.luau:326 function want
+/tmp/tmpbrixv9og/audit.spec.luau:1420
+
+
+======================================================================
+FAIL: test_the_middle_band_is_empty (test_hud_and_zones.HudLayoutMeasurementTest.test_the_middle_band_is_empty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_hud_and_zones.py", line 56, in test_the_middle_band_is_empty
+    self.assertEqual(row["centreClear"], 1.0, f"{name}: the centre is not clear")
+AssertionError: 0.0 != 1.0 : small phone: the centre is not clear
+
+======================================================================
+FAIL: test_roster_runs_and_gemkinmine_sees_all_50 (test_live_mining_wiring.GemkinMineHeadless.test_roster_runs_and_gemkinmine_sees_all_50)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_live_mining_wiring.py", line 319, in test_roster_runs_and_gemkinmine_sees_all_50
+    self.assertEqual(run.returncode, 0, combined)
+AssertionError: 1 != 0 : BAD Roster.all holds 50 girls (43 + 7 notyet), got 43
+BAD GemkinMine sees 50 girls with mining data, got 0
+BAD GemkinMine sees 100 abilities, got 0
+BAD Roster.byId.mica.mining exists
+BAD all 50 girls carry role, mineral, rarity and tier for Party and HudButtons, got 0
+
+/tmp/tmp96rt6lcp/roster.spec.luau:60: attempt to index nil with 'abilities'
+stacktrace:
+/tmp/tmp96rt6lcp/roster.spec.luau:60
+
+
+======================================================================
+FAIL: test_nonpositive_seconds_are_refused_headless (test_map_pass12_round17.MapPass12Round17.test_nonpositive_seconds_are_refused_headless)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass12_round17.py", line 97, in test_nonpositive_seconds_are_refused_headless
+    self.run_headless(SPEC_BAD, "PASS12 R17 BAD OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass12_round17.py", line 114, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpx_ncex7a/gale12.spec.luau:116: Expected <eof>, got 'end'
+stacktrace:
+
+
+======================================================================
+FAIL: test_valid_seconds_still_plays_headless (test_map_pass12_round17.MapPass12Round17.test_valid_seconds_still_plays_headless)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass12_round17.py", line 101, in test_valid_seconds_still_plays_headless
+    self.run_headless(SPEC_GOOD, "PASS12 R17 GOOD OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass12_round17.py", line 114, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpe25iu7z2/gale12.spec.luau:116: Expected <eof>, got 'end'
+stacktrace:
+
+
+======================================================================
+FAIL: test_died_clears_the_attributes_headless (test_map_pass12_round19.MapPass12Round19.test_died_clears_the_attributes_headless)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass12_round19.py", line 111, in test_died_clears_the_attributes_headless
+    self.run_headless(SPEC_DIED, "PASS12 R19 DIED OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass12_round19.py", line 124, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpko32rvke/gale12s.spec.luau:116: Expected <eof>, got 'end'
+stacktrace:
+
+
+======================================================================
+FAIL: test_finish_delay_clears_the_attributes_headless (test_map_pass12_round19.MapPass12Round19.test_finish_delay_clears_the_attributes_headless)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass12_round19.py", line 107, in test_finish_delay_clears_the_attributes_headless
+    self.run_headless(SPEC_DELAY, "PASS12 R19 DELAY OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass12_round19.py", line 124, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpsndcl_00/gale12s.spec.luau:116: Expected <eof>, got 'end'
+stacktrace:
+
+
+======================================================================
+FAIL: test_earn_then_spend_updates_every_shards_display (test_map_pass3_round14.MapPass3Round14.test_earn_then_spend_updates_every_shards_display)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass3_round14.py", line 143, in test_earn_then_spend_updates_every_shards_display
+    self.run_headless(SPEC, "WALLET SHARDS DISPLAY OK add=38 topup=50 spend=0 glimmer=20")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass3_round14.py", line 127, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpayzuc4zg/wallet.spec.luau:48: BAD cut adds 38 Shards
+stacktrace:
+[C] function error
+/tmp/tmpayzuc4zg/wallet.spec.luau:48 function want
+/tmp/tmpayzuc4zg/wallet.spec.luau:327
+
+
+======================================================================
+FAIL: test_headless_missing_pickaxe_warns_after_window_and_hides_on_remove (test_map_pass3_round20.MapPass3Round20.test_headless_missing_pickaxe_warns_after_window_and_hides_on_remove)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass3_round20.py", line 247, in test_headless_missing_pickaxe_warns_after_window_and_hides_on_remove
+    self.run_headless(SPEC_AFTER, "RESPAWN AFTER WINDOW WARN OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass3_round20.py", line 218, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpznttroqs/pickaxe.spec.luau:151: attempt to index nil with 'Parent'
+stacktrace:
+/tmp/tmpznttroqs/pickaxe.spec.luau:151
+
+
+======================================================================
+FAIL: test_headless_respawn_window_stays_quiet (test_map_pass3_round20.MapPass3Round20.test_headless_respawn_window_stays_quiet)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass3_round20.py", line 244, in test_headless_respawn_window_stays_quiet
+    self.run_headless(SPEC_WINDOW, "RESPAWN WINDOW QUIET OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass3_round20.py", line 218, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpdpxrom7_/pickaxe.spec.luau:151: attempt to index nil with 'Parent'
+stacktrace:
+/tmp/tmpdpxrom7_/pickaxe.spec.luau:151
+
+
+======================================================================
+FAIL: test_fast_double_respawn_binds_only_current_rig (test_map_pass4_round14.MapPass4Round14.test_fast_double_respawn_binds_only_current_rig)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round14.py", line 284, in test_fast_double_respawn_binds_only_current_rig
+    self.run_spec(SPEC_DOUBLE, "PASS4 R14 DOUBLE OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round14.py", line 280, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
+/tmp/tmpx4ew9263/juice.spec.luau:2084: attempt to call a nil value
+stacktrace:
+/tmp/tmpx4ew9263/juice.spec.luau:2084
+
+
+======================================================================
+FAIL: test_older_delayed_handler_does_not_replace_newer_bind (test_map_pass4_round14.MapPass4Round14.test_older_delayed_handler_does_not_replace_newer_bind)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round14.py", line 287, in test_older_delayed_handler_does_not_replace_newer_bind
+    self.run_spec(SPEC_REVERSE, "PASS4 R14 REVERSE OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round14.py", line 280, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
+/tmp/tmpfn1yxexz/juice.spec.luau:2084: attempt to call a nil value
+stacktrace:
+/tmp/tmpfn1yxexz/juice.spec.luau:2084
+
+
+======================================================================
+FAIL: test_bulk_pull_finishes_while_single_reveal_is_open (test_map_pass4_round15.MapPass4Round15.test_bulk_pull_finishes_while_single_reveal_is_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round15.py", line 296, in test_bulk_pull_finishes_while_single_reveal_is_open
+    self.run_spec(SPEC_REVEAL_THEN_BULK, "PASS4 R15 REVEAL BULK OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round15.py", line 292, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpq04fxl36/deep.spec.luau:404: attempt to index nil with 'Connect'
+stacktrace:
+/tmp/tmpq04fxl36/deep.spec.luau:404 function makeButton
+/tmp/tmpq04fxl36/deep.spec.luau:417
+
+
+======================================================================
+FAIL: test_single_reveal_closes_bulk_summary_before_opening (test_map_pass4_round15.MapPass4Round15.test_single_reveal_closes_bulk_summary_before_opening)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round15.py", line 299, in test_single_reveal_closes_bulk_summary_before_opening
+    self.run_spec(SPEC_BULK_THEN_REVEAL, "PASS4 R15 BULK REVEAL OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round15.py", line 292, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmp2wzthpdx/deep.spec.luau:404: attempt to index nil with 'Connect'
+stacktrace:
+/tmp/tmp2wzthpdx/deep.spec.luau:404 function makeButton
+/tmp/tmp2wzthpdx/deep.spec.luau:417
+
+
+======================================================================
+FAIL: test_second_ready_during_first_fade_cancels_the_old_fade (test_map_pass4_round17.MapPass4Round17.test_second_ready_during_first_fade_cancels_the_old_fade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round17.py", line 307, in test_second_ready_during_first_fade_cancels_the_old_fade
+    self.run_spec(SPEC_MID_FADE, "PASS4 R17 MID FADE OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round17.py", line 300, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpb4hjdt0w/ready.spec.luau:406: attempt to index nil with 'Connect'
+stacktrace:
+/tmp/tmpb4hjdt0w/ready.spec.luau:406 function makeButton
+/tmp/tmpb4hjdt0w/ready.spec.luau:419
+
+
+======================================================================
+FAIL: test_two_ready_events_in_a_row_keep_the_second_toast (test_map_pass4_round17.MapPass4Round17.test_two_ready_events_in_a_row_keep_the_second_toast)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round17.py", line 304, in test_two_ready_events_in_a_row_keep_the_second_toast
+    self.run_spec(SPEC_TWO_READY, "PASS4 R17 TWO READY OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round17.py", line 300, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpeo87icol/ready.spec.luau:406: attempt to index nil with 'Connect'
+stacktrace:
+/tmp/tmpeo87icol/ready.spec.luau:406 function makeButton
+/tmp/tmpeo87icol/ready.spec.luau:419
+
+
+======================================================================
+FAIL: test_second_drop_during_first_fade_waits_its_turn (test_map_pass4_round18.MapPass4Round18.test_second_drop_during_first_fade_waits_its_turn)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round18.py", line 328, in test_second_drop_during_first_fade_waits_its_turn
+    self.run_spec(SPEC_FADE, "PASS4 R18 LATE DROP OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round18.py", line 321, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
+/tmp/tmpt6pd8wb_/banner.spec.luau:2110: attempt to call a nil value
+stacktrace:
+/tmp/tmpt6pd8wb_/banner.spec.luau:2110
+
+
+======================================================================
+FAIL: test_two_rare_drops_in_a_row_show_both_for_a_full_window (test_map_pass4_round18.MapPass4Round18.test_two_rare_drops_in_a_row_show_both_for_a_full_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round18.py", line 325, in test_two_rare_drops_in_a_row_show_both_for_a_full_window
+    self.run_spec(SPEC_TWO, "PASS4 R18 TWO DROPS OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round18.py", line 321, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
+/tmp/tmp9n6dhzlj/banner.spec.luau:2110: attempt to call a nil value
+stacktrace:
+/tmp/tmp9n6dhzlj/banner.spec.luau:2110
+
+
+======================================================================
+FAIL: test_headless_respawn_equips_on_the_first_frame (test_map_pass4_round3.MapPass4Round3.test_headless_respawn_equips_on_the_first_frame)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round3.py", line 307, in test_headless_respawn_equips_on_the_first_frame
+    self.run_spec(SPEC_IMMEDIATE.replace('want(toolIn == nil or toolIn == "ok", "control")\n', ""), "PASS4 R3 IMMEDIATE OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round3.py", line 303, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [ToolOwn] ready: pickaxe, sack, lantern, spyglass, shield, bandage, equip remote up
+/tmp/tmp7sun0ds8/toolown.spec.luau:189: BAD one hand-back
+stacktrace:
+[C] function error
+/tmp/tmp7sun0ds8/toolown.spec.luau:189 function want
+/tmp/tmp7sun0ds8/toolown.spec.luau:868
+
+
+======================================================================
+FAIL: test_headless_stale_respawn_waits_and_equips_only_the_newest (test_map_pass4_round3.MapPass4Round3.test_headless_stale_respawn_waits_and_equips_only_the_newest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round3.py", line 310, in test_headless_stale_respawn_waits_and_equips_only_the_newest
+    self.run_spec(SPEC_STALE, "PASS4 R3 STALE OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass4_round3.py", line 303, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [ToolOwn] ready: pickaxe, sack, lantern, spyglass, shield, bandage, equip remote up
+/tmp/tmpi4gt8nq6/toolown.spec.luau:189: BAD exactly one hand-back after the newest respawn
+stacktrace:
+[C] function error
+/tmp/tmpi4gt8nq6/toolown.spec.luau:189 function want
+/tmp/tmpi4gt8nq6/toolown.spec.luau:874
+
+
+======================================================================
+FAIL: test_camera_swap_and_viewport_resize_fit_the_screen (test_map_pass5_round19.MapPass5Round19.test_camera_swap_and_viewport_resize_fit_the_screen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass5_round19.py", line 317, in test_camera_swap_and_viewport_resize_fit_the_screen
+    self.run_spec(SPEC_CAMERA_SWAP, "PASS5 R19 CAMERA SWAP OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass5_round19.py", line 310, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpg5o4p926/deep.spec.luau:406: attempt to index nil with 'Connect'
+stacktrace:
+/tmp/tmpg5o4p926/deep.spec.luau:406 function makeButton
+/tmp/tmpg5o4p926/deep.spec.luau:414
+
+
+======================================================================
+FAIL: test_no_camera_falls_back_to_320_and_all_controls_fit (test_map_pass5_round19.MapPass5Round19.test_no_camera_falls_back_to_320_and_all_controls_fit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass5_round19.py", line 314, in test_no_camera_falls_back_to_320_and_all_controls_fit
+    self.run_spec(SPEC_NO_CAMERA, "PASS5 R19 NO CAMERA OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass5_round19.py", line 310, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmp3lo8lxgn/deep.spec.luau:406: attempt to index nil with 'Connect'
+stacktrace:
+/tmp/tmp3lo8lxgn/deep.spec.luau:406 function makeButton
+/tmp/tmp3lo8lxgn/deep.spec.luau:414
+
+
+======================================================================
+FAIL: test_beta_nodes_and_map_seams_regrow_in_one_pass (test_map_pass5_round6.MapPass5Round6.test_beta_nodes_and_map_seams_regrow_in_one_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass5_round6.py", line 195, in test_beta_nodes_and_map_seams_regrow_in_one_pass
+    self.run_spec(SPEC_BOTH, "PASS5 R6 BOTH OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass5_round6.py", line 188, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpe38ch2_a/regrow.spec.luau:80: BAD both seams spent
+stacktrace:
+[C] function error
+/tmp/tmpe38ch2_a/regrow.spec.luau:80 function want
+/tmp/tmpe38ch2_a/regrow.spec.luau:602
+
+
+======================================================================
+FAIL: test_outside_seam_regrows_with_no_beta_nodes_folder (test_map_pass5_round6.MapPass5Round6.test_outside_seam_regrows_with_no_beta_nodes_folder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass5_round6.py", line 192, in test_outside_seam_regrows_with_no_beta_nodes_folder
+    self.run_spec(SPEC_OUTSIDE, "PASS5 R6 OUTSIDE OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass5_round6.py", line 188, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmps_dsth7n/regrow.spec.luau:80: BAD outside seam breaks and is spent
+stacktrace:
+[C] function error
+/tmp/tmps_dsth7n/regrow.spec.luau:80 function want
+/tmp/tmps_dsth7n/regrow.spec.luau:599
+
+
+======================================================================
+FAIL: test_face_and_nearest_point_stay_fixed_after_cracks_are_added (test_map_pass5_round8.MapPass5Round8.test_face_and_nearest_point_stay_fixed_after_cracks_are_added)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass5_round8.py", line 213, in test_face_and_nearest_point_stay_fixed_after_cracks_are_added
+    self.run_spec(SPEC_FACE, "PASS5 R8 FACE OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass5_round8.py", line 206, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpdw2962ls/seams.spec.luau:297: attempt to index nil with 'X'
+stacktrace:
+/tmp/tmpdw2962ls/seams.spec.luau:297
+
+
+======================================================================
+FAIL: test_prompt_hits_publish_attrs_each_hit_and_break_pays (test_map_pass5_round9.MapPass5Round9.test_prompt_hits_publish_attrs_each_hit_and_break_pays)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass5_round9.py", line 204, in test_prompt_hits_publish_attrs_each_hit_and_break_pays
+    self.run_spec(SPEC_PROMPT_ATTRS, "PASS5 R9 PROMPT ATTRS OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass5_round9.py", line 200, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpqxec8fc3/attrs.spec.luau:78: BAD first prompt hit publishes MineStr 1
+stacktrace:
+[C] function error
+/tmp/tmpqxec8fc3/attrs.spec.luau:78 function want
+/tmp/tmpqxec8fc3/attrs.spec.luau:594
+
+
+======================================================================
+FAIL: test_quiet_break_does_not_set_paid_dust_early_and_regrow_clears (test_map_pass5_round9.MapPass5Round9.test_quiet_break_does_not_set_paid_dust_early_and_regrow_clears)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass5_round9.py", line 207, in test_quiet_break_does_not_set_paid_dust_early_and_regrow_clears
+    self.run_spec(SPEC_QUIET_ATTRS, "PASS5 R9 QUIET ATTRS OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass5_round9.py", line 200, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpjr1s5wvw/attrs.spec.luau:78: BAD quiet break still spends the seam
+stacktrace:
+[C] function error
+/tmp/tmpjr1s5wvw/attrs.spec.luau:78 function want
+/tmp/tmpjr1s5wvw/attrs.spec.luau:599
+
+
+======================================================================
+FAIL: test_outside_seam_prompt_is_wired_and_fires_on_prompt (test_map_pass6_round2.MapPass6Round2.test_outside_seam_prompt_is_wired_and_fires_on_prompt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass6_round2.py", line 186, in test_outside_seam_prompt_is_wired_and_fires_on_prompt
+    self.run_spec(SPEC_OUTSIDE, "PASS6 R2 OUTSIDE OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass6_round2.py", line 182, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [BETA] mining ready and regrowing, nodes = 0, prompts = 1
+/tmp/tmprvyv_s3i/mining_prompts.spec.luau:84: BAD firing the outside prompt runs onPrompt
+stacktrace:
+[C] function error
+/tmp/tmprvyv_s3i/mining_prompts.spec.luau:84 function want
+/tmp/tmprvyv_s3i/mining_prompts.spec.luau:604
+
+
+======================================================================
+FAIL: test_physical_mining_seam_box_matches_rotated_corners (test_map_pass6_round3.MapPass6Round3.test_physical_mining_seam_box_matches_rotated_corners)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass6_round3.py", line 180, in test_physical_mining_seam_box_matches_rotated_corners
+    self.run_spec(SPEC_PHYSICAL, "PASS6 R3 PHYSICAL OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass6_round3.py", line 173, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpuur3vd9l/seam_box.spec.luau:328: attempt to index nil with 'X'
+stacktrace:
+/tmp/tmpuur3vd9l/seam_box.spec.luau:328
+
+
+======================================================================
+FAIL: test_seams_all_and_face_use_rotated_corners (test_map_pass6_round3.MapPass6Round3.test_seams_all_and_face_use_rotated_corners)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass6_round3.py", line 177, in test_seams_all_and_face_use_rotated_corners
+    self.run_spec(SPEC_SEAMS, "PASS6 R3 SEAMS OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass6_round3.py", line 173, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmp_y9u960v/seam_box.spec.luau:329: attempt to index nil with 'X'
+stacktrace:
+/tmp/tmp_y9u960v/seam_box.spec.luau:329
+
+
+======================================================================
+FAIL: test_headless_nil_camera_and_swap_resize_the_hint (test_map_pass6_round8.MapPass6Round8.test_headless_nil_camera_and_swap_resize_the_hint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass6_round8.py", line 115, in test_headless_nil_camera_and_swap_resize_the_hint
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpytdlgk52/minehint.spec.luau:44: attempt to call a nil value
+stacktrace:
+/tmp/tmpytdlgk52/minehint.spec.luau:44 function screenWidth
+/tmp/tmpytdlgk52/minehint.spec.luau:51
+
+
+======================================================================
+FAIL: test_camera_swap_reflows_and_old_camera_is_disconnected (test_map_pass6_round9.MapPass6Round9.test_camera_swap_reflows_and_old_camera_is_disconnected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass6_round9.py", line 74, in test_camera_swap_reflows_and_old_camera_is_disconnected
+    self.run_juice(SPEC_SWAP, "PASS6 R9 SWAP OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass6_round9.py", line 67, in run_juice
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
+/tmp/tmpaqvd5bn_/juice6.spec.luau:2110: attempt to call a nil value
+stacktrace:
+/tmp/tmpaqvd5bn_/juice6.spec.luau:2110
+
+
+======================================================================
+FAIL: test_no_camera_uses_a_320_px_banner (test_map_pass6_round9.MapPass6Round9.test_no_camera_uses_a_320_px_banner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass6_round9.py", line 71, in test_no_camera_uses_a_320_px_banner
+    self.run_juice(SPEC_NIL, "PASS6 R9 NIL OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass6_round9.py", line 67, in run_juice
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
+/tmp/tmpv8qiqunq/juice6.spec.luau:2110: attempt to call a nil value
+stacktrace:
+/tmp/tmpv8qiqunq/juice6.spec.luau:2110
+
+
+======================================================================
+FAIL: test_bulk_getstate_failure_still_draws_dust_and_pity (test_map_pass7_round13.MapPass7Round13.test_bulk_getstate_failure_still_draws_dust_and_pity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round13.py", line 85, in test_bulk_getstate_failure_still_draws_dust_and_pity
+    self.run_headless(SPEC_FALLBACK, "PASS7 R13 FALLBACK OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round13.py", line 81, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpv4bghoxt/deep713.spec.luau:410: attempt to index nil with 'Connect'
+stacktrace:
+/tmp/tmpv4bghoxt/deep713.spec.luau:410 function makeButton
+/tmp/tmpv4bghoxt/deep713.spec.luau:423
+
+
+======================================================================
+FAIL: test_bulk_getstate_success_draws_the_fresh_state (test_map_pass7_round13.MapPass7Round13.test_bulk_getstate_success_draws_the_fresh_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round13.py", line 88, in test_bulk_getstate_success_draws_the_fresh_state
+    self.run_headless(SPEC_FRESH, "PASS7 R13 FRESH OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round13.py", line 81, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmp4kzm8262/deep713.spec.luau:410: attempt to index nil with 'Connect'
+stacktrace:
+/tmp/tmp4kzm8262/deep713.spec.luau:410 function makeButton
+/tmp/tmp4kzm8262/deep713.spec.luau:423
+
+
+======================================================================
+FAIL: test_refused_ten_pull_applies_fresh_state (test_map_pass7_round14.MapPass7Round14.test_refused_ten_pull_applies_fresh_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round14.py", line 67, in test_refused_ten_pull_applies_fresh_state
+    self.run_headless(SPEC_REFUSED, "PASS7 R14 REFUSED OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round14.py", line 63, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpgi1ew3uz/deep714.spec.luau:410: attempt to index nil with 'Connect'
+stacktrace:
+/tmp/tmpgi1ew3uz/deep714.spec.luau:410 function makeButton
+/tmp/tmpgi1ew3uz/deep714.spec.luau:423
+
+
+======================================================================
+FAIL: test_refused_ten_pull_survives_a_failed_refresh (test_map_pass7_round14.MapPass7Round14.test_refused_ten_pull_survives_a_failed_refresh)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round14.py", line 70, in test_refused_ten_pull_survives_a_failed_refresh
+    self.run_headless(SPEC_STALE, "PASS7 R14 STALE OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round14.py", line 63, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpxwe8jaw3/deep714.spec.luau:410: attempt to index nil with 'Connect'
+stacktrace:
+/tmp/tmpxwe8jaw3/deep714.spec.luau:410 function makeButton
+/tmp/tmpxwe8jaw3/deep714.spec.luau:423
+
+
+======================================================================
+FAIL: test_second_lantern_use_holds_for_its_full_duration (test_map_pass7_round16.MapPass7Round16.test_second_lantern_use_holds_for_its_full_duration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round16.py", line 185, in test_second_lantern_use_holds_for_its_full_duration
+    self.run_headless(SPEC_TOKENS, "PASS7 R16 TOKENS OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round16.py", line 181, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [ToolUse] ready: HG_ToolRemotes.HG_ToolUse guards sack, lantern, spyglass, shield, bandage, pickaxe
+/tmp/tmpyp75sk18/tooluse716.spec.luau:91: BAD first lantern use lights
+stacktrace:
+[C] function error
+/tmp/tmpyp75sk18/tooluse716.spec.luau:91 function want
+/tmp/tmpyp75sk18/tooluse716.spec.luau:395
+
+
+======================================================================
+FAIL: test_setfor_uses_tokens_and_removal_clears_them (test_map_pass7_round16.MapPass7Round16.test_setfor_uses_tokens_and_removal_clears_them)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round16.py", line 165, in test_setfor_uses_tokens_and_removal_clears_them
+    self.assertIn("local token = (byName[name] or 0) + 1", setfor)
+AssertionError: 'local token = (byName[name] or 0) + 1' not found in 'local function setFor(player, name, seconds)\n\t-- Pass 42 round 18: a non-Instance player must not be written.\n\tif typeof(player) ~= "Instance" then\n\t\treturn\n\tend\n\t-- Pass 46 round 18: a non-string attribute name or non-finite delay must not reach SetAttribute or task.delay.\n\tif type(name) ~= "string" or name == "" then\n\t\treturn\n\tend\n\tif type(seconds) ~= "number" or seconds ~= seconds or math.abs(seconds) == math.huge or seconds < 0 then\n\t\tseconds = 0\n\tend\n\t-- Pass 7 round 16: a token per player and tool name, so an old delayed clear cannot turn off a\n\t-- newer use of the same tool early.\n\tlocal byName = useTokens[player]\n\t-- Pass 44 round 13: a non-table token map must be replaced before indexing.\n\tif type(byName) ~= "table" then\n\t\tbyName = {}\n\t\tuseTokens[player] = byName\n\tend\n\t-- Pass 51 round 18: a non-number token map value must not error the increment.\n\tlocal previous = byName[name]\n\tif type(previous) ~= "number" or previous ~= previous or math.abs(previous) == math.huge then\n\t\tprevious = 0\n\tend\n\tlocal token = previous + 1\n\tbyName[name] = token\n\tplayer:SetAttribute(name, true)\n\ttask.delay(seconds, function()\n\t\tif player.Parent and useTokens[player] == byName and byName[name] == token then\n\t\t\tplayer:SetAttribute(name, false)\n\t\tend\n\tend)\nend\n\n'
+
+======================================================================
+FAIL: test_timers_for_different_tools_do_not_clear_each_other (test_map_pass7_round16.MapPass7Round16.test_timers_for_different_tools_do_not_clear_each_other)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round16.py", line 188, in test_timers_for_different_tools_do_not_clear_each_other
+    self.run_headless(SPEC_INDEPENDENT, "PASS7 R16 INDEPENDENT OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round16.py", line 181, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [ToolUse] ready: HG_ToolRemotes.HG_ToolUse guards sack, lantern, spyglass, shield, bandage, pickaxe
+/tmp/tmp696uf4qk/tooluse716.spec.luau:91: BAD both tools on
+stacktrace:
+[C] function error
+/tmp/tmp696uf4qk/tooluse716.spec.luau:91 function want
+/tmp/tmp696uf4qk/tooluse716.spec.luau:396
+
+
+======================================================================
+FAIL: test_removal_of_one_player_does_not_disturb_another (test_map_pass7_round17.MapPass7Round17.test_removal_of_one_player_does_not_disturb_another)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round17.py", line 91, in test_removal_of_one_player_does_not_disturb_another
+    self.run_headless(SPEC_SECOND_PLAYER, "PASS7 R17 SECOND OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round17.py", line 84, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [ToolUse] ready: HG_ToolRemotes.HG_ToolUse guards sack, lantern, spyglass, shield, bandage, pickaxe
+/tmp/tmpcss90dpc/tooluse717.spec.luau:91: BAD two players get one timer each, got 0
+stacktrace:
+[C] function error
+/tmp/tmpcss90dpc/tooluse717.spec.luau:91 function want
+/tmp/tmpcss90dpc/tooluse717.spec.luau:398
+
+
+======================================================================
+FAIL: test_removed_player_can_use_the_tool_again_without_stale_clear (test_map_pass7_round17.MapPass7Round17.test_removed_player_can_use_the_tool_again_without_stale_clear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round17.py", line 88, in test_removed_player_can_use_the_tool_again_without_stale_clear
+    self.run_headless(SPEC_REMOVE, "PASS7 R17 REMOVE OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round17.py", line 84, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [ToolUse] ready: HG_ToolRemotes.HG_ToolUse guards sack, lantern, spyglass, shield, bandage, pickaxe
+/tmp/tmpqqg6nygm/tooluse717.spec.luau:91: BAD first use accepted and timer queued, got 0
+stacktrace:
+[C] function error
+/tmp/tmpqqg6nygm/tooluse717.spec.luau:91 function want
+/tmp/tmpqqg6nygm/tooluse717.spec.luau:403
+
+
+======================================================================
+FAIL: test_camera_swap_moves_the_zoom_and_restores_the_old_camera (test_map_pass7_round4.MapPass7Round4.test_camera_swap_moves_the_zoom_and_restores_the_old_camera)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round4.py", line 217, in test_camera_swap_moves_the_zoom_and_restores_the_old_camera
+    self.run_headless(SPEC_SWAP, "PASS7 R4 SWAP OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round4.py", line 213, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
+/tmp/tmp48zix8hm/toolinput74.spec.luau:101: BAD spyglass zooms camera A, got 70
+stacktrace:
+[C] function error
+/tmp/tmp48zix8hm/toolinput74.spec.luau:101 function want
+/tmp/tmp48zix8hm/toolinput74.spec.luau:506
+
+
+======================================================================
+FAIL: test_swap_back_zooms_the_original_camera_again_and_restores_both (test_map_pass7_round4.MapPass7Round4.test_swap_back_zooms_the_original_camera_again_and_restores_both)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round4.py", line 220, in test_swap_back_zooms_the_original_camera_again_and_restores_both
+    self.run_headless(SPEC_SWAPBACK, "PASS7 R4 SWAPBACK OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round4.py", line 213, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
+/tmp/tmp3uyo4g_r/toolinput74.spec.luau:101: BAD swap once keeps both cameras right
+stacktrace:
+[C] function error
+/tmp/tmp3uyo4g_r/toolinput74.spec.luau:101 function want
+/tmp/tmp3uyo4g_r/toolinput74.spec.luau:508
+
+
+======================================================================
+FAIL: test_blocking_off_restores_the_shield_base_colour (test_map_pass7_round5.MapPass7Round5.test_blocking_off_restores_the_shield_base_colour)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round5.py", line 77, in test_blocking_off_restores_the_shield_base_colour
+    self.run_headless(SPEC_BLOCK_OFF, "PASS7 R5 BLOCK OFF OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round5.py", line 73, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
+/tmp/tmpg_w89z7v/toolinput75.spec.luau:101: BAD blocking shield turns pale
+stacktrace:
+[C] function error
+/tmp/tmpg_w89z7v/toolinput75.spec.luau:101 function want
+/tmp/tmpg_w89z7v/toolinput75.spec.luau:504
+
+
+======================================================================
+FAIL: test_unequip_or_swap_while_blocking_restores_the_old_handle (test_map_pass7_round5.MapPass7Round5.test_unequip_or_swap_while_blocking_restores_the_old_handle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round5.py", line 80, in test_unequip_or_swap_while_blocking_restores_the_old_handle
+    self.run_headless(SPEC_UNEQUIP, "PASS7 R5 UNEQUIP OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round5.py", line 73, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
+/tmp/tmp63yew1eq/toolinput75.spec.luau:101: BAD blocking shield turns pale
+stacktrace:
+[C] function error
+/tmp/tmp63yew1eq/toolinput75.spec.luau:101 function want
+/tmp/tmp63yew1eq/toolinput75.spec.luau:504
+
+
+======================================================================
+FAIL: test_promptless_seam_gets_a_prompt_that_mines (test_map_pass7_round8.MapPass7Round8.test_promptless_seam_gets_a_prompt_that_mines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round8.py", line 163, in test_promptless_seam_gets_a_prompt_that_mines
+    self.run_spec(SPEC_PROMPTLESS, "PASS7 R8 PROMPTLESS OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass7_round8.py", line 159, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [BETA] mining ready and regrowing, nodes = 0, prompts = 1
+/tmp/tmpb18a8sg7/mining78.spec.luau:135: BAD firing the created prompt counts one hit, got 0
+stacktrace:
+[C] function error
+/tmp/tmpb18a8sg7/mining78.spec.luau:135 function want
+/tmp/tmpb18a8sg7/mining78.spec.luau:659
+
+
+======================================================================
+FAIL: test_camera_swap_without_signal_catches_up_on_tap (test_map_pass8_round2.MapPass8Round2.test_camera_swap_without_signal_catches_up_on_tap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass8_round2.py", line 70, in test_camera_swap_without_signal_catches_up_on_tap
+    self.run_spec(SPEC_NO_SIGNAL, "PASS8 R2 NOSIGNAL OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass8_round2.py", line 66, in run_spec
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
+/tmp/tmp6oa13d6y/tool82.spec.luau:101: BAD spyglass zooms camera A, got 70
+stacktrace:
+[C] function error
+/tmp/tmp6oa13d6y/tool82.spec.luau:101 function want
+/tmp/tmp6oa13d6y/tool82.spec.luau:506
+
+
+======================================================================
+FAIL: test_late_old_tick_does_not_overwrite_the_newest_balance (test_map_pass8_round20.MapPass8Round20.test_late_old_tick_does_not_overwrite_the_newest_balance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass8_round20.py", line 80, in test_late_old_tick_does_not_overwrite_the_newest_balance
+    self.run_headless(SPEC_RACE, "PASS8 R20 RACE OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass8_round20.py", line 76, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpxiojs84i/deep820.spec.luau:410: attempt to index nil with 'Connect'
+stacktrace:
+/tmp/tmpxiojs84i/deep820.spec.luau:410 function makeButton
+/tmp/tmpxiojs84i/deep820.spec.luau:423
+
+
+======================================================================
+FAIL: test_failed_refusal_refresh_retries_and_draws_fresh_state (test_map_pass8_round4.MapPass8Round4.test_failed_refusal_refresh_retries_and_draws_fresh_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass8_round4.py", line 71, in test_failed_refusal_refresh_retries_and_draws_fresh_state
+    self.run_headless(SPEC_RETRY, "PASS8 R4 RETRY OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass8_round4.py", line 67, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpuf3tl_zw/deep84.spec.luau:410: attempt to index nil with 'Connect'
+stacktrace:
+/tmp/tmpuf3tl_zw/deep84.spec.luau:410 function makeButton
+/tmp/tmpuf3tl_zw/deep84.spec.luau:423
+
+
+======================================================================
+FAIL: test_apply_state_draws_and_hides_the_dust_chip (test_map_pass9_round12.MapPass9Round12.test_apply_state_draws_and_hides_the_dust_chip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass9_round12.py", line 68, in test_apply_state_draws_and_hides_the_dust_chip
+    self.run_headless(SPEC_APPLY, "PASS9 R12 APPLY OK")
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_map_pass9_round12.py", line 64, in run_headless
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmp814igv9u/deep912.spec.luau:410: attempt to index nil with 'Connect'
+stacktrace:
+/tmp/tmp814igv9u/deep912.spec.luau:410 function makeButton
+/tmp/tmp814igv9u/deep912.spec.luau:423
+
+
+======================================================================
+FAIL: test_make_core_grade_is_a_number_and_the_name_matches (test_module_contract.ModuleContract.test_make_core_grade_is_a_number_and_the_name_matches)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_module_contract.py", line 127, in test_make_core_grade_is_a_number_and_the_name_matches
+    out = self._run(folder, folder / "spec.luau")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_module_contract.py", line 94, in _run
+    self.assertEqual(result.returncode, 0, f"{spec.name} failed:\n{result.stdout}\n{result.stderr}")
+AssertionError: 1 != 0 : spec.luau failed:
+ok   makeCore is a function
+ok   oddsOneIn is a function
+ok   core 1: grade is a number 1..5
+ok   core 1: gradeName matches grade
+ok   core 2: grade is a number 1..5
+ok   core 2: gradeName matches grade
+ok   core 3: grade is a number 1..5
+ok   core 3: gradeName matches grade
+ok   core 4: grade is a number 1..5
+ok   core 4: gradeName matches grade
+ok   core 5: grade is a number 1..5
+ok   core 5: gradeName matches grade
+ok   core 6: grade is a number 1..5
+ok   core 6: gradeName matches grade
+ok   core 7: grade is a number 1..5
+ok   core 7: gradeName matches grade
+ok   core 8: grade is a number 1..5
+ok   core 8: gradeName matches grade
+ok   core 9: grade is a number 1..5
+ok   core 9: gradeName matches grade
+ok   core 10: grade is a number 1..5
+ok   core 10: gradeName matches grade
+ok   core 11: grade is a number 1..5
+ok   core 11: gradeName matches grade
+ok   core 12: grade is a number 1..5
+ok   core 12: gradeName matches grade
+ok   core 13: grade is a number 1..5
+ok   core 13: gradeName matches grade
+ok   core 14: grade is a number 1..5
+ok   core 14: gradeName matches grade
+ok   core 15: grade is a number 1..5
+ok   core 15: gradeName matches grade
+ok   core 16: grade is a number 1..5
+ok   core 16: gradeName matches grade
+ok   core 17: grade is a number 1..5
+ok   core 17: gradeName matches grade
+ok   core 18: grade is a number 1..5
+ok   core 18: gradeName matches grade
+ok   core 19: grade is a number 1..5
+ok   core 19: gradeName matches grade
+ok   core 20: grade is a number 1..5
+ok   core 20: gradeName matches grade
+ok   core 21: grade is a number 1..5
+ok   core 21: gradeName matches grade
+ok   core 22: grade is a number 1..5
+ok   core 22: gradeName matches grade
+ok   core 23: grade is a number 1..5
+ok   core 23: gradeName matches grade
+ok   core 24: grade is a number 1..5
+ok   core 24: gradeName matches grade
+ok   core 25: grade is a number 1..5
+ok   core 25: gradeName matches grade
+ok   core 26: grade is a number 1..5
+ok   core 26: gradeName matches grade
+ok   core 27: grade is a number 1..5
+ok   core 27: gradeName matches grade
+ok   core 28: grade is a number 1..5
+ok   core 28: gradeName matches grade
+ok   core 29: grade is a number 1..5
+ok   core 29: gradeName matches grade
+ok   core 30: grade is a number 1..5
+ok   core 30: gradeName matches grade
+ok   core 31: grade is a number 1..5
+ok   core 31: gradeName matches grade
+ok   core 32: grade is a number 1..5
+ok   core 32: gradeName matches grade
+ok   core 33: grade is a number 1..5
+ok   core 33: gradeName matches grade
+ok   core 34: grade is a number 1..5
+ok   core 34: gradeName matches grade
+ok   core 35: grade is a number 1..5
+ok   core 35: gradeName matches grade
+ok   core 36: grade is a number 1..5
+ok   core 36: gradeName matches grade
+ok   core 37: grade is a number 1..5
+ok   core 37: gradeName matches grade
+ok   core 38: grade is a number 1..5
+ok   core 38: gradeName matches grade
+ok   core 39: grade is a number 1..5
+ok   core 39: gradeName matches grade
+ok   core 40: grade is a number 1..5
+ok   core 40: gradeName matches grade
+ok   core 41: grade is a number 1..5
+ok   core 41: gradeName matches grade
+ok   core 42: grade is a number 1..5
+ok   core 42: gradeName matches grade
+ok   core 43: grade is a number 1..5
+ok   core 43: gradeName matches grade
+ok   core 44: grade is a number 1..5
+ok   core 44: gradeName matches grade
+ok   core 45: grade is a number 1..5
+ok   core 45: gradeName matches grade
+ok   core 46: grade is a number 1..5
+ok   core 46: gradeName matches grade
+ok   core 47: grade is a number 1..5
+ok   core 47: gradeName matches grade
+ok   core 48: grade is a number 1..5
+ok   core 48: gradeName matches grade
+ok   core 49: grade is a number 1..5
+ok   core 49: gradeName matches grade
+ok   core 50: grade is a number 1..5
+ok   core 50: gradeName matches grade
+ok   core 51: grade is a number 1..5
+ok   core 51: gradeName matches grade
+ok   core 52: grade is a number 1..5
+ok   core 52: gradeName matches grade
+ok   core 53: grade is a number 1..5
+ok   core 53: gradeName matches grade
+ok   core 54: grade is a number 1..5
+ok   core 54: gradeName matches grade
+ok   core 55: grade is a number 1..5
+ok   core 55: gradeName matches grade
+ok   core 56: grade is a number 1..5
+ok   core 56: gradeName matches grade
+ok   core 57: grade is a number 1..5
+ok   core 57: gradeName matches grade
+ok   core 58: grade is a number 1..5
+ok   core 58: gradeName matches grade
+ok   core 59: grade is a number 1..5
+ok   core 59: gradeName matches grade
+ok   core 60: grade is a number 1..5
+ok   core 60: gradeName matches grade
+ok   core 61: grade is a number 1..5
+ok   core 61: gradeName matches grade
+ok   core 62: grade is a number 1..5
+ok   core 62: gradeName matches grade
+ok   core 63: grade is a number 1..5
+ok   core 63: gradeName matches grade
+ok   core 64: grade is a number 1..5
+ok   core 64: gradeName matches grade
+ok   core 65: grade is a number 1..5
+ok   core 65: gradeName matches grade
+ok   core 66: grade is a number 1..5
+ok   core 66: gradeName matches grade
+ok   core 67: grade is a number 1..5
+ok   core 67: gradeName matches grade
+ok   core 68: grade is a number 1..5
+ok   core 68: gradeName matches grade
+ok   core 69: grade is a number 1..5
+ok   core 69: gradeName matches grade
+ok   core 70: grade is a number 1..5
+ok   core 70: gradeName matches grade
+ok   core 71: grade is a number 1..5
+ok   core 71: gradeName matches grade
+ok   core 72: grade is a number 1..5
+ok   core 72: gradeName matches grade
+ok   core 73: grade is a number 1..5
+ok   core 73: gradeName matches grade
+ok   core 74: grade is a number 1..5
+ok   core 74: gradeName matches grade
+ok   core 75: grade is a number 1..5
+ok   core 75: gradeName matches grade
+ok   core 76: grade is a number 1..5
+ok   core 76: gradeName matches grade
+ok   core 77: grade is a number 1..5
+ok   core 77: gradeName matches grade
+ok   core 78: grade is a number 1..5
+ok   core 78: gradeName matches grade
+ok   core 79: grade is a number 1..5
+ok   core 79: gradeName matches grade
+ok   core 80: grade is a number 1..5
+ok   core 80: gradeName matches grade
+ok   core 81: grade is a number 1..5
+ok   core 81: gradeName matches grade
+ok   core 82: grade is a number 1..5
+ok   core 82: gradeName matches grade
+ok   core 83: grade is a number 1..5
+ok   core 83: gradeName matches grade
+ok   core 84: grade is a number 1..5
+ok   core 84: gradeName matches grade
+ok   core 85: grade is a number 1..5
+ok   core 85: gradeName matches grade
+ok   core 86: grade is a number 1..5
+ok   core 86: gradeName matches grade
+ok   core 87: grade is a number 1..5
+ok   core 87: gradeName matches grade
+ok   core 88: grade is a number 1..5
+ok   core 88: gradeName matches grade
+ok   core 89: grade is a number 1..5
+ok   core 89: gradeName matches grade
+ok   core 90: grade is a number 1..5
+ok   core 90: gradeName matches grade
+ok   core 91: grade is a number 1..5
+ok   core 91: gradeName matches grade
+ok   core 92: grade is a number 1..5
+ok   core 92: gradeName matches grade
+ok   core 93: grade is a number 1..5
+ok   core 93: gradeName matches grade
+ok   core 94: grade is a number 1..5
+ok   core 94: gradeName matches grade
+ok   core 95: grade is a number 1..5
+ok   core 95: gradeName matches grade
+ok   core 96: grade is a number 1..5
+ok   core 96: gradeName matches grade
+ok   core 97: grade is a number 1..5
+ok   core 97: gradeName matches grade
+ok   core 98: grade is a number 1..5
+ok   core 98: gradeName matches grade
+ok   core 99: grade is a number 1..5
+ok   core 99: gradeName matches grade
+ok   core 100: grade is a number 1..5
+ok   core 100: gradeName matches grade
+ok   core 101: grade is a number 1..5
+ok   core 101: gradeName matches grade
+ok   core 102: grade is a number 1..5
+ok   core 102: gradeName matches grade
+ok   core 103: grade is a number 1..5
+ok   core 103: gradeName matches grade
+ok   core 104: grade is a number 1..5
+ok   core 104: gradeName matches grade
+ok   core 105: grade is a number 1..5
+ok   core 105: gradeName matches grade
+ok   core 106: grade is a number 1..5
+ok   core 106: gradeName matches grade
+ok   core 107: grade is a number 1..5
+ok   core 107: gradeName matches grade
+ok   core 108: grade is a number 1..5
+ok   core 108: gradeName matches grade
+ok   core 109: grade is a number 1..5
+ok   core 109: gradeName matches grade
+ok   core 110: grade is a number 1..5
+ok   core 110: gradeName matches grade
+ok   core 111: grade is a number 1..5
+ok   core 111: gradeName matches grade
+ok   core 112: grade is a number 1..5
+ok   core 112: gradeName matches grade
+ok   core 113: grade is a number 1..5
+ok   core 113: gradeName matches grade
+ok   core 114: grade is a number 1..5
+ok   core 114: gradeName matches grade
+ok   core 115: grade is a number 1..5
+ok   core 115: gradeName matches grade
+ok   core 116: grade is a number 1..5
+ok   core 116: gradeName matches grade
+ok   core 117: grade is a number 1..5
+ok   core 117: gradeName matches grade
+ok   core 118: grade is a number 1..5
+ok   core 118: gradeName matches grade
+ok   core 119: grade is a number 1..5
+ok   core 119: gradeName matches grade
+ok   core 120: grade is a number 1..5
+ok   core 120: gradeName matches grade
+ok   core 121: grade is a number 1..5
+ok   core 121: gradeName matches grade
+ok   core 122: grade is a number 1..5
+ok   core 122: gradeName matches grade
+ok   core 123: grade is a number 1..5
+ok   core 123: gradeName matches grade
+ok   core 124: grade is a number 1..5
+ok   core 124: gradeName matches grade
+ok   core 125: grade is a number 1..5
+ok   core 125: gradeName matches grade
+ok   core 126: grade is a number 1..5
+ok   core 126: gradeName matches grade
+ok   core 127: grade is a number 1..5
+ok   core 127: gradeName matches grade
+ok   core 128: grade is a number 1..5
+ok   core 128: gradeName matches grade
+ok   core 129: grade is a number 1..5
+ok   core 129: gradeName matches grade
+ok   core 130: grade is a number 1..5
+ok   core 130: gradeName matches grade
+ok   core 131: grade is a number 1..5
+ok   core 131: gradeName matches grade
+ok   core 132: grade is a number 1..5
+ok   core 132: gradeName matches grade
+ok   core 133: grade is a number 1..5
+ok   core 133: gradeName matches grade
+ok   core 134: grade is a number 1..5
+ok   core 134: gradeName matches grade
+ok   core 135: grade is a number 1..5
+ok   core 135: gradeName matches grade
+ok   core 136: grade is a number 1..5
+ok   core 136: gradeName matches grade
+ok   core 137: grade is a number 1..5
+ok   core 137: gradeName matches grade
+ok   core 138: grade is a number 1..5
+ok   core 138: gradeName matches grade
+ok   core 139: grade is a number 1..5
+ok   core 139: gradeName matches grade
+ok   core 140: grade is a number 1..5
+ok   core 140: gradeName matches grade
+ok   core 141: grade is a number 1..5
+ok   core 141: gradeName matches grade
+ok   core 142: grade is a number 1..5
+ok   core 142: gradeName matches grade
+ok   core 143: grade is a number 1..5
+ok   core 143: gradeName matches grade
+ok   core 144: grade is a number 1..5
+ok   core 144: gradeName matches grade
+ok   core 145: grade is a number 1..5
+ok   core 145: gradeName matches grade
+ok   core 146: grade is a number 1..5
+ok   core 146: gradeName matches grade
+ok   core 147: grade is a number 1..5
+ok   core 147: gradeName matches grade
+ok   core 148: grade is a number 1..5
+ok   core 148: gradeName matches grade
+ok   core 149: grade is a number 1..5
+ok   core 149: gradeName matches grade
+ok   core 150: grade is a number 1..5
+ok   core 150: gradeName matches grade
+ok   core 151: grade is a number 1..5
+ok   core 151: gradeName matches grade
+ok   core 152: grade is a number 1..5
+ok   core 152: gradeName matches grade
+ok   core 153: grade is a number 1..5
+ok   core 153: gradeName matches grade
+ok   core 154: grade is a number 1..5
+ok   core 154: gradeName matches grade
+ok   core 155: grade is a number 1..5
+ok   core 155: gradeName matches grade
+ok   core 156: grade is a number 1..5
+ok   core 156: gradeName matches grade
+ok   core 157: grade is a number 1..5
+ok   core 157: gradeName matches grade
+ok   core 158: grade is a number 1..5
+ok   core 158: gradeName matches grade
+ok   core 159: grade is a number 1..5
+ok   core 159: gradeName matches grade
+ok   core 160: grade is a number 1..5
+ok   core 160: gradeName matches grade
+ok   core 161: grade is a number 1..5
+ok   core 161: gradeName matches grade
+ok   core 162: grade is a number 1..5
+ok   core 162: gradeName matches grade
+ok   core 163: grade is a number 1..5
+ok   core 163: gradeName matches grade
+ok   core 164: grade is a number 1..5
+ok   core 164: gradeName matches grade
+ok   core 165: grade is a number 1..5
+ok   core 165: gradeName matches grade
+ok   core 166: grade is a number 1..5
+ok   core 166: gradeName matches grade
+ok   core 167: grade is a number 1..5
+ok   core 167: gradeName matches grade
+ok   core 168: grade is a number 1..5
+ok   core 168: gradeName matches grade
+ok   core 169: grade is a number 1..5
+ok   core 169: gradeName matches grade
+ok   core 170: grade is a number 1..5
+ok   core 170: gradeName matches grade
+ok   core 171: grade is a number 1..5
+ok   core 171: gradeName matches grade
+ok   core 172: grade is a number 1..5
+ok   core 172: gradeName matches grade
+ok   core 173: grade is a number 1..5
+ok   core 173: gradeName matches grade
+ok   core 174: grade is a number 1..5
+ok   core 174: gradeName matches grade
+ok   core 175: grade is a number 1..5
+ok   core 175: gradeName matches grade
+ok   core 176: grade is a number 1..5
+ok   core 176: gradeName matches grade
+ok   core 177: grade is a number 1..5
+ok   core 177: gradeName matches grade
+ok   core 178: grade is a number 1..5
+ok   core 178: gradeName matches grade
+ok   core 179: grade is a number 1..5
+ok   core 179: gradeName matches grade
+ok   core 180: grade is a number 1..5
+ok   core 180: gradeName matches grade
+ok   core 181: grade is a number 1..5
+ok   core 181: gradeName matches grade
+ok   core 182: grade is a number 1..5
+ok   core 182: gradeName matches grade
+ok   core 183: grade is a number 1..5
+ok   core 183: gradeName matches grade
+ok   core 184: grade is a number 1..5
+ok   core 184: gradeName matches grade
+ok   core 185: grade is a number 1..5
+ok   core 185: gradeName matches grade
+ok   core 186: grade is a number 1..5
+ok   core 186: gradeName matches grade
+ok   core 187: grade is a number 1..5
+ok   core 187: gradeName matches grade
+ok   core 188: grade is a number 1..5
+ok   core 188: gradeName matches grade
+ok   core 189: grade is a number 1..5
+ok   core 189: gradeName matches grade
+ok   core 190: grade is a number 1..5
+ok   core 190: gradeName matches grade
+ok   core 191: grade is a number 1..5
+ok   core 191: gradeName matches grade
+ok   core 192: grade is a number 1..5
+ok   core 192: gradeName matches grade
+ok   core 193: grade is a number 1..5
+ok   core 193: gradeName matches grade
+ok   core 194: grade is a number 1..5
+ok   core 194: gradeName matches grade
+ok   core 195: grade is a number 1..5
+ok   core 195: gradeName matches grade
+ok   core 196: grade is a number 1..5
+ok   core 196: gradeName matches grade
+ok   core 197: grade is a number 1..5
+ok   core 197: gradeName matches grade
+ok   core 198: grade is a number 1..5
+ok   core 198: gradeName matches grade
+ok   core 199: grade is a number 1..5
+ok   core 199: gradeName matches grade
+ok   core 200: grade is a number 1..5
+ok   core 200: gradeName matches grade
+ok   explicit core has a name
+ok   explicit core label names tier and grade
+ok   explicit core keeps its kind
+FAIL a roll of 1.5 is refused nil
+ok   oddsOneIn(1) is total/weight
+ok   oddsOneIn(5) is total/weight
+mining spec: 407 passed, 1 failed
+
+/tmp/tmpg56hh9lt/spec.luau:36: mining spec failed
+stacktrace:
+[C] function error
+/tmp/tmpg56hh9lt/spec.luau:36
+
+
+======================================================================
+FAIL: test_mining_is_the_recovered_file (test_module_contract.ModuleContract.test_mining_is_the_recovered_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_module_contract.py", line 111, in test_mining_is_the_recovered_file
+    self.assertIn(fragment_rule, shipped, "src/shared/Mining.luau must keep the PASS 301 fragment rule")
+AssertionError: b'-- PASS 301: WHAT A CORE PAYS IN FRAGMENTS, BY GRADE. Grade I pays 1 and grade II pays 2; a grade never pays\n-- less than the grade below it, so III, IV and V hold at 2 until the board sets them. One row per grade name.\nMining.FRAGMENTS = { I = 1, II = 2, III = 2, IV = 2, V = 2 }\n\nfunction Mining.fragments(gradeName: string): number\n\treturn Mining.FRAGMENTS[gradeName] or 1\nend\n\n' not found in b'-- ReplicatedStorage/Shared/Mining  [ModuleScript]  enabled=True\n--!strict\n-- Deterministic mining math. Pure Luau: no Roblox globals, so it can be tested alone.\n-- Hit-based, as the vision says. A node breaks after N swings by one player.\n\nlocal Config = require(script.Parent.Config)\n\nlocal Mining = {}\n\nlocal function pick(weights: { number }, roll: number): number\n\tassert(roll >= 0 and roll < 1, \'roll must be in [0, 1)\')\n\tlocal total = 0\n\t-- Pass 51 round 08: malformed weight entries must not error the weighted pick.\n\tfor _, w in ipairs(weights) do\n\t\tif type(w) == "number" and w == w and math.abs(w) ~= math.huge then\n\t\t\ttotal += w\n\t\tend\n\tend\n\tlocal threshold = roll * total\n\tlocal running = 0\n\tfor index, w in ipairs(weights) do\n\t\tif type(w) == "number" and w == w and math.abs(w) ~= math.huge then\n\t\t\trunning += w\n\t\t\tif threshold < running then return index end\n\t\tend\n\tend\n\treturn #weights\nend\n\n-- Pass 24 round 17: a non-finite or out-of-range roll must fall back to 0 instead of failing the pick assert.\nlocal function safeRoll(roll: number): number\n\t-- Pass 30 round 06: a non-number, non-string roll must not be passed to tonumber.\n\tif type(roll) ~= "number" and type(roll) ~= "string" then\n\t\troll = 0\n\tend\n\tlocal r = tonumber(roll)\n\tif not r or r ~= r or math.abs(r) == math.huge or r < 0 or r >= 1 then\n\t\treturn 0\n\tend\n\treturn r\nend\n\nfunction Mining.rollTier(roll: number): number\n\t-- Pass 48 round 03: a non-table or empty tierWeights must not error the weighted pick.\n\tif type(Config.tierWeights) ~= "table" or #Config.tierWeights < 1 then\n\t\treturn 1\n\tend\n\treturn pick(Config.tierWeights, safeRoll(roll))\nend\n\nfunction Mining.rollGrade(roll: number): number\n\t-- Pass 48 round 04: a non-table or empty gradeWeights must not error the weighted pick.\n\tif type(Config.gradeWeights) ~= "table" or #Config.gradeWeights < 1 then\n\t\treturn 1\n\tend\n\treturn pick(Config.gradeWeights, safeRoll(roll))\nend\n\n-- PASS 301: WHAT A CORE PAYS IN FRAGMENTS, BY GRADE. Grade I pays 1 and grade II pays 2; a grade never pays\n-- less than the grade below it, so III, IV and V hold at 2 until the board sets them. One row per grade name.\nMining.FRAGMENTS = { I = 1, II = 2, III = 2, IV = 2, V = 2 }\n\nfunction Mining.fragments(gradeName: string): number\n\t-- Pass 27 round 1: a non-string grade name must not index FRAGMENTS with a NaN or table key.\n\tif type(gradeName) ~= "string" then\n\t\treturn 1\n\tend\n\treturn Mining.FRAGMENTS[gradeName] or 1\nend\n\nfunction Mining.gradeName(grade: number): string\n\tlocal names = Config.gradeNames\n\t-- Pass 48 round 05: a non-table or empty gradeNames list must not be measured or indexed.\n\tif type(names) ~= "table" or #names < 1 then\n\t\treturn "I"\n\tend\n\t-- Pass 30 round 09: a non-number, non-string grade must not be passed to tonumber.\n\tif type(grade) ~= "number" and type(grade) ~= "string" then\n\t\tgrade = 1\n\tend\n\t-- Pass 24 round 14: a non-number, NaN or infinite grade must not index nil or error math.floor.\n\tlocal n = tonumber(grade)\n\tif not n or n ~= n or math.abs(n) == math.huge then\n\t\tn = 1\n\tend\n\t-- Pass 51 round 10: a non-string grade row must not be returned as a grade name.\n\tlocal index = math.clamp(math.floor(n), 1, #names)\n\tif type(names[index]) ~= "string" then\n\t\tnames[index] = "I"\n\tend\n\treturn names[math.clamp(math.floor(n), 1, #names)]\nend\n\nfunction Mining.coreRoll(roll: number): boolean\n\t-- Pass 30 round 07: a non-number, non-string roll must not be passed to tonumber.\n\tif type(roll) ~= "number" and type(roll) ~= "string" then\n\t\troll = 0\n\tend\n\t-- Pass 24 round 16: a non-finite or out-of-range roll is not a core drop.\n\tlocal r = tonumber(roll)\n\tif not r or r ~= r or math.abs(r) == math.huge or r < 0 or r >= 1 then\n\t\treturn false\n\tend\n\t-- Pass 48 round 06: a non-number, NaN, infinite or out-of-range coreChance must not reach the compare.\n\tif type(Config.coreChance) ~= "number" or Config.coreChance ~= Config.coreChance or math.abs(Config.coreChance) == math.huge or Config.coreChance < 0 or Config.coreChance > 1 then\n\t\treturn false\n\tend\n\treturn r < Config.coreChance\nend\n\nfunction Mining.oddsOneIn(tier: number): number\n\t-- Pass 30 round 08: a non-number, non-string tier must not be passed to tonumber.\n\tif type(tier) ~= "number" and type(tier) ~= "string" then\n\t\ttier = 1\n\tend\n\tlocal n = tonumber(tier)\n\t-- Pass 24 round 15: a non-number, NaN or infinite tier must read as tier 1.\n\tif not n or n ~= n or math.abs(n) == math.huge then\n\t\tn = 1\n\tend\n\t-- Pass 48 round 07: a non-table or empty tierWeights list must not error the odds sum.\n\tif type(Config.tierWeights) ~= "table" or #Config.tierWeights < 1 then\n\t\treturn math.huge\n\tend\n\tlocal total = 0\n\t-- Pass 51 round 09: malformed weight entries must not error the odds sum or compare.\n\tfor _, w in ipairs(Config.tierWeights) do\n\t\tif type(w) == "number" and w == w and math.abs(w) ~= math.huge then\n\t\t\ttotal += w\n\t\tend\n\tend\n\tlocal w = Config.tierWeights[math.clamp(math.floor(n), 1, #Config.tierWeights)]\n\tif type(w) ~= "number" or w ~= w or math.abs(w) == math.huge then\n\t\treturn math.huge\n\tend\n\tif w <= 0 then return math.huge end\n\treturn total / w\nend\n\nfunction Mining.nodeKind(kind: string)\n\t-- Pass 28 round 2: a non-string kind must not index Config.nodes with a NaN or table key.\n\tif type(kind) ~= "string" then\n\t\tassert(false, \'unknown node kind \' .. tostring(kind))\n\tend\n\t-- Pass 48 round 08: a non-table Config.nodes must not be indexed by the kind.\n\tif type(Config.nodes) ~= "table" then\n\t\tassert(false, \'unknown node kind \' .. tostring(kind))\n\tend\n\tlocal def = Config.nodes[kind]\n\t-- Pass 51 round 11: a non-table Config.nodes row must not be returned as a node def.\n\tif type(def) ~= "table" then\n\t\tassert(false, \'unknown node kind \' .. tostring(kind))\n\tend\n\tassert(def, \'unknown node kind \' .. tostring(kind))\n\treturn def\nend\n\nfunction Mining.makeCore(kind: string, rTier: number, rGrade: number)\n\tlocal tier = Mining.rollTier(rTier)\n\tlocal grade = Mining.rollGrade(rGrade)\n\treturn {\n\t\ttier = tier,\n\t\tgrade = grade,\n\t\tgradeName = Mining.gradeName(grade),\n\t\tlabel = \'Tier \' .. tier .. \' core (\' .. Mining.gradeName(grade) .. \')\',\n\t\tfromKind = kind,\n\t}\nend\n\nreturn Mining\n' : src/shared/Mining.luau must keep the PASS 301 fragment rule
+
+======================================================================
+FAIL: test_nodes_adopts_and_never_destroys (test_module_contract.ModuleContract.test_nodes_adopts_and_never_destroys)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_module_contract.py", line 131, in test_nodes_adopts_and_never_destroys
+    out = self._run(BETA, BETA / "tests" / "nodes.spec.luau")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_module_contract.py", line 94, in _run
+    self.assertEqual(result.returncode, 0, f"{spec.name} failed:\n{result.stdout}\n{result.stderr}")
+AssertionError: 1 != 0 : nodes.spec.luau failed:
+FAIL build returns 3 children got 0
+FAIL build returns the count as the second value got 0
+FAIL the children are the folder's own 
+ok   nothing was destroyed
+ok   the folder still has its 3 children
+ok   no folder gives an empty list
+ok   no folder gives a count of 0
+ok   no folder, nothing destroyed
+nodes spec: 5 passed, 3 failed
+
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/projects/hidden-gems-beta/tests/nodes.spec.luau:52: nodes spec failed
+stacktrace:
+[C] function error
+/workspace/chats/1f72b22a7e518f5e252bc74b/repo/projects/hidden-gems-beta/tests/nodes.spec.luau:52
+
+
+======================================================================
+FAIL: test_talkbox_saves_late_humanoid_walk_speed (test_npc_pass1_round15.NpcPass1Round15.test_talkbox_saves_late_humanoid_walk_speed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass1_round15.py", line 43, in test_talkbox_saves_late_humanoid_walk_speed
+    self.assertEqual(0, code_run, out)
+AssertionError: 0 != 1 : [TalkBox] ready: 3 short lines of 46 letters at most, 16 px text, one shared close
+/tmp/tmpp26nmjas/npc.spec.luau:616: attempt to call missing method 'FindFirstChild' of table
+stacktrace:
+/tmp/tmpp26nmjas/npc.spec.luau:616 function watch
+/tmp/tmpp26nmjas/npc.spec.luau:20 function Fire
+/tmp/tmpp26nmjas/npc.spec.luau:710
+
+
+======================================================================
+FAIL: test_walker_pauses_for_nearby_player (test_npc_pass2_round05.NpcPass2Round05.test_walker_pauses_for_nearby_player)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass2_round05.py", line 47, in test_walker_pauses_for_nearby_player
+    self.assertEqual(0, code_run, out)
+AssertionError: 0 != 1 : /tmp/tmp8ur7sa1r/npc.spec.luau:223: BAD walker must stop for a nearby player
+stacktrace:
+[C] function error
+/tmp/tmp8ur7sa1r/npc.spec.luau:223 function want
+/tmp/tmp8ur7sa1r/npc.spec.luau:1308
+
+
+======================================================================
+FAIL: test_stuck_walker_uses_safe_place (test_npc_pass2_round06.NpcPass2Round06.test_stuck_walker_uses_safe_place)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass2_round06.py", line 43, in test_stuck_walker_uses_safe_place
+    self.assertEqual(0, code_run, out)
+AssertionError: 0 != 1 : /tmp/tmptwq0jlh3/npc.spec.luau:1257: attempt to perform arithmetic (div) on table and number
+stacktrace:
+/tmp/tmptwq0jlh3/npc.spec.luau:1257
+/tmp/tmptwq0jlh3/npc.spec.luau:226 function fireHeartbeat
+/tmp/tmptwq0jlh3/npc.spec.luau:1301
+
+
+======================================================================
+FAIL: test_resume_after_pause (test_npc_pass3_round05.NpcPass3Round05.test_resume_after_pause)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass3_round05.py", line 48, in test_resume_after_pause
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpywxjogha/npc.spec.luau:223: BAD player nearby sets pause
+stacktrace:
+[C] function error
+/tmp/tmpywxjogha/npc.spec.luau:223 function want
+/tmp/tmpywxjogha/npc.spec.luau:1304
+
+
+======================================================================
+FAIL: test_vertical_pause_gate (test_npc_pass3_round06.NpcPass3Round06.test_vertical_pause_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass3_round06.py", line 50, in test_vertical_pause_gate
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpyrdub0y9/npc.spec.luau:223: BAD a player beside the walker still pauses it
+stacktrace:
+[C] function error
+/tmp/tmpyrdub0y9/npc.spec.luau:223 function want
+/tmp/tmpyrdub0y9/npc.spec.luau:1312
+
+
+======================================================================
+FAIL: test_idle_blink (test_npc_pass4_round02.NpcPass4Round02.test_idle_blink)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass4_round02.py", line 46, in test_idle_blink
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpiz9j8yf1/npc.spec.luau:223: BAD eyes close during blink, got 0.1
+stacktrace:
+[C] function error
+/tmp/tmpiz9j8yf1/npc.spec.luau:223 function want
+/tmp/tmpiz9j8yf1/npc.spec.luau:1304
+
+
+======================================================================
+FAIL: test_stander_turn_level_gate (test_npc_pass4_round13.NpcPass4Round13.test_stander_turn_level_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass4_round13.py", line 50, in test_stander_turn_level_gate
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpgwsgxd72/npc.spec.luau:223: BAD stander still turns to a same-level player, got X 0
+stacktrace:
+[C] function error
+/tmp/tmpgwsgxd72/npc.spec.luau:223 function want
+/tmp/tmpgwsgxd72/npc.spec.luau:1313
+
+
+======================================================================
+FAIL: test_walk_blink (test_npc_pass4_round15.NpcPass4Round15.test_walk_blink)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass4_round15.py", line 47, in test_walk_blink
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmphkdqkbdl/npc.spec.luau:223: BAD walker eyes close during blink, got 0.1
+stacktrace:
+[C] function error
+/tmp/tmphkdqkbdl/npc.spec.luau:223 function want
+/tmp/tmphkdqkbdl/npc.spec.luau:1305
+
+
+======================================================================
+FAIL: test_double_blink (test_npc_pass5_round06.NpcPass5Round06.test_double_blink)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass5_round06.py", line 47, in test_double_blink
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpzmwg_j_6/npc.spec.luau:223: BAD second blink closes eyes, got 0.1
+stacktrace:
+[C] function error
+/tmp/tmpzmwg_j_6/npc.spec.luau:223 function want
+/tmp/tmpzmwg_j_6/npc.spec.luau:1303
+
+
+======================================================================
+FAIL: test_idle_attentive_still (test_npc_pass5_round07.NpcPass5Round07.test_idle_attentive_still)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass5_round07.py", line 53, in test_idle_attentive_still
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmppmq_cm4d/npc.spec.luau:223: BAD sway stops near a watching player, got 0.019140287169460316
+stacktrace:
+[C] function error
+/tmp/tmppmq_cm4d/npc.spec.luau:223 function want
+/tmp/tmppmq_cm4d/npc.spec.luau:1312
+
+
+======================================================================
+FAIL: test_stuck_dt (test_npc_pass6_round10.NpcPass6Round10.test_stuck_dt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass6_round10.py", line 37, in test_stuck_dt
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpm6jwj32e/npc.spec.luau:1257: attempt to perform arithmetic (div) on table and number
+stacktrace:
+/tmp/tmpm6jwj32e/npc.spec.luau:1257
+/tmp/tmpm6jwj32e/npc.spec.luau:226 function fireHeartbeat
+/tmp/tmpm6jwj32e/npc.spec.luau:1299
+
+
+======================================================================
+FAIL: test_attentive_breath (test_npc_pass7_round04.NpcPass7Round04.test_attentive_breath)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass7_round04.py", line 54, in test_attentive_breath
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpf4gnhyrt/npc.spec.luau:223: BAD breathing calms near a player, far 0.03489170097819414 near 0.03489170097819414
+stacktrace:
+[C] function error
+/tmp/tmpf4gnhyrt/npc.spec.luau:223 function want
+/tmp/tmpf4gnhyrt/npc.spec.luau:1314
+
+
+======================================================================
+FAIL: test_paused_looks_at_player (test_npc_pass7_round05.NpcPass7Round05.test_paused_looks_at_player)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass7_round05.py", line 46, in test_paused_looks_at_player
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpvwcrc5e_/npc.spec.luau:223: BAD near player pauses the walker
+stacktrace:
+[C] function error
+/tmp/tmpvwcrc5e_/npc.spec.luau:223 function want
+/tmp/tmpvwcrc5e_/npc.spec.luau:1306
+
+
+======================================================================
+FAIL: test_nudge_reset (test_npc_pass7_round07.NpcPass7Round07.test_nudge_reset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass7_round07.py", line 38, in test_nudge_reset
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpnvgqoaxl/npc.spec.luau:1257: attempt to perform arithmetic (div) on table and number
+stacktrace:
+/tmp/tmpnvgqoaxl/npc.spec.luau:1257
+/tmp/tmpnvgqoaxl/npc.spec.luau:226 function fireHeartbeat
+/tmp/tmpnvgqoaxl/npc.spec.luau:1297
+
+
+======================================================================
+FAIL: test_manual_close_clears_line (test_npc_pass7_round12.NpcPass7Round12.test_manual_close_clears_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass7_round12.py", line 39, in test_manual_close_clears_line
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most
+/tmp/tmplwv8v7bf/npc.spec.luau:95: BAD manual close clears last line, got Good ore buys good gear. / Bring me a core and we will talk.
+stacktrace:
+[C] function error
+/tmp/tmplwv8v7bf/npc.spec.luau:95 function want
+/tmp/tmplwv8v7bf/npc.spec.luau:600
+
+
+======================================================================
+FAIL: test_talk_hold_attr (test_npc_pass7_round13.NpcPass7Round13.test_talk_hold_attr)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass7_round13.py", line 45, in test_talk_hold_attr
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most
+/tmp/tmpbkgci96n/npc.spec.luau:95: BAD manual close clears hold
+stacktrace:
+[C] function error
+/tmp/tmpbkgci96n/npc.spec.luau:95 function want
+/tmp/tmpbkgci96n/npc.spec.luau:601
+
+
+======================================================================
+FAIL: test_high_speed_clamp (test_npc_pass7_round19.NpcPass7Round19.test_high_speed_clamp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass7_round19.py", line 40, in test_high_speed_clamp
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpa2mruig0/npc.spec.luau:223: BAD high speed clamps to 24, got 30
+stacktrace:
+[C] function error
+/tmp/tmpa2mruig0/npc.spec.luau:223 function want
+/tmp/tmpa2mruig0/npc.spec.luau:1297
+
+
+======================================================================
+FAIL: test_waypoint_resets_nudges (test_npc_pass8_round04.NpcPass8Round04.test_waypoint_resets_nudges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass8_round04.py", line 39, in test_waypoint_resets_nudges
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmp005z49fg/npc.spec.luau:1257: attempt to perform arithmetic (div) on table and number
+stacktrace:
+/tmp/tmp005z49fg/npc.spec.luau:1257
+/tmp/tmp005z49fg/npc.spec.luau:226 function fireHeartbeat
+/tmp/tmp005z49fg/npc.spec.luau:1296
+
+
+======================================================================
+FAIL: test_rest_turns_to_player (test_npc_pass8_round05.NpcPass8Round05.test_rest_turns_to_player)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass8_round05.py", line 50, in test_rest_turns_to_player
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : [People] Toby reached waypoint 2 at 10,3,0
+/tmp/tmpt4wn2t86/npc.spec.luau:223: BAD resting walker faces nearby player, got X 0
+stacktrace:
+[C] function error
+/tmp/tmpt4wn2t86/npc.spec.luau:223 function want
+/tmp/tmpt4wn2t86/npc.spec.luau:1310
+
+
+======================================================================
+FAIL: test_player_leaving_clears (test_npc_pass8_round08.NpcPass8Round08.test_player_leaving_clears)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass8_round08.py", line 42, in test_player_leaving_clears
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most
+/tmp/tmpb8uigvln/npc.spec.luau:95: BAD player leaving clears last line, got Good ore buys good gear. / Bring me a core and we will talk.
+stacktrace:
+[C] function error
+/tmp/tmpb8uigvln/npc.spec.luau:95 function want
+/tmp/tmpb8uigvln/npc.spec.luau:600
+
+
+======================================================================
+FAIL: test_switch_speaker_clears_old (test_npc_pass8_round09.NpcPass8Round09.test_switch_speaker_clears_old)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass8_round09.py", line 41, in test_switch_speaker_clears_old
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : [NpcTalk] 2 people have a Talk prompt, 2 prompts made, 3 lines at most
+/tmp/tmptg6edno3/npc.spec.luau:95: BAD switching clears old line, got Good ore buys good gear. / Bring me a core and we will talk.
+stacktrace:
+[C] function error
+/tmp/tmptg6edno3/npc.spec.luau:95 function want
+/tmp/tmptg6edno3/npc.spec.luau:600
+
+
+======================================================================
+FAIL: test_replaced_remote (test_npc_pass8_round10.NpcPass8Round10.test_replaced_remote)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_npc_pass8_round10.py", line 50, in test_replaced_remote
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most
+[NpcTalk] 1 people have a Talk prompt, 0 prompts made, 3 lines at most
+/tmp/tmp9y9v84e2/npc.spec.luau:95: BAD new remote close wired, got Good ore buys good gear. / Bring me a core and we will talk.
+stacktrace:
+[C] function error
+/tmp/tmp9y9v84e2/npc.spec.luau:95 function want
+/tmp/tmp9y9v84e2/npc.spec.luau:609
+
+
+======================================================================
+FAIL: test_ground_ray_flags_present (test_world_pass7_round12.T.test_ground_ray_flags_present)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_world_pass7_round12.py", line 18, in test_ground_ray_flags_present
+    self.assertIn("workspace:Raycast(Vector3.new(x, fallback + 40, z), Vector3.new(0, -80, 0), ray)", block, str(p))
+AssertionError: 'workspace:Raycast(Vector3.new(x, fallback + 40, z), Vector3.new(0, -80, 0), ray)' not found in 'local function groundAt(x: number, z: number, fallback: number, ignore: Instance?): number\n\tlocal safeFallback = if type(fallback) == "number" and fallback == fallback and math.abs(fallback) ~= math.huge then fallback else 0\n\tif type(x) ~= "number" or type(z) ~= "number" or x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then\n\t\treturn safeFallback\n\tend\n\tif typeof(ignore) ~= "Instance" then\n\t\tignore = nil\n\tend\n\tlocal ray = RaycastParams.new()\n\tray.FilterType = Enum.RaycastFilterType.Exclude\n\tray.RespectCanCollide = true\n\tray.IgnoreWater = true\n\tlocal skip = { workspace:FindFirstChild(Cfg.folder) }\n\tif ignore then\n\t\ttable.insert(skip, ignore)\n\tend\n\tray.FilterDescendantsInstances = skip\n\tlocal hit = workspace:Raycast(Vector3.new(x, safeFallback + 40, z), Vector3.new(0, -80, 0), ray)\n\tif hit then\n\t\treturn hit.Position.Y\n\tend\n\treturn safeFallback\nend' : /workspace/chats/1f72b22a7e518f5e252bc74b/repo/projects/hidden-gems-beta/src/server/TravelDoors.luau
+
+======================================================================
+FAIL: test_stop_walk_and_watch_save_fallback_18 (test_world_pass9_round16.T.test_stop_walk_and_watch_save_fallback_18)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_world_pass9_round16.py", line 23, in test_stop_walk_and_watch_save_fallback_18
+    self.assertIn(saved, body, f"{p} {name}")
+AssertionError: 'savedWalk = hum.WalkSpeed' not found in 'local function watch()\n\tlocal live = ReplicatedStorage:FindFirstChild("HG_Talk")\n\t-- Pass 16 round 13: guard the live remote IsA inside pcall.\n\tlocal okLive, isLive = pcall(function()\n\t\treturn live:IsA("RemoteEvent")\n\tend)\n\tif live and live ~= boundRemote and okLive and isLive then\n\t\tbindRemote(live)\n\tend\n\tif not box or not box.Visible then\n\t\treturn\n\tend\n\t-- Pass 15 round 18: a corrupt hide timer cannot error the watch loop.\n\tif type(hideAt) ~= "number" or hideAt ~= hideAt or math.abs(hideAt) == math.huge then\n\t\thideAt = 0\n\tend\n\tif os.clock() > hideAt then\n\t\tTalkBox.hide()\n\t\treturn\n\tend\n\tif panelOpen() then\n\t\tTalkBox.hide()\n\t\treturn\n\tend\n\t-- the walk stays stopped while the box is up, even if something else writes the humanoid\n\tlocal hum = humanoid()\n\tif savedHumanoid and savedHumanoid ~= hum then\n\t\t-- A new body owns its own walk speed; close the old life\'s talk instead of freezing the new rig.\n\t\tTalkBox.hide()\n\t\treturn\n\tend\n\tif hum and not savedHumanoid then\n\t\tsavedHumanoid = hum\n\t\t-- Pass 18 round 20: read the Humanoid WalkSpeed inside pcall.\n\t\tlocal okSpeed, speed = pcall(function()\n\t\t\treturn hum.WalkSpeed\n\t\tend)\n\t\tif okSpeed and type(speed) == "number" and speed == speed and speed > 0 and speed ~= math.huge and speed ~= -math.huge then\n\t\t\tsavedWalk = speed\n\t\telse\n\t\t\tsavedWalk = FALLBACK_WALK\n\t\tend\n\tend\n\t-- Pass 18 round 20: write the stopped walk inside pcall.\n\tif hum then\n\t\tpcall(function()\n\t\t\tif hum.WalkSpeed ~= 0 then\n\t\t\t\thum.WalkSpeed = 0\n\t\t\tend\n\t\tend)\n\tend\n' : /workspace/chats/1f72b22a7e518f5e252bc74b/repo/projects/hidden-gems-beta/src/client/TalkBox.luau watch
+
+----------------------------------------------------------------------
+Ran 6786 tests in 151.888s
+
+FAILED (failures=82, skipped=1584)
+[luau-parse] src scan: 150 files checked with luau-analyze, 5 syntax error(s)
+[luau-parse] outside src: 5 rejected files of 485 .luau files checked (reported only, not failed)
+[luau-parse] outside src rejected: projects/hidden-gems/Client/FootIK.luau, projects/hidden-gems/Client/GaleWind.luau, projects/hidden-gems/Client/Locomotion.luau, projects/hidden-gems/Client/PlayerMoves.luau, projects/hidden-gems/Server/TownFolk.luau
+[luau-parse] proof `local t = { in = 0.18 }`: /tmp/tmpt51trxkb/reserved_table_key.luau:1:13 SyntaxError: Expected identifier when parsing expression, got 'in'
+/tmp/tmpitzxkhqe/01-overview-1.png
+/tmp/tmpitzxkhqe/02-hub-1.png
+bridge-preview: 2 shot(s), report -> /tmp/tmpitzxkhqe/preview-report.json
+  build: world=1234 static=renamed version=58
+bridge-preview: 0 shot(s), report -> /tmp/tmpksntnvbk/preview-report.json
+  build: partial:world=5
+/tmp/tmpf0ztcew5/01-overview-1.png
+/tmp/tmpf0ztcew5/02-hub-1.png
+bridge-preview: 2 shot(s), report -> /tmp/tmpf0ztcew5/preview-report.json
+  build: world=1234 static=renamed version=58
+  save: ok  verify: static=1234 hidden=false
+Card readability, measured from a PIL render of the same layout as CardArt.luau (not a Roblox screenshot).
+Card is 5:7; the plate starts at 0.60 of the card height; every box is the PLATE fraction from the game.
+
+| card width | name ink | pill text ink | ability line ink |
+|---|---|---|---|
+| 320 px | 33 px | 22 px | 18 px |
+| 480 px | 51 px | 32 px | 25 px |
+| 960 px | 103 px | 64 px | 53 px |
+
+Smallest drawn text at 320 px: 18 px. Floor is 9 px.
+card-320.png is 12.6 KB.
+
+Font sizes chosen by the TextScaled rule (largest size that fits the box):
+  320 px card: name 44 pt, pill 22 pt, line 18 pt
+  480 px card: name 66 pt, pill 33 pt, line 26 pt
+  960 px card: name 133 pt, pill 66 pt, line 55 pt
+
+Card readability, measured from a PIL render of the same layout as CardArt.luau (not a Roblox screenshot).
+Card is 5:7; the plate starts at 0.60 of the card height; every box is the PLATE fraction from the game.
+
+| card width | name ink | pill text ink | ability line ink |
+|---|---|---|---|
+| 320 px | 33 px | 22 px | 18 px |
+| 480 px | 51 px | 32 px | 25 px |
+| 960 px | 103 px | 64 px | 53 px |
+
+Smallest drawn text at 320 px: 18 px. Floor is 9 px.
+card-320.png is 12.6 KB.
+
+Font sizes chosen by the TextScaled rule (largest size that fits the box):
+  320 px card: name 44 pt, pill 22 pt, line 18 pt
+  480 px card: name 66 pt, pill 33 pt, line 26 pt
+  960 px card: name 133 pt, pill 66 pt, line 55 pt
+
+diff: before place 1 (2), after place 1 (1)
+diff: lost 1, added 0, script bytes changed 0
+  lost  Workspace/HG_TravelDoors
+diff: before place 1 (1), after place 1 (1)
+diff: lost 0, added 0, script bytes changed 0
+GRIP LIFECYCLE OK
+SWING REST OK
+[deploy] REFUSED: cloud-place guard saw PlaceId=0 GameId=0 Name=place; this is not BETA (PlaceId 102583151469622, GameId 10783977372). No write was made.
+[deploy] REFUSED: cloud-place guard saw PlaceId=123456789 GameId=10783977372 Name=other; this is not BETA (PlaceId 102583151469622, GameId 10783977372). No write was made.
+studio-mcp-capture: pass -> /tmp/tmpulbadw_n/captures/playtest-report.json
+studio-mcp-capture: FAIL -> /tmp/tmpm1f746ns/captures/playtest-report.json
+--- Server phase ---
+[ToolRig] NOT TOUCHING: 1 player(s) in the server (Master); the tool rig works on RigDummy only
+--- Client phase ---
+[ToolRig] NOT TOUCHING: 1 player(s) in the server (Master); the tool rig works on RigDummy only
+
+tool rig: no PASS, FAIL or SKIP line, so nothing was tested
+studio-mcp-tour: 5/6 shots -> /tmp/tmpg9oee2ti/tour/tour-report.json
+studio-mcp-tour: 5/6 shots -> /tmp/tmpjxwrh33i/tour/tour-report.json
+studio-mcp-tour: 0/6 shots -> /tmp/tmpxnz8gcfh/tour/tour-report.json
+studio-mcp-tour: 6/6 shots -> /tmp/tmpifzmcsxu/tour/tour-report.json

@@ -1,0 +1,10 @@
+{
+ "pass": 14,
+ "round": 8,
+ "kind": "TEST ONLY",
+ "commit": "aafe5fdd",
+ "test": "scripts/test/test_world_pass14_round08.py",
+ "fix": {
+  "HudClient.read guards value type before tonumber": "read passed any attribute or leaderstat value to tonumber, so a boolean or table value errored the HUD refresh. read now converts only number or string values before the finite check, in BETA and the map copy; both copies byte-identical."
+ }
+}

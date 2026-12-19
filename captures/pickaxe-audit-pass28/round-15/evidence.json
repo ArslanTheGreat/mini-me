@@ -1,0 +1,19 @@
+{
+  "pass": 28,
+  "round": 15,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife",
+  "fault": "Fault: MineLife.pickaxeInHand read player.Character on a non-Instance player and errored.",
+  "fix": "pickaxeInHand returns false for a non-Instance player before the character read.",
+  "new_vs_earlier_passes": "Pass 22 round 7 guarded a disabled or hidden pickaxe in MineLife.pickaxeInHand; a non-Instance player was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass28_round15.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass28_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 924 tests in 0.407s FAILED (failures=2, skipped=223); the 2 failures are pre-existing pass23_round16/17 PhysicalMining guard-order pins, not pass 28",
+  "commit": "ab3e437b",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

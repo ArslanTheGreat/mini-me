@@ -1,0 +1,10 @@
+{
+ "pass": 8,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "2b1e6ace",
+ "test": "scripts/test/test_world_pass8_round09.py",
+ "fix": {
+  "PhotoModeClient": "Tracks the PlayerGui ChildAdded watcher in a separate guiConn and clears it in show."
+ }
+}

@@ -41,17 +41,25 @@ local function report()
 	if not humanoid then
 		return
 	end
+	if typeof(humanoid) ~= "Instance" then return end
+	local function finite(value)
+		if type(value) ~= "number" and type(value) ~= "string" then value = 0 end; local v = tonumber(value) or 0; if v ~= v or math.abs(v) == math.huge then v = 0 end
+		return v
+	end
+	local walkSpeed = finite(humanoid.WalkSpeed)
+	local jumpValue = finite(if humanoid.UseJumpPower and humanoid.JumpPower or humanoid.JumpHeight)
 	player:SetAttribute("HG_MoveState", current)
 	player:SetAttribute("HG_MoveWanted", wanted)
-	player:SetAttribute("HG_MoveWalkSpeed", humanoid.WalkSpeed)
-	lastWalkSpeed = humanoid.WalkSpeed
-	player:SetAttribute("HG_MoveJump", humanoid.UseJumpPower and humanoid.JumpPower or humanoid.JumpHeight)
+	player:SetAttribute("HG_MoveWalkSpeed", walkSpeed)
+	lastWalkSpeed = walkSpeed
+	player:SetAttribute("HG_MoveJump", jumpValue)
 end
 
 local function build(char): boolean
+	if typeof(char) ~= "Instance" then return false end
 	humanoid = char:FindFirstChildOfClass("Humanoid")
 	root = char:FindFirstChild("HumanoidRootPart")
-	if not humanoid or not root then
+	if not humanoid or not root or not root:IsA("BasePart") then
 		return false
 	end
 	-- `MovePoseRunner` owns every locomotion track; this module only watches state and speed.
@@ -71,6 +79,7 @@ end
 
 local function _play(name: string)
 	-- PASS 177: nothing is played here. `MovePoseRunner` owns every locomotion track.
+	if type(name) ~= "string" then name = "idle" end
 	player:SetAttribute("HG_MoveWanted", name)
 	current = name
 	report()
@@ -81,8 +90,12 @@ local function pick(): string
 	if not humanoid then
 		return "idle"
 	end
+	if typeof(humanoid) ~= "Instance" then return "idle" end
 	local state = humanoid:GetState()
-	if state == Enum.HumanoidStateType.Dead then
+	if state == Enum.HumanoidStateType.Dead or state == Enum.HumanoidStateType.Climbing or state == Enum.HumanoidStateType.Swimming then
+		return "idle"
+	end
+	if humanoid.Sit == true or humanoid.PlatformStand == true then
 		return "idle"
 	end
 	if state == Enum.HumanoidStateType.Jumping then
@@ -91,15 +104,20 @@ local function pick(): string
 	if state == Enum.HumanoidStateType.Freefall then
 		return "fall"
 	end
-	if humanoid.MoveDirection.Magnitude > 0.1 or root.AssemblyLinearVelocity.Magnitude > MOVE_SPEED then
+	if not root or not root:IsA("BasePart") then return "idle" end
+	local moveMag = humanoid.MoveDirection.Magnitude; if type(moveMag) ~= "number" or moveMag ~= moveMag or math.abs(moveMag) == math.huge then moveMag = 0 end
+	local velMag = root.AssemblyLinearVelocity.Magnitude; if type(velMag) ~= "number" or velMag ~= velMag or math.abs(velMag) == math.huge then velMag = 0 end
+	if moveMag > 0.1 or velMag > MOVE_SPEED then
+		local walkSpeedNow = humanoid.WalkSpeed; if type(walkSpeedNow) ~= "number" and type(walkSpeedNow) ~= "string" then walkSpeedNow = 0 end; walkSpeedNow = tonumber(walkSpeedNow) or 0; if walkSpeedNow ~= walkSpeedNow or math.abs(walkSpeedNow) == math.huge then walkSpeedNow = 0 end
 		local sprint = player:GetAttribute("HG_Sprint") == true
-			or humanoid.WalkSpeed >= ((Config.sprintSpeed or 26) - 1)
+			or walkSpeedNow >= ((Config.sprintSpeed or 26) - 1)
 		return sprint and "run" or "walk"
 	end
 	return "idle"
 end
 
 local function watch(char)
+	if typeof(char) ~= "Instance" then return end
 	player:SetAttribute("HG_MoveStage", 3)
 	char:WaitForChild("Humanoid", 15)
 	if player.Character ~= char then return end

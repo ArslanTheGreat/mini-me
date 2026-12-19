@@ -102,6 +102,8 @@ local function inOwnFX(part: Instance): boolean
 	return fx ~= nil and part:IsDescendantOf(fx)
 end
 
+local registered = setmetatable({}, { __mode = "k" })
+
 local function addPart(d)
 	if not d:IsA("BasePart") then
 		return
@@ -109,6 +111,10 @@ local function addPart(d)
 	if inOwnFX(d) then
 		return
 	end
+	if registered[d] then
+		return
+	end
+	registered[d] = true
 	local n = string.lower(d.Name)
 	if (string.find(n, "fall") or string.find(n, "cascade") or string.find(n, "water")) and want("water", d.Position) then
 		add(d, "water", 0.6)

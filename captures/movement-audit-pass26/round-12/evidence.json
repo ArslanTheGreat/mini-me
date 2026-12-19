@@ -1,0 +1,10 @@
+{
+ "pass": 26,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "4252d95e",
+ "test": "scripts/test/test_movement_pass26_round12.py",
+ "fix": {
+  "Parkour.step": "Parkour.step sanitizes a non-number, NaN, infinite or negative dt to 0 before the cooldown and move timer decay."
+ }
+}

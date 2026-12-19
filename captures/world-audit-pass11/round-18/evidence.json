@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "ce272323",
+ "test": "scripts/test/test_world_pass11_round18.py",
+ "fix": {
+  "SprintBar guards stamina attribute types": "Added number or string checks on HG_Stamina and HG_StaminaSeconds before the pinned local value and local seconds finiteNumber(tonumber(...)) calls, with value = 1 and seconds = value * MAX_SECONDS fallbacks, keeping the clamps inside update."
+ }
+}

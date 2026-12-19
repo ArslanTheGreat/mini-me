@@ -1,0 +1,23 @@
+{
+  "pass": 50,
+  "round": 10,
+  "status": "TEST ONLY",
+  "title": "ToolOwn.start refuses a non-table Tools.IDS at startup print",
+  "fault": "ToolOwn.start passed Tools.IDS to table.concat for the ready print without checking it was a table, so a malformed list errored at start.",
+  "fix": "ToolOwn.start now resets a non-table Tools.IDS to an empty table before the ready print.",
+  "new_vs_earlier": "Fresh pass 50 guard; sync guarded its own list use, but startup table.concat had no table guard.",
+  "pass_note": "Pass 50 was claimed as free on newest main after pass 49 closed at 0f2e3cf7d; no pass was overwritten.",
+  "proof_dir": "captures/pickaxe-audit-pass50/round-10",
+  "test": "scripts/test/test_pickaxe_pass50_round10.py",
+  "source": "projects/hidden-gems-beta/src/server/ToolOwn.luau",
+  "map_copy": "projects/hidden-gems/Server/ToolOwn.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass50_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1345 tests in 0.791s OK (skipped=211)",
+  "stale_pins": "Ran 29 tests in 0.057s OK",
+  "commit": "358d53af6",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 14,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "84914163",
+ "test": "scripts/test/test_world_pass14_round18.py",
+ "fix": {
+  "Landing.start guards player Instance": "start indexed player.Character and watched[player] with no Instance check, so a nil or malformed player errored the landing watch. start now returns nil and no player unless player is an Instance before touching watched, in BETA and the map copy; both copies byte-identical."
+ }
+}

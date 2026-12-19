@@ -1,0 +1,6 @@
+FAIL on old source: scripts/test/test_movement_pass26_round17.py
+ then PASS: python3 -m unittest scripts.test.test_movement_pass26_round17 -> Ran 2 tests OK
+baseline.py verify -> BASELINE OK
+map copy byte-identical: MovePoseRunner.flatYaw
+fix commit: 2c611b78
+TEST ONLY, 0 Studio Play frames

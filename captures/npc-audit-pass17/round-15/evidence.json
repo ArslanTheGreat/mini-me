@@ -1,0 +1,17 @@
+{
+  "pass": 17,
+  "round": 15,
+  "title": "Guidance.creatureDown guards a non-table daily list and slot",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "ba3e6dfb5",
+  "test_file": "scripts/test/test_npc_pass17_round15.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/Guidance.luau",
+    "projects/hidden-gems/Server/Guidance.luau",
+    "scripts/test/test_npc_pass17_round15.py"
+  ]
+}

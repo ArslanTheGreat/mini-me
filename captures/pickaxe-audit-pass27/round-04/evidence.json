@@ -1,0 +1,17 @@
+{
+  "pass": 26,
+  "round": 4,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeCarry.dropReturnFor refuses a non-table DROP_RETURN_STAGE",
+  "fault": "Fault: PickaxeCarry.dropReturnFor indexed a non-table DROP_RETURN_STAGE and errored before its fallback. Fix: dropReturnFor resets a non-table DROP_RETURN_STAGE to an empty table before the stage lookup.",
+  "fix": "dropReturnFor resets a non-table DROP_RETURN_STAGE to an empty table before the stage lookup.",
+  "test": "scripts/test/test_pickaxe_pass27_round04.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "20 pass 27 tests OK; focused pickaxe suite 904 tests with 7 pre-existing failures (pass23 rounds 16-17 stale pins and pass335 rounds 7, 8, 9, 10, 11)",
+  "commit": "db7a169f",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

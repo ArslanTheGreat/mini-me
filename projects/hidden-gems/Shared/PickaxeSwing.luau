@@ -32,11 +32,19 @@ local active = {} -- character -> state
 local anchors = {} -- character -> the joint pose at equip, so a swing cannot build on a swing
 
 local function handOf(character)
+	-- Pass 40 round 12: a non-Instance character must not be read for its arm.
+	if typeof(character) ~= "Instance" then
+		return nil
+	end
 	return character:FindFirstChild("Right Arm")
 end
 
 -- R6 joint lookup: the shoulder is the `Right Shoulder` Motor6D under the Torso.
 local function r6JointOf(character, name: string)
+	-- Pass 40 round 13: a non-Instance character must not be walked for its joints.
+	if typeof(character) ~= "Instance" then
+		return nil
+	end
 	for _, item in ipairs(character:GetDescendants()) do
 		if item.Name == name and item:IsA("Motor6D") then
 			return item
@@ -45,7 +53,39 @@ local function r6JointOf(character, name: string)
 	return nil
 end
 
+local function canonicalShoulderC0(): CFrame
+	return CFrame.new(1, 0.5, 0) * CFrame.Angles(0, math.pi * 0.5, 0)
+end
+
+local function canonicalShoulderC1(): CFrame
+	return CFrame.new(-0.5, 0.5, 0) * CFrame.Angles(0, math.pi * 0.5, 0)
+end
+
+local function restShoulderBase(candidate, shoulder): boolean
+	if typeof(candidate) ~= "CFrame" then
+		return false
+	end
+	local pos = candidate.Position
+	if pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z then
+		return false
+	end
+	local c1 = canonicalShoulderC1()
+	if shoulder and typeof(shoulder.C1) == "CFrame" then
+		local cp = shoulder.C1.Position
+		if cp.X == cp.X and cp.Y == cp.Y and cp.Z == cp.Z then
+			c1 = shoulder.C1
+		end
+	end
+	local armRest = candidate * c1:Inverse()
+	local restVec = armRest:PointToWorldSpace(Vector3.new(0, -0.82, 0)) - pos
+	return restVec.Magnitude >= 0.05 and math.abs(restVec.Y) >= 0.05
+end
+
 local function toolOf(character)
+	-- Pass 40 round 11: a non-Instance character must not be walked for tools.
+	if typeof(character) ~= "Instance" then
+		return nil
+	end
 	for _, child in ipairs(character:GetChildren()) do
 		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
 			local handle = child:FindFirstChild("Handle")
@@ -58,6 +98,10 @@ local function toolOf(character)
 end
 
 local function shakeOn(character): boolean
+	-- Pass 46 round 04: a non-Instance character must not be passed to GetPlayerFromCharacter.
+	if typeof(character) ~= "Instance" then
+		return false
+	end
 	local player = Players:GetPlayerFromCharacter(character)
 	return player ~= nil and player:GetAttribute("HG_CamShake") == true
 end
@@ -65,6 +109,10 @@ end
 -- Proof only: park the clip on a frame so a camera can catch the pose there. `true` means the contact frame,
 -- a number means that many seconds into the clip (`HG_SwingHold = 4/30` holds the chamber).
 local function holdTime(character): number?
+	-- Pass 46 round 05: a non-Instance character must not be passed to GetPlayerFromCharacter.
+	if typeof(character) ~= "Instance" then
+		return nil
+	end
 	local player = Players:GetPlayerFromCharacter(character)
 	if not player then
 		return nil
@@ -72,9 +120,23 @@ local function holdTime(character): number?
 	local hold = player:GetAttribute("HG_SwingHold")
 	local state = active[character]
 	if hold == true then
-		return state and state.contactTime or PickaxeClip.CONTACT_TIME
+		-- Pass 55 round 03: malformed active contactTime or CONTACT_TIME must not reach the hold return.
+		local contact = state and state.contactTime
+		if type(contact) ~= "number" or contact ~= contact or contact < 0 or math.abs(contact) == math.huge then
+			contact = PickaxeClip.CONTACT_TIME
+		end
+		if type(contact) ~= "number" or contact ~= contact or contact < 0 or math.abs(contact) == math.huge then
+			PickaxeClip.CONTACT_TIME = 7 / 30
+			contact = PickaxeClip.CONTACT_TIME
+		end
+		return contact
 	end
-	if type(hold) == "number" and hold >= 0 then
+	-- Pass 27 round 14: a non-finite hold time must not pin the proof pose at the clip end.
+	if type(hold) == "number" and hold == hold and hold >= 0 and math.abs(hold) ~= math.huge then
+		-- Pass 50 round 05: a malformed LENGTH must not error in the hold clamp.
+		if type(PickaxeClip.LENGTH) ~= "number" or PickaxeClip.LENGTH ~= PickaxeClip.LENGTH or PickaxeClip.LENGTH <= 0 or math.abs(PickaxeClip.LENGTH) == math.huge then
+			PickaxeClip.LENGTH = 20 / 30
+		end
 		return math.min(hold, PickaxeClip.LENGTH)
 	end
 	return nil
@@ -85,9 +147,18 @@ end
 local camShakeToken = {}
 
 local function camShake(character)
+	-- Pass 28 round 14: a non-Instance character must not be read for a Humanoid.
+	if typeof(character) ~= "Instance" then
+		return
+	end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then
 		return
+	end
+	-- Pass 52 round 09: a malformed shake token map value must not error the next token.
+	local previous = camShakeToken[character]
+	if type(previous) ~= "number" or previous ~= previous or math.abs(previous) == math.huge then
+		camShakeToken[character] = 0
 	end
 	-- Pass 8 round 11: a newer shake, a release or a death must cancel the old camera write.
 	camShakeToken[character] = (camShakeToken[character] or 0) + 1
@@ -95,7 +166,9 @@ local function camShake(character)
 	task.spawn(function()
 		for frame = 1, 4 do
 			local live = character:FindFirstChildOfClass("Humanoid")
-			if camShakeToken[character] ~= token or not live or (type(live.Health) == "number" and not (live.Health > 0)) then
+			-- Pass 29 round 1: a non-number, NaN or infinite Health must stop the shake loop too.
+			local liveHealth = live and live.Health
+			if camShakeToken[character] ~= token or not live or type(liveHealth) ~= "number" or liveHealth ~= liveHealth or math.abs(liveHealth) == math.huge or not (liveHealth > 0) then
 				return
 			end
 			local k = (4 - frame + 1) / 4
@@ -110,10 +183,41 @@ end
 
 -- The blow. One call per swing, on the contact frame, from the clip's own clock.
 local function fireImpact(character, state)
+	-- Pass 46 round 06: a non-Instance character or non-table state must not reach attributes or state.fired.
+	if typeof(character) ~= "Instance" or type(state) ~= "table" then
+		return
+	end
 	if state.fired then
 		return
 	end
 	state.fired = true
+	-- Pass 52 round 07: malformed elapsed or contactTime fields must not error math.min.
+	if type(state.elapsed) ~= "number" or state.elapsed ~= state.elapsed or math.abs(state.elapsed) == math.huge then
+		state.elapsed = 0
+	end
+	if type(state.contactTime) ~= "number" or state.contactTime ~= state.contactTime or state.contactTime < 0 or math.abs(state.contactTime) == math.huge then
+		state.contactTime = 7 / 30
+	end
+	-- Pass 52 round 08: malformed impact fields must not reach the %d or %s format.
+	if type(state.contactFrame) ~= "number" or state.contactFrame ~= state.contactFrame or math.abs(state.contactFrame) == math.huge then
+		state.contactFrame = 7
+	end
+	if type(state.swingStage) ~= "number" or state.swingStage ~= state.swingStage or math.abs(state.swingStage) == math.huge then
+		state.swingStage = 1
+	end
+	if state.swingName ~= nil and type(state.swingName) ~= "string" then
+		state.swingName = nil
+	end
+	if state.kind ~= nil and type(state.kind) ~= "string" then
+		state.kind = nil
+	end
+	-- Pass 55 round 05: malformed source or startedWall must not reach %s, SetAttribute or subtraction.
+	if type(state.source) ~= "string" then
+		state.source = "swing"
+	end
+	if state.startedWall ~= nil and (type(state.startedWall) ~= "number" or state.startedWall ~= state.startedWall or math.abs(state.startedWall) == math.huge) then
+		state.startedWall = nil
+	end
 	-- Pass 9 round 7: under lag the elapsed clock can jump past contact; report contact time, not the late frame.
 	local contactAt = state.contactTime or PickaxeClip.CONTACT_TIME
 	local impactAt = math.min(state.elapsed, contactAt)
@@ -150,10 +254,19 @@ end
 -- chain and the IK control go, the shoulder returns to the pose it held at equip, and the humanoid is put back in
 -- the stand it started in. A leftover sit, platform stand or camera offset is the kneel and the hidden pick.
 function PickaxeSwing.release(character)
+	-- Pass 26 round 7: a non-Instance character must not reach SetAttribute.
+	if typeof(character) ~= "Instance" then
+		return true
+	end
 	local state = character and active[character]
 	if character then
 		active[character] = nil
 		-- Pass 8 round 11: a release cancels any camera shake task from the old swing.
+		-- Pass 53 round 11: a malformed cancel token must not error the release bump.
+		local previousToken = camShakeToken[character]
+		if type(previousToken) ~= "number" or previousToken ~= previousToken or math.abs(previousToken) == math.huge then
+			camShakeToken[character] = 0
+		end
 		camShakeToken[character] = (camShakeToken[character] or 0) + 1
 		character:SetAttribute("HG_SwingFrameNow", nil)
 		character:SetAttribute("HG_SwingPitch", nil)
@@ -207,6 +320,10 @@ end
 
 -- Bind on equip: keep the joint's own pose as the base every swing returns to.
 function PickaxeSwing.attach(tool, character)
+	-- Pass 26 round 5: a non-Instance tool or character must not be cast for :IsA.
+	if typeof(character) ~= "Instance" or typeof(tool) ~= "Instance" then
+		return nil
+	end
 	if not character or not tool or not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return nil
 	end
@@ -217,6 +334,9 @@ function PickaxeSwing.attach(tool, character)
 	local joint = r6JointOf(character, PickaxeClip.R6_SHOULDER)
 	if joint and anchors[character] == nil then
 		anchors[character] = joint.C0
+		if not restShoulderBase(anchors[character], joint) then
+			anchors[character] = canonicalShoulderC0()
+		end
 	end
 	return joint
 end
@@ -224,6 +344,10 @@ end
 -- Pass 161: an unequip in the middle of a swing used to leave the IK control on the Humanoid: the arm stayed
 -- where the target was and the pick was held in a pose that never ended. Detach now releases everything.
 function PickaxeSwing.detach(_tool, character)
+	-- Pass 30 round 02: a non-Instance character must not index the anchor table.
+	if typeof(character) ~= "Instance" then
+		return true
+	end
 	if character then
 		PickaxeSwing.release(character)
 		anchors[character] = nil
@@ -237,6 +361,21 @@ local function measure(character, state, label: string)
 	local hand = handOf(character)
 	-- Pass 19 round 6: a non-BasePart hand named Right Arm must not be cast to a BasePart.
 	if not handle or not hand or not handle:IsA("BasePart") or not hand:IsA("BasePart") then
+		return
+	end
+	-- Pass 22 round 3: a non-finite Handle Size must not write NaN proof attributes.
+	local size = (handle :: BasePart).Size
+	if size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z
+		or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return
+	end
+	-- Pass 24 round 6: a non-finite Handle or hand CFrame must not write NaN proof attributes.
+	local handlePos = (handle :: BasePart).CFrame.Position
+	local handPos = (hand :: BasePart).CFrame.Position
+	if handlePos.X ~= handlePos.X or handlePos.Y ~= handlePos.Y or handlePos.Z ~= handlePos.Z
+		or handPos.X ~= handPos.X or handPos.Y ~= handPos.Y or handPos.Z ~= handPos.Z
+		or math.abs(handlePos.X) == math.huge or math.abs(handlePos.Y) == math.huge or math.abs(handlePos.Z) == math.huge
+		or math.abs(handPos.X) == math.huge or math.abs(handPos.Y) == math.huge or math.abs(handPos.Z) == math.huge then
 		return
 	end
 	-- Pass 156 measured the mesh: head at -X, butt at +X. The proof reads the head end at -X.
@@ -264,6 +403,11 @@ end
 local writerBound = false
 
 function PickaxeSwing.playR6(character, kind, onImpact)
+	-- Pass 26 round 6: a non-Instance character must not be walked for tools.
+	if typeof(character) ~= "Instance" then
+		print("[Swing] no character: swing refused")
+		return 0
+	end
 	-- Master's rule: a bare hand does nothing without a pickaxe in hand.
 	local tool = toolOf(character)
 	if not tool then
@@ -271,6 +415,15 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		return 0
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
+	-- Pass 56 round 16: a non-Instance Humanoid child must not be read for health in playR6.
+	if hum ~= nil and typeof(hum) ~= "Instance" then
+		hum = nil
+	end
+	-- Pass 23 round 7: a non-number raw Health must not reach the dead compare.
+	if hum and type(hum.Health) ~= "number" then
+		print("[Swing] no living Humanoid: no swing")
+		return 0
+	end
 	-- Pass 20 round 14: a non-number Health must not error at the dead compare; a bad body cannot swing.
 	local humHealth = hum and tonumber(hum.Health)
 	if hum and (not humHealth or humHealth ~= humHealth or not (humHealth > 0) or math.abs(humHealth) == math.huge) then
@@ -302,19 +455,52 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	if active[character] then
 		PickaxeSwing.release(character)
 	end
+	-- Shoulder rest blend: remember the pose the arm is in before the swing resets to the stock base.
+	local startC0 = if shoulder:IsA("Motor6D") then shoulder.C0 else nil
+	if anchors[character] == nil then
+		anchors[character] = canonicalShoulderC0()
+	end
 	if anchors[character] and shoulder:IsA("Motor6D") then
 		shoulder.C0 = anchors[character]
 	end
 	character:SetAttribute("HG_SwingDone", false)
 	local stage = 1
+	-- Pass 48 round 14: a malformed PATTERN_COUNT must not break the stage clamp.
+	if type(PickaxeClip.PATTERN_COUNT) ~= "number" or PickaxeClip.PATTERN_COUNT ~= PickaxeClip.PATTERN_COUNT or math.abs(PickaxeClip.PATTERN_COUNT) == math.huge or PickaxeClip.PATTERN_COUNT < 1 then
+		PickaxeClip.PATTERN_COUNT = 3
+	end
 	local requestedStage = character:GetAttribute("HG_ComboStage")
 	if type(requestedStage) == "number" and requestedStage >= 1 then
 		stage = math.clamp(math.floor(requestedStage), 1, PickaxeClip.PATTERN_COUNT)
 	end
+	-- Pass 21 round 6: an infinite combo stage must read as stage 1, not the last pattern swing.
+	if type(requestedStage) == "number" and math.abs(requestedStage) == math.huge then
+		stage = 1
+	end
+	-- Pass 22 round 4: a non-string kind must not reach the %s log format.
+	local swingKind = if type(kind) == "string" and kind ~= "" then kind else "swing"
 	local strike = PickaxeClip.strike(stage)
+	-- Pass 48 round 13: a missing strike row must refuse the swing before reading its fields.
+	if type(strike) ~= "table" then
+		print("[Swing] no strike row: swing refused")
+		return 0
+	end
+	-- Pass 54 round 12: malformed strike fields must not reach swing state attributes.
+	local strikeDefaults = { frames = 20, contactFrame = 7, contactTime = 7 / 30, followFrame = 12, followTime = 12 / 30, holdFrames = 20, totalFrames = 20 }
+	for field, fallback in pairs(strikeDefaults) do
+		if type(strike[field]) ~= "number" or strike[field] ~= strike[field] or math.abs(strike[field]) == math.huge or strike[field] < 0 then
+			strike[field] = fallback
+		end
+	end
+	if type(strike.name) ~= "string" then
+		strike.name = "swing"
+	end
+	if type(strike.id) ~= "number" then
+		strike.id = stage
+	end
 	local startedWall = workspace:GetServerTimeNow()
 	local state = {
-		kind = kind or "swing",
+		kind = swingKind,
 		elapsed = 0,
 		fired = false,
 		onImpact = onImpact,
@@ -332,6 +518,7 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		startedWall = startedWall,
 		shoulder = shoulder,
 		shoulderBaseC0 = if shoulder:IsA("Motor6D") then shoulder.C0 else nil,
+		startC0 = startC0,
 		visiblePose = CFrame.identity,
 		rootJoint = rootJoint,
 		rootBaseC0 = if rootJoint and rootJoint:IsA("Motor6D") then rootJoint.C0 else nil,
@@ -359,6 +546,13 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	character:SetAttribute("HG_SwingFrames", strike.frames)
 	character:SetAttribute("HG_SwingHoldFrames", strike.holdFrames)
 	character:SetAttribute("HG_SwingStageFrames", strike.totalFrames)
+	-- Pass 55 round 04: malformed pattern totals must not reach the character attributes.
+	if type(PickaxeClip.PATTERN_TOTAL_FRAMES) ~= "number" or PickaxeClip.PATTERN_TOTAL_FRAMES ~= PickaxeClip.PATTERN_TOTAL_FRAMES or math.abs(PickaxeClip.PATTERN_TOTAL_FRAMES) == math.huge then
+		PickaxeClip.PATTERN_TOTAL_FRAMES = 20
+	end
+	if type(PickaxeClip.PATTERN_TOTAL_SECONDS) ~= "number" or PickaxeClip.PATTERN_TOTAL_SECONDS ~= PickaxeClip.PATTERN_TOTAL_SECONDS or math.abs(PickaxeClip.PATTERN_TOTAL_SECONDS) == math.huge then
+		PickaxeClip.PATTERN_TOTAL_SECONDS = 20 / 30
+	end
 	character:SetAttribute("HG_ComboTotalFrames", PickaxeClip.PATTERN_TOTAL_FRAMES)
 	character:SetAttribute("HG_ComboTotalSeconds", PickaxeClip.PATTERN_TOTAL_SECONDS)
 	character:SetAttribute("HG_SwingStartWall", startedWall)
@@ -375,6 +569,10 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 				if live and live.Parent and current.shoulderBaseC0 and current.visiblePose then
 					local pivot = current.shoulderBaseC0.Position
 					live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0
+					if current.startC0 and current.elapsed < 0.1 then
+						local targetC0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0
+						live.C0 = current.startC0:Lerp(targetC0, math.clamp(current.elapsed / 0.1, 0, 1))
+					end
 					if current.measureContact then
 						current.measureContact = false
 						measure(who, current, "Contact")
@@ -441,6 +639,10 @@ RunService.PreSimulation:Connect(function(dt)
 			continue
 		end
 		-- Pass 8 round 5: a NaN or negative dt must not poison the swing clock.
+		-- Pass 35 round 20: a non-number, non-string dt must not be passed to tonumber.
+		if type(dt) ~= "number" and type(dt) ~= "string" then
+			dt = 0
+		end
 		local step = tonumber(dt)
 		if not step or step ~= step or step < 0 then
 			step = 0
@@ -456,6 +658,10 @@ RunService.PreSimulation:Connect(function(dt)
 		end
 		-- Pass 9 round 8: a lag frame that jumps more than one frame over contact shows the contact pose first.
 		local contactAt = state.contactTime or PickaxeClip.CONTACT_TIME
+		-- Pass 50 round 06: a malformed FPS must not break the lag-frame contact clamp.
+		if type(PickaxeClip.FPS) ~= "number" or PickaxeClip.FPS ~= PickaxeClip.FPS or PickaxeClip.FPS <= 0 or math.abs(PickaxeClip.FPS) == math.huge then
+			PickaxeClip.FPS = 30
+		end
 		if not state.fired and state.elapsed >= contactAt - PickaxeSwing.CLOCK_EPS
 			and state.elapsed - contactAt > 1 / PickaxeClip.FPS then
 			state.elapsed = contactAt
@@ -474,6 +680,10 @@ RunService.PreSimulation:Connect(function(dt)
 			fireImpact(character, state)
 			state.measureContact = true
 		end
+		-- Pass 50 round 07: a malformed LENGTH must not break the swing end check.
+		if type(PickaxeClip.LENGTH) ~= "number" or PickaxeClip.LENGTH ~= PickaxeClip.LENGTH or PickaxeClip.LENGTH <= 0 or math.abs(PickaxeClip.LENGTH) == math.huge then
+			PickaxeClip.LENGTH = 20 / 30
+		end
 		if state.elapsed >= PickaxeClip.LENGTH - PickaxeSwing.CLOCK_EPS then
 			character:SetAttribute("HG_SwingDone", state.fired)
 			PickaxeSwing.release(character)
@@ -482,6 +692,10 @@ RunService.PreSimulation:Connect(function(dt)
 end)
 
 function PickaxeSwing.stop(character)
+	-- Pass 30 round 03: a non-Instance character must not index the active table.
+	if typeof(character) ~= "Instance" then
+		return
+	end
 	if character then
 		PickaxeSwing.release(character)
 		active[character] = nil
@@ -489,6 +703,10 @@ function PickaxeSwing.stop(character)
 end
 
 function PickaxeSwing.length(_kind)
+	-- Pass 50 round 08: a malformed LENGTH must not be returned to timing callers.
+	if type(PickaxeClip.LENGTH) ~= "number" or PickaxeClip.LENGTH ~= PickaxeClip.LENGTH or PickaxeClip.LENGTH <= 0 or math.abs(PickaxeClip.LENGTH) == math.huge then
+		PickaxeClip.LENGTH = 20 / 30
+	end
 	return PickaxeClip.LENGTH
 end
 
@@ -505,6 +723,10 @@ local function forget(character)
 end
 
 local function watchCharacter(character)
+	-- Pass 28 round 13: a non-Instance character must not be read for a Humanoid.
+	if typeof(character) ~= "Instance" then
+		return
+	end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if humanoid then
 		humanoid.Died:Connect(function()
@@ -519,6 +741,10 @@ local function watchCharacter(character)
 end
 
 local function watchPlayer(player)
+	-- Pass 46 round 07: a non-Instance player must not connect CharacterAdded or read a Character.
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	player.CharacterAdded:Connect(function(character)
 		active[character] = nil
 		anchors[character] = nil
@@ -535,9 +761,12 @@ for _, player in ipairs(Players:GetPlayers()) do
 	watchPlayer(player)
 end
 Players.PlayerAdded:Connect(watchPlayer)
-Players.PlayerRemoving:Connect(function(leaving)
-	forget(leaving.Character)
-end)
+-- Pass 54 round 13: a minimal place may not expose PlayerRemoving.
+if Players.PlayerRemoving then
+	Players.PlayerRemoving:Connect(function(leaving)
+		forget(leaving.Character)
+	end)
+end
 
 -- PASS 337: BODY FACES THE AIM. The server accepts the blow along the camera aim vector
 -- (`facing = delta:Dot(aim) > 0.1`), but the R6 root keeps its old facing while standing, so
@@ -547,6 +776,10 @@ end)
 -- the existing `HG_Turn` AlignOrientation target too so MovePoseRunner does not pull it back.
 function PickaxeSwing.flatAimYaw(aim): number?
 	if type(aim) ~= "table" and typeof(aim) ~= "Vector3" then
+		return nil
+	end
+	-- Pass 30 round 01: non-number, non-string aim components must not be passed to tonumber.
+	if (type(aim.X) ~= "number" and type(aim.X) ~= "string") or (type(aim.Z) ~= "number" and type(aim.Z) ~= "string") then
 		return nil
 	end
 	-- Pass 8 round 9: NaN components are numbers; reject them before Unit makes a NaN yaw.
@@ -568,11 +801,19 @@ function PickaxeSwing.flatAimYaw(aim): number?
 end
 
 function PickaxeSwing.faceAim(character, aim): boolean
+	-- Pass 26 round 8: a non-Instance character must not be read for its parent.
+	if typeof(character) ~= "Instance" then
+		return false
+	end
 	-- Pass 8 round 10: a removed, dead or ragdolled body must not be turned on a click.
 	if not character or not character.Parent or not aim then
 		return false
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
+	-- Pass 56 round 15: a non-Instance Humanoid child must not be read for health in faceAim.
+	if hum ~= nil and typeof(hum) ~= "Instance" then
+		hum = nil
+	end
 	-- Pass 10 round 2: a character with no Humanoid is not a body to turn on a click.
 	if not hum then
 		return false
@@ -580,11 +821,28 @@ function PickaxeSwing.faceAim(character, aim): boolean
 	if hum and type(hum.Health) == "number" and not (hum.Health > 0) then
 		return false
 	end
+	-- Pass 21 round 4: an infinite Health body is not a living body to turn on a click.
+	if hum and type(hum.Health) == "number" and math.abs(hum.Health) == math.huge then
+		return false
+	end
+	-- Pass 25 round 19: a non-number Health body is not a living body to turn on a click.
+	if hum and type(hum.Health) ~= "number" then
+		return false
+	end
 	if hum and (hum.Sit == true or hum.PlatformStand == true) then
 		return false
 	end
 	local root = character:FindFirstChild("HumanoidRootPart")
+	-- Pass 55 round 02: a non-Instance HumanoidRootPart child must not call :IsA.
+	if root ~= nil and typeof(root) ~= "Instance" then
+		root = nil
+	end
 	if not root or not root:IsA("BasePart") then
+		return false
+	end
+	-- Pass 21 round 5: a non-finite root position must not be written into a NaN CFrame.
+	local pos = root.Position
+	if pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
 		return false
 	end
 	local deg = PickaxeSwing.flatAimYaw(aim)
@@ -593,10 +851,14 @@ function PickaxeSwing.faceAim(character, aim): boolean
 	end
 	local rad = math.rad(deg)
 	local align = root:FindFirstChild("HG_Turn")
+	-- Pass 54 round 11: a non-Instance HG_Turn child must not call :IsA.
+	if align ~= nil and typeof(align) ~= "Instance" then
+		align = nil
+	end
 	if align and align:IsA("AlignOrientation") then
 		align.CFrame = CFrame.Angles(0, rad, 0)
 	end
-	root.CFrame = CFrame.new(root.Position) * CFrame.Angles(0, rad, 0)
+	root.CFrame = CFrame.new(pos) * CFrame.Angles(0, rad, 0)
 	character:SetAttribute("HG_SwingFaceYaw", deg)
 	return true
 end

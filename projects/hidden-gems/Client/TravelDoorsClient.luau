@@ -100,6 +100,9 @@ end
 
 local function selectPrompt(prompt)
 	finishPrompt()
+	if prompt ~= nil and typeof(prompt) ~= "Instance" then
+		prompt = nil
+	end
 	selectedPrompt = prompt
 	refreshPrompt()
 end
@@ -124,7 +127,7 @@ local function bindCamera()
 		cameraConn = nil
 	end
 	boundCamera = camera
-	if camera then
+	if camera and camera.GetPropertyChangedSignal then
 		cameraConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(layout)
 	end
 	layout()
@@ -178,6 +181,7 @@ end)
 UserInputService.WindowFocusReleased:Connect(finishPrompt)
 
 local function showLine(text: string)
+	local shown = if type(text) == "string" then text else FALLBACK
 	local old = playerGui:FindFirstChild("HG_TravelLine")
 	if old then
 		old:Destroy() -- this is our own label from a moment ago, not world content
@@ -202,7 +206,7 @@ local function showLine(text: string)
 	label.TextXAlignment = Enum.TextXAlignment.Center
 	label.TextYAlignment = Enum.TextYAlignment.Center
 	label.TextColor3 = Color3.fromRGB(240, 226, 200)
-	label.Text = text
+	label.Text = shown
 	label.Parent = gui
 	currentLine = label
 	local corner = Instance.new("UICorner")

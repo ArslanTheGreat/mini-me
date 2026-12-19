@@ -62,22 +62,31 @@ local NATURE = {
 local stats = { painted = 0, matched = 0, neon = 0, batches = {}, added = 0, root = nil }
 -- ------------------------------------------------------------------ helpers
 local function hashOf(p)
+	if typeof(p) ~= "Vector3" then
+		return 0
+	end
 	return math.floor(math.abs(p.X) * 0.37 + math.abs(p.Z) * 0.61 + math.abs(p.Y) * 1.3) % 10
 end
 
 local function luma(c)
+	if typeof(c) ~= "Color3" then
+		return 0
+	end
 	return 0.2126 * c.R + 0.7152 * c.G + 0.0722 * c.B
 end
 
 -- Built work: the same family as the look pass, so the new paint matches the town.
 local function classifyBuilt(p)
+	if typeof(p) ~= "Instance" or not p:IsA("BasePart") then
+		return P.stoneGrey, M.Slate
+	end
 	local n = string.lower(p.Name)
 	local size = p.Size
 	local flat = size.Y <= 1.6 and (size.X * size.Z) >= 40
 	local tall = size.Y >= size.X * 1.4 and size.Y >= size.Z * 1.4
 
 	if string.find(n, "window") or string.find(n, "pane") or string.find(n, "glass") then
-		return Color3.fromRGB(132, 168, 156), M.Glass
+		return Color3.fromRGB(112, 142, 132), M.Glass
 	end
 	if flat or string.find(n, "floor") or string.find(n, "street") or string.find(n, "ground")
 		or string.find(n, "plaza") or string.find(n, "path") or string.find(n, "ledge")
@@ -152,6 +161,9 @@ end
 
 -- Nature: moss, timber greens, warm stone, muted water. Never a pale sheet.
 local function classifyNature(p)
+	if typeof(p) ~= "Instance" or not p:IsA("BasePart") then
+		return P.moss, M.LeafyGrass
+	end
 	local n = string.lower(p.Name)
 	if string.find(n, "water") or string.find(n, "fall") or string.find(n, "stream")
 		or string.find(n, "pool") or string.find(n, "spray") or string.find(n, "mist") then
@@ -187,6 +199,9 @@ end
 
 -- The dark three: keep the gloom. Nothing here goes above a third of full brightness.
 local function classifyDark(p)
+	if typeof(p) ~= "Instance" or not p:IsA("BasePart") then
+		return P.shadow, M.Slate
+	end
 	local n = string.lower(p.Name)
 	if string.find(n, "water") or string.find(n, "pool") then
 		return Color3.fromRGB(46, 62, 62), M.Glass
@@ -213,6 +228,9 @@ local function classifyDark(p)
 end
 
 local function classify(p, mode)
+	if typeof(p) ~= "Instance" or not p:IsA("BasePart") then
+		return P.stoneGrey, M.Slate
+	end
 	if mode == "dark" then
 		return classifyDark(p)
 	elseif mode == "nature" then
@@ -225,9 +243,12 @@ end
 local PALETTE_LIST = {
 	P.timberDark, P.timberMid, P.plaster, P.stoneGrey, P.stoneWarm, P.rust, P.brass,
 	P.copper, P.moss, P.mossDeep, P.mossPale, P.flame, P.glass, P.shadow, P.shadowSoft,
-	P.water, Color3.fromRGB(132, 168, 156),
+	P.water, Color3.fromRGB(112, 142, 132),
 }
 local function inCharacter(d)
+	if typeof(d) ~= "Instance" then
+		return false
+	end
 	local model = d:FindFirstAncestorOfClass("Model")
 	while model do
 		if model:FindFirstChildOfClass("Humanoid") then
@@ -239,6 +260,9 @@ local function inCharacter(d)
 end
 
 local function modeOfAncestors(d)
+	if typeof(d) ~= "Instance" then
+		return "built"
+	end
 	local a = d
 	while a do
 		if a.Name and DARK[a.Name] then
@@ -253,7 +277,7 @@ local function modeOfAncestors(d)
 end
 
 local function isPlain(d)
-	if d:IsA("Terrain") then
+	if typeof(d) ~= "Instance" or not d:IsA("BasePart") or d:IsA("Terrain") then
 		return false
 	end
 	if d.Material == M.Neon then
@@ -269,6 +293,9 @@ local function isPlain(d)
 end
 
 local function modeFor(name)
+	if type(name) ~= "string" then
+		return "built"
+	end
 	if DARK[name] then
 		return "dark"
 	elseif NATURE[name] then
@@ -278,6 +305,9 @@ local function modeFor(name)
 end
 
 local function paintGroup(group, mode, tag)
+	if typeof(group) ~= "Instance" then
+		return 0, 0, 0, {}
+	end
 	local painted, matched, neon = 0, 0, 0
 	local plainNames = {}
 	for _, d in ipairs(group:GetDescendants()) do
@@ -310,6 +340,9 @@ local function paintGroup(group, mode, tag)
 end
 
 local function runBatch(index, names)
+	if type(names) ~= "table" then
+		return 0
+	end
 	local painted, matched, neon, found, missing = 0, 0, 0, 0, {}
 	for _, name in ipairs(names) do
 		local group = workspace:FindFirstChild(name, true)
@@ -382,8 +415,13 @@ function Paint.sweep()
 	return painted
 end
 
+local started = false
+
 function Paint.start()
-	if workspace:GetAttribute("HG_PaintOff") then
+	if started then
+		return
+	end
+	if workspace:GetAttribute("HG_PaintOff") == true then
 		print("[Paint] HG_PaintOff is set: nothing painted")
 		return
 	end
@@ -397,6 +435,7 @@ function Paint.start()
 	local plain = Paint.audit()
 	print(string.format("[Paint] total painted %d, matched %d, Neon kept %d, plain left %d",
 		stats.painted, stats.matched, stats.neon, plain))
+	started = true
 end
 
 return Paint

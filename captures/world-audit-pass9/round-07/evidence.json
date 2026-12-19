@@ -1,0 +1,10 @@
+{
+ "pass": 9,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "8a91cb22",
+ "test": "scripts/test/test_world_pass9_round07.py",
+ "fix": {
+  "GemkinPanel.luau": "openPanel now uses answer.line only when it is a string, otherwise the Gemkin count fallback, in BETA and the map copy."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 15,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "ca44a866",
+ "test": "scripts/test/test_world_pass15_round18.py",
+ "fix": {
+  "GearPanel.screenWidth camera.ViewportSize type": "screenWidth indexed camera.ViewportSize.X with no Vector2 check, so a camera object with a missing or malformed ViewportSize errored panel layout at load.; screenWidth now requires camera and a Vector2 ViewportSize before reading X"
+ }
+}

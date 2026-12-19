@@ -59,8 +59,8 @@ Cavern.TIERS = {
 		pick = 1,
 		regrow = 45,
 		seamColor = Color3.fromRGB(170, 182, 188),
-		glowRange = 20,
-		glowBrightness = 1.1,
+		glowRange = 16,
+		glowBrightness = 0.9, -- brightness pass 1: was 1.1 at range 20
 		fillBrightness = 0.70,
 		gradeBand = { 1, 2 },
 	},
@@ -78,14 +78,17 @@ Cavern.TIERS = {
 		pocketSeams = 6,
 		lanterns = false,
 		kind = "seam",
-		pick = 1,
+		pick = 2,
 		regrow = 75,
-		seamColor = Color3.fromRGB(138, 206, 120),
-		glowRange = 22,
+		-- Brightness pass 2: the green seam colour (138, 206, 120) tinted every dark-tier wall green.
+		-- A soft sage-grey keeps the seams readable and lets the walls read neutral dark.
+		seamColor = Color3.fromRGB(168, 178, 172),
+		glowRange = 14,
 		-- Pass 139: one lamp rule for the whole cluster. All sixteen dark seams take this one value; a lamp
-		-- higher than the vault's blew the wall out instead of showing the cut face. 1.5 at range 22 reads
-		-- the seam without turning the tunnel white.
-		glowBrightness = 1.5,
+		-- higher than the vault's blew the wall out instead of showing the cut face.
+		-- Brightness pass 1: 1.5 at range 22 still washed the dark tier walls green-white, so the dark tier
+		-- lamp is now 0.8 at range 14; the seam crystal itself stays bright.
+		glowBrightness = 0.8,
 		fillBrightness = 0.65, -- pass 139: was 0.50, and the tunnel floor did not read between the lamps
 		gradeBand = { 2, 4 },
 	},
@@ -103,11 +106,11 @@ Cavern.TIERS = {
 		pocketSeams = 8,
 		lanterns = true,
 		kind = "tier2",
-		pick = 1,
+		pick = 3,
 		regrow = 60,
 		seamColor = Color3.fromRGB(176, 132, 242),
-		glowRange = 22,
-		glowBrightness = 1.5,
+		glowRange = 16,
+		glowBrightness = 1.0, -- brightness pass 1: was 1.5 at range 22
 		fillBrightness = 0.50,
 		gradeBand = { 3, 5 },
 	},
@@ -397,8 +400,8 @@ end
 local function lantern(parent: Instance, cf: CFrame)
 	local bulb = part(parent, "Lantern", Vector3.new(0.8, 1.2, 0.8), cf, Color3.fromRGB(195, 146, 82), Enum.Material.Glass, { Transparency = 0.15, CanCollide = false, CanQuery = false, CanTouch = false })
 	local light = Instance.new("PointLight")
-	light.Range = 22
-	light.Brightness = 1.0
+	light.Range = 18 -- brightness pass 1: was 22
+	light.Brightness = 0.8 -- brightness pass 1: was 1.0
 	light.Color = Color3.fromRGB(195, 150, 100)
 	light.Shadows = false
 	light.Parent = bulb
@@ -620,8 +623,8 @@ local function buildMouth(parent: Instance, ledgeY: number, floorY: number)
 	-- opening, two banner poles, and an outline that survives the dusk light.
 	local crest = part(mouth, "Crest", Vector3.new(8.6, 2.4, 0.6), CFrame.new(x, base + 13.4, z - 1.5), Color3.fromRGB(185, 148, 84), Enum.Material.Glass)
 	local crestLight = Instance.new("PointLight")
-	crestLight.Range = 28
-	crestLight.Brightness = 1.15
+	crestLight.Range = 24 -- brightness pass 1: was 40
+	crestLight.Brightness = 0.8 -- brightness pass 1: was 1.2
 	crestLight.Color = Color3.fromRGB(185, 148, 90)
 	crestLight.Shadows = false
 	crestLight.Parent = crest
@@ -629,6 +632,25 @@ local function buildMouth(parent: Instance, ledgeY: number, floorY: number)
 		part(mouth, "Banner pole", Vector3.new(0.6, 18, 0.6), CFrame.new(x + side * 8.4, base + 9, z - 1.8), WOOD, Enum.Material.Wood)
 		part(mouth, "Banner cloth", Vector3.new(4.6, 9, 0.25), CFrame.new(x + side * 6, base + 12.6, z - 1.8), Color3.fromRGB(150, 44, 38), Enum.Material.Fabric)
 	end
+	-- Walk-around pass: a ground sign at the mouth. The only MINE text used to be the high beam
+	-- cap billboard 160 studs up, so nobody saw a sign at the opening.
+	local sign = part(mouth, "Mine sign", Vector3.new(5.2, 2.2, 0.3), CFrame.new(x, base + 7.0, z - 2.2), Color3.fromRGB(58, 44, 34), Enum.Material.WoodPlanks, { CanCollide = false })
+	local signGui = Instance.new("SurfaceGui")
+	signGui.Face = Enum.NormalId.Front
+	signGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	signGui.PixelsPerStud = 40
+	signGui.MaxDistance = 140
+	signGui.Parent = sign
+	local signText = Instance.new("TextLabel")
+	signText.BackgroundTransparency = 1
+	signText.Size = UDim2.fromScale(1, 1)
+	signText.Font = Enum.Font.GothamBlack
+	signText.TextScaled = true
+	signText.TextColor3 = Color3.fromRGB(236, 220, 188)
+	signText.TextStrokeTransparency = 0.4
+	signText.Text = "MINE"
+	signText.Parent = signGui
+
 	local mouthRim = Instance.new("Highlight")
 	mouthRim.Name = "Rim"
 	mouthRim.FillColor = Color3.fromRGB(255, 190, 120)
@@ -866,10 +888,23 @@ local function walkway(parent: Instance, x: number, zA: number, zB: number, y: n
 		part(parent, "Walkway plank", Vector3.new(width, 0.18, 2.7), CFrame.new(x, y + 0.05, z), PLANK, Enum.Material.WoodPlanks)
 	end
 	for _, side in ipairs({ -1, 1 }) do
-		part(parent, "Walkway rail", Vector3.new(0.4, 0.4, run), CFrame.new(x + side * (width / 2 - 0.3), y + 3.6, zc), WOOD, Enum.Material.Wood)
+		local railX = x + side * (width / 2 - 0.3)
+		if side == -1 then
+			-- Walk-around pass: the west rail ran unbroken zA..zB and blocked the trail onto the deck
+			-- at z 866. Leave a 4-stud opening on the west side so the trail joins the walkway.
+			local gap = 4
+			local half = (run - gap) / 2
+			part(parent, "Walkway rail", Vector3.new(0.4, 0.4, half), CFrame.new(railX, y + 3.6, zA + half / 2), WOOD, Enum.Material.Wood)
+			part(parent, "Walkway rail", Vector3.new(0.4, 0.4, half), CFrame.new(railX, y + 3.6, zB - half / 2), WOOD, Enum.Material.Wood)
+		else
+			part(parent, "Walkway rail", Vector3.new(0.4, 0.4, run), CFrame.new(railX, y + 3.6, zc), WOOD, Enum.Material.Wood)
+		end
 		for i = 0, math.floor(run / 4) do
 			local z = zA + i * 4
-			part(parent, "Walkway post", Vector3.new(0.5, 3.8, 0.5), CFrame.new(x + side * (width / 2 - 0.3), y + 1.9, z), WOOD, Enum.Material.Wood)
+			local inGap = side == -1 and z > zc - 2 and z < zc + 2
+			if not inGap then
+				part(parent, "Walkway post", Vector3.new(0.5, 3.8, 0.5), CFrame.new(railX, y + 1.9, z), WOOD, Enum.Material.Wood)
+			end
 		end
 		-- beams under the deck, because the deck hangs past the rim
 		part(parent, "Walkway beam", Vector3.new(0.6, 0.8, run), CFrame.new(x + side * (width / 2 - 1.2), y - 1, zc), WOOD, Enum.Material.Wood)
@@ -889,7 +924,7 @@ function Cavern.lightSeams(holder: Instance?): (number, number)
 	byTier.village = Cavern.TIERS[1]
 	local list = {}
 	for _, parent in ipairs({ root, workspace:FindFirstChild("BETA_Nodes") }) do
-		if parent then
+		if typeof(parent) == "Instance" then
 			for _, d in ipairs(parent:GetDescendants()) do
 				if d:IsA("Model") and d:GetAttribute("Cavern") then
 					table.insert(list, d)
@@ -906,6 +941,13 @@ function Cavern.lightSeams(holder: Instance?): (number, number)
 			if d:IsA("PointLight") and d ~= lamp and d.Enabled then
 				d.Enabled = false
 				extras += 1
+			end
+		end
+		-- Brightness pass 3: the seam crystal body itself is recoloured with its tier (the dark tier
+		-- crystal was baked green 138,206,120 in the saved place while the lamp was already sage).
+		for _, d in ipairs(m:GetDescendants()) do
+			if d:IsA("BasePart") and (d.Name == "Core" or d.Name == "Crack glow" or string.sub(d.Name, 1, 5) == "Shard") then
+				d.Color = tier.seamColor
 			end
 		end
 		if lamp and lamp:IsA("PointLight") then
@@ -1035,8 +1077,8 @@ function Cavern.start()
 	-- and a walk north stopped on it at z 872.77 (measured pass 132). Now 10.50..11.90, 7.50 of headroom.
 	local mouthLamp = part(mouthModel, "Mouth lamp", Vector3.new(1.4, 1.4, 1.4), CFrame.new(Cavern.ENTRY.X, mouthY + 8.2, Cavern.ENTRY.Z + 3.5), Color3.fromRGB(185, 146, 96), Enum.Material.Glass)
 	local ml = Instance.new("PointLight")
-	ml.Range = 28
-	ml.Brightness = 1.1
+	ml.Range = 24 -- brightness pass 1: was 34
+	ml.Brightness = 0.8 -- brightness pass 1: was 1.1
 	ml.Color = Color3.fromRGB(185, 146, 96)
 	ml.Shadows = false
 	ml.Parent = mouthLamp
@@ -1291,9 +1333,10 @@ function Cavern.start()
 		local townSpawn = workspace:FindFirstChild("HG_Wellmouth_G0")
 		local props = townSpawn and townSpawn:FindFirstChild("HG_Wellmouth_G9_Props")
 		local sp = props and props:FindFirstChild("HG_Spawn")
-		local spawnX = if sp then (sp :: BasePart).Position.X else 4000
-		local sy = if sp then (sp :: BasePart).Position.Y else 0
-		local sz = if sp then (sp :: BasePart).Position.Z else 812
+		local spawn = if sp and sp:IsA("BasePart") then sp else nil
+		local spawnX = if spawn then spawn.Position.X else 4000
+		local sy = if spawn then spawn.Position.Y else 0
+		local sz = if spawn then spawn.Position.Z else 812
 		local board = part(beacon, "Quest marker", Vector3.new(11, 4.4, 0.4), CFrame.new(spawnX, sy + 9.5, sz - 4), Color3.fromRGB(160, 152, 136), Enum.Material.SmoothPlastic, { CanCollide = false })
 		for _, face in ipairs({ Enum.NormalId.Back, Enum.NormalId.Front }) do
 			local gui = Instance.new("SurfaceGui")
@@ -1473,6 +1516,12 @@ function Cavern.start()
 		local TravelDoors = require(script.Parent:WaitForChild("TravelDoors"))
 		TravelDoors.start()
 	end)
+	-- walk-around pass 3: Ring Gate of the Deep prompts (surface <-> Gloaming Reach).
+	task.wait()
+	pcall(function()
+		local DeepGates = require(script.Parent:WaitForChild("DeepGates"))
+		DeepGates.start()
+	end)
 	-- pass 59: the gem girls are cards now.
 	task.wait()
 	pcall(function()
@@ -1587,6 +1636,9 @@ end
 
 -- Widen the pocket: lift the wall and brighten its seams for everyone.
 function Cavern.open_pocket(holder: Instance, tierId: string): boolean
+	if typeof(holder) ~= "Instance" or type(tierId) ~= "string" then
+		return false
+	end
 	local tierModel = holder:FindFirstChild("Tier_" .. tierId)
 	local room = tierModel and tierModel:FindFirstChild("Pocket_" .. tierId)
 	if not room or room:GetAttribute("PocketClosed") == false then
@@ -1649,6 +1701,9 @@ end
 
 -- Put every seam back. Returns how many seam models were restored.
 function Cavern.reset(holder: Instance): number
+	if typeof(holder) ~= "Instance" then
+		return 0
+	end
 	local restored = 0
 	local folder = workspace:FindFirstChild("BETA_Nodes")
 	local list: { Instance } = {}

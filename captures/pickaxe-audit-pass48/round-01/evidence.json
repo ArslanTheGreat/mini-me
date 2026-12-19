@@ -1,0 +1,21 @@
+{
+  "pass": 48,
+  "round": 1,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeHit.inRange refuses a malformed REACH constant",
+  "fault": "PickaxeHit.inRange assigned PickaxeHit.REACH to maxReach without checking it was a positive finite number, so a malformed constant could error the range compare.",
+  "fix": "inRange now resets a non-number, NaN, infinite or non-positive REACH to 13 before the reach fallback.",
+  "new_vs_earlier_passes": "Fresh pass 48 guard; pass 7 round 3 guarded the reach argument and pass 10 round 18 the selected reach, but the REACH constant itself had no guard.",
+  "pass_note": "Pass 48 was free on newest main at 0dff0740a; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass48_round01.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass48_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1305 tests in 0.779s OK (skipped=211)",
+  "stale_pins": "28 tests OK",
+  "commit": "7b7ae6581",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

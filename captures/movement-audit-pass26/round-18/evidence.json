@@ -1,0 +1,10 @@
+{
+ "pass": 26,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "2c611b78",
+ "test": "scripts/test/test_movement_pass26_round18.py",
+ "fix": {
+  "MovePoseRunner.stepLiftTarget": "MovePoseRunner.stepLiftTarget sanitizes a non-number, NaN or infinite move X or Z to 0 and returns 0 lift when the flat length is not finite."
+ }
+}

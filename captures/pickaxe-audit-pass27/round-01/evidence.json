@@ -1,0 +1,17 @@
+{
+  "pass": 26,
+  "round": 1,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeCarry.returnBlendFor refuses a non-table RETURN_BLEND_STAGE",
+  "fault": "Fault: PickaxeCarry.returnBlendFor indexed a non-table RETURN_BLEND_STAGE and errored before its fallback. Fix: returnBlendFor resets a non-table RETURN_BLEND_STAGE to an empty table before the stage lookup.",
+  "fix": "returnBlendFor resets a non-table RETURN_BLEND_STAGE to an empty table before the stage lookup.",
+  "test": "scripts/test/test_pickaxe_pass27_round01.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "20 pass 27 tests OK; focused pickaxe suite 904 tests with 7 pre-existing failures (pass23 rounds 16-17 stale pins and pass335 rounds 7, 8, 9, 10, 11)",
+  "commit": "db7a169f",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

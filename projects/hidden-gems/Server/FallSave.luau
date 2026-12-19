@@ -48,6 +48,9 @@ overlapParams.FilterType = Enum.RaycastFilterType.Exclude
 overlapParams.RespectCanCollide = true
 
 local function hasGround(cf: CFrame, character): boolean
+	if typeof(cf) ~= "CFrame" or typeof(character) ~= "Instance" then
+		return false
+	end
 	overlapParams.FilterDescendantsInstances = { character }
 	-- Pass 18 round 11: check only the floor band under the feet, not rock overhead or deep void.
 	local parts = workspace:GetPartBoundsInBox(CFrame.new(cf.Position.X, cf.Position.Y - 3, cf.Position.Z),
@@ -56,6 +59,9 @@ local function hasGround(cf: CFrame, character): boolean
 end
 
 local function nearestSafeGround(pos: Vector3, character): CFrame?
+	if typeof(pos) ~= "Vector3" or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge or typeof(character) ~= "Instance" then
+		return nil
+	end
 	local best, bestD = nil, 1e9
 	for _, spot in ipairs(SPOTS) do
 		local cf = CFrame.new(spot[2] + Vector3.new(0, 3.2, 0))
@@ -70,6 +76,9 @@ local function nearestSafeGround(pos: Vector3, character): CFrame?
 end
 
 local function spotName(pos: Vector3): string
+	if typeof(pos) ~= "Vector3" or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
+		return "unnamed ground"
+	end
 	local best, bestDistance = "unnamed ground", 1e9
 	for _, spot in ipairs(SPOTS) do
 		local d = (pos - spot[2]).Magnitude
@@ -95,6 +104,9 @@ end
 local rigPoint = Vector3.new(6000, 400, 6000)
 
 local function rescue(player, root, rec, character)
+	if typeof(player) ~= "Instance" or typeof(root) ~= "Instance" or type(rec) ~= "table" or typeof(rec.cf) ~= "CFrame" or typeof(character) ~= "Instance" then
+		return nil
+	end
 	local drop = rec.cf.Position.Y - root.Position.Y
 	-- Pass 96: the ground we return him to must really be ground. Last pass the save put him on a ledge that
 	-- dropped him again. Check with an overlap column, then take the next named ground if it fails.
@@ -138,6 +150,9 @@ local function rescue(player, root, rec, character)
 end
 
 local function finitePosition(v: Vector3): boolean
+	if typeof(v) ~= "Vector3" then
+		return false
+	end
 	return v.X == v.X and v.Y == v.Y and v.Z == v.Z
 		and v.X ~= math.huge and v.X ~= -math.huge
 		and v.Y ~= math.huge and v.Y ~= -math.huge
@@ -158,7 +173,7 @@ local function step()
 		local ch = player.Character
 		local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 		local root = ch and ch:FindFirstChild("HumanoidRootPart")
-		if root and hum and hum.Health > 0 then
+		if root and root:IsA("BasePart") and hum and hum.Health > 0 then
 			local rec = last[player]
 			if not finitePosition(root.Position) then
 				last[player] = nil
@@ -178,7 +193,7 @@ local function step()
 				-- That is a door, not a fall: forget the old ground so the rescue does not pull him back.
 				local gateAt = player:GetAttribute("HG_DeepGateAt")
 				-- Pass 20 round 7: an infinite gate time is not a fresh gate; only a finite recent time is.
-				local byGate = type(gateAt) == "number" and gateAt == gateAt and gateAt ~= math.huge and gateAt ~= -math.huge and (now - gateAt) < 2
+				local byGate = type(gateAt) == "number" and gateAt == gateAt and gateAt ~= math.huge and gateAt ~= -math.huge and gateAt <= now and (now - gateAt) < 2
 				local byJump = jump > 45
 				if byGate or byJump or (moved > 60 and root.Position.Y > rec.cf.Position.Y - DROP) then
 					local how = if byGate then "deep gate" elseif byJump then "teleport" else "move"

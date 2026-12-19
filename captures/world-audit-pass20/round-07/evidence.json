@@ -1,0 +1,10 @@
+{
+ "pass": 20,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "7eed7c328",
+ "test": "scripts/test/test_world_pass20_round07.py",
+ "fix": {
+  "Clutter.crates Ran the loop and the angle math for any cf, s and n, so bad values errored the crate build.": "Clutter.crates Returns unless cf is a CFrame and s and n are finite numbers."
+ }
+}

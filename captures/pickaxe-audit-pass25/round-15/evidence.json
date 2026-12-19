@@ -1,0 +1,17 @@
+{
+  "pass": 25,
+  "round": 15,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife Swing listener requires a BasePart hand part",
+  "fault": "Fault: MineLife Swing listener cast a non-BasePart arm or root for its echo spot.",
+  "fix": "the listener clears a non-BasePart hand part before reading Position.",
+  "test": "scripts/test/test_pickaxe_pass25_round15.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 864 tests in 0.389s ... OK (skipped=223)",
+  "commit": "8587a0d3",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

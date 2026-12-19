@@ -103,10 +103,11 @@ local function placeButton()
 	local size = snipe.AbsoluteSize
 	local vp = HudLayout.viewport(size.X, size.Y)
 	local bar = HudLayout.bottomBar(vp)
+	local gp = HudLayout.guidePanel(vp)
 	local y = bar.row.y - HudLayout.TALK_GAP - HudLayout.TALK_H - HudLayout.TALK_GAP - TOUCH
 	-- a short landscape window drops the guide card into that band; the button then stands above the card
-	if HudLayout.crosses(HudLayout.rect(HudLayout.MARGIN, y, 128, TOUCH), HudLayout.guideRect()) then
-		y = HudLayout.guideRect().y - HudLayout.TALK_GAP - TOUCH
+	if HudLayout.crosses(HudLayout.rect(HudLayout.MARGIN, y, 128, TOUCH), gp) then
+		y = gp.y - HudLayout.TALK_GAP - TOUCH
 	end
 	button.Position = UDim2.fromOffset(HudLayout.MARGIN, math.max(HudLayout.MARGIN, y))
 end
@@ -158,8 +159,10 @@ local focus = nil
 
 local function fitPanel()
 	local camera = workspace.CurrentCamera
+	local vw = finiteNumber(camera and camera.ViewportSize.X, 320)
 	local vh = finiteNumber(camera and camera.ViewportSize.Y, 720)
-	panel.Size = UDim2.fromOffset(PANEL_W, math.min(PANEL_H, math.max(220, vh - 16)))
+	local width = math.min(PANEL_W, math.max(240, vw - 24))
+	panel.Size = UDim2.fromOffset(width, math.min(PANEL_H, math.max(220, vh - 16)))
 end
 
 -- At boot the shop publishes its remotes a moment after the player arrives, so the screen waits for
@@ -300,7 +303,7 @@ local function openPanel(id)
 		return
 	end
 	draw(answer)
-	note.Text = answer.line or string.format("%d Gemkin in your bag", #gemkinRows(answer))
+	note.Text = type(answer.line) == "string" and answer.line or string.format("%d Gemkin in your bag", #gemkinRows(answer))
 end
 
 close.Activated:Connect(closePanel)
@@ -315,21 +318,26 @@ end)
 _G.HG_openGemkin = openPanel
 _G.HG_closeGemkin = closePanel
 
+placeButton()
+snipe:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeButton)
+task.defer(function()
+	task.wait(1)
+	placeButton()
+end)
 local boundCamera = nil
 local hasBound = false
 local viewportConnection = nil
-
 local function bindCamera()
 	local camera = workspace.CurrentCamera
 	if hasBound and camera == boundCamera then
 		return
 	end
 	hasBound = true
-	boundCamera = camera
 	if viewportConnection then
 		viewportConnection:Disconnect()
 		viewportConnection = nil
 	end
+	boundCamera = camera
 	if camera then
 		viewportConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
 			placeButton()
@@ -343,13 +351,6 @@ local function bindCamera()
 		fitPanel()
 	end
 end
-
-placeButton()
-snipe:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeButton)
-task.defer(function()
-	task.wait(1)
-	placeButton()
-end)
 workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
 bindCamera()
 print("[Gemkin] button ready above the bottom row, panel hidden")

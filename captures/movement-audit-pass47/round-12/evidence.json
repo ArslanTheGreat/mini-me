@@ -1,0 +1,10 @@
+{
+ "pass": 47,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "1ab8a19f4",
+ "test": "scripts/test/test_movement_pass47_round12.py",
+ "fix": {
+  "PlayerMoves.probeVault": "PlayerMoves.probeVault guards hum, root and character as Instances, then reads root.Position; a Folder root errors before returning no obstacle. PlayerMoves.probeVault now returns nil when root is not a BasePart before reading root.Position."
+ }
+}

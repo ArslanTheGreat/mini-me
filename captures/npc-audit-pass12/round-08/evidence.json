@@ -1,0 +1,18 @@
+{
+  "pass": 12,
+  "round": 8,
+  "title": "NpcTalk.start disconnects the old server remote listener",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "aabd262c",
+  "test_file": "scripts/test/test_npc_pass12_round08.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "scripts/test/test_npc_pass12_round08.py",
+    "projects/hidden-gems-beta/src/server/NpcTalk.luau",
+    "projects/hidden-gems/Server/NpcTalk.luau"
+  ]
+}

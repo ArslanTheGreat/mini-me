@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_round11_guard (scripts.test.test_npc_pass26_round11.NpcPass26Round11.test_round11_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass26-wt\scripts\test\test_npc_pass26_round11.py", line 18, in test_round11_guard
+    self.assertIn('local okFindHumanoid, humanoid = pcall(function() local humanoid = model:FindFirstChildOfClass("Humanoid") return humanoid end)', flat, path)
+AssertionError: 'local okFindHumanoid, humanoid = pcall(function() local humanoid = model:FindFirstChildOfClass("Humanoid") return humanoid end)' not found in 'function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): any local okModel, isModel = pcall(function() return model:IsA("Model") end) if not okModel or not isModel then return nil end if type(waypoints) ~= "table" or #waypoints < 2 then return nil end for _, wp in ipairs(waypoints) do if not waypointOk(wp) then return nil end end local MIN_SEGMENT = 0.5 local first, second = waypoints[1], waypoints[2] local firstGap = (second - first).Magnitude if not finite(firstGap) or (second - first).Magnitude < MIN_SEGMENT then warn("[People] walkLoop refused identical first two waypoints") return nil end for index = 1, #waypoints do local a = waypoints[index] local b = waypoints[index % #waypoints + 1] local span = (b - a).Magnitude if not finite(span) or (b - a).Magnitude < MIN_SEGMENT then warn("[People] walkLoop refused a zero-length waypoint segment") return nil end end local path = {} for index = 1, #waypoints do local wp = waypoints[index] path[index] = Vector3.new(wp.X, wp.Y, wp.Z) end waypoints = path local humanoid = model:FindFirstChildOfClass("Humanoid") local root = model:FindFirstChild("HumanoidRootPart") local okRoot, isRoot = pcall(function() return root:IsA("BasePart") end) if not humanoid or not root or not okRoot or not isRoot then return nil end local walkSpeed = safeWalkSpeed(tonumber(speed)) pcall(function() root.Anchored = false end) for _, d in ipairs(model:GetDescendants()) do local okPart, isPart = pcall(function() return d:IsA("BasePart") end) if okPart and isPart then pcall(function() d.CanCollide = false end) end end pcall(function() humanoid.WalkSpeed = walkSpeed end) place(model, CFrame.lookAt(waypoints[1], waypoints[2])) walkerSeq += 1 local entry = { model = model, seq = walkerSeq, root = root, rig = rigOf(model), eyes = eyesOf(model), clock = 0, phase = math.random() * math.pi * 2, walkPhase = 0, humanoid = humanoid, waypoints = path, index = 2, moving = false, } untrack(model) table.insert(tracked, entry) pcall(function() humanoid:MoveTo(path[entry.index]) end) entry.moving = true return entry end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass26-wt\projects\hidden-gems-beta\src\server\People.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.034s
+
+OK
+
+REGRESSION:
+...ssssssssssss.......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 518 tests in 9.191s
+
+OK (skipped=12)

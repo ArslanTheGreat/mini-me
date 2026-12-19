@@ -1,0 +1,10 @@
+{
+ "pass": 44,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "e0c6338a5",
+ "test": "scripts/test/test_movement_pass40_round05.py",
+ "fix": {
+  "Parkour.step": "Parkour.step resets a non-boolean input.jump to false so a truthy string cannot trigger a jump."
+ }
+}

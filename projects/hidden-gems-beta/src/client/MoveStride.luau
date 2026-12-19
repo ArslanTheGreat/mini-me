@@ -81,16 +81,20 @@ local UP = Vector3.new(0, 1, 0)
 -- half leg length above the part centre. Rotating the leg about this point keeps the swing in a
 -- vertical plane through the anchor and moves the sole by exactly the leg length.
 local function legAnchor(joint)
+	if typeof(joint) ~= "Instance" or not joint:IsA("Motor6D") then return Vector3.zero end
+	if typeof(joint.C0) ~= "CFrame" or typeof(joint.C1) ~= "CFrame" then return Vector3.zero end
 	local center = (joint.C0 * joint.C1:Inverse()).Position
 	return center + Vector3.new(0, MovePose.GAIT.reach * 0.5, 0)
 end
 
 local function pivotApply(base, rotation: CFrame, pivot: Vector3)
+	if typeof(base) ~= "CFrame" or typeof(rotation) ~= "CFrame" or typeof(pivot) ~= "Vector3" then return CFrame.identity end
 	return CFrame.new(pivot) * rotation * CFrame.new(-pivot) * base
 end
 
 -- The swing rotation that turns the leg's down direction onto `direction` in the body frame.
 local function aimRotation(direction: Vector3)
+	if typeof(direction) ~= "Vector3" then return CFrame.identity end; local dx, dy, dz = direction.X, direction.Y, direction.Z; if dx ~= dx or dy ~= dy or dz ~= dz or math.abs(dx) == math.huge or math.abs(dy) == math.huge or math.abs(dz) == math.huge then return CFrame.identity end
 	local axis = DOWN:Cross(direction)
 	local dot = math.clamp(DOWN:Dot(direction), -1, 1)
 	if axis.Magnitude < 1e-6 then
@@ -103,13 +107,14 @@ local function aimRotation(direction: Vector3)
 end
 
 local function capture(character)
+	if typeof(character) ~= "Instance" then return nil end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid or humanoid.RigType ~= Enum.HumanoidRigType.R6 then
 		return nil
 	end
 	local root = character:FindFirstChild("HumanoidRootPart")
 	local torso = character:FindFirstChild("Torso")
-	if not (root and torso) then
+	if not (root and torso and root:IsA("BasePart") and torso:IsA("BasePart")) then
 		return nil
 	end
 	local joints = {}
@@ -145,15 +150,28 @@ local function capture(character)
 end
 
 local function publish(character, active: boolean, phase: number?, separation: number?, cadence: number?, speed: number?)
-	if not character or not character.Parent then
+	if typeof(character) ~= "Instance" or not character.Parent then
 		return
 	end
+	if type(active) ~= "boolean" then active = false end
 	character:SetAttribute("HG_StrideActive", active)
 	if active then
+		if type(phase) ~= "number" and type(phase) ~= "string" then phase = 0 end; phase = tonumber(phase) or 0; if phase ~= phase or math.abs(phase) == math.huge then phase = 0 end
+		if type(separation) ~= "number" and type(separation) ~= "string" then separation = 0 end; separation = tonumber(separation) or 0; if separation ~= separation or math.abs(separation) == math.huge then separation = 0 end
+		if type(cadence) ~= "number" and type(cadence) ~= "string" then cadence = 0 end; cadence = tonumber(cadence) or 0; if cadence ~= cadence or math.abs(cadence) == math.huge then cadence = 0 end
+		if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; speed = tonumber(speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
 		character:SetAttribute("HG_StridePhase", math.floor((phase or 0) * 1000 + 0.5) / 1000)
 		character:SetAttribute("HG_StrideSeparation", math.floor((separation or 0) * 100 + 0.5) / 100)
 		character:SetAttribute("HG_StrideCadence", math.floor((cadence or 0) * 100 + 0.5) / 100)
 		character:SetAttribute("HG_StrideSpeed", math.floor((speed or 0) * 10 + 0.5) / 10)
+	else
+		character:SetAttribute("HG_StrideSeparation", 0)
+		character:SetAttribute("HG_StrideCadence", 0)
+		character:SetAttribute("HG_StrideSpeed", 0)
+		character:SetAttribute("HG_StridePhase", 0)
+		character:SetAttribute("HG_StrideTarget", 0)
+		character:SetAttribute("HG_StrideDirection", "forward")
+		character:SetAttribute("HG_StrideScale", 0)
 	end
 end
 
@@ -161,9 +179,12 @@ end
 -- The phase is kept across a restore: only a fresh capture starts at phase 0, so a brief quiet frame
 -- during a direction change cannot snap the feet back to contact.
 local function restore(entry, writeBase: boolean)
+	if type(entry) ~= "table" then return end
 	if not entry then
 		return
 	end
+	if type(writeBase) ~= "boolean" then writeBase = false end
+	if type(entry.joints) ~= "table" or type(entry.baseC0) ~= "table" then entry.wrote = {}; entry.active = false; publish(entry.character, false); return end
 	if writeBase then
 		for _, key in ipairs({ "left", "right" }) do
 			local joint = entry.joints[key]
@@ -180,28 +201,35 @@ local function restore(entry, writeBase: boolean)
 end
 
 local function stanceAllows(character): boolean
+	if typeof(character) ~= "Instance" then character = nil end
 	local raw = player:GetAttribute("HG_Stance")
-	if type(raw) ~= "string" then
+	if type(raw) ~= "string" and character then
 		raw = character:GetAttribute("HG_Stance")
 	end
-	if type(raw) == "string" and string.lower(raw) ~= "stand" then
+	if type(raw) == "string" then raw = string.match(string.lower(raw), "^%s*(.-)%s*$") or "" end
+	if type(raw) == "string" and raw ~= "stand" then
 		return false
 	end
-	if player:GetAttribute("HG_Climb") == true or character:GetAttribute("HG_Climb") == true then
+	if player:GetAttribute("HG_Climb") == true or (character and character:GetAttribute("HG_Climb") == true) then
 		return false
 	end
-	if player:GetAttribute("HG_Vault") == true or character:GetAttribute("HG_Vault") == true then
+	if player:GetAttribute("HG_Vault") == true or (character and character:GetAttribute("HG_Vault") == true) then
 		return false
 	end
 	return true
 end
 
 local function writeLeg(entry, key: string, offset: number, lifted: number, axisRight: number, axisForward: number)
+	if type(entry) ~= "table" or type(key) ~= "string" then return end
+	if type(entry.joints) ~= "table" or type(entry.baseC0) ~= "table" or (entry.anchors ~= nil and type(entry.anchors) ~= "table") then return end
+	if type(offset) ~= "number" and type(offset) ~= "string" then offset = 0 end; offset = tonumber(offset) or 0; if offset ~= offset or math.abs(offset) == math.huge then offset = 0 end
+	if type(lifted) ~= "number" and type(lifted) ~= "string" then lifted = 0 end; lifted = tonumber(lifted) or 0; if lifted ~= lifted or math.abs(lifted) == math.huge then lifted = 0 end
 	local joint = entry.joints[key]
 	local base = entry.baseC0[key]
 	if not (joint and joint.Parent and base) then
 		return
 	end
+	if type(axisRight) ~= "number" and type(axisRight) ~= "string" then axisRight = 0 end; if type(axisForward) ~= "number" and type(axisForward) ~= "string" then axisForward = 1 end; axisRight = tonumber(axisRight) or 0; if axisRight ~= axisRight or math.abs(axisRight) == math.huge then axisRight = 0 end; axisForward = tonumber(axisForward) or 1; if axisForward ~= axisForward or math.abs(axisForward) == math.huge then axisForward = 1 end
 	local anchor = entry.anchors and entry.anchors[key]
 	local along = 0
 	if anchor then
@@ -224,7 +252,8 @@ local function frame(dt)
 		state = nil
 		return
 	end
-	if not state or state.character ~= character then
+	local staleRig = state and state.character == character and (not state.humanoid or not state.humanoid.Parent or state.humanoid ~= character:FindFirstChildOfClass("Humanoid") or not state.joints or not state.joints.left or not state.joints.left.Parent or not state.joints.right or not state.joints.right.Parent)
+	if not state or state.character ~= character or staleRig then
 		if state and state.active then
 			restore(state, true)
 		end
@@ -241,6 +270,10 @@ local function frame(dt)
 	end
 	local humanoid = state.humanoid
 	if not humanoid or not humanoid.Parent or not (type(humanoid.Health) == "number" and humanoid.Health > 0) or humanoid.Sit == true or humanoid.PlatformStand == true then
+		restore(state, true)
+		return
+	end
+	if math.abs(humanoid.Health) == math.huge then
 		restore(state, true)
 		return
 	end
@@ -271,7 +304,7 @@ local function frame(dt)
 	local delta = here - last
 	local flat = Vector3.new(delta.X, 0, delta.Z)
 	local magnitude = flat.Magnitude
-	if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 1 / 60 end
+	if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 1 / 60 end
 	local step = math.max(dt, 1 / 240)
 	local speed = magnitude / step
 	if speed > 60 then
@@ -285,7 +318,7 @@ local function frame(dt)
 		return
 	end
 	local flatLook = Vector3.new(look.X, 0, look.Z)
-	if flatLook.Magnitude ~= flatLook.Magnitude or flatLook.Magnitude < 0.001 then
+	if flatLook.Magnitude ~= flatLook.Magnitude or flatLook.Magnitude == math.huge or flatLook.Magnitude < 0.001 then
 		restore(state, true)
 		return
 	end

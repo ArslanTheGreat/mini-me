@@ -43,7 +43,8 @@ SprintBar.CONFIG = {
 }
 
 local CONFIG = SprintBar.CONFIG
-local MAX_SECONDS = SprintStamina.CONFIG.sprintSeconds
+local RAW_SECONDS = if type(SprintStamina.CONFIG) == "table" then SprintStamina.CONFIG.sprintSeconds else nil
+local MAX_SECONDS = if type(RAW_SECONDS) == "number" and RAW_SECONDS == RAW_SECONDS and RAW_SECONDS ~= math.huge and RAW_SECONDS ~= -math.huge and RAW_SECONDS > 0 then RAW_SECONDS else 8.0
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "HG_SprintBar"
@@ -101,6 +102,7 @@ local lastValue = -1
 local lastText = ""
 
 local function finiteNumber(value, fallback)
+	if type(fallback) ~= "number" or fallback ~= fallback or math.abs(fallback) == math.huge then fallback = 0 end
 	if type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge then
 		return value
 	end
@@ -109,7 +111,15 @@ end
 
 local function update()
 	local character = player.Character
-	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local okChar, root = pcall(function()
+		return character and character:FindFirstChild("HumanoidRootPart")
+	end)
+	if not okChar then
+		root = nil
+	end
+	if root and not root:IsA("BasePart") then
+		root = nil
+	end
 	if lastAdornee ~= root then
 		lastAdornee = root
 		billboard.Adornee = root
@@ -117,19 +127,41 @@ local function update()
 	if not root then
 		return
 	end
-	local value = finiteNumber(tonumber(player:GetAttribute("HG_Stamina")), 1)
-	value = math.clamp(value, 0, 1)
-	if lastValue ~= value then
-		lastValue = value
-		fill.Size = UDim2.new(1, 0, value, 0)
+	local function show(value, seconds)
+		value = math.clamp(value, 0, 1)
+		if lastValue ~= value then
+			lastValue = value
+			fill.Size = UDim2.new(1, 0, value, 0)
+		end
+		seconds = math.clamp(seconds, 0, MAX_SECONDS)
+		local text = string.format(CONFIG.secondsFormat, seconds)
+		if lastText ~= text then
+			lastText = text
+			label.Text = text
+		end
 	end
-	local seconds = finiteNumber(tonumber(player:GetAttribute("HG_StaminaSeconds")), value * MAX_SECONDS)
-	seconds = math.clamp(seconds, 0, MAX_SECONDS)
-	local text = string.format(CONFIG.secondsFormat, seconds)
-	if lastText ~= text then
-		lastText = text
-		label.Text = text
+	local rawStamina = player:GetAttribute("HG_Stamina")
+	local rawSeconds = player:GetAttribute("HG_StaminaSeconds")
+	if (type(rawStamina) == "number" or type(rawStamina) == "string")
+		and (type(rawSeconds) == "number" or type(rawSeconds) == "string") then
+		local value = finiteNumber(tonumber(player:GetAttribute("HG_Stamina")), 1)
+		local seconds = finiteNumber(tonumber(player:GetAttribute("HG_StaminaSeconds")), value * MAX_SECONDS)
+		show(value, seconds)
+		return
 	end
+	local value
+	if type(rawStamina) == "number" or type(rawStamina) == "string" then
+		value = finiteNumber(tonumber(player:GetAttribute("HG_Stamina")), 1)
+	else
+		value = 1
+	end
+	local seconds
+	if type(rawSeconds) == "number" or type(rawSeconds) == "string" then
+		seconds = finiteNumber(tonumber(player:GetAttribute("HG_StaminaSeconds")), value * MAX_SECONDS)
+	else
+		seconds = value * MAX_SECONDS
+	end
+	show(value, seconds)
 end
 
 RunService.RenderStepped:Connect(update)

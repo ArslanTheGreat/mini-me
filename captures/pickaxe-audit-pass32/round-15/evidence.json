@@ -1,0 +1,19 @@
+{
+  "pass": 32,
+  "round": 15,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeCarry.step stageShown raw stage type",
+  "fault": "PickaxeCarry.step passed a table or boolean HG_ComboStage or HG_SwingStage attribute to tonumber in stageShown, which errored at the end of the step.",
+  "fix": "step resets a non-number, non-string rawStage to 1 before the stageShown tonumber.",
+  "new_vs_earlier_passes": "Pass 29 to 31 guarded the stage helper inputs; the step display stageShown raw attribute type was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass32_round15.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass32_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1004 tests in 0.648s FAILED (failures=6, skipped=211); pre-existing pass335 rounds 7-11 and pass8 round11 camShake pin, not pass 32",
+  "commit": "4cd5d37d",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

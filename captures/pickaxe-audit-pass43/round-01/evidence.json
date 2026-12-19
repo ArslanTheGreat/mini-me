@@ -1,0 +1,18 @@
+{
+  "pass": 43,
+  "round": 1,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLifeClient.swingGap refuses an infinite tool Cooldown",
+  "fault": "MineLifeClient.swingGap returned an infinite tool Cooldown as the gap between swings, freezing the pick.",
+  "fix": "swingGap requires a finite positive tool Cooldown before returning it.",
+  "new_vs_earlier_passes": "New in pass 43: earlier passes guarded health and attribute types; swingGap still accepted an infinite Cooldown.",
+  "test": "scripts/test/test_pickaxe_pass43_round01.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass43_tests": "1 of 1 pass",
+  "commit": "132f6160",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

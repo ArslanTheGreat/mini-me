@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_round20_guard (scripts.test.test_npc_pass24_round20.NpcPass24Round20.test_round20_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass24-wt\scripts\test\test_npc_pass24_round20.py", line 18, in test_round20_guard
+    self.assertIn('local okAttach = pcall(function() model.Parent = folder model:SetAttribute("Home", spot) end)', flat, path)
+AssertionError: 'local okAttach = pcall(function() model.Parent = folder model:SetAttribute("Home", spot) end)' not found in 'local function spawnGirls() DeepWell.girls = {} local old = workspace:FindFirstChild("DeepWellGirls") if old then pcall(function() old:Destroy() end) end local folder = Instance.new("Folder") folder.Name = "DeepWellGirls" folder.Parent = workspace local spots = { miner = Vector3.new(-13, 0, 11), fighter = Vector3.new(13, 0, 11) } local girls = if type(DeepWell.GIRLS) == "table" then DeepWell.GIRLS else {} for _, girl in ipairs(girls) do if type(girl) ~= "table" or type(girl.id) ~= "string" then continue end local offset = spots[girl.id] if not offset then continue end local model = buildGirl(girl) if not model then continue end local spot = DeepWell.PORTAL + offset model.Parent = folder model:SetAttribute("Home", spot) DeepWell.girls[girl.id] = model People.stand(model, CFrame.lookAt(spot, spot + Vector3.new(0, 0, 10))) end end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass24-wt\projects\hidden-gems-beta\src\server\DeepWell.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.053s
+
+OK
+
+REGRESSION:
+...ssssssssssss........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 487 tests in 9.494s
+
+OK (skipped=12)

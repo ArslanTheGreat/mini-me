@@ -1,0 +1,10 @@
+{
+ "pass": 15,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "ca44a866",
+ "test": "scripts/test/test_world_pass15_round10.py",
+ "fix": {
+  "Landing.countDeath player Instance": "countDeath called profile(player) and player:SetAttribute with no Instance check, so a nil or malformed player errored the death count instead of returning 0.; countDeath now returns 0 unless player is an Instance before reading the profile"
+ }
+}

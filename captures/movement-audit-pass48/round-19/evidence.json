@@ -1,0 +1,10 @@
+{
+ "pass": 48,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "e856c3222",
+ "test": "scripts/test/test_movement_pass48_round19.py",
+ "fix": {
+  "SprintWind.movementDirection": "SprintWind.movementDirection checked only Instance and then read root.AssemblyLinearVelocity and root.CFrame; a Folder named HumanoidRootPart errored. SprintWind.movementDirection now returns the forward fallback when root is not a BasePart before velocity and CFrame reads."
+ }
+}

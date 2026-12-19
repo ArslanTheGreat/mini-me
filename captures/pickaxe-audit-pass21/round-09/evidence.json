@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 9,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient.ensurePool sanitizes the flash ball Size",
+  "fault": "Fault: PickaxeJuiceClient.ensurePool built the pooled flash ball Size from raw CONFIG.flashSize, so a non-number errored and a NaN or zero size created a broken pool part. Fix: ensurePool reads flashSize as a finite positive number with a 1.6 fallback before sizing the ball.",
+  "fix": "ensurePool reads flashSize as a finite positive number with a 1.6 fallback before sizing the ball.",
+  "test": "scripts/test/test_pickaxe_pass21_round09.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "6878e59c",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

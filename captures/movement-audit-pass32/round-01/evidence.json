@@ -1,0 +1,10 @@
+{
+ "pass": 32,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "d784ea0a",
+ "test": "scripts/test/test_movement_pass32_round01.py",
+ "fix": {
+  "MovePose.alpha": "MovePose.alpha rejects a non-number dt."
+ }
+}

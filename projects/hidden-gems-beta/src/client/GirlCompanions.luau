@@ -14,24 +14,37 @@ local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
 local CardArt = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CardArt"))
-local function findWait(parent: Instance, name: string)
+local function findWait(parent: Instance, name: string, tries: number?)
+	local limit = tries or 60
 	local found = parent:FindFirstChild(name)
-	while not found do
+	local n = 0
+	while not found and n < limit do
 		task.wait(0.5)
 		found = parent:FindFirstChild(name)
+		n += 1
 	end
 	return found
 end
 local remotes = findWait(ReplicatedStorage, "GirlCardRemotes")
-local StateFn = findWait(remotes, "State")
-local changedEvent = findWait(remotes, "Changed")
+if not remotes then
+	print("[Companions] no GirlCardRemotes after 30 s: floating cards stay off, the rest of the HUD is unaffected")
+	return
+end
+local StateFn = findWait(remotes, "State", 20)
+local changedEvent = findWait(remotes, "Changed", 20)
+if not StateFn or not changedEvent then
+	print("[Companions] GirlCardRemotes is incomplete: floating cards stay off")
+	return
+end
 
 local state = { girls = {}, party = { "miner" } }
-local cardsOn = false
--- pass 231: the card face is now 96 x 140; the billboard floats at 3.0 x 4.375 studs, keeping
--- the wider card's own shape instead of the old narrow billboard ratio
-local CARD_W_SCALE = 3.0
+local cardsOn = true
+-- pass 39: the redesigned face is wider and taller; the floating billboard grows to 4.0 studs wide
+-- and keeps the card's own shape
+local CARD_W_SCALE = 4.0
 local CARD_H_SCALE = CARD_W_SCALE * CardArt.H / CardArt.W
+-- pass 40: no lead shrink; the full redesigned card clears the town board and the Lost Meridian
+-- portal by its lead offset instead of a smaller billboard
 
 local folder = Instance.new("Folder")
 folder.Name = "GirlCompanions"
@@ -49,11 +62,36 @@ end
 local function partyKey()
 	local parts = {}
 	for _, id in ipairs(partyList()) do
-		table.insert(parts, tostring(id))
+		if type(id) == "string" then table.insert(parts, id) end
 	end
-	return table.concat(parts, ",")
+	return parts
 end
 
+
+local function tableOf(value)
+	return type(value) == "table" and value or {}
+end
+
+local function sanitizeState()
+	local rawGirls = tableOf(state.girls)
+	local rawParty = tableOf(state.party)
+	state.girls = tableOf(state.girls)
+	state.party = tableOf(state.party)
+	local girls = {}
+	for _, g in ipairs(rawGirls) do
+		if type(g) == "table" and type(g.id) == "string" then
+			table.insert(girls, g)
+		end
+	end
+	state.girls = girls
+	local party = {}
+	for _, id in ipairs(rawParty) do
+		if type(id) == "string" then
+			table.insert(party, id)
+		end
+	end
+	state.party = party
+end
 
 local function girlById(id)
 	local list = type(state.girls) == "table" and state.girls or {}
@@ -67,7 +105,11 @@ end
 
 local function root()
 	local ch = player.Character
-	return ch and ch:FindFirstChild("HumanoidRootPart")
+	local r = ch and ch:FindFirstChild("HumanoidRootPart")
+	if not r or not r:IsA("BasePart") then
+		return nil
+	end
+	return r
 end
 
 -- ---------------------------------------------------------------- the floating cards
@@ -121,6 +163,76 @@ local function makeCard(slot, girl)
 	backShadowBase.BorderSizePixel = 0
 	backShadowBase.ZIndex = 0
 	backShadowBase.Parent = backShadow
+	local backShadowTop = Instance.new("Frame")
+	backShadowTop.Name = "Back shadow top"
+	backShadowTop.AnchorPoint = Vector2.new(0.5, 0.5)
+	backShadowTop.Position = UDim2.fromScale(0.5, 0.08)
+	backShadowTop.Size = UDim2.fromScale(0.82, 0.02)
+	backShadowTop.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backShadowTop.BackgroundTransparency = 0.85
+	backShadowTop.BorderSizePixel = 0
+	backShadowTop.ZIndex = 0
+	backShadowTop.Parent = backShadow
+	local backShadowLeft = Instance.new("Frame")
+	backShadowLeft.Name = "Back shadow side rail left"
+	backShadowLeft.AnchorPoint = Vector2.new(0.5, 0.5)
+	backShadowLeft.Position = UDim2.fromScale(0.08, 0.5)
+	backShadowLeft.Size = UDim2.fromScale(0.015, 0.82)
+	backShadowLeft.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backShadowLeft.BackgroundTransparency = 0.85
+	backShadowLeft.BorderSizePixel = 0
+	backShadowLeft.ZIndex = 0
+	backShadowLeft.Parent = backShadow
+	local backShadowRight = Instance.new("Frame")
+	backShadowRight.Name = "Back shadow side rail right"
+	backShadowRight.AnchorPoint = Vector2.new(0.5, 0.5)
+	backShadowRight.Position = UDim2.fromScale(0.92, 0.5)
+	backShadowRight.Size = UDim2.fromScale(0.015, 0.82)
+	backShadowRight.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backShadowRight.BackgroundTransparency = 0.85
+	backShadowRight.BorderSizePixel = 0
+	backShadowRight.ZIndex = 0
+	backShadowRight.Parent = backShadow
+	local backShadowCornerTopLeft = Instance.new("Frame")
+	backShadowCornerTopLeft.Name = "Back shadow corner top left"
+	backShadowCornerTopLeft.AnchorPoint = Vector2.new(0.5, 0.5)
+	backShadowCornerTopLeft.Position = UDim2.fromScale(0.08, 0.08)
+	backShadowCornerTopLeft.Size = UDim2.fromScale(0.03, 0.03)
+	backShadowCornerTopLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backShadowCornerTopLeft.BackgroundTransparency = 0.85
+	backShadowCornerTopLeft.BorderSizePixel = 0
+	backShadowCornerTopLeft.ZIndex = 0
+	backShadowCornerTopLeft.Parent = backShadow
+	local backShadowCornerTopRight = Instance.new("Frame")
+	backShadowCornerTopRight.Name = "Back shadow corner top right"
+	backShadowCornerTopRight.AnchorPoint = Vector2.new(0.5, 0.5)
+	backShadowCornerTopRight.Position = UDim2.fromScale(0.89, 0.08)
+	backShadowCornerTopRight.Size = UDim2.fromScale(0.03, 0.03)
+	backShadowCornerTopRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backShadowCornerTopRight.BackgroundTransparency = 0.85
+	backShadowCornerTopRight.BorderSizePixel = 0
+	backShadowCornerTopRight.ZIndex = 0
+	backShadowCornerTopRight.Parent = backShadow
+	local backShadowCornerBottomLeft = Instance.new("Frame")
+	backShadowCornerBottomLeft.Name = "Back shadow corner bottom left"
+	backShadowCornerBottomLeft.AnchorPoint = Vector2.new(0.5, 0.5)
+	backShadowCornerBottomLeft.Position = UDim2.fromScale(0.08, 0.91)
+	backShadowCornerBottomLeft.Size = UDim2.fromScale(0.03, 0.03)
+	backShadowCornerBottomLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backShadowCornerBottomLeft.BackgroundTransparency = 0.85
+	backShadowCornerBottomLeft.BorderSizePixel = 0
+	backShadowCornerBottomLeft.ZIndex = 0
+	backShadowCornerBottomLeft.Parent = backShadow
+	local backShadowCornerBottomRight = Instance.new("Frame")
+	backShadowCornerBottomRight.Name = "Back shadow corner bottom right"
+	backShadowCornerBottomRight.AnchorPoint = Vector2.new(0.5, 0.5)
+	backShadowCornerBottomRight.Position = UDim2.fromScale(0.89, 0.91)
+	backShadowCornerBottomRight.Size = UDim2.fromScale(0.03, 0.03)
+	backShadowCornerBottomRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backShadowCornerBottomRight.BackgroundTransparency = 0.85
+	backShadowCornerBottomRight.BorderSizePixel = 0
+	backShadowCornerBottomRight.ZIndex = 0
+	backShadowCornerBottomRight.Parent = backShadow
 	local backDrop = Instance.new("Frame")
 	backDrop.Name = "Back drop"
 	backDrop.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -151,6 +263,52 @@ local function makeCard(slot, girl)
 	backDropBase.BorderSizePixel = 0
 	backDropBase.ZIndex = 0
 	backDropBase.Parent = backDrop
+	local backDropTop = Instance.new("Frame")
+	backDropTop.Name = "Back drop top"
+	backDropTop.AnchorPoint = Vector2.new(0.5, 0.5)
+	backDropTop.Position = UDim2.fromScale(0.5, 0.06)
+	backDropTop.Size = UDim2.fromScale(0.82, 0.02)
+	backDropTop.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backDropTop.BackgroundTransparency = 0.8
+	backDropTop.BorderSizePixel = 0
+	backDropTop.ZIndex = 0
+	backDropTop.Parent = backDrop
+	for _, cap in ipairs({
+		{ 0.06, 0.06, 0.08, 0.018 }, { 0.06, 0.06, 0.012, 0.06 },
+		{ 0.86, 0.06, 0.08, 0.018 }, { 0.928, 0.06, 0.012, 0.06 },
+		{ 0.06, 0.922, 0.08, 0.018 }, { 0.06, 0.88, 0.012, 0.06 },
+		{ 0.86, 0.922, 0.08, 0.018 }, { 0.928, 0.88, 0.012, 0.06 },
+	}) do
+		local dropCorner = Instance.new("Frame")
+		dropCorner.Name = "Back drop corner"
+		dropCorner.Position = UDim2.fromScale(cap[1], cap[2])
+		dropCorner.Size = UDim2.fromScale(cap[3], cap[4])
+		dropCorner.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+		dropCorner.BackgroundTransparency = 0.75
+		dropCorner.BorderSizePixel = 0
+		dropCorner.ZIndex = 0
+		dropCorner.Parent = backDrop
+	end
+	local backDropSideLeft = Instance.new("Frame")
+	backDropSideLeft.Name = "Back drop side rail left"
+	backDropSideLeft.AnchorPoint = Vector2.new(0.5, 0.5)
+	backDropSideLeft.Position = UDim2.fromScale(0.066, 0.5)
+	backDropSideLeft.Size = UDim2.fromScale(0.012, 0.78)
+	backDropSideLeft.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backDropSideLeft.BackgroundTransparency = 0.85
+	backDropSideLeft.BorderSizePixel = 0
+	backDropSideLeft.ZIndex = 0
+	backDropSideLeft.Parent = backDrop
+	local backDropSideRight = Instance.new("Frame")
+	backDropSideRight.Name = "Back drop side rail right"
+	backDropSideRight.AnchorPoint = Vector2.new(0.5, 0.5)
+	backDropSideRight.Position = UDim2.fromScale(0.934, 0.5)
+	backDropSideRight.Size = UDim2.fromScale(0.012, 0.78)
+	backDropSideRight.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backDropSideRight.BackgroundTransparency = 0.85
+	backDropSideRight.BorderSizePixel = 0
+	backDropSideRight.ZIndex = 0
+	backDropSideRight.Parent = backDrop
 	local back = Instance.new("Frame")
 	back.Name = "Card back"
 	back.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -190,6 +348,56 @@ local function makeCard(slot, girl)
 	backRimEdge.Transparency = 0.55
 	backRimEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	backRimEdge.Parent = backRim
+	local backSpine = Instance.new("Frame")
+	backSpine.Name = "Back spine line"
+	backSpine.AnchorPoint = Vector2.new(0.5, 0.5)
+	backSpine.Position = UDim2.fromScale(0.14, 0.5)
+	backSpine.Size = UDim2.fromScale(0.012, 0.76)
+	backSpine.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backSpine.BackgroundTransparency = 0.82
+	backSpine.BorderSizePixel = 0
+	backSpine.ZIndex = 0
+	backSpine.Parent = back
+	local backSpineTop = Instance.new("Frame")
+	backSpineTop.Name = "Back spine top"
+	backSpineTop.AnchorPoint = Vector2.new(0.5, 0.5)
+	backSpineTop.Position = UDim2.fromScale(0.5, 0.04)
+	backSpineTop.Size = UDim2.fromScale(1, 0.03)
+	backSpineTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backSpineTop.BackgroundTransparency = 0.55
+	backSpineTop.BorderSizePixel = 0
+	backSpineTop.ZIndex = 1
+	backSpineTop.Parent = backSpine
+	local backSpineFoot = Instance.new("Frame")
+	backSpineFoot.Name = "Back spine foot"
+	backSpineFoot.AnchorPoint = Vector2.new(0.5, 0.5)
+	backSpineFoot.Position = UDim2.fromScale(0.5, 0.96)
+	backSpineFoot.Size = UDim2.fromScale(1, 0.03)
+	backSpineFoot.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backSpineFoot.BackgroundTransparency = 0.6
+	backSpineFoot.BorderSizePixel = 0
+	backSpineFoot.ZIndex = 1
+	backSpineFoot.Parent = backSpine
+	local backSpineTopNeck = Instance.new("Frame")
+	backSpineTopNeck.Name = "Back spine upper neck"
+	backSpineTopNeck.AnchorPoint = Vector2.new(0.5, 0.5)
+	backSpineTopNeck.Position = UDim2.fromScale(0.5, 0.09)
+	backSpineTopNeck.Size = UDim2.fromScale(1, 0.13)
+	backSpineTopNeck.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backSpineTopNeck.BackgroundTransparency = 0.75
+	backSpineTopNeck.BorderSizePixel = 0
+	backSpineTopNeck.ZIndex = 0
+	local backSpineFootNeck = Instance.new("Frame")
+	backSpineFootNeck.Name = "Back spine lower neck"
+	backSpineFootNeck.AnchorPoint = Vector2.new(0.5, 0.5)
+	backSpineFootNeck.Position = UDim2.fromScale(0.5, 0.91)
+	backSpineFootNeck.Size = UDim2.fromScale(1, 0.13)
+	backSpineFootNeck.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backSpineFootNeck.BackgroundTransparency = 0.75
+	backSpineFootNeck.BorderSizePixel = 0
+	backSpineFootNeck.ZIndex = 0
+	backSpineFootNeck.Parent = backSpine
+	backSpineTopNeck.Parent = backSpine
 	local backInset = Instance.new("Frame")
 	backInset.Name = "Back inset"
 	backInset.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -219,21 +427,200 @@ local function makeCard(slot, girl)
 	backInsetTop.BorderSizePixel = 0
 	backInsetTop.ZIndex = 0
 	backInsetTop.Parent = backInset
+	local backInsetFoot = Instance.new("Frame")
+	backInsetFoot.Name = "Back inset foot"
+	backInsetFoot.AnchorPoint = Vector2.new(0.5, 0.5)
+	backInsetFoot.Position = UDim2.fromScale(0.5, 0.95)
+	backInsetFoot.Size = UDim2.fromScale(0.82, 0.018)
+	backInsetFoot.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backInsetFoot.BackgroundTransparency = 0.85
+	backInsetFoot.BorderSizePixel = 0
+	backInsetFoot.ZIndex = 0
+	backInsetFoot.Parent = backInset
+	local backInsetLeft = Instance.new("Frame")
+	backInsetLeft.Name = "Back inset side left"
+	backInsetLeft.AnchorPoint = Vector2.new(0.5, 0.5)
+	backInsetLeft.Position = UDim2.fromScale(0.05, 0.5)
+	backInsetLeft.Size = UDim2.fromScale(0.012, 0.78)
+	backInsetLeft.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backInsetLeft.BackgroundTransparency = 0.8
+	backInsetLeft.BorderSizePixel = 0
+	backInsetLeft.ZIndex = 0
+	backInsetLeft.Parent = backInset
+	local backInsetRight = Instance.new("Frame")
+	backInsetRight.Name = "Back inset side right"
+	backInsetRight.AnchorPoint = Vector2.new(0.5, 0.5)
+	backInsetRight.Position = UDim2.fromScale(0.95, 0.5)
+	backInsetRight.Size = UDim2.fromScale(0.012, 0.78)
+	backInsetRight.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backInsetRight.BackgroundTransparency = 0.8
+	backInsetRight.BorderSizePixel = 0
+	backInsetRight.ZIndex = 0
+	backInsetRight.Parent = backInset
+	local backMedallion = Instance.new("Frame")
+	backMedallion.Name = "Back medallion"
+	backMedallion.AnchorPoint = Vector2.new(0.5, 0.5)
+	backMedallion.Position = UDim2.fromScale(0.5, 0.5)
+	backMedallion.Size = UDim2.fromScale(0.32, 0.20)
+	backMedallion.BackgroundColor3 = Color3.fromRGB(26, 22, 20)
+	backMedallion.BackgroundTransparency = 0.25
+	backMedallion.BorderSizePixel = 0
+	backMedallion.ZIndex = 0
+	backMedallion.Parent = back
+	local backMedallionRing = Instance.new("UIStroke")
+	backMedallionRing.Name = "Back medallion ring"
+	backMedallionRing.Color = Color3.fromRGB(186, 176, 158)
+	backMedallionRing.Thickness = 1.5
+	backMedallionRing.Transparency = 0.4
+	backMedallionRing.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	backMedallionRing.Parent = backMedallion
+	local backMedallionBar = Instance.new("Frame")
+	backMedallionBar.Name = "Back medallion bar"
+	backMedallionBar.AnchorPoint = Vector2.new(0.5, 0.5)
+	backMedallionBar.Position = UDim2.fromScale(0.5, 0.5)
+	backMedallionBar.Size = UDim2.fromScale(0.55, 0.08)
+	backMedallionBar.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backMedallionBar.BackgroundTransparency = 0.3
+	backMedallionBar.BorderSizePixel = 0
+	backMedallionBar.ZIndex = 0
+	backMedallionBar.Parent = backMedallion
+	local backMedallionBarCapLeft = Instance.new("Frame")
+	backMedallionBarCapLeft.Name = "Back medallion end cap left"
+	backMedallionBarCapLeft.AnchorPoint = Vector2.new(0.5, 0.5)
+	backMedallionBarCapLeft.Position = UDim2.fromScale(0.225, 0.5)
+	backMedallionBarCapLeft.Size = UDim2.fromScale(0.02, 0.14)
+	backMedallionBarCapLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backMedallionBarCapLeft.BackgroundTransparency = 0.5
+	backMedallionBarCapLeft.BorderSizePixel = 0
+	backMedallionBarCapLeft.ZIndex = 1
+	local backMedallionBarCapRight = Instance.new("Frame")
+	backMedallionBarCapRight.Name = "Back medallion end cap right"
+	backMedallionBarCapRight.AnchorPoint = Vector2.new(0.5, 0.5)
+	backMedallionBarCapRight.Position = UDim2.fromScale(0.755, 0.5)
+	backMedallionBarCapRight.Size = UDim2.fromScale(0.02, 0.14)
+	backMedallionBarCapRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backMedallionBarCapRight.BackgroundTransparency = 0.5
+	backMedallionBarCapRight.BorderSizePixel = 0
+	backMedallionBarCapRight.ZIndex = 1
+	backMedallionBarCapRight.Parent = backMedallion
+	backMedallionBarCapLeft.Parent = backMedallion
+	local backMedallionTop = Instance.new("Frame")
+	backMedallionTop.Name = "Back medallion top"
+	backMedallionTop.AnchorPoint = Vector2.new(0.5, 0.5)
+	backMedallionTop.Position = UDim2.fromScale(0.5, 0.18)
+	backMedallionTop.Size = UDim2.fromScale(0.3, 0.04)
+	backMedallionTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backMedallionTop.BackgroundTransparency = 0.55
+	backMedallionTop.BorderSizePixel = 0
+	backMedallionTop.ZIndex = 1
+	backMedallionTop.Parent = backMedallion
+	local backMedallionFoot = Instance.new("Frame")
+	backMedallionFoot.Name = "Back medallion foot"
+	backMedallionFoot.AnchorPoint = Vector2.new(0.5, 0.5)
+	backMedallionFoot.Position = UDim2.fromScale(0.5, 0.82)
+	backMedallionFoot.Size = UDim2.fromScale(0.3, 0.04)
+	backMedallionFoot.BackgroundColor3 = Color3.fromRGB(23, 19, 16)
+	backMedallionFoot.BackgroundTransparency = 0.35
+	backMedallionFoot.BorderSizePixel = 0
+	backMedallionFoot.ZIndex = 1
+	backMedallionFoot.Parent = backMedallion
+	local backMedallionSideLeft = Instance.new("Frame")
+	backMedallionSideLeft.Name = "Back medallion side rail left"
+	backMedallionSideLeft.AnchorPoint = Vector2.new(0.5, 0.5)
+	backMedallionSideLeft.Position = UDim2.fromScale(0.35, 0.5)
+	backMedallionSideLeft.Size = UDim2.fromScale(0.02, 0.64)
+	backMedallionSideLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backMedallionSideLeft.BackgroundTransparency = 0.55
+	backMedallionSideLeft.BorderSizePixel = 0
+	backMedallionSideLeft.ZIndex = 1
+	backMedallionSideLeft.Parent = backMedallion
+	local backMedallionSideRight = Instance.new("Frame")
+	backMedallionSideRight.Name = "Back medallion side rail right"
+	backMedallionSideRight.AnchorPoint = Vector2.new(0.5, 0.5)
+	backMedallionSideRight.Position = UDim2.fromScale(0.63, 0.5)
+	backMedallionSideRight.Size = UDim2.fromScale(0.02, 0.64)
+	backMedallionSideRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backMedallionSideRight.BackgroundTransparency = 0.55
+	backMedallionSideRight.BorderSizePixel = 0
+	backMedallionSideRight.ZIndex = 1
+	backMedallionSideRight.Parent = backMedallion
+	for _, bracket in ipairs({
+		{ 0.06, 0.08, 0.10, 0.012 }, { 0.06, 0.08, 0.012, 0.06 },
+		{ 0.84, 0.08, 0.10, 0.012 }, { 0.938, 0.08, 0.012, 0.06 },
+		{ 0.06, 0.90, 0.10, 0.012 }, { 0.06, 0.86, 0.012, 0.06 },
+		{ 0.84, 0.90, 0.10, 0.012 }, { 0.938, 0.86, 0.012, 0.06 },
+	}) do
+		local cornerMark = Instance.new("Frame")
+		cornerMark.Name = "Back corner"
+		cornerMark.Position = UDim2.fromScale(bracket[1], bracket[2])
+		cornerMark.Size = UDim2.fromScale(bracket[3], bracket[4])
+		cornerMark.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+		cornerMark.BackgroundTransparency = 0.7
+		cornerMark.BorderSizePixel = 0
+		cornerMark.ZIndex = 0
+		cornerMark.Parent = backInset
+	end
+	for _, cap in ipairs({
+		{ 0.03, 0.04, 0.08, 0.015 }, { 0.03, 0.04, 0.015, 0.06 },
+		{ 0.89, 0.04, 0.08, 0.015 }, { 0.955, 0.04, 0.015, 0.06 },
+		{ 0.03, 0.945, 0.08, 0.015 }, { 0.03, 0.90, 0.015, 0.06 },
+		{ 0.89, 0.945, 0.08, 0.015 }, { 0.955, 0.90, 0.015, 0.06 },
+	}) do
+		local frameCorner = Instance.new("Frame")
+		frameCorner.Name = "Back frame corner"
+		frameCorner.Position = UDim2.fromScale(cap[1], cap[2])
+		frameCorner.Size = UDim2.fromScale(cap[3], cap[4])
+		frameCorner.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+		frameCorner.BackgroundTransparency = 0.6
+		frameCorner.BorderSizePixel = 0
+		frameCorner.ZIndex = 0
+		frameCorner.Parent = back
+	end
+	local backFrameTopRail = Instance.new("Frame")
+	backFrameTopRail.Name = "Back frame top rail"
+	backFrameTopRail.AnchorPoint = Vector2.new(0.5, 0.5)
+	backFrameTopRail.Position = UDim2.fromScale(0.5, 0.048)
+	backFrameTopRail.Size = UDim2.fromScale(0.78, 0.015)
+	backFrameTopRail.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backFrameTopRail.BackgroundTransparency = 0.6
+	backFrameTopRail.BorderSizePixel = 0
+	backFrameTopRail.ZIndex = 0
+	local backFrameBaseRail = Instance.new("Frame")
+	backFrameBaseRail.Name = "Back frame base rail"
+	backFrameBaseRail.AnchorPoint = Vector2.new(0.5, 0.5)
+	backFrameBaseRail.Position = UDim2.fromScale(0.5, 0.952)
+	backFrameBaseRail.Size = UDim2.fromScale(0.78, 0.015)
+	backFrameBaseRail.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backFrameBaseRail.BackgroundTransparency = 0.6
+	backFrameBaseRail.BorderSizePixel = 0
+	backFrameBaseRail.ZIndex = 0
+	backFrameBaseRail.Parent = back
+	backFrameTopRail.Parent = back
 	local holder = Instance.new("Frame")
 	holder.Name = "Card holder"
 	holder.Size = UDim2.fromScale(1, 1)
 	holder.BackgroundTransparency = 1
 	holder.Parent = gui
+	-- pass 41: hide every old backing layer so only the card face shows around the floating card.
+	backShadow.Visible = false
+	backDrop.Visible = false
+	back.Visible = false
 	return { part = part, gui = gui, slot = slot, girlId = girl and girl.id or nil, sig = nil }
 end
 
 -- PASS 201: BEHIND THE SHOULDER, NOT IN FRONT OF THE FACE. `-Z` is the way the body looks, so three offsets at
 -- `-4.4` and further out put the lead card straight over the face from any front view. They trail now: right, a
 -- little high, and behind.
+-- pass 30 Play walk-around fix kept: the lead Mica card sat at (3.2, 3.4, 4.4) and covered the FOLLOW THE
+-- BEAMS board at spawn. It sits further right and lower now; pass 31 lowers the other two cards too; cards stay on.
+-- pass 39: bring the wider floating cards closer to the camera, still right of the shoulder
+-- pass 40: keep the full 4.0 card size; the lead card clears the FOLLOW THE BEAMS board and the
+-- Lost Meridian portal by moving further right and lower while staying close on z
+-- pass 41: taller portrait card pulled back to the shoulder; lead offset 4.8, -1.7, 5.8, cards stay spaced
 local OFFSETS = {
-	[1] = CFrame.new(3.2, 3.4, 4.4),
-	[2] = CFrame.new(4.4, 2.9, 6.6),
-	[3] = CFrame.new(5.6, 2.5, 8.2),
+	[1] = CFrame.new(4.8, -1.7, 5.8),
+	[2] = CFrame.new(10.2, -1.0, 6.2),
+	[3] = CFrame.new(15.2, -1.7, 5.6),
 }
 
 local function rebuildCards()
@@ -242,8 +629,9 @@ local function rebuildCards()
 	end
 	cards = {}
 	table.clear(smoothed)
-	lastParty = partyKey()
-	for i, id in ipairs(partyList()) do
+	local party = partyKey()
+	lastParty = table.concat(party, ",")
+	for i, id in ipairs(party) do
 		local girl = girlById(id)
 		if girl and i <= 3 then
 			table.insert(cards, makeCard(i, girl))
@@ -310,12 +698,10 @@ local function overlayOpen(): boolean
 end
 
 -- ---------------------------------------------------------------- refresh
-local function refresh()
-	local fresh = StateFn:InvokeServer()
-	if type(fresh) == "table" then
-		state = fresh
-	end
-	local key = partyKey()
+-- Pass 11 round 20: a push already carries fresh state, so redraw it without a second State call.
+local function redraw()
+	sanitizeState()
+	local key = table.concat(partyKey(), ",")
 	if key ~= lastParty or #cards == 0 then
 		rebuildCards()
 	end
@@ -324,6 +710,18 @@ local function refresh()
 	for _, c in ipairs(cards) do
 		c.gui.Enabled = show
 	end
+end
+
+local function refresh()
+	local ok, fresh = pcall(function()
+		return StateFn:InvokeServer()
+	end)
+	if ok and type(fresh) == "table" then
+		state = fresh
+		if type(state.girls) ~= "table" then state.girls = {} end
+		if type(state.party) ~= "table" then state.party = {} end
+	end
+	redraw()
 end
 
 -- ---------------------------------------------------------------- keys
@@ -344,8 +742,10 @@ end)
 changedEvent.OnClientEvent:Connect(function(fresh)
 	if type(fresh) == "table" then
 		state = fresh
+		if type(state.girls) ~= "table" then state.girls = {} end
+		if type(state.party) ~= "table" then state.party = {} end
 	end
-	refresh()
+	redraw()
 end)
 
 player.CharacterAdded:Connect(function()

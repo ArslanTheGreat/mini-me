@@ -1,0 +1,10 @@
+{
+ "pass": 12,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "c55456a4",
+ "test": "scripts/test/test_world_pass12_round12.py",
+ "fix": {
+  "BagClient requires SnipeHud to be a GuiObject": "require snipe:IsA(\"GuiObject\") before using it, in BETA and the map copy."
+ }
+}

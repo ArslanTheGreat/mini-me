@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_round19_guard (scripts.test.test_npc_pass27_round19.NpcPass27Round19.test_round19_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass27-wt\scripts\test\test_npc_pass27_round19.py", line 18, in test_round19_guard
+    self.assertIn('local okPrompt, prompt = pcall(function() local prompt = portal:FindFirstChild("Portal step") and portal["Portal step"]:FindFirstChild("Summon") return prompt end)', flat, path)
+AssertionError: 'local okPrompt, prompt = pcall(function() local prompt = portal:FindFirstChild("Portal step") and portal["Portal step"]:FindFirstChild("Summon") return prompt end)' not found in 'function DeepWell.start() local okFindControl, control = pcall(function() local control = game:GetService("ServerStorage"):FindFirstChild("DeepWellControl") return control end) if not okFindControl then control = nil end local okControl, isControl = pcall(function() return control == nil or control:IsA("BindableFunction") end) if control == nil or not okControl or not isControl then if control then pcall(function() control:Destroy() end) end local okMakeControl = pcall(function() control = Instance.new("BindableFunction") control.Name = "DeepWellControl" control.Parent = game:GetService("ServerStorage") end) if not okMakeControl then control = nil end end control.OnInvoke = function(action, player) local who = player or game:GetService("Players"):GetPlayers()[1] if action == "Pull" then local result = DeepWell.pull(who) return string.format("ok=%s reason=%s shards=%s", tostring(result.ok), tostring(result.reason), tostring(result.dust)) end if action == "Seed" then local seedWho = player or game:GetService("Players"):GetPlayers()[1] pcall(function() WalletModule().add(seedWho, "shards", 60, "test seed") end) return tostring(walletShards(seedWho)) end if action == "State" then return tostring(DeepWell.state(who).dust) end return "unknown" end pcall(function() store = DataStoreService:GetDataStore(STORE) end) local okFindRemotes, remotes = pcall(function() local remotes = ReplicatedStorage:FindFirstChild("DeepWellRemotes") return remotes end) if not okFindRemotes then remotes = nil end if remotes then pcall(function() remotes:Destroy() end) end local okMakeRemotes = pcall(function() remotes = Instance.new("Folder") remotes.Name = "DeepWellRemotes" remotes.Parent = ReplicatedStorage end) if not okMakeRemotes then remotes = nil end local getState = Instance.new("RemoteFunction") getState.Name = "GetState" getState.Parent = remotes local pull = Instance.new("RemoteFunction") pull.Name = "Pull" pull.Parent = remotes local open = Instance.new("RemoteEvent") open.Name = "Open" open.Parent = remotes local reveal = Instance.new("RemoteEvent") reveal.Name = "Reveal" reveal.Parent = remotes local ready = Instance.new("RemoteEvent") ready.Name = "Ready" ready.Parent = remotes DeepWell.onReady = function(player, dust) pcall(function() DeepWell.pulse() ready:FireClient(player, dust) end) end local portal = buildPortal() local prompt = portal:FindFirstChild("Portal step") and portal["Portal step"]:FindFirstChild("Summon") if prompt then (prompt :: ProximityPrompt).Triggered:Connect(function(player) open:FireClient(player, DeepWell.state(player)) end) end getState.OnServerInvoke = function(player)' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass27-wt\projects\hidden-gems-beta\src\server\DeepWell.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.053s
+
+OK
+
+REGRESSION:
+...ssssssssssss...................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 546 tests in 9.420s
+
+OK (skipped=12)

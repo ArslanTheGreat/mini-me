@@ -22,7 +22,7 @@ local BANDS = {
 }
 local REACH = 12
 local TAG_RANGE = 26
-local ROMAN = { "I", "II", "III", "IV", "V" }
+local ROMAN = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII" }
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "SnipeHud"
@@ -132,7 +132,7 @@ nextLabel.TextXAlignment = Enum.TextXAlignment.Center
 nextLabel.TextWrapped = false
 nextLabel.TextTruncate = Enum.TextTruncate.AtEnd
 nextLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
-nextLabel.Text = "NEXT: TIMBER WORKINGS 0/0"
+nextLabel.Text = "NEXT: ..."
 nextLabel.Parent = top
 
 local pickChip = Instance.new("TextButton")
@@ -254,8 +254,16 @@ local function placeRow(p)
 	for i,btn in buttons do
 		local r=p.bar.buttons[i]
 		btn.Size=UDim2.fromOffset(r.w,r.h)
-		btn.Position=UDim2.fromOffset(r.x-p.bar.row.x,0)
+		btn.Position=UDim2.fromOffset(r.x-p.bar.row.x,r.y-p.bar.row.y)
 	end
+end
+
+local function countOf(btn)
+	local raw = tonumber(btn:GetAttribute("Count")) or 0
+	if raw ~= raw or raw == math.huge or raw == -math.huge then
+		return 0
+	end
+	return math.floor(raw)
 end
 
 for i, name in ipairs(BUTTONS) do
@@ -347,7 +355,7 @@ for i, name in ipairs(BUTTONS) do
 	btn:GetAttributeChangedSignal("Soon"):Connect(function()
 		local on = btn:GetAttribute("Soon") == true
 		soon.Visible = on
-		holder.Visible = (not on) and (tonumber(btn:GetAttribute("Count")) or 0) <= 0
+		holder.Visible = (not on) and countOf(btn) <= 0
 		if holder.Visible then
 			holder.ZIndex = 2
 		end
@@ -356,8 +364,8 @@ for i, name in ipairs(BUTTONS) do
 
 	-- a button with a count shows the count instead of the icon, so the two never sit on each other
 	btn:GetAttributeChangedSignal("Count"):Connect(function()
-		local n = tonumber(btn:GetAttribute("Count")) or 0
-		count.Text = if n > 0 then tostring(math.floor(n)) else ""
+		local n = countOf(btn)
+		count.Text = if n > 0 then tostring(n) else ""
 		count.Visible = n > 0 and btn:GetAttribute("Soon") ~= true
 		holder.Visible = n <= 0 and btn:GetAttribute("Soon") ~= true
 	end)
@@ -481,6 +489,7 @@ end)
 RunService.RenderStepped:Connect(function()
 	local ch = player.Character
 	local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
+	if root and not root:IsA("BasePart") then root = nil end
 	local camera = workspace.CurrentCamera
 	if not root or not camera then return end
 	local origin = root.Position
@@ -503,17 +512,21 @@ RunService.RenderStepped:Connect(function()
 			-- A zone with no seam yet read 0/0 on every map. Fall back to the first zone that does have seams,
 		-- and show the name alone when there is nothing to count: a goal counter must count or not be shown.
 		if total == 0 then
+			local function seamTierOf(m)
+				local t = m:GetAttribute("SeamTier") or m:GetAttribute("Tier") or m:GetAttribute("tier")
+				if t == "village" then t = "timber" end
+				return t
+			end
+			local TITLES = { timber = "TIMBER WORKINGS", dark = "DARK BASALT", vault = "THE VAULT" }
 			for _, m in ipairs(seamList) do
-				local tier = m:GetAttribute("Tier") or m:GetAttribute("tier")
+				local tier = seamTierOf(m)
 				if type(tier) == "string" and not m:GetAttribute("Pocket") then
-					if tier == "village" then tier = "timber" end
 					if tier ~= zoneKey then
 						zoneKey = tier
-						zoneName = if zoneKey == "timber" then "TIMBER WORKINGS" else string.upper(zoneKey)
+						zoneName = TITLES[zoneKey] or string.upper(zoneKey)
 						mined, total = 0, 0
 						for _, n in ipairs(seamList) do
-							local t2 = n:GetAttribute("Tier") or n:GetAttribute("tier")
-							if t2 == "village" then t2 = "timber" end
+							local t2 = seamTierOf(n)
 							if t2 == zoneKey and not n:GetAttribute("Pocket") then
 								total += 1
 								if n:GetAttribute("Spent") then mined += 1 end
@@ -532,7 +545,7 @@ RunService.RenderStepped:Connect(function()
 
 	local pick = player:GetAttribute("BETA_Pick")
 	if type(pick) ~= "number" then pick = 1 end
-	pickChip.Text = "PICK " .. (ROMAN[math.clamp(pick, 1, 5)] or "I") .. "\nPARTY"
+	pickChip.Text = "PICK " .. (ROMAN[math.clamp(pick, 1, 8)] or "I") .. "\nPARTY"
 
 	local nearestDist = math.huge
 	local shown = 0

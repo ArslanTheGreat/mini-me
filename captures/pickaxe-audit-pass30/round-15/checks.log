@@ -1,0 +1,21 @@
+PICKAXE AUDIT PASS 30 ROUND 15
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass30_round15.py
+COMMIT: 3719aadd (round fix commit)
+
+$ python3 scripts/test/test_pickaxe_pass30_round15.py  # before fix
+exit 1 (expected fail on pre-fix source)
+
+$ python3 scripts/test/test_pickaxe_pass30_round15.py  # after fix
+exit 0 (pass)
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass30_round*.py'
+Ran 20 tests in 0.004s
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'
+Ran 964 tests in 0.424s
+FAILED (failures=1, skipped=223) - pre-existing test_pickaxe_pass8_round11 camShake pin, not pass 30
+
+$ cmp projects/hidden-gems-beta/src vs projects/hidden-gems map copy
+identical

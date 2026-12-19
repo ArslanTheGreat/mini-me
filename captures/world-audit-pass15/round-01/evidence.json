@@ -1,0 +1,10 @@
+{
+ "pass": 15,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "e5e2f3d0",
+ "test": "scripts/test/test_world_pass15_round01.py",
+ "fix": {
+  "DayCycle.start heartbeat HOLD attribute type": "the heartbeat passed the raw HG_HoldHour workspace attribute to tonumber, so a table or boolean attribute errored every tick instead of ignoring the hold.; the heartbeat reads the raw attribute, rejects a non-number and non-string value as nil, then calls tonumber"
+ }
+}

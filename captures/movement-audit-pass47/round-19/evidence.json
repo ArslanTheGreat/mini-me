@@ -1,0 +1,10 @@
+{
+ "pass": 47,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "2684b3dd0",
+ "test": "scripts/test/test_movement_pass47_round19.py",
+ "fix": {
+  "MoveClip.swingAt": "MoveClip.swingAt rejects every non-number phase, so a numeric string from an attribute or command is treated as rest instead of phase 0.25. MoveClip.swingAt now converts a string phase with tonumber before the existing finite guard."
+ }
+}

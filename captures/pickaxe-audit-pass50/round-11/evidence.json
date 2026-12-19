@@ -1,0 +1,23 @@
+{
+  "pass": 50,
+  "round": 11,
+  "status": "TEST ONLY",
+  "title": "PickaxeClient.tierNow refuses malformed PickaxeTiers.MAX_TIER",
+  "fault": "tierNow passed PickaxeTiers.MAX_TIER to math.clamp without checking it was a finite number at least 1, so a malformed maximum broke tier display.",
+  "fix": "tierNow now resets malformed PickaxeTiers.MAX_TIER to 8 before math.clamp.",
+  "new_vs_earlier": "Fresh pass 50 guard; BETA_Pick inputs were guarded in pass 7, 9, 17 and 23, but the ladder maximum was not.",
+  "pass_note": "Pass 50 was claimed as free on newest main after pass 49 closed at 0f2e3cf7d; no pass was overwritten.",
+  "proof_dir": "captures/pickaxe-audit-pass50/round-11",
+  "test": "scripts/test/test_pickaxe_pass50_round11.py",
+  "source": "projects/hidden-gems-beta/src/client/PickaxeClient.luau",
+  "map_copy": "projects/hidden-gems/Client/PickaxeClient.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass50_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1345 tests in 0.791s OK (skipped=211)",
+  "stale_pins": "Ran 29 tests in 0.057s OK",
+  "commit": "358d53af6",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

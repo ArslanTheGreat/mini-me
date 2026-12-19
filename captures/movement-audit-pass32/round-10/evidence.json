@@ -1,0 +1,10 @@
+{
+ "pass": 32,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "b66be9c7",
+ "test": "scripts/test/test_movement_pass32_round10.py",
+ "fix": {
+  "Parkour.wallNormal": "Parkour.wallNormal returns zero components for a non-table wall."
+ }
+}

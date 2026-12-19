@@ -1,0 +1,34 @@
+{
+  "pass": 30,
+  "status": "TEST ONLY",
+  "rounds": 20,
+  "play_frames": 0,
+  "play_claim": false,
+  "focused_pass30_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 964 tests in 0.424s FAILED (failures=1, skipped=223)",
+  "focused_failures_note": "pre-existing test_pickaxe_pass8_round11 camShake pin on main, not pass 30",
+  "full_suite": "Ran 5041 tests in 91.348s FAILED (failures=8, skipped=1831)",
+  "full_suite_failures": [
+    "test_feed_mirrors_the_real_suite (test_count_mirror)",
+    "test_readme_mirrors_the_real_suite (test_count_mirror)",
+    "test_area_default_face (test_npc_pass5_round02)",
+    "test_display_name_trimmed (test_npc_pass5_round19)",
+    "test_area_accent (test_npc_pass6_round03)",
+    "test_invalid_face_colours (test_npc_pass6_round18)",
+    "test_id_trimmed (test_npc_pass6_round20)",
+    "test_cam_shake_token_guards (test_pickaxe_pass8_round11)"
+  ],
+  "queue_check": "QUEUE OK",
+  "proof_ledger": "PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2077 rows",
+  "maintain_check": "fails on the same 8 full-suite failures; no count mirror written because full suite is not green",
+  "map_copies_identical": true,
+  "commits": {
+    "R1": "8c76102c",
+    "R2-R3": "d6b9d146",
+    "R4": "16d0410d",
+    "R6-R9": "df52c73c",
+    "R5,10-16,19": "3719aadd",
+    "R17-R18": "0f7e6c0c",
+    "R20": "cff72422"
+  }
+}

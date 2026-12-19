@@ -1,0 +1,10 @@
+{
+ "pass": 48,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "62bea8f1d",
+ "test": "scripts/test/test_movement_pass48_round10.py",
+ "fix": {
+  "Landing.start watch": "Landing.start local watch(char) called detach and char:WaitForChild without checking char was an Instance; a non-Instance CharacterAdded argument errored. Landing.start watch now returns before detach and WaitForChild when char is not an Instance."
+ }
+}

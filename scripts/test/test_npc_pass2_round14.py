@@ -17,7 +17,10 @@ class NpcPass2Round14(unittest.TestCase):
         for path in (H.BETA / "server" / "NpcTalk.luau", H.MAP / "Server" / "NpcTalk.luau"):
             code = H.code_only(H.text(path))
             self.assertIn("for _, child in ipairs(model:GetChildren()) do", code, path)
-            self.assertIn("if prompt == nil and child:IsA(\"ProximityPrompt\") then", code, path)
+            # Pass 17 source commit f185fd21: the child prompt IsA check is guarded inside pcall.
+            self.assertIn("local okChild, isChild = pcall(function()", code, path)
+            self.assertIn("if okChild and isChild then", code, path)
+            self.assertIn("if prompt == nil then", code, path)
             self.assertIn("child:Destroy()", code, path)
         spec = r"""
 local marlow = makeModel("Person_shopkeeper", "Marlow", "Marlow")

@@ -1,0 +1,21 @@
+{
+  "pass": 40,
+  "round": 15,
+  "test_only": true,
+  "studio_play_frames": 0,
+  "commit": "46898419",
+  "title": "ToolOwn.pickaxeCurrent refuses a non-Instance player",
+  "fault": "pickaxeCurrent called player:GetAttribute on a non-Instance player.",
+  "fix": "pickaxeCurrent returns false for a non-Instance player before the tier read.",
+  "new_in_pass_40": "pass 28 round 20 guarded wantedIds' player; pickaxeCurrent was still unguarded.",
+  "sources": [
+    "projects/hidden-gems-beta/src/server/ToolOwn.luau",
+    "projects/hidden-gems/Server/ToolOwn.luau"
+  ],
+  "test": "scripts/test/test_pickaxe_pass40_round15.py",
+  "focused_result": "OK",
+  "saved": false,
+  "published": false,
+  "changed_swing_pose": false,
+  "changed_hit_design": false
+}

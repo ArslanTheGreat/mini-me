@@ -1,0 +1,10 @@
+{
+ "pass": 47,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "db38eaebb",
+ "test": "scripts/test/test_movement_pass47_round09.py",
+ "fix": {
+  "Locomotion.pick": "Locomotion.pick checks only that humanoid is truthy before humanoid:GetState(); a non-Instance value errors instead of returning idle. Locomotion.pick now returns idle when typeof(humanoid) is not Instance before calling GetState."
+ }
+}

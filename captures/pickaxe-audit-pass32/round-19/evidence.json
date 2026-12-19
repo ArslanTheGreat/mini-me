@@ -1,0 +1,19 @@
+{
+  "pass": 32,
+  "round": 19,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.ladderTrailColour glow channel type",
+  "fault": "PhysicalMining.ladderTrailColour passed non-number glow channel entries to tonumber and indexed a non-table glow, which errored at the boot TOOL build.",
+  "fix": "ladderTrailColour clears a non-table glow to nil and maps each channel through a type check before the existing tonumber read; the white fallback remains.",
+  "new_vs_earlier_passes": "Pass 27 round 13 guarded non-finite glow channels after tonumber and pass 3 round 18 pinned the ladder glow source; raw channel types were not guarded.",
+  "test": "scripts/test/test_pickaxe_pass32_round19.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass32_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1004 tests in 0.648s FAILED (failures=6, skipped=211); pre-existing pass335 rounds 7-11 and pass8 round11 camShake pin, not pass 32",
+  "commit": "4cd5d37d",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

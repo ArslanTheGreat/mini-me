@@ -1,0 +1,45 @@
+"""Pass 24 round 20: Reveal name width infinity guard."""
+from __future__ import annotations
+import re, sys, unittest
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from card_pass24_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
+
+TESTS = ROOT / 'scripts' / 'test'
+
+
+class T(unittest.TestCase):
+    def test_round(self) -> None:
+        check_pin(self, CLIENT, MAP_CLIENT, 'if math.abs(nameW) == math.huge then', '\tif math.abs(nameW) == math.huge then\n\t\tnameW = 320\n\t\tcinemaName.TextSize = 23\n\tend', '\tcinemaName.TextSize = if nameW < 300 then 20 elseif nameW < 360 then 23 else 26', '\tlocal t0 = os.clock()\n\tcinemaConn = RunService.Heartbeat:Connect')
+
+
+    def test_pass24_guard(self) -> None:
+        art_body = ART.read_text(encoding="utf-8")
+        cards_body = CLIENT.read_text(encoding="utf-8")
+        comp_body = COMP.read_text(encoding="utf-8")
+        for beta, mapped in ((ART, MAP_ART), (CLIENT, MAP_CLIENT), (COMP, MAP_COMP)):
+            self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+        for body in (art_body, cards_body, comp_body):
+            for banned in ("rainbow", "halo", "glow"):
+                self.assertNotIn(banned, body.lower())
+            self.assertNotIn("TweenService", body)
+            self.assertNotIn("TweenInfo", body)
+            self.assertNotIn('Instance.new("UITextSizeConstraint")', body)
+            for font in re.findall(r"Enum\.Font\.(\w+)", body):
+                self.assertTrue(font.startswith("BuilderSans"), font)
+        self.assertEqual(art_body.count("TextScaled = true"), 1)
+        self.assertEqual(art_body.count("corner.CornerRadius = UDim.new(0, CardArt.RADIUS)"), 2)
+        self.assertEqual(cards_body.count("Color3.fromRGB(186, 146, 84)"), 0)
+        self.assertEqual(comp_body.count("local cardsOn = true"), 1)
+        all_body = art_body + cards_body + comp_body
+        for token in ['Name plate corner left', 'Name plate corner right', 'Text box top corner left', 'Text box top corner right', 'Rank badge back foot', 'Page stat corner left', 'Page stat corner right', 'Heritage plate top rail', 'Heritage plate base rail', 'Detail mount side foot left', 'Detail mount side foot right', 'Reveal mount side foot left', 'Reveal mount side foot right', 'Reveal name plate rail top', 'Reveal name plate rail bottom', 'Reveal line edge left', 'Reveal line edge right', 'if type(g.id) ~= "string" then', 'local px = gui.AbsolutePosition.X', 'if math.abs(nameW) == math.huge then']:
+            self.assertIn(token, all_body, token)
+        for name in ['Name plate corner left', 'Name plate corner right', 'Text box top corner left', 'Text box top corner right', 'Rank badge back foot', 'Page stat corner left', 'Page stat corner right', 'Heritage plate top rail', 'Heritage plate base rail', 'Detail mount side foot left', 'Detail mount side foot right', 'Reveal mount side foot left', 'Reveal mount side foot right', 'Reveal name plate rail top', 'Reveal name plate rail bottom', 'Reveal line edge left', 'Reveal line edge right']:
+            self.assertIn(name, all_body, name)
+        for n in range(1, 21):
+            self.assertTrue((TESTS / f"test_card_pass24_round{n:02d}.py").exists(), n)
+        self.assertTrue((TESTS / "card_pass24_pin.py").exists())
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

@@ -1,0 +1,10 @@
+{
+ "pass": 15,
+ "round": 3,
+ "kind": "TEST ONLY",
+ "commit": "ca44a866",
+ "test": "scripts/test/test_world_pass15_round03.py",
+ "fix": {
+  "Claim.bestGirl collection and GIRLS tables": "bestGirl wrapped DeepWell.state in pcall but then iterated DeepWell.GIRLS and indexed state.collection raw, so a missing collection or girls list errored the shelf refresh.; bestGirl now requires state, state.collection and DeepWell.GIRLS to be tables and skips a non-table girl entry"
+ }
+}

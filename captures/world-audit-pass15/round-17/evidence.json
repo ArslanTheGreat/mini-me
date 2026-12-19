@@ -1,0 +1,10 @@
+{
+ "pass": 15,
+ "round": 17,
+ "kind": "TEST ONLY",
+ "commit": "ca44a866",
+ "test": "scripts/test/test_world_pass15_round17.py",
+ "fix": {
+  "VillageReveal.show Config.tierWeights table": "show read #Config.tierWeights raw in the clamp and the tier line, so a missing or malformed tier weight list errored the reveal card.; show now normalizes Config.tierWeights to a table with at least one entry before the clamp and the tier line"
+ }
+}

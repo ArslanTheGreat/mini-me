@@ -1,0 +1,17 @@
+{
+  "pass": 25,
+  "round": 19,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeSwing.faceAim refuses a non-number Health body",
+  "fault": "Fault: PickaxeSwing.faceAim let a non-number Health body pass as living and turn on a click.",
+  "fix": "faceAim returns false for a non-number Health Humanoid before the seated check.",
+  "test": "scripts/test/test_pickaxe_pass25_round19.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 864 tests in 0.389s ... OK (skipped=223)",
+  "commit": "a33c50cd",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

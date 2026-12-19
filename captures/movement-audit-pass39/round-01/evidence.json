@@ -1,0 +1,10 @@
+{
+ "pass": 39,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "ed7597ed7",
+ "test": "scripts/test/test_movement_pass39_round01.py",
+ "fix": {
+  "MovePose.easeLift": "MovePose.easeLift accepts numeric-string current and target operands like ease does instead of zeroing them."
+ }
+}

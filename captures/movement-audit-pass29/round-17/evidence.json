@@ -1,0 +1,10 @@
+{
+ "pass": 29,
+ "round": 17,
+ "kind": "TEST ONLY",
+ "commit": "9b80911e",
+ "test": "scripts/test/test_movement_pass29_round17.py",
+ "fix": {
+  "StancePoseRunner.frame": "StancePoseRunner.frame restores stand and publishes stand when Humanoid Health is infinite."
+ }
+}

@@ -29,14 +29,14 @@ end
 local function rubbleOf(node)
 	local t = {}
 	for _, p in ipairs(node:GetChildren()) do
-		if p.Name == "Rubble" then table.insert(t, p) end
+		if p.Name == "Rubble" and p:IsA("BasePart") then table.insert(t, p) end
 	end
 	return t
 end
 
 local function hideChunkAndRubble(node)
 	local chunk = node:FindFirstChild("Chunk")
-	if chunk then
+	if chunk and chunk:IsA("BasePart") then
 		chunk.Transparency = 1
 		chunk.CanCollide = false
 		chunk.CanQuery = false
@@ -59,7 +59,7 @@ end
 
 local function dropChunk(node)
 	local chunk = node:FindFirstChild("Chunk")
-	if not chunk then return end
+	if not (chunk and chunk:IsA("BasePart")) then return end
 	local weld = chunk:FindFirstChildOfClass("WeldConstraint")
 	if weld then weld:Destroy() end
 	chunk.CanCollide = true
@@ -70,6 +70,8 @@ local function dropChunk(node)
 	local ray = RaycastParams.new()
 	ray.FilterType = Enum.RaycastFilterType.Exclude
 	ray.FilterDescendantsInstances = { node }
+	ray.IgnoreWater = true
+	ray.RespectCanCollide = true
 	for i, r in ipairs(rubbleOf(node)) do
 		local at = chunk.Position + Vector3.new((i - 2) * 1.2, 0, 1.1)
 		local hit = workspace:Raycast(Vector3.new(at.X, chunk.Position.Y + 3, at.Z), Vector3.new(0, -40, 0), ray)
@@ -95,7 +97,8 @@ local function apply(node, stage)
 		show(listOf(node:FindFirstChild(name)), want)
 	end
 	if stage >= 3 then
-		if (node:FindFirstChild("Chunk") and node.Chunk.Transparency >= 1) or not node:FindFirstChild("Chunk") then
+		local chunk = node:FindFirstChild("Chunk")
+		if not (chunk and chunk:IsA("BasePart")) or chunk.Transparency >= 1 then
 			dropChunk(node)
 		end
 	else
@@ -116,7 +119,8 @@ local function triggerOf(node)
 end
 
 local function stageOf(trigger)
-	local raw = tonumber(trigger:GetAttribute("DamageStage"))
+	local value = trigger:GetAttribute("DamageStage")
+	local raw = if type(value) == "number" or type(value) == "string" then tonumber(value) else nil
 	if raw == nil or raw ~= raw or raw == math.huge or raw == -math.huge then
 		return 0
 	end

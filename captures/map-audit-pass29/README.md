@@ -1,0 +1,5 @@
+# Map audit pass 29 proofs (TEST ONLY)
+
+Pass 29 is 20 fresh map rounds on current main after pass 27, judged as a player walks the map: bench and core cutting, Hoverboard equip/dismount, plaza and street clutter, world paint classification, vault-route floor patches, warp pads and Gemkin mine stats, alongside spawn, quest board and notice, left tracker, HUD at 320 px, doors, plaza rim and floor edges, Deep Well, Lost Meridian, grade III seam and great tree checks. All 20 rounds are source and focused-test proof only. Real Studio Play walk-around proof on TahaLaptop is owed.
+
+The 5 old map-lane pins from `docs/WHERE-WE-ARE.md` are green on this tree: `test_map_pass26_round1`, `round2`, `round3`, `round20` and `test_map_pass4_round6` (`Ran 7 tests OK`, 2 skipped). Each round-XX/proof.md records the fault, the fix, the focused test result and the owed Play check. 0 real Studio Play frames exist in this cloud chat. Lighting stays dim and hazy; no lighting pass was run. HUD, lighting, movement, pickaxe and Boofy read-only files were not touched.

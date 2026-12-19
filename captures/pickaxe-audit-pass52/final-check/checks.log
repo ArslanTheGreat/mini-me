@@ -1,0 +1,14 @@
+Pass 52 final check TEST ONLY
+claim: 6637a6baf
+fix: 2e2d242e3
+failing-first: Ran 20 tests in 0.008s FAILED (failures=20)
+focused pass 52: Ran 20 tests in 0.005s OK
+focused pickaxe: Ran 1385 tests in 0.807s OK (skipped=211)
+stale pins: Ran 29 tests in 0.044s OK
+baseline: BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+queue: queues: 4, all with DONE, NOW and NEXT, none idle / QUEUE OK
+proof ledger: PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3496 rows
+map copies: cmp OK for all 8 BETA and map pairs
+full suite once on 2e2d242e3: Ran 6866 tests in 150.436s; FAILED (failures=89, skipped=1584); 0 pass 52 or pickaxe-lane failures
+outside lane: map 57, NPC 22, module contract 3, count mirror 2, first-two-minutes audit 2, luau parse 1, HUD/zones 1, live mining wiring 1
+studio play frames: 0

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R02 break dust writes only its own pool</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuiceClient.breakDust: reads made.breakDust, count clamped to 4 break parts; plain impact dust is left alone in made.dust.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 62 - break replaces impact</text>
+            <rect x="20" y="50" width="290" height="110" rx="8" fill="#12161d"/>
+      <circle cx="70" cy="95" r="15" fill="#a89278" opacity="0.85"/>
+      <circle cx="122" cy="95" r="15" fill="#a89278" opacity="0.85"/>
+      <circle cx="174" cy="95" r="15" fill="#a89278" opacity="0.85"/>
+      <circle cx="226" cy="95" r="15" fill="#a89278" opacity="0.85"/>
+      <text x="20" y="180" fill="#ef7b7b">plain puffs cancelled by breakDust</text>
+
+      <text x="12" y="218" fill="#9aa4b2">breakDust took made.dust slots</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 62 - both play</text>
+            <rect x="20" y="44" width="290" height="78" rx="8" fill="#12161d"/>
+      <circle cx="68" cy="74" r="11" fill="#c9b08c" opacity="0.85"/>
+      <circle cx="124" cy="74" r="11" fill="#c9b08c" opacity="0.85"/>
+      <circle cx="180" cy="74" r="11" fill="#c9b08c" opacity="0.85"/>
+      <circle cx="236" cy="74" r="11" fill="#c9b08c" opacity="0.85"/>
+      <text x="20" y="116" fill="#9aa4b2">HG_HitDust: smaller plain impact puff</text>
+      <rect x="20" y="132" width="290" height="96" rx="8" fill="#12161d"/>
+      <circle cx="64" cy="172" r="17" fill="#a89278" opacity="0.85"/>
+      <circle cx="120" cy="172" r="17" fill="#a89278" opacity="0.85"/>
+      <circle cx="176" cy="172" r="17" fill="#a89278" opacity="0.85"/>
+      <circle cx="232" cy="172" r="17" fill="#a89278" opacity="0.85"/>
+      <text x="20" y="214" fill="#8fd694">HG_BreakDust: wider break puff</text>
+
+      <text x="12" y="218" fill="#9aa4b2">breakDust now uses made.breakDust</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Plain impact dust keeps its tween.</text>
+      <text x="18" y="86">Break dust plays beside it, not over it.</text>
+      <text x="18" y="108">Same 0.42 s break fade and 0.36 s dust fade.</text>
+      <text x="18" y="130">onImpact still calls dust, then break dust.</text>
+      <text x="18" y="152">Weak spot still hides on the breaking blow.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">no cancelled plain dust tween</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: plain puff and break puff both visible on a breaking blow</text>  </g>
+</svg>

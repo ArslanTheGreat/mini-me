@@ -1,0 +1,21 @@
+{
+  "pass": 55,
+  "round": 4,
+  "status": "TEST ONLY",
+  "title": "PickaxeSwing.playR6 guards malformed pattern totals",
+  "fault": "PickaxeSwing.playR6 wrote PickaxeClip.PATTERN_TOTAL_FRAMES and PATTERN_TOTAL_SECONDS into character attributes without checking they were numbers, so a malformed total errored the swing setup.",
+  "fix": "PickaxeSwing.playR6 now resets malformed pattern totals to 20 and 20 / 30 before the attribute writes.",
+  "pass_note": "Pass 55 was free on newest main `990605646` after pass 54 closed; no pass was overwritten. Fix commit `2e3f1f063`.",
+  "proof_dir": "captures/pickaxe-audit-pass55/round-04",
+  "test": "scripts/test/test_pickaxe_pass55_round04.py",
+  "source": "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau",
+  "map_copy": "projects/hidden-gems/Shared/PickaxeSwing.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass55_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1576 tests in 1.556s OK (skipped=227)",
+  "commit": "2e3f1f063",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

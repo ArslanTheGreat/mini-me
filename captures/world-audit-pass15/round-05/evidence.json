@@ -1,0 +1,10 @@
+{
+ "pass": 15,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "ca44a866",
+ "test": "scripts/test/test_world_pass15_round05.py",
+ "fix": {
+  "GuidePanel.draw Config.gradeNames table": "draw indexed Config.gradeNames[row.tier] raw, so a missing or malformed grade list errored the guidebook page build.; draw now normalizes Config.gradeNames to a table before the row loop"
+ }
+}

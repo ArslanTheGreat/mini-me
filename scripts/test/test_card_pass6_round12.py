@@ -24,9 +24,10 @@ class CardPass6Round12(unittest.TestCase):
             "\t\tchipViewW = 320\n"
             "\tend\n"
             "\tlocal chipW = math.max(140, math.min(220, chipViewW - 28))\n"
-            "\trevealChip.Size = UDim2.fromOffset(chipW, 42)"
         )
         self.assertIn(clean, block)
+        # 0b30f7d8 round 16: narrow phones use a 34 px chip height.
+        self.assertIn("revealChip.Size = UDim2.fromOffset(chipW, if chipViewW < 390 then 34 else 42)", block)
         self.assertLess(block.index('revealChip.Text = "New card: '), block.index(clean))
         self.assertLess(block.index(clean), block.index("revealChip.Visible = not cinema.Visible"))
         self.assertIn("revealChip.Size = UDim2.fromOffset(220, 42)", body)

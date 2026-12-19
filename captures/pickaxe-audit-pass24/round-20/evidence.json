@@ -1,0 +1,17 @@
+{
+  "pass": 24,
+  "round": 20,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife.sendAssist refuses a non-finite position",
+  "fault": "Fault: MineLife.sendAssist built a CFrame.lookAt and step loop from a non-finite assist position. Fix: sendAssist refuses a non-Vector3 or non-finite position before finding the source girl.",
+  "fix": "sendAssist refuses a non-Vector3 or non-finite position before finding the source girl.",
+  "test": "scripts/test/test_pickaxe_pass24_round20.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 844 tests in 0.375s ... OK (skipped=223)",
+  "commit": "4adff25c",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

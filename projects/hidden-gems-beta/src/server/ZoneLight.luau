@@ -36,11 +36,49 @@ local function zoneOf(position)
 	return CaveLight.pick(position, areas)
 end
 
+local dayCycle = nil
+
+local function update(applyDay)
+	local here = nil
+	for _, player in ipairs(Players:GetPlayers()) do
+		local ch = player.Character
+		local root = ch and ch:FindFirstChild("HumanoidRootPart")
+		local area = root and root:IsA("BasePart") and zoneOf(root.Position) or nil
+		if player:GetAttribute(ZoneLight.AREA_ATTRIBUTE) ~= area then
+			player:SetAttribute(ZoneLight.AREA_ATTRIBUTE, area)
+		end
+		if area and not here then
+			here = area
+		end
+	end
+	if here then
+		if applied ~= here then
+			applied = here
+			-- Brightness pass 3: DayCycle yields only on boolean true (`HG_DarkZone == true`). This used
+			-- to store the area name string, so the surface clock never held and the server kept writing
+			-- day light over the cave fade every 0.25 s. The area name stays on player.HG_CaveArea.
+			workspace:SetAttribute(ZoneLight.DARK_ATTRIBUTE, true)
+			print(string.format("[ZoneLight] a player is in %s: the surface clock holds while the client fades", here))
+		end
+	elseif applied then
+		applied = nil
+		workspace:SetAttribute(ZoneLight.DARK_ATTRIBUTE, nil)
+		print("[ZoneLight] the last player left the workings; the surface clock takes the light back")
+		if applyDay and dayCycle then
+			pcall(function()
+				dayCycle.apply(dayCycle.hour(), true)
+			end)
+		end
+	end
+	return here
+end
+
 function ZoneLight.start(DayCycle)
 	if workspace:GetAttribute("HG_ZoneLight") then
 		return
 	end
 	workspace:SetAttribute("HG_ZoneLight", true)
+	dayCycle = DayCycle
 	areas = CaveLight.measure()
 	-- The boxes are published, so the client paints from the same geometry the server measures. One
 	-- measurement, one rule, no drift between the two sides.
@@ -65,40 +103,20 @@ function ZoneLight.start(DayCycle)
 
 	local accrued = 0
 	RunService.Heartbeat:Connect(function(dt)
+		if type(dt) ~= "number" or dt ~= dt or dt == math.huge or dt == -math.huge or dt < 0 then
+			return
+		end
 		accrued += dt
 		if accrued < ZoneLight.STEP_SECONDS then
 			return
 		end
 		accrued = 0
-		local here = nil
-		for _, player in ipairs(Players:GetPlayers()) do
-			local ch = player.Character
-			local root = ch and ch:FindFirstChild("HumanoidRootPart")
-			local area = root and zoneOf((root :: BasePart).Position) or nil
-			if player:GetAttribute(ZoneLight.AREA_ATTRIBUTE) ~= area then
-				player:SetAttribute(ZoneLight.AREA_ATTRIBUTE, area)
-			end
-			if area and not here then
-				here = area
-			end
-		end
-		if here then
-			if applied ~= here then
-				applied = here
-				workspace:SetAttribute(ZoneLight.DARK_ATTRIBUTE, here)
-				print(string.format("[ZoneLight] a player is in %s: the surface clock holds while the client fades", here))
-			end
-		elseif applied then
-			applied = nil
-			workspace:SetAttribute(ZoneLight.DARK_ATTRIBUTE, nil)
-			print("[ZoneLight] the last player left the workings; the surface clock takes the light back")
-							if DayCycle then
-					pcall(function()
-						DayCycle.apply(DayCycle.hour(), true)
-					end)
-				end
-		end
+		update(true)
 	end)
+end
+
+function ZoneLight.refresh()
+	return update(false)
 end
 
 function ZoneLight.report(): string

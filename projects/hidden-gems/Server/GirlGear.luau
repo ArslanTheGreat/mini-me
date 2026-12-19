@@ -108,6 +108,12 @@ end
 
 -- a seam drops a tool part; a deeper tier drops a better grade
 function GirlGear.dropFromSeam(player: Player, tier: string)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return nil
+	end
+	if type(tier) ~= "string" then
+		return nil
+	end
 	local rank = ({ timber = 1, village = 1, dark = 2, vault = 3 })[tier] or 1
 	local grade = if rank >= 3 then (math.random() < 0.35 and "S" or "A") elseif rank == 2 then "B" else "C"
 	if math.random() > 0.5 then
@@ -120,6 +126,12 @@ end
 
 -- Marlow's rush core bank drops a charm
 function GirlGear.dropFromBank(player: Player, tier: string)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return nil
+	end
+	if type(tier) ~= "string" then
+		return nil
+	end
 	local grade = if tier == "vault" then "S" elseif tier == "dark" then "A" else "B"
 	local item = makeItem("charm", grade, "bank")
 	push(player, item)
@@ -128,6 +140,12 @@ end
 
 -- a creature drops a helmet; the vault crab and the worm drop the better ones
 function GirlGear.dropFromCreature(player: Player, kind: string)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return nil
+	end
+	if type(kind) ~= "string" then
+		return nil
+	end
 	local grade = if kind == "worm" or kind == "crab" then "B" else "C"
 	if math.random() > 0.6 then
 		grade = if grade == "B" then "A" else "B"
@@ -139,6 +157,9 @@ end
 
 -- ---------------------------------------------------------------- the look
 local function girlModel(girlId: string): Model?
+	if type(girlId) ~= "string" then
+		return nil
+	end
 	local folder = workspace:FindFirstChild("DeepWellGirls")
 	if not folder then
 		return nil
@@ -253,6 +274,9 @@ local function applyStats(girlId: string, equipped)
 end
 
 function GirlGear.dressAll(player: Player)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return
+	end
 	local set = outfitOf(player)
 	for girlId, equipped in pairs(set) do
 		local signature = table.concat({
@@ -276,6 +300,9 @@ end
 -- ---------------------------------------------------------------- the numbers
 -- Shards per hit on a timber seam is 10 a seam over 4 hits: the tool adds to that
 function GirlGear.dustOnHit(player: Player): number
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return 0
+	end
 	local set = outfitOf(player)
 	local equipped = set.miner
 	if not equipped or not equipped.hands then
@@ -285,15 +312,27 @@ function GirlGear.dustOnHit(player: Player): number
 end
 
 function GirlGear.dustPerHit(perSeam: number, hits: number): number
-	return (perSeam or 0) / math.max(1, hits or 1)
+	if type(perSeam) ~= "number" or perSeam ~= perSeam or perSeam == math.huge or perSeam == -math.huge then
+		perSeam = 0
+	end
+	if type(hits) ~= "number" or hits ~= hits or hits == math.huge or hits == -math.huge then
+		hits = 1
+	end
+	return perSeam / math.max(1, hits)
 end
 
 function GirlGear.health(player: Player, girlId: string): number
+	if typeof(player) ~= "Instance" or not player:IsA("Player") or type(girlId) ~= "string" then
+		return GirlGear.BASE_HEALTH
+	end
 	local equipped = outfitOf(player)[girlId] or {}
 	return GirlGear.BASE_HEALTH + ((equipped.head and equipped.head.effective) or 0)
 end
 
 function GirlGear.charge(player: Player, girlId: string): number
+	if typeof(player) ~= "Instance" or not player:IsA("Player") or type(girlId) ~= "string" then
+		return GirlGear.BASE_CHARGE
+	end
 	local equipped = outfitOf(player)[girlId] or {}
 	return GirlGear.BASE_CHARGE + ((equipped.charm and equipped.charm.effective) or 0)
 end
@@ -312,6 +351,15 @@ end
 
 -- the item must match the socket: a helmet will not go in the hands socket
 local function fit(player: Player, girlId: string, socket: string): (boolean, string)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return false, "No player."
+	end
+	if type(girlId) ~= "string" then
+		return false, "No girl."
+	end
+	if not GirlGear.VALUE[socket] then
+		return false, "That socket does not exist."
+	end
 	local girl = girlById(girlId)
 	local name = girl and girl.name or string.upper(girlId)
 	local bag = bagOf(player)
@@ -406,6 +454,12 @@ function GirlGear.equipBest(player: Player, girlId: string)
 end
 
 function GirlGear.clear(player: Player, girlId: string)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return false, "No player."
+	end
+	if type(girlId) ~= "string" or girlId == "" then
+		return false, "No girl."
+	end
 	outfitOf(player)[girlId] = {}
 	GirlGear.dressAll(player)
 	local model = girlModel(girlId)
@@ -420,6 +474,9 @@ end
 
 -- ---------------------------------------------------------------- the panel state
 function GirlGear.state(player: Player)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return { girls = {} }
+	end
 	local DeepWell = Deep()
 	local girls = {}
 	local set = outfitOf(player)

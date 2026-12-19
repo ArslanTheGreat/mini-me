@@ -1,0 +1,10 @@
+{
+ "pass": 18,
+ "round": 8,
+ "kind": "TEST ONLY",
+ "commit": "111e91e44",
+ "test": "scripts/test/test_world_pass18_round08.py",
+ "fix": {
+  "WorldPaint.luma Read c.R, c.G and c.B straight off any value, so a non-Color3 errored the brightness helper.": "WorldPaint.luma Returns 0 unless c is a Color3."
+ }
+}

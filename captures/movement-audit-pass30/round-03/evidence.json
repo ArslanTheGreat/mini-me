@@ -1,0 +1,10 @@
+{
+ "pass": 30,
+ "round": 3,
+ "kind": "TEST ONLY",
+ "commit": "0595061c",
+ "test": "scripts/test/test_movement_pass30_round03.py",
+ "fix": {
+  "SprintStamina.reset": "SprintStamina.reset returns a non-table state unchanged instead of indexing a number."
+ }
+}

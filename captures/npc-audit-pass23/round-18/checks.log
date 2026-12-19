@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_cachedoors_name_pcall (scripts.test.test_npc_pass23_round18.NpcPass23Round18.test_cachedoors_name_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass23-wt\scripts\test\test_npc_pass23_round18.py", line 13, in test_cachedoors_name_pcall
+    self.assertIn("local okDoorName, rawName = pcall(function() local rawName = d.Name return rawName end)", flat, path)
+AssertionError: 'local okDoorName, rawName = pcall(function() local rawName = d.Name return rawName end)' not found in 'local function cacheDoors() doors = {} local okList, list = pcall(function() return workspace:GetDescendants() end) if not okList or type(list) ~= "table" then print(string.format("[Folk] %d doorways on record", #doors)) return end for _, d in ipairs(list) do local okPart, isPart = pcall(function() return d:IsA("BasePart") end) if okPart and isPart then local rawName = d.Name if type(rawName) == "string" then local label = string.lower(rawName) if string.find(label, "door", 1, true) then table.insert(doors, d) end end end end print(string.format("[Folk] %d doorways on record", #doors)) end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass23-wt\projects\hidden-gems-beta\src\server\TownFolk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.026s
+
+OK
+
+REGRESSION:
+...ssssssssssss..................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 465 tests in 8.942s
+
+OK (skipped=12)

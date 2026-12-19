@@ -33,6 +33,14 @@ local IRIS = {
 }
 
 local function part(parent, name, size, colour, cf, shape, material)
+	if typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or typeof(cf) ~= "CFrame"
+		or (shape ~= nil and typeof(shape) ~= "EnumItem") or (material ~= nil and typeof(material) ~= "EnumItem")
+		or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z
+		or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge
+		or cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z
+		or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Size = size
@@ -197,6 +205,12 @@ end
 
 -- light or dark version of a colour, for the collar and the edges
 local function lighten(c, amount)
+	if typeof(c) ~= "Color3" then
+		return c
+	end
+	if type(amount) ~= "number" or amount ~= amount or math.abs(amount) == math.huge then
+		amount = 0
+	end
 	return Color3.new(
 		math.clamp(c.R + amount, 0, 1),
 		math.clamp(c.G + amount, 0, 1),
@@ -207,7 +221,19 @@ end
 -- ---------------------------------------------------------------- the whole chibi
 -- cf is the ground point under her feet, looking down her front (-Z is front)
 function Chibi.build(parent, girl, cf, scale, anchored)
-	local s = scale or 1
+	if typeof(parent) ~= "Instance" then
+		return nil
+	end
+	if type(girl) ~= "table" then
+		return nil
+	end
+	if typeof(cf) ~= "CFrame" then
+		return nil
+	end
+	if type(girl.id) ~= "string" or girl.id == "" then
+		return nil
+	end
+	local s = if type(scale) == "number" and scale == scale and math.abs(scale) ~= math.huge and scale > 0 then scale else 1
 	local model = Instance.new("Model")
 	model.Name = "Chibi_" .. girl.id
 	model:SetAttribute("HG_Chibi", girl.id)
@@ -218,7 +244,13 @@ function Chibi.build(parent, girl, cf, scale, anchored)
 
 	-- her own five colours: hair, cloth, skin, eye and the thin family trim
 	local skin = girl.skinColour or girl.skin
+	if typeof(skin) ~= "Color3" then
+		skin = Color3.fromRGB(232, 196, 168)
+	end
 	local cloth = girl.clothColour or girl.cloth
+	if typeof(cloth) ~= "Color3" then
+		cloth = Color3.fromRGB(186, 146, 84)
+	end
 	local trim = girl.trimColour or girl.familyColour or Color3.fromRGB(186, 146, 84)
 	local headSize = Chibi.HEAD * s
 	local bodyTop = 1.04 * s -- body runs from the feet to here, and the head sits on it
@@ -297,7 +329,7 @@ Chibi.RULES = {
 }
 
 function Chibi.measure(girl, scale)
-	local s = scale or 1
+	local s = if type(scale) == "number" and scale == scale and math.abs(scale) ~= math.huge and scale > 0 then scale else 1
 	local headSize = Chibi.HEAD * s
 	local eyeH = headSize * 0.34
 	local eyeW = eyeH * 0.80
@@ -354,8 +386,17 @@ end
 
 -- every girl in the roster, so a 44th row is checked the moment it is added
 function Chibi.checkAll(roster)
+	if type(roster) ~= "table" or type(roster.all) ~= "table" then
+		return 0, {}
+	end
 	local bad, total = {}, 0
-	for _, girl in ipairs(roster.all or {}) do
+	for _, girl in ipairs(roster.all) do
+		if type(girl) ~= "table" then
+			continue
+		end
+		if type(girl.id) ~= "string" or girl.id == "" then
+			continue
+		end
 		total = total + 1
 		for _, msg in ipairs(Chibi.check(girl)) do
 			table.insert(bad, girl.id .. ": " .. msg)
@@ -368,12 +409,16 @@ Chibi.lighten = lighten
 
 -- a slow bob and a slight lean, driven on the client, so she reads alive without a Humanoid
 function Chibi.animate(model, seed)
+	if typeof(model) ~= "Instance" then
+		return nil
+	end
 	local root = model.PrimaryPart
 	if not root then
 		return nil
 	end
 	local base = root.CFrame
-	local phase = (seed or 0) * 0.7
+	local seedValue = if type(seed) == "number" and seed == seed and math.abs(seed) ~= math.huge then seed else 0
+	local phase = seedValue * 0.7
 	local t0 = os.clock()
 	local conn
 	conn = RunService.Heartbeat:Connect(function()

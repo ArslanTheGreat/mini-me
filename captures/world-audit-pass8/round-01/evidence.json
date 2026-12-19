@@ -1,0 +1,10 @@
+{
+ "pass": 8,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "e8f42263",
+ "test": "scripts/test/test_world_pass8_round01.py",
+ "fix": {
+  "UltimateBar": "Adds OUTCOME_HOLD 3.0, outcomeText/outcomeUntil, draw clears the hold and done resets lastText and draws."
+ }
+}

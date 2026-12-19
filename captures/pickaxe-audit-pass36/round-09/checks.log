@@ -1,0 +1,14 @@
+PICKAXE AUDIT PASS 36 ROUND 09
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass36_round09.py
+COMMIT: a04c4dfa (fresh replacement fix commit after pass 35 overlap)
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass36_round*.py'  # before fresh fix
+FAILED (failures=3) exit 1 on the three fresh replacement rounds (03, 09, 10)
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass36_round*.py'  # after fresh fix
+Ran 20 tests in 0.009s
+OK exit 0
+
+$ cmp BETA and map copy
+identical

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R02 weak spot restores a 6% tier hint on dark tiers</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG weakSpotDarkHint 0.06; weakSpot adds a 6% glow mix after tierCalm only when isDarkTier() is true.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 64 - hint can read plain</text>
+      <rect x="20" y="48" width="290" height="128" rx="8" fill="#10141b"/>
+      <circle cx="82" cy="108" r="24" fill="#f4edff"/>
+      <circle cx="160" cy="108" r="24" fill="#f7f5ef"/>
+      <circle cx="238" cy="108" r="24" fill="#f1eefe"/>
+      <text x="30" y="160" fill="#9aa4b2" font-size="12">obsidian/uranium weak spot near white</text>
+      <text x="30" y="184" fill="#ffd27a" font-size="12">tier hint only ~13% after calm</text>
+      <text x="12" y="218" fill="#9aa4b2">no dark tier restore</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 65 - +6% tier glow</text>
+      <rect x="20" y="48" width="290" height="128" rx="8" fill="#10141b"/>
+      <circle cx="82" cy="108" r="24" fill="#e3d0ff"/>
+      <circle cx="160" cy="108" r="24" fill="#eeeaf0"/>
+      <circle cx="238" cy="108" r="24" fill="#e6dcff"/>
+      <text x="30" y="160" fill="#8fd694" font-size="12">6% toward profileNow().glow</text>
+      <text x="30" y="184" fill="#ffd27a" font-size="12">obsidian reads violet, uranium soft pearl</text>
+      <text x="12" y="218" fill="#9aa4b2">if isDarkTier(): spotColour:Lerp(glow, 0.06)</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#dbe2ea" font-size="12">Runs after tierCalm (0.06).</text>
+      <text x="18" y="86" fill="#dbe2ea" font-size="12">Still near white core.</text>
+      <text x="18" y="108" fill="#dbe2ea" font-size="12">Hint reads, not flat white/grey.</text>
+      <text x="18" y="130" fill="#dbe2ea" font-size="12">Clamp 0 to 0.2.</text>
+      <text x="18" y="152" fill="#dbe2ea" font-size="12">Other tiers keep pass 64 look.</text>
+      <text x="12" y="218" fill="#9aa4b2">weak spot hint reads on dark tiers</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: weak spot on obsidian looks faintly violet and on uranium faintly pearly, not plain white or grey</text>  </g>
+</svg>

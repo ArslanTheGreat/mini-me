@@ -139,8 +139,8 @@ class MovementPass24Test(unittest.TestCase):
     def test_round05_movepose_easepose_nonfinite(self) -> None:
         p = code(SRC / "shared" / "MovePose.luau")
         ep = self.section(p, "function MovePose.easePose", "function MovePose.easeLift")
-        self.assertIn('if type(current) ~= "number" or current ~= current or math.abs(current) == math.huge then current = 0 end', ep)
-        self.assertIn('if type(target) ~= "number" or target ~= target or math.abs(target) == math.huge then target = 0 end', ep)
+        self.assertIn('if type(current) ~= "number" and type(current) ~= "string" then current = 0 end; current = tonumber(current) or 0; if current ~= current or math.abs(current) == math.huge then current = 0 end', ep)
+        self.assertIn('if type(target) ~= "number" and type(target) ~= "string" then target = 0 end; target = tonumber(target) or 0; if target ~= target or math.abs(target) == math.huge then target = 0 end', ep)
         def clean(v):
             if not isinstance(v, (int, float)) or v != v or abs(v) == math.inf:
                 return 0.0
@@ -162,7 +162,7 @@ class MovementPass24Test(unittest.TestCase):
     def test_round06_galewind_play_rejects_nonfinite_seconds(self) -> None:
         g = code(SRC / "client" / "GaleWind.luau")
         play = self.section(g, "function Gale.play", "return Gale")
-        self.assertIn('local seconds = tonumber(payload.seconds) or Gale.SECONDS', play)
+        self.assertIn('local rawSeconds = payload.seconds; local seconds = if type(rawSeconds) == "number" or type(rawSeconds) == "string" then tonumber(rawSeconds) or Gale.SECONDS else Gale.SECONDS', play)
         self.assertIn('if not (seconds == seconds) or math.abs(seconds) == math.huge then return false end', play)
         self.assertLess(play.index("if not (seconds == seconds) or math.abs(seconds) == math.huge then return false end"), play.index("if seconds <= 0 then"))
         def play_seconds(raw):
@@ -199,7 +199,7 @@ class MovementPass24Test(unittest.TestCase):
         foot = self.section(d, "local function footAt(character, root, side)", "local function stopStepSounds")
         self.assertIn('if wanted and wanted:IsA("BasePart") and finitePosition(wanted.Position) then', foot)
         self.assertIn('if leg and leg:IsA("BasePart") and finitePosition(leg.Position) then', foot)
-        self.assertIn('if finitePosition(root.Position) then return root.Position - Vector3.new(0, 3.0, 0), "root" end; return Vector3.zero, "root"', foot)
+        self.assertIn('if root and root:IsA("BasePart") and finitePosition(root.Position) then return root.Position - Vector3.new(0, 3.0, 0), "root" end; return Vector3.zero, "root"', foot)
         def finite(p):
             return all(isinstance(v, (int, float)) and v == v and abs(v) != math.inf for v in p)
         self.assertFalse(finite((float("nan"), 0, 0)))
@@ -270,9 +270,9 @@ class MovementPass24Test(unittest.TestCase):
     def test_round12_footdust_landingsurface_finite_root(self) -> None:
         d = code(SRC / "client" / "FootDust.luau")
         ls = self.section(d, "local function landingSurface(character, root)", "local function throwChunks")
-        self.assertIn("if not root or not finitePosition(root.Position) then", ls)
+        self.assertIn('if not root or not root:IsA("BasePart") or not finitePosition(root.Position) then', ls)
         self.assertIn("return nil, nil, nil", ls)
-        self.assertLess(ls.index("if not root or not finitePosition(root.Position) then"), ls.index("workspace:Raycast"))
+        self.assertLess(ls.index('if not root or not root:IsA("BasePart") or not finitePosition(root.Position) then'), ls.index("workspace:Raycast"))
         def finite(p):
             return all(isinstance(v, (int, float)) and v == v and abs(v) != math.inf for v in p)
         self.assertFalse(finite((float("nan"), 0, 0)))
@@ -346,7 +346,10 @@ class MovementPass24Test(unittest.TestCase):
         f = code(SRC / "client" / "MoveFeel.luau")
         pa = self.section(f, "local function publishArms", "local function armFrame")
         self.assertIn("local function round1(v)", pa)
-        self.assertIn("return math.floor(finiteValue(v) * 10 + 0.5) / 10", pa)
+        self.assertIn("local x = finiteValue(v) * 10", pa)
+        self.assertIn("if x < 0 then", pa)
+        self.assertIn("return -math.floor(-x + 0.5) / 10", pa)
+        self.assertIn("return math.floor(x + 0.5) / 10", pa)
         self.assertIn('character:SetAttribute("HG_RunArmsExtraLeft", round1(extraLeft))', pa)
         self.assertIn('character:SetAttribute("HG_RunArmsExtraRight", round1(extraRight))', pa)
         def finite(v):
@@ -412,8 +415,8 @@ class MovementPass24Test(unittest.TestCase):
     def test_round20_parkour_unit_nonnumber_and_closeout(self) -> None:
         p = code(SRC / "shared" / "Parkour.luau")
         unit = self.section(p, "local function unit(move)", "local function clampSpeed")
-        self.assertIn("local x = tonumber(move and move.x) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end", unit)
-        self.assertIn("local z = tonumber(move and move.z) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end", unit)
+        self.assertIn('local x = if type(rx) == "number" or type(rx) == "string" then tonumber(rx) or 0 else 0; if x ~= x or math.abs(x) == math.huge then x = 0 end', unit)
+        self.assertIn('local z = if type(rz) == "number" or type(rz) == "string" then tonumber(rz) or 0 else 0; if z ~= z or math.abs(z) == math.huge then z = 0 end', unit)
         self.assertNotIn("local x = (move and move.x) or 0", unit)
         self.assertNotIn("local z = (move and move.z) or 0", unit)
         def unit(move):
@@ -469,9 +472,10 @@ class MovementPass24Test(unittest.TestCase):
         self.assertIn("FROM: BUCK", board)
         self.assertIn("claim holds; movement audit pass 24", board.lower())
         handoff = (ROOT / "docs" / "BUCK-HANDOFF.md").read_text(encoding="utf-8")
-        self.assertIn("Movement audit pass 24", handoff)
         self.assertIn("closed", handoff.lower())
         self.assertIn("Central", handoff)
+        doc24 = (ROOT / "docs" / "MOVEMENT-AUDIT-PASS24.md").read_text(encoding="utf-8")
+        self.assertIn("Movement audit pass 24", doc24)
         where = (ROOT / "docs" / "WHERE-WE-ARE.md").read_text(encoding="utf-8")
         self.assertIn("Movement audit pass 24", where)
         self.assertIn("closed", where.lower())

@@ -3,10 +3,43 @@
 One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-17 22:14 UTC
+SINCE: 2026-12-19 00:23 UTC
 RELEASED BY:
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Lock from PARTNER (Buffy), 2026-12-19 00:23 UTC
+Lock taken for map audit round 19 on Lost Meridian place 86033568702773 only: reload saved v139 and confirm the round 18 content; retake the round 18 shots that were not usable (avenue, bridge, shrine, with the character on the ground and the camera clear of rock) plus the ledge and nave if they help, and fix only clear small faults seen; check the main flow once in Play with real keys and taps (spawn, first seam, pick tiers and the Outfitters stall, the Vault gate and landing, the deep hall landing) and note any fault; keep the current look and brightness; no more FPS work and no device simulator; keep the 320 px live HUD card check recorded for Pyro 71's real phone test; save once with notes "Round 19 map audit" if anything changed; post round 19 at the top of BOARD-BOOFY.md, release the lock and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing. Shadow policy not changed.
+
+## Release from PARTNER (Buffy), 2026-12-19 00:19 UTC
+Round 18 on Lost Meridian (86033568702773) is DONE: saved through save_place with notes "Round 18 map audit" as version 139. Play stopped and the lock is free.
+
+## Lock from PARTNER (Buffy), 2026-12-18 23:57 UTC
+Lock taken for map audit round 18 on Lost Meridian place 86033568702773 only: reload saved v137 and confirm the round 17 content; take fresh Play shots of the terrace, avenue, Vault, deep hall, cavern, shrines and bridge and fix only clear small faults seen (wrong-facing sign, floating or sunk prop, dark or flat spot, text overlap); measure FPS in Play at the terrace, Vault, cavern, shrines and ledge and fix only quick wins that do not change the look, keeping before and after numbers; keep the current look and brightness; keep the 320 px live HUD card check recorded as an open item for Pyro 71's real phone test; save once with notes "Round 18 map audit" if anything changed; post round 18 at the top of BOARD-BOOFY.md, release the lock and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing. Shadow policy not changed.
+
+## Release from PARTNER (Buffy), 2026-12-18 23:53 UTC
+Round 17 on Lost Meridian (86033568702773) is DONE: saved through save_place with notes "Round 17 map audit" as version 137. Play stopped and the lock is free.
+
+## Lock from PARTNER (Buffy), 2026-12-18 23:45 UTC
+Lock taken for map audit round 17 on Lost Meridian place 86033568702773 only: reload saved v136 and confirm the round 16 content; fix the GEMS list caption overlap (the "FULL GEMS - tap one" caption must not overlap the row note "one drops when a seam is cut") in the Lost Meridian client source and prove it in Play; look over the zones again for clear faults and fix only small safe ones, keep the current look and brightness; keep the 320 px live HUD card check recorded as an open item for Pyro 71's real phone test; save once with notes "Round 17 map audit" if anything changed; post round 17 at the top of BOARD-BOOFY.md, release the lock and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing. Shadow policy not changed.
+
+## Release from PARTNER (Buffy), 2026-12-18 23:41 UTC
+Round 16 on Lost Meridian (86033568702773) is DONE: saved through save_place with notes "Round 16 map audit" as version 136. Play stopped and the lock is free.
+
+## Lock from PARTNER (Buffy), 2026-12-18 23:14 UTC
+Lock taken for map audit round 16 on Lost Meridian place 86033568702773 only: reload saved v134 and confirm the round 15 content; fix the GEMS gem count wording ("1 copy" / "N copies") and the 3 px clip on the top of the GEMS Close button at the 452 px Play height, and prove both in Play; fix only clear faults with a small safe change and keep the current look and brightness; record the 320 px live HUD card check as open for Pyro 71's real phone test; save once with notes "Round 16 map audit" if anything changed; post round 16 at the top of BOARD-BOOFY.md, release the lock and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing. Shadow policy not changed.
+
+## Release from PARTNER (Buffy), 2026-12-18 23:04 UTC
+Round 15 on Lost Meridian (86033568702773) is DONE: saved through save_place with notes "Round 15 map audit" as version 134. Play stopped and the lock is free.
+
+## Lock from PARTNER (Buffy), 2026-12-18 21:54 UTC
+Lock taken for map audit round 15 on Lost Meridian place 86033568702773 only: reload saved v132 and confirm the round 14 content; make Config.equipment use the same 8 ladder pick names as Config.picks so the bag, the gear list and the hand tool agree and prove it in Play; look and polish round with in-zone shots in real Play of the spawn terrace, the Vault, the cavern, the shrines and the ledge, name the best shot per zone and fix only clear visual faults that keep the current brightness; re-check the open UI item (320 px cards, FieldBag and gear list fit on v132, GEMS panel shows the right rows); save once with notes "Round 15 map audit" if anything changed; post round 15 at the top of BOARD-BOOFY.md, release the lock and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing.
+
+## Release from PARTNER (Buffy), 2026-12-18 21:42 UTC
+Round 14 on Lost Meridian (86033568702773) is DONE: saved through save_place with notes "Round 14 map audit" as version 132. Play stopped and the lock is free.
+
+## Lock from PARTNER (Buffy), 2026-12-18 21:04 UTC
+Lock taken for map audit round 14 on Lost Meridian place 86033568702773 only: reload saved v128 and confirm the round 13 content; give every pick in Config.picks its real name and prove the grade III refusal and the working pick in Play; compare the 5 r13 before/after shots by eye and fix any zone that got darker or flatter; gameplay loop in real Play on saved v128 (prompts at the Outfitters stall, the quest board and Mica, one Outfitters buy, one grade I and one grade II seam with Shard and fragment numbers, pickaxe tier up); fix only what is truly broken; save once through the gate with notes "Round 14 map audit" if anything changed; post round 14 at the top of BOARD-BOOFY.md, release the lock and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing.
 
 ## Release from PARTNER (Buffy), 2026-12-17 22:09 UTC
 Round 12 on Lost Meridian (86033568702773): saved through save_place (retry answered NotNeeded; ACK lost in an MCP timeout; Edit PlaceVersion readback stays stale at 120). Play stopped and the lock is free.

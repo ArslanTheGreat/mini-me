@@ -20,7 +20,9 @@ class NpcPass7Round14(unittest.TestCase):
         for path in (H.BETA / "server" / "People.luau", H.MAP / "Server" / "People.luau"):
             code = H.code_only(H.text(path))
             beat = code[code.index("RunService.Heartbeat:Connect"):]
-            self.assertIn('local hold = entry.model:GetAttribute("HG_TalkHold")', beat, path)
+            # Pass 19 round 6: the hold attribute read is guarded inside pcall.
+            self.assertIn("local okHold, hold = pcall(function()", beat, path)
+            self.assertIn('return entry.model:GetAttribute("HG_TalkHold")', beat, path)
             self.assertIn("hold > os.clock()", beat, path)
             self.assertIn("entry.pause = math.max(entry.pause or 0, 1.2)", beat, path)
         spec = r"""

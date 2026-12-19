@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R03 first-hit chip keeps a white core</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG firstSeamChipWhite 0.30; weakSpot first-hit chip mixes 30% toward white after hit tint.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 66 - chip can look dim</text>
+      <rect x="20" y="48" width="290" height="128" rx="8" fill="#10141b"/>
+      <rect x="120" y="70" width="90" height="90" rx="8" fill="#2a2e37" stroke="#565d6a"/>
+      <circle cx="166" cy="112" r="15" fill="#e4cfa8" opacity="1.0"/>
+      <text x="30" y="188" fill="#ef7b7b" font-size="12">dim on dark rock</text>
+      <text x="12" y="218" fill="#9aa4b2">no white core</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 66 - 30% white core</text>
+      <rect x="20" y="48" width="290" height="128" rx="8" fill="#10141b"/>
+      <rect x="120" y="70" width="90" height="90" rx="8" fill="#2a2e37" stroke="#565d6a"/>
+      <circle cx="166" cy="112" r="15" fill="#f7ead4" opacity="1.0"/>
+      <circle cx="166" cy="112" r="7" fill="#fffdf7" opacity="1.0"/>
+      <text x="30" y="188" fill="#8fd694" font-size="12">chipColour:Lerp(white, 0.30)</text>
+      <text x="30" y="208" fill="#ffd27a" font-size="12">reads on dark rock and dark tiers</text>
+      <text x="12" y="218" fill="#9aa4b2">chipWhite 0.30 after tint</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#dbe2ea" font-size="12">Brighter than hit tint alone.</text>
+      <text x="18" y="86" fill="#dbe2ea" font-size="12">Still warmer than weak spot.</text>
+      <text x="18" y="108" fill="#dbe2ea" font-size="12">Clamp 0 to 0.6.</text>
+      <text x="18" y="130" fill="#dbe2ea" font-size="12">Runs before dark tier hint.</text>
+      <text x="18" y="152" fill="#dbe2ea" font-size="12">No blend or bloom added.</text>
+      <text x="12" y="218" fill="#9aa4b2">chip reads clean on dark rock</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: R03 first-hit chip keeps a white core</text>  </g>
+</svg>

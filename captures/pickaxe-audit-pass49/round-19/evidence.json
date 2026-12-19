@@ -1,0 +1,21 @@
+{
+  "pass": 49,
+  "round": 19,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "ToolOwn.ours refuses a non-table Tools.IDS list",
+  "fault": "ours walked ipairs(Tools.IDS) without checking Tools.IDS was a table, so a malformed tool id list errored on a tool check.",
+  "fix": "ours now returns false before walking the list when Tools.IDS is not a table.",
+  "new_vs_earlier_passes": "Fresh pass 49 guard; ours guarded the tool id, but the known-id table itself had no guard.",
+  "pass_note": "Pass 49 was claimed as free on newest main after pass 48 closed at b12d83e76; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass49_round19.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass49_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1325 tests in 0.820s OK (skipped=211)",
+  "stale_pins": "29 tests OK",
+  "commit": "129cc3a7b",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

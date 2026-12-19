@@ -1,0 +1,17 @@
+{
+  "pass": 26,
+  "round": 14,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeSwing.holdTime ignores a non-finite hold value",
+  "fault": "Fault: PickaxeSwing.holdTime accepted a positive infinite HG_SwingHold and pinned the proof pose at the clip end. Fix: holdTime accepts only a finite non-negative number before the clamp.",
+  "fix": "holdTime accepts only a finite non-negative number before the clamp.",
+  "test": "scripts/test/test_pickaxe_pass27_round14.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "20 pass 27 tests OK; focused pickaxe suite 904 tests with 7 pre-existing failures (pass23 rounds 16-17 stale pins and pass335 rounds 7, 8, 9, 10, 11)",
+  "commit": "db7a169f",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

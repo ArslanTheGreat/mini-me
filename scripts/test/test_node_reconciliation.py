@@ -75,7 +75,8 @@ class ConfigNodesShapeTest(unittest.TestCase):
     def test_consumers_still_read_config_nodes_by_kind(self) -> None:
         self.assertIn("local def = Config.nodes[kind]", text(MINING))
         physical = text(PHYSICAL)
-        self.assertIn("local def = kind and Config.nodes[kind] or nil", physical)
+        # Pickaxe pass 36 round 12 (a3bbe152) guards a non-table Config.nodes before popCore reads it.
+        self.assertIn("local def = kind and Config.nodes and Config.nodes[kind] or nil", physical)
         self.assertIn("Config.nodes.tutorial.regrow", physical)
         ore = text(ORE_NODES)
         self.assertIn('if node:GetAttribute("SeamTier") == nil then', ore)

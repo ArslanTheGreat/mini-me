@@ -1,0 +1,10 @@
+{
+ "pass": 8,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "4b45d0dd",
+ "test": "scripts/test/test_world_pass8_round12.py",
+ "fix": {
+  "DayCycle": "Adds finite fallbacks for hours in preset, setHour and start HOLD; palette unchanged."
+ }
+}

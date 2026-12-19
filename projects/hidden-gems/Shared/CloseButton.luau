@@ -15,9 +15,18 @@ CloseButton.INSET = 6
 -- y is the distance from the top edge; the bag's second close passes its bottom inset, everything else
 -- leaves it out and gets the top right corner.
 function CloseButton.make(parent: Instance, name: string?, y: number?): TextButton
+	if typeof(parent) ~= "Instance" then
+		return nil
+	end
 	local b = Instance.new("TextButton")
-	b.Name = name or "Close"
+	if type(name) ~= "string" or name == "" then
+		name = "Close"
+	end
+	b.Name = name
 	b.AnchorPoint = Vector2.new(0, 0)
+	if type(y) ~= "number" or y ~= y or math.abs(y) == math.huge then
+		y = CloseButton.INSET
+	end
 	b.Position = UDim2.new(1, -(CloseButton.INSET + CloseButton.W), 0, y or CloseButton.INSET)
 	b.Size = UDim2.fromOffset(CloseButton.W, CloseButton.H)
 	b.BackgroundColor3 = Color3.fromRGB(26, 22, 26)

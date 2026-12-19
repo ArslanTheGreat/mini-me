@@ -1,0 +1,6 @@
+FAIL on old source: scripts/test/test_movement_pass26_round01.py (2 failures)
+then PASS: python3 -m unittest scripts.test.test_movement_pass26_round01 -> Ran 2 tests OK
+baseline.py verify -> BASELINE OK
+map copy byte-identical: MovePose.easeLift
+fix commit: 36f18e6a
+TEST ONLY, 0 Studio Play frames

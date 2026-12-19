@@ -1,0 +1,224 @@
+..............sss.....................ssssss..............ss............./workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/01_bmesh_loops.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/02_bevel_weighted.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/03_inset.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/04_loop_cut.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/05_extrude_normals.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/06_bridge_loops.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/07_boolean_cleanup.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/08_solidify.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/09_shrinkwrap.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/10_simple_deform.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/11_array.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/12_mirror.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/13_displace_texture.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/14_gn_scatter.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/15_curve_ropes.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/16_lathe_post.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/17_loft_blade.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/18_decimate_lod.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/19_uv_unwrap.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/20_vertex_colours.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/21_multi_material_join.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/22_roblox_export.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/01_bmesh_loops.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/02_bevel_weighted.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/03_inset.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/04_loop_cut.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/05_extrude_normals.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/06_bridge_loops.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/07_boolean_cleanup.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/08_solidify.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/09_shrinkwrap.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/10_simple_deform.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/11_array.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/12_mirror.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/13_displace_texture.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/14_gn_scatter.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/15_curve_ropes.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/16_lathe_post.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/17_loft_blade.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/18_decimate_lod.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/19_uv_unwrap.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/20_vertex_colours.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/21_multi_material_join.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_blender_pipeline.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/blender/cookbook/22_roblox_export.py' mode='r' encoding='utf-8'>
+  text = open(os.path.join(COOK, name), encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........ssssssss......................  error: preview build failed: partial:world=5
+................................ssssssss.....................................................................................................................................................................................................................................................................................sssss.......ssssssssssssssssss......sss.................................ss.sss...............................s.FF.........ssssss.....ssssssssssssss....................sssssssssssss..................................................................................ssssssssssss..........sssssss...ss.............s.........................................s...ssssssssssssssssssssss...................................................ssssssssssssssssss.....ssss.s...............................................sssssssssssssssssssssssssssssssssssss...sssssssssssssssssssssssssss..ssssssssssssssssssssssssssssssss..........sssss................................s.......................ssssssssssssssssssssssssssss..sssssss..ssssssssss..ssssssss..sssssssss..sssssssssssssssssssssssssssssssssssssssss.........ssssssssssssssssssssssssssssssssssssssssssssss....ssssssssssssssssssssss..sssssssssssssssssssssssss.ssssss.sssssssssssssssssssssssssssssssssssssssssssssssssss...sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss...sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss...sssssssssssssssssssssssssssssssssss...sssssssss...ssssssssssssssssssssssssss..sssssssssssssssssssssssssss............................s.....................................................................................................................................................................................sss.........sss.....................sss...............ssssss.......sss.....sssssssss......ss....sss..........ss...sssssssssssssssss.s.ssss.ss.ssss.sssss.ssss.sss..ssssssssssssssssssssssssssssssss.sssssssssssssssssss.sssss..sssssssssssssssssssssssssssssssssssss.sss.sssssssssssssss...ss.sssssssssss.ss.ssssss.s.ssssssssssssssssss.ss.ssssssss.ssssssssss...sssssssssssssssssssss......s..s..sss.s.sssssssssssssssssssssssss..ssssssssssssssssss...sssssssssss.s.sssssssss...................ssssssssssssssssss........................................................ssssss........................................................................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.......s...................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s............ssssssss...........sssssssssssssss................................................................................................................................................................sss.....sssssss..sssssssss...s.ssssss...s..ssssss...sss...sssssss.s....sssssss..sss.ssssss..ssssssssssssssss.s.ssss.ss.s.ssssssssssssssss.ssssssssssssss..............................s...........sssssssssssssssssssssssss...........................................................................................sssssss..s...................................................................................................................................................s......................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss......................................................................................................................................................................................................................................................................................................................................sssssssss..s....F.ssssssssssssssssssssssssssssssssssssssss..........................................................................................................................................................................................................................................................................................................................................s.........................sss...............................................ssssssssssssssssssssssssssssssssssssssss.........../workspace/chats/1d5a6b4d3c314cc59fad1406/tools/place_manifest.py:193: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpd43fjg3w.json' mode='r' encoding='utf-8'>
+  before = json.load(open(args[0], encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/tools/place_manifest.py:194: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9jh_awtd.json' mode='r' encoding='utf-8'>
+  after = json.load(open(args[1], encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./workspace/chats/1d5a6b4d3c314cc59fad1406/tools/place_manifest.py:193: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp1e6j99cw.json' mode='r' encoding='utf-8'>
+  before = json.load(open(args[0], encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/chats/1d5a6b4d3c314cc59fad1406/tools/place_manifest.py:194: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpo67n7h49.json' mode='r' encoding='utf-8'>
+  after = json.load(open(args[1], encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...../workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_place_manifest.py:47: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/manifests/SHARED.json' mode='r' encoding='utf-8'>
+  data = json.load(open(os.path.join(ROOT, 'manifests', 'SHARED.json'), encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./workspace/chats/1d5a6b4d3c314cc59fad1406/tools/place_manifest.py:135: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/1d5a6b4d3c314cc59fad1406/manifests/SHARED.json' mode='r' encoding='utf-8'>
+  data = json.load(open(manifest_path, encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..s.........................................................................................sss......ss.....................................ssss..................................................................ssss..................................................s.sssss.............sss.............................sssss....ssssssss.........ssss.....................s.................ssssssss..................sss...ssssss....ss..........  no Studio instance is connected. Open the place in Studio and enable Assistant > MCP Servers > 'Enable Studio as MCP server'.
+.ssssssssss.........................  shots failed or were incomplete: 04-gallery (the Muse gallery did not become visible after the click)
+.  shots failed or were incomplete: 04-gallery (the Muse gallery button was not found on the HUD)
+.  shots failed or were incomplete: 01-spawn, 02-quarry, 03-vein, 04-gallery, 05-gate, 06-wilds (could not read the Muse gallery state; refusing to guess whether later shots are blocked)
+....sssssss..........................................ssssssssss.....ssss.....................................................................................................................................................................................................................................................................................................................................................................................F.....................
+======================================================================
+FAIL: test_feed_mirrors_the_real_suite (test_count_mirror.CountMirror.test_feed_mirrors_the_real_suite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_count_mirror.py", line 61, in test_feed_mirrors_the_real_suite
+    self.assertEqual(
+AssertionError: 6341 != 6243 : the progress feed says 6243 Python tests, the suite holds 6341 - run scripts/maintain.py --write
+
+======================================================================
+FAIL: test_readme_mirrors_the_real_suite (test_count_mirror.CountMirror.test_readme_mirrors_the_real_suite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_count_mirror.py", line 53, in test_readme_mirrors_the_real_suite
+    self.assertEqual(
+AssertionError: 6341 != 6243 : README.md says 6243 tests, the suite holds 6341 - run scripts/maintain.py --write
+
+======================================================================
+FAIL: test_round19_board_heading_keeps_the_claim_and_older_headings (test_pickaxe_pass335.PickaxePass335Audit.test_round19_board_heading_keeps_the_claim_and_older_headings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_pickaxe_pass335.py", line 908, in test_round19_board_heading_keeps_the_claim_and_older_headings
+    self.assertEqual(1, len(ours), "the pass 335 board heading must be present once")
+AssertionError: 1 != 0 : the pass 335 board heading must be present once
+
+======================================================================
+FAIL: test_tier_is_finite_and_clamped (test_world_pass8_round19.T.test_tier_is_finite_and_clamped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1d5a6b4d3c314cc59fad1406/scripts/test/test_world_pass8_round19.py", line 19, in test_tier_is_finite_and_clamped
+    self.assertIn("tier = math.clamp(math.floor(tier), 1, math.min(#TIER_COLORS, #Config.tierWeights))", block, str(p))
+AssertionError: 'tier = math.clamp(math.floor(tier), 1, math.min(#TIER_COLORS, #Config.tierWeights))' not found in 'local function show(text: string)\n\tif type(text) ~= "string" then return end\n\tif playerGui:GetAttribute("HG_RevealCardOpen") == true then\n\t\tpendingText = text\n\t\treturn\n\tend\n\tlocal tierText, gradeText = string.match(text, "Tier (%d+) core %((%w+)%)")\n\tlocal tier = tierText and tonumber(tierText) or 1\n\tif type(tier) ~= "number" or tier ~= tier or tier == math.huge or tier == -math.huge then\n\t\ttier = 1\n\tend\n\tlocal tierWeights = if type(Config.tierWeights) == "table" then Config.tierWeights else {}\n\ttier = math.clamp(math.floor(tier), 1, math.min(#TIER_COLORS, math.max(1, #tierWeights)))\n\tlocal tierColor = TIER_COLORS[tier]\n\tlocal gradeNames = if type(Config.gradeNames) == "table" then Config.gradeNames else {}\n\tlocal gradeRung = 1\n\tfor index, name in ipairs(gradeNames) do\n\t\tif name == gradeText then\n\t\t\tgradeRung = index\n\t\t\tbreak\n\t\tend\n\tend\n\tlocal gradeColor = GRADE_COLORS[math.clamp(gradeRung, 1, #GRADE_COLORS)]\n\tlocal oneIn = Mining.oddsOneIn(tier)\n\n\ttitle.Text = "Tier " .. tier .. " core"\n\ttitle.TextColor3 = Color3.fromRGB(238, 242, 250)\n\tgrade.Text = "Grade " .. tostring(gradeText or "I") .. " of " .. tostring(#gradeNames) .. "  -  " .. string.format("tier %d of %d", tier, #tierWeights)\n\tgrade.TextColor3 = gradeColor\n\t\todds.Text = string.format("1 in %.1f cores", oneIn)\n\n\trunning.Text = "Cores " .. tostring(coreCount())\n\trunning.TextColor3 = tierColor\n\tstroke.Color = tierColor\n\tportraitGradient.Color = ColorSequence.new(tierColor, Color3.fromRGB(34, 38, 46))\n\tportraitStone.BackgroundColor3 = tierColor\n\n\ttoastToken += 1\n\tlocal token = toastToken\n\thiding = false\n\tcancelFades()\n\tcard.Visible = true\n\tcard.BackgroundTransparency = 0.12\n\tstroke.Transparency = 0.1\n\tportrait.BackgroundTransparency = 0.05\n\tportraitStone.BackgroundTransparency = 0.35\n\tfor _, label in ipairs({ title, grade, odds, running }) do\n\t\t(label :: TextLabel).TextTransparency = 0\n\tend\n\tfade(card, 0.2, { BackgroundTransparency = 0.05 })\n\n\ttask.delay(3.4, function()\n\t\thide(token)\n\tend)\nend\n\n-- Pass 3 round 12: only the drop toast opens the reveal card. Taking a core, stepping on a loose core,\n-- tapping CUT with an empty bag and a failed cut all carry the word core and must not pop the card.\n' : /workspace/chats/1d5a6b4d3c314cc59fad1406/projects/hidden-gems-beta/src/client/VillageReveal.luau
+
+----------------------------------------------------------------------
+Ran 6341 tests in 128.707s
+
+FAILED (failures=4, skipped=1836)
+/tmp/tmpcki0zzm8/01-overview-1.png
+/tmp/tmpcki0zzm8/02-hub-1.png
+bridge-preview: 2 shot(s), report -> /tmp/tmpcki0zzm8/preview-report.json
+  build: world=1234 static=renamed version=58
+bridge-preview: 0 shot(s), report -> /tmp/tmpvvlbppnz/preview-report.json
+  build: partial:world=5
+/tmp/tmp2314lnh0/01-overview-1.png
+/tmp/tmp2314lnh0/02-hub-1.png
+bridge-preview: 2 shot(s), report -> /tmp/tmp2314lnh0/preview-report.json
+  build: world=1234 static=renamed version=58
+  save: ok  verify: static=1234 hidden=false
+diff: before place 1 (2), after place 1 (1)
+diff: lost 1, added 0, script bytes changed 0
+  lost  Workspace/HG_TravelDoors
+diff: before place 1 (1), after place 1 (1)
+diff: lost 0, added 0, script bytes changed 0
+GRIP LIFECYCLE OK
+SWING REST OK
+[deploy] REFUSED: cloud-place guard saw PlaceId=0 GameId=0 Name=place; this is not BETA (PlaceId 102583151469622, GameId 10783977372). No write was made.
+[deploy] REFUSED: cloud-place guard saw PlaceId=123456789 GameId=10783977372 Name=other; this is not BETA (PlaceId 102583151469622, GameId 10783977372). No write was made.
+studio-mcp-capture: pass -> /tmp/tmpw71xp6tt/captures/playtest-report.json
+studio-mcp-capture: FAIL -> /tmp/tmpi2ljxt0j/captures/playtest-report.json
+--- Server phase ---
+[ToolRig] NOT TOUCHING: 1 player(s) in the server (Master); the tool rig works on RigDummy only
+--- Client phase ---
+[ToolRig] NOT TOUCHING: 1 player(s) in the server (Master); the tool rig works on RigDummy only
+
+tool rig: no PASS, FAIL or SKIP line, so nothing was tested
+studio-mcp-tour: 5/6 shots -> /tmp/tmphky1ea5v/tour/tour-report.json
+studio-mcp-tour: 5/6 shots -> /tmp/tmp0vf9izzc/tour/tour-report.json
+studio-mcp-tour: 0/6 shots -> /tmp/tmpvoa4asx8/tour/tour-report.json
+studio-mcp-tour: 6/6 shots -> /tmp/tmpux8gnpfc/tour/tour-report.json

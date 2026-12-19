@@ -1,0 +1,17 @@
+{
+  "pass": 24,
+  "round": 15,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Mining.oddsOneIn falls back on a non-finite or fractional tier",
+  "fault": "Fault: Mining.oddsOneIn indexed nil for a non-finite or fractional tier and errored on w. Fix: oddsOneIn normalizes the tier with tonumber, falls back to 1 and floors it before the weight lookup.",
+  "fix": "oddsOneIn normalizes the tier with tonumber, falls back to 1 and floors it before the weight lookup.",
+  "test": "scripts/test/test_pickaxe_pass24_round15.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 844 tests in 0.375s ... OK (skipped=223)",
+  "commit": "afdef799",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -55,6 +55,9 @@ local ALLOWED_MATERIALS = {
 }
 
 local function nearestAllowed(c: Color3): (Color3, string)
+	if typeof(c) ~= "Color3" or c.R ~= c.R or c.G ~= c.G or c.B ~= c.B or math.abs(c.R) == math.huge or math.abs(c.G) == math.huge or math.abs(c.B) == math.huge then
+		return CREAM, "cream"
+	end
 	local best, bestName, bestDist = CREAM, "cream", math.huge
 	for _, entry in ipairs(ALLOWED) do
 		local d = (entry.color.R - c.R) ^ 2 + (entry.color.G - c.G) ^ 2 + (entry.color.B - c.B) ^ 2
@@ -66,6 +69,9 @@ local function nearestAllowed(c: Color3): (Color3, string)
 end
 
 local function insideSeam(part: BasePart): string?
+	if typeof(part) ~= "Instance" or not part:IsA("BasePart") then
+		return nil
+	end
 	local node = part:FindFirstAncestorOfClass("Model")
 	while node do
 		local tier = node:GetAttribute("SeamTier")
@@ -78,6 +84,9 @@ local function insideSeam(part: BasePart): string?
 end
 
 local function roleOf(d: BasePart): string
+	if typeof(d) ~= "Instance" or not d:IsA("BasePart") then
+		return "stone"
+	end
 	local m = d.Material.Name
 	local low = d.Name:lower()
 	if insideSeam(d) then
@@ -108,6 +117,12 @@ local function roleOf(d: BasePart): string
 end
 
 local function targetColour(d: BasePart, role: string): Color3
+	if typeof(d) ~= "Instance" or not d:IsA("BasePart") then
+		return CREAM
+	end
+	if type(role) ~= "string" then
+		role = "stone"
+	end
 	if role == "seam" then
 		local tier = insideSeam(d) or "timber"
 		local rank = BibleSweep.TIER_RANK[tier] or "C"
@@ -141,6 +156,12 @@ local function targetColour(d: BasePart, role: string): Color3
 end
 
 local function targetMaterial(d: BasePart, role: string): Enum.Material
+	if typeof(d) ~= "Instance" or not d:IsA("BasePart") then
+		return Enum.Material.SmoothPlastic
+	end
+	if type(role) ~= "string" then
+		return Enum.Material.SmoothPlastic
+	end
 	if role == "seam" then
 		return if d.Name == "Core" then Enum.Material.Neon else Enum.Material.Glass
 	elseif role == "ground" then
@@ -156,11 +177,17 @@ local function targetMaterial(d: BasePart, role: string): Enum.Material
 end
 
 local function isCharacter(d: Instance): boolean
+	if typeof(d) ~= "Instance" then
+		return false
+	end
 	local model = d:FindFirstAncestorOfClass("Model")
 	return model ~= nil and model:FindFirstChildOfClass("Humanoid") ~= nil
 end
 
 local function skipped(d: Instance): boolean
+	if typeof(d) ~= "Instance" then
+		return true
+	end
 	if isCharacter(d) then
 		return true
 	end
@@ -181,11 +208,17 @@ local function skipped(d: Instance): boolean
 end
 
 local function keyOf(c: Color3): string
+	if typeof(c) ~= "Color3" or c.R ~= c.R or c.G ~= c.G or c.B ~= c.B or math.abs(c.R) == math.huge or math.abs(c.G) == math.huge or math.abs(c.B) == math.huge then
+		return "0,0,0"
+	end
 	return string.format("%d,%d,%d", math.floor(c.R * 255 + 0.5), math.floor(c.G * 255 + 0.5), math.floor(c.B * 255 + 0.5))
 end
 
 -- ---------------------------------------------------------------- 1. audit and fix
 function BibleSweep.audit(fix: boolean)
+	if type(fix) ~= "boolean" then
+		fix = false
+	end
 	local badMaterial, badColour = {}, {}
 	local matCount, colCount = 0, 0
 	local fixedMat, fixedCol = 0, 0
@@ -266,6 +299,9 @@ end
 -- Two parts that touch and share exactly the same value get one step apart. Small parts move
 -- their colour, never their position.
 function BibleSweep.valueSteps(fix: boolean): (number, number)
+	if type(fix) ~= "boolean" then
+		fix = false
+	end
 	local grid = {}
 	local cell = 4
 	local function cellKey(p: Vector3): string
@@ -341,6 +377,9 @@ end
 local RIM_STYLE = { fill = 1, outline = 0.1 }
 
 local function addRim(instance: Instance, colour: Color3): boolean
+	if typeof(instance) ~= "Instance" then
+		return false
+	end
 	if instance:FindFirstChild("Rim") or instance:FindFirstChild("BibleRim") then
 		return false
 	end

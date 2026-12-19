@@ -1,0 +1,10 @@
+{
+ "pass": 30,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "c25cd89b",
+ "test": "scripts/test/test_movement_pass30_round09.py",
+ "fix": {
+  "Locomotion.pick": "Locomotion.pick clears a non-number, NaN or infinite MoveDirection or velocity magnitude to 0 before the moving compare."
+ }
+}

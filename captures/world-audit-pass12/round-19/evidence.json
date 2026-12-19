@@ -1,0 +1,10 @@
+{
+ "pass": 12,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "167d0070",
+ "test": "scripts/test/test_world_pass12_round19.py",
+ "fix": {
+  "HoleGrid.insideMine includes the mine boundary edges": "use inclusive >= and <= bounds in both copies; the map copy keeps its HG_Beta_PlaceInfo skip branch."
+ }
+}

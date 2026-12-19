@@ -14,6 +14,20 @@ local Seams = {}
 -- The point on a box closest to `at`, clamped to the box. The engine's `CFrame * Vector3` raises in this
 -- Studio build, so the point is taken in the box's own space and brought back with `PointToWorldSpace`.
 function Seams.closestOnBox(box: CFrame, size: Vector3, at: Vector3): Vector3
+	-- Pass 47 round 20: non-CFrame box or non-Vector3 size/point must not be used.
+	if typeof(box) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(at) ~= "Vector3" then
+		return if typeof(at) == "Vector3" then at else Vector3.zero
+	end
+	-- Pass 50 round 16: a non-finite point must not poison the closest box point.
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z
+		or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return Vector3.zero
+	end
+	-- Pass 51 round 12: a non-finite box size must not poison the closest point.
+	if size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z
+		or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return Vector3.zero
+	end
 	local localPoint = box:PointToObjectSpace(at)
 	local half = size * 0.5
 	local clamped = Vector3.new(
@@ -92,17 +106,29 @@ end
 
 -- The nearest point on a seam's surface to `at`.
 function Seams.faceOf(entry, at: Vector3): Vector3
-	if entry.box and entry.size then
+	-- Pass 43 round 19: a non-table entry must not be indexed for its box or point.
+	if type(entry) ~= "table" then
+		return if typeof(at) == "Vector3" then at else Vector3.zero
+	end
+	-- Pass 44 round 10: a box or size of the wrong type must not reach closestOnBox.
+	if typeof(entry.box) == "CFrame" and typeof(entry.size) == "Vector3" then
 		return Seams.closestOnBox(entry.box, entry.size, at)
 	end
-	return entry.point
+	-- Pass 44 round 10: a non-Vector3 point must not be returned as a hit point.
+	if typeof(entry.point) == "Vector3" then
+		return entry.point
+	end
+	return if typeof(at) == "Vector3" then at else Vector3.zero
 end
 
 -- The same list as bare models, for a caller that only needs the instances.
 function Seams.models(): { Model }
 	local out = {}
 	for _, entry in ipairs(Seams.all()) do
-		table.insert(out, entry.model)
+		-- Pass 44 round 8: a non-table or non-Instance entry must not be inserted as a model.
+		if type(entry) == "table" and typeof(entry.model) == "Instance" then
+			table.insert(out, entry.model)
+		end
 	end
 	return out
 end
@@ -112,10 +138,13 @@ end
 function Seams.folders(): { Instance }
 	local seen, out = {}, {}
 	for _, entry in ipairs(Seams.all()) do
-		local parent = entry.model.Parent
-		if parent and not seen[parent] then
-			seen[parent] = true
-			table.insert(out, parent)
+		-- Pass 44 round 9: a non-table or non-Instance entry must not be read for a parent.
+		if type(entry) == "table" and typeof(entry.model) == "Instance" then
+			local parent = entry.model.Parent
+			if parent and not seen[parent] then
+				seen[parent] = true
+				table.insert(out, parent)
+			end
 		end
 	end
 	return out
@@ -125,8 +154,21 @@ end
 -- The nearest seam to a point, measured to the nearest point on its surface. Returns the model, that distance,
 -- the tier and the face point itself.
 function Seams.nearest(at: Vector3, maxDistance: number?): (Model?, number, string?, Vector3?)
+	-- Pass 43 round 18: a non-Vector3 point or non-number maxDistance must not feed the distance scan.
+	if typeof(at) ~= "Vector3" then
+		return nil, math.huge, "", nil
+	end
+	if maxDistance ~= nil then
+		if type(maxDistance) ~= "number" or maxDistance ~= maxDistance or maxDistance <= 0 or math.abs(maxDistance) == math.huge then
+			maxDistance = nil
+		end
+	end
 	local best, bestDistance, bestTier, bestFace = nil, maxDistance or math.huge, "", nil
 	for _, entry in ipairs(Seams.all()) do
+		-- Pass 51 round 13: a non-table seam entry must not be read for spent.
+		if type(entry) ~= "table" then
+			continue
+		end
 		if not entry.spent then
 			local face = Seams.faceOf(entry, at)
 			local distance = (face - at).Magnitude

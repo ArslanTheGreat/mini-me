@@ -38,6 +38,10 @@ local PickaxeTiers = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChi
 local Pickaxe = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Pickaxe"))
 local PickaxeCarry = require(script.Parent:WaitForChild("PickaxeCarry"))
 
+-- Pass 54 round 20: a malformed target size must not reach the fit log format.
+if type(PickaxeTiers.TARGET_STUDS) ~= "number" or PickaxeTiers.TARGET_STUDS ~= PickaxeTiers.TARGET_STUDS or math.abs(PickaxeTiers.TARGET_STUDS) == math.huge or PickaxeTiers.TARGET_STUDS <= 0 then
+	PickaxeTiers.TARGET_STUDS = 3.3
+end
 local TARGET_STUDS = PickaxeTiers.TARGET_STUDS
 
 local hud = Instance.new("ScreenGui")
@@ -71,11 +75,23 @@ local function tierNow(): number
 	if type(t) ~= "number" or not (t >= 1) then
 		return 0
 	end
+	-- Pass 23 round 8: an infinite BETA_Pick must not display as the top tier.
+	if t == math.huge then
+		return 0
+	end
+	-- Pass 50 round 11: a malformed ladder max must not break the tier clamp.
+	if type(PickaxeTiers.MAX_TIER) ~= "number" or PickaxeTiers.MAX_TIER ~= PickaxeTiers.MAX_TIER or PickaxeTiers.MAX_TIER < 1 or PickaxeTiers.MAX_TIER == math.huge then
+		PickaxeTiers.MAX_TIER = 8
+	end
 	-- Pass 9 round 11: a fractional or over-max tier must display as the whole ladder tier it means.
 	return math.clamp(math.floor(t), 1, PickaxeTiers.MAX_TIER)
 end
 
 local function studs(size: Vector3): string
+	-- Pass 51 round 17: a non-Vector3 size must not be read for XYZ.
+	if typeof(size) ~= "Vector3" then
+		return "0.00 x 0.00 x 0.00"
+	end
 	return string.format("%.2f x %.2f x %.2f", size.X, size.Y, size.Z)
 end
 
@@ -84,8 +100,16 @@ end
 local fitDone = setmetatable({}, { __mode = "k" })
 
 local function fit(tool)
+	-- Pass 55 round 06: a non-Instance tool must not reach Pickaxe.fit or the log name.
+	if typeof(tool) ~= "Instance" then
+		return nil
+	end
 	local after = Pickaxe.fit(tool)
 	if not after then
+		return nil
+	end
+	-- Pass 52 round 19: a non-Vector3 fit result must not reach math.max or the log line.
+	if typeof(after) ~= "Vector3" then
 		return nil
 	end
 	if not fitDone[tool] then
@@ -103,6 +127,10 @@ end
 local KNOWN = { pickaxe = true, sack = true, lantern = true, spyglass = true, shield = true, bandage = true }
 
 local function sweep(char)
+	-- Pass 28 round 10: a non-Instance character must not be walked for children.
+	if typeof(char) ~= "Instance" then
+		return 0
+	end
 	local removed = 0
 	for _, child in ipairs(char:GetChildren()) do
 		if child:IsA("Model") and (child.Name == "Pickaxe welded" or child.Name == "BETA_Pick") then
@@ -114,6 +142,10 @@ local function sweep(char)
 end
 
 local function pickaxeIn(char)
+	-- Pass 28 round 9: a non-Instance character must not be walked for tools.
+	if typeof(char) ~= "Instance" then
+		return nil
+	end
 	for _, child in ipairs(char:GetChildren()) do
 		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
 			return child
@@ -127,7 +159,35 @@ local equippedChar = setmetatable({}, { __mode = "k" })
 local pendingFit = setmetatable({}, { __mode = "k" })
 local watchingId = setmetatable({}, { __mode = "k" })
 
+local function retryCarry(tool, char)
+	-- Pass 55 round 07: non-Instance tool or character values must not reach the parent checks.
+	if tool ~= nil and typeof(tool) ~= "Instance" then
+		tool = nil
+	end
+	if char ~= nil and typeof(char) ~= "Instance" then
+		char = nil
+	end
+	-- HGGrip and Right Shoulder can replicate a frame or two after Tool.Equipped; retry without gating on fitDone.
+	if not tool or not char then
+		return
+	end
+	task.delay(0.05, function()
+		if tool.Parent == char and char.Parent and player.Character == char then
+			PickaxeCarry.attach(tool, char)
+		end
+	end)
+	task.delay(0.35, function()
+		if tool.Parent == char and char.Parent and player.Character == char then
+			PickaxeCarry.attach(tool, char)
+		end
+	end)
+end
+
 local function bindTool(tool)
+	-- Pass 28 round 11: a non-Instance tool must not be tested with :IsA.
+	if typeof(tool) ~= "Instance" then
+		return
+	end
 	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" or bound[tool] then
 		return
 	end
@@ -149,9 +209,12 @@ local function bindTool(tool)
 		PickaxeSwing.attach(tool, char)
 		PickaxeSwing.idle(char)
 		PickaxeCarry.attach(tool, char)
+		retryCarry(tool, char)
 		local handle = tool:FindFirstChild("Handle")
+		-- Pass 30 round 20: a Handle that is not a BasePart must not be read for Size.
+		local shownHandle = if handle and handle:IsA("BasePart") then handle else nil
 		print(string.format("[Pick] %s equipped: %s studs, joint on Handle, track %.2f s",
-			tool.Name, if handle then studs(handle.Size) else "no handle", PickaxeSwing.length("swing")))
+			tool.Name, if shownHandle then studs(shownHandle.Size) else "no handle", PickaxeSwing.length("swing")))
 	end)
 
 	tool.Unequipped:Connect(function()
@@ -163,7 +226,14 @@ local function bindTool(tool)
 	end)
 	local charNow = player.Character
 	if charNow and tool.Parent == charNow then
-		PickaxeCarry.attach(tool, charNow)
+		if tool.Enabled ~= false then
+			fit(tool)
+			equippedChar[tool] = charNow
+			PickaxeSwing.attach(tool, charNow)
+			PickaxeSwing.idle(charNow)
+			PickaxeCarry.attach(tool, charNow)
+			retryCarry(tool, charNow)
+		end
 	end
 end
 
@@ -176,6 +246,10 @@ noticeMutedUntil = os.clock() + 1.0
 
 local function refresh()
 	local char = player.Character
+	-- Pass 34 round 18: a non-Instance character must not error before the notice gate.
+	if typeof(char) ~= "Instance" then
+		char = nil
+	end
 	local hum = char and char:FindFirstChildOfClass("Humanoid")
 	-- Pass 7 round 12: a dead body must not show the no-pickaxe notice either.
 	if not char or not hum or (type(hum.Health) == "number" and hum.Health <= 0) then
@@ -237,6 +311,10 @@ local watchedChar = nil
 local watchedConns = {}
 
 local function watch(char)
+	-- Pass 28 round 12: a non-Instance character must not be watched for ChildAdded.
+	if typeof(char) ~= "Instance" then
+		return
+	end
 	if watchedChar == char then
 		refresh()
 		return
@@ -248,7 +326,8 @@ local function watch(char)
 	watchedChar = char
 	refresh()
 	table.insert(watchedConns, char.ChildAdded:Connect(function(child)
-		if child:IsA("Tool") then
+		-- Pass 33 round 18: a late legacy welded pickaxe model must also refresh the sweep.
+		if child:IsA("Tool") or child.Name == "Pickaxe welded" or child.Name == "BETA_Pick" then
 			task.defer(refresh)
 		end
 	end))
@@ -272,6 +351,10 @@ player.CharacterAdded:Connect(function(char)
 	notice.Visible = false
 	task.wait(0.6)
 	if player.Character ~= char then
+		return
+	end
+	-- Pass 34 round 19: a non-Instance character must not be read for Parent after the wait.
+	if typeof(char) ~= "Instance" then
 		return
 	end
 	-- Pass 20 round 13: the wait can span a removed body; do not read a destroyed character.

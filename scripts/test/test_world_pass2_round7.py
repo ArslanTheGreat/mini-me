@@ -21,8 +21,9 @@ class PhotoHelperFiniteInputTest(unittest.TestCase):
             end = src.index("local tp = target.Position", start)
             block = src[start:end]
             self.assertIn("local function finiteNumber(", src, path)
-            self.assertIn("distance = finiteNumber(tonumber(distance), 20)", block, path)
-            self.assertIn("height = finiteNumber(tonumber(height), 1.6)", block, path)
+            # World pass 12 round 4 (4e143368) clamps shot distance and height.
+            self.assertIn("distance = math.clamp(finiteNumber(tonumber(distance), 20), 2, 200)", block, path)
+            self.assertIn("height = math.clamp(finiteNumber(tonumber(height), 1.6), 0.5, 50)", block, path)
             self.assertIn("angle = math.rad(finiteNumber(tonumber(angle), 0))", block, path)
 
     def test_both_copies_match_for_the_guard(self) -> None:

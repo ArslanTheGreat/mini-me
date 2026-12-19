@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 18,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining ensures a finite tutorial regrow",
+  "fault": "Fault: PhysicalMining.ensureStarterRock copied raw Config.nodes.tutorial.regrow onto the rock, so a NaN, zero or infinite regrow broke replacement. Fix: ensureStarterRock reads the value as a finite positive number and falls back to 5.",
+  "fix": "PhysicalMining.ensureStarterRock now reads the tutorial regrow as a finite positive number and falls back to 5 seconds.",
+  "test": "scripts/test/test_pickaxe_pass20_round18.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "ab1b385f",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

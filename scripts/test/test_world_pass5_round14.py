@@ -15,7 +15,10 @@ class T(unittest.TestCase):
             self.assertIn("local okSeams, SeamList = pcall(function()", block, str(p))
             self.assertIn('require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams"))', block, str(p))
             self.assertIn("if okAll and type(entries) == \"table\" then", block, str(p))
-            self.assertIn("note(entry.model or entry)", block, str(p))
+            # NPC pass 14 round 16 (44d9d566) guards a non-table entry before reading .model.
+            self.assertIn('if type(entry) == "table" then', block, str(p))
+            self.assertIn("item = entry.model or entry", block, str(p))
+            self.assertIn("note(item)", block, str(p))
             self.assertIn("if not gotAll then", block, str(p))
             self.assertIn("if changed then\n\t\t\t\tstash(player, s, true)", block, str(p))
 if __name__ == "__main__": unittest.main()

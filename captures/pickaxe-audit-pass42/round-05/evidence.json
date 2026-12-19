@@ -1,0 +1,18 @@
+{
+  "pass": 42,
+  "round": 5,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.nearestSeam refuses a non-Instance player.Character",
+  "fault": "PhysicalMining.nearestSeam called ch:FindFirstChild on a non-Instance player.Character.",
+  "fix": "nearestSeam clears a non-Instance ch to nil before the HumanoidRootPart lookup.",
+  "new_vs_earlier_passes": "New in pass 42: pass 41 round 11 guarded the player; the character was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass42_round05.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass42_tests": "20 of 20 pass",
+  "commit": "dd181589",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

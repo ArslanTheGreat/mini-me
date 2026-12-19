@@ -1,0 +1,17 @@
+{
+  "pass": 24,
+  "round": 17,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Mining.rollTier and rollGrade fall back from a non-finite roll",
+  "fault": "Fault: Mining.rollTier and rollGrade passed a non-finite or out-of-range roll into pick and tripped its assert. Fix: safeRoll normalizes bad rolls to 0 before both weighted picks.",
+  "fix": "safeRoll normalizes bad rolls to 0 before both weighted picks.",
+  "test": "scripts/test/test_pickaxe_pass24_round17.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 844 tests in 0.375s ... OK (skipped=223)",
+  "commit": "afdef799",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

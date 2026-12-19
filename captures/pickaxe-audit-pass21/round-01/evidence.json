@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 1,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeClip.patternStep sanitizes a corrupted elapsed clock",
+  "fault": "Fault: PickaxeClip.patternStep added dt to raw state.elapsed, so a string counter errored and a NaN or infinite elapsed was published and stalled the active swing. Fix: patternStep now reads elapsed as a finite non-negative number with a 0 fallback and writes it back before the step adds dt.",
+  "fix": "patternStep now reads elapsed as a finite non-negative number with a 0 fallback and writes it back before the step adds dt.",
+  "test": "scripts/test/test_pickaxe_pass21_round01.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "5a778ee5",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

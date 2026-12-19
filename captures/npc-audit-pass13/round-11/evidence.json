@@ -1,0 +1,16 @@
+{
+  "pass": 13,
+  "round": 11,
+  "title": "Guidance.seamSpot reads a model pivot inside pcall and checks it is finite",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "994edb35",
+  "test_file": "scripts/test/test_npc_pass13_round11.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "scripts/test/test_npc_pass13_round11.py"
+  ]
+}

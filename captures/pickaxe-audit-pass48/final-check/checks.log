@@ -1,0 +1,148 @@
+Pass 48 final checks - 2026-12-18 00:47 CST - TEST ONLY, 0 Studio Play frames
+HEAD=3e9079e78 close tree (fix 7b7ae6581, close 3e9079e78; newest origin before close 0dff0740a)
+--- individual pass48 after fix ---
+round01=0
+round02=0
+round03=0
+round04=0
+round05=0
+round06=0
+round07=0
+round08=0
+round09=0
+round10=0
+round11=0
+round12=0
+round13=0
+round14=0
+round15=0
+round16=0
+round17=0
+round18=0
+round19=0
+round20=0
+--- pass48 ---
+python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass48_round*.py'
+Ran 20 tests in 0.007s
+OK
+pass48_exit=0
+--- focused pickaxe ---
+python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'
+Ran 1305 tests in 0.779s
+OK (skipped=211)
+pickaxe_exit=0
+--- stale pins ---
+python3 -m unittest scripts/test/test_ore_grades.py scripts/test/test_pickaxe_pass9_round15.py scripts/test/test_pickaxe_pass42_round16.py scripts/test/test_pickaxe_pass43_round19.py scripts/test/test_pickaxe_retime.py
+Ran 28 tests in 0.046s
+OK
+stale_exit=0
+--- pass335 heading ---
+python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass335.py'
+Ran 20 tests in 0.209s
+OK
+pass335_exit=0
+--- map copies ---
+PickaxeHit cmp OK
+Mining cmp OK
+PickaxeSwing cmp OK
+PickaxeJuiceClient cmp OK
+PhysicalMining cmp OK
+ToolOwn cmp OK
+--- proof ledger ---
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3216 rows
+ledger_exit=0
+--- baseline ---
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+baseline_exit=0
+--- queue ---
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+queue_exit=0
+--- board/conflict markers ---
+pass48 claim blocks=21 close=1 round claims=20; double blanks=0; empty headings=0; conflict markers=0
+--- full suite ---
+command: python3 -m unittest discover -s scripts/test
+Ran 6546 tests in 145.153s
+FAILED (failures=79, skipped=1584)
+pickaxe_lane_failures=0
+pass48_failures=0
+outside_lane_failures=79 (not edited; grouped by module below)
+test_all_luau_parse.AllLuauParseTests: test_every_src_luau_file_parses
+test_count_mirror.CountMirror: test_feed_mirrors_the_real_suite
+test_count_mirror.CountMirror: test_readme_mirrors_the_real_suite
+test_first_two_minutes_audit.StarterRockAuditTest: test_starter_rock_pays_first_reward_and_one_fixed_core
+test_first_two_minutes_audit.ToolOwnAuditTest: test_free_wood_pickaxe_and_stone_upgrade_in_hand
+test_hud_and_zones.HudLayoutMeasurementTest: test_the_middle_band_is_empty
+test_live_mining_wiring.GemkinMineHeadless: test_roster_runs_and_gemkinmine_sees_all_50
+test_map_pass12_round17.MapPass12Round17: test_nonpositive_seconds_are_refused_headless
+test_map_pass12_round17.MapPass12Round17: test_valid_seconds_still_plays_headless
+test_map_pass12_round19.MapPass12Round19: test_died_clears_the_attributes_headless
+test_map_pass12_round19.MapPass12Round19: test_finish_delay_clears_the_attributes_headless
+test_map_pass3_round20.MapPass3Round20: test_headless_missing_pickaxe_warns_after_window_and_hides_on_remove
+test_map_pass3_round20.MapPass3Round20: test_headless_respawn_window_stays_quiet
+test_map_pass4_round14.MapPass4Round14: test_fast_double_respawn_binds_only_current_rig
+test_map_pass4_round14.MapPass4Round14: test_older_delayed_handler_does_not_replace_newer_bind
+test_map_pass4_round15.MapPass4Round15: test_bulk_pull_finishes_while_single_reveal_is_open
+test_map_pass4_round15.MapPass4Round15: test_single_reveal_closes_bulk_summary_before_opening
+test_map_pass4_round17.MapPass4Round17: test_second_ready_during_first_fade_cancels_the_old_fade
+test_map_pass4_round17.MapPass4Round17: test_two_ready_events_in_a_row_keep_the_second_toast
+test_map_pass4_round18.MapPass4Round18: test_second_drop_during_first_fade_waits_its_turn
+test_map_pass4_round18.MapPass4Round18: test_two_rare_drops_in_a_row_show_both_for_a_full_window
+test_map_pass4_round3.MapPass4Round3: test_headless_respawn_equips_on_the_first_frame
+test_map_pass4_round3.MapPass4Round3: test_headless_stale_respawn_waits_and_equips_only_the_newest
+test_map_pass5_round19.MapPass5Round19: test_camera_swap_and_viewport_resize_fit_the_screen
+test_map_pass5_round19.MapPass5Round19: test_no_camera_falls_back_to_320_and_all_controls_fit
+test_map_pass5_round6.MapPass5Round6: test_beta_nodes_and_map_seams_regrow_in_one_pass
+test_map_pass5_round6.MapPass5Round6: test_outside_seam_regrows_with_no_beta_nodes_folder
+test_map_pass5_round8.MapPass5Round8: test_face_and_nearest_point_stay_fixed_after_cracks_are_added
+test_map_pass5_round9.MapPass5Round9: test_prompt_hits_publish_attrs_each_hit_and_break_pays
+test_map_pass5_round9.MapPass5Round9: test_quiet_break_does_not_set_paid_dust_early_and_regrow_clears
+test_map_pass6_round2.MapPass6Round2: test_outside_seam_prompt_is_wired_and_fires_on_prompt
+test_map_pass6_round3.MapPass6Round3: test_physical_mining_seam_box_matches_rotated_corners
+test_map_pass6_round3.MapPass6Round3: test_seams_all_and_face_use_rotated_corners
+test_map_pass6_round8.MapPass6Round8: test_headless_nil_camera_and_swap_resize_the_hint
+test_map_pass6_round9.MapPass6Round9: test_camera_swap_reflows_and_old_camera_is_disconnected
+test_map_pass6_round9.MapPass6Round9: test_no_camera_uses_a_320_px_banner
+test_map_pass7_round13.MapPass7Round13: test_bulk_getstate_failure_still_draws_dust_and_pity
+test_map_pass7_round13.MapPass7Round13: test_bulk_getstate_success_draws_the_fresh_state
+test_map_pass7_round14.MapPass7Round14: test_refused_ten_pull_applies_fresh_state
+test_map_pass7_round14.MapPass7Round14: test_refused_ten_pull_survives_a_failed_refresh
+test_map_pass7_round16.MapPass7Round16: test_second_lantern_use_holds_for_its_full_duration
+test_map_pass7_round16.MapPass7Round16: test_timers_for_different_tools_do_not_clear_each_other
+test_map_pass7_round17.MapPass7Round17: test_removal_of_one_player_does_not_disturb_another
+test_map_pass7_round17.MapPass7Round17: test_removed_player_can_use_the_tool_again_without_stale_clear
+test_map_pass7_round4.MapPass7Round4: test_camera_swap_moves_the_zoom_and_restores_the_old_camera
+test_map_pass7_round4.MapPass7Round4: test_swap_back_zooms_the_original_camera_again_and_restores_both
+test_map_pass7_round5.MapPass7Round5: test_blocking_off_restores_the_shield_base_colour
+test_map_pass7_round5.MapPass7Round5: test_unequip_or_swap_while_blocking_restores_the_old_handle
+test_map_pass7_round8.MapPass7Round8: test_promptless_seam_gets_a_prompt_that_mines
+test_map_pass8_round2.MapPass8Round2: test_camera_swap_without_signal_catches_up_on_tap
+test_map_pass8_round20.MapPass8Round20: test_late_old_tick_does_not_overwrite_the_newest_balance
+test_map_pass8_round4.MapPass8Round4: test_failed_refusal_refresh_retries_and_draws_fresh_state
+test_map_pass9_round12.MapPass9Round12: test_apply_state_draws_and_hides_the_dust_chip
+test_module_contract.ModuleContract: test_make_core_grade_is_a_number_and_the_name_matches
+test_module_contract.ModuleContract: test_mining_is_the_recovered_file
+test_npc_pass1_round15.NpcPass1Round15: test_talkbox_saves_late_humanoid_walk_speed
+test_npc_pass2_round05.NpcPass2Round05: test_walker_pauses_for_nearby_player
+test_npc_pass2_round06.NpcPass2Round06: test_stuck_walker_uses_safe_place
+test_npc_pass3_round05.NpcPass3Round05: test_resume_after_pause
+test_npc_pass3_round06.NpcPass3Round06: test_vertical_pause_gate
+test_npc_pass4_round02.NpcPass4Round02: test_idle_blink
+test_npc_pass4_round13.NpcPass4Round13: test_stander_turn_level_gate
+test_npc_pass4_round15.NpcPass4Round15: test_walk_blink
+test_npc_pass5_round06.NpcPass5Round06: test_double_blink
+test_npc_pass5_round07.NpcPass5Round07: test_idle_attentive_still
+test_npc_pass6_round10.NpcPass6Round10: test_stuck_dt
+test_npc_pass7_round04.NpcPass7Round04: test_attentive_breath
+test_npc_pass7_round05.NpcPass7Round05: test_paused_looks_at_player
+test_npc_pass7_round07.NpcPass7Round07: test_nudge_reset
+test_npc_pass7_round12.NpcPass7Round12: test_manual_close_clears_line
+test_npc_pass7_round13.NpcPass7Round13: test_talk_hold_attr
+test_npc_pass7_round19.NpcPass7Round19: test_high_speed_clamp
+test_npc_pass8_round04.NpcPass8Round04: test_waypoint_resets_nudges
+test_npc_pass8_round05.NpcPass8Round05: test_rest_turns_to_player
+test_npc_pass8_round08.NpcPass8Round08: test_player_leaving_clears
+test_npc_pass8_round09.NpcPass8Round09: test_switch_speaker_clears_old
+test_npc_pass8_round10.NpcPass8Round10: test_replaced_remote
+test_world_pass7_round12.T: test_ground_ray_flags_present
+test_world_pass9_round16.T: test_stop_walk_and_watch_save_fallback_18

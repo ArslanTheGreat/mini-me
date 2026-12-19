@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 16,
+  "title": "TownFolk.cacheDoors guards the workspace descendant scan",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "eab0cb463",
+  "test_file": "scripts/test/test_npc_pass21_round16.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/TownFolk.luau",
+    "projects/hidden-gems/projects/hidden-gems/Server/TownFolk.luau",
+    "scripts/test/test_npc_pass21_round16.py"
+  ]
+}

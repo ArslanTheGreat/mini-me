@@ -1,0 +1,10 @@
+{
+ "pass": 27,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "2647ef5f",
+ "test": "scripts/test/test_movement_pass27_round14.py",
+ "fix": {
+  "GaleWind.play": "GaleWind.play rejects an infinite Health value with false before stop and the wind window attributes."
+ }
+}

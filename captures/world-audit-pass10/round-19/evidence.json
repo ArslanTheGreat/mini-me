@@ -1,0 +1,10 @@
+{
+ "pass": 10,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "600a54f0",
+ "test": "scripts/test/test_world_pass10_round19.py",
+ "fix": {
+  "WorldPaint and RusticLook restore the dimmed window glass palette": "Restored `Color3.fromRGB(112, 142, 132)` for the glass rule in both files and the WorldPaint `PALETTE_LIST` entry, in BETA and the map copies; all copies byte-identical."
+ }
+}

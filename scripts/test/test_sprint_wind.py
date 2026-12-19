@@ -71,10 +71,16 @@ class SprintWindTest(unittest.TestCase):
             self.assertIn(f'"{point}"', self.config)
         self.assertIn("for _, ring in ipairs(CONFIG.rings) do", self.code)
         self.assertIn("for _, point in ipairs(CONFIG.points) do", self.code)
-        self.assertIn("return Vector3.new(0, ring.height, -ring.front)", self.code)
-        self.assertIn("return Vector3.new(-ring.side, ring.height, 0)", self.code)
-        self.assertIn("return Vector3.new(ring.side, ring.height, 0)", self.code)
-        self.assertIn("return Vector3.new(0, ring.height, ring.back)", self.code)
+        # Pass 46 round 16 sanitizes ring fields through ringNumber before the Vector3 returns.
+        self.assertIn("local function ringNumber(value)", self.code)
+        self.assertIn("local height = ringNumber(ring.height)", self.code)
+        self.assertIn("local front = ringNumber(ring.front)", self.code)
+        self.assertIn("local side = ringNumber(ring.side)", self.code)
+        self.assertIn("local back = ringNumber(ring.back)", self.code)
+        self.assertIn("return Vector3.new(0, height, -front)", self.code)
+        self.assertIn("return Vector3.new(-side, height, 0)", self.code)
+        self.assertIn("return Vector3.new(side, height, 0)", self.code)
+        self.assertIn("return Vector3.new(0, height, back)", self.code)
 
     def test_thirty_two_streaks_side_heavy_at_the_brief_numbers(self) -> None:
         self.assertEqual(32.0, config_number(self.config, "streaks"))
@@ -162,9 +168,11 @@ class SprintWindTest(unittest.TestCase):
         self.assertIn("emitter.Acceleration = Vector3.zero", self.code)
         self.assertIn("emitter.Drag = 0", self.code)
         self.assertIn("local velocity = root.AssemblyLinearVelocity", self.code)
-        self.assertIn("if flat.Magnitude > 0.5 then", self.code)
+        # Pass 26 round 9 (c65849e5): the flat magnitude is read once and guards non-finite and huge finite values.
+        self.assertIn("local flatMag = flat.Magnitude", self.code)
+        self.assertIn("if flatMag > 0.5 and flatMag < math.huge then", self.code)
         self.assertIn("return flat.Unit", self.code)
-        self.assertIn("host.CFrame = CFrame.lookAt(root.Position, root.Position + dir)", self.code)
+        self.assertIn("host.CFrame = CFrame.lookAt(pos, pos + dir)", self.code)
 
     def test_the_host_is_invisible_anchored_and_parented_to_the_character(self) -> None:
         self.assertIn("host.Anchored = true", self.code)
@@ -172,7 +180,7 @@ class SprintWindTest(unittest.TestCase):
         self.assertIn("host.CanCollide = false", self.code)
         self.assertIn("host.Parent = character", self.code)
         self.assertIn("host.CFrame = root.CFrame", self.code)
-        self.assertIn("host.CFrame = CFrame.lookAt(root.Position, root.Position + dir)", self.code)
+        self.assertIn("host.CFrame = CFrame.lookAt(pos, pos + dir)", self.code)
 
     def test_the_sound_is_one_shot_low_volume_swordslash(self) -> None:
         self.assertIn('soundId = "rbxasset://sounds/swordslash.wav"', self.config)

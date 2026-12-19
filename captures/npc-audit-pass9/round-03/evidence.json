@@ -1,0 +1,12 @@
+{
+  "pass": 9,
+  "round": 3,
+  "title": "walkLoop snapshots its waypoint list",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "d45f9681",
+  "test_file": "scripts/test/test_npc_pass9_round03.py",
+  "baseline_exit": 1,
+  "test_exit": 0
+}

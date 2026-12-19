@@ -105,8 +105,11 @@ end
 
 -- Wipe every move and timer, so a respawn, a death or a leave cannot leave the character mid-move.
 function Parkour.clear(state)
-	if not state then
+	if type(state) ~= "table" then
 		return false
+	end
+	if type(state.cooldown) ~= "table" then
+		state.cooldown = {}
 	end
 	for _, key in ipairs(COOLDOWNS) do
 		state.cooldown[key] = 0
@@ -115,6 +118,10 @@ function Parkour.clear(state)
 	state.t = 0
 	state.height = 0
 	state.speed = Parkour.CFG.walk
+	state.energy = 1
+	state.uses = Parkour.CFG.dash.uses
+	state.wasGrounded = true
+	state.dir = { x = 0, z = -1 }
 	state.boosting = false
 	state.ended = nil
 	state.phase = nil
@@ -128,13 +135,20 @@ function Parkour.clear(state)
 end
 
 local function unit(move)
-	local x = tonumber(move and move.x) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
-	local z = tonumber(move and move.z) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
-	local m = math.sqrt(x * x + z * z)
+	if type(move) ~= "table" then move = nil end
+	local rx, rz = move and move.x, move and move.z
+	local x = if type(rx) == "number" or type(rx) == "string" then tonumber(rx) or 0 else 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
+	local z = if type(rz) == "number" or type(rz) == "string" then tonumber(rz) or 0 else 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
+	local scale = math.max(math.abs(x), math.abs(z))
+	if scale <= 0 then
+		return nil
+	end
+	local ux, uz = x / scale, z / scale
+	local m = math.sqrt(ux * ux + uz * uz)
 	if m < 0.01 then
 		return nil
 	end
-	return { x = x / m, z = z / m }
+	return { x = ux / m, z = uz / m }
 end
 
 local function clampSpeed(v)
@@ -143,16 +157,19 @@ end
 
 -- The wall normal in a plain table. A wall standing vertical has normal.y = 0. Missing x/z components are 0.
 local function wallNormal(wall)
-	local n = wall and wall.normal
+	if type(wall) ~= "table" then return 0, 0, 0 end; local n = wall.normal
 	if type(n) ~= "table" then
 		return 0, 0, 0
 	end
-	return tonumber(n.x) or 0, tonumber(n.y) or 0, tonumber(n.z) or 0
+	if type(n.x) ~= "number" and type(n.x) ~= "string" then n.x = 0 end; if type(n.y) ~= "number" and type(n.y) ~= "string" then n.y = 0 end; if type(n.z) ~= "number" and type(n.z) ~= "string" then n.z = 0 end; return tonumber(n.x) or 0, tonumber(n.y) or 0, tonumber(n.z) or 0
 end
 
 -- How far the wall leans off vertical, in degrees. A vertical wall is 0; a floor is 90.
 function Parkour.wallTilt(wall): number
 	local nx, ny, nz = wallNormal(wall)
+	if nx ~= nx or ny ~= ny or nz ~= nz or math.abs(nx) == math.huge or math.abs(ny) == math.huge or math.abs(nz) == math.huge then
+		return 90
+	end
 	local len = math.sqrt(nx * nx + ny * ny + nz * nz)
 	if len < 1e-6 then
 		return 0
@@ -168,15 +185,20 @@ function Parkour.canClimb(wall): boolean
 	if not C.on or type(wall) ~= "table" then
 		return false
 	end
-	local distance = tonumber(wall.distance)
-	if distance == nil or distance < 0 or distance > C.reach + 1e-6 then
+	local n = wall.normal
+	if type(n) ~= "table" then return false end
+	if type(n.x) ~= "number" and type(n.x) ~= "string" then n.x = 0 end; if type(n.y) ~= "number" and type(n.y) ~= "string" then n.y = 0 end; if type(n.z) ~= "number" and type(n.z) ~= "string" then n.z = 0 end; local nx, ny, nz = tonumber(n.x) or 0, tonumber(n.y) or 0, tonumber(n.z) or 0
+	if nx ~= nx or ny ~= ny or nz ~= nz or math.abs(nx) == math.huge or math.abs(ny) == math.huge or math.abs(nz) == math.huge then return false end
+	if nx * nx + ny * ny + nz * nz < 1e-12 then return false end
+	if type(wall.distance) ~= "number" and type(wall.distance) ~= "string" then wall.distance = nil end; local distance = tonumber(wall.distance)
+	if distance == nil or distance ~= distance or math.abs(distance) == math.huge or distance < 0 or distance > C.reach + 1e-6 then
 		return false
 	end
 	if Parkour.wallTilt(wall) > C.maxTilt + 1e-6 then
 		return false
 	end
-	local top = tonumber(wall.top)
-	if top == nil or top <= 0 or top > C.maxTop + 1e-6 then
+	if type(wall.top) ~= "number" and type(wall.top) ~= "string" then wall.top = nil end; local top = tonumber(wall.top)
+	if top == nil or top ~= top or math.abs(top) == math.huge or top <= 0 or top > C.maxTop + 1e-6 then
 		return false
 	end
 	return true
@@ -191,20 +213,20 @@ function Parkour.canVault(obstacle): boolean
 	if not (V.on and type(obstacle) == "table") then
 		return false
 	end
-	local distance = tonumber(obstacle.distance)
-	if distance == nil or distance < 0 or distance > V.reach + 1e-6 then
+	if type(obstacle.distance) ~= "number" and type(obstacle.distance) ~= "string" then obstacle.distance = nil end; if type(obstacle.height) ~= "number" and type(obstacle.height) ~= "string" then obstacle.height = nil end; if type(obstacle.clear) ~= "number" and type(obstacle.clear) ~= "string" then obstacle.clear = 0 end; local distance = tonumber(obstacle.distance)
+	if distance == nil or distance ~= distance or math.abs(distance) == math.huge or distance < 0 or distance > V.reach + 1e-6 then
 		return false
 	end
 	local height = tonumber(obstacle.height)
-	if height == nil or height < V.minHeight - 1e-6 or height > V.rise + 1e-6 then
+	if height == nil or height ~= height or math.abs(height) == math.huge or height < V.minHeight - 1e-6 or height > V.rise + 1e-6 then
 		return false
 	end
-	if (tonumber(obstacle.clear) or 0) < V.clear - 1e-6 then
+	local clear = tonumber(obstacle.clear) or 0; if clear ~= clear or math.abs(clear) == math.huge then clear = 0 end
+	if clear < V.clear - 1e-6 then
 		return false
 	end
-	if obstacle.flat == false or obstacle.floorBehind == false then
-		return false
-	end
+	if obstacle.flat ~= nil and obstacle.flat ~= true then return false end
+	if obstacle.floorBehind ~= nil and obstacle.floorBehind ~= true then return false end
 	return true
 end
 
@@ -216,13 +238,24 @@ end
 -- staminaScale, stanceHeight, climbPhase, climbLeft, climbTop, climbForward.
 function Parkour.step(state, input, dt)
 	local CFG = Parkour.CFG
-	input = input or {}
-	dt = math.max(dt or 0, 0)
+	if type(input) ~= "table" then input = {} end; input = input or {}
+	if type(state) ~= "table" then return { mode = "off", speed = CFG.walk, dir = { x = 0, z = -1 }, lift = 0, height = 0, jump = false, allowedJump = input.grounded == true, ended = nil, stance = "stand", stamina = 0, staminaScale = 0, stanceHeight = 0 } end
+	if type(dt) ~= "number" and type(dt) ~= "string" then dt = 0 end; dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
+	if type(state.mode) ~= "string" or not table.find(Parkour.MODES, state.mode) or state.mode == "off" then state.mode = "ground" end
+	state.height = tonumber(state.height) or 0; if state.height ~= state.height or math.abs(state.height) == math.huge or state.height < 0 then state.height = 0 end
+	if type(input.sprint) ~= "boolean" then input.sprint = nil end
+	if type(input.jump) ~= "boolean" then input.jump = false end
+	if type(input.dash) ~= "boolean" then input.dash = false end
+	if type(input.boost) ~= "boolean" then input.boost = false end
+	if type(input.dive) ~= "boolean" then input.dive = false end
 
 	local base = if input.sprint then CFG.sprint else CFG.walk
 	local dir = unit(input.move) or state.dir
+	if type(dir) ~= "table" then dir = { x = 0, z = -1 } end; local rx, rz = dir.x, dir.z; local ddx = if type(rx) == "number" or type(rx) == "string" then tonumber(rx) or 0 else 0; local ddz = if type(rz) == "number" or type(rz) == "string" then tonumber(rz) or 0 else 0; if ddx ~= ddx or ddz ~= ddz or math.abs(ddx) == math.huge or math.abs(ddz) == math.huge then ddx, ddz = 0, -1 end; if ddx == 0 and ddz == 0 then ddx, ddz = 0, -1 end; dir = { x = ddx, z = ddz }
 	state.dir = dir
-	local inSpeed = math.max(input.speed or base, CFG.walk)
+	local rawInput = input.speed; local rawSpeed = if type(rawInput) == "number" or type(rawInput) == "string" then tonumber(rawInput) or base else base; if rawSpeed ~= rawSpeed or math.abs(rawSpeed) == math.huge then rawSpeed = base end
+	local inSpeed = math.max(rawSpeed, CFG.walk)
+	if type(input.fallSpeed) ~= "number" and type(input.fallSpeed) ~= "string" then input.fallSpeed = 0 end; local fallSpeed = tonumber(input.fallSpeed) or 0; if fallSpeed ~= fallSpeed or math.abs(fallSpeed) == math.huge then fallSpeed = 0 end
 
 	-- Every flag off: nothing is touched. No timer, no cooldown, no energy, no height. This is the shipped-off case.
 	if not Parkour.anyOn() then
@@ -233,11 +266,16 @@ function Parkour.step(state, input, dt)
 		}
 	end
 
+	if type(state.cooldown) ~= "table" then state.cooldown = {} end
 	for _, key in ipairs(COOLDOWNS) do
-		state.cooldown[key] = math.max(0, (state.cooldown[key] or 0) - dt)
+		if type(state.cooldown[key]) ~= "number" and type(state.cooldown[key]) ~= "string" then state.cooldown[key] = 0 end; local cd = tonumber(state.cooldown[key]) or 0; if cd ~= cd or math.abs(cd) == math.huge or cd < 0 then cd = 0 end; state.cooldown[key] = math.max(0, cd - dt)
 	end
+	if type(state.t) ~= "number" and type(state.t) ~= "string" then state.t = 0 end; local stateT = tonumber(state.t) or 0; if stateT ~= stateT or math.abs(stateT) == math.huge or stateT < 0 then stateT = 0 end; state.t = stateT
 	state.t = math.max(0, (state.t or 0) - dt)
 	state.ended = nil
+	if type(state.uses) ~= "number" and type(state.uses) ~= "string" then state.uses = CFG.dash.uses end; local uses = tonumber(state.uses) or CFG.dash.uses; if uses ~= uses or math.abs(uses) == math.huge or uses < 0 then uses = CFG.dash.uses end; state.uses = math.floor(uses)
+	if type(state.energy) ~= "number" and type(state.energy) ~= "string" then state.energy = 1 end; local energy = tonumber(state.energy) or 1; if energy ~= energy or math.abs(energy) == math.huge or energy < 0 then energy = 1 end; state.energy = math.clamp(energy, 0, 1)
+	if type(state.boosting) ~= "boolean" then state.boosting = false end
 
 	local grounded = input.grounded == true
 	local landed = grounded and not state.wasGrounded
@@ -285,6 +323,9 @@ function Parkour.step(state, input, dt)
 			state.phase = nil
 			state.stance = "stand"
 			state.ended = "climb"
+			state.climbTop = nil
+			state.climbDistance = nil
+			state.climbNormal = nil
 		elseif state.mode == "climb" and state.t <= 1e-6 then
 			state.mode = "mantle"
 			state.phase = "mantle"
@@ -296,6 +337,9 @@ function Parkour.step(state, input, dt)
 			state.phase = nil
 			state.stance = "stand"
 			state.ended = "climb"
+			state.climbTop = nil
+			state.climbDistance = nil
+			state.climbNormal = nil
 		end
 	elseif state.mode == "slide" then
 		local S = CFG.slide
@@ -337,6 +381,8 @@ function Parkour.step(state, input, dt)
 	elseif state.mode == "vault" then
 		local V = CFG.vault
 		state.speed = math.max(state.speed, V.speed)
+		if type(state.vaultDir) ~= "table" then state.vaultDir = nil end
+		if state.vaultHeight ~= nil then local vaultHeightNow = tonumber(state.vaultHeight) or 0; if vaultHeightNow ~= vaultHeightNow or math.abs(vaultHeightNow) == math.huge or vaultHeightNow < 0 then vaultHeightNow = 0 end; state.vaultHeight = vaultHeightNow end
 		if state.vaultDir then
 			-- The stick took over at the start: steering during the vault cannot turn the arc.
 			state.dir = state.vaultDir
@@ -386,7 +432,7 @@ function Parkour.step(state, input, dt)
 		state.cooldown.vault = V.cooldown
 		state.height = V.rise
 		state.speed = math.max(state.speed, V.speed)
-		state.vaultHeight = math.clamp(tonumber(input.obstacle.height) or V.rise, V.minHeight, V.rise)
+		if type(input.obstacle.height) ~= "number" and type(input.obstacle.height) ~= "string" then input.obstacle.height = nil end; state.vaultHeight = math.clamp(tonumber(input.obstacle.height) or V.rise, V.minHeight, V.rise)
 		state.vaultDir = { x = state.dir.x, z = state.dir.z }
 		state.boosting = false
 	end
@@ -408,8 +454,8 @@ function Parkour.step(state, input, dt)
 		state.height = 0
 		state.stance = "stand"
 		state.boosting = false
-		state.climbTop = tonumber(wall.top) or 0
-		state.climbDistance = tonumber(wall.distance) or 0
+		if type(wall.top) ~= "number" and type(wall.top) ~= "string" then wall.top = nil end; state.climbTop = tonumber(wall.top) or 0
+		if type(wall.distance) ~= "number" and type(wall.distance) ~= "string" then wall.distance = nil end; state.climbDistance = tonumber(wall.distance) or 0
 		state.climbNormal = { x = nx, y = ny, z = nz }
 	end
 
@@ -421,6 +467,7 @@ function Parkour.step(state, input, dt)
 	local requested = nil
 	if type(input.stance) == "string" then
 		local s = string.lower(input.stance)
+		s = string.match(s, "^%s*(.-)%s*$") or ""
 		if s == "stand" or s == "crouch" or s == "prone" then
 			requested = s
 		end
@@ -482,7 +529,7 @@ function Parkour.step(state, input, dt)
 			state.cooldown.roll = CFG.roll.cooldown
 			state.height = 0
 		elseif CFG.roll.on and state.mode == "ground" and grounded and landed
-			and (input.fallSpeed or 0) >= CFG.roll.minFall and state.cooldown.roll <= 0 then
+			and fallSpeed >= CFG.roll.minFall and state.cooldown.roll <= 0 then
 			state.mode = "roll"
 			state.t = CFG.roll.time
 			state.cooldown.roll = CFG.roll.cooldown
@@ -511,6 +558,7 @@ function Parkour.step(state, input, dt)
 		planStamina = C.stamina
 		planClimbPhase = state.mode
 		if state.mode == "mantle" then
+			if type(state.climbTop) ~= "number" and type(state.climbTop) ~= "string" then state.climbTop = nil end; if type(state.climbDistance) ~= "number" and type(state.climbDistance) ~= "string" then state.climbDistance = nil end
 			local top = tonumber(state.climbTop) or 0
 			local climbRise = math.min(top, C.speed * C.climbTime)
 			local remaining = math.max(0, top - climbRise)

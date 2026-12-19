@@ -1,0 +1,10 @@
+{
+ "pass": 46,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "70cc25629",
+ "test": "scripts/test/test_movement_pass46_round20.py",
+ "fix": {
+  "SprintWind.setGaleRate": "SprintWind.setGaleRate accepts a truthy non-boolean on flag; it now resets non-boolean on to false before emitter Rate writes."
+ }
+}

@@ -29,6 +29,7 @@ function SprintStamina.new()
 end
 
 function SprintStamina.reset(state)
+	if type(state) ~= "table" then return state end
 	state.value = 1.0
 	state.pause = 0.0
 	state.exhausted = false
@@ -39,8 +40,13 @@ end
 -- One frame. `wantsSprint` is true only when the player asks for sprint and the direction allows it.
 -- Returns true when this frame is a sprint frame; false means the player must walk 18 this frame.
 function SprintStamina.step(state, wantsSprint: boolean, dt: number): boolean
+	if type(state) ~= "table" then return false end
 	local C = SprintStamina.CONFIG
-	dt = math.max(dt or 0, 0)
+	if type(dt) ~= "number" and type(dt) ~= "string" then dt = 0 end; dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
+	if type(state.value) ~= "number" and type(state.value) ~= "string" then state.value = 0 end; state.value = tonumber(state.value) or 0; if state.value ~= state.value or math.abs(state.value) == math.huge then state.value = 0 end; if state.value < 0 then state.value = 0 end
+	if state.value > 1 then state.value = 1 end
+	if type(state.pause) ~= "number" and type(state.pause) ~= "string" then state.pause = 0 end; state.pause = tonumber(state.pause) or 0; if state.pause ~= state.pause or math.abs(state.pause) == math.huge then state.pause = 0 end; if state.pause < 0 then state.pause = 0 end
+	if type(state.exhausted) ~= "boolean" then state.exhausted = false end
 
 	if wantsSprint == true and not state.exhausted and state.value > 0 then
 		state.sprinting = true
@@ -74,9 +80,13 @@ end
 -- and never refills; when it stops, normal `step` refills after the same 0.6 s pause. Empty sets the same
 -- exhausted lock, so a non-sprint drain cannot be used to skip the walk-until-full rule.
 function SprintStamina.spend(state: any, dt: number, multiplier: number): boolean
+	if type(state) ~= "table" then return false end
 	local C = SprintStamina.CONFIG
-	dt = math.max(dt or 0, 0)
-	local scale = math.max(multiplier or 0, 0)
+	if type(dt) ~= "number" and type(dt) ~= "string" then dt = 0 end; dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
+	if type(multiplier) ~= "number" and type(multiplier) ~= "string" then multiplier = 0 end; local scale = tonumber(multiplier) or 0; if scale ~= scale or math.abs(scale) == math.huge or scale < 0 then scale = 0 end
+	if type(state.value) ~= "number" and type(state.value) ~= "string" then state.value = 0 end; state.value = tonumber(state.value) or 0; if state.value ~= state.value or math.abs(state.value) == math.huge or state.value < 0 then state.value = 0 end
+	if state.value > 1 then state.value = 1 end
+	if type(state.exhausted) ~= "boolean" then state.exhausted = false end
 	state.sprinting = false
 	if scale <= 0 then
 		return false
@@ -98,7 +108,9 @@ end
 SprintStamina.stepCost = SprintStamina.spend
 
 function SprintStamina.seconds(state: any): number
-	return state.value * SprintStamina.CONFIG.sprintSeconds
+	if type(state) == "table" and type(state.value) ~= "number" and type(state.value) ~= "string" then state.value = 0 end
+	if type(state) == "table" then local rawValue = tonumber(state.value) or 0; if rawValue ~= rawValue or math.abs(rawValue) == math.huge or rawValue < 0 then state.value = 0 end end
+	local v = if type(state) == "table" then tonumber(state.value) or 0 else 0; if v ~= v or math.abs(v) == math.huge then v = 0 end; return v * SprintStamina.CONFIG.sprintSeconds
 end
 
 return SprintStamina

@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 14,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLifeClient.drawHealth treats a NaN Mine_Health as full",
+  "fault": "Fault: MineLifeClient.drawHealth accepted a NaN Mine_Health because it is a number, so math.clamp returned NaN and the bar kept its stale fill. Fix: drawHealth now treats a NaN Mine_Health like a non-number and falls back to 100 before the clamp.",
+  "fix": "drawHealth now treats a NaN Mine_Health like a non-number and falls back to 100 before the clamp.",
+  "test": "scripts/test/test_pickaxe_pass21_round14.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "85b55e2c",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

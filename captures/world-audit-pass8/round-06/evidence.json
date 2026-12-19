@@ -1,0 +1,10 @@
+{
+ "pass": 8,
+ "round": 6,
+ "kind": "TEST ONLY",
+ "commit": "fc6b5805",
+ "test": "scripts/test/test_world_pass8_round06.py",
+ "fix": {
+  "GuidePanel": "Adds bindCamera with guideViewportConn disconnect and CurrentCamera follow; reruns fit and placeButton."
+ }
+}

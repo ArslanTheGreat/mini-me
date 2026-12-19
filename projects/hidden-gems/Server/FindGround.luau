@@ -8,13 +8,24 @@ local Ground = {}
 local M = Enum.Material
 local IN = { x0 = 4310, x1 = 4390, y0 = -125, y1 = -88, z0 = 1095, z1 = 1195 }
 
+local started = false
+
 local overlapParams = OverlapParams.new()
 overlapParams.FilterType = Enum.RaycastFilterType.Exclude
 overlapParams.RespectCanCollide = true
 
+local function finiteNumber(value: any): boolean
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
 -- solid ground inside the band from `top` down `reach` under a point, ignoring our own folder
 local function solidGroundAt(at: Vector3, top: number, reach: number, ignore): boolean
-	overlapParams.FilterDescendantsInstances = ignore or {}
+	if typeof(at) ~= "Vector3" or not (finiteNumber(at.X) and finiteNumber(at.Y) and finiteNumber(at.Z)) then return false end
+	if not finiteNumber(top) or not finiteNumber(reach) or reach <= 0 then return false end
+	if type(ignore) ~= "table" then
+		ignore = {}
+	end
+	overlapParams.FilterDescendantsInstances = ignore
 	local parts = workspace:GetPartBoundsInBox(
 		CFrame.new(at.X, top - reach / 2, at.Z),
 		Vector3.new(2.5, reach, 2.5),
@@ -28,6 +39,9 @@ local function solidGroundAt(at: Vector3, top: number, reach: number, ignore): b
 end
 
 function Ground.start()
+	if started then
+		return
+	end
 	local old = workspace:FindFirstChild("HG_FindGround")
 	if old then
 		old:Destroy()
@@ -45,6 +59,9 @@ function Ground.start()
 	local made = 0
 	for i, plinth in ipairs(plinths) do
 		local p = plinth.Position
+		if not (finiteNumber(p.X) and finiteNumber(p.Y) and finiteNumber(p.Z)) then
+			continue
+		end
 		local step = Instance.new("Part")
 		step.Name = "Find step"
 		step.Anchored = true
@@ -77,7 +94,7 @@ function Ground.start()
 	-- measure: is there ground within one stud under each plinth?
 	local grounded = 0
 	for _, plinth in ipairs(plinths) do
-		if solidGroundAt(plinth.Position, plinth.Position.Y + 1.1, 1.2, { folder }) then
+		if solidGroundAt(plinth.Position, plinth.Position.Y - 0.4, 1.0, { folder, plinth }) then
 			grounded += 1
 		end
 	end
@@ -114,6 +131,7 @@ function Ground.start()
 			groundedBelow and "solid ground within reach" or "still nothing"))
 	end
 	_ = IN
+	started = true
 end
 
 return Ground

@@ -1,0 +1,10 @@
+{
+ "pass": 35,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "1d270999",
+ "test": "scripts/test/test_movement_pass35_round07.py",
+ "fix": {
+  "MovePose.travelAxis": "MovePose.travelAxis guards along and lateral operand types before tonumber."
+ }
+}

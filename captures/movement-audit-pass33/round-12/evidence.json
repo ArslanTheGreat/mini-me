@@ -1,0 +1,10 @@
+{
+ "pass": 33,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "72afa170",
+ "test": "scripts/test/test_movement_pass33_round12.py",
+ "fix": {
+  "Landing.flash": "Landing.flash reads numeric string Health values and rejects table, boolean or non-finite before/after safely."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 37,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "54acff1a",
+ "test": "scripts/test/test_movement_pass37_round20.py",
+ "fix": {
+  "Landing.landed Health subtraction": "Landing.landed guards Humanoid.Health type and finiteness before applying damage."
+ }
+}

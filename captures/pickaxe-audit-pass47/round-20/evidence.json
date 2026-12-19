@@ -1,0 +1,21 @@
+{
+  "pass": 47,
+  "round": 20,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Seams.closestOnBox refuses a non-CFrame box or non-Vector3 size/point",
+  "fault": "closestOnBox called box:PointToObjectSpace(at) and multiplied size without checking box was a CFrame and size and at were Vector3 values.",
+  "fix": "closestOnBox returns at when it is a Vector3, else Vector3.zero, before touching box or size when any argument type is wrong.",
+  "new_vs_earlier_passes": "Fresh pass 47 guard; pass 43 round 19 and pass 44 round 10 guarded Seams.faceOf before calling closestOnBox, but closestOnBox had no own type guard.",
+  "pass_note": "Pass 47 was free on newest main at d12bc8dac; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass47_round20.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass47_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1285 tests in 0.763s OK (skipped=211)",
+  "stale_pins": "28 tests OK; pass 335 board heading test OK",
+  "commit": "5744b8a3a",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

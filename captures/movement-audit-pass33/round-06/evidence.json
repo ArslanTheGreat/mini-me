@@ -1,0 +1,10 @@
+{
+ "pass": 33,
+ "round": 6,
+ "kind": "TEST ONLY",
+ "commit": "897647f6",
+ "test": "scripts/test/test_movement_pass33_round06.py",
+ "fix": {
+  "FootDust.step": "FootDust.step requires the root to be a BasePart."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 28,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "0c6f8369",
+ "test": "scripts/test/test_movement_pass28_round10.py",
+ "fix": {
+  "Parkour.canVault": "Parkour.canVault rejects explicit non-boolean flat and floorBehind flags while nil remains valid."
+ }
+}

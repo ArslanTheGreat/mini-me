@@ -346,7 +346,9 @@ class MovementPass11Test(unittest.TestCase):
                     'MovePose.alpha(dt, MovePose.EASE["turn"]) + 180) % 360 - 180')
         self.assertIn(expected, pose)
         helper = pose[pose.index("function MovePose.easeHeadingYaw"):pose.index("MovePose.STEP_LIFT")]
-        self.assertEqual(expected, helper.strip().splitlines()[1].strip())
+        # Movement pass 31 round 3 (bb9dd9da): non-finite yaw/targetYaw are sanitized before the wrap.
+        self.assertIn("yaw = tonumber(yaw) or 0; if yaw ~= yaw or math.abs(yaw) == math.huge then yaw = 0 end; targetYaw = tonumber(targetYaw) or 0; if targetYaw ~= targetYaw or math.abs(targetYaw) == math.huge then targetYaw = 0 end", helper)
+        self.assertEqual(expected, helper.strip().splitlines()[2].strip())
         for line in helper.splitlines():
             self.assertNotRegex(line, TURN_GUARD, f"guarded token in helper: {line}")
         for start, target in ((170.0, -170.0), (180.0, -45.0), (-180.0, 0.0), (-90.0, 135.0)):

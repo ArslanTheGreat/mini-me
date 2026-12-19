@@ -102,7 +102,9 @@ class TimingTest(unittest.TestCase):
     def test_the_clip_is_the_same_on_every_rung(self) -> None:
         self.assertIn("PickaxeLadder.CLIP_SECONDS = 20 / 30", LADDER)
         self.assertIn("function PickaxeLadder.clipFor(_pick: number): number", LADDER)
-        self.assertIn("return PickaxeLadder.CLIP_SECONDS", LADDER)
+        # Pass 44 round 7 (source commit 15154081): clipFor reads CLIP_SECONDS into clip and returns clip.
+        self.assertIn("local clip = PickaxeLadder.CLIP_SECONDS", LADDER)
+        self.assertIn("return clip", LADDER)
         self.assertIn("clip = Ladder.CLIP_SECONDS", TIERS)
         self.assertNotIn("CLIP_SECONDS * row.speed", TIERS + LADDER, "a tier must not shorten the clip")
         self.assertNotIn("LENGTH / ", TIERS + LADDER)

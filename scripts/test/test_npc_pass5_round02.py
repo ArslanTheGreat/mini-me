@@ -21,7 +21,7 @@ class NpcPass5Round02(unittest.TestCase):
             code = H.code_only(H.text(path))
             self.assertIn("local AREA_FACE = {", code, path)
             self.assertIn("forge = \"narrow\"", code, path)
-            self.assertIn("faceOn(head, cfg.accent or cfg.hair or shirt, cfg.hair or cfg.accent or shirt, faceStyle)", code, path)
+            self.assertIn("faceOn(head, accent or hair or shirt, hair or accent or shirt, faceStyle)", code, path)
         spec = r"""
 local function make(id, area, face)
   local cfg = { id = id, name = id, role = "shop", area = area,

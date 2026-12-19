@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R11 stage 3 break centre fill is held a little lower so the arc stays clean</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG slashBreakCenterStage 0.09; slash caps breakCenter with math.min when stage >= 3 after slashBreakCenterMax 0.10 and before the centre Size line.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">stages 1/2 - centre cap 0.10</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <ellipse cx="119.7" cy="149.1" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="123.9" cy="153.1" rx="4.6" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="129.3" cy="156.7" rx="4.7" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="135.8" cy="160.3" rx="4.8" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="143.1" cy="163.9" rx="4.9" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="151.0" cy="167.7" rx="4.8" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="159.3" cy="171.3" rx="4.7" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="167.8" cy="174.5" rx="4.6" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="176.2" cy="176.7" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <text x="30" y="164" fill="#9aa4b2" font-size="12">breakCentre 0.08, max 0.10</text>
+      <text x="12" y="218" fill="#9aa4b2">normal break centre fill</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">stage 3 - centre held at 0.09</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <ellipse cx="119.7" cy="149.1" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="123.9" cy="153.1" rx="4.6" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="129.3" cy="156.7" rx="4.7" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="135.8" cy="160.3" rx="4.8" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="143.1" cy="163.9" rx="4.9" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="151.0" cy="167.7" rx="4.8" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="159.3" cy="171.3" rx="4.7" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="167.8" cy="174.5" rx="4.6" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="176.2" cy="176.7" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <text x="30" y="164" fill="#8fd694" font-size="12">stage >= 3: min(breakCenter, 0.09)</text>
+      <text x="30" y="186" fill="#ffd27a" font-size="12">default 0.08 still fits under cap</text>
+      <text x="12" y="218" fill="#9aa4b2">stage 3 centre stays clean</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#9aa4b2" font-size="12">Stage cap clamp 0..0.2, default 0.09.</text>
+      <text x="18" y="86" fill="#9aa4b2" font-size="12">Runs after slashBreakCenterMax.</text>
+      <text x="18" y="108" fill="#9aa4b2" font-size="12">Only when stage >= 3.</text>
+      <text x="18" y="130" fill="#9aa4b2" font-size="12">Non-breaking breakCenter 0 unchanged.</text>
+      <text x="18" y="152" fill="#9aa4b2" font-size="12">No new part.</text>
+      <text x="12" y="218" fill="#9aa4b2">clean centre at stage 3</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: R11 stage 3 break centre fill is held a little lower so the arc stays clean</text>  </g>
+</svg>

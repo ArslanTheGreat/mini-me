@@ -1,0 +1,10 @@
+{
+ "pass": 15,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "ca44a866",
+ "test": "scripts/test/test_world_pass15_round04.py",
+ "fix": {
+  "Claim.bestGem profile.cores table": "bestGem rejected only a missing or false cores field, so a string or number cores value reached ipairs and errored the shelf refresh.; bestGem now requires profile and profile.cores to be tables"
+ }
+}

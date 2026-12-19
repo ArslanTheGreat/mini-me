@@ -89,8 +89,8 @@ class PickaxePass333Audit(unittest.TestCase):
 
     def test_root_yaw_twist_is_uncapped_while_root_pitch_stays_capped_at_8(self) -> None:
         self.assertIn("PickaxeClip.ROOT_CAP_DEG = 8", self.clip)
-        self.assertIn("rootPitch = math.clamp(k.Waist or 0, -PickaxeClip.ROOT_CAP_DEG, PickaxeClip.ROOT_CAP_DEG)", self.clip)
-        self.assertIn("twist = k.Waist or 0", self.clip)
+        self.assertIn("rootPitch = math.clamp(angle(k.Waist), -PickaxeClip.ROOT_CAP_DEG, PickaxeClip.ROOT_CAP_DEG)", self.clip)
+        self.assertIn("twist = angle(k.Waist)", self.clip)
         self.assertIn("twist = ra.twist + (rb.twist - ra.twist) * k", self.clip)
         self.assertIn("local function wristOf(key)", self.clip)
         self.assertIn("return PickaxeClip.WRIST_DEG[key.frame] or 0", self.clip)
@@ -101,7 +101,7 @@ class PickaxePass333Audit(unittest.TestCase):
         wrist_block = self.clip_raw[self.clip_raw.index("PickaxeClip.WRIST_DEG = {"):]
         wrist_block = wrist_block[:wrist_block.index("\n}")]
         wrists = {int(f): float(v) for f, v in re.findall(r"\[(\d+)\] = (-?\d+)", wrist_block)}
-        self.assertEqual({0: 0.0, 4: -15.0, 7: 10.0, 12: 16.0, 20: 0.0}, wrists)
+        self.assertEqual({0: 0.0, 4: -15.0, 7: 10.0, 9: 10.0, 12: 16.0, 15: 8.0, 20: 0.0}, wrists)
         strikes = self.clip[self.clip.index("PickaxeClip.STRIKES = {"):]
         stage1 = strikes[strikes.index("stage = 1"):strikes.index("stage = 2")]
         rows = {}
@@ -110,7 +110,9 @@ class PickaxePass333Audit(unittest.TestCase):
             rows[int(frame)] = (shoulder, roll, elbow, waist)
         self.assertEqual((60.0, 0.0, -45.0, 0.0), rows[4])
         self.assertEqual((-30.0, -40.0, -45.0, 30.0), rows[7])
+        self.assertEqual((-30.0, -40.0, -45.0, 30.0), rows[9])
         self.assertEqual((-30.0, 0.0, -65.0, 30.0), rows[12])
+        self.assertEqual((-18.0, 0.0, -35.0, 18.0), rows[15])
         self.assertEqual((0.0, 0.0, 0.0, 0.0), rows[0])
         self.assertEqual((0.0, 0.0, 0.0, 0.0), rows[20])
         for frame, twist in ((0, 0.0), (4, 0.0), (7, 30.0), (12, 30.0), (20, 0.0)):

@@ -163,8 +163,10 @@ local function fadeTo(target, preset)
 		FogEnd = target.fogEnd,
 		ExposureCompensation = target.exposure,
 	}
-	-- the clock is set, not tweened: a sliding clock drags the sun across the sky
-	Lighting.ClockTime = if preset then preset.clock else Lighting.ClockTime
+	-- Brightness pass 3: the clock is NOT moved for a cave preset. Setting ClockTime to the preset's
+	-- night hour (19.0) turned the whole sky to night with stars, so a player at the mine mouth or
+	-- the descent gate saw a starry night sky in the middle of the day. The cave stays dark through
+	-- brightness, ambient, fog and atmosphere only; the surface hour and its sky stay natural.
 	fading = true
 	local tween = TweenService:Create(Lighting, TweenInfo.new(CaveLight.FADE, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), goal)
 	fade.light = tween
@@ -235,11 +237,10 @@ local accrued = 0
 local sample = 0
 
 RunService.Heartbeat:Connect(function(dt)
-	-- The server holds its surface clock when a cave starts. If a surface write slipped in before the
-	-- hold (for example on a straight teleport), put the preset clock back at once so the sun and sky
-	-- match the cave light already fading in.
-	if area and activePreset and math.abs(Lighting.ClockTime - activePreset.clock) > 0.01 then
-		Lighting.ClockTime = activePreset.clock
+	-- Brightness pass 3: no forced cave clock here either. The surface hour is left alone, so the
+	-- sky never flips to stars when a player walks into a cave or down a descent gate.
+	if type(dt) ~= "number" or dt ~= dt or dt == math.huge or dt == -math.huge or dt < 0 then
+		return
 	end
 	accrued += dt
 	if accrued < 0.2 then

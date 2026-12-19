@@ -1,0 +1,12 @@
+NPC AUDIT PASS 9 ROUND 18
+STATUS: TEST ONLY - 0 Studio Play frames
+COMMIT: 2b79117e
+TEST: scripts/test/test_npc_pass9_round18.py
+
+$ python3 -m unittest scripts.test.test_npc_pass9_round18  # before fix
+FAILED (failures=1) - old source missing the guard
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_npc_pass9_round18 scripts.test.test_npc_pass9_round19 scripts.test.test_npc_pass9_round20
+Ran 3 tests - OK
+EXIT=0

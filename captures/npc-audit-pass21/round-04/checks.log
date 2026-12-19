@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_short_name_trailing_punctuation (scripts.test.test_npc_pass21_round04.NpcPass21Round04.test_short_name_trailing_punctuation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\scripts\test\test_npc_pass21_round04.py", line 12, in test_short_name_trailing_punctuation
+    self.assertIn('cut = string.gsub(cut, "[,;:]+$", "")', block, path)
+AssertionError: 'cut = string.gsub(cut, "[,;:]+$", "")' not found in 'local function shortName(text)\n\tlocal one = string.gsub(tostring(text or ""), "%s+", " ")\n\tone = string.gsub(one, "^%s+", "")\n\tone = string.gsub(one, "%s+$", "")\n\tif tooLong(one, MAX_NAME) then\n\t\tlocal cut = clipChars(one, MAX_NAME)\n\t\tlocal space = string.match(cut, "^(.*)%s")\n\t\tif space and #space > 0 then\n\t\t\tcut = space\n\t\tend\n\t\tcut = string.gsub(cut, "%s+$", "")\n\t\tone = cut .. "..."\n\tend\n\treturn one\nend\n\n' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\projects\hidden-gems-beta\src\client\TalkBox.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.109s
+
+OK
+
+REGRESSION:
+...ssssssssssss............................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 411 tests in 6.893s
+
+OK (skipped=12)

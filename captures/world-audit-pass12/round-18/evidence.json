@@ -1,0 +1,10 @@
+{
+ "pass": 12,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "0ce2637b",
+ "test": "scripts/test/test_world_pass12_round18.py",
+ "fix": {
+  "RusticLook.repaint resets skipped and pale counters": "reset repainted, matched, skipped and pale together at the top of repaint, in BETA and the map copy."
+ }
+}

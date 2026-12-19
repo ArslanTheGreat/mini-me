@@ -87,6 +87,7 @@ screen.Parent = gui
 
 local function humanoid()
 	local c = player.Character
+	if typeof(c) ~= "Instance" then return nil end
 	return c and c:FindFirstChildOfClass("Humanoid")
 end
 
@@ -118,6 +119,7 @@ UserInputService.InputBegan:Connect(function(input)
 end)
 
 local function setJumps(character)
+	if typeof(character) ~= "Instance" then character = nil end
 	if character then
 		character:SetAttribute("HG_Jumps", jumpsUsed)
 	end
@@ -125,6 +127,7 @@ local function setJumps(character)
 end
 
 local function bindJump(character)
+	if typeof(character) ~= "Instance" then return end
 	local hum = character and character:FindFirstChildOfClass("Humanoid")
 	if not hum then
 		return
@@ -163,7 +166,9 @@ end
 -- flags only: distance to the front face, height above the feet, clear air above the top, flat top and
 -- floor behind. It never reads the rig, HipHeight or any body part, and it never writes the world.
 local function forwardHeld(hum)
-	return hum.MoveDirection.Magnitude > 0.1
+	if typeof(hum) ~= "Instance" then return false end
+	local moveMag = hum.MoveDirection.Magnitude; if type(moveMag) ~= "number" or moveMag ~= moveMag or math.abs(moveMag) == math.huge then moveMag = 0 end
+	return moveMag > 0.1
 		or UserInputService:IsKeyDown(Enum.KeyCode.W) or UserInputService:IsKeyDown(Enum.KeyCode.Up)
 end
 
@@ -180,40 +185,75 @@ local wallProbeCache = nil
 local wallProbeAt = 0
 
 local function paramsFor(character: Model): RaycastParams
+	if typeof(character) ~= "Instance" then character = nil end
 	if probeParams and probeParamsChar == character then
 		return probeParams
 	end
 	probeParamsChar = character
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { character }
+	params.FilterDescendantsInstances = if character then { character } else {}
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
 	probeParams = params
 	return params
 end
 
+local function flatUnit(vx, vz)
+	if type(vx) ~= "number" or type(vz) ~= "number" or vx ~= vx or vz ~= vz then
+		return nil
+	end
+	local ax, az = math.abs(vx), math.abs(vz)
+	if ax == math.huge or az == math.huge then
+		return nil
+	end
+	local scale = math.max(ax, az)
+	if scale < 0.01 then
+		return nil
+	end
+	return Vector3.new(vx / scale, 0, vz / scale).Unit
+end
+
 local function probeVault(hum, root, character)
+	if typeof(hum) ~= "Instance" or typeof(root) ~= "Instance" or typeof(character) ~= "Instance" then return nil end
+	if not root:IsA("BasePart") then return nil end
 	local V = Parkour.CFG.vault
+	local function finiteNumber(n)
+		return type(n) == "number" and n == n and math.abs(n) ~= math.huge
+	end
+	local function finiteVector(v)
+		return v ~= nil and finiteNumber(v.X) and finiteNumber(v.Y) and finiteNumber(v.Z)
+	end
+	if not finiteVector(root.Position) then return nil end
 	local move = hum.MoveDirection
 	local flat = Vector3.new(move.X, 0, move.Z)
 	local dir
 	if flat.Magnitude > 0.1 then
-		dir = flat.Unit
+		local scaled = flatUnit(move.X, move.Z)
+		if not scaled then return nil end
+		dir = scaled
 	else
 		local look = root.CFrame.LookVector
 		flat = Vector3.new(look.X, 0, look.Z)
 		if flat.Magnitude < 0.01 then
 			return nil
 		end
-		dir = flat.Unit
+		local scaled = flatUnit(look.X, look.Z)
+		if not scaled then return nil end
+		dir = scaled
 	end
 	local params = paramsFor(character)
 	local floor = workspace:Raycast(root.Position, Vector3.new(0, -30, 0), params)
+	if floor and (not finiteVector(floor.Position) or not finiteVector(floor.Normal)) then
+		return nil
+	end
 	local feetY = if floor then floor.Position.Y else root.Position.Y - 3.0
 	-- The front ray sits low enough to see a 2.0 stud obstacle and reaches the same 5.0 stud reach as the rule.
 	local frontOrigin = Vector3.new(root.Position.X, feetY + 0.8, root.Position.Z)
 	local front = workspace:Raycast(frontOrigin, dir * (V.reach + 0.1), params)
+	if front and (not finiteVector(front.Position) or not finiteVector(front.Normal)) then
+		return nil
+	end
 	if not front or dir:Dot(front.Normal) > -0.05 then
 		return nil
 	end
@@ -230,20 +270,32 @@ local function probeVault(hum, root, character)
 	if not topHit then
 		return nil
 	end
+	if not finiteVector(topHit.Position) or not finiteVector(topHit.Normal) then
+		return nil
+	end
 	local topY = topHit.Position.Y
 	local height = topY - feetY
 	local flatTop = topHit.Normal.Y >= 0.95
 	-- Free air above the top, measured from just above the surface so the surface itself is not a hit.
 	local clearHit = workspace:Raycast(Vector3.new(topHit.Position.X, topY + 0.05, topHit.Position.Z),
 		Vector3.new(0, V.clear + 0.5, 0), params)
+	if clearHit and (not finiteVector(clearHit.Position) or not finiteNumber(clearHit.Distance)) then
+		return nil
+	end
 	local clear = if clearHit then math.max(0, clearHit.Distance + 0.05) else V.clear + 1.0
 	-- Floor behind: the landing probe sits V.forward studs ahead, near the feet level. A pit hits nothing; a
 	-- taller wall behind hits its top far above the feet, so both fail and the normal jump happens instead.
 	local behindOrigin = Vector3.new(root.Position.X + dir.X * V.forward, feetY + V.rise + 1.0,
 		root.Position.Z + dir.Z * V.forward)
 	local behind = workspace:Raycast(behindOrigin, Vector3.new(0, -(V.rise + 4.0), 0), params)
+	if behind and (not finiteVector(behind.Position) or not finiteVector(behind.Normal)) then
+		return nil
+	end
 	local floorBehind = behind ~= nil and behind.Normal.Y >= 0.95
 		and math.abs(behind.Position.Y - feetY) <= 0.75
+	if not (finiteNumber(feetY) and finiteNumber(distance) and finiteNumber(height) and finiteNumber(clear) and finiteNumber(topY) and finiteNumber(dir.X) and finiteNumber(dir.Z)) then
+		return nil
+	end
 	return {
 		distance = distance,
 		height = height,
@@ -258,6 +310,7 @@ end
 UserInputService.JumpRequest:Connect(function()
 	parkourJump = true
 	local character = player.Character
+	if character and typeof(character) ~= "Instance" then character = nil end
 	local hum = character and character:FindFirstChildOfClass("Humanoid")
 	if not (character and hum) then
 		return
@@ -286,7 +339,7 @@ UserInputService.JumpRequest:Connect(function()
 		return
 	end
 	local now = os.clock()
-	local galeUntil = tonumber(player:GetAttribute("HG_GaleUntil")) or 0
+	if type(player:GetAttribute("HG_GaleUntil")) ~= "number" and type(player:GetAttribute("HG_GaleUntil")) ~= "string" then player:SetAttribute("HG_GaleUntil", 0) end; local galeUntil = tonumber(player:GetAttribute("HG_GaleUntil")) or 0; if galeUntil ~= galeUntil or math.abs(galeUntil) == math.huge then galeUntil = 0 end
 	if galeUntil ~= lastGaleUntil then
 		lastGaleUntil = galeUntil
 		galeJumpUsed = false
@@ -309,6 +362,7 @@ UserInputService.JumpRequest:Connect(function()
 	-- PASS 316: only the second jump stamps the tuck time. MovePoseRunner reads this to play the 0.20 s tuck.
 	character:SetAttribute("HG_DoubleJumpAt", now)
 	local root = character:FindFirstChild("HumanoidRootPart")
+	if root and not root:IsA("BasePart") then root = nil end
 	local velocity = if root then root.AssemblyLinearVelocity else Vector3.zero
 	hum:ChangeState(Enum.HumanoidStateType.Jumping)
 	if root then
@@ -328,13 +382,26 @@ end
 
 -- PASS 308: the no-backward-sprint check from plans/FEEL-PASS.md.
 local function sprintAllowed(hum)
+	if typeof(hum) ~= "Instance" then return true end
 	local camera = workspace.CurrentCamera
 	if not camera then
 		return true
 	end
 	local look = camera.CFrame.LookVector
+	local lx, lz = look.X, look.Z
+	if lx ~= lx or lz ~= lz or math.abs(lx) == math.huge or math.abs(lz) == math.huge then
+		return true
+	end
 	local flat = Vector3.new(look.X, 0, look.Z)
 	if flat.Magnitude < 0.001 then
+		return true
+	end
+	local flatMag = flat.Magnitude
+	if flatMag ~= flatMag or flatMag == math.huge then
+		return true
+	end
+	local md = hum.MoveDirection
+	if md.X ~= md.X or md.Z ~= md.Z or math.abs(md.X) == math.huge or math.abs(md.Z) == math.huge then
 		return true
 	end
 	return hum.MoveDirection:Dot(flat.Unit) > BACKWARD_DOT
@@ -353,28 +420,35 @@ local function burstSpeed(left)
 end
 
 local function writeStamina()
-	local value = math.floor(stamina.value * 1000 + 0.5) / 1000
+	if type(stamina) ~= "table" then stamina = { value = 0, exhausted = true, sprinting = false } end
+	if type(stamina) ~= "table" then stamina = { value = 0, pause = 0, exhausted = false, sprinting = false } end; if type(stamina) == "table" and type(stamina.value) ~= "number" and type(stamina.value) ~= "string" then stamina.value = 0 end; local raw = tonumber(stamina.value) or 0; if raw ~= raw or math.abs(raw) == math.huge then raw = 0 end
+	raw = math.clamp(raw, 0, 1)
+	local value = math.floor(raw * 1000 + 0.5) / 1000
 	if lastStamina ~= value then
 		lastStamina = value
 		player:SetAttribute("HG_Stamina", value)
 	end
-	local seconds = math.floor(SprintStamina.seconds(stamina) * 10 + 0.5) / 10
+	local secRaw = tonumber(SprintStamina.seconds(stamina)) or 0; if secRaw ~= secRaw or math.abs(secRaw) == math.huge then secRaw = 0 end
+	local seconds = math.floor(secRaw * 10 + 0.5) / 10
 	if lastStaminaSeconds ~= seconds then
 		lastStaminaSeconds = seconds
 		player:SetAttribute("HG_StaminaSeconds", seconds)
 	end
-	if lastStaminaExhausted ~= stamina.exhausted then
-		lastStaminaExhausted = stamina.exhausted
-		player:SetAttribute("HG_StaminaExhausted", stamina.exhausted)
+	local exhausted = stamina.exhausted == true
+	local sprinting = stamina.sprinting == true
+	if lastStaminaExhausted ~= exhausted then
+		lastStaminaExhausted = exhausted
+		player:SetAttribute("HG_StaminaExhausted", exhausted)
 	end
-	if lastStaminaSprinting ~= stamina.sprinting then
-		lastStaminaSprinting = stamina.sprinting
-		player:SetAttribute("HG_StaminaSprinting", stamina.sprinting)
+	if lastStaminaSprinting ~= sprinting then
+		lastStaminaSprinting = sprinting
+		player:SetAttribute("HG_StaminaSprinting", sprinting)
 	end
 end
 
 local function writeAttributes(hum, speed)
-	writeStamina()
+	if typeof(hum) ~= "Instance" then return end
+	if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; speed = tonumber(speed) or 0; if speed ~= speed or math.abs(speed) == math.huge or speed < 0 then speed = 0 end; writeStamina()
 	if lastSprint ~= active then
 		lastSprint = active
 		player:SetAttribute("HG_Sprint", active)
@@ -396,23 +470,34 @@ end
 -- ITEM 5: the wall probe for climb. It returns plain numbers only, so Parkour can stay rules-only. The ray
 -- runs forward from chest height at most `reach` 3.0 studs; the top is the hit part's box top above the feet.
 local function probeClimbWall(hum, root, character)
+	if typeof(hum) ~= "Instance" or typeof(root) ~= "Instance" or typeof(character) ~= "Instance" then return nil end
+	if not root:IsA("BasePart") then return nil end
+	local function finiteNumber(n)
+		return type(n) == "number" and n == n and math.abs(n) ~= math.huge
+	end
+	local function finiteVector(v)
+		return v ~= nil and finiteNumber(v.X) and finiteNumber(v.Y) and finiteNumber(v.Z)
+	end
+	if not finiteVector(root.Position) then return nil end
 	local move = hum.MoveDirection
+	if not finiteVector(move) then return nil end
 	local flat = Vector3.new(move.X, 0, move.Z)
 	local dir
-	if flat.Magnitude > 0.1 then
-		dir = flat.Unit
-	else
-		local look = root.CFrame.LookVector
-		flat = Vector3.new(look.X, 0, look.Z)
-		if flat.Magnitude < 0.01 then
-			return nil
-		end
-		dir = flat.Unit
-	end
+				if flat.Magnitude > 0.1 then
+				dir = flatUnit(flat.X, flat.Z); if not dir then return nil end
+			else
+				local look = root.CFrame.LookVector
+				flat = Vector3.new(look.X, 0, look.Z)
+				if flat.Magnitude < 0.01 then
+					return nil
+				end
+				dir = flatUnit(flat.X, flat.Z); if not dir then return nil end
+			end
 	local reach = Parkour.CFG.climb.reach
 	local params = paramsFor(character)
 	local origin = root.Position + Vector3.new(0, 0.4, 0)
 	local hit = workspace:Raycast(origin, dir * (reach + 0.1), params)
+	if hit and (not finiteVector(hit.Position) or not finiteVector(hit.Normal)) then return nil end
 	if not hit then
 		return nil
 	end
@@ -436,9 +521,13 @@ local function probeClimbWall(hum, root, character)
 		end
 	end
 	local floor = workspace:Raycast(root.Position, Vector3.new(0, -30, 0), params)
+	if floor and not finiteVector(floor.Position) then return nil end
 	-- The floor ray gives the feet height on the ground. In the air (no floor hit) use a rig-free fallback of
 	-- 3 studs below the root; nothing here reads RigType, HipHeight or any rig part.
 	local feetY = if floor then floor.Position.Y else root.Position.Y - 3.0
+	if not (finiteNumber(distance) and finiteNumber(topY) and finiteNumber(feetY) and finiteNumber(dir.X) and finiteNumber(dir.Z)) then
+		return nil
+	end
 	return {
 		distance = distance,
 		top = topY - feetY,
@@ -450,7 +539,10 @@ local function probeClimbWall(hum, root, character)
 end
 
 local function writeParkour(character, plan)
-	local stance = plan.stance or "stand"
+	if type(plan) ~= "table" then return end
+	if typeof(character) ~= "Instance" then character = nil end
+	local mode = if type(plan.mode) == "string" then plan.mode else "ground" end
+	local stance = plan.stance; if stance ~= "stand" and stance ~= "crouch" and stance ~= "prone" then stance = "stand" end
 	if lastStance ~= stance then
 		lastStance = stance
 		player:SetAttribute("HG_Stance", stance)
@@ -458,7 +550,7 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_Stance", stance)
 		end
 	end
-	local height = tonumber(plan.stanceHeight) or 0
+	if type(plan.stanceHeight) ~= "number" and type(plan.stanceHeight) ~= "string" then plan.stanceHeight = 0 end; local height = tonumber(plan.stanceHeight) or 0; if height ~= height or math.abs(height) == math.huge then height = 0 end
 	if lastStanceHeight ~= height then
 		lastStanceHeight = height
 		player:SetAttribute("HG_StanceHeight", height)
@@ -466,17 +558,17 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_StanceHeight", height)
 		end
 	end
-	local speed = tonumber(plan.speed) or 0
+	if type(plan.speed) ~= "number" and type(plan.speed) ~= "string" then plan.speed = 0 end; local speed = tonumber(plan.speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
 	if lastStanceSpeed ~= speed then
 		lastStanceSpeed = speed
 		player:SetAttribute("HG_StanceSpeed", speed)
 	end
-	local staminaScale = tonumber(plan.stamina) or 0
+	if type(plan.stamina) ~= "number" and type(plan.stamina) ~= "string" then plan.stamina = 0 end; local staminaScale = tonumber(plan.stamina) or 0; if staminaScale ~= staminaScale or math.abs(staminaScale) == math.huge then staminaScale = 0 end
 	if lastStanceStamina ~= staminaScale then
 		lastStanceStamina = staminaScale
 		player:SetAttribute("HG_StanceStamina", staminaScale)
 	end
-	local climbing = plan.mode == "climb" or plan.mode == "mantle"
+	local climbing = mode == "climb" or mode == "mantle"
 	if lastClimb ~= climbing then
 		lastClimb = climbing
 		player:SetAttribute("HG_Climb", climbing)
@@ -484,17 +576,17 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_Climb", climbing)
 		end
 	end
-	local phase = plan.climbPhase or "none"
+	local phase = plan.climbPhase or "none"; if type(phase) ~= "string" then phase = "none" end
 	if lastClimbPhase ~= phase then
 		lastClimbPhase = phase
 		player:SetAttribute("HG_ClimbPhase", phase)
 	end
-	local top = tonumber(plan.climbTop) or 0
+	if type(plan.climbTop) ~= "number" and type(plan.climbTop) ~= "string" then plan.climbTop = 0 end; local top = tonumber(plan.climbTop) or 0; if top ~= top or math.abs(top) == math.huge then top = 0 end
 	if lastClimbTop ~= top then
 		lastClimbTop = top
 		player:SetAttribute("HG_ClimbTop", top)
 	end
-	local vaulting = plan.mode == "vault"
+	local vaulting = mode == "vault"
 	if lastVault ~= vaulting then
 		lastVault = vaulting
 		player:SetAttribute("HG_Vault", vaulting)
@@ -502,23 +594,24 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_Vault", vaulting)
 		end
 	end
-	local vaultHeight = if vaulting then tonumber(plan.vaultHeight) or 0 else 0
+	if type(plan.vaultHeight) ~= "number" and type(plan.vaultHeight) ~= "string" then plan.vaultHeight = 0 end; local vaultHeight = if vaulting then (tonumber(plan.vaultHeight) or 0) else 0; if vaultHeight ~= vaultHeight or math.abs(vaultHeight) == math.huge then vaultHeight = 0 end
 	if lastVaultHeight ~= vaultHeight then
 		lastVaultHeight = vaultHeight
 		player:SetAttribute("HG_VaultHeight", vaultHeight)
 	end
-	local vaultSpeed = if vaulting then tonumber(plan.speed) or 0 else 0
+	local vaultSpeed = if vaulting then (tonumber(plan.speed) or 0) else 0; if vaultSpeed ~= vaultSpeed or math.abs(vaultSpeed) == math.huge then vaultSpeed = 0 end
 	if lastVaultSpeed ~= vaultSpeed then
 		lastVaultSpeed = vaultSpeed
 		player:SetAttribute("HG_VaultSpeed", vaultSpeed)
 	end
-	if lastParkourMode ~= plan.mode then
-		lastParkourMode = plan.mode
-		player:SetAttribute("HG_ParkourMode", plan.mode)
+	if lastParkourMode ~= mode then
+		lastParkourMode = mode
+		player:SetAttribute("HG_ParkourMode", mode)
 	end
 end
 
 local function stepSprint(dt)
+	if type(dt) ~= "number" and type(dt) ~= "string" then dt = 0 end; dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
 	local hum = humanoid()
 	if not hum or not hum.Parent or (type(hum.Health) == "number" and not (hum.Health > 0)) or hum.Sit == true or hum.PlatformStand == true then
 		active = false
@@ -527,6 +620,17 @@ local function stepSprint(dt)
 		lastBurst = 0
 		player:SetAttribute("HG_Sprint", false)
 		player:SetAttribute("HG_SprintBurst", 0)
+		parkourJump = false
+		return
+	end
+	if type(hum.Health) == "number" and math.abs(hum.Health) == math.huge then
+		active = false
+		burstLeft = 0
+		lastSprint = false
+		lastBurst = 0
+		player:SetAttribute("HG_Sprint", false)
+		player:SetAttribute("HG_SprintBurst", 0)
+		parkourJump = false
 		return
 	end
 	if type(hum.Health) ~= "number" then
@@ -536,10 +640,13 @@ local function stepSprint(dt)
 		lastBurst = 0
 		player:SetAttribute("HG_Sprint", false)
 		player:SetAttribute("HG_SprintBurst", 0)
+		parkourJump = false
 		return
 	end
 	local character = player.Character
+	if character and typeof(character) ~= "Instance" then character = nil end
 	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if root and not root:IsA("BasePart") then root = nil end
 	local allowed = sprintAllowed(hum)
 	local wantsSprint = requested and allowed
 
@@ -549,7 +656,7 @@ local function stepSprint(dt)
 	if type(stanceRequest) ~= "string" then
 		stanceRequest = "stand"
 	end
-	stanceRequest = string.lower(stanceRequest)
+	stanceRequest = string.match(string.lower(stanceRequest), "^%s*(.-)%s*$") or "stand"
 	if stanceRequest ~= "stand" and stanceRequest ~= "crouch" and stanceRequest ~= "prone" then
 		stanceRequest = "stand"
 	end
@@ -579,7 +686,7 @@ local function stepSprint(dt)
 	if root and not currentlyClimbing and not currentlyVaulting and forwardDown and not jumpNow then
 		-- Pass 169: probe a wall at most 10 times a second, and only again when the facing direction changed.
 		local now = os.clock()
-		local dirX, dirZ = hum.MoveDirection.X, hum.MoveDirection.Z
+		local moveDir = hum.MoveDirection; local dirX, dirZ = moveDir.X, moveDir.Z; if type(dirX) ~= "number" and type(dirX) ~= "string" then dirX = 0 end; if type(dirZ) ~= "number" and type(dirZ) ~= "string" then dirZ = 0 end; dirX, dirZ = tonumber(dirX) or 0, tonumber(dirZ) or 0; if dirX ~= dirX or dirZ ~= dirZ or math.abs(dirX) == math.huge or math.abs(dirZ) == math.huge then dirX, dirZ = 0, 0 end
 		local flatMag = math.sqrt(dirX * dirX + dirZ * dirZ)
 		if flatMag <= 0.1 then
 			local look = root.CFrame.LookVector
@@ -606,7 +713,7 @@ local function stepSprint(dt)
 		wallProbeCache = nil
 	end
 	-- The stick takes over during a vault, so its captured direction is what Parkour sees until it ends.
-	local moveInput = if currentlyVaulting and parkour.dir then
+	local moveInput = if currentlyVaulting and type(parkour.dir) == "table" then
 		{ x = parkour.dir.x, z = parkour.dir.z }
 	else
 		{ x = hum.MoveDirection.X, z = hum.MoveDirection.Z }
@@ -668,7 +775,7 @@ local function stepSprint(dt)
 			}
 		end
 		local moveDt = dt or 0
-		local dy = (plan.lift or 0) * moveDt
+		if type(plan.lift) == "string" then plan.lift = tonumber(plan.lift) or 0 end; if type(plan.lift) ~= "number" or plan.lift ~= plan.lift or math.abs(plan.lift) == math.huge then plan.lift = 0 end; local dy = (plan.lift or 0) * moveDt
 		local remain = (parkourClimb.top or 0) - (parkourClimb.climbed or 0)
 		if remain < 0 then
 			remain = 0
@@ -676,7 +783,7 @@ local function stepSprint(dt)
 		dy = math.min(dy, remain)
 		parkourClimb.climbed = (parkourClimb.climbed or 0) + dy
 		local dir = plan.dir or parkourClimb.dir or { x = 0, z = -1 }
-		local df = (plan.climbForward or 0) * moveDt
+		if type(plan.climbForward) == "string" then plan.climbForward = tonumber(plan.climbForward) or 0 end; if type(plan.climbForward) ~= "number" or plan.climbForward ~= plan.climbForward or math.abs(plan.climbForward) == math.huge then plan.climbForward = 0 end; local df = (plan.climbForward or 0) * moveDt
 		root.CFrame = root.CFrame + Vector3.new(dir.x * df, dy, dir.z * df)
 		root.AssemblyLinearVelocity = Vector3.zero
 	elseif not climbing then
@@ -686,6 +793,8 @@ local function stepSprint(dt)
 		if not parkourVault then
 			local obs = vaultObstacle or lastVaultObstacle
 			local dir = plan.dir or (obs and obs.dir) or { x = 0, z = -1 }
+			if type(dir) ~= "table" then dir = { x = 0, z = -1 } end
+			if type(plan.vaultHeight) ~= "number" and type(plan.vaultHeight) ~= "string" then plan.vaultHeight = nil end; if type(obs) == "table" and type(obs.height) ~= "number" and type(obs.height) ~= "string" then obs.height = nil end; if type(plan.speed) ~= "number" and type(plan.speed) ~= "string" then plan.speed = nil end; if type(dir) == "table" then if type(dir.x) ~= "number" and type(dir.x) ~= "string" then dir.x = 0 end; if type(dir.z) ~= "number" and type(dir.z) ~= "string" then dir.z = -1 end; dir.x = tonumber(dir.x) or 0; if dir.x ~= dir.x or math.abs(dir.x) == math.huge then dir.x = 0 end; dir.z = tonumber(dir.z) or -1; if dir.z ~= dir.z or math.abs(dir.z) == math.huge then dir.z = -1 end end
 			parkourVault = {
 				baseY = root.Position.Y,
 				height = tonumber(plan.vaultHeight) or (obs and tonumber(obs.height)) or Parkour.CFG.vault.rise,
@@ -721,7 +830,7 @@ local function stepSprint(dt)
 end
 
 local function press(on)
-	requested = on
+	on = on == true; requested = on
 	if not on then
 		active = false
 		burstLeft = 0
@@ -737,7 +846,7 @@ _G.HG_sprint = press
 -- value stays. This function is the same write with a name check, for a button that prefers a call.
 local STANCE_NAMES = { stand = true, crouch = true, prone = true }
 local function requestStance(name)
-	local s = if type(name) == "string" then string.lower(name) else "stand"
+	local s = if type(name) == "string" then string.match(string.lower(name), "^%s*(.-)%s*$") or "stand" else "stand"
 	if not STANCE_NAMES[s] then
 		s = "stand"
 	end
@@ -751,7 +860,7 @@ _G.HG_stance = requestStance
 local STANCE_NEXT = { stand = "crouch", crouch = "prone", prone = "stand" }
 local cKeyHeld = false
 local function cycleStance()
-	local current = string.lower(tostring(player:GetAttribute("HG_StanceRequest") or "stand"))
+	local current = string.match(string.lower(tostring(player:GetAttribute("HG_StanceRequest") or "stand")), "^%s*(.-)%s*$") or "stand"
 	local nextStance = STANCE_NEXT[current] or "crouch"
 	return requestStance(nextStance)
 end

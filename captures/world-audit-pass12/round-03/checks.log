@@ -1,0 +1,5 @@
+FAIL on old source: python3 -m unittest scripts.test.test_world_pass12_round03 -> FAILED (failures=1)
+then PASS: python3 -m unittest scripts.test.test_world_pass12_round03 -> OK (Ran 1 test)
+map copy: BETA and projects/hidden-gems copies byte-identical
+fix commit: 85030c26
+TEST ONLY, 0 Studio Play frames

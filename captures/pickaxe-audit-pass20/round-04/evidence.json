@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 4,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife hitCreature rejects an infinite amount",
+  "fault": "Fault: MineLife.hitCreature accepted a positive infinite amount, so one creature hit broke it in one blow. Fix: hitCreature resets amount == math.huge to 8 after the existing positive number guard.",
+  "fix": "MineLife.hitCreature now resets an infinite hit amount to the normal 8 after the existing positive number guard.",
+  "test": "scripts/test/test_pickaxe_pass20_round04.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "b6b9e656",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

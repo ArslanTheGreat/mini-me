@@ -29,8 +29,9 @@ class NpcPass7Round01(unittest.TestCase):
             self.assertEqual("round", faces["walker_two"], path)
             self.assertEqual({"round", "narrow", "bright"}, set(faces.values()), path)
             start = code[code.index("function TownFolk.start"):]
-            self.assertIn("cfg.look.X", start, path)
-            self.assertIn("cfg.look.Z", start, path)
+            self.assertIn('type(cfg.look) == "table"', start, path)
+            self.assertIn("safeLook.X", start, path)
+            self.assertIn("safeLook.Z", start, path)
 
 
 if __name__ == "__main__":

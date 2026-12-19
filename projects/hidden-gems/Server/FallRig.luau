@@ -8,6 +8,9 @@ local FallRig = {}
 FallRig.AT = Vector3.new(6000, 400, 6000)
 
 local function plate(parent, name, size, position, colour)
+	if typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(position) ~= "Vector3" or typeof(colour) ~= "Color3" then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true

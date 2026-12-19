@@ -1,0 +1,10 @@
+{
+ "pass": 39,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "761efb719",
+ "test": "scripts/test/test_movement_pass39_round13.py",
+ "fix": {
+  "FootIK.step": "FootIK.step refuses a non-finite root or foot position before the raycast origin."
+ }
+}

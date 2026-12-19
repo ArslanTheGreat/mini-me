@@ -1,0 +1,10 @@
+{
+ "pass": 14,
+ "round": 6,
+ "kind": "TEST ONLY",
+ "commit": "aafe5fdd",
+ "test": "scripts/test/test_world_pass14_round06.py",
+ "fix": {
+  "PhotoHelper.releaseCamera rejects malformed saved camera type": "releaseCamera restored _G.HG_CAM_TYPE straight into cam.CameraType, so a non-enum saved value errored the release. releaseCamera now restores the saved camera type only when it is an EnumItem and not Scriptable, else falls back to Custom, in BETA and the map copy; both copies byte-identical."
+ }
+}

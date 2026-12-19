@@ -17,12 +17,15 @@ def src() -> str:
 class CardPass7Round05(unittest.TestCase):
     def test_companion_changed_guard(self) -> None:
         body = src()
+        # Map pass 19 round 11 (37c53c6c): the push handler normalizes state and calls redraw(), not refresh().
         clean = (
             'changedEvent.OnClientEvent:Connect(function(fresh)\n'
             '\tif type(fresh) == "table" then\n'
             '\t\tstate = fresh\n'
+            '\t\tif type(state.girls) ~= "table" then state.girls = {} end\n'
+            '\t\tif type(state.party) ~= "table" then state.party = {} end\n'
             '\tend\n'
-            '\trefresh()\n'
+            '\tredraw()\n'
             'end)'
         )
         self.assertIn(clean, body)

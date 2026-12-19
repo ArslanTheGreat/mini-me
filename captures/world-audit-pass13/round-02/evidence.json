@@ -1,0 +1,10 @@
+{
+ "pass": 13,
+ "round": 2,
+ "kind": "TEST ONLY",
+ "commit": "e5839569",
+ "test": "scripts/test/test_world_pass13_round02.py",
+ "fix": {
+  "SeamWalk.pullOut falls back to 0,0,0 for non-finite home": "pullOut returns home only when hx and hz are finite numbers, else 0, 0, in BETA and the map copy; both copies byte-identical."
+ }
+}

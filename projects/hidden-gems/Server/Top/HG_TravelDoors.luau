@@ -20,9 +20,20 @@ local TeleportService = game:GetService("TeleportService")
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 
--- Every departure requires a confirmed profile write.
-local folder = game.ServerScriptService:FindFirstChild("BetaServer")
-local Save = folder and require(folder:WaitForChild("Save"))
+-- BETA has the Save module next to this file. A map place does not, so the save step is skipped there and
+-- the log says so; the doors still work.
+local Save = nil
+do
+	local folder = game.ServerScriptService:FindFirstChild("BetaServer")
+	if folder then
+		local ok, mod = pcall(function()
+			return require(folder:WaitForChild("Save", 5))
+		end)
+		if ok then
+			Save = mod
+		end
+	end
+end
 local Doors = {}
 
 local Warp = Config.Warp
@@ -30,6 +41,9 @@ local Places = Warp.Places
 
 -- Pass 20 round 17: a NaN or non-positive cooldown would allow spam or block travel forever.
 local function cooldownSeconds(value)
+	if type(value) ~= "number" and type(value) ~= "string" then
+		return 8
+	end
 	local n = tonumber(value)
 	if n == nil or n ~= n or n == math.huge or n == -math.huge or n <= 0 then
 		return 8
@@ -132,6 +146,22 @@ end
 local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	local existing = holder:FindFirstChild("Door_" .. door.key)
 	if existing then
+		local prompt = existing:FindFirstChild("TravelPrompt", true)
+		if not (prompt and prompt:IsA("ProximityPrompt")) then
+			if prompt then prompt:Destroy() end
+			local host = existing:FindFirstChild("Handle", true) or existing:FindFirstChild("Panel", true) or existing:FindFirstChild("Sill", true)
+			if host and host:IsA("BasePart") then
+				local freshPrompt = Instance.new("ProximityPrompt")
+				freshPrompt.Name = "TravelPrompt"
+				freshPrompt.ObjectText = door.name
+				freshPrompt.ActionText = Cfg.prompt.action
+				freshPrompt.MaxActivationDistance = Cfg.prompt.distance
+				freshPrompt.HoldDuration = Cfg.prompt.hold
+				freshPrompt.RequiresLineOfSight = false
+				freshPrompt.Enabled = Places[door.key] ~= nil and Places[door.key] ~= game.PlaceId
+				freshPrompt.Parent = host
+			end
+		end
 		return existing, false -- never delete: a second call reuses what is already standing
 	end
 
@@ -318,8 +348,9 @@ local function travel(player, door)
 	local trip = {id=id, door=door, serial=0, tries=0}
 	busy[player] = trip
 	player:SetAttribute("BETA_TravelState","trying")
-	do
-		local ok, saved = pcall(function() return Save and Save.save(player) end)
+	if Save then
+		local ok, saved = pcall(function() return Save.save(player) end)
+		print(string.format("[TravelDoors] save before travel for %s: ok=%s saved=%s", player.Name, tostring(ok), tostring(saved)))
 		if not ok or not saved then
 			finish(player, trip, "Could not save. Travel paused.")
 			return
@@ -332,6 +363,9 @@ local function bindPads()
 	local link = workspace:FindFirstChild("HG_Beta_Link")
 	local entrance = link and link:FindFirstChild("ReturnPad")
 	local back = entrance and entrance:FindFirstChild("ReturnPrompt")
+	if back and not back:IsA("ProximityPrompt") then
+		back = nil
+	end
 	if back then
 		back.Triggered:Connect(function(player) travel(player,{key="Wellmouth"}) end)
 		link:SetAttribute("ReturnReady",true)
@@ -339,16 +373,24 @@ local function bindPads()
 	local names = { Wellmouth="Wellmouth", HollowLanterns="Hollow Lanterns", LostMeridian="Lost Meridian" }
 	for _,pad in ipairs(workspace:GetDescendants()) do
 		if not pad:IsA("BasePart") or not pad.Name:match("^HG_Warp_") then continue end
-		local key=pad:GetAttribute("WarpTo")
-		if not key then continue end
-		local prompt=pad:FindFirstChild("WarpPrompt") or Instance.new("ProximityPrompt")
+		local key = pad:GetAttribute("WarpTo")
+		if type(key) ~= "string" then continue end
+		local prompt = pad:FindFirstChild("WarpPrompt")
+		if prompt and not prompt:IsA("ProximityPrompt") then
+			prompt:Destroy()
+			prompt = nil
+		end
+		if not prompt then
+			prompt = Instance.new("ProximityPrompt")
+		end
 		prompt.Name="WarpPrompt"
 		prompt.ActionText=Cfg.prompt.action
 		prompt.ObjectText=names[key] or key
 		prompt.HoldDuration=1
 		prompt.MaxActivationDistance=10
 		prompt.RequiresLineOfSight=false
-		local duplicate = back and key=="Wellmouth" and (pad.Position-entrance.Position).Magnitude < 2
+		local entrancePart = if entrance and entrance:IsA("BasePart") then entrance else nil
+		local duplicate = back and entrancePart and key=="Wellmouth" and (pad.Position-entrancePart.Position).Magnitude < 2
 		prompt.Enabled=Places[key]~=nil and Places[key]~=game.PlaceId and not duplicate
 		prompt.Parent=pad
 		if prompt.Enabled then

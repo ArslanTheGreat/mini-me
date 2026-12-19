@@ -1,0 +1,9 @@
+FAIL on old source: scripts/test/test_world_pass8_round12.py
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+then PASS: python3 -m unittest scripts.test.test_world_pass8_round12 -> OK
+map copy byte-identical: DayCycle.luau
+fix commit: 4b45d0dd
+TEST ONLY, 0 Studio Play frames

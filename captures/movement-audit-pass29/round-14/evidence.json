@@ -1,0 +1,10 @@
+{
+ "pass": 29,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "167a1e5b",
+ "test": "scripts/test/test_movement_pass29_round14.py",
+ "fix": {
+  "PlayerMoves.probeClimbWall": "PlayerMoves.probeClimbWall rejects non-finite root, move, ray-hit, floor and result values."
+ }
+}

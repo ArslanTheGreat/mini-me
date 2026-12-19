@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 1,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "ToolUse replaces a non-Folder remotes folder",
+  "fault": "Fault: ToolUse.start reused a same-named non-Folder child in ReplicatedStorage as HG_ToolRemotes, so a Part or RemoteEvent named HG_ToolRemotes broke the remotes setup. Fix: start now destroys a non-Folder HG_ToolRemotes child and builds a real Folder before adding HG_ToolUse.",
+  "fix": "ToolUse.start now destroys a same-named non-Folder HG_ToolRemotes child and builds a real Folder before adding HG_ToolUse.",
+  "test": "scripts/test/test_pickaxe_pass20_round01.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "f747ddcc",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

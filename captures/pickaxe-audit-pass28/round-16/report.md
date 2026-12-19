@@ -1,0 +1,14 @@
+# Pickaxe audit pass 28 round 16 - MineLife.swingGap
+
+- **Status:** `TEST ONLY`. Studio Play is not reachable from this cloud chat.
+- **Play proof:** none claimed. No Studio Play frame was captured, no side-by-side Play comparison was made, and no fake frame or Play claim is stored in this round.
+- **Fault found:** MineLife.swingGap read player.Character on a non-Instance player and errored.
+- **Fix:** swingGap returns PickaxeLadder.GAP_BASE for a non-Instance player before the character read.
+- **New vs earlier passes:** Pass 26 round 15 guarded a NaN or infinite BETA_Pick in MineLife.swingGap; a non-Instance player was not guarded.
+- **Proof method:** the new test was run first on the pre-fix tree and failed (exit 1), then the fix was applied and the same test plus the focused pass 28 tests passed (exit 0). This is a code/test proof, not Play proof.
+- **Test:** `scripts/test/test_pickaxe_pass28_round16.py`
+- **Before fix:** exit 1 (expected fail)
+- **After fix:** exit 0 (pass); focused pass 28 tests 20 of 20 pass
+- **Map copy:** synced byte-identical under `projects/hidden-gems` for the changed BETA file.
+- **Commit:** `ab3e437b` (round fix commit).
+- **Rules kept:** TEST ONLY, 0 done, no Studio work, no save or publish; clip 8860 shape unchanged; hit stays stat-driven; pick head position stays visual only; R6 C0 only, no RightShoulder.Transform, no R15.

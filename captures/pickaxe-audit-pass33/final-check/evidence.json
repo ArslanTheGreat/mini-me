@@ -1,0 +1,29 @@
+{
+  "pass": 33,
+  "status": "TEST ONLY",
+  "rounds": 20,
+  "play_frames": 0,
+  "play_claim": false,
+  "focused_pass33_tests": "Ran 20 tests in 0.008s OK",
+  "focused_pickaxe_suite": "Ran 1024 tests in 0.501s FAILED (failures=1, skipped=223)",
+  "focused_failures_note": "pre-existing pass8 round11 camShake pin on main, not pass 33",
+  "full_suite": "Ran 5321 tests in 100.983s FAILED (failures=95, errors=1, skipped=1836)",
+  "full_suite_note": "outside-lane card/map/world failures, stale count-mirror tests and pre-existing camShake pin; no pass 33 failure; maintain --check failed on the same non-green suite, so no count mirror written",
+  "queue_check": "queues: 4, all with DONE, NOW and NEXT, none idle; QUEUE OK",
+  "proof_ledger": "PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2286 rows",
+  "baseline": "BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md",
+  "map_copies_identical": true,
+  "changed_beta_files": 8,
+  "round_commits": {
+    "1": "80ea668c",
+    "2-5,20": "d0127bf2",
+    "6": "291bf8d6",
+    "7-10": "af080533",
+    "11-13": "a88e9464",
+    "14-15": "85391efa",
+    "16-17": "4f0ca2f9",
+    "18": "34b105c8",
+    "19": "090359da"
+  },
+  "old_pin_update": "scripts/test/test_round8_audit.py allows sound:Destroy() in pool teardown but still forbids it inside hitSound"
+}

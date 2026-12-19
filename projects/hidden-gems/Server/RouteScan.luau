@@ -20,6 +20,11 @@ local REGIONS = {
 }
 
 local function part(x: number, y: number, z: number)
+	if type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number"
+		or x ~= x or y ~= y or z ~= z
+		or math.abs(x) == math.huge or math.abs(y) == math.huge or math.abs(z) == math.huge then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = "RouteFilled"
 	p.Anchored = true
@@ -36,6 +41,9 @@ end
 local FILL_SHARE_LIMIT = 0.34
 
 function RouteScan.run(fill: boolean?)
+	if fill ~= true then
+		fill = nil
+	end
 	local found, filled = 0, 0
 	local report = {}
 	for _, region in ipairs(REGIONS) do
@@ -47,6 +55,8 @@ function RouteScan.run(fill: boolean?)
 			while z <= z1 do
 				cells += 1
 				local params = RaycastParams.new()
+				params.RespectCanCollide = true
+				params.IgnoreWater = true
 				params.FilterType = Enum.RaycastFilterType.Exclude
 				params.FilterDescendantsInstances = {}
 				local hit = workspace:Raycast(Vector3.new(x, floor + up + 12, z), Vector3.new(0, -(up + 40), 0), params)

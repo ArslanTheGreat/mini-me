@@ -1,0 +1,10 @@
+{
+ "pass": 29,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "9cf327e7",
+ "test": "scripts/test/test_movement_pass29_round09.py",
+ "fix": {
+  "SprintStamina.spend": "SprintStamina.spend sanitizes a non-number, NaN, infinite or negative dt and multiplier before draining."
+ }
+}

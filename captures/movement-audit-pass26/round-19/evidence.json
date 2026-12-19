@@ -1,0 +1,10 @@
+{
+ "pass": 26,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "2c611b78",
+ "test": "scripts/test/test_movement_pass26_round19.py",
+ "fix": {
+  "MovePoseRunner.publishFeel": "MovePoseRunner.publishFeel sanitizes a non-number, NaN or infinite move X or Z to 0 and skips the side maths when the flat length is not finite, so HG_PoseSide stays finite."
+ }
+}

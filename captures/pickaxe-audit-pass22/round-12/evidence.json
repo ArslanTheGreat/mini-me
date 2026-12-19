@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 12,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient.onImpact refuses a non-number or infinite Health body",
+  "fault": "Fault: PickaxeJuiceClient.onImpact accepted a humanoid with a non-number or infinite Health as alive. Fix: onImpact reads Health through tonumber and returns on a missing, NaN or infinite value before hit juice.",
+  "fix": "onImpact reads Health through tonumber and returns on a missing, NaN or infinite value before hit juice.",
+  "test": "scripts/test/test_pickaxe_pass22_round12.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "e94b6205",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

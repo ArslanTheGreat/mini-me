@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 17,
+ "kind": "TEST ONLY",
+ "commit": "d203a91b",
+ "test": "scripts/test/test_world_pass11_round17.py",
+ "fix": {
+  "QualityClient setLow requires boolean true": "Normalized on = on == true at the top of setLow before the low == on check and the LOW branch."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 43,
+ "round": 15,
+ "kind": "TEST ONLY",
+ "commit": "c18597ec892cc2fca84b1a3a6484e9b4b3619e1c",
+ "test": "scripts/test/test_movement_pass43_round15.py",
+ "fix": {
+  "MoveStride.publish active flag": "MoveStride.publish normalizes a non-boolean active flag"
+ }
+}

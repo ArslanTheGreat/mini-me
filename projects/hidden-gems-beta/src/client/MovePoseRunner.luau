@@ -70,7 +70,7 @@ MovePoseRunner.CLIP_NAMES = { "idle", "walk", "run", "jump", "fall" }
 --   both sat at 1.00 while the body stood in a column. On a state change the other track is stopped at 0 and then
 --   DESTROYED, and its stored reference is dropped. A track is built again only when its state comes back.
 function MovePoseRunner.trackFor(character, state)
-	local cached = MovePoseRunner.TRACKS[character]
+	if type(state) ~= "string" or not LocomotionSet.IDS[state] then return nil end; local cached = MovePoseRunner.TRACKS[character]
 	cached = cached or {}
 	MovePoseRunner.TRACKS[character] = cached
 	local track = cached[state]
@@ -107,7 +107,7 @@ function MovePoseRunner.trackFor(character, state)
 		end
 	end
 	if not ok or not built or built.Length <= 0 then
-		return nil
+		if built then built:Destroy() end; return nil
 	end
 	built.Priority = LocomotionSet.PRIORITY[state] or Enum.AnimationPriority.Movement
 	built.Looped = LocomotionSet.LOOPED[state] == true
@@ -143,7 +143,7 @@ function MovePoseRunner.purge(character, wantedName)
 	end
 	local wanted = (MovePoseRunner.TRACKS[character] or {})[wantedName]
 	local removed = 0
-	for _ = 1, 6 do
+	for _ = 1, 32 do
 		local stray = nil
 		for _, live in ipairs(animator:GetPlayingAnimationTracks()) do
 			if live.WeightCurrent > 0.01 and live ~= wanted then
@@ -183,7 +183,7 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	if humanoid.AutoRotate then
 		humanoid.AutoRotate = false
 	end
-	local moving = (moveX * moveX + moveZ * moveZ) > 0.0001
+	if type(moveX) ~= "number" and type(moveX) ~= "string" then moveX = 0 end; if type(moveZ) ~= "number" and type(moveZ) ~= "string" then moveZ = 0 end; moveX = tonumber(moveX) or 0; if moveX ~= moveX or math.abs(moveX) == math.huge then moveX = 0 end; moveZ = tonumber(moveZ) or 0; if moveZ ~= moveZ or math.abs(moveZ) == math.huge then moveZ = 0 end; local moving = (moveX * moveX + moveZ * moveZ) > 0.0001
 	local travel = math.deg(math.atan2(-moveX, -moveZ))
 	local camera = workspace.CurrentCamera
 	local cameraYaw = 0 -- pass 5: no camera reads world forward, not travel
@@ -244,13 +244,13 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	-- PASS 13: removed the dead heading-row blend (name/wanted/blend); no reader used it.
 	-- The heading row is read from MovePose.ANGLES below; these line positions stay for baseline pins.
 	-- (no per-frame table allocation here)
-	local alpha = MovePose.alpha(dt, 0.12)
+	local alpha = MovePose.alpha(dt, 0.12); if runner.headingSigned ~= nil and (type(runner.headingSigned) ~= "number" and type(runner.headingSigned) ~= "string") then runner.headingSigned = 0 end; if type(runner.headingSigned) == "string" then runner.headingSigned = tonumber(runner.headingSigned) or 0 end; if runner.headingSigned ~= nil and (runner.headingSigned ~= runner.headingSigned or math.abs(runner.headingSigned) == math.huge) then runner.headingSigned = 0 end
 	local fromAngle = if moving and runner.headingSigned ~= nil then runner.headingSigned else angle
 	local headingSigned = if moving and runner.headingSigned ~= nil then fromAngle + MovePose.shortest(fromAngle, angle) * alpha else (if moving then angle else 0)
 	runner.headingSigned = (headingSigned + 180) % 360 - 180
 	-- PASS 13: removed the unused runner.dir table; the pose reader uses runner.state, not dir.
 	runner.heading = MoveClip.directionFor(runner.headingSigned)
-	runner.headingAngle = math.abs(runner.headingSigned); if runner.state then runner.state.outDirection = runner.heading; runner.state.outYaw = runner.headingSigned; runner.state.yaw = runner.headingSigned; local strideRow = MovePose.ANGLES[runner.heading] or MovePose.ANGLES.forward; runner.state.stride = MovePose.easePose(runner.prevStride or runner.state.stride, strideRow.stride, dt); runner.state.outStride = runner.state.stride; runner.state.direction = runner.heading; runner.state.lean = if strideRow.lean ~= 0 or (runner.prevLean or runner.state.lean) ~= 0 then MovePose.easePose(runner.prevLean or runner.state.lean, strideRow.lean, dt) else 0; runner.state.bank = if strideRow.bank ~= 0 or (runner.prevBank or runner.state.bank) ~= 0 then MovePose.easePose(runner.prevBank or runner.state.bank, strideRow.bank, dt) else 0; runner.state.waist = if strideRow.waist ~= 0 or (runner.prevWaist or runner.state.waist) ~= 0 then MovePose.easePose(runner.prevWaist or runner.state.waist, strideRow.waist, dt) else 0; runner.state.armOpen = if strideRow.armOpen ~= 0 or (runner.prevArmOpen or runner.state.armOpen) ~= 0 then MovePose.easePose(runner.prevArmOpen or runner.state.armOpen, strideRow.armOpen, dt) else 0; local moving01 = math.clamp((runner.state.speed or 0) / MovePose.WALK_SPEED, 0, 1); runner.state.outBank = if moving then runner.state.bank * moving01 else 0; runner.state.outWaist = if moving then runner.state.waist * moving01 else 0; runner.state.outArmOpen = if moving then runner.state.armOpen * moving01 else 0 end
+	runner.headingAngle = math.abs(runner.headingSigned); if runner.state then runner.state.outDirection = runner.heading; runner.state.outYaw = runner.headingSigned; runner.state.yaw = runner.headingSigned; local strideRow = MovePose.ANGLES[runner.heading] or MovePose.ANGLES.forward; runner.state.stride = MovePose.easePose(runner.prevStride or runner.state.stride, strideRow.stride, dt); runner.state.outStride = runner.state.stride; runner.state.direction = runner.heading; runner.state.lean = if strideRow.lean ~= 0 or (runner.prevLean or runner.state.lean) ~= 0 then MovePose.easePose(runner.prevLean or runner.state.lean, strideRow.lean, dt) else 0; runner.state.bank = if strideRow.bank ~= 0 or (runner.prevBank or runner.state.bank) ~= 0 then MovePose.easePose(runner.prevBank or runner.state.bank, strideRow.bank, dt) else 0; runner.state.waist = if strideRow.waist ~= 0 or (runner.prevWaist or runner.state.waist) ~= 0 then MovePose.easePose(runner.prevWaist or runner.state.waist, strideRow.waist, dt) else 0; runner.state.armOpen = if strideRow.armOpen ~= 0 or (runner.prevArmOpen or runner.state.armOpen) ~= 0 then MovePose.easePose(runner.prevArmOpen or runner.state.armOpen, strideRow.armOpen, dt) else 0; local speedNow = runner.state.speed; if type(speedNow) ~= "number" or speedNow ~= speedNow or math.abs(speedNow) == math.huge then runner.state.speed = 0 end; local moving01 = math.clamp((runner.state.speed or 0) / MovePose.WALK_SPEED, 0, 1); runner.state.outBank = if moving then runner.state.bank * moving01 else 0; runner.state.outWaist = if moving then runner.state.waist * moving01 else 0; runner.state.outArmOpen = if moving then runner.state.armOpen * moving01 else 0 end
 	-- PASS 334: publish the eased heading so a sharp reversal cannot snap; keep baseline line count.
 	--
 	return angle
@@ -315,11 +315,11 @@ function MovePoseRunner.easeFov(character, state, dt)
 	local camera = workspace.CurrentCamera
 	if not camera then
 		MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0; state.outFov = MovePoseRunner.fov; return state.outFov
-	end
+	end; if type(state.outSprint) ~= "number" and type(state.outSprint) ~= "string" then state.outSprint = 0 end; state.outSprint = tonumber(state.outSprint) or 0; if state.outSprint ~= state.outSprint or math.abs(state.outSprint) == math.huge then state.outSprint = 0 end
 	-- PASS 12: only the local player's camera and FOV globals are touched; remote publishes base
 	local target = MovePose.FOV.base + (MovePose.FOV.sprint - MovePose.FOV.base) * (state.outSprint or 0)
 	MovePoseRunner.fov = MovePose.ease(MovePoseRunner.fov, target, dt or 1 / 60, MovePose.FOV.seconds)
-	MovePoseRunner.fovKick = MovePose.ease(MovePoseRunner.fovKick or 0, (MovePose.FOV.kick or 4) * (tonumber(player:GetAttribute("HG_SprintBurst")) or 0), dt or 1 / 60, MovePose.FOV.kickSeconds or 0.25)
+	if type(player:GetAttribute("HG_SprintBurst")) ~= "number" and type(player:GetAttribute("HG_SprintBurst")) ~= "string" then player:SetAttribute("HG_SprintBurst", 0) end; MovePoseRunner.fovKick = MovePose.ease(MovePoseRunner.fovKick or 0, (MovePose.FOV.kick or 4) * (tonumber(player:GetAttribute("HG_SprintBurst")) or 0), dt or 1 / 60, MovePose.FOV.kickSeconds or 0.25)
 	local shown = MovePoseRunner.fov + MovePoseRunner.fovKick; state.outFov = shown
 	if type(camera.FieldOfView) ~= "number" or camera.FieldOfView ~= camera.FieldOfView or math.abs(camera.FieldOfView) == math.huge then camera.FieldOfView = shown end; if math.abs(camera.FieldOfView - shown) > 0.05 then camera.FieldOfView = shown end
 	return shown
@@ -360,9 +360,9 @@ function MovePoseRunner.attach(character)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then
 		return refuse(character, "no Humanoid")
-	end; if type(humanoid.Health) == "number" and not (humanoid.Health > 0) then return refuse(character, "dead Humanoid") end
+	end; if type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health or math.abs(humanoid.Health) == math.huge or not (humanoid.Health > 0) then return refuse(character, "dead Humanoid") end
 	local root = character:FindFirstChild("HumanoidRootPart")
-	if not root then
+	if not root or not root:IsA("BasePart") then
 		return refuse(character, "no HumanoidRootPart")
 	end
 	-- Stock R6 `Animate` clips own every joint; this runner never writes a joint.
@@ -476,7 +476,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- engages within half a stud of 26 and then eases over 0.45 s (`MovePose.EASE.sprint`).
 	-- `Humanoid:MoveTo` walks the character without setting `MoveDirection`, so a character that is moving with
 	-- no move vector reads its own velocity: the direction the body is really going is the direction to pose.
-	local moveX, moveZ = move.X, move.Z
+	local moveX, moveZ = move.X, move.Z; if type(moveX) ~= "number" or moveX ~= moveX or math.abs(moveX) == math.huge then moveX = 0 end; if type(moveZ) ~= "number" or moveZ ~= moveZ or math.abs(moveZ) == math.huge then moveZ = 0 end
 	if moveX == 0 and moveZ == 0 and speed > 0.1 then
 		local unit = if flat.Magnitude > 0.001 then flat.Unit else Vector3.zero
 		moveX, moveZ = unit.X, unit.Z
@@ -541,7 +541,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- PASS 316: THE DOUBLE JUMP TUCK. PlayerMoves stamps `HG_DoubleJumpAt` on the second jump only. While
 	-- the body is in the air, `MovePose.tuckAt` plays one 0.20 s tuck (peak at 0.10 s) and returns to 0.
 	-- `HG_TuckHold` is a proof-only NumberValue that pins the tuck time for a still; normal play has none.
-	local doubleAt = tonumber(runner.character:GetAttribute("HG_DoubleJumpAt")) or 0
+	local rawDouble = runner.character:GetAttribute("HG_DoubleJumpAt"); if type(rawDouble) ~= "number" and type(rawDouble) ~= "string" then rawDouble = 0 end; local doubleAt = tonumber(rawDouble) or 0; if doubleAt ~= doubleAt or math.abs(doubleAt) == math.huge or doubleAt < 0 then doubleAt = 0 end
 	local hold = ReplicatedStorage:FindFirstChild("HG_TuckHold")
 	local held = hold and hold:IsA("NumberValue")
 	local elapsed = if held then hold.Value elseif doubleAt > 0 then os.clock() - doubleAt else -1
@@ -588,13 +588,13 @@ function MovePoseRunner.stepLiftTarget(runner, moveX, moveZ, speed)
 	if not character or not root then
 		return 0
 	end
-	if not speed or speed < MovePoseRunner.QUIET_SPEED then
+	if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; speed = tonumber(speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end; if speed < MovePoseRunner.QUIET_SPEED then
 		return 0
 	end
-	local x = moveX or 0
-	local z = moveZ or 0
+	if type(moveX) ~= "number" and type(moveX) ~= "string" then moveX = 0 end; local x = tonumber(moveX) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
+	if type(moveZ) ~= "number" and type(moveZ) ~= "string" then moveZ = 0 end; local z = tonumber(moveZ) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
 	local len = math.sqrt(x * x + z * z)
-	if len < 0.0001 then
+	if len < 0.0001 or len ~= len or math.abs(len) == math.huge then
 		return 0
 	end
 	local unit = Vector3.new(x / len, 0, z / len)
@@ -632,10 +632,10 @@ function MovePoseRunner.publishFeel(runner, moveX, moveZ)
 	character:SetAttribute("HG_PoseLift", MovePose.roundProof(state.outLift or 0, 100))
 	local side = 0
 	local camera = workspace.CurrentCamera
-	local x = moveX or 0
-	local z = moveZ or 0
+	if type(moveX) ~= "number" and type(moveX) ~= "string" then moveX = 0 end; local x = tonumber(moveX) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
+	if type(moveZ) ~= "number" and type(moveZ) ~= "string" then moveZ = 0 end; local z = tonumber(moveZ) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
 	local len = math.sqrt(x * x + z * z)
-	if len > 0.0001 then
+	if len > 0.0001 and len < math.huge and len == len then
 		local flat
 		if camera then
 			local look = camera.CFrame.LookVector
@@ -686,7 +686,7 @@ local function watchPlayer(player)
 	-- plain read rather than guessed at.
 	player:SetAttribute("HG_AttachCount", 0)
 	player.CharacterAdded:Connect(function(character)
-		player:SetAttribute("HG_AttachCount", (tonumber(player:GetAttribute("HG_AttachCount")) or 0) + 1)
+		local rawAttach = player:GetAttribute("HG_AttachCount"); if type(rawAttach) ~= "number" and type(rawAttach) ~= "string" then rawAttach = 0 end; player:SetAttribute("HG_AttachCount", (tonumber(rawAttach) or 0) + 1)
 		task.defer(attachWithRetry, character, player)
 	end)
 	if player.Character then
@@ -712,7 +712,7 @@ end)
 --   sign so the yaw continues the look direction on both the down and the up side of the pole. No
 --   pinned baseline line is touched: this helper sits after the last guarded line in this file.
 function MovePoseRunner.flatYaw(camera, fallback)
-	if not camera then
+	fallback = tonumber(fallback) or 0; if fallback ~= fallback or math.abs(fallback) == math.huge then fallback = 0 end; if not camera then
 		return fallback
 	end
 	local cframe = camera.CFrame
@@ -722,7 +722,7 @@ function MovePoseRunner.flatYaw(camera, fallback)
 		return fallback
 	end
 	local flip = if look.Y > 0 then -1 else 1
-	local ax = -up.X * flip
+	if up.X ~= up.X or up.Z ~= up.Z or look.Y ~= look.Y or math.abs(up.X) == math.huge or math.abs(up.Z) == math.huge or math.abs(look.Y) == math.huge then return fallback end; local ax = -up.X * flip
 	local az = -up.Z * flip
 	if az > 0 then
 		return math.deg(math.atan(ax / az))

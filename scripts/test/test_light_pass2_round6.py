@@ -33,6 +33,7 @@ class LanternLightTest(unittest.TestCase):
         self.assertLessEqual(brightness, 1.1, f"lantern brightness {brightness} is still a hot lamp")
         self.assertGreaterEqual(brightness, 0.8, f"lantern brightness {brightness} is too low to read the stairs")
         self.assertLessEqual(light_range, 22, f"lantern range {light_range} still reaches the entry wall")
+        self.assertLessEqual(light_range, 18, f"lantern range {light_range} is above the brightness pass 1 value")
         self.assertGreaterEqual(light_range, 16, f"lantern range {light_range} is too short for the stair run")
 
     def test_old_hot_lantern_values_are_gone(self) -> None:
@@ -47,8 +48,8 @@ class LanternLightTest(unittest.TestCase):
     def test_both_copies_hold_the_new_lantern_values(self) -> None:
         for path in (CAVERN, CAVERN_MAP):
             block = lantern_block(h.text(path))
-            self.assertIn("light.Brightness = 1.0", block, f"{path.parent.parent.name}: lantern brightness not updated")
-            self.assertIn("light.Range = 22", block, f"{path.parent.parent.name}: lantern range not updated")
+            self.assertIn("light.Brightness = 0.8", block, f"{path.parent.parent.name}: lantern brightness not updated")
+            self.assertIn("light.Range = 18", block, f"{path.parent.parent.name}: lantern range not updated")
             self.assertNotIn("light.Brightness = 1.3", block, f"{path.parent.parent.name}: old lantern brightness")
             self.assertNotIn("light.Range = 26", block, f"{path.parent.parent.name}: old lantern range")
 

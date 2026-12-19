@@ -1,0 +1,10 @@
+{
+ "pass": 35,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "1d270999",
+ "test": "scripts/test/test_movement_pass35_round04.py",
+ "fix": {
+  "MovePose.gaitPhase": "MovePose.gaitPhase guards phase and distance operand types before tonumber."
+ }
+}

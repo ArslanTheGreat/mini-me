@@ -1,0 +1,10 @@
+{
+ "pass": 26,
+ "round": 6,
+ "kind": "TEST ONLY",
+ "commit": "68193739",
+ "test": "scripts/test/test_movement_pass26_round06.py",
+ "fix": {
+  "FootIK heartbeat": "The FootIK heartbeat now requires a finite number Health before the dead compare, stopping foot planting on a string, NaN or infinite Health instead of erroring or holding stale targets."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 41,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "8ce7b55af268be224ce380ec5161ad58def7a2e7",
+ "test": "scripts/test/test_movement_pass39_round19.py",
+ "fix": {
+  "PlayerMoves.writeStamina non-table stamina": "writeStamina replaces non-table stamina with a safe default table before reading fields."
+ }
+}

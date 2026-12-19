@@ -65,7 +65,11 @@ class MapPass3Round3(unittest.TestCase):
             self.assertAlmostEqual(8.80, new[0][1] + new[1][1], places=6)
 
     def test_all_three_places_share_the_fixed_door_builder(self) -> None:
-        self.assertIn("Cfg.byPlace[game.PlaceId]", self.src)
+        self.assertIn('local byPlace = if type(Cfg.byPlace) == "table" then Cfg.byPlace else {}', self.src)
+        self.assertIn("local layout = byPlace[game.PlaceId]", self.src)
+        self.assertIn('if type(layout) ~= "table" then', self.src)
+        self.assertIn('if not layout then', self.src)
+        self.assertIn('if type(layout.doors) ~= "table" then', self.src)
         block = self.src[self.src.index("byPlace = {"):self.src.index("\n\twidth = 8")]
         self.assertIn("[Places.Wellmouth] = {", block)
         self.assertIn("[Places.HollowLanterns] = {", block)

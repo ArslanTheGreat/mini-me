@@ -68,11 +68,11 @@ class MapPass3Round7(unittest.TestCase):
         self.assertNotIn("Humanoid", arrival.replace("HumanoidRootPart", ""))
 
     def test_teleport_data_names_the_door_the_destination_reads(self) -> None:
-        self.assertIn("options:SetTeleportData({ from = game.PlaceId, door = door.key })", self.src)
+        self.assertIn("options:SetTeleportData({ from = game.PlaceId, door = key })", self.src)  # map pass 28 changed optionsFor to a guarded key
         for destination in ("Wellmouth", "HollowLanterns", "LostMeridian"):
             self.assertIn(f'key = "{destination}"', self.src)
         self.assertIn("type(tele.door) == \"string\"", self.src)
-        self.assertIn("from = tonumber(tele.from) or 0", self.src)
+        self.assertIn("from = sourceId(from)", self.src)
 
 
 if __name__ == "__main__":

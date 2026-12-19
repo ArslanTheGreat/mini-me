@@ -1,0 +1,17 @@
+{
+  "pass": 24,
+  "round": 13,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.looseCore refuses a non-finite root CFrame",
+  "fault": "Fault: PhysicalMining.looseCore read a non-finite root CFrame and placed a core at a NaN position. Fix: looseCore returns root position is not finite when any root CFrame position axis is NaN or infinite.",
+  "fix": "looseCore returns root position is not finite when any root CFrame position axis is NaN or infinite.",
+  "test": "scripts/test/test_pickaxe_pass24_round13.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 844 tests in 0.375s ... OK (skipped=223)",
+  "commit": "61187e0e",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

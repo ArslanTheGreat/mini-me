@@ -28,42 +28,80 @@ function WalletLogic.normalise(value: any): { [string]: number }
 end
 
 function WalletLogic.balance(wallet: { [string]: number }, kind: string): number
-	if not wallet or wallet[kind] == nil then
+	if type(wallet) ~= "table" or type(kind) ~= "string" then
 		return 0
 	end
-	return wallet[kind] or 0
+	if wallet[kind] == nil then
+		return 0
+	end
+	local raw = wallet[kind]
+	if type(raw) ~= "number" or raw ~= raw or raw == math.huge or raw == -math.huge then
+		return 0
+	end
+	if raw < 0 then
+		return 0
+	end
+	return raw
 end
 
 -- Add a whole, positive amount. Returns ok and the new balance.
 function WalletLogic.add(wallet: { [string]: number }, kind: string, amount: number): (boolean, number)
+	if type(wallet) ~= "table" or type(kind) ~= "string" then
+		return false, 0
+	end
 	if wallet[kind] == nil then
 		return false, 0
 	end
-	if type(amount) ~= "number" or amount ~= amount or amount <= 0 then
-		return false, wallet[kind] or 0
+	if type(amount) ~= "number" or amount ~= amount or amount == math.huge or amount == -math.huge or amount <= 0 then
+		local stored = wallet[kind]
+		if type(stored) ~= "number" or stored ~= stored or stored == math.huge or stored == -math.huge or stored < 0 then
+			stored = 0
+		end
+		return false, math.floor(stored)
 	end
-	wallet[kind] = (wallet[kind] or 0) + math.floor(amount)
+	local current = wallet[kind]
+	if type(current) ~= "number" or current ~= current or current == math.huge or current == -math.huge or current < 0 then
+		current = 0
+	end
+	wallet[kind] = math.floor(current) + math.floor(amount)
 	return true, wallet[kind]
 end
 
 -- Spend a whole, positive amount. Refuses rather than going negative.
 function WalletLogic.spend(wallet: { [string]: number }, kind: string, amount: number): (boolean, number)
+	if type(wallet) ~= "table" or type(kind) ~= "string" then
+		return false, 0
+	end
 	if wallet[kind] == nil then
 		return false, 0
 	end
+	if type(amount) ~= "number" or amount ~= amount or amount == math.huge or amount == -math.huge or amount <= 0 then
+		local stored = wallet[kind]
+		if type(stored) ~= "number" or stored ~= stored or stored == math.huge or stored == -math.huge or stored < 0 then
+			stored = 0
+		end
+		return false, math.floor(stored)
+	end
+	local current = wallet[kind]
+	if type(current) ~= "number" or current ~= current or current == math.huge or current == -math.huge or current < 0 then
+		return false, 0
+	end
 	local cost = math.floor(amount)
-	if type(amount) ~= "number" or amount ~= amount or cost <= 0 then
-		return false, wallet[kind] or 0
+	if cost <= 0 then
+		return false, current
 	end
-	if (wallet[kind] or 0) < cost then
-		return false, wallet[kind] or 0
+	if current < cost then
+		return false, current
 	end
-	wallet[kind] = wallet[kind] - cost
+	wallet[kind] = current - cost
 	return true, wallet[kind]
 end
 
 -- Save round trip: what goes into the profile and comes back must be the same numbers.
 function WalletLogic.roundTrip(wallet: { [string]: number }): { [string]: number }
+	if type(wallet) ~= "table" then
+		return WalletLogic.blank()
+	end
 	local stored = {}
 	for _, kind in ipairs(WalletLogic.KINDS) do
 		stored[kind] = wallet[kind] or 0
@@ -74,10 +112,16 @@ end
 -- What the HUD shows: only the currencies the player has held.
 function WalletLogic.held(wallet: { [string]: number }): { { kind: string, name: string, amount: number } }
 	local out = {}
+	if type(wallet) ~= "table" then
+		return out
+	end
 	for _, kind in ipairs(WalletLogic.KINDS) do
-		local amount = math.floor(wallet[kind] or 0)
-		if amount > 0 then
-			table.insert(out, { kind = kind, name = WalletLogic.NAMES[kind], amount = amount })
+		local raw = wallet[kind]
+		if type(raw) == "number" and raw == raw and raw ~= math.huge and raw ~= -math.huge and raw > 0 then
+			local amount = math.floor(raw)
+			if amount > 0 then
+				table.insert(out, { kind = kind, name = WalletLogic.NAMES[kind], amount = amount })
+			end
 		end
 	end
 	return out

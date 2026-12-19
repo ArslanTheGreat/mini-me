@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_start_workspace_scan_pcall (scripts.test.test_npc_pass22_round13.NpcPass22Round13.test_start_workspace_scan_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\scripts\test\test_npc_pass22_round13.py", line 14, in test_start_workspace_scan_pcall
+    self.assertIn("local okModels, models = pcall(function() return workspace:GetDescendants() end)", flat, path)
+AssertionError: 'local okModels, models = pcall(function() return workspace:GetDescendants() end)' not found in 'local dressed, prompts, totalPrompts = 0, 0, 0 for _, model in ipairs(workspace:GetDescendants()) do if isPerson(model) then model:SetAttribute("HG_TalkDressed", true) local prompt = model:FindFirstChild("HG_TalkPrompt") if prompt then local okPrompt, isPrompt = pcall(function() return prompt:IsA("ProximityPrompt") end) if not okPrompt or not isPrompt then pcall(function() prompt:Destroy() end) prompt = nil end end local children = {} for _, child in ipairs(model:GetChildren()) do table.insert(children, child) end for _, child in ipairs(children) do if child ~= prompt and child.Name == "HG_TalkPrompt" then local okChild, isChild = pcall(function() return child:IsA("ProximityPrompt") end) if okChild and isChild then if prompt == nil then prompt = child else child:Destroy() end else child:Destroy() end end end local nestedPrompts = {} local okDesc, desc = pcall(function() return model:GetDescendants() end) if not okDesc or type(desc) ~= "table" then desc = {} end for _, d in ipairs(desc) do local okNested, isNested = pcall(function() return d:IsA("ProximityPrompt") end) if d ~= prompt and d.Name == "HG_TalkPrompt" then if okNested and isNested then table.insert(nestedPrompts, d) else pcall(function() d:Destroy() end) end end end for _, d in ipairs(nestedPrompts) do if prompt == nil then pcall(function() d.Parent = model end) if d.Parent == model then prompt = d else pcall(function() d:Destroy() end) end else pcall(function() d:Destroy() end) end end if not prompt then prompt = Instance.new("ProximityPrompt") prompt.Name = "HG_TalkPrompt" prompt.Parent = model prompts += 1 end totalPrompts += 1 prompt.ActionText = "Talk" prompt.ObjectText = NpcTalk.PROMPT prompt.HoldDuration = 0 prompt.MaxActivationDistance = NpcTalk.REACH prompt.RequiresLineOfSight = false prompt.KeyboardKeyCode = Enum.KeyCode.E prompt.Enabled = true lastLineFor(model) if not wiredPrompts[prompt] then local okConnect, connection = pcall(function() return prompt.Triggered:Connect(function(player) local remote = activeRemote or remote local okRemote, isRemote = pcall(function() return remote:IsA("RemoteEvent") end) if not okRemote or not isRemote then return end local displayName = nameFor(model) local said = lastLineFor(model) local previous = last[player] local now = os.clock() local previousAt = previous and previous.at local recent = type(previousAt) == "number" and previousAt == previousAt and math.abs(previousAt) ~= math.huge if previous and previous.who == model and recent and now - previousAt < NpcTalk.SECOND_PRESS then last[player] = nil said.Value = "" model:SetAttribute("HG_TalkHold", nil) pcall(function() remote:FireClient(player, displayName, {}) end) model:SetAttribute("HG_TalkClosed", safeCount(model:GetAttribute("HG_TalkClosed")) + 1) closed += 1 workspace:SetAttribute("HG_TalkClosed", closed) return end if previous and previous.who and previous.who ~= model and previous.who.Parent then local oldSaid = previous.who:FindFirstChild("HG_LastLine") local okOld, isOld = pcall(function() return oldSaid:IsA("StringValue") end) if oldSaid and okOld and isOld then oldSaid.Value = "" end previous.who:SetAttribute("HG_TalkHold", nil) end last[player] = { who = model, at = now } model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS) local lines = NpcTalk.linesFor(model.Name, model) pcall(function() said.Value = table.concat(lines, " / ") end) model:SetAttribute("HG_TalkCount", safeCount(model:GetAttribute("HG_TalkCount")) + 1) pcall(function() remote:FireClient(player, displayName, lines) end) end) end) if okConnect then wiredPrompts[prompt] = true end end dressed += 1 end end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\projects\hidden-gems-beta\src\server\NpcTalk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.089s
+
+OK
+
+REGRESSION:
+...ssssssssssss.........................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 440 tests in 8.494s
+
+OK (skipped=12)

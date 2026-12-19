@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_panel_open_edge_pcall (scripts.test.test_npc_pass22_round03.NpcPass22Round03.test_panel_open_edge_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\scripts\test\test_npc_pass22_round03.py", line 13, in test_panel_open_edge_pcall
+    self.assertIn('local okEdge, edge = pcall(function() return playerGui:GetAttribute("EdgeMenu") end)', flat, path)
+AssertionError: 'local okEdge, edge = pcall(function() return playerGui:GetAttribute("EdgeMenu") end)' not found in 'local function panelOpen(): boolean local edge = playerGui:GetAttribute("EdgeMenu") if type(edge) == "string" and edge ~= "" then return true end local snipe = playerGui:FindFirstChild("SnipeHud") if snipe then for _, name in ipairs({ "HG_Guidebook", "HG_Gemkin", "HG_Settings" }) do local okFind, frame = pcall(function() return snipe:FindFirstChild(name, true) end) if okFind and frame then local okFrame, isFrame = pcall(function() return frame:IsA("GuiObject") end) if okFrame and isFrame and frame.Visible and tallEnough(frame) then return true end end end end for _, name in ipairs(panels) do local gui = playerGui:FindFirstChild(name) local okGui, isGui = pcall(function() return gui:IsA("ScreenGui") end) if okGui and isGui then for _, child in ipairs(gui:GetDescendants()) do local okChild, isChild = pcall(function() return child:IsA("GuiObject") end) if okChild and isChild and child.Visible and tallEnough(child) then return true end end end end return false end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\projects\hidden-gems-beta\src\client\TalkBox.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.118s
+
+OK
+
+REGRESSION:
+...ssssssssssss...............................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 430 tests in 7.439s
+
+OK (skipped=12)

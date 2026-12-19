@@ -1,0 +1,8 @@
+AFTER FIX:
+test_pulse_delayed_light_write_pcall (scripts.test.test_npc_pass19_round20.NpcPass19Round20.test_pulse_delayed_light_write_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0

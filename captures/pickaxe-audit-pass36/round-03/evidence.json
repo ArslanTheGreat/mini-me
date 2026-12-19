@@ -1,0 +1,19 @@
+{
+  "pass": 36,
+  "round": 3,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeCarry.motionNow accel, speed and motion blend config reads refuse non-number values",
+  "fault": "PickaxeCarry.motionNow passed non-number, non-string ACCEL_SPEED, ACCEL_DEADZONE, ACCEL_BLEND, WALK_SPEED, SPRINT_SPEED, MOTION_BLEND, AIR_BLEND and RUN_BLEND to tonumber.",
+  "fix": "Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string.",
+  "new_vs_earlier_passes": "Pass 35 had already fixed PickaxeSwing.play dt while this cycle ran, so this round was replaced with fresh unguarded PickaxeCarry.motionNow accel and speed config fields not fixed by pass 35 or earlier pass 36 rounds.",
+  "renumber_note": "Pass 35 was claimed by another lane while this cycle ran; pass 35 later covered the earlier draft fault, so this round was replaced with a fresh fault.",
+  "test": "scripts/test/test_pickaxe_pass36_round03.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass36_tests": "20 of 20 pass",
+  "commit": "a04c4dfa",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

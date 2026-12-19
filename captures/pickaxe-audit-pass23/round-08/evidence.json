@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 8,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeClient.tierNow rejects an infinite BETA_Pick",
+  "fault": "Fault: PickaxeClient.tierNow accepted an infinite BETA_Pick through t >= 1 and displayed the top tier. Fix: tierNow returns 0 for an infinite BETA_Pick before the clamp.",
+  "fix": "tierNow returns 0 for an infinite BETA_Pick before the clamp.",
+  "test": "scripts/test/test_pickaxe_pass23_round08.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 823 tests ... OK (skipped=223)",
+  "commit": "29ff4e7f",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

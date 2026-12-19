@@ -1,0 +1,17 @@
+{
+  "pass": 19,
+  "round": 7,
+  "title": "NpcTalk triggered handler guards the oldSaid IsA check inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "e3c7553f6",
+  "test_file": "scripts/test/test_npc_pass19_round07.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/NpcTalk.luau",
+    "projects/hidden-gems/Server/NpcTalk.luau",
+    "scripts/test/test_npc_pass19_round07.py"
+  ]
+}

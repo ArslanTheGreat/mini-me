@@ -1,0 +1,165 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_round_01 (test_pickaxe_pass49_round01.PickaxePass49Round01Test.test_round_01)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round01.py", line 19, in test_round_01
+    self.assertIn(guard, fn)
+AssertionError: 'if type(PickaxeClip.PATTERN_CONTACT_FRAMES) ~= "table" then' not found in 'function PickaxeClip.contactFramesText(): string\n\tlocal parts = {}\n\tfor i, frame in ipairs(PickaxeClip.PATTERN_CONTACT_FRAMES) do\n\t\tparts[i] = tostring(frame)\n\tend\n\treturn table.concat(parts, ",")\nend\n\n'
+
+======================================================================
+FAIL: test_round_02 (test_pickaxe_pass49_round02.PickaxePass49Round02Test.test_round_02)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round02.py", line 19, in test_round_02
+    self.assertIn(guard, fn)
+AssertionError: 'if type(PickaxeClip.STRIKES) ~= "table" then' not found in 'function PickaxeClip.describePattern(): string\n\tlocal parts = {}\n\tfor _, row in ipairs(PickaxeClip.STRIKES) do\n\t\tparts[#parts + 1] = string.format("%d %s: %d frames, contact %d at %.4f s, follow %d, hold %d",\n\t\t\trow.stage, row.name, row.frames, row.contactFrame, row.contactTime, row.followFrame, row.holdFrames)\n\tend\n\treturn string.format("pattern %d swings, one hit per click, %d frames = %.4f s per swing; %s; contacts %s; order 1->2->3->1; pause reset %.1f s",\n\t\tPickaxeClip.PATTERN_COUNT, PickaxeClip.PATTERN_TOTAL_FRAMES, PickaxeClip.PATTERN_TOTAL_SECONDS,\n\t\ttable.concat(parts, "; "), PickaxeClip.contactFramesText(), PickaxeClip.PATTERN_RESET_SECONDS)\nend\n\n\n\n\n\n\nlocal PATTERN_EPS = 1e-6\n\n'
+
+======================================================================
+FAIL: test_round_03 (test_pickaxe_pass49_round03.PickaxePass49Round03Test.test_round_03)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round03.py", line 19, in test_round_03
+    self.assertIn(guard, fn)
+AssertionError: 'if type(PickaxeClip.STRIKES) ~= "table" or #PickaxeClip.STRIKES < 1 then' not found in 'function PickaxeClip.patternTap(state)\n\tif not state then\n\t\treturn "ignore", 0\n\tend\n\t\n\tif type(state) ~= "table" then\n\t\treturn "ignore", 0\n\tend\n\t\n\tif type(state.activeStage) ~= "number" and type(state.activeStage) ~= "string" then\n\t\tstate.activeStage = 0\n\tend\n\t\n\tlocal activeStage = tonumber(state.activeStage)\n\tif not activeStage or not (activeStage >= 0) or activeStage == math.huge then\n\t\tactiveStage = 0\n\tend\n\tstate.activeStage = math.floor(activeStage)\n\tif state.activeStage ~= 0 then\n\t\t\n\t\tstate.lastAction = "busy"\n\t\treturn "ignore", state.activeStage\n\tend\n\t\n\tif type(state.nextStage) ~= "number" and type(state.nextStage) ~= "string" then\n\t\tstate.nextStage = 1\n\tend\n\t\n\tlocal raw = tonumber(state.nextStage)\n\tif not raw or not (raw >= 1) then\n\t\traw = 1\n\tend\n\t\n\tif raw == math.huge then\n\t\traw = 1\n\tend\n\tlocal stage = math.clamp(math.floor(raw), 1, #PickaxeClip.STRIKES)\n\tstate.activeStage = stage\n\tstate.elapsed = 0\n\tstate.idle = 0\n\tstate.nextStage = PickaxeClip.nextStage(stage)\n\tstate.lastAction = "start"\n\treturn "start", stage\nend\n\n'
+
+======================================================================
+FAIL: test_round_04 (test_pickaxe_pass49_round04.PickaxePass49Round04Test.test_round_04)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round04.py", line 19, in test_round_04
+    self.assertIn(guard, fn)
+AssertionError: 'if type(row) ~= "table" then' not found in 'function PickaxeClip.patternStep(state, dt: number)\n\tif not state then\n\t\treturn "idle", 0, 0\n\tend\n\t\n\tif type(state) ~= "table" then\n\t\treturn "idle", 0, 0\n\tend\n\t\n\tif type(dt) ~= "number" and type(dt) ~= "string" then\n\t\tdt = 0\n\tend\n\t\n\tlocal step = tonumber(dt)\n\tif not step or step ~= step or step < 0 then\n\t\tstep = 0\n\tend\n\t\n\tif step == math.huge then\n\t\tstep = 0\n\tend\n\t\n\tif type(state.activeStage) ~= "number" and type(state.activeStage) ~= "string" then\n\t\tstate.activeStage = 0\n\tend\n\t\n\tlocal activeStage = tonumber(state.activeStage)\n\tif not activeStage or not (activeStage >= 0) or activeStage == math.huge then\n\t\tactiveStage = 0\n\tend\n\tstate.activeStage = math.floor(activeStage)\n\t\n\tif type(state.elapsed) ~= "number" and type(state.elapsed) ~= "string" then\n\t\tstate.elapsed = 0\n\tend\n\t\n\tlocal elapsed = tonumber(state.elapsed)\n\tif not elapsed or elapsed ~= elapsed or elapsed < 0 or math.abs(elapsed) == math.huge then\n\t\telapsed = 0\n\tend\n\tstate.elapsed = elapsed\n\t\n\tif type(state.idle) ~= "number" and type(state.idle) ~= "string" then\n\t\tstate.idle = 0\n\tend\n\t\n\tlocal idle = tonumber(state.idle)\n\tif not idle or idle ~= idle or idle < 0 or math.abs(idle) == math.huge then\n\t\tidle = 0\n\tend\n\tstate.idle = idle\n\tstate.idle += step\n\tif state.activeStage ~= 0 then\n\t\tlocal fromStage = state.activeStage\n\t\tlocal row = PickaxeClip.strike(fromStage)\n\t\tlocal totalTime = row.totalFrames / PickaxeClip.FPS\n\t\tstate.elapsed += step\n\t\tif state.elapsed >= totalTime - PATTERN_EPS then\n\t\t\tstate.activeStage = 0\n\t\t\tstate.elapsed = 0\n\t\t\t\n\t\t\tif type(state.loops) ~= "number" and type(state.loops) ~= "string" then\n\t\t\t\tstate.loops = 0\n\t\t\tend\n\t\t\t\n\t\t\tlocal loops = tonumber(state.loops)\n\t\t\tif not loops or loops ~= loops or math.abs(loops) == math.huge then\n\t\t\t\tloops = 0\n\t\t\tend\n\t\t\tstate.loops = math.max(0, math.floor(loops)) + 1\n\t\t\tstate.lastAction = "end"\n\t\t\treturn "end", 0, fromStage\n\t\tend\n\t\treturn "run", fromStage, fromStage\n\tend\n\tif state.nextStage ~= 1 and state.idle >= PickaxeClip.PATTERN_RESET_SECONDS - PATTERN_EPS then\n\t\tstate.nextStage = 1\n\t\t\n\t\tif type(state.resets) ~= "number" and type(state.resets) ~= "string" then\n\t\t\tstate.resets = 0\n\t\tend\n\t\t\n\t\tlocal resets = tonumber(state.resets)\n\t\tif not resets or resets ~= resets or math.abs(resets) == math.huge then\n\t\t\tresets = 0\n\t\tend\n\t\tstate.resets = math.max(0, math.floor(resets)) + 1\n\t\tstate.lastAction = "reset"\n\t\treturn "reset", 1, 0\n\tend\n\tstate.lastAction = "idle"\n\treturn "idle", 0, 0\nend\n\n'
+
+======================================================================
+FAIL: test_round_05 (test_pickaxe_pass49_round05.PickaxePass49Round05Test.test_round_05)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round05.py", line 19, in test_round_05
+    self.assertIn(guard, fn)
+AssertionError: 'if type(PickaxeClip.FPS) ~= "number" or PickaxeClip.FPS ~= PickaxeClip.FPS or PickaxeClip.FPS <= 0 or math.abs(PickaxeClip.FPS) == math.huge then' not found in 'function PickaxeClip.patternStep(state, dt: number)\n\tif not state then\n\t\treturn "idle", 0, 0\n\tend\n\t\n\tif type(state) ~= "table" then\n\t\treturn "idle", 0, 0\n\tend\n\t\n\tif type(dt) ~= "number" and type(dt) ~= "string" then\n\t\tdt = 0\n\tend\n\t\n\tlocal step = tonumber(dt)\n\tif not step or step ~= step or step < 0 then\n\t\tstep = 0\n\tend\n\t\n\tif step == math.huge then\n\t\tstep = 0\n\tend\n\t\n\tif type(state.activeStage) ~= "number" and type(state.activeStage) ~= "string" then\n\t\tstate.activeStage = 0\n\tend\n\t\n\tlocal activeStage = tonumber(state.activeStage)\n\tif not activeStage or not (activeStage >= 0) or activeStage == math.huge then\n\t\tactiveStage = 0\n\tend\n\tstate.activeStage = math.floor(activeStage)\n\t\n\tif type(state.elapsed) ~= "number" and type(state.elapsed) ~= "string" then\n\t\tstate.elapsed = 0\n\tend\n\t\n\tlocal elapsed = tonumber(state.elapsed)\n\tif not elapsed or elapsed ~= elapsed or elapsed < 0 or math.abs(elapsed) == math.huge then\n\t\telapsed = 0\n\tend\n\tstate.elapsed = elapsed\n\t\n\tif type(state.idle) ~= "number" and type(state.idle) ~= "string" then\n\t\tstate.idle = 0\n\tend\n\t\n\tlocal idle = tonumber(state.idle)\n\tif not idle or idle ~= idle or idle < 0 or math.abs(idle) == math.huge then\n\t\tidle = 0\n\tend\n\tstate.idle = idle\n\tstate.idle += step\n\tif state.activeStage ~= 0 then\n\t\tlocal fromStage = state.activeStage\n\t\tlocal row = PickaxeClip.strike(fromStage)\n\t\tlocal totalTime = row.totalFrames / PickaxeClip.FPS\n\t\tstate.elapsed += step\n\t\tif state.elapsed >= totalTime - PATTERN_EPS then\n\t\t\tstate.activeStage = 0\n\t\t\tstate.elapsed = 0\n\t\t\t\n\t\t\tif type(state.loops) ~= "number" and type(state.loops) ~= "string" then\n\t\t\t\tstate.loops = 0\n\t\t\tend\n\t\t\t\n\t\t\tlocal loops = tonumber(state.loops)\n\t\t\tif not loops or loops ~= loops or math.abs(loops) == math.huge then\n\t\t\t\tloops = 0\n\t\t\tend\n\t\t\tstate.loops = math.max(0, math.floor(loops)) + 1\n\t\t\tstate.lastAction = "end"\n\t\t\treturn "end", 0, fromStage\n\t\tend\n\t\treturn "run", fromStage, fromStage\n\tend\n\tif state.nextStage ~= 1 and state.idle >= PickaxeClip.PATTERN_RESET_SECONDS - PATTERN_EPS then\n\t\tstate.nextStage = 1\n\t\t\n\t\tif type(state.resets) ~= "number" and type(state.resets) ~= "string" then\n\t\t\tstate.resets = 0\n\t\tend\n\t\t\n\t\tlocal resets = tonumber(state.resets)\n\t\tif not resets or resets ~= resets or math.abs(resets) == math.huge then\n\t\t\tresets = 0\n\t\tend\n\t\tstate.resets = math.max(0, math.floor(resets)) + 1\n\t\tstate.lastAction = "reset"\n\t\treturn "reset", 1, 0\n\tend\n\tstate.lastAction = "idle"\n\treturn "idle", 0, 0\nend\n\n'
+
+======================================================================
+FAIL: test_round_06 (test_pickaxe_pass49_round06.PickaxePass49Round06Test.test_round_06)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round06.py", line 19, in test_round_06
+    self.assertIn(guard, fn)
+AssertionError: 'if type(PickaxeClip.PATTERN_RESET_SECONDS) ~= "number" or PickaxeClip.PATTERN_RESET_SECONDS ~= PickaxeClip.PATTERN_RESET_SECONDS or PickaxeClip.PATTERN_RESET_SECONDS <= 0 or math.abs(PickaxeClip.PATTERN_RESET_SECONDS) == math.huge then' not found in 'function PickaxeClip.patternStep(state, dt: number)\n\tif not state then\n\t\treturn "idle", 0, 0\n\tend\n\t\n\tif type(state) ~= "table" then\n\t\treturn "idle", 0, 0\n\tend\n\t\n\tif type(dt) ~= "number" and type(dt) ~= "string" then\n\t\tdt = 0\n\tend\n\t\n\tlocal step = tonumber(dt)\n\tif not step or step ~= step or step < 0 then\n\t\tstep = 0\n\tend\n\t\n\tif step == math.huge then\n\t\tstep = 0\n\tend\n\t\n\tif type(state.activeStage) ~= "number" and type(state.activeStage) ~= "string" then\n\t\tstate.activeStage = 0\n\tend\n\t\n\tlocal activeStage = tonumber(state.activeStage)\n\tif not activeStage or not (activeStage >= 0) or activeStage == math.huge then\n\t\tactiveStage = 0\n\tend\n\tstate.activeStage = math.floor(activeStage)\n\t\n\tif type(state.elapsed) ~= "number" and type(state.elapsed) ~= "string" then\n\t\tstate.elapsed = 0\n\tend\n\t\n\tlocal elapsed = tonumber(state.elapsed)\n\tif not elapsed or elapsed ~= elapsed or elapsed < 0 or math.abs(elapsed) == math.huge then\n\t\telapsed = 0\n\tend\n\tstate.elapsed = elapsed\n\t\n\tif type(state.idle) ~= "number" and type(state.idle) ~= "string" then\n\t\tstate.idle = 0\n\tend\n\t\n\tlocal idle = tonumber(state.idle)\n\tif not idle or idle ~= idle or idle < 0 or math.abs(idle) == math.huge then\n\t\tidle = 0\n\tend\n\tstate.idle = idle\n\tstate.idle += step\n\tif state.activeStage ~= 0 then\n\t\tlocal fromStage = state.activeStage\n\t\tlocal row = PickaxeClip.strike(fromStage)\n\t\tlocal totalTime = row.totalFrames / PickaxeClip.FPS\n\t\tstate.elapsed += step\n\t\tif state.elapsed >= totalTime - PATTERN_EPS then\n\t\t\tstate.activeStage = 0\n\t\t\tstate.elapsed = 0\n\t\t\t\n\t\t\tif type(state.loops) ~= "number" and type(state.loops) ~= "string" then\n\t\t\t\tstate.loops = 0\n\t\t\tend\n\t\t\t\n\t\t\tlocal loops = tonumber(state.loops)\n\t\t\tif not loops or loops ~= loops or math.abs(loops) == math.huge then\n\t\t\t\tloops = 0\n\t\t\tend\n\t\t\tstate.loops = math.max(0, math.floor(loops)) + 1\n\t\t\tstate.lastAction = "end"\n\t\t\treturn "end", 0, fromStage\n\t\tend\n\t\treturn "run", fromStage, fromStage\n\tend\n\tif state.nextStage ~= 1 and state.idle >= PickaxeClip.PATTERN_RESET_SECONDS - PATTERN_EPS then\n\t\tstate.nextStage = 1\n\t\t\n\t\tif type(state.resets) ~= "number" and type(state.resets) ~= "string" then\n\t\t\tstate.resets = 0\n\t\tend\n\t\t\n\t\tlocal resets = tonumber(state.resets)\n\t\tif not resets or resets ~= resets or math.abs(resets) == math.huge then\n\t\t\tresets = 0\n\t\tend\n\t\tstate.resets = math.max(0, math.floor(resets)) + 1\n\t\tstate.lastAction = "reset"\n\t\treturn "reset", 1, 0\n\tend\n\tstate.lastAction = "idle"\n\treturn "idle", 0, 0\nend\n\n'
+
+======================================================================
+FAIL: test_round_07 (test_pickaxe_pass49_round07.PickaxePass49Round07Test.test_round_07)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round07.py", line 19, in test_round_07
+    self.assertIn(guard, fn)
+AssertionError: 'if nextStage ~= nextStage or math.abs(nextStage) == math.huge then' not found in 'function PickaxeClip.nextStage(stage: number)\n\tlocal n = normalizeStage(stage)\n\t\n\tif type(PickaxeClip.PATTERN_NEXT) ~= "table" then\n\t\treturn 1\n\tend\n\tlocal nextStage = PickaxeClip.PATTERN_NEXT[n]\n\tif type(nextStage) ~= "number" or nextStage < 1 then\n\t\treturn 1\n\tend\n\treturn PickaxeClip.PATTERN_NEXT[n]\nend\n\n'
+
+======================================================================
+FAIL: test_round_08 (test_pickaxe_pass49_round08.PickaxePass49Round08Test.test_round_08)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round08.py", line 19, in test_round_08
+    self.assertIn(guard, fn)
+AssertionError: 'if folder and not folder:IsA("Folder") then' not found in 'local function fxFolder(): Folder\n\tlocal folder = workspace:FindFirstChild("HG_Juice")\n\tif not folder then\n\t\tfolder = Instance.new("Folder")\n\t\tfolder.Name = "HG_Juice"\n\t\tfolder.Parent = workspace\n\tend\n\treturn folder\nend\n\n\n\n\n\n\n\n'
+
+======================================================================
+FAIL: test_round_09 (test_pickaxe_pass49_round09.PickaxePass49Round09Test.test_round_09)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round09.py", line 19, in test_round_09
+    self.assertIn(guard, fn)
+AssertionError: 'if type(hitPool) ~= "table" or type(hitPool.flash) ~= "table" or type(hitPool.chips) ~= "table" or type(hitPool.numbers) ~= "table" or type(hitPool.slash) ~= "table" or type(hitPool.sparks) ~= "table" then' not found in 'local function poolIntact(): boolean\n\tif not hitPool or not hitPool.flash or not hitPool.flash.part or not hitPool.flash.part.Parent then\n\t\treturn false\n\tend\n\tfor _, slot in ipairs(hitPool.chips) do\n\t\tif not slot.part or not slot.part.Parent then\n\t\t\treturn false\n\t\tend\n\tend\n\tfor _, slot in ipairs(hitPool.numbers) do\n\t\tif not slot.part or not slot.part.Parent then\n\t\t\treturn false\n\t\tend\n\tend\n\tfor _, slot in ipairs(hitPool.slash) do\n\t\tfor _, part in ipairs(slot.parts) do\n\t\t\tif not part.Parent then\n\t\t\t\treturn false\n\t\t\tend\n\t\tend\n\tend\n\tfor _, slot in ipairs(hitPool.sparks) do\n\t\tif not slot.part or not slot.part.Parent then\n\t\t\treturn false\n\t\tend\n\tend\n\treturn true\nend\n\n\n'
+
+======================================================================
+FAIL: test_round_10 (test_pickaxe_pass49_round10.PickaxePass49Round10Test.test_round_10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round10.py", line 19, in test_round_10
+    self.assertIn(guard, fn)
+AssertionError: 'if type(Juice.ORDER) ~= "table" then' not found in 'local function pickNow(): number\n\tlocal character = player.Character\n\t\n\tif typeof(character) ~= "Instance" then\n\t\tcharacter = nil\n\tend\n\tif character then\n\t\tfor _, child in ipairs(character:GetChildren()) do\n\t\t\tif child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then\n\t\t\t\tlocal key = child:GetAttribute("Tier")\n\t\t\t\tif type(key) == "string" then\n\t\t\t\t\tfor index, rowKey in ipairs(Juice.ORDER) do\n\t\t\t\t\t\tif rowKey == key then\n\t\t\t\t\t\t\treturn index\n\t\t\t\t\t\tend\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\t\tbreak\n\t\t\tend\n\t\tend\n\tend\n\t\n\tif typeof(player) ~= "Instance" then\n\t\treturn nil\n\tend\n\tlocal rawPick = player:GetAttribute("BETA_Pick")\n\t\n\tif type(rawPick) ~= "number" then\n\t\trawPick = 1\n\tend\n\t\n\tif rawPick ~= rawPick or math.abs(rawPick) == math.huge then\n\t\trawPick = 1\n\tend\n\tif rawPick == 1 then\n\t\treturn rawPick\n\tend\n\treturn player:GetAttribute("BETA_Pick")\nend\n\n'
+
+======================================================================
+FAIL: test_round_11 (test_pickaxe_pass49_round11.PickaxePass49Round11Test.test_round_11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round11.py", line 19, in test_round_11
+    self.assertIn(guard, fn)
+AssertionError: 'if type(CONFIG) ~= "table" then' not found in 'local function criticalColour(): Color3\n\tif typeof(CONFIG.criticalColour) == "Color3" then\n\t\t\n\t\tlocal c = CONFIG.criticalColour\n\t\tif c.R == c.R and c.G == c.G and c.B == c.B\n\t\t\tand math.abs(c.R) ~= math.huge and math.abs(c.G) ~= math.huge and math.abs(c.B) ~= math.huge then\n\t\t\treturn c\n\t\tend\n\tend\n\treturn Color3.fromRGB(255, 214, 120)\nend\n\n'
+
+======================================================================
+FAIL: test_round_12 (test_pickaxe_pass49_round12.PickaxePass49Round12Test.test_round_12)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round12.py", line 19, in test_round_12
+    self.assertIn(guard, fn)
+AssertionError: 'if type(CONFIG) ~= "table" then' not found in 'local function soundIdNow(): string\n\tlocal id = CONFIG.soundId\n\tif type(id) ~= "string" or id == "" then\n\t\treturn "rbxassetid://6895079853"\n\tend\n\treturn id\nend\n\n'
+
+======================================================================
+FAIL: test_round_13 (test_pickaxe_pass49_round13.PickaxePass49Round13Test.test_round_13)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round13.py", line 19, in test_round_13
+    self.assertIn(guard, fn)
+AssertionError: 'if type(CONFIG) ~= "table" then' not found in 'local function ensureHitSounds(root)\n\t\n\tif root ~= nil and typeof(root) ~= "Instance" then\n\t\treturn {}\n\tend\n\t\n\tif type(CONFIG.soundVolume) ~= "number" or CONFIG.soundVolume ~= CONFIG.soundVolume or math.abs(CONFIG.soundVolume) == math.huge or CONFIG.soundVolume < 0 then\n\t\tCONFIG.soundVolume = 0.18\n\tend\n\t\n\tlocal stale = hitSoundRoot ~= root or #hitSounds == 0\n\tif not stale then\n\t\tfor _, sound in ipairs(hitSounds) do\n\t\t\tif not sound.Parent then\n\t\t\t\tstale = true\n\t\t\t\tbreak\n\t\t\tend\n\t\tend\n\tend\n\tif stale then\n\t\t\n\t\tfor _, sound in ipairs(hitSounds) do\n\t\t\tpcall(function()\n\t\t\t\tsound:Stop()\n\t\t\t\tsound:Destroy()\n\t\t\tend)\n\t\tend\n\t\thitSoundRoot = root\n\t\thitSounds = {}\n\t\tfor i = 1, 2 do\n\t\t\tlocal sound = Instance.new("Sound")\n\t\t\tsound.Name = "HG_HitTick" .. i\n\t\t\tsound.SoundId = soundIdNow()\n\t\t\tsound.Volume = CONFIG.soundVolume\n\t\t\tsound.RollOffMaxDistance = 60\n\t\t\tsound.Parent = root\n\t\t\ttable.insert(hitSounds, sound)\n\t\tend\n\tend\n\treturn hitSounds\nend\n\n'
+
+======================================================================
+FAIL: test_round_14 (test_pickaxe_pass49_round14.PickaxePass49Round14Test.test_round_14)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round14.py", line 19, in test_round_14
+    self.assertIn(guard, fn)
+AssertionError: 'if typeof(camera) == "Instance" and not camera:IsA("Camera") then' not found in 'local function bindBannerCamera()\n\tlocal camera = workspace.CurrentCamera\n\t\n\tif typeof(camera) ~= "Instance" then\n\t\tcamera = nil\n\tend\n\tif camera == bannerCamera then\n\t\treturn\n\tend\n\tif bannerCameraConn then\n\t\tbannerCameraConn:Disconnect()\n\t\tbannerCameraConn = nil\n\tend\n\tbannerCamera = camera\n\tif camera then\n\t\tbannerCameraConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()\n\t\t\tbanner.Size = UDim2.fromOffset(bannerWidth(), 54)\n\t\tend)\n\tend\n\tbanner.Size = UDim2.fromOffset(bannerWidth(), 54)\nend\n\nbindBannerCamera()\n'
+
+======================================================================
+FAIL: test_round_15 (test_pickaxe_pass49_round15.PickaxePass49Round15Test.test_round_15)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round15.py", line 19, in test_round_15
+    self.assertIn(guard, fn)
+AssertionError: 'if type(text) ~= "string" then' not found in 'local function showBanner(text: string)\n\tif bannerBusy then\n\t\ttable.insert(bannerQueue, text)\n\t\treturn\n\tend\n\tshowBannerNow(text)\nend\n\n\n\nlocal taggedCores = {}\n'
+
+======================================================================
+FAIL: test_round_16 (test_pickaxe_pass49_round16.PickaxePass49Round16Test.test_round_16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round16.py", line 19, in test_round_16
+    self.assertIn(guard, fn)
+AssertionError: 'if type(tier) ~= "table" or type(tier.name) ~= "string" then' not found in 'local function toolName(id, player)\n\t\n\tif type(id) ~= "string" then\n\t\treturn "HG_Tool_"\n\tend\n\t\n\tif typeof(player) ~= "Instance" then\n\t\tplayer = nil\n\tend\n\tif id == "pickaxe" then\n\t\t\n\t\tif typeof(player) ~= "Instance" then\n\t\t\tplayer = nil\n\t\tend\n\t\treturn PickaxeTiers.forPick(player and player:GetAttribute("BETA_Pick")).name\n\tend\n\treturn "HG_Tool_" .. id\nend\n\n'
+
+======================================================================
+FAIL: test_round_17 (test_pickaxe_pass49_round17.PickaxePass49Round17Test.test_round_17)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round17.py", line 19, in test_round_17
+    self.assertIn(guard, fn)
+AssertionError: 'if type(Tools.IDS) ~= "table" then' not found in 'function ToolOwn.sync(player): string\n\t\n\tif typeof(player) ~= "Instance" then\n\t\treturn "no player"\n\tend\n\tlocal want, order = wantedIds(player)\n\tlocal lines = {}\n\tlocal retiredTotal = 0\n\n\t\n\tfor _, id in ipairs(Tools.IDS) do\n\t\tif not want[id] then\n\t\t\tlocal existing = findOne(player, id)\n\t\t\tif existing then\n\t\t\t\tretiredTotal += retireExtra(player, id, nil)\n\t\t\tend\n\t\tend\n\tend\n\n\tfor _, id in ipairs(order) do\n\t\tlocal tier = "timber"\n\t\tif id == "pickaxe" then\n\t\t\ttier = Pickaxe.tierFor(player:GetAttribute("BETA_Pick")) or "wood"\n\t\tend\n\t\tlocal existing = findOne(player, id)\n\t\tlocal tool = nil\n\t\tlocal current = existing and existing:GetAttribute("Tier") == tier and existing.Name == toolName(id, player)\n\t\tif current and id == "pickaxe" then\n\t\t\tcurrent = pickaxeCurrent(player, id, existing)\n\t\tend\n\t\tif current then\n\t\t\ttool = existing\n\t\t\t\n\t\t\tretiredTotal += retireExtra(player, id, existing)\n\t\t\ttable.insert(lines, string.format("%s(%s)", id, tier))\n\t\telse\n\t\t\tif existing then\n\t\t\t\tretiredTotal += retireExtra(player, id, nil)\n\t\t\tend\n\t\t\tlocal bag = player:FindFirstChildOfClass("Backpack")\n\t\t\t\n\t\t\tif not bag then\n\t\t\t\ttable.insert(lines, string.format("%s(NO_BACKPACK)", id))\n\t\t\t\tcontinue\n\t\t\tend\n\t\t\tlocal fresh = Tools.build(id, tier)\n\t\t\t\n\t\t\tif fresh ~= nil and typeof(fresh) ~= "Instance" then\n\t\t\t\tfresh = nil\n\t\t\tend\n\t\t\tif fresh then\n\t\t\t\tfresh.Parent = bag\n\t\t\t\t\n\t\t\t\t\n\t\t\t\tif id == "pickaxe" then\n\t\t\t\t\ttask.spawn(function()\n\t\t\t\t\t\ttask.wait(0.2)\n\t\t\t\t\t\t\n\t\t\t\t\t\tif fresh.Parent ~= bag and not (player.Character and fresh.Parent == player.Character) then\n\t\t\t\t\t\t\treturn\n\t\t\t\t\t\tend\n\t\t\t\t\t\tpcall(Pickaxe.fit, fresh)\n\t\t\t\t\tend)\n\t\t\t\tend\n\t\t\t\tretiredTotal += retireExtra(player, id, fresh)\n\t\t\t\ttable.insert(lines, string.format("%s(%s)", id, tier))\n\t\t\t\ttool = fresh\n\t\t\tend\n\t\tend\n\t\tif not tool then\n\t\t\ttable.insert(lines, string.format("%s(FAILED)", id))\n\t\telseif id == "pickaxe" then\n\t\t\tgripOnEquip(tool, player)\n\t\t\tif tool.Parent == player.Character then\n\t\t\t\tPickaxe.grip(tool, player.Character)\n\t\t\tend\n\t\tend\n\tend\n\n\tlocal summary = string.format("[ToolOwn] %s tools: %s", player.Name, (#lines > 0 and table.concat(lines, " ") or "none"))\n\tif retiredTotal > 0 then\n\t\tsummary = summary .. string.format(", %d retired", retiredTotal)\n\tend\n\tprint(summary)\n\treturn summary\nend\n\n\n'
+
+======================================================================
+FAIL: test_round_18 (test_pickaxe_pass49_round18.PickaxePass49Round18Test.test_round_18)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round18.py", line 19, in test_round_18
+    self.assertIn(guard, fn)
+AssertionError: 'if char and typeof(char) ~= "Instance" then' not found in 'local function holders(player)\n\t\n\tif typeof(player) ~= "Instance" then\n\t\treturn {}\n\tend\n\tlocal list = {}\n\tlocal bag = player:FindFirstChildOfClass("Backpack")\n\tif bag then\n\t\ttable.insert(list, bag)\n\tend\n\tlocal char = player.Character\n\tif char then\n\t\ttable.insert(list, char)\n\tend\n\treturn list\nend\n\n\n'
+
+======================================================================
+FAIL: test_round_19 (test_pickaxe_pass49_round19.PickaxePass49Round19Test.test_round_19)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round19.py", line 19, in test_round_19
+    self.assertIn(guard, fn)
+AssertionError: 'if type(Tools.IDS) ~= "table" then' not found in 'local function ours(tool)\n\t\n\tif typeof(tool) ~= "Instance" then\n\t\treturn false\n\tend\n\tlocal id = tool:GetAttribute("ToolId")\n\tif type(id) ~= "string" then\n\t\treturn false\n\tend\n\tfor _, known in ipairs(Tools.IDS) do\n\t\tif known == id then\n\t\t\treturn true\n\t\tend\n\tend\n\treturn false\nend\n\n'
+
+======================================================================
+FAIL: test_round_20 (test_pickaxe_pass49_round20.PickaxePass49Round20Test.test_round_20)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass49_round20.py", line 19, in test_round_20
+    self.assertIn(guard, fn)
+AssertionError: 'if not core or typeof(core) ~= "Instance" then' not found in 'function PhysicalMining.looseCore(player: Player, tier: string?)\n\t\n\tif typeof(player) ~= "Instance" then\n\t\treturn false, "no player"\n\tend\n\tlocal ch = player.Character\n\t\n\tif ch and typeof(ch) ~= "Instance" then\n\t\tch = nil\n\tend\n\tlocal root = ch and ch:FindFirstChild("HumanoidRootPart")\n\tif not root then\n\t\treturn false, "no root"\n\tend\n\t\n\tif not root:IsA("BasePart") then\n\t\treturn false, "no root"\n\tend\n\t\n\tlocal rootCFrame = (root :: BasePart).CFrame\n\tlocal rootPos = rootCFrame.Position\n\tif rootPos.X ~= rootPos.X or rootPos.Y ~= rootPos.Y or rootPos.Z ~= rootPos.Z\n\t\tor math.abs(rootPos.X) == math.huge or math.abs(rootPos.Y) == math.huge or math.abs(rootPos.Z) == math.huge then\n\t\treturn false, "root position is not finite"\n\tend\n\tlocal at = (root :: BasePart).CFrame * CFrame.new(0, -2.4, -5)\n\tlocal core = spawnCore(at, player, if type(tier) == "string" then tier else "timber")\n\treturn true, core.Name\nend\n\n\n\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.010s
+
+FAILED (failures=20)

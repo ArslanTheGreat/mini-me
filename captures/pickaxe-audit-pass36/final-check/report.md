@@ -1,0 +1,8 @@
+# Pickaxe audit pass 36 final check
+
+- **Status:** `TEST ONLY`. Studio Play is not reachable from this cloud chat.
+- **Play frames:** 0. No Play claim.
+- **Renumber and overlap:** Pass 35 was claimed and completed rounds 1-20 by another lane on newest main while this cycle ran; this cycle is pass 36 and did not overwrite pass 35. Three draft faults overlapped pass 35 (PickaxeSwing.play dt, PhysicalMining.spawnCore revealSeconds and coreSeconds); the pass 35 fixes were kept and rounds 03, 09 and 10 were replaced with fresh PickaxeCarry.motionNow accel/speed, land/fall, and strafe/back/turn-speed config guards.
+- **Fix commits:** `a3bbe152` (17 fresh fixes, tests, map copies) and `a04c4dfa` (fresh replacement rounds 03, 09 and 10); merges `60e6094e` and `00a80f18` with newest main including closed pass 35.
+- **Fix scope:** PickaxeJuiceClient cfgNum and CurrentCamera; PickaxeCarry motionNow turn/pivot, accel/speed, land/fall, strafe/back/turn-speed and feelPose config guards; PhysicalMining starter-rock config tree and popCore Config.nodes; MineLife bat/worm root guards; ToolInput and ToolOwn Instance guards.
+- **Checks after all merges:** all 20 pass 36 tests failed first (exit 1), fresh replacement rounds 03, 09 and 10 then failed first (exit 1, 3 failures), and passed after fixes (`Ran 20 tests in 0.010s OK`); pass 35 all rounds `Ran 20 tests in 0.009s OK`; pass 335 `Ran 20 tests in 0.144s OK`; focused pickaxe suite `Ran 1084 tests in 0.680s OK (skipped=211)`; seven map copies identical; queue OK; ledger clean (PLAY FRAME 0, PC ONLY 4, TEST ONLY 2426); BASELINE OK; full suite `Ran 5541 tests in 111.610s FAILED (failures=69, skipped=1584)`, all failures outside pass 36/35/335, so count mirror not written. Full log in `checks.log`.

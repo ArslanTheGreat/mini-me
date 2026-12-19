@@ -1,0 +1,10 @@
+{
+ "pass": 28,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "9f3dac1e",
+ "test": "scripts/test/test_movement_pass28_round09.py",
+ "fix": {
+  "Parkour.canClimb": "Parkour.canClimb refuses a missing, non-table or zero wall normal before wallTilt."
+ }
+}

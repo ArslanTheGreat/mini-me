@@ -1,0 +1,10 @@
+{
+ "pass": 12,
+ "round": 11,
+ "kind": "TEST ONLY",
+ "commit": "8763bcf4",
+ "test": "scripts/test/test_world_pass12_round11.py",
+ "fix": {
+  "GearPanel.applyState removes stale girl tabs": "build a keep set, destroy stale tabs, clear their tab entries and reset activeGirl to the first girl when missing, in BETA and the map copy."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 25,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "529fdddc",
+ "test": "scripts/test/test_movement_pass25_round10.py",
+ "fix": {
+  "FootIK.step": "FootIK.step now sanitizes dt to a finite non-negative step time before the FADE rate, so a bad dt holds the weight instead of writing NaN or reversing the fade."
+ }
+}

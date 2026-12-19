@@ -21,12 +21,24 @@ function PickaxeIK.clear(character)
 	if not character then
 		return
 	end
+	-- Pass 26 round 13: a non-Instance character must not be indexed for its root.
+	if typeof(character) ~= "Instance" then
+		return
+	end
 	local root = character:FindFirstChild("HumanoidRootPart")
+	-- Pass 51 round 04: a non-string TARGET_NAME must not reach FindFirstChild.
+	if type(PickaxeIK.TARGET_NAME) ~= "string" then
+		PickaxeIK.TARGET_NAME = "HG_IKTarget"
+	end
 	local target = root and root:FindFirstChild(PickaxeIK.TARGET_NAME)
 	if target then
 		target:Destroy()
 	end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	-- Pass 51 round 05: a non-string CONTROL_NAME must not reach FindFirstChild.
+	if type(PickaxeIK.CONTROL_NAME) ~= "string" then
+		PickaxeIK.CONTROL_NAME = "HG_IKControl"
+	end
 	local control = humanoid and humanoid:FindFirstChild(PickaxeIK.CONTROL_NAME)
 	if control then
 		control:Destroy()

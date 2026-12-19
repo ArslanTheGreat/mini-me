@@ -15,7 +15,11 @@ class T(unittest.TestCase):
             self.assertIn("ray.FilterType = Enum.RaycastFilterType.Exclude", block, str(p))
             self.assertIn("ray.RespectCanCollide = true", block, str(p))
             self.assertIn("ray.IgnoreWater = true", block, str(p))
-            self.assertIn("workspace:Raycast(Vector3.new(x, fallback + 40, z), Vector3.new(0, -80, 0), ray)", block, str(p))
+            # The Beta/map Server copy sanitises fallback before the ray; the map Top copy keeps its own older body.
+            ray = "safeFallback + 40" if p != MT else "fallback + 40"
+            if p != MT:
+                self.assertIn("local safeFallback = if type(fallback) == \"number\"", block, str(p))
+            self.assertIn(f"workspace:Raycast(Vector3.new(x, {ray}, z), Vector3.new(0, -80, 0), ray)", block, str(p))
 
 if __name__ == "__main__":
     unittest.main()

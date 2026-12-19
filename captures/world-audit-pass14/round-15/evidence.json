@@ -1,0 +1,10 @@
+{
+ "pass": 14,
+ "round": 15,
+ "kind": "TEST ONLY",
+ "commit": "0529926a",
+ "test": "scripts/test/test_world_pass14_round15.py",
+ "fix": {
+  "Claim.collect guards player and plot types": "collect read plot.owner and player.UserId straight away, so a nil player or malformed plot errored the public collect call. collect now returns false unless player is an Instance and plot is a table before the owner check, in BETA and the map copy; both copies byte-identical."
+ }
+}

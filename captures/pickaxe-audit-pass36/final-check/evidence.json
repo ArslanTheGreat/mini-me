@@ -1,0 +1,16 @@
+{
+  "pass": 36,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "fix_commits": ["a3bbe152", "a04c4dfa"],
+  "merge_commits": ["60e6094e", "00a80f18"],
+  "renumber_note": "Pass 35 was claimed and completed rounds 1-20 by another lane while this cycle ran; this cycle is pass 36 and did not overwrite pass 35.",
+  "overlap_replaced": "Rounds 03, 09 and 10 keep pass 35 fixes for PickaxeSwing dt and PhysicalMining revealSeconds/coreSeconds and use fresh PickaxeCarry.motionNow config guards.",
+  "focused_pass36": "20 tests OK",
+  "focused_pickaxe_suite": "1084 tests OK (skipped=211)",
+  "pass35_all_rounds": "20 tests OK",
+  "pass335": "20 tests OK",
+  "proof_ledger": "PLAY FRAME 0, PC ONLY 4, TEST ONLY 2426",
+  "full_suite": "5541 tests FAILED (failures=69, skipped=1584), no pass 36/35/335 failure"
+}

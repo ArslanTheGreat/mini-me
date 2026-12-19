@@ -1,0 +1,10 @@
+{
+ "pass": 41,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "f8bde01f1dca94111c4ec4dcd4bed5f68b2d8109",
+ "test": "scripts/test/test_movement_pass39_round09.py",
+ "fix": {
+  "FootDust.playStep pitch": "playStep guards stored state.pitch type before tonumber."
+ }
+}

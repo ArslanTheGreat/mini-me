@@ -1,0 +1,10 @@
+{
+ "pass": 8,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "11c001c9",
+ "test": "scripts/test/test_world_pass8_round05.py",
+ "fix": {
+  "GearPanel": "Guards FIT, EQUIP BEST and TAKE ALL OFF replies with type(fresh) == 'table' before reading .line."
+ }
+}

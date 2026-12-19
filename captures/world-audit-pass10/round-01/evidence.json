@@ -1,0 +1,10 @@
+{
+ "pass": 10,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "172de376",
+ "test": "scripts/test/test_world_pass10_round01.py",
+ "fix": {
+  "DayCycle apply restores dim spawn fill and low sun arc": "Restored `0.20`, `0.14` and `52` in apply and added the three drift checks, in BETA and the map copy; both copies byte-identical."
+ }
+}

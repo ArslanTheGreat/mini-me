@@ -1,0 +1,17 @@
+{
+  "pass": 24,
+  "round": 9,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.oreNodeNear refuses a non-finite root position",
+  "fault": "Fault: PhysicalMining.oreNodeNear accepted a non-BasePart or non-finite root and built NaN ore arcs. Fix: oreNodeNear refuses a non-BasePart root and a non-finite eye before the ore scan.",
+  "fix": "oreNodeNear refuses a non-BasePart root and a non-finite eye before the ore scan.",
+  "test": "scripts/test/test_pickaxe_pass24_round09.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 844 tests in 0.375s ... OK (skipped=223)",
+  "commit": "61187e0e",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

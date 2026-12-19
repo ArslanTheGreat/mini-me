@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+  <rect width="1400" height="760" fill="#11151c"/>
+  <text x="32" y="42" fill="#f4ead8" font-family="Arial, sans-serif" font-size="26" font-weight="bold">Pickaxe feel pass 54 - lingering slash frame mockups (TEST ONLY, 0 Studio Play frames)</text>
+  <text x="32" y="70" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="16">Every swing draws one arc at the pick head; it lingers 1.0 s and fades out. No Trail or aura on the tool. No automatic screen shake.</text>
+
+  <!-- timeline -->
+  <rect x="32" y="96" width="1336" height="88" rx="10" fill="#1b2230" stroke="#39465a"/>
+  <text x="52" y="124" fill="#ffd99a" font-family="Arial, sans-serif" font-size="17" font-weight="bold">Swing clip and slash timeline</text>
+  <line x1="52" y1="150" x2="1348" y2="150" stroke="#39465a" stroke-width="4"/>
+  <line x1="52" y1="150" x2="500" y2="150" stroke="#7fd4ff" stroke-width="6"/>
+  <circle cx="500" cy="150" r="8" fill="#ffd99a"/>
+  <text x="52" y="176" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="13">frame 0 wind-up</text>
+  <text x="462" y="176" fill="#ffd99a" font-family="Arial, sans-serif" font-size="13">frame 7 contact 0.233 s</text>
+  <text x="800" y="176" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="13">frame 20 rest 0.667 s</text>
+  <text x="1140" y="176" fill="#7fd4ff" font-family="Arial, sans-serif" font-size="13">slash fades over 1.0 s</text>
+  <line x1="1348" y1="130" x2="1348" y2="170" stroke="#7fd4ff" stroke-width="2"/>
+
+  <!-- five frames -->
+  <g transform="translate(32,210)">
+    <rect width="250" height="360" rx="10" fill="#1b2230" stroke="#39465a"/>
+    <text x="16" y="28" fill="#ffd99a" font-family="Arial, sans-serif" font-size="17" font-weight="bold">t = 0 ms (start)</text>
+    <text x="16" y="50" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="13">slash sits to the swing side</text>
+    <!-- ground -->
+    <line x1="20" y1="316" x2="230" y2="316" stroke="#39465a" stroke-width="2"/>
+    <!-- character -->
+    <rect x="68" y="192" width="64" height="76" rx="7" fill="#c8b28e" stroke="#f0dfc0" stroke-width="2"/>
+    <rect x="82" y="156" width="38" height="38" rx="5" fill="#e7c9a4" stroke="#f0dfc0" stroke-width="2"/>
+    <rect x="74" y="268" width="22" height="44" rx="4" fill="#62738a"/>
+    <rect x="106" y="268" width="22" height="44" rx="4" fill="#62738a"/>
+    <!-- pick at rest on shoulder -->
+    <line x1="160" y1="212" x2="118" y2="148" stroke="#a8794a" stroke-width="8" stroke-linecap="round"/>
+    <path d="M104 144 Q124 118 152 132" stroke="#bfc7cc" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <!-- start slash arc ahead and to the side -->
+    <path d="M174 210 Q216 178 230 134" stroke="#7fd4ff" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.92"/>
+    <path d="M188 206 Q220 180 232 146" stroke="#fff3d6" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M174 210 L196 224" stroke="#7fd4ff" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="16" y="338" fill="#7fd4ff" font-family="Arial, sans-serif" font-size="12">stage 2 side -0.28 | stage 3 +0.28</text>
+  </g>
+
+  <g transform="translate(306,210)">
+    <rect width="250" height="360" rx="10" fill="#1b2230" stroke="#39465a"/>
+    <text x="16" y="28" fill="#ffd99a" font-family="Arial, sans-serif" font-size="17" font-weight="bold">t = 100 ms</text>
+    <text x="16" y="50" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="13">lead segment glints, core brightens</text>
+    <line x1="20" y1="316" x2="230" y2="316" stroke="#39465a" stroke-width="2"/>
+    <rect x="68" y="192" width="64" height="76" rx="7" fill="#c8b28e" stroke="#f0dfc0" stroke-width="2"/>
+    <rect x="82" y="156" width="38" height="38" rx="5" fill="#e7c9a4" stroke="#f0dfc0" stroke-width="2"/>
+    <rect x="74" y="268" width="22" height="44" rx="4" fill="#62738a"/>
+    <rect x="106" y="268" width="22" height="44" rx="4" fill="#62738a"/>
+    <line x1="150" y1="218" x2="126" y2="164" stroke="#a8794a" stroke-width="8" stroke-linecap="round"/>
+    <!-- full arc with bright core and lead tip -->
+    <path d="M142 138 Q194 164 204 226" stroke="#7fd4ff" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.92"/>
+    <path d="M144 140 Q192 162 200 218" stroke="#fff3d6" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="144" cy="140" r="9" fill="#ffffff" opacity="0.95"/>
+    <text x="106" y="122" fill="#fff3d6" font-family="Arial, sans-serif" font-size="12">lead glint 0.18</text>
+    <text x="16" y="338" fill="#7fd4ff" font-family="Arial, sans-serif" font-size="12">core band 0.22 at t ~ 0.5</text>
+  </g>
+
+  <g transform="translate(580,210)">
+    <rect width="250" height="360" rx="10" fill="#1b2230" stroke="#39465a"/>
+    <text x="16" y="28" fill="#ffd99a" font-family="Arial, sans-serif" font-size="17" font-weight="bold">t = 250 ms</text>
+    <text x="16" y="50" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="13">arc holds, tail stays dimmer</text>
+    <line x1="20" y1="316" x2="230" y2="316" stroke="#39465a" stroke-width="2"/>
+    <rect x="68" y="192" width="64" height="76" rx="7" fill="#c8b28e" stroke="#f0dfc0" stroke-width="2"/>
+    <rect x="82" y="156" width="38" height="38" rx="5" fill="#e7c9a4" stroke="#f0dfc0" stroke-width="2"/>
+    <rect x="74" y="268" width="22" height="44" rx="4" fill="#62738a"/>
+    <rect x="106" y="268" width="22" height="44" rx="4" fill="#62738a"/>
+    <path d="M142 138 Q194 164 204 226" stroke="#7fd4ff" stroke-width="13" fill="none" stroke-linecap="round" opacity="0.86"/>
+    <path d="M144 140 Q192 162 200 218" stroke="#fff3d6" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.9"/>
+    <text x="16" y="338" fill="#7fd4ff" font-family="Arial, sans-serif" font-size="12">fade starts at once; Quad Out</text>
+  </g>
+
+  <g transform="translate(854,210)">
+    <rect width="250" height="360" rx="10" fill="#1b2230" stroke="#39465a"/>
+    <text x="16" y="28" fill="#ffd99a" font-family="Arial, sans-serif" font-size="17" font-weight="bold">t = 500 ms</text>
+    <text x="16" y="50" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="13">still visible, about half faded</text>
+    <line x1="20" y1="316" x2="230" y2="316" stroke="#39465a" stroke-width="2"/>
+    <rect x="68" y="192" width="64" height="76" rx="7" fill="#c8b28e" stroke="#f0dfc0" stroke-width="2"/>
+    <rect x="82" y="156" width="38" height="38" rx="5" fill="#e7c9a4" stroke="#f0dfc0" stroke-width="2"/>
+    <rect x="74" y="268" width="22" height="44" rx="4" fill="#62738a"/>
+    <rect x="106" y="268" width="22" height="44" rx="4" fill="#62738a"/>
+    <path d="M142 138 Q194 164 204 226" stroke="#7fd4ff" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.48"/>
+    <path d="M144 140 Q192 162 200 218" stroke="#fff3d6" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.45"/>
+    <text x="16" y="338" fill="#7fd4ff" font-family="Arial, sans-serif" font-size="12">swing clip ended at 667 ms</text>
+  </g>
+
+  <g transform="translate(1128,210)">
+    <rect width="240" height="360" rx="10" fill="#1b2230" stroke="#39465a"/>
+    <text x="16" y="28" fill="#ffd99a" font-family="Arial, sans-serif" font-size="17" font-weight="bold">t = 900 ms</text>
+    <text x="16" y="50" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="13">almost gone; clears at ~1.05 s</text>
+    <line x1="20" y1="316" x2="220" y2="316" stroke="#39465a" stroke-width="2"/>
+    <rect x="64" y="192" width="64" height="76" rx="7" fill="#c8b28e" stroke="#f0dfc0" stroke-width="2"/>
+    <rect x="78" y="156" width="38" height="38" rx="5" fill="#e7c9a4" stroke="#f0dfc0" stroke-width="2"/>
+    <rect x="70" y="268" width="22" height="44" rx="4" fill="#62738a"/>
+    <rect x="102" y="268" width="22" height="44" rx="4" fill="#62738a"/>
+    <path d="M138 138 Q190 164 200 226" stroke="#7fd4ff" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.14"/>
+    <text x="16" y="338" fill="#7fd4ff" font-family="Arial, sans-serif" font-size="12">cleanup parks all 7 parts</text>
+  </g>
+
+  <!-- notes strip -->
+  <rect x="32" y="592" width="1336" height="138" rx="10" fill="#1b2230" stroke="#39465a"/>
+  <text x="52" y="624" fill="#ffd99a" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Slash config and source anchors</text>
+  <text x="52" y="656" fill="#f4ead8" font-family="Arial, sans-serif" font-size="15">slashSeconds = 1.0   slashSegments = 7   slashHotMix = 0.45   slashTailAlpha = 0.38   slashLeadGlow = 0.18   slashCoreGlow = 0.22   swingSlashSide = 0.28</text>
+  <text x="52" y="686" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="14">Swing start draws a slash only on the first change to HG_ComboPhase == "active". A hit before that draws the slash once at the contact point; it is never doubled for one swing.</text>
+  <text x="52" y="710" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="14">The three swings still use the locked 20-frame, 30 fps clip with contact on frame 7. Left and right diagonals tilt the arc and start it to their side.</text>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7fd4ff"/>
+    </marker>
+  </defs>
+</svg>

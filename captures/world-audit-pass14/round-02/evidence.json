@@ -1,0 +1,10 @@
+{
+ "pass": 14,
+ "round": 2,
+ "kind": "TEST ONLY",
+ "commit": "2304e10e",
+ "test": "scripts/test/test_world_pass14_round02.py",
+ "fix": {
+  "WalletLogic.spend rejects non-finite stored balance": "spend() compared and subtracted the raw wallet[kind], so a string stored value errored and a NaN stored value passed the overdraw check. spend() now rejects a non-number, NaN, infinite or negative stored balance before the cost check, in BETA and the map copy; both copies byte-identical."
+ }
+}

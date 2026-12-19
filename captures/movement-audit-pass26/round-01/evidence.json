@@ -1,0 +1,10 @@
+{
+ "pass": 26,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "36f18e6a",
+ "test": "scripts/test/test_movement_pass26_round01.py",
+ "fix": {
+  "MovePose.easeLift": "MovePose.easeLift now sanitizes a non-number, NaN or infinite current or target lift to 0 before the rise/fall seconds and ease."
+ }
+}

@@ -29,13 +29,13 @@ Three things were true of all five:
 | # | key | name | price (Shards) | Glimmer | speed | glow | borrows |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `wood` | Wood Pickaxe | 0 | 0 | 1.00 | 228, 178, 106 | starter mesh |
-| 2 | `stone` | Stone Pickaxe | 250 | 20 | 1.05 | 168, 176, 168 | starter mesh |
+| 2 | `stone` | Stone Pickaxe | 250 | 20 | 1.03 | 168, 176, 168 | starter mesh |
 | 3 | `copper` | Copper Pickaxe | 650 | 45 | 1.07 | 214, 132, 74 | steel mesh |
-| 4 | `iron` | Iron Pickaxe | 1600 | 100 | 1.15 | 138, 206, 120 | steel mesh |
-| 5 | `gold` | Gold Pickaxe | 3800 | 220 | 1.21 | 246, 206, 96 | titanium mesh |
-| 6 | `crystal` | Crystal Pickaxe | 9000 | 480 | 1.27 | 78, 224, 230 | titanium mesh |
-| 7 | `obsidian` | Obsidian Pickaxe | 21000 | 1000 | 1.34 | 176, 132, 242 | obsidian mesh |
-| 8 | `uranium` | Uranium Pickaxe | 48000 | 2100 | 1.42 | 255, 255, 255 | void mesh |
+| 4 | `iron` | Iron Pickaxe | 1600 | 100 | 1.11 | 138, 206, 120 | steel mesh |
+| 5 | `gold` | Gold Pickaxe | 3800 | 220 | 1.15 | 246, 206, 96 | titanium mesh |
+| 6 | `crystal` | Crystal Pickaxe | 9000 | 500 | 1.19 | 78, 224, 230 | titanium mesh |
+| 7 | `obsidian` | Obsidian Pickaxe | 21000 | 1200 | 1.24 | 176, 132, 242 | obsidian mesh |
+| 8 | `uranium` | Uranium Pickaxe | 48000 | 3000 | 1.28 | 255, 255, 255 | void mesh |
 
 **Why the price curve is shaped this way:** wood is free and every rung after it is about 2.3 to 2.7 times the one
 before, so each pick is a session's work and never a wall, and Glimmer climbs faster than Shards because it comes only

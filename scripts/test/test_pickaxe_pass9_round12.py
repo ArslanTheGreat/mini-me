@@ -15,7 +15,7 @@ class PickaxePass9Round12Test(unittest.TestCase):
     def test_juice_impact_rejects_nan_health(self) -> None:
         code = code_only((ROOT / "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau").read_text(encoding="utf-8"))
         impact = code[code.index("local function onImpact(at, _tier, hitColour, breaking)"):code.index("local function bindTool(tool)")]
-        old = "if not character or player.Character ~= character or not humanoid or humanoid.Health <= 0 then"
+        old = "if not character or player.Character ~= character or not humanoid or not liveHealth or liveHealth ~= liveHealth or liveHealth <= 0 or math.abs(liveHealth) == math.huge then"
         new = 'if type(humanoid.Health) == "number" and not (humanoid.Health > 0) then'
         self.assertIn(old, impact)
         self.assertIn(new, impact)

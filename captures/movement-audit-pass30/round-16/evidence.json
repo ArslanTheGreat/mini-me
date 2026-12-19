@@ -1,0 +1,10 @@
+{
+ "pass": 30,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "3aee71c4",
+ "test": "scripts/test/test_movement_pass30_round16.py",
+ "fix": {
+  "FootDust.showCrater": "FootDust.showCrater rejects a non-number, NaN or infinite fallHeight before the minFall compare and size maths."
+ }
+}

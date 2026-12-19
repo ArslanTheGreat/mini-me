@@ -1,0 +1,10 @@
+{
+ "pass": 22,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "f85a4be87",
+ "test": "scripts/test/test_world_pass22_round16.py",
+ "fix": {
+  "TravelDoors.buildDoor": "TravelDoors.buildDoor indexed door.here with no guard, so a door table without a Vector3 here errored. Now returns nil unless door.here is a finite Vector3."
+ }
+}

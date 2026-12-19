@@ -63,6 +63,13 @@ end
 local function screenWidth(): number
 	local camera = workspace.CurrentCamera
 	-- A missing camera early in load must not assume a 1280 screen: a 320 phone then gets a 296 px panel.
+	if not camera then
+		return 320
+	end
+	local viewport = camera.ViewportSize
+	if typeof(viewport) ~= "Vector2" then
+		return 320
+	end
 	return finiteNumber(camera and camera.ViewportSize.X or 320, 320)
 end
 local function panelWidth(): number
@@ -238,7 +245,7 @@ local function bindCamera()
 		viewportConnection = nil
 	end
 	boundCamera = camera
-	if camera then
+	if camera and camera.GetPropertyChangedSignal then
 		viewportConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(layout)
 	end
 	layout()
@@ -271,13 +278,35 @@ local function applyState(s)
 	local girls = {}
 	for _, girl in ipairs(s.girls) do
 		if type(girl) == "table" and girl.id ~= nil then
-			if type(girl.name) == "string" and type(girl.health) == "number" and type(girl.charge) == "number" and type(girl.dustPerHit) == "number" then
-				table.insert(girls, girl)
+			if type(girl.id) == "string" and girl.id ~= "" then
+				if type(girl.name) == "string" and type(girl.health) == "number" and girl.health == girl.health and math.abs(girl.health) ~= math.huge and type(girl.charge) == "number" and girl.charge == girl.charge and math.abs(girl.charge) ~= math.huge and type(girl.dustPerHit) == "number" and girl.dustPerHit == girl.dustPerHit and math.abs(girl.dustPerHit) ~= math.huge then
+					table.insert(girls, girl)
+				end
 			end
 		end
 	end
 	s.girls = girls
 	state = s
+	local keep = {}
+	for _, girl in ipairs(girls) do
+		keep[girl.id] = true
+	end
+	local stale = {}
+	for id in pairs(tabs) do
+		if not keep[id] then
+			table.insert(stale, id)
+		end
+	end
+	for _, id in ipairs(stale) do
+		local tab = tabs[id]
+		if tab then
+			tab:Destroy()
+		end
+		tabs[id] = nil
+	end
+	if not keep[activeGirl] then
+		activeGirl = girls[1] and girls[1].id or activeGirl
+	end
 	if #girls == 0 then
 		return
 	end
@@ -310,33 +339,46 @@ local function applyState(s)
 	end
 	for i = 1, 3 do
 		local data = rowFor(girl, i)
+		local partName, statName, gradeName, itemLabel = "SOCKET", "", "--", "empty"
+		local accent = Color3.fromRGB(70, 68, 80)
+		local value, carried = 0, 0
+		if data then
+			partName = if type(data.part) == "string" and data.part ~= "" then string.upper(data.part) else "SOCKET"
+			statName = if type(data.stat) == "string" then data.stat else ""
+			gradeName = if type(data.grade) == "string" and data.grade ~= "" then data.grade else "--"
+			itemLabel = if type(data.label) == "string" then data.label else "empty"
+			value = if type(data.value) == "number" and data.value == data.value and data.value ~= math.huge and data.value ~= -math.huge then math.floor(data.value) else 0
+			carried = if type(data.carried) == "number" and data.carried == data.carried and data.carried ~= math.huge and data.carried ~= -math.huge then math.floor(data.carried) else 0
+			if typeof(data.colour) == "Color3" then
+				accent = data.colour
+			end
+		end
 		local row = rows[i]
 		if not row then
-			local accent = data and data.colour or Color3.fromRGB(70, 68, 80)
-			row = makeRow(i, data and string.upper(data.part) or "SOCKET", accent)
+			row = makeRow(i, partName, accent)
 			row.button.Activated:Connect(function()
 				local socket = (rowFor(liveGirl(), i) or {}).id
-				if not socket then
+				if type(socket) ~= "string" or socket == "" then
 					return
 				end
 				local ok, fresh = pcall(function()
 					return remotes.Equip:InvokeServer(activeGirl, socket)
 				end)
-				if ok then
+				if ok and type(fresh) == "table" then
 					applyState(fresh)
 					status.Text = tostring(fresh.line or "")
 				end
 			end)
 		end
 		if data then
-			row.part.Text = string.upper(data.part) .. "  -  " .. string.upper(data.stat)
-			row.grade.Text = if data.grade ~= "" then data.grade else "--"
-			row.chip.BackgroundColor3 = data.colour
-			row.item.Text = data.label
-			if data.value > 0 then
-				row.stat.Text = string.format("+%d %s", data.value, data.stat)
+			row.part.Text = partName .. "  -  " .. string.upper(statName)
+			row.grade.Text = gradeName
+			row.chip.BackgroundColor3 = accent
+			row.item.Text = itemLabel
+			if value > 0 then
+				row.stat.Text = string.format("+%d %s", value, statName)
 			else
-				row.stat.Text = string.format("%d carried", data.carried or 0)
+				row.stat.Text = string.format("%d carried", carried)
 			end
 		else
 			row.part.Text = "SOCKET"
@@ -346,8 +388,10 @@ local function applyState(s)
 			row.stat.Text = ""
 		end
 	end
-	status.Text = string.format("%s  |  health %d  |  charge %d  |  tool +%d a hit", girl.name, girl.health, girl.charge,
-		girl.dustPerHit)
+	local healthInt = math.floor(girl.health)
+	local chargeInt = math.floor(girl.charge)
+	local dustInt = math.floor(girl.dustPerHit)
+	status.Text = string.format("%s  |  health %d  |  charge %d  |  tool +%d a hit", girl.name, healthInt, chargeInt, dustInt)
 end
 
 local function refresh()
@@ -364,7 +408,7 @@ fitBest.Activated:Connect(function()
 	local ok, fresh = pcall(function()
 		return remotes.Best:InvokeServer(activeGirl)
 	end)
-	if ok then
+	if ok and type(fresh) == "table" then
 		applyState(fresh)
 		status.Text = string.format("%s: %s", string.upper(activeGirl), tostring(fresh.line or ""))
 	end
@@ -374,7 +418,7 @@ takeOff.Activated:Connect(function()
 	local ok, fresh = pcall(function()
 		return remotes.Clear:InvokeServer(activeGirl)
 	end)
-	if ok then
+	if ok and type(fresh) == "table" then
 		applyState(fresh)
 		status.Text = string.format("%s: every item off", string.upper(activeGirl))
 	end

@@ -1,0 +1,10 @@
+{
+ "pass": 43,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "44971f97aea9d6c5d23de74f53b939d0b8e4cd32",
+ "test": "scripts/test/test_movement_pass43_round05.py",
+ "fix": {
+  "PlayerMoves.stepSprint wall probe axes": "PlayerMoves.stepSprint wall probe guards MoveDirection X and Z before the flat length"
+ }
+}

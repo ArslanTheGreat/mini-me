@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R10 slash crescent belly deepens at the centre</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG slashCrescentBelly 0.06; slash scales arc depth at mid-arc by 1 + sin(pi * t) * 0.06.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 66 - even depth</text>
+      <rect x="20" y="48" width="290" height="128" rx="8" fill="#10141b"/>
+      <circle cx="113.4" cy="136.5" r="4.0" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="122.4" cy="147.2" r="4.229610059419054" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="134.8" cy="155.3" r="4.424264068711929" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="149.8" cy="160.3" r="4.554327719506772" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="166.0" cy="162.0" r="4.6" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="182.2" cy="160.3" r="4.554327719506772" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="197.2" cy="155.3" r="4.424264068711929" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="209.6" cy="147.2" r="4.229610059419054" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="218.6" cy="136.5" r="4.0" fill="#ffe7c2" opacity="0.9"/>
+      <text x="30" y="188" fill="#9aa4b2" font-size="12">same depth along the arc</text>
+      <text x="12" y="218" fill="#9aa4b2">no belly</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 66 - +6% centre depth</text>
+      <rect x="20" y="48" width="290" height="128" rx="8" fill="#10141b"/>
+      <circle cx="113.4" cy="136.5" r="5.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="122.4" cy="147.2" r="5.729610059419054" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="134.8" cy="155.3" r="5.924264068711929" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="149.8" cy="160.3" r="6.054327719506772" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="166.0" cy="162.0" r="6.1" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="182.2" cy="160.3" r="6.054327719506772" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="197.2" cy="155.3" r="5.924264068711929" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="209.6" cy="147.2" r="5.729610059419054" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="218.6" cy="136.5" r="5.5" fill="#ffe7c2" opacity="0.9"/>
+      <text x="30" y="188" fill="#8fd694" font-size="12">middle depth x1.06</text>
+      <text x="30" y="208" fill="#ffd27a" font-size="12">crescent reads fuller</text>
+      <text x="12" y="218" fill="#9aa4b2">slashCrescentBelly 0.06</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#dbe2ea" font-size="12">Clamp 0 to 0.25.</text>
+      <text x="18" y="86" fill="#dbe2ea" font-size="12">Only Z depth changes.</text>
+      <text x="18" y="108" fill="#dbe2ea" font-size="12">Length, thin and tip kept.</text>
+      <text x="18" y="130" fill="#dbe2ea" font-size="12">Bow runs first.</text>
+      <text x="18" y="152" fill="#dbe2ea" font-size="12">No size growth in time.</text>
+      <text x="12" y="218" fill="#9aa4b2">arc reads fuller at the centre</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: R10 slash crescent belly deepens at the centre</text>  </g>
+</svg>

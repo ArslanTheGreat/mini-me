@@ -81,9 +81,10 @@ local function placeButton()
 	local size = snipe.AbsoluteSize
 	local vp = HudLayout.viewport(size.X, size.Y)
 	local bar = HudLayout.bottomBar(vp)
+	local gp = HudLayout.guidePanel(vp)
 	local y = bar.row.y - HudLayout.TALK_GAP - HudLayout.TALK_H - HudLayout.TALK_GAP - TOUCH
-	if HudLayout.crosses(HudLayout.rect(HudLayout.MARGIN, y, 128, TOUCH), HudLayout.guideRect()) then
-		y = HudLayout.guideRect().y - HudLayout.TALK_GAP - TOUCH
+	if HudLayout.crosses(HudLayout.rect(HudLayout.MARGIN, y, 128, TOUCH), gp) then
+		y = gp.y - HudLayout.TALK_GAP - TOUCH
 	end
 	button.Position = UDim2.fromOffset(HudLayout.MARGIN, math.max(HudLayout.MARGIN, y))
 end
@@ -171,6 +172,9 @@ end
 
 local function fit()
 	local viewport = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(360, 640)
+	if typeof(viewport) ~= "Vector2" then
+		viewport = Vector2.new(360, 640)
+	end
 	local w = math.max(finiteNumber(viewport.X, 360), finiteNumber(snipe.AbsoluteSize.X, 0))
 	local h = math.max(finiteNumber(viewport.Y, 640), finiteNumber(snipe.AbsoluteSize.Y, 0))
 	panel.Size = UDim2.fromOffset(HudLayout.bagWidth(w), math.clamp(math.floor(h * 0.72), 250, 380))
@@ -197,8 +201,12 @@ local function ask(action, floor)
 end
 
 local function pageState(floor)
-	for _, entry in ipairs(state and state.pages or {}) do
-		if entry.id == floor then
+	local pages = state and state.pages
+	if type(pages) ~= "table" then
+		return nil
+	end
+	for _, entry in ipairs(pages) do
+		if type(entry) == "table" and entry.id == floor then
 			return entry
 		end
 	end
@@ -226,16 +234,19 @@ draw = function()
 		return
 	end
 	local live = pageState(page)
-	local unlocked = if live then live.unlocked else data.free
+	local unlocked = if live then live.unlocked == true else data.free == true
 	for _, entry in ipairs(tabButtons) do
 		local entryLive = pageState(entry.floor)
-		local open = if entryLive then entryLive.unlocked else Guidebook.isFree(entry.floor)
+		local open = if entryLive then entryLive.unlocked == true else Guidebook.isFree(entry.floor)
 		local on = entry.floor == page
 		entry.button.BackgroundColor3 = if on then gold else tile
 		entry.button.TextColor3 = if on then Color3.fromRGB(24, 20, 16) else ink
 		entry.button.Text = string.format("FLOOR %d%s", entry.floor, if open then "" else "  LOCKED")
 	end
 	local shards = state and state.shards or 0
+	if type(shards) ~= "number" or shards ~= shards or shards == math.huge or shards == -math.huge then
+		shards = 0
+	end
 	if not unlocked then
 		note.Text = string.format("Locked. %d Shards opens floor %d for good.", data.price, page)
 		local head = label(list, "Locked", data.name, 16, ink, Enum.Font.BuilderSansBold)
@@ -285,16 +296,35 @@ draw = function()
 		note.Text = string.format("%d Shards  -  this page is yours, tap a girl you hold for her card", shards)
 	end
 	local order = 0
+	local gradeNames = if type(Config.gradeNames) == "table" then Config.gradeNames else {}
 	for _, row in ipairs(data.rows) do
 		order += 1
-		local grade = Config.gradeNames[row.tier] or tostring(row.tier)
+		local grade = gradeNames[row.tier] or tostring(row.tier)
 		local head = label(list, "Kind", string.format("%s  -  grade %s", tostring(row.kind), tostring(grade)), 12, gold, Enum.Font.BuilderSansBold)
 		head.LayoutOrder = order
 		head.Size = UDim2.new(1, -6, 0, HEAD_H)
-		for _, girl in ipairs(row.girls) do
+		local rowGirls = if type(row.girls) == "table" then row.girls else {}
+		for _, girl in ipairs(rowGirls) do
 			order += 1
-			local chipData = state and state.chips and state.chips[girl.id]
-			local held = state and state.owned and state.owned[girl.id] == true
+			local chips = state and state.chips
+			local chipData = nil
+			if type(chips) ~= "table" then
+				chips = nil
+			else
+				chipData = chips[girl.id]
+			end
+			local chipOk = false
+			local chipR, chipG, chipB = 0, 0, 0
+			if type(chipData) == "table" then
+				chipR, chipG, chipB = tonumber(chipData[1]), tonumber(chipData[2]), tonumber(chipData[3])
+				chipOk = chipR ~= nil and chipG ~= nil and chipB ~= nil
+					and chipR == chipR and chipG == chipG and chipB == chipB
+					and chipR ~= math.huge and chipR ~= -math.huge
+					and chipG ~= math.huge and chipG ~= -math.huge
+					and chipB ~= math.huge and chipB ~= -math.huge
+			end
+			local owned = state and state.owned
+			local held = type(owned) == "table" and owned[girl.id] == true
 			local cell = Instance.new("TextButton")
 			cell.Name = girl.id
 			cell.LayoutOrder = order
@@ -309,7 +339,7 @@ draw = function()
 			chip.BorderSizePixel = 0
 			chip.Size = UDim2.fromOffset(12, 12)
 			chip.Position = UDim2.fromOffset(10, (ROW_H - 12) / 2)
-			chip.BackgroundColor3 = if chipData then Color3.fromRGB(chipData[1], chipData[2], chipData[3]) else soft
+			chip.BackgroundColor3 = if chipOk then Color3.fromRGB(chipR, chipG, chipB) else soft
 			chip.Parent = cell
 			corner(chip, 6)
 			local name = label(cell, "Name", tostring(girl.name), 14, ink, Enum.Font.BuilderSansBold)
@@ -343,7 +373,7 @@ buyFloor = function(floor)
 	state = answer.state
 	page = floor
 	draw()
-	note.Text = answer.line or "Unlocked"
+	note.Text = tostring(answer.line or "Unlocked")
 end
 
 closePanel = function()
@@ -354,6 +384,20 @@ closePanel = function()
 	end
 end
 
+local function validFloor(value): number?
+	if type(value) ~= "number" and type(value) ~= "string" then
+		return nil
+	end
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge or n ~= math.floor(n) then
+		return nil
+	end
+	if Guidebook.floors[n] == nil then
+		return nil
+	end
+	return n
+end
+
 openPanel = function(floor)
 	if _G.HG_closePanels then
 		_G.HG_closePanels()
@@ -362,8 +406,9 @@ openPanel = function(floor)
 		_G.HG_openBag()
 	end
 	gui:SetAttribute("EdgeMenu", "GUIDE")
-	if type(floor) == "number" and floor == floor and floor ~= math.huge and floor ~= -math.huge and Guidebook.floors[floor] ~= nil then
-		page = floor
+	local wanted = validFloor(floor)
+	if wanted then
+		page = wanted
 	end
 	fit()
 	panel.Visible = true
@@ -402,7 +447,10 @@ end)
 player:GetAttributeChangedSignal("HG_OpenGuide"):Connect(function()
 	local open = player:GetAttribute("HG_OpenGuide")
 	if type(open) == "number" then
-		openPanel(open)
+		local wanted = validFloor(open)
+		if wanted then
+			openPanel(wanted)
+		end
 	elseif open == true then
 		openPanel()
 	elseif open == false then
@@ -416,13 +464,29 @@ _G.HG_closeGuide = closePanel
 fit()
 placeButton()
 snipe:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeButton)
-local camera = workspace.CurrentCamera
-if camera then
-	camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
-		fit()
-		placeButton()
-	end)
+local boundCamera = nil
+local guideViewportConn = nil
+local function bindCamera()
+	local camera = workspace.CurrentCamera
+	if camera == boundCamera then
+		return
+	end
+	if guideViewportConn then
+		guideViewportConn:Disconnect()
+		guideViewportConn = nil
+	end
+	boundCamera = camera
+	if camera and camera.GetPropertyChangedSignal then
+		guideViewportConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+			fit()
+			placeButton()
+		end)
+	end
+	fit()
+	placeButton()
 end
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
+bindCamera()
 task.defer(function()
 	task.wait(1)
 	fit()

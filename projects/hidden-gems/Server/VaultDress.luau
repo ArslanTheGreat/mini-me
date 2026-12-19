@@ -25,6 +25,9 @@ local folder = nil
 local added = 0
 
 local function attrNumber(model: Instance?, name: string, fallback: number): number
+	if typeof(model) ~= "Instance" then
+		return fallback
+	end
 	local value = tonumber(model and model:GetAttribute(name))
 	if value and value == value and value ~= math.huge and value ~= -math.huge then
 		return value
@@ -33,6 +36,19 @@ local function attrNumber(model: Instance?, name: string, fallback: number): num
 end
 
 local function part(name, cf, size, colour, material, collide)
+	if typeof(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3"
+		or (material ~= nil and typeof(material) ~= "EnumItem")
+		or cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z
+		or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge
+		or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z
+		or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return nil
+	end
+	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(folder) ~= "Instance" or cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return nil
+	end
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -50,6 +66,10 @@ local function part(name, cf, size, colour, material, collide)
 end
 
 local function seeded(x, z)
+	if type(x) ~= "number" or type(z) ~= "number"
+		or x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then
+		return 0
+	end
 	return math.abs(math.floor(x * 3.7 + z * 5.1))
 end
 
@@ -70,6 +90,9 @@ function Vault.start()
 	floorY = attrNumber(vaultTier, "FloorY", floorY)
 	local seams = {}
 	local function gather(inst)
+		if typeof(inst) ~= "Instance" then
+			return
+		end
 		for _, d in ipairs(inst:GetDescendants()) do
 			if d:IsA("BasePart") then
 				table.insert(seams, d)
@@ -269,7 +292,12 @@ function Vault.start()
 	end
 	-- Pass 76: this check used to move the player to the vault to prove the floor. That teleport was
 	-- what pulled every player to (4348, -114, 1143), so it now only measures the floor.
-	local hit = workspace:Raycast(Vector3.new(cx, floorY + 6, cz), Vector3.new(0, -30, 0))
+	local floorParams = RaycastParams.new()
+	floorParams.RespectCanCollide = true
+	floorParams.IgnoreWater = true
+	floorParams.FilterType = Enum.RaycastFilterType.Exclude
+	floorParams.FilterDescendantsInstances = { folder }
+	local hit = workspace:Raycast(Vector3.new(cx, floorY + 6, cz), Vector3.new(0, -30, 0), floorParams)
 	print(string.format("[Vault] vault floor check: %s at y %.0f (the player is not moved)",
 		hit and hit.Instance.Name or "nothing", hit and hit.Position.Y or -999))
 end

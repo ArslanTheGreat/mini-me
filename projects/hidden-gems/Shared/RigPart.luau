@@ -7,7 +7,10 @@
 local RigPart = {}
 
 function RigPart.part(model, name)
-	if not model or not name then
+	if typeof(model) ~= "Instance" or type(name) ~= "string" then
+		return nil
+	end
+	if name == "" then
 		return nil
 	end
 	local found = model:FindFirstChild(name)
@@ -26,7 +29,16 @@ RigPart.JOINTS = {
 }
 
 function RigPart.joint(model, key)
+	if typeof(model) ~= "Instance" or type(key) ~= "string" then
+		return nil
+	end
+	if key == "" then
+		return nil
+	end
 	local names = RigPart.JOINTS[key] or { key }
+	if type(names) ~= "table" then
+		names = { key }
+	end
 	for _, name in ipairs(names) do
 		local found = model and model:FindFirstChild(name, true)
 		if found and found:IsA("Motor6D") then

@@ -1,0 +1,10 @@
+{
+ "pass": 9,
+ "round": 8,
+ "kind": "TEST ONLY",
+ "commit": "67133346",
+ "test": "scripts/test/test_world_pass9_round08.py",
+ "fix": {
+  "TravelDoors.luau": "startPortalLoop nils a non-BasePart root before the nearest-player distance, in BETA and the map copy."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 12,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "2e52f956",
+ "test": "scripts/test/test_world_pass12_round20.py",
+ "fix": {
+  "Claim.simulateReturn rejects non-finite or negative hours": "return \"bad hours\" unless hours is a finite non-negative number before math.min, in BETA and the map copy."
+ }
+}

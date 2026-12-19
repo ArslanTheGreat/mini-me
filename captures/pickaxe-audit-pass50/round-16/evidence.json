@@ -1,0 +1,23 @@
+{
+  "pass": 50,
+  "round": 16,
+  "status": "TEST ONLY",
+  "title": "Seams.closestOnBox refuses a non-finite point",
+  "fault": "closestOnBox transformed at with PointToObjectSpace without checking its components were finite, so NaN or infinite input returned a non-finite closest point.",
+  "fix": "closestOnBox now returns Vector3.zero before the transform when any at component is NaN or infinite.",
+  "new_vs_earlier": "Fresh pass 50 guard; pass 47 round 20 guarded non-CFrame and non-Vector3 inputs, but not non-finite values.",
+  "pass_note": "Pass 50 was claimed as free on newest main after pass 49 closed at 0f2e3cf7d; no pass was overwritten.",
+  "proof_dir": "captures/pickaxe-audit-pass50/round-16",
+  "test": "scripts/test/test_pickaxe_pass50_round16.py",
+  "source": "projects/hidden-gems-beta/src/shared/Seams.luau",
+  "map_copy": "projects/hidden-gems/Shared/Seams.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass50_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1345 tests in 0.791s OK (skipped=211)",
+  "stale_pins": "Ran 29 tests in 0.057s OK",
+  "commit": "358d53af6",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

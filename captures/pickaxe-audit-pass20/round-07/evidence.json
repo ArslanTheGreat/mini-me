@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 7,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining replaces a non-Folder remotes child",
+  "fault": "Fault: PhysicalMining.miningRemotes passed a same-named non-Folder child to ensureRemotes and failed. Fix: miningRemotes destroys a non-Folder MineLifeRemotes child and clears it first.",
+  "fix": "PhysicalMining.miningRemotes now destroys a same-named non-Folder MineLifeRemotes child before using the folder.",
+  "test": "scripts/test/test_pickaxe_pass20_round07.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "32d574b2",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

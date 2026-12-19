@@ -1,0 +1,10 @@
+{
+ "pass": 30,
+ "round": 15,
+ "kind": "TEST ONLY",
+ "commit": "3aee71c4",
+ "test": "scripts/test/test_movement_pass30_round15.py",
+ "fix": {
+  "FootDust.canStep": "FootDust.canStep clears a NaN or infinite speed to 0 so a corrupt velocity cannot fire a step."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 31,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "bb9dd9da",
+ "test": "scripts/test/test_movement_pass31_round05.py",
+ "fix": {
+  "SprintStamina.step": "SprintStamina.step rejects non-table state."
+ }
+}

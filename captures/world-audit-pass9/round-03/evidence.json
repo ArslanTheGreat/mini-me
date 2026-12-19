@@ -1,0 +1,10 @@
+{
+ "pass": 9,
+ "round": 3,
+ "kind": "TEST ONLY",
+ "commit": "d45225dd",
+ "test": "scripts/test/test_world_pass9_round03.py",
+ "fix": {
+  "Ultimate.luau": "Added finite charge, readyAt and now guards returning still charging or cooling down before the format, in BETA and the map copy."
+ }
+}

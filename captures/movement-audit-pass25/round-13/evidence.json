@@ -1,0 +1,10 @@
+{
+ "pass": 25,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "529fdddc",
+ "test": "scripts/test/test_movement_pass25_round13.py",
+ "fix": {
+  "GaleWind.play": "GaleWind.play now requires a number and non-NaN Humanoid Health before the dead compare, returning false and scheduling nothing."
+ }
+}

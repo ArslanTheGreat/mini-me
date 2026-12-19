@@ -1,0 +1,10 @@
+{
+ "pass": 8,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "40ee274e",
+ "test": "scripts/test/test_world_pass8_round10.py",
+ "fix": {
+  "SeamWalk": "Adds non-finite early returns in clearance (0), next (hold) and pullOut (home point)."
+ }
+}

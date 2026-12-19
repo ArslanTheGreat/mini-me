@@ -254,8 +254,16 @@ local function placeRow(p)
 	for i,btn in buttons do
 		local r=p.bar.buttons[i]
 		btn.Size=UDim2.fromOffset(r.w,r.h)
-		btn.Position=UDim2.fromOffset(r.x-p.bar.row.x,0)
+		btn.Position=UDim2.fromOffset(r.x-p.bar.row.x,r.y-p.bar.row.y)
 	end
+end
+
+local function countOf(btn)
+	local raw = tonumber(btn:GetAttribute("Count")) or 0
+	if raw ~= raw or raw == math.huge or raw == -math.huge then
+		return 0
+	end
+	return math.floor(raw)
 end
 
 for i, name in ipairs(BUTTONS) do
@@ -347,7 +355,7 @@ for i, name in ipairs(BUTTONS) do
 	btn:GetAttributeChangedSignal("Soon"):Connect(function()
 		local on = btn:GetAttribute("Soon") == true
 		soon.Visible = on
-		holder.Visible = (not on) and (tonumber(btn:GetAttribute("Count")) or 0) <= 0
+		holder.Visible = (not on) and countOf(btn) <= 0
 		if holder.Visible then
 			holder.ZIndex = 2
 		end
@@ -356,8 +364,8 @@ for i, name in ipairs(BUTTONS) do
 
 	-- a button with a count shows the count instead of the icon, so the two never sit on each other
 	btn:GetAttributeChangedSignal("Count"):Connect(function()
-		local n = tonumber(btn:GetAttribute("Count")) or 0
-		count.Text = if n > 0 then tostring(math.floor(n)) else ""
+		local n = countOf(btn)
+		count.Text = if n > 0 then tostring(n) else ""
 		count.Visible = n > 0 and btn:GetAttribute("Soon") ~= true
 		holder.Visible = n <= 0 and btn:GetAttribute("Soon") ~= true
 	end)
@@ -481,6 +489,7 @@ end)
 RunService.RenderStepped:Connect(function()
 	local ch = player.Character
 	local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
+	if root and not root:IsA("BasePart") then root = nil end
 	local camera = workspace.CurrentCamera
 	if not root or not camera then return end
 	local origin = root.Position

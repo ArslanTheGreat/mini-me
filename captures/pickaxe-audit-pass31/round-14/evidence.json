@@ -1,0 +1,19 @@
+{
+  "pass": 31,
+  "round": 14,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeCarry.releaseUrgencyFor",
+  "fault": "PickaxeCarry.releaseUrgencyFor passed a table or boolean stage to tonumber, which errored.",
+  "fix": "releaseUrgencyFor resets a non-number, non-string stage to 1 before tonumber.",
+  "new_vs_earlier_passes": "Pass 25 round 10 guarded a non-table RELEASE_URGENCY table; the raw stage type was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass31_round14.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass31_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 984 tests in 0.435s FAILED (failures=1, skipped=223); pre-existing test_pickaxe_pass8_round11 camShake pin, not pass 31",
+  "commit": "6107e5bf",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

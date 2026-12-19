@@ -37,16 +37,20 @@ def rect(name: str) -> dict[str, float]:
 class CardPass1Round02(unittest.TestCase):
     def test_the_card_is_wider_on_the_yugioh_ratio(self) -> None:
         w, h = number("W"), number("H")
-        self.assertEqual((w, h), (96, 140), "the floating card is 96 x 140")
-        self.assertGreaterEqual(w / h, 0.68, "wider than the old 72 x 130 (0.554)")
-        self.assertLessEqual(w / h, 0.72, "no wider than a Pokemon card (0.716)")
+        self.assertEqual((w, h), (132, 200), "the pass 41 portrait card is 132 x 200")
+        self.assertGreater(w, 96, "wider than the old 96 x 140 face")
+        self.assertLessEqual(w / h, 0.70, "vertical portrait ratio")
+        self.assertGreaterEqual(w / h, 0.62, "still a card, not a thin strip")
 
     def test_the_art_window_is_wider_under_a_top_title_bar(self) -> None:
-        self.assertEqual(rect("PICTURE"), {"x": 6, "y": 40, "w": 84, "h": 50})
-        art = rect("PICTURE")
-        self.assertEqual(art["x"], number("PAD"))
-        self.assertEqual(art["x"] + art["w"], number("W") - number("PAD"), "art spans inner width")
-        self.assertGreaterEqual(art["y"], number("PAD") + 30, "a title bar band sits above the art")
+        hero = rect("HERO")
+        data = rect("DATA")
+        self.assertEqual(hero, {"x": 2, "y": 2, "w": 128, "h": 112})
+        self.assertEqual(data, {"x": 2, "y": 114, "w": 128, "h": 84})
+        self.assertEqual(hero["x"], number("FRAME_W"))
+        self.assertEqual(hero["x"] + hero["w"], number("W") - number("FRAME_W"), "hero spans inner width")
+        self.assertEqual(hero["y"] + hero["h"], data["y"], "portrait sits in the top half")
+        self.assertEqual(data["y"] + data["h"], number("H") - number("FRAME_W"), "data fills the bottom half")
 
     def test_the_contract_record_and_map_copy_follow(self) -> None:
         contract = CONTRACT.read_text(encoding="utf-8")

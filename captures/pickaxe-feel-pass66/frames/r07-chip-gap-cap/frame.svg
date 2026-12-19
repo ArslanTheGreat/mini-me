@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R07 first-hit chip and cleanup fit before a fast second hit</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG firstSeamChipPad 0.05, firstSeamChipMaxLife 0.55; weakSpot caps chipSeconds = min(firstSeconds, max(0.04, chipMaxLife - chipPad)) and delays cleanup by chipSeconds + chipPad.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 66 - long config can linger</text>
+      <rect x="20" y="48" width="290" height="128" rx="8" fill="#10141b"/>
+      <rect x="32" y="88" width="260" height="16" rx="4" fill="#12161d"/>
+      <rect x="32" y="88" width="231" height="16" fill="#ffd27a" opacity="0.85"/>
+      <text x="148" y="120" text-anchor="middle" fill="#9aa4b2" font-size="10">chip up to 0.40</text>
+      <rect x="263" y="88" width="29" height="16" fill="#4a5568" opacity="0.85"/>
+      <text x="278" y="120" text-anchor="middle" fill="#9aa4b2" font-size="10">pad</text>
+      <text x="30" y="176" fill="#ffd27a" font-size="12">total up to 0.45 s; cleanup late</text>
+      <text x="12" y="218" fill="#9aa4b2">uncapped from config</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 66 - total cap 0.55 s</text>
+      <rect x="20" y="48" width="290" height="128" rx="8" fill="#10141b"/>
+      <rect x="32" y="88" width="260" height="16" rx="4" fill="#12161d"/>
+      <rect x="32" y="88" width="203" height="16" fill="#ffd27a" opacity="0.85"/>
+      <text x="134" y="120" text-anchor="middle" fill="#9aa4b2" font-size="10">chip 0.18</text>
+      <rect x="235" y="88" width="57" height="16" fill="#4a5568" opacity="0.85"/>
+      <text x="264" y="120" text-anchor="middle" fill="#9aa4b2" font-size="10">pad</text>
+      <text x="30" y="176" fill="#8fd694" font-size="12">default total 0.23 s; max 0.55 s</text>
+      <text x="30" y="198" fill="#ffd27a" font-size="12">clear gap before 0.703 s swing</text>
+      <text x="12" y="218" fill="#9aa4b2">chipMaxLife 0.55 - chipPad 0.05</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#dbe2ea" font-size="12">Default total 0.23 s with pad.</text>
+      <text x="18" y="86" fill="#dbe2ea" font-size="12">Worst case 0.55 s with pad.</text>
+      <text x="18" y="108" fill="#dbe2ea" font-size="12">Under fastest 0.703 s gap.</text>
+      <text x="18" y="130" fill="#dbe2ea" font-size="12">0.153 s clearance worst case.</text>
+      <text x="18" y="152" fill="#dbe2ea" font-size="12">Cleanup cancels tween and parks part.</text>
+      <text x="12" y="218" fill="#9aa4b2">chip clears before hit 2 even in fast mining</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: R07 first-hit chip and cleanup fit before a fast second hit</text>  </g>
+</svg>

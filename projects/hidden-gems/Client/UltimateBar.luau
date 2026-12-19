@@ -22,14 +22,15 @@ local RadiantRing = require(script.Parent:WaitForChild("RadiantRing"))
 local gui = Instance.new("ScreenGui")
 gui.Name = "HG_Ultimate"
 gui.ResetOnSpawn = false
-gui.IgnoreGuiInset = true
+gui.IgnoreGuiInset = false
 gui.DisplayOrder = 5
 gui.Parent = playerGui
 
 local panel = Instance.new("Frame")
 panel.Name = "HG_UltBar"
 panel.Size = UDim2.fromOffset(Ultimate.SHOW.width, Ultimate.SHOW.height)
-panel.Position = UDim2.new(0, 12, 0, 110)
+-- Round 16: draw in the safe area below the wallet bar so the ultimate bar never overlaps HG_Hud.Bar.
+panel.Position = UDim2.new(0, 12, 0, 96)
 panel.BackgroundColor3 = Color3.fromRGB(16, 18, 24)
 panel.BackgroundTransparency = 0.15
 panel.BorderSizePixel = 0
@@ -78,6 +79,9 @@ end
 
 -- Pass 169: cache the last drawn values so the 0.2 s tick only writes when the share, family, text or
 -- ready colour changes.
+local OUTCOME_HOLD = 3.0
+local outcomeText = nil
+local outcomeUntil = 0
 local lastShare = nil
 local lastFamily = nil
 local lastText = nil
@@ -103,6 +107,13 @@ local function draw()
 		fill.BackgroundColor3 = familyColour(family)
 	end
 	local text = Ultimate.label(charge, os.clock(), readyAt, family)
+	local now = os.clock()
+	-- World pass 8 round 1: the finished outcome stays on the bar for 3 s, then the bar label returns.
+	if outcomeText and now < outcomeUntil then
+		text = outcomeText
+	elseif outcomeText then
+		outcomeText = nil
+	end
 	if text ~= lastText then
 		lastText = text
 		label.Text = text
@@ -115,6 +126,9 @@ local function draw()
 end
 
 local function fire()
+	if Cinema.playing() then
+		return
+	end
 	local remote = ReplicatedStorage:FindFirstChild("HG_UltimateFire")
 	if remote and remote:IsA("RemoteEvent") then
 		remote:FireServer()
@@ -148,13 +162,21 @@ if remote and remote:IsA("RemoteEvent") then
 		elseif payload.family == "Radiant" then
 			RadiantRing.play(payload)
 		end
+		local rawSeconds = payload.seconds
+		if type(rawSeconds) ~= "number" and type(rawSeconds) ~= "string" then
+			rawSeconds = nil
+		end
 		Cinema.play({
-			seconds = finiteNumber(tonumber(payload.seconds), Ultimate.CINEMATIC),
+			seconds = finiteNumber(tonumber(rawSeconds), Ultimate.CINEMATIC),
 			name = payload.name,
 			family = payload.family,
 			done = function()
 				-- the box that says what the final did, one short line, the same font as the talk box
-				label.Text = tostring(payload.outcome or payload.name or "")
+				outcomeText = tostring(payload.outcome or payload.name or "")
+				outcomeUntil = os.clock() + OUTCOME_HOLD
+				label.Text = outcomeText
+				lastText = nil
+				draw()
 			end,
 		})
 	end)

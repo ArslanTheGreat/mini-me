@@ -1,0 +1,10 @@
+{
+ "pass": 29,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "9cf327e7",
+ "test": "scripts/test/test_movement_pass29_round10.py",
+ "fix": {
+  "SprintStamina.seconds": "SprintStamina.seconds sanitizes a non-table state and a non-finite stored value before converting to seconds."
+ }
+}

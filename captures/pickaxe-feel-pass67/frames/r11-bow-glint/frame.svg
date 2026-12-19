@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R11 bowed centre glints 0.02 brighter</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG slashBowGlint 0.02; slash lowers transparency at the centre by bendBand * 0.02 after crestGlint.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 66 - same alpha along arc</text>
+      <rect x="20" y="52" width="290" height="124" rx="8" fill="#10141b"/>
+      <ellipse cx="115.2" cy="129.7" rx="6.0" ry="4.5" fill="#ffe6b9" opacity="0.68" transform="rotate(-8.0 115.2 129.7)"/>
+      <ellipse cx="121.9" cy="138.0" rx="5.2" ry="4.5" fill="#ffe6b9" opacity="0.68" transform="rotate(-7.6 121.9 138.0)"/>
+      <ellipse cx="130.8" cy="144.8" rx="5.5" ry="4.5" fill="#ffe6b9" opacity="0.68" transform="rotate(-6.5 130.8 144.8)"/>
+      <ellipse cx="141.5" cy="149.9" rx="5.6" ry="4.5" fill="#ffe6b9" opacity="0.68" transform="rotate(-4.7 141.5 149.9)"/>
+      <ellipse cx="153.4" cy="153.0" rx="5.8" ry="4.5" fill="#ffe6b9" opacity="0.68" transform="rotate(-2.5 153.4 153.0)"/>
+      <ellipse cx="166.0" cy="154.0" rx="5.8" ry="4.5" fill="#ffe6b9" opacity="0.68" transform="rotate(-0.0 166.0 154.0)"/>
+      <ellipse cx="178.6" cy="153.0" rx="5.8" ry="4.5" fill="#ffe6b9" opacity="0.68" transform="rotate(2.5 178.6 153.0)"/>
+      <ellipse cx="190.5" cy="149.9" rx="5.6" ry="4.5" fill="#ffe6b9" opacity="0.68" transform="rotate(4.7 190.5 149.9)"/>
+      <ellipse cx="201.2" cy="144.8" rx="5.5" ry="4.5" fill="#ffe6b9" opacity="0.68" transform="rotate(6.5 201.2 144.8)"/>
+      <ellipse cx="210.1" cy="138.0" rx="5.2" ry="4.5" fill="#ffe6b9" opacity="0.68" transform="rotate(7.6 210.1 138.0)"/>
+      <ellipse cx="216.8" cy="129.7" rx="5.0" ry="4.5" fill="#ffe6b9" opacity="0.68" transform="rotate(8.0 216.8 129.7)"/>
+      <text x="30" y="190" fill="#9aa4b2" font-size="12">centre alpha same as body</text>
+      <text x="12" y="218" fill="#9aa4b2">no glint</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 67 - centre -0.02 alpha</text>
+      <rect x="20" y="52" width="290" height="124" rx="8" fill="#10141b"/>
+      <ellipse cx="115.2" cy="129.7" rx="6.5" ry="4.5" fill="#ffe6b9" opacity="0.88" transform="rotate(-8.0 115.2 129.7)"/>
+      <ellipse cx="121.9" cy="138.0" rx="5.7" ry="4.5" fill="#ffe6b9" opacity="0.88" transform="rotate(-7.6 121.9 138.0)"/>
+      <ellipse cx="130.8" cy="144.8" rx="6.0" ry="4.5" fill="#ffe6b9" opacity="0.88" transform="rotate(-6.5 130.8 144.8)"/>
+      <ellipse cx="141.5" cy="149.9" rx="6.1" ry="4.5" fill="#ffe6b9" opacity="0.88" transform="rotate(-4.7 141.5 149.9)"/>
+      <ellipse cx="153.4" cy="153.0" rx="6.3" ry="4.5" fill="#ffe6b9" opacity="0.88" transform="rotate(-2.5 153.4 153.0)"/>
+      <ellipse cx="166.0" cy="154.0" rx="6.3" ry="4.5" fill="#ffe6b9" opacity="0.88" transform="rotate(-0.0 166.0 154.0)"/>
+      <ellipse cx="178.6" cy="153.0" rx="6.3" ry="4.5" fill="#ffe6b9" opacity="0.88" transform="rotate(2.5 178.6 153.0)"/>
+      <ellipse cx="190.5" cy="149.9" rx="6.1" ry="4.5" fill="#ffe6b9" opacity="0.88" transform="rotate(4.7 190.5 149.9)"/>
+      <ellipse cx="201.2" cy="144.8" rx="6.0" ry="4.5" fill="#ffe6b9" opacity="0.88" transform="rotate(6.5 201.2 144.8)"/>
+      <ellipse cx="210.1" cy="138.0" rx="5.7" ry="4.5" fill="#ffe6b9" opacity="0.88" transform="rotate(7.6 210.1 138.0)"/>
+      <ellipse cx="216.8" cy="129.7" rx="5.5" ry="4.5" fill="#ffe6b9" opacity="0.88" transform="rotate(8.0 216.8 129.7)"/>
+      <text x="30" y="190" fill="#8fd694" font-size="12">Transparency - bendBand * 0.02</text>
+      <text x="30" y="208" fill="#ffd27a" font-size="12">curve reads clean without flash</text>
+      <text x="12" y="218" fill="#9aa4b2">bowGlint 0.02 after crestGlint</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#dbe2ea" font-size="12">Clamp 0 to 0.1.</text>
+      <text x="18" y="86" fill="#dbe2ea" font-size="12">Floor 0.02 keeps alpha safe.</text>
+      <text x="18" y="108" fill="#dbe2ea" font-size="12">Runs before lead glint.</text>
+      <text x="18" y="130" fill="#dbe2ea" font-size="12">Rim and core glints kept.</text>
+      <text x="18" y="152" fill="#dbe2ea" font-size="12">No new flash or bloom.</text>
+      <text x="12" y="218" fill="#9aa4b2">centre glints subtly, curve reads clean</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: R11 bowed centre glints 0.02 brighter</text>  </g>
+</svg>

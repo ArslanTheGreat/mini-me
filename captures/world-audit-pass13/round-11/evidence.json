@@ -1,0 +1,10 @@
+{
+ "pass": 13,
+ "round": 11,
+ "kind": "TEST ONLY",
+ "commit": "6497ffc2",
+ "test": "scripts/test/test_world_pass13_round11.py",
+ "fix": {
+  "TravelDoorsClient.showLine guards text type": "showLine uses FALLBACK unless type(text) == \"string\", in BETA and both map copies; the Client/Top map variant keeps its own branch plus the same guard."
+ }
+}

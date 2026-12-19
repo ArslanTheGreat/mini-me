@@ -1,0 +1,21 @@
+{
+  "pass": 47,
+  "round": 12,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "normalizeStage refuses a non-table or empty STRIKES before counting it",
+  "fault": "normalizeStage computed #PickaxeClip.STRIKES and clamped to it without checking STRIKES was a non-empty table.",
+  "fix": "normalizeStage returns 1 before counting STRIKES when it is not a table or is empty.",
+  "new_vs_earlier_passes": "Fresh pass 47 guard; pass 23 round 6 guarded an infinite stage, but the STRIKES table and count were unguarded.",
+  "pass_note": "Pass 47 was free on newest main at d12bc8dac; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass47_round12.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass47_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1285 tests in 0.763s OK (skipped=211)",
+  "stale_pins": "28 tests OK; pass 335 board heading test OK",
+  "commit": "5744b8a3a",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

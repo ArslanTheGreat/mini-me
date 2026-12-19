@@ -86,7 +86,7 @@ class MapPass12Round17(unittest.TestCase):
         self.play = self.play[: self.play.index("\nend\n") + 5]
 
     def test_seconds_validation_is_before_state_and_timer(self) -> None:
-        self.assertIn("local seconds = tonumber(payload.seconds) or Gale.SECONDS", self.play)
+        self.assertIn('local rawSeconds = payload.seconds; local seconds = if type(rawSeconds) == "number" or type(rawSeconds) == "string" then tonumber(rawSeconds) or Gale.SECONDS else Gale.SECONDS', self.play)
         self.assertIn("if seconds <= 0 then", self.play)
         self.assertNotIn("seconds ~= seconds", self.play)
         self.assertLess(self.play.index("if seconds <= 0 then"), self.play.index("local state = { links = {},"))
@@ -97,7 +97,7 @@ class MapPass12Round17(unittest.TestCase):
         self.run_headless(SPEC_BAD, "PASS12 R17 BAD OK")
 
     def test_valid_seconds_still_plays_headless(self) -> None:
-        self.assertIn("local seconds = tonumber(payload.seconds) or Gale.SECONDS", self.play)
+        self.assertIn('local rawSeconds = payload.seconds; local seconds = if type(rawSeconds) == "number" or type(rawSeconds) == "string" then tonumber(rawSeconds) or Gale.SECONDS else Gale.SECONDS', self.play)
         self.run_headless(SPEC_GOOD, "PASS12 R17 GOOD OK")
 
     def run_headless(self, spec: str, marker: str) -> None:

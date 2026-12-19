@@ -1,0 +1,10 @@
+{
+ "pass": 14,
+ "round": 3,
+ "kind": "TEST ONLY",
+ "commit": "2304e10e",
+ "test": "scripts/test/test_world_pass14_round03.py",
+ "fix": {
+  "SprintBar MAX_SECONDS sanitizes stored config value": "MAX_SECONDS read SprintStamina.CONFIG.sprintSeconds straight away, so a missing config or a non-finite value made math.clamp fail in the bar update. MAX_SECONDS now requires a finite positive number from the config, else 8.0, in BETA and the map copy; both copies byte-identical."
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "pass": 40,
+  "round": 5,
+  "test_only": true,
+  "studio_play_frames": 0,
+  "commit": "cd9c3f3e",
+  "title": "MineLifeClient.toolOnCharacter refuses a non-Instance player.Character",
+  "fault": "toolOnCharacter called ch:GetChildren on a non-Instance player.Character.",
+  "fix": "toolOnCharacter clears a non-Instance player.Character to nil before walking tools.",
+  "new_in_pass_40": "pass 40 round 4 guarded pickTier; toolOnCharacter was still unguarded.",
+  "sources": [
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/Client/MineLifeClient.luau"
+  ],
+  "test": "scripts/test/test_pickaxe_pass40_round05.py",
+  "focused_result": "OK",
+  "saved": false,
+  "published": false,
+  "changed_swing_pose": false,
+  "changed_hit_design": false
+}

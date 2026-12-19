@@ -1,0 +1,10 @@
+{
+ "pass": 33,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "b23f7509",
+ "test": "scripts/test/test_movement_pass33_round13.py",
+ "fix": {
+  "SprintStamina.seconds": "SprintStamina.seconds clears a non-number or non-string state.value before tonumber."
+ }
+}

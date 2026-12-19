@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 16,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLifeClient.popFlash ignores a non-finite rank Colour",
+  "fault": "Fault: MineLifeClient.popFlash used a Color3 rank with a NaN or infinite channel for the pooled core flash. Fix: popFlash returns before ensureCorePool when a rank channel is not finite.",
+  "fix": "popFlash returns before ensureCorePool when a rank channel is not finite.",
+  "test": "scripts/test/test_pickaxe_pass22_round16.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "6f0199f6",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

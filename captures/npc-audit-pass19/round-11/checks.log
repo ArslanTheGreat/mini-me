@@ -1,0 +1,8 @@
+AFTER FIX:
+test_on_server_event_connect_pcall (scripts.test.test_npc_pass19_round11.NpcPass19Round11.test_on_server_event_connect_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+exit=0

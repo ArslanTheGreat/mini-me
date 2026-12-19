@@ -1,0 +1,12 @@
+{
+  "pass": 9,
+  "round": 9,
+  "title": "TownFolk.floorAt rejects a non-finite hit height",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "94b0642b",
+  "test_file": "scripts/test/test_npc_pass9_round09.py",
+  "baseline_exit": 1,
+  "test_exit": 0
+}

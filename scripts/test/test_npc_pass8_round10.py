@@ -25,6 +25,7 @@ class NpcPass8Round10(unittest.TestCase):
             self.assertIn("local remote = activeRemote or remote", code, path)
         spec = r"""
 local marlow = makeModel("Person_shopkeeper", "Marlow", "Marlow")
+marlow.Parent = {}
 WORKSPACE_MODELS = { marlow }
 local player = { Name = "Tester" }
 NpcTalk.start()

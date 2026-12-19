@@ -1,0 +1,23 @@
+{
+  "pass": 50,
+  "round": 3,
+  "status": "TEST ONLY",
+  "title": "PickaxeJuiceClient.clearLook refuses a non-table CONFIG",
+  "fault": "clearLook wrote CONFIG.slashLength, slashThickness and slashDepth without checking CONFIG was a table, so a malformed config errored on death or respawn cleanup.",
+  "fix": "clearLook now replaces a non-table CONFIG with an empty table before sanitizing the slash shape.",
+  "new_vs_earlier": "Fresh pass 50 guard; pass 27 round 12 sanitized the slash values, but clearLook had no CONFIG table guard.",
+  "pass_note": "Pass 50 was claimed as free on newest main after pass 49 closed at 0f2e3cf7d; no pass was overwritten.",
+  "proof_dir": "captures/pickaxe-audit-pass50/round-03",
+  "test": "scripts/test/test_pickaxe_pass50_round03.py",
+  "source": "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau",
+  "map_copy": "projects/hidden-gems/Client/PickaxeJuiceClient.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass50_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1345 tests in 0.791s OK (skipped=211)",
+  "stale_pins": "Ran 29 tests in 0.057s OK",
+  "commit": "358d53af6",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

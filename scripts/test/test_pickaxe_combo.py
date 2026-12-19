@@ -57,22 +57,24 @@ for i, row in ipairs(PickaxeClip.STRIKES) do
 	assert(row.id == ids[i], "swing id " .. tostring(row.id))
 	assert(row.name == names[i], "swing name " .. tostring(row.name))
 	assert(row.frames == 20, "twenty frames each")
-	assert(row.holdFrames == 0, "no hold after a single-click swing")
+	assert(row.holdFrames == 2, "two-frame contact hold")
 	assert(row.totalFrames == 20, "each click is one 20-frame swing")
-	assert(row.frames + row.holdFrames == row.totalFrames, "swing frames add up")
+	assert(row.frames == row.totalFrames, "swing frames add up")
 	assert(row.contactFrame == 7, "contact frame")
 	assert(math.abs(row.contactTime - 7 / 30) < 1e-9, "contact time")
 	assert(row.followFrame == follows[i], "follow frame")
-	assert(PickaxeClip.PATTERN_HOLD_FRAMES[i] == 0)
+	assert(PickaxeClip.PATTERN_HOLD_FRAMES[i] == 2)
 	assert(PickaxeClip.PATTERN_CONTACT_FRAMES[i] == 7)
 	assert(PickaxeClip.PATTERN_FOLLOW_FRAMES[i] == 12)
-	assert(#row.keys == 5, "five keys per swing")
+	assert(#row.keys == 7, "seven keys per swing")
 	assert(row.keys[1].frame == 0)
 	assert(row.keys[2].frame == 4, "chamber at frame 4")
 	assert(row.keys[3].frame == 7, "contact key at frame 7")
-	assert(row.keys[4].frame == row.followFrame, "follow key")
-	assert(row.keys[5].frame == 20, "recover at frame 20")
-	for _, endKey in ipairs({ row.keys[1], row.keys[5] }) do
+	assert(row.keys[4].frame == 9, "hold key at frame 9")
+	assert(row.keys[5].frame == row.followFrame, "follow key")
+	assert(row.keys[6].frame == 15, "settle key at frame 15")
+	assert(row.keys[7].frame == 20, "recover at frame 20")
+	for _, endKey in ipairs({ row.keys[1], row.keys[7] }) do
 		assert(endKey.RightShoulder == 0 and endKey.RightShoulderRoll == 0
 			and endKey.RightElbow == 0 and endKey.Waist == 0, "neutral at start/end")
 	end
@@ -220,7 +222,7 @@ class PickaxePatternTest(unittest.TestCase):
         for line in (
             "PickaxeClip.PATTERN_COUNT = 3",
             "PickaxeClip.PATTERN_SWING_FRAMES = 20",
-            "PickaxeClip.PATTERN_HOLD_FRAMES = { 0, 0, 0 }",
+            "PickaxeClip.PATTERN_HOLD_FRAMES = { 2, 2, 2 }",
             "PickaxeClip.PATTERN_TOTAL_FRAMES = 20",
             "PickaxeClip.PATTERN_TOTAL_SECONDS = 20 / 30",
             "PickaxeClip.PATTERN_CONTACT_FRAMES = { 7, 7, 7 }",

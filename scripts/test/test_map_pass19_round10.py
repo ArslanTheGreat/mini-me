@@ -1,4 +1,4 @@
-"""Pass 19 round 10: SeamWalk.clearance trusts nil or non-finite seam entries."""
+"""Pass 19 round 10: GirlCompanions findWait loops forever when the card remotes are missing."""
 
 from __future__ import annotations
 
@@ -6,25 +6,38 @@ import pathlib
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "SeamWalk.luau"
-MAP = ROOT / "projects" / "hidden-gems" / "Server" / "SeamWalk.luau"
+BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "client" / "GirlCompanions.luau"
+MAP = ROOT / "projects" / "hidden-gems" / "Client" / "GirlCompanions.luau"
 
 
 def text(path: pathlib.Path) -> str:
     return path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
 
 
-@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass19Round10(unittest.TestCase):
     def setUp(self) -> None:
         self.beta = text(BETA)
         self.map = text(MAP)
 
-    def test_clearance_skips_invalid_seams(self) -> None:
+    def test_find_wait_is_bounded_and_missing_remotes_returns_early(self) -> None:
         for source in (self.beta, self.map):
-            block = source[source.index("function SeamWalk.clearance("):source.index("-- The next point for a body")]
-            self.assertIn('if type(seam) == "table" and finite(seam.x) and finite(seam.z) then', block)
-            self.assertIn("local dx, dz = seam.x - x, seam.z - z", block)
+            block = source[source.index("local function findWait"):source.index('local state = { girls')]
+            self.assertIn("local function findWait(parent: Instance, name: string, tries: number?)", block)
+            self.assertIn("local limit = tries or 60", block)
+            self.assertIn("while not found and n < limit do", block)
+            self.assertIn("n += 1", block)
+            self.assertIn('local remotes = findWait(ReplicatedStorage, "GirlCardRemotes")', block)
+            self.assertIn("if not remotes then", block)
+            self.assertIn("return", block)
+            self.assertIn('local StateFn = findWait(remotes, "State", 20)', block)
+            self.assertIn('local changedEvent = findWait(remotes, "Changed", 20)', block)
+            self.assertIn("if not StateFn or not changedEvent then", block)
+
+    def test_early_return_precedes_gui_creation(self) -> None:
+        for source in (self.beta, self.map):
+            self.assertLess(source.index("if not remotes then"), source.index('folder.Name = "GirlCompanions"'))
+            self.assertIn("local cardsOn = true", source)
+            self.assertIn("Enum.KeyCode.B", source)
 
     def test_map_copy_matches(self) -> None:
         self.assertEqual(self.map, self.beta)

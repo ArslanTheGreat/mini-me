@@ -296,8 +296,8 @@ print("FOOT CONTACT OK")
         # Standing still or drifting below the walk threshold resets the gait and silences both sounds,
         # so no contact can fire and no long clip keeps playing after the player stops.
         self.assertIn("local function canStep(speed: number, grounded: boolean): boolean", self.code)
-        # v794 baseline: canStep converts once with tonumber and falls back to 0.
-        self.assertIn("return (tonumber(speed) or 0) >= CONFIG.minStepSpeed", self.code)
+        # Movement pass 30 (3aee71c4): canStep converts once with tonumber, falls back to 0 and rejects non-finite speed.
+        self.assertIn("local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end; return s >= CONFIG.minStepSpeed", self.code)
         min_speed = number(self.config, "minStepSpeed")
         self.assertGreater(min_speed, number(self.config, "quietSpeed"), "a small drift must not step")
         self.assertLess(min_speed, number(self.config, "walkSpeed"), "a real walk still steps")

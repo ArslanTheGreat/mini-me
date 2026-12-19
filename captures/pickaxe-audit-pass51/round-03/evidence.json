@@ -1,0 +1,23 @@
+{
+  "pass": 51,
+  "round": 3,
+  "status": "TEST ONLY",
+  "title": "PickaxeTiers module load guards malformed Ladder metadata",
+  "fault": "PickaxeTiers indexed Ladder.OWNED_MESHES and Ladder.OWNED_META and read meta.tris without table guards, so malformed metadata errored module load.",
+  "fix": "PickaxeTiers now resets non-table OWNED_MESHES and OWNED_META tables and replaces a non-table metadata row with a zero-triangle fallback before reading it.",
+  "new_vs_earlier": "Fresh pass 51 guard; pass 43 round 16 and pass 44 round 5 guarded those tables inside PickaxeLadder readers, but PickaxeTiers indexed them raw at module load.",
+  "pass_note": "Pass 51 was claimed as free on newest main d03493f6b after pass 50 closed at 8e3cce97e; no pass was overwritten.",
+  "proof_dir": "captures/pickaxe-audit-pass51/round-03",
+  "test": "scripts/test/test_pickaxe_pass51_round03.py",
+  "source": "projects/hidden-gems-beta/src/shared/PickaxeTiers.luau",
+  "map_copy": "projects/hidden-gems/shared/PickaxeTiers.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass51_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1365 tests in 0.915s OK (skipped=211)",
+  "stale_pins": "Ran 29 tests in 0.044s OK",
+  "commit": "de4b9fdb2",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

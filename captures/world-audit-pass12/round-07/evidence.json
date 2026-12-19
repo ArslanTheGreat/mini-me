@@ -1,0 +1,10 @@
+{
+ "pass": 12,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "79ce8529",
+ "test": "scripts/test/test_world_pass12_round07.py",
+ "fix": {
+  "MoodLight.capLight clamps negative brightness and range": "treat b < 0 and r < 0 like the bad values and set Brightness and Range to 0, in BETA and the map copy."
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "pass": 25,
+  "round": 7,
+  "title": "NpcTalk.start guards creating, naming and attaching the new prompt inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "fdc348701",
+  "test_file": "scripts/test/test_npc_pass25_round07.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/NpcTalk.luau",
+    "projects/hidden-gems/Server/NpcTalk.luau",
+    "scripts/test/test_npc_pass25_round07.py"
+  ]
+}

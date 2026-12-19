@@ -1,0 +1,23 @@
+{
+  "pass": 50,
+  "round": 1,
+  "status": "TEST ONLY",
+  "title": "PickaxeClip.patternStep refuses malformed totalFrames",
+  "fault": "patternStep divided row.totalFrames by PickaxeClip.FPS without checking totalFrames was a positive finite number, so a malformed row poisoned the swing end time.",
+  "fix": "patternStep now clears activeStage and elapsed and returns end, 0, fromStage before the divide when row.totalFrames is not a positive finite number.",
+  "new_vs_earlier": "Fresh pass 50 guard; pass 49 round 04 guarded a missing strike row and round 05 guarded FPS, but the totalFrames field had no guard.",
+  "pass_note": "Pass 50 was claimed as free on newest main after pass 49 closed at 0f2e3cf7d; no pass was overwritten.",
+  "proof_dir": "captures/pickaxe-audit-pass50/round-01",
+  "test": "scripts/test/test_pickaxe_pass50_round01.py",
+  "source": "projects/hidden-gems-beta/src/shared/PickaxeClip.luau",
+  "map_copy": "projects/hidden-gems/shared/PickaxeClip.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass50_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1345 tests in 0.791s OK (skipped=211)",
+  "stale_pins": "Ran 29 tests in 0.057s OK",
+  "commit": "358d53af6",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

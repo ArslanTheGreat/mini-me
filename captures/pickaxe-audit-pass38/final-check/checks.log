@@ -1,0 +1,42 @@
+MERGE_HEAD: 4df7d2c8 Merge remote-tracking branch 'origin/main'
+FIX1: 8bd2b497
+FIX2: 9b18ad05
+$ pass38
+----------------------------------------------------------------------
+Ran 20 tests in 0.010s
+
+OK
+$ pass37
+----------------------------------------------------------------------
+Ran 20 tests in 0.004s
+
+OK
+$ pass335
+----------------------------------------------------------------------
+Ran 20 tests in 0.126s
+
+OK
+$ pickaxe suite
+----------------------------------------------------------------------
+Ran 1124 tests in 0.643s
+
+OK (skipped=211)
+$ map cmp
+identical: projects/hidden-gems/Client/PickaxeCarry.luau
+identical: projects/hidden-gems/Server/OreNodes.luau
+identical: projects/hidden-gems/Server/MineLife.luau
+identical: projects/hidden-gems/Server/ToolOwn.luau
+$ queue
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+$ ledger
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2476 rows
+$ baseline
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+$ full suite
+FULL_EXIT:1
+Ran 5621 tests in 113.413s
+FAILED (failures=79, skipped=1584)
+--- lane failures
+$ python3 scripts/proof_ledger.py --check (after pass 38 ledger rows)
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2496 rows

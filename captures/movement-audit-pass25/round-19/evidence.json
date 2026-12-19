@@ -1,0 +1,10 @@
+{
+ "pass": 25,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "f3c774bd",
+ "test": "scripts/test/test_movement_pass25_round19.py",
+ "fix": {
+  "Parkour.clear": "Parkour.clear now restores energy to 1, uses to CFG.dash.uses, wasGrounded to true and dir to {0,-1} with the other move and timer fields."
+ }
+}

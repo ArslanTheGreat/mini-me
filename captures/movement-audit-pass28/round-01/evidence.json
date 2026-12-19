@@ -1,0 +1,10 @@
+{
+ "pass": 28,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "48504ef2",
+ "test": "scripts/test/test_movement_pass28_round01.py",
+ "fix": {
+  "MovePose.leanFor": "MovePose.leanFor rejects a non-number speed and returns the walk lean before the speed compare."
+ }
+}

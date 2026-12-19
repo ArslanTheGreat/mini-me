@@ -1,0 +1,20 @@
+{
+  "pass": 39,
+  "round": 20,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient.shake refuses a non-Instance character",
+  "fault": "shake called character:FindFirstChildOfClass on a non-Instance state.character.",
+  "fix": "shake nil-guards a non-Instance character before Humanoid lookup.",
+  "new_vs_earlier_passes": "Pass 34 round 20 guarded onImpact state.character; the local shake helper still walked a non-Instance character.",
+  "renumber_note": "Pass 38 already landed on newest main from another lane; this cycle claimed pass 39 and did not overwrite pass 38.",
+  "test": "scripts/test/test_pickaxe_pass39_round20.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass39_tests": "20 of 20 pass",
+  "commit": "f8b1354d",
+  "changed_source": "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

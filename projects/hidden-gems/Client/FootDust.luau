@@ -104,10 +104,10 @@ local CONFIG = FootDust.CONFIG
 
 -- A real step only when the player is on the floor and actually moving above the walk threshold.
 local function canStep(speed: number, grounded: boolean): boolean
-	if not grounded then
+	if grounded ~= true then
 		return false
 	end
-	return (tonumber(speed) or 0) >= CONFIG.minStepSpeed
+	if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end; return s >= CONFIG.minStepSpeed
 end
 
 -- PASS 328: THE INDENTATION AND THE CHUNKS. The old big dark CrackedLava disc is gone. The pooled slot
@@ -162,10 +162,12 @@ local counts = { steps = 0, hardSteps = 0, softSteps = 0, landings = 0, emits = 
 local state = { clock = 0, phase = 0, pitch = 0, airPeak = nil, airTime = 0, wasAir = false, humanoid = nil, spawnedAt = 0, soundToken = 0, protectUntil = 0 }
 
 local function num(min: number, max: number): NumberRange
+	if type(min) ~= "number" and type(min) ~= "string" then min = 0 end; if type(max) ~= "number" and type(max) ~= "string" then max = 0 end; min = tonumber(min) or 0; max = tonumber(max) or 0; if min ~= min or math.abs(min) == math.huge then min = 0 end; if max ~= max or math.abs(max) == math.huge then max = 0 end; if max < min then max = min end
 	return NumberRange.new(min, max)
 end
 
 local function seq(min: number, max: number): NumberSequence
+	if type(min) ~= "number" and type(min) ~= "string" then min = 0 end; if type(max) ~= "number" and type(max) ~= "string" then max = 0 end; min = tonumber(min) or 0; max = tonumber(max) or 0; if min ~= min or math.abs(min) == math.huge then min = 0 end; if max ~= max or math.abs(max) == math.huge then max = 0 end; if max < min then max = min end
 	return NumberSequence.new({
 		NumberSequenceKeypoint.new(0, min),
 		NumberSequenceKeypoint.new(0.5, (min + max) * 0.5),
@@ -175,6 +177,7 @@ end
 
 -- Returns true when the contact phase crosses one of the two foot-down frames.
 local function crossed(prev: number, curr: number, at: number): boolean
+	if type(prev) ~= "number" or type(curr) ~= "number" or type(at) ~= "number" or prev ~= prev or curr ~= curr or at ~= at or math.abs(prev) == math.huge or math.abs(curr) == math.huge or math.abs(at) == math.huge then return false end
 	if curr >= prev then
 		return prev < at and curr >= at
 	end
@@ -351,7 +354,13 @@ local function puff(at: Vector3, count: number, sizeMin: number, sizeMax: number
 	if not build() or not emitter then
 		return
 	end
-	host.CFrame = CFrame.new(at)
+	if typeof(at) ~= "Vector3" and type(at) ~= "table" then return end
+	local ax, ay, az = at.X, at.Y, at.Z
+	if type(ax) ~= "number" and type(ax) ~= "string" then ax = 0 end; if type(ay) ~= "number" and type(ay) ~= "string" then ay = 0 end; if type(az) ~= "number" and type(az) ~= "string" then az = 0 end
+	ax, ay, az = tonumber(ax) or 0, tonumber(ay) or 0, tonumber(az) or 0
+	if ax ~= ax or ay ~= ay or az ~= az or math.abs(ax) == math.huge or math.abs(ay) == math.huge or math.abs(az) == math.huge then return end
+	if type(count) ~= "number" and type(count) ~= "string" then count = 1 end; count = tonumber(count) or 1; if count ~= count or math.abs(count) == math.huge then count = 1 end
+	host.CFrame = CFrame.new(Vector3.new(ax, ay, az))
 	emitter.Size = seq(sizeMin, sizeMax)
 	emitter.Lifetime = num(lifeMin, lifeMax)
 	emitter.Speed = num(speedMin, speedMax)
@@ -367,6 +376,9 @@ local function finitePosition(p)
 end
 
 local function footAt(character, root, side): (Vector3, string)
+	if typeof(character) ~= "Instance" then return Vector3.zero, "root" end
+	if typeof(root) ~= "Instance" then root = nil end
+	if type(side) ~= "string" then side = nil end
 	if side then
 		local wantedName = side .. " Leg"
 		local wanted = character:FindFirstChild(wantedName)
@@ -386,11 +398,11 @@ local function footAt(character, root, side): (Vector3, string)
 	if best then
 		return best.Position - Vector3.new(0, best.Size.Y * 0.5, 0) + Vector3.new(0, 0.08, 0), name
 	end
-	if finitePosition(root.Position) then return root.Position - Vector3.new(0, 3.0, 0), "root" end; return Vector3.zero, "root"
+	if root and root:IsA("BasePart") and finitePosition(root.Position) then return root.Position - Vector3.new(0, 3.0, 0), "root" end; return Vector3.zero, "root"
 end
 
 local function stopStepSounds(): ()
-	local token = tonumber(state.soundToken) or 0; if token ~= token or math.abs(token) == math.huge then token = 0 end; state.soundToken = token + 1
+	if type(state.soundToken) ~= "number" and type(state.soundToken) ~= "string" then state.soundToken = 0 end; local token = tonumber(state.soundToken) or 0; if token ~= token or math.abs(token) == math.huge then token = 0 end; state.soundToken = token + 1
 	if sound and sound.IsPlaying then
 		sound:Stop()
 	end
@@ -411,7 +423,8 @@ local function playStep(hard: boolean): ()
 	stopStepSounds()
 	local token = state.soundToken
 	local pitches = if chosen == hardSound then CONFIG.hardPitch else CONFIG.soundPitch
-	local pitch = tonumber(state.pitch) or 1; if pitch ~= pitch or math.abs(pitch) == math.huge then pitch = 1 end; state.pitch = pitch % #pitches + 1
+	if type(state.pitch) ~= "number" and type(state.pitch) ~= "string" then state.pitch = 1 end; local pitch = tonumber(state.pitch) or 1; if pitch ~= pitch or math.abs(pitch) == math.huge then pitch = 1 end; state.pitch = pitch % #pitches + 1
+	state.pitch = math.floor(state.pitch)
 	chosen.PlaybackSpeed = pitches[state.pitch]
 	chosen.TimePosition = 0
 	chosen:Play()
@@ -426,7 +439,7 @@ local function playStep(hard: boolean): ()
 		counts.softSteps += 1
 	end
 	if folder then
-		folder:SetAttribute("SoundPlays", (folder:GetAttribute("SoundPlays") or 0) + 1)
+		local playsRaw = folder:GetAttribute("SoundPlays"); if type(playsRaw) ~= "number" or playsRaw ~= playsRaw or math.abs(playsRaw) == math.huge then playsRaw = 0 end; folder:SetAttribute("SoundPlays", playsRaw + 1)
 		folder:SetAttribute("SoundPlaying", chosen.IsPlaying)
 		folder:SetAttribute("LastSound", if chosen == hardSound then "hard" else "soft")
 		folder:SetAttribute("LastPitch", chosen.PlaybackSpeed)
@@ -458,13 +471,17 @@ end
 
 -- The surface under the landing, read from one downward raycast. Never writes to the hit instance.
 local function landingSurface(character, root): (Vector3?, Vector3?, Enum.Material?)
-	if not root or not finitePosition(root.Position) then
+	if typeof(character) ~= "Instance" then return nil, nil, nil end
+	if not root or not root:IsA("BasePart") or not finitePosition(root.Position) then
 		return nil, nil, nil
 	end
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { character }
+	params.RespectCanCollide = true
+	params.IgnoreWater = true
 	local hit = workspace:Raycast(root.Position + Vector3.new(0, 1, 0), Vector3.new(0, -8, 0), params)
+	if hit and (not finitePosition(hit.Position) or not finitePosition(hit.Normal)) then return nil, nil, nil end
 	if hit then
 		return hit.Position, hit.Normal, hit.Material
 	end
@@ -476,6 +493,7 @@ local function throwChunks(position: Vector3, normal: Vector3, root): number
 	if not root or #chunkSlots == 0 then
 		return 0
 	end
+	if typeof(root) ~= "Instance" or not root:IsA("BasePart") then return 0 end
 	local right = root.CFrame.RightVector
 	local forward = root.CFrame.LookVector
 	if right.X ~= right.X or right.Y ~= right.Y or right.Z ~= right.Z or math.abs(right.X) == math.huge or math.abs(right.Y) == math.huge or math.abs(right.Z) == math.huge then right = Vector3.new(1, 0, 0) end
@@ -544,6 +562,7 @@ local function updateChunks(dt: number): ()
 	if counts.chunkActive <= 0 then
 		return
 	end
+	if type(dt) ~= "number" and type(dt) ~= "string" then dt = 0 end; dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
 	for index = 1, #chunkSlots do
 		local st = chunkStates[index]
 		local chunk = chunkSlots[index]
@@ -586,8 +605,23 @@ end
 -- Place one pooled indentation at a landing surface, if it qualifies. No Instance.new and no tween per
 -- call besides the slot/decal fade; the parts are from the pools made in build().
 local function showCrater(fallHeight: number, position: Vector3?, normal: Vector3?, foot: Vector3?): boolean
+	if type(fallHeight) ~= "number" or fallHeight ~= fallHeight or math.abs(fallHeight) == math.huge then return false end
 	if not build() or not position or not normal then
 		return false
+	end
+	if (type(position) ~= "userdata" and type(position) ~= "table") or (type(normal) ~= "userdata" and type(normal) ~= "table") then return false end
+	local px, py, pz = position.X, position.Y, position.Z
+	local nx, ny, nz = normal.X, normal.Y, normal.Z
+	if type(px) ~= "number" then px = 0 end; if type(py) ~= "number" then py = 0 end; if type(pz) ~= "number" then pz = 0 end; if type(nx) ~= "number" then nx = 0 end; if type(ny) ~= "number" then ny = 0 end; if type(nz) ~= "number" then nz = 0 end
+	if px ~= px or py ~= py or pz ~= pz or nx ~= nx or ny ~= ny or nz ~= nz
+		or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge
+		or math.abs(nx) == math.huge or math.abs(ny) == math.huge or math.abs(nz) == math.huge then
+		return false
+	end
+	local fvx, fvy, fvz = 0, 0, 0
+	if type(foot) == "userdata" or type(foot) == "table" then
+		if type(foot) == "table" then if type(foot.X) ~= "number" and type(foot.X) ~= "string" then foot.X = 0 end; if type(foot.Y) ~= "number" and type(foot.Y) ~= "string" then foot.Y = 0 end; if type(foot.Z) ~= "number" and type(foot.Z) ~= "string" then foot.Z = 0 end end
+		fvx, fvy, fvz = tonumber(foot.X) or 0, tonumber(foot.Y) or 0, tonumber(foot.Z) or 0; if fvx ~= fvx or math.abs(fvx) == math.huge then fvx = 0 end; if fvy ~= fvy or math.abs(fvy) == math.huge then fvy = 0 end; if fvz ~= fvz or math.abs(fvz) == math.huge then fvz = 0 end
 	end
 	if fallHeight < CRATER.minFall then
 		return false
@@ -595,7 +629,7 @@ local function showCrater(fallHeight: number, position: Vector3?, normal: Vector
 	if normal.Y < math.cos(math.rad(CRATER.maxTiltDegrees)) then
 		return false
 	end
-	if os.clock() - (state.spawnedAt or 0) < CRATER.respawnSkip then
+	local spawnedAt = state.spawnedAt; if type(spawnedAt) ~= "number" or spawnedAt ~= spawnedAt or math.abs(spawnedAt) == math.huge then spawnedAt = 0 end; if os.clock() - spawnedAt < CRATER.respawnSkip then
 		return false
 	end
 	craterAt = craterAt % CRATER.slots + 1
@@ -635,6 +669,7 @@ local function showCrater(fallHeight: number, position: Vector3?, normal: Vector
 	slot:SetAttribute("Size", size)
 	slot:SetAttribute("Fall", fallHeight)
 	local character = player.Character
+	if character and typeof(character) ~= "Instance" then character = nil end
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local thrown = throwChunks(point, normal, root)
 	slot:SetAttribute("Chunks", thrown)
@@ -685,7 +720,7 @@ local function showCrater(fallHeight: number, position: Vector3?, normal: Vector
 		craterFolder:SetAttribute("LastTexture", tostring(decal.Texture))
 		craterFolder:SetAttribute("LastTransparency", decal.Transparency)
 	end
-	local offset = if foot then point - foot else Vector3.zero
+	local offset = point - Vector3.new(fvx, fvy, fvz)
 	if folder then
 		folder:SetAttribute("CraterLastTexture", tostring(decal.Texture))
 		folder:SetAttribute("CraterLastTransparency", decal.Transparency)
@@ -701,7 +736,9 @@ end
 
 -- One landing callback drives the dust, the sound and the crater together. No second listener.
 local function landed(fallHeight: number, position: Vector3?, normal: Vector3?, material: Enum.Material?): ()
+	if type(fallHeight) ~= "number" or fallHeight ~= fallHeight or math.abs(fallHeight) == math.huge or fallHeight < 0 then fallHeight = 0 end
 	local character = player.Character
+	if character and typeof(character) ~= "Instance" then character = nil end
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if not (character and root) then
 		return
@@ -746,14 +783,23 @@ local function resetAir(): ()
 end
 
 local function step(dt: number): ()
-	if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end; updateChunks(dt)
+	if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end; updateChunks(dt)
+	if type(state.wasAir) ~= "boolean" then state.wasAir = false end
 	if not CONFIG.enabled then
 		return
 	end
 	local character = player.Character
+	if character and typeof(character) ~= "Instance" then character = nil end
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if not (character and humanoid and root) then
+		state.clock = 0
+		resetAir()
+		state.humanoid = nil
+		stopStepSounds()
+		return
+	end
+	if not root:IsA("BasePart") then
 		state.clock = 0
 		resetAir()
 		state.humanoid = nil
@@ -768,6 +814,20 @@ local function step(dt: number): ()
 		state.protectUntil = 0
 		resetAir()
 		stopStepSounds()
+	end
+	if type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health then
+		state.clock = 0
+		state.phase = 0
+		resetAir()
+		stopStepSounds()
+		return
+	end
+	if math.abs(humanoid.Health) == math.huge then
+		state.clock = 0
+		state.phase = 0
+		resetAir()
+		stopStepSounds()
+		return
 	end
 	if humanoid.Health <= 0 then
 		state.clock = 0
@@ -789,12 +849,14 @@ local function step(dt: number): ()
 	local grounded = not air and (hstate == Enum.HumanoidStateType.Running or hstate == Enum.HumanoidStateType.Landed)
 
 	if air then
+		local rootY = root.Position.Y; if rootY ~= rootY or math.abs(rootY) == math.huge then rootY = state.airPeak or 0 end
 		if not state.wasAir then
-			state.airPeak = root.Position.Y
+			state.airPeak = rootY
 			state.airTime = 0
 		end
-		state.airPeak = math.max(state.airPeak or root.Position.Y, root.Position.Y)
-		state.airTime += dt
+		if type(state.airPeak) ~= "number" or state.airPeak ~= state.airPeak or math.abs(state.airPeak) == math.huge then state.airPeak = rootY end
+		state.airPeak = math.max(state.airPeak or rootY, rootY)
+		if type(state.airTime) ~= "number" and type(state.airTime) ~= "string" then state.airTime = 0 end; state.airTime = tonumber(state.airTime) or 0; if state.airTime ~= state.airTime or math.abs(state.airTime) == math.huge or state.airTime < 0 then state.airTime = 0 end; state.airTime += dt
 		state.wasAir = true
 		state.clock = 0
 		state.phase = 0
@@ -802,6 +864,8 @@ local function step(dt: number): ()
 		return
 	end
 
+		if type(state.airTime) ~= "number" or state.airTime ~= state.airTime or math.abs(state.airTime) == math.huge or state.airTime < 0 then state.airTime = 0 end
+		if state.airPeak ~= nil and (type(state.airPeak) ~= "number" or state.airPeak ~= state.airPeak or math.abs(state.airPeak) == math.huge) then state.airPeak = root.Position.Y end
 	if state.wasAir then
 		local peak = state.airPeak or root.Position.Y
 		local drop = math.max(0, peak - root.Position.Y)
@@ -813,12 +877,12 @@ local function step(dt: number): ()
 	end
 
 	local velocity = root.AssemblyLinearVelocity
-	local speed = (velocity * Vector3.new(1, 0, 1)).Magnitude
+	local speed = (velocity * Vector3.new(1, 0, 1)).Magnitude; if type(speed) ~= "number" or speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
 	if not grounded or not canStep(speed, grounded) then
 		state.clock = 0
 		state.phase = 0
 		-- Do not cut a landing sound that just started this frame; it has its own short window.
-		if os.clock() >= (state.protectUntil or 0) then
+		local protectUntil = state.protectUntil; if type(protectUntil) ~= "number" or protectUntil ~= protectUntil or math.abs(protectUntil) == math.huge then protectUntil = 0 end; if os.clock() >= protectUntil then
 			stopStepSounds()
 		end
 		return
@@ -828,7 +892,7 @@ local function step(dt: number): ()
 	local k = math.clamp((speed - CONFIG.walkSpeed) / (CONFIG.sprintSpeed - CONFIG.walkSpeed), 0, 1)
 	local frames = CONFIG.walk.frames + (CONFIG.sprint.frames - CONFIG.walk.frames) * k
 	local cycle = frames / CONFIG.fps
-	local prev = state.phase or 0
+	if type(state.phase) ~= "number" and type(state.phase) ~= "string" then state.phase = 0 end; local prev = tonumber(state.phase) or 0; if prev ~= prev or math.abs(prev) == math.huge then prev = 0 end
 	local nextPhase = (prev + dt / cycle) % 1
 	state.phase = nextPhase
 	local rightHit, leftHit = contactFrames(prev, nextPhase)

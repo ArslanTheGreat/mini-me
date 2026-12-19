@@ -1,0 +1,5 @@
+FAIL on old source: scripts/test/test_movement_pass37_round02.py
+then PASS: python3 -m unittest discover -s scripts/test -p 'test_movement_pass37_round*.py' -> OK
+Ran 40 tests
+
+OK

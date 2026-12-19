@@ -1,0 +1,10 @@
+{
+ "pass": 14,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "2304e10e",
+ "test": "scripts/test/test_world_pass14_round04.py",
+ "fix": {
+  "FindGround.solidGroundAt guards non-table ignore list": "solidGroundAt passed ignore straight to FilterDescendantsInstances, so a non-table ignore value broke the ground probe. solidGroundAt now replaces a non-table ignore with an empty list before the box query, in BETA and the map copy; both copies byte-identical."
+ }
+}

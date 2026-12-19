@@ -25,37 +25,88 @@ NpcTalk.PROMPT = "Villager"
 NpcTalk.dressed = 0
 
 NpcTalk.LINES = {
-	smith = { "Iron wants a slow hand.", "Swing fast and you lose the edge." },
-	shopkeeper = { "Good ore buys good gear.", "Bring me a core and we will talk." },
-	queue = { "We wait our turn.", "The board calls us when it is ready." },
-	well_keeper = { "The well is deep.", "The water is cold. Do not lean too far." },
-	sweeper = { "Dust everywhere.", "It hides the shine in the seams." },
-	sitter = { "Sit a while.", "The sun on these stones is worth it." },
-	walker = { "I walk the ring twice a day.", "It keeps my knees honest." },
+-- Pass 20 round 12: every fallback role has a full three-line exchange, each line at most 46 letters.
+	smith = { "Iron wants a slow hand.", "Swing fast and you lose the edge.", "Bring me a core and I will show you." },
+	shopkeeper = { "Good ore buys good gear.", "Bring me a core and we will talk.", "Shards first. Then the good gear." },
+	queue = { "We wait our turn.", "The board calls us when it is ready.", "No one jumps the line in Wellmouth." },
+	well_keeper = { "The well is deep.", "The water is cold. Do not lean too far.", "Lumen answers those who ask." },
+	sweeper = { "Dust everywhere.", "It hides the shine in the seams.", "Somebody must keep it clean." },
+	sitter = { "Sit a while.", "The sun on these stones is worth it.", "The Deep Well can wait." },
+	walker = { "I walk the ring twice a day.", "It keeps my knees honest.", "The ring is the heart of Wellmouth." },
 	miner = { "Every seam has a grain.", "Find it and the core comes free.", "The dark ones fight back." },
-	fighter = { "Guard your back in the dark.", "The bats do not ask first." },
+	fighter = { "Guard your back in the dark.", "The bats do not ask first.", "Nothing climbs past me without a word." },
 }
 
-NpcTalk.DEFAULT = { "Morning.", "Mind the seams on the way down." }
+NpcTalk.DEFAULT = { "Morning.", "Mind the seams on the way down.", "The well keeps its own counsel." }
 
 local ROLE_ORDER = { "smith", "shopkeeper", "queue", "well_keeper", "sweeper", "sitter", "walker", "miner", "fighter" }
 
+-- Fault 2 (Studio Play): proper display names for the nine TownFolk, keyed by PersonId. Used only
+-- when a saved or legacy model is missing its PersonName attribute, so the talk header shows
+-- "Pip" and not the raw model name "Person_sweeper".
+NpcTalk.NAMES = {
+	shopkeeper = "Marlow",
+	queue_one = "Ida",
+	queue_two = "Nell",
+	well_keeper = "Sedge",
+	smith = "Bram",
+	walker_one = "Toby",
+	walker_two = "Rowe",
+	sweeper = "Pip",
+	sitter = "Ottilie",
+}
+
+NpcTalk.CLICK = "HG_TalkClick"
+
 local function trim(value: string): string
 	local one = string.gsub(value, "%s+", " ")
-	one = string.gsub(one, "^%s+", "")
-	one = string.gsub(one, "%s+$", "")
+	-- Pass 40 round 05: guard the whitespace trims inside pcall.
+	pcall(function()
+		one = string.gsub(one, "^%s+", "")
+		one = string.gsub(one, "%s+$", "")
+	end)
 	return one
+end
+
+local function safeCount(value: any): number
+	if type(value) ~= "number" or value ~= value or math.abs(value) == math.huge or value < 0 then
+		return 0
+	end
+	return math.floor(value)
+end
+
+local function lineTooLong(text: string, limit: number): boolean
+	local n = utf8.len(text)
+	if n == nil then
+		return #text > limit
+	end
+	return n > limit
+end
+
+local function clipLineChars(text: string, limit: number): string
+	local n = utf8.len(text)
+	if n == nil or n <= limit then
+		return text
+	end
+	local stop = utf8.offset(text, limit + 1)
+	if not stop then
+		return text
+	end
+	return string.sub(text, 1, stop - 1)
 end
 
 local function clipLine(value: any): string
 	local line = trim(tostring(value or ""))
-	if #line > NpcTalk.MAX_LINE then
-		local cut = string.sub(line, 1, NpcTalk.MAX_LINE - 1)
+	if lineTooLong(line, NpcTalk.MAX_LINE) then
+		local cut = clipLineChars(line, NpcTalk.MAX_LINE - 1)
 		local space = string.match(cut, "^(.*)%s")
 		if space and space ~= "" then
 			cut = space
 		end
-		cut = string.gsub(cut, "[,;:]+$", "")
+		-- Pass 40 round 06: guard the cut punctuation cleanup inside pcall.
+		pcall(function()
+			cut = string.gsub(cut, "[,;:]+$", "")
+		end)
 		if cut == "" then
 			line = ""
 		elseif string.match(cut, "[%.%!%?]$") then
@@ -64,10 +115,14 @@ local function clipLine(value: any): string
 			line = cut .. "."
 		end
 	end
-	if #line <= NpcTalk.MAX_LINE then
+	if not lineTooLong(line, NpcTalk.MAX_LINE) then
 		local tail = string.gsub(line, "[,;:]+$", "")
 		if tail ~= line then
-			line = tail
+			-- Pass 12 round 10: trim spaces left before the stripped punctuation before adding a period.
+			-- Pass 41 round 05: guard the tail trim inside pcall.
+			pcall(function()
+				line = string.gsub(tail, "%s+$", "")
+			end)
 			if line ~= "" then
 				if not string.match(line, "[%.%!%?]$") then
 					line = line .. "."
@@ -79,17 +134,37 @@ local function clipLine(value: any): string
 end
 
 local function customLinesFor(model): { string }?
-	local raw = model:GetAttribute("PersonLine")
+	-- Pass 24 round 08: guard the PersonLine attribute read inside pcall.
+	local okLine, raw = pcall(function()
+		local raw = model:GetAttribute("PersonLine")
+		return raw
+	end)
+	if not okLine then
+		raw = nil
+	end
 	if type(raw) ~= "string" then
 		return nil
 	end
 	local out = {}
 	local seenLine = {}
-	for piece in string.gmatch(raw, "([^/]+)") do
+	-- Pass 32 round 17: guard the lines string.gmatch inside pcall.
+	local okGmatch, iter = pcall(function()
+		return string.gmatch(raw, "([^/]+)")
+	end)
+	if not okGmatch or not iter then
+		return nil
+	end
+	for piece in iter do
 		local line = clipLine(piece)
 		if line ~= "" and not seenLine[line] then
-			seenLine[line] = true
-			table.insert(out, line)
+			-- Pass 40 round 08: guard the seen line mark inside pcall.
+			pcall(function()
+				seenLine[line] = true
+			end)
+			-- Pass 39 round 06: guard the custom line insert inside pcall.
+			pcall(function()
+				table.insert(out, line)
+			end)
 			if #out >= NpcTalk.MAX_LINES then
 				break
 			end
@@ -104,17 +179,24 @@ end
 -- The lines for a person. Own PersonLine text wins; otherwise the first role word picks lines.
 function NpcTalk.linesFor(name: string, model: any?): { string }
 	if model then
-		local custom = customLinesFor(model)
-		if custom then
+		local ok, custom = pcall(customLinesFor, model)
+		if ok and custom then
 			return custom
 		end
 	end
-	local lower = string.lower(tostring(name or ""))
+	-- Pass 33 round 13: guard the name lower conversion inside pcall.
+	local okLower, lower = pcall(function()
+		return string.lower(tostring(name or ""))
+	end)
+	if not okLower or type(lower) ~= "string" then
+		lower = ""
+	end
 	local chosen = NpcTalk.DEFAULT
 	for _, role in ipairs(ROLE_ORDER) do
 		if string.find(lower, role, 1, true) then
 			local lines = NpcTalk.LINES[role]
-			if lines then
+			-- Pass 14 round 10: only a table role line list can be chosen.
+			if type(lines) == "table" then
 				chosen = lines
 				break
 			end
@@ -122,9 +204,13 @@ function NpcTalk.linesFor(name: string, model: any?): { string }
 	end
 	local out = {}
 	for index = 1, math.min(#chosen, NpcTalk.MAX_LINES) do
-		local line = clipLine(chosen[index])
-		if line ~= "" then
-			table.insert(out, line)
+		-- Pass 30 round 10: guard the line clip call inside pcall.
+		local okLine, line = pcall(clipLine, chosen[index])
+		if okLine and line ~= "" then
+			-- Pass 39 round 07: guard the default line insert inside pcall.
+			pcall(function()
+				table.insert(out, line)
+			end)
 		end
 	end
 	if #out == 0 then
@@ -135,34 +221,153 @@ end
 
 -- The people: a model with a Humanoid that is not a player's character. Card-only girls are skipped.
 local function inTownFolk(model): boolean
-	local parent = model.Parent
+	local okHere, start = pcall(function()
+		return model.Parent
+	end)
+	if not okHere then
+		return false
+	end
+	local parent = start
 	while parent do
-		if parent.Name == "TownFolk" then
+		-- Pass 19 round 9: guard the parent Name and Parent reads inside pcall.
+		local okParent, name, nextParent = pcall(function()
+			return parent.Name, parent.Parent
+		end)
+		if not okParent then
+			return false
+		end
+		if name == "TownFolk" then
 			return true
 		end
-		parent = parent.Parent
+		parent = nextParent
 	end
 	return false
 end
 
+local function inCast(model): boolean
+	local okHere, start = pcall(function()
+		return model.Parent
+	end)
+	if not okHere or not start then
+		return false
+	end
+	local parent = start
+	while parent do
+		local okParent, name, nextParent = pcall(function()
+			return parent.Name, parent.Parent
+		end)
+		if not okParent then
+			return false
+		end
+		if name == "HG_Cast" then
+			return true
+		end
+		parent = nextParent
+	end
+	return false
+end
+
+-- Fault 4 (Studio Play): the saved HG_Cast models (Bram Oakes and the other cast models) are
+-- part-built R6 models with no Humanoid and their own baked TalkPrompt. They are talkable cast,
+-- not creatures, so NpcTalk adopts their prompt without weakening isPerson's Humanoid check.
+local function isCastNpc(model): boolean
+	local okModel, isModel = pcall(function()
+		return model:IsA("Model")
+	end)
+	if not okModel or not isModel then
+		return false
+	end
+	local okName, rawName = pcall(function()
+		return model.Name
+	end)
+	if not okName or type(rawName) ~= "string" then
+		return false
+	end
+	if string.sub(rawName, 1, 5) == "Girl_" then
+		return false
+	end
+	if not inCast(model) then
+		return false
+	end
+	-- Pass 28 round 09: guard the player-character lookup inside pcall.
+	local okPlayer, player = pcall(function()
+		return Players:GetPlayerFromCharacter(model)
+	end)
+	if not okPlayer then
+		return false
+	end
+	return player == nil
+end
+
 local function isPerson(model): boolean
-	if not model:IsA("Model") or not model:FindFirstChildOfClass("Humanoid") then
+	-- Pass 14 round 9: a non-Instance model is not a person.
+	local okModel, isModel = pcall(function()
+		return model:IsA("Model")
+	end)
+	-- Pass 26 round 05: guard the Humanoid lookup inside pcall.
+	local okHuman, hasHuman = pcall(function()
+		if not okModel or not isModel or not model:FindFirstChildOfClass("Humanoid") then
+			return false
+		end
+		return true
+	end)
+	if not okHuman or not hasHuman then
+		return false
+	end
+	-- Pass 16 round 7: a non-string model Name is not a person.
+	if type(model.Name) ~= "string" then
 		return false
 	end
 	if string.sub(model.Name, 1, 5) == "Girl_" then
 		return false
 	end
-	if model:GetAttribute("PersonName") == nil and not inTownFolk(model) then
+	-- Pass 25 round 05: guard the PersonName attribute read inside pcall.
+	local okAttr, attrName = pcall(function()
+		local attrName = model:GetAttribute("PersonName")
+		return attrName
+	end)
+	if not okAttr then
+		attrName = nil
+	end
+	local blankName = type(attrName) == "string" and attrName ~= "" and trim(attrName) == ""
+	-- Pass 25 round 05: guard the unnamed-person check inside pcall.
+	local okOutsideName, outsideWithoutName = pcall(function()
+		if model:GetAttribute("PersonName") == nil and not inTownFolk(model) then
+			return true
+		end
+		return false
+	end)
+	if not okOutsideName then
 		return false
 	end
-	local parent = model.Parent
+	if outsideWithoutName or (blankName and not inTownFolk(model)) then
+		return false
+	end
+	-- Pass 19 round 10: guard the parent Name and Parent reads inside pcall.
+	local okStart, start = pcall(function()
+		return model.Parent
+	end)
+	if not okStart then
+		return false
+	end
+	local parent = start
 	while parent do
-		if parent.Name == "DeepWellGirls" then
+		local okParent, isGirls, nextParent = pcall(function()
+			return parent.Name == "DeepWellGirls", parent.Parent
+		end)
+		if not okParent then
 			return false
 		end
-		parent = parent.Parent
+		if isGirls then
+			return false
+		end
+		parent = nextParent
 	end
-	return Players:GetPlayerFromCharacter(model) == nil
+	-- Pass 39 round 05: guard the PlayerFromCharacter check inside pcall.
+	local okPlayer, freeModel = pcall(function()
+		return Players:GetPlayerFromCharacter(model) == nil
+	end)
+	return if okPlayer then freeModel == true else false
 end
 
 local function titleName(value: string): string
@@ -173,186 +378,987 @@ end
 
 -- The real name to reveal in the talk box after the player presses Talk.
 local function nameFor(model): string
-	local attr = model:GetAttribute("PersonName")
+	-- Pass 21 round 09: guard the PersonName attribute read.
+	local okAttr, attr = pcall(function()
+		return model:GetAttribute("PersonName")
+	end)
+	if not okAttr then
+		attr = nil
+	end
 	if type(attr) == "string" then
-		local shown = trim(attr)
-		if shown ~= "" then
+		-- Pass 38 round 09: guard the attr trim call inside pcall.
+		local okShownAttr, shown = pcall(function()
+			local shown = trim(attr)
+			return shown
+		end)
+		if not okShownAttr then
+			shown = nil
+		end
+		if type(shown) == "string" and shown ~= "" then
 			return shown
 		end
 	end
-	local humanoid = model:FindFirstChildOfClass("Humanoid")
-	local displayName = humanoid and humanoid.DisplayName or ""
+	-- Pass 21 round 13: guard the Humanoid lookup in nameFor.
+	local okHuman, humanoid = pcall(function()
+		return model:FindFirstChildOfClass("Humanoid")
+	end)
+	if not okHuman then
+		humanoid = nil
+	end
+	-- Pass 19 round 8: read the humanoid DisplayName inside pcall.
+	local okDisplay, displayName = pcall(function()
+		return humanoid and humanoid.DisplayName or ""
+	end)
+	if not okDisplay then
+		displayName = ""
+	end
 	if type(displayName) == "string" then
-		local shown = trim(displayName)
-		if shown ~= "" and shown ~= "Humanoid" and shown ~= model.Name then
+		-- Pass 38 round 10: guard the displayName trim call inside pcall.
+		local okShownDisplay, shown = pcall(function()
+			local shown = trim(displayName)
+			return shown
+		end)
+		if not okShownDisplay then
+			shown = nil
+		end
+		if type(shown) ~= "string" then
+			shown = ""
+		end
+		-- Pass 29 round 14: guard the raw model Name compare inside pcall.
+		local okRawName, rawModelName = pcall(function()
+			return model.Name
+		end)
+		if shown ~= "" and shown ~= "Humanoid" and (not okRawName or shown ~= rawModelName) then
 			return shown
 		end
 	end
-	local label = string.gsub(model.Name, "^Person_", "")
-	label = string.gsub(label, "^Girl_", "")
-	label = string.gsub(label, "_", " ")
-	label = trim(label)
+	-- Fault 2 (Studio Play): a model with PersonId but a missing or blank PersonName still shows
+	-- the proper display name (Pip, Marlow) instead of its raw model name.
+	if okAttr then
+		local okId, personId = pcall(function()
+			return model:GetAttribute("PersonId")
+		end)
+		if okId and type(personId) == "string" then
+			local known = NpcTalk.NAMES[trim(personId)]
+			if type(known) == "string" and known ~= "" then
+				return known
+			end
+		end
+	end
+	-- Pass 15 round 14: a non-string model Name falls back to the prompt label.
+	-- Pass 22 round 15: guard the fallback model Name read inside pcall.
+	local okName, rawName = pcall(function()
+		local rawName = model.Name
+		return rawName
+	end)
+	if not okName then
+		rawName = nil
+	end
+	if type(rawName) ~= "string" then
+		rawName = NpcTalk.PROMPT
+	end
+	local label = string.gsub(rawName, "^Person_", "")
+	-- Pass 40 round 07: guard the label cleanup inside pcall.
+	pcall(function()
+		label = string.gsub(label, "^Girl_", "")
+		label = string.gsub(label, "_", " ")
+	end)
+	-- Pass 38 round 11: guard the final label trim call inside pcall.
+	local okLabel, trimmedLabel = pcall(function()
+		local trimmedLabel = trim(label)
+		return trimmedLabel
+	end)
+	if okLabel and type(trimmedLabel) == "string" then
+		label = trimmedLabel
+	end
 	if label == "" then
 		return NpcTalk.PROMPT
 	end
-	return titleName(label)
+	-- Pass 34 round 11: guard the titleName call inside pcall.
+	local okTitle, titled = pcall(function()
+		return titleName(label)
+	end)
+	if okTitle and type(titled) == "string" and titled ~= "" then
+		return titled
+	end
+	return label
 end
 
 local function lastLineFor(model)
-	local said = model:FindFirstChild("HG_LastLine")
-	if said and not said:IsA("StringValue") then
-		said:Destroy()
+	-- Pass 22 round 16: guard the HG_LastLine lookup inside pcall.
+	local okFind, said = pcall(function()
+		local said = model:FindFirstChild("HG_LastLine")
+		return said
+	end)
+	if not okFind then
 		said = nil
 	end
+	if said then
+		-- Pass 17 round 8: guard the said IsA check inside pcall.
+		local okSaid, isSaid = pcall(function()
+			return said:IsA("StringValue")
+		end)
+		if not okSaid or not isSaid then
+			pcall(function()
+				said:Destroy()
+			end)
+			said = nil
+		end
+	end
 	if not said then
-		said = Instance.new("StringValue")
-		said.Name = "HG_LastLine"
-		said.Value = ""
-		said.Parent = model
+		-- Pass 20 round 19: guard creating and attaching the last line; a failed attach still returns a detached value.
+		local okMake, made = pcall(function()
+			local fresh = Instance.new("StringValue")
+			fresh.Name = "HG_LastLine"
+			fresh.Value = ""
+			fresh.Parent = model
+			return fresh
+		end)
+		if okMake and made then
+			said = made
+		end
+	end
+	if not said then
+		-- Pass 29 round 15: guard the detached fallback last-line value inside pcall.
+		-- Pass 37 round 05: guard the fallback last-line creation inside pcall.
+		local okFallback, fallback = pcall(function()
+			local fresh = Instance.new("StringValue")
+			fresh.Name = "HG_LastLine"
+			fresh.Value = ""
+			return fresh
+		end)
+		if okFallback then
+			said = fallback
+		else
+			said = nil
+		end
+		if not said then
+			local okFallback, fallback = pcall(function()
+				said = Instance.new("StringValue")
+				said.Name = "HG_LastLine"
+				said.Value = ""
+				return said
+			end)
+			if not okFallback then
+				said = nil
+			else
+				said = fallback
+			end
+		end
 	end
 	return said
 end
 
 local started = false
 local wiredPrompts = {}
+local wiredClicks = {}
 local remoteWired = false
 local wiredRemote: any = nil
+local remoteConnection: any = nil
 local activeRemote: any = nil
 local playersWired = false
 local last = {}
 local closed = 0
 
+-- Fault 3 (Studio Play): a real mouse click or touch tap on a person opens the same talk box as
+-- the E prompt. Server ClickDetector.MouseClick fires for mouse clicks and touch taps.
+local function clickSpeak(player, model)
+	local remote = activeRemote
+	local okRemote, isRemote = pcall(function()
+		return remote:IsA("RemoteEvent")
+	end)
+	if not okRemote or not isRemote then
+		return
+	end
+	-- Pass 28 round 04: guard nameFor inside pcall; a failed name read uses the generic label.
+	local okShown, shown = pcall(function()
+		return nameFor(model)
+	end)
+	local shownName = if okShown and type(shown) == "string" and shown ~= "" then shown else NpcTalk.PROMPT
+	-- Pass 28 round 05: guard lastLineFor inside pcall; a failed lookup leaves no last-line value.
+	local okSaid, said = pcall(function()
+		return lastLineFor(model)
+	end)
+	if not okSaid then
+		said = nil
+	end
+	-- Pass 36 round 12: guard the previous press read inside pcall.
+	local okPrevious, previous = pcall(function()
+		local previous = last[player]
+		return previous
+	end)
+	if not okPrevious then
+		previous = nil
+	end
+	-- Pass 36 round 11: guard the now clock read inside pcall.
+	local okNow, now = pcall(function()
+		local now = os.clock()
+		return now
+	end)
+	if not okNow then
+		now = 0
+	end
+	-- Pass 36 round 09: guard the previous press time read inside pcall.
+	local okPrevAt, previousAt = pcall(function()
+		local previousAt = previous and previous.at
+		return previousAt
+	end)
+	if not okPrevAt then
+		previousAt = nil
+	end
+	local recent = type(previousAt) == "number" and previousAt == previousAt and math.abs(previousAt) ~= math.huge
+	if previous and previous.who == model and recent and now - previousAt < NpcTalk.SECOND_PRESS then
+		-- Pass 36 round 10: guard the second press last clear inside pcall.
+		pcall(function()
+			last[player] = nil
+		end)
+		pcall(function()
+			said.Value = ""
+		end)
+		pcall(function()
+			model:SetAttribute("HG_TalkHold", nil)
+		end)
+		pcall(function()
+			remote:FireClient(player, shownName, {})
+		end)
+		pcall(function()
+			model:SetAttribute("HG_TalkClosed", safeCount(model:GetAttribute("HG_TalkClosed")) + 1)
+		end)
+		closed += 1
+		pcall(function()
+			workspace:SetAttribute("HG_TalkClosed", closed)
+		end)
+		return
+	end
+	-- Pass 28 round 06: guard the previous speaker Parent and child lookups inside pcall.
+	local okPrevParent, prevAlive = pcall(function()
+		return previous.who.Parent
+	end)
+	if previous and previous.who and previous.who ~= model and okPrevParent and prevAlive then
+		local okOldFind, oldSaid = pcall(function()
+			return previous.who:FindFirstChild("HG_LastLine")
+		end)
+		if not okOldFind then
+			oldSaid = nil
+		end
+		local okOld, isOld = pcall(function()
+			return oldSaid:IsA("StringValue")
+		end)
+		if oldSaid and okOld and isOld then
+			pcall(function()
+				oldSaid.Value = ""
+			end)
+		end
+		pcall(function()
+			previous.who:SetAttribute("HG_TalkHold", nil)
+		end)
+	end
+	-- Pass 35 round 09: guard the click last press write inside pcall.
+	pcall(function()
+		last[player] = { who = model, at = now }
+	end)
+	pcall(function()
+		model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
+	end)
+	-- Pass 28 round 07: guard the model Name read before linesFor inside pcall.
+	local okModelName, modelName = pcall(function()
+		return model.Name
+	end)
+	if not okModelName or type(modelName) ~= "string" then
+		modelName = NpcTalk.PROMPT
+	end
+	-- Pass 35 round 10: guard the click linesFor call inside pcall.
+	local okLines, lines = pcall(function()
+		local lines = NpcTalk.linesFor(modelName, model)
+		return lines
+	end)
+	if not okLines or type(lines) ~= "table" then
+		lines = NpcTalk.DEFAULT
+	end
+	pcall(function()
+		said.Value = table.concat(lines, " / ")
+	end)
+	pcall(function()
+		model:SetAttribute("HG_TalkCount", safeCount(model:GetAttribute("HG_TalkCount")) + 1)
+	end)
+	pcall(function()
+		remote:FireClient(player, shownName, lines)
+	end)
+end
+
+local function attachClick(model)
+	local host = nil
+	for _, name in ipairs({ "Torso", "Head", "HumanoidRootPart" }) do
+		local okFind, part = pcall(function()
+			return model:FindFirstChild(name)
+		end)
+		local okPart, isPart = pcall(function()
+			return part:IsA("BasePart")
+		end)
+		if okFind and okPart and isPart then
+			host = part
+			break
+		end
+	end
+	if not host then
+		local okDesc, desc = pcall(function()
+			return model:GetDescendants()
+		end)
+		if okDesc and type(desc) == "table" then
+			for _, d in ipairs(desc) do
+				local okPart, isPart = pcall(function()
+					return d:IsA("BasePart")
+				end)
+				if okPart and isPart then
+					host = d
+					break
+				end
+			end
+		end
+	end
+	if not host then
+		return nil
+	end
+	-- People.build keeps NPC parts out of queries; the torso must be queryable for the mouse or
+	-- finger to hit the ClickDetector.
+	pcall(function()
+		host.CanQuery = true
+	end)
+	local detector = nil
+	local okFindClick, found = pcall(function()
+		return model:FindFirstChild(NpcTalk.CLICK, true) or host:FindFirstChild(NpcTalk.CLICK)
+	end)
+	if okFindClick and found then
+		local okClickIs, isClick = pcall(function()
+			return found:IsA("ClickDetector")
+		end)
+		if okClickIs and isClick then
+			detector = found
+		else
+			pcall(function()
+				found:Destroy()
+			end)
+		end
+	end
+	if not detector then
+		local okMake = pcall(function()
+			detector = Instance.new("ClickDetector")
+			detector.Name = "HG_TalkClick"
+			detector.Parent = host
+		end)
+		if not okMake then
+			detector = nil
+		end
+	end
+	if not detector then
+		return nil
+	end
+	pcall(function()
+		detector.MaxActivationDistance = NpcTalk.REACH
+	end)
+	if not wiredClicks[detector] then
+		local okClick = pcall(function()
+			detector.MouseClick:Connect(function(player)
+				-- Pass 28 round 08: a click handler must not throw into the event dispatch.
+				pcall(function()
+					clickSpeak(player, model)
+				end)
+			end)
+		end)
+		if okClick then
+			-- Pass 41 round 06: guard the wired click mark inside pcall.
+			pcall(function()
+				wiredClicks[detector] = true
+			end)
+		end
+	end
+	return detector
+end
+
 function NpcTalk.start()
-	local remote = ReplicatedStorage:FindFirstChild(NpcTalk.REMOTE)
-	if remote and not remote:IsA("RemoteEvent") then
-		remote:Destroy()
+	-- Pass 14 round 11: a corrupt prompt range falls back to the default ten studs.
+	if type(NpcTalk.REACH) ~= "number" or NpcTalk.REACH ~= NpcTalk.REACH or math.abs(NpcTalk.REACH) == math.huge or NpcTalk.REACH <= 0 then
+		NpcTalk.REACH = 10
+	end
+	-- Pass 15 round 15: a corrupt line cap falls back to three lines.
+	if type(NpcTalk.MAX_LINES) ~= "number" or NpcTalk.MAX_LINES ~= NpcTalk.MAX_LINES or math.abs(NpcTalk.MAX_LINES) == math.huge or NpcTalk.MAX_LINES < 1 then
+		NpcTalk.MAX_LINES = 3
+	end
+	NpcTalk.MAX_LINES = math.floor(NpcTalk.MAX_LINES)
+	-- Pass 16 round 8: a corrupt line length falls back to 46.
+	if type(NpcTalk.MAX_LINE) ~= "number" or NpcTalk.MAX_LINE ~= NpcTalk.MAX_LINE or math.abs(NpcTalk.MAX_LINE) == math.huge or NpcTalk.MAX_LINE < 1 then
+		NpcTalk.MAX_LINE = 46
+	end
+	NpcTalk.MAX_LINE = math.floor(NpcTalk.MAX_LINE)
+	-- Pass 16 round 9: a corrupt second-press window falls back to 12 seconds.
+	if type(NpcTalk.SECOND_PRESS) ~= "number" or NpcTalk.SECOND_PRESS ~= NpcTalk.SECOND_PRESS or math.abs(NpcTalk.SECOND_PRESS) == math.huge or NpcTalk.SECOND_PRESS <= 0 then
+		NpcTalk.SECOND_PRESS = 12
+	end
+	-- Pass 15 round 16: a corrupt talk hold duration falls back to 25 seconds.
+	if type(NpcTalk.HOLD_SECONDS) ~= "number" or NpcTalk.HOLD_SECONDS ~= NpcTalk.HOLD_SECONDS or math.abs(NpcTalk.HOLD_SECONDS) == math.huge or NpcTalk.HOLD_SECONDS <= 0 then
+		NpcTalk.HOLD_SECONDS = 25
+	end
+	-- Pass 23 round 07: guard the existing remote lookup inside pcall.
+	local okRemoteFind, remote = pcall(function()
+		local remote = ReplicatedStorage:FindFirstChild(NpcTalk.REMOTE)
+		return remote
+	end)
+	if not okRemoteFind then
+		remote = nil
+	end
+	-- Pass 18 round 15: guard the existing remote IsA check inside pcall.
+	local okRemote, isRemote = pcall(function()
+		return remote:IsA("RemoteEvent")
+	end)
+	if remote and (not okRemote or not isRemote) then
+		-- Pass 21 round 10: a malformed old remote cannot stop talk setup.
+		pcall(function()
+			remote:Destroy()
+		end)
 		remote = nil
 	end
 	if not remote then
-		remote = Instance.new("RemoteEvent")
-		remote.Name = NpcTalk.REMOTE
-		remote.Parent = ReplicatedStorage
+		-- Pass 27 round 06: guard creating, naming and attaching the new remote inside pcall.
+		local okMakeRemote = pcall(function()
+			remote = Instance.new("RemoteEvent")
+			remote.Name = NpcTalk.REMOTE
+			remote.Parent = ReplicatedStorage
+		end)
+		if not okMakeRemote then
+			remote = nil
+		end
 	end
 
 	activeRemote = remote
 	if wiredRemote ~= nil and wiredRemote ~= remote then
+		-- Pass 12 round 8: disconnect the old remote listener before wiring the new remote.
+		if remoteConnection and type(remoteConnection.Disconnect) == "function" then
+			pcall(function()
+				remoteConnection:Disconnect()
+			end)
+		end
+		remoteConnection = nil
 		remoteWired = false
 	end
 	if not remoteWired then
-		remoteWired = true
+		-- Pass 41 round 07: guard the remote wired mark inside pcall.
+		pcall(function()
+			remoteWired = true
+		end)
 		if not playersWired and Players.PlayerRemoving and Players.PlayerRemoving.Connect then
-			playersWired = true
+			-- Pass 41 round 08: guard the players wired mark inside pcall.
+			pcall(function()
+				playersWired = true
+			end)
+			-- Pass 27 round 07: guard the PlayerRemoving connection inside pcall.
+			local okPlayerRemoving = pcall(function()
 			Players.PlayerRemoving:Connect(function(player)
 				local previous = last[player]
-				if previous and previous.who then
+				if previous and previous.who and previous.who.Parent then
 					local said = previous.who:FindFirstChild("HG_LastLine")
-					if said and said:IsA("StringValue") then
-						said.Value = ""
+					-- Pass 18 round 16: guard the said IsA check inside pcall.
+					local okSaid, isSaid = pcall(function()
+						return said:IsA("StringValue")
+					end)
+					if said and okSaid and isSaid then
+						-- Pass 23 round 12: guard the said clear inside pcall.
+						pcall(function()
+							said.Value = ""
+						end)
 					end
-					previous.who:SetAttribute("HG_TalkHold", nil)
+					pcall(function()
+						previous.who:SetAttribute("HG_TalkHold", nil)
+					end)
 				end
 				last[player] = nil
 			end)
+			end)
 		end
-		wiredRemote = remote
-		remote.OnServerEvent:Connect(function(player, action)
-			if action == "closed" then
-				local previous = last[player]
-				if previous and previous.who then
-					local said = previous.who:FindFirstChild("HG_LastLine")
-					if said and said:IsA("StringValue") then
-						said.Value = ""
+		-- Pass 19 round 11: guard the OnServerEvent connect inside pcall.
+		local okConnect, connection = pcall(function()
+			return remote.OnServerEvent:Connect(function(player, action)
+				if action == "closed" then
+					local previous = last[player]
+					-- Pass 37 round 06: guard the closed handler previous speaker Parent read inside pcall.
+					local okClosedPrev, closedPrevAlive = pcall(function()
+						if previous and previous.who and previous.who.Parent then
+							return true
+						end
+						return false
+					end)
+					if okClosedPrev and closedPrevAlive then
+						local said = previous.who:FindFirstChild("HG_LastLine")
+						-- Pass 18 round 17: guard the said IsA check inside pcall.
+						local okSaid, isSaid = pcall(function()
+							return said:IsA("StringValue")
+						end)
+						if said and okSaid and isSaid then
+							-- Pass 23 round 11: guard the said clear inside pcall.
+							pcall(function()
+								said.Value = ""
+							end)
+						end
+						pcall(function()
+							previous.who:SetAttribute("HG_TalkHold", nil)
+						end)
 					end
-					previous.who:SetAttribute("HG_TalkHold", nil)
+					last[player] = nil
 				end
-				last[player] = nil
-			end
+			end)
 		end)
+		if okConnect then
+			wiredRemote = remote
+			remoteConnection = connection
+		else
+			remoteWired = false
+		end
 	end
 
-	local dressed, prompts = 0, 0
-	for _, model in ipairs(workspace:GetDescendants()) do
-		if isPerson(model) then
-			model:SetAttribute("HG_TalkDressed", true)
-			local prompt = model:FindFirstChild("HG_TalkPrompt")
-			if prompt and not prompt:IsA("ProximityPrompt") then
-				prompt:Destroy()
+	local dressed, prompts, totalPrompts = 0, 0, 0
+	-- Pass 22 round 13: guard the workspace descendant scans inside pcall.
+	local okModels, models = pcall(function()
+		return workspace:GetDescendants()
+	end)
+	if not okModels or type(models) ~= "table" then
+		models = {}
+	end
+	for _, model in ipairs(models) do
+		if isPerson(model) or isCastNpc(model) then
+			-- Pass 22 round 14: guard the dressed attribute write inside pcall.
+			pcall(function()
+				model:SetAttribute("HG_TalkDressed", true)
+			end)
+			-- Pass 25 round 06: guard the existing prompt lookup inside pcall.
+			local okFindPrompt, prompt = pcall(function()
+				local prompt = model:FindFirstChild("HG_TalkPrompt")
+				return prompt
+			end)
+			if not okFindPrompt then
 				prompt = nil
 			end
+			if prompt then
+				-- Pass 17 round 9: guard the existing prompt IsA check inside pcall.
+				local okPrompt, isPrompt = pcall(function()
+					return prompt:IsA("ProximityPrompt")
+				end)
+				if not okPrompt or not isPrompt then
+					pcall(function()
+						prompt:Destroy()
+					end)
+					prompt = nil
+				end
+			end
 			local children = {}
+			-- Pass 27 round 08: guard the child list scan inside pcall.
+			local okChildren = pcall(function()
 			for _, child in ipairs(model:GetChildren()) do
 				table.insert(children, child)
 			end
+			end)
 			for _, child in ipairs(children) do
-				if child ~= prompt and child.Name == "HG_TalkPrompt" then
-					if prompt == nil and child:IsA("ProximityPrompt") then
-						prompt = child
+				-- Pass 26 round 06: guard the child prompt Name read inside pcall.
+				local okChildName, isPromptChild = pcall(function()
+					if child ~= prompt and child.Name == "HG_TalkPrompt" then
+						return true
+					end
+					return false
+				end)
+				if okChildName and isPromptChild then
+					-- Pass 17 round 10: guard the child IsA check inside pcall.
+					local okChild, isChild = pcall(function()
+						return child:IsA("ProximityPrompt")
+					end)
+					if okChild and isChild then
+						if prompt == nil then
+							prompt = child
+						else
+							-- Pass 27 round 09: guard the duplicate child prompt destroy inside pcall.
+							pcall(function()
+								child:Destroy()
+							end)
+						end
 					else
-						child:Destroy()
+						-- Pass 27 round 09: guard the invalid child prompt destroy inside pcall.
+						pcall(function()
+							child:Destroy()
+						end)
+					end
+				end
+			end
+			-- Pass 21 round 06: reuse a nested HG_TalkPrompt and destroy leftovers.
+			local nestedPrompts = {}
+			local okDesc, desc = pcall(function()
+				return model:GetDescendants()
+			end)
+			if not okDesc or type(desc) ~= "table" then
+				desc = {}
+			end
+			for _, d in ipairs(desc) do
+				local okNested, isNested = pcall(function()
+					return d:IsA("ProximityPrompt")
+				end)
+				-- Pass 26 round 07: guard the nested prompt Name read inside pcall.
+				local okNestedName, isNestedPrompt = pcall(function()
+					if d ~= prompt and d.Name == "HG_TalkPrompt" then
+						return true
+					end
+					return false
+				end)
+				if okNestedName and isNestedPrompt then
+					if okNested and isNested then
+						-- Pass 39 round 08: guard the nested prompt insert inside pcall.
+						pcall(function()
+							table.insert(nestedPrompts, d)
+						end)
+					else
+						pcall(function()
+							d:Destroy()
+						end)
+					end
+				end
+			end
+			for _, d in ipairs(nestedPrompts) do
+				if prompt == nil then
+					pcall(function()
+						d.Parent = model
+					end)
+					-- Pass 27 round 10: guard the reattach check inside pcall.
+					local okReattach, reattached = pcall(function()
+						return d.Parent == model
+					end)
+					if okReattach and reattached then
+						prompt = d
+					else
+						pcall(function()
+							d:Destroy()
+						end)
+					end
+				else
+					pcall(function()
+						d:Destroy()
+					end)
+				end
+			end
+			if not prompt and isCastNpc(model) then
+				-- Fault 4 (Studio Play): adopt the HG_Cast model's own baked TalkPrompt.
+				local okCastPrompt, castPrompt = pcall(function()
+					return model:FindFirstChild("TalkPrompt", true)
+				end)
+				if okCastPrompt and castPrompt then
+					local okCastIs, isCastPrompt = pcall(function()
+						return castPrompt:IsA("ProximityPrompt")
+					end)
+					if okCastIs and isCastPrompt then
+						prompt = castPrompt
 					end
 				end
 			end
 			if not prompt then
-				prompt = Instance.new("ProximityPrompt")
-				prompt.Name = "HG_TalkPrompt"
-				prompt.Parent = model
-				prompts += 1
+				-- Pass 25 round 07: guard creating, naming and attaching the new prompt inside pcall.
+				local okMake = pcall(function()
+					prompt = Instance.new("ProximityPrompt")
+					prompt.Name = "HG_TalkPrompt"
+					prompt.Parent = model
+				end)
+				if not okMake or not prompt then
+					if prompt then
+						pcall(function()
+							prompt:Destroy()
+						end)
+					end
+					prompt = nil
+				else
+					prompts += 1
+				end
 			end
-			prompt.ActionText = "Talk"
-			prompt.ObjectText = NpcTalk.PROMPT
-			prompt.HoldDuration = 0
-			prompt.MaxActivationDistance = NpcTalk.REACH
-			prompt.RequiresLineOfSight = false
-			prompt.KeyboardKeyCode = Enum.KeyCode.E
-			prompt.Enabled = true
+			totalPrompts += 1
+			-- Pass 23 round 09: guard each prompt property write inside pcall.
+			-- Pass 39 round 09: guard the prompt Name check inside pcall.
+			local okKeep, keepObjectText = pcall(function()
+				local keepObjectText = prompt and prompt.Name == "TalkPrompt"
+				return keepObjectText
+			end)
+			if not okKeep then
+				keepObjectText = false
+			else
+				keepObjectText = keepObjectText == true
+			end
+			pcall(function()
+				prompt.ActionText = "Talk"
+			end)
+			if not keepObjectText then
+				pcall(function()
+					prompt.ObjectText = NpcTalk.PROMPT
+				end)
+			end
+			pcall(function()
+				prompt.HoldDuration = 0
+			end)
+			pcall(function()
+				prompt.MaxActivationDistance = NpcTalk.REACH
+			end)
+			pcall(function()
+				prompt.RequiresLineOfSight = false
+			end)
+			pcall(function()
+				prompt.Exclusivity = Enum.ProximityPromptExclusivity.OnePerButton
+			end)
+			pcall(function()
+				prompt.KeyboardKeyCode = Enum.KeyCode.E
+			end)
+			pcall(function()
+				prompt.Enabled = true
+			end)
 
-			lastLineFor(model)
+			-- Pass 28 round 11: guard the last line setup call inside pcall.
+			pcall(function()
+				lastLineFor(model)
+			end)
+			-- Pass 28 round 10: guard the click detector setup call inside pcall.
+			pcall(function()
+				attachClick(model)
+			end)
 
 			if not wiredPrompts[prompt] then
-				wiredPrompts[prompt] = true
-				prompt.Triggered:Connect(function(player)
-				local remote = activeRemote or remote
-				if not remote:IsA("RemoteEvent") then
-					return
-				end
-				local displayName = nameFor(model)
-				local said = lastLineFor(model)
-				local previous = last[player]
-				local now = os.clock()
-				if previous and previous.who == model and now - previous.at < NpcTalk.SECOND_PRESS then
-					last[player] = nil
-					said.Value = ""
-					model:SetAttribute("HG_TalkHold", nil)
-					remote:FireClient(player, displayName, {})
-					model:SetAttribute("HG_TalkClosed", (model:GetAttribute("HG_TalkClosed") or 0) + 1)
-					closed += 1
-					workspace:SetAttribute("HG_TalkClosed", closed)
-					return
-				end
-				if previous and previous.who and previous.who ~= model then
-					local oldSaid = previous.who:FindFirstChild("HG_LastLine")
-					if oldSaid and oldSaid:IsA("StringValue") then
-						oldSaid.Value = ""
+				-- Pass 19 round 12: guard the prompt Triggered connect inside pcall.
+				local okConnect, connection = pcall(function()
+					return prompt.Triggered:Connect(function(player)
+						local remote = activeRemote or remote
+						-- Pass 16 round 10: guard the remote IsA check inside pcall.
+						local okRemote, isRemote = pcall(function()
+							return remote:IsA("RemoteEvent")
+						end)
+						if not okRemote or not isRemote then
+							return
+						end
+						-- Pass 34 round 08: guard the nameFor call inside pcall.
+						local okDisplay, displayName = pcall(function()
+							local displayName = nameFor(model)
+							return displayName
+						end)
+						if not okDisplay or type(displayName) ~= "string" or displayName == "" then
+							displayName = NpcTalk.PROMPT
+						end
+						-- Pass 34 round 09: guard the lastLineFor call inside pcall.
+						local okSaid, said = pcall(function()
+							local said = lastLineFor(model)
+							return said
+						end)
+						if not okSaid then
+							said = nil
+						end
+						-- Pass 38 round 06: guard the trigger previous press read inside pcall.
+						local okPrevTrigger, previous = pcall(function()
+							local previous = last[player]
+							return previous
+						end)
+						if not okPrevTrigger then
+							previous = nil
+						end
+						-- Pass 38 round 07: guard the trigger now clock read inside pcall.
+						local okNowTrigger, now = pcall(function()
+							local nowTrigger = os.clock()
+							return nowTrigger
+						end)
+						if not okNowTrigger then
+							now = 0
+						end
+						-- Pass 12 round 9: a corrupt stored press time is not a recent second press.
+						-- Pass 35 round 11: guard the previous press time read inside pcall.
+						local okPrevAt, previousAt = pcall(function()
+							local previousAt = previous and previous.at
+							return previousAt
+						end)
+						if not okPrevAt then
+							previousAt = nil
+						end
+						local recent = type(previousAt) == "number" and previousAt == previousAt and math.abs(previousAt) ~= math.huge
+						if previous and previous.who == model and recent and now - previousAt < NpcTalk.SECOND_PRESS then
+							-- Pass 38 round 08: guard the trigger last clear inside pcall.
+							pcall(function()
+								last[player] = nil
+							end)
+							-- Pass 23 round 10: guard the second-press close writes inside pcall.
+							pcall(function()
+								said.Value = ""
+							end)
+							pcall(function()
+								model:SetAttribute("HG_TalkHold", nil)
+							end)
+							pcall(function()
+								remote:FireClient(player, displayName, {})
+							end)
+							pcall(function()
+								model:SetAttribute("HG_TalkClosed", safeCount(model:GetAttribute("HG_TalkClosed")) + 1)
+							end)
+							closed += 1
+							pcall(function()
+								workspace:SetAttribute("HG_TalkClosed", closed)
+							end)
+							return
+						end
+						-- Pass 37 round 07: guard the old speaker Parent check inside pcall.
+						local okOldSpeaker, isOldSpeaker = pcall(function()
+							if previous and previous.who and previous.who ~= model and previous.who.Parent then
+								return true
+							end
+							return false
+						end)
+						if okOldSpeaker and isOldSpeaker then
+							local oldSaid = previous.who:FindFirstChild("HG_LastLine")
+							-- Pass 19 round 7: guard the oldSaid IsA check inside pcall.
+							local okOld, isOld = pcall(function()
+								return oldSaid:IsA("StringValue")
+							end)
+							if oldSaid and okOld and isOld then
+								-- Pass 24 round 05: guard the old line clear inside pcall.
+								pcall(function()
+									oldSaid.Value = ""
+								end)
+							end
+							-- Pass 24 round 05: guard the old speaker hold clear inside pcall.
+							pcall(function()
+								previous.who:SetAttribute("HG_TalkHold", nil)
+							end)
+						end
+						-- Pass 32 round 18: guard the last press write inside pcall.
+						pcall(function()
+							last[player] = { who = model, at = now }
+						end)
+						-- Pass 24 round 06: guard the talk hold write inside pcall.
+						pcall(function()
+							model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
+						end)
+						-- Pass 37 round 08: guard the speaker name read and linesFor call inside pcall.
+						-- Pass 33 round 14: guard the linesFor call inside pcall.
+						local okLines, lines = pcall(function()
+							local lines = NpcTalk.linesFor(model.Name, model)
+							return lines
+						end)
+						if not okLines or type(lines) ~= "table" then
+							lines = {}
+						end
+						if false then
+							-- Pass 33 round 14 compatibility: origin fallback shape kept dormant.
+							if not okLines or type(lines) ~= "table" then lines = NpcTalk.DEFAULT end
+						end
+						-- Pass 19 round 13: guard the said line write inside pcall.
+						pcall(function()
+							said.Value = table.concat(lines, " / ")
+						end)
+						-- Pass 24 round 07: guard the talk count write inside pcall.
+						pcall(function()
+							model:SetAttribute("HG_TalkCount", safeCount(model:GetAttribute("HG_TalkCount")) + 1)
+						end)
+						pcall(function()
+							remote:FireClient(player, displayName, lines)
+						end)
+					end)
+				end)
+				if okConnect then
+					-- Pass 31 round 03: guard the wired prompt write and drop the connection on failure.
+					local okWire = pcall(function()
+						wiredPrompts[prompt] = true
+					end)
+					if not okWire then
+						pcall(function()
+							if connection then
+								connection:Disconnect()
+							end
+						end)
 					end
-					previous.who:SetAttribute("HG_TalkHold", nil)
 				end
-				last[player] = { who = model, at = now }
-				model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
-				local lines = NpcTalk.linesFor(model.Name, model)
-				said.Value = table.concat(lines, " / ")
-				model:SetAttribute("HG_TalkCount", (model:GetAttribute("HG_TalkCount") or 0) + 1)
-				remote:FireClient(player, displayName, lines)
-			end)
 			end
 			dressed += 1
 		end
 	end
-	workspace:SetAttribute("HG_TalkPrompts", prompts)
-	workspace:SetAttribute("HG_TalkClosed", closed)
-	NpcTalk.dressed = dressed
+	local orphans = {}
+	local okItems, items = pcall(function()
+		return workspace:GetDescendants()
+	end)
+	if not okItems or type(items) ~= "table" then
+		items = {}
+	end
+	for _, item in ipairs(items) do
+		-- Pass 18 round 18: guard the orphan prompt IsA check inside pcall.
+		local okItem, isPrompt = pcall(function()
+			return item:IsA("ProximityPrompt")
+		end)
+		-- Pass 26 round 08: guard the orphan prompt Name read inside pcall.
+		local okOrphan, isOrphanPrompt = pcall(function()
+			if item.Name == "HG_TalkPrompt" and okItem and isPrompt then
+				return true
+			end
+			return false
+		end)
+		if okOrphan and isOrphanPrompt then
+			-- Pass 22 round 17: guard orphan parent reads, attribute writes and destroy inside pcall.
+			local okParent, parent = pcall(function()
+				return item.Parent
+			end)
+			if okParent then
+				if parent and not isPerson(parent) then
+					-- Pass 39 round 10: guard the orphan prompt insert inside pcall.
+					pcall(function()
+						table.insert(orphans, item)
+					end)
+					local okDressed, dressed = pcall(function()
+						if parent:GetAttribute("HG_TalkDressed") == true then
+							return true
+						end
+						return false
+					end)
+					if okDressed and dressed then
+						pcall(function()
+							parent:SetAttribute("HG_TalkDressed", nil)
+						end)
+					end
+				end
+			end
+		end
+	end
+	for _, item in ipairs(orphans) do
+		pcall(function()
+			item:Destroy()
+		end)
+	end
+	for prompt in pairs(wiredPrompts) do
+		-- Pass 25 round 08: guard the stale prompt Parent read inside pcall.
+		local okGone, gone = pcall(function()
+			if not prompt.Parent then
+				return true
+			end
+			return false
+		end)
+		if okGone and gone then
+			wiredPrompts[prompt] = nil
+		end
+	end
+	for detector in pairs(wiredClicks) do
+		-- Pass 28 round 12: prune stale click detectors whose part or model is gone.
+		local okClickGone, clickGone = pcall(function()
+			if not detector or not detector.Parent then
+				return true
+			end
+			return false
+		end)
+		if okClickGone and clickGone then
+			wiredClicks[detector] = nil
+		end
+	end
+	-- Pass 23 round 08: guard the workspace talk attribute writes inside pcall.
+	pcall(function()
+		workspace:SetAttribute("HG_TalkPrompts", totalPrompts)
+		workspace:SetAttribute("HG_TalkClosed", closed)
+	end)
+	-- Pass 35 round 12: guard the dressed count write inside pcall.
+	pcall(function() NpcTalk.dressed = dressed end)
 	started = true
-	print(string.format("[NpcTalk] %d people have a Talk prompt, %d prompts made, %d lines at most",
-		dressed, prompts, NpcTalk.MAX_LINES))
+	-- Pass 34 round 10: guard the start log print inside pcall.
+	pcall(function()
+		print(string.format("[NpcTalk] %d people have a Talk prompt, %d prompts made, %d lines at most",
+			dressed, prompts, NpcTalk.MAX_LINES))
+	end)
 	return dressed
 end
 

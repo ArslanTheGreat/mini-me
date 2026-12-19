@@ -1,0 +1,10 @@
+{
+ "pass": 39,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "761efb719",
+ "test": "scripts/test/test_movement_pass39_round12.py",
+ "fix": {
+  "FootIK.step": "FootIK.step keeps only Instance entries in the raycast filter list."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "e0f6a9c9",
+ "test": "scripts/test/test_world_pass11_round13.py",
+ "fix": {
+  "GearPanel requires string girl id": "Changed the filter to require type(girl.id) == \"string\" and girl.id ~= \"\" before the existing name and finite stat checks."
+ }
+}

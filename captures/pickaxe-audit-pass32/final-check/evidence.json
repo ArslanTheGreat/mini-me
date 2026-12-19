@@ -1,0 +1,17 @@
+{
+  "pass": 32,
+  "status": "TEST ONLY",
+  "rounds": 20,
+  "play_frames": 0,
+  "play_claim": false,
+  "focused_pass32_tests": "Ran 20 tests in 0.007s OK",
+  "focused_pickaxe_suite": "Ran 1004 tests in 0.591s FAILED (failures=6, skipped=211)",
+  "focused_failures_note": "pre-existing pass335 rounds 7-11 failures and pass8 round11 camShake pin on main, not pass 32",
+  "full_suite": "Ran 5265 tests in 106.292s FAILED (failures=151, errors=1, skipped=1584)",
+  "full_suite_note": "outside-lane failures; no pass 32 failure; no count mirror written because the suite is not green",
+  "queue_check": "queues: 4, all with DONE, NOW and NEXT, none idle; QUEUE OK",
+  "proof_ledger": "PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2237 rows",
+  "baseline": "BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md",
+  "map_copies_identical": true,
+  "round_commit": "4cd5d37d"
+}

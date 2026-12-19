@@ -1,0 +1,10 @@
+{
+ "pass": 21,
+ "round": 17,
+ "kind": "TEST ONLY",
+ "commit": "cca737b10",
+ "test": "scripts/test/test_world_pass21_round17.py",
+ "fix": {
+  "ToyPalette.has Looped any words into string.find, so a non-string word in the list errored the name test.": "ToyPalette.has Skips a non-string word before string.find."
+ }
+}

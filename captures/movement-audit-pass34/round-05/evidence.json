@@ -1,0 +1,10 @@
+{
+ "pass": 34,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "58c86248",
+ "test": "scripts/test/test_movement_pass34_round05.py",
+ "fix": {
+  "StancePoseRunner.applyPose": "StancePoseRunner.applyPose sanitizes a corrupted live HipHeight."
+ }
+}

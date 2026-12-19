@@ -1,0 +1,10 @@
+{
+ "pass": 21,
+ "round": 3,
+ "kind": "TEST ONLY",
+ "commit": "cca737b10",
+ "test": "scripts/test/test_world_pass21_round03.py",
+ "fix": {
+  "Clutter.stump Multiplied cf with no guard, so a non-CFrame errored the stump build.": "Clutter.stump Returns unless cf is a CFrame."
+ }
+}

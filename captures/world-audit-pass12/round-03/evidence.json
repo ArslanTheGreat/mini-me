@@ -1,0 +1,10 @@
+{
+ "pass": 12,
+ "round": 3,
+ "kind": "TEST ONLY",
+ "commit": "85030c26",
+ "test": "scripts/test/test_world_pass12_round03.py",
+ "fix": {
+  "UltimateBar guards payload seconds type": "clear rawSeconds to nil unless it is a number or string before tonumber, in BETA and the map copy."
+ }
+}

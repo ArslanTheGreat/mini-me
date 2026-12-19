@@ -6,8 +6,17 @@
 
 local MineMap = {}
 
+local FLOOR_RAY = RaycastParams.new()
+FLOOR_RAY.RespectCanCollide = true
+FLOOR_RAY.IgnoreWater = true
+
 local function floorAt(x, z, fromY)
-	local hit = workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -(fromY + 200), 0))
+	if type(x) ~= "number" or type(z) ~= "number" or type(fromY) ~= "number"
+		or x ~= x or z ~= z or fromY ~= fromY
+		or math.abs(x) == math.huge or math.abs(z) == math.huge or math.abs(fromY) == math.huge then
+		return nil
+	end
+	local hit = workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -(fromY + 200), 0), FLOOR_RAY)
 	return hit and hit.Position.Y or nil
 end
 
@@ -84,7 +93,10 @@ function MineMap.start()
 
 	-- 3. can a player walk from the mouth to the deep tier? look for a stair, ramp or ladder between
 	local mouth = Vector3.new(4000, 12, 745)
-	local deep = Vector3.new(sx, sy, sz)
+	local deepText = "unknown (no seam cores)"
+	if #seams > 0 then
+		deepText = string.format("(%.0f, %.0f, %.0f), drop %.0f studs", sx, sy, sz, mouth.Y - sy)
+	end
 	local links = {}
 	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("BasePart") and d.Position.Y < 2 and d.Position.Y > -118 then
@@ -96,8 +108,8 @@ function MineMap.start()
 			end
 		end
 	end
-	print(string.format("[Mine] mouth at (%.0f, %.0f, %.0f), deep tier at (%.0f, %.0f, %.0f), drop %.0f studs",
-		mouth.X, mouth.Y, mouth.Z, deep.X, deep.Y, deep.Z, mouth.Y - deep.Y))
+	print(string.format("[Mine] mouth at (%.0f, %.0f, %.0f), deep tier %s",
+		mouth.X, mouth.Y, mouth.Z, deepText))
 	print(string.format("[Mine] stair, ramp or lift parts between the mouth and the deep tier: %d", #links))
 	if #links == 0 then
 		print("[Mine] REACHABILITY: no walking link found. The deep tier is a real floor but a player cannot walk to it from the mouth.")

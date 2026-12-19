@@ -1,0 +1,23 @@
+{
+  "pass": 51,
+  "round": 8,
+  "status": "TEST ONLY",
+  "title": "Mining.pick skips malformed weight entries",
+  "fault": "Mining.pick added every ipairs(weights) entry raw into the total and running sums, so a non-number or non-finite weight errored the weighted pick.",
+  "fix": "Mining.pick now adds only finite number weights in both the total and running loops.",
+  "new_vs_earlier": "Fresh pass 51 guard; pass 48 rounds 3 and 4 guarded non-table or empty weight lists, but malformed entries inside a table were still added raw.",
+  "pass_note": "Pass 51 was claimed as free on newest main d03493f6b after pass 50 closed at 8e3cce97e; no pass was overwritten.",
+  "proof_dir": "captures/pickaxe-audit-pass51/round-08",
+  "test": "scripts/test/test_pickaxe_pass51_round08.py",
+  "source": "projects/hidden-gems-beta/src/shared/Mining.luau",
+  "map_copy": "projects/hidden-gems/shared/Mining.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass51_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1365 tests in 0.915s OK (skipped=211)",
+  "stale_pins": "Ran 29 tests in 0.044s OK",
+  "commit": "de4b9fdb2",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

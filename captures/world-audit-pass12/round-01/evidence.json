@@ -1,0 +1,10 @@
+{
+ "pass": 12,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "0f31f0d4",
+ "test": "scripts/test/test_world_pass12_round01.py",
+ "fix": {
+  "WalletLogic.held sanitizes raw wallet values": "held() now reads raw and accepts only a finite positive number before math.floor, in BETA and the map copy."
+ }
+}

@@ -1,0 +1,17 @@
+=== focused pass 36 ===
+----------------------------------------------------------------------
+Ran 40 tests in 1.809s
+
+OK
+=== movement pass suite ===
+----------------------------------------------------------------------
+Ran 912 tests in 25.377s
+
+OK (skipped=141)
+=== baseline ===
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+=== queue ===
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+=== proof ledger ===
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2626 rows

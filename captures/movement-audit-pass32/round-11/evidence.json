@@ -1,0 +1,10 @@
+{
+ "pass": 32,
+ "round": 11,
+ "kind": "TEST ONLY",
+ "commit": "b66be9c7",
+ "test": "scripts/test/test_movement_pass32_round11.py",
+ "fix": {
+  "Parkour.step": "Parkour.step sanitizes every cooldown value before the decrement loop."
+ }
+}

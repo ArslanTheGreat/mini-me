@@ -1,0 +1,19 @@
+PICKAXE AUDIT PASS 40 ROUND 14
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass41_round14.py
+COMMIT: adb24dd4
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass41_round*.py'  # draft before fix
+Ran 20 tests in 0.010s
+FAILED (failures=20) exit 1 (expected fail on pre-fix source)
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass41_round*.py'  # fresh replacement check on merged source
+Ran 20 tests in 0.008s
+FAILED (failures=10) exit 1 (expected fail on the 10 fresh faults)
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass41_round*.py'  # after final fix
+Ran 20 tests in 0.007s
+OK exit 0
+
+$ cmp BETA and map copies
+identical

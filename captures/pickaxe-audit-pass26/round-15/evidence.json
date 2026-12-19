@@ -1,0 +1,19 @@
+{
+  "pass": 26,
+  "round": 15,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife.swingGap resets a non-finite BETA_Pick",
+  "fault": "Fault: MineLife.swingGap passed a NaN or infinite BETA_Pick into math.clamp and picked the wrong gap.",
+  "fix": "swingGap resets a non-number, NaN or infinite pick to 1 before the gap index.",
+  "new_vs_earlier_passes": "Pass 4 round 5 read Tier before BETA_Pick; a non-finite BETA_Pick fallback was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass26_round15.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass26_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 884 tests ... FAILED (failures=2, skipped=223); the 2 failures are pre-existing pass23_round16/17 PhysicalMining guard-order pins, not pass 26",
+  "commit": "600eea1b",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

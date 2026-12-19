@@ -1,7 +1,7 @@
 --!nonstrict
 -- StarterPlayerScripts/BetaClient/PickaxeCarry
 -- Pickaxe feel pass 1: the pickaxe rests on the right shoulder unless the player is hitting something.
--- R6 only, joint C0 only. Never writes the shoulder joint transform, never uses R15, never writes Handle.CFrame.
+-- R6 only, joint C0 only. Right Shoulder.C0 only for the arm; never writes Right Shoulder.Transform, never uses R15, never writes Handle.CFrame.
 -- The carry pose blends on top of the swing's HGGrip C0 write; the swing keeps its contract:
 -- one hit per click, three-swing pattern, contact frame 7 (7/30 s), 30 fps, 20 frames.
 
@@ -13,7 +13,7 @@ local player = Players.LocalPlayer
 local PickaxeCarry = {}
 
 PickaxeCarry.RENDER_NAME = "HG_PickaxeCarry"
-PickaxeCarry.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 11
+PickaxeCarry.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 13
 PickaxeCarry.BLEND_SECONDS = 0.2
 PickaxeCarry.OFF_BLEND_SECONDS = 0.12
 PickaxeCarry.RETURN_BLEND_SECONDS = 0.24
@@ -47,7 +47,77 @@ PickaxeCarry.COMBO_ACTIVE = "active"
 PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
 PickaxeCarry.CARRY_OFFSET = Vector3.new(0.35, 0.75, 0.65)
 PickaxeCarry.CARRY_HEAD_DIR = Vector3.new(0.25, 0.86, 0.44).Unit
+-- Real shoulder rest: the right arm points forward at shoulder height, the hand holds the grip
+-- in front of the right shoulder, the shaft lies on the right shoulder top, and the head sits
+-- just above and behind the shoulder. The shaft stays right of the head (x > 1) so it never
+-- crosses the head or the left side of the torso.
+PickaxeCarry.SHOULDER_GRIP = Vector3.new(1.42, 0.32, -0.58)
+PickaxeCarry.SHOULDER_HEAD_DIR = Vector3.new(0.08, 0.62, 0.78).Unit
+PickaxeCarry.SHOULDER_PIVOT = Vector3.new(1, 0.5, 0)
+PickaxeCarry.SHOULDER_ARM_LENGTH = 0.78
+-- Pickaxe feel pass 72: shoulder rest angles tip the head slightly out and roll the pick face outward.
+PickaxeCarry.REST_TILT_DEG = 6
+PickaxeCarry.REST_YAW_DEG = -4
+PickaxeCarry.REST_ROLL_DEG = -8
+PickaxeCarry.CARRY_SIDE_CAP = 0.12
+PickaxeCarry.CARRY_BACK_CAP = 0.12
 PickaxeCarry.FEEL_PASS = 8
+PickaxeCarry.FEEL_PASS_54 = 54
+PickaxeCarry.IDLE_REST_ROLL = 0.010
+PickaxeCarry.IDLE_REST_RATE = 0.9
+PickaxeCarry.WALK_REST_SWAY = 0.014
+PickaxeCarry.RUN_REST_BOB = 0.020
+PickaxeCarry.AIR_REST_ROLL = 0.018
+PickaxeCarry.LAND_REST_ROLL = 0.014
+PickaxeCarry.FEEL_PASS_55 = 55
+PickaxeCarry.IDLE_REST_NOD = 0.008
+PickaxeCarry.IDLE_REST_NOD_RATE = 1.3
+PickaxeCarry.WALK_REST_TIP = 0.010
+PickaxeCarry.RUN_REST_SWAY = 0.022
+PickaxeCarry.AIR_REST_LIFT = 0.024
+PickaxeCarry.LAND_REST_DIP = 0.012
+PickaxeCarry.FEEL_PASS_56 = 56
+PickaxeCarry.IDLE_REST_TWIST = 0.006
+PickaxeCarry.IDLE_REST_TWIST_RATE = 0.55
+PickaxeCarry.WALK_REST_LAG = 0.012
+PickaxeCarry.RUN_REST_LEAN = 0.018
+PickaxeCarry.AIR_REST_DRIFT = 0.020
+PickaxeCarry.LAND_REST_REBOUND = 0.010
+PickaxeCarry.FEEL_PASS_57 = 57
+PickaxeCarry.IDLE_REST_SWAY = 0.004
+PickaxeCarry.IDLE_REST_SWAY_RATE = 0.37
+PickaxeCarry.WALK_REST_ROLL = 0.012
+PickaxeCarry.RUN_REST_CUSHION = 0.014
+PickaxeCarry.AIR_REST_PITCH = 0.014
+PickaxeCarry.LAND_REST_SETTLE = 0.010
+PickaxeCarry.FEEL_PASS_58 = 58
+PickaxeCarry.IDLE_REST_BREATHE = 0.007
+PickaxeCarry.IDLE_REST_BREATHE_RATE = 0.72
+PickaxeCarry.WALK_REST_DIP = 0.008
+PickaxeCarry.RUN_REST_TIP = 0.012
+PickaxeCarry.AIR_REST_TUCK = 0.016
+PickaxeCarry.LAND_REST_TIP = 0.008
+PickaxeCarry.FEEL_PASS_59 = 59
+PickaxeCarry.IDLE_REST_DRIFT = 0.005
+PickaxeCarry.IDLE_REST_DRIFT_RATE = 0.28
+PickaxeCarry.WALK_REST_LIFT = 0.006
+PickaxeCarry.RUN_REST_ROLL = 0.012
+PickaxeCarry.AIR_REST_TIP = 0.012
+PickaxeCarry.LAND_REST_BACK = 0.007
+PickaxeCarry.FEEL_PASS_60 = 60
+PickaxeCarry.IDLE_REST_PULSE = 0.004
+PickaxeCarry.IDLE_REST_PULSE_RATE = 0.46
+PickaxeCarry.WALK_REST_PUSH = 0.005
+PickaxeCarry.RUN_REST_LIFT = 0.008
+PickaxeCarry.AIR_REST_SIDE = 0.014
+PickaxeCarry.LAND_REST_HEAD = 0.006
+PickaxeCarry.FEEL_PASS_61 = 61
+PickaxeCarry.IDLE_REST_TILT = 0.006
+PickaxeCarry.IDLE_REST_TILT_RATE = 0.33
+PickaxeCarry.WALK_REST_BEND = 0.007
+PickaxeCarry.RUN_REST_NOD = 0.007
+PickaxeCarry.AIR_REST_BACK = 0.010
+PickaxeCarry.LAND_REST_SIDE = 0.008
 PickaxeCarry.IDLE_BREATH = 0.012
 PickaxeCarry.IDLE_RATE = 1.8
 PickaxeCarry.WALK_SPEED = 2
@@ -216,21 +286,41 @@ function PickaxeCarry.isSwinging(character): boolean
 	if not character then
 		return false
 	end
+	-- Pass 26 round 19: a non-Instance character must not be indexed for its attributes.
+	if typeof(character) ~= "Instance" then
+		return false
+	end
 	if character:GetAttribute("HG_SwingDone") == true then
 		return false
+	end
+	-- Pass 51 round 06: a non-string SWING_FRAME_ATTR must not reach GetAttribute.
+	if type(PickaxeCarry.SWING_FRAME_ATTR) ~= "string" then
+		PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
 	end
 	local frame = character:GetAttribute(PickaxeCarry.SWING_FRAME_ATTR)
 	if type(frame) == "number" and frame == frame and frame >= 0 and frame ~= math.huge and frame ~= -math.huge then
 		return true
 	end
+	-- Pass 51 round 07: a non-string COMBO_PHASE_ATTR must not reach GetAttribute.
+	if type(PickaxeCarry.COMBO_PHASE_ATTR) ~= "string" then
+		PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
+	end
 	return character:GetAttribute(PickaxeCarry.COMBO_PHASE_ATTR) == PickaxeCarry.COMBO_ACTIVE
 end
 
 function PickaxeCarry.targetFor(tool, character): number
+	-- Pass 29 round 20: a non-Instance tool or character must not be read for its parent or class.
+	if typeof(tool) ~= "Instance" or typeof(character) ~= "Instance" then
+		return 0
+	end
 	if not tool or not character or not character.Parent then
 		return 0
 	end
 	if not tool:IsA("Tool") then
+		return 0
+	end
+	-- Pass 27 round 08: a non-pickaxe Tool must not attach the shoulder carry.
+	if tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return 0
 	end
 	if tool.Enabled == false then
@@ -240,6 +330,10 @@ function PickaxeCarry.targetFor(tool, character): number
 		return 0
 	end
 	local handle = tool:FindFirstChild("Handle")
+	-- Pass 56 round 09: a non-Instance Handle child must not call :IsA.
+	if handle ~= nil and typeof(handle) ~= "Instance" then
+		handle = nil
+	end
 	if not handle or not handle:IsA("BasePart") then
 		return 0
 	end
@@ -255,6 +349,10 @@ function PickaxeCarry.targetFor(tool, character): number
 		return 0
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
+	-- Pass 56 round 10: a non-Instance Humanoid child must not be read for health.
+	if hum ~= nil and typeof(hum) ~= "Instance" then
+		hum = nil
+	end
 	if not hum then
 		return 0
 	end
@@ -278,6 +376,7 @@ function PickaxeCarry.targetFor(tool, character): number
 end
 
 local state = nil
+local carryC1 = nil
 
 local function restore(st)
 	if st and st.joint and st.restC0 then
@@ -285,16 +384,30 @@ local function restore(st)
 			st.joint.C0 = st.restC0
 		end)
 	end
+	if st and st.shoulder and finiteCFrame(st.shoulderBaseC0) then
+		pcall(function()
+			st.shoulder.C0 = st.shoulderBaseC0
+		end)
+	end
 end
 
 function PickaxeCarry.rhythmFor(stage): number
+	-- Pass 29 round 14: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
 	local rows = PickaxeCarry.RHYTHM_RELEASE
-	local value = if type(rows) == "table" and rows[n] ~= nil then tonumber(rows[n]) else 1.0
+	-- Pass 35 round 12: a non-number, non-string RHYTHM_RELEASE entry must not be passed to tonumber.
+	local raw = if type(rows) == "table" then rows[n] else nil
+	if type(raw) ~= "number" and type(raw) ~= "string" then
+		raw = nil
+	end
+	local value = if raw ~= nil then tonumber(raw) else 1.0
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 1.0
 	end
@@ -302,11 +415,19 @@ function PickaxeCarry.rhythmFor(stage): number
 end
 
 function PickaxeCarry.returnRhythmFor(stage): number
+	-- Pass 30 round 17: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 24 round 18: a non-table RHYTHM_RETURN must not error the stage lookup.
+	if type(PickaxeCarry.RHYTHM_RETURN) ~= "table" then
+		PickaxeCarry.RHYTHM_RETURN = {}
+	end
 	local value = PickaxeCarry.RHYTHM_RETURN[n]
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 1.0
@@ -315,11 +436,19 @@ function PickaxeCarry.returnRhythmFor(stage): number
 end
 
 function PickaxeCarry.returnHoldFor(stage): number
+	-- Pass 30 round 18: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 25 round 8: a non-table RETURN_HOLD_STAGE must not error the stage lookup.
+	if type(PickaxeCarry.RETURN_HOLD_STAGE) ~= "table" then
+		PickaxeCarry.RETURN_HOLD_STAGE = {}
+	end
 	local value = PickaxeCarry.RETURN_HOLD_STAGE[n]
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 0.04
@@ -328,11 +457,19 @@ function PickaxeCarry.returnHoldFor(stage): number
 end
 
 function PickaxeCarry.releaseUrgencyFor(stage): number
+	-- Pass 31 round 14: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 25 round 10: a non-table RELEASE_URGENCY must not error the stage lookup.
+	if type(PickaxeCarry.RELEASE_URGENCY) ~= "table" then
+		PickaxeCarry.RELEASE_URGENCY = {}
+	end
 	local value = PickaxeCarry.RELEASE_URGENCY[n]
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 1.0
@@ -341,11 +478,19 @@ function PickaxeCarry.releaseUrgencyFor(stage): number
 end
 
 function PickaxeCarry.returnBlendFor(stage): number
+	-- Pass 31 round 15: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 27 round 01: a non-table RETURN_BLEND_STAGE must not error the stage lookup.
+	if type(PickaxeCarry.RETURN_BLEND_STAGE) ~= "table" then
+		PickaxeCarry.RETURN_BLEND_STAGE = {}
+	end
 	local value = PickaxeCarry.RETURN_BLEND_STAGE[n]
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 1.0
@@ -354,11 +499,19 @@ function PickaxeCarry.returnBlendFor(stage): number
 end
 
 function PickaxeCarry.dropBlendFor(stage): number
+	-- Pass 31 round 16: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 27 round 02: a non-table DROP_BLEND_STAGE must not error the stage lookup.
+	if type(PickaxeCarry.DROP_BLEND_STAGE) ~= "table" then
+		PickaxeCarry.DROP_BLEND_STAGE = {}
+	end
 	local value = PickaxeCarry.DROP_BLEND_STAGE[n]
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 1.0
@@ -367,11 +520,19 @@ function PickaxeCarry.dropBlendFor(stage): number
 end
 
 function PickaxeCarry.dropDepthFor(stage): number
+	-- Pass 33 round 17: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 27 round 03: a non-table DROP_DEPTH_STAGE must not error the stage lookup.
+	if type(PickaxeCarry.DROP_DEPTH_STAGE) ~= "table" then
+		PickaxeCarry.DROP_DEPTH_STAGE = {}
+	end
 	local value = PickaxeCarry.DROP_DEPTH_STAGE[n]
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 1.0
@@ -380,11 +541,19 @@ function PickaxeCarry.dropDepthFor(stage): number
 end
 
 function PickaxeCarry.dropReturnFor(stage): number
+	-- Pass 35 round 1: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 27 round 04: a non-table DROP_RETURN_STAGE must not error the stage lookup.
+	if type(PickaxeCarry.DROP_RETURN_STAGE) ~= "table" then
+		PickaxeCarry.DROP_RETURN_STAGE = {}
+	end
 	local value = PickaxeCarry.DROP_RETURN_STAGE[n]
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 1.0
@@ -393,11 +562,19 @@ function PickaxeCarry.dropReturnFor(stage): number
 end
 
 function PickaxeCarry.swingDropFor(stage): number
+	-- Pass 35 round 2: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 25 round 9: a non-table SWING_DROP must not error the stage lookup.
+	if type(PickaxeCarry.SWING_DROP) ~= "table" then
+		PickaxeCarry.SWING_DROP = {}
+	end
 	local value = PickaxeCarry.SWING_DROP[n]
 	if not isFiniteNumber(value) or value < 0 then
 		value = 0
@@ -406,11 +583,19 @@ function PickaxeCarry.swingDropFor(stage): number
 end
 
 function PickaxeCarry.swingLeanFor(stage): number
+	-- Pass 35 round 3: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 27 round 05: a non-table STAGE_LEAN must not error the stage lookup.
+	if type(PickaxeCarry.STAGE_LEAN) ~= "table" then
+		PickaxeCarry.STAGE_LEAN = {}
+	end
 	local value = PickaxeCarry.STAGE_LEAN[n]
 	if not isFiniteNumber(value) then
 		value = 0
@@ -419,11 +604,19 @@ function PickaxeCarry.swingLeanFor(stage): number
 end
 
 function PickaxeCarry.leanBlendFor(stage): number
+	-- Pass 35 round 4: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 27 round 06: a non-table LEAN_BLEND_STAGE must not error the stage lookup.
+	if type(PickaxeCarry.LEAN_BLEND_STAGE) ~= "table" then
+		PickaxeCarry.LEAN_BLEND_STAGE = {}
+	end
 	local value = PickaxeCarry.LEAN_BLEND_STAGE[n]
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 1.0
@@ -432,11 +625,19 @@ function PickaxeCarry.leanBlendFor(stage): number
 end
 
 function PickaxeCarry.leanDepthFor(stage): number
+	-- Pass 35 round 5: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 27 round 16: a non-table LEAN_DEPTH_STAGE must not error the stage lookup.
+	if type(PickaxeCarry.LEAN_DEPTH_STAGE) ~= "table" then
+		PickaxeCarry.LEAN_DEPTH_STAGE = {}
+	end
 	local value = PickaxeCarry.LEAN_DEPTH_STAGE[n]
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 1.0
@@ -445,11 +646,19 @@ function PickaxeCarry.leanDepthFor(stage): number
 end
 
 function PickaxeCarry.leanReturnFor(stage): number
+	-- Pass 35 round 6: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 27 round 18: a non-table LEAN_RETURN_STAGE must not error the stage lookup.
+	if type(PickaxeCarry.LEAN_RETURN_STAGE) ~= "table" then
+		PickaxeCarry.LEAN_RETURN_STAGE = {}
+	end
 	local value = PickaxeCarry.LEAN_RETURN_STAGE[n]
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 1.0
@@ -458,10 +667,18 @@ function PickaxeCarry.leanReturnFor(stage): number
 end
 
 function PickaxeCarry.swingLiftFor(stage): number
+	-- Pass 35 round 7: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
 	end	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 27 round 19: a non-table STAGE_LIFT must not error the stage lookup.
+	if type(PickaxeCarry.STAGE_LIFT) ~= "table" then
+		PickaxeCarry.STAGE_LIFT = {}
+	end
 	local value = PickaxeCarry.STAGE_LIFT[n]
 	if not isFiniteNumber(value) then
 		value = 0
@@ -470,11 +687,19 @@ function PickaxeCarry.swingLiftFor(stage): number
 end
 
 function PickaxeCarry.swingLiftBlendFor(stage): number
+	-- Pass 35 round 8: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 27 round 07: a non-table SWING_LIFT_STAGE must not error the stage lookup.
+	if type(PickaxeCarry.SWING_LIFT_STAGE) ~= "table" then
+		PickaxeCarry.SWING_LIFT_STAGE = {}
+	end
 	local value = PickaxeCarry.SWING_LIFT_STAGE[n]
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 1.0
@@ -483,11 +708,19 @@ function PickaxeCarry.swingLiftBlendFor(stage): number
 end
 
 function PickaxeCarry.liftDepthFor(stage): number
+	-- Pass 35 round 9: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 27 round 20: a non-table LIFT_DEPTH_STAGE must not error the stage lookup.
+	if type(PickaxeCarry.LIFT_DEPTH_STAGE) ~= "table" then
+		PickaxeCarry.LIFT_DEPTH_STAGE = {}
+	end
 	local value = PickaxeCarry.LIFT_DEPTH_STAGE[n]
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 1.0
@@ -496,11 +729,19 @@ function PickaxeCarry.liftDepthFor(stage): number
 end
 
 function PickaxeCarry.liftReturnFor(stage): number
+	-- Pass 35 round 10: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 27 round 17: a non-table LIFT_RETURN_STAGE must not error the stage lookup.
+	if type(PickaxeCarry.LIFT_RETURN_STAGE) ~= "table" then
+		PickaxeCarry.LIFT_RETURN_STAGE = {}
+	end
 	local value = PickaxeCarry.LIFT_RETURN_STAGE[n]
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 1.0
@@ -509,6 +750,10 @@ function PickaxeCarry.liftReturnFor(stage): number
 end
 
 function PickaxeCarry.easeWeight(weight): number
+	-- Pass 29 round 15: a non-number, non-string weight must not be passed to tonumber.
+	if type(weight) ~= "number" and type(weight) ~= "string" then
+		weight = 0
+	end
 	local w = tonumber(weight) or 0
 	if not isFiniteNumber(w) then
 		w = 0
@@ -519,9 +764,17 @@ end
 
 function PickaxeCarry.idleLift(clock: number): number
 	local t = if isFiniteNumber(clock) then clock else 0
+	-- Pass 32 round 13: a non-number, non-string IDLE_BREATH must not be passed to tonumber.
+	if type(PickaxeCarry.IDLE_BREATH) ~= "number" and type(PickaxeCarry.IDLE_BREATH) ~= "string" then
+		PickaxeCarry.IDLE_BREATH = nil
+	end
 	local amp = tonumber(PickaxeCarry.IDLE_BREATH) or 0.012
 	if not isFiniteNumber(amp) then
 		amp = 0.012
+	end
+	-- Pass 35 round 11: a non-number, non-string IDLE_RATE must not be passed to tonumber.
+	if type(PickaxeCarry.IDLE_RATE) ~= "number" and type(PickaxeCarry.IDLE_RATE) ~= "string" then
+		PickaxeCarry.IDLE_RATE = nil
 	end
 	local rate = tonumber(PickaxeCarry.IDLE_RATE) or 1.8
 	if not isFiniteNumber(rate) then
@@ -551,6 +804,10 @@ local function motionNow(st, step)
 		local dx = pos.X - st.lastTorsoPos.X
 		local dz = pos.Z - st.lastTorsoPos.Z
 		local dy = pos.Y - st.lastTorsoPos.Y
+		-- Pass 38 round 01: a non-number, non-string TELEPORT_DIST must not be passed to tonumber.
+		if type(PickaxeCarry.TELEPORT_DIST) ~= "number" and type(PickaxeCarry.TELEPORT_DIST) ~= "string" then
+			PickaxeCarry.TELEPORT_DIST = nil
+		end
 		local teleportDist = tonumber(PickaxeCarry.TELEPORT_DIST) or 60
 		if not isFiniteNumber(teleportDist) or teleportDist <= 0 then
 			teleportDist = 60
@@ -572,6 +829,10 @@ local function motionNow(st, step)
 		local torsoCF = if torso and finiteCFrame(torso.CFrame) then torso.CFrame else nil
 		local look = if torsoCF then torsoCF.LookVector else nil
 		if look and finiteVector3(look) then
+			-- Pass 38 round 01: a non-number, non-string TURN_SNAP_DEG must not be passed to tonumber.
+			if type(PickaxeCarry.TURN_SNAP_DEG) ~= "number" and type(PickaxeCarry.TURN_SNAP_DEG) ~= "string" then
+				PickaxeCarry.TURN_SNAP_DEG = nil
+			end
 			local turnSnap = tonumber(PickaxeCarry.TURN_SNAP_DEG) or 70
 			if not isFiniteNumber(turnSnap) or turnSnap <= 0 then
 				turnSnap = 70
@@ -636,9 +897,17 @@ local function motionNow(st, step)
 		st.wasAir = false
 		landed = true
 	end
+	-- Pass 36 round 09: a non-number, non-string LAND_RECOVER must not be passed to tonumber.
+	if type(PickaxeCarry.LAND_RECOVER) ~= "number" and type(PickaxeCarry.LAND_RECOVER) ~= "string" then
+		PickaxeCarry.LAND_RECOVER = nil
+	end
 	local landRecover = tonumber(PickaxeCarry.LAND_RECOVER) or 0.22
 	if not isFiniteNumber(landRecover) or landRecover <= 0 then
 		landRecover = 0.22
+	end
+	-- Pass 36 round 09: a non-number, non-string LAND_HOLD must not be passed to tonumber.
+	if type(PickaxeCarry.LAND_HOLD) ~= "number" and type(PickaxeCarry.LAND_HOLD) ~= "string" then
+		PickaxeCarry.LAND_HOLD = nil
 	end
 	local landHold = tonumber(PickaxeCarry.LAND_HOLD) or 0.06
 	if not isFiniteNumber(landHold) or landHold < 0 then
@@ -647,9 +916,17 @@ local function motionNow(st, step)
 	if landed then
 		st.land = 1
 		st.landHold = 0
+		-- Pass 36 round 09: a non-number, non-string LAND_FALL_MAX must not be passed to tonumber.
+		if type(PickaxeCarry.LAND_FALL_MAX) ~= "number" and type(PickaxeCarry.LAND_FALL_MAX) ~= "string" then
+			PickaxeCarry.LAND_FALL_MAX = nil
+		end
 		local fallMax = tonumber(PickaxeCarry.LAND_FALL_MAX) or 22
 		if not isFiniteNumber(fallMax) or fallMax <= 0 then
 			fallMax = 22
+		end
+		-- Pass 36 round 09: a non-number, non-string LAND_FALL_BOOST must not be passed to tonumber.
+		if type(PickaxeCarry.LAND_FALL_BOOST) ~= "number" and type(PickaxeCarry.LAND_FALL_BOOST) ~= "string" then
+			PickaxeCarry.LAND_FALL_BOOST = nil
 		end
 		local fallBoost = tonumber(PickaxeCarry.LAND_FALL_BOOST) or 0.35
 		if not isFiniteNumber(fallBoost) or fallBoost < 0 then
@@ -672,13 +949,25 @@ local function motionNow(st, step)
 		accel = (speed - st.lastSpeed) / stepClamped
 	end
 	st.lastSpeed = speed
+	-- Pass 36 round 03: a non-number, non-string ACCEL_SPEED must not be passed to tonumber.
+	if type(PickaxeCarry.ACCEL_SPEED) ~= "number" and type(PickaxeCarry.ACCEL_SPEED) ~= "string" then
+		PickaxeCarry.ACCEL_SPEED = nil
+	end
 	local accelAt = tonumber(PickaxeCarry.ACCEL_SPEED) or 24
 	if not isFiniteNumber(accelAt) or accelAt <= 0 then
 		accelAt = 24
 	end
+	-- Pass 36 round 03: a non-number, non-string ACCEL_DEADZONE must not be passed to tonumber.
+	if type(PickaxeCarry.ACCEL_DEADZONE) ~= "number" and type(PickaxeCarry.ACCEL_DEADZONE) ~= "string" then
+		PickaxeCarry.ACCEL_DEADZONE = nil
+	end
 	local accelDead = tonumber(PickaxeCarry.ACCEL_DEADZONE) or 4
 	if not isFiniteNumber(accelDead) or accelDead < 0 then
 		accelDead = 4
+	end
+	-- Pass 36 round 03: a non-number, non-string ACCEL_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.ACCEL_BLEND) ~= "number" and type(PickaxeCarry.ACCEL_BLEND) ~= "string" then
+		PickaxeCarry.ACCEL_BLEND = nil
 	end
 	local accelBlend = tonumber(PickaxeCarry.ACCEL_BLEND) or 0.12
 	if not isFiniteNumber(accelBlend) or accelBlend <= 0 then
@@ -689,7 +978,15 @@ local function motionNow(st, step)
 		accelRaw = math.clamp(accel / accelAt, -1, 1)
 	end
 	st.accel = smoothValue(st.accel, accelRaw, stepClamped, accelBlend)
+	-- Pass 36 round 03: a non-number, non-string WALK_SPEED must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_SPEED) ~= "number" and type(PickaxeCarry.WALK_SPEED) ~= "string" then
+		PickaxeCarry.WALK_SPEED = nil
+	end
 	local walkAt = tonumber(PickaxeCarry.WALK_SPEED) or 2
+	-- Pass 36 round 03: a non-number, non-string SPRINT_SPEED must not be passed to tonumber.
+	if type(PickaxeCarry.SPRINT_SPEED) ~= "number" and type(PickaxeCarry.SPRINT_SPEED) ~= "string" then
+		PickaxeCarry.SPRINT_SPEED = nil
+	end
 	local sprintAt = tonumber(PickaxeCarry.SPRINT_SPEED) or 18
 	if not isFiniteNumber(walkAt) then
 		walkAt = 2
@@ -700,13 +997,25 @@ local function motionNow(st, step)
 	local walkTarget = math.clamp((speed - walkAt) / 4, 0, 1)
 	local runTarget = math.clamp((speed - sprintAt) / 8, 0, 1)
 	local airTarget = if airborne then 1 else 0
+	-- Pass 36 round 03: a non-number, non-string MOTION_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.MOTION_BLEND) ~= "number" and type(PickaxeCarry.MOTION_BLEND) ~= "string" then
+		PickaxeCarry.MOTION_BLEND = nil
+	end
 	local blend = tonumber(PickaxeCarry.MOTION_BLEND) or 0.14
 	if not isFiniteNumber(blend) then
 		blend = 0.14
 	end
+	-- Pass 36 round 03: a non-number, non-string AIR_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.AIR_BLEND) ~= "number" and type(PickaxeCarry.AIR_BLEND) ~= "string" then
+		PickaxeCarry.AIR_BLEND = nil
+	end
 	local airBlend = tonumber(PickaxeCarry.AIR_BLEND) or 0.16
 	if not isFiniteNumber(airBlend) then
 		airBlend = 0.16
+	end
+	-- Pass 36 round 03: a non-number, non-string RUN_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.RUN_BLEND) ~= "number" and type(PickaxeCarry.RUN_BLEND) ~= "string" then
+		PickaxeCarry.RUN_BLEND = nil
 	end
 	local runBlend = tonumber(PickaxeCarry.RUN_BLEND) or 0.20
 	if not isFiniteNumber(runBlend) or runBlend <= 0 then
@@ -718,11 +1027,19 @@ local function motionNow(st, step)
 	local shiftRaw = math.clamp(math.abs(walkTarget - (st.lastWalkTarget or walkTarget)) + math.abs(runTarget - (st.lastRunTarget or runTarget)), 0, 1)
 	st.lastWalkTarget = walkTarget
 	st.lastRunTarget = runTarget
+	-- Pass 38 round 02: a non-number, non-string SHIFT_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.SHIFT_BLEND) ~= "number" and type(PickaxeCarry.SHIFT_BLEND) ~= "string" then
+		PickaxeCarry.SHIFT_BLEND = nil
+	end
 	local shiftBlend = tonumber(PickaxeCarry.SHIFT_BLEND) or 0.09
 	if not isFiniteNumber(shiftBlend) or shiftBlend <= 0 then
 		shiftBlend = 0.09
 	end
 	st.shift = math.max(shiftRaw, smoothValue(st.shift, 0, stepClamped, shiftBlend))
+	-- Pass 38 round 02: a non-number, non-string SETTLE_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.SETTLE_BLEND) ~= "number" and type(PickaxeCarry.SETTLE_BLEND) ~= "string" then
+		PickaxeCarry.SETTLE_BLEND = nil
+	end
 	local settleBlend = tonumber(PickaxeCarry.SETTLE_BLEND) or 0.14
 	if not isFiniteNumber(settleBlend) or settleBlend <= 0 then
 		settleBlend = 0.14
@@ -732,6 +1049,10 @@ local function motionNow(st, step)
 		st.runSettle = 1
 	else
 		st.runSettle = smoothValue(st.runSettle, 0, stepClamped, settleBlend)
+	end
+	-- Pass 38 round 03: a non-number, non-string WALK_PUSH_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_PUSH_BLEND) ~= "number" and type(PickaxeCarry.WALK_PUSH_BLEND) ~= "string" then
+		PickaxeCarry.WALK_PUSH_BLEND = nil
 	end
 	local walkPushBlend = tonumber(PickaxeCarry.WALK_PUSH_BLEND) or 0.10
 	if not isFiniteNumber(walkPushBlend) or walkPushBlend <= 0 then
@@ -744,6 +1065,10 @@ local function motionNow(st, step)
 		st.walkPush = smoothValue(st.walkPush, 0, stepClamped, walkPushBlend)
 	end
 	st.lastWalkOn = walkOn
+	-- Pass 38 round 03: a non-number, non-string WALK_STOP_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_STOP_BLEND) ~= "number" and type(PickaxeCarry.WALK_STOP_BLEND) ~= "string" then
+		PickaxeCarry.WALK_STOP_BLEND = nil
+	end
 	local walkStopBlend = tonumber(PickaxeCarry.WALK_STOP_BLEND) or 0.12
 	if not isFiniteNumber(walkStopBlend) or walkStopBlend <= 0 then
 		walkStopBlend = 0.12
@@ -755,6 +1080,10 @@ local function motionNow(st, step)
 		st.walkStop = smoothValue(st.walkStop, 0, stepClamped, walkStopBlend)
 	end
 	st.lastWalkMag = walkNow
+	-- Pass 38 round 04: a non-number, non-string RUN_PUSH_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.RUN_PUSH_BLEND) ~= "number" and type(PickaxeCarry.RUN_PUSH_BLEND) ~= "string" then
+		PickaxeCarry.RUN_PUSH_BLEND = nil
+	end
 	local runPushBlend = tonumber(PickaxeCarry.RUN_PUSH_BLEND) or 0.09
 	if not isFiniteNumber(runPushBlend) or runPushBlend <= 0 then
 		runPushBlend = 0.09
@@ -766,6 +1095,10 @@ local function motionNow(st, step)
 		st.runPush = smoothValue(st.runPush, 0, stepClamped, runPushBlend)
 	end
 	st.lastRunOn = runOn
+	-- Pass 38 round 04: a non-number, non-string RUN_STOP_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.RUN_STOP_BLEND) ~= "number" and type(PickaxeCarry.RUN_STOP_BLEND) ~= "string" then
+		PickaxeCarry.RUN_STOP_BLEND = nil
+	end
 	local runStopBlend = tonumber(PickaxeCarry.RUN_STOP_BLEND) or 0.12
 	if not isFiniteNumber(runStopBlend) or runStopBlend <= 0 then
 		runStopBlend = 0.12
@@ -778,13 +1111,25 @@ local function motionNow(st, step)
 	end
 	st.lastRunMag = runNow
 	st.air = smoothValue(st.air, airTarget, stepClamped, airBlend)
+	-- Pass 36 round 10: a non-number, non-string STRAFE_SPEED must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_SPEED) ~= "number" and type(PickaxeCarry.STRAFE_SPEED) ~= "string" then
+		PickaxeCarry.STRAFE_SPEED = nil
+	end
 	local strafeAt = tonumber(PickaxeCarry.STRAFE_SPEED) or 3
 	if not isFiniteNumber(strafeAt) or strafeAt <= 0 then
 		strafeAt = 3
 	end
+	-- Pass 36 round 10: a non-number, non-string STRAFE_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_BLEND) ~= "number" and type(PickaxeCarry.STRAFE_BLEND) ~= "string" then
+		PickaxeCarry.STRAFE_BLEND = nil
+	end
 	local strafeBlend = tonumber(PickaxeCarry.STRAFE_BLEND) or 0.12
 	if not isFiniteNumber(strafeBlend) or strafeBlend <= 0 then
 		strafeBlend = 0.12
+	end
+	-- Pass 36 round 10: a non-number, non-string STRAFE_DEADZONE must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_DEADZONE) ~= "number" and type(PickaxeCarry.STRAFE_DEADZONE) ~= "string" then
+		PickaxeCarry.STRAFE_DEADZONE = nil
 	end
 	local strafeDead = tonumber(PickaxeCarry.STRAFE_DEADZONE) or 0.6
 	if not isFiniteNumber(strafeDead) or strafeDead < 0 then
@@ -796,6 +1141,10 @@ local function motionNow(st, step)
 	end
 	local strafeTarget = math.clamp(strafeRaw, -1, 1)
 	st.strafe = smoothValue(st.strafe, strafeTarget, stepClamped, strafeBlend)
+	-- Pass 36 round 10: a non-number, non-string STRAFE_FLIP_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_FLIP_BLEND) ~= "number" and type(PickaxeCarry.STRAFE_FLIP_BLEND) ~= "string" then
+		PickaxeCarry.STRAFE_FLIP_BLEND = nil
+	end
 	local strafeFlipBlend = tonumber(PickaxeCarry.STRAFE_FLIP_BLEND) or 0.08
 	if not isFiniteNumber(strafeFlipBlend) or strafeFlipBlend <= 0 then
 		strafeFlipBlend = 0.08
@@ -810,6 +1159,10 @@ local function motionNow(st, step)
 	if strafeSign ~= 0 then
 		st.lastStrafeSign = strafeSign
 	end
+	-- Pass 36 round 10: a non-number, non-string STRAFE_STOP_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_STOP_BLEND) ~= "number" and type(PickaxeCarry.STRAFE_STOP_BLEND) ~= "string" then
+		PickaxeCarry.STRAFE_STOP_BLEND = nil
+	end
 	local strafeSettleBlend = tonumber(PickaxeCarry.STRAFE_STOP_BLEND) or 0.11
 	if not isFiniteNumber(strafeSettleBlend) or strafeSettleBlend <= 0 then
 		strafeSettleBlend = 0.11
@@ -821,6 +1174,10 @@ local function motionNow(st, step)
 		st.strafeSettle = smoothValue(st.strafeSettle, 0, stepClamped, strafeSettleBlend)
 	end
 	st.lastStrafeMag = strafeNow
+	-- Pass 36 round 10: a non-number, non-string STRAFE_PUSH_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_PUSH_BLEND) ~= "number" and type(PickaxeCarry.STRAFE_PUSH_BLEND) ~= "string" then
+		PickaxeCarry.STRAFE_PUSH_BLEND = nil
+	end
 	local strafePushBlend = tonumber(PickaxeCarry.STRAFE_PUSH_BLEND) or 0.10
 	if not isFiniteNumber(strafePushBlend) or strafePushBlend <= 0 then
 		strafePushBlend = 0.10
@@ -832,9 +1189,17 @@ local function motionNow(st, step)
 		st.strafePush = smoothValue(st.strafePush, 0, stepClamped, strafePushBlend)
 	end
 	st.lastStrafeOn = strafeOn
+	-- Pass 36 round 10: a non-number, non-string BACK_SPEED must not be passed to tonumber.
+	if type(PickaxeCarry.BACK_SPEED) ~= "number" and type(PickaxeCarry.BACK_SPEED) ~= "string" then
+		PickaxeCarry.BACK_SPEED = nil
+	end
 	local backAt = tonumber(PickaxeCarry.BACK_SPEED) or 3
 	if not isFiniteNumber(backAt) or backAt <= 0 then
 		backAt = 3
+	end
+	-- Pass 36 round 10: a non-number, non-string BACK_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.BACK_BLEND) ~= "number" and type(PickaxeCarry.BACK_BLEND) ~= "string" then
+		PickaxeCarry.BACK_BLEND = nil
 	end
 	local backBlend = tonumber(PickaxeCarry.BACK_BLEND) or 0.14
 	if not isFiniteNumber(backBlend) or backBlend <= 0 then
@@ -842,6 +1207,10 @@ local function motionNow(st, step)
 	end
 	local backTarget = math.clamp((-forwardSpeed - backAt) / 4, 0, 1)
 	st.back = smoothValue(st.back, backTarget, stepClamped, backBlend)
+	-- Pass 36 round 10: a non-number, non-string BACK_START_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.BACK_START_BLEND) ~= "number" and type(PickaxeCarry.BACK_START_BLEND) ~= "string" then
+		PickaxeCarry.BACK_START_BLEND = nil
+	end
 	local backStartBlend = tonumber(PickaxeCarry.BACK_START_BLEND) or 0.10
 	if not isFiniteNumber(backStartBlend) or backStartBlend <= 0 then
 		backStartBlend = 0.10
@@ -851,6 +1220,10 @@ local function motionNow(st, step)
 		st.backStart = 1
 	else
 		st.backStart = smoothValue(st.backStart, 0, stepClamped, backStartBlend)
+	end
+	-- Pass 36 round 10: a non-number, non-string BACK_SETTLE_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.BACK_SETTLE_BLEND) ~= "number" and type(PickaxeCarry.BACK_SETTLE_BLEND) ~= "string" then
+		PickaxeCarry.BACK_SETTLE_BLEND = nil
 	end
 	local backSettleBlend = tonumber(PickaxeCarry.BACK_SETTLE_BLEND) or 0.10
 	if not isFiniteNumber(backSettleBlend) or backSettleBlend <= 0 then
@@ -862,13 +1235,25 @@ local function motionNow(st, step)
 		st.backSettle = smoothValue(st.backSettle, 0, stepClamped, backSettleBlend)
 	end
 	st.lastBack = backNow
+	-- Pass 36 round 10: a non-number, non-string TURN_SPEED must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_SPEED) ~= "number" and type(PickaxeCarry.TURN_SPEED) ~= "string" then
+		PickaxeCarry.TURN_SPEED = nil
+	end
 	local turnAt = tonumber(PickaxeCarry.TURN_SPEED) or 120
 	if not isFiniteNumber(turnAt) or turnAt <= 0 then
 		turnAt = 120
 	end
+	-- Pass 36 round 05: a non-number, non-string TURN_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_BLEND) ~= "number" and type(PickaxeCarry.TURN_BLEND) ~= "string" then
+		PickaxeCarry.TURN_BLEND = nil
+	end
 	local turnBlend = tonumber(PickaxeCarry.TURN_BLEND) or 0.16
 	if not isFiniteNumber(turnBlend) or turnBlend <= 0 then
 		turnBlend = 0.16
+	end
+	-- Pass 36 round 05: a non-number, non-string TURN_DEADZONE must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_DEADZONE) ~= "number" and type(PickaxeCarry.TURN_DEADZONE) ~= "string" then
+		PickaxeCarry.TURN_DEADZONE = nil
 	end
 	local turnDead = tonumber(PickaxeCarry.TURN_DEADZONE) or 6
 	if not isFiniteNumber(turnDead) or turnDead < 0 then
@@ -880,12 +1265,20 @@ local function motionNow(st, step)
 	end
 	local turnTarget = math.clamp(turnRaw, -1, 1)
 	st.turn = smoothValue(st.turn, turnTarget, stepClamped, turnBlend)
+	-- Pass 36 round 05: a non-number, non-string TURN_LEAD_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_LEAD_BLEND) ~= "number" and type(PickaxeCarry.TURN_LEAD_BLEND) ~= "string" then
+		PickaxeCarry.TURN_LEAD_BLEND = nil
+	end
 	local turnLeadBlend = tonumber(PickaxeCarry.TURN_LEAD_BLEND) or 0.08
 	if not isFiniteNumber(turnLeadBlend) or turnLeadBlend <= 0 then
 		turnLeadBlend = 0.08
 	end
 	local turnLeadTarget = math.clamp((math.abs(yawRate) - turnAt) / 120, 0, 1) * math.min(1, speed / 8)
 	st.turnLead = smoothValue(st.turnLead, turnLeadTarget, stepClamped, turnLeadBlend)
+	-- Pass 36 round 05: a non-number, non-string TURN_EXIT_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_EXIT_BLEND) ~= "number" and type(PickaxeCarry.TURN_EXIT_BLEND) ~= "string" then
+		PickaxeCarry.TURN_EXIT_BLEND = nil
+	end
 	local turnExitBlend = tonumber(PickaxeCarry.TURN_EXIT_BLEND) or 0.10
 	if not isFiniteNumber(turnExitBlend) or turnExitBlend <= 0 then
 		turnExitBlend = 0.10
@@ -896,6 +1289,10 @@ local function motionNow(st, step)
 		st.turnExit = smoothValue(st.turnExit, 0, stepClamped, turnExitBlend)
 	end
 	st.lastTurnSign = if math.abs(turnTarget) > 0.05 then (if turnTarget > 0 then 1 else -1) else (if isFiniteNumber(st.lastTurnSign) then st.lastTurnSign else 0)
+	-- Pass 36 round 05: a non-number, non-string TURN_START_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_START_BLEND) ~= "number" and type(PickaxeCarry.TURN_START_BLEND) ~= "string" then
+		PickaxeCarry.TURN_START_BLEND = nil
+	end
 	local turnStartBlend = tonumber(PickaxeCarry.TURN_START_BLEND) or 0.09
 	if not isFiniteNumber(turnStartBlend) or turnStartBlend <= 0 then
 		turnStartBlend = 0.09
@@ -907,15 +1304,27 @@ local function motionNow(st, step)
 		st.turnStart = smoothValue(st.turnStart, 0, stepClamped, turnStartBlend)
 	end
 	st.lastTurnOn = turnOn
+	-- Pass 36 round 05: a non-number, non-string PIVOT_AT must not be passed to tonumber.
+	if type(PickaxeCarry.PIVOT_AT) ~= "number" and type(PickaxeCarry.PIVOT_AT) ~= "string" then
+		PickaxeCarry.PIVOT_AT = nil
+	end
 	local pivotAt = tonumber(PickaxeCarry.PIVOT_AT) or 45
 	if not isFiniteNumber(pivotAt) or pivotAt <= 0 then
 		pivotAt = 45
+	end
+	-- Pass 36 round 05: a non-number, non-string PIVOT_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.PIVOT_BLEND) ~= "number" and type(PickaxeCarry.PIVOT_BLEND) ~= "string" then
+		PickaxeCarry.PIVOT_BLEND = nil
 	end
 	local pivotBlend = tonumber(PickaxeCarry.PIVOT_BLEND) or 0.10
 	if not isFiniteNumber(pivotBlend) or pivotBlend <= 0 then
 		pivotBlend = 0.10
 	end
 	local pivotTarget = math.clamp((math.abs(yawRate) - pivotAt) / 120, 0, 1) * (1 - math.min(1, speed / 4))
+	-- Pass 36 round 05: a non-number, non-string PIVOT_RECOVER must not be passed to tonumber.
+	if type(PickaxeCarry.PIVOT_RECOVER) ~= "number" and type(PickaxeCarry.PIVOT_RECOVER) ~= "string" then
+		PickaxeCarry.PIVOT_RECOVER = nil
+	end
 	local pivotRecover = tonumber(PickaxeCarry.PIVOT_RECOVER) or 0.16
 	if not isFiniteNumber(pivotRecover) or pivotRecover <= 0 then
 		pivotRecover = 0.16
@@ -931,24 +1340,44 @@ local function feelPose(st, clock, weight)
 	local run = if isFiniteNumber(st.run) then math.clamp(st.run, 0, 1) else 0
 	local air = if isFiniteNumber(st.air) then math.clamp(st.air, 0, 1) else 0
 	local idle = PickaxeCarry.idleLift(t)
+	-- Pass 36 round 06: a non-number, non-string IDLE_MOVE_CUT must not be passed to tonumber.
+	if type(PickaxeCarry.IDLE_MOVE_CUT) ~= "number" and type(PickaxeCarry.IDLE_MOVE_CUT) ~= "string" then
+		PickaxeCarry.IDLE_MOVE_CUT = nil
+	end
 	local idleMoveCut = tonumber(PickaxeCarry.IDLE_MOVE_CUT) or 0.6
 	if not isFiniteNumber(idleMoveCut) or idleMoveCut < 0 then
 		idleMoveCut = 0.6
 	end
 	local idleCut = math.clamp(1 - (pace + run) * idleMoveCut, 0.2, 1)
 	idle = idle * idleCut
+	-- Pass 32 round 16: a non-number, non-string WALK_RATE must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_RATE) ~= "number" and type(PickaxeCarry.WALK_RATE) ~= "string" then
+		PickaxeCarry.WALK_RATE = nil
+	end
 	local walkRate = tonumber(PickaxeCarry.WALK_RATE) or 9.5
 	if not isFiniteNumber(walkRate) then
 		walkRate = 9.5
+	end
+	-- Pass 36 round 06: a non-number, non-string WALK_RATE_SPEED must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_RATE_SPEED) ~= "number" and type(PickaxeCarry.WALK_RATE_SPEED) ~= "string" then
+		PickaxeCarry.WALK_RATE_SPEED = nil
 	end
 	local walkRateSpeed = tonumber(PickaxeCarry.WALK_RATE_SPEED) or 0.35
 	if not isFiniteNumber(walkRateSpeed) or walkRateSpeed < 0 then
 		walkRateSpeed = 0.35
 	end
 	walkRate = walkRate + pace * walkRateSpeed
+	-- Pass 36 round 06: a non-number, non-string WALK_BOB must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_BOB) ~= "number" and type(PickaxeCarry.WALK_BOB) ~= "string" then
+		PickaxeCarry.WALK_BOB = nil
+	end
 	local walkBob = tonumber(PickaxeCarry.WALK_BOB) or 0.035
 	if not isFiniteNumber(walkBob) then
 		walkBob = 0.035
+	end
+	-- Pass 36 round 06: a non-number, non-string WALK_SWAY must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_SWAY) ~= "number" and type(PickaxeCarry.WALK_SWAY) ~= "string" then
+		PickaxeCarry.WALK_SWAY = nil
 	end
 	local walkSway = tonumber(PickaxeCarry.WALK_SWAY) or 0.028
 	if not isFiniteNumber(walkSway) then
@@ -959,22 +1388,42 @@ local function feelPose(st, clock, weight)
 	local back = math.abs(walkWave) * walkSway * 0.4 * pace
 	local headLift = 0
 	local headBack = -walkSway * walkWave * pace
+	-- Pass 36 round 06: a non-number, non-string SPRINT_RATE must not be passed to tonumber.
+	if type(PickaxeCarry.SPRINT_RATE) ~= "number" and type(PickaxeCarry.SPRINT_RATE) ~= "string" then
+		PickaxeCarry.SPRINT_RATE = nil
+	end
 	local sprintRate = tonumber(PickaxeCarry.SPRINT_RATE) or 13.0
 	if not isFiniteNumber(sprintRate) then
 		sprintRate = 13.0
+	end
+	-- Pass 36 round 06: a non-number, non-string SPRINT_RATE_SPEED must not be passed to tonumber.
+	if type(PickaxeCarry.SPRINT_RATE_SPEED) ~= "number" and type(PickaxeCarry.SPRINT_RATE_SPEED) ~= "string" then
+		PickaxeCarry.SPRINT_RATE_SPEED = nil
 	end
 	local sprintRateSpeed = tonumber(PickaxeCarry.SPRINT_RATE_SPEED) or 0.25
 	if not isFiniteNumber(sprintRateSpeed) or sprintRateSpeed < 0 then
 		sprintRateSpeed = 0.25
 	end
 	sprintRate = sprintRate + run * sprintRateSpeed
+	-- Pass 36 round 06: a non-number, non-string SPRINT_BOB must not be passed to tonumber.
+	if type(PickaxeCarry.SPRINT_BOB) ~= "number" and type(PickaxeCarry.SPRINT_BOB) ~= "string" then
+		PickaxeCarry.SPRINT_BOB = nil
+	end
 	local sprintBob = tonumber(PickaxeCarry.SPRINT_BOB) or 0.055
 	if not isFiniteNumber(sprintBob) then
 		sprintBob = 0.055
 	end
+	-- Pass 36 round 06: a non-number, non-string SPRINT_LEAN must not be passed to tonumber.
+	if type(PickaxeCarry.SPRINT_LEAN) ~= "number" and type(PickaxeCarry.SPRINT_LEAN) ~= "string" then
+		PickaxeCarry.SPRINT_LEAN = nil
+	end
 	local sprintLean = tonumber(PickaxeCarry.SPRINT_LEAN) or 0.06
 	if not isFiniteNumber(sprintLean) then
 		sprintLean = 0.06
+	end
+	-- Pass 36 round 06: a non-number, non-string SPRINT_HEAD must not be passed to tonumber.
+	if type(PickaxeCarry.SPRINT_HEAD) ~= "number" and type(PickaxeCarry.SPRINT_HEAD) ~= "string" then
+		PickaxeCarry.SPRINT_HEAD = nil
 	end
 	local sprintHead = tonumber(PickaxeCarry.SPRINT_HEAD) or -0.055
 	if not isFiniteNumber(sprintHead) then
@@ -985,9 +1434,17 @@ local function feelPose(st, clock, weight)
 	back = back + (0.5 + 0.5 * math.abs(sprintWave)) * sprintLean * run
 	headLift = headLift + sprintHead * run
 	headBack = headBack - sprintLean * 0.4 * run
+	-- Pass 36 round 07: a non-number, non-string AIR_TUCK must not be passed to tonumber.
+	if type(PickaxeCarry.AIR_TUCK) ~= "number" and type(PickaxeCarry.AIR_TUCK) ~= "string" then
+		PickaxeCarry.AIR_TUCK = nil
+	end
 	local airTuck = tonumber(PickaxeCarry.AIR_TUCK) or 0.10
 	if not isFiniteNumber(airTuck) then
 		airTuck = 0.10
+	end
+	-- Pass 36 round 07: a non-number, non-string AIR_HEAD must not be passed to tonumber.
+	if type(PickaxeCarry.AIR_HEAD) ~= "number" and type(PickaxeCarry.AIR_HEAD) ~= "string" then
+		PickaxeCarry.AIR_HEAD = nil
 	end
 	local airHead = tonumber(PickaxeCarry.AIR_HEAD) or 0.08
 	if not isFiniteNumber(airHead) then
@@ -1002,14 +1459,26 @@ local function feelPose(st, clock, weight)
 	back = back * carryWeight
 	headLift = headLift * carryWeight
 	headBack = headBack * carryWeight
+	-- Pass 36 round 07: a non-number, non-string AIR_WALK_CUT must not be passed to tonumber.
+	if type(PickaxeCarry.AIR_WALK_CUT) ~= "number" and type(PickaxeCarry.AIR_WALK_CUT) ~= "string" then
+		PickaxeCarry.AIR_WALK_CUT = nil
+	end
 	local airWalkCut = tonumber(PickaxeCarry.AIR_WALK_CUT) or 0.5
 	if not isFiniteNumber(airWalkCut) or airWalkCut < 0 then
 		airWalkCut = 0.5
 	end
 	lift = lift - walkWave * walkBob * pace * air * airWalkCut * carryWeight
+	-- Pass 36 round 07: a non-number, non-string WALK_LEAN must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_LEAN) ~= "number" and type(PickaxeCarry.WALK_LEAN) ~= "string" then
+		PickaxeCarry.WALK_LEAN = nil
+	end
 	local walkLean = tonumber(PickaxeCarry.WALK_LEAN) or 0.010
 	if not isFiniteNumber(walkLean) or walkLean < 0 then
 		walkLean = 0.010
+	end
+	-- Pass 36 round 07: a non-number, non-string WALK_HEAD must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_HEAD) ~= "number" and type(PickaxeCarry.WALK_HEAD) ~= "string" then
+		PickaxeCarry.WALK_HEAD = nil
 	end
 	local walkHead = tonumber(PickaxeCarry.WALK_HEAD) or 0.008
 	if not isFiniteNumber(walkHead) or walkHead < 0 then
@@ -1017,75 +1486,131 @@ local function feelPose(st, clock, weight)
 	end
 	back = back + pace * walkLean * carryWeight
 	headBack = headBack - pace * walkHead * carryWeight
+	-- Pass 38 round 05: a non-number, non-string SPRINT_HEAD_DROP must not be passed to tonumber.
+	if type(PickaxeCarry.SPRINT_HEAD_DROP) ~= "number" and type(PickaxeCarry.SPRINT_HEAD_DROP) ~= "string" then
+		PickaxeCarry.SPRINT_HEAD_DROP = nil
+	end
 	local sprintHeadDrop = tonumber(PickaxeCarry.SPRINT_HEAD_DROP) or 0.010
 	if not isFiniteNumber(sprintHeadDrop) or sprintHeadDrop < 0 then
 		sprintHeadDrop = 0.010
 	end
 	headBack = headBack - run * sprintHeadDrop * carryWeight
 	local walkPush = if isFiniteNumber(st.walkPush) then math.clamp(st.walkPush, 0, 1) else 0
+	-- Pass 36 round 07: a non-number, non-string WALK_PUSH must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_PUSH) ~= "number" and type(PickaxeCarry.WALK_PUSH) ~= "string" then
+		PickaxeCarry.WALK_PUSH = nil
+	end
 	local walkPushLift = tonumber(PickaxeCarry.WALK_PUSH) or 0.020
 	if not isFiniteNumber(walkPushLift) then
 		walkPushLift = 0.020
 	end
 	lift = lift - walkPush * walkPushLift * carryWeight
 	local runPush = if isFiniteNumber(st.runPush) then math.clamp(st.runPush, 0, 1) else 0
+	-- Pass 36 round 07: a non-number, non-string RUN_PUSH must not be passed to tonumber.
+	if type(PickaxeCarry.RUN_PUSH) ~= "number" and type(PickaxeCarry.RUN_PUSH) ~= "string" then
+		PickaxeCarry.RUN_PUSH = nil
+	end
 	local runPushLift = tonumber(PickaxeCarry.RUN_PUSH) or 0.022
 	if not isFiniteNumber(runPushLift) then
 		runPushLift = 0.022
 	end
 	lift = lift - runPush * runPushLift * carryWeight
 	local fall = if isFiniteNumber(st.fallSpeed) then math.clamp(st.fallSpeed / 22, 0, 1) else 0
+	-- Pass 36 round 07: a non-number, non-string AIR_FALL must not be passed to tonumber.
+	if type(PickaxeCarry.AIR_FALL) ~= "number" and type(PickaxeCarry.AIR_FALL) ~= "string" then
+		PickaxeCarry.AIR_FALL = nil
+	end
 	local airFall = tonumber(PickaxeCarry.AIR_FALL) or 0.025
 	if not isFiniteNumber(airFall) then
 		airFall = 0.025
 	end
 	lift = lift + air * fall * airFall * carryWeight
 	local rise = if isFiniteNumber(st.fallSpeed) then math.clamp(-st.fallSpeed / 22, 0, 1) else 0
+	-- Pass 38 round 05: a non-number, non-string AIR_RISE_HEAD must not be passed to tonumber.
+	if type(PickaxeCarry.AIR_RISE_HEAD) ~= "number" and type(PickaxeCarry.AIR_RISE_HEAD) ~= "string" then
+		PickaxeCarry.AIR_RISE_HEAD = nil
+	end
 	local airRiseHead = tonumber(PickaxeCarry.AIR_RISE_HEAD) or 0.02
 	if not isFiniteNumber(airRiseHead) or airRiseHead < 0 then
 		airRiseHead = 0.02
 	end
 	headBack = headBack - air * rise * airRiseHead * carryWeight
 	local backStart = if isFiniteNumber(st.backStart) then math.clamp(st.backStart, 0, 1) else 0
+	-- Pass 38 round 05: a non-number, non-string BACK_START must not be passed to tonumber.
+	if type(PickaxeCarry.BACK_START) ~= "number" and type(PickaxeCarry.BACK_START) ~= "string" then
+		PickaxeCarry.BACK_START = nil
+	end
 	local backStartLift = tonumber(PickaxeCarry.BACK_START) or 0.02
 	if not isFiniteNumber(backStartLift) then
 		backStartLift = 0.02
 	end
 	lift = lift - backStart * backStartLift * carryWeight
 	local backSettle = if isFiniteNumber(st.backSettle) then math.clamp(st.backSettle, 0, 1) else 0
+	-- Pass 38 round 05: a non-number, non-string BACK_SETTLE must not be passed to tonumber.
+	if type(PickaxeCarry.BACK_SETTLE) ~= "number" and type(PickaxeCarry.BACK_SETTLE) ~= "string" then
+		PickaxeCarry.BACK_SETTLE = nil
+	end
 	local backSettlePush = tonumber(PickaxeCarry.BACK_SETTLE) or 0.016
 	if not isFiniteNumber(backSettlePush) then
 		backSettlePush = 0.016
 	end
 	back = back + backSettle * backSettlePush * carryWeight
 	local turnLead = if isFiniteNumber(st.turnLead) then math.clamp(st.turnLead, 0, 1) else 0
+	-- Pass 38 round 05: a non-number, non-string TURN_LEAD must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_LEAD) ~= "number" and type(PickaxeCarry.TURN_LEAD) ~= "string" then
+		PickaxeCarry.TURN_LEAD = nil
+	end
 	local turnLeadLift = tonumber(PickaxeCarry.TURN_LEAD) or 0.03
 	if not isFiniteNumber(turnLeadLift) then
 		turnLeadLift = 0.03
 	end
 	lift = lift - turnLead * turnLeadLift * carryWeight
 	local accel = if isFiniteNumber(st.accel) then math.clamp(st.accel, -1, 1) else 0
+	-- Pass 36 round 08: a non-number, non-string ACCEL_SWAY must not be passed to tonumber.
+	if type(PickaxeCarry.ACCEL_SWAY) ~= "number" and type(PickaxeCarry.ACCEL_SWAY) ~= "string" then
+		PickaxeCarry.ACCEL_SWAY = nil
+	end
 	local accelSway = tonumber(PickaxeCarry.ACCEL_SWAY) or 0.03
 	if not isFiniteNumber(accelSway) then
 		accelSway = 0.03
 	end
 	back = back + accel * accelSway * carryWeight
 	local strafe = if isFiniteNumber(st.strafe) then math.clamp(st.strafe, -1, 1) else 0
+	-- Pass 36 round 08: a non-number, non-string STRAFE_LEAN must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_LEAN) ~= "number" and type(PickaxeCarry.STRAFE_LEAN) ~= "string" then
+		PickaxeCarry.STRAFE_LEAN = nil
+	end
 	local strafeLean = tonumber(PickaxeCarry.STRAFE_LEAN) or 0.09
 	if not isFiniteNumber(strafeLean) then
 		strafeLean = 0.09
+	end
+	-- Pass 36 round 08: a non-number, non-string STRAFE_BEND must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_BEND) ~= "number" and type(PickaxeCarry.STRAFE_BEND) ~= "string" then
+		PickaxeCarry.STRAFE_BEND = nil
 	end
 	local strafeBend = tonumber(PickaxeCarry.STRAFE_BEND) or 0.05
 	if not isFiniteNumber(strafeBend) then
 		strafeBend = 0.05
 	end
+	-- Pass 36 round 08: a non-number, non-string STRAFE_RATE must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_RATE) ~= "number" and type(PickaxeCarry.STRAFE_RATE) ~= "string" then
+		PickaxeCarry.STRAFE_RATE = nil
+	end
 	local strafeRate = tonumber(PickaxeCarry.STRAFE_RATE) or 11.5
 	if not isFiniteNumber(strafeRate) then
 		strafeRate = 11.5
 	end
+	-- Pass 36 round 08: a non-number, non-string STRAFE_SWAY must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_SWAY) ~= "number" and type(PickaxeCarry.STRAFE_SWAY) ~= "string" then
+		PickaxeCarry.STRAFE_SWAY = nil
+	end
 	local strafeSway = tonumber(PickaxeCarry.STRAFE_SWAY) or 0.024
 	if not isFiniteNumber(strafeSway) then
 		strafeSway = 0.024
+	end
+	-- Pass 36 round 08: a non-number, non-string STRAFE_BOB must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_BOB) ~= "number" and type(PickaxeCarry.STRAFE_BOB) ~= "string" then
+		PickaxeCarry.STRAFE_BOB = nil
 	end
 	local strafeBob = tonumber(PickaxeCarry.STRAFE_BOB) or 0.018
 	if not isFiniteNumber(strafeBob) then
@@ -1094,20 +1619,36 @@ local function feelPose(st, clock, weight)
 	local strafeWave = math.sin(t * strafeRate) * math.abs(strafe)
 	local side = strafe * strafeLean * carryWeight
 	local bend = -strafe * strafeBend * carryWeight
+	-- Pass 36 round 08: a non-number, non-string IDLE_DRIFT_RATE must not be passed to tonumber.
+	if type(PickaxeCarry.IDLE_DRIFT_RATE) ~= "number" and type(PickaxeCarry.IDLE_DRIFT_RATE) ~= "string" then
+		PickaxeCarry.IDLE_DRIFT_RATE = nil
+	end
 	local idleDriftRate = tonumber(PickaxeCarry.IDLE_DRIFT_RATE) or 0.7
 	if not isFiniteNumber(idleDriftRate) or idleDriftRate <= 0 then
 		idleDriftRate = 0.7
+	end
+	-- Pass 36 round 08: a non-number, non-string IDLE_DRIFT must not be passed to tonumber.
+	if type(PickaxeCarry.IDLE_DRIFT) ~= "number" and type(PickaxeCarry.IDLE_DRIFT) ~= "string" then
+		PickaxeCarry.IDLE_DRIFT = nil
 	end
 	local idleDriftAmp = tonumber(PickaxeCarry.IDLE_DRIFT) or 0.018
 	if not isFiniteNumber(idleDriftAmp) then
 		idleDriftAmp = 0.018
 	end
 	local idleDrift = math.sin(t * idleDriftRate) * idleDriftAmp
+	-- Pass 38 round 06: a non-number, non-string IDLE_DRIFT_BEND must not be passed to tonumber.
+	if type(PickaxeCarry.IDLE_DRIFT_BEND) ~= "number" and type(PickaxeCarry.IDLE_DRIFT_BEND) ~= "string" then
+		PickaxeCarry.IDLE_DRIFT_BEND = nil
+	end
 	local idleBendAmp = tonumber(PickaxeCarry.IDLE_DRIFT_BEND) or 0.012
 	if not isFiniteNumber(idleBendAmp) then
 		idleBendAmp = 0.012
 	end
 	local idleBend = math.cos(t * idleDriftRate) * idleBendAmp
+	-- Pass 38 round 06: a non-number, non-string IDLE_DRIFT_MOVE_CUT must not be passed to tonumber.
+	if type(PickaxeCarry.IDLE_DRIFT_MOVE_CUT) ~= "number" and type(PickaxeCarry.IDLE_DRIFT_MOVE_CUT) ~= "string" then
+		PickaxeCarry.IDLE_DRIFT_MOVE_CUT = nil
+	end
 	local idleDriftMoveCut = tonumber(PickaxeCarry.IDLE_DRIFT_MOVE_CUT) or 0.7
 	if not isFiniteNumber(idleDriftMoveCut) or idleDriftMoveCut < 0 then
 		idleDriftMoveCut = 0.7
@@ -1115,8 +1656,356 @@ local function feelPose(st, clock, weight)
 	local driftCut = math.clamp(1 - (pace + run) * idleDriftMoveCut, 0.2, 1)
 	side = side + idleDrift * carryWeight * driftCut
 	bend = bend + idleBend * carryWeight * driftCut
+	-- Pickaxe feel pass 54 round 01: idle shoulder rest rolls gently so the pick head stays alive.
+	if type(PickaxeCarry.IDLE_REST_ROLL) ~= "number" and type(PickaxeCarry.IDLE_REST_ROLL) ~= "string" then
+		PickaxeCarry.IDLE_REST_ROLL = nil
+	end
+	local idleRestRoll = tonumber(PickaxeCarry.IDLE_REST_ROLL) or 0.010
+	if not isFiniteNumber(idleRestRoll) or idleRestRoll < 0 then
+		idleRestRoll = 0.010
+	end
+	if type(PickaxeCarry.IDLE_REST_RATE) ~= "number" and type(PickaxeCarry.IDLE_REST_RATE) ~= "string" then
+		PickaxeCarry.IDLE_REST_RATE = nil
+	end
+	local idleRestRate = tonumber(PickaxeCarry.IDLE_REST_RATE) or 0.9
+	if not isFiniteNumber(idleRestRate) or idleRestRate <= 0 then
+		idleRestRate = 0.9
+	end
+	side = side + math.sin(t * idleRestRate) * idleRestRoll * carryWeight * driftCut
+	-- Pickaxe feel pass 55 round 01: idle shoulder rest nods with a slower offset harmonic.
+	if type(PickaxeCarry.IDLE_REST_NOD) ~= "number" and type(PickaxeCarry.IDLE_REST_NOD) ~= "string" then
+		PickaxeCarry.IDLE_REST_NOD = nil
+	end
+	local idleRestNod = tonumber(PickaxeCarry.IDLE_REST_NOD) or 0.008
+	if not isFiniteNumber(idleRestNod) or idleRestNod < 0 then
+		idleRestNod = 0.008
+	end
+	if type(PickaxeCarry.IDLE_REST_NOD_RATE) ~= "number" and type(PickaxeCarry.IDLE_REST_NOD_RATE) ~= "string" then
+		PickaxeCarry.IDLE_REST_NOD_RATE = nil
+	end
+	local idleRestNodRate = tonumber(PickaxeCarry.IDLE_REST_NOD_RATE) or 1.3
+	if not isFiniteNumber(idleRestNodRate) or idleRestNodRate <= 0 then
+		idleRestNodRate = 1.3
+	end
+	headLift = headLift + math.cos(t * idleRestNodRate) * idleRestNod * carryWeight * driftCut
+	-- Pickaxe feel pass 56 round 01: idle shoulder rest twists slowly so the pick head drifts, not just rolls.
+	if type(PickaxeCarry.IDLE_REST_TWIST) ~= "number" and type(PickaxeCarry.IDLE_REST_TWIST) ~= "string" then
+		PickaxeCarry.IDLE_REST_TWIST = nil
+	end
+	local idleRestTwist = tonumber(PickaxeCarry.IDLE_REST_TWIST) or 0.006
+	if not isFiniteNumber(idleRestTwist) or idleRestTwist < 0 then
+		idleRestTwist = 0.006
+	end
+	if type(PickaxeCarry.IDLE_REST_TWIST_RATE) ~= "number" and type(PickaxeCarry.IDLE_REST_TWIST_RATE) ~= "string" then
+		PickaxeCarry.IDLE_REST_TWIST_RATE = nil
+	end
+	local idleRestTwistRate = tonumber(PickaxeCarry.IDLE_REST_TWIST_RATE) or 0.55
+	if not isFiniteNumber(idleRestTwistRate) or idleRestTwistRate <= 0 then
+		idleRestTwistRate = 0.55
+	end
+	bend = bend + math.sin(t * idleRestTwistRate) * idleRestTwist * carryWeight * driftCut
+	-- Pickaxe feel pass 57 round 01: idle shoulder rest sways slowly side to side on top of roll, nod and twist.
+	if type(PickaxeCarry.IDLE_REST_SWAY) ~= "number" and type(PickaxeCarry.IDLE_REST_SWAY) ~= "string" then
+		PickaxeCarry.IDLE_REST_SWAY = nil
+	end
+	local idleRestSway = tonumber(PickaxeCarry.IDLE_REST_SWAY) or 0.004
+	if not isFiniteNumber(idleRestSway) or idleRestSway < 0 then
+		idleRestSway = 0.004
+	end
+	if type(PickaxeCarry.IDLE_REST_SWAY_RATE) ~= "number" and type(PickaxeCarry.IDLE_REST_SWAY_RATE) ~= "string" then
+		PickaxeCarry.IDLE_REST_SWAY_RATE = nil
+	end
+	local idleRestSwayRate = tonumber(PickaxeCarry.IDLE_REST_SWAY_RATE) or 0.37
+	if not isFiniteNumber(idleRestSwayRate) or idleRestSwayRate <= 0 then
+		idleRestSwayRate = 0.37
+	end
+	side = side + math.cos(t * idleRestSwayRate) * idleRestSway * carryWeight * driftCut
+	-- Pickaxe feel pass 58 round 01: idle shoulder rest breathes slowly up and down on top of roll, nod, twist and sway.
+	if type(PickaxeCarry.IDLE_REST_BREATHE) ~= "number" and type(PickaxeCarry.IDLE_REST_BREATHE) ~= "string" then
+		PickaxeCarry.IDLE_REST_BREATHE = nil
+	end
+	local idleRestBreathe = tonumber(PickaxeCarry.IDLE_REST_BREATHE) or 0.007
+	if not isFiniteNumber(idleRestBreathe) or idleRestBreathe < 0 then
+		idleRestBreathe = 0.007
+	end
+	if type(PickaxeCarry.IDLE_REST_BREATHE_RATE) ~= "number" and type(PickaxeCarry.IDLE_REST_BREATHE_RATE) ~= "string" then
+		PickaxeCarry.IDLE_REST_BREATHE_RATE = nil
+	end
+	local idleRestBreatheRate = tonumber(PickaxeCarry.IDLE_REST_BREATHE_RATE) or 0.72
+	if not isFiniteNumber(idleRestBreatheRate) or idleRestBreatheRate <= 0 then
+		idleRestBreatheRate = 0.72
+	end
+	lift = lift + math.sin(t * idleRestBreatheRate) * idleRestBreathe * carryWeight * driftCut
+	-- Pickaxe feel pass 59 round 01: idle shoulder rest drifts slowly forward and back on top of roll, nod, twist, sway and breathe.
+	if type(PickaxeCarry.IDLE_REST_DRIFT) ~= "number" and type(PickaxeCarry.IDLE_REST_DRIFT) ~= "string" then
+		PickaxeCarry.IDLE_REST_DRIFT = nil
+	end
+	local idleRestDrift = tonumber(PickaxeCarry.IDLE_REST_DRIFT) or 0.005
+	if not isFiniteNumber(idleRestDrift) or idleRestDrift < 0 then
+		idleRestDrift = 0.005
+	end
+	if type(PickaxeCarry.IDLE_REST_DRIFT_RATE) ~= "number" and type(PickaxeCarry.IDLE_REST_DRIFT_RATE) ~= "string" then
+		PickaxeCarry.IDLE_REST_DRIFT_RATE = nil
+	end
+	local idleRestDriftRate = tonumber(PickaxeCarry.IDLE_REST_DRIFT_RATE) or 0.28
+	if not isFiniteNumber(idleRestDriftRate) or idleRestDriftRate <= 0 then
+		idleRestDriftRate = 0.28
+	end
+	back = back + math.sin(t * idleRestDriftRate) * idleRestDrift * carryWeight * driftCut
+	-- Pickaxe feel pass 60 round 01: idle shoulder rest pulses a small roll on top of drift, breathe, sway, twist, nod and roll.
+	if type(PickaxeCarry.IDLE_REST_PULSE) ~= "number" and type(PickaxeCarry.IDLE_REST_PULSE) ~= "string" then
+		PickaxeCarry.IDLE_REST_PULSE = nil
+	end
+	local idleRestPulse = tonumber(PickaxeCarry.IDLE_REST_PULSE) or 0.004
+	if not isFiniteNumber(idleRestPulse) or idleRestPulse < 0 then
+		idleRestPulse = 0.004
+	end
+	if type(PickaxeCarry.IDLE_REST_PULSE_RATE) ~= "number" and type(PickaxeCarry.IDLE_REST_PULSE_RATE) ~= "string" then
+		PickaxeCarry.IDLE_REST_PULSE_RATE = nil
+	end
+	local idleRestPulseRate = tonumber(PickaxeCarry.IDLE_REST_PULSE_RATE) or 0.46
+	if not isFiniteNumber(idleRestPulseRate) or idleRestPulseRate <= 0 then
+		idleRestPulseRate = 0.46
+	end
+	bend = bend + math.sin(t * idleRestPulseRate) * idleRestPulse * carryWeight * driftCut
+	-- Pickaxe feel pass 61 round 01: idle shoulder rest tilts the pick head slowly on top of roll, nod, twist, sway, breathe, drift and pulse.
+	if type(PickaxeCarry.IDLE_REST_TILT) ~= "number" and type(PickaxeCarry.IDLE_REST_TILT) ~= "string" then
+		PickaxeCarry.IDLE_REST_TILT = nil
+	end
+	local idleRestTilt = tonumber(PickaxeCarry.IDLE_REST_TILT) or 0.006
+	if not isFiniteNumber(idleRestTilt) or idleRestTilt < 0 then
+		idleRestTilt = 0.006
+	end
+	if type(PickaxeCarry.IDLE_REST_TILT_RATE) ~= "number" and type(PickaxeCarry.IDLE_REST_TILT_RATE) ~= "string" then
+		PickaxeCarry.IDLE_REST_TILT_RATE = nil
+	end
+	local idleRestTiltRate = tonumber(PickaxeCarry.IDLE_REST_TILT_RATE) or 0.33
+	if not isFiniteNumber(idleRestTiltRate) or idleRestTiltRate <= 0 then
+		idleRestTiltRate = 0.33
+	end
+	headBack = headBack + math.sin(t * idleRestTiltRate) * idleRestTilt * carryWeight * driftCut
+	-- Pickaxe feel pass 54 round 02: walk counter-sway holds the pick head on the shoulder.
+	if type(PickaxeCarry.WALK_REST_SWAY) ~= "number" and type(PickaxeCarry.WALK_REST_SWAY) ~= "string" then
+		PickaxeCarry.WALK_REST_SWAY = nil
+	end
+	local walkRestSway = tonumber(PickaxeCarry.WALK_REST_SWAY) or 0.014
+	if not isFiniteNumber(walkRestSway) or walkRestSway < 0 then
+		walkRestSway = 0.014
+	end
+	side = side - walkWave * walkRestSway * pace * carryWeight
+	-- Pickaxe feel pass 55 round 02: walking tips the pick head with each step.
+	if type(PickaxeCarry.WALK_REST_TIP) ~= "number" and type(PickaxeCarry.WALK_REST_TIP) ~= "string" then
+		PickaxeCarry.WALK_REST_TIP = nil
+	end
+	local walkRestTip = tonumber(PickaxeCarry.WALK_REST_TIP) or 0.010
+	if not isFiniteNumber(walkRestTip) or walkRestTip < 0 then
+		walkRestTip = 0.010
+	end
+	headLift = headLift + walkWave * walkRestTip * pace * carryWeight
+	-- Pickaxe feel pass 56 round 02: walking lags the pick shaft a touch behind each step.
+	if type(PickaxeCarry.WALK_REST_LAG) ~= "number" and type(PickaxeCarry.WALK_REST_LAG) ~= "string" then
+		PickaxeCarry.WALK_REST_LAG = nil
+	end
+	local walkRestLag = tonumber(PickaxeCarry.WALK_REST_LAG) or 0.012
+	if not isFiniteNumber(walkRestLag) or walkRestLag < 0 then
+		walkRestLag = 0.012
+	end
+	back = back + walkWave * walkRestLag * pace * carryWeight
+	-- Pickaxe feel pass 57 round 02: walking rolls the pick head with each step.
+	if type(PickaxeCarry.WALK_REST_ROLL) ~= "number" and type(PickaxeCarry.WALK_REST_ROLL) ~= "string" then
+		PickaxeCarry.WALK_REST_ROLL = nil
+	end
+	local walkRestRoll = tonumber(PickaxeCarry.WALK_REST_ROLL) or 0.012
+	if not isFiniteNumber(walkRestRoll) or walkRestRoll < 0 then
+		walkRestRoll = 0.012
+	end
+	headBack = headBack + math.abs(walkWave) * walkRestRoll * pace * carryWeight
+	-- Pickaxe feel pass 58 round 02: walking dips the pick head a little on each foot plant.
+	if type(PickaxeCarry.WALK_REST_DIP) ~= "number" and type(PickaxeCarry.WALK_REST_DIP) ~= "string" then
+		PickaxeCarry.WALK_REST_DIP = nil
+	end
+	local walkRestDip = tonumber(PickaxeCarry.WALK_REST_DIP) or 0.008
+	if not isFiniteNumber(walkRestDip) or walkRestDip < 0 then
+		walkRestDip = 0.008
+	end
+	lift = lift - math.abs(walkWave) * walkRestDip * pace * carryWeight
+	-- Pickaxe feel pass 59 round 02: walking lifts the pick head a little on each toe-off.
+	if type(PickaxeCarry.WALK_REST_LIFT) ~= "number" and type(PickaxeCarry.WALK_REST_LIFT) ~= "string" then
+		PickaxeCarry.WALK_REST_LIFT = nil
+	end
+	local walkRestLift = tonumber(PickaxeCarry.WALK_REST_LIFT) or 0.006
+	if not isFiniteNumber(walkRestLift) or walkRestLift < 0 then
+		walkRestLift = 0.006
+	end
+	lift = lift + math.max(0, walkWave) * walkRestLift * pace * carryWeight
+	-- Pickaxe feel pass 60 round 02: walking pushes the pick shaft slightly forward and back with each step.
+	if type(PickaxeCarry.WALK_REST_PUSH) ~= "number" and type(PickaxeCarry.WALK_REST_PUSH) ~= "string" then
+		PickaxeCarry.WALK_REST_PUSH = nil
+	end
+	local walkRestPush = tonumber(PickaxeCarry.WALK_REST_PUSH) or 0.005
+	if not isFiniteNumber(walkRestPush) or walkRestPush < 0 then
+		walkRestPush = 0.005
+	end
+	back = back - walkWave * walkRestPush * pace * carryWeight
+	-- Pickaxe feel pass 61 round 02: walking bends the shoulder rest slightly with each step.
+	if type(PickaxeCarry.WALK_REST_BEND) ~= "number" and type(PickaxeCarry.WALK_REST_BEND) ~= "string" then
+		PickaxeCarry.WALK_REST_BEND = nil
+	end
+	local walkRestBend = tonumber(PickaxeCarry.WALK_REST_BEND) or 0.007
+	if not isFiniteNumber(walkRestBend) or walkRestBend < 0 then
+		walkRestBend = 0.007
+	end
+	bend = bend + walkWave * walkRestBend * pace * carryWeight
+	-- Pickaxe feel pass 54 round 03: run stride bounces the shoulder rest.
+	if type(PickaxeCarry.RUN_REST_BOB) ~= "number" and type(PickaxeCarry.RUN_REST_BOB) ~= "string" then
+		PickaxeCarry.RUN_REST_BOB = nil
+	end
+	local runRestBob = tonumber(PickaxeCarry.RUN_REST_BOB) or 0.020
+	if not isFiniteNumber(runRestBob) or runRestBob < 0 then
+		runRestBob = 0.020
+	end
+	lift = lift + math.abs(sprintWave) * runRestBob * run * carryWeight
+	-- Pickaxe feel pass 55 round 03: running counter-sways the shoulder rest with the stride.
+	if type(PickaxeCarry.RUN_REST_SWAY) ~= "number" and type(PickaxeCarry.RUN_REST_SWAY) ~= "string" then
+		PickaxeCarry.RUN_REST_SWAY = nil
+	end
+	local runRestSway = tonumber(PickaxeCarry.RUN_REST_SWAY) or 0.022
+	if not isFiniteNumber(runRestSway) or runRestSway < 0 then
+		runRestSway = 0.022
+	end
+	side = side - sprintWave * runRestSway * run * carryWeight
+	-- Pickaxe feel pass 56 round 03: running braces the pick head forward on each sprint step.
+	if type(PickaxeCarry.RUN_REST_LEAN) ~= "number" and type(PickaxeCarry.RUN_REST_LEAN) ~= "string" then
+		PickaxeCarry.RUN_REST_LEAN = nil
+	end
+	local runRestLean = tonumber(PickaxeCarry.RUN_REST_LEAN) or 0.018
+	if not isFiniteNumber(runRestLean) or runRestLean < 0 then
+		runRestLean = 0.018
+	end
+	bend = bend - math.abs(sprintWave) * runRestLean * run * carryWeight
+	-- Pickaxe feel pass 57 round 03: running cushions the shoulder rest on foot contact.
+	if type(PickaxeCarry.RUN_REST_CUSHION) ~= "number" and type(PickaxeCarry.RUN_REST_CUSHION) ~= "string" then
+		PickaxeCarry.RUN_REST_CUSHION = nil
+	end
+	local runRestCushion = tonumber(PickaxeCarry.RUN_REST_CUSHION) or 0.014
+	if not isFiniteNumber(runRestCushion) or runRestCushion < 0 then
+		runRestCushion = 0.014
+	end
+	lift = lift - math.max(0, -sprintWave) * runRestCushion * run * carryWeight
+	-- Pickaxe feel pass 58 round 03: running tips the pick head back a touch on each stride.
+	if type(PickaxeCarry.RUN_REST_TIP) ~= "number" and type(PickaxeCarry.RUN_REST_TIP) ~= "string" then
+		PickaxeCarry.RUN_REST_TIP = nil
+	end
+	local runRestTip = tonumber(PickaxeCarry.RUN_REST_TIP) or 0.012
+	if not isFiniteNumber(runRestTip) or runRestTip < 0 then
+		runRestTip = 0.012
+	end
+	back = back + sprintWave * runRestTip * run * carryWeight
+	-- Pickaxe feel pass 59 round 03: running rolls the pick head a little on each push-off.
+	if type(PickaxeCarry.RUN_REST_ROLL) ~= "number" and type(PickaxeCarry.RUN_REST_ROLL) ~= "string" then
+		PickaxeCarry.RUN_REST_ROLL = nil
+	end
+	local runRestRoll = tonumber(PickaxeCarry.RUN_REST_ROLL) or 0.012
+	if not isFiniteNumber(runRestRoll) or runRestRoll < 0 then
+		runRestRoll = 0.012
+	end
+	side = side + math.max(0, sprintWave) * runRestRoll * run * carryWeight
+	-- Pickaxe feel pass 60 round 03: running lifts the pick head a little on each flight phase.
+	if type(PickaxeCarry.RUN_REST_LIFT) ~= "number" and type(PickaxeCarry.RUN_REST_LIFT) ~= "string" then
+		PickaxeCarry.RUN_REST_LIFT = nil
+	end
+	local runRestLift = tonumber(PickaxeCarry.RUN_REST_LIFT) or 0.008
+	if not isFiniteNumber(runRestLift) or runRestLift < 0 then
+		runRestLift = 0.008
+	end
+	lift = lift + math.max(0, sprintWave) * runRestLift * run * carryWeight
+	-- Pickaxe feel pass 61 round 03: running nods the pick head down a touch on each foot contact.
+	if type(PickaxeCarry.RUN_REST_NOD) ~= "number" and type(PickaxeCarry.RUN_REST_NOD) ~= "string" then
+		PickaxeCarry.RUN_REST_NOD = nil
+	end
+	local runRestNod = tonumber(PickaxeCarry.RUN_REST_NOD) or 0.007
+	if not isFiniteNumber(runRestNod) or runRestNod < 0 then
+		runRestNod = 0.007
+	end
+	headLift = headLift - math.max(0, -sprintWave) * runRestNod * run * carryWeight
+	-- Pickaxe feel pass 54 round 04: air tuck rolls the pick head clear of the shoulder.
+	if type(PickaxeCarry.AIR_REST_ROLL) ~= "number" and type(PickaxeCarry.AIR_REST_ROLL) ~= "string" then
+		PickaxeCarry.AIR_REST_ROLL = nil
+	end
+	local airRestRoll = tonumber(PickaxeCarry.AIR_REST_ROLL) or 0.018
+	if not isFiniteNumber(airRestRoll) or airRestRoll < 0 then
+		airRestRoll = 0.018
+	end
+	side = side + air * airRestRoll * carryWeight
+	-- Pickaxe feel pass 55 round 04: jumping lifts the pick head a touch so it clears the shoulder.
+	if type(PickaxeCarry.AIR_REST_LIFT) ~= "number" and type(PickaxeCarry.AIR_REST_LIFT) ~= "string" then
+		PickaxeCarry.AIR_REST_LIFT = nil
+	end
+	local airRestLift = tonumber(PickaxeCarry.AIR_REST_LIFT) or 0.024
+	if not isFiniteNumber(airRestLift) or airRestLift < 0 then
+		airRestLift = 0.024
+	end
+	headLift = headLift + air * airRestLift * carryWeight
+	-- Pickaxe feel pass 56 round 04: jumping drifts the pick head back a touch behind the body.
+	if type(PickaxeCarry.AIR_REST_DRIFT) ~= "number" and type(PickaxeCarry.AIR_REST_DRIFT) ~= "string" then
+		PickaxeCarry.AIR_REST_DRIFT = nil
+	end
+	local airRestDrift = tonumber(PickaxeCarry.AIR_REST_DRIFT) or 0.020
+	if not isFiniteNumber(airRestDrift) or airRestDrift < 0 then
+		airRestDrift = 0.020
+	end
+	headBack = headBack + air * airRestDrift * carryWeight
+	-- Pickaxe feel pass 57 round 04: jumping pitches the pick head back a touch through the air.
+	if type(PickaxeCarry.AIR_REST_PITCH) ~= "number" and type(PickaxeCarry.AIR_REST_PITCH) ~= "string" then
+		PickaxeCarry.AIR_REST_PITCH = nil
+	end
+	local airRestPitch = tonumber(PickaxeCarry.AIR_REST_PITCH) or 0.014
+	if not isFiniteNumber(airRestPitch) or airRestPitch < 0 then
+		airRestPitch = 0.014
+	end
+	bend = bend - air * airRestPitch * carryWeight
+	-- Pickaxe feel pass 58 round 04: jumping tucks the pick slightly lower to clear the shoulder.
+	if type(PickaxeCarry.AIR_REST_TUCK) ~= "number" and type(PickaxeCarry.AIR_REST_TUCK) ~= "string" then
+		PickaxeCarry.AIR_REST_TUCK = nil
+	end
+	local airRestTuck = tonumber(PickaxeCarry.AIR_REST_TUCK) or 0.016
+	if not isFiniteNumber(airRestTuck) or airRestTuck < 0 then
+		airRestTuck = 0.016
+	end
+	lift = lift - air * airRestTuck * carryWeight
+	-- Pickaxe feel pass 59 round 04: jumping tips the pick head a little forward through the air.
+	if type(PickaxeCarry.AIR_REST_TIP) ~= "number" and type(PickaxeCarry.AIR_REST_TIP) ~= "string" then
+		PickaxeCarry.AIR_REST_TIP = nil
+	end
+	local airRestTip = tonumber(PickaxeCarry.AIR_REST_TIP) or 0.012
+	if not isFiniteNumber(airRestTip) or airRestTip < 0 then
+		airRestTip = 0.012
+	end
+	headBack = headBack - air * airRestTip * carryWeight
+	-- Pickaxe feel pass 60 round 04: jumping drifts the pick head slightly to the side.
+	if type(PickaxeCarry.AIR_REST_SIDE) ~= "number" and type(PickaxeCarry.AIR_REST_SIDE) ~= "string" then
+		PickaxeCarry.AIR_REST_SIDE = nil
+	end
+	local airRestSide = tonumber(PickaxeCarry.AIR_REST_SIDE) or 0.014
+	if not isFiniteNumber(airRestSide) or airRestSide < 0 then
+		airRestSide = 0.014
+	end
+	side = side - air * airRestSide * carryWeight
+	-- Pickaxe feel pass 61 round 04: jumping shifts the shaft slightly back through the air.
+	if type(PickaxeCarry.AIR_REST_BACK) ~= "number" and type(PickaxeCarry.AIR_REST_BACK) ~= "string" then
+		PickaxeCarry.AIR_REST_BACK = nil
+	end
+	local airRestBack = tonumber(PickaxeCarry.AIR_REST_BACK) or 0.010
+	if not isFiniteNumber(airRestBack) or airRestBack < 0 then
+		airRestBack = 0.010
+	end
+	back = back - air * airRestBack * carryWeight
 	side = side + strafeWave * strafeSway * carryWeight
 	lift = lift + math.abs(strafeWave) * strafeBob * carryWeight
+	-- Pass 38 round 06: a non-number, non-string AIR_STRAFE_CUT must not be passed to tonumber.
+	if type(PickaxeCarry.AIR_STRAFE_CUT) ~= "number" and type(PickaxeCarry.AIR_STRAFE_CUT) ~= "string" then
+		PickaxeCarry.AIR_STRAFE_CUT = nil
+	end
 	local airCut = tonumber(PickaxeCarry.AIR_STRAFE_CUT) or 0.35
 	if not isFiniteNumber(airCut) then
 		airCut = 0.35
@@ -1124,21 +2013,37 @@ local function feelPose(st, clock, weight)
 	side = side * (1 - air * airCut)
 	bend = bend * (1 - air * airCut)
 	lift = lift - math.abs(strafeWave) * strafeBob * carryWeight * air * airCut
+	-- Pass 38 round 06: a non-number, non-string AIR_STRAFE_LEAN must not be passed to tonumber.
+	if type(PickaxeCarry.AIR_STRAFE_LEAN) ~= "number" and type(PickaxeCarry.AIR_STRAFE_LEAN) ~= "string" then
+		PickaxeCarry.AIR_STRAFE_LEAN = nil
+	end
 	local airStrafeLean = tonumber(PickaxeCarry.AIR_STRAFE_LEAN) or 0.02
 	if not isFiniteNumber(airStrafeLean) then
 		airStrafeLean = 0.02
 	end
 	side = side + strafe * air * airStrafeLean * carryWeight
 	local backpedal = if isFiniteNumber(st.back) then math.clamp(st.back, 0, 1) else 0
+	-- Pass 38 round 06: a non-number, non-string BACK_PULL must not be passed to tonumber.
+	if type(PickaxeCarry.BACK_PULL) ~= "number" and type(PickaxeCarry.BACK_PULL) ~= "string" then
+		PickaxeCarry.BACK_PULL = nil
+	end
 	local backPull = tonumber(PickaxeCarry.BACK_PULL) or 0.08
 	if not isFiniteNumber(backPull) then
 		backPull = 0.08
 	end
 	local pull = backpedal * backPull * carryWeight
 	local turn = if isFiniteNumber(st.turn) then math.clamp(st.turn, -1, 1) else 0
+	-- Pass 38 round 06: a non-number, non-string TURN_SWAY must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_SWAY) ~= "number" and type(PickaxeCarry.TURN_SWAY) ~= "string" then
+		PickaxeCarry.TURN_SWAY = nil
+	end
 	local turnSway = tonumber(PickaxeCarry.TURN_SWAY) or 0.06
 	if not isFiniteNumber(turnSway) then
 		turnSway = 0.06
+	end
+	-- Pass 38 round 06: a non-number, non-string TURN_HEAD must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_HEAD) ~= "number" and type(PickaxeCarry.TURN_HEAD) ~= "string" then
+		PickaxeCarry.TURN_HEAD = nil
 	end
 	local turnHead = tonumber(PickaxeCarry.TURN_HEAD) or 0.05
 	if not isFiniteNumber(turnHead) then
@@ -1148,46 +2053,78 @@ local function feelPose(st, clock, weight)
 	local lag = -turn * turnHead * carryWeight
 	side = side + bank
 	bend = bend + lag
+	-- Pass 38 round 07: a non-number, non-string TURN_RUN_SWAY must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_RUN_SWAY) ~= "number" and type(PickaxeCarry.TURN_RUN_SWAY) ~= "string" then
+		PickaxeCarry.TURN_RUN_SWAY = nil
+	end
 	local turnRunSway = tonumber(PickaxeCarry.TURN_RUN_SWAY) or 0.4
 	if not isFiniteNumber(turnRunSway) or turnRunSway < 0 then
 		turnRunSway = 0.4
 	end
 	side = side + turn * run * turnRunSway * turnSway * carryWeight
 	local turnExit = if isFiniteNumber(st.turnExit) then math.clamp(st.turnExit, 0, 1) else 0
+	-- Pass 38 round 07: a non-number, non-string TURN_EXIT must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_EXIT) ~= "number" and type(PickaxeCarry.TURN_EXIT) ~= "string" then
+		PickaxeCarry.TURN_EXIT = nil
+	end
 	local turnExitSway = tonumber(PickaxeCarry.TURN_EXIT) or 0.018
 	if not isFiniteNumber(turnExitSway) then
 		turnExitSway = 0.018
 	end
 	side = side - turnExit * (if isFiniteNumber(st.lastTurnSign) then st.lastTurnSign else 0) * turnExitSway * carryWeight
+	-- Pass 38 round 07: a non-number, non-string TURN_EXIT_RUN must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_EXIT_RUN) ~= "number" and type(PickaxeCarry.TURN_EXIT_RUN) ~= "string" then
+		PickaxeCarry.TURN_EXIT_RUN = nil
+	end
 	local turnExitRun = tonumber(PickaxeCarry.TURN_EXIT_RUN) or 0.5
 	if not isFiniteNumber(turnExitRun) or turnExitRun < 0 then
 		turnExitRun = 0.5
 	end
 	side = side - turnExit * (if isFiniteNumber(st.lastTurnSign) then st.lastTurnSign else 0) * run * turnExitRun * carryWeight
 	local turnStart = if isFiniteNumber(st.turnStart) then math.clamp(st.turnStart, 0, 1) else 0
+	-- Pass 38 round 07: a non-number, non-string TURN_START must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_START) ~= "number" and type(PickaxeCarry.TURN_START) ~= "string" then
+		PickaxeCarry.TURN_START = nil
+	end
 	local turnStartSway = tonumber(PickaxeCarry.TURN_START) or 0.014
 	if not isFiniteNumber(turnStartSway) then
 		turnStartSway = 0.014
 	end
 	side = side + turnStart * (if isFiniteNumber(st.lastTurnSign) then st.lastTurnSign else 0) * turnStartSway * carryWeight
 	local strafeSettle = if isFiniteNumber(st.strafeSettle) then math.clamp(st.strafeSettle, 0, 1) else 0
+	-- Pass 38 round 08: a non-number, non-string STRAFE_STOP must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_STOP) ~= "number" and type(PickaxeCarry.STRAFE_STOP) ~= "string" then
+		PickaxeCarry.STRAFE_STOP = nil
+	end
 	local strafeSettleSway = tonumber(PickaxeCarry.STRAFE_STOP) or 0.015
 	if not isFiniteNumber(strafeSettleSway) then
 		strafeSettleSway = 0.015
 	end
 	side = side + strafeSettle * (if isFiniteNumber(st.lastStrafeSign) then st.lastStrafeSign else 0) * strafeSettleSway * carryWeight
 	local strafeFlip = if isFiniteNumber(st.strafeFlip) then math.clamp(st.strafeFlip, 0, 1) else 0
+	-- Pass 38 round 08: a non-number, non-string STRAFE_FLIP must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_FLIP) ~= "number" and type(PickaxeCarry.STRAFE_FLIP) ~= "string" then
+		PickaxeCarry.STRAFE_FLIP = nil
+	end
 	local strafeFlipSway = tonumber(PickaxeCarry.STRAFE_FLIP) or 0.022
 	if not isFiniteNumber(strafeFlipSway) then
 		strafeFlipSway = 0.022
 	end
 	side = side + strafeFlip * (if strafe >= 0 then 1 else -1) * strafeFlipSway * carryWeight
 	local strafePush = if isFiniteNumber(st.strafePush) then math.clamp(st.strafePush, 0, 1) else 0
+	-- Pass 38 round 08: a non-number, non-string STRAFE_PUSH must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_PUSH) ~= "number" and type(PickaxeCarry.STRAFE_PUSH) ~= "string" then
+		PickaxeCarry.STRAFE_PUSH = nil
+	end
 	local strafePushSway = tonumber(PickaxeCarry.STRAFE_PUSH) or 0.012
 	if not isFiniteNumber(strafePushSway) then
 		strafePushSway = 0.012
 	end
 	side = side + strafePush * (if isFiniteNumber(st.lastStrafeSign) then st.lastStrafeSign else 0) * strafePushSway * carryWeight
+	-- Pass 38 round 08: a non-number, non-string STRAFE_RUN_LEAN must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_RUN_LEAN) ~= "number" and type(PickaxeCarry.STRAFE_RUN_LEAN) ~= "string" then
+		PickaxeCarry.STRAFE_RUN_LEAN = nil
+	end
 	local strafeRunLean = tonumber(PickaxeCarry.STRAFE_RUN_LEAN) or 0.35
 	if not isFiniteNumber(strafeRunLean) or strafeRunLean < 0 then
 		strafeRunLean = 0.35
@@ -1196,22 +2133,38 @@ local function feelPose(st, clock, weight)
 	local swingLean = if isFiniteNumber(st.swingLean) then math.clamp(st.swingLean, -0.03, 0.03) else 0
 	side = side + swingLean * carryWeight
 	local pivot = if isFiniteNumber(st.pivot) then math.clamp(st.pivot, 0, 1) else 0
+	-- Pass 38 round 08: a non-number, non-string PIVOT_DIP must not be passed to tonumber.
+	if type(PickaxeCarry.PIVOT_DIP) ~= "number" and type(PickaxeCarry.PIVOT_DIP) ~= "string" then
+		PickaxeCarry.PIVOT_DIP = nil
+	end
 	local pivotDip = tonumber(PickaxeCarry.PIVOT_DIP) or 0.025
 	if not isFiniteNumber(pivotDip) then
 		pivotDip = 0.025
 	end
 	local dip = pivot * pivotDip * carryWeight
 	local land = if isFiniteNumber(st.land) then math.clamp(st.land, 0, 1) else 0
+	-- Pass 38 round 09: a non-number, non-string LAND_DIP must not be passed to tonumber.
+	if type(PickaxeCarry.LAND_DIP) ~= "number" and type(PickaxeCarry.LAND_DIP) ~= "string" then
+		PickaxeCarry.LAND_DIP = nil
+	end
 	local landDip = tonumber(PickaxeCarry.LAND_DIP) or 0.06
 	if not isFiniteNumber(landDip) then
 		landDip = 0.06
 	end
 	local landBoost = if isFiniteNumber(st.landBoost) then math.clamp(st.landBoost, 1, 1.35) else 1
+	-- Pass 38 round 09: a non-number, non-string LAND_MOVE_CUT must not be passed to tonumber.
+	if type(PickaxeCarry.LAND_MOVE_CUT) ~= "number" and type(PickaxeCarry.LAND_MOVE_CUT) ~= "string" then
+		PickaxeCarry.LAND_MOVE_CUT = nil
+	end
 	local landMoveCut = tonumber(PickaxeCarry.LAND_MOVE_CUT) or 0.35
 	if not isFiniteNumber(landMoveCut) or landMoveCut < 0 then
 		landMoveCut = 0.35
 	end
 	local landMove = math.clamp(1 - (pace + run) * landMoveCut, 0.4, 1)
+	-- Pass 38 round 09: a non-number, non-string LAND_STRAFE_CUT must not be passed to tonumber.
+	if type(PickaxeCarry.LAND_STRAFE_CUT) ~= "number" and type(PickaxeCarry.LAND_STRAFE_CUT) ~= "string" then
+		PickaxeCarry.LAND_STRAFE_CUT = nil
+	end
 	local landStrafeCut = tonumber(PickaxeCarry.LAND_STRAFE_CUT) or 0.25
 	if not isFiniteNumber(landStrafeCut) or landStrafeCut < 0 then
 		landStrafeCut = 0.25
@@ -1220,22 +2173,110 @@ local function feelPose(st, clock, weight)
 	landMove = landMove * math.clamp(1 - landStrafe * landStrafeCut, 0.5, 1)
 	local landDrop = land * landDip * carryWeight * landBoost * landMove
 	dip = dip + landDrop
+	-- Pass 38 round 09: a non-number, non-string LAND_HEAD must not be passed to tonumber.
+	if type(PickaxeCarry.LAND_HEAD) ~= "number" and type(PickaxeCarry.LAND_HEAD) ~= "string" then
+		PickaxeCarry.LAND_HEAD = nil
+	end
 	local landHead = tonumber(PickaxeCarry.LAND_HEAD) or 0.03
 	if not isFiniteNumber(landHead) or landHead < 0 then
 		landHead = 0.03
 	end
 	headLift = headLift - land * landHead * carryWeight
+	-- Pass 38 round 10: a non-number, non-string LAND_STRAFE_SWAY must not be passed to tonumber.
+	if type(PickaxeCarry.LAND_STRAFE_SWAY) ~= "number" and type(PickaxeCarry.LAND_STRAFE_SWAY) ~= "string" then
+		PickaxeCarry.LAND_STRAFE_SWAY = nil
+	end
 	local landStrafeSway = tonumber(PickaxeCarry.LAND_STRAFE_SWAY) or 0.012
 	if not isFiniteNumber(landStrafeSway) then
 		landStrafeSway = 0.012
 	end
 	side = side + land * strafe * landStrafeSway * carryWeight
+	-- Pickaxe feel pass 54 round 05: landing settles the pick head back onto the shoulder.
+	if type(PickaxeCarry.LAND_REST_ROLL) ~= "number" and type(PickaxeCarry.LAND_REST_ROLL) ~= "string" then
+		PickaxeCarry.LAND_REST_ROLL = nil
+	end
+	local landRestRoll = tonumber(PickaxeCarry.LAND_REST_ROLL) or 0.014
+	if not isFiniteNumber(landRestRoll) or landRestRoll < 0 then
+		landRestRoll = 0.014
+	end
+	side = side + math.sin(land * math.pi) * landRestRoll * carryWeight
+	-- Pickaxe feel pass 55 round 05: landing dips the shoulder rest before it settles.
+	if type(PickaxeCarry.LAND_REST_DIP) ~= "number" and type(PickaxeCarry.LAND_REST_DIP) ~= "string" then
+		PickaxeCarry.LAND_REST_DIP = nil
+	end
+	local landRestDip = tonumber(PickaxeCarry.LAND_REST_DIP) or 0.012
+	if not isFiniteNumber(landRestDip) or landRestDip < 0 then
+		landRestDip = 0.012
+	end
+	lift = lift - math.sin(land * math.pi) * landRestDip * carryWeight
+	-- Pickaxe feel pass 56 round 05: landing rolls the pick head back through the settle.
+	if type(PickaxeCarry.LAND_REST_REBOUND) ~= "number" and type(PickaxeCarry.LAND_REST_REBOUND) ~= "string" then
+		PickaxeCarry.LAND_REST_REBOUND = nil
+	end
+	local landRestRebound = tonumber(PickaxeCarry.LAND_REST_REBOUND) or 0.010
+	if not isFiniteNumber(landRestRebound) or landRestRebound < 0 then
+		landRestRebound = 0.010
+	end
+	bend = bend + math.sin(land * math.pi) * landRestRebound * carryWeight
+	-- Pickaxe feel pass 57 round 05: landing adds a small second settle bounce so the pick does not stop dead.
+	if type(PickaxeCarry.LAND_REST_SETTLE) ~= "number" and type(PickaxeCarry.LAND_REST_SETTLE) ~= "string" then
+		PickaxeCarry.LAND_REST_SETTLE = nil
+	end
+	local landRestSettle = tonumber(PickaxeCarry.LAND_REST_SETTLE) or 0.010
+	if not isFiniteNumber(landRestSettle) or landRestSettle < 0 then
+		landRestSettle = 0.010
+	end
+	lift = lift + math.sin(land * math.pi * 2) * landRestSettle * carryWeight
+	-- Pickaxe feel pass 58 round 05: landing tips the pick head forward through the settle.
+	if type(PickaxeCarry.LAND_REST_TIP) ~= "number" and type(PickaxeCarry.LAND_REST_TIP) ~= "string" then
+		PickaxeCarry.LAND_REST_TIP = nil
+	end
+	local landRestTip = tonumber(PickaxeCarry.LAND_REST_TIP) or 0.008
+	if not isFiniteNumber(landRestTip) or landRestTip < 0 then
+		landRestTip = 0.008
+	end
+	headLift = headLift + math.sin(land * math.pi) * landRestTip * carryWeight
+	-- Pickaxe feel pass 59 round 05: landing shifts the pick back a little as the body absorbs the fall.
+	if type(PickaxeCarry.LAND_REST_BACK) ~= "number" and type(PickaxeCarry.LAND_REST_BACK) ~= "string" then
+		PickaxeCarry.LAND_REST_BACK = nil
+	end
+	local landRestBack = tonumber(PickaxeCarry.LAND_REST_BACK) or 0.007
+	if not isFiniteNumber(landRestBack) or landRestBack < 0 then
+		landRestBack = 0.007
+	end
+	back = back - math.sin(land * math.pi) * landRestBack * carryWeight
+	-- Pickaxe feel pass 60 round 05: landing rolls the pick head slightly with the settle.
+	if type(PickaxeCarry.LAND_REST_HEAD) ~= "number" and type(PickaxeCarry.LAND_REST_HEAD) ~= "string" then
+		PickaxeCarry.LAND_REST_HEAD = nil
+	end
+	local landRestHead = tonumber(PickaxeCarry.LAND_REST_HEAD) or 0.006
+	if not isFiniteNumber(landRestHead) or landRestHead < 0 then
+		landRestHead = 0.006
+	end
+	headBack = headBack + math.sin(land * math.pi) * landRestHead * carryWeight
+	-- Pickaxe feel pass 61 round 05: landing shifts the pick head slightly to the side with the settle.
+	if type(PickaxeCarry.LAND_REST_SIDE) ~= "number" and type(PickaxeCarry.LAND_REST_SIDE) ~= "string" then
+		PickaxeCarry.LAND_REST_SIDE = nil
+	end
+	local landRestSide = tonumber(PickaxeCarry.LAND_REST_SIDE) or 0.008
+	if not isFiniteNumber(landRestSide) or landRestSide < 0 then
+		landRestSide = 0.008
+	end
+	side = side + math.sin(land * math.pi) * landRestSide * carryWeight
 	local accelOut = accel
+	-- Pass 38 round 10: a non-number, non-string LAND_REBOUND must not be passed to tonumber.
+	if type(PickaxeCarry.LAND_REBOUND) ~= "number" and type(PickaxeCarry.LAND_REBOUND) ~= "string" then
+		PickaxeCarry.LAND_REBOUND = nil
+	end
 	local landRebound = tonumber(PickaxeCarry.LAND_REBOUND) or 0.022
 	if not isFiniteNumber(landRebound) then
 		landRebound = 0.022
 	end
 	local rebound = math.sin(land * math.pi) * landRebound * carryWeight
+	-- Pass 38 round 10: a non-number, non-string LAND_REBOUND_MOVE_CUT must not be passed to tonumber.
+	if type(PickaxeCarry.LAND_REBOUND_MOVE_CUT) ~= "number" and type(PickaxeCarry.LAND_REBOUND_MOVE_CUT) ~= "string" then
+		PickaxeCarry.LAND_REBOUND_MOVE_CUT = nil
+	end
 	local reboundMoveCut = tonumber(PickaxeCarry.LAND_REBOUND_MOVE_CUT) or 0.4
 	if not isFiniteNumber(reboundMoveCut) or reboundMoveCut < 0 then
 		reboundMoveCut = 0.4
@@ -1243,24 +2284,40 @@ local function feelPose(st, clock, weight)
 	rebound = rebound * math.clamp(1 - (pace + run) * reboundMoveCut, 0.5, 1)
 	lift = lift + rebound
 	local shift = if isFiniteNumber(st.shift) then math.clamp(st.shift, 0, 1) else 0
+	-- Pass 38 round 10: a non-number, non-string SHIFT_DIP must not be passed to tonumber.
+	if type(PickaxeCarry.SHIFT_DIP) ~= "number" and type(PickaxeCarry.SHIFT_DIP) ~= "string" then
+		PickaxeCarry.SHIFT_DIP = nil
+	end
 	local shiftDip = tonumber(PickaxeCarry.SHIFT_DIP) or 0.018
 	if not isFiniteNumber(shiftDip) then
 		shiftDip = 0.018
 	end
 	dip = dip + shift * shiftDip * carryWeight
 	local runSettle = if isFiniteNumber(st.runSettle) then math.clamp(st.runSettle, 0, 1) else 0
+	-- Pass 38 round 10: a non-number, non-string SETTLE_DIP must not be passed to tonumber.
+	if type(PickaxeCarry.SETTLE_DIP) ~= "number" and type(PickaxeCarry.SETTLE_DIP) ~= "string" then
+		PickaxeCarry.SETTLE_DIP = nil
+	end
 	local settleDip = tonumber(PickaxeCarry.SETTLE_DIP) or 0.016
 	if not isFiniteNumber(settleDip) then
 		settleDip = 0.016
 	end
 	dip = dip + runSettle * settleDip * carryWeight
 	local walkStop = if isFiniteNumber(st.walkStop) then math.clamp(st.walkStop, 0, 1) else 0
+	-- Pass 38 round 10: a non-number, non-string WALK_STOP must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_STOP) ~= "number" and type(PickaxeCarry.WALK_STOP) ~= "string" then
+		PickaxeCarry.WALK_STOP = nil
+	end
 	local walkStopDip = tonumber(PickaxeCarry.WALK_STOP) or 0.014
 	if not isFiniteNumber(walkStopDip) then
 		walkStopDip = 0.014
 	end
 	dip = dip + walkStop * walkStopDip * carryWeight
 	local runStop = if isFiniteNumber(st.runStop) then math.clamp(st.runStop, 0, 1) else 0
+	-- Pass 38 round 10: a non-number, non-string RUN_STOP must not be passed to tonumber.
+	if type(PickaxeCarry.RUN_STOP) ~= "number" and type(PickaxeCarry.RUN_STOP) ~= "string" then
+		PickaxeCarry.RUN_STOP = nil
+	end
 	local runStopDip = tonumber(PickaxeCarry.RUN_STOP) or 0.018
 	if not isFiniteNumber(runStopDip) then
 		runStopDip = 0.018
@@ -1270,6 +2327,17 @@ local function feelPose(st, clock, weight)
 	lift = lift - swingDrop * carryWeight
 	local swingLift = if isFiniteNumber(st.swingLift) then math.clamp(st.swingLift, -0.02, 0.02) else 0
 	lift = lift + swingLift * carryWeight
+	-- Pickaxe feel pass 72 round 04: cap side and back carry offsets so walk, run, jump and land never push the pickaxe off the shoulder.
+	local carrySideCap = math.clamp(tonumber(PickaxeCarry.CARRY_SIDE_CAP) or 0.12, 0.02, 0.25)
+	if not isFiniteNumber(carrySideCap) then
+		carrySideCap = 0.12
+	end
+	side = math.clamp(side, -carrySideCap, carrySideCap)
+	local carryBackCap = math.clamp(tonumber(PickaxeCarry.CARRY_BACK_CAP) or 0.12, 0.02, 0.25)
+	if not isFiniteNumber(carryBackCap) then
+		carryBackCap = 0.12
+	end
+	back = math.clamp(back, -carryBackCap, carryBackCap)
 	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut, drop = swingDrop, shift = shift, turnLead = turnLead, flip = strafeFlip, landBoost = landBoost, backStart = backStart, lean = swingLean, swingLift = swingLift, settle = runSettle, walkPush = walkPush, turnExit = turnExit, strafeSettle = strafeSettle, backSettle = backSettle, runPush = runPush, strafePush = strafePush, turnStart = turnStart, walkStop = walkStop, runStop = runStop }
 end
 
@@ -1312,12 +2380,183 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 	local shoulder = torsoPos + safeOffset
 	local headEnd = shoulder + headAxis * 1.15
 	local carryInTorso = CFrame.lookAt(shoulder, headEnd)
+	-- Shoulder rest geometry: grip point in front of the right chest, shaft back over the shoulder.
+	local okGrip, rawGrip = finiteVector3(PickaxeCarry.SHOULDER_GRIP)
+	local gripBase = if okGrip and rawGrip then rawGrip else Vector3.new(1.42, 0.32, -0.58)
+	local okShaft, rawShaft = finiteVector3(PickaxeCarry.SHOULDER_HEAD_DIR)
+	local shaftAxis = if okShaft and rawShaft then rawShaft else Vector3.new(0.08, 0.62, 0.78).Unit
+	if shaftAxis.Magnitude < 0.05 then
+		shaftAxis = Vector3.new(0.08, 0.62, 0.78).Unit
+	else
+		shaftAxis = shaftAxis.Unit
+	end
+	local shoulderSide = math.clamp(side, -0.06, 0.06)
+	local grip = torsoPos + gripBase + Vector3.new(shoulderSide, lift - dip, back - pull)
+	local okPivot, rawPivot = finiteVector3(PickaxeCarry.SHOULDER_PIVOT)
+	local pivotBase = if okPivot and rawPivot then rawPivot else Vector3.new(1, 0.5, 0)
+	local reach = tonumber(PickaxeCarry.SHOULDER_ARM_LENGTH) or 0.78
+	if not isFiniteNumber(reach) or reach < 0.5 then
+		reach = 0.78
+	end
+	local gripRel = grip - (torsoPos + pivotBase)
+	if gripRel.Magnitude > 0.05 then
+		grip = torsoPos + pivotBase + gripRel.Unit * reach
+	end
+	local rawShaft = shaftAxis + Vector3.new(bend, headLift, headBack)
+	local shaft = if rawShaft.Magnitude < 0.05 then Vector3.new(0.08, 0.62, 0.78).Unit else rawShaft.Unit
+	local buttAxis = -shaft
+	local tipsAxis = Vector3.new(0, 0, 1) - shaft * shaft.Z
+	if tipsAxis.Magnitude < 0.05 then
+		tipsAxis = Vector3.new(0, 0, 1)
+	else
+		tipsAxis = tipsAxis.Unit
+	end
+	local acrossAxis = tipsAxis:Cross(buttAxis).Unit
+	-- Pickaxe feel pass 72 round 03: a small fixed rest tilt, yaw and roll keep the handle on the shoulder and the head untwisted.
+	local restTiltDeg = tonumber(PickaxeCarry.REST_TILT_DEG) or 6
+	if not isFiniteNumber(restTiltDeg) then
+		restTiltDeg = 6
+	end
+	local restYawDeg = tonumber(PickaxeCarry.REST_YAW_DEG) or -4
+	if not isFiniteNumber(restYawDeg) then
+		restYawDeg = -4
+	end
+	local restRollDeg = tonumber(PickaxeCarry.REST_ROLL_DEG) or -8
+	if not isFiniteNumber(restRollDeg) then
+		restRollDeg = -8
+	end
+	local handleCF = CFrame.fromMatrix(grip + shaft * 1.265, buttAxis, acrossAxis, tipsAxis) * CFrame.Angles(math.rad(math.clamp(restTiltDeg, -15, 15)), math.rad(math.clamp(restYawDeg, -15, 15)), math.rad(math.clamp(restRollDeg, -15, 15)))
+	local c1 = if finiteCFrame(carryC1) then carryC1 else CFrame.new(1.265, 0, 0)
+	carryInTorso = handleCF * c1
 	return armCFrame:Inverse() * carryInTorso
+end
+
+local function canonicalShoulderC0(): CFrame
+	-- Stock R6 Right Shoulder C0 from StarterCharacter.rbxmx (arm hangs straight down at rest).
+	return CFrame.new(1, 0.5, 0) * CFrame.Angles(0, math.pi * 0.5, 0)
+end
+
+local function canonicalShoulderC1(): CFrame
+	-- Stock R6 Right Shoulder C1 from StarterCharacter.rbxmx.
+	return CFrame.new(-0.5, 0.5, 0) * CFrame.Angles(0, math.pi * 0.5, 0)
+end
+
+local function restShoulderBase(candidate, shoulder): boolean
+	-- A carry/swing pose lies horizontal; only a true rest C0 keeps the arm hanging down.
+	if not finiteCFrame(candidate) then
+		return false
+	end
+	local c1 = if shoulder and finiteCFrame(shoulder.C1) then shoulder.C1 else canonicalShoulderC1()
+	local armRest = candidate * c1:Inverse()
+	local restVec = armRest:PointToWorldSpace(Vector3.new(0, -0.82, 0)) - candidate.Position
+	local ok, vec = finiteVector3(restVec)
+	if not ok or not vec then
+		return false
+	end
+	return vec.Magnitude >= 0.05 and math.abs(vec.Y) >= 0.05
+end
+
+local function findRightShoulder(character, torso, arm)
+	local candidate = if torso then torso:FindFirstChild("Right Shoulder") else nil
+	if candidate and candidate:IsA("Motor6D") then
+		local part0Ok = candidate.Part0 == nil or candidate.Part0 == torso
+		local part1Ok = candidate.Part1 == nil or candidate.Part1 == arm
+		if part0Ok and part1Ok then
+			return candidate
+		end
+	end
+	if typeof(character) == "Instance" then
+		for _, item in ipairs(character:GetDescendants()) do
+			if item.Name == "Right Shoulder" and item:IsA("Motor6D") then
+				local part0Ok = item.Part0 == nil or item.Part0 == torso
+				local part1Ok = item.Part1 == nil or item.Part1 == arm
+				if part0Ok and part1Ok then
+					return item
+				end
+			end
+		end
+	end
+	if candidate and candidate:IsA("Motor6D") then
+		return candidate
+	end
+	return nil
+end
+
+local function carryShoulderC0(st, feel): CFrame?
+	if not st or not st.torso or not st.shoulder or not finiteCFrame(st.shoulderBaseC0) then
+		return nil
+	end
+	local base = st.shoulderBaseC0
+	local pivot = base.Position
+	local torsoPos = if finiteCFrame(st.torso.CFrame) then st.torso.CFrame.Position else Vector3.zero
+	local okGrip, rawGrip = finiteVector3(PickaxeCarry.SHOULDER_GRIP)
+	local gripBase = if okGrip and rawGrip then rawGrip else Vector3.new(1.42, 0.32, -0.58)
+	local side = if feel and isFiniteNumber(feel.side) then math.clamp(feel.side, -0.25, 0.25) else 0
+	local lift = if feel and isFiniteNumber(feel.lift) then math.clamp(feel.lift, -0.25, 0.25) else 0
+	local back = if feel and isFiniteNumber(feel.back) then math.clamp(feel.back, -0.2, 0.2) else 0
+	local dip = if feel and isFiniteNumber(feel.dip) then math.clamp(feel.dip, -0.15, 0.15) else 0
+	local pull = if feel and isFiniteNumber(feel.pull) then math.clamp(feel.pull, -0.2, 0.2) else 0
+	local shoulderSide = math.clamp(side, -0.06, 0.06)
+	local grip = torsoPos + gripBase + Vector3.new(shoulderSide, lift - dip, back - pull)
+	local shoulderPos = torsoPos + pivot
+	local d = grip - shoulderPos
+	if d.Magnitude < 0.05 then
+		return nil
+	end
+	local c1 = if finiteCFrame(st.shoulder.C1) then st.shoulder.C1 else CFrame.identity
+	local armRest = base * c1:Inverse()
+	local armSize = st.arm.Size
+	local armHalf = if typeof(armSize) == "Vector3" and isFiniteNumber(armSize.Y) then math.max(0.1, armSize.Y * 0.5 - 0.18) else 0.82
+	local handRest = armRest:PointToWorldSpace(Vector3.new(0, -armHalf, 0))
+	local vRest = handRest - pivot
+	local reach = vRest.Magnitude
+	local vx, vy = vRest.X, vRest.Y
+	if reach < 0.05 or math.abs(vy) < 0.05 then
+		-- A posed base captured mid-carry/mid-swing cannot give a rest arm vector. Rebuild from stock R6.
+		base = canonicalShoulderC0()
+		c1 = canonicalShoulderC1()
+		pivot = base.Position
+		shoulderPos = torsoPos + pivot
+		d = grip - shoulderPos
+		armRest = base * c1:Inverse()
+		handRest = armRest:PointToWorldSpace(Vector3.new(0, -armHalf, 0))
+		vRest = handRest - pivot
+		reach = vRest.Magnitude
+		vx, vy = vRest.X, vRest.Y
+	end
+	if reach < 0.05 or math.abs(vy) < 0.05 then
+		return canonicalShoulderC0()
+	end
+	d = d.Unit * reach
+	local b = d.Unit
+	local e = Vector3.new(1, 0, 0)
+	local ePerp = e - b * e:Dot(b)
+	if ePerp.Magnitude < 0.05 then
+		ePerp = Vector3.new(0, 0, 1) - b * b.Z
+	end
+	if ePerp.Magnitude < 0.05 then
+		return nil
+	end
+	ePerp = ePerp.Unit
+	local xDot = math.clamp(vx / reach, -0.95, 0.95)
+	local xAxis = (b * xDot + ePerp * math.sqrt(1 - xDot * xDot)).Unit
+	local yAxis = (d - xAxis * vx) / vy
+	if yAxis.Magnitude < 0.05 then
+		return nil
+	end
+	yAxis = yAxis.Unit
+	local zAxis = xAxis:Cross(yAxis).Unit
+	local rot = CFrame.fromMatrix(Vector3.zero, xAxis, yAxis, zAxis)
+	return CFrame.new(pivot) * rot * CFrame.new(-pivot) * base
 end
 
 local function resolve(st)
 	local tool = st.tool
 	local handle = tool:FindFirstChild("Handle")
+	-- Pass 56 round 11: a non-Instance Handle child must not call :IsA in resolve.
+	if handle ~= nil and typeof(handle) ~= "Instance" then
+		handle = nil
+	end
 	if not handle or not handle:IsA("BasePart") then
 		return nil
 	end
@@ -1326,6 +2565,13 @@ local function resolve(st)
 	end
 	local arm = st.character:FindFirstChild("Right Arm")
 	local torso = st.character:FindFirstChild("Torso")
+	-- Pass 56 round 12: non-Instance arm or torso children must not call :IsA in resolve.
+	if arm ~= nil and typeof(arm) ~= "Instance" then
+		arm = nil
+	end
+	if torso ~= nil and typeof(torso) ~= "Instance" then
+		torso = nil
+	end
 	if not arm or not torso then
 		return nil
 	end
@@ -1333,6 +2579,10 @@ local function resolve(st)
 		return nil
 	end
 	local joint = handle:FindFirstChild("HGGrip") or arm:FindFirstChild("HGGrip")
+	-- Pass 56 round 13: a non-Instance HGGrip child must not call :IsA in resolve.
+	if joint ~= nil and typeof(joint) ~= "Instance" then
+		joint = nil
+	end
 	if not joint or not joint:IsA("Motor6D") then
 		return nil
 	end
@@ -1343,6 +2593,28 @@ local function resolve(st)
 	st.arm = arm
 	st.torso = torso
 	st.joint = joint
+	local shoulder = torso:FindFirstChild("Right Shoulder")
+	-- Pass 56 round 14: a non-Instance shoulder child must not call :IsA in resolve.
+	if shoulder ~= nil and typeof(shoulder) ~= "Instance" then
+		shoulder = nil
+	end
+	if shoulder and (not shoulder:IsA("Motor6D") or shoulder.Part0 ~= torso or shoulder.Part1 ~= arm) then
+		shoulder = findRightShoulder(st.character, torso, arm)
+	end
+	if not shoulder then
+		shoulder = findRightShoulder(st.character, torso, arm)
+	end
+	if shoulder then
+		if not finiteCFrame(st.shoulderBaseC0) and finiteCFrame(shoulder.C0) then
+			st.shoulderBaseC0 = shoulder.C0
+		end
+		if not restShoulderBase(st.shoulderBaseC0, shoulder) then
+			st.shoulderBaseC0 = canonicalShoulderC0()
+		end
+		st.shoulder = shoulder
+	else
+		st.shoulder = nil
+	end
 	local attr = joint:GetAttribute("GripC0")
 	if finiteCFrame(attr) then
 		st.restC0 = attr
@@ -1355,6 +2627,15 @@ local function resolve(st)
 	return joint
 end
 
+local function dropDiedConn(st)
+	if st and st.diedConn then
+		pcall(function()
+			st.diedConn:Disconnect()
+		end)
+		st.diedConn = nil
+	end
+end
+
 function PickaxeCarry.step(dt)
 	local st = state
 	if not st then
@@ -1364,12 +2645,14 @@ function PickaxeCarry.step(dt)
 	if not character or not tool then
 		restore(st)
 		clearAttributes(character, tool)
+		dropDiedConn(st)
 		state = nil
 		return
 	end
 	if not character.Parent or tool.Parent ~= character then
 		restore(st)
 		clearAttributes(character, tool)
+		dropDiedConn(st)
 		state = nil
 		return
 	end
@@ -1377,15 +2660,26 @@ function PickaxeCarry.step(dt)
 	if not joint then
 		restore(st)
 		clearAttributes(character, tool)
+		dropDiedConn(st)
 		state = nil
+		return
+	end
+	if not st.shoulder then
+		-- No R6 Right Shoulder yet: keep the pickaxe at its rest grip in the right hand, never slide it alone.
+		restore(st)
 		return
 	end
 	local step = if type(dt) == "number" and dt == dt and dt > 0 and dt ~= math.huge then math.min(dt, 0.1) else (1 / 60)
 	local stepClamped = step
+	-- Pass 32 round 14: a non-number, non-string BLEND_SECONDS must not be passed to tonumber.
+	if type(PickaxeCarry.BLEND_SECONDS) ~= "number" and type(PickaxeCarry.BLEND_SECONDS) ~= "string" then
+		PickaxeCarry.BLEND_SECONDS = nil
+	end
 	local blend = tonumber(PickaxeCarry.BLEND_SECONDS)
 	if not blend or blend ~= blend or blend <= 0 or math.abs(blend) == math.huge then
 		blend = 0.2
 	end
+	local swingingNow = PickaxeCarry.isSwinging(character)
 	local target = PickaxeCarry.targetFor(st.tool, st.character)
 	local rawStage = character:GetAttribute("HG_ComboStage") or character:GetAttribute("HG_SwingStage") or 1
 	local rhythm = PickaxeCarry.rhythmFor(rawStage)
@@ -1397,6 +2691,10 @@ function PickaxeCarry.step(dt)
 	local dropTarget = if target == 0 then PickaxeCarry.swingDropFor(rawStage) else 0
 	local stageDepth = PickaxeCarry.dropDepthFor(rawStage)
 	dropTarget = dropTarget * stageDepth
+	-- Pass 38 round 11: a non-number, non-string DROP_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.DROP_BLEND) ~= "number" and type(PickaxeCarry.DROP_BLEND) ~= "string" then
+		PickaxeCarry.DROP_BLEND = nil
+	end
 	local dropBlend = tonumber(PickaxeCarry.DROP_BLEND) or 0.10
 	if not isFiniteNumber(dropBlend) or dropBlend <= 0 then
 		dropBlend = 0.10
@@ -1411,6 +2709,10 @@ function PickaxeCarry.step(dt)
 	local leanDepth = PickaxeCarry.leanDepthFor(rawStage)
 	leanTarget = leanTarget * leanDepth
 	local stageLean = PickaxeCarry.leanBlendFor(rawStage)
+	-- Pass 38 round 11: a non-number, non-string LEAN_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.LEAN_BLEND) ~= "number" and type(PickaxeCarry.LEAN_BLEND) ~= "string" then
+		PickaxeCarry.LEAN_BLEND = nil
+	end
 	local leanBlend = tonumber(PickaxeCarry.LEAN_BLEND) or 0.09
 	if not isFiniteNumber(leanBlend) or leanBlend <= 0 then
 		leanBlend = 0.09
@@ -1425,6 +2727,10 @@ function PickaxeCarry.step(dt)
 	local liftDepth = PickaxeCarry.liftDepthFor(rawStage)
 	liftTarget = liftTarget * liftDepth
 	local stageLift = PickaxeCarry.swingLiftBlendFor(rawStage)
+	-- Pass 38 round 11: a non-number, non-string SWING_LIFT_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.SWING_LIFT_BLEND) ~= "number" and type(PickaxeCarry.SWING_LIFT_BLEND) ~= "string" then
+		PickaxeCarry.SWING_LIFT_BLEND = nil
+	end
 	local liftBlend = tonumber(PickaxeCarry.SWING_LIFT_BLEND) or 0.08
 	if not isFiniteNumber(liftBlend) or liftBlend <= 0 then
 		liftBlend = 0.08
@@ -1442,6 +2748,10 @@ function PickaxeCarry.step(dt)
 		end
 		st.returnHold += step
 		local hold = PickaxeCarry.returnHoldFor(rawStage)
+		-- Pass 38 round 12: a non-number, non-string RETURN_HOLD_MOVE_CUT must not be passed to tonumber.
+		if type(PickaxeCarry.RETURN_HOLD_MOVE_CUT) ~= "number" and type(PickaxeCarry.RETURN_HOLD_MOVE_CUT) ~= "string" then
+			PickaxeCarry.RETURN_HOLD_MOVE_CUT = nil
+		end
 		local holdCut = tonumber(PickaxeCarry.RETURN_HOLD_MOVE_CUT) or 0.35
 		if not isFiniteNumber(holdCut) or holdCut < 0 then
 			holdCut = 0.35
@@ -1451,6 +2761,10 @@ function PickaxeCarry.step(dt)
 		local holdMove = math.clamp(1 - (holdPace + holdRun) * holdCut, 0.3, 1)
 		hold = hold * holdMove
 		local holdStrafe = if isFiniteNumber(st.strafe) then math.abs(st.strafe) else 0
+		-- Pass 38 round 12: a non-number, non-string RETURN_HOLD_STRAFE_CUT must not be passed to tonumber.
+		if type(PickaxeCarry.RETURN_HOLD_STRAFE_CUT) ~= "number" and type(PickaxeCarry.RETURN_HOLD_STRAFE_CUT) ~= "string" then
+			PickaxeCarry.RETURN_HOLD_STRAFE_CUT = nil
+		end
 		local holdStrafeCut = tonumber(PickaxeCarry.RETURN_HOLD_STRAFE_CUT) or 0.2
 		if not isFiniteNumber(holdStrafeCut) or holdStrafeCut < 0 then
 			holdStrafeCut = 0.2
@@ -1458,6 +2772,10 @@ function PickaxeCarry.step(dt)
 		local holdStrafeMove = math.clamp(1 - holdStrafe * holdStrafeCut, 0.5, 1)
 		hold = hold * holdStrafeMove
 		local holdBack = if isFiniteNumber(st.back) then math.clamp(st.back, 0, 1) else 0
+		-- Pass 38 round 12: a non-number, non-string RETURN_HOLD_BACK_CUT must not be passed to tonumber.
+		if type(PickaxeCarry.RETURN_HOLD_BACK_CUT) ~= "number" and type(PickaxeCarry.RETURN_HOLD_BACK_CUT) ~= "string" then
+			PickaxeCarry.RETURN_HOLD_BACK_CUT = nil
+		end
 		local holdBackCut = tonumber(PickaxeCarry.RETURN_HOLD_BACK_CUT) or 0.25
 		if not isFiniteNumber(holdBackCut) or holdBackCut < 0 then
 			holdBackCut = 0.25
@@ -1481,6 +2799,10 @@ function PickaxeCarry.step(dt)
 		st.weight = math.max(0, st.weight - rate)
 	end
 	if target == 0 then
+		-- Pass 38 round 11: a non-number, non-string OFF_BLEND_SECONDS must not be passed to tonumber.
+		if type(PickaxeCarry.OFF_BLEND_SECONDS) ~= "number" and type(PickaxeCarry.OFF_BLEND_SECONDS) ~= "string" then
+			PickaxeCarry.OFF_BLEND_SECONDS = nil
+		end
 		local offBlend = tonumber(PickaxeCarry.OFF_BLEND_SECONDS)
 		if not offBlend or offBlend ~= offBlend or offBlend <= 0 or math.abs(offBlend) == math.huge then
 			offBlend = 0.12
@@ -1491,12 +2813,20 @@ function PickaxeCarry.step(dt)
 		st.weight = math.max(0, st.weight - offExtra * rhythmScale)
 	end
 	if target == 1 and st.weight < 1 then
+		-- Pass 38 round 11: a non-number, non-string RETURN_BLEND_SECONDS must not be passed to tonumber.
+		if type(PickaxeCarry.RETURN_BLEND_SECONDS) ~= "number" and type(PickaxeCarry.RETURN_BLEND_SECONDS) ~= "string" then
+			PickaxeCarry.RETURN_BLEND_SECONDS = nil
+		end
 		local returnBlend = tonumber(PickaxeCarry.RETURN_BLEND_SECONDS)
 		if not returnBlend or returnBlend ~= returnBlend or returnBlend <= 0 or math.abs(returnBlend) == math.huge then
 			returnBlend = 0.24
 		end
 		local soften = math.clamp(blend / (returnBlend * stageReturn), 0.5, 1)
 		st.weight = math.max(0, st.weight - rate * (1 - soften) * rhythmReturn)
+	end
+	-- Pass 38 round 11: a non-number, non-string WEIGHT_SNAP must not be passed to tonumber.
+	if type(PickaxeCarry.WEIGHT_SNAP) ~= "number" and type(PickaxeCarry.WEIGHT_SNAP) ~= "string" then
+		PickaxeCarry.WEIGHT_SNAP = nil
 	end
 	local weightSnap = tonumber(PickaxeCarry.WEIGHT_SNAP) or 0.12
 	if not isFiniteNumber(weightSnap) or weightSnap < 0 then
@@ -1513,12 +2843,21 @@ function PickaxeCarry.step(dt)
 	end
 	motionNow(st, step)
 	local feel = feelPose(st, os.clock(), weight)
+	carryC1 = joint.C1
 	local carryC0 = carryBasis(st.arm.CFrame, st.torso.CFrame, feel)
 	if not finiteCFrame(carryC0) then
 		restore(st)
 		return
 	end
 	joint.C0 = st.restC0:Lerp(carryC0, eased)
+	if not swingingNow and st.shoulder and finiteCFrame(st.shoulderBaseC0) then
+		local shoulderTarget = carryShoulderC0(st, feel)
+		if finiteCFrame(shoulderTarget) then
+			st.shoulder.C0 = st.shoulderBaseC0:Lerp(shoulderTarget, eased)
+		else
+			st.shoulder.C0 = st.shoulderBaseC0
+		end
+	end
 	local pose = if weight <= 0 then "grip" elseif target == 1 and weight >= 1 then "carry" elseif target == 1 then "blend" else "swing"
 	character:SetAttribute("HG_PickCarry", target)
 	character:SetAttribute("HG_PickCarryState", pose)
@@ -1550,6 +2889,10 @@ function PickaxeCarry.step(dt)
 	character:SetAttribute("HG_PickCarryBackStart", math.floor((feel and feel.backStart or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryLean", math.floor((feel and feel.lean or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarrySwingLift", math.floor((feel and feel.swingLift or 0) * 100) / 100)
+	-- Pass 32 round 15: a non-number, non-string stage attribute must not be passed to tonumber.
+	if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
+		rawStage = 1
+	end
 	local stageShown = tonumber(rawStage) or 1
 	if stageShown ~= stageShown or stageShown == math.huge or stageShown == -math.huge then
 		stageShown = 1
@@ -1578,10 +2921,18 @@ local function ensureBound()
 end
 
 function PickaxeCarry.attach(tool, character)
+	-- Pass 26 round 17: a non-Instance tool or character must not be read for its parent or :IsA.
+	if typeof(character) ~= "Instance" or typeof(tool) ~= "Instance" then
+		return nil
+	end
 	if not character or not character.Parent then
 		return nil
 	end
 	if not tool or not tool:IsA("Tool") then
+		return nil
+	end
+	-- Pass 27 round 09: a non-pickaxe Tool must not attach the shoulder carry.
+	if tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return nil
 	end
 	if tool.Enabled == false then
@@ -1591,6 +2942,10 @@ function PickaxeCarry.attach(tool, character)
 		return nil
 	end
 	local handle = tool:FindFirstChild("Handle")
+	-- Pass 55 round 14: a non-Instance Handle child must not call :IsA.
+	if handle ~= nil and typeof(handle) ~= "Instance" then
+		handle = nil
+	end
 	if not handle or not handle:IsA("BasePart") then
 		return nil
 	end
@@ -1614,11 +2969,37 @@ function PickaxeCarry.attach(tool, character)
 		return nil
 	end
 	local arm = character:FindFirstChild("Right Arm")
+	local torso = character:FindFirstChild("Torso")
+	-- Pass 54 round 19: non-Instance arm or torso children must not be walked for a shoulder.
+	if arm ~= nil and typeof(arm) ~= "Instance" then
+		arm = nil
+	end
+	if torso ~= nil and typeof(torso) ~= "Instance" then
+		torso = nil
+	end
+	local shoulder = if torso then torso:FindFirstChild("Right Shoulder") else nil
+	if shoulder and (not shoulder:IsA("Motor6D") or shoulder.Part0 ~= torso or shoulder.Part1 ~= arm) then
+		shoulder = findRightShoulder(character, torso, arm)
+	end
+	if not shoulder then
+		shoulder = findRightShoulder(character, torso, arm)
+	end
+	if not shoulder then
+		return nil
+	end
+	local shoulderBaseC0 = if finiteCFrame(shoulder.C0) and restShoulderBase(shoulder.C0, shoulder) then shoulder.C0 else canonicalShoulderC0()
 	local joint = handle:FindFirstChild("HGGrip")
 	if not joint and arm then
 		joint = arm:FindFirstChild("HGGrip")
 	end
 	if not joint or not joint:IsA("Motor6D") or joint.Part1 ~= handle then
+		return nil
+	end
+	-- Pass 22 round 18: a grip on a non-BasePart arm or a joint to another Part0 must not be used.
+	if not arm or not arm:IsA("BasePart") then
+		return nil
+	end
+	if joint.Part0 ~= arm then
 		return nil
 	end
 	local attr = joint:GetAttribute("GripC0")
@@ -1643,6 +3024,8 @@ function PickaxeCarry.attach(tool, character)
 		handle = handle,
 		joint = joint,
 		restC0 = rest,
+		shoulder = shoulder,
+		shoulderBaseC0 = shoulderBaseC0,
 		weight = 0,
 		lastTorsoPos = nil,
 		pace = 0,
@@ -1703,6 +3086,13 @@ function PickaxeCarry.attach(tool, character)
 end
 
 function PickaxeCarry.detach(tool, character)
+	-- Pass 26 round 18: a non-Instance character or tool must not be walked for its children.
+	if character ~= nil and typeof(character) ~= "Instance" then
+		character = nil
+	end
+	if tool ~= nil and typeof(tool) ~= "Instance" then
+		tool = nil
+	end
 	local st = state
 	if not st then
 		clearAttributes(character, tool)
@@ -1740,9 +3130,13 @@ function PickaxeCarry.reset()
 	if st then
 		restore(st)
 		clearAttributes(st.character, st.tool)
+		dropDiedConn(st)
 	end
 	state = nil
 	local current = player.Character
+	if current and typeof(current) ~= "Instance" then
+		current = nil
+	end
 	if current then
 		clearAttributes(current, nil)
 		for _, child in ipairs(current:GetChildren()) do
@@ -1777,6 +3171,9 @@ end
 
 print("[Pick] carry ready: pickaxe slung over the right shoulder unless swinging")
 print("[Pick] carry feel pass 8 ready: run stop, sprint head, strafe run lean, turn run sway, landing head, air rise, air walk cut, landing strafe sway, stage return timings, return back cut")
+print("[Pick] carry feel pass 54 ready: shoulder rest idle roll, walk counter-sway, run bounce, jump tuck roll, landing settle roll")
+
+print("[Carry] feel pass 72 ready: idle shoulder rest sits behind shoulder with rest tilt, yaw and roll; walk, run, jump and land offsets capped")
 
 return PickaxeCarry
 

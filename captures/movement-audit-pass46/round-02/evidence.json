@@ -1,0 +1,10 @@
+{
+ "pass": 46,
+ "round": 2,
+ "kind": "TEST ONLY",
+ "commit": "3f81dbfd9",
+ "test": "scripts/test/test_movement_pass46_round02.py",
+ "fix": {
+  "Parkour.step": "Parkour.step treats a truthy non-boolean input.dive as a roll request; it now resets non-boolean dive to false before the slide-to-roll branch."
+ }
+}

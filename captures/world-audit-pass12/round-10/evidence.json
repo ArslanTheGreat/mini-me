@@ -1,0 +1,10 @@
+{
+ "pass": 12,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "2607c865",
+ "test": "scripts/test/test_world_pass12_round10.py",
+ "fix": {
+  "TalkBox short and shortName clip by UTF-8 characters": "add tooLong and clipChars using utf8.len and utf8.offset with a byte fallback, in BETA and the map copy."
+ }
+}

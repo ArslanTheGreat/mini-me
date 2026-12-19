@@ -1,0 +1,20 @@
+Pass 42 focused: Ran 40 tests in 2.750s OK
+Movement pass suite after merge and pin fix: Ran 1114 tests in 53.973s OK (skipped=141)
+Own-lane pin cleared: test_movement_pass20 line (fix 44d0bb5d); test_movement_pass24 handoff check -> doc pass 24 (fix e6a66854)
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3016 rows
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+Full suite on merged tree:
+ERROR: test_prompt_tier_gate_sanitizes_values (test_pickaxe_pass9_round15.PickaxePass9Round15Test.test_prompt_tier_gate_sanitizes_values)
+FAIL: test_feed_mirrors_the_real_suite (test_count_mirror.CountMirror.test_feed_mirrors_the_real_suite)
+FAIL: test_readme_mirrors_the_real_suite (test_count_mirror.CountMirror.test_readme_mirrors_the_real_suite)
+FAIL: test_six_nodes_a_map_and_one_letter_each (test_ore_grades.OreNodeWiringTest.test_six_nodes_a_map_and_one_letter_each)
+FAIL: test_round_16 (test_pickaxe_pass42_round16.PickaxePass42Round16Test.test_round_16)
+FAIL: test_round_19_guard (test_pickaxe_pass43_round19.PickaxePass43Round19Test.test_round_19_guard)
+FAIL: test_the_clip_is_the_same_on_every_rung (test_pickaxe_retime.TimingTest.test_the_clip_is_the_same_on_every_rung)
+Ran 6283 tests in 128.353s
+FAILED (failures=6, errors=1, skipped=1836)
+
+maintain.py --write: not run (suite not green)
+Studio Play frames: 0; TahaLaptop proof against clips 8865-8868 owed

@@ -43,3 +43,6 @@ research/cache/
 
 # Blender scratch: the rig file is rebuilt by blender/r15_rig.py
 blender/*.blend
+
+# Freebuff Desktop local project state (never push)
+.freebuff/

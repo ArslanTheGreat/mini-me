@@ -27,6 +27,10 @@ end
 local getState = findWait(remotes, "GetState", 5)
 local pullRemote = findWait(remotes, "Pull", 5)
 local openRemote = findWait(remotes, "Open", 5)
+if not (getState and pullRemote and openRemote) then
+	print("[DeepWell] remotes incomplete: screen stays off")
+	return "DeepWellClient: remotes incomplete"
+end
 
 -- the bible rank colours, identical to the seams, the tags and the drops
 local RANK_COLORS = {
@@ -505,31 +509,54 @@ local function tickDust(from, to)
 	end)
 end
 
+local function safeWhole(value, cap): number
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge or n < 0 then
+		return 0
+	end
+	n = math.floor(n)
+	if n > cap then
+		return cap
+	end
+	return n
+end
+
 local function applyState(s)
 	if type(s) ~= "table" then return end
-	state = s
 	costLabel.Text = "COST 50 PER PULL"
-	local dust = finiteNumber(s.dust, 0)
+	local dust = s.dust or 0
+	if type(dust) ~= "number" or dust ~= dust or dust == math.huge or dust == -math.huge then
+		dust = 0
+	end
+	dust = math.floor(dust)
 	shownDust = dust
 	dustLabel.Text = string.format("%d SHARDS", dust)
 	dustChip.Visible = (math.floor(dust) > 0)
-	balanceLabel.Text = string.format("SHARDS %d", dust)
-	-- a currency is only on the HUD once the player has held some of it
-	balanceLabel.Visible = dust > 0
-	local pityA = finiteNumber(s.pityA, 0)
-	local pityS = finiteNumber(s.pityS, 0)
-	pityLabel.Text = string.format("PITY  %d/40 A+    %d/200 S+", pityA, pityS)
+	local cost = tonumber(s.cost)
+	if cost == nil or cost ~= cost or cost == math.huge or cost == -math.huge or cost < 1 then
+		cost = 50
+	end
+	cost = math.floor(cost)
+	local pityA = safeWhole(s.pityA, 40)
+	local pityS = safeWhole(s.pityS, 200)
 	local collection = type(s.collection) == "table" and s.collection or {}
+	local cleanCollection = {}
 	local owned = {}
 	for id, count in pairs(collection) do
 		if type(id) == "string" then
-			local n = finiteNumber(count, 0)
+			local n = safeWhole(count, 1000000)
 			if n > 0 then
-				table.insert(owned, string.format("%s x%d", string.upper(id), math.floor(n)))
+				cleanCollection[id] = n
+				table.insert(owned, string.format("%s x%d", string.upper(id), n))
 			end
 		end
 	end
 	table.sort(owned)
+	state = { dust = dust, cost = cost, pityA = pityA, pityS = pityS, pulls = safeWhole(s.pulls, 1000000000), collection = cleanCollection }
+	balanceLabel.Text = string.format("SHARDS %d", dust)
+	-- a currency is only on the HUD once the player has held some of it
+	balanceLabel.Visible = dust > 0
+	pityLabel.Text = string.format("PITY  %d/40 A+    %d/200 S+", pityA, pityS)
 	collectionList.Text = #owned > 0 and ("Collection: " .. table.concat(owned, "   ")) or "Collection: empty"
 end
 
@@ -606,7 +633,7 @@ local function retryRefresh()
 			local ok, fresh = pcall(function()
 				return getState:InvokeServer()
 			end)
-			if ok then
+			if ok and type(fresh) == "table" then
 				applyState(fresh)
 				return
 			end
@@ -631,7 +658,7 @@ pull1.Activated:Connect(function()
 			local okState, fresh = pcall(function()
 				return getState:InvokeServer()
 			end)
-			if okState then
+			if okState and type(fresh) == "table" then
 				applyState(fresh)
 			else
 				retryRefresh()
@@ -640,6 +667,13 @@ pull1.Activated:Connect(function()
 			return
 		end
 		-- the server decided; this only draws it
+		if type(result.girl) ~= "table" or type(result.rank) ~= "string"
+			or type(result.girl.name) ~= "string" or type(result.girl.id) ~= "string"
+			or type(result.girl.role) ~= "string" or type(result.girl.line) ~= "string"
+			or type(result.pityAfter) ~= "table" or type(result.pityAfter.A) ~= "number" or type(result.pityAfter.S) ~= "number" then
+			costLabel.Text = "Try again in a moment"
+			return
+		end
 		local before = state.dust or 0
 		local okState, fresh = pcall(function()
 			return getState:InvokeServer()
@@ -749,7 +783,7 @@ pull10.Activated:Connect(function()
 			local okState, fresh = pcall(function()
 				return getState:InvokeServer()
 			end)
-			if okState then
+			if okState and type(fresh) == "table" then
 				applyState(fresh)
 			else
 				retryRefresh()

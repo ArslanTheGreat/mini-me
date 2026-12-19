@@ -1,0 +1,10 @@
+{
+ "pass": 14,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "0529926a",
+ "test": "scripts/test/test_world_pass14_round14.py",
+ "fix": {
+  "AreaLight.start skips non-finite seam core positions": "Light.start summed seam core Positions without a finite check, so one malformed core poisoned the bottom tier anchor and raycast. Light.start now skips non-finite seam_vault positions before summing, in BETA and the map copy; both copies byte-identical."
+ }
+}

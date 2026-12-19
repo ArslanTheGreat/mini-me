@@ -1,0 +1,31 @@
+{
+  "pass": 25,
+  "status": "TEST ONLY",
+  "rounds": 20,
+  "play_frames": 0,
+  "play_claim": false,
+  "focused_pickaxe_suite": "Ran 864 tests in 0.406s ... OK (skipped=223)",
+  "full_suite": "Ran 4853 tests in 87.154s FAILED (failures=2, skipped=1901)",
+  "full_suite_failures": [
+    "test_readme_mirrors_the_real_suite",
+    "test_feed_mirrors_the_real_suite"
+  ],
+  "queue_check": "QUEUE OK",
+  "proof_ledger": "PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 1979 rows",
+  "map_copies_identical": true,
+  "commits": {
+    "R1": "e7c464aa",
+    "R2": "e5b6b903",
+    "R3": "d246c9c5",
+    "R4-R6": "d66fe383",
+    "R7": "aff550b1",
+    "R8-R10": "87799949",
+    "R11": "ed908fb3",
+    "R12-R15": "8587a0d3",
+    "R16,R20": "8152b08d",
+    "R17-R18": "c697b8cd",
+    "R19": "a33c50cd",
+    "proof": "39fc02f6"
+  },
+  "clip": "owner clip 8860"
+}

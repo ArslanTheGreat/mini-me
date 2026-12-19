@@ -17,6 +17,7 @@ local function floorParams(): RaycastParams
 	local params = RaycastParams.new()
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
+	params.FilterType = Enum.RaycastFilterType.Exclude
 	return params
 end
 
@@ -25,17 +26,25 @@ local GRID_RAY = floorParams()
 -- Nothing is ever filled inside the mine: x 4300..4420, z 884..1200 is the tiers, the pockets and the
 -- stairs, and a slab there is a ceiling where a tunnel is.
 local function insideMine(at: Vector3): boolean
-	return at.X > 4300 and at.X < 4420 and at.Z > 884 and at.Z < 1200
+	if typeof(at) ~= "Vector3" then
+		return false
+	end
+	return at.X >= 4300 and at.X <= 4420 and at.Z >= 884 and at.Z <= 1200
 end
 
 local function slabAt(at: Vector3, parent, folderName: string)
+	if typeof(at) ~= "Vector3" or typeof(parent) ~= "Instance" then
+		return false
+	end
+	local regionName = if type(folderName) == "string" then folderName else ""
+	GRID_RAY.FilterDescendantsInstances = { parent }
 	local hit = workspace:Raycast(at + Vector3.new(0, 4, 0), Vector3.new(0, -16, 0), GRID_RAY)
 	if hit and hit.Distance < 10 then
 		return false
 	end
 	local y = hit and (hit.Position.Y - 0.5) or (at.Y - 0.5)
 	local p = Instance.new("Part")
-	p.Name = folderName == "timber" and "Timber floor" or "Tier floor"
+	p.Name = regionName == "timber" and "Timber floor" or "Tier floor"
 	p.Anchored = true
 	p.CanCollide = true
 	p.CanQuery = true
@@ -60,6 +69,9 @@ function HoleGrid.start(walkOnly: boolean?)
 	if started then
 		return
 	end
+	if walkOnly ~= true then
+		walkOnly = nil
+	end
 	local old = workspace:FindFirstChild("HG_HoleGrid")
 	if old then
 		old:Destroy()
@@ -69,6 +81,7 @@ function HoleGrid.start(walkOnly: boolean?)
 	folder.Parent = workspace
 	local filled = 0
 	local holes = {}
+	GRID_RAY.FilterDescendantsInstances = { folder }
 	for _, r in ipairs(REGIONS) do
 		local made = 0
 		for x = r.x0, r.x1, 4 do

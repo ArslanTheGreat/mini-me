@@ -1,0 +1,21 @@
+{
+  "pass": 40,
+  "round": 6,
+  "test_only": true,
+  "studio_play_frames": 0,
+  "commit": "cd9c3f3e",
+  "title": "MineLifeClient.seamAhead refuses a non-Instance player.Character",
+  "fault": "seamAhead called ch:FindFirstChild on a non-Instance player.Character.",
+  "fix": "seamAhead clears a non-Instance player.Character to nil before the root lookup.",
+  "new_in_pass_40": "pass 24 round 7 guarded a non-BasePart root; the character instance type was not guarded.",
+  "sources": [
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/Client/MineLifeClient.luau"
+  ],
+  "test": "scripts/test/test_pickaxe_pass40_round06.py",
+  "focused_result": "OK",
+  "saved": false,
+  "published": false,
+  "changed_swing_pose": false,
+  "changed_hit_design": false
+}

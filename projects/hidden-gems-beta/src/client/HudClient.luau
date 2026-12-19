@@ -60,8 +60,8 @@ local function read(name, fallback)
 			local s = stats and stats:FindFirstChild(key)
 			v = s and s.Value
 		end
-		local number = tonumber(v)
-		if number then
+		local number = if type(v) == "number" or type(v) == "string" then tonumber(v) else nil
+		if type(number) == "number" and number == number and number ~= math.huge and number ~= -math.huge then
 			return number
 		end
 	end
@@ -69,6 +69,7 @@ local function read(name, fallback)
 end
 
 local function compact(n)
+	if type(n) ~= "number" or n ~= n or n == math.huge or n == -math.huge then n = 0 end
 	local i=1
 	while n>=H.Radix and i<#H.Units do n/=H.Radix i+=1 end
 	return tostring(math.floor(n*H.Precision)/H.Precision)..H.Units[i]
@@ -102,11 +103,20 @@ local function refresh()
 	end
 end
 local function placeStrip(p)
+	if type(p) ~= "table" then
+		return
+	end
+	if type(p.resources) ~= "table" then
+		p.resources = {}
+	end
 	H.pinLeft(strip,p.resources)
 	refresh()
 end
 H.bind(bar,placeStrip)
 local function pop(button)
+	if typeof(button) ~= "Instance" then
+		return
+	end
 	local stroke = button:FindFirstChildOfClass("UIStroke")
 	if stroke then
 		local c = stroke.Color
@@ -143,6 +153,19 @@ end
 
 -- ---------------------------------------------------------------- bench and well panels
 local function panel(title, lines)
+	if type(title) ~= "string" then
+		title = "Panel"
+	end
+	if type(lines) ~= "table" then
+		lines = {}
+	end
+	local safeLines = {}
+	for _, line in ipairs(lines) do
+		if type(line) == "string" or type(line) == "number" then
+			table.insert(safeLines, tostring(line))
+		end
+	end
+	lines = safeLines
 	local p = Instance.new("Frame")
 	p.Name = "Panel " .. title
 	p.AnchorPoint = Vector2.new(0.5, 0.5)

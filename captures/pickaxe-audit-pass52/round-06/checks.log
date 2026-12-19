@@ -1,0 +1,10 @@
+Pass 52 round 06 TEST ONLY
+command: python3 -m unittest scripts/test/test_pickaxe_pass52_round06.py
+before fix: exit 1 (test failed first in the 20-test pre-fix run; Ran 20 tests in 0.008s FAILED (failures=20))
+after fix: exit 0
+focused pass 52: python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass52_round*.py' -> Ran 20 tests in 0.005s OK
+focused pickaxe: python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -> Ran 1385 tests in 0.807s OK (skipped=211)
+stale pins: python3 -m unittest test_pickaxe_pass27_round10.py test_ore_grades.py test_pickaxe_pass9_round15.py test_pickaxe_pass42_round16.py test_pickaxe_pass43_round19.py test_pickaxe_retime.py -> Ran 29 tests in 0.044s OK
+map copy: cmp OK
+commit: 2e2d242e3
+studio play frames: 0

@@ -1,0 +1,10 @@
+{
+ "pass": 27,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "f916c018",
+ "test": "scripts/test/test_movement_pass27_round20.py",
+ "fix": {
+  "FootDust.step": "FootDust.step converts state.phase with tonumber and resets a NaN or infinite phase to 0 before the cycle advance and contact frames."
+ }
+}

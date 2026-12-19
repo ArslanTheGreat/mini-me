@@ -1,0 +1,10 @@
+{
+ "pass": 48,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "3e7fd284b",
+ "test": "scripts/test/test_movement_pass48_round07.py",
+ "fix": {
+  "FootDust.landed": "FootDust.landed read player.Character and called FindFirstChild without checking the character was an Instance; a non-Instance truthy value errored on landing. FootDust.landed now clears a non-Instance player.Character to nil before FindFirstChild so a bad character returns safely."
+ }
+}

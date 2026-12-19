@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 12,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient hit sounds sanitize CONFIG.soundId",
+  "fault": "Fault: PickaxeJuiceClient wrote raw CONFIG.soundId into pooled and played Sound instances, so a non-string or empty sound id errored or silenced every hit tick. Fix: a soundIdNow helper returns the default hit sound id when soundId is not a non-empty string and both sound paths use it.",
+  "fix": "a soundIdNow helper returns the default hit sound id when soundId is not a non-empty string and both sound paths use it.",
+  "test": "scripts/test/test_pickaxe_pass21_round12.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "a6acff68",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

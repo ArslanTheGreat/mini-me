@@ -1,0 +1,10 @@
+{
+ "pass": 14,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "84914163",
+ "test": "scripts/test/test_world_pass14_round20.py",
+ "fix": {
+  "Landing.flashFor guards player Instance": "flashFor called player:SetAttribute without an Instance check, so a nil or malformed player errored the health flash. flashFor now returns nil unless player is an Instance before the pulse check, in BETA and the map copy; both copies byte-identical."
+ }
+}

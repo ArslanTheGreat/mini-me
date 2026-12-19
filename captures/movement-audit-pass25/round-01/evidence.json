@@ -1,0 +1,10 @@
+{
+ "pass": 25,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "bcb28fed",
+ "test": "scripts/test/test_movement_pass25_round01.py",
+ "fix": {
+  "MovePose.alpha": "MovePose.alpha now returns 0 for NaN, infinite or non-number ease seconds instead of NaN into every turn, lean, sprint and FOV ease."
+ }
+}

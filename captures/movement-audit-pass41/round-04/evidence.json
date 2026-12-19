@@ -1,0 +1,10 @@
+{
+ "pass": 41,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "938fa33b23d12e9b9475f944b6c002b6788dca2e",
+ "test": "scripts/test/test_movement_pass39_round04.py",
+ "fix": {
+  "MoveClip.pose dir.lean": "MoveClip.pose guards dir.lean type before tonumber."
+ }
+}

@@ -1,0 +1,12 @@
+NPC AUDIT PASS 9 ROUND 01
+STATUS: TEST ONLY - 0 Studio Play frames
+COMMIT: a2b69a1c
+TEST: scripts/test/test_npc_pass9_round01.py
+
+$ python3 -m unittest scripts.test.test_npc_pass9_round01  # before fix
+FAILED (failures=1) - cfg.id = idText unexpectedly found in People.build
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_npc_pass9_round01 scripts.test.test_npc_pass7_round03 scripts.test.test_npc_pass1  # after fix
+Ran 17 tests - OK
+EXIT=0

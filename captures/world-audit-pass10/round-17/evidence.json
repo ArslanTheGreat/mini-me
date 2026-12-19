@@ -1,0 +1,10 @@
+{
+ "pass": 10,
+ "round": 17,
+ "kind": "TEST ONLY",
+ "commit": "b4e82598",
+ "test": "scripts/test/test_world_pass10_round17.py",
+ "fix": {
+  "WorldMotionClient registers each part once before the delayed collect": "Added a weak-key `registered` set in `addPart`; a part already seen returns before classification, in BETA and the map copy; both copies byte-identical."
+ }
+}

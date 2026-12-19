@@ -1,0 +1,8 @@
+AFTER FIX:
+test_animate_idle_root_position_pcall (scripts.test.test_npc_pass19_round02.NpcPass19Round02.test_animate_idle_root_position_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0

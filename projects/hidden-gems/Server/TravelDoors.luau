@@ -33,9 +33,21 @@ do
 end
 
 local Doors = {}
+local started = false
 
 local Warp = Config.Warp
 local Places = Warp.Places
+
+local function cooldownSeconds(value)
+	if type(value) ~= "number" and type(value) ~= "string" then
+		return 8
+	end
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge or n <= 0 then
+		return 8
+	end
+	return n
+end
 
 local Cfg = {
 	-- Where the pair stands in each place. `here` is the ground point under the middle of the frame;
@@ -116,7 +128,7 @@ local Cfg = {
 		hold = 0,
 	},
 
-	cooldown = Warp.CooldownSeconds,
+	cooldown = cooldownSeconds(Warp.CooldownSeconds),
 	attempts = 5, -- the docs' cap
 	retryDelay = 1,
 	floodDelay = 15,
@@ -130,12 +142,16 @@ local Cfg = {
 local lastTry = {}
 local busy = {}
 local tokens = {}
+local tries = {}
 
 -- One fixed slot per rift. The one loop below reads this table; nothing here is made after the build.
 local rifts = {}
 
 -- ---------------------------------------------------------------- the build
 local function _corral(parent: Instance, name: string, size: Vector3, at: Vector3, colour: Color3, material: Enum.Material)
+	if typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(at) ~= "Vector3" or typeof(colour) ~= "Color3" or typeof(material) ~= "EnumItem" or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -150,6 +166,13 @@ local function _corral(parent: Instance, name: string, size: Vector3, at: Vector
 end
 
 local function groundAt(x: number, z: number, fallback: number, ignore: Instance?): number
+	local safeFallback = if type(fallback) == "number" and fallback == fallback and math.abs(fallback) ~= math.huge then fallback else 0
+	if type(x) ~= "number" or type(z) ~= "number" or x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then
+		return safeFallback
+	end
+	if typeof(ignore) ~= "Instance" then
+		ignore = nil
+	end
 	local ray = RaycastParams.new()
 	ray.FilterType = Enum.RaycastFilterType.Exclude
 	ray.RespectCanCollide = true
@@ -159,17 +182,23 @@ local function groundAt(x: number, z: number, fallback: number, ignore: Instance
 		table.insert(skip, ignore)
 	end
 	ray.FilterDescendantsInstances = skip
-	local hit = workspace:Raycast(Vector3.new(x, fallback + 40, z), Vector3.new(0, -80, 0), ray)
+	local hit = workspace:Raycast(Vector3.new(x, safeFallback + 40, z), Vector3.new(0, -80, 0), ray)
 	if hit then
 		return hit.Position.Y
 	end
-	return fallback
+	return safeFallback
 end
 
 -- One part of a door. A part already on the model with that name is adopted and re-shaped; otherwise it
 -- is made. Either way the last call decides what stands in the place, so a frame made by an older
 -- TravelDoors is brought up to the current shape instead of being left alone.
 local function piece(model: Instance, name: string, size: Vector3, at: CFrame, colour: Color3, material: Enum.Material)
+	if typeof(model) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(at) ~= "CFrame" or typeof(colour) ~= "Color3" or typeof(material) ~= "EnumItem" then
+		return nil
+	end
+	if size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge or at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return nil
+	end
 	local found = model:FindFirstChild(name)
 	if found and not found:IsA("BasePart") then
 		found.Name = name .. "_legacy" -- set aside, never deleted
@@ -195,6 +224,12 @@ local function piece(model: Instance, name: string, size: Vector3, at: CFrame, c
 end
 
 local function buildDoor(holder: Instance, door, index: number, yaw: number)
+	if typeof(holder) ~= "Instance" or type(door) ~= "table" or type(door.key) ~= "string" or type(index) ~= "number" or index ~= index or math.abs(index) == math.huge or type(yaw) ~= "number" or yaw ~= yaw or math.abs(yaw) == math.huge then
+		return nil
+	end
+	if typeof(door.here) ~= "Vector3" or door.here.X ~= door.here.X or door.here.Y ~= door.here.Y or door.here.Z ~= door.here.Z or math.abs(door.here.X) == math.huge or math.abs(door.here.Y) == math.huge or math.abs(door.here.Z) == math.huge then
+		return nil
+	end
 	-- Adopt: a door with this name is kept and re-shaped, never skipped and never doubled.
 	local model = holder:FindFirstChild("Door_" .. door.key)
 	local fresh = false
@@ -481,7 +516,32 @@ end
 -- Pass 3 round 7: the door sends { from, door } as teleport data, so each map reads it on join and puts
 -- the character at its own arrival point in front of the pair. This does not depend on a SpawnLocation that
 -- can drift behind the doors or over a void, and a respawn in a map comes back to the same front spot.
+local function safeTonumber(value, fallback: number): number
+	if type(value) ~= "number" and type(value) ~= "string" then
+		return fallback
+	end
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge then
+		return fallback
+	end
+	return n
+end
+
+local function sourceId(value): number
+	if type(value) ~= "number" and type(value) ~= "string" then
+		return 0
+	end
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge or n ~= math.floor(n) or n < 0 then
+		return 0
+	end
+	return n
+end
+
 local function joinSource(player: Player): (number, string)
+	if typeof(player) ~= "Instance" then
+		return 0, ""
+	end
 	local from, doorKey = 0, ""
 	local ok, data = pcall(function()
 		return player:GetJoinData()
@@ -491,24 +551,46 @@ local function joinSource(player: Player): (number, string)
 	end
 	local tele = data.TeleportData
 	if type(tele) == "table" then
-		from = tonumber(tele.from) or 0
+		from = safeTonumber(tele.from, 0)
+		if from ~= from or from == math.huge or from == -math.huge then
+			from = 0
+		end
+		from = sourceId(from)
 		if type(tele.door) == "string" then
 			doorKey = tele.door
 		end
 	end
 	if from == 0 then
-		from = tonumber(data.SourcePlaceId) or 0
+		from = safeTonumber(data.SourcePlaceId, 0)
+		if from ~= from or from == math.huge or from == -math.huge then
+			from = 0
+		end
+		from = sourceId(from)
 	end
 	return from, doorKey
 end
 
+local function finiteVector(v)
+	return typeof(v) == "Vector3" and v.X == v.X and v.Y == v.Y and v.Z == v.Z
+		and math.abs(v.X) ~= math.huge and math.abs(v.Y) ~= math.huge and math.abs(v.Z) ~= math.huge
+end
+
 local function placeOnArrival(player: Player, char: Model, layout): boolean
+	if typeof(player) ~= "Instance" then
+		return false
+	end
+	if typeof(char) ~= "Instance" or type(layout) ~= "table" then
+		return false
+	end
 	local root = char:FindFirstChild("HumanoidRootPart")
 	if not (root and root:IsA("BasePart")) then
 		return false
 	end
 	local p = layout.arrival
 	if not p then
+		return false
+	end
+	if not finiteVector(p) or not finiteVector(layout.lookAt) then
 		return false
 	end
 	local ground = groundAt(p.X, p.Z, p.Y, char)
@@ -525,10 +607,19 @@ local function placeOnArrival(player: Player, char: Model, layout): boolean
 end
 
 local function watchArrival(player: Player, layout)
+	if typeof(player) ~= "Instance" or type(layout) ~= "table" then
+		return
+	end
+	if not player:IsA("Player") then
+		return
+	end
 	local from, doorKey = joinSource(player)
 	player:SetAttribute("BETA_ArrivalFrom", from)
 	player:SetAttribute("BETA_ArrivalDoor", doorKey)
 	local function arrived(char: Model)
+		if typeof(char) ~= "Instance" then
+			return
+		end
 		if player.Parent ~= Players then
 			return
 		end
@@ -561,32 +652,48 @@ local function refusalOf(err: any): string
 end
 
 local function say(player: Player, text: string)
+	if typeof(player) ~= "Instance" then
+		return
+	end
+	local note = if type(text) == "string" then text else tostring(text)
 	if Save then
 		pcall(function()
-			Save.toast(player, text)
+			Save.toast(player, note)
 		end)
 	end
-	player:SetAttribute("BETA_TravelNote", text)
+	player:SetAttribute("BETA_TravelNote", note)
 	player:SetAttribute("BETA_TravelAt", os.clock())
 end
 
 local function optionsFor(door): TeleportOptions
 	local options = Instance.new("TeleportOptions")
+	local safeDoor = if type(door) == "table" then door else {}
+	local key = if type(safeDoor.key) == "string" then safeDoor.key else ""
 	-- Only an id and a name: teleport data is visible to the client, and the docs say keep it non-secure.
-	options:SetTeleportData({ from = game.PlaceId, door = door.key })
+	options:SetTeleportData({ from = game.PlaceId, door = key })
 	return options
 end
 
 local function nextToken(player: Player): number
+	if typeof(player) ~= "Instance" then
+		return 0
+	end
 	tokens[player] = (tokens[player] or 0) + 1
 	return tokens[player]
 end
 
 local function finish(player: Player, door, reason: string, token: number?)
+	if typeof(player) ~= "Instance" or type(door) ~= "table" or type(reason) ~= "string" then
+		return
+	end
+	if type(door.name) ~= "string" or type(Places[door.key]) ~= "number" then
+		return
+	end
 	if token and tokens[player] ~= token then
 		return
 	end
 	busy[player] = nil
+	tries[player] = nil
 	player:SetAttribute("BETA_TravelState", "refused")
 	player:SetAttribute("BETA_TravelLast", reason)
 	print(string.format("[TravelDoors] REFUSED %s -> %s (%d): %s", player.Name, door.name, Places[door.key], reason))
@@ -596,6 +703,12 @@ end
 local attempt
 
 local function succeed(player: Player, door, token: number?)
+	if typeof(player) ~= "Instance" or type(door) ~= "table" then
+		return
+	end
+	if type(door.name) ~= "string" or type(Places[door.key]) ~= "number" then
+		return
+	end
 	local myToken = token or tokens[player]
 	if not myToken or tokens[player] ~= myToken then
 		return
@@ -613,6 +726,12 @@ local function succeed(player: Player, door, token: number?)
 end
 
 function attempt(player: Player, door, count: number, options: TeleportOptions?, token: number?)
+	if typeof(player) ~= "Instance" or type(door) ~= "table" then
+		return
+	end
+	if type(door.key) ~= "string" or type(Places[door.key]) ~= "number" then
+		return
+	end
 	local myToken = token or tokens[player]
 	if not myToken or tokens[player] ~= myToken then
 		return
@@ -620,6 +739,7 @@ function attempt(player: Player, door, count: number, options: TeleportOptions?,
 	if player.Parent ~= Players then
 		return
 	end
+	tries[player] = count
 	if count > Cfg.attempts then
 		finish(player, door, string.format("stopped after %d attempts, the docs' cap", Cfg.attempts), myToken)
 		return
@@ -645,6 +765,9 @@ function attempt(player: Player, door, count: number, options: TeleportOptions?,
 end
 
 local function travel(player: Player, door)
+	if typeof(player) ~= "Instance" or type(door) ~= "table" then
+		return
+	end
 	local now = os.clock()
 	if lastTry[player] and now - lastTry[player] < Cfg.cooldown then
 		return
@@ -653,7 +776,7 @@ local function travel(player: Player, door)
 		return
 	end
 	lastTry[player] = now
-	nextToken(player)
+	local token = nextToken(player)
 	busy[player] = door
 	player:SetAttribute("BETA_TravelState", "trying")
 
@@ -664,6 +787,10 @@ local function travel(player: Player, door)
 			return Save.save(player)
 		end)
 		print(string.format("[TravelDoors] save before travel for %s: ok=%s saved=%s", player.Name, tostring(ok), tostring(saved)))
+		if not ok or not saved then
+			finish(player, door, "could not save the profile before travel", token)
+			return
+		end
 	else
 		print(string.format("[TravelDoors] no Save module in place %d, nothing to write for %s", game.PlaceId, player.Name))
 	end
@@ -675,6 +802,9 @@ end
 -- Same shape as MineAir: fixed slots, one Heartbeat, nothing created while it runs. The bands turn every
 -- frame (one pivot per door); the brightness step and the hum are read four times a second.
 local function startPortalLoop(holder: Instance)
+	if typeof(holder) ~= "Instance" then
+		return
+	end
 	if workspace:GetAttribute("HG_PortalLoop") then
 		return
 	end
@@ -686,6 +816,9 @@ local function startPortalLoop(holder: Instance)
 	RunService.Heartbeat:Connect(function(dt)
 		if #rifts == 0 then
 			return
+		end
+		if type(dt) ~= "number" or dt ~= dt or dt == math.huge or dt == -math.huge or dt < 0 then
+			dt = 0
 		end
 		local t0 = os.clock()
 		ticks += 1
@@ -707,6 +840,9 @@ local function startPortalLoop(holder: Instance)
 				for _, player in ipairs(Players:GetPlayers()) do
 					local char = player.Character
 					local root = char and char:FindFirstChild("HumanoidRootPart")
+					if root and not root:IsA("BasePart") then
+						root = nil
+					end
 					if root then
 						d = math.min(d, (r.centre.Position - (root :: any).Position).Magnitude)
 					end
@@ -730,9 +866,21 @@ end
 
 -- ---------------------------------------------------------------- the start
 function Doors.start()
-	local layout = Cfg.byPlace[game.PlaceId]
+	if started then
+		return workspace:FindFirstChild(Cfg.folder)
+	end
+	started = true
+	local byPlace = if type(Cfg.byPlace) == "table" then Cfg.byPlace else {}
+	local layout = byPlace[game.PlaceId]
+	if type(layout) ~= "table" then
+		layout = nil
+	end
 	if not layout then
 		print(string.format("[TravelDoors] place %d has no door layout, nothing built", game.PlaceId))
+		return nil
+	end
+	if type(layout.doors) ~= "table" then
+		print(string.format("[TravelDoors] place %d has no door list, nothing built", game.PlaceId))
 		return nil
 	end
 
@@ -748,6 +896,10 @@ function Doors.start()
 	local adopted = 0
 	for index, door in ipairs(layout.doors) do
 		local model, fresh = buildDoor(holder, door, index, layout.yaw)
+		if not model then
+			print(string.format("[TravelDoors] skipped door %d: bad door data", index))
+			continue
+		end
 		local prompt = nil
 		for _, candidate in ipairs(model:GetDescendants()) do
 			if candidate:IsA("ProximityPrompt") and candidate.Name == "TravelPrompt" and candidate.Enabled then
@@ -771,23 +923,31 @@ function Doors.start()
 		end
 		print(string.format("[TravelDoors] %s %s at %s -> place %d, clear height %.2f studs",
 			door.name, if fresh then "built" else "adopted", tostring(door.here), Places[door.key],
-							tonumber(model:GetAttribute("ClearHeight")) or 0))
+							safeTonumber(model:GetAttribute("ClearHeight"), 0)))
 	end
 
 	-- The docs: TeleportInitFailed fires on the server and the client when a request fails and the player does
 	-- not leave. It hands back options made to retry the same destination.
 	TeleportService.TeleportInitFailed:Connect(function(player, result, message, placeId, options)
+		if typeof(player) ~= "Instance" then
+			return
+		end
 		local text = string.format("result=%s placeId=%s message=%s", tostring(result), tostring(placeId), tostring(message))
 		print("[TravelDoors] TeleportInitFailed on the server: " .. player.Name .. " " .. text)
 		player:SetAttribute("BETA_TravelLast", text)
 		local door = busy[player]
 		if options and door then
+			local count = (tries[player] or 1) + 1
 			local token = nextToken(player)
 			player:SetAttribute("BETA_TravelState", "trying")
+			if count > Cfg.attempts then
+				finish(player, door, string.format("stopped after %d attempts, the docs' cap", Cfg.attempts), token)
+				return
+			end
 			local wait = if result == Enum.TeleportResult.Flooded then Cfg.floodDelay else Cfg.retryDelay
 			task.delay(wait, function()
 				if player.Parent == Players and busy[player] == door and tokens[player] == token then
-					attempt(player, door, 2, options, token)
+					attempt(player, door, count, options, token)
 				end
 			end)
 		end
@@ -797,6 +957,7 @@ function Doors.start()
 		lastTry[player] = nil
 		busy[player] = nil
 		tokens[player] = nil
+		tries[player] = nil
 	end)
 
 	if layout.arrival then

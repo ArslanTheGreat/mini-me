@@ -1,0 +1,12 @@
+{
+  "pass": 9,
+  "round": 6,
+  "title": "People turnBody rejects non-finite targets and home look",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "94b0642b",
+  "test_file": "scripts/test/test_npc_pass9_round06.py",
+  "baseline_exit": 1,
+  "test_exit": 0
+}

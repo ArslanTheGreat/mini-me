@@ -1,4 +1,4 @@
-"""Pass 19 round 9: MineLife.swingGap trusts a NaN or infinite BETA_Pick into the gap table index."""
+"""Pass 19 round 9: CuttingHouse.rateFor errors on a non-table core or a bad tier value."""
 
 from __future__ import annotations
 
@@ -6,27 +6,30 @@ import pathlib
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "MineLife.luau"
-MAP = ROOT / "projects" / "hidden-gems" / "Server" / "MineLife.luau"
+BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "CuttingHouse.luau"
+MAP = ROOT / "projects" / "hidden-gems" / "Server" / "CuttingHouse.luau"
 
 
 def text(path: pathlib.Path) -> str:
     return path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
 
 
-@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass19Round9(unittest.TestCase):
     def setUp(self) -> None:
         self.beta = text(BETA)
         self.map = text(MAP)
 
-    def test_swing_gap_sanitizes_pick(self) -> None:
+    def test_rate_for_guards_core_and_tier(self) -> None:
         for source in (self.beta, self.map):
-            block = source[source.index("local function swingGap(player: Player): number"):source.index("local swingWired = nil")]
-            self.assertIn('player:GetAttribute("BETA_Pick")', block)
-            self.assertIn("if pick ~= pick or pick == math.huge or pick == -math.huge then", block)
-            self.assertIn("pick = 1", block)
-            self.assertIn("local pickIndex = math.clamp(math.floor(pick), 1, #gaps)", block)
+            rate = source[source.index("function CuttingHouse.rateFor"):source.index("-- Cut one core.")]
+            self.assertIn('if type(core) ~= "table" then', rate)
+            self.assertIn("local rawTier = safeNumber(core.tier, 1)", rate)
+            self.assertIn("if rawTier ~= rawTier or rawTier == math.huge or rawTier == -math.huge then", rate)
+            self.assertIn("rawTier = 1", rate)
+            self.assertIn("local tier = math.clamp(math.floor(rawTier), 1, #Economy.shardPerCut)", rate)
+            self.assertNotIn("math.floor(core.tier or 1)", rate)
+            self.assertLess(rate.index('if type(core) ~= "table" then'), rate.index("local rawTier"))
+            self.assertLess(rate.index("rawTier = 1"), rate.index("local tier = math.clamp"))
 
     def test_map_copy_matches(self) -> None:
         self.assertEqual(self.map, self.beta)

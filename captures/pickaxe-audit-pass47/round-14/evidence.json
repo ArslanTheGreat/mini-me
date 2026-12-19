@@ -1,0 +1,21 @@
+{
+  "pass": 47,
+  "round": 14,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeLadder.speedFor refuses a non-finite or non-positive MAX_SPEED",
+  "fault": "speedFor passed PickaxeLadder.MAX_SPEED to math.min without checking it was a positive finite number.",
+  "fix": "speedFor resets a non-number, NaN, infinite, or non-positive MAX_SPEED to 1.5 before math.min.",
+  "new_vs_earlier_passes": "Fresh pass 47 guard; MAX_SPEED was assumed to stay 1.5.",
+  "pass_note": "Pass 47 was free on newest main at d12bc8dac; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass47_round14.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass47_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1285 tests in 0.763s OK (skipped=211)",
+  "stale_pins": "28 tests OK; pass 335 board heading test OK",
+  "commit": "5744b8a3a",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

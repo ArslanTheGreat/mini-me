@@ -1,0 +1,17 @@
+"""Pass 33 round 02: Tier underline cap right."""
+from __future__ import annotations
+import re, sys, unittest
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from card_pass33_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
+
+TESTS = ROOT / 'scripts' / 'test'
+
+
+class T(unittest.TestCase):
+    def test_round(self) -> None:
+        check_pin(self, ART, MAP_ART, 'Tier underline cap right', '\tlocal tierUnderlineCapRight = frame(root, "Tier underline cap right", UDim2.fromOffset(86, 101), UDim2.fromOffset(1, 4), FRAME_RIM)\n\ttierUnderlineCapRight.BackgroundTransparency = 0.5\n\ttierUnderlineCapRight.ZIndex = 5', '\ttierUnderlineCapLeft.ZIndex = 5', '\tlocal statUnderline = frame')
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

@@ -64,7 +64,7 @@ Pools.rowWeight = 2 * (Pools.rarityWeight.Common + Pools.rarityWeight.Uncommon +
 -- the area an ore stands in: the deep cavern by its region or floor, a cave mouth by its region, and the
 -- rest by how far east it sits along the ore route.
 function Pools.areaOf(node)
-	if not node then
+	if typeof(node) ~= "Instance" then
 		return "road"
 	end
 	local region = node:GetAttribute("Region")
@@ -77,7 +77,13 @@ function Pools.areaOf(node)
 	if region == "ShallowCave" then
 		return "caves"
 	end
-	local x = node:GetPivot().Position.X
+	local okPivot, pivot = pcall(function()
+		return node:GetPivot()
+	end)
+	if not okPivot or typeof(pivot) ~= "CFrame" then
+		return "road"
+	end
+	local x = pivot.Position.X
 	if x < 5200 then
 		return "gate"
 	elseif x < 5800 then
@@ -122,6 +128,9 @@ local ROWS = {
 }
 
 local function wordFor(share)
+	if type(share) ~= "number" or share ~= share or math.abs(share) == math.huge then
+		return "exceptional"
+	end
 	if share >= 0.30 then
 		return "frequent"
 	end
@@ -135,6 +144,21 @@ local function wordFor(share)
 end
 
 function Pools.keyFor(map, floor, kind, tier, zone)
+	if type(floor) ~= "number" or floor ~= floor or math.abs(floor) == math.huge then
+		floor = 0
+	end
+	if type(tier) ~= "number" or tier ~= tier or math.abs(tier) == math.huge then
+		tier = 0
+	end
+	if type(map) ~= "string" then
+		map = "*"
+	end
+	if type(kind) ~= "string" then
+		kind = ""
+	end
+	if type(zone) ~= "string" then
+		zone = "*"
+	end
 	return string.format("%s|%d|%s|%d|%s", map or "*", floor, kind, tier, zone or "*")
 end
 
@@ -236,7 +260,7 @@ Pools.kinds = { Outcrop = true, Cluster = true, Seam = true, Gem = true, Shard =
 
 -- the kind lives in the node name: HG_Ore_<kind>_<nn>, and HG_Ore_Unique_Waterfall
 function Pools.kindOf(node)
-	if not node then
+	if typeof(node) ~= "Instance" then
 		return nil
 	end
 	local kind = string.match(node.Name, "^HG_Ore_(%a+)_")
@@ -322,14 +346,20 @@ end
 -- The floor an ore node belongs to. Its Region tag wins when it has one; a node with no tag is deep when it
 -- sits in the deep caverns or under the deep line, and otherwise open air above the fields or a cave below them.
 function Pools.floorOf(node)
-	if not node then
+	if typeof(node) ~= "Instance" then
 		return nil
 	end
 	local region = node:GetAttribute("Region")
 	if region and FLOOR_OF_REGION[region] ~= nil then
 		return FLOOR_OF_REGION[region]
 	end
-	local p = node:GetPivot().Position
+	local okPivot, pivot = pcall(function()
+		return node:GetPivot()
+	end)
+	if not okPivot or typeof(pivot) ~= "CFrame" then
+		return nil
+	end
+	local p = pivot.Position
 	local min, max = deepBounds()
 	if min and p.X >= min.X and p.X <= max.X and p.Y >= min.Y and p.Y <= max.Y and p.Z >= min.Z and p.Z <= max.Z then
 		return 2
@@ -353,6 +383,9 @@ function Pools.find(floor, kind, tier, map, zone)
 	if type(floor) ~= "number" or type(kind) ~= "string" or type(tier) ~= "number" then
 		return nil
 	end
+	if floor ~= floor or math.abs(floor) == math.huge or tier ~= tier or math.abs(tier) == math.huge then
+		return nil
+	end
 	local m = map or "*"
 	if zone then
 		local exact = Pools.byKey[Pools.keyFor(m, floor, kind, tier, zone)]
@@ -369,7 +402,7 @@ end
 
 -- the row an ore node reads, or nil when this kind and tier give nothing on this floor
 function Pools.rowFor(node)
-	if not node then
+	if typeof(node) ~= "Instance" then
 		return nil
 	end
 	local kind = Pools.kindOf(node)

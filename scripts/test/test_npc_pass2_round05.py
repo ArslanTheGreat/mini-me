@@ -18,11 +18,11 @@ class NpcPass2Round05(unittest.TestCase):
             code = H.code_only(H.text(path))
             self.assertIn("entry.pause", code, path)
             self.assertIn("best < 4", code, path)
-            self.assertIn("MoveTo(root.Position)", code, path)
+            self.assertIn("MoveTo(anchor)", code, path)
         spec = r"""
 ACTIVE_PLAYERS = {
   { Character = { FindFirstChild = function(_, n)
-    if n == "HumanoidRootPart" then return { Position = vec(0, 3, 0) } end
+    if n == "HumanoidRootPart" then return { IsA = function(_, c) return c == "BasePart" end, Position = vec(0, 3, 0) } end
     return nil
   end } },
 }

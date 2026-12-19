@@ -1,0 +1,10 @@
+{
+ "pass": 13,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "6497ffc2",
+ "test": "scripts/test/test_world_pass13_round12.py",
+ "fix": {
+  "SeamRush.paid sanitizes SeamTier type": "paid reads rawTier and falls back to timber unless it is a string present in SeamRush.NAMES, in BETA and the map copy; both copies byte-identical."
+ }
+}

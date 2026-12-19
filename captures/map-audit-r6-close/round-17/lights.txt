@@ -1,0 +1,12 @@
+# Round 17 Bank back wall + Tavern porch light tune (BETA 102583151469622)
+# View cameras: Bank a cam (4358.4,19.5,928.5) look (4358.4,16.5,933.6); Tavern b cam (3391.6,19.5,841.5) look (3391.6,16.5,837.3).
+# Light values saved in v852 and still in v863:
+#   Workspace.HG_Town_G0.HG_Town_G6_Interiors.BankBackFill (4358.4,20.0,946.0): PointLight "Fill" B=0.45 R=24 RGB 255,224,190 Shadows=false Enabled=true
+#   Workspace.HG_Town_G0.HG_Town_G6_Interiors.TavernPorchFill (3387.0,18.5,839.0): PointLight "Fill" B=1.10 R=30 RGB 255,214,160 Shadows=false Enabled=true
+
+Baseline v828: bank_a mean=77.7 dark=26.3% bright=0.0% | tavern_b mean=78.9 dark=19.3% bright=0.0%
+After v852 saved, no runtime property changes: bank_a mean=141.9 dark=0.5% bright=0.0% | tavern_b mean=155.7 dark=2.2% bright=0.1%
+Images (local): _hg_tmp/r17/finalproof/bank_a_after_v852.jpg, _hg_tmp/r17/finalproof/tavern_b_after_v852.jpg
+Not flat/dark: brick wall, floor, doorway and woodwork keep texture and gradients; brightness sits near the main Bank/Tavern room views (r15: Bank 165.9/181.1, Tavern 141.0/150.0), bright pixels <=0.1%.
+
+Fresh-boot note: the first Play shots right after starting v852 read baseline (bank_a 78.1, tavern_b 79.8); a later no-change pass on the same saved build read 141.9 / 155.7. The new fill lights showed a warm-up/zone-refresh delay in Studio Play. Check in owner Play that the fill light shows on first entry.

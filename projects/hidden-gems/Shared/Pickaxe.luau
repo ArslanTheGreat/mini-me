@@ -65,6 +65,10 @@ Pickaxe.GRIP_LEAN_OUT_DEG = 0
 Pickaxe.GRIP_LEAN_FORWARD_DEG = 45
 
 function Pickaxe.gripOffset(hand)
+	-- Pass 25 round 7: a non-Instance hand must not be indexed for .Name.
+	if typeof(hand) ~= "Instance" then
+		return Pickaxe.R6_HAND_OFFSET
+	end
 	if hand and hand.Name == "Right Arm" then
 		return Pickaxe.R6_HAND_OFFSET
 	end
@@ -87,7 +91,19 @@ local function r6GripBasis(): CFrame
 end
 
 function Pickaxe.gripFrames(handle, hand)
+	-- Pass 26 round 1: a non-Instance Handle must not be indexed for :IsA.
+	if typeof(handle) ~= "Instance" then
+		return CFrame.identity, CFrame.identity
+	end
+	-- Pass 24 round 5: a non-BasePart Handle or non-finite Size must not write NaN grip frames.
+	if not handle or not handle:IsA("BasePart") then
+		return CFrame.new(), CFrame.new()
+	end
 	local size = handle.Size
+	if size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z
+		or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return CFrame.new(), CFrame.new()
+	end
 	-- +X is the butt in the placed mesh, so the fist closes there and the head (-X) stands up out of it
 	local c1 = CFrame.new(Pickaxe.GRIP_FROM_CENTRE * size.X, 0, 0)
 	local c0 = CFrame.new(Pickaxe.gripOffset(hand)) * r6GripBasis()
@@ -180,6 +196,12 @@ function Pickaxe.build(tier)
 		then "mesh template ReplicatedStorage.ToolMeshes." .. templateName
 		else "no mesh in ReplicatedStorage.ToolMeshes." .. templateName .. ", part fallback stands in (shaft 3.30 x 0.18 x 0.18, head 2.20)"))
 
+	-- Pass 23 round 2: a non-finite template Handle Size must not write NaN grip frames.
+	local builtSize = handle.Size
+	local builtLongest = math.max(builtSize.X, builtSize.Y, builtSize.Z)
+	if builtLongest ~= builtLongest or math.abs(builtLongest) == math.huge or builtLongest <= 0 then
+		return nil
+	end
 	local c0, c1 = Pickaxe.gripFrames(handle)
 	tool:SetAttribute("GripC0", c0)
 	tool:SetAttribute("GripC1", c1)
@@ -191,12 +213,30 @@ function Pickaxe.grip(tool, character)
 	if not tool or not character then
 		return nil
 	end
+	-- Pass 26 round 4: a non-Instance tool or character must not be read for its parent.
+	if typeof(tool) ~= "Instance" or typeof(character) ~= "Instance" then
+		return nil
+	end
 	if tool.Parent ~= character then
+		return nil
+	end
+	-- Pass 24 round 4: only a Tool child of the character may carry the grip joint.
+	if not tool:IsA("Tool") then
 		return nil
 	end
 	local hand = character:FindFirstChild("Right Arm")
 	local handle = tool:FindFirstChild("Handle")
 	if not hand or not handle or not handle:IsA("BasePart") then
+		return nil
+	end
+	-- Pass 23 round 1: a non-BasePart Right Arm must not become the joint Part0.
+	if not hand:IsA("BasePart") then
+		return nil
+	end
+	-- Pass 22 round 1: a non-finite Handle Size must not write a NaN C0/C1 or joint.
+	local size = handle.Size
+	local longest = math.max(size.X, size.Y, size.Z)
+	if longest ~= longest or math.abs(longest) == math.huge or longest <= 0 then
 		return nil
 	end
 	-- the engine makes a `RightGrip` weld on equip, and it can arrive a frame after Tool.Equipped fires. So every
@@ -246,6 +286,10 @@ function Pickaxe.ungrip(tool, character)
 	if not tool or not character then
 		return false
 	end
+	-- Pass 26 round 3: a non-Instance tool or character must not be indexed for its children.
+	if typeof(tool) ~= "Instance" or typeof(character) ~= "Instance" then
+		return false
+	end
 	local hand = character:FindFirstChild("Right Arm")
 	local handle = tool:FindFirstChild("Handle")
 	local joint = hand and hand:FindFirstChild("HGGrip")
@@ -260,6 +304,10 @@ end
 -- Size by measurement: the GLB is authored in metres, so a 1 unit = 1 stud import of a 0.857 m tool reads as
 -- a needle. Read the loaded Handle and scale it so the longest axis is PickaxeTiers.TARGET_STUDS (3.3).
 function Pickaxe.fit(tool)
+	-- Pass 26 round 2: a non-Instance tool must not be indexed for its Handle.
+	if typeof(tool) ~= "Instance" then
+		return nil
+	end
 	local handle = tool and tool:FindFirstChild("Handle")
 	if not handle or not handle:IsA("BasePart") then
 		return nil
@@ -269,6 +317,10 @@ function Pickaxe.fit(tool)
 	end)
 	local before = handle.Size
 	local longest = math.max(before.X, before.Y, before.Z)
+	-- Pass 21 round 8: a NaN or infinite Handle Size must not become a NaN or zero Handle.
+	if longest ~= longest or math.abs(longest) == math.huge then
+		return nil
+	end
 	-- Pass 4 round 7: a zero-size Handle cannot be fitted; leave it alone so the client retries.
 	if longest <= 0 then
 		return nil
@@ -295,7 +347,14 @@ function Pickaxe.fit(tool)
 	tool:SetAttribute("StudsLongest", math.max(after.X, after.Y, after.Z))
 	-- Pass 5 round 20: a fallback pickaxe carries its head in a separate Head part, so read that span.
 	local head = tool:FindFirstChild("Head")
-	local headSpan = if head and head:IsA("BasePart") then math.max(head.Size.X, head.Size.Y, head.Size.Z) else after.Z
+	local headSpan = after.Z
+	if head and head:IsA("BasePart") then
+		local headLongest = math.max(head.Size.X, head.Size.Y, head.Size.Z)
+		-- Pass 22 round 2: a non-finite fallback Head Size must not become a NaN HeadSpanStuds.
+		if headLongest == headLongest and math.abs(headLongest) ~= math.huge and headLongest > 0 then
+			headSpan = headLongest
+		end
+	end
 	tool:SetAttribute("HeadSpanStuds", headSpan)
 	print(string.format("[Pick] fit %s: handle %.2f x %.2f x %.2f studs, longest %.2f, scale x%.2f, head span %.2f, grip at x %.2f",
 		tool.Name, after.X, after.Y, after.Z, math.max(after.X, after.Y, after.Z), factor, after.Z, c1.Position.X))
@@ -304,9 +363,21 @@ end
 
 -- a number from the game (BETA_Pick) reads as a tier key from the eight-tier ladder
 function Pickaxe.tierFor(pick)
+	-- Pass 29 round 19: a non-number, non-string pick must not be passed to tonumber.
+	if type(pick) ~= "number" and type(pick) ~= "string" then
+		pick = nil
+	end
 	local n = tonumber(pick)
 	-- Pass 7 round 2: NaN is a number but not a pick level; it must read as no tier, not wood.
 	if not n or not (n >= 1) then
+		return nil
+	end
+	-- Pass 23 round 3: an infinite pick level is not a tier either.
+	if n == math.huge then
+		return nil
+	end
+	-- Pass 47 round 17: a missing tier record must not be indexed for its key.
+	if type(PickaxeTiers.forPick(n)) ~= "table" then
 		return nil
 	end
 	return PickaxeTiers.forPick(n).key
@@ -318,12 +389,26 @@ function Pickaxe.cooldown(tier)
 	if not record and type(tier) == "number" then
 		record = PickaxeTiers.forPick(tier)
 	end
+	-- Pass 47 round 18: a non-table tiers list or missing tier record must not be read for its gap.
+	if type(PickaxeTiers.tiers) ~= "table" then
+		return PickaxeTiers.HIT_INTERVAL
+	end
 	record = record or PickaxeTiers.tiers[1]
+	if type(record) ~= "table" then
+		return PickaxeTiers.HIT_INTERVAL
+	end
 	return record.gap or PickaxeTiers.HIT_INTERVAL
 end
 
 function Pickaxe.triangles(tier)
+	-- Pass 47 round 19: a non-table tiers list or missing tier record must not be read for triangles.
+	if type(PickaxeTiers.tiers) ~= "table" then
+		return 0
+	end
 	local record = PickaxeTiers.byKey(tier) or PickaxeTiers.tiers[1]
+	if type(record) ~= "table" then
+		return 0
+	end
 	return record.tris
 end
 

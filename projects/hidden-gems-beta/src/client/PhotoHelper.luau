@@ -65,6 +65,12 @@ local function findPart(name)
 end
 
 local function floorUnder(x, z, fromY, fallbackY)
+	if type(fromY) ~= "number" or fromY ~= fromY or math.abs(fromY) == math.huge then
+		fromY = 0
+	end
+	if type(fallbackY) ~= "number" or fallbackY ~= fallbackY or math.abs(fallbackY) == math.huge then
+		fallbackY = fromY
+	end
 	local params = RaycastParams.new()
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
@@ -76,12 +82,18 @@ local function releaseCamera()
 	local conn = _G.HG_CAM_CONN
 	_G.HG_CAM_CONN = nil
 	_G.HG_CAM = nil
+	local prior = _G.HG_CAM_TYPE
+	_G.HG_CAM_TYPE = nil
 	if conn then
 		conn:Disconnect()
 	end
 	local cam = workspace.CurrentCamera
 	if cam and cam.CameraType == Enum.CameraType.Scriptable then
-		cam.CameraType = Enum.CameraType.Custom
+		if prior ~= nil and typeof(prior) == "EnumItem" and prior ~= Enum.CameraType.Scriptable then
+			cam.CameraType = prior
+		else
+			cam.CameraType = Enum.CameraType.Custom
+		end
 	end
 end
 
@@ -92,10 +104,11 @@ local function holdCamera()
 	_G.HG_CAM_CONN = RunService.RenderStepped:Connect(function()
 		local t = _G.HG_CAM
 		local cam = workspace.CurrentCamera
-		if not t or not cam then
+		if type(t) ~= "table" or typeof(t.pos) ~= "Vector3" or typeof(t.look) ~= "Vector3" or not cam then
 			return
 		end
 		if cam.CameraType ~= Enum.CameraType.Scriptable then
+			_G.HG_CAM_TYPE = cam.CameraType
 			cam.CameraType = Enum.CameraType.Scriptable
 		end
 		cam.CFrame = CFrame.lookAt(t.pos, t.look)
@@ -113,16 +126,21 @@ local function shoot(name, distance, height, angle)
 		print("[Shot] no part named " .. tostring(name))
 		return false
 	end
-	distance = finiteNumber(tonumber(distance), 20)
-	height = finiteNumber(tonumber(height), 1.6)
+	distance = math.clamp(finiteNumber(tonumber(distance), 20), 2, 200)
+	height = math.clamp(finiteNumber(tonumber(height), 1.6), 0.5, 50)
 	angle = math.rad(finiteNumber(tonumber(angle), 0))
 	local tp = target.Position
+	if typeof(tp) ~= "Vector3" or tp.X ~= tp.X or tp.Y ~= tp.Y or tp.Z ~= tp.Z or math.abs(tp.X) == math.huge or math.abs(tp.Y) == math.huge or math.abs(tp.Z) == math.huge then
+		print("[Shot] target has no finite position")
+		return false
+	end
 	local dirFlat = Vector3.new(math.cos(angle), 0, math.sin(angle))
 	local camXZ = tp + dirFlat * distance
 	local floorY = floorUnder(camXZ.X, camXZ.Z, tp.Y + 6, tp.Y)
 	local camPos = Vector3.new(camXZ.X, floorY + height, camXZ.Z)
 	local params = RaycastParams.new()
 	params.RespectCanCollide = true
+	params.IgnoreWater = true
 	local head = workspace:Raycast(camPos, Vector3.new(0, 0.8, 0), params)
 	local headRoom = head and head.Instance.Name or "clear"
 	local toTarget = tp - camPos

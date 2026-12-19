@@ -1,0 +1,15 @@
+{
+  "pass": 37,
+  "round": 6,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "test": "scripts/test/test_pickaxe_pass37_round06.py",
+  "before_fix": "exit 1 (expected fail on pre-fix source)",
+  "after_fix": "exit 0 (pass)",
+  "focused_pass37_tests": "Ran 20 tests in 0.003s OK",
+  "commit": "aaf51826",
+  "title": "ToolOwn.retiredFolder non-Folder replacement",
+  "new_vs_earlier_passes": "ToolOwn.retiredFolder had no earlier pass; a same-named non-Folder child was returned and received retired tools.",
+  "map_copy_identical": true
+}

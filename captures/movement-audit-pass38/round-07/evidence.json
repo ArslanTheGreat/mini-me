@@ -1,0 +1,10 @@
+{
+ "pass": 38,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "671ca50d756312763d294b352745b93737a7cc14",
+ "test": "scripts/test/test_movement_pass38_round07.py",
+ "fix": {
+  "SprintWind.setGaleRate lifetime": "setGaleRate guards Lifetime Min and Max field types before tonumber."
+ }
+}

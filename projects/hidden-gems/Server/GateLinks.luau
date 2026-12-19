@@ -21,6 +21,9 @@ local function findGate(name)
 end
 
 local function isOpen(player, gate, link)
+	if typeof(player) ~= "Instance" or typeof(gate) ~= "Instance" or type(link) ~= "table" then
+		return false
+	end
 	if testOpen and testOpen:IsA("BoolValue") and testOpen.Value then return true end
 	if player:GetAttribute(link.UnlockAttribute) == true then return true end
 	if gate:GetAttribute("Open") == true then return true end
@@ -31,16 +34,23 @@ local function isOpen(player, gate, link)
 end
 
 local function setPrompt(prompt, link, open)
+	if typeof(prompt) ~= "Instance" then
+		return
+	end
+	if type(link) ~= "table" then
+		link = {}
+	end
+	local label = if type(link.Label) == "string" then link.Label else "Ring"
 	prompt.Enabled = true
 	prompt.MaxActivationDistance = 18
 	prompt.RequiresLineOfSight = false
 	prompt.HoldDuration = 0
 	if open then
 		prompt.ActionText = "Enter"
-		prompt.ObjectText = link.Label
+		prompt.ObjectText = label
 	elseif link.PlaceId == 0 then
 		prompt.ActionText = "Examine"
-		prompt.ObjectText = link.Label.." (link pending)"
+		prompt.ObjectText = label.." (link pending)"
 	else
 		prompt.ActionText = "Examine"
 		prompt.ObjectText = "Sealed ring"

@@ -1,0 +1,37 @@
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass33_round*.py'
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.008s
+
+OK
+
+$ python3 scripts/test/test_round8_audit.py
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'
+FAIL: test_cam_shake_token_guards (test_pickaxe_pass8_round11.PickaxePass8Round11Test.test_cam_shake_token_guards)
+Ran 1024 tests in 0.501s
+FAILED (failures=1, skipped=223)
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2286 rows
+
+$ python3 scripts/baseline.py verify
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+
+$ cmp changed BETA sources vs projects/hidden-gems map copies
+identical (8 files: PickaxeJuiceClient, ToolInput, MineLife, PhysicalMining, ToolOwn, PickaxeCarry, PickaxeClient, PickaxeJuice)
+
+$ python3 -m unittest discover -s scripts/test
+Ran 5321 tests in 100.983s
+FAILED (failures=95, errors=1, skipped=1836) - outside-lane card/map/world tests, stale count-mirror tests and pre-existing pass8 round11 camShake pin; no pass 33 failure
+
+$ python3 scripts/maintain.py --check
+exit 1 - test suite failed (same non-green suite); no count mirror written

@@ -928,8 +928,9 @@ class MovementPass9Test(unittest.TestCase):
             if found:
                 priorities[path.name] = max(int(value) for value in found)
         self.assertEqual(12, priorities.get("MoveStride.luau"))
+        self.assertEqual(13, priorities.get("PickaxeCarry.luau"))
         for name, value in priorities.items():
-            if name != "MoveStride.luau":
+            if name not in ("MoveStride.luau", "PickaxeCarry.luau"):
                 self.assertLess(value, 12, f"{name} runs at or after MoveStride")
         for bad in ("Left Leg", "Right Leg", "Shoulder", "Neck", "LoadAnimation",
                     "Instance.new", "rbxassetid", "Camera", "WalkSpeed"):

@@ -496,7 +496,7 @@ class MapCopyParityTest(unittest.TestCase):
     def test_patched_village_cavern_keeps_the_new_values_in_both_copies(self) -> None:
         for path in (CAVERN, MAP / "Server" / "VillageCavern.luau"):
             src = text(path)
-            for needle in ("glowBrightness = 1.1", "glowBrightness = 1.5",
+            for needle in ("glowBrightness = 0.9", "glowBrightness = 0.8", "glowBrightness = 1.0",
                            "seamColor = Color3.fromRGB(170, 182, 188)", "bloom.Intensity = 0.16",
                            "bloom.Threshold = 1.75", "Color3.fromRGB(142, 136, 122)",
                            "tier.seamColor:Lerp(Color3.fromRGB(72, 74, 80), 0.70)"):

@@ -1,0 +1,10 @@
+{
+ "pass": 31,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "e30e5f38",
+ "test": "scripts/test/test_movement_pass31_round20.py",
+ "fix": {
+  "SprintWind.buildHost": "SprintWind.buildHost requires BasePart root."
+ }
+}

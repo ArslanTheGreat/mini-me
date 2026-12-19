@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 6,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife healthOf falls back on an infinite attribute",
+  "fault": "Fault: MineLife.healthOf returned an infinite Mine_Health attribute, poisoning the hurt math. Fix: healthOf returns h only when it is finite and otherwise MAX_HEALTH.",
+  "fix": "MineLife.healthOf now returns MAX_HEALTH when Mine_Health is infinite, keeping the existing NaN guard.",
+  "test": "scripts/test/test_pickaxe_pass20_round06.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "6132b4f0",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -1,0 +1,17 @@
+{
+  "pass": 24,
+  "round": 19,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.report floors a fractional Stage attribute",
+  "fault": "Fault: PhysicalMining.report indexed STAGES[stage + 1] with a fractional Stage attribute and printed ?. Fix: report floors the finite stage before the label lookup.",
+  "fix": "report floors the finite stage before the label lookup.",
+  "test": "scripts/test/test_pickaxe_pass24_round19.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 844 tests in 0.375s ... OK (skipped=223)",
+  "commit": "61187e0e",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

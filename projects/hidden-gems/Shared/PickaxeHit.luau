@@ -29,8 +29,16 @@ PickaxeHit.FACING_MIN = 0.1
 -- Pass 335: `not (n >= 1)` also catches NaN, so a malformed value still clamps to 1 as the old
 -- `math.max(1, math.floor(...))` strike clamp did instead of returning NaN.
 function PickaxeHit.powerOf(value: any): number
+	-- Pass 29 round 5: a non-number, non-string value must not be passed to tonumber.
+	if type(value) ~= "number" and type(value) ~= "string" then
+		value = 1
+	end
 	local n = tonumber(value)
 	if not n or not (n >= 1) then
+		return 1
+	end
+	-- Pass 23 round 5: an infinite power or requirement must read as 1, not pass every gate.
+	if n == math.huge then
 		return 1
 	end
 	return math.floor(n)
@@ -38,6 +46,20 @@ end
 
 -- In range: the target is within reach and in front of the swing arc.
 function PickaxeHit.inRange(distance: any, facing: any, reach: any?): boolean
+	-- Pass 29 round 6: non-number, non-string reach, distance or facing must not be passed to tonumber.
+	if type(reach) ~= "number" and type(reach) ~= "string" then
+		reach = nil
+	end
+	if type(distance) ~= "number" and type(distance) ~= "string" then
+		return false
+	end
+	if type(facing) ~= "number" and type(facing) ~= "string" then
+		return false
+	end
+	-- Pass 48 round 01: a non-number, NaN, infinite or non-positive REACH must not poison the fallback reach.
+	if type(PickaxeHit.REACH) ~= "number" or PickaxeHit.REACH ~= PickaxeHit.REACH or math.abs(PickaxeHit.REACH) == math.huge or PickaxeHit.REACH <= 0 then
+		PickaxeHit.REACH = 13
+	end
 	local maxReach = tonumber(reach)
 	-- Pass 7 round 3: a NaN or non-positive reach must fall back to the default reach.
 	if not maxReach or not (maxReach > 0) then
@@ -55,6 +77,10 @@ function PickaxeHit.inRange(distance: any, facing: any, reach: any?): boolean
 	-- Pass 10 round 18: negative, NaN or infinite distance or facing is not a hit.
 	if d ~= d or f ~= f or d < 0 or d == math.huge or d == -math.huge or f == math.huge or f == -math.huge then
 		return false
+	end
+	-- Pass 48 round 02: a non-number, NaN or infinite FACING_MIN must not error the facing compare.
+	if type(PickaxeHit.FACING_MIN) ~= "number" or PickaxeHit.FACING_MIN ~= PickaxeHit.FACING_MIN or math.abs(PickaxeHit.FACING_MIN) == math.huge then
+		PickaxeHit.FACING_MIN = 0.1
 	end
 	return d <= maxReach and f > PickaxeHit.FACING_MIN
 end

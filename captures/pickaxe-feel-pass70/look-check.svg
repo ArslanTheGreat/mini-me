@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">Pickaxe feel pass 70 look check (source mockups, not live Play)</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">Pass 69 watch items and breaking blow spark shower checked against docs/PICKAXE-SHAPE.md</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 69 watch caps</text>
+      <text x="18" y="62" fill="#8fd694" font-size="12">Break follow joins: lead +0.015, tail +0.01.</text>
+      <text x="18" y="88" fill="#8fd694" font-size="12">Span floor 0.94 keeps arc not too short.</text>
+      <text x="18" y="114" fill="#8fd694" font-size="12">Thick cap 0.14, centre cap 0.10.</text>
+      <text x="18" y="140" fill="#8fd694" font-size="12">Stagger cap 0.005 keeps trail snappy.</text>
+      <text x="18" y="166" fill="#8fd694" font-size="12">Break lift and rim caps unchanged.</text>
+      <text x="12" y="218" fill="#9aa4b2">watch items addressed</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 70 breaking spark shower</text>
+      <text x="18" y="62" fill="#8fd694" font-size="12">Spark up +0.12, reach x1.30.</text>
+      <text x="18" y="88" fill="#8fd694" font-size="12">Spark size x1.12, hot +0.10.</text>
+      <text x="18" y="114" fill="#8fd694" font-size="12">White core mix 0.08.</text>
+      <text x="18" y="140" fill="#8fd694" font-size="12">Life x1.12 (+0.045 s), all clamped.</text>
+      <text x="18" y="166" fill="#ffd27a" font-size="12">Only state.impactBreaking == true.</text>
+      <text x="12" y="218" fill="#9aa4b2">final shower reads stronger</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">still weird / content</text>
+      <text x="18" y="62" fill="#9aa4b2" font-size="12">One CC0 silhouette for all eight tiers.</text>
+      <text x="18" y="88" fill="#9aa4b2" font-size="12">Obsidian/uranium flat Slate, no SurfaceAppearance.</text>
+      <text x="18" y="114" fill="#9aa4b2" font-size="12">Thin 0.285 edge from CC0 mesh.</text>
+      <text x="18" y="140" fill="#9aa4b2" font-size="12">Not fixed by effect scripts.</text>
+      <text x="18" y="166" fill="#9aa4b2" font-size="12">Needs Master / guardian look.</text>
+      <text x="12" y="218" fill="#9aa4b2">open content flags</text>
+    </g>
+  </g>
+</svg>

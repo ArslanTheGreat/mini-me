@@ -1,0 +1,21 @@
+{
+  "pass": 48,
+  "round": 10,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.popCore refuses malformed Config.gradeNames",
+  "fault": "PhysicalMining.popCore measured #Config.gradeNames and indexed it for a seam grade without checking it was a non-empty table.",
+  "fix": "popCore now resets Config.gradeNames to the I to V list before reading a seam grade when it is not a table or is empty.",
+  "new_vs_earlier_passes": "Fresh pass 48 guard; spawnCore caught gradeNames errors inside a pcall, but popCore indexed it outside any guard.",
+  "pass_note": "Pass 48 was free on newest main at 0dff0740a; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass48_round10.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass48_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1305 tests in 0.779s OK (skipped=211)",
+  "stale_pins": "28 tests OK",
+  "commit": "7b7ae6581",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

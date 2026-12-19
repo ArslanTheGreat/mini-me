@@ -1,0 +1,21 @@
+{
+  "pass": 47,
+  "round": 9,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeClip.sampleStrikeR6 refuses a missing strike row or key list",
+  "fault": "sampleStrikeR6 read row.keys after PickaxeClip.strike(stage) without checking row or keys was a table with entries.",
+  "fix": "sampleStrikeR6 returns a zero R6 pose before sampling when the strike row or row.keys is missing, not a table, or empty; the zero pose uses [\"frame\"] = 0 so base KEYS frame scans stay exact.",
+  "new_vs_earlier_passes": "Fresh pass 47 guard; pose 8860 pinned sampleStrikeR6 and pass 44 guarded STRIKES entries, but the missing-row and key-list guard was absent.",
+  "pass_note": "Pass 47 was free on newest main at d12bc8dac; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass47_round09.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass47_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1285 tests in 0.763s OK (skipped=211)",
+  "stale_pins": "28 tests OK; pass 335 board heading test OK",
+  "commit": "5744b8a3a",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

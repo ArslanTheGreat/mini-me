@@ -1,0 +1,17 @@
+{
+  "pass": 24,
+  "round": 1,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient.shake neutralizes a non-table shake row",
+  "fault": "Fault: PickaxeJuiceClient.shake read .seconds and .amplitude from a non-table shake row, so a malformed CONFIG.shakeHeavy or shakeLight errored before the fallback. Fix: shake clears a non-table row to nil before the field reads.",
+  "fix": "shake clears a non-table row to nil before the field reads.",
+  "test": "scripts/test/test_pickaxe_pass24_round01.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 844 tests in 0.375s ... OK (skipped=223)",
+  "commit": "828bd785",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

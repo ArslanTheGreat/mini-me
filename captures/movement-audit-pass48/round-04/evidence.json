@@ -1,0 +1,10 @@
+{
+ "pass": 48,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "a5b791c12",
+ "test": "scripts/test/test_movement_pass48_round04.py",
+ "fix": {
+  "MoveStride.legAnchor": "MoveStride.legAnchor multiplied joint.C0 and joint.C1:Inverse() without checking both were CFrames; a mocked or corrupt Motor6D errored before returning zero. MoveStride.legAnchor now returns Vector3.zero unless joint.C0 and joint.C1 are both CFrames."
+ }
+}

@@ -1,4 +1,4 @@
-"""Pass 19 round 15: People.walkLoop trusts waypoints to have at least two points."""
+"""Pass 19 round 15: PhysicalMining accepts an infinite MineStr hit count and breaks the seam on the next hit."""
 
 from __future__ import annotations
 
@@ -6,26 +6,31 @@ import pathlib
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "People.luau"
-MAP = ROOT / "projects" / "hidden-gems" / "Server" / "People.luau"
+BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "PhysicalMining.luau"
+MAP = ROOT / "projects" / "hidden-gems" / "Server" / "PhysicalMining.luau"
 
 
 def text(path: pathlib.Path) -> str:
     return path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
 
 
-@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass19Round15(unittest.TestCase):
     def setUp(self) -> None:
         self.beta = text(BETA)
         self.map = text(MAP)
 
-    def test_walk_loop_requires_two_waypoints(self) -> None:
+    def test_infinite_mine_str_resets_to_zero_before_increment(self) -> None:
         for source in (self.beta, self.map):
-            block = source[source.index("function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?)"):source.index("-- the bubble boards, the look-at and the walkers")]
-            self.assertIn('if type(waypoints) ~= "table" or #waypoints < 2 then', block)
-            self.assertIn("return nil", block)
-            self.assertLess(block.index('if type(waypoints) ~= "table" or #waypoints < 2 then'), block.index("place(model, CFrame.lookAt(waypoints[1], waypoints[2]))"))
+            block = source[source.index('local hits = seam:GetAttribute("MineStr") or 0'):source.index("local stage = math.clamp(hits, 0, 3)")]
+            self.assertIn("hits = math.floor(hits)", block)
+            self.assertIn("if hits == math.huge then", block)
+            self.assertIn("hits = 0", block)
+            self.assertIn("hits += 1", block)
+            self.assertLess(block.index("hits = math.floor(hits)"), block.index("if hits == math.huge then"))
+            after_guard = block[block.index("if hits == math.huge then"):]
+            self.assertIn("hits = 0", after_guard)
+            self.assertIn("hits += 1", after_guard)
+            self.assertLess(after_guard.index("hits = 0"), after_guard.index("hits += 1"))
 
     def test_map_copy_matches(self) -> None:
         self.assertEqual(self.map, self.beta)

@@ -1,0 +1,30 @@
+PICKAXE AUDIT PASS 29 FINAL CHECK
+STATUS: TEST ONLY - 0 done, 0 Studio Play frames, no Studio work, no save or publish
+R1 f9747e88; R2-R5 87acc787; R6-R10 d9b75842; R11-R15 ecf4fac5; R16-R20 db202739
+Pin-preserving camShake condition tweak in close commit.
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass29_round*.py'
+Ran 20 tests
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'
+Ran 944 tests in 0.465s
+FAILED (failures=2, skipped=223) - pre-existing pass23_round16 and pass23_round17 pins
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2016 rows
+
+$ python3 -m unittest discover -s scripts/test
+Ran 5020 tests in 90.830s
+FAILED (failures=11, skipped=1835)
+failures: 2 count mirror, 2 pre-existing pass23 pins, 7 outside lane
+
+$ python3 scripts/maintain.py --check
+fails on the same failures; no count mirror written because full suite is not green
+
+$ cmp changed BETA sources vs projects/hidden-gems map copies
+identical (10 files)

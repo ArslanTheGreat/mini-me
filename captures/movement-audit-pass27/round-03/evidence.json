@@ -1,0 +1,10 @@
+{
+ "pass": 27,
+ "round": 3,
+ "kind": "TEST ONLY",
+ "commit": "14b28ffa",
+ "test": "scripts/test/test_movement_pass27_round03.py",
+ "fix": {
+  "MovePose.step": "MovePose.step sanitizes stored state.sprint and state.speed before easing."
+ }
+}

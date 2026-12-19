@@ -1,0 +1,10 @@
+{
+ "pass": 30,
+ "round": 8,
+ "kind": "TEST ONLY",
+ "commit": "0595061c",
+ "test": "scripts/test/test_movement_pass30_round08.py",
+ "fix": {
+  "SprintStamina.spend": "SprintStamina.spend sanitizes a corrupted stored state.value before draining."
+ }
+}

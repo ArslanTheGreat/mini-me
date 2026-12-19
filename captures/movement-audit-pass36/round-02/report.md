@@ -1,0 +1,7 @@
+# Movement audit pass 36 round 02 (TEST ONLY)
+
+Fix commit: 45b0d62a
+
+Round 02: Parkour.step - Parkour.step sanitizes a corrupted non-number, NaN, infinite or negative state.height to 0 before the plan output. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+Play check: Walk, sprint, jump, crouch and prone with a bad probe; the movement pose, clip phase, stamina bar, stride and foot IK stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.

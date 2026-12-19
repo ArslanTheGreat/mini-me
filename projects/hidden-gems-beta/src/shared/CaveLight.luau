@@ -23,42 +23,45 @@ CaveLight.NAMES = { "LightZone_Mine", "LightZone_Vault", "LightZone_DeepHall" }
 -- and the lanterns are the light on the wall, and they stay where VillageCavern put them.
 CaveLight.PRESETS = {
 	LightZone_Mine = {
-		clock = 14.0,
-		brightness = 0.45,
-		ambient = { 34, 34, 42 },
-		outdoor = { 30, 30, 38 },
+		-- Brightness pass 1: the mine mouth and the dark tier read pale green-white at 0.45 with a noon
+		-- clock and thin air. The mine now sits at dusk (clock 19.0), brightness 0.28, darker ambients
+		-- and thicker haze, so the mouth and the dark tier stay dark.
+		clock = 19.0,
+		brightness = 0.28,
+		ambient = { 22, 22, 28 },
+		outdoor = { 18, 18, 24 },
 		fog = { 58, 60, 70 },
 		fogStart = 0,
 		fogEnd = 260,
 		exposure = 0.08,
-		atmosDensity = 0.20,
-		atmosHaze = 0.55,
+		atmosDensity = 0.30,
+		atmosHaze = 1.6,
 		atmosColour = { 120, 132, 166 },
 	},
 	LightZone_Vault = {
-		clock = 15.0,
-		brightness = 0.30,
+		clock = 19.0, -- brightness pass 1: was 15.0
+		brightness = 0.22, -- brightness pass 1: was 0.30
 		ambient = { 26, 22, 36 },
 		outdoor = { 22, 20, 32 },
 		fog = { 20, 20, 28 },
 		fogStart = 6,
 		fogEnd = 120,
 		exposure = 0.12,
-		atmosDensity = 0.26,
-		atmosHaze = 0.60,
+		atmosDensity = 0.34, -- brightness pass 1: was 0.26
+		atmosHaze = 1.8, -- brightness pass 1: was 0.60
 		atmosColour = { 90, 84, 116 },
 	},
 	LightZone_DeepHall = {
-		clock = 14.5,
-		brightness = 0.50,
-		ambient = { 40, 34, 30 },
-		outdoor = { 34, 30, 28 },
+		clock = 18.5, -- brightness pass 1: was 14.5
+		brightness = 0.42, -- brightness pass 1 took 0.80 -> 0.55; pass 2 takes 0.55 -> 0.42
+		ambient = { 62, 54, 46 },
+		outdoor = { 46, 40, 34 },
 		fog = { 48, 44, 40 },
 		fogStart = 0,
-		fogEnd = 200,
-		exposure = 0.06,
-		atmosDensity = 0.18,
-		atmosHaze = 0.50,
+		fogEnd = 220,
+		exposure = 0.12,
+		atmosDensity = 0.28, -- brightness pass 1: was 0.15
+		atmosHaze = 1.4, -- brightness pass 1: was 0.45
 		atmosColour = { 132, 116, 96 },
 	},
 }
@@ -210,10 +213,11 @@ function CaveLight.measure(): { any }
 		boundsOf(holder and holder:FindFirstChild("Pocket_dark")),
 	})
 	if mine then
-		-- Round 15: the mine mouth sits at the surface and the town stands above the tiers. The street is
-		-- not a cave: the Bank and the other surface buildings are above y 0, so the mine look stops at
-		-- ground level and only starts when the player steps down into the shaft.
-		mine.maxY = math.min(mine.maxY, 0)
+		-- Brightness pass 2: the shaft AABB from a rotated part reached y 68 above the mine, so the hill
+		-- above the tiers went cave-dark. The mine mouth crest sits at y 13.5 and the landing at y 0..13,
+		-- so the mine box stops at 14: the whole mouth threshold stays cave-dark and the hill above it
+		-- stays day. (Round 15 clamped this to 0, which made the mouth threshold day again.)
+		mine.maxY = math.min(mine.maxY, 14)
 	end
 	local vault = union({
 		boundsOf(holder and holder:FindFirstChild("Tier_vault")),

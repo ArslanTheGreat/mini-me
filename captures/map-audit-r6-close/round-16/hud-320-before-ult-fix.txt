@@ -1,0 +1,23 @@
+vp=319x547
+KEY HealthBar [Players.Kura_YamixX.PlayerGui.MineLifeHud.HealthBar] 16.0,344.0 250.0x42.0 []
+KEY HB.Heart [Players.Kura_YamixX.PlayerGui.MineLifeHud.HealthBar.Heart] 26.0,355.0 22.0x20.0 []
+KEY HB.Track [Players.Kura_YamixX.PlayerGui.MineLifeHud.HealthBar.Track] 56.0,356.0 196.0x20.0 []
+KEY GUIDE [Players.Kura_YamixX.PlayerGui.SnipeHud.GUIDE] 12.0,141.0 128.0x44.0 [GUIDE]
+KEY GuideButton [Players.Kura_YamixX.PlayerGui.GuideHud.GuideButton] 12.0,311.0 150.0x32.0 [FIELD GUIDE]
+KEY QuestPanel [Players.Kura_YamixX.PlayerGui.GuideHud.QuestPanel] 12.0,193.0 217.0x114.0 []
+KEY BR.BAG [Players.Kura_YamixX.PlayerGui.SnipeHud.BottomRow.BAG] 66.0,392.0 44.0x44.0 []
+KEY BR.GEMS [Players.Kura_YamixX.PlayerGui.SnipeHud.BottomRow.GEMS] 115.0,392.0 44.0x44.0 []
+KEY BR.PARTY [Players.Kura_YamixX.PlayerGui.SnipeHud.BottomRow.PARTY] 164.0,392.0 44.0x44.0 []
+KEY BR.RIDE [Players.Kura_YamixX.PlayerGui.SnipeHud.BottomRow.RIDE] 66.0,441.0 44.0x44.0 []
+KEY BR.SHOP [Players.Kura_YamixX.PlayerGui.SnipeHud.BottomRow.SHOP] 115.0,441.0 44.0x44.0 []
+KEY BR.SET [Players.Kura_YamixX.PlayerGui.SnipeHud.BottomRow.SET] 164.0,441.0 44.0x44.0 []
+KEY PickaxeChip [Players.Kura_YamixX.PlayerGui.SnipeHud.PickaxeChip] 263.0,8.0 44.0x44.0 [PICK I / PARTY]
+KEY SnipeHud.TopBar [Players.Kura_YamixX.PlayerGui.SnipeHud.TopBar] 125.5,8.0 81.0x28.0 []
+KEY HG_Hud.Bar [Players.Kura_YamixX.PlayerGui.HG_Hud.Bar] 12.0,8.0 108.0x52.0 []
+KEY Ult.HG_UltBar [Players.Kura_YamixX.PlayerGui.HG_Ultimate.HG_UltBar] 12.0,52.0 296.0x44.0 []
+KEY GC.edge [Players.Kura_YamixX.PlayerGui.GirlCards.Party edge] 231.0,160.0 76.0x134.0 []
+KEY GC.edge.Title [Players.Kura_YamixX.PlayerGui.GirlCards.Party edge.Title] 231.0,160.0 76.0x16.0 [PARTY]
+KEY GC.CardChip HIDDEN
+KEY GC.Collection HIDDEN
+KEY Touch.Jump [Players.Kura_YamixX.PlayerGui.TouchGui.TouchControlFrame.JumpButton] 224.0,399.0 70.0x70.0 []
+KEY Touch.ThumbEnd [Players.Kura_YamixX.PlayerGui.TouchGui.TouchControlFrame.DynamicThumbstickFrame.ThumbstickEnd] 17.0,400.0 22.0x22.0 []

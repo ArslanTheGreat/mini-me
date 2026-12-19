@@ -16,8 +16,11 @@ SeamRush.OPEN = 90 -- open for ninety seconds
 SeamRush.CLAIM = Vector3.new(4232, 3, 791) -- Marlow's shop counter
 SeamRush.CLAIM_RADIUS = 14
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
-SeamRush.PAY = Config.economy.rushPay
+local economy = if type(Config) == "table" and type(Config.economy) == "table" then Config.economy else {}
+SeamRush.PAY = if type(economy.rushPay) == "table" then economy.rushPay else { timber = 30, dark = 45, vault = 75, village = 30 }
 SeamRush.NAMES = { timber = "TIMBER WORKINGS", dark = "DARK BASALT", vault = "THE VAULT", village = "WELLMOUTH OUTCROP" }
+-- Pickaxe progression: a deeper rush vein needs the matching pick, same floor as the cavern tiers.
+SeamRush.PICK = { timber = 1, dark = 2, vault = 3, village = 1 }
 -- set this before the first cycle and that exact spot is used, so a test can pick open ground
 SeamRush.FIRST_SPOT = nil
 SeamRush.SLOW = 0.8 -- the heavy core takes twenty percent of the walk speed
@@ -25,12 +28,16 @@ SeamRush.SLOW = 0.8 -- the heavy core takes twenty percent of the walk speed
 local active = nil
 local lastTier = nil
 local round = 0
+local started = false
 local carrier = {} -- player -> { part = BasePart, speed = number, applied = number, character = Model, tier = string }
 
 local cavernTiers: any = nil
 local function tierById(id: string)
-	for _, tier in ipairs(cavernTiers or {}) do
-		if tier.id == id then
+	if type(cavernTiers) ~= "table" then
+		return nil
+	end
+	for _, tier in ipairs(cavernTiers) do
+		if type(tier) == "table" and tier.id == id then
 			return tier
 		end
 	end
@@ -42,13 +49,22 @@ local function nodesFolder()
 end
 
 local function freeSpot(tierId: string): Vector3?
+	local function finite(value)
+		return type(value) == "number" and value == value and math.abs(value) ~= math.huge
+	end
 	if SeamRush.FIRST_SPOT then
 		local spot = SeamRush.FIRST_SPOT
 		SeamRush.FIRST_SPOT = nil
-		return spot
+		if typeof(spot) == "Vector3" and finite(spot.X) and finite(spot.Y) and finite(spot.Z) then
+			return spot
+		end
 	end
 	local tier = tierById(tierId)
 	if not tier then
+		return nil
+	end
+	if not finite(tier.width) or not finite(tier.z0) or not finite(tier.z1) or not finite(tier.floor)
+		or tier.width <= 10 or tier.z1 <= tier.z0 then
 		return nil
 	end
 	local nodes = nodesFolder()
@@ -64,6 +80,9 @@ local function freeSpot(tierId: string): Vector3?
 		local x = 4360 + (math.random() - 0.5) * (tier.width - 10)
 		local z = tier.z0 + 10 + math.random() * math.max(4, (tier.z1 - tier.z0) - 20)
 		local spot = Vector3.new(x, tier.floor + 2, z)
+		if not (finite(spot.X) and finite(spot.Y) and finite(spot.Z)) then
+			continue
+		end
 		local clear = true
 		for _, other in ipairs(others) do
 			if (other - spot).Magnitude < 11 then
@@ -80,15 +99,22 @@ end
 
 -- ---------------------------------------------------------------- the announcement
 local function publish(text: string, left: number, tierId: string, open: boolean)
+	local shownLeft = left
+	if type(shownLeft) ~= "number" or shownLeft ~= shownLeft or shownLeft == math.huge or shownLeft == -math.huge then
+		shownLeft = 0
+	end
 	for _, player in ipairs(Players:GetPlayers()) do
 		player:SetAttribute("Rush_Open", open)
 		player:SetAttribute("Rush_Tier", tierId)
 		player:SetAttribute("Rush_Name", text)
-		player:SetAttribute("Rush_Left", math.max(0, math.floor(left)))
+		player:SetAttribute("Rush_Left", math.max(0, math.floor(shownLeft)))
 	end
 end
 
 local function publishCarry(player: Player, has: boolean)
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	player:SetAttribute("Rush_Carry", has)
 	player:SetAttribute("Rush_CarryText", if has then "HEAVY CORE - take it to Marlow's shop" else "")
 end
@@ -227,10 +253,13 @@ end
 local bankCore: (Player) -> ()
 
 local function giveHeavyCore(player: Player, tierId: string)
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	local humanoid = ch and ch:FindFirstChildOfClass("Humanoid")
-	if not root or not humanoid then
+	if not root or not root:IsA("BasePart") or not humanoid then
 		return
 	end
 	if carrier[player] then
@@ -252,6 +281,10 @@ local function giveHeavyCore(player: Player, tierId: string)
 	weld.Part1 = part
 	weld.Parent = part
 	local base = if humanoid.WalkSpeed > 1 then humanoid.WalkSpeed else 18
+	-- Pass 19 round 8: a non-finite WalkSpeed must not turn the heavy-core slow into infinity.
+	if type(base) ~= "number" or base ~= base or base == math.huge or base == -math.huge or base <= 0 then
+		base = 18
+	end
 	local applied = base * SeamRush.SLOW
 	carrier[player] = { part = part, speed = base, applied = applied, character = ch, tier = tierId }
 	humanoid.WalkSpeed = applied
@@ -261,6 +294,9 @@ local function giveHeavyCore(player: Player, tierId: string)
 end
 
 bankCore = function(player: Player)
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	local held = carrier[player]
 	if not held then
 		return
@@ -305,9 +341,7 @@ local function close(reason: string)
 	end
 	local a = active
 	active = nil
-	for _, player in ipairs(Players:GetPlayers()) do
-		publish("", 0, "", false)
-	end
+	publish("", 0, "", false)
 	if a.model and a.model.Parent then
 		a.model:Destroy()
 	end
@@ -319,11 +353,18 @@ local function close(reason: string)
 end
 
 function SeamRush.paid(player: Player, seam: Model)
+	if typeof(player) ~= "Instance" then
+		return
+	end
+	if not seam or typeof(seam) ~= "Instance" then
+		return
+	end
 	if not seam:GetAttribute("Rush") or seam:GetAttribute("RushPaid") then
 		return
 	end
 	seam:SetAttribute("RushPaid", true)
-	local tierId = seam:GetAttribute("SeamTier") or "timber"
+	local rawTier = seam:GetAttribute("SeamTier")
+	local tierId = if type(rawTier) == "string" and SeamRush.NAMES[rawTier] then rawTier else "timber"
 	local pay = SeamRush.PAY[tierId] or 30
 	local _, total = pcall(function()
 		local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
@@ -348,6 +389,9 @@ function SeamRush.openNow(forcedTier: string?)
 		return nil
 	end
 	local tierId = forcedTier
+	if type(tierId) ~= "string" or not SeamRush.NAMES[tierId] then
+		tierId = nil
+	end
 	if not tierId then
 		local pool = { "timber", "dark", "vault" }
 		if lastTier then
@@ -380,7 +424,7 @@ function SeamRush.openNow(forcedTier: string?)
 	model:SetAttribute("MineStr", 0)
 	model:SetAttribute("Stage", 0)
 	model:SetAttribute("Hits", hits)
-	model:SetAttribute("Pick", 1)
+	model:SetAttribute("Pick", SeamRush.PICK[tierId] or 1)
 	model:SetAttribute("PaidDust", false)
 	model:SetAttribute("RushPaid", false)
 	model:SetAttribute("Rush", true)
@@ -439,7 +483,11 @@ end
 
 -- ---------------------------------------------------------------- the loops
 function SeamRush.start(cavern)
-	if cavern and cavern.TIERS then
+	if started then
+		return
+	end
+	started = true
+	if type(cavern) == "table" and type(cavern.TIERS) == "table" then
 		cavernTiers = cavern.TIERS
 	end
 	Players.PlayerRemoving:Connect(function(player)
@@ -543,8 +591,16 @@ function SeamRush.start(cavern)
 	end
 	openAt.Parent = control
 	control.Parent = store
+	local function payOf(key)
+		local v = SeamRush.PAY[key]
+		if type(v) == "number" and v == v and math.abs(v) ~= math.huge then
+			return math.floor(v)
+		end
+		return 30
+	end
+	local payTimber, payDark, payVault = payOf("timber"), payOf("dark"), payOf("vault")
 	print(string.format("[Rush] seam rush ready, opens every %d s for %d s, triple pay %d/%d/%d", SeamRush.PERIOD,
-		SeamRush.OPEN, SeamRush.PAY.timber, SeamRush.PAY.dark, SeamRush.PAY.vault))
+		SeamRush.OPEN, payTimber, payDark, payVault))
 	print("[Rush] next opens in " .. tostring(SeamRush.PERIOD) .. " s")
 end
 

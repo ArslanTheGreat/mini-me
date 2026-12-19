@@ -1,0 +1,10 @@
+{
+ "pass": 25,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "529fdddc",
+ "test": "scripts/test/test_movement_pass25_round04.py",
+ "fix": {
+  "MoveClip.sideAngle": "MoveClip.sideAngle now sanitizes lat and speed to 0 before the clamps, so a NaN or infinite value returns 0 hip Z instead of NaN."
+ }
+}

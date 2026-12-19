@@ -1,0 +1,10 @@
+{
+ "pass": 13,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "cb7d0a4a",
+ "test": "scripts/test/test_world_pass13_round19.py",
+ "fix": {
+  "PhotoModeClient.hideOne ignores non-Instance entries": "hideOne returns early unless typeof(d) == \"Instance\" before hidden or IsA, in BETA and the map copy."
+ }
+}

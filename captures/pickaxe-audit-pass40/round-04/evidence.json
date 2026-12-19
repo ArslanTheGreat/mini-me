@@ -1,0 +1,21 @@
+{
+  "pass": 40,
+  "round": 4,
+  "test_only": true,
+  "studio_play_frames": 0,
+  "commit": "cd9c3f3e",
+  "title": "MineLifeClient.pickTier refuses a non-Instance player.Character",
+  "fault": "pickTier called ch:GetChildren on a non-Instance player.Character.",
+  "fix": "pickTier clears a non-Instance player.Character to nil before walking tools.",
+  "new_in_pass_40": "pass 38 round 18 guarded MineLife.pickaxeInHand's character; MineLifeClient.pickTier was not guarded.",
+  "sources": [
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/Client/MineLifeClient.luau"
+  ],
+  "test": "scripts/test/test_pickaxe_pass40_round04.py",
+  "focused_result": "OK",
+  "saved": false,
+  "published": false,
+  "changed_swing_pose": false,
+  "changed_hit_design": false
+}

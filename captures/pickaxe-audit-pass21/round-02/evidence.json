@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 2,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeClip.patternStep sanitizes a corrupted idle clock",
+  "fault": "Fault: PickaxeClip.patternStep added dt to raw state.idle, so a string counter errored and a NaN or infinite idle was published and the pause reset never fired. Fix: patternStep now reads idle as a finite non-negative number with a 0 fallback and writes it back before the step adds dt.",
+  "fix": "patternStep now reads idle as a finite non-negative number with a 0 fallback and writes it back before the step adds dt.",
+  "test": "scripts/test/test_pickaxe_pass21_round02.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "58e845e2",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

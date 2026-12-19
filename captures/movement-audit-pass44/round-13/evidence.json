@@ -1,0 +1,10 @@
+{
+ "pass": 44,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "e0c6338a5",
+ "test": "scripts/test/test_movement_pass40_round13.py",
+ "fix": {
+  "MoveStride.aimRotation": "MoveStride.aimRotation returns identity for a non-Vector3 or non-finite direction."
+ }
+}

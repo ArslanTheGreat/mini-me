@@ -39,7 +39,8 @@ local cooldown = {}
 
 local function cooldownSeconds()
 	local warp = Config.Warp
-	local n = warp and tonumber(warp.CooldownSeconds)
+	local value = warp and warp.CooldownSeconds
+	local n = if type(value) == "number" or type(value) == "string" then tonumber(value) else nil
 	if n and n == n and n ~= math.huge and n ~= -math.huge and n > 0 then
 		return n
 	end
@@ -47,6 +48,9 @@ local function cooldownSeconds()
 end
 
 local function tell(player, text)
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	if Save and type(Save.toast) == "function" then
 		local ok = pcall(Save.toast, player, text)
 		if ok then
@@ -58,6 +62,9 @@ local function tell(player, text)
 end
 
 local function readableName(key)
+	if type(key) ~= "string" then
+		return "Travel"
+	end
 	local name = READABLE[key]
 	if name then
 		return name
@@ -66,6 +73,9 @@ local function readableName(key)
 end
 
 local function onTriggered(pad, player)
+	if typeof(pad) ~= "Instance" or not pad:IsA("BasePart") or typeof(player) ~= "Instance" then
+		return
+	end
 	local key = pad:GetAttribute("WarpTo")
 	if type(key) ~= "string" then
 		return
@@ -80,9 +90,14 @@ local function onTriggered(pad, player)
 
 	-- 2. A route that is not in the table is not open yet.
 	local warp = Config.Warp
-	local places = (warp and warp.Places) or {}
+	local rawPlaces = warp and warp.Places
+	local places = if type(rawPlaces) == "table" then rawPlaces else {}
 	local placeId = places[key]
 	if placeId == nil then
+		tell(player, "This route is not open yet.")
+		return
+	end
+	if type(placeId) ~= "number" or placeId ~= placeId or placeId == math.huge or placeId == -math.huge then
 		tell(player, "This route is not open yet.")
 		return
 	end

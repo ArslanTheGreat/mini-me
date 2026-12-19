@@ -1,0 +1,10 @@
+{
+ "pass": 39,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "13e1aee51",
+ "test": "scripts/test/test_movement_pass39_round20.py",
+ "fix": {
+  "PlayerMoves.writeStamina": "PlayerMoves.writeStamina publishes only boolean exhausted and sprinting values."
+ }
+}

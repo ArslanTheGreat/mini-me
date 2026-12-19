@@ -1,0 +1,10 @@
+{
+ "pass": 12,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "27f738f7",
+ "test": "scripts/test/test_world_pass12_round09.py",
+ "fix": {
+  "HudClient panel drops non-string line entries": "copy only string and number entries into safeLines before table.concat, in BETA and the map copy."
+ }
+}

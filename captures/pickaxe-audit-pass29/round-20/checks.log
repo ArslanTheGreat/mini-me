@@ -1,0 +1,21 @@
+PICKAXE AUDIT PASS 29 ROUND 20
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass29_round20.py
+COMMIT: db202739 (round fix commit)
+
+$ python3 scripts/test/test_pickaxe_pass29_round20.py  # before fix
+exit 1 (expected fail on pre-fix source)
+
+$ python3 scripts/test/test_pickaxe_pass29_round20.py  # after fix
+exit 0 (pass)
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass29_round*.py'
+Ran 20 tests
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'
+Ran 944 tests in 0.465s
+FAILED (failures=2, skipped=223) - pass23_round16 and pass23_round17 pre-existing guard-order pins, not pass 29
+
+$ cmp projects/hidden-gems-beta/src vs projects/hidden-gems map copy
+identical

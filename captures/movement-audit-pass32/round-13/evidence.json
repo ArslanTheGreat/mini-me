@@ -1,0 +1,10 @@
+{
+ "pass": 32,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "7ae3ac3a",
+ "test": "scripts/test/test_movement_pass32_round13.py",
+ "fix": {
+  "FootIK.targetFor": "FootIK.targetFor sanitizes table foot components with tonumber."
+ }
+}

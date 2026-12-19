@@ -1,0 +1,10 @@
+{
+ "pass": 34,
+ "round": 3,
+ "kind": "TEST ONLY",
+ "commit": "58c86248",
+ "test": "scripts/test/test_movement_pass34_round03.py",
+ "fix": {
+  "SprintStamina.step": "SprintStamina.step clamps a stored state.value above 1 to 1."
+ }
+}

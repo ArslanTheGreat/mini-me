@@ -5,7 +5,10 @@
 -- collidable, every edge has a hand rail at 3.6 studs, and the six waiting girls stand at six stops.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local TreeRoute = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("TreeRoute"))
+local okTree, TreeRouteModule = pcall(function()
+	return require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("TreeRoute"))
+end)
+local TreeRoute = if okTree and type(TreeRouteModule) == "table" then TreeRouteModule else { stops = {} }
 
 local Route = {}
 
@@ -23,7 +26,14 @@ local P = {
 local folder = nil
 local count = 0
 
+local function finiteNumber(v)
+	return type(v) == "number" and v == v and math.abs(v) ~= math.huge
+end
+
 local function part(name, cf, size, colour, material, collide)
+	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(folder) ~= "Instance" or cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -42,6 +52,9 @@ end
 
 -- a deck with a beam skirt and a rail at 3.6 studs
 local function deck(cx, cy, cz, w, d)
+	if not (finiteNumber(cx) and finiteNumber(cy) and finiteNumber(cz) and finiteNumber(w) and finiteNumber(d)) then
+		return
+	end
 	part("Route deck", CFrame.new(cx, cy, cz), Vector3.new(w, 0.4, d), P.plank, M.WoodPlanks, true)
 	for _, ox in ipairs({ -w / 2 + 0.3, w / 2 - 0.3 }) do
 		part("Route beam", CFrame.new(cx + ox, cy - 0.35, cz), Vector3.new(0.5, 0.5, d), P.beam, M.Wood, true)
@@ -59,6 +72,9 @@ end
 
 -- a flight of steps from (x0,y0) to (x1,y1) along +X, at depth z
 local function flight(x0, y0, x1, y1, z, width)
+	if not (finiteNumber(x0) and finiteNumber(y0) and finiteNumber(x1) and finiteNumber(y1) and finiteNumber(z) and finiteNumber(width)) then
+		return
+	end
 	local dy = y1 - y0
 	local dx = x1 - x0
 	local steps = math.max(2, math.ceil(math.abs(dy) / 0.6))
@@ -79,6 +95,9 @@ end
 
 -- a flight of steps from (x0,y0) to (x1,y1) along -Z or +Z, at fixed x
 local function stairZ(x, y0, z0, y1, z1, width)
+	if not (finiteNumber(x) and finiteNumber(y0) and finiteNumber(z0) and finiteNumber(y1) and finiteNumber(z1) and finiteNumber(width)) then
+		return
+	end
 	local dy = y1 - y0
 	local dz = z1 - z0
 	local steps = math.max(2, math.ceil(math.abs(dy) / 0.6))
@@ -99,9 +118,15 @@ end
 
 -- a rope bridge along +X or -Z, with gaps between the planks
 local function bridge(ax, ay, az, bx, by, bz, width)
+	if not (finiteNumber(ax) and finiteNumber(ay) and finiteNumber(az) and finiteNumber(bx) and finiteNumber(by) and finiteNumber(bz) and finiteNumber(width)) then
+		return
+	end
 	local from = Vector3.new(ax, ay, az)
 	local to = Vector3.new(bx, by, bz)
 	local span = (to - from).Magnitude
+	if span <= 0.001 then
+		return
+	end
 	local dir = (to - from).Unit
 	local planks = math.floor(span / 1.1)
 	for i = 1, planks do
@@ -125,9 +150,18 @@ end
 
 local function buildStops()
 	local placed, lines = 0, {}
-	for _, s in ipairs(TreeRoute.stops) do
-		placed += 1
-		table.insert(lines, string.format("%s at the %s (%.0f, %.0f, %.0f)", s.id, s.name, s.pos.X, s.pos.Y, s.pos.Z))
+	local stops = if type(TreeRoute.stops) == "table" then TreeRoute.stops else {}
+	for _, s in ipairs(stops) do
+		if type(s) == "table" and typeof(s.pos) == "Vector3"
+			and s.pos.X == s.pos.X and s.pos.Y == s.pos.Y and s.pos.Z == s.pos.Z
+			and math.abs(s.pos.X) ~= math.huge and math.abs(s.pos.Y) ~= math.huge and math.abs(s.pos.Z) ~= math.huge then
+			placed += 1
+			table.insert(lines, string.format("%s at the %s (%.0f, %.0f, %.0f)",
+				tostring(s.id or "stop"), tostring(s.name or "stop"), s.pos.X, s.pos.Y, s.pos.Z))
+		end
+	end
+	if #lines == 0 then
+		table.insert(lines, "none found")
 	end
 	print("[Route] stops: " .. table.concat(lines, " | "))
 	return placed
@@ -145,6 +179,9 @@ function Route.start()
 	local baseY = 12
 	local zLine = 786
 
+	-- Walk-around pass: the landing step sat at y 12.2 with no way up from the street (y 0), so the
+	-- climb was unreachable. A timber stair now climbs from the street south of the step to it.
+	stairZ(4104, 0, 800, baseY, zLine + 2.6, 3.2)
 	-- the climb starts where the plaza already ends
 	part("Route landing step", CFrame.new(4104, baseY + 0.2, zLine), Vector3.new(4, 0.4, 4), P.plank, M.WoodPlanks, true)
 	flight(4104, baseY, 4120, 22.8, zLine, 3.2)

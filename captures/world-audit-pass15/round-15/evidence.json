@@ -1,0 +1,10 @@
+{
+ "pass": 15,
+ "round": 15,
+ "kind": "TEST ONLY",
+ "commit": "ca44a866",
+ "test": "scripts/test/test_world_pass15_round15.py",
+ "fix": {
+  "PhotoHelper.holdCamera camera target": "the RenderStepped handler accepted any truthy _G.HG_CAM and called CFrame.lookAt(t.pos, t.look), so a malformed camera target errored every frame.; holdCamera now requires a table target with Vector3 pos and look before the camera write"
+ }
+}

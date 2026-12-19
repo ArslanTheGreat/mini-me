@@ -1,0 +1,10 @@
+{
+ "pass": 26,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "4252d95e",
+ "test": "scripts/test/test_movement_pass26_round14.py",
+ "fix": {
+  "Parkour.clear tolerates a missing or non-table cooldown table": "Parkour.clear rebuilds state.cooldown when it is missing or not a table before wiping the five timers, so a corrupted state cannot error on respawn."
+ }
+}

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R11 impact crack carries a 3% tier hint after ore warm</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG impactCrackTierTint 0.03; impactCrack mixes crackColour toward profileNow().glow after the ore warm branch and before break scale.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 64 - white/gold crack</text>
+      <rect x="20" y="48" width="290" height="128" rx="8" fill="#10141b"/>
+      <path d="M70 104 L120 98 L140 116 L190 100 L220 124 L262 110" stroke="#fff4e2" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <text x="30" y="172" fill="#9aa4b2" font-size="12">crack light with no tier hint</text>
+      <text x="12" y="218" fill="#9aa4b2">crackWhite only before ore warm</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 65 - +3% tier glow</text>
+      <rect x="20" y="48" width="290" height="128" rx="8" fill="#10141b"/>
+      <path d="M70 104 L120 98 L140 116 L190 100 L220 124 L262 110" stroke="#eedcff" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <text x="30" y="172" fill="#8fd694" font-size="12">crackColour:Lerp(glow, 0.03)</text>
+      <text x="30" y="194" fill="#ffd27a" font-size="12">after ore gold warm so ore still warm</text>
+      <text x="12" y="218" fill="#9aa4b2">crackTierTint 0.03 after ore branch</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#dbe2ea" font-size="12">Runs after oreWarm branch.</text>
+      <text x="18" y="86" fill="#dbe2ea" font-size="12">Ore gold stays dominant.</text>
+      <text x="18" y="108" fill="#dbe2ea" font-size="12">Crack still bright on rock.</text>
+      <text x="18" y="130" fill="#dbe2ea" font-size="12">Branch scale unchanged.</text>
+      <text x="18" y="152" fill="#dbe2ea" font-size="12">Clamp 0 to 0.2.</text>
+      <text x="12" y="218" fill="#9aa4b2">crack carries a small tier hint</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: crack lines show a faint held-tier tint with the white lift, and ore cracks still read warm gold first</text>  </g>
+</svg>

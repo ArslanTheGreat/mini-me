@@ -421,3 +421,19 @@ only, never `Right Shoulder.Transform`, no R15. Gait R3, `8231eeb9`, `BACKWARD_D
 sprint lean 30-35 vs 18-20 and all open owner calls are untouched. Real Studio Play frames
 on Master's MP4 clips are still owed for every round.
 
+## Pass 30 - fresh movement guards across pose, clips, stamina, parkour and wind (TEST ONLY)
+
+Pass 30 adds 20 fresh rounds on the movement lane, each with a test failing first, a fix, a
+passing focused test, a ledger row and a push. MovePose.directionOf sanitizes non-number, NaN
+and infinite operands and MovePose.travelAxis normalizes huge finite axes before the
+magnitude; SprintStamina.reset/step/spend guard non-table and corrupt stored state; MoveClip
+pose and upgradePose treat a non-table dir as nil; MovementClips.choose gates non-Vector3
+wish and facing; Locomotion.pick clears non-finite magnitudes; MovePoseRunner.attach requires
+a BasePart root and finite positive Health; PlayerMoves.stepSprint sanitizes dt; Parkour
+canVault rejects non-finite numbers, clear and step guard non-table state and cooldown;
+FootDust canStep, showCrater and step guard non-finite speed, fall height and infinite dt;
+SprintWind.evaluate sanitizes wind attributes; FootIK.step rejects a non-table state. Pass 16
+pins for attach Health and FootDust infinite dt were updated. Runner stays 735 lines with
+pins 193/194 and 535/536; guarded MovePose lines stay [35,115,143,149,193,196]; gait R3,
+8231eeb9, sprint lean, BACKWARD_DOT and all owner calls are untouched. Real Studio Play on
+Master's MP4 clips is still owed.

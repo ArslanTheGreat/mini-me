@@ -1,0 +1,22 @@
+{
+  "pass": 40,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "fix_commits": [
+    "adb24dd4"
+  ],
+  "merge_commit": "adb24dd4",
+  "renumber_note": "Pass 39 was free when this cycle pulled newest main (4195299a); another lane claimed and closed pass 39 rounds 1-20 while this cycle ran. Pass 39 fixes were kept for the 10 draft faults that overlapped (PhysicalMining strike Pick, report Stage and seam, pickaxeInHand character; MineLife hurt, loopCritter HG_RootUntil, swingGap BETA_Pick and ladder gap, swing remote Mine_Swings; OreNodes empty LETTERS); those 10 draft rounds were replaced with fresh guards. This cycle renumbered to pass 40 and did not overwrite pass 39. Before push, another lane claimed pass 40 round 1 (MineLifeClient hint camera guard) on main, so this cycle renumbered from pass 40 to pass 41 and did not overwrite pass 40; the pass 40 round 1 test was kept.",
+  "focused_pass41": "20 tests OK",
+  "pass39_all_rounds": "20 tests OK",
+  "pass38": "20 tests OK",
+  "pass37": "20 tests OK",
+  "pass335": "20 tests OK",
+  "focused_pickaxe_suite": "1184 tests OK (skipped=211)",
+  "map_copies": "6 identical",
+  "queue": "QUEUE OK",
+  "baseline": "BASELINE OK",
+  "proof_ledger_after_rows": "TEST ONLY 2767 rows; PLAY FRAME 0 rows",
+  "full_suite": "5922 tests FAILED (failures=75, skipped=1584), no pass 41/39/38/37/335 failure; count mirror not written"
+}

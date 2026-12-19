@@ -1,0 +1,10 @@
+{
+ "pass": 8,
+ "round": 17,
+ "kind": "TEST ONLY",
+ "commit": "4136b0e9",
+ "test": "scripts/test/test_world_pass8_round17.py",
+ "fix": {
+  "SeamRush": "Requires HumanoidRootPart IsA BasePart before building and welding the heavy core."
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "pass": 24,
+  "round": 3,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeClip.sampleR6Keys sanitizes a non-finite wrist angle",
+  "fault": "Fault: PickaxeClip.sampleR6Keys returned a non-finite wrist joint angle from WRIST_DEG into the R6 pose. Fix: sampleR6Keys wraps the row wrist in the angle guard so a non-finite wrist reads as 0.",
+  "fix": "sampleR6Keys wraps the row wrist in the angle guard so a non-finite wrist reads as 0.",
+  "test": "scripts/test/test_pickaxe_pass24_round03.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 844 tests in 0.375s ... OK (skipped=223)",
+  "commit": "4f938b4a",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

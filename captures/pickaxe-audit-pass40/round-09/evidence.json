@@ -1,0 +1,21 @@
+{
+  "pass": 40,
+  "round": 9,
+  "test_only": true,
+  "studio_play_frames": 0,
+  "commit": "cd9c3f3e",
+  "title": "MineLifeClient.watchTools refuses a non-Instance player.Character",
+  "fault": "watchTools walked a non-Instance player.Character for tools and ChildAdded.",
+  "fix": "watchTools clears a non-Instance player.Character to nil before the missing-body return.",
+  "new_in_pass_40": "pass 15 round 16 guarded watchTools after respawn wait; the character instance type was not guarded.",
+  "sources": [
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/Client/MineLifeClient.luau"
+  ],
+  "test": "scripts/test/test_pickaxe_pass40_round09.py",
+  "focused_result": "OK",
+  "saved": false,
+  "published": false,
+  "changed_swing_pose": false,
+  "changed_hit_design": false
+}

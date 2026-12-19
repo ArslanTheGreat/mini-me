@@ -1,0 +1,10 @@
+{
+ "pass": 36,
+ "round": 8,
+ "kind": "TEST ONLY",
+ "commit": "88430e22",
+ "test": "scripts/test/test_movement_pass36_round08.py",
+ "fix": {
+  "FootDust.canStep": "FootDust.canStep requires grounded to be boolean true so a truthy string cannot fire a step."
+ }
+}

@@ -18,7 +18,8 @@ class PickaxePass4Round05Test(unittest.TestCase):
         self.assertIn("local pick = nil", gap)
         self.assertIn('local key = child:GetAttribute("Tier")', gap)
         self.assertIn("PickaxeLadder.byKey(key)", gap)
-        self.assertIn('pick = tonumber(player:GetAttribute("BETA_Pick")) or 1', gap)
+        self.assertIn('local rawPick = player:GetAttribute("BETA_Pick")', gap)
+        self.assertIn('pick = tonumber(rawPick) or 1', gap)
         self.assertIn("local pickIndex = math.clamp(math.floor(pick), 1, #gaps)", gap)
         self.assertLess(gap.index('local key = child:GetAttribute("Tier")'), gap.index("local pickIndex"))
 

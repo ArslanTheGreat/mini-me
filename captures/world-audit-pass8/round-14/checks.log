@@ -1,0 +1,9 @@
+FAIL on old source: scripts/test/test_world_pass8_round14.py
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+then PASS: python3 -m unittest scripts.test.test_world_pass8_round14 -> OK
+map copy byte-identical: SprintBar.luau
+fix commit: d8ebdd80
+TEST ONLY, 0 Studio Play frames

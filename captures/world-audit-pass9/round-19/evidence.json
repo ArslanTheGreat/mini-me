@@ -1,0 +1,10 @@
+{
+ "pass": 9,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "b189512b",
+ "test": "scripts/test/test_world_pass9_round19.py",
+ "fix": {
+  "DayCycle.luau": "Heartbeat now ignores a NaN or +/-infinite held hour and falls through to the normal clock, in BETA and the map copy."
+ }
+}

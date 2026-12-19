@@ -1,0 +1,19 @@
+{
+  "pass": 28,
+  "round": 1,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Mining",
+  "fault": "Fault: Mining.fragments indexed FRAGMENTS with a non-string grade name, so a NaN or table key errored.",
+  "fix": "fragments returns 1 for a non-string grade name before the table read.",
+  "new_vs_earlier_passes": "Pass 25 round 1 guarded a non-string name in PickaxeJuice.linger; Mining.fragments had no non-string guard.",
+  "test": "scripts/test/test_pickaxe_pass28_round01.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass28_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 924 tests in 0.407s FAILED (failures=2, skipped=223); the 2 failures are pre-existing pass23_round16/17 PhysicalMining guard-order pins, not pass 28",
+  "commit": "131b581c",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

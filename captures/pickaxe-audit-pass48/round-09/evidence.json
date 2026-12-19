@@ -1,0 +1,21 @@
+{
+  "pass": 48,
+  "round": 9,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.popCore refuses malformed Config.coreChance",
+  "fault": "PhysicalMining.popCore compared the core roll with raw Config.coreChance without checking it was a finite number in range.",
+  "fix": "popCore now resets a non-number, NaN, infinite or out-of-range coreChance to 1 / 3 before the roll compare.",
+  "new_vs_earlier_passes": "Fresh pass 48 guard on the server core roll; Mining.coreRoll now guards its own copy, but popCore still read coreChance raw.",
+  "pass_note": "Pass 48 was free on newest main at 0dff0740a; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass48_round09.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass48_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1305 tests in 0.779s OK (skipped=211)",
+  "stale_pins": "28 tests OK",
+  "commit": "7b7ae6581",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

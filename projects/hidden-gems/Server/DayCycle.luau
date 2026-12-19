@@ -59,7 +59,14 @@ end
 
 -- The light for any hour, as plain numbers, so a test can read it without a running game.
 function DayCycle.preset(hour)
-	local h = ((hour or 0) % 24)
+	if type(hour) ~= "number" and type(hour) ~= "string" then
+		hour = 0
+	end
+	local h = tonumber(hour) or 0
+	if h ~= h or h == math.huge or h == -math.huge then
+		h = 0
+	end
+	h = h % 24
 	local a, b, t = KEYS[1], KEYS[2], 0
 	for i = 1, #KEYS - 1 do
 		if h >= KEYS[i].h and h <= KEYS[i + 1].h then
@@ -92,7 +99,13 @@ local accrued = 0
 local running = false
 
 local function colourClose(a, b, tol: number?): boolean
+	if typeof(a) ~= "Color3" or typeof(b) ~= "Color3" then
+		return false
+	end
 	local t = tol or 0.01
+	if type(t) ~= "number" or t ~= t or math.abs(t) == math.huge or t < 0 then
+		t = 0.01
+	end
 	return math.abs(a.R - b.R) <= t and math.abs(a.G - b.G) <= t and math.abs(a.B - b.B) <= t
 end
 
@@ -109,7 +122,7 @@ end
 function DayCycle.apply(hour, force)
 	-- Pass 135: while a player is inside a dark zone the server holds that zone's fixed preset. The surface
 	-- clock must not fight it, so this is the first test, before any write.
-	if workspace:GetAttribute("HG_DarkZone") then
+	if workspace:GetAttribute("HG_DarkZone") == true then
 		return false
 	end
 	local p = DayCycle.preset(hour)
@@ -126,6 +139,9 @@ function DayCycle.apply(hour, force)
 		or not colourClose(Lighting.ColorShift_Bottom, p.colourShiftBottom)
 		or math.abs(Lighting.ExposureCompensation - p.exposure) > 0.01
 		or not colourClose(Lighting.FogColor, p.fogColour)
+		or math.abs(Lighting.EnvironmentDiffuseScale - 0.20) > 0.01
+		or math.abs(Lighting.EnvironmentSpecularScale - 0.14) > 0.01
+		or math.abs(Lighting.GeographicLatitude - 52) > 0.1
 	local liveAtmos = Lighting:FindFirstChildOfClass("Atmosphere")
 	if not liveAtmos then
 		drift = true
@@ -150,12 +166,12 @@ function DayCycle.apply(hour, force)
 	Lighting.ExposureCompensation = p.exposure
 	Lighting.FogColor = p.fogColour
 	Lighting.FogEnd = 1200
-	Lighting.EnvironmentDiffuseScale = 0.35
-	Lighting.EnvironmentSpecularScale = 0.30
+	Lighting.EnvironmentDiffuseScale = 0.20
+	Lighting.EnvironmentSpecularScale = 0.14
 	Lighting.GlobalShadows = true
 	Lighting.ShadowSoftness = 0.3
 	-- a low arc keeps the sun warm and the shadows long, which is the rustic look
-	Lighting.GeographicLatitude = 24
+	Lighting.GeographicLatitude = 52
 
 	-- Pass 161: this used to write the air only when the place already had one, so a lost Atmosphere stayed lost.
 	local atmos = Lighting:FindFirstChildOfClass("Atmosphere")
@@ -195,7 +211,17 @@ DayCycle.MOUTH_Y = -6 -- kept for the tools that read it; the zone test lives in
 
 -- The capture rig calls this: HG_HoldHour freezes the clock at one hour so a proof shot is never dark.
 function DayCycle.setHour(hour, hold)
-	local h = math.clamp(tonumber(hour) or 12, 0, 24)
+	if type(hour) ~= "number" and type(hour) ~= "string" then
+		hour = 12
+	end
+	local raw = tonumber(hour) or 12
+	if raw ~= raw or raw == math.huge or raw == -math.huge then
+		raw = 12
+	end
+	local h = math.clamp(raw, 0, 24)
+	if h ~= h or h == math.huge or h == -math.huge then
+		h = 12
+	end
 	hourNow = h % 24
 	if hold ~= false then
 		workspace:SetAttribute(DayCycle.HOLD_ATTRIBUTE, hourNow)
@@ -212,7 +238,14 @@ function DayCycle.start()
 	running = true
 	workspace:SetAttribute("HG_DayCycle", true)
 	-- begin at eight in the morning, not at dusk: the first thing a player sees is a lit village
-	local startHour = tonumber(workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE)) or 8.0
+	local rawHold = workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE)
+	if type(rawHold) ~= "number" and type(rawHold) ~= "string" then
+		rawHold = nil
+	end
+	local startHour = tonumber(rawHold) or 8.0
+	if startHour ~= startHour or startHour == math.huge or startHour == -math.huge then
+		startHour = 8.0
+	end
 	hourNow = startHour % 24
 	DayCycle.apply(hourNow, true)
 	local written = 1
@@ -221,8 +254,15 @@ function DayCycle.start()
 		local now = os.clock()
 		local dt = now - t0
 		t0 = now
-		local held = tonumber(workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE))
-		if held then
+		if type(dt) ~= "number" or dt ~= dt or dt == math.huge or dt == -math.huge or dt < 0 then
+			dt = 0
+		end
+		local rawHeld = workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE)
+		if type(rawHeld) ~= "number" and type(rawHeld) ~= "string" then
+			rawHeld = nil
+		end
+		local held = tonumber(rawHeld)
+		if held and held == held and math.abs(held) ~= math.huge then
 			if DayCycle.apply(held, false) then
 				written += 1
 			end

@@ -77,7 +77,8 @@ class LightingWritersTest(unittest.TestCase):
 
     def test_the_surface_clock_yields_to_a_player_underground(self) -> None:
         src = DAY.read_text(encoding="utf-8")
-        self.assertIn('if workspace:GetAttribute("HG_DarkZone") then', src)
+        # World pass 12 round 6 (34dbf0ae) requires boolean true for HG_DarkZone.
+        self.assertIn('if workspace:GetAttribute("HG_DarkZone") == true then', src)
         body = src[src.index("function DayCycle.apply"):]
         body = body[: body.index("local p = DayCycle.preset(hour)")]
         self.assertIn("return false", body, "the clock must not write while a cave player holds the light")

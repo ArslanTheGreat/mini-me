@@ -1,0 +1,17 @@
+{
+  "pass": 26,
+  "round": 15,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLifeClient.startStrike refuses a non-number Health body",
+  "fault": "Fault: MineLifeClient.startStrike let a non-number Health body pass the dead check and start the swing. Fix: startStrike resets the pattern, stops the loop, publishes idle and returns for a non-number Health body.",
+  "fix": "startStrike resets the pattern, stops the loop, publishes idle and returns for a non-number Health body.",
+  "test": "scripts/test/test_pickaxe_pass27_round15.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "20 pass 27 tests OK; focused pickaxe suite 904 tests with 7 pre-existing failures (pass23 rounds 16-17 stale pins and pass335 rounds 7, 8, 9, 10, 11)",
+  "commit": "db7a169f",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

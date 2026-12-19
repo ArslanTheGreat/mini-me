@@ -1,0 +1,17 @@
+{
+  "pass": 24,
+  "round": 12,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.looseCore requires a BasePart root",
+  "fault": "Fault: PhysicalMining.looseCore cast a non-BasePart HumanoidRootPart to BasePart for CFrame. Fix: looseCore returns no root when HumanoidRootPart is not a BasePart before the CFrame read.",
+  "fix": "looseCore returns no root when HumanoidRootPart is not a BasePart before the CFrame read.",
+  "test": "scripts/test/test_pickaxe_pass24_round12.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 844 tests in 0.375s ... OK (skipped=223)",
+  "commit": "61187e0e",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

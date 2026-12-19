@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 15,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.pickaxeInHand ignores a disabled or hidden pickaxe",
+  "fault": "Fault: PhysicalMining.pickaxeInHand accepted a disabled tool or a hidden Handle as a pickaxe in hand. Fix: pickaxeInHand requires Enabled ~= false and finite visible Handle transparency.",
+  "fix": "pickaxeInHand requires Enabled ~= false and finite visible Handle transparency.",
+  "test": "scripts/test/test_pickaxe_pass23_round15.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 823 tests ... OK (skipped=223)",
+  "commit": "4974ca5e",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

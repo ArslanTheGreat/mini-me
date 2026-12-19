@@ -23,9 +23,24 @@ local function profile(player)
 end
 
 function MiningService.cores(player)
+	-- Pass 28 round 18: a non-Instance player must not be read for UserId.
+	if typeof(player) ~= "Instance" then
+		return {}
+	end
+	-- Pass 25 round 17: a non-table HG_CORES container must be replaced before it is indexed.
+	if type(_G.HG_CORES) ~= "table" then
+		_G.HG_CORES = {}
+	end
 	local list = _G.HG_CORES[player.UserId]
+	-- Pass 22 round 9: a non-table saved cores value must not reach pairs or the bag.
+	if list ~= nil and type(list) ~= "table" then
+		list = nil
+	end
 	if not list then
-		list = profile(player).cores or {}
+		list = profile(player).cores
+		if type(list) ~= "table" then
+			list = {}
+		end
 		profile(player).cores = list
 		_G.HG_CORES[player.UserId] = list
 	end
@@ -56,6 +71,10 @@ function MiningService.isFull(player)
 end
 
 function MiningService.addCores(player, core)
+	-- Pass 43 round 8: a non-Instance player must not reach profile or Save.
+	if typeof(player) ~= "Instance" then
+		return nil, "bad player"
+	end
 	-- Pass 9 round 16: only a real core table may enter the bag; nil must not report "full" or save.
 	if type(core) ~= "table" or type(core.label) ~= "string" then
 		return nil, "bad core"
@@ -72,7 +91,15 @@ function MiningService.addCores(player, core)
 end
 
 function MiningService.takeCores(player, n)
+	-- Pass 43 round 9: a non-Instance player must not reach profile or Save.
+	if typeof(player) ~= "Instance" then
+		return nil
+	end
 	local list = MiningService.cores(player)
+	-- Pass 29 round 18: a non-number, non-string count must not be passed to tonumber.
+	if type(n) ~= "number" and type(n) ~= "string" then
+		n = 1
+	end
 	-- Pass 9 round 17: NaN, fractional or non-positive take counts must become one whole core, not an error.
 	local raw = tonumber(n) or 1
 	if not (raw >= 1) then
@@ -102,12 +129,17 @@ local holder = nil
 
 local function nodeState(model)
 	local s = state[model]
+	-- Pass 44 round 15: a truthy non-table state entry must be replaced before indexing.
+	if type(s) ~= "table" then
+		s = nil
+	end
 	if not s then
 		-- lastHit is the ORE-DROPS rhythm: one hit a player every 0.4 s on this seam
 		s = { hits = {}, respawnAt = 0, lastHit = {}, look = nil }
 		state[model] = s
 	end
-	if not s.lastHit then
+	-- Pass 44 round 16: a truthy non-table lastHit map must be replaced before indexing.
+	if type(s.lastHit) ~= "table" then
 		s.lastHit = {}
 	end
 	return s
@@ -136,6 +168,49 @@ local function coin()
 	return math.random()
 end
 
+-- Play walk-around fix: a seam shows its grade on the wall, so the prompt-path core must carry
+-- that grade and the break must pay the seam's tier Shards, the same as PhysicalMining's path.
+local function seamGradeNumber(model): number?
+	local names = if type(Config) == 'table' and type(Config.gradeNames) == 'table' and #Config.gradeNames > 0 then Config.gradeNames else { 'I', 'II', 'III', 'IV', 'V' }
+	local function whole(value): number?
+		if type(value) == 'number' and value == value and math.abs(value) ~= math.huge and value >= 1 then
+			return math.clamp(math.floor(value), 1, #names)
+		end
+		return nil
+	end
+	local shown = model:GetAttribute('Grade')
+	local number = whole(shown)
+	if number then
+		return number
+	end
+	if type(shown) == 'string' and shown ~= '' then
+		for index, name in ipairs(names) do
+			if name == shown then
+				return index
+			end
+		end
+		number = whole(tonumber(shown))
+		if number then
+			return number
+		end
+	end
+	return whole(model:GetAttribute('GradeNumber'))
+end
+
+local function seamShardAmount(model): number
+	local tier = model:GetAttribute('SeamTier')
+	if type(tier) ~= 'string' or tier == '' then
+		tier = 'timber'
+	end
+	local economy = if type(Config) == 'table' and type(Config.economy) == 'table' then Config.economy else {}
+	local byTier = if type(economy.shardsPerTier) == 'table' then economy.shardsPerTier else {}
+	local amount = tonumber(byTier[tier]) or tonumber(economy.shardsPerSeam) or 5
+	if amount ~= amount or math.abs(amount) == math.huge or amount <= 0 then
+		amount = 5
+	end
+	return math.max(1, math.floor(amount + 0.5))
+end
+
 local function reward(player, model, quiet)
 	Save.profile(player)
 	-- PhysicalMining owns the loose core and its Take prompt; its hit call must not also add a core to the bag.
@@ -147,16 +222,46 @@ local function reward(player, model, quiet)
 	if model:GetAttribute('Rush') then
 		return
 	end
-	local kind = model:GetAttribute('Kind') or 'tier1'
+	-- Pass 44 round 18: a non-string Kind attribute must not reach Mining.makeCore.
+	local kind = model:GetAttribute('Kind')
+	if type(kind) ~= 'string' or kind == '' then
+		kind = 'tier1'
+	end
 	local core = Mining.makeCore(kind, coin(), coin())
+	local forced = seamGradeNumber(model)
+	if type(core) == 'table' and forced then
+		core.grade = forced
+		core.gradeName = Config.gradeNames[forced]
+		core.label = 'Tier ' .. tostring(core.tier) .. ' core (' .. tostring(core.gradeName) .. ')'
+	end
 	-- Pass 88: the miner owns the list, so the payout and the bench always agree.
 	local held = MiningService.addCores(player, core)
 	if not held then
 		Save.toast(player, 'Bag is full')
-		return
+	else
+		Save.push(player)
+		Save.toast(player, 'Found a ' .. core.label)
 	end
-	Save.push(player)
-	Save.toast(player, 'Found a ' .. core.label)
+	-- Play walk-around fix: the prompt path paid no Shards at all, so BETA_Shards stayed 0 after
+	-- PaidDust=true. Pay the seam tier's Shards and advance the quest count like the strike path.
+	local tier = model:GetAttribute('SeamTier')
+	if type(tier) ~= 'string' or tier == '' then
+		tier = 'timber'
+	end
+	pcall(function()
+		local DeepWell = require(script.Parent:WaitForChild('DeepWell'))
+		if type(DeepWell) == 'table' and type(DeepWell.addDust) == 'function' then
+			local amount = seamShardAmount(model)
+			local total = DeepWell.addDust(player, amount)
+			print(string.format("[Shards] seam %s paid %d, Shards now %s", tostring(model.Name), amount, tostring(total)))
+		end
+	end)
+	pcall(function()
+		local Guidance = require(script.Parent:WaitForChild('Guidance'))
+		if type(Guidance) == 'table' and type(Guidance.seamBroke) == 'function' then
+			Guidance.seamBroke(player, tier)
+		end
+	end)
 	-- Save the moment the core is cut, not when the player leaves. A phone player who
 	-- closes the app right here keeps the core.
 	local saved = Save.save(player)
@@ -193,6 +298,14 @@ local function setSpent(model, spent)
 end
 
 local function onPrompt(player, model, quiet)
+	-- Pass 43 round 11: a non-Instance player must not reach Save.profile or toast.
+	if typeof(player) ~= "Instance" then
+		return
+	end
+	-- Pass 43 round 12: a non-Instance model must not be read or stamped.
+	if typeof(model) ~= "Instance" then
+		return
+	end
 	local s = nodeState(model)
 	rememberLook(model, s)
 	if s.respawnAt > os.clock() then
@@ -207,10 +320,39 @@ local function onPrompt(player, model, quiet)
 	if not (need >= 1) then
 		need = 1
 	end
+	-- Pass 21 round 20: an infinite Pick requirement on the prompt path must fall back to 1.
+	if need == math.huge then
+		need = 1
+	end
 	need = math.max(1, math.floor(need))
+	-- Pickaxe progression: a deeper seam tier and a higher grade raise the pick it needs, the same
+	-- floor as PhysicalMining.strike: Dark needs Stone, Vault needs Copper, and grades III/IV/V need
+	-- Copper/Iron/Gold through Config.economy.pickByGrade.
+	local seamTierId = model:GetAttribute('SeamTier')
+	if type(seamTierId) == 'string' then
+		local tierNeed = if seamTierId == 'vault' then 3 elseif seamTierId == 'dark' then 2 else 1
+		need = math.max(need, tierNeed)
+	end
+	local rawGrade = model:GetAttribute('GradeNumber')
+	if rawGrade == nil then
+		rawGrade = model:GetAttribute('Grade')
+	end
+	local seamGradeNo = tonumber(rawGrade)
+	local gradePicks = if type(Config) == 'table' and type(Config.economy) == 'table' then Config.economy.pickByGrade else nil
+	if seamGradeNo and seamGradeNo == seamGradeNo and math.abs(seamGradeNo) ~= math.huge and type(gradePicks) == 'table' and #gradePicks > 0 then
+		local g = math.clamp(math.floor(seamGradeNo), 1, #gradePicks)
+		local gradeNeed = tonumber(gradePicks[g])
+		if gradeNeed and gradeNeed == gradeNeed and gradeNeed >= 1 and gradeNeed ~= math.huge then
+			need = math.max(need, math.floor(gradeNeed))
+		end
+	end
 	-- Pass 9 round 15: NaN, fractional or string profile pick values must not skip or error the tier gate.
 	local pick = tonumber(profile.pick) or 1
 	if not (pick >= 1) then
+		pick = 1
+	end
+	-- Pass 23 round 10: an infinite saved pick must not pass the tier gate.
+	if pick == math.huge then
 		pick = 1
 	end
 	pick = math.floor(pick)
@@ -218,7 +360,12 @@ local function onPrompt(player, model, quiet)
 	profile = { pick = pick }
 	if (profile.pick or 1) < need then
 		-- Pass 336: same article rule as PhysicalMining.strike (Iron and Obsidian take "an").
-		local picked = Config.picks[need]
+		-- Pass 44 round 17: a non-table Config.picks must not be indexed.
+		local picks = Config.picks
+		if type(picks) ~= 'table' then
+			picks = {}
+		end
+		local picked = picks[need]
 		local article = if picked and (string.sub(picked, 1, 1) == 'I' or string.sub(picked, 1, 1) == 'O') then 'an' else 'a'
 		Save.toast(player, 'This seam needs ' .. article .. ' ' .. (picked or 'better pick') .. '.')
 		return
@@ -243,10 +390,18 @@ local function onPrompt(player, model, quiet)
 	if type(needed) ~= 'number' or not (needed >= 1) then
 		needed = 4
 	end
+	-- Pass 21 round 18: an infinite Hits count on the prompt path must fall back to 4.
+	if needed == math.huge then
+		needed = 4
+	end
 	-- Pass 8 round 16: a fractional or NaN Hits/MineStr must not poison the shared hit count.
 	needed = math.max(1, math.floor(needed))
 	local shared = tonumber(model:GetAttribute('MineStr'))
 	if not shared or not (shared >= 0) then
+		shared = 0
+	end
+	-- Pass 21 round 19: an infinite MineStr count on the prompt path must fall back to 0.
+	if shared == math.huge then
 		shared = 0
 	end
 	shared = math.floor(shared)
@@ -300,7 +455,8 @@ local function seamModels()
 		local ok, entries = pcall(Seams.all)
 		if ok and type(entries) == 'table' then
 			for _, entry in ipairs(entries) do
-				local model = entry and entry.model
+				-- Pass 25 round 18: a non-table seam entry must not error its model read.
+				local model = if type(entry) == "table" then entry.model else nil
 				if model and not seen[model] then
 					seen[model] = true
 					table.insert(out, model)
@@ -399,6 +555,10 @@ end
 -- Pass 12 round 2: put a seam back in play when a deferred rush payout fails, so the player
 -- gets the prompt back instead of facing a spent seam with a disabled prompt and no retry.
 function MiningService.rearm(model)
+	-- Pass 43 round 10: a non-Instance model must not be stamped.
+	if typeof(model) ~= "Instance" then
+		return
+	end
 	local s = nodeState(model)
 	s.respawnAt = 0
 	s.hits = {}
@@ -416,6 +576,10 @@ end
 
 -- Called by the physical strike before the first chip hides a shard, so the fresh look is captured.
 function MiningService.remember(model)
+	-- Pass 28 round 19: a non-Instance model must not be walked for descendants.
+	if typeof(model) ~= "Instance" then
+		return
+	end
 	local s = nodeState(model)
 	rememberLook(model, s)
 end

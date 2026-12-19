@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 5,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife hurt rejects an infinite amount",
+  "fault": "Fault: MineLife.hurt accepted a positive infinite amount, so the player bar dropped straight to the floor of 10. Fix: hurt returns on amount == math.huge after the existing positive number guard.",
+  "fix": "MineLife.hurt now returns on an infinite hit amount after the existing positive number guard.",
+  "test": "scripts/test/test_pickaxe_pass20_round05.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "ea99cb89",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

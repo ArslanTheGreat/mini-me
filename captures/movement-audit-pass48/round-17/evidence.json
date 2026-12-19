@@ -1,0 +1,10 @@
+{
+ "pass": 48,
+ "round": 17,
+ "kind": "TEST ONLY",
+ "commit": "647c98ddd",
+ "test": "scripts/test/test_movement_pass48_round17.py",
+ "fix": {
+  "PlayerMoves.stepSprint vault dir": "PlayerMoves.stepSprint used a truthy parkour.dir in moveInput and indexed parkour.dir.x and .z; a corrupt non-table vault direction errored. PlayerMoves.stepSprint now requires type(parkour.dir) == \"table\" before copying the vault direction into moveInput."
+ }
+}

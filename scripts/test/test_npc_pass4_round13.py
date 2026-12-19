@@ -19,7 +19,7 @@ class NpcPass4Round13(unittest.TestCase):
         for path in (H.BETA / "server" / "People.luau", H.MAP / "Server" / "People.luau"):
             code = H.code_only(H.text(path))
             body = code[code.index("local function turnBody"):code.index("RunService.Heartbeat:Connect")]
-            self.assertIn("math.abs(nearest.Y - root.Position.Y) <= 3.5", body, path)
+            self.assertIn("math.abs(nearest.Y - here.Y) <= 3.5", body, path)
         spec = r"""
 ACTIVE_PLAYERS = {}
 local model = People.build({ id = "queue_one", name = "Ida", role = "queue",
@@ -30,7 +30,7 @@ People.stand(model, CFrame.lookAt(Vector3.new(0, 3, 0), Vector3.new(0, 3, -10)))
 local root = model:FindFirstChild("HumanoidRootPart")
 ACTIVE_PLAYERS = {
   { Character = { FindFirstChild = function(_, n)
-    if n == "HumanoidRootPart" then return { Position = root.Position + vec(2, 6, 0) } end
+    if n == "HumanoidRootPart" then return { IsA = function(_, c) return c == "BasePart" end, Position = root.Position + vec(2, 6, 0) } end
     return nil
   end } },
 }
@@ -38,7 +38,7 @@ fireHeartbeat(0.2)
 want(math.abs(root.CFrame.LookVector.X) < 0.1, "stander must not turn to a player above, got X " .. tostring(root.CFrame.LookVector.X))
 ACTIVE_PLAYERS = {
   { Character = { FindFirstChild = function(_, n)
-    if n == "HumanoidRootPart" then return { Position = root.Position + vec(2, 0, 0) } end
+    if n == "HumanoidRootPart" then return { IsA = function(_, c) return c == "BasePart" end, Position = root.Position + vec(2, 0, 0) } end
     return nil
   end } },
 }

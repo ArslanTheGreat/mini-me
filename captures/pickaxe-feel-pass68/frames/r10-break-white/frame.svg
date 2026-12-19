@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R10 breaking blow adds a small warm white lift at the bowed centre</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG slashBreakWhite 0.03; slash mixes arc colour toward 255,248,232 by bendBand * 0.03 when breaking, after bowSoft.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">normal hit - soft centre</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+<rect x="120" y="96" width="70" height="30" rx="8" fill="#ffe7c2" opacity="0.72"/>      <text x="30" y="160" fill="#9aa4b2" font-size="12">white 0.03 + hot 0.04 - soft 0.03</text>
+      <text x="12" y="218" fill="#9aa4b2">warm centre subtle</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">breaking blow - small lift</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+<rect x="120" y="96" width="70" height="30" rx="8" fill="#fff4df" opacity="0.79"/>      <text x="30" y="160" fill="#8fd694" font-size="12">+ bendBand * 0.03 toward warm white</text>
+      <text x="30" y="182" fill="#ffd27a" font-size="12">runs before core transparency</text>
+      <text x="12" y="218" fill="#9aa4b2">breaking centre reads brighter, not flashy</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#9aa4b2" font-size="12">Only breaking blow, clamp 0..0.15.</text>
+      <text x="18" y="86" fill="#9aa4b2" font-size="12">Runs after bowSoft, before crestGlint.</text>
+      <text x="18" y="108" fill="#9aa4b2" font-size="12">Warm white 255,248,232 matches core.</text>
+      <text x="18" y="130" fill="#9aa4b2" font-size="12">bowSoft still pulls base 3%.</text>
+      <text x="18" y="152" fill="#9aa4b2" font-size="12">Glint cap 0.03 unchanged.</text>
+      <text x="12" y="218" fill="#9aa4b2">warm lift stays subtle</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: R10 breaking blow adds a small warm white lift at the bowed centre</text>  </g>
+</svg>

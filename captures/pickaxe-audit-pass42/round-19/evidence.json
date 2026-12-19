@@ -1,0 +1,18 @@
+{
+  "pass": 42,
+  "round": 19,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "OreNodes.dress refuses a non-table Config.economy",
+  "fault": "OreNodes.dress indexed Config.economy.pickByGrade when Config.economy was a truthy non-table.",
+  "fix": "dress clears a non-table Config.economy to nil before the existing pickByGrade read; the pass 37 round 5 pin line is unchanged.",
+  "new_vs_earlier_passes": "New in pass 42: pass 37 round 5 guarded pickByGrade and pass 38/39 guarded the node and count; Config.economy itself was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass42_round19.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass42_tests": "20 of 20 pass",
+  "commit": "dd181589",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

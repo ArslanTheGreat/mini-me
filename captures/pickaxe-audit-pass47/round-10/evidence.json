@@ -1,0 +1,21 @@
+{
+  "pass": 47,
+  "round": 10,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeClip.nextStage refuses a non-table or malformed PATTERN_NEXT row",
+  "fault": "nextStage indexed PickaxeClip.PATTERN_NEXT[n] without checking PATTERN_NEXT was a table or the next stage was a number >= 1.",
+  "fix": "nextStage reads PATTERN_NEXT only when it is a table and returns 1 when the next stage is not a number >= 1.",
+  "new_vs_earlier_passes": "Fresh pass 47 guard; pass 8 round 3 pinned the exact return line and pass 23 round 6 normalized stage, but PATTERN_NEXT itself was unguarded.",
+  "pass_note": "Pass 47 was free on newest main at d12bc8dac; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass47_round10.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass47_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1285 tests in 0.763s OK (skipped=211)",
+  "stale_pins": "28 tests OK; pass 335 board heading test OK",
+  "commit": "5744b8a3a",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

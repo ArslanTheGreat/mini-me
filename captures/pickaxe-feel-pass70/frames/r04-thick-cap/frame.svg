@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R04 breaking thick boost is capped so stage 3 arcs never look bloated</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG slashBreakThickMax 0.14; slash caps breakThick with math.min after CONFIG.slashBreakThick (0.10) and before thin = thin * (1 + breakThick).</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">old clamp - thick up to +30%</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <ellipse cx="117.9" cy="150.0" rx="5.9" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="125.9" cy="158.8" rx="5.9" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="137.1" cy="165.5" rx="5.9" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="150.4" cy="169.6" rx="5.9" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="165.0" cy="171.0" rx="5.9" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="179.6" cy="169.6" rx="5.9" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="192.9" cy="165.5" rx="5.9" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="204.1" cy="158.8" rx="5.9" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="212.1" cy="150.0" rx="5.9" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <text x="30" y="164" fill="#ef7b7b" font-size="12">heavy config on stage 3 looks bloated</text>
+      <text x="12" y="218" fill="#9aa4b2">smeared thick arc</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 70 - thick boost capped at 0.14</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <ellipse cx="117.9" cy="150.0" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="125.9" cy="158.8" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="137.1" cy="165.5" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="150.4" cy="169.6" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="165.0" cy="171.0" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="179.6" cy="169.6" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="192.9" cy="165.5" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="204.1" cy="158.8" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="212.1" cy="150.0" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <text x="30" y="164" fill="#8fd694" font-size="12">breakThick 0.10, cap 0.14</text>
+      <text x="30" y="186" fill="#ffd27a" font-size="12">fuller body, still clean</text>
+      <text x="12" y="218" fill="#9aa4b2">body fuller, not bloated</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#9aa4b2" font-size="12">Cap clamp 0..0.3, default 0.14.</text>
+      <text x="18" y="86" fill="#9aa4b2" font-size="12">Default 0.10 sits under cap.</text>
+      <text x="18" y="108" fill="#9aa4b2" font-size="12">Runs before thin multiply.</text>
+      <text x="18" y="130" fill="#9aa4b2" font-size="12">Normal hit unchanged.</text>
+      <text x="18" y="152" fill="#9aa4b2" font-size="12">Center cap 0.10 also applies.</text>
+      <text x="12" y="218" fill="#9aa4b2">no bloat at stage 3</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: R04 breaking thick boost is capped so stage 3 arcs never look bloated</text>  </g>
+</svg>

@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_round17_guard (scripts.test.test_npc_pass25_round17.NpcPass25Round17.test_round17_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass25-wt\scripts\test\test_npc_pass25_round17.py", line 18, in test_round17_guard
+    self.assertIn('pcall(function() player:SetAttribute("DW_Shards", p.dust) player:SetAttribute("DW_PityA", p.pityA) player:SetAttribute("DW_PityS", p.pityS) player:SetAttribute("DW_Pulls", p.pulls) end)', flat, path)
+AssertionError: 'pcall(function() player:SetAttribute("DW_Shards", p.dust) player:SetAttribute("DW_PityA", p.pityA) player:SetAttribute("DW_PityS", p.pityS) player:SetAttribute("DW_Pulls", p.pulls) end)' not found in 'local function push(player: Player) if typeof(player) ~= "Instance" then return end local p = profiles[player] if not p then return end p.dust = walletShards(player) local before = p.lastDust if type(before) ~= "number" or before ~= before or math.abs(before) == math.huge then before = 0 end p.lastDust = p.dust player:SetAttribute("DW_Shards", p.dust) player:SetAttribute("DW_PityA", p.pityA) player:SetAttribute("DW_PityS", p.pityS) player:SetAttribute("DW_Pulls", p.pulls) local parts = {} local collection = if type(p.collection) == "table" then p.collection else {} local girls = if type(DeepWell.GIRLS) == "table" then DeepWell.GIRLS else {} for _, girl in ipairs(girls) do if type(girl) == "table" and type(girl.id) == "string" then table.insert(parts, girl.id .. ":" .. tostring(collection[girl.id] or 0)) end end player:SetAttribute("DW_Collection", table.concat(parts, ",")) if before < DeepWell.COST and p.dust >= DeepWell.COST and DeepWell.onReady then if type(DeepWell.onReady) == "function" then DeepWell.onReady(player, p.dust) end end end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass25-wt\projects\hidden-gems-beta\src\server\DeepWell.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.053s
+
+OK
+
+REGRESSION:
+...ssssssssssss.........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 504 tests in 8.977s
+
+OK (skipped=12)

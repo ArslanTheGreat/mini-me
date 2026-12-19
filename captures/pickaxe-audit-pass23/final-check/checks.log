@@ -1,0 +1,22 @@
+PICKAXE AUDIT PASS 23 FINAL CHECK
+STATUS: TEST ONLY - 0 Studio Play frames; no Studio work, no save or publish
+ROUND COMMITS: 01:f7837dd7, 02:6e7f5255, 03:2fadaca2, 04:939bf34d, 05:529d6795, 06:d843b66b, 07:6872c3c5, 08:29ff4e7f, 09:a41cc9bd, 10:d18ea518, 11:35f5e5f3, 12:4f40b1ca, 13:e7f09a1a, 14:40715918, 15:4974ca5e, 16:bbd9334c, 17:60f6ca1f, 18:220de765, 19:f2dff737, 20:fc26659f
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'
+Ran 823 tests in 0.363s
+OK (skipped=223)
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 1898 rows
+
+$ python3 -m unittest discover -s scripts/test -p 'test_*.py'
+Ran 4730 tests in 79.019s
+FAILED (failures=2, skipped=1901)
+outside lane: test_count_mirror x2
+
+$ python3 scripts/maintain.py --check
+fails on the same 2 count-mirror tests; mirror not updated because the full suite is not green

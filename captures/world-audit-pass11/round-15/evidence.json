@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 15,
+ "kind": "TEST ONLY",
+ "commit": "8c0dbb14",
+ "test": "scripts/test/test_world_pass11_round15.py",
+ "fix": {
+  "MoodLight capLight sends negative infinity to zero": "Changed the Brightness and Range NaN checks to also catch -math.huge and send it to 0, keeping the ~= b and ~= r pinned clauses and the positive infinity cap."
+ }
+}

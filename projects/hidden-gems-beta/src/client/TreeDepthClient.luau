@@ -73,7 +73,8 @@ local function canopyOver(root)
 	local best, bestD = nil, UNDER_H
 	for p in pairs(canopies) do
 		if p.Parent then
-			local b = p:GetAttribute("HG_TreeBase") or p.Position
+			local attr = p:GetAttribute("HG_TreeBase")
+			local b = if typeof(attr) == "Vector3" and attr.X == attr.X and math.abs(attr.X) ~= math.huge and attr.Y == attr.Y and math.abs(attr.Y) ~= math.huge and attr.Z == attr.Z and math.abs(attr.Z) ~= math.huge then attr else p.Position
 			local dxz = Vector2.new(b.X - root.Position.X, b.Z - root.Position.Z).Magnitude
 			-- the canopy must be over the walker's head, whatever the ground height is
 			if dxz < bestD and p.Position.Y > root.Position.Y + 2 then
@@ -180,6 +181,9 @@ local function tick(dt)
 	local cam = workspace.CurrentCamera
 	local char = player.Character
 	local root = char and char:FindFirstChild("HumanoidRootPart")
+	if root and not root:IsA("BasePart") then
+		root = nil
+	end
 	if not cam or not root then
 		lastPos = nil
 		lastRoot = nil

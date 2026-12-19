@@ -1,0 +1,44 @@
+tap BAG: {'content': [{'type': 'text', 'text': 'Success'}], 'isError': False}
+enabled=true edge=Bag | panel=56.0,379.0 207.0x104.0 | switch="Gear" 68.0,433.0 85.5x44.0
+tap Switch: {'content': [{'type': 'text', 'text': 'Success'}], 'isError': False}
+FieldBag pos=0.0,0.0 size=319.0x489.0 attr=Gear
+ Panel [Frame] 12.0,71.0 295.0x406.0 ""
+  Tabs [Frame] 24.0,147.0 271.0x44.0 ""
+   Tab_tools [TextButton] 24.0,147.0 86.3x44.0 "TOOLS"
+   Tab_handy [TextButton] 116.3,147.0 86.3x44.0 "HANDY"
+   Tab_looks [TextButton] 208.7,147.0 86.3x44.0 "LOOKS"
+  Contents [ScrollingFrame] 24.0,197.0 271.0x224.0 ""
+   Card_chalk [Frame] 24.0,197.0 86.3x106.0 ""
+    Name [TextLabel] 30.0,202.0 74.3x28.0 "Miner's Chalk"
+    Price [TextLabel] 30.0,232.0 74.3x13.0 "10 Shards"
+    PRICE text="10 Shards" box=74.3x13.0 bounds=41.0x11.0 size=11 scaled=false wrapped=false trunc=Enum.TextTruncate.None fits=true singleLine=true
+    Short [Frame] 30.0,253.0 74.3x44.0 ""
+     Label [TextLabel] 30.0,253.0 74.3x44.0 "10 more"
+   Card_belt_lantern [Frame] 116.3,197.0 86.3x106.0 ""
+    Name [TextLabel] 122.3,202.0 74.3x28.0 "Lantern"
+    Price [TextLabel] 122.3,232.0 74.3x13.0 "40 Shards"
+    PRICE text="40 Shards" box=74.3x13.0 bounds=43.0x11.0 size=11 scaled=false wrapped=false trunc=Enum.TextTruncate.None fits=true singleLine=true
+    Short [Frame] 122.3,253.0 74.3x44.0 ""
+     Label [TextLabel] 122.3,253.0 74.3x44.0 "40 more"
+   Card_rope [Frame] 208.7,197.0 86.3x106.0 ""
+    Name [TextLabel] 214.7,202.0 74.3x28.0 "Rope"
+    Price [TextLabel] 214.7,232.0 74.3x13.0 "60 Shards"
+    PRICE text="60 Shards" box=74.3x13.0 bounds=43.0x11.0 size=11 scaled=false wrapped=false trunc=Enum.TextTruncate.None fits=true singleLine=true
+    Short [Frame] 214.7,253.0 74.3x44.0 ""
+     Label [TextLabel] 214.7,253.0 74.3x44.0 "60 more"
+   Card_pick_up [Frame] 24.0,309.0 86.3x106.0 ""
+    Name [TextLabel] 30.0,314.0 74.3x28.0 "Stone Pickaxe"
+    Price [TextLabel] 26.0,340.0 82.3x24.0 "250 Shards + 20 Glimmer"
+    PRICE text="250 Shards + 20 Glimmer" box=82.3x24.0 bounds=78.0x8.0 size=8 scaled=false wrapped=false trunc=Enum.TextTruncate.None fits=true singleLine=true
+    Short [Frame] 30.0,365.0 74.3x44.0 ""
+     Label [TextLabel] 30.0,365.0 74.3x44.0 "270 more"
+   Empty_5 [Frame] 116.3,309.0 86.3x106.0 ""
+    Dash [TextLabel] 116.3,309.0 86.3x106.0 "-"
+   Empty_6 [Frame] 208.7,309.0 86.3x106.0 ""
+    Dash [TextLabel] 208.7,309.0 86.3x106.0 "-"
+  Switch [TextButton] 24.0,427.0 129.5x44.0 "Bag"
+  Close [TextButton] 165.5,427.0 129.5x44.0 "Close"
+  Title [TextLabel] 24.0,71.0 135.5x48.0 "OUTFITTERS"
+  Wallet [TextLabel] 159.5,71.0 135.5x48.0 "0 Shards  •  0 Glimmer"
+  Status [TextLabel] 24.0,119.0 271.0x28.0 "Tap a card  -  the pill says what it does"
+shot _hg_tmp/r16/shots\play_320_gear_fixed.jpg

@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 19,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLifeClient.reachNow rejects a non-finite Reach",
+  "fault": "Fault: MineLifeClient.reachNow accepted a NaN or infinite Reach attribute through r > 0. Fix: reachNow requires a finite positive Reach before returning it, else 13.",
+  "fix": "reachNow requires a finite positive Reach before returning it, else 13.",
+  "test": "scripts/test/test_pickaxe_pass23_round19.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 823 tests ... OK (skipped=223)",
+  "commit": "f2dff737",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

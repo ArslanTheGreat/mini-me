@@ -1,0 +1,14 @@
+maintain: optional library missing: Pillow - any test that needs it stops at import, so read those as a missing library, not as broken code. Install it with: pip install --user pillow
+maintain: test suite failed:
+FAIL: test_fire_refuses_while_cinema_plays (test_world_pass8_round02.T.test_fire_refuses_while_cinema_plays)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/520f720bed90542be625c5b7/scripts/test/test_world_pass8_round02.py", line 21, in test_fire_refuses_while_cinema_plays
+    self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"))
+AssertionError: '--!n[1299 chars]et = false\ngui.DisplayOrder = 5\ngui.Parent =[5134 chars]()\n' != '--!n[1299 chars]et = true\ngui.DisplayOrder = 5\ngui.Parent = [5030 chars]()\n'
+Diff is 6742 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 5321 tests in 100.311s
+
+FAILED (failures=95, errors=1, skipped=1836)

@@ -1,0 +1,10 @@
+{
+ "pass": 8,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "63cdf66a",
+ "test": "scripts/test/test_world_pass8_round20.py",
+ "fix": {
+  "GearPanel": "Sanitizes socket row part, stat, grade, label, colour, value and carried fields before rendering."
+ }
+}

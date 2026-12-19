@@ -1,0 +1,10 @@
+{
+ "pass": 36,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "65a48053",
+ "test": "scripts/test/test_movement_pass36_round19.py",
+ "fix": {
+  "SprintWind.buildHost": "SprintWind.buildHost refuses a non-Instance character before clearHost and character:FindFirstChild."
+ }
+}

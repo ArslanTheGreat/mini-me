@@ -1,0 +1,10 @@
+{
+ "pass": 25,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "529fdddc",
+ "test": "scripts/test/test_movement_pass25_round09.py",
+ "fix": {
+  "FootIK.plan": "FootIK.plan now returns nil with reason bad numbers for a non-finite restY or groundY, and falls back to FootIK.SOLE for a bad sole."
+ }
+}

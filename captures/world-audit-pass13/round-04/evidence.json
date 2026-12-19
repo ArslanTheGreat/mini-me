@@ -1,0 +1,10 @@
+{
+ "pass": 13,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "e5839569",
+ "test": "scripts/test/test_world_pass13_round04.py",
+ "fix": {
+  "FindGround.start skips non-finite plinth position": "start() skips any plinth whose X, Y or Z is not a finite number before building step, lips or probe, in BETA and the map copy; both copies byte-identical."
+ }
+}

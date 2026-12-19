@@ -1,0 +1,10 @@
+{
+ "pass": 10,
+ "round": 15,
+ "kind": "TEST ONLY",
+ "commit": "95ecb44d",
+ "test": "scripts/test/test_world_pass10_round15.py",
+ "fix": {
+  "Landing classify, damage and flash reject non-finite speed and health": "Added a shared `finite(value)` helper; `classify` returns `\"none\"` and `damage` returns 0 for non-finite speed, and `flash` returns nil for non-finite before/after health, in BETA and the map copy; both copies byte-identical."
+ }
+}

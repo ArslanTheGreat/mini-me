@@ -1,0 +1,10 @@
+{
+ "pass": 14,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "0529926a",
+ "test": "scripts/test/test_world_pass14_round13.py",
+ "fix": {
+  "VillageReveal.show guards Config.gradeNames table": "show looped ipairs(Config.gradeNames) and read #Config.gradeNames raw, so a malformed grade list errored the reveal card. show now falls back to an empty table when Config.gradeNames is not a table, in BETA and the map copy; both copies byte-identical."
+ }
+}

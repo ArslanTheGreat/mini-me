@@ -33,8 +33,14 @@ local STONE = {
 }
 
 local function has(name: string, ...): boolean
+	if type(name) ~= "string" then
+		return false
+	end
 	local low = name:lower()
 	for _, word in ipairs({ ... }) do
+		if type(word) ~= "string" then
+			continue
+		end
 		if low:find(word, 1, true) then
 			return true
 		end
@@ -44,11 +50,20 @@ end
 
 -- two tones, chosen on a 9-stud grid so two neighbouring surfaces never share a value
 local function step(a: Color3, b: Color3, pos: Vector3): Color3
+	if typeof(a) ~= "Color3" or typeof(b) ~= "Color3" then
+		return Color3.new(1, 1, 1)
+	end
+	if typeof(pos) ~= "Vector3" or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
+		return a
+	end
 	local key = math.floor(pos.X / 9) + math.floor(pos.Z / 9) + math.floor(pos.Y / 9)
 	return if key % 2 == 0 then a else b
 end
 
 local function classify(d: BasePart): string
+	if typeof(d) ~= "Instance" or not d:IsA("BasePart") then
+		return "skip"
+	end
 	local m = d.Material.Name
 	if m == "Neon" then
 		return "skip"
@@ -229,6 +244,7 @@ function ToyPalette.rimInteractables()
 					h.FillTransparency = 1
 					h.OutlineColor = P.coral
 					h.OutlineTransparency = 0.1
+					h.DepthMode = Enum.HighlightDepthMode.Occluded
 					h.Parent = d
 					made += 1
 				end

@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_round19_guard (scripts.test.test_npc_pass25_round19.NpcPass25Round19.test_round19_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass25-wt\scripts\test\test_npc_pass25_round19.py", line 18, in test_round19_guard
+    self.assertIn('local okFindControl, control = pcall(function() local control = game:GetService("ServerStorage"):FindFirstChild("DeepWellControl") return control end)', flat, path)
+AssertionError: 'local okFindControl, control = pcall(function() local control = game:GetService("ServerStorage"):FindFirstChild("DeepWellControl") return control end)' not found in 'function DeepWell.start() local control = game:GetService("ServerStorage"):FindFirstChild("DeepWellControl") local okControl, isControl = pcall(function() return control == nil or control:IsA("BindableFunction") end) if control == nil or not okControl or not isControl then if control then control:Destroy() end control = Instance.new("BindableFunction") control.Name = "DeepWellControl" control.Parent = game:GetService("ServerStorage") end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass25-wt\projects\hidden-gems-beta\src\server\DeepWell.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.036s
+
+OK
+
+REGRESSION:
+...ssssssssssss...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 506 tests in 9.064s
+
+OK (skipped=12)

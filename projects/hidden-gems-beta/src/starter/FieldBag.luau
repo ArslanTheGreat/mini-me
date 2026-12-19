@@ -268,7 +268,9 @@ local function fit(p)
 	else
 		-- Round 13: on a short phone screen (landscape), keep the shop list visible: use the safe
 		-- area above the bottom edge instead of reserving H.BagHeight below a full-height panel.
-		local compact=p.h<480
+		-- Round 16: a 320 px portrait phone is also compact, so both card rows and the one-line
+		-- price show without scrolling behind the footer.
+		local compact=p.h<600
 		local topPad=if compact then 8 else H.SafeTop+U.margin
 		local bottomPad=if compact then U.margin else H.BagHeight
 		panel.AnchorPoint=Vector2.new(.5,1)

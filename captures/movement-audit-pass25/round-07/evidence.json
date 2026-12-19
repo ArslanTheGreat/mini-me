@@ -1,0 +1,10 @@
+{
+ "pass": 25,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "529fdddc",
+ "test": "scripts/test/test_movement_pass25_round07.py",
+ "fix": {
+  "MoveFeel.clipPitch": "MoveFeel.clipPitch now returns 0 when the shoulder Motor6D Transform XVector is NaN or infinite instead of feeding atan2 and the shoulder C0."
+ }
+}

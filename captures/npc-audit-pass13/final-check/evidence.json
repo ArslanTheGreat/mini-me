@@ -1,0 +1,15 @@
+{
+  "pass": 13,
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "round1_commit": "727932db",
+  "rounds2_20_commit": "994edb35",
+  "focused_pass13": "20 OK",
+  "npc_pass_1_13": "267 OK (skipped=129)",
+  "full_suite": "5601 tests, failures=5 (2 count mirror, 2 outside lane, 1 outside-lane stale pin test_world_pass6_round11)",
+  "maintain_check_exit": 1,
+  "queue": "QUEUE OK",
+  "proof_ledger": "PLAY FRAME 0, PC ONLY 4, TEST ONLY 2496",
+  "map_copies": "People/TownFolk/NpcTalk/DeepWell/TalkBox byte-identical; Guidance map branches kept with same fixes"
+}

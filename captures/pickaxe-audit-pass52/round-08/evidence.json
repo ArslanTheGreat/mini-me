@@ -1,0 +1,23 @@
+{
+  "pass": 52,
+  "round": 8,
+  "status": "TEST ONLY",
+  "title": "PickaxeSwing.fireImpact guards impact fields before format",
+  "fault": "PickaxeSwing.fireImpact passed state.swingStage, state.contactFrame, state.swingName and state.kind straight to string.format after checking only that state was a table, so malformed fields errored the contact log.",
+  "fix": "PickaxeSwing.fireImpact now validates the contact frame and stage as finite numbers and clears non-string impact names before the contact format.",
+  "new_vs_earlier": "Fresh pass 52 guard; pass 46 round 06 guarded the state table, but not the impact fields before the %d and %s format.",
+  "pass_note": "Pass 52 was claimed as free on newest main `af1b8df4b` after pass 51 closed at `b329d7900` at claim `6637a6baf`; no pass was overwritten.",
+  "proof_dir": "captures/pickaxe-audit-pass52/round-08",
+  "test": "scripts/test/test_pickaxe_pass52_round08.py",
+  "source": "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau",
+  "map_copy": "projects/hidden-gems/Shared/PickaxeSwing.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass52_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1385 tests in 0.807s OK (skipped=211)",
+  "stale_pins": "Ran 29 tests in 0.044s OK",
+  "commit": "2e2d242e3",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

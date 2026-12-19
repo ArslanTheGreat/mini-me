@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R08 ore flag is cleared on equip and unequip</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuiceClient: bindTool sets state.impactOreHit = false at its start and releaseTool sets it false before token bumps, so no stale ore cue crosses a tool swap.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 64 - flag could cross tool swap</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <text x="32" y="84" fill="#ffd27a">ore hit -&gt; unequip pick -&gt; equip pick</text>
+      <text x="32" y="112" fill="#ef7b7b">no clear at equip / unequip boundary</text>
+      <text x="32" y="150" fill="#9aa4b2">stale flag survives tool swap</text>
+
+      <text x="12" y="218" fill="#9aa4b2">bindTool / releaseTool did not clear</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 64 - cleared on both</text>
+            <rect x="20" y="50" width="290" height="125" rx="8" fill="#12161d"/>
+      <text x="32" y="76" fill="#8fd694">bindTool(tool):</text>
+      <text x="48" y="98" fill="#dbe2ea">state.impactOreHit = false</text>
+      <text x="32" y="128" fill="#8fd694">releaseTool():</text>
+      <text x="48" y="150" fill="#dbe2ea">state.impactOreHit = false</text>
+
+      <text x="12" y="218" fill="#9aa4b2">both tool boundaries clear the ore flag</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Equip clears before ToolId checks.</text>
+      <text x="18" y="86">Unequip clears before token bumps.</text>
+      <text x="18" y="108">clearLook still clears on death.</text>
+      <text x="18" y="130">First hit after swap is neutral seam.</text>
+      <text x="18" y="152">No gameplay data touched.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">no stale ore cue survives a tool swap</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: after equipping or unequipping a pick, the next seam hit starts with a clean ore flag</text>  </g>
+</svg>

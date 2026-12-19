@@ -1,0 +1,10 @@
+{
+ "pass": 48,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "952cd6962",
+ "test": "scripts/test/test_movement_pass48_round18.py",
+ "fix": {
+  "MoveFeel.armFrame": "MoveFeel.armFrame read player.Character and character.Parent without checking character was an Instance; a non-Instance truthy value errored before the health checks. MoveFeel.armFrame now clears a non-Instance player.Character to nil before the Parent and FindFirstChild checks."
+ }
+}

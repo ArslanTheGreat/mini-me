@@ -1,0 +1,10 @@
+{
+ "pass": 10,
+ "round": 2,
+ "kind": "TEST ONLY",
+ "commit": "48dcd5d8",
+ "test": "scripts/test/test_world_pass10_round02.py",
+ "fix": {
+  "GearPanel status line floors fractional girl stats": "Added `healthInt`, `chargeInt` and `dustInt` with `math.floor` before the status format line, in BETA and the map copy; both copies byte-identical."
+ }
+}

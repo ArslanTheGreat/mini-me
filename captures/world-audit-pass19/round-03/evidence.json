@@ -1,0 +1,10 @@
+{
+ "pass": 19,
+ "round": 3,
+ "kind": "TEST ONLY",
+ "commit": "2117eba6b",
+ "test": "scripts/test/test_world_pass19_round03.py",
+ "fix": {
+  "RusticLook.strap Passed cf and parent straight into part with no guard while sibling deck code checked its own parts.": "RusticLook.strap Returns unless cf is a CFrame and parent is an Instance."
+ }
+}

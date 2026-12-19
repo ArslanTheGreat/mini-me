@@ -1,0 +1,10 @@
+{
+ "pass": 48,
+ "round": 2,
+ "kind": "TEST ONLY",
+ "commit": "81e91b44a",
+ "test": "scripts/test/test_movement_pass48_round02.py",
+ "fix": {
+  "StancePoseRunner.restorePose": "StancePoseRunner.restorePose looped pairs(entry.wrote) and indexed entry.joints and entry.baseC0 without checking those fields were tables; a partial entry errored during restore. StancePoseRunner.restorePose now resets wrote, active and stance and returns before pairs when wrote, joints or baseC0 is not a table."
+ }
+}

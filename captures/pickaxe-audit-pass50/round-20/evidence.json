@@ -1,0 +1,23 @@
+{
+  "pass": 50,
+  "round": 20,
+  "status": "TEST ONLY",
+  "title": "PickaxeJuice.swingFeel refuses a malformed swing row",
+  "fault": "swingFeel returned PickaxeJuice.STAGE_SWING[n] even when the selected row was missing or not a table, so callers could index a malformed row.",
+  "fix": "swingFeel now returns nil before the return when the selected STAGE_SWING row is not a table.",
+  "new_vs_earlier": "Fresh pass 50 guard; pass 47 round 07 guarded a non-table or empty list, but not the selected row shape.",
+  "pass_note": "Pass 50 was claimed as free on newest main after pass 49 closed at 0f2e3cf7d; no pass was overwritten.",
+  "proof_dir": "captures/pickaxe-audit-pass50/round-20",
+  "test": "scripts/test/test_pickaxe_pass50_round20.py",
+  "source": "projects/hidden-gems-beta/src/shared/PickaxeJuice.luau",
+  "map_copy": "projects/hidden-gems/Shared/PickaxeJuice.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass50_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1345 tests in 0.791s OK (skipped=211)",
+  "stale_pins": "Ran 29 tests in 0.057s OK",
+  "commit": "358d53af6",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

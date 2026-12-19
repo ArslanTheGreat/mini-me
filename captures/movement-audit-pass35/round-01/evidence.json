@@ -1,0 +1,10 @@
+{
+ "pass": 35,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "1d270999",
+ "test": "scripts/test/test_movement_pass35_round01.py",
+ "fix": {
+  "MovePose.easeHeadingYaw": "MovePose.easeHeadingYaw treats table or boolean yaw and targetYaw as 0 before tonumber."
+ }
+}

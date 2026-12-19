@@ -1,0 +1,17 @@
+{
+  "pass": 11,
+  "round": 3,
+  "title": "People.build sets PrimaryPart only for a BasePart root",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "dcb0f1f5",
+  "test_file": "scripts/test/test_npc_pass11_round03.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "scripts/test/test_npc_pass11_round03.py",
+    "projects/hidden-gems-beta/src/server/People.luau",
+    "projects/hidden-gems/Server/People.luau"
+  ]
+}

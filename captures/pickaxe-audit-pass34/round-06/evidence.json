@@ -1,0 +1,21 @@
+{
+  "pass": 34,
+  "round": 6,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient.floatNumber refuses non-number numberRise",
+  "fault": "PickaxeJuiceClient.floatNumber passed a table or boolean CONFIG.numberRise to tonumber.",
+  "fix": "floatNumber reads rawNumberRise from CONFIG and clears a non-number, non-string value before the existing tonumber so 2.4 applies.",
+  "new_vs_earlier_passes": "Pass 19 round 16 guarded non-finite numberRise after tonumber; the raw type was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass34_round06.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass34_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "1044 tests OK after the pass 34 board heading; 211 skipped",
+  "commit": "0fee5528",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "pre_existing_pickaxe_failure": false,
+  "renumber_note": "Claimed pass 34 because another lane closed pickaxe pass 33 while this cycle ran; pass 33 was not overwritten."
+}

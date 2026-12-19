@@ -27,6 +27,10 @@ local REMOTE_NAME = "HG_ToolUse"
 local lastUse = {} -- [player] = { [id] = os.clock() }
 
 local function known(id)
+	-- Pass 42 round 17: a non-table Tools.IDS must not be walked with ipairs.
+	if type(Tools.IDS) ~= "table" then
+		return false
+	end
 	for _, knownId in ipairs(Tools.IDS) do
 		if knownId == id then
 			return true
@@ -38,14 +42,31 @@ end
 local useTokens = {} -- [player] = { [name] = token }
 
 local function setFor(player, name, seconds)
+	-- Pass 42 round 18: a non-Instance player must not be written.
+	if typeof(player) ~= "Instance" then
+		return
+	end
+	-- Pass 46 round 18: a non-string attribute name or non-finite delay must not reach SetAttribute or task.delay.
+	if type(name) ~= "string" or name == "" then
+		return
+	end
+	if type(seconds) ~= "number" or seconds ~= seconds or math.abs(seconds) == math.huge or seconds < 0 then
+		seconds = 0
+	end
 	-- Pass 7 round 16: a token per player and tool name, so an old delayed clear cannot turn off a
 	-- newer use of the same tool early.
 	local byName = useTokens[player]
-	if not byName then
+	-- Pass 44 round 13: a non-table token map must be replaced before indexing.
+	if type(byName) ~= "table" then
 		byName = {}
 		useTokens[player] = byName
 	end
-	local token = (byName[name] or 0) + 1
+	-- Pass 51 round 18: a non-number token map value must not error the increment.
+	local previous = byName[name]
+	if type(previous) ~= "number" or previous ~= previous or math.abs(previous) == math.huge then
+		previous = 0
+	end
+	local token = previous + 1
 	byName[name] = token
 	player:SetAttribute(name, true)
 	task.delay(seconds, function()
@@ -58,7 +79,17 @@ end
 -- what each tool does, for the sending player only
 local JOBS = {
 	sack = function(player, _tool)
-		player:SetAttribute("Haul", (tonumber(player:GetAttribute("Haul")) or 0) + 1)
+		-- Pass 30 round 04: a non-number, NaN or infinite Haul must not error or poison the haul.
+		local rawHaul = player:GetAttribute("Haul")
+		if type(rawHaul) ~= "number" and type(rawHaul) ~= "string" then
+			rawHaul = 0
+		end
+		local haul = tonumber(rawHaul)
+		if not haul or haul ~= haul or math.abs(haul) == math.huge or haul < 0 then
+			haul = 0
+		end
+		haul = math.floor(haul)
+		player:SetAttribute("Haul", haul + 1)
 		print(string.format("[ToolUse] %s sack hauls, Haul now %d", player.Name, player:GetAttribute("Haul")))
 		return true
 	end,
@@ -80,12 +111,25 @@ local JOBS = {
 	end,
 	bandage = function(player, _tool)
 		local char = player.Character
+		-- Pass 39 round 11: a non-Instance character must not be walked for a Humanoid.
+		if char and typeof(char) ~= "Instance" then
+			char = nil
+		end
 		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		-- Pass 56 round 20: a non-Instance Humanoid must not be read for health.
+		if hum ~= nil and typeof(hum) ~= "Instance" then
+			hum = nil
+		end
 		if not hum then
 			print(string.format("[ToolUse] %s bandage: no Humanoid, nothing healed", player.Name))
 			return false
 		end
 		-- Pass 20 round 3: a non-number, NaN or infinite Health must not error or poison the heal.
+		-- Pass 35 round 14: a non-number, non-string Health must not be passed to tonumber.
+		if type(hum.Health) ~= "number" and type(hum.Health) ~= "string" then
+			print(string.format("[ToolUse] %s bandage: bad health, nothing healed", player.Name))
+			return false
+		end
 		local hp = tonumber(hum.Health)
 		if not hp or hp ~= hp or math.abs(hp) == math.huge then
 			print(string.format("[ToolUse] %s bandage: bad health, nothing healed", player.Name))
@@ -94,6 +138,10 @@ local JOBS = {
 		if hp <= 0 then
 			print(string.format("[ToolUse] %s bandage: already down, nothing healed", player.Name))
 			return false
+		end
+		-- Pass 35 round 15: a non-number, non-string MaxHealth must not be passed to tonumber.
+		if type(hum.MaxHealth) ~= "number" and type(hum.MaxHealth) ~= "string" then
+			hum.MaxHealth = 100
 		end
 		local maxHealth = tonumber(hum.MaxHealth)
 		if not maxHealth or maxHealth ~= maxHealth or maxHealth <= 0 or math.abs(maxHealth) == math.huge then
@@ -124,6 +172,10 @@ local JOBS = {
 }
 
 local function onUse(player, id)
+	-- Pass 40 round 20: a non-Instance player must not be read for its name before any guard.
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	if type(id) ~= "string" or not known(id) then
 		print(string.format("[ToolUse] %s sent an unknown tool id: %s", player.Name, tostring(id)))
 		return
@@ -139,6 +191,10 @@ local function onUse(player, id)
 	end
 	-- Pass 4 round 17: a dead or missing Humanoid cannot use a tool.
 	local char = player.Character
+	-- Pass 39 round 12: a non-Instance character must not be walked for a Humanoid.
+	if char and typeof(char) ~= "Instance" then
+		char = nil
+	end
 	local hum = char and char:FindFirstChildOfClass("Humanoid")
 	if char and (not hum or (type(hum.Health) == "number" and hum.Health <= 0)) then
 		print(string.format("[ToolUse] %s has no living Humanoid, %s refused", player.Name, id))
@@ -148,6 +204,16 @@ local function onUse(player, id)
 	if char and hum and type(hum.Health) == "number" and not (hum.Health > 0) then
 		print(string.format("[ToolUse] %s has no living Humanoid, %s refused", player.Name, id))
 		return
+	end
+	-- Pass 23 round 9: an infinite Health body is not a living Humanoid either.
+	if char and hum and type(hum.Health) == "number" and math.abs(hum.Health) == math.huge then
+		print(string.format("[ToolUse] %s has no living Humanoid, %s refused", player.Name, id))
+		return
+	end
+	-- Pass 35 round 13: a non-number, non-string Cooldown attribute must not be passed to tonumber.
+	local rawCooldown = tool:GetAttribute("Cooldown")
+	if type(rawCooldown) ~= "number" and type(rawCooldown) ~= "string" then
+		tool:SetAttribute("Cooldown", 1)
 	end
 	local gap = tonumber(tool:GetAttribute("Cooldown")) or 1
 	-- Pass 7 round 6: a NaN or non-positive Cooldown must not bypass the tool cooldown.
@@ -160,7 +226,8 @@ local function onUse(player, id)
 	end
 	local now = os.clock()
 	local mine = lastUse[player]
-	if not mine then
+	-- Pass 44 round 14: a non-table cooldown map must be replaced before indexing.
+	if type(mine) ~= "table" then
 		mine = {}
 		lastUse[player] = mine
 	end
@@ -168,7 +235,8 @@ local function onUse(player, id)
 		return
 	end
 	local job = JOBS[id]
-	if not job then
+	-- Pass 54 round 05: a malformed job entry must not be called.
+	if type(job) ~= "function" then
 		return
 	end
 	if job(player, tool) then
@@ -183,8 +251,11 @@ function ToolUse.start()
 	if started then
 		return "ToolUse already started"
 	end
-	started = true
 	local folder = ReplicatedStorage:FindFirstChild(REMOTE_FOLDER)
+	-- Pass 55 round 08: a non-Instance remotes folder child must not call :IsA.
+	if folder ~= nil and typeof(folder) ~= "Instance" then
+		folder = nil
+	end
 	-- Pass 20 round 1: a same-named child that is not a Folder must not be used as the remotes container.
 	if folder and not folder:IsA("Folder") then
 		folder:Destroy()
@@ -196,6 +267,10 @@ function ToolUse.start()
 		folder.Parent = ReplicatedStorage
 	end
 	local remote = folder:FindFirstChild(REMOTE_NAME)
+	-- Pass 55 round 09: a non-Instance remotes event child must not call :IsA.
+	if remote ~= nil and typeof(remote) ~= "Instance" then
+		remote = nil
+	end
 	-- Pass 20 round 2: a same-named child that is not a RemoteEvent must not reach OnServerEvent.
 	if remote and not remote:IsA("RemoteEvent") then
 		remote:Destroy()
@@ -206,12 +281,27 @@ function ToolUse.start()
 		remote.Name = REMOTE_NAME
 		remote.Parent = folder
 	end
+	-- Pass 22 round 19: a failed setup must not leave ToolUse marked started with no connection.
+	started = true
 	remote.OnServerEvent:Connect(onUse)
-	Players.PlayerRemoving:Connect(function(player)
-		lastUse[player] = nil
-		useTokens[player] = nil
-	end)
-	print("[ToolUse] ready: " .. REMOTE_FOLDER .. "." .. REMOTE_NAME .. " guards " .. table.concat(Tools.IDS, ", "))
+	-- Pass 54 round 04: a minimal test place may not expose PlayerRemoving.
+	if Players.PlayerRemoving then
+		Players.PlayerRemoving:Connect(function(player)
+			lastUse[player] = nil
+			useTokens[player] = nil
+		end)
+	end
+	-- Pass 43 round 7: a non-table Tools.IDS must not reach table.concat.
+	local idList = if type(Tools.IDS) == "table" then Tools.IDS else {}
+	-- Pass 51 round 19: non-string tool ids must not reach table.concat.
+	local cleanIds = {}
+	for _, id in ipairs(idList) do
+		if type(id) == "string" then
+			table.insert(cleanIds, id)
+		end
+	end
+	idList = cleanIds
+	print("[ToolUse] ready: " .. REMOTE_FOLDER .. "." .. REMOTE_NAME .. " guards " .. table.concat(idList, ", "))
 	return "ToolUse ready"
 end
 

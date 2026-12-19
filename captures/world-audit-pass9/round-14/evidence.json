@@ -1,0 +1,10 @@
+{
+ "pass": 9,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "24b0b78b",
+ "test": "scripts/test/test_world_pass9_round14.py",
+ "fix": {
+  "DeepWellClient.luau": "pull1 now returns with a retry note when result.girl is not a table, rank or girl fields are not strings, or pityAfter fields are not numbers, before drawing or applying state, in BETA and the map copy."
+ }
+}

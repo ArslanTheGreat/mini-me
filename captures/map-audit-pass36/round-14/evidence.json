@@ -1,0 +1,25 @@
+{
+  "round": 14,
+  "pass": 36,
+  "label": "map pass 36",
+  "module": "GemkinPools",
+  "function": "GemkinPools.kindOf",
+  "fault": "non-Instance node reaches node.Name and string.match",
+  "fix": "Require an Instance node before reading node.Name.",
+  "guard": "if typeof(node) ~= \"Instance\" then",
+  "test": "scripts.test.test_map_pass36_round14",
+  "test_file": "scripts/test/test_map_pass36_round14.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 36 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "1142c0800",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass36/round-14/report.md"
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 9,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "520c52d2",
+ "test": "scripts/test/test_world_pass9_round20.py",
+ "fix": {
+  "GuidePanel.luau": "draw now treats only boolean true as unlocked for the page and floor tabs, in BETA and the map copy."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 28,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "97049dad",
+ "test": "scripts/test/test_movement_pass28_round05.py",
+ "fix": {
+  "MoveStride.capture": "MoveStride.capture requires HumanoidRootPart and Torso to be BaseParts before capture."
+ }
+}

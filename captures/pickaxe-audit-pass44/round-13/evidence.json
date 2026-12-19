@@ -1,0 +1,18 @@
+{
+  "pass": 44,
+  "round": 13,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "ToolUse.setFor refuses a non-table useTokens entry",
+  "fault": "ToolUse.setFor indexed a non-table useTokens[player].",
+  "fix": "setFor replaces a non-table token map with a fresh table.",
+  "new_vs_earlier_passes": "Pass 42 round 18 guarded player type; the stored map type was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass44_round13.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass44_tests": "20 of 20 pass",
+  "commit": "15154081",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

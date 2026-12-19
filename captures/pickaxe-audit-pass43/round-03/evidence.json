@@ -1,0 +1,18 @@
+{
+  "pass": 43,
+  "round": 3,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLifeClient.swingGap refuses a non-finite HIT_INTERVAL fallback",
+  "fault": "MineLifeClient.swingGap fell back to a non-number, NaN, zero or infinite HIT_INTERVAL instead of 0.66.",
+  "fix": "swingGap checks the HIT_INTERVAL fallback is a finite positive number and returns 0.66 otherwise.",
+  "new_vs_earlier_passes": "New in pass 43: pass 15 round 17 was superseded by the v794 restore; the fallback is guarded again.",
+  "test": "scripts/test/test_pickaxe_pass43_round03.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass43_tests": "20 of 20 pass",
+  "commit": "e9478e41",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

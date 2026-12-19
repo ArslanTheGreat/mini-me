@@ -1,0 +1,10 @@
+{
+ "pass": 27,
+ "round": 6,
+ "kind": "TEST ONLY",
+ "commit": "db65dac9",
+ "test": "scripts/test/test_movement_pass27_round06.py",
+ "fix": {
+  "MoveClip.warpPhase": "MoveClip.warpPhase reduces a huge finite phase modulo 1 before the 4*pi*p sine, so swingAt inherits the guard."
+ }
+}

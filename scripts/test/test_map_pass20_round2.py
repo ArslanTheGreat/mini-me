@@ -1,40 +1,17 @@
-"""Pass 20 round 2: GemkinPanel.draw trusts answer.gemkin and each entry to be tables."""
-
+"""Map pass 20 round 2: DeepGate refuses a NaN or infinite arrival and clears gate cooldown on leave."""
 from __future__ import annotations
-
-import pathlib
-import unittest
-
+import pathlib, unittest
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "client" / "GemkinPanel.luau"
-MAP = ROOT / "projects" / "hidden-gems" / "Client" / "GemkinPanel.luau"
-
-
-def text(path: pathlib.Path) -> str:
-    return path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
-
-
-@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
+GATE = ROOT / "projects/hidden-gems/Server/Top/HG_DeepGate.luau"
 class MapPass20Round2(unittest.TestCase):
     def setUp(self) -> None:
-        self.beta = text(BETA)
-        self.map = text(MAP)
-
-    def test_answer_rows_are_guarded(self) -> None:
-        for source in (self.beta, self.map):
-            self.assertIn("local function gemkinRows(answer)", source)
-            self.assertIn('if type(answer) ~= "table" or type(answer.gemkin) ~= "table" then', source)
-            self.assertIn("for _, entry in ipairs(answer.gemkin) do", source)
-            self.assertIn('if type(entry) == "table" then', source)
-            self.assertIn("local rows = gemkinRows(answer)", source)
-            self.assertNotIn("local rows = answer.gemkin or {}", source)
-            self.assertIn('row.Name = tostring(entry.id or "")', source)
-            self.assertIn("#gemkinRows(answer)", source)
-            self.assertNotIn("#(answer.gemkin or {})", source)
-
-    def test_map_copy_matches(self) -> None:
-        self.assertEqual(self.map, self.beta)
-
-
-if __name__ == "__main__":
-    unittest.main()
+        self.s = GATE.read_text(encoding="utf-8")
+    def test_finite_arrival_position(self) -> None:
+        self.assertIn("local function finitePosition(v)", self.s)
+        self.assertIn("v.X == v.X and v.Y == v.Y and v.Z == v.Z", self.s)
+        self.assertIn("math.abs(v.X) ~= math.huge and math.abs(v.Y) ~= math.huge and math.abs(v.Z) ~= math.huge", self.s)
+        self.assertIn("if not finitePosition(pos) then", self.s)
+        self.assertLess(self.s.index("if not finitePosition(pos) then"), self.s.index("root.CFrame ="))
+    def test_cooldown_clears_on_leave(self) -> None:
+        block = self.s[self.s.index("Players.PlayerRemoving:Connect"):]
+        self.assertIn("cooldown[player] = nil", block)

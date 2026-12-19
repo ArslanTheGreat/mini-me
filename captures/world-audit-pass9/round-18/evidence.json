@@ -1,0 +1,10 @@
+{
+ "pass": 9,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "3592377b",
+ "test": "scripts/test/test_world_pass9_round18.py",
+ "fix": {
+  "GirlCompanions.luau": "root now returns only a BasePart HumanoidRootPart and nil otherwise, in BETA and the map copy."
+ }
+}

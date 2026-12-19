@@ -1,0 +1,10 @@
+{
+ "pass": 14,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "2304e10e",
+ "test": "scripts/test/test_world_pass14_round05.py",
+ "fix": {
+  "DayCycle.setHour guards hour type before tonumber": "setHour passed any hour value to tonumber, so a table or boolean hour errored before the finite clamp. setHour now maps a non-number, non-string hour to 12 before tonumber, in BETA and the map copy; both copies byte-identical."
+ }
+}

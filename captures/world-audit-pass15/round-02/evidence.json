@@ -1,0 +1,10 @@
+{
+ "pass": 15,
+ "round": 2,
+ "kind": "TEST ONLY",
+ "commit": "ca44a866",
+ "test": "scripts/test/test_world_pass15_round02.py",
+ "fix": {
+  "Claim.claim claimPrompt field": "claim set plot.claimPrompt.Enabled = false directly, so a plot table without a claim prompt errored the public claim call after the owner check.; claim now checks plot.claimPrompt before disabling it"
+ }
+}

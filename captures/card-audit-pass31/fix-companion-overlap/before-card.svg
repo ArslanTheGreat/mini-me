@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="568" viewBox="0 0 320 568">
+<rect width="320" height="568" fill="#09080a"/>
+<rect x="12" y="12" width="296" height="26" rx="4" fill="#171310" stroke="#6e675c"/>
+<text x="20" y="30" font-family="Arial, sans-serif" font-size="12" fill="#f6f0e6">Companion card overlap fix - before</text>
+<text x="20" y="52" font-family="Arial, sans-serif" font-size="11" fill="#d6c9b0">Mica Vale card lowered clear of the FOLLOW THE BEAMS board at spawn (synthetic mockup, 320 px, not a Studio frame)</text>
+<rect x="112" y="78" width="96" height="140" rx="8" fill="#362f28" stroke="#6e675c" stroke-width="2"/>
+<rect x="118" y="84" width="84" height="32" fill="#2a2420"/>
+<rect x="121" y="87" width="76" height="23" fill="#171310" opacity="0.8"/>
+<rect x="118" y="132" width="84" height="50" fill="#3e3832"/>
+<rect x="118" y="169" width="84" height="14" fill="#191614"/>
+<rect x="118" y="184" width="84" height="28" fill="#161311" stroke="#6e675c"/>
+<rect x="122" y="196" width="76" height="2" fill="#b8b09e"/>
+<rect x="122" y="205" width="76" height="2" fill="#b8b09e"/>
+<rect x="150" y="170" width="150" height="120" fill="#2a2420" stroke="#6e675c" stroke-width="2"/>
+<text x="158" y="192" font-family="Arial, sans-serif" font-size="10" fill="#f6f0e6">FOLLOW THE BEAMS</text>
+<rect x="176" y="110" width="96" height="140" rx="8" fill="#362f28" stroke="#6e675c" stroke-width="2"/>
+<text x="8" y="476" font-family="Arial, sans-serif" font-size="10" fill="#d6c9b0">card box at old shoulder offset</text>
+<text x="112" y="238" font-family="Arial, sans-serif" font-size="10" fill="#baa89a">open - Companion card overlap</text>
+<rect x="28" y="258" width="264" height="128" rx="8" fill="#171310" stroke="#6e675c"/>
+<rect x="40" y="270" width="240" height="1" fill="#6e675c"/>
+<rect x="40" y="282" width="240" height="44" fill="#1c1916" stroke="#6e675c"/>
+<rect x="40" y="336" width="240" height="36" fill="#191614" stroke="#6e675c"/>
+<rect x="48" y="344" width="190" height="2" fill="#b8b09e"/>
+<text x="40" y="392" font-family="Arial, sans-serif" font-size="10" fill="#d6c9b0">face / page / binder / detail / reveal / companion flow</text>
+<rect x="28" y="406" width="264" height="128" rx="8" fill="#1c1916" stroke="#6e675c"/>
+<rect x="40" y="420" width="90" height="24" fill="#2a2420" stroke="#6e675c"/>
+<rect x="40" y="454" width="90" height="24" fill="#2a2420" stroke="#6e675c"/>
+<rect x="150" y="420" width="130" height="64" fill="#171310" stroke="#6e675c"/>
+<rect x="160" y="432" width="110" height="2" fill="#6e675c"/>
+<text x="40" y="520" font-family="Arial, sans-serif" font-size="10" fill="#d6c9b0">stone 186,176,158 - ink 23,19,16 - BuilderSans - no tween</text>
+</svg>

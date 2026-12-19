@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 10,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.strike refuses a non-number or infinite Health body",
+  "fault": "Fault: PhysicalMining.strike let a non-number or infinite Health body cut a seam. Fix: strike reads Health through tonumber and refuses a missing, NaN or infinite value before the rest of the hit.",
+  "fix": "strike reads Health through tonumber and refuses a missing, NaN or infinite value before the rest of the hit.",
+  "test": "scripts/test/test_pickaxe_pass22_round10.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 803 tests ... OK (skipped=223)",
+  "commit": "43356446",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

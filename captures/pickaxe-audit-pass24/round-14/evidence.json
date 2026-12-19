@@ -1,0 +1,17 @@
+{
+  "pass": 24,
+  "round": 14,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Mining.gradeName falls back on a non-finite grade",
+  "fault": "Fault: Mining.gradeName clamped a NaN grade into a nil Config.gradeNames index and errored on non-number input. Fix: gradeName reads the grade with tonumber and falls back to grade 1 for non-number, NaN or infinite input.",
+  "fix": "gradeName reads the grade with tonumber and falls back to grade 1 for non-number, NaN or infinite input.",
+  "test": "scripts/test/test_pickaxe_pass24_round14.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 844 tests in 0.375s ... OK (skipped=223)",
+  "commit": "afdef799",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R05 break shade beat floor lifts hold to 0.02 s</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG breakShadeBeat 0.02; breakShade lifts holdDelay to at least min(0.02, seconds * 0.25) after the pass 64 cap, so the dark shade beat reads.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 64 - cap 2% (0.004 s)</text>
+      <rect x="20" y="48" width="290" height="128" rx="8" fill="#10141b"/>
+      <rect x="32" y="90" width="260" height="16" rx="4" fill="#12161d"/>
+      <rect x="32" y="90" width="5" height="16" fill="#ffd27a" opacity="0.85"/>
+      <text x="35" y="122" text-anchor="middle" fill="#9aa4b2" font-size="10">hold 0.004</text>
+      <rect x="37" y="90" width="153" height="16" fill="#6b7a90" opacity="0.85"/>
+      <text x="114" y="122" text-anchor="middle" fill="#9aa4b2" font-size="10">height 0.12</text>
+      <rect x="190" y="90" width="102" height="16" fill="#4a5568" opacity="0.85"/>
+      <text x="241" y="122" text-anchor="middle" fill="#9aa4b2" font-size="10">width 0.08</text>
+      <text x="30" y="172" fill="#ef7b7b" font-size="12">under 1 frame at 60 fps</text>
+      <text x="30" y="194" fill="#ef7b7b" font-size="12">may read as no hold</text>
+      <text x="12" y="218" fill="#9aa4b2">hold only 0.004 s</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 65 - 0.02 s beat floor</text>
+      <rect x="20" y="48" width="290" height="128" rx="8" fill="#10141b"/>
+      <rect x="32" y="90" width="260" height="16" rx="4" fill="#12161d"/>
+      <rect x="32" y="90" width="24" height="16" fill="#ffd27a" opacity="0.85"/>
+      <text x="44" y="122" text-anchor="middle" fill="#9aa4b2" font-size="10">hold 0.02</text>
+      <rect x="56" y="90" width="142" height="16" fill="#6b7a90" opacity="0.85"/>
+      <text x="127" y="122" text-anchor="middle" fill="#9aa4b2" font-size="10">height 0.12</text>
+      <rect x="197" y="90" width="95" height="16" fill="#4a5568" opacity="0.85"/>
+      <text x="245" y="122" text-anchor="middle" fill="#9aa4b2" font-size="10">width 0.08</text>
+      <text x="30" y="172" fill="#8fd694" font-size="12">math.max(holdDelay, min(0.02, seconds*0.25))</text>
+      <text x="30" y="194" fill="#ffd27a" font-size="12">total 0.27 s with pad</text>
+      <text x="12" y="218" fill="#9aa4b2">shadeBeat 0.02 s, cap 0.05 s</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#dbe2ea" font-size="12">About 1.2 frames at 60 fps.</text>
+      <text x="18" y="86" fill="#dbe2ea" font-size="12">Reads as a short beat.</text>
+      <text x="18" y="108" fill="#dbe2ea" font-size="12">Total 0.27 s + pad.</text>
+      <text x="18" y="130" fill="#dbe2ea" font-size="12">Still under 0.703 s gap.</text>
+      <text x="18" y="152" fill="#dbe2ea" font-size="12">Collapse order unchanged.</text>
+      <text x="12" y="218" fill="#9aa4b2">shade hold reads and clears before next swing</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: shade holds about 0.02 s before collapsing, a short beat that still clears fast swings</text>  </g>
+</svg>

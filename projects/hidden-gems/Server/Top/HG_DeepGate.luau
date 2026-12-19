@@ -25,10 +25,15 @@ local function refreshZone()
 	end
 end
 
+local function hasStringTarget(gate)
+	local target = if typeof(gate) == "Instance" and gate:IsA("Model") then gate:GetAttribute("Target") else nil
+	return type(target) == "string" and target ~= ""
+end
+
 local function gateCount()
 	local n = 0
 	for _, m in ipairs(holder and holder:GetChildren() or {}) do
-		if m:IsA("Model") and m:GetAttribute("Target") then
+		if hasStringTarget(m) then
 			n += 1
 		end
 	end
@@ -36,6 +41,9 @@ local function gateCount()
 end
 
 local function yawOf(gate)
+	if typeof(gate) ~= "Instance" then
+		return 0
+	end
 	local raw = gate:GetAttribute("ArriveYaw")
 	if type(raw) ~= "number" or raw ~= raw or raw == math.huge or raw == -math.huge then
 		return 0
@@ -43,7 +51,18 @@ local function yawOf(gate)
 	return raw
 end
 
+local function finitePosition(v)
+	return typeof(v) == "Vector3" and v.X == v.X and v.Y == v.Y and v.Z == v.Z
+		and math.abs(v.X) ~= math.huge and math.abs(v.Y) ~= math.huge and math.abs(v.Z) ~= math.huge
+end
+
 local function send(player, gate)
+	if typeof(player) ~= "Instance" then
+		return
+	end
+	if typeof(gate) ~= "Instance" then
+		return
+	end
 	local targetName = gate:GetAttribute("Target")
 	local target = type(targetName) == "string" and holder and holder:FindFirstChild(targetName)
 	if not target then
@@ -54,10 +73,16 @@ local function send(player, gate)
 	if typeof(pos) ~= "Vector3" then
 		return
 	end
+	if not finitePosition(pos) then
+		return
+	end
 	local character = player.Character
-	local root = character and character:FindFirstChild("HumanoidRootPart")
-	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	if not (root and humanoid and humanoid.Health > 0) then
+	if typeof(character) ~= "Instance" then
+		return
+	end
+	local root = character:FindFirstChild("HumanoidRootPart")
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if not (root and root:IsA("BasePart") and humanoid and humanoid.Health > 0) then
 		return
 	end
 	local now = os.clock()
@@ -68,6 +93,11 @@ local function send(player, gate)
 	cooldown[player] = now
 	-- FallSave sees this and forgets the old ground, so the gate drop is not treated as a fall.
 	player:SetAttribute("HG_DeepGateAt", now)
+	if type(player.RequestStreamAroundAsync) == "function" then
+		pcall(function()
+			player:RequestStreamAroundAsync(pos, 4)
+		end)
+	end
 	root.AssemblyLinearVelocity = Vector3.zero
 	root.AssemblyAngularVelocity = Vector3.zero
 	root.CFrame = CFrame.new(pos) * CFrame.Angles(0, math.rad(yaw), 0)
@@ -79,7 +109,7 @@ end
 if holder then
 	local wired = 0
 	for _, gate in ipairs(holder:GetChildren()) do
-		if gate:IsA("Model") and gate:GetAttribute("Target") then
+		if hasStringTarget(gate) then
 			local prompt = gate:FindFirstChild("DeepPrompt", true)
 			if prompt and prompt:IsA("ProximityPrompt") then
 				prompt.Triggered:Connect(function(player)

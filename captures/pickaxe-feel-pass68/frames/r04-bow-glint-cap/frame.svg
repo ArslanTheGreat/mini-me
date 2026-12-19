@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R04 centre glint is capped so it stays subtle</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG slashBowGlintCap 0.03; slash caps bowGlint with math.min after CONFIG.slashBowGlint clamp 0.1.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">old clamp - up to 0.10 glint</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+<rect x="50" y="86" width="230" height="16" rx="8" fill="#2c3442"/><rect x="50" y="86" width="230" height="16" rx="8" fill="#ffe7c2" opacity="0.1"/>      <text x="30" y="146" fill="#ef7b7b" font-size="12">config could lower alpha 0.10 at centre</text>
+      <text x="12" y="218" fill="#9aa4b2">could read as a flash</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 68 - capped at 0.03</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+<rect x="50" y="86" width="230" height="16" rx="8" fill="#2c3442"/><rect x="50" y="86" width="230" height="16" rx="8" fill="#ffe7c2" opacity="0.03"/>      <text x="30" y="146" fill="#8fd694" font-size="12">default 0.02, max 0.03</text>
+      <text x="30" y="168" fill="#ffd27a" font-size="12">after crestGlint, before lead glint</text>
+      <text x="12" y="218" fill="#9aa4b2">subtle centre glint</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#9aa4b2" font-size="12">Cap clamp 0..0.1, default 0.03.</text>
+      <text x="18" y="86" fill="#9aa4b2" font-size="12">bendBand weights centre only.</text>
+      <text x="18" y="108" fill="#9aa4b2" font-size="12">Does not touch rim or lead glint.</text>
+      <text x="18" y="130" fill="#9aa4b2" font-size="12">Transparency floor 0.02 kept.</text>
+      <text x="18" y="152" fill="#9aa4b2" font-size="12">Stage bow white separate and capped.</text>
+      <text x="12" y="218" fill="#9aa4b2">glint stays subtle</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: R04 centre glint is capped so it stays subtle</text>  </g>
+</svg>

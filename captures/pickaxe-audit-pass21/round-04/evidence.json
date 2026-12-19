@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 4,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeSwing.faceAim refuses an infinite Health body",
+  "fault": "Fault: PickaxeSwing.faceAim refused dead and NaN numeric Health but let a positive or negative infinite Health body through, so a corrupted body could be turned on a click. Fix: faceAim now returns false for an infinite Health Humanoid before the seated check.",
+  "fix": "faceAim now returns false for an infinite Health Humanoid before the seated check.",
+  "test": "scripts/test/test_pickaxe_pass21_round04.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "3d8329e7",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -1,0 +1,28 @@
+=== focused pass 15 ===
+Ran 20 tests in 0.003s
+
+OK
+=== queue_check ===
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+exit=0
+=== proof_ledger --check ===
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3036 rows
+exit=0
+=== world pass 1-15 suite ===
+Ran 384 tests in 0.051s
+OK
+=== byte-identical pairs ===
+pairs checked
+=== full suite ===
+ERROR: test_prompt_tier_gate_sanitizes_values (test_pickaxe_pass9_round15.PickaxePass9Round15Test.test_prompt_tier_gate_sanitizes_values)
+FAIL: test_feed_mirrors_the_real_suite (test_count_mirror.CountMirror.test_feed_mirrors_the_real_suite)
+FAIL: test_readme_mirrors_the_real_suite (test_count_mirror.CountMirror.test_readme_mirrors_the_real_suite)
+FAIL: test_round20_parkour_unit_nonnumber_and_closeout (test_movement_pass24.MovementPass24Test.test_round20_parkour_unit_nonnumber_and_closeout)
+FAIL: test_six_nodes_a_map_and_one_letter_each (test_ore_grades.OreNodeWiringTest.test_six_nodes_a_map_and_one_letter_each)
+FAIL: test_round19_board_heading_keeps_the_claim_and_older_headings (test_pickaxe_pass335.PickaxePass335Audit.test_round19_board_heading_keeps_the_claim_and_older_headings)
+FAIL: test_round_16 (test_pickaxe_pass42_round16.PickaxePass42Round16Test.test_round_16)
+FAIL: test_round_19_guard (test_pickaxe_pass43_round19.PickaxePass43Round19Test.test_round_19_guard)
+FAIL: test_the_clip_is_the_same_on_every_rung (test_pickaxe_retime.TimingTest.test_the_clip_is_the_same_on_every_rung)
+Ran 6303 tests in 114.496s
+FAILED (failures=8, errors=1, skipped=1836)

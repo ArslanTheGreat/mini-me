@@ -1,0 +1,10 @@
+{
+ "pass": 38,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "b8813f54f1edf49decae028d2a29c6b2db044163",
+ "test": "scripts/test/test_movement_pass38_round13.py",
+ "fix": {
+  "PlayerMoves.writeParkour speed": "writeParkour guards plan.speed type before tonumber."
+ }
+}

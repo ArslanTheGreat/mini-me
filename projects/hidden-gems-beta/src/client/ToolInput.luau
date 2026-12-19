@@ -24,6 +24,10 @@ local player = Players.LocalPlayer
 local TOOLS = { "sack", "lantern", "spyglass", "shield", "bandage" }
 
 local function isToolId(id: string): boolean
+	-- Pass 44 round 11: a non-table TOOLS list must not be walked with ipairs.
+	if type(TOOLS) ~= "table" then
+		return false
+	end
 	for _, name in ipairs(TOOLS) do
 		if name == id then
 			return true
@@ -35,6 +39,10 @@ end
 -- the tool in her hand that this file owns, never the pickaxe
 local function equippedTool(): Tool?
 	local char = player.Character
+	-- Pass 36 round 15: a non-Instance character must not be walked for tools.
+	if typeof(char) ~= "Instance" then
+		char = nil
+	end
 	if not char then
 		return nil
 	end
@@ -50,8 +58,12 @@ local function equippedTool(): Tool?
 end
 
 local function cooldownOf(tool: Tool): number
+	-- Pass 41 round 09: a non-Instance tool must not be read for Cooldown.
+	if typeof(tool) ~= "Instance" then
+		return 0.4
+	end
 	local cd = tool:GetAttribute("Cooldown")
-	if type(cd) ~= "number" or cd <= 0 then
+	if type(cd) ~= "number" or cd ~= cd or cd == math.huge or cd == -math.huge or cd <= 0 then
 		return 0.4
 	end
 	return cd
@@ -60,8 +72,17 @@ end
 local lastUse: { [string]: number } = {}
 
 local function ready(id: string, tool: Tool): boolean
+	-- Pass 41 round 14: a non-string tool id must not be used as a table key.
+	if type(id) ~= "string" then
+		return false
+	end
 	local now = os.clock()
-	local last = lastUse[id] or -100
+	local last = lastUse[id]
+	-- Pass 54 round 06: a malformed stored use clock must not break the cooldown compare.
+	if type(last) ~= "number" or last ~= last or math.abs(last) == math.huge then
+		last = -100
+		lastUse[id] = last
+	end
 	if now - last < cooldownOf(tool) then
 		return false
 	end
@@ -86,18 +107,28 @@ local function useTool(source: string)
 	if type(id) ~= "string" then
 		return
 	end
-	if not ready(id, tool) then
-		return
-	end
 	-- the server opens HG_ToolUse in ReplicatedStorage; a folder of the same name is accepted too
+	-- Pass 33 round 06: resolve the remote before ready spends the local cooldown.
 	local use = ReplicatedStorage:FindFirstChild("HG_ToolUse")
 	if not use then
 		local folder = ReplicatedStorage:FindFirstChild("HG_ToolRemotes")
+		-- Pass 43 round 6: a non-Instance remotes folder must not call FindFirstChild.
+		if folder ~= nil and typeof(folder) ~= "Instance" then
+			folder = nil
+		end
 		use = folder and folder:FindFirstChild("HG_ToolUse")
 	end
-	if use and use:IsA("RemoteEvent") then
-		use:FireServer(id)
+	-- Pass 54 round 07: a non-Instance HG_ToolUse child must not reach :IsA.
+	if use ~= nil and typeof(use) ~= "Instance" then
+		use = nil
 	end
+	if not (use and use:IsA("RemoteEvent")) then
+		return
+	end
+	if not ready(id, tool) then
+		return
+	end
+	use:FireServer(id)
 	-- one line so the log shows the tap reached us
 	print(string.format("[Tool] %s used from %s", id, source))
 end
@@ -118,6 +149,10 @@ ContextActionService:BindAction("HG_Use", onAction, false,
 local hooked: { [Tool]: boolean } = {}
 
 local function hookTool(tool: Instance)
+	-- Pass 36 round 04: a non-Instance tool must not call :IsA.
+	if typeof(tool) ~= "Instance" then
+		return
+	end
 	if not tool:IsA("Tool") or hooked[tool] then
 		return
 	end
@@ -133,6 +168,10 @@ end
 
 -- ---------------------------------------------------------------- what the server says, shown on the client
 local function handleOf(tool: Tool): BasePart?
+	-- Pass 41 round 08: a non-Instance tool must not be read for a Handle.
+	if typeof(tool) ~= "Instance" then
+		return nil
+	end
 	local h = tool:FindFirstChild("Handle")
 	if h and h:IsA("BasePart") then
 		return h
@@ -181,12 +220,23 @@ end
 
 local function showSpyglass(onNow: boolean)
 	local camera = workspace.CurrentCamera
+	-- Pass 36 round 18: a non-Instance CurrentCamera must not be read for FieldOfView.
+	if typeof(camera) ~= "Instance" then
+		camera = nil
+	end
+	-- Pass 55 round 12: a non-Camera CurrentCamera must not be read for FieldOfView.
+	if camera ~= nil and typeof(camera) == "Instance" and not camera:IsA("Camera") then
+		camera = nil
+	end
 	if onNow and camera then
 		-- Pass 7 round 4: follow the live camera. A camera swap restores the old camera and saves the
 		-- new camera's own base FOV before zooming it, so neither camera is left wrong.
 		if spyglassCamera ~= camera then
 			if spyglassCamera and spyglassBase then
-				spyglassCamera.FieldOfView = spyglassBase
+				-- Pass 56 round 19: a malformed stored FOV must not be restored on a camera swap.
+				if type(spyglassBase) == "number" and spyglassBase == spyglassBase and math.abs(spyglassBase) ~= math.huge then
+					spyglassCamera.FieldOfView = spyglassBase
+				end
 			end
 			spyglassCamera = camera
 			spyglassBase = camera.FieldOfView
@@ -198,8 +248,21 @@ local function showSpyglass(onNow: boolean)
 		end
 	elseif spyglassBase then
 		local cam = spyglassCamera or camera or workspace.CurrentCamera
-		if cam then
-			cam.FieldOfView = spyglassBase
+		-- Pass 42 round 16: a non-Instance Camera must not be read for FieldOfView.
+		if cam ~= nil and typeof(cam) ~= "Instance" then
+			cam = nil
+		end
+		-- Pass 55 round 13: a non-Camera restore camera must not be read for FieldOfView.
+		if cam ~= nil and typeof(cam) == "Instance" and not cam:IsA("Camera") then
+			cam = nil
+		end
+		-- Pass 44 round 12: a non-number, NaN or infinite stored FOV must not be restored.
+		local base = spyglassBase
+		if type(base) ~= "number" or base ~= base or math.abs(base) == math.huge then
+			base = nil
+		end
+		if cam and base then
+			cam.FieldOfView = base
 		end
 		spyglassBase = nil
 		spyglassCamera = nil
@@ -256,6 +319,10 @@ syncHook = sync
 local watched: { [Tool]: boolean } = {}
 
 local function watchTool(tool: Instance)
+	-- Pass 36 round 16: a non-Instance tool must not call :IsA.
+	if typeof(tool) ~= "Instance" then
+		return
+	end
 	if not tool:IsA("Tool") or watched[tool] then
 		return
 	end
@@ -269,23 +336,36 @@ local function watchTool(tool: Instance)
 end
 
 local watchedChar: Model? = nil
+local charConns = {}
+
+local function disconnectChar()
+	for _, c in ipairs(charConns) do
+		c:Disconnect()
+	end
+	table.clear(charConns)
+end
 
 local function watchCharacter(char: Model?)
+	-- Pass 36 round 17: a non-Instance character must not be read for children.
+	if char ~= nil and typeof(char) ~= "Instance" then
+		return
+	end
 	if watchedChar == char then
 		return
 	end
+	disconnectChar()
 	watchedChar = char
 	if char then
 		for _, child in ipairs(char:GetChildren()) do
 			watchTool(child)
 		end
-		char.ChildAdded:Connect(function(child)
+		table.insert(charConns, char.ChildAdded:Connect(function(child)
 			watchTool(child)
 			sync()
-		end)
-		char.ChildRemoved:Connect(function()
+		end))
+		table.insert(charConns, char.ChildRemoved:Connect(function()
 			sync()
-		end)
+		end))
 	end
 	sync()
 end

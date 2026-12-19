@@ -1,0 +1,19 @@
+{
+  "pass": 28,
+  "round": 8,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeLadder",
+  "fault": "Fault: PickaxeLadder.row passed a table or boolean index to tonumber, which errored before the clamp.",
+  "fix": "row resets a non-number, non-string index to 1 before tonumber.",
+  "new_vs_earlier_passes": "Pass 7 round 1 and pass 22 round 17 guarded NaN and infinite row indexes; a table or boolean index still reached tonumber.",
+  "test": "scripts/test/test_pickaxe_pass28_round08.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass28_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 924 tests in 0.407s FAILED (failures=2, skipped=223); the 2 failures are pre-existing pass23_round16/17 PhysicalMining guard-order pins, not pass 28",
+  "commit": "43ffa5e4",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

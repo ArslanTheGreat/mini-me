@@ -19,10 +19,10 @@ class NpcPass6Round18(unittest.TestCase):
     def test_invalid_face_colours(self) -> None:
         for path in (H.BETA / "server" / "People.luau", H.MAP / "Server" / "People.luau"):
             code = H.code_only(H.text(path))
-            self.assertIn("if not validColour(cfg.accent) then", code, path)
-            self.assertIn("if not validColour(cfg.hair) then", code, path)
-            self.assertIn("cfg.accent = AREA_ACCENT[areaName] or shirt", code, path)
-            self.assertIn("faceOn(head, cfg.accent or cfg.hair or shirt, cfg.hair or cfg.accent or shirt, faceStyle)", code, path)
+            self.assertIn("if not validColour(accent) then", code, path)
+            self.assertIn("if not validColour(hair) then", code, path)
+            self.assertIn("accent = AREA_ACCENT[areaName] or shirt", code, path)
+            self.assertIn("faceOn(head, accent or hair or shirt, hair or accent or shirt, faceStyle)", code, path)
         spec = r"""
 local model = People.build({ id = "bad", name = "Bad", role = "smith", area = "forge",
   skin = Color3.fromRGB(214, 170, 134), shirt = Color3.fromRGB(104, 84, 78),

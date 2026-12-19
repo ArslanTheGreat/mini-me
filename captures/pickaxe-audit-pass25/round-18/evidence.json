@@ -1,0 +1,17 @@
+{
+  "pass": 25,
+  "round": 18,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MiningService.seamModels skips a non-table seam entry",
+  "fault": "Fault: MiningService.seamModels read entry.model from a non-table seam entry and errored.",
+  "fix": "seamModels only reads entry.model from a table entry.",
+  "test": "scripts/test/test_pickaxe_pass25_round18.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 864 tests in 0.389s ... OK (skipped=223)",
+  "commit": "c697b8cd",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

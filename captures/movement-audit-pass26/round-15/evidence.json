@@ -1,0 +1,10 @@
+{
+ "pass": 26,
+ "round": 15,
+ "kind": "TEST ONLY",
+ "commit": "b4a625c0",
+ "test": "scripts/test/test_movement_pass26_round15.py",
+ "fix": {
+  "PlayerMoves.writeStamina": "PlayerMoves.writeStamina sanitizes a corrupted non-number, NaN or infinite stamina value and clamped it to 0..1, and sanitizes the seconds reading before rounding HG_Stamina and HG_StaminaSeconds."
+ }
+}

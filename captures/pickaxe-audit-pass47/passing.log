@@ -1,0 +1,25 @@
+test_round_01_guard (test_pickaxe_pass47_round01.PickaxePass47Round01Test.test_round_01_guard) ... ok
+test_round_02_guard (test_pickaxe_pass47_round02.PickaxePass47Round02Test.test_round_02_guard) ... ok
+test_round_03_guard (test_pickaxe_pass47_round03.PickaxePass47Round03Test.test_round_03_guard) ... ok
+test_round_04_guard (test_pickaxe_pass47_round04.PickaxePass47Round04Test.test_round_04_guard) ... ok
+test_round_05_guard (test_pickaxe_pass47_round05.PickaxePass47Round05Test.test_round_05_guard) ... ok
+test_round_06_guard (test_pickaxe_pass47_round06.PickaxePass47Round06Test.test_round_06_guard) ... ok
+test_round_07_guard (test_pickaxe_pass47_round07.PickaxePass47Round07Test.test_round_07_guard) ... ok
+test_round_08_guard (test_pickaxe_pass47_round08.PickaxePass47Round08Test.test_round_08_guard) ... ok
+test_round_09_guard (test_pickaxe_pass47_round09.PickaxePass47Round09Test.test_round_09_guard) ... ok
+test_round_10_guard (test_pickaxe_pass47_round10.PickaxePass47Round10Test.test_round_10_guard) ... ok
+test_round_11_guard (test_pickaxe_pass47_round11.PickaxePass47Round11Test.test_round_11_guard) ... ok
+test_round_12_guard (test_pickaxe_pass47_round12.PickaxePass47Round12Test.test_round_12_guard) ... ok
+test_round_13_guard (test_pickaxe_pass47_round13.PickaxePass47Round13Test.test_round_13_guard) ... ok
+test_round_14_guard (test_pickaxe_pass47_round14.PickaxePass47Round14Test.test_round_14_guard) ... ok
+test_round_15_guard (test_pickaxe_pass47_round15.PickaxePass47Round15Test.test_round_15_guard) ... ok
+test_round_16_guard (test_pickaxe_pass47_round16.PickaxePass47Round16Test.test_round_16_guard) ... ok
+test_round_17_guard (test_pickaxe_pass47_round17.PickaxePass47Round17Test.test_round_17_guard) ... ok
+test_round_18_guard (test_pickaxe_pass47_round18.PickaxePass47Round18Test.test_round_18_guard) ... ok
+test_round_19_guard (test_pickaxe_pass47_round19.PickaxePass47Round19Test.test_round_19_guard) ... ok
+test_round_20_guard (test_pickaxe_pass47_round20.PickaxePass47Round20Test.test_round_20_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.004s
+
+OK

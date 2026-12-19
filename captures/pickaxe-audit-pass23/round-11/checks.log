@@ -1,0 +1,17 @@
+PICKAXE AUDIT PASS 23 ROUND 11
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass23_round11.py
+COMMIT: 35f5e5f3 (test, ledger row, heading)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass23_round11  # before fix
+exit 1 (expected fail on pre-fix source)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass23_round11  # after fix
+exit 0 (pass)
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'
+Ran 823 tests in 0.363s
+OK (skipped=223)
+
+$ cmp projects/hidden-gems-beta/src vs projects/hidden-gems map copy
+identical

@@ -18,6 +18,9 @@ function GradeLabel.of(core: any): string
 		return name
 	end
 	local number = core.grade
+	if type(number) == "number" and (number ~= number or number == math.huge or number == -math.huge) then
+		return "I"
+	end
 	if type(number) == "number" then
 		return tostring(math.floor(number))
 	end
@@ -33,6 +36,9 @@ end
 local LETTERS = { "I", "II", "III", "IV", "V" }
 
 function GradeLabel.number(shown: any): number
+	if type(shown) == "number" and (shown ~= shown or shown == math.huge or shown == -math.huge) then
+		return 1
+	end
 	if type(shown) == "number" then
 		return math.clamp(math.floor(shown), 1, #LETTERS)
 	end
@@ -47,6 +53,9 @@ end
 
 -- The letter for a number, 1 -> 'I'. A node's grade is written with this, never with a bare digit.
 function GradeLabel.letter(number: number): string
+	if type(number) ~= "number" or number ~= number or number == math.huge or number == -math.huge then
+		return "I"
+	end
 	return LETTERS[math.clamp(math.floor(number), 1, #LETTERS)]
 end
 

@@ -34,7 +34,19 @@ end
 -- opts: { seconds, name, family }. Returns true when the move started.
 function Cinema.play(opts: any): boolean
 	opts = opts or {}
-	local seconds = tonumber(opts.seconds) or Cinema.SECONDS
+	if type(opts) ~= "table" then
+		opts = {}
+	end
+	local rawSeconds = opts.seconds
+	if type(rawSeconds) ~= "number" and type(rawSeconds) ~= "string" then
+		rawSeconds = nil
+	end
+	local seconds
+	if rawSeconds == nil then
+		seconds = Cinema.SECONDS
+	else
+		seconds = tonumber(opts.seconds) or Cinema.SECONDS
+	end
 	if seconds ~= seconds or seconds == math.huge or seconds == -math.huge or seconds <= 0 or seconds > 20 then
 		seconds = Cinema.SECONDS
 	end
@@ -44,7 +56,11 @@ function Cinema.play(opts: any): boolean
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	if not root or not humanoid or humanoid.Health <= 0 then
+	if not root or not root:IsA("BasePart") or not humanoid then
+		return false
+	end
+	local health = humanoid.Health
+	if type(health) ~= "number" or health ~= health or health == math.huge or health == -math.huge or health <= 0 then
 		return false
 	end
 	local camera = workspace.CurrentCamera

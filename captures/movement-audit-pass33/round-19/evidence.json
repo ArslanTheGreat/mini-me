@@ -1,0 +1,10 @@
+{
+ "pass": 33,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "b23f7509",
+ "test": "scripts/test/test_movement_pass33_round19.py",
+ "fix": {
+  "Parkour.step": "Parkour.step guards input.speed type before tonumber and keeps the base speed fallback."
+ }
+}

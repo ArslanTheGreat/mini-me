@@ -1,0 +1,49 @@
+Pass 51 final check (TEST ONLY)
+Head: c30f3f49e
+Fix commit: de4b9fdb2
+Close commit: e46902eda
+Hash pin update commit: c30f3f49e
+Full suite command: python3 -m unittest discover -s scripts/test -p 'test_*.py'
+Full suite: Ran 6786 tests in 151.888s, FAILED (failures=82, skipped=1584)
+Pass 51 / pickaxe-lane failures: 0
+Outside-lane failure groups: map 48; NPC 22; module contract 3; count mirror 2; first-two-minutes audit 2; world 2; HUD/zones 1; live mining wiring 1; luau parse 1. No outside-lane source or test edited.
+Mirror note: README.md and projects/hidden-gems/progress.json hold 6586 while tree discovers 6786 (200 behind); mirror not written while suite has outside-lane failures.
+Focused pass 51 on merged tree:
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.004s
+
+OK
+Focused pickaxe on merged tree:
+----------------------------------------------------------------------
+Ran 1365 tests in 0.788s
+
+OK (skipped=211)
+Stale pins on merged tree:
+----------------------------------------------------------------------
+Ran 29 tests in 0.042s
+
+OK
+Pass 335 board heading:
+----------------------------------------------------------------------
+Ran 20 tests in 0.172s
+
+OK
+Baseline:
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+Queue:
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+Proof ledger:
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3416 rows
+BETA/map copies:
+PickaxeTiers cmp OK
+PickaxeIK cmp OK
+Mining cmp OK
+Seams cmp OK
+Tools cmp OK
+PickaxeLadder cmp OK
+PickaxeCarry cmp OK
+PickaxeClient cmp OK
+ToolUse cmp OK
+Studio Play frames: 0

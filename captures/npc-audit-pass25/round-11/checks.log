@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_round11_guard (scripts.test.test_npc_pass25_round11.NpcPass25Round11.test_round11_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass25-wt\scripts\test\test_npc_pass25_round11.py", line 18, in test_round11_guard
+    self.assertIn('local okFindRoot, root = pcall(function() local root = model:FindFirstChild("HumanoidRootPart") return root end)', flat, path)
+AssertionError: 'local okFindRoot, root = pcall(function() local root = model:FindFirstChild("HumanoidRootPart") return root end)' not found in 'local function place(model: Model, floorCF: CFrame) local okModel, isModel = pcall(function() return model:IsA("Model") end) if not okModel or not isModel or floorCF == nil then return end local ok, pos = pcall(function() return floorCF.Position or floorCF end) if not ok or pos == nil then return end local fx, fy, fz = pos.X, pos.Y, pos.Z if not finite(fx) or not finite(fy) or not finite(fz) then return end local root = model:FindFirstChild("HumanoidRootPart") local okRoot, isRoot = pcall(function() return root:IsA("BasePart") end) if not root or not okRoot or not isRoot then return end local foot = model:FindFirstChild("Left Leg") or model:FindFirstChild("Right Leg") or model:FindFirstChild("LeftFoot") or model:FindFirstChild("RightFoot") local offset = 3 local okFootPart, isFoot = pcall(function() return foot:IsA("BasePart") end) if foot and okFootPart and isFoot then local okFoot, sizeY, footY = pcall(function() return foot.Size and foot.Size.Y, foot.Position.Y end) if okFoot and finite(sizeY) and finite(footY) then local feetY = footY - sizeY / 2 local okRoot, rootPos = pcall(function() return root.Position end) local rootY = if okRoot and rootPos then rootPos.Y else nil if finite(feetY) and finite(rootY) then offset = rootY - feetY end end end local params = RaycastParams.new() params.FilterType = Enum.RaycastFilterType.Exclude params.FilterDescendantsInstances = { model } params.IgnoreWater = true params.RespectCanCollide = true local floorY = fy local okFloorHit, useHit, hitY = pcall(function() local hit = workspace:Raycast(Vector3.new(fx, fy + 6, fz), Vector3.new(0, -40, 0), params) if hit and hit.Position and finite(hit.Position.Y) and math.abs(hit.Position.Y - fy) <= 4 then return true, hit.Position.Y end return false, nil end) if okFloorHit and useHit and finite(hitY) then floorY = hitY end local okLook, look = pcall(function() return floorCF.LookVector end) if not okLook then look = nil end if not look or not finite(look.X) or not finite(look.Z) or (look.X * look.X + look.Z * look.Z) < 0.000001 then look = Vector3.new(0, 0, -1) end local spot = Vector3.new(fx, floorY + offset, fz) pcall(function() model:PivotTo(CFrame.lookAt(spot, spot + Vector3.new(look.X, 0, look.Z))) end) end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass25-wt\projects\hidden-gems-beta\src\server\People.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.033s
+
+OK
+
+REGRESSION:
+...ssssssssssss...................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 498 tests in 8.952s
+
+OK (skipped=12)

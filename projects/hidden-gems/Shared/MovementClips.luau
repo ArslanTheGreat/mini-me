@@ -29,16 +29,38 @@ MovementClips.RunThreshold = 20
 -- `Locomotion.updateAnimation` in one function: the prefix from the speed, the direction from the input, and the
 -- sign that plays the forward clip backwards when he backs up.
 function MovementClips.choose(speed: number, wishWorld: Vector3, facing: Vector3): (number, number)
+	if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; speed = tonumber(speed) or 0; if speed ~= speed or math.abs(speed) == math.huge or speed < 0 then speed = 0 end
 	local running = speed >= MovementClips.RunThreshold
 	local prefix = running and "Run" or "Walk"
 	local reference = running and MovementClips.RunAnimSpeed or MovementClips.WalkAnimSpeed
 
-	local flatWish = Vector3.new(wishWorld.X, 0, wishWorld.Z)
-	if flatWish.Magnitude < 0.05 then
+	local wish = if type(wishWorld) == "userdata" or type(wishWorld) == "table" then wishWorld else nil
+	if type(wish) == "table" then if type(wish.X) ~= "number" and type(wish.X) ~= "string" then wish.X = 0 end; if type(wish.Z) ~= "number" and type(wish.Z) ~= "string" then wish.Z = 0 end end
+	local wx = wish and tonumber(wish.X) or 0; if wx ~= wx or math.abs(wx) == math.huge then wx = 0 end
+	local wz = wish and tonumber(wish.Z) or 0; if wz ~= wz or math.abs(wz) == math.huge then wz = 0 end
+	local wScale = math.max(math.abs(wx), math.abs(wz))
+	if wScale <= 0 then
 		return MovementClips.R6[prefix .. "Forward"], 1
 	end
-	local flatFacing = Vector3.new(facing.X, 0, facing.Z).Unit
-	local dir = flatWish.Unit
+	local wux, wuz = wx / wScale, wz / wScale
+	local wm = math.sqrt(wux * wux + wuz * wuz)
+	if wScale * wm < 0.05 then
+		return MovementClips.R6[prefix .. "Forward"], 1
+	end
+	local dir = Vector3.new(wux / wm, 0, wuz / wm)
+
+	local face = if type(facing) == "userdata" or type(facing) == "table" then facing else nil
+	if type(face) == "table" then if type(face.X) ~= "number" and type(face.X) ~= "string" then face.X = 0 end; if type(face.Z) ~= "number" and type(face.Z) ~= "string" then face.Z = 0 end end
+	local fx = face and tonumber(face.X) or 0; if fx ~= fx or math.abs(fx) == math.huge then fx = 0 end
+	local fz = face and tonumber(face.Z) or 0; if fz ~= fz or math.abs(fz) == math.huge then fz = 0 end
+	local fScale = math.max(math.abs(fx), math.abs(fz))
+	local ufx, ufz = 0, -1
+	if fScale > 0 then
+		local nfx, nfz = fx / fScale, fz / fScale
+		local fm = math.sqrt(nfx * nfx + nfz * nfz)
+		ufx, ufz = nfx / fm, nfz / fm
+	end
+	local flatFacing = Vector3.new(ufx, 0, ufz)
 
 	local right = flatFacing:Cross(Vector3.yAxis).Unit
 	local forwardness = dir:Dot(flatFacing)

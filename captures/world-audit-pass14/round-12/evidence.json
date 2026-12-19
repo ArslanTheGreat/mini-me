@@ -1,0 +1,10 @@
+{
+ "pass": 14,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "0529926a",
+ "test": "scripts/test/test_world_pass14_round12.py",
+ "fix": {
+  "PhotoModeClient.show skips non-table hidden records": "show read record.kind on every hidden entry, so a malformed record errored the restore pass. show now skips non-table records before reading Parent or kind, in BETA and the map copy; both copies byte-identical."
+ }
+}

@@ -219,7 +219,8 @@ class PickaxeContactPass337Test(unittest.TestCase):
         self.assertIn("function PickaxeSwing.faceAim(character, aim): boolean", swing)
         self.assertIn('local align = root:FindFirstChild("HG_Turn")', swing)
         self.assertIn("align.CFrame = CFrame.Angles(0, rad, 0)", swing)
-        self.assertIn("root.CFrame = CFrame.new(root.Position) * CFrame.Angles(0, rad, 0)", swing)
+        self.assertIn("local pos = root.Position", swing)
+        self.assertIn("root.CFrame = CFrame.new(pos) * CFrame.Angles(0, rad, 0)", swing)
         self.assertIn('character:SetAttribute("HG_SwingFaceYaw", deg)', swing)
         start = mine[mine.index("local function startStrike(stage: number)"):mine.index("local function swingGap(): number")]
         self.assertIn("PickaxeSwing.faceAim(ch, aim)", start)

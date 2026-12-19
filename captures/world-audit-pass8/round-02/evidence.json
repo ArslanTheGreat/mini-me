@@ -1,0 +1,10 @@
+{
+ "pass": 8,
+ "round": 2,
+ "kind": "TEST ONLY",
+ "commit": "f1c7c6da",
+ "test": "scripts/test/test_world_pass8_round02.py",
+ "fix": {
+  "UltimateBar": "fire() refuses while Cinema.playing before the HG_UltimateFire lookup; V key guard stays."
+ }
+}

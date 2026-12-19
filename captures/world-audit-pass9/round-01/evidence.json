@@ -1,0 +1,10 @@
+{
+ "pass": 9,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "cd7d925b",
+ "test": "scripts/test/test_world_pass9_round01.py",
+ "fix": {
+  "QualityClient.luau": "Moved `panelWidth` above `placePanel` so the local is in scope before `placePanel` reads it, in BETA and the map copy."
+ }
+}

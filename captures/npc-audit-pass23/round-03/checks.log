@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_say_visibility_pcall (scripts.test.test_npc_pass23_round03.NpcPass23Round03.test_say_visibility_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass23-wt\scripts\test\test_npc_pass23_round03.py", line 13, in test_say_visibility_pcall
+    self.assertIn("pcall(function() box.Visible = true end)", flat, path)
+AssertionError: 'pcall(function() box.Visible = true end)' not found in 'function TalkBox.say(name, lines) if not box then return end if type(lines) ~= "table" or #lines == 0 then quietClose = true TalkBox.hide() quietClose = false return end shown = {} local seenLine = {} local scan = math.min(#lines, MAX_SCAN) for index = 1, scan do if #shown >= MAX_LINES then break end if type(lines[index]) == "string" then local line = short(lines[index]) if line ~= "" and not seenLine[line] then seenLine[line] = true shown[#shown + 1] = line end end end if #shown == 0 then quietClose = true TalkBox.hide() quietClose = false return end for index = 1, MAX_LINES do pcall(function() rows[index].Text = shown[index] or "" end) end local shownName = "" if type(name) == "string" then shownName = shortName(name) end if shownName == "" then shownName = "Villager" end local okWho = pcall(function() who.Text = string.upper(HudLayout.displayName(shownName)) end) if not okWho then pcall(function() who.Text = string.upper(shownName) end) end place() box.Visible = true catcher.Visible = true hideAt = os.clock() + IDLE_SECONDS stopWalk() box:SetAttribute("TalkOpen", true) box:SetAttribute("TalkLines", #shown) box:SetAttribute("TalkWho", who.Text) box:SetAttribute("TalkSpeaker", shownName) box:SetAttribute("TalkText", table.concat(shown, " | ")) end build() place() UserInputService.InputBegan:Connect(function(input, processed) if processed then return end if input.KeyCode == Enum.KeyCode.Escape and box and box.Visible then TalkBox.hide() end end) local panels = { "HG_Bag", "HG_Gems", "HG_Shop" }' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass23-wt\projects\hidden-gems-beta\src\client\TalkBox.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.089s
+
+OK
+
+REGRESSION:
+...ssssssssssss...................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 450 tests in 8.369s
+
+OK (skipped=12)

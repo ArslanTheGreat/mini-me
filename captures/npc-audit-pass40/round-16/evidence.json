@@ -1,0 +1,18 @@
+{
+  "pass": 40,
+  "round": 16,
+  "title": "TownFolk.start guards the built folk counter increment inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "0c5bb4f5f",
+  "merge_commit": "cd8d46946",
+  "test_file": "scripts/test/test_npc_pass40_round16.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/TownFolk.luau",
+    "projects/hidden-gems/Server/TownFolk.luau",
+    "scripts/test/test_npc_pass40_round16.py"
+  ]
+}

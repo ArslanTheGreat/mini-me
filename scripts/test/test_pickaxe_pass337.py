@@ -506,7 +506,7 @@ print("R12_OK")
             "PickaxeClip.CONTACT_FRAME = 7",
             "PickaxeClip.CONTACT_TIME = 7 / 30",
             "PickaxeClip.PATTERN_CONTACT_FRAMES = { 7, 7, 7 }",
-            "PickaxeClip.PATTERN_HOLD_FRAMES = { 0, 0, 0 }",
+            "PickaxeClip.PATTERN_HOLD_FRAMES = { 2, 2, 2 }",
             "PickaxeClip.PATTERN_NEXT = { 2, 3, 1 }",
         ):
             self.assertIn(line, self.clip)

@@ -1,0 +1,10 @@
+{
+ "pass": 14,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "84914163",
+ "test": "scripts/test/test_world_pass14_round19.py",
+ "fix": {
+  "RusticLook.flickerStart skips invalid light entries": "the flicker heartbeat wrote l.light.Brightness for every stored entry, so a malformed or destroyed light entry errored the flicker pass. flickerStart now skips non-table, missing-light or parentless entries before writing Brightness, in BETA and the map copy; both copies byte-identical."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 15,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "ca44a866",
+ "test": "scripts/test/test_world_pass15_round14.py",
+ "fix": {
+  "TravelDoorsClient.selectPrompt prompt type": "selectPrompt stored any value as selectedPrompt and refreshPrompt read Parent and Enabled straight away, so a malformed prompt errored the prompt selection.; selectPrompt now clears a non-nil non-Instance prompt to nil before refreshPrompt"
+ }
+}

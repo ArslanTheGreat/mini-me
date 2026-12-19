@@ -1,0 +1,29 @@
+{
+  "pass": 37,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "commits": {
+    "round_1": "c404125f",
+    "rounds_2_6": "aaf51826",
+    "rounds_7_12": "ed51b06e",
+    "rounds_13_20": "6dcb7344"
+  },
+  "focused_pass37": "Ran 20 tests in 0.003s OK",
+  "pickaxe_suite": "Ran 1104 tests in 0.340s OK (skipped=223)",
+  "full_suite": "Ran 5581 tests in 83.590s FAILED (failures=7, skipped=1836)",
+  "failures_outside_lane": [
+    "test_core_chance",
+    "test_count_mirror x2",
+    "test_node_reconciliation",
+    "test_stamina",
+    "test_world_pass1_round3",
+    "test_world_pass7_round16"
+  ],
+  "maintain_check_exit": 1,
+  "count_mirror_written": false,
+  "baseline": "BASELINE OK",
+  "queue": "QUEUE OK",
+  "proof_ledger": "PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2476 rows",
+  "map_copies_identical": true
+}

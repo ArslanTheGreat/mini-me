@@ -103,18 +103,31 @@ local emitted = 0
 local lastBurst = 0
 local soundPlays = 0
 
+local function ringNumber(value)
+	if type(value) ~= "number" and type(value) ~= "string" then return 0 end
+	local n = tonumber(value) or 0
+	if n ~= n or math.abs(n) == math.huge then return 0 end
+	return n
+end
+
 local function pointOffset(ring, point)
+	if type(ring) ~= "table" then return Vector3.zero end
+	local height = ringNumber(ring.height)
+	local front = ringNumber(ring.front)
+	local side = ringNumber(ring.side)
+	local back = ringNumber(ring.back)
 	if point == "Front" then
-		return Vector3.new(0, ring.height, -ring.front)
+		return Vector3.new(0, height, -front)
 	elseif point == "Left" then
-		return Vector3.new(-ring.side, ring.height, 0)
+		return Vector3.new(-side, height, 0)
 	elseif point == "Right" then
-		return Vector3.new(ring.side, ring.height, 0)
+		return Vector3.new(side, height, 0)
 	end
-	return Vector3.new(0, ring.height, ring.back)
+	return Vector3.new(0, height, back)
 end
 
 local function isSidePoint(point)
+	if type(point) ~= "string" then return false end
 	return CONFIG.sidePoints[point] == true
 end
 
@@ -123,6 +136,7 @@ end
 -- stream back, and the cone spread. Left: Left + sweep; Right: Right + sweep; Front: out to ring.frontEmit
 -- and back; Back: Back.
 local function pointEmission(ring, point)
+	if type(ring) ~= "table" then ring = {} end
 	if point == "Left" then
 		return Enum.NormalId.Left, CONFIG.sideSweep, CONFIG.spread
 	elseif point == "Right" then
@@ -173,11 +187,16 @@ end
 
 -- Gale - Long Wind reuses these emitters at full strength for 6.0 s, with no second particle system.
 local function setGaleRate(on: boolean)
+	if type(on) ~= "boolean" then on = false end
 	for _, emitter in ipairs(emitters) do
-		local count = tonumber(emitter:GetAttribute("Count")) or 0
+		if type(emitter:GetAttribute("Count")) ~= "number" and type(emitter:GetAttribute("Count")) ~= "string" then emitter:SetAttribute("Count", 0) end; local count = tonumber(emitter:GetAttribute("Count")) or 0
+		if count ~= count or math.abs(count) == math.huge or count < 0 then count = 0 end
 		if on then
 			local life = emitter.Lifetime
-			local span = math.max(0.1, (life.Min + life.Max) * 0.5)
+			local rawLo, rawHi = life.Min, life.Max; if type(rawLo) ~= "number" and type(rawLo) ~= "string" then rawLo = 0 end; if type(rawHi) ~= "number" and type(rawHi) ~= "string" then rawHi = 0 end; local lo, hi = tonumber(rawLo) or 0, tonumber(rawHi) or 0
+			if lo ~= lo or math.abs(lo) == math.huge then lo = 0 end
+			if hi ~= hi or math.abs(hi) == math.huge then hi = 0 end
+			local span = math.max(0.1, (lo + hi) * 0.5)
 			emitter.Rate = count / span
 			emitter.Enabled = true
 		else
@@ -201,9 +220,10 @@ local function clearHost()
 end
 
 local function buildHost(character)
+	if typeof(character) ~= "Instance" then return false end
 	clearHost()
 	local root = character and character:FindFirstChild("HumanoidRootPart")
-	if not (character and root) then
+	if not (character and root) or not root:IsA("BasePart") then
 		return false
 	end
 	owner = character
@@ -289,14 +309,24 @@ end
 -- The host's LookVector follows the flat movement direction, so its Back is exactly opposite travel.
 -- If the character is not moving yet, fall back to the character's own flat facing.
 local function movementDirection(root)
+	if typeof(root) ~= "Instance" then return Vector3.new(0, 0, -1) end
+	if not root:IsA("BasePart") then return Vector3.new(0, 0, -1) end
 	local velocity = root.AssemblyLinearVelocity
-	local flat = Vector3.new(velocity.X, 0, velocity.Z)
-	if flat.Magnitude > 0.5 then
+	local vx, vz = velocity.X, velocity.Z
+	if type(vx) ~= "number" and type(vx) ~= "string" then vx = 0 end; if type(vz) ~= "number" and type(vz) ~= "string" then vz = 0 end; vx, vz = tonumber(vx) or 0, tonumber(vz) or 0
+	if vx ~= vx or vz ~= vz or math.abs(vx) == math.huge or math.abs(vz) == math.huge then vx, vz = 0, 0 end
+	local flat = Vector3.new(vx, 0, vz)
+	local flatMag = flat.Magnitude
+	if flatMag > 0.5 and flatMag < math.huge then
 		return flat.Unit
 	end
 	local look = root.CFrame.LookVector
-	local flatLook = Vector3.new(look.X, 0, look.Z)
-	if flatLook.Magnitude > 0.001 then
+	local lx, lz = look.X, look.Z
+	if type(lx) ~= "number" and type(lx) ~= "string" then lx = 0 end; if type(lz) ~= "number" and type(lz) ~= "string" then lz = 0 end; lx, lz = tonumber(lx) or 0, tonumber(lz) or 0
+	if lx ~= lx or lz ~= lz or math.abs(lx) == math.huge or math.abs(lz) == math.huge then lx, lz = 0, 0 end
+	local flatLook = Vector3.new(lx, 0, lz)
+	local lookMag = flatLook.Magnitude
+	if lookMag > 0.001 and lookMag < math.huge then
 		return flatLook.Unit
 	end
 	return Vector3.new(0, 0, -1)
@@ -305,9 +335,10 @@ end
 local function follow()
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
-	if host and host.Parent == character and root then
+	if host and host.Parent == character and root and root:IsA("BasePart") then
+		local pos = root.Position; if pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then return end
 		local dir = movementDirection(root)
-		host.CFrame = CFrame.lookAt(root.Position, root.Position + dir)
+		host.CFrame = CFrame.lookAt(pos, pos + dir)
 	end
 end
 
@@ -339,7 +370,8 @@ local function startBurst()
 	host:SetAttribute("Active", true)
 	lastBurst = 0
 	for _, emitter in ipairs(emitters) do
-		local count = tonumber(emitter:GetAttribute("Count")) or 0
+		if type(emitter:GetAttribute("Count")) ~= "number" and type(emitter:GetAttribute("Count")) ~= "string" then emitter:SetAttribute("Count", 0) end; local count = tonumber(emitter:GetAttribute("Count")) or 0
+		if count ~= count or math.abs(count) == math.huge or count < 0 then count = 0 end
 		emitter.Enabled = true
 		emitter:Emit(count)
 		emitted += count
@@ -382,10 +414,10 @@ local function evaluate()
 		galeActive = false
 	end
 	local now = os.clock()
-	local galeUntil = math.max(tonumber(player:GetAttribute("HG_GaleUntil")) or 0,
-		tonumber(player:GetAttribute("HG_GaleVisualUntil")) or 0)
+	if type(player:GetAttribute("HG_GaleUntil")) ~= "number" and type(player:GetAttribute("HG_GaleUntil")) ~= "string" then player:SetAttribute("HG_GaleUntil", 0) end; if type(player:GetAttribute("HG_GaleVisualUntil")) ~= "number" and type(player:GetAttribute("HG_GaleVisualUntil")) ~= "string" then player:SetAttribute("HG_GaleVisualUntil", 0) end; local galeUntil = math.max(tonumber(player:GetAttribute("HG_GaleUntil")) or 0,
+		tonumber(player:GetAttribute("HG_GaleVisualUntil")) or 0); if galeUntil ~= galeUntil or math.abs(galeUntil) == math.huge or galeUntil < 0 then galeUntil = 0 end
 	local galeNow = galeUntil > now
-	local burst = tonumber(player:GetAttribute("HG_SprintBurst")) or 0
+	if type(player:GetAttribute("HG_SprintBurst")) ~= "number" and type(player:GetAttribute("HG_SprintBurst")) ~= "string" then player:SetAttribute("HG_SprintBurst", 0) end; local burst = tonumber(player:GetAttribute("HG_SprintBurst")) or 0; if burst ~= burst or math.abs(burst) == math.huge or burst < 0 then burst = 0 end
 	if galeNow then
 		if not active then
 			startBurst()
@@ -432,6 +464,7 @@ player.CharacterRemoving:Connect(function(character)
 		clearHost()
 		active = false
 		galeActive = false
+		publish()
 	end
 end)
 

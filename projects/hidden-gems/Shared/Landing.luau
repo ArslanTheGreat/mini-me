@@ -47,11 +47,19 @@ Landing.CFG = {
 Landing.TIERS = { "none", "small", "medium", "heavy" }
 
 -- The tier for a speed down, in studs per second. With the flag off every landing is "none".
+local function finite(value): boolean
+	return type(value) == "number" and value == value and math.abs(value) ~= math.huge
+end
+
 function Landing.classify(speedDown): string
 	if not Landing.CFG.on then
 		return "none"
 	end
-	local s = math.abs(speedDown or 0)
+	local raw = speedDown; if type(raw) == "number" or type(raw) == "string" then speedDown = tonumber(raw) or raw end
+	if not finite(speedDown) then
+		return "none"
+	end
+	local s = math.abs(speedDown)
 	if s >= Landing.CFG.medium then
 		return "heavy"
 	elseif s >= Landing.CFG.small then
@@ -62,6 +70,7 @@ end
 
 -- What the tier does: settle time, how far to crouch, how many puffs, how far the camera dips.
 function Landing.effect(tier)
+	if type(tier) ~= "string" then tier = "none" end
 	local C = Landing.CFG
 	if tier == "none" or not C.on then
 		return { settle = 0, crouch = 0, puffs = 0, cameraDip = 0 }
@@ -80,7 +89,11 @@ function Landing.damage(speedDown): number
 	if not C.on then
 		return 0
 	end
-	local s = math.abs(speedDown or 0)
+	local raw = speedDown; if type(raw) == "number" or type(raw) == "string" then speedDown = tonumber(raw) or raw end
+	if not finite(speedDown) then
+		return 0
+	end
+	local s = math.abs(speedDown)
 	if s < C.damage.from then
 		return 0
 	end
@@ -94,7 +107,11 @@ function Landing.flash(before, after)
 	if not C.on or before == nil or after == nil then
 		return nil
 	end
-	local drop = (before or 0) - (after or 0)
+	local rawB, rawA = before, after; if type(rawB) == "number" or type(rawB) == "string" then before = tonumber(rawB) or rawB end; if type(rawA) == "number" or type(rawA) == "string" then after = tonumber(rawA) or rawA end
+	if not finite(before) or not finite(after) then
+		return nil
+	end
+	local drop = before - after
 	if drop <= 0 then
 		return nil
 	end
@@ -107,7 +124,11 @@ end
 
 -- How far the fall was, in studs, from the speed down. The doc uses it to show the cap height.
 function Landing.heightFor(speedDown): number
-	return (math.abs(speedDown or 0) ^ 2) / (2 * 196.2)
+	local raw = speedDown; if type(raw) == "number" or type(raw) == "string" then speedDown = tonumber(raw) or raw end
+	if not finite(speedDown) then
+		return 0
+	end
+	return (math.abs(speedDown) ^ 2) / (2 * 196.2)
 end
 
 -- ---------------------------------------------------------------- the place side
@@ -132,12 +153,19 @@ end
 
 -- The death counter is a field on the saved profile, so it goes through the same key and the same revision guard.
 function Landing.countDeath(player): number
+	if typeof(player) ~= "Instance" then
+		return 0
+	end
 	local p, Save = profile(player)
 	if not p then
 		return 0
 	end
 	local key = Landing.CFG.death.key
-	p[key] = (p[key] or 0) + 1
+	local raw = p[key]
+	if type(raw) ~= "number" and type(raw) ~= "string" then raw = 0 end
+	local prev = tonumber(raw) or 0
+	if prev ~= prev or math.abs(prev) == math.huge or prev < 0 then prev = 0 end
+	p[key] = math.floor(prev) + 1
 	player:SetAttribute("HG_Deaths", p[key])
 	if Save then
 		Save.save(player) -- the same store, the same key: profile.deaths rides with cores and wallet
@@ -147,6 +175,7 @@ end
 
 -- On the server: health at zero gives one death, one respawn timer and one burst.
 function Landing.died(player, character)
+	if typeof(player) ~= "Instance" or typeof(character) ~= "Instance" then return end
 	if not Landing.CFG.on then
 		return
 	end
@@ -179,6 +208,9 @@ function Landing.landed(player, character, speedDown)
 	if not Landing.CFG.on then
 		return nil
 	end
+	if typeof(player) ~= "Instance" then return nil end; if not character or typeof(character) ~= "Instance" then
+		return nil
+	end
 	local tier = Landing.classify(speedDown)
 	local effect = Landing.effect(tier)
 	local damage = Landing.damage(speedDown)
@@ -186,7 +218,7 @@ function Landing.landed(player, character, speedDown)
 	local caught = false
 	if humanoid and damage > 0 then
 		local now = os.clock()
-		local dawnUntil = tonumber(player:GetAttribute("HG_DawnUntil")) or 0
+		if type(player:GetAttribute("HG_DawnUntil")) ~= "number" and type(player:GetAttribute("HG_DawnUntil")) ~= "string" then player:SetAttribute("HG_DawnUntil", 0) end; local dawnUntil = tonumber(player:GetAttribute("HG_DawnUntil")) or 0
 		if now < dawnUntil and player:GetAttribute("HG_DawnFallReady") == true then
 			caught = true
 			damage = 0
@@ -197,10 +229,12 @@ function Landing.landed(player, character, speedDown)
 	end
 	if humanoid and damage > 0 then
 		local before = humanoid.Health
-		humanoid.Health = math.max(0, before - damage)
-		player:SetAttribute("HG_Damage", damage)
-		if humanoid.Health <= 0 then
-			Landing.died(player, character)
+		if type(before) == "number" and before == before and math.abs(before) ~= math.huge then
+			humanoid.Health = math.max(0, before - damage)
+			player:SetAttribute("HG_Damage", damage)
+			if humanoid.Health <= 0 then
+				Landing.died(player, character)
+			end
 		end
 	end
 	return { tier = tier, effect = effect, damage = damage, caught = caught }
@@ -210,6 +244,9 @@ end
 function Landing.start(player)
 	if not Landing.CFG.on then
 		return nil, "off"
+	end
+	if typeof(player) ~= "Instance" then
+		return nil, "no player"
 	end
 	if watched[player] then
 		return watched[player]
@@ -232,6 +269,7 @@ function Landing.start(player)
 	end
 	local character = player.Character or player.CharacterAdded:Wait()
 	local function watch(char)
+		if typeof(char) ~= "Instance" then return end
 		detach()
 		state.character = char
 		state.lastY = nil
@@ -241,6 +279,7 @@ function Landing.start(player)
 		state.burst = 0
 		local humanoid = char:WaitForChild("Humanoid")
 		local root = char:WaitForChild("HumanoidRootPart")
+		if not root:IsA("BasePart") then return end
 		if state.character ~= char then
 			return
 		end
@@ -251,7 +290,7 @@ function Landing.start(player)
 			end
 			local vy = root.AssemblyLinearVelocity.Y
 			if vy < 0 then
-				state.fallSpeed = math.max(state.fallSpeed or 0, -vy)
+				local prevFall = state.fallSpeed; if type(prevFall) ~= "number" or prevFall ~= prevFall or math.abs(prevFall) == math.huge or prevFall < 0 then prevFall = 0 end; state.fallSpeed = math.max(prevFall, -vy)
 			end
 		end)
 		state.stateConnection = humanoid.StateChanged:Connect(function(_, new)
@@ -282,6 +321,9 @@ end
 
 -- On the client: health changed, so one pulse, or nothing.
 function Landing.flashFor(player, before, after)
+	if typeof(player) ~= "Instance" then
+		return nil
+	end
 	local pulse = Landing.flash(before, after)
 	if not pulse then
 		return nil
@@ -297,6 +339,9 @@ function Landing.client(player)
 	if not Landing.CFG.on then
 		return nil, "off"
 	end
+	if typeof(player) ~= "Instance" then
+		return nil, "no player"
+	end
 	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 	local last = humanoid and humanoid.Health
 	if humanoid then
@@ -306,6 +351,7 @@ function Landing.client(player)
 		end)
 	end
 	player.CharacterAdded:Connect(function(char)
+		if typeof(char) ~= "Instance" then return end
 		local h = char:WaitForChild("Humanoid")
 		last = h.Health
 		h.HealthChanged:Connect(function(now)

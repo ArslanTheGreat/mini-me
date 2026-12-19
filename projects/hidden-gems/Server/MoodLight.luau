@@ -54,7 +54,8 @@ end
 -- called Wash Line still matches the allowlist entry "washline" while Scoreboard never matches
 -- "core".
 function MoodLight.words(name: string): { string }
-	local text = string.gsub(name or "", "(%l)(%u)", "%1 %2")
+	local text = if type(name) == "string" then name else ""
+	text = string.gsub(text, "(%l)(%u)", "%1 %2")
 	text = string.gsub(text, "(%u)(%u%l)", "%1 %2")
 	local out = {}
 	for word in string.gmatch(string.lower(text), "[%a%d]+") do
@@ -119,6 +120,9 @@ function MoodLight.tone(c: Color3): Color3
 	if typeof(c) ~= "Color3" then
 		return c
 	end
+	if c.R ~= c.R or c.G ~= c.G or c.B ~= c.B or math.abs(c.R) == math.huge or math.abs(c.G) == math.huge or math.abs(c.B) == math.huge then
+		return Color3.new(0, 0, 0)
+	end
 	local l = luma(c)
 	if l <= MoodLight.MAX_LUMA + MoodLight.LUMA_EPSILON or l <= 0 then
 		return c
@@ -133,7 +137,7 @@ function MoodLight.capLight(light: any): boolean
 	local changed = false
 	local okB, b = pcall(function() return light.Brightness end)
 	if okB and typeof(b) == "number" then
-		if b ~= b then
+		if b ~= b or b == -math.huge or b < 0 then
 			if pcall(function() light.Brightness = 0 end) then changed = true end
 		elseif b > MoodLight.MAX_BRIGHTNESS then
 			if pcall(function() light.Brightness = MoodLight.MAX_BRIGHTNESS end) then changed = true end
@@ -141,7 +145,7 @@ function MoodLight.capLight(light: any): boolean
 	end
 	local okR, r = pcall(function() return light.Range end)
 	if okR and typeof(r) == "number" then
-		if r ~= r then
+		if r ~= r or r == -math.huge or r < 0 then
 			if pcall(function() light.Range = 0 end) then changed = true end
 		elseif r > MoodLight.MAX_RANGE then
 			if pcall(function() light.Range = MoodLight.MAX_RANGE end) then changed = true end
@@ -151,6 +155,9 @@ function MoodLight.capLight(light: any): boolean
 end
 
 local function skipped(inst: Instance): boolean
+	if typeof(inst) ~= "Instance" then
+		return true
+	end
 	local node: Instance? = inst
 	while node and node ~= workspace do
 		for _, word in ipairs(MoodLight.SKIP) do
@@ -214,7 +221,7 @@ function MoodLight.start()
 	if workspace:GetAttribute(MoodLight.ATTRIBUTE) then
 		return
 	end
-	if workspace:GetAttribute(MoodLight.OFF_ATTRIBUTE) then
+	if workspace:GetAttribute(MoodLight.OFF_ATTRIBUTE) == true then
 		print("[MoodLight] off: HG_MoodOff is set")
 		return
 	end
@@ -226,7 +233,7 @@ end
 -- A second pass for a respawn or a rebuilt map: safe to call any time. Parts already under the
 -- cap, gems and effects are left alone, so only new bright parts are counted.
 function MoodLight.refresh()
-	if workspace:GetAttribute(MoodLight.OFF_ATTRIBUTE) then
+	if workspace:GetAttribute(MoodLight.OFF_ATTRIBUTE) == true then
 		print("[MoodLight] refresh off: HG_MoodOff is set")
 		return { parts = 0, neon = 0, shiny = 0, lights = 0, errors = 0 }
 	end

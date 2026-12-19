@@ -1,0 +1,9 @@
+Focused pass 37 on final merged tree: python3 -m unittest discover -s scripts/test -p 'test_movement_pass37_round*.py' -> Ran 40 tests OK
+Movement pass suite on final merged tree: python3 -m unittest discover -s scripts/test -p 'test_movement_pass*.py' -> Ran 952 tests OK (skipped=141)
+Baseline on final merged tree: python3 scripts/baseline.py verify -> BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+Map copies: shared MoveClip, MovementClips, Parkour, Landing and client MoveStride, FootIK, FootDust byte-identical
+Proof ledger on final merged tree: python3 scripts/proof_ledger.py --check -> PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2747 rows
+Queue on final merged tree: python3 scripts/queue_check.py -> QUEUE OK
+Full suite (merged tree before final origin map pass 25 and NPC pass 15 round 1 merge): python3 -m unittest discover -s scripts/test -> Ran 5862 tests in 117.975s; FAILED (failures=6, skipped=1836)
+Failures: 2 count mirror (README and progress feed say 5821, suite holds 5862) plus 4 outside pass 37: test_verdant_roots critter loop, test_world_pass3_round7 restore, test_world_pass6_round6 strict types, test_world_pass5_round14 sweep. All pass 37 tests pass. maintain.py --write not run.
+Renumber commit f1d283b72; merges origin/main ad67e85db, b7ddbc425, 2f6932398 and 2847f927b. TEST ONLY, 0 Studio Play frames, no save, no publish.

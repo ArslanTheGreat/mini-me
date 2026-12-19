@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "4bcedf16",
+ "test": "scripts/test/test_world_pass11_round04.py",
+ "fix": {
+  "RusticFinish marks started after build": "Moved started = true to after Finish.climb() and before the done print, keeping added = 0 before the domes so a failed build can retry."
+ }
+}

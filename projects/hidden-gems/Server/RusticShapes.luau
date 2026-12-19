@@ -31,6 +31,11 @@ local SKY = 300
 local _TRUNK_RADIUS = 8
 
 local function groundUnder(x, z)
+	if type(x) ~= "number" or type(z) ~= "number"
+		or x ~= x or z ~= z
+		or math.abs(x) == math.huge or math.abs(z) == math.huge then
+		return nil
+	end
 	local params = RaycastParams.new()
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
@@ -57,6 +62,9 @@ end
 -- Pass 161: rule 1 alone left a bare tree wherever the id did not match, which is why trees stood bare after a
 -- partial deploy. Nothing here invents a trunk: a spot with no trunk within 10 studs stays bare and is named.
 local function spotTrunk(spotName, spotPosition)
+	if type(spotName) ~= "string" then
+		return nil
+	end
 	local best, lowBase = nil, nil
 	for _, t in ipairs(trunks) do
 		if t.Parent and t.Transparency < 1 and t:GetAttribute("HG_SpotId") == spotName then
@@ -68,6 +76,13 @@ local function spotTrunk(spotName, spotPosition)
 		end
 	end
 	if best or not spotPosition then
+		return best
+	end
+	if typeof(spotPosition) ~= "Vector3" then
+		return best
+	end
+	if spotPosition.X ~= spotPosition.X or spotPosition.Y ~= spotPosition.Y or spotPosition.Z ~= spotPosition.Z
+		or math.abs(spotPosition.X) == math.huge or math.abs(spotPosition.Z) == math.huge then
 		return best
 	end
 	local near, nearDist = nil, 10
@@ -116,6 +131,12 @@ local function guardCliffGardens()
 end
 
 local function part(name, cf, size, colour, material, transparency)
+	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or (transparency ~= nil and type(transparency) ~= "number") or typeof(folder) ~= "Instance" then
+		return nil
+	end
+	if cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -134,11 +155,17 @@ local function part(name, cf, size, colour, material, transparency)
 end
 
 local function seed(pos)
+	if typeof(pos) ~= "Vector3" or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
+		return 0
+	end
 	return math.abs(math.floor(pos.X * 3.7 + pos.Z * 9.1 + pos.Y * 5.3))
 end
 
 -- a crown of ragged, tilted, notched plates, wide enough to read from the plaza
 local function crown(pos, size, s)
+	if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return
+	end
 	local w = math.max(size.X, size.Z)
 	local layers = 5
 	for i = 1, layers do
@@ -161,6 +188,9 @@ end
 
 -- Nothing beside a part of this pass, so a part that has no neighbour is a leftover.
 local function isolated(t)
+	if typeof(t) ~= "Instance" or not t:IsA("BasePart") then
+		return false
+	end
 	local params = OverlapParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { folder, t }
@@ -174,6 +204,13 @@ end
 
 -- A trunk that already carries a crown keeps it, so a juniper is not crowned twice.
 local function crownAlreadyThere(tip, trunk)
+	if typeof(tip) ~= "Vector3" or tip.X ~= tip.X or tip.Y ~= tip.Y or tip.Z ~= tip.Z
+		or math.abs(tip.X) == math.huge or math.abs(tip.Y) == math.huge or math.abs(tip.Z) == math.huge then
+		return false
+	end
+	if typeof(trunk) ~= "Instance" or not trunk:IsA("BasePart") then
+		trunk = nil
+	end
 	local function nearby(d)
 		if d and d:IsA("BasePart") and d.Transparency < 1 and d ~= trunk then
 			local n = string.lower(d.Name)
@@ -217,7 +254,7 @@ local function crownSpots()
 	local crowned, bare = 0, 0
 	local bareNames, crownedNames = {}, {}
 	for _, spot in ipairs(spots:GetChildren()) do
-		if spot:IsA("BasePart") and spot:GetAttribute("HG_TreeSpot") then
+		if spot:IsA("BasePart") and spot:GetAttribute("HG_TreeSpot") == true then
 			local trunk = spotTrunk(spot.Name, spot.Position)
 			local ground = trunk and groundUnder(trunk.Position.X, trunk.Position.Z) or nil
 			local base = trunk and (trunk.Position.Y - trunk.Size.Y / 2) or nil
@@ -268,6 +305,9 @@ end
 
 -- low thrown cluster, never a ball
 local function shrub(pos, size, s)
+	if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return
+	end
 	local n = 3 + (s % 4)
 	for i = 1, n do
 		local cf = CFrame.new(pos.X + (((s + i * 3) % 5) - 2) * 0.7, pos.Y - size.Y * 0.2 + (i % 2) * 0.4, pos.Z + (((s + i * 7) % 5) - 2) * 0.7)
@@ -278,6 +318,9 @@ end
 
 -- a small petal fan on a thin stem
 local function flower(pos, size, s)
+	if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return
+	end
 	part("Stem", CFrame.new(pos.X, pos.Y + 0.4, pos.Z), Vector3.new(0.12, 1.1, 0.12), P.mossDeep, M.LeafyGrass)
 	local petals = 4 + (s % 2)
 	local colour = ({ P.petalA, P.petalB, P.petalC, P.petalD })[(s % 4) + 1]
@@ -291,6 +334,9 @@ end
 
 -- a broken strip down the wall, with a gap and a hanging end
 local function ivy(pos, size, s)
+	if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return
+	end
 	local h = math.max(size.Y, 2)
 	local strips = 2 + (s % 2)
 	for i = 1, strips do
@@ -308,6 +354,13 @@ end
 
 -- soft wide slabs with cut corners, a little transparent
 local function cloud(pos, size, s, mist)
+	if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge
+		or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z
+		or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z
+		or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge
+		or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return
+	end
 	local w = math.max(size.X, size.Z) * 1.25
 	local col = mist and P.mist or P.cloud
 	for i = 1, 2 do
@@ -400,7 +453,7 @@ function Shapes.start()
 	local spotFolder = workspace:FindFirstChild("HG_TreeSpots")
 	if spotFolder then
 		for _, spot in ipairs(spotFolder:GetChildren()) do
-			if spot:IsA("BasePart") and spot:GetAttribute("HG_TreeSpot") then
+			if spot:IsA("BasePart") and spot:GetAttribute("HG_TreeSpot") == true then
 				spotCount += 1
 			end
 		end

@@ -80,7 +80,7 @@ local FOLK = {
 		hatColour = HAT[2],
 		height = 1.02,
 		width = 1.03,
-		lines = { "Tools, lanterns and a fair price in Shards." },
+		lines = { "Tools, lanterns and a fair price in Shards.", "Bring Glimmer. I do not bite.", "A lantern kept dry outlasts the dark." },
 	},
 	{
 		id = "queue_one",
@@ -101,7 +101,7 @@ local FOLK = {
 		hat = "none",
 		height = 0.94,
 		width = 0.94,
-		lines = { "The Cutting House opens early. I queue early." },
+		lines = { "The Cutting House opens early. I queue early.", "The board is slow today, I fear.", "Patience is a miner's first tool." },
 	},
 	{
 		id = "queue_two",
@@ -123,7 +123,7 @@ local FOLK = {
 		hatColour = HAT[3],
 		height = 1.08,
 		width = 0.96,
-		lines = { "One lantern and a handful of Glimmer." },
+		lines = { "One lantern and a handful of Glimmer.", "The dark is not so bad with light.", "I keep the Glimmer close to my sleeve." },
 	},
 	{
 		id = "well_keeper",
@@ -145,7 +145,7 @@ local FOLK = {
 		hatColour = HAT[5],
 		height = 1.12,
 		width = 1.06,
-		lines = { "Lumen opens the Deep Well.", "Girls come out and stand beside you." },
+		lines = { "Lumen opens the Deep Well.", "Girls come out and stand beside you.", "One pull is all it takes to wake them." },
 	},
 	{
 		id = "smith",
@@ -167,7 +167,7 @@ local FOLK = {
 		hatColour = HAT[1],
 		height = 1.1,
 		width = 1.12,
-		lines = { "Cut your cores at the bench. I take the rest." },
+		lines = { "Cut your cores at the bench. I take the rest.", "Good steel remembers the hand.", "Bring a core. I will tell you its worth." },
 	},
 	{
 		id = "walker_one",
@@ -190,7 +190,7 @@ local FOLK = {
 		hatColour = HAT[4],
 		height = 0.98,
 		width = 0.98,
-		lines = { "Fine day in Wellmouth. Dry, for once." },
+		lines = { "Fine day in Wellmouth. Dry, for once.", "Walk the ring with me if you like.", "The ring keeps the town honest." },
 		loop = {
 			Vector3.new(4100, 0, 800),
 			Vector3.new(4140, 0, 800),
@@ -219,7 +219,7 @@ local FOLK = {
 		hatColour = HAT[2],
 		height = 1.04,
 		width = 0.95,
-		lines = { "The falls are loud over Wellmouth today." },
+		lines = { "The falls are loud over Wellmouth today.", "You hear them in the seams below.", "I walk where the spray cannot reach." },
 		loop = {
 			Vector3.new(4012, 0, 800),
 			Vector3.new(4060, 0, 800),
@@ -246,7 +246,7 @@ local FOLK = {
 		hat = "none",
 		height = 0.9,
 		width = 0.92,
-		lines = { "Somebody keeps this Wellmouth street clean. Me." },
+		lines = { "I keep this Wellmouth street clean. Me.", "Mind the boots. I just swept.", "Dust in the seams hides a good shine." },
 	},
 	{
 		id = "sitter",
@@ -268,9 +268,13 @@ local FOLK = {
 		hatColour = HAT[5],
 		height = 0.96,
 		width = 0.94,
-		lines = { "Good spot to watch the Deep Well." },
+		lines = { "Good spot to watch the Deep Well.", "The stones are warm. Sit if you like.", "The Deep Well can wait until dusk." },
 	},
 }
+
+local function finite(value: any): boolean
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
 
 local function floorAt(x: number, z: number, fromY: number): number?
 	if type(x) ~= "number" or type(z) ~= "number" or type(fromY) ~= "number" then
@@ -282,13 +286,58 @@ local function floorAt(x: number, z: number, fromY: number): number?
 	if math.abs(x) == math.huge or math.abs(z) == math.huge or math.abs(fromY) == math.huge then
 		return nil
 	end
-	local params = RaycastParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { workspace:FindFirstChild("TownFolk") }
-	params.RespectCanCollide = true
-	params.IgnoreWater = true
-	local hit = workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -60, 0), params)
-	return if hit then hit.Position.Y else nil
+	-- Pass 31 round 10: guard raycast params creation inside pcall.
+	local okParams, params = pcall(function()
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		return params
+	end)
+	if not okParams or not params then
+		return nil
+	end
+	-- Pass 25 round 13: guard the TownFolk folder lookup inside pcall.
+	local okFolkFolder, folkFolder = pcall(function()
+		local folkFolder = workspace:FindFirstChild("TownFolk")
+		return folkFolder
+	end)
+	if not okFolkFolder then
+		folkFolder = nil
+	end
+	-- Pass 31 round 10: guard the raycast params field writes inside pcall.
+	pcall(function()
+		params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}
+		params.RespectCanCollide = true
+		params.IgnoreWater = true
+	end)
+	-- Pass 21 round 14: guard the floor raycast so a bad workspace cannot stop placement.
+	local okRay, hit = pcall(function()
+		return workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -60, 0), params)
+	end)
+	if not okRay then
+		hit = nil
+	end
+	if not hit then
+		return nil
+	end
+	-- Pass 18 round 11: read the hit Position inside pcall.
+	local okPos, pos = pcall(function()
+		return hit.Position
+	end)
+	if not okPos or not pos then
+		return nil
+	end
+	-- Pass 24 round 13: guard the hit Position Y read inside pcall.
+	local okY, y = pcall(function()
+		local y = pos.Y
+		return y
+	end)
+	if not okY then
+		y = nil
+	end
+	if type(y) ~= "number" or y ~= y or math.abs(y) == math.huge then
+		return nil
+	end
+	return y
 end
 
 local function clearAt(x: number, y: number, z: number): boolean
@@ -301,13 +350,54 @@ local function clearAt(x: number, y: number, z: number): boolean
 	if math.abs(x) == math.huge or math.abs(y) == math.huge or math.abs(z) == math.huge then
 		return false
 	end
-	local params = OverlapParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { workspace:FindFirstChild("TownFolk") }
-	local parts = workspace:GetPartBoundsInBox(CFrame.new(x, y + 2.8, z), Vector3.new(4.2, 4.8, 4.2), params)
+	-- Pass 31 round 11: guard overlap params creation inside pcall.
+	local okParams, params = pcall(function()
+		local params = OverlapParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		return params
+	end)
+	if not okParams or not params then
+		return false
+	end
+	-- Pass 25 round 14: guard the TownFolk folder lookup inside pcall.
+	local okFolkFolder, folkFolder = pcall(function()
+		local folkFolder = workspace:FindFirstChild("TownFolk")
+		return folkFolder
+	end)
+	if not okFolkFolder then
+		folkFolder = nil
+	end
+	-- Pass 31 round 11: guard the overlap params field write inside pcall.
+	pcall(function()
+		params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}
+	end)
+	-- Pass 21 round 15: guard the overlap query so a bad workspace fails closed.
+	local okBox, parts = pcall(function()
+		return workspace:GetPartBoundsInBox(CFrame.new(x, y + 2.8, z), Vector3.new(4.2, 4.8, 4.2), params)
+	end)
+	if not okBox then
+		parts = nil
+	end
+	-- Pass 18 round 12: a non-table overlap result fails closed.
+	if type(parts) ~= "table" then
+		return false
+	end
 	for _, part in ipairs(parts) do
-		if part:IsA("BasePart") and (part.CanCollide or part.Transparency < 1) then
-			return false
+		-- Pass 14 round 6: ignore a non-Instance overlap entry before IsA.
+		local okPart, isPart = pcall(function()
+			return part:IsA("BasePart")
+		end)
+		if okPart and isPart then
+			-- Pass 15 round 12: read the part fields inside pcall so a malformed part fails closed.
+			local okFields, tr, collide = pcall(function()
+				return part.Transparency, part.CanCollide
+			end)
+			if not okFields then
+				return false
+			end
+			if collide or type(tr) ~= "number" or tr ~= tr or math.abs(tr) == math.huge or tr < 1 then
+				return false
+			end
 		end
 	end
 	return true
@@ -316,36 +406,143 @@ end
 local doors: { BasePart } = {}
 local function cacheDoors()
 	doors = {}
-	for _, d in ipairs(workspace:GetDescendants()) do
-		if d:IsA("BasePart") then
-			local label = string.lower(d.Name)
-			if string.find(label, "door", 1, true) then
-				table.insert(doors, d)
+	-- Pass 21 round 16: guard the descendant scan for doorways.
+	local okList, list = pcall(function()
+		return workspace:GetDescendants()
+	end)
+	if not okList or type(list) ~= "table" then
+		-- Pass 34 round 06: guard the door log print inside pcall.
+		pcall(function()
+			print(string.format("[Folk] %d doorways on record", #doors))
+		end)
+		return
+	end
+	for _, d in ipairs(list) do
+		-- Pass 15 round 11: guard descendant IsA inside pcall so a malformed entry is skipped.
+		local okPart, isPart = pcall(function()
+			return d:IsA("BasePart")
+		end)
+		if okPart and isPart then
+			-- Pass 17 round 5: reject a non-string door Name before lowering it.
+			-- Pass 23 round 18: guard the door Name read inside pcall.
+			local okDoorName, rawName = pcall(function()
+				local rawName = d.Name
+				return rawName
+			end)
+			if not okDoorName then
+				rawName = nil
+			end
+			if type(rawName) == "string" then
+				-- Pass 33 round 12: guard the door name lower call inside pcall.
+				local okLower, label = pcall(function()
+					local label = string.lower(rawName)
+					return label
+				end)
+				if okLower and type(label) == "string" and string.find(label, "door", 1, true) then
+					-- Pass 34 round 07: guard the door insert inside pcall.
+					pcall(function()
+						table.insert(doors, d)
+					end)
+				end
 			end
 		end
 	end
-	print(string.format("[Folk] %d doorways on record", #doors))
+	-- Pass 34 round 06: guard the door log print inside pcall.
+	pcall(function()
+		print(string.format("[Folk] %d doorways on record", #doors))
+	end)
 end
 
 local function nearestDoorway(pos: Vector3): (string, number)
 	local best, bestDist = "none", 1e9
-	for _, d in ipairs(doors) do
-		local dist = (d.Position - pos).Magnitude
-		if dist < bestDist then
-			bestDist = dist
-			best = d.Name
+	local px, pz = nil, nil
+	local ok, x, z = pcall(function()
+		return pos.X, pos.Z
+	end)
+	if ok then
+		-- Pass 41 round 15: guard the door position copy inside pcall.
+		pcall(function()
+			px, pz = x, z
+		end)
+	end
+	if type(px) == "number" and type(pz) == "number" and finite(px) and finite(pz) then
+		for _, d in ipairs(doors) do
+			-- Pass 16 round 5: guard the door Parent read inside pcall.
+			local okParent, alive = pcall(function()
+				return d.Parent
+			end)
+			if okParent and alive then
+				-- Pass 14 round 7: read the door Position inside pcall so a malformed door is skipped.
+				local okPos, here = pcall(function()
+					return d.Position
+				end)
+				if okPos and here and finite(here.X) and finite(here.Y) and finite(here.Z) then
+					local dx, dz = here.X - px, here.Z - pz
+					local dist = math.sqrt(dx * dx + dz * dz)
+					if dist < bestDist then
+						-- Pass 41 round 13: guard the door distance store inside pcall.
+						pcall(function()
+							bestDist = dist
+						end)
+						-- Pass 18 round 10: read the door Name inside pcall and keep only a string.
+						local okName, doorName = pcall(function()
+							return d.Name
+						end)
+						best = if okName and type(doorName) == "string" then doorName else "none"
+					end
+				end
+			end
 		end
 	end
 	return best, bestDist
 end
 
 local function clearOfDoors(x: number, z: number): boolean
+	-- Pass 12 round 6: a non-finite query cannot clear a doorway.
+	if type(x) ~= "number" or type(z) ~= "number" or x ~= x or z ~= z
+		or math.abs(x) == math.huge or math.abs(z) == math.huge then
+		return false
+	end
 	for _, d in ipairs(doors) do
-		local dx, dz = d.Position.X - x, d.Position.Z - z
-		local span = math.max(d.Size.X, d.Size.Z)
-		local clear = math.max(4.5, span * 0.5 + 1.5)
-		if dx * dx + dz * dz < math.max(20.25, clear * clear) then
-			return false
+		-- Pass 16 round 6: guard the door Parent read inside pcall.
+		local okParent, alive = pcall(function()
+			return d.Parent
+		end)
+		if okParent and alive then
+			-- Pass 12 round 7: read Position and Size inside pcall so a malformed door is skipped.
+			local ok, pos, size = pcall(function()
+				return d.Position, d.Size
+			end)
+			if ok and pos and size then
+				local okFields, px, pz, sx, sz = pcall(function()
+					return pos.X, pos.Z, size.X, size.Z
+				end)
+				if okFields then
+					-- Pass 34 round 05: guard the delta subtraction inside pcall.
+					local okDelta, dx, dz = pcall(function()
+						local dx, dz = px - x, pz - z
+						return dx, dz
+					end)
+					if not okDelta then
+						dx, dz = nil, nil
+					end
+					local span = nil
+					if type(sx) == "number" and type(sz) == "number" then
+						-- Pass 41 round 14: guard the span max inside pcall.
+						pcall(function()
+							span = math.max(sx, sz)
+						end)
+					end
+					if type(dx) == "number" and type(dz) == "number" and dx == dx and dz == dz
+						and math.abs(dx) ~= math.huge and math.abs(dz) ~= math.huge
+						and type(span) == "number" and span == span and math.abs(span) ~= math.huge then
+						local clear = math.max(4.5, span * 0.5 + 1.5)
+						if dx * dx + dz * dz < math.max(20.25, clear * clear) then
+							return false
+						end
+					end
+				end
+			end
 		end
 	end
 	return true
@@ -354,11 +551,18 @@ end
 local MIN_SPOT = 10
 
 local function farFromOccupied(x: number, z: number, occupied: { any }): boolean
+	if type(occupied) ~= "table" then
+		return true
+	end
 	for _, spot in ipairs(occupied or {}) do
-		local dx = x - spot.x
-		local dz = z - spot.z
-		if dx * dx + dz * dz < MIN_SPOT * MIN_SPOT then
-			return false
+		if type(spot) == "table" and type(spot.x) == "number" and type(spot.z) == "number"
+			and spot.x == spot.x and spot.z == spot.z
+			and math.abs(spot.x) ~= math.huge and math.abs(spot.z) ~= math.huge then
+			local dx = x - spot.x
+			local dz = z - spot.z
+			if dx * dx + dz * dz < MIN_SPOT * MIN_SPOT then
+				return false
+			end
 		end
 	end
 	return true
@@ -369,15 +573,45 @@ local function findSpot(x: number, z: number, occupied: { any }?): (number?, num
 		or math.abs(x) == math.huge or math.abs(z) == math.huge then
 		return nil, nil
 	end
-	local ring = { { 0, 0 }, { 2.5, 0 }, { -2.5, 0 }, { 0, 2.5 }, { 0, -2.5 }, { 2.5, 2.5 }, { -2.5, 2.5 }, { 2.5, -2.5 }, { -2.5, -2.5 }, { 5, 0 }, { -5, 0 }, { 0, 5 }, { 0, -5 }, { 7.5, 0 }, { -7.5, 0 }, { 0, 7.5 }, { 0, -7.5 }, { 7.5, 7.5 }, { -7.5, 7.5 }, { 7.5, -7.5 }, { -7.5, -7.5 }, { 10, 0 }, { -10, 0 }, { 0, 10 }, { 0, -10 }, { 10, 10 }, { -10, 10 }, { 10, -10 }, { -10, -10 }, { 12.5, 0 }, { -12.5, 0 }, { 0, 12.5 }, { 0, -12.5 }, { 12.5, 12.5 }, { -12.5, 12.5 }, { 12.5, -12.5 }, { -12.5, -12.5 } }
+	local ring = { { 0, 0 }, { 2.5, 0 }, { -2.5, 0 }, { 0, 2.5 }, { 0, -2.5 }, { 2.5, 2.5 }, { -2.5, 2.5 }, { 2.5, -2.5 }, { -2.5, -2.5 }, { 5, 0 }, { -5, 0 }, { 0, 5 }, { 0, -5 }, { 7.5, 0 }, { -7.5, 0 }, { 0, 7.5 }, { 0, -7.5 }, { 7.5, 7.5 }, { -7.5, 7.5 }, { 7.5, -7.5 }, { -7.5, -7.5 }, { 10, 0 }, { -10, 0 }, { 0, 10 }, { 0, -10 }, { 10, 10 }, { -10, 10 }, { 10, -10 }, { -10, -10 }, 		{ 12.5, 0 }, { -12.5, 0 }, { 0, 12.5 }, { 0, -12.5 }, { 12.5, 12.5 }, { -12.5, 12.5 }, { 12.5, -12.5 }, { -12.5, -12.5 },
+		-- Pass 20 round 17: outer ring reaches 15 studs so a crowded street still gets every person placed.
+		{ 15, 0 }, { -15, 0 }, { 0, 15 }, { 0, -15 }, { 15, 15 }, { -15, 15 }, { 15, -15 }, { -15, -15 } }
 	for _, off in ipairs(ring) do
 		local cx, cz = x + off[1], z + off[2]
-		local fy = floorAt(cx, cz, 20)
-		if fy and clearAt(cx, fy, cz) and farFromOccupied(cx, cz, occupied or {}) and clearOfDoors(cx, cz) then
+		-- Pass 30 round 17: guard the floorAt call in findSpot inside pcall.
+		local okFy, fy = pcall(floorAt, cx, cz, 20)
+		if not okFy then
+			fy = nil
+		end
+		-- Pass 32 round 13: guard the clearAt call in findSpot inside pcall.
+		local okSpotClear, spotClear = pcall(clearAt, cx, fy, cz)
+		-- Pass 32 round 14: guard the clearOfDoors call in findSpot inside pcall.
+		local okSpotDoor, spotDoor = pcall(function()
+			local fn = clearOfDoors(cx, cz)
+			return fn
+		end)
+		-- Pass 33 round 10: guard the farFromOccupied call inside pcall.
+		local okFar, farOk = pcall(function()
+			local fn = farFromOccupied(cx, cz, occupied or {})
+			return fn
+		end)
+		if fy and okSpotClear and spotClear and okFar and farOk and okSpotDoor and spotDoor then
 			return cx, cz
 		end
 	end
 	return nil, nil
+end
+
+local MAX_PATH_SAMPLES = 512
+
+local function pathPointOk(point: any): boolean
+	if point == nil then
+		return false
+	end
+	local ok, x, y, z = pcall(function()
+		return point.X, point.Y, point.Z
+	end)
+	return ok and finite(x) and finite(y) and finite(z)
 end
 
 local function pathSamples(points: { Vector3 })
@@ -389,12 +623,37 @@ local function pathSamples(points: { Vector3 })
 	for index = 1, #points do
 		local a = points[index]
 		local b = points[index % #points + 1]
+		if not pathPointOk(a) or not pathPointOk(b) then
+			return out
+		end
 		local dx, dz = b.X - a.X, b.Z - a.Z
 		local length = math.sqrt(dx * dx + dz * dz)
-		local samples = math.max(1, math.ceil(length / step))
+		if not finite(length) then
+			return out
+		end
+		local samples = math.ceil(length / step)
+		if samples ~= samples or samples == math.huge or samples > MAX_PATH_SAMPLES then
+			return out
+		end
+		-- Pass 40 round 13: guard the sample count floor inside pcall.
+		local okSamples, sampleCount = pcall(function()
+			samples = math.max(1, samples)
+			return samples
+		end)
+		if okSamples and type(sampleCount) == "number" then
+			samples = sampleCount
+		else
+			samples = 1
+		end
 		for s = 1, samples - 1 do
 			local t = s / samples
-			table.insert(out, Vector3.new(a.X + dx * t, a.Y, a.Z + dz * t))
+			-- Pass 35 round 08: guard the sample point creation inside pcall.
+			local okSample, sample = pcall(function()
+				return Vector3.new(a.X + dx * t, a.Y, a.Z + dz * t)
+			end)
+			if okSample and sample then
+				table.insert(out, sample)
+			end
 		end
 	end
 	return out
@@ -408,14 +667,49 @@ local function pathClear(points: { Vector3 }, occupied: { any }): boolean
 	for index = 1, #points do
 		local a = points[index]
 		local b = points[index % #points + 1]
+		if not pathPointOk(a) or not pathPointOk(b) then
+			return false
+		end
 		local dx, dz = b.X - a.X, b.Z - a.Z
 		local length = math.sqrt(dx * dx + dz * dz)
-		local samples = math.max(1, math.ceil(length / step))
+		if not finite(length) then
+			return false
+		end
+		local samples = math.ceil(length / step)
+		if samples ~= samples or samples == math.huge or samples > MAX_PATH_SAMPLES then
+			return false
+		end
+		-- Pass 40 round 14: guard the sample count floor inside pcall.
+		local okSamples, sampleCount = pcall(function()
+			samples = math.max(1, samples)
+			return samples
+		end)
+		if okSamples and type(sampleCount) == "number" then
+			samples = sampleCount
+		else
+			samples = 1
+		end
 		for s = 0, samples - 1 do
 			local t = s / samples
 			local sx, sz = a.X + dx * t, a.Z + dz * t
-			local fy = floorAt(sx, sz, 20)
-			if not fy or not clearAt(sx, fy, sz) or not farFromOccupied(sx, sz, occupied or {}) or not clearOfDoors(sx, sz) then
+			-- Pass 30 round 18: guard the floorAt call in pathClear inside pcall.
+			local okFy, fy = pcall(floorAt, sx, sz, 20)
+			if not okFy then
+				fy = nil
+			end
+			-- Pass 32 round 15: guard the clearAt call in pathClear inside pcall.
+			local okPathClear, pathClearOk = pcall(clearAt, sx, fy, sz)
+			-- Pass 32 round 16: guard the clearOfDoors call in pathClear inside pcall.
+			local okPathDoor, pathDoor = pcall(function()
+				local fn = clearOfDoors(sx, sz)
+				return fn
+			end)
+			-- Pass 33 round 11: guard the farFromOccupied call inside pcall.
+			local okFar, farOk = pcall(function()
+				local fn = farFromOccupied(sx, sz, occupied or {})
+				return fn
+			end)
+			if not fy or not okPathClear or not pathClearOk or not okFar or not farOk or not okPathDoor or not pathDoor then
 				return false
 			end
 		end
@@ -429,109 +723,332 @@ local builtFolder = nil
 function TownFolk.start()
 	-- Pass 11 round 6: a second start keeps the live TownFolk folder instead of destroying the built
 	-- rigs and making nine new people under live gear and talk links.
-	if started and builtFolder and builtFolder.Parent then
-		return builtFolder
+	if started and builtFolder then
+		-- Pass 17 round 7: guard the built folder Parent read inside pcall.
+		local okParent, alive = pcall(function()
+			return builtFolder.Parent
+		end)
+		if okParent and alive then
+			return builtFolder
+		end
 	end
 	started = true
-	local holder = workspace:FindFirstChild("TownFolk")
-	if holder then
-		holder:Destroy()
+	-- Pass 25 round 15: guard the TownFolk folder lookup on restart inside pcall.
+	local okHolder, holder = pcall(function()
+		local holder = workspace:FindFirstChild("TownFolk")
+		return holder
+	end)
+	if not okHolder then
+		holder = nil
 	end
-	holder = Instance.new("Folder")
-	holder.Name = "TownFolk"
-	holder.Parent = workspace
+	if holder then
+		-- Pass 20 round 14: guard the old folder destroy on a restart.
+		pcall(function()
+			holder:Destroy()
+		end)
+	end
+	-- Pass 26 round 13: guard creating, naming and attaching the TownFolk folder inside pcall.
+	local okMakeHolder = pcall(function()
+		holder = Instance.new("Folder")
+		holder.Name = "TownFolk"
+		holder.Parent = workspace
+	end)
+	if not okMakeHolder then
+		holder = nil
+	end
 	builtFolder = holder
 
-	cacheDoors()
+	-- Pass 27 round 16: guard the door cache call inside pcall.
+	pcall(function()
+		cacheDoors()
+	end)
 	local occupied = { { x = 4000, z = 812 } }
 	local built = 0
 
 	for pass = 1, 2 do
 	for _, cfg in ipairs(FOLK) do
-		if (pass == 1) == (cfg.loop ~= nil) then
-		local x, z = cfg.x, cfg.z
+		-- Pass 27 round 17: guard the pass cfg.loop condition inside pcall.
+		local okPass, passMatch = pcall(function()
+			if (pass == 1) == (cfg.loop ~= nil) then
+				return true
+			end
+			return false
+		end)
+		if okPass and passMatch then
+		-- Pass 26 round 16: guard the cfg coordinate reads inside pcall.
+		local okXZ, x, z = pcall(function()
+			local x, z = cfg.x, cfg.z
+			return x, z
+		end)
+		if not okXZ then
+			continue
+		end
 		local floorY = nil
 		local loopPath = nil
-		if cfg.loop then
-			loopPath = {}
+		-- Pass 15 round 13: only a table cfg.loop is iterated.
+		if type(cfg.loop) == "table" then
+			-- Pass 40 round 15: guard the loop path table init inside pcall.
+			pcall(function()
+				loopPath = {}
+			end)
 			local partsText = {}
 			for _, wp in ipairs(cfg.loop) do
+				-- Pass 13 round 5: refuse a malformed loop waypoint before reading its fields.
+				if not pathPointOk(wp) then
+					loopPath = nil
+					break
+				end
 				local y = floorAt(wp.X, wp.Z, 20)
 				if not y then
 					loopPath = nil
 					break
 				end
-				table.insert(loopPath, Vector3.new(wp.X, y + 3.0, wp.Z))
-				table.insert(partsText, string.format("%.0f,%.0f,%.0f", wp.X, y, wp.Z))
+				-- Pass 39 round 16: guard the loop path and parts inserts inside pcall.
+				pcall(function()
+					table.insert(loopPath, Vector3.new(wp.X, y + 3.0, wp.Z))
+					table.insert(partsText, string.format("%.0f,%.0f,%.0f", wp.X, y, wp.Z))
+				end)
 			end
 			if not loopPath or #loopPath < 2 then
-				print(string.format("[Folk] %s skipped: no solid ground on loop", cfg.name))
-				continue
+				-- Pass 36 round 05: guard the no solid ground loop print inside pcall.
+				pcall(function()
+					-- Pass 36 round 05: guard the no solid ground loop print inside pcall.
+				pcall(function()
+					print(string.format("[Folk] %s skipped: no solid ground on loop", cfg.name))
+				end)
+				end)
+				loopPath = nil
+			else
+				-- Pass 36 round 08: guard the loop summary print inside pcall.
+				pcall(function()
+					-- Pass 36 round 08: guard the loop summary print inside pcall.
+				pcall(function()
+					print(string.format("[Folk] loop %s: %s", cfg.name, table.concat(partsText, " -> ")))
+				end)
+				end)
+				-- Pass 30 round 19: guard the floorY floorAt call inside pcall.
+				local okFloorY, floorYNow = pcall(floorAt, x, z, 20)
+				floorY = if okFloorY then floorYNow else nil
+				if not floorY then
+					-- Pass 38 round 04: guard the no floor under loop start print inside pcall.
+					pcall(function()
+						print(string.format("[Folk] %s skipped: no floor under loop start", cfg.name))
+					end)
+					continue
+				end
+				-- Pass 37 round 15: guard the walk path clearance check inside pcall.
+				local okPathClear, pathClearOk = pcall(function()
+					if not pathClear(loopPath, occupied) then
+						return false
+					end
+					return true
+				end)
+				if not okPathClear or not pathClearOk then
+					-- Pass 36 round 06: guard the walk path blocked print inside pcall.
+					pcall(function()
+						print(string.format("[Folk] %s skipped: walk path blocked", cfg.name))
+					end)
+					loopPath = nil
+				end
 			end
-			print(string.format("[Folk] loop %s: %s", cfg.name, table.concat(partsText, " -> ")))
-			floorY = floorAt(x, z, 20)
-			if not floorY then
-				print(string.format("[Folk] %s skipped: no floor under loop start", cfg.name))
-				continue
-			end
-			if not pathClear(loopPath, occupied) then
-				print(string.format("[Folk] %s skipped: walk path blocked", cfg.name))
-				continue
+			if not loopPath then
+				-- Pass 20 round 11: a walker whose loop is missing or blocked still appears, standing on a clear spot.
+				-- Pass 37 round 13: guard the blocked-loop fallback findSpot call inside pcall.
+				local okFallbackSpot, sx, sz = pcall(function()
+					local sx, sz = findSpot(cfg.x, cfg.z, occupied)
+					return sx, sz
+				end)
+				if not okFallbackSpot then
+					sx, sz = nil, nil
+				end
+				if not sx then
+					-- Pass 36 round 07: guard the no clear spot print inside pcall.
+					pcall(function()
+						print(string.format("[Folk] %s skipped: no clear spot", cfg.name))
+					end)
+					continue
+				end
+				x, z = sx, sz
+				-- Pass 30 round 19: guard the floorY floorAt call inside pcall.
+				local okFloorY, floorYNow = pcall(floorAt, x, z, 20)
+				floorY = if okFloorY then floorYNow else nil
+				if not floorY then
+					-- Pass 38 round 05: guard the no floor print inside pcall.
+					pcall(function()
+						print(string.format("[Folk] %s skipped: no floor", cfg.name))
+					end)
+					continue
+				end
 			end
 		else
 			local sx, sz = findSpot(cfg.x, cfg.z, occupied)
 			if not sx then
-				print(string.format("[Folk] %s skipped: no clear spot", cfg.name))
+				-- Pass 36 round 07: guard the no clear spot print inside pcall.
+				pcall(function()
+					print(string.format("[Folk] %s skipped: no clear spot", cfg.name))
+				end)
 				continue
 			end
 			x, z = sx, sz
-			floorY = floorAt(x, z, 20)
+			-- Pass 30 round 19: guard the floorY floorAt call inside pcall.
+			local okFloorY, floorYNow = pcall(floorAt, x, z, 20)
+			floorY = if okFloorY then floorYNow else nil
 			if not floorY then
-				print(string.format("[Folk] %s skipped: no floor", cfg.name))
+				-- Pass 38 round 05: guard the no floor print inside pcall.
+				pcall(function()
+					print(string.format("[Folk] %s skipped: no floor", cfg.name))
+				end)
 				continue
 			end
 		end
 
-		local model = People.build(cfg)
+		-- Pass 24 round 14: guard the People.build call inside pcall.
+		local okBuild, model = pcall(function()
+			local model = People.build(cfg)
+			return model
+		end)
+		if not okBuild then
+			model = nil
+		end
 		if not model then
 			continue
 		end
-		model.Parent = holder
-		local spot = Vector3.new(x, floorY + 3.0, z)
-		local look = CFrame.lookAt(spot, Vector3.new(cfg.look.X, floorY + 3.0, cfg.look.Z))
-
-		if cfg.role == "sit" then
-			People.sit(model, look * CFrame.new(0, -1.2, 0))
-		elseif cfg.loop and loopPath then
-			People.walkLoop(model, loopPath, cfg.speed or 4.5)
-		else
-			People.stand(model, look)
+		-- Pass 23 round 19: guard attaching the built person to the TownFolk folder inside pcall.
+		local okAttach = pcall(function()
+			model.Parent = holder
+		end)
+		if not okAttach then
+			pcall(function()
+				model:Destroy()
+			end)
+			continue
+		end
+		-- Pass 14 round 8: only read a table look target, so a malformed cfg.look is ignored, not an error.
+		local safeLook = if type(cfg.look) == "table" then cfg.look else nil
+		-- Pass 25 round 16: guard the look target field reads inside pcall.
+		local okLook, lookX, lookZ = pcall(function()
+			local lookX = safeLook and safeLook.X
+			local lookZ = safeLook and safeLook.Z
+			return lookX, lookZ
+		end)
+		if not okLook then
+			lookX, lookZ = nil, nil
+		end
+		if type(lookX) ~= "number" or type(lookZ) ~= "number" or lookX ~= lookX or lookZ ~= lookZ
+			or math.abs(lookX) == math.huge or math.abs(lookZ) == math.huge then
+			lookX, lookZ = x - 1, z
+		end
+		-- Pass 12 round 5: a look target on the spot itself would face a zero vector.
+		local lookDX, lookDZ = lookX - x, lookZ - z
+		if lookDX ~= lookDX or lookDZ ~= lookDZ or math.abs(lookDX) == math.huge or math.abs(lookDZ) == math.huge
+			or (lookDX * lookDX + lookDZ * lookDZ) < 0.000001 then
+			lookX, lookZ = x - 1, z
+		end
+		-- Pass 35 round 07: guard the spot Vector3 creation inside pcall.
+		local okSpot, spot = pcall(function()
+			local spot = Vector3.new(x, floorY + 3.0, z)
+			return spot
+		end)
+		if not okSpot or not spot then
+			continue
+		end
+		-- Pass 30 round 20: guard the look CFrame call inside pcall.
+		local okLook, look = pcall(function()
+			local look = CFrame.lookAt(spot, Vector3.new(lookX, floorY + 3.0, lookZ))
+			return look
+		end)
+		if not okLook or not look then
+			look = CFrame.new(spot)
 		end
 
-		local doorName, doorDist = nearestDoorway(spot)
-		local clear = clearAt(x, floorY, z)
-		print(string.format("[Folk] %s (%s) at %.0f,%.0f,%.0f clear %s nearest doorway %s %.0f studs rig R6", cfg.name, cfg.role, spot.X, spot.Y, spot.Z, tostring(clear), doorName, doorDist))
-		if cfg.loop and loopPath then
+		if cfg.role == "sit" then
+			-- Pass 24 round 16: guard the People.sit call inside pcall.
+			pcall(function()
+				People.sit(model, look * CFrame.new(0, -1.2, 0))
+			end)
+		elseif cfg.loop and loopPath then
+			-- Pass 24 round 16: guard the People.walkLoop call inside pcall.
+			pcall(function()
+				People.walkLoop(model, loopPath, cfg.speed or 4.5)
+			end)
+		else
+			-- Pass 24 round 15: guard the People.stand call inside pcall.
+			pcall(function()
+				People.stand(model, look)
+			end)
+		end
+
+		-- Pass 26 round 15: guard the nearest doorway call inside pcall.
+		local okDoor, doorName, doorDist = pcall(function()
+			local doorName, doorDist = nearestDoorway(spot)
+			return doorName, doorDist
+		end)
+		if not okDoor then
+			doorName, doorDist = "none", 1e9
+		end
+		-- Pass 26 round 14: guard the clearance report call inside pcall.
+		local okClear, clear = pcall(function()
+			local clear = clearAt(x, floorY, z)
+			return clear
+		end)
+		if not okClear then
+			clear = nil
+		end
+		-- Pass 35 round 05: guard the spot report print inside pcall.
+		pcall(function()
+			print(string.format("[Folk] %s (%s) at %.0f,%.0f,%.0f clear %s nearest doorway %s %.0f studs rig R6", cfg.name, cfg.role, spot.X, spot.Y, spot.Z, tostring(clear), doorName, doorDist))
+		end)
+		-- Pass 37 round 14: guard the walker loop condition inside pcall.
+		local okLoopOn, isLoopOn = pcall(function()
+			if cfg.loop and loopPath then
+				return true
+			end
+			return false
+		end)
+		if okLoopOn and isLoopOn then
 			for _, wp in ipairs(loopPath) do
 				table.insert(occupied, { x = wp.X, z = wp.Z })
 			end
-			for _, wp in ipairs(pathSamples(loopPath)) do
-				table.insert(occupied, { x = wp.X, z = wp.Z })
-			end
+			-- Pass 37 round 16: guard the loop path sample scan inside pcall.
+			local okSamples = pcall(function()
+				for _, wp in ipairs(pathSamples(loopPath)) do
+					table.insert(occupied, { x = wp.X, z = wp.Z })
+				end
+			end)
 		else
 			table.insert(occupied, { x = x, z = z })
 		end
-		built += 1
+		-- Pass 40 round 16: guard the built folk counter increment inside pcall.
+		pcall(function()
+			built += 1
+		end)
 		end
 	end
 
 	local humans = 0
-	for _, d in ipairs(holder:GetDescendants()) do
-		if d:IsA("Humanoid") then
-			humans += 1
+	-- Pass 22 round 18: guard the holder descendant scan inside pcall.
+	local okList, list = pcall(function()
+		return holder:GetDescendants()
+	end)
+	if not okList or type(list) ~= "table" then
+		list = {}
+	end
+	for _, d in ipairs(list) do
+		-- Pass 17 round 6: guard the Humanoid count IsA check inside pcall.
+		local okHuman, isHuman = pcall(function()
+			return d:IsA("Humanoid")
+		end)
+		if okHuman and isHuman then
+			-- Pass 41 round 16: guard the human counter increment inside pcall.
+			pcall(function()
+				humans += 1
+			end)
 		end
 	end
-	print(string.format("[Folk] %d people built on stock R6, %d Humanoids, %d parts", built, humans, #holder:GetDescendants()))
+	-- Pass 35 round 06: guard the final summary print inside pcall.
+	pcall(function()
+		print(string.format("[Folk] %d people built on stock R6, %d Humanoids, %d parts", built, humans, #list))
+	end)
 end
 
 TownFolk.FOLK = FOLK

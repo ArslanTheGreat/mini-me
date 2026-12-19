@@ -27,6 +27,13 @@ bar.Name = "HealthBar"
 bar.AnchorPoint = Vector2.new(0, 1)
 bar.Position = UDim2.new(0, 16, 1, -92)
 bar.Size = UDim2.fromOffset(250, 42)
+-- Round 16: on a narrow phone the health bar lifts 11 px so the two-row bottom bar fits under it.
+local function liftHealthBar()
+	local width = gui.AbsoluteSize.X
+	bar.Position = UDim2.new(0, 16, 1, if width > 0 and width < 390 then -103 else -92)
+end
+liftHealthBar()
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(liftHealthBar)
 bar.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
 bar.BackgroundTransparency = 0.12
 bar.BorderSizePixel = 0
@@ -94,6 +101,10 @@ body.Parent = heart
 corner(body, 3)
 
 local function healthColor(h: number): Color3
+	-- Pass 46 round 01: a non-number or NaN health must read as the low colour, not error the compare.
+	if type(h) ~= "number" or h ~= h then
+		h = 0
+	end
 	if h > 60 then
 		return Color3.fromRGB(140, 226, 152)
 	elseif h > 30 then
@@ -107,7 +118,8 @@ end
 local lastShown = 100
 local function drawHealth()
 	local h = player:GetAttribute("Mine_Health")
-	if type(h) ~= "number" then h = 100 end
+	-- Pass 21 round 14: a NaN Mine_Health must read as full, not stall the bar on a stale value.
+	if type(h) ~= "number" or h ~= h then h = 100 end
 	h = math.clamp(h, 0, 100)
 	if math.abs(h - lastShown) > 0.01 then
 		lastShown = h
@@ -129,6 +141,10 @@ end
 
 local function screenWidth(): number
 	local camera = workspace.CurrentCamera
+	-- Pass 40 round 2: a non-Instance CurrentCamera must not be read for its viewport size.
+	if camera ~= nil and typeof(camera) ~= "Instance" then
+		camera = nil
+	end
 	local width = camera and camera.ViewportSize.X or 0
 	width = finiteNumber(width, 0)
 	if width <= 0 then
@@ -188,6 +204,10 @@ local hintCameraConn = nil
 
 local function bindHintCamera()
 	local camera = workspace.CurrentCamera
+	-- Pass 40 round 1: a non-Instance CurrentCamera must not be read for its viewport signal.
+	if camera ~= nil and typeof(camera) ~= "Instance" then
+		camera = nil
+	end
 	if camera == hintCamera then
 		return
 	end
@@ -221,13 +241,18 @@ local remotes = ReplicatedStorage:WaitForChild("MineLifeRemotes", 30)
 local function pickTier(): number
 	-- Pass 4 round 20: the equipped pickaxe Tier is the authority; BETA_Pick is only the fallback.
 	local ch = player.Character
+	-- Pass 40 round 4: a non-Instance player.Character must not be walked for tools.
+	if ch ~= nil and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	if ch then
 		for _, child in ipairs(ch:GetChildren()) do
 			if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
 				local key = child:GetAttribute("Tier")
 				if type(key) == "string" and type(PickaxeTiers.byKey) == "function" then
 					local record = PickaxeTiers.byKey(key)
-					if record and type(record.pick) == "number" then
+					-- Pass 27 round 11: a non-finite record pick must not poison the tier clamp.
+					if record and type(record.pick) == "number" and record.pick == record.pick and math.abs(record.pick) ~= math.huge then
 						return math.clamp(math.floor(record.pick), 1, PickaxeTiers.MAX_TIER)
 					end
 				end
@@ -237,6 +262,10 @@ local function pickTier(): number
 	end
 	local p = player:GetAttribute("BETA_Pick")
 	if type(p) ~= "number" then
+		return 1
+	end
+	-- Pass 21 round 15: an infinite or NaN BETA_Pick must read as tier 1.
+	if p ~= p or math.abs(p) == math.huge then
 		return 1
 	end
 	return math.clamp(math.floor(p), 1, PickaxeTiers.MAX_TIER)
@@ -254,6 +283,10 @@ end
 -- Pass 109: the pickaxe is a real Tool now, so the reach and the tier come off the tool itself.
 local function toolOnCharacter(): Instance?
 	local ch = player.Character
+	-- Pass 40 round 5: a non-Instance player.Character must not be walked for tools.
+	if ch ~= nil and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	if not ch then
 		return nil
 	end
@@ -272,7 +305,8 @@ end
 local function reachNow(): number
 	local tool = toolOnCharacter()
 	local r = tool and tool:GetAttribute("Reach")
-	if type(r) == "number" and r > 0 then
+	-- Pass 23 round 19: a NaN or infinite Reach must fall back to 13.
+	if type(r) == "number" and r == r and r > 0 and math.abs(r) ~= math.huge then
 		return r
 	end
 	return 13
@@ -287,14 +321,27 @@ local Seams = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Sea
 
 local function seamAhead(aim: Vector3): (string, string)
 	local ch = player.Character
+	-- Pass 40 round 6: a non-Instance player.Character must not be read for its root.
+	if ch ~= nil and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then
 		return "none", "no root"
 	end
+	-- Pass 24 round 7: a non-BasePart or non-finite root must not feed the seam distance scan.
+	if not root:IsA("BasePart") then
+		return "none", "no root"
+	end
+	local rootPos = (root :: BasePart).Position
+	if rootPos.X ~= rootPos.X or rootPos.Y ~= rootPos.Y or rootPos.Z ~= rootPos.Z
+		or math.abs(rootPos.X) == math.huge or math.abs(rootPos.Y) == math.huge or math.abs(rootPos.Z) == math.huge then
+		return "none", "root position is not finite"
+	end
 	local best, bestD, bestFacing = nil, math.huge, -1
 	for _, entry in ipairs(Seams.all()) do
 		if not entry.spent then
-			local delta = entry.point - root.Position
+			local delta = entry.point - rootPos
 			local d = delta.Magnitude
 			local facing = if d > 0.1 then delta.Unit:Dot(aim) else 1
 			if d < bestD then
@@ -317,9 +364,17 @@ local pattern = PickaxeClip.newPattern()
 local nextSwingAt = 0
 
 local function publishPattern(stage: number, phase: string, buffered: boolean)
+	-- Pass 46 round 02: a non-number, NaN or infinite stage must read as idle 0, not error the compare.
+	if type(stage) ~= "number" or stage ~= stage or math.abs(stage) == math.huge then
+		stage = 0
+	end
 	local row = if stage > 0 then PickaxeClip.strike(stage) else nil
 	local targets = { player }
 	local ch = player.Character
+	-- Pass 42 round 3: a non-Instance character must not be given attributes.
+	if ch ~= nil and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	if ch then
 		table.insert(targets, ch)
 	end
@@ -389,9 +444,27 @@ local startPatternLoop, stopPatternLoop
 
 local function startStrike(stage: number)
 	local ch = player.Character
+	-- Pass 40 round 7: a non-Instance player.Character must not be walked for its Humanoid.
+	if ch ~= nil and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 	-- Pass 8 round 6: a dead/NaN health body or a seated/ragdolled body must not start a swing.
 	if not hum or (type(hum.Health) == "number" and not (hum.Health > 0)) or hum.Sit == true or hum.PlatformStand == true then
+		PickaxeClip.patternReset(pattern)
+		stopPatternLoop()
+		publishPattern(0, "idle", false)
+		return
+	end
+	-- Pass 27 round 15: a non-number Health body must not start a swing.
+	if hum and type(hum.Health) ~= "number" then
+		PickaxeClip.patternReset(pattern)
+		stopPatternLoop()
+		publishPattern(0, "idle", false)
+		return
+	end
+	-- Pass 23 round 20: an infinite Health body must not start a swing.
+	if hum and type(hum.Health) == "number" and math.abs(hum.Health) == math.huge then
 		PickaxeClip.patternReset(pattern)
 		stopPatternLoop()
 		publishPattern(0, "idle", false)
@@ -401,6 +474,10 @@ local function startStrike(stage: number)
 	local row = PickaxeClip.strike(stage)
 	local tier = pickTier()
 	local camera = workspace.CurrentCamera
+	-- Pass 42 round 1: a non-Instance CurrentCamera must not be read for CFrame.
+	if camera ~= nil and typeof(camera) ~= "Instance" then
+		camera = nil
+	end
 	local rawAim = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
 	-- Pass 8 round 8: a NaN or zero camera look vector must fall back to a safe forward aim.
 	local aim = rawAim
@@ -428,12 +505,20 @@ local function startStrike(stage: number)
 		end
 		-- Pass 4 round 13: the contact callback cannot send a blow after death or a character swap.
 		local live = player.Character
+		-- Pass 42 round 4: a non-Instance live character must not be walked at contact.
+		if live ~= nil and typeof(live) ~= "Instance" then
+			live = nil
+		end
 		local liveHum = live and live:FindFirstChildOfClass("Humanoid")
 		if live ~= ch or not liveHum or (type(liveHum.Health) == "number" and liveHum.Health <= 0) then
 			return
 		end
 		-- Pass 9 round 6: NaN health at contact is not a living body either; do not send the blow.
 		if type(liveHum.Health) == "number" and not (liveHum.Health > 0) then
+			return
+		end
+		-- Pass 29 round 17: a non-number or infinite Health at contact must not send the blow.
+		if type(liveHum.Health) ~= "number" or math.abs(liveHum.Health) == math.huge then
 			return
 		end
 		-- Pass 10 round 10: a body that sits or ragdolls mid-swing does not send the contact blow.
@@ -460,13 +545,20 @@ end
 local function swingGap(): number
 	local tool = toolOnCharacter()
 	local fromTool = tool and tool:GetAttribute("Cooldown")
-	if type(fromTool) == "number" and fromTool > 0 then
+	-- Pass 43 round 1: an infinite tool Cooldown must not freeze the swing gap.
+	if type(fromTool) == "number" and fromTool == fromTool and fromTool > 0 and math.abs(fromTool) ~= math.huge then
 		return fromTool
 	end
 	local record = PickaxeTiers.forPick(pickTier())
 	local gap = record and record.gap
-	if type(gap) == "number" and gap > 0 then
+	-- Pass 43 round 2: a NaN or infinite tier gap must not reach the swing cooldown.
+	if type(gap) == "number" and gap == gap and gap > 0 and math.abs(gap) ~= math.huge then
 		return gap
+	end
+	-- Pass 43 round 3: a non-number, NaN or non-positive HIT_INTERVAL must fall back to 0.66.
+	local base = PickaxeTiers.HIT_INTERVAL
+	if type(base) ~= "number" or base ~= base or base <= 0 or math.abs(base) == math.huge then
+		return 0.66
 	end
 	return PickaxeTiers.HIT_INTERVAL or 0.66
 end
@@ -477,9 +569,18 @@ local function swing()
 		return
 	end
 	local ch = player.Character
+	-- Pass 40 round 8: a non-Instance player.Character must not be walked for its Humanoid.
+	if ch ~= nil and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 	-- Pass 8 round 6: dead/NaN health and seated/ragdolled input must do nothing before the pattern advances.
 	if not hum or (type(hum.Health) == "number" and not (hum.Health > 0)) then
+		return
+	end
+	-- Pass 29 round 16: a non-number, NaN or infinite Health must not advance the pattern.
+	local liveHealth = hum.Health
+	if type(liveHealth) ~= "number" or liveHealth ~= liveHealth or math.abs(liveHealth) == math.huge then
 		return
 	end
 	if hum.Sit == true or hum.PlatformStand == true then
@@ -632,6 +733,11 @@ local function popFlash(at, rank)
 	if typeof(rank) ~= "Color3" then
 		return
 	end
+	-- Pass 22 round 16: a NaN or infinite rank channel must not become a NaN flash colour.
+	if rank.R ~= rank.R or rank.G ~= rank.G or rank.B ~= rank.B
+		or math.abs(rank.R) == math.huge or math.abs(rank.G) == math.huge or math.abs(rank.B) == math.huge then
+		return
+	end
 	local made = ensureCorePool()
 	nextCore = nextCore % #made.slots + 1
 	local slot = made.slots[nextCore]
@@ -674,6 +780,10 @@ end
 
 -- Pass 3 round 13: follow a rebuilt MineLifeRemotes folder and rebind Impact, CorePop and Pickup once.
 local function bindMineRemotes(folder)
+	-- Pass 46 round 03: a non-Instance folder must not be bound or read with :IsA.
+	if folder ~= nil and typeof(folder) ~= "Instance" then
+		return
+	end
 	folder = folder or ReplicatedStorage:FindFirstChild("MineLifeRemotes")
 	-- Pass 6 round 8: a same-named child that is not a Folder must not be bound as the remotes folder.
 	if folder and not folder:IsA("Folder") then
@@ -706,6 +816,11 @@ local function bindMineRemotes(folder)
 		table.insert(mineRemoteConnections, pickup.OnClientEvent:Connect(function(rank, tier)
 			-- Pass 4 round 11: a malformed Pickup payload is ignored before the hint reads its colour.
 			if typeof(rank) ~= "Color3" then
+				return
+			end
+			-- Pass 24 round 2: a rank colour with a non-finite channel must not reach the hint.
+			if rank.R ~= rank.R or rank.G ~= rank.G or rank.B ~= rank.B
+				or math.abs(rank.R) == math.huge or math.abs(rank.G) == math.huge or math.abs(rank.B) == math.huge then
 				return
 			end
 			-- Pass 9 round 9: a Pickup without a core tier name is malformed too; do not log nil.
@@ -804,8 +919,20 @@ swingResult.Parent = ReplicatedStorage
 
 local function cameraReport()
 	local cam = workspace.CurrentCamera
+	-- Pass 40 round 3: a non-Instance CurrentCamera must not be read for its camera subject.
+	if cam ~= nil and typeof(cam) ~= "Instance" then
+		cam = nil
+	end
 	local ch = player.Character
+	-- Pass 42 round 2: a non-Instance character must not be read for its root.
+	if ch ~= nil and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
+	-- Pass 25 round 11: a non-BasePart root must not be cast for its Position.
+	if root and not root:IsA("BasePart") then
+		root = nil
+	end
 	local subject = cam and cam.CameraSubject
 	return {
 		cameraType = if cam then tostring(cam.CameraType) else "none",
@@ -853,6 +980,10 @@ end)
 local hooked: { [Instance]: boolean } = setmetatable({}, { __mode = "k" }) :: any
 
 local function hookTool(tool: Instance)
+	-- Pass 40 round 10: a non-Instance tool must not call :IsA.
+	if typeof(tool) ~= "Instance" then
+		return
+	end
 	if not tool:IsA("Tool") or hooked[tool] then
 		return
 	end
@@ -900,6 +1031,10 @@ local charConn = nil
 
 local function watchTools()
 	local ch = player.Character
+	-- Pass 40 round 9: a non-Instance player.Character must not be walked for tools.
+	if ch ~= nil and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	if not ch then
 		return
 	end

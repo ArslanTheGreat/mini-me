@@ -119,6 +119,9 @@ function CardArt.awaitsPicture(g)
 	if g == nil or CardArt.artId(g) ~= 0 then
 		return false
 	end
+	if type(g.id) ~= "string" then
+		return false
+	end
 	-- a straight walk of 22 ids: it keeps the top of this file to the same number of locals it had, because one
 	-- more local there pushed the main chunk over Luau's limit and turned `frame` into a global read.
 	for _, id in ipairs(CardArt.PENDING) do
@@ -132,8 +135,8 @@ end
 -- ---------------------------------------------------------------- the numbers, from the spec
 -- Every number below is a row in docs/CARD-UI-SPEC.md at 320 px wide. The card is drawn at this size and a
 -- UIScale fills whatever slot it is given, so the grid, the party edge and the reveal share one design.
-CardArt.W = 96
-CardArt.H = 140
+CardArt.W = 132
+CardArt.H = 200
 CardArt.PAD = 6
 CardArt.RADIUS = 8
 CardArt.FRAME_W = 2
@@ -187,6 +190,14 @@ CardArt.STAT = { x = 10, y = 121, w = 76, h = 13 }
 CardArt.TEXT_RULE = { x = 10, y = 120, w = 76, h = 1 }
 -- pass 232: a 1 px frame foot under the text box closes the bottom of the frame
 CardArt.FRAME_FOOT = { x = 6, y = 135, w = 84, h = 1 }
+-- pass 39: the redesigned face is wider and taller. The top half is a clear portrait that fills the
+-- inner width edge to edge; the bottom half holds her name and all of her data.
+-- pass 41: the card is a vertical portrait, 132 x 200. The HERO portrait owns the larger top
+-- portion at 128 x 112, and the DATA window at 128 x 84 holds her name and data with room so
+-- nothing is clipped.
+CardArt.HERO = { x = 2, y = 2, w = 128, h = 112 }
+CardArt.DATA = { x = 2, y = 114, w = 128, h = 84 }
+CardArt.HERO_NAME = { x = 10, y = 3, w = 84, h = 32 }
 
 local INK = Color3.fromRGB(18, 16, 14) -- #12100E, the card background
 local FRAME = Color3.fromRGB(54, 47, 40) -- #362F28, the stone frame plate
@@ -216,8 +227,9 @@ for key, row in pairs(RANK) do
 	CardArt.rarityInk[key] = row.colour
 end
 
--- Pass 231: how many 96 x 140 cards fit in a panel width with gap px between them. Two at a 320 px
--- phone width (290 px grid), 3 at 360, 4 at 480, 5 at 568; unknown or bad width falls back to 2.
+-- pass 41: the collection grid grows the cards on wide screens instead of leaving empty
+-- space. Columns aim for a 170 px card (2 on a phone, 3 at 720, 5 at 1024, 7 at 1280,
+-- 8 at 1920), never more than 8; unknown or bad width falls back to 2.
 function CardArt.columns(width, gap)
 	if type(gap) ~= "string" and type(gap) ~= "number" then
 		gap = 6
@@ -240,14 +252,11 @@ function CardArt.columns(width, gap)
 	if fit < 2 then
 		return 2
 	end
-	if w < 360 then
-		return 2
-	elseif w < 480 then
-		return 3
-	elseif w < 568 then
-		return 4
+	local cols = math.floor((w + g) / (170 + g))
+	if cols < 2 then
+		cols = 2
 	end
-	return math.min(5, fit)
+	return math.min(8, cols)
 end
 
 local function frame(parent, name, pos, size, colour)
@@ -378,10 +387,66 @@ local function portrait(parent, g)
 	return head
 end
 
+-- pass 39: the big top-half portrait. Same girl, same colours and parts, drawn to fill the hero window.
+local function heroPortrait(parent, g)
+	local stage = frame(parent, "Hero stage", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), clothOf(g))
+	stage.BackgroundTransparency = 1
+	stage.ClipsDescendants = true
+	local head = frame(stage, "Hero head", UDim2.fromScale(0.17, 0.08), UDim2.fromScale(0.66, 0.86), clothOf(g))
+	head.BackgroundTransparency = 0
+	head.ClipsDescendants = true
+	local shade = Instance.new("UIGradient")
+	shade.Color = ColorSequence.new(Color3.fromRGB(24, 20, 26), clothOf(g))
+	shade.Rotation = 90
+	shade.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.55), NumberSequenceKeypoint.new(1, 0.02) })
+	shade.Parent = head
+
+	frame(head, "Hero shoulders", UDim2.fromScale(0.14, 0.76), UDim2.fromScale(0.72, 0.3), clothOf(g))
+	frame(head, "Hero collar", UDim2.fromScale(0.26, 0.71), UDim2.fromScale(0.48, 0.08), trimOf(g))
+
+	local style = g.style or "bob"
+	local back = frame(head, "Hero hair back", UDim2.fromScale(0.18, 0.1), UDim2.fromScale(0.64, 0.64), g.hairColour or g.hair)
+	back.BackgroundTransparency = 0
+	if style == "long" or style == "braid" then
+		back.Size = UDim2.fromScale(0.56, 0.74)
+		back.Position = UDim2.fromScale(0.22, 0.12)
+		if style == "braid" then
+			frame(head, "Hero braid", UDim2.fromScale(0.72, 0.5), UDim2.fromScale(0.1, 0.42), g.hairColour or g.hair)
+		end
+	end
+	local face = frame(head, "Hero face", UDim2.fromScale(0.26, 0.24), UDim2.fromScale(0.48, 0.48), g.skinColour or g.skin)
+	local faceCorner = Instance.new("UICorner")
+	faceCorner.CornerRadius = UDim.new(0.5, 0)
+	faceCorner.Parent = face
+	local fringe = frame(head, "Hero hair fringe", UDim2.fromScale(0.2, 0.16), UDim2.fromScale(0.6, 0.16), g.hairColour or g.hair)
+	fringe.Rotation = -3
+	if style == "short" then
+		fringe.Size = UDim2.fromScale(0.46, 0.12)
+	elseif style == "tied" then
+		frame(head, "Hero hair tie", UDim2.fromScale(0.74, 0.26), UDim2.fromScale(0.1, 0.1), trimOf(g))
+	elseif style == "bob" then
+		frame(head, "Hero hair side", UDim2.fromScale(0.2, 0.28), UDim2.fromScale(0.1, 0.34), g.hairColour or g.hair)
+		frame(head, "Hero hair side", UDim2.fromScale(0.7, 0.28), UDim2.fromScale(0.1, 0.34), g.hairColour or g.hair)
+	end
+	local eyeY = 0.47
+	for _, x in ipairs({ 0.38, 0.62 }) do
+		local eye = frame(head, "Hero eye", UDim2.fromScale(x, eyeY), UDim2.fromScale(0.045, 0.055), g.eyeColour or Color3.fromRGB(34, 28, 30))
+		eye.AnchorPoint = Vector2.new(0.5, 0.5)
+		local brow = frame(head, "Hero brow", UDim2.fromScale(x, eyeY - 0.06), UDim2.fromScale(0.055, 0.014), g.hairColour or g.hair)
+		brow.AnchorPoint = Vector2.new(0.5, 0.5)
+	end
+	local mouth = frame(head, "Hero mouth", UDim2.fromScale(0.5, 0.58), UDim2.fromScale(0.09, 0.02), Color3.fromRGB(120, 74, 70))
+	mouth.AnchorPoint = Vector2.new(0.5, 0.5)
+	return head
+end
+
 -- "Steady Hand: the first cut of the day is clean." splits into the name and the plain line.
 local function abilityParts(g)
 	local raw = type(g.ability) == "string" and g.ability or ""
 	local full = string.gsub(raw, "%c+", " ")
+	if raw ~= "" and string.find(full, "%S") == nil then
+		full = "?"
+	end
 	local head, rest = string.match(full, "^([^:]+):%s*(.+)$")
 	if head and rest and string.find(head, "%S") then
 		return head, rest
@@ -468,6 +533,10 @@ local getNameSize = nil
 getNameSize = function(name: string): number
 	-- pass 231: measure inside pcall so a TextService error never breaks a card; control characters
 	-- are turned into spaces first, and an empty name falls back to the smallest size
+	-- pass 26: a non-string name falls to the smallest size without measuring its text
+	if type(name) ~= "string" then
+		return CardArt.NAME_MIN
+	end
 	local safe = string.gsub(tostring(name or ""), "%c+", " ")
 	if safe == "" then
 		return CardArt.NAME_MIN
@@ -499,8 +568,54 @@ end
 
 CardArt.nameSize = getNameSize
 
+-- pass 41: the hero name row is 84 x 32 inside the data window, not the old 76 x 32 hidden title
+-- bar, so the measured name size fits the row it is drawn in and wraps without clipping.
+local getHeroNameSize = nil
+getHeroNameSize = function(name: string): number
+	if type(name) ~= "string" then
+		return CardArt.NAME_MIN
+	end
+	local safe = string.gsub(tostring(name or ""), "%c+", " ")
+	if safe == "" then
+		return CardArt.NAME_MIN
+	end
+	if string.find(safe, "%S") == nil then
+		return CardArt.NAME_MIN
+	end
+	local ok, size = pcall(function()
+		local TextService = game:GetService("TextService")
+		for _, candidate in ipairs(CardArt.NAME_SIZES) do
+			local bounds = TextService:GetTextSize(safe, candidate, Enum.Font.BuilderSansBold,
+				Vector2.new(CardArt.HERO_NAME.w, 1000))
+			local widest = 0
+			for word in string.gmatch(safe, "%S+") do
+				local one = TextService:GetTextSize(word, candidate, Enum.Font.BuilderSansBold, Vector2.new(1000, 1000))
+				widest = math.max(widest, one.X)
+			end
+			if bounds.X <= CardArt.HERO_NAME.w + 0.5 and bounds.Y <= CardArt.HERO_NAME.h + 0.5 and widest <= CardArt.HERO_NAME.w + 0.5 then
+				return candidate
+			end
+		end
+		return CardArt.NAME_MIN
+	end)
+	if ok and type(size) == "number" and size >= CardArt.NAME_MIN and size <= CardArt.NAME_SIZE then
+		return size
+	end
+	return CardArt.NAME_MIN
+end
+
+CardArt.heroNameSize = getHeroNameSize
+
 -- pass 232: keep the stat line whole on a narrow card; use the short bond form when the full line will not fit
 local function statText(level: number, bondPercent: number): string
+	if type(level) ~= "number" or level ~= level or level == math.huge or level == -math.huge then
+		level = 0
+	end
+	level = math.max(0, math.min(999, math.floor(level)))
+	if type(bondPercent) ~= "number" or bondPercent ~= bondPercent or bondPercent == math.huge or bondPercent == -math.huge then
+		bondPercent = 0
+	end
+	bondPercent = math.max(0, math.min(100, math.floor(bondPercent)))
 	local full = string.format("LV %d - BOND %d%%", level, bondPercent)
 	local ok, bounds = pcall(function()
 		local TextService = game:GetService("TextService")
@@ -626,6 +741,18 @@ function CardArt.draw(parent, g, opts)
 	if type(g.name) == "string" and string.match(displayName, "%S") == nil then
 		displayName = "?"
 	end
+	if string.find(displayName, "%S") == nil and (type(g.id) == "string" or (type(g.id) == "number" and g.id == g.id and g.id ~= math.huge and g.id ~= -math.huge)) then
+		displayName = string.gsub(tostring(g.id), "%c+", " ")
+	end
+	if string.find(displayName, "%S") == nil then
+		displayName = "?"
+	end
+	if string.find(displayName, "%c") then
+		displayName = string.gsub(tostring(displayName), "%c+", " ")
+		if string.find(displayName, "%S") == nil then
+			displayName = "?"
+		end
+	end
 	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	zoneName = string.gsub(zoneName, "%c+", " ")
 	if not string.find(zoneName, "%S") then
@@ -732,16 +859,100 @@ function CardArt.draw(parent, g, opts)
 	local titleRule = frame(root, "Title rule", UDim2.fromOffset(CardArt.TITLE_RULE.x, CardArt.TITLE_RULE.y),
 		UDim2.fromOffset(CardArt.TITLE_RULE.w, CardArt.TITLE_RULE.h), FRAME_RIM)
 	titleRule.ZIndex = 2
+	local titleRuleCapLeft = frame(root, "Title rule cap left", UDim2.fromOffset(5, 36), UDim2.fromOffset(1, 3), FRAME_RIM)
+	titleRuleCapLeft.BackgroundTransparency = 0.5
+	titleRuleCapLeft.ZIndex = 4
+	local titleRuleCapRight = frame(root, "Title rule cap right", UDim2.fromOffset(90, 36), UDim2.fromOffset(1, 3), FRAME_RIM)
+	titleRuleCapRight.BackgroundTransparency = 0.5
+	titleRuleCapRight.ZIndex = 4
 	local titleBase = frame(root, "Title base", UDim2.fromOffset(6, 38), UDim2.fromOffset(84, 1), FRAME_INK)
 	titleBase.BackgroundTransparency = 0.55
 	titleBase.ZIndex = 2
+	local titleBaseCapLeft = frame(root, "Title base cap left", UDim2.fromOffset(5, 37), UDim2.fromOffset(1, 4), FRAME_RIM)
+	titleBaseCapLeft.BackgroundTransparency = 0.55
+	titleBaseCapLeft.ZIndex = 4
+	local titleBaseCapRight = frame(root, "Title base cap right", UDim2.fromOffset(90, 37), UDim2.fromOffset(1, 4), FRAME_RIM)
+	titleBaseCapRight.BackgroundTransparency = 0.55
+	titleBaseCapRight.ZIndex = 4
 	local titleEnd = frame(root, "Title end", UDim2.fromOffset(89, 7), UDim2.fromOffset(1, 30), FRAME_INK)
 	titleEnd.BackgroundTransparency = 0.5
 	titleEnd.ZIndex = 2
 	local titleStart = frame(root, "Title start", UDim2.fromOffset(6, 7), UDim2.fromOffset(1, 30), FRAME_RIM)
 	titleStart.BackgroundTransparency = 0.6
 	titleStart.ZIndex = 2
+	local titleCap = frame(root, "Title cap", UDim2.fromOffset(10, 7), UDim2.fromOffset(1, 29), FRAME_RIM)
+	titleCap.BackgroundTransparency = 0.6
+	titleCap.ZIndex = 2
+	local titleLip = frame(root, "Title lip", UDim2.fromOffset(8, 7), UDim2.fromOffset(80, 1), Color3.fromRGB(186, 176, 158))
+	titleLip.BackgroundTransparency = 0.45
+	titleLip.ZIndex = 2
+	local titleLipCapLeft = frame(root, "Title lip cap left", UDim2.fromOffset(7, 6), UDim2.fromOffset(1, 3), FRAME_RIM)
+	titleLipCapLeft.BackgroundTransparency = 0.5
+	titleLipCapLeft.ZIndex = 4
+	local titleLipCapRight = frame(root, "Title lip cap right", UDim2.fromOffset(88, 6), UDim2.fromOffset(1, 3), FRAME_RIM)
+	titleLipCapRight.BackgroundTransparency = 0.5
+	titleLipCapRight.ZIndex = 4
+	local titleAccent = frame(root, "Title accent", UDim2.fromOffset(10, 34), UDim2.fromOffset(76, 2), rank.colour)
+	titleAccent.BackgroundTransparency = 0.5
+	titleAccent.ZIndex = 2
+	local titleAccentCapLeft = frame(root, "Title accent cap left", UDim2.fromOffset(9, 33), UDim2.fromOffset(1, 4), FRAME_RIM)
+	titleAccentCapLeft.BackgroundTransparency = 0.5
+	titleAccentCapLeft.ZIndex = 4
+	local titleAccentCapRight = frame(root, "Title accent cap right", UDim2.fromOffset(86, 33), UDim2.fromOffset(1, 4), FRAME_RIM)
+	titleAccentCapRight.BackgroundTransparency = 0.5
+	titleAccentCapRight.ZIndex = 4
+	local namePlate = frame(root, "Name plate", UDim2.fromOffset(8, 9), UDim2.fromOffset(80, 27), INK)
+	namePlate.BackgroundTransparency = 0.3
+	namePlate.ZIndex = 2
+	local namePlateTop = frame(root, "Name plate top", UDim2.fromOffset(10, 10), UDim2.fromOffset(76, 1), Color3.fromRGB(186, 176, 158))
+	namePlateTop.BackgroundTransparency = 0.65
+	namePlateTop.ZIndex = 4
+	local nameInkPlate = frame(root, "Name ink plate", UDim2.fromOffset(10, 11), UDim2.fromOffset(76, 23), INK)
+	nameInkPlate.BackgroundTransparency = 0.35
+	nameInkPlate.ZIndex = 2
+	local namePlateBase = frame(root, "Name plate base", UDim2.fromOffset(10, 34), UDim2.fromOffset(76, 1), FRAME_INK)
+	namePlateBase.BackgroundTransparency = 0.5
+	namePlateBase.ZIndex = 4
+	local namePlateLeft = frame(root, "Name plate left", UDim2.fromOffset(10, 12), UDim2.fromOffset(1, 21), FRAME_RIM)
+	namePlateLeft.BackgroundTransparency = 0.65
+	namePlateLeft.ZIndex = 4
+	local namePlateRight = frame(root, "Name plate right", UDim2.fromOffset(85, 12), UDim2.fromOffset(1, 21), FRAME_RIM)
+	namePlateRight.BackgroundTransparency = 0.65
+	namePlateRight.ZIndex = 4
+	local namePlateCornerLeft = frame(root, "Name plate corner left", UDim2.fromOffset(10, 11), UDim2.fromOffset(1, 1), FRAME_RIM)
+	namePlateCornerLeft.BackgroundTransparency = 0.65
+	namePlateCornerLeft.ZIndex = 4
 
+	local namePlateCornerRight = frame(root, "Name plate corner right", UDim2.fromOffset(85, 11), UDim2.fromOffset(1, 1), FRAME_RIM)
+	namePlateCornerRight.BackgroundTransparency = 0.65
+	namePlateCornerRight.ZIndex = 4
+	local namePlateBaseCornerLeft = frame(root, "Name plate base corner left", UDim2.fromOffset(10, 33), UDim2.fromOffset(1, 1), FRAME_RIM)
+	namePlateBaseCornerLeft.BackgroundTransparency = 0.65
+	namePlateBaseCornerLeft.ZIndex = 4
+	local namePlateBaseCornerRight = frame(root, "Name plate base corner right", UDim2.fromOffset(85, 33), UDim2.fromOffset(1, 1), FRAME_RIM)
+	namePlateBaseCornerRight.BackgroundTransparency = 0.65
+	namePlateBaseCornerRight.ZIndex = 4
+	local titleEdge = frame(root, "Title edge", UDim2.fromOffset(7, 9), UDim2.fromOffset(3, 26), Color3.fromRGB(186, 176, 158))
+	titleEdge.BackgroundTransparency = 0.25
+	titleEdge.ZIndex = 3
+	local titleEdgeCapTop = frame(root, "Title edge cap top", UDim2.fromOffset(6, 8), UDim2.fromOffset(5, 1), FRAME_RIM)
+	titleEdgeCapTop.BackgroundTransparency = 0.4
+	titleEdgeCapTop.ZIndex = 4
+	local titleEdgeCapBottom = frame(root, "Title edge cap bottom", UDim2.fromOffset(6, 35), UDim2.fromOffset(5, 1), FRAME_RIM)
+	titleEdgeCapBottom.BackgroundTransparency = 0.4
+	titleEdgeCapBottom.ZIndex = 4
+	local nameBar = frame(root, "Name bar", UDim2.fromOffset(8, 33), UDim2.fromOffset(80, 3), rank.colour)
+	nameBar.BackgroundTransparency = 0.4
+	nameBar.ZIndex = 3
+	local nameBarEndLeft = frame(root, "Name bar end left", UDim2.fromOffset(7, 32), UDim2.fromOffset(1, 5), FRAME_RIM)
+	nameBarEndLeft.BackgroundTransparency = 0.5
+	nameBarEndLeft.ZIndex = 4
+	local nameBarEndRight = frame(root, "Name bar end right", UDim2.fromOffset(88, 32), UDim2.fromOffset(1, 5), FRAME_RIM)
+	nameBarEndRight.BackgroundTransparency = 0.5
+	nameBarEndRight.ZIndex = 4
+	local titleFoot = frame(root, "Title foot", UDim2.fromOffset(6, 37), UDim2.fromOffset(84, 2), Color3.fromRGB(186, 176, 158))
+	titleFoot.BackgroundTransparency = 0.35
+	titleFoot.ZIndex = 3
 	-- 2. the art window: 60 x 56 at 6, 6. Her drawn head is always built, and a picture is laid over it, so a
 	-- picture that fails to load leaves her face instead of an empty window.
 	local art = frame(root, "Art", UDim2.fromOffset(CardArt.PICTURE.x, CardArt.PICTURE.y),
@@ -777,6 +988,30 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.ART_INSET.w, CardArt.ART_INSET.h), FRAME_INK)
 	artInset.BackgroundTransparency = 1
 	artInset.ZIndex = 3
+	local artInsetLeft = frame(art, "Art inset left", UDim2.fromOffset(3, 3), UDim2.fromOffset(1, 44), FRAME_RIM)
+	artInsetLeft.BackgroundTransparency = 0.6
+	artInsetLeft.ZIndex = 4
+	local artInsetRight = frame(art, "Art inset right", UDim2.fromOffset(80, 3), UDim2.fromOffset(1, 44), FRAME_RIM)
+	artInsetRight.BackgroundTransparency = 0.65
+	artInsetRight.ZIndex = 4
+	local artInsetTop = frame(art, "Art inset top", UDim2.fromOffset(3, 3), UDim2.fromOffset(78, 1), FRAME_RIM)
+	artInsetTop.BackgroundTransparency = 0.65
+	artInsetTop.ZIndex = 4
+	local artInsetBottom = frame(art, "Art inset bottom", UDim2.fromOffset(3, 46), UDim2.fromOffset(78, 1), FRAME_RIM)
+	artInsetBottom.BackgroundTransparency = 0.65
+	artInsetBottom.ZIndex = 4
+	local artInnerCornerTopLeft = frame(art, "Art inner corner top left", UDim2.fromOffset(3, 3), UDim2.fromOffset(2, 2), FRAME_RIM)
+	artInnerCornerTopLeft.BackgroundTransparency = 0.6
+	artInnerCornerTopLeft.ZIndex = 4
+	local artInnerCornerTopRight = frame(art, "Art inner corner top right", UDim2.fromOffset(79, 3), UDim2.fromOffset(2, 2), FRAME_RIM)
+	artInnerCornerTopRight.BackgroundTransparency = 0.6
+	artInnerCornerTopRight.ZIndex = 4
+	local artInnerCornerBottomLeft = frame(art, "Art inner corner bottom left", UDim2.fromOffset(3, 46), UDim2.fromOffset(2, 2), FRAME_RIM)
+	artInnerCornerBottomLeft.BackgroundTransparency = 0.6
+	artInnerCornerBottomLeft.ZIndex = 4
+	local artInnerCornerBottomRight = frame(art, "Art inner corner bottom right", UDim2.fromOffset(79, 46), UDim2.fromOffset(2, 2), FRAME_RIM)
+	artInnerCornerBottomRight.BackgroundTransparency = 0.6
+	artInnerCornerBottomRight.ZIndex = 4
 	local artInsetLine = Instance.new("UIStroke")
 	artInsetLine.Name = "Art inset line"
 	artInsetLine.Color = FRAME_RIM
@@ -787,13 +1022,64 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.ART_FLOOR.w, CardArt.ART_FLOOR.h), FRAME_INK)
 	artFloor.BackgroundTransparency = 0.35
 	artFloor.ZIndex = 3
+	local artFloorEndLeft = frame(root, "Art floor end left", UDim2.fromOffset(5, 87), UDim2.fromOffset(1, 4), FRAME_RIM)
+	artFloorEndLeft.BackgroundTransparency = 0.55
+	artFloorEndLeft.ZIndex = 4
+	local artFloorEndRight = frame(root, "Art floor end right", UDim2.fromOffset(90, 87), UDim2.fromOffset(1, 4), FRAME_RIM)
+	artFloorEndRight.BackgroundTransparency = 0.55
+	artFloorEndRight.ZIndex = 4
 	local artTop = frame(root, "Art top", UDim2.fromOffset(CardArt.PICTURE.x, CardArt.PICTURE.y),
 		UDim2.fromOffset(CardArt.PICTURE.w, 1), FRAME_RIM)
 	artTop.BackgroundTransparency = 0.55
 	artTop.ZIndex = 3
+	local artTopCapLeft = frame(root, "Art top cap left", UDim2.fromOffset(5, 39), UDim2.fromOffset(1, 3), FRAME_RIM)
+	artTopCapLeft.BackgroundTransparency = 0.55
+	artTopCapLeft.ZIndex = 4
+	local artTopCapRight = frame(root, "Art top cap right", UDim2.fromOffset(90, 39), UDim2.fromOffset(1, 3), FRAME_RIM)
+	artTopCapRight.BackgroundTransparency = 0.55
+	artTopCapRight.ZIndex = 4
 	local artBase = frame(root, "Art base", UDim2.fromOffset(6, 89), UDim2.fromOffset(84, 1), FRAME_INK)
 	artBase.BackgroundTransparency = 0.55
 	artBase.ZIndex = 3
+	local artBaseCapLeft = frame(root, "Art base cap left", UDim2.fromOffset(5, 88), UDim2.fromOffset(1, 3), FRAME_RIM)
+	artBaseCapLeft.BackgroundTransparency = 0.55
+	artBaseCapLeft.ZIndex = 4
+	local artBaseCapRight = frame(root, "Art base cap right", UDim2.fromOffset(90, 88), UDim2.fromOffset(1, 3), FRAME_RIM)
+	artBaseCapRight.BackgroundTransparency = 0.55
+	artBaseCapRight.ZIndex = 4
+	local artRankLine = frame(root, "Art rank line", UDim2.fromOffset(6, 88), UDim2.fromOffset(84, 1), rank.colour)
+	artRankLine.BackgroundTransparency = 0.5
+	artRankLine.ZIndex = 4
+	local artRankLineCapLeft = frame(root, "Art rank line cap left", UDim2.fromOffset(5, 87), UDim2.fromOffset(1, 3), FRAME_RIM)
+	artRankLineCapLeft.BackgroundTransparency = 0.5
+	artRankLineCapLeft.ZIndex = 5
+	local artRankLineCapRight = frame(root, "Art rank line cap right", UDim2.fromOffset(90, 87), UDim2.fromOffset(1, 3), FRAME_RIM)
+	artRankLineCapRight.BackgroundTransparency = 0.5
+	artRankLineCapRight.ZIndex = 5
+	local artHeader = frame(root, "Art header", UDim2.fromOffset(6, 40), UDim2.fromOffset(84, 4), INK)
+	artHeader.BackgroundTransparency = 0.5
+	artHeader.ZIndex = 4
+	local artHeaderEndLeft = frame(root, "Art header end left", UDim2.fromOffset(5, 39), UDim2.fromOffset(1, 6), FRAME_RIM)
+	artHeaderEndLeft.BackgroundTransparency = 0.5
+	artHeaderEndLeft.ZIndex = 5
+	local artHeaderEndRight = frame(root, "Art header end right", UDim2.fromOffset(90, 39), UDim2.fromOffset(1, 6), FRAME_RIM)
+	artHeaderEndRight.BackgroundTransparency = 0.5
+	artHeaderEndRight.ZIndex = 5
+	local artFootBand = frame(root, "Art foot band", UDim2.fromOffset(6, 85), UDim2.fromOffset(84, 4), INK)
+	artFootBand.BackgroundTransparency = 0.45
+	artFootBand.ZIndex = 4
+	local artFootBandEndLeft = frame(root, "Art foot band end left", UDim2.fromOffset(5, 84), UDim2.fromOffset(1, 6), FRAME_RIM)
+	artFootBandEndLeft.BackgroundTransparency = 0.5
+	artFootBandEndLeft.ZIndex = 5
+	local artFootBandEndRight = frame(root, "Art foot band end right", UDim2.fromOffset(90, 84), UDim2.fromOffset(1, 6), FRAME_RIM)
+	artFootBandEndRight.BackgroundTransparency = 0.5
+	artFootBandEndRight.ZIndex = 5
+	local tokenBacking = frame(root, "Token backing", UDim2.fromOffset(74, 35), UDim2.fromOffset(18, 18), INK)
+	tokenBacking.BackgroundTransparency = 0.2
+	tokenBacking.ZIndex = 2
+	local tokenBackingCorner = Instance.new("UICorner")
+	tokenBackingCorner.CornerRadius = UDim.new(1, 0)
+	tokenBackingCorner.Parent = tokenBacking
 
 	-- pass 11: four static picture-frame corner brackets inside the art window, like a TCG art border
 	for _, bracket in ipairs({
@@ -806,6 +1092,17 @@ function CardArt.draw(parent, g, opts)
 			UDim2.fromOffset(bracket[3], bracket[4]), FRAME_RIM)
 		cornerMark.BackgroundTransparency = 0.35
 		cornerMark.ZIndex = 4
+	end
+	for _, bracket in ipairs({
+		{ 11, 45, 8, 2 }, { 11, 45, 2, 8 },
+		{ 77, 45, 8, 2 }, { 85, 45, 2, 8 },
+		{ 11, 83, 8, 2 }, { 11, 77, 2, 8 },
+		{ 77, 83, 8, 2 }, { 85, 77, 2, 8 },
+	}) do
+		local artBracket = frame(root, "Art bracket", UDim2.fromOffset(bracket[1], bracket[2]),
+			UDim2.fromOffset(bracket[3], bracket[4]), Color3.fromRGB(186, 176, 158))
+		artBracket.BackgroundTransparency = 0.45
+		artBracket.ZIndex = 4
 	end
 
 	-- 2b. the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
@@ -829,6 +1126,54 @@ function CardArt.draw(parent, g, opts)
 	local rarityEnd = frame(root, "Rarity end", UDim2.fromOffset(89, 92), UDim2.fromOffset(1, 12), FRAME_INK)
 	rarityEnd.BackgroundTransparency = 0.5
 	rarityEnd.ZIndex = 4
+	local rarityTopRail = frame(root, "Rarity top rail", UDim2.fromOffset(7, 92), UDim2.fromOffset(82, 1), Color3.fromRGB(186, 176, 158))
+	rarityTopRail.BackgroundTransparency = 0.55
+	rarityTopRail.ZIndex = 4
+	local rarityBaseRail = frame(root, "Rarity base rail", UDim2.fromOffset(7, 103), UDim2.fromOffset(82, 1), Color3.fromRGB(186, 176, 158))
+	rarityBaseRail.BackgroundTransparency = 0.45
+	rarityBaseRail.ZIndex = 5
+	local tierPlate = frame(root, "Tier plate", UDim2.fromOffset(10, 92), UDim2.fromOffset(58, 12), INK)
+	tierPlate.BackgroundTransparency = 0.35
+	tierPlate.ZIndex = 4
+	local tierInkPlate = frame(root, "Tier ink plate", UDim2.fromOffset(11, 93), UDim2.fromOffset(56, 10), INK)
+	tierInkPlate.BackgroundTransparency = 0.3
+	tierInkPlate.ZIndex = 5
+	local tierInkPlateRailLeft = frame(tierInkPlate, "Tier ink plate rail left", UDim2.fromScale(0.02, 0.15), UDim2.fromScale(0.02, 0.70), FRAME_RIM)
+	tierInkPlateRailLeft.BackgroundTransparency = 0.65
+	tierInkPlateRailLeft.ZIndex = 6
+	local tierInkPlateRailRight = frame(tierInkPlate, "Tier ink plate rail right", UDim2.fromScale(0.96, 0.15), UDim2.fromScale(0.02, 0.70), FRAME_RIM)
+	tierInkPlateRailRight.BackgroundTransparency = 0.65
+	tierInkPlateRailRight.ZIndex = 6
+	local tierInkPlateRailCapTopLeft = frame(tierInkPlate, "Tier ink plate rail cap top left", UDim2.fromScale(0.02, 0.11), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	tierInkPlateRailCapTopLeft.BackgroundTransparency = 0.65
+	tierInkPlateRailCapTopLeft.ZIndex = 6
+	local tierInkPlateRailCapTopRight = frame(tierInkPlate, "Tier ink plate rail cap top right", UDim2.fromScale(0.96, 0.11), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	tierInkPlateRailCapTopRight.BackgroundTransparency = 0.65
+	tierInkPlateRailCapTopRight.ZIndex = 6
+	local tierInkPlateRailFootLeft = frame(tierInkPlate, "Tier ink plate rail foot left", UDim2.fromScale(0.02, 0.85), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	tierInkPlateRailFootLeft.BackgroundTransparency = 0.65
+	tierInkPlateRailFootLeft.ZIndex = 6
+	local tierInkPlateRailFootRight = frame(tierInkPlate, "Tier ink plate rail foot right", UDim2.fromScale(0.96, 0.85), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	tierInkPlateRailFootRight.BackgroundTransparency = 0.65
+	tierInkPlateRailFootRight.ZIndex = 6
+	local rarityStrap = frame(root, "Rarity strap", UDim2.fromOffset(6, 91), UDim2.fromOffset(84, 3), rank.colour)
+	rarityStrap.BackgroundTransparency = 0.55
+	rarityStrap.ZIndex = 3
+	local rarityStrapEndLeft = frame(root, "Rarity strap end left", UDim2.fromOffset(5, 91), UDim2.fromOffset(1, 3), FRAME_RIM)
+	rarityStrapEndLeft.BackgroundTransparency = 0.5
+	rarityStrapEndLeft.ZIndex = 4
+	local rarityStrapEndRight = frame(root, "Rarity strap end right", UDim2.fromOffset(90, 91), UDim2.fromOffset(1, 3), FRAME_RIM)
+	rarityStrapEndRight.BackgroundTransparency = 0.5
+	rarityStrapEndRight.ZIndex = 4
+	local tierUnderline = frame(root, "Tier underline", UDim2.fromOffset(10, 102), UDim2.fromOffset(76, 2), rank.colour)
+	tierUnderline.BackgroundTransparency = 0.35
+	tierUnderline.ZIndex = 4
+	local tierUnderlineCapLeft = frame(root, "Tier underline cap left", UDim2.fromOffset(9, 101), UDim2.fromOffset(1, 4), FRAME_RIM)
+	tierUnderlineCapLeft.BackgroundTransparency = 0.5
+	tierUnderlineCapLeft.ZIndex = 5
+	local tierUnderlineCapRight = frame(root, "Tier underline cap right", UDim2.fromOffset(86, 101), UDim2.fromOffset(1, 4), FRAME_RIM)
+	tierUnderlineCapRight.BackgroundTransparency = 0.5
+	tierUnderlineCapRight.ZIndex = 5
 
 	-- 2c. the framed text box: 84 x 28 at 6, 106, 1 px border, down to the inner bottom pad
 	local textBox = frame(root, "Text box", UDim2.fromOffset(CardArt.TEXT_BOX.x, CardArt.TEXT_BOX.y),
@@ -840,9 +1185,109 @@ function CardArt.draw(parent, g, opts)
 	textBoxEdge.Thickness = 1
 	textBoxEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	textBoxEdge.Parent = textBox
+	local textBoxTop = frame(root, "Text box top", UDim2.fromOffset(10, 107), UDim2.fromOffset(76, 1), Color3.fromRGB(186, 176, 158))
+	textBoxTop.BackgroundTransparency = 0.6
+	textBoxTop.ZIndex = 4
+	local textBoxTopCornerLeft = frame(root, "Text box top corner left", UDim2.fromOffset(8, 107), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	textBoxTopCornerLeft.BackgroundTransparency = 0.6
+	textBoxTopCornerLeft.ZIndex = 4
+
+	local textBoxTopCornerRight = frame(root, "Text box top corner right", UDim2.fromOffset(86, 107), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	textBoxTopCornerRight.BackgroundTransparency = 0.6
+	textBoxTopCornerRight.ZIndex = 4
+	local textBoxSide = frame(root, "Text box side", UDim2.fromOffset(8, 108), UDim2.fromOffset(1, 24), FRAME_RIM)
+	textBoxSide.BackgroundTransparency = 0.55
+	textBoxSide.ZIndex = 4
+	local textBoxRight = frame(root, "Text box right", UDim2.fromOffset(87, 108), UDim2.fromOffset(1, 24), FRAME_RIM)
+	textBoxRight.BackgroundTransparency = 0.55
+	textBoxRight.ZIndex = 4
+	local textBoxRightRail = frame(root, "Text box right rail", UDim2.fromOffset(88, 110), UDim2.fromOffset(2, 20), Color3.fromRGB(186, 176, 158))
+	textBoxRightRail.BackgroundTransparency = 0.5
+	textBoxRightRail.ZIndex = 4
+	local textBoxRightRailFoot = frame(root, "Text box right rail foot", UDim2.fromOffset(88, 130), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	textBoxRightRailFoot.BackgroundTransparency = 0.5
+	textBoxRightRailFoot.ZIndex = 4
+local textBoxRightCapTop = Instance.new("Frame")
+textBoxRightCapTop.Name = "Text box right cap top"
+textBoxRightCapTop.Position = UDim2.fromOffset(88, 108)
+textBoxRightCapTop.Size = UDim2.fromOffset(2, 2)
+textBoxRightCapTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+textBoxRightCapTop.BackgroundTransparency = 0.6
+textBoxRightCapTop.BorderSizePixel = 0
+textBoxRightCapTop.ZIndex = 4
+textBoxRightCapTop.Parent = root
+	local textBoxRail = frame(root, "Text box rail", UDim2.fromOffset(7, 110), UDim2.fromOffset(2, 20), Color3.fromRGB(186, 176, 158))
+	textBoxRail.BackgroundTransparency = 0.5
+	textBoxRail.ZIndex = 4
+	local textBoxRailFoot = frame(root, "Text box rail foot", UDim2.fromOffset(7, 130), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	textBoxRailFoot.BackgroundTransparency = 0.5
+	textBoxRailFoot.ZIndex = 4
+	local textBoxBase = frame(root, "Text box base", UDim2.fromOffset(10, 131), UDim2.fromOffset(76, 1), FRAME_INK)
+	textBoxBase.BackgroundTransparency = 0.5
+	textBoxBase.ZIndex = 4
+	local textBoxBaseCornerLeft = frame(root, "Text box base corner left", UDim2.fromOffset(8, 131), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	textBoxBaseCornerLeft.BackgroundTransparency = 0.6
+	textBoxBaseCornerLeft.ZIndex = 4
+	local textBoxBaseCornerRight = frame(root, "Text box base corner right", UDim2.fromOffset(86, 131), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	textBoxBaseCornerRight.BackgroundTransparency = 0.6
+	textBoxBaseCornerRight.ZIndex = 4
+	local abilityPlate = frame(root, "Ability plate", UDim2.fromOffset(11, 108), UDim2.fromOffset(74, 11), INK)
+	abilityPlate.BackgroundTransparency = 0.4
+	abilityPlate.ZIndex = 4
+	local abilityPlateRailLeft = frame(abilityPlate, "Ability plate rail left", UDim2.fromScale(0.02, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
+	abilityPlateRailLeft.BackgroundTransparency = 0.65
+	abilityPlateRailLeft.ZIndex = 5
+	local abilityPlateRailRight = frame(abilityPlate, "Ability plate rail right", UDim2.fromScale(0.96, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
+	abilityPlateRailRight.BackgroundTransparency = 0.65
+	abilityPlateRailRight.ZIndex = 5
+	local abilityPlateRailFootLeft = frame(abilityPlate, "Ability plate rail foot left", UDim2.fromScale(0.02, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	abilityPlateRailFootLeft.BackgroundTransparency = 0.65
+	abilityPlateRailFootLeft.ZIndex = 5
+	local abilityPlateRailFootRight = frame(abilityPlate, "Ability plate rail foot right", UDim2.fromScale(0.96, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	abilityPlateRailFootRight.BackgroundTransparency = 0.65
+	abilityPlateRailFootRight.ZIndex = 5
+	local abilityRule = frame(root, "Ability rule bold", UDim2.fromOffset(10, 120), UDim2.fromOffset(76, 2), Color3.fromRGB(186, 176, 158))
+	abilityRule.BackgroundTransparency = 0.35
+	abilityRule.ZIndex = 5
+	local abilityRuleCapLeft = frame(abilityRule, "Ability rule cap left", UDim2.fromOffset(0, -1), UDim2.fromOffset(2, 4), Color3.fromRGB(186, 176, 158))
+	abilityRuleCapLeft.BackgroundTransparency = 0.55
+	abilityRuleCapLeft.ZIndex = 5
+	local abilityRuleCapRight = frame(abilityRule, "Ability rule cap right", UDim2.new(1, -2, 0, -1), UDim2.fromOffset(2, 4), Color3.fromRGB(186, 176, 158))
+	abilityRuleCapRight.BackgroundTransparency = 0.55
+	abilityRuleCapRight.ZIndex = 5
 	local textRule = frame(root, "Text rule", UDim2.fromOffset(CardArt.TEXT_RULE.x, CardArt.TEXT_RULE.y),
 		UDim2.fromOffset(CardArt.TEXT_RULE.w, CardArt.TEXT_RULE.h), FRAME_INK)
 	textRule.ZIndex = 4
+	local statUnderline = frame(root, "Stat underline", UDim2.fromOffset(10, 132), UDim2.fromOffset(76, 2), rank.colour)
+	statUnderline.BackgroundTransparency = 0.4
+	statUnderline.ZIndex = 4
+	local statUnderlineCapLeft = frame(root, "Stat underline cap left", UDim2.fromOffset(9, 131), UDim2.fromOffset(1, 4), FRAME_RIM)
+	statUnderlineCapLeft.BackgroundTransparency = 0.5
+	statUnderlineCapLeft.ZIndex = 5
+	local statUnderlineCapRight = frame(root, "Stat underline cap right", UDim2.fromOffset(86, 131), UDim2.fromOffset(1, 4), FRAME_RIM)
+	statUnderlineCapRight.BackgroundTransparency = 0.5
+	statUnderlineCapRight.ZIndex = 5
+	local statPlate = frame(root, "Stat plate", UDim2.fromOffset(11, 122), UDim2.fromOffset(74, 11), INK)
+	statPlate.BackgroundTransparency = 0.4
+	statPlate.ZIndex = 4
+	local statPlateRailLeft = frame(statPlate, "Stat plate rail left", UDim2.fromScale(0.02, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
+	statPlateRailLeft.BackgroundTransparency = 0.65
+	statPlateRailLeft.ZIndex = 5
+	local statPlateRailRight = frame(statPlate, "Stat plate rail right", UDim2.fromScale(0.96, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
+	statPlateRailRight.BackgroundTransparency = 0.65
+	statPlateRailRight.ZIndex = 5
+	local statPlateRailCapTopLeft = frame(statPlate, "Stat plate rail cap top left", UDim2.fromScale(0.02, 0.10), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	statPlateRailCapTopLeft.BackgroundTransparency = 0.65
+	statPlateRailCapTopLeft.ZIndex = 5
+	local statPlateRailCapTopRight = frame(statPlate, "Stat plate rail cap top right", UDim2.fromScale(0.96, 0.10), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	statPlateRailCapTopRight.BackgroundTransparency = 0.65
+	statPlateRailCapTopRight.ZIndex = 5
+	local statPlateRailFootLeft = frame(statPlate, "Stat plate rail foot left", UDim2.fromScale(0.02, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	statPlateRailFootLeft.BackgroundTransparency = 0.65
+	statPlateRailFootLeft.ZIndex = 5
+	local statPlateRailFootRight = frame(statPlate, "Stat plate rail foot right", UDim2.fromScale(0.96, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	statPlateRailFootRight.BackgroundTransparency = 0.65
+	statPlateRailFootRight.ZIndex = 5
 	local frameFoot = frame(root, "Frame foot", UDim2.fromOffset(CardArt.FRAME_FOOT.x, CardArt.FRAME_FOOT.y),
 		UDim2.fromOffset(CardArt.FRAME_FOOT.w, CardArt.FRAME_FOOT.h), FRAME_INK)
 	frameFoot.ZIndex = 2
@@ -852,6 +1297,15 @@ function CardArt.draw(parent, g, opts)
 	local frameBaseEdge = frame(root, "Frame base edge", UDim2.fromOffset(6, 137), UDim2.fromOffset(84, 1), FRAME_INK)
 	frameBaseEdge.BackgroundTransparency = 0.5
 	frameBaseEdge.ZIndex = 2
+	local frameBaseBar = frame(root, "Frame base bar", UDim2.fromOffset(6, 136), UDim2.fromOffset(84, 2), Color3.fromRGB(186, 176, 158))
+	frameBaseBar.BackgroundTransparency = 0.3
+	frameBaseBar.ZIndex = 3
+	local frameBaseBarCapLeft = frame(root, "Frame base bar cap left", UDim2.fromOffset(5, 135), UDim2.fromOffset(1, 4), FRAME_RIM)
+	frameBaseBarCapLeft.BackgroundTransparency = 0.5
+	frameBaseBarCapLeft.ZIndex = 4
+	local frameBaseBarCapRight = frame(root, "Frame base bar cap right", UDim2.fromOffset(90, 135), UDim2.fromOffset(1, 4), FRAME_RIM)
+	frameBaseBarCapRight.BackgroundTransparency = 0.5
+	frameBaseBarCapRight.ZIndex = 4
 	local frameSide = frame(root, "Frame side", UDim2.fromOffset(93, 6), UDim2.fromOffset(1, 128), FRAME_RIM)
 	frameSide.BackgroundTransparency = 0.65
 	frameSide.ZIndex = 2
@@ -861,6 +1315,49 @@ function CardArt.draw(parent, g, opts)
 	local frameLeft = frame(root, "Frame left", UDim2.fromOffset(2, 6), UDim2.fromOffset(1, 128), FRAME_RIM)
 	frameLeft.BackgroundTransparency = 0.7
 	frameLeft.ZIndex = 2
+	for _, cap in ipairs({
+		{ 3, 3, 4, 1 }, { 3, 3, 1, 4 },
+		{ 89, 3, 4, 1 }, { 92, 3, 1, 4 },
+		{ 3, 134, 4, 1 }, { 3, 130, 1, 4 },
+		{ 89, 134, 4, 1 }, { 92, 130, 1, 4 },
+	}) do
+		local frameCorner = frame(root, "Frame corner", UDim2.fromOffset(cap[1], cap[2]),
+			UDim2.fromOffset(cap[3], cap[4]), FRAME_RIM)
+		frameCorner.BackgroundTransparency = 0.45
+		frameCorner.ZIndex = 2
+	end
+	for _, bracket in ipairs({
+		{ 3, 3, 12, 2 }, { 3, 3, 2, 12 },
+		{ 81, 3, 12, 2 }, { 91, 3, 2, 12 },
+		{ 3, 135, 12, 2 }, { 3, 125, 2, 12 },
+		{ 81, 135, 12, 2 }, { 91, 125, 2, 12 },
+	}) do
+		local frameBracket = frame(root, "Frame bracket", UDim2.fromOffset(bracket[1], bracket[2]),
+			UDim2.fromOffset(bracket[3], bracket[4]), Color3.fromRGB(186, 176, 158))
+		frameBracket.BackgroundTransparency = 0.45
+		frameBracket.ZIndex = 2
+	end
+	local frameRailLeft = frame(root, "Frame rail left", UDim2.fromOffset(3, 15), UDim2.fromOffset(2, 110), Color3.fromRGB(186, 176, 158))
+	frameRailLeft.BackgroundTransparency = 0.65
+	frameRailLeft.ZIndex = 2
+	local frameRailRight = frame(root, "Frame rail right", UDim2.fromOffset(91, 15), UDim2.fromOffset(2, 110), Color3.fromRGB(186, 176, 158))
+	frameRailRight.BackgroundTransparency = 0.65
+	frameRailRight.ZIndex = 2
+	local frameRailFootLeft = frame(root, "Frame rail foot left", UDim2.fromOffset(3, 125), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	frameRailFootLeft.BackgroundTransparency = 0.65
+	frameRailFootLeft.ZIndex = 2
+	local frameRailFootRight = frame(root, "Frame rail foot right", UDim2.fromOffset(91, 125), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	frameRailFootRight.BackgroundTransparency = 0.65
+	frameRailFootRight.ZIndex = 2
+	local frameTopLip = frame(root, "Frame top lip", UDim2.fromOffset(15, 4), UDim2.fromOffset(66, 1), Color3.fromRGB(186, 176, 158))
+	frameTopLip.BackgroundTransparency = 0.5
+	frameTopLip.ZIndex = 2
+	local frameTopLipCapLeft = frame(root, "Frame top lip cap left", UDim2.fromOffset(14, 3), UDim2.fromOffset(1, 3), FRAME_RIM)
+	frameTopLipCapLeft.BackgroundTransparency = 0.5
+	frameTopLipCapLeft.ZIndex = 2
+	local frameTopLipCapRight = frame(root, "Frame top lip cap right", UDim2.fromOffset(81, 3), UDim2.fromOffset(1, 3), FRAME_RIM)
+	frameTopLipCapRight.BackgroundTransparency = 0.5
+	frameTopLipCapRight.ZIndex = 2
 
 	-- 2d. one static 1 px shine line in the rank colour, on the top edge of the strip: quiet, no tween
 	local shine = frame(root, "Rarity shine", UDim2.fromOffset(CardArt.SHINE.x, CardArt.SHINE.y),
@@ -880,10 +1377,31 @@ function CardArt.draw(parent, g, opts)
 	local band = frame(root, "Band", UDim2.fromOffset(CardArt.BAND.x, CardArt.BAND.y),
 		UDim2.fromOffset(CardArt.BAND.w, CardArt.BAND.h), rank.colour)
 	band.ZIndex = 3
+	local bandCap = frame(root, "Band top cap", UDim2.fromOffset(CardArt.BAND.x, CardArt.BAND.y), UDim2.fromOffset(CardArt.BAND.w, 1), rank.colour)
+	bandCap.BackgroundTransparency = 0.4
+	bandCap.ZIndex = 4
 	local bandFoot = frame(root, "Band foot", UDim2.fromOffset(CardArt.BAND_FOOT.x, CardArt.BAND_FOOT.y),
 		UDim2.fromOffset(CardArt.BAND_FOOT.w, CardArt.BAND_FOOT.h), rank.colour)
 	bandFoot.BackgroundTransparency = 0.45
 	bandFoot.ZIndex = 4
+	local bandRule = frame(root, "Band rule", UDim2.fromOffset(9, 6), UDim2.fromOffset(1, 128), FRAME_INK)
+	bandRule.BackgroundTransparency = 0.6
+	bandRule.ZIndex = 3
+	local bandRuleCapTop = frame(root, "Band rule cap top", UDim2.fromOffset(8, 5), UDim2.fromOffset(3, 1), FRAME_RIM)
+	bandRuleCapTop.BackgroundTransparency = 0.55
+	bandRuleCapTop.ZIndex = 4
+	local bandRuleCapBottom = frame(root, "Band rule cap bottom", UDim2.fromOffset(8, 134), UDim2.fromOffset(3, 1), FRAME_RIM)
+	bandRuleCapBottom.BackgroundTransparency = 0.55
+	bandRuleCapBottom.ZIndex = 4
+	local bandLip = frame(root, "Band lip", UDim2.fromOffset(8, 6), UDim2.fromOffset(1, 128), Color3.fromRGB(186, 176, 158))
+	bandLip.BackgroundTransparency = 0.4
+	bandLip.ZIndex = 4
+	local bandLipCapTop = frame(root, "Band lip cap top", UDim2.fromOffset(7, 5), UDim2.fromOffset(3, 1), FRAME_RIM)
+	bandLipCapTop.BackgroundTransparency = 0.4
+	bandLipCapTop.ZIndex = 5
+	local bandLipCapBottom = frame(root, "Band lip cap bottom", UDim2.fromOffset(7, 134), UDim2.fromOffset(3, 1), FRAME_RIM)
+	bandLipCapBottom.BackgroundTransparency = 0.4
+	bandLipCapBottom.ZIndex = 5
 
 	-- 4. the shape token in the top right corner of the art, on a dark round medallion plate
 	local tokenPlate = frame(root, "Token plate", UDim2.fromOffset(CardArt.TOKEN_PLATE.x, CardArt.TOKEN_PLATE.y),
@@ -910,6 +1428,30 @@ function CardArt.draw(parent, g, opts)
 	local plateTop = frame(tokenPlate, "Plate top", UDim2.fromOffset(3, 2), UDim2.fromOffset(8, 1), TITLE_HIGHLIGHT_INK)
 	plateTop.BackgroundTransparency = 0.55
 	plateTop.ZIndex = 5
+	local plateLeft = frame(tokenPlate, "Token plate left", UDim2.fromOffset(2, 4), UDim2.fromOffset(1, 6), FRAME_RIM)
+	plateLeft.BackgroundTransparency = 0.6
+	plateLeft.ZIndex = 5
+	local plateRight = frame(tokenPlate, "Token plate right", UDim2.fromOffset(11, 4), UDim2.fromOffset(1, 6), FRAME_RIM)
+	plateRight.BackgroundTransparency = 0.6
+	plateRight.ZIndex = 5
+	local plateBase = frame(tokenPlate, "Plate base", UDim2.fromOffset(3, 11), UDim2.fromOffset(8, 1), FRAME_INK)
+	plateBase.BackgroundTransparency = 0.55
+	plateBase.ZIndex = 5
+	local plateFootRail = frame(tokenPlate, "Token plate foot rail", UDim2.fromOffset(3, 10), UDim2.fromOffset(8, 1), FRAME_RIM)
+	plateFootRail.BackgroundTransparency = 0.6
+	plateFootRail.ZIndex = 5
+	local plateCornerTopLeft = frame(tokenPlate, "Token plate corner top left", UDim2.fromOffset(2, 3), UDim2.fromOffset(1, 1), FRAME_RIM)
+	plateCornerTopLeft.BackgroundTransparency = 0.6
+	plateCornerTopLeft.ZIndex = 5
+	local plateCornerTopRight = frame(tokenPlate, "Token plate corner top right", UDim2.fromOffset(11, 3), UDim2.fromOffset(1, 1), FRAME_RIM)
+	plateCornerTopRight.BackgroundTransparency = 0.6
+	plateCornerTopRight.ZIndex = 5
+	local plateCornerBottomLeft = frame(tokenPlate, "Token plate corner bottom left", UDim2.fromOffset(2, 10), UDim2.fromOffset(1, 1), FRAME_RIM)
+	plateCornerBottomLeft.BackgroundTransparency = 0.6
+	plateCornerBottomLeft.ZIndex = 5
+	local plateCornerBottomRight = frame(tokenPlate, "Token plate corner bottom right", UDim2.fromOffset(11, 10), UDim2.fromOffset(1, 1), FRAME_RIM)
+	plateCornerBottomRight.BackgroundTransparency = 0.6
+	plateCornerBottomRight.ZIndex = 5
 	token(root, rank.token, rank.colour)
 
 	-- 5. her name: BuilderSansBold at the measured size, wrapped to two lines, never cut
@@ -923,6 +1465,7 @@ function CardArt.draw(parent, g, opts)
 	nameLabel.TextStrokeTransparency = 0.6
 	nameLabel:SetAttribute("NameSize", nameLabel.TextSize)
 	nameLabel.ZIndex = 5
+	nameLabel.TextStrokeTransparency = 0.35
 
 	-- 6. the second row of the footer: 12 px BuilderSans, the rarity word, in the band's colour
 	local wordLabel = line(root, "Rarity", CardArt.RARITY.x, CardArt.RARITY.y, CardArt.RARITY.w, CardArt.RARITY.h,
@@ -933,6 +1476,15 @@ function CardArt.draw(parent, g, opts)
 	local rankTick = frame(root, "Rank tick", UDim2.fromOffset(69, 94), UDim2.fromOffset(1, 8), FRAME_RIM)
 	rankTick.BackgroundTransparency = 0.4
 	rankTick.ZIndex = 4
+	local rarityDivider = frame(root, "Rarity divider", UDim2.fromOffset(68, 94), UDim2.fromOffset(1, 8), FRAME_INK)
+	rarityDivider.BackgroundTransparency = 0.55
+	rarityDivider.ZIndex = 4
+	local rarityDividerCapTop = frame(root, "Rarity divider cap top", UDim2.fromOffset(67, 93), UDim2.fromOffset(3, 1), FRAME_RIM)
+	rarityDividerCapTop.BackgroundTransparency = 0.55
+	rarityDividerCapTop.ZIndex = 4
+	local rarityDividerCapBottom = frame(root, "Rarity divider cap bottom", UDim2.fromOffset(67, 102), UDim2.fromOffset(3, 1), FRAME_RIM)
+	rarityDividerCapBottom.BackgroundTransparency = 0.55
+	rarityDividerCapBottom.ZIndex = 4
 	local rankBadge = line(root, "Rank", CardArt.RANK_BADGE.x, CardArt.RANK_BADGE.y, CardArt.RANK_BADGE.w, CardArt.RANK_BADGE.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)
 	rankBadge.ZIndex = 5
@@ -944,9 +1496,27 @@ function CardArt.draw(parent, g, opts)
 	local badgeTop = frame(rankBadge, "Badge top", UDim2.fromOffset(1, 1), UDim2.fromOffset(12, 1), TITLE_HIGHLIGHT_INK)
 	badgeTop.BackgroundTransparency = 0.35
 	badgeTop.ZIndex = 6
+	local badgeSideLeft = frame(rankBadge, "Rank badge side left", UDim2.fromOffset(1, 3), UDim2.fromOffset(1, 8), FRAME_RIM)
+	badgeSideLeft.BackgroundTransparency = 0.6
+	badgeSideLeft.ZIndex = 6
+	local badgeSideRight = frame(rankBadge, "Rank badge side right", UDim2.fromOffset(12, 3), UDim2.fromOffset(1, 8), FRAME_RIM)
+	badgeSideRight.BackgroundTransparency = 0.6
+	badgeSideRight.ZIndex = 6
 	local badgeFoot = frame(rankBadge, "Badge foot", UDim2.fromOffset(1, 12), UDim2.fromOffset(12, 1), FRAME_INK)
 	badgeFoot.BackgroundTransparency = 0.55
 	badgeFoot.ZIndex = 6
+	local badgeCornerTopLeft = frame(rankBadge, "Rank badge corner top left", UDim2.fromOffset(1, 2), UDim2.fromOffset(1, 1), FRAME_RIM)
+	badgeCornerTopLeft.BackgroundTransparency = 0.6
+	badgeCornerTopLeft.ZIndex = 6
+	local badgeCornerTopRight = frame(rankBadge, "Rank badge corner top right", UDim2.fromOffset(12, 2), UDim2.fromOffset(1, 1), FRAME_RIM)
+	badgeCornerTopRight.BackgroundTransparency = 0.6
+	badgeCornerTopRight.ZIndex = 6
+	local badgeCornerBottomLeft = frame(rankBadge, "Rank badge corner bottom left", UDim2.fromOffset(1, 11), UDim2.fromOffset(1, 1), FRAME_RIM)
+	badgeCornerBottomLeft.BackgroundTransparency = 0.6
+	badgeCornerBottomLeft.ZIndex = 6
+	local badgeCornerBottomRight = frame(rankBadge, "Rank badge corner bottom right", UDim2.fromOffset(12, 11), UDim2.fromOffset(1, 1), FRAME_RIM)
+	badgeCornerBottomRight.BackgroundTransparency = 0.6
+	badgeCornerBottomRight.ZIndex = 6
 	if #rank.rank > 1 then
 		rankBadge.TextSize = 10
 	end
@@ -959,11 +1529,29 @@ function CardArt.draw(parent, g, opts)
 	badgeEdge.Parent = rankBadge
 	rankBadge.TextStrokeColor3 = TITLE_BAR_INK
 	rankBadge.TextStrokeTransparency = 0.65
+	local rankBadgeBack = frame(root, "Rank badge back", UDim2.fromOffset(70, 89), UDim2.fromOffset(18, 18), TITLE_BAR_INK)
+	rankBadgeBack.BackgroundTransparency = 0.3
+	rankBadgeBack.ZIndex = 3
+	local rankBadgeBackCorner = Instance.new("UICorner")
+	rankBadgeBackCorner.CornerRadius = UDim.new(0, 3)
+	rankBadgeBackCorner.Parent = rankBadgeBack
+	local rankBadgeBackFoot = frame(rankBadgeBack, "Rank badge back foot", UDim2.fromOffset(2, 15), UDim2.fromOffset(14, 1), FRAME_RIM)
+	rankBadgeBackFoot.BackgroundTransparency = 0.55
+	rankBadgeBackFoot.ZIndex = 4
 
+	local rankBadgeBackCornerLeft = frame(rankBadgeBack, "Rank badge back corner left", UDim2.fromOffset(1, 15), UDim2.fromOffset(1, 1), FRAME_RIM)
+	rankBadgeBackCornerLeft.BackgroundTransparency = 0.55
+	rankBadgeBackCornerLeft.ZIndex = 4
+	local rankBadgeBackCornerRight = frame(rankBadgeBack, "Rank badge back corner right", UDim2.fromOffset(16, 15), UDim2.fromOffset(1, 1), FRAME_RIM)
+	rankBadgeBackCornerRight.BackgroundTransparency = 0.55
+	rankBadgeBackCornerRight.ZIndex = 4
 	-- 6b. the ability line in the text box: the short ability name at 12 px BuilderSansBold, never cut
 	local attackLabel = line(root, "Ability", CardArt.ABILITY.x, CardArt.ABILITY.y, CardArt.ABILITY.w, CardArt.ABILITY.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, PAPER, attackName)
 	attackLabel.ZIndex = 5
+	attackLabel.TextStrokeColor3 = TITLE_BAR_INK
+	attackLabel.TextStrokeTransparency = 0.6
+	attackLabel.TextStrokeTransparency = 0.3
 
 	-- 7. the stat strip: "LV n - BOND p%" when it fits, short bond form otherwise, at 12 px BuilderSansExtraBold
 	local playerStat = statText(level, bondPercent)
@@ -971,6 +1559,9 @@ function CardArt.draw(parent, g, opts)
 		CardArt.LINE_SIZE,
 			Enum.Font.BuilderSansExtraBold, LINE_INK, playerStat)
 	statLabel.ZIndex = 5
+	statLabel.TextStrokeColor3 = TITLE_BAR_INK
+	statLabel.TextStrokeTransparency = 0.55
+	statLabel.TextStrokeTransparency = 0.25
 
 	-- not met: dark, quiet, and still a card
 	if not met then
@@ -979,12 +1570,136 @@ function CardArt.draw(parent, g, opts)
 		veil.ZIndex = 7
 		-- pass 231: both veil lines sit centred inside the 84 x 50 art window (6..90, 40..90), so they
 		-- never land on the title bar, rarity strip or text box
+		local tagPlate = frame(veil, "Tag plate", UDim2.fromOffset(22, 48), UDim2.fromOffset(52, 16), INK)
+		tagPlate.BackgroundTransparency = 0.45
+		tagPlate.ZIndex = 8
 		local tag = line(veil, "Tag", 6, 48, 84, 16, 12, Enum.Font.BuilderSansBold,
 			Color3.fromRGB(196, 186, 172), "NOT MET", true)
 		tag.ZIndex = 8
+		tag.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
+		tag.TextStrokeTransparency = 0.35
 		local where = line(veil, "Where", 6, 64, 84, 16, 12, Enum.Font.BuilderSans,
 			Color3.fromRGB(140, 130, 120), zoneName, true)
 		where.ZIndex = 8
+		where.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
+		where.TextStrokeTransparency = 0.45
+	end
+
+	-- pass 39: the redesigned face sits above the old hidden face. Top half is the big portrait,
+	-- edge to edge inside the frame; bottom half is her name and all of her data.
+	local cover = frame(root, "Redesign", UDim2.fromOffset(0, 0), UDim2.fromOffset(CardArt.W, CardArt.H), FRAME)
+	cover.ZIndex = 20
+	cover.ClipsDescendants = true
+	local coverCorner = Instance.new("UICorner")
+	coverCorner.CornerRadius = UDim.new(0, CardArt.RADIUS)
+	coverCorner.Parent = cover
+	local hero = frame(cover, "Hero", UDim2.fromOffset(CardArt.HERO.x, CardArt.HERO.y),
+		UDim2.fromOffset(CardArt.HERO.w, CardArt.HERO.h), clothOf(g))
+	hero.ClipsDescendants = true
+	hero.ZIndex = 21
+	heroPortrait(hero, g)
+	if CardArt.hasPicture(g) then
+		local picture = Instance.new("ImageLabel")
+		picture.Name = "Hero picture"
+		picture.BackgroundColor3 = INK
+		picture.BackgroundTransparency = 1
+		picture.Position = UDim2.fromScale(0, 0)
+		picture.Size = UDim2.fromScale(1, 1.08)
+		picture.Image = "rbxassetid://" .. tostring(CardArt.artId(g))
+		picture.ScaleType = Enum.ScaleType.Crop
+		picture.ZIndex = 23
+		picture.Parent = hero
+	end
+	local heroEdge = frame(cover, "Hero edge", UDim2.fromOffset(CardArt.HERO.x, CardArt.HERO.y + CardArt.HERO.h - 1),
+		UDim2.fromOffset(CardArt.HERO.w, 1), FRAME_INK)
+	heroEdge.ZIndex = 24
+	local data = frame(cover, "Data", UDim2.fromOffset(CardArt.DATA.x, CardArt.DATA.y),
+		UDim2.fromOffset(CardArt.DATA.w, CardArt.DATA.h), FOOTER_INK)
+	data.ZIndex = 22
+	local dataTop = frame(cover, "Data accent", UDim2.fromOffset(CardArt.DATA.x, CardArt.DATA.y),
+		UDim2.fromOffset(CardArt.DATA.w, 2), rank.colour)
+	dataTop.BackgroundTransparency = 0.25
+	dataTop.ZIndex = 25
+	local heroName = line(data, "Hero name", 10, 3, 84, 32, getHeroNameSize(displayName), Enum.Font.BuilderSansBold, PAPER, displayName)
+	heroName.TextWrapped = true
+	heroName.TextTruncate = Enum.TextTruncate.None
+	heroName.TextYAlignment = Enum.TextYAlignment.Center
+	heroName.TextStrokeColor3 = TITLE_BAR_INK
+	heroName.TextStrokeTransparency = 0.35
+	heroName.ZIndex = 27
+	heroName:SetAttribute("NameSize", heroName.TextSize)
+	local heroRarity = line(data, "Hero rarity", 10, 36, 62, 13, CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)
+	heroRarity.ZIndex = 27
+	heroRarity.TextStrokeColor3 = TITLE_BAR_INK
+	heroRarity.TextStrokeTransparency = 0.5
+	local heroRank = line(data, "Hero rank", 98, 4, 20, 20, CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)
+	heroRank.ZIndex = 27
+	heroRank.BackgroundColor3 = TITLE_BAR_INK
+	heroRank.BackgroundTransparency = 0
+	local heroRankCorner = Instance.new("UICorner")
+	heroRankCorner.CornerRadius = UDim.new(0, 3)
+	heroRankCorner.Parent = heroRank
+	heroRank.TextStrokeColor3 = TITLE_BAR_INK
+	heroRank.TextStrokeTransparency = 0.55
+	if #rank.rank > 1 then
+		heroRank.TextSize = 10
+	end
+	local heroRankEdge = Instance.new("UIStroke")
+	heroRankEdge.Name = "Hero rank edge"
+	heroRankEdge.Color = rank.colour
+	heroRankEdge.Thickness = 1
+	heroRankEdge.Transparency = 0.5
+	heroRankEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	heroRankEdge.Parent = heroRank
+	local heroToken = frame(data, "Hero token", UDim2.fromOffset(105, 26), UDim2.fromOffset(10, 10), rank.colour)
+	heroToken.ZIndex = 27
+	if rank.token == "circle" or rank.token == "ring" then
+		local round = Instance.new("UICorner")
+		round.CornerRadius = UDim.new(0.5, 0)
+		round.Parent = heroToken
+	end
+	if rank.token == "ring" then
+		heroToken.BackgroundTransparency = 1
+		local ring = Instance.new("UIStroke")
+		ring.Color = rank.colour
+		ring.Thickness = 2
+		ring.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		ring.Parent = heroToken
+	elseif rank.token == "diamond" then
+		heroToken.Rotation = 45
+	elseif rank.token == "triangle" then
+		heroToken.BackgroundTransparency = 1
+		for row = 1, 4 do
+			local w = 2 + (row - 1) * 2
+			local bar = frame(heroToken, "Step", UDim2.fromOffset((10 - w) / 2, (row - 1) * 2.5), UDim2.fromOffset(w, 2.5), rank.colour)
+			bar.ZIndex = 27
+		end
+	end
+	local dataRule = frame(data, "Data rule", UDim2.fromOffset(10, 51), UDim2.fromOffset(108, 1), FRAME_RIM)
+	dataRule.BackgroundTransparency = 0.55
+	dataRule.ZIndex = 26
+	local heroAbility = line(data, "Hero ability", 10, 54, 108, 13, CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, PAPER, attackName)
+	heroAbility.ZIndex = 27
+	heroAbility.TextStrokeColor3 = TITLE_BAR_INK
+	heroAbility.TextStrokeTransparency = 0.35
+	local heroStats = line(data, "Hero stats", 10, 69, 108, 13, CardArt.LINE_SIZE, Enum.Font.BuilderSansExtraBold, LINE_INK, statText(level, bondPercent))
+	heroStats.ZIndex = 27
+	heroStats.TextStrokeColor3 = TITLE_BAR_INK
+	heroStats.TextStrokeTransparency = 0.35
+	if not met then
+		local coverVeil = frame(cover, "Redesign veil", UDim2.fromOffset(0, 0), UDim2.fromOffset(CardArt.W, CardArt.H), Color3.fromRGB(12, 10, 14))
+		coverVeil.BackgroundTransparency = 0.45
+		coverVeil.ZIndex = 28
+		local coverTag = line(coverVeil, "Redesign tag", 0, 24, CardArt.W, 18, CardArt.LINE_SIZE,
+			Enum.Font.BuilderSansBold, Color3.fromRGB(196, 186, 172), "NOT MET", true)
+		coverTag.ZIndex = 29
+		coverTag.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
+		coverTag.TextStrokeTransparency = 0.35
+		local coverWhere = line(coverVeil, "Redesign where", 0, 42, CardArt.W, 18, CardArt.LINE_SIZE,
+			Enum.Font.BuilderSans, Color3.fromRGB(140, 130, 120), zoneName, true)
+		coverWhere.ZIndex = 29
+		coverWhere.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
+		coverWhere.TextStrokeTransparency = 0.45
 	end
 
 	_ = LINE_INK
@@ -1021,6 +1736,14 @@ function CardArt.page(parent, g, opts)
 	if type(opts.bond) ~= "number" and type(opts.bond) ~= "string" then
 		opts = { count = opts.count, bond = nil, met = opts.met }
 	end
+	if type(g.level) ~= "string" and type(g.level) ~= "number" then
+		local safeLevelRow = {}
+		for key, value in pairs(g) do
+			safeLevelRow[key] = value
+		end
+		safeLevelRow.level = 0
+		g = safeLevelRow
+	end
 	local rarityKey = type(g.rarity) == "string" and g.rarity or "Rough"
 	local rank = RANK[rarityKey] or RANK.Rough
 	-- pass 232: same level and bond guards as the card face, shown on the page as a bond bar
@@ -1048,6 +1771,11 @@ function CardArt.page(parent, g, opts)
 	rim.Thickness = CardArt.FRAME_W
 	rim.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	rim.Parent = page
+	local pageBevel = Instance.new("UIGradient")
+	pageBevel.Name = "Page bevel"
+	pageBevel.Color = ColorSequence.new(Color3.fromRGB(62, 54, 48), Color3.fromRGB(43, 37, 33))
+	pageBevel.Rotation = 90
+	pageBevel.Parent = page
 	local inner = frame(page, "Page frame", UDim2.fromOffset(CardArt.FRAME_W, CardArt.FRAME_W),
 		UDim2.new(1, -CardArt.FRAME_W * 2, 1, -CardArt.FRAME_W * 2), FRAME)
 	inner.BackgroundTransparency = 1
@@ -1060,9 +1788,53 @@ function CardArt.page(parent, g, opts)
 	local pageBase = frame(page, "Page base", UDim2.fromScale(0.06, 0.985), UDim2.fromScale(0.88, 0.004), FRAME_INK)
 	pageBase.BackgroundTransparency = 0.55
 	pageBase.ZIndex = 2
+	local pageBaseBar = frame(page, "Page base bar", UDim2.fromScale(0.06, 0.975), UDim2.fromScale(0.88, 0.014), Color3.fromRGB(186, 176, 158))
+	pageBaseBar.BackgroundTransparency = 0.35
+	pageBaseBar.ZIndex = 3
+	local pageBaseEdge = frame(page, "Page base edge", UDim2.fromScale(0.06, 0.990), UDim2.fromScale(0.88, 0.003), FRAME_INK)
+	pageBaseEdge.BackgroundTransparency = 0.55
+	pageBaseEdge.ZIndex = 2
+	local pageBaseCapLeft = frame(page, "Page base cap left", UDim2.fromScale(0.057, 0.975), UDim2.fromScale(0.006, 0.018), FRAME_RIM)
+	pageBaseCapLeft.BackgroundTransparency = 0.5
+	pageBaseCapLeft.ZIndex = 3
+	local pageBaseCapRight = frame(page, "Page base cap right", UDim2.fromScale(0.937, 0.975), UDim2.fromScale(0.006, 0.018), FRAME_RIM)
+	pageBaseCapRight.BackgroundTransparency = 0.5
+	pageBaseCapRight.ZIndex = 3
 	local pageTop = frame(page, "Page top", UDim2.fromScale(0.06, 0.034), UDim2.fromScale(0.88, 0.003), FRAME_RIM)
 	pageTop.BackgroundTransparency = 0.6
 	pageTop.ZIndex = 2
+	for _, cap in ipairs({
+		{ 0.02, 0.022, 0.018, 0.005 }, { 0.02, 0.022, 0.005, 0.012 },
+		{ 0.962, 0.022, 0.018, 0.005 }, { 0.975, 0.022, 0.005, 0.012 },
+		{ 0.02, 0.973, 0.018, 0.005 }, { 0.02, 0.966, 0.005, 0.012 },
+		{ 0.962, 0.973, 0.018, 0.005 }, { 0.975, 0.966, 0.005, 0.012 },
+	}) do
+		local pageCorner = frame(page, "Page corner", UDim2.fromScale(cap[1], cap[2]),
+			UDim2.fromScale(cap[3], cap[4]), FRAME_RIM)
+		pageCorner.BackgroundTransparency = 0.5
+		pageCorner.ZIndex = 2
+	end
+	local pageTopLip = frame(page, "Page top lip", UDim2.fromScale(0.06, 0.026), UDim2.fromScale(0.88, 0.004), Color3.fromRGB(186, 176, 158))
+	pageTopLip.BackgroundTransparency = 0.5
+	pageTopLip.ZIndex = 2
+	local pageTopLipCapLeft = frame(page, "Page top lip cap left", UDim2.fromScale(0.056, 0.024), UDim2.fromScale(0.006, 0.008), FRAME_RIM)
+	pageTopLipCapLeft.BackgroundTransparency = 0.55
+	pageTopLipCapLeft.ZIndex = 2
+	local pageTopLipCapRight = frame(page, "Page top lip cap right", UDim2.fromScale(0.938, 0.024), UDim2.fromScale(0.006, 0.008), FRAME_RIM)
+	pageTopLipCapRight.BackgroundTransparency = 0.55
+	pageTopLipCapRight.ZIndex = 2
+	local pageTopCornerLeft = frame(page, "Page top corner left", UDim2.fromScale(0.06, 0.030), UDim2.fromScale(0.004, 0.004), FRAME_RIM)
+	pageTopCornerLeft.BackgroundTransparency = 0.6
+	pageTopCornerLeft.ZIndex = 2
+	local pageTopCornerRight = frame(page, "Page top corner right", UDim2.fromScale(0.936, 0.030), UDim2.fromScale(0.004, 0.004), FRAME_RIM)
+	pageTopCornerRight.BackgroundTransparency = 0.6
+	pageTopCornerRight.ZIndex = 2
+	local pageSideLeft = frame(page, "Page side left", UDim2.fromScale(0.02, 0.06), UDim2.fromScale(0.004, 0.88), FRAME_RIM)
+	pageSideLeft.BackgroundTransparency = 0.65
+	pageSideLeft.ZIndex = 2
+	local pageSideRight = frame(page, "Page side right", UDim2.fromScale(0.976, 0.06), UDim2.fromScale(0.004, 0.88), FRAME_RIM)
+	pageSideRight.BackgroundTransparency = 0.65
+	pageSideRight.ZIndex = 2
 
 	local band = frame(page, "Page band", UDim2.fromScale(0.02, 0.04), UDim2.fromScale(0.025, 0.92), rank.colour)
 	band.ZIndex = 3
@@ -1072,6 +1844,15 @@ function CardArt.page(parent, g, opts)
 	local pageBandFoot = frame(page, "Page band foot", UDim2.fromScale(0.02, 0.955), UDim2.fromScale(0.025, 0.005), rank.colour)
 	pageBandFoot.BackgroundTransparency = 0.4
 	pageBandFoot.ZIndex = 3
+	local pageBandEdge = frame(page, "Page band edge", UDim2.fromScale(0.044, 0.04), UDim2.fromScale(0.004, 0.92), Color3.fromRGB(186, 176, 158))
+	pageBandEdge.BackgroundTransparency = 0.45
+	pageBandEdge.ZIndex = 3
+	local pageBandEdgeCap = frame(page, "Page band edge cap", UDim2.fromScale(0.044, 0.04), UDim2.fromScale(0.004, 0.005), Color3.fromRGB(186, 176, 158))
+	pageBandEdgeCap.BackgroundTransparency = 0.45
+	pageBandEdgeCap.ZIndex = 3
+	local pageBandEdgeFoot = frame(page, "Page band edge foot", UDim2.fromScale(0.044, 0.955), UDim2.fromScale(0.004, 0.005), Color3.fromRGB(186, 176, 158))
+	pageBandEdgeFoot.BackgroundTransparency = 0.45
+	pageBandEdgeFoot.ZIndex = 3
 	local titleBar = frame(page, "Page title bar", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.88, 0.13), TITLE_BAR_INK)
 	titleBar.ZIndex = 1
 	local pageTitleGrad = Instance.new("UIGradient")
@@ -1084,9 +1865,60 @@ function CardArt.page(parent, g, opts)
 	local pageTitleBase = frame(page, "Page title base", UDim2.fromScale(0.06, 0.164), UDim2.fromScale(0.88, 0.004), FRAME_INK)
 	pageTitleBase.BackgroundTransparency = 0.55
 	pageTitleBase.ZIndex = 2
+	local pageTitleStart = frame(page, "Page title start", UDim2.fromScale(0.066, 0.05), UDim2.fromScale(0.004, 0.11), FRAME_RIM)
+	pageTitleStart.BackgroundTransparency = 0.6
+	pageTitleStart.ZIndex = 2
+	local pageTitleEnd = frame(page, "Page title end", UDim2.fromScale(0.934, 0.05), UDim2.fromScale(0.004, 0.11), FRAME_INK)
+	pageTitleEnd.BackgroundTransparency = 0.5
+	pageTitleEnd.ZIndex = 2
+	local pageTitleLip = frame(page, "Page title lip", UDim2.fromScale(0.066, 0.150), UDim2.fromScale(0.868, 0.008), Color3.fromRGB(186, 176, 158))
+	pageTitleLip.BackgroundTransparency = 0.5
+	pageTitleLip.ZIndex = 2
+	local pageTitleLipCapLeft = frame(page, "Page title lip cap left", UDim2.fromScale(0.060, 0.144), UDim2.fromScale(0.010, 0.020), Color3.fromRGB(186, 176, 158))
+	pageTitleLipCapLeft.BackgroundTransparency = 0.5
+	pageTitleLipCapLeft.ZIndex = 2
+	local pageTitleLipCapRight = frame(page, "Page title lip cap right", UDim2.fromScale(0.930, 0.144), UDim2.fromScale(0.010, 0.020), Color3.fromRGB(186, 176, 158))
+	pageTitleLipCapRight.BackgroundTransparency = 0.5
+	pageTitleLipCapRight.ZIndex = 2
+	local pageTitleAccent = frame(page, "Page title accent", UDim2.fromScale(0.073, 0.055), UDim2.fromScale(0.006, 0.10), rank.colour)
+	pageTitleAccent.BackgroundTransparency = 0.35
+	pageTitleAccent.ZIndex = 3
+	local pageTitleStrap = frame(page, "Page title strap", UDim2.fromScale(0.06, 0.05), UDim2.fromScale(0.02, 0.11), rank.colour)
+	pageTitleStrap.BackgroundTransparency = 0.3
+	pageTitleStrap.ZIndex = 4
+	local pageTitleBand = frame(page, "Page title band", UDim2.fromScale(0.06, 0.152), UDim2.fromScale(0.88, 0.014), rank.colour)
+	pageTitleBand.BackgroundTransparency = 0.45
+	pageTitleBand.ZIndex = 3
+	local pageTitleBandCapLeft = frame(page, "Page title band cap left", UDim2.fromScale(0.056, 0.148), UDim2.fromScale(0.006, 0.022), FRAME_RIM)
+	pageTitleBandCapLeft.BackgroundTransparency = 0.55
+	pageTitleBandCapLeft.ZIndex = 3
+	local pageTitleBandCapRight = frame(page, "Page title band cap right", UDim2.fromScale(0.938, 0.148), UDim2.fromScale(0.006, 0.022), FRAME_RIM)
+	pageTitleBandCapRight.BackgroundTransparency = 0.55
+	pageTitleBandCapRight.ZIndex = 3
+	local pageTitleCornerLeft = frame(page, "Page title corner left", UDim2.fromScale(0.066, 0.16), UDim2.fromScale(0.004, 0.004), FRAME_RIM)
+	pageTitleCornerLeft.BackgroundTransparency = 0.6
+	pageTitleCornerLeft.ZIndex = 2
+	local pageTitleCornerRight = frame(page, "Page title corner right", UDim2.fromScale(0.934, 0.16), UDim2.fromScale(0.004, 0.004), FRAME_RIM)
+	pageTitleCornerRight.BackgroundTransparency = 0.6
+	pageTitleCornerRight.ZIndex = 2
+	local pageTitleTopCornerRight = frame(page, "Page title top corner right", UDim2.fromScale(0.934, 0.04), UDim2.fromScale(0.006, 0.01), FRAME_RIM)
+	pageTitleTopCornerRight.BackgroundTransparency = 0.6
+	pageTitleTopCornerRight.ZIndex = 2
+	local pageTitleTopCornerLeft = frame(page, "Page title top corner left", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.006, 0.01), FRAME_RIM)
+	pageTitleTopCornerLeft.BackgroundTransparency = 0.6
+	pageTitleTopCornerLeft.ZIndex = 2
 	local pageDivider = frame(page, "Page divider", UDim2.fromScale(0.06, 0.178), UDim2.fromScale(0.88, 0.004), FRAME_RIM)
 	pageDivider.BackgroundTransparency = 0.45
 	pageDivider.ZIndex = 2
+	local pageDividerBase = frame(page, "Page divider base", UDim2.fromScale(0.06, 0.184), UDim2.fromScale(0.88, 0.004), FRAME_INK)
+	pageDividerBase.BackgroundTransparency = 0.55
+	pageDividerBase.ZIndex = 2
+	local pageDividerLeft = frame(page, "Page divider left", UDim2.fromScale(0.06, 0.178), UDim2.fromScale(0.004, 0.010), FRAME_RIM)
+	pageDividerLeft.BackgroundTransparency = 0.5
+	pageDividerLeft.ZIndex = 3
+	local pageDividerRight = frame(page, "Page divider right", UDim2.fromScale(0.936, 0.178), UDim2.fromScale(0.004, 0.010), FRAME_RIM)
+	pageDividerRight.BackgroundTransparency = 0.5
+	pageDividerRight.ZIndex = 3
 	local heading = text(page, "Name", { x = 0.09, y = 0.045, w = 0.82, h = 0.12 }, DISPLAY, PAGE_INK, g.name)
 	heading.TextXAlignment = Enum.TextXAlignment.Left
 	heading.ZIndex = 5
@@ -1102,10 +1934,24 @@ function CardArt.page(parent, g, opts)
 			heading.Text = headingFallback
 		end
 	end
+	heading.Text = string.gsub(heading.Text, "%c+", " ")
 
 	if string.match(heading.Text, "%S") == nil then
 		heading.Text = "?"
 	end
+	heading.TextScaled = false
+	heading.TextSize = 16
+	local pageTitleCore = frame(page, "Page title core", UDim2.fromScale(0.09, 0.05), UDim2.fromScale(0.82, 0.10), INK)
+	pageTitleCore.BackgroundTransparency = 0.3
+	pageTitleCore.ZIndex = 2
+	local pageTitleCoreRailLeft = frame(pageTitleCore, "Page title core rail left", UDim2.fromScale(0.008, 0.14), UDim2.fromScale(0.012, 0.72), FRAME_RIM)
+	pageTitleCoreRailLeft.BackgroundTransparency = 0.65
+	pageTitleCoreRailLeft.ZIndex = 3
+	local pageTitleCoreRailRight = frame(pageTitleCore, "Page title core rail right", UDim2.fromScale(0.98, 0.14), UDim2.fromScale(0.012, 0.72), FRAME_RIM)
+	pageTitleCoreRailRight.BackgroundTransparency = 0.65
+	pageTitleCoreRailRight.ZIndex = 3
+	heading.TextStrokeColor3 = TITLE_BAR_INK
+	heading.TextStrokeTransparency = 0.45
 
 	local abilityName = abilityParts(g)
 	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.21), UDim2.fromScale(0.62, 0.09),
@@ -1122,6 +1968,44 @@ function CardArt.page(parent, g, opts)
 	pillEdge.Parent = pill
 	local pillText = text(pill, "Ability name", { x = 0.06, y = 0.06, w = 0.88, h = 0.88 }, Enum.Font.BuilderSansBold, PAGE_INK, abilityName)
 	pillText.ZIndex = 5
+	pillText.TextScaled = false
+	pillText.TextSize = CardArt.LINE_SIZE
+	pillText.TextStrokeColor3 = TITLE_BAR_INK
+	pillText.TextStrokeTransparency = 0.5
+	local pillCore = frame(pill, "Pill core", UDim2.fromScale(0.02, 0.08), UDim2.fromScale(0.94, 0.84), INK)
+	pillCore.BackgroundTransparency = 0.4
+	pillCore.ZIndex = 4
+	pillText.TextStrokeTransparency = 0.3
+	local pagePillTop = frame(pill, "Page pill top", UDim2.fromScale(0.05, 0.1), UDim2.fromScale(0.9, 0.12), TITLE_HIGHLIGHT_INK)
+	pagePillTop.BackgroundTransparency = 0.55
+	pagePillTop.ZIndex = 4
+	local pagePillBase = frame(pill, "Page pill base", UDim2.fromScale(0.05, 0.80), UDim2.fromScale(0.9, 0.12), FRAME_INK)
+	pagePillBase.BackgroundTransparency = 0.55
+	pagePillBase.ZIndex = 4
+	local pagePillRailLeft = frame(pill, "Page pill rail left", UDim2.fromScale(0.05, 0.22), UDim2.fromScale(0.02, 0.58), FRAME_RIM)
+	pagePillRailLeft.BackgroundTransparency = 0.65
+	pagePillRailLeft.ZIndex = 4
+	local pagePillRailRight = frame(pill, "Page pill rail right", UDim2.fromScale(0.93, 0.22), UDim2.fromScale(0.02, 0.58), FRAME_RIM)
+	pagePillRailRight.BackgroundTransparency = 0.65
+	pagePillRailRight.ZIndex = 4
+	local pagePillCornerTopLeft = frame(pill, "Page pill corner top left", UDim2.fromScale(0.05, 0.10), UDim2.fromScale(0.03, 0.14), FRAME_RIM)
+	pagePillCornerTopLeft.BackgroundTransparency = 0.6
+	pagePillCornerTopLeft.ZIndex = 4
+	local pagePillCornerTopRight = frame(pill, "Page pill corner top right", UDim2.fromScale(0.92, 0.10), UDim2.fromScale(0.03, 0.14), FRAME_RIM)
+	pagePillCornerTopRight.BackgroundTransparency = 0.6
+	pagePillCornerTopRight.ZIndex = 4
+	local pagePillCornerBottomLeft = frame(pill, "Page pill corner bottom left", UDim2.fromScale(0.05, 0.78), UDim2.fromScale(0.03, 0.14), FRAME_RIM)
+	pagePillCornerBottomLeft.BackgroundTransparency = 0.6
+	pagePillCornerBottomLeft.ZIndex = 4
+	local pagePillCornerBottomRight = frame(pill, "Page pill corner bottom right", UDim2.fromScale(0.92, 0.78), UDim2.fromScale(0.03, 0.14), FRAME_RIM)
+	pagePillCornerBottomRight.BackgroundTransparency = 0.6
+	pagePillCornerBottomRight.ZIndex = 4
+	local pagePillEdge = frame(page, "Page pill edge", UDim2.fromScale(0.076, 0.222), UDim2.fromScale(0.006, 0.066), Color3.fromRGB(186, 176, 158))
+	pagePillEdge.BackgroundTransparency = 0.5
+	pagePillEdge.ZIndex = 5
+	local pagePillLead = frame(page, "Page pill lead", UDim2.fromScale(0.07, 0.22), UDim2.fromScale(0.018, 0.07), rank.colour)
+	pagePillLead.BackgroundTransparency = 0.35
+	pagePillLead.ZIndex = 4
 	local pageRank = frame(page, "Page rank badge", UDim2.fromScale(0.72, 0.21), UDim2.fromScale(0.21, 0.09), RARITY_BAR_INK)
 	pageRank.ZIndex = 4
 	local pageRankCorner = Instance.new("UICorner")
@@ -1138,13 +2022,33 @@ function CardArt.page(parent, g, opts)
 	pageRankText.TextStrokeColor3 = RARITY_BAR_INK
 	pageRankText.TextStrokeTransparency = 0.55
 	pageRankText.ZIndex = 5
+	pageRankText.TextScaled = false
+	pageRankText.TextSize = CardArt.LINE_SIZE
 	local pageRankTop = frame(pageRank, "Page rank top", UDim2.fromScale(0.08, 0.08), UDim2.fromScale(0.84, 0.12), TITLE_HIGHLIGHT_INK)
 	pageRankTop.BackgroundTransparency = 0.35
 	pageRankTop.ZIndex = 6
 	local pageRankFoot = frame(pageRank, "Page rank foot", UDim2.fromScale(0.08, 0.8), UDim2.fromScale(0.84, 0.12), TITLE_BAR_INK)
 	pageRankFoot.BackgroundTransparency = 0.55
 	pageRankFoot.ZIndex = 6
+	local pageRankSideLeft = frame(pageRank, "Page rank side left", UDim2.fromScale(0.04, 0.2), UDim2.fromScale(0.04, 0.6), FRAME_RIM)
+	pageRankSideLeft.BackgroundTransparency = 0.6
+	pageRankSideLeft.ZIndex = 6
+	local pageRankSideRight = frame(pageRank, "Page rank side right", UDim2.fromScale(0.92, 0.2), UDim2.fromScale(0.04, 0.6), FRAME_RIM)
+	pageRankSideRight.BackgroundTransparency = 0.6
+	pageRankSideRight.ZIndex = 6
 
+	local pageRankCornerTopLeft = frame(pageRank, "Page rank corner top left", UDim2.fromScale(0.04, 0.08), UDim2.fromScale(0.04, 0.12), FRAME_RIM)
+	pageRankCornerTopLeft.BackgroundTransparency = 0.6
+	pageRankCornerTopLeft.ZIndex = 6
+	local pageRankCornerTopRight = frame(pageRank, "Page rank corner top right", UDim2.fromScale(0.92, 0.08), UDim2.fromScale(0.04, 0.12), FRAME_RIM)
+	pageRankCornerTopRight.BackgroundTransparency = 0.6
+	pageRankCornerTopRight.ZIndex = 6
+	local pageRankCornerBottomLeft = frame(pageRank, "Page rank corner bottom left", UDim2.fromScale(0.04, 0.80), UDim2.fromScale(0.04, 0.12), FRAME_RIM)
+	pageRankCornerBottomLeft.BackgroundTransparency = 0.6
+	pageRankCornerBottomLeft.ZIndex = 6
+	local pageRankCornerBottomRight = frame(pageRank, "Page rank corner bottom right", UDim2.fromScale(0.92, 0.80), UDim2.fromScale(0.04, 0.12), FRAME_RIM)
+	pageRankCornerBottomRight.BackgroundTransparency = 0.6
+	pageRankCornerBottomRight.ZIndex = 6
 	local sentenceBox = frame(page, "Description box", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.88, 0.38), TEXT_BOX_INK)
 	sentenceBox.ZIndex = 1
 	local sentenceEdge = Instance.new("UIStroke")
@@ -1156,9 +2060,99 @@ function CardArt.page(parent, g, opts)
 	local sentenceTop = frame(sentenceBox, "Description top", UDim2.fromScale(0.04, 0.04), UDim2.fromScale(0.92, 0.02), TITLE_HIGHLIGHT_INK)
 	sentenceTop.BackgroundTransparency = 0.5
 	sentenceTop.ZIndex = 2
+	local sentenceTopCapLeft = frame(sentenceBox, "Description top cap left", UDim2.fromScale(0.032, 0.034), UDim2.fromScale(0.012, 0.032), FRAME_RIM)
+	sentenceTopCapLeft.BackgroundTransparency = 0.55
+	sentenceTopCapLeft.ZIndex = 2
+	local sentenceTopCapRight = frame(sentenceBox, "Description top cap right", UDim2.fromScale(0.956, 0.034), UDim2.fromScale(0.012, 0.032), FRAME_RIM)
+	sentenceTopCapRight.BackgroundTransparency = 0.7
+	sentenceTopCapRight.ZIndex = 2
 	local sentenceFoot = frame(sentenceBox, "Description foot", UDim2.fromScale(0.04, 0.94), UDim2.fromScale(0.92, 0.04), FRAME_RIM)
 	sentenceFoot.BackgroundTransparency = 0.6
 	sentenceFoot.ZIndex = 2
+	local sentenceFootCapLeft = frame(sentenceBox, "Description foot cap left", UDim2.fromScale(0.032, 0.932), UDim2.fromScale(0.012, 0.056), FRAME_RIM)
+	sentenceFootCapLeft.BackgroundTransparency = 0.55
+	sentenceFootCapLeft.ZIndex = 2
+	local sentenceFootCapRight = frame(sentenceBox, "Description foot cap right", UDim2.fromScale(0.956, 0.932), UDim2.fromScale(0.012, 0.056), FRAME_RIM)
+	sentenceFootCapRight.BackgroundTransparency = 0.7
+	sentenceFootCapRight.ZIndex = 2
+	local sentenceFootInner = frame(sentenceBox, "Description foot inner", UDim2.fromScale(0.04, 0.92), UDim2.fromScale(0.92, 0.02), FRAME_INK)
+	sentenceFootInner.BackgroundTransparency = 0.55
+	sentenceFootInner.ZIndex = 3
+	local sentenceSide = frame(sentenceBox, "Description side", UDim2.fromScale(0.04, 0.12), UDim2.fromScale(0.015, 0.76), FRAME_RIM)
+	sentenceSide.BackgroundTransparency = 0.55
+	sentenceSide.ZIndex = 2
+	local sentenceCornerLeft = frame(sentenceBox, "Description top corner left", UDim2.fromScale(0.04, 0.06), UDim2.fromScale(0.015, 0.06), FRAME_RIM)
+	sentenceCornerLeft.BackgroundTransparency = 0.55
+	sentenceCornerLeft.ZIndex = 2
+	local sentenceRight = frame(sentenceBox, "Description right", UDim2.fromScale(0.945, 0.12), UDim2.fromScale(0.015, 0.76), FRAME_RIM)
+	sentenceRight.BackgroundTransparency = 0.7
+	sentenceRight.ZIndex = 2
+	local sentenceCornerRight = frame(sentenceBox, "Description top corner right", UDim2.fromScale(0.945, 0.06), UDim2.fromScale(0.015, 0.06), FRAME_RIM)
+	sentenceCornerRight.BackgroundTransparency = 0.7
+	sentenceCornerRight.ZIndex = 2
+	local sentenceFootCornerLeft = frame(sentenceBox, "Description foot corner left", UDim2.fromScale(0.04, 0.88), UDim2.fromScale(0.015, 0.06), FRAME_RIM)
+	sentenceFootCornerLeft.BackgroundTransparency = 0.55
+	sentenceFootCornerLeft.ZIndex = 2
+	local sentenceFootCornerRight = frame(sentenceBox, "Description foot corner right", UDim2.fromScale(0.945, 0.88), UDim2.fromScale(0.015, 0.06), FRAME_RIM)
+	sentenceFootCornerRight.BackgroundTransparency = 0.7
+	sentenceFootCornerRight.ZIndex = 2
+	local sentenceAccent = frame(page, "Description accent", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.88, 0.008), rank.colour)
+	sentenceAccent.BackgroundTransparency = 0.55
+	sentenceAccent.ZIndex = 3
+	local sentenceAccentCapLeft = frame(page, "Description accent cap left", UDim2.fromScale(0.057, 0.336), UDim2.fromScale(0.006, 0.016), FRAME_RIM)
+	sentenceAccentCapLeft.BackgroundTransparency = 0.5
+	sentenceAccentCapLeft.ZIndex = 4
+	local sentenceAccentCapRight = frame(page, "Description accent cap right", UDim2.fromScale(0.937, 0.336), UDim2.fromScale(0.006, 0.016), FRAME_RIM)
+	sentenceAccentCapRight.BackgroundTransparency = 0.5
+	sentenceAccentCapRight.ZIndex = 4
+	local descriptionStrap = frame(page, "Description strap", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.03, 0.38), rank.colour)
+	descriptionStrap.BackgroundTransparency = 0.4
+	descriptionStrap.ZIndex = 4
+	local descriptionStrapCapTop = frame(page, "Description strap cap top", UDim2.fromScale(0.058, 0.333), UDim2.fromScale(0.034, 0.014), FRAME_RIM)
+	descriptionStrapCapTop.BackgroundTransparency = 0.5
+	descriptionStrapCapTop.ZIndex = 5
+	local descriptionStrapCapBottom = frame(page, "Description strap cap bottom", UDim2.fromScale(0.058, 0.706), UDim2.fromScale(0.034, 0.014), FRAME_RIM)
+	descriptionStrapCapBottom.BackgroundTransparency = 0.5
+	descriptionStrapCapBottom.ZIndex = 5
+	local descriptionStrapCapLeft = frame(page, "Description strap cap left", UDim2.fromScale(0.055, 0.35), UDim2.fromScale(0.008, 0.36), FRAME_RIM)
+	descriptionStrapCapLeft.BackgroundTransparency = 0.55
+	descriptionStrapCapLeft.ZIndex = 5
+	local descriptionStrapCapRight = frame(page, "Description strap cap right", UDim2.fromScale(0.087, 0.35), UDim2.fromScale(0.008, 0.36), FRAME_RIM)
+	descriptionStrapCapRight.BackgroundTransparency = 0.60
+	descriptionStrapCapRight.ZIndex = 5
+	local descriptionStrapCornerTopLeft = frame(page, "Description strap corner top left", UDim2.fromScale(0.058, 0.333), UDim2.fromScale(0.006, 0.006), FRAME_RIM)
+	descriptionStrapCornerTopLeft.BackgroundTransparency = 0.55
+	descriptionStrapCornerTopLeft.ZIndex = 6
+	local descriptionStrapCornerTopRight = frame(page, "Description strap corner top right", UDim2.fromScale(0.086, 0.333), UDim2.fromScale(0.006, 0.006), FRAME_RIM)
+	descriptionStrapCornerTopRight.BackgroundTransparency = 0.55
+	descriptionStrapCornerTopRight.ZIndex = 6
+	local descriptionStrapCornerBottomLeft = frame(page, "Description strap corner bottom left", UDim2.fromScale(0.058, 0.714), UDim2.fromScale(0.006, 0.006), FRAME_RIM)
+	descriptionStrapCornerBottomLeft.BackgroundTransparency = 0.55
+	descriptionStrapCornerBottomLeft.ZIndex = 6
+	local descriptionStrapCornerBottomRight = frame(page, "Description strap corner bottom right", UDim2.fromScale(0.086, 0.714), UDim2.fromScale(0.006, 0.006), FRAME_RIM)
+	descriptionStrapCornerBottomRight.BackgroundTransparency = 0.55
+	descriptionStrapCornerBottomRight.ZIndex = 6
+	local sentencePlate = frame(page, "Sentence plate", UDim2.fromScale(0.09, 0.35), UDim2.fromScale(0.82, 0.36), INK)
+	sentencePlate.BackgroundTransparency = 0.35
+	sentencePlate.ZIndex = 2
+	local sentencePlateRailLeft = frame(sentencePlate, "Sentence plate rail left", UDim2.fromScale(0.015, 0.12), UDim2.fromScale(0.012, 0.76), FRAME_RIM)
+	sentencePlateRailLeft.BackgroundTransparency = 0.65
+	sentencePlateRailLeft.ZIndex = 3
+	local sentencePlateRailRight = frame(sentencePlate, "Sentence plate rail right", UDim2.fromScale(0.973, 0.12), UDim2.fromScale(0.012, 0.76), FRAME_RIM)
+	sentencePlateRailRight.BackgroundTransparency = 0.65
+	sentencePlateRailRight.ZIndex = 3
+	local sentencePlateRailCapTopLeft = frame(sentencePlate, "Sentence plate rail cap top left", UDim2.fromScale(0.012, 0.10), UDim2.fromScale(0.018, 0.03), FRAME_RIM)
+	sentencePlateRailCapTopLeft.BackgroundTransparency = 0.55
+	sentencePlateRailCapTopLeft.ZIndex = 4
+	local sentencePlateRailCapTopRight = frame(sentencePlate, "Sentence plate rail cap top right", UDim2.fromScale(0.970, 0.10), UDim2.fromScale(0.018, 0.03), FRAME_RIM)
+	sentencePlateRailCapTopRight.BackgroundTransparency = 0.55
+	sentencePlateRailCapTopRight.ZIndex = 4
+	local sentencePlateRailCapBottomLeft = frame(sentencePlate, "Sentence plate rail cap bottom left", UDim2.fromScale(0.012, 0.88), UDim2.fromScale(0.018, 0.03), FRAME_RIM)
+	sentencePlateRailCapBottomLeft.BackgroundTransparency = 0.55
+	sentencePlateRailCapBottomLeft.ZIndex = 4
+	local sentencePlateRailCapBottomRight = frame(sentencePlate, "Sentence plate rail cap bottom right", UDim2.fromScale(0.970, 0.88), UDim2.fromScale(0.018, 0.03), FRAME_RIM)
+	sentencePlateRailCapBottomRight.BackgroundTransparency = 0.55
+	sentencePlateRailCapBottomRight.ZIndex = 4
 	local sentenceRaw = type(g.ability) == "string" and g.ability or ""
 	local sentenceText = string.gsub(sentenceRaw, "%c+", " ")
 	local sentence = text(page, "Ability sentence", { x = 0.09, y = 0.36, w = 0.82, h = 0.34 }, Enum.Font.BuilderSans,
@@ -1167,6 +2161,10 @@ function CardArt.page(parent, g, opts)
 	sentence.TextTruncate = Enum.TextTruncate.AtEnd
 	sentence.TextYAlignment = Enum.TextYAlignment.Top
 	sentence.ZIndex = 5
+	sentence.TextScaled = false
+	sentence.TextSize = CardArt.LINE_SIZE
+	sentence.TextStrokeColor3 = TITLE_BAR_INK
+	sentence.TextStrokeTransparency = 0.55
 
 	local statStrip = frame(page, "Page stat strip", UDim2.fromScale(0.06, 0.76), UDim2.fromScale(0.88, 0.09), RARITY_BAR_INK)
 	statStrip.ZIndex = 1
@@ -1182,6 +2180,86 @@ function CardArt.page(parent, g, opts)
 	local statFoot = frame(statStrip, "Page stat foot", UDim2.fromScale(0.04, 0.86), UDim2.fromScale(0.92, 0.1), FRAME_INK)
 	statFoot.BackgroundTransparency = 0.55
 	statFoot.ZIndex = 2
+	local statSide = frame(statStrip, "Page stat side", UDim2.fromScale(0.04, 0.24), UDim2.fromScale(0.015, 0.52), FRAME_RIM)
+	statSide.BackgroundTransparency = 0.6
+	statSide.ZIndex = 2
+	local statLip = frame(statStrip, "Page stat lip", UDim2.fromScale(0.04, 0.74), UDim2.fromScale(0.92, 0.08), Color3.fromRGB(186, 176, 158))
+	statLip.BackgroundTransparency = 0.55
+	statLip.ZIndex = 3
+	local statLipCapLeft = frame(statStrip, "Page stat lip cap left", UDim2.fromScale(0.03, 0.72), UDim2.fromScale(0.015, 0.12), Color3.fromRGB(186, 176, 158))
+	statLipCapLeft.BackgroundTransparency = 0.55
+	statLipCapLeft.ZIndex = 3
+	local statLipCapRight = frame(statStrip, "Page stat lip cap right", UDim2.fromScale(0.955, 0.72), UDim2.fromScale(0.015, 0.12), Color3.fromRGB(186, 176, 158))
+	statLipCapRight.BackgroundTransparency = 0.55
+	statLipCapRight.ZIndex = 3
+	local statRight = frame(statStrip, "Page stat right", UDim2.fromScale(0.965, 0.24), UDim2.fromScale(0.015, 0.52), FRAME_RIM)
+	statRight.BackgroundTransparency = 0.7
+	statRight.ZIndex = 2
+	local statCornerLeft = frame(statStrip, "Page stat corner left", UDim2.fromScale(0.04, 0.18), UDim2.fromScale(0.015, 0.06), FRAME_RIM)
+	statCornerLeft.BackgroundTransparency = 0.6
+	statCornerLeft.ZIndex = 2
+
+	local statCornerRight = frame(statStrip, "Page stat corner right", UDim2.fromScale(0.965, 0.18), UDim2.fromScale(0.015, 0.06), FRAME_RIM)
+	statCornerRight.BackgroundTransparency = 0.7
+	statCornerRight.ZIndex = 2
+	local statCornerBottomLeft = frame(statStrip, "Page stat corner bottom left", UDim2.fromScale(0.04, 0.76), UDim2.fromScale(0.015, 0.10), FRAME_RIM)
+	statCornerBottomLeft.BackgroundTransparency = 0.6
+	statCornerBottomLeft.ZIndex = 2
+	local statCornerBottomRight = frame(statStrip, "Page stat corner bottom right", UDim2.fromScale(0.965, 0.76), UDim2.fromScale(0.015, 0.10), FRAME_RIM)
+	statCornerBottomRight.BackgroundTransparency = 0.7
+	statCornerBottomRight.ZIndex = 2
+	local pageFactsRule = frame(page, "Page facts rule", UDim2.fromScale(0.06, 0.748), UDim2.fromScale(0.88, 0.012), Color3.fromRGB(186, 176, 158))
+	pageFactsRule.BackgroundTransparency = 0.35
+	pageFactsRule.ZIndex = 3
+	local pageFactsLeft = frame(page, "Page facts left", UDim2.fromScale(0.06, 0.744), UDim2.fromScale(0.006, 0.020), FRAME_RIM)
+	pageFactsLeft.BackgroundTransparency = 0.5
+	pageFactsLeft.ZIndex = 3
+	local pageFactsRight = frame(page, "Page facts right", UDim2.fromScale(0.934, 0.744), UDim2.fromScale(0.006, 0.020), FRAME_RIM)
+	pageFactsRight.BackgroundTransparency = 0.5
+	pageFactsRight.ZIndex = 3
+	local factsPlate = frame(page, "Facts plate", UDim2.fromScale(0.08, 0.755), UDim2.fromScale(0.84, 0.10), INK)
+	factsPlate.BackgroundTransparency = 0.4
+	factsPlate.ZIndex = 4
+	local factsPlateTop = frame(factsPlate, "Facts plate top rail", UDim2.fromScale(0.02, 0.06), UDim2.fromScale(0.96, 0.04), TITLE_HIGHLIGHT_INK)
+	factsPlateTop.BackgroundTransparency = 0.55
+	factsPlateTop.ZIndex = 5
+	local factsPlateBase = frame(factsPlate, "Facts plate base rail", UDim2.fromScale(0.02, 0.90), UDim2.fromScale(0.96, 0.04), FRAME_RIM)
+	factsPlateBase.BackgroundTransparency = 0.6
+	factsPlateBase.ZIndex = 5
+	local factsPlateRailLeft = frame(factsPlate, "Facts plate rail left", UDim2.fromScale(0.02, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
+	factsPlateRailLeft.BackgroundTransparency = 0.6
+	factsPlateRailLeft.ZIndex = 5
+	local factsPlateRailRight = frame(factsPlate, "Facts plate rail right", UDim2.fromScale(0.96, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
+	factsPlateRailRight.BackgroundTransparency = 0.6
+	factsPlateRailRight.ZIndex = 5
+	local factsPlateCornerBottomRight = frame(factsPlate, "Facts plate corner bottom right", UDim2.fromScale(0.96, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	factsPlateCornerBottomRight.BackgroundTransparency = 0.6
+	factsPlateCornerBottomRight.ZIndex = 5
+	local factsPlateCornerBottomLeft = frame(factsPlate, "Facts plate corner bottom left", UDim2.fromScale(0.02, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	factsPlateCornerBottomLeft.BackgroundTransparency = 0.6
+	factsPlateCornerBottomLeft.ZIndex = 5
+	local factsPlateCornerTopRight = frame(factsPlate, "Facts plate corner top right", UDim2.fromScale(0.96, 0.10), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	factsPlateCornerTopRight.BackgroundTransparency = 0.6
+	factsPlateCornerTopRight.ZIndex = 5
+	local factsPlateCornerTopLeft = frame(factsPlate, "Facts plate corner top left", UDim2.fromScale(0.02, 0.10), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	factsPlateCornerTopLeft.BackgroundTransparency = 0.6
+	factsPlateCornerTopLeft.ZIndex = 5
+	if type(g.family) ~= "string" or type(g.role) ~= "string" or type(g.rarity) ~= "string" then
+		local safeFactsRow = {}
+		for key, value in pairs(g) do
+			safeFactsRow[key] = value
+		end
+		if type(safeFactsRow.family) ~= "string" then
+			safeFactsRow.family = ""
+		end
+		if type(safeFactsRow.role) ~= "string" then
+			safeFactsRow.role = ""
+		end
+		if type(safeFactsRow.rarity) ~= "string" then
+			safeFactsRow.rarity = "Rough"
+		end
+		g = safeFactsRow
+	end
 	local facts = text(page, "Facts", { x = 0.09, y = 0.765, w = 0.82, h = 0.08 }, Enum.Font.BuilderSans, rank.colour,
 		string.format("%s gem   -   %s trade   -   %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left
@@ -1213,6 +2291,48 @@ function CardArt.page(parent, g, opts)
 	bondTrackEdge.Transparency = 0.4
 	bondTrackEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	bondTrackEdge.Parent = bondTrack
+	local bondTrackLip = frame(bondTrack, "Bond track lip", UDim2.fromScale(0.02, 0.18), UDim2.fromScale(0.96, 0.28), Color3.fromRGB(186, 176, 158))
+	bondTrackLip.BackgroundTransparency = 0.65
+	bondTrackLip.ZIndex = 4
+	local bondTrackTop = frame(bondTrack, "Bond track top rail", UDim2.fromScale(0.02, 0.04), UDim2.fromScale(0.96, 0.12), FRAME_RIM)
+	bondTrackTop.BackgroundTransparency = 0.65
+	bondTrackTop.ZIndex = 4
+	local bondTrackTopCapLeft = frame(bondTrack, "Bond track top rail cap left", UDim2.fromScale(0.02, 0.04), UDim2.fromScale(0.02, 0.12), FRAME_RIM)
+	bondTrackTopCapLeft.BackgroundTransparency = 0.65
+	bondTrackTopCapLeft.ZIndex = 4
+	local bondTrackTopCapRight = frame(bondTrack, "Bond track top rail cap right", UDim2.fromScale(0.96, 0.04), UDim2.fromScale(0.02, 0.12), FRAME_RIM)
+	bondTrackTopCapRight.BackgroundTransparency = 0.65
+	bondTrackTopCapRight.ZIndex = 4
+	local bondTrackLeft = frame(bondTrack, "Bond track left", UDim2.fromScale(0.02, 0.18), UDim2.fromScale(0.02, 0.64), FRAME_RIM)
+	bondTrackLeft.BackgroundTransparency = 0.6
+	bondTrackLeft.ZIndex = 4
+	local bondTrackRight = frame(bondTrack, "Bond track right", UDim2.fromScale(0.96, 0.18), UDim2.fromScale(0.02, 0.64), FRAME_RIM)
+	bondTrackRight.BackgroundTransparency = 0.6
+	bondTrackRight.ZIndex = 4
+	local bondTrackCornerLeft = frame(bondTrack, "Bond track corner left", UDim2.fromScale(0.02, 0.16), UDim2.fromScale(0.02, 0.02), FRAME_RIM)
+	bondTrackCornerLeft.BackgroundTransparency = 0.6
+	bondTrackCornerLeft.ZIndex = 4
+	local bondTrackCornerRight = frame(bondTrack, "Bond track corner right", UDim2.fromScale(0.96, 0.16), UDim2.fromScale(0.02, 0.02), FRAME_RIM)
+	bondTrackCornerRight.BackgroundTransparency = 0.6
+	bondTrackCornerRight.ZIndex = 4
+	local bondTrackCornerBottomRight = frame(bondTrack, "Bond track corner bottom right", UDim2.fromScale(0.96, 0.80), UDim2.fromScale(0.02, 0.02), FRAME_RIM)
+	bondTrackCornerBottomRight.BackgroundTransparency = 0.6
+	bondTrackCornerBottomRight.ZIndex = 4
+	local bondTrackCornerBottomLeft = frame(bondTrack, "Bond track corner bottom left", UDim2.fromScale(0.02, 0.80), UDim2.fromScale(0.02, 0.02), FRAME_RIM)
+	bondTrackCornerBottomLeft.BackgroundTransparency = 0.6
+	bondTrackCornerBottomLeft.ZIndex = 4
+	local bondTrackBase = frame(bondTrack, "Bond track base", UDim2.fromScale(0.02, 0.78), UDim2.fromScale(0.96, 0.1), FRAME_INK)
+	bondTrackBase.BackgroundTransparency = 0.55
+	bondTrackBase.ZIndex = 4
+	local bondBand = frame(bondTrack, "Bond band", UDim2.fromScale(0.04, 0.34), UDim2.fromScale(0.92, 0.32), Color3.fromRGB(186, 176, 158))
+	bondBand.BackgroundTransparency = 0.55
+	bondBand.ZIndex = 4
+	local bondBandEndLeft = frame(bondTrack, "Bond band end left", UDim2.fromScale(0.04, 0.34), UDim2.fromScale(0.02, 0.32), FRAME_RIM)
+	bondBandEndLeft.BackgroundTransparency = 0.55
+	bondBandEndLeft.ZIndex = 5
+	local bondBandEndRight = frame(bondTrack, "Bond band end right", UDim2.fromScale(0.94, 0.34), UDim2.fromScale(0.02, 0.32), FRAME_RIM)
+	bondBandEndRight.BackgroundTransparency = 0.55
+	bondBandEndRight.ZIndex = 5
 	local bondFill = frame(bondTrack, "Bond fill", UDim2.fromScale(0, 0), UDim2.fromScale(math.clamp(rawBond, 0, 1), 1), rank.colour)
 	bondFill.ZIndex = 3
 	local bondFillCorner = Instance.new("UICorner")
@@ -1222,10 +2342,77 @@ function CardArt.page(parent, g, opts)
 	local bondFillTop = frame(bondFill, "Bond fill top", UDim2.fromOffset(0, 0), UDim2.new(1, 0, 0, 1), TITLE_HIGHLIGHT_INK)
 	bondFillTop.BackgroundTransparency = 0.55
 	bondFillTop.ZIndex = 4
+	local bondFillRailLeft = Instance.new("Frame")
+	bondFillRailLeft.Name = "Bond fill rail left"
+	bondFillRailLeft.Position = UDim2.new(0, 0, 0, 0)
+	bondFillRailLeft.Size = UDim2.new(0, 1, 1, 0)
+	bondFillRailLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	bondFillRailLeft.BackgroundTransparency = 0.65
+	bondFillRailLeft.BorderSizePixel = 0
+	bondFillRailLeft.ZIndex = 4
+	bondFillRailLeft.Parent = bondFill
+	local bondFillRailRight = Instance.new("Frame")
+	bondFillRailRight.Name = "Bond fill rail right"
+	bondFillRailRight.AnchorPoint = Vector2.new(1, 0)
+	bondFillRailRight.Position = UDim2.new(0, 1, 0, 0)
+	bondFillRailRight.Size = UDim2.new(0, 1, 1, 0)
+	bondFillRailRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	bondFillRailRight.BackgroundTransparency = 0.65
+	bondFillRailRight.BorderSizePixel = 0
+	bondFillRailRight.ZIndex = 4
+	bondFillRailRight.Parent = bondFill
+	local bondFillBase = Instance.new("Frame")
+	bondFillBase.Name = "Bond fill base"
+	bondFillBase.Position = UDim2.new(0, 0, 1, -1)
+	bondFillBase.Size = UDim2.new(1, 0, 0, 1)
+	bondFillBase.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	bondFillBase.BackgroundTransparency = 0.6
+	bondFillBase.BorderSizePixel = 0
+	bondFillBase.ZIndex = 4
+	bondFillBase.Parent = bondFill
 	local bondLine = text(page, "Bond line", { x = 0.09, y = 0.888, w = 0.82, h = 0.045 }, Enum.Font.BuilderSansBold, PAPER,
 		string.format("LV %d - BOND %d%%", level, bondPercent))
 	bondLine.TextXAlignment = Enum.TextXAlignment.Left
 	bondLine.ZIndex = 5
+	bondLine.TextScaled = false
+	bondLine.TextSize = CardArt.LINE_SIZE
+	local bondLinePlate = frame(page, "Bond line plate", UDim2.fromScale(0.09, 0.887), UDim2.fromScale(0.82, 0.047), INK)
+	bondLinePlate.BackgroundTransparency = 0.4
+	bondLinePlate.ZIndex = 4
+	local bondLinePlateTop = frame(bondLinePlate, "Bond line plate top rail", UDim2.fromScale(0.02, 0.06), UDim2.fromScale(0.96, 0.04), TITLE_HIGHLIGHT_INK)
+	bondLinePlateTop.BackgroundTransparency = 0.55
+	bondLinePlateTop.ZIndex = 5
+	local bondLinePlateBase = frame(bondLinePlate, "Bond line plate base rail", UDim2.fromScale(0.02, 0.90), UDim2.fromScale(0.96, 0.04), FRAME_RIM)
+	bondLinePlateBase.BackgroundTransparency = 0.6
+	bondLinePlateBase.ZIndex = 5
+	local bondLinePlateRailLeft = frame(bondLinePlate, "Bond line plate rail left", UDim2.fromScale(0.02, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
+	bondLinePlateRailLeft.BackgroundTransparency = 0.6
+	bondLinePlateRailLeft.ZIndex = 5
+	local bondLinePlateRailRight = frame(bondLinePlate, "Bond line plate rail right", UDim2.fromScale(0.96, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
+	bondLinePlateRailRight.BackgroundTransparency = 0.6
+	bondLinePlateRailRight.ZIndex = 5
+	local bondLinePlateCornerBottomRight = frame(bondLinePlate, "Bond line plate corner bottom right", UDim2.fromScale(0.96, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	bondLinePlateCornerBottomRight.BackgroundTransparency = 0.6
+	bondLinePlateCornerBottomRight.ZIndex = 5
+	local bondLinePlateCornerBottomLeft = frame(bondLinePlate, "Bond line plate corner bottom left", UDim2.fromScale(0.02, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	bondLinePlateCornerBottomLeft.BackgroundTransparency = 0.6
+	bondLinePlateCornerBottomLeft.ZIndex = 5
+	local bondLinePlateCornerTopRight = frame(bondLinePlate, "Bond line plate corner top right", UDim2.fromScale(0.96, 0.10), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	bondLinePlateCornerTopRight.BackgroundTransparency = 0.6
+	bondLinePlateCornerTopRight.ZIndex = 5
+	local bondLinePlateCornerTopLeft = frame(bondLinePlate, "Bond line plate corner top left", UDim2.fromScale(0.02, 0.10), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	bondLinePlateCornerTopLeft.BackgroundTransparency = 0.6
+	bondLinePlateCornerTopLeft.ZIndex = 5
+	bondLine.TextStrokeColor3 = TITLE_BAR_INK
+	bondLine.TextStrokeTransparency = 0.35
+	if g.heritage ~= nil and type(g.heritage) ~= "string" then
+		local safeHeritageRow = {}
+		for key, value in pairs(g) do
+			safeHeritageRow[key] = value
+		end
+		safeHeritageRow.heritage = nil
+		g = safeHeritageRow
+	end
 	-- Pass 108: heritage is a plain label on the tap page only. It never shows on the card face.
 	if g.heritage and g.heritage ~= "" then
 		if type(g.heritage) ~= "string" then
@@ -1236,12 +2423,57 @@ function CardArt.page(parent, g, opts)
 			return page
 		end
 		local heritageRule = frame(page, "Heritage rule", UDim2.fromScale(0.09, 0.934), UDim2.fromScale(0.82, 0.004), FRAME_RIM)
+		heritageRule.BackgroundTransparency = 0.5
+		local heritageRuleBright = frame(page, "Heritage rule bright", UDim2.fromScale(0.09, 0.933), UDim2.fromScale(0.82, 0.007), Color3.fromRGB(186, 176, 158))
+		heritageRuleBright.BackgroundTransparency = 0.3
+		heritageRuleBright.ZIndex = 4
 		heritageRule.ZIndex = 3
+		local heritageRuleLeft = frame(page, "Heritage rule left", UDim2.fromScale(0.09, 0.931), UDim2.fromScale(0.006, 0.014), FRAME_RIM)
+		heritageRuleLeft.BackgroundTransparency = 0.5
+		heritageRuleLeft.ZIndex = 3
+		local heritageRuleRight = frame(page, "Heritage rule right", UDim2.fromScale(0.904, 0.931), UDim2.fromScale(0.006, 0.014), FRAME_RIM)
+		heritageRuleRight.BackgroundTransparency = 0.5
+		heritageRuleRight.ZIndex = 3
+		local heritagePlate = frame(page, "Heritage plate", UDim2.fromScale(0.09, 0.936), UDim2.fromScale(0.82, 0.05), INK)
+		heritagePlate.BackgroundTransparency = 0.4
+		heritagePlate.ZIndex = 4
+		local heritagePlateTop = frame(heritagePlate, "Heritage plate top rail", UDim2.fromScale(0.02, 0.06), UDim2.fromScale(0.96, 0.04), TITLE_HIGHLIGHT_INK)
+		heritagePlateTop.BackgroundTransparency = 0.55
+		heritagePlateTop.ZIndex = 5
+
+		local heritagePlateBase = frame(heritagePlate, "Heritage plate base rail", UDim2.fromScale(0.02, 0.90), UDim2.fromScale(0.96, 0.04), FRAME_RIM)
+		heritagePlateBase.BackgroundTransparency = 0.6
+		heritagePlateBase.ZIndex = 5
+		local heritagePlateRailLeft = frame(heritagePlate, "Heritage plate rail left", UDim2.fromScale(0.02, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
+		heritagePlateRailLeft.BackgroundTransparency = 0.6
+		heritagePlateRailLeft.ZIndex = 5
+		local heritagePlateRailRight = frame(heritagePlate, "Heritage plate rail right", UDim2.fromScale(0.96, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
+		heritagePlateRailRight.BackgroundTransparency = 0.6
+		heritagePlateRailRight.ZIndex = 5
+	local heritagePlateCornerBottomRight = frame(heritagePlate, "Heritage plate corner bottom right", UDim2.fromScale(0.96, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	heritagePlateCornerBottomRight.BackgroundTransparency = 0.6
+	heritagePlateCornerBottomRight.ZIndex = 5
+	local heritagePlateCornerBottomLeft = frame(heritagePlate, "Heritage plate corner bottom left", UDim2.fromScale(0.02, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	heritagePlateCornerBottomLeft.BackgroundTransparency = 0.6
+	heritagePlateCornerBottomLeft.ZIndex = 5
+	local heritagePlateCornerTopRight = frame(heritagePlate, "Heritage plate corner top right", UDim2.fromScale(0.96, 0.10), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	heritagePlateCornerTopRight.BackgroundTransparency = 0.6
+	heritagePlateCornerTopRight.ZIndex = 5
+	local heritagePlateCornerTopLeft = frame(heritagePlate, "Heritage plate corner top left", UDim2.fromScale(0.02, 0.10), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	heritagePlateCornerTopLeft.BackgroundTransparency = 0.6
+	heritagePlateCornerTopLeft.ZIndex = 5
 		local heritageLine = text(page, "Heritage", { x = 0.09, y = 0.94, w = 0.82, h = 0.05 }, Enum.Font.BuilderSans,
 			trimOf(g), heritageText)
 		heritageLine.TextXAlignment = Enum.TextXAlignment.Left
 		heritageLine.TextTransparency = 0.25
+		heritageLine.TextColor3 = tint(trimOf(g), PAGE_INK, 0.55)
 		heritageLine.ZIndex = 5
+		heritageLine.TextScaled = false
+		heritageLine.TextSize = CardArt.LINE_SIZE
+		heritageLine.TextStrokeColor3 = TITLE_BAR_INK
+		heritageLine.TextStrokeTransparency = 0.4
+		heritageLine.Position = UDim2.fromScale(0.09, 0.938)
+		heritageLine.Size = UDim2.fromScale(0.82, 0.044)
 	end
 	return page
 end

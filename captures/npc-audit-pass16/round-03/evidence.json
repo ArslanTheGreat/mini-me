@@ -1,0 +1,17 @@
+{
+  "pass": 16,
+  "round": 3,
+  "title": "People.rigOf guards the joint IsA check inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "aba5500e",
+  "test_file": "scripts/test/test_npc_pass16_round03.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/People.luau",
+    "projects/hidden-gems/Server/People.luau",
+    "scripts/test/test_npc_pass16_round03.py"
+  ]
+}

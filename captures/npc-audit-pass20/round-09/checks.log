@@ -1,0 +1,16 @@
+BEFORE FIX:
+======================================================================
+FAIL: test_three_short_lines (scripts.test.test_npc_pass20_round09.NpcPass20Round09.test_three_short_lines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/d6e2ee0b954c866844ee7721/scripts/test/test_npc_pass20_round09.py", line 16, in test_three_short_lines
+    self.assertEqual(3, len(lines), f"{lines} {path}")
+AssertionError: 3 != 1 : ['Good spot to watch the Deep Well.'] /workspace/chats/d6e2ee0b954c866844ee7721/projects/hidden-gems-beta/src/server/TownFolk.luau
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0

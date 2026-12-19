@@ -10,6 +10,8 @@ local Light = {}
 
 local folder = nil
 local lights = 0
+local started = false
+local hosts = {}
 
 local WARM = Color3.fromRGB(246, 190, 120)
 local WARM_HOT = Color3.fromRGB(255, 200, 130)
@@ -17,6 +19,14 @@ local COOL = Color3.fromRGB(150, 160, 190)
 local SEAM = Color3.fromRGB(150, 220, 210)
 
 local function spot(name, pos, brightness, range, colour, angle)
+	if type(name) ~= "string" or typeof(pos) ~= "Vector3" or type(brightness) ~= "number" or type(range) ~= "number" or typeof(colour) ~= "Color3" or (angle ~= nil and type(angle) ~= "number")
+		or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z
+		or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge
+		or brightness ~= brightness or math.abs(brightness) == math.huge
+		or range ~= range or math.abs(range) == math.huge
+		or (angle ~= nil and (angle ~= angle or math.abs(angle) == math.huge)) then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -37,10 +47,20 @@ local function spot(name, pos, brightness, range, colour, angle)
 	s.Shadows = false
 	s.Parent = p
 	lights += 1
+	table.insert(hosts, p)
 	return p
 end
 
 local function point(name, pos, brightness, range, colour, parent)
+	if typeof(pos) ~= "Vector3" or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
+		return nil
+	end
+	if type(brightness) ~= "number" or brightness ~= brightness or math.abs(brightness) == math.huge or type(range) ~= "number" or range ~= range or math.abs(range) == math.huge or typeof(colour) ~= "Color3" then
+		return nil
+	end
+	if typeof(parent) ~= "Instance" then
+		parent = nil
+	end
 	local host = parent
 	if not host then
 		host = Instance.new("Part")
@@ -62,10 +82,17 @@ local function point(name, pos, brightness, range, colour, parent)
 	l.Shadows = false
 	l.Parent = host
 	lights += 1
+	table.insert(hosts, host)
 	return host
 end
 
 local function mist(pos, size, transparency)
+	if typeof(pos) ~= "Vector3" or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
+		pos = Vector3.new(0, 0, 0)
+	end
+	if typeof(size) ~= "Vector3" or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		size = Vector3.new(1, 1, 1)
+	end
 	local m = Instance.new("Part")
 	m.Name = "Area mist"
 	m.Anchored = true
@@ -83,6 +110,11 @@ local function mist(pos, size, transparency)
 end
 
 function Light.start()
+	if started then
+		return
+	end
+	lights = 0
+	hosts = {}
 	local old = workspace:FindFirstChild("HG_AreaLight")
 	if old then
 		old:Destroy()
@@ -151,8 +183,11 @@ function Light.start()
 	local seamSum, seamN = Vector3.new(0, 0, 0), 0
 	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("BasePart") and string.find(string.lower(d.Name), "seam_vault") then
-			seamSum += d.Position
-			seamN += 1
+			local sp = d.Position
+			if sp.X == sp.X and sp.Y == sp.Y and sp.Z == sp.Z and math.abs(sp.X) ~= math.huge and math.abs(sp.Y) ~= math.huge and math.abs(sp.Z) ~= math.huge then
+				seamSum += sp
+				seamN += 1
+			end
 		end
 	end
 	local bottom = (seamN > 0) and (seamSum / seamN) or Vector3.new(4348, -114, 1143)
@@ -196,17 +231,32 @@ function Light.start()
 	print(string.format("[Light] haze: %d pit mist slabs, street and plaza clear, fog end 1200, ambient 24,24,32", pitMist))
 	print(string.format("[Light] total lights: %d, all shadows off, all warm point lights under 1.5 brightness", lights))
 	Light.check()
+	started = true
 end
 
 
 -- every rig light must sit near a floor a player can stand on
 function Light.check()
 	local wrong, checked = 0, 0
-	for _, d in ipairs(folder:GetChildren()) do
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { folder }
+	params.RespectCanCollide = true
+	params.IgnoreWater = true
+	for _, d in ipairs(hosts) do
+		if typeof(d) ~= "Instance" or not d.Parent then
+			continue
+		end
 		local l = d:FindFirstChildWhichIsA("PointLight") or d:FindFirstChildWhichIsA("SpotLight")
 		if l then
 			checked += 1
-			local hit = workspace:Raycast(d.Position, Vector3.new(0, -120, 0))
+			local hostPos = d.Position
+			if typeof(hostPos) ~= "Vector3" or hostPos.X ~= hostPos.X or hostPos.Y ~= hostPos.Y or hostPos.Z ~= hostPos.Z or math.abs(hostPos.X) == math.huge or math.abs(hostPos.Y) == math.huge or math.abs(hostPos.Z) == math.huge then
+				wrong += 1
+				l.Enabled = false
+				continue
+			end
+			local hit = workspace:Raycast(d.Position, Vector3.new(0, -120, 0), params)
 			local dist = hit and (d.Position.Y - hit.Position.Y) or 999
 			if dist > 20 and not string.find(string.lower(d.Name), "sky") then
 				wrong += 1

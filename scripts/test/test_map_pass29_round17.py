@@ -1,0 +1,26 @@
+"""Map audit pass 29 round 17: HG_Warp.tell sets attributes on a non-Instance player (TEST ONLY)."""
+
+from __future__ import annotations
+
+import pathlib
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+MAP = ROOT / "projects" / "hidden-gems" / "Server"
+BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "server"
+
+
+def pair(name: str) -> list[str]:
+    return [(MAP / (name + ".luau")).read_text(encoding="utf-8"),
+            (BETA / (name + ".luau")).read_text(encoding="utf-8")]
+
+
+class MapPass29Round17(unittest.TestCase):
+    def test_tell_player_guard(self) -> None:
+        raw = (MAP / "Top" / "HG_Warp.luau").read_text(encoding="utf-8")
+        block = raw[raw.index("local function tell(player, text)"):raw.index("local function readableName(")]
+        self.assertIn('if typeof(player) ~= "Instance" then', block)
+        self.assertLess(block.index('if typeof(player) ~= "Instance" then'), block.index("player:SetAttribute"), block)
+
+if __name__ == "__main__":
+    unittest.main()

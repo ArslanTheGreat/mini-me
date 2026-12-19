@@ -1,0 +1,19 @@
+{
+  "pass": 32,
+  "round": 16,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeCarry.feelPose WALK_RATE type",
+  "fault": "PickaxeCarry.feelPose passed a table or boolean WALK_RATE to tonumber, which errored.",
+  "fix": "feelPose clears a non-number, non-string WALK_RATE to nil before tonumber so the 9.5 fallback applies.",
+  "new_vs_earlier_passes": "Feel pass 2 round 2 pinned the walk row; the raw WALK_RATE type was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass32_round16.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass32_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1004 tests in 0.648s FAILED (failures=6, skipped=211); pre-existing pass335 rounds 7-11 and pass8 round11 camShake pin, not pass 32",
+  "commit": "4cd5d37d",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

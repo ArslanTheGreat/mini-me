@@ -1,0 +1,21 @@
+{
+  "pass": 48,
+  "round": 4,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Mining.rollGrade refuses malformed gradeWeights",
+  "fault": "Mining.rollGrade passed Config.gradeWeights straight to pick, which walked it with ipairs and indexed it; a non-table or empty list errored.",
+  "fix": "rollGrade now returns 1 before pick when Config.gradeWeights is not a table or is empty.",
+  "new_vs_earlier_passes": "Fresh pass 48 guard; pass 24 round 17 guarded the roll argument, but the gradeWeights table itself had no guard.",
+  "pass_note": "Pass 48 was free on newest main at 0dff0740a; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass48_round04.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass48_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1305 tests in 0.779s OK (skipped=211)",
+  "stale_pins": "28 tests OK",
+  "commit": "7b7ae6581",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

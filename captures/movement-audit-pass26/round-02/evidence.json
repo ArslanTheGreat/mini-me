@@ -1,0 +1,10 @@
+{
+ "pass": 26,
+ "round": 2,
+ "kind": "TEST ONLY",
+ "commit": "3dd75167",
+ "test": "scripts/test/test_movement_pass26_round02.py",
+ "fix": {
+  "MoveClip.warpPhase": "MoveClip.warpPhase sanitizes a non-number, NaN or infinite phase to 0 before the sine warp, so the upgraded stride swing stays finite."
+ }
+}

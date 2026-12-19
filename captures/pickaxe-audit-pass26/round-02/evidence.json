@@ -1,0 +1,19 @@
+{
+  "pass": 26,
+  "round": 2,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Pickaxe.fit refuses a non-Instance tool",
+  "fault": "Fault: Pickaxe.fit called FindFirstChild on a non-Instance tool and errored.",
+  "fix": "fit returns nil for a non-Instance tool before the Handle lookup.",
+  "new_vs_earlier_passes": "Pass 21 round 8 and pass 18 round 5 guarded Handle Size; a non-Instance tool was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass26_round02.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass26_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 884 tests ... FAILED (failures=2, skipped=223); the 2 failures are pre-existing pass23_round16/17 PhysicalMining guard-order pins, not pass 26",
+  "commit": "6bef7705",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

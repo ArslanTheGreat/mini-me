@@ -1,0 +1,10 @@
+{
+ "pass": 15,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "ca44a866",
+ "test": "scripts/test/test_world_pass15_round12.py",
+ "fix": {
+  "WalletLogic.spend invalid amount returned balance": "the invalid amount branch of spend returned wallet[kind] raw, so a string stored value came back from a typed number return.; spend now sanitizes the stored balance to a finite non-negative number and floors it before returning it"
+ }
+}

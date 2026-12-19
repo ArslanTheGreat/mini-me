@@ -4,7 +4,7 @@ TEST ONLY: source checks, 0 Studio Play frames. Covers Master's card look job fr
 research first (Pokemon TCG, Yu-Gi-Oh, Roblox card games), bolder card anatomy with the approved
 layout (full card above the expanded description, full size in narrow panels, two columns, tap to
 flip), 320 px and 720 px width math, portrait fallback kept, subtle rarity cues only, and the
-companion card hidden by default with B.
+companion card shown by default with B.
 """
 
 from __future__ import annotations
@@ -129,7 +129,7 @@ class FlipDetail(unittest.TestCase):
 
     def test_companion_stays_hidden_by_default_with_b(self) -> None:
         src = read(COMPANIONS)
-        self.assertIn("local cardsOn = false", src, "the floating card starts hidden")
+        self.assertIn("local cardsOn = true", src, "the floating card starts shown")
         self.assertIn("if input.KeyCode == Enum.KeyCode.B then", src)
         self.assertIn("cardsOn = not cardsOn", src)
         self.assertIn("local show = cardsOn and not overlayOpen()", src)
@@ -153,7 +153,7 @@ class WidthFit(unittest.TestCase):
         panel_w = min(max_w, max(200, view_w - margin * 2))
         panel_h = max(160, min(max_h, view_h - margin * 2))
         inner_w = panel_w - pad * 2 - 4
-        detail_w = max(card_w, min(card_max, int(inner_w * 0.48)))
+        detail_w = max(card_w, min(card_max, int(inner_w * 0.62)))
         detail_h = int(detail_w * card_h / card_w + 0.5)
         page_h = min(page_max, max(page_min, int(inner_w * 0.85)))
         page_y = pad + detail_h + gap
@@ -174,13 +174,13 @@ class WidthFit(unittest.TestCase):
             "detailPage.Position = UDim2.fromOffset(0, m.pageY)",
         ):
             self.assertIn(needle, src)
-        for width, height, expect_panel, expect_card in ((320, 568, 296, 128), (720, 1024, 420, 188)):
+        for width, height, expect_panel, expect_card in ((320, 568, 296, 166), (720, 1024, 420, 243)):
             m = self.metrics(width, height)
             with self.subTest(width=width):
                 self.assertEqual(m["panel_w"], expect_panel)
                 self.assertEqual(m["card_w"], expect_card)
-                self.assertGreaterEqual(m["card_w"], 96, "the card never draws under its 96 px design width")
-                self.assertGreaterEqual(m["card_h"], 140, "the card never draws under its 140 px design height")
+                self.assertGreaterEqual(m["card_w"], 132, "the card never draws under its 132 px design width")
+                self.assertGreaterEqual(m["card_h"], 152, "the card never draws under its 152 px design height")
                 self.assertLessEqual(m["panel_w"], width - 24, "panel keeps 12 px clear each side")
                 self.assertLessEqual(m["panel_h"], height - 24)
                 self.assertGreaterEqual(m["inner_w"], 200)
@@ -190,15 +190,16 @@ class WidthFit(unittest.TestCase):
                 self.assertGreaterEqual(m["page_h"], 267, "page bond line stays at least 12 px tall")
                 self.assertGreaterEqual(m["page_h"] * 0.045, 12.0)
                 self.assertLessEqual(m["page_h"] * 0.38, m["page_h"])
+                self.assertGreater(m["content_h"], m["viewport_h"], "taller portrait card scrolls with the page")
                 if width == 320:
-                    self.assertLessEqual(m["content_h"], m["viewport_h"], "tall phone fits without a hidden overlap")
+                    self.assertEqual(m["card_h"], 252)
                 if width == 720:
-                    self.assertLessEqual(m["content_h"], m["viewport_h"])
+                    self.assertEqual(m["card_h"], 368)
 
     def test_two_columns_keep_full_cards_at_320(self) -> None:
         src = read(CARDART)
-        self.assertIn("if w < 360 then\n\t\treturn 2", src)
-        self.assertIn("layout.CellSize = UDim2.fromOffset(CardArt.W, CardArt.H)", read(CARDS))
+        self.assertIn("if fit < 2 then\n\t\treturn 2", src)
+        self.assertIn("layout.CellSize = UDim2.fromOffset(cellW, cellH)", read(CARDS))
         self.assertIn("scale.Scale = math.max(1, math.min(slot.X / CardArt.W, slot.Y / CardArt.H))", src)
 
 

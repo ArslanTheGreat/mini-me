@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 10,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MiningService.onPrompt rejects an infinite saved pick before the tier gate",
+  "fault": "Fault: MiningService.onPrompt accepted an infinite saved profile.pick through pick >= 1, so the tier gate passed. Fix: onPrompt resets an infinite saved pick to 1 before the floor and gate.",
+  "fix": "onPrompt resets an infinite saved pick to 1 before the floor and gate.",
+  "test": "scripts/test/test_pickaxe_pass23_round10.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 823 tests ... OK (skipped=223)",
+  "commit": "d18ea518",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -20,7 +20,8 @@ class PickaxePass3Round08Test(unittest.TestCase):
         self.assertIn('local key = child:GetAttribute("Tier")', pick)
         self.assertIn("for index, rowKey in ipairs(Juice.ORDER) do", pick)
         self.assertIn("return index", pick)
-        self.assertIn('return player:GetAttribute("BETA_Pick")', pick)
+        self.assertIn('local rawPick = player:GetAttribute("BETA_Pick")', pick)
+        self.assertIn('return rawPick', pick)
         profile = code[code.index("local function profileNow()"):code.index("local function shake(heavy: boolean)")]
         self.assertIn("return Juice.profile(pickNow())", profile)
         self.assertNotIn('player:GetAttribute("BETA_Pick")', profile)

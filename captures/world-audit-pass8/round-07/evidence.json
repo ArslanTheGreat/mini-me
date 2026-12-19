@@ -1,0 +1,10 @@
+{
+ "pass": 8,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "50d83067",
+ "test": "scripts/test/test_world_pass8_round07.py",
+ "fix": {
+  "GuidePanel": "Guards pages, entry shape, shards, chip RGB channels, owned and reply line."
+ }
+}

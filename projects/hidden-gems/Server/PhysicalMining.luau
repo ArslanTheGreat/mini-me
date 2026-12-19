@@ -40,6 +40,10 @@ local REMOTE_NAMES = { "Swing", "Impact", "Pickup", "CorePop" }
 
 -- Pass 4 round 14: an existing folder can be missing a remote; fill only the missing ones.
 local function ensureRemotes(folder: Folder)
+	-- Pass 46 round 13: a non-Instance folder must not be walked for remotes.
+	if typeof(folder) ~= "Instance" then
+		return
+	end
 	for _, name in ipairs(REMOTE_NAMES) do
 		if not folder:FindFirstChild(name) then
 			local ev = Instance.new("RemoteEvent")
@@ -115,7 +119,22 @@ end
 local function ladderTrailColour(index: number): Color3
 	local row = PickaxeLadder.rows[index]
 	local glow = row and row.glow
-	if type(glow) == "table" and glow[1] then
+	-- Pass 32 round 19: non-number, non-string glow channels must not be passed to tonumber.
+	if type(glow) ~= "table" then
+		glow = nil
+	else
+		local function glowChannel(value)
+			if type(value) ~= "number" and type(value) ~= "string" then
+				return nil
+			end
+			return value
+		end
+		glow = { glowChannel(glow[1]), glowChannel(glow[2]), glowChannel(glow[3]) }
+	end
+	-- Pass 27 round 13: non-finite ladder glow channels must use the white fallback.
+	local r, g, b = tonumber(glow and glow[1]), tonumber(glow and glow[2]), tonumber(glow and glow[3])
+	if type(glow) == "table" and r and g and b and r == r and g == g and b == b and math.abs(r) ~= math.huge and math.abs(g) ~= math.huge and math.abs(b) ~= math.huge then
+		glow = { math.clamp(math.floor(r), 0, 255), math.clamp(math.floor(g), 0, 255), math.clamp(math.floor(b), 0, 255) }
 		return Color3.fromRGB(glow[1], glow[2], glow[3])
 	end
 	return Color3.fromRGB(255, 255, 255)
@@ -133,6 +152,10 @@ local SIBLING_TIMEOUT = 2
 local siblings = {}
 
 local function sibling(name: string)
+	-- Pass 46 round 09: a non-string name must not reach FindFirstChild or WaitForChild.
+	if type(name) ~= "string" then
+		return nil
+	end
 	local known = siblings[name]
 	if known ~= nil then
 		return known or nil
@@ -166,6 +189,10 @@ local brokeThis = {}
 local hitsByTier = {}
 
 local function part(parent, name, size, cf, color, material, extra)
+	-- Pass 46 round 14: a non-Instance parent must not be assigned to the part.
+	if parent ~= nil and typeof(parent) ~= "Instance" then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Size = size
@@ -187,17 +214,30 @@ local function part(parent, name, size, cf, color, material, extra)
 	return p
 end
 
--- The pickaxe in the hand, or nil. Bare hands still strike; the pick adds tier reach and juice, not the right to hit.
+-- The pickaxe in the hand, or nil. A bare hand cannot cut a seam; the pick carries the tier gate and juice.
 local function pickaxeInHand(player: Player): Tool?
+	-- Pass 28 round 17: a non-Instance player must not be read for its character.
+	if typeof(player) ~= "Instance" then
+		return nil
+	end
 	local char = player.Character
+	-- Pass 39 round 7: a non-Instance character must not be walked for tools.
+	if char and typeof(char) ~= "Instance" then
+		char = nil
+	end
 	if not char then
 		return nil
 	end
 	for _, child in ipairs(char:GetChildren()) do
-		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" and child.Enabled ~= false then
 			local handle = child:FindFirstChild("Handle")
 			if handle and handle:IsA("BasePart") then
-				return child
+				-- Pass 23 round 15: a hidden pickaxe is not a pickaxe in hand.
+				local visT, visM = handle.Transparency, handle.LocalTransparencyModifier
+				if type(visT) == "number" and visT == visT and math.abs(visT) ~= math.huge and visT < 1
+					and type(visM) == "number" and visM == visM and math.abs(visM) ~= math.huge and visM < 1 then
+					return child
+				end
 			end
 		end
 	end
@@ -212,6 +252,10 @@ local function ladderModule()
 end
 
 local function toolOf(player: Player)
+	-- Pass 46 round 12: a non-Instance player must not be read for attributes.
+	if typeof(player) ~= "Instance" then
+		return TOOL[1], 1
+	end
 	local pick = nil
 	local tool = pickaxeInHand(player)
 	if tool then
@@ -230,12 +274,20 @@ local function toolOf(player: Player)
 	if type(pick) ~= "number" then
 		pick = 1
 	end
+	-- Pass 21 round 17: a non-finite pick level must read as the first pick.
+	if pick ~= pick or math.abs(pick) == math.huge then
+		pick = 1
+	end
 	local index = math.clamp(math.floor(pick), 1, #TOOL)
 	return TOOL[index] or TOOL[1], index
 end
 
 -- Pass 3 round 19: spatial sounds need a BasePart host; a seam Model gives 2D audio or none.
 local function voiceHost(seam: Instance?): Instance?
+	-- Pass 46 round 10: a non-Instance seam must not call :IsA.
+	if seam ~= nil and typeof(seam) ~= "Instance" then
+		return nil
+	end
 	if seam and seam:IsA("Model") then
 		local primary = seam.PrimaryPart
 		if primary and primary:IsA("BasePart") then
@@ -251,6 +303,10 @@ end
 
 -- one click sample, pitched by material, because uploads are not allowed
 local function sound(parent: Instance, world: Vector3, kind: string)
+	-- Pass 46 round 11: a non-Instance parent must not be used as a Sound parent.
+	if parent ~= nil and typeof(parent) ~= "Instance" then
+		return
+	end
 	local s = Instance.new("Sound")
 	s.SoundId = "rbxassetid://6895079853"
 	s.Volume = 0.22
@@ -455,6 +511,10 @@ end
 --   1 CRACKED  one hairline,  2 CHIPPED  a wider crack with two branches,  3 BROKEN  the dark break face.
 local function cracks(seam: Model, stage: number, at: Vector3, aim: Vector3)
 	-- Pass 8 round 15: normalize the stage so a fractional or NaN value never draws the wrong crack face.
+	-- Pass 31 round 20: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 0
+	end
 	local n = tonumber(stage)
 	if not n or n ~= n then
 		n = 0
@@ -559,7 +619,12 @@ local function payLooseCore(player: Player, row): (boolean, string)
 	local shards, glimmer = nil, 0
 	local now = os.clock()
 	local gradeBonus = 0
-	if (tonumber(player:GetAttribute("HG_DawnUntil")) or 0) > now
+	local rawDawnUntil = player:GetAttribute("HG_DawnUntil")
+	-- Pass 32 round 18: a non-number, non-string HG_DawnUntil must not be passed to tonumber.
+	if type(rawDawnUntil) ~= "number" and type(rawDawnUntil) ~= "string" then
+		rawDawnUntil = nil
+	end
+	if (tonumber(rawDawnUntil) or 0) > now
 		and player:GetAttribute("HG_DawnCutReady") == true then
 		gradeBonus = 1
 	end
@@ -679,7 +744,16 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 	cutPrompt.ActionText = "Cut core"
 	cutPrompt.ObjectText = "Loose core"
 	cutPrompt.KeyboardKeyCode = Enum.KeyCode.E
-	cutPrompt.HoldDuration = Config.coreCutSeconds or 2.0
+	-- Pass 32 round 20: a non-number, non-string coreCutSeconds must not be passed to tonumber.
+	if type(Config.coreCutSeconds) ~= "number" and type(Config.coreCutSeconds) ~= "string" then
+		Config.coreCutSeconds = nil
+	end
+	-- Pass 24 round 10: a non-finite or negative core cut time must fall back to 2.0 s.
+	local coreCutSeconds = tonumber(Config.coreCutSeconds) or 2.0
+	if coreCutSeconds ~= coreCutSeconds or coreCutSeconds < 0 or math.abs(coreCutSeconds) == math.huge then
+		coreCutSeconds = 2.0
+	end
+	cutPrompt.HoldDuration = coreCutSeconds
 	cutPrompt.MaxActivationDistance = 12
 	cutPrompt.RequiresLineOfSight = false
 	cutPrompt.Parent = core
@@ -711,7 +785,15 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 		who:SetAttribute("BETA_Toast", line)
 		print(string.format("[Mining] cut prompt fired by %s: %s", who.Name, line))
 		-- Pass 130: the cut face glows for 6 s (Config.revealSeconds), then settles and goes
-		local glowSeconds = Config.revealSeconds or 6
+		-- Pass 24 round 11: non-finite or non-positive reveal and core lives must fall back to 6 s and 60 s.
+		-- Pass 35 round 18: a non-number, non-string Config.revealSeconds must not be passed to tonumber.
+		if type(Config.revealSeconds) ~= "number" and type(Config.revealSeconds) ~= "string" then
+			Config.revealSeconds = nil
+		end
+		local glowSeconds = tonumber(Config.revealSeconds) or 6
+		if glowSeconds ~= glowSeconds or glowSeconds <= 0 or glowSeconds > 3600 or math.abs(glowSeconds) == math.huge then
+			glowSeconds = 6
+		end
 		cutPrompt.Enabled = false
 		takePrompt.Enabled = false
 		local blink = core:FindFirstChildOfClass("PointLight")
@@ -799,9 +881,17 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 		owner:SetAttribute("BETA_Toast", "Loose core: E cuts it, Q takes it")
 	end)
 	-- ORE-DROPS.md: a revealed core lives 60 s
-	task.delay(Config.coreSeconds or 60, function()
+	-- Pass 35 round 19: a non-number, non-string Config.coreSeconds must not be passed to tonumber.
+	if type(Config.coreSeconds) ~= "number" and type(Config.coreSeconds) ~= "string" then
+		Config.coreSeconds = nil
+	end
+	local coreSeconds = tonumber(Config.coreSeconds) or 60
+	if coreSeconds ~= coreSeconds or coreSeconds <= 0 or coreSeconds > 86400 or math.abs(coreSeconds) == math.huge then
+		coreSeconds = 60
+	end
+	task.delay(coreSeconds, function()
 		if core.Parent then
-			print(string.format("[Mining] loose core gone after %d s", Config.coreSeconds or 60))
+			print(string.format("[Mining] loose core gone after %d s", coreSeconds))
 			core:Destroy()
 		end
 	end)
@@ -819,6 +909,10 @@ local seedNow = if os.time then os.time() else 0
 local coreRollSeed = ((seedNow + CORE_ROLL_SEED) % (CORE_SEED_MAX - 1)) + 1
 
 local function seededRoll(seed: number): (number, number)
+	-- Pass 25 round 20: a non-finite seed must fall back to the base roll seed.
+	if type(seed) ~= "number" or seed ~= seed or math.abs(seed) == math.huge then
+		seed = CORE_ROLL_SEED
+	end
 	local x = math.floor(seed) % CORE_SEED_MAX
 	if x <= 0 then
 		x += CORE_SEED_MAX - 1
@@ -837,8 +931,16 @@ local function popCore(seam: Model, player: Player, tier: string)
 	-- PASS 332: one core in three breaks on a seeded roll. The tutorial node is the only guaranteed core, and
 	-- a break with no core returns before the core, the CorePop event and the print, so nothing else changes.
 	local kind = seam:GetAttribute("Kind")
-	local def = kind and Config.nodes[kind] or nil
+	-- Pass 36 round 12: a non-table Config.nodes must not be indexed for the node definition.
+	if Config.nodes ~= nil and type(Config.nodes) ~= "table" then
+		Config.nodes = nil
+	end
+	local def = kind and Config.nodes and Config.nodes[kind] or nil
 	local roll = nextCoreRoll()
+	-- Pass 48 round 09: a non-number, NaN, infinite or out-of-range coreChance must not error the roll compare.
+	if type(Config.coreChance) ~= "number" or Config.coreChance ~= Config.coreChance or math.abs(Config.coreChance) == math.huge or Config.coreChance < 0 or Config.coreChance > 1 then
+		Config.coreChance = 1 / 3
+	end
 	if not (def and def.guaranteedCore) and roll >= Config.coreChance then
 		return
 	end
@@ -846,6 +948,10 @@ local function popCore(seam: Model, player: Player, tier: string)
 	-- Pass 146: a map node shows its grade as one roman letter (the owner's rule), the mine as a number.
 	-- Both are turned into the same 1 to 5 before the core is made, so a seam on a map pays the same as a
 	-- seam in the town.
+	-- Pass 48 round 10: a non-table or empty gradeNames list must not be measured or indexed by popCore.
+	if type(Config.gradeNames) ~= "table" or #Config.gradeNames < 1 then
+		Config.gradeNames = { "I", "II", "III", "IV", "V" }
+	end
 	local shown = seam:GetAttribute("Grade")
 	local forced = nil
 	-- Pass 10 round 14: a NaN, negative or infinite grade must not poison the core grade.
@@ -887,13 +993,36 @@ end
 
 -- Play hook: reveal one loose core a few steps in front of the player, so the two prompts can be pressed.
 function PhysicalMining.looseCore(player: Player, tier: string?)
+	-- Pass 33 round 12: a non-Instance player must not be read for a character.
+	if typeof(player) ~= "Instance" then
+		return false, "no player"
+	end
 	local ch = player.Character
+	-- Pass 42 rounds 5 and 6: a non-Instance character must not be read for its root.
+	if ch and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then
 		return false, "no root"
 	end
+	-- Pass 24 round 12: a HumanoidRootPart that is not a BasePart must not be cast for its CFrame.
+	if not root:IsA("BasePart") then
+		return false, "no root"
+	end
+	-- Pass 24 round 13: a non-finite root CFrame must not drop a core at a NaN position.
+	local rootCFrame = (root :: BasePart).CFrame
+	local rootPos = rootCFrame.Position
+	if rootPos.X ~= rootPos.X or rootPos.Y ~= rootPos.Y or rootPos.Z ~= rootPos.Z
+		or math.abs(rootPos.X) == math.huge or math.abs(rootPos.Y) == math.huge or math.abs(rootPos.Z) == math.huge then
+		return false, "root position is not finite"
+	end
 	local at = (root :: BasePart).CFrame * CFrame.new(0, -2.4, -5)
 	local core = spawnCore(at, player, if type(tier) == "string" then tier else "timber")
+	-- Pass 49 round 20: a missing core must not be indexed for its name.
+	if not core or typeof(core) ~= "Instance" then
+		return false, "no core"
+	end
 	return true, core.Name
 end
 
@@ -903,11 +1032,20 @@ end
 -- The mine keeps its outcrops under `VillageCavern/Tier_*`, so the old fixed list of `BETA_Nodes` and
 -- `HG_Ore_*` found nothing here.
 local function seamFolders(): { any }
-	return require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams")).folders()
+	local Seams = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams"))
+	-- Pass 50 round 12: a missing or non-function folders reader must return an empty list.
+	if type(Seams) ~= "table" or type(Seams.folders) ~= "function" then
+		return {}
+	end
+	return Seams.folders()
 end
 
 -- The mine marks its outcrops `Cavern`; a map node carries a letter `Grade` (I to V) and no `Cavern`.
 local function isSeam(m): boolean
+	-- Pass 46 round 15: a non-Instance candidate must not call :IsA or read attributes.
+	if typeof(m) ~= "Instance" then
+		return false
+	end
 	if not m:IsA("Model") or m:GetAttribute("Spent") then
 		return false
 	end
@@ -918,6 +1056,10 @@ end
 -- `GetBoundingBox()` grew toward the player on every hit and the nearest point walked in until it reached him.
 -- The box is measured from the seam's own parts, and the crack marks are left out.
 local function seamBox(m: Model): (CFrame?, Vector3?)
+	-- Pass 46 round 16: a non-Instance, non-table seam must not be walked for descendants.
+	if type(m) ~= "table" and typeof(m) ~= "Instance" then
+		return nil, nil
+	end
 	local min, max
 	for _, d in ipairs(m:GetDescendants()) do
 		if d:IsA("BasePart") and not (d.Parent and d.Parent.Name == "Cracks") then
@@ -955,16 +1097,42 @@ end
 -- Returns the seam, its facing score, and why a blow was refused when it is nil. Silence is not allowed: the
 -- caller prints this reason and puts it on the player as `HG_LastRefusal`.
 local function nearestSeam(player: Player, dir: Vector3): (Model?, number, string, Vector3?)
+	-- Pass 41 round 11: a non-Instance player must not be read for a character.
+	if typeof(player) ~= "Instance" then
+		return nil, 0, "no player", nil
+	end
+	-- Pass 41 round 05: a non-Vector3 aim must not be used for Dot.
+	if typeof(dir) ~= "Vector3" then
+		return nil, 0, "no aim", nil
+	end
 	local ch = player.Character
+	-- Pass 42 rounds 5 and 6: a non-Instance character must not be read for its root.
+	if ch and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then return nil, 0, "no character to swing from", nil end
+	-- Pass 24 round 8: a non-BasePart or non-finite root must not feed the seam distance scan.
+	if not root:IsA("BasePart") then return nil, 0, "no character to swing from", nil end
 	local folders = seamFolders()
+	-- Pass 48 round 11: a non-table folder list must not be measured for length.
+	if type(folders) ~= "table" then
+		folders = {}
+	end
 	if #folders == 0 then return nil, 0, "no seam in this place: no model carries a SeamTier attribute", nil end
 	local Seams = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams"))
 	local eye = root.Position
+	if eye.X ~= eye.X or eye.Y ~= eye.Y or eye.Z ~= eye.Z
+		or math.abs(eye.X) == math.huge or math.abs(eye.Y) == math.huge or math.abs(eye.Z) == math.huge then
+		return nil, 0, "character position is not finite", nil
+	end
 	local best, bestScore, bestFace = nil, -1, nil
 	local nearestName, nearestD, seen = nil, math.huge, 0
 	for _, folder in ipairs(folders) do
+		-- Pass 50 round 13: a non-Instance folder entry must be skipped before GetChildren.
+		if typeof(folder) ~= "Instance" then
+			continue
+		end
 		for _, m in ipairs(folder:GetChildren()) do
 			if isSeam(m) then
 				seen += 1
@@ -974,7 +1142,12 @@ local function nearestSeam(player: Player, dir: Vector3): (Model?, number, strin
 				local pos = m:GetPivot().Position
 				local okBox, box, size = pcall(seamBox, m)
 				if okBox and box and size then
-					pos = Seams.closestOnBox(box, size, eye)
+					-- Pass 48 round 12: a non-function closestOnBox must not error the seam scan.
+					if type(Seams.closestOnBox) == "function" then
+						pos = Seams.closestOnBox(box, size, eye)
+					else
+						pos = box.Position
+					end
 				end
 				local delta = pos - eye
 				local d = delta.Magnitude
@@ -1016,6 +1189,10 @@ end
 
 -- A refused blow says why, once, in one line, and leaves the reason on the player for a probe to read.
 local function refuse(player: Player, why: string): boolean
+	-- Pass 46 round 17: a non-Instance player must not be read for attributes or its name.
+	if typeof(player) ~= "Instance" then
+		return false
+	end
 	player:SetAttribute("HG_LastRefusal", why)
 	print(string.format("[Mining] %s refused: %s", player.Name, why))
 	return false
@@ -1043,13 +1220,29 @@ local function oreModule()
 	return oreModuleCache or nil
 end
 local function oreNodeNear(player: Player, dir: Vector3): (Model?, Vector3?)
+	-- Pass 41 round 06: a non-Instance player must not be read for a character.
+	if typeof(player) ~= "Instance" then
+		return nil, nil
+	end
 	local folder = oreFolder()
 	local ch = player.Character
+	-- Pass 42 rounds 5 and 6: a non-Instance character must not be read for its root.
+	if ch and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not folder or not root then
 		return nil, nil
 	end
+	-- Pass 24 round 9: a non-BasePart or non-finite ore root must not feed the arc scan.
+	if not root:IsA("BasePart") then
+		return nil, nil
+	end
 	local eye = (root :: BasePart).Position
+	if eye.X ~= eye.X or eye.Y ~= eye.Y or eye.Z ~= eye.Z
+		or math.abs(eye.X) == math.huge or math.abs(eye.Y) == math.huge or math.abs(eye.Z) == math.huge then
+		return nil, nil
+	end
 	local best, bestScore, bestFace = nil, -1, nil
 	for _, m in ipairs(folder:GetChildren()) do
 		if m:IsA("Model") and not m:GetAttribute("Spent") then
@@ -1071,6 +1264,10 @@ local function oreNodeNear(player: Player, dir: Vector3): (Model?, Vector3?)
 end
 
 function PhysicalMining.strike(player: Player, dir: Vector3?)
+	-- Pass 33 round 13: a non-Instance player must not reach refuser or character reads.
+	if typeof(player) ~= "Instance" then
+		return false
+	end
 	-- Master's rule: a bare hand does nothing without a pickaxe in hand.
 	local hasPickaxe = pickaxeInHand(player) ~= nil
 	if not hasPickaxe then
@@ -1078,6 +1275,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	end
 	-- Pass 4 round 1: a dead body cannot cut a seam.
 	local body = player.Character
+	-- Pass 42 round 7: a non-Instance body must not be walked for a Humanoid.
+	if body ~= nil and typeof(body) ~= "Instance" then
+		body = nil
+	end
 	local bodyHum = body and body:FindFirstChildOfClass("Humanoid")
 	if bodyHum and type(bodyHum.Health) == "number" and bodyHum.Health <= 0 then
 		return refuse(player, "a dead hand cannot cut a seam")
@@ -1085,6 +1286,17 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	-- Pass 10 round 16: NaN health cannot cut a seam.
 	if bodyHum and type(bodyHum.Health) == "number" and not (bodyHum.Health > 0) then
 		return refuse(player, "a dead hand cannot cut a seam")
+	end
+	-- Pass 22 round 10: a non-number or infinite Health body cannot cut a seam.
+	if bodyHum then
+		-- Pass 32 round 17: a non-number, non-string Health must not be passed to tonumber.
+		if type(bodyHum.Health) ~= "number" and type(bodyHum.Health) ~= "string" then
+			return refuse(player, "a dead hand cannot cut a seam")
+		end
+		local strikeHealth = tonumber(bodyHum.Health)
+		if not strikeHealth or strikeHealth ~= strikeHealth or math.abs(strikeHealth) == math.huge then
+			return refuse(player, "a dead hand cannot cut a seam")
+		end
 	end
 	-- Pass 6 round 3: a seated or ragdolled body cannot cut a seam.
 	if bodyHum and (bodyHum.Sit == true or bodyHum.PlatformStand == true) then
@@ -1112,12 +1324,29 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	end
 	if not aim or aim.Magnitude < 0.1 then
 		local ch = player.Character
+		-- Pass 42 round 8: a non-Instance character must not be read for its root.
+		if ch and typeof(ch) ~= "Instance" then
+			ch = nil
+		end
 		local root = ch and ch:FindFirstChild("HumanoidRootPart")
+		-- Pass 25 round 16: a non-BasePart root must not be cast for its look vector.
+		if root and not root:IsA("BasePart") then
+			root = nil
+		end
 		aim = if root then (root :: BasePart).CFrame.LookVector else Vector3.new(0, 0, -1)
 	end
 	-- Pass 9 round 19: NaN components defeat Magnitude < 0.1; sanitize before Unit.
 	if aim.X ~= aim.X or aim.Y ~= aim.Y or aim.Z ~= aim.Z or aim.Magnitude < 0.1 then
-		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		local nanCh = player.Character
+		-- Pass 42 round 9: a non-Instance character must not be read for its root.
+		if nanCh ~= nil and typeof(nanCh) ~= "Instance" then
+			nanCh = nil
+		end
+		local root = nanCh and nanCh:FindFirstChild("HumanoidRootPart")
+		-- Pass 25 round 16: a non-BasePart root must not be cast for its look vector.
+		if root and not root:IsA("BasePart") then
+			root = nil
+		end
 		local look = root and (root :: BasePart).CFrame.LookVector
 		if typeof(look) == "Vector3" and look.X == look.X and look.Y == look.Y and look.Z == look.Z and look.Magnitude >= 0.1 then
 			aim = look
@@ -1154,7 +1383,27 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		else
 			sound(oreNode, face, "village")
 		end
+		local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
+		local fx = remotes and remotes:FindFirstChild("Impact")
+		if fx and not fx:IsA("RemoteEvent") then
+			fx = nil
+		end
+		if fx then
+			local hitColour = if typeof(tint) == "Color3" then tint else tool.trail
+			fx:FireClient(player, face, "ore", hitColour, false)
+			if Players and Players.GetPlayers then
+				for _, other in ipairs(Players:GetPlayers()) do
+					if other ~= player then
+						fx:FireClient(other, face, "ore", hitColour, false)
+					end
+				end
+			end
+		end
 		local nd = player.Character
+		-- Pass 42 round 10: a non-Instance character must not be read for its root.
+		if nd ~= nil and typeof(nd) ~= "Instance" then
+			nd = nil
+		end
 		local ndRoot = nd and nd:FindFirstChild("HumanoidRootPart")
 		if ndRoot then
 			pcall(function()
@@ -1170,14 +1419,52 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		return refuse(player, string.format("%s (aim %.2f,%.2f,%.2f)", why, aim.X, aim.Y, aim.Z))
 	end
 	-- The only seam refusal is the tier requirement: a seam that needs a pick level the player has not got.
+	-- Pass 39 round 8: a non-number, non-string Pick attribute must not be passed to tonumber.
+	local rawPick = seam:GetAttribute("Pick")
+	if type(rawPick) ~= "number" and type(rawPick) ~= "string" then
+		seam:SetAttribute("Pick", nil)
+	end
 	local need = tonumber(seam:GetAttribute("Pick")) or 1
 	-- Pass 6 round 20: a NaN or negative Pick requirement must fall back to 1.
 	if type(need) ~= "number" or not (need >= 1) then
 		need = 1
 	end
+	-- Pass 23 round 18: an infinite Pick requirement must fall back to 1.
+	if need == math.huge then
+		need = 1
+	end
 	need = math.max(1, math.floor(need))
+	-- Pickaxe progression: a deeper seam tier and a higher grade raise the pick the seam needs,
+	-- even when a seam row still carries Pick 1. Dark needs Stone, Vault needs Copper, and grade
+	-- III/IV/V need Copper/Iron/Gold through Config.economy.pickByGrade.
+	local seamTierId = seam:GetAttribute("SeamTier")
+	if type(seamTierId) == "string" then
+		local tierNeed = if seamTierId == "vault" then 3 elseif seamTierId == "dark" then 2 else 1
+		need = math.max(need, tierNeed)
+	end
+	local rawGrade = seam:GetAttribute("GradeNumber")
+	if rawGrade == nil then
+		rawGrade = seam:GetAttribute("Grade")
+	end
+	local seamGradeNo = tonumber(rawGrade)
+	local gradePicks = if type(Config) == "table" and type(Config.economy) == "table" then Config.economy.pickByGrade else nil
+	if seamGradeNo and seamGradeNo == seamGradeNo and math.abs(seamGradeNo) ~= math.huge and type(gradePicks) == "table" and #gradePicks > 0 then
+		local g = math.clamp(math.floor(seamGradeNo), 1, #gradePicks)
+		local gradeNeed = tonumber(gradePicks[g])
+		if gradeNeed and gradeNeed == gradeNeed and gradeNeed >= 1 and gradeNeed ~= math.huge then
+			need = math.max(need, math.floor(gradeNeed))
+		end
+	end
 	local tierPick = math.max(1, math.floor(pick))
 	if not PickaxeHit.powerMeets(tierPick, need) then
+		-- Pass 50 round 14: a non-table Config must not be indexed for the seam refusal line.
+		if type(Config) ~= "table" then
+			Config = {}
+		end
+		-- Pass 50 round 15: a non-table Config.picks must not be indexed for the seam refusal line.
+		if type(Config.picks) ~= "table" then
+			Config.picks = {}
+		end
 		local line = string.format("This seam needs a %s.", Config.picks[need] or "better pick")
 		-- Pass 336: tiers 4 and 7 start with a vowel sound (Iron, Obsidian), so the article is "an".
 		local picked = Config.picks[need]
@@ -1209,6 +1496,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	end
 	-- Pass 10 round 15: a fractional Hits attribute must floor before the hit math.
 	needed = math.floor(needed)
+	-- Pass 23 round 16 / 19 round 14: an infinite Hits count must fall back to 4, not block the break.
+	if needed == math.huge then
+		needed = 4
+	end
 	local hits = seam:GetAttribute("MineStr") or 0
 	-- Pass 5 round 10: NaN or a negative MineStr must reset to 0 before the hit math.
 	if type(hits) ~= "number" or not (hits >= 0) then
@@ -1216,9 +1507,28 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	end
 	-- Pass 10 round 15: a fractional MineStr attribute must floor before hits += 1.
 	hits = math.floor(hits)
-			local points = 1
-		hits += 1
+	-- Pass 23 round 17 / 19 round 15: an infinite MineStr count must reset to 0, not break the seam at once.
+	if hits == math.huge then
+		hits = 0
+	end
+		local points = 1
+		-- Pickaxe progression: each pair of rungs takes more off a seam per blow. Wood takes 1;
+		-- Stone takes a heavy second blow; Copper/Iron take 2; Gold/Crystal 3; Obsidian/Uranium 4.
+		-- The old third-blow power hit stays for long seams and ore nodes, and the even-hit power
+		-- hit makes Stone break a 3-hit seam in 2 swings instead of 3.
+		local progression = 1
+		if hasPickaxe then
+			if pick >= 3 then
+				points = 2
+			end
+			progression = 1 + math.floor((math.clamp(pick, 1, 8) - 1) / 2)
+		end
+		hits += progression
 		if hasPickaxe and pick >= 2 and hits % 3 == 0 then
+			hits += 1
+			points = 2
+		end
+		if hasPickaxe and pick >= 2 and hits % 2 == 0 then
 			hits += 1
 			points = 2
 		end
@@ -1266,6 +1576,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 
 	-- a small nudge back, and the break gets 60 ms of hit-stop on the client
 	local ch = player.Character
+	-- Pass 42 rounds 5 and 6: a non-Instance character must not be read for its root.
+	if ch and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if root then
 		pcall(function()
@@ -1412,6 +1726,16 @@ local function ensureStarterRock(): boolean
 	setAttr("Pick", 1)
 	local regrow = 5
 	-- Pass 20 round 18: a non-number, NaN or non-positive tutorial regrow must fall back to 5 seconds.
+	-- Pass 36 round 11: malformed Config.nodes, tutorial or regrow must not error indexing or tonumber.
+	if Config.nodes ~= nil and type(Config.nodes) ~= "table" then
+		Config.nodes = nil
+	end
+	if Config.nodes and Config.nodes.tutorial ~= nil and type(Config.nodes.tutorial) ~= "table" then
+		Config.nodes.tutorial = nil
+	end
+	if Config.nodes and Config.nodes.tutorial and type(Config.nodes.tutorial.regrow) ~= "number" and type(Config.nodes.tutorial.regrow) ~= "string" then
+		Config.nodes.tutorial.regrow = nil
+	end
 	local configured = tonumber(Config.nodes and Config.nodes.tutorial and Config.nodes.tutorial.regrow)
 	if configured and configured == configured and configured > 0 and math.abs(configured) ~= math.huge then
 		regrow = configured
@@ -1498,11 +1822,33 @@ function PhysicalMining.hitsByTier()
 end
 
 function PhysicalMining.report(seam: Model?): string
+	-- Pass 39 round 10: a non-Instance seam must not be read for attributes or its name.
+	if seam and typeof(seam) ~= "Instance" then
+		seam = nil
+	end
 	if seam then
 		local hits = seam:GetAttribute("MineStr") or 0
 		local needed = seam:GetAttribute("Hits") or 4
-		local stage = seam:GetAttribute("Stage") or 0
-		return string.format("%s hits=%s/%s stage=%s", seam.Name, tostring(hits), tostring(needed), STAGES[(tonumber(stage) or 0) + 1] or "?")
+		-- Pass 39 round 9: a non-number, non-string Stage attribute must not be passed to tonumber.
+		local rawStage = seam:GetAttribute("Stage")
+		if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
+			seam:SetAttribute("Stage", nil)
+		end
+		local stage = tonumber(seam:GetAttribute("Stage")) or 0
+		-- Pass 22 round 11: a NaN or infinite Stage must not become a NaN table index.
+		if stage ~= stage or math.abs(stage) == math.huge then
+			stage = 0
+		end
+		-- Pass 24 round 19: a fractional Stage attribute must floor to its whole stage label.
+		stage = math.floor(stage)
+		-- Pass 33 round 11: a negative or past-end Stage must clamp to a real stage label.
+		if stage < 0 then
+			stage = 0
+		end
+		if stage > #STAGES - 1 then
+			stage = #STAGES - 1
+		end
+		return string.format("%s hits=%s/%s stage=%s", seam.Name, tostring(hits), tostring(needed), STAGES[stage + 1] or "?")
 	end
 	return "hits by tier: " .. PhysicalMining.hitsByTier()
 end

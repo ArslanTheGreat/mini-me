@@ -1,0 +1,6 @@
+FAIL on old source: scripts/test/test_movement_pass46_round10.py
+then PASS: python3 -m unittest discover -s scripts/test -p 'test_movement_pass46_round*.py' -> Ran 40 tests OK (includes round 10)
+baseline.py verify -> BASELINE OK
+map copy byte-identical
+fix commit: 24fb516fd
+TEST ONLY, 0 Studio Play frames

@@ -1,0 +1,10 @@
+{
+ "pass": 29,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "9cf327e7",
+ "test": "scripts/test/test_movement_pass29_round07.py",
+ "fix": {
+  "MovementClips.choose": "MovementClips.choose sanitizes a non-number, NaN, infinite or negative speed before the run compare and playback clamp."
+ }
+}

@@ -36,8 +36,14 @@ class R6Round18Audit(unittest.TestCase):
 
     def test_closing_does_not_restore_the_old_lifes_saved_speed(self) -> None:
         self.assertIn("local function giveWalkBack()", self.src)
-        self.assertIn("if savedWalk and savedHumanoid and savedHumanoid == hum and hum.Parent then", self.src)
-        self.assertIn("hum.WalkSpeed = savedWalk", self.src)
+        self.assertIn('if type(savedWalk) == "number" and savedWalk == savedWalk and math.abs(savedWalk) ~= math.huge', self.src)
+        self.assertIn("and savedHumanoid and savedHumanoid == hum then", self.src)
+        give = self.src[self.src.index("local function giveWalkBack()"):]
+        give = give[:give.index("savedWalk = nil")]
+        # Pass 18 round 19 guards the live Parent read and the write inside pcall.
+        for phrase in ("local okParent, alive = pcall(function()", "return hum.Parent", "if okParent and alive then",
+                       "hum.WalkSpeed = savedWalk", "savedHumanoid == hum"):
+            self.assertIn(phrase, give)
         self.assertIn("savedHumanoid = nil", self.src)
         # Model the old life's humanoid and a respawned humanoid.
         old_humanoid = {"walk": 26, "parent": True}
@@ -54,10 +60,16 @@ class R6Round18Audit(unittest.TestCase):
 
     def test_talk_still_stops_and_restores_the_same_body(self) -> None:
         self.assertIn("local function stopWalk()", self.src)
-        self.assertIn("savedWalk = hum.WalkSpeed", self.src)
-        self.assertIn("savedHumanoid = hum", self.src)
-        self.assertIn("hum.WalkSpeed = 0", self.src)
-        self.assertIn("if hum and hum.WalkSpeed ~= 0 then", self.src)
+        stop = self.src[self.src.index("local function stopWalk()"):]
+        stop = stop[:stop.index("box:SetAttribute(\"TalkWalk\", 0)")]
+        for phrase in ("local okSpeed, speed = pcall(function()", "return hum.WalkSpeed", "savedWalk = speed",
+                       "savedHumanoid = hum", "hum.WalkSpeed = 0", "if hum.WalkSpeed ~= 0 then"):
+            self.assertIn(phrase, stop)
+        watch = self.src[self.src.index("local hum = humanoid()"):]
+        watch = watch[:watch.index("local vp = viewport()")]
+        for phrase in ("local okSpeed, speed = pcall(function()", "return hum.WalkSpeed", "savedWalk = speed",
+                       "if hum.WalkSpeed ~= 0 then", "hum.WalkSpeed = 0"):
+            self.assertIn(phrase, watch)
         # Same-body simulation of open, watch and close.
         body = {"walk": 18, "parent": True}
         saved_walk = body["walk"]

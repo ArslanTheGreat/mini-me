@@ -1,0 +1,10 @@
+{
+ "pass": 26,
+ "round": 17,
+ "kind": "TEST ONLY",
+ "commit": "2c611b78",
+ "test": "scripts/test/test_movement_pass26_round17.py",
+ "fix": {
+  "MovePoseRunner.flatYaw": "MovePoseRunner.flatYaw returns the fallback when the camera UpVector X/Z or LookVector Y is NaN or infinite, so a bad camera cannot feed atan a NaN heading."
+ }
+}

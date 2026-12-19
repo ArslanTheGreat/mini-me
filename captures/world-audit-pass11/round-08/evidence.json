@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 8,
+ "kind": "TEST ONLY",
+ "commit": "045fdd0f",
+ "test": "scripts/test/test_world_pass11_round08.py",
+ "fix": {
+  "SeamRush.paid guards nil or non-instance seam": "Added a not seam or typeof(seam) ~= \"Instance\" guard at the top of paid before the Rush attribute reads."
+ }
+}

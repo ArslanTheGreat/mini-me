@@ -20,6 +20,9 @@ end
 
 -- The profile is the owner. Wallet.ensure repairs a missing or broken table.
 function Wallet.ensure(player)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return { shards = 0, glimmer = 0, lumen = 0 }
+	end
 	local p = Save().profile(player)
 	local hadWallet = type(p.wallet) == "table"
 	p.wallet = Logic.normalise(p.wallet)
@@ -35,10 +38,16 @@ function Wallet.ensure(player)
 end
 
 function Wallet.balance(player, kind)
+	if typeof(player) ~= "Instance" or type(kind) ~= "string" then
+		return 0
+	end
 	return Logic.balance(Wallet.ensure(player), kind)
 end
 
 function Wallet.add(player, kind, amount, source)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") or type(kind) ~= "string" then
+		return false, 0
+	end
 	local wallet = Wallet.ensure(player)
 	local ok, balance = Logic.add(wallet, kind, amount)
 	print(string.format("[Wallet] add %s +%s -> %d src=%s player=%s%s",
@@ -49,6 +58,9 @@ function Wallet.add(player, kind, amount, source)
 end
 
 function Wallet.spend(player, kind, amount, source)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") or type(kind) ~= "string" then
+		return false, 0
+	end
 	local wallet = Wallet.ensure(player)
 	local ok, balance = Logic.spend(wallet, kind, amount)
 	print(string.format("[Wallet] spend %s -%s -> %d src=%s player=%s%s",
@@ -61,6 +73,9 @@ end
 -- Publishes the wallet to the client HUD and keeps the old fields in step. Save.push also carries
 -- BETA_Cores and BETA_Pick for the bag, so one push keeps both read-only HUDs whole.
 function Wallet.push(player)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return
+	end
 	local wallet = Wallet.ensure(player)
 	local SaveMod = Save()
 	local p = SaveMod.profile(player)
@@ -95,6 +110,9 @@ function Wallet.start()
 		end
 	end
 	local function watch(player: Player)
+		if typeof(player) ~= "Instance" or not player:IsA("Player") then
+			return
+		end
 		if seen[player] then
 			return
 		end
@@ -115,6 +133,9 @@ function Wallet.start()
 end
 
 function Wallet.summary(player)
+	if typeof(player) ~= "Instance" then
+		return "shards=0 glimmer=0 lumen=0"
+	end
 	local wallet = Wallet.ensure(player)
 	return string.format("shards=%d glimmer=%d lumen=%d", wallet.shards, wallet.glimmer, wallet.lumen)
 end

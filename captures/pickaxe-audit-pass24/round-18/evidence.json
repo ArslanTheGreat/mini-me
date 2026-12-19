@@ -1,0 +1,17 @@
+{
+  "pass": 24,
+  "round": 18,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeCarry.returnRhythmFor refuses a non-table RHYTHM_RETURN",
+  "fault": "Fault: PickaxeCarry.returnRhythmFor indexed a non-table RHYTHM_RETURN and errored before its fallback. Fix: returnRhythmFor resets a non-table RHYTHM_RETURN to an empty table before the stage lookup.",
+  "fix": "returnRhythmFor resets a non-table RHYTHM_RETURN to an empty table before the stage lookup.",
+  "test": "scripts/test/test_pickaxe_pass24_round18.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 844 tests in 0.375s ... OK (skipped=223)",
+  "commit": "ec5f41ba",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

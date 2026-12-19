@@ -1,0 +1,10 @@
+{
+ "pass": 47,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "2684b3dd0",
+ "test": "scripts/test/test_movement_pass47_round20.py",
+ "fix": {
+  "MoveClip.upgradePose": "MoveClip.upgradePose indexes UPGRADE_NUMBERS with name before checking its type; a table or number name errors or returns nil for an otherwise valid walk pose. MoveClip.upgradePose now falls back to the walk clip when name is not a string before the UPGRADE_NUMBERS lookup."
+ }
+}

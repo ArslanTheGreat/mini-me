@@ -1,0 +1,10 @@
+{
+ "pass": 9,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "9953880d",
+ "test": "scripts/test/test_world_pass9_round16.py",
+ "fix": {
+  "TalkBox.luau": "stopWalk and watch now save FALLBACK_WALK 18 when current WalkSpeed is invalid, in BETA and the map copy."
+ }
+}

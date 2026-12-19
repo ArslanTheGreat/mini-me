@@ -1,0 +1,10 @@
+{
+ "pass": 35,
+ "round": 8,
+ "kind": "TEST ONLY",
+ "commit": "1d270999",
+ "test": "scripts/test/test_movement_pass35_round08.py",
+ "fix": {
+  "MovePose.axisStep": "MovePose.axisStep guards right, forward and target operand types before tonumber."
+ }
+}

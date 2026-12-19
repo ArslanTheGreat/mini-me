@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "0c3642d9",
+ "test": "scripts/test/test_world_pass11_round01.py",
+ "fix": {
+  "SeamWalk.pullOut returns home for a non-finite start point": "Added a number type guard and the home-point return before the combined finite guard in pullOut; the combined guard stays for the pinned map pass 20 clause, and non-finite type or position returns hx, hz, clearance."
+ }
+}

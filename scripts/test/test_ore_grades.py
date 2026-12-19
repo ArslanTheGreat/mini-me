@@ -79,7 +79,9 @@ class OreNodeWiringTest(unittest.TestCase):
         self.assertIn('node:SetAttribute("Grade", shown)', ore, "one letter a node")
         self.assertIn('node:SetAttribute("GradeNumber", number)', ore)
         self.assertIn('node:SetAttribute("SeamTier", "seam")', ore, "the strike reads the same tier as the town")
-        self.assertIn("node:SetAttribute(\"Hits\", Config.seamHits)", ore)
+        # Pass 44 round 19 (source commit 15154081): seamHits is sanitized before the Hits stamp.
+        self.assertIn("local seamHits = Config.seamHits", ore)
+        self.assertIn("node:SetAttribute(\"Hits\", seamHits)", ore)
         # it adopts, it never builds or removes
         for bad in ('Instance.new("Part")', ":Destroy()", "PivotTo", ":Clone()"):
             self.assertNotIn(bad, ore, bad)
@@ -88,7 +90,9 @@ class OreNodeWiringTest(unittest.TestCase):
         mining = text(MINING)
         seams = text(SEAMS)
         # Pass 295 (fac706a): one SeamTier finder replaced the fixed BETA_Nodes / HG_Ore_* folder list.
-        self.assertIn('require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams")).folders()', mining, "the strike uses the one SeamTier finder")
+        # Pass 50 round 12: the finder module is captured and checked before Seams.folders() runs.
+        self.assertIn('local Seams = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams"))', mining, "the strike uses the one SeamTier finder")
+        self.assertIn("return Seams.folders()", mining, "the strike uses the one SeamTier finder")
         self.assertIn('item:GetAttribute("SeamTier") ~= nil', seams, "the finder walks every SeamTier model")
         self.assertIn('m:GetAttribute("Cavern") == true or type(m:GetAttribute("Grade")) == "string"', mining)
         self.assertIn('m:GetAttribute("SeamTier") ~= nil', mining, "a map node with SeamTier is a seam")
@@ -105,7 +109,8 @@ class OreNodeWiringTest(unittest.TestCase):
         seams = text(SEAMS)
         # Pass 295 (fac706a): Seams.folders() returns the parent of every SeamTier model, mine and map alike.
         self.assertIn("local function seamFolders(): { any }", mining)
-        self.assertIn('return require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams")).folders()', mining)
+        self.assertIn('local Seams = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams"))', mining)
+        self.assertIn("return Seams.folders()", mining)
         self.assertIn("for _, folder in ipairs(folders) do", mining)
         self.assertIn("for _, item in ipairs(workspace:GetDescendants()) do", seams)
         self.assertIn('if item:IsA("Model") and item:GetAttribute("SeamTier") ~= nil then', seams)

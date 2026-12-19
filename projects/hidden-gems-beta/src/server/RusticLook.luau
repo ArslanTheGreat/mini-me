@@ -60,6 +60,9 @@ local stats = { repainted = 0, matched = 0, skipped = 0, pale = 0, lanterns = 0,
 
 -- ------------------------------------------------------------------ helpers
 local function folder(name, parent)
+	if type(name) ~= "string" or (parent ~= nil and typeof(parent) ~= "Instance") then
+		return nil
+	end
 	local f = (parent or root):FindFirstChild(name)
 	if not f then
 		f = Instance.new("Folder")
@@ -70,6 +73,9 @@ local function folder(name, parent)
 end
 
 local function part(name, cf, size, colour, material, parent)
+	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(parent) ~= "Instance" or cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -92,6 +98,9 @@ rayParams.IgnoreWater = true
 rayParams.RespectCanCollide = true
 
 local function groundAt(x, z, top)
+	if type(x) ~= "number" or type(z) ~= "number" or type(top) ~= "number" or x ~= x or z ~= z or top ~= top or math.abs(x) == math.huge or math.abs(z) == math.huge or math.abs(top) == math.huge then
+		return nil
+	end
 	local ignore = { root }
 	local from = Vector3.new(x, top, z)
 	for _ = 1, 4 do
@@ -114,6 +123,9 @@ end
 
 -- Is this box clear of built geometry? Decoration, characters and lights are ignored.
 local function freeAt(cf, size, tolerance)
+	if typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or (tolerance ~= nil and (type(tolerance) ~= "number" or tolerance ~= tolerance or math.abs(tolerance) == math.huge)) or cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return false, 0
+	end
 	local params = OverlapParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { root }
@@ -143,6 +155,9 @@ local function collectKeepOut()
 end
 
 local function clearOfPads(pos, radius)
+	if typeof(pos) ~= "Vector3" or type(radius) ~= "number" or radius ~= radius or math.abs(radius) == math.huge or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
+		return false
+	end
 	for _, k in ipairs(keepOut) do
 		local dx = math.abs(pos.X - k.pos.X)
 		local dz = math.abs(pos.Z - k.pos.Z)
@@ -155,6 +170,9 @@ end
 
 -- ------------------------------------------------------------------ 1. repaint
 local function classify(p)
+	if typeof(p) ~= "Instance" or not p:IsA("BasePart") then
+		return P.stoneGrey, M.Slate
+	end
 	local n = string.lower(p.Name)
 	local size = p.Size
 	local longest = math.max(size.X, math.max(size.Y, size.Z))
@@ -163,7 +181,7 @@ local function classify(p)
 
 	-- windows: the only glass in town
 	if string.find(n, "window") or string.find(n, "pane") or string.find(n, "glass") then
-		return Color3.fromRGB(132, 168, 156), M.Glass
+		return Color3.fromRGB(112, 142, 132), M.Glass
 	end
 
 	-- ground and floors: always stone, never metal, never glass
@@ -248,6 +266,9 @@ local function classify(p)
 end
 
 local function paintTarget(inst)
+	if typeof(inst) ~= "Instance" then
+		return 0, 0
+	end
 	local changed, matched = 0, 0
 	for _, d in ipairs(inst:GetDescendants()) do
 		if d:IsA("BasePart") and not d:IsA("Terrain") then
@@ -281,7 +302,7 @@ function Look.repaint()
 		print("[Look] no HG_Town_G0, nothing painted")
 		return
 	end
-	stats.repainted, stats.matched = 0, 0
+	stats.repainted, stats.matched, stats.skipped, stats.pale = 0, 0, 0, 0
 	for _, g in ipairs(town:GetChildren()) do
 		if NEVER[g.Name] or NATURE[g.Name] then
 			stats.skipped += 1
@@ -382,10 +403,27 @@ function Look.LocalAtmosphere()
 end
 
 local function flicker(p, light, base, speed, phase)
+	if typeof(light) ~= "Instance" then
+		return
+	end
+	if type(base) ~= "number" or base ~= base or math.abs(base) == math.huge then
+		base = 1
+	end
+	if type(speed) ~= "number" or speed ~= speed or math.abs(speed) == math.huge then
+		speed = 2.5
+	end
+	if type(phase) ~= "number" or phase ~= phase or math.abs(phase) == math.huge then
+		phase = 0
+	end
 	lights[#lights + 1] = { light = light, base = base, speed = speed, phase = phase }
 end
 
+local flickerStarted = false
 function Look.flickerStart()
+	if flickerStarted then
+		return
+	end
+	flickerStarted = true
 	local t0 = os.clock()
 	local frame = 0
 	RunService.Heartbeat:Connect(function()
@@ -395,18 +433,30 @@ function Look.flickerStart()
 		end
 		local t = os.clock() - t0
 		for _, l in ipairs(lights) do
+			if type(l) ~= "table" or typeof(l.light) ~= "Instance" or not l.light.Parent then
+				continue
+			end
 			l.light.Brightness = l.base * (0.86 + 0.14 * math.sin(t * l.speed + l.phase))
 		end
 	end)
 end
 
 local function lanternAt(cf, parent, big)
+	if typeof(cf) ~= "CFrame" or typeof(parent) ~= "Instance" then
+		return nil
+	end
+	if cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge then
+		return nil
+	end
 	local wood = folder("Lanterns", parent)
 	local post = part("Lantern post", cf * CFrame.new(0, 3.4, 0), Vector3.new(0.6, 6.8, 0.6), P.timberDark, M.WoodPlanks, wood)
 	part("Lantern arm", cf * CFrame.new(0, 6.6, 0.9), Vector3.new(0.35, 0.35, 2.2), P.timberDark, M.WoodPlanks, wood)
 	part("Lantern hook", cf * CFrame.new(0, 6.2, 1.9), Vector3.new(0.14, 0.9, 0.14), P.rust, M.CorrodedMetal, wood)
 	part("Lantern cage", cf * CFrame.new(0, 5.45, 1.9), Vector3.new(0.9, 1.15, 0.9), P.rust, M.CorrodedMetal, wood)
 	local pane = part("Lantern pane", cf * CFrame.new(0, 5.45, 1.9), Vector3.new(0.5, 0.7, 0.5), P.glass, M.Glass, wood)
+	if not pane then
+		return post
+	end
 	local light = Instance.new("PointLight")
 	light.Color = P.flame
 	light.Brightness = big and 1.15 or 1.15
@@ -419,11 +469,23 @@ local function lanternAt(cf, parent, big)
 end
 
 local function brazierAt(cf, parent)
+	if typeof(cf) ~= "CFrame" or typeof(parent) ~= "Instance" then
+		return nil
+	end
+	if cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge then
+		return nil
+	end
 	local iron = folder("Braziers", parent)
+	if typeof(iron) ~= "Instance" then
+		return nil
+	end
 	local bowl = part("Brazier bowl", cf * CFrame.new(0, 1.9, 0), Vector3.new(2.2, 1.1, 2.2), P.rust, M.CorrodedMetal, iron)
 	part("Brazier leg", cf * CFrame.new(0.7, 0.9, 0), Vector3.new(0.24, 1.8, 0.24), P.rust, M.CorrodedMetal, iron)
 	part("Brazier leg", cf * CFrame.new(-0.7, 0.9, 0), Vector3.new(0.24, 1.8, 0.24), P.rust, M.CorrodedMetal, iron)
 	local fire = part("Brazier fire", cf * CFrame.new(0, 2.5, 0), Vector3.new(1.5, 0.7, 1.5), P.flame, M.Neon, iron)
+	if not fire then
+		return bowl
+	end
 	local light = Instance.new("PointLight")
 	light.Color = P.flame
 	light.Brightness = 1.15
@@ -495,7 +557,7 @@ function Look.mineLight()
 	local made = 0
 	local targets = {
 		{ Vector3.new(4000, -41, 600) },
-		{ Vector3.new(4095, -81, 600) },
+		{ Vector3.new(4103, -81, 604) },
 		{ Vector3.new(4330, -29, 900) },
 		{ Vector3.new(4180, -41, 610) },
 		{ Vector3.new(4300, -71, 985) },
@@ -531,17 +593,32 @@ end
 
 -- ------------------------------------------------------------------ 3. three heights
 local function strap(cf, parent)
+	if typeof(cf) ~= "CFrame" or typeof(parent) ~= "Instance" then
+		return
+	end
+	if cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge then
+		return
+	end
 	part("Iron strap", cf, Vector3.new(1.4, 0.18, 1.4), P.rust, M.CorrodedMetal, parent)
 end
 
 -- A deck with four legs, knee braces and iron straps. Returns true when it is clear of buildings.
 local function deck(cf, size, parent)
+	if typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(parent) ~= "Instance" then
+		return false
+	end
+	if cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return false
+	end
 	local ok = freeAt(cf, size + Vector3.new(2, 2, 2), 1)
 	if not ok then
 		return false
 	end
 	local heights = folder("Walkways", parent)
 	local top = part("Timber deck", cf, size, P.timberMid, M.WoodPlanks, heights)
+	if not top then
+		return false
+	end
 	top.CanCollide = true
 	top.CanQuery = true
 	local halfX, halfZ = size.X / 2 - 1, size.Z / 2 - 1
@@ -551,7 +628,9 @@ local function deck(cf, size, parent)
 			local y = groundAt(px, pz, cf.Y) or (cf.Y - 9)
 			local height = math.max(cf.Y - size.Y / 2 - y, 1)
 			local post = part("Deck post", CFrame.new(px, y + height / 2, pz), Vector3.new(0.7, height, 0.7), P.timberDark, M.WoodPlanks, heights)
-		post.CanCollide = true
+		if post then
+			post.CanCollide = true
+		end
 			strap(CFrame.new(px, cf.Y - size.Y / 2 - 1.2, pz), heights)
 			-- knee brace, slanted in to the post
 			part("Deck brace", CFrame.new(px - sx * 1.6, cf.Y - 2.2, pz) * CFrame.Angles(0, 0, sx * 0.6), Vector3.new(0.4, 3.2, 0.4), P.timberDark, M.WoodPlanks, heights)
@@ -560,24 +639,38 @@ local function deck(cf, size, parent)
 	-- rail on the open edges
 	for _, sx in ipairs({ -1, 1 }) do
 		local rail = part("Deck rail", cf * CFrame.new(sx * (size.X / 2 - 0.2), size.Y / 2 + 1.8, 0), Vector3.new(0.3, 0.3, size.Z - 1), P.timberDark, M.WoodPlanks, heights)
-		rail.CanCollide = true
+		if rail then
+			rail.CanCollide = true
+		end
 	end
 	stats.props += 1
 	return true
 end
 
 local function stair(fromCf, steps, rise, run, parent)
+	if typeof(fromCf) ~= "CFrame" or type(steps) ~= "number" or steps ~= steps or math.abs(steps) == math.huge or type(rise) ~= "number" or rise ~= rise or math.abs(rise) == math.huge or type(run) ~= "number" or run ~= run or math.abs(run) == math.huge or typeof(parent) ~= "Instance" then
+		return 0
+	end
+	if fromCf.X ~= fromCf.X or fromCf.Y ~= fromCf.Y or fromCf.Z ~= fromCf.Z or math.abs(fromCf.X) == math.huge or math.abs(fromCf.Y) == math.huge or math.abs(fromCf.Z) == math.huge then
+		return 0
+	end
 	local made = 0
 	for i = 1, steps do
 		local cf = fromCf * CFrame.new(0, rise * i, run * i)
 		local step = part("Timber step", cf, Vector3.new(7, 0.5, math.abs(run) + 0.6), P.timberMid, M.WoodPlanks, parent)
-		step.CanCollide = true
-		step.CanQuery = true
+		if step then
+			step.CanCollide = true
+			step.CanQuery = true
+		end
 		if i % 3 == 0 then
 			local sp = part("Step post", cf * CFrame.new(3.2, 1.8, 0), Vector3.new(0.4, 3.6, 0.4), P.timberDark, M.WoodPlanks, parent)
-			sp.CanCollide = true
+			if sp then
+				sp.CanCollide = true
+			end
 			local sr = part("Step rail", cf * CFrame.new(3.2, 3.4, 0), Vector3.new(0.3, 0.3, math.abs(run) * 3), P.timberDark, M.WoodPlanks, parent)
-			sr.CanCollide = true
+			if sr then
+				sr.CanCollide = true
+			end
 		end
 		made += 1
 	end
@@ -586,9 +679,21 @@ local function stair(fromCf, steps, rise, run, parent)
 end
 
 local function ropeBridge(cf, length, parent)
+	if typeof(cf) ~= "CFrame" or type(length) ~= "number" or length ~= length or math.abs(length) == math.huge or typeof(parent) ~= "Instance" then
+		return
+	end
+	if cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge then
+		return
+	end
 	local bridge = folder("Rope bridges", parent)
+	if typeof(bridge) ~= "Instance" then
+		return
+	end
 	local deckSize = Vector3.new(6, 0.5, length)
 	local bdeck = part("Bridge deck", cf, deckSize, P.timberMid, M.WoodPlanks, bridge)
+	if not bdeck then
+		return
+	end
 	bdeck.CanCollide = true
 	bdeck.CanQuery = true
 	for i = 0, math.floor(length / 8) do
@@ -640,6 +745,9 @@ end
 
 -- ------------------------------------------------------------------ 4. props
 local function clearPlace(x, z, top, size)
+	if type(x) ~= "number" or type(z) ~= "number" or (top ~= nil and type(top) ~= "number") or (size ~= nil and typeof(size) ~= "Vector3") or x ~= x or z ~= z or (top ~= nil and top ~= top) or (size ~= nil and (size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z)) or math.abs(x) == math.huge or math.abs(z) == math.huge or (top ~= nil and math.abs(top) == math.huge) or (size ~= nil and (math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge)) then
+		return nil
+	end
 	local y = groundAt(x, z, top or 60)
 	if not y then
 		return nil
@@ -655,6 +763,9 @@ local function clearPlace(x, z, top, size)
 end
 
 local function windlass(x, z, top, parent)
+	if typeof(parent) ~= "Instance" then
+		return false
+	end
 	local cf = clearPlace(x, z, top, Vector3.new(5, 5, 5))
 	if not cf then
 		return false
@@ -672,6 +783,9 @@ local function windlass(x, z, top, parent)
 end
 
 local function scaffold(x, y, z, parent)
+	if type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number" or typeof(parent) ~= "Instance" or x ~= x or y ~= y or z ~= z or math.abs(x) == math.huge or math.abs(y) == math.huge or math.abs(z) == math.huge then
+		return false
+	end
 	local cf = CFrame.new(x, y, z)
 	local g = folder("Scaffold", parent)
 	for _, sx in ipairs({ -1, 1 }) do
@@ -692,6 +806,9 @@ local function scaffold(x, y, z, parent)
 end
 
 local function bellPost(x, z, top, parent)
+	if typeof(parent) ~= "Instance" then
+		return false
+	end
 	local cf = clearPlace(x, z, top, Vector3.new(4, 9, 4))
 	if not cf then
 		return false
@@ -707,7 +824,13 @@ local function bellPost(x, z, top, parent)
 end
 
 local function lanternString(x1, x2, z, y, parent)
+	if type(x1) ~= "number" or type(x2) ~= "number" or type(z) ~= "number" or type(y) ~= "number" or typeof(parent) ~= "Instance" or x1 ~= x1 or x2 ~= x2 or z ~= z or y ~= y or math.abs(x1) == math.huge or math.abs(x2) == math.huge or math.abs(z) == math.huge or math.abs(y) == math.huge then
+		return
+	end
 	local g = folder("Strings", parent)
+	if typeof(g) ~= "Instance" then
+		return
+	end
 	part("String post", CFrame.new(x1, y + 2.4, z), Vector3.new(0.4, 7.2, 0.4), P.timberDark, M.WoodPlanks, g)
 	part("String post", CFrame.new(x2, y + 2.4, z), Vector3.new(0.4, 7.2, 0.4), P.timberDark, M.WoodPlanks, g)
 	local span = x2 - x1
@@ -716,6 +839,9 @@ local function lanternString(x1, x2, z, y, parent)
 	for i = 1, count do
 		local px = x1 + (i - 0.5) * (span / count)
 		local pane = part("Hanging lantern", CFrame.new(px, y + 4.9, z), Vector3.new(0.6, 0.8, 0.6), P.glass, M.Glass, g)
+		if not pane then
+			continue
+		end
 		local light = Instance.new("PointLight")
 		light.Color = P.flame
 		light.Brightness = 1.15
@@ -729,6 +855,9 @@ local function lanternString(x1, x2, z, y, parent)
 end
 
 local function cart(x, z, top, parent)
+	if typeof(parent) ~= "Instance" then
+		return false
+	end
 	local cf = clearPlace(x, z, top, Vector3.new(7, 4, 5))
 	if not cf then
 		return false
@@ -747,6 +876,9 @@ local function cart(x, z, top, parent)
 end
 
 local function shrine(x, z, top, parent)
+	if typeof(parent) ~= "Instance" then
+		return false
+	end
 	local cf = clearPlace(x, z, top, Vector3.new(3.4, 4, 2.4))
 	if not cf then
 		return false
@@ -757,14 +889,16 @@ local function shrine(x, z, top, parent)
 	for i = -1, 1 do
 		part("Candle", cf * CFrame.new(i * 0.7, 1.35, 0.3), Vector3.new(0.22, 0.7, 0.22), P.plaster, M.Concrete, g)
 		local flame = part("Candle flame", cf * CFrame.new(i * 0.7, 1.78, 0.3), Vector3.new(0.16, 0.24, 0.16), P.flame, M.Neon, g)
-		local light = Instance.new("PointLight")
-		light.Color = P.flame
-		light.Brightness = 0.9
-		light.Range = 8
-		light.Shadows = false
-		light.Parent = flame
-		flicker(flame, light, 0.9, 3.1, i * 2)
-		stats.lanterns += 1
+		if flame then
+			local light = Instance.new("PointLight")
+			light.Color = P.flame
+			light.Brightness = 0.9
+			light.Range = 8
+			light.Shadows = false
+			light.Parent = flame
+			flicker(flame, light, 0.9, 3.1, i * 2)
+			stats.lanterns += 1
+		end
 	end
 	part("Shrine cloth", cf * CFrame.new(0, 2.6, 0.1), Vector3.new(2.2, 0.5, 0.14), P.plaster, M.Fabric, g)
 	stats.props += 1
@@ -772,6 +906,9 @@ local function shrine(x, z, top, parent)
 end
 
 local function cratesAndSacks(x, z, top, parent)
+	if typeof(parent) ~= "Instance" then
+		return false
+	end
 	local cf = clearPlace(x, z, top, Vector3.new(6, 4, 5))
 	if not cf then
 		return false
@@ -788,6 +925,9 @@ local function cratesAndSacks(x, z, top, parent)
 end
 
 local function mossPatch(x, y, z, sx, sz, parent)
+	if type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number" or type(sx) ~= "number" or type(sz) ~= "number" or typeof(parent) ~= "Instance" or x ~= x or y ~= y or z ~= z or sx ~= sx or sz ~= sz or math.abs(x) == math.huge or math.abs(y) == math.huge or math.abs(z) == math.huge or math.abs(sx) == math.huge or math.abs(sz) == math.huge then
+		return
+	end
 	part("Moss patch", CFrame.new(x, y, z) * CFrame.Angles(0, math.random(-1, 1) * 0.2, 0), Vector3.new(sx, 0.18, sz), P.moss, M.LeafyGrass, parent)
 end
 
@@ -838,6 +978,9 @@ end
 
 -- ------------------------------------------------------------------ 5. clutter
 local function barrel(x, z, top, parent, tipped)
+	if typeof(parent) ~= "Instance" then
+		return false
+	end
 	local cf = clearPlace(x, z, top, Vector3.new(2, 2, 2))
 	if not cf then
 		return false
@@ -854,6 +997,9 @@ local function barrel(x, z, top, parent, tipped)
 end
 
 local function ropeCoil(x, z, top, parent)
+	if typeof(parent) ~= "Instance" then
+		return false
+	end
 	local cf = clearPlace(x, z, top, Vector3.new(2, 1.5, 2))
 	if not cf then
 		return false
@@ -865,6 +1011,9 @@ local function ropeCoil(x, z, top, parent)
 end
 
 local function sackPile(x, z, top, parent)
+	if typeof(parent) ~= "Instance" then
+		return false
+	end
 	local cf = clearPlace(x, z, top, Vector3.new(3, 2.4, 2))
 	if not cf then
 		return false
@@ -877,6 +1026,9 @@ local function sackPile(x, z, top, parent)
 end
 
 local function herbBundle(x, y, z, parent)
+	if type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number" or typeof(parent) ~= "Instance" or x ~= x or y ~= y or z ~= z or math.abs(x) == math.huge or math.abs(y) == math.huge or math.abs(z) == math.huge then
+		return
+	end
 	part("Herb bundle", CFrame.new(x, y, z) * CFrame.Angles(0.2, 0, 0.1), Vector3.new(0.5, 1.6, 0.4), P.moss, M.LeafyGrass, parent)
 	part("Herb tie", CFrame.new(x, y + 0.6, z), Vector3.new(0.24, 0.16, 0.24), P.stoneWarm, M.Fabric, parent)
 end
@@ -916,7 +1068,12 @@ function Look.clutter()
 end
 
 -- ------------------------------------------------------------------ run
+local started = false
+
 function Look.start()
+	if started then
+		return
+	end
 	pcall(Look.LocalAtmosphere)
 	if workspace:GetAttribute("HG_LookOff") then
 		print("[Look] HG_LookOff is set: before-frame mode, nothing painted or built; the air is still made")
@@ -942,6 +1099,7 @@ function Look.start()
 	print("[Look] stage 5: clutter")
 	Look.clutter()
 	Look.flickerStart()
+	started = true
 	print(string.format("[Look] done: repainted %d, matched %d, lanterns %d, braziers %d, props %d, clutter %d, lights %d",
 		stats.repainted, stats.matched, stats.lanterns, stats.braziers, stats.props, stats.clutter, #lights))
 end

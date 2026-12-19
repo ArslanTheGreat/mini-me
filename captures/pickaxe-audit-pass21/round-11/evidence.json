@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 11,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient.ensurePool sanitizes the pooled slash arc Size",
+  "fault": "Fault: PickaxeJuiceClient.ensurePool built each pooled slash arc Size from raw slash length, thickness and depth config, so a non-number errored the pool build and a NaN or negative size made a broken arc. Fix: ensurePool reads all three through finiteNumber with positive minimums before the arc Size write.",
+  "fix": "ensurePool reads all three through finiteNumber with positive minimums before the arc Size write.",
+  "test": "scripts/test/test_pickaxe_pass21_round11.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "bbc506e0",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

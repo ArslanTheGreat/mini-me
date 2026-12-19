@@ -23,7 +23,7 @@ local HudLayout = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild(
 local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
 
 local snipe = gui:WaitForChild("SnipeHud", 30)
-if not snipe then
+if not snipe or not snipe:IsA("GuiObject") then
 	return "BagClient: no SnipeHud"
 end
 
@@ -36,6 +36,13 @@ if field then require(field).bind(snipe) return end
 
 local PANEL_H = 260
 local PANEL_W = HudLayout.BAG_MAX
+
+local function finiteNumber(value, fallback)
+	if type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge then
+		return value
+	end
+	return fallback
+end
 
 local panel = nil
 local catcher = nil -- pass 138: the full-screen button behind the panel that closes it on an outside tap
@@ -97,7 +104,7 @@ local function fitWidth()
 	local viewport = camera and camera.ViewportSize or Vector2.new(360, 640)
 	-- Pass 144: at boot the camera can still report a tiny viewport, and the bag was built 112 px wide.
 	-- The gui's own width is the real screen, so take the larger of the two.
-	local screen = math.max(viewport.X, snipe.AbsoluteSize.X or 0)
+	local screen = math.max(finiteNumber(viewport.X, 360), finiteNumber(snipe.AbsoluteSize.X, 0))
 	PANEL_W = HudLayout.bagWidth(screen)
 	panel.Size = UDim2.fromOffset(PANEL_W, PANEL_H)
 	return PANEL_W
@@ -227,9 +234,25 @@ end
 _G.HG_openBag = toggle
 
 -- a rotated screen or a window resize re-measures the width while the bag is open
-workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+local boundCamera = nil
+local bagViewportConn = nil
+local function bindCamera()
+	local camera = workspace.CurrentCamera
+	if camera == boundCamera then
+		return
+	end
+	if bagViewportConn then
+		bagViewportConn:Disconnect()
+		bagViewportConn = nil
+	end
+	boundCamera = camera
+	if camera then
+		bagViewportConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(fitWidth)
+	end
 	fitWidth()
-end)
+end
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
+bindCamera()
 
 
 return "BagClient ready"

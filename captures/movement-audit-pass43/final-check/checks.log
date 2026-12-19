@@ -1,0 +1,23 @@
+Pass 43 first run on old source: Ran 40 tests FAILED (failures=20)
+Pass 43 focused after fixes: Ran 40 tests in 2.858s OK
+Pass 43 focused after origin merge: Ran 40 tests in 3.001s OK
+Movement pass suite after origin merge: Ran 1192 tests in 60.476s OK (skipped=141)
+Own-lane stale pin cleared: test_r6_audit_round8 -> Ran 3 tests OK (fix 50984779)
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3116 rows
+QUEUE OK
+Full suite on merged tree:
+FAIL: test_feed_mirrors_the_real_suite (test_count_mirror.CountMirror.test_feed_mirrors_the_real_suite)
+FAIL: test_readme_mirrors_the_real_suite (test_count_mirror.CountMirror.test_readme_mirrors_the_real_suite)
+FAIL: test_teleport_data_names_the_door_the_destination_reads (test_map_pass3_round7.MapPass3Round7.test_teleport_data_names_the_door_the_destination_reads)
+FAIL: test_round19_board_heading_keeps_the_claim_and_older_headings (test_pickaxe_pass335.PickaxePass335Audit.test_round19_board_heading_keeps_the_claim_and_older_headings)
+FAIL: test_closing_does_not_restore_the_old_lifes_saved_speed (test_r6_audit_round18.R6Round18Audit.test_closing_does_not_restore_the_old_lifes_saved_speed)
+FAIL: test_talk_still_stops_and_restores_the_same_body (test_r6_audit_round18.R6Round18Audit.test_talk_still_stops_and_restores_the_same_body)
+FAIL: test_every_stance_writes_neck_c0_and_identity_transform (test_r6_audit_round8.R6Round8Audit.test_every_stance_writes_neck_c0_and_identity_transform)
+FAIL: test_ground_ray_flags_present (test_world_pass7_round12.T.test_ground_ray_flags_present)
+FAIL: test_stop_walk_and_watch_save_fallback_18 (test_world_pass9_round16.T.test_stop_walk_and_watch_save_fallback_18)
+Ran 6423 tests in 136.243s
+FAILED (failures=9, skipped=1836)
+
+maintain.py --write: not run (suite not green)
+Studio Play frames: 0; TahaLaptop proof against clips 8865-8868 owed

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340">
+  <rect width="1100" height="340" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R06 lingering slash: core mixes a touch toward white</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">slashCoreWhite 0.05 mixes the core band 5% toward color 255,248,232 on dark rock; arc still lasts 1.0 s.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before - hot core only</text>
+            <path d="M56 148 Q150 78 250 112" fill="none" stroke="#ffcf7a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M92 126 Q150 94 208 108" fill="none" stroke="#ffe1a8" stroke-width="10" stroke-linecap="round" opacity="0.8"/>
+      <text x="12" y="198" fill="#9aa4b2">core stayed warm gold</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after - white core band</text>
+            <path d="M56 148 Q150 78 250 112" fill="none" stroke="#ffcf7a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M92 126 Q150 94 208 108" fill="none" stroke="#fff8e8" stroke-width="11" stroke-linecap="round" opacity="0.92"/>
+      <text x="12" y="198" fill="#9aa4b2">arc.Color = arc.Color:Lerp(255,248,232, coreBand*0.05)</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Still a light slash, not a bloom ball.</text>
+      <text x="18" y="86">No Trail, Aura or Attachment added.</text>
+      <text x="18" y="108">Core reads clean against the dark mine rock.</text>
+      <text x="18" y="130">Clip stays 20 frames at 30 fps, contact frame 7.</text>
+      <text x="12" y="198" fill="#9aa4b2">brighter clean slash core, still light and short</text>
+    </g>
+<text x="24" y="320" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: the centre line of each slash reads slightly whiter and cleaner on dark rock.</text>  </g>
+</svg>

@@ -1,0 +1,10 @@
+{
+ "pass": 9,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "7d6e5933",
+ "test": "scripts/test/test_world_pass9_round10.py",
+ "fix": {
+  "AreaLight.luau": "Light.start now returns early once started and sets started only after the build and Light.check(), in BETA and the map copy."
+ }
+}

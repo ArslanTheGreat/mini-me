@@ -1,0 +1,10 @@
+{
+ "pass": 30,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "3aee71c4",
+ "test": "scripts/test/test_movement_pass30_round18.py",
+ "fix": {
+  "SprintWind.evaluate": "SprintWind.evaluate sanitizes a non-finite or negative HG_GaleUntil, HG_GaleVisualUntil or HG_SprintBurst attribute to 0."
+ }
+}

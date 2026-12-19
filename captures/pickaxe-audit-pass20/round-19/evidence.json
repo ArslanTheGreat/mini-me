@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 19,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife swingReach rejects a non-finite aim",
+  "fault": "Fault: MineLife.swingReach flattened and normalized a raw aim, so a NaN or infinite component poisoned every reach compare. Fix: swingReach falls back to the root LookVector when aim is non-finite before the flat Unit.",
+  "fix": "MineLife.swingReach now falls back to the root LookVector when aim has a NaN or infinite component before the flat Unit.",
+  "test": "scripts/test/test_pickaxe_pass20_round19.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "75788821",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

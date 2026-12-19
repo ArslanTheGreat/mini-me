@@ -1,0 +1,10 @@
+{
+ "pass": 27,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "9203709b",
+ "test": "scripts/test/test_movement_pass27_round01.py",
+ "fix": {
+  "MovePose.tuckAt": "MovePose.tuckAt now refuses a non-number, NaN or infinite elapsed time and returns 0 tuck before the 0.20 s window compare."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 29,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "9b80911e",
+ "test": "scripts/test/test_movement_pass29_round20.py",
+ "fix": {
+  "Parkour.canClimb": "Parkour.canClimb rejects a non-finite distance or top value."
+ }
+}

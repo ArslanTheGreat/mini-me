@@ -1,0 +1,10 @@
+{
+ "pass": 13,
+ "round": 8,
+ "kind": "TEST ONLY",
+ "commit": "d41a896c",
+ "test": "scripts/test/test_world_pass13_round08.py",
+ "fix": {
+  "HudClient.placeStrip guards non-table panel": "placeStrip returns early unless type(p) == \"table\" before H.pinLeft, in BETA and the map copy; both copies byte-identical."
+ }
+}

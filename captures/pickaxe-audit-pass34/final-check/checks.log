@@ -1,0 +1,55 @@
+PICKAXE AUDIT PASS 34 FINAL CHECK
+STATUS: TEST ONLY - 0 Studio Play frames; Studio Play not reachable from cloud chat
+FIX COMMIT: 0fee5528
+
+$ python3 -m unittest discover -s scripts/test -p "test_pickaxe_pass34_round*.py"
+----------------------------------------------------------------------
+Ran 20 tests in 0.008s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p "test_pickaxe_pass335.py"
+----------------------------------------------------------------------
+Ran 20 tests in 0.201s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p "test_bare_hands.py"
+----------------------------------------------------------------------
+Ran 5 tests in 0.029s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p "test_pickaxe_pass8_round11.py"
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p "test_pickaxe*.py"
+----------------------------------------------------------------------
+Ran 1044 tests in 0.662s
+
+OK (skipped=211)
+
+$ cmp BETA and map copies
+identical: projects/hidden-gems/Shared/PickaxeSwing.luau
+identical: projects/hidden-gems/Client/PickaxeClient.luau
+identical: projects/hidden-gems/Client/PickaxeJuiceClient.luau
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2306 rows
+
+$ python3 scripts/baseline.py verify
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+
+$ python3 -m unittest discover -s scripts/test  # full suite
+Ran 5344 tests in 106.901s
+FAILED (failures=143, errors=1, skipped=1584) exit 1
+All failures/errors are outside pass 34 (card, world, NPC, map and pre-existing stale pins); no pass 34, pass 335, bare-hands or pass 8 round 11 test failed. Count mirror not written because the full suite is not green.
+
+After merging origin NPC pass 11 close (7030673c), python3 scripts/proof_ledger.py --check reports PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2326 rows.

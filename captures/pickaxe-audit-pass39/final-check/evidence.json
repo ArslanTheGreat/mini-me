@@ -1,0 +1,23 @@
+{
+  "pass": 39,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "fix_commits": [
+    "bdafaa02",
+    "c65f24d4",
+    "26aa413b",
+    "f8b1354d"
+  ],
+  "renumber_note": "Pass 38 already landed on newest main from another lane; this cycle claimed pass 39 and did not overwrite pass 38.",
+  "focused_pass39": "20 tests OK",
+  "focused_pickaxe_suite": "1144 tests OK (skipped=223)",
+  "map_copies": "all seven BETA/map source pairs byte-identical",
+  "baseline": "BASELINE OK",
+  "queue": "QUEUE OK",
+  "proof_ledger": "PLAY FRAME 0 rows; PC ONLY 4 rows; TEST ONLY 2626 rows",
+  "full_suite": "5781 tests FAILED (failures=13, errors=1, skipped=1836), no pass 39 or pickaxe-lane failure",
+  "maintain_check": "exit 1; full suite failures (13 failures, 1 error), count mirror not written",
+  "stale_pin_updated": "scripts/test/test_pickaxe_pass4_round05.py",
+  "owed_play": "TahaLaptop real Studio Play swing-match frames against clip 8860 and MP4; R6 rows 7 and 10 OPEN"
+}

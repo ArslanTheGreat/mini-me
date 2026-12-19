@@ -1,0 +1,10 @@
+{
+ "pass": 27,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "cc401118",
+ "test": "scripts/test/test_movement_pass27_round04.py",
+ "fix": {
+  "MovePoseRunner.turn": "MovePoseRunner.turn sanitizes runner.state.speed before moving01 and the bank/waist/armOpen scale."
+ }
+}

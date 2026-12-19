@@ -1,4 +1,4 @@
-"""Pass 19 round 14: CreatureShells.start lets one bad model abort the whole scan and lock started."""
+"""Pass 19 round 14: PhysicalMining accepts an infinite Hits attribute and the seam never breaks."""
 
 from __future__ import annotations
 
@@ -6,27 +6,28 @@ import pathlib
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "CreatureShells.luau"
-MAP = ROOT / "projects" / "hidden-gems" / "Server" / "CreatureShells.luau"
+BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "PhysicalMining.luau"
+MAP = ROOT / "projects" / "hidden-gems" / "Server" / "PhysicalMining.luau"
 
 
 def text(path: pathlib.Path) -> str:
     return path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
 
 
-@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass19Round14(unittest.TestCase):
     def setUp(self) -> None:
         self.beta = text(BETA)
         self.map = text(MAP)
 
-    def test_start_isolates_each_build(self) -> None:
+    def test_infinite_hits_falls_back_to_four_before_hit_math(self) -> None:
         for source in (self.beta, self.map):
-            block = source[source.index("function Shells.start()"):source.index('print(string.format("[Shells] %d creatures given a neck pivot"')]
-            self.assertIn("local ok, moved = pcall(build, m, Vector3.new(0.5, 0.5, 0.5))", block)
-            self.assertIn("if not ok then", block)
-            self.assertIn("elseif moved then", block)
-            self.assertIn("build failed:", block)
+            block = source[source.index('local needed = seam:GetAttribute("Hits") or 4'):source.index('local hits = seam:GetAttribute("MineStr") or 0')]
+            self.assertIn("needed = math.floor(needed)", block)
+            self.assertIn("if needed == math.huge then", block)
+            self.assertIn("needed = 4", block)
+            self.assertLess(block.index("needed = math.floor(needed)"), block.index("if needed == math.huge then"))
+            after_floor = block[block.index("if needed == math.huge then"):]
+            self.assertIn("needed = 4", after_floor)
 
     def test_map_copy_matches(self) -> None:
         self.assertEqual(self.map, self.beta)

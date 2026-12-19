@@ -1,0 +1,21 @@
+{
+  "pass": 48,
+  "round": 14,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeSwing.playR6 refuses malformed PATTERN_COUNT",
+  "fault": "PickaxeSwing.playR6 used PickaxeClip.PATTERN_COUNT as the math.clamp upper bound without checking it was a positive finite number.",
+  "fix": "playR6 now resets a malformed PATTERN_COUNT to 3 before clamping the requested combo stage.",
+  "new_vs_earlier_passes": "Fresh pass 48 guard; pass 21 round 6 guarded an infinite requested stage, but the PATTERN_COUNT bound itself had no guard.",
+  "pass_note": "Pass 48 was free on newest main at 0dff0740a; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass48_round14.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass48_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1305 tests in 0.779s OK (skipped=211)",
+  "stale_pins": "28 tests OK",
+  "commit": "7b7ae6581",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 44,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "ae55dba56",
+ "test": "scripts/test/test_movement_pass40_round01.py",
+ "fix": {
+  "MovePose.step": "MovePose.step accepts a numeric-string stored state.yaw instead of resetting it to 0."
+ }
+}

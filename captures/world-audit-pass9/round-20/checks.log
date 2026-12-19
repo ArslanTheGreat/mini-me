@@ -1,0 +1,9 @@
+FAIL on old source: scripts/test/test_world_pass9_round20.py
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+then PASS: python3 -m unittest scripts.test.test_world_pass9_round20 -> OK
+map copy byte-identical: GuidePanel.luau
+fix commit: 520c52d2
+TEST ONLY, 0 Studio Play frames

@@ -9,7 +9,9 @@ class T(unittest.TestCase):
         for p in (B, M):
             s = p.read_text(encoding="utf-8")
             self.assertIn("local pieces: { { any } } = {", s, str(p))
-            self.assertIn("local spawnX = if sp then (sp :: BasePart).Position.X else 4000", s, str(p))
-            self.assertIn("local sy = if sp then (sp :: BasePart).Position.Y else 0", s, str(p))
-            self.assertIn("local sz = if sp then (sp :: BasePart).Position.Z else 812", s, str(p))
+            # Map audit pass 23 (2a19022e) replaced the BasePart cast with an IsA guard.
+            self.assertIn('local spawn = if sp and sp:IsA("BasePart") then sp else nil', s, str(p))
+            self.assertIn("local spawnX = if spawn then spawn.Position.X else 4000", s, str(p))
+            self.assertIn("local sy = if spawn then spawn.Position.Y else 0", s, str(p))
+            self.assertIn("local sz = if spawn then spawn.Position.Z else 812", s, str(p))
 if __name__ == "__main__": unittest.main()

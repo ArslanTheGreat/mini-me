@@ -12,8 +12,12 @@ local player = Players.LocalPlayer
 local on = false
 local hidden = {}
 local watchConns = {}
+local guiConn = nil
 
 local function hideOne(d: Instance)
+	if typeof(d) ~= "Instance" then
+		return
+	end
 	if hidden[d] then
 		return
 	end
@@ -48,21 +52,27 @@ local function hide() -- hides the current world and watches for new billboards 
 				hideOne(d)
 			end
 		end))
-		if gui then
-			table.insert(watchConns, gui.ChildAdded:Connect(function(g)
-				if on and g:IsA("ScreenGui") and g.Enabled and not hidden[g] then
-					hidden[g] = { kind = "enabled" }
-					g.Enabled = false
-				end
-			end))
-		end
+	end
+	if gui and not guiConn then
+		guiConn = gui.ChildAdded:Connect(function(g)
+			if on and g:IsA("ScreenGui") and g.Enabled and not hidden[g] then
+				hidden[g] = { kind = "enabled" }
+				g.Enabled = false
+			end
+		end)
 	end
 end
 
 local function show()
 	for d, record in pairs(hidden) do
+		if type(record) ~= "table" then
+			continue
+		end
 		if d.Parent then
 			if record.kind == "distance" then
+				if typeof(record.distance) ~= "EnumItem" then
+					record.distance = Enum.HumanoidDisplayDistanceType.None
+				end
 				d.DisplayDistanceType = record.distance
 			else
 				d.Enabled = true
@@ -74,6 +84,10 @@ local function show()
 		c:Disconnect()
 	end
 	table.clear(watchConns)
+	if guiConn then
+		guiConn:Disconnect()
+		guiConn = nil
+	end
 end
 
 local function toggle()
@@ -105,9 +119,9 @@ end)
 _G.HG_PHOTO = function(v)
 	if v == nil then
 		toggle()
-	elseif v and not on then
+	elseif v == true and not on then
 		toggle()
-	elseif (not v) and on then
+	elseif v == false and on then
 		toggle()
 	end
 	return on

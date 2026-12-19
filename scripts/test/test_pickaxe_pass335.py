@@ -146,6 +146,13 @@ def _run_mining(body: str) -> str:
 
 def _swing_shim() -> str:
     return r'''
+local rawTypeof = typeof
+typeof = function(v)
+    if type(v) == "table" and rawget(v, "ClassName") ~= nil then
+        return "Instance"
+    end
+    return rawTypeof(v)
+end
 local function signal()
     local s = { handlers = {} }
     function s:Connect(fn)
@@ -571,7 +578,7 @@ setTier(pWoodHigh, "wood")
 HG.CLOCK = 120
 local r2 = Mining.strike(pWoodHigh, aim)
 want(r2 == false, "equipped wood Tier beats BETA_Pick 5")
-want(pWoodHigh:GetAttribute("HG_LastRefusal") == "This seam needs a Guild pick.",
+want(pWoodHigh:GetAttribute("HG_LastRefusal") == "This seam needs a Stone Pickaxe.",
     "Pick 2 refusal: " .. tostring(pWoodHigh:GetAttribute("HG_LastRefusal")))
 local sNone = makeSeam("Seam_nopick", 4, 1)
 sNone:SetAttribute("Pick", nil)
@@ -673,9 +680,9 @@ local pNeed = makePlayer("Need", 1, true)
 setTier(pNeed, "wood")
 HG.CLOCK = 220
 want(Mining.strike(pNeed, aim) == false, "tier refusal")
-want(pNeed:GetAttribute("HG_LastRefusal") == "This seam needs a Guild pick.",
+want(pNeed:GetAttribute("HG_LastRefusal") == "This seam needs a Stone Pickaxe.",
     "tier text: " .. tostring(pNeed:GetAttribute("HG_LastRefusal")))
-want(pNeed:GetAttribute("BETA_Toast") == "This seam needs a Guild pick.", "toast text unchanged")
+want(pNeed:GetAttribute("BETA_Toast") == "This seam needs a Stone Pickaxe.", "toast text unchanged")
 print("R11_OK")
 ''')
         self.assertIn("R11_OK", out)
@@ -698,7 +705,7 @@ print("R11_OK")
             "PickaxeClip.CONTACT_FRAME = 7",
             "PickaxeClip.CONTACT_TIME = 7 / 30",
             "PickaxeClip.PATTERN_CONTACT_FRAMES = { 7, 7, 7 }",
-            "PickaxeClip.PATTERN_HOLD_FRAMES = { 0, 0, 0 }",
+            "PickaxeClip.PATTERN_HOLD_FRAMES = { 2, 2, 2 }",
             "PickaxeClip.PATTERN_NEXT = { 2, 3, 1 }",
         ):
             self.assertIn(line, self.clip)

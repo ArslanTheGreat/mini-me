@@ -1,0 +1,35 @@
+{
+  "pass": 29,
+  "status": "TEST ONLY",
+  "rounds": 20,
+  "play_frames": 0,
+  "play_claim": false,
+  "focused_pass29_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 944 tests in 0.465s FAILED (failures=2, skipped=223)",
+  "focused_failures_note": "pre-existing pass23_round16 and pass23_round17 PhysicalMining guard-order pins, not pass 29",
+  "full_suite": "Ran 5020 tests in 90.830s FAILED (failures=11, skipped=1835)",
+  "full_suite_failures": [
+    "test_companion_changed_guard (test_card_pass7_round05)",
+    "test_party_list_and_key (test_card_pass7_round06)",
+    "test_state_fetch_guard (test_card_pass7_round18)",
+    "test_feed_mirrors_the_real_suite (test_count_mirror)",
+    "test_readme_mirrors_the_real_suite (test_count_mirror)",
+    "test_stuck_walker_uses_safe_place (test_npc_pass2_round06)",
+    "test_round_16 (test_pickaxe_pass23_round16)",
+    "test_round_17 (test_pickaxe_pass23_round17)",
+    "test_shared_floor_top_params_and_geometry (test_world_pass2_round17)",
+    "test_apply_state_normalises_finite_readouts_and_collection (test_world_pass2_round2)",
+    "test_deep_gate_guard (test_world_pass6_round14)"
+  ],
+  "queue_check": "QUEUE OK",
+  "proof_ledger": "PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2016 rows",
+  "maintain_check": "fails on the same 11 full-suite failures; no count mirror written because full suite is not green",
+  "map_copies_identical": true,
+  "commits": {
+    "R1": "f9747e88",
+    "R2-R5": "87acc787",
+    "R6-R10": "d9b75842",
+    "R11-R15": "ecf4fac5",
+    "R16-R20": "db202739"
+  }
+}

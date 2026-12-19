@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 2,
+ "kind": "TEST ONLY",
+ "commit": "1bf34f2c",
+ "test": "scripts/test/test_world_pass11_round02.py",
+ "fix": {
+  "Landing.heightFor rejects non-finite speed": "Added a finite guard before math.abs in heightFor that returns 0 for non-number, NaN or infinite speed."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 33,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "72afa170",
+ "test": "scripts/test/test_movement_pass33_round20.py",
+ "fix": {
+  "Landing.heightFor": "Landing.heightFor sanitizes a non-number, table, NaN or infinite speed down before the square."
+ }
+}

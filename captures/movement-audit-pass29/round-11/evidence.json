@@ -1,0 +1,10 @@
+{
+ "pass": 29,
+ "round": 11,
+ "kind": "TEST ONLY",
+ "commit": "167a1e5b",
+ "test": "scripts/test/test_movement_pass29_round11.py",
+ "fix": {
+  "MoveStride.stanceAllows": "MoveStride.stanceAllows trims whitespace on HG_Stance before the stand compare."
+ }
+}

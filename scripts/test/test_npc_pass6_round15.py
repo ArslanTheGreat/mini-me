@@ -19,7 +19,8 @@ class NpcPass6Round15(unittest.TestCase):
     def test_scan_all_lines(self) -> None:
         for path in (H.BETA / "client" / "TalkBox.luau", H.MAP / "Client" / "TalkBox.luau"):
             code = H.code_only(H.text(path))
-            self.assertIn("for index = 1, #lines do", code, path)
+            self.assertIn("local scan = math.min(#lines, MAX_SCAN)", code, path)
+            self.assertIn("for index = 1, scan do", code, path)
             self.assertIn("if #shown >= MAX_LINES then", code, path)
             self.assertIn('type(lines[index]) == "string"', code, path)
             self.assertIn("local seenLine = {}", code, path)

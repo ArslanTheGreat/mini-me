@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "1df90792",
+ "test": "scripts/test/test_world_pass11_round20.py",
+ "fix": {
+  "HudClient panel guards title and lines": "Added type(title) ~= \"string\" -> \"Panel\" and type(lines) ~= \"table\" -> {} guards at the top of panel before the name concatenation and table.concat."
+ }
+}

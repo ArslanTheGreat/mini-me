@@ -1,0 +1,19 @@
+{
+  "pass": 36,
+  "round": 10,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeCarry.motionNow strafe, back and turn-speed config reads refuse non-number values",
+  "fault": "PickaxeCarry.motionNow passed non-number, non-string STRAFE_SPEED, STRAFE_BLEND, STRAFE_DEADZONE, STRAFE_FLIP_BLEND, STRAFE_STOP_BLEND, STRAFE_PUSH_BLEND, BACK_SPEED, BACK_BLEND, BACK_START_BLEND, BACK_SETTLE_BLEND and TURN_SPEED to tonumber.",
+  "fix": "Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string.",
+  "new_vs_earlier_passes": "Pass 35 had already fixed PhysicalMining coreSeconds while this cycle ran, so this round was replaced with fresh unguarded PickaxeCarry.motionNow strafe, back and turn-speed config fields.",
+  "renumber_note": "Pass 35 was claimed by another lane while this cycle ran; pass 35 later covered the earlier draft fault, so this round was replaced with a fresh fault.",
+  "test": "scripts/test/test_pickaxe_pass36_round10.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass36_tests": "20 of 20 pass",
+  "commit": "a04c4dfa",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -31,7 +31,9 @@ class R6Round8Audit(unittest.TestCase):
         self.assertIn("entry.wrote.neck = true", apply)
         neck = apply[apply.index("if joints.neck and base.neck then"):]
         neck = neck[:neck.index("for _, side in ipairs")]
-        self.assertNotIn("if row.neckPitch", neck.replace("if row.neckPitch ~= 0 then math.rad(row.neckPitch) else 0", ""),
+        neck_checked = neck.replace("if row.neckPitch ~= 0 then math.rad(row.neckPitch) else 0", "")
+        neck_checked = neck_checked.replace("if row.neckPitch ~= row.neckPitch or math.abs(row.neckPitch) == math.huge then row.neckPitch = 0 end", "")
+        self.assertNotIn("if row.neckPitch", neck_checked,
                          "the neck block must not skip any stance")
 
     def test_prone_has_zero_neck_pitch_and_crouch_keeps_its_counter_pitch(self) -> None:

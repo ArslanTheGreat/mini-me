@@ -1,0 +1,12 @@
+{
+  "pass": 9,
+  "round": 19,
+  "title": "DeepWell.spawnGirls clears stale girl references",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "2b79117e",
+  "test_file": "scripts/test/test_npc_pass9_round19.py",
+  "baseline_exit": 1,
+  "test_exit": 0
+}

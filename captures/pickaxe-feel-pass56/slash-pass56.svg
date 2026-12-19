@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" viewBox="0 0 980 300">
+<rect width="100%" height="100%" fill="#10141c"/>
+<text x="24" y="34" fill="#f2e6c8" font-family="Arial" font-size="22" font-weight="700">Pass 56 lingering slash: tip grow, clearance, hit lift, tail hold</text>
+<g font-family="Arial" text-anchor="middle">
+<rect x="20" y="52" width="223" height="210" rx="10" fill="#1a2230" stroke="#3b4a60"/>
+<text x="132" y="78" fill="#ffd978" font-size="15" font-weight="700">Start: tip + clearance</text>
+<path d="M 74 154 Q 132 78 190 154" stroke="#78d0ff" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.55"/>
+<path d="M 154 107 L 202 148" stroke="#fff3d6" stroke-width="13" fill="none" stroke-linecap="round"/>
+<path d="M 132 178 L 158 178" stroke="#ffd978" stroke-width="3"/>
+<text x="132" y="248" fill="#b9c6d8" font-size="11">tip +16%, pushed 0.08 to camera</text>
+<rect x="255" y="52" width="223" height="210" rx="10" fill="#1a2230" stroke="#3b4a60"/>
+<text x="367" y="78" fill="#ffd978" font-size="15" font-weight="700">Hit: lifted 0.08</text>
+<path d="M 300 148 Q 367 76 434 148" stroke="#78d0ff" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.55"/>
+<path d="M 392 98 L 438 142" stroke="#fff3d6" stroke-width="13" fill="none" stroke-linecap="round"/>
+<path d="M 352 102 L 352 84" stroke="#ffd978" stroke-width="3"/>
+<text x="367" y="248" fill="#b9c6d8" font-size="11">slash sits 0.08 higher at chest</text>
+<rect x="490" y="52" width="223" height="210" rx="10" fill="#1a2230" stroke="#3b4a60"/>
+<text x="602" y="78" fill="#ffd978" font-size="15" font-weight="700">Fade: tail lingers</text>
+<path d="M 532 150 Q 602 82 672 150" stroke="#78d0ff" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.45"/>
+<path d="M 640 104 L 676 142" stroke="#fff3d6" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.45"/>
+<path d="M 540 126 Q 602 136 668 162" stroke="#ffd978" stroke-width="3" fill="none"/>
+<text x="602" y="248" fill="#b9c6d8" font-size="11">tail waits +0.020 s before fade</text>
+<rect x="725" y="52" width="223" height="210" rx="10" fill="#1a2230" stroke="#3b4a60"/>
+<text x="836" y="78" fill="#ffd978" font-size="15" font-weight="700">Still 1.0 s, one slash</text>
+<rect x="764" y="128" width="144" height="12" rx="6" fill="#26364b"/>
+<rect x="764" y="128" width="144" height="12" rx="6" fill="#78d0ff" opacity="0.7"/>
+<text x="836" y="170" fill="#f2e6c8" font-size="12">0 s — contact — 1.0 s</text>
+<text x="836" y="204" fill="#ffd978" font-size="12">one slash per swing</text>
+<text x="836" y="248" fill="#b9c6d8" font-size="11">no Trail, aura or Attachment</text>
+</g>
+</svg>

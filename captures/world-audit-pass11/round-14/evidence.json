@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "92408ba6",
+ "test": "scripts/test/test_world_pass11_round14.py",
+ "fix": {
+  "DayCycle heartbeat sanitizes dt": "Added a finite non-negative dt guard in the Heartbeat after t0 = now that sets dt = 0 before accrued += dt."
+ }
+}

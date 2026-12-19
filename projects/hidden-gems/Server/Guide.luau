@@ -29,6 +29,9 @@ local function unlocked(p, floor)
 	if Guidebook.isFree(floor) then
 		return true
 	end
+	if type(p) ~= "table" then
+		return false
+	end
 	local book = p.guide
 	if type(book) ~= "table" then
 		return false
@@ -39,6 +42,9 @@ end
 -- the girls she holds: the list the Gemkin screen draws, from GemGrowth and the copies in her bag
 local function ownedOf(p)
 	local seen = {}
+	if type(p) ~= "table" then
+		return seen
+	end
 	local ok, Growth = pcall(function()
 		return require(script.Parent.Parent:WaitForChild("GemGrowth"))
 	end)
@@ -47,7 +53,8 @@ local function ownedOf(p)
 			seen[row.id] = true
 		end
 	end
-	for key in p.inventory or {} do
+	local inventory = if type(p.inventory) == "table" then p.inventory else {}
+	for key in inventory do
 		local id = if type(key) == "string" then string.match(key, "^copy:(.+)$") else nil
 		if id and Roster.byId[id] then
 			seen[id] = true
@@ -58,8 +65,9 @@ end
 -- one small colour a girl for the chip beside her name, taken from her own colours
 local function chips()
 	local out = {}
-	for _, row in ipairs(Roster.all or {}) do
-		local colour = row.familyColour or row.clothColour or row.skinColour
+	local roster = if type(Roster.all) == "table" then Roster.all else {}
+	for _, row in ipairs(roster) do
+		local colour = if type(row) == "table" then (row.familyColour or row.clothColour or row.skinColour) else nil
 		if typeof(colour) == "Color3" then
 			out[row.id] = { math.floor(colour.R * 255 + 0.5), math.floor(colour.G * 255 + 0.5), math.floor(colour.B * 255 + 0.5) }
 		end
@@ -69,9 +77,13 @@ end
 
 -- what the screen needs: which pages are open, her Shards, the girls she holds and their chips
 function Guide.state(player)
+	if typeof(player) ~= "Instance" then
+		return { pages = {}, shards = 0, owned = {}, chips = {} }
+	end
 	local p = Save().profile(player)
 	local pages = {}
-	for _, floor in ipairs(Guidebook.floorOrder) do
+	local order = if type(Guidebook.floorOrder) == "table" then Guidebook.floorOrder else {}
+	for _, floor in ipairs(order) do
 		table.insert(pages, {
 			id = floor,
 			price = Guidebook.priceOf(floor),
@@ -88,7 +100,7 @@ function Guide.state(player)
 end
 
 local function pageFloor(value)
-	local n = tonumber(value)
+	local n = if type(value) == "number" or type(value) == "string" then tonumber(value) else nil
 	if n == nil or n ~= n or n == math.huge or n == -math.huge or n ~= math.floor(n) then
 		return nil
 	end
@@ -97,6 +109,9 @@ end
 
 -- one buy. The price comes from GemkinGuidebook on this side, never from the client.
 function Guide.buy(player, floor)
+	if typeof(player) ~= "Instance" then
+		return { pages = {}, shards = 0, owned = {}, chips = {} }, "Player missing"
+	end
 	floor = pageFloor(floor)
 	local page = floor and Guidebook.floors[floor]
 	if not page then
@@ -109,9 +124,11 @@ function Guide.buy(player, floor)
 	if unlocked(p, floor) then
 		return Guide.state(player), "That page is already yours"
 	end
-	local price = Guidebook.priceOf(floor)
+	local rawPrice = Guidebook.priceOf(floor)
+	local price = if type(rawPrice) == "number" and rawPrice == rawPrice and rawPrice ~= math.huge and rawPrice ~= -math.huge and rawPrice >= 0 then math.floor(rawPrice) else 0
 	local wallet = Wallet()
-	local have = wallet.balance(player, "shards") or 0
+	local rawHave = wallet.balance(player, "shards")
+	local have = if type(rawHave) == "number" and rawHave == rawHave and rawHave ~= math.huge and rawHave ~= -math.huge and rawHave >= 0 then math.floor(rawHave) else 0
 	if have < price then
 		return Guide.state(player), string.format("You need %d more Shards", price - have)
 	end
@@ -122,7 +139,7 @@ function Guide.buy(player, floor)
 			return Guide.state(player), "Not enough Shards"
 		end
 	end
-	p.guide = p.guide or {}
+	p.guide = if type(p.guide) == "table" then p.guide else {}
 	p.guide[tostring(floor)] = true
 	Save().push(player)
 	Save().save(player)
@@ -134,7 +151,12 @@ end
 -- The free first girl. Once a profile only: p.freeGirl holds her id after the first grant, so a second join finds
 -- it set and gives nothing. Server side, and written with the player.
 function Guide.giveStarter(player)
-	local id = (Config.Gemkin.guidebook and Config.Gemkin.guidebook.starterId) or "mica"
+	if typeof(player) ~= "Instance" then
+		return false
+	end
+	local gemkinConfig = if type(Config.Gemkin) == "table" then Config.Gemkin else {}
+	local guidebookConfig = if type(gemkinConfig.guidebook) == "table" then gemkinConfig.guidebook else {}
+	local id = guidebookConfig.starterId or "mica"
 	if not Roster.byId[id] then
 		return false
 	end
@@ -146,17 +168,21 @@ function Guide.giveStarter(player)
 			return false
 		end
 		local p = Save().profile(player)
+		if type(p) ~= "table" then
+			task.wait(0.5)
+			continue
+		end
 		if p.freeGirl ~= nil then
 			return false
 		end
-		p.inventory = p.inventory or {}
+		if type(p.inventory) ~= "table" then p.inventory = {} end
 		p.inventory["copy:" .. id] = (p.inventory["copy:" .. id] or 0) + 1
-		p.gemkin = p.gemkin or {}
+		if type(p.gemkin) ~= "table" then p.gemkin = {} end
 		p.gemkin[id] = p.gemkin[id] or 0
-		p.cards = p.cards or {}
-		p.cards.met = p.cards.met or {}
+		if type(p.cards) ~= "table" then p.cards = {} end
+		if type(p.cards.met) ~= "table" then p.cards.met = {} end
 		p.cards.met[id] = p.cards.met[id] or 1
-		p.cards.party = p.cards.party or {}
+		if type(p.cards.party) ~= "table" then p.cards.party = {} end
 		if #p.cards.party == 0 then
 			p.cards.party = { id }
 		end

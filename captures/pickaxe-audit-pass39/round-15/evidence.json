@@ -1,0 +1,20 @@
+{
+  "pass": 39,
+  "round": 15,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuice.windowFrames refuses a non-number CONTACT_FRAME fallback",
+  "fault": "windowFrames fallback passed a table or boolean CONTACT_FRAME to tonumber.",
+  "fix": "windowFrames clears a non-number, non-string CONTACT_FRAME to nil before the existing fallback line.",
+  "new_vs_earlier_passes": "Pass 31 round 12 guarded raw FOLLOW_FRAME; the fallback CONTACT_FRAME read was unguarded.",
+  "renumber_note": "Pass 38 already landed on newest main from another lane; this cycle claimed pass 39 and did not overwrite pass 38.",
+  "test": "scripts/test/test_pickaxe_pass39_round15.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass39_tests": "20 of 20 pass",
+  "commit": "f8b1354d",
+  "changed_source": "projects/hidden-gems-beta/src/shared/PickaxeJuice.luau",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -26,8 +26,15 @@ local P = {
 
 local folder = nil
 local added = 0
+local started = false
 
 local function part(name, cf, size, colour, material, collide)
+	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(folder) ~= "Instance" then
+		return nil
+	end
+	if cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -45,6 +52,13 @@ local function part(name, cf, size, colour, material, collide)
 end
 
 local function seed(pos)
+	if typeof(pos) ~= "Vector3" then
+		return 0
+	end
+	if pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z
+		or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
+		return 0
+	end
 	return math.abs(math.floor(pos.X * 2.3 + pos.Z * 7.1 + pos.Y * 3.9))
 end
 
@@ -52,6 +66,12 @@ end
 local DOME_NAMES = { MapDome = true, MuseumDome = true, ArchiveDome = true, VaultDome = true, TowerCap1 = true, TowerCap2 = true, TowerCap3 = true }
 
 local function cap(pos, radius, s)
+	if typeof(pos) ~= "Vector3" or type(radius) ~= "number" or type(s) ~= "number"
+		or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z
+		or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge
+		or radius ~= radius or s ~= s or math.abs(radius) == math.huge or math.abs(s) == math.huge then
+		return
+	end
 	-- a ridged cap: shrinking eight sided bands, alternating a quarter turn, so the roof reads ringed
 	local bands = 5
 	for i = 1, bands do
@@ -72,6 +92,12 @@ local function cap(pos, radius, s)
 end
 
 function Finish.domes()
+	if not folder then
+		return 0
+	end
+	if not folder.Parent then
+		return 0
+	end
 	local hidden, built, done = 0, 0, 0
 	local found = {}
 	for _, d in ipairs(workspace:GetDescendants()) do
@@ -92,6 +118,9 @@ end
 
 -- ---------------------------------------------------------------- the small balls, by group
 local function plant(pos, size, s)
+	if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return
+	end
 	local w = math.max(size.X, 0.8)
 	part("Plant plate", CFrame.new(pos.X, pos.Y, pos.Z) * CFrame.Angles(math.rad(((s % 30) - 15)), math.rad(s % 360), math.rad(((s + 9) % 24) - 12)),
 		Vector3.new(w * 1.6, 0.28, w * 1.2), (s % 2 == 0) and P.mossDeep or P.leaf, M.LeafyGrass)
@@ -100,6 +129,9 @@ local function plant(pos, size, s)
 end
 
 local function petals(pos, size, s)
+	if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return
+	end
 	local w = math.max(size.X, 0.6)
 	part("Stem", CFrame.new(pos.X, pos.Y - w * 0.2, pos.Z), Vector3.new(0.1, w * 1.4, 0.1), P.mossDeep, M.LeafyGrass)
 	for i = 1, 5 do
@@ -110,12 +142,18 @@ local function petals(pos, size, s)
 end
 
 local function goods(pos, size, s)
+	if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return
+	end
 	part("Goods box", CFrame.new(pos.X, pos.Y, pos.Z) * CFrame.Angles(0, math.rad(s % 40), 0),
 		Vector3.new(size.X * 1.6, size.Y * 1.6, size.Z * 1.6), P.cloth, M.Fabric)
 	part("Goods band", CFrame.new(pos.X, pos.Y + size.Y * 0.4, pos.Z), Vector3.new(size.X * 1.7, 0.14, size.Z * 1.7), P.brass, M.CorrodedMetal)
 end
 
 local function housing(pos, size, s)
+	if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return
+	end
 	local w = math.max(size.X, 0.8)
 	part("Lamp housing", CFrame.new(pos.X, pos.Y, pos.Z), Vector3.new(w * 1.5, w * 1.8, w * 1.5), P.slateDark, M.Metal)
 	part("Lamp band", CFrame.new(pos.X, pos.Y + w * 0.8, pos.Z), Vector3.new(w * 1.7, 0.18, w * 1.7), P.brass, M.Metal)
@@ -129,6 +167,12 @@ local SWEEP = {
 }
 
 function Finish.sweep()
+	if not folder then
+		return
+	end
+	if not folder.Parent then
+		return
+	end
 	local town = Vector3.new(4050, 30, 820)
 	for _, g in ipairs(SWEEP) do
 		local hidden, built, skipped = 0, 0, 0
@@ -161,6 +205,12 @@ end
 
 -- ---------------------------------------------------------------- the climb joins
 function Finish.climb()
+	if not folder then
+		return 0
+	end
+	if not folder.Parent then
+		return 0
+	end
 	local route = workspace:FindFirstChild("HG_TreeRoute")
 	if not route then
 		print("[Finish] climb: no route found")
@@ -230,6 +280,10 @@ function Finish.climb()
 end
 
 function Finish.start()
+	if started then
+		return
+	end
+	added = 0
 	local old = workspace:FindFirstChild("HG_RusticFinish")
 	if old then
 		old:Destroy()
@@ -240,6 +294,7 @@ function Finish.start()
 	Finish.domes()
 	Finish.sweep()
 	Finish.climb()
+	started = true
 	print(string.format("[Finish] done: %d new parts this pass", added))
 end
 

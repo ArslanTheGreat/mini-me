@@ -1,4 +1,4 @@
-"""Pass 19 round 20: map HG_OreDamage ignores the current DamageStage on start and trusts NaN stages."""
+"""Pass 19 round 20: Save retry success clears a newer pending snapshot and leaves the retry badge on."""
 
 from __future__ import annotations
 
@@ -6,7 +6,8 @@ import pathlib
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-ORE = ROOT / "projects" / "hidden-gems" / "Server" / "Top" / "HG_OreDamage.luau"
+BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "Save.luau"
+MAP = ROOT / "projects" / "hidden-gems" / "Server" / "Save.luau"
 
 
 def text(path: pathlib.Path) -> str:
@@ -15,17 +16,32 @@ def text(path: pathlib.Path) -> str:
 
 class MapPass19Round20(unittest.TestCase):
     def setUp(self) -> None:
-        self.source = text(ORE)
+        self.beta = text(BETA)
+        self.map = text(MAP)
 
-    def test_watch_sanitizes_and_applies_current_stage(self) -> None:
-        self.assertIn("local function stageOf(trigger)", self.source)
-        self.assertIn("raw == nil or raw ~= raw or raw == math.huge or raw == -math.huge", self.source)
-        self.assertIn("return math.floor(raw)", self.source)
-        block = self.source[self.source.index("local function watch(node)"):self.source.index("local watched = 0")]
-        self.assertIn("local function refresh()", block)
-        self.assertIn('trigger:GetAttributeChangedSignal("DamageStage"):Connect(refresh)', block)
-        self.assertIn("refresh()", block)
-        self.assertLess(block.index('trigger:GetAttributeChangedSignal("DamageStage"):Connect(refresh)'), block.rindex("refresh()"))
+    def test_retry_updates_newer_pending_expected_and_keeps_it(self) -> None:
+        for source in (self.beta, self.map):
+            self.assertIn("local function retryPending(key, entry): (boolean, string)", source)
+            retry = source[source.index("local function retryPending"):source.index("-- The retry worker.")]
+            self.assertIn("local pendingNow = pending[key]", retry)
+            self.assertIn("if pendingNow and pendingNow ~= entry then", retry)
+            self.assertIn("pendingNow.expected = revision", retry)
+            self.assertIn("local retryStillPending = pendingNow ~= nil and pendingNow ~= entry", retry)
+            self.assertIn("if not retryStillPending then", retry)
+            self.assertIn("if player and player.SetAttribute then", retry)
+            self.assertIn("if session.player then", retry)
+            self.assertIn('player:SetAttribute("HG_SaveState", "ready")', retry)
+            self.assertIn('session.player:SetAttribute("HG_SaveState", "ready")', retry)
+            self.assertLess(retry.index("pendingNow.expected = revision"), retry.index("session.expected = revision"))
+
+            worker = source[source.index("task.spawn(function()\n\twhile true do\n\t\ttask.wait(5)"):source.index("function Save.leave(player)")]
+            success = worker[worker.index("if ok then"):worker.index('elseif why == "newer profile"')]
+            self.assertIn("if pending[key] == entry then", success)
+            self.assertIn("pending[key] = nil", success)
+            self.assertLess(success.index("if pending[key] == entry then"), success.index("pending[key] = nil"))
+
+    def test_map_copy_matches(self) -> None:
+        self.assertEqual(self.map, self.beta)
 
 
 if __name__ == "__main__":

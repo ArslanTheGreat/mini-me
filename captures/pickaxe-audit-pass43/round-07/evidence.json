@@ -1,0 +1,18 @@
+{
+  "pass": 43,
+  "round": 7,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "ToolUse.start refuses a non-table Tools.IDS before table.concat",
+  "fault": "ToolUse.start passed a non-table Tools.IDS to table.concat on the ready line.",
+  "fix": "start builds a safe idList before table.concat.",
+  "new_vs_earlier_passes": "New in pass 43: pass 42 round 17 guarded known(); the ready-line concat was still unguarded.",
+  "test": "scripts/test/test_pickaxe_pass43_round07.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass43_tests": "20 of 20 pass",
+  "commit": "e9478e41",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

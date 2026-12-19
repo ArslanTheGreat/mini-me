@@ -1,0 +1,20 @@
+{
+  "pass": 39,
+  "round": 9,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.report refuses a non-number Stage attribute",
+  "fault": "report passed a table or boolean Stage attribute to tonumber.",
+  "fix": "report clears a non-number, non-string Stage attribute to nil before tonumber.",
+  "new_vs_earlier_passes": "Pass 22, pass 24 and pass 33 guarded NaN, infinite, fractional or out-of-range Stage after tonumber; the raw attribute was unguarded.",
+  "renumber_note": "Pass 38 already landed on newest main from another lane; this cycle claimed pass 39 and did not overwrite pass 38.",
+  "test": "scripts/test/test_pickaxe_pass39_round09.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass39_tests": "20 of 20 pass",
+  "commit": "26aa413b",
+  "changed_source": "projects/hidden-gems-beta/src/server/PhysicalMining.luau",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

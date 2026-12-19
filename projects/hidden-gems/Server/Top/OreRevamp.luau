@@ -14,16 +14,48 @@ local Pools = require(Shared.GemkinPools)
 local GemkinMine = require(script.Parent.GemkinMine)
 local Ore = {}
 local states, index, sessions = {}, {}, {}
+local function numberAttr(v)
+	if type(v) == "number" then
+		return v
+	end
+	if type(v) == "string" then
+		return tonumber(v)
+	end
+	return nil
+end
 local function respawnSeconds(m)
-	local n = tonumber(m and m:GetAttribute("RespawnSeconds")) or 60
+	local n = numberAttr(m and m:GetAttribute("RespawnSeconds")) or 60
 	if n ~= n or n == math.huge or n == -math.huge or n <= 0 then
 		return 60
 	end
 	return n
 end
+local function gradeNumber(letter)
+	if type(letter) ~= "string" then
+		return 1
+	end
+	local want = string.upper(letter)
+	local names = Config.gradeNames
+	if type(names) == "table" then
+		for i, name in ipairs(names) do
+			if type(name) == "string" and string.upper(name) == want then
+				return i
+			end
+		end
+	end
+	return 1
+end
 local function qualityOf(m)
 	local raw = m and m:GetAttribute("Quality")
-	local n = tonumber(raw) or 1
+	local n = numberAttr(raw)
+	if n == nil then
+		local gn = numberAttr(m and m:GetAttribute("GradeNumber"))
+		if gn ~= nil then
+			n = gn
+		else
+			n = gradeNumber(m and m:GetAttribute("Grade"))
+		end
+	end
 	if n ~= n or n == math.huge or n == -math.huge then
 		n = 1
 	end
@@ -40,7 +72,7 @@ local function near(player, t)
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
-	return root and hum and hum.Health > 0 and (root.Position-t.Position).Magnitude <= E.oreReach
+	return root and root:IsA("BasePart") and hum and hum.Health > 0 and (root.Position-t.Position).Magnitude <= E.oreReach
 end
 local function ready(player)
 	local status = player:GetAttribute("HG_SaveState")
@@ -58,11 +90,20 @@ local bars = {}
 local BAR_PALE = Color3.fromRGB(240, 237, 230)
 
 local function paleOf(q)
-	return BAR_PALE:Lerp((E.oreArt and E.oreArt.tints and E.oreArt.tints[q]) or BAR_PALE, 0.35)
+	local oreArt = if type(E) == "table" and type(E.oreArt) == "table" then E.oreArt else {}
+	local tints = if type(oreArt.tints) == "table" then oreArt.tints else {}
+	local tint = if type(q) == "number" and q == q then tints[q] else nil
+	if typeof(tint) ~= "Color3" then
+		tint = BAR_PALE
+	end
+	return BAR_PALE:Lerp(tint, 0.35)
 end
 
 local function barFor(s)
-	local gui = bars[s.m]
+	if type(s) ~= "table" then
+		return nil
+	end
+	local gui = if s.m ~= nil then bars[s.m] else nil
 	if gui and gui.Parent then
 		return gui
 	end
@@ -76,13 +117,17 @@ local function barFor(s)
 			old:Destroy()
 		end
 	end
-local width = (E.oreBar and E.oreBar.width) or 74
-	local height = (E.oreBar and E.oreBar.height) or 9
+	local oreBar = if type(E) == "table" and type(E.oreBar) == "table" then E.oreBar else {}
+	local rawWidth = oreBar.width
+	local width = if type(rawWidth) == "number" and rawWidth == rawWidth and rawWidth > 0 then rawWidth else 74
+	local rawHeight = oreBar.height
+	local height = if type(rawHeight) == "number" and rawHeight == rawHeight and rawHeight > 0 then rawHeight else 9
+	local reach = if type(E) == "table" and type(E.oreReach) == "number" and E.oreReach == E.oreReach and E.oreReach > 0 then E.oreReach else 8
 	gui = Instance.new("BillboardGui")
 	gui.Name = "HG_OreHealth"
 	gui.AlwaysOnTop = false
 	gui.LightInfluence = 0
-	gui.MaxDistance = E.oreReach + 4
+	gui.MaxDistance = reach + 4
 	gui.StudsOffsetWorldSpace = Vector3.new(0, 3.2, 0)
 	gui.Size = UDim2.fromOffset(width, height)
 	gui.Enabled = true
@@ -90,7 +135,8 @@ local width = (E.oreBar and E.oreBar.width) or 74
 	local frame = Instance.new("Frame")
 	frame.Name = "Frame"
 	frame.Size = UDim2.fromScale(1, 1)
-	frame.BackgroundColor3 = E.oreArt.rock
+	local oreArt = if type(E) == "table" and type(E.oreArt) == "table" then E.oreArt else {}
+	frame.BackgroundColor3 = if typeof(oreArt.rock) == "Color3" then oreArt.rock else BAR_PALE
 	frame.BackgroundTransparency = 0.2
 	frame.BorderSizePixel = 0
 	frame.ClipsDescendants = true
@@ -122,7 +168,7 @@ end
 -- the fill falls smoothly, on the same TweenService ease the ore art pulses with
 local function setBar(s, fraction, instant)
 	local gui = barFor(s)
-	if not gui then
+	if not gui or type(s) ~= "table" then
 		return
 	end
 	local frame = gui:FindFirstChild("Frame")
@@ -130,8 +176,9 @@ local function setBar(s, fraction, instant)
 	if not fill then
 		return
 	end
-	local target = UDim2.fromScale(math.clamp(fraction or 1, 0, 1), 1)
-	if s.barTween then
+	local rawFraction = if type(fraction) == "number" and fraction == fraction and fraction ~= math.huge and fraction ~= -math.huge then fraction else 1
+	local target = UDim2.fromScale(math.clamp(rawFraction, 0, 1), 1)
+	if s.barTween and typeof(s.barTween) == "Instance" then
 		s.barTween:Cancel()
 	end
 	if instant then
@@ -163,16 +210,26 @@ end
 
 -- the pool of one seam: the grade's pool spread over the seams the node takes
 local function seamHealthOf(q)
-	local pool = (E.oreHealth and E.oreHealth[q]) or 120
-	local seams = math.max(1, E.qualitySeams[q] or 1)
+	local rawPool = if type(E.oreHealth) == "table" then E.oreHealth[q] else nil
+	local pool = if type(rawPool) == "number" and rawPool == rawPool and rawPool ~= math.huge and rawPool ~= -math.huge and rawPool > 0 then rawPool else 120
+	local rawSeams = if type(E.qualitySeams) == "table" then E.qualitySeams[q] else nil
+	local seamsRaw = if type(rawSeams) == "number" and rawSeams == rawSeams and rawSeams ~= math.huge and rawSeams ~= -math.huge then rawSeams else 1
+	local seams = math.max(1, seamsRaw)
 	return pool / seams
 end
 
 local function fractionOf(s)
-	if not s.seamHealth or s.seamHealth <= 0 then
+	if type(s) ~= "table" then
 		return 0
 	end
-	return math.clamp(s.health / s.seamHealth, 0, 1)
+	local seamHealth, health = s.seamHealth, s.health
+	if type(seamHealth) ~= "number" or seamHealth ~= seamHealth or seamHealth <= 0 or seamHealth == math.huge then
+		return 0
+	end
+	if type(health) ~= "number" or health ~= health or health == math.huge or health == -math.huge then
+		return 0
+	end
+	return math.clamp(health / seamHealth, 0, 1)
 end
 
 local function reset(s)
@@ -186,6 +243,9 @@ local function reset(s)
 	setBar(s, 1, true)
 end
 local function respawn(s)
+	if type(s) ~= "table" or typeof(s.m) ~= "Instance" then
+		return
+	end
 	s.seams = 0
 	-- PASS 188: the next break of this node pays its Glimmer again
 	s.glimmerPaid = false
@@ -194,7 +254,7 @@ local function respawn(s)
 	GemkinMine.clearWork(s.m)
 	s.m:SetAttribute("Spent",false)
 	Break.clear(s.m)
-	s.visible(true)
+	if type(s.visible) == "function" then s.visible(true) end
 	showBar(s, true)
 end
 
@@ -253,7 +313,12 @@ local function core(s, lander)
 end
 
 local function grant(p,key,n)
-	p.inventory[key] = (p.inventory[key] or 0)+n
+	if type(p) ~= "table" or type(key) ~= "string" then return end
+	if type(p.inventory) ~= "table" then p.inventory = {} end
+	if type(n) ~= "number" or n ~= n or n == math.huge or n == -math.huge then n = 0 end
+	local have = p.inventory[key]
+	if type(have) ~= "number" or have ~= have or have == math.huge or have == -math.huge or have < 0 then have = 0 end
+	p.inventory[key] = have + n
 end
 
 -- PASS 184: the seam pays four times, at 75, 50, 25 and 0 per cent of its health left. The first three pay a
@@ -287,9 +352,11 @@ local function payRoll(s, player, m, index, swing, isLastSeam)
 			if found then
 				grant(p, "copy:" .. found, 1)
 				-- PASS 186: a copy the pack has never met is marked met here, or she can never be set to mine
-				p.cards = p.cards or {}
-				p.cards.met = p.cards.met or {}
-				p.cards.met[found] = true
+				if type(p) == "table" then
+					p.cards = if type(p.cards) == "table" then p.cards else {}
+					p.cards.met = if type(p.cards.met) == "table" then p.cards.met else {}
+					p.cards.met[found] = true
+				end
 			end
 		end
 	end
@@ -300,10 +367,17 @@ function Ore.hit(player,m)
 	if not s or not ready(player) or not near(player,s.t) or m:GetAttribute("Spent") then return false end
 	local q = s.q
 	local p = Save.profile(player)
-	-- PASS 186: a pick gate, with the same line the old seam nodes use. I and II take pick 1, III pick 2,
-	-- IV pick 4, V pick 6, so a starter pick cannot mine a grade V node.
-	local pickNeed = (E.pickByGrade and E.pickByGrade[q]) or 1
-	if (p.pick or 1) < pickNeed then
+	-- PASS 186: a pick gate. I and II take pick 1, III pick 3, IV pick 4, V pick 5 (pick 6 works too),
+	-- so a starter pick cannot mine a grade III or higher node.
+	local rawNeed = E.pickByGrade and E.pickByGrade[q]
+	local pickNeed = tonumber(rawNeed) or 1
+	if pickNeed ~= pickNeed or pickNeed == math.huge or pickNeed == -math.huge or pickNeed < 1 then
+		pickNeed = 1
+	end
+	pickNeed = math.floor(pickNeed)
+	local rawPick = if type(p) == "table" then p.pick else nil
+	local ownedPick = if type(rawPick) == "number" and rawPick == rawPick and rawPick ~= math.huge and rawPick ~= -math.huge then rawPick else 1
+	if ownedPick < pickNeed then
 		Save.toast(player, "This seam needs a " .. (Config.picks[pickNeed] or "better pick") .. ".")
 		return false
 	end
@@ -392,23 +466,25 @@ end
 
 local function grade(p,id)
 	local row = Roster.byId[id]
-	if row and p.cards and p.cards.met and p.cards.met[id] then
+	if row and type(p) == "table" and type(p.cards) == "table" and type(p.cards.met) == "table" and p.cards.met[id] then
 		return Roster.tierRank[row.rarity]
 	end
 end
 local function join(player)
 	local p = Save.profile(player)
-	if not ready(player) then return end
-	p.idle = p.idle or {}
-	p.team = p.team or {}
-	p.idle.copies = p.idle.copies or {}
+	if type(p) ~= "table" or not ready(player) then return end
+	if type(p.idle) ~= "table" then p.idle = {} end
+	if type(p.team) ~= "table" then p.team = {} end
+	if type(p.idle.copies) ~= "table" then p.idle.copies = {} end
 	sessions[player] = {profile=p}
 end
 function Ore.assign(player,m,ids)
 	local session = sessions[player]
 	if not session or not ready(player) then return false end
 	local p = session.profile
+	if type(p) ~= "table" then return false end
 	local idle = p.idle
+	if type(idle) ~= "table" or type(idle.copies) ~= "table" then return false end
 	if m == nil then
 		p.team, idle.ore, session.active = {},nil,nil
 		return true
@@ -439,11 +515,19 @@ function Ore.assign(player,m,ids)
 	return true
 end
 function Ore.onMap(m)
-	return Config.Warp.Places[m:GetAttribute("Map")] == game.PlaceId
+	if typeof(m) ~= "Instance" then
+		return false
+	end
+	local warp = if type(Config) == "table" then Config.Warp else nil
+	local places = if type(warp) == "table" and type(warp.Places) == "table" then warp.Places else {}
+	local key = m:GetAttribute("Map")
+	return type(key) == "string" and places[key] == game.PlaceId
 end
 local function tickTeam(player,session,dt)
 	local p = session.profile
+	if type(p) ~= "table" then return end
 	local idle = p.idle
+	if type(idle) ~= "table" or type(idle.copies) ~= "table" then return end
 	local s = index[idle.ore]
 	if not s or not ready(player) or not Ore.onMap(s.m) or s.m:GetAttribute("Spent") then
 		session.active=nil
@@ -456,7 +540,8 @@ local function tickTeam(player,session,dt)
 		copy.used,copy.refill=0,nil
 	end
 	local workers = 0
-	for _,g in ipairs(p.team) do
+	for _,g in ipairs(if type(p.team) == "table" then p.team else {}) do
+		if type(g) ~= "table" then continue end
 		local rank=grade(p,g.id)
 		if rank then
 			g.grade=rank

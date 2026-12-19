@@ -92,7 +92,9 @@ PickaxeClip.WRIST_DEG = {
 	[0] = 0,
 	[4] = -15,
 	[7] = 10,
+	[9] = 10,
 	[12] = 16,
+	[15] = 8,
 	[20] = 0,
 }
 
@@ -104,14 +106,19 @@ PickaxeClip.WRIST_DEG = {
 --   click 2  left diagonal   the same chop with a roll to the character's left
 --   click 3  right diagonal  the same chop with the opposite roll to the right
 --   click 4  straight down   the pattern wraps back to stage 1
--- Every swing has the same weight and timing: 20 frames, contact 7, follow 12, no hold after the clip.
+-- Every swing has the same weight and timing: 20 frames, contact 7, hold 7..9, follow 12, settle 15, rest 20.
+-- The 2-frame contact hold lets the hit read before the follow-through. The settle key at frame 15
+-- lifts the pick a little before the last 5 frames return to the shoulder rest, so the arm does not snap.
 -- The pattern advances once per click and resets to straight down after the third click, after
 -- PATTERN_RESET_SECONDS (1.0 s) with no click, and on respawn or re-equip (`patternReset`).
 -- The tier gap from the cadence work stays in PickaxeLadder and the server cooldown; the clip itself stays
 -- 20 frames with contact on frame 7.
 PickaxeClip.PATTERN_COUNT = 3
 PickaxeClip.PATTERN_SWING_FRAMES = 20
-PickaxeClip.PATTERN_HOLD_FRAMES = { 0, 0, 0 }
+PickaxeClip.CONTACT_HOLD_FRAMES = 2
+PickaxeClip.HOLD_FRAME = 9
+PickaxeClip.SETTLE_FRAME = 15
+PickaxeClip.PATTERN_HOLD_FRAMES = { 2, 2, 2 }
 PickaxeClip.PATTERN_TOTAL_FRAMES = 20
 PickaxeClip.PATTERN_TOTAL_SECONDS = 20 / 30
 PickaxeClip.PATTERN_CONTACT_FRAMES = { 7, 7, 7 }
@@ -132,7 +139,9 @@ PickaxeClip.STRIKES = {
 		id = "down",
 		name = "straight down",
 		frames = PickaxeClip.PATTERN_SWING_FRAMES,
-		holdFrames = 0,
+		holdFrames = PickaxeClip.CONTACT_HOLD_FRAMES,
+		holdFrame = PickaxeClip.HOLD_FRAME,
+		settleFrame = PickaxeClip.SETTLE_FRAME,
 		totalFrames = PickaxeClip.PATTERN_TOTAL_FRAMES,
 		contactFrame = 7,
 		contactTime = 7 / PickaxeClip.FPS,
@@ -142,7 +151,9 @@ PickaxeClip.STRIKES = {
 			strikeKey(0, 0, 0, 0, 0),
 			strikeKey(4, 60, 0, -45, 0),
 			strikeKey(7, -30, -40, -45, 30),
+			strikeKey(9, -30, -40, -45, 30),
 			strikeKey(12, -30, 0, -65, 30),
+			strikeKey(15, -18, 0, -35, 18),
 			strikeKey(20, 0, 0, 0, 0),
 		},
 	},
@@ -151,7 +162,9 @@ PickaxeClip.STRIKES = {
 		id = "left",
 		name = "left diagonal",
 		frames = PickaxeClip.PATTERN_SWING_FRAMES,
-		holdFrames = 0,
+		holdFrames = PickaxeClip.CONTACT_HOLD_FRAMES,
+		holdFrame = PickaxeClip.HOLD_FRAME,
+		settleFrame = PickaxeClip.SETTLE_FRAME,
 		totalFrames = PickaxeClip.PATTERN_TOTAL_FRAMES,
 		contactFrame = 7,
 		contactTime = 7 / PickaxeClip.FPS,
@@ -161,7 +174,9 @@ PickaxeClip.STRIKES = {
 			strikeKey(0, 0, 0, 0, 0),
 			strikeKey(4, 60, -25, -45, 0),
 			strikeKey(7, -30, 55, -45, 30),
+			strikeKey(9, -30, 55, -45, 30),
 			strikeKey(12, -30, 30, -65, 30),
+			strikeKey(15, -18, 18, -35, 18),
 			strikeKey(20, 0, 0, 0, 0),
 		},
 	},
@@ -170,7 +185,9 @@ PickaxeClip.STRIKES = {
 		id = "right",
 		name = "right diagonal",
 		frames = PickaxeClip.PATTERN_SWING_FRAMES,
-		holdFrames = 0,
+		holdFrames = PickaxeClip.CONTACT_HOLD_FRAMES,
+		holdFrame = PickaxeClip.HOLD_FRAME,
+		settleFrame = PickaxeClip.SETTLE_FRAME,
 		totalFrames = PickaxeClip.PATTERN_TOTAL_FRAMES,
 		contactFrame = 7,
 		contactTime = 7 / PickaxeClip.FPS,
@@ -180,7 +197,9 @@ PickaxeClip.STRIKES = {
 			strikeKey(0, 0, 0, 0, 0),
 			strikeKey(4, 60, 25, -45, 0),
 			strikeKey(7, -30, -55, -45, 30),
+			strikeKey(9, -30, -55, -45, 30),
 			strikeKey(12, -30, -30, -65, 30),
+			strikeKey(15, -18, -18, -35, 18),
 			strikeKey(20, 0, 0, 0, 0),
 		},
 	},
@@ -206,28 +225,76 @@ PickaxeClip.R6_ROOT = "RootJoint"
 -- PASS 332: `twist` is the clip's torso twist (`Waist`), applied on `RootJoint` as yaw beside the capped
 -- pitch; `wrist` comes from `WRIST_DEG`. `elbow`, `wrist` and `twist` follow the clip in the sample.
 local function wristOf(key)
+	-- Pass 47 round 11: a non-table WRIST_DEG or key must not be indexed.
+	if type(PickaxeClip.WRIST_DEG) ~= "table" or type(key) ~= "table" then
+		return 0
+	end
+	if type(key.frame) ~= "number" then
+		return 0
+	end
 	return PickaxeClip.WRIST_DEG[key.frame] or 0
 end
 
 local function sampleR6Keys(keys, time: number)
+	-- Pass 29 round 8: a non-number, non-string time must not be passed to tonumber.
+	if type(time) ~= "number" and type(time) ~= "string" then
+		time = 0
+	end
 	-- Pass 8 round 1: a nil or NaN time must not leave `out` nil and crash at `out.frame`.
 	local t = tonumber(time)
 	if not t or t ~= t then
 		t = 0
 	end
+	-- Pass 53 round 05: malformed clip constants must not poison the R6 sample.
+	if type(PickaxeClip.LENGTH) ~= "number" or PickaxeClip.LENGTH ~= PickaxeClip.LENGTH or PickaxeClip.LENGTH <= 0 or math.abs(PickaxeClip.LENGTH) == math.huge then
+		PickaxeClip.LENGTH = 20 / 30
+	end
+	if type(PickaxeClip.FPS) ~= "number" or PickaxeClip.FPS ~= PickaxeClip.FPS or PickaxeClip.FPS <= 0 or math.abs(PickaxeClip.FPS) == math.huge then
+		PickaxeClip.FPS = 30
+	end
+	if type(PickaxeClip.PITCH_CAP_DEG) ~= "number" or PickaxeClip.PITCH_CAP_DEG ~= PickaxeClip.PITCH_CAP_DEG or PickaxeClip.PITCH_CAP_DEG <= 0 or math.abs(PickaxeClip.PITCH_CAP_DEG) == math.huge then
+		PickaxeClip.PITCH_CAP_DEG = 95
+	end
+	if type(PickaxeClip.ROOT_CAP_DEG) ~= "number" or PickaxeClip.ROOT_CAP_DEG ~= PickaxeClip.ROOT_CAP_DEG or PickaxeClip.ROOT_CAP_DEG <= 0 or math.abs(PickaxeClip.ROOT_CAP_DEG) == math.huge then
+		PickaxeClip.ROOT_CAP_DEG = 8
+	end
 	t = math.clamp(t, 0, PickaxeClip.LENGTH)
 	local frame = t * PickaxeClip.FPS
+	-- Pass 53 round 04: malformed key rows must not be read for frame or angles.
+	if type(keys) ~= "table" or #keys < 1 then
+		return { ["frame"] = 0, pitch = 0, roll = 0, rootPitch = 0, twist = 0, shoulder = 0, elbow = 0, wrist = 0, waist = 0 }
+	end
+	for _, key in ipairs(keys) do
+		if type(key) ~= "table" or type(key.frame) ~= "number" or key.frame ~= key.frame or math.abs(key.frame) == math.huge then
+			return { ["frame"] = 0, pitch = 0, roll = 0, rootPitch = 0, twist = 0, shoulder = 0, elbow = 0, wrist = 0, waist = 0 }
+		end
+	end
+	-- Pass 21 round 3: a corrupted key angle must not error math.clamp or poison the sample.
+	local function angle(value)
+		-- Pass 31 round 13: a non-number, non-string key angle must not be passed to tonumber.
+		if type(value) ~= "number" and type(value) ~= "string" then
+			value = 0
+		end
+		local n = tonumber(value)
+		if not n or n ~= n or math.abs(n) == math.huge then
+			return 0
+		end
+		return n
+	end
 	local function row(k)
-		return {
-			pitch = math.clamp(k.RightShoulder or 0, -PickaxeClip.PITCH_CAP_DEG, PickaxeClip.PITCH_CAP_DEG),
-			roll = k.RightShoulderRoll or 0,
-			rootPitch = math.clamp(k.Waist or 0, -PickaxeClip.ROOT_CAP_DEG, PickaxeClip.ROOT_CAP_DEG),
-			twist = k.Waist or 0,
-			shoulder = k.RightShoulder or 0,
-			elbow = k.RightElbow or 0,
+		local out = {
+			pitch = math.clamp(angle(k.RightShoulder), -PickaxeClip.PITCH_CAP_DEG, PickaxeClip.PITCH_CAP_DEG),
+			roll = angle(k.RightShoulderRoll),
+			rootPitch = math.clamp(angle(k.Waist), -PickaxeClip.ROOT_CAP_DEG, PickaxeClip.ROOT_CAP_DEG),
+			twist = angle(k.Waist),
+			shoulder = angle(k.RightShoulder),
+			elbow = angle(k.RightElbow),
 			wrist = wristOf(k),
-			waist = k.Waist or 0,
+			waist = angle(k.Waist),
 		}
+		-- Pass 24 round 3: a non-finite wrist angle from WRIST_DEG must read as 0, not NaN.
+		out.wrist = angle(out.wrist)
+		return out
 	end
 
 	local out
@@ -264,18 +331,43 @@ local function sampleR6Keys(keys, time: number)
 end
 
 function PickaxeClip.sampleR6(time: number)
+	-- Pass 47 round 08: a non-table or empty KEYS must not be counted or indexed.
+	if type(PickaxeClip.KEYS) ~= "table" or #PickaxeClip.KEYS < 1 then
+		return { ["frame"] = 0, pitch = 0, roll = 0, rootPitch = 0, twist = 0, shoulder = 0, elbow = 0, wrist = 0, waist = 0 }
+	end
 	return sampleR6Keys(PickaxeClip.KEYS, time)
 end
 
 -- The same R6 sample for one of the three pattern swings: 1 straight down, 2 left diagonal, 3 right diagonal.
 function PickaxeClip.sampleStrikeR6(stage: number, time: number)
 	local row = PickaxeClip.strike(stage)
+	-- Pass 47 round 09: a missing strike row or key list must not be sampled.
+	if type(row) ~= "table" or type(row.keys) ~= "table" or #row.keys < 1 then
+		return { ["frame"] = 0, pitch = 0, roll = 0, rootPitch = 0, twist = 0, shoulder = 0, elbow = 0, wrist = 0, waist = 0 }
+	end
 	return sampleR6Keys(row.keys, time)
 end
 
 
 -- The frame table in one line, for the board and the log.
 function PickaxeClip.describe(): string
+	-- Pass 53 round 01: malformed clip constants must not reach the describe format.
+	if type(PickaxeClip.NAME) ~= "string" then
+		PickaxeClip.NAME = "HG Pickaxe Swing"
+	end
+	local descDefaults = { FPS = 30, LENGTH_FRAMES = 20, WINDUP_FRAMES = 4, STRIKE_FRAMES = 3, CONTACT_FRAME = 7, FOLLOW_FRAMES = 5, RECOVER_FRAMES = 8 }
+	for key, fallback in pairs(descDefaults) do
+		local v = PickaxeClip[key]
+		if type(v) ~= "number" or v ~= v or math.abs(v) == math.huge or v <= 0 then
+			PickaxeClip[key] = fallback
+		end
+	end
+	if type(PickaxeClip.LENGTH) ~= "number" or PickaxeClip.LENGTH ~= PickaxeClip.LENGTH or math.abs(PickaxeClip.LENGTH) == math.huge or PickaxeClip.LENGTH <= 0 then
+		PickaxeClip.LENGTH = 20 / 30
+	end
+	if type(PickaxeClip.CONTACT_TIME) ~= "number" or PickaxeClip.CONTACT_TIME ~= PickaxeClip.CONTACT_TIME or math.abs(PickaxeClip.CONTACT_TIME) == math.huge or PickaxeClip.CONTACT_TIME <= 0 then
+		PickaxeClip.CONTACT_TIME = 7 / 30
+	end
 	return string.format("%s: %d frames at %d fps (%.4f s), windup %d, strike %d (contact frame %d at %.4f s), follow-through %d, recover %d",
 		PickaxeClip.NAME, PickaxeClip.LENGTH_FRAMES, PickaxeClip.FPS, PickaxeClip.LENGTH,
 		PickaxeClip.WINDUP_FRAMES, PickaxeClip.STRIKE_FRAMES, PickaxeClip.CONTACT_FRAME,
@@ -284,26 +376,59 @@ end
 
 -- The three pattern swings, normalised to 1..3. Stage 0 or no stage is straight down.
 local function normalizeStage(stage): number
+	-- Pass 29 round 7: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	-- Pass 8 round 3: NaN is truthy in Luau, so `tonumber(stage) or 1` let it through.
 	local n = tonumber(stage)
 	if not n or not (n >= 1) then
 		n = 1
+	end
+	-- Pass 23 round 6: an infinite stage must read as straight down, not the last pattern swing.
+	if n == math.huge then
+		n = 1
+	end
+	-- Pass 47 round 12: a non-table or empty STRIKES must not be counted.
+	if type(PickaxeClip.STRIKES) ~= "table" or #PickaxeClip.STRIKES < 1 then
+		return 1
 	end
 	return math.clamp(math.floor(n), 1, #PickaxeClip.STRIKES)
 end
 
 function PickaxeClip.strike(stage: number)
 	local n = normalizeStage(stage)
+	-- Pass 52 round 06: a non-table strike row must not be returned to callers.
+	local row = PickaxeClip.STRIKES[n]
+	if type(row) ~= "table" then
+		return nil, n
+	end
 	return PickaxeClip.STRIKES[n], n
 end
 
 -- The next stage after `stage`: 1 -> 2 -> 3 -> 1, so the fourth click is straight down again.
 function PickaxeClip.nextStage(stage: number)
 	local n = normalizeStage(stage)
+	-- Pass 47 round 10: a non-table PATTERN_NEXT must not be indexed.
+	if type(PickaxeClip.PATTERN_NEXT) ~= "table" then
+		return 1
+	end
+	local nextStage = PickaxeClip.PATTERN_NEXT[n]
+	if type(nextStage) ~= "number" or nextStage < 1 then
+		return 1
+	end
+	-- Pass 49 round 07: a NaN or infinite next stage must fall back to straight down.
+	if nextStage ~= nextStage or math.abs(nextStage) == math.huge then
+		return 1
+	end
 	return PickaxeClip.PATTERN_NEXT[n]
 end
 
 function PickaxeClip.contactFramesText(): string
+	-- Pass 49 round 01: a non-table contact frame list must not be walked with ipairs.
+	if type(PickaxeClip.PATTERN_CONTACT_FRAMES) ~= "table" then
+		return ""
+	end
 	local parts = {}
 	for i, frame in ipairs(PickaxeClip.PATTERN_CONTACT_FRAMES) do
 		parts[i] = tostring(frame)
@@ -312,10 +437,46 @@ function PickaxeClip.contactFramesText(): string
 end
 
 function PickaxeClip.describePattern(): string
+	-- Pass 49 round 02: a non-table strike list must not be walked with ipairs.
+	if type(PickaxeClip.STRIKES) ~= "table" then
+		return "pattern unavailable"
+	end
 	local parts = {}
 	for _, row in ipairs(PickaxeClip.STRIKES) do
+		-- Pass 52 round 05: a non-table strike row must not be formatted.
+		if type(row) ~= "table" then
+			continue
+		end
+		-- Pass 53 round 02: malformed strike fields must not reach the pattern format.
+		local rowNumbers = {
+			stage = { 1, true },
+			frames = { 20, true },
+			contactFrame = { 7, true },
+			contactTime = { 7 / 30, false },
+			followFrame = { 12, true },
+			holdFrames = { 1, true },
+		}
+		for field, spec in pairs(rowNumbers) do
+			local value = row[field]
+			if type(row[field]) ~= "number" or row[field] ~= row[field] or math.abs(row[field]) == math.huge or row[field] < 0 then
+				row[field] = spec[1]
+			elseif spec[2] then
+				row[field] = math.floor(value)
+			end
+		end
+		if type(row.name) ~= "string" then
+			row.name = "swing"
+		end
 		parts[#parts + 1] = string.format("%d %s: %d frames, contact %d at %.4f s, follow %d, hold %d",
 			row.stage, row.name, row.frames, row.contactFrame, row.contactTime, row.followFrame, row.holdFrames)
+	end
+	-- Pass 53 round 03: malformed pattern summary fields must not reach the format.
+	local summaryDefaults = { PATTERN_COUNT = 3, PATTERN_TOTAL_FRAMES = 20, PATTERN_TOTAL_SECONDS = 20 / 30, PATTERN_RESET_SECONDS = 1.0 }
+	for key, fallback in pairs(summaryDefaults) do
+		local value = PickaxeClip[key]
+		if type(value) ~= "number" or value ~= value or math.abs(value) == math.huge or value <= 0 then
+			PickaxeClip[key] = fallback
+		end
 	end
 	return string.format("pattern %d swings, one hit per click, %d frames = %.4f s per swing; %s; contacts %s; order 1->2->3->1; pause reset %.1f s",
 		PickaxeClip.PATTERN_COUNT, PickaxeClip.PATTERN_TOTAL_FRAMES, PickaxeClip.PATTERN_TOTAL_SECONDS,
@@ -337,6 +498,10 @@ function PickaxeClip.patternReset(state)
 	if not state then
 		return PickaxeClip.newPattern()
 	end
+	-- Pass 32 round 03: a non-table state must not be written as a pattern.
+	if type(state) ~= "table" then
+		return PickaxeClip.newPattern()
+	end
 	state.nextStage = 1
 	state.activeStage = 0
 	state.elapsed = 0
@@ -351,6 +516,14 @@ function PickaxeClip.patternTap(state)
 	if not state then
 		return "ignore", 0
 	end
+	-- Pass 32 round 01: a non-table state must not be indexed for its stages.
+	if type(state) ~= "table" then
+		return "ignore", 0
+	end
+	-- Pass 32 round 04: a non-number, non-string activeStage must not be passed to tonumber.
+	if type(state.activeStage) ~= "number" and type(state.activeStage) ~= "string" then
+		state.activeStage = 0
+	end
 	-- Pass 10 round 6: a corrupted activeStage must not report busy or crash the pattern.
 	local activeStage = tonumber(state.activeStage)
 	if not activeStage or not (activeStage >= 0) or activeStage == math.huge then
@@ -362,10 +535,22 @@ function PickaxeClip.patternTap(state)
 		state.lastAction = "busy"
 		return "ignore", state.activeStage
 	end
+	-- Pass 37 round 7: a non-number, non-string nextStage must not be passed to tonumber.
+	if type(state.nextStage) ~= "number" and type(state.nextStage) ~= "string" then
+		state.nextStage = 1
+	end
 	-- Pass 8 round 4: a corrupted nextStage must not start an invalid stage and crash patternStep.
 	local raw = tonumber(state.nextStage)
 	if not raw or not (raw >= 1) then
 		raw = 1
+	end
+	-- Pass 26 round 10: an infinite nextStage must read as straight down, not the last swing.
+	if raw == math.huge then
+		raw = 1
+	end
+	-- Pass 49 round 03: a non-table or empty STRIKES must not be counted for the clamp.
+	if type(PickaxeClip.STRIKES) ~= "table" or #PickaxeClip.STRIKES < 1 then
+		return "ignore", 0
 	end
 	local stage = math.clamp(math.floor(raw), 1, #PickaxeClip.STRIKES)
 	state.activeStage = stage
@@ -380,10 +565,26 @@ function PickaxeClip.patternStep(state, dt: number)
 	if not state then
 		return "idle", 0, 0
 	end
+	-- Pass 32 round 02: a non-table state must not be indexed for its clocks.
+	if type(state) ~= "table" then
+		return "idle", 0, 0
+	end
+	-- Pass 32 round 05: a non-number, non-string dt must not be passed to tonumber.
+	if type(dt) ~= "number" and type(dt) ~= "string" then
+		dt = 0
+	end
 	-- Pass 8 round 2: NaN or nil dt must not poison elapsed/idle and stall the pattern.
 	local step = tonumber(dt)
 	if not step or step ~= step or step < 0 then
 		step = 0
+	end
+	-- Pass 26 round 9: a positive infinite dt must not poison the pattern clocks.
+	if step == math.huge then
+		step = 0
+	end
+	-- Pass 37 round 8: a non-number, non-string activeStage must not be passed to tonumber.
+	if type(state.activeStage) ~= "number" and type(state.activeStage) ~= "string" then
+		state.activeStage = 0
 	end
 	-- Pass 10 round 6: a corrupted activeStage must not skip the end frame or crash the step.
 	local activeStage = tonumber(state.activeStage)
@@ -391,15 +592,57 @@ function PickaxeClip.patternStep(state, dt: number)
 		activeStage = 0
 	end
 	state.activeStage = math.floor(activeStage)
+	-- Pass 37 round 9: a non-number, non-string elapsed clock must not be passed to tonumber.
+	if type(state.elapsed) ~= "number" and type(state.elapsed) ~= "string" then
+		state.elapsed = 0
+	end
+	-- Pass 21 round 1: a corrupted elapsed clock must not error or poison the active swing timer.
+	local elapsed = tonumber(state.elapsed)
+	if not elapsed or elapsed ~= elapsed or elapsed < 0 or math.abs(elapsed) == math.huge then
+		elapsed = 0
+	end
+	state.elapsed = elapsed
+	-- Pass 37 round 10: a non-number, non-string idle clock must not be passed to tonumber.
+	if type(state.idle) ~= "number" and type(state.idle) ~= "string" then
+		state.idle = 0
+	end
+	-- Pass 21 round 2: a corrupted idle clock must not error or lose the pause reset.
+	local idle = tonumber(state.idle)
+	if not idle or idle ~= idle or idle < 0 or math.abs(idle) == math.huge then
+		idle = 0
+	end
+	state.idle = idle
 	state.idle += step
 	if state.activeStage ~= 0 then
 		local fromStage = state.activeStage
 		local row = PickaxeClip.strike(fromStage)
+		-- Pass 49 round 04: a missing strike row must not be read for totalFrames.
+		if type(row) ~= "table" then
+			state.activeStage = 0
+			state.elapsed = 0
+			state.lastAction = "end"
+			return "end", 0, fromStage
+		end
+		-- Pass 49 round 05: a malformed FPS must not poison the swing end time.
+		if type(PickaxeClip.FPS) ~= "number" or PickaxeClip.FPS ~= PickaxeClip.FPS or PickaxeClip.FPS <= 0 or math.abs(PickaxeClip.FPS) == math.huge then
+			PickaxeClip.FPS = 30
+		end
+		-- Pass 50 round 01: a malformed totalFrames must end the active swing safely.
+		if type(row.totalFrames) ~= "number" or row.totalFrames ~= row.totalFrames or row.totalFrames <= 0 or math.abs(row.totalFrames) == math.huge then
+			state.activeStage = 0
+			state.elapsed = 0
+			state.lastAction = "end"
+			return "end", 0, fromStage
+		end
 		local totalTime = row.totalFrames / PickaxeClip.FPS
 		state.elapsed += step
 		if state.elapsed >= totalTime - PATTERN_EPS then
 			state.activeStage = 0
 			state.elapsed = 0
+			-- Pass 37 round 11: a non-number, non-string loops counter must not be passed to tonumber.
+			if type(state.loops) ~= "number" and type(state.loops) ~= "string" then
+				state.loops = 0
+			end
 			-- Pass 19 round 4: a corrupted loops counter must not poison the count.
 			local loops = tonumber(state.loops)
 			if not loops or loops ~= loops or math.abs(loops) == math.huge then
@@ -411,8 +654,16 @@ function PickaxeClip.patternStep(state, dt: number)
 		end
 		return "run", fromStage, fromStage
 	end
+	-- Pass 49 round 06: a malformed PATTERN_RESET_SECONDS must not error or stall the pause reset.
+	if type(PickaxeClip.PATTERN_RESET_SECONDS) ~= "number" or PickaxeClip.PATTERN_RESET_SECONDS ~= PickaxeClip.PATTERN_RESET_SECONDS or PickaxeClip.PATTERN_RESET_SECONDS <= 0 or math.abs(PickaxeClip.PATTERN_RESET_SECONDS) == math.huge then
+		PickaxeClip.PATTERN_RESET_SECONDS = 1.0
+	end
 	if state.nextStage ~= 1 and state.idle >= PickaxeClip.PATTERN_RESET_SECONDS - PATTERN_EPS then
 		state.nextStage = 1
+		-- Pass 37 round 12: a non-number, non-string resets counter must not be passed to tonumber.
+		if type(state.resets) ~= "number" and type(state.resets) ~= "string" then
+			state.resets = 0
+		end
 		-- Pass 19 round 5: a corrupted resets counter must not poison the count.
 		local resets = tonumber(state.resets)
 		if not resets or resets ~= resets or math.abs(resets) == math.huge then

@@ -1,0 +1,10 @@
+{
+ "pass": 29,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "9cf327e7",
+ "test": "scripts/test/test_movement_pass29_round05.py",
+ "fix": {
+  "MoveClip.upgradePose": "MoveClip.upgradePose sanitizes corrupted settleScale, speed and lat direction fields before the pose maths."
+ }
+}

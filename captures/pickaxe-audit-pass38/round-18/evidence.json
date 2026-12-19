@@ -1,0 +1,20 @@
+{
+  "pass": 38,
+  "round": 18,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife.pickaxeInHand refuses a non-Instance character",
+  "fault": "MineLife.pickaxeInHand called ch:GetChildren when player.Character was a non-Instance value.",
+  "fix": "pickaxeInHand returns false before walking children when ch is not an Instance.",
+  "new_vs_earlier_passes": "Pass 28 round 15 guarded the player instance type; the character instance type was not guarded.",
+  "renumber_note": "Pass 37 was claimed and completed by another lane while this cycle ran; this cycle is pass 38.",
+  "overlap_note": "Three draft faults overlapped pass 37 (OreNodes.letter index, folders root, dress pick requirement); those pass 37 fixes were kept and rounds 13, 14 and 16 were replaced with fresh guards.",
+  "test": "scripts/test/test_pickaxe_pass38_round18.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass38_tests": "20 of 20 pass",
+  "commit": "8bd2b497",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

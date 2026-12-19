@@ -41,27 +41,43 @@ local corridors = {
 }
 
 local function distToSegment(p, a, b)
+	local function finite(v)
+		return v.X == v.X and v.Y == v.Y and v.Z == v.Z
+			and math.abs(v.X) ~= math.huge and math.abs(v.Y) ~= math.huge and math.abs(v.Z) ~= math.huge
+	end
+	if typeof(p) ~= "Vector3" or typeof(a) ~= "Vector3" or typeof(b) ~= "Vector3" or not finite(p) or not finite(a) or not finite(b) then
+		return math.huge
+	end
 	local ab = b - a
 	local t = math.clamp((p - a):Dot(ab) / math.max(ab:Dot(ab), 0.001), 0, 1)
 	return (p - (a + ab * t)).Magnitude
 end
 
 local function blocked(pos)
+	if typeof(pos) ~= "Vector3" or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
+		return true
+	end
 	for _, c in ipairs(corridors) do
-		if distToSegment(pos, c[1], c[2]) < c[3] then
+		if type(c) == "table" and typeof(c[1]) == "Vector3" and typeof(c[2]) == "Vector3" and type(c[3]) == "number" and distToSegment(pos, c[1], c[2]) < c[3] then
 			return true
 		end
 	end
-	for _, g in ipairs(Roster.placed()) do
-		local spot = Roster.spot(g)
-		if spot and (pos - spot).Magnitude < 4.5 then
-			return true
+	local placed = if type(Roster.placed) == "function" then Roster.placed() else nil
+	if type(placed) == "table" then
+		for _, g in ipairs(placed) do
+			local spot = if type(Roster.spot) == "function" then Roster.spot(g) else nil
+			if typeof(spot) == "Vector3" and (pos - spot).Magnitude < 4.5 then
+				return true
+			end
 		end
 	end
 	return false
 end
 
 local function bx(name, cf, size, colour, material, collide)
+	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(folder) ~= "Instance" then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -82,17 +98,30 @@ local function bx(name, cf, size, colour, material, collide)
 end
 
 local function cyl(name, cf, radius, height, colour, material, collide)
+	if type(radius) ~= "number" or type(height) ~= "number" or radius ~= radius or height ~= height or math.abs(radius) == math.huge or math.abs(height) == math.huge then
+		return nil
+	end
 	local p = bx(name, cf, Vector3.new(height, radius * 2, radius * 2), colour, material, collide)
+	if not p then
+		return nil
+	end
 	p.Shape = Enum.PartType.Cylinder
 	return p
 end
 
 local function seeded(x, z)
+	if type(x) ~= "number" or type(z) ~= "number"
+		or x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then
+		return 0
+	end
 	return math.abs(math.floor(x * 3.1 + z * 5.7))
 end
 
 -- ---------------------------------------------------------------- street pieces
 local function crates(cf, s, n)
+	if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge or type(n) ~= "number" or n ~= n or math.abs(n) == math.huge then
+		return
+	end
 	for i = 1, n do
 		local off = CFrame.new(((i - 1) % 2) * 1.5 - 0.7, math.floor((i - 1) / 2) * 1.4, (i % 3) * 0.4 - 0.4)
 		bx("Clutter crate", cf * off * CFrame.Angles(0, math.rad(((s + i * 17) % 24) - 12), 0),
@@ -102,6 +131,9 @@ local function crates(cf, s, n)
 end
 
 local function boards(cf, s)
+	if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then
+		return
+	end
 	for i = 1, 3 do
 		bx("Leaning board", cf * CFrame.new(i * 0.5 - 0.5, 1.4, 0) * CFrame.Angles(0, 0, math.rad(16 + i * 3)),
 			Vector3.new(0.2, 3.4, 1.1), (i % 2 == 0) and C.timberPale or C.timber, M.WoodPlanks, true)
@@ -110,6 +142,9 @@ local function boards(cf, s)
 end
 
 local function barrels(cf, s, n)
+	if typeof(cf) ~= "CFrame" or type(n) ~= "number" or n ~= n or math.abs(n) == math.huge then
+		return
+	end
 	for i = 1, n do
 		cyl("Barrel", cf * CFrame.new(i * 1.1 - 0.6, 0.65, (i % 2) * 0.5) * CFrame.Angles(0, 0, math.rad(90)),
 			0.55, 1.3, C.timber, M.WoodPlanks, true)
@@ -118,12 +153,18 @@ local function barrels(cf, s, n)
 end
 
 local function sack(cf, s)
+	if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then
+		return
+	end
 	bx("Clutter sack", cf * CFrame.new(0, 0.5, 0) * CFrame.Angles(math.rad(6), math.rad(s % 40), math.rad(-4)),
 		Vector3.new(1.1, 1.0, 0.9), C.sack, M.Fabric, true)
 	bx("Sack tie", cf * CFrame.new(0, 1.0, 0), Vector3.new(0.2, 0.2, 0.2), C.cloth, M.Fabric, false)
 end
 
 local function cart(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
 	bx("Hand cart bed", cf * CFrame.new(0, 1.0, 0), Vector3.new(2.6, 0.22, 1.6), C.timberPale, M.WoodPlanks, true)
 	bx("Hand cart side", cf * CFrame.new(0, 1.4, -0.75), Vector3.new(2.6, 0.6, 0.16), C.timber, M.WoodPlanks, true)
 	bx("Hand cart side", cf * CFrame.new(0, 1.4, 0.75), Vector3.new(2.6, 0.6, 0.16), C.timber, M.WoodPlanks, true)
@@ -139,21 +180,44 @@ local function ropeHook(cf, s)
 	for i = 1, 3 do
 		local p = bx("Coiled rope", cf * CFrame.new(0, 1.7 - i * 0.22, 0) * CFrame.Angles(0, 0, math.rad(90)),
 			Vector3.new(0.18, 1.0 - i * 0.12, 1.0 - i * 0.12), C.cloth, M.Fabric, false)
-		p.Shape = Enum.PartType.Cylinder
+		if p then
+			p.Shape = Enum.PartType.Cylinder
+		end
 	end
 end
 
 local function bucket(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	cyl("Bucket", cf * CFrame.new(0, 0.4, 0), 0.4, 0.7, C.timber, M.WoodPlanks, false)
 	bx("Bucket handle", cf * CFrame.new(0, 0.8, 0), Vector3.new(0.7, 0.06, 0.06), C.iron, M.Metal, false)
 end
 
 local function broom(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	bx("Broom stick", cf * CFrame.new(0, 0.9, 0) * CFrame.Angles(0, 0, math.rad(8)), Vector3.new(0.1, 1.9, 0.1), C.timber, M.Wood, false)
 	bx("Broom head", cf * CFrame.new(0.15, 0.1, 0), Vector3.new(0.4, 0.6, 0.7), C.cloth, M.Fabric, false)
 end
 
 local function stump(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	cyl("Stump", cf * CFrame.new(0, 0.4, 0), 0.7, 0.8, C.beam, M.Wood, true)
 	bx("Axe handle", cf * CFrame.new(0.1, 0.95, 0) * CFrame.Angles(math.rad(18), 0, math.rad(14)), Vector3.new(0.1, 1.2, 0.1), C.timberPale, M.Wood, false)
 	bx("Axe head", cf * CFrame.new(0.22, 1.5, 0) * CFrame.Angles(0, 0, math.rad(14)), Vector3.new(0.3, 0.35, 0.12), C.iron, M.Metal, false)
@@ -161,6 +225,13 @@ local function stump(cf, s)
 end
 
 local function slateStack(cf, s)
+	if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	for i = 1, 4 do
 		bx("Slate stack", cf * CFrame.new((i % 2) * 0.12, i * 0.12, 0) * CFrame.Angles(0, math.rad((s + i * 9) % 14 - 7), 0),
 			Vector3.new(1.8 - i * 0.1, 0.1, 1.2), C.slate, M.Slate, false)
@@ -168,9 +239,15 @@ local function slateStack(cf, s)
 end
 
 local function lanternStand(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
 	bx("Lantern stand post", cf * CFrame.new(0, 1.6, 0), Vector3.new(0.16, 3.2, 0.16), C.beam, M.Wood, true)
 	bx("Lantern stand arm", cf * CFrame.new(0.5, 3.1, 0), Vector3.new(1.1, 0.14, 0.14), C.beam, M.Wood, false)
 	local housing = bx("Lantern housing", cf * CFrame.new(0.95, 2.7, 0), Vector3.new(0.4, 0.6, 0.4), C.slate, M.Metal, false)
+	if not housing then
+		return
+	end
 	local light = Instance.new("PointLight")
 	light.Brightness = 0.8
 	light.Range = 9
@@ -180,6 +257,9 @@ end
 
 -- ---------------------------------------------------------------- plaza pieces
 local function cuttingMat(cf, s)
+	if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then
+		return
+	end
 	bx("Cutting mat", cf * CFrame.new(0, 0.06, 0), Vector3.new(2.4, 0.1, 1.6), C.cloth, M.Fabric, false)
 	for i = 1, 4 do
 		bx("Mat offcut", cf * CFrame.new((i % 2) * 0.8 - 0.4, 0.14, (i % 3) * 0.4 - 0.4) * CFrame.Angles(0, math.rad(s + i * 31), 0),
@@ -188,12 +268,18 @@ local function cuttingMat(cf, s)
 end
 
 local function whetstone(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
 	bx("Whetstone block", cf * CFrame.new(0, 0.18, 0), Vector3.new(0.9, 0.36, 0.5), C.stonePale, M.Slate, true)
 	cyl("Oil pot", cf * CFrame.new(0.8, 0.2, 0), 0.22, 0.4, C.oil, M.SmoothPlastic, false)
 	bx("Oil rag", cf * CFrame.new(0.8, 0.42, 0.1), Vector3.new(0.3, 0.05, 0.25), C.cloth, M.Fabric, false)
 end
 
 local function scaleBeam(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
 	bx("Scale post", cf * CFrame.new(0, 1.0, 0), Vector3.new(0.16, 2.0, 0.16), C.beam, M.Wood, true)
 	bx("Scale beam", cf * CFrame.new(0, 2.0, 0), Vector3.new(2.0, 0.14, 0.14), C.beam, M.Wood, false)
 	for _, ox in ipairs({ -0.9, 0.9 }) do
@@ -205,6 +291,13 @@ local function scaleBeam(cf, s)
 end
 
 local function ledger(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	bx("Ledger stand", cf * CFrame.new(0, 0.7, 0), Vector3.new(0.16, 1.4, 0.16), C.beam, M.Wood, true)
 	bx("Ledger board", cf * CFrame.new(0, 1.45, 0) * CFrame.Angles(math.rad(-18), 0, 0), Vector3.new(1.0, 0.08, 0.7), C.timberPale, M.WoodPlanks, false)
 	bx("Ledger page", cf * CFrame.new(0, 1.5, 0) * CFrame.Angles(math.rad(-18), 0, 0), Vector3.new(0.85, 0.03, 0.6), Color3.fromRGB(226, 216, 196), M.SmoothPlastic, false)
@@ -212,6 +305,9 @@ local function ledger(cf, s)
 end
 
 local function coreCrate(cf, s)
+	if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then
+		return
+	end
 	bx("Core crate", cf * CFrame.new(0, 0.6, 0), Vector3.new(1.6, 1.2, 1.2), C.timberDark, M.WoodPlanks, true)
 	for i = 1, 4 do
 		bx("Cut core", cf * CFrame.new((i % 2) * 0.6 - 0.3, 1.2 + math.floor((i - 1) / 2) * 0.3, (i % 3) * 0.2 - 0.2)
@@ -220,6 +316,13 @@ local function coreCrate(cf, s)
 end
 
 local function queueRail(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	for i = 0, 3 do
 		bx("Queue rail post", cf * CFrame.new(0, 0.9, i * 2.2), Vector3.new(0.18, 1.8, 0.18), C.beam, M.Wood, true)
 	end
@@ -248,6 +351,13 @@ local function mineRail(cf, s)
 end
 
 local function timberProp(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	bx("Timber prop", cf * CFrame.new(0, 1.6, 0), Vector3.new(0.5, 3.2, 0.5), C.beam, M.Wood, true)
 	bx("Timber cap", cf * CFrame.new(0, 3.3, 0), Vector3.new(0.8, 0.3, 0.8), C.timberDark, M.Wood, false)
 	bx("Prop wedge", cf * CFrame.new(0.3, 0.2, 0) * CFrame.Angles(0, 0, math.rad(12)), Vector3.new(0.4, 0.4, 0.4), C.timberPale, M.Wood, false)
@@ -255,6 +365,13 @@ local function timberProp(cf, s)
 end
 
 local function packWall(cf, s)
+	if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	for i = 1, 5 do
 		bx("Pack stone", cf * CFrame.new((i % 3) * 1.2 - 1.2, math.floor((i - 1) / 3) * 1.0 + 0.5, 0) * CFrame.Angles(0, math.rad((s + i * 23) % 30 - 15), 0),
 			Vector3.new(1.3, 1.0, 1.6), (i % 2 == 0) and C.stone or C.stonePale, M.Slate, true)
@@ -262,6 +379,13 @@ local function packWall(cf, s)
 end
 
 local function ladder(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	for _, ox in ipairs({ -0.4, 0.4 }) do
 		bx("Ladder rail", cf * CFrame.new(ox, 2.0, 0), Vector3.new(0.12, 4.0, 0.12), C.timberPale, M.Wood, false)
 	end
@@ -272,6 +396,13 @@ local function ladder(cf, s)
 end
 
 local function winch(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	bx("Winch frame", cf * CFrame.new(0, 1.2, 0), Vector3.new(1.6, 0.2, 1.0), C.beam, M.Wood, true)
 	cyl("Winch drum", cf * CFrame.new(0, 1.5, 0) * CFrame.Angles(0, 0, math.rad(90)), 0.35, 1.4, C.timberDark, M.Wood, true)
 	bx("Winch handle", cf * CFrame.new(0.9, 1.5, 0.4) * CFrame.Angles(0, math.rad(20), 0), Vector3.new(0.1, 1.0, 0.1), C.iron, M.Metal, false)
@@ -280,6 +411,13 @@ local function winch(cf, s)
 end
 
 local function stoneGrades(cf, s)
+	if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	for i = 1, 6 do
 		bx("Graded stone", cf * CFrame.new((i % 3) * 0.7 - 0.7, 0.2 + math.floor((i - 1) / 3) * 0.35, (i % 2) * 0.6 - 0.3)
 			* CFrame.Angles(0, math.rad(s + i * 37), math.rad((i % 5) - 2)), Vector3.new(0.6, 0.35, 0.5),
@@ -289,6 +427,13 @@ local function stoneGrades(cf, s)
 end
 
 local function bootTrack(cf, s)
+	if typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	for i = 1, 6 do
 		bx("Boot print", cf * CFrame.new((i % 2) * 0.4 - 0.2, 0.03, i * 0.9) * CFrame.Angles(0, math.rad((s + i * 11) % 20 - 10), 0),
 			Vector3.new(0.3, 0.03, 0.55), Color3.fromRGB(70, 62, 54), M.SmoothPlastic, false)
@@ -296,6 +441,13 @@ local function bootTrack(cf, s)
 end
 
 local function canaryLamp(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	bx("Lamp hook", cf * CFrame.new(0, 2.1, 0), Vector3.new(0.1, 0.4, 0.1), C.iron, M.Metal, false)
 	bx("Canary cage", cf * CFrame.new(0, 1.6, 0), Vector3.new(0.45, 0.6, 0.45), C.iron, M.CorrodedMetal, false)
 	bx("Cage lamp", cf * CFrame.new(0, 1.6, 0), Vector3.new(0.25, 0.35, 0.25), C.core, M.Neon, false)
@@ -304,14 +456,30 @@ end
 
 -- ---------------------------------------------------------------- climb pieces
 local function ropeCoil(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	for i = 1, 3 do
 		local p = bx("Coil", cf * CFrame.new(0, 0.15 + i * 0.16, 0), Vector3.new(0.14, 1.0 - i * 0.18, 1.0 - i * 0.18), C.cloth, M.Fabric, false)
-		p.Shape = Enum.PartType.Cylinder
+		if p then
+			p.Shape = Enum.PartType.Cylinder
+		end
 	end
 	_ = s
 end
 
 local function pulleyBasket(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	bx("Pulley arm", cf * CFrame.new(0, 3.0, 0), Vector3.new(1.4, 0.16, 0.16), C.beam, M.Wood, false)
 	cyl("Pulley wheel", cf * CFrame.new(0.6, 2.8, 0) * CFrame.Angles(0, 0, math.rad(90)), 0.25, 0.12, C.timberDark, M.Wood, false)
 	bx("Pulley rope", cf * CFrame.new(0.6, 1.9, 0), Vector3.new(0.05, 1.8, 0.05), C.cloth, M.Fabric, false)
@@ -321,6 +489,13 @@ local function pulleyBasket(cf, s)
 end
 
 local function shrine(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	bx("Shrine base", cf * CFrame.new(0, 0.2, 0), Vector3.new(1.2, 0.4, 0.9), C.stone, M.Slate, true)
 	bx("Shrine stone", cf * CFrame.new(0, 0.75, 0), Vector3.new(0.5, 0.7, 0.3), C.stonePale, M.Slate, false)
 	bx("Shrine crest", cf * CFrame.new(0, 0.8, 0.2) * CFrame.Angles(0, 0, math.rad(45)), Vector3.new(0.3, 0.3, 0.08), C.core, M.Neon, false)
@@ -329,6 +504,13 @@ local function shrine(cf, s)
 end
 
 local function lookoutSeat(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	bx("Seat plank", cf * CFrame.new(0, 0.5, 0), Vector3.new(1.8, 0.16, 0.7), C.timberPale, M.WoodPlanks, true)
 	bx("Seat leg", cf * CFrame.new(-0.7, 0.25, 0), Vector3.new(0.18, 0.5, 0.6), C.beam, M.Wood, true)
 	bx("Seat leg", cf * CFrame.new(0.7, 0.25, 0), Vector3.new(0.18, 0.5, 0.6), C.beam, M.Wood, true)
@@ -336,6 +518,13 @@ local function lookoutSeat(cf, s)
 end
 
 local function carvedSign(cf, s)
+	if typeof(cf) ~= "CFrame" then
+		return
+	end
+	local px, py, pz = cf.X, cf.Y, cf.Z
+	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
+		return
+	end
 	bx("Sign post", cf * CFrame.new(0, 1.5, 0), Vector3.new(0.22, 3.0, 0.22), C.beam, M.Wood, true)
 	bx("Sign board", cf * CFrame.new(0, 2.6, 0.1) * CFrame.Angles(0, math.rad(-12), math.rad(3)), Vector3.new(2.2, 0.9, 0.14), C.timberPale, M.WoodPlanks, true)
 	bx("Sign mark", cf * CFrame.new(0, 2.6, 0.18) * CFrame.Angles(0, math.rad(-12), 0), Vector3.new(0.5, 0.5, 0.05), C.core, M.Neon, false)
@@ -344,6 +533,11 @@ end
 
 -- ---------------------------------------------------------------- placement
 local function groundTop(x, z, fromY)
+	if type(x) ~= "number" or x ~= x or x == math.huge or x == -math.huge
+		or type(z) ~= "number" or z ~= z or z == math.huge or z == -math.huge
+		or type(fromY) ~= "number" or fromY ~= fromY or fromY == math.huge or fromY == -math.huge then
+		return nil
+	end
 	local exclude = { folder }
 	for _ = 1, 24 do
 		local params = RaycastParams.new()
@@ -369,6 +563,9 @@ local function groundTop(x, z, fromY)
 end
 
 local function clusterOn(fn, pos, face, s, seat, ...)
+	if type(fn) ~= "function" or typeof(pos) ~= "Vector3" or type(face) ~= "number" or face ~= face or math.abs(face) == math.huge then
+		return 0
+	end
 	if blocked(pos) then
 		return 0
 	end

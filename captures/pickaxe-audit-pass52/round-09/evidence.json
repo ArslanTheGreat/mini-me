@@ -1,0 +1,23 @@
+{
+  "pass": 52,
+  "round": 9,
+  "status": "TEST ONLY",
+  "title": "PickaxeSwing.camShake refuses a malformed token map value",
+  "fault": "PickaxeSwing.camShake computed the next token as (camShakeToken[character] or 0) + 1 without checking the stored token was a number, so a malformed token map value errored the shake setup.",
+  "fix": "PickaxeSwing.camShake now checks the stored token and resets a non-finite or non-number value to 0 before adding one.",
+  "new_vs_earlier": "Fresh pass 52 guard; pass 8 round 11 guarded shake cancellation, but not a malformed token map value.",
+  "pass_note": "Pass 52 was claimed as free on newest main `af1b8df4b` after pass 51 closed at `b329d7900` at claim `6637a6baf`; no pass was overwritten.",
+  "proof_dir": "captures/pickaxe-audit-pass52/round-09",
+  "test": "scripts/test/test_pickaxe_pass52_round09.py",
+  "source": "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau",
+  "map_copy": "projects/hidden-gems/Shared/PickaxeSwing.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass52_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1385 tests in 0.807s OK (skipped=211)",
+  "stale_pins": "Ran 29 tests in 0.044s OK",
+  "commit": "2e2d242e3",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

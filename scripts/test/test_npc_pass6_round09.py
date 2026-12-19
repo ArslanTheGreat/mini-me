@@ -20,7 +20,10 @@ class NpcPass6Round09(unittest.TestCase):
         for path in (H.BETA / "server" / "TownFolk.luau", H.MAP / "Server" / "TownFolk.luau"):
             code = H.code_only(H.text(path))
             cache = code[code.index("local function cacheDoors"):code.index("local function nearestDoorway")]
-            self.assertIn("local label = string.lower(d.Name)", cache, path)
+            # Pass 17 source commit f185fd21: a non-string door Name is rejected before lowering.
+            self.assertIn("local rawName = d.Name", cache, path)
+            self.assertIn('if type(rawName) == "string" then', cache, path)
+            self.assertIn("local label = string.lower(rawName)", cache, path)
             self.assertIn('string.find(label, "door", 1, true)', cache, path)
 
 

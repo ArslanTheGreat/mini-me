@@ -1,0 +1,16 @@
+BEFORE FIX:
+======================================================================
+FAIL: test_old_folder_destroy_is_guarded (scripts.test.test_npc_pass20_round14.NpcPass20Round14.test_old_folder_destroy_is_guarded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/d6e2ee0b954c866844ee7721/scripts/test/test_npc_pass20_round14.py", line 14, in test_old_folder_destroy_is_guarded
+    self.assertIn("pcall(function()", seg, path)
+AssertionError: 'pcall(function()' not found in '\n\tif holder then\n\t\tholder:Destroy()\n\tend\n\t' : /workspace/chats/d6e2ee0b954c866844ee7721/projects/hidden-gems-beta/src/server/TownFolk.luau
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0

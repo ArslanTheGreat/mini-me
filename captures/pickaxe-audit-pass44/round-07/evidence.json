@@ -1,0 +1,18 @@
+{
+  "pass": 44,
+  "round": 7,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeLadder.clipFor refuses bad CLIP_SECONDS",
+  "fault": "PickaxeLadder.clipFor returned CLIP_SECONDS raw, so a non-number, NaN, zero or infinite clip length reached callers.",
+  "fix": "clipFor checks for a finite positive number and falls back to 20 / 30.",
+  "new_vs_earlier_passes": "clipFor had no earlier type or finite guard.",
+  "test": "scripts/test/test_pickaxe_pass44_round07.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass44_tests": "20 of 20 pass",
+  "commit": "15154081",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 23,
+ "round": 6,
+ "kind": "TEST ONLY",
+ "commit": "d2344b5e1",
+ "test": "scripts/test/test_world_pass23_round06.py",
+ "fix": {
+  "RusticLook.lanternAt": "RusticLook.lanternAt had no input guard, so a non-CFrame cf errored in cf * CFrame.new. Now returns nil unless cf is a finite CFrame and parent is an Instance."
+ }
+}

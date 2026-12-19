@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_pulse_ring_colour_pcall (scripts.test.test_npc_pass21_round18.NpcPass21Round18.test_pulse_ring_colour_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\scripts\test\test_npc_pass21_round18.py", line 12, in test_pulse_ring_colour_pcall
+    self.assertIn("local okRing, was = pcall(function()", block, path)
+AssertionError: 'local okRing, was = pcall(function()' not found in 'for _, ring in ipairs(rings) do\n\t\tlocal was = ring.Color\n\t\tring.Color = Color3.fromRGB(255, 236, 200)\n\t\ttask.delay(0.7, function()\n\t\t\tif ring.Parent then\n\t\t\t\tring.Color = was\n\t\t\tend\n\t\tend)\n\tend\n\t' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\projects\hidden-gems-beta\src\server\DeepWell.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.048s
+
+OK
+
+REGRESSION:
+...ssssssssssss..........................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 425 tests in 7.249s
+
+OK (skipped=12)

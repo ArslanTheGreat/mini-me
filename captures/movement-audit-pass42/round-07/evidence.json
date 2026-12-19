@@ -1,0 +1,10 @@
+{
+ "pass": 42,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "3f0e114013f416d68c08c885180c337e51b2c75a",
+ "test": "scripts/test/test_movement_pass42_round07.py",
+ "fix": {
+  "SprintStamina.spend multiplier": "SprintStamina.spend guards multiplier type before tonumber."
+ }
+}

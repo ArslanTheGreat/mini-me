@@ -112,7 +112,10 @@ local function now()
 end
 
 local function wordsLeft(seconds: number): string
-	local s = math.max(0, math.floor(seconds))
+	local s = 0
+	if type(seconds) == "number" and seconds == seconds and math.abs(seconds) ~= math.huge then
+		s = math.max(0, math.floor(seconds))
+	end
 	if s < 60 then
 		return "resets in under a minute"
 	end
@@ -160,6 +163,13 @@ local function profileOf(player: Player): (any, any)
 end
 
 local function blankState(player: Player): any
+	local startDust = player:GetAttribute(DUST_ATTR)
+	if type(startDust) ~= "number" or startDust ~= startDust or math.abs(startDust) == math.huge then
+		startDust = 0
+	end
+	if startDust < 0 then
+		startDust = 0
+	end
 	local s = {
 		step = 1,
 		accepted = true, -- the first step is always waiting for a brand new player
@@ -173,7 +183,7 @@ local function blankState(player: Player): any
 		earned = 0,
 		pulls = 0,
 		kills = 0,
-		lastDust = player:GetAttribute(DUST_ATTR) or 0,
+		lastDust = startDust,
 		daily = {},
 		sweepTier = "",
 	}
@@ -197,21 +207,34 @@ end
 local function snapshot(s): any
 	local awarded = {}
 	for index, done in pairs(s.awarded) do
-		if done then
-			awarded[index] = true
+		-- Pass 13 round 9: keep only a whole step index 1..#STEPS in the saved awarded table.
+		local i = tonumber(index)
+		if done and type(i) == "number" and i == i and math.abs(i) ~= math.huge and i == math.floor(i) and i >= 1 and i <= #STEPS then
+			awarded[i] = true
 		end
 	end
 	local awardPartial = {}
 	if type(s.awardPartial) == "table" then
 		for index, part in pairs(s.awardPartial) do
-			if type(part) == "table" and (part.dust == true or part.glimmer == true) then
-				awardPartial[index] = { dust = part.dust == true, glimmer = part.glimmer == true }
+			-- Pass 13 round 18: keep only a whole awardPartial key 1..#STEPS + 1.
+			local key = tonumber(index)
+			if type(key) == "number" and key == key and math.abs(key) ~= math.huge and key == math.floor(key) and key >= 1 and key <= #STEPS + 1 then
+				if type(part) == "table" and (part.dust == true or part.glimmer == true) then
+					awardPartial[key] = { dust = part.dust == true, glimmer = part.glimmer == true }
+				end
 			end
 		end
 	end
 	local daily = {}
-	for index, slot in ipairs(s.daily) do
-		daily[index] = { win = slot.win, have = slot.have, paid = slot.paid }
+	-- Pass 15 round 10: a non-table daily list is treated as empty.
+	local dailyList = if type(s.daily) == "table" then s.daily else {}
+	for index, slot in ipairs(dailyList) do
+		-- Pass 14 round 20: a corrupt non-table daily slot is saved as a fresh blank slot.
+		if type(slot) == "table" then
+			daily[index] = { win = slot.win, have = slot.have, paid = slot.paid }
+		else
+			daily[index] = { win = 0, have = 0, paid = false }
+		end
 	end
 	return {
 		version = 1,
@@ -253,7 +276,7 @@ local function restore(player: Player, saved: any): any
 		s.awardPartial = {}
 		for index, part in pairs(saved.awardPartial) do
 			local i = tonumber(index)
-			if i and type(part) == "table" and (part.dust == true or part.glimmer == true) then
+			if type(i) == "number" and i == i and math.abs(i) ~= math.huge and i == math.floor(i) and i >= 1 and i <= #STEPS + 1 and type(part) == "table" and (part.dust == true or part.glimmer == true) then
 				s.awardPartial[i] = { dust = part.dust == true, glimmer = part.glimmer == true }
 			end
 		end
@@ -261,7 +284,8 @@ local function restore(player: Player, saved: any): any
 	if type(saved.awarded) == "table" then
 		for index, done in pairs(saved.awarded) do
 			local i = tonumber(index)
-			if done and i and i >= 1 and i <= #STEPS then
+			-- Pass 13 round 10: only a finite whole step index counts as awarded.
+			if done and type(i) == "number" and i == i and math.abs(i) ~= math.huge and i == math.floor(i) and i >= 1 and i <= #STEPS then
 				s.awarded[i] = true
 			end
 		end
@@ -275,7 +299,8 @@ local function restore(player: Player, saved: any): any
 	s.earned = math.max(0, math.floor(finiteNumber(saved.earned, 0)))
 	s.pulls = math.max(0, math.floor(finiteNumber(saved.pulls, 0)))
 	s.kills = math.max(0, math.floor(finiteNumber(saved.kills, 0)))
-	s.lastDust = finiteNumber(saved.lastDust, s.lastDust)
+	-- Pass 14 round 15: a negative saved lastDust is clamped to 0.
+	s.lastDust = math.max(0, finiteNumber(saved.lastDust, s.lastDust))
 	if type(saved.daily) == "table" then
 		for index in ipairs(DAILY) do
 			local slot = saved.daily[index]
@@ -400,17 +425,33 @@ local function seamSpot(player: Player): Vector3
 	local nodes = workspace:FindFirstChild("BETA_Nodes")
 	local ch = player.Character
 	local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
-	local from = root and (root :: BasePart).Position or SPAWN
+	if not (root and root:IsA("BasePart")) then root = nil end
+	local from = SPAWN
+	if root and root:IsA("BasePart") then
+		local pos = root.Position
+		if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+			from = pos
+		end
+	end
 	local best, bestDist = nil, math.huge
 	if nodes then
 		for _, m in ipairs(nodes:GetChildren()) do
-			if m:IsA("Model") and m:GetAttribute("Cavern") and not m:GetAttribute("Spent") and not m:GetAttribute("Pocket") then
+			-- Pass 16 round 16: guard the node IsA inside pcall.
+			local okM, isModel = pcall(function()
+				return m:IsA("Model")
+			end)
+			if okM and isModel and m:GetAttribute("Cavern") and not m:GetAttribute("Spent") and not m:GetAttribute("Pocket") then
 				local tier = m:GetAttribute("SeamTier")
 				if tier ~= "vault" then
-					local pos = m:GetPivot().Position
-					local d = (pos - from).Magnitude
-					if d < bestDist then
-						best, bestDist = pos, d
+					-- Pass 13 round 11: read the node pivot inside pcall and accept only a finite position.
+					local okPivot, pos = pcall(function()
+						return m:GetPivot().Position
+					end)
+					if okPivot and pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+						local d = (pos - from).Magnitude
+						if d < bestDist then
+							best, bestDist = pos, d
+						end
 					end
 				end
 			end
@@ -422,10 +463,25 @@ end
 local function starterSpot(): Vector3
 	local nodes = workspace:FindFirstChild("BETA_Nodes")
 	local rock = nodes and nodes:FindFirstChild("StarterRock")
-	if rock and rock:IsA("Model") then
-		return rock:GetPivot().Position
-	elseif rock and rock:IsA("BasePart") then
-		return rock.Position
+	-- Pass 17 round 14: guard the rock IsA checks inside pcall.
+	local okRockModel, isModel = pcall(function()
+		return rock:IsA("Model")
+	end)
+	local okRockPart, isPart = pcall(function()
+		return rock:IsA("BasePart")
+	end)
+	if rock and okRockModel and isModel then
+		local ok, pos = pcall(function()
+			return rock:GetPivot().Position
+		end)
+		if ok and pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+			return pos
+		end
+	elseif rock and okRockPart and isPart then
+		local pos = rock.Position
+		if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+			return pos
+		end
 	end
 	return Vector3.new(4006, 2, 812)
 end
@@ -436,8 +492,15 @@ local function coreSpot(): Vector3
 	if not core then
 		core = workspace:FindFirstChild("GemCore")
 	end
-	if core and core:IsA("BasePart") then
-		return core.Position
+	-- Pass 18 round 13: guard the core IsA check inside pcall.
+	local okCore, isCore = pcall(function()
+		return core:IsA("BasePart")
+	end)
+	if core and okCore and isCore then
+		local pos = core.Position
+		if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+			return pos
+		end
 	end
 	return CORE_SPOT
 end
@@ -446,7 +509,10 @@ local function benchSpot(): Vector3
 	local house = workspace:FindFirstChild("HG_CuttingHouse")
 	local bench = house and house:FindFirstChild("Cutting bench")
 	if bench and bench:IsA("BasePart") then
-		return bench.Position
+		local pos = bench.Position
+		if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+			return pos
+		end
 	end
 	return BENCH_SPOT
 end
@@ -496,8 +562,16 @@ local function publishDaily(player: Player)
 	local s = record(player)
 	local t = now()
 	local reset = false
+	-- Pass 16 round 14: guard a non-table daily list and non-table slot.
+	if type(s.daily) ~= "table" then
+		s.daily = {}
+	end
 	for index, task in ipairs(DAILY) do
 		local slot = s.daily[index]
+		if type(slot) ~= "table" then
+			slot = { win = 0, have = 0, paid = false }
+			s.daily[index] = slot
+		end
 		local win = math.floor(t / task.period)
 		if slot.win ~= win then
 			slot.win = win
@@ -632,6 +706,10 @@ local function award(player: Player, s, index: number): boolean
 			print(string.format("[Guide] %s step %d %s has no DeepWell for its Shards reward, will retry", player.Name, index, step.key))
 		else
 			local beforeDust = tonumber(player:GetAttribute(DUST_ATTR)) or s.lastDust or 0
+			-- Pass 13 round 13: a non-finite beforeDust cannot measure a real reward increase.
+			if not finiteNumber(beforeDust, nil) then
+				beforeDust = finiteNumber(s.lastDust, 0)
+			end
 			local ok, total = pcall(function()
 				return well.addDust(player, step.reward)
 			end)
@@ -753,7 +831,15 @@ function Guidance.seamBroke(player: Player, tier: string)
 	local s = record(player)
 	s.breaks += 1
 	local index, task = 1, DAILY[1]
+	-- Pass 16 round 15: guard a non-table daily list and non-table slot.
+	if type(s.daily) ~= "table" then
+		s.daily = {}
+	end
 	local slot = s.daily[index]
+	if type(slot) ~= "table" then
+		slot = { win = math.floor(now() / task.period), have = 0, paid = false }
+		s.daily[index] = slot
+	end
 	local win = math.floor(now() / task.period)
 	local changed = false
 	if slot.win ~= win then
@@ -806,8 +892,16 @@ end
 function Guidance.creatureDown(player: Player)
 	local s = record(player)
 	s.kills += 1
+	-- Pass 17 round 15: guard a non-table daily list and slot like publishDaily.
+	if type(s.daily) ~= "table" then
+		s.daily = {}
+	end
 	local task = DAILY[2]
 	local slot = s.daily[2]
+	if type(slot) ~= "table" then
+		slot = { win = math.floor(now() / task.period), have = 0, paid = false }
+		s.daily[2] = slot
+	end
 	local win = math.floor(now() / task.period)
 	local changed = false
 	if slot.win ~= win then
@@ -834,7 +928,11 @@ local function sweepCheck(player: Player)
 	local total, spent = {}, {}
 	local seen = {}
 	local function note(m)
-		if not m or seen[m] or not m:IsA("Model") then
+		-- Pass 13 round 12: refuse a non-Instance seam entry before calling IsA.
+		if typeof(m) ~= "Instance" then
+			return
+		end
+		if seen[m] or not m:IsA("Model") then
 			return
 		end
 		if m:GetAttribute("Pocket") then
@@ -858,7 +956,12 @@ local function sweepCheck(player: Player)
 		if okAll and type(entries) == "table" then
 			gotAll = true
 			for _, entry in ipairs(entries) do
-				note(entry.model or entry)
+				-- Pass 14 round 16: only a table seam entry can carry a model field.
+				local item = entry
+				if type(entry) == "table" then
+					item = entry.model or entry
+				end
+				note(item)
 			end
 		end
 	end
@@ -868,15 +971,27 @@ local function sweepCheck(player: Player)
 			return
 		end
 		for _, m in ipairs(nodes:GetChildren()) do
-			if m:IsA("Model") and m:GetAttribute("Cavern") then
+			-- Pass 15 round 19: guard fallback node IsA inside pcall.
+			local okM, isModel = pcall(function()
+				return m:IsA("Model")
+			end)
+			if okM and isModel and m:GetAttribute("Cavern") then
 				note(m)
 			end
 		end
 	end
 	for tier, count in pairs(total) do
 		if count >= 3 and (spent[tier] or 0) >= count then
+			-- Pass 17 round 16: guard a non-table daily list and slot.
+			if type(s.daily) ~= "table" then
+				s.daily = {}
+			end
 			local slot = s.daily[3]
 			local task = DAILY[3]
+			if type(slot) ~= "table" then
+				slot = { win = math.floor(now() / task.period), have = 0, paid = false }
+				s.daily[3] = slot
+			end
 			local win = math.floor(now() / task.period)
 			local changed = false
 			if slot.win ~= win then
@@ -911,6 +1026,10 @@ local function payDaily(player: Player)
 		local slot = s.daily[index]
 		if not slot.paid and slot.have >= task.goal then
 			local beforeDust = tonumber(player:GetAttribute(DUST_ATTR)) or s.lastDust or 0
+			-- Pass 13 round 14: a non-finite beforeDust cannot measure a real reward increase.
+			if not finiteNumber(beforeDust, nil) then
+				beforeDust = finiteNumber(s.lastDust, 0)
+			end
 			local ok, total = pcall(function()
 				return well.addDust(player, task.reward)
 			end)
@@ -931,7 +1050,8 @@ end
 
 -- ---------------------------------------------------------------- quest givers
 local function attach(inst: Instance?, label: string)
-	if not inst then
+	-- Pass 12 round 14: reject a non-Instance target before reading children.
+	if not inst or typeof(inst) ~= "Instance" then
 		return nil
 	end
 	local prompt = nil
@@ -941,7 +1061,11 @@ local function attach(inst: Instance?, label: string)
 	end
 	for _, child in ipairs(children) do
 		if child.Name == "QuestPrompt" then
-			if child:IsA("ProximityPrompt") and prompt == nil then
+			-- Pass 17 round 17: guard the child IsA check inside pcall.
+			local okChild, isChild = pcall(function()
+				return child:IsA("ProximityPrompt")
+			end)
+			if okChild and isChild and prompt == nil then
 				prompt = child
 			else
 				child:Destroy()
@@ -954,6 +1078,8 @@ local function attach(inst: Instance?, label: string)
 		prompt.HoldDuration = 0
 		prompt.RequiresLineOfSight = false
 		prompt.MaxActivationDistance = 9
+		pcall(function() prompt.Priority = 10 end)
+		pcall(function() prompt.Exclusivity = Enum.ProximityPromptExclusivity.OnePerButton end)
 		prompt.KeyboardKeyCode = Enum.KeyCode.G
 		prompt.Enabled = false
 		if not wired[prompt] then
@@ -973,6 +1099,11 @@ local function attach(inst: Instance?, label: string)
 	prompt.ObjectText = label
 	prompt.HoldDuration = 0
 	prompt.MaxActivationDistance = 9
+	-- Pass 19 round 18: outrank NpcTalk's default-priority Talk prompt so E opens Accept quest first.
+	pcall(function() prompt.Priority = 10 end)
+	-- Fault 5 (Studio Play): the shopkeeper quest prompt hid the talk prompt. OnePerButton shows
+	-- both prompts for different keys (G for the quest, E for talk).
+	pcall(function() prompt.Exclusivity = Enum.ProximityPromptExclusivity.OnePerButton end)
 	prompt.RequiresLineOfSight = false
 	prompt.KeyboardKeyCode = Enum.KeyCode.G
 	prompt.Enabled = false
@@ -988,7 +1119,8 @@ local function attach(inst: Instance?, label: string)
 end
 
 local function bodyOf(model: Instance?): Instance?
-	if not model then
+	-- Pass 12 round 15: reject a non-Instance model before IsA.
+	if not model or typeof(model) ~= "Instance" then
 		return nil
 	end
 	if model:IsA("BasePart") then
@@ -1009,13 +1141,32 @@ local function boardPad(board: Instance?, post: Instance?): Instance?
 	if not (board and board:IsA("BasePart")) then
 		return nil
 	end
+	-- Pass 12 round 17: validate board and post positions before placing the tap pad.
+	local bpos = board.Position
+	if not bpos or type(bpos.X) ~= "number" or type(bpos.Y) ~= "number" or type(bpos.Z) ~= "number"
+		or bpos.X ~= bpos.X or bpos.Y ~= bpos.Y or bpos.Z ~= bpos.Z
+		or math.abs(bpos.X) == math.huge or math.abs(bpos.Y) == math.huge or math.abs(bpos.Z) == math.huge then
+		return nil
+	end
 	local y = 3.0
 	if post and post:IsA("BasePart") then
-		y = post.Position.Y - post.Size.Y / 2 + 0.6
+		local ppos = post.Position
+		local psize = post.Size
+		local postY = ppos and ppos.Y
+		local sizeY = psize and psize.Y
+		if type(postY) == "number" and postY == postY and math.abs(postY) ~= math.huge
+			and type(sizeY) == "number" and sizeY == sizeY and math.abs(sizeY) ~= math.huge then
+			y = postY - sizeY / 2 + 0.6
+		end
 	end
 	local old = workspace:FindFirstChild("QuestBoardTap")
 	if old then
 		old:Destroy()
+	end
+	-- Pass 13 round 19: reject a pad Z that overflows to infinity.
+	local padZ = bpos.Z + 4.4
+	if type(padZ) ~= "number" or padZ ~= padZ or math.abs(padZ) == math.huge then
+		return nil
 	end
 	local pad = Instance.new("Part")
 	pad.Name = "QuestBoardTap"
@@ -1026,7 +1177,7 @@ local function boardPad(board: Instance?, post: Instance?): Instance?
 	pad.CanTouch = false
 	pad.Color = Color3.fromRGB(228, 178, 106)
 	pad.Material = Enum.Material.WoodPlanks
-	pad.Position = Vector3.new(board.Position.X, y, board.Position.Z + 4.4)
+	pad.Position = Vector3.new(bpos.X, y, padZ)
 	pad.Parent = workspace
 	return pad
 end
@@ -1074,7 +1225,10 @@ local function tick()
 		end
 		local pulls = player:GetAttribute(PULL_ATTR)
 		if type(pulls) == "number" and pulls == pulls and pulls ~= math.huge and pulls ~= -math.huge then
-			s.pulls = pulls
+			if pulls >= 0 then
+				pulls = math.floor(pulls)
+				s.pulls = pulls
+			end
 		end
 					local pick = player:GetAttribute("BETA_Pick")
 			if type(pick) == "number" and pick >= 2 then
@@ -1091,8 +1245,19 @@ local function tick()
 				end
 			end
 		local ch = player.Character
+		-- Pass 14 round 17: only an Instance character can be searched for the root.
+		if ch ~= nil and typeof(ch) ~= "Instance" then
+			ch = nil
+		end
 		local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
-		if root and (root :: BasePart).Position.Y < -55 then
+		local rootY = nil
+		if root and root:IsA("BasePart") then
+			local pos = root.Position
+			if pos and type(pos.Y) == "number" and pos.Y == pos.Y and math.abs(pos.Y) ~= math.huge then
+				rootY = pos.Y
+			end
+		end
+		if rootY and rootY < -55 then
 			-- only count the dark tier while its step is accepted, so an early descent does not finish it on accept.
 			local step = STEPS[s.step]
 			if step and step.key == "dark_tier" and s.accepted and s.dark < 1 then

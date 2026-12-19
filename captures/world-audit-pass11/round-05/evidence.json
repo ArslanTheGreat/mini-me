@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "879b4edd",
+ "test": "scripts/test/test_world_pass11_round05.py",
+ "fix": {
+  "WalletLogic guards wallet and kind types": "Added non-table wallet and non-string kind guards to balance, add, spend and held, and a non-table wallet guard to roundTrip, keeping the pinned amount GUARD in add and spend before math.floor."
+ }
+}

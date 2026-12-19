@@ -1,0 +1,57 @@
+PICKAXE AUDIT PASS 36 FINAL CHECK
+STATUS: TEST ONLY - 0 Studio Play frames; Studio Play not reachable from cloud chat
+FIX COMMITS: a3bbe152 and a04c4dfa
+RENUMBERED: pass 35 claimed and completed rounds 1-20 by another lane; this cycle is pass 36
+OVERLAP REPLACED: rounds 03, 09, 10 keep pass 35 fixes and use fresh PickaxeCarry.motionNow config guards
+
+$ git log -1 --oneline
+00a80f18 Merge remote-tracking branch 'origin/main'
+
+$ python3 -m unittest discover -s scripts/test -p "test_pickaxe_pass36_round*.py"
+----------------------------------------------------------------------
+Ran 20 tests in 0.009s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p "test_pickaxe_pass35_round*.py"
+----------------------------------------------------------------------
+Ran 20 tests in 0.009s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p "test_pickaxe_pass335.py"
+----------------------------------------------------------------------
+Ran 20 tests in 0.144s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p "test_pickaxe*.py"
+----------------------------------------------------------------------
+Ran 1084 tests in 0.680s
+
+OK (skipped=211)
+
+$ cmp BETA and map copies
+identical: projects/hidden-gems/Client/PickaxeJuiceClient.luau
+identical: projects/hidden-gems/Shared/PickaxeSwing.luau
+identical: projects/hidden-gems/Client/PickaxeCarry.luau
+identical: projects/hidden-gems/Server/PhysicalMining.luau
+identical: projects/hidden-gems/Server/MineLife.luau
+identical: projects/hidden-gems/Client/ToolInput.luau
+identical: projects/hidden-gems/Server/ToolOwn.luau
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2426 rows
+
+$ python3 scripts/baseline.py verify
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+
+$ python3 -m unittest discover -s scripts/test  # full suite
+FULL_EXIT:1
+Ran 5541 tests in 111.610s
+FAILED (failures=69, skipped=1584)
+--- lane failures

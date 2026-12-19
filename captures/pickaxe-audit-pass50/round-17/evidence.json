@@ -1,0 +1,23 @@
+{
+  "pass": 50,
+  "round": 17,
+  "status": "TEST ONLY",
+  "title": "Tools.triangles refuses a non-table shape.tiers",
+  "fault": "Tools.triangles indexed shape.tiers[tierKey] without checking shape.tiers was a table, so a malformed tiers field errored.",
+  "fix": "Tools.triangles now returns 0 before indexing when shape.tiers is not a table.",
+  "new_vs_earlier": "Fresh pass 50 guard; pass 25 round 5 guarded the tier key, but the tiers table itself was unguarded.",
+  "pass_note": "Pass 50 was claimed as free on newest main after pass 49 closed at 0f2e3cf7d; no pass was overwritten.",
+  "proof_dir": "captures/pickaxe-audit-pass50/round-17",
+  "test": "scripts/test/test_pickaxe_pass50_round17.py",
+  "source": "projects/hidden-gems-beta/src/shared/Tools.luau",
+  "map_copy": "projects/hidden-gems/Shared/Tools.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass50_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1345 tests in 0.791s OK (skipped=211)",
+  "stale_pins": "Ran 29 tests in 0.057s OK",
+  "commit": "358d53af6",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

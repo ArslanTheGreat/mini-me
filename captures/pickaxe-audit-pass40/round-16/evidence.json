@@ -1,0 +1,21 @@
+{
+  "pass": 40,
+  "round": 16,
+  "test_only": true,
+  "studio_play_frames": 0,
+  "commit": "e8de7bd0",
+  "title": "PickaxeJuiceClient.pickNow refuses a non-Instance player",
+  "fault": "pickNow called player:GetAttribute on a non-Instance player in the BETA_Pick fallback.",
+  "fix": "pickNow returns nil for a non-Instance player before the fallback attribute read.",
+  "new_in_pass_40": "pass 34 round 14 guarded pickNow's character; the player fallback was still unguarded.",
+  "sources": [
+    "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau",
+    "projects/hidden-gems/Client/PickaxeJuiceClient.luau"
+  ],
+  "test": "scripts/test/test_pickaxe_pass40_round16.py",
+  "focused_result": "OK",
+  "saved": false,
+  "published": false,
+  "changed_swing_pose": false,
+  "changed_hit_design": false
+}

@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 20,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MiningService.onPrompt resets an infinite Pick requirement to 1",
+  "fault": "Fault: MiningService.onPrompt accepted a positive infinite Pick attribute through its >= 1 check, so the requirement stayed infinite after the floor and the seam could never be mined. Fix: onPrompt resets an infinite Pick requirement to 1 before the floor and the tier gate.",
+  "fix": "onPrompt resets an infinite Pick requirement to 1 before the floor and the tier gate.",
+  "test": "scripts/test/test_pickaxe_pass21_round20.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "1f22f1dc",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

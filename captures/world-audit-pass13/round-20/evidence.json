@@ -1,0 +1,10 @@
+{
+ "pass": 13,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "cb7d0a4a",
+ "test": "scripts/test/test_world_pass13_round20.py",
+ "fix": {
+  "AreaLight Light.check skips invalid hosts": "Light.check skips entries whose host is not an Instance or whose Parent is nil before reading lights, in BETA and the map copy; both copies byte-identical."
+ }
+}

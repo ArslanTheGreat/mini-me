@@ -15,12 +15,13 @@ class MapPass10Round14(unittest.TestCase):
         self.bandage = self.raw[self.raw.index("bandage = function(player, _tool)"):self.raw.index("\tpickaxe = function(player, _tool)")]
 
     def test_dead_humanoid_is_refused_before_healing(self) -> None:
-        self.assertIn("if hum.Health <= 0 then", self.bandage)
+        self.assertIn("local hp = tonumber(hum.Health)", self.bandage)
+        self.assertIn("if hp <= 0 then", self.bandage)
         self.assertLess(
-            self.bandage.index("if hum.Health <= 0 then"),
-            self.bandage.index("hum.Health = math.min(hum.MaxHealth, hum.Health + 25)"),
+            self.bandage.index("if hp <= 0 then"),
+            self.bandage.index("hum.Health = math.min(maxHealth, hp + 25)"),
         )
-        self.assertIn("return false", self.bandage[self.bandage.index("if hum.Health <= 0 then"):])
+        self.assertIn("return false", self.bandage[self.bandage.index("if hp <= 0 then"):])
 
     def test_bandage_simulation_never_revives_a_corpse(self) -> None:
         def bandage(health: int) -> tuple[int, bool]:

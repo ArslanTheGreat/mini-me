@@ -153,7 +153,7 @@ local function step()
 		local ch = player.Character
 		local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 		local root = ch and ch:FindFirstChild("HumanoidRootPart")
-		if root and hum and hum.Health > 0 then
+		if root and root:IsA("BasePart") and hum and hum.Health > 0 then
 			local rec = last[player]
 			if not finitePosition(root.Position) then
 				last[player] = nil
@@ -173,7 +173,7 @@ local function step()
 				-- That is a door, not a fall: forget the old ground so the rescue does not pull him back.
 				local gateAt = player:GetAttribute("HG_DeepGateAt")
 				-- Pass 20 round 7: an infinite gate time is not a fresh gate; only a finite recent time is.
-				local byGate = type(gateAt) == "number" and gateAt == gateAt and gateAt ~= math.huge and gateAt ~= -math.huge and (now - gateAt) < 2
+				local byGate = type(gateAt) == "number" and gateAt == gateAt and gateAt ~= math.huge and gateAt ~= -math.huge and gateAt <= now and (now - gateAt) < 2
 				local byJump = jump > 45
 				if byGate or byJump or (moved > 60 and root.Position.Y > rec.cf.Position.Y - DROP) then
 					local how = if byGate then "deep gate" elseif byJump then "teleport" else "move"

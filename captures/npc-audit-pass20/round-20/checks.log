@@ -1,0 +1,21 @@
+BEFORE FIX:
+======================================================================
+FAIL: test_spawngirls_old_destroy_is_guarded (scripts.test.test_npc_pass20_round20.NpcPass20Round20.test_spawngirls_old_destroy_is_guarded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/d6e2ee0b954c866844ee7721/scripts/test/test_npc_pass20_round20.py", line 13, in test_spawngirls_old_destroy_is_guarded
+    self.assertIn("pcall(function()", block, path)
+AssertionError: 'pcall(function()' not found in 'local function spawnGirls()\n\tDeepWell.girls = {}\n\tlocal old = workspace:FindFirstChild("DeepWellGirls")\n\tif old then old:Destroy() end\n\tlocal folder = Instance.new("Folder")\n\tfolder.Name = "DeepWellGirls"\n\tfolder.Parent = workspace\n\tlocal spots = { miner = Vector3.new(-13, 0, 11), fighter = Vector3.new(13, 0, 11) }\n\t\n\tlocal girls = if type(DeepWell.GIRLS) == "table" then DeepWell.GIRLS else {}\n\tfor _, girl in ipairs(girls) do\n\t\tif type(girl) ~= "table" or type(girl.id) ~= "string" then\n\t\t\tcontinue\n\t\tend\n\t\t\n\t\tlocal offset = spots[girl.id]\n\t\tif not offset then\n\t\t\tcontinue\n\t\tend\n\t\tlocal model = buildGirl(girl)\n\t\tif not model then\n\t\t\tcontinue\n\t\tend\n\t\tlocal spot = DeepWell.PORTAL + offset\n\t\tmodel.Parent = folder\n\t\tmodel:SetAttribute("Home", spot)\n\t\tDeepWell.girls[girl.id] = model\n\t\tPeople.stand(model, CFrame.lookAt(spot, spot + Vector3.new(0, 0, 10)))\n\tend\nend\n\n\n' : /workspace/chats/d6e2ee0b954c866844ee7721/projects/hidden-gems-beta/src/server/DeepWell.luau
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.008s
+
+FAILED (failures=20)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0

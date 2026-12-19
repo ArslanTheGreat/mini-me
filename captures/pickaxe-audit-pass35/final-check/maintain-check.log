@@ -1,0 +1,14 @@
+maintain: optional library missing: Pillow - any test that needs it stops at import, so read those as a missing library, not as broken code. Install it with: pip install --user pillow
+maintain: test suite failed:
+======================================================================
+FAIL: test_readme_mirrors_the_real_suite (test_count_mirror.CountMirror.test_readme_mirrors_the_real_suite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/c61ca118e7705dcc43108e9d/scripts/test/test_count_mirror.py", line 53, in test_readme_mirrors_the_real_suite
+    self.assertEqual(
+AssertionError: 5435 != 5381 : README.md says 5381 tests, the suite holds 5435 - run scripts/maintain.py --write
+
+----------------------------------------------------------------------
+Ran 5435 tests in 102.190s
+
+FAILED (failures=2, skipped=1836)

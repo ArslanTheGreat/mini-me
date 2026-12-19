@@ -1,0 +1,10 @@
+{
+ "pass": 29,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "eb5fcc77",
+ "test": "scripts/test/test_movement_pass29_round04.py",
+ "fix": {
+  "MovePose.gaitPhase": "MovePose.gaitPhase sanitizes non-number, NaN and infinite phase and distance before the modulo."
+ }
+}

@@ -1,0 +1,31 @@
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass35_round*.py'
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.008s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'
+Ran 1064 tests in 0.488s
+
+OK (skipped=223)
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2366 rows
+
+$ python3 scripts/baseline.py verify
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+
+$ cmp changed BETA sources vs projects/hidden-gems map copies
+identical (5 files: PickaxeCarry, ToolUse, MineLife, PhysicalMining, PickaxeSwing)
+
+$ python3 -m unittest discover -s scripts/test
+Ran 5435 tests in 105.134s
+FAILED (failures=2, skipped=1836) - both count-mirror tests (feed 5381 vs 5435, README 5381 vs 5435); no pass 35 failure
+
+$ python3 scripts/maintain.py --check
+exit 1 - test suite failed on the same 2 count-mirror failures; no count mirror written

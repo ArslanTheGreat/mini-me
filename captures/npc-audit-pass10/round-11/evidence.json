@@ -1,0 +1,16 @@
+{
+  "pass": 10,
+  "round": 11,
+  "title": "NpcTalk orphan cleanup covers non-Model parents",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "a8190d2e",
+  "test_file": "scripts/test/test_npc_pass10_round11.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "scripts/test/test_npc_pass10_round11.py",
+    "BOARD-BUFFY.md"
+  ]
+}

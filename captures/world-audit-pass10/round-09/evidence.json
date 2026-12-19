@@ -1,0 +1,10 @@
+{
+ "pass": 10,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "7a663326",
+ "test": "scripts/test/test_world_pass10_round09.py",
+ "fix": {
+  "PhotoHelper head-room and sight rays ignore water": "The `shoot` ray params now set `IgnoreWater = true` before both the head-room and sight-line rays, in BETA and the map copy; both copies byte-identical."
+ }
+}

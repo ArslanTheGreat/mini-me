@@ -1,0 +1,10 @@
+{
+ "pass": 25,
+ "round": 11,
+ "kind": "TEST ONLY",
+ "commit": "529fdddc",
+ "test": "scripts/test/test_movement_pass25_round11.py",
+ "fix": {
+  "FootIK.start": "FootIK.start now refuses a body with a non-number or NaN Health with nil, dead before building any target or control."
+ }
+}

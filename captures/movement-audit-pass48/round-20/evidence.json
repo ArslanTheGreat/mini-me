@@ -1,0 +1,10 @@
+{
+ "pass": 48,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "13b7bef12",
+ "test": "scripts/test/test_movement_pass48_round20.py",
+ "fix": {
+  "GaleWind.play": "GaleWind.play read player.Character and called FindFirstChild and FindFirstChildOfClass without checking character was an Instance; a non-Instance truthy value errored. GaleWind.play now clears a non-Instance player.Character to nil before FindFirstChild and FindFirstChildOfClass so a bad body returns false."
+ }
+}

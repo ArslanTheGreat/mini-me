@@ -8,7 +8,10 @@
 -- Nothing the game needs is moved or deleted: an old canopy or trunk is hidden (transparency 1,
 -- shadow off) and the new form is built around it, collision untouched. Every count is printed.
 
-local TreeSpots = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("TreeSpots"))
+local okSpots, TreeSpotsModule = pcall(function()
+	return require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("TreeSpots"))
+end)
+local TreeSpots = if okSpots and type(TreeSpotsModule) == "table" then TreeSpotsModule else {}
 
 local Forms = {}
 
@@ -30,16 +33,30 @@ local root = nil
 local added = 0
 
 local function folder(name, parent)
-	local f = (parent or root):FindFirstChild(name)
+	if type(name) ~= "string" or (parent ~= nil and typeof(parent) ~= "Instance") then
+		return nil
+	end
+	local base = if typeof(parent) == "Instance" then parent else root
+	if typeof(base) ~= "Instance" then
+		base = workspace
+	end
+	local f = base:FindFirstChild(name)
+	if f and not f:IsA("Folder") then
+		f:Destroy()
+		f = nil
+	end
 	if not f then
 		f = Instance.new("Folder")
 		f.Name = name
-		f.Parent = parent or root
+		f.Parent = base
 	end
 	return f
 end
 
 local function part(name, cf, size, colour, material, parent)
+	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(parent) ~= "Instance" or cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -57,19 +74,32 @@ local function part(name, cf, size, colour, material, parent)
 end
 
 local function seed(x, z)
+	if type(x) ~= "number" or type(z) ~= "number"
+		or x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then
+		return 0
+	end
 	return math.abs(math.floor(x * 7.3 + z * 11.7))
 end
 
 -- ---------------------------------------------------------------- trees
 local function isGreen(c)
+	if typeof(c) ~= "Color3" then
+		return false
+	end
 	return c.G > c.R + 0.03 and c.G > c.B + 0.03
 end
 
 local function isBark(c)
+	if typeof(c) ~= "Color3" then
+		return false
+	end
 	return c.R > c.B + 0.04 and c.R > 0.2 and c.G > c.B
 end
 
 local function looksLikeCanopy(d)
+	if typeof(d) ~= "Instance" then
+		return false
+	end
 	if not d:IsA("BasePart") then
 		return false
 	end
@@ -89,6 +119,9 @@ local groups = { "Foliage", "HG_Giant_Trees", "HG_TreeSpots" }
 
 -- one gnarled tree per cluster of canopies
 local function buildTree(centre, scale, dead, parent, s, spotName)
+	if typeof(centre) ~= "Vector3" or type(scale) ~= "number" or scale ~= scale or math.abs(scale) == math.huge or scale <= 0 or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge or typeof(parent) ~= "Instance" or (spotName ~= nil and type(spotName) ~= "string") or centre.X ~= centre.X or centre.Y ~= centre.Y or centre.Z ~= centre.Z or math.abs(centre.X) == math.huge or math.abs(centre.Y) == math.huge or math.abs(centre.Z) == math.huge then
+		return
+	end
 	local h = (dead and 14 or 20) * scale
 	local lean = CFrame.Angles(math.rad(((s % 9) - 4) * 1.6), math.rad(s % 360), math.rad(((s % 7) - 3) * 1.4))
 	local base = CFrame.new(centre) * lean
@@ -166,6 +199,9 @@ local SKY = 300
 -- The ground under a spot, or nil. Collidable only, so a leaf is not a floor, and never a part this
 -- pass built, so a tree cannot stand on the tree next to it.
 local function groundUnder(x, z, treeFolder)
+	if type(x) ~= "number" or type(z) ~= "number" or typeof(treeFolder) ~= "Instance" or x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then
+		return nil
+	end
 	local params = RaycastParams.new()
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
@@ -186,7 +222,7 @@ local function occupied()
 	if depth then
 		for _, t in ipairs(depth:GetChildren()) do
 			local trunk = t:FindFirstChild("Tree trunk", true)
-			if trunk then
+			if trunk and trunk:IsA("BasePart") then
 				table.insert(spots, trunk.Position)
 			end
 		end
@@ -196,6 +232,9 @@ end
 
 -- hide a part of the old look. Collision untouched, as every pass since 60 has done it.
 local function hide(part)
+	if typeof(part) ~= "Instance" or not part:IsA("BasePart") then
+		return
+	end
 	part.Transparency = 1
 	part.CastShadow = false
 	part:SetAttribute("HG_HidBy", "RusticForms")
@@ -225,10 +264,14 @@ function Forms.trees()
 	local rebuilt, hidden, treeParts, noGround, held = 0, 0, 0, 0, 0
 	local treeFolder = folder("Trees")
 	local taken = occupied()
-	local made = TreeSpots.seed()
-	local spots = TreeSpots.spotsFor("RusticForms")
+	local made = if type(TreeSpots.seed) == "function" then TreeSpots.seed() else 0
+	local spotList = if type(TreeSpots.spotsFor) == "function" then TreeSpots.spotsFor("RusticForms") else nil
+	local spots = if type(spotList) == "table" then spotList else {}
 	local canopies, trunks = oldLook()
 	for _, spot in ipairs(spots) do
+		if typeof(spot) ~= "Instance" or not spot:IsA("BasePart") then
+			continue
+		end
 		local x, z = spot.Position.X, spot.Position.Z
 		local busy = false
 		for _, s in ipairs(taken) do
@@ -387,6 +430,9 @@ end
 
 function Forms.start()
 	root = workspace:FindFirstChild("HG_RusticLook")
+	if root and not root:IsA("Folder") then
+		root = workspace
+	end
 	if not root then
 		root = workspace
 	end

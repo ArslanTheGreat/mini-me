@@ -1,0 +1,19 @@
+{
+  "pass": 31,
+  "round": 13,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeClip.sampleR6Keys angle",
+  "fault": "PickaxeClip.sampleR6Keys angle passed a table or boolean key angle value to tonumber, which errored.",
+  "fix": "angle resets a non-number, non-string value to 0 before tonumber.",
+  "new_vs_earlier_passes": "Pass 21 round 3 guarded NaN and infinite key angles after tonumber; the raw angle type before tonumber was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass31_round13.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass31_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 984 tests in 0.435s FAILED (failures=1, skipped=223); pre-existing test_pickaxe_pass8_round11 camShake pin, not pass 31",
+  "commit": "6107e5bf",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

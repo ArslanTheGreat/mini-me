@@ -25,7 +25,13 @@ local riding = {}
 local remote = nil
 
 function Board.isOwner(player)
-	return player and player.UserId == OWNER_ID
+	if typeof(player) == "Instance" and not player:IsA("Player") then
+		return false
+	end
+	if typeof(player) ~= "Instance" then
+		return false
+	end
+	return player.UserId == OWNER_ID
 end
 
 local function part(name, size, cf, colour, material, parent)
@@ -100,12 +106,21 @@ local function dropBoard(player)
 end
 
 function Board.equip(player)
+	if typeof(player) == "Instance" and not player:IsA("Player") then
+		return false, "not yours"
+	end
+	if typeof(player) ~= "Instance" then
+		return false, "not yours"
+	end
 	if not Board.isOwner(player) then
 		return false, "not yours"
 	end
 	local c = player.Character
-	local hr = c and c:FindFirstChild("HumanoidRootPart")
-	local hum = c and c:FindFirstChildOfClass("Humanoid")
+	if typeof(c) ~= "Instance" then
+		return false, "no character"
+	end
+	local hr = c:FindFirstChild("HumanoidRootPart")
+	local hum = c:FindFirstChildOfClass("Humanoid")
 	if not hr or not hum then
 		return false, "no character"
 	end
@@ -134,6 +149,12 @@ function Board.equip(player)
 end
 
 function Board.unequip(player)
+	if typeof(player) == "Instance" and not player:IsA("Player") then
+		return false, "not riding"
+	end
+	if typeof(player) ~= "Instance" then
+		return false, "not riding"
+	end
 	local r = riding[player]
 	if not r then
 		return false, "not riding"

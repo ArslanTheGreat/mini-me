@@ -1,0 +1,8 @@
+AFTER FIX:
+test_said_line_write_pcall (scripts.test.test_npc_pass19_round13.NpcPass19Round13.test_said_line_write_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+exit=0

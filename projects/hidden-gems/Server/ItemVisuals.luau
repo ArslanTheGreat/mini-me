@@ -32,6 +32,9 @@ end
 -- MeshId, so each item clones the MeshPart kept in ServerStorage.HG_VisualImports.
 -- Visual only: no collision, no touch, no query, massless. Size comes from Config.
 local function meshTemplate(item)
+	if type(item) ~= "table" then
+		return nil
+	end
 	local folder = ServerStorage:FindFirstChild('HG_VisualImports')
 	local model = folder and item.meshName and folder:FindFirstChild(item.meshName)
 	local found = model and model:FindFirstChild(item.meshName, true)
@@ -42,6 +45,9 @@ local function meshTemplate(item)
 end
 
 local function meshPart(parent, name, item)
+	if typeof(parent) ~= "Instance" or type(name) ~= "string" or type(item) ~= "table" then
+		return nil
+	end
 	local source = meshTemplate(item)
 	if not source then
 		return nil
@@ -91,6 +97,9 @@ end
 -- Mesh build: the imported board is the whole deck; the glow and its light still sit
 -- under it. 2 parts.
 function ItemVisuals.boardMesh(item)
+	if type(item) ~= "table" then
+		return nil
+	end
 	local spec = E.board
 	local model = Instance.new('Model')
 	model.Name = 'BETA_Hoverboard'
@@ -113,6 +122,9 @@ end
 -- A curved slab of dark carved wood, brass rails, bone caps, a little ornament
 -- at the nose, and a warm glow under the deck. Fallback build, 16 parts.
 function ItemVisuals.board(item)
+	if type(item) ~= "table" then
+		item = nil
+	end
 	if item and item.mesh then
 		local built = ItemVisuals.boardMesh(item)
 		if built then
@@ -173,6 +185,9 @@ function ItemVisuals.board(item)
 end
 
 function ItemVisuals.attachBoard(character, itemId)
+	if typeof(character) ~= "Instance" then
+		return nil
+	end
 	local root = character:FindFirstChild('HumanoidRootPart')
 	if not root then
 		return nil
@@ -189,6 +204,9 @@ end
 
 -- Mesh build: the imported pick is the whole item. 1 part.
 function ItemVisuals.pickMesh(item)
+	if type(item) ~= "table" then
+		return nil
+	end
 	local model = Instance.new('Model')
 	model.Name = 'BETA_Pick'
 	local body = meshPart(model, 'Pick', item)
@@ -234,6 +252,9 @@ function ItemVisuals.pick(item)
 end
 
 function ItemVisuals.attachPick(character, itemId)
+	if typeof(character) ~= "Instance" then
+		return nil
+	end
 	local hand = character:FindFirstChild('RightHand') or character:FindFirstChild('Right Arm')
 	if not hand then
 		return nil

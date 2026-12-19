@@ -24,9 +24,10 @@ class MineLightTest(unittest.TestCase):
     def test_every_tier_row_carries_its_own_lamp_value(self) -> None:
         rows = re.findall(r'id = "(\w+)".*?glowBrightness = ([\d.]+)', self.cavern, re.S)
         values = dict(rows[:3])
-        self.assertEqual(values.get("timber"), "1.1")
-        self.assertEqual(values.get("dark"), "1.5")
-        self.assertEqual(values.get("vault"), "1.5")
+        # Brightness pass 1: timber 1.1 -> 0.9, dark 1.5 -> 0.8, vault 1.5 -> 1.0.
+        self.assertEqual(values.get("timber"), "0.9")
+        self.assertEqual(values.get("dark"), "0.8")
+        self.assertEqual(values.get("vault"), "1.0")
         self.assertNotIn("glowBrightness = 0.45", self.cavern)
 
     def test_the_dark_tier_has_one_lamp_rule_for_the_whole_cluster(self) -> None:
@@ -36,7 +37,10 @@ class MineLightTest(unittest.TestCase):
         dark = self.cavern[self.cavern.index('id = "dark"'):]
         dark = dark[: dark.index("},")]
         self.assertEqual(dark.count("glowBrightness"), 1, "one number for the cluster, not one per lamp")
-        self.assertIn("glowRange = 22", dark)
+        self.assertIn("glowRange = 14", dark)
+        # brightness pass 2: the dark-tier seam lamp is sage-grey so the walls read neutral, not green
+        self.assertIn("seamColor = Color3.fromRGB(168, 178, 172)", dark)
+        self.assertNotIn("Color3.fromRGB(138, 206, 120)", dark)
 
     def test_every_tier_closes_its_ceiling(self) -> None:
         # pass 139: two half slabs left an 8-stud slot and the sun lit the tunnel

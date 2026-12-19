@@ -20,7 +20,7 @@ class NpcPass4Round10(unittest.TestCase):
             code = H.code_only(H.text(path))
             self.assertIn("local function clearOfDoors", code, path)
             helper = code[code.index("local function clearOfDoors"):code.index("local MIN_SPOT")]
-            self.assertIn("d.Position.X - x", helper, path)
+            self.assertIn("px - x", helper, path)
             self.assertIn("20.25", helper, path)
             self.assertIn("clearOfDoors(cx, cz)", code, path)
             self.assertIn("clearOfDoors(sx, sz)", code, path)

@@ -1,0 +1,13 @@
+{
+  "pass": 45,
+  "round": 1,
+  "area": "FootDust.footAt",
+  "test": "scripts/test/test_movement_pass45_round01.py",
+  "failed_first": true,
+  "failure": "AssertionError: 'if typeof(root) ~= \"Instance\" then root = nil end' not found in footAt",
+  "fix_commit": "b3478909d",
+  "map_copy_byte_identical": true,
+  "baseline": "BASELINE OK",
+  "proof": "TEST ONLY",
+  "studio_play_frames": 0
+}

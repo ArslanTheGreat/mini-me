@@ -1,0 +1,25 @@
+BEFORE FIX:
+test_build_leg_isa_pcall (scripts.test.test_npc_pass19_round01.NpcPass19Round01.test_build_leg_isa_pcall) ... FAIL
+
+======================================================================
+FAIL: test_build_leg_isa_pcall (scripts.test.test_npc_pass19_round01.NpcPass19Round01.test_build_leg_isa_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/ec4dce2d5e30f26806c5993d/scripts/test/test_npc_pass19_round01.py", line 22, in test_build_leg_isa_pcall
+    self.assertIn("local okLeg, isLeg = pcall(function()", block, path)
+AssertionError: 'local okLeg, isLeg = pcall(function()' not found in 'for _, name in ipairs({ "Left Leg", "Right Leg" }) do\n\t\tlocal p = model:FindFirstChild(name)\n\t\tif p and p:IsA("BasePart") then\n\t\t\tp.Color = trousers\n\t\t\tp.Material = Enum.Material.SmoothPlastic\n\t\tend\n\tend\n\t\n\t' : /workspace/chats/ec4dce2d5e30f26806c5993d/projects/hidden-gems-beta/src/server/People.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+exit=1
+
+AFTER FIX:
+test_build_leg_isa_pcall (scripts.test.test_npc_pass19_round01.NpcPass19Round01.test_build_leg_isa_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0

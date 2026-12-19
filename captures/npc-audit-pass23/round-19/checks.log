@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_start_model_attach_pcall (scripts.test.test_npc_pass23_round19.NpcPass23Round19.test_start_model_attach_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass23-wt\scripts\test\test_npc_pass23_round19.py", line 13, in test_start_model_attach_pcall
+    self.assertIn("local okAttach = pcall(function() model.Parent = holder end)", flat, path)
+AssertionError: 'local okAttach = pcall(function() model.Parent = holder end)' not found in 'local model = People.build(cfg) if not model then continue end model.Parent = holder' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass23-wt\projects\hidden-gems-beta\src\server\TownFolk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.034s
+
+OK
+
+REGRESSION:
+...ssssssssssss...................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 466 tests in 9.293s
+
+OK (skipped=12)

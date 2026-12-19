@@ -1,0 +1,9 @@
+# Card look pass 18 round 15 - full 2 px stone top band on the reveal cinema mount
+
+**Status: TEST ONLY. 0 Studio Play frames.** No save, no publish. `SAVE-LOCK.md` read only.
+
+- **Flow fault at 320 px (reveal cinema):** The reveal mount top edge was a 1 px stone line only, so the top of the cinema frame did not read bold against the black reveal backdrop.
+- **Fix:** a static 2 px stone Reveal top band spans the reveal mount top at x 2, y 0 in 186, 176, 158 at 0.45 transparency, ZIndex 40
+- **Before vs after:** synthetic SVG mockups, NOT Studio Play frames. reveal mock [before-reveal.svg](before-reveal.svg) -> [after-reveal.svg](after-reveal.svg) (4371 -> 4459 bytes) drawn at 320 x 568 with the bold frames and dark ink cores together. Rendered pass 18 feature set: ['Reveal mount bracket'] -> ['Reveal mount bracket', 'Reveal top band'].
+- **Test:** `scripts/test/test_card_pass18_round15.py` failed first on the old source in the pass 18 failing-first run, then passed after the fix. BETA and map copies are byte-identical (`cmp` clean).
+- **Scope:** card look files only; Boofy's 13 read-only files, map, movement, pickaxe, HUD, lighting and NPC files untouched; art left alone; no tween; BuilderSans only; neutral stone colours; subtle rank cues only; one 8 px frame shape; one `TextScaled = true` in CardArt; companion hidden by default with B. Existing frame shape, ink cores and sizes kept; no gold, purple or rainbow frame and no halo. SVG files are synthetic mockups, not Studio Play frames.

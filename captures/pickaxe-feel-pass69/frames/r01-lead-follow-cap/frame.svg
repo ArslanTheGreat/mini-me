@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R01 lead follow is capped so the forward join cannot crowd the arc</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG slashFollowMax 0.04; slash caps leadFollow with math.min after CONFIG.slashLeadFollow (0.03) and before the lead follow CFrame move.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 68 - follow up to 0.15</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <ellipse cx="117.9" cy="150.0" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="125.9" cy="158.8" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="137.1" cy="165.5" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="150.4" cy="169.6" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="165.0" cy="171.0" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="179.6" cy="169.6" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="192.9" cy="165.5" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="217.6" cy="170.7" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="228.0" cy="157.4" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <text x="30" y="164" fill="#ef7b7b" font-size="12">config could push next segment too far out</text>
+      <text x="12" y="218" fill="#9aa4b2">forward join could step out of line</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 69 - capped at 0.04</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <ellipse cx="117.9" cy="150.0" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="125.9" cy="158.8" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="137.1" cy="165.5" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="150.4" cy="169.6" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="165.0" cy="171.0" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="179.6" cy="169.6" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="192.9" cy="165.5" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="208.6" cy="162.8" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="228.0" cy="157.4" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <text x="30" y="164" fill="#8fd694" font-size="12">lead 0.06, next 0.03, cap 0.04</text>
+      <text x="30" y="186" fill="#ffd27a" font-size="12">forward arc stays one smooth curve</text>
+      <text x="12" y="218" fill="#9aa4b2">arc keeps its curve</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#9aa4b2" font-size="12">Cap clamp 0..0.15, default 0.04.</text>
+      <text x="18" y="86" fill="#9aa4b2" font-size="12">Runs after leadFollow local, before move.</text>
+      <text x="18" y="108" fill="#9aa4b2" font-size="12">Default 0.03 unchanged.</text>
+      <text x="18" y="130" fill="#9aa4b2" font-size="12">Key and tail follow unchanged.</text>
+      <text x="18" y="152" fill="#9aa4b2" font-size="12">No new part or tween.</text>
+      <text x="12" y="218" fill="#9aa4b2">forward join stays joined</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: R01 lead follow is capped so the forward join cannot crowd the arc</text>  </g>
+</svg>

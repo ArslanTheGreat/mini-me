@@ -1,0 +1,16 @@
+# Pickaxe feel pass 65 proof frames
+
+Source-based SVG mockups drawn from the pass 65 code values. Not live Studio Play screenshots.
+
+- `r01-dark-tier-guard`: the hint restore runs only on obsidian and uranium, not on the other six tiers - Looks right in source. Check obsidian and uranium picks in Play; wood, gold, crystal and others stay at pass 64 values.
+- `r02-weak-spot-dark-hint`: Adding 6% tier glow after the 6% warm off-white calm lifts the effective dark-tier hint back to a readable level without undoing the pass 64 calm on the other tiers. - Looks right in the source mockup. Confirm obsidian and uranium weak spot in Play against dark rock.
+- `r03-break-shade-dark-hint`: The 5% glow mix restores a readable tier hint after the 8% dark neutral calm. Ore breaks still add gold warm on top. - Looks right in the source mockup. Confirm break shade on obsidian and uranium seams and ore nodes in Play.
+- `r04-break-dust-dark-hint`: A 3% glow mix last lifts the break dust tier hint on dark tiers only. Ore breaks keep gold warm and seams keep neutral base dust. - Looks right in the source mockup. Check break dust on obsidian and uranium in Play, ore and seam.
+- `r05-break-shade-beat`: The beat floor adds about 0.02 s of hold after the 0.02 share cap, bringing total life with cleanup pad to 0.27 s. The shade still collapses height first. - Looks right in the source mockup. Confirm in Play the shade hold reads as a beat and does not stick on fast hits.
+- `r06-break-dust-beat`: The beat floor adds about 0.03 s of hold, giving total life with cleanup pad of 0.50 s, still well inside the fastest 0.703 s swing gap. - Looks right in the source mockup. Check in Play that break puffs show a short beat before drifting.
+- `r07-weak-spot-gap-margin`: Subtracting a 0.03 s margin from the 0.62 s life cap trims the hold from 0.07 s to 0.04 s and raises clearance before the next hit from 0.033 s to 0.063 s. - Looks right in the source mockup. Check repeated fast uranium swings in Play to confirm the old spot is gone before the next hit lands.
+- `r08-weak-spot-beat`: The floor guarantees a short beat even when config life is tight, and the same cap room keeps it from pushing past the 0.03 s gap margin. - Looks right in the source mockup. Confirm weak spot holds for a short beat on hit 2 in Play.
+- `r09-impact-star-tier`: A 4% glow mix after the star white core adds a subtle tier hint without losing the bright flash that reads on dark rock. - Looks right in the source mockup. Check the star flash on obsidian and uranium picks in Play.
+- `r10-impact-ring-tier`: A 4% glow mix after ringWhite adds a small tier hint while the ring still reads as a clean shockwave on dark rock. - Looks right in the source mockup. Check the shockwave ring on obsidian and uranium hits in Play.
+- `r11-impact-crack-tier`: A 3% glow mix after the ore warm branch gives cracks a small tier hint without taking away the ore gold cue. - Looks right in the source mockup. Check crack colour on seam and ore hits with obsidian and uranium picks in Play.
+- `r12-impact-dust-tier`: A 3% glow mix after the pass 64 base dust calm gives plain impact dust the same small tier hint as the other hit cues. - Looks right in the source mockup. Check plain impact dust on obsidian and uranium picks in Play, and confirm ore dust stays gold-warm.

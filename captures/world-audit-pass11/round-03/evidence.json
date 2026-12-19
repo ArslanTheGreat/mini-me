@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 3,
+ "kind": "TEST ONLY",
+ "commit": "b35f1528",
+ "test": "scripts/test/test_world_pass11_round03.py",
+ "fix": {
+  "PhotoMode command accepts only booleans": "Changed the command to require v == true and v == false for the two toggles; nil still toggles and other values leave photo mode unchanged."
+ }
+}

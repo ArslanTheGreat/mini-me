@@ -38,6 +38,15 @@ local function corner()
 end
 
 local function part(parent, name, size, cf, colour, material, extra)
+	if typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(cf) ~= "CFrame"
+		or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem")
+		or (extra ~= nil and type(extra) ~= "table")
+		or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z
+		or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge
+		or cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z
+		or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Size = size
@@ -99,6 +108,9 @@ end
 
 local function setLine(signBoard, index: number, text: string, colour: Color3?)
 	if not signBoard then
+		return
+	end
+	if typeof(signBoard) ~= "Instance" or type(index) ~= "number" or index ~= index or math.abs(index) == math.huge or type(text) ~= "string" then
 		return
 	end
 	for _, d in ipairs(signBoard:GetDescendants()) do
@@ -317,7 +329,7 @@ local function bestGem(player: Player)
 	pcall(function()
 		profile = Save.profile(player)
 	end)
-	if not profile or not profile.cores then
+	if type(profile) ~= "table" or type(profile.cores) ~= "table" then
 		return nil
 	end
 	local best, bestRung = nil, 0
@@ -347,11 +359,11 @@ local function bestGirl(player: Player)
 	pcall(function()
 		state = DeepWell.state(player)
 	end)
-	if not state then
+	if type(state) ~= "table" or type(state.collection) ~= "table" or type(DeepWell.GIRLS) ~= "table" then
 		return nil
 	end
 	for _, girl in ipairs(DeepWell.GIRLS) do
-		if (state.collection[girl.id] or 0) > 0 then
+		if type(girl) == "table" and (state.collection[girl.id] or 0) > 0 then
 			return girl
 		end
 	end
@@ -462,16 +474,46 @@ function Claim.restorePlots()
 			return store:GetAsync("plot_" .. plot.index)
 		end)
 		if ok and type(saved) == "table" and saved.owner then
-			plot.owner = saved.owner
-			plot.ownerName = saved.name
-			lastSeen[saved.owner] = saved.last or os.time()
-			restored += 1
+			if type(saved.owner) ~= "number" and type(saved.owner) ~= "string" then
+				saved.owner = "0"
+			end
+			local owner = tonumber(saved.owner)
+			if owner and owner == math.floor(owner) and owner > 0 and owner <= 9007199254740992 then
+				saved.owner = owner
+				if type(saved.name) ~= "string" or saved.name == "" then
+					saved.name = "Miner"
+				end
+				if type(saved.last) ~= "number" and type(saved.last) ~= "string" then
+					saved.last = "0"
+				end
+				local last = tonumber(saved.last)
+				if last == nil or last ~= last or last == math.huge or last == -math.huge or last <= 0 then
+					last = os.time()
+				end
+				if last > os.time() then
+					last = os.time()
+				end
+				saved.last = last
+				plot.owner = saved.owner
+				plot.ownerName = saved.name
+				lastSeen[saved.owner] = saved.last or os.time()
+				restored += 1
+			end
 		end
 	end
 	print(string.format("[Claim] plots restored from DataStore: %d of %d", restored, #plots))
 end
 
 function Claim.claim(player: Player, plot)
+	if typeof(player) == "Instance" and not player:IsA("Player") then
+		return false
+	end
+	if not player or typeof(player) ~= "Instance" or type(plot) ~= "table" then
+		return false
+	end
+	if type(plot.index) ~= "number" or plot.index ~= plot.index or math.abs(plot.index) == math.huge then
+		return false
+	end
 	if plot.owner and plot.owner ~= player.UserId then
 		return false
 	end
@@ -487,7 +529,9 @@ function Claim.claim(player: Player, plot)
 	plot.ownerName = player.DisplayName
 	byPlayer[player] = plot
 	savedOwner[plot.index] = { owner = player.UserId, name = player.DisplayName }
-	plot.claimPrompt.Enabled = false
+	if plot.claimPrompt then
+		plot.claimPrompt.Enabled = false
+	end
 	setLine(plot.sign, 1, plot.ownerName .. " - PLOT " .. plot.index, Color3.fromRGB(255, 236, 190))
 	local rate = refreshShelf(plot)
 	setLine(plot.sign, 3, string.format("trickle %.1f Shards a minute", rate), Color3.fromRGB(255, 214, 120))
@@ -556,6 +600,9 @@ local function payTrickle(plot)
 end
 
 function Claim.payNow(index: number?)
+	if index ~= nil and (type(index) ~= "number" or index ~= index or index == math.huge or index == -math.huge or index ~= math.floor(index)) then
+		return "bad index"
+	end
 	for _, plot in ipairs(plots) do
 		if not index or plot.index == index then
 			payTrickle(plot)
@@ -596,10 +643,16 @@ local function setPendingText(plot)
 end
 
 function Claim.collect(player: Player, plot)
+	if typeof(player) == "Instance" and not player:IsA("Player") then
+		return false
+	end
+	if typeof(player) ~= "Instance" or type(plot) ~= "table" then
+		return false
+	end
 	if not plot.owner or plot.owner ~= player.UserId then
 		return false
 	end
-	if not plot.pending or plot.pending < 0.5 then
+	if type(plot.pending) ~= "number" or plot.pending ~= plot.pending or plot.pending == math.huge or plot.pending == -math.huge or plot.pending < 0.5 then
 		return false
 	end
 	local amount = math.floor(plot.pending)
@@ -620,6 +673,9 @@ function Claim.simulateReturn(player: Player, hours: number)
 	if not plot then
 		return "no plot"
 	end
+	if type(hours) ~= "number" or hours ~= hours or hours == math.huge or hours == -math.huge or hours < 0 then
+		return "bad hours"
+	end
 	local capped = math.min(hours, Claim.OFFLINE_CAP / 3600)
 	plot.pending = plot.rate * capped * 60
 	setPendingText(plot)
@@ -639,6 +695,9 @@ end
 
 -- ---------------------------------------------------------------- the loops
 local function onPlayerAdded(player)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return
+	end
 	if not byPlayer[player] then
 		for _, plot in ipairs(plots) do
 			if plot.owner == player.UserId then

@@ -1,0 +1,10 @@
+{
+ "pass": 39,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "ed7597ed7",
+ "test": "scripts/test/test_movement_pass39_round07.py",
+ "fix": {
+  "Parkour.step": "Parkour.step sanitizes a non-finite or negative stored state.vaultHeight before the vault plan returns it."
+ }
+}

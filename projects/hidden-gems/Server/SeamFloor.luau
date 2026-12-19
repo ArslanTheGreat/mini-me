@@ -68,11 +68,27 @@ function SeamFloor.start()
 		return
 	end
 	local seam = seamPart()
-	if not seam then
+	if typeof(seam) ~= "Instance" or not seam:IsA("BasePart") then
 		print("[Seam] no seam shard found")
 		return
 	end
 	local seamPos = seam.Position
+	-- how wide a floor is needed: shoulders, three steps in every direction
+	local params = floorParams({ seam.Parent })
+	local attr = seam.Parent and seam.Parent:GetAttribute("FloorY")
+	if type(attr) ~= "number" or attr ~= attr or attr == math.huge or attr == -math.huge then
+		attr = nil
+	end
+	-- ask BELOW the ceiling: the first ray from above hit the ceiling and put the floor 13 studs too high
+	local down = workspace:Raycast(Vector3.new(seamPos.X - 2, seamPos.Y + 2, seamPos.Z), Vector3.new(0, -30, 0), params)
+	local existing = if down then down.Position.Y else nil
+	local floorTop = if type(attr) == "number" then attr elseif existing then existing else seamPos.Y
+	-- the tier floor is already there: do not stack a second colliding slab on top of it
+	if existing and math.abs(existing - floorTop) <= 1.0 then
+		print(string.format("[Seam] floor at y %.1f already under the seam; no extra slab needed", existing))
+		started = true
+		return
+	end
 	local old = workspace:FindFirstChild("HG_SeamFloor")
 	if old then
 		old:Destroy()
@@ -80,20 +96,6 @@ function SeamFloor.start()
 	local folder = Instance.new("Folder")
 	folder.Name = "HG_SeamFloor"
 	folder.Parent = workspace
-
-	-- how wide a floor is needed: shoulders, three steps in every direction
-	local params = floorParams({ seam.Parent })
-	local attr = seam.Parent and seam.Parent:GetAttribute("FloorY")
-	-- ask BELOW the ceiling: the first ray from above hit the ceiling and put the floor 13 studs too high
-	local down = workspace:Raycast(Vector3.new(seamPos.X - 2, seamPos.Y + 2, seamPos.Z), Vector3.new(0, -30, 0), params)
-	local existing = if down then down.Position.Y else nil
-	local floorTop = finiteNumber(attr) or existing or seamPos.Y
-	-- the tier floor is already there: do not stack a second colliding slab on top of it
-	if existing and math.abs(existing - floorTop) <= 1.0 then
-		print(string.format("[Seam] floor at y %.1f already under the seam; no extra slab needed", existing))
-		started = true
-		return
-	end
 	local cx, cz = seamPos.X - 2, seamPos.Z
 	-- One solid floor slab, top flush with the tier floor. Everything else is non-colliding trim:
 	-- overlapping colliding steps, lips and a landing were thin ledges the player tripped on.

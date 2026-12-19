@@ -25,7 +25,10 @@ class PickaxePass9Round15Test(unittest.TestCase):
         self.assertNotIn("if pick < need then", fn)
         self.assertLess(fn.index("pick = math.floor(pick)"), fn.index("if (profile.pick or 1) < need then"))
         self.assertLess(fn.index("profile = { pick = pick }"), fn.index("if (profile.pick or 1) < need then"))
-        self.assertLess(fn.index("if (profile.pick or 1) < need then"), fn.index("Config.picks[need]"))
+        # Pass 44 round 17 (source commit 15154081): Config.picks is read into picks and guarded before lookup.
+        self.assertIn("local picks = Config.picks", fn)
+        self.assertIn("local picked = picks[need]", fn)
+        self.assertLess(fn.index("if (profile.pick or 1) < need then"), fn.index("local picked = picks[need]"))
 
 
 if __name__ == "__main__":
