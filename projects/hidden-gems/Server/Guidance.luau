@@ -79,7 +79,7 @@ local STEPS = {
 	},
 	{
 		key = "first_girl",
-		title = "PULL YOUR FIRST GIRL",
+		title = "SUMMON YOUR FIRST GIRL",
 		line = "Press Summon at the Deep Well. She fights beside you.",
 		goal = 1,
 		reward = 30,
@@ -148,6 +148,9 @@ end
 
 local state = {}   -- player -> one record of counts and step
 local loaded = {} -- player -> true once the save profile has answered
+local RETRY_SECONDS = 1.5
+local retryAt = {} -- player -> os.clock() time of the next late-profile retry
+local publishPlayer: any = nil -- forward pointer so a late profile refreshes the drawn hint
 local prompts = {} -- every quest giver's prompt
 local wired = {} -- prompts wired once
 local builtGivers = false
@@ -449,7 +452,8 @@ local function stash(player: Player, s, saveNow: boolean)
 end
 
 local function hasSavedGuide(profile: any): boolean
-	return type(profile) == "table" and type(profile.guide) == "table" and type(profile.guide.step) == "number"
+	-- Pass 50: a NaN or infinite saved step is not a real saved guide.
+	return type(profile) == "table" and type(profile.guide) == "table" and type(profile.guide.step) == "number" and profile.guide.step == profile.guide.step and math.abs(profile.guide.step) ~= math.huge
 end
 
 local function record(player: Player)
@@ -458,29 +462,44 @@ local function record(player: Player)
 		if loaded[player] then
 			return s
 		end
+		local nowClock = os.clock()
+		local nextTry = retryAt[player]
+		if type(nextTry) == "number" and nowClock < nextTry then
+			return s
+		end
 		-- Pass 49: Save may answer after PlayerAdded. Retry instead of keeping a blank step 1 cache.
 		local profile, _ = profileOf(player)
 		if not profile then
+			-- Pass 50: back off so a missing profile cannot block every tick.
+			retryAt[player] = nowClock + RETRY_SECONDS
 			return s
 		end
 		if hasSavedGuide(profile) then
 			s = restore(player, profile.guide)
 		else
-			s = blankState(player)
 			local kind = legacyKind(profile)
 			if kind then
-				migrate(s, kind)
-				profile.guide = snapshot(s)
+				-- Pass 50: a fresh profile that answers mid-step keeps the step progress already earned.
+				local migrated = blankState(player)
+				migrate(migrated, kind)
+				profile.guide = snapshot(migrated)
+				s = migrated
 			end
 		end
 		state[player] = s
 		loaded[player] = true
+		retryAt[player] = nil
+		-- Pass 50: refresh the hint the old blank cache already drew.
+		if publishPlayer then
+			pcall(publishPlayer, player)
+		end
 		return s
 	end
 	local profile, _ = profileOf(player)
 	if hasSavedGuide(profile) then
 		s = restore(player, profile.guide)
 		loaded[player] = true
+		retryAt[player] = nil
 	else
 		s = blankState(player)
 		if profile then
@@ -490,6 +509,7 @@ local function record(player: Player)
 				profile.guide = snapshot(s)
 			end
 			loaded[player] = true
+			retryAt[player] = nil
 		else
 			loaded[player] = false
 		end
@@ -900,6 +920,8 @@ local function publish(player: Player)
 	end
 	publishDaily(player)
 end
+
+publishPlayer = publish
 
 local function canAccept(player: Player): boolean
 	local s = state[player]
@@ -1607,6 +1629,7 @@ function Guidance.start()
 	Players.PlayerRemoving:Connect(function(player)
 		state[player] = nil
 		loaded[player] = nil
+		retryAt[player] = nil
 		setPrompts()
 	end)
 	for _, player in ipairs(Players:GetPlayers()) do
