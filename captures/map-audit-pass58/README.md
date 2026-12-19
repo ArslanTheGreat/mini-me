@@ -11,8 +11,9 @@ Checks:
 - Pass 57 ZoneSoundscape compatibility: `pass57-zs.log` -> `Ran 5 tests in 0.000s OK`.
 - Related checks: `related.log` -> `Ran 6 tests in 0.001s OK`.
 - Own-lane pins: `own-lane.log` -> `Ran 180 tests in 0.026s OK`.
-- Map suite: `map-suite.log` -> `Ran 1901 tests in 0.860s OK (skipped=825)`, 0 failures, 0 errors.
+- Map suite: `map-suite.log` -> `Ran 1901 tests in 1.085s OK (skipped=825)`, 0 failures, 0 errors.
 - Luau parse check on edited files: `luau-parse.log` has 0 SyntaxError lines (unknown Roblox globals only). Existing outside-lane parse errors in `FootIK.luau`, `Locomotion.luau` and `PlayerMoves.luau` are reported only, not edited.
-- Count mirror: 10189 after origin `8dce1e2d6` merge keeping both sides (origin 10169 + 20 pass 58 tests).
+- Count mirror: 10189 after origin `8dce1e2d6` merge keeping both sides in `e6d4ce2b3` (origin 10169 + 20 pass 58 tests); the merge refreshed 25 stale Ride absence pins tests only after origin landed BETA `Ride.luau`.
+- Stale Ride absence pins: `stale-pins.log` -> `Ran 40 tests in 0.004s OK` (pass 54/55 pin files tests only).
 - Proof rounds `round-01` to `round-20` each hold `report.md`, `evidence.json` and `checks.log`. 20 `map pass 58` TEST ONLY ledger rows. Doc `docs/MAP-AUDIT-PASS58.md`.
 - Real Studio Play proof on TahaLaptop is owed: 0 Studio Play frames in this cloud chat.

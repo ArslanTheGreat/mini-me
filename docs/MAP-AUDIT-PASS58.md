@@ -1,6 +1,6 @@
 # Map audit pass 58 (TEST ONLY)
 
-Pass 58 is a 20-round non-mine map sound audit started on main `17fee2765` after a fresh origin fetch (origin `17fee2765`, no merge needed before start). It was claimed with a Central-time `FROM: BUCK` heading before source edits. Fix/tests commit `4ec71e699`. Final count mirror 10189 after origin/main `8dce1e2d6` was merged keeping both sides in `PASS58_MERGE` (origin 10169 + 20 pass 58 tests).
+Pass 58 is a 20-round non-mine map sound audit started on main `17fee2765` after a fresh origin fetch (origin `17fee2765`, no merge needed before start). It was claimed with a Central-time `FROM: BUCK` heading before source edits. Fix/tests commit `4ec71e699`. Final count mirror 10189 after origin/main `8dce1e2d6` was merged keeping both sides in `e6d4ce2b3` (origin 10169 + 20 pass 58 tests); the merge refreshed 25 stale Ride absence pins tests only after origin landed `projects/hidden-gems-beta/src/server/Ride.luau`.
 
 Scope is non-mine map sound lanes: map-only `projects/hidden-gems/src/client/ZoneSoundscape.luau` and map-only `projects/hidden-gems/src/server/Wildlife.luau`. Neither has a BETA copy, so no BETA/map mine-block difference applies. Mine, mine mouth, seams, seam colours and payout were not touched. Movement stayed closed: `FootIK.luau`, `Locomotion.luau` and `PlayerMoves.luau` parse errors are reported only and were not touched. Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau` and `PickaxeJuice.luau` were untouched. All rounds are TEST ONLY with **0 Studio Play frames**; real Studio Play proof on TahaLaptop stays owed. No Studio writes, no save, no publish.
 
@@ -49,7 +49,8 @@ Scope is non-mine map sound lanes: map-only `projects/hidden-gems/src/client/Zon
 - Pass 57 ZoneSoundscape compatibility: `Ran 5 tests in 0.000s OK` (`pass57-zs.log`).
 - Related checks: `Ran 6 tests in 0.001s OK` (`related.log`).
 - Own-lane pins: `Ran 180 tests in 0.026s OK` (`own-lane.log`).
-- Map suite: `Ran 1901 tests in 0.860s OK (skipped=825)` (`map-suite.log`), 0 failures, 0 errors.
+- Map suite: `Ran 1901 tests in 1.085s OK (skipped=825)` (`map-suite.log`), 0 failures, 0 errors.
+- Stale Ride absence pins refreshed tests only: pass 54 rounds 06-17 and pass 55 rounds 01-13 (25 files) now check map `Ride.luau` keeps its fixes after origin landed BETA `Ride.luau`; `stale-pins.log` -> `Ran 40 tests in 0.004s OK`.
 - Luau parse check on the two edited files: 0 SyntaxError lines (`luau-parse.log`; unknown Roblox globals only).
 - Existing outside-lane parse errors reported not edited: `projects/hidden-gems-beta/src/client/FootIK.luau:226`, `Locomotion.luau:50`, `PlayerMoves.luau:611` (`test_all_luau_parse`).
 - Fix/tests commit `4ec71e699`; captures `captures/map-audit-pass58/round-01..20/` with `report.md`, `evidence.json`, `checks.log`; 20 `map pass 58` TEST ONLY ledger rows; proof ledger clean; queue check `QUEUE OK`.
