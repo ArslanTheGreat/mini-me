@@ -1,8 +1,7 @@
 --!nonstrict
 -- StarterPlayerScripts/BetaClient/GirlCardsClient
--- Pass 59: the card is the companion. One card floats at the right shoulder and turns to the camera
--- by itself, and the rest of the party shows as
--- small cards at the right edge, and the collection is one page of cards.
+-- GirlCompanions owns the floating party cards at the right shoulder. This module keeps the
+-- collection page, the party edge stack and the reveal cinema.
 -- Phone first: large type, calm panels, nothing new at the top right.
 
 local Players = game:GetService("Players")
@@ -20,7 +19,7 @@ local Roster = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Ro
 local function waitForRemotes(timeout, tries)
 	for attempt = 1, tries do
 		local found = ReplicatedStorage:FindFirstChild("GirlCardRemotes")
-		if found and found:FindFirstChild("State") and found:FindFirstChild("Reveal") then
+		if found and found:FindFirstChild("State") and found:FindFirstChild("SetParty") and found:FindFirstChild("Changed") and found:FindFirstChild("Reveal") then
 			print(string.format("[Cards] remotes found on attempt %d", attempt))
 			return found
 		end
@@ -40,7 +39,6 @@ local ChangedEv = remotes:WaitForChild("Changed")
 local RevealEv = remotes:WaitForChild("Reveal")
 
 local state = { girls = {}, party = { "mica" } }
-local shoulder = nil
 local playerGui = player:WaitForChild("PlayerGui")
 
 -- Forward declarations: makeFilter and the edge cards are built above these two, so the calls
@@ -132,12 +130,6 @@ local function girlById(id)
 	return nil
 end
 
-
-local function refreshCompanion()
-	-- Pass 60: the companion is GirlCompanions now: her card trailing at the right shoulder.
-	-- This module keeps the collection, the edge stack and the reveal.
-	return
-end
 
 -- ---------------------------------------------------------------- the party edge
 local edge = Instance.new("Frame")
@@ -513,9 +505,6 @@ local function drawEdge()
 		table.insert(edgeCards, slot)
 	end
 end
-		table.insert(edgeCards, slot)
-	end
-end
 
 -- ---------------------------------------------------------------- the collection page
 -- Grouped by rarity, top tier first, with a family filter and a count per tier. Phone first.
@@ -653,7 +642,7 @@ pageClose.Activated:Connect(function()
 		detail.Visible = false
 	end
 end)
-local pageClosePad = addClosePad(page, pageClose, 33, function()
+addClosePad(page, pageClose, 33, function()
 	closePage()
 	detailGirlId = nil
 	if detail then
@@ -1349,7 +1338,7 @@ detailClose.Activated:Connect(function()
 	detail.Visible = false
 	detailGirlId = nil
 end)
-local detailClosePad = addClosePad(detailPanel, detailClose, 40, function()
+addClosePad(detailPanel, detailClose, 40, function()
 	detail.Visible = false
 	detailGirlId = nil
 	drawPageNow()
@@ -3234,7 +3223,6 @@ function refreshAllNow()
 	if ok and type(fresh) == "table" then
 		state = fresh
 	end
-	refreshCompanion()
 	local edgeOk = pcall(drawEdge)
 	local pageOk = pcall(drawPageNow)
 	if detail and detail.Visible and detailGirlId ~= nil and (type(detailGirlId) == "string" or (type(detailGirlId) == "number" and detailGirlId == detailGirlId and detailGirlId ~= math.huge and detailGirlId ~= -math.huge)) then
@@ -3373,7 +3361,6 @@ end)
 
 player.CharacterAdded:Connect(function()
 	task.wait(0.6)
-	shoulder = nil
 	refreshAllNow()
 end)
 
@@ -3391,17 +3378,8 @@ task.spawn(function()
 	if ok and type(fresh) == "table" then
 		state = fresh
 	end
-	refreshCompanion()
 	local edgeOk = pcall(drawEdge)
 	local pageOk = pcall(drawPageNow)
-	-- gentle bob on the shoulder card, so it floats and never sits still
-	local t0 = os.clock()
-	RunService.Heartbeat:Connect(function()
-		if shoulder and shoulder.Parent then
-			local t = os.clock() - t0
-			shoulder.StudsOffset = Vector3.new(2.2, 4.0 + math.sin(t * 1.8) * 0.09, 0)
-		end
-	end)
 	local girlCount = type(state.girls) == "table" and #state.girls or 0
 	local partyParts = {}
 	if type(state.party) == "table" then

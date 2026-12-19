@@ -1,17 +1,16 @@
 --!nonstrict
 -- ReplicatedStorage/Shared/CardArt
--- Pass 142: the card is built to docs/CARD-UI-SPEC.md. One design, drawn at 72 x 114 px and scaled up to
--- the slot it is given: a 60 x 56 art window at 6, 6 - the top two thirds - and a footer of three rows under
--- it: her name at 16 px BuilderSansBold, the rarity word at 12 px BuilderSans, the level at 12 px. A 3 px
--- rank edge band runs down the left and a 10 x 10 shape token sits in the corner of the art. Rarity is a
--- band, a shape and a word at once, and never gold: gold belongs to the doors, rims and the town, not to a
--- card.
+-- The card is one design, drawn at 132 x 200 px and scaled up to the slot it is given. The HERO
+-- portrait is 128 x 112 at 2, 2; the DATA window is 128 x 84 at 2, 114 and holds her name, ability
+-- line and stat line. The PICTURE art window is 84 x 50 at 6, 40, with a 1 px inset hairline and a
+-- 1 px art edge. Rarity is a band, a shape and a word at once, and never gold: gold belongs to the
+-- doors, rims and the town, not to a card.
 --
--- Pass 150: the card never draws smaller than this design. A slot under 72 x 114 keeps scale 1, and the
--- panel gives that width two columns instead of smaller cards (HudLayout.cardColumns).
+-- A slot under 132 x 200 keeps scale 1, and the panel gives that width two columns instead of smaller
+-- cards (HudLayout.cardColumns).
 --
--- No label on a card is TextScaled and no label carries a UITextSizeConstraint, so the player's own Text
--- Size setting reaches every word.
+-- No card-face label is TextScaled and no card-face label carries a UITextSizeConstraint, so the
+-- player's own Text Size setting reaches every word. The tap page uses its own text helper.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Roster = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Roster"))
@@ -23,7 +22,7 @@ CardArt.all = Roster.all
 
 -- ---------------------------------------------------------------- the uploaded art, one id per girl
 -- Every id is 0 today. 0 means "draw the fallback card" from her roster row, which is what CardArt.draw does.
--- The real uploaded image ids are filled in at the end of the build, and nothing else about this table changes.
+-- CardArtIds overrides these ids at runtime when that table exists, and nothing else about this table changes.
 CardArt.ART = {
 	-- Prism
 	sable = 0, orla = 0,
@@ -146,8 +145,7 @@ CardArt.NAME_MIN = 13
 -- whichever size fits all of it inside the row.
 CardArt.NAME_SIZES = { 16, 14, 13 }
 CardArt.LINE_SIZE = 14
--- pass 231: the card is 96 x 140 (0.686, the Yu-Gi-Oh! ratio, close to Pokemon 0.716), so the art
--- window is wider: 84 x 50 at 6, 40, under a solid title bar.
+-- pass 231: the card is 132 x 200 (ratio 0.66), so the art window is 84 x 50 at 6, 40, under a solid title bar.
 CardArt.PICTURE = { x = 6, y = 40, w = 84, h = 50 }
 -- pass 232: 1 px inset hairline inside the art window, 2 px from each edge
 CardArt.ART_INSET = { x = 2, y = 2, w = 80, h = 46 }
@@ -1341,7 +1339,7 @@ function CardArt.draw(parent, g, opts)
 	innerLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	innerLine.Parent = inner
 
-	-- the design is 72 x 114: a bigger slot is the same card, and a smaller one never scales the card down.
+	-- the design is 132 x 200: a bigger slot is the same card, and a smaller one never scales the card down.
 	-- A card under its design size loses its words, so the floor is 1 and the panel gives two columns instead.
 	local scale = Instance.new("UIScale")
 	scale.Parent = root
@@ -1487,7 +1485,7 @@ function CardArt.draw(parent, g, opts)
 	local titleFoot = frame(root, "Title foot", UDim2.fromOffset(6, 37), UDim2.fromOffset(84, 2), Color3.fromRGB(186, 176, 158))
 	titleFoot.BackgroundTransparency = 0.35
 	titleFoot.ZIndex = 3
-	-- 2. the art window: 60 x 56 at 6, 6. Her drawn head is always built, and a picture is laid over it, so a
+	-- 2. the art window: 84 x 50 at 6, 40. Her drawn head is always built, and a picture is laid over it, so a
 	-- picture that fails to load leaves her face instead of an empty window.
 	local art = frame(root, "Art", UDim2.fromOffset(CardArt.PICTURE.x, CardArt.PICTURE.y),
 		UDim2.fromOffset(CardArt.PICTURE.w, CardArt.PICTURE.h), clothOf(g))

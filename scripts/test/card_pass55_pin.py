@@ -135,7 +135,7 @@ def fg_step_cf(src: str) -> float:
 
 
 def fg_lip_cf(src: str) -> float:
-    return _signed_one(src, r"lip\.CFrame\s*=\s*CFrame\.new\(p\.X \+ sx \* 3\.9,\s*p\.Y\s*([+-])\s*([^,]+),\s*p\.Z\)")
+    return _signed_one(src, r"lip\.CFrame\s*=\s*CFrame\.new\(p\.X \+ sx \* [^,]+,\s*p\.Y\s*([+-])\s*([^,]+),\s*p\.Z\)")
 
 
 @functools.lru_cache(maxsize=1)
