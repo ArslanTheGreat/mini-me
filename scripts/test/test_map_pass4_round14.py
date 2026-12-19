@@ -47,6 +47,7 @@ local SIGNAL_NAMES = {
   CharacterAdded = true, PlayerRemoving = true, MouseEnter = true, MouseLeave = true,
   MouseButton1Down = true, MouseButton1Up = true, Activated = true, InputBegan = true, InputEnded = true,
   RenderStepped = true, Heartbeat = true, AncestryChanged = true, StateChanged = true,
+  DescendantAdded = true, Destroying = true,
 }
 
 local function newInstance(class, name)

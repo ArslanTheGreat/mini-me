@@ -1,0 +1,245 @@
+test_fix (scripts.test.test_npc_pass53_round01.NpcPass53Round01.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round02.NpcPass53Round02.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round03.NpcPass53Round03.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round04.NpcPass53Round04.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round05.NpcPass53Round05.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round06.NpcPass53Round06.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round07.NpcPass53Round07.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round08.NpcPass53Round08.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round09.NpcPass53Round09.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round10.NpcPass53Round10.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round11.NpcPass53Round11.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round12.NpcPass53Round12.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round13.NpcPass53Round13.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round14.NpcPass53Round14.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round15.NpcPass53Round15.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round16.NpcPass53Round16.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round17.NpcPass53Round17.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round18.NpcPass53Round18.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round19.NpcPass53Round19.test_fix) ... FAIL
+test_fix (scripts.test.test_npc_pass53_round20.NpcPass53Round20.test_fix) ... FAIL
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round01.NpcPass53Round01.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round01.py", line 9, in test_fix
+    H.check_round(1)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 160, in check_round
+    assert not point_inside_named("PlazaWellHead", s["x"], s["z"]), "Sedge seat is inside the solid PlazaWellHead"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Sedge seat is inside the solid PlazaWellHead
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round02.NpcPass53Round02.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round02.py", line 9, in test_fix
+    H.check_round(2)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 163, in check_round
+    assert not point_inside_named("PlazaWellHead", s["look_x"], s["look_z"]), "Sedge look target is inside the solid PlazaWellHead"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Sedge look target is inside the solid PlazaWellHead
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round03.NpcPass53Round03.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round03.py", line 9, in test_fix
+    H.check_round(3)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 166, in check_round
+    assert not body_hits_named("PlazaWellHead", s["x"], s["z"], 1.5), "Ida seat clips the solid PlazaWellHead"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Ida seat clips the solid PlazaWellHead
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round04.NpcPass53Round04.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round04.py", line 9, in test_fix
+    H.check_round(4)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 169, in check_round
+    assert not body_hits_named("Forge_Mass", s["x"], s["z"], 0.5), "Nell seat is inside the solid Forge_Mass"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Nell seat is inside the solid Forge_Mass
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round05.NpcPass53Round05.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round05.py", line 9, in test_fix
+    H.check_round(5)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 172, in check_round
+    assert not body_hits_named("Forge_Mass", s["x"], s["z"], 0.5), "Pip seat is inside the solid Forge_Mass"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Pip seat is inside the solid Forge_Mass
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round06.NpcPass53Round06.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round06.py", line 9, in test_fix
+    H.check_round(6)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 175, in check_round
+    assert all(f is not None and f <= 0.2 for f in floors), "Rowe waypoint floor is raised: " + str(floors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rowe waypoint floor is raised: [2.0, 0.030000000000000027, 0.030000000000000027, 0.030000000000000027]
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round07.NpcPass53Round07.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round07.py", line 9, in test_fix
+    H.check_round(7)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 177, in check_round
+    assert not loop_hits_map_part("Dais", rowe, 0.7), "Rowe loop clips the solid Dais"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rowe loop clips the solid Dais
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round08.NpcPass53Round08.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round08.py", line 9, in test_fix
+    H.check_round(8)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 179, in check_round
+    assert not loop_hits_plinth(rowe, "bess"), "Rowe loop clips Bess find plinth"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rowe loop clips Bess find plinth
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round09.NpcPass53Round09.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round09.py", line 9, in test_fix
+    H.check_round(9)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 181, in check_round
+    assert not loop_hits_plinth(rowe, "ivo"), "Rowe loop clips Ivo find plinth"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rowe loop clips Ivo find plinth
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round10.NpcPass53Round10.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round10.py", line 9, in test_fix
+    H.check_round(10)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 183, in check_round
+    assert not loop_hits_plinth(rowe, "lune"), "Rowe loop clips Lune find plinth"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rowe loop clips Lune find plinth
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round11.NpcPass53Round11.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round11.py", line 9, in test_fix
+    H.check_round(11)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 185, in check_round
+    assert not loop_hits_plinth(rowe, "greta"), "Rowe loop clips Greta find plinth"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rowe loop clips Greta find plinth
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round12.NpcPass53Round12.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round12.py", line 9, in test_fix
+    H.check_round(12)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 188, in check_round
+    assert best >= MEET_RADIUS, f"Rowe loop enters the 14-stud meet radius of {ident} at {best:.2f}"
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: Rowe loop enters the 14-stud meet radius of greta at 1.00
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round13.NpcPass53Round13.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round13.py", line 9, in test_fix
+    H.check_round(13)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 190, in check_round
+    assert not loop_hits_queue_posts(toby), "Toby loop hits solid Clutter queue rail posts"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Toby loop hits solid Clutter queue rail posts
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round14.NpcPass53Round14.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round14.py", line 9, in test_fix
+    H.check_round(14)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 192, in check_round
+    assert not any(point_inside_named("Brazier", x, z) for x, z in toby), "Toby waypoint is inside the solid Brazier"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Toby waypoint is inside the solid Brazier
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round15.NpcPass53Round15.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round15.py", line 9, in test_fix
+    H.check_round(15)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 194, in check_round
+    assert not loop_hits_map_part("Brazier", toby, 0.7), "Toby loop segment passes through the solid Brazier"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Toby loop segment passes through the solid Brazier
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round16.NpcPass53Round16.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round16.py", line 9, in test_fix
+    H.check_round(16)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 198, in check_round
+    assert max(floors) <= 0.2 and max(floors) - min(floors) <= 0.15, "Toby waypoint floor is uneven: " + str(floors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Toby waypoint floor is uneven: [0.0, 0.0, 3.3, 0.0]
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round17.NpcPass53Round17.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round17.py", line 9, in test_fix
+    H.check_round(17)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 201, in check_round
+    assert best >= MEET_RADIUS, f"Toby loop enters Tove meet radius at {best:.2f}"
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: Toby loop enters Tove meet radius at 12.04
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round18.NpcPass53Round18.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round18.py", line 9, in test_fix
+    H.check_round(18)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 204, in check_round
+    assert best >= MEET_RADIUS, f"Toby loop enters Pippa meet radius at {best:.2f}"
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: Toby loop enters Pippa meet radius at 12.00
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round19.NpcPass53Round19.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round19.py", line 9, in test_fix
+    H.check_round(19)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 207, in check_round
+    assert best >= MEET_RADIUS, f"Toby loop enters Mica meet radius at {best:.2f}"
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: Toby loop enters Mica meet radius at 13.42
+
+======================================================================
+FAIL: test_fix (scripts.test.test_npc_pass53_round20.NpcPass53Round20.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass53_round20.py", line 9, in test_fix
+    H.check_round(20)
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass53_helpers.py", line 209, in check_round
+    assert not loop_hits_find_ground(rowe, "plaza"), "Rowe loop crosses plaza find ground pads"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rowe loop crosses plaza find ground pads
+
+----------------------------------------------------------------------
+Ran 20 tests in 3.043s
+
+FAILED (failures=20)

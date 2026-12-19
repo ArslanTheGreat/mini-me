@@ -113,8 +113,9 @@ local function saved(player)
 	local keptParty = {}
 	for _, k in ipairs(orderedListIds(rawParty)) do
 		local id = rawParty[k]
-		if type(id) == "string" and Roster.byId[id] then
-			c.met[id] = true
+		-- Pass 58: a saved party may name a card not owned yet. Keep it only when the save proves
+		-- she is met; never grant ownership from the party list itself.
+		if type(id) == "string" and Roster.byId[id] and c.met[id] == true then
 			table.insert(keptParty, id)
 		end
 	end
@@ -351,6 +352,19 @@ function Cards.setParty(player: Player, list)
 	local nextParty = cleanPartyList(list, s.met, false)
 	if #nextParty == 0 then
 		return false, "A party needs at least one girl."
+	end
+	if type(s.party) ~= "table" then s.party = { STARTER } end
+	local same = #nextParty == #s.party
+	if same then
+		for i = 1, #nextParty do
+			if nextParty[i] ~= s.party[i] then
+				same = false
+				break
+			end
+		end
+	end
+	if same then
+		return true
 	end
 	s.party = nextParty
 	push(player)
@@ -596,7 +610,6 @@ function Cards.start()
 	end
 	folder = Instance.new("Folder")
 	folder.Name = "GirlCardRemotes"
-	folder.Parent = ReplicatedStorage
 
 	local function failedState(line: string)
 		return { girls = {}, party = {}, max = BOND_MAX, partyMax = PARTY_MAX, total = #Roster.all, counts = Roster.counts,
@@ -662,6 +675,8 @@ function Cards.start()
 	changedEvent = Instance.new("RemoteEvent")
 	changedEvent.Name = "Changed"
 	changedEvent.Parent = folder
+	-- Pass 57: parent the folder only after all five remotes exist so a cold client never sees a partial set.
+	folder.Parent = ReplicatedStorage
 
 	Players.PlayerAdded:Connect(function(player)
 		of(player)

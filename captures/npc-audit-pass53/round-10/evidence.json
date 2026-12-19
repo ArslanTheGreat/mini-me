@@ -1,0 +1,9 @@
+{
+  "round": 10,
+  "title": "Rowe loop crosses Lune find plinth",
+  "fault": "Rowe's top loop edge z=800 crosses Lune find plinth at (4054,798) within body width.",
+  "fix": "Move the Rowe loop clear of the plaza find plinth row.",
+  "fix_commit": "355279f63",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

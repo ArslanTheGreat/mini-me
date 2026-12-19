@@ -1,0 +1,9 @@
+{
+  "round": 12,
+  "title": "Rowe loop enters the 14-stud plaza meet radius",
+  "fault": "Rowe's loop passes 1.0 stud from Greta find spot, inside the card pass 53 MEET_RADIUS of 14, so a player near Rowe auto-meets girls.",
+  "fix": "Move the Rowe loop at least 14 studs from every plaza find spot.",
+  "fix_commit": "355279f63",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

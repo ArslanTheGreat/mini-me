@@ -1,0 +1,9 @@
+{
+  "round": 15,
+  "title": "Toby loop segment passes through the solid Brazier",
+  "fault": "Toby's right loop edge x=4140 and bottom edge z=770 pass through the solid Brazier at (4141.4,771).",
+  "fix": "Move the Toby loop clear of the Brazier footprint.",
+  "fix_commit": "355279f63",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

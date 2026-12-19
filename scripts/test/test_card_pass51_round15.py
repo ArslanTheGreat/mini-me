@@ -15,7 +15,7 @@ class T(unittest.TestCase):
         refresh = between(client, "function refreshAllNow()", "-- Pass 90: the CARDS button is gone")
         self.assertIn("local ok, fresh = pcall(function()", refresh)
         self.assertIn("pcall(drawPageNow)", refresh)
-        self.assertIn("refreshCompanion()", refresh)
+        self.assertNotIn("refreshCompanion", refresh)
         self.assertIn("if ok and type(fresh) == \"table\" then", refresh)
         grid = grid_src(client)
         self.assertIn("CardArt.draw(inner, CardArt.byId[girl.id] or girl, { met = girl.met, bond = CardArt.bondFraction(girl.bond) })", grid)

@@ -1,0 +1,9 @@
+{
+  "round": 16,
+  "title": "Toby corner floor is a raised 3.3-stud rim",
+  "fault": "Toby's waypoint (4140,770) has floor top y=3.3 on the Brazier top while the other waypoints are at floor y=0, so the loop starts with a hover and drop.",
+  "fix": "Move the Toby loop to flat street floor at z=778..794.",
+  "fix_commit": "355279f63",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

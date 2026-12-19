@@ -1,0 +1,9 @@
+{
+  "round": 2,
+  "title": "Sedge look target inside the solid PlazaWellHead",
+  "fault": "Sedge's home look target at (4195,782) is inside the solid PlazaWellHead, so his idle facing points into the well.",
+  "fix": "Move Sedge's look target to (4185,771), outside the well and toward it.",
+  "fix_commit": "355279f63",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

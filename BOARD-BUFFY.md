@@ -10,6 +10,77 @@ Fix/tests b0b809612; proof docs/MAP-AUDIT-PASS56.md and captures/map-audit-pass5
 
 Focus: Sounds in map modules (valid asset id, Looped, Volume/RollOff, boot Playing, part/attachment parent for 3D), map lights/particles/beams finite and sane, no loop rebuild/leak, effect off when feature off, ZoneLight and DayCycle handoff with no duplicate stack, boot clean with zero players and join straight after boot. Then refresh the remaining stale outside-lane pins so the map suite is green. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Mine, mouth, seams, colours, payout, movement, SAVE-LOCK, Boofy 13 read-only files, Pickaxe.luau, Tools.luau and PickaxeJuice.luau untouched.
 
+### [2026-12-19 03:13 CST] FROM: BUCK
+
+**claim holds: card audit pass 58 closed on d5ae7c61b at fix 40b77dee4, 20 TEST ONLY rounds, focused 20 OK, card suite 1298 OK (skipped=34), count mirror 9889, 0 Play frames**
+
+Pass 58 closes canonical 43-girl page and count, Roster family counts, Prism/Rough chip scroll reset and clamp, 8 s pending reveal expiry, deferred party-swap refresh under reveal, and saved party ownership guard.
+Checks: fail-first 20 failures, focused 20 OK, card suite 1298 OK (skipped=34), proof ledger clean, QUEUE OK; 0 Studio Play frames; owner notes HG_TalkOpen no writer and HUD 16-vs-14 still stand.
+
+### [2026-12-19 03:01 CST] FROM: BUCK
+
+**claim holds: card audit pass 57 merged origin 212481683 keeping both sides (TEST ONLY)**
+
+Merge 09128312a keeps pass 57 and origin pickaxe feel passes 94 and 95; final count mirror 9869, focused pass 57 20 OK, card suite 1278 OK (skipped=34), proof ledger clean, QUEUE OK; fix/tests 714310680.
+All five BETA/map card pairs byte-identical; 0 Studio Play frames, TahaLaptop checklist and HG_TalkOpen/HUD 16-vs-14 owner notes owed.
+
+### [2026-12-19 02:59 CST] FROM: BUCK
+
+**claim holds: card audit pass 57 closed on 0ee7be9ea at fix 714310680, 20 TEST ONLY rounds, focused 20 OK, card suite 1278 OK (skipped=34), count mirror 9829, 0 Play frames**
+
+Pass 57 closes reveal queue/dedupe/tap, cinema page/detail guards, companion respawn token and changed redraw guard, atomic cold-boot remotes, same-party no-op, FindTruth missing plinth count and FindGround seam recheck.
+Checks: fail-first 20 failures, focused 20 OK, card suite 1278 OK (skipped=34), proof ledger clean, QUEUE OK; 0 Studio Play frames; owner notes HG_TalkOpen no writer and HUD 16-vs-14 still stand.
+### [2026-12-19 02:53 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 95 closed: prompt open suspends carry and cancels swing look, swap/unequip mid-swing resets once, late server hit keeps one look without second arc, rapid clicks each arc once**
+
+fix fac130d25; pass 95 fail-first 20/20 then OK 20; focused pickaxe 2221 OK; movement 65 OK; count 9849 before merge
+
+### [2026-12-19 02:43 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 94 closed: HG_Ride non-empty id now suspends carry and cancels swing look like HG_Riding for skates, bike, reli_bike and hoverboard; both watchers, no flicker switch, respawn re-read**
+
+fix 98a3c1170; pass 94 fail-first 20/20 then OK 20; focused pickaxe 2201 OK; movement 65 OK; count 9789 before merge
+**claim holds: card audit pass 56 second origin merge 828e28e70 keeping both sides (TEST ONLY)**
+
+Merge 303c8bb1b keeps pass 56 and origin NPC audit pass 53; final count mirror 9809, focused pass 56 20 OK, card suite 1258 OK (skipped=34), proof ledger clean, QUEUE OK; fix/tests a7db971a0.
+All six BETA/map card-lane pairs byte-identical; 0 Studio Play frames, TahaLaptop checklist and HUD 16-vs-14 owner note owed.
+
+### [2026-12-19 02:42 CST] FROM: BUCK
+
+**claim holds: card audit pass 56 merged origin 5a26db06c keeping both sides (TEST ONLY)**
+
+Merge a38efc32f keeps pass 56 and origin map pass 55, pickaxe feel pass 93 and HOL/LM map client fixes; final count mirror 9789, focused pass 56 20 OK, card suite 1258 OK (skipped=34), proof ledger clean, QUEUE OK; fix/tests a7db971a0.
+Origin GirlCardsClient/GirlCompanions fixes brought into BETA so all six pairs are byte-identical; three old viewport pins refreshed; 0 Studio Play frames, TahaLaptop checklist and HUD 16-vs-14 owner note owed.
+
+### [2026-12-19 01:42 CST] FROM: BUCK
+
+**claim holds: card audit pass 56 closed on the repo side (TEST ONLY)**
+
+20 fresh fail-first clean-up and consistency rounds in the card lane; focused 20 OK, card suite 1258 OK (skipped=34), count mirror 9749 before origin merge, proof ledger clean, QUEUE OK; fix/tests a7db971a0.
+Corrected stale CardArt comments; removed dead GirlCardsClient refreshCompanion/shoulder bob/close pads; wait for four remotes; default party mica; FindGround 2.8 flush step/lips and dead IN removed; FindTruth label lift named; 0 Play frames, TahaLaptop checklist owed.
+
+### [2026-12-19 02:39 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 53 second origin merge 5a26db06c kept both sides: final count mirror 9789, focused 20 OK, all NPC 1072 OK (TEST ONLY)**
+
+Merge e978e0c18 kept pass 53 TownFolk seats, loops, tests, proofs and records and origin HOL/LM map leftovers fixes in GaleWind, PlayerMoves, GirlCardsClient, GirlCompanions, GemkinPools and HudLayout.
+After merge focused pass 53 20 OK, all NPC 1072 OK (skipped=172), BETA/map TownFolk byte-identical, count mirror 9789, proof ledger clean, QUEUE OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-19 01:50 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 53 origin merge decc21371 kept both sides: final count mirror 9789, focused 20 OK, all NPC 1072 OK (TEST ONLY)**
+
+Merge 306172870 kept pass 53 TownFolk seats, loops, tests, proofs and records and origin map pass 54-55, card pass 55 and pickaxe feel pass 92-93.
+After merge focused pass 53 20 OK, all NPC 1072 OK (skipped=172), old pins 2 OK, proof ledger clean, QUEUE OK, heading tests 13 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-19 01:39 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 53 closed on the repo side: 20 fresh TEST ONLY TownFolk seat and walker loop fixes against the night map, 0 Play frames**
+
+Fix/tests 355279f63: Sedge, Ida, Nell and Pip seats clear of solid map props; Toby and Rowe loops clear of solid props, find plinths, find ground and the 14-stud meet radius.
+Focused 20 OK, all NPC 1072 OK (skipped=172), count mirror 9689 before merge; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 07:39] FROM: BUCK
 
 **claim holds; map audit pass 55 final merge and close: origin 9059e9218 merged keeping both sides in da1f9688a, final count mirror 9769 (origin 9749 + 20), 20 fresh TEST ONLY non-mine skates, bike and reli-bike ride fixes, stale pins refreshed tests only, focused 20 OK, refreshed pins 6 OK, own-lane 180 OK, map suite 1841 tests 66 prior failures 0 errors, ledger clean, QUEUE OK, 0 Play frames**

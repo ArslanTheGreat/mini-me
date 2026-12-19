@@ -1,8 +1,7 @@
 --!nonstrict
 -- StarterPlayerScripts/BetaClient/GirlCardsClient
--- Pass 59: the card is the companion. One card floats at the right shoulder and turns to the camera
--- by itself, and the rest of the party shows as
--- small cards at the right edge, and the collection is one page of cards.
+-- GirlCompanions owns the floating party cards at the right shoulder. This module keeps the
+-- collection page, the party edge stack and the reveal cinema.
 -- Phone first: large type, calm panels, nothing new at the top right.
 
 local Players = game:GetService("Players")
@@ -17,10 +16,16 @@ local CardArt = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("C
 local Roster = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Roster"))
 -- Pass 127: the server may start after this client, so wait with a timeout and keep asking. A single failed
 -- boot must not leave the cards dead for the whole session.
+local function functionOk(inst)
+	return inst ~= nil and inst:IsA("RemoteFunction")
+end
+local function eventOk(inst)
+	return inst ~= nil and inst:IsA("RemoteEvent")
+end
 local function waitForRemotes(timeout, tries)
 	for attempt = 1, tries do
 		local found = ReplicatedStorage:FindFirstChild("GirlCardRemotes")
-		if found and found:FindFirstChild("State") and found:FindFirstChild("Reveal") then
+		if found and functionOk(found:FindFirstChild("State")) and functionOk(found:FindFirstChild("SetParty")) and eventOk(found:FindFirstChild("Changed")) and eventOk(found:FindFirstChild("Reveal")) then
 			print(string.format("[Cards] remotes found on attempt %d", attempt))
 			return found
 		end
@@ -40,7 +45,6 @@ local ChangedEv = remotes:WaitForChild("Changed")
 local RevealEv = remotes:WaitForChild("Reveal")
 
 local state = { girls = {}, party = { "mica" } }
-local shoulder = nil
 local playerGui = player:WaitForChild("PlayerGui")
 
 -- Forward declarations: makeFilter and the edge cards are built above these two, so the calls
@@ -49,6 +53,9 @@ local refreshAllNow
 local drawPageNow
 local detail
 local openDetail
+local scrollTopForFilter
+local clampCollectionScroll
+local pendingPageRefresh = false
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "GirlCards"
@@ -132,12 +139,6 @@ local function girlById(id)
 	return nil
 end
 
-
-local function refreshCompanion()
-	-- Pass 60: the companion is GirlCompanions now: her card trailing at the right shoulder.
-	-- This module keeps the collection, the edge stack and the reveal.
-	return
-end
 
 -- ---------------------------------------------------------------- the party edge
 local edge = Instance.new("Frame")
@@ -513,9 +514,6 @@ local function drawEdge()
 		table.insert(edgeCards, slot)
 	end
 end
-		table.insert(edgeCards, slot)
-	end
-end
 
 -- ---------------------------------------------------------------- the collection page
 -- Grouped by rarity, top tier first, with a family filter and a count per tier. Phone first.
@@ -653,7 +651,7 @@ pageClose.Activated:Connect(function()
 		detail.Visible = false
 	end
 end)
-local pageClosePad = addClosePad(page, pageClose, 33, function()
+addClosePad(page, pageClose, 33, function()
 	closePage()
 	detailGirlId = nil
 	if detail then
@@ -728,6 +726,7 @@ local function makeTier(name, label)
 	mark.Parent = tierButton
 	tierButton.Activated:Connect(function()
 		tierFilter = name
+		scrollTopForFilter()
 		for fname, fb in pairs(tierButtons) do
 			local stroke = fb:FindFirstChildOfClass("UIStroke")
 			if stroke then
@@ -781,6 +780,10 @@ local function makeFilter(name, label)
 				familyTotal += 1
 			end
 		end
+		local knownFamilyTotal = type(Roster.familyCounts) == "table" and Roster.familyCounts[name] or nil
+		if type(knownFamilyTotal) == "number" and knownFamilyTotal == knownFamilyTotal and knownFamilyTotal >= 0 then
+			familyTotal = knownFamilyTotal
+		end
 		label = string.format("%s %d", label, familyTotal)
 	end
 	local b = Instance.new("TextButton")
@@ -819,6 +822,7 @@ local function makeFilter(name, label)
 	mark.Parent = b
 	b.Activated:Connect(function()
 		familyFilter = name
+		scrollTopForFilter()
 		for fname, fb in pairs(filterButtons) do
 			local stroke = fb:FindFirstChildOfClass("UIStroke")
 			if stroke then
@@ -876,6 +880,25 @@ local scrollList = Instance.new("UIListLayout")
 scrollList.Padding = UDim.new(0, 12)
 scrollList.SortOrder = Enum.SortOrder.LayoutOrder
 scrollList.Parent = scroll
+
+-- Pass 58: filter chips jump back to the top and every redraw clamps the scroll to the new content.
+scrollTopForFilter = function()
+	if scroll then
+		scroll.CanvasPosition = Vector2.zero
+	end
+end
+clampCollectionScroll = function()
+	if not scroll then
+		return
+	end
+	local canvasH = (scroll.CanvasSize and scroll.CanvasSize.Y and scroll.CanvasSize.Y.Offset) or 0
+	local viewH = (scroll.AbsoluteSize and scroll.AbsoluteSize.Y) or 0
+	local cur = scroll.CanvasPosition.Y
+	if cur ~= cur or cur == math.huge or cur == -math.huge then
+		cur = 0
+	end
+	scroll.CanvasPosition = Vector2.new(0, CardArt.scrollClamp(cur, canvasH, viewH))
+end
 
 local function layoutFilters()
 	local camera = workspace.CurrentCamera
@@ -1349,7 +1372,7 @@ detailClose.Activated:Connect(function()
 	detail.Visible = false
 	detailGirlId = nil
 end)
-local detailClosePad = addClosePad(detailPanel, detailClose, 40, function()
+addClosePad(detailPanel, detailClose, 40, function()
 	detail.Visible = false
 	detailGirlId = nil
 	drawPageNow()
@@ -1732,6 +1755,9 @@ bindDetailViewport()
 workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindDetailViewport)
 
 openDetail = function(target)
+	if cinema and cinema.Visible then
+		return false
+	end
 	local girl = nil
 	if type(target) == "table" then
 		girl = target
@@ -1835,6 +1861,39 @@ function drawPageNow()
 			byId[id] = nil
 		end
 	end
+	-- Pass 58: the page is the canonical 43-girl roster with state overlaid by id. Unknown,
+	-- duplicate or malformed state rows cannot add, drop or reorder a card, and the count is 43.
+	local canonical = {}
+	for _, row in ipairs(Roster.all) do
+		local g = byId[row.id]
+		local merged = table.clone(row)
+		if type(g) == "table" then
+			merged = table.clone(g)
+			merged.id = row.id
+			merged.name = row.name
+			merged.family = row.family
+			merged.rarity = row.rarity
+			merged.role = row.role
+			merged.ability = row.ability
+			merged.zoneName = row.zoneName
+			merged.rank = row.rank
+			merged.level = row.level
+			merged.line = row.line
+			merged.bondMax = row.bondMax or merged.bondMax
+			merged.met = g.met == true
+			merged.bond = tonumber(g.bond) or 0
+			merged.revealed = g.revealed == true
+			merged.seat = tonumber(g.seat) or 0
+		else
+			merged.met = false
+			merged.bond = 0
+			merged.revealed = false
+			merged.seat = 0
+		end
+		merged.mode = "card"
+		table.insert(canonical, merged)
+	end
+	girls = canonical
 	local metCount, total = 0, 0
 	for _, g in ipairs(girls) do
 		if g.met then
@@ -1856,6 +1915,8 @@ function drawPageNow()
 	end
 	countLabel.Text = CardArt.binderSummary(visibleMet, visibleTotal)
 	countLabel:SetAttribute("Complete", total > 0 and metCount == total and visibleTotal > 0 and visibleMet == visibleTotal)
+	countLabel:SetAttribute("RosterTotal", #Roster.all)
+	countLabel:SetAttribute("FoundCount", metCount)
 
 	local order = 0
 	for _, tier in ipairs(Roster.tiers) do
@@ -2350,6 +2411,7 @@ function drawPageNow()
 			end
 		end
 	end
+	clampCollectionScroll()
 end
 
 -- ---------------------------------------------------------------- the reveal cinematic
@@ -3029,8 +3091,19 @@ end
 placeRevealChip()
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeRevealChip)
 
+local PENDING_TTL = 8
 local pendingGirl = nil
+local pendingAfter = {}
+local pendingSince = nil
 local playReveal -- defined below, after the reveal UI
+
+local function pendingExpired()
+	return pendingGirl ~= nil and pendingSince ~= nil and os.clock() - pendingSince > PENDING_TTL
+end
+
+local function syncRevealChip()
+	revealChip.Visible = pendingGirl ~= nil and not cinema.Visible and not (page and page.Visible)
+end
 
 local function announceCard(girlId)
 	if type(girlId) ~= "string" and type(girlId) ~= "number" then
@@ -3040,7 +3113,21 @@ local function announceCard(girlId)
 	if type(girlId) == "number" and (girlId ~= girlId or girlId == math.huge or girlId == -math.huge) then
 		return
 	end
-	pendingGirl = girlId
+	if pendingExpired() then
+		pendingGirl = nil
+		pendingSince = nil
+	end
+	if pendingGirl == nil or pendingGirl == girlId then
+		pendingGirl = girlId
+		pendingSince = os.clock()
+	end
+	if pendingGirl ~= girlId then
+		if not table.find(pendingAfter, girlId) then
+			table.insert(pendingAfter, girlId)
+		end
+		syncRevealChip()
+		return
+	end
 	placeRevealChip()
 	-- pass 130: ASCII only. The middle dot rendered as two broken characters in the place (`-`).
 	local chipName = girl and type(girl.name) == "string" and girl.name or ""
@@ -3082,6 +3169,7 @@ local function announceCard(girlId)
 	end
 	revealChip.Size = UDim2.fromOffset(chipW, if chipViewW < 390 then 34 else 42)
 	revealChip.Visible = not cinema.Visible
+	syncRevealChip()
 	local printId = string.gsub(tostring(girlId), "%c+", " ")
 	if not string.find(printId, "%S") then
 		printId = "?"
@@ -3108,6 +3196,11 @@ local function endReveal()
 	playerGui:SetAttribute("HG_RevealCardOpen", false)
 	syncLayer()
 	revealChip.Visible = pendingGirl ~= nil
+	syncRevealChip()
+	if pendingPageRefresh then
+		pendingPageRefresh = false
+		refreshAllNow()
+	end
 end
 
 playReveal = function(girlId)
@@ -3116,7 +3209,10 @@ playReveal = function(girlId)
 	end
 	local girl = girlById(girlId)
 	if not girl then
-		return
+		return false
+	end
+	if cinema.Visible then
+		return false
 	end
 	cinemaToken += 1
 	local token = cinemaToken
@@ -3200,15 +3296,33 @@ playReveal = function(girlId)
 			end
 		end
 	end)
+	return true
 end
 
 revealChip.Activated:Connect(function()
 	revealChip.Visible = false
 	local id = pendingGirl
 	pendingGirl = nil
+	local started = false
 	if id then
-		playReveal(id)
+		started = playReveal(id)
+		if started == false then
+			pendingGirl = id
+		end
 	end
+	if started == true then
+		pendingSince = nil
+	end
+	if pendingGirl ~= nil and pendingExpired() then
+		print("[Cards] pending reveal timed out without girl data, skipped")
+		pendingGirl = nil
+		pendingSince = nil
+	end
+	if pendingGirl == nil and #pendingAfter > 0 then
+		local nextId = table.remove(pendingAfter, 1)
+		announceCard(nextId)
+	end
+	syncRevealChip()
 end)
 
 -- Tapping anywhere on the full-screen reveal dismisses it, and the tap never falls through to
@@ -3221,6 +3335,11 @@ end)
 
 -- ---------------------------------------------------------------- wiring
 function refreshAllNow()
+	if cinema and cinema.Visible then
+		pendingPageRefresh = true
+		return
+	end
+	pendingPageRefresh = false
 	local ok, fresh = pcall(function()
 		local fresh = StateFn:InvokeServer()
 		if type(fresh) == "table" then
@@ -3234,7 +3353,6 @@ function refreshAllNow()
 	if ok and type(fresh) == "table" then
 		state = fresh
 	end
-	refreshCompanion()
 	local edgeOk = pcall(drawEdge)
 	local pageOk = pcall(drawPageNow)
 	if detail and detail.Visible and detailGirlId ~= nil and (type(detailGirlId) == "string" or (type(detailGirlId) == "number" and detailGirlId == detailGirlId and detailGirlId ~= math.huge and detailGirlId ~= -math.huge)) then
@@ -3251,6 +3369,7 @@ end
 
 closePage = function()
 	page.Visible = false
+	syncRevealChip()
 	if detail then
 		detail.Visible = false
 	end
@@ -3268,6 +3387,9 @@ closePage = function()
 	syncLayer()
 end
 local function openPage()
+	if (cinema and cinema.Visible) or playerGui:GetAttribute("HG_RevealCardOpen") == true then
+		return false
+	end
 	if type(_G.HG_closePanels) == "function" then
 		pcall(_G.HG_closePanels)
 	end
@@ -3277,6 +3399,7 @@ local function openPage()
 	playerGui:SetAttribute("EdgeMenu", "CARDS")
 	page.Visible = true
 	syncLayer()
+	syncRevealChip()
 	layoutFilters()
 	drawPageNow()
 end
@@ -3373,7 +3496,6 @@ end)
 
 player.CharacterAdded:Connect(function()
 	task.wait(0.6)
-	shoulder = nil
 	refreshAllNow()
 end)
 
@@ -3391,17 +3513,8 @@ task.spawn(function()
 	if ok and type(fresh) == "table" then
 		state = fresh
 	end
-	refreshCompanion()
 	local edgeOk = pcall(drawEdge)
 	local pageOk = pcall(drawPageNow)
-	-- gentle bob on the shoulder card, so it floats and never sits still
-	local t0 = os.clock()
-	RunService.Heartbeat:Connect(function()
-		if shoulder and shoulder.Parent then
-			local t = os.clock() - t0
-			shoulder.StudsOffset = Vector3.new(2.2, 4.0 + math.sin(t * 1.8) * 0.09, 0)
-		end
-	end)
 	local girlCount = type(state.girls) == "table" and #state.girls or 0
 	local partyParts = {}
 	if type(state.party) == "table" then

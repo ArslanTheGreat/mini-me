@@ -11,8 +11,9 @@ class T(unittest.TestCase):
     def test_findground_offsets_flush_and_copies_kept(self) -> None:
         src = read(SERVER)
         g = read(GROUND_SRC)
-        step_top = fg_step_cf(g) + 1.4 / 2
-        lip_top = fg_lip_cf(g) + 1.0 / 2
+        base_lift = girl_plinth_cf(src)
+        step_top = fg_step_cf(g) + 1.4 / 2 + base_lift
+        lip_top = fg_lip_cf(g) + 1.0 / 2 + base_lift
         self.assertAlmostEqual(step_top, 0.0, places=3, msg='Find step top')
         self.assertAlmostEqual(lip_top, 0.0, places=3, msg='Find lip top')
         mirror(self, SERVER, MAP_SERVER)

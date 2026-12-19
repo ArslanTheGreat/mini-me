@@ -38,7 +38,7 @@ if not StateFn or not changedEvent then
 	return
 end
 
-local state = { girls = {}, party = { "miner" } }
+local state = { girls = {}, party = { "mica" } }
 local cardsOn = true
 -- pass 39: the redesigned face is wider and taller; the floating billboard grows to 4.0 studs wide
 -- and keeps the card's own shape
@@ -58,9 +58,10 @@ folder.Name = "GirlCompanions"
 folder.Parent = workspace
 
 -- floating cards live on their own parts, so they can trail and turn
-local cards = {} -- { part, gui, girlId, offset (CFrame), slot, sig }
+local cards = {} -- { part, gui, girlId, slot, sig }
 local smoothed = {} -- trail CFrame per card slot, cleared when cards rebuild
 local lastParty = ""
+local spawnToken = 0
 
 local function partyList()
 	return type(state.party) == "table" and state.party or {}
@@ -1039,7 +1040,11 @@ changedEvent.OnClientEvent:Connect(function(fresh)
 		if type(state.girls) ~= "table" then state.girls = {} end
 		if type(state.party) ~= "table" then state.party = {} end
 	end
-	redraw()
+	local redrawOk, redrawErr = pcall(redraw)
+	if not redrawOk then
+		print("[Companions] changed refresh skipped: " .. tostring(redrawErr))
+	end
+	applyCardVisibility()
 end)
 
 if revealEvent then
@@ -1058,13 +1063,21 @@ if revealEvent then
 end
 
 player.CharacterAdded:Connect(function()
+	spawnToken += 1
+	local token = spawnToken
+	table.clear(smoothed)
 	task.wait(0.6)
+	if token ~= spawnToken then
+		return
+	end
 	table.clear(smoothed)
 	refresh()
 	applyCardVisibility()
 end)
 
 player.CharacterRemoving:Connect(function()
+	spawnToken += 1
+	table.clear(smoothed)
 	hideAllCards()
 end)
 

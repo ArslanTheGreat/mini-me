@@ -34,7 +34,7 @@ class MapPass19Round11(unittest.TestCase):
             self.assertIn('if type(fresh) == "table" then', handler)
             self.assertNotIn("if fresh then", handler)
             self.assertIn("state = fresh", handler)
-            self.assertIn("redraw()", handler)
+            self.assertIn("local redrawOk, redrawErr = pcall(redraw)", handler)
 
     def test_party_list_and_key_guard_bad_entries(self) -> None:
         for source in (self.beta, self.map):

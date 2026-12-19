@@ -1,0 +1,9 @@
+{
+  "round": 5,
+  "title": "Pip seat inside the solid Forge_Mass",
+  "fault": "Pip's FOLK seat at (4176,812) is inside the solid Forge_Mass building.",
+  "fix": "Move Pip's seat to (4176,798), clear of Forge_Mass on the plaza side.",
+  "fix_commit": "355279f63",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

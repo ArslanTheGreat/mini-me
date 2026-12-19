@@ -29,7 +29,7 @@ class CardPass7Round08(unittest.TestCase):
             'end'
         )
         self.assertIn(clean, body)
-        block = body[body.index("local function girlById(id)"):body.index("\n\nlocal function refreshCompanion()")]
+        block = body[body.index("local function girlById(id)"):body.index("\n\n-- ---------------------------------------------------------------- the party edge")]
         self.assertNotIn("ipairs(state.girls)", block)
         self.assertEqual(block.count("type(state.girls) == \"table\""), 1)
         self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))

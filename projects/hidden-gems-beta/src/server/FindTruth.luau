@@ -12,6 +12,7 @@ local FIND_GROUND_SIZE = 2.8
 local FIND_GROUND_LIFT = 0.7
 local FIND_GROUND_HEIGHT = 1.4
 local FIND_CREST_LIFT = 2.4
+local FIND_LABEL_LIFT = 3.4
 local FIND_RADIUS = 14
 local FIND_LIGHT_RANGE = math.sqrt(FIND_RADIUS * FIND_RADIUS + FIND_CREST_LIFT * FIND_CREST_LIFT)
 local started = false
@@ -44,9 +45,6 @@ local function nearPart(pos, name)
 end
 
 local function report(label, mod)
-	if type(label) ~= "string" or type(mod) ~= "table" or type(mod.finds) ~= "function" then
-		return 0
-	end
 	local finds = mod.finds()
 	local rows = { string.format("[Find] %s: %d girls", label, #finds) }
 	local wrong = 0
@@ -55,6 +53,7 @@ local function report(label, mod)
 		local which = "check"
 		if not part then
 			which = "part missing"
+			wrong += 1
 		elseif d > 4 then
 			which = "part is wrong"
 			wrong += 1
@@ -74,7 +73,7 @@ function Truth.start()
 		return
 	end
 	local mod = cardsModule()
-	if not mod or not mod.finds then
+	if type(mod) ~= "table" or type(mod.finds) ~= "function" then
 		print("[Find] GirlCards has no finds() to read")
 		return
 	end
@@ -148,7 +147,7 @@ function Truth.start()
 		local billboard = Instance.new("BillboardGui")
 		billboard.Name = "Find label"
 		billboard.Size = UDim2.fromScale(5, 1.4)
-		billboard.StudsOffset = Vector3.new(0, 3.4, 0)
+		billboard.StudsOffset = Vector3.new(0, FIND_LABEL_LIFT, 0)
 		billboard.MaxDistance = 60
 		billboard.LightInfluence = 0
 		billboard.Adornee = gem
