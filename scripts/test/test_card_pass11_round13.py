@@ -23,6 +23,9 @@ class CardPass11Round13(unittest.TestCase):
         clean = (
             '\tlocal id = type(girl) == "table" and girl.id or nil\n'
             '\tlocal idOk = type(id) == "string" or (type(id) == "number" and id == id and id ~= math.huge and id ~= -math.huge)\n'
+            '\tif type(id) == "string" and (string.match(id, "%S") == nil or string.find(id, "%c")) then\n'
+            '\t\tidOk = false\n'
+            '\tend\n'
             '\tif type(girl) ~= "table" or id == nil or not idOk then'
         )
         self.assertIn(clean, body)

@@ -5,7 +5,7 @@ No save, no publish. BETA stayed saved v828 and published v681. Play left runnin
 
 ## 1. Origin merge and Edit push
 
-Origin moved while this job ran. First merge: origin `fa22cd3de` (pickaxe feel pass 72) merged keeping both sides in `dea58ff59`. Then origin moved to `b4a3d7399` (pickaxe feel pass 73 `97cfa79fd`, card redesign pass 41 `773ef9bff`, NPC pass 40-42). Merged keeping both sides, no conflicts. Count mirror 8578 (2 OK).
+Origin moved while this job ran. First merge: origin `fa22cd3de` (pickaxe feel pass 72) merged keeping both sides in `dea58ff59`. Then origin moved to `b4a3d7399` (pickaxe feel pass 73 `97cfa79fd`, card redesign pass 41 `773ef9bff`, NPC pass 40-42). Merged keeping both sides, no conflicts. Count mirror 8599 (2 OK) after the final origin merge to `1617c0d9d`.
 
 Pass 72 files were first pushed byte-exact (PickaxeCarry 133353 B sha `5efd1ae9119683b9`, PickaxeJuice 39277 B sha `0827f1931e6c03da`, PickaxeJuiceClient 169018 B sha `3a0a843e811c6192`). Origin pass 73 then replaced them. Final Edit now holds the current main versions, read back byte-exact (`eq=true`):
 
@@ -14,17 +14,17 @@ Pass 72 files were first pushed byte-exact (PickaxeCarry 133353 B sha `5efd1ae91
 | PickaxeCarry | ModuleScript | 136303 | `b7a4fa5d1a70726a` |
 | PickaxeJuice | ModuleScript | 39568 | `d34d7320e75d8836` |
 | PickaxeJuiceClient | LocalScript | 171275 | `1568efea2e525129` |
-| CardArt | ModuleScript | 130345 | `54f719d02435fbd6` |
-| GirlCardsClient | LocalScript | 125795 | `12bd26489398af46` |
-| GirlCompanions | LocalScript | 32388 | `f6ea1a8f77868e47` |
-| GirlCards (server) | ModuleScript | 17427 | `9641edd5a68877da` |
+| CardArt | ModuleScript | 130415 | `937e111a32c34299` |
+| GirlCardsClient | LocalScript | 127082 | `5dd579c53e87fbb0` |
+| GirlCompanions | LocalScript | 33082 | `3a9012c236006fdc` |
+| GirlCards (server) | ModuleScript | 18702 | `3c7c13ff404a2deb` |
 | DeepWell | ModuleScript | 49520 | `16d9fbf410b98cb4` |
 | NpcTalk | ModuleScript | 41648 | `c049c9fbc658608f` |
 | People | ModuleScript | 52812 | `105af5ab7a883a83` |
 | TownFolk | ModuleScript | 32348 | `d84eda7463adbdfe` |
 | TalkBox | ModuleScript | 29237 | `e2c739abaeda9f6a` |
 
-Already matched main and left alone: RusticLook 43774 B, ToyPalette 7634 B. Earlier card files CardArt 128655, GirlCardsClient 125518, GirlCompanions 32103, GirlCards 17301 matched pass 72 main, then were refreshed to the pass 41 versions above.
+Already matched main and left alone: RusticLook 43774 B, ToyPalette 7634 B. Earlier card files CardArt 128655, GirlCardsClient 125518, GirlCompanions 32103, GirlCards 17301 matched pass 72 main, then were refreshed to the pass 41 versions above, then to the final card audit pass 41 versions after the last origin merge (`1617c0d9d`).
 
 Protected `Pickaxe.luau` stayed Edit 18367 B (not pushed). ToolMeshes stayed 5. Push was done with `deploy.luau(..., "Edit")` while Play stayed running; Play was not stopped for the push.
 

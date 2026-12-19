@@ -5074,3 +5074,23 @@ Card redesign pass 41 | 7 | Tests and proof: new test_card_redesign_2.py 13 test
 | npc pass 42 | 18 | Fault: DeepWell.buildPortal built the portal step part raw, so a failed part build could error the portal. Fix: DeepWell.buildPortal wraps the portal step part call inside pcall. | a1fa1931d | TEST ONLY |
 | npc pass 42 | 19 | Fault: DeepWell.buildPortal built each rune stone part raw, so a failed part build could error the portal runes. Fix: DeepWell.buildPortal wraps the rune part call inside pcall. | a1fa1931d | TEST ONLY |
 | npc pass 42 | 20 | Fault: DeepWell.buildPortal cleared the portal prompt handle raw after a failed build, so a failed clear could error the portal prompt setup. Fix: DeepWell.buildPortal wraps the portal prompt fallback clear inside pcall. | a1fa1931d | TEST ONLY |
+Card audit pass 41 | 1 | Offsets and 1-3 party cards: GirlCompanions adds MAX_CARDS 3 and offsetFor(index) finite/clamped fallback used in the trail loop; 1-3 card breathe model at 1280 x 720 and 1920 x 863 has no overlap and stays inside margins. TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 2 | Party key dedupe and cap: partyKey() dedupes repeated girl ids and caps parts at MAX_CARDS so bad party state cannot stack duplicate cards. TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 3 | Contiguous card slots: rebuildCards() counts built cards and uses #cards + 1 up to MAX_CARDS instead of raw party index, removing gaps and key holes. TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 4 | Truthy non-string EdgeMenu hides cards: overlayOpen() hides for boolean true and finite non-zero number as well as non-empty strings. TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 5 | Truthy reveal-card attribute hides cards: HG_RevealCardOpen 1 and "true" now hide floating cards as well as true. TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 6 | shown() accepts a visible GuiObject parent as well as an enabled ScreenGui; child visibility checks stay. TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 7 | Missing PlayerGui hides cards (overlayOpen returns true); reveal, cinema, Deep Well reveal, cardsOn true and B toggle rules stay. TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 8 | openDetail rejects blank and control-character string ids after type check. TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 9 | Invalid detail target branches clear stale detailCard and detailPage children before returning. TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 10 | closePage hides an open detail and clears detailGirlId before clearing the EdgeMenu attribute. TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 11 | Collection card tap wraps PartyFn:InvokeServer in pcall and restores previousState on error or bad reply; valid detail still opens. TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 12 | R party rotation wraps PartyFn:InvokeServer in pcall with previousState restore; edge tap path also guarded. TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 13 | detailScroll.ScrollingDirection set to Enum.ScrollingDirection.Y. TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 14 | layoutDetail clamps CanvasPosition Y into 0..maxScroll on resize. TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 15 | Refresh preserves scroll for the same visible girl and resets to top when a different girl opens. TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 16 | CardArt.HERO_STAT_W = 108 and statText measures against the 108 px hero stat row; old pins updated. TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 17 | Collection grid subtracts 6 px scroll padding from grid width: 320 = 2 x 142, 1024 = 5 x 194, 1280 = 7 x 173, 1920 = 8 x 220; rows fit content width. TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 18 | BETA GirlCards server synced with map copy; all four card-lane BETA/map pairs byte-identical (CardArt, GirlCardsClient, GirlCompanions, GirlCards). TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 19 | Cards.setParty rejects nil/non-Player player with false, "No player." before of(player). TEST ONLY. | 3bded38e0 | TEST ONLY |
+Card audit pass 41 | 20 | persist(player) validates player, returns false for bad player or missing Save, returns true after save; tests and proof: 21 tests failed first (22 failures) then 21 OK, card suite 958 OK (skipped 34), 65 proof files under captures/card-audit-pass41/, doc CARD-AUDIT-PASS41, count mirror 8599 on the merged tree with origin NPC pass 41/42 kept. TEST ONLY. | 3bded38e0 | TEST ONLY |

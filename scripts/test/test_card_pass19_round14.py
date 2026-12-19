@@ -10,7 +10,7 @@ TESTS = ROOT / 'scripts' / 'test'
 
 class T(unittest.TestCase):
     def test_detail_bad_row_cleanup(self) -> None:
-        check_pin(self, CLIENT, MAP_CLIENT, 'if detailTitle ~= nil then', '\tif type(row) ~= "table" then\n\t\tdetailGirlId = nil\n\t\tif detailTitle ~= nil then\n\t\t\tdetailTitle.Text = "CARD"\n\t\tend\n\t\tif detail then\n\t\t\tdetail.Visible = false\n\t\tend\n\t\treturn\n\tend', '\tlocal row = CardArt.byId[girl.id] or girl\n', '\tdetailGirlId = girl.id')
+        check_pin(self, CLIENT, MAP_CLIENT, 'if detailTitle ~= nil then', '\tif type(row) ~= "table" then\n\t\tdetailGirlId = nil\n\t\tif detailTitle ~= nil then\n\t\t\tdetailTitle.Text = "CARD"\n\t\tend\n\t\tif detail then\n\t\t\tdetail.Visible = false\n\t\tend\n\t\tif detailCard then detailCard:ClearAllChildren() end\n\t\tif detailPage then detailPage:ClearAllChildren() end\n\t\treturn\n\tend', '\tlocal row = CardArt.byId[girl.id] or girl\n', '\tdetailGirlId = girl.id')
 
 
 if __name__ == "__main__":

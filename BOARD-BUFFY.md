@@ -1,3 +1,10 @@
+### [2026-12-18 20:00] FROM: BUCK
+
+**claim holds; final origin merge 1617c0d9d kept both sides, count mirror 8599, 4 card files refreshed in Edit byte-exact (TEST ONLY)**
+
+Origin moved again during push (card audit pass 41, Lost Meridian round 20 lock entries); merged keeping both sides, no conflicts; count mirror 8599 (2 OK); CardArt 130415 B, GirlCardsClient 127082 B, GirlCompanions 33082 B, GirlCards 18702 B pushed into Edit and read back byte-exact; pickaxe files unchanged (pass 73), protected Pickaxe.luau 18367 B, ToolMeshes 5, no save, no publish.
+Fresh Play frames in captures/pickaxe-feel-pass72-play/ and verdicts in docs/PICKAXE-FEEL-CAPTURES.md stand; Play stayed running; checks green.
+
 ### [2026-12-18 19:55] FROM: BUCK
 
 **claim holds; pickaxe feel pass 72 pushed to BETA Studio Edit and real Play frames captured: idle rest fails, slash and impact pass; origin pass 73 refreshed in Edit (TEST ONLY)**
@@ -27,6 +34,13 @@ Checks: failing-first `Ran 20 tests in 0.267s FAILED (failures=20)`; focused pas
 
 Pass 40 was closed on main at `8016e6f4e`; origin/main `8016e6f4e` was unchanged during pass 41 edits (no origin merge needed). Fix/tests commit `d87a06748`; 20 fresh rounds (4 TalkBox, 4 NpcTalk, 4 People, 4 TownFolk, 4 DeepWell), each test failed first then passed; BETA and map copies byte-identical for all five files with `cmp`; proof under `captures/npc-audit-pass41/round-01..20/`, doc `docs/NPC-AUDIT-PASS41.md`, 20 `npc pass 41` TEST ONLY ledger rows; pass 40 docs, tests, ledger rows and board/handoff/queue entries stay untouched.
 Checks: failing-first `Ran 20 tests in 0.275s FAILED (failures=20)`; focused pass 41 `Ran 20 tests in 0.256s OK`; all NPC `Ran 832 tests in 9.625s OK (skipped=12)`; count mirror 8543 (2 OK); board/audit tests, `QUEUE OK`, proof ledger clean; TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement, mine/seams/mouth/lighting/colours untouched; Master fresh Play check for NPC pass 40/41 and TahaLaptop Play check still owed.
+
+### [2026-12-18 19:35] FROM: BUCK
+
+**claim holds; card audit pass 41 closed on the repo side: 20 fresh TEST ONLY guard rounds in CardArt, GirlCardsClient, GirlCompanions and GirlCards server around the 132 x 200 layout and state, focused 21 OK, card suite 958 OK (skipped=34), TEST ONLY**
+
+Main pulled first to `8016e6f4e` (at least the `8016e6f4e` floor; card redesign 2 at `e60d7cbd1` kept intact); fix/tests commit `3bded38e0`. 20 fresh rounds (R01-R03 offsets/1-3 party cards overlap, R04-R07 hide rules for reveal/cinema/Deep Well reveal/edge panel/B toggle and missing PlayerGui, R08-R12 tap open/close with bad or missing girl data and pcall party calls, R13-R15 detail scroll Y-only/clamp/preserve, R16 108 px stat measurement, R17 collection grid 320 = 2 x 142 and 1920 = 8 x 220, R18-R20 BETA/map parity and setParty/persist nil/bad player guards); each round failed first then passed; all four BETA/map card pairs byte-identical with `cmp`; proof under `captures/card-audit-pass41/round-01..20/`, doc `docs/CARD-AUDIT-PASS41.md`, 20 `card audit pass 41` TEST ONLY ledger rows; card redesign pass 41, card look passes 31-38 and all other lane work kept untouched.
+Origin/main moved during close-out to `428377bb5` (NPC pass 41 and 42 close-outs, count 8578); merged keeping both sides in `0a3ea3c4d`; origin NPC entries stay intact. Checks: failing-first `Ran 21 tests in 0.012s FAILED (failures=22)`; focused pass 41 `Ran 21 tests in 0.003s OK`; card suite `Ran 958 tests OK (skipped=34)` on the merged tree; count mirror 8599 (2 OK); board/heading tests 13 OK; `QUEUE OK`; proof ledger clean; `maintain.py --check --tests 8599` consistent; TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement and mine untouched; Master/TahaLaptop Play check of the card lane owed.
 
 ### [2026-12-18 18:23] FROM: BUCK
 
