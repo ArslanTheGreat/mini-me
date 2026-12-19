@@ -11,11 +11,11 @@ Origin was pulled first (`fb01138ae`, card redesign pass 39), then origin moved 
 | CardArt | `ReplicatedStorage.Shared.CardArt` | 128655 | `3492e7081c83a390` | `a7c73556aa5f8509` | MATCH |
 | GirlCardsClient | `StarterPlayer.StarterPlayerScripts.BetaClient.GirlCardsClient` | 125518 | `e29e2ce04637e75f` | `0ea6a6522176c3dc` | MATCH |
 | GirlCompanions | `StarterPlayer.StarterPlayerScripts.BetaClient.GirlCompanions` | 32103 | `e1df7b02c66370b0` | `c460a59d9560b39f` | MATCH |
-| PickaxeJuice | `ReplicatedStorage.Shared.PickaxeJuice` | 37990 | `f8d9131d787d9730` | `8a9ac3aaf8d74723` | MATCH |
-| PickaxeJuiceClient | `StarterPlayer.StarterPlayerScripts.BetaClient.PickaxeJuiceClient` | 158953 | `23eaca8dcf498cd8` | `728ca205ea68c466` | MATCH |
+| PickaxeJuice | `ReplicatedStorage.Shared.PickaxeJuice` | 38416 | `cbac77084963190f` | `4105853afccab3cc` | MATCH |
+| PickaxeJuiceClient | `StarterPlayer.StarterPlayerScripts.BetaClient.PickaxeJuiceClient` | 162263 | `e8c42b69069c182d` | `c03676ba5a572f56` | MATCH |
 | DeepWell | `ServerScriptService.BetaServer.DeepWell` | 47466 | `6c959cf2791e9bed` | `79779cc7260b4c0b` | MATCH |
 
-- First push: CardArt 128655, GirlCardsClient 125518, GirlCompanions 31766 (`c52dbc776bfa55be`). Origin then moved: GirlCompanions refreshed to 32298 (`LEAD_SCALE = 0.65`), PickaxeJuice 37547, PickaxeJuiceClient 155520, DeepWell 47466. Origin then moved again (pass 40): GirlCompanions refreshed to 32103 (full 4.0 card, lead offset `(8.8, 0.4, 5.4)`), PickaxeJuice 37990, PickaxeJuiceClient 158953. The frames below are from the final 32103 / 37990 / 158953 state.
+- First push: CardArt 128655, GirlCardsClient 125518, GirlCompanions 31766 (`c52dbc776bfa55be`). Origin then moved: GirlCompanions refreshed to 32298 (`LEAD_SCALE = 0.65`), PickaxeJuice 37547, PickaxeJuiceClient 155520, DeepWell 47466. Origin then moved again (pass 40): GirlCompanions refreshed to 32103 (full 4.0 card, lead offset `(8.8, 0.4, 5.4)`), PickaxeJuice 37990, PickaxeJuiceClient 158953. Origin then moved once more (pickaxe feel pass 70): PickaxeJuice refreshed to 38416 and PickaxeJuiceClient to 162263; card files unchanged. The frames below are from the final 32103 / 38416 / 162263 state.
 - Already matched main, not changed: PickaxeCarry 131702, NpcTalk 39631, People 50938, TownFolk 30604, TalkBox 27313, Guidance 39340.
 - Protected `Pickaxe.luau` stays Edit 18367 B (not pushed). ToolMeshes still 5 (`starter, steel, titanium, obsidian, void`).
 

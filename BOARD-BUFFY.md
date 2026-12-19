@@ -1,3 +1,10 @@
+### [2026-12-18 18:08] FROM: BUCK
+
+**claim holds; final origin pass 70 refresh: PickaxeJuice and PickaxeJuiceClient pushed into BETA Studio Edit byte-exact**
+
+Origin moved once more during push loop (pickaxe feel pass 70); merged keeping both sides; count mirror synced to 8440 (2 OK); refreshed in Edit (place 102583151469622) and read back byte-exact: PickaxeJuice 38416 B sha cbac77084963190f, PickaxeJuiceClient 162263 B sha e8c42b69069c182d; GirlCompanions 32103 B, CardArt 128655 B, GirlCardsClient 125518 B, DeepWell 47466 B unchanged and matching main; PickaxeCarry, NpcTalk, People, TownFolk, TalkBox, Guidance matched main; protected Pickaxe.luau left untouched (Edit 18367 B, not pushed); ToolMeshes still 5; no save, no publish; BETA saved v828, published v681; TEST ONLY.
+Card files unchanged so fresh Play frames in captures/card-redesign-play/ and verdicts in docs/CARD-REDESIGN-CAPTURES.md stand (full 4.0 lead card at offset 8.8,0.4,5.4 clears board, Lost Meridian sign/portal and HUD; portrait top of head cropped; closer look shows backing layers; collection card tap errors in server GirlCards line 205 persist nil, outside push list; 320 x 400 viewport not captured, bridge has no viewport setter); Play left running, card visible, collection and talk box closed; board/queue/push/map-audit/ledger tests pass, queue_check QUEUE OK, proof_ledger --check clean; mine, SAVE-LOCK, Boofy read-only files and movement untouched; Master fresh Play check owed.
+
 ### [2026-12-18 18:06] FROM: BUCK
 
 **claim holds; origin pass 40 refreshed: full 4.0 lead card at new offset pushed into BETA Studio Edit, fresh Play frames recaptured**

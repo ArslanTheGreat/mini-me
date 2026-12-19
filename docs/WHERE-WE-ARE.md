@@ -4,6 +4,13 @@
 - **Checks:** failing first `Ran 20 tests in 0.210s FAILED (failures=20)`; focused pass 39 `Ran 20 tests in 0.217s OK`; all NPC `Ran 792 tests in 9.652s OK (skipped=12)`; count mirror 8460 (2 OK); `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`; 20 `npc pass 39` TEST ONLY ledger rows; proof `captures/npc-audit-pass39/round-01..20/`.
 - **Owed / next:** TahaLaptop Studio Play check for pass 27, pass 28, origin pass 38 and five play-fault checks; outfit colour decision stays with owner; no NPC pass 40 started; TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy read-only files, protected `Pickaxe.luau`, movement and mine untouched.
 
+## Update 2026-12-18 18:08 CST (Friday) (BUCK) - final origin pass 70 refresh: PickaxeJuice and PickaxeJuiceClient pushed into BETA Studio Edit byte-exact (TEST ONLY)
+
+- Origin moved once more during the push loop (pickaxe feel pass 70); merged keeping both sides; count mirror synced to 8440 (2 OK).
+- **Refreshed in Edit (place 102583151469622), read back byte-exact:** PickaxeJuice 38416 B sha cbac77084963190f, PickaxeJuiceClient 162263 B sha e8c42b69069c182d (pickaxe feel pass 70); GirlCompanions 32103 B, CardArt 128655 B, GirlCardsClient 125518 B, DeepWell 47466 B unchanged. CardArt 128655 B, GirlCardsClient 125518 B, GirlCompanions 32103 B, DeepWell 47466 B already matched main.
+- **Fresh Play frames unchanged:** card files did not change since the recapture; frames in `captures/card-redesign-play/` and verdicts in `docs/CARD-REDESIGN-CAPTURES.md` stand. Play left running, card visible, collection and talk box closed.
+- **Left alone:** protected `Pickaxe.luau` stays Edit 18367 B (not pushed); ToolMeshes still 5; no save, no publish; BETA saved v828, published v681; mine, seams, mine lighting, mine mouth and seam colours untouched; Boofy's 13 read-only files, `SAVE-LOCK.md`, movement source untouched. Checks: count mirror 8440 (2 OK), board/queue tests pass, `QUEUE OK`, proof ledger clean.
+
 ## Update 2026-12-18 18:06 CST (Friday) (BUCK) - origin pass 40 refreshed: full 4.0 lead card at new offset pushed into BETA Studio Edit, fresh Play frames recaptured (TEST ONLY)
 
 - Origin moved again during the push loop (pass 40: full-size lead card clears board and portal by offset); merged keeping both sides; count mirror synced to 8425 (2 OK).
