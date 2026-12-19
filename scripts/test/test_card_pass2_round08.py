@@ -27,7 +27,7 @@ class CardPass2Round08(unittest.TestCase):
         self.assertIn('local bondFill = frame(bondTrack, "Bond fill", UDim2.fromScale(0, 0), UDim2.fromScale(math.clamp(rawBond, 0, 1), 1), rank.colour)',
                       page)
         self.assertIn("bondFill.ZIndex = 3", page)
-        self.assertIn('local bondLine = text(page, "Bond line", { x = 0.09, y = 0.888, w = 0.82, h = 0.045 }, Enum.Font.BuilderSansBold, PAPER,',
+        self.assertIn('local bondLine = text(page, "Bond line", { x = 0.09, y = 0.883, w = 0.82, h = 0.051 }, Enum.Font.BuilderSansBold, PAPER,',
                       page)
         self.assertIn('string.format("LV %d - BOND %d%%", level, bondPercent))', page)
         self.assertIn("bondLine.TextXAlignment = Enum.TextXAlignment.Left", page)

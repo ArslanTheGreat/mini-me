@@ -1,0 +1,7 @@
+{
+  "round": 12,
+  "test": "scripts/test/test_card_pass49_round12.py",
+  "title": "Pass 49 round 12: the ability sentence stays at 14 px and wraps in its box at 320 px.",
+  "fail_first_base": "cd4138b71",
+  "result": "fixed; test passes"
+}

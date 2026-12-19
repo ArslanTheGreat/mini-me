@@ -46,7 +46,7 @@ class CardPass12Round20(unittest.TestCase):
                          "card UI keeps neutral stone, no gold accent")
         all_body = art_body + cards_body + comp_body
         for token in ('tag.TextStrokeColor3', 'where.TextStrokeColor3',
-                      'heritageLine.TextColor3 = tint(trimOf(g), PAGE_INK, 0.55)',
+                      'heritageLine.TextColor3 = tint(trimOf(g), PAGE_INK, 0.72)',
                       'sentence.TextScaled = false', 'heading.TextScaled = false',
                       'bondLine.TextScaled = false', 'heritageRule.BackgroundTransparency = 0.5',
                       '"Page bevel"', '"Detail bevel"', '"Detail mount top"', '"Detail mount base"',

@@ -1,0 +1,7 @@
+{
+  "round": 20,
+  "test": "scripts/test/test_card_pass49_round20.py",
+  "title": "Pass 49 round 20: card style guard, mirror copies and one TextScaled stay intact.",
+  "fail_first_base": "cd4138b71",
+  "result": "fixed; test passes"
+}

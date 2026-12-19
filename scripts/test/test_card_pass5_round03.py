@@ -17,11 +17,10 @@ def src() -> str:
 class CardPass5Round03(unittest.TestCase):
     def test_double_letter_rank_size(self) -> None:
         body = src()
-        clean = "\tif #rank.rank > 1 then\n\t\trankBadge.TextSize = 10\n\tend"
-        self.assertIn(clean, body)
-        self.assertLess(body.index("rankBadge.ZIndex = 5"), body.index(clean))
-        self.assertLess(body.index(clean), body.index('local badgeEdge = Instance.new("UIStroke")'))
-        self.assertEqual(body.count("rankBadge.TextSize"), 1)
+        self.assertNotIn("rankBadge.TextSize = 10", body)
+        self.assertNotIn("#rank.rank > 1", body)
+        self.assertLess(body.index("rankBadge.ZIndex = 5"), body.index('local badgeEdge = Instance.new("UIStroke")'))
+        self.assertEqual(body.count("rankBadge.TextSize"), 0)
         self.assertEqual(ART.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
 
 

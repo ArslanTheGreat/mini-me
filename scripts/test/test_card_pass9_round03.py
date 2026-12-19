@@ -23,7 +23,7 @@ class CardPass9Round03(unittest.TestCase):
         )
         self.assertIn(clean, body)
         self.assertLess(body.index("badgeTop.ZIndex = 6"), body.index(clean))
-        self.assertLess(body.index(clean), body.index("\tif #rank.rank > 1 then"))
+        self.assertLess(body.index(clean), body.index('local badgeEdge = Instance.new("UIStroke")'))
         self.assertEqual(body.count('"Badge foot"'), 1)
         self.assertEqual(ART.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
 

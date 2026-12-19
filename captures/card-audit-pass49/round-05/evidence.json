@@ -1,0 +1,7 @@
+{
+  "round": 5,
+  "test": "scripts/test/test_card_pass49_round05.py",
+  "title": "Pass 49 round 05: the face stat line uses 14 px and the compact form for 3-digit level and 100% bond.",
+  "fail_first_base": "cd4138b71",
+  "result": "fixed; test passes"
+}

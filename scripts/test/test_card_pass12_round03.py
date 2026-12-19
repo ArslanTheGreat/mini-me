@@ -12,7 +12,7 @@ MAP_ART = ROOT / "projects" / "hidden-gems" / "Shared" / "CardArt.luau"
 class CardPass12Round03(unittest.TestCase):
     def test_heritage_contrast(self) -> None:
         body = ART.read_text(encoding="utf-8")
-        clean = '\t\theritageLine.TextColor3 = tint(trimOf(g), PAGE_INK, 0.55)\n'
+        clean = '\t\theritageLine.TextColor3 = tint(trimOf(g), PAGE_INK, 0.72)\n'
         self.assertIn(clean, body)
         self.assertLess(body.index('heritageLine.TextTransparency = 0.25'), body.index(clean))
         self.assertLess(body.index(clean), body.index('heritageLine.ZIndex = 5'))

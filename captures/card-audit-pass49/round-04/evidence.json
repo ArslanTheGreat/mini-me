@@ -1,0 +1,7 @@
+{
+  "round": 4,
+  "test": "scripts/test/test_card_pass49_round04.py",
+  "title": "Pass 49 round 04: the rarity row fits the widest tier word at 14 px and never shrinks below it.",
+  "fail_first_base": "cd4138b71",
+  "result": "fixed; test passes"
+}

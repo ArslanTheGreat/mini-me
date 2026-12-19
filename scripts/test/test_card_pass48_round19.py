@@ -15,7 +15,7 @@ class T(unittest.TestCase):
             end = src.index(f"CardArt.{name} = {name}")
             block = src[start:end]
             self.assertIn("faceSafeField", block, name)
-            self.assertIn("cutFaceChars", block, name)
+            self.assertIn("fitFaceText", block, name)
         safe = src[src.index("local function faceSafeField(value, fallback)"):src.index("CardArt.faceSafeField = faceSafeField")]
         self.assertIn('string.gsub(value, "%c+", " ")', safe)
         self.assertNotIn('string.gsub(clean, "%s+", " ")', safe)
