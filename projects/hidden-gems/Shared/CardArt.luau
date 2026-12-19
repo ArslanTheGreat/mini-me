@@ -232,11 +232,11 @@ local PAGE_INK = Color3.fromRGB(246, 240, 230)
 
 -- Rank per rarity: the band colour and the shape token that carries the rank when colour cannot.
 local RANK = {
-	Rough = { rank = "C", colour = Color3.fromRGB(206, 212, 214), token = "square" },
-	Polished = { rank = "B", colour = Color3.fromRGB(138, 206, 120), token = "circle" },
-	Lustrous = { rank = "A", colour = Color3.fromRGB(78, 224, 230), token = "triangle" },
-	Radiant = { rank = "S", colour = Color3.fromRGB(176, 132, 242), token = "diamond" },
-	Prism = { rank = "SS", colour = Color3.fromRGB(255, 255, 255), token = "ring" },
+	Rough = { rank = "D", colour = Color3.fromRGB(206, 212, 214), token = "square" },
+	Polished = { rank = "C", colour = Color3.fromRGB(138, 206, 120), token = "circle" },
+	Lustrous = { rank = "B", colour = Color3.fromRGB(78, 224, 230), token = "triangle" },
+	Radiant = { rank = "A", colour = Color3.fromRGB(176, 132, 242), token = "diamond" },
+	Prism = { rank = "S", colour = Color3.fromRGB(255, 255, 255), token = "ring" },
 }
 
 CardArt.RANK = RANK
@@ -693,38 +693,40 @@ local function faceSafeField(value, fallback): string
 end
 CardArt.faceSafeField = faceSafeField
 
+-- pass 48: cut labels by UTF-8 character, never in the middle of an accented letter.
+local function cutFaceChars(value, limit): string
+	local count = utf8.len(value)
+	if not count or count <= limit then
+		return value
+	end
+	local stop = utf8.offset(value, limit + 1)
+	if not stop or stop <= 1 then
+		return value
+	end
+	return string.sub(value, 1, stop - 1)
+end
+CardArt.cutFaceChars = cutFaceChars
+
 local function faceAbilityLabel(value): string
 	local clean = faceSafeField(value, "Ability")
 	local colon = string.find(clean, ":")
 	if colon then
 		local head = faceSafeField(string.sub(clean, 1, colon - 1), "Ability")
-		if #head > 18 then
-			head = string.sub(head, 1, 18)
-		end
-		return head
+		return cutFaceChars(head, 18)
 	end
-	if #clean > 18 then
-		return string.sub(clean, 1, 18)
-	end
-	return clean
+	return cutFaceChars(clean, 18)
 end
 CardArt.faceAbilityLabel = faceAbilityLabel
 
 local function faceNameText(value): string
 	local clean = faceSafeField(value, "?")
-	if #clean > 20 then
-		clean = string.sub(clean, 1, 20)
-	end
-	return clean
+	return cutFaceChars(clean, 20)
 end
 CardArt.faceNameText = faceNameText
 
 local function faceRarityLabel(value): string
 	local clean = string.upper(faceSafeField(value, "ROUGH"))
-	if #clean > 12 then
-		clean = string.sub(clean, 1, 12)
-	end
-	return clean
+	return cutFaceChars(clean, 12)
 end
 CardArt.faceRarityLabel = faceRarityLabel
 
@@ -819,9 +821,10 @@ local function descriptionMetrics(text, pageW, pageH)
 	local boxW = w * 0.82
 	local boxH = h * 0.34
 	local size = CardArt.LINE_SIZE
+	local charCount = utf8.len(clean) or #clean
 	local function linesAt(fontSize)
 		local perLine = math.max(1, math.floor((boxW - 16) / (fontSize * 0.56)))
-		return math.max(1, math.ceil(#clean / perLine))
+		return math.max(1, math.ceil(charCount / perLine))
 	end
 	if linesAt(size) * size * 1.25 > boxH - 14 then
 		size = math.max(10, size - 1)
@@ -848,10 +851,7 @@ local function pageNameText(value): string
 	if clean == "?" then
 		return "Unknown girl"
 	end
-	if #clean > 26 then
-		clean = string.sub(clean, 1, 26)
-	end
-	return clean
+	return cutFaceChars(clean, 26)
 end
 CardArt.pageNameText = pageNameText
 

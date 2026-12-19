@@ -1,0 +1,14 @@
+FAIL FIRST on 2afe2ff9c: Pass 48 round 19: every roster string decorated with apostrophes, dashes, accents and double spaces stays whole in card helpers.
+
+======================================================================
+FAIL: test_text_safety_all_roster_strings (scripts.test.test_card_pass48_round19.T.test_text_safety_all_roster_strings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass48-base/scripts/test/test_card_pass48_round19.py", line 18, in test_text_safety_all_roster_strings
+    self.assertIn("cutFaceChars", block, name)
+AssertionError: 'cutFaceChars' not found in 'local function faceAbilityLabel(value): string\n\tlocal clean = faceSafeField(value, "Ability")\n\tlocal colon = string.find(clean, ":")\n\tif colon then\n\t\tlocal head = faceSafeField(string.sub(clean, 1, colon - 1), "Ability")\n\t\tif #head > 18 then\n\t\t\thead = string.sub(head, 1, 18)\n\t\tend\n\t\treturn head\n\tend\n\tif #clean > 18 then\n\t\treturn string.sub(clean, 1, 18)\n\tend\n\treturn clean\nend\n' : faceAbilityLabel
+
+======================================================================
+
+FOCUSED pass 48: Ran 20 tests in 0.011s
+OK

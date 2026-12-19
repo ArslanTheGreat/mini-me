@@ -1,0 +1,7 @@
+{
+  "round": 1,
+  "test": "scripts/test/test_card_pass48_round01.py",
+  "title": "Pass 48 round 01: the card RANK letters match Roster.rank for all five tiers.",
+  "fail_first_base": "2afe2ff9c",
+  "result": "fixed; test passes"
+}

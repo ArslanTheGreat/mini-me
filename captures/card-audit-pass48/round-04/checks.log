@@ -1,0 +1,18 @@
+FAIL FIRST on 2afe2ff9c: Pass 48 round 04: the detail page rank letter matches the girl's roster rank.
+
+======================================================================
+FAIL: test_page_rank_letter (scripts.test.test_card_pass48_round04.T.test_page_rank_letter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass48-base/scripts/test/test_card_pass48_round04.py", line 19, in test_page_rank_letter
+    self.assertEqual(card.get(row["rarity"]), roster[row["rarity"]], row["id"])
+AssertionError: 'SS' != 'S'
+- SS
+? -
++ S
+ : sable
+
+======================================================================
+
+FOCUSED pass 48: Ran 20 tests in 0.011s
+OK

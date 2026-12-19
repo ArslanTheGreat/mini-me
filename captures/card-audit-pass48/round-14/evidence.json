@@ -1,0 +1,7 @@
+{
+  "round": 14,
+  "test": "scripts/test/test_card_pass48_round14.py",
+  "title": "Pass 48 round 14: detail page name cuts by UTF-8 character and all 43 names stay whole.",
+  "fail_first_base": "2afe2ff9c",
+  "result": "fixed; test passes"
+}

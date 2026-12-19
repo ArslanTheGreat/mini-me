@@ -1,0 +1,7 @@
+{
+  "round": 3,
+  "test": "scripts/test/test_card_pass48_round03.py",
+  "title": "Pass 48 round 03: the card face Rank attribute matches the girl's roster rank.",
+  "fail_first_base": "2afe2ff9c",
+  "result": "fixed; test passes"
+}

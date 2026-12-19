@@ -1,0 +1,14 @@
+FAIL FIRST on 2afe2ff9c: Pass 48 round 13: face rarity label uppercases safely and cuts by UTF-8 character.
+
+======================================================================
+FAIL: test_face_rarity_utf8_safe (scripts.test.test_card_pass48_round13.T.test_face_rarity_utf8_safe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass48-base/scripts/test/test_card_pass48_round13.py", line 14, in test_face_rarity_utf8_safe
+    self.assertIn("cutFaceChars(clean, 12)", helper)
+AssertionError: 'cutFaceChars(clean, 12)' not found in 'local function faceRarityLabel(value): string\n\tlocal clean = string.upper(faceSafeField(value, "ROUGH"))\n\tif #clean > 12 then\n\t\tclean = string.sub(clean, 1, 12)\n\tend\n\treturn clean\nend\n'
+
+======================================================================
+
+FOCUSED pass 48: Ran 20 tests in 0.011s
+OK

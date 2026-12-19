@@ -1,0 +1,7 @@
+{
+  "round": 10,
+  "test": "scripts/test/test_card_pass48_round10.py",
+  "title": "Pass 48 round 10: the companion draw gets its fallback from CardArt.byId, the roster key table.",
+  "fail_first_base": "2afe2ff9c",
+  "result": "fixed; test passes"
+}
