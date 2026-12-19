@@ -11,3 +11,7 @@ All five edited files (`CuttingHouse`, `Claim`, `Clutter`, `TravelDoors`, `Great
 - Own-lane pins: `own-lane.log` (`Ran 180 tests in 0.028s`, ``, `OK`); stale pins refreshed in `test_map_pass43_round02` (ring now in `markCF`) and `test_map_pass44_round18` (mark now on `boardCF` at 0.095).
 - Map suite: `map-suite.log` (`Ran 1741 tests in 0.859s`, ``, `FAILED (failures=68, errors=1, skipped=825)`); 66 failures are prior outside-lane pins, 2 are the pass 49 map pins `test_map_pass19_round12` and `test_map_pass19_round13` broken by origin card pass 50 changing `GirlCompanions`, and 1 error `test_map_pass35_round9.test_guard` is pre-existing. No pass 41-50 or edited-module test failed.
 - Fix/tests commit `78ae71b29`; doc `docs/MAP-AUDIT-PASS50.md`; 20 `map pass 50` TEST ONLY ledger rows; proof rounds `round-01` to `round-20` each with `report.md`, `evidence.json` and `checks.log`.
+
+## Final origin merge
+
+Origin/main `45ed4fd0d` (pickaxe feel pass 86) was merged keeping both sides in `bd1a4f42f`; pass 50 fixes, tests, proofs, ledger rows and headings stay. Final count mirror 9369; after merge focused pass 50 `Ran 20 tests in 0.003s OK`, own-lane pins `Ran 180 tests in 0.024s OK`, map suite `Ran 1741 tests in 1.015s FAILED (failures=68, errors=1, skipped=825)`: 66 prior outside-lane failures plus the 2 pass 49 pins broken by origin card pass 50, and 1 pre-existing error; no pass 50 or edited-module failure. Proof ledger clean, `QUEUE OK`.
