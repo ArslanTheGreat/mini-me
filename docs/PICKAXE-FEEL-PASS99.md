@@ -61,3 +61,8 @@ Fix commit `d19f96a8b`. TEST ONLY, 0 Studio Play frames, no Studio writes, no sa
 2. Bad or older save with missing or unknown Tier: pickaxe uses wood look and sound with no error; carry reports wood once.
 3. Rejoin with a swing in flight: no leftover arc, no leftover lean, no delayed sound from the old session.
 4. Ready prints: `[Carry] feel pass 99 ready:` and `[Juice] feel pass 99 ready:`; no red errors. R6 only, C0 only, no Right Shoulder.Transform, no R15.
+
+
+## Final origin merge
+
+Merged fresh origin `17fee2765` (map audit pass 57 close record) keeping both sides in `71089b5c8`. Final merged test count mirror is 10129 (origin 10109 + pass 99 20); pass 99 20 tests OK, focused pickaxe 2301 tests 196 failures 55 errors skipped 227; proof ledger and queue checks clean. TEST ONLY, 0 Studio Play frames, no save, no publish.

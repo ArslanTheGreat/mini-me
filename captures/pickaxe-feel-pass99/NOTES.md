@@ -26,3 +26,8 @@ Not a real fault. On base `362f7a349`, `git show HEAD:projects/hidden-gems-beta/
 - Pass 95/96/97/98 set: `Ran 80 tests in 0.407s FAILED (failures=20)`; all 20 are pass 95 outside-lane PhysicalMining parity failures.
 - Movement broad set: `Ran 1395 tests in 56.536s FAILED (failures=80, skipped=148)` (outside-lane base pins).
 - Parser test skipped; no Luau parser binary installed.
+
+
+## Final origin merge
+
+Merged fresh origin `17fee2765` (map audit pass 57 close record) keeping both sides in `71089b5c8`. Final merged test count mirror is 10129 (origin 10109 + pass 99 20); pass 99 20 tests OK, focused pickaxe 2301 tests 196 failures 55 errors skipped 227; proof ledger and queue checks clean. TEST ONLY, 0 Studio Play frames, no save, no publish.
