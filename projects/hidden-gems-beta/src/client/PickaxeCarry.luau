@@ -85,6 +85,8 @@ PickaxeCarry.CARRY_C1_X = 1.265
 -- Pickaxe feel pass 76: guard the pass 75 blend code at its extremes and hand swing weight back smoothly when a swing is cancelled.
 PickaxeCarry.FEEL_PASS_76 = 76
 PickaxeCarry.SHOULDER_WAKE_SECONDS = 0.12
+-- Pickaxe feel pass 77: clear all carry attributes on detach, seed air on mid-jump attach, re-attach on spawn, and keep arc carry cancels clean.
+PickaxeCarry.FEEL_PASS_77 = 77
 PickaxeCarry.CARRY_BODY_SIDE_MIN = -0.06
 PickaxeCarry.CARRY_GAIT_SIDE_CAP = 0.10
 PickaxeCarry.CARRY_CAMERA_BACK_MAX = 0.08
@@ -300,6 +302,10 @@ local function clearAttributes(character, tool)
 			character:SetAttribute("HG_PickCarryTurnStart", nil)
 			character:SetAttribute("HG_PickCarryWalkStop", nil)
 			character:SetAttribute("HG_PickCarryRunStop", nil)
+			-- Pickaxe feel pass 77: the pass 74/75 carry flags must not stay stale after unequip or respawn.
+			character:SetAttribute("HG_PickCarryBlend", nil)
+			character:SetAttribute("HG_PickCarryHeadUp", nil)
+			character:SetAttribute("HG_PickCarryIdleRest", nil)
 
 		end)
 	end
@@ -319,7 +325,11 @@ function PickaxeCarry.isSwinging(character): boolean
 		return false
 	end
 	if character:GetAttribute("HG_SwingDone") == true then
-		return false
+		-- Pickaxe feel pass 77: a rapid click sets a fresh swing frame after the last finished swing; an active frame wins over a stale done flag.
+		local frameNow = character:GetAttribute("HG_SwingFrameNow")
+		if not (type(frameNow) == "number" and frameNow == frameNow and frameNow >= 0 and frameNow ~= math.huge and frameNow ~= -math.huge) then
+			return false
+		end
 	end
 	-- Pass 51 round 06: a non-string SWING_FRAME_ATTR must not reach GetAttribute.
 	if type(PickaxeCarry.SWING_FRAME_ATTR) ~= "string" then
@@ -3092,6 +3102,7 @@ function PickaxeCarry.step(dt)
 		-- Pickaxe feel pass 76: a cancelled swing (release click, stun, tool removed) hands weight straight back to the carry.
 		st.wasSwinging = false
 		st.weight = math.clamp(st.weight, 0, 1)
+		st.returnHold = 0
 	end
 	if not isFiniteNumber(st.weight) then
 		st.weight = 0
@@ -3405,7 +3416,21 @@ function PickaxeCarry.attach(tool, character)
 		lastWalkTarget = nil,
 		lastRunTarget = nil,
 		returnHold = 0,
+		wasSwinging = false,
+		shoulderWake = 0,
 	}
+	-- Pickaxe feel pass 77: a tool added mid-jump starts in the air pose instead of reading as grounded for one frame.
+	local startAir = 0
+	local startWasAir = false
+	pcall(function()
+		local rawState = tostring(hum:GetState())
+		if string.find(rawState, "Jumping", 1, true) or string.find(rawState, "Freefall", 1, true) then
+			startAir = 1
+			startWasAir = true
+		end
+	end)
+	st.air = startAir
+	st.wasAir = startWasAir
 	state = st
 	ensureBound()
 	if hum then
@@ -3441,6 +3466,10 @@ function PickaxeCarry.detach(tool, character)
 		end
 		return
 	end
+	-- Pickaxe feel pass 77: a tool removed or player respawned mid-swing clears the cancel flags before the state is dropped.
+	st.wasSwinging = false
+	st.shoulderWake = 0
+	st.returnHold = 0
 	restore(st)
 	if st.diedConn then
 		pcall(function()
@@ -3479,11 +3508,34 @@ function PickaxeCarry.reset()
 	end
 end
 
+local function attachInCharacter(character)
+	-- Pickaxe feel pass 77: attach a pickaxe that is already in hand on spawn or respawn, inside pcall.
+	if character == nil or typeof(character) ~= "Instance" then
+		return
+	end
+	local children = character:GetChildren()
+	for _, child in ipairs(children) do
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+			PickaxeCarry.attach(child, character)
+		end
+	end
+end
+
 player.CharacterRemoving:Connect(function()
 	PickaxeCarry.reset()
 end)
 player.CharacterAdded:Connect(function()
 	PickaxeCarry.reset()
+	-- Pickaxe feel pass 77: spawn or respawn with the tool already in hand re-attaches the shoulder carry.
+	local okSpawn = pcall(function()
+		local target = player.Character
+		if target and typeof(target) == "Instance" then
+			attachInCharacter(target)
+		end
+	end)
+	if not okSpawn then
+		warn("[Pick] carry attach on spawn failed")
+	end
 end)
 
 local ok, loadErr = pcall(function()
@@ -3491,11 +3543,8 @@ local ok, loadErr = pcall(function()
 	if not char then
 		return
 	end
-	for _, child in ipairs(char:GetChildren()) do
-		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
-			PickaxeCarry.attach(child, char)
-		end
-	end
+	-- Pickaxe feel pass 77: the first spawn shares the spawn attach path.
+	attachInCharacter(char)
 end)
 if not ok then
 	warn("[Pick] carry attach failed: " .. tostring(loadErr))
@@ -3510,6 +3559,7 @@ print("[Carry] feel pass 73 ready: idle rest clear side, lift and outward roll; 
 print("[Carry] feel pass 74 ready: idle rest matches the head-up hit pose in torso space, stray RightGrip cleared, shoulder and arm C0 stay locked on C0")
 print("[Carry] feel pass 75 ready: idle, walk, run, jump, land and windup blend head-up over the shoulder with capped state offsets, head clear of cheek, shoulder and torso, torso-space shoulder grip, smooth swing blend")
 print("[Carry] feel pass 76 ready: pass 75 blend guarded at state, axis, clearance and grip extremes, early swing cancel hands weight and shoulder wake back smoothly")
+print("[Carry] feel pass 77 ready: carry attributes clear on unequip and respawn, spawn re-attaches with the tool in hand, mid-jump attach starts in air, rapid click frame wins over stale done, cancel clears return hold")
 
 return PickaxeCarry
 
