@@ -1,3 +1,10 @@
+## Update 2026-12-19 01:08 CST (Saturday) (BUCK) - pickaxe feel pass 91 closed (TEST ONLY)
+
+- **Pass 91 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS91.md`: fix commit `129dd5a23`; byte-identical BETA/map `PickaxeCarry.luau` (sha256 `a050fbad9d7bf32e`) and `PickaxeJuiceClient.luau`. `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, server, movement, mine, Boofy's 13 read-only files, `MineLifeClient.luau` and `SAVE-LOCK.md` untouched.
+- **Faults fixed:** PHONE_LAYOUT fields all live (adds viewMin/viewMax); stale pass 82 phone comments corrected; dead state fields `impactSlot`, `slashFrame`, `impactFrame` removed; four dead old stage readers and second clamps removed; stale swingSlash comment fixed; pass 91 markers and ready prints added. Source was wrong; no doc constant disagreed.
+- **Checks:** failing first `Ran 20 tests in 0.283s FAILED (failures=20)`; after fix `Ran 20 tests in 0.278s OK`; focused pickaxe `Ran 2141 tests in 1.988s OK (skipped=227)`; movement `Ran 65 tests in 0.232s OK (skipped=1)`; count mirror 9569 before merge, 9569 final on merged tree; ledger, queue and heading checks clean; 20 TEST ONLY ledger rows; proof `captures/pickaxe-feel-pass91/`.
+- **Owed / flags:** phone and Studio Play check on TahaLaptop and the owner's phone (pass 91 checklist in `docs/PICKAXE-FEEL-PASS91.md`); open owner calls stay; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## Update 2026-12-19 00:53 CST (Saturday) (BUCK) - pickaxe feel pass 90 closed (TEST ONLY)
 
 - **Pass 90 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS90.md`: fix commit `5bca6000c`; byte-identical BETA/map `PickaxeCarry.luau` (sha256 `012e982426ac7f2b`) and `PickaxeJuiceClient.luau`. `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, server, movement, mine, Boofy's 13 read-only files, `MineLifeClient.luau` and `SAVE-LOCK.md` untouched.

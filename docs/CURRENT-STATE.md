@@ -1,3 +1,7 @@
+## 2026-12-19 01:08 CST (Saturday) - pickaxe feel pass 91 closed (TEST ONLY)
+
+- Pickaxe feel pass 91 fix `129dd5a23`: PHONE_LAYOUT now drives slash, flash, tint, bar and client phone limits; stale pass 82 comments fixed; dead state fields impactSlot, slashFrame, impactFrame removed; slash, sparks, impact frame and head point read stage once through swingStageNow; pass 91 markers and ready prints added. 20 fail-first then 20 OK; focused pickaxe 2141 OK (skipped=227); movement 65 OK (skipped=1); count mirror 9569; proof ledger clean; QUEUE OK. TEST ONLY, 0 Studio Play frames, no save, no publish; owed TahaLaptop and phone Studio Play check.
+
 ## 2026-12-19 00:53 CST (Saturday) - pickaxe feel pass 90 closed (TEST ONLY)
 
 - Pickaxe feel pass 90 fix `5bca6000c`: carry and juice read swing stage `HG_ImpactStage`, `HG_ComboStage`, `HG_SwingStage` clamped 1-3; seam stage stays `Stage`, `DamageStage`, `StageName` 0-3; carry writes only `HG_PickCarry*` and `HG_PickSwingReset`; `watchSeamStage` writes no attributes and disconnects on drop, respawn, rejoin and reset; pass 90 ready prints added. 20 fail-first then 20 OK; focused pickaxe 2121 OK (skipped=227); movement 65 OK (skipped=1); count mirror 9549 on merged tree (origin card audit pass 53 kept both sides); proof ledger clean; QUEUE OK. TEST ONLY, 0 Studio Play frames, no save, no publish; owed TahaLaptop and phone Studio Play check.

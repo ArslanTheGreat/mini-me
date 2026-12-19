@@ -1,3 +1,8 @@
+## 2026-12-19 01:08 CST (Saturday) - pickaxe feel pass 91 closed (TEST ONLY)
+
+- Pickaxe feel pass 91 landed on main `129dd5a23`: clean-up pass over PickaxeCarry and PickaxeJuiceClient; all PHONE_LAYOUT fields live, stale phone comments fixed, dead impactSlot/slashFrame/impactFrame state removed, four old stage readers and second clamps removed, pass 91 markers and ready prints. Every helper called and every attribute read has a writer. Focused 20 OK, focused pickaxe 2141 OK (skipped=227), movement 65 OK (skipped=1), count mirror 9569 on merged tree, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/pickaxe-feel-pass91/, doc PICKAXE-FEEL-PASS91.md.
+- Owed: TahaLaptop and phone Studio Play check of pass 91 items 1-5; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## 2026-12-19 00:53 CST (Saturday) - pickaxe feel pass 90 closed (TEST ONLY)
 
 - Pickaxe feel pass 90 landed on main `5bca6000c`: 20 fresh fail-first TEST ONLY rounds separating swing stage 1-3 from seam stage 0-3, one swing stage order in carry and juice, carry agreement after passes 86-89, `watchSeamStage` listener checks, pass 90 ready prints. Focused 20 OK, focused pickaxe 2121 OK (skipped=227), movement 65 OK (skipped=1), count mirror 9549 on merged tree (origin card audit pass 53 kept both sides), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/pickaxe-feel-pass90/, doc PICKAXE-FEEL-PASS90.md.
