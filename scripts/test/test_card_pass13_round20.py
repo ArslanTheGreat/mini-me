@@ -54,7 +54,7 @@ class CardPass13Round20(unittest.TestCase):
         all_body = art_body + cards_body + comp_body
         for token in ('pageRankText.TextScaled = false', 'pillText.TextScaled = false',
                       'pillText.TextStrokeColor3 = TITLE_BAR_INK', 'heritageLine.TextScaled = false',
-                      'heritageLine.Position = UDim2.fromScale(0.09, 0.938)',
+                      'heritageLine.Position = UDim2.fromScale(0.09, 0.935)',
                       '"Title cap"', '"Page title start"', '"Page title end"', '"Description side"',
                       'b.Font = if name == "ALL" then Enum.Font.BuilderSansBold else Enum.Font.BuilderSans',
                       'b.BackgroundColor3 = if name == "ALL" then Color3.fromRGB(40, 34, 30) else Color3.fromRGB(26, 22, 26)',

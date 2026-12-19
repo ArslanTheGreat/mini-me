@@ -1,0 +1,15 @@
+{
+  "pass": 48,
+  "round": 14,
+  "map_file": "projects/hidden-gems-beta/src/server/CuttingHouse.luau",
+  "map_copy": "projects/hidden-gems/Server/CuttingHouse.luau",
+  "function": "cut()",
+  "fault": "A failed Glimmer wallet add was ignored, so the cut still reported the Glimmer and saved.",
+  "fix": "Check the Glimmer add; roll back Shards, restore the core and refuse the cut.",
+  "test": "scripts/test/test_map_pass48_round14.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "6676e5a9d",
+  "studio_play_frames": 0,
+  "test_only": true
+}

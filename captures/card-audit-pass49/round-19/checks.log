@@ -1,0 +1,12 @@
+FAIL FIRST on cd4138b71: Pass 49 round 19: 3-digit level and 100% bond fit the detail bond line at 320 px.
+
+FAIL: test_detail_numbers_grow_safely (scripts.test.test_card_pass49_round19.T.test_detail_numbers_grow_safely)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass49-base/scripts/test/test_card_pass49_round19.py", line 14, in test_detail_numbers_grow_safely
+    self.assertGreaterEqual(size, 14)
+AssertionError: 12 not greater than or equal to 14
+
+FOCUSED pass 49: Ran 20 tests in 0.008s
+OK
+CARD SUITE: Ran 1118 tests OK (skipped=34)

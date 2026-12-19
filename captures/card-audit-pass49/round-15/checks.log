@@ -1,0 +1,12 @@
+FAIL FIRST on cd4138b71: Pass 49 round 15: a single long ability word fits the 108 px face row at 14 px with '...'.
+
+FAIL: test_single_long_ability_word (scripts.test.test_card_pass49_round15.T.test_single_long_ability_word)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass49-base/scripts/test/test_card_pass49_round15.py", line 14, in test_single_long_ability_word
+    self.assertGreaterEqual(size, 14)
+AssertionError: 12 not greater than or equal to 14
+
+FOCUSED pass 49: Ran 20 tests in 0.008s
+OK
+CARD SUITE: Ran 1118 tests OK (skipped=34)

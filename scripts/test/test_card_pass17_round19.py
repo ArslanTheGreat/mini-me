@@ -11,7 +11,7 @@ class T(unittest.TestCase):
         check_pin(self, 'heritageLine.TextStrokeColor3 = TITLE_BAR_INK',
             '\t\theritageLine.TextStrokeColor3 = TITLE_BAR_INK\n'
             '\t\theritageLine.TextStrokeTransparency = 0.4',
-            'heritageLine.TextSize = CardArt.LINE_SIZE', 'heritageLine.Position = UDim2.fromScale(0.09, 0.938)')
+            'heritageLine.TextSize = CardArt.LINE_SIZE', 'heritageLine.Position = UDim2.fromScale(0.09, 0.935)')
 
 
 if __name__ == "__main__":

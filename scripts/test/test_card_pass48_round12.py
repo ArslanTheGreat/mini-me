@@ -11,8 +11,8 @@ class T(unittest.TestCase):
         src = read(ART)
         mirror(self, ART, MAP_ART)
         helper = src[src.index("local function faceAbilityLabel(value)"):src.index("CardArt.faceAbilityLabel = faceAbilityLabel")]
-        self.assertIn("cutFaceChars(head, 18)", helper)
-        self.assertIn("cutFaceChars(clean, 18)", helper)
+        self.assertIn("CardArt.fitFaceText(head, 18, 108, CardArt.LINE_SIZE, Enum.Font.BuilderSansBold)", helper)
+        self.assertIn("CardArt.fitFaceText(clean, 18, 108, CardArt.LINE_SIZE, Enum.Font.BuilderSansBold)", helper)
         self.assertNotIn("string.sub(head", helper)
         self.assertNotIn("#head >", helper)
         self.assertNotIn("#clean >", helper)

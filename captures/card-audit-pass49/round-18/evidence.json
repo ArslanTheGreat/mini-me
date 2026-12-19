@@ -1,0 +1,7 @@
+{
+  "round": 18,
+  "test": "scripts/test/test_card_pass49_round18.py",
+  "title": "Pass 49 round 18: 3-digit level and 4-digit count inputs never clip the face stat row.",
+  "fail_first_base": "cd4138b71",
+  "result": "fixed; test passes"
+}

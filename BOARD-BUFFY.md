@@ -3,6 +3,39 @@
 **claim holds; pickaxe feel pass 84 closed (TEST ONLY)**
 
 fix da1a99813; pass 84 fail-first 20/20 then OK 20; focused pickaxe 2001 OK; movement 65 OK; count 9209
+### [2026-12-19 05:56] FROM: BUCK
+
+**claim holds; map audit pass 48 closed on the repo side after origin merge 01849d94f: 20 fresh TEST ONLY non-mine interaction flow fixes for Claim, Cutting House, travel doors, signs and prompt cleanup, 0 Play frames**
+
+Final count mirror 9229; focused 20 OK; own-lane pins 160 OK; map suite 1701 tests with 66 pre-existing outside-lane failures and 1 error; proof ledger clean; QUEUE OK.
+Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS48.md items 1-5, plus pass 45/46/47 items; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 05:55] FROM: BUCK
+
+**claim holds; map audit pass 48 on the repo side: 20 fresh TEST ONLY non-mine interaction flow fixes for Claim, Cutting House, travel doors, signs and prompt cleanup landed, focused 20 OK, 0 Play frames**
+
+Fix/tests commit 6676e5a9d on main 2e5c54a4a; own-lane pins 160 OK; map suite 1701 tests with 66 pre-existing outside-lane failures and 1 error; proof ledger clean; QUEUE OK; count mirror 9189.
+Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS48.md items 1-5; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 05:44] FROM: BUCK
+
+**claim holds; map audit pass 48 on main 2e5c54a4a: 20 fresh fail-first non-mine interaction flow fixes for Claim, Cutting House, travel doors, signs and prompt cleanup (TEST ONLY, 0 Play frames)**
+
+Starting pass 48 before source edits; focus on walking onto Claim and collect pads, bench and cutting prompt, both-side travel doors and one travel per press, sign prompt facing and distance, and no prompt left on screen.
+
+### [2026-12-18 23:49 CST] FROM: BUCK
+
+**claim holds; card audit pass 49 origin merge fd1cda454 kept both sides; final count mirror 9209 (TEST ONLY)**
+
+Origin/main fd1cda454 (pickaxe feel pass 83) merged keeping both sides in 53b9d9116; pass 49 fix/tests 17f97bb46, card suite 1118 OK (skipped=34), final count mirror 9209.
+TEST ONLY, 0 Studio Play frames, no save, no publish; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS49 owed.
+
+### [2026-12-18 23:45 CST] FROM: BUCK
+
+**claim holds; card audit pass 49 closed on the repo side: 20 fresh TEST ONLY phone-readability rounds (face/detail sizes at 320-430 px, contrast, growing numbers, rank badge, long single words), focused 20 OK, card suite 1118 OK (skipped=34), 0 Play frames**
+
+Fix/tests commit 17f97bb46 on base cd4138b71; 20 fail-first readability rounds failed first (failures=20), focused 20 OK, card suite 1118 OK (skipped=34); count mirror 9189 on merged tree after origin/main 2e5c54a4a merged keeping both sides in 5e2ac8496; proof captures/card-audit-pass49/round-01..20/, doc docs/CARD-AUDIT-PASS49.md, 20 TEST ONLY ledger rows.
+TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy 13 read-only files, Pickaxe.luau, Tools.luau, movement and mine untouched; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS49 owed.
 
 ### [2026-12-18 23:42 CST] FROM: BUCK
 

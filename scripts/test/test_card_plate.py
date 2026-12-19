@@ -142,7 +142,7 @@ class TheCardSize(unittest.TestCase):
 class TheType(unittest.TestCase):
     def test_the_name_is_16_and_the_second_line_is_12(self) -> None:
         self.assertEqual(number("NAME_SIZE"), 16)
-        self.assertEqual(number("LINE_SIZE"), 12)
+        self.assertEqual(number("LINE_SIZE"), 14)
 
     def test_the_name_is_builder_sans_bold(self) -> None:
         body = source()

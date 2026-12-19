@@ -1,0 +1,7 @@
+{
+  "round": 9,
+  "test": "scripts/test/test_card_pass49_round09.py",
+  "title": "Pass 49 round 09: detail page text pairs keep 4.5:1 contrast and facts stops shrinking.",
+  "fail_first_base": "cd4138b71",
+  "result": "fixed; test passes"
+}

@@ -14,7 +14,7 @@ class T(unittest.TestCase):
         self.assertIn("local statW = CardArt.HERO_STAT_W or CardArt.STAT.w", block)
         self.assertIn('if ok and typeof(bounds) == "Vector2" and bounds.X <= statW then', block)
         draw = src[src.index("function CardArt.draw(parent, g, opts)"):src.index("function CardArt.page(parent, g, opts)")]
-        self.assertIn('line(data, "Hero stats", 10, 69, 108, 13', draw)
+        self.assertIn('line(data, "Hero stats", 10, 67, 108, 15', draw)
 
 
 if __name__ == "__main__":

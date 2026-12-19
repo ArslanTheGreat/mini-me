@@ -20,7 +20,7 @@ class CardPass9Round13(unittest.TestCase):
             '\tlocal familyText = type(g.family) == "string" and string.gsub(g.family, "%c+", " ") or ""\n'
             '\tlocal roleText = type(g.role) == "string" and string.gsub(g.role, "%c+", " ") or ""\n'
             '\tlocal rarityLabel = RANK[rarityKey] and rarityKey or "Rough"\n'
-            '\tfacts.Text = string.format("%s gem   -   %s trade   -   %s", familyText, roleText, rarityLabel)'
+            '\tfacts.Text = string.format("%s  -  %s  -  %s", familyText, roleText, rarityLabel)'
         )
         self.assertIn(pinned, body)
         clean = (
@@ -31,7 +31,7 @@ class CardPass9Round13(unittest.TestCase):
             '\t\troleText = "?"\n'
             '\tend\n'
             '\tif familyText == "?" or roleText == "?" then\n'
-            '\t\tfacts.Text = string.format("%s gem   -   %s trade   -   %s", familyText, roleText, rarityLabel)\n'
+            '\t\tfacts.Text = string.format("%s  -  %s  -  %s", familyText, roleText, rarityLabel)\n'
             '\tend'
         )
         self.assertIn(clean, body)

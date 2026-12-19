@@ -1,0 +1,7 @@
+{
+  "round": 11,
+  "test": "scripts/test/test_card_pass49_round11.py",
+  "title": "Pass 49 round 11: the bottom bond and heritage boxes are tall enough for 14 px text at 320.",
+  "fail_first_base": "cd4138b71",
+  "result": "fixed; test passes"
+}

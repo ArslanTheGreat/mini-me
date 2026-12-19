@@ -24,9 +24,9 @@ class T(unittest.TestCase):
         self.assertIn("CardArt.fitLineSize = fitLineSize", src)
         draw = src[src.index("function CardArt.draw(parent, g, opts)"):src.index("function CardArt.page(parent, g, opts)")]
         for token in (
-            "heroRarity.TextSize = CardArt.fitLineSize(word, 62, { CardArt.LINE_SIZE, 11, 10 }, Enum.Font.BuilderSans)",
-            "heroAbility.TextSize = CardArt.fitLineSize(attackName, 108, { CardArt.LINE_SIZE, 11, 10 }, Enum.Font.BuilderSansBold)",
-            "heroStats.TextSize = CardArt.fitLineSize(playerStat, 108, { CardArt.LINE_SIZE, 11, 10 }, Enum.Font.BuilderSansExtraBold)",
+            "heroRarity.TextSize = CardArt.fitLineSize(word, 84, { CardArt.LINE_SIZE }, Enum.Font.BuilderSans)",
+            "heroAbility.TextSize = CardArt.fitLineSize(attackName, 108, { CardArt.LINE_SIZE }, Enum.Font.BuilderSansBold)",
+            "heroStats.TextSize = CardArt.fitLineSize(playerStat, 108, { CardArt.LINE_SIZE }, Enum.Font.BuilderSansExtraBold)",
             "t.TextTruncate = Enum.TextTruncate.AtEnd",
         ):
             self.assertIn(token, src if token.startswith("t.TextTruncate") else draw, token)

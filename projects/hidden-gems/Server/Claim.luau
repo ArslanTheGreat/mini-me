@@ -280,7 +280,9 @@ local function buildPlot(index: number, centre: Vector3)
 	claimPrompt.ActionText = "Claim plot"
 	claimPrompt.ObjectText = "Plot " .. index
 	claimPrompt.HoldDuration = 0
-	claimPrompt.MaxActivationDistance = 14
+	-- Pass 48: a 14-stud radius reached the neighbouring collect pad and beyond. The claim pad is
+	-- 8 x 5, so 6 studs covers it without carrying to the collect pad.
+	claimPrompt.MaxActivationDistance = 6
 	claimPrompt.RequiresLineOfSight = false
 	claimPrompt.Parent = claimPad
 
@@ -291,7 +293,9 @@ local function buildPlot(index: number, centre: Vector3)
 	collectPrompt.ActionText = "Collect"
 	collectPrompt.ObjectText = "Offline Shards"
 	collectPrompt.HoldDuration = 0
-	collectPrompt.MaxActivationDistance = 14
+	-- Pass 48: a 14-stud radius reached the claim pad. The collect pad is 4 x 3, so 4 studs
+	-- covers it without carrying to the claim pad.
+	collectPrompt.MaxActivationDistance = 4
 	collectPrompt.RequiresLineOfSight = false
 	collectPrompt.Enabled = false
 	collectPrompt.Parent = collectPad
@@ -517,6 +521,15 @@ function Claim.restorePlots()
 				plot.owner = saved.owner
 				plot.ownerName = saved.name
 				lastSeen[saved.owner] = saved.last or os.time()
+				-- Pass 48: a restored owned plot kept the Claim plot prompt and the UNCLAIMED sign
+				-- while the owner was offline. Close the prompt and show the owner line.
+				if plot.claimPrompt then
+					plot.claimPrompt.Enabled = false
+				end
+				if plot.collectPrompt then
+					plot.collectPrompt.Enabled = false
+				end
+				setLine(plot.sign, 1, saved.name .. " - PLOT " .. plot.index, Color3.fromRGB(255, 236, 190))
 				restored += 1
 			end
 		end
@@ -636,28 +649,33 @@ local function setPendingText(plot)
 	if not plot.owner then
 		return
 	end
-	if plot.pending and plot.pending > 0.5 then
-		local hours = math.min(8, plot.pending / math.max(0.1, plot.rate * 60))
-		local pid = plot.owner
-		local player = nil
-		for _, p in ipairs(Players:GetPlayers()) do
-			if p.UserId == pid then
-				player = p
-			end
+	local pid = plot.owner
+	local player = nil
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p.UserId == pid then
+			player = p
 		end
+	end
+	-- Pass 48: the collect prompt showed on plots with no owner online, and 0.5 to 0.99 pending
+	-- showed "Collect 0". Enable it only for an online owner and only for a whole Shard.
+	if plot.pending and math.floor(plot.pending) >= 1 then
+		local hours = math.min(8, plot.pending / math.max(0.1, plot.rate * 60))
 		local text = string.format("%.0f h of Shards waiting: %d", math.max(1, math.floor(hours + 0.5)), math.floor(plot.pending))
 		setLine(plot.sign, 4, text, Color3.fromRGB(180, 230, 200))
 		if player then
 			player:SetAttribute("Claim_Pending", math.floor(plot.pending))
 		end
 		if plot.collectPrompt then
-			plot.collectPrompt.Enabled = true
+			plot.collectPrompt.Enabled = player ~= nil
 			plot.collectPrompt.ActionText = "Collect " .. math.floor(plot.pending)
 		end
 	else
 		setLine(plot.sign, 4, "", nil)
 		if plot.collectPrompt then
 			plot.collectPrompt.Enabled = false
+		end
+		if player then
+			player:SetAttribute("Claim_Pending", 0)
 		end
 	end
 end
@@ -672,18 +690,30 @@ function Claim.collect(player: Player, plot)
 	if not plot.owner or plot.owner ~= player.UserId then
 		return false
 	end
-	if type(plot.pending) ~= "number" or plot.pending ~= plot.pending or plot.pending == math.huge or plot.pending == -math.huge or plot.pending < 0.5 then
+	-- Pass 48: 0.5 to 0.99 pending enabled "Collect 0" and paid 0. Require a whole Shard.
+	if type(plot.pending) ~= "number" or plot.pending ~= plot.pending or plot.pending == math.huge or plot.pending == -math.huge or plot.pending < 1 then
 		return false
 	end
 	local amount = math.floor(plot.pending)
-	plot.pending = 0
+	if amount < 1 then
+		return false
+	end
+	-- Pass 48: pending was cleared before the payout. If DeepWell.addDust failed, the Shards were
+	-- lost and the call still said true. Pay first and keep pending on failure.
 	local ok, total = pcall(function()
 		local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
 		return DeepWell.addDust(player, amount)
 	end)
+	if not ok then
+		setPendingText(plot)
+		print(string.format("[Claim] %s collect failed, %d Shards kept pending: %s", player.Name, amount, tostring(total)))
+		return false
+	end
+	plot.pending = math.max(0, plot.pending - amount)
 	setPendingText(plot)
+	-- Pass 48: the HUD pending count stayed at the old number after a successful collect.
+	player:SetAttribute("Claim_Pending", 0)
 	print(string.format("[Claim] %s collected %d Shards of offline crew, Shards now %s", player.Name, amount, tostring(total)))
-	_ = ok
 	return true
 end
 
@@ -734,6 +764,9 @@ local function onPlayerAdded(player)
 					print(string.format("[Claim] %s came back after %.1f h, %d Shards waiting", player.Name, ago / 3600,
 						math.floor(plot.pending)))
 				end
+				-- Pass 48: a returning owner with pending Shards from a short trip (60 s or less) did
+				-- not get the collect prompt turned back on. Refresh the plot text on every join.
+				setPendingText(plot)
 			end
 		end
 	end
@@ -788,6 +821,10 @@ function Claim.start()
 		local plot = byPlayer[player]
 		if plot then
 			savePlot(plot)
+			-- Pass 48: the collect prompt stayed on screen for other players after the owner left.
+			if plot.collectPrompt then
+				plot.collectPrompt.Enabled = false
+			end
 			-- Credit elapsed offline time on return from lastSeen, not the full cap on leave.
 			print(string.format("[Claim] %s left, plot %d has %d Shards pending", player.Name, plot.index, math.floor(plot.pending)))
 		end

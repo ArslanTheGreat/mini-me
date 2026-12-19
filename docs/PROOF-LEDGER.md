@@ -5705,3 +5705,49 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 | npc pass 48 | 18 | Fault: An open card detail overlay does not close TalkBox. Fix: panelOpen reads the visible Card detail overlay under GirlCards, so each detail card closes the talk. TEST ONLY. | 6d6ab1dae | TEST ONLY |
 | npc pass 48 | 19 | Fault: A talk opened over a panel still shows the box and leaves the NPC held. Fix: TalkBox.say refuses over an open panel before showing, hides quietly, gives walk back and sends closed to the server. TEST ONLY. | 6d6ab1dae | TEST ONLY |
 | npc pass 48 | 20 | Fault: A second talk keeps the first talk's page and can restore walk mid-switch. Fix: TalkBox.say resets TalkPage to 1 and keeps the walk stopped without calling giveWalkBack between talks. TEST ONLY. | 6d6ab1dae | TEST ONLY |
+
+| map pass 48 | 1 | Fault: Claim.luau Claim enabled the collect prompt when pending Shards existed but no owner was online, so other players saw a Collect prompt that did nothing. Fix: Enable the collect prompt only when the owner player is present. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 2 | Fault: Claim.luau Leaving the game left the plot collect prompt enabled on screen for other players. Fix: Disable collectPrompt when the owner leaves. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 3 | Fault: Claim.luau A returning owner with pending Shards from 60 seconds or less offline never got the collect prompt turned back on. Fix: Call setPendingText on every join so the collect prompt and pending count refresh. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 4 | Fault: Claim.luau A restored owned plot kept the Claim plot prompt and the UNCLAIMED sign while the owner was offline. Fix: Disable claimPrompt and collectPrompt on restore and set the owner sign line. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 5 | Fault: Claim.luau Pending between 0.5 and 0.99 Shards enabled "Collect 0" and paid 0. Fix: Require a whole Shard (floor(pending) >= 1) to enable, show and pay a collect. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 6 | Fault: Claim.luau Claim.collect cleared pending before DeepWell.addDust, so a failed payout lost the Shards and still returned true. Fix: Pay first; on failure keep pending, refresh text and return false. Pay out amount and keep the fraction on success. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 7 | Fault: Claim.luau Claim_Pending stayed at the old number on the HUD after a successful collect. Fix: Set Claim_Pending to 0 after payout and when pending is cleared. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 8 | Fault: Claim.luau The Claim prompt radius of 14 reached the neighbouring collect pad and beyond. Fix: Set claimPrompt MaxActivationDistance to 6 for the 8 x 5 pad. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 9 | Fault: Claim.luau The Collect prompt radius of 14 reached the claim pad. Fix: Set collectPrompt MaxActivationDistance to 4 for the 4 x 3 pad. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 10 | Fault: CuttingHouse.luau The Cutting bench prompt ignored line of sight, so it showed through the board and from behind the bench. Fix: Set RequiresLineOfSight true and name the prompt CutPrompt. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 11 | Fault: CuttingHouse.luau The prompt HoldDuration used raw Economy.cutHoldSeconds with no finite or non-negative guard. Fix: Use safeNumber(Economy.cutHoldSeconds, 0.35) and fall back when negative. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 12 | Fault: CuttingHouse.luau A queued prompt press after death or a teleport could cut with no live character. Fix: Refuse with "no character" unless a live Humanoid exists. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 13 | Fault: CuttingHouse.luau Two overlapping cut flows could start for one player while the first was saving. Fix: Add a per-player cutting busy guard and clear it from one done helper on every return path. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 14 | Fault: CuttingHouse.luau A failed Glimmer wallet add was ignored, so the cut still reported the Glimmer and saved. Fix: Check the Glimmer add; roll back Shards, restore the core and refuse the cut. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 15 | Fault: TravelDoors.luau A failed save before travel left the cooldown running and blocked the next press. Fix: Clear lastTry before finish on a failed save. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 16 | Fault: TravelDoors.luau A refused or settled travel attempt kept the cooldown, blocking the next press. Fix: Clear lastTry in finish when the attempt ends. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 17 | Fault: TravelDoors.luau Arrival did not hold the door prompt cooldown, so an arrival press could bounce a player back through the door. Fix: Set lastTry to os.clock() on arrival as a grace period. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 18 | Fault: TravelDoors.luau Arrival zeroed linear velocity but left angular velocity alive. Fix: Zero AssemblyAngularVelocity on arrival. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 19 | Fault: TravelDoors.luau The two Wellmouth doors stand 14 studs apart with a 12-stud prompt radius, so both prompts showed at once and at the arrival point. Fix: Set the prompt activation distance to 6 so each prompt belongs to the door at hand from either side. | 6676e5a9d | TEST ONLY |
+| map pass 48 | 20 | Fault: Clutter.luau The carved sign looked interactable but had no read prompt. Fix: Add a front-side SignPrompt Read action at 7 studs with line of sight true on the sign board (non-colliding, CanQuery true) and an HG_SignRead response. | 6676e5a9d | TEST ONLY |
+| Card audit pass 49 | 01 | Pass 49 round 01: the card line size is raised to a phone-readable 14 px floor. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 02 | Pass 49 round 02: every face and detail label renders readable on a 320-430 px phone. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 03 | Pass 49 round 03: face rarity, ability and stat rows are rebalanced inside DATA for 14 px text. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 04 | Pass 49 round 04: the rarity row fits the widest tier word at 14 px and never shrinks below it. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 05 | Pass 49 round 05: the face stat line uses 14 px and the compact form for 3-digit level and 100% bond. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 06 | Pass 49 round 06: the rank letter keeps full size inside its 20 x 20 badge, with no 10 px fallback. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 07 | Pass 49 round 07: every rank letter contrasts on the dark badge and stays readable at 320 px. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 08 | Pass 49 round 08: the not-met location and tag use PAPER on a darker veil for strong contrast. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 09 | Pass 49 round 09: detail page text pairs keep 4.5:1 contrast and facts stops shrinking. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 10 | Pass 49 round 10: the detail facts line fits at 14 px on 320-430 px phones. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 11 | Pass 49 round 11: the bottom bond and heritage boxes are tall enough for 14 px text at 320. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 12 | Pass 49 round 12: the ability sentence stays at 14 px and wraps in its box at 320 px. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 13 | Pass 49 round 13: every detail label uses the 14 px line size and fixed, non-scaled text. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 14 | Pass 49 round 14: a single long name word is cut by UTF-8 character and width with '...' on the face. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 15 | Pass 49 round 15: a single long ability word fits the 108 px face row at 14 px with '...'. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 16 | Pass 49 round 16: a single long detail name fits the 320 px heading width with '...'. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 17 | Pass 49 round 17: an accented single long word is cut on a UTF-8 boundary and still fits. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 18 | Pass 49 round 18: 3-digit level and 4-digit count inputs never clip the face stat row. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 19 | Pass 49 round 19: 3-digit level and 100% bond fit the detail bond line at 320 px. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 20 | Pass 49 round 20: card style guard, mirror copies and one TextScaled stay intact. Tests and proof: 20 tests failed first (failures=20) then 20 OK, card suite 1118 OK (skipped 34), proof captures/card-audit-pass49/, doc CARD-AUDIT-PASS49, count mirror 9209 on merged tree after second origin merge. TEST ONLY. | 17f97bb46 | TEST ONLY |
+
+## 2026-12-18 23:45 CST - card audit pass 49 closed (TEST ONLY)
+
+- Card audit pass 49 landed on main `cd4138b71` with fix/tests `17f97bb46`: 20 fresh fail-first phone-readability rounds on face/detail text sizes at 320-430 px, contrast pairs, growing numbers, rank badge legibility and long single words; focused 20 OK, card suite 1118 OK (skipped=34), count mirror 9209 on merged tree after second origin merge (origin/main `2e5c54a4a` kept both sides in `5e2ac8496`; then origin/main `fd1cda454` pickaxe feel pass 83 kept both sides in `53b9d9116`), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass49/, doc CARD-AUDIT-PASS49.md.
+- Owed: TahaLaptop Studio Play check of pass 49 items 1-6; TEST ONLY, 0 Studio Play frames, no save, no publish.

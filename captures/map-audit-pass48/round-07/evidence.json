@@ -1,0 +1,15 @@
+{
+  "pass": 48,
+  "round": 7,
+  "map_file": "projects/hidden-gems-beta/src/server/Claim.luau",
+  "map_copy": "projects/hidden-gems/Server/Claim.luau",
+  "function": "collect()/setPendingText()",
+  "fault": "Claim_Pending stayed at the old number on the HUD after a successful collect.",
+  "fix": "Set Claim_Pending to 0 after payout and when pending is cleared.",
+  "test": "scripts/test/test_map_pass48_round07.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "6676e5a9d",
+  "studio_play_frames": 0,
+  "test_only": true
+}

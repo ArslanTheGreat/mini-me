@@ -1,0 +1,7 @@
+{
+  "round": 15,
+  "test": "scripts/test/test_card_pass49_round15.py",
+  "title": "Pass 49 round 15: a single long ability word fits the 108 px face row at 14 px with '...'.",
+  "fail_first_base": "cd4138b71",
+  "result": "fixed; test passes"
+}

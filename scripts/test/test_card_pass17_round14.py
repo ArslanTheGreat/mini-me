@@ -9,7 +9,7 @@ from card_pass17_pin import check_pin
 class T(unittest.TestCase):
     def test_heritage_plate(self) -> None:
         check_pin(self, '"Heritage plate"',
-            '\t\tlocal heritagePlate = frame(page, "Heritage plate", UDim2.fromScale(0.09, 0.936), UDim2.fromScale(0.82, 0.05), INK)\n'
+            '\t\tlocal heritagePlate = frame(page, "Heritage plate", UDim2.fromScale(0.09, 0.935), UDim2.fromScale(0.82, 0.052), INK)\n'
             '\t\theritagePlate.BackgroundTransparency = 0.4\n'
             '\t\theritagePlate.ZIndex = 4',
             'heritageRule.ZIndex = 3', 'local heritageLine = text(page, "Heritage"')

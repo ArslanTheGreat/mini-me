@@ -1,0 +1,7 @@
+{
+  "round": 10,
+  "test": "scripts/test/test_card_pass49_round10.py",
+  "title": "Pass 49 round 10: the detail facts line fits at 14 px on 320-430 px phones.",
+  "fail_first_base": "cd4138b71",
+  "result": "fixed; test passes"
+}

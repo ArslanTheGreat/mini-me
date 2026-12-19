@@ -14,6 +14,7 @@ local CuttingHouse = {}
 
 local holder = nil
 local benchPart = nil
+local cutting = {}
 
 local function Wallet()
 	return require(script.Parent:WaitForChild("Wallet"))
@@ -108,6 +109,21 @@ function CuttingHouse.cut(player)
 	if typeof(player) ~= "Instance" then
 		return false, "no player"
 	end
+	-- Pass 48: a queued prompt press after death or a teleport could cut with no live body.
+	local char = player.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if not (char and hum and hum.Health > 0) then
+		return false, "no character"
+	end
+	-- Pass 48: one cut flow per player. A second press while the first is saving is refused.
+	if cutting[player] then
+		return false, "busy"
+	end
+	cutting[player] = true
+	local function done(ok, line)
+		cutting[player] = nil
+		return ok, line
+	end
 	-- Pass 88: no Save here at all. The miner owns the core list, so this can never be out of step.
 	local Mining = require(script.Parent:WaitForChild("MiningService"))
 	local Wallet_ = Wallet()
@@ -132,16 +148,16 @@ function CuttingHouse.cut(player)
 	if before == 0 then
 		toast("No cores to cut")
 		print(string.format("[Cutting] %s has no cores", player.Name))
-		return false, "no cores"
+		return done(false, "no cores")
 	end
 	local core = Mining.takeCores(player, 1)
 	if not core then
 		toast("No cores to cut")
-		return false, "no cores"
+		return done(false, "no cores")
 	end
 	if type(core) ~= "table" then
 		toast("This core cannot be cut yet")
-		return false, "no core"
+		return done(false, "no core")
 	end
 	local cutBonus = 0
 	if safeNumber(player:GetAttribute("HG_DawnUntil"), 0) > os.clock()
@@ -153,17 +169,28 @@ function CuttingHouse.cut(player)
 		Mining.addCores(player, core)
 		toast("This core cannot be cut yet")
 		print("[Cutting] no Config rate for this core")
-		return false, "no rate"
+		return done(false, "no rate")
 	end
 	local ok = Wallet_.add(player, "shards", shards, "cut " .. tostring(core.label))
 	if not ok then
 		Mining.addCores(player, core)
 		toast("The cut failed, your core is safe")
 		print("[Cutting] cut failed, core restored")
-		return false, "wallet refused"
+		return done(false, "wallet refused")
 	end
-		if glimmer > 0 then
-		Wallet_.add(player, "glimmer", glimmer, "cut seam " .. tostring(core.label))
+	-- Pass 48: the seam Glimmer add was not checked. If it failed the cut still reported the
+	-- Glimmer and saved. Roll the Shards and core back and refuse the cut.
+	if glimmer > 0 then
+		local gok = Wallet_.add(player, "glimmer", glimmer, "cut seam " .. tostring(core.label))
+		if not gok then
+			pcall(function()
+				Wallet_.spend(player, "shards", shards, "cut rollback")
+			end)
+			Mining.addCores(player, core)
+			toast("The cut failed, your core is safe")
+			print("[Cutting] glimmer refused, cut rolled back and core restored")
+			return done(false, "glimmer refused")
+		end
 	end
 	local paidGrade = CuttingHouse.gradeNameFor(core, cutBonus)
 	if cutBonus > 0 then
@@ -189,7 +216,7 @@ function CuttingHouse.cut(player)
 			Guidance.coreCut(player)
 		end
 	end)
-	return true, line
+	return done(true, line)
 end
 
 function CuttingHouse.build(solidGroundY)
@@ -251,11 +278,18 @@ function CuttingHouse.build(solidGroundY)
 	end
 
 	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "CutPrompt"
 	prompt.ActionText = "Cut core"
 	prompt.ObjectText = "Cutting bench"
-	prompt.HoldDuration = Economy.cutHoldSeconds or 0.35
+	-- Pass 48: a raw hold value could be a string or negative. Keep a finite non-negative hold.
+	local cutHold = safeNumber(Economy.cutHoldSeconds, 0.35)
+	if cutHold < 0 then
+		cutHold = 0.35
+	end
+	prompt.HoldDuration = cutHold
 	prompt.MaxActivationDistance = 12
-	prompt.RequiresLineOfSight = false
+	-- Pass 48: no line-of-sight test let the bench prompt show through the board and from behind.
+	prompt.RequiresLineOfSight = true
 	prompt.Parent = benchPart
 	local function bondOnCut(player)
 		local ok, GirlCards = pcall(function()
@@ -274,7 +308,7 @@ function CuttingHouse.build(solidGroundY)
 		end
 	end)
 	print(string.format("[Cutting] bench built at %.0f,%.0f,%.0f with a %.2f s hold, rate table %d tiers",
-		4148, y, 764, prompt.HoldDuration, #Economy.shardPerCut))
+		4148, y, 764, cutHold, #Economy.shardPerCut))
 
 	-- Studio test hook, the same pattern as MiningService._hit: fire one cut without a real press
 	local control = game:GetService("ServerStorage"):FindFirstChild("CuttingControl")

@@ -46,7 +46,7 @@ class CardPass1Round12(unittest.TestCase):
         self.assertIn("sentence.TextWrapped = true", body)
         self.assertIn('local statStrip = frame(page, "Page stat strip", UDim2.fromScale(0.06, 0.76), UDim2.fromScale(0.88, 0.09), RARITY_BAR_INK)',
                       body)
-        self.assertIn('string.format("%s gem   -   %s trade   -   %s", g.family or "", g.role or "", g.rarity or "")', body)
+        self.assertIn('string.format("%s  -  %s  -  %s", g.family or "", g.role or "", g.rarity or "")', body)
         self.assertIn("if g.heritage and g.heritage ~= \"\" then", body)
         self.assertIn("heritageLine.TextTransparency = 0.25", body)
 

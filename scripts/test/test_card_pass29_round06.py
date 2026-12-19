@@ -10,7 +10,7 @@ TESTS = ROOT / 'scripts' / 'test'
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, ART, MAP_ART, 'Rank badge corner bottom right', '\tlocal badgeCornerBottomRight = frame(rankBadge, "Rank badge corner bottom right", UDim2.fromOffset(12, 11), UDim2.fromOffset(1, 1), FRAME_RIM)\n\tbadgeCornerBottomRight.BackgroundTransparency = 0.6\n\tbadgeCornerBottomRight.ZIndex = 6', '\tbadgeCornerBottomLeft.ZIndex = 6', '\tif #rank.rank > 1 then')
+        check_pin(self, ART, MAP_ART, 'Rank badge corner bottom right', '\tlocal badgeCornerBottomRight = frame(rankBadge, "Rank badge corner bottom right", UDim2.fromOffset(12, 11), UDim2.fromOffset(1, 1), FRAME_RIM)\n\tbadgeCornerBottomRight.BackgroundTransparency = 0.6\n\tbadgeCornerBottomRight.ZIndex = 6', '\tbadgeCornerBottomLeft.ZIndex = 6', 'local badgeEdge = Instance.new("UIStroke")')
 
 
 if __name__ == "__main__":
