@@ -1,0 +1,15 @@
+{
+  "pass": 52,
+  "round": 3,
+  "map_file": "projects/hidden-gems-beta/src/server/GreatTreeRoute.luau",
+  "map_copy": "projects/hidden-gems/Server/GreatTreeRoute.luau",
+  "function": "top pcall TreeRoute",
+  "fault": "GreatTreeRoute waited on Shared/TreeRoute with no timeout inside its boot pcall, so a late shared folder hung boot instead of falling back.",
+  "fix": "Add 5 s timeouts to the Shared and TreeRoute waits inside the pcall; the existing stops fallback still applies.",
+  "test": "scripts/test/test_map_pass52_round03.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "145476651",
+  "studio_play_frames": 0,
+  "test_only": true
+}

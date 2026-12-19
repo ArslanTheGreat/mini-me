@@ -1,0 +1,15 @@
+{
+  "pass": 52,
+  "round": 17,
+  "map_file": "projects/hidden-gems-beta/src/server/UltimateBoot.luau",
+  "map_copy": "projects/hidden-gems/Server/UltimateBoot.luau",
+  "function": "boot GirlUltimate warn",
+  "fault": "UltimateBoot warned in Output when GirlUltimate could not load on boot instead of skipping quietly.",
+  "fix": "Remove the warn and return quietly when the ultimate module is unavailable.",
+  "test": "scripts/test/test_map_pass52_round17.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "145476651",
+  "studio_play_frames": 0,
+  "test_only": true
+}

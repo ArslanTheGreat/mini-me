@@ -1,0 +1,15 @@
+{
+  "pass": 52,
+  "round": 18,
+  "map_file": "projects/hidden-gems-beta/src/server/BlockyBody.luau",
+  "map_copy": "projects/hidden-gems/Server/BlockyBody.luau",
+  "function": "swapBody R6 warn",
+  "fault": "BlockyBody warned in Output when an R6 swap failed instead of failing quietly.",
+  "fix": "Remove the warn; swapBody already returns nil.",
+  "test": "scripts/test/test_map_pass52_round18.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "145476651",
+  "studio_play_frames": 0,
+  "test_only": true
+}

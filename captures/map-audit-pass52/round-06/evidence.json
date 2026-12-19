@@ -1,0 +1,15 @@
+{
+  "pass": 52,
+  "round": 6,
+  "map_file": "projects/hidden-gems-beta/src/server/DayCycle.luau",
+  "map_copy": "projects/hidden-gems/Server/DayCycle.luau",
+  "function": "start() ZoneLight",
+  "fault": "DayCycle waited for the ZoneLight sibling with no timeout inside its boot pcall, so a missing sibling hung the light start.",
+  "fix": "Wait for ZoneLight with a 5 s timeout inside the existing pcall.",
+  "test": "scripts/test/test_map_pass52_round06.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "145476651",
+  "studio_play_frames": 0,
+  "test_only": true
+}

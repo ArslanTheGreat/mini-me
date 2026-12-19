@@ -1,0 +1,15 @@
+{
+  "pass": 52,
+  "round": 1,
+  "map_file": "projects/hidden-gems-beta/src/server/Clutter.luau",
+  "map_copy": "projects/hidden-gems/Server/Clutter.luau",
+  "function": "top-level require",
+  "fault": "Clutter required Roster at top level with an unbounded WaitForChild, so boot could hang if Shared/Roster arrived late.",
+  "fix": "Wrap the Roster require in pcall with 5 s waits on Shared and Roster and fall back to an empty table.",
+  "test": "scripts/test/test_map_pass52_round01.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "145476651",
+  "studio_play_frames": 0,
+  "test_only": true
+}

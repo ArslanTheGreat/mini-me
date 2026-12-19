@@ -124,7 +124,7 @@ function FloorPatch.start()
 	patch(landing, folder, made)
 	local spots = {}
 	local ok, Cards = pcall(function()
-		return require(script.Parent:WaitForChild("GirlCards"))
+		return require(script.Parent:WaitForChild("GirlCards", 5))
 	end)
 	if ok and type(Cards) == "table" and type(Cards.finds) == "function" then
 		local listed, result = pcall(Cards.finds)

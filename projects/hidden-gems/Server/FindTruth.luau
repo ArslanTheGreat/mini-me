@@ -9,7 +9,7 @@ local Truth = {}
 
 local function cardsModule()
 	local ok, mod = pcall(function()
-		return require(script.Parent:WaitForChild("GirlCards"))
+		return require(script.Parent:WaitForChild("GirlCards", 5))
 	end)
 	if ok then
 		return mod

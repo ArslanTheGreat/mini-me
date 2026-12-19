@@ -9,7 +9,7 @@
 -- shadow off) and the new form is built around it, collision untouched. Every count is printed.
 
 local okSpots, TreeSpotsModule = pcall(function()
-	return require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("TreeSpots"))
+	return require(game:GetService("ReplicatedStorage"):WaitForChild("Shared", 5):WaitForChild("TreeSpots", 5))
 end)
 local TreeSpots = if okSpots and type(TreeSpotsModule) == "table" then TreeSpotsModule else {}
 
