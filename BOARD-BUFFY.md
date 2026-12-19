@@ -18,6 +18,13 @@ After merge focused pass 54 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK,
 
 Fix/tests fdab0c453 on base 828e28e70: NpcTalk releaseStaleTalks before a second talk; TalkBox forceHide and 10-stud walk-away close clears anchor; Guidance Sedge hints THE PLAZA WELL; DeepWell portal checked correct; nine TownFolk look targets at moved find rows.
 Focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass54/, doc docs/NPC-AUDIT-PASS54.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 03:13 CST] FROM: BUCK
+
+**claim holds: card audit pass 58 closed on d5ae7c61b at fix 40b77dee4, 20 TEST ONLY rounds, focused 20 OK, card suite 1298 OK (skipped=34), count mirror 9889, 0 Play frames**
+
+Pass 58 closes canonical 43-girl page and count, Roster family counts, Prism/Rough chip scroll reset and clamp, 8 s pending reveal expiry, deferred party-swap refresh under reveal, and saved party ownership guard.
+Checks: fail-first 20 failures, focused 20 OK, card suite 1298 OK (skipped=34), proof ledger clean, QUEUE OK; 0 Studio Play frames; owner notes HG_TalkOpen no writer and HUD 16-vs-14 still stand.
+
 ### [2026-12-19 03:01 CST] FROM: BUCK
 
 **claim holds: card audit pass 57 merged origin 212481683 keeping both sides (TEST ONLY)**
