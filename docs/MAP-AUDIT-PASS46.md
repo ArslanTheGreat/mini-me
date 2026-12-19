@@ -38,7 +38,7 @@ All rounds are TEST ONLY with **0 Studio Play frames**: no Studio Play bridge or
 - Own-lane pins: `test_map_pass41*` to `test_map_pass46*` -> `Ran 120 tests in 0.015s OK` (`own-lane-pins.log`); stale pin refreshed in `test_map_pass43_round04`.
 - Map suite: `python3 -m unittest discover -s scripts/test -t . -p 'test_map*.py'` -> `Ran 1661 tests in 0.890s FAILED (failures=66, errors=1, skipped=825)`; all failures and the error are pre-existing outside-lane pins and no pass 41-46 or edited-module test failed (`map-suite.log`).
 - Fix/tests commit `ec943d64d`; proof `captures/map-audit-pass46/round-01..20/` (`report.md`, `evidence.json`, `checks.log`) and `README.md`; 20 `map pass 46` TEST ONLY ledger rows.
-- Origin merge, final count mirror and final checks: recorded after the origin merge below.
+- Origin/main `7a8090507` (card audit pass 47, NPC audit pass 47, pickaxe feel pass 80, audit parity port) was merged keeping both sides in `94fe0c867`; after the merge focused pass 46 `Ran 20 tests in 0.007s OK`, own-lane pins `Ran 120 tests in 0.020s OK`, map suite `Ran 1661 tests in 0.904s FAILED (failures=66, errors=1, skipped=825)` all pre-existing outside-lane with no pass 41-46 or edited-module failure, full count mirror 9069 in `README.md` and `projects/hidden-gems/progress.json`, `proof_ledger.py --check` clean and `queue_check.py` `QUEUE OK`.
 
 ## Open items for Master in Studio Play
 
