@@ -1,3 +1,8 @@
+## 2026-12-19 01:34 CST (Saturday) - pickaxe feel pass 93 closed (TEST ONLY)
+
+- Pickaxe feel pass 93 landed on `3c6985a83`: carry suspends on seat, hoverboard `HG_Riding`, platform stand, climb and swim, restores arm and grip with no stray RightGrip, clears blend and motion state, resets next click to swing one mid-swing, and returns cleanly on dismount; Juice watchers cancel arc, bar, number and sound with no SetAttribute; dt capped 0.1 s. Focused 20 OK, focused pickaxe 2181 OK (skipped=227), movement 65 OK (skipped=1), count mirror 9709 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/pickaxe-feel-pass93/, doc PICKAXE-FEEL-PASS93.md.
+- Owed: TahaLaptop and phone Studio Play check of pass 93 items 1-7; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## 2026-12-19 01:20 CST (Saturday) - pickaxe feel pass 92 closed (TEST ONLY)
 
 - Pickaxe feel pass 92 landed on `6d05e5962`: pooled hit sound comment fixed; delayed layer/tail/break cancelled by `soundEpoch` and GUI guard; GUI hide/remove/destroy stops pool; every play pitch clamped 0.5-2.0; cleanup on unequip, tier swap, respawn, teleport, rejoin and GUI hide/destroy; pass 92 ready print lists pool state. Focused 20 OK, focused pickaxe 2161 OK (skipped=227), movement 65 OK (skipped=1), count mirror 9689 on merged tree (origin map audit pass 53, card audit pass 54 and NPC audit pass 52 kept both sides), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/pickaxe-feel-pass92/, doc PICKAXE-FEEL-PASS92.md.
