@@ -1,3 +1,8 @@
+## 2026-12-19 17:35 CST (Saturday) - NPC audit pass 57 closed (TEST ONLY)
+
+- NPC audit pass 57 landed on base `aec4891d8` with fix/tests `550bf864d`: 20 fresh fail-first rounds for TalkBox card-page and same-key E prompt gate, Guidance server + HUD hint queue, People/TownFolk blocked look-at; focused 20 OK, all NPC 1152 OK (skipped=172), count mirror 10109 before origin merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass57/, doc NPC-AUDIT-PASS57.md.
+- Owed: TahaLaptop Studio Play check of pass 57 checklist in docs/NPC-AUDIT-PASS57.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
+
 ## 2026-12-19 17:10 CST (Saturday) - NPC audit pass 56 merged card 61, pickaxe 98 and map 56 keeping both sides
 
 - Fresh origin merged; pass 56 kept. Count mirror 10089, focused 20 OK, all NPC 1132 OK (skipped=172), proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.

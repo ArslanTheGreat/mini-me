@@ -1,0 +1,9 @@
+{
+  "round": 7,
+  "title": "TalkBox restores talk prompt when same-key prompt hides",
+  "fault": "Only one must open; the other must stay available afterwards.",
+  "fix": "PromptHidden removes the other prompt and re-enables held talk prompts when clear.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

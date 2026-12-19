@@ -1,0 +1,9 @@
+{
+  "round": 19,
+  "title": "People facing ray guards bad vectors and raycast errors",
+  "fault": "Malformed vectors or raycast errors must not throw.",
+  "fix": "Vector finite guard, short direction guard and pcall wrapper around raycast.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

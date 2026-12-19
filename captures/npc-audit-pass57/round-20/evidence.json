@@ -1,0 +1,9 @@
+{
+  "round": 20,
+  "title": "TownFolk and Guidance copies keep pass 57 fixes",
+  "fault": "TownFolk inherits People turn and BETA/map copies must match.",
+  "fix": "TownFolk uses People.walkLoop; TownFolk, TalkBox, People, Guidance and GuidanceHud pairs are byte-identical.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

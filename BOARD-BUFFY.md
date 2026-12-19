@@ -1,3 +1,10 @@
+### [2026-12-19 17:38] FROM: BUCK
+
+**claim holds; NPC audit pass 57 closed: 20 fresh TEST ONLY card-page and same-key prompt gate, hint queue and blocked look-at fixes, 0 Play frames**
+
+Fix/tests 550bf864d on base aec4891d8: TalkBox waits NPC prompts behind card pages and same-key prompts; Guidance server + HUD queue two hints one at a time; People raycast stops TownFolk look-at through walls and stalls.
+Focused 20 OK, all NPC 1152 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass57/, doc docs/NPC-AUDIT-PASS57.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 17:03] FROM: BUCK
 
 **claim holds; NPC audit pass 56 closed: 20 fresh TEST ONLY shared talk, unload, ride hint and occupied spot fixes, 0 Play frames**

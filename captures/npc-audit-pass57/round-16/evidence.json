@@ -1,0 +1,9 @@
+{
+  "round": 16,
+  "title": "People facingBlocked ray excludes walker and all player characters",
+  "fault": "Look-at ray must test world blocks, not the walker or player body.",
+  "fix": "facingBlocked uses RaycastParams Exclude with walker model, root and all player characters.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

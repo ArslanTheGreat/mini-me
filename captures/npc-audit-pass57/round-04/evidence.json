@@ -1,0 +1,9 @@
+{
+  "round": 4,
+  "title": "TalkBox drops destroyed deferred prompt without stuck state",
+  "fault": "A pending prompt from an unloaded NPC must not leave a stuck entry.",
+  "fix": "Restore loop checks Parent, IsA ProximityPrompt and IsDescendantOf workspace before enabling.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

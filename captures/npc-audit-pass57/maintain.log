@@ -1,0 +1,4 @@
+maintain: optional library missing: Pillow - any test that needs it stops at import, so read those as a missing library, not as broken code. Install it with: pip install --user pillow
+acknowledged source 13d05e6e6765
+mirrored 10109 tests in README.md, projects/hidden-gems/progress.json
+maintain: 10109 tests; progress feed, docs and links are consistent

@@ -1,0 +1,9 @@
+{
+  "round": 13,
+  "title": "GuidanceHud shows one hint banner at a time with a queue",
+  "fault": "Client hint UI must not overlap two hints.",
+  "fix": "Added one HintBanner label and a string queue with a single busy flag.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

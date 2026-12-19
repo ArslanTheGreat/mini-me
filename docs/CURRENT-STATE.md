@@ -1,3 +1,9 @@
+## Update 2026-12-19 17:35 CST (Saturday) (BUCK) - NPC audit pass 57 closed: 20 fresh TEST ONLY prompt gate, hint queue and blocked look-at fixes, focused 20 OK, all NPC 1152 OK (skipped=172), 0 Play frames
+
+- **Pass 57 closed (TEST ONLY), pass 56 kept intact.** `docs/NPC-AUDIT-PASS57.md`: base `aec4891d8`; fix/tests `550bf864d`. TalkBox holds NPC talk prompts behind open card/panel pages and behind another prompt on E, restores after close and drops destroyed prompts; Guidance server + HUD queue two hints one at a time; People raycast blocks TownFolk look-at through walls and stalls and settles to home facing.
+- **Checks:** fail-first pre-fix `Ran 20 tests FAILED (failures=20)`; focused pass 57 `Ran 20 tests OK`; all NPC `Ran 1152 tests OK (skipped=172)`; all five BETA/map pairs byte-identical; no old pins changed; 20 `npc pass 57` TEST ONLY ledger rows; proof `captures/npc-audit-pass57/round-01..20/`; proof ledger clean; `QUEUE OK`. FindTruth.luau has no prompt or key handler (checked). No Luau binary on this VM so runtime Luau pins skip.
+- **Owed / next:** TahaLaptop Studio Play check of pass 57 checklist items 1-6 in `docs/NPC-AUDIT-PASS57.md`; earlier pass checklists still owed; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy 13 read-only files, protected `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, movement, mine and outfits untouched.
+
 ## Update 2026-12-19 17:10 CST (Saturday) (BUCK) - NPC audit pass 56 merged card 61, pickaxe 98 and map 56 keeping both sides: count mirror 10089, focused 20 OK, all NPC 1132 OK (skipped=172), 0 Studio Play frames
 
 Fresh origin merged after pass 56; both sides kept. Count mirror 10089; proof ledger clean; QUEUE OK; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Pass 56 fix/tests `f87dda42a`, close-out `61dd37e06`.

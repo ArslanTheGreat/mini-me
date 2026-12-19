@@ -1,0 +1,9 @@
+{
+  "round": 1,
+  "title": "TalkBox gates talk prompts while a panel is open",
+  "fault": "An NPC talk prompt can show through an open card or other panel.",
+  "fix": "TalkBox refreshes a talk prompt gate from panelOpen every Heartbeat even when the talk box is closed, and disables held talk prompts.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
