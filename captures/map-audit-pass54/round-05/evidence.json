@@ -1,0 +1,14 @@
+{
+  "pass": 54,
+  "round": 5,
+  "map_file": "projects/hidden-gems-beta/src/server/Hoverboard.luau and projects/hidden-gems/Server/Hoverboard.luau (byte-identical pair)",
+  "area": "drop restore",
+  "fault": "Hoverboard.dropBoard did not disconnect Died or restore the saved WalkSpeed and JumpPower when called outside unequip.",
+  "fix": "Disconnect r.diedConn and restore finite r.base and r.jumpPower plus UseJumpPower before destroying the weld and model.",
+  "test": "scripts/test/test_map_pass54_round05.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "623be67c2",
+  "studio_play_frames": 0,
+  "test_only": true
+}

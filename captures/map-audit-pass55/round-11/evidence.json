@@ -1,0 +1,14 @@
+{
+  "pass": 55,
+  "round": 11,
+  "map_file": "projects/hidden-gems/Server/Ride.luau (map-only)",
+  "area": "remote Player guard",
+  "fault": "The Ride remote OnServerInvoke called Ride.state with no Player guard before validating the caller.",
+  "fix": "Return { line = \"No such ride\" } for a caller that is not a Player before the id check.",
+  "test": "scripts/test/test_map_pass55_round11.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "9d8caa054",
+  "studio_play_frames": 0,
+  "test_only": true
+}

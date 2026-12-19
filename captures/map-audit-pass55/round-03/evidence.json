@@ -1,0 +1,14 @@
+{
+  "pass": 55,
+  "round": 3,
+  "map_file": "projects/hidden-gems/Server/Ride.luau (map-only)",
+  "area": "finite CFrame",
+  "fault": "Ride.mount and the skates and bike models trusted a root or foot CFrame with non-finite position, creating NaN ride parts.",
+  "fix": "Add finiteVector and finiteCFrame and reject a non-finite root CFrame in mount and dressBike and a non-finite foot CFrame in dressSkates.",
+  "test": "scripts/test/test_map_pass55_round03.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "9d8caa054",
+  "studio_play_frames": 0,
+  "test_only": true
+}

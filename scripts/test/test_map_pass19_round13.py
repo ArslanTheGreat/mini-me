@@ -1,4 +1,4 @@
-"""Pass 19 round 13: GirlCards.setParty errors when the list argument is not a table."""
+"""Pass 19 round 13: GirlCards.setParty errors when the list argument is not a table (pin refreshed in map pass 55 for the current cleanPartyList shape)."""
 
 from __future__ import annotations
 
@@ -15,22 +15,24 @@ def text(path: pathlib.Path) -> str:
 
 
 class MapPass19Round13(unittest.TestCase):
-    def setUp(self) -> None:
-        self.beta = text(BETA)
-        self.map = text(MAP)
-
     def test_set_party_requires_a_table_and_string_ids(self) -> None:
-        for source in (self.beta, self.map):
+        for source in (text(BETA), text(MAP)):
             party = source[source.index("function Cards.setParty"):source.index("function Cards.setMode")]
+            self.assertIn('if typeof(player) ~= "Instance" or not player:IsA("Player") then', party)
+            self.assertIn('return false, "No player."', party)
             self.assertIn('if type(list) ~= "table" then', party)
             self.assertIn('return false, "A party needs at least one girl."', party)
-            self.assertIn("for _, id in ipairs(list) do", party)
-            self.assertIn('if type(id) == "string" and s.met[id] and Roster.byId[id] and not seen[id] and #nextParty < PARTY_MAX then', party)
+            self.assertIn("local nextParty = cleanPartyList(list, s.met, false)", party)
+            self.assertIn("if #nextParty == 0 then", party)
+            self.assertIn("s.party = nextParty", party)
             self.assertNotIn("ipairs(list or {})", party)
-            self.assertLess(party.index('if type(list) ~= "table" then'), party.index("for _, id in ipairs(list) do"))
+            self.assertLess(party.index('if type(list) ~= "table" then'), party.index("local nextParty = cleanPartyList(list, s.met, false)"))
             self.assertIn("push(player)", party)
             self.assertIn("persist(player)", party)
             self.assertLess(party.index("push(player)"), party.index("persist(player)"))
+            clean = source[source.index("local function cleanPartyList(list, met, fallback)"):source.index("local function blank()")]
+            self.assertIn("for _, k in ipairs(orderedListIds(list)) do", clean)
+            self.assertIn('if type(id) == "string" and id ~= "" and Roster.byId[id] and not seen[id] and (met == nil or met[id] == true) and #party < PARTY_MAX then', clean)
 
 
 if __name__ == "__main__":

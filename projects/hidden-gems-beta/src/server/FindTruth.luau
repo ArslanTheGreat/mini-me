@@ -5,6 +5,16 @@
 -- in open air.
 
 local M = Enum.Material
+local FIND_PLINTH_SIZE = 2.6
+local FIND_PLINTH_LIFT = 0.2
+local FIND_PLINTH_HEIGHT = 0.4
+local FIND_GROUND_SIZE = 2.8
+local FIND_GROUND_LIFT = 0.7
+local FIND_GROUND_HEIGHT = 1.4
+local FIND_CREST_LIFT = 2.4
+local FIND_RADIUS = 14
+local FIND_LIGHT_RANGE = math.sqrt(FIND_RADIUS * FIND_RADIUS + FIND_CREST_LIFT * FIND_CREST_LIFT)
+local started = false
 local Truth = {}
 
 local function cardsModule()
@@ -60,11 +70,15 @@ local function report(label, mod)
 end
 
 function Truth.start()
+	if started then
+		return
+	end
 	local mod = cardsModule()
 	if not mod or not mod.finds then
 		print("[Find] GirlCards has no finds() to read")
 		return
 	end
+	started = true
 	report("before", mod)
 
 	local old = workspace:FindFirstChild("HG_FindTruth")
@@ -98,8 +112,9 @@ function Truth.start()
 		step.Anchored = true
 		step.CanCollide = true
 		step.CanQuery = false
-		step.Size = Vector3.new(7.5, 1.4, 7.5)
-		step.CFrame = CFrame.new(pos.X, pos.Y - 0.5, pos.Z)
+		step.CanTouch = false
+		step.Size = Vector3.new(FIND_GROUND_SIZE, FIND_GROUND_HEIGHT, FIND_GROUND_SIZE)
+		step.CFrame = CFrame.new(pos.X, pos.Y - FIND_GROUND_LIFT, pos.Z)
 		step.Color = Color3.fromRGB(74, 70, 66)
 		step.Material = M.Slate
 		step.Parent = folder
@@ -108,8 +123,9 @@ function Truth.start()
 		plinth.Anchored = true
 		plinth.CanCollide = false
 		plinth.CanQuery = false
-		plinth.Size = Vector3.new(2.6, 0.4, 2.6)
-		plinth.CFrame = CFrame.new(pos.X, pos.Y + 0.2, pos.Z)
+		plinth.CanTouch = false
+		plinth.Size = Vector3.new(FIND_PLINTH_SIZE, FIND_PLINTH_HEIGHT, FIND_PLINTH_SIZE)
+		plinth.CFrame = CFrame.new(pos.X, pos.Y + FIND_PLINTH_LIFT, pos.Z)
 		plinth.Color = Color3.fromRGB(132, 126, 116)
 		plinth.Material = M.Slate
 		plinth.Parent = folder
@@ -118,16 +134,16 @@ function Truth.start()
 		gem.Anchored = true
 		gem.CanCollide = false
 		gem.CanQuery = false
+		gem.CanTouch = false
 		gem.Size = Vector3.new(0.55, 0.55, 0.55)
-		gem.CFrame = CFrame.new(pos.X, pos.Y + 2.4, pos.Z) * CFrame.Angles(0, math.rad(45), math.rad(45))
+		gem.CFrame = CFrame.new(pos.X, pos.Y + FIND_CREST_LIFT, pos.Z) * CFrame.Angles(0, math.rad(45), math.rad(45))
 		gem.Color = Color3.fromRGB(240, 226, 190)
 		gem.Material = M.Glass
 		gem.Parent = folder
-		table.insert(folder:GetChildren(), gem)
 		local light = Instance.new("PointLight")
 		light.Color = Color3.fromRGB(240, 226, 190)
 		light.Brightness = 0.7
-		light.Range = 7
+		light.Range = FIND_LIGHT_RANGE
 		light.Parent = gem
 		local billboard = Instance.new("BillboardGui")
 		billboard.Name = "Find label"

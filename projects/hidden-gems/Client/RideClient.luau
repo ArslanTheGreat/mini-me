@@ -16,7 +16,7 @@ end
 
 local FieldBag = require(script.Parent.Parent:WaitForChild("FieldBag"))
 
-local button, state = nil, nil
+local button, state, asking = nil, nil, false
 
 local function ask(id)
 	local folder = ReplicatedStorage:FindFirstChild("ShopRemotes") or ReplicatedStorage:WaitForChild("ShopRemotes", 8)
@@ -32,10 +32,23 @@ local function ask(id)
 	end
 end
 
+local KNOWN = { skates = true, bike = true, reli_bike = true, hoverboard = true }
+
 local function pick(s)
-	if not s then return nil end
-	if s.riding then return s.riding end
-	local owned = s.owned or {}
+	if type(s) ~= "table" then return nil end
+	if type(s.riding) == "string" and not KNOWN[s.riding] then
+		s = { owned = s.owned }
+	end
+	if type(s.riding) == "string" and s.riding ~= "" then return s.riding end
+	if type(s.owned) == "table" then
+		local cleanOwned = {}
+		for id in pairs(KNOWN) do
+			cleanOwned[id] = s.owned[id] == true
+		end
+		s = { riding = s.riding, owned = cleanOwned }
+	end
+	local owned = if type(s.owned) == "table" then s.owned else {}
+	if owned.hoverboard then return "hoverboard" end
 	if owned.reli_bike then return "reli_bike" end
 	if owned.bike then return "bike" end
 	if owned.skates then return "skates" end
@@ -52,11 +65,20 @@ local function paint()
 		tag.TextColor3 = Color3.fromRGB(150, 140, 120)
 		return
 	end
-	if state and state.riding then
+	if state and type(state.riding) == "string" and KNOWN[state.riding] then
 		tag.Text = "STOP"
 		tag.TextColor3 = Color3.fromRGB(255, 210, 140)
 	elseif id == "skates" then
 		tag.Text = "SKATE"
+		tag.TextColor3 = Color3.fromRGB(150, 214, 190)
+	elseif id == "hoverboard" then
+		tag.Text = "BOARD"
+		tag.TextColor3 = Color3.fromRGB(214, 168, 96)
+	elseif id == "bike" then
+		tag.Text = "BIKE"
+		tag.TextColor3 = Color3.fromRGB(150, 214, 190)
+	elseif id == "reli_bike" then
+		tag.Text = "RELI"
 		tag.TextColor3 = Color3.fromRGB(150, 214, 190)
 	else
 		tag.Text = "RIDE"
@@ -104,10 +126,13 @@ local function bind()
 			if _G.HG_shopTab then
 				_G.HG_shopTab("looks")
 			end
-			print("[Ride] no ride owned yet: LOOKS tab shows skates, bike and reli-bike")
+			print("[Ride] no ride owned yet: LOOKS tab shows skates, bike, reli-bike and the hoverboard")
 			return
 		end
+		if asking then return end
+		asking = true
 		local answer = ask(id)
+		asking = false
 		if answer then
 			state = answer
 			paint()

@@ -1,0 +1,14 @@
+{
+  "pass": 54,
+  "round": 8,
+  "map_file": "projects/hidden-gems/Server/Ride.luau (map-only)",
+  "area": "mount root class",
+  "fault": "Ride.mount accepted any HumanoidRootPart child without checking it is a BasePart.",
+  "fix": "Read the root and require root:IsA(\"BasePart\") before mounting.",
+  "test": "scripts/test/test_map_pass54_round08.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "623be67c2",
+  "studio_play_frames": 0,
+  "test_only": true
+}

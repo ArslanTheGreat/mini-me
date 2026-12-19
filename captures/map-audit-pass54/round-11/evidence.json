@@ -1,0 +1,14 @@
+{
+  "pass": 54,
+  "round": 11,
+  "map_file": "projects/hidden-gems/Server/Ride.luau (map-only)",
+  "area": "CharacterAdded cleanup",
+  "fault": "CharacterAdded cleared the ride tables without calling Ride.drop, missing the board destroy, restore and attributes, and existing players were not watched.",
+  "fix": "Add watchPlayer(player), connect it for all current and new players, and call Ride.drop(player) plus clear lastAsk on CharacterAdded.",
+  "test": "scripts/test/test_map_pass54_round11.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "623be67c2",
+  "studio_play_frames": 0,
+  "test_only": true
+}

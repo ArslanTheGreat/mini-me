@@ -1,0 +1,14 @@
+{
+  "pass": 55,
+  "round": 14,
+  "map_file": "projects/hidden-gems/Client/RideClient.luau (map-only)",
+  "area": "known riding id",
+  "fault": "RideClient pick accepted any riding string, so a corrupt riding value blocked picking an owned ride and sent a bad id to the server.",
+  "fix": "Add KNOWN for the four ride ids and ignore an unknown riding string before picking owned rides.",
+  "test": "scripts/test/test_map_pass55_round14.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "9d8caa054",
+  "studio_play_frames": 0,
+  "test_only": true
+}

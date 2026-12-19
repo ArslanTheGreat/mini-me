@@ -1,0 +1,14 @@
+{
+  "pass": 55,
+  "round": 15,
+  "map_file": "projects/hidden-gems/Client/RideClient.luau (map-only)",
+  "area": "strict owned flags",
+  "fault": "RideClient pick treated any truthy owned value as a ride, so a string or number owned flag picked the wrong ride.",
+  "fix": "Normalize owned ride flags with cleanOwned[id] = s.owned[id] == true.",
+  "test": "scripts/test/test_map_pass55_round15.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "9d8caa054",
+  "studio_play_frames": 0,
+  "test_only": true
+}

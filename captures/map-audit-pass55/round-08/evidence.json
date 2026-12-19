@@ -1,0 +1,14 @@
+{
+  "pass": 55,
+  "round": 8,
+  "map_file": "projects/hidden-gems/Server/Ride.luau (map-only)",
+  "area": "toggle gap",
+  "fault": "Ride.toggle added the raw Config gap to the pace clock, so a NaN or negative gap broke the repeat-press guard.",
+  "fix": "Clamp the gap with math.max(0, finiteNumber(R.gap, 0.4)) before storing lastAsk.",
+  "test": "scripts/test/test_map_pass55_round08.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "9d8caa054",
+  "studio_play_frames": 0,
+  "test_only": true
+}

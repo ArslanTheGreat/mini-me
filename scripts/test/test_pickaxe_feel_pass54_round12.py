@@ -32,7 +32,7 @@ class PickaxeFeelPass54Round12Test(unittest.TestCase):
             "local layerVolume = tonumber(CONFIG.soundLayerVolume) or 0.55",
             "local layerPitch = tonumber(CONFIG.soundLayerPitch) or 1.35",
             "layer.Volume = volumeNow * layerVolume * Juice.hitStreakVolume(state.hitHeat)",
-            "layer.PlaybackSpeed = Juice.pitch() * layerPitch",
+            "layer.PlaybackSpeed = soundPitch(Juice.pitch() * layerPitch)",
             "layer:Stop()",
             "layer.TimePosition = 0",
             "layer:Play()",

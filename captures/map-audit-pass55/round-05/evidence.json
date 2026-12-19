@@ -1,0 +1,14 @@
+{
+  "pass": 55,
+  "round": 5,
+  "map_file": "projects/hidden-gems/Server/Ride.luau (map-only)",
+  "area": "mount flags",
+  "fault": "Ride.mount left stale HG_RideBlocked, HG_RideWhy and HG_Gliding attributes from an earlier ride after a fresh mount.",
+  "fix": "Reset HG_RideBlocked, HG_RideWhy and HG_Gliding when a mount succeeds.",
+  "test": "scripts/test/test_map_pass55_round05.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "9d8caa054",
+  "studio_play_frames": 0,
+  "test_only": true
+}
