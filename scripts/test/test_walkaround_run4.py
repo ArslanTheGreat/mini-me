@@ -30,7 +30,7 @@ class CompanionCardClearsBoardAndPortal(unittest.TestCase):
             src = read(path)
             with self.subTest(path=path.name):
                 self.assertIn("local CARD_W_SCALE = 4.0", src, "the big redesign card keeps its width")
-                self.assertIn("[1] = CFrame.new(8.8, 0.4, 5.4)", src, "lead card clears board and portal by offset")
+                self.assertIn("[1] = CFrame.new(4.8, -1.7, 5.8)", src, "lead card clears board and portal by offset")
                 self.assertRegex(src, r"\[1\] = CFrame\.new\([0-9.]+, [0-9.]+, [0-9.]+\)", "lead card offset present")
                 self.assertNotIn("CFrame.new(3.2, 3.4, 4.4)", src, "old lead card position covered the board and portal")
                 self.assertNotIn("LEAD_SCALE", src, "the lead card is not drawn smaller")

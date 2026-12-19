@@ -178,7 +178,7 @@ Pass 39 was closed on main at `e95035b16`. Origin/main had moved to `42d37a232` 
 - Failing first: `Ran 20 tests in 0.354s FAILED (failures=20)` (all 20 tests failed before the fix).
 - Focused pass 40: `Ran 20 tests in 0.351s OK`.
 - All NPC suite after merge: `Ran 812 tests in 10.402s OK (skipped=12)`.
-- Count mirror synced to 8510 tests (2 OK).
+- Count mirror synced to 8523 tests (2 OK).
 - `proof_ledger.py --check` and `queue_check.py` clean after close.
 - BETA and map copies byte-identical with `cmp` for TalkBox, NpcTalk, People, TownFolk and DeepWell.
 - Proof is Python source checks, not Studio Play.
