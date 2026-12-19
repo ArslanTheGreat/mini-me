@@ -38,7 +38,9 @@ local function part(name, cf, size, colour, material, collide)
 	p.Name = name
 	p.Anchored = true
 	p.CanCollide = collide and true or false
-	p.CanQuery = false
+	-- Pass 51: solid walk surfaces answer camera and interaction rays in the same way as the rest of
+	-- the map; invisible edge guards reset CanQuery to false right after they are made.
+	p.CanQuery = collide and true or false
 	p.CanTouch = false
 	p.CastShadow = true
 	p.CFrame = cf

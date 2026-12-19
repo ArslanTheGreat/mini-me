@@ -18,7 +18,7 @@ def pair(name: str) -> list[str]:
 class MapPass34Round14(unittest.TestCase):
     def test_look_folder_guard(self) -> None:
         for raw in pair("RusticLook"):
-            block = raw[raw.index('local function folder(name, parent)'):raw.index('local function part(name, cf, size, colour, material, parent)')]
+            block = raw[raw.index('local function folder(name, parent)'):raw.index('local function part(name, cf, size, colour, material, parent, solid)')]
             self.assertIn('if type(name) ~= "string" or (parent ~= nil and typeof(parent) ~= "Instance") then', block)
             self.assertLess(block.index('if type(name) ~= "string" or (parent ~= nil and typeof(parent) ~= "Instance") then'), block.index('local f = (parent or root):FindFirstChild(name)'), block)
             self.assertIn('return nil', block)
