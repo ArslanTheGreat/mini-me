@@ -11,6 +11,19 @@ After merge focused pass 54 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK,
 
 Fix/tests fdab0c453 on base 828e28e70: NpcTalk releaseStaleTalks before a second talk; TalkBox forceHide and 10-stud walk-away close clears anchor; Guidance Sedge hints THE PLAZA WELL; DeepWell portal checked correct; nine TownFolk look targets at moved find rows.
 Focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass54/, doc docs/NPC-AUDIT-PASS54.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 03:01 CST] FROM: BUCK
+
+**claim holds: card audit pass 57 merged origin 212481683 keeping both sides (TEST ONLY)**
+
+Merge 09128312a keeps pass 57 and origin pickaxe feel passes 94 and 95; final count mirror 9869, focused pass 57 20 OK, card suite 1278 OK (skipped=34), proof ledger clean, QUEUE OK; fix/tests 714310680.
+All five BETA/map card pairs byte-identical; 0 Studio Play frames, TahaLaptop checklist and HG_TalkOpen/HUD 16-vs-14 owner notes owed.
+
+### [2026-12-19 02:59 CST] FROM: BUCK
+
+**claim holds: card audit pass 57 closed on 0ee7be9ea at fix 714310680, 20 TEST ONLY rounds, focused 20 OK, card suite 1278 OK (skipped=34), count mirror 9829, 0 Play frames**
+
+Pass 57 closes reveal queue/dedupe/tap, cinema page/detail guards, companion respawn token and changed redraw guard, atomic cold-boot remotes, same-party no-op, FindTruth missing plinth count and FindGround seam recheck.
+Checks: fail-first 20 failures, focused 20 OK, card suite 1278 OK (skipped=34), proof ledger clean, QUEUE OK; 0 Studio Play frames; owner notes HG_TalkOpen no writer and HUD 16-vs-14 still stand.
 ### [2026-12-19 02:53 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 95 closed: prompt open suspends carry and cancels swing look, swap/unequip mid-swing resets once, late server hit keeps one look without second arc, rapid clicks each arc once**
