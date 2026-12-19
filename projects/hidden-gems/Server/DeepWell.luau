@@ -773,6 +773,12 @@ local function buildPortal(): Model
 	pcall(function()
 		prompt.Parent = model:FindFirstChild("Portal step")
 	end)
+	-- Pass 45 round 19: if the Portal step part is missing, parent the prompt to the portal model.
+	pcall(function()
+		if prompt and not prompt.Parent then
+			prompt.Parent = model
+		end
+	end)
 	pcall(function()
 		model.Parent = workspace
 	end)
@@ -915,6 +921,10 @@ local function spawnGirls()
 	if not okMakeFolder then
 		folder = nil
 	end
+	if not folder then
+		-- Pass 45 round 20: a missing girls folder stops spawn instead of attaching girls to nil.
+		return
+	end
 	local spots = { miner = Vector3.new(-13, 0, 11), fighter = Vector3.new(13, 0, 11) }
 	-- Pass 18 round 14: guard a non-table GIRLS list and non-table entry.
 	local girls = if type(DeepWell.GIRLS) == "table" then DeepWell.GIRLS else {}
@@ -940,6 +950,29 @@ local function spawnGirls()
 		if not okSpot or not spot then
 			continue
 		end
+		-- Pass 45 round 18: require a floor under the girl so nobody floats over a missing tile.
+		local okFloor, girlFloor = pcall(function()
+			local params = RaycastParams.new()
+			params.FilterType = Enum.RaycastFilterType.Exclude
+			params.FilterDescendantsInstances = { folder }
+			params.RespectCanCollide = true
+			params.IgnoreWater = true
+			local hit = workspace:Raycast(Vector3.new(spot.X, spot.Y + 20, spot.Z), Vector3.new(0, -60, 0), params)
+			if hit and hit.Position and type(hit.Position.Y) == "number" and hit.Position.Y == hit.Position.Y then
+				local normal = hit.Normal
+				if normal == nil or type(normal.Y) ~= "number" or normal.Y >= 0.7 then
+					return hit.Position.Y
+				end
+			end
+			return nil
+		end)
+		if not okFloor or type(girlFloor) ~= "number" then
+			pcall(function()
+				model:Destroy()
+			end)
+			continue
+		end
+		spot = Vector3.new(spot.X, girlFloor, spot.Z)
 		-- Pass 24 round 20: guard attaching the girl and setting Home inside pcall.
 		local okAttach = pcall(function()
 			model.Parent = folder
