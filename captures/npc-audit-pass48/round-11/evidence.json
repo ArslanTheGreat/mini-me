@@ -1,0 +1,16 @@
+{
+  "pass": 48,
+  "round": 11,
+  "title": "A cleared NPC hint comes back after a save round trip.",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "6d6ab1dae",
+  "test_file": "scripts/test/test_npc_pass48_round11.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/Guidance.luau",
+    "projects/hidden-gems/Server/Guidance.luau"
+  ]
+}

@@ -1,3 +1,10 @@
+### [2026-12-18 23:20 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 48 closed on the repo side (TEST ONLY, 0 Play frames)**
+
+Guidance named-NPC hints, NpcTalk close/switch hooks and TalkBox collection/card/second-talk guards: 20 fail-first tests then 20 OK, all NPC 972 OK (skipped=172).
+Fix/tests 6d6ab1dae; proof captures/npc-audit-pass48/, doc docs/NPC-AUDIT-PASS48.md; no save, no publish.
+
 ### [2026-12-18 23:02 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 47 closed on the repo side: 20 fresh TEST ONLY facing, R6 motion, prompt and display copy rounds; focused 20 OK, all NPC 952 OK (skipped=172), 0 Play frames**
