@@ -1,3 +1,8 @@
+## 2026-12-19 03:01 CST (Saturday) - NPC audit pass 54 closed (TEST ONLY)
+
+- NPC audit pass 54 landed on `828e28e70` with fix/tests `fdab0c453`: 20 fresh fail-first rounds for NpcTalk stale hold release before a second talk (click and prompt), TalkBox forced 10-stud walk-away close and anchor clear, Guidance Sedge `THE PLAZA WELL` hint, DeepWell portal check and nine TownFolk look targets at the moved find rows; focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, count mirror 9809 before origin merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass54/, doc NPC-AUDIT-PASS54.md.
+- Owed: TahaLaptop Studio Play check of pass 54 checklist in docs/NPC-AUDIT-PASS54.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; BETA/map NpcTalk/TalkBox/TownFolk byte-identical; Guidance intentional map block kept; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
+
 ## 2026-12-19 02:39 CST (Saturday) - NPC audit pass 53 second origin merge (TEST ONLY)
 
 - Origin/main `5a26db06c` (HOL/LM map leftover fixes in GaleWind, PlayerMoves, GirlCardsClient, GirlCompanions, GemkinPools and HudLayout) kept both sides in `e978e0c18`; final count mirror 9789; after merge focused 20 OK, all NPC 1072 OK (skipped=172), BETA/map TownFolk byte-identical, proof ledger clean, QUEUE OK; fix/tests `355279f63`, proofs `da7a88a74`, prior merge `306172870`; TahaLaptop Studio Play checklist owed.

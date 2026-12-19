@@ -1,3 +1,7 @@
+## Update 2026-12-19 03:01 CST (Saturday) (BUCK) - NPC audit pass 54 closed (TEST ONLY): focused 20 OK, all NPC 1092 OK (skipped=172), count mirror 9809 before origin merge
+
+NPC audit pass 54 landed on `828e28e70` with fix/tests `fdab0c453`; doc `docs/NPC-AUDIT-PASS54.md`, proof `captures/npc-audit-pass54/`; 20 TEST ONLY ledger rows; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
+
 ## Update 2026-12-19 02:39 CST (Saturday) (BUCK) - NPC audit pass 53 second origin merge: origin/main 5a26db06c kept both sides, final count mirror 9789, focused 20 OK, all NPC 1072 OK (skipped=172) (TEST ONLY)
 
 - Merge commit `e978e0c18` merged origin/main `5a26db06c` (HOL/LM map leftover fixes in GaleWind, PlayerMoves, GirlCardsClient, GirlCompanions, GemkinPools and HudLayout) keeping both sides; fix/tests `355279f63`, proofs `da7a88a74`, prior merge `306172870`, final docs `232192572`, ledger rows and headings intact.

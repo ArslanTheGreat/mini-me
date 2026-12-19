@@ -1,3 +1,10 @@
+### [2026-12-19 03:04] FROM: BUCK
+
+**claim holds; NPC audit pass 54 closed: 20 fresh TEST ONLY prompt switch, walk-away close, Sedge hint and look target fixes, 0 Play frames**
+
+Fix/tests fdab0c453 on base 828e28e70: NpcTalk releaseStaleTalks before a second talk; TalkBox forceHide and 10-stud walk-away close clears anchor; Guidance Sedge hints THE PLAZA WELL; DeepWell portal checked correct; nine TownFolk look targets at moved find rows.
+Focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass54/, doc docs/NPC-AUDIT-PASS54.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 02:39 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 53 second origin merge 5a26db06c kept both sides: final count mirror 9789, focused 20 OK, all NPC 1072 OK (TEST ONLY)**

@@ -1,0 +1,9 @@
+{
+  "round": 4,
+  "title": "NpcTalk stale sweep clears hold state.",
+  "fault": "Stale hold state must clear the hold, the user id and the old said line.",
+  "fix": "Clear HG_TalkHold, HG_TalkUserId and said.Value in releaseStaleTalks.",
+  "fix_commit": "fdab0c453",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

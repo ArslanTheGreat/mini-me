@@ -1,0 +1,9 @@
+{
+  "round": 14,
+  "title": "Guidance dark_tier Sedge hint stale.",
+  "fault": "Sedge dark_tier hint still says THE DEEP WELL after the pass 53 seat move to the plaza well.",
+  "fix": "Change dark_tier Sedge where to THE PLAZA WELL.",
+  "fix_commit": "fdab0c453",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
