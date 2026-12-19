@@ -5520,3 +5520,28 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 | Card audit pass 47 | 18 | Pass 47 round 18: Open detail restores its clamped scroll position after a live redraw. TEST ONLY. | 7ebb2786f | TEST ONLY |
 | Card audit pass 47 | 19 | Pass 47 round 19: Open detail refresh reads fresh bond and level from live state. TEST ONLY. | 7ebb2786f | TEST ONLY |
 | Card audit pass 47 | 20 | Pass 47 round 20: A malformed live state payload cannot break the card redraw with red Output. Tests and proof: 20 tests failed first (failures=18, errors=2) then 20 OK, card suite 1078 OK (skipped 34), proof captures/card-audit-pass47/, doc CARD-AUDIT-PASS47, count mirror 9029 on merged tree. TEST ONLY. | 7ebb2786f | TEST ONLY |
+| Card audit pass 48 | 01 | Pass 48 round 01: the card RANK letters match Roster.rank for all five tiers. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 02 | Pass 48 round 02: every one of the 43 girls shows her Roster.rank on the card. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 03 | Pass 48 round 03: the card face Rank attribute matches the girl's roster rank. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 04 | Pass 48 round 04: the detail page rank letter matches the girl's roster rank. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 05 | Pass 48 round 05: server state rank and card rank agree with Roster.luau for all 43 girls. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 06 | Pass 48 round 06: the floating companion card merges the full roster row into its live draw. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 07 | Pass 48 round 07: the companion live row fills missing roster fields for all 43 girls. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 08 | Pass 48 round 08: the companion fallback stays safe when a girl id has no roster row. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 09 | Pass 48 round 09: the companion signature still watches live fields and its draw uses the roster fallback. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 10 | Pass 48 round 10: the companion draw gets its fallback from CardArt.byId, the roster key table. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 11 | Pass 48 round 11: face name label cuts by UTF-8 character, not bytes, and keeps apostrophes, dashes, accents and double spaces. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 12 | Pass 48 round 12: face ability label cuts by UTF-8 character and keeps the full short ability name. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 13 | Pass 48 round 13: face rarity label uppercases safely and cuts by UTF-8 character. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 14 | Pass 48 round 14: detail page name cuts by UTF-8 character and all 43 names stay whole. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 15 | Pass 48 round 15: description layout counts UTF-8 characters and keeps punctuation and double spaces. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 16 | Pass 48 round 16: field by field, all 43 girls' card values match Roster.luau. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 17 | Pass 48 round 17: collection order follows Roster.tiers and the count reads X / 43 met. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 18 | Pass 48 round 18: detail page labels, fallback plate and canonical art path match all 43 roster ids. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 19 | Pass 48 round 19: every roster string decorated with apostrophes, dashes, accents and double spaces stays whole in card helpers. TEST ONLY. | e4b8642a4 | TEST ONLY |
+| Card audit pass 48 | 20 | Pass 48 round 20: pass 45-47 hard-coded pins agree with Roster.luau, and card rank matches the roster. TEST ONLY. Tests and proof: 20 tests failed first (failures=20) then 20 OK, card suite 1098 OK (skipped 34), proof captures/card-audit-pass48/, doc CARD-AUDIT-PASS48, count mirror 9049 on merged tree. TEST ONLY. | e4b8642a4 | TEST ONLY |
+
+## 2026-12-19 23:15 CST - card audit pass 48 closed (TEST ONLY)
+
+- Card audit pass 48 landed on main `2afe2ff9c` with fix/tests `e4b8642a4`: 20 fresh fail-first roster-data rounds on all 43 girls, focused 20 OK, card suite 1098 OK (skipped=34), count mirror 9049 on merged tree, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass48/, doc CARD-AUDIT-PASS48.md.
+- Owed: TahaLaptop Studio Play check of pass 48 items 1-5; TEST ONLY, 0 Studio Play frames, no save, no publish.
