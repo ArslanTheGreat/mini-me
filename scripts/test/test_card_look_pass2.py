@@ -190,15 +190,16 @@ class WidthFit(unittest.TestCase):
                 self.assertGreaterEqual(m["page_h"], 267, "page bond line stays at least 12 px tall")
                 self.assertGreaterEqual(m["page_h"] * 0.045, 12.0)
                 self.assertLessEqual(m["page_h"] * 0.38, m["page_h"])
+                self.assertGreater(m["content_h"], m["viewport_h"], "taller portrait card scrolls with the page")
                 if width == 320:
-                    self.assertLessEqual(m["content_h"], m["viewport_h"], "tall phone fits without a hidden overlap")
+                    self.assertEqual(m["card_h"], 252)
                 if width == 720:
-                    self.assertLessEqual(m["content_h"], m["viewport_h"])
+                    self.assertEqual(m["card_h"], 368)
 
     def test_two_columns_keep_full_cards_at_320(self) -> None:
         src = read(CARDART)
-        self.assertIn("if w < 360 then\n\t\treturn 2", src)
-        self.assertIn("layout.CellSize = UDim2.fromOffset(CardArt.W, CardArt.H)", read(CARDS))
+        self.assertIn("if fit < 2 then\n\t\treturn 2", src)
+        self.assertIn("layout.CellSize = UDim2.fromOffset(cellW, cellH)", read(CARDS))
         self.assertIn("scale.Scale = math.max(1, math.min(slot.X / CardArt.W, slot.Y / CardArt.H))", src)
 
 

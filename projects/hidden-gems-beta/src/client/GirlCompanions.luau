@@ -601,6 +601,10 @@ local function makeCard(slot, girl)
 	holder.Size = UDim2.fromScale(1, 1)
 	holder.BackgroundTransparency = 1
 	holder.Parent = gui
+	-- pass 41: hide every old backing layer so only the card face shows around the floating card.
+	backShadow.Visible = false
+	backDrop.Visible = false
+	back.Visible = false
 	return { part = part, gui = gui, slot = slot, girlId = girl and girl.id or nil, sig = nil }
 end
 
@@ -612,10 +616,11 @@ end
 -- pass 39: bring the wider floating cards closer to the camera, still right of the shoulder
 -- pass 40: keep the full 4.0 card size; the lead card clears the FOLLOW THE BEAMS board and the
 -- Lost Meridian portal by moving further right and lower while staying close on z
+-- pass 41: taller portrait card pulled back to the shoulder; lead offset 4.8, -1.7, 5.8, cards stay spaced
 local OFFSETS = {
-	[1] = CFrame.new(8.8, 0.4, 5.4),
-	[2] = CFrame.new(5.0, 0.9, 7.4),
-	[3] = CFrame.new(6.2, 0.7, 8.6),
+	[1] = CFrame.new(4.8, -1.7, 5.8),
+	[2] = CFrame.new(10.2, -1.0, 6.2),
+	[3] = CFrame.new(15.2, -1.7, 5.6),
 }
 
 local function rebuildCards()
