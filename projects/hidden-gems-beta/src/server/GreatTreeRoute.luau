@@ -51,6 +51,13 @@ local function part(name, cf, size, colour, material, collide)
 end
 
 -- a deck with a beam skirt and a rail at 3.6 studs
+-- Pass 45: each deck leaves an open doorway in the rail where a flight, bridge, hollow or stair meets it.
+local deckOpen = {
+	["4124:22.8:786"] = { left = true, right = true },
+	["4141:22.8:786"] = { left = true, right = true },
+	["4160:33.6:786"] = { left = true, back = true },
+	["4160:40.2:762"] = { front = true },
+}
 local function deck(cx, cy, cz, w, d)
 	if not (finiteNumber(cx) and finiteNumber(cy) and finiteNumber(cz) and finiteNumber(w) and finiteNumber(d)) then
 		return
@@ -63,11 +70,15 @@ local function deck(cx, cy, cz, w, d)
 		{ cx, cz - d / 2, w, 0.3, "x" }, { cx, cz + d / 2, w, 0.3, "x" },
 		{ cx - w / 2, cz, d, 0.3, "z" }, { cx + w / 2, cz, d, 0.3, "z" },
 	}
-	for _, e in ipairs(edges) do
-		local len = e[3]
-		local railSize = if e[5] == "x" then Vector3.new(len, 0.22, 0.22) else Vector3.new(0.22, 0.22, len)
-		part("Handrail", CFrame.new(e[1], cy + 3.6, e[2]), railSize, P.plankDark, M.Wood, true)
-		part("Rail post", CFrame.new(e[1], cy + 1.8, e[2]), Vector3.new(0.24, 3.6, 0.24), P.beam, M.Wood, true)
+	local gap = deckOpen[string.format("%g:%g:%g", cx, cy, cz)]
+	for idx, e in ipairs(edges) do
+		local open = gap and ((idx == 1 and gap.back) or (idx == 2 and gap.front) or (idx == 3 and gap.left) or (idx == 4 and gap.right))
+		if not open then
+			local len = e[3]
+			local railSize = if e[5] == "x" then Vector3.new(len, 0.22, 0.22) else Vector3.new(0.22, 0.22, len)
+			part("Handrail", CFrame.new(e[1], cy + 3.6, e[2]), railSize, P.plankDark, M.Wood, true)
+			part("Rail post", CFrame.new(e[1], cy + 1.8, e[2]), Vector3.new(0.24, 3.6, 0.24), P.beam, M.Wood, true)
+		end
 	end
 end
 
@@ -135,6 +146,9 @@ local function bridge(ax, ay, az, bx, by, bz, width)
 		local cf = CFrame.lookAt(at, at + dir)
 		part("Bridge plank", cf, Vector3.new(width, 0.22, 0.62), (i % 3 == 0) and P.plankDark or P.plank, M.WoodPlanks, true)
 	end
+	-- Pass 45: a collidable backing just under the plank tops closes the gaps between planks and at both ends.
+	local mid = (from + to) / 2
+	part("Bridge backing", CFrame.lookAt(mid, mid + dir) * CFrame.new(0, 0.01, 0), Vector3.new(width, 0.16, span), P.plankDark, M.WoodPlanks, true)
 	-- rails and ropes down both sides
 	for _, side in ipairs({ -1, 1 }) do
 		local off = Vector3.new(dir.Z, 0, -dir.X) * (width / 2) * side
@@ -187,25 +201,27 @@ function Route.start()
 
 	-- Walk-around pass: the landing step sat at y 12.2 with no way up from the street (y 0), so the
 	-- climb was unreachable. A timber stair now climbs from the street south of the step to it.
-	stairZ(4104, 0, 800, baseY, zLine + 2.6, 3.2)
+	stairZ(4104, 0, 800, baseY, zLine + 1.6, 3.2)
 	-- the climb starts where the plaza already ends
-	part("Route landing step", CFrame.new(4104, baseY + 0.2, zLine), Vector3.new(4, 0.4, 4), P.plank, M.WoodPlanks, true)
-	flight(4104, baseY, 4120, 22.8, zLine, 3.2)
+	part("Route landing step", CFrame.new(4104, baseY - 0.2, zLine), Vector3.new(4, 0.4, 4), P.plank, M.WoodPlanks, true)
+	flight(4104, baseY, 4121, 22.8, zLine, 3.2)
 	deck(4124, 22.8, zLine, 6, 6)
-	bridge(4127, 22.8, zLine, 4138, 22.8, zLine, 2.6)
+	bridge(4127, 22.8, zLine, 4138.5, 22.8, zLine, 2.6)
 	deck(4141, 22.8, zLine, 5, 5)
 	flight(4142, 22.8, 4156, 33.6, zLine, 3.2)
 	-- the bough landing
 	deck(4160, 33.6, zLine, 9, 9)
-	-- the hollow in the trunk
-	part("Hollow trunk", CFrame.new(4160, 36, 776), Vector3.new(8.5, 12, 1.2), P.trunk, M.Wood, true)
+	-- the hollow in the trunk: two jambs and a lintel leave a 2.6 wide, 6.0 tall doorway for the bridge
+	part("Hollow trunk", CFrame.new(4157.225, 36, 776), Vector3.new(2.95, 12, 1.2), P.trunk, M.Wood, true)
+	part("Hollow trunk", CFrame.new(4162.775, 36, 776), Vector3.new(2.95, 12, 1.2), P.trunk, M.Wood, true)
+	part("Hollow trunk", CFrame.new(4160, 40.8, 776), Vector3.new(2.6, 2.4, 1.2), P.trunk, M.Wood, true)
 	part("Hollow trunk", CFrame.new(4156.2, 36, 779), Vector3.new(1.2, 12, 6), P.trunk, M.Wood, true)
 	part("Hollow trunk", CFrame.new(4163.8, 36, 779), Vector3.new(1.2, 12, 6), P.trunk, M.Wood, true)
 	part("Hollow floor", CFrame.new(4160, 33.4, 779), Vector3.new(7, 0.4, 6), P.plankDark, M.WoodPlanks, true)
 	-- the bridge out to the lookout and the stair to the top
 	bridge(4160, 33.6, 782, 4160, 33.6, 770, 2.4)
 	-- Z-axis stair from the bridge end (z=770) up to the lookout deck edge (z=765.5)
-	stairZ(4160, 33.6, 770, 40.2, 765.2, 3.2)
+	stairZ(4160, 33.6, 770.4, 40.2, 765.2, 3.2)
 	deck(4160, 40.2, 762, 7, 7)
 
 	-- the moment at the top: a lantern and a mark

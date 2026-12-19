@@ -1,0 +1,25 @@
+{
+  "round": 20,
+  "pass": 45,
+  "label": "map pass 45",
+  "module": "Claim",
+  "function": "buildPlot pads",
+  "fault": "The claim pad and collect pad were 1.2 thick at y 0.5 with tops at base + 1.1, a 1.1 stud step up from the ground and plot pad top 0.4.",
+  "fix": "Lower both pads to 0.4 thick at y 0.2 so their tops sit at base + 0.4, flush with the plot pad.",
+  "guard": "part(model, \"Claim pad\", Vector3.new(8, 0.4, 5), base + Vector3.new(0, 0.2, -half - 3)",
+  "test": "scripts.test.test_map_pass45_round20",
+  "test_file": "scripts/test/test_map_pass45_round20.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 45 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "85fc1188a",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass45/round-20/report.md"
+}

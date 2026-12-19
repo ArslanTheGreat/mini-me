@@ -1,0 +1,7 @@
+{
+  "round": 9,
+  "test": "scripts/test/test_card_pass46_round09.py",
+  "title": "Pass 46 round 09: collection scroll stops at top and bottom and stays enabled on touch.",
+  "fail_first_base": "39931382c",
+  "result": "fixed; test passes"
+}

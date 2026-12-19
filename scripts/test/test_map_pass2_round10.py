@@ -26,7 +26,7 @@ class MapPass2Round10(unittest.TestCase):
 
     def test_final_stair_runs_along_z_from_bridge_to_lookout(self) -> None:
         self.assertIn("local function stairZ(x, y0, z0, y1, z1, width)", self.raw)
-        self.assertIn("stairZ(4160, 33.6, 770, 40.2, 765.2, 3.2)", self.start)
+        self.assertIn("stairZ(4160, 33.6, 770.4, 40.2, 765.2, 3.2)", self.start)
         self.assertNotIn("flight(4160, 33.6, 4160, 40.2", self.start)
         self.assertIn("bridge(4160, 33.6, 782, 4160, 33.6, 770, 2.4)", self.start)
         self.assertIn("deck(4160, 40.2, 762, 7, 7)", self.start)

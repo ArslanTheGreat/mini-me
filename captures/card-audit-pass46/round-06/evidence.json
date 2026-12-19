@@ -1,0 +1,7 @@
+{
+  "round": 6,
+  "test": "scripts/test/test_card_pass46_round06.py",
+  "title": "Pass 46 round 06: touch targets keep a 44 px minimum at 320-430 px for tabs and close pads.",
+  "fail_first_base": "39931382c",
+  "result": "fixed; test passes"
+}

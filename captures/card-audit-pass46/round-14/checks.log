@@ -1,0 +1,2 @@
+FAIL FIRST on 39931382c: Pass 46 round 14: a missing or wrong-case art path falls back to the drawn plate with no error.
+Result: FAIL on clean HEAD (see fail-first.log)

@@ -13,7 +13,7 @@ class MapPass43Round10(unittest.TestCase):
         for p in (B, M):
             s = p.read_text(encoding="utf-8")
             self.assertNotIn('base + Vector3.new(4.2, 0.5, -half - 3)', s, str(p))
-            self.assertIn('base + Vector3.new(6.0, 0.5, -half - 3)', s, str(p))
+            self.assertIn('base + Vector3.new(6.0, 0.2, -half - 3)', s, str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"), "BETA/map copies differ")
 
 

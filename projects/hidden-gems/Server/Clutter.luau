@@ -673,10 +673,10 @@ function Clutter.start()
 	local climbParts = 0
 	local climbPlan = {
 		{ carvedSign, Vector3.new(4098, 12, 790), 160, 2 },
-		{ ropeCoil, Vector3.new(4124, 23.1, 791.6), 0, 2 },
-		{ pulleyBasket, Vector3.new(4141, 23.1, 791.6), 0, 2 },
-		{ shrine, Vector3.new(4164.6, 33.8, 781.4), 0, 2 },
-		{ lookoutSeat, Vector3.new(4164.6, 40.4, 758.4), 0, 2 },
+		{ ropeCoil, Vector3.new(4125.8, 23.1, 788.2), 0, 2 },
+		{ pulleyBasket, Vector3.new(4139.4, 23.1, 787.7), 0, 2 },
+		{ shrine, Vector3.new(4162.8, 33.8, 788.6), 0, 2 },
+		{ lookoutSeat, Vector3.new(4162.3, 40.4, 763.8), 0, 2 },
 		{ ropeCoil, Vector3.new(4156.6, 33.8, 782), 0, 2 },
 	}
 	for _, p in ipairs(climbPlan) do

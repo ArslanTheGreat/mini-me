@@ -1,0 +1,2 @@
+FAIL FIRST on 39931382c: Pass 46 round 15: the face image fills the top half in Crop mode without stretching.
+Result: FAIL on clean HEAD (see fail-first.log)

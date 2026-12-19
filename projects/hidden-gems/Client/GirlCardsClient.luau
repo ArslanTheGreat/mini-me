@@ -66,6 +66,62 @@ local function syncLayer()
 	gui.DisplayOrder = if (page and page.Visible) or (cinema and cinema.Visible) then 60 else 0
 end
 
+-- pass 46: a touch drag over a card scrolls the list instead of opening the card.
+local TOUCH_DRAG_PX = 12
+local function touchDragExceeded(position)
+	if type(position) ~= "Vector3" then
+		return false
+	end
+	if not touchDragStart then
+		return false
+	end
+	local dx = position.X - touchDragStart.X
+	local dy = position.Y - touchDragStart.Y
+	return math.abs(dx) > TOUCH_DRAG_PX or math.abs(dy) > TOUCH_DRAG_PX
+end
+local touchDragStart = nil
+local touchDragMoved = false
+UserInputService.InputBegan:Connect(function(input, processed)
+	if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
+		touchDragStart = input.Position
+		touchDragMoved = false
+	end
+end)
+UserInputService.InputChanged:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.Touch and touchDragStart and touchDragExceeded(input.Position) then
+		touchDragMoved = true
+	end
+end)
+UserInputService.InputEnded:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.Touch then
+		touchDragStart = nil
+	end
+end)
+
+-- pass 46: an invisible 112 x 44 touch pad surrounds the visible 100 x 26 close button.
+local function addClosePad(parent, button, zIndex, onTap)
+	if typeof(parent) ~= "Instance" or typeof(button) ~= "Instance" then
+		return nil
+	end
+	local pad = Instance.new("TextButton")
+	pad.Name = tostring(button.Name) .. " touch pad"
+	pad.AnchorPoint = button.AnchorPoint
+	pad.Position = UDim2.new(button.Position.X.Scale, button.Position.X.Offset - 6, button.Position.Y.Scale, button.Position.Y.Offset - 9)
+	pad.Size = UDim2.fromOffset(CloseButton.W + 12, CardArt.TOUCH_MIN)
+	pad.BackgroundTransparency = 1
+	pad.Text = ""
+	pad.AutoButtonColor = false
+	pad.Active = true
+	pad.ZIndex = zIndex
+	pad.Parent = parent
+	pad.Activated:Connect(function()
+		if type(onTap) == "function" then
+			onTap()
+		end
+	end)
+	return pad
+end
+
 local function girlById(id)
 	local list = type(state.girls) == "table" and state.girls or {}
 	for _, g in ipairs(list) do
@@ -424,8 +480,13 @@ local function drawEdge()
 		button.Text = ""
 		button.AutoButtonColor = false
 		button.Parent = slot
+		button.Active = true
+		button.ZIndex = 40
 		button.Activated:Connect(function()
 			if not (type(girl.id) == "string" or (type(girl.id) == "number" and girl.id == girl.id and girl.id ~= math.huge and girl.id ~= -math.huge)) then
+				return
+			end
+			if touchDragMoved then
 				return
 			end
 			local list = table.clone(type(state.party) == "table" and state.party or {})
@@ -443,8 +504,12 @@ local function drawEdge()
 					state = previousState
 				end
 				refreshAllNow()
+				openDetail(girl)
 			end
 		end)
+		table.insert(edgeCards, slot)
+	end
+end
 		table.insert(edgeCards, slot)
 	end
 end
@@ -575,6 +640,7 @@ binderBandCapRight.Parent = binderBand
 -- the one shared CLOSE button, 100 x 26, top right, 6 px inside.
 local pageClose = CloseButton.make(page)
 pageClose.ZIndex = 32
+pageClose.Active = true
 pageClose.Activated:Connect(function()
 	closePage()
 end)
@@ -584,6 +650,94 @@ pageClose.Activated:Connect(function()
 		detail.Visible = false
 	end
 end)
+local pageClosePad = addClosePad(page, pageClose, 33, function()
+	closePage()
+	detailGirlId = nil
+	if detail then
+		detail.Visible = false
+	end
+end)
+
+-- tier filter
+local tierBar = Instance.new("Frame")
+tierBar.Name = "Tier filters"
+tierBar.Position = UDim2.new(0, HudLayout.MARGIN, 0, 52)
+tierBar.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, 44)
+tierBar.BackgroundTransparency = 1
+tierBar.ZIndex = 31
+tierBar.Parent = page
+local FILTER_H = 44
+local FILTER_GAP = 6
+local FILTER_MIN_W = 58
+local tierLayout = Instance.new("UIGridLayout")
+tierLayout.FillDirection = Enum.FillDirection.Horizontal
+tierLayout.SortOrder = Enum.SortOrder.LayoutOrder
+tierLayout.CellSize = UDim2.fromOffset(84, FILTER_H)
+tierLayout.CellPadding = UDim2.fromOffset(FILTER_GAP, FILTER_GAP)
+tierLayout.Parent = tierBar
+local tierFilter = "ALL"
+local tierButtons = {}
+local tierOrder = {}
+local FILTER_STONE = Color3.new(214 / 255, 201 / 255, 176 / 255)
+local function makeTier(name, label)
+	local tierButton = Instance.new("TextButton")
+	tierButton.Name = "Tier " .. name
+	tierButton.Size = UDim2.fromOffset(84, FILTER_H)
+	tierButton.LayoutOrder = #tierOrder + 1
+	tierButton.TextTruncate = Enum.TextTruncate.AtEnd
+	tierButton.BackgroundColor3 = if name == "ALL" then Color3.fromRGB(40, 34, 30) else Color3.fromRGB(26, 22, 26)
+	tierButton.BackgroundTransparency = 0.15
+	tierButton.Font = if name == "ALL" then Enum.Font.BuilderSansBold else Enum.Font.BuilderSans
+	tierButton.TextSize = 12
+	tierButton.TextScaled = false
+	tierButton.TextColor3 = FILTER_STONE
+	tierButton.Text = label
+	tierButton.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
+	tierButton.TextStrokeTransparency = 0.5
+	tierButton.ZIndex = 32
+	tierButton.Parent = tierBar
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 6)
+	c.Parent = tierButton
+	local st = Instance.new("UIStroke")
+	st.Color = (name == "ALL") and FILTER_STONE or Color3.fromRGB(70, 62, 58)
+	st.Thickness = 1.2
+	st.Parent = tierButton
+	local mark = Instance.new("Frame")
+	mark.Name = "Tier mark"
+	mark.AnchorPoint = Vector2.new(0.5, 1)
+	mark.Position = UDim2.new(0.5, 0, 1, -4)
+	mark.Size = UDim2.new(1, -16, 0, 3)
+	mark.BackgroundColor3 = Color3.fromRGB(246, 240, 230)
+	mark.BackgroundTransparency = 0.2
+	mark.BorderSizePixel = 0
+	mark.Visible = (name == "ALL")
+	mark.ZIndex = 33
+	mark.Parent = tierButton
+	tierButton.Activated:Connect(function()
+		tierFilter = name
+		for fname, fb in pairs(tierButtons) do
+			local stroke = fb:FindFirstChildOfClass("UIStroke")
+			if stroke then
+				stroke.Color = (fname == tierFilter) and FILTER_STONE or Color3.fromRGB(70, 62, 58)
+			end
+			fb.Font = if fname == tierFilter then Enum.Font.BuilderSansBold else Enum.Font.BuilderSans
+			fb.BackgroundColor3 = if fname == tierFilter then Color3.fromRGB(40, 34, 30) else Color3.fromRGB(26, 22, 26)
+			local mark = fb:FindFirstChild("Tier mark")
+			if mark then
+				mark.Visible = (fname == tierFilter)
+			end
+		end
+		drawPageNow()
+	end)
+	tierButtons[name] = tierButton
+	table.insert(tierOrder, tierButton)
+	return tierButton
+end
+makeTier("ALL", "ALL")
+for _, tier in ipairs(Roster.tiers) do
+	makeTier(tier, string.upper(tier))
+end
 
 -- family filter
 local filterBar = Instance.new("Frame")
@@ -594,9 +748,6 @@ filterBar.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, 44)
 filterBar.BackgroundTransparency = 1
 filterBar.ZIndex = 31
 filterBar.Parent = page
-local FILTER_H = 44
-local FILTER_GAP = 6
-local FILTER_MIN_W = 58
 -- Pass 3 round 5: seven 84 px buttons in one row need 600 px. A grid wraps them so every family
 -- stays reachable at 320 px wide, with 44 px of tap height and at least 58 px of width.
 local filterLayout = Instance.new("UIGridLayout")
@@ -682,6 +833,7 @@ scroll.BackgroundColor3 = Color3.fromRGB(10, 9, 12)
 scroll.ScrollBarThickness = 4
 scroll.ScrollingDirection = Enum.ScrollingDirection.Y
 scroll.ScrollingEnabled = true
+scroll.ElasticBehavior = Enum.ElasticBehavior.Never
 scroll.ScrollBarImageColor3 = Color3.fromRGB(110, 103, 92)
 local scrollPad = Instance.new("UIPadding")
 scrollPad.PaddingRight = UDim.new(0, 6)
@@ -714,17 +866,28 @@ local function layoutFilters()
 		screenW = 320
 	end
 	local width = math.max(FILTER_MIN_W, screenW - HudLayout.MARGIN * 2)
-	local count = math.max(1, #filterOrder)
-	local cols = math.max(1, math.min(count, math.floor((width + FILTER_GAP) / (FILTER_MIN_W + FILTER_GAP))))
-	local cellW = math.floor((width - FILTER_GAP * (cols - 1)) / cols)
-	local rows = math.ceil(count / cols)
-	local barH = rows * FILTER_H + (rows - 1) * FILTER_GAP
+	local tierCount = math.max(1, #tierOrder)
+	local tierCols = math.max(1, math.min(#tierOrder, math.floor((width + FILTER_GAP) / (FILTER_MIN_W + FILTER_GAP))))
+	local tierCellW = math.floor((width - FILTER_GAP * (tierCols - 1)) / tierCols)
+	local tierRows = math.ceil(tierCount / tierCols)
+	local tierBarH = tierRows * FILTER_H + (tierRows - 1) * FILTER_GAP
+	tierLayout.CellSize = UDim2.fromOffset(tierCellW, FILTER_H)
+	tierBar.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, tierBarH)
+	for _, b in ipairs(tierOrder) do
+		b.Size = UDim2.fromOffset(tierCellW, FILTER_H)
+	end
+	local fm = CardArt.filterLayoutMetrics(#filterOrder, screenW)
+	local cols = fm.cols
+	local cellW = fm.cellW
+	local rows = fm.rows
+	local barH = fm.barH
 	filterLayout.CellSize = UDim2.fromOffset(cellW, FILTER_H)
+	filterBar.Position = UDim2.new(0, HudLayout.MARGIN, 0, 52 + tierBarH + 4)
 	filterBar.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, barH)
 	for _, b in ipairs(filterOrder) do
 		b.Size = UDim2.fromOffset(cellW, FILTER_H)
 	end
-	local scrollY = 52 + barH + 4
+	local scrollY = 52 + tierBarH + 4 + barH + 4
 	local screenH = math.max(page.AbsoluteSize.Y, (camera and camera.ViewportSize.Y) or 480)
 	if screenH ~= screenH or screenH < 1 then
 		screenH = 480
@@ -753,6 +916,7 @@ local function layoutFilters()
 		cur = 0
 	end
 	scroll.CanvasPosition = Vector2.new(0, math.max(0, math.min(limit, cur)))
+	scroll.CanvasPosition = Vector2.new(0, CardArt.scrollClamp(cur, limit, viewH))
 end
 local boundCamera = nil
 local viewportConn = nil
@@ -800,10 +964,12 @@ local detailCard
 local detailPage
 local layoutDetail
 
-detail = Instance.new("TextButton")
-detail.Name = "Card detail"
-detail.Text = ""
-detail.AutoButtonColor = false
+	detail = Instance.new("TextButton")
+	detail.Name = "Card detail"
+	detail.Text = ""
+	detail.AutoButtonColor = false
+	detail.Active = true
+	detail.Modal = true
 detail.Size = UDim2.fromScale(1, 1)
 detail.BackgroundColor3 = Color3.fromRGB(8, 7, 9)
 detail.BackgroundTransparency = 0.25
@@ -815,10 +981,12 @@ detail.Activated:Connect(function()
 	detailGirlId = nil
 end)
 
-detailPanel = Instance.new("TextButton")
-detailPanel.Name = "Card detail panel"
-detailPanel.Text = ""
-detailPanel.AutoButtonColor = false
+	detailPanel = Instance.new("TextButton")
+	detailPanel.Name = "Card detail panel"
+	detailPanel.Text = ""
+	detailPanel.AutoButtonColor = false
+	detailPanel.Active = true
+	detailPanel.Modal = true
 detailPanel.AnchorPoint = Vector2.new(0.5, 0.5)
 detailPanel.Position = UDim2.fromScale(0.5, 0.5)
 detailPanel.BackgroundColor3 = Color3.fromRGB(54, 47, 40)
@@ -1155,9 +1323,15 @@ detailFootCornerRight.Parent = detailPanel
 local detailClose = CloseButton.make(detailPanel)
 detailClose.Name = "Detail close"
 detailClose.ZIndex = 39
+detailClose.Active = true
 detailClose.Activated:Connect(function()
 	detail.Visible = false
 	detailGirlId = nil
+end)
+local detailClosePad = addClosePad(detailPanel, detailClose, 40, function()
+	detail.Visible = false
+	detailGirlId = nil
+	drawPageNow()
 end)
 drawPageNow()
 
@@ -1171,6 +1345,7 @@ detailScroll.ScrollBarThickness = 4
 detailScroll.ScrollBarImageColor3 = Color3.fromRGB(110, 103, 92)
 detailScroll.ScrollingDirection = Enum.ScrollingDirection.Y
 detailScroll.ScrollingEnabled = true
+detailScroll.ElasticBehavior = Enum.ElasticBehavior.Never
 detailScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
 detailScroll.ZIndex = 38
 detailScroll.Parent = detailPanel
@@ -1496,6 +1671,7 @@ layoutDetail = function()
 		scrollY = 0
 	end
 	scrollY = clampDetailScroll(scrollY, maxScroll)
+	scrollY = CardArt.scrollClamp(scrollY, detailScroll.CanvasSize.Y.Offset, detailScroll.AbsoluteSize.Y)
 	detailScroll.CanvasPosition = Vector2.new(0, math.max(0, math.min(maxScroll, scrollY)))
 	detailMount.Position = UDim2.fromOffset(math.floor((m.innerW - m.cardW) / 2) - 2, DETAIL_PAD - 2)
 	detailMount.Size = UDim2.fromOffset(m.cardW + 4, m.cardH + 4)
@@ -1639,12 +1815,22 @@ function drawPageNow()
 	countLabel.Text = string.format("%d / %d met", metCount, total)
 	countLabel.Text = CardArt.binderSummary(metCount, total)
 	local leadId = type(state.party) == "table" and state.party[1] or nil
+	local visibleMet, visibleTotal = 0, 0
+	for _, visibleGirl in ipairs(girls) do
+		if (familyFilter == "ALL" or visibleGirl.family == familyFilter) and (tierFilter == "ALL" or visibleGirl.rarity == tierFilter) then
+			if visibleGirl.met then
+				visibleMet += 1
+			end
+			visibleTotal += 1
+		end
+	end
+	countLabel.Text = CardArt.binderSummary(visibleMet, visibleTotal)
 
 	local order = 0
 	for _, tier in ipairs(Roster.tiers) do
 		local group = {}
 		for _, g in ipairs(girls) do
-			if g.rarity == tier and (familyFilter == "ALL" or g.family == familyFilter) then
+			if g.rarity == tier and (tierFilter == "ALL" or g.rarity == tierFilter) and (familyFilter == "ALL" or g.family == familyFilter) then
 				table.insert(group, g)
 			end
 		end
@@ -2076,7 +2262,12 @@ function drawPageNow()
 					button.Text = ""
 					button.AutoButtonColor = false
 					button.Parent = slot
+					button.Active = true
+					button.ZIndex = 40
 					button.Activated:Connect(function()
+						if touchDragMoved then
+							return
+						end
 						if not (type(girl.id) == "string" or (type(girl.id) == "number" and girl.id == girl.id and girl.id ~= math.huge and girl.id ~= -math.huge)) then
 							return
 						end
@@ -2111,6 +2302,8 @@ cinema = Instance.new("TextButton")
 cinema.Name = "Reveal"
 cinema.Text = ""
 cinema.AutoButtonColor = false
+cinema.Active = true
+cinema.Modal = true
 cinema.Size = UDim2.fromScale(1, 1)
 cinema.BackgroundColor3 = Color3.fromRGB(8, 6, 10)
 cinema.BackgroundTransparency = 0.15

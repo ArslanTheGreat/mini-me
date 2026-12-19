@@ -1,0 +1,7 @@
+{
+  "round": 12,
+  "test": "scripts/test/test_card_pass46_round12.py",
+  "title": "Pass 46 round 12: tier and family tabs sit above the scroll area so cards never cover them.",
+  "fail_first_base": "39931382c",
+  "result": "fixed; test passes"
+}

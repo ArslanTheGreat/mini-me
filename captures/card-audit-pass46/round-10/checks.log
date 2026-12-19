@@ -1,0 +1,2 @@
+FAIL FIRST on 39931382c: Pass 46 round 10: a drag from a card or empty space scrolls, and only a short tap opens the card.
+Result: FAIL on clean HEAD (see fail-first.log)

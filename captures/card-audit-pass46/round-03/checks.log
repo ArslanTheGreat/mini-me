@@ -1,0 +1,2 @@
+FAIL FIRST on 39931382c: Pass 46 round 03: the close area stays active on top and closes the detail or collection page.
+Result: FAIL on clean HEAD (see fail-first.log)
