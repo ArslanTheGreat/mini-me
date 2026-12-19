@@ -1,0 +1,62 @@
+name: tmp-hol-lm-map-leftovers-push
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tmp-hol-lm-map-leftovers-push.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply map leftover fixes and push
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          from pathlib import Path
+          shared = Path('projects/hidden-gems/Shared')
+          def replace_once(rel, old, new):
+              p = shared / rel
+              s = p.read_text(encoding='utf-8')
+              if s.count(old) != 1:
+                  raise SystemExit(f'{rel}: expected 1 match, got {s.count(old)}')
+              p.write_text(s.replace(old, new, 1), encoding='utf-8', newline='')
+          replace_once('GemkinPools.luau',
+              'local GemkinMining = require(script.Parent.GemkinMining)\n',
+              '-- The HOL/LM tree has no Shared.GemkinMining module; Roster already carries girl.mining.\nlocal GemkinMining = {}\nlocal miningModule = script.Parent:FindFirstChild("GemkinMining")\nif miningModule then\n\tlocal ok, mod = pcall(require, miningModule)\n\tif ok and type(mod) == "table" then\n\t\tGemkinMining = mod\n\tend\nend\n')
+          guide_old = 'function HudLayout.guideRect()\n\treturn rect(12, 214, 566, 96)\nend\n'
+          guide_new = guide_old + '\n-- Round 15: the quest panel GuidanceHud draws for the current viewport. On narrow screens it stops\n-- 6 px left of the right card column, so GuidanceHud and the edge cards never overlap at 320 px.\nfunction HudLayout.guidePanel(vp)\n\tlocal width = math.min(566, math.max(180, vp.w - 24))\n\tlocal cardLeft = vp.w - HudLayout.MARGIN - HudLayout.CARD_W\n\tlocal cardRoom = cardLeft - HudLayout.ControlEdge - HudLayout.GAP_MIN\n\tif cardRoom >= 180 then\n\t\twidth = math.min(width, cardRoom)\n\tend\n\tlocal h = if width < 460 then 114 else 96\n\t-- Round 16: on a short narrow portrait phone the guide stack sits higher so the two-row bar\n\t-- and the lifted health bar fit under it with no overlap.\n\tlocal maxY = if vp.w < 390 and vp.h > vp.w and vp.h < 620 then 193 else 214\n\tlocal y = math.max(12, math.min(maxY, vp.h - h - 12))\n\treturn rect(HudLayout.ControlEdge, y, width, h)\nend\n'
+          replace_once('HudLayout.luau', guide_old, guide_new)
+          expected = {
+              'GemkinPools.luau': 'a5ab20c1f6451f831efa21ccb6581b94e57960d7',
+              'HudLayout.luau': '1d479deac86b08c40fe0c30b706c3fe84f7bdc7e',
+          }
+          for name, want in expected.items():
+              got = subprocess.check_output(['git', 'hash-object', str(shared / name)], text=True).strip()
+              if got != want:
+                  raise SystemExit(f'{name}: blob hash {got} != {want}')
+          PY
+          git config user.name 'BUCK (Buffy)'
+          git config user.email 'bucky@users.noreply.github.com'
+          git rm -q .github/workflows/tmp-hol-lm-map-leftovers-push.yml
+          git add projects/hidden-gems/Shared/GemkinPools.luau projects/hidden-gems/Shared/HudLayout.luau
+          cat > /tmp/commit-msg <<'MSG'
+          Fix HOL/LM map leftovers: optional GemkinMining and add HudLayout.guidePanel
+
+          GemkinPools no longer requires the missing Shared.GemkinMining module; HudLayout now exposes guidePanel for GemkinPanel, GuidePanel and TalkBox.
+
+          🤖 Generated with Freebuff
+          Co-Authored-By: Freebuff <noreply@freebuff.com>
+          MSG
+          git commit -F /tmp/commit-msg
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then break; fi
+            git fetch origin main
+            git rebase origin/main
+          done
+          git push origin HEAD:main
