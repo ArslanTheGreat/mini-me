@@ -11,6 +11,10 @@ local TreeRoute = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild(
 -- five rarities, top to bottom
 Roster.tiers = { "Prism", "Radiant", "Lustrous", "Polished", "Rough" }
 
+-- Pass 63: one starter id and one art directory for the whole roster.
+Roster.STARTER = "mica"
+Roster.ART_DIR = "assets/card-art"
+
 Roster.tierRank = { Prism = 5, Radiant = 4, Lustrous = 3, Polished = 2, Rough = 1 }
 
 -- how fast she bonds: a cut, then a fight
@@ -202,6 +206,20 @@ local COLOURS = {
 	{ id = "ede", heritage = "White, pale", hair = Color3.fromRGB(179, 184, 182), cloth = Color3.fromRGB(181, 188, 187), skin = Color3.fromRGB(241, 221, 205), eye = Color3.fromRGB(138, 143, 150), trim = Color3.fromRGB(111, 114, 104) },
 }
 
+-- Pass 63: every girl gets the one canonical local art path from her id.
+function Roster.artPathFor(id)
+	if type(id) ~= "string" then
+		return ""
+	end
+	if id == "" or #id > 32 then
+		return ""
+	end
+	if string.match(id, "^[a-z0-9_]+$") == nil then
+		return ""
+	end
+	return Roster.ART_DIR .. "/" .. id .. ".jpg"
+end
+
 -- the truth table is an array; key it by id once, so every lookup below finds the row
 local BY_ID = {}
 for _, row in ipairs(COLOURS) do
@@ -234,6 +252,8 @@ for i, row in ipairs(ROWS) do
 		slot = row[12],
 		order = i,
 	}
+	g.starter = (g.id == Roster.STARTER)
+	g.artPath = Roster.artPathFor(g.id)
 	g.hair = HAIR[g.hairName] or HAIR.brown
 	g.skin = SKIN[g.skinName] or SKIN.warm
 	g.cloth = CLOTH[g.clothName] or CLOTH.moss
