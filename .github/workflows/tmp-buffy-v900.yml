@@ -14,3 +14,4 @@ jobs:
           fetch-depth: 0
       - name: Apply v900 sync and board patch
         run: bash .github/workflows/tmp-v900-run.sh #
+# trigger 2
