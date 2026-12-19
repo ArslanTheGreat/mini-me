@@ -815,3 +815,24 @@ swing frames, VFX timings or sound values.
   flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0 edge
   need model/texture or tier-look work in their own lanes. No new claim or URL is added; pass 68
   is repo-side `TEST ONLY`, 0 Studio Play frames. Live Play look is still owed on TahaLaptop.
+
+## Pass 69 fit notes (19 Dec 2026)
+
+- **Pass 68 watch items capped.** Pass 68 gave follow joins, chip grow and breaking boosts wide
+  clamps (0.15, 0.12, 2.2, 0.15, 0.4, 0.25) that could crowd the arc, grow the flake large or read
+  flashy. Pass 69 adds `slashFollowMax = 0.04`, `slashTailFollowMax = 0.03`,
+  `firstSeamChipGrowCap = 1.7`, `slashBreakWhiteMax = 0.035`, `slashBreakRimMax = 0.18` and
+  `slashBreakSpanMax = 0.10`. Defaults stay as pass 68 and sit under each cap.
+- **Next visible win: breaking arc body read wider but still thin in body.** Pass 68 widened and
+  deepened the breaking blow arc; pass 69 fills the body only when `state.impactBreaking == true`:
+  `slashBreakThick = 0.10`, `slashBreakCenterWidth = 0.08`, `slashBreakLeadFlare = 0.08`,
+  `slashBreakTailThin = 0.06`, `slashBreakCrest = 0.04` and `slashBreakStagger = 0.004`. All are
+  clamped; the base centre Size line is kept and normal hits are identical to pass 68. No new
+  part, tween, Trail, Aura or Attachment.
+- **Pass 67-68 watch items still hold.** Chip cap 0.55 s with pad clears before hit two; Ball
+  restores for the weak spot; pitch 12 and twist 45 stay; crescent turn 8, lead reach 0.06 and
+  tail draw 0.04 stay; hint 5% on dark tiers stays; stage 2/3 bow white 0.0345 stays under cap.
+- **What is still content, not effect code.** Shared CC0 silhouette across all eight tiers,
+  flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0 edge
+  need model/texture or tier-look work in their own lanes. No new claim or URL is added; pass 69
+  is repo-side `TEST ONLY`, 0 Studio Play frames. Live Play look is still owed on TahaLaptop.
