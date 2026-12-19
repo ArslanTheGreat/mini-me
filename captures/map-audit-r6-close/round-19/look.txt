@@ -1,0 +1,26 @@
+# Round 19 look pass - BETA place 102583151469622, final saved v872
+Method: Studio Play on saved v872 (fresh clean boot), noon (workspace HG_HoldHour=12, clock 12.00 bright 1.12),
+HUD off, character hidden (Transparency/LocalTransparencyModifier 1 + Decal transparency 1), fixed Scriptable camera,
+9 s settle after each PivotTo, 1487x678 captures. Look/brightness kept: no lighting, material, colour or geometry edit.
+
+## Fresh zone shots (mean / dark<40 / bright>=215 from grayscale)
+| zone | shot | mean | dark | bright | note |
+|---|---|---:|---:|---:|---|
+| spawn plaza | spawn_plaza.jpg | 162.2 | 2.2% | 16.7% | FOLLOW THE BEAMS / DESCENT GATE / HOLLOW LANTERNS signs readable, plaza bright |
+| bank interior (front/counter) | bank.jpg | 73.9 | 22.8% | 0.0% | brick wall + BankCounter slab + lamp; r18 fixed fill check at its upward view still read 141.7 / 0.5% / 0.0% |
+| tavern (front) | tavern.jpg | 180.2 | 0.0% | 0.1% | TavernBar slab + lamp, bright |
+| mine mouth | mine_mouth.jpg | 180.6 | 1.0% | 13.5% | MINE sign readable, portal posts/lintel + Mouth lamp, clean |
+| timber workings | timber.jpg | 163.3 | 0.1% | 0.0% | camera at settled player eye height; rock wall + gold Find outline; seam faces mostly edge-on, shot not a full chamber view |
+| dark basalt | dark.jpg | 154.1 | 4.4% | 2.4% | dark seam chamber readable, crystals/Find outline visible |
+| the vault | vault.jpg | 68.6 | 43.8% | 1.3% | lit floor, pillars and pink crystal seams clear; dark ceiling/right edge beyond the lit area (zone design; no brightness change) |
+| deep cavern | deep.jpg | 103.5 | 13.3% | 0.0% | deep blue cavern, ladder/shaft and beams readable; dark corners are cavern depth |
+| market (extra) | market.jpg | 96.4 | 15.6% | 0.2% | low/close angle; MARKET gate board readable in first pass; not judged as a fault |
+
+No wrong-facing or floating sign or prop seen in the clean shots (spawn signs, MINE sign, tavern/bank interior, vault seams, deep ladder).
+Limits: market/timber/deep camera angles are close to walls or stalls; no fault judged from those angles. Vault dark pixels are largely the unlit ceiling/right edge; left untouched per keep-look instruction and Pyro 71's lighting call.
+
+## HUD geometry (fresh Play on saved v872)
+Desktop 991x452 before fix (v867/v871 Play shots): QuestPanel [12,214 566x96] overlapped HealthBar [16,260 250x42]; ghosted "100" appeared inside the quest/reward area.
+Desktop 991x452 after fix (v872): QuestPanel [12,214 566x96], GuideButton [12,314 150x32], HealthBar [170,160 250x42]; overlap check with visible HUD elements = none (only full-screen SnipeHud.Tags container, no visible graphics). Screenshot verify_r19b_hud_desktop.jpg.
+Phone size (StudioDeviceSimulatorService 568x320 portrait -> viewport 319x547, v872): QuestPanel [12,193 217x114], HealthBar [16,344 250x42], BottomRow [66,392 142x93]; questVsBar=false, barVsBottom=false. Screenshot verify_r19c_phone_hud.jpg (clean HUD; bottom row two rows: BAG/GEMS/PARTY then RIDE/SHOP/SET, all text inside screen). No HUD overlap on phone; phone layout unchanged by the fix.
+Device removed and viewport restored 991.33x452 after check.

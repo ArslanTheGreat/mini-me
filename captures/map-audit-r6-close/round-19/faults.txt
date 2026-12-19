@@ -1,0 +1,34 @@
+# Round 19 fault / fix proof - BETA 102583151469622, final saved v872
+
+## Fixed in v871/v872
+1) Blank Gemkin card art (GEMS list row + GEMKIN profile)
+- Seen on reloaded v867 in Play: GEMS panel row portrait circle blank/dark and GEMKIN profile banner blank. Cause: HudButtons used GemkinData.cardFace rbxassetid://130878102501568, a Decal asset, as an ImageLabel.Image; it does not draw there.
+- Fix in StarterPlayer.StarterPlayerScripts.BetaClient.HudButtons (v871, len 28838 -> 29696): added gemkinPicture(id, art), which reads existing Shared.CardArtIds (Image assets) and maps miner/mica -> mica (90345925998487), fighter/pip -> pip (70724442186023); row and profile prefer the picture, old cardFace path is fallback, crystalCard stays for no picture.
+- Fresh Play proof on v871/v872: GEMS row Gem_mica Art image=rbxassetid://90345925998487 loaded=true 36x36 at 370,177; GEMKIN profile gemId=mica Art image=rbxassetid://90345925998487 loaded=true 268x128 at 362,20. Real taps: GEMS (77,366) opened HG_GEMS; Gem_mica center (496,195) opened HG_GEMPROFILE; BACK (565,344) and CLOSE closed. Shots verify_r19_gems_panel.jpg (v871), verify_r19b_gemkin_profile.jpg (v872).
+
+2) Desktop HUD text overlap (HealthBar under QuestPanel)
+- Seen in fresh Play at 991x452: MineLifeHud.HealthBar [16,260 250x42] sat under GuideHud.QuestPanel [12,214 566x96]; HP text "100" ghosted through the quest/reward area in all desktop Play shots.
+- Fix in StarterPlayer.StarterPlayerScripts.BetaClient.MineLifeClient (len 41541 -> 41864 final): liftHealthBar now also checks overlap with GuideHud.QuestPanel; when overlapping and room exists, it lifts the bar above the panel, right of GuideButton (top >= 64 check, width fit check); phone (<390 px width, no overlap) stays at 16,344 default bottom-left.
+- v871 first pass shifted the bar to the right of the panel at 586,260; fresh Play verify showed it then sat on the companion portrait card. Corrected before final save: v872 places it at 170,160 (above panel, right of GUIDE button). Fresh Play proof on v872: desktop QuestPanel [12,214 566x96], GuideButton [12,314 150x32], HealthBar [170,160 250x42], no visible element overlap; screenshot verify_r19b_hud_desktop.jpg. Phone 319x547: QuestPanel [12,193 217x114], HealthBar [16,344 250x42], BottomRow [66,392 142x93], questVsBar=false, barVsBottom=false; screenshot verify_r19c_phone_hud.jpg.
+
+## Open faults seen in the fresh Play pass (not fixed this round)
+3) Outfitters world stall is missing
+- No Wellmouth Outfitters model or prompt exists in the saved place. Outfitters.Market.stall() exists in Outfitters source but has no caller; Config.outfitters.position = (4344,0,856) lies inside the Verdant Pass bell tower geometry. Only the shop UI works: BAG tap -> Gear tab shows OUTFITTERS (Miner's Chalk 10 Shards, Lantern 40, Rope 60, Stone Pickaxe 250 Shards + 20 Glimmer; wallet 510 Shards / 20 Glimmer). Needs stall placement/caller in a later pass, not a small HUD edit.
+
+4) Bank and Tavern prompts are dead
+- Bank: ProximityPrompt "Deposit" / object "Bank counter" present, enabled, parent BankCounter at (4361.2,13.5,941); real E (keyDown 140 ms + keyUp) gave no UI, no toast, no attribute change.
+- Tavern: ProximityPrompt "Order" / object "Tavern bar" present, enabled, TavernBar at (3387.5,13.5,843); real E gave no effect.
+- Source scan over ServerScriptService, StarterPlayerScripts and ReplicatedStorage found no PromptTriggered handler referring to Bank counter/Deposit/BankCounter/Tavern bar/Order/TavernBar (only FieldBag handles prompt.Name == "Outfitters"); prompts appear unwired. Not fixed.
+
+5) Stale tutorial quest card after the rock breaks
+- Fresh Play on v867: after StarterRock broke (3 real clicks; shards 0 -> 255, glimmer 0 -> 20; NEXT: TIMBER WORKINGS 1/11), GuideHud still showed "BREAK THE GLOWING ROCK / Swing the glowing rock three times. / 1 of 1 / +250 Shards"; real taps on the reward chip at (491,262) did nothing (shards stayed 510 after later seam). Quest completion/clear logic not fixed this round.
+
+## Play pass PASS items (fresh Play on reloaded v867, clean boot, real keys/taps)
+- Spawn: (3995.44,5.03,817.03), HP 100, pick attr 1, Wood Pickaxe in hand, shards 0, toast "Mica joined you - the guidebook is in the HUD". Real W/A/S/D moved the character (first W 3995.4,817.0 -> 3995.46,814.0); walked on foot to StarterRock and VillageOutcrop_1.
+- Starter rock (tutorial, real left clicks at viewport center with Wood Pickaxe): 3/3 stages, broke; shards 0 -> 255, glimmer 0 -> 20; toast 255 SHARDS.
+- VillageOutcrop_1 (Grade I, Pick 1, timber seam): 3 real clicks -> BROKEN, Spent=true, toast "Found a Tier 2 core (I)", shards stayed 255.
+- Seam_timber_3 (Grade I, Pick 1, 4349.1,-29.1,921.4): 3 real clicks -> BROKEN, Spent=true, shards 255 -> 510, toast "Found a Tier 4 core (I)".
+- Seam_dark_1 (Grade III, Pick 2, 4349.1,-71.1,1010): 3 real clicks refused, no state change, toast "This seam needs a Stone Pickaxe."
+- Seam_vault_1 (Grade V, Pick 3, 4346.1,-113.1,1110): 3 real clicks refused, no state change, toast "This seam needs a Gold Pickaxe."
+- GEMS panel + Gemkin card tap: PASS after art fix above.
+- Mine mouth: Workspace.VillageCavern.MineMouth at (4360,0,872-875), Mine sign (4360,7.1,869.8), Mouth lamp (4360,8.3,875.5), portal posts/lintel, Landing (4360,-0.3,875.5); fresh look shot shows MINE sign readable and clean portal; no interactive prompt expected.
