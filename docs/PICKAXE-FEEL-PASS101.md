@@ -31,3 +31,25 @@ Four targets: death mid-swing then respawn, teleport or zone change while stowed
 - Pass 98 Part A stands: 37 BETA/map mismatch files, origin commits `cd93ddcee`, `8f0f137a2`, `439ef1ae3`, PickaxeSwing `RENDER_PRIORITY` +16 and old price/glimmer pins. Decision stays with Arslan and Boofy.
 - `MineLifeClient` still does not read ride, card open or TalkOpen; `ToolOwn.equip` still drops second fast double tap as equip busy.
 - Protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, MineLifeClient.luau, Save.luau, ride, movement, mine, origin files, Boofy's 13 HUD files and `SAVE-LOCK.md` untouched.
+
+
+## Close-out (2026-12-19 17:32 CST (Saturday))
+
+Fix commit `78b632d6d`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### Checks
+- Fail-first on pre-fix lane source: `Ran 20 tests in 0.059s FAILED (failures=20)`.
+- After fix: `Ran 20 tests in 0.090s OK`.
+- Focused pickaxe: `Ran 2341 tests in 3.060s FAILED (failures=195, errors=56, skipped=227)`; same total 251 baseline failures and errors, 0 new failure names.
+- Pass 95/96/97/98 set: `Ran 80 tests in 0.329s FAILED (failures=20)`; all 20 are pass 95 outside-lane PhysicalMining parity failures.
+- Parser test: `Ran 3 tests in 0.001s OK (skipped=3)` (no Luau parser binary).
+
+### Proof (`captures/pickaxe-feel-pass101/`)
+20 source SVG mockups with `frame.svg` and `note.md` each, `NOTES.md`, `LOOK-CHECK.md`, `logs/`. Source mockups, not live Studio Play. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### Studio Play check for pass 101 (owed on TahaLaptop and the owner's phone)
+1. Death mid-swing then respawn: no ghost carry, no leftover lean, first swing starts down.
+2. Teleport or zone change while stowed: stow pose and tier key stay, no snap to hand.
+3. Tier swap while stowed: stowed look uses new tier, no pull forward or swing.
+4. Respawn juice: no old sound, arc or delayed callback fires; next swing uses held tier.
+5. Ready prints: `[Carry] feel pass 101 ready:` and `[Juice] feel pass 101 ready:`; no red errors. R6 only, C0 only, no Right Shoulder.Transform, no R15.

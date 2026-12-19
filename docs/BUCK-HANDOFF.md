@@ -1,3 +1,13 @@
+## Update 2026-12-19 17:32 CST (Saturday) (BUCK) - pickaxe feel pass 101 closed (TEST ONLY)
+
+- **Pass 101 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS101.md`: fix commit `78b632d6d`; byte-identical BETA/map `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`; carry hash `01b48b93b37f1183`. Protected pickaxe, HUD, tool owner, ride, Save, movement, mine, origin files, `MineLifeClient.luau` and `SAVE-LOCK.md` untouched. Pass 98 Part A parity report stands.
+- **Target 1:** Carry death clears all motion and pose fields, detaches, writes one reset and resets; respawn attach starts clean. Protected `MineLifeClient` pattern reset stays an outside-lane owner decision and no listener was added; respawn uses existing CharacterAdded/Removing patternReset.
+- **Target 2:** teleport or zone jump while stowed keeps full carry weight, shoulder wake and tier key with no restore to hand.
+- **Target 3:** stowed tier swap keeps weight one and new tier grip geometry on same-tool and cross-tool swaps, with no pull forward or swing.
+- **Target 4:** Juice death and respawn call `stopHitSounds`, bump sound and tier epochs, clear impact tier and arc clock; delayed callbacks stop; next swing binds held tier and syncs head point.
+- **Checks:** fail-first `Ran 20 tests in 0.059s FAILED (failures=20)`; after fix `Ran 20 tests in 0.090s OK`; focused pickaxe 2341 tests 195 failures 56 errors skipped 227 (same total 251 baseline, 0 new); pass 95/96/97/98 80 tests 20 failures all outside-lane PhysicalMining parity; parser skipped 3; 20 `pickaxe feel pass 101` TEST ONLY ledger rows; proof `captures/pickaxe-feel-pass101/`.
+- **Owed / flags:** phone and TahaLaptop Studio Play check of pass 101 items 1-5; owner decision on protected `MineLifeClient` pattern reset listener; owner and Boofy decide pass 98 Part A map sync and old pins; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ## Update 2026-12-19 17:20 CST (Saturday) (BUCK) - pickaxe feel pass 100 milestone closed (TEST ONLY)
 
 - **Pass 100 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS100.md` ends with the milestone Pass 100 summary; fix commit `d01c23a00`; byte-identical BETA/map `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`; carry hash `f82d25204d05df23`. Protected pickaxe, HUD, tool owner, ride, Save, movement, mine, origin files and `SAVE-LOCK.md` untouched. Pass 98 Part A parity report stands.

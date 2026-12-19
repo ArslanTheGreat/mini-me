@@ -1,3 +1,7 @@
+## 2026-12-19 17:32 CST (Saturday) - pickaxe feel pass 101 closed (TEST ONLY)
+
+- Pass 101 fix `78b632d6d`: Carry death pose cleanup and reset, stowed teleport pose and tier keep, stowed same-tool and cross-tool tier swap keep stow weight and new grip; Juice death and respawn sound epoch stop and held tier bind. Target 1 pattern reset outside-lane owner decision in protected `MineLifeClient`; no listener added. Pass 98 Part A stands. 20 fail-first then 20 OK; focused pickaxe 2341 tests 195 failures 56 errors skipped 227 (same total 251 baseline, 0 new); pass 95/96/97/98 80 tests 20 outside-lane PhysicalMining failures; parser skipped 3; ledger/queue clean; proof captures/pickaxe-feel-pass101/. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## 2026-12-19 17:20 CST (Saturday) - pickaxe feel pass 100 milestone closed (TEST ONLY)
 
 - Pass 100 fix `d01c23a00`: Carry third-beat swap abort and pose clear, ChildRemoved/Unequipped drop watchers, immediate tier geometry refresh; Juice head point tier sync. Target 1 pattern reset reported outside lane (`MineLifeClient` ignores `HG_PickSwingReset`). Pass 98 Part A report stands. 20 fail-first then 20 OK; focused pickaxe 2321 tests 195 failures 56 errors skipped 227 (same total 251 baseline, 0 new); pass 95/96/97/98 80 tests 20 outside-lane PhysicalMining failures; parser skipped 3; ledger/queue clean; proof captures/pickaxe-feel-pass100/. TEST ONLY, 0 Studio Play frames, no save, no publish.
