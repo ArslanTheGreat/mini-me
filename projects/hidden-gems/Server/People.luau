@@ -1621,6 +1621,41 @@ local function animateWalk(entry, dt: number, moving: boolean)
 	end
 end
 
+-- Pass 57 target 4: a wall or stall between the walker and the player blocks the look-at.
+-- The ray excludes the walker itself and every player body, so only world geometry blocks it.
+local function facingBlocked(entry, here: Vector3, nearest: Vector3): boolean
+	local ok, blocked = pcall(function()
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		local exclude = {}
+		if entry.model then
+			table.insert(exclude, entry.model)
+		end
+		if entry.root then
+			table.insert(exclude, entry.root)
+		end
+		for _, plr in ipairs(Players:GetPlayers()) do
+			local ch = plr.Character
+			if ch then
+				table.insert(exclude, ch)
+			end
+		end
+		params.FilterDescendantsInstances = exclude
+		local from = Vector3.new(here.X, here.Y + 1.5, here.Z)
+		local to = Vector3.new(nearest.X, nearest.Y + 1.5, nearest.Z)
+		local dir = to - from
+		if not finite(dir.X) or not finite(dir.Y) or not finite(dir.Z) or dir.Magnitude < 0.05 then
+			return false
+		end
+		local hit = workspace:Raycast(from, dir, params)
+		return hit ~= nil
+	end)
+	if ok then
+		return blocked == true
+	end
+	return true
+end
+
 local function turnBody(entry, dt: number, nearest: Vector3?, best: number)
 	local root = entry.root
 	if not root then
@@ -1644,7 +1679,7 @@ local function turnBody(entry, dt: number, nearest: Vector3?, best: number)
 	-- Pass 47 rounds 07/09/14/19: talk range, return to home after close, and fixed sitters/girls.
 	local reach = if entry.talkFace then 10 else 7
 	if not entry.returning and not entry.sit and not entry.homeOnly and nearest and best < reach and finite(nearest.X) and finite(nearest.Y) and finite(nearest.Z)
-		and math.abs(nearest.Y - here.Y) <= 3.5 then
+		and math.abs(nearest.Y - here.Y) <= 3.5 and not facingBlocked(entry, here, nearest) then
 		local dx, dz = nearest.X - here.X, nearest.Z - here.Z
 		if finite(dx) and finite(dz) and dx * dx + dz * dz > 0.04 then
 			-- Pass 42 round 12: guard the nearest door look target inside pcall.
