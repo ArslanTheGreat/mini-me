@@ -1,3 +1,8 @@
+## 2026-12-19 00:53 CST (Saturday) - pickaxe feel pass 90 closed (TEST ONLY)
+
+- Pickaxe feel pass 90 landed on main `5bca6000c`: 20 fresh fail-first TEST ONLY rounds separating swing stage 1-3 from seam stage 0-3, one swing stage order in carry and juice, carry agreement after passes 86-89, `watchSeamStage` listener checks, pass 90 ready prints. Focused 20 OK, focused pickaxe 2121 OK (skipped=227), movement 65 OK (skipped=1), count mirror 9529 on merged tree, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/pickaxe-feel-pass90/, doc PICKAXE-FEEL-PASS90.md.
+- Owed: TahaLaptop and phone Studio Play check of pass 90 items 1-5; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## Update 2026-12-19 00:44 CST (Saturday) (BUCK) - pickaxe feel pass 89 closed (TEST ONLY)
 
 - **Pass 89 closed (TEST ONLY).** Fix commit `4853381b1`; BETA/map Juice byte-identical; Carry, PickaxeJuice and server untouched. Slot owner recycles cleanly across A, B, C, A; bad stage data clamps or falls back; caches prune gone, idle and far seams; INTACT reset clears cues mid-look; no parts per hit.

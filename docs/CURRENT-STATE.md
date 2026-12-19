@@ -1,3 +1,7 @@
+## 2026-12-19 00:53 CST (Saturday) - pickaxe feel pass 90 closed (TEST ONLY)
+
+- Pickaxe feel pass 90 fix `5bca6000c`: carry and juice read swing stage `HG_ImpactStage`, `HG_ComboStage`, `HG_SwingStage` clamped 1-3; seam stage stays `Stage`, `DamageStage`, `StageName` 0-3; carry writes only `HG_PickCarry*` and `HG_PickSwingReset`; `watchSeamStage` writes no attributes and disconnects on drop, respawn, rejoin and reset; pass 90 ready prints added. 20 fail-first then 20 OK; focused pickaxe 2121 OK (skipped=227); movement 65 OK (skipped=1); count mirror 9529; proof ledger clean; QUEUE OK. TEST ONLY, 0 Studio Play frames, no save, no publish; owed TahaLaptop and phone Studio Play check.
+
 ## Update 2026-12-19 00:44 CST (Saturday) (BUCK) - pickaxe feel pass 89 closed (TEST ONLY)
 
 - **Pass 89 closed:** fix commit `4853381b1`; slot recycling, bad stage data clamp, cache pruning, mid-look INTACT reset and no parts per hit in `PickaxeJuiceClient.luau` only. `PickaxeCarry.luau`, `PickaxeJuice.luau`, server untouched; pass 88 and earlier values kept.

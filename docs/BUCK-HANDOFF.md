@@ -1,3 +1,10 @@
+## Update 2026-12-19 00:53 CST (Saturday) (BUCK) - pickaxe feel pass 90 closed (TEST ONLY)
+
+- **Pass 90 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS90.md`: fix commit `5bca6000c`; byte-identical BETA/map `PickaxeCarry.luau` (sha256 `012e982426ac7f2b`) and `PickaxeJuiceClient.luau`. `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, server, movement, mine, Boofy's 13 read-only files, `MineLifeClient.luau` and `SAVE-LOCK.md` untouched.
+- **Faults fixed:** carry and juice now share swing stage order `HG_ImpactStage`, `HG_ComboStage`, `HG_SwingStage` clamped 1-3 with bad-data guards; seam stage stays `Stage`, `DamageStage`, `StageName` 0-3; carry writes only `HG_PickCarry*` and `HG_PickSwingReset`; `watchSeamStage` writes no attributes and disconnects on drop, respawn, rejoin and reset; new pass 90 ready prints and constants.
+- **Checks:** failing first `Ran 20 tests in 0.036s FAILED (failures=17, errors=3)`; after fix `Ran 20 tests in 0.024s OK`; focused pickaxe `Ran 2121 tests in 1.806s OK (skipped=227)`; movement `Ran 65 tests in 0.253s OK (skipped=1)`; count mirror 9529 before merge, 9529 final on merged tree; ledger, queue and heading checks clean; 20 TEST ONLY ledger rows; proof `captures/pickaxe-feel-pass90/` (20 source SVG mockups + notes).
+- **Owed / flags:** phone and Studio Play check on TahaLaptop and the owner's phone (pass 90 checklist in `docs/PICKAXE-FEEL-PASS90.md`); open owner calls stay; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## Update 2026-12-19 00:44 CST (Saturday) (BUCK) - pickaxe feel pass 89 closed (TEST ONLY)
 
 - **Pass 89 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS89.md`: fix commit `4853381b1`; byte-identical BETA/map `PickaxeJuiceClient.luau` (224284 B, sha256 `45a2d9a54b15dadd`). `PickaxeCarry.luau`, `PickaxeJuice.luau` and server untouched.
