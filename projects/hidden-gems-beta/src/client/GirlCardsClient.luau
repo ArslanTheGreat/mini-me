@@ -1855,7 +1855,7 @@ function drawPageNow()
 		end
 	end
 	countLabel.Text = CardArt.binderSummary(visibleMet, visibleTotal)
-	countLabel:SetAttribute("Complete", visibleTotal > 0 and visibleMet == visibleTotal)
+	countLabel:SetAttribute("Complete", total > 0 and metCount == total and visibleTotal > 0 and visibleMet == visibleTotal)
 
 	local order = 0
 	for _, tier in ipairs(Roster.tiers) do

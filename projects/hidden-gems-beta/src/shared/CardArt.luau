@@ -899,7 +899,6 @@ CardArt.LOCKED_NAME = "? ? ?"
 CardArt.LOCKED_ABILITY = "? ? ?"
 CardArt.LOCKED_STATS = "LOCKED"
 CardArt.LOCKED_TITLE = "CARD - NOT MET"
-CardArt.LOCKED_PAGE = "Meet her in the mine to unlock this card."
 
 local function gridMetrics(count, width, gap)
 	local n = tonumber(count) or 0
@@ -2981,7 +2980,8 @@ function CardArt.page(parent, g, opts)
 		if not string.find(lockedZone, "%S") then
 			lockedZone = "?"
 		end
-		sentence.Text = CardArt.LOCKED_PAGE .. " " .. lockedZone
+		-- Pass 52: the locked detail shows the same zone hint as the face, nothing more.
+		sentence.Text = lockedZone
 		facts.Text = "HIDDEN"
 		bondLine.Text = "LV ? - BOND ?%"
 		bondFill.Size = UDim2.fromScale(0, 1)
