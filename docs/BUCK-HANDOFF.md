@@ -1,3 +1,9 @@
+## Update 2026-12-19 03:20 CST (Saturday) (BUCK) - NPC audit pass 54 origin merge: origin/main 212481683 kept both sides, final count mirror 9869, focused 20 OK, all NPC 1092 OK (skipped=172) (TEST ONLY)
+
+- Merge commit `1b2c2556e` merged origin/main `212481683` (card audit pass 56 and pickaxe feel passes 94-95) keeping both sides; fix/tests `fdab0c453`, close `d456620f7`, proofs, ledger rows and headings intact.
+- After merge: focused pass 54 20 OK; all NPC 1092 OK (skipped=172); old pins 3 OK; BETA/map NpcTalk/TalkBox/TownFolk byte-identical; final count mirror 9869 (origin 9849 + 20 pass 54 tests); proof ledger clean; QUEUE OK; heading tests 11 OK.
+- Owed: TahaLaptop Studio Play check of pass 54 checklist in docs/NPC-AUDIT-PASS54.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
+
 ## Update 2026-12-19 03:01 CST (Saturday) (BUCK) - NPC audit pass 54 closed: focused 20 OK, all NPC 1092 OK (skipped=172), 0 Studio Play frames (TEST ONLY)
 
 - Pass 54 started on `828e28e70`; fix/tests `fdab0c453`; 20 fail-first rounds in NpcTalk, TalkBox, Guidance and TownFolk (both copies). DeepWell coordinates checked correct, no edit. Guidance keeps its intentional map block.

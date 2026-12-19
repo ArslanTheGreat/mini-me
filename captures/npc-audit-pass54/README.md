@@ -9,3 +9,8 @@
 - BETA/map byte-identical: NpcTalk, TalkBox and TownFolk; Guidance keeps its intentional map block and carries the same Sedge hint change in both copies.
 - 20 rounds under `round-01..20/`, each with `report.md`, `evidence.json`, `checks.log`.
 - TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+## Origin merge
+
+- Merge `1b2c2556e` merged origin/main `212481683` (card audit pass 56 and pickaxe feel passes 94-95) keeping both sides.
+- Final count mirror 9869 (origin 9849 + 20 pass 54 tests); after merge focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, proof ledger clean, QUEUE OK, heading tests 11 OK.

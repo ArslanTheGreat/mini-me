@@ -1,3 +1,7 @@
+## 2026-12-19 03:20 CST (Saturday) - NPC audit pass 54 origin merge (TEST ONLY)
+
+- Origin/main `212481683` (card audit pass 56 and pickaxe feel passes 94-95) kept both sides in `1b2c2556e`; final count mirror 9869 (origin 9849 + 20 pass 54 tests); after merge focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, BETA/map NpcTalk/TalkBox/TownFolk byte-identical, proof ledger clean, QUEUE OK, heading tests 11 OK; fix/tests `fdab0c453`, close `d456620f7`; TahaLaptop Studio Play checklist owed.
+
 ## 2026-12-19 03:01 CST (Saturday) - NPC audit pass 54 closed (TEST ONLY)
 
 - NPC audit pass 54 landed on `828e28e70` with fix/tests `fdab0c453`: 20 fresh fail-first rounds for NpcTalk stale hold release before a second talk (click and prompt), TalkBox forced 10-stud walk-away close and anchor clear, Guidance Sedge `THE PLAZA WELL` hint, DeepWell portal check and nine TownFolk look targets at the moved find rows; focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, count mirror 9809 before origin merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass54/, doc NPC-AUDIT-PASS54.md.

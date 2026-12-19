@@ -1,3 +1,7 @@
+## Update 2026-12-19 03:20 CST (Saturday) (BUCK) - NPC audit pass 54 origin merge 212481683 kept both sides (TEST ONLY): final count mirror 9869, focused 20 OK, all NPC 1092 OK (skipped=172)
+
+Merge `1b2c2556e` kept pass 54 fixes, tests, proofs and records beside origin card audit pass 56 and pickaxe feel passes 94-95; doc `docs/NPC-AUDIT-PASS54.md`, proof `captures/npc-audit-pass54/`; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
+
 ## Update 2026-12-19 03:01 CST (Saturday) (BUCK) - NPC audit pass 54 closed (TEST ONLY): focused 20 OK, all NPC 1092 OK (skipped=172), count mirror 9809 before origin merge
 
 NPC audit pass 54 landed on `828e28e70` with fix/tests `fdab0c453`; doc `docs/NPC-AUDIT-PASS54.md`, proof `captures/npc-audit-pass54/`; 20 TEST ONLY ledger rows; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
