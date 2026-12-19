@@ -1,0 +1,14 @@
+{
+  "pass": 55,
+  "round": 4,
+  "map_file": "projects/hidden-gems/Server/Ride.luau (map-only)",
+  "area": "saved walk restore",
+  "fault": "Ride.mount saved raw JumpPower and restore wrote WALK instead of the saved base walk, so skates and mounts lost a finite base walk after dismount.",
+  "fix": "Save walk on every ride record and restore finite saved.walk for skates, bike and reli-bike.",
+  "test": "scripts/test/test_map_pass55_round04.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "9d8caa054",
+  "studio_play_frames": 0,
+  "test_only": true
+}

@@ -1,0 +1,14 @@
+{
+  "pass": 55,
+  "round": 6,
+  "map_file": "projects/hidden-gems/Server/Ride.luau (map-only)",
+  "area": "drop restore path",
+  "fault": "Ride.drop restored only when worn was set, so a leftover jump record, model or BETA_RideHipBase could keep a modified humanoid.",
+  "fix": "Restore when worn, jump[player], a model or BETA_RideHipBase is present.",
+  "test": "scripts/test/test_map_pass55_round06.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "9d8caa054",
+  "studio_play_frames": 0,
+  "test_only": true
+}

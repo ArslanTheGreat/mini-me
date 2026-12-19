@@ -1,0 +1,14 @@
+{
+  "pass": 55,
+  "round": 18,
+  "map_file": "projects/hidden-gems/Client/RideClient.luau (map-only)",
+  "area": "phone tap lock",
+  "fault": "RideClient bound the RIDE button with no tap lock, so a double tap on a phone sent two toggles on one press.",
+  "fix": "Add an asking flag around ask(id) so a second Activated tap is ignored while the first is in flight.",
+  "test": "scripts/test/test_map_pass55_round18.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "9d8caa054",
+  "studio_play_frames": 0,
+  "test_only": true
+}

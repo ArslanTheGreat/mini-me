@@ -1,0 +1,14 @@
+{
+  "pass": 55,
+  "round": 7,
+  "map_file": "projects/hidden-gems/Server/Ride.luau (map-only)",
+  "area": "hip base restore",
+  "fault": "Ride.restore wrote a stale or non-finite BETA_RideHipBase back into HipHeight and skipped the clear when base was false.",
+  "fix": "Read rawBase, restore a finite HipHeight fallback and clear BETA_RideHipBase when rawBase is not nil.",
+  "test": "scripts/test/test_map_pass55_round07.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "9d8caa054",
+  "studio_play_frames": 0,
+  "test_only": true
+}

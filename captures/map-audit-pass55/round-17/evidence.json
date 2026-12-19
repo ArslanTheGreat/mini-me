@@ -1,0 +1,14 @@
+{
+  "pass": 55,
+  "round": 17,
+  "map_file": "projects/hidden-gems/Client/RideClient.luau (map-only)",
+  "area": "STOP guard",
+  "fault": "RideClient paint showed STOP for any truthy riding value, including an unknown ride id.",
+  "fix": "Show STOP only for a known string riding id.",
+  "test": "scripts/test/test_map_pass55_round17.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "9d8caa054",
+  "studio_play_frames": 0,
+  "test_only": true
+}

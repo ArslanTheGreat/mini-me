@@ -1,0 +1,14 @@
+{
+  "pass": 55,
+  "round": 16,
+  "map_file": "projects/hidden-gems/Client/RideClient.luau (map-only)",
+  "area": "BIKE and RELI labels",
+  "fault": "RideClient painted bike and reli-bike with the generic RIDE label instead of naming each ride.",
+  "fix": "Paint bike as BIKE and reli_bike as RELI in the existing label colour.",
+  "test": "scripts/test/test_map_pass55_round16.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "9d8caa054",
+  "studio_play_frames": 0,
+  "test_only": true
+}
