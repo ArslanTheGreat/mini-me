@@ -8,4 +8,4 @@
 - doc: docs/CARD-AUDIT-PASS54.md
 - fix/tests commit: 99d2eba96
 - close-out commit: 73c9b7138
-- origin merge: d45b6b367 (origin/main eb0034655); kept both sides; final merged tree 9629 tests
+- origin merge: d45b6b367 (origin/main eb0034655); then second merge 87d39b8d5 (origin/main dbe846ebb); kept both sides each time; final merged tree 9649 tests
