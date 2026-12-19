@@ -726,9 +726,13 @@ function Look.heights()
 	-- the stair up from the street, along -Z, its top step touching the terrace edge
 	stair(CFrame.new(3760, streetY, 884), 9, stairRise, -2.1, folder("Stairs", root))
 	-- a hidden ramp under the steps: the steps are the look, the ramp is the walk
-	local rampAngle = math.atan((deckY - streetY - 1) / 20)
-	local rampUp = part("Stair ramp", CFrame.new(3760, (streetY + deckY) / 2 + 0.2, 878) * CFrame.Angles(rampAngle, 0, 0),
-		Vector3.new(7, 0.6, 24), P.timberDark, M.WoodPlanks, folder("Stairs", root))
+	-- Pass 45: the hidden ramp follows the stair line from the street z 884 to the terrace edge z 867.
+	local deckTop = deckY + 0.45
+	local rampRise = deckTop - streetY
+	local rampAngle = math.atan(rampRise / 17)
+	local rampMidY = (streetY + deckTop) / 2
+	local rampUp = part("Stair ramp", CFrame.new(3760, rampMidY - 0.3 * math.cos(rampAngle), 875.5 - 0.3 * math.sin(rampAngle)) * CFrame.Angles(rampAngle, 0, 0),
+		Vector3.new(7, 0.6, math.sqrt(17 * 17 + rampRise * rampRise)), P.timberDark, M.WoodPlanks, folder("Stairs", root))
 	rampUp.Transparency = 1
 	rampUp.CanCollide = true
 	rampUp.CanQuery = true
@@ -740,8 +744,10 @@ function Look.heights()
 		made += 1
 	end
 	stair(CFrame.new(3760, streetY, 971.8), 9, stairRise, -2.1, folder("Stairs", root))
-	local rampDown = part("Stair ramp", CFrame.new(3760, (streetY + deckY) / 2 + 0.2, 963) * CFrame.Angles(rampAngle, 0, 0),
-		Vector3.new(7, 0.6, 24), P.timberDark, M.WoodPlanks, folder("Stairs", root))
+	-- Pass 45: the lower hidden ramp follows the stair line from the landing edge z 955 to the street z 971.8.
+	local downAngle = math.atan(rampRise / 16.8)
+	local rampDown = part("Stair ramp", CFrame.new(3760, rampMidY - 0.3 * math.cos(downAngle), 963.4 - 0.3 * math.sin(downAngle)) * CFrame.Angles(downAngle, 0, 0),
+		Vector3.new(7, 0.6, math.sqrt(16.8 * 16.8 + rampRise * rampRise)), P.timberDark, M.WoodPlanks, folder("Stairs", root))
 	rampDown.Transparency = 1
 	rampDown.CanCollide = true
 	rampDown.CanQuery = true

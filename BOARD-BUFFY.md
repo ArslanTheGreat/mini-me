@@ -1,3 +1,10 @@
+### [2026-12-19 04:29] FROM: BUCK
+
+**claim holds; map audit pass 45 on main 2d9c845aa: 20 fresh fail-first non-mine walkability fixes in town and streets (TEST ONLY, 0 Play frames)**
+
+Pass 44 is closed on main 2d9c845aa; pass 45 is free. Scope: walkable geometry and collision on spawn, plaza, street, cutting house doorway, claim pads, terrace, rope bridge, stairs, great tree climb route and hollow entrance; BETA/map copies stay byte-identical.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. SAVE-LOCK.md, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine/mouth/seams/colours/payout stay untouched.
+
 ### [2026-12-19 04:28] FROM: BUCK
 
 **claim holds; map audit pass 44 origin merge final: origin/main 39931382c kept both sides, final count mirror 8869, focused 20 OK and own pins 80 OK (TEST ONLY)**
