@@ -1,0 +1,18 @@
+{
+  "pass": 44,
+  "round": 1,
+  "title": "TalkBox.short guards the cut period suffix inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "7639ff21e",
+  "merge_commit": "6f3027065",
+  "test_file": "scripts/test/test_npc_pass44_round01.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/client/TalkBox.luau",
+    "projects/hidden-gems/Client/TalkBox.luau",
+    "scripts/test/test_npc_pass44_round01.py"
+  ]
+}

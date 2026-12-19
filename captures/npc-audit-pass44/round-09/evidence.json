@@ -1,0 +1,18 @@
+{
+  "pass": 44,
+  "round": 9,
+  "title": "People.animateIdle guards the attentive idle sway zero inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "7639ff21e",
+  "merge_commit": "6f3027065",
+  "test_file": "scripts/test/test_npc_pass44_round09.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/People.luau",
+    "projects/hidden-gems/Server/People.luau",
+    "scripts/test/test_npc_pass44_round09.py"
+  ]
+}

@@ -1,3 +1,9 @@
+## Update 2026-12-18 20:58 CST (Friday) (BUCK) - NPC audit pass 44 closed on the repo side: 20 fresh TEST ONLY pcall guard rounds, focused 20 OK, all NPC 892 OK (skipped=12), 0 Play frames
+
+- **Pass 44 closed (TEST ONLY), pass 43 kept intact.** `docs/NPC-AUDIT-PASS44.md`: pass 43 closed on main at `546711b88`; origin/main `29bb826c5` was merged keeping both sides in `6f3027065`. 20 fresh guard rounds on TalkBox, NpcTalk, People, TownFolk and DeepWell (4 each); BETA/map copies byte-identical for all five files.
+- **Checks:** failing first `Ran 20 tests in 0.282s FAILED (failures=20)`; focused pass 44 `Ran 20 tests in 0.272s OK`; all NPC `Ran 892 tests in 10.020s OK (skipped=12)`; count mirror 8694 (2 OK); `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`; 20 `npc pass 44` TEST ONLY ledger rows; proof `captures/npc-audit-pass44/round-01..20/`.
+- **Owed / next:** TahaLaptop Studio Play check for pass 27, pass 28, pass 40, pass 41, pass 42, pass 43 and five play-fault checks; outfit colour decision stays with owner; no NPC pass 45 started; TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy read-only files, protected `Pickaxe.luau`, movement and mine untouched.
+
 ## Update 2026-12-18 20:36 CST (Friday) (BUCK) - map audit pass 42 closed on the repo side (TEST ONLY)
 
 - **Done:** map audit pass 42 was claimed 20:18 CST on fetched main `3ea5f0969` after pass 41 was closed, and closed with 20 fresh TEST ONLY non-mine map fixes at `67696f25b` in byte-identical BETA/map `RusticShapes`, `GreatTreeRoute`, `RusticLook` and `Clutter` outside the mine. Proof `captures/map-audit-pass42/round-01..20/` (`report.md`, `evidence.json`, `checks.log`), doc `docs/MAP-AUDIT-PASS42.md`, 20 `map pass 42` TEST ONLY ledger rows; pass 41 and other lanes untouched.

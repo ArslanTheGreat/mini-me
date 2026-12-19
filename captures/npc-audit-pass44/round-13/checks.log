@@ -1,0 +1,3 @@
+BEFORE FIX: FAIL: test_round13_guard (scripts.test.test_npc_pass44_round13.NpcPass44Round13.test_round13_guard) (per-round baseline failed before fix; combined baseline ran 20 tests with 20 failures)
+AFTER FIX: OK (focused pass44 Ran 20 tests OK)
+REGRESSION: all NPC Ran 892 tests in 10.020s OK (skipped=12)
