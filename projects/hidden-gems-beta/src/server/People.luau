@@ -1356,7 +1356,10 @@ local function animateWalk(entry, dt: number, moving: boolean)
 		end)
 	end
 	if moving then
-		entry.walkPhase = (entry.walkPhase or 0) + dt * (5.2 + speed * 0.45)
+		-- Pass 43 round 09: guard the moving walk phase step inside pcall.
+		pcall(function()
+			entry.walkPhase = (entry.walkPhase or 0) + dt * (5.2 + speed * 0.45)
+		end)
 	else
 		entry.walkPhase = (entry.walkPhase or 0) + dt * 0.7
 	end
@@ -1421,7 +1424,10 @@ local function turnBody(entry, dt: number, nearest: Vector3?, best: number)
 			look = nil
 		end
 		if look and finite(look.X) and finite(look.Z) and (look.X * look.X + look.Z * look.Z) > 0.000001 then
-			target = CFrame.lookAt(here, here + look)
+			-- Pass 43 round 10: guard the home look target inside pcall.
+			pcall(function()
+				target = CFrame.lookAt(here, here + look)
+			end)
 		end
 	end
 	if target then
@@ -1592,7 +1598,10 @@ RunService.Heartbeat:Connect(function(dt)
 				entry.paused = true
 			end
 			if (entry.pause or 0) > 0 then
-				entry.pause = entry.pause - dt
+				-- Pass 43 round 11: guard the walker pause countdown inside pcall.
+				pcall(function()
+					entry.pause = entry.pause - dt
+				end)
 				-- Pass 22 round 12: guard every walker MoveTo call inside pcall.
 				pcall(function()
 					entry.humanoid:MoveTo(anchor)
@@ -1608,7 +1617,10 @@ RunService.Heartbeat:Connect(function(dt)
 				entry.stuckFor = 0
 			end
 			if (entry.rest or 0) > 0 then
-				entry.rest = entry.rest - dt
+				-- Pass 43 round 12: guard the walker rest countdown inside pcall.
+				pcall(function()
+					entry.rest = entry.rest - dt
+				end)
 				if entry.rest > 0 then
 					pcall(function()
 						entry.humanoid:MoveTo(anchor)

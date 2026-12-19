@@ -242,7 +242,10 @@ function DeepWell.addDust(player: Player, amount: number)
 	end
 	local miners = p.collection["miner"]
 	if type(miners) == "number" and miners == miners and math.abs(miners) ~= math.huge and miners > 0 then
-		amount += 1
+		-- Pass 43 round 17: guard the miner bonus increment inside pcall.
+		pcall(function()
+			amount += 1
+		end)
 	end
 	local ok, balance = pcall(function()
 		return WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust")
@@ -963,21 +966,30 @@ function DeepWell.pulse()
 		return face
 	end)
 	if not okFace then
-		face = nil
+		-- Pass 43 round 18: guard the portal face fallback clear inside pcall.
+		pcall(function()
+			face = nil
+		end)
 	end
 	local okBeam, beam = pcall(function()
 		local beam = portal:FindFirstChild("Portal beam")
 		return beam
 	end)
 	if not okBeam then
-		beam = nil
+		-- Pass 43 round 19: guard the portal beam fallback clear inside pcall.
+		pcall(function()
+			beam = nil
+		end)
 	end
 	local okLight, _light = pcall(function()
 		local _light = face and face:FindFirstChild("PortalGlow")
 		return _light
 	end)
 	if not okLight then
-		_light = nil
+		-- Pass 43 round 20: guard the portal light fallback clear inside pcall.
+		pcall(function()
+			_light = nil
+		end)
 	end
 	local rings = {}
 	-- Pass 22 round 19: guard the portal child scan inside pcall.

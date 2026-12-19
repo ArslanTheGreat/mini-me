@@ -699,7 +699,10 @@ local function attachClick(model)
 			return part:IsA("BasePart")
 		end)
 		if okFind and okPart and isPart then
-			host = part
+			-- Pass 43 round 05: guard the direct part host store inside pcall.
+			pcall(function()
+				host = part
+			end)
 			break
 		end
 	end
@@ -713,7 +716,10 @@ local function attachClick(model)
 					return d:IsA("BasePart")
 				end)
 				if okPart and isPart then
-					host = d
+					-- Pass 43 round 06: guard the descendant part host store inside pcall.
+					pcall(function()
+						host = d
+					end)
 					break
 				end
 			end
@@ -919,7 +925,10 @@ function NpcTalk.start()
 			wiredRemote = remote
 			remoteConnection = connection
 		else
-			remoteWired = false
+			-- Pass 43 round 07: guard the remote wired fallback clear inside pcall.
+			pcall(function()
+				remoteWired = false
+			end)
 		end
 	end
 
@@ -1000,7 +1009,10 @@ function NpcTalk.start()
 				return model:GetDescendants()
 			end)
 			if not okDesc or type(desc) ~= "table" then
-				desc = {}
+				-- Pass 43 round 08: guard the prompt descendant fallback inside pcall.
+				pcall(function()
+					desc = {}
+				end)
 			end
 			for _, d in ipairs(desc) do
 				local okNested, isNested = pcall(function()

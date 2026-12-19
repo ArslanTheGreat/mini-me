@@ -1,0 +1,18 @@
+{
+  "pass": 43,
+  "round": 7,
+  "title": "NpcTalk.start guards the remote wired fallback clear inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "d1109b73d",
+  "merge_commit": "4c5e02988",
+  "test_file": "scripts/test/test_npc_pass43_round07.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/NpcTalk.luau",
+    "projects/hidden-gems/Server/NpcTalk.luau",
+    "scripts/test/test_npc_pass43_round07.py"
+  ]
+}

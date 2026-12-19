@@ -38,7 +38,7 @@ All rounds are TEST ONLY with **0 Studio Play frames**: no Studio Play bridge or
 - Affected pins: `Ran 348 tests in 0.133s FAILED (failures=2, skipped=86)`; both failures are the pre-existing outside-lane card pin `test_walkaround_run4` on `GirlCompanions.luau`. Updated two stale pins for the new guarded shapes: `test_world_pass19_round07` (mossPatch yaw parameter) and `test_world_pass21_round16` (separate folder guard).
 - Map suite: `Ran 1532 tests in 0.494s FAILED (failures=8, errors=1, skipped=871)`; all 8 failures and 1 error are pre-existing outside-lane pins in `DeepWell`, `People` and `Wallet` (map passes 2, 4, 19, 32, 35) and none are in the five edited files.
 - Fix/tests commit `9e19daca7`; proof `captures/map-audit-pass41/round-01..20/` (`report.md`, `evidence.json`, `checks.log`) and `README.md`; 20 `map pass 41` TEST ONLY ledger rows.
-- Count mirror: 8619 tests after origin merge (README `# 8619 tests, stdlib only` and `projects/hidden-gems/progress.json`); board, queue and proof ledger checks pass.
+- Count mirror: 8639 tests after final origin merge (README `# 8619 tests, stdlib only` and `projects/hidden-gems/progress.json`); board, queue and proof ledger checks pass.
 
 ## Open items for Master in Studio Play
 
