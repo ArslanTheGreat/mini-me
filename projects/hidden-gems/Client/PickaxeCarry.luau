@@ -61,6 +61,14 @@ PickaxeCarry.REST_YAW_DEG = -4
 PickaxeCarry.REST_ROLL_DEG = -8
 PickaxeCarry.CARRY_SIDE_CAP = 0.12
 PickaxeCarry.CARRY_BACK_CAP = 0.12
+-- Pickaxe feel pass 73: clear idle rest from the head and torso, keep gait offsets clear of the body and camera.
+PickaxeCarry.REST_OUT_DEG = 4
+PickaxeCarry.REST_CLEAR_SIDE = 0.04
+PickaxeCarry.REST_CLEAR_LIFT = 0.03
+PickaxeCarry.CARRY_BODY_SIDE_MIN = -0.06
+PickaxeCarry.CARRY_GAIT_SIDE_CAP = 0.10
+PickaxeCarry.CARRY_CAMERA_BACK_MAX = 0.08
+PickaxeCarry.CARRY_HEAD_CAP = 0.08
 PickaxeCarry.FEEL_PASS = 8
 PickaxeCarry.FEEL_PASS_54 = 54
 PickaxeCarry.IDLE_REST_ROLL = 0.010
@@ -2338,6 +2346,23 @@ local function feelPose(st, clock, weight)
 		carryBackCap = 0.12
 	end
 	back = math.clamp(back, -carryBackCap, carryBackCap)
+	-- Pickaxe feel pass 73 round 04: keep the shoulder side offset off the torso so the shaft never crosses the body.
+	local carryBodySideMin = math.clamp(tonumber(PickaxeCarry.CARRY_BODY_SIDE_MIN) or -0.06, -0.12, 0)
+	if not isFiniteNumber(carryBodySideMin) then
+		carryBodySideMin = -0.06
+	end
+	side = math.max(side, carryBodySideMin)
+	-- Pickaxe feel pass 73 round 05: tighter gait side cap and camera back cap keep walk, run, jump and land clear of the body and camera.
+	local carryGaitSideCap = math.clamp(tonumber(PickaxeCarry.CARRY_GAIT_SIDE_CAP) or 0.10, 0.02, 0.12)
+	if not isFiniteNumber(carryGaitSideCap) then
+		carryGaitSideCap = 0.10
+	end
+	side = math.clamp(side, -carryGaitSideCap, carryGaitSideCap)
+	local carryCameraBackMax = math.clamp(tonumber(PickaxeCarry.CARRY_CAMERA_BACK_MAX) or 0.08, 0.02, 0.12)
+	if not isFiniteNumber(carryCameraBackMax) then
+		carryCameraBackMax = 0.08
+	end
+	back = math.clamp(back, -carryBackCap, carryCameraBackMax)
 	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut, drop = swingDrop, shift = shift, turnLead = turnLead, flip = strafeFlip, landBoost = landBoost, backStart = backStart, lean = swingLean, swingLift = swingLift, settle = runSettle, walkPush = walkPush, turnExit = turnExit, strafeSettle = strafeSettle, backSettle = backSettle, runPush = runPush, strafePush = strafePush, turnStart = turnStart, walkStop = walkStop, runStop = runStop }
 end
 
@@ -2370,6 +2395,14 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 	local bend = if feel and isFiniteNumber(feel.bend) then math.clamp(feel.bend, -0.2, 0.2) else 0
 	local pull = if feel and isFiniteNumber(feel.pull) then math.clamp(feel.pull, -0.2, 0.2) else 0
 	local dip = if feel and isFiniteNumber(feel.dip) then math.clamp(feel.dip, -0.15, 0.15) else 0
+	-- Pickaxe feel pass 73 round 06: cap head lift, back and bend so carry never whips the head through the body or camera.
+	local carryHeadCap = math.clamp(tonumber(PickaxeCarry.CARRY_HEAD_CAP) or 0.08, 0.02, 0.12)
+	if not isFiniteNumber(carryHeadCap) then
+		carryHeadCap = 0.08
+	end
+	headLift = math.clamp(headLift, -carryHeadCap, carryHeadCap)
+	headBack = math.clamp(headBack, -carryHeadCap, carryHeadCap)
+	bend = math.clamp(bend, -carryHeadCap, carryHeadCap)
 	safeOffset = Vector3.new(safeOffset.X + side, safeOffset.Y + lift - dip, safeOffset.Z + back - pull)
 	headAxis = (headAxis + Vector3.new(bend, headLift, headBack)).Unit
 	if headAxis.Y < 0.55 or headAxis.Z < 0.15 or math.abs(headAxis.X) > 0.55 then
@@ -2392,6 +2425,16 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 	end
 	local shoulderSide = math.clamp(side, -0.06, 0.06)
 	local grip = torsoPos + gripBase + Vector3.new(shoulderSide, lift - dip, back - pull)
+	local clearSide = tonumber(PickaxeCarry.REST_CLEAR_SIDE) or 0.04
+	if not isFiniteNumber(clearSide) then
+		clearSide = 0.04
+	end
+	grip = grip + Vector3.new(clearSide, 0, 0)
+	local clearLift = tonumber(PickaxeCarry.REST_CLEAR_LIFT) or 0.03
+	if not isFiniteNumber(clearLift) then
+		clearLift = 0.03
+	end
+	grip = grip + Vector3.new(0, clearLift, 0)
 	local okPivot, rawPivot = finiteVector3(PickaxeCarry.SHOULDER_PIVOT)
 	local pivotBase = if okPivot and rawPivot then rawPivot else Vector3.new(1, 0.5, 0)
 	local reach = tonumber(PickaxeCarry.SHOULDER_ARM_LENGTH) or 0.78
@@ -2426,6 +2469,12 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 		restRollDeg = -8
 	end
 	local handleCF = CFrame.fromMatrix(grip + shaft * 1.265, buttAxis, acrossAxis, tipsAxis) * CFrame.Angles(math.rad(math.clamp(restTiltDeg, -15, 15)), math.rad(math.clamp(restYawDeg, -15, 15)), math.rad(math.clamp(restRollDeg, -15, 15)))
+	-- Pickaxe feel pass 73 round 01: a small extra outward roll clears the pick head from the cheek in front and three-quarter views.
+	local restOutDeg = tonumber(PickaxeCarry.REST_OUT_DEG) or 4
+	if not isFiniteNumber(restOutDeg) then
+		restOutDeg = 4
+	end
+	handleCF = handleCF * CFrame.Angles(0, 0, math.rad(math.clamp(restOutDeg, -10, 10)))
 	local c1 = if finiteCFrame(carryC1) then carryC1 else CFrame.new(1.265, 0, 0)
 	carryInTorso = handleCF * c1
 	return armCFrame:Inverse() * carryInTorso
@@ -2498,6 +2547,16 @@ local function carryShoulderC0(st, feel): CFrame?
 	local pull = if feel and isFiniteNumber(feel.pull) then math.clamp(feel.pull, -0.2, 0.2) else 0
 	local shoulderSide = math.clamp(side, -0.06, 0.06)
 	local grip = torsoPos + gripBase + Vector3.new(shoulderSide, lift - dip, back - pull)
+	local clearSide = tonumber(PickaxeCarry.REST_CLEAR_SIDE) or 0.04
+	if not isFiniteNumber(clearSide) then
+		clearSide = 0.04
+	end
+	grip = grip + Vector3.new(clearSide, 0, 0)
+	local clearLift = tonumber(PickaxeCarry.REST_CLEAR_LIFT) or 0.03
+	if not isFiniteNumber(clearLift) then
+		clearLift = 0.03
+	end
+	grip = grip + Vector3.new(0, clearLift, 0)
 	local shoulderPos = torsoPos + pivot
 	local d = grip - shoulderPos
 	if d.Magnitude < 0.05 then
@@ -3174,6 +3233,7 @@ print("[Pick] carry feel pass 8 ready: run stop, sprint head, strafe run lean, t
 print("[Pick] carry feel pass 54 ready: shoulder rest idle roll, walk counter-sway, run bounce, jump tuck roll, landing settle roll")
 
 print("[Carry] feel pass 72 ready: idle shoulder rest sits behind shoulder with rest tilt, yaw and roll; walk, run, jump and land offsets capped")
+print("[Carry] feel pass 73 ready: idle rest clear side, lift and outward roll; gait body and camera caps; head swing cap")
 
 return PickaxeCarry
 

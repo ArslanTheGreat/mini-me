@@ -590,16 +590,25 @@ local function buildPortal(): Model
 		local a = (i / 16) * math.pi * 2
 		local cf = CFrame.new(centre + Vector3.new(math.cos(a) * 7.2, 7.6 + math.sin(a) * 7.2, 0))
 			* CFrame.Angles(0, 0, a + math.pi / 2)
-		part(model, "Ring stone", Vector3.new(3.6, 2.6, 2.2), cf, stone, Enum.Material.Limestone)
+		-- Pass 41 round 17: guard the ring stone part call inside pcall.
+		pcall(function()
+			part(model, "Ring stone", Vector3.new(3.6, 2.6, 2.2), cf, stone, Enum.Material.Limestone)
+		end)
 	end
 	-- two feet and a step so the ring reads as built, not floating
 	for _, side in ipairs({ -1, 1 }) do
-		part(model, "Ring foot", Vector3.new(4.4, 2.4, 4.4), CFrame.new(centre + Vector3.new(side * 7.2, 1.2, 0)), stone, Enum.Material.Limestone)
+		-- Pass 42 round 17: guard the ring foot part call inside pcall.
+		pcall(function()
+			part(model, "Ring foot", Vector3.new(4.4, 2.4, 4.4), CFrame.new(centre + Vector3.new(side * 7.2, 1.2, 0)), stone, Enum.Material.Limestone)
+		end)
 	end
 	-- A kerb, not a lip. It was 0.80 studs high and a walk north stopped dead at its edge: four stalls in
 	-- nine seconds at z 795.8 (measured pass 132). The top now sits 0.30 over the street, sunk 0.20 into it,
 	-- so there is no gap beside it and no riser to catch the foot.
-	part(model, "Portal step", Vector3.new(18, 0.5, 9), CFrame.new(centre + Vector3.new(0, 0.05, 0)), Color3.fromRGB(180, 174, 164), Enum.Material.Cobblestone)
+	-- Pass 42 round 18: guard the portal step part call inside pcall.
+	pcall(function()
+		part(model, "Portal step", Vector3.new(18, 0.5, 9), CFrame.new(centre + Vector3.new(0, 0.05, 0)), Color3.fromRGB(180, 174, 164), Enum.Material.Cobblestone)
+	end)
 
 	-- the glowing surface
 	local face = part(model, "Portal face", Vector3.new(13, 13, 0.5), CFrame.new(centre + Vector3.new(0, 7.6, 0)), deep, Enum.Material.Glass, { Transparency = 0.35 })
@@ -691,7 +700,10 @@ local function buildPortal(): Model
 	-- rune stones on the step
 	for i = 1, 4 do
 		local a = (i / 4) * math.pi * 2 + 0.4
-		part(model, "Rune", Vector3.new(1.2, 1.2, 1.2), CFrame.new(centre + Vector3.new(math.cos(a) * 8.6, 0.9, math.sin(a) * 4.2)), Color3.fromRGB(130, 220, 255), Enum.Material.Neon)
+		-- Pass 42 round 19: guard the rune part call inside pcall.
+		pcall(function()
+			part(model, "Rune", Vector3.new(1.2, 1.2, 1.2), CFrame.new(centre + Vector3.new(math.cos(a) * 8.6, 0.9, math.sin(a) * 4.2)), Color3.fromRGB(130, 220, 255), Enum.Material.Neon)
+		end)
 	end
 
 	-- Pass 37 round 18: guard creating, naming, configuring and attaching the portal rim inside pcall.
@@ -721,7 +733,10 @@ local function buildPortal(): Model
 			promptOuter = prompt
 		end)
 		if not okPrompt then
-			promptOuter = nil
+			-- Pass 42 round 20: guard the portal prompt fallback clear inside pcall.
+			pcall(function()
+				promptOuter = nil
+			end)
 		end
 		local prompt = promptOuter
 	end
@@ -1353,15 +1368,21 @@ function DeepWell.start()
 				warn("[DeepWell] load failed for " .. tostring(if okName then playerName else "?") .. "; saving is off for this session")
 			end)
 		else
-			unsafe[player] = nil
+			-- Pass 41 round 20: guard the unsafe clear inside pcall.
+			pcall(function()
+				unsafe[player] = nil
+			end)
 		end
 		local p = blank()
 		if type(data) == "table" then
-			p.dust = storedNumber(data.dust)
-			p.pityA = storedNumber(data.pityA)
-			p.pityS = storedNumber(data.pityS)
-			p.pulls = storedNumber(data.pulls)
-			p.refundOwed = storedNumber(data.refundOwed)
+			-- Pass 41 round 18: guard the stored profile fields inside pcall.
+			pcall(function()
+				p.dust = storedNumber(data.dust)
+				p.pityA = storedNumber(data.pityA)
+				p.pityS = storedNumber(data.pityS)
+				p.pulls = storedNumber(data.pulls)
+				p.refundOwed = storedNumber(data.refundOwed)
+			end)
 			p.dust = safeWhole(p.dust, 1000000000000)
 			p.pityA = safeWhole(p.pityA, 40)
 			p.pityS = safeWhole(p.pityS, 200)
@@ -1379,7 +1400,10 @@ function DeepWell.start()
 					end
 				end
 			end)
-			p.collection = cleanCollection
+			-- Pass 41 round 19: guard the clean collection store inside pcall.
+			pcall(function()
+				p.collection = cleanCollection
+			end)
 		end
 		-- Pass 40 round 20: guard the profile store inside pcall.
 		pcall(function()

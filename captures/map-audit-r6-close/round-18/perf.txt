@@ -1,0 +1,26 @@
+# Round 18 perf counts - BETA place 102583151469622
+# Before: saved v863, Studio Play, default viewport 991x452, noon (HG_HoldHour=12), HUD/character hidden.
+# After: saved v867, fresh Studio Play clean boot (bootlog ends guidebook ready > party > party ready), same viewport/noon/hide.
+
+## Before (v863) - _hg_tmp/r18/logs/base_v863.log
+town   radius140 parts=4290 lights=148 FPS=26.1 frames=105 elapsed=4.02 worst_ms=125.8
+tavern radius140 parts=643  lights=17  FPS=26.9 frames=108 elapsed=4.01 worst_ms=95.5
+deep   radius140 parts=239  lights=28  FPS=26.9 frames=108 elapsed=4.01 worst_ms=286.6
+place parts=33710 lights=998 scriptInstances=242 (StarterPlayer=46, ServerScriptService=9, ReplicatedStorage=0)
+scriptInstancesAll=267
+LIGHTS: total=998 enabled=923 disabled=75 shadows=2 invisParent=203 zeroBR=0
+
+## After (v867) - _hg_tmp/r18/logs/after_v867.log
+town   radius140 parts=4194 lights=116 FPS=29.5 frames=119 elapsed=4.03 worst_ms=85.6
+tavern radius140 parts=643  lights=17  FPS=38.0 frames=152 elapsed=4.00 worst_ms=65.7
+deep   radius140 parts=239  lights=22  FPS=31.2 frames=125 elapsed=4.01 worst_ms=105.8
+place parts=33584 lights=885 scriptInstances=239 (StarterPlayer=45, ServerScriptService=8, ReplicatedStorage=0)
+LIGHTS: total=885 enabled=882 disabled=3 shadows=2 invisParent=127 | PointLight=872, SpotLight=12, SurfaceLight=1
+top light holders: HG_Town_G0=233, HG_RusticLook=170, HG_DeepTrail=155, BETA_Nodes=55, VillageCavern=47, HG_Ores=45, HG_Caves=36, HG_AreaLight=23, HG_DeepCavern=18, HG_DeepPath=14, HG_Fields=10 (plus 43 single Crest lights and smaller holders)
+DUP: topDupNames=0 extraInstances=0 crestParts=43 findParts=43 findGrounds=43 (before: 129 duplicate top-level names, 43 extra lights: 43 Crest + 43 Find + 43 Find ground each duplicated)
+ORE: oreModels=72 low=72 triggers=72 triggerDisabledLights=0 (before: 72 disabled Trigger PointLights)
+
+## Notes
+- Single 4-second RenderStepped samples per area, same viewport/setup before and after; FPS varies run to run, so read 29.5/38.0/31.2 vs 26.1/26.9/26.9 as measured session numbers, not a guaranteed speedup.
+- After steady spot-check later in the same Play session: 887 lights (two late runtime lights appeared: BETA_Nodes 56 and ConstructionZone 1); the FPS pass read 885.
+- Edit after save: lights=493 enabled=492 shadows=2 luaSources=208 (was 496/495/2, 211 sources in r17).

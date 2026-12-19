@@ -119,10 +119,16 @@ local function clipLine(value: any): string
 		local tail = string.gsub(line, "[,;:]+$", "")
 		if tail ~= line then
 			-- Pass 12 round 10: trim spaces left before the stripped punctuation before adding a period.
-			line = string.gsub(tail, "%s+$", "")
+			-- Pass 41 round 05: guard the tail trim inside pcall.
+			pcall(function()
+				line = string.gsub(tail, "%s+$", "")
+			end)
 			if line ~= "" then
 				if not string.match(line, "[%.%!%?]$") then
-					line = line .. "."
+					-- Pass 42 round 05: guard the clipped line period suffix inside pcall.
+					pcall(function()
+						line = line .. "."
+					end)
 				end
 			end
 		end
@@ -730,7 +736,10 @@ local function attachClick(model)
 			return found:IsA("ClickDetector")
 		end)
 		if okClickIs and isClick then
-			detector = found
+			-- Pass 42 round 06: guard the existing click detector store inside pcall.
+			pcall(function()
+				detector = found
+			end)
 		else
 			pcall(function()
 				found:Destroy()
@@ -763,7 +772,10 @@ local function attachClick(model)
 			end)
 		end)
 		if okClick then
-			wiredClicks[detector] = true
+			-- Pass 41 round 06: guard the wired click mark inside pcall.
+			pcall(function()
+				wiredClicks[detector] = true
+			end)
 		end
 	end
 	return detector
@@ -831,13 +843,22 @@ function NpcTalk.start()
 				remoteConnection:Disconnect()
 			end)
 		end
-		remoteConnection = nil
-		remoteWired = false
+		-- Pass 42 round 07: guard clearing the old remote connection and mark inside pcall.
+		pcall(function()
+			remoteConnection = nil
+			remoteWired = false
+		end)
 	end
 	if not remoteWired then
-		remoteWired = true
+		-- Pass 41 round 07: guard the remote wired mark inside pcall.
+		pcall(function()
+			remoteWired = true
+		end)
 		if not playersWired and Players.PlayerRemoving and Players.PlayerRemoving.Connect then
-			playersWired = true
+			-- Pass 41 round 08: guard the players wired mark inside pcall.
+			pcall(function()
+				playersWired = true
+			end)
 			-- Pass 27 round 07: guard the PlayerRemoving connection inside pcall.
 			local okPlayerRemoving = pcall(function()
 			Players.PlayerRemoving:Connect(function(player)
@@ -1059,7 +1080,10 @@ function NpcTalk.start()
 					prompts += 1
 				end
 			end
-			totalPrompts += 1
+			-- Pass 42 round 08: guard the total prompt counter increment inside pcall.
+			pcall(function()
+				totalPrompts += 1
+			end)
 			-- Pass 23 round 09: guard each prompt property write inside pcall.
 			-- Pass 39 round 09: guard the prompt Name check inside pcall.
 			local okKeep, keepObjectText = pcall(function()

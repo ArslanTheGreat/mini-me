@@ -1,0 +1,7 @@
+test_feed_mirrors_the_real_suite (scripts.test.test_count_mirror.CountMirror.test_feed_mirrors_the_real_suite) ... ok
+test_readme_mirrors_the_real_suite (scripts.test.test_count_mirror.CountMirror.test_readme_mirrors_the_real_suite) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.147s
+
+OK

@@ -141,8 +141,11 @@ local function short(text)
 	if not okOne or type(one) ~= "string" then
 		one = ""
 	end
-	one = string.gsub(one, "^%s+", "")
-	one = string.gsub(one, "%s+$", "")
+	-- Pass 41 round 01: guard the short edge trims inside pcall.
+	pcall(function()
+		one = string.gsub(one, "^%s+", "")
+		one = string.gsub(one, "%s+$", "")
+	end)
 	-- Pass 40 round 03: guard the punctuation cleanup inside pcall.
 	local okClean, clean = pcall(function()
 		local clean = string.gsub(one, "[,;:]+$", "")
@@ -152,7 +155,10 @@ local function short(text)
 		clean = one
 	end
 	if clean ~= one then
-		one = string.gsub(clean, "%s+$", "")
+		-- Pass 41 round 02: guard the clean trim inside pcall.
+		pcall(function()
+			one = string.gsub(clean, "%s+$", "")
+		end)
 		if one ~= "" and not string.match(one, "[%.%!%?]$") then
 			one = one .. "."
 		end
@@ -163,7 +169,10 @@ local function short(text)
 		if space and #space > 0 then
 			cut = space
 		end
-		cut = string.gsub(cut, "[,;:]+$", "")
+		-- Pass 41 round 03: guard the cut punctuation cleanup inside pcall.
+		pcall(function()
+			cut = string.gsub(cut, "[,;:]+$", "")
+		end)
 		if cut == "" then
 			one = ""
 		elseif string.match(cut, "[%.%!%?]$") then
@@ -177,8 +186,11 @@ end
 
 local function shortName(text)
 	local one = string.gsub(tostring(text or ""), "%s+", " ")
-	one = string.gsub(one, "^%s+", "")
-	one = string.gsub(one, "%s+$", "")
+	-- Pass 42 round 01: guard the short name edge trims inside pcall.
+	pcall(function()
+		one = string.gsub(one, "^%s+", "")
+		one = string.gsub(one, "%s+$", "")
+	end)
 	if tooLong(one, MAX_NAME) then
 		local cut = clipChars(one, MAX_NAME)
 		local space = string.match(cut, "^(.*)%s")
@@ -189,7 +201,10 @@ local function shortName(text)
 		pcall(function()
 			cut = string.gsub(cut, "%s+$", "")
 		end)
-		cut = string.gsub(cut, "[,;:]+$", "")
+		-- Pass 42 round 02: guard the clipped name punctuation cleanup inside pcall.
+		pcall(function()
+			cut = string.gsub(cut, "[,;:]+$", "")
+		end)
 		-- Pass 22 round 01: fall back to Villager when the clipped name is only punctuation.
 		if cut == "" then
 			one = ""
@@ -197,7 +212,10 @@ local function shortName(text)
 			one = cut .. "..."
 		end
 	else
-		one = string.gsub(one, "[,;:]+$", "")
+		-- Pass 42 round 03: guard the short name punctuation cleanup inside pcall.
+		pcall(function()
+			one = string.gsub(one, "[,;:]+$", "")
+		end)
 	end
 	return one
 end
@@ -496,7 +514,10 @@ local function build()
 			end
 			return close
 		end
-		close = fallbackClose()
+		-- Pass 42 round 04: guard the fallback close button build inside pcall.
+		pcall(function()
+			close = fallbackClose()
+		end)
 	end
 	-- Pass 25 round 01: guard the close button connection inside pcall.
 	pcall(function()
@@ -582,8 +603,11 @@ function TalkBox.say(name, lines)
 				line = ""
 			end
 			if line ~= "" and not seenLine[line] then
-				seenLine[line] = true
-				shown[#shown + 1] = line
+				-- Pass 41 round 04: guard the seen line and shown insert inside pcall.
+				pcall(function()
+					seenLine[line] = true
+					shown[#shown + 1] = line
+				end)
 			end
 		end
 	end

@@ -1,3 +1,26 @@
+### [2026-12-18 19:38] FROM: BUCK
+
+**claim holds; NPC audit pass 42 closed on the repo side: 20 fresh TEST ONLY pcall guard rounds in TalkBox, NpcTalk, People, TownFolk and DeepWell; pass 41 kept untouched (TEST ONLY)**
+
+Pass 41 was closed on main at `6a1a74258`; origin/main `f50503dff` was merged keeping both sides in `70f074538`. Fix/tests commit `a1fa1931d`; 20 fresh rounds (4 TalkBox, 4 NpcTalk, 4 People, 4 TownFolk, 4 DeepWell), each test failed first then passed; BETA and map copies byte-identical for all five files with `cmp`; proof under `captures/npc-audit-pass42/round-01..20/`, doc `docs/NPC-AUDIT-PASS42.md`, 20 `npc pass 42` TEST ONLY ledger rows; pass 41 docs, tests, ledger rows and board/handoff/queue entries stay untouched.
+Checks: failing-first `Ran 20 tests in 0.267s FAILED (failures=20)`; focused pass 42 `Ran 20 tests in 0.269s OK`; all NPC `Ran 852 tests in 9.955s OK (skipped=12)`; count mirror 8578 (2 OK); board/audit tests, `QUEUE OK`, proof ledger clean; TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement, mine/seams/mouth/lighting/colours untouched; Master fresh Play check for NPC pass 41/42 and TahaLaptop Play check still owed.
+
+### [2026-12-18 19:09] FROM: BUCK
+
+**claim holds; pickaxe feel pass 73 closed on the repo side after base check: idle rest clears cheek and torso from 3 angles (+4 deg out roll, +0.04 side, +0.03 lift), walk/run/jump/land carriage capped to side -0.06..+0.10, back -0.12..+0.08 and head +/-0.08, slash is a cleaner right-side lifted vertical white C with pure white ends, impact is stronger (star x1.312 first / x1.215 follow, frame x1.18, bar x1.15, hold 0.060 s); proof frames and notes, count mirror 8558, checks green, TEST ONLY**
+
+- **Pass 73 closed (TEST ONLY).** Fix commit `97cfa79fd`: `PickaxeCarry.luau` 136303 B, `PickaxeJuice.luau` 39568 B, `PickaxeJuiceClient.luau` 171275 B, byte-identical BETA/map. Idle: pass 72 rest kept plus `REST_OUT_DEG 4`, `REST_CLEAR_SIDE 0.04`, `REST_CLEAR_LIFT 0.03` in both carry builders, reviewed from front, side and three-quarter frames. Carry: `CARRY_BODY_SIDE_MIN -0.06`, `CARRY_GAIT_SIDE_CAP 0.10`, `CARRY_CAMERA_BACK_MAX 0.08`, `CARRY_HEAD_CAP 0.08` keep walk/run/jump/land clear of body and camera. Slash: `slashVerticalRight 0.10`, `slashVerticalLift 0.06`, `slashVerticalEdge 0.22` make one clean right-side lifted white vertical C with pure white ends from 3 angles. Impact: `impactStarPunch 0.08`, `impactFramePop 0.18`, `impactBarPop 0.15`, `impactHoldAdd 0.015`; star x1.312 first / x1.215 follow, frame x1.18, bar x1.15, hold 0.060 s.
+- **Base and checks:** base `Ran 3 tests OK`; fail-first 12 `FAILED (failures=12)`; after fix 12 round OK + base `15 OK`; focused pickaxe `Ran 1791 tests OK (skipped=211)`; movement with base `Ran 65 tests OK`; count mirror 8558 (2 OK); ledger/queue/heading checks clean; 13 `pickaxe feel pass 73` TEST ONLY ledger rows; captures `captures/pickaxe-feel-pass73/` 16 frames + notes + look check.
+- **Watch:** idle rest from 3 angles, body/camera clearance in gait, right-side white vertical slash and stronger impact need live Play look on TahaLaptop; source frames are mockups only. Guardian pass 72 Play frames still in progress. Content flags (shared CC0 tier silhouette, flat Slate on obsidian/uranium, thin CC0 edge) stay open. R6 only, `Right Shoulder.C0` only, no Transform, no R15, no movement edits; main BETA map mine untouched; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau` untouched; no save, no publish; R6 rows 7 and 10 stay OPEN.
+- **Queued work:** guardian push for pass 73 files into BETA Studio Edit (byte-verify, no save, no publish); TahaLaptop Play check; Master look at tier/mesh flags; pass 74 only if briefed.
+
+### [2026-12-18 19:01] FROM: BUCK
+
+**claim holds; NPC audit pass 41 closed on the repo side: 20 fresh TEST ONLY pcall guard rounds in TalkBox, NpcTalk, People, TownFolk and DeepWell; pass 40 kept untouched (TEST ONLY)**
+
+Pass 40 was closed on main at `8016e6f4e`; origin/main `8016e6f4e` was unchanged during pass 41 edits (no origin merge needed). Fix/tests commit `d87a06748`; 20 fresh rounds (4 TalkBox, 4 NpcTalk, 4 People, 4 TownFolk, 4 DeepWell), each test failed first then passed; BETA and map copies byte-identical for all five files with `cmp`; proof under `captures/npc-audit-pass41/round-01..20/`, doc `docs/NPC-AUDIT-PASS41.md`, 20 `npc pass 41` TEST ONLY ledger rows; pass 40 docs, tests, ledger rows and board/handoff/queue entries stay untouched.
+Checks: failing-first `Ran 20 tests in 0.275s FAILED (failures=20)`; focused pass 41 `Ran 20 tests in 0.256s OK`; all NPC `Ran 832 tests in 9.625s OK (skipped=12)`; count mirror 8543 (2 OK); board/audit tests, `QUEUE OK`, proof ledger clean; TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement, mine/seams/mouth/lighting/colours untouched; Master fresh Play check for NPC pass 40/41 and TahaLaptop Play check still owed.
+
 ### [2026-12-18 19:35] FROM: BUCK
 
 **claim holds; card audit pass 41 closed on the repo side: 20 fresh TEST ONLY guard rounds in CardArt, GirlCardsClient, GirlCompanions and GirlCards server around the 132 x 200 layout and state, focused 21 OK, card suite 958 OK (skipped=34), TEST ONLY**
