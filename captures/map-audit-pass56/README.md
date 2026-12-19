@@ -33,3 +33,5 @@ Final close: merge `32d90e827` of origin `4c9e1435b` keeping both sides; final c
 ## Fifth fresh origin merge before push
 
 Origin advanced again to `4f18c516f` (NPC audit pass 55, origin count 10009). Merged keeping both sides; final count mirror 10029 (origin 10009 + 20); refreshed `test_map_pass19_round18` layout guard pin tests only after origin pass 55 removed `IS_LM/IS_HL` guards; map suite after merge `Ran 1861 tests in 0.824s OK (skipped=825)`; focused 20 OK; refreshed pins OK; own-lane 180 OK.
+
+Final close: merge `b3dc6d3f9` of origin `4f18c516f` keeping both sides; final count mirror 10029 (origin 10009 + 20); refreshed pins across 188 modules plus nested shop test `Ran 266 tests in 0.697s OK (skipped=12)`; focused pass 56 `Ran 20 tests in 0.003s OK`; own-lane `Ran 180 tests in 0.022s OK`; map suite `Ran 1861 tests in 0.824s OK (skipped=825)`; proof ledger clean and `QUEUE OK`; 0 Studio Play frames.
