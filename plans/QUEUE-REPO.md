@@ -935,3 +935,8 @@ Closed (TEST ONLY) at `98a3c1170`; doc `docs/PICKAXE-FEEL-PASS94.md`; HG_Ride no
 ## Pickaxe feel pass 95
 
 Closed (TEST ONLY) at `fac130d25`; doc `docs/PICKAXE-FEEL-PASS95.md`; prompt open suspends carry and cancels look, tool swap/unequip mid-swing resets once, late server hit keeps hit look without duplicate arc, rapid clicks each arc once; 20 fail-first then 20 OK; focused pickaxe 2221 OK (skipped=227); movement 65 OK (skipped=1); count mirror 9849 before merge; proof ledger clean; QUEUE OK. Outside-lane findings reported. Next pickaxe feel pass is pass 96 if briefed.
+
+
+## Pickaxe feel pass 96
+
+Closed (TEST ONLY) at `24a293146`; doc `docs/PICKAXE-FEEL-PASS96.md`; world-state carry/glow across respawn, rejoin and zone teleport (street, plaza, Cutting House, Great Tree route); tier swap while riding or prompt open keeps suspended attrs and tier key; teleport clears leftover carry motion; Juice clears arc clock; 20 fail-first then 20 OK; focused pickaxe 2241 OK (skipped=227); movement 65 OK (skipped=11); count mirror 9869 before merge, 9909 final on merged tree (origin card audit passes 57 and 58 plus 20 pass 96 tests); proof ledger clean; QUEUE OK. Outside-lane findings reported. Next pickaxe feel pass is pass 97 if briefed.
