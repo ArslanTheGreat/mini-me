@@ -213,6 +213,10 @@ end
 Roster.all = {}
 Roster.byId = {}
 Roster.counts = { Prism = 0, Radiant = 0, Lustrous = 0, Polished = 0, Rough = 0 }
+Roster.familyCounts = {}
+for _, fam in ipairs(Roster.families) do
+	Roster.familyCounts[fam] = 0
+end
 
 for i, row in ipairs(ROWS) do
 	local g = {
@@ -255,6 +259,9 @@ for i, row in ipairs(ROWS) do
 	table.insert(Roster.all, g)
 	Roster.byId[g.id] = g
 	Roster.counts[g.rarity] += 1
+	if Roster.familyCounts[g.family] ~= nil then
+		Roster.familyCounts[g.family] += 1
+	end
 end
 
 -- where she stands, from her zone and her slot

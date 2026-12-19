@@ -12,7 +12,8 @@ class T(unittest.TestCase):
         mirror(self, SERVER, MAP_SERVER)
         self.assertIn("local function finiteNumber(value, fallback)", src)
         block = between(src, "local function saved(player)", "local function of(player)")
-        for token in ("local rawMet", "local rawBond", "local rawMode", "local rawRevealed", "local rawParty", "orderedListIds(rawParty)", "c.met[id] = true", "finiteNumber(rawBond[g.id], 0)", "c.party = cleanPartyList(keptParty, c.met)"):
+        # Pass 58: a saved party no longer grants met; it keeps only ids already owned.
+        for token in ("local rawMet", "local rawBond", "local rawMode", "local rawRevealed", "local rawParty", "orderedListIds(rawParty)", "c.met[id] == true", "finiteNumber(rawBond[g.id], 0)", "c.party = cleanPartyList(keptParty, c.met)"):
             self.assertIn(token, block, token)
 
 

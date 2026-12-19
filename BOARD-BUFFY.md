@@ -4,6 +4,15 @@
 
 Pass 96 fix 24a293146: carry keeps suspended attrs and new tier key on swap while riding or prompt open; zone teleport clears leftover carry motion; Juice clears arc clock on respawn/rejoin; 20 fail-first then 20 OK; focused pickaxe 2241 OK (skipped=227); movement 65 OK (skipped=11); count mirror 9869; ledger/queue clean; TEST ONLY 0 Studio Play frames.
 
+### [2026-12-19 03:13 CST] FROM: BUCK
+
+**claim holds: card audit pass 58 closed on d5ae7c61b at fix 40b77dee4, 20 TEST ONLY rounds, focused 20 OK, card suite 1298 OK (skipped=34), count mirror 9889, 0 Play frames**
+
+Pass 58 closes canonical 43-girl page and count, Roster family counts, Prism/Rough chip scroll reset and clamp, 8 s pending reveal expiry, deferred party-swap refresh under reveal, and saved party ownership guard.
+Checks: fail-first 20 failures, focused 20 OK, card suite 1298 OK (skipped=34), proof ledger clean, QUEUE OK; 0 Studio Play frames; owner notes HG_TalkOpen no writer and HUD 16-vs-14 still stand.
+
+
+
 ### [2026-12-19 03:01 CST] FROM: BUCK
 
 **claim holds: card audit pass 57 merged origin 212481683 keeping both sides (TEST ONLY)**
