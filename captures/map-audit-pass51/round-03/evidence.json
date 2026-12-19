@@ -1,0 +1,15 @@
+{
+  "pass": 51,
+  "round": 3,
+  "map_file": "projects/hidden-gems-beta/src/server/RusticForms.luau",
+  "map_copy": "projects/hidden-gems/Server/RusticForms.luau",
+  "function": "buildTree() Root flare",
+  "fault": "The thick root flares at every trunk base were built with CanCollide=false and could be walked through.",
+  "fix": "Set rootFlare.CanCollide = true; the low 0.55 profile is stepped over, not through.",
+  "test": "scripts/test/test_map_pass51_round03.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "2889cc243",
+  "studio_play_frames": 0,
+  "test_only": true
+}

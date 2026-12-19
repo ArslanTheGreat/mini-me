@@ -122,6 +122,10 @@ local function guardCliffGardens()
 			if not held then
 				d.Transparency = 1
 				d.CastShadow = false
+				-- Pass 51: a hidden cliff crown must not keep an invisible collider, query hit or touch handler.
+				d.CanCollide = false
+				d.CanQuery = false
+				d.CanTouch = false
 				d:SetAttribute("HG_HidBy", "RusticShapes")
 				hidden += 1
 			end
@@ -444,6 +448,11 @@ function Shapes.start()
 			end
 			d.Transparency = 1
 			d.CastShadow = false
+			-- Pass 51: every hidden old ball loses its collider, query hit and touch handler, so no
+			-- invisible crown, shrub, flower, ivy or cloud is left in the player's way.
+			d.CanCollide = false
+			d.CanTouch = false
+			d.CanQuery = false
 			d:SetAttribute("HG_HidBy", "RusticShapes")
 			hidden += 1
 		end

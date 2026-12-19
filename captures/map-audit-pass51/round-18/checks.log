@@ -1,0 +1,8 @@
+Map audit pass 51 round 18 checks (TEST ONLY)
+focused test: test_map_pass51_round18
+failing first: Ran 20 tests in 0.008s
+FAILED (failures=20)
+focused (all 20): Ran 20 tests in 0.003s
+OK
+BETA/map pair byte-identical: cmp OK
+studio play frames: 0

@@ -1,0 +1,15 @@
+{
+  "pass": 51,
+  "round": 11,
+  "map_file": "projects/hidden-gems-beta/src/server/RusticLook.luau",
+  "map_copy": "projects/hidden-gems/Server/RusticLook.luau",
+  "function": "windlass()",
+  "fault": "The windlass posts, beam, drum and bucket were non-colliding, so the mine windlass could be walked through.",
+  "fix": "Pass solid=true for the two posts, beam, drum and bucket; rope and crank stay decoration.",
+  "test": "scripts/test/test_map_pass51_round11.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "2889cc243",
+  "studio_play_frames": 0,
+  "test_only": true
+}
