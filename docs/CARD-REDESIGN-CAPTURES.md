@@ -4,24 +4,24 @@ Date: 2026-12-18 (Central time evening). Place: BETA `102583151469622` in Studio
 
 ## 1. Edit push (verified byte for byte)
 
-Origin was pulled first (`fb01138ae`, card redesign pass 39), then origin moved 20 commits while this job ran (pickaxe feel pass 68). Merged keeping both sides both times. Final Edit copies read back byte for byte equal to main:
+Origin was pulled first (`fb01138ae`, card redesign pass 39), then origin moved while this job ran (pickaxe feel pass 68, then pass 40 full-size lead card at a new offset). Merged keeping both sides each time. Final Edit copies read back byte for byte equal to main:
 
 | File | Edit path | Bytes pushed | sha256 (pushed text) | Readback sha256 | Result |
 | --- | --- | --- | --- | --- | --- |
 | CardArt | `ReplicatedStorage.Shared.CardArt` | 128655 | `3492e7081c83a390` | `a7c73556aa5f8509` | MATCH |
 | GirlCardsClient | `StarterPlayer.StarterPlayerScripts.BetaClient.GirlCardsClient` | 125518 | `e29e2ce04637e75f` | `0ea6a6522176c3dc` | MATCH |
-| GirlCompanions | `StarterPlayer.StarterPlayerScripts.BetaClient.GirlCompanions` | 32298 | `a37c3bc484d7bcaa` | `a8d93ecad743f3fb` | MATCH |
-| PickaxeJuice | `ReplicatedStorage.Shared.PickaxeJuice` | 37547 | `f34c893514223410` | `bbc01547871b015a` | MATCH |
-| PickaxeJuiceClient | `StarterPlayer.StarterPlayerScripts.BetaClient.PickaxeJuiceClient` | 155520 | `e415562d7ea8e95b` | `64d025a0d47b5ded` | MATCH |
+| GirlCompanions | `StarterPlayer.StarterPlayerScripts.BetaClient.GirlCompanions` | 32103 | `e1df7b02c66370b0` | `c460a59d9560b39f` | MATCH |
+| PickaxeJuice | `ReplicatedStorage.Shared.PickaxeJuice` | 38416 | `cbac77084963190f` | `4105853afccab3cc` | MATCH |
+| PickaxeJuiceClient | `StarterPlayer.StarterPlayerScripts.BetaClient.PickaxeJuiceClient` | 162263 | `e8c42b69069c182d` | `c03676ba5a572f56` | MATCH |
 | DeepWell | `ServerScriptService.BetaServer.DeepWell` | 47466 | `6c959cf2791e9bed` | `79779cc7260b4c0b` | MATCH |
 
-- First push: CardArt 128655, GirlCardsClient 125518, GirlCompanions 31766 (`c52dbc776bfa55be`). After origin moved, GirlCompanions was refreshed to 32298 (adds `LEAD_SCALE = 0.65` so the lead card clears the board and Lost Meridian portal), and PickaxeJuice, PickaxeJuiceClient and DeepWell were pushed to pass 68 state.
+- First push: CardArt 128655, GirlCardsClient 125518, GirlCompanions 31766 (`c52dbc776bfa55be`). Origin then moved: GirlCompanions refreshed to 32298 (`LEAD_SCALE = 0.65`), PickaxeJuice 37547, PickaxeJuiceClient 155520, DeepWell 47466. Origin then moved again (pass 40): GirlCompanions refreshed to 32103 (full 4.0 card, lead offset `(8.8, 0.4, 5.4)`), PickaxeJuice 37990, PickaxeJuiceClient 158953. Origin then moved once more (pickaxe feel pass 70): PickaxeJuice refreshed to 38416 and PickaxeJuiceClient to 162263; card files unchanged. The frames below are from the final 32103 / 38416 / 162263 state.
 - Already matched main, not changed: PickaxeCarry 131702, NpcTalk 39631, People 50938, TownFolk 30604, TalkBox 27313, Guidance 39340.
 - Protected `Pickaxe.luau` stays Edit 18367 B (not pushed). ToolMeshes still 5 (`starter, steel, titanium, obsidian, void`).
 
 ## 2. Fresh Play
 
-Old Play was stopped and a fresh Play was started so the new Edit copies loaded. Viewport 2449 x 1101. Player `Mundane_Lion`, 1 player. Lead card billboard size 2.63 x 3.03 studs (4.0 x 4.61 at `LEAD_SCALE = 0.65`). Play was left running with the card visible, collection closed and talk box closed. No save, no publish.
+Old Play was stopped and a fresh Play was started so the final Edit copies loaded. Viewport 2449 x 1101. Player `Mundane_Lion`, 1 player. Lead card billboard size 4.05 x 4.66 studs (full `CARD_W_SCALE = 4.0`), lead offset `(8.8, 0.4, 5.4)`. Play was left running with the card visible, collection closed and talk box closed. No save, no publish.
 
 ## 3. Captures (real Studio Play)
 
@@ -29,7 +29,7 @@ Folder: `captures/card-redesign-play/`
 
 | Frame | What it shows | Verdict | Weird / note |
 | --- | --- | --- | --- |
-| `shoulder-card-spawn-1.jpg` | Spawn view, default camera, shoulder card on the right | PASS | Girl clearly visible in top half (face and upper body); top of her head/hair is cropped by the top edge. Bottom half readable: `Mica Vale`, `ROUGH`, `C` badge, square token, `Steady Hand`, `LV 1 - 0%`. Card fully on screen, nothing cut off. Clears the FOLLOW THE BEAMS board, the Lost Meridian portal/sign and HUD elements; sits over the white rock right of the character. Lead card is 0.65 scale (smaller than the 4.0-scale card) per origin pass 31. |
+| `shoulder-card-spawn-1.jpg` | Spawn view, default camera, shoulder card on the right | PASS | Full-size card, bigger and wider and closer. Girl clearly visible in top half (face and upper body); top of her head/hair is cropped by the top edge. Bottom half readable: `Mica Vale`, `ROUGH`, `C` badge, square token, `Steady Hand`, `LV 1 - 0%`. Card fully on screen, nothing cut off. Clears the FOLLOW THE BEAMS board, the Lost Meridian sign/portal and HUD elements; sits over the white rock/portal glow right of the character. |
 | `card-closer-1.jpg` | Closer camera on the shoulder card | PASS with weird look | Card face clear and readable, same portrait/data. Backing layers show around the face as a dark rounded square with white corner marks and white outline boxes around the card and data area when viewed close. Top of head still cropped. |
 | `b-toggle-off-1.jpg` | Real B key press, cards off | PASS | Card hidden; board, portal and HUD clear. |
 | `b-toggle-on-1.jpg` | Real B key press again, cards on | PASS | Card visible again, same as spawn. |
