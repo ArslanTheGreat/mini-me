@@ -1,4 +1,4 @@
-"""Pass 53 round 16: two find spots inside the radius both trigger when zones overlap."""
+"""Pass 53 round 16 (updated pass 65): two find spots inside radius prompt nearest only, no auto meet."""
 from __future__ import annotations
 import sys, unittest
 from pathlib import Path
@@ -15,7 +15,8 @@ class T(unittest.TestCase):
         self.assertIn(WATCH_GUARD, watch)
         self.assertIn(WATCH_COND, watch)
         self.assertIn("for _, f in ipairs(findSpots) do", watch)
-        self.assertEqual(watch.count("Cards.meet(player, f.girl.id)"), 1)
+        self.assertEqual(watch.count("Cards.meet(player, f.girl.id)"), 0)
+        self.assertIn("if dist < bestDist then", watch)
         self.assertNotIn("break", watch)
         rows = roster_rows()
         zones = zones_from(ROSTER)

@@ -65,6 +65,10 @@ def card_rank_colours() -> dict[str, tuple[int, int, int]]:
 
 def roster_rank_map() -> dict[str, str]:
     src = read(ROSTER)
+    if "Roster.rankLetters = {" in src:
+        start = src.index("Roster.rankLetters = {") + len("Roster.rankLetters = {")
+        end = src.index("}", start)
+        return {name: value for name, value in re.findall(r'(\w+)\s*=\s*"([^"]+)"', src[start:end])}
     start = src.index("g.rank = ({") + len("g.rank = ({")
     end = src.index("})[g.rarity]", start)
     return {name: value for name, value in re.findall(r'(\w+)\s*=\s*"([^"]+)"', src[start:end])}

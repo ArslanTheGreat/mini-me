@@ -69,7 +69,21 @@ local heartbeat = nil
 local heartbeatAccum = 0
 
 local function ensure_bed(name: string): Sound?
+	-- Pass 59: one bed per name. A respawn or old folder cannot leave a duplicate bed.
 	local existing = beds[name]
+	local want = "CinderBed_" .. name
+	local keep = nil
+	if folder and folder.GetChildren then
+		for _, child in ipairs(folder:GetChildren()) do
+			if child.Name == want and child:IsA("Sound") then
+				if keep == nil then keep = child else child:Destroy() end
+			end
+		end
+	end
+	if keep then
+		existing = keep
+		beds[name] = keep
+	end
 	if existing then
 		return existing
 	end
@@ -79,7 +93,7 @@ local function ensure_bed(name: string): Sound?
 		return nil
 	end
 	local sound = Instance.new("Sound")
-	sound.Name = "CinderBed_" .. name
+	sound.Name = want
 	sound.SoundId = cue.id
 	sound.Looped = true
 	sound.PlaybackSpeed = speeds[name] or 0.5

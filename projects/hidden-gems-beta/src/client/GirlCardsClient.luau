@@ -43,6 +43,7 @@ local StateFn = remotes:WaitForChild("State")
 local PartyFn = remotes:WaitForChild("SetParty")
 local ChangedEv = remotes:WaitForChild("Changed")
 local RevealEv = remotes:WaitForChild("Reveal")
+local TakeFindFn = remotes:WaitForChild("TakeFind")
 
 local state = { girls = {}, party = { "mica" } }
 local playerGui = player:WaitForChild("PlayerGui")
@@ -202,6 +203,91 @@ local function girlById(id)
 	return nil
 end
 
+
+-- Pass 65: one find prompt at a time. It names the nearest un-met girl from the server attribute;
+-- one tap sends TakeFind for that one girl only and hides the prompt while the request is in flight.
+local findPrompt = Instance.new("TextButton")
+findPrompt.Name = "Find prompt"
+findPrompt.AnchorPoint = Vector2.new(0.5, 0)
+findPrompt.Position = UDim2.new(0.5, 0, 1, -84)
+findPrompt.Size = UDim2.fromOffset(260, 44)
+findPrompt.BackgroundColor3 = Color3.fromRGB(26, 22, 20)
+findPrompt.BackgroundTransparency = 0.08
+findPrompt.BorderSizePixel = 0
+findPrompt.Text = ""
+findPrompt.AutoButtonColor = false
+findPrompt.Active = true
+findPrompt.Visible = false
+findPrompt.ZIndex = 20
+findPrompt.Parent = gui
+local findPromptCorner = Instance.new("UICorner")
+findPromptCorner.CornerRadius = UDim.new(0, 8)
+findPromptCorner.Parent = findPrompt
+local findPromptEdge = Instance.new("UIStroke")
+findPromptEdge.Name = "Find prompt edge"
+findPromptEdge.Color = Color3.fromRGB(110, 103, 92)
+findPromptEdge.Thickness = 1
+findPromptEdge.Transparency = 0.3
+findPromptEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+findPromptEdge.Parent = findPrompt
+local findPromptLabel = Instance.new("TextLabel")
+findPromptLabel.Name = "Find prompt text"
+findPromptLabel.BackgroundTransparency = 1
+findPromptLabel.Position = UDim2.fromOffset(10, 4)
+findPromptLabel.Size = UDim2.new(1, -20, 1, -8)
+findPromptLabel.Font = Enum.Font.BuilderSansBold
+findPromptLabel.TextSize = 14
+findPromptLabel.TextScaled = false
+findPromptLabel.TextColor3 = Color3.fromRGB(246, 240, 230)
+findPromptLabel.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
+findPromptLabel.TextStrokeTransparency = 0.5
+findPromptLabel.TextXAlignment = Enum.TextXAlignment.Center
+findPromptLabel.TextYAlignment = Enum.TextYAlignment.Center
+findPromptLabel.TextTruncate = Enum.TextTruncate.None
+findPromptLabel.Text = ""
+findPromptLabel.ZIndex = 21
+findPromptLabel.Parent = findPrompt
+local findPromptId = nil
+local findPromptBusy = false
+
+local function refreshFindPrompt()
+	local id = player:GetAttribute("HG_FindPrompt")
+	local row = type(id) == "string" and CardArt.byId[id] or nil
+	local live = type(id) == "string" and girlById(id) or nil
+	if type(row) ~= "table" or type(id) ~= "string" or (live and live.met == true) then
+		findPromptId = nil
+		findPrompt.Visible = false
+		findPromptLabel.Text = ""
+		return
+	end
+	findPromptId = id
+	findPromptLabel.Text = "Take " .. tostring(row.name) .. " - " .. tostring(row.rank) .. " " .. tostring(row.rarity)
+	findPrompt.Visible = true
+end
+
+findPrompt.Activated:Connect(function()
+	if findPromptBusy then
+		return
+	end
+	local id = findPromptId
+	if type(id) ~= "string" then
+		return
+	end
+	findPromptBusy = true
+	findPromptId = nil
+	findPrompt.Visible = false
+	local ok, fresh = pcall(function()
+		return TakeFindFn:InvokeServer(id)
+	end)
+	if ok and type(fresh) == "table" then
+		state = fresh
+		refreshAllNow()
+	end
+	findPromptBusy = false
+	refreshFindPrompt()
+end)
+
+player:GetAttributeChangedSignal("HG_FindPrompt"):Connect(refreshFindPrompt)
 
 -- ---------------------------------------------------------------- the party edge
 local edge = Instance.new("Frame")
@@ -3695,6 +3781,7 @@ task.spawn(function()
 	end
 	local edgeOk = pcall(drawEdge)
 	local pageOk = pcall(drawPageNow)
+	refreshFindPrompt()
 	local girlCount = type(state.girls) == "table" and #state.girls or 0
 	local partyParts = {}
 	if type(state.party) == "table" then
