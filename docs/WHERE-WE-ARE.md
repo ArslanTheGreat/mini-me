@@ -1,6 +1,6 @@
 ## 2026-12-19 00:53 CST (Saturday) - pickaxe feel pass 90 closed (TEST ONLY)
 
-- Pickaxe feel pass 90 landed on main `5bca6000c`: 20 fresh fail-first TEST ONLY rounds separating swing stage 1-3 from seam stage 0-3, one swing stage order in carry and juice, carry agreement after passes 86-89, `watchSeamStage` listener checks, pass 90 ready prints. Focused 20 OK, focused pickaxe 2121 OK (skipped=227), movement 65 OK (skipped=1), count mirror 9529 on merged tree, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/pickaxe-feel-pass90/, doc PICKAXE-FEEL-PASS90.md.
+- Pickaxe feel pass 90 landed on main `5bca6000c`: 20 fresh fail-first TEST ONLY rounds separating swing stage 1-3 from seam stage 0-3, one swing stage order in carry and juice, carry agreement after passes 86-89, `watchSeamStage` listener checks, pass 90 ready prints. Focused 20 OK, focused pickaxe 2121 OK (skipped=227), movement 65 OK (skipped=1), count mirror 9549 on merged tree (origin card audit pass 53 kept both sides), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/pickaxe-feel-pass90/, doc PICKAXE-FEEL-PASS90.md.
 - Owed: TahaLaptop and phone Studio Play check of pass 90 items 1-5; TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 ## Update 2026-12-19 00:47 CST (BUCK) - card audit pass 53 closed on the repo side: 20 fresh TEST ONLY unlock trigger, duplicate meet and persistence rounds, focused 20 OK, card suite 1198 OK (skipped=34), 0 Play frames

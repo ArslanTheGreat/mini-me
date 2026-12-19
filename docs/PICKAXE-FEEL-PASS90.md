@@ -16,7 +16,7 @@ Shared tier silhouette, flat Slate contrast, thin edge, protected `Pickaxe.luau`
 - `scripts/test/test_pickaxe_feel_pass90_round01..20.py`. Failing first on pre-fix source: `Ran 20 tests in 0.036s FAILED (failures=17, errors=3)` (all 20 failed or errored). After fix: `Ran 20 tests in 0.024s OK`.
 - Focused pickaxe: `Ran 2121 tests in 1.806s OK (skipped=227)`.
 - Movement with base: `Ran 65 tests in 0.253s OK (skipped=1)`.
-- Count mirror 9529 before merge; 9529 final on the merged tree (origin merges kept both sides).
+- Count mirror 9529 before merge; 9549 final on the merged tree (origin card audit pass 53 kept both sides).
 
 ## Proof (`captures/pickaxe-feel-pass90/`)
 20 source SVG mockups with `frame.svg` and `note.md` each, `NOTES.md`, `LOOK-CHECK.md`, `logs/`. Source mockups, not live Studio Play. 0 Studio Play frames.

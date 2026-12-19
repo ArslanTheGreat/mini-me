@@ -3665,7 +3665,7 @@
     "Map audit pass 43 real Studio Play proof is owed on TahaLaptop (0 Studio Play frames from the cloud VM): check docs/MAP-AUDIT-PASS43.md items 1-5 for town street and plaza props (hoist rope meets hook, claim and collect pads no overlap, shelf sockets at x -1.5 on shelf, cutting beam meets chains, bench legs stop under bench top), street stair/windlass/scaffold/cart (up ramp rises to terrace, horizontal windlass drum and grounded bucket, rungs span ladder rails, upright cart wheels), great tree climb and hollow (lantern post, forward climb mark ring, dora stop inside hollow, roof posts stop under roof, finial caps touch posts, Z-long fence braces, root flares slope down, crown meets trunk tip), mine untouched, and zero red Output; TEST ONLY, no save, no publish."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "d0857807fd14969922a87b2507a280ed98dcd131c32932567e5ca0410f144465",
+  "content_hash": "3f49740963a3e04d2f4f8c0e2eac3a0524692666535fb602bb2e504892908c43",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
