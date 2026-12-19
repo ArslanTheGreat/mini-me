@@ -81,6 +81,7 @@ local function newObj(class, name)
 end
 Instance = { new = function(class) return newObj(class, "") end }
 typeof = function(v)
+  if type(v) == "table" and v._class ~= nil then return "Instance" end
   if type(v) == "table" and v.R ~= nil and v.G ~= nil and v.B ~= nil then return "Color3" end
   return type(v)
 end

@@ -1,0 +1,14 @@
+{
+  "pass": 56,
+  "round": 5,
+  "map_file": "projects/hidden-gems/Server/CreatureLife.luau and projects/hidden-gems-beta/src/server/CreatureLife.luau (byte-identical)",
+  "area": "creature call sound settings",
+  "fault": "Existing HGCall Sound kept its old Looped, Volume and RollOff settings, and a wrong-class HGCall was not retired.",
+  "fix": "Set SoundId, Looped false, Volume 0.45, RollOffMinDistance 10 and RollOffMaxDistance 70 on existing and new Sound; rename a wrong-class holder HGCall_legacy.",
+  "test": "scripts/test/test_map_pass56_round05.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "b0b809612",
+  "studio_play_frames": 0,
+  "test_only": true
+}

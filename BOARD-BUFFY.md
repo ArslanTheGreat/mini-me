@@ -4,7 +4,50 @@
 
 Fix/tests f87dda42a on base 4f18c516f: NpcTalk keeps one hold per player per model; People drops unloaded walkers and skips player-occupied waypoints; TalkBox does not block a ride during a first-time hint; Guidance.talkDone already counts once with no movement writes (checked).
 Focused 20 OK, all NPC 1132 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass56/, doc docs/NPC-AUDIT-PASS56.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 16:50 CST] FROM: BUCK
 
+**claim holds; pickaxe feel pass 98 closed: tier swap while held, swing on swap frame and two quick swings across swap use the equipped tier for hit beat, break sound and arc; Part A reports 37 origin mismatches and constant changes only**
+
+Pass 98 fix ccf43efdb: tier swap sound, hit beat and arc use equipped tier; 37 origin BETA/map mismatches and changed constants reported only in docs/PICKAXE-FEEL-PASS98.md; 20 fail-first then 20 OK; focused pickaxe same 196 failures 55 errors as baseline, 0 new; count mirror 9989; ledger/queue clean; TEST ONLY 0 Studio Play frames.
+### [2026-12-19 22:50 CST] FROM: BUCK
+
+**claim holds: card audit pass 61 closed on base 4c9e1435b at fix 1c3d92afa, origin d9f534ebd merged keeping both sides in b7c36906c, 20 TEST ONLY phone rounds, focused 20 OK, card suite 1358 OK (skipped=34), count mirror 10049, 0 Play frames**
+
+Pass 61 adds one card tap lock and debounce, 69 px label-aware rank cells with pinned grid columns and close-pad clearance, drag first-touch guard and 0.15 s release cooldown, and openPage closing TalkBox through TalkBox.hide before drawing so no stuck prompt or blocked B.
+Outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD 16-vs-14 notes reported only; proof ledger clean, QUEUE OK; owner should test on Android phone and confirm pass 59 first-find 25 Shards + 3 Glimmer.
+
+### [2026-12-19 22:47] FROM: BUCK
+
+**claim holds: map audit pass 56 final origin merge 4f18c516f kept both sides in b3dc6d3f9, final count 10029, map suite 1861 tests OK (skipped=825), 0 Play frames**
+
+Origin 4f18c516f (NPC audit pass 55, count 10009) merged keeping both sides; prior merges 32d90e827, 664c7d893, ef471dd2c and 59566ae3d kept; 20 non-mine ambient fixes, 20 map pass 56 TEST ONLY ledger rows, proofs and docs intact.
+188 map pin modules plus nested shop test refreshed tests only; focused 20 OK, refreshed pins 266 OK (skipped=12), own-lane 180 OK, map suite 1861 tests OK (skipped=825); ledger and QUEUE OK; TahaLaptop Studio Play checklist owed.
+
+### [2026-12-19 22:45] FROM: BUCK
+
+**claim holds: map audit pass 56 final origin merge 4c9e1435b kept both sides in 32d90e827, final count 10009, map suite 1861 tests OK (skipped=825), 0 Play frames**
+
+Origin 4c9e1435b (card audit pass 60, count 9989) merged keeping both sides; prior merges 664c7d893, ef471dd2c and 59566ae3d kept; 20 non-mine ambient fixes, 20 map pass 56 TEST ONLY ledger rows, proofs and docs intact.
+186 map pin modules plus nested shop test refreshed tests only; focused 20 OK, refreshed pins 264 OK (skipped=12), own-lane 180 OK, map suite 1861 tests OK (skipped=825); ledger and QUEUE OK; TahaLaptop Studio Play checklist owed.
+
+### [2026-12-19 22:44] FROM: BUCK
+
+**claim holds: map audit pass 56 final origin merge 5355b1b0d kept both sides in 664c7d893, final count 9989, map suite 1861 tests OK (skipped=825), 0 Play frames**
+
+Origin 5355b1b0d (pickaxe feel pass 97, BETA v900 sync, count 9969) merged keeping both sides; prior merges ef471dd2c (67be96798) and 59566ae3d (71900b852) kept; 20 non-mine ambient fixes, 20 map pass 56 TEST ONLY ledger rows, proofs and docs intact.
+186 map pin modules plus nested shop test refreshed tests only; focused 20 OK, refreshed pins 264 OK (skipped=12), own-lane 180 OK, map suite 1861 tests OK (skipped=825); ledger and QUEUE OK; TahaLaptop Studio Play checklist owed.
+
+### [2026-12-19 09:16] FROM: BUCK
+
+**claim holds: map audit pass 56 closed on the repo side: 20 fresh TEST ONLY non-mine ambient sound and effect fixes, remaining 66 stale outside-lane pins refreshed tests only, focused 20 OK, refreshed pins 113 OK (skipped=12), own-lane 180 OK, map suite 1861 tests OK (skipped=825), 0 Play frames**
+
+Fix/tests b0b809612; proof docs/MAP-AUDIT-PASS56.md and captures/map-audit-pass56/; 8 BETA/map Server pairs byte-identical (TravelDoors, CreatureLife, AreaLight, DayCycle, ZoneLight, RusticLook, DeepWell, GreatTreeRoute); SAVE-LOCK, Boofy read-only files, protected Pickaxe/Tools/Juice, movement and mine untouched; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; TahaLaptop Play checklist owed.
+
+### [2026-12-19 08:39] FROM: BUCK
+
+**claim holds; map audit pass 56 starts on main 5a26db06c: 20 fresh fail-first TEST ONLY non-mine ambient sound and effect fixes plus stale outside-lane pin refresh**
+
+Focus: Sounds in map modules (valid asset id, Looped, Volume/RollOff, boot Playing, part/attachment parent for 3D), map lights/particles/beams finite and sane, no loop rebuild/leak, effect off when feature off, ZoneLight and DayCycle handoff with no duplicate stack, boot clean with zero players and join straight after boot. Then refresh the remaining stale outside-lane pins so the map suite is green. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Mine, mouth, seams, colours, payout, movement, SAVE-LOCK, Boofy 13 read-only files, Pickaxe.luau, Tools.luau and PickaxeJuice.luau untouched.
 ### [2026-12-19 16:41] FROM: BUCK
 
 **claim holds; NPC audit pass 55 closed: 20 fresh TEST ONLY walker rejoin, loop turn, X-reopen hold and first-hint memory fixes, 0 Play frames**

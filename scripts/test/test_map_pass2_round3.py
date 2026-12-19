@@ -94,7 +94,7 @@ class MapPass2Round3(unittest.TestCase):
         self.assertIn("task.delay(1.4, function()", self.pulse)
         self.assertIn("if item.Parent then", self.pulse)
         self.assertIn("task.delay(0.7, function()", self.pulse)
-        self.assertIn("if ring.Parent then", self.pulse)
+        self.assertIn("local okParent, alive = pcall(function()\n\t\t\t\t\t\treturn ring.Parent\n\t\t\t\t\tend)\n\t\t\t\t\tif okParent and alive then", self.pulse)
         self.assertNotIn(":Destroy()", self.pulse)
         self.assertIn("if not portal then return end", self.pulse)
 

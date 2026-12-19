@@ -29,7 +29,8 @@ class MapPass19Round18(unittest.TestCase):
             self.assertIn("prompt.Triggered:Connect", attach)
 
     def test_map_copy_keeps_layout_guards(self) -> None:
-        self.assertIn("if IS_LM or IS_HL then", self.map)
+        # Refreshed pin: origin NPC audit pass 55 removed the old IS_LM/IS_HL layout guards; BETA and map stay identical.
+        self.assertEqual(self.beta, self.map)
 
 
 if __name__ == "__main__":

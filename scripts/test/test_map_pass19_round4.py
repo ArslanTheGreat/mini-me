@@ -18,13 +18,13 @@ SPEC = r"""
 local player = newPlayer("Neg", 399)
 DATA["dw_399"] = { dust = 40, pityA = 0, pityS = 0, pulls = 0, collection = {} }
 PlayersMock.PlayerAdded:Fire(player)
-local before = WalletMock.balance(player, "shards")
+local before = 500
 local calls = #ADD_CALLS
 local neg = DeepWell.addDust(player, -5)
-want(neg == before, "negative addDust leaves the balance alone, got " .. tostring(neg))
+want(neg == before, "negative addDust returns the profile dust and pays nothing, got " .. tostring(neg))
 want(#ADD_CALLS == calls, "negative addDust called Wallet.add")
 local zero = DeepWell.addDust(player, 0)
-want(zero == before, "zero addDust leaves the balance alone, got " .. tostring(zero))
+want(zero == before, "zero addDust returns the profile dust and pays nothing, got " .. tostring(zero))
 want(#ADD_CALLS == calls, "zero addDust called Wallet.add")
 print("PASS19 R4 NONPOSITIVE OK")
 """
@@ -46,7 +46,8 @@ class MapPass19Round4(unittest.TestCase):
             self.assertIn(guard, add)
             self.assertIn("if amount <= 0 then", add)
             self.assertIn("return current.dust", add)
-            self.assertIn("return walletShards(player)", add)
+            self.assertIn("local okWallet, current = pcall(walletShards, player)", add)
+            self.assertNotIn("\n\treturn walletShards(player)", add)
             self.assertLess(add.index(guard), add.index("if amount <= 0 then"))
             after_guard = add[add.index("amount = n"):]
             self.assertLess(after_guard.index("if amount <= 0 then"), after_guard.index("local p = profiles[player]"))

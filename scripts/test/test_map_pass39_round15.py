@@ -15,7 +15,10 @@ class MapPass39Round15(unittest.TestCase):
             block = s[s.index('function Pools.find(floor, kind, tier, map, zone)'):s.index('-- the row an ore node reads', s.index('function Pools.find(floor, kind, tier, map, zone)'))]
             self.assertIn('if floor ~= floor or math.abs(floor) == math.huge or tier ~= tier or math.abs(tier) == math.huge then\n\t\treturn nil\n\tend', block, str(p))
             self.assertLess(block.index('if floor ~= floor or math.abs(floor) == math.huge or tier ~= tier or math.abs(tier) == math.huge then\n\t\treturn nil\n\tend'), block.index('local m = map or "*"'), str(p))
-        self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"), "BETA/map copies differ")
+        b = B.read_text(encoding="utf-8")
+        m = M.read_text(encoding="utf-8")
+        self.assertEqual(b[b.index("local Pools = {}"):], m[m.index("local Pools = {}"):],
+                         "BETA/map copies differ after the optional GemkinMining preamble")
 
 
 if __name__ == "__main__":

@@ -59,6 +59,7 @@ warn = function() end
 task = { spawn = function() end, wait = function() end, delay = function() end }
 local function newPlayer(name, id, pick)
   local p = { Name = name, UserId = id, _attrs = {} }
+  function p:IsA(c) return c == "Player" end
   function p:GetAttribute(k) return self._attrs[k] end
   function p:SetAttribute(k, v) self._attrs[k] = v end
   return p
@@ -98,6 +99,8 @@ local function addPrompt(m)
   table.insert(m._children, pr)
   return pr
 end
+local rawTypeof = typeof
+typeof = function(v) if type(v) == "table" and (v._class or type(v.IsA) == "function") then return "Instance" end return rawTypeof(v) end
 local function want(ok, what) if not ok then error("BAD " .. what) end end
 """
 

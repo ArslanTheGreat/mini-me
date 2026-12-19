@@ -27,6 +27,12 @@ local function spot(name, pos, brightness, range, colour, angle)
 		or (angle ~= nil and (angle ~= angle or math.abs(angle) == math.huge)) then
 		return nil
 	end
+	if brightness < 0 or brightness > 20 or range <= 0 or range > 200 then
+		return nil
+	end
+	if angle ~= nil and (angle < 0 or angle > 180) then
+		angle = math.clamp(angle, 0, 180)
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -58,6 +64,9 @@ local function point(name, pos, brightness, range, colour, parent)
 	if type(brightness) ~= "number" or brightness ~= brightness or math.abs(brightness) == math.huge or type(range) ~= "number" or range ~= range or math.abs(range) == math.huge or typeof(colour) ~= "Color3" then
 		return nil
 	end
+	if brightness < 0 or brightness > 20 or range <= 0 or range > 200 then
+		return nil
+	end
 	if typeof(parent) ~= "Instance" then
 		parent = nil
 	end
@@ -75,12 +84,17 @@ local function point(name, pos, brightness, range, colour, parent)
 		host.CFrame = CFrame.new(pos)
 		host.Parent = folder
 	end
-	local l = Instance.new("PointLight")
+	local l = host:FindFirstChild("AreaPool")
+	if not (l and l:IsA("PointLight")) then
+		l = Instance.new("PointLight")
+		l.Name = "AreaPool"
+		l.Parent = host
+	end
 	l.Brightness = brightness
 	l.Range = range
 	l.Color = colour
 	l.Shadows = false
-	l.Parent = host
+	l.Enabled = true
 	lights += 1
 	table.insert(hosts, host)
 	return host

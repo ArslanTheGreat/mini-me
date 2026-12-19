@@ -25,6 +25,7 @@ local P = {
 
 local folder = nil
 local count = 0
+local started = false
 
 local function finiteNumber(v)
 	return type(v) == "number" and v == v and math.abs(v) ~= math.huge
@@ -254,6 +255,9 @@ local function buildStops()
 end
 
 function Route.start()
+	if started then
+		return count
+	end
 	local old = workspace:FindFirstChild("HG_TreeRoute")
 	if old then
 		old:Destroy()
@@ -296,9 +300,12 @@ function Route.start()
 	part("Lookout lantern post", CFrame.new(4157.2, 41.55, 759.4), Vector3.new(0.4, 2.3, 0.4), P.beam, M.Wood, true)
 	local lantern = part("Lookout lantern", CFrame.new(4157.2, 43.2, 759.4), Vector3.new(0.7, 1.0, 0.7), P.brass, M.Metal, false)
 	local light = Instance.new("PointLight")
+	light.Name = "LookoutGlow"
 	light.Color = Color3.fromRGB(240, 196, 120)
 	light.Brightness = 1.15
 	light.Range = 18
+	light.Shadows = false
+	light.Enabled = true
 	light.Parent = lantern
 	local markCF = CFrame.new(4162.4, 41.0, 759.6) * CFrame.Angles(0, math.rad(-20), 0)
 	local mark = part("Climb mark", markCF, Vector3.new(1.6, 1.6, 0.3), P.stone, M.Slate, false)
@@ -338,6 +345,7 @@ function Route.start()
 	end
 
 	local placed = buildStops()
+	started = true
 	print(string.format("[Route] great tree climb: %d parts, %d stops, hand rail at 3.6 studs, all walked surfaces collidable", count, placed))
 	return count
 end

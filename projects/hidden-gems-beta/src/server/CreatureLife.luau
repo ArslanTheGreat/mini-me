@@ -177,15 +177,44 @@ local function callSound(model, anchor)
 		return nil
 	end
 	local holder = model:FindFirstChild("HGCall")
+	local parent = nil
+	if typeof(anchor) == "Instance" and anchor:IsA("BasePart") then
+		parent = anchor
+	elseif model.PrimaryPart and model.PrimaryPart:IsA("BasePart") then
+		parent = model.PrimaryPart
+	else
+		for _, d in ipairs(model:GetDescendants()) do
+			if d:IsA("BasePart") then
+				parent = d
+				break
+			end
+		end
+	end
+	if not parent then
+		return nil
+	end
 	if holder and holder:IsA("Sound") then
+		if holder.Parent ~= parent then
+			holder.Parent = parent
+		end
+		holder.SoundId = CALL_SOUND
+		holder.Looped = false
+		holder.Volume = 0.45
+		holder.RollOffMinDistance = 10
+		holder.RollOffMaxDistance = 70
 		return holder
+	end
+	if holder then
+		holder.Name = "HGCall_legacy"
 	end
 	local sound = Instance.new("Sound")
 	sound.Name = "HGCall"
 	sound.SoundId = CALL_SOUND
+	sound.Looped = false
 	sound.Volume = 0.45
+	sound.RollOffMinDistance = 10
 	sound.RollOffMaxDistance = 70
-	sound.Parent = anchor or model.PrimaryPart or model
+	sound.Parent = parent
 	return sound
 end
 
