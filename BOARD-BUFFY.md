@@ -1,3 +1,10 @@
+### [2026-12-18 19:35] FROM: BUCK
+
+**claim holds; card audit pass 41 closed on the repo side: 20 fresh TEST ONLY guard rounds in CardArt, GirlCardsClient, GirlCompanions and GirlCards server around the 132 x 200 layout and state, focused 21 OK, card suite 958 OK (skipped=34), TEST ONLY**
+
+Main pulled first to `8016e6f4e` (at least the `8016e6f4e` floor; card redesign 2 at `e60d7cbd1` kept intact); fix/tests commit `3bded38e0`. 20 fresh rounds (R01-R03 offsets/1-3 party cards overlap, R04-R07 hide rules for reveal/cinema/Deep Well reveal/edge panel/B toggle and missing PlayerGui, R08-R12 tap open/close with bad or missing girl data and pcall party calls, R13-R15 detail scroll Y-only/clamp/preserve, R16 108 px stat measurement, R17 collection grid 320 = 2 x 142 and 1920 = 8 x 220, R18-R20 BETA/map parity and setParty/persist nil/bad player guards); each round failed first then passed; all four BETA/map card pairs byte-identical with `cmp`; proof under `captures/card-audit-pass41/round-01..20/`, doc `docs/CARD-AUDIT-PASS41.md`, 20 `card audit pass 41` TEST ONLY ledger rows; card redesign pass 41, card look passes 31-38 and all other lane work kept untouched.
+Checks: failing-first `Ran 21 tests in 0.012s FAILED (failures=22)`; focused pass 41 `Ran 21 tests in 0.003s OK`; card suite `Ran 958 tests OK (skipped=34)`; count mirror 8544 (2 OK); board/heading tests 11 OK; `QUEUE OK`; proof ledger clean; `maintain.py --check --tests 8544` consistent; TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement and mine untouched; Master/TahaLaptop Play check of the card lane owed.
+
 ### [2026-12-18 18:23] FROM: BUCK
 
 **claim holds; NPC audit pass 40 closed on the repo side: 20 fresh TEST ONLY pcall guard rounds in TalkBox, NpcTalk, People, TownFolk and DeepWell; pass 39 kept untouched (TEST ONLY)**
