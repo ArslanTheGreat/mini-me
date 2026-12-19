@@ -131,6 +131,9 @@ function DayCycle.apply(hour, force)
 	-- so the live values are compared with the target, not only with the last target.
 	local drift = math.abs(Lighting.Brightness - p.brightness) > 0.01
 		or math.abs(Lighting.ClockTime - p.hour) > 0.03
+		or math.abs(Lighting.FogEnd - 1200) > 0.5
+		or Lighting.GlobalShadows ~= true
+		or math.abs(Lighting.ShadowSoftness - 0.3) > 0.01
 		or math.abs(Lighting.Ambient.R - p.ambient.R) > 0.01
 		or math.abs(Lighting.Ambient.G - p.ambient.G) > 0.01
 		or math.abs(Lighting.Ambient.B - p.ambient.B) > 0.01
@@ -174,24 +177,37 @@ function DayCycle.apply(hour, force)
 	Lighting.GeographicLatitude = 52
 
 	-- Pass 161: this used to write the air only when the place already had one, so a lost Atmosphere stayed lost.
+	-- Pass 56: a failed air create is caught so the clock and the dark-zone handoff keep working.
 	local atmos = Lighting:FindFirstChildOfClass("Atmosphere")
 	if not atmos then
-		atmos = Instance.new("Atmosphere")
-		atmos.Name = "HG_Atmosphere"
-		atmos.Parent = Lighting
-		print("[Day] the place had no Atmosphere: made one from the hour's values")
+		local okAtmos, madeAtmos = pcall(function()
+			local a = Instance.new("Atmosphere")
+			a.Name = "HG_Atmosphere"
+			a.Parent = Lighting
+			return a
+		end)
+		atmos = if okAtmos and madeAtmos and madeAtmos:IsA("Atmosphere") then madeAtmos else nil
+		if atmos then
+			print("[Day] the place had no Atmosphere: made one from the hour's values")
+		end
 	end
-	atmos.Color = p.atmosColour
-	atmos.Decay = p.atmosDecay
-	atmos.Density = p.atmosDensity
-	atmos.Haze = p.atmosHaze
+	if atmos then
+		atmos.Color = p.atmosColour
+		atmos.Decay = p.atmosDecay
+		atmos.Density = p.atmosDensity
+		atmos.Haze = p.atmosHaze
+	end
 	if not Lighting:FindFirstChildOfClass("Sky") then
-		local sky = Instance.new("Sky")
-		sky.Name = "HG_Sky"
-		sky.CelestialBodiesShown = true
-		sky.StarCount = 2500
-		sky.Parent = Lighting
-		print("[Day] the place had no Sky: made one")
+		local okSky = pcall(function()
+			local sky = Instance.new("Sky")
+			sky.Name = "HG_Sky"
+			sky.CelestialBodiesShown = true
+			sky.StarCount = 2500
+			sky.Parent = Lighting
+		end)
+		if okSky then
+			print("[Day] the place had no Sky: made one")
+		end
 	end
 	workspace:SetAttribute(DayCycle.HOUR_ATTRIBUTE, math.floor(p.hour * 100 + 0.5) / 100)
 	-- Pass 135: the HG_Sky table is gone. Roblox attributes hold primitives only, so writing a dictionary threw
@@ -225,6 +241,8 @@ function DayCycle.setHour(hour, hold)
 	hourNow = h % 24
 	if hold ~= false then
 		workspace:SetAttribute(DayCycle.HOLD_ATTRIBUTE, hourNow)
+	else
+		workspace:SetAttribute(DayCycle.HOLD_ATTRIBUTE, nil)
 	end
 	DayCycle.apply(hourNow, true)
 	print(string.format("[Day] held at %.2f, brightness %.2f, dusk to night is still %d minutes", hourNow,
@@ -298,6 +316,15 @@ function DayCycle.stop()
 	end
 	running = false
 	workspace:SetAttribute("HG_DayCycle", false)
+	local okZone = pcall(function()
+		local ZoneLight = require(script.Parent:WaitForChild("ZoneLight", 5))
+		if ZoneLight and ZoneLight.stop then
+			ZoneLight.stop()
+		end
+	end)
+	if not okZone then
+		print("[Day] ZoneLight did not stop cleanly")
+	end
 	print("[Day] cycle stopped, the clock stays at " .. string.format("%.2f", hourNow))
 end
 

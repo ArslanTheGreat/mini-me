@@ -188,6 +188,7 @@ local function makeChar(name, withBag)
 end
 
 local player = {
+  _class = "Player",
   Name = "Tester",
   UserId = 1,
   Parent = workspace,
@@ -197,6 +198,7 @@ local player = {
   CharacterAdded = signal(),
   _children = {},
 }
+function player:IsA(c) return c == "Player" end
 function player:FindFirstChildOfClass(c)
   if c == "Backpack" then return self._bag end
   return nil
@@ -205,6 +207,8 @@ function player:GetAttribute(k) return self._attributes[k] end
 function player:SetAttribute(k, v) self._attributes[k] = v end
 function player:GetAttributeChangedSignal() return signal() end
 Player = player
+local rawTypeof = typeof
+typeof = function(v) if type(v) == "table" and v._class then return "Instance" end return rawTypeof(v) end
 
 local function want(ok, what)
   if not ok then error("BAD " .. what) end

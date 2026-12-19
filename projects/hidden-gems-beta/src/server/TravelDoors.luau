@@ -142,6 +142,45 @@ local Cfg = {
 	folder = "HG_TravelDoors",
 }
 
+-- Pass 56: portal light and hum numbers come from one table; clamp them once so a bad value can
+-- never reach a PointLight Range/Brightness or a Sound Volume/RollOff property.
+local function clampNumber(value, fallback, lo, hi)
+	if type(value) ~= "number" or value ~= value or math.abs(value) == math.huge then
+		return fallback
+	end
+	return math.clamp(value, lo, hi)
+end
+local PORTAL_LIMITS = {
+	nearStuds = { 12, 1, 200 }, rimFar = { 1.2, 0, 20 }, rimNear = { 3.0, 0, 20 },
+	floorFar = { 0.6, 0, 20 }, floorNear = { 1.8, 0, 20 }, rimRange = { 22, 1, 200 },
+	floorRange = { 20, 1, 200 }, turnDeg = { 18, 0, 360 }, humFar = { 0.03, 0, 10 },
+	humNear = { 0.22, 0, 10 }, humRange = { 30, 1, 200 },
+}
+for key, rule in pairs(PORTAL_LIMITS) do
+	Cfg.portal[key] = clampNumber(Cfg.portal[key], rule[1], rule[2], rule[3])
+end
+
+-- Pass 56: an old effect set aside with a _legacy name is switched off, never left lit or looping.
+local function retireLegacyEffects(parent)
+	if typeof(parent) ~= "Instance" then
+		return
+	end
+	for _, old in ipairs(parent:GetChildren()) do
+		if type(old.Name) == "string" and string.sub(old.Name, -7) == "_legacy" then
+			if old:IsA("Light") then
+				old.Enabled = false
+			end
+			if old:IsA("Sound") then
+				old.Looped = false
+				old.Volume = 0
+				if old.IsPlaying then
+					old:Stop()
+				end
+			end
+		end
+	end
+end
+
 local lastTry = {}
 local busy = {}
 local tokens = {}
@@ -410,6 +449,8 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	rimLight.Range = Cfg.portal.rimRange
 	rimLight.Brightness = Cfg.portal.rimFar
 	rimLight.Shadows = false
+	rimLight.Enabled = true
+	retireLegacyEffects(rift)
 
 	-- the spill: a faint disc on the floor about 4.5 studs out, lit from the door line so it dies away
 	-- Pass 46: it was pinned to the door ground, so on a step or slope the disc floated or sank.
@@ -434,6 +475,8 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	floorLight.Range = Cfg.portal.floorRange
 	floorLight.Brightness = Cfg.portal.floorFar
 	floorLight.Shadows = false
+	floorLight.Enabled = true
+	retireLegacyEffects(sill)
 
 	-- the hum: one sound per rift, in a fixed slot, its volume set by the one loop
 	local hum = rift:FindFirstChild("Hum")
@@ -448,6 +491,8 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	hum.PlaybackSpeed = 0.3
 	hum.Volume = 0
 	hum.RollOffMinDistance = 40 -- the loop sets the volume, so the engine must not fade it too
+	hum.RollOffMaxDistance = 10000
+	retireLegacyEffects(rift)
 	if not hum.IsPlaying then
 		hum:Play()
 	end
@@ -519,6 +564,8 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	lamp.Range = 20
 	lamp.Color = Cfg.code.gem
 	lamp.Shadows = false
+	lamp.Enabled = true
+	retireLegacyEffects(gem)
 
 	-- The prompt hangs on the rift, out in front of the surface, so it is never drawn inside the stone and
 	-- a player who walks up to the oval can press it.
@@ -911,10 +958,16 @@ local function startPortalLoop(holder: Instance)
 					end
 				end
 				local near = d <= Cfg.portal.nearStuds
-				r.rimLight.Brightness = if near then Cfg.portal.rimNear else Cfg.portal.rimFar
-				r.floorLight.Brightness = if near then Cfg.portal.floorNear else Cfg.portal.floorFar
+				if r.rimLight and r.rimLight:IsA("PointLight") and r.rimLight.Parent then
+					r.rimLight.Brightness = if near then Cfg.portal.rimNear else Cfg.portal.rimFar
+				end
+				if r.floorLight and r.floorLight:IsA("PointLight") and r.floorLight.Parent then
+					r.floorLight.Brightness = if near then Cfg.portal.floorNear else Cfg.portal.floorFar
+				end
 				local close = math.clamp(1 - d / Cfg.portal.humRange, 0, 1)
-				r.hum.Volume = Cfg.portal.humFar + (Cfg.portal.humNear - Cfg.portal.humFar) * close
+				if r.hum and r.hum:IsA("Sound") and r.hum.Parent then
+					r.hum.Volume = Cfg.portal.humFar + (Cfg.portal.humNear - Cfg.portal.humFar) * close
+				end
 				r.near = near
 			end
 			holder:SetAttribute("PortalTicks", ticks)

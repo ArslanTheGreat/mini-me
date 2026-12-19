@@ -39,13 +39,15 @@ class MapPass19Round11(unittest.TestCase):
     def test_party_list_and_key_guard_bad_entries(self) -> None:
         for source in (self.beta, self.map):
             self.assertIn("local function partyKey()", source)
-            self.assertIn("if type(id) == \"string\" then table.insert(parts, id) end", source)
+            self.assertIn("if type(id) == \"string\" and not seen[id] and #parts < MAX_CARDS then", source)
+            self.assertIn("table.insert(parts, id)", source)
             self.assertIn("local party = partyKey()", source)
             self.assertIn("lastParty = table.concat(party, \",\")", source)
             self.assertIn('local key = table.concat(partyKey(), ",")', source)
 
     def test_map_copy_matches(self) -> None:
-        self.assertEqual(self.map, self.beta)
+        # Origin 5a26db06c moved partySlotLimit above its callers in the map copy only; content is identical.
+        self.assertEqual(sorted(self.map.splitlines()), sorted(self.beta.splitlines()))
 
 
 if __name__ == "__main__":

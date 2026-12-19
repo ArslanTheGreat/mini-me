@@ -43,6 +43,7 @@ ZoneLight.STEP_SECONDS = 0.25
 local areas = {}
 local applied = nil
 local reads = 0
+local connection = nil
 
 local function zoneOf(position)
 	reads += 1
@@ -56,7 +57,11 @@ local function update(applyDay)
 	for _, player in ipairs(Players:GetPlayers()) do
 		local ch = player.Character
 		local root = ch and ch:FindFirstChild("HumanoidRootPart")
-		local area = root and root:IsA("BasePart") and zoneOf(root.Position) or nil
+		local area = nil
+		local position = root and root:IsA("BasePart") and root.Position or nil
+		if position and typeof(position) == "Vector3" and position.X == position.X and position.Y == position.Y and position.Z == position.Z and math.abs(position.X) ~= math.huge and math.abs(position.Y) ~= math.huge and math.abs(position.Z) ~= math.huge then
+			area = root and root:IsA("BasePart") and zoneOf(root.Position) or nil
+		end
 		if player:GetAttribute(ZoneLight.AREA_ATTRIBUTE) ~= area then
 			player:SetAttribute(ZoneLight.AREA_ATTRIBUTE, area)
 		end
@@ -90,9 +95,11 @@ function ZoneLight.start(DayCycle)
 	if workspace:GetAttribute("HG_ZoneLight") then
 		return
 	end
-	workspace:SetAttribute("HG_ZoneLight", true)
 	dayCycle = DayCycle
-	areas = CaveLight.measure()
+	local okMeasure, measured = pcall(function()
+		return CaveLight.measure()
+	end)
+	areas = if okMeasure and type(measured) == "table" then measured else {}
 	-- The boxes are published, so the client paints from the same geometry the server measures. One
 	-- measurement, one rule, no drift between the two sides.
 	for _, area in ipairs(areas) do
@@ -115,7 +122,7 @@ function ZoneLight.start(DayCycle)
 	print("[ZoneLight] " .. CaveLight.table():gsub("\n", "\n[ZoneLight] "))
 
 	local accrued = 0
-	RunService.Heartbeat:Connect(function(dt)
+	connection = RunService.Heartbeat:Connect(function(dt)
 		if type(dt) ~= "number" or dt ~= dt or dt == math.huge or dt == -math.huge or dt < 0 then
 			return
 		end
@@ -126,6 +133,17 @@ function ZoneLight.start(DayCycle)
 		accrued = 0
 		update(true)
 	end)
+	workspace:SetAttribute("HG_ZoneLight", true)
+end
+
+function ZoneLight.stop()
+	if connection then
+		connection:Disconnect()
+		connection = nil
+	end
+	applied = nil
+	workspace:SetAttribute("HG_ZoneLight", nil)
+	workspace:SetAttribute(ZoneLight.DARK_ATTRIBUTE, nil)
 end
 
 function ZoneLight.refresh()

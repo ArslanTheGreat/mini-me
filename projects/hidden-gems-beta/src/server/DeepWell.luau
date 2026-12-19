@@ -658,6 +658,8 @@ local function buildPortal(): Model
 		faceLight.Color = Color3.fromRGB(150, 110, 255)
 		faceLight.Range = 30
 		faceLight.Brightness = 1.25
+		faceLight.Shadows = false
+		faceLight.Enabled = true
 		faceLight.Parent = face
 	end)
 
@@ -670,9 +672,12 @@ local function buildPortal(): Model
 	local beamLight = nil
 	local okBeamLight = pcall(function()
 		local beamLight = Instance.new("PointLight")
+		beamLight.Name = "PortalBeamGlow"
 		beamLight.Color = Color3.fromRGB(160, 120, 255)
 		beamLight.Range = 40
 		beamLight.Brightness = 1.15
+		beamLight.Shadows = false
+		beamLight.Enabled = true
 		beamLight.Parent = beam
 	end)
 
@@ -729,6 +734,8 @@ local function buildPortal(): Model
 		signLight.Range = 18
 		signLight.Brightness = 1.15
 		signLight.Color = Color3.fromRGB(255, 214, 150)
+		signLight.Shadows = false
+		signLight.Enabled = true
 		signLight.Parent = board
 	end)
 

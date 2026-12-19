@@ -67,7 +67,10 @@ script = { Parent = { WaitForChild = function(_, name)
 end } }
 function require(mod) return mod end
 local attrs = {}
-local player = { Name = "WalletTester", UserId = 1 }
+local player = { Name = "WalletTester", UserId = 1, _class = "Player" }
+function player:IsA(class) return class == "Player" end
+local rawTypeof = typeof
+typeof = function(v) if type(v) == "table" and v._class then return "Instance" end return rawTypeof(v) end
 function player:GetAttribute(key) return attrs[key] end
 function player:SetAttribute(key, value) attrs[key] = value end
 local function want(ok, what)

@@ -99,6 +99,17 @@ workspace = {
     return out
   end,
 }
+Vector3.zero = Vector3.new(0, 0, 0)
+local rawTypeof = typeof
+typeof = function(v)
+  if type(v) == "table" then
+    local mt = getmetatable(v)
+    if mt == CFMT then return "CFrame" end
+    if mt == VecMT then return "Vector3" end
+    if type(v.IsA) == "function" then return "Instance" end
+  end
+  return rawTypeof(v)
+end
 local function want(ok, what) if not ok then error("BAD " .. what) end end
 local function near(a, b) return math.abs(a - b) < 0.001 end
 """

@@ -88,6 +88,12 @@ TweenInfo = { new = function() return {} end }
 TweenService = { Create = function() return { Play = function() end, Cancel = function() end } end }
 task = { delay = function() end }
 local pickupHint = { Size = { XO = 0, YO = 0 } }
+local function finiteNumber(value, fallback)
+  if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then return fallback end
+  return value
+end
+local rawTypeof = typeof
+typeof = function(v) if type(v) == "table" and (v.ViewportSize or v.CurrentCamera ~= nil or v._sig) then return "Instance" end return rawTypeof(v) end
 local function want(ok, what) if not ok then error("BAD " .. what) end end
 """
         spec = r"""
