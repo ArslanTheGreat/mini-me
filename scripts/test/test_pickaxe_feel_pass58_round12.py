@@ -33,7 +33,7 @@ class PickaxeFeelPass58Round12Test(unittest.TestCase):
             "local breakVolume = tonumber(CONFIG.soundBreakVolume) or 0.22",
             "local breakPitch = tonumber(CONFIG.soundBreakPitch) or 0.62",
             "knock.Volume = volumeNow * breakVolume * Juice.hitStreakVolume(state.hitHeat)",
-            "knock.PlaybackSpeed = Juice.pitch() * breakPitch",
+            "knock.PlaybackSpeed = soundPitch(Juice.pitch() * breakPitch)",
         ):
             self.assertIn(s, hit)
         impact = c[c.index("local function onImpact"):c.index("local function bindTool")]
