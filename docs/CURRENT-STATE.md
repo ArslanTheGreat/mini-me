@@ -1,3 +1,9 @@
+## Update 2026-12-18 22:13 CST (Friday) (BUCK) - pickaxe feel pass 76 closed (TEST ONLY)
+
+- **Pass 76 closed:** fix commit `07dab79ad`; exact `headUpClamp` keeps Y >= 0.86 after every normalise; blend, axis, clearance, grip and handle X reads guarded; early swing cancel hands weight (0..1) and shoulder wake (0.12 s) back without arm pop; slash token and total-life guards; bar cleanup guard; release cancels the hit frame tween. Pass 73/74/75 values kept.
+- **Checks:** 20 new tests OK (`Ran 20 tests in 0.036s OK`, failed first 18 failures and 2 errors); focused pickaxe `Ran 1841 tests in 1.565s OK (skipped=227)`; movement with base `Ran 65 tests in 0.421s OK`; count mirror 8749; proof under `captures/pickaxe-feel-pass76/`; doc `docs/PICKAXE-FEEL-PASS76.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
+- **Owed:** live Play look on TahaLaptop; content flags (shared CC0 tier silhouette, flat Slate contrast, thin edge) stay open. Earlier sections below stay as written.
+
 ## Update 2026-12-18 21:52 CST (Friday) (BUCK) - pickaxe feel pass 75 closed (TEST ONLY)
 
 - **Pass 75 closed:** fix commit `39bf171a5`; head-up over the shoulder carry blended across idle, walk, run, jump, land and windup (`blendPoseState` 0.12 s, head perturb 0.05, Y >= 0.86, head clearance x >= 1.02 / y >= 1.15, torso-space shoulder grip, 0.20 s swing blend); slash linger capped 1.10-second and cleanup covers the slowest tail; white hit bar runs its own full fade. Pass 73/74 values kept.

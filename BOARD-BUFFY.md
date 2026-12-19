@@ -1,3 +1,10 @@
+### [2026-12-18 22:13 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 76 closed on the repo side: pass 75 blend guarded at state, axis, clearance and grip extremes; exact head-up lift keeps Y >= 0.86 after every normalise; early swing cancel hands weight and shoulder wake back smoothly; slash total-life and token guards, bar cleanup time guard, release cancels the hit frame tween; 20 new fail-first tests, focused pickaxe 1841 OK (skipped=227), movement 65 OK, TEST ONLY**
+
+Fix commit 07dab79ad; docs/PICKAXE-FEEL-PASS76.md; proof captures/pickaxe-feel-pass76/; 20 TEST ONLY ledger rows.
+Checks: 20 new tests OK (failed first 18 failures, 2 errors), focused pickaxe 1841 OK (skipped=227), movement 65 OK, count mirror 8749; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 21:52 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 75 closed on the repo side: idle, walk, run, jump, land and windup blend head-up over the shoulder with capped state offsets (0.05 gain, Y >= 0.86), head clear of cheek, shoulder and torso, torso-space shoulder grip, 0.20 s swing blend; slash linger capped 1.10 s with full tail cleanup, white hit bar runs its own full fade; 15 new tests, focused pickaxe 1821 OK (skipped=227), movement 65 OK, TEST ONLY**
