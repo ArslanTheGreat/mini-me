@@ -522,6 +522,29 @@ function CardArt.safeRow(g)
 	return copy
 end
 
+-- pass 47: merge fresh session state over the roster row so the open detail and floating faces follow live level, bond and reveal.
+local function liveRow(live, fallback)
+	local copy = {}
+	if type(fallback) == "table" then
+		for key, value in pairs(fallback) do
+			copy[key] = value
+		end
+	elseif type(live) == "table" then
+		for key, value in pairs(live) do
+			copy[key] = value
+		end
+	end
+	if type(live) == "table" then
+		for _, key in ipairs({ "name", "ability", "family", "role", "rarity", "zoneName", "rank", "line", "level", "bond", "bondMax", "met", "revealed", "seat", "crest", "style", "familyColour", "clothColour", "trimColour", "skinColour", "hairColour", "eyeColour" }) do
+			if live[key] ~= nil then
+				copy[key] = live[key]
+			end
+		end
+	end
+	return copy
+end
+CardArt.liveRow = liveRow
+
 -- the page under a tapped card keeps its fraction layout; the card face is the one drawn in pixels
 local function text(parent, name, box, font, colour, value)
 	local t = Instance.new("TextLabel")

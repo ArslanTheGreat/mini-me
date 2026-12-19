@@ -983,6 +983,43 @@ end
 
 -- ---------------------------------------------------------------- the tier look
 
+-- Pickaxe feel pass 80: match a tool's Tier attribute by exact string against the ladder order; no default and no lowercasing.
+local function tierKeyOf(tool)
+	if typeof(tool) ~= "Instance" then
+		return nil
+	end
+	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
+		return nil
+	end
+	local raw = tool:GetAttribute("Tier")
+	if type(raw) ~= "string" then
+		return nil
+	end
+	if type(Juice.ORDER) ~= "table" then
+		Juice.ORDER = {}
+	end
+	for _, key in ipairs(Juice.ORDER) do
+		if key == raw then
+			return key
+		end
+	end
+	return nil
+end
+
+local function tierKeyInHand()
+	-- Pickaxe feel pass 80: the exact tier key of the pickaxe in hand, or nil for a bare hand or a tool with no exact tier id.
+	local character = player.Character
+	if typeof(character) ~= "Instance" then
+		return nil
+	end
+	for _, child in ipairs(character:GetChildren()) do
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+			return tierKeyOf(child)
+		end
+	end
+	return nil
+end
+
 -- Pass 3 round 8: the equipped pickaxe Tier is the authority; BETA_Pick is only the fallback.
 local function pickNow(): number
 	-- Pass 49 round 10: a non-table profile order must not be walked with ipairs.
@@ -999,9 +1036,12 @@ local function pickNow(): number
 			if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
 				local key = child:GetAttribute("Tier")
 				if type(key) == "string" then
-					for index, rowKey in ipairs(Juice.ORDER) do
-						if rowKey == key then
-							return index
+					local exact = tierKeyOf(child)
+					if exact then
+						for index, rowKey in ipairs(Juice.ORDER) do
+							if rowKey == exact then
+								return index
+							end
 						end
 					end
 				end
@@ -1029,7 +1069,15 @@ local function pickNow(): number
 end
 
 local function profileNow()
-	return Juice.profile(pickNow())
+	-- Pickaxe feel pass 80: a valid tool tier key looks up its own exact profile row; only a missing or unknown tier falls back to the saved pick.
+	local key = tierKeyInHand()
+	if key then
+		local row = Juice.PROFILES[key]
+		if type(row) == "table" and typeof(row.glow) == "Color3" then
+			return row
+		end
+	end
+	return Juice.profile(pickNow()) or Juice.PROFILES.wood
 end
 
 -- Pickaxe feel pass 65 round 01: dark flat Slate tiers keep a small tier hint after the pass 64 calm mixes.
@@ -2840,6 +2888,10 @@ local function pickaxeHeadPoint(): Vector3?
 end
 
 local function swingSlash()
+	-- Pickaxe feel pass 80: a bare hand or a tool with no exact tier key makes no swing-start arc and stays silent.
+	if tierKeyInHand() == nil then
+		return
+	end
 	if state.swingSlashDone then
 		return
 	end
@@ -3958,6 +4010,9 @@ local function bindTool(tool)
 	end
 	state.tool = tool
 	print(string.format("[Juice] %s in hand: hit juice on", tool.Name))
+	-- Pickaxe feel pass 80: report the tool's exact tier key, including case, on the state and the character attribute.
+	state.tierKey = tierKeyOf(tool)
+	print(string.format("[Juice] %s tier: %s", tool.Name, state.tierKey or "unknown"))
 end
 
 local function releaseTool()
@@ -3998,6 +4053,8 @@ local function releaseTool()
 	impactBar.BackgroundColor3 = Color3.fromRGB(255, 238, 196)
 	impactTint.Enabled = false
 	clearLook()
+	-- Pickaxe feel pass 80: a released tool clears the reported tier key so no stale tier name crosses a swap.
+	state.tierKey = nil
 	state.tool = nil
 end
 
@@ -4229,5 +4286,6 @@ print("[Juice] feel pass 73 ready: right-side lifted vertical white slash with p
 print("[Juice] feel pass 77 ready: swing and arc keys must match, sweep sign sets side and tilt, arc lead and tail stay in the head band, fade guards and old arc hide stop ghosts, break frame hold and ore bar hold are longer")
 print("[Juice] feel pass 78 ready: break flag reaches slash and hit frame, new swing frame resets swing-start slash, ancestry and player leaving clean hit juice, tool left character clears look, release clears break flags")
 print("[Juice] feel pass 79 ready: tier and tool swaps clear the old look and break flags, a non-pickaxe tool or late removal releases stale juice, a destroyed pickaxe releases once")
+print("[Juice] feel pass 80 ready: every tier key maps by exact string wood, stone, copper, iron, gold, crystal, obsidian, uranium; a valid tool tier uses its own profile row, the tier print reports the tool tier key, a bare hand makes no swing arc")
 
 return "PickaxeJuiceClient ready"

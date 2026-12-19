@@ -91,6 +91,9 @@ PickaxeCarry.FEEL_PASS_77 = 77
 PickaxeCarry.FEEL_PASS_78 = 78
 -- Pickaxe feel pass 79: tool and tier swaps drop the old stray grip, clear the old tool and Backpack flags, and never wipe the active tool.
 PickaxeCarry.FEEL_PASS_79 = 79
+-- Pickaxe feel pass 80: every pickaxe tier key, exact case, mapped by name with no default; carry reports the tool's real tier key.
+PickaxeCarry.FEEL_PASS_80 = 80
+PickaxeCarry.TIER_KEYS = { "wood", "stone", "copper", "iron", "gold", "crystal", "obsidian", "uranium" }
 PickaxeCarry.CARRY_BODY_SIDE_MIN = -0.06
 PickaxeCarry.CARRY_GAIT_SIDE_CAP = 0.10
 PickaxeCarry.CARRY_CAMERA_BACK_MAX = 0.08
@@ -310,6 +313,8 @@ local function clearAttributes(character, tool)
 			character:SetAttribute("HG_PickCarryBlend", nil)
 			character:SetAttribute("HG_PickCarryHeadUp", nil)
 			character:SetAttribute("HG_PickCarryIdleRest", nil)
+			-- Pickaxe feel pass 80: clear the exact tier key report with the other carry flags.
+			character:SetAttribute("HG_PickCarryTier", nil)
 
 		end)
 	end
@@ -2950,6 +2955,29 @@ local function dropDiedConn(st)
 	end
 end
 
+local function tierKeyFor(tool)
+	-- Pickaxe feel pass 80: match the tool's Tier attribute by exact string against the eight ladder keys; no default and no lowercasing.
+	if typeof(tool) ~= "Instance" then
+		return nil
+	end
+	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
+		return nil
+	end
+	local raw = tool:GetAttribute("Tier")
+	if type(raw) ~= "string" then
+		return nil
+	end
+	if type(PickaxeCarry.TIER_KEYS) ~= "table" then
+		PickaxeCarry.TIER_KEYS = { "wood", "stone", "copper", "iron", "gold", "crystal", "obsidian", "uranium" }
+	end
+	for _, key in ipairs(PickaxeCarry.TIER_KEYS) do
+		if key == raw then
+			return key
+		end
+	end
+	return nil
+end
+
 function PickaxeCarry.step(dt)
 	local st = state
 	if not st then
@@ -3280,6 +3308,8 @@ function PickaxeCarry.step(dt)
 		stageShown = 1
 	end
 	character:SetAttribute("HG_PickCarryStage", math.clamp(math.floor(stageShown), 1, 3))
+	-- Pickaxe feel pass 80: report the tool's exact tier key, or nil when the attribute is missing or not an exact tier id; never a default tier.
+	character:SetAttribute("HG_PickCarryTier", tierKeyFor(tool))
 end
 
 local bound = false
@@ -3631,6 +3661,7 @@ print("[Carry] feel pass 76 ready: pass 75 blend guarded at state, axis, clearan
 print("[Carry] feel pass 77 ready: carry attributes clear on unequip and respawn, spawn re-attaches with the tool in hand, mid-jump attach starts in air, rapid click frame wins over stale done, cancel clears return hold")
 print("[Carry] feel pass 78 ready: teleport and seat clear air, fall and land, a disabled tool detaches clean, restore clears cancel state, reset clears Backpack pickaxe flags")
 print("[Carry] feel pass 79 ready: tool and tier swaps drop the old stray grip and Backpack flags, a late old-tool unequip leaves the active tool alone, reset and removals drop stray grips")
+print("[Carry] feel pass 80 ready: every tier key maps by exact string wood, stone, copper, iron, gold, crystal, obsidian, uranium; HG_PickCarryTier reports the tool tier key and clears with carry flags")
 
 return PickaxeCarry
 

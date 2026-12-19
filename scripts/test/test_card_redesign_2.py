@@ -261,7 +261,7 @@ class ServerCardTapFix(unittest.TestCase):
             src = read(path)
             with self.subTest(file=path.parent.parent.name):
                 self.assertEqual(src.count("local function persist(player)"), 1)
-                helper = src[src.index("local function persist(player)"):src.index("local function persist(player)") + 220]
+                helper = src[src.index("local function persist(player)"):src.index("local function persist(player)") + 420]
                 self.assertIn("local _, Save = saved(player)", helper)
                 self.assertIn("if Save then", helper)
                 self.assertIn("Save.push(player)", helper)

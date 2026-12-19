@@ -13,7 +13,7 @@ class NpcPass31Round12(unittest.TestCase):
             self.assertEqual(H.text(beta), H.text(map_path))
             for path in (beta, map_path):
                 code = H.code_only(H.text(path))
-                block = code[code.index('function DeepWell.addDust'):code.index('local ok, balance = pcall(function()\n\t\treturn WalletModule().add(player, "shards"')]
+                block = code[code.index('function DeepWell.addDust'):code.index('local ok, added, balance = pcall(function()\n\t\treturn WalletModule().add(player, "shards"')]
                 flat = " ".join(block.split())
                 self.assertIn('local okWallet, current = pcall(walletShards, player)', flat, path)
                 self.assertIn('return if okWallet and type(current) == "number" and current == current and math.abs(current) ~= math.huge then current else 0', flat, path)

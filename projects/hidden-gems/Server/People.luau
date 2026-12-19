@@ -1139,6 +1139,14 @@ function People.stand(model: Model, home: CFrame)
 	if not okEyes then
 		eyes = nil
 	end
+	-- Pass 47 round 19: a home-only person (Deep Well girl) keeps facing home next to players.
+	local homeOnly = false
+	local okHomeOnly, homeOnlyAttr = pcall(function()
+		return model:GetAttribute("HG_HomeOnly")
+	end)
+	if okHomeOnly and homeOnlyAttr == true then
+		homeOnly = true
+	end
 	local entry = {
 		model = model,
 		home = safeHome,
@@ -1151,8 +1159,22 @@ function People.stand(model: Model, home: CFrame)
 		phase = math.random() * math.pi * 2,
 		clock = 0,
 		headYaw = 0,
+		homeOnly = homeOnly,
+		walkPhase = 0,
+		moving = false,
 		idle = true,
 	}
+	-- Pass 47 round 13: drop any walk swing so a stander or sitter starts from a neutral R6 pose.
+	if rig then
+		pcall(function()
+			if rig.leftShoulder then rig.leftShoulder.joint.C0 = rig.leftShoulder.base end
+			if rig.rightShoulder then rig.rightShoulder.joint.C0 = rig.rightShoulder.base end
+			if rig.leftHip then rig.leftHip.joint.C0 = rig.leftHip.base end
+			if rig.rightHip then rig.rightHip.joint.C0 = rig.rightHip.base end
+			if rig.root then rig.root.joint.C0 = rig.root.base end
+			if rig.neck then rig.neck.joint.C0 = rig.neck.base end
+		end)
+	end
 	-- Pass 33 round 15: guard the untrack call inside pcall.
 	pcall(function()
 		untrack(model)
@@ -1177,6 +1199,12 @@ function People.sit(model: Model, seat: CFrame)
 	local okStand, entry = pcall(People.stand, model, seat)
 	if not okStand then
 		return nil
+	end
+	-- Pass 47 round 14: a sitter stays on the seat and does not turn after nearby players.
+	if entry then
+		pcall(function()
+			entry.sit = true
+		end)
 	end
 	return entry
 end
@@ -1375,6 +1403,16 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 		entry.clock = entry.clock + dt
 	end)
 	blinkEyes(entry)
+	-- Pass 47 round 20: a pulled Deep Well girl cheers through R6 joint C0 while CheerUntil runs.
+	local cheerUntil = nil
+	local okCheer, cheerAt = pcall(function()
+		return entry.model:GetAttribute("CheerUntil")
+	end)
+	if okCheer and type(cheerAt) == "number" and finite(cheerAt) and cheerAt > os.clock() then
+		cheerUntil = cheerAt
+	end
+	local cheering = cheerUntil ~= nil
+	local cheerLift = if cheering then math.rad(38) + math.rad(6) * math.sin((entry.clock or 0) * 8) else 0
 	local rootPos = nil
 	-- Pass 23 round 15: guard the idle root Parent read inside pcall.
 	local okRootAlive, rootAlive = pcall(function()
@@ -1392,13 +1430,17 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 			rootPos = pos
 		end
 	end
-	local attentive = nearest and best < 12 and rootPos and finite(nearest.Y) and math.abs(nearest.Y - rootPos.Y) <= 4
+	local attentive = nearest and best < 12 and not entry.homeOnly and not entry.sit and rootPos and finite(nearest.Y) and math.abs(nearest.Y - rootPos.Y) <= 4
 	local breath = math.sin((entry.clock or 0) * 1.6 + (entry.phase or 0)) * (entry.breathScale or 1) * (if attentive then 0.45 else 1)
 	if rig.leftShoulder then
-		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(0, 0, math.rad(2.0) * breath)
+		pcall(function() rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(-cheerLift, 0, math.rad(2.0) * breath) end)
 	end
 	if rig.rightShoulder then
-		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(0, 0, math.rad(-2.0) * breath)
+		pcall(function() rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(-cheerLift, 0, math.rad(-2.0) * breath) end)
+	end
+	if rig.root then
+		local hop = if cheering then 0.12 * math.abs(math.sin((entry.clock or 0) * 8)) else 0
+		pcall(function() rig.root.joint.C0 = rig.root.base * CFrame.new(0, hop, 0) end)
 	end
 	local sway = math.sin((entry.clock or 0) * 0.9 + (entry.phase or 0)) * (entry.swayScale or 1)
 	if attentive then
@@ -1408,10 +1450,10 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 		end)
 	end
 	if rig.leftHip then
-		rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(0, 0, math.rad(1.4) * sway)
+		pcall(function() rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(0, 0, math.rad(1.4) * sway) end)
 	end
 	if rig.rightHip then
-		rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(0, 0, math.rad(1.4) * sway)
+		pcall(function() rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(0, 0, math.rad(1.4) * sway) end)
 	end
 	local scanScale = entry.scanScale or 1
 	local wantedYaw = 0
@@ -1442,7 +1484,7 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 		entry.headYaw = (entry.headYaw or 0) + (wantedYaw - (entry.headYaw or 0)) * blend
 	end)
 	if rig.neck then
-		rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(0, entry.headYaw or 0, 0)
+		pcall(function() rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(0, entry.headYaw or 0, 0) end)
 	end
 end
 
@@ -1487,22 +1529,22 @@ local function animateWalk(entry, dt: number, moving: boolean)
 	local swing = math.sin(entry.walkPhase or 0)
 	local amp = if moving then math.clamp(0.42 + speed * 0.045, 0.42, 0.75) else 0
 	if rig.leftHip then
-		rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(swing * amp, 0, 0)
+		pcall(function() rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(swing * amp, 0, 0) end)
 	end
 	if rig.rightHip then
-		rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(-swing * amp, 0, 0)
+		pcall(function() rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(-swing * amp, 0, 0) end)
 	end
 	if rig.leftShoulder then
-		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(-swing * amp * 0.7, 0, math.rad(1.2) * swing * stride * math.clamp(0.7 + speed * 0.07, 0.7, 1.2))
+		pcall(function() rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(-swing * amp * 0.7, 0, math.rad(1.2) * swing * stride * math.clamp(0.7 + speed * 0.07, 0.7, 1.2)) end)
 	end
 	if rig.rightShoulder then
-		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(swing * amp * 0.7, 0, -math.rad(1.2) * swing * stride * math.clamp(0.7 + speed * 0.07, 0.7, 1.2))
+		pcall(function() rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(swing * amp * 0.7, 0, -math.rad(1.2) * swing * stride * math.clamp(0.7 + speed * 0.07, 0.7, 1.2)) end)
 	end
 	if rig.root then
-		rig.root.joint.C0 = rig.root.base * CFrame.Angles(0, 0, math.rad(0.5) * swing * stride)
+		pcall(function() rig.root.joint.C0 = rig.root.base * CFrame.Angles(0, 0, math.rad(0.5) * swing * stride) end)
 	end
 	if rig.neck then
-		rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(math.rad(2.2) * math.abs(swing) * stride * math.clamp(0.8 + speed * 0.05, 0.8, 1.2), 0, 0)
+		pcall(function() rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(math.rad(2.2) * math.abs(swing) * stride * math.clamp(0.8 + speed * 0.05, 0.8, 1.2), 0, 0) end)
 	end
 end
 
@@ -1526,7 +1568,9 @@ local function turnBody(entry, dt: number, nearest: Vector3?, best: number)
 		return
 	end
 	local target = nil
-	if nearest and best < 7 and finite(nearest.X) and finite(nearest.Y) and finite(nearest.Z)
+	-- Pass 47 rounds 07/09/14/19: talk range, return to home after close, and fixed sitters/girls.
+	local reach = if entry.talkFace then 10 else 7
+	if not entry.returning and not entry.sit and not entry.homeOnly and nearest and best < reach and finite(nearest.X) and finite(nearest.Y) and finite(nearest.Z)
 		and math.abs(nearest.Y - here.Y) <= 3.5 then
 		local dx, dz = nearest.X - here.X, nearest.Z - here.Z
 		if finite(dx) and finite(dz) and dx * dx + dz * dz > 0.04 then
@@ -1713,11 +1757,47 @@ RunService.Heartbeat:Connect(function(dt)
 				entry.pause = math.max(entry.pause or 0, 1.2)
 				entry.paused = true
 			end
+			-- Pass 47 round 08: face the player who opened the talk, not just the closest player.
+			entry.talkFace = held
+			if held then
+				local okUid, uid = pcall(function()
+					return entry.model:GetAttribute("HG_TalkUserId")
+				end)
+				local facePlayer = nil
+				if okUid and type(uid) == "number" and Players.GetPlayerByUserId then
+					local okGet, found = pcall(function()
+						return Players:GetPlayerByUserId(uid)
+					end)
+					if okGet then
+						facePlayer = found
+					end
+				end
+				if facePlayer then
+					local okFacePos, facePos = pcall(function()
+						local ch = facePlayer.Character
+						local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
+						return hrp and hrp.Position
+					end)
+					if okFacePos and facePos and finite(facePos.X) and finite(facePos.Y) and finite(facePos.Z) then
+						local faceDistance = (facePos - anchor).Magnitude
+						if finite(faceDistance) and faceDistance <= 10 then
+							nearest, best = facePos, faceDistance
+						end
+					end
+				end
+			end
+			-- Pass 47 round 09: after a talk closes, turn back to home facing for a moment.
+			local okReturn, returnAt = pcall(function()
+				return entry.model:GetAttribute("HG_TalkReturn")
+			end)
+			local returning = type(returnAt) == "number" and finite(returnAt) and returnAt > os.clock() and not held
+			entry.returning = returning
 			if nearWalker(entry, anchor) then
 				entry.pause = math.max(entry.pause or 0, 0.6)
 				entry.paused = true
 			end
 			if (entry.pause or 0) > 0 then
+				entry.moving = false
 				-- Pass 43 round 11: guard the walker pause countdown inside pcall.
 				pcall(function()
 					entry.pause = entry.pause - dt
@@ -1731,12 +1811,18 @@ RunService.Heartbeat:Connect(function(dt)
 			else
 			if entry.paused then
 				entry.paused = false
+				-- Pass 47 round 10: resume with clean timers, counters and moving state.
+				entry.rest = nil
+				entry.nudges = 0
+				entry.stuckCycles = 0
+				entry.moving = true
 				pcall(function()
 					entry.humanoid:MoveTo(entry.waypoints[entry.index])
 				end)
 				entry.stuckFor = 0
 			end
 			if (entry.rest or 0) > 0 then
+				entry.moving = false
 				-- Pass 43 round 12: guard the walker rest countdown inside pcall.
 				pcall(function()
 					entry.rest = entry.rest - dt
@@ -1748,6 +1834,10 @@ RunService.Heartbeat:Connect(function(dt)
 					turnBody(entry, dt, nearest, best)
 				else
 					entry.rest = nil
+					-- Pass 47 round 12: resume after a waypoint rest with clean counters and motion state.
+					entry.nudges = 0
+					entry.stuckCycles = 0
+					entry.moving = true
 					pcall(function()
 						entry.humanoid:MoveTo(entry.waypoints[entry.index])
 					end)
@@ -1768,6 +1858,11 @@ RunService.Heartbeat:Connect(function(dt)
 					pcall(function()
 						entry.index = entry.index % #entry.waypoints + 1
 					end)
+					-- Pass 47 round 11: stop at the waypoint before the rest so the body does not jitter.
+					pcall(function()
+						entry.humanoid:MoveTo(anchor)
+					end)
+					entry.moving = false
 					entry.rest = 0.35
 					entry.stuckFor = 0
 					entry.nudges = 0
@@ -1872,6 +1967,7 @@ RunService.Heartbeat:Connect(function(dt)
 						entry.stuckFor = 0
 						entry.nudges = 0
 					end
+					entry.moving = moving
 					animateWalk(entry, dt, moving)
 				end
 			end

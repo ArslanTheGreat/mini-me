@@ -3,8 +3,24 @@
 **claim holds; map audit pass 46 on main ead809ae6: 20 fresh fail-first non-mine edge and boundary fixes in town, terrace and paths (TEST ONLY, 0 Play frames)**
 
 Pass 45 is closed on main ead809ae6; pass 46 is free. Scope: town and terrace outer edges, cliff and deck edges, floor collision matching drawn floors, paths out of town to other areas (not the mine), signs and markers at junctions, and boot or edge-walk Output errors; BETA/map copies stay byte-identical.
-TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. SAVE-LOCK.md, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine/mouth/seams/colours/payout stay untouched.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. SAVE-LOCK.md, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine/mouth/seams/colours/payout stay untouched.### [2026-12-18 23:02 CST] FROM: BUCK
 
+**claim holds; NPC audit pass 47 closed on the repo side: 20 fresh TEST ONLY facing, R6 motion, prompt and display copy rounds; focused 20 OK, all NPC 952 OK (skipped=172), 0 Play frames**
+
+Fix/tests 687bf0041; origin ab6301762 merged keeping both sides in eacfe9a85; 20 fail-first tests then OK; proof captures/npc-audit-pass47/; doc docs/NPC-AUDIT-PASS47.md; 20 npc pass 47 TEST ONLY ledger rows.
+Final count mirror 9029; TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine untouched; TahaLaptop Studio Play check owed; no NPC pass 48 started.
+
+### [2026-12-18 23:00 CST] FROM: BUCK
+
+**claim holds; card audit pass 47 closed on the repo side: 20 fresh TEST ONLY live-session state rounds, focused 20 OK, card suite 1078 OK (skipped=34), 0 Play frames (TEST ONLY)**
+
+Fix/tests commit 7ebb2786f on base 4ac420981; 20 fail-first live-session state rounds failed first (failures=18, errors=2), focused 20 OK, card suite 1078 OK (skipped=34); proof captures/card-audit-pass47/round-01..20/, doc docs/CARD-AUDIT-PASS47.md, 20 TEST ONLY ledger rows.
+TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy 13 read-only files, Pickaxe.luau, Tools.luau, movement and mine untouched; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS47 owed.
+### [2026-12-18 22:59 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 80 tier pass closed on the repo side: Carry and Juice map all eight ladder ids (wood, stone, copper, iron, gold, crystal, obsidian, uranium) by exact string with no default tier, HG_PickCarryTier reports the tool tier key or nil and clears with carry flags, Juice pickNow and profileNow use the exact tier profile row, swingSlash stays silent on bare hand or unknown tier, bind prints the exact tier key, ready prints list all eight ids; 20 new fail-first tests, focused pickaxe 1921 OK (skipped=227), movement 65 OK, TEST ONLY**
+
+Pickaxe Feel Pass 80 closed on the repo side (TEST ONLY). Fix b66be46fc; 20 fail-first tests now OK; focused pickaxe 1921 OK (skipped=227); movement 65 OK; count mirror 8989; proof captures/pickaxe-feel-pass80/; doc docs/PICKAXE-FEEL-PASS80.md. Live Play look owed on TahaLaptop.
 ### [2026-12-19 04:55] FROM: BUCK
 
 **claim holds; map audit pass 45 origin merge final: origin/main 4c69f9b73 kept both sides, final count mirror 8989, focused 20 OK and own pins 100 OK (TEST ONLY)**

@@ -382,6 +382,20 @@ local function titleName(value: string): string
 	end)
 end
 
+-- Pass 47 round 06: reject placeholder or internal model ids in a speaker name.
+local function internalName(value: string): boolean
+	local ok, name = pcall(function()
+		return trim(value)
+	end)
+	if not ok or type(name) ~= "string" then
+		return true
+	end
+	if name == "" or name == "Humanoid" or name == NpcTalk.PROMPT then
+		return true
+	end
+	return string.find(name, "^Person_", 1) ~= nil or string.find(name, "^Girl_", 1) ~= nil
+end
+
 -- The real name to reveal in the talk box after the player presses Talk.
 local function nameFor(model): string
 	-- Pass 21 round 09: guard the PersonName attribute read.
@@ -400,7 +414,7 @@ local function nameFor(model): string
 		if not okShownAttr then
 			shown = nil
 		end
-		if type(shown) == "string" and shown ~= "" then
+		if type(shown) == "string" and shown ~= "" and not internalName(shown) then
 			return shown
 		end
 	end
@@ -428,6 +442,10 @@ local function nameFor(model): string
 			shown = nil
 		end
 		if type(shown) ~= "string" then
+			shown = ""
+		end
+		-- Pass 47 round 06: a placeholder display name must not hide the real PersonId name.
+		if type(shown) == "string" and internalName(shown) then
 			shown = ""
 		end
 		-- Pass 29 round 14: guard the raw model Name compare inside pcall.
@@ -577,6 +595,19 @@ local playersWired = false
 local last = {}
 local closed = 0
 
+-- Pass 47 rounds 01-03: remember which player opened the talk and ask People to face
+-- them while it is open, then return to home facing for a moment after any close route.
+local function endTalkFace(model)
+	if model == nil then
+		return
+	end
+	pcall(function()
+		model:SetAttribute("HG_TalkHold", nil)
+		model:SetAttribute("HG_TalkUserId", nil)
+		model:SetAttribute("HG_TalkReturn", os.clock() + 1.5)
+	end)
+end
+
 -- Fault 3 (Studio Play): a real mouse click or touch tap on a person opens the same talk box as
 -- the E prompt. Server ClickDetector.MouseClick fires for mouse clicks and touch taps.
 local function clickSpeak(player, model)
@@ -636,6 +667,9 @@ local function clickSpeak(player, model)
 			model:SetAttribute("HG_TalkHold", nil)
 		end)
 		pcall(function()
+			endTalkFace(model)
+		end)
+		pcall(function()
 			remote:FireClient(player, shownName, {})
 		end)
 		pcall(function()
@@ -669,6 +703,9 @@ local function clickSpeak(player, model)
 		pcall(function()
 			previous.who:SetAttribute("HG_TalkHold", nil)
 		end)
+		pcall(function()
+			endTalkFace(previous.who)
+		end)
 	end
 	-- Pass 35 round 09: guard the click last press write inside pcall.
 	pcall(function()
@@ -676,6 +713,10 @@ local function clickSpeak(player, model)
 	end)
 	pcall(function()
 		model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
+	end)
+	-- Pass 47 round 01: record the speaker so People can face this player, not the nearest one.
+	pcall(function()
+		model:SetAttribute("HG_TalkUserId", player.UserId)
 	end)
 	-- Pass 28 round 07: guard the model Name read before linesFor inside pcall.
 	local okModelName, modelName = pcall(function()
@@ -833,6 +874,9 @@ local function resetPlayerTalk(player)
 			pcall(function()
 				previous.who:SetAttribute("HG_TalkHold", nil)
 			end)
+			pcall(function()
+				endTalkFace(previous.who)
+			end)
 		end
 	end
 	pcall(function()
@@ -847,6 +891,11 @@ local function closeLostSpeakers()
 			return previous and previous.who and previous.who.Parent ~= nil
 		end)
 		if not okAlive or not alive then
+			if previous ~= nil and previous.who ~= nil then
+				pcall(function()
+					endTalkFace(previous.who)
+				end)
+			end
 			table.insert(vanished, player)
 		end
 	end
@@ -978,6 +1027,9 @@ function NpcTalk.start()
 					pcall(function()
 						previous.who:SetAttribute("HG_TalkHold", nil)
 					end)
+					pcall(function()
+						endTalkFace(previous.who)
+					end)
 				end
 				last[player] = nil
 			end)
@@ -1060,6 +1112,9 @@ function NpcTalk.start()
 						end
 						pcall(function()
 							previous.who:SetAttribute("HG_TalkHold", nil)
+						end)
+						pcall(function()
+							endTalkFace(previous.who)
 						end)
 					end
 					last[player] = nil
@@ -1222,6 +1277,26 @@ function NpcTalk.start()
 					end
 				end
 			end
+			-- Pass 47 round 04: a cast model with its own TalkPrompt must not show a second prompt.
+			local extraPrompts = {}
+			local okExtraScan, extraScan = pcall(function()
+				return model:GetDescendants()
+			end)
+			if okExtraScan and type(extraScan) == "table" then
+				for _, d in ipairs(extraScan) do
+					local okExtra, isExtra = pcall(function()
+						return d:IsA("ProximityPrompt") and d.Name == "TalkPrompt"
+					end)
+					if okExtra and isExtra and d ~= prompt then
+						table.insert(extraPrompts, d)
+					end
+				end
+			end
+			for _, d in ipairs(extraPrompts) do
+				pcall(function()
+					d:Destroy()
+				end)
+			end
 			if not prompt then
 				-- Pass 25 round 07: guard creating, naming and attaching the new prompt inside pcall.
 				local okMake = pcall(function()
@@ -1258,6 +1333,19 @@ function NpcTalk.start()
 				keepObjectText = false
 			else
 				keepObjectText = keepObjectText == true
+			end
+			-- Pass 47 round 05: a baked cast prompt with no readable label falls back to Villager.
+			if keepObjectText then
+				local okCastLabel, castLabel = pcall(function()
+					return prompt.ObjectText
+				end)
+				local labelText = if okCastLabel and type(castLabel) == "string" then trim(castLabel) else ""
+				local internalLabel = labelText == "" or labelText == "Humanoid" or string.find(labelText, "^Person_", 1) ~= nil or string.find(labelText, "^Girl_", 1) ~= nil
+				if internalLabel then
+					pcall(function()
+						prompt.ObjectText = NpcTalk.PROMPT
+					end)
+				end
 			end
 			pcall(function()
 				prompt.ActionText = "Talk"
@@ -1362,6 +1450,9 @@ function NpcTalk.start()
 								model:SetAttribute("HG_TalkHold", nil)
 							end)
 							pcall(function()
+								endTalkFace(model)
+							end)
+							pcall(function()
 								remote:FireClient(player, displayName, {})
 							end)
 							pcall(function()
@@ -1396,6 +1487,9 @@ function NpcTalk.start()
 							pcall(function()
 								previous.who:SetAttribute("HG_TalkHold", nil)
 							end)
+							pcall(function()
+								endTalkFace(previous.who)
+							end)
 						end
 						-- Pass 32 round 18: guard the last press write inside pcall.
 						pcall(function()
@@ -1404,6 +1498,10 @@ function NpcTalk.start()
 						-- Pass 24 round 06: guard the talk hold write inside pcall.
 						pcall(function()
 							model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
+						end)
+						-- Pass 47 round 01: record the speaker for prompt-trigger talks too.
+						pcall(function()
+							model:SetAttribute("HG_TalkUserId", player.UserId)
 						end)
 						-- Pass 37 round 08: guard the speaker name read and linesFor call inside pcall.
 						-- Pass 33 round 14: guard the linesFor call inside pcall.

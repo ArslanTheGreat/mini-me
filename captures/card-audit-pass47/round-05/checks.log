@@ -1,0 +1,2 @@
+FAIL FIRST on 4ac420981: Pass 47 round 05: Open detail keeps its open state and scroll position across a refresh.
+Result: FAIL on clean HEAD (see fail-first.log)

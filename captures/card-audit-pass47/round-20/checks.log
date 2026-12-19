@@ -1,0 +1,2 @@
+FAIL FIRST on 4ac420981: Pass 47 round 20: A malformed live state payload cannot break the card redraw with red Output.
+Result: FAIL on clean HEAD (see fail-first.log)

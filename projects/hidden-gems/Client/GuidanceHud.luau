@@ -420,6 +420,14 @@ local function setBeam(name: string)
 	end
 end
 
+local lastQuest = {}
+local function setQuestText(key, label, value)
+	if lastQuest[key] ~= value then
+		lastQuest[key] = value
+		label.Text = value
+	end
+end
+
 RunService.RenderStepped:Connect(function(dt)
 	local ch = player.Character
 	local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
@@ -429,23 +437,30 @@ RunService.RenderStepped:Connect(function(dt)
 	local title = player:GetAttribute("Q_Title")
 	local state = player:GetAttribute("Q_State")
 	if type(title) == "string" then
-		questTitle.Text = title
-		questLine.Text = tostring(player:GetAttribute("Q_Line") or "")
-		questProg.Text = tostring(player:GetAttribute("Q_Prog") or "")
-		rewardLabel.Text = tostring(player:GetAttribute("Q_Reward") or "")
+		setQuestText("title", questTitle, title)
+		setQuestText("line", questLine, tostring(player:GetAttribute("Q_Line") or ""))
+		setQuestText("prog", questProg, tostring(player:GetAttribute("Q_Prog") or ""))
+		setQuestText("reward", rewardLabel, tostring(player:GetAttribute("Q_Reward") or ""))
 		local accepted = player:GetAttribute("Q_Accepted") ~= false
-		questProg.TextColor3 = if accepted then GOLD else DIM
-		stepDot.BackgroundColor3 = if state == "done" then GREEN else if accepted then GOLD else DIM
-		rewardChip.BackgroundColor3 = if accepted then Color3.fromRGB(58, 44, 22) else Color3.fromRGB(40, 40, 46)
+		if lastQuest.accepted ~= accepted then
+			lastQuest.accepted = accepted
+			questProg.TextColor3 = if accepted then GOLD else DIM
+			rewardChip.BackgroundColor3 = if accepted then Color3.fromRGB(58, 44, 22) else Color3.fromRGB(40, 40, 46)
+		end
+		local stateKey = tostring(state) .. "|" .. tostring(accepted)
+		if lastQuest.state ~= stateKey then
+			lastQuest.state = stateKey
+			stepDot.BackgroundColor3 = if state == "done" then GREEN else if accepted then GOLD else DIM
+		end
 	end
 	local daily = player:GetAttribute("Q_Daily") == true
 	field.Visible = daily
 	if daily then
 		for index = 1, 3 do
 			local row = rows[index]
-			row.text.Text = tostring(player:GetAttribute("Q_D" .. index .. "_Text") or "")
-			row.prog.Text = tostring(player:GetAttribute("Q_D" .. index .. "_Prog") or "")
-			row.time.Text = tostring(player:GetAttribute("Q_D" .. index .. "_Time") or "")
+			setQuestText("d" .. index .. "text", row.text, tostring(player:GetAttribute("Q_D" .. index .. "_Text") or ""))
+			setQuestText("d" .. index .. "prog", row.prog, tostring(player:GetAttribute("Q_D" .. index .. "_Prog") or ""))
+			setQuestText("d" .. index .. "time", row.time, tostring(player:GetAttribute("Q_D" .. index .. "_Time") or ""))
 		end
 	end
 
@@ -465,7 +480,11 @@ RunService.RenderStepped:Connect(function(dt)
 		else
 			board.CFrame = CFrame.new(boardAt)
 		end
-		boardText.Text = if type(where) == "string" and where ~= "" then where else "HERE"
+		local boardWords = if type(where) == "string" and where ~= "" then where else "HERE"
+		if lastQuest.board ~= boardWords then
+			lastQuest.board = boardWords
+			boardText.Text = boardWords
+		end
 		marker.Parent = workspace
 	else
 		column.CFrame = CFrame.new(0, -400, 0)

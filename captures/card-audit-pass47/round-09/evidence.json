@@ -1,0 +1,7 @@
+{
+  "round": 9,
+  "test": "scripts/test/test_card_pass47_round09.py",
+  "title": "Pass 47 round 09: Viewport slot limit is one consistent helper for redraw and every frame at 320, 1280 and 1920.",
+  "fail_first_base": "4ac420981",
+  "result": "fixed; test passes"
+}

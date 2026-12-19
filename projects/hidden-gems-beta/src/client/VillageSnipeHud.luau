@@ -486,6 +486,9 @@ task.spawn(function()
 	end
 end)
 
+local lastNext = nil
+local lastPick = nil
+
 RunService.RenderStepped:Connect(function()
 	local ch = player.Character
 	local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
@@ -537,15 +540,19 @@ RunService.RenderStepped:Connect(function()
 				if total > 0 then break end
 			end
 		end
-		if total > 0 then
-			nextLabel.Text = string.format("NEXT: %s %d/%d", zoneName, mined, total)
-		else
-			nextLabel.Text = string.format("NEXT: %s", zoneName)
+		local nextKey = string.format("%s|%d|%d", tostring(zoneName), mined, total)
+		if lastNext ~= nextKey then
+			lastNext = nextKey
+			nextLabel.Text = if total > 0 then string.format("NEXT: %s %d/%d", zoneName, mined, total) else string.format("NEXT: %s", zoneName)
 		end
 
 	local pick = player:GetAttribute("BETA_Pick")
 	if type(pick) ~= "number" then pick = 1 end
-	pickChip.Text = "PICK " .. (ROMAN[math.clamp(pick, 1, 8)] or "I") .. "\nPARTY"
+	local pickKey = math.clamp(pick, 1, 8)
+	if lastPick ~= pickKey then
+		lastPick = pickKey
+		pickChip.Text = "PICK " .. (ROMAN[pickKey] or "I") .. "\nPARTY"
+	end
 
 	local nearestDist = math.huge
 	local shown = 0

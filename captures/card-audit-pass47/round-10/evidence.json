@@ -1,0 +1,7 @@
+{
+  "round": 10,
+  "test": "scripts/test/test_card_pass47_round10.py",
+  "title": "Pass 47 round 10: Floating card draw uses live girl data, fresh level and reveal state in the signature.",
+  "fail_first_base": "4ac420981",
+  "result": "fixed; test passes"
+}
