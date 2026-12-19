@@ -1,3 +1,10 @@
+## Update 2026-12-18 18:08 CST (Friday) (BUCK) - final origin pass 70 refresh: PickaxeJuice and PickaxeJuiceClient pushed into BETA Studio Edit byte-exact (TEST ONLY)
+
+- Origin moved once more during the push loop (pickaxe feel pass 70); merged keeping both sides; count mirror synced to 8440 (2 OK).
+- **Refreshed in Edit (place 102583151469622), read back byte-exact:** PickaxeJuice 38416 B sha cbac77084963190f, PickaxeJuiceClient 162263 B sha e8c42b69069c182d (pickaxe feel pass 70); GirlCompanions 32103 B, CardArt 128655 B, GirlCardsClient 125518 B, DeepWell 47466 B unchanged. CardArt 128655 B, GirlCardsClient 125518 B, GirlCompanions 32103 B, DeepWell 47466 B already matched main.
+- **Fresh Play frames unchanged:** card files did not change since the recapture; frames in `captures/card-redesign-play/` and verdicts in `docs/CARD-REDESIGN-CAPTURES.md` stand. Play left running, card visible, collection and talk box closed.
+- **Left alone:** protected `Pickaxe.luau` stays Edit 18367 B (not pushed); ToolMeshes still 5; no save, no publish; BETA saved v828, published v681; mine, seams, mine lighting, mine mouth and seam colours untouched; Boofy's 13 read-only files, `SAVE-LOCK.md`, movement source untouched. Checks: count mirror 8440 (2 OK), board/queue tests pass, `QUEUE OK`, proof ledger clean.
+
 ## Update 2026-12-18 18:06 CST (Friday) (BUCK) - origin pass 40 refreshed: full 4.0 lead card at new offset pushed into BETA Studio Edit, fresh Play frames recaptured (TEST ONLY)
 
 - Origin moved again during the push loop (pass 40: full-size lead card clears board and portal by offset); merged keeping both sides; count mirror synced to 8425 (2 OK).
