@@ -101,6 +101,8 @@ local PHONE_LAYOUT = {
 }
 -- Pickaxe feel pass 84: hit number accuracy, spread and cleanup; break bar and ore bar strength; screen-safe placement.
 local FEEL_PASS_84 = 84
+-- Pickaxe feel pass 90: swing stage reader shared with carry order and new pass marker; seam stage stays separate.
+local FEEL_PASS_90 = 90
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -1503,6 +1505,34 @@ end
 
 -- ---------------------------------------------------------------- the hit
 
+-- Pickaxe feel pass 90: one swing stage reader for impact, combo and swing frame attributes; it never reads seam Stage, DamageStage or StageName.
+local function swingStageNow(character, current): number
+	if character == nil or typeof(character) ~= "Instance" then
+		return current or 1
+	end
+	local ok, raw = pcall(function()
+		local value = character:GetAttribute("HG_ImpactStage")
+		if value == nil then
+			value = character:GetAttribute("HG_ComboStage")
+		end
+		if value == nil then
+			value = character:GetAttribute("HG_SwingStage")
+		end
+		return value
+	end)
+	if not ok or raw == nil then
+		return current or 1
+	end
+	if type(raw) ~= "number" and type(raw) ~= "string" then
+		return current or 1
+	end
+	local n = tonumber(raw)
+	if n == nil or n ~= n or math.abs(n) == math.huge then
+		return current or 1
+	end
+	return math.clamp(math.floor(n), 1, 3)
+end
+
 -- Pickaxe feel pass 88: read the seam's own damage stage (Stage, DamageStage, StageName) instead of the swing stage.
 local function seamStageNow(seam, breakingHit: boolean): number
 	if seam == nil or typeof(seam) ~= "Instance" then
@@ -1745,6 +1775,8 @@ local function slash(at: Vector3, colour: Color3)
 	end
 	if character then
 		local rawStage = character:GetAttribute("HG_ImpactStage") or character:GetAttribute("HG_ComboStage")
+		-- Pickaxe feel pass 90: fall back to HG_SwingStage with the same order as carry.
+		rawStage = swingStageNow(character, rawStage)
 		-- Pass 33 round 05: a non-number, non-string stage attribute must not be passed to tonumber.
 		if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
 			rawStage = 1
@@ -2281,6 +2313,8 @@ local function sparks(at: Vector3, colour: Color3)
 		stageChar = nil
 	end
 	local rawStage = stageChar and (stageChar:GetAttribute("HG_ImpactStage") or stageChar:GetAttribute("HG_ComboStage")) or 1
+	-- Pickaxe feel pass 90: fall back to HG_SwingStage with the same order as carry.
+	rawStage = swingStageNow(stageChar, rawStage)
 	-- Pass 33 round 05: a non-number, non-string stage attribute must not be passed to tonumber.
 	if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
 		rawStage = 1
@@ -2439,6 +2473,8 @@ local function impactFrameFlash()
 		state.character = nil
 	end
 	local rawStage = state.character and (state.character:GetAttribute("HG_ImpactStage") or state.character:GetAttribute("HG_ComboStage")) or 1
+	-- Pickaxe feel pass 90: fall back to HG_SwingStage with the same order as carry.
+	rawStage = swingStageNow(state.character, rawStage)
 	-- Pass 33 round 05: a non-number, non-string stage attribute must not be passed to tonumber.
 	if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
 		rawStage = 1
@@ -3595,6 +3631,8 @@ local function pickaxeHeadPoint(): Vector3?
 				local point = cf:PointToWorldSpace(Vector3.new(0, 1.2, -2.0))
 				-- Pickaxe feel pass 54 round 08: diagonal swings start their slash a little to the swing side.
 				local rawStage = character:GetAttribute("HG_ImpactStage") or character:GetAttribute("HG_ComboStage") or 1
+				-- Pickaxe feel pass 90: fall back to HG_SwingStage with the same order as carry.
+				rawStage = swingStageNow(character, rawStage)
 				local stage = 1
 				if type(rawStage) == "number" and rawStage == rawStage and math.abs(rawStage) ~= math.huge then
 					stage = math.clamp(math.floor(rawStage), 1, 3)
@@ -5362,6 +5400,7 @@ print("[Juice] feel pass 86 ready: HG_Juice stays below HUD and menus with sibli
 print("[Juice] feel pass 87 ready: one click makes one look; a breaking hit gets the strong look once, a late or early break event is dropped, and the number follows this click's LastHitPoints")
 print("[Juice] feel pass 88 ready: crack, ring, weak spot, dust, shade and sound follow the seam Stage; per-seam stage and two face slots stay separate; reset, respawn and rejoin clear every seam cue; one sound per click")
 print("[Juice] feel pass 89 ready: two face slots recycle cleanly across many seams; bad stage data clamps or falls back; seam caches prune gone, idle and far seams; INTACT reset clears cues mid-look; no parts are made per hit")
+print("[Juice] feel pass 90 ready: swing stage reads HG_ImpactStage, HG_ComboStage then HG_SwingStage and never reads seam Stage; seam Stage stays 0-3; watchSeamStage writes no attributes and disconnects on drop, respawn, rejoin and reset")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))
