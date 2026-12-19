@@ -10,6 +10,10 @@
 
 **Artifacts:** `docs/MAP-AUDIT-PASS54.md`; `captures/map-audit-pass54/round-01..20/` with `report.md`, `evidence.json`, `checks.log`, plus README, fail-first, focused, own-lane and map-suite logs; 20 `map pass 54` TEST ONLY ledger rows; Central-time `FROM: BUCK` claim and close headings; handoff, where-we-are, current-state and queue updated. **Owed:** one real Studio Play proof on TahaLaptop from `docs/MAP-AUDIT-PASS54.md` items 1-5 (0 Play frames here), plus owed pass 45, pass 46, pass 47, pass 48, pass 49, pass 50, pass 51, pass 52 and pass 53 Studio Play items.
 
+## 2026-12-19 01:20 CST (Saturday) - pickaxe feel pass 92 closed (TEST ONLY)
+
+- Pickaxe feel pass 92 landed on `6d05e5962`: pooled hit sound comment fixed; delayed layer/tail/break cancelled by `soundEpoch` and GUI guard; GUI hide/remove/destroy stops pool; every play pitch clamped 0.5-2.0; cleanup on unequip, tier swap, respawn, teleport, rejoin and GUI hide/destroy; pass 92 ready print lists pool state. Focused 20 OK, focused pickaxe 2161 OK (skipped=227), movement 65 OK (skipped=1), count mirror 9689 on merged tree (origin map audit pass 53, card audit pass 54 and NPC audit pass 52 kept both sides), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/pickaxe-feel-pass92/, doc PICKAXE-FEEL-PASS92.md.
+- Owed: TahaLaptop and phone Studio Play check of pass 92 items 1-7; TEST ONLY, 0 Studio Play frames, no save, no publish.
 ## Update 2026-12-19 01:16 CST (Saturday) (BUCK) - NPC audit pass 52 final origin merge: origin/main 24eb0380c kept both sides, final count mirror 9669, focused 20 OK, all NPC 1052 OK (TEST ONLY)
 
 - Merge commit `453041fcf` merged origin/main `24eb0380c` (map audit pass 53 and card audit pass 54) keeping both sides; fix/tests `5457c4811`, proofs `1211fa2ea`, ledger rows and headings intact.

@@ -118,7 +118,7 @@ class HitFeedbackTest(unittest.TestCase):
     def test_the_sound_is_the_repo_id_and_only_its_pitch_varies(self) -> None:
         self.assertIn('soundId = "rbxassetid://6895079853"', self.juice)
         self.assertIn("6895079853", self.mining)
-        self.assertIn("sound.PlaybackSpeed = Juice.pitch()", self.client)
+        self.assertIn("sound.PlaybackSpeed = soundPitch(Juice.pitch()", self.client)
         self.assertIn("math.random() * (high - low)", self.juice)
 
     def test_the_heavy_slam_shakes_more_than_the_light_sweep(self) -> None:

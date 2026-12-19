@@ -34,7 +34,7 @@ class PickaxeFeelPass55Round12Test(unittest.TestCase):
             "local tailVolume = tonumber(CONFIG.soundTailVolume) or 0.28",
             "local tailPitch = tonumber(CONFIG.soundTailPitch) or 0.78",
             "tail.Volume = volumeNow * tailVolume * Juice.hitStreakVolume(state.hitHeat)",
-            "tail.PlaybackSpeed = Juice.pitch() * tailPitch",
+            "tail.PlaybackSpeed = soundPitch(Juice.pitch() * tailPitch)",
             "tail:Play()",
         ):
             self.assertIn(s, hit)

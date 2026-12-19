@@ -10,6 +10,13 @@
 
 **Artifacts:** `docs/MAP-AUDIT-PASS54.md`; `captures/map-audit-pass54/round-01..20/` with `report.md`, `evidence.json`, `checks.log`, plus README, fail-first, focused, own-lane and map-suite logs; 20 `map pass 54` TEST ONLY ledger rows; Central-time `FROM: BUCK` claim and close headings; handoff, where-we-are, current-state and queue updated. **Owed:** one real Studio Play proof on TahaLaptop from `docs/MAP-AUDIT-PASS54.md` items 1-5 (0 Play frames here), plus owed pass 45, pass 46, pass 47, pass 48, pass 49, pass 50, pass 51, pass 52 and pass 53 Studio Play items.
 
+## Update 2026-12-19 01:20 CST (Saturday) (BUCK) - pickaxe feel pass 92 closed (TEST ONLY)
+
+- **Pass 92 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS92.md`: fix commit `6d05e5962`; byte-identical BETA/map `PickaxeJuiceClient.luau`; `PickaxeCarry.luau` unchanged from pass 91. `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, server, movement, mine, Boofy's 13 read-only files, `MineLifeClient.luau` and `SAVE-LOCK.md` untouched.
+- **Faults fixed:** pool comment two->three; `soundEpoch` cancels delayed layer/tail/break after cleanup; GUI hide/remove/destroy stops pool; all play pitches clamp 0.5-2.0 on every play; pass 92 marker and ready print list pool size, built count, root state and cleanup; old sound-line pins refreshed.
+- **Checks:** failing first `Ran 20 tests in 0.047s FAILED (failures=19, errors=1)`; after fix `Ran 20 tests in 0.035s OK`; focused pickaxe `Ran 2161 tests in 2.962s OK (skipped=227)`; movement `Ran 65 tests in 0.283s OK (skipped=1)`; count mirror 9629 before merge, 9689 final on merged tree (origin map audit pass 53, card audit pass 54 and NPC audit pass 52 kept both sides); ledger, queue and heading checks clean; 20 TEST ONLY ledger rows; proof `captures/pickaxe-feel-pass92/`.
+- **Outside-lane sound finding:** WorldMotion, FootDust (Boofy read-only), TreeDepthClient, VillageSnipeHud, SprintWind, map HGReadout, server MineAir, TravelDoors, PhysicalMining, CreatureLife create their own sounds; not edited. Rare banner has no sound.
+- **Owed / flags:** phone and Studio Play check on TahaLaptop and the owner's phone (pass 92 checklist in `docs/PICKAXE-FEEL-PASS92.md`); open owner calls stay; TEST ONLY, 0 Studio Play frames, no save, no publish.
 ## Update 2026-12-19 01:16 CST (Saturday) (BUCK) - NPC audit pass 52 final origin merge: origin/main 24eb0380c kept both sides, final count mirror 9669, focused 20 OK, all NPC 1052 OK (TEST ONLY)
 
 - Merge commit `453041fcf` merged origin/main `24eb0380c` (map audit pass 53 and card audit pass 54) keeping both sides; fix/tests `5457c4811`, proofs `1211fa2ea`, ledger rows and headings intact.
