@@ -1,6 +1,6 @@
 ## 2026-12-19 01:08 CST (Saturday) - pickaxe feel pass 91 closed (TEST ONLY)
 
-- Pickaxe feel pass 91 fix `129dd5a23`: PHONE_LAYOUT now drives slash, flash, tint, bar and client phone limits; stale pass 82 comments fixed; dead state fields impactSlot, slashFrame, impactFrame removed; slash, sparks, impact frame and head point read stage once through swingStageNow; pass 91 markers and ready prints added. 20 fail-first then 20 OK; focused pickaxe 2141 OK (skipped=227); movement 65 OK (skipped=1); count mirror 9569; proof ledger clean; QUEUE OK. TEST ONLY, 0 Studio Play frames, no save, no publish; owed TahaLaptop and phone Studio Play check.
+- Pickaxe feel pass 91 fix `129dd5a23`: PHONE_LAYOUT now drives slash, flash, tint, bar and client phone limits; stale pass 82 comments fixed; dead state fields impactSlot, slashFrame, impactFrame removed; slash, sparks, impact frame and head point read stage once through swingStageNow; pass 91 markers and ready prints added. 20 fail-first then 20 OK; focused pickaxe 2141 OK (skipped=227); movement 65 OK (skipped=1); count mirror 9609 on merged tree (origin map audit pass 52 and NPC audit pass 51 kept both sides); proof ledger clean; QUEUE OK. TEST ONLY, 0 Studio Play frames, no save, no publish; owed TahaLaptop and phone Studio Play check.
 
 ## Update 2026-12-19 00:58 CST (Saturday) (BUCK) - NPC audit pass 51 second origin merge: final count mirror 9589, focused 20 OK, all NPC 1032 OK (TEST ONLY)
 
@@ -22,7 +22,7 @@
 
 ## Update 2026-12-19 07:20 CST (BUCK) - map audit pass 52 final origin merge 2 83a4da1f2: final count mirror 9569, 20 focused OK, 0 Play frames
 
-Origin/main `8d3214049` (pickaxe feel pass 90) was merged keeping both sides in `83a4da1f2`; pass 52 fixes, tests, proofs, ledger rows and headings stay. Final count mirror 9569; after merge focused pass 52 `Ran 20 tests in 0.004s OK`, own-lane pins `Ran 180 tests in 0.029s OK`, map suite `Ran 1781 tests in 0.843s FAILED (failures=68, errors=1, skipped=825)`: 66 prior outside-lane failures plus the 2 pass 49 pins broken by origin card pass 50, and 1 pre-existing error; no pass 52 or edited-module failure. Proof ledger clean, `QUEUE OK`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Owed: TahaLaptop Studio Play check of `docs/MAP-AUDIT-PASS52.md` items 1-5, plus pass 45-51 items.
+Origin/main `8d3214049` (pickaxe feel pass 90) was merged keeping both sides in `83a4da1f2`; pass 52 fixes, tests, proofs, ledger rows and headings stay. Final count mirror 9609 on merged tree (origin map audit pass 52 and NPC audit pass 51 kept both sides); after merge focused pass 52 `Ran 20 tests in 0.004s OK`, own-lane pins `Ran 180 tests in 0.029s OK`, map suite `Ran 1781 tests in 0.843s FAILED (failures=68, errors=1, skipped=825)`: 66 prior outside-lane failures plus the 2 pass 49 pins broken by origin card pass 50, and 1 pre-existing error; no pass 52 or edited-module failure. Proof ledger clean, `QUEUE OK`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Owed: TahaLaptop Studio Play check of `docs/MAP-AUDIT-PASS52.md` items 1-5, plus pass 45-51 items.
 
 ## Update 2026-12-19 07:15 CST (BUCK) - map audit pass 52 final origin merge 913d2c6df: final count mirror 9549, 20 focused OK, 0 Play frames
 
