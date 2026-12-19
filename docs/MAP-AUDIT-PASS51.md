@@ -58,3 +58,7 @@ All rounds are TEST ONLY with **0 Studio Play frames**: no Studio Play bridge or
 ## Not proven
 
 Real Studio Play proof is owed on TahaLaptop Studio: this cloud chat has 0 Play frames. No save, no publish. TEST ONLY.
+
+## Final origin merge
+
+Origin/main `fd6f17622` (card audit pass 52 and pickaxe feel pass 87/88) was merged keeping both sides in `c53c1ae50`; pass 51 fixes, tests, proofs, ledger rows and headings stay. Final count mirror 9489; after merge focused pass 51 `Ran 20 tests in 0.003s OK`, own-lane pins `Ran 180 tests in 0.024s OK`, map suite `Ran 1761 tests in 0.933s FAILED (failures=68, errors=1, skipped=825)`: 66 prior outside-lane failures plus the 2 pass 49 pins broken by origin card pass 50, and 1 pre-existing error; no pass 51 or edited-module failure. Proof ledger clean, `QUEUE OK`.

@@ -11,3 +11,7 @@ All five edited files (`RusticForms`, `RusticShapes`, `RusticLook`, `Clutter`, `
 - Own-lane pins: `own-lane.log` (`Ran 180 tests in 0.024s`, `OK`); stale pins refreshed in `test_map_pass41_round20`, `test_map_pass44_round02`, `test_map_pass44_round05`, `test_map_pass44_round06`, `test_map_pass34_round14` and `test_map_pass34_round15`.
 - Map suite: `map-suite.log` (`Ran 1761 tests in 0.925s`, `FAILED (failures=68, errors=1, skipped=825)`); 66 failures are prior outside-lane pins, 2 are the pass 49 map pins `test_map_pass19_round12` and `test_map_pass19_round13` broken by origin card pass 50 changing `GirlCompanions`, and 1 error `test_map_pass35_round9.test_guard` is pre-existing. No pass 41-51 or edited-module test failed.
 - Fix/tests commit `2889cc243`; doc `docs/MAP-AUDIT-PASS51.md`; 20 `map pass 51` TEST ONLY ledger rows; proof rounds `round-01` to `round-20` each with `report.md`, `evidence.json` and `checks.log`.
+
+## Final origin merge
+
+Origin/main `fd6f17622` (card audit pass 52 and pickaxe feel pass 87/88) was merged keeping both sides in `c53c1ae50`; pass 51 fixes, tests, proofs, ledger rows and headings stay. Final count mirror 9489; after merge focused pass 51 `Ran 20 tests in 0.003s OK`, own-lane pins `Ran 180 tests in 0.024s OK`, map suite `Ran 1761 tests in 0.933s FAILED (failures=68, errors=1, skipped=825)`: 66 prior outside-lane failures plus the 2 pass 49 pins broken by origin card pass 50, and 1 pre-existing error; no pass 51 or edited-module failure. Proof ledger clean, `QUEUE OK`.
