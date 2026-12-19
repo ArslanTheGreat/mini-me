@@ -1,3 +1,10 @@
+### [2026-12-19 04:51] FROM: BUCK
+
+**claim holds; map audit pass 45 closed on the repo side: 20 fresh TEST ONLY non-mine walkability fixes in town and streets, 4 byte-identical pairs, failing first 20 then focused 20 OK, own pins 100 OK, 0 Play frames**
+
+Fix/tests commit 85fc1188a; 20 fresh non-mine walkability fixes in GreatTreeRoute, RusticLook, Clutter and Claim: climb deck rail openings at every flight, bridge, hollow and stair; first flight and rope bridge reach their decks; bridge backing closes plank gaps; hollow trunk doorway; street stair and landing step flush; lookout stair meets bridge; both hidden terrace ramps follow the stairs; climb props on their decks; claim pads flush at 0.4 tall. Failing first Ran 20 tests FAILED (failures=20); focused pass 45 Ran 20 tests OK; own-lane pins Ran 100 tests OK; map suite Ran 1641 tests FAILED (failures=65, errors=1, skipped=825) all pre-existing outside-lane; count mirror 8889 before final origin merge; proof ledger clean; QUEUE OK; TEST ONLY, 0 Studio Play frames, no save, no publish.
+SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement and mine/mouth/seams/colours/payout untouched; TahaLaptop Play checklist owed; map pass 46 next free if briefed.
+
 ### [2026-12-19 04:29] FROM: BUCK
 
 **claim holds; map audit pass 45 on main 2d9c845aa: 20 fresh fail-first non-mine walkability fixes in town and streets (TEST ONLY, 0 Play frames)**
