@@ -22,6 +22,16 @@ local SPOTS = {
 	{ "village spawn", Vector3.new(3995, 4, 814) },
 	{ "plaza", Vector3.new(4019, 4, 795) },
 	{ "cutting bench", Vector3.new(4148, 2, 766) },
+	-- Pass 47: the terrace walk, the rope bridge and the far landing now have named safe spots.
+	{ "the terrace", Vector3.new(3760, 10, 862) },
+	{ "the rope bridge", Vector3.new(3760, 10, 904) },
+	{ "the far landing", Vector3.new(3760, 10, 948) },
+	-- Pass 47: the great tree climb decks, hollow and lookout now have named safe spots.
+	{ "the first tree deck", Vector3.new(4124, 23, 786) },
+	{ "the second tree deck", Vector3.new(4141, 23, 786) },
+	{ "the bough deck", Vector3.new(4160, 34, 786) },
+	{ "the hollow", Vector3.new(4160, 34, 779) },
+	{ "the lookout", Vector3.new(4160, 41, 762) },
 	{ "timber seam row", Vector3.new(4345, -29, 930) },
 	{ "deep well", Vector3.new(4080, 2, 700) },
 	{ "the vault", Vector3.new(4354, -113, 1112) },
@@ -73,7 +83,9 @@ local function safeCfAt(pos: Vector3, character): CFrame?
 			local up = p.CFrame.UpVector
 			local reach = math.abs(up.Y) * p.Size.Y / 2 + math.abs(p.CFrame.RightVector.Y) * p.Size.X / 2 + math.abs(p.CFrame.LookVector.Y) * p.Size.Z / 2
 			local at = p.Position.Y + reach
-			if at <= pos.Y + 8 and (not top or at > top) then
+			-- Pass 47: only accept a floor near the spot, not a roof or other collidable part up to 8 studs
+			-- overhead, which used to win as the highest part and brought the player onto the roof.
+			if at <= pos.Y + 3 and (not top or at > top) then
 				top = at
 			end
 		end

@@ -12,7 +12,7 @@ class MapPass45Round05(unittest.TestCase):
     def test_fix(self):
         for p in (B, M):
             s = p.read_text(encoding="utf-8")
-            self.assertIn('["4160:40.2:762"] = { front = true },', s, str(p))
+            self.assertIn('["4160:40.2:762"] = { front = 3.2 },', s, str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"), "BETA/map copies differ")
 
 

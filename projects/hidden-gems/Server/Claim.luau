@@ -127,9 +127,13 @@ end
 local function scanSpots(): { Vector3 }
 	local rp = RaycastParams.new()
 	rp.FilterType = Enum.RaycastFilterType.Exclude
+	-- Pass 47: the scan ray ignored CanCollide, so it could choose a non-collidable awning or slab as
+	-- the plot ground and the collidable plot pad would sit on it in open air. Respect collision.
+	rp.RespectCanCollide = true
 	rp.FilterDescendantsInstances = { holder, workspace:FindFirstChild("BETA_Nodes"), workspace:FindFirstChild("TownFolk") }
 	local op = OverlapParams.new()
 	op.FilterType = Enum.RaycastFilterType.Exclude
+	op.RespectCanCollide = true
 	op.FilterDescendantsInstances = rp.FilterDescendantsInstances
 	local found = {}
 	for x = 4210, 4520, 5 do

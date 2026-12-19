@@ -1,3 +1,10 @@
+### [2026-12-19 05:25] FROM: BUCK
+
+**claim holds; map audit pass 47 on main b594903fa: 20 fresh fail-first non-mine guards, head clearance, jump-stuck, travel door and fall recovery fixes (TEST ONLY, 0 Play frames)**
+
+Pass 46 is closed on main b594903fa; pass 47 is free. Scope: pass 46 guards and collidable pads against walk routes, head clearance on paths, jump-and-stuck spots, Wellmouth travel door arrivals and prompts, and FallSave named safe spots across terrace, bridge, decks, stairs and hollow. BETA/map copies stay byte-identical.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. SAVE-LOCK.md, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine/mouth/seams/colours/payout stay untouched.
+
 ### [2026-12-19 05:22] FROM: BUCK
 
 **claim holds; map audit pass 46 final merge: origin/main cd4138b71 kept both sides, final count mirror 9109, focused 20 OK and own pins 120 OK (TEST ONLY)**
