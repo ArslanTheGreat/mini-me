@@ -1,4 +1,5 @@
-"""NPC pass 27 round 20: DeepWell.start guards the PlayerAdded and PlayerRemoving connections inside pcall"""
+"""NPC pass 27 round 20: DeepWell.start guards the PlayerAdded and PlayerRemoving connections inside pcall (pass 52 refreshed: load and save are pcall guarded inside)
+"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
@@ -15,8 +16,8 @@ class NpcPass27Round20(unittest.TestCase):
                 code = H.code_only(H.text(path))
                 block = code
                 flat = " ".join(block.split())
-                self.assertIn('local okPlayerAdded = pcall(function() Players.PlayerAdded:Connect(function(player) load(player)', flat, path)
-                self.assertIn('local okPlayerRemoving = pcall(function() Players.PlayerRemoving:Connect(function(player) saveProfile(player)', flat, path)
+                self.assertIn('local okPlayerAdded = pcall(function() Players.PlayerAdded:Connect(function(player) pcall(load, player)', flat, path)
+                self.assertIn('local okPlayerRemoving = pcall(function() Players.PlayerRemoving:Connect(function(player) pcall(function() saveProfile(player) end)', flat, path)
                 self.assertIn('Players.PlayerAdded:Connect(function(player)', block, path)
                 self.assertIn('Players.PlayerRemoving:Connect(function(player)', block, path)
                 self.assertIn('nextPullAt[player] = nil', block, path)
