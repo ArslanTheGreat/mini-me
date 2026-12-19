@@ -1,3 +1,8 @@
+## 2026-12-19 00:53 CST (Saturday) - NPC audit pass 51 closed (TEST ONLY)
+
+- NPC audit pass 51 landed on `3d8dc0a80` with fix/tests `2bb3d3832`: 20 fresh fail-first first-minute onboarding rounds (Guidance 10, TalkBox 6, NpcTalk 4); focused 20 OK, all NPC 1032 OK (skipped=172), count mirror 9449 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass51/, doc NPC-AUDIT-PASS51.md.
+- Owed: TahaLaptop Studio Play check of pass 51 checklist in docs/NPC-AUDIT-PASS51.md; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## 2026-12-19 00:26 CST (Saturday) - NPC audit pass 50 closed (TEST ONLY)
 
 - NPC audit pass 50 landed on `395e31a4a` with fix/tests `6a54bf462`: 20 fresh fail-first play-facing side-effect rounds on paging caps, TalkPage/TalkPages, ClickablePrompt/Active and grey flash, Guidance save-load retry and old labels; focused 20 OK, all NPC 1012 OK (skipped=172), count mirror 9289 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass50/, doc NPC-AUDIT-PASS50.md.

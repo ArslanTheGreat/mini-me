@@ -1,3 +1,10 @@
+### [2026-12-19 00:53 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 51 closed on the repo side: 20 fresh TEST ONLY first-minute onboarding rounds, focused 20 OK, all NPC 1032 OK (skipped=172), 0 Play frames**
+
+Guidance: early core take/cut and per-step talk memory, late profile restore prompts/advance/progress, done target clear; TalkBox: fitted layout against the real guide panel at 320 px, hint/bar/screen clearance, hide on no room or overlap resize; NpcTalk: gone/switching speaker talk count and timer cleanup.
+Fix/tests 2bb3d3832; proof captures/npc-audit-pass51/, doc docs/NPC-AUDIT-PASS51.md; no save, no publish. Merges and final count recorded after fetch.
+
 ### [2026-12-19 00:32 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 50 final merge after second origin fetch: origin/main 7c084a8dd kept both sides, final count mirror 9429, focused 20 OK and all NPC 1012 OK (TEST ONLY)**

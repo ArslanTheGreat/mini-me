@@ -5954,3 +5954,29 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 
 - NPC audit pass 50 landed on main `395e31a4a` with fix/tests `6a54bf462`: 20 fresh fail-first play-facing side-effect rounds on paging caps, TalkPage/TalkPages attributes, ClickablePrompt/Active and grey flash, Guidance save-load retry, and Guidance old labels; focused 20 OK, all NPC 1012 OK (skipped=172), origin/main a721795b2 kept both sides in 00c1df51d then origin/main 7c084a8dd kept both sides in a9c5a2199, final count mirror 9429 on the merged tree (9409 origin plus 20 pass 50), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass50/, doc NPC-AUDIT-PASS50.md.
 - Owed: TahaLaptop Studio Play check of pass 50 checklist; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+| npc pass 51 | 1 | Fault: Taking a core early is ignored until take_core. Fix: Guidance.coreTaken now counts and saves every take before the step guard; take_core still accepts and advances. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 2 | Fault: Cutting a core early is ignored until cut_core. Fix: Guidance.coreCut now counts and saves every cut before the step guard; cut_core still accepts and advances. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 3 | Fault: Guidance state has no per-step talked memory. Fix: blankState and snapshot carry a validated per-step talked table. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 4 | Fault: Saved talk memory is lost on rejoin. Fix: restore reads the saved talked table and keeps only real step keys. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 5 | Fault: Talking to a later step's NPC is forgotten until that step starts. Fix: talkDone records every matching guidance NPC in s.talked and saves it; offered-step hint behavior stays. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 6 | Fault: An early talk never clears the hint when the guide reaches the step. Fix: publish clears the hint from s.talked[step.key] only when the step is accepted, preserving the offered hint rule. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 7 | Fault: A late fresh profile drops first-minute progress. Fix: record saves a fresh profile's earned progress snapshot without stamping a brand-new untouched profile. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 8 | Fault: A late profile leaves quest giver prompts on the wrong step. Fix: late profile restore calls the forward setPromptsNow pointer. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 9 | Fault: A late profile leaves a restored ready step waiting. Fix: late profile restore calls the forward advancePlayer pointer after publish. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 10 | Fault: Finished chain leaves a stale guidance target. Fix: done publish clears Q_Target as well as all NPC hint fields. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 11 | Fault: Talk box uses the stale fixed guide rectangle at 320 px. Fix: fitTalkBox uses HudLayout.guidePanel(vp) and moves the box above the real guide card; place applies it. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 12 | Fault: Fitted talk box can cover the guidance hint or leave the screen. Fix: fitTalkBox requires margin inside the screen and clears top bar, banner and hint. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 13 | Fault: Fitted talk box can cover bottom bar buttons. Fix: fitTalkBox clears HudLayout.bottomBar(vp).row. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 14 | Fault: Talk watch reports clear while the box sits on the real guide card. Fix: watch reads the real guidePanel and fits the box before the TalkClear check. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 15 | Fault: Talk box overlaps the guide card when no clear band exists. Fix: fitTalkBox returns nil and place hides the box. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 16 | Fault: A resize can leave an open talk box on the guide card. Fix: watch hides the talk box when the check fails. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 17 | Fault: Respawn or death skips the talk count when the speaker is already gone. Fix: resetPlayerTalk calls finishGuidance before the alive check and clears HG_TalkReturn. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 18 | Fault: Vanished speaker keeps stale hold and return timers and misses the guide talk. Fix: closeLostSpeakers clears hold and return and calls finishGuidance. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 19 | Fault: Click-switching speakers forgets the old talk when that speaker is gone. Fix: clickSpeak finishes the previous speaker before the alive-only cleanup. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+| npc pass 51 | 20 | Fault: Prompt-switching speakers forgets the old talk when that speaker is gone. Fix: Prompt Triggered finishes the previous speaker before the alive-only cleanup. TEST ONLY. | 2bb3d3832 | TEST ONLY |
+
+## 2026-12-19 00:53 CST - NPC audit pass 51 closed (TEST ONLY)
+
+- NPC audit pass 51 landed on main `3d8dc0a80` with fix/tests `2bb3d3832`: 20 fresh fail-first first-minute onboarding rounds on early core/talk memory, late profile restore, done target clear, 320 px talk box versus the real guide panel, and gone/switching speaker cleanup; focused 20 OK, all NPC 1032 OK (skipped=172), count mirror 9449 before origin merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass51/, doc NPC-AUDIT-PASS51.md, BETA/map NpcTalk and TalkBox byte-identical, Guidance keeps its map place block.
+- Owed: TahaLaptop Studio Play check of pass 51 checklist; TEST ONLY, 0 Studio Play frames, no save, no publish.
