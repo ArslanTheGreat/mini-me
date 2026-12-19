@@ -726,7 +726,7 @@ function Look.heights()
 	stair(CFrame.new(3760, streetY + 1, 884), 8, 1.05, -2.1, folder("Stairs", root))
 	-- a hidden ramp under the steps: the steps are the look, the ramp is the walk
 	local rampAngle = math.atan((deckY - streetY - 1) / 20)
-	local rampUp = part("Stair ramp", CFrame.new(3760, (streetY + deckY) / 2 + 0.2, 878) * CFrame.Angles(-rampAngle, 0, 0),
+	local rampUp = part("Stair ramp", CFrame.new(3760, (streetY + deckY) / 2 + 0.2, 878) * CFrame.Angles(rampAngle, 0, 0),
 		Vector3.new(7, 0.6, 24), P.timberDark, M.WoodPlanks, folder("Stairs", root))
 	rampUp.Transparency = 1
 	rampUp.CanCollide = true
@@ -778,9 +778,9 @@ local function windlass(x, z, top, parent)
 	part("Windlass post", cf * CFrame.new(-1.6, 2.1, 0), Vector3.new(0.6, 4.2, 0.6), P.timberDark, M.WoodPlanks, g)
 	part("Windlass post", cf * CFrame.new(1.6, 2.1, 0), Vector3.new(0.6, 4.2, 0.6), P.timberDark, M.WoodPlanks, g)
 	part("Windlass beam", cf * CFrame.new(0, 4.1, 0), Vector3.new(4, 0.5, 0.5), P.timberMid, M.WoodPlanks, g)
-	part("Windlass drum", cf * CFrame.new(0, 3.1, 0) * CFrame.Angles(0, 0, math.pi / 2), Vector3.new(1.1, 3.2, 1.1), P.timberMid, M.WoodPlanks, g)
+	part("Windlass drum", cf * CFrame.new(0, 3.1, 0), Vector3.new(3.2, 1.1, 1.1), P.timberMid, M.WoodPlanks, g)
 	part("Windlass rope", cf * CFrame.new(0, 2.2, 0), Vector3.new(0.2, 2.2, 0.2), P.stoneWarm, M.Fabric, g)
-	part("Windlass bucket", cf * CFrame.new(0, 1.0, 0), Vector3.new(1.1, 1.2, 1.1), P.rust, M.CorrodedMetal, g)
+	part("Windlass bucket", cf * CFrame.new(0, 0.6, 0), Vector3.new(1.1, 1.2, 1.1), P.rust, M.CorrodedMetal, g)
 	part("Windlass crank", cf * CFrame.new(1.72, 3.1, 0), Vector3.new(0.22, 0.22, 1.4), P.rust, M.CorrodedMetal, g)
 	stats.props += 1
 	return true
@@ -803,7 +803,7 @@ local function scaffold(x, y, z, parent)
 	part("Ladder rail", cf * CFrame.new(-2.9, 3.6, 0), Vector3.new(0.22, 7.2, 0.22), P.timberDark, M.WoodPlanks, g)
 	part("Ladder rail", cf * CFrame.new(-2.9, 3.6, 1.0), Vector3.new(0.22, 7.2, 0.22), P.timberDark, M.WoodPlanks, g)
 	for i = 1, 7 do
-		part("Ladder rung", cf * CFrame.new(-2.9, i, 0.5) * CFrame.Angles(math.pi / 2, 0, 0), Vector3.new(0.14, 1, 0.14), P.timberMid, M.WoodPlanks, g)
+		part("Ladder rung", cf * CFrame.new(-2.9, i, 0.5) * CFrame.Angles(0, math.pi / 2, 0), Vector3.new(1, 0.14, 0.14), P.timberMid, M.WoodPlanks, g)
 	end
 	stats.props += 1
 	return true
@@ -871,11 +871,11 @@ local function cart(x, z, top, parent)
 	part("Cart side", cf * CFrame.new(0, 2.1, 1.4), Vector3.new(5.6, 1.2, 0.24), P.timberMid, M.WoodPlanks, g)
 	part("Cart side", cf * CFrame.new(0, 2.1, -1.4), Vector3.new(5.6, 1.2, 0.24), P.timberMid, M.WoodPlanks, g)
 	for _, side in ipairs({ -1, 1 }) do
-		part("Cart wheel", cf * CFrame.new(1.9, 1.1, side * 1.7) * CFrame.Angles(math.pi / 2, 0, 0), Vector3.new(2.2, 0.3, 2.2), P.timberDark, M.WoodPlanks, g)
+		part("Cart wheel", cf * CFrame.new(1.9, 1.1, side * 1.7) * CFrame.Angles(0, math.pi / 2, 0), Vector3.new(0.3, 2.2, 2.2), P.timberDark, M.WoodPlanks, g)
 	end
 	-- the broken pair: tilted, sunk, half off, on both sides
 	for _, side in ipairs({ -1, 1 }) do
-		part("Cart wheel broken", cf * CFrame.new(-2.0, 0.7, side * 2.0) * CFrame.Angles(math.pi / 2, 0, 0.5) * CFrame.Angles(0, 0, 0.2), Vector3.new(2.0, 0.28, 2.0), P.timberDark, M.WoodPlanks, g)
+		part("Cart wheel broken", cf * CFrame.new(-2.0, 0.7, side * 2.0) * CFrame.Angles(0, math.pi / 2, 0) * CFrame.Angles(0, 0, 0.5) * CFrame.Angles(0, 0, 0.2), Vector3.new(0.28, 2.0, 2.0), P.timberDark, M.WoodPlanks, g)
 	end
 	part("Cart shaft", cf * CFrame.new(-3.3, 1.5, 0) * CFrame.Angles(0, 0, 0.25), Vector3.new(2.4, 0.24, 0.24), P.timberDark, M.WoodPlanks, g)
 	part("Cart strap", cf * CFrame.new(1.0, 1.6, 0), Vector3.new(0.3, 0.3, 3.1), P.rust, M.CorrodedMetal, g)

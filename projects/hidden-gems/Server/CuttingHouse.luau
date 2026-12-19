@@ -217,7 +217,7 @@ function CuttingHouse.build(solidGroundY)
 	benchPart.CanQuery = true
 	for _, sx in ipairs({ -1, 1 }) do
 		for _, sz in ipairs({ -1, 1 }) do
-			local leg = makePart("Cutting leg", base * CFrame.new(sx * 2.0, 0.9, sz * 1.1), Vector3.new(0.4, 1.8, 0.4), dark, Enum.Material.WoodPlanks, holder)
+			local leg = makePart("Cutting leg", base * CFrame.new(sx * 2.0, 0.575, sz * 1.1), Vector3.new(0.4, 1.15, 0.4), dark, Enum.Material.WoodPlanks, holder)
 			leg.CanCollide = true
 		end
 	end
@@ -226,6 +226,7 @@ function CuttingHouse.build(solidGroundY)
 	makePart("Cutting block", base * CFrame.new(0.9, 1.85, 0.2), Vector3.new(0.9, 0.4, 0.9), dark, Enum.Material.WoodPlanks, holder)
 	makePart("Cutting tray", base * CFrame.new(0.9, 1.72, -0.8), Vector3.new(1.1, 0.14, 0.7), brass, Enum.Material.Metal, holder)
 	-- the board over the bench: painted timber, hung on two chains
+	makePart("Cutting beam", base * CFrame.new(0, 7.2, -1.3), Vector3.new(4.0, 0.3, 0.4), dark, Enum.Material.WoodPlanks, holder)
 	local board = makePart("Cutting board", base * CFrame.new(0, 5.6, -1.3), Vector3.new(3.6, 1.4, 0.2), wood, Enum.Material.WoodPlanks, holder)
 	for _, sx in ipairs({ -1.4, 1.4 }) do
 		makePart("Cutting chain", base * CFrame.new(sx, 6.6, -1.3), Vector3.new(0.1, 0.9, 0.1), rust, Enum.Material.CorrodedMetal, holder)
