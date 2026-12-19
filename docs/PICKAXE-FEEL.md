@@ -815,6 +815,16 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 78 review: live break cues, swing frame reset, teleport and seat, removal cleanup (19 Dec 2026)
+
+Pass 78 is a review pass over passes 73-77 notes. Full pass doc: `docs/PICKAXE-FEEL-PASS78.md`. Fix commit `46180166d`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+- Break cues live again: `onImpact` cleared `impactBreaking` before the slash and impact frame, so pass 69-73 break slash boosts and the pass 77 break frame hold 1.15 never ran. A local `breakingHit` re-raises the flag around both.
+- Rapid clicks: a new `HG_SwingFrameNow` watcher resets `swingSlashDone` on a fresh frame; `lastSwingFrame` clears on look reset and release.
+- Cleanup: tool-left-character impact calls `clearLook`; `releaseTool` clears break flags; removed character and leaving player clear tool and hit look.
+- Carry: teleport over 60 studs and Seated state clear air, fall and land; a disabled tool detaches with stray grip clear; `restore` clears cancel fields; `reset` clears Backpack pickaxe flags.
+- 20 new fail-first tests (failed first 14 failures and 4 errors; after fix 20 OK); focused pickaxe 1881 OK (skipped=227); movement 65 OK; count mirror 8909. Proof `captures/pickaxe-feel-pass78/`. `PickaxeJuice.luau` untouched. Tier silhouette, flat Slate contrast, thin edge, `Pickaxe.luau` and movement stay out.
+
 ## Pass 77 swing arcs, impact holds, carry equip cycle and cancels (19 Dec 2026)
 
 Pass 77 tightens the feel the owner judges in Studio Play. Full pass doc: `docs/PICKAXE-FEEL-PASS77.md`. Fix commit `4cb291eea`. TEST ONLY, 0 Studio Play frames, no save, no publish.

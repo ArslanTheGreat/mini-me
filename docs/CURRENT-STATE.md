@@ -1,3 +1,9 @@
+## Update 2026-12-18 22:38 CST (Friday) (BUCK) - pickaxe feel pass 78 closed (TEST ONLY)
+
+- **Pass 78 closed:** fix commit `46180166d`; review of pass 73-77 notes fixed live break cues (flag was cleared before slash and frame), rapid-click swing-start slash reset, tool-left impact clearLook, release break flags, removed character and leaving player cleanup, teleport and seat clear air/fall/land, disabled tool detach with stray grip clear, restore cancel clear, reset Backpack clear. `PickaxeJuice.luau` untouched; pass 73-77 values kept.
+- **Checks:** 20 new tests OK (`Ran 20 tests in 0.019s OK`, failed first 14 failures and 4 errors); focused pickaxe `Ran 1881 tests in 1.019s OK (skipped=227)`; movement with base `Ran 65 tests in 0.246s OK`; count mirror 8909; proof under `captures/pickaxe-feel-pass78/`; doc `docs/PICKAXE-FEEL-PASS78.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
+- **Owed:** live Play look on TahaLaptop; content flags (shared CC0 tier silhouette, flat Slate contrast, thin edge) stay open owner calls. Earlier sections below stay as written.
+
 ## Update 2026-12-18 22:28 CST (Friday) (BUCK) - pickaxe feel pass 77 closed (TEST ONLY)
 
 - **Pass 77 closed:** fix commit `4cb291eea`; arc side and tilt follow the sweep sign, arc keys must match, lead and tail clamp to the pick head band, fade guards and old arc hide stop ghosts, break frame hold 1.15 and ore bar hold 1.12 read stronger, spawn and respawn re-attach with the tool in hand, mid-jump attach seeds air, clearAttributes clears Blend/HeadUp/IdleRest, cancel clears returnHold, rapid click frame wins over stale done. `PickaxeJuice.luau` untouched; pass 73/74/75/76 values kept.
