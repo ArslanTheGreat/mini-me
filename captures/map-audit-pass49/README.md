@@ -15,3 +15,7 @@ Both edited files, `ServerGuard.luau` and `FallSave.luau`, are byte-identical in
 ## Final origin merge
 
 Origin/main `8a595f820` (NPC audit pass 49, pickaxe feel pass 85) was merged keeping both sides in `6d6532d75`; pass 49 fixes, tests, proofs, ledger rows and headings stay. Final count mirror 9309 in `README.md` and `projects/hidden-gems/progress.json`; after the merge focused pass 49 `Ran 20 tests in 0.003s OK`, own-lane pins `Ran 180 tests in 0.025s OK`, map suite `Ran 1721 tests in 0.901s FAILED (failures=66, errors=1, skipped=825)` all pre-existing outside-lane, proof ledger clean, `QUEUE OK`.
+
+## Final origin merge 2
+
+Origin/main `63e930868` (card audit pass 50) was merged keeping both sides in `ea8f01ba8`; pass 49 fixes, tests, proofs, ledger rows and headings stay. Final count mirror 9329; after merge focused pass 49 `Ran 20 tests in 0.003s OK`, own-lane pins `Ran 180 tests in 0.039s OK`, map suite `Ran 1721 tests in 0.994s FAILED (failures=68, errors=1, skipped=825)`: 66 prior outside-lane failures plus 2 new ones from origin card pass 50 changing `GirlCompanions` against `test_map_pass19_round12` and `test_map_pass19_round13`; no pass 49 or edited-module failure. Proof ledger clean, `QUEUE OK`.

@@ -2,6 +2,7 @@
 
 - Map audit pass 49 landed on main `804eab7f7` (pass 48) with fix/tests `ec55ee5bc`: 20 fresh fail-first non-mine spawn and respawn rounds in ServerGuard and FallSave; focused 20 OK; own-lane pins 180 OK; map suite 1721 tests with 66 pre-existing outside-lane failures and 1 error; count mirror 9249; proof ledger clean; queue_check OK; 20 map pass 49 TEST ONLY ledger rows; proof captures/map-audit-pass49/; doc docs/MAP-AUDIT-PASS49.md; both BETA/map pairs byte-identical.
 - Owed: TahaLaptop Studio Play check of pass 49 items 1-5 in docs/MAP-AUDIT-PASS49.md (0 Studio Play frames), plus owed pass 45, pass 46, pass 47 and pass 48 Studio Play items; TEST ONLY, no Studio writes, no save, no publish.
+- Origin/main `63e930868` (card audit pass 50) merged keeping both sides in `ea8f01ba8`; final count mirror 9329; after merge focused 20 OK, own-lane pins 180 OK, map suite 1721 tests with 68 failures (66 prior outside-lane plus 2 from origin card pass 50) and 1 error, proof ledger clean, queue_check OK.
 - Origin/main `8a595f820` (NPC audit pass 49, pickaxe feel pass 85) merged keeping both sides in `6d6532d75`; final count mirror 9309; after merge focused 20 OK, own-lane pins 180 OK, map suite 1721 tests with 66 pre-existing outside-lane failures and 1 error, proof ledger clean, queue_check OK.
 ## 2026-12-19 00:03 CST - card audit pass 50 closed (TEST ONLY)
 
