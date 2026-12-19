@@ -449,6 +449,14 @@ local function nameFor(model): string
 			if type(known) == "string" and known ~= "" then
 				return known
 			end
+			-- Pass 45 round 08: legacy uppercase PersonId values still show the proper name.
+			local okLower, lowerId = pcall(function()
+				return string.lower(trim(personId))
+			end)
+			local lowerKnown = if okLower and type(lowerId) == "string" then NpcTalk.NAMES[lowerId] else nil
+			if type(lowerKnown) == "string" and lowerKnown ~= "" then
+				return lowerKnown
+			end
 		end
 	end
 	-- Pass 15 round 14: a non-string model Name falls back to the prompt label.
@@ -1103,6 +1111,10 @@ function NpcTalk.start()
 				else
 					prompts += 1
 				end
+			end
+			if not prompt then
+				-- Pass 45 round 07: skip a model whose talk prompt could not be made instead of counting and wiring it.
+				continue
 			end
 			-- Pass 42 round 08: guard the total prompt counter increment inside pcall.
 			pcall(function()

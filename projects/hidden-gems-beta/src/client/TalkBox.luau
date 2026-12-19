@@ -214,6 +214,21 @@ local function shortName(text)
 		pcall(function()
 			cut = string.gsub(cut, "[,;:]+$", "")
 		end)
+		-- Pass 45 round 03: keep the added ellipsis inside the name cap so the header never spills.
+		if tooLong(cut, MAX_NAME - 3) then
+			pcall(function()
+				cut = clipChars(cut, MAX_NAME - 3)
+			end)
+			local capWord = string.match(cut, "^(.*)%s")
+			if capWord and #capWord > 0 then
+				pcall(function()
+					cut = capWord
+				end)
+			end
+			pcall(function()
+				cut = string.gsub(cut, "%s+$", "")
+			end)
+		end
 		-- Pass 22 round 01: fall back to Villager when the clipped name is only punctuation.
 		if cut == "" then
 			one = ""
@@ -449,6 +464,11 @@ local function build()
 		who.TextColor3 = Color3.fromRGB(255, 196, 96)
 		who.ZIndex = 3
 		who.Text = ""
+		-- Pass 45 round 04: scale the speaker label inside the close-button gap.
+		who.TextScaled = true
+		local whoLimit = Instance.new("UITextSizeConstraint")
+		whoLimit.MaxTextSize = TEXT
+		whoLimit.Parent = who
 		who.Parent = box
 	end)
 	if not okWhoMake then
@@ -483,10 +503,13 @@ local function build()
 			row.Name = "Line" .. index
 			row.BackgroundTransparency = 1
 			row.Position = UDim2.fromOffset(12, 34 + (index - 1) * 20)
-			row.Size = UDim2.new(1, -24, 0, 20)
+			-- Pass 45 round 02: keep the third row clear of the More button.
+			row.Size = UDim2.new(1, if index == MAX_LINES then -62 else -24, 0, 20)
 			row.Font = FONT
 			row.TextSize = TEXT
-			row.TextWrapped = true
+			-- Pass 45 round 01: scale each line to one row so long lines never wrap and clip.
+			row.TextWrapped = false
+			row.TextScaled = true
 			row.TextXAlignment = Enum.TextXAlignment.Left
 			row.TextColor3 = Color3.fromRGB(245, 241, 230)
 			row.ZIndex = 3
@@ -715,7 +738,8 @@ end)
 
 -- The bag, the gems page and the shop all take the screen; when one opens the box gives way, which is what
 -- the bag key does when a player presses it while talking.
-local panels = { "HG_Bag", "HG_Gems", "HG_Shop" }
+-- Pass 45 round 05: include the gear panel so the talk box closes over it.
+local panels = { "HG_Bag", "HG_Gems", "HG_Shop", "GearGui" }
 
 local function tallEnough(gui): boolean
 	if not gui then
@@ -787,6 +811,11 @@ local function panelOpen(): boolean
 			return gui:IsA("ScreenGui")
 		end)
 		if okGui and isGui then
+			-- Pass 45 round 06: a disabled ScreenGui with a visible child is not an open panel.
+			local okEnabled, enabled = pcall(function()
+				return gui.Enabled
+			end)
+			if not okEnabled or enabled ~= false then
 			-- Pass 22 round 04: guard the panel descendant scan inside pcall.
 			local okPanel, open = pcall(function()
 				for _, child in ipairs(gui:GetDescendants()) do
@@ -809,6 +838,7 @@ local function panelOpen(): boolean
 			end)
 			if okPanel and open then
 				return true
+			end
 			end
 		end
 	end

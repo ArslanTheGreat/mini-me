@@ -5280,6 +5280,26 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 | Card audit pass 43 | 18 | Server of pcall: of(player) wraps saved(player) in pcall with nil fallback. TEST ONLY. | 1d886f0e1 | TEST ONLY |
 | Card audit pass 43 | 19 | Server push tables: push repairs party, met, bond and mode tables before attributes. TEST ONLY. | 1d886f0e1 | TEST ONLY |
 | Card audit pass 43 | 20 | Server reveal pcall: addBond wraps revealEvent:FireClient in pcall; tests and proof: 20 tests failed first (failures=18, errors=2) then 20 OK, card suite 998 OK (skipped 34), proof captures/card-audit-pass43/, doc CARD-AUDIT-PASS43, final merged count mirror 8749 on merged tree. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| npc pass 45 | 1 | Fault: TalkBox rows wrapped and clipped long lines at fixed height. Fix: rows use TextWrapped false and TextScaled true. TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 2 | Fault: TalkBox third row sat under the More button. Fix: row 3 uses -62 width clear of More. TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 3 | Fault: TalkBox shortName appended ellipsis past MAX_NAME. Fix: re-clip cut to MAX_NAME minus 3 before ellipsis. TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 4 | Fault: TalkBox speaker header had no scale limit under Close. Fix: speaker label uses TextScaled true and UITextSizeConstraint MaxTextSize TEXT. TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 5 | Fault: TalkBox ignored GearGui and stayed open over gear. Fix: add GearGui to panels. TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 6 | Fault: TalkBox treated a disabled ScreenGui with a visible tall child as open. Fix: skip descendant scan when gui.Enabled is false. TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 7 | Fault: NpcTalk counted and wired a model whose prompt could not be made. Fix: continue when prompt is nil before totalPrompts and wiring. TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 8 | Fault: NpcTalk showed raw model name for uppercase legacy PersonId. Fix: lowercase trimmed PersonId fallback lookup in nameFor. TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 9 | Fault: People.place accepted steep edge hits and floated NPCs. Fix: require hit.Normal.Y >= 0.7. TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 10 | Fault: People walkers had all parts non-colliding and fell through the floor. Fix: restore CanCollide true on Left Leg and Right Leg. TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 11 | Fault: People walkers blocked players and each other. Fix: HGNPCWalker/HGPlayer collision groups keep walkers off players and each other while colliding with the world. TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 12 | Fault: People.place raycast onto other NPCs and stacked walkers. Fix: ignore tracked models and TownFolk/DeepWellGirls folders in the ray filter. TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 13 | Fault: People stuck teleport floated walkers 2.6 studs up. Fix: stuck teleport uses target.Y. TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 14 | Fault: TownFolk floorAt accepted steep edges. Fix: reject hit.Normal.Y < 0.7. TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 15 | Fault: TownFolk left refused loop walkers at the origin. Fix: check People.tracked and fall back to People.stand(model, look). TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 16 | Fault: TownFolk aborted build on stationary findSpot error. Fix: pcall findSpot and skip that person cleanly. TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 17 | Fault: TownFolk fallback ring stopped at 15 studs and skipped crowded spots. Fix: add 17.5 and 20 stud rings. TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 18 | Fault: DeepWell girls spawned floating over missing floor. Fix: raycast floor with flat-normal guard, skip and destroy if none, snap spot Y. TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 19 | Fault: DeepWell portal prompt had no parent without Portal step. Fix: parent prompt to portal model as fallback. TEST ONLY. | cd40963a5 | TEST ONLY |
+| npc pass 45 | 20 | Fault: DeepWell girls attached to nil when folder failed. Fix: return early when folder is nil. TEST ONLY. | cd40963a5 | TEST ONLY |
 | Card audit pass 44 | 01 | Face row finite-number guard: finiteNumber rejects NaN/infinite row fields in faceRowsFit. TEST ONLY. | 2e629addb | TEST ONLY |
 | Card audit pass 44 | 02 | Face row minimum and names: FACE_ROW_MIN 1 and unique non-empty names. TEST ONLY. | 2e629addb | TEST ONLY |
 | Card audit pass 44 | 03 | Face split finiteRect and zero gap in faceSplitOk. TEST ONLY. | 2e629addb | TEST ONLY |

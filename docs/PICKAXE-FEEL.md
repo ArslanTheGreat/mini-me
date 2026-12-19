@@ -823,7 +823,7 @@ Pass 76 guards the pass 75 blend at its extremes and closes early-cancel and rap
 - State, axis, clearance, grip and shoulder reads are type-guarded; non-finite state offsets read as zero; the final head axis is checked finite; handle X values are clamped to 0.5..2.0.
 - Early swing cancel: `wasSwinging` hands weight back clamped to 0..1; shoulder carry wakes over `SHOULDER_WAKE_SECONDS 0.12` so no arm pop.
 - Slash and hit bar: token and total-life guards; bar cleanup time guard; `releaseTool` cancels the hit frame tween as well as the bar tween.
-- 20 new fail-first tests (failed first 18 failures and 2 errors; after fix 20 OK); focused pickaxe 1841 OK (skipped=227); movement 65 OK; count mirror 8749 (final merged tree 8809). Proof `captures/pickaxe-feel-pass76/`. Content flags stay open: shared CC0 tier silhouette, flat Slate contrast, thin 0.285 stud edge.
+- 20 new fail-first tests (failed first 18 failures and 2 errors; after fix 20 OK); focused pickaxe 1841 OK (skipped=227); movement 65 OK; count mirror 8749 (final merged tree 8829). Proof `captures/pickaxe-feel-pass76/`. Content flags stay open: shared CC0 tier silhouette, flat Slate contrast, thin 0.285 stud edge.
 
 ## Pass 75 head-up carry blend across states (18 Dec 2026)
 
