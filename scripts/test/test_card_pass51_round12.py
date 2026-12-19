@@ -1,4 +1,4 @@
-"""Pass 51 round 12: selected highlight and detail behave on both met and not-met cards."""
+"""Pass 51 round 12 (refreshed pass 62): selected highlight stays; locked tap opens nothing, met tap opens detail."""
 from __future__ import annotations
 import sys, unittest
 from pathlib import Path
@@ -19,7 +19,9 @@ class T(unittest.TestCase):
         lock = grid.index("if not girl.met and girl.id ~= nil and not")
         branch = grid[lock:]
         self.assertIn("local lockedButton = Instance.new(\"TextButton\")", branch)
-        self.assertIn("openDetail(girl)", branch)
+        self.assertNotIn("openDetail(girl)", branch, "pass 62: a locked card tap opens nothing")
+        met = grid[:lock]
+        self.assertIn("openDetail(girl)", met)
         self.assertLess(grid.index('slot:SetAttribute("CardSelected", selected)'), grid.index('if not girl.met and girl.id ~= nil and not'))
 
 

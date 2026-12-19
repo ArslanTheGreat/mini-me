@@ -144,6 +144,9 @@ CardArt.NAME_MIN = 13
 -- pass 151: her name is never cut. The row holds two lines, and the name takes 16 px, then 14, then 13,
 -- whichever size fits all of it inside the row.
 CardArt.NAME_SIZES = { 16, 14, 13 }
+-- Pass 62: last-resort size for an impossible name; real roster names all fit at 13 or larger.
+CardArt.NAME_FALLBACK = 12
+CardArt.PHONE_MIN_W = 280
 CardArt.LINE_SIZE = 14
 -- pass 231: the card is 132 x 200 (ratio 0.66), so the art window is 84 x 50 at 6, 40, under a solid title bar.
 CardArt.PICTURE = { x = 6, y = 40, w = 84, h = 50 }
@@ -2170,6 +2173,13 @@ textBoxRightCapTop.Parent = root
 	heroName.ZIndex = 27
 	heroName:SetAttribute("NameSize", heroName.TextSize)
 	heroName.Text = CardArt.faceNameText(displayName)
+	if not CardArt.heroNameFits(displayName) then
+		-- Pass 62: never clip a long name with dots; drop to the fallback size and keep the whole name.
+		heroName.TextSize = CardArt.NAME_FALLBACK
+		heroName.TextTruncate = Enum.TextTruncate.None
+		heroName.Text = displayName
+		heroName:SetAttribute("NameSize", heroName.TextSize)
+	end
 	local heroRarity = line(data, "Hero rarity", 10, 35, 84, 15, CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)
 	heroRarity.TextSize = CardArt.fitLineSize(word, 84, { CardArt.LINE_SIZE }, Enum.Font.BuilderSans)
 	heroRarity.Text = CardArt.faceRarityLabel(word)
@@ -2249,6 +2259,14 @@ textBoxRightCapTop.Parent = root
 		heroRank.Text = "?"
 		heroAbility.Text = CardArt.LOCKED_ABILITY
 		heroStats.Text = CardArt.LOCKED_STATS
+		-- Pass 62: a locked card hides all portrait art and rarity colour, leaving only the lock look.
+		hero.Visible = false
+		hero.BackgroundColor3 = FRAME
+		heroToken.Visible = false
+		dataTop.BackgroundColor3 = FRAME_RIM
+		heroRarity.TextColor3 = PAPER
+		heroRank.TextColor3 = PAPER
+		heroRankEdge.Color = FRAME_RIM
 	end
 	if not met then
 		local coverVeil = frame(cover, "Redesign veil", UDim2.fromOffset(0, 0), UDim2.fromOffset(CardArt.W, CardArt.H), Color3.fromRGB(12, 10, 14))
@@ -2986,6 +3004,20 @@ function CardArt.page(parent, g, opts)
 		facts.Text = "HIDDEN"
 		bondLine.Text = "LV ? - BOND ?%"
 		bondFill.Size = UDim2.fromScale(0, 1)
+		-- Pass 62: locked detail carries no rarity colour, rank letter or cloth tint either.
+		band.BackgroundColor3 = FRAME_RIM
+		pageBandCap.BackgroundColor3 = FRAME_RIM
+		pageBandFoot.BackgroundColor3 = FRAME_RIM
+		pageTitleAccent.BackgroundColor3 = FRAME_RIM
+		pageTitleStrap.BackgroundColor3 = FRAME_RIM
+		pageTitleBand.BackgroundColor3 = FRAME_RIM
+		pagePillLead.BackgroundColor3 = FRAME_RIM
+		pillEdge.Color = FRAME_RIM
+		pageRankEdge.Color = FRAME_RIM
+		pageRankText.Text = "?"
+		pageRankText.TextColor3 = PAPER
+		sentenceAccent.BackgroundColor3 = FRAME_RIM
+		facts.TextColor3 = PAPER
 		return page
 	end
 	if g.heritage ~= nil and type(g.heritage) ~= "string" then

@@ -1,4 +1,4 @@
-"""Pass 59 round 04: a repeat find pays no Shards and no Glimmer."""
+"""Pass 59 round 04: a repeat find pays no Shards and no EXP."""
 from __future__ import annotations
 import sys, unittest
 from pathlib import Path

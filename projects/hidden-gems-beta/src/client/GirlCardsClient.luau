@@ -822,6 +822,25 @@ for _, tier in ipairs(Roster.tiers) do
 	makeTier(tier, string.upper(tier))
 end
 
+-- Pass 62: ALL and every rank count are recomputed from the real roster on every draw and filter switch.
+local function refreshTierCounts()
+	local total = #Roster.all
+	for name, button in pairs(tierButtons) do
+		local count = total
+		if name ~= "ALL" then
+			count = 0
+			for _, row in ipairs(Roster.all) do
+				if row.rarity == name then
+					count += 1
+				end
+			end
+		end
+		button.Text = if name == "ALL" then string.format("ALL %d", total) else string.format("%s %d", string.upper(name), count)
+		button:SetAttribute("RosterCount", count)
+		button:SetAttribute("RosterTotal", total)
+	end
+end
+
 -- family filter
 local filterBar = Instance.new("Frame")
 filterBar.Name = "Filters"
@@ -921,6 +940,7 @@ end
 
 -- Pass 60: reapply the chosen tier and family chip styles when the page reopens.
 local function refreshFilterStyles()
+	refreshTierCounts()
 	for fname, fb in pairs(tierButtons) do
 		local stroke = fb:FindFirstChildOfClass("UIStroke")
 		if stroke then
@@ -1947,6 +1967,7 @@ openDetail = function(target)
 end
 
 function drawPageNow()
+	refreshTierCounts()
 	for _, c in ipairs(scroll:GetChildren()) do
 		if c:IsA("Frame") then
 			c:Destroy()
@@ -2522,22 +2543,14 @@ function drawPageNow()
 					lockedButton.Active = true
 					lockedButton.ZIndex = 40
 					lockedButton.Activated:Connect(function()
+						-- Pass 62: a locked card absorbs the tap and opens nothing.
 						if touchDragMoved then
 							return
 						end
 						if touchDragCooldown() then
 							return
 						end
-						if type(girl.id) == "string" then
-						elseif type(girl.id) == "number" and girl.id == girl.id and girl.id < math.huge and girl.id > -math.huge then
-						else
-							return
-						end
-						if not claimCardTap(girl.id) then
-							return
-						end
-						openDetail(girl)
-						releaseCardTap()
+						return
 					end)
 				end
 			end

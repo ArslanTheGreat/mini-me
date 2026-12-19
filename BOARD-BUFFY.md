@@ -5,6 +5,20 @@
 Target 2 third-beat swap abort; target 3 drop/pickup watchers; target 4 tier geometry and head sync; target 1 pattern reset reported outside lane in MineLifeClient
 20 fail-first then 20 OK; focused pickaxe 2321 tests same total 251 baseline 0 new; pass 95-98 20 outside-lane failures; ledger 6582 TEST ONLY; count 10149; proof captures/pickaxe-feel-pass100/
 
+### [2026-12-19 17:14] FROM: BUCK
+
+**claim holds: card audit pass 62 merged fresh origin b96ed8a66 keeping both sides in f062d1ffd, final count mirror 10149, focused 20 OK, card suite 1378 OK (skipped=34), 0 Play frames**
+
+Origin pickaxe feel passes 98-99, NPC audit pass 56 and map audit pass 57 plus their merges/docs kept alongside pass 62 name fit, live ALL/rank counts, single companion return and locked no-art/no-name/no-open tap fixes.
+Merged tree focused pass 62 20 OK and card suite 1378 OK (skipped=34); proof ledger clean, QUEUE OK; outside-lane Save.hydrate, HG_TalkOpen and HUD 16-vs-14 notes reported only; Android phone Play check owed.
+
+### [2026-12-19 17:11] FROM: BUCK
+
+**claim holds: card audit pass 62 closed on base b798906e9 at fix 5162ef7dd, fresh origin unchanged, 20 TEST ONLY phone rounds, focused 20 OK, card suite 1378 OK (skipped=34), count mirror 10069, 0 Play frames**
+
+Pass 62 fixes all 43 name fit verification plus 12 px title fallback, live refresh of ALL 43 and rank counts 2/4/7/12/18 from Roster.all, single-set companion return with smoothed clear, and locked card no art/no name/no tap open plus neutral locked page.
+Outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD 16-vs-14 notes reported only; proof ledger clean, QUEUE OK; owner should test on Android phone and confirm pass 59 first-find 25 Shards + 3 Glimmer.
+
 ### [2026-12-19 17:09 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 99 closed: target 1 line 5521 not a syntax fault; mid-swing unequip cleanup, wood tier fallback with one carry report, rejoin load reset; TEST ONLY**
