@@ -10,3 +10,7 @@ All 20 rounds are source and focused-test proof only. No Studio Play bridge or P
 - Map suite: `map-suite.log` (`Ran 1701 tests in 0.910s`, ``, `FAILED (failures=66, errors=1, skipped=825)`); all 66 failures and the error are pre-existing outside-lane pins; no pass 41-48 or edited-module test failed.
 - Fix/tests commit `6676e5a9d`; doc `docs/MAP-AUDIT-PASS48.md`; 20 `map pass 48` TEST ONLY ledger rows; proof rounds `round-01` to `round-20` each with `report.md`, `evidence.json` and `checks.log`.
 - BETA/map pairs byte-identical: Claim, CuttingHouse, TravelDoors, Clutter.
+
+## Final origin merge
+
+Origin/main `52ac9c6f3` (card audit pass 49, pickaxe feel pass 83) was merged keeping both sides in `01849d94f`; pass 48 fixes, tests, proofs, ledger rows and headings stay. Final count mirror 9229 in `README.md` and `projects/hidden-gems/progress.json`; after the merge focused pass 48 `Ran 20 tests in 0.004s OK`, own-lane pins `Ran 160 tests in 0.028s OK`, map suite `Ran 1701 tests in 1.091s FAILED (failures=66, errors=1, skipped=825)` all pre-existing outside-lane, proof ledger clean, `QUEUE OK`.
