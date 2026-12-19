@@ -1,0 +1,10 @@
+{
+  "round": 5,
+  "title": "detail metrics at both widths",
+  "test": "scripts/test/test_card_audit_pass42_round05.py",
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "detailMetrics clamps the card to maxCardW and exposes maxScroll; 320 x 480 -> card 166 x 252, contentH 564, maxScroll 144; 1920 x 1080 -> card 243 x 368, contentH 733, maxScroll 69.",
+  "proof": "captures/card-audit-pass42/round-05/checks.log"
+}

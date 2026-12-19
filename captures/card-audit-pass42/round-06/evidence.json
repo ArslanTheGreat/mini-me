@@ -1,0 +1,10 @@
+{
+  "round": 6,
+  "title": "layoutDetail uses metrics maxScroll",
+  "test": "scripts/test/test_card_audit_pass42_round06.py",
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "layoutDetail clamps scroll to metrics maxScroll, keeps Y-only scroll and ScrollingEnabled true at both widths.",
+  "proof": "captures/card-audit-pass42/round-06/checks.log"
+}

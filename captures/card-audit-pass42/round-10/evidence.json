@@ -1,0 +1,10 @@
+{
+  "round": 10,
+  "title": "talk box hide and placement",
+  "test": "scripts/test/test_card_audit_pass42_round10.py",
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "Add safeShown pcall helper and hide floating cards while HG_TalkScreen/HG_TalkBox is visible; 1-3 cards clear board, portal and top/bottom HUD.",
+  "proof": "captures/card-audit-pass42/round-10/checks.log"
+}

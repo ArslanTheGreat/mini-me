@@ -1,0 +1,6 @@
+test_remote_handlers_pcall_guarded (scripts.test.test_card_audit_pass42_round19.T.test_remote_handlers_pcall_guarded) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

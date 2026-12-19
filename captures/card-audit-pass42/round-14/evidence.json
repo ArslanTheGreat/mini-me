@@ -1,0 +1,10 @@
+{
+  "round": 14,
+  "title": "spawn starts disabled",
+  "test": "scripts/test/test_card_audit_pass42_round14.py",
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "Newly built floating card gui starts Enabled = false until the show rule runs; B toggle and overlay show rule stay.",
+  "proof": "captures/card-audit-pass42/round-14/checks.log"
+}

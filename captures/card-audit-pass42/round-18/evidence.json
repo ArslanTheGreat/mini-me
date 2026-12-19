@@ -1,0 +1,10 @@
+{
+  "round": 18,
+  "title": "server public player guards",
+  "test": "scripts/test/test_card_audit_pass42_round18.py",
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "Server state, addBond, meet and setMode reject nil/bad players with safe return values before of(player).",
+  "proof": "captures/card-audit-pass42/round-18/checks.log"
+}

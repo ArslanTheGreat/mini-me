@@ -1,0 +1,10 @@
+{
+  "round": 9,
+  "title": "finite CFrame trail guard",
+  "test": "scripts/test/test_card_audit_pass42_round09.py",
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "Add finiteCFrame fallback for bad target or lerp frames; 1-3 party offsets still clear margins and do not overlap.",
+  "proof": "captures/card-audit-pass42/round-09/checks.log"
+}

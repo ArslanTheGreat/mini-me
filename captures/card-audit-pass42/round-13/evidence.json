@@ -1,0 +1,10 @@
+{
+  "round": 13,
+  "title": "closePage attribute pcall",
+  "test": "scripts/test/test_card_audit_pass42_round13.py",
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "closePage wraps the EdgeMenu CARDS clear in pcall and still hides the page and syncs the layer.",
+  "proof": "captures/card-audit-pass42/round-13/checks.log"
+}
