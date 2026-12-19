@@ -5240,3 +5240,23 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 | Card audit pass 43 | 18 | Server of pcall: of(player) wraps saved(player) in pcall with nil fallback. TEST ONLY. | 1d886f0e1 | TEST ONLY |
 | Card audit pass 43 | 19 | Server push tables: push repairs party, met, bond and mode tables before attributes. TEST ONLY. | 1d886f0e1 | TEST ONLY |
 | Card audit pass 43 | 20 | Server reveal pcall: addBond wraps revealEvent:FireClient in pcall; tests and proof: 20 tests failed first (failures=18, errors=2) then 20 OK, card suite 998 OK (skipped 34), proof captures/card-audit-pass43/, doc CARD-AUDIT-PASS43, final merged count mirror 8749 on merged tree. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 44 | 01 | Face row finite-number guard: finiteNumber rejects NaN/infinite row fields in faceRowsFit. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 02 | Face row minimum and names: FACE_ROW_MIN 1 and unique non-empty names. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 03 | Face split finiteRect and zero gap in faceSplitOk. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 04 | Face stats slack: faceSlackOk rejects missing/zero stats and needs 2 px. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 05 | Detail finiteViewport sanitizes NaN/infinite viewports before detailMetrics. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 06 | Detail camera viewport resize reflows open detail through bindDetailViewport. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 07 | Same-card reopen resets NaN/infinite detail scroll position. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 08 | Detail metrics return sanitized viewW and viewH. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 09 | Card viewport slots use 700 px and 1280 px limits for 1/2/3 cards. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 10 | applyCardVisibility centralizes redraw show and slot limit. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 11 | RenderStepped restores hidden card when crossing back over a viewport limit. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 12 | B toggle applies visibility on same frame before print. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 13 | talkFlagOpen early normalized HG_TalkOpen helper in pcall. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 14 | EdgeMenu attribute read pcall guard before legacy shown checks. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 15 | Late HG_TalkOpen path uses normalized talkFlagOpen helper. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 16 | resetCollectionScroll resets mid-grid scroll from closePage before EdgeMenu clear. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 17 | reflowVisibleDetail re-runs layoutDetail when visible page reopens. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 18 | Server of(player) drops broken non-table save from pcall(saved). TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 19 | Server push filters party to non-empty strings before table.concat attributes. TEST ONLY. | 2e629addb | TEST ONLY |
+| Card audit pass 44 | 20 | Server addBond logs reveal FireClient pcall failures; tests and proof: 20 tests failed first (failures=19, errors=1) then 20 OK, card suite 1018 OK (skipped 34), proof captures/card-audit-pass44/, doc CARD-AUDIT-PASS44, count mirror 8769 on merged tree. TEST ONLY. | 2e629addb | TEST ONLY |

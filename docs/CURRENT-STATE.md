@@ -8,6 +8,10 @@
 
 This page is the quick current-state check. If an older page disagrees with this one, this one is newer.
 
+## Update 2026-12-18 22:07 CST Central (Friday) (BUCK) - card audit pass 44 closed on the repo side (TEST ONLY)
+
+Card audit pass 44 closed on main `08ead204c` with fix/tests `2e629addb` and 20 fresh TEST ONLY guard rounds in `docs/CARD-AUDIT-PASS44.md`: face finite rows/names/split/slack, detail finite viewport and resize reflow, 700/1280 card slot transitions, B/overlay same-frame guards, collection scroll reset and detail reflow, server broken-save/party/reveal guards. Failing first 20 tests; focused 20 OK; card suite 1018 OK (skipped=34); count mirror 8769; proof `captures/card-audit-pass44/`; 20 TEST ONLY ledger rows. 0 Studio Play frames, no save, no publish.
+
 ## Update 2026-12-18 21:52 CST Central (Friday) (BUCK) - card audit pass 43 closed on the repo side (TEST ONLY)
 
 Card audit pass 43 closed on current main `71de6f4ff` with fix/tests `1d886f0e1` and 20 fresh TEST ONLY guard rounds in `docs/CARD-AUDIT-PASS43.md`: face fit rows and split, detail layout/scroll at 320 and 1920, narrow viewport card limit and placement, B and overlay hide guards, collection scroll reset/clamp and toggle reflow, server pcall/table guards. Failing first 20 tests (18 failures, 2 errors); focused 20 OK; card suite 998 OK (skipped=34); final merged count mirror 8749; proof `captures/card-audit-pass43/`; 20 TEST ONLY ledger rows. 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau and movement/mine untouched.
