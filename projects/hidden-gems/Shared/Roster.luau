@@ -1,6 +1,6 @@
 --!nonstrict
 -- ReplicatedStorage/Shared/Roster
--- Pass 61: every girl is one row. Adding a 44th is one line in ROWS. Cards, chibis, the collection,
+-- Pass 61: every girl is one row. Adding a 44th is one line in ROWS. Cards, the collection,
 -- the party and the find spots all read from here, so nothing is copied per girl.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -33,8 +33,6 @@ Roster.tierBond = {
 	Rough = { cut = 25, fight = 20 },
 }
 
--- chibi height in studs, a little by rarity
-Roster.tierSize = { Prism = 2.4, Radiant = 2.2, Lustrous = 2.1, Polished = 2.0, Rough = 1.9 }
 
 Roster.families = { "Ember", "Tide", "Verdant", "Gale", "Umbra", "Radiant" }
 
@@ -64,18 +62,6 @@ Roster.zones = {
 	cave = { name = "mine mouth", base = Vector3.new(4000, 12.5, 748), built = true },
 	deep = { name = "bottom of the mine", base = Vector3.new(4046, -18, 770), built = true },
 	tree = { name = "Great Tree route", base = Vector3.new(4160, 34, 786), built = true },
-
-	-- Pass 50: the seven new girls have no find spot yet, so they wait here. built = false keeps them out of
-	-- Roster.placed(), so the map and the plinths stay exactly as they are.
-	notyet = { name = "not placed yet", base = Vector3.new(4160, 34, 786), built = false },
-	-- Pass 187: the six map girls. Neither map is built yet, so each girl waits in her own area and
-	-- Roster.placed keeps her out of the BETA world. base is a placeholder until the map lands.
-	lanternhalls = { name = "Lantern halls", base = Vector3.new(4160, 34, 786), built = false },
-	fungusterraces = { name = "Fungus terraces", base = Vector3.new(4160, 34, 786), built = false },
-	drownedstair = { name = "The drowned stair", base = Vector3.new(4160, 34, 786), built = false },
-	seamfloor = { name = "The seam floor", base = Vector3.new(4160, 34, 786), built = false },
-	brokenbridge = { name = "The broken bridge", base = Vector3.new(4160, 34, 786), built = false },
-	farwall = { name = "The far wall", base = Vector3.new(4160, 34, 786), built = false },
 }
 
 -- ---------------------------------------------------------------- the table
@@ -133,32 +119,6 @@ local ROWS = {
 	{ "ria", "Ria Tull", "Tide", "Rough", "guard", "Wave Step: never slips on wet rock.", "fair", "warm", "sea", "braid", "street", 11 },
 	{ "june", "June Moss", "Verdant", "Rough", "cutter", "Root Cut: seams under roots open.", "brown", "warm", "moss", "long", "cutting", 5 },
 	{ "ede", "Ede Prowse", "Gale", "Rough", "cutter", "Thin Edge: cuts small seams fast.", "ash", "pale", "grey", "tied", "tree", 6 },
-
-	-- Pass 50: the seven new girls, rows 44 to 50. None has a find spot yet, so each waits in `notyet` and
-	-- Roster.placed keeps her out of the world until the owner picks a place for her.
-	-- Their band is the old five-band scale that the card and the bond read; their miner tier and grade are
-	-- in miningById below, which is the tier I..III and the rarity word the owner set.
-	{ "roselle", "Roselle", "Ember", "Polished", "prospecting", "Rosehip Brooch: points to the sweetest quartz in a seam.", "red", "warm", "ivory", "bob", "notyet", 1 },
-	{ "isolde", "Isolde", "Umbra", "Lustrous", "excavation", "Obsidian Edge: splits a glass-hard seam without a chip.", "black", "pale", "charcoal", "short", "notyet", 2 },
-	{ "nellmoon", "Nell Moon", "Tide", "Lustrous", "surveying", "Crescent Lantern: the dark ahead of her lamp is never empty.", "silver", "pale", "ivory", "bob", "notyet", 3 },
-	{ "sakura", "Sakura", "Verdant", "Lustrous", "preservation", "Petal Press: keeps a brittle seam whole on the way up.", "red", "warm", "ivory", "braid", "notyet", 4 },
-	{ "oren", "Oren", "Radiant", "Radiant", "prospecting", "Resin Cast: a fossil seam gives up all that it holds.", "gold", "warm", "gold", "long", "notyet", 5 },
-	{ "vireo", "Vireo", "Verdant", "Prism", "endurance", "Serpent Scale: she is on her feet before the dust settles.", "brown", "warm", "moss", "long", "notyet", 6 },
-	{ "halo", "Halo", "Radiant", "Prism", "precision", "Diamond Set: every cut lands on the facet line.", "silver", "pale", "ivory", "long", "notyet", 7 },
-	-- Pass 187: the six map girls. Each is locked to one map. Her mine tier, grade, role and stats are in
-	-- miningById below; her band here is the card scale, as for every row above. No BETA pool row names
-	-- her: her row lives in her own map, which is built later.
-	{ "tamwick", "Tam Wick", "Ember", "Lustrous", "guard", "Wax Seal: a dipped seam comes up whole, never chipped.", "red", "warm", "rust", "short", "lanternhalls", 1 },
-
-	{ "nessagill", "Nessa Gill", "Verdant", "Lustrous", "healer", "Spore Bloom: broken ore gives up a little more in her hands.", "brown", "pale", "moss", "braid", "fungusterraces", 2 },
-
-	{ "orieltallow", "Oriel Tallow", "Radiant", "Prism", "precision", "Lamp Cage: every cut lands on the facet line while her light holds.", "gold", "pale", "charcoal", "long", "drownedstair", 3 },
-
-	{ "astrapell", "Astra Pell", "Radiant", "Lustrous", "cutter", "Star Chalk: her mark shows the seam line before the first cut.", "silver", "pale", "slate", "short", "seamfloor", 1 },
-
-	{ "vesperloam", "Vesper Loam", "Gale", "Lustrous", "scout", "Bridge Line: she finds the way across broken ground without a slip.", "ash", "warm", "grey", "long", "brokenbridge", 2 },
-
-	{ "cygnetrill", "Cygnet Rill", "Umbra", "Radiant", "light-bearer", "Sighting Brass: her brass sight reads the far wall and marks what the dark hides.", "dark", "pale", "charcoal", "long", "farwall", 3 },
 }
 
 -- hair, skin and cloth colours, picked by name so the table stays short
@@ -240,23 +200,6 @@ local COLOURS = {
 	{ id = "ria", heritage = "South Asian", hair = Color3.fromRGB(34, 33, 42), cloth = Color3.fromRGB(63, 88, 113), skin = Color3.fromRGB(156, 97, 54), eye = Color3.fromRGB(63, 100, 132), trim = Color3.fromRGB(51, 86, 110) },
 	{ id = "june", heritage = "Mixed, Black and white", hair = Color3.fromRGB(67, 48, 31), cloth = Color3.fromRGB(69, 96, 60), skin = Color3.fromRGB(164, 113, 74), eye = Color3.fromRGB(78, 122, 63), trim = Color3.fromRGB(79, 107, 58) },
 	{ id = "ede", heritage = "White, pale", hair = Color3.fromRGB(179, 184, 182), cloth = Color3.fromRGB(181, 188, 187), skin = Color3.fromRGB(241, 221, 205), eye = Color3.fromRGB(138, 143, 150), trim = Color3.fromRGB(111, 114, 104) },
-	-- Pass 50: the seven new girls. Their colours come from the brief; heritage is a placeholder, because the
-	-- owner has not set it. Her trim stays her family colour, as for the other 43.
-	{ id = "roselle", heritage = "Mixed", hair = Color3.fromRGB(214, 146, 156), cloth = Color3.fromRGB(150, 92, 100), skin = Color3.fromRGB(240, 214, 196), eye = Color3.fromRGB(176, 96, 104), trim = Color3.fromRGB(168, 84, 58) },
-	{ id = "isolde", heritage = "Mixed", hair = Color3.fromRGB(30, 28, 32), cloth = Color3.fromRGB(58, 50, 54), skin = Color3.fromRGB(236, 210, 190), eye = Color3.fromRGB(186, 56, 46), trim = Color3.fromRGB(84, 70, 100) },
-	{ id = "nellmoon", heritage = "Mixed", hair = Color3.fromRGB(226, 230, 232), cloth = Color3.fromRGB(208, 208, 198), skin = Color3.fromRGB(242, 224, 210), eye = Color3.fromRGB(124, 168, 200), trim = Color3.fromRGB(74, 108, 122) },
-	{ id = "sakura", heritage = "Mixed", hair = Color3.fromRGB(212, 154, 160), cloth = Color3.fromRGB(186, 148, 148), skin = Color3.fromRGB(238, 208, 190), eye = Color3.fromRGB(158, 96, 104), trim = Color3.fromRGB(96, 124, 78) },
-	{ id = "oren", heritage = "Mixed", hair = Color3.fromRGB(196, 152, 76), cloth = Color3.fromRGB(142, 104, 64), skin = Color3.fromRGB(228, 188, 150), eye = Color3.fromRGB(200, 136, 44), trim = Color3.fromRGB(196, 168, 108) },
-	{ id = "vireo", heritage = "Mixed", hair = Color3.fromRGB(78, 118, 78), cloth = Color3.fromRGB(72, 98, 82), skin = Color3.fromRGB(208, 172, 140), eye = Color3.fromRGB(176, 152, 68), trim = Color3.fromRGB(96, 124, 78) },
-	{ id = "halo", heritage = "Mixed", hair = Color3.fromRGB(234, 228, 210), cloth = Color3.fromRGB(226, 222, 212), skin = Color3.fromRGB(246, 230, 216), eye = Color3.fromRGB(206, 186, 132), trim = Color3.fromRGB(196, 168, 108) },
-	-- Pass 187: the six map girls, from the look in the brief. Heritage is a placeholder, as for Pass 50;
-	-- the trim stays the family colour.
-	{ id = "tamwick", heritage = "Mixed", hair = Color3.fromRGB(176, 92, 58), cloth = Color3.fromRGB(122, 86, 62), skin = Color3.fromRGB(240, 214, 190), eye = Color3.fromRGB(214, 150, 48), trim = Color3.fromRGB(138, 59, 38) },
-	{ id = "nessagill", heritage = "Mixed", hair = Color3.fromRGB(86, 110, 70), cloth = Color3.fromRGB(150, 140, 110), skin = Color3.fromRGB(238, 206, 182), eye = Color3.fromRGB(110, 120, 70), trim = Color3.fromRGB(79, 107, 58) },
-	{ id = "orieltallow", heritage = "Mixed", hair = Color3.fromRGB(226, 206, 150), cloth = Color3.fromRGB(40, 40, 48), skin = Color3.fromRGB(232, 204, 182), eye = Color3.fromRGB(120, 140, 160), trim = Color3.fromRGB(176, 138, 62) },
-	{ id = "astrapell", heritage = "Mixed", hair = Color3.fromRGB(232, 232, 236), cloth = Color3.fromRGB(90, 100, 140), skin = Color3.fromRGB(242, 220, 204), eye = Color3.fromRGB(96, 150, 220), trim = Color3.fromRGB(176, 138, 62) },
-	{ id = "vesperloam", heritage = "Mixed", hair = Color3.fromRGB(124, 142, 160), cloth = Color3.fromRGB(140, 124, 96), skin = Color3.fromRGB(230, 198, 172), eye = Color3.fromRGB(110, 120, 130), trim = Color3.fromRGB(111, 114, 104) },
-	{ id = "cygnetrill", heritage = "Mixed", hair = Color3.fromRGB(92, 66, 132), cloth = Color3.fromRGB(44, 40, 62), skin = Color3.fromRGB(226, 198, 182), eye = Color3.fromRGB(110, 90, 150), trim = Color3.fromRGB(74, 63, 92) },
 }
 
 -- the truth table is an array; key it by id once, so every lookup below finds the row
@@ -267,273 +210,13 @@ for _, row in ipairs(COLOURS) do
 	end
 end
 
--- Mining v0.3. Independent of legacy grades, levels and bond rewards.
-local function ability(name, kind, quality, percent, effect, offline)
-	return {name=name, type=kind, quality=quality, bonusPercent=percent,
-		effect=string.format("+%d%% %s", percent, effect), offline=offline,
-		scope=if kind == "passive" then "general" else "specialised"}
-end
-
-local function profile(tier, rarity, mineral, role, power, speed, luck, endurance, personality, first, second)
-	return {tier=tier, rarity=rarity, mineral=mineral, role=role, level=1,
-		stats={Power=power, Speed=speed, Luck=luck, Endurance=endurance},
-		total=power+speed+luck+endurance, personality=personality, abilities={first, second}}
-end
-
-local miningById = {
-	sable = profile(5, "Diamond", "Amethyst", "surveying", 503, 551, 958, 384,
-		"Counts echoes on her fingers.",
-		ability("Nightglass", "conditional", 10, 105, "rare finds in unlit seams", true),
-		ability("Violet Lens", "passive", 7, 37, "survey range", false)),
-	orla = profile(5, "Mythical", "Heliodor", "support", 583, 760, 431, 760,
-		"Leaves a warm lantern by every bunk.",
-		ability("Dawn Quill", "conditional", 13, 96, "crew progress at dawn", true),
-		ability("First Light", "passive", 12, 38, "crew progress", true)),
-	ines = profile(4, "Legendary", "Garnet", "multiplication", 342, 120, 315, 148,
-		"Taps out a waltz before each shift.",
-		ability("Hot Chisel", "triggered", 16, 79, "extra chips on every third cut", true),
-		ability("Kiln Song", "passive", 17, 36, "chip yield", true)),
-	brannoc = profile(4, "Mythical", "Celestine", "exploration", 218, 436, 278, 278,
-		"Races her shadow to each new marker.",
-		ability("Long Sight", "conditional", 19, 117, "survey range on unmapped routes", false),
-		ability("Cloud Line", "passive", 8, 32, "mapping speed", false)),
-	ysolde = profile(3, "Epic", "Epidote", "endurance", 102, 70, 43, 176,
-		"Names the sprouts in her lunch tin.",
-		ability("Root Tonic", "conditional", 11, 44, "full efficiency time near roots", true),
-		ability("Sap Reserve", "passive", 13, 24, "full efficiency time", true)),
-	corin = profile(3, "Legendary", "Kyanite", "preservation", 83, 74, 124, 132,
-		"Checks the pack seals twice.",
-		ability("Tide Wall", "conditional", 14, 74, "intact yield in flooded shafts", true),
-		ability("Blue Brace", "passive", 18, 38, "intact yield", true)),
-	wrenna = profile(2, "Rare", "Apatite", "surveying", 35, 38, 66, 26,
-		"Knows each tunnel by its drip.",
-		ability("Quick Ear", "conditional", 17, 36, "survey range near running water", false),
-		ability("Ripple Map", "passive", 9, 13, "survey range", false)),
-	cass = profile(2, "Epic", "Pyrope", "transport", 56, 47, 14, 58,
-		"Always has room for one more sample.",
-		ability("Full Sack", "conditional", 20, 60, "haul speed above half capacity", true),
-		ability("Sling Knot", "passive", 14, 25, "haul speed", true)),
-	nell = profile(2, "Rare", "Peridot", "excavation", 72, 33, 15, 31,
-		"Wishes good morning to the roots.",
-		ability("Green Hand", "conditional", 12, 30, "progress under roots", true),
-		ability("Leaf Wedge", "passive", 19, 19, "progress", true)),
-	ode = profile(3, "Uncommon", "Selenite", "exploration", 53, 107, 68, 68,
-		"Whistles only on the way home.",
-		ability("Light Step", "conditional", 15, 21, "mapping speed on narrow ledges", false),
-		ability("Breeze Mark", "passive", 10, 9, "mapping speed", false)),
-	tamsin = profile(4, "Rare", "Onyx", "endurance", 196, 136, 83, 339,
-		"Prefers the last watch and cold tea.",
-		ability("Shade Guard", "conditional", 18, 38, "full efficiency time in darkness", true),
-		ability("Velvet Rest", "passive", 15, 17, "full efficiency time", true)),
-	rook = profile(2, "Legendary", "Citrine", "prospecting", 34, 34, 87, 26,
-		"Polishes the lamp before her boots.",
-		ability("Lamp Hand", "conditional", 10, 63, "rare finds in lamplight", true),
-		ability("Honey Glow", "passive", 20, 40, "rare find chance", true)),
-	mira = profile(2, "Uncommon", "Halite", "refinement", 28, 41, 44, 20,
-		"Folds each cloth into a tiny boat.",
-		ability("Salt Cloth", "conditional", 13, 20, "clean yield from brine", true),
-		ability("Fine Rinse", "passive", 11, 9, "clean yield", true)),
-	pippa = profile(1, "Rare", "Sunstone", "support", 17, 22, 12, 22,
-		"Talks through every shower of sparks.",
-		ability("Spark Chorus", "conditional", 16, 35, "crew progress on paired cuts", true),
-		ability("Good Cheer", "passive", 16, 18, "crew progress", true)),
-	bess = profile(1, "Uncommon", "Hematite", "excavation", 32, 15, 7, 12,
-		"Laughs loudest at her own mistakes.",
-		ability("Sure Blow", "conditional", 19, 24, "progress on cracked seams", true),
-		ability("Red Heel", "passive", 7, 7, "progress", true)),
-	ivo = profile(2, "Common", "Sodalite", "preservation", 21, 22, 36, 38,
-		"Keeps a tidy ledger of close calls.",
-		ability("Brace", "conditional", 11, 11, "intact yield from loose shale", true),
-		ability("Firm Set", "passive", 12, 6, "intact yield", true)),
-	lune = profile(1, "Epic", "Moonstone", "preservation", 17, 17, 25, 28,
-		"Catches falling leaves for luck.",
-		ability("Soft Fall", "conditional", 14, 50, "intact yield on steep slopes", true),
-		ability("Down Lining", "passive", 17, 27, "intact yield", true)),
-	sera = profile(3, "Rare", "Lepidolite", "surveying", 83, 80, 141, 58,
-		"Can tell a draft from a sigh.",
-		ability("Wind Read", "conditional", 17, 36, "survey range in open vents", false),
-		ability("Air Trace", "passive", 8, 13, "survey range", false)),
-	odile = profile(4, "Uncommon", "Smoky Quartz", "precision", 183, 195, 151, 101,
-		"Hums so quietly only her lamp knows.",
-		ability("Quiet Cut", "conditional", 20, 25, "clean cuts on brittle crystals", true),
-		ability("Silk Edge", "passive", 13, 10, "clean cut chance", true)),
-	fen = profile(2, "Uncommon", "Golden Beryl", "support", 29, 37, 21, 37,
-		"Packs a spare cup for a stranger.",
-		ability("Warm Cup", "triggered", 12, 19, "crew stamina after a break", false),
-		ability("Tea Round", "passive", 18, 11, "crew progress", true)),
-	greta = profile(1, "Common", "Magnetite", "transport", 18, 14, 5, 18,
-		"Insists the uphill path is shorter.",
-		ability("Iron Back", "conditional", 15, 13, "capacity for iron ore", true),
-		ability("Broad Strap", "passive", 9, 5, "haul speed", true)),
-	pip = profile(1, "Uncommon", "Aquamarine", "adaptation", 16, 20, 11, 15,
-		"Times her jokes to the tide.",
-		ability("Low Tide", "conditional", 18, 24, "progress in shallows", true),
-		ability("Foam Step", "passive", 14, 10, "progress", true)),
-	anwe = profile(2, "Common", "Serpentine", "endurance", 28, 19, 12, 49,
-		"Keeps a pressed fern in her cap.",
-		ability("Bark Wrap", "conditional", 10, 10, "full efficiency time in tangled roots", true),
-		ability("Green Rest", "passive", 19, 8, "full efficiency time", true)),
-	dora = profile(3, "Epic", "Barite", "transport", 131, 99, 36, 130,
-		"Stacks lunch boxes by weight.",
-		ability("Tall Stack", "conditional", 13, 48, "capacity for boxed crystals", true),
-		ability("Level Load", "passive", 10, 21, "haul speed", true)),
-	tove = profile(2, "Rare", "Topaz", "transformation", 34, 25, 63, 32,
-		"Saves every offcut in a numbered jar.",
-		ability("Clean Break", "triggered", 16, 35, "dust conversion yield on second passes", true),
-		ability("Gold Sieve", "passive", 15, 17, "dust conversion yield", true)),
-	mica = profile(1, "Common", "Mica", "precision", 17, 18, 12, 9,
-		"Listens to the moss before she speaks.",
-		ability("Steady Hand", "triggered", 19, 15, "clean cuts on the first seam each day", true),
-		ability("Thin Sheet", "passive", 20, 8, "clean cut chance", true)),
-	tavi = profile(1, "Common", "Flint", "prospecting", 10, 10, 25, 8,
-		"Has a dry joke ready for every delay.",
-		ability("Flint Spark", "conditional", 11, 11, "rare finds on fresh faces", true),
-		ability("Ember Fleck", "passive", 11, 6, "rare find chance", true)),
-	hild = profile(1, "Common", "Cuprite", "excavation", 23, 12, 6, 9,
-		"Never lends out her lucky gloves.",
-		ability("Sure Grip", "conditional", 14, 12, "progress on slick rock", true),
-		ability("Palm Fit", "passive", 16, 7, "progress", true)),
-	mara = profile(1, "Uncommon", "Chrysocolla", "adaptation", 18, 22, 10, 16,
-		"Collects rain in chipped blue mugs.",
-		ability("Wet Stone", "conditional", 17, 23, "progress on dripping seams", true),
-		ability("Pool Rhythm", "passive", 7, 7, "progress", true)),
-	nan = profile(2, "Common", "Malachite", "transport", 38, 29, 10, 38,
-		"Mends torn straps with green thread.",
-		ability("Moss Pack", "conditional", 20, 15, "haul speed in low tunnels", true),
-		ability("Soft Sling", "passive", 12, 6, "haul speed", true)),
-	tobit = profile(2, "Uncommon", "Gypsum", "surveying", 26, 29, 50, 19,
-		"Sketches each bend as a little bird.",
-		ability("Watch", "conditional", 12, 19, "survey range at forks", false),
-		ability("Chalk Arrow", "passive", 17, 11, "survey range", false)),
-	elska = profile(3, "Common", "Black Spinel", "prospecting", 47, 55, 124, 37,
-		"Can pick out a familiar footfall in the dark.",
-		ability("Dark Eyes", "conditional", 15, 13, "rare finds after dusk", true),
-		ability("Black Gleam", "passive", 8, 5, "rare find chance", true)),
-	wren = profile(1, "Common", "Calcite", "support", 12, 15, 9, 16,
-		"Saves the last wick for a friend.",
-		ability("Small Light", "conditional", 18, 14, "crew progress near a lantern", true),
-		ability("Wick Trim", "passive", 13, 6, "crew progress", true)),
-	kit = profile(1, "Uncommon", "Carnelian", "exploration", 11, 21, 14, 13,
-		"Draws smiling faces on trail signs.",
-		ability("Cinder Trail", "conditional", 10, 18, "mapping speed on return trips", false),
-		ability("Coal Mark", "passive", 18, 11, "mapping speed", false)),
-	sook = profile(1, "Common", "Turquoise", "preservation", 10, 11, 16, 17,
-		"Wraps even the smallest chip with care.",
-		ability("Cool Cloth", "conditional", 13, 12, "intact yield from hot seams", true),
-		ability("Mist Wrap", "passive", 9, 5, "intact yield", true)),
-	bree = profile(2, "Rare", "Jade", "exploration", 31, 54, 34, 35,
-		"Always takes the path with more ferns.",
-		ability("Hedge Path", "conditional", 16, 35, "mapping speed in root tunnels", false),
-		ability("Fern Compass", "passive", 14, 16, "mapping speed", false)),
-	coby = profile(1, "Common", "Dolomite", "transport", 17, 15, 6, 18,
-		"Balances two bags by ear.",
-		ability("Even Load", "conditional", 19, 15, "haul speed with paired sacks", true),
-		ability("Side Buckle", "passive", 19, 8, "haul speed", true)),
-	lyn = profile(3, "Uncommon", "Fluorite", "preservation", 55, 58, 84, 92,
-		"Pockets smooth stones to share later.",
-		ability("Low Cradle", "conditional", 11, 18, "intact yield from low seams", true),
-		ability("Violet Pad", "passive", 10, 9, "intact yield", true)),
-	peg = profile(1, "Common", "Pyrite", "refinement", 12, 15, 16, 7,
-		"Sorts shiny flecks into constellations.",
-		ability("Bright Load", "conditional", 14, 12, "clean yield from mixed gravel", true),
-		ability("Brass Mesh", "passive", 15, 7, "clean yield", true)),
-	letty = profile(1, "Rare", "Fire Opal", "transformation", 17, 13, 32, 17,
-		"Bakes bread in the cooling kiln.",
-		ability("Hearth Bloom", "conditional", 17, 36, "dust conversion yield near heat", true),
-		ability("Kiln Sweep", "passive", 20, 20, "dust conversion yield", true)),
-	ria = profile(1, "Common", "Larimar", "adaptation", 14, 17, 8, 14,
-		"Skips puddles in perfect time.",
-		ability("Wave Step", "conditional", 20, 15, "progress on submerged seams", true),
-		ability("Ebb Beat", "passive", 11, 6, "progress", true)),
-	june = profile(1, "Uncommon", "Moss Agate", "excavation", 29, 13, 6, 12,
-		"Plants a seed at each old dig.",
-		ability("Root Cut", "conditional", 12, 19, "progress below moss", true),
-		ability("Green Notch", "passive", 16, 11, "progress", true)),
-	ede = profile(2, "Common", "Quartz", "precision", 35, 37, 29, 19,
-		"Carves tiny stars into scrap wood.",
-		ability("Thin Edge", "conditional", 15, 13, "clean cuts on small seams", true),
-		ability("Feather Tip", "passive", 7, 5, "clean cut chance", true)),
-
-	-- Pass 50: rows 44 to 50. Four stats sum inside the Config.Gemkin levelOneBudget of her tier and rarity;
-	-- each ability percent sits inside abilityPercent for her rarity, quality inside 1..20.
-	roselle = profile(1, "Uncommon", "Quartz", "prospecting", 16, 17, 21, 12,
-		"Keeps a rosehip in her pocket for luck.",
-		ability("Bead Light", "conditional", 13, 22, "rare finds on rose quartz faces", true),
-		ability("Rosehip Charm", "passive", 9, 9, "rare find chance", true)),
-	isolde = profile(2, "Rare", "Obsidian", "excavation", 54, 31, 22, 61,
-		"Pulls her gloves tighter before the first swing.",
-		ability("Obsidian Edge", "conditional", 17, 38, "progress on glass-hard seams", true),
-		ability("Ember Grip", "passive", 12, 11, "progress", true)),
-	nellmoon = profile(1, "Rare", "Moonstone", "surveying", 14, 21, 33, 11,
-		"Hangs her lantern where the dark is deepest.",
-		ability("Crescent Lantern", "conditional", 18, 39, "survey range in total dark", false),
-		ability("Moon Sheen", "passive", 15, 17, "survey range", false)),
-	sakura = profile(1, "Epic", "Rhodonite", "preservation", 21, 24, 18, 34,
-		"Wraps each find twice and labels the paper.",
-		ability("Petal Press", "conditional", 19, 56, "intact yield from brittle rose seams", true),
-		ability("Curator Wrap", "passive", 16, 27, "intact yield", true)),
-	oren = profile(2, "Legendary", "Amber", "prospecting", 71, 44, 63, 36,
-		"Knows every pocket of her coat by touch.",
-		ability("Resin Cast", "conditional", 18, 84, "rare finds inside fossil seams", true),
-		ability("Deep Pocket", "passive", 14, 33, "rare find chance", true)),
-	vireo = profile(2, "Mythical", "Serpentine", "endurance", 62, 74, 41, 82,
-		"Turns her bangle when she is thinking.",
-		ability("Serpent Scale", "conditional", 19, 111, "full efficiency time after a knockdown", true),
-		ability("Gold Vein", "passive", 17, 46, "full efficiency time", true)),
-	halo = profile(3, "Diamond", "Diamond", "precision", 198, 141, 122, 177,
-		"Sets her crown straight, then never moves again.",
-		ability("Diamond Set", "conditional", 20, 143, "clean cuts on faceted seams", true),
-		ability("White Measure", "passive", 18, 57, "clean cut chance", true)),
-	-- Pass 187: the six map girls. Four stats inside Config.Gemkin.levelOneBudget of her tier and grade;
-	-- each ability percent inside abilityPercent for her grade, quality inside 1..20.
-	tamwick = profile(2, "Rare", "Tallowstone", "preservation", 34, 30, 38, 54,
-		"Wipes the lamp glass before every shift.",
-		ability("Wax Seal", "conditional", 13, 26, "intact yield near lamp light", true),
-		ability("Tallow Bank", "passive", 9, 14, "intact yield", true)),
-
-	nessagill = profile(2, "Epic", "Sporestone", "refinement", 40, 36, 56, 46,
-		"Smells the ore before she cuts it.",
-		ability("Spore Bloom", "conditional", 15, 40, "rare finds in damp seams", true),
-		ability("Soft Spores", "passive", 10, 22, "rare find chance", true)),
-
-	orieltallow = profile(3, "Mythical", "Lumenite", "precision", 132, 118, 150, 140,
-		"Sets the lamp down before she speaks.",
-		ability("Lamp Cage", "conditional", 18, 86, "clean cuts on faceted seams", true),
-		ability("Steady Glass", "passive", 14, 38, "clean cut chance", true)),
-
-	astrapell = profile(2, "Rare", "Starstone", "precision", 46, 38, 42, 28,
-		"Marks the seam, then checks the mark.",
-		ability("Star Chalk", "conditional", 13, 30, "clean cuts on faceted seams", true),
-		ability("Pouch Measure", "passive", 8, 13, "rare find chance", true)),
-
-	vesperloam = profile(2, "Epic", "Nightclay", "exploration", 34, 64, 38, 40,
-		"Counts the planks she crosses.",
-		ability("Bridge Line", "conditional", 16, 44, "mapping speed on narrow ledges", false),
-		ability("Rope Coil", "passive", 11, 20, "mapping speed", false)),
-
-	cygnetrill = profile(3, "Legendary", "Meridianite", "surveying", 88, 70, 128, 86,
-		"Reads the far wall the way others read a page.",
-		ability("Sighting Brass", "conditional", 17, 62, "rare finds in unlit seams", true),
-		ability("Far Wall Eye", "passive", 14, 30, "survey range", true)),
-}
-
--- Pass 187: the map each girl is locked to. Every girl not listed here is BETA, so the BETA map, its
--- pools and its rows stay exactly as they were. The six listed here have no row in BETA.
-local MAP_OF = {
-	tamwick = "HollowLanterns",
-	nessagill = "HollowLanterns",
-	orieltallow = "HollowLanterns",
-	astrapell = "LostMeridian",
-	vesperloam = "LostMeridian",
-	cygnetrill = "LostMeridian",
-}
-
-Roster.mapOf = MAP_OF
-Roster.maps = { "BETA", "HollowLanterns", "LostMeridian" }
-
 Roster.all = {}
 Roster.byId = {}
 Roster.counts = { Prism = 0, Radiant = 0, Lustrous = 0, Polished = 0, Rough = 0 }
+Roster.familyCounts = {}
+for _, fam in ipairs(Roster.families) do
+	Roster.familyCounts[fam] = 0
+end
 
 for i, row in ipairs(ROWS) do
 	local g = {
@@ -571,15 +254,14 @@ for i, row in ipairs(ROWS) do
 	g.bondMax = Roster.tierMax[g.rarity] or 100
 	g.cutBond = Roster.tierBond[g.rarity].cut
 	g.fightBond = Roster.tierBond[g.rarity].fight
-	g.chibiSize = Roster.tierSize[g.rarity]
 	g.zoneName = Roster.zones[g.zone].name
 	g.line = g.ability
-	g.mining = miningById[g.id]
-	g.map = MAP_OF[g.id] or "BETA"
-
 	table.insert(Roster.all, g)
 	Roster.byId[g.id] = g
 	Roster.counts[g.rarity] += 1
+	if Roster.familyCounts[g.family] ~= nil then
+		Roster.familyCounts[g.family] += 1
+	end
 end
 
 -- where she stands, from her zone and her slot
@@ -624,125 +306,4 @@ function Roster.countOf(rarity)
 	return Roster.counts[rarity] or 0
 end
 
--- PASS 186: the channel and the condition of every ability, written out. GemkinMine reads this table and
--- never guesses a channel from English words again. channel: progress, luck or endurance.
-Roster.ABILITY_PLAN = {
-	["Air Trace"] = { channel = "progress", condition = "cracked" },
-	["Bark Wrap"] = { channel = "endurance", condition = "cracked" },
-	["Bead Light"] = { channel = "luck", condition = "cracked" },
-	["Black Gleam"] = { channel = "luck", condition = "cracked" },
-	["Blue Brace"] = { channel = "luck", condition = "cracked" },
-	["Brace"] = { channel = "luck", condition = "cracked" },
-	["Brass Mesh"] = { channel = "luck", condition = "cracked" },
-	["Breeze Mark"] = { channel = "progress", condition = "cracked" },
-	["Bright Load"] = { channel = "luck", condition = "cracked" },
-	["Broad Strap"] = { channel = "progress", condition = "cracked" },
-	["Chalk Arrow"] = { channel = "progress", condition = "cracked" },
-	["Cinder Trail"] = { channel = "progress", condition = "cracked" },
-	["Clean Break"] = { channel = "luck", condition = "cracked" },
-	["Cloud Line"] = { channel = "progress", condition = "cracked" },
-	["Coal Mark"] = { channel = "progress", condition = "cracked" },
-	["Cool Cloth"] = { channel = "luck", condition = "cracked" },
-	["Crescent Lantern"] = { channel = "progress", condition = "deep" },
-	["Curator Wrap"] = { channel = "luck", condition = "cracked" },
-	["Dark Eyes"] = { channel = "luck", condition = "deep" },
-	["Dawn Quill"] = { channel = "progress", condition = "cracked" },
-	["Deep Pocket"] = { channel = "luck", condition = "cracked" },
-	["Diamond Set"] = { channel = "luck", condition = "cracked" },
-	["Down Lining"] = { channel = "luck", condition = "cracked" },
-	["Ebb Beat"] = { channel = "progress", condition = "cracked" },
-	["Ember Fleck"] = { channel = "luck", condition = "cracked" },
-	["Ember Grip"] = { channel = "progress", condition = "cracked" },
-	["Even Load"] = { channel = "progress", condition = "cracked" },
-	["Feather Tip"] = { channel = "luck", condition = "cracked" },
-	["Fern Compass"] = { channel = "progress", condition = "cracked" },
-	["Fine Rinse"] = { channel = "luck", condition = "cracked" },
-	["Firm Set"] = { channel = "luck", condition = "cracked" },
-	["First Light"] = { channel = "progress", condition = "cracked" },
-	["Flint Spark"] = { channel = "luck", condition = "first" },
-	["Foam Step"] = { channel = "progress", condition = "cracked" },
-	["Full Sack"] = { channel = "progress", condition = "cracked" },
-	["Gold Sieve"] = { channel = "luck", condition = "cracked" },
-	["Gold Vein"] = { channel = "endurance", condition = "cracked" },
-	["Good Cheer"] = { channel = "progress", condition = "cracked" },
-	["Green Hand"] = { channel = "progress", condition = "cracked" },
-	["Green Notch"] = { channel = "progress", condition = "cracked" },
-	["Green Rest"] = { channel = "endurance", condition = "cracked" },
-	["Hearth Bloom"] = { channel = "luck", condition = "cracked" },
-	["Hedge Path"] = { channel = "progress", condition = "cracked" },
-	["Honey Glow"] = { channel = "luck", condition = "cracked" },
-	["Hot Chisel"] = { channel = "progress", condition = "cracked" },
-	["Iron Back"] = { channel = "progress", condition = "cracked" },
-	["Kiln Song"] = { channel = "progress", condition = "cracked" },
-	["Kiln Sweep"] = { channel = "luck", condition = "cracked" },
-	["Lamp Hand"] = { channel = "luck", condition = "cracked" },
-	["Leaf Wedge"] = { channel = "progress", condition = "cracked" },
-	["Level Load"] = { channel = "progress", condition = "cracked" },
-	["Light Step"] = { channel = "progress", condition = "cracked" },
-	["Long Sight"] = { channel = "progress", condition = "cracked" },
-	["Low Cradle"] = { channel = "luck", condition = "cracked" },
-	["Low Tide"] = { channel = "progress", condition = "cracked" },
-	["Mist Wrap"] = { channel = "luck", condition = "cracked" },
-	["Moon Sheen"] = { channel = "progress", condition = "cracked" },
-	["Moss Pack"] = { channel = "progress", condition = "cracked" },
-	["Nightglass"] = { channel = "luck", condition = "deep" },
-	["Obsidian Edge"] = { channel = "progress", condition = "cracked" },
-	["Palm Fit"] = { channel = "progress", condition = "cracked" },
-	["Petal Press"] = { channel = "luck", condition = "cracked" },
-	["Pool Rhythm"] = { channel = "progress", condition = "cracked" },
-	["Quick Ear"] = { channel = "progress", condition = "cracked" },
-	["Quiet Cut"] = { channel = "luck", condition = "cracked" },
-	["Red Heel"] = { channel = "progress", condition = "cracked" },
-	["Resin Cast"] = { channel = "luck", condition = "cracked" },
-	["Ripple Map"] = { channel = "progress", condition = "cracked" },
-	["Root Cut"] = { channel = "progress", condition = "cracked" },
-	["Root Tonic"] = { channel = "endurance", condition = "cracked" },
-	["Rosehip Charm"] = { channel = "luck", condition = "cracked" },
-	["Salt Cloth"] = { channel = "luck", condition = "cracked" },
-	["Sap Reserve"] = { channel = "endurance", condition = "cracked" },
-	["Serpent Scale"] = { channel = "endurance", condition = "cracked" },
-	["Shade Guard"] = { channel = "endurance", condition = "deep" },
-	["Side Buckle"] = { channel = "progress", condition = "cracked" },
-	["Silk Edge"] = { channel = "luck", condition = "cracked" },
-	["Sling Knot"] = { channel = "progress", condition = "cracked" },
-	["Small Light"] = { channel = "progress", condition = "cracked" },
-	["Soft Fall"] = { channel = "luck", condition = "cracked" },
-	["Soft Sling"] = { channel = "progress", condition = "cracked" },
-	["Spark Chorus"] = { channel = "progress", condition = "cracked" },
-	["Steady Hand"] = { channel = "luck", condition = "first" },
-	["Sure Blow"] = { channel = "progress", condition = "cracked" },
-	["Sure Grip"] = { channel = "progress", condition = "cracked" },
-	["Tall Stack"] = { channel = "progress", condition = "cracked" },
-	["Tea Round"] = { channel = "progress", condition = "cracked" },
-	["Thin Edge"] = { channel = "luck", condition = "cracked" },
-	["Thin Sheet"] = { channel = "luck", condition = "cracked" },
-	["Tide Wall"] = { channel = "luck", condition = "cracked" },
-	["Velvet Rest"] = { channel = "endurance", condition = "cracked" },
-	["Violet Lens"] = { channel = "progress", condition = "cracked" },
-	["Violet Pad"] = { channel = "luck", condition = "cracked" },
-	["Warm Cup"] = { channel = "endurance", condition = "cracked" },
-	["Watch"] = { channel = "progress", condition = "cracked" },
-	["Wave Step"] = { channel = "progress", condition = "cracked" },
-	["Wet Stone"] = { channel = "progress", condition = "cracked" },
-	["White Measure"] = { channel = "luck", condition = "cracked" },
-	["Wick Trim"] = { channel = "progress", condition = "cracked" },
-	
-	-- Pass 187: the six map girls
-	["Wax Seal"] = { channel = "endurance", condition = "cracked" },
-	["Tallow Bank"] = { channel = "endurance", condition = "cracked" },
-	["Spore Bloom"] = { channel = "luck", condition = "cracked" },
-	["Soft Spores"] = { channel = "luck", condition = "cracked" },
-	["Lamp Cage"] = { channel = "progress", condition = "cracked" },
-	["Steady Glass"] = { channel = "progress", condition = "cracked" },
-	["Star Chalk"] = { channel = "progress", condition = "cracked" },
-	["Pouch Measure"] = { channel = "luck", condition = "cracked" },
-	["Bridge Line"] = { channel = "progress", condition = "cracked" },
-	["Rope Coil"] = { channel = "progress", condition = "cracked" },
-	["Sighting Brass"] = { channel = "luck", condition = "deep" },
-	["Far Wall Eye"] = { channel = "luck", condition = "cracked" },
-
-["Wind Read"] = { channel = "progress", condition = "cracked" },
-}
-
 return Roster
-

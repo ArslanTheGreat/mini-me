@@ -113,8 +113,9 @@ local function saved(player)
 	local keptParty = {}
 	for _, k in ipairs(orderedListIds(rawParty)) do
 		local id = rawParty[k]
-		if type(id) == "string" and Roster.byId[id] then
-			c.met[id] = true
+		-- Pass 58: a saved party may name a card not owned yet. Keep it only when the save proves
+		-- she is met; never grant ownership from the party list itself.
+		if type(id) == "string" and Roster.byId[id] and c.met[id] == true then
 			table.insert(keptParty, id)
 		end
 	end

@@ -11,7 +11,8 @@ class T(unittest.TestCase):
         src = read(SERVER)
         mirror(self, SERVER, MAP_SERVER)
         saved = saved_src(src)
-        for token in (STRICT_SAVED, "local keptParty = {}", "if type(id) == \"string\" and Roster.byId[id] then", "c.met[id] = true", "c.party = cleanPartyList(keptParty, c.met)"):
+        # Pass 58: a saved party keeps only met ids and no longer grants ownership from the party list.
+        for token in (STRICT_SAVED, "local keptParty = {}", "if type(id) == \"string\" and Roster.byId[id] and c.met[id] == true then", "c.party = cleanPartyList(keptParty, c.met)"):
             self.assertIn(token, saved, token)
         self.assertIn(STRICT_PARTY, src)
         rows = roster_rows()

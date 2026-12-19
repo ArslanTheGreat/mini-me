@@ -53,6 +53,9 @@ local refreshAllNow
 local drawPageNow
 local detail
 local openDetail
+local scrollTopForFilter
+local clampCollectionScroll
+local pendingPageRefresh = false
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "GirlCards"
@@ -723,6 +726,7 @@ local function makeTier(name, label)
 	mark.Parent = tierButton
 	tierButton.Activated:Connect(function()
 		tierFilter = name
+		scrollTopForFilter()
 		for fname, fb in pairs(tierButtons) do
 			local stroke = fb:FindFirstChildOfClass("UIStroke")
 			if stroke then
@@ -776,6 +780,10 @@ local function makeFilter(name, label)
 				familyTotal += 1
 			end
 		end
+		local knownFamilyTotal = type(Roster.familyCounts) == "table" and Roster.familyCounts[name] or nil
+		if type(knownFamilyTotal) == "number" and knownFamilyTotal == knownFamilyTotal and knownFamilyTotal >= 0 then
+			familyTotal = knownFamilyTotal
+		end
 		label = string.format("%s %d", label, familyTotal)
 	end
 	local b = Instance.new("TextButton")
@@ -814,6 +822,7 @@ local function makeFilter(name, label)
 	mark.Parent = b
 	b.Activated:Connect(function()
 		familyFilter = name
+		scrollTopForFilter()
 		for fname, fb in pairs(filterButtons) do
 			local stroke = fb:FindFirstChildOfClass("UIStroke")
 			if stroke then
@@ -871,6 +880,25 @@ local scrollList = Instance.new("UIListLayout")
 scrollList.Padding = UDim.new(0, 12)
 scrollList.SortOrder = Enum.SortOrder.LayoutOrder
 scrollList.Parent = scroll
+
+-- Pass 58: filter chips jump back to the top and every redraw clamps the scroll to the new content.
+scrollTopForFilter = function()
+	if scroll then
+		scroll.CanvasPosition = Vector2.zero
+	end
+end
+clampCollectionScroll = function()
+	if not scroll then
+		return
+	end
+	local canvasH = (scroll.CanvasSize and scroll.CanvasSize.Y and scroll.CanvasSize.Y.Offset) or 0
+	local viewH = (scroll.AbsoluteSize and scroll.AbsoluteSize.Y) or 0
+	local cur = scroll.CanvasPosition.Y
+	if cur ~= cur or cur == math.huge or cur == -math.huge then
+		cur = 0
+	end
+	scroll.CanvasPosition = Vector2.new(0, CardArt.scrollClamp(cur, canvasH, viewH))
+end
 
 local function layoutFilters()
 	local camera = workspace.CurrentCamera
@@ -1833,6 +1861,39 @@ function drawPageNow()
 			byId[id] = nil
 		end
 	end
+	-- Pass 58: the page is the canonical 43-girl roster with state overlaid by id. Unknown,
+	-- duplicate or malformed state rows cannot add, drop or reorder a card, and the count is 43.
+	local canonical = {}
+	for _, row in ipairs(Roster.all) do
+		local g = byId[row.id]
+		local merged = table.clone(row)
+		if type(g) == "table" then
+			merged = table.clone(g)
+			merged.id = row.id
+			merged.name = row.name
+			merged.family = row.family
+			merged.rarity = row.rarity
+			merged.role = row.role
+			merged.ability = row.ability
+			merged.zoneName = row.zoneName
+			merged.rank = row.rank
+			merged.level = row.level
+			merged.line = row.line
+			merged.bondMax = row.bondMax or merged.bondMax
+			merged.met = g.met == true
+			merged.bond = tonumber(g.bond) or 0
+			merged.revealed = g.revealed == true
+			merged.seat = tonumber(g.seat) or 0
+		else
+			merged.met = false
+			merged.bond = 0
+			merged.revealed = false
+			merged.seat = 0
+		end
+		merged.mode = "card"
+		table.insert(canonical, merged)
+	end
+	girls = canonical
 	local metCount, total = 0, 0
 	for _, g in ipairs(girls) do
 		if g.met then
@@ -1854,6 +1915,8 @@ function drawPageNow()
 	end
 	countLabel.Text = CardArt.binderSummary(visibleMet, visibleTotal)
 	countLabel:SetAttribute("Complete", total > 0 and metCount == total and visibleTotal > 0 and visibleMet == visibleTotal)
+	countLabel:SetAttribute("RosterTotal", #Roster.all)
+	countLabel:SetAttribute("FoundCount", metCount)
 
 	local order = 0
 	for _, tier in ipairs(Roster.tiers) do
@@ -2348,6 +2411,7 @@ function drawPageNow()
 			end
 		end
 	end
+	clampCollectionScroll()
 end
 
 -- ---------------------------------------------------------------- the reveal cinematic
@@ -3027,9 +3091,15 @@ end
 placeRevealChip()
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeRevealChip)
 
+local PENDING_TTL = 8
 local pendingGirl = nil
 local pendingAfter = {}
+local pendingSince = nil
 local playReveal -- defined below, after the reveal UI
+
+local function pendingExpired()
+	return pendingGirl ~= nil and pendingSince ~= nil and os.clock() - pendingSince > PENDING_TTL
+end
 
 local function syncRevealChip()
 	revealChip.Visible = pendingGirl ~= nil and not cinema.Visible and not (page and page.Visible)
@@ -3043,8 +3113,13 @@ local function announceCard(girlId)
 	if type(girlId) == "number" and (girlId ~= girlId or girlId == math.huge or girlId == -math.huge) then
 		return
 	end
+	if pendingExpired() then
+		pendingGirl = nil
+		pendingSince = nil
+	end
 	if pendingGirl == nil or pendingGirl == girlId then
 		pendingGirl = girlId
+		pendingSince = os.clock()
 	end
 	if pendingGirl ~= girlId then
 		if not table.find(pendingAfter, girlId) then
@@ -3122,6 +3197,10 @@ local function endReveal()
 	syncLayer()
 	revealChip.Visible = pendingGirl ~= nil
 	syncRevealChip()
+	if pendingPageRefresh then
+		pendingPageRefresh = false
+		refreshAllNow()
+	end
 end
 
 playReveal = function(girlId)
@@ -3231,6 +3310,14 @@ revealChip.Activated:Connect(function()
 			pendingGirl = id
 		end
 	end
+	if started == true then
+		pendingSince = nil
+	end
+	if pendingGirl ~= nil and pendingExpired() then
+		print("[Cards] pending reveal timed out without girl data, skipped")
+		pendingGirl = nil
+		pendingSince = nil
+	end
 	if pendingGirl == nil and #pendingAfter > 0 then
 		local nextId = table.remove(pendingAfter, 1)
 		announceCard(nextId)
@@ -3248,6 +3335,11 @@ end)
 
 -- ---------------------------------------------------------------- wiring
 function refreshAllNow()
+	if cinema and cinema.Visible then
+		pendingPageRefresh = true
+		return
+	end
+	pendingPageRefresh = false
 	local ok, fresh = pcall(function()
 		local fresh = StateFn:InvokeServer()
 		if type(fresh) == "table" then
