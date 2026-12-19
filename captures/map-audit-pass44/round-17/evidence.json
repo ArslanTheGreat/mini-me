@@ -1,0 +1,25 @@
+{
+  "round": 17,
+  "pass": 44,
+  "label": "map pass 44",
+  "module": "RusticLook",
+  "function": "town shrine cloth",
+  "fault": "The shrine cloth at z 0.1 floated 0.28 studs in front of the shrine back front face at z -0.25.",
+  "fix": "Move the cloth to z -0.18 so its back face at -0.25 touches the shrine back.",
+  "guard": "Shrine cloth\", cf * CFrame.new(0, 2.5, -0.18)",
+  "test": "scripts.test.test_map_pass44_round17",
+  "test_file": "scripts/test/test_map_pass44_round17.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 44 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "7f5b6634b",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass44/round-17/report.md"
+}

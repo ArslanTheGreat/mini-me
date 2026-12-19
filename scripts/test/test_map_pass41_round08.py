@@ -12,8 +12,8 @@ class MapPass41Round8(unittest.TestCase):
     def test_fix(self):
         for p in (B, M):
             s = p.read_text(encoding="utf-8")
-            self.assertIn('for _, side in ipairs({ -1, 1 }) do\n\t\tpart("Cart wheel", cf * CFrame.new(1.9, 1.1, side * 1.7)', s, str(p))
-            self.assertIn('for _, side in ipairs({ -1, 1 }) do\n\t\tpart("Cart wheel broken", cf * CFrame.new(-2.0, 0.7, side * 2.0)', s, str(p))
+            self.assertIn('for _, side in ipairs({ -1, 1 }) do\n\t\tpart("Cart wheel", cf * CFrame.new(1.9, 1.1, side * 1.67)', s, str(p))
+            self.assertIn('for _, side in ipairs({ -1, 1 }) do\n\t\tpart("Cart wheel broken", cf * CFrame.new(-2.0, 1.2, side * 2.0)', s, str(p))
             self.assertNotIn("cf * CFrame.new(1.9, 1.1, 1.7)", s, str(p))
             self.assertNotIn("cf * CFrame.new(-2.0, 0.7, 2.0)", s, str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"), "BETA/map copies differ")

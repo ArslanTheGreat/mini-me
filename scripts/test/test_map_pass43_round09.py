@@ -13,7 +13,7 @@ class MapPass43Round09(unittest.TestCase):
         for p in (B, M):
             s = p.read_text(encoding="utf-8")
             self.assertNotIn('local hook = part(model, "Hoist hook", Vector3.new(0.7, 0.7, 0.7), hoistAt + Vector3.new(6.2, 7.5, 0),\n\t\tColor3.fromRGB(212, 186, 120), Enum.Material.Metal)\n\tlocal rope = part(model, "Hoist rope", Vector3.new(0.12, 2.6, 0.12), armBase * CFrame.new(3.6, -0.6, 0),\n\t\tColor3.fromRGB(60, 52, 44), Enum.Material.SmoothPlastic)', s, str(p))
-            self.assertIn('local hook = part(model, "Hoist hook", Vector3.new(0.7, 0.7, 0.7), hoistAt + Vector3.new(6.2, 6.9, 0),\n\t\tColor3.fromRGB(212, 186, 120), Enum.Material.Metal)\n\tlocal rope = part(model, "Hoist rope", Vector3.new(0.12, 0.66, 0.12), hoistAt + Vector3.new(6.2, 7.57, 0),\n\t\tColor3.fromRGB(60, 52, 44), Enum.Material.SmoothPlastic)', s, str(p))
+            self.assertIn('local hook = part(model, "Hoist hook", Vector3.new(0.7, 0.7, 0.7), hoistAt + Vector3.new(6.2, 6.9, 0),\n\t\tColor3.fromRGB(212, 186, 120), Enum.Material.Metal)\n\tlocal rope = part(model, "Hoist rope", Vector3.new(0.12, 0.78, 0.12), hoistAt + Vector3.new(6.2, 7.64, 0),\n\t\tColor3.fromRGB(60, 52, 44), Enum.Material.SmoothPlastic)', s, str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"), "BETA/map copies differ")
 
 

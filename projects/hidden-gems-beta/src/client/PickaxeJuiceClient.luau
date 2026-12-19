@@ -965,6 +965,8 @@ local function clearLook()
 	state.lastHitClock = nil
 	state.nextSlash = 0
 	state.swingSlashDone = false
+	-- Pickaxe feel pass 78: a look reset also forgets the last swing frame so the next swing starts clean.
+	state.lastSwingFrame = nil
 	state.lastComboPhase = nil
 	table.clear(seamHits)
 	table.clear(impactTimes)
@@ -1120,6 +1122,14 @@ local function slash(at: Vector3, colour: Color3)
 		end)
 	end
 	table.clear(slot.tweens)
+	-- Pickaxe feel pass 77: a slot reused under overlap hides its old arcs at once so no stale gray segment ghosts through the new swing.
+	if type(slot.parts) == "table" then
+		for _, oldArc in ipairs(slot.parts) do
+			if oldArc and oldArc.Parent then
+				oldArc.Transparency = 1
+			end
+		end
+	end
 	-- Pass 19 round 13: corrupted slash shape config must fall back before CFrame and Size math.
 	local function cfgNum(value, fallback)
 		-- Pass 36 round 01: a non-number, non-string slash config value must not be passed to tonumber.
@@ -1158,7 +1168,19 @@ local function slash(at: Vector3, colour: Color3)
 		end
 	end
 	local center = at - look * 0.45 + Vector3.new(0, 0.2, 0)
+	-- Pickaxe feel pass 77: an arc row that does not match the swing row (down, left, right) must not mirror or swap the slash.
+	local swingKey = if type(swing) == "table" then swing.key else nil
+	local arcKey = if type(arc) == "table" then arc.key else nil
+	if type(swingKey) == "string" and type(arcKey) == "string" and swingKey ~= arcKey then
+		arc = nil
+	end
 	local arcSide = finiteNumber(arc and arc.side, 0)
+	-- Pickaxe feel pass 77: the arc side must follow the sweep sign, so a left swing never draws its arc on the right and a right swing never on the left.
+	if sweep < 0 and arcSide > 0 then
+		arcSide = -arcSide
+	elseif sweep > 0 and arcSide < 0 then
+		arcSide = -arcSide
+	end
 	local arcLift = finiteNumber(arc and arc.lift, 0)
 	local arcTilt = finiteNumber(arc and arc.tilt, 0)
 	local arcSpan = math.clamp(finiteNumber(arc and arc.span, 1), 0.7, 1.3)
@@ -1217,6 +1239,12 @@ local function slash(at: Vector3, colour: Color3)
 	local cleanupPad = math.clamp(finiteNumber(CONFIG.slashCleanupPad, 0.05), 0, 0.12)
 	tiltDeg = tiltDeg + feel.extraTilt
 	tiltDeg = tiltDeg + arcTilt
+	-- Pickaxe feel pass 77: the arc tilt must follow the sweep sign too, so the diagonal never leans against the arm swing.
+	if swingKey == "left" and tiltDeg > 0 and sweep < 0 then
+		tiltDeg = -tiltDeg
+	elseif swingKey == "right" and tiltDeg < 0 and sweep > 0 then
+		tiltDeg = -tiltDeg
+	end
 	tiltDeg = tiltDeg * Juice.hitStreakTilt(state.hitHeat)
 	-- Pickaxe feel pass 57 round 07: each slash tilts a few degrees from the clock so repeats do not look stamped.
 	local tiltJitter = math.clamp(finiteNumber(CONFIG.slashTiltJitter, 5), 0, 15)
@@ -1361,6 +1389,14 @@ local function slash(at: Vector3, colour: Color3)
 			local breakCrest = math.clamp(finiteNumber(CONFIG.slashBreakCrest, 0.04), 0, 0.15)
 			arc.CFrame = arc.CFrame + Vector3.new(0, bendBand * breakCrest, 0)
 		end
+		-- Pickaxe feel pass 77: keep the lead and tail segments inside the pick head to hip band around the arc centre.
+		local arcSpanY = math.max(0.2, radius * 1.05)
+		local arcRelY = (arc.CFrame.Position - center).Y
+		if arcRelY > arcSpanY then
+			arc.CFrame = arc.CFrame + Vector3.new(0, arcSpanY - arcRelY, 0)
+		elseif arcRelY < -arcSpanY then
+			arc.CFrame = arc.CFrame + Vector3.new(0, -arcSpanY - arcRelY, 0)
+		end
 		arc.Color = safeColour
 		local segmentMix = 0.45 + 0.55 * math.abs(t - 0.5) * 2
 		arc.Color = safeColour:Lerp(hotColour, math.clamp(hotMix * segmentMix, 0, 0.95))
@@ -1478,13 +1514,23 @@ local function slash(at: Vector3, colour: Color3)
 			if slot.token ~= token then
 				return
 			end
+			-- Pickaxe feel pass 77: a destroyed arc must not take a fade tween.
+			if typeof(arc) ~= "Instance" or not arc.Parent then
+				return
+			end
 			local baseSize = Vector3.new(length, thin, slashDepth)
 			local tween = TweenService:Create(arc, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 				Transparency = 1,
 				Size = baseSize,
 			})
 			table.insert(slot.tweens, tween)
-			tween:Play()
+			-- Pickaxe feel pass 77: if the fade cannot play, hide the arc at once so no gray ghost stays behind.
+			local okPlay = pcall(function()
+				tween:Play()
+			end)
+			if not okPlay then
+				arc.Transparency = 1
+			end
 		end
 		if delay > 0 then
 			task.delay(delay, startFade)
@@ -1722,6 +1768,11 @@ local function impactFrameFlash()
 	local frameHold = math.clamp(finiteNumber(swing and swing.frameHold, 1), 0.75, 1.35)
 	seconds = seconds * frameHold
 	seconds = seconds * Juice.hitStreakHold(state.hitHeat)
+	-- Pickaxe feel pass 77: a breaking blow holds the screen flash a little longer so the break cue still reads stronger than a plain hit.
+	if state.impactBreaking == true then
+		local breakFrameHold = math.clamp(finiteNumber(CONFIG.breakImpactFrameHold, 1.15), 1, 1.4)
+		seconds = seconds * breakFrameHold
+	end
 	local hot = Juice.hitHot(stage)
 	local scale = math.clamp(finiteNumber(feel and feel.impactScale, 1), 0.75, 1.6)
 	local streak = math.clamp(finiteNumber(state.hitHeat, 0), 0, 0.24)
@@ -1770,6 +1821,11 @@ local function impactFrameFlash()
 		barHeight = barHeight * (1 + impactBarPop)
 		local barSeconds = Juice.linger("impactBarSeconds", 0.14) * frameHold
 		barSeconds = barSeconds * Juice.hitStreakBarHold(state.hitHeat)
+		-- Pickaxe feel pass 77: an ore hit holds the white bar a little longer than a seam hit; cleanup uses the same barSeconds plus pad so the fade is never clipped.
+		if state.impactOreHit == true then
+			local oreBarHold = math.clamp(finiteNumber(CONFIG.oreImpactBarHold, 1.12), 1, 1.4)
+			barSeconds = barSeconds * oreBarHold
+		end
 		barCleanupSeconds = barSeconds
 		impactBar.Position = UDim2.fromScale(0.5, 0.5)
 		impactBar.Size = UDim2.new(barWidth * scale, 0, barHeight, 0)
@@ -3779,6 +3835,8 @@ local function onImpact(at, _tier, hitColour, breaking)
 	end
 	if state.tool.Parent ~= character then
 		state.tool = nil
+		-- Pickaxe feel pass 78: a tool that left the character clears the hit look at once, not only when ChildRemoved runs.
+		clearLook()
 		return
 	end
 	local now = os.clock()
@@ -3828,12 +3886,18 @@ local function onImpact(at, _tier, hitColour, breaking)
 		runFx("break dust", breakDust, at, colour)
 		runFx("break shade", breakShade, at)
 	end
+	-- Pickaxe feel pass 78: keep the break flag line after the ring (pass 57/62/63 pins), then raise it again for the slash and the hit frame so the break slash cues and break frame hold actually run.
+	local breakingHit = breaking == true
 	state.impactBreaking = false
 	if not state.swingSlashDone then
+		state.impactBreaking = breakingHit
 		runFx("slash", slash, at, colour)
+		state.impactBreaking = false
 	end
 	runFx("sparks", sparks, at, colour)
+	state.impactBreaking = breakingHit
 	runFx("impact frame", impactFrameFlash)
+	state.impactBreaking = false
 	local chipsOk, chipsErr = pcall(chips, at, colour)
 	if not chipsOk then
 		print("[Juice] chips failed: " .. tostring(chipsErr))
@@ -3900,7 +3964,11 @@ local function releaseTool()
 	end
 	state.nextSlash = 0
 	state.swingSlashDone = false
+	state.lastSwingFrame = nil
 	state.lastComboPhase = nil
+	-- Pickaxe feel pass 78: putting the tool away also clears the break flag and break-hit flag so no stale break cue survives.
+	state.impactBreaking = false
+	state.impactBreakHit = false
 	table.clear(impactTimes)
 	state.hitHeat = 0
 	state.hitStreak = 0
@@ -3964,6 +4032,27 @@ local function watchCharacter(character)
 			releaseTool()
 			print("[Juice] pickaxe put away: hit juice cleared")
 		end
+	end))
+	keep(character.AncestryChanged:Connect(function()
+		-- Pickaxe feel pass 78: a character removed from the game clears hit juice at once, without waiting for the next CharacterAdded.
+		if not character:IsDescendantOf(game) then
+			releaseTool()
+			state.character = nil
+			clearLook()
+			disconnectAll()
+		end
+	end))
+	keep(character:GetAttributeChangedSignal("HG_SwingFrameNow"):Connect(function()
+		local frame = character:GetAttribute("HG_SwingFrameNow")
+		if type(frame) ~= "number" or frame ~= frame or frame < 0 or math.abs(frame) == math.huge then
+			return
+		end
+		-- Pickaxe feel pass 78: a new swing frame (0 or lower than the last) allows a fresh swing-start slash on rapid clicks.
+		local last = state.lastSwingFrame
+		if frame == 0 or (type(last) == "number" and frame < last) then
+			state.swingSlashDone = false
+		end
+		state.lastSwingFrame = frame
 	end))
 	keep(character:GetAttributeChangedSignal("HG_ComboPhase"):Connect(function()
 		local phase = character:GetAttribute("HG_ComboPhase")
@@ -4064,6 +4153,10 @@ end)
 -- the two remote connections are the player's, not the character's: they close when the player leaves
 Players.PlayerRemoving:Connect(function(leaving)
 	if leaving == player then
+		-- Pickaxe feel pass 78: a leaving player also releases the tool and clears the hit look.
+		releaseTool()
+		state.character = nil
+		clearLook()
 		close(state.remoteConnections)
 	end
 end)
@@ -4093,5 +4186,7 @@ print("[Juice] feel pass 71 ready: spark reach, white, hot and life are capped, 
 
 print("[Juice] feel pass 72 ready: vertical white slash, crisp impact pop, white flash and short hit-stop hold")
 print("[Juice] feel pass 73 ready: right-side lifted vertical white slash with pure white ends; stronger star punch, impact frame, hit bar and 0.015 s extra hold")
+print("[Juice] feel pass 77 ready: swing and arc keys must match, sweep sign sets side and tilt, arc lead and tail stay in the head band, fade guards and old arc hide stop ghosts, break frame hold and ore bar hold are longer")
+print("[Juice] feel pass 78 ready: break flag reaches slash and hit frame, new swing frame resets swing-start slash, ancestry and player leaving clean hit juice, tool left character clears look, release clears break flags")
 
 return "PickaxeJuiceClient ready"

@@ -1,0 +1,25 @@
+{
+  "round": 8,
+  "pass": 44,
+  "label": "map pass 44",
+  "module": "RusticLook",
+  "function": "landing stair direction",
+  "fault": "The landing stair started at z 953 and ran +2.1 with +1.05 rise, so it rose away from the landing toward the street, opposite the down ramp.",
+  "fix": "Start the landing stair at the street end z 971.8 with 9 steps and run -2.1 so it rises from the street to the landing edge near z 953.",
+  "guard": "stair(CFrame.new(3760, streetY, 971.8), 9, stairRise, -2.1, folder(\"Stairs\", root))",
+  "test": "scripts.test.test_map_pass44_round08",
+  "test_file": "scripts/test/test_map_pass44_round08.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 44 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "7f5b6634b",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass44/round-08/report.md"
+}

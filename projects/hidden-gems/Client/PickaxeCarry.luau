@@ -85,6 +85,10 @@ PickaxeCarry.CARRY_C1_X = 1.265
 -- Pickaxe feel pass 76: guard the pass 75 blend code at its extremes and hand swing weight back smoothly when a swing is cancelled.
 PickaxeCarry.FEEL_PASS_76 = 76
 PickaxeCarry.SHOULDER_WAKE_SECONDS = 0.12
+-- Pickaxe feel pass 77: clear all carry attributes on detach, seed air on mid-jump attach, re-attach on spawn, and keep arc carry cancels clean.
+PickaxeCarry.FEEL_PASS_77 = 77
+-- Pickaxe feel pass 78: teleport and seat do not read as jump or land, a disabled tool detaches clean, restore clears cancel state, and reset clears Backpack tools.
+PickaxeCarry.FEEL_PASS_78 = 78
 PickaxeCarry.CARRY_BODY_SIDE_MIN = -0.06
 PickaxeCarry.CARRY_GAIT_SIDE_CAP = 0.10
 PickaxeCarry.CARRY_CAMERA_BACK_MAX = 0.08
@@ -300,6 +304,10 @@ local function clearAttributes(character, tool)
 			character:SetAttribute("HG_PickCarryTurnStart", nil)
 			character:SetAttribute("HG_PickCarryWalkStop", nil)
 			character:SetAttribute("HG_PickCarryRunStop", nil)
+			-- Pickaxe feel pass 77: the pass 74/75 carry flags must not stay stale after unequip or respawn.
+			character:SetAttribute("HG_PickCarryBlend", nil)
+			character:SetAttribute("HG_PickCarryHeadUp", nil)
+			character:SetAttribute("HG_PickCarryIdleRest", nil)
 
 		end)
 	end
@@ -319,7 +327,11 @@ function PickaxeCarry.isSwinging(character): boolean
 		return false
 	end
 	if character:GetAttribute("HG_SwingDone") == true then
-		return false
+		-- Pickaxe feel pass 77: a rapid click sets a fresh swing frame after the last finished swing; an active frame wins over a stale done flag.
+		local frameNow = character:GetAttribute("HG_SwingFrameNow")
+		if not (type(frameNow) == "number" and frameNow == frameNow and frameNow >= 0 and frameNow ~= math.huge and frameNow ~= -math.huge) then
+			return false
+		end
 	end
 	-- Pass 51 round 06: a non-string SWING_FRAME_ATTR must not reach GetAttribute.
 	if type(PickaxeCarry.SWING_FRAME_ATTR) ~= "string" then
@@ -407,6 +419,12 @@ local state = nil
 local carryC1 = nil
 
 local function restore(st)
+	-- Pickaxe feel pass 78: any restore (detach, reset, bad joint) also clears the cancel fields.
+	if st then
+		st.wasSwinging = false
+		st.shoulderWake = 0
+		st.returnHold = 0
+	end
 	if st and st.joint and st.restC0 then
 		pcall(function()
 			st.joint.C0 = st.restC0
@@ -845,6 +863,14 @@ local function motionNow(st, step)
 			st.lastTorsoLook = nil
 			st.turnLead = 0
 			st.runSettle = 0
+			-- Pickaxe feel pass 78: a teleport is not a jump or a landing; clear air, fall, land and wake so no slam bursts on arrival.
+			st.fallSpeed = 0
+			st.air = 0
+			st.wasAir = false
+			st.land = 0
+			st.landHold = 0
+			st.landBoost = 1
+			st.shoulderWake = 0
 		end
 		if isFiniteNumber(jumpDist) and jumpDist <= teleportDist then
 		local planar = math.sqrt(dx * dx + dz * dz) / stepClamped
@@ -896,6 +922,7 @@ local function motionNow(st, step)
 	end
 	local hum = st.character:FindFirstChildOfClass("Humanoid")
 	local airborne = false
+	local seated = false
 	if hum then
 		local okState, rawState = pcall(function()
 			return tostring(hum:GetState())
@@ -904,10 +931,19 @@ local function motionNow(st, step)
 			if string.find(rawState, "Jumping", 1, true) or string.find(rawState, "Freefall", 1, true) then
 				airborne = true
 			end
+			if string.find(rawState, "Seated", 1, true) then
+				seated = true
+			end
 		end
 	end
 	if isFiniteNumber(rise) and rise > 8 then
 		airborne = true
+	end
+	-- Pickaxe feel pass 78: sitting down mid-air is not a landing; clear the air and fall read.
+	if seated then
+		airborne = false
+		st.wasAir = false
+		st.fallSpeed = 0
 	end
 	if airborne and isFiniteNumber(rise) and rise < 0 then
 		local fall = -rise
@@ -2932,6 +2968,15 @@ function PickaxeCarry.step(dt)
 		state = nil
 		return
 	end
+	-- Pickaxe feel pass 78: a disabled tool (activation timing) must detach the carry clean and clear the stray grip.
+	if tool.Enabled == false then
+		dropStrayRightGrip(st.arm, st.handle, st.tool)
+		restore(st)
+		clearAttributes(character, tool)
+		dropDiedConn(st)
+		state = nil
+		return
+	end
 	local joint = resolve(st)
 	if not joint then
 		restore(st)
@@ -3092,6 +3137,7 @@ function PickaxeCarry.step(dt)
 		-- Pickaxe feel pass 76: a cancelled swing (release click, stun, tool removed) hands weight straight back to the carry.
 		st.wasSwinging = false
 		st.weight = math.clamp(st.weight, 0, 1)
+		st.returnHold = 0
 	end
 	if not isFiniteNumber(st.weight) then
 		st.weight = 0
@@ -3405,7 +3451,21 @@ function PickaxeCarry.attach(tool, character)
 		lastWalkTarget = nil,
 		lastRunTarget = nil,
 		returnHold = 0,
+		wasSwinging = false,
+		shoulderWake = 0,
 	}
+	-- Pickaxe feel pass 77: a tool added mid-jump starts in the air pose instead of reading as grounded for one frame.
+	local startAir = 0
+	local startWasAir = false
+	pcall(function()
+		local rawState = tostring(hum:GetState())
+		if string.find(rawState, "Jumping", 1, true) or string.find(rawState, "Freefall", 1, true) then
+			startAir = 1
+			startWasAir = true
+		end
+	end)
+	st.air = startAir
+	st.wasAir = startWasAir
 	state = st
 	ensureBound()
 	if hum then
@@ -3441,6 +3501,10 @@ function PickaxeCarry.detach(tool, character)
 		end
 		return
 	end
+	-- Pickaxe feel pass 77: a tool removed or player respawned mid-swing clears the cancel flags before the state is dropped.
+	st.wasSwinging = false
+	st.shoulderWake = 0
+	st.returnHold = 0
 	restore(st)
 	if st.diedConn then
 		pcall(function()
@@ -3477,6 +3541,28 @@ function PickaxeCarry.reset()
 			end
 		end
 	end
+	-- Pickaxe feel pass 78: an unequipped pickaxe in the Backpack must not keep stale carry flags after a reset.
+	local pack = player:FindFirstChildOfClass("Backpack")
+	if pack then
+		for _, child in ipairs(pack:GetChildren()) do
+			if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+				clearAttributes(nil, child)
+			end
+		end
+	end
+end
+
+local function attachInCharacter(character)
+	-- Pickaxe feel pass 77: attach a pickaxe that is already in hand on spawn or respawn, inside pcall.
+	if character == nil or typeof(character) ~= "Instance" then
+		return
+	end
+	local children = character:GetChildren()
+	for _, child in ipairs(children) do
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+			PickaxeCarry.attach(child, character)
+		end
+	end
 end
 
 player.CharacterRemoving:Connect(function()
@@ -3484,6 +3570,16 @@ player.CharacterRemoving:Connect(function()
 end)
 player.CharacterAdded:Connect(function()
 	PickaxeCarry.reset()
+	-- Pickaxe feel pass 77: spawn or respawn with the tool already in hand re-attaches the shoulder carry.
+	local okSpawn = pcall(function()
+		local target = player.Character
+		if target and typeof(target) == "Instance" then
+			attachInCharacter(target)
+		end
+	end)
+	if not okSpawn then
+		warn("[Pick] carry attach on spawn failed")
+	end
 end)
 
 local ok, loadErr = pcall(function()
@@ -3491,11 +3587,8 @@ local ok, loadErr = pcall(function()
 	if not char then
 		return
 	end
-	for _, child in ipairs(char:GetChildren()) do
-		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
-			PickaxeCarry.attach(child, char)
-		end
-	end
+	-- Pickaxe feel pass 77: the first spawn shares the spawn attach path.
+	attachInCharacter(char)
 end)
 if not ok then
 	warn("[Pick] carry attach failed: " .. tostring(loadErr))
@@ -3510,6 +3603,8 @@ print("[Carry] feel pass 73 ready: idle rest clear side, lift and outward roll; 
 print("[Carry] feel pass 74 ready: idle rest matches the head-up hit pose in torso space, stray RightGrip cleared, shoulder and arm C0 stay locked on C0")
 print("[Carry] feel pass 75 ready: idle, walk, run, jump, land and windup blend head-up over the shoulder with capped state offsets, head clear of cheek, shoulder and torso, torso-space shoulder grip, smooth swing blend")
 print("[Carry] feel pass 76 ready: pass 75 blend guarded at state, axis, clearance and grip extremes, early swing cancel hands weight and shoulder wake back smoothly")
+print("[Carry] feel pass 77 ready: carry attributes clear on unequip and respawn, spawn re-attaches with the tool in hand, mid-jump attach starts in air, rapid click frame wins over stale done, cancel clears return hold")
+print("[Carry] feel pass 78 ready: teleport and seat clear air, fall and land, a disabled tool detaches clean, restore clears cancel state, reset clears Backpack pickaxe flags")
 
 return PickaxeCarry
 

@@ -1,0 +1,25 @@
+{
+  "round": 6,
+  "pass": 44,
+  "label": "map pass 44",
+  "module": "RusticLook",
+  "function": "cart broken wheels",
+  "fault": "The broken wheels tilted 0.7 radians with size 2.0 centred at y 0.7, putting their lowest corners at -0.71 and burying most of each wheel.",
+  "fix": "Raise the broken wheels to y 1.2 so their lowest corners sit at -0.21, still sunk but readable above the ground.",
+  "guard": "Cart wheel broken\", cf * CFrame.new(-2.0, 1.2, side * 2.0)",
+  "test": "scripts.test.test_map_pass44_round06",
+  "test_file": "scripts/test/test_map_pass44_round06.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 44 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "7f5b6634b",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass44/round-06/report.md"
+}
