@@ -1,0 +1,7 @@
+{
+  "round": 11,
+  "test": "scripts/test/test_card_pass48_round11.py",
+  "title": "Pass 48 round 11: face name label cuts by UTF-8 character, not bytes, and keeps apostrophes, dashes, accents and double spaces.",
+  "fail_first_base": "2afe2ff9c",
+  "result": "fixed; test passes"
+}

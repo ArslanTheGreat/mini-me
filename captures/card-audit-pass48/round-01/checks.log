@@ -1,0 +1,20 @@
+FAIL FIRST on 2afe2ff9c: Pass 48 round 01: the card RANK letters match Roster.rank for all five tiers.
+
+======================================================================
+FAIL: test_card_rank_matches_roster_rank (scripts.test.test_card_pass48_round01.T.test_card_rank_matches_roster_rank)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass48-base/scripts/test/test_card_pass48_round01.py", line 16, in test_card_rank_matches_roster_rank
+    self.assertEqual(card, roster)
+AssertionError: {'Rough': 'C', 'Polished': 'B', 'Lustrous': 'A', 'Radiant': 'S', 'Prism': 'SS'} != {'Prism': 'S', 'Radiant': 'A', 'Lustrous': 'B', 'Polished': 'C', 'Rough': 'D'}
+- {'Lustrous': 'A', 'Polished': 'B', 'Prism': 'SS', 'Radiant': 'S', 'Rough': 'C'}
+?               ^                ^             -                ^             ^
+
++ {'Lustrous': 'B', 'Polished': 'C', 'Prism': 'S', 'Radiant': 'A', 'Rough': 'D'}
+?               ^                ^                             ^             ^
+
+
+======================================================================
+
+FOCUSED pass 48: Ran 20 tests in 0.011s
+OK

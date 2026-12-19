@@ -1,0 +1,7 @@
+{
+  "round": 8,
+  "test": "scripts/test/test_card_pass48_round08.py",
+  "title": "Pass 48 round 08: the companion fallback stays safe when a girl id has no roster row.",
+  "fail_first_base": "2afe2ff9c",
+  "result": "fixed; test passes"
+}

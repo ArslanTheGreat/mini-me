@@ -22,7 +22,7 @@ local BANDS = {
 }
 local REACH = 12
 local TAG_RANGE = 26
-local ROMAN = { "I", "II", "III", "IV", "V" }
+local ROMAN = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII" }
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "SnipeHud"
@@ -132,7 +132,7 @@ nextLabel.TextXAlignment = Enum.TextXAlignment.Center
 nextLabel.TextWrapped = false
 nextLabel.TextTruncate = Enum.TextTruncate.AtEnd
 nextLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
-nextLabel.Text = "NEXT: TIMBER WORKINGS 0/0"
+nextLabel.Text = "NEXT: ..."
 nextLabel.Parent = top
 
 local pickChip = Instance.new("TextButton")
@@ -486,6 +486,9 @@ task.spawn(function()
 	end
 end)
 
+local lastNext = nil
+local lastPick = nil
+
 RunService.RenderStepped:Connect(function()
 	local ch = player.Character
 	local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
@@ -512,17 +515,21 @@ RunService.RenderStepped:Connect(function()
 			-- A zone with no seam yet read 0/0 on every map. Fall back to the first zone that does have seams,
 		-- and show the name alone when there is nothing to count: a goal counter must count or not be shown.
 		if total == 0 then
+			local function seamTierOf(m)
+				local t = m:GetAttribute("SeamTier") or m:GetAttribute("Tier") or m:GetAttribute("tier")
+				if t == "village" then t = "timber" end
+				return t
+			end
+			local TITLES = { timber = "TIMBER WORKINGS", dark = "DARK BASALT", vault = "THE VAULT" }
 			for _, m in ipairs(seamList) do
-				local tier = m:GetAttribute("Tier") or m:GetAttribute("tier")
+				local tier = seamTierOf(m)
 				if type(tier) == "string" and not m:GetAttribute("Pocket") then
-					if tier == "village" then tier = "timber" end
 					if tier ~= zoneKey then
 						zoneKey = tier
-						zoneName = if zoneKey == "timber" then "TIMBER WORKINGS" else string.upper(zoneKey)
+						zoneName = TITLES[zoneKey] or string.upper(zoneKey)
 						mined, total = 0, 0
 						for _, n in ipairs(seamList) do
-							local t2 = n:GetAttribute("Tier") or n:GetAttribute("tier")
-							if t2 == "village" then t2 = "timber" end
+							local t2 = seamTierOf(n)
 							if t2 == zoneKey and not n:GetAttribute("Pocket") then
 								total += 1
 								if n:GetAttribute("Spent") then mined += 1 end
@@ -533,15 +540,19 @@ RunService.RenderStepped:Connect(function()
 				if total > 0 then break end
 			end
 		end
-		if total > 0 then
-			nextLabel.Text = string.format("NEXT: %s %d/%d", zoneName, mined, total)
-		else
-			nextLabel.Text = string.format("NEXT: %s", zoneName)
+		local nextKey = string.format("%s|%d|%d", tostring(zoneName), mined, total)
+		if lastNext ~= nextKey then
+			lastNext = nextKey
+			nextLabel.Text = if total > 0 then string.format("NEXT: %s %d/%d", zoneName, mined, total) else string.format("NEXT: %s", zoneName)
 		end
 
 	local pick = player:GetAttribute("BETA_Pick")
 	if type(pick) ~= "number" then pick = 1 end
-	pickChip.Text = "PICK " .. (ROMAN[math.clamp(pick, 1, 5)] or "I") .. "\nPARTY"
+	local pickKey = math.clamp(pick, 1, 8)
+	if lastPick ~= pickKey then
+		lastPick = pickKey
+		pickChip.Text = "PICK " .. (ROMAN[pickKey] or "I") .. "\nPARTY"
+	end
 
 	local nearestDist = math.huge
 	local shown = 0

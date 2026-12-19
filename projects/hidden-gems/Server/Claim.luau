@@ -143,7 +143,21 @@ local function scanSpots(): { Vector3 }
 						tall += 1
 					end
 				end
-				if tall == 0 then
+				-- Pass 46: check the whole plot footprint, not only its centre, so a pad cannot be placed
+				-- with a corner hanging over a drop.
+				local okFoot = true
+				if hit then
+					for _, off in ipairs({ { -1, -1 }, { -1, 1 }, { 1, -1 }, { 1, 1 } }) do
+						local fx = x + off[1] * (Claim.PLOT_SIZE / 2 - 1)
+						local fz = z + off[2] * (Claim.PLOT_SIZE / 2 - 1)
+						local fh = workspace:Raycast(Vector3.new(fx, hit.Position.Y + 6, fz), Vector3.new(0, -12, 0), rp)
+						if not fh or math.abs(fh.Position.Y - hit.Position.Y) > 1.5 then
+							okFoot = false
+							break
+						end
+					end
+				end
+				if tall == 0 and okFoot then
 					table.insert(found, Vector3.new(x, hit.Position.Y, z))
 				end
 			end
@@ -183,8 +197,9 @@ local function buildPlot(index: number, centre: Vector3)
 	local half = Claim.PLOT_SIZE / 2
 
 	-- a soft stone pad, so the plot reads as a plot from the street
+	-- Pass 46: the pad is a drawn 0.4 slab but had no collision, so feet sank through it.
 	part(model, "Pad", Vector3.new(Claim.PLOT_SIZE, 0.4, Claim.PLOT_SIZE), base + Vector3.new(0, 0.2, 0),
-		Color3.fromRGB(212, 202, 186), Enum.Material.Slate)
+		Color3.fromRGB(212, 202, 186), Enum.Material.Slate, { CanCollide = true, CanQuery = true })
 
 	-- low fence: corner posts stand, rails lie low and do not collide
 	for _, cornerSpec in ipairs({
@@ -196,14 +211,15 @@ local function buildPlot(index: number, centre: Vector3)
 	for _, rail in ipairs({
 		{ 0, -half, Claim.PLOT_SIZE, 0.35 }, { 0, half, Claim.PLOT_SIZE, 0.35 },
 	}) do
+		-- Pass 46: rails were drawn but did not collide, so a body walked through the fence.
 		part(model, "Fence rail", Vector3.new(rail[3], 0.3, 0.25), base + Vector3.new(rail[1], 1.2, rail[2]),
-			Color3.fromRGB(178, 136, 84), Enum.Material.WoodPlanks)
+			Color3.fromRGB(178, 136, 84), Enum.Material.WoodPlanks, { CanCollide = true, CanQuery = true })
 	end
 	for _, rail in ipairs({
 		{ -half, 0 }, { half, 0 },
 	}) do
 		part(model, "Fence rail", Vector3.new(0.25, 0.3, Claim.PLOT_SIZE), base + Vector3.new(rail[1], 1.2, rail[2]),
-			Color3.fromRGB(178, 136, 84), Enum.Material.WoodPlanks)
+			Color3.fromRGB(178, 136, 84), Enum.Material.WoodPlanks, { CanCollide = true, CanQuery = true })
 	end
 
 	-- the shelf: three tiers, six sockets, two per tier
@@ -254,7 +270,7 @@ local function buildPlot(index: number, centre: Vector3)
 
 	-- thick tap pads, because a prompt on a thin part never reaches the client here
 	local claimPad = part(model, "Claim pad", Vector3.new(8, 0.4, 5), base + Vector3.new(0, 0.2, -half - 3),
-		Color3.fromRGB(226, 196, 140), Enum.Material.WoodPlanks, { CanQuery = true, CanTouch = true })
+		Color3.fromRGB(226, 196, 140), Enum.Material.WoodPlanks, { CanCollide = true, CanQuery = true, CanTouch = true })
 	local claimPrompt = Instance.new("ProximityPrompt")
 	claimPrompt.Name = "ClaimPrompt"
 	claimPrompt.ActionText = "Claim plot"
@@ -265,7 +281,7 @@ local function buildPlot(index: number, centre: Vector3)
 	claimPrompt.Parent = claimPad
 
 	local collectPad = part(model, "Collect pad", Vector3.new(4, 0.4, 3), base + Vector3.new(6.0, 0.2, -half - 3),
-		Color3.fromRGB(255, 214, 120), Enum.Material.WoodPlanks, { CanQuery = true, CanTouch = true })
+		Color3.fromRGB(255, 214, 120), Enum.Material.WoodPlanks, { CanCollide = true, CanQuery = true, CanTouch = true })
 	local collectPrompt = Instance.new("ProximityPrompt")
 	collectPrompt.Name = "CollectPrompt"
 	collectPrompt.ActionText = "Collect"

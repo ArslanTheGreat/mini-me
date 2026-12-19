@@ -1,0 +1,7 @@
+{
+  "round": 7,
+  "test": "scripts/test/test_card_pass48_round07.py",
+  "title": "Pass 48 round 07: the companion live row fills missing roster fields for all 43 girls.",
+  "fail_first_base": "2afe2ff9c",
+  "result": "fixed; test passes"
+}

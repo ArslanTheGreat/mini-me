@@ -603,7 +603,7 @@ local function strap(cf, parent)
 end
 
 -- A deck with four legs, knee braces and iron straps. Returns true when it is clear of buildings.
-local function deck(cf, size, parent)
+local function deck(cf, size, parent, gaps)
 	if typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(parent) ~= "Instance" then
 		return false
 	end
@@ -645,6 +645,39 @@ local function deck(cf, size, parent)
 			rail.CanCollide = true
 		end
 	end
+	-- Pass 46: the Z edges had no guard at all. A closed edge gets a clear guard wall inside the deck
+	-- edge; an edge with a stair or bridge gets a centred gap and guards on the two sides of it.
+	if type(gaps) == "table" then
+		local deckTop = cf.Y + size.Y / 2
+		local function edgeGuard(sz, gap)
+			gap = if type(gap) == "number" and gap == gap and gap > 0 then gap else 0
+			local edgeZ = cf.Z + sz * (size.Z / 2 - 0.15)
+			local usable = (size.X - gap) / 2
+			if gap <= 0.05 then
+				local guard = part("Deck edge guard", CFrame.new(cf.X, deckTop + 1.5, edgeZ), Vector3.new(size.X - 0.3, 3.6, 0.3), P.timberDark, M.WoodPlanks, heights)
+				if guard then
+					guard.Transparency = 1
+					guard.CastShadow = false
+					guard.CanCollide = true
+					guard.CanQuery = false
+					guard.CanTouch = false
+				end
+			elseif usable > 0.2 then
+				for _, sx in ipairs({ -1, 1 }) do
+					local guard = part("Deck edge guard", CFrame.new(cf.X + sx * (gap / 2 + usable / 2), deckTop + 1.5, edgeZ), Vector3.new(usable - 0.1, 3.6, 0.3), P.timberDark, M.WoodPlanks, heights)
+					if guard then
+						guard.Transparency = 1
+						guard.CastShadow = false
+						guard.CanCollide = true
+						guard.CanQuery = false
+						guard.CanTouch = false
+					end
+				end
+			end
+		end
+		edgeGuard(-1, gaps.zMinus)
+		edgeGuard(1, gaps.zPlus)
+	end
 	stats.props += 1
 	return true
 end
@@ -663,6 +696,16 @@ local function stair(fromCf, steps, rise, run, parent)
 		if step then
 			step.CanCollide = true
 			step.CanQuery = true
+		end
+		-- Pass 46: the step rail stood on one side only. The far side gets a clear guard so a body
+		-- cannot step off the open side of either flight; it is transparent and casts no shadow.
+		local guard = part("Stair guard", cf * CFrame.new(-3.2, 1.8, 0), Vector3.new(0.3, 3.6, math.abs(run) + 0.6), P.timberDark, M.WoodPlanks, parent)
+		if guard then
+			guard.Transparency = 1
+			guard.CastShadow = false
+			guard.CanCollide = true
+			guard.CanQuery = false
+			guard.CanTouch = false
 		end
 		if i % 3 == 0 then
 			local sp = part("Step post", cf * CFrame.new(3.2, 1.8, 0), Vector3.new(0.4, 3.6, 0.4), P.timberDark, M.WoodPlanks, parent)
@@ -720,7 +763,7 @@ function Look.heights()
 	local deckY = streetY + 9
 	local stairRise = (deckY + 0.45 - streetY - 0.5) / 8
 	-- the mid terrace on the north side of the street
-	if deck(CFrame.new(3760, deckY, 862), Vector3.new(20, 0.9, 10), root) then
+	if deck(CFrame.new(3760, deckY, 862), Vector3.new(20, 0.9, 10), root, { zPlus = 8 }) then
 		made += 1
 	end
 	-- the stair up from the street, along -Z, its top step touching the terrace edge
@@ -740,7 +783,7 @@ function Look.heights()
 	ropeBridge(CFrame.new(3760, deckY, 904), 78, root)
 	made += 1
 	-- the landing and the stair back down
-	if deck(CFrame.new(3760, deckY, 948), Vector3.new(14, 0.9, 14), root) then
+	if deck(CFrame.new(3760, deckY, 948), Vector3.new(14, 0.9, 14), root, { zMinus = 6, zPlus = 7 }) then
 		made += 1
 	end
 	stair(CFrame.new(3760, streetY, 971.8), 9, stairRise, -2.1, folder("Stairs", root))

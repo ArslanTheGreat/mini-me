@@ -211,7 +211,9 @@ function CuttingHouse.build(solidGroundY)
 
 	-- stone plinth, so the bench never sits flush on the ground
 	local plinth = makePart("Cutting plinth", base * CFrame.new(0, 0.35, 0), Vector3.new(5.2, 0.7, 3.4), stone, Enum.Material.Slate, holder)
-	plinth.CanCollide = false
+	-- Pass 46: the drawn plinth had no collision, so a body clipped through its base.
+	plinth.CanCollide = true
+	plinth.CanQuery = true
 	benchPart = makePart("Cutting bench", base * CFrame.new(0, 1.4, 0), Vector3.new(4.6, 0.5, 2.8), wood, Enum.Material.WoodPlanks, holder)
 	benchPart.CanCollide = true
 	benchPart.CanQuery = true
@@ -231,18 +233,22 @@ function CuttingHouse.build(solidGroundY)
 	for _, sx in ipairs({ -1.4, 1.4 }) do
 		makePart("Cutting chain", base * CFrame.new(sx, 6.6, -1.3), Vector3.new(0.1, 0.9, 0.1), rust, Enum.Material.CorrodedMetal, holder)
 	end
-	local gui = Instance.new("SurfaceGui")
-	gui.Face = Enum.NormalId.Front
-	gui.CanvasSize = Vector2.new(360, 140)
-	gui.Parent = board
-	local text = Instance.new("TextLabel")
-	text.Size = UDim2.fromScale(1, 1)
-	text.BackgroundTransparency = 1
-	text.Font = Enum.Font.GothamBlack
-	text.TextScaled = true
-	text.TextColor3 = Color3.fromRGB(38, 34, 40)
-	text.Text = "CUTTING HOUSE"
-	text.Parent = gui
+	-- Pass 46: the Front face looked south, away from the plaza and street approach north of the
+	-- bench. Put the same text on both faces so the sign reads from either side.
+	for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
+		local gui = Instance.new("SurfaceGui")
+		gui.Face = face
+		gui.CanvasSize = Vector2.new(360, 140)
+		gui.Parent = board
+		local text = Instance.new("TextLabel")
+		text.Size = UDim2.fromScale(1, 1)
+		text.BackgroundTransparency = 1
+		text.Font = Enum.Font.GothamBlack
+		text.TextScaled = true
+		text.TextColor3 = Color3.fromRGB(38, 34, 40)
+		text.Text = "CUTTING HOUSE"
+		text.Parent = gui
+	end
 
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.ActionText = "Cut core"

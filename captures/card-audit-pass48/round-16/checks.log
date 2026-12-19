@@ -1,0 +1,18 @@
+FAIL FIRST on 2afe2ff9c: Pass 48 round 16: field by field, all 43 girls' card values match Roster.luau.
+
+======================================================================
+FAIL: test_all_43_fields (scripts.test.test_card_pass48_round16.T.test_all_43_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass48-base/scripts/test/test_card_pass48_round16.py", line 37, in test_all_43_fields
+    self.assertEqual(card_ranks.get(row["rarity"]), ranks[row["rarity"]], row["id"])
+AssertionError: 'SS' != 'S'
+- SS
+? -
++ S
+ : sable
+
+======================================================================
+
+FOCUSED pass 48: Ran 20 tests in 0.011s
+OK

@@ -1,0 +1,14 @@
+FAIL FIRST on 2afe2ff9c: Pass 48 round 14: detail page name cuts by UTF-8 character and all 43 names stay whole.
+
+======================================================================
+FAIL: test_page_name_utf8_safe (scripts.test.test_card_pass48_round14.T.test_page_name_utf8_safe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass48-base/scripts/test/test_card_pass48_round14.py", line 14, in test_page_name_utf8_safe
+    self.assertIn("cutFaceChars(clean, 26)", helper)
+AssertionError: 'cutFaceChars(clean, 26)' not found in 'local function pageNameText(value): string\n\tlocal clean = faceSafeField(value, "Unknown girl")\n\tif clean == "?" then\n\t\treturn "Unknown girl"\n\tend\n\tif #clean > 26 then\n\t\tclean = string.sub(clean, 1, 26)\n\tend\n\treturn clean\nend\n'
+
+======================================================================
+
+FOCUSED pass 48: Ran 20 tests in 0.011s
+OK

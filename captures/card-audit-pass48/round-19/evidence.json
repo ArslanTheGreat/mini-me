@@ -1,0 +1,7 @@
+{
+  "round": 19,
+  "test": "scripts/test/test_card_pass48_round19.py",
+  "title": "Pass 48 round 19: every roster string decorated with apostrophes, dashes, accents and double spaces stays whole in card helpers.",
+  "fail_first_base": "2afe2ff9c",
+  "result": "fixed; test passes"
+}

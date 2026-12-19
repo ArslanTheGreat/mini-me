@@ -815,6 +815,15 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 81 swing timing: one arc per swing, combo resets to swing one (19 Dec 2026)
+
+Pass 81 covers the timing feel between the click, the swing and the hit. Full pass doc: `docs/PICKAXE-FEEL-PASS81.md`. Fix commit `310aba9d5`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+- Carry teleport and swing cancel clear the cancel fields and send `HG_PickSwingReset`; idle carry reports stage one; fresh attach starts stage one; reset sends `HG_PickSwingReset`.
+- Juice shares `swingFrameNow` for the watcher, swing-start arc and hit look, keeps `impactFrame` and `slashFrame`, marks the fallback slash done, and ignores idle frames and clears frame memory.
+- A fresh frame arcs once only when the combo is active and a prior frame exists; dropped forward frames do not double the arc; late early frames count fresh. Reset watcher, idle phase, spawn and release clear the timing memory.
+- 20 new fail-first tests (failed first 17 failures and 3 errors; after fix 20 OK); focused pickaxe 1941 OK (skipped=227); movement 65 OK; count mirror 9029. Proof `captures/pickaxe-feel-pass81/`. `PickaxeJuice.luau` untouched. Cooldown and pattern timer stay in `MineLifeClient` and `PickaxeClip`; tier silhouette, flat Slate contrast, thin edge, `Pickaxe.luau` and movement stay out.
+
 ## Pass 80 every tier: exact tier key mapping, real tier name, bare hand silent (19 Dec 2026)
 
 Pass 80 covers every pickaxe tier in the feel and juice code. Full pass doc: `docs/PICKAXE-FEEL-PASS80.md`. Fix commit `b66be46fc`. TEST ONLY, 0 Studio Play frames, no save, no publish.

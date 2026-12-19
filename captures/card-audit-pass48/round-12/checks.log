@@ -1,0 +1,14 @@
+FAIL FIRST on 2afe2ff9c: Pass 48 round 12: face ability label cuts by UTF-8 character and keeps the full short ability name.
+
+======================================================================
+FAIL: test_face_ability_utf8_safe (scripts.test.test_card_pass48_round12.T.test_face_ability_utf8_safe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass48-base/scripts/test/test_card_pass48_round12.py", line 14, in test_face_ability_utf8_safe
+    self.assertIn("cutFaceChars(head, 18)", helper)
+AssertionError: 'cutFaceChars(head, 18)' not found in 'local function faceAbilityLabel(value): string\n\tlocal clean = faceSafeField(value, "Ability")\n\tlocal colon = string.find(clean, ":")\n\tif colon then\n\t\tlocal head = faceSafeField(string.sub(clean, 1, colon - 1), "Ability")\n\t\tif #head > 18 then\n\t\t\thead = string.sub(head, 1, 18)\n\t\tend\n\t\treturn head\n\tend\n\tif #clean > 18 then\n\t\treturn string.sub(clean, 1, 18)\n\tend\n\treturn clean\nend\n'
+
+======================================================================
+
+FOCUSED pass 48: Ran 20 tests in 0.011s
+OK

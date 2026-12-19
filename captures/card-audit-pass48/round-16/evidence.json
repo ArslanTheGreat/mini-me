@@ -1,0 +1,7 @@
+{
+  "round": 16,
+  "test": "scripts/test/test_card_pass48_round16.py",
+  "title": "Pass 48 round 16: field by field, all 43 girls' card values match Roster.luau.",
+  "fail_first_base": "2afe2ff9c",
+  "result": "fixed; test passes"
+}

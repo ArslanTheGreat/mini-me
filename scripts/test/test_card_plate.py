@@ -186,11 +186,11 @@ class TheRarityCue(unittest.TestCase):
         table = ranks()
         self.assertEqual(set(table), {"Rough", "Polished", "Lustrous", "Radiant", "Prism"})
         expected = [
-            ("Rough", "C", "square", (206, 212, 214)),
-            ("Polished", "B", "circle", (138, 206, 120)),
-            ("Lustrous", "A", "triangle", (78, 224, 230)),
-            ("Radiant", "S", "diamond", (176, 132, 242)),
-            ("Prism", "SS", "ring", (255, 255, 255)),
+            ("Rough", "D", "square", (206, 212, 214)),
+            ("Polished", "C", "circle", (138, 206, 120)),
+            ("Lustrous", "B", "triangle", (78, 224, 230)),
+            ("Radiant", "A", "diamond", (176, 132, 242)),
+            ("Prism", "S", "ring", (255, 255, 255)),
         ]
         for rarity, rank, token, colour in expected:
             with self.subTest(rarity):

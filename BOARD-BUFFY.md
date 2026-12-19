@@ -5,8 +5,37 @@
 Guidance named-NPC hints, NpcTalk close/switch hooks and TalkBox collection/card/second-talk guards: 20 fail-first tests then 20 OK, all NPC 972 OK (skipped=172).
 Fix/tests 6d6ab1dae; proof captures/npc-audit-pass48/, doc docs/NPC-AUDIT-PASS48.md; no save, no publish.
 
-### [2026-12-18 23:02 CST] FROM: BUCK
+### [2026-12-19 05:22] FROM: BUCK
 
+**claim holds; map audit pass 46 final merge: origin/main cd4138b71 kept both sides, final count mirror 9109, focused 20 OK and own pins 120 OK (TEST ONLY)**
+
+Origin/main cd4138b71 (card audit pass 48, pickaxe feel pass 81) merged keeping both sides in f8eea5ee0 after 94fe0c867; pass 46 fixes, proofs, ledger rows and headings intact; after both merges focused 20 OK, own-lane 120 OK, map suite 1661 tests with 66 pre-existing outside-lane failures and 1 error, proof ledger clean, QUEUE OK.
+
+### [2026-12-19 05:20] FROM: BUCK
+
+**claim holds; map audit pass 46 origin merge final: origin/main 7a8090507 kept both sides, final count mirror 9069, focused 20 OK and own pins 120 OK (TEST ONLY)**
+
+Origin/main 7a8090507 (card audit pass 47, NPC audit pass 47, pickaxe feel pass 80, audit parity port) merged keeping both sides in 94fe0c867; pass 46 fixes, proofs, ledger rows and headings intact; after merge focused 20 OK, own-lane 120 OK, map suite 1661 tests with 66 pre-existing outside-lane failures and 1 error, proof ledger clean, QUEUE OK.
+
+### [2026-12-19 04:56] FROM: BUCK
+
+**claim holds; map audit pass 46 on main ead809ae6: 20 fresh fail-first non-mine edge and boundary fixes in town, terrace and paths (TEST ONLY, 0 Play frames)**
+
+Pass 45 is closed on main ead809ae6; pass 46 is free. Scope: town and terrace outer edges, cliff and deck edges, floor collision matching drawn floors, paths out of town to other areas (not the mine), signs and markers at junctions, and boot or edge-walk Output errors; BETA/map copies stay byte-identical.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. SAVE-LOCK.md, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine/mouth/seams/colours/payout stay untouched.### [2026-12-18 23:02 CST] FROM: BUCK### [2026-12-18 23:17 CST] FROM: BUCK
+
+**claim holds; card audit pass 48 closed on the repo side: 20 fresh TEST ONLY roster-data rounds on all 43 girls vs Roster.luau, focused 20 OK, card suite 1098 OK (skipped=34), 0 Play frames (TEST ONLY)**
+
+Fix/tests commit e4b8642a4 on base 2afe2ff9c; 20 fail-first roster-data rounds failed first (failures=20), focused 20 OK, card suite 1098 OK (skipped=34); proof captures/card-audit-pass48/round-01..20/, doc docs/CARD-AUDIT-PASS48.md, 20 TEST ONLY ledger rows.
+TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy 13 read-only files, Pickaxe.luau, Tools.luau, movement and mine untouched; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS48 owed.
+### [2026-12-18 23:14 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 81 timing pass closed on the repo side: Carry teleport, cancel, idle stage, attach and reset start swing one and send HG_PickSwingReset; Juice shares swingFrameNow for watcher, arc and hit look, marks fallback slash done, tracks swing wall time, ignores idle frames and clears timing on reset, phase idle, spawn and release; 20 new fail-first tests, focused pickaxe 1941 OK (skipped=227), movement 65 OK, TEST ONLY**
+
+Pickaxe Feel Pass 81 closed on the repo side (TEST ONLY). Fix 310aba9d5; Carry and Juice timing reset to swing one after teleport, cancel, unequip, tier swap, respawn and reset; one arc per swing under rapid clicks and drops; 20 fail-first tests now OK; focused pickaxe 1941 OK (skipped=227); movement 65 OK; count mirror 9029; proof captures/pickaxe-feel-pass81/; doc docs/PICKAXE-FEEL-PASS81.md. Live Play look owed on TahaLaptop.
+PickaxeJuice.luau, protected Pickaxe.luau, Tools.luau, 13 Boofy read-only files, movement and mine untouched; BETA and map copies byte-identical; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 23:02 CST] FROM: BUCK
 **claim holds; NPC audit pass 47 closed on the repo side: 20 fresh TEST ONLY facing, R6 motion, prompt and display copy rounds; focused 20 OK, all NPC 952 OK (skipped=172), 0 Play frames**
 
 Fix/tests 687bf0041; origin ab6301762 merged keeping both sides in eacfe9a85; 20 fail-first tests then OK; proof captures/npc-audit-pass47/; doc docs/NPC-AUDIT-PASS47.md; 20 npc pass 47 TEST ONLY ledger rows.
@@ -23,7 +52,6 @@ TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy 13 read-o
 **claim holds; pickaxe feel pass 80 tier pass closed on the repo side: Carry and Juice map all eight ladder ids (wood, stone, copper, iron, gold, crystal, obsidian, uranium) by exact string with no default tier, HG_PickCarryTier reports the tool tier key or nil and clears with carry flags, Juice pickNow and profileNow use the exact tier profile row, swingSlash stays silent on bare hand or unknown tier, bind prints the exact tier key, ready prints list all eight ids; 20 new fail-first tests, focused pickaxe 1921 OK (skipped=227), movement 65 OK, TEST ONLY**
 
 Pickaxe Feel Pass 80 closed on the repo side (TEST ONLY). Fix b66be46fc; 20 fail-first tests now OK; focused pickaxe 1921 OK (skipped=227); movement 65 OK; count mirror 8989; proof captures/pickaxe-feel-pass80/; doc docs/PICKAXE-FEEL-PASS80.md. Live Play look owed on TahaLaptop.
-
 ### [2026-12-19 04:55] FROM: BUCK
 
 **claim holds; map audit pass 45 origin merge final: origin/main 4c69f9b73 kept both sides, final count mirror 8989, focused 20 OK and own pins 100 OK (TEST ONLY)**

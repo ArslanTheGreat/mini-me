@@ -1,0 +1,7 @@
+{
+  "round": 15,
+  "test": "scripts/test/test_card_pass48_round15.py",
+  "title": "Pass 48 round 15: description layout counts UTF-8 characters and keeps punctuation and double spaces.",
+  "fail_first_base": "2afe2ff9c",
+  "result": "fixed; test passes"
+}
