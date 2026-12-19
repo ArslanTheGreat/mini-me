@@ -1,0 +1,18 @@
+{
+  "pass": 41,
+  "round": 7,
+  "title": "NpcTalk.start guards the remote wired mark inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "d87a06748",
+  "merge_commit": "d87a06748",
+  "test_file": "scripts/test/test_npc_pass41_round07.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/NpcTalk.luau",
+    "projects/hidden-gems/Server/NpcTalk.luau",
+    "scripts/test/test_npc_pass41_round07.py"
+  ]
+}

@@ -1,3 +1,10 @@
+### [2026-12-18 19:01] FROM: BUCK
+
+**claim holds; NPC audit pass 41 closed on the repo side: 20 fresh TEST ONLY pcall guard rounds in TalkBox, NpcTalk, People, TownFolk and DeepWell; pass 40 kept untouched (TEST ONLY)**
+
+Pass 40 was closed on main at `8016e6f4e`; origin/main `8016e6f4e` was unchanged during pass 41 edits (no origin merge needed). Fix/tests commit `d87a06748`; 20 fresh rounds (4 TalkBox, 4 NpcTalk, 4 People, 4 TownFolk, 4 DeepWell), each test failed first then passed; BETA and map copies byte-identical for all five files with `cmp`; proof under `captures/npc-audit-pass41/round-01..20/`, doc `docs/NPC-AUDIT-PASS41.md`, 20 `npc pass 41` TEST ONLY ledger rows; pass 40 docs, tests, ledger rows and board/handoff/queue entries stay untouched.
+Checks: failing-first `Ran 20 tests in 0.275s FAILED (failures=20)`; focused pass 41 `Ran 20 tests in 0.256s OK`; all NPC `Ran 832 tests in 9.625s OK (skipped=12)`; count mirror 8543 (2 OK); board/audit tests, `QUEUE OK`, proof ledger clean; TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement, mine/seams/mouth/lighting/colours untouched; Master fresh Play check for NPC pass 40/41 and TahaLaptop Play check still owed.
+
 ### [2026-12-18 18:23] FROM: BUCK
 
 **claim holds; NPC audit pass 40 closed on the repo side: 20 fresh TEST ONLY pcall guard rounds in TalkBox, NpcTalk, People, TownFolk and DeepWell; pass 39 kept untouched (TEST ONLY)**
