@@ -815,6 +815,16 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 84 hit number accuracy, spread, cleanup and feedback strength (19 Dec 2026)
+
+Pass 84 covers hit number and hit look accuracy. Full pass doc: `docs/PICKAXE-FEEL-PASS84.md`. Fix commit `da1a99813`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+- Hit number now replays the server stat rule from pre-hit MineStr and pick tier (picks 1-8, all three swings), so a stale LastHitPoints from the previous hit never overrides it.
+- Six spread offsets (`NUMBER_SPREAD`) fan rapid seam and ore numbers apart; `clearNumberPool()` clears tweens, labels, hosts and the spread counter; HUD panel open hooks clear numbers mid-number.
+- Plain miss on air and bare hand show no hit bar, flash or number; break bar and flash read stronger; ore bar runs a touch longer than seam; phone cap 0.62 still holds.
+- `numberOrigin()` keeps numbers inside a 320 px wide screen with a 24 px phone margin; phone floor 32 and desktop 26/34 stay.
+- 20 new fail-first tests (failed first 14 failures and 6 errors; after fix 20 OK); focused pickaxe 2001 OK (skipped=227); movement 65 OK; count mirror 9209. Proof `captures/pickaxe-feel-pass84/`. `PickaxeCarry.luau` and `PickaxeJuice.luau` untouched.
+
 ## Pass 83 phone edges: shared flag agreement, touch memory and rotation (19 Dec 2026)
 
 Pass 83 tests and hardens the pass 82 phone code. Full pass doc: `docs/PICKAXE-FEEL-PASS83.md`. Fix commit `a4418d2c5`. TEST ONLY, 0 Studio Play frames, no save, no publish.

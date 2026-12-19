@@ -1,3 +1,9 @@
+## Update 2026-12-18 23:56 CST (Friday) (BUCK) - pickaxe feel pass 84 closed (TEST ONLY)
+
+- **Pass 84 closed:** fix commit `da1a99813`; hit number accuracy, spread, cleanup, feedback strength and 320 px placement in `PickaxeJuiceClient.luau` only. `PickaxeCarry.luau` and `PickaxeJuice.luau` untouched; pass 83 and earlier values kept.
+- **Checks:** 20 new tests OK (`Ran 20 tests in 0.024s OK`, failed first 14 failures and 6 errors); focused pickaxe `Ran 2001 tests in 1.880s OK (skipped=227)`; movement with base `Ran 65 tests in 0.314s OK`; count mirror 9209; proof under `captures/pickaxe-feel-pass84/`; doc `docs/PICKAXE-FEEL-PASS84.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
+- **Owed:** phone and Studio Play look on TahaLaptop and the owner's phone; content flags stay open owner calls. Earlier sections below stay as written.
+
 ## Update 2026-12-18 23:42 CST (Friday) (BUCK) - pickaxe feel pass 83 closed (TEST ONLY)
 
 - **Pass 83 closed:** fix commit `a4418d2c5`; phone edge pass: touch-only phone threshold, shared `HG_PickCarryPhone` in Juice, latched `st.phone` through an active swing, per-hit number floor, `PHONE_LAYOUT` record, touch memory second finger / focus loss / lost touch / end outside screen / drag-to-tap, smooth rotation re-rest. `PickaxeJuice.luau` untouched; pass 82 and earlier values kept; stale pass 82 threshold tests refreshed.

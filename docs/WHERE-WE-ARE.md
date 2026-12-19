@@ -1,3 +1,8 @@
+## Update 2026-12-18 23:56 CST (Friday) (BUCK) - pickaxe feel pass 84 closed (TEST ONLY)
+
+- **Pass 84 closed (TEST ONLY).** Fix commit `da1a99813`; byte-identical BETA/map `PickaxeJuiceClient.luau`; `PickaxeCarry.luau` and `PickaxeJuice.luau` untouched. Hit number matches server stat rule from pre-hit MineStr for picks 1-8 and all swings; six spread offsets; clearNumberPool and panel open hooks; air miss and bare hand silent; break bar/flash stronger; ore bar longer; numberOrigin clamps to 24 px margin at 320 px; phone 32 and desktop 26/34 kept.
+- **Checks:** failing first `Ran 20 tests in 0.060s FAILED (failures=14, errors=6)`; after fix `Ran 20 tests in 0.024s OK`; focused pickaxe `Ran 2001 tests in 1.880s OK (skipped=227)`; movement with base `Ran 65 tests in 0.314s OK`; count mirror 9209; ledger and queue checks clean; heading tests OK; 20 TEST ONLY ledger rows; captures `captures/pickaxe-feel-pass84/` with 24 source SVG frames + notes, `LOOK-CHECK.md`, logs; pointer `docs/PICKAXE-FEEL-CAPTURES.md`.
+
 ## Update 2026-12-18 23:42 CST (Friday) (BUCK) - pickaxe feel pass 83 closed (TEST ONLY)
 
 - **Pass 83 closed (TEST ONLY).** Fix commit `a4418d2c5`; BETA and map copies byte-identical; `PickaxeJuice.luau` untouched. Phone threshold requires touch and phone viewport; Juice reads `HG_PickCarryPhone` first; Carry latches `st.phone` through an active swing; per-hit number floor 32; `PHONE_LAYOUT` records floors and caps with desktop unchanged; touch drag memory handles second finger, focus loss, lost touch, end outside screen and drag-to-tap; rotation re-rests smoothly.

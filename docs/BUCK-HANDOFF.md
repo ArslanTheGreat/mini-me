@@ -1,3 +1,10 @@
+## Update 2026-12-18 23:56 CST (Friday) (BUCK) - pickaxe feel pass 84 closed (TEST ONLY)
+
+- **Pass 84 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS84.md`: fix commit `da1a99813`; byte-identical BETA/map `PickaxeJuiceClient.luau` (200436 B, sha256 `5341e55afe41b158`). `PickaxeCarry.luau` untouched (sha256 `e0e403c4e56705da`); `PickaxeJuice.luau` untouched (sha256 `3a55f902fdc2262a`).
+- **Faults fixed:** hit number replays server progression from pre-hit MineStr (stale LastHitPoints no longer wins); six spread offsets; clearNumberPool and panel open hooks clear numbers; plain miss on air and bare hand show no bar, flash or number; break bar and flash stronger; ore bar longer; numberOrigin keeps numbers inside 320 px at 24 px margin; phone floor 32 and desktop 26/34 stay.
+- **Checks:** failing first `Ran 20 tests in 0.060s FAILED (failures=14, errors=6)` (all 20 failed or errored); after fix `Ran 20 tests in 0.024s OK`; focused pickaxe `Ran 2001 tests in 1.880s OK (skipped=227)`; movement with base `Ran 65 tests in 0.314s OK`; count mirror 9209; `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`; heading tests OK; 20 `pickaxe feel pass 84` TEST ONLY ledger rows; proof `captures/pickaxe-feel-pass84/` (24 source SVG mockups + notes, logs; not live Play).
+- **Owed / flags:** phone and Studio Play check on TahaLaptop and the owner's phone (pass 84 checklist in `docs/PICKAXE-FEEL-PASS84.md`); shared CC0 tier silhouette, flat Slate contrast and thin 0.285 stud edge stay open owner calls; TEST ONLY, 0 Studio Play frames, no save, no publish; `SAVE-LOCK.md`, Boofy's 13 read-only files, `MineLifeClient.luau`, protected `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, movement and mine untouched.
+
 ## Update 2026-12-18 23:42 CST (Friday) (BUCK) - pickaxe feel pass 83 closed (TEST ONLY)
 
 - **Pass 83 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS83.md`: fix commit `a4418d2c5`; byte-identical BETA/map `PickaxeCarry.luau` (162475 B, sha256 `e0e403c4e56705da`) and `PickaxeJuiceClient.luau` (193593 B, sha256 `3d7097453761d50a`). `PickaxeJuice.luau` untouched (sha256 `3a55f902fdc2262a`).
