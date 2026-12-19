@@ -1162,6 +1162,16 @@ local function slash(at: Vector3, colour: Color3)
 		right = right.Unit
 	end
 	center = center + right * arcSide + Vector3.new(0, arcLift, 0)
+	-- Pickaxe feel pass 73 round 07: the vertical arc shifts to the right of the character so front, side and three-quarter views read a clean right-side C.
+	local slashVerticalRight = math.clamp(finiteNumber(CONFIG.slashVerticalRight, 0.10), 0, 0.3)
+	if math.clamp(finiteNumber(CONFIG.slashVertical, 1), 0, 1) >= 0.5 then
+		center = center + right * slashVerticalRight
+	end
+	-- Pickaxe feel pass 73 round 08: the vertical arc lifts a little so the sweep runs from head height down past the hip.
+	local slashVerticalLift = math.clamp(finiteNumber(CONFIG.slashVerticalLift, 0.06), 0, 0.3)
+	if math.clamp(finiteNumber(CONFIG.slashVertical, 1), 0, 1) >= 0.5 then
+		center = center + Vector3.new(0, slashVerticalLift, 0)
+	end
 	-- Pickaxe feel pass 56 round 07: the slash sits a hair toward the camera so it clears the seam face.
 	local slashClearance = math.clamp(finiteNumber(CONFIG.slashClearance, 0.08), 0, 0.3)
 	center = center - look * slashClearance
@@ -1428,6 +1438,11 @@ local function slash(at: Vector3, colour: Color3)
 		local slashWhiteRim = math.clamp(finiteNumber(CONFIG.slashWhiteRim, 0.12), 0, 0.4)
 		rimWhite = math.clamp(rimWhite + slashWhiteRim, 0, 0.6)
 		arc.Color = arc.Color:Lerp(Color3.fromRGB(255, 248, 232), rim * rimWhite)
+		-- Pickaxe feel pass 73 round 09: the vertical arc ends burn pure white so the crescent outline reads clean from all three angles.
+		local slashVerticalEdge = math.clamp(finiteNumber(CONFIG.slashVerticalEdge, 0.22), 0, 0.5)
+		if slashVertical >= 0.5 then
+			arc.Color = arc.Color:Lerp(Color3.fromRGB(255, 255, 255), rim * slashVerticalEdge)
+		end
 		arc.Transparency = math.max(0.02, arc.Transparency - rim * rimGlow)
 		local stagger = math.clamp(finiteNumber(CONFIG.slashStagger, 0.012), 0, 0.05)
 		-- Pickaxe feel pass 69 round 12: the breaking blow trails its segments a touch longer so the final arc sweeps out.
@@ -1693,6 +1708,9 @@ local function impactFrameFlash()
 	local streak = math.clamp(finiteNumber(state.hitHeat, 0), 0, 0.24)
 	scale = math.clamp(scale * (1 + streak * 0.6), 0.75, 1.6)
 	scale = math.clamp(scale * Juice.hitStreakScale(state.hitHeat), 0.75, 1.6)
+	-- Pickaxe feel pass 73 round 11: the full-screen impact frame pops stronger so the hit reads clearly in Play.
+	local impactFramePop = math.clamp(finiteNumber(CONFIG.impactFramePop, 0.18), 0, 0.5)
+	scale = math.clamp(scale * (1 + impactFramePop), 0.75, 1.8)
 	state.impactToken += 1
 	local token = state.impactToken
 	impactFrame.Visible = true
@@ -1725,6 +1743,10 @@ local function impactFrameFlash()
 		local barWidth = Juice.hitStreakBar(streak, math.clamp(finiteNumber(feel and feel.barWidth, finiteNumber(CONFIG.impactBarWidth, 0.72)), 0.2, 0.95))
 		local barHeight = math.clamp(finiteNumber(CONFIG.impactBarHeight, 0.012), 0.004, 0.05)
 		barHeight = barHeight * Juice.hitStreakBarHeight(state.hitHeat)
+		-- Pickaxe feel pass 73 round 11: the hit bar grows wider and taller so the white pop flash lands stronger at the hit point.
+		local impactBarPop = math.clamp(finiteNumber(CONFIG.impactBarPop, 0.15), 0, 0.5)
+		barWidth = barWidth * (1 + impactBarPop)
+		barHeight = barHeight * (1 + impactBarPop)
 		local barSeconds = Juice.linger("impactBarSeconds", 0.14) * frameHold
 		barSeconds = barSeconds * Juice.hitStreakBarHold(state.hitHeat)
 		impactBar.Position = UDim2.fromScale(0.5, 0.5)
@@ -2798,6 +2820,9 @@ local function impactStar(at: Vector3, colour: Color3, oreHit: boolean)
 	local impactFirstPop = math.clamp(finiteNumber(CONFIG.impactFirstPop, 0.20), 0, 0.4)
 	local impactFollowPop = math.clamp(finiteNumber(CONFIG.impactFollowPop, 0.10), 0, 0.4)
 	size = size * (1 + impactPopBoost + (if type(state.hitHeat) == "number" and state.hitHeat > 0.04 then impactFollowPop else impactFirstPop))
+	-- Pickaxe feel pass 73 round 10: one more crisp star punch makes the impact frame clearly stronger than mid.
+	local impactStarPunch = math.clamp(finiteNumber(CONFIG.impactStarPunch, 0.08), 0, 0.4)
+	size = size * (1 + impactStarPunch)
 	slot.token += 1
 	local token = slot.token
 	for _, tween in ipairs(slot.tweens) do
@@ -2819,6 +2844,9 @@ local function impactStar(at: Vector3, colour: Color3, oreHit: boolean)
 	-- Pickaxe feel pass 72 round 12: hold the crisp star at full size for a few frames before it fades (short world-space hit-stop feel).
 	local impactStarHold = math.clamp(finiteNumber(CONFIG.impactStarHold, 0.045), 0, 0.12)
 	local starHold = impactStarHold
+	-- Pickaxe feel pass 73 round 12: add a tiny hold so the stronger star sits about 0.060 s before it fades.
+	local impactHoldAdd = math.clamp(finiteNumber(CONFIG.impactHoldAdd, 0.015), 0, 0.06)
+	starHold = starHold + impactHoldAdd
 	-- Pickaxe feel pass 58 round 09: the star flash tilts a few degrees so it reads hand-struck, not stamped.
 	local starTilt = math.clamp(finiteNumber(CONFIG.impactStarTilt, 12), 0, 30)
 	for i, bar in ipairs(slot.parts) do
@@ -4023,5 +4051,6 @@ print("[Juice] feel pass 70 ready: break joins follow, span floor and break caps
 print("[Juice] feel pass 71 ready: spark reach, white, hot and life are capped, span floor starts at stage 2, stage 3 arc body caps tighter, and stage 2/3 swing-start slash shifts to the swing side")
 
 print("[Juice] feel pass 72 ready: vertical white slash, crisp impact pop, white flash and short hit-stop hold")
+print("[Juice] feel pass 73 ready: right-side lifted vertical white slash with pure white ends; stronger star punch, impact frame, hit bar and 0.015 s extra hold")
 
 return "PickaxeJuiceClient ready"
