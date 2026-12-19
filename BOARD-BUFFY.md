@@ -11,6 +11,12 @@ Map audit pass 57 closed repo side: fix/tests 78ae80b5c, close 213aa82e6, origin
 
 Targets: BETA GaleWind line 44 stray end and BETA/map parity; TravelDoors one pass sound for ride vs walk with no double and no sound on an unopened door; ZoneSoundscape loop stop old zone and start once in new zone; DayCycle phase transition sound once per phase and no replay on rejoin into changed phase.
 Mine and mine mouth out of scope; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau and movement untouched; origin main fetched fresh d9f534ebd; no Studio writes, no save, no publish.
+### [2026-12-19 17:03] FROM: BUCK
+
+**claim holds; NPC audit pass 56 closed: 20 fresh TEST ONLY shared talk, unload, ride hint and occupied spot fixes, 0 Play frames**
+
+Fix/tests f87dda42a on base 4f18c516f: NpcTalk keeps one hold per player per model; People drops unloaded walkers and skips player-occupied waypoints; TalkBox does not block a ride during a first-time hint; Guidance.talkDone already counts once with no movement writes (checked).
+Focused 20 OK, all NPC 1132 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass56/, doc docs/NPC-AUDIT-PASS56.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 ### [2026-12-19 16:50 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 98 closed: tier swap while held, swing on swap frame and two quick swings across swap use the equipped tier for hit beat, break sound and arc; Part A reports 37 origin mismatches and constant changes only**

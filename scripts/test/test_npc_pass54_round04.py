@@ -14,7 +14,7 @@ class R(unittest.TestCase):
             a = s.index("local function releaseStaleTalks")
             b = s.index("local function clickSpeak", a)
             sec = s[a:b]
-            for needle in ('model:SetAttribute("HG_TalkHold", nil)', 'model:SetAttribute("HG_TalkUserId", nil)', 'said.Value = ""'):
+            for needle in ('releaseHold(player, model)', 'hadHold or (okUid and uid == player.UserId)'):
                 self.assertIn(needle, sec, p)
 
 if __name__ == "__main__":

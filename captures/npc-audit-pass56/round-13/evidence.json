@@ -1,0 +1,9 @@
+{
+  "round": 13,
+  "title": "TalkBox giveWalkBack keeps ride speed",
+  "fault": "Closing the hint while riding could overwrite the ride speed.",
+  "fix": "giveWalkBack skips saved speed restore while riding and clears saved state.",
+  "fix_commit": "f87dda42a",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

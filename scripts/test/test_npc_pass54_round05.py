@@ -15,8 +15,8 @@ class R(unittest.TestCase):
             b = s.index("local function clickSpeak", a)
             sec = s[a:b]
             self.assertIn("if model ~= keepModel then", sec, p)
-            self.assertIn('local uid = model:GetAttribute("HG_TalkUserId")', sec, p)
-            self.assertIn("if uid == player.UserId then", sec, p)
+            self.assertIn('local okUid, uid = pcall(function()', sec, p)
+            self.assertIn("hadHold or (okUid and uid == player.UserId)", sec, p)
 
 if __name__ == "__main__":
     unittest.main()

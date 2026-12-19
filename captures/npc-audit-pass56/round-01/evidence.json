@@ -1,0 +1,9 @@
+{
+  "round": 1,
+  "title": "NpcTalk per-player hold table",
+  "fault": "Two players talking to one NPC share one model hold and overwrite each other.",
+  "fix": "Add talkHolds keyed by model and player; acquireHold adds this player's own hold.",
+  "fix_commit": "f87dda42a",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

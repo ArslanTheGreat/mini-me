@@ -10,8 +10,8 @@ class NpcPass23Round10(unittest.TestCase):
             code = H.code_only(H.text(path))
             block = code[code.index("if previous and previous.who == model and recent"):code.index("if previous and previous.who and previous.who ~= model")]
             flat = " ".join(block.split())
-            self.assertIn('pcall(function() said.Value = "" end)', flat, path)
-            self.assertIn('pcall(function() model:SetAttribute("HG_TalkHold", nil) end)', flat, path)
+            self.assertIn('pcall(function() releaseHold(player, model) end)', flat, path)
+            self.assertIn('releaseHold(player, model)', flat, path)
             self.assertIn('pcall(function() model:SetAttribute("HG_TalkClosed", safeCount(model:GetAttribute("HG_TalkClosed")) + 1) end)', flat, path)
             self.assertIn('pcall(function() workspace:SetAttribute("HG_TalkClosed", closed) end)', flat, path)
         self.assertEqual(H.text(H.BETA / "server" / "NpcTalk.luau"), H.text(H.MAP / "Server" / "NpcTalk.luau"))

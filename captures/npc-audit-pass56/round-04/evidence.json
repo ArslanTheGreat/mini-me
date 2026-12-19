@@ -1,0 +1,9 @@
+{
+  "round": 4,
+  "title": "NpcTalk click and prompt keep other prompt open",
+  "fault": "Click attach and prompt triggers both need per-player acquire and close.",
+  "fix": "Use acquireHold on both open routes and closedBusy releaseHold on X close.",
+  "fix_commit": "f87dda42a",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

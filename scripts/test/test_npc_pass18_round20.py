@@ -21,7 +21,7 @@ class NpcPass18Round20(unittest.TestCase):
             self.assertIn("local okSpeed, speed = pcall(function()", block, path)
             self.assertIn("return hum.WalkSpeed", block, path)
             self.assertIn('if okSpeed and type(speed) == "number" and speed == speed', block, path)
-            self.assertIn("if hum then\n\t\tpcall(function()\n\t\t\tif hum.WalkSpeed ~= 0 then\n\t\t\t\thum.WalkSpeed = 0", block, path)
+            self.assertIn("if hum and not riding then\n\t\tpcall(function()\n\t\t\tif hum.WalkSpeed ~= 0 then\n\t\t\t\thum.WalkSpeed = 0", block, path)
             self.assertNotIn('if type(hum.WalkSpeed) == "number" and hum.WalkSpeed == hum.WalkSpeed', block, path)
 
 

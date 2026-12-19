@@ -1,0 +1,9 @@
+{
+  "round": 16,
+  "title": "People playerAtPoint helper",
+  "fault": "Walker needs live player position near a waypoint.",
+  "fix": "Add playerAtPoint using each player HumanoidRootPart and flat Y-checked radius.",
+  "fix_commit": "f87dda42a",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
