@@ -16,7 +16,7 @@ Traceback (most recent call last):
     self.run_headless(SPEC_BAD, "PASS12 R17 BAD OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass12_round17.py", line 114, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpou0bu0rw/gale12.spec.luau:116: Expected <eof>, got 'end'
+AssertionError: 0 != 1 : /tmp/tmp1xmde_qc/gale12.spec.luau:116: Expected <eof>, got 'end'
 stacktrace:
 
 
@@ -28,7 +28,7 @@ Traceback (most recent call last):
     self.run_headless(SPEC_GOOD, "PASS12 R17 GOOD OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass12_round17.py", line 114, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpyil8w_my/gale12.spec.luau:116: Expected <eof>, got 'end'
+AssertionError: 0 != 1 : /tmp/tmp8afq1hsq/gale12.spec.luau:116: Expected <eof>, got 'end'
 stacktrace:
 
 
@@ -40,7 +40,7 @@ Traceback (most recent call last):
     self.run_headless(SPEC_DIED, "PASS12 R19 DIED OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass12_round19.py", line 124, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpalf481_y/gale12s.spec.luau:116: Expected <eof>, got 'end'
+AssertionError: 0 != 1 : /tmp/tmpo5fmf8h_/gale12s.spec.luau:116: Expected <eof>, got 'end'
 stacktrace:
 
 
@@ -52,7 +52,7 @@ Traceback (most recent call last):
     self.run_headless(SPEC_DELAY, "PASS12 R19 DELAY OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass12_round19.py", line 124, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpufe1194o/gale12s.spec.luau:116: Expected <eof>, got 'end'
+AssertionError: 0 != 1 : /tmp/tmpdyflx5kb/gale12s.spec.luau:116: Expected <eof>, got 'end'
 stacktrace:
 
 
@@ -62,7 +62,7 @@ FAIL: test_party_list_and_key_guard_bad_entries (scripts.test.test_map_pass19_ro
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass19_round11.py", line 42, in test_party_list_and_key_guard_bad_entries
     self.assertIn("if type(id) == \"string\" then table.insert(parts, id) end", source)
-AssertionError: 'if type(id) == "string" then table.insert(parts, id) end' not found in '--!nonstrict\n-- StarterPlayerScripts/BetaClient/GirlCompanions\n-- Pass 60: her art card floats out to the right and trails behind with a slight lag, so it reads as a\n-- companion showing her off. B switches the floating cards. Nothing here binds the right mouse button.\n--\n-- PASS 200: THE SHOULDER COMPANION IS GONE, BY THE OWNER\'S WORD. This module drew a small character that rode\n-- the right shoulder, its own parts, its own behaviour states and its own lantern light. All of that is removed,\n-- and nothing else changes: the cards still float, trail, breathe and turn as they did.\n\nlocal Players = game:GetService("Players")\nlocal ReplicatedStorage = game:GetService("ReplicatedStorage")\nlocal RunService = game:GetService("RunService")\nlocal UserInputService = game:GetService("UserInputService")\n\nlocal player = Players.LocalPlayer\nlocal CardArt = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CardArt"))\nlocal function findWait(parent: Instance, name: string, tries: number?)\n\tlocal limit = tries or 60\n\tlocal found = parent:FindFirstChild(name)\n\tlocal n = 0\n\twhile not found and n < limit do\n\t\ttask.wait(0.5)\n\t\tfound = parent:FindFirstChild(name)\n\t\tn += 1\n\tend\n\treturn found\nend\nlocal remotes = findWait(ReplicatedStorage, "GirlCardRemotes")\nif not remotes then\n\tprint("[Companions] no GirlCardRemotes after 30 s: floating cards stay off, the rest of the HUD is unaffected")\n\treturn\nend\nlocal StateFn = findWait(remotes, "State", 20)\nlocal changedEvent = findWait(remotes, "Changed", 20)\nlocal revealEvent = findWait(remotes, "Reveal", 20)\nif not StateFn or not changedEvent then\n\tprint("[Companions] GirlCardRemotes is incomplete: floating cards stay off")\n\treturn\nend\n\nlocal state = { girls = {}, party = { "miner" } }\nlocal cardsOn = true\n-- pass 39: the redesigned face is wider and taller; the floating billboard grows to 4.0 studs wide\n-- and keeps the card\'s own shape\nlocal CARD_W_SCALE = 4.0\nlocal CARD_H_SCALE = CARD_W_SCALE * CardArt.H / CardArt.W\nlocal MAX_CARDS = 3\n-- pass 40: no lead shrink; the full redesigned card clears the town board and the Lost Meridian\n-- portal by its lead offset instead of a smaller billboard\n\nlocal folder = Instance.new("Folder")\nfolder.Name = "GirlCompanions"\nfolder.Parent = workspace\n\n-- floating cards live on their own parts, so they can trail and turn\nlocal cards = {} -- { part, gui, girlId, offset (CFrame), slot, sig }\nlocal smoothed = {} -- trail CFrame per card slot, cleared when cards rebuild\nlocal lastParty = ""\n\nlocal function partyList()\n\treturn type(state.party) == "table" and state.party or {}\nend\n\nlocal function partyKey()\n\tlocal parts = {}\n\tlocal seen = {}\n\tfor _, id in ipairs(partyList()) do\n\t\tif type(id) == "string" and not seen[id] and #parts < MAX_CARDS then\n\t\t\tseen[id] = true\n\t\t\ttable.insert(parts, id)\n\t\tend\n\tend\n\treturn parts\nend\n\n\nlocal function tableOf(value)\n\treturn type(value) == "table" and value or {}\nend\n\nlocal function sanitizeState()\n\tlocal rawGirls = tableOf(state.girls)\n\tlocal rawParty = tableOf(state.party)\n\tstate.girls = tableOf(state.girls)\n\tstate.party = tableOf(state.party)\n\tlocal girls = {}\n\tfor _, g in ipairs(rawGirls) do\n\t\tif type(g) == "table" and type(g.id) == "string" then\n\t\t\ttable.insert(girls, g)\n\t\tend\n\tend\n\tstate.girls = girls\n\tlocal party = {}\n\tfor _, id in ipairs(rawParty) do\n\t\tif type(id) == "string" then\n\t\t\ttable.insert(party, id)\n\t\tend\n\tend\n\tstate.party = party\nend\n\nlocal function girlById(id)\n\tlocal list = type(state.girls) == "table" and state.girls or {}\n\tfor _, g in ipairs(list) do\n\t\tif type(g) == "table" and g.id == id then\n\t\t\treturn g\n\t\tend\n\tend\n\treturn nil\nend\n\nlocal function root()\n\tlocal ch = player.Character\n\tlocal r = ch and ch:FindFirstChild("HumanoidRootPart")\n\tif not r or not r:IsA("BasePart") then\n\t\treturn nil\n\tend\n\treturn r\nend\n\n-- ---------------------------------------------------------------- the floating cards\nlocal function makeCard(slot, girl)\n\tlocal part = Instance.new("Part")\n\tpart.Name = "Card anchor " .. slot\n\tpart.Size = Vector3.new(0.2, 0.2, 0.2)\n\tpart.Transparency = 1\n\tpart.Anchored = true\n\tpart.CanCollide = false\n\tpart.CanQuery = false\n\tpart.CanTouch = false\n\tpart.CastShadow = false\n\tpart.Parent = folder\n\n\tlocal gui = Instance.new("BillboardGui")\n\tgui.Name = "Card " .. slot\n\tgui.Size = UDim2.fromScale(CARD_W_SCALE, CARD_H_SCALE)\n\tgui.AlwaysOnTop = false\n\tgui.LightInfluence = 0\n\tgui.MaxDistance = 120\n\tgui.Adornee = part\n\tgui.Parent = part\n\tgui.Enabled = false\n\tlocal backShadow = Instance.new("Frame")\n\tbackShadow.Name = "Back shadow"\n\tbackShadow.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadow.Position = UDim2.fromScale(0.5, 0.5)\n\tbackShadow.Size = UDim2.fromScale(1.14, 1.12)\n\tbackShadow.BackgroundColor3 = Color3.fromRGB(8, 7, 9)\n\tbackShadow.BackgroundTransparency = 0.72\n\tbackShadow.BorderSizePixel = 0\n\tbackShadow.ZIndex = 0\n\tbackShadow.Parent = gui\n\tlocal backShadowCorner = Instance.new("UICorner")\n\tbackShadowCorner.CornerRadius = UDim.new(0.1, 0)\n\tbackShadowCorner.Parent = backShadow\n\tlocal backShadowEdge = Instance.new("UIStroke")\n\tbackShadowEdge.Name = "Back shadow edge"\n\tbackShadowEdge.Color = Color3.fromRGB(110, 103, 92)\n\tbackShadowEdge.Thickness = 1\n\tbackShadowEdge.Transparency = 0.85\n\tbackShadowEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border\n\tbackShadowEdge.Parent = backShadow\n\tlocal backShadowBase = Instance.new("Frame")\n\tbackShadowBase.Name = "Back shadow base"\n\tbackShadowBase.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowBase.Position = UDim2.fromScale(0.5, 0.92)\n\tbackShadowBase.Size = UDim2.fromScale(0.82, 0.02)\n\tbackShadowBase.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackShadowBase.BackgroundTransparency = 0.82\n\tbackShadowBase.BorderSizePixel = 0\n\tbackShadowBase.ZIndex = 0\n\tbackShadowBase.Parent = backShadow\n\tlocal backShadowTop = Instance.new("Frame")\n\tbackShadowTop.Name = "Back shadow top"\n\tbackShadowTop.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowTop.Position = UDim2.fromScale(0.5, 0.08)\n\tbackShadowTop.Size = UDim2.fromScale(0.82, 0.02)\n\tbackShadowTop.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackShadowTop.BackgroundTransparency = 0.85\n\tbackShadowTop.BorderSizePixel = 0\n\tbackShadowTop.ZIndex = 0\n\tbackShadowTop.Parent = backShadow\n\tlocal backShadowLeft = Instance.new("Frame")\n\tbackShadowLeft.Name = "Back shadow side rail left"\n\tbackShadowLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowLeft.Position = UDim2.fromScale(0.08, 0.5)\n\tbackShadowLeft.Size = UDim2.fromScale(0.015, 0.82)\n\tbackShadowLeft.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackShadowLeft.BackgroundTransparency = 0.85\n\tbackShadowLeft.BorderSizePixel = 0\n\tbackShadowLeft.ZIndex = 0\n\tbackShadowLeft.Parent = backShadow\n\tlocal backShadowRight = Instance.new("Frame")\n\tbackShadowRight.Name = "Back shadow side rail right"\n\tbackShadowRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowRight.Position = UDim2.fromScale(0.92, 0.5)\n\tbackShadowRight.Size = UDim2.fromScale(0.015, 0.82)\n\tbackShadowRight.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackShadowRight.BackgroundTransparency = 0.85\n\tbackShadowRight.BorderSizePixel = 0\n\tbackShadowRight.ZIndex = 0\n\tbackShadowRight.Parent = backShadow\n\tlocal backShadowCornerTopLeft = Instance.new("Frame")\n\tbackShadowCornerTopLeft.Name = "Back shadow corner top left"\n\tbackShadowCornerTopLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowCornerTopLeft.Position = UDim2.fromScale(0.08, 0.08)\n\tbackShadowCornerTopLeft.Size = UDim2.fromScale(0.03, 0.03)\n\tbackShadowCornerTopLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackShadowCornerTopLeft.BackgroundTransparency = 0.85\n\tbackShadowCornerTopLeft.BorderSizePixel = 0\n\tbackShadowCornerTopLeft.ZIndex = 0\n\tbackShadowCornerTopLeft.Parent = backShadow\n\tlocal backShadowCornerTopRight = Instance.new("Frame")\n\tbackShadowCornerTopRight.Name = "Back shadow corner top right"\n\tbackShadowCornerTopRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowCornerTopRight.Position = UDim2.fromScale(0.89, 0.08)\n\tbackShadowCornerTopRight.Size = UDim2.fromScale(0.03, 0.03)\n\tbackShadowCornerTopRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackShadowCornerTopRight.BackgroundTransparency = 0.85\n\tbackShadowCornerTopRight.BorderSizePixel = 0\n\tbackShadowCornerTopRight.ZIndex = 0\n\tbackShadowCornerTopRight.Parent = backShadow\n\tlocal backShadowCornerBottomLeft = Instance.new("Frame")\n\tbackShadowCornerBottomLeft.Name = "Back shadow corner bottom left"\n\tbackShadowCornerBottomLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowCornerBottomLeft.Position = UDim2.fromScale(0.08, 0.91)\n\tbackShadowCornerBottomLeft.Size = UDim2.fromScale(0.03, 0.03)\n\tbackShadowCornerBottomLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackShadowCornerBottomLeft.BackgroundTransparency = 0.85\n\tbackShadowCornerBottomLeft.BorderSizePixel = 0\n\tbackShadowCornerBottomLeft.ZIndex = 0\n\tbackShadowCornerBottomLeft.Parent = backShadow\n\tlocal backShadowCornerBottomRight = Instance.new("Frame")\n\tbackShadowCornerBottomRight.Name = "Back shadow corner bottom right"\n\tbackShadowCornerBottomRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowCornerBottomRight.Position = UDim2.fromScale(0.89, 0.91)\n\tbackShadowCornerBottomRight.Size = UDim2.fromScale(0.03, 0.03)\n\tbackShadowCornerBottomRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackShadowCornerBottomRight.BackgroundTransparency = 0.85\n\tbackShadowCornerBottomRight.BorderSizePixel = 0\n\tbackShadowCornerBottomRight.ZIndex = 0\n\tbackShadowCornerBottomRight.Parent = backShadow\n\tlocal backDrop = Instance.new("Frame")\n\tbackDrop.Name = "Back drop"\n\tbackDrop.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackDrop.Position = UDim2.fromScale(0.5, 0.5)\n\tbackDrop.Size = UDim2.fromScale(1.08, 1.08)\n\tbackDrop.BackgroundColor3 = Color3.fromRGB(12, 10, 14)\n\tbackDrop.BackgroundTransparency = 0.55\n\tbackDrop.BorderSizePixel = 0\n\tbackDrop.ZIndex = 0\n\tbackDrop.Parent = gui\n\tlocal backDropCorner = Instance.new("UICorner")\n\tbackDropCorner.CornerRadius = UDim.new(0.09, 0)\n\tbackDropCorner.Parent = backDrop\n\tlocal backDropEdge = Instance.new("UIStroke")\n\tbackDropEdge.Name = "Back drop edge"\n\tbackDropEdge.Color = Color3.fromRGB(110, 103, 92)\n\tbackDropEdge.Thickness = 1\n\tbackDropEdge.Transparency = 0.7\n\tbackDropEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border\n\tbackDropEdge.Parent = backDrop\n\tlocal backDropBase = Instance.new("Frame")\n\tbackDropBase.Name = "Back drop base"\n\tbackDropBase.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackDropBase.Position = UDim2.fromScale(0.5, 0.94)\n\tbackDropBase.Size = UDim2.fromScale(0.82, 0.02)\n\tbackDropBase.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackDropBase.BackgroundTransparency = 0.85\n\tbackDropBase.BorderSizePixel = 0\n\tbackDropBase.ZIndex = 0\n\tbackDropBase.Parent = backDrop\n\tlocal backDropTop = Instance.new("Frame")\n\tbackDropTop.Name = "Back drop top"\n\tbackDropTop.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackDropTop.Position = UDim2.fromScale(0.5, 0.06)\n\tbackDropTop.Size = UDim2.fromScale(0.82, 0.02)\n\tbackDropTop.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackDropTop.BackgroundTransparency = 0.8\n\tbackDropTop.BorderSizePixel = 0\n\tbackDropTop.ZIndex = 0\n\tbackDropTop.Parent = backDrop\n\tfor _, cap in ipairs({\n\t\t{ 0.06, 0.06, 0.08, 0.018 }, { 0.06, 0.06, 0.012, 0.06 },\n\t\t{ 0.86, 0.06, 0.08, 0.018 }, { 0.928, 0.06, 0.012, 0.06 },\n\t\t{ 0.06, 0.922, 0.08, 0.018 }, { 0.06, 0.88, 0.012, 0.06 },\n\t\t{ 0.86, 0.922, 0.08, 0.018 }, { 0.928, 0.88, 0.012, 0.06 },\n\t}) do\n\t\tlocal dropCorner = Instance.new("Frame")\n\t\tdropCorner.Name = "Back drop corner"\n\t\tdropCorner.Position = UDim2.fromScale(cap[1], cap[2])\n\t\tdropCorner.Size = UDim2.fromScale(cap[3], cap[4])\n\t\tdropCorner.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\t\tdropCorner.BackgroundTransparency = 0.75\n\t\tdropCorner.BorderSizePixel = 0\n\t\tdropCorner.ZIndex = 0\n\t\tdropCorner.Parent = backDrop\n\tend\n\tlocal backDropSideLeft = Instance.new("Frame")\n\tbackDropSideLeft.Name = "Back drop side rail left"\n\tbackDropSideLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackDropSideLeft.Position = UDim2.fromScale(0.066, 0.5)\n\tbackDropSideLeft.Size = UDim2.fromScale(0.012, 0.78)\n\tbackDropSideLeft.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackDropSideLeft.BackgroundTransparency = 0.85\n\tbackDropSideLeft.BorderSizePixel = 0\n\tbackDropSideLeft.ZIndex = 0\n\tbackDropSideLeft.Parent = backDrop\n\tlocal backDropSideRight = Instance.new("Frame")\n\tbackDropSideRight.Name = "Back drop side rail right"\n\tbackDropSideRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackDropSideRight.Position = UDim2.fromScale(0.934, 0.5)\n\tbackDropSideRight.Size = UDim2.fromScale(0.012, 0.78)\n\tbackDropSideRight.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackDropSideRight.BackgroundTransparency = 0.85\n\tbackDropSideRight.BorderSizePixel = 0\n\tbackDropSideRight.ZIndex = 0\n\tbackDropSideRight.Parent = backDrop\n\tlocal back = Instance.new("Frame")\n\tback.Name = "Card back"\n\tback.AnchorPoint = Vector2.new(0.5, 0.5)\n\tback.Position = UDim2.fromScale(0.5, 0.5)\n\tback.Size = UDim2.fromScale(1.04, 1.03)\n\tback.BackgroundColor3 = Color3.fromRGB(18, 16, 14)\n\tback.BackgroundTransparency = 0.35\n\tback.BorderSizePixel = 0\n\tback.ZIndex = 0\n\tback.Parent = gui\n\tlocal backCorner = Instance.new("UICorner")\n\tbackCorner.CornerRadius = UDim.new(0.08, 0)\n\tbackCorner.Parent = back\n\tlocal backEdge = Instance.new("UIStroke")\n\tbackEdge.Name = "Back edge"\n\tbackEdge.Color = Color3.fromRGB(110, 103, 92)\n\tbackEdge.Thickness = 1\n\tbackEdge.Transparency = 0.6\n\tbackEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border\n\tbackEdge.Parent = back\n\tlocal backRim = Instance.new("Frame")\n\tbackRim.Name = "Back rim line"\n\tbackRim.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackRim.Position = UDim2.fromScale(0.5, 0.5)\n\tbackRim.Size = UDim2.fromScale(0.985, 0.99)\n\tbackRim.BackgroundTransparency = 1\n\tbackRim.BorderSizePixel = 0\n\tbackRim.ZIndex = 0\n\tbackRim.Parent = back\n\tlocal backRimCorner = Instance.new("UICorner")\n\tbackRimCorner.CornerRadius = UDim.new(0.07, 0)\n\tbackRimCorner.Parent = backRim\n\tlocal backRimEdge = Instance.new("UIStroke")\n\tbackRimEdge.Name = "Back rim edge"\n\tbackRimEdge.Color = Color3.fromRGB(110, 103, 92)\n\tbackRimEdge.Thickness = 1\n\tbackRimEdge.Transparency = 0.55\n\tbackRimEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border\n\tbackRimEdge.Parent = backRim\n\tlocal backSpine = Instance.new("Frame")\n\tbackSpine.Name = "Back spine line"\n\tbackSpine.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackSpine.Position = UDim2.fromScale(0.14, 0.5)\n\tbackSpine.Size = UDim2.fromScale(0.012, 0.76)\n\tbackSpine.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackSpine.BackgroundTransparency = 0.82\n\tbackSpine.BorderSizePixel = 0\n\tbackSpine.ZIndex = 0\n\tbackSpine.Parent = back\n\tlocal backSpineTop = Instance.new("Frame")\n\tbackSpineTop.Name = "Back spine top"\n\tbackSpineTop.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackSpineTop.Position = UDim2.fromScale(0.5, 0.04)\n\tbackSpineTop.Size = UDim2.fromScale(1, 0.03)\n\tbackSpineTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackSpineTop.BackgroundTransparency = 0.55\n\tbackSpineTop.BorderSizePixel = 0\n\tbackSpineTop.ZIndex = 1\n\tbackSpineTop.Parent = backSpine\n\tlocal backSpineFoot = Instance.new("Frame")\n\tbackSpineFoot.Name = "Back spine foot"\n\tbackSpineFoot.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackSpineFoot.Position = UDim2.fromScale(0.5, 0.96)\n\tbackSpineFoot.Size = UDim2.fromScale(1, 0.03)\n\tbackSpineFoot.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackSpineFoot.BackgroundTransparency = 0.6\n\tbackSpineFoot.BorderSizePixel = 0\n\tbackSpineFoot.ZIndex = 1\n\tbackSpineFoot.Parent = backSpine\n\tlocal backSpineTopNeck = Instance.new("Frame")\n\tbackSpineTopNeck.Name = "Back spine upper neck"\n\tbackSpineTopNeck.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackSpineTopNeck.Position = UDim2.fromScale(0.5, 0.09)\n\tbackSpineTopNeck.Size = UDim2.fromScale(1, 0.13)\n\tbackSpineTopNeck.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackSpineTopNeck.BackgroundTransparency = 0.75\n\tbackSpineTopNeck.BorderSizePixel = 0\n\tbackSpineTopNeck.ZIndex = 0\n\tlocal backSpineFootNeck = Instance.new("Frame")\n\tbackSpineFootNeck.Name = "Back spine lower neck"\n\tbackSpineFootNeck.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackSpineFootNeck.Position = UDim2.fromScale(0.5, 0.91)\n\tbackSpineFootNeck.Size = UDim2.fromScale(1, 0.13)\n\tbackSpineFootNeck.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackSpineFootNeck.BackgroundTransparency = 0.75\n\tbackSpineFootNeck.BorderSizePixel = 0\n\tbackSpineFootNeck.ZIndex = 0\n\tbackSpineFootNeck.Parent = backSpine\n\tbackSpineTopNeck.Parent = backSpine\n\tlocal backInset = Instance.new("Frame")\n\tbackInset.Name = "Back inset"\n\tbackInset.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackInset.Position = UDim2.fromScale(0.5, 0.5)\n\tbackInset.Size = UDim2.fromScale(0.9, 0.92)\n\tbackInset.BackgroundTransparency = 1\n\tbackInset.BorderSizePixel = 0\n\tbackInset.ZIndex = 0\n\tbackInset.Parent = back\n\tlocal backInsetCorner = Instance.new("UICorner")\n\tbackInsetCorner.CornerRadius = UDim.new(0.07, 0)\n\tbackInsetCorner.Parent = backInset\n\tlocal backInsetEdge = Instance.new("UIStroke")\n\tbackInsetEdge.Name = "Back inset edge"\n\tbackInsetEdge.Color = Color3.fromRGB(54, 47, 40)\n\tbackInsetEdge.Thickness = 1\n\tbackInsetEdge.Transparency = 0.5\n\tbackInsetEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border\n\tbackInsetEdge.Parent = backInset\n\tlocal backInsetTop = Instance.new("Frame")\n\tbackInsetTop.Name = "Back inset top"\n\tbackInsetTop.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackInsetTop.Position = UDim2.fromScale(0.5, 0.05)\n\tbackInsetTop.Size = UDim2.fromScale(0.82, 0.018)\n\tbackInsetTop.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackInsetTop.BackgroundTransparency = 0.78\n\tbackInsetTop.BorderSizePixel = 0\n\tbackInsetTop.ZIndex = 0\n\tbackInsetTop.Parent = backInset\n\tlocal backInsetFoot = Instance.new("Frame")\n\tbackInsetFoot.Name = "Back inset foot"\n\tbackInsetFoot.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackInsetFoot.Position = UDim2.fromScale(0.5, 0.95)\n\tbackInsetFoot.Size = UDim2.fromScale(0.82, 0.018)\n\tbackInsetFoot.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackInsetFoot.BackgroundTransparency = 0.85\n\tbackInsetFoot.BorderSizePixel = 0\n\tbackInsetFoot.ZIndex = 0\n\tbackInsetFoot.Parent = backInset\n\tlocal backInsetLeft = Instance.new("Frame")\n\tbackInsetLeft.Name = "Back inset side left"\n\tbackInsetLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackInsetLeft.Position = UDim2.fromScale(0.05, 0.5)\n\tbackInsetLeft.Size = UDim2.fromScale(0.012, 0.78)\n\tbackInsetLeft.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackInsetLeft.BackgroundTransparency = 0.8\n\tbackInsetLeft.BorderSizePixel = 0\n\tbackInsetLeft.ZIndex = 0\n\tbackInsetLeft.Parent = backInset\n\tlocal backInsetRight = Instance.new("Frame")\n\tbackInsetRight.Name = "Back inset side right"\n\tbackInsetRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackInsetRight.Position = UDim2.fromScale(0.95, 0.5)\n\tbackInsetRight.Size = UDim2.fromScale(0.012, 0.78)\n\tbackInsetRight.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackInsetRight.BackgroundTransparency = 0.8\n\tbackInsetRight.BorderSizePixel = 0\n\tbackInsetRight.ZIndex = 0\n\tbackInsetRight.Parent = backInset\n\tlocal backMedallion = Instance.new("Frame")\n\tbackMedallion.Name = "Back medallion"\n\tbackMedallion.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallion.Position = UDim2.fromScale(0.5, 0.5)\n\tbackMedallion.Size = UDim2.fromScale(0.32, 0.20)\n\tbackMedallion.BackgroundColor3 = Color3.fromRGB(26, 22, 20)\n\tbackMedallion.BackgroundTransparency = 0.25\n\tbackMedallion.BorderSizePixel = 0\n\tbackMedallion.ZIndex = 0\n\tbackMedallion.Parent = back\n\tlocal backMedallionRing = Instance.new("UIStroke")\n\tbackMedallionRing.Name = "Back medallion ring"\n\tbackMedallionRing.Color = Color3.fromRGB(186, 176, 158)\n\tbackMedallionRing.Thickness = 1.5\n\tbackMedallionRing.Transparency = 0.4\n\tbackMedallionRing.ApplyStrokeMode = Enum.ApplyStrokeMode.Border\n\tbackMedallionRing.Parent = backMedallion\n\tlocal backMedallionBar = Instance.new("Frame")\n\tbackMedallionBar.Name = "Back medallion bar"\n\tbackMedallionBar.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallionBar.Position = UDim2.fromScale(0.5, 0.5)\n\tbackMedallionBar.Size = UDim2.fromScale(0.55, 0.08)\n\tbackMedallionBar.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackMedallionBar.BackgroundTransparency = 0.3\n\tbackMedallionBar.BorderSizePixel = 0\n\tbackMedallionBar.ZIndex = 0\n\tbackMedallionBar.Parent = backMedallion\n\tlocal backMedallionBarCapLeft = Instance.new("Frame")\n\tbackMedallionBarCapLeft.Name = "Back medallion end cap left"\n\tbackMedallionBarCapLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallionBarCapLeft.Position = UDim2.fromScale(0.225, 0.5)\n\tbackMedallionBarCapLeft.Size = UDim2.fromScale(0.02, 0.14)\n\tbackMedallionBarCapLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackMedallionBarCapLeft.BackgroundTransparency = 0.5\n\tbackMedallionBarCapLeft.BorderSizePixel = 0\n\tbackMedallionBarCapLeft.ZIndex = 1\n\tlocal backMedallionBarCapRight = Instance.new("Frame")\n\tbackMedallionBarCapRight.Name = "Back medallion end cap right"\n\tbackMedallionBarCapRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallionBarCapRight.Position = UDim2.fromScale(0.755, 0.5)\n\tbackMedallionBarCapRight.Size = UDim2.fromScale(0.02, 0.14)\n\tbackMedallionBarCapRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackMedallionBarCapRight.BackgroundTransparency = 0.5\n\tbackMedallionBarCapRight.BorderSizePixel = 0\n\tbackMedallionBarCapRight.ZIndex = 1\n\tbackMedallionBarCapRight.Parent = backMedallion\n\tbackMedallionBarCapLeft.Parent = backMedallion\n\tlocal backMedallionTop = Instance.new("Frame")\n\tbackMedallionTop.Name = "Back medallion top"\n\tbackMedallionTop.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallionTop.Position = UDim2.fromScale(0.5, 0.18)\n\tbackMedallionTop.Size = UDim2.fromScale(0.3, 0.04)\n\tbackMedallionTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackMedallionTop.BackgroundTransparency = 0.55\n\tbackMedallionTop.BorderSizePixel = 0\n\tbackMedallionTop.ZIndex = 1\n\tbackMedallionTop.Parent = backMedallion\n\tlocal backMedallionFoot = Instance.new("Frame")\n\tbackMedallionFoot.Name = "Back medallion foot"\n\tbackMedallionFoot.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallionFoot.Position = UDim2.fromScale(0.5, 0.82)\n\tbackMedallionFoot.Size = UDim2.fromScale(0.3, 0.04)\n\tbackMedallionFoot.BackgroundColor3 = Color3.fromRGB(23, 19, 16)\n\tbackMedallionFoot.BackgroundTransparency = 0.35\n\tbackMedallionFoot.BorderSizePixel = 0\n\tbackMedallionFoot.ZIndex = 1\n\tbackMedallionFoot.Parent = backMedallion\n\tlocal backMedallionSideLeft = Instance.new("Frame")\n\tbackMedallionSideLeft.Name = "Back medallion side rail left"\n\tbackMedallionSideLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallionSideLeft.Position = UDim2.fromScale(0.35, 0.5)\n\tbackMedallionSideLeft.Size = UDim2.fromScale(0.02, 0.64)\n\tbackMedallionSideLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackMedallionSideLeft.BackgroundTransparency = 0.55\n\tbackMedallionSideLeft.BorderSizePixel = 0\n\tbackMedallionSideLeft.ZIndex = 1\n\tbackMedallionSideLeft.Parent = backMedallion\n\tlocal backMedallionSideRight = Instance.new("Frame")\n\tbackMedallionSideRight.Name = "Back medallion side rail right"\n\tbackMedallionSideRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallionSideRight.Position = UDim2.fromScale(0.63, 0.5)\n\tbackMedallionSideRight.Size = UDim2.fromScale(0.02, 0.64)\n\tbackMedallionSideRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackMedallionSideRight.BackgroundTransparency = 0.55\n\tbackMedallionSideRight.BorderSizePixel = 0\n\tbackMedallionSideRight.ZIndex = 1\n\tbackMedallionSideRight.Parent = backMedallion\n\tfor _, bracket in ipairs({\n\t\t{ 0.06, 0.08, 0.10, 0.012 }, { 0.06, 0.08, 0.012, 0.06 },\n\t\t{ 0.84, 0.08, 0.10, 0.012 }, { 0.938, 0.08, 0.012, 0.06 },\n\t\t{ 0.06, 0.90, 0.10, 0.012 }, { 0.06, 0.86, 0.012, 0.06 },\n\t\t{ 0.84, 0.90, 0.10, 0.012 }, { 0.938, 0.86, 0.012, 0.06 },\n\t}) do\n\t\tlocal cornerMark = Instance.new("Frame")\n\t\tcornerMark.Name = "Back corner"\n\t\tcornerMark.Position = UDim2.fromScale(bracket[1], bracket[2])\n\t\tcornerMark.Size = UDim2.fromScale(bracket[3], bracket[4])\n\t\tcornerMark.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\t\tcornerMark.BackgroundTransparency = 0.7\n\t\tcornerMark.BorderSizePixel = 0\n\t\tcornerMark.ZIndex = 0\n\t\tcornerMark.Parent = backInset\n\tend\n\tfor _, cap in ipairs({\n\t\t{ 0.03, 0.04, 0.08, 0.015 }, { 0.03, 0.04, 0.015, 0.06 },\n\t\t{ 0.89, 0.04, 0.08, 0.015 }, { 0.955, 0.04, 0.015, 0.06 },\n\t\t{ 0.03, 0.945, 0.08, 0.015 }, { 0.03, 0.90, 0.015, 0.06 },\n\t\t{ 0.89, 0.945, 0.08, 0.015 }, { 0.955, 0.90, 0.015, 0.06 },\n\t}) do\n\t\tlocal frameCorner = Instance.new("Frame")\n\t\tframeCorner.Name = "Back frame corner"\n\t\tframeCorner.Position = UDim2.fromScale(cap[1], cap[2])\n\t\tframeCorner.Size = UDim2.fromScale(cap[3], cap[4])\n\t\tframeCorner.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\t\tframeCorner.BackgroundTransparency = 0.6\n\t\tframeCorner.BorderSizePixel = 0\n\t\tframeCorner.ZIndex = 0\n\t\tframeCorner.Parent = back\n\tend\n\tlocal backFrameTopRail = Instance.new("Frame")\n\tbackFrameTopRail.Name = "Back frame top rail"\n\tbackFrameTopRail.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackFrameTopRail.Position = UDim2.fromScale(0.5, 0.048)\n\tbackFrameTopRail.Size = UDim2.fromScale(0.78, 0.015)\n\tbackFrameTopRail.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackFrameTopRail.BackgroundTransparency = 0.6\n\tbackFrameTopRail.BorderSizePixel = 0\n\tbackFrameTopRail.ZIndex = 0\n\tlocal backFrameBaseRail = Instance.new("Frame")\n\tbackFrameBaseRail.Name = "Back frame base rail"\n\tbackFrameBaseRail.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackFrameBaseRail.Position = UDim2.fromScale(0.5, 0.952)\n\tbackFrameBaseRail.Size = UDim2.fromScale(0.78, 0.015)\n\tbackFrameBaseRail.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackFrameBaseRail.BackgroundTransparency = 0.6\n\tbackFrameBaseRail.BorderSizePixel = 0\n\tbackFrameBaseRail.ZIndex = 0\n\tbackFrameBaseRail.Parent = back\n\tbackFrameTopRail.Parent = back\n\tlocal holder = Instance.new("Frame")\n\tholder.Name = "Card holder"\n\tholder.Size = UDim2.fromScale(1, 1)\n\tholder.BackgroundTransparency = 1\n\tholder.Parent = gui\n\t-- pass 41: hide every old backing layer so only the card face shows around the floating card.\n\tbackShadow.Visible = false\n\tbackDrop.Visible = false\n\tback.Visible = false\n\treturn { part = part, gui = gui, slot = slot, girlId = girl and girl.id or nil, sig = nil }\nend\n\n-- PASS 201: BEHIND THE SHOULDER, NOT IN FRONT OF THE FACE. `-Z` is the way the body looks, so three offsets at\n-- `-4.4` and further out put the lead card straight over the face from any front view. They trail now: right, a\n-- little high, and behind.\n-- pass 30 Play walk-around fix kept: the lead Mica card sat at (3.2, 3.4, 4.4) and covered the FOLLOW THE\n-- BEAMS board at spawn. It sits further right and lower now; pass 31 lowers the other two cards too; cards stay on.\n-- pass 42: reject a NaN or infinite CFrame from the trail math so a bad frame never makes a card vanish.\nlocal function finiteCFrame(value, fallback)\n\tif typeof(value) ~= "CFrame" then\n\t\treturn fallback\n\tend\n\tlocal p = value.Position\n\tlocal finiteX = p.X == p.X and p.X ~= math.huge and p.X ~= -math.huge\n\tlocal finiteY = p.Y == p.Y and p.Y ~= math.huge and p.Y ~= -math.huge\n\tlocal finiteZ = p.Z == p.Z and p.Z ~= math.huge and p.Z ~= -math.huge\n\tif not finiteX or not finiteY or not finiteZ then\n\t\treturn fallback\n\tend\n\treturn value\nend\n\n-- pass 39: bring the wider floating cards closer to the camera, still right of the shoulder\n-- pass 40: keep the full 4.0 card size; the lead card clears the FOLLOW THE BEAMS board and the\n-- Lost Meridian portal by moving further right and lower while staying close on z\n-- pass 41: taller portrait card pulled back to the shoulder; lead offset 4.8, -1.7, 5.8, cards stay spaced\nlocal OFFSETS = {\n\t[1] = CFrame.new(4.8, -1.7, 5.8),\n\t[2] = CFrame.new(10.2, -1.0, 6.2),\n\t[3] = CFrame.new(15.2, -1.7, 5.6),\n}\n\nlocal PHONE_OFFSET_X = 13 / 5\n\nlocal function offsetFor(index)\n\tlocal i = tonumber(index)\n\tif not i or i ~= i or i == math.huge or i == -math.huge then\n\t\ti = 1\n\tend\n\ti = math.max(1, math.min(MAX_CARDS, math.floor(i)))\n\treturn OFFSETS[i] or OFFSETS[1]\nend\n\nlocal function companionSlotCFrame(rootPart, index)\n\tif typeof(rootPart) ~= "Instance" then\n\t\treturn nil\n\tend\n\tlocal cf = rootPart.CFrame\n\tif typeof(cf) ~= "CFrame" then\n\t\treturn nil\n\tend\n\tlocal target = cf * offsetFor(index)\n\ttarget = finiteCFrame(target, cf * offsetFor(1))\n\treturn finiteCFrame(target, nil)\nend\n\nlocal function viewportOffset(index, viewW)\n\tlocal w = tonumber(viewW) or 1280\n\tif w ~= w or w < 1 or w == math.huge then\n\t\tw = 1280\n\tend\n\tlocal i = math.max(1, math.min(MAX_CARDS, math.floor(tonumber(index) or 1)))\n\tif w < 430 and i == 1 then\n\t\treturn CFrame.new(PHONE_OFFSET_X, -1.7, 5.8)\n\tend\n\treturn offsetFor(i)\nend\n\nlocal function cardViewportLimit(): number\n\treturn partySlotLimit()\nend\n\nlocal function cardViewportSlots(viewW): number\n\treturn partySlotLimit(viewW)\nend\n\nlocal function partySlotLimit(viewW): number\n\tlocal w = tonumber(viewW)\n\tif w == nil then\n\t\tlocal camera = workspace.CurrentCamera\n\t\tw = (camera and camera.ViewportSize and tonumber(camera.ViewportSize.X)) or 1280\n\tend\n\tif w ~= w or w < 1 or w == math.huge then\n\t\tw = 1280\n\tend\n\tif w == -math.huge then\n\t\tw = 1280\n\tend\n\tif w < 700 then\n\t\treturn 1\n\tend\n\tif w < 1280 then\n\t\treturn 2\n\tend\n\treturn MAX_CARDS\nend\n\nlocal function rebuildCards()\n\tfor _, c in ipairs(cards) do\n\t\tc.part:Destroy()\n\tend\n\tcards = {}\n\ttable.clear(smoothed)\n\tlocal party = partyKey()\n\tlastParty = table.concat(party, ",")\n\tfor _, id in ipairs(party) do\n\t\tlocal girl = girlById(id)\n\t\tif girl and #cards < MAX_CARDS then\n\t\t\tlocal slot = #cards + 1\n\t\t\ttable.insert(cards, makeCard(slot, girl))\n\t\tend\n\tend\nend\n\n-- Pass 169: cards are built once per party change and art is drawn once, only when the girl\'s state changes.\nlocal function refreshCardArt()\n\tfor _, c in ipairs(cards) do\n\t\tlocal girl = girlById(c.girlId)\n\t\tlocal holder = c.gui:FindFirstChild("Card holder")\n\t\tif girl and holder then\n\t\t\tlocal sig = tostring(girl.met) .. "|" .. tostring(girl.bond or 0)\n\t\t\t\t.. "|" .. tostring(girl.name or "") .. "|" .. tostring(girl.rarity or "")\n\t\t\t\t.. "|" .. tostring(girl.zoneName or "") .. "|" .. tostring(CardArt.artId(girl))\n\t\t\tsig = sig .. "|" .. tostring(girl.family or "") .. "|" .. tostring(girl.role or "")\n\t\t\t\t.. "|" .. tostring(girl.crest or "") .. "|" .. tostring(girl.style or "")\n\t\t\t\t.. "|" .. tostring(girl.ability or "") .. "|" .. tostring(girl.level or "")\n\t\t\t\t.. "|" .. tostring(girl.familyColour) .. "|" .. tostring(girl.clothColour)\n\t\t\t\t.. "|" .. tostring(girl.trimColour) .. "|" .. tostring(girl.skinColour)\n\t\t\t\t.. "|" .. tostring(girl.hairColour) .. "|" .. tostring(girl.eyeColour)\n\t\t\t\t.. "|" .. tostring(girl.revealed or false)\n\t\t\tif sig ~= c.sig then\n\t\t\t\tc.sig = sig\n\t\t\t\tholder:ClearAllChildren()\n\t\t\t\tCardArt.draw(holder, CardArt.liveRow(girl), { met = girl.met, bond = CardArt.bondFraction(girl.bond), count = girl.level })\n\t\t\tend\n\t\tend\n\tend\nend\n\n-- Pass 15 round 15: a floating card never sits over a reveal card, the cinema, the Deep Well\n-- reveal or an open edge panel. Those overlays own the HUD while they are visible.\nlocal function overlayOpen(): boolean\n\tlocal pg = player:FindFirstChild("PlayerGui")\n\tif not pg then\n\t\treturn true\n\tend\n\tlocal attrOk, attrEdge = pcall(function()\n\t\treturn pg:GetAttribute("EdgeMenu")\n\tend)\n\tif not attrOk then\n\t\treturn true\n\tend\n\tlocal edge = pg:GetAttribute("EdgeMenu")\n\tif type(edge) == "string" and string.find(edge, "%S") then\n\t\treturn true\n\tend\n\tif edge == true or (type(edge) == "number" and edge == edge and edge ~= 0) then\n\t\treturn true\n\tend\n\tif pg:GetAttribute("HG_RevealCardOpen") == true then\n\t\treturn true\n\tend\n\tlocal revealCard = pg:GetAttribute("HG_RevealCardOpen")\n\tif revealCard == 1 or revealCard == "true" then\n\t\treturn true\n\tend\n\tif revealCard == "1" or revealCard == "True" then\n\t\treturn true\n\tend\n\tlocal function talkFlagOpen(): boolean\n\t\tlocal ok, value = pcall(function()\n\t\t\treturn pg:GetAttribute("HG_TalkOpen")\n\t\tend)\n\t\tif not ok then\n\t\t\treturn true\n\t\tend\n\t\tif value == true or value == 1 then\n\t\t\treturn true\n\t\tend\n\t\tif type(value) == "string" then\n\t\t\tlocal low = string.lower(string.match(value, "^%s*(.-)%s*$") or "")\n\t\t\treturn low == "true" or low == "1"\n\t\tend\n\t\treturn false\n\tend\n\tif talkFlagOpen() then\n\t\treturn true\n\tend\n\tlocal function safeReveal(guiName: string, childName: string): boolean\n\t\tlocal ok, value = pcall(function()\n\t\t\tlocal parent = pg:FindFirstChild(guiName)\n\t\t\tif not parent then\n\t\t\t\treturn false\n\t\t\tend\n\t\t\tlocal parentOk = (parent:IsA("ScreenGui") and parent.Enabled ~= false) or (parent:IsA("GuiObject") and parent.Visible == true)\n\t\t\tif not parentOk then\n\t\t\t\treturn false\n\t\t\tend\n\t\t\tlocal child = parent:FindFirstChild(childName)\n\t\t\treturn child ~= nil and child:IsA("GuiObject") and child.Visible == true\n\t\tend)\n\t\tif not ok then\n\t\t\treturn true\n\t\tend\n\t\treturn value == true\n\tend\n\tlocal function shown(guiName: string, childName: string): boolean\n\t\tlocal parent = pg:FindFirstChild(guiName)\n\t\tif not parent then\n\t\t\treturn false\n\t\tend\n\t\tlocal parentOk = (parent:IsA("ScreenGui") and parent.Enabled ~= false) or (parent:IsA("GuiObject") and parent.Visible == true)\n\t\tif not parentOk then\n\t\t\treturn false\n\t\tend\n\t\tlocal child = parent:FindFirstChild(childName)\n\t\treturn child ~= nil and child:IsA("GuiObject") and child.Visible == true\n\tend\n\tlocal function safeShown(guiName: string, childName: string): boolean\n\t\tlocal ok, value = pcall(shown, guiName, childName)\n\t\tif not ok then\n\t\t\treturn true\n\t\tend\n\t\treturn value == true\n\tend\n\tif safeReveal("VillageReveal", "Card") or safeReveal("GirlCards", "Reveal") or safeReveal("DeepWellGui", "Reveal") then\n\t\treturn true\n\tend\n\tif shown("VillageReveal", "Card") then\n\t\treturn true\n\tend\n\tif shown("GirlCards", "Reveal") then\n\t\treturn true\n\tend\n\tif shown("DeepWellGui", "Reveal") then\n\t\treturn true\n\tend\n\tif safeShown("HG_TalkScreen", "HG_TalkBox") then\n\t\treturn true\n\tend\n\tlocal talkOpen = nil\n\tlocal talkOk = pcall(function()\n\t\ttalkOpen = pg:GetAttribute("HG_TalkOpen")\n\tend)\n\tif not talkOk then\n\t\treturn true\n\tend\n\tif talkOpen == true or talkOpen == 1 or talkOpen == "true" or talkOpen == "1" or talkOpen == "True" then\n\t\treturn true\n\tend\n\tif talkFlagOpen() then\n\t\treturn true\n\tend\n\treturn false\nend\n\nlocal function cardsVisible()\n\treturn cardsOn and not overlayOpen()\nend\n\nlocal function applyCardVisibility()\n\tlocal show = cardsOn and not overlayOpen()\n\tshow = show and cardsVisible()\n\tlocal limit = cardViewportSlots()\n\tfor i, c in ipairs(cards) do\n\t\tc.gui.Enabled = show and i <= limit\n\tend\nend\n\n-- ---------------------------------------------------------------- refresh\n-- Pass 11 round 20: a push already carries fresh state, so redraw it without a second State call.\nlocal function redraw()\n\tsanitizeState()\n\tlocal key = table.concat(partyKey(), ",")\n\tif key ~= lastParty or #cards == 0 then\n\t\trebuildCards()\n\tend\n\trefreshCardArt()\n\tlocal show = cardsOn and not overlayOpen()\n\tshow = show and cardsVisible()\n\tfor i, c in ipairs(cards) do\n\t\tc.gui.Enabled = show\n\t\tif i > cardViewportLimit() then\n\t\t\tc.gui.Enabled = false\n\t\tend\n\tend\n\tapplyCardVisibility()\nend\n\nlocal function refresh()\n\tlocal ok, fresh = pcall(function()\n\t\treturn StateFn:InvokeServer()\n\tend)\n\tif ok and type(fresh) == "table" then\n\t\tstate = fresh\n\t\tif type(state.girls) ~= "table" then state.girls = {} end\n\t\tif type(state.party) ~= "table" then state.party = {} end\n\tend\n\tredraw()\nend\n\n-- ---------------------------------------------------------------- keys\nUserInputService.InputBegan:Connect(function(input, processed)\n\tif processed or UserInputService:GetFocusedTextBox() ~= nil then\n\t\treturn\n\tend\n\tif input.KeyCode == Enum.KeyCode.B then\n\t\tif overlayOpen() then\n\t\t\treturn\n\t\tend\n\t\tcardsOn = not cardsOn\n\t\tlocal show = cardsOn and not overlayOpen()\n\t\tshow = show and cardsVisible()\n\t\tfor i, c in ipairs(cards) do\n\t\t\tc.gui.Enabled = show\n\t\t\tif i > cardViewportLimit() then\n\t\t\t\tc.gui.Enabled = false\n\t\t\tend\n\t\tend\n\t\tapplyCardVisibility()\n\t\tprint(string.format("[Companions] floating cards %s", cardsOn and "on" or "off"))\n\tend\nend)\n\nchangedEvent.OnClientEvent:Connect(function(fresh)\n\tif type(fresh) == "table" then\n\t\tstate = fresh\n\t\tif type(state.girls) ~= "table" then state.girls = {} end\n\t\tif type(state.party) ~= "table" then state.party = {} end\n\tend\n\tredraw()\nend)\n\nif revealEvent then\n\trevealEvent.OnClientEvent:Connect(function(fresh, girlId)\n\t\tif type(fresh) == "table" then\n\t\t\tstate = fresh\n\t\t\tif type(state.girls) ~= "table" then state.girls = {} end\n\t\t\tif type(state.party) ~= "table" then state.party = {} end\n\t\tend\n\t\tlocal redrawOk, redrawErr = pcall(redraw)\n\t\tif not redrawOk then\n\t\t\tprint("[Companions] reveal refresh skipped: " .. tostring(redrawErr))\n\t\tend\n\t\tapplyCardVisibility()\n\tend)\nend\n\nplayer.CharacterAdded:Connect(function()\n\ttask.wait(0.6)\n\ttable.clear(smoothed)\n\trefresh()\n\tapplyCardVisibility()\nend)\n\n-- ---------------------------------------------------------------- the trail\ntask.spawn(function()\n\tlastParty = ""\n\trefresh()\n\tlocal t0 = os.clock()\n\tRunService.RenderStepped:Connect(function(dt)\n\t\tlocal show = cardsOn and not overlayOpen()\n\t\tshow = show and cardsVisible()\n\t\tfor i, c in ipairs(cards) do\n\t\t\tif c.gui.Enabled ~= show then\n\t\t\t\tc.gui.Enabled = show\n\t\t\tend\n\t\t\tif i > cardViewportLimit() then\n\t\t\t\tc.gui.Enabled = false\n\t\t\tend\n\t\tend\n\t\tlocal slotLimit = cardViewportSlots()\n\t\tfor i, c in ipairs(cards) do\n\t\t\tif i <= slotLimit and show and not c.gui.Enabled then\n\t\t\t\tc.gui.Enabled = true\n\t\t\telseif i > slotLimit and c.gui.Enabled then\n\t\t\t\tc.gui.Enabled = false\n\t\t\tend\n\t\tend\n\t\tif not show then\n\t\t\treturn\n\t\tend\n\t\tlocal r = root()\n\t\tif not r then\n\t\t\treturn\n\t\tend\n\t\tlocal t = os.clock() - t0\n\t\t-- the card breathes, and only a met girl\'s card does\n\t\tfor i, c in ipairs(cards) do\n\t\t\tlocal girl = girlById(c.girlId)\n\t\t\tif girl and girl.met then\n\t\t\t\tlocal breathe = 1 + math.sin(t * 1.1 + i) * 0.012\n\t\t\t\tc.gui.Size = UDim2.fromScale(CARD_W_SCALE * breathe, CARD_H_SCALE * breathe)\n\t\t\telseif girl then\n\t\t\t\tc.gui.Size = UDim2.fromScale(CARD_W_SCALE, CARD_H_SCALE)\n\t\t\tend\n\t\tend\n\t\tfor i, c in ipairs(cards) do\n\t\t\tlocal target = r.CFrame * offsetFor(i)\n\t\t\tlocal camera = workspace.CurrentCamera\n\t\t\ttarget = r.CFrame * viewportOffset(i, camera and camera.ViewportSize.X or 1280)\n\t\t\tlocal bob = CFrame.new(0, math.sin(t * 1.5 + i) * 0.12, 0)\n\t\t\ttarget = target * bob\n\t\t\ttarget = companionSlotCFrame(r, i) or target\n\t\t\ttarget = finiteCFrame(target, r.CFrame * offsetFor(1))\n\t\t\tif not target then\n\t\t\t\ttarget = companionSlotCFrame(r, 1) or target\n\t\t\tend\n\t\t\tlocal now = smoothed[c.slot]\n\t\t\tif not now then\n\t\t\t\tnow = target\n\t\t\telse\n\t\t\t\t-- a slow lerp gives the card its lag and its turn as the player runs\n\t\t\t\tnow = now:Lerp(target, math.clamp(dt * 9, 0, 1))\n\t\t\tend\n\t\t\tnow = finiteCFrame(now, target)\n\t\t\tsmoothed[c.slot] = now\n\t\t\tc.part.CFrame = now\n\t\tend\n\tend)\n\tprint(string.format("[Companions] %d floating cards, cards %s", #cards, cardsOn and "on" or "off"))\nend)\n'
+AssertionError: 'if type(id) == "string" then table.insert(parts, id) end' not found in '--!nonstrict\n-- StarterPlayerScripts/BetaClient/GirlCompanions\n-- Pass 60: her art card floats out to the right and trails behind with a slight lag, so it reads as a\n-- companion showing her off. B switches the floating cards. Nothing here binds the right mouse button.\n--\n-- PASS 200: THE SHOULDER COMPANION IS GONE, BY THE OWNER\'S WORD. This module drew a small character that rode\n-- the right shoulder, its own parts, its own behaviour states and its own lantern light. All of that is removed,\n-- and nothing else changes: the cards still float, trail, breathe and turn as they did.\n\nlocal Players = game:GetService("Players")\nlocal ReplicatedStorage = game:GetService("ReplicatedStorage")\nlocal RunService = game:GetService("RunService")\nlocal UserInputService = game:GetService("UserInputService")\n\nlocal player = Players.LocalPlayer\nlocal CardArt = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CardArt"))\nlocal function findWait(parent: Instance, name: string, tries: number?)\n\tlocal limit = tries or 60\n\tlocal found = parent:FindFirstChild(name)\n\tlocal n = 0\n\twhile not found and n < limit do\n\t\ttask.wait(0.5)\n\t\tfound = parent:FindFirstChild(name)\n\t\tn += 1\n\tend\n\treturn found\nend\nlocal remotes = findWait(ReplicatedStorage, "GirlCardRemotes")\nif not remotes then\n\tprint("[Companions] no GirlCardRemotes after 30 s: floating cards stay off, the rest of the HUD is unaffected")\n\treturn\nend\nlocal StateFn = findWait(remotes, "State", 20)\nlocal changedEvent = findWait(remotes, "Changed", 20)\nlocal revealEvent = findWait(remotes, "Reveal", 20)\nif not StateFn or not changedEvent then\n\tprint("[Companions] GirlCardRemotes is incomplete: floating cards stay off")\n\treturn\nend\n\nlocal state = { girls = {}, party = { "miner" } }\nlocal cardsOn = true\n-- pass 39: the redesigned face is wider and taller; the floating billboard grows to 4.0 studs wide\n-- and keeps the card\'s own shape\nlocal CARD_W_SCALE = 4.0\nlocal CARD_H_SCALE = CARD_W_SCALE * CardArt.H / CardArt.W\nlocal MAX_CARDS = 3\n-- pass 40: no lead shrink; the full redesigned card clears the town board and the Lost Meridian\n-- portal by its lead offset instead of a smaller billboard\n\nlocal folder = Instance.new("Folder")\nfolder.Name = "GirlCompanions"\nfolder.Parent = workspace\n\n-- floating cards live on their own parts, so they can trail and turn\nlocal cards = {} -- { part, gui, girlId, offset (CFrame), slot, sig }\nlocal smoothed = {} -- trail CFrame per card slot, cleared when cards rebuild\nlocal lastParty = ""\n\nlocal function partyList()\n\treturn type(state.party) == "table" and state.party or {}\nend\n\nlocal function partyKey()\n\tlocal parts = {}\n\tlocal seen = {}\n\tfor _, id in ipairs(partyList()) do\n\t\tif type(id) == "string" and not seen[id] and #parts < MAX_CARDS then\n\t\t\tseen[id] = true\n\t\t\ttable.insert(parts, id)\n\t\tend\n\tend\n\treturn parts\nend\n\n\nlocal function tableOf(value)\n\treturn type(value) == "table" and value or {}\nend\n\nlocal function sanitizeState()\n\tlocal rawGirls = tableOf(state.girls)\n\tlocal rawParty = tableOf(state.party)\n\tstate.girls = tableOf(state.girls)\n\tstate.party = tableOf(state.party)\n\tlocal girls = {}\n\tfor _, g in ipairs(rawGirls) do\n\t\tif type(g) == "table" and type(g.id) == "string" then\n\t\t\ttable.insert(girls, g)\n\t\tend\n\tend\n\tstate.girls = girls\n\tlocal party = {}\n\tfor _, id in ipairs(rawParty) do\n\t\tif type(id) == "string" then\n\t\t\ttable.insert(party, id)\n\t\tend\n\tend\n\tstate.party = party\nend\n\nlocal function girlById(id)\n\tlocal list = type(state.girls) == "table" and state.girls or {}\n\tfor _, g in ipairs(list) do\n\t\tif type(g) == "table" and g.id == id then\n\t\t\treturn g\n\t\tend\n\tend\n\treturn nil\nend\n\nlocal function root()\n\tlocal ch = player.Character\n\tlocal r = ch and ch:FindFirstChild("HumanoidRootPart")\n\tif not r or not r:IsA("BasePart") then\n\t\treturn nil\n\tend\n\treturn r\nend\n\n-- ---------------------------------------------------------------- the floating cards\nlocal function makeCard(slot, girl)\n\tlocal part = Instance.new("Part")\n\tpart.Name = "Card anchor " .. slot\n\tpart.Size = Vector3.new(0.2, 0.2, 0.2)\n\tpart.Transparency = 1\n\tpart.Anchored = true\n\tpart.CanCollide = false\n\tpart.CanQuery = false\n\tpart.CanTouch = false\n\tpart.CastShadow = false\n\tpart.Parent = folder\n\n\tlocal gui = Instance.new("BillboardGui")\n\tgui.Name = "Card " .. slot\n\tgui.Size = UDim2.fromScale(CARD_W_SCALE, CARD_H_SCALE)\n\tgui.AlwaysOnTop = false\n\tgui.LightInfluence = 0\n\tgui.MaxDistance = 120\n\tgui.Adornee = part\n\tgui.Parent = part\n\tgui.Enabled = false\n\tlocal backShadow = Instance.new("Frame")\n\tbackShadow.Name = "Back shadow"\n\tbackShadow.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadow.Position = UDim2.fromScale(0.5, 0.5)\n\tbackShadow.Size = UDim2.fromScale(1.14, 1.12)\n\tbackShadow.BackgroundColor3 = Color3.fromRGB(8, 7, 9)\n\tbackShadow.BackgroundTransparency = 0.72\n\tbackShadow.BorderSizePixel = 0\n\tbackShadow.ZIndex = 0\n\tbackShadow.Parent = gui\n\tlocal backShadowCorner = Instance.new("UICorner")\n\tbackShadowCorner.CornerRadius = UDim.new(0.1, 0)\n\tbackShadowCorner.Parent = backShadow\n\tlocal backShadowEdge = Instance.new("UIStroke")\n\tbackShadowEdge.Name = "Back shadow edge"\n\tbackShadowEdge.Color = Color3.fromRGB(110, 103, 92)\n\tbackShadowEdge.Thickness = 1\n\tbackShadowEdge.Transparency = 0.85\n\tbackShadowEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border\n\tbackShadowEdge.Parent = backShadow\n\tlocal backShadowBase = Instance.new("Frame")\n\tbackShadowBase.Name = "Back shadow base"\n\tbackShadowBase.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowBase.Position = UDim2.fromScale(0.5, 0.92)\n\tbackShadowBase.Size = UDim2.fromScale(0.82, 0.02)\n\tbackShadowBase.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackShadowBase.BackgroundTransparency = 0.82\n\tbackShadowBase.BorderSizePixel = 0\n\tbackShadowBase.ZIndex = 0\n\tbackShadowBase.Parent = backShadow\n\tlocal backShadowTop = Instance.new("Frame")\n\tbackShadowTop.Name = "Back shadow top"\n\tbackShadowTop.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowTop.Position = UDim2.fromScale(0.5, 0.08)\n\tbackShadowTop.Size = UDim2.fromScale(0.82, 0.02)\n\tbackShadowTop.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackShadowTop.BackgroundTransparency = 0.85\n\tbackShadowTop.BorderSizePixel = 0\n\tbackShadowTop.ZIndex = 0\n\tbackShadowTop.Parent = backShadow\n\tlocal backShadowLeft = Instance.new("Frame")\n\tbackShadowLeft.Name = "Back shadow side rail left"\n\tbackShadowLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowLeft.Position = UDim2.fromScale(0.08, 0.5)\n\tbackShadowLeft.Size = UDim2.fromScale(0.015, 0.82)\n\tbackShadowLeft.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackShadowLeft.BackgroundTransparency = 0.85\n\tbackShadowLeft.BorderSizePixel = 0\n\tbackShadowLeft.ZIndex = 0\n\tbackShadowLeft.Parent = backShadow\n\tlocal backShadowRight = Instance.new("Frame")\n\tbackShadowRight.Name = "Back shadow side rail right"\n\tbackShadowRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowRight.Position = UDim2.fromScale(0.92, 0.5)\n\tbackShadowRight.Size = UDim2.fromScale(0.015, 0.82)\n\tbackShadowRight.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackShadowRight.BackgroundTransparency = 0.85\n\tbackShadowRight.BorderSizePixel = 0\n\tbackShadowRight.ZIndex = 0\n\tbackShadowRight.Parent = backShadow\n\tlocal backShadowCornerTopLeft = Instance.new("Frame")\n\tbackShadowCornerTopLeft.Name = "Back shadow corner top left"\n\tbackShadowCornerTopLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowCornerTopLeft.Position = UDim2.fromScale(0.08, 0.08)\n\tbackShadowCornerTopLeft.Size = UDim2.fromScale(0.03, 0.03)\n\tbackShadowCornerTopLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackShadowCornerTopLeft.BackgroundTransparency = 0.85\n\tbackShadowCornerTopLeft.BorderSizePixel = 0\n\tbackShadowCornerTopLeft.ZIndex = 0\n\tbackShadowCornerTopLeft.Parent = backShadow\n\tlocal backShadowCornerTopRight = Instance.new("Frame")\n\tbackShadowCornerTopRight.Name = "Back shadow corner top right"\n\tbackShadowCornerTopRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowCornerTopRight.Position = UDim2.fromScale(0.89, 0.08)\n\tbackShadowCornerTopRight.Size = UDim2.fromScale(0.03, 0.03)\n\tbackShadowCornerTopRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackShadowCornerTopRight.BackgroundTransparency = 0.85\n\tbackShadowCornerTopRight.BorderSizePixel = 0\n\tbackShadowCornerTopRight.ZIndex = 0\n\tbackShadowCornerTopRight.Parent = backShadow\n\tlocal backShadowCornerBottomLeft = Instance.new("Frame")\n\tbackShadowCornerBottomLeft.Name = "Back shadow corner bottom left"\n\tbackShadowCornerBottomLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowCornerBottomLeft.Position = UDim2.fromScale(0.08, 0.91)\n\tbackShadowCornerBottomLeft.Size = UDim2.fromScale(0.03, 0.03)\n\tbackShadowCornerBottomLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackShadowCornerBottomLeft.BackgroundTransparency = 0.85\n\tbackShadowCornerBottomLeft.BorderSizePixel = 0\n\tbackShadowCornerBottomLeft.ZIndex = 0\n\tbackShadowCornerBottomLeft.Parent = backShadow\n\tlocal backShadowCornerBottomRight = Instance.new("Frame")\n\tbackShadowCornerBottomRight.Name = "Back shadow corner bottom right"\n\tbackShadowCornerBottomRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowCornerBottomRight.Position = UDim2.fromScale(0.89, 0.91)\n\tbackShadowCornerBottomRight.Size = UDim2.fromScale(0.03, 0.03)\n\tbackShadowCornerBottomRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackShadowCornerBottomRight.BackgroundTransparency = 0.85\n\tbackShadowCornerBottomRight.BorderSizePixel = 0\n\tbackShadowCornerBottomRight.ZIndex = 0\n\tbackShadowCornerBottomRight.Parent = backShadow\n\tlocal backDrop = Instance.new("Frame")\n\tbackDrop.Name = "Back drop"\n\tbackDrop.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackDrop.Position = UDim2.fromScale(0.5, 0.5)\n\tbackDrop.Size = UDim2.fromScale(1.08, 1.08)\n\tbackDrop.BackgroundColor3 = Color3.fromRGB(12, 10, 14)\n\tbackDrop.BackgroundTransparency = 0.55\n\tbackDrop.BorderSizePixel = 0\n\tbackDrop.ZIndex = 0\n\tbackDrop.Parent = gui\n\tlocal backDropCorner = Instance.new("UICorner")\n\tbackDropCorner.CornerRadius = UDim.new(0.09, 0)\n\tbackDropCorner.Parent = backDrop\n\tlocal backDropEdge = Instance.new("UIStroke")\n\tbackDropEdge.Name = "Back drop edge"\n\tbackDropEdge.Color = Color3.fromRGB(110, 103, 92)\n\tbackDropEdge.Thickness = 1\n\tbackDropEdge.Transparency = 0.7\n\tbackDropEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border\n\tbackDropEdge.Parent = backDrop\n\tlocal backDropBase = Instance.new("Frame")\n\tbackDropBase.Name = "Back drop base"\n\tbackDropBase.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackDropBase.Position = UDim2.fromScale(0.5, 0.94)\n\tbackDropBase.Size = UDim2.fromScale(0.82, 0.02)\n\tbackDropBase.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackDropBase.BackgroundTransparency = 0.85\n\tbackDropBase.BorderSizePixel = 0\n\tbackDropBase.ZIndex = 0\n\tbackDropBase.Parent = backDrop\n\tlocal backDropTop = Instance.new("Frame")\n\tbackDropTop.Name = "Back drop top"\n\tbackDropTop.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackDropTop.Position = UDim2.fromScale(0.5, 0.06)\n\tbackDropTop.Size = UDim2.fromScale(0.82, 0.02)\n\tbackDropTop.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackDropTop.BackgroundTransparency = 0.8\n\tbackDropTop.BorderSizePixel = 0\n\tbackDropTop.ZIndex = 0\n\tbackDropTop.Parent = backDrop\n\tfor _, cap in ipairs({\n\t\t{ 0.06, 0.06, 0.08, 0.018 }, { 0.06, 0.06, 0.012, 0.06 },\n\t\t{ 0.86, 0.06, 0.08, 0.018 }, { 0.928, 0.06, 0.012, 0.06 },\n\t\t{ 0.06, 0.922, 0.08, 0.018 }, { 0.06, 0.88, 0.012, 0.06 },\n\t\t{ 0.86, 0.922, 0.08, 0.018 }, { 0.928, 0.88, 0.012, 0.06 },\n\t}) do\n\t\tlocal dropCorner = Instance.new("Frame")\n\t\tdropCorner.Name = "Back drop corner"\n\t\tdropCorner.Position = UDim2.fromScale(cap[1], cap[2])\n\t\tdropCorner.Size = UDim2.fromScale(cap[3], cap[4])\n\t\tdropCorner.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\t\tdropCorner.BackgroundTransparency = 0.75\n\t\tdropCorner.BorderSizePixel = 0\n\t\tdropCorner.ZIndex = 0\n\t\tdropCorner.Parent = backDrop\n\tend\n\tlocal backDropSideLeft = Instance.new("Frame")\n\tbackDropSideLeft.Name = "Back drop side rail left"\n\tbackDropSideLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackDropSideLeft.Position = UDim2.fromScale(0.066, 0.5)\n\tbackDropSideLeft.Size = UDim2.fromScale(0.012, 0.78)\n\tbackDropSideLeft.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackDropSideLeft.BackgroundTransparency = 0.85\n\tbackDropSideLeft.BorderSizePixel = 0\n\tbackDropSideLeft.ZIndex = 0\n\tbackDropSideLeft.Parent = backDrop\n\tlocal backDropSideRight = Instance.new("Frame")\n\tbackDropSideRight.Name = "Back drop side rail right"\n\tbackDropSideRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackDropSideRight.Position = UDim2.fromScale(0.934, 0.5)\n\tbackDropSideRight.Size = UDim2.fromScale(0.012, 0.78)\n\tbackDropSideRight.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackDropSideRight.BackgroundTransparency = 0.85\n\tbackDropSideRight.BorderSizePixel = 0\n\tbackDropSideRight.ZIndex = 0\n\tbackDropSideRight.Parent = backDrop\n\tlocal back = Instance.new("Frame")\n\tback.Name = "Card back"\n\tback.AnchorPoint = Vector2.new(0.5, 0.5)\n\tback.Position = UDim2.fromScale(0.5, 0.5)\n\tback.Size = UDim2.fromScale(1.04, 1.03)\n\tback.BackgroundColor3 = Color3.fromRGB(18, 16, 14)\n\tback.BackgroundTransparency = 0.35\n\tback.BorderSizePixel = 0\n\tback.ZIndex = 0\n\tback.Parent = gui\n\tlocal backCorner = Instance.new("UICorner")\n\tbackCorner.CornerRadius = UDim.new(0.08, 0)\n\tbackCorner.Parent = back\n\tlocal backEdge = Instance.new("UIStroke")\n\tbackEdge.Name = "Back edge"\n\tbackEdge.Color = Color3.fromRGB(110, 103, 92)\n\tbackEdge.Thickness = 1\n\tbackEdge.Transparency = 0.6\n\tbackEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border\n\tbackEdge.Parent = back\n\tlocal backRim = Instance.new("Frame")\n\tbackRim.Name = "Back rim line"\n\tbackRim.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackRim.Position = UDim2.fromScale(0.5, 0.5)\n\tbackRim.Size = UDim2.fromScale(0.985, 0.99)\n\tbackRim.BackgroundTransparency = 1\n\tbackRim.BorderSizePixel = 0\n\tbackRim.ZIndex = 0\n\tbackRim.Parent = back\n\tlocal backRimCorner = Instance.new("UICorner")\n\tbackRimCorner.CornerRadius = UDim.new(0.07, 0)\n\tbackRimCorner.Parent = backRim\n\tlocal backRimEdge = Instance.new("UIStroke")\n\tbackRimEdge.Name = "Back rim edge"\n\tbackRimEdge.Color = Color3.fromRGB(110, 103, 92)\n\tbackRimEdge.Thickness = 1\n\tbackRimEdge.Transparency = 0.55\n\tbackRimEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border\n\tbackRimEdge.Parent = backRim\n\tlocal backSpine = Instance.new("Frame")\n\tbackSpine.Name = "Back spine line"\n\tbackSpine.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackSpine.Position = UDim2.fromScale(0.14, 0.5)\n\tbackSpine.Size = UDim2.fromScale(0.012, 0.76)\n\tbackSpine.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackSpine.BackgroundTransparency = 0.82\n\tbackSpine.BorderSizePixel = 0\n\tbackSpine.ZIndex = 0\n\tbackSpine.Parent = back\n\tlocal backSpineTop = Instance.new("Frame")\n\tbackSpineTop.Name = "Back spine top"\n\tbackSpineTop.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackSpineTop.Position = UDim2.fromScale(0.5, 0.04)\n\tbackSpineTop.Size = UDim2.fromScale(1, 0.03)\n\tbackSpineTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackSpineTop.BackgroundTransparency = 0.55\n\tbackSpineTop.BorderSizePixel = 0\n\tbackSpineTop.ZIndex = 1\n\tbackSpineTop.Parent = backSpine\n\tlocal backSpineFoot = Instance.new("Frame")\n\tbackSpineFoot.Name = "Back spine foot"\n\tbackSpineFoot.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackSpineFoot.Position = UDim2.fromScale(0.5, 0.96)\n\tbackSpineFoot.Size = UDim2.fromScale(1, 0.03)\n\tbackSpineFoot.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackSpineFoot.BackgroundTransparency = 0.6\n\tbackSpineFoot.BorderSizePixel = 0\n\tbackSpineFoot.ZIndex = 1\n\tbackSpineFoot.Parent = backSpine\n\tlocal backSpineTopNeck = Instance.new("Frame")\n\tbackSpineTopNeck.Name = "Back spine upper neck"\n\tbackSpineTopNeck.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackSpineTopNeck.Position = UDim2.fromScale(0.5, 0.09)\n\tbackSpineTopNeck.Size = UDim2.fromScale(1, 0.13)\n\tbackSpineTopNeck.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackSpineTopNeck.BackgroundTransparency = 0.75\n\tbackSpineTopNeck.BorderSizePixel = 0\n\tbackSpineTopNeck.ZIndex = 0\n\tlocal backSpineFootNeck = Instance.new("Frame")\n\tbackSpineFootNeck.Name = "Back spine lower neck"\n\tbackSpineFootNeck.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackSpineFootNeck.Position = UDim2.fromScale(0.5, 0.91)\n\tbackSpineFootNeck.Size = UDim2.fromScale(1, 0.13)\n\tbackSpineFootNeck.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackSpineFootNeck.BackgroundTransparency = 0.75\n\tbackSpineFootNeck.BorderSizePixel = 0\n\tbackSpineFootNeck.ZIndex = 0\n\tbackSpineFootNeck.Parent = backSpine\n\tbackSpineTopNeck.Parent = backSpine\n\tlocal backInset = Instance.new("Frame")\n\tbackInset.Name = "Back inset"\n\tbackInset.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackInset.Position = UDim2.fromScale(0.5, 0.5)\n\tbackInset.Size = UDim2.fromScale(0.9, 0.92)\n\tbackInset.BackgroundTransparency = 1\n\tbackInset.BorderSizePixel = 0\n\tbackInset.ZIndex = 0\n\tbackInset.Parent = back\n\tlocal backInsetCorner = Instance.new("UICorner")\n\tbackInsetCorner.CornerRadius = UDim.new(0.07, 0)\n\tbackInsetCorner.Parent = backInset\n\tlocal backInsetEdge = Instance.new("UIStroke")\n\tbackInsetEdge.Name = "Back inset edge"\n\tbackInsetEdge.Color = Color3.fromRGB(54, 47, 40)\n\tbackInsetEdge.Thickness = 1\n\tbackInsetEdge.Transparency = 0.5\n\tbackInsetEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border\n\tbackInsetEdge.Parent = backInset\n\tlocal backInsetTop = Instance.new("Frame")\n\tbackInsetTop.Name = "Back inset top"\n\tbackInsetTop.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackInsetTop.Position = UDim2.fromScale(0.5, 0.05)\n\tbackInsetTop.Size = UDim2.fromScale(0.82, 0.018)\n\tbackInsetTop.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackInsetTop.BackgroundTransparency = 0.78\n\tbackInsetTop.BorderSizePixel = 0\n\tbackInsetTop.ZIndex = 0\n\tbackInsetTop.Parent = backInset\n\tlocal backInsetFoot = Instance.new("Frame")\n\tbackInsetFoot.Name = "Back inset foot"\n\tbackInsetFoot.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackInsetFoot.Position = UDim2.fromScale(0.5, 0.95)\n\tbackInsetFoot.Size = UDim2.fromScale(0.82, 0.018)\n\tbackInsetFoot.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackInsetFoot.BackgroundTransparency = 0.85\n\tbackInsetFoot.BorderSizePixel = 0\n\tbackInsetFoot.ZIndex = 0\n\tbackInsetFoot.Parent = backInset\n\tlocal backInsetLeft = Instance.new("Frame")\n\tbackInsetLeft.Name = "Back inset side left"\n\tbackInsetLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackInsetLeft.Position = UDim2.fromScale(0.05, 0.5)\n\tbackInsetLeft.Size = UDim2.fromScale(0.012, 0.78)\n\tbackInsetLeft.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackInsetLeft.BackgroundTransparency = 0.8\n\tbackInsetLeft.BorderSizePixel = 0\n\tbackInsetLeft.ZIndex = 0\n\tbackInsetLeft.Parent = backInset\n\tlocal backInsetRight = Instance.new("Frame")\n\tbackInsetRight.Name = "Back inset side right"\n\tbackInsetRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackInsetRight.Position = UDim2.fromScale(0.95, 0.5)\n\tbackInsetRight.Size = UDim2.fromScale(0.012, 0.78)\n\tbackInsetRight.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackInsetRight.BackgroundTransparency = 0.8\n\tbackInsetRight.BorderSizePixel = 0\n\tbackInsetRight.ZIndex = 0\n\tbackInsetRight.Parent = backInset\n\tlocal backMedallion = Instance.new("Frame")\n\tbackMedallion.Name = "Back medallion"\n\tbackMedallion.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallion.Position = UDim2.fromScale(0.5, 0.5)\n\tbackMedallion.Size = UDim2.fromScale(0.32, 0.20)\n\tbackMedallion.BackgroundColor3 = Color3.fromRGB(26, 22, 20)\n\tbackMedallion.BackgroundTransparency = 0.25\n\tbackMedallion.BorderSizePixel = 0\n\tbackMedallion.ZIndex = 0\n\tbackMedallion.Parent = back\n\tlocal backMedallionRing = Instance.new("UIStroke")\n\tbackMedallionRing.Name = "Back medallion ring"\n\tbackMedallionRing.Color = Color3.fromRGB(186, 176, 158)\n\tbackMedallionRing.Thickness = 1.5\n\tbackMedallionRing.Transparency = 0.4\n\tbackMedallionRing.ApplyStrokeMode = Enum.ApplyStrokeMode.Border\n\tbackMedallionRing.Parent = backMedallion\n\tlocal backMedallionBar = Instance.new("Frame")\n\tbackMedallionBar.Name = "Back medallion bar"\n\tbackMedallionBar.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallionBar.Position = UDim2.fromScale(0.5, 0.5)\n\tbackMedallionBar.Size = UDim2.fromScale(0.55, 0.08)\n\tbackMedallionBar.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackMedallionBar.BackgroundTransparency = 0.3\n\tbackMedallionBar.BorderSizePixel = 0\n\tbackMedallionBar.ZIndex = 0\n\tbackMedallionBar.Parent = backMedallion\n\tlocal backMedallionBarCapLeft = Instance.new("Frame")\n\tbackMedallionBarCapLeft.Name = "Back medallion end cap left"\n\tbackMedallionBarCapLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallionBarCapLeft.Position = UDim2.fromScale(0.225, 0.5)\n\tbackMedallionBarCapLeft.Size = UDim2.fromScale(0.02, 0.14)\n\tbackMedallionBarCapLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackMedallionBarCapLeft.BackgroundTransparency = 0.5\n\tbackMedallionBarCapLeft.BorderSizePixel = 0\n\tbackMedallionBarCapLeft.ZIndex = 1\n\tlocal backMedallionBarCapRight = Instance.new("Frame")\n\tbackMedallionBarCapRight.Name = "Back medallion end cap right"\n\tbackMedallionBarCapRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallionBarCapRight.Position = UDim2.fromScale(0.755, 0.5)\n\tbackMedallionBarCapRight.Size = UDim2.fromScale(0.02, 0.14)\n\tbackMedallionBarCapRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackMedallionBarCapRight.BackgroundTransparency = 0.5\n\tbackMedallionBarCapRight.BorderSizePixel = 0\n\tbackMedallionBarCapRight.ZIndex = 1\n\tbackMedallionBarCapRight.Parent = backMedallion\n\tbackMedallionBarCapLeft.Parent = backMedallion\n\tlocal backMedallionTop = Instance.new("Frame")\n\tbackMedallionTop.Name = "Back medallion top"\n\tbackMedallionTop.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallionTop.Position = UDim2.fromScale(0.5, 0.18)\n\tbackMedallionTop.Size = UDim2.fromScale(0.3, 0.04)\n\tbackMedallionTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackMedallionTop.BackgroundTransparency = 0.55\n\tbackMedallionTop.BorderSizePixel = 0\n\tbackMedallionTop.ZIndex = 1\n\tbackMedallionTop.Parent = backMedallion\n\tlocal backMedallionFoot = Instance.new("Frame")\n\tbackMedallionFoot.Name = "Back medallion foot"\n\tbackMedallionFoot.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallionFoot.Position = UDim2.fromScale(0.5, 0.82)\n\tbackMedallionFoot.Size = UDim2.fromScale(0.3, 0.04)\n\tbackMedallionFoot.BackgroundColor3 = Color3.fromRGB(23, 19, 16)\n\tbackMedallionFoot.BackgroundTransparency = 0.35\n\tbackMedallionFoot.BorderSizePixel = 0\n\tbackMedallionFoot.ZIndex = 1\n\tbackMedallionFoot.Parent = backMedallion\n\tlocal backMedallionSideLeft = Instance.new("Frame")\n\tbackMedallionSideLeft.Name = "Back medallion side rail left"\n\tbackMedallionSideLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallionSideLeft.Position = UDim2.fromScale(0.35, 0.5)\n\tbackMedallionSideLeft.Size = UDim2.fromScale(0.02, 0.64)\n\tbackMedallionSideLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackMedallionSideLeft.BackgroundTransparency = 0.55\n\tbackMedallionSideLeft.BorderSizePixel = 0\n\tbackMedallionSideLeft.ZIndex = 1\n\tbackMedallionSideLeft.Parent = backMedallion\n\tlocal backMedallionSideRight = Instance.new("Frame")\n\tbackMedallionSideRight.Name = "Back medallion side rail right"\n\tbackMedallionSideRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallionSideRight.Position = UDim2.fromScale(0.63, 0.5)\n\tbackMedallionSideRight.Size = UDim2.fromScale(0.02, 0.64)\n\tbackMedallionSideRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackMedallionSideRight.BackgroundTransparency = 0.55\n\tbackMedallionSideRight.BorderSizePixel = 0\n\tbackMedallionSideRight.ZIndex = 1\n\tbackMedallionSideRight.Parent = backMedallion\n\tfor _, bracket in ipairs({\n\t\t{ 0.06, 0.08, 0.10, 0.012 }, { 0.06, 0.08, 0.012, 0.06 },\n\t\t{ 0.84, 0.08, 0.10, 0.012 }, { 0.938, 0.08, 0.012, 0.06 },\n\t\t{ 0.06, 0.90, 0.10, 0.012 }, { 0.06, 0.86, 0.012, 0.06 },\n\t\t{ 0.84, 0.90, 0.10, 0.012 }, { 0.938, 0.86, 0.012, 0.06 },\n\t}) do\n\t\tlocal cornerMark = Instance.new("Frame")\n\t\tcornerMark.Name = "Back corner"\n\t\tcornerMark.Position = UDim2.fromScale(bracket[1], bracket[2])\n\t\tcornerMark.Size = UDim2.fromScale(bracket[3], bracket[4])\n\t\tcornerMark.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\t\tcornerMark.BackgroundTransparency = 0.7\n\t\tcornerMark.BorderSizePixel = 0\n\t\tcornerMark.ZIndex = 0\n\t\tcornerMark.Parent = backInset\n\tend\n\tfor _, cap in ipairs({\n\t\t{ 0.03, 0.04, 0.08, 0.015 }, { 0.03, 0.04, 0.015, 0.06 },\n\t\t{ 0.89, 0.04, 0.08, 0.015 }, { 0.955, 0.04, 0.015, 0.06 },\n\t\t{ 0.03, 0.945, 0.08, 0.015 }, { 0.03, 0.90, 0.015, 0.06 },\n\t\t{ 0.89, 0.945, 0.08, 0.015 }, { 0.955, 0.90, 0.015, 0.06 },\n\t}) do\n\t\tlocal frameCorner = Instance.new("Frame")\n\t\tframeCorner.Name = "Back frame corner"\n\t\tframeCorner.Position = UDim2.fromScale(cap[1], cap[2])\n\t\tframeCorner.Size = UDim2.fromScale(cap[3], cap[4])\n\t\tframeCorner.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\t\tframeCorner.BackgroundTransparency = 0.6\n\t\tframeCorner.BorderSizePixel = 0\n\t\tframeCorner.ZIndex = 0\n\t\tframeCorner.Parent = back\n\tend\n\tlocal backFrameTopRail = Instance.new("Frame")\n\tbackFrameTopRail.Name = "Back frame top rail"\n\tbackFrameTopRail.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackFrameTopRail.Position = UDim2.fromScale(0.5, 0.048)\n\tbackFrameTopRail.Size = UDim2.fromScale(0.78, 0.015)\n\tbackFrameTopRail.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackFrameTopRail.BackgroundTransparency = 0.6\n\tbackFrameTopRail.BorderSizePixel = 0\n\tbackFrameTopRail.ZIndex = 0\n\tlocal backFrameBaseRail = Instance.new("Frame")\n\tbackFrameBaseRail.Name = "Back frame base rail"\n\tbackFrameBaseRail.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackFrameBaseRail.Position = UDim2.fromScale(0.5, 0.952)\n\tbackFrameBaseRail.Size = UDim2.fromScale(0.78, 0.015)\n\tbackFrameBaseRail.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackFrameBaseRail.BackgroundTransparency = 0.6\n\tbackFrameBaseRail.BorderSizePixel = 0\n\tbackFrameBaseRail.ZIndex = 0\n\tbackFrameBaseRail.Parent = back\n\tbackFrameTopRail.Parent = back\n\tlocal holder = Instance.new("Frame")\n\tholder.Name = "Card holder"\n\tholder.Size = UDim2.fromScale(1, 1)\n\tholder.BackgroundTransparency = 1\n\tholder.Parent = gui\n\t-- pass 41: hide every old backing layer so only the card face shows around the floating card.\n\tbackShadow.Visible = false\n\tbackDrop.Visible = false\n\tback.Visible = false\n\treturn { part = part, gui = gui, slot = slot, girlId = girl and girl.id or nil, sig = nil }\nend\n\n-- PASS 201: BEHIND THE SHOULDER, NOT IN FRONT OF THE FACE. `-Z` is the way the body looks, so three offsets at\n-- `-4.4` and further out put the lead card straight over the face from any front view. They trail now: right, a\n-- little high, and behind.\n-- pass 30 Play walk-around fix kept: the lead Mica card sat at (3.2, 3.4, 4.4) and covered the FOLLOW THE\n-- BEAMS board at spawn. It sits further right and lower now; pass 31 lowers the other two cards too; cards stay on.\n-- pass 42: reject a NaN or infinite CFrame from the trail math so a bad frame never makes a card vanish.\nlocal function finiteCFrame(value, fallback)\n\tif typeof(value) ~= "CFrame" then\n\t\treturn fallback\n\tend\n\tlocal p = value.Position\n\tlocal finiteX = p.X == p.X and p.X ~= math.huge and p.X ~= -math.huge\n\tlocal finiteY = p.Y == p.Y and p.Y ~= math.huge and p.Y ~= -math.huge\n\tlocal finiteZ = p.Z == p.Z and p.Z ~= math.huge and p.Z ~= -math.huge\n\tif not finiteX or not finiteY or not finiteZ then\n\t\treturn fallback\n\tend\n\treturn value\nend\n\n-- pass 39: bring the wider floating cards closer to the camera, still right of the shoulder\n-- pass 40: keep the full 4.0 card size; the lead card clears the FOLLOW THE BEAMS board and the\n-- Lost Meridian portal by moving further right and lower while staying close on z\n-- pass 41: taller portrait card pulled back to the shoulder; lead offset 4.8, -1.7, 5.8, cards stay spaced\nlocal OFFSETS = {\n\t[1] = CFrame.new(4.8, -1.7, 5.8),\n\t[2] = CFrame.new(10.2, -1.0, 6.2),\n\t[3] = CFrame.new(15.2, -1.7, 5.6),\n}\n\nlocal PHONE_OFFSET_X = 13 / 5\n\nlocal function offsetFor(index)\n\tlocal i = tonumber(index)\n\tif not i or i ~= i or i == math.huge or i == -math.huge then\n\t\ti = 1\n\tend\n\ti = math.max(1, math.min(MAX_CARDS, math.floor(i)))\n\treturn OFFSETS[i] or OFFSETS[1]\nend\n\nlocal function companionSlotCFrame(rootPart, index)\n\tif typeof(rootPart) ~= "Instance" then\n\t\treturn nil\n\tend\n\tlocal cf = rootPart.CFrame\n\tif typeof(cf) ~= "CFrame" then\n\t\treturn nil\n\tend\n\tlocal target = cf * offsetFor(index)\n\ttarget = finiteCFrame(target, cf * offsetFor(1))\n\treturn finiteCFrame(target, nil)\nend\n\nlocal function viewportOffset(index, viewW)\n\tlocal w = tonumber(viewW) or 1280\n\tif w ~= w or w < 1 or w == math.huge then\n\t\tw = 1280\n\tend\n\tlocal i = math.max(1, math.min(MAX_CARDS, math.floor(tonumber(index) or 1)))\n\tif w < 430 and i == 1 then\n\t\treturn CFrame.new(PHONE_OFFSET_X, -1.7, 5.8)\n\tend\n\treturn offsetFor(i)\nend\n\nlocal function cardViewportLimit(): number\n\treturn partySlotLimit()\nend\n\nlocal function cardViewportSlots(viewW): number\n\treturn partySlotLimit(viewW)\nend\n\nlocal function partySlotLimit(viewW): number\n\tlocal w = tonumber(viewW)\n\tif w == nil then\n\t\tlocal camera = workspace.CurrentCamera\n\t\tw = (camera and camera.ViewportSize and tonumber(camera.ViewportSize.X)) or 1280\n\tend\n\tif w ~= w or w < 1 or w == math.huge then\n\t\tw = 1280\n\tend\n\tif w == -math.huge then\n\t\tw = 1280\n\tend\n\tif w < 700 then\n\t\treturn 1\n\tend\n\tif w < 1280 then\n\t\treturn 2\n\tend\n\treturn MAX_CARDS\nend\n\nlocal function rebuildCards()\n\tfor _, c in ipairs(cards) do\n\t\tc.part:Destroy()\n\tend\n\tcards = {}\n\ttable.clear(smoothed)\n\tlocal party = partyKey()\n\tlastParty = table.concat(party, ",")\n\tfor _, id in ipairs(party) do\n\t\tlocal girl = girlById(id)\n\t\tif girl and #cards < MAX_CARDS then\n\t\t\tlocal slot = #cards + 1\n\t\t\ttable.insert(cards, makeCard(slot, girl))\n\t\tend\n\tend\nend\n\n-- Pass 169: cards are built once per party change and art is drawn once, only when the girl\'s state changes.\nlocal function refreshCardArt()\n\tfor _, c in ipairs(cards) do\n\t\tlocal girl = girlById(c.girlId)\n\t\tlocal holder = c.gui:FindFirstChild("Card holder")\n\t\tif girl and holder then\n\t\t\tlocal sig = tostring(girl.met) .. "|" .. tostring(girl.bond or 0)\n\t\t\t\t.. "|" .. tostring(girl.name or "") .. "|" .. tostring(girl.rarity or "")\n\t\t\t\t.. "|" .. tostring(girl.zoneName or "") .. "|" .. tostring(CardArt.artId(girl))\n\t\t\tsig = sig .. "|" .. tostring(girl.family or "") .. "|" .. tostring(girl.role or "")\n\t\t\t\t.. "|" .. tostring(girl.crest or "") .. "|" .. tostring(girl.style or "")\n\t\t\t\t.. "|" .. tostring(girl.ability or "") .. "|" .. tostring(girl.level or "")\n\t\t\t\t.. "|" .. tostring(girl.familyColour) .. "|" .. tostring(girl.clothColour)\n\t\t\t\t.. "|" .. tostring(girl.trimColour) .. "|" .. tostring(girl.skinColour)\n\t\t\t\t.. "|" .. tostring(girl.hairColour) .. "|" .. tostring(girl.eyeColour)\n\t\t\t\t.. "|" .. tostring(girl.revealed or false)\n\t\t\tif sig ~= c.sig then\n\t\t\t\tc.sig = sig\n\t\t\t\tholder:ClearAllChildren()\n\t\t\t\tCardArt.draw(holder, CardArt.liveRow(girl, CardArt.byId[girl.id]), { met = girl.met, bond = CardArt.bondFraction(girl.bond), count = girl.level })\n\t\t\tend\n\t\tend\n\tend\nend\n\n-- Pass 15 round 15: a floating card never sits over a reveal card, the cinema, the Deep Well\n-- reveal or an open edge panel. Those overlays own the HUD while they are visible.\nlocal function overlayOpen(): boolean\n\tlocal pg = player:FindFirstChild("PlayerGui")\n\tif not pg then\n\t\treturn true\n\tend\n\tlocal attrOk, attrEdge = pcall(function()\n\t\treturn pg:GetAttribute("EdgeMenu")\n\tend)\n\tif not attrOk then\n\t\treturn true\n\tend\n\tlocal edge = pg:GetAttribute("EdgeMenu")\n\tif type(edge) == "string" and string.find(edge, "%S") then\n\t\treturn true\n\tend\n\tif edge == true or (type(edge) == "number" and edge == edge and edge ~= 0) then\n\t\treturn true\n\tend\n\tif pg:GetAttribute("HG_RevealCardOpen") == true then\n\t\treturn true\n\tend\n\tlocal revealCard = pg:GetAttribute("HG_RevealCardOpen")\n\tif revealCard == 1 or revealCard == "true" then\n\t\treturn true\n\tend\n\tif revealCard == "1" or revealCard == "True" then\n\t\treturn true\n\tend\n\tlocal function talkFlagOpen(): boolean\n\t\tlocal ok, value = pcall(function()\n\t\t\treturn pg:GetAttribute("HG_TalkOpen")\n\t\tend)\n\t\tif not ok then\n\t\t\treturn true\n\t\tend\n\t\tif value == true or value == 1 then\n\t\t\treturn true\n\t\tend\n\t\tif type(value) == "string" then\n\t\t\tlocal low = string.lower(string.match(value, "^%s*(.-)%s*$") or "")\n\t\t\treturn low == "true" or low == "1"\n\t\tend\n\t\treturn false\n\tend\n\tif talkFlagOpen() then\n\t\treturn true\n\tend\n\tlocal function safeReveal(guiName: string, childName: string): boolean\n\t\tlocal ok, value = pcall(function()\n\t\t\tlocal parent = pg:FindFirstChild(guiName)\n\t\t\tif not parent then\n\t\t\t\treturn false\n\t\t\tend\n\t\t\tlocal parentOk = (parent:IsA("ScreenGui") and parent.Enabled ~= false) or (parent:IsA("GuiObject") and parent.Visible == true)\n\t\t\tif not parentOk then\n\t\t\t\treturn false\n\t\t\tend\n\t\t\tlocal child = parent:FindFirstChild(childName)\n\t\t\treturn child ~= nil and child:IsA("GuiObject") and child.Visible == true\n\t\tend)\n\t\tif not ok then\n\t\t\treturn true\n\t\tend\n\t\treturn value == true\n\tend\n\tlocal function shown(guiName: string, childName: string): boolean\n\t\tlocal parent = pg:FindFirstChild(guiName)\n\t\tif not parent then\n\t\t\treturn false\n\t\tend\n\t\tlocal parentOk = (parent:IsA("ScreenGui") and parent.Enabled ~= false) or (parent:IsA("GuiObject") and parent.Visible == true)\n\t\tif not parentOk then\n\t\t\treturn false\n\t\tend\n\t\tlocal child = parent:FindFirstChild(childName)\n\t\treturn child ~= nil and child:IsA("GuiObject") and child.Visible == true\n\tend\n\tlocal function safeShown(guiName: string, childName: string): boolean\n\t\tlocal ok, value = pcall(shown, guiName, childName)\n\t\tif not ok then\n\t\t\treturn true\n\t\tend\n\t\treturn value == true\n\tend\n\tif safeReveal("VillageReveal", "Card") or safeReveal("GirlCards", "Reveal") or safeReveal("DeepWellGui", "Reveal") then\n\t\treturn true\n\tend\n\tif shown("VillageReveal", "Card") then\n\t\treturn true\n\tend\n\tif shown("GirlCards", "Reveal") then\n\t\treturn true\n\tend\n\tif shown("DeepWellGui", "Reveal") then\n\t\treturn true\n\tend\n\tif safeShown("HG_TalkScreen", "HG_TalkBox") then\n\t\treturn true\n\tend\n\tlocal talkOpen = nil\n\tlocal talkOk = pcall(function()\n\t\ttalkOpen = pg:GetAttribute("HG_TalkOpen")\n\tend)\n\tif not talkOk then\n\t\treturn true\n\tend\n\tif talkOpen == true or talkOpen == 1 or talkOpen == "true" or talkOpen == "1" or talkOpen == "True" then\n\t\treturn true\n\tend\n\tif talkFlagOpen() then\n\t\treturn true\n\tend\n\treturn false\nend\n\nlocal function cardsVisible()\n\treturn cardsOn and not overlayOpen()\nend\n\nlocal function applyCardVisibility()\n\tlocal show = cardsOn and not overlayOpen()\n\tshow = show and cardsVisible()\n\tlocal limit = cardViewportSlots()\n\tfor i, c in ipairs(cards) do\n\t\tc.gui.Enabled = show and i <= limit\n\tend\nend\n\n-- ---------------------------------------------------------------- refresh\n-- Pass 11 round 20: a push already carries fresh state, so redraw it without a second State call.\nlocal function redraw()\n\tsanitizeState()\n\tlocal key = table.concat(partyKey(), ",")\n\tif key ~= lastParty or #cards == 0 then\n\t\trebuildCards()\n\tend\n\trefreshCardArt()\n\tlocal show = cardsOn and not overlayOpen()\n\tshow = show and cardsVisible()\n\tfor i, c in ipairs(cards) do\n\t\tc.gui.Enabled = show\n\t\tif i > cardViewportLimit() then\n\t\t\tc.gui.Enabled = false\n\t\tend\n\tend\n\tapplyCardVisibility()\nend\n\nlocal function refresh()\n\tlocal ok, fresh = pcall(function()\n\t\treturn StateFn:InvokeServer()\n\tend)\n\tif ok and type(fresh) == "table" then\n\t\tstate = fresh\n\t\tif type(state.girls) ~= "table" then state.girls = {} end\n\t\tif type(state.party) ~= "table" then state.party = {} end\n\tend\n\tredraw()\nend\n\n-- ---------------------------------------------------------------- keys\nUserInputService.InputBegan:Connect(function(input, processed)\n\tif processed or UserInputService:GetFocusedTextBox() ~= nil then\n\t\treturn\n\tend\n\tif input.KeyCode == Enum.KeyCode.B then\n\t\tif overlayOpen() then\n\t\t\treturn\n\t\tend\n\t\tcardsOn = not cardsOn\n\t\tlocal show = cardsOn and not overlayOpen()\n\t\tshow = show and cardsVisible()\n\t\tfor i, c in ipairs(cards) do\n\t\t\tc.gui.Enabled = show\n\t\t\tif i > cardViewportLimit() then\n\t\t\t\tc.gui.Enabled = false\n\t\t\tend\n\t\tend\n\t\tapplyCardVisibility()\n\t\tprint(string.format("[Companions] floating cards %s", cardsOn and "on" or "off"))\n\tend\nend)\n\nchangedEvent.OnClientEvent:Connect(function(fresh)\n\tif type(fresh) == "table" then\n\t\tstate = fresh\n\t\tif type(state.girls) ~= "table" then state.girls = {} end\n\t\tif type(state.party) ~= "table" then state.party = {} end\n\tend\n\tredraw()\nend)\n\nif revealEvent then\n\trevealEvent.OnClientEvent:Connect(function(fresh, girlId)\n\t\tif type(fresh) == "table" then\n\t\t\tstate = fresh\n\t\t\tif type(state.girls) ~= "table" then state.girls = {} end\n\t\t\tif type(state.party) ~= "table" then state.party = {} end\n\t\tend\n\t\tlocal redrawOk, redrawErr = pcall(redraw)\n\t\tif not redrawOk then\n\t\t\tprint("[Companions] reveal refresh skipped: " .. tostring(redrawErr))\n\t\tend\n\t\tapplyCardVisibility()\n\tend)\nend\n\nplayer.CharacterAdded:Connect(function()\n\ttask.wait(0.6)\n\ttable.clear(smoothed)\n\trefresh()\n\tapplyCardVisibility()\nend)\n\n-- ---------------------------------------------------------------- the trail\ntask.spawn(function()\n\tlastParty = ""\n\trefresh()\n\tlocal t0 = os.clock()\n\tRunService.RenderStepped:Connect(function(dt)\n\t\tlocal show = cardsOn and not overlayOpen()\n\t\tshow = show and cardsVisible()\n\t\tfor i, c in ipairs(cards) do\n\t\t\tif c.gui.Enabled ~= show then\n\t\t\t\tc.gui.Enabled = show\n\t\t\tend\n\t\t\tif i > cardViewportLimit() then\n\t\t\t\tc.gui.Enabled = false\n\t\t\tend\n\t\tend\n\t\tlocal slotLimit = cardViewportSlots()\n\t\tfor i, c in ipairs(cards) do\n\t\t\tif i <= slotLimit and show and not c.gui.Enabled then\n\t\t\t\tc.gui.Enabled = true\n\t\t\telseif i > slotLimit and c.gui.Enabled then\n\t\t\t\tc.gui.Enabled = false\n\t\t\tend\n\t\tend\n\t\tif not show then\n\t\t\treturn\n\t\tend\n\t\tlocal r = root()\n\t\tif not r then\n\t\t\treturn\n\t\tend\n\t\tlocal t = os.clock() - t0\n\t\t-- the card breathes, and only a met girl\'s card does\n\t\tfor i, c in ipairs(cards) do\n\t\t\tlocal girl = girlById(c.girlId)\n\t\t\tif girl and girl.met then\n\t\t\t\tlocal breathe = 1 + math.sin(t * 1.1 + i) * 0.012\n\t\t\t\tc.gui.Size = UDim2.fromScale(CARD_W_SCALE * breathe, CARD_H_SCALE * breathe)\n\t\t\telseif girl then\n\t\t\t\tc.gui.Size = UDim2.fromScale(CARD_W_SCALE, CARD_H_SCALE)\n\t\t\tend\n\t\tend\n\t\tfor i, c in ipairs(cards) do\n\t\t\tlocal target = r.CFrame * offsetFor(i)\n\t\t\tlocal camera = workspace.CurrentCamera\n\t\t\ttarget = r.CFrame * viewportOffset(i, camera and camera.ViewportSize.X or 1280)\n\t\t\tlocal bob = CFrame.new(0, math.sin(t * 1.5 + i) * 0.12, 0)\n\t\t\ttarget = target * bob\n\t\t\ttarget = companionSlotCFrame(r, i) or target\n\t\t\ttarget = finiteCFrame(target, r.CFrame * offsetFor(1))\n\t\t\tif not target then\n\t\t\t\ttarget = companionSlotCFrame(r, 1) or target\n\t\t\tend\n\t\t\tlocal now = smoothed[c.slot]\n\t\t\tif not now then\n\t\t\t\tnow = target\n\t\t\telse\n\t\t\t\t-- a slow lerp gives the card its lag and its turn as the player runs\n\t\t\t\tnow = now:Lerp(target, math.clamp(dt * 9, 0, 1))\n\t\t\tend\n\t\t\tnow = finiteCFrame(now, target)\n\t\t\tsmoothed[c.slot] = now\n\t\t\tc.part.CFrame = now\n\t\tend\n\tend)\n\tprint(string.format("[Companions] %d floating cards, cards %s", #cards, cardsOn and "on" or "off"))\nend)\n'
 
 ======================================================================
 FAIL: test_walk_loop_guard_inputs_and_flat_unit (scripts.test.test_map_pass19_round19.MapPass19Round19.test_walk_loop_guard_inputs_and_flat_unit)
@@ -78,12 +78,12 @@ FAIL: test_headless_negative_and_zero_pay_nothing (scripts.test.test_map_pass19_
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass19_round4.py", line 63, in test_headless_negative_and_zero_pay_nothing
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x000055ad6768e9b0	girls	2
-/tmp/tmpo7x0vfel/well194.spec.luau:219: BAD negative addDust leaves the balance alone, got 0
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005a46d81da9b0	girls	2
+/tmp/tmphty43uu2/well194.spec.luau:219: BAD negative addDust leaves the balance alone, got 0
 stacktrace:
 [C] function error
-/tmp/tmpo7x0vfel/well194.spec.luau:219 function want
-/tmp/tmpo7x0vfel/well194.spec.luau:1803
+/tmp/tmphty43uu2/well194.spec.luau:219 function want
+/tmp/tmphty43uu2/well194.spec.luau:1803
 
 
 ======================================================================
@@ -142,11 +142,11 @@ Traceback (most recent call last):
     self.run_headless(SPEC, "WALLET SHARDS DISPLAY OK add=38 topup=50 spend=0 glimmer=20")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass3_round14.py", line 127, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmppfo29kxg/wallet.spec.luau:48: BAD cut adds 38 Shards
+AssertionError: 0 != 1 : /tmp/tmpkl0u_tyv/wallet.spec.luau:48: BAD cut adds 38 Shards
 stacktrace:
 [C] function error
-/tmp/tmppfo29kxg/wallet.spec.luau:48 function want
-/tmp/tmppfo29kxg/wallet.spec.luau:330
+/tmp/tmpkl0u_tyv/wallet.spec.luau:48 function want
+/tmp/tmpkl0u_tyv/wallet.spec.luau:330
 
 
 ======================================================================
@@ -157,9 +157,9 @@ Traceback (most recent call last):
     self.run_headless(SPEC_AFTER, "RESPAWN AFTER WINDOW WARN OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass3_round20.py", line 218, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpsd0s2ana/pickaxe.spec.luau:151: attempt to index nil with 'Parent'
+AssertionError: 0 != 1 : /tmp/tmp2gslbfbd/pickaxe.spec.luau:151: attempt to index nil with 'Parent'
 stacktrace:
-/tmp/tmpsd0s2ana/pickaxe.spec.luau:151
+/tmp/tmp2gslbfbd/pickaxe.spec.luau:151
 
 
 ======================================================================
@@ -170,9 +170,9 @@ Traceback (most recent call last):
     self.run_headless(SPEC_WINDOW, "RESPAWN WINDOW QUIET OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass3_round20.py", line 218, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpkynf1hh5/pickaxe.spec.luau:151: attempt to index nil with 'Parent'
+AssertionError: 0 != 1 : /tmp/tmp42rqmsdg/pickaxe.spec.luau:151: attempt to index nil with 'Parent'
 stacktrace:
-/tmp/tmpkynf1hh5/pickaxe.spec.luau:151
+/tmp/tmp42rqmsdg/pickaxe.spec.luau:151
 
 
 ======================================================================
@@ -192,9 +192,9 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round14.py", line 280, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
-/tmp/tmpan48d0wy/juice.spec.luau:4456: attempt to call a nil value
+/tmp/tmp76hipjmt/juice.spec.luau:4530: attempt to call a nil value
 stacktrace:
-/tmp/tmpan48d0wy/juice.spec.luau:4456
+/tmp/tmp76hipjmt/juice.spec.luau:4530
 
 
 ======================================================================
@@ -206,9 +206,9 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round14.py", line 280, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
-/tmp/tmpuomm5l08/juice.spec.luau:4456: attempt to call a nil value
+/tmp/tmp01cs34g2/juice.spec.luau:4530: attempt to call a nil value
 stacktrace:
-/tmp/tmpuomm5l08/juice.spec.luau:4456
+/tmp/tmp01cs34g2/juice.spec.luau:4530
 
 
 ======================================================================
@@ -219,10 +219,10 @@ Traceback (most recent call last):
     self.run_spec(SPEC_REVEAL_THEN_BULK, "PASS4 R15 REVEAL BULK OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round15.py", line 292, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpzmfldkzk/deep.spec.luau:404: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmp5s438vtv/deep.spec.luau:404: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpzmfldkzk/deep.spec.luau:404 function makeButton
-/tmp/tmpzmfldkzk/deep.spec.luau:417
+/tmp/tmp5s438vtv/deep.spec.luau:404 function makeButton
+/tmp/tmp5s438vtv/deep.spec.luau:417
 
 
 ======================================================================
@@ -233,10 +233,10 @@ Traceback (most recent call last):
     self.run_spec(SPEC_BULK_THEN_REVEAL, "PASS4 R15 BULK REVEAL OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round15.py", line 292, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp2pvw2z5v/deep.spec.luau:404: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmphf_9r0yh/deep.spec.luau:404: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmp2pvw2z5v/deep.spec.luau:404 function makeButton
-/tmp/tmp2pvw2z5v/deep.spec.luau:417
+/tmp/tmphf_9r0yh/deep.spec.luau:404 function makeButton
+/tmp/tmphf_9r0yh/deep.spec.luau:417
 
 
 ======================================================================
@@ -247,10 +247,10 @@ Traceback (most recent call last):
     self.run_spec(SPEC_MID_FADE, "PASS4 R17 MID FADE OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round17.py", line 300, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpvdlzhvts/ready.spec.luau:406: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmp6jjlht7m/ready.spec.luau:406: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpvdlzhvts/ready.spec.luau:406 function makeButton
-/tmp/tmpvdlzhvts/ready.spec.luau:419
+/tmp/tmp6jjlht7m/ready.spec.luau:406 function makeButton
+/tmp/tmp6jjlht7m/ready.spec.luau:419
 
 
 ======================================================================
@@ -261,10 +261,10 @@ Traceback (most recent call last):
     self.run_spec(SPEC_TWO_READY, "PASS4 R17 TWO READY OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round17.py", line 300, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpp2e7s7rs/ready.spec.luau:406: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpxplpz9ti/ready.spec.luau:406: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpp2e7s7rs/ready.spec.luau:406 function makeButton
-/tmp/tmpp2e7s7rs/ready.spec.luau:419
+/tmp/tmpxplpz9ti/ready.spec.luau:406 function makeButton
+/tmp/tmpxplpz9ti/ready.spec.luau:419
 
 
 ======================================================================
@@ -276,9 +276,9 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round18.py", line 321, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
-/tmp/tmpqywi_fl6/banner.spec.luau:4482: attempt to call a nil value
+/tmp/tmpsbx679_l/banner.spec.luau:4556: attempt to call a nil value
 stacktrace:
-/tmp/tmpqywi_fl6/banner.spec.luau:4482
+/tmp/tmpsbx679_l/banner.spec.luau:4556
 
 
 ======================================================================
@@ -290,9 +290,9 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round18.py", line 321, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
-/tmp/tmpz3vc1l4v/banner.spec.luau:4482: attempt to call a nil value
+/tmp/tmpzzx4506_/banner.spec.luau:4556: attempt to call a nil value
 stacktrace:
-/tmp/tmpz3vc1l4v/banner.spec.luau:4482
+/tmp/tmpzzx4506_/banner.spec.luau:4556
 
 
 ======================================================================
@@ -304,11 +304,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round3.py", line 303, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [ToolOwn] ready: pickaxe, sack, lantern, spyglass, shield, bandage, equip remote up
-/tmp/tmpv01jl17m/toolown.spec.luau:189: BAD one hand-back
+/tmp/tmp3ehpo27z/toolown.spec.luau:189: BAD one hand-back
 stacktrace:
 [C] function error
-/tmp/tmpv01jl17m/toolown.spec.luau:189 function want
-/tmp/tmpv01jl17m/toolown.spec.luau:897
+/tmp/tmp3ehpo27z/toolown.spec.luau:189 function want
+/tmp/tmp3ehpo27z/toolown.spec.luau:897
 
 
 ======================================================================
@@ -320,11 +320,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round3.py", line 303, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [ToolOwn] ready: pickaxe, sack, lantern, spyglass, shield, bandage, equip remote up
-/tmp/tmpj4x9mb4p/toolown.spec.luau:189: BAD exactly one hand-back after the newest respawn
+/tmp/tmpxmyradfb/toolown.spec.luau:189: BAD exactly one hand-back after the newest respawn
 stacktrace:
 [C] function error
-/tmp/tmpj4x9mb4p/toolown.spec.luau:189 function want
-/tmp/tmpj4x9mb4p/toolown.spec.luau:903
+/tmp/tmpxmyradfb/toolown.spec.luau:189 function want
+/tmp/tmpxmyradfb/toolown.spec.luau:903
 
 
 ======================================================================
@@ -335,12 +335,12 @@ Traceback (most recent call last):
     self.run_spec(SPEC_BUSY, "PASS4 R6 BUSY LOCK OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round6.py", line 332, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x0000622ed6115b40	girls	2
-/tmp/tmpv39ysoia/well.spec.luau:217: BAD bulk is suspended in save
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x000064433bf59b40	girls	2
+/tmp/tmpro_aynzg/well.spec.luau:217: BAD bulk is suspended in save
 stacktrace:
 [C] function error
-/tmp/tmpv39ysoia/well.spec.luau:217 function want
-/tmp/tmpv39ysoia/well.spec.luau:1801
+/tmp/tmpro_aynzg/well.spec.luau:217 function want
+/tmp/tmpro_aynzg/well.spec.luau:1801
 
 
 ======================================================================
@@ -359,12 +359,12 @@ Traceback (most recent call last):
     self.run_spec(SPEC_SAME_FRAME, "PASS4 R6 SAME FRAME OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round6.py", line 332, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x0000635a870afab0	girls	2
-/tmp/tmpd3plf61h/well.spec.luau:217: BAD loaded balance is 500
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005ab592e01ab0	girls	2
+/tmp/tmpc_l6l35n/well.spec.luau:217: BAD loaded balance is 500
 stacktrace:
 [C] function error
-/tmp/tmpd3plf61h/well.spec.luau:217 function want
-/tmp/tmpd3plf61h/well.spec.luau:1797
+/tmp/tmpc_l6l35n/well.spec.luau:217 function want
+/tmp/tmpc_l6l35n/well.spec.luau:1797
 
 
 ======================================================================
@@ -375,12 +375,12 @@ Traceback (most recent call last):
     self.run_spec(SPEC_BULK, "PASS4 R7 BULK REFUND OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round7.py", line 326, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x0000650bf098db10	girls	2
-/tmp/tmppwgn_1us/well.spec.luau:217: BAD bulk succeeds
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x000060c7e9255b10	girls	2
+/tmp/tmpjcswh2ug/well.spec.luau:217: BAD bulk succeeds
 stacktrace:
 [C] function error
-/tmp/tmppwgn_1us/well.spec.luau:217 function want
-/tmp/tmppwgn_1us/well.spec.luau:1799
+/tmp/tmpjcswh2ug/well.spec.luau:217 function want
+/tmp/tmpjcswh2ug/well.spec.luau:1799
 
 
 ======================================================================
@@ -391,12 +391,12 @@ Traceback (most recent call last):
     self.run_spec(SPEC_SINGLE, "PASS4 R7 DUPLICATE REFUND OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round7.py", line 326, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005631532a0b00	girls	2
-/tmp/tmp_dj_q_33/well.spec.luau:217: BAD pull succeeds
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x000055cfcf494b00	girls	2
+/tmp/tmpsx8cdt3d/well.spec.luau:217: BAD pull succeeds
 stacktrace:
 [C] function error
-/tmp/tmp_dj_q_33/well.spec.luau:217 function want
-/tmp/tmp_dj_q_33/well.spec.luau:1799
+/tmp/tmpsx8cdt3d/well.spec.luau:217 function want
+/tmp/tmpsx8cdt3d/well.spec.luau:1799
 
 
 ======================================================================
@@ -407,12 +407,12 @@ Traceback (most recent call last):
     self.run_spec(SPEC_PERIODIC, "PASS4 R8 PERIODIC KEEPS OLD OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round8.py", line 331, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005bdc83481c90	girls	2
-/tmp/tmppk67mo_7/well.spec.luau:217: BAD successful load saves once, got 0
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x000059999e120c90	girls	2
+/tmp/tmpoq0xlbls/well.spec.luau:217: BAD successful load saves once, got 0
 stacktrace:
 [C] function error
-/tmp/tmppk67mo_7/well.spec.luau:217 function want
-/tmp/tmppk67mo_7/well.spec.luau:1818
+/tmp/tmpoq0xlbls/well.spec.luau:217 function want
+/tmp/tmpoq0xlbls/well.spec.luau:1818
 
 
 ======================================================================
@@ -423,12 +423,12 @@ Traceback (most recent call last):
     self.run_spec(SPEC_REMOVE, "PASS4 R8 REMOVE KEEPS OLD OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round8.py", line 331, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005f3bc46a9a70	girls	2
-/tmp/tmp9577e3lp/well.spec.luau:217: BAD failed load starts with a blank session profile
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x000060aafd553a70	girls	2
+/tmp/tmp70t6jy4c/well.spec.luau:217: BAD failed load starts with a blank session profile
 stacktrace:
 [C] function error
-/tmp/tmp9577e3lp/well.spec.luau:217 function want
-/tmp/tmp9577e3lp/well.spec.luau:1800
+/tmp/tmp70t6jy4c/well.spec.luau:217 function want
+/tmp/tmp70t6jy4c/well.spec.luau:1800
 
 
 ======================================================================
@@ -439,10 +439,10 @@ Traceback (most recent call last):
     self.run_spec(SPEC_CAMERA_SWAP, "PASS5 R19 CAMERA SWAP OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round19.py", line 310, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpmdvunxwl/deep.spec.luau:406: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpi5driz_d/deep.spec.luau:406: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpmdvunxwl/deep.spec.luau:406 function makeButton
-/tmp/tmpmdvunxwl/deep.spec.luau:414
+/tmp/tmpi5driz_d/deep.spec.luau:406 function makeButton
+/tmp/tmpi5driz_d/deep.spec.luau:414
 
 
 ======================================================================
@@ -453,10 +453,10 @@ Traceback (most recent call last):
     self.run_spec(SPEC_NO_CAMERA, "PASS5 R19 NO CAMERA OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round19.py", line 310, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp2a25xph5/deep.spec.luau:406: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmp452dfru_/deep.spec.luau:406: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmp2a25xph5/deep.spec.luau:406 function makeButton
-/tmp/tmp2a25xph5/deep.spec.luau:414
+/tmp/tmp452dfru_/deep.spec.luau:406 function makeButton
+/tmp/tmp452dfru_/deep.spec.luau:414
 
 
 ======================================================================
@@ -467,11 +467,11 @@ Traceback (most recent call last):
     self.run_spec(SPEC_BOTH, "PASS5 R6 BOTH OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round6.py", line 188, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpa20crw0k/regrow.spec.luau:80: BAD both seams spent
+AssertionError: 0 != 1 : /tmp/tmp5713dl1a/regrow.spec.luau:80: BAD both seams spent
 stacktrace:
 [C] function error
-/tmp/tmpa20crw0k/regrow.spec.luau:80 function want
-/tmp/tmpa20crw0k/regrow.spec.luau:692
+/tmp/tmp5713dl1a/regrow.spec.luau:80 function want
+/tmp/tmp5713dl1a/regrow.spec.luau:692
 
 
 ======================================================================
@@ -482,11 +482,11 @@ Traceback (most recent call last):
     self.run_spec(SPEC_OUTSIDE, "PASS5 R6 OUTSIDE OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round6.py", line 188, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpq_oig934/regrow.spec.luau:80: BAD outside seam breaks and is spent
+AssertionError: 0 != 1 : /tmp/tmpz93wok1n/regrow.spec.luau:80: BAD outside seam breaks and is spent
 stacktrace:
 [C] function error
-/tmp/tmpq_oig934/regrow.spec.luau:80 function want
-/tmp/tmpq_oig934/regrow.spec.luau:689
+/tmp/tmpz93wok1n/regrow.spec.luau:80 function want
+/tmp/tmpz93wok1n/regrow.spec.luau:689
 
 
 ======================================================================
@@ -497,9 +497,9 @@ Traceback (most recent call last):
     self.run_spec(SPEC_FACE, "PASS5 R8 FACE OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round8.py", line 206, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpa69e6wy4/seams.spec.luau:297: attempt to index nil with 'X'
+AssertionError: 0 != 1 : /tmp/tmpajg9u6b8/seams.spec.luau:297: attempt to index nil with 'X'
 stacktrace:
-/tmp/tmpa69e6wy4/seams.spec.luau:297
+/tmp/tmpajg9u6b8/seams.spec.luau:297
 
 
 ======================================================================
@@ -510,11 +510,11 @@ Traceback (most recent call last):
     self.run_spec(SPEC_PROMPT_ATTRS, "PASS5 R9 PROMPT ATTRS OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round9.py", line 200, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpompbje2u/attrs.spec.luau:78: BAD first prompt hit publishes MineStr 1
+AssertionError: 0 != 1 : /tmp/tmpdjvdajh_/attrs.spec.luau:78: BAD first prompt hit publishes MineStr 1
 stacktrace:
 [C] function error
-/tmp/tmpompbje2u/attrs.spec.luau:78 function want
-/tmp/tmpompbje2u/attrs.spec.luau:684
+/tmp/tmpdjvdajh_/attrs.spec.luau:78 function want
+/tmp/tmpdjvdajh_/attrs.spec.luau:684
 
 
 ======================================================================
@@ -525,11 +525,11 @@ Traceback (most recent call last):
     self.run_spec(SPEC_QUIET_ATTRS, "PASS5 R9 QUIET ATTRS OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round9.py", line 200, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpgvjp8u7s/attrs.spec.luau:78: BAD quiet break still spends the seam
+AssertionError: 0 != 1 : /tmp/tmpz8ox27nx/attrs.spec.luau:78: BAD quiet break still spends the seam
 stacktrace:
 [C] function error
-/tmp/tmpgvjp8u7s/attrs.spec.luau:78 function want
-/tmp/tmpgvjp8u7s/attrs.spec.luau:689
+/tmp/tmpz8ox27nx/attrs.spec.luau:78 function want
+/tmp/tmpz8ox27nx/attrs.spec.luau:689
 
 
 ======================================================================
@@ -541,11 +541,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass6_round2.py", line 182, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [BETA] mining ready and regrowing, nodes = 0, prompts = 1
-/tmp/tmplg7q_nmt/mining_prompts.spec.luau:84: BAD firing the outside prompt runs onPrompt
+/tmp/tmpiqed1b3m/mining_prompts.spec.luau:84: BAD firing the outside prompt runs onPrompt
 stacktrace:
 [C] function error
-/tmp/tmplg7q_nmt/mining_prompts.spec.luau:84 function want
-/tmp/tmplg7q_nmt/mining_prompts.spec.luau:694
+/tmp/tmpiqed1b3m/mining_prompts.spec.luau:84 function want
+/tmp/tmpiqed1b3m/mining_prompts.spec.luau:694
 
 
 ======================================================================
@@ -556,9 +556,9 @@ Traceback (most recent call last):
     self.run_spec(SPEC_PHYSICAL, "PASS6 R3 PHYSICAL OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass6_round3.py", line 173, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp_hv6jvu9/seam_box.spec.luau:328: attempt to index nil with 'X'
+AssertionError: 0 != 1 : /tmp/tmpxkn9biru/seam_box.spec.luau:328: attempt to index nil with 'X'
 stacktrace:
-/tmp/tmp_hv6jvu9/seam_box.spec.luau:328
+/tmp/tmpxkn9biru/seam_box.spec.luau:328
 
 
 ======================================================================
@@ -569,9 +569,9 @@ Traceback (most recent call last):
     self.run_spec(SPEC_SEAMS, "PASS6 R3 SEAMS OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass6_round3.py", line 173, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpz54l6h7t/seam_box.spec.luau:329: attempt to index nil with 'X'
+AssertionError: 0 != 1 : /tmp/tmp8efmn_ot/seam_box.spec.luau:329: attempt to index nil with 'X'
 stacktrace:
-/tmp/tmpz54l6h7t/seam_box.spec.luau:329
+/tmp/tmp8efmn_ot/seam_box.spec.luau:329
 
 
 ======================================================================
@@ -580,10 +580,10 @@ FAIL: test_headless_nil_camera_and_swap_resize_the_hint (scripts.test.test_map_p
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass6_round8.py", line 115, in test_headless_nil_camera_and_swap_resize_the_hint
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpdzti9x8j/minehint.spec.luau:44: attempt to call a nil value
+AssertionError: 0 != 1 : /tmp/tmpd674gbsv/minehint.spec.luau:44: attempt to call a nil value
 stacktrace:
-/tmp/tmpdzti9x8j/minehint.spec.luau:44 function screenWidth
-/tmp/tmpdzti9x8j/minehint.spec.luau:51
+/tmp/tmpd674gbsv/minehint.spec.luau:44 function screenWidth
+/tmp/tmpd674gbsv/minehint.spec.luau:51
 
 
 ======================================================================
@@ -595,9 +595,9 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass6_round9.py", line 67, in run_juice
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
-/tmp/tmpgiih_qjw/juice6.spec.luau:4482: attempt to call a nil value
+/tmp/tmpqvqoliqi/juice6.spec.luau:4556: attempt to call a nil value
 stacktrace:
-/tmp/tmpgiih_qjw/juice6.spec.luau:4482
+/tmp/tmpqvqoliqi/juice6.spec.luau:4556
 
 
 ======================================================================
@@ -609,9 +609,9 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass6_round9.py", line 67, in run_juice
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
-/tmp/tmp0ioz9582/juice6.spec.luau:4482: attempt to call a nil value
+/tmp/tmpzw5sf88y/juice6.spec.luau:4556: attempt to call a nil value
 stacktrace:
-/tmp/tmp0ioz9582/juice6.spec.luau:4482
+/tmp/tmpzw5sf88y/juice6.spec.luau:4556
 
 
 ======================================================================
@@ -622,12 +622,12 @@ Traceback (most recent call last):
     self.run_headless(SPEC_BULK, "PASS7 R1 BULK OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round1.py", line 77, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005adfc45a8b00	girls	2
-/tmp/tmpy_zi0h1j/well7.spec.luau:219: BAD reason wallet refused, got bad player
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x0000635ef98e9b00	girls	2
+/tmp/tmpwzxl6u7m/well7.spec.luau:219: BAD reason wallet refused, got bad player
 stacktrace:
 [C] function error
-/tmp/tmpy_zi0h1j/well7.spec.luau:219 function want
-/tmp/tmpy_zi0h1j/well7.spec.luau:1803
+/tmp/tmpwzxl6u7m/well7.spec.luau:219 function want
+/tmp/tmpwzxl6u7m/well7.spec.luau:1803
 
 
 ======================================================================
@@ -638,12 +638,12 @@ Traceback (most recent call last):
     self.run_headless(SPEC_PULL, "PASS7 R1 PULL OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round1.py", line 77, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005d08488feab0	girls	2
-/tmp/tmp5m6nsehw/well7.spec.luau:219: BAD reason wallet refused, got bad player
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x000058f203631ab0	girls	2
+/tmp/tmpisa1h7a_/well7.spec.luau:219: BAD reason wallet refused, got bad player
 stacktrace:
 [C] function error
-/tmp/tmp5m6nsehw/well7.spec.luau:219 function want
-/tmp/tmp5m6nsehw/well7.spec.luau:1803
+/tmp/tmpisa1h7a_/well7.spec.luau:219 function want
+/tmp/tmpisa1h7a_/well7.spec.luau:1803
 
 
 ======================================================================
@@ -654,10 +654,10 @@ Traceback (most recent call last):
     self.run_headless(SPEC_FALLBACK, "PASS7 R13 FALLBACK OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round13.py", line 81, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp7f81of3f/deep713.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmp9qka29dv/deep713.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmp7f81of3f/deep713.spec.luau:410 function makeButton
-/tmp/tmp7f81of3f/deep713.spec.luau:423
+/tmp/tmp9qka29dv/deep713.spec.luau:410 function makeButton
+/tmp/tmp9qka29dv/deep713.spec.luau:423
 
 
 ======================================================================
@@ -668,10 +668,10 @@ Traceback (most recent call last):
     self.run_headless(SPEC_FRESH, "PASS7 R13 FRESH OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round13.py", line 81, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmprzbv4bjw/deep713.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpst5vjy0g/deep713.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmprzbv4bjw/deep713.spec.luau:410 function makeButton
-/tmp/tmprzbv4bjw/deep713.spec.luau:423
+/tmp/tmpst5vjy0g/deep713.spec.luau:410 function makeButton
+/tmp/tmpst5vjy0g/deep713.spec.luau:423
 
 
 ======================================================================
@@ -682,10 +682,10 @@ Traceback (most recent call last):
     self.run_headless(SPEC_REFUSED, "PASS7 R14 REFUSED OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round14.py", line 63, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpk21id9pk/deep714.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmp93eg0lmx/deep714.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpk21id9pk/deep714.spec.luau:410 function makeButton
-/tmp/tmpk21id9pk/deep714.spec.luau:423
+/tmp/tmp93eg0lmx/deep714.spec.luau:410 function makeButton
+/tmp/tmp93eg0lmx/deep714.spec.luau:423
 
 
 ======================================================================
@@ -696,10 +696,10 @@ Traceback (most recent call last):
     self.run_headless(SPEC_STALE, "PASS7 R14 STALE OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round14.py", line 63, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp3oy075y4/deep714.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpwxobc57e/deep714.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmp3oy075y4/deep714.spec.luau:410 function makeButton
-/tmp/tmp3oy075y4/deep714.spec.luau:423
+/tmp/tmpwxobc57e/deep714.spec.luau:410 function makeButton
+/tmp/tmpwxobc57e/deep714.spec.luau:423
 
 
 ======================================================================
@@ -711,11 +711,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round16.py", line 182, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [ToolUse] ready: HG_ToolRemotes.HG_ToolUse guards sack, lantern, spyglass, shield, bandage, pickaxe
-/tmp/tmp8nfpeskj/tooluse716.spec.luau:91: BAD first lantern use lights
+/tmp/tmpr4cl5y25/tooluse716.spec.luau:91: BAD first lantern use lights
 stacktrace:
 [C] function error
-/tmp/tmp8nfpeskj/tooluse716.spec.luau:91 function want
-/tmp/tmp8nfpeskj/tooluse716.spec.luau:411
+/tmp/tmpr4cl5y25/tooluse716.spec.luau:91 function want
+/tmp/tmpr4cl5y25/tooluse716.spec.luau:411
 
 
 ======================================================================
@@ -727,11 +727,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round16.py", line 182, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [ToolUse] ready: HG_ToolRemotes.HG_ToolUse guards sack, lantern, spyglass, shield, bandage, pickaxe
-/tmp/tmpif1kyreo/tooluse716.spec.luau:91: BAD both tools on
+/tmp/tmpbrahz1f4/tooluse716.spec.luau:91: BAD both tools on
 stacktrace:
 [C] function error
-/tmp/tmpif1kyreo/tooluse716.spec.luau:91 function want
-/tmp/tmpif1kyreo/tooluse716.spec.luau:412
+/tmp/tmpbrahz1f4/tooluse716.spec.luau:91 function want
+/tmp/tmpbrahz1f4/tooluse716.spec.luau:412
 
 
 ======================================================================
@@ -743,11 +743,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round17.py", line 84, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [ToolUse] ready: HG_ToolRemotes.HG_ToolUse guards sack, lantern, spyglass, shield, bandage, pickaxe
-/tmp/tmp45wrw8ck/tooluse717.spec.luau:91: BAD two players get one timer each, got 0
+/tmp/tmpk9o52tnz/tooluse717.spec.luau:91: BAD two players get one timer each, got 0
 stacktrace:
 [C] function error
-/tmp/tmp45wrw8ck/tooluse717.spec.luau:91 function want
-/tmp/tmp45wrw8ck/tooluse717.spec.luau:414
+/tmp/tmpk9o52tnz/tooluse717.spec.luau:91 function want
+/tmp/tmpk9o52tnz/tooluse717.spec.luau:414
 
 
 ======================================================================
@@ -759,11 +759,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round17.py", line 84, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [ToolUse] ready: HG_ToolRemotes.HG_ToolUse guards sack, lantern, spyglass, shield, bandage, pickaxe
-/tmp/tmpy86r1gn6/tooluse717.spec.luau:91: BAD first use accepted and timer queued, got 0
+/tmp/tmpnud3lepw/tooluse717.spec.luau:91: BAD first use accepted and timer queued, got 0
 stacktrace:
 [C] function error
-/tmp/tmpy86r1gn6/tooluse717.spec.luau:91 function want
-/tmp/tmpy86r1gn6/tooluse717.spec.luau:419
+/tmp/tmpnud3lepw/tooluse717.spec.luau:91 function want
+/tmp/tmpnud3lepw/tooluse717.spec.luau:419
 
 
 ======================================================================
@@ -775,11 +775,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round4.py", line 213, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
-/tmp/tmpzf53i6gr/toolinput74.spec.luau:101: BAD spyglass zooms camera A, got 70
+/tmp/tmpnn2few6n/toolinput74.spec.luau:101: BAD spyglass zooms camera A, got 70
 stacktrace:
 [C] function error
-/tmp/tmpzf53i6gr/toolinput74.spec.luau:101 function want
-/tmp/tmpzf53i6gr/toolinput74.spec.luau:526
+/tmp/tmpnn2few6n/toolinput74.spec.luau:101 function want
+/tmp/tmpnn2few6n/toolinput74.spec.luau:526
 
 
 ======================================================================
@@ -791,11 +791,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round4.py", line 213, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
-/tmp/tmp4omwpz3z/toolinput74.spec.luau:101: BAD swap once keeps both cameras right
+/tmp/tmprretjjcj/toolinput74.spec.luau:101: BAD swap once keeps both cameras right
 stacktrace:
 [C] function error
-/tmp/tmp4omwpz3z/toolinput74.spec.luau:101 function want
-/tmp/tmp4omwpz3z/toolinput74.spec.luau:528
+/tmp/tmprretjjcj/toolinput74.spec.luau:101 function want
+/tmp/tmprretjjcj/toolinput74.spec.luau:528
 
 
 ======================================================================
@@ -807,11 +807,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round5.py", line 73, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
-/tmp/tmpxyxmzs3p/toolinput75.spec.luau:101: BAD blocking shield turns pale
+/tmp/tmpriwbzyj6/toolinput75.spec.luau:101: BAD blocking shield turns pale
 stacktrace:
 [C] function error
-/tmp/tmpxyxmzs3p/toolinput75.spec.luau:101 function want
-/tmp/tmpxyxmzs3p/toolinput75.spec.luau:524
+/tmp/tmpriwbzyj6/toolinput75.spec.luau:101 function want
+/tmp/tmpriwbzyj6/toolinput75.spec.luau:524
 
 
 ======================================================================
@@ -823,11 +823,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round5.py", line 73, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
-/tmp/tmpay48zmp1/toolinput75.spec.luau:101: BAD blocking shield turns pale
+/tmp/tmpg4fhkius/toolinput75.spec.luau:101: BAD blocking shield turns pale
 stacktrace:
 [C] function error
-/tmp/tmpay48zmp1/toolinput75.spec.luau:101 function want
-/tmp/tmpay48zmp1/toolinput75.spec.luau:524
+/tmp/tmpg4fhkius/toolinput75.spec.luau:101 function want
+/tmp/tmpg4fhkius/toolinput75.spec.luau:524
 
 
 ======================================================================
@@ -839,11 +839,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round8.py", line 159, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [BETA] mining ready and regrowing, nodes = 0, prompts = 1
-/tmp/tmpkns4dgk4/mining78.spec.luau:135: BAD firing the created prompt counts one hit, got 0
+/tmp/tmpbig8igi2/mining78.spec.luau:135: BAD firing the created prompt counts one hit, got 0
 stacktrace:
 [C] function error
-/tmp/tmpkns4dgk4/mining78.spec.luau:135 function want
-/tmp/tmpkns4dgk4/mining78.spec.luau:749
+/tmp/tmpbig8igi2/mining78.spec.luau:135 function want
+/tmp/tmpbig8igi2/mining78.spec.luau:749
 
 
 ======================================================================
@@ -855,11 +855,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass8_round2.py", line 66, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
-/tmp/tmpdisuilb_/tool82.spec.luau:101: BAD spyglass zooms camera A, got 70
+/tmp/tmp2gxhed8t/tool82.spec.luau:101: BAD spyglass zooms camera A, got 70
 stacktrace:
 [C] function error
-/tmp/tmpdisuilb_/tool82.spec.luau:101 function want
-/tmp/tmpdisuilb_/tool82.spec.luau:526
+/tmp/tmp2gxhed8t/tool82.spec.luau:101 function want
+/tmp/tmp2gxhed8t/tool82.spec.luau:526
 
 
 ======================================================================
@@ -870,10 +870,10 @@ Traceback (most recent call last):
     self.run_headless(SPEC_RACE, "PASS8 R20 RACE OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass8_round20.py", line 76, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp443p_ufj/deep820.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpcz3jm5zs/deep820.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmp443p_ufj/deep820.spec.luau:410 function makeButton
-/tmp/tmp443p_ufj/deep820.spec.luau:423
+/tmp/tmpcz3jm5zs/deep820.spec.luau:410 function makeButton
+/tmp/tmpcz3jm5zs/deep820.spec.luau:423
 
 
 ======================================================================
@@ -884,10 +884,10 @@ Traceback (most recent call last):
     self.run_headless(SPEC_RETRY, "PASS8 R4 RETRY OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass8_round4.py", line 67, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp7cue1c7r/deep84.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpdzgro_qm/deep84.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmp7cue1c7r/deep84.spec.luau:410 function makeButton
-/tmp/tmp7cue1c7r/deep84.spec.luau:423
+/tmp/tmpdzgro_qm/deep84.spec.luau:410 function makeButton
+/tmp/tmpdzgro_qm/deep84.spec.luau:423
 
 
 ======================================================================
@@ -898,13 +898,13 @@ Traceback (most recent call last):
     self.run_headless(SPEC_APPLY, "PASS9 R12 APPLY OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass9_round12.py", line 64, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp446xhiai/deep912.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpudw54510/deep912.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmp446xhiai/deep912.spec.luau:410 function makeButton
-/tmp/tmp446xhiai/deep912.spec.luau:423
+/tmp/tmpudw54510/deep912.spec.luau:410 function makeButton
+/tmp/tmpudw54510/deep912.spec.luau:423
 
 
 ----------------------------------------------------------------------
-Ran 1661 tests in 0.904s
+Ran 1661 tests in 0.822s
 
 FAILED (failures=66, errors=1, skipped=825)
