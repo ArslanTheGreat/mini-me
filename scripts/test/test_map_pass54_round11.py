@@ -21,7 +21,7 @@ class MapPass54Round11(unittest.TestCase):
             ):
                 self.assertIn(x, s, 'Ride.luau' + "/" + str(base))
             self.assertNotIn('\t\t\tmodels[player] = nil\n\t\t\tworn[player] = nil', s, 'Ride.luau' + "/" + str(base))
-        self.assertFalse((BETA / 'Ride.luau').exists(), 'map-only Ride.luau should not be in BETA')
+        self.assertTrue((MAP / 'Ride.luau').is_file(), 'origin BETA Ride.luau landed; map Ride.luau keeps pass 54/55 fixes')
 
 
 if __name__ == '__main__':

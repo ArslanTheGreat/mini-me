@@ -1,0 +1,14 @@
+{
+  "pass": 58,
+  "round": 17,
+  "map_file": "projects/hidden-gems/src/client/ZoneSoundscape.luau (map-only, no BETA copy)",
+  "area": "ZoneSoundscape character connections",
+  "fault": "ZoneSoundscape did not bind CharacterAdded or CharacterRemoving and kept no connection list.",
+  "fix": "Add connections and heartbeat locals; start() binds attribute, CharacterRemoving and CharacterAdded signals once under the started guard.",
+  "test": "scripts/test/test_map_pass58_round17.py",
+  "failed_first": "Ran 20 tests FAILED (failures=17, errors=3; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "4ec71e699",
+  "studio_play_frames": 0,
+  "test_only": true
+}

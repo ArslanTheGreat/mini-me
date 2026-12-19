@@ -14,7 +14,7 @@ class MapPass55Round11(unittest.TestCase):
             a = s.index('function Ride.start()')
             block = s[a:s.index('RunService.Heartbeat:Connect(function()', a)]
             self.assertIn('fn.OnServerInvoke = function(player, id)\n\t\tif typeof(player) ~= "Instance" or not player:IsA("Player") then\n\t\t\treturn { line = "No such ride" }\n\t\tend\n\t\tif id ~= nil and type(id) ~= "string" then', block, 'Ride.luau' + "/" + base.name)
-        self.assertFalse((BETA / 'Ride.luau').exists(), 'map-only Ride.luau should not be in BETA')
+        self.assertTrue((MAP / 'Ride.luau').is_file(), 'origin BETA Ride.luau landed; map Ride.luau keeps pass 54/55 fixes')
 
 
 if __name__ == '__main__':

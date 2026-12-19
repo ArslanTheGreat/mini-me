@@ -16,7 +16,7 @@ class MapPass54Round17(unittest.TestCase):
             self.assertIn('return false, "no ground ahead"', s, "Ride.luau" + "/" + str(base))
             a = s.index('local function clear(ch, hum, s)')
             self.assertIn('if ahead.Normal.Y < s.normal then return false, ahead.Normal.Y end', s[a:], "Ride.luau" + "/" + str(base))
-        self.assertFalse((BETA / 'Ride.luau').exists(), 'map-only Ride.luau should not be in BETA')
+        self.assertTrue((MAP / 'Ride.luau').is_file(), 'origin BETA Ride.luau landed; map Ride.luau keeps pass 54/55 fixes')
 
 
 if __name__ == '__main__':

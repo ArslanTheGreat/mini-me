@@ -107,6 +107,10 @@ CardArt.PENDING = {
 
 -- true when this girl has a picture to show
 function CardArt.hasPicture(g)
+	-- Pass 63: a missing or invalid art path falls back to the drawn plate before any image is made.
+	if CardArt.artId(g) ~= 0 and CardArt.artAssetPathFor ~= nil and CardArt.artAssetPathFor(g) == "" then
+		return false
+	end
 	return CardArt.artId(g) ~= 0
 end
 
@@ -994,6 +998,54 @@ local function artImage(g)
 end
 CardArt.artImage = artImage
 
+-- Pass 63: a picture that fails to load is hidden and leaves the drawn portrait and full title visible.
+local function hideBrokenPicture(picture)
+	if typeof(picture) ~= "Instance" then
+		return false
+	end
+	local ok = pcall(function()
+		picture.Visible = false
+		picture.ImageTransparency = 1
+		picture:SetAttribute("LoadState", "fallback")
+	end)
+	return ok
+end
+CardArt.hideBrokenPicture = hideBrokenPicture
+
+local function watchPicture(picture)
+	if typeof(picture) ~= "Instance" then
+		return false
+	end
+	local okMark = pcall(function()
+		picture:SetAttribute("LoadState", "pending")
+	end)
+	if not okMark then
+		return false
+	end
+	task.spawn(function()
+		local okLoad = pcall(function()
+			local ContentProvider = game:GetService("ContentProvider")
+			ContentProvider:PreloadAsync({ picture })
+		end)
+		if not okLoad then
+			hideBrokenPicture(picture)
+			return
+		end
+		local okProp, loaded = pcall(function()
+			return picture.IsLoaded
+		end)
+		if okProp and loaded == false then
+			hideBrokenPicture(picture)
+			return
+		end
+		pcall(function()
+			picture:SetAttribute("LoadState", "ready")
+		end)
+	end)
+	return true
+end
+CardArt.watchPicture = watchPicture
+
 local function faceImageOk(): boolean
 	local hero = CardArt.HERO
 	local data = CardArt.DATA
@@ -1522,6 +1574,7 @@ function CardArt.draw(parent, g, opts)
 		picture.ScaleType = Enum.ScaleType.Crop
 		picture.ZIndex = 2
 		picture.Parent = root
+		CardArt.watchPicture(picture)
 	end
 	local artInset = frame(art, "Art inset", UDim2.fromOffset(CardArt.ART_INSET.x, CardArt.ART_INSET.y),
 		UDim2.fromOffset(CardArt.ART_INSET.w, CardArt.ART_INSET.h), FRAME_INK)
@@ -2148,6 +2201,9 @@ textBoxRightCapTop.Parent = root
 					picture.Parent = hero
 			if not met then
 				picture:SetAttribute("AssetPath", nil)
+			end
+			if met then
+				CardArt.watchPicture(picture)
 			end
 		end
 	local heroEdge = frame(cover, "Hero edge", UDim2.fromOffset(CardArt.HERO.x, CardArt.HERO.y + CardArt.HERO.h - 1),

@@ -1,0 +1,14 @@
+{
+  "pass": 58,
+  "round": 6,
+  "map_file": "projects/hidden-gems/src/client/ZoneSoundscape.luau (map-only, no BETA copy)",
+  "area": "ZoneSoundscape street and indoor cues",
+  "fault": "Street and indoor beds had no cues or playback speeds.",
+  "fix": "Add street = SkyWind at 0.35 and indoor = ForestBirds at 0.9 in layerIds and speeds; both cues are existing looped SoundAssets entries.",
+  "test": "scripts/test/test_map_pass58_round06.py",
+  "failed_first": "Ran 20 tests FAILED (failures=17, errors=3; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "4ec71e699",
+  "studio_play_frames": 0,
+  "test_only": true
+}

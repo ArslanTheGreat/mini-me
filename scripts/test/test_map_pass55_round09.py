@@ -19,7 +19,7 @@ class MapPass55Round09(unittest.TestCase):
             self.assertIn('local count = p.inventory[id]', block, 'Ride.luau' + "/" + base.name)
             self.assertIn('type(count) == "number" and count == count and count > 0', block, 'Ride.luau' + "/" + base.name)
             self.assertIn('if riding ~= nil and (type(riding) ~= "string" or not KIND[riding]) then', block, 'Ride.luau' + "/" + base.name)
-        self.assertFalse((BETA / 'Ride.luau').exists(), 'map-only Ride.luau should not be in BETA')
+        self.assertTrue((MAP / 'Ride.luau').is_file(), 'origin BETA Ride.luau landed; map Ride.luau keeps pass 54/55 fixes')
 
 
 if __name__ == '__main__':

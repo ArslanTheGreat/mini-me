@@ -1,0 +1,14 @@
+{
+  "pass": 58,
+  "round": 20,
+  "map_file": "projects/hidden-gems/src/client/ZoneSoundscape.luau (map-only, no BETA copy)",
+  "area": "ZoneSoundscape stop cleanup and pass 57 compatibility",
+  "fault": "Stop must disconnect the new character and heartbeat hooks and clear respawnHold without breaking pass 57 zone lines.",
+  "fix": "Stop clears respawnHold, disconnects every connection and heartbeat, destroys beds and resets started; pass 57 ZONE_BEDS and zone lines stay present; 5 pass 57 ZoneSoundscape tests still pass.",
+  "test": "scripts/test/test_map_pass58_round20.py",
+  "failed_first": "Ran 20 tests FAILED (failures=17, errors=3; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "4ec71e699",
+  "studio_play_frames": 0,
+  "test_only": true
+}

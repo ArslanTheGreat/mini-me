@@ -16,7 +16,7 @@ class MapPass54Round14(unittest.TestCase):
             a = s.index('function Ride.start()')
             block = s[a:s.index('return "Ride ready"', a)]
             self.assertIn('hold[player] = nil', block, "Ride.luau" + "/" + str(base))
-        self.assertFalse((BETA / 'Ride.luau').exists(), 'map-only Ride.luau should not be in BETA')
+        self.assertTrue((MAP / 'Ride.luau').is_file(), 'origin BETA Ride.luau landed; map Ride.luau keeps pass 54/55 fixes')
 
 
 if __name__ == '__main__':
