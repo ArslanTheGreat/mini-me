@@ -7,6 +7,7 @@ local Growth=require(script.Parent.GemGrowth)
 local Ride=require(Beta.Ride)
 local ToolOwn=require(Beta.ToolOwn)
 local Config=require(game.ReplicatedStorage.Shared.Config)
+local PickaxeLadder=require(game.ReplicatedStorage.Shared.PickaxeLadder)
 local C=Config.outfitters
 local Market={}
 local ropes,locks={},{}
@@ -191,14 +192,40 @@ local function use(player,p,root,id,action)
 	return catalog[id].name.." look equipped"
 end
 
+local function pickRow(p)
+	local pick=math.clamp(math.floor(tonumber(p.pick) or 1),1,PickaxeLadder.MAX_TIER)
+	local nextPick=pick+1
+	if nextPick>PickaxeLadder.MAX_TIER then
+		return nil,pick
+	end
+	return PickaxeLadder.row(nextPick),pick
+end
+
 function Market.state(player)
 	local p=Save.profile(player)
 	local data=Growth.bag(p)
-	data.items=C.items
+	data.items={}
+	local row,pick=pickRow(p)
+	for _,item in ipairs(C.items) do
+		if item.id=="pick_up" then
+			if row then
+				table.insert(data.items,{id="pick_up",name=row.name,short="PICK",price=row.price,exp=row.exp,
+					note=string.format("Needs %d EXP. Blade changes in hand.",row.exp),use="Equip"})
+			else
+				table.insert(data.items,{id="pick_up",name="Top pickaxe tier",short="PICK",price=0,exp=0,
+					note="Top tier reached",use="Equip"})
+			end
+		else
+			table.insert(data.items,item)
+		end
+	end
 	data.owned={}
-	for _,item in C.items do data.owned[item.id]=(p.inventory[item.id] or 0)>0 end
+	for _,item in ipairs(data.items) do
+		if item.id~="pick_up" then data.owned[item.id]=(p.inventory[item.id] or 0)>0 end
+	end
 	data.spot=p.anchor and p.anchor.place==game.PlaceId or false
-	data.pick=p.pick or 1
+	data.pick=pick
+	data.pickAfter=pick
 	player:SetAttribute("HG_Chalk",(p.inventory.chalk or 0)>0)
 	return data
 end
@@ -218,12 +245,39 @@ function Market.request(player,id,action)
 	if not root or not hum or hum.Health<=0 then return {line="Wait for your character"} end
 	local owned=(p.inventory[id] or 0)>0
 	local message
-	if action=="buy" then
+	if action=="buy" and id=="pick_up" then
+		local row,pick=pickRow(p)
+		if not row then return {line="Top pickaxe tier reached"} end
+		local price=row.price or 0
+		local exp=row.exp or 0
+		local shortShards=price>0 and Wallet.balance(player,"shards")<price
+		local shortExp=exp>0 and Wallet.balance(player,"exp")<exp
+		if shortShards and shortExp then return {line="Not enough Shards and EXP"} end
+		if shortShards then return {line="Not enough Shards"} end
+		if shortExp then return {line="Not enough EXP"} end
+		if price>0 and not Wallet.spend(player,"shards",price,"shop "..row.name) then return {line="Not enough Shards"} end
+		if exp>0 and not Wallet.spend(player,"exp",exp,"shop "..row.name) then
+			if price>0 then Wallet.add(player,"shards",price,"refund "..row.name) end
+			return {line="Not enough EXP"}
+		end
+		p.pick=pick+1
+		Save.push(player)
+		local okSync,syncLine=pcall(ToolOwn.sync,player)
+		if not okSync then print("[Shop] ToolOwn.sync failed: "..tostring(syncLine)) end
+		local okEquip,equipLine=pcall(ToolOwn.equip,player,"pickaxe")
+		if not okEquip then print("[Shop] ToolOwn.equip failed: "..tostring(equipLine)) end
+		message="bought "..row.name
+		print(string.format("[Shop] %s bought %s for %d shards + %d exp, pick %d",player.Name,row.name,price,exp,pick+1))
+	elseif action=="buy" then
 		if owned then return {line="Already owned"} end
-		if (root.Position-C.position).Magnitude>C.reach then return {line="Visit the mine stall to buy"} end
-		-- 2026-12-19: a pick costs Shards and a little EXP, and the buy equips it at once so its level is live
+		if (root.Position-C.position).Magnitude>C.reach then return {line="Stand at the Outfitters counter in the market"} end
+		-- 2026-12-19: prices are Shards plus a little EXP; name the currency that is short.
 		local exp=item.exp or 0
-		if exp>0 and Wallet.balance(player,"exp")<exp then return {line="Not enough EXP"} end
+		local shortShards=item.price>0 and Wallet.balance(player,"shards")<item.price
+		local shortExp=exp>0 and Wallet.balance(player,"exp")<exp
+		if shortShards and shortExp then return {line="Not enough Shards and EXP"} end
+		if shortShards then return {line="Not enough Shards"} end
+		if shortExp then return {line="Not enough EXP"} end
 		if item.price>0 and not Wallet.spend(player,"shards",item.price,"Wellmouth "..id) then return {line="Not enough Shards"} end
 		if exp>0 and not Wallet.spend(player,"exp",exp,"Wellmouth "..id) then
 			if item.price>0 then Wallet.add(player,"shards",item.price,"refund "..id) end
@@ -247,6 +301,9 @@ function Market.request(player,id,action)
 	if action=="buy" then
 		local okToast,errToast=pcall(Save.toast,player,string.gsub(message,"^bought ","Bought "))
 		if not okToast then print("[Shop] toast update failed: "..tostring(errToast)) end
+	end
+	if action=="buy" and id=="pick_up" then
+		data.pickAfter=tonumber(p.pick) or data.pick
 	end
 	return data
 end

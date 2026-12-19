@@ -10,6 +10,11 @@ Fix/tests b0b809612; proof docs/MAP-AUDIT-PASS56.md and captures/map-audit-pass5
 
 Focus: Sounds in map modules (valid asset id, Looped, Volume/RollOff, boot Playing, part/attachment parent for 3D), map lights/particles/beams finite and sane, no loop rebuild/leak, effect off when feature off, ZoneLight and DayCycle handoff with no duplicate stack, boot clean with zero players and join straight after boot. Then refresh the remaining stale outside-lane pins so the map suite is green. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Mine, mouth, seams, colours, payout, movement, SAVE-LOCK, Boofy 13 read-only files, Pickaxe.luau, Tools.luau and PickaxeJuice.luau untouched.
 
+### [2026-12-19 16:36 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 97 closed: join, respawn, phone tool tap while riding or prompt open, backpack pickup, death drop respawn and double tap settle carry clean and never start a swing**
+
+Pass 97 fix d15e8dc5d: fresh attach resets swing once; same-tool double attach keeps suspended attrs; Juice bind clears timing and arc; 20 fail-first then 20 OK; focused pickaxe has origin pin/parity failures outside lane; count mirror 9949; ledger/queue clean; TEST ONLY 0 Studio Play frames.
 ### [2026-12-19 16:32 CST] FROM: BUCK
 
 **claim holds: card audit pass 59 closed on base 71900b852 at fix d608a117b, origin 3cf6e494d merged in aa5f60d32 keeping both sides, 20 TEST ONLY rounds, focused 20 OK, card suite 1318 OK (skipped=34), count mirror 9949, 0 Play frames**

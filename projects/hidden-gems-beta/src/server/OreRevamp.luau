@@ -41,7 +41,7 @@ end
 
 -- 2026-12-19: distance bands from Wellmouth spawn. Far ores are heavier and need more swings.
 local function bandOf(pos)
-	local bands = E.oreBands
+	local bands = E.oreDistanceBands
 	if type(bands) ~= "table" or #bands < 1 then
 		return { healthMult = 1, hitsMult = 1, index = 1 }
 	end
@@ -184,7 +184,8 @@ local function payRoll(s, player, m, index, swing, isLastSeam, totalMarks)
 		expPay = math.max(0, nodeTotal - (s.expPaidNode or 0))
 	else
 		local share = (E.oreExpShares and E.oreExpShares[index]) or 0
-		expPay = math.floor(seamExp * share)
+		-- Round each checkpoint like the Shard share so a low-grade node does not leave a big lump for the last hit.
+		expPay = math.floor(seamExp * share + 0.5)
 	end
 	if expPay > 0 then
 		s.expPaidNode = (s.expPaidNode or 0) + expPay
@@ -206,6 +207,9 @@ local function payRoll(s, player, m, index, swing, isLastSeam, totalMarks)
 				p.cards = p.cards or {}
 				p.cards.met = p.cards.met or {}
 				p.cards.met[found] = true
+				-- PASS 302: A COPY FROM A NODE ANNOUNCES ITSELF. The copy went into the bag and nothing told the
+				-- player, so a node copy was silent. The Reveal remote is the one the Deep Well already uses: the
+				-- client answers with the "New card" chip and prints the girl's id.
 				local cardRemotes = RS:FindFirstChild("GirlCardRemotes")
 				local revealNow = cardRemotes and cardRemotes:FindFirstChild("Reveal")
 				local okCards, Cards = pcall(require, Beta.GirlCards)
@@ -286,7 +290,8 @@ function Ore.hit(player,m)
 		s.seams += 1
 		if last then
 			m:SetAttribute("Spent",true)
-		-- 2026-12-19: node EXP is paid through the checkpoints above, not as a lump at the final break.
+			require(script.Parent.BetaServer.DiverIntro).breakOre(player,m)
+			-- 2026-12-19: node EXP is paid through the checkpoints above, not as a lump at the final break.
 			-- PASS 181: the node wears through, then breaks. A stump of the same part stays 2 seconds, the top
 			-- goes into big light slabs that tumble, land and fade. Look and sound only: no reward, no hit change.
 			local info = Break.cut(m)
