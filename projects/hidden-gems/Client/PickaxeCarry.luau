@@ -111,6 +111,9 @@ local FEEL_PASS_93 = 93
 -- Pickaxe feel pass 94: Ride.luau sets HG_Ride (string) for skates, bike and reli_bike; carry reads it with HG_Riding.
 local FEEL_PASS_94 = 94
 PickaxeCarry.FEEL_PASS_94 = 94
+-- Pickaxe feel pass 95: prompt open suspends carry, suspended swing reset writes once, and tool detach resets a swing in progress.
+local FEEL_PASS_95 = 95
+PickaxeCarry.FEEL_PASS_95 = 95
 -- Pickaxe feel pass 93: seat, hoverboard weld, platform stand, climb and swim suspend the carry and restore clean.
 PickaxeCarry.FEEL_PASS_93 = 93
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
@@ -453,6 +456,22 @@ function PickaxeCarry.isSwinging(character): boolean
 	return character:GetAttribute(PickaxeCarry.COMBO_PHASE_ATTR) == PickaxeCarry.COMBO_ACTIVE
 end
 
+-- Pickaxe feel pass 95: a card reveal or talk box prompt open pauses carry and cancels a held swing look.
+local function promptOpenNow(): boolean
+	local ok, open = pcall(function()
+		local gui = player and player:FindFirstChild("PlayerGui")
+		if gui == nil then
+			return false
+		end
+		if gui:GetAttribute("HG_RevealCardOpen") == true then
+			return true
+		end
+		local talk = gui:FindFirstChild("HG_TalkBox", true)
+		return talk ~= nil and talk:GetAttribute("TalkOpen") == true
+	end)
+	return ok and open == true
+end
+
 function PickaxeCarry.targetFor(tool, character): number
 	-- Pass 29 round 20: a non-Instance tool or character must not be read for its parent or class.
 	if typeof(tool) ~= "Instance" or typeof(character) ~= "Instance" then
@@ -539,6 +558,10 @@ function PickaxeCarry.targetFor(tool, character): number
 		return character:GetAttribute("HG_Ride") ~= nil and character:GetAttribute("HG_Ride") ~= ""
 	end)
 	if okCharRideId and charRideId then
+		return 0
+	end
+	-- Pickaxe feel pass 95: a card or talk prompt pauses carry during a swing too.
+	if promptOpenNow() then
 		return 0
 	end
 	if PickaxeCarry.isSwinging(character) then
@@ -3143,6 +3166,10 @@ local function ridingNow(character): boolean
 end
 
 local function suspendedFor(st): string?
+	-- Pickaxe feel pass 95: a card or talk prompt holds the carry off until it closes.
+	if promptOpenNow() then
+		return "prompt"
+	end
 	local reason = humanoidSuspended(st.character)
 	if reason then
 		return reason
@@ -3273,7 +3300,9 @@ function PickaxeCarry.step(dt)
 		st.lastTorsoLook = nil
 		if wasSwing then
 			-- Pickaxe feel pass 93: sitting or mounting mid-swing resets the next click to swing one.
+			-- Pickaxe feel pass 95: clear the swing flag so a held suspended frame writes the reset once, not every frame.
 			character:SetAttribute("HG_PickSwingReset", os.clock())
+			st.wasSwinging = false
 		end
 		setSuspendedAttrs(character, tool)
 		state = st
@@ -3827,6 +3856,8 @@ function PickaxeCarry.detach(tool, character)
 		return
 	end
 	-- Pickaxe feel pass 79: an unequip or swap drops the stray right grip before the joint restores.
+	-- Pickaxe feel pass 95: a tool swap or unequip during a swing resets the hit look timing once before the state is dropped.
+	local wasSwing = st.wasSwinging == true or PickaxeCarry.isSwinging(st.character)
 	dropStrayRightGrip(st.arm, st.handle, st.tool)
 	-- Pickaxe feel pass 77: a tool removed or player respawned mid-swing clears the cancel flags before the state is dropped.
 	st.wasSwinging = false
@@ -3844,6 +3875,9 @@ function PickaxeCarry.detach(tool, character)
 		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
 			clearAttributes(st.character, child)
 		end
+	end
+	if wasSwing then
+		st.character:SetAttribute("HG_PickSwingReset", os.clock())
 	end
 	state = nil
 end
@@ -3949,6 +3983,7 @@ print("[Carry] feel pass 90 ready: carry still agrees with juice passes 86-89; s
 print("[Carry] feel pass 91 ready: clean-up pass; pass 90 stage reader and carry attributes unchanged, no dead carry state")
 print("[Carry] feel pass 93 ready: seat, hoverboard HG_Riding, platform stand, climb and swim suspend the carry, restore the arm and grip, clear stray RightGrip, cancel a mid-swing look and return clean on dismount; long frame gaps clamp to 0.1 s")
 print("[Carry] feel pass 94 ready: HG_Riding true and HG_Ride non-empty id on player or character both suspend the carry for hoverboard, skates, bike and reli_bike; switching rides does not flicker, both gone clears, respawn reads the player ride again; no ride attribute is written")
+print("[Carry] feel pass 95 ready: card and talk prompt open suspend carry, suspended swing reset writes once, tool swap or unequip mid-swing makes one reset, clicks while suspended stay off, rapid pattern stages keep carry stage clean and bare hand stays off")
 
 return PickaxeCarry
 

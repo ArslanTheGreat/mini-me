@@ -111,6 +111,8 @@ local FEEL_PASS_92 = 92
 local FEEL_PASS_93 = 93
 -- Pickaxe feel pass 94: Ride.luau sets HG_Ride (string) for skates, bike and reli_bike; juice reads it with HG_Riding.
 local FEEL_PASS_94 = 94
+-- Pickaxe feel pass 95: prompt open cancels swing look, late server hit keeps one arc, rapid pattern clicks start clean.
+local FEEL_PASS_95 = 95
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -864,6 +866,8 @@ local state = {
 	lastComboPhase = nil,
 	-- Pickaxe feel pass 81: swing timing memory for frame drops, late clicks and hit look alignment.
 	lastSwingWall = nil,
+	-- Pickaxe feel pass 95: wall clock of the last shown arc so a server hit one frame late cannot draw a second arc.
+	lastArcWall = nil,
 	-- Pickaxe feel pass 82: touch drag memory so a swipe over the screen never starts a swing arc.
 	touchId = nil,
 	touchStart = nil,
@@ -904,6 +908,21 @@ local function cancelRideLookIfActive(character, value)
 	end
 end
 
+-- Pickaxe feel pass 95: a card reveal or talk box prompt open pauses hit juice and cancels a held swing look.
+local function promptOpenNow(): boolean
+	local ok, open = pcall(function()
+		if playerGui == nil then
+			return false
+		end
+		if playerGui:GetAttribute("HG_RevealCardOpen") == true then
+			return true
+		end
+		local talk = playerGui:FindFirstChild("HG_TalkBox", true)
+		return talk ~= nil and talk:GetAttribute("TalkOpen") == true
+	end)
+	return ok and open == true
+end
+
 -- Pickaxe feel pass 93: seated, riding, platform stand, climb and swim suspend the swing look and silence a held swing.
 local function suspendedReasonNow(character): string?
 	if not character or typeof(character) ~= "Instance" then
@@ -933,6 +952,10 @@ local function suspendedReasonNow(character): string?
 	end)
 	if okCharRideId and charRideId then
 		return "ride"
+	end
+	-- Pickaxe feel pass 95: a card or talk prompt pauses hit juice while it is open.
+	if promptOpenNow() then
+		return "prompt"
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
 	if not hum then
@@ -1432,6 +1455,8 @@ local function clearLook()
 	state.lastComboPhase = nil
 	-- Pickaxe feel pass 81: a look reset also clears the swing timing memory so the next click starts at swing one.
 	state.lastSwingWall = nil
+	-- Pickaxe feel pass 95: a look reset forgets the last shown arc so the next hit can show its own arc.
+	state.lastArcWall = nil
 	-- Pickaxe feel pass 82: a look reset also clears any touch drag memory.
 	state.touchId = nil
 	state.touchStart = nil
@@ -3832,6 +3857,8 @@ local function swingSlash()
 		return
 	end
 	state.swingSlashDone = true
+	-- Pickaxe feel pass 95: remember when this click showed its arc so a late server hit does not draw a second fallback arc.
+	state.lastArcWall = os.clock()
 	-- Pickaxe feel pass 91: one arc per click; the dead slashFrame write is gone.
 	runFx("slash", slash, at, profileNow().glow)
 end
@@ -5017,11 +5044,16 @@ local function onImpact(at, _tier, hitColour, breaking)
 	local breakingHit = breaking == true
 	state.impactBreaking = false
 	if not state.swingSlashDone then
-		state.impactBreaking = breakingHit
-		runFx("slash", slash, at, colour)
-		-- Pickaxe feel pass 81: the fallback slash marks this swing done and keeps the hit frame so a late frame or combo phase cannot play a second arc.
-		state.swingSlashDone = true
-		state.impactBreaking = false
+		-- Pickaxe feel pass 95: if this click already showed its arc before the combo went idle, a server hit one frame late keeps the hit look and skips the duplicate fallback arc.
+		local lateArc = type(state.lastArcWall) == "number" and (now - state.lastArcWall) <= 0.45
+		if not lateArc then
+			state.impactBreaking = breakingHit
+			runFx("slash", slash, at, colour)
+			-- Pickaxe feel pass 81: the fallback slash marks this swing done and keeps the hit frame so a late frame or combo phase cannot play a second arc.
+			state.swingSlashDone = true
+			state.lastArcWall = now
+			state.impactBreaking = false
+		end
 	end
 	runFx("sparks", sparks, at, colour)
 	state.impactBreaking = breakingHit
@@ -5121,6 +5153,8 @@ local function releaseTool()
 	state.lastComboPhase = nil
 	-- Pickaxe feel pass 81: putting the tool away clears the swing timing memory.
 	state.lastSwingWall = nil
+	-- Pickaxe feel pass 95: putting the tool away forgets the last shown arc.
+	state.lastArcWall = nil
 	-- Pickaxe feel pass 82: putting the tool away clears touch drag memory too.
 	state.touchId = nil
 	state.touchStart = nil
@@ -5170,12 +5204,42 @@ local function watchDestroy(tool)
 	end)
 end
 
+-- Pickaxe feel pass 95: a card or talk prompt open cancels a held swing look and clears its timing so the next click after close starts at swing one.
+local function cancelPromptLook(character)
+	if promptOpenNow() then
+		cancelSuspendedLook(character, "prompt")
+	end
+end
+
+local function watchTalkPrompt(gui, character)
+	local function bindTalk(box)
+		if box == nil or typeof(box) ~= "Instance" then
+			return
+		end
+		keep(box:GetAttributeChangedSignal("TalkOpen"):Connect(function()
+			if box:GetAttribute("TalkOpen") == true then
+				cancelPromptLook(character)
+			end
+		end))
+		if box:GetAttribute("TalkOpen") == true then
+			cancelPromptLook(character)
+		end
+	end
+	bindTalk(gui:FindFirstChild("HG_TalkBox", true))
+	keep(gui.DescendantAdded:Connect(function(child)
+		if child.Name == "HG_TalkBox" then
+			bindTalk(child)
+		end
+	end))
+end
+
 -- Pickaxe feel pass 93: sitting, mounting the board, platform stand, climb or swim cancels the held swing look and starts the next click at swing one.
 local function cancelSuspendedLook(character, reason: string)
 	state.swingSlashDone = false
 	state.lastComboPhase = nil
 	state.lastSwingFrame = nil
 	state.lastSwingWall = nil
+	state.lastArcWall = nil
 	clearTouchMemory()
 	clearLook()
 	print("[Juice] feel pass 93: " .. tostring(reason) .. " cancelled the swing look; next click starts at swing one")
@@ -5261,6 +5325,16 @@ local function watchCharacter(character)
 	keep(character:GetAttributeChangedSignal("HG_Ride"):Connect(function()
 		cancelRideLookIfActive(character, character:GetAttribute("HG_Ride"))
 	end))
+	-- Pickaxe feel pass 95: card reveal and talk prompt open cancel a held swing look; closing lets the next click start at swing one.
+	keep(playerGui:GetAttributeChangedSignal("HG_RevealCardOpen"):Connect(function()
+		if playerGui:GetAttribute("HG_RevealCardOpen") == true then
+			cancelPromptLook(character)
+		end
+	end))
+	watchTalkPrompt(playerGui, character)
+	if promptOpenNow() then
+		cancelPromptLook(character)
+	end
 	keep(character.ChildAdded:Connect(function(child)
 		if child:IsA("Tool") then
 			task.defer(function()
@@ -5307,6 +5381,7 @@ local function watchCharacter(character)
 		state.lastComboPhase = nil
 		state.lastSwingFrame = nil
 		state.lastSwingWall = nil
+		state.lastArcWall = nil
 				clearLook()
 	end))
 	keep(character:GetAttributeChangedSignal("HG_SwingFrameNow"):Connect(function()
@@ -5340,6 +5415,8 @@ local function watchCharacter(character)
 		-- Pickaxe feel pass 81: only a swing that already had a frame resets and restarts here, so a first click arcs once from the combo phase.
 		if fresh and type(last) == "number" then
 			state.swingSlashDone = false
+			-- Pickaxe feel pass 95: each fresh rapid-click frame may show its own arc, not reuse the last arc clock.
+			state.lastArcWall = nil
 							if character:GetAttribute("HG_ComboPhase") == "active" then
 				swingSlash()
 			end
@@ -5351,6 +5428,8 @@ local function watchCharacter(character)
 		local phase = character:GetAttribute("HG_ComboPhase")
 		if phase == "active" then
 			if state.lastComboPhase ~= "active" then
+				-- Pickaxe feel pass 95: a new rapid click may show its own arc even just after a late hit.
+				state.lastArcWall = nil
 				swingSlash()
 			end
 		else
@@ -5558,6 +5637,7 @@ print("[Juice] feel pass 91 ready: clean-up pass; phone floors and caps read fro
 print(string.format("[Juice] feel pass 92 ready: sound pool size 3, built %d at ready, root %s; three pooled sounds reused with stop before play, one hit per click, break knock once, ore pitch, silent bare hand and miss, pitch clamped %.1f-%.1f, cleanup on unequip, tier swap, respawn, teleport, rejoin and GUI hide or destroy, rare banner has no sound", #hitSounds, if hitSoundRoot ~= nil then "bound" else "unbound" end, SOUND_PITCH_MIN, SOUND_PITCH_MAX))
 print("[Juice] feel pass 93 ready: seat, hoverboard HG_Riding, platform stand, climb and swim cancel the held swing look at once, clear arc bar number and sound, and the next click starts at swing one; bare hand and miss stay silent")
 print("[Juice] feel pass 94 ready: HG_Riding true and HG_Ride non-empty id on player or character both cancel the held swing look at once for hoverboard, skates, bike and reli_bike; both signals watched, switching rides does not flicker, respawn reads the player ride again; no ride attribute is written")
+print("[Juice] feel pass 95 ready: card and talk prompt open cancel the held swing look, prompt close starts clean, tool swap or unequip clears the look and timing, rapid pattern clicks each arc once, a server hit one frame late keeps the hit look without a second arc, clicks while suspended stay silent")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))
