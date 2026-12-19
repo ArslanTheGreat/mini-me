@@ -86,6 +86,7 @@ python3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run
 # 8909 tests, stdlib only; this gate also runs the suite
 # 8749 tests, stdlib only; this gate also runs the suite
 # 8849 tests, stdlib only; this gate also runs the suite
+# 8969 tests, stdlib only; this gate also runs the suite
 # 8364 tests, stdlib only; this gate also runs the suite
 # 8266 tests, stdlib only; this gate also runs the suite
 

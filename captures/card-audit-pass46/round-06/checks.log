@@ -1,0 +1,2 @@
+FAIL FIRST on 39931382c: Pass 46 round 06: touch targets keep a 44 px minimum at 320-430 px for tabs and close pads.
+Result: FAIL on clean HEAD (see fail-first.log)

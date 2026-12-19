@@ -1,0 +1,7 @@
+{
+  "round": 15,
+  "test": "scripts/test/test_card_pass46_round15.py",
+  "title": "Pass 46 round 15: the face image fills the top half in Crop mode without stretching.",
+  "fail_first_base": "39931382c",
+  "result": "fixed; test passes"
+}

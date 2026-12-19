@@ -1,0 +1,16 @@
+{
+  "pass": 46,
+  "round": 6,
+  "title": "NpcTalk removing an NPC model mid-dialog leaves the box and last state stale",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "35565fdc0",
+  "test_file": "scripts/test/test_npc_pass46_round06.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/NpcTalk.luau",
+    "projects/hidden-gems/Server/NpcTalk.luau"
+  ]
+}

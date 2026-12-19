@@ -1,0 +1,2 @@
+FAIL FIRST on 39931382c: Pass 46 round 05: a scroll drag that starts on a card does not fire the card tap on release.
+Result: FAIL on clean HEAD (see fail-first.log)

@@ -1,0 +1,2 @@
+FAIL FIRST on 39931382c: Pass 46 round 20: bad or missing card art falls back to the plate with no red Output.
+Result: FAIL on clean HEAD (see fail-first.log)

@@ -1,0 +1,7 @@
+{
+  "round": 13,
+  "test": "scripts/test/test_card_pass46_round13.py",
+  "title": "Pass 46 round 13: every one of the 43 roster girls has a matching lowercase card art asset path.",
+  "fail_first_base": "39931382c",
+  "result": "fixed; test passes"
+}

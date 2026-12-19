@@ -1,0 +1,7 @@
+{
+  "round": 8,
+  "test": "scripts/test/test_card_pass46_round08.py",
+  "title": "Pass 46 round 08: detail scroll flings stop at the top and bottom with no elastic overscroll.",
+  "fail_first_base": "39931382c",
+  "result": "fixed; test passes"
+}

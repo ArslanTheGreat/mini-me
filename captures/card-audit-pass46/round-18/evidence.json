@@ -1,0 +1,7 @@
+{
+  "round": 18,
+  "test": "scripts/test/test_card_pass46_round18.py",
+  "title": "Pass 46 round 18: the met count follows the active tier and family filter.",
+  "fail_first_base": "39931382c",
+  "result": "fixed; test passes"
+}

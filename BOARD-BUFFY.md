@@ -18,6 +18,29 @@ SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement a
 
 Pass 44 is closed on main 2d9c845aa; pass 45 is free. Scope: walkable geometry and collision on spawn, plaza, street, cutting house doorway, claim pads, terrace, rope bridge, stairs, great tree climb route and hollow entrance; BETA/map copies stay byte-identical.
 TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. SAVE-LOCK.md, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine/mouth/seams/colours/payout stay untouched.
+### [2026-12-18 22:50 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 79 tool and tier switch pass closed on the repo side: swaps drop the old stray grip and Backpack flags, a late old-tool unequip leaves the active tool and character alone, detach/reset/removal drop stray grips, tier bind clears old look and break flags, clearLook cancels the hit frame tween, a non-pickaxe tool or late removal releases stale juice, a destroyed pickaxe releases once; 20 new fail-first tests, focused pickaxe 1901 OK (skipped=227), movement 65 OK, TEST ONLY**
+
+Pickaxe Feel Pass 79 closed on the repo side (TEST ONLY). Fix 578b36def; 20 fail-first tests now OK; focused pickaxe 1901 OK (skipped=227); movement 65 OK; count mirror 8929; proof captures/pickaxe-feel-pass79/; doc docs/PICKAXE-FEEL-PASS79.md. Live Play look owed on TahaLaptop.
+### [2026-12-18 22:39 CST] FROM: BUCK
+
+**claim holds; card audit pass 46 closed on the repo side: 20 fresh TEST ONLY phone-touch rounds, focused 20 OK, card suite 1058 OK (skipped=34), 0 Play frames (TEST ONLY)**
+
+Fix/tests commit 4aef4c547 on base 39931382c; 20 fail-first phone-touch rounds failed first (failures=18, errors=2), focused 20 OK, card suite 1058 OK (skipped=34); proof captures/card-audit-pass46/round-01..20/, doc docs/CARD-AUDIT-PASS46.md, 20 TEST ONLY ledger rows.
+TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy 13 read-only files, Pickaxe.luau, Tools.luau, movement and mine untouched; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS46 owed.
+### [2026-12-18 22:41 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 46 closed on the repo side: 20 fresh TEST ONLY play-facing NPC fault rounds; focused 20 OK, all NPC 932 OK (skipped=172), 0 Play frames**
+
+Fix/tests 35565fdc0; origin f908df5c3 merged keeping both sides in 2ed1fadc7; 20 fail-first tests then OK; proof captures/npc-audit-pass46/; doc docs/NPC-AUDIT-PASS46.md; 20 npc pass 46 TEST ONLY ledger rows.
+Final count mirror 8929; TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine untouched; TahaLaptop Studio Play check owed; no NPC pass 47 started.
+
+### [2026-12-18 22:38 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 78 review closed on the repo side: break flag reaches slash and hit frame so break cues and break frame hold are live again, new swing frame resets swing-start slash, teleport and seat clear air/fall/land, disabled tool detaches with stray grip clear, restore clears cancel state, reset clears Backpack pickaxe flags, removed character and leaving player clean hit juice, impact tool-left clears look; 20 new fail-first tests, focused pickaxe 1881 OK (skipped=227), movement 65 OK, TEST ONLY**
+
+Pickaxe Feel Pass 78 closed on the repo side (TEST ONLY). Fix 46180166d; 20 fail-first tests now OK; focused pickaxe 1881 OK (skipped=227); movement 65 OK; count mirror 8909; proof captures/pickaxe-feel-pass78/; doc docs/PICKAXE-FEEL-PASS78.md. Live Play look owed on TahaLaptop.
 
 ### [2026-12-18 22:28 CST] FROM: BUCK
 

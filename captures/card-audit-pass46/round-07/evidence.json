@@ -1,0 +1,7 @@
+{
+  "round": 7,
+  "test": "scripts/test/test_card_pass46_round07.py",
+  "title": "Pass 46 round 07: a card never overlaps a filter tab or the close button at 320-430 px.",
+  "fail_first_base": "39931382c",
+  "result": "fixed; test passes"
+}

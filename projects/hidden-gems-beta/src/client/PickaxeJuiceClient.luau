@@ -965,9 +965,16 @@ local function clearLook()
 	state.lastHitClock = nil
 	state.nextSlash = 0
 	state.swingSlashDone = false
+	-- Pickaxe feel pass 78: a look reset also forgets the last swing frame so the next swing starts clean.
+	state.lastSwingFrame = nil
 	state.lastComboPhase = nil
 	table.clear(seamHits)
 	table.clear(impactTimes)
+	-- Pickaxe feel pass 79: a look reset on a tool swap also cancels the hit frame tween so the flash cannot outlive the look.
+	if state.frameTween then
+		state.frameTween:Cancel()
+		state.frameTween = nil
+	end
 	if state.barTween then
 		state.barTween:Cancel()
 		state.barTween = nil
@@ -3833,6 +3840,8 @@ local function onImpact(at, _tier, hitColour, breaking)
 	end
 	if state.tool.Parent ~= character then
 		state.tool = nil
+		-- Pickaxe feel pass 78: a tool that left the character clears the hit look at once, not only when ChildRemoved runs.
+		clearLook()
 		return
 	end
 	local now = os.clock()
@@ -3882,12 +3891,18 @@ local function onImpact(at, _tier, hitColour, breaking)
 		runFx("break dust", breakDust, at, colour)
 		runFx("break shade", breakShade, at)
 	end
+	-- Pickaxe feel pass 78: keep the break flag line after the ring (pass 57/62/63 pins), then raise it again for the slash and the hit frame so the break slash cues and break frame hold actually run.
+	local breakingHit = breaking == true
 	state.impactBreaking = false
 	if not state.swingSlashDone then
+		state.impactBreaking = breakingHit
 		runFx("slash", slash, at, colour)
+		state.impactBreaking = false
 	end
 	runFx("sparks", sparks, at, colour)
+	state.impactBreaking = breakingHit
 	runFx("impact frame", impactFrameFlash)
+	state.impactBreaking = false
 	local chipsOk, chipsErr = pcall(chips, at, colour)
 	if not chipsOk then
 		print("[Juice] chips failed: " .. tostring(chipsErr))
@@ -3927,12 +3942,19 @@ end
 local function bindTool(tool)
 	-- Pickaxe feel pass 64 round 08: clear the ore flag on equip so no stale ore cue crosses tool swaps.
 	state.impactOreHit = false
+	-- Pickaxe feel pass 79: clear break flags on each bind so no stale break cue crosses a tier swap.
+	state.impactBreaking = false
+	state.impactBreakHit = false
 	-- Pass 34 round 16: a non-Instance tool must not call :IsA.
 	if typeof(tool) ~= "Instance" then
 		return
 	end
 	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return
+	end
+	-- Pickaxe feel pass 79: binding a different pickaxe tool clears the old swing look before the tool swaps.
+	if state.tool ~= nil and state.tool ~= tool then
+		clearLook()
 	end
 	state.tool = tool
 	print(string.format("[Juice] %s in hand: hit juice on", tool.Name))
@@ -3954,7 +3976,11 @@ local function releaseTool()
 	end
 	state.nextSlash = 0
 	state.swingSlashDone = false
+	state.lastSwingFrame = nil
 	state.lastComboPhase = nil
+	-- Pickaxe feel pass 78: putting the tool away also clears the break flag and break-hit flag so no stale break cue survives.
+	state.impactBreaking = false
+	state.impactBreakHit = false
 	table.clear(impactTimes)
 	state.hitHeat = 0
 	state.hitStreak = 0
@@ -3973,6 +3999,22 @@ local function releaseTool()
 	impactTint.Enabled = false
 	clearLook()
 	state.tool = nil
+end
+
+local toolDestroyConns = setmetatable({}, { __mode = "k" })
+
+local function watchDestroy(tool)
+	-- Pickaxe feel pass 79: a pickaxe destroyed by the server while carried releases hit juice, with one connection per tool.
+	local old = toolDestroyConns[tool]
+	if old then
+		old:Disconnect()
+	end
+	toolDestroyConns[tool] = tool.Destroying:Connect(function()
+		if state.tool == tool then
+			releaseTool()
+			print("[Juice] pickaxe destroyed: hit juice cleared")
+		end
+	end)
 end
 
 local function watchCharacter(character)
@@ -4004,20 +4046,48 @@ local function watchCharacter(character)
 				end
 				-- Pass 4 round 9: only a pickaxe Tool can replace the pickaxe juice binding.
 				if child:GetAttribute("ToolId") ~= "pickaxe" then
+					-- Pickaxe feel pass 79: a second non-pickaxe tool in hand cancels a stale pickaxe hit look at once.
+					if state.tool ~= nil and state.tool.Parent ~= character then
+						releaseTool()
+						print("[Juice] pickaxe put away: hit juice cleared")
+					end
 					return
 				end
 				if state.tool ~= child then
 					releaseTool()
 					bindTool(child)
 				end
+				watchDestroy(child)
 			end)
 		end
 	end))
 	keep(character.ChildRemoved:Connect(function(child)
-		if child == state.tool then
+		-- Pickaxe feel pass 79: a late pickaxe removal after a tool swap also releases when the bound pickaxe has already left the character.
+		if child == state.tool or (state.tool ~= nil and state.tool.Parent ~= character) then
 			releaseTool()
 			print("[Juice] pickaxe put away: hit juice cleared")
 		end
+	end))
+	keep(character.AncestryChanged:Connect(function()
+		-- Pickaxe feel pass 78: a character removed from the game clears hit juice at once, without waiting for the next CharacterAdded.
+		if not character:IsDescendantOf(game) then
+			releaseTool()
+			state.character = nil
+			clearLook()
+			disconnectAll()
+		end
+	end))
+	keep(character:GetAttributeChangedSignal("HG_SwingFrameNow"):Connect(function()
+		local frame = character:GetAttribute("HG_SwingFrameNow")
+		if type(frame) ~= "number" or frame ~= frame or frame < 0 or math.abs(frame) == math.huge then
+			return
+		end
+		-- Pickaxe feel pass 78: a new swing frame (0 or lower than the last) allows a fresh swing-start slash on rapid clicks.
+		local last = state.lastSwingFrame
+		if frame == 0 or (type(last) == "number" and frame < last) then
+			state.swingSlashDone = false
+		end
+		state.lastSwingFrame = frame
 	end))
 	keep(character:GetAttributeChangedSignal("HG_ComboPhase"):Connect(function()
 		local phase = character:GetAttribute("HG_ComboPhase")
@@ -4031,8 +4101,13 @@ local function watchCharacter(character)
 		state.lastComboPhase = phase
 	end))
 	for _, child in ipairs(character:GetChildren()) do
-		if child:IsA("Tool") then
+		-- Pickaxe feel pass 79: only a pickaxe binds on join and a swapped tier clears the old look first.
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+			if state.tool ~= nil and state.tool ~= child then
+				releaseTool()
+			end
 			bindTool(child)
+			watchDestroy(child)
 		end
 	end
 end
@@ -4118,6 +4193,10 @@ end)
 -- the two remote connections are the player's, not the character's: they close when the player leaves
 Players.PlayerRemoving:Connect(function(leaving)
 	if leaving == player then
+		-- Pickaxe feel pass 78: a leaving player also releases the tool and clears the hit look.
+		releaseTool()
+		state.character = nil
+		clearLook()
 		close(state.remoteConnections)
 	end
 end)
@@ -4148,5 +4227,7 @@ print("[Juice] feel pass 71 ready: spark reach, white, hot and life are capped, 
 print("[Juice] feel pass 72 ready: vertical white slash, crisp impact pop, white flash and short hit-stop hold")
 print("[Juice] feel pass 73 ready: right-side lifted vertical white slash with pure white ends; stronger star punch, impact frame, hit bar and 0.015 s extra hold")
 print("[Juice] feel pass 77 ready: swing and arc keys must match, sweep sign sets side and tilt, arc lead and tail stay in the head band, fade guards and old arc hide stop ghosts, break frame hold and ore bar hold are longer")
+print("[Juice] feel pass 78 ready: break flag reaches slash and hit frame, new swing frame resets swing-start slash, ancestry and player leaving clean hit juice, tool left character clears look, release clears break flags")
+print("[Juice] feel pass 79 ready: tier and tool swaps clear the old look and break flags, a non-pickaxe tool or late removal releases stale juice, a destroyed pickaxe releases once")
 
 return "PickaxeJuiceClient ready"

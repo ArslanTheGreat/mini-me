@@ -87,6 +87,10 @@ PickaxeCarry.FEEL_PASS_76 = 76
 PickaxeCarry.SHOULDER_WAKE_SECONDS = 0.12
 -- Pickaxe feel pass 77: clear all carry attributes on detach, seed air on mid-jump attach, re-attach on spawn, and keep arc carry cancels clean.
 PickaxeCarry.FEEL_PASS_77 = 77
+-- Pickaxe feel pass 78: teleport and seat do not read as jump or land, a disabled tool detaches clean, restore clears cancel state, and reset clears Backpack tools.
+PickaxeCarry.FEEL_PASS_78 = 78
+-- Pickaxe feel pass 79: tool and tier swaps drop the old stray grip, clear the old tool and Backpack flags, and never wipe the active tool.
+PickaxeCarry.FEEL_PASS_79 = 79
 PickaxeCarry.CARRY_BODY_SIDE_MIN = -0.06
 PickaxeCarry.CARRY_GAIT_SIDE_CAP = 0.10
 PickaxeCarry.CARRY_CAMERA_BACK_MAX = 0.08
@@ -417,6 +421,12 @@ local state = nil
 local carryC1 = nil
 
 local function restore(st)
+	-- Pickaxe feel pass 78: any restore (detach, reset, bad joint) also clears the cancel fields.
+	if st then
+		st.wasSwinging = false
+		st.shoulderWake = 0
+		st.returnHold = 0
+	end
 	if st and st.joint and st.restC0 then
 		pcall(function()
 			st.joint.C0 = st.restC0
@@ -855,6 +865,14 @@ local function motionNow(st, step)
 			st.lastTorsoLook = nil
 			st.turnLead = 0
 			st.runSettle = 0
+			-- Pickaxe feel pass 78: a teleport is not a jump or a landing; clear air, fall, land and wake so no slam bursts on arrival.
+			st.fallSpeed = 0
+			st.air = 0
+			st.wasAir = false
+			st.land = 0
+			st.landHold = 0
+			st.landBoost = 1
+			st.shoulderWake = 0
 		end
 		if isFiniteNumber(jumpDist) and jumpDist <= teleportDist then
 		local planar = math.sqrt(dx * dx + dz * dz) / stepClamped
@@ -906,6 +924,7 @@ local function motionNow(st, step)
 	end
 	local hum = st.character:FindFirstChildOfClass("Humanoid")
 	local airborne = false
+	local seated = false
 	if hum then
 		local okState, rawState = pcall(function()
 			return tostring(hum:GetState())
@@ -914,10 +933,19 @@ local function motionNow(st, step)
 			if string.find(rawState, "Jumping", 1, true) or string.find(rawState, "Freefall", 1, true) then
 				airborne = true
 			end
+			if string.find(rawState, "Seated", 1, true) then
+				seated = true
+			end
 		end
 	end
 	if isFiniteNumber(rise) and rise > 8 then
 		airborne = true
+	end
+	-- Pickaxe feel pass 78: sitting down mid-air is not a landing; clear the air and fall read.
+	if seated then
+		airborne = false
+		st.wasAir = false
+		st.fallSpeed = 0
 	end
 	if airborne and isFiniteNumber(rise) and rise < 0 then
 		local fall = -rise
@@ -2936,6 +2964,17 @@ function PickaxeCarry.step(dt)
 		return
 	end
 	if not character.Parent or tool.Parent ~= character then
+		-- Pickaxe feel pass 79: a tool removed or destroyed while carried drops the stray right grip before restore.
+		dropStrayRightGrip(st.arm, st.handle, st.tool)
+		restore(st)
+		clearAttributes(character, tool)
+		dropDiedConn(st)
+		state = nil
+		return
+	end
+	-- Pickaxe feel pass 78: a disabled tool (activation timing) must detach the carry clean and clear the stray grip.
+	if tool.Enabled == false then
+		dropStrayRightGrip(st.arm, st.handle, st.tool)
 		restore(st)
 		clearAttributes(character, tool)
 		dropDiedConn(st)
@@ -3358,7 +3397,19 @@ function PickaxeCarry.attach(tool, character)
 			ensureBound()
 		return state
 		end
+		-- Pickaxe feel pass 79: a tier swap drops the old tool's stray right grip before detach so the back tool keeps no weld.
+		dropStrayRightGrip(state.arm, state.handle, state.tool)
 		PickaxeCarry.detach(state.tool, state.character)
+	end
+	-- Pickaxe feel pass 79: clear a stale right grip on the new tool (quick re-equip) and Backpack pickaxe flags from a swapped-out tier before the new state starts.
+	dropStrayRightGrip(arm, handle, tool)
+	local pack = player:FindFirstChildOfClass("Backpack")
+	if pack then
+		for _, child in ipairs(pack:GetChildren()) do
+			if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+				clearAttributes(nil, child)
+			end
+		end
 	end
 	clearAttributes(character, tool)
 	local st = {
@@ -3456,16 +3507,23 @@ function PickaxeCarry.detach(tool, character)
 		return
 	end
 	if st.tool ~= tool or (character and st.character ~= character) then
-		clearAttributes(character, tool)
+		-- Pickaxe feel pass 79: a late unequip of the previous tool must not wipe carry flags on the active tool or character.
+		if character and st.character == character then
+			clearAttributes(nil, tool)
+		else
+			clearAttributes(character, tool)
+		end
 		if character then
 			for _, child in ipairs(character:GetChildren()) do
-				if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+				if child ~= st.tool and child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
 					clearAttributes(character, child)
 				end
 			end
 		end
 		return
 	end
+	-- Pickaxe feel pass 79: an unequip or swap drops the stray right grip before the joint restores.
+	dropStrayRightGrip(st.arm, st.handle, st.tool)
 	-- Pickaxe feel pass 77: a tool removed or player respawned mid-swing clears the cancel flags before the state is dropped.
 	st.wasSwinging = false
 	st.shoulderWake = 0
@@ -3489,6 +3547,8 @@ end
 function PickaxeCarry.reset()
 	local st = state
 	if st then
+		-- Pickaxe feel pass 79: a reset drops any stray right grip before the joint restores.
+		dropStrayRightGrip(st.arm, st.handle, st.tool)
 		restore(st)
 		clearAttributes(st.character, st.tool)
 		dropDiedConn(st)
@@ -3503,6 +3563,15 @@ function PickaxeCarry.reset()
 		for _, child in ipairs(current:GetChildren()) do
 			if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
 				clearAttributes(current, child)
+			end
+		end
+	end
+	-- Pickaxe feel pass 78: an unequipped pickaxe in the Backpack must not keep stale carry flags after a reset.
+	local pack = player:FindFirstChildOfClass("Backpack")
+	if pack then
+		for _, child in ipairs(pack:GetChildren()) do
+			if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+				clearAttributes(nil, child)
 			end
 		end
 	end
@@ -3560,6 +3629,8 @@ print("[Carry] feel pass 74 ready: idle rest matches the head-up hit pose in tor
 print("[Carry] feel pass 75 ready: idle, walk, run, jump, land and windup blend head-up over the shoulder with capped state offsets, head clear of cheek, shoulder and torso, torso-space shoulder grip, smooth swing blend")
 print("[Carry] feel pass 76 ready: pass 75 blend guarded at state, axis, clearance and grip extremes, early swing cancel hands weight and shoulder wake back smoothly")
 print("[Carry] feel pass 77 ready: carry attributes clear on unequip and respawn, spawn re-attaches with the tool in hand, mid-jump attach starts in air, rapid click frame wins over stale done, cancel clears return hold")
+print("[Carry] feel pass 78 ready: teleport and seat clear air, fall and land, a disabled tool detaches clean, restore clears cancel state, reset clears Backpack pickaxe flags")
+print("[Carry] feel pass 79 ready: tool and tier swaps drop the old stray grip and Backpack flags, a late old-tool unequip leaves the active tool alone, reset and removals drop stray grips")
 
 return PickaxeCarry
 
