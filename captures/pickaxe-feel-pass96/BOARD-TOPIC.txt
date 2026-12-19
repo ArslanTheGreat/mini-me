@@ -1,0 +1,1 @@
+claim holds; pickaxe feel pass 96 closed: held pickaxe and glow survive respawn, rejoin and zone teleport; suspended tier swap keeps attrs and tier key; prompt toast order finding reported

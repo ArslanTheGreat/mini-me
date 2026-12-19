@@ -1,3 +1,11 @@
+## Update 2026-12-19 03:10 CST (Saturday) (BUCK) - pickaxe feel pass 96 closed (TEST ONLY)
+
+- **Pass 96 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS96.md`: fix commit `24a293146`; byte-identical BETA/map `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`. `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, `PickaxeSwing.luau`, `MineLifeClient.luau`, server, ride, map, movement, mine, Boofy's 13 read-only files and `SAVE-LOCK.md` untouched.
+- **Faults fixed:** tier swap while carry suspended on a ride or prompt open keeps suspended attrs and new tier key at once; CharacterAdded refresh reads prompt open; zone teleport clears leftover carry motion fields and writes HG_PickSwingReset once; Juice clears lastArcWall on respawn/rejoin; ready prints and markers added; carry hash pins refreshed.
+- **Outside-lane findings:** MiningService.onPrompt sends Found a toast before setSpent(true) on the prompt break path (physical break order agrees: collapse, breakSound, popCore toast/CorePop, breaking Impact); HUD reads BETA_Toast on BETA_ToastAt; MineLifeClient still does not read ride or prompt flags. Reported only.
+- **Checks:** failing first `Ran 20 tests in 0.054s FAILED (failures=20)`; after fix `Ran 20 tests in 0.040s OK`; focused pickaxe `Ran 2241 tests in 1.941s OK (skipped=227)`; movement `Ran 65 tests in 0.203s OK (skipped=11)`; count mirror 9869 before merge; ledger, queue and heading checks clean; 20 TEST ONLY ledger rows; proof `captures/pickaxe-feel-pass96/`.
+- **Owed / flags:** phone and Studio Play check on TahaLaptop and the owner's phone (pass 96 checklist in `docs/PICKAXE-FEEL-PASS96.md`); open owner calls stay; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## Update 2026-12-19 02:53 CST (Saturday) (BUCK) - pickaxe feel pass 95 closed (TEST ONLY)
 
 - **Pass 95 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS95.md`: fix commit `fac130d25`; byte-identical BETA/map `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`. `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, `PickaxeSwing.luau`, `MineLifeClient.luau`, server, ride, map, movement, mine, Boofy's 13 read-only files and `SAVE-LOCK.md` untouched.

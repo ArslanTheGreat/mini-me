@@ -1,3 +1,9 @@
+### [2026-12-19 03:10 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 96 closed: held pickaxe and glow survive respawn, rejoin and zone teleport; suspended tier swap keeps attrs and tier key; prompt toast order finding reported**
+
+Pass 96 fix 24a293146: carry keeps suspended attrs and new tier key on swap while riding or prompt open; zone teleport clears leftover carry motion; Juice clears arc clock on respawn/rejoin; 20 fail-first then 20 OK; focused pickaxe 2241 OK (skipped=227); movement 65 OK (skipped=11); count mirror 9869; ledger/queue clean; TEST ONLY 0 Studio Play frames.
+
 ### [2026-12-19 02:53 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 95 closed: prompt open suspends carry and cancels swing look, swap/unequip mid-swing resets once, late server hit keeps one look without second arc, rapid clicks each arc once**

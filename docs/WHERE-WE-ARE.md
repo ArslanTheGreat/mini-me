@@ -1,3 +1,8 @@
+## 2026-12-19 03:10 CST (Saturday) - pickaxe feel pass 96 closed (TEST ONLY)
+
+- Pickaxe feel pass 96 landed on `24a293146`: world-state carry/glow survives respawn, rejoin and zone teleport (street, plaza, Cutting House, Great Tree route); tier swap while carry suspended on a ride or prompt open keeps suspended attrs and new tier key; teleport clears leftover carry motion; Juice clears arc clock on new life. Focused 20 OK, focused pickaxe 2241 OK (skipped=227), movement 65 OK (skipped=11), count mirror 9869 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/pickaxe-feel-pass96/, doc PICKAXE-FEEL-PASS96.md.
+- Outside-lane findings reported: MiningService prompt break toast precedes Spent; physical break order agrees; HUD toast stamp; MineLifeClient prompt/ride input unchanged (pass 95 finding left alone). Owed: TahaLaptop and phone Studio Play check of pass 96 items 1-7; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## 2026-12-19 02:53 CST (Saturday) - pickaxe feel pass 95 closed (TEST ONLY)
 
 - Pickaxe feel pass 95 landed on `fac130d25`: card and talk prompt open suspend carry and cancel held swing look; prompt close resumes clean; suspended swing reset writes once; tool swap/unequip mid-swing resets once and clears look timing; one-frame-late server hit keeps hit look once and skips duplicate fallback arc; rapid pattern clicks each arc once; bare hand silent; no Juice SetAttribute. Focused 20 OK, focused pickaxe 2221 OK (skipped=227), movement 65 OK (skipped=1), count mirror 9849 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/pickaxe-feel-pass95/, doc PICKAXE-FEEL-PASS95.md.
