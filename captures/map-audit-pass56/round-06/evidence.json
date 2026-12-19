@@ -1,0 +1,14 @@
+{
+  "pass": 56,
+  "round": 6,
+  "map_file": "projects/hidden-gems/Server/CreatureLife.luau and projects/hidden-gems-beta/src/server/CreatureLife.luau (byte-identical)",
+  "area": "creature call sound parent",
+  "fault": "callSound parented the Sound to anchor or model.PrimaryPart or model, so a missing part put the Sound on a Model.",
+  "fix": "Resolve a BasePart parent from anchor, PrimaryPart or a BasePart descendant, return nil when none exists, and parent holder and new Sound to it.",
+  "test": "scripts/test/test_map_pass56_round06.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "b0b809612",
+  "studio_play_frames": 0,
+  "test_only": true
+}

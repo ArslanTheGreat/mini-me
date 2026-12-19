@@ -1,0 +1,14 @@
+{
+  "pass": 56,
+  "round": 18,
+  "map_file": "projects/hidden-gems/Server/RusticLook.luau and projects/hidden-gems-beta/src/server/RusticLook.luau (byte-identical)",
+  "area": "RusticLook flicker values",
+  "fault": "flicker stored negative or huge base, speed and phase values that drove light brightness.",
+  "fix": "Clamp base 0-20, speed 0-100 and phase -1000-1000.",
+  "test": "scripts/test/test_map_pass56_round18.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "b0b809612",
+  "studio_play_frames": 0,
+  "test_only": true
+}

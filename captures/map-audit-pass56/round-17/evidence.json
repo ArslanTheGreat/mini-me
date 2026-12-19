@@ -1,0 +1,14 @@
+{
+  "pass": 56,
+  "round": 17,
+  "map_file": "projects/hidden-gems/Server/RusticLook.luau and projects/hidden-gems-beta/src/server/RusticLook.luau (byte-identical)",
+  "area": "RusticLook air values",
+  "fault": "AIR density, offset, glare and haze were written without finite or range checks.",
+  "fix": "Add airNumber and clamp density 0-1, offset -1-1, glare 0-10 and haze 0-10 with fallbacks.",
+  "test": "scripts/test/test_map_pass56_round17.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "b0b809612",
+  "studio_play_frames": 0,
+  "test_only": true
+}

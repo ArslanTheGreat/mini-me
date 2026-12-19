@@ -1,0 +1,14 @@
+{
+  "pass": 56,
+  "round": 4,
+  "map_file": "projects/hidden-gems/Server/TravelDoors.luau and projects/hidden-gems-beta/src/server/TravelDoors.luau (byte-identical)",
+  "area": "portal loop effects",
+  "fault": "The portal loop wrote to missing or destroyed rift effects, so a removed light or sound could error every frame.",
+  "fix": "Guard rimLight, floorLight and hum with type and Parent checks before each property write.",
+  "test": "scripts/test/test_map_pass56_round04.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "b0b809612",
+  "studio_play_frames": 0,
+  "test_only": true
+}
