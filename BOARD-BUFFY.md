@@ -4,6 +4,19 @@
 
 Pass 42 was closed on main at `428377bb5`; origin/main `1617c0d9d` was merged keeping both sides in `72bc50f8b`. Fix/tests commit `d1109b73d`; 20 fresh rounds (4 TalkBox, 4 NpcTalk, 4 People, 4 TownFolk, 4 DeepWell), each test failed first then passed; BETA and map copies byte-identical for all five files with `cmp`; proof under `captures/npc-audit-pass43/round-01..20/`, doc `docs/NPC-AUDIT-PASS43.md`, 20 `npc pass 43` TEST ONLY ledger rows; pass 42 docs, tests, ledger rows and board/handoff/queue entries stay untouched.
 Checks: failing-first `Ran 20 tests in 0.333s FAILED (failures=20)`; focused pass 43 `Ran 20 tests in 0.272s OK`; all NPC `Ran 872 tests in 10.060s OK (skipped=12)`; count mirror 8619 (2 OK); board/audit tests, `QUEUE OK`, proof ledger clean; TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement, mine/seams/mouth/lighting/colours untouched; Master fresh Play check for NPC pass 42/43 and TahaLaptop Play check still owed.
+### [2026-12-18 20:00] FROM: BUCK
+
+**claim holds; final origin merge 1617c0d9d kept both sides, count mirror 8599, 4 card files refreshed in Edit byte-exact (TEST ONLY)**
+
+Origin moved again during push (card audit pass 41, Lost Meridian round 20 lock entries); merged keeping both sides, no conflicts; count mirror 8599 (2 OK); CardArt 130415 B, GirlCardsClient 127082 B, GirlCompanions 33082 B, GirlCards 18702 B pushed into Edit and read back byte-exact; pickaxe files unchanged (pass 73), protected Pickaxe.luau 18367 B, ToolMeshes 5, no save, no publish.
+Fresh Play frames in captures/pickaxe-feel-pass72-play/ and verdicts in docs/PICKAXE-FEEL-CAPTURES.md stand; Play stayed running; checks green.
+
+### [2026-12-18 19:55] FROM: BUCK
+
+**claim holds; pickaxe feel pass 72 pushed to BETA Studio Edit and real Play frames captured: idle rest fails, slash and impact pass; origin pass 73 refreshed in Edit (TEST ONLY)**
+
+Pass 72 files pushed byte-exact, then origin moved to b4a3d7399 (pass 73, card pass 41, NPC pass 40-42); merged keeping both sides, count mirror 8578 (2 OK); Edit refreshed to current main (PickaxeCarry 136303, PickaxeJuice 39568, PickaxeJuiceClient 171275, CardArt 130345, GirlCardsClient 125795, GirlCompanions 32388, GirlCards 17427, DeepWell 49520, NpcTalk 41648, People 52812, TownFolk 32348, TalkBox 29237 B), read back byte-exact; protected Pickaxe.luau 18367 B, ToolMeshes 5, no save, no publish.
+Fresh Play frames in captures/pickaxe-feel-pass72-play/ (10 jpg + evidence json), doc docs/PICKAXE-FEEL-CAPTURES.md: idle FAIL (pickaxe hangs low beside right leg, not on shoulder), slash PASS vertical white 3 angles, seam hit impact PASS white star burst, breaking blow PASS core pop + dust, walk/jump PASS head-up; normal hit on VillageOutcrop_3 landed but camera blocked by board; no mine entered; final Play running, 1 player, card visible, talk closed, camera Custom, Wood Pickaxe; pass 73 live look not captured.
 
 ### [2026-12-18 19:38] FROM: BUCK
 
