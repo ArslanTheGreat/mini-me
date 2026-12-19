@@ -16,7 +16,7 @@ Fix commit: `157a7775b`. Date: 2026-12-19 00:09 CST (Saturday).
 - `scripts/test/test_pickaxe_feel_pass85_round01..20.py`. Failing first on pre-fix source: `Ran 20 tests in 0.028s FAILED (failures=13, errors=7)` (all 20 failed or errored). After fix: `Ran 20 tests in 0.030s OK`.
 - Focused pickaxe: `Ran 2021 tests in 1.652s OK (skipped=227)`.
 - Movement with base: `Ran 65 tests in 0.356s OK`.
-- Count mirror 9269 before merge; final merged count recorded after origin merge.
+- Count mirror 9289 before merge; 9289 final on the merged tree (origin NPC audit pass 49 and pass 49 docs kept both sides).
 - Stale pass 84 tests refreshed: `round08`, `round19` and the pass 84 generator.
 
 ## Proof (`captures/pickaxe-feel-pass85/`)
