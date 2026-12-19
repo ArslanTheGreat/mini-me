@@ -19,7 +19,7 @@ Date: 2026-12-19 16:36 CST (Saturday). Fix commit `d15e8dc5d`. TEST ONLY, 0 Stud
 - `scripts/test/test_pickaxe_feel_pass97_round01..20.py`. Failing first on pre-fix source: `Ran 20 tests in 0.061s FAILED (failures=20)`. After fix: `Ran 20 tests in 0.084s OK`.
 - Focused pickaxe: `Ran 2261 tests in 3.578s FAILED (failures=196, errors=55, skipped=227)` from origin pin/parity faults outside lane; pass 97 20 OK.
 - Movement check set: `Ran 65 tests in 0.395s FAILED (failures=1, skipped=11)` from origin PickaxeSwing priority pin.
-- Count mirror 9949 on merged tree.
+- Count mirror 9969 on final merged tree (origin pass 59 kept both sides; origin 9929 + pass 97 20 + pass 59 20).
 
 ## Proof (`captures/pickaxe-feel-pass97/`)
 20 source SVG mockups with `frame.svg` and `note.md` each, `NOTES.md`, `LOOK-CHECK.md`, `logs/`. Source mockups, not live Studio Play. 0 Studio Play frames.
