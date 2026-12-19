@@ -680,6 +680,8 @@ scroll.BackgroundTransparency = 0.25
 scroll.BorderSizePixel = 0
 scroll.BackgroundColor3 = Color3.fromRGB(10, 9, 12)
 scroll.ScrollBarThickness = 4
+scroll.ScrollingDirection = Enum.ScrollingDirection.Y
+scroll.ScrollingEnabled = true
 scroll.ScrollBarImageColor3 = Color3.fromRGB(110, 103, 92)
 local scrollPad = Instance.new("UIPadding")
 scrollPad.PaddingRight = UDim.new(0, 6)
@@ -1159,6 +1161,7 @@ detailScroll.BorderSizePixel = 0
 detailScroll.ScrollBarThickness = 4
 detailScroll.ScrollBarImageColor3 = Color3.fromRGB(110, 103, 92)
 detailScroll.ScrollingDirection = Enum.ScrollingDirection.Y
+detailScroll.ScrollingEnabled = true
 detailScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
 detailScroll.ZIndex = 38
 detailScroll.Parent = detailPanel
@@ -1412,10 +1415,13 @@ local function detailMetrics(viewW, viewH)
 	local panelH = math.max(160, math.min(DETAIL_MAX_H, viewH - DETAIL_MARGIN * 2))
 	local innerW = panelW - DETAIL_PAD * 2 - 4
 	local cardW = math.clamp(math.floor(innerW * 0.62), CardArt.W, DETAIL_CARD_MAX)
+	local maxCardW = math.max(CardArt.W, math.min(DETAIL_CARD_MAX, innerW))
+	cardW = math.clamp(cardW, CardArt.W, maxCardW)
 	local cardH = math.floor(cardW * CardArt.H / CardArt.W + 0.5)
 	local pageH = math.min(DETAIL_PAGE_MAX, math.max(DETAIL_PAGE_MIN, math.floor(innerW * 0.85)))
 	local pageY = DETAIL_PAD + cardH + DETAIL_GAP
 	local contentH = pageY + pageH + DETAIL_PAD
+	local maxScroll = math.max(0, contentH - (panelH - DETAIL_HEADER_H))
 	return {
 		panelW = panelW,
 		panelH = panelH,
@@ -1425,6 +1431,7 @@ local function detailMetrics(viewW, viewH)
 		pageH = pageH,
 		pageY = pageY,
 		contentH = contentH,
+		maxScroll = maxScroll,
 	}
 end
 
@@ -1438,6 +1445,9 @@ layoutDetail = function()
 	detailContent.Size = UDim2.fromOffset(m.innerW, m.contentH)
 	detailScroll.CanvasSize = UDim2.new(0, 0, 0, m.contentH)
 	local maxScroll = math.max(0, m.contentH - (m.panelH - DETAIL_HEADER_H))
+	if type(m.maxScroll) == "number" and m.maxScroll == m.maxScroll and m.maxScroll >= 0 then
+		maxScroll = m.maxScroll
+	end
 	local scrollY = detailScroll.CanvasPosition.Y
 	if scrollY ~= scrollY or scrollY == math.huge or scrollY == -math.huge then
 		scrollY = 0
@@ -2875,16 +2885,25 @@ closePage = function()
 		detail.Visible = false
 	end
 	detailGirlId = nil
-	if playerGui:GetAttribute("EdgeMenu") == "CARDS" then
-		playerGui:SetAttribute("EdgeMenu", nil)
-	end
+	if detailCard then detailCard:ClearAllChildren() end
+	if detailPage then detailPage:ClearAllChildren() end
+	if detailScroll then detailScroll.CanvasPosition = Vector2.zero end
+	pcall(function()
+		if playerGui:GetAttribute("EdgeMenu") == "CARDS" then
+			playerGui:SetAttribute("EdgeMenu", nil)
+		end
+	end)
 	syncLayer()
 end
 local function openPage()
-	if _G.HG_closePanels then _G.HG_closePanels() end
-	if _G.HG_bagOpen and _G.HG_openBag then _G.HG_openBag() end
-	page.Visible = true
+	if type(_G.HG_closePanels) == "function" then
+		pcall(_G.HG_closePanels)
+	end
+	if _G.HG_bagOpen and type(_G.HG_openBag) == "function" then
+		pcall(_G.HG_openBag)
+	end
 	playerGui:SetAttribute("EdgeMenu", "CARDS")
+	page.Visible = true
 	syncLayer()
 	layoutFilters()
 	drawPageNow()

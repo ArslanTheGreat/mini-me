@@ -100,13 +100,24 @@ local revealEvent = nil
 local changedEvent = nil
 
 local function push(player)
-	local s = of(player)
-	player:SetAttribute("Cards_party", table.concat(s.party, ","))
-	player:SetAttribute("Cards_active", s.party[1] or STARTER)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return
+	end
+	local okState, s = pcall(of, player)
+	if not okState or type(s) ~= "table" then
+		return
+	end
+	local function setAttr(name, value)
+		pcall(function()
+			player:SetAttribute(name, value)
+		end)
+	end
+	setAttr("Cards_party", table.concat(s.party, ","))
+	setAttr("Cards_active", s.party[1] or STARTER)
 	for _, g in ipairs(Roster.all) do
-		player:SetAttribute("Cards_bond_" .. g.id, s.bond[g.id] or 0)
-		player:SetAttribute("Cards_met_" .. g.id, s.met[g.id] and true or false)
-		player:SetAttribute("Cards_mode_" .. g.id, s.mode[g.id] or "card")
+		setAttr("Cards_bond_" .. g.id, s.bond[g.id] or 0)
+		setAttr("Cards_met_" .. g.id, s.met[g.id] and true or false)
+		setAttr("Cards_mode_" .. g.id, s.mode[g.id] or "card")
 	end
 	if changedEvent then
 		pcall(function()
@@ -116,6 +127,9 @@ local function push(player)
 end
 
 function Cards.state(player)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return { girls = {}, party = {}, max = BOND_MAX, partyMax = PARTY_MAX, total = #Roster.all, counts = Roster.counts }
+	end
 	local s = of(player)
 	local girls = {}
 	for _, g in ipairs(Roster.all) do
@@ -149,6 +163,9 @@ end
 
 -- Bond, the real one. A cut and a fight both call this, and the card is the reward.
 function Cards.addBond(player: Player, girlId: string, amount, source: string)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return 0
+	end
 	local s = of(player)
 	local g = Roster.byId[girlId]
 	if not g then
@@ -185,6 +202,9 @@ function Cards.addBond(player: Player, girlId: string, amount, source: string)
 end
 
 function Cards.meet(player: Player, girlId: string)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return false
+	end
 	local s = of(player)
 	local g = Roster.byId[girlId]
 	if not g then
@@ -225,6 +245,9 @@ function Cards.setParty(player: Player, list)
 end
 
 function Cards.setMode(player: Player, girlId: string, mode: string)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return false, "No player."
+	end
 	local s = of(player)
 	-- PASS 200: a girl shows as her card, and only as her card. The shoulder companion is gone.
 	if mode ~= "card" then
@@ -459,33 +482,61 @@ function Cards.start()
 	folder.Name = "GirlCardRemotes"
 	folder.Parent = ReplicatedStorage
 
+	local function failedState(line: string)
+		return { girls = {}, party = {}, max = BOND_MAX, partyMax = PARTY_MAX, total = #Roster.all, counts = Roster.counts,
+		ok = false,
+		line = line, }
+	end
+
 	local stateFn = Instance.new("RemoteFunction")
 	stateFn.Name = "State"
 	stateFn.Parent = folder
 	stateFn.OnServerInvoke = function(player)
-		return Cards.state(player)
+		local ok, result = pcall(function()
+			return Cards.state(player)
+		end)
+		if ok and type(result) == "table" then
+			return result
+		end
+		return failedState("Cards state failed.")
 	end
 
 	local partyFn = Instance.new("RemoteFunction")
 	partyFn.Name = "SetParty"
 	partyFn.Parent = folder
 	partyFn.OnServerInvoke = function(player, list)
-		local ok, line = Cards.setParty(player, list)
-		local s = Cards.state(player)
-		s.ok = ok
-		s.line = line
-		return s
+		local ok, result = pcall(function()
+			local partyOk, line = Cards.setParty(player, list)
+			local s = Cards.state(player)
+			s.ok = partyOk
+			s.line = line
+			return s
+		end)
+		if ok and type(result) == "table" then
+			if result.ok == nil then result.ok = false end
+			if result.line == nil then result.line = "Cards party failed." end
+			return result
+		end
+		return failedState("Cards party failed.")
 	end
 
 	local modeFn = Instance.new("RemoteFunction")
 	modeFn.Name = "SetMode"
 	modeFn.Parent = folder
 	modeFn.OnServerInvoke = function(player, girlId, mode)
-		local ok, line = Cards.setMode(player, tostring(girlId), tostring(mode))
-		local s = Cards.state(player)
-		s.ok = ok
-		s.line = line
-		return s
+		local ok, result = pcall(function()
+			local modeOk, line = Cards.setMode(player, tostring(girlId), tostring(mode))
+			local s = Cards.state(player)
+			s.ok = modeOk
+			s.line = line
+			return s
+		end)
+		if ok and type(result) == "table" then
+			if result.ok == nil then result.ok = false end
+			if result.line == nil then result.line = "Cards mode failed." end
+			return result
+		end
+		return failedState("Cards mode failed.")
 	end
 
 	revealEvent = Instance.new("RemoteEvent")
@@ -564,7 +615,13 @@ function Cards.start()
 	local function hook(name, fn)
 		local f = Instance.new("BindableFunction")
 		f.Name = name
-		f.OnInvoke = fn
+		f.OnInvoke = function(...)
+			local ok, result = pcall(fn, ...)
+			if ok then
+				return result
+			end
+			return "error: " .. tostring(result)
+		end
 		f.Parent = control
 	end
 	hook("Bond", function(girlId, amount, source)
