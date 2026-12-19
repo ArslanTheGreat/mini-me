@@ -815,6 +815,105 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 69 feel and look pass (19 Dec 2026)
+
+Pass 69 answers the pass 68 watch items and adds one visible win: the breaking blow swing arc
+now reads fuller in body as well as wider. It caps the follow joins, chip grow and breaking
+row boosts so none can crowd, clump or flash, then thickens the breaking arc, fills its centre,
+stretches the lead tip, tapers the tail, lifts the crest and trails the segments a touch
+longer. Changes are in byte-identical BETA and map copies of `PickaxeJuice.luau` and
+`PickaxeJuiceClient.luau` (`PickaxeCarry.luau` unchanged from merged main). Keeps the
+known-good base hold, v794-base carry build and arm-follow fix, R6 only, joint `C0` only, no
+`Right Shoulder.Transform`, no R15, no movement changes. TEST ONLY, 0 Studio Play frames, no
+save, no publish.
+
+### Base check first (known-good v794-base carry build and pre-feel movement)
+
+- `scripts/test/test_pickaxe_feel_pass69_base.py` runs first and passes (`Ran 3 tests`, `OK`):
+  six `baseline/pickaxe-v794` script hashes unchanged and `PickaxeCarry` still absent from v794
+  as its README says; pre-feel movement files match `2e66876ad` hashes; protected `Pickaxe.luau`
+  unchanged (`153f021c...`, 18367 bytes, BETA=map); arm-follow fix `2d14acdb3` intact; hold
+  constants and 20-frame/contact-7/three-swing clip unchanged; BETA and map copies byte-identical.
+- Focused pre-feel movement tests `test_move_pose`, `test_move_stride`, `test_move_pose_runner`,
+  `test_locomotion_owner` with the pass 69 base -> `Ran 65 tests`, `OK`.
+
+### Pass 68 watch items capped (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+- `slashFollowMax = 0.04`: caps `leadFollow` after `slashLeadFollow` (default 0.03), so the
+  forward join cannot step out of line or crowd the arc.
+- `slashTailFollowMax = 0.03`: caps `tailFollow` after `slashTailFollow` (default 0.02), so the
+  back join cannot shorten or clump the arc.
+- `firstSeamChipGrowCap = 1.7`: caps `chipGrow` after `firstSeamChipGrow` (default 1.55, old
+  clamp 2.2), so the pitched chip stays a small flake. Life cap 0.55 s with 0.05 pad kept.
+- `slashBreakWhiteMax = 0.035`: caps `breakWhite` after `slashBreakWhite` (default 0.03), so
+  the breaking warm lift never reads as a flash.
+- `slashBreakRimMax = 0.18`: caps `rimGlow` after `slashBreakRim` is added (default 0.17), so
+  the breaking rim stays clean.
+- `slashBreakSpanMax = 0.10`: caps `breakSpan` after `slashBreakSpan` (default 0.08), so the
+  final arc never over-widens into a clump.
+
+### Breaking blow arc reads fuller in body (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+Only when `state.impactBreaking == true` in `slash`; normal hits and combo stages are identical
+to pass 68. Each value is clamped and runs before the arc Size, CFrame or delay line it feeds.
+
+- `slashBreakThick = 0.10`: `thin` multiplies by 1.10 after the taper line, so the whole arc
+  reads fuller on the final hit.
+- `slashBreakCenterWidth = 0.08`: adds a second centre Size line using `breakCenter`, clamped
+  0.2; the base centre line is kept intact and `breakCenter` is 0 when not breaking.
+- `slashBreakLeadFlare = 0.08`: stretches only the lead segment (`lead * breakLeadFlare`) after
+  the `tipGrow` line, clamped 0.25.
+- `slashBreakTailThin = 0.06`: adds 0.06 to `tailThin`, clamped 0.5, so the tail sharpens.
+- `slashBreakCrest = 0.04`: lifts the crest by `bendBand * 0.04` after `centerLift`, clamped
+  0.15, so ends stay put.
+- `slashBreakStagger = 0.004`: adds 0.004 s to `stagger` when breaking, clamped 0.02, so the
+  final arc trails out a touch longer.
+
+New print: `[Juice] feel pass 69 ready: follow joins and breaking boosts are capped, breaking
+blow arc body is thicker, fuller, longer at the tip, thinner at the tail and lifted at the
+crest`.
+
+### Captures and look check (`captures/pickaxe-feel-pass69/`)
+
+- One proof frame per change: `frames/r01-lead-follow-cap/` .. `frames/r12-break-stagger/`,
+  each with `frame.svg` and `note.md` (what to look for plus looks right or off); `NOTES.md`
+  lists all 12. `look-check.svg` and `LOOK-CHECK.md` check each change against
+  `docs/PICKAXE-SHAPE.md`, the pass 68 watch items and the breaking blow arc.
+- Still flagged weird (model/content, not fixed by effect scripts): all eight tiers share one
+  CC0 silhouette (Option A copies of `starter`; Option C re-exports needed); obsidian and
+  uranium use `flat = true` and remove cloned `SurfaceAppearance`; CC0 mesh thin from the edge
+  (0.285 studs fitted).
+- New watch items: capped joins still look smooth and stage 3 arc is not too short; breaking
+  arc body is not bloated or smeared at stage 3; longer lead tip and thinner tail stay joined;
+  extra 0.004 s stagger does not feel slow; break warm lift and rim glow stay clean. Frames are
+  source-based SVG mockups, not live Studio Play screenshots; live look is owed on TahaLaptop.
+  BETA map mine, seams, mine lighting, mine mouth and seam colours not touched.
+
+### Tests run for pass 69 (repo side, TEST ONLY)
+
+- Failing-first on the 12 new pass 69 tests before the patch:
+  `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass69_round*.py'` ->
+  `Ran 12 tests`, `FAILED (failures=12)`.
+- After fix: `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass69_*.py'`
+  -> `Ran 15 tests`, `OK` (base + 12).
+- Focused pickaxe suite `python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -q`:
+  `Ran 1731 tests`, `OK (skipped=211)`.
+- Pre-feel movement tests with the pass 69 base: `Ran 65 tests`, `OK`.
+- `cmp` shows three BETA/map pairs byte-identical; 13 `pickaxe feel pass 69` `TEST ONLY` ledger
+  rows; one Central-time `FROM: BUCK` heading on `BOARD-BUFFY.md`; logs and frames under
+  `captures/pickaxe-feel-pass69/`. Luau binary was not on this VM, so no analyzer run.
+
+### Play check for pass 69 by eye (owed on TahaLaptop)
+
+1. Hit a seam once: check the pitched chip stays a small flake and clears before hit two.
+2. Swing through stage 2 and 3: check the forward and back arc joins stay smooth and the arc is
+   not short or clumped.
+3. Break a seam on the last hit: check the arc body reads fuller and stronger than a normal hit
+   (thicker, fuller centre, longer tip, sharper tail, lifted crest), still a clean crescent and
+   not bloated, smeared or flashy. Check the slightly longer trail does not feel slow.
+4. Use obsidian and uranium picks: check the chip dark hint stays a hint.
+5. Re-check pass 64-68 watch items and the carried-forward content flags.
+
 ## Pass 68 feel and look pass (19 Dec 2026)
 
 Pass 68 answers the pass 67 watch items and adds one visible win: the breaking blow swing arc

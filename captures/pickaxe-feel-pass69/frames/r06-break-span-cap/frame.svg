@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R06 breaking span boost is capped so the arc never over-widens into a clump</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG slashBreakSpanMax 0.10; slash caps breakSpan with math.min after CONFIG.slashBreakSpan (0.08, clamp 0.25) before the span scale.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">old clamp - span + up to 25%</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <ellipse cx="107.4" cy="152.5" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="116.4" cy="162.8" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="128.8" cy="170.6" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="143.8" cy="175.4" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="160.0" cy="177.0" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="176.2" cy="175.4" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="191.2" cy="170.6" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="203.6" cy="162.8" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="212.6" cy="152.5" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <text x="30" y="164" fill="#ef7b7b" font-size="12">could fan wide and clump with joins</text>
+      <text x="12" y="218" fill="#9aa4b2">too wide on the final hit</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 69 - boost capped at 10%</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <ellipse cx="114.1" cy="150.8" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="122.4" cy="160.2" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="134.0" cy="167.2" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="147.9" cy="171.5" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="163.0" cy="173.0" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="178.1" cy="171.5" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="192.0" cy="167.2" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="203.6" cy="160.2" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="211.9" cy="150.8" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <text x="30" y="164" fill="#8fd694" font-size="12">break span 0.08, cap 0.10</text>
+      <text x="30" y="186" fill="#ffd27a" font-size="12">clear finite arc, not a fan</text>
+      <text x="12" y="218" fill="#9aa4b2">last hit wider, still a crescent</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#9aa4b2" font-size="12">Cap clamp 0..0.25, default 0.10.</text>
+      <text x="18" y="86" fill="#9aa4b2" font-size="12">Runs before span * (1 + breakSpan).</text>
+      <text x="18" y="108" fill="#9aa4b2" font-size="12">Default 0.08 under cap.</text>
+      <text x="18" y="130" fill="#9aa4b2" font-size="12">Normal hit span unchanged.</text>
+      <text x="18" y="152" fill="#9aa4b2" font-size="12">Follow caps 0.04 / 0.03 still apply.</text>
+      <text x="12" y="218" fill="#9aa4b2">arc stays clean</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: R06 breaking span boost is capped so the arc never over-widens into a clump</text>  </g>
+</svg>
