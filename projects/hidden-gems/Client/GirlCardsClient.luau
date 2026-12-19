@@ -513,9 +513,6 @@ local function drawEdge()
 		table.insert(edgeCards, slot)
 	end
 end
-		table.insert(edgeCards, slot)
-	end
-end
 
 -- ---------------------------------------------------------------- the collection page
 -- Grouped by rarity, top tier first, with a family filter and a count per tier. Phone first.
