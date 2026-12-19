@@ -1,0 +1,51 @@
+name: tmp-buffy-v885-sync
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tmp-buffy-v885-sync.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply BETA v885 sync payload and remove temp workflow
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 "https://files.catbox.moe/91rw5k.tgz" -o /tmp/hg_v885.tgz
+          echo "817af530976d8297963e94ca14de1f60271a03ee87809fafb6cb714c31c6f92c  /tmp/hg_v885.tgz" | sha256sum -c -
+          rm -rf /tmp/hg_v885 && mkdir -p /tmp/hg_v885
+          tar xzf /tmp/hg_v885.tgz -C /tmp/hg_v885
+          (cd /tmp/hg_v885 && sha256sum -c /tmp/hg_v885/SHA256SUMS)
+          cp -a /tmp/hg_v885/. .
+          rm -f SHA256SUMS
+          git config user.name 'BUCK (Buffy)'
+          git config user.email 'bucky@users.noreply.github.com'
+          git rm -q .github/workflows/tmp-buffy-v885-sync.yml
+          git add -A
+          git status --short
+          cat > /tmp/commit-msg <<'MSG'
+          Sync live BETA v885 map and script changes; remove under-town mine
+
+          Copy the v885 surface-only VillageCavern, TownFolk syntax fix, Guidance/HUD/OreRevamp/AreaLight/RusticLook/Clutter mine cleanup, and record v885 place-only ores, bridges and gap fill in the repo.
+
+          🤖 Generated with Freebuff
+          Co-Authored-By: Freebuff <noreply@freebuff.com>
+          MSG
+          git commit -F /tmp/commit-msg
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main || exit 1
+          done
+          exit 1
