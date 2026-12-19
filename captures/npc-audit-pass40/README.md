@@ -1,0 +1,6 @@
+# NPC audit pass 40 proofs (TEST ONLY)
+
+20 fresh guard rounds on TalkBox, NpcTalk, People, TownFolk and DeepWell in byte-identical BETA and map copies. TEST ONLY, 0 Studio Play frames.
+Pass 39 is closed on main (`e95035b16`); origin/main `42d37a232` (pickaxe feel pass 72 and Lost Meridian round 18) was merged keeping both sides in `cd8d46946`. Fix/tests commit `0c5bb4f5f`; origin/main `42d37a232` merged keeping both sides in `cd8d46946`.
+Each `round-NN/` holds `report.md`, `evidence.json` and `checks.log`.
+Root logs: `failing-first.log` (all 20 tests before fixes: Ran 20 tests in 0.354s FAILED (failures=20)), `focused-pass40.log` (Ran 20 tests in 0.351s OK), `all-npc.log` (Ran 812 tests in 10.402s OK (skipped=12)). Proof is Python source checks, not Studio Play.
