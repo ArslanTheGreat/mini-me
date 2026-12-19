@@ -1,3 +1,9 @@
+## Update 2026-12-18 23:58 CST (Friday) (BUCK) - NPC audit pass 49 closed on the repo side: 20 fresh TEST ONLY dialogue, paging, Guidance and phone talk rounds, focused 20 OK, all NPC 992 OK (skipped=172), 0 Play frames
+
+- **Pass 49 closed (TEST ONLY).** Fix/tests commit `6642cf495`; started on `d686ec117`; BETA and map copies of `NpcTalk`, `TalkBox`, `TownFolk`, `DeepWell` and `People` byte-identical; `Guidance` carries the same pass 49 changes in both copies and keeps the map place block and Lost Meridian line override.
+- **Checks:** failing first `Ran 20 tests in 0.014s FAILED (failures=20)`; focused pass 49 `Ran 20 tests in 0.015s OK`; all NPC `Ran 992 tests in 0.977s OK (skipped=172)`; 20 `npc pass 49` TEST ONLY ledger rows; proof `captures/npc-audit-pass49/round-01..20/`; doc `docs/NPC-AUDIT-PASS49.md`; final merged count mirror recorded in the handoff.
+- **Owed:** TahaLaptop Studio Play check of pass 49 checklist; 0 Studio Play frames, no save, no publish; `SAVE-LOCK.md`, Boofy read-only files, protected `Pickaxe.luau`, `Tools.luau`, movement and mine untouched.
+
 ## Update 2026-12-18 23:20 CST (Friday) (BUCK) - NPC audit pass 48 closed on the repo side: 20 fresh TEST ONLY guidance and talk-flow rounds, focused 20 OK, all NPC 972 OK (skipped=172), 0 Play frames
 
 - **Pass 48 closed (TEST ONLY).** Fix/tests commit `6d6ab1dae`; origin/main `b594903fa` (map audit pass 46 kept) merged in `da4e43daa` and `883a81845` (pickaxe feel pass 82 kept) in `16abc9bc1`; BETA and map copies of `NpcTalk.luau` and `TalkBox.luau` byte-identical; `Guidance.luau` carries the same pass 48 logic in both copies and keeps the map place block.

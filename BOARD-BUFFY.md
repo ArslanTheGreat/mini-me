@@ -1,3 +1,10 @@
+### [2026-12-18 23:58 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 49 closed on the repo side: dialogue walk, paging, Guidance controls/save/hints and phone talk prompt (TEST ONLY, 0 Play frames)**
+
+Guidance 8 rounds, NpcTalk 4, TownFolk 1, People 1, TalkBox 5, DeepWell 1: 20 fail-first tests then 20 OK, all NPC 992 OK (skipped=172).
+Fix/tests 6642cf495; 20 TEST ONLY ledger rows; proof captures/npc-audit-pass49/, doc docs/NPC-AUDIT-PASS49.md; no save, no publish.
+
 ### [2026-12-18 23:20 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 48 closed on the repo side (TEST ONLY, 0 Play frames)**

@@ -1,3 +1,8 @@
+## Update 2026-12-18 23:58 CST (Friday) (BUCK) - NPC audit pass 49 closed on the repo side: 20 fresh TEST ONLY dialogue, paging, Guidance and phone talk rounds, focused 20 OK, all NPC 992 OK (skipped=172), 0 Play frames
+
+- **Pass 49 closed (TEST ONLY).** `docs/NPC-AUDIT-PASS49.md`; started on `d686ec117`; fix/tests commit `6642cf495`; 20 fresh play-facing rounds (Guidance 8, NpcTalk 4, TownFolk 1, People 1, TalkBox 5, DeepWell 1); stale pins refreshed; all real dialogue walked; 0 Studio Play frames, no save, no publish.
+- **Newest NPC pass:** pass 49 closed on the repo side (`docs/NPC-AUDIT-PASS49.md`, fix/tests commit `6642cf495`): live prompt words in Guidance, accepted-step hint kept, save-load retry and empty guide migration, dark tier stash, full dialogue paging with MAX_TOTAL and 12-line People cap, SHARDS/GLIMMER and SUMMON fallback wording, phone prompt tap and tap-inside/outside talk box guards, TalkPages count/clear, CUTTER/GUARD girl roles; focused 20 OK; all NPC 992 OK (skipped=172); pass 48 and earlier guards kept; outfits untouched. TahaLaptop Studio Play check owed.
+
 ## Update 2026-12-18 23:20 CST (Friday) (BUCK) - NPC audit pass 48 closed on the repo side: 20 fresh TEST ONLY guidance and talk-flow rounds, focused 20 OK, all NPC 972 OK (skipped=172), 0 Play frames
 
 - **Pass 48 closed (TEST ONLY).** `docs/NPC-AUDIT-PASS48.md`; started on `6e9efe5ec`; fix/tests commit `6d6ab1dae`; origin/main `b594903fa` merged in `da4e43daa` and `883a81845` in `16abc9bc1` keeping both sides; 20 fresh play-facing rounds (Guidance 11, NpcTalk 5, TalkBox 4); final merged count mirror 9149; 0 Studio Play frames, no save, no publish.

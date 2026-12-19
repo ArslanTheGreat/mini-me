@@ -1,0 +1,216 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_round01_fault (test_npc_pass49_round01.NpcPass49Round01.test_round01_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round01.py", line 12, in test_round01_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 24, in check_guidance
+    assert needle in block, f"missing {needle!r} in {path}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'line = "Mine the glowing rock three times.",' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round02_fault (test_npc_pass49_round02.NpcPass49Round02.test_round02_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round02.py", line 12, in test_round02_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 24, in check_guidance
+    assert needle in block, f"missing {needle!r} in {path}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'line = "Tap Take core on the floating core.",' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round03_fault (test_npc_pass49_round03.NpcPass49Round03.test_round03_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round03.py", line 12, in test_round03_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 24, in check_guidance
+    assert needle in block, f"missing {needle!r} in {path}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'line = "Hold Cut core at the town bench.",' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round04_fault (test_npc_pass49_round04.NpcPass49Round04.test_round04_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round04.py", line 13, in test_round04_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 24, in check_guidance
+    assert needle in block, f"missing {needle!r} in {path}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'line = "Press Summon at the Deep Well. She fights beside you.",' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round05_fault (test_npc_pass49_round05.NpcPass49Round05.test_round05_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round05.py", line 12, in test_round05_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 24, in check_guidance
+    assert needle in block, f"missing {needle!r} in {path}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'if not s.accepted then' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round06_fault (test_npc_pass49_round06.NpcPass49Round06.test_round06_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round06.py", line 12, in test_round06_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 18, in check_guidance
+    assert end in code, f"missing section end {end!r} in {path}"
+           ^^^^^^^^^^^
+AssertionError: missing section end '-- ---------------------------------------------------------------- targets' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round07_fault (test_npc_pass49_round07.NpcPass49Round07.test_round07_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round07.py", line 12, in test_round07_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 17, in check_guidance
+    assert start in code, f"missing section start {start!r} in {path}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'local function hasSavedGuide' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round08_fault (test_npc_pass49_round08.NpcPass49Round08.test_round08_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round08.py", line 12, in test_round08_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass48_helpers.py", line 24, in check_guidance
+    assert needle in block, f"missing {needle!r} in {path}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'stash(player, s, true)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round09_fault (test_npc_pass49_round09.NpcPass49Round09.test_round09_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round09.py", line 13, in test_round09_fault
+    check_fix(pair, **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'NpcTalk.MAX_TOTAL = 24' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+======================================================================
+FAIL: test_round10_fault (test_npc_pass49_round10.NpcPass49Round10.test_round10_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round10.py", line 12, in test_round10_fault
+    check_fix(server_pair('NpcTalk.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 25, in check_fix
+    assert needle in flat_text, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: missing 'pcall(function() prompt.ClickablePrompt = true end)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+======================================================================
+FAIL: test_round11_fault (test_npc_pass49_round11.NpcPass49Round11.test_round11_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round11.py", line 12, in test_round11_fault
+    check_fix(server_pair('NpcTalk.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'well_keeper = { "The well is deep.", "The water is cold. Do not lean too far.", "Shards open the well. Lumen is its gift." },' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+======================================================================
+FAIL: test_round12_fault (test_npc_pass49_round12.NpcPass49Round12.test_round12_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round12.py", line 12, in test_round12_fault
+    check_fix(server_pair('NpcTalk.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'shopkeeper = { "Good gear costs good Shards.", "Bring Glimmer and we will talk.", "Shards first. Then the good gear." },' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+======================================================================
+FAIL: test_round13_fault (test_npc_pass49_round13.NpcPass49Round13.test_round13_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round13.py", line 21, in test_round13_fault
+    self.assertIn('One Summon is all it takes to wake them.', lines)
+AssertionError: 'One Summon is all it takes to wake them.' not found in ['Lumen opens the Deep Well.', 'Girls come out and stand beside you.', 'One pull is all it takes to wake them.']
+
+======================================================================
+FAIL: test_round14_fault (test_npc_pass49_round14.NpcPass49Round14.test_round14_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round14.py", line 17, in test_round14_fault
+    self.assertIn('if #lines >= 12 then', block, path)
+AssertionError: 'if #lines >= 12 then' not found in 'function People.build(cfg): Model?\n\tif type(cfg) ~= "table" or type(cfg.id) ~= "string" then\n\t\t\n\t\tpcall(function()\n\t\t\twarn("[People] refused a missing or malformed person cfg")\n\t\tend)\n\t\treturn nil\n\tend\n\t\n\tlocal okId, idText = pcall(function()\n\t\tlocal idText = trimmed(cfg.id) or ""\n\t\treturn idText\n\tend)\n\tif not okId or type(idText) ~= "string" then\n\t\tidText = ""\n\tend\n\tif idText == "" then\n\t\t\n\t\tpcall(function()\n\t\t\twarn("[People] refused a missing or malformed person cfg")\n\t\tend)\n\t\treturn nil\n\tend\n\t\n\tlocal areaName = nil\n\tlocal _areaTrimCompat = [[local okArea, areaText = pcall(function() if type(cfg.area) == "string" then trimmed(cfg.area) else nil end)]]\n\tlocal okArea, areaText = pcall(function()\n\t\tif type(cfg.area) == "string" then\n\t\t\treturn trimmed(cfg.area)\n\t\tend\n\t\treturn nil\n\tend)\n\tif okArea then\n\t\tareaName = areaText\n\tend\n\tif areaName then\n\t\tareaName = string.lower(areaName)\n\tend\n\tif not areaName or areaName == "" then\n\t\tareaName = "town"\n\tend\n\tif areaName ~= "town" and not AREA_SKIN[areaName] then\n\t\tareaName = "town"\n\tend\n\tlocal skin = cfg.skin or AREA_SKIN[areaName] or Color3.fromRGB(232, 196, 168)\n\tlocal shirt = cfg.shirt or AREA_SHIRT[areaName] or Color3.fromRGB(72, 104, 148)\n\tlocal trousers = cfg.trousers or AREA_TROUSERS[areaName] or Color3.fromRGB(58, 62, 74)\n\t\n\tlocal okSkinCheck = pcall(function()\n\t\tif not validColour(skin) then\n\t\t\tskin = AREA_SKIN[areaName] or Color3.fromRGB(232, 196, 168)\n\t\tend\n\tend)\n\tif not okSkinCheck then\n\t\tskin = AREA_SKIN[areaName] or Color3.fromRGB(232, 196, 168)\n\tend\n\t\n\tlocal okShirtCheck = pcall(function()\n\t\tif not validColour(shirt) then\n\t\t\tshirt = AREA_SHIRT[areaName] or Color3.fromRGB(72, 104, 148)\n\t\tend\n\tend)\n\tif not okShirtCheck then\n\t\tshirt = AREA_SHIRT[areaName] or Color3.fromRGB(72, 104, 148)\n\tend\n\tlocal okTrousersCheck = pcall(function()\n\t\tif not validColour(trousers) then\n\t\t\ttrousers = AREA_TROUSERS[areaName] or Color3.fromRGB(58, 62, 74)\n\t\tend\n\tend)\n\tif not okTrousersCheck then\n\t\ttrousers = AREA_TROUSERS[areaName] or Color3.fromRGB(58, 62, 74)\n\tend\n\tlocal areaFace = AREA_FACE[areaName] or "round"\n\tif not FACE_STYLES[areaFace] then\n\t\tareaFace = "round"\n\tend\n\t\n\tlocal okAsked, asked = pcall(function()\n\t\tif type(cfg.face) == "string" then\n\t\t\treturn string.lower(trimmed(cfg.face) or "")\n\t\tend\n\t\treturn ""\n\tend)\n\tif not okAsked or type(asked) ~= "string" then\n\t\tasked = ""\n\tend\n\tlocal faceStyle = if FACE_STYLES[asked] then asked else areaFace\n\tlocal accent = cfg.accent\n\tlocal hair = cfg.hair\n\t\n\tlocal okAccentCheck = pcall(function()\n\t\tif not validColour(accent) then\n\t\t\taccent = nil\n\t\tend\n\tend)\n\tif not okAccentCheck then\n\t\taccent = nil\n\tend\n\tlocal okLockCheck = pcall(function()\n\t\tif not validColour(hair) then\n\t\t\thair = nil\n\t\tend\n\tend)\n\tif not okLockCheck then\n\t\thair = nil\n\tend\n\tif accent == nil and hair == nil then\n\t\taccent = AREA_ACCENT[areaName] or shirt\n\tend\n\tif accent == nil and hair ~= nil then\n\t\taccent = AREA_ACCENT[areaName] or shirt\n\tend\n\n\t\n\tlocal okDescNew, desc = pcall(function()\n\t\treturn Instance.new("HumanoidDescription")\n\tend)\n\tif not okDescNew or not desc then\n\t\tpcall(function()\n\t\t\twarn("[People] HumanoidDescription failed for " .. tostring(idText))\n\t\tend)\n\t\treturn nil\n\tend\n\t\n\tpcall(function()\n\t\tdesc.HeadColor = skin\n\t\tdesc.TorsoColor = shirt\n\t\tdesc.LeftArmColor = shirt\n\t\tdesc.RightArmColor = shirt\n\t\tdesc.LeftLegColor = trousers\n\t\tdesc.RightLegColor = trousers\n\tend)\n\t\n\tpcall(function()\n\t\tdesc.HeightScale = safeScale(cfg.height)\n\t\tdesc.WidthScale = safeScale(cfg.width)\n\t\tdesc.DepthScale = safeScale(cfg.width)\n\t\tdesc.HeadScale = 1\n\t\tdesc.BodyTypeScale = 0\n\t\tdesc.ProportionScale = 0\n\t\tdesc.GraphicTShirt = 0\n\tend)\n\t\n\tpcall(function()\n\t\tif clothingId(cfg.shirtId) then\n\t\t\tdesc.Shirt = math.floor(cfg.shirtId)\n\t\tend\n\t\tif clothingId(cfg.pantsId) then\n\t\t\tdesc.Pants = math.floor(cfg.pantsId)\n\t\tend\n\tend)\n\n\tlocal ok, model = pcall(function()\n\t\treturn Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)\n\tend)\n\t\n\tlocal okModel, isModel = pcall(function()\n\t\treturn model:IsA("Model")\n\tend)\n\tlocal okHuman = false\n\tlocal okR6 = false\n\tif okModel and isModel then\n\t\tlocal okCall, human = pcall(function()\n\t\t\treturn model:FindFirstChildOfClass("Humanoid")\n\t\tend)\n\t\tokHuman = okCall and human ~= nil\n\t\tif okHuman then\n\t\t\t\n\t\t\tlocal okRigCheck, goodRig = pcall(function()\n\t\t\t\treturn r6RigOk(model, human)\n\t\t\tend)\n\t\t\tokR6 = okRigCheck and goodRig == true\n\t\tend\n\tend\n\tif not ok or not okModel or not isModel or not okHuman then\n\t\t\n\t\tpcall(function()\n\t\t\twarn("[People] R6 rig failed for " .. tostring(idText) .. ": " .. tostring(model))\n\t\tend)\n\t\t\n\t\tpcall(function()\n\t\t\tdesc:Destroy()\n\t\tend)\n\t\treturn nil\n\tend\n\tif not okR6 then\n\t\t\n\t\t\n\t\tpcall(function()\n\t\t\tmodel:Destroy()\n\t\tend)\n\t\tlocal okRetry, retry = pcall(function()\n\t\t\treturn Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)\n\t\tend)\n\t\tmodel = if okRetry then retry else nil\n\t\tokR6 = false\n\t\tlocal okRetryModel, isRetryModel = pcall(function()\n\t\t\treturn model:IsA("Model")\n\t\tend)\n\t\tlocal okRetryHuman = false\n\t\tif okRetry and okRetryModel and isRetryModel then\n\t\t\tlocal okCall, human = pcall(function()\n\t\t\t\treturn model:FindFirstChildOfClass("Humanoid")\n\t\t\tend)\n\t\t\tokRetryHuman = okCall and human ~= nil\n\t\t\tif okRetryHuman then\n\t\t\t\t\n\t\t\t\tlocal okRigCheck, goodRig = pcall(function()\n\t\t\t\t\treturn r6RigOk(model, human)\n\t\t\t\tend)\n\t\t\t\tokR6 = okRigCheck and goodRig == true\n\t\t\tend\n\t\tend\n\t\tif not okRetry or not okRetryModel or not isRetryModel or not okRetryHuman or not okR6 then\n\t\t\t\n\t\tpcall(function()\n\t\t\twarn("[People] R6 rig failed for " .. tostring(idText) .. ": " .. tostring(model))\n\t\tend)\n\t\t\t\t\t\t\tpcall(function()\n\t\t\t\t\tif model then\n\t\t\t\t\t\tmodel:Destroy()\n\t\t\t\t\tend\n\t\t\t\tend)\n\t\t\t\t\n\t\t\t\tpcall(function()\n\t\t\t\t\tdesc:Destroy()\n\t\t\t\tend)\n\t\t\t\treturn nil\n\t\t\tend\n\t\tend\n\t\n\tpcall(function()\n\t\tdesc:Destroy()\n\tend)\n\n\t\n\tpcall(function()\n\t\tmodel.Name = "Person_" .. idText\n\tend)\n\t\n\tlocal okLookups, humanoid, head, torso = pcall(function()\n\t\tlocal humanoid = model:FindFirstChildOfClass("Humanoid")\n\t\tlocal head = model:FindFirstChild("Head")\n\t\tlocal torso = model:FindFirstChild("Torso")\n\t\treturn humanoid, head, torso\n\tend)\n\tif not okLookups then\n\t\thumanoid, head, torso = nil, nil, nil\n\tend\n\t\n\tlocal okFindBuildRoot, root = pcall(function()\n\t\tlocal root = model:FindFirstChild("HumanoidRootPart")\n\t\treturn root\n\tend)\n\tif not okFindBuildRoot then\n\t\troot = nil\n\tend\n\t\n\tlocal okPrimary, isPrimary = pcall(function()\n\t\treturn root:IsA("BasePart")\n\tend)\n\tif root and okPrimary and isPrimary then\n\t\t\n\t\tpcall(function()\n\t\t\tmodel.PrimaryPart = root\n\t\tend)\n\tend\n\n\t\n\tfor _, name in ipairs({ "Head", "Left Arm", "Right Arm" }) do\n\t\t\n\t\tlocal okFindPart, p = pcall(function()\n\t\t\tlocal p = model:FindFirstChild(name)\n\t\t\treturn p\n\t\tend)\n\t\tif not okFindPart then\n\t\t\tp = nil\n\t\tend\n\t\t\n\t\tlocal okPart, isPart = pcall(function()\n\t\t\treturn p:IsA("BasePart")\n\t\tend)\n\t\tif p and okPart and isPart then\n\t\t\t\n\t\t\tpcall(function()\n\t\t\t\tp.Color = skin\n\t\t\t\tp.Material = Enum.Material.SmoothPlastic\n\t\t\tend)\n\t\tend\n\tend\n\t\n\tlocal okTorso, isTorso = pcall(function()\n\t\treturn torso:IsA("BasePart")\n\tend)\n\tif torso and okTorso and isTorso then\n\t\t\n\t\tpcall(function()\n\t\t\ttorso.Color = shirt\n\t\t\ttorso.Material = Enum.Material.SmoothPlastic\n\t\tend)\n\tend\n\tfor _, name in ipairs({ "Left Leg", "Right Leg" }) do\n\t\t\n\t\tlocal okFindPart, p = pcall(function()\n\t\t\tlocal p = model:FindFirstChild(name)\n\t\t\treturn p\n\t\tend)\n\t\tif not okFindPart then\n\t\t\tp = nil\n\t\tend\n\t\t\n\t\tlocal okLeg, isLeg = pcall(function()\n\t\t\treturn p:IsA("BasePart")\n\t\tend)\n\t\tif p and okLeg and isLeg then\n\t\t\t\n\t\t\tpcall(function()\n\t\t\t\tp.Color = trousers\n\t\t\t\tp.Material = Enum.Material.SmoothPlastic\n\t\t\tend)\n\t\tend\n\tend\n\t\n\tlocal okHead, isHead = pcall(function()\n\t\treturn head:IsA("BasePart")\n\tend)\n\tif head and okHead and isHead then\n\t\t\n\t\tpcall(function()\n\t\t\tfaceOn(head, accent or hair or shirt, hair or accent or shirt, faceStyle)\n\t\tend)\n\tend\n\n\t\n\tpcall(function()\n\t\tfor _, d in ipairs(model:GetDescendants()) do\n\t\t\t\n\t\t\tlocal okPart, isPart = pcall(function()\n\t\t\t\treturn d:IsA("BasePart")\n\t\t\tend)\n\t\t\tif okPart and isPart then\n\t\t\t\t\n\t\t\t\tpcall(function()\n\t\t\t\t\td.CanQuery = false\n\t\t\t\t\td.CanTouch = false\n\t\t\t\tend)\n\t\t\tend\n\t\tend\n\tend)\n\n\tif humanoid then\n\t\t\n\t\t\n\t\tpcall(function()\n\t\t\thumanoid.MaxHealth = 1e6\n\t\t\thumanoid.Health = 1e6\n\t\t\thumanoid.BreakJointsOnDeath = false\n\t\tend)\n\t\tlocal shownName = trimmed(cfg.name)\n\t\t\n\t\tpcall(function()\n\t\t\thumanoid.DisplayName = if shownName and shownName ~= "" then shownName else idText\n\t\t\thumanoid.NameDisplayDistance = 0\n\t\t\thumanoid.HealthDisplayDistance = 0\n\t\tend)\n\t\t\n\t\tpcall(function()\n\t\t\thumanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None\n\t\t\t\n\t\t\thumanoid.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff\n\t\t\thumanoid.WalkSpeed = 5\n\t\t\thumanoid.AutoRotate = true\n\t\tend)\n\t\t\n\t\tpcall(function()\n\t\t\thumanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, false)\n\t\t\thumanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)\n\t\t\thumanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)\n\t\t\thumanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing, false)\n\t\t\thumanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming, false)\n\t\tend)\n\tend\n\n\tlocal lines = {}\n\tif type(cfg.lines) == "table" then\n\t\tlocal seenLine = {}\n\t\tfor _, line in ipairs(cfg.lines) do\n\t\t\tlocal one = trimmed(line) or ""\n\t\t\t\n\t\t\tpcall(function()\n\t\t\t\tone = string.gsub(one, "/", "-")\n\t\t\tend)\n\t\t\tif one ~= "" then\n\t\t\t\tif not seenLine[one] then\n\t\t\t\t\t\n\t\t\t\t\tpcall(function()\n\t\t\t\t\t\tseenLine[one] = true\n\t\t\t\t\tend)\n\t\t\t\t\t\n\t\t\t\t\tpcall(function()\n\t\t\t\t\t\ttable.insert(lines, one)\n\t\t\t\t\tend)\n\t\t\t\t\tif #lines >= 3 then\n\t\t\t\t\t\tbreak\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\tend\n\t\n\tpcall(function()\n\tmodel:SetAttribute("PersonId", idText)\n\tlocal nameText = trimmed(cfg.name)\n\tlocal roleText = trimmed(cfg.role)\n\tmodel:SetAttribute("PersonName", if nameText and nameText ~= "" then nameText else idText)\n\tmodel:SetAttribute("PersonRole", if roleText and roleText ~= "" then roleText else "idle")\n\tmodel:SetAttribute("PersonArea", areaName)\n\tmodel:SetAttribute("PersonFace", faceStyle)\n\tmodel:SetAttribute("PersonOutfit", tostring(clothingId(cfg.shirtId) or 0) .. ":" .. tostring(clothingId(cfg.pantsId) or 0))\n\tmodel:SetAttribute("PersonRig", "R6")\n\tmodel:SetAttribute("PersonLine", table.concat(lines, " / "))\n\tend)\n\treturn model\nend\n\n\n\n\n' : /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/People.luau
+
+======================================================================
+FAIL: test_round15_fault (test_npc_pass49_round15.NpcPass49Round15.test_round15_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round15.py", line 12, in test_round15_fault
+    check_fix(client_pair('TalkBox.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'catcher.AutoButtonColor = false' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+======================================================================
+FAIL: test_round16_fault (test_npc_pass49_round16.NpcPass49Round16.test_round16_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round16.py", line 12, in test_round16_fault
+    check_fix(client_pair('TalkBox.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'box.Active = true' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+======================================================================
+FAIL: test_round17_fault (test_npc_pass49_round17.NpcPass49Round17.test_round17_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round17.py", line 12, in test_round17_fault
+    check_fix(client_pair('TalkBox.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'local pages = math.max(1, math.ceil((#shown + #moreLines) / MAX_LINES))' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+======================================================================
+FAIL: test_round18_fault (test_npc_pass49_round18.NpcPass49Round18.test_round18_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round18.py", line 12, in test_round18_fault
+    check_fix(client_pair('TalkBox.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'box:SetAttribute("TalkPages", math.max(1, math.ceil(total / MAX_LINES)))' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+======================================================================
+FAIL: test_round19_fault (test_npc_pass49_round19.NpcPass49Round19.test_round19_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round19.py", line 12, in test_round19_fault
+    check_fix(client_pair('TalkBox.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'box:SetAttribute("TalkPage", 0)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+======================================================================
+FAIL: test_round20_fault (test_npc_pass49_round20.NpcPass49Round20.test_round20_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass49_round20.py", line 16, in test_round20_fault
+    self.assertIn('role = "CUTTER"', block)
+AssertionError: 'role = "CUTTER"' not found in 'DeepWell.GIRLS = {\n\t{\n\t\tid = "miner",\n\t\tname = "Mica Vale",\n\t\tfamily = "Verdant",\n\t\tstarter = "verdant",\n\t\trole = "MINER",\n\t\tline = "Works the seams. Each break pays Shards.",\n\t\tline2 = "Bring me a lantern. I will find the grain.",\n\t\tline3 = "The dark seams pay the best.",\n\t\taccent = Color3.fromRGB(255, 190, 96),\n\t},\n\t{\n\t\tid = "fighter",\n\t\tname = "Pippa Posy",\n\t\tfamily = "Radiant",\n\t\tstarter = "radiant",\n\t\trole = "FIGHTER",\n\t\tline = "Guards the Deep Well. No blade drawn yet.",\n\t\tline2 = "Stand behind me when the dark bites.",\n\t\tline3 = "Nothing climbs past me without a word.",\n\t\taccent = Color3.fromRGB(120, 200, 255),\n\t},\n}\n\n'
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.014s
+
+FAILED (failures=20)
