@@ -7,6 +7,7 @@
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
 
@@ -96,6 +97,12 @@ PickaxeCarry.FEEL_PASS_80 = 80
 -- Pickaxe feel pass 81: teleport and swing cancel reset the next click to swing one, the stage flag drops to one when not swinging, and spawn or reset announces a clean swing reset.
 PickaxeCarry.FEEL_PASS_81 = 81
 PickaxeCarry.SWING_RESET_ATTR = "HG_PickSwingReset"
+-- Pickaxe feel pass 82: the phone carry rests closer to the torso, and the phone flag reports the small touch viewport.
+PickaxeCarry.FEEL_PASS_82 = 82
+PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
+PickaxeCarry.PHONE_REST_SCALE = 0.86
+PickaxeCarry.PHONE_VIEW_MIN = 480
+PickaxeCarry.PHONE_VIEW_MAX = 900
 PickaxeCarry.TIER_KEYS = { "wood", "stone", "copper", "iron", "gold", "crystal", "obsidian", "uranium" }
 PickaxeCarry.CARRY_BODY_SIDE_MIN = -0.06
 PickaxeCarry.CARRY_GAIT_SIDE_CAP = 0.10
@@ -280,6 +287,47 @@ local function finiteVector3(v): (boolean, Vector3?)
 	return true, v
 end
 
+-- Pickaxe feel pass 82: a phone is a touch device or a small viewport; a missing camera reads as a phone only on touch.
+local function phoneNow(): boolean
+	local touch = false
+	if UserInputService then
+		local ok, value = pcall(function()
+			return UserInputService.TouchEnabled
+		end)
+		touch = ok and value == true
+	end
+	local camera = workspace.CurrentCamera
+	if camera ~= nil and typeof(camera) ~= "Instance" then
+		camera = nil
+	end
+	if camera and not camera:IsA("Camera") then
+		camera = nil
+	end
+	local width, height = 0, 0
+	if camera then
+		local ok, size = pcall(function()
+			return camera.ViewportSize
+		end)
+		if ok and typeof(size) == "Vector2" then
+			width = tonumber(size.X) or 0
+			height = tonumber(size.Y) or 0
+		end
+	end
+	if width ~= width or height ~= height or width < 0 or height < 0 or math.abs(width) == math.huge or math.abs(height) == math.huge then
+		width, height = 0, 0
+	end
+	local minView = tonumber(PickaxeCarry.PHONE_VIEW_MIN) or 480
+	local maxView = tonumber(PickaxeCarry.PHONE_VIEW_MAX) or 900
+	if not isFiniteNumber(minView) or minView <= 0 then
+		minView = 480
+	end
+	if not isFiniteNumber(maxView) or maxView <= 0 then
+		maxView = 900
+	end
+	local small = width > 0 and height > 0 and (math.min(width, height) <= minView or math.max(width, height) <= maxView)
+	return (touch and (small or width <= 0 or height <= 0)) or small
+end
+
 local function clearAttributes(character, tool)
 	if character then
 		pcall(function()
@@ -318,6 +366,8 @@ local function clearAttributes(character, tool)
 			character:SetAttribute("HG_PickCarryIdleRest", nil)
 			-- Pickaxe feel pass 80: clear the exact tier key report with the other carry flags.
 			character:SetAttribute("HG_PickCarryTier", nil)
+			-- Pickaxe feel pass 82: clear the phone layout flag with the other carry flags.
+			character:SetAttribute("HG_PickCarryPhone", nil)
 
 		end)
 	end
@@ -2784,6 +2834,14 @@ local function carryShoulderC0(st, feel): CFrame?
 	local torsoPos = if finiteCFrame(st.torso.CFrame) then st.torso.CFrame.Position else Vector3.zero
 	local okGrip, rawGrip = finiteVector3(PickaxeCarry.SHOULDER_GRIP)
 	local gripBase = if okGrip and rawGrip then rawGrip else Vector3.new(1.42, 0.32, -0.58)
+	-- Pickaxe feel pass 82: on a phone the carried pickaxe rests closer to the torso so it stays in frame.
+	if st.phone == true then
+		local phoneScale = tonumber(PickaxeCarry.PHONE_REST_SCALE) or 0.86
+		if not isFiniteNumber(phoneScale) or phoneScale <= 0 or phoneScale > 1 then
+			phoneScale = 0.86
+		end
+		gripBase = gripBase * phoneScale
+	end
 	local side = if feel and isFiniteNumber(feel.side) then math.clamp(feel.side, -0.25, 0.25) else 0
 	local lift = if feel and isFiniteNumber(feel.lift) then math.clamp(feel.lift, -0.25, 0.25) else 0
 	local back = if feel and isFiniteNumber(feel.back) then math.clamp(feel.back, -0.2, 0.2) else 0
@@ -3016,6 +3074,8 @@ function PickaxeCarry.step(dt)
 		state = nil
 		return
 	end
+	-- Pickaxe feel pass 82: read the phone layout once per step so the carry rest can sit closer on a small touch screen.
+	st.phone = phoneNow()
 	local joint = resolve(st)
 	if not joint then
 		restore(st)
@@ -3323,6 +3383,8 @@ function PickaxeCarry.step(dt)
 	character:SetAttribute("HG_PickCarryStage", math.clamp(math.floor(stageShown), 1, 3))
 	-- Pickaxe feel pass 80: report the tool's exact tier key, or nil when the attribute is missing or not an exact tier id; never a default tier.
 	character:SetAttribute("HG_PickCarryTier", tierKeyFor(tool))
+	-- Pickaxe feel pass 82: report whether the carry is in its phone layout.
+	character:SetAttribute("HG_PickCarryPhone", st.phone == true)
 end
 
 local bound = false
@@ -3514,6 +3576,7 @@ function PickaxeCarry.attach(tool, character)
 		returnHold = 0,
 		wasSwinging = false,
 		shoulderWake = 0,
+		phone = false,
 	}
 	-- Pickaxe feel pass 77: a tool added mid-jump starts in the air pose instead of reading as grounded for one frame.
 	local startAir = 0
@@ -3680,6 +3743,7 @@ print("[Carry] feel pass 78 ready: teleport and seat clear air, fall and land, a
 print("[Carry] feel pass 79 ready: tool and tier swaps drop the old stray grip and Backpack flags, a late old-tool unequip leaves the active tool alone, reset and removals drop stray grips")
 print("[Carry] feel pass 80 ready: every tier key maps by exact string wood, stone, copper, iron, gold, crystal, obsidian, uranium; HG_PickCarryTier reports the tool tier key and clears with carry flags")
 print("[Carry] feel pass 81 ready: teleport and swing cancel reset the next click to swing one, idle stage reports one, fresh attach and reset clear swing timing")
+print("[Carry] feel pass 82 ready: phone layout flag, compact shoulder rest on small touch screens, no input listeners, same swing attributes as mouse")
 
 return PickaxeCarry
 
