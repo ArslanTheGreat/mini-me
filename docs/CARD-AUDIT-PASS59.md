@@ -4,7 +4,7 @@ Pass 59 follows card audit pass 58 (`71900b852`) and keeps earlier passes intact
 
 ## Findings and fixes
 
-1. **First find award vs repeat find (rounds 01-05).** `GirlCards.meet` unlocked a card and saved, but paid no Shards or Glimmer, while the card system had no first-find award. Added `FIRST_FIND_SHARDS = 25`, `FIRST_FIND_GLIMMER = 3`, and `awardFirstFind(player, g)`, which adds both through `Wallet.add` with source `first find <id>` under pcall guards and logs a skip if Wallet is missing or errors. The existing duplicate guard `if s.met[girlId] == true then return true end` stays first, so a repeat find pays nothing, writes nothing, and cannot count the girl twice. `awardFirstFind` runs after `s.met[girlId] = true` and before `push`/`persist`, once per real find. The 25 Shards / 3 Glimmer values are a pass assumption that mirrors the existing 25-Shard duplicate refund and 3-Glimmer seam cut; the owner should confirm or set the final numbers.
+1. **First find award vs repeat find (rounds 01-05).** `GirlCards.meet` unlocked a card and saved, but paid no Shards or EXP, while the card system had no first-find award. Added `FIRST_FIND_SHARDS = 25`, `FIRST_FIND_EXP = 3`, and `awardFirstFind(player, g)`, which adds both through `Wallet.add` with source `first find <id>` under pcall guards and logs a skip if Wallet is missing or errors. The existing duplicate guard `if s.met[girlId] == true then return true end` stays first, so a repeat find pays nothing, writes nothing, and cannot count the girl twice. `awardFirstFind` runs after `s.met[girlId] = true` and before `push`/`persist`, once per real find. The 25 Shards / 3 EXP values are a pass assumption that mirrors the existing 25-Shard duplicate refund and 3 EXP seam cut; the owner should confirm or set the final numbers.
 2. **Duplicate, double and third tap after reveal (rounds 01, 06).** Server side keeps one unlock/count/save per girl through the first guard. Client side the reveal chip handler now starts with `if not revealChip.Visible then return end`, so a hidden chip ignores repeat or third taps after the reveal opens and cannot promote the queue or reopen a reveal under the cinema.
 3. **Find claimed while the save is still loading on cold boot (rounds 07-08).** `saved(player)` now waits through `Save.profile(player)` as before, then checks `type(profile) ~= "table"` and returns `nil, Save` before reading `.cards`; it no longer indexes `profile.cards` on a bad profile. The caller `of` already treats nil as unavailable and `persist` only writes when Save is present.
 4. **Saved card list naming a girl the roster no longer has (rounds 14-15).** `normalizeSavedFlagList` now builds a fresh flag map from `Roster.all` only (plus legacy ids), so unknown ids such as `ghost` cannot survive in `met` or `revealed`; `saved` still rebuilds `met`, `bond`, `mode`, `revealed` per current roster row. The party loop keeps only ids where `Roster.byId[id]` and `c.met[id] == true`, never grants ownership, and falls back to starter `mica`.
@@ -29,7 +29,7 @@ Pass 59 follows card audit pass 58 (`71900b852`) and keeps earlier passes intact
 - Card art and style rules untouched; `CardArt.luau` not edited. Protected `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, Boofy's 13 read-only HUD files, movement and mine untouched. `SAVE-LOCK.md` untouched.
 - **Owner note 1 (still stands):** `GirlCompanions.luau` reads `HG_TalkOpen`, and no `SetAttribute("HG_TalkOpen", ...)` writer exists in this repo. Not written by this pass.
 - **Owner note 2 (still stands):** read-only HUD find toast is 16 studs while server `MEET_RADIUS`/`FIND_RADIUS` is 14. Recommendation unchanged: keep server 14 authoritative and align HUD toast to 14; HUD files not edited.
-- **Owner decision wanted:** confirm the first-find award values 25 Shards and 3 Glimmer, and whether repeat finds should pay a small duplicate refund instead of zero (Deep Well duplicate refund is 25 Shards; this pass pays repeat finds nothing to avoid double counts).
+- **Owner decision wanted:** confirm the first-find award values 25 Shards and 3 EXP, and whether repeat finds should pay a small duplicate refund instead of zero (Deep Well duplicate refund is 25 Shards; this pass pays repeat finds nothing to avoid double counts).
 
 ## Checks
 
@@ -45,8 +45,8 @@ Pass 59 follows card audit pass 58 (`71900b852`) and keeps earlier passes intact
 
 ## Owner Studio Play checks on TahaLaptop (one real check is enough)
 
-1. Walk to a find plinth and unlock a girl for the first time: wallet should rise by 25 Shards and 3 Glimmer once; stand there for several ticks / leave and return: no second award and the count stays one.
+1. Walk to a find plinth and unlock a girl for the first time: wallet should rise by 25 Shards and 3 EXP once; stand there for several ticks / leave and return: no second award and the count stays one.
 2. Join a fresh server and claim a find before the save finishes loading: the unlock should wait for the saved profile and then apply once, not duplicate.
 3. Rejoin with an old save that names a removed girl or uses old `miner`/`fighter` ids or a comma party string: no removed girl appears, legacy ids map to Mica/Pippa where valid, and party seats stay valid.
 4. Read a mine find label and the FindTruth report row for one of the 14 mine plinths (for example Sable Vane S Prism or Ysolde Fen A Radiant): name and rank letter should match the collection card.
-5. Confirm the owner values for first-find Shards/Glimmer and repeat-find payout, and pass 58 plus earlier pass Play checks remain owed.
+5. Confirm the owner values for first-find Shards/EXP and repeat-find payout, and pass 58 plus earlier pass Play checks remain owed.

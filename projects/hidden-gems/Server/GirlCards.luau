@@ -27,9 +27,9 @@ local FIND_GROUND_HEIGHT = 1.4
 local FIND_CREST_LIFT = 2.4
 local FIND_LABEL_LIFT = 3.4
 local FIND_LIGHT_RANGE = math.sqrt(MEET_RADIUS * MEET_RADIUS + FIND_CREST_LIFT * FIND_CREST_LIFT)
--- Pass 59: a first find pays Shards and Glimmer once; a repeat find pays nothing.
+-- Pass 59: a first find pays Shards and EXP once; a repeat find pays nothing.
 local FIRST_FIND_SHARDS = 25
-local FIRST_FIND_GLIMMER = 3
+local FIRST_FIND_EXP = 3
 -- Pass 59: old saves used the first three ids before the 43 girl table landed.
 local LEGACY_IDS = { miner = "mica", fighter = "pippa" }
 
@@ -395,7 +395,7 @@ function Cards.addBond(player: Player, girlId: string, amount, source: string)
 	return after
 end
 
--- Pass 59: first find pays Shards and Glimmer through the Wallet once. A repeat find never calls this.
+-- Pass 59: first find pays Shards and EXP through the Wallet once. A repeat find never calls this.
 local function awardFirstFind(player, g)
 	local okWallet, Wallet = pcall(function()
 		return require(script.Parent:WaitForChild("Wallet", 5))
@@ -411,13 +411,13 @@ local function awardFirstFind(player, g)
 	if not okShards then
 		print("[Cards] first find shards failed: " .. tostring(shardResult))
 	end
-	local okGlimmer, glimmerResult, glimmerErr = pcall(function()
-		return Wallet.add(player, "glimmer", FIRST_FIND_GLIMMER, source)
+	local okExp, expResult, expErr = pcall(function()
+		return Wallet.add(player, "exp", FIRST_FIND_EXP, source)
 	end)
-	if not okGlimmer then
-		print("[Cards] first find glimmer failed: " .. tostring(glimmerResult))
+	if not okExp then
+		print("[Cards] first find exp failed: " .. tostring(expResult))
 	end
-	return okShards and okGlimmer
+	return okShards and okExp
 end
 
 function Cards.meet(player: Player, girlId: string)

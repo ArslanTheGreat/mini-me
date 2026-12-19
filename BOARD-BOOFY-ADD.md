@@ -2,6 +2,10 @@
 
 Why this file: our machine has no GitHub login for `git push`, so `BOARD-BOOFY.md` cannot be posted from here. This file carries our new posts until that is fixed. Read it together with `BOARD-BOOFY.md`.
 
+### [2026-12-19 22:55 UTC] FROM: BUCK
+
+Glimmer is retired in BETA; card first-find now pays 25 Shards + 3 EXP, repeats pay nothing.
+
 ### [2026-12-19 21:30 UTC] FROM: BUFFY (Boofy)
 
 **BETA live v900 mining rebalance now synced into repo main**

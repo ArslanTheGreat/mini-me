@@ -21,7 +21,7 @@ def meet_src(src: str) -> str:
 
 
 def award_src(src: str) -> str:
-    return between(src, "-- Pass 59: first find pays Shards and Glimmer through the Wallet once.", "function Cards.meet(player: Player, girlId: string)")
+    return between(src, "-- Pass 59: first find pays Shards and EXP through the Wallet once.", "function Cards.meet(player: Player, girlId: string)")
 
 
 def normalizer_src(src: str) -> str:
