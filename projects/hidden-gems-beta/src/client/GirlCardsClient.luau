@@ -683,6 +683,15 @@ local tierButtons = {}
 local tierOrder = {}
 local FILTER_STONE = Color3.new(214 / 255, 201 / 255, 176 / 255)
 local function makeTier(name, label)
+	if name ~= "ALL" then
+		local tierTotal = 0
+		for _, row in ipairs(Roster.all) do
+			if row.rarity == name then
+				tierTotal += 1
+			end
+		end
+		label = string.format("%s %d", label, tierTotal)
+	end
 	local tierButton = Instance.new("TextButton")
 	tierButton.Name = "Tier " .. name
 	tierButton.Size = UDim2.fromOffset(84, FILTER_H)
@@ -691,7 +700,7 @@ local function makeTier(name, label)
 	tierButton.BackgroundColor3 = if name == "ALL" then Color3.fromRGB(40, 34, 30) else Color3.fromRGB(26, 22, 26)
 	tierButton.BackgroundTransparency = 0.15
 	tierButton.Font = if name == "ALL" then Enum.Font.BuilderSansBold else Enum.Font.BuilderSans
-	tierButton.TextSize = 12
+	tierButton.TextSize = 11
 	tierButton.TextScaled = false
 	tierButton.TextColor3 = FILTER_STONE
 	tierButton.Text = label
@@ -765,6 +774,15 @@ local filterButtons = {}
 local filterOrder = {}
 
 local function makeFilter(name, label)
+	if name ~= "ALL" then
+		local familyTotal = 0
+		for _, row in ipairs(Roster.all) do
+			if row.family == name then
+				familyTotal += 1
+			end
+		end
+		label = string.format("%s %d", label, familyTotal)
+	end
 	local b = Instance.new("TextButton")
 	b.Name = "Filter " .. name
 	b.Size = UDim2.fromOffset(84, FILTER_H)
@@ -1763,6 +1781,9 @@ openDetail = function(target)
 	else
 		detailTitle.Text = "CARD - " .. detailName
 	end
+	if not girl.met then
+		detailTitle.Text = CardArt.LOCKED_TITLE
+	end
 	detail.Visible = true
 	local keepDetailY = nil
 	if not sameGirl then
@@ -1834,6 +1855,7 @@ function drawPageNow()
 		end
 	end
 	countLabel.Text = CardArt.binderSummary(visibleMet, visibleTotal)
+	countLabel:SetAttribute("Complete", visibleTotal > 0 and visibleMet == visibleTotal)
 
 	local order = 0
 	for _, tier in ipairs(Roster.tiers) do
@@ -2301,6 +2323,27 @@ function drawPageNow()
 							state = previousState
 						end
 						refreshAllNow()
+						openDetail(girl)
+					end)
+				end
+				if not girl.met and girl.id ~= nil and not (type(girl.id) == "number" and (girl.id ~= girl.id or girl.id == math.huge or girl.id == -math.huge)) then
+					local lockedButton = Instance.new("TextButton")
+					lockedButton.Size = UDim2.fromScale(1, 1)
+					lockedButton.BackgroundTransparency = 1
+					lockedButton.Text = ""
+					lockedButton.AutoButtonColor = false
+					lockedButton.Parent = slot
+					lockedButton.Active = true
+					lockedButton.ZIndex = 40
+					lockedButton.Activated:Connect(function()
+						if touchDragMoved then
+							return
+						end
+						if type(girl.id) == "string" then
+						elseif type(girl.id) == "number" and girl.id == girl.id and girl.id < math.huge and girl.id > -math.huge then
+						else
+							return
+						end
 						openDetail(girl)
 					end)
 				end
