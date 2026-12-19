@@ -1,0 +1,9 @@
+{
+  "round": 6,
+  "title": "NpcTalk BETA and map copies match.",
+  "fault": "The NpcTalk copies must stay byte-identical with two call sites.",
+  "fix": "Keep both NpcTalk copies identical and call releaseStaleTalks in both click and prompt paths.",
+  "fix_commit": "fdab0c453",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

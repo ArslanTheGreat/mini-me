@@ -1,3 +1,23 @@
+## 2026-12-19 03:35 CST (Saturday) - NPC audit pass 54 fourth origin merge (TEST ONLY)
+
+- Origin/main `1c84d455c` (pickaxe feel pass 96) kept both sides in `293ab69bd`; final count mirror 9929 (origin 9909 + 20 pass 54 tests); after merge focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, BETA/map NpcTalk/TalkBox/TownFolk byte-identical, proof ledger clean, QUEUE OK, heading tests 11 OK; fix/tests `fdab0c453`, close `d456620f7`, prior merges `1b2c2556e`, `93896c0ae`, `7371d233f`; TahaLaptop Studio Play checklist owed.
+
+## 2026-12-19 03:30 CST (Saturday) - NPC audit pass 54 third origin merge (TEST ONLY)
+
+- Origin/main `71900b852` (card audit pass 58) kept both sides in `7371d233f`; final count mirror 9909 (origin 9889 + 20 pass 54 tests); after merge focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, BETA/map NpcTalk/TalkBox/TownFolk byte-identical, proof ledger clean, QUEUE OK, heading tests 11 OK; fix/tests `fdab0c453`, close `d456620f7`, prior merges `1b2c2556e`, `93896c0ae`; TahaLaptop Studio Play checklist owed.
+
+## 2026-12-19 03:25 CST (Saturday) - NPC audit pass 54 second origin merge (TEST ONLY)
+
+- Origin/main `d5ae7c61b` (card audit pass 57) kept both sides in `93896c0ae`; final count mirror 9889 (origin 9869 + 20 pass 54 tests); after merge focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, BETA/map NpcTalk/TalkBox/TownFolk byte-identical, proof ledger clean, QUEUE OK, heading tests 11 OK; fix/tests `fdab0c453`, close `d456620f7`, prior merge `1b2c2556e`; TahaLaptop Studio Play checklist owed.
+
+## 2026-12-19 03:20 CST (Saturday) - NPC audit pass 54 origin merge (TEST ONLY)
+
+- Origin/main `212481683` (card audit pass 56 and pickaxe feel passes 94-95) kept both sides in `1b2c2556e`; final count mirror 9869 (origin 9849 + 20 pass 54 tests); after merge focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, BETA/map NpcTalk/TalkBox/TownFolk byte-identical, proof ledger clean, QUEUE OK, heading tests 11 OK; fix/tests `fdab0c453`, close `d456620f7`; TahaLaptop Studio Play checklist owed.
+
+## 2026-12-19 03:01 CST (Saturday) - NPC audit pass 54 closed (TEST ONLY)
+
+- NPC audit pass 54 landed on `828e28e70` with fix/tests `fdab0c453`: 20 fresh fail-first rounds for NpcTalk stale hold release before a second talk (click and prompt), TalkBox forced 10-stud walk-away close and anchor clear, Guidance Sedge `THE PLAZA WELL` hint, DeepWell portal check and nine TownFolk look targets at the moved find rows; focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, count mirror 9809 before origin merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass54/, doc NPC-AUDIT-PASS54.md.
+- Owed: TahaLaptop Studio Play check of pass 54 checklist in docs/NPC-AUDIT-PASS54.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; BETA/map NpcTalk/TalkBox/TownFolk byte-identical; Guidance intentional map block kept; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
 ## Update 2026-12-19 03:20 CST (BUCK) - card audit pass 58 closed on the repo side: 20 fresh TEST ONLY collection page, filter scroll, pending reveal and saved party rounds, focused 20 OK, card suite 1298 OK (skipped=34), 0 Play frames
 
 - **Pass 58 closed (TEST ONLY), pass 57 and earlier passes kept intact.** `docs/CARD-AUDIT-PASS58.md`: main checked at `d5ae7c61b`; fix/tests commit `40b77dee4`. Collection page now overlays state on the canonical 43-girl roster so counts and cards are stable under load; Roster.familyCounts gives Ember 8, Tide 8, Verdant 8, Gale 7, Umbra 5, Radiant 7 and chips use them; Prism/Rough filter chips reset scroll and draw clamps scroll ends; pending reveal expires after 8 s without girl data and releases the queue; page refresh defers while reveal is open and flushes on endReveal; saved party keeps only owned met ids and no longer grants ownership. GirlCardsClient, GirlCards and Roster BETA/map pairs byte-identical; protected files, HUD, HG_TalkOpen, movement, mine and card art untouched.

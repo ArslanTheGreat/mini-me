@@ -34,7 +34,7 @@ strip.Name="Bar"
 strip.BackgroundTransparency=1
 strip.Parent=bar
 local chips={}
-for _,entry in {{"Shards","◆",Color3.fromRGB(255,206,122)},{"Glimmer","✦",Color3.fromRGB(190,156,245)},{"Lumen","●",Color3.fromRGB(120,224,230)},{"ClaimTrickle","+",Color3.fromRGB(245,232,182)},{"BETA_Cores","C",Color3.fromRGB(170,226,174)}} do
+for _,entry in {{"Shards","◆",Color3.fromRGB(255,206,122)},{"EXP","✦",Color3.fromRGB(190,156,245)},{"Lumen","●",Color3.fromRGB(120,224,230)},{"ClaimTrickle","+",Color3.fromRGB(245,232,182)},{"BETA_Cores","C",Color3.fromRGB(170,226,174)}} do
 	local label=Instance.new("TextLabel")
 	label.Name=entry[1]
 	label.Font=Enum.Font.BuilderSansBold
@@ -47,7 +47,7 @@ for _,entry in {{"Shards","◆",Color3.fromRGB(255,206,122)},{"Glimmer","✦",Co
 end
 local CHIP_SOURCE = {
 	Shards = { "W_Shards", "BETA_Shards", "Shards" },
-	Glimmer = { "W_Glimmer", "BETA_Glimmer", "Glimmer" },
+	EXP = { "W_EXP", "BETA_EXP", "EXP" },
 	Lumen = { "W_Lumen", "BETA_Lumen", "Lumen" },
 	ClaimTrickle = { "ClaimTrickle" },
 }
@@ -83,7 +83,7 @@ local function refresh()
 		t.Visible = false
 	end
 	-- Pass 200: the currency strip is four slots in the top left, read in a fixed order so the group
-	-- never jumps. Shards and Glimmer always show; the third slot shows Lumen, then the core count,
+	-- never jumps. Shards and EXP always show; the third slot shows Lumen, then the core count,
 	-- then the claim trickle. The heart and the health number hold the fourth slot.
 	local third = byName.ClaimTrickle
 	for _,name in ipairs({"Lumen","BETA_Cores"}) do
@@ -92,7 +92,7 @@ local function refresh()
 			break
 		end
 	end
-	local order = { byName.Shards, byName.Glimmer, third }
+	local order = { byName.Shards, byName.EXP, third }
 	for index,chip in ipairs(order) do
 		if chip then
 			local dx,dy = H.chipSlot(index)
@@ -234,5 +234,5 @@ task.spawn(function()
 	end
 end)
 
-print("[Hud] bar ready: Shards, Glimmer, Lumen when held, claim trickle; no bench, well or cards button on the view")
+print("[Hud] bar ready: Shards, EXP, Lumen when held, claim trickle; no bench, well or cards button on the view")
 

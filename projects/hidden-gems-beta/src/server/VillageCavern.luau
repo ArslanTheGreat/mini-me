@@ -1011,22 +1011,17 @@ function Cavern.start()
 	started = true
 	local existing = workspace:FindFirstChild("VillageCavern")
 	if existing then existing:Destroy() end
-	-- Pass 3 round 9: saved wallet and bag counters reach the player before the first spawn and every
-	-- spawn after it, not only after the first add or spend.
+	-- The under-town mine is removed. This function only starts the surface services.
 	pcall(function()
 		local Wallet = require(script.Parent:WaitForChild("Wallet"))
 		Wallet.start()
 	end)
-	-- Pass 4 loose end: bind Save.flush to server shutdown once, so refused saves retry before close.
 	pcall(function()
 		local Save = require(script.Parent:WaitForChild("Save"))
 		if type(Save) == "table" and type(Save.bindShutdown) == "function" then
 			Save.bindShutdown()
 		end
 	end)
-	-- Pass 5 round 5: Landing rules (tiers, fall damage, death count and the health flash) start for
-	-- every player here and everyone who joins after. Landing.start watches each character itself
-	-- and is idempotent per player, so one hook is enough.
 	if not landingHooked then
 		local okLanding, Landing = pcall(function()
 			return require(Shared:WaitForChild("Landing"))
@@ -1053,77 +1048,7 @@ function Cavern.start()
 	end
 	applyPalette()
 
-	local ledgeY = ledgeHeight()
-	local holder = Instance.new("Folder")
-	holder.Name = "VillageCavern"
-	holder:SetAttribute("EntryX", Cavern.ENTRY.X)
-	holder:SetAttribute("EntryZ", Cavern.ENTRY.Z)
-	holder:SetAttribute("LedgeY", ledgeY)
-	holder:SetAttribute("TierCount", #Cavern.TIERS)
-	holder:SetAttribute("ResetSeconds", Cavern.RESET_SECONDS)
-	holder:SetAttribute("ResetAt", os.time() + Cavern.RESET_SECONDS)
-
-	-- The mouth floor is the street's own height, 0.10 (raycast, never a guess). A floor at 3.00 was asked
-	-- for, but the street under it is 0.00 and the whole mouth frame hangs over the lane: stone courses
-	-- 7.45, banners 8.20, chipped lintel 9.90. At 3.00 the headroom under the lowest stone is 4.45, under the
-	-- 7.3 rule. At 0.10 it is 7.35, and the deck meets the street with a 0.10 kerb, no stairs.
-	local mouthY = ledgeY
-	holder:SetAttribute("MouthY", mouthY)
-	local mouthModel = buildMouth(holder, ledgeY, mouthY)
-	mouthModel.Parent = holder
-	-- one flat deck from the walkway to the first step, 11 long so it meets the deck at 871
-	part(mouthModel, "Landing", Vector3.new(12, 0.8, 11), CFrame.new(Cavern.ENTRY.X, mouthY - 0.4, Cavern.ENTRY.Z + 3.5), STONE, Enum.Material.Cobblestone)
-	-- Above the walk, under the chipped lintel: at y 5.90..7.30 it stood at head height over the mouth floor
-	-- and a walk north stopped on it at z 872.77 (measured pass 132). Now 10.50..11.90, 7.50 of headroom.
-	local mouthLamp = part(mouthModel, "Mouth lamp", Vector3.new(1.4, 1.4, 1.4), CFrame.new(Cavern.ENTRY.X, mouthY + 8.2, Cavern.ENTRY.Z + 3.5), Color3.fromRGB(185, 146, 96), Enum.Material.Glass)
-	local ml = Instance.new("PointLight")
-	ml.Range = 24 -- brightness pass 1: was 34
-	ml.Brightness = 0.8 -- brightness pass 1: was 1.1
-	ml.Color = Color3.fromRGB(185, 146, 96)
-	ml.Shadows = false
-	ml.Parent = mouthLamp
-	walkway(holder, Cavern.ENTRY.X, Cavern.ENTRY.Z - 12, Cavern.ENTRY.Z - 1, mouthY, 10)
-
-	local shaft = Instance.new("Model")
-	shaft.Name = "CavernShaft"
-	shaft.Parent = holder
-	shaft:SetAttribute("TopY", ledgeY)
-	shaft:SetAttribute("ShaftTop", Cavern.ENTRY - Vector3.new(0, Cavern.ENTRY.Y - ledgeY, 0))
-
-	-- entry stair: 18 steps at 2.00 run from the mouth floor at (4360, 0.10, 881) to y -18.00 at z 917
-	-- (1.01 rise), then 14 steps at 1.14 rise / 2.00 run to the timber floor at (4360, -34.00, 945).
-	stairs(shaft, "Entry stair", Cavern.ENTRY.X, Cavern.ENTRY.Z + 9, mouthY, Cavern.ENTRY.Z + 45, -18, 12, STONE, Enum.Material.Cobblestone, false, 18)
-	stairs(shaft, "Entry stair low", Cavern.ENTRY.X, Cavern.ENTRY.Z + 45, -18, Cavern.ENTRY.Z + 73, Cavern.TIERS[1].floor, 12, STONE, Enum.Material.Cobblestone, false, 14)
-	for i = 2, #Cavern.TIERS do
-		local above = Cavern.TIERS[i - 1]
-		local tier = Cavern.TIERS[i]
-		stairs(shaft, "Stair " .. tier.id, Cavern.ENTRY.X, above.z1 - 2, above.floor, tier.z0, tier.floor, 12, STONE, Enum.Material.Cobblestone, false)
-	end
-
-	-- Round 13: warm lanterns on the long stairs so no step is more than 22 studs from a light.
-	for _, stop in ipairs({ { -40, 964 }, { -55, 979 }, { -70, 994 }, { -86, 1068 }, { -102, 1084 } }) do
-		local lamp = part(shaft, "Shaft lantern", Vector3.new(0.8, 1.0, 0.8), CFrame.new(Cavern.ENTRY.X + 5.5, stop[1] + 5, stop[2]), Color3.fromRGB(185, 148, 92), Enum.Material.Glass)
-		lamp.Anchored = true
-		lamp.CanCollide = false
-		lamp.CanQuery = false
-		lamp.CanTouch = false
-		lamp.CastShadow = false
-		local glow = Instance.new("PointLight")
-		glow.Name = "ShaftGlow"
-		glow.Range = 22
-		glow.Brightness = 0.9
-		glow.Color = Color3.fromRGB(185, 148, 96)
-		glow.Shadows = false
-		glow.Parent = lamp
-	end
-
-	local cleared = clearBedrock()
-	holder:SetAttribute("BedrockCleared", cleared)
-	local opened = openMouth()
-	holder:SetAttribute("MouthOpened", opened)
-
-	-- Warm window glow at night: a small PointLight inside existing window panes only. No
-	-- Wellmouth part is moved, resized, deleted or recoloured, and the count stays under 60.
+	-- Warm window glow at night: a small PointLight inside existing window panes only.
 	local function lightWindows(limit: number): number
 		local windows = {}
 		for _, d in ipairs(workspace:GetDescendants()) do
@@ -1131,8 +1056,9 @@ function Cavern.start()
 				table.insert(windows, d)
 			end
 		end
+		local center = Vector3.new(4000, 0, 812)
 		table.sort(windows, function(a: BasePart, b: BasePart)
-			return (a.Position - Cavern.ENTRY).Magnitude < (b.Position - Cavern.ENTRY).Magnitude
+			return (a.Position - center).Magnitude < (b.Position - center).Magnitude
 		end)
 		local placed = 0
 		for i = 1, math.min(limit, #windows) do
@@ -1151,152 +1077,20 @@ function Cavern.start()
 		return placed
 	end
 	local windowLights = lightWindows(54)
-	holder:SetAttribute("WindowLights", windowLights)
-	-- Round 7: this function builds the whole mine in one go. Without a yield the Studio boot thread
-	-- hit its execution-time limit here and aborted Boot before VillageCavern or GirlCards could finish.
-	-- Yield between the heavy stages so each resumption stays short and boot is deterministic.
 	task.wait()
 
+	-- Normal BETA rock mining still starts (StarterRock in BETA_Nodes).
 	local nodes = workspace:FindFirstChild("BETA_Nodes")
-	local oldNodes = {}
-	if nodes then
-		for _, c in ipairs(nodes:GetChildren()) do
-			oldNodes[c] = true
-		end
-	end
 	local MiningService = require(script.Parent:WaitForChild("MiningService"))
-	-- Start one regrow loop before the seams below are built; regrow reads the folder children each second.
 	MiningService.start()
-	local built = 0
-
-	for _, tier in ipairs(Cavern.TIERS) do
-		local model, spots = buildTier(holder, tier, ledgeY)
-		task.wait()
-		for i, cf in ipairs(spots) do
-			local seamModel = seam(model, tier, i, cf)
-			if nodes then
-				seamModel.Parent = nodes
-				built += 1
-				local prompt = seamModel:FindFirstChildWhichIsA("ProximityPrompt")
-				if prompt then
-					prompt.Triggered:Connect(function(player: Player)
-						MiningService._hit(player, seamModel)
-					end)
-				end
-			end
-		end
-		local room = pocket(model, tier)
-		if nodes then
-			for _, seamModel in ipairs(room:GetChildren()) do
-				if seamModel:IsA("Model") then
-					seamModel.Parent = nodes
-					built += 1
-					local prompt = seamModel:FindFirstChildWhichIsA("ProximityPrompt")
-					if prompt then
-						prompt.Triggered:Connect(function(player: Player)
-							MiningService._hit(player, seamModel)
-						end)
-					end
-				end
-			end
-		end
-		task.wait()
-	end
-
-	-- the rock spur the mine lives in: our walls, our rock, nothing of the Wellmouth
-	local spur = Instance.new("Model")
-	spur.Name = "RockSpur"
-	local sx = Cavern.ENTRY.X
-	local z0 = Cavern.ENTRY.Z - 6
-	local z1 = Cavern.TIERS[#Cavern.TIERS].z1 + 14
-	local zc = (z0 + z1) / 2
-	local depth = 6 - (-160)
-	-- half width follows the widest chamber plus its pocket room, so no room pokes out of the rock
-	local spurHalf = 44
-	for _, side in ipairs({ -1, 1 }) do
-		part(spur, "Spur wall", Vector3.new(4, depth, z1 - z0), CFrame.new(sx + side * spurHalf, 6 - depth / 2, zc), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
-	end
-	part(spur, "Spur back", Vector3.new(spurHalf * 2 + 4, depth, 4), CFrame.new(sx, 6 - depth / 2, z1), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
-	for _, side in ipairs({ -1, 1 }) do
-		local seg = part(spur, "Spur face", Vector3.new(spurHalf - 12, 6, 4), CFrame.new(sx + side * (spurHalf / 2 + 4), 3, z0), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
-		local mod = Instance.new("PathfindingModifier")
-		mod.Label = "Wall"
-		mod.PassThrough = false
-		mod.Parent = seg
-	end
-	-- The lid over the mine. One hole is cut through it over the entry stair: x 4354..4366 (sx-6..sx+6),
-	-- z 866..886, the full 2.4 thickness (5.80..8.20). The mouth floor is 0.10, so a head at 5.10 just clears
-	-- the 5.80 lid, but the rule is 7.3: the hole gives open sky over the mouth and the first five steps.
-	-- At z 886 the floor is -5.93 and the headroom under the lid is 11.73 studs.
-	local holeHalf = 6
-	local holeZ1 = z0 + 20
-	local lidColour = Color3.fromRGB(104, 108, 112)
-	local function lid(name: string, width: number, cx: number, zA: number, zB: number)
-		local seg = part(spur, name, Vector3.new(width, 2.4, zB - zA), CFrame.new(cx, 7, (zA + zB) / 2), lidColour, Enum.Material.Slate)
-		local mod = Instance.new("PathfindingModifier")
-		mod.Label = "Wall"
-		mod.PassThrough = false
-		mod.Parent = seg
-		return seg
-	end
-	local sideWidth = spurHalf + 2 - holeHalf
-	lid("Spur top left", sideWidth, sx - holeHalf - sideWidth / 2, z0, z1)
-	lid("Spur top right", sideWidth, sx + holeHalf + sideWidth / 2, z0, z1)
-	lid("Spur top north", holeHalf * 2, sx, holeZ1, z1)
-	holder:SetAttribute("LidHole", Vector3.new(holeHalf * 2, 2.4, holeZ1 - z0))
-	for i = 1, 8 do
-		local boulder = Instance.new("Part")
-		boulder.Shape = Enum.PartType.Ball
-		boulder.Size = Vector3.new(rng:NextNumber(4, 8), rng:NextNumber(4, 8), rng:NextNumber(4, 8))
-		boulder.CFrame = CFrame.new(sx + rng:NextNumber(-38, 38), -5, z0 - rng:NextNumber(1, 5))
-		boulder.Color = Color3.fromRGB(96, 100, 104)
-		boulder.Material = Enum.Material.Rock
-		boulder.Anchored = true
-		boulder.Parent = spur
-	end
-	for i = 1, 6 do
-		local w = rng:NextNumber(6, 14)
-		local d = rng:NextNumber(4, 8)
-		local mx = sx + rng:NextNumber(-38, 38)
-		local mz = z0 + rng:NextNumber(2, 40)
-		-- no moss floating over the cut: push any patch that reaches the lane past the hole
-		if math.abs(mx - sx) - w / 2 < holeHalf and mz < holeZ1 + 3 then
-			mz = holeZ1 + 3 + (mz - z0)
-		end
-		part(spur, "Moss", Vector3.new(w, 0.6, d), CFrame.new(mx, 8.2, mz), Color3.fromRGB(90, 130, 70), Enum.Material.Grass)
-	end
-	spur.Parent = holder
 	task.wait()
 
-	if nodes then
-		built += surfaceSeams(holder, nodes, MiningService)
-	end
-
-	holder.Parent = workspace
-	holder:SetAttribute("SeamCount", built)
-	holder:SetAttribute("LedgeY", ledgeY)
-	task.wait()
-
-	-- Shards. Every break pays once, on the server, through DeepWell. The client only counts
-	-- what the server already gave it.
-	local DeepWell = nil
-	pcall(function()
-		DeepWell = require(script.Parent:WaitForChild("DeepWell"))
-	end)
-	if DeepWell then
-		DeepWell.start()
-		-- MiningService awards the player who actually completed the seam.
-	end
-	-- Tall beams over the mine mouth and the well, plus a quest marker at the spawn: the doors are
-	-- 366 studs away, so the player needs something to see from the plaza.
+	-- Wellmouth wayfinding: the Deep Well sighting beam and the quest sign at spawn.
+	-- No mine beam and no mine marker exist because the under-town mine is gone.
 	do
 		local beacon = Instance.new("Model")
-		beacon.Name = "Wayfinding"
-		-- These are the two sighting beams the spawn board points at: "Beam mine" (violet, the mine) and
-		-- "Beam well" (turquoise, the deep well). At 0.15 transparency with a 1.2 light and a solid neon cap
-		-- they blew out to a white bar over the spawn deck in the owner's frame, so they are turned down to
-		-- read as light: 0.62 see-through, a 0.5 light, and a cap that glows instead of a slab.
-					local function beam(name: string, x: number, y: number, z: number, colour: Color3)
+		beacon.Name = "WellmouthWayfinding"
+		local function beam(name: string, x: number, y: number, z: number, colour: Color3)
 			local pillar = part(beacon, name, Vector3.new(4.2, 170, 4.2), CFrame.new(x, y + 80, z), colour, Enum.Material.SmoothPlastic, { Transparency = 0.62, CanCollide = false })
 			local glow = Instance.new("PointLight")
 			glow.Range = 28
@@ -1304,7 +1098,6 @@ function Cavern.start()
 			glow.Color = colour
 			glow.Parent = pillar
 			local cap = part(beacon, name .. " cap", Vector3.new(7, 7, 7), CFrame.new(x, y + 168, z), colour, Enum.Material.Glass, { Transparency = 0.70, CanCollide = false })
-			-- the sun washes the neon beam out, so the name is written on it too
 			local label = Instance.new("BillboardGui")
 			label.Size = UDim2.fromOffset(320, 90)
 			label.StudsOffset = Vector3.new(0, 8, 0)
@@ -1327,46 +1120,20 @@ function Cavern.start()
 			capLight.Parent = cap
 			return pillar
 		end
-		beam("Beam mine", Cavern.ENTRY.X, ledgeY, Cavern.ENTRY.Z, Color3.fromRGB(128, 52, 214))
 		beam("Beam well", 4195, 3, 782, Color3.fromRGB(14, 146, 168))
-		-- the first quest marker, on the plaza spawn
-		local townSpawn = workspace:FindFirstChild("HG_Wellmouth_G0")
-		local props = townSpawn and townSpawn:FindFirstChild("HG_Wellmouth_G9_Props")
-		local sp = props and props:FindFirstChild("HG_Spawn")
-		local spawn = if sp and sp:IsA("BasePart") then sp else nil
-		local spawnX = if spawn then spawn.Position.X else 4000
-		local sy = if spawn then spawn.Position.Y else 0
-		local sz = if spawn then spawn.Position.Z else 812
-		local board = part(beacon, "Quest marker", Vector3.new(11, 4.4, 0.4), CFrame.new(spawnX, sy + 9.5, sz - 4), Color3.fromRGB(160, 152, 136), Enum.Material.SmoothPlastic, { CanCollide = false })
-		for _, face in ipairs({ Enum.NormalId.Back, Enum.NormalId.Front }) do
-			local gui = Instance.new("SurfaceGui")
-			gui.Name = "QuestText"
-			gui.Face = face
-			gui.CanvasSize = Vector2.new(550, 220)
-			gui.Parent = board
-			local title = Instance.new("TextLabel")
-			title.Size = UDim2.fromScale(1, 0.42)
-			title.BackgroundTransparency = 1
-			title.Font = Enum.Font.GothamBlack
-			title.TextScaled = true
-			title.TextColor3 = Color3.fromRGB(40, 34, 30)
-			title.Text = "FOLLOW THE BEAMS"
-			title.Parent = gui
-			local line = Instance.new("TextLabel")
-			line.Position = UDim2.fromScale(0, 0.44)
-			line.Size = UDim2.fromScale(1, 0.5)
-			line.BackgroundTransparency = 1
-			line.Font = Enum.Font.GothamBold
-			line.TextScaled = true
-			line.TextColor3 = Color3.fromRGB(120, 86, 160)
-			line.Text = "VIOLET: MINE    TURQUOISE: DEEP WELL"
-			line.Parent = gui
-		end
-		part(beacon, "Quest post", Vector3.new(0.7, 8, 0.7), CFrame.new(spawnX, sy + 4, sz - 4), Color3.fromRGB(180, 140, 84), Enum.Material.WoodPlanks, { CanCollide = false })
-		beacon.Parent = holder
+		-- The starter story now directs the player to the ore.
+		beacon.Parent = workspace
 	end
+	task.wait()
 
-	-- The toy look pass runs last, so our mine, portal, girls and seams exist and are skipped.
+	-- Shards and the Deep Well.
+	local DeepWell = nil
+	pcall(function()
+		DeepWell = require(script.Parent:WaitForChild("DeepWell"))
+	end)
+	if DeepWell then
+		DeepWell.start()
+	end
 	task.wait()
 	pcall(function()
 		local ToyPalette = require(script.Parent:WaitForChild("ToyPalette"))
@@ -1375,9 +1142,6 @@ function Cavern.start()
 	end)
 	task.wait()
 	pcall(function()
-		local MineLife = require(script.Parent:WaitForChild("MineLife"))
-		MineLife.start(Cavern, nodes)
-		-- Pass 109/111: every player tool is a real Tool, and ToolOwn is the only owner of them.
 		local ok, err = pcall(function()
 			local ToolOwn = require(script.Parent:WaitForChild("ToolOwn"))
 			ToolOwn.start()
@@ -1402,16 +1166,10 @@ function Cavern.start()
 			TownFolk.start()
 		end)
 	end)
-	-- Guidance runs last: it needs the Wellmouth people and the quest board to hang its prompts on.
 	task.wait()
 	pcall(function()
 		local Guidance = require(script.Parent:WaitForChild("Guidance"))
 		Guidance.start()
-	end)
-	task.wait()
-	pcall(function()
-		local SeamRush = require(script.Parent:WaitForChild("SeamRush"))
-					SeamRush.start(Cavern)
 	end)
 	task.wait()
 	pcall(function()
@@ -1428,13 +1186,11 @@ function Cavern.start()
 		local CuttingHouse = require(script.Parent:WaitForChild("CuttingHouse"))
 		CuttingHouse.start()
 	end)
-	-- pass 60: the shapes. Gnarled trees, slab rock, ridge and brace detail, then an audit.
 	task.wait()
 	pcall(function()
 		local RusticForms = require(script.Parent:WaitForChild("RusticForms"))
 		RusticForms.start()
 	end)
-	-- pass 62: the last default balls, then the Great Tree climb
 	task.wait()
 	pcall(function()
 		local RusticShapes = require(script.Parent:WaitForChild("RusticShapes"))
@@ -1445,7 +1201,6 @@ function Cavern.start()
 		local GreatTreeRoute = require(script.Parent:WaitForChild("GreatTreeRoute"))
 		GreatTreeRoute.start()
 	end)
-	-- pass 63: the last stragglers, the climb joins, then the light rig
 	task.wait()
 	pcall(function()
 		local RusticFinish = require(script.Parent:WaitForChild("RusticFinish"))
@@ -1459,8 +1214,6 @@ function Cavern.start()
 		CreatureLife.start()
 	end)
 	task.wait()
-	-- Pass 146: the map ore nodes (W02, W03) and the one talk box. OreNodes adopts a map's six graded nodes
-	-- and gives each its letter; in BETA there is no such folder and it says so.
 	pcall(function()
 		local OreNodes = require(script.Parent:WaitForChild("OreNodes"))
 		workspace:SetAttribute("HG_OreReport", #OreNodes.start())
@@ -1477,31 +1230,6 @@ function Cavern.start()
 	end)
 	task.wait()
 	pcall(function()
-		local VaultDress = require(script.Parent:WaitForChild("VaultDress"))
-		VaultDress.start()
-	end)
-	task.wait()
-	pcall(function()
-		local VaultSurfaces = require(script.Parent:WaitForChild("VaultSurfaces"))
-		VaultSurfaces.start()
-	end)
-	task.wait()
-	pcall(function()
-		local VaultFix = require(script.Parent:WaitForChild("VaultFix"))
-		VaultFix.start()
-	end)
-	task.wait()
-	pcall(function()
-		local FindGround = require(script.Parent:WaitForChild("FindGround"))
-		FindGround.start()
-	end)
-	task.wait()
-	pcall(function()
-		local MineMap = require(script.Parent:WaitForChild("MineMap"))
-		MineMap.start()
-	end)
-	task.wait()
-	pcall(function()
 		local Clutter = require(script.Parent:WaitForChild("Clutter"))
 		Clutter.start()
 	end)
@@ -1510,38 +1238,31 @@ function Cavern.start()
 		local AreaLight = require(script.Parent:WaitForChild("AreaLight"))
 		AreaLight.start()
 	end)
-	-- pass 119: the two travel doors by the quest board. They only read Save and TeleportService.
 	task.wait()
 	pcall(function()
 		local TravelDoors = require(script.Parent:WaitForChild("TravelDoors"))
 		TravelDoors.start()
 	end)
-	-- walk-around pass 3: Ring Gate of the Deep prompts (surface <-> Gloaming Reach).
 	task.wait()
 	pcall(function()
 		local DeepGates = require(script.Parent:WaitForChild("DeepGates"))
 		DeepGates.start()
 	end)
-	-- pass 59: the gem girls are cards now.
 	task.wait()
 	pcall(function()
 		local GirlCards = require(script.Parent:WaitForChild("GirlCards"))
 		GirlCards.start()
 	end)
-	-- pass 148: the ultimates. The contract lives in Shared/Ultimate; this carries it out, after the cards
-	-- so the active girl's family is already known.
 	task.wait()
 	pcall(function()
 		local GirlUltimate = require(script.Parent:WaitForChild("GirlUltimate"))
 		GirlUltimate.start()
 	end)
-	-- pass 58: the whole map. Four batches, after the look so the town is already in the palette.
 	task.wait()
 	pcall(function()
 		local WorldPaint = require(script.Parent:WaitForChild("WorldPaint"))
 		WorldPaint.start()
 	end)
-	-- pass 57: the cast. The folk and the creatures get the palette and a second motion.
 	task.wait()
 	pcall(function()
 		local TownDresser = require(script.Parent:WaitForChild("TownDresser"))
@@ -1552,12 +1273,10 @@ function Cavern.start()
 		local CreatureSkin = require(script.Parent:WaitForChild("CreatureSkin"))
 		CreatureSkin.start()
 	end)
-	-- pass 55: the look. Runs last so it paints and lights the finished town.
 	task.wait()
 	pcall(function()
 		local RusticLook = require(script.Parent:WaitForChild("RusticLook"))
 		RusticLook.start()
-		-- pass 63: the look pass sets its own dusk values, so the area rig is applied again after it
 		local okLight, AreaLight = pcall(function()
 			return require(script.Parent:WaitForChild("AreaLight"))
 		end)
@@ -1566,72 +1285,18 @@ function Cavern.start()
 			print("[Light] reapplied after the look pass, the rig owns the baseline")
 		end
 	end)
-	-- Pass 7 round 1: the mood pass. Caps every map light and tones every white surface; gems, shards and
-	-- effects keep their glow. Runs after the look pass so it sees the finished town.
 	task.wait()
 	pcall(function()
 		local MoodLight = require(script.Parent:WaitForChild("MoodLight"))
 		MoodLight.start()
 	end)
-	-- Pass 17: the seam break faces stay matte stone; the tier's core and crack lines carry the glow.
-	for _, d in ipairs(workspace:GetDescendants()) do
-		if d:IsA("BasePart") and d.Name == "Cut face" and d.Parent and d.Parent:GetAttribute("Cavern") then
-			d.Material = Enum.Material.Slate
-			local tint = d.Parent:GetAttribute("FaceTint")
-			if typeof(tint) == "Color3" then
-				d.Color = tint
-			end
-		end
-	end
-	-- The lamp rule runs once the whole mine stands, then again after the passes that walk it later.
-	local lamps, extras = Cavern.lightSeams(holder)
-	local buried = Cavern.clearBuriedLanterns()
-	print(string.format("[Cavern] seam lamps: %d set by the tier rule, %d extra lights off, %d buried lanterns taken out", lamps, extras, buried))
-	task.delay(12, function()
-		if holder.Parent then
-			local again, more = Cavern.lightSeams(holder)
-			if more > 0 then
-				print(string.format("[Cavern] seam lamps again after the late passes: %d set, %d extras off", again, more))
-			end
-		end
-	end)
-	-- the air of the mine: dust, settle and hum, driven by one loop
+	task.wait()
 	pcall(function()
 		local MineAir = require(script.Parent:WaitForChild("MineAir"))
 		MineAir.start()
 	end)
-	-- Pass 135: the dark zones. One fixed preset per zone, applied by the server only while a player is inside.
-	local okZone, errZone = pcall(function()
-		local ZoneLight = require(script.Parent:WaitForChild("ZoneLight"))
-		ZoneLight.start()
-	end)
-	if not okZone then
-		print("[VillageCavern] ZoneLight did not start: " .. tostring(errZone))
-	end
-	-- Round 7: Boot clears the old BETA_Nodes children right after this function returns.
-	-- Hold the new seam models outside the folder for that cleanup, then put them back.
-	if nodes then
-		local stash = Instance.new("Folder")
-		stash.Name = "SeamStash"
-		stash.Parent = holder
-		for _, c in ipairs(nodes:GetChildren()) do
-			if not oldNodes[c] then
-				c.Parent = stash
-			end
-		end
-		task.defer(function()
-			if nodes and nodes.Parent then
-				for _, c in ipairs(stash:GetChildren()) do
-					c.Parent = nodes
-				end
-			end
-			if stash.Parent then
-				stash:Destroy()
-			end
-		end)
-	end
-	print(string.format("[VillageCavern] tiers=%d seams=%d ledgeY=%.1f", #Cavern.TIERS, built, ledgeY))
-	return holder
+	print("[VillageCavern] surface only: under-town mine removed, no tiers, window lights=" .. tostring(windowLights))
+	return nil
 end
 
 -- Widen the pocket: lift the wall and brighten its seams for everyone.

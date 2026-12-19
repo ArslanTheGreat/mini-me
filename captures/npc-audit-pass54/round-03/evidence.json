@@ -1,0 +1,9 @@
+{
+  "round": 3,
+  "title": "NpcTalk prompt talk can stack a second prompt.",
+  "fault": "Prompt Triggered switches last[player] but leaves a stale hold on the previous TownFolk model.",
+  "fix": "Call releaseStaleTalks(player, model) in prompt Triggered before writing last[player].",
+  "fix_commit": "fdab0c453",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

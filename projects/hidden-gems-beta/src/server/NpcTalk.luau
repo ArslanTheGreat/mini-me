@@ -29,7 +29,7 @@ NpcTalk.dressed = 0
 NpcTalk.LINES = {
 -- Pass 20 round 12: every fallback role has a full three-line exchange, each line at most 46 letters.
 	smith = { "Iron wants a slow hand.", "Rush and you lose the edge.", "Bring me a core and I will show you." },
-	shopkeeper = { "Good gear costs good Shards.", "Bring Glimmer and we will talk.", "Shards first. Then the good gear." },
+	shopkeeper = { "Good gear costs good Shards.", "Bring EXP and we will talk.", "Shards first. Then the good gear." },
 	queue = { "We wait our turn.", "The board calls us when it is ready.", "No one jumps the line in Wellmouth." },
 	well_keeper = { "The well is deep.", "The water is cold. Do not lean too far.", "Shards open the well. Lumen is its gift." },
 	sweeper = { "Dust everywhere.", "It hides the shine in the seams.", "Somebody must keep it clean." },
@@ -629,6 +629,32 @@ end
 
 -- Fault 3 (Studio Play): a real mouse click or touch tap on a person opens the same talk box as
 -- the E prompt. Server ClickDetector.MouseClick fires for mouse clicks and touch taps.
+-- Pass 54 target 1: release any stale talk hold this player still has on another folk model.
+local function releaseStaleTalks(player: Player, keepModel: Instance?)
+	if player == nil or keepModel == nil then
+		return
+	end
+	pcall(function()
+		local folk = workspace:FindFirstChild("TownFolk")
+		if not folk then
+			return
+		end
+		for _, model in ipairs(folk:GetChildren()) do
+			if model ~= keepModel then
+				local uid = model:GetAttribute("HG_TalkUserId")
+				if uid == player.UserId then
+					model:SetAttribute("HG_TalkHold", nil)
+					model:SetAttribute("HG_TalkUserId", nil)
+					local said = model:FindFirstChild("HG_LastLine")
+					if said and said:IsA("StringValue") then
+						said.Value = ""
+					end
+				end
+			end
+		end
+	end)
+end
+
 local function clickSpeak(player, model)
 	-- Pass 52 round 19: a click or prompt event without a player is ignored before state writes.
 	if player == nil then
@@ -740,6 +766,8 @@ local function clickSpeak(player, model)
 		end)
 		finishGuidance(player, previous.who)
 	end
+	-- Pass 54 target 1: one talk per player; close any old speaker before this one holds.
+	releaseStaleTalks(player, model)
 	-- Pass 35 round 09: guard the click last press write inside pcall.
 	pcall(function()
 		last[player] = { who = model, at = now }
@@ -1585,6 +1613,8 @@ function NpcTalk.start()
 							end)
 							finishGuidance(player, previous.who)
 						end
+						-- Pass 54 target 1: one talk per player; close any old speaker before this one holds.
+						releaseStaleTalks(player, model)
 						-- Pass 32 round 18: guard the last press write inside pcall.
 						pcall(function()
 							last[player] = { who = model, at = now }

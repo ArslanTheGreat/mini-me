@@ -1,3 +1,22 @@
+## Update 2026-12-19 03:35 CST (Saturday) (BUCK) - NPC audit pass 54 fourth origin merge 1c84d455c kept both sides (TEST ONLY): final count mirror 9929, focused 20 OK, all NPC 1092 OK (skipped=172)
+
+Merge `293ab69bd` kept pass 54 fixes, tests, proofs and records beside origin pickaxe feel pass 96; doc `docs/NPC-AUDIT-PASS54.md`, proof `captures/npc-audit-pass54/`; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
+
+## Update 2026-12-19 03:30 CST (Saturday) (BUCK) - NPC audit pass 54 third origin merge 71900b852 kept both sides (TEST ONLY): final count mirror 9909, focused 20 OK, all NPC 1092 OK (skipped=172)
+
+Merge `7371d233f` kept pass 54 fixes, tests, proofs and records beside origin card audit pass 58; doc `docs/NPC-AUDIT-PASS54.md`, proof `captures/npc-audit-pass54/`; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
+
+## Update 2026-12-19 03:25 CST (Saturday) (BUCK) - NPC audit pass 54 second origin merge d5ae7c61b kept both sides (TEST ONLY): final count mirror 9889, focused 20 OK, all NPC 1092 OK (skipped=172)
+
+Merge `93896c0ae` kept pass 54 fixes, tests, proofs and records beside origin card audit pass 57; doc `docs/NPC-AUDIT-PASS54.md`, proof `captures/npc-audit-pass54/`; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
+
+## Update 2026-12-19 03:20 CST (Saturday) (BUCK) - NPC audit pass 54 origin merge 212481683 kept both sides (TEST ONLY): final count mirror 9869, focused 20 OK, all NPC 1092 OK (skipped=172)
+
+Merge `1b2c2556e` kept pass 54 fixes, tests, proofs and records beside origin card audit pass 56 and pickaxe feel passes 94-95; doc `docs/NPC-AUDIT-PASS54.md`, proof `captures/npc-audit-pass54/`; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
+
+## Update 2026-12-19 03:01 CST (Saturday) (BUCK) - NPC audit pass 54 closed (TEST ONLY): focused 20 OK, all NPC 1092 OK (skipped=172), count mirror 9809 before origin merge
+
+NPC audit pass 54 landed on `828e28e70` with fix/tests `fdab0c453`; doc `docs/NPC-AUDIT-PASS54.md`, proof `captures/npc-audit-pass54/`; 20 TEST ONLY ledger rows; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
 ## 2026-12-19 03:10 CST (Saturday) - pickaxe feel pass 96 closed (TEST ONLY)
 
 - Pickaxe feel pass 96 landed on `24a293146`: world-state carry/glow survives respawn, rejoin and zone teleport (street, plaza, Cutting House, Great Tree route); tier swap while carry suspended on a ride or prompt open keeps suspended attrs and new tier key; teleport clears leftover carry motion; Juice clears arc clock on new life. Focused 20 OK, focused pickaxe 2241 OK (skipped=227), movement 65 OK (skipped=11), count mirror 9869 before merge, 9909 final on merged tree (origin card audit passes 57 and 58 plus 20 pass 96 tests), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/pickaxe-feel-pass96/, doc PICKAXE-FEEL-PASS96.md.

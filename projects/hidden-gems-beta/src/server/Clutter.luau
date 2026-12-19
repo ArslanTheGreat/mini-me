@@ -697,26 +697,8 @@ function Clutter.start()
 	end
 	print(string.format("[Clutter] plaza and Cutting House: %d parts in %d clusters", plazaParts, #plazaPlan))
 
-	local mineParts = 0
-	local minePlan = {
-		{ mineRail, Vector3.new(4012, 12, 758), 0, 2 },
-		{ mineCart, Vector3.new(4012, 12, 754), 0, 2 },
-		{ timberProp, Vector3.new(3996, 12, 758), 0, 2 },
-		{ packWall, Vector3.new(3982, 12, 750), 90, 2 },
-		{ ladder, Vector3.new(3994, 12, 744), 20, 2 },
-		{ winch, Vector3.new(3986, 12, 752), 70, 2 },
-		{ stoneGrades, Vector3.new(4004, 12, 742), 0, 2 },
-		{ bootTrack, Vector3.new(4000, 12, 760), 0, 2 },
-		{ canaryLamp, Vector3.new(4018, 12, 742), 0, 2 },
-		-- tier one
-		{ mineCart, Vector3.new(4032, 6, 770), 90, 2 },
-		{ packWall, Vector3.new(4058, 6, 762), 20, 2 },
-		{ stoneGrades, Vector3.new(4038, 6, 756), 0, 2 },
-	}
-	for _, p in ipairs(minePlan) do
-		mineParts += clusterGround(p[1], p[2], p[3], seeded(p[2].X, p[2].Z), p[4])
-	end
-	print(string.format("[Clutter] mine mouth and tier one: %d parts in %d clusters", mineParts, #minePlan))
+	-- The under-town mine is removed, so no mine-mouth or tier-one clutter is placed in town.
+	print("[Clutter] mine mouth clutter retired: under-town mine removed")
 
 	local climbParts = 0
 	local climbPlan = {

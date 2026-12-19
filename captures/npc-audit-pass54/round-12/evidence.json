@@ -1,0 +1,9 @@
+{
+  "round": 12,
+  "title": "TalkBox close message and copies stay valid.",
+  "fault": "The close message and both TalkBox copies must stay aligned with the forced close.",
+  "fix": "Keep if not quietClose then, one forceHide declaration/use/reset, and both copies identical.",
+  "fix_commit": "fdab0c453",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

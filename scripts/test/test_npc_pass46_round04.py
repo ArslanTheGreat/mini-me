@@ -10,7 +10,7 @@ from scripts.test.npc_pass46_helpers import check_fix
 
 class NpcPass46Round04(unittest.TestCase):
     def test_round04_fault(self) -> None:
-        check_fix((H.BETA / 'client/TalkBox.luau', H.MAP / 'Client/TalkBox.luau'), **{'needles': ('talkAnchor', 'local okMoved, moved = pcall(function()', '(pos - talkAnchor).Magnitude > 12', 'talkAnchor = anchorPos')})
+        check_fix((H.BETA / 'client/TalkBox.luau', H.MAP / 'Client/TalkBox.luau'), **{'needles': ('talkAnchor', 'local okMoved, moved = pcall(function()', '(pos - talkAnchor).Magnitude > 10', 'talkAnchor = anchorPos')})
 
 
 if __name__ == "__main__":

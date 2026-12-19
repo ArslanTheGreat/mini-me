@@ -1,3 +1,37 @@
+### [2026-12-19 03:17] FROM: BUCK
+
+**claim holds; NPC audit pass 54 fourth origin merge 1c84d455c kept both sides: final count mirror 9929, focused 20 OK, all NPC 1092 OK (TEST ONLY)**
+
+Merge 293ab69bd kept pass 54 prompt switch, TalkBox walk-away, Guidance Sedge hint, TownFolk look targets, proofs and records beside origin pickaxe feel pass 96.
+After merge focused pass 54 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, BETA/map NpcTalk/TalkBox/TownFolk byte-identical, proof ledger clean, QUEUE OK, heading tests 11 OK; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-19 03:16] FROM: BUCK
+
+**claim holds; NPC audit pass 54 third origin merge 71900b852 kept both sides: final count mirror 9909, focused 20 OK, all NPC 1092 OK (TEST ONLY)**
+
+Merge 7371d233f kept pass 54 prompt switch, TalkBox walk-away, Guidance Sedge hint, TownFolk look targets, proofs and records beside origin card audit pass 58.
+After merge focused pass 54 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, BETA/map NpcTalk/TalkBox/TownFolk byte-identical, proof ledger clean, QUEUE OK, heading tests 11 OK; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-19 03:12] FROM: BUCK
+
+**claim holds; NPC audit pass 54 second origin merge d5ae7c61b kept both sides: final count mirror 9889, focused 20 OK, all NPC 1092 OK (TEST ONLY)**
+
+Merge 93896c0ae kept pass 54 prompt switch, TalkBox walk-away, Guidance Sedge hint, TownFolk look targets, proofs and records beside origin card audit pass 57.
+After merge focused pass 54 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, BETA/map NpcTalk/TalkBox/TownFolk byte-identical, proof ledger clean, QUEUE OK, heading tests 11 OK; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-19 03:09] FROM: BUCK
+
+**claim holds; NPC audit pass 54 origin merge 212481683 kept both sides: final count mirror 9869, focused 20 OK, all NPC 1092 OK (TEST ONLY)**
+
+Merge 1b2c2556e kept pass 54 prompt switch, TalkBox walk-away, Guidance Sedge hint, TownFolk look targets, proofs and records beside origin card audit pass 56 and pickaxe feel passes 94-95.
+After merge focused pass 54 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, BETA/map NpcTalk/TalkBox/TownFolk byte-identical, proof ledger clean, QUEUE OK, heading tests 11 OK; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-19 03:04] FROM: BUCK
+
+**claim holds; NPC audit pass 54 closed: 20 fresh TEST ONLY prompt switch, walk-away close, Sedge hint and look target fixes, 0 Play frames**
+
+Fix/tests fdab0c453 on base 828e28e70: NpcTalk releaseStaleTalks before a second talk; TalkBox forceHide and 10-stud walk-away close clears anchor; Guidance Sedge hints THE PLAZA WELL; DeepWell portal checked correct; nine TownFolk look targets at moved find rows.
+Focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass54/, doc docs/NPC-AUDIT-PASS54.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 ### [2026-12-19 03:10 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 96 closed: held pickaxe and glow survive respawn, rejoin and zone teleport; suspended tier swap keeps attrs and tier key; prompt toast order finding reported**

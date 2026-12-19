@@ -1,0 +1,9 @@
+{
+  "round": 10,
+  "title": "TalkBox walk-away must clear the forced flag.",
+  "fault": "The forced flag must reset after the walk-away hide call.",
+  "fix": "Set forceHide = false after TalkBox.hide() in the moved branch.",
+  "fix_commit": "fdab0c453",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

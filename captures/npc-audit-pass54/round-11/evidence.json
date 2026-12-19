@@ -1,0 +1,9 @@
+{
+  "round": 11,
+  "title": "TalkBox hide keeps the old talk anchor.",
+  "fault": "hide() clears hideAt but leaves talkAnchor, so later movement can keep testing an old spot.",
+  "fix": "Clear talkAnchor = nil after hideAt = 0 in TalkBox.hide().",
+  "fix_commit": "fdab0c453",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -4,6 +4,8 @@
 
 local Players = game:GetService("Players")
 local ContextActionService = game:GetService("ContextActionService")
+local UserInput = game:GetService("UserInputService")
+local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
@@ -115,6 +117,80 @@ hpText.TextXAlignment = Enum.TextXAlignment.Right
 hpText.TextColor3 = Color3.fromRGB(24, 26, 32)
 hpText.Text = "100"
 hpText.Parent = frame
+
+-- 2026-12-19: player level and EXP progress bar, under the health bar.
+local expBar = Instance.new("Frame")
+expBar.Name = "LevelBar"
+expBar.AnchorPoint = Vector2.new(0, 1)
+expBar.Size = UDim2.fromOffset(250, 20)
+expBar.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
+expBar.BackgroundTransparency = 0.18
+expBar.BorderSizePixel = 0
+expBar.Parent = gui
+corner(expBar, 8)
+local expTrack = Instance.new("Frame")
+expTrack.Name = "Track"
+expTrack.Position = UDim2.fromOffset(48, 5)
+expTrack.Size = UDim2.fromOffset(196, 10)
+expTrack.BackgroundColor3 = Color3.fromRGB(46, 48, 58)
+expTrack.BorderSizePixel = 0
+expTrack.Parent = expBar
+corner(expTrack, 5)
+local expFill = Instance.new("Frame")
+expFill.Name = "Fill"
+expFill.Size = UDim2.fromScale(0, 1)
+expFill.BackgroundColor3 = Color3.fromRGB(190, 156, 245)
+expFill.BorderSizePixel = 0
+expFill.Parent = expTrack
+corner(expFill, 5)
+local lvText = Instance.new("TextLabel")
+lvText.Name = "Level"
+lvText.Position = UDim2.fromOffset(6, 0)
+lvText.Size = UDim2.fromOffset(42, 20)
+lvText.BackgroundTransparency = 1
+lvText.Font = Enum.Font.GothamBold
+lvText.TextSize = 12
+lvText.TextColor3 = Color3.fromRGB(220, 205, 255)
+lvText.TextXAlignment = Enum.TextXAlignment.Left
+lvText.Text = "LV 1"
+lvText.Parent = expBar
+local expText = Instance.new("TextLabel")
+expText.Name = "Value"
+expText.AnchorPoint = Vector2.new(1, 0.5)
+expText.Position = UDim2.new(1, -6, 0.5, 0)
+expText.Size = UDim2.fromOffset(90, 14)
+expText.BackgroundTransparency = 1
+expText.Font = Enum.Font.Gotham
+expText.TextSize = 10
+expText.TextXAlignment = Enum.TextXAlignment.Right
+expText.TextColor3 = Color3.fromRGB(236, 232, 248)
+expText.Text = "0 / 30"
+expText.Parent = expBar
+local function placeExpBar()
+	expBar.Position = UDim2.new(bar.Position.X.Scale, bar.Position.X.Offset, bar.Position.Y.Scale, bar.Position.Y.Offset + 24)
+end
+placeExpBar()
+bar:GetPropertyChangedSignal("Position"):Connect(placeExpBar)
+local function drawLevel()
+	local lv = tonumber(player:GetAttribute("W_Level")) or 1
+	local now = tonumber(player:GetAttribute("W_ExpNow")) or 0
+	local need = tonumber(player:GetAttribute("W_ExpNeed")) or 0
+	if lv ~= lv or now ~= now or need ~= need then
+		return
+	end
+	lvText.Text = "LV " .. tostring(math.floor(lv))
+	if need > 0 then
+		expFill.Size = UDim2.fromScale(math.clamp(now / need, 0, 1), 1)
+		expText.Text = string.format("%d / %d", math.floor(now), math.floor(need))
+	else
+		expFill.Size = UDim2.fromScale(1, 1)
+		expText.Text = "MAX"
+	end
+end
+for _, key in ipairs({ "W_Level", "W_ExpNow", "W_ExpNeed" }) do
+	player:GetAttributeChangedSignal(key):Connect(drawLevel)
+end
+drawLevel()
 
 -- a drawn heart, so the bar reads without a word
 local heart = Instance.new("Frame")
@@ -401,11 +477,8 @@ local function seamAhead(aim: Vector3): (string, string)
 	return best.Name, string.format("%.1f studs, facing %.2f", bestD, bestFacing)
 end
 
--- The swing rule is one hit per click: the swing type follows a repeating three-swing pattern in PickaxeClip:
--- click 1 straight down, click 2 left diagonal, click 3 right diagonal, click 4 straight down again.
--- Each click plays one full swing and never chains into a second hit. Extra taps during a swing are
--- ignored. The pattern resets to straight down after the third click, after a 1.0 s pause with no click,
--- and on respawn or re-equip. Damage and dig still land only from the contact callback.
+-- Every stroke runs through the same three-stage pattern and contact callback.
+-- A held pointer can request another stroke after recovery and server confirmation.
 local pattern = PickaxeClip.newPattern()
 local nextSwingAt = 0
 
@@ -488,7 +561,31 @@ end
 
 local startPatternLoop, stopPatternLoop
 
-local function startStrike(stage: number)
+local held = nil
+local serial = 0
+local function stopHold(cancel)
+	local press = held
+	held = nil
+	if press and cancel then press.cancelled = true end
+end
+
+local function blocked()
+	return edgeMenuOpen() or GuiService.MenuIsOpen or UserInput:GetFocusedTextBox() ~= nil
+end
+
+local function canContinue(press)
+	local ch = player.Character
+	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+	local rock = press.rock
+	return not blocked() and ch == press.character and hum and hum.Health > 0
+		and not hum.Sit and not hum.PlatformStand and press.tool.Parent == ch
+		and press.tool.Enabled and press.tool:FindFirstChild("Handle") ~= nil
+		and (not rock or (rock:IsDescendantOf(workspace) and not rock:GetAttribute("Spent")))
+end
+
+local function startStrike(stage: number, press)
+	local tool = toolOnCharacter()
+	local repeating = press and press.rock ~= nil
 	local ch = player.Character
 	-- Pass 40 round 7: a non-Instance player.Character must not be walked for its Humanoid.
 	if ch ~= nil and typeof(ch) ~= "Instance" then
@@ -572,16 +669,24 @@ local function startStrike(stage: number)
 			return
 		end
 		-- Pass 9 round 2: if a HUD panel opened after the tap, the contact blow is cancelled too.
-		if edgeMenuOpen() then
-			return
-		end
+		-- A quick tap finishes its first stroke. A released repeat never
+		-- sends another hit, even if released between windup and contact.
+		if blocked() or toolOnCharacter() ~= tool or not tool or not tool.Enabled then return end
+		if press and (press.cancelled or (repeating and held ~= press) or not canContinue(press)) then return end
 		sent = true
 		local target, where = seamAhead(aim)
 		print(string.format("[Swing] sent at stage %d contact frame %d (%.4f s): aim %.2f,%.2f,%.2f, target %s (%s)",
 			stage, row.contactFrame, row.contactTime, aim.X, aim.Y, aim.Z, target, where))
 		local ev = liveSwingRemote()
 		if ev then
-			ev:FireServer(aim)
+			if press and held == press then
+				serial += 1
+				press.request = serial
+				press.contactTime = row.contactTime
+				ev:FireServer(aim, serial, press.rock, repeating)
+			else
+				ev:FireServer(aim)
+			end
 		else
 			print("[Swing] no Swing remote: MineLifeRemotes is missing, so this blow cannot land")
 		end
@@ -609,7 +714,7 @@ local function swingGap(): number
 	return PickaxeTiers.HIT_INTERVAL or 0.66
 end
 
-local function swing()
+local function swing(press)
 	-- Pass 9 round 1: an open HUD panel owns the click or tap; never swing or reset the pattern behind it.
 	if edgeMenuOpen() then
 		return
@@ -648,7 +753,8 @@ local function swing()
 	local action, stage = PickaxeClip.patternTap(pattern)
 	if action == "start" then
 		nextSwingAt = now + swingGap()
-		startStrike(stage)
+		startStrike(stage, press)
+		return true
 	else
 		print(string.format("[Swing] tap during swing stage %d: ignored; one click plays one hit", stage))
 	end
@@ -666,6 +772,8 @@ stopPatternLoop = function()
 end
 
 local function patternBeat(dt)
+	-- Server confirmation and network delay during a hold are not an idle pause.
+	if held and pattern.activeStage == 0 then pattern.idle = 0 end
 	local action, _stage, fromStage = PickaxeClip.patternStep(pattern, dt)
 	if action == "end" then
 		publishPattern(0, "idle", false)
@@ -675,7 +783,20 @@ local function patternBeat(dt)
 		publishPattern(0, "idle", false)
 		print("[Swing] pattern reset to straight down after a pause")
 	end
-	if pattern.activeStage == 0 and pattern.nextStage == 1 then
+	local press = held
+	if press then
+		local now = os.clock()
+		if not canContinue(press) or now > press.deadline then
+			stopHold(true)
+		elseif not press.waiting and pattern.activeStage == 0 and now >= nextSwingAt and now >= press.startAt then
+			-- A single outstanding hit per press. A lost reply times out instead
+			-- of building up swings during a connection stall.
+			press.waiting = true
+			press.deadline = now + 5
+			if not swing(press) then stopHold(true) end
+		end
+	end
+	if not held and pattern.activeStage == 0 and pattern.nextStage == 1 then
 		stopPatternLoop()
 	end
 end
@@ -881,6 +1002,26 @@ local function bindMineRemotes(folder)
 	if swing and swing:IsA("RemoteEvent") then
 		table.insert(mineRemoteConnections, swing.OnClientEvent:Connect(function(whoName, spot, took)
 			-- Pass 8 round 13: ignore a malformed remote-swing echo before it is logged.
+			-- Numeric replies belong only to the miner who sent the request.
+			-- Keep legacy name/position broadcasts separate from this path.
+			if type(whoName) == "number" then
+				local request, rock, readyAt = whoName, spot, took
+				local press = held
+				if not press or request ~= press.request then return end
+				if typeof(rock) ~= "Instance" or not rock:IsA("Model") or type(readyAt) ~= "number"
+					or (press.rock and press.rock ~= rock) then
+					stopHold(true)
+					return
+				end
+				press.rock = rock
+				press.request = nil
+				press.waiting = false
+				-- Schedule the windup so frame 7 lands after the server cooldown.
+				press.startAt = os.clock() + math.max(0, readyAt - workspace:GetServerTimeNow()
+					- press.contactTime + 1 / PickaxeClip.FPS)
+				press.deadline = press.startAt + 5
+				return
+			end
 			if type(whoName) ~= "string" or typeof(spot) ~= "Vector3" then
 				return
 			end
@@ -911,54 +1052,128 @@ end)
 -- is a per-player light and one of the three client writers the survey found. The mine's mood is the server's
 -- now: ZoneLight holds the fixed dark preset while a player is inside the workings, and every player sees it.
 
--- Pass 109: one input path. A tap anywhere, a mouse click, F and the gamepad X all land in the same
--- handler. The old path listened on UserInputService and returned when `processed` was true, so any tap
--- the camera or the HUD had already eaten never reached the swing. That is why it felt dead.
--- Pass 3 round 14: a touch swings on release only when it was a tap, not when it dragged the camera.
+-- Pointer ownership lasts until release. Touch waits one contact interval
+-- to distinguish a tap from a camera drag, without adding a screen button.
 local TOUCH_TAP_SLOP = 18
-local touchStart = nil
-local touchInput = nil
-
-local function onSwingAction(_name: string, state: Enum.UserInputState, input)
-	if state == Enum.UserInputState.Begin then
-		if input and input.UserInputType == Enum.UserInputType.Touch then
-			-- Pass 9 round 3: a touch that starts on an open HUD panel is not a swing tap, even if the panel closes first.
-			if edgeMenuOpen() then
-				touchStart = nil
-				touchInput = nil
-				return Enum.ContextActionResult.Pass
-			end
-			touchStart = input.Position
-			touchInput = input
-			return Enum.ContextActionResult.Pass
-		end
-		swing()
-	elseif state == Enum.UserInputState.End then
-		-- Pass 4 round 12: only the touch that began the tap can end it.
-		if touchStart and (not touchInput or input == touchInput) then
-			local moved = if input and input.Position then (input.Position - touchStart).Magnitude else math.huge
-			touchStart = nil
-			touchInput = nil
-			if moved <= TOUCH_TAP_SLOP then
-				swing()
-			end
-		end
-	elseif state == Enum.UserInputState.Cancel then
-		if not touchInput or input == touchInput then
-			touchStart = nil
-			touchInput = nil
+local function beginPress(input, touch, promptedRock)
+	if held or blocked() then return end
+	local tool = toolOnCharacter()
+	if not tool or not tool.Enabled then return end
+	local point = input.Position
+	if not promptedRock then
+		for _,guiObject in playerGui:GetGuiObjectsAtPosition(point.X, point.Y) do
+			if guiObject:IsA("GuiButton") or guiObject:IsA("TextBox") or guiObject:IsA("ScrollingFrame") then return end
 		end
 	end
-	-- Pass, not Sink: the camera keeps its drag, and a tap swings as well
+	local now = os.clock()
+	local press = {
+		input = input, touch = touch, origin = point, tool = tool, character = player.Character,
+		startAt = now + (if touch then PickaxeClip.strike(1).contactTime else 0),
+		waiting = false, deadline = now + 5,
+	}
+	if promptedRock then
+		-- The prompt already mined once. Wait a full interval and only
+		-- continue on that same model, with the normal server checks.
+		press.rock = promptedRock
+		press.startAt = now + swingGap()
+	end
+	if not canContinue(press) then return end
+	held = press
+	startPatternLoop()
+	if not touch and not promptedRock and pattern.activeStage == 0 and now >= nextSwingAt then
+		press.waiting = true
+		if not swing(press) then stopHold(true) end
+	end
+end
+
+local function finishPress(input, cancelled)
+	local press = held
+	if not press then return end
+	if press.touch then
+		if input ~= press.input then return end
+		cancelled = cancelled or (input.Position - press.origin).Magnitude > TOUCH_TAP_SLOP
+	elseif input.UserInputType ~= Enum.UserInputType.MouseButton1 then
+		return
+	end
+	local tap = press.touch and not press.waiting and not press.rock and not cancelled and canContinue(press)
+	stopHold(cancelled)
+	if tap then swing() end
+end
+
+local function onSwingAction(_name, state, input)
+	if state == Enum.UserInputState.Cancel then
+		stopHold(true)
+	elseif input.UserInputType == Enum.UserInputType.MouseButton1 then
+		if state == Enum.UserInputState.Begin then
+			beginPress(input, false)
+		elseif state == Enum.UserInputState.End then
+			finishPress(input, false)
+		end
+	elseif state == Enum.UserInputState.Begin and not held and not blocked() then
+		swing()
+	end
 	return Enum.ContextActionResult.Pass
 end
 
 ContextActionService:BindAction("HG_Swing", onSwingAction, false,
-	Enum.UserInputType.MouseButton1, Enum.UserInputType.Touch, Enum.KeyCode.F, Enum.KeyCode.ButtonX)
+	Enum.UserInputType.MouseButton1, Enum.KeyCode.F, Enum.KeyCode.ButtonX, Enum.KeyCode.ButtonR2)
 
--- Pass 110: one entry for a press, so the pad, a tap and the test hook all run the same code and the rig
--- can read the camera state at the moment of the swing. The hook is inert unless the place attribute
--- HG_TestHook is true, so it does nothing in normal play.
+-- Roblox consumes presses on its built-in Mine prompt. Match the two
+-- notifications from that input frame, in either order. A keyboard prompt,
+-- an unrelated UI press or a different prompt cannot start a pointer hold.
+local consumedPointer, minePrompt
+local function pairPrompt()
+	if not consumedPointer or not minePrompt then return end
+	local input, rock = consumedPointer, minePrompt
+	consumedPointer, minePrompt = nil, nil
+	if input.UserInputState == Enum.UserInputState.Begin then
+		beginPress(input, input.UserInputType == Enum.UserInputType.Touch, rock)
+	end
+end
+UserInput.InputBegan:Connect(function(input, processed)
+	if not processed or (input.UserInputType ~= Enum.UserInputType.Touch
+		and input.UserInputType ~= Enum.UserInputType.MouseButton1) then return end
+	consumedPointer = input
+	pairPrompt()
+	RunService.Heartbeat:Once(function() if consumedPointer == input then consumedPointer = nil end end)
+end)
+game:GetService("ProximityPromptService").PromptTriggered:Connect(function(prompt, who)
+	if who ~= player or not prompt:GetAttribute("HG_MinePrompt") then return end
+	local rock = prompt:FindFirstAncestorOfClass("Model")
+	if not rock or not rock.Parent or rock.Parent.Name ~= "BETA_Nodes" then return end
+	minePrompt = rock
+	pairPrompt()
+	RunService.Heartbeat:Once(function() if minePrompt == rock then minePrompt = nil end end)
+end)
+
+UserInput.TouchStarted:Connect(function(input, processed)
+	if processed then return end
+	if held and held.touch and held.input ~= input then
+		stopHold(true) -- two-finger camera gesture
+		return
+	end
+	beginPress(input, true)
+end)
+UserInput.TouchMoved:Connect(function(input)
+	local press = held
+	if press and input == press.input and (input.Position - press.origin).Magnitude > TOUCH_TAP_SLOP then
+		stopHold(true)
+	end
+end)
+-- A menu may consume the up event before the action binding sees it.
+UserInput.InputEnded:Connect(function(input)
+	finishPress(input, input.UserInputState == Enum.UserInputState.Cancel)
+end)
+local function cancelPress()
+	stopHold(true)
+end
+UserInput.WindowFocusReleased:Connect(cancelPress)
+UserInput.TextBoxFocused:Connect(cancelPress)
+GuiService.MenuOpened:Connect(cancelPress)
+playerGui:GetAttributeChangedSignal("EdgeMenu"):Connect(function()
+	if edgeMenuOpen() then cancelPress() end
+end)
+
 local swingResult = Instance.new("BindableEvent")
 swingResult.Name = "HG_SwingTestResult"
 swingResult.Parent = ReplicatedStorage
@@ -1021,8 +1236,8 @@ swingTest.Event:Connect(function()
 	pressSwing("hook")
 end)
 
--- Pass 109: a real Tool is the second desktop trigger. Hooked once per tool, never once per click, and the
--- tool's own `toolanim` mark plays the built-in Slash swing, so no animation upload is needed.
+-- Tool.Activated also fires for pointer taps, including mobile release.
+-- Keep tool lifecycle here and let only the input handlers start swings.
 local hooked: { [Instance]: boolean } = setmetatable({}, { __mode = "k" }) :: any
 
 local function hookTool(tool: Instance)
@@ -1035,15 +1250,11 @@ local function hookTool(tool: Instance)
 	end
 	hooked[tool] = true
 	local asTool = tool :: Tool
-	asTool.Activated:Connect(function()
-		if tool:GetAttribute("ToolId") == "pickaxe" then
-			swing()
-		end
-	end)
 	asTool.Equipped:Connect(function()
 		if tool:GetAttribute("ToolId") ~= "pickaxe" then
 			return
 		end
+		cancelPress()
 		-- A fresh equip always starts the pattern at straight down (click 1).
 		PickaxeClip.patternReset(pattern)
 		stopPatternLoop()
@@ -1054,6 +1265,7 @@ local function hookTool(tool: Instance)
 			if mark and mark:IsA("StringValue") then mark.Value else "none, the Animator clip swings the arm"))
 	end)
 	asTool.Unequipped:Connect(function()
+		if held and held.tool == tool then cancelPress() end
 		if tool:GetAttribute("ToolId") ~= "pickaxe" then
 			return
 		end
@@ -1130,6 +1342,7 @@ end
 
 watchTools()
 player.CharacterAdded:Connect(function(char)
+	cancelPress()
 	clearPickupHint()
 	clearCoreFlashes()
 	PickaxeClip.patternReset(pattern)
@@ -1143,6 +1356,7 @@ player.CharacterAdded:Connect(function(char)
 	watchTools()
 end)
 player.CharacterRemoving:Connect(function()
+	cancelPress()
 	clearPickupHint()
 	clearCoreFlashes()
 	-- Pass 6 round 7: a dying body resets the swing pattern and stops the pattern loop at once.

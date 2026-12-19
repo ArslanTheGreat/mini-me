@@ -1,0 +1,9 @@
+{
+  "round": 1,
+  "title": "NpcTalk stale hold: a second NPC talk for the same player can leave the old speaker held.",
+  "fault": "Old speaker hold can stay on another TownFolk model when the same player opens a second talk.",
+  "fix": "Add releaseStaleTalks(player, keepModel) in NpcTalk and call it before the new talk hold.",
+  "fix_commit": "fdab0c453",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
