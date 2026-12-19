@@ -1,6 +1,6 @@
 # Card audit pass 56 - 20 fresh fail-first card-lane clean-up and consistency rounds (TEST ONLY)
 
-Pass 56 follows card audit pass 55 (`e65305133`) and keeps earlier passes intact. Pass 56 started on `e65305133`; origin/main `5a26db06c` was then merged fresh keeping both sides in `a38efc32f`. 20 fresh fail-first rounds cover clean-up and consistency in `CardArt.luau`, `GirlCardsClient.luau`, `GirlCompanions.luau`, `GirlCards.luau`, `FindTruth.luau` and `FindGround.luau`. Fix/tests commit `a7db971a0`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+Pass 56 follows card audit pass 55 (`e65305133`) and keeps earlier passes intact. Pass 56 started on `e65305133`; origin/main `5a26db06c` was then merged fresh keeping both sides in `a38efc32f`. Origin/main then advanced to `828e28e70` (NPC audit pass 53) and was merged keeping both sides in `303c8bb1b`; the NPC TownFolk work stays untouched beside the card lane. 20 fresh fail-first rounds cover clean-up and consistency in `CardArt.luau`, `GirlCardsClient.luau`, `GirlCompanions.luau`, `GirlCards.luau`, `FindTruth.luau` and `FindGround.luau`. Fix/tests commit `a7db971a0`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
 ## Findings and fixes
 
@@ -29,7 +29,8 @@ Pass 56 follows card audit pass 55 (`e65305133`) and keeps earlier passes intact
 - Focused pass 56 after fix: `Ran 20 tests in 0.152s OK` (`captures/card-audit-pass56/focused.log`).
 - Card suite after fix: `Ran 1258 tests in 1.665s OK (skipped=34)` (`captures/card-audit-pass56/card-suite.log`).
 - Merged tree `a38efc32f` (origin/main `5a26db06c`): focused pass 56 `Ran 20 tests OK` (`captures/card-audit-pass56/focused-merged.log`), card suite `Ran 1258 tests OK (skipped=34)` (`captures/card-audit-pass56/card-suite-merged.log`).
-- Count mirror: `9749` before origin merge (9729 before pass 56 + 20 new); final `9789` on merged tree (origin 9769 + 20 pass 56 tests); README and progress mirror updated; `test_count_mirror.py` passes.
+- Final merged tree `303c8bb1b` (origin/main `828e28e70`, NPC audit pass 53): focused pass 56 `Ran 20 tests OK` (`captures/card-audit-pass56/focused-merged2.log`), card suite `Ran 1258 tests OK (skipped=34)` (`captures/card-audit-pass56/card-suite-merged2.log`).
+- Count mirror: `9749` before origin merges (9729 before pass 56 + 20 new); final `9809` on merged tree (origin 9789 + 20 pass 56 tests); README and progress mirror updated; `test_count_mirror.py` passes.
 - `python3 scripts/proof_ledger.py --check`: clean after 20 TEST ONLY rows added.
 - `python3 scripts/queue_check.py`: `QUEUE OK`.
 - Heading via `scripts/post_heading.py`: Central-time `FROM: BUCK` heading names the open claim.
