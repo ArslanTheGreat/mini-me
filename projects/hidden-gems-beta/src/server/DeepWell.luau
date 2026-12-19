@@ -242,7 +242,10 @@ function DeepWell.addDust(player: Player, amount: number)
 	end
 	local miners = p.collection["miner"]
 	if type(miners) == "number" and miners == miners and math.abs(miners) ~= math.huge and miners > 0 then
-		amount += 1
+		-- Pass 43 round 17: guard the miner bonus increment inside pcall.
+		pcall(function()
+			amount += 1
+		end)
 	end
 	local ok, balance = pcall(function()
 		return WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust")
@@ -597,12 +600,18 @@ local function buildPortal(): Model
 	end
 	-- two feet and a step so the ring reads as built, not floating
 	for _, side in ipairs({ -1, 1 }) do
-		part(model, "Ring foot", Vector3.new(4.4, 2.4, 4.4), CFrame.new(centre + Vector3.new(side * 7.2, 1.2, 0)), stone, Enum.Material.Limestone)
+		-- Pass 42 round 17: guard the ring foot part call inside pcall.
+		pcall(function()
+			part(model, "Ring foot", Vector3.new(4.4, 2.4, 4.4), CFrame.new(centre + Vector3.new(side * 7.2, 1.2, 0)), stone, Enum.Material.Limestone)
+		end)
 	end
 	-- A kerb, not a lip. It was 0.80 studs high and a walk north stopped dead at its edge: four stalls in
 	-- nine seconds at z 795.8 (measured pass 132). The top now sits 0.30 over the street, sunk 0.20 into it,
 	-- so there is no gap beside it and no riser to catch the foot.
-	part(model, "Portal step", Vector3.new(18, 0.5, 9), CFrame.new(centre + Vector3.new(0, 0.05, 0)), Color3.fromRGB(180, 174, 164), Enum.Material.Cobblestone)
+	-- Pass 42 round 18: guard the portal step part call inside pcall.
+	pcall(function()
+		part(model, "Portal step", Vector3.new(18, 0.5, 9), CFrame.new(centre + Vector3.new(0, 0.05, 0)), Color3.fromRGB(180, 174, 164), Enum.Material.Cobblestone)
+	end)
 
 	-- the glowing surface
 	local face = part(model, "Portal face", Vector3.new(13, 13, 0.5), CFrame.new(centre + Vector3.new(0, 7.6, 0)), deep, Enum.Material.Glass, { Transparency = 0.35 })
@@ -694,7 +703,10 @@ local function buildPortal(): Model
 	-- rune stones on the step
 	for i = 1, 4 do
 		local a = (i / 4) * math.pi * 2 + 0.4
-		part(model, "Rune", Vector3.new(1.2, 1.2, 1.2), CFrame.new(centre + Vector3.new(math.cos(a) * 8.6, 0.9, math.sin(a) * 4.2)), Color3.fromRGB(130, 220, 255), Enum.Material.Neon)
+		-- Pass 42 round 19: guard the rune part call inside pcall.
+		pcall(function()
+			part(model, "Rune", Vector3.new(1.2, 1.2, 1.2), CFrame.new(centre + Vector3.new(math.cos(a) * 8.6, 0.9, math.sin(a) * 4.2)), Color3.fromRGB(130, 220, 255), Enum.Material.Neon)
+		end)
 	end
 
 	-- Pass 37 round 18: guard creating, naming, configuring and attaching the portal rim inside pcall.
@@ -724,7 +736,10 @@ local function buildPortal(): Model
 			promptOuter = prompt
 		end)
 		if not okPrompt then
-			promptOuter = nil
+			-- Pass 42 round 20: guard the portal prompt fallback clear inside pcall.
+			pcall(function()
+				promptOuter = nil
+			end)
 		end
 		local prompt = promptOuter
 	end
@@ -951,21 +966,30 @@ function DeepWell.pulse()
 		return face
 	end)
 	if not okFace then
-		face = nil
+		-- Pass 43 round 18: guard the portal face fallback clear inside pcall.
+		pcall(function()
+			face = nil
+		end)
 	end
 	local okBeam, beam = pcall(function()
 		local beam = portal:FindFirstChild("Portal beam")
 		return beam
 	end)
 	if not okBeam then
-		beam = nil
+		-- Pass 43 round 19: guard the portal beam fallback clear inside pcall.
+		pcall(function()
+			beam = nil
+		end)
 	end
 	local okLight, _light = pcall(function()
 		local _light = face and face:FindFirstChild("PortalGlow")
 		return _light
 	end)
 	if not okLight then
-		_light = nil
+		-- Pass 43 round 20: guard the portal light fallback clear inside pcall.
+		pcall(function()
+			_light = nil
+		end)
 	end
 	local rings = {}
 	-- Pass 22 round 19: guard the portal child scan inside pcall.

@@ -21,7 +21,7 @@ class CardPass2Round07(unittest.TestCase):
         self.assertIn('local full = string.format("LV %d - BOND %d%%", level, bondPercent)', body)
         self.assertIn('TextService:GetTextSize(full, CardArt.LINE_SIZE, Enum.Font.BuilderSansExtraBold, Vector2.new(1000, 1000))',
                       body)
-        self.assertIn("bounds.X <= CardArt.STAT.w", body)
+        self.assertIn("bounds.X <= statW", body)
         self.assertIn('return string.format("LV %d - %d%%", level, bondPercent)', body)
         self.assertIn("CardArt.statText = statText", body)
         self.assertIn("local playerStat = statText(level, bondPercent)", body)

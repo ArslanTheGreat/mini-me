@@ -1,0 +1,26 @@
+test_offset_fallback (test_card_audit_pass41_round01.T.test_offset_fallback) ... ok
+test_one_to_three_cards_do_not_overlap (test_card_audit_pass41_round01.T.test_one_to_three_cards_do_not_overlap) ... ok
+test_party_key_unique_and_capped (test_card_audit_pass41_round02.T.test_party_key_unique_and_capped) ... ok
+test_contiguous_card_slots (test_card_audit_pass41_round03.T.test_contiguous_card_slots) ... ok
+test_edge_menu_truthy_guard (test_card_audit_pass41_round04.T.test_edge_menu_truthy_guard) ... ok
+test_reveal_attribute_truthy_guard (test_card_audit_pass41_round05.T.test_reveal_attribute_truthy_guard) ... ok
+test_shown_parent_guard (test_card_audit_pass41_round06.T.test_shown_parent_guard) ... ok
+test_overlay_rules_and_missing_player_gui (test_card_audit_pass41_round07.T.test_overlay_rules_and_missing_player_gui) ... ok
+test_blank_id_guard (test_card_audit_pass41_round08.T.test_blank_id_guard) ... ok
+test_invalid_target_clears_content (test_card_audit_pass41_round09.T.test_invalid_target_clears_content) ... ok
+test_close_page_clears_detail (test_card_audit_pass41_round10.T.test_close_page_clears_detail) ... ok
+test_grid_tap_party_call_guarded (test_card_audit_pass41_round11.T.test_grid_tap_party_call_guarded) ... ok
+test_rotate_party_call_guarded (test_card_audit_pass41_round12.T.test_rotate_party_call_guarded) ... ok
+test_detail_scroll_vertical (test_card_audit_pass41_round13.T.test_detail_scroll_vertical) ... ok
+test_detail_scroll_clamped_on_layout (test_card_audit_pass41_round14.T.test_detail_scroll_clamped_on_layout) ... ok
+test_same_girl_scroll_preserved (test_card_audit_pass41_round15.T.test_same_girl_scroll_preserved) ... ok
+test_stat_text_uses_hero_width (test_card_audit_pass41_round16.T.test_stat_text_uses_hero_width) ... ok
+test_grid_padding_and_expected_sizes (test_card_audit_pass41_round17.T.test_grid_padding_and_expected_sizes) ... ok
+test_all_card_copies_match (test_card_audit_pass41_round18.T.test_all_card_copies_match) ... ok
+test_set_party_player_guard (test_card_audit_pass41_round19.T.test_set_party_player_guard) ... ok
+test_persist_player_guard_and_return (test_card_audit_pass41_round20.T.test_persist_player_guard_and_return) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.003s
+
+OK

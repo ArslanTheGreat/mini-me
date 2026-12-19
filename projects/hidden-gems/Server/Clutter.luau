@@ -148,7 +148,7 @@ local function barrels(cf, s, n)
 	for i = 1, n do
 		cyl("Barrel", cf * CFrame.new(i * 1.1 - 0.6, 0.65, (i % 2) * 0.5) * CFrame.Angles(0, 0, math.rad(90)),
 			0.55, 1.3, C.timber, M.WoodPlanks, true)
-		cyl("Barrel band", cf * CFrame.new(i * 1.1 - 0.6, 0.9, (i % 2) * 0.5), 0.58, 0.12, C.iron, M.CorrodedMetal, false)
+		cyl("Barrel band", cf * CFrame.new(i * 1.1 - 0.6, 0.9, (i % 2) * 0.5) * CFrame.Angles(0, 0, math.rad(90)), 0.58, 0.12, C.iron, M.CorrodedMetal, false)
 	end
 end
 
@@ -168,8 +168,8 @@ local function cart(cf, s)
 	bx("Hand cart bed", cf * CFrame.new(0, 1.0, 0), Vector3.new(2.6, 0.22, 1.6), C.timberPale, M.WoodPlanks, true)
 	bx("Hand cart side", cf * CFrame.new(0, 1.4, -0.75), Vector3.new(2.6, 0.6, 0.16), C.timber, M.WoodPlanks, true)
 	bx("Hand cart side", cf * CFrame.new(0, 1.4, 0.75), Vector3.new(2.6, 0.6, 0.16), C.timber, M.WoodPlanks, true)
-	for _, ox in ipairs({ -1.0, 1.0 }) do
-		cyl("Cart wheel", cf * CFrame.new(ox, 0.55, 0) * CFrame.Angles(0, 0, math.rad(90)), 0.55, 0.16, C.timberDark, M.Wood, true)
+	for _, oz in ipairs({ -1, 1 }) do
+		cyl("Cart wheel", cf * CFrame.new(-0.55, 0.55, oz * 0.9) * CFrame.Angles(0, math.rad(90), 0), 0.55, 0.16, C.timberDark, M.Wood, true)
 	end
 	bx("Cart handle", cf * CFrame.new(1.6, 1.0, 0) * CFrame.Angles(0, 0, math.rad(20)), Vector3.new(0.16, 1.8, 0.16), C.beam, M.Wood, false)
 	bx("Cart load", cf * CFrame.new(-0.3, 1.35, 0), Vector3.new(1.6, 0.5, 1.2), C.stone, M.Slate, false)
@@ -194,8 +194,8 @@ local function bucket(cf, s)
 	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
 		return
 	end
-	cyl("Bucket", cf * CFrame.new(0, 0.4, 0), 0.4, 0.7, C.timber, M.WoodPlanks, false)
-	bx("Bucket handle", cf * CFrame.new(0, 0.8, 0), Vector3.new(0.7, 0.06, 0.06), C.iron, M.Metal, false)
+	cyl("Bucket", cf * CFrame.new(0, 0.35, 0) * CFrame.Angles(0, 0, math.rad(90)), 0.4, 0.7, C.timber, M.WoodPlanks, false)
+	bx("Bucket handle", cf * CFrame.new(0, 0.71, 0), Vector3.new(0.7, 0.06, 0.06), C.iron, M.Metal, false)
 end
 
 local function broom(cf, s)
@@ -272,7 +272,7 @@ local function whetstone(cf, s)
 		return
 	end
 	bx("Whetstone block", cf * CFrame.new(0, 0.18, 0), Vector3.new(0.9, 0.36, 0.5), C.stonePale, M.Slate, true)
-	cyl("Oil pot", cf * CFrame.new(0.8, 0.2, 0), 0.22, 0.4, C.oil, M.SmoothPlastic, false)
+	cyl("Oil pot", cf * CFrame.new(0.8, 0.2, 0) * CFrame.Angles(0, 0, math.rad(90)), 0.22, 0.4, C.oil, M.SmoothPlastic, false)
 	bx("Oil rag", cf * CFrame.new(0.8, 0.42, 0.1), Vector3.new(0.3, 0.05, 0.25), C.cloth, M.Fabric, false)
 end
 
@@ -464,7 +464,7 @@ local function ropeCoil(cf, s)
 		return
 	end
 	for i = 1, 3 do
-		local p = bx("Coil", cf * CFrame.new(0, 0.15 + i * 0.16, 0), Vector3.new(0.14, 1.0 - i * 0.18, 1.0 - i * 0.18), C.cloth, M.Fabric, false)
+		local p = bx("Coil", cf * CFrame.new(0, 0.07 + (i - 1) * 0.14, 0) * CFrame.Angles(0, 0, math.rad(90)), Vector3.new(0.14, 1.0 - i * 0.18, 1.0 - i * 0.18), C.cloth, M.Fabric, false)
 		if p then
 			p.Shape = Enum.PartType.Cylinder
 		end
@@ -480,6 +480,7 @@ local function pulleyBasket(cf, s)
 	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
 		return
 	end
+	bx("Pulley post", cf * CFrame.new(-0.6, 1.5, 0), Vector3.new(0.2, 3.0, 0.2), C.beam, M.Wood, true)
 	bx("Pulley arm", cf * CFrame.new(0, 3.0, 0), Vector3.new(1.4, 0.16, 0.16), C.beam, M.Wood, false)
 	cyl("Pulley wheel", cf * CFrame.new(0.6, 2.8, 0) * CFrame.Angles(0, 0, math.rad(90)), 0.25, 0.12, C.timberDark, M.Wood, false)
 	bx("Pulley rope", cf * CFrame.new(0.6, 1.9, 0), Vector3.new(0.05, 1.8, 0.05), C.cloth, M.Fabric, false)

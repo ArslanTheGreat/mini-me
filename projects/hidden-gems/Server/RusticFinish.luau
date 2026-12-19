@@ -76,14 +76,14 @@ local function cap(pos, radius, s)
 	local bands = 5
 	for i = 1, bands do
 		local r = radius * (1 - (i - 1) / bands)
-		local y = pos.Y + (i - 1) * (radius * 0.34)
+		local y = pos.Y + (i - 1) * (radius * 0.3)
 		local cf = CFrame.new(pos.X, y, pos.Z) * CFrame.Angles(0, math.rad((i % 2 == 0) and 22.5 or 0), 0)
 		part("Roof band", cf, Vector3.new(r * 2, radius * 0.3, r * 2), P.slate, M.Slate, false)
 	end
 	-- a shingle band at the foot and a finial
 	part("Shingle band", CFrame.new(pos.X, pos.Y - 0.3, pos.Z), Vector3.new(radius * 2.1, 0.7, radius * 2.1), P.slateDark, M.Slate, false)
-	part("Finial post", CFrame.new(pos.X, pos.Y + bands * radius * 0.34, pos.Z), Vector3.new(0.4, 2.6, 0.4), P.brass, M.Metal, false)
-	part("Finial cap", CFrame.new(pos.X, pos.Y + bands * radius * 0.34 + 1.5, pos.Z), Vector3.new(0.9, 0.3, 0.9), P.brass, M.Metal, false)
+	part("Finial post", CFrame.new(pos.X, pos.Y + bands * radius * 0.3, pos.Z), Vector3.new(0.4, 2.6, 0.4), P.brass, M.Metal, false)
+	part("Finial cap", CFrame.new(pos.X, pos.Y + bands * radius * 0.3 + 1.5, pos.Z), Vector3.new(0.9, 0.3, 0.9), P.brass, M.Metal, false)
 	for i = 1, 3 do
 		local a = math.rad(i * 120 + (s % 40))
 		part("Roof rib", CFrame.new(pos.X + math.cos(a) * radius * 0.6, pos.Y + radius * 0.5, pos.Z + math.sin(a) * radius * 0.6)
@@ -265,7 +265,7 @@ function Finish.climb()
 			local w = d.Size.X + 1.4
 			local dp = d.Size.Z + 1.4
 			for _, sx in ipairs({ -1, 1 }) do
-				part("Deck roof", CFrame.new(d.Position.X + sx * w * 0.26, y - 0.5, d.Position.Z) * CFrame.Angles(0, 0, math.rad(sx * 16)),
+				part("Deck roof", CFrame.new(d.Position.X + sx * w * 0.26, y - 0.5, d.Position.Z) * CFrame.Angles(0, 0, math.rad(-sx * 16)),
 					Vector3.new(w * 0.56, 0.26, dp), P.timberDark, M.Wood, true)
 			end
 			for _, c in ipairs({ { -1, -1 }, { -1, 1 }, { 1, -1 }, { 1, 1 } }) do

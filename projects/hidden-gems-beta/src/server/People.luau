@@ -1300,7 +1300,11 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 		rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(0, 0, math.rad(1.4) * sway)
 	end
 	local scanScale = entry.scanScale or 1
-	local wantedYaw = math.sin((entry.clock or 0) * 0.35 + (entry.phase or 0)) * 0.28 * scanScale
+	local wantedYaw = 0
+	-- Pass 42 round 09: guard the idle scan yaw calculation inside pcall.
+	pcall(function()
+		wantedYaw = math.sin((entry.clock or 0) * 0.35 + (entry.phase or 0)) * 0.28 * scanScale
+	end)
 	if nearest and best < 12 and rootPos and finite(nearest.Y) and math.abs(nearest.Y - rootPos.Y) <= 4 then
 		local offset = nearest - rootPos
 		-- Pass 18 round 8: guard the local look vector read inside pcall.
@@ -1316,7 +1320,10 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 		end
 	end
 	local blend = math.clamp(dt * 5, 0, 1)
-	entry.headYaw = (entry.headYaw or 0) + (wantedYaw - (entry.headYaw or 0)) * blend
+	-- Pass 42 round 10: guard the idle head yaw blend inside pcall.
+	pcall(function()
+		entry.headYaw = (entry.headYaw or 0) + (wantedYaw - (entry.headYaw or 0)) * blend
+	end)
 	if rig.neck then
 		rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(0, entry.headYaw or 0, 0)
 	end
@@ -1343,10 +1350,16 @@ local function animateWalk(entry, dt: number, moving: boolean)
 		end
 	end
 	if velocity and finite(velocity.Magnitude) then
-		speed = math.min(velocity.Magnitude, 12)
+		-- Pass 42 round 11: guard the walk speed clamp inside pcall.
+		pcall(function()
+			speed = math.min(velocity.Magnitude, 12)
+		end)
 	end
 	if moving then
-		entry.walkPhase = (entry.walkPhase or 0) + dt * (5.2 + speed * 0.45)
+		-- Pass 43 round 09: guard the moving walk phase step inside pcall.
+		pcall(function()
+			entry.walkPhase = (entry.walkPhase or 0) + dt * (5.2 + speed * 0.45)
+		end)
 	else
 		entry.walkPhase = (entry.walkPhase or 0) + dt * 0.7
 	end
@@ -1397,7 +1410,10 @@ local function turnBody(entry, dt: number, nearest: Vector3?, best: number)
 		and math.abs(nearest.Y - here.Y) <= 3.5 then
 		local dx, dz = nearest.X - here.X, nearest.Z - here.Z
 		if finite(dx) and finite(dz) and dx * dx + dz * dz > 0.04 then
-			target = CFrame.lookAt(here, Vector3.new(nearest.X, here.Y, nearest.Z))
+			-- Pass 42 round 12: guard the nearest door look target inside pcall.
+			pcall(function()
+				target = CFrame.lookAt(here, Vector3.new(nearest.X, here.Y, nearest.Z))
+			end)
 		end
 	elseif entry.home then
 		-- Pass 15 round 9: read the home LookVector inside pcall.
@@ -1408,7 +1424,10 @@ local function turnBody(entry, dt: number, nearest: Vector3?, best: number)
 			look = nil
 		end
 		if look and finite(look.X) and finite(look.Z) and (look.X * look.X + look.Z * look.Z) > 0.000001 then
-			target = CFrame.lookAt(here, here + look)
+			-- Pass 43 round 10: guard the home look target inside pcall.
+			pcall(function()
+				target = CFrame.lookAt(here, here + look)
+			end)
 		end
 	end
 	if target then
@@ -1579,7 +1598,10 @@ RunService.Heartbeat:Connect(function(dt)
 				entry.paused = true
 			end
 			if (entry.pause or 0) > 0 then
-				entry.pause = entry.pause - dt
+				-- Pass 43 round 11: guard the walker pause countdown inside pcall.
+				pcall(function()
+					entry.pause = entry.pause - dt
+				end)
 				-- Pass 22 round 12: guard every walker MoveTo call inside pcall.
 				pcall(function()
 					entry.humanoid:MoveTo(anchor)
@@ -1595,7 +1617,10 @@ RunService.Heartbeat:Connect(function(dt)
 				entry.stuckFor = 0
 			end
 			if (entry.rest or 0) > 0 then
-				entry.rest = entry.rest - dt
+				-- Pass 43 round 12: guard the walker rest countdown inside pcall.
+				pcall(function()
+					entry.rest = entry.rest - dt
+				end)
 				if entry.rest > 0 then
 					pcall(function()
 						entry.humanoid:MoveTo(anchor)

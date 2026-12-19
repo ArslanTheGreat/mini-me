@@ -130,7 +130,7 @@ local function buildTree(centre, scale, dead, parent, s, spotName)
 	for i = 0, 3 do
 		local a = math.rad(i * 90 + (s % 30))
 		local r = CFrame.new(centre) * CFrame.Angles(0, a, 0)
-		part("Root flare", r * CFrame.new(1.2 * scale, 0.25, 0) * CFrame.Angles(0, 0, math.rad(24)),
+		part("Root flare", r * CFrame.new(1.2 * scale, 0.55, 0) * CFrame.Angles(0, 0, math.rad(24)),
 			Vector3.new(3.2 * scale, 0.55, 1.0 * scale), P.umber, M.Wood, parent)
 	end
 	-- lower trunk, leaning
@@ -325,9 +325,10 @@ function Forms.rocks()
 				if d:IsA("Part") and d.Shape == Enum.PartType.Ball and d.Size.X > 10 and done < 60 then
 					done += 1
 					local s = seed(d.Position.X, d.Position.Z)
-					local base = CFrame.new(d.Position) * CFrame.Angles(0, math.rad(s % 360), 0)
+					local baseY = d.Position.Y - d.Size.Y / 2
+					local base = CFrame.new(d.Position.X, baseY, d.Position.Z) * CFrame.Angles(0, math.rad(s % 360), 0)
 					for i = 1, 3 do
-						part("Rock slab", base * CFrame.new(((s + i) % 5) - 2, i * 1.1 - 2, ((s + i * 3) % 5) - 2)
+						part("Rock slab", base * CFrame.new(((s + i) % 5) - 2, (i - 0.5) * 0.9, ((s + i * 3) % 5) - 2)
 							* CFrame.Angles(math.rad(((s + i) % 9) - 4), 0, math.rad(((s + i * 2) % 7) - 3)),
 							Vector3.new(d.Size.X * (1.1 - i * 0.14), 0.9, d.Size.Z * (0.9 - i * 0.1)),
 							(i % 2 == 0) and P.stoneWarm or P.stoneGrey, M.Slate, rockFolder)
@@ -351,7 +352,7 @@ function Forms.details()
 	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("BasePart") and ridges < 70 then
 			local n = string.lower(d.Name)
-			if string.find(n, "roof") and d.Size.Y < 2 and d.Size.X > 6 then
+			if string.find(n, "roof") and d.Size.Y < 2 and (d.Size.X > 6 or d.Size.Z > 6) then
 				local long = if d.Size.X > d.Size.Z then Vector3.new(d.Size.X, 0.5, 0.7) else Vector3.new(0.7, 0.5, d.Size.Z)
 				part("Roof ridge", d.CFrame * CFrame.new(0, d.Size.Y / 2 + 0.25, 0), long, P.timberDark, M.WoodPlanks, detail)
 				ridges += 1
@@ -383,9 +384,14 @@ function Forms.details()
 	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("BasePart") and kerbs < 40 then
 			local n = string.lower(d.Name)
-			if (string.find(n, "water") or string.find(n, "pool") or string.find(n, "stream")) and d.Size.X > 8 then
-				part("Water kerb", d.CFrame * CFrame.new(0, d.Size.Y / 2 + 0.3, d.Size.Z / 2),
-					Vector3.new(d.Size.X, 0.9, 1.2), P.stoneWarm, M.Slate, detail)
+			if (string.find(n, "water") or string.find(n, "pool") or string.find(n, "stream")) and (d.Size.X > 8 or d.Size.Z > 8) then
+				if d.Size.X >= d.Size.Z then
+					part("Water kerb", d.CFrame * CFrame.new(0, d.Size.Y / 2 + 0.3, d.Size.Z / 2),
+						Vector3.new(d.Size.X, 0.9, 1.2), P.stoneWarm, M.Slate, detail)
+				else
+					part("Water kerb", d.CFrame * CFrame.new(d.Size.X / 2, d.Size.Y / 2 + 0.3, 0) * CFrame.Angles(0, math.pi / 2, 0),
+						Vector3.new(d.Size.Z, 0.9, 1.2), P.stoneWarm, M.Slate, detail)
+				end
 				kerbs += 1
 			end
 		end

@@ -14,3 +14,72 @@ for this lane: all frames are source SVG mockups, 0 live Studio Play frames here
   and earlier per-pass folders in the same pattern.
 - Live Play look for pass 73 and pass 74 is owed on TahaLaptop; guardian push into BETA Studio Edit
   is owed (byte-verify, no save, no publish).
+
+---
+
+# Pickaxe feel pass 72 - BETA Studio Edit push and real Play captures
+
+Date: 2026-12-18 evening CST (Friday). Place: `102583151469622` (BETA). TEST ONLY.
+No save, no publish. BETA stayed saved v828 and published v681. Play left running.
+
+## 1. Origin merge and Edit push
+
+Origin moved while this job ran. First merge: origin `fa22cd3de` (pickaxe feel pass 72) merged keeping both sides in `dea58ff59`. Then origin moved to `b4a3d7399` (pickaxe feel pass 73 `97cfa79fd`, card redesign pass 41 `773ef9bff`, NPC pass 40-42). Merged keeping both sides, no conflicts. Count mirror 8599 (2 OK) after the final origin merge to `1617c0d9d`.
+
+Pass 72 files were first pushed byte-exact (PickaxeCarry 133353 B sha `5efd1ae9119683b9`, PickaxeJuice 39277 B sha `0827f1931e6c03da`, PickaxeJuiceClient 169018 B sha `3a0a843e811c6192`). Origin pass 73 then replaced them. Final Edit now holds the current main versions, read back byte-exact (`eq=true`):
+
+| File | Class | Bytes | sha256 (raw) |
+|---|---|---:|---|
+| PickaxeCarry | ModuleScript | 136303 | `b7a4fa5d1a70726a` |
+| PickaxeJuice | ModuleScript | 39568 | `d34d7320e75d8836` |
+| PickaxeJuiceClient | LocalScript | 171275 | `1568efea2e525129` |
+| CardArt | ModuleScript | 130415 | `937e111a32c34299` |
+| GirlCardsClient | LocalScript | 127082 | `5dd579c53e87fbb0` |
+| GirlCompanions | LocalScript | 33082 | `3a9012c236006fdc` |
+| GirlCards (server) | ModuleScript | 18702 | `3c7c13ff404a2deb` |
+| DeepWell | ModuleScript | 49520 | `16d9fbf410b98cb4` |
+| NpcTalk | ModuleScript | 41648 | `c049c9fbc658608f` |
+| People | ModuleScript | 52812 | `105af5ab7a883a83` |
+| TownFolk | ModuleScript | 32348 | `d84eda7463adbdfe` |
+| TalkBox | ModuleScript | 29237 | `e2c739abaeda9f6a` |
+
+Already matched main and left alone: RusticLook 43774 B, ToyPalette 7634 B. Earlier card files CardArt 128655, GirlCardsClient 125518, GirlCompanions 32103, GirlCards 17301 matched pass 72 main, then were refreshed to the pass 41 versions above, then to the final card audit pass 41 versions after the last origin merge (`1617c0d9d`).
+
+Protected `Pickaxe.luau` stayed Edit 18367 B (not pushed). ToolMeshes stayed 5. Push was done with `deploy.luau(..., "Edit")` while Play stayed running; Play was not stopped for the push.
+
+## 2. Fresh Play capture job
+
+Fresh Play started from Edit, 1 player (`Mundane_Lion`), viewport 2449x1101, tool Wood Pickaxe. Card was hidden with B for pickaxe frames and restored at the end. Camera used a temporary RenderStepped hold; it was cleared by a fresh Play restart at the end. Final Play state: MODE Play, 1 player, card visible, talk box closed, camera Custom, tool Wood Pickaxe.
+
+Frames are in `captures/pickaxe-feel-pass72-play/` with `captures-evidence.json`.
+
+| Frame | Bytes | What it shows | Verdict |
+|---|---:|---|---|
+| `idle-third-person-1.jpg` | 525152 | Normal third-person idle: right arm lifted/out, pickaxe hangs low behind/beside right leg, cream pick head near ground/hip | FAIL - not resting head-up on shoulder |
+| `idle-closer-front-1.jpg` | 437870 | Closer front idle: arm raised, orange shaft down, pick head low | FAIL - same low hang |
+| `idle-closer-right-1.jpg` | 485470 | Closer right idle: pick head at deck/ground level, shaft up to hand | FAIL - clearest proof, not on shoulder |
+| `slash-front-mid-1.jpg` | 314694 | Mid-swing front: tall bright white vertical arc right of character | PASS - vertical and white |
+| `slash-side-mid-1.jpg` | 375981 | Mid-swing side: tall bright white vertical arc | PASS - vertical and white |
+| `slash-threequarter-mid-1.jpg` | 329528 | Mid-swing three-quarter: white arc, slight lean, still reads vertical | PASS - white, near vertical |
+| `seam-hit-impact-1.jpg` | 410173 | Town seam `VillageOutcrop_2` hit: white star burst and dust cloud | PASS - strong burst (this hit was the breaking hit, stage 2 CHIPPED -> BROKEN) |
+| `seam-breaking-blow-1.jpg` | 566114 | `StarterRock` breaking blow: white dust puffs, Tier 1 core pop, "Found" prompt, pickaxe visible | PASS - strong breaking blow |
+| `walk-carry-1.jpg` | 393256 | Walking: pickaxe head up over shoulder | PASS |
+| `jump-carry-1.jpg` | 343083 | Jump in air: pickaxe head up over shoulder | PASS |
+
+## 3. Weird looks and limits
+
+- **Idle rest fails Master's complaint.** In all three idle frames the pickaxe does not rest head-up on the right shoulder. The right arm is lifted/out and the pickaxe hangs low beside/behind the right leg, with the cream pick head near the ground or hip. `idle-closer-right-1.jpg` shows the pick head at deck level with the orange shaft going up to the hand.
+- **Walk/jump carry looks right in the chosen frames, but flip was seen.** Some earlier walk frames showed the pickaxe head down, then the jump frame flipped it head-up. The chosen walk and jump frames both show head-up on the shoulder. Check the flip between walk and jump.
+- **Slash reads vertical and white from all three angles.** The arc sits right of the character and the pickaxe is in the swing pose. No detached arc or pick floating was seen in the chosen frames.
+- **Impact and breaking blow look strong.** White star burst, dust cloud, core pop and "Found" prompt are readable. No head through body or twisted arm was seen in the chosen frames.
+- **Normal non-breaking hit still was not captured cleanly.** A normal hit on town seam `VillageOutcrop_3` landed (stage 1 CRACKED -> stage 2 CHIPPED), but the camera view was blocked by the FOLLOW THE BEAMS board. `seam-hit-impact-1.jpg` is the white burst from the breaking hit on `VillageOutcrop_2`.
+- **Town seams used:** `VillageOutcrop_2` broken, `StarterRock` broken then regrew after 5 s, `VillageOutcrop_1` broken during a probe, `VillageOutcrop_3` at stage 2 CHIPPED. No mine seam was touched and the mine was not entered.
+- **Pass 73 is in Edit but was not captured.** The Play capture ran pass 72 code. After the origin merge, Edit holds pass 73 pickaxe files. A fresh Play restart at the end loaded pass 73, but no pass 73 frames were taken.
+
+## 4. What Master should check
+
+1. Idle shoulder rest: the pickaxe hangs low beside the right leg, not on the shoulder. This is the main failure.
+2. Walk to jump carry: check if the pickaxe flips head-down to head-up between frames.
+3. Slash from front, side and three-quarter: confirm the white vertical arc reads clean in live motion.
+4. Seam hit and breaking blow: confirm the burst and core pop feel strong enough.
+5. Pass 73 live look: Edit now has pass 73; capture or check it on TahaLaptop.

@@ -1,0 +1,25 @@
+{
+  "round": 13,
+  "pass": 41,
+  "label": "map pass 41",
+  "module": "RusticFinish",
+  "function": "deck roof",
+  "fault": "RusticFinish climb deck roofs were inverted: the slabs sloped up toward the eaves so the centre read as a valley instead of a ridge.",
+  "fix": "Flipped the slab angle sign from sx * 16 to -sx * 16 so the ridge is high at the centre and the eaves hang lower.",
+  "guard": "* CFrame.Angles(0, 0, math.rad(-sx * 16))",
+  "test": "scripts.test.test_map_pass41_round13",
+  "test_file": "scripts/test/test_map_pass41_round13.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 41 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "9e19daca7",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass41/round-13/report.md"
+}

@@ -22,7 +22,7 @@ class CardPass3Round17(unittest.TestCase):
         self.assertIn('return string.format("LV %d - %d%%", level, bondPercent)', block)
         self.assertLess(block.index('if level > 99 then'), block.index('return string.format("LV %d - %d%%", level, bondPercent)'))
         self.assertIn('local full = string.format("LV %d - BOND %d%%", level, bondPercent)', block)
-        self.assertIn("if ok and typeof(bounds) == \"Vector2\" and bounds.X <= CardArt.STAT.w then", block)
+        self.assertIn("if ok and typeof(bounds) == \"Vector2\" and bounds.X <= statW then", block)
         self.assertEqual(ART.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
 
 

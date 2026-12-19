@@ -25,14 +25,18 @@ class CardPass7Round06(unittest.TestCase):
             'end\n\n'
             'local function partyKey()\n'
             '\tlocal parts = {}\n'
+            '\tlocal seen = {}\n'
             '\tfor _, id in ipairs(partyList()) do\n'
-            '\t\tif type(id) == "string" then table.insert(parts, id) end\n'
+            '\t\tif type(id) == "string" and not seen[id] and #parts < MAX_CARDS then\n'
+            '\t\t\tseen[id] = true\n'
+            '\t\t\ttable.insert(parts, id)\n'
+            '\t\tend\n'
             '\tend\n'
             '\treturn parts\n'
             'end'
         )
         self.assertIn(helper, body)
-        self.assertIn("\tlocal party = partyKey()\n\tlastParty = table.concat(party, \",\")\n\tfor i, id in ipairs(party) do", body)
+        self.assertIn("\tlocal party = partyKey()\n\tlastParty = table.concat(party, \",\")\n\tfor _, id in ipairs(party) do", body)
         self.assertIn('\tlocal key = table.concat(partyKey(), ",")', body)
         self.assertNotIn("table.concat(state.party or {}, ",")", body)
         self.assertNotIn("ipairs(state.party)", body)

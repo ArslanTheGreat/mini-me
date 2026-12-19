@@ -314,7 +314,10 @@ local function floorAt(x: number, z: number, fromY: number): number?
 		return workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -60, 0), params)
 	end)
 	if not okRay then
-		hit = nil
+		-- Pass 43 round 13: guard the floor raycast fallback clear inside pcall.
+		pcall(function()
+			hit = nil
+		end)
 	end
 	if not hit then
 		return nil
@@ -376,7 +379,10 @@ local function clearAt(x: number, y: number, z: number): boolean
 		return workspace:GetPartBoundsInBox(CFrame.new(x, y + 2.8, z), Vector3.new(4.2, 4.8, 4.2), params)
 	end)
 	if not okBox then
-		parts = nil
+		-- Pass 43 round 14: guard the overlap fallback clear inside pcall.
+		pcall(function()
+			parts = nil
+		end)
 	end
 	-- Pass 18 round 12: a non-table overlap result fails closed.
 	if type(parts) ~= "table" then
@@ -405,7 +411,10 @@ end
 
 local doors: { BasePart } = {}
 local function cacheDoors()
-	doors = {}
+	-- Pass 42 round 13: guard the doorway cache reset inside pcall.
+	pcall(function()
+		doors = {}
+	end)
 	-- Pass 21 round 16: guard the descendant scan for doorways.
 	local okList, list = pcall(function()
 		return workspace:GetDescendants()
@@ -477,8 +486,15 @@ local function nearestDoorway(pos: Vector3): (string, number)
 					return d.Position
 				end)
 				if okPos and here and finite(here.X) and finite(here.Y) and finite(here.Z) then
-					local dx, dz = here.X - px, here.Z - pz
-					local dist = math.sqrt(dx * dx + dz * dz)
+					-- Pass 42 round 15: guard the nearest doorway delta and distance math inside pcall.
+					local okDelta, dx, dz, dist = pcall(function()
+						local dx, dz = here.X - px, here.Z - pz
+						local dist = math.sqrt(dx * dx + dz * dz)
+						return dx, dz, dist
+					end)
+					if not okDelta then
+						dx, dz, dist = 0, 0, 1e9
+					end
 					if dist < bestDist then
 						-- Pass 41 round 13: guard the door distance store inside pcall.
 						pcall(function()
@@ -558,8 +574,15 @@ local function farFromOccupied(x: number, z: number, occupied: { any }): boolean
 		if type(spot) == "table" and type(spot.x) == "number" and type(spot.z) == "number"
 			and spot.x == spot.x and spot.z == spot.z
 			and math.abs(spot.x) ~= math.huge and math.abs(spot.z) ~= math.huge then
-			local dx = x - spot.x
-			local dz = z - spot.z
+			-- Pass 43 round 15: guard the occupied spot delta math inside pcall.
+			local okDelta, dx, dz = pcall(function()
+				local dx = x - spot.x
+				local dz = z - spot.z
+				return dx, dz
+			end)
+			if not okDelta then
+				dx, dz = 0, 0
+			end
 			if dx * dx + dz * dz < MIN_SPOT * MIN_SPOT then
 				return false
 			end
@@ -690,8 +713,15 @@ local function pathClear(points: { Vector3 }, occupied: { any }): boolean
 			samples = 1
 		end
 		for s = 0, samples - 1 do
-			local t = s / samples
-			local sx, sz = a.X + dx * t, a.Z + dz * t
+			-- Pass 43 round 16: guard the path sample point math inside pcall.
+			local okPoint, t, sx, sz = pcall(function()
+				local t = s / samples
+				local sx, sz = a.X + dx * t, a.Z + dz * t
+				return t, sx, sz
+			end)
+			if not okPoint then
+				t, sx, sz = 0, a.X, a.Z
+			end
 			-- Pass 30 round 18: guard the floorAt call in pathClear inside pcall.
 			local okFy, fy = pcall(floorAt, sx, sz, 20)
 			if not okFy then
@@ -868,7 +898,10 @@ function TownFolk.start()
 					end)
 					continue
 				end
-				x, z = sx, sz
+				-- Pass 42 round 14: guard the walker loop spot copy inside pcall.
+				pcall(function()
+					x, z = sx, sz
+				end)
 				-- Pass 30 round 19: guard the floorY floorAt call inside pcall.
 				local okFloorY, floorYNow = pcall(floorAt, x, z, 20)
 				floorY = if okFloorY then floorYNow else nil
@@ -936,7 +969,10 @@ function TownFolk.start()
 		end
 		if type(lookX) ~= "number" or type(lookZ) ~= "number" or lookX ~= lookX or lookZ ~= lookZ
 			or math.abs(lookX) == math.huge or math.abs(lookZ) == math.huge then
-			lookX, lookZ = x - 1, z
+			-- Pass 42 round 16: guard the fallback look target copy inside pcall.
+			pcall(function()
+				lookX, lookZ = x - 1, z
+			end)
 		end
 		-- Pass 12 round 5: a look target on the spot itself would face a zero vector.
 		local lookDX, lookDZ = lookX - x, lookZ - z

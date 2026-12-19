@@ -1,0 +1,25 @@
+{
+  "round": 4,
+  "pass": 41,
+  "label": "map pass 41",
+  "module": "RusticLook",
+  "function": "deck knee brace",
+  "fault": "RusticLook deck knee braces floated below the deck underside and stopped short of the posts.",
+  "fix": "Derived braceHalf and braceRun from the 3.2 long brace at 0.6 rad; centre x at px - sx * braceRun and y at deck underside minus braceHalf so the top meets the deck and the foot meets the post.",
+  "guard": "local braceHalf = 1.6 * math.cos(0.6)",
+  "test": "scripts.test.test_map_pass41_round4",
+  "test_file": "scripts/test/test_map_pass41_round4.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 41 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "9e19daca7",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass41/round-04/report.md"
+}
