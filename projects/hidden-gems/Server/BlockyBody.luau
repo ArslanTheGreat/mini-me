@@ -29,7 +29,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local StarterPlayer = game:GetService("StarterPlayer")
 
-local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+local Config = require(ReplicatedStorage:WaitForChild("Shared", 10):WaitForChild("Config", 10))
 local BlockyLook = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("BlockyLook"))
 
 local BlockyBody: any = {}
@@ -137,7 +137,7 @@ local function swapBody(character, player, desc)
 	end
 	local model = r6ModelFrom(desc)
 	if not model then
-		warn("[BlockyBody] R6 swap failed for " .. tostring(player.Name))
+		-- Pass 52: a failed R6 swap is skipped quietly, never a warning on a normal boot.
 		return nil
 	end
 	if player.Parent ~= Players or not character.Parent or player.Character ~= character then

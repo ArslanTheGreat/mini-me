@@ -17,7 +17,7 @@
 local Players = game:GetService("Players")
 local TeleportService = game:GetService("TeleportService")
 
-local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared", 10)
 local Config = require(Shared:WaitForChild("Config"))
 
 -- BETA has the Save module next to this file. A map place does not, so the save step is skipped there and the
