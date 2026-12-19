@@ -1,0 +1,62 @@
+name: tmp-codex-dec19-push
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tmp-codex-dec19-push.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply Codex Dec 19 BETA files and push
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 "https://files.catbox.moe/8bsi2c.tgz" -o /tmp/hg_dec19.tgz
+          echo "b3866cbb6dd30cc9dbb24ae0bc5729562b2c9b2cccbaa4d5527deab51e4cb20a  /tmp/hg_dec19.tgz" | sha256sum -c -
+          rm -rf /tmp/hg_dec19 && mkdir -p /tmp/hg_dec19
+          tar xzf /tmp/hg_dec19.tgz -C /tmp/hg_dec19
+          cat > /tmp/hg_dec19.sha256 <<'SHA'
+          5cdeda18e448f54fc68a3c2f7a39e532a76179db61035c78ef3378b3d54590ce  HarvestPose.luau
+          c3a7abe51ff481faece645f499c78eed250137638d4a2dcebe4e9fe3d30d17c4  MineLifeClient.luau
+          75d29b60d323f426cb12179a9bbb71cddf3338794c7ed93c7d37b02462d2d87b  OreHealthClient.luau
+          ce240f32f502bf07cdf72be6691bc1f23f224cad6132d0ef81828968a09b8616  OreRevamp.luau
+          004f7d18273248c5a3960781abf6fa9d94e0f7657a659a733fbb91dc75798b21  PhysicalMining.luau
+          c2d412886932f2187515d2eb7e4a064e6e0f9927c782a436262907fcc62c7f2f  PickaxeJuiceClient.luau
+          bd9774bd695252ef94817a98d8422648d24c14349b1ce460a8e24ea7e2d34b9f  PickaxeSwing.luau
+          SHA
+          (cd /tmp/hg_dec19 && sha256sum -c /tmp/hg_dec19.sha256)
+          base=projects/hidden-gems-beta/src
+          install -m 644 /tmp/hg_dec19/HarvestPose.luau "$base/shared/HarvestPose.luau"
+          install -m 644 /tmp/hg_dec19/PickaxeSwing.luau "$base/shared/PickaxeSwing.luau"
+          install -m 644 /tmp/hg_dec19/OreHealthClient.luau "$base/client/OreHealthClient.luau"
+          install -m 644 /tmp/hg_dec19/PickaxeJuiceClient.luau "$base/client/PickaxeJuiceClient.luau"
+          install -m 644 /tmp/hg_dec19/MineLifeClient.luau "$base/client/MineLifeClient.luau"
+          install -m 644 /tmp/hg_dec19/OreRevamp.luau "$base/server/OreRevamp.luau"
+          install -m 644 /tmp/hg_dec19/PhysicalMining.luau "$base/server/PhysicalMining.luau"
+          git config user.name 'BUCK (Buffy)'
+          git config user.email 'bucky@users.noreply.github.com'
+          git rm -q .github/workflows/tmp-codex-dec19-push.yml
+          git add -A projects/hidden-gems-beta/src
+          cat > /tmp/commit-msg <<'MSG'
+          Sync Codex Dec 19 BETA two-hand swing, ore health bars and hold-to-mine into repo source
+
+          Add Shared.HarvestPose, Shared.PickaxeSwing changes, BetaClient.OreHealthClient, BetaClient.PickaxeJuiceClient, BetaClient.MineLifeClient, ServerScriptService.OreRevamp and BetaServer.PhysicalMining from build/dec19, keeping existing repo-only edits in the merged files.
+
+          🤖 Generated with Freebuff
+          Co-Authored-By: Freebuff <noreply@freebuff.com>
+          MSG
+          git commit -F /tmp/commit-msg
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main || exit 1
+          done
+          exit 1
