@@ -72,6 +72,23 @@ function HudLayout.guideRect()
 	return rect(12, 214, 566, 96)
 end
 
+-- Round 15: the quest panel GuidanceHud draws for the current viewport. On narrow screens it stops
+-- 6 px left of the right card column, so GuidanceHud and the edge cards never overlap at 320 px.
+function HudLayout.guidePanel(vp)
+	local width = math.min(566, math.max(180, vp.w - 24))
+	local cardLeft = vp.w - HudLayout.MARGIN - HudLayout.CARD_W
+	local cardRoom = cardLeft - HudLayout.ControlEdge - HudLayout.GAP_MIN
+	if cardRoom >= 180 then
+		width = math.min(width, cardRoom)
+	end
+	local h = if width < 460 then 114 else 96
+	-- Round 16: on a short narrow portrait phone the guide stack sits higher so the two-row bar
+	-- and the lifted health bar fit under it with no overlap.
+	local maxY = if vp.w < 390 and vp.h > vp.w and vp.h < 620 then 193 else 214
+	local y = math.max(12, math.min(maxY, vp.h - h - 12))
+	return rect(HudLayout.ControlEdge, y, width, h)
+end
+
 -- The bag panel's rectangle, from the same numbers BagClient uses: the width fits the screen and the panel
 -- stands in the middle of it.
 function HudLayout.bagRect(vp, panelHeight: number)
