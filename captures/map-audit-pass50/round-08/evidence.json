@@ -1,0 +1,15 @@
+{
+  "pass": 50,
+  "round": 8,
+  "map_file": "projects/hidden-gems-beta/src/server/Claim.luau",
+  "map_copy": "projects/hidden-gems/Server/Claim.luau",
+  "function": "board()",
+  "fault": "The claim text list filled the whole board width, so long names and trickle lines could clip on the edge.",
+  "fix": "Inset the list to 0.94 width at 0.03 offset.",
+  "test": "scripts/test/test_map_pass50_round08.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae71b29",
+  "studio_play_frames": 0,
+  "test_only": true
+}

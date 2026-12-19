@@ -1,3 +1,8 @@
+## 2026-12-19 00:26 CST - map audit pass 50 closed (TEST ONLY)
+
+- Map audit pass 50 landed on main `e97962980` (pass 49) with fix/tests `78ae71b29`: 20 fresh fail-first non-mine sign and board text, facing, flush, size, tilt and clearance rounds in CuttingHouse, Claim, Clutter, TravelDoors and GreatTreeRoute; focused 20 OK; own-lane pins 180 OK (stale pins refreshed in test_map_pass43_round02 and test_map_pass44_round18); map suite 1741 tests with 68 failures (66 prior outside-lane plus 2 pass 49 pins broken by card pass 50) and 1 pre-existing error; count mirror 9349; proof ledger clean; queue_check OK; 20 map pass 50 TEST ONLY ledger rows; proof captures/map-audit-pass50/; doc docs/MAP-AUDIT-PASS50.md; all five BETA/map pairs byte-identical; Shop_Sign/Shopfront are Boofy/place props and left alone.
+- Owed: TahaLaptop Studio Play check of pass 50 items 1-5 in docs/MAP-AUDIT-PASS50.md (0 Studio Play frames), plus owed pass 45, pass 46, pass 47, pass 48 and pass 49 Studio Play items; TEST ONLY, no Studio writes, no save, no publish.
+
 ## 2026-12-19 00:11 CST - map audit pass 49 closed (TEST ONLY)
 
 - Map audit pass 49 landed on main `804eab7f7` (pass 48) with fix/tests `ec55ee5bc`: 20 fresh fail-first non-mine spawn and respawn rounds in ServerGuard and FallSave; focused 20 OK; own-lane pins 180 OK; map suite 1721 tests with 66 pre-existing outside-lane failures and 1 error; count mirror 9249; proof ledger clean; queue_check OK; 20 map pass 49 TEST ONLY ledger rows; proof captures/map-audit-pass49/; doc docs/MAP-AUDIT-PASS49.md; both BETA/map pairs byte-identical.

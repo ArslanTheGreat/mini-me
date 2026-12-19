@@ -1,0 +1,15 @@
+{
+  "pass": 50,
+  "round": 18,
+  "map_file": "projects/hidden-gems-beta/src/server/GreatTreeRoute.luau",
+  "map_copy": "projects/hidden-gems/Server/GreatTreeRoute.luau",
+  "function": "build() Climb mark",
+  "fault": "The climb mark ring copied a world CFrame with the mark tilt, so it could slide off the tilted mark.",
+  "fix": "Attach the ring in the mark own CFrame with markCF.",
+  "test": "scripts/test/test_map_pass50_round18.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae71b29",
+  "studio_play_frames": 0,
+  "test_only": true
+}
