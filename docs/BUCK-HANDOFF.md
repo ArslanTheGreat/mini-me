@@ -1,3 +1,13 @@
+## Update 2026-12-19 17:20 CST (Saturday) (BUCK) - pickaxe feel pass 100 milestone closed (TEST ONLY)
+
+- **Pass 100 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS100.md` ends with the milestone Pass 100 summary; fix commit `d01c23a00`; byte-identical BETA/map `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`; carry hash `f82d25204d05df23`. Protected pickaxe, HUD, tool owner, ride, Save, movement, mine, origin files and `SAVE-LOCK.md` untouched. Pass 98 Part A parity report stands.
+- **Target 1:** outside-lane fault reported only. Lane writes `HG_PickSwingReset` on tier change and reset, but protected `MineLifeClient.luau` owns the three-stage pattern and never reads `HG_PickSwingReset`; a fix needs a listener there calling `PickaxeClip.patternReset(pattern)` and `publishPattern(0, "idle", false)`.
+- **Target 2:** Carry `thirdBeatActive` plus `swapAbort` and `restore` abort a third-beat tier swap clean, zero all pose fields and force rest target stage one until the beat ends; Juice `applyTierNow` clears arc, timing, impact and delayed sound guards.
+- **Target 3:** Carry `attach` watches character ChildRemoved and tool Unequipped to detach at once; watchers close on detach, reset and dropDiedConn. No second carry state or ghost swing. Server duplicate Tool copy stays with `ToolOwn`.
+- **Target 4:** Carry `noteTierChange` resolves grip, handle, shoulder and rest C0 on every tier change and zeroes pose offsets; Juice `pickaxeHeadPoint` syncs tier in hand before the head read.
+- **Checks:** fail-first `Ran 20 tests in 0.063s FAILED (failures=20)`; after fix `Ran 20 tests in 0.059s OK`; focused pickaxe 2321 tests 195 failures 56 errors skipped 227 (same total 251 baseline, 0 new); pass 95/96/97/98 80 tests 20 failures all outside-lane PhysicalMining parity; parser skipped 3; 20 `pickaxe feel pass 100` TEST ONLY ledger rows; proof `captures/pickaxe-feel-pass100/`.
+- **Owed / flags:** phone and TahaLaptop Studio Play check of pass 100 items 1-5; owner decision on protected `MineLifeClient` pattern reset listener; owner and Boofy decide pass 98 Part A map sync and old pins; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ## Update 2026-12-19 17:08 CST (Saturday) (BUCK) - pickaxe feel pass 99 closed (TEST ONLY)
 
 - **Pass 99 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS99.md`: fix commit `d19f96a8b`; byte-identical BETA/map `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`. Protected pickaxe, HUD, tool owner, ride, Save, movement, mine, origin files and `SAVE-LOCK.md` untouched. Pass 98 Part A parity report stands.

@@ -2736,3 +2736,8 @@ Pass 98 covers higher and lower tier swaps while held, a swing on the swap frame
 ## Pass 99 mid-swing unequip, tier fallback and rejoin load (19 Dec 2026)
 
 Pass 99 checks target 1 line 5521 and finds no real syntax fault (line 5521 is `end`; the only `unbound` is the valid pass 92 ready if-expression). Targets 2-4: mid-swing unequip or disable restores carry and writes one reset, hit sound and delayed layer/tail/break callbacks stop once the tool is gone; missing or unknown tier on a bad or older save falls back to wood with no error and carry reports wood once; join or rejoin load clears leftover arc, carry lean, tier epoch and delayed sound. Pass 98 Part A parity report stands; no origin file edited. Fix commit `d19f96a8b`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
+## Pass 100 milestone: third-beat swap, drop and pickup, rapid tier head and pattern reset finding (19 Dec 2026)
+
+Pass 100 is the milestone pass. Target 2: Carry aborts a third-beat tier swap clean via `swapAbort` and zero pose fields, and Juice clears arc, timing and delayed sound. Target 3: Carry watches character ChildRemoved and tool Unequipped to detach at once, so drop and pickup inside one swing leaves no second carry state or ghost swing. Target 4: Carry resolves grip, handle, shoulder and rest C0 on every tier change and zeroes pose; Juice pickaxeHeadPoint syncs tier in hand first. Target 1: lane reset signal stands, but the three-swing pattern reset lives in protected `MineLifeClient.luau` with no `HG_PickSwingReset` listener; reported as outside-lane fault, not edited. Pass 98 Part A parity report stands. Full doc `docs/PICKAXE-FEEL-PASS100.md` ends with the Pass 100 summary. Fix commit `d01c23a00`. TEST ONLY, 0 Studio Play frames, no save, no publish.

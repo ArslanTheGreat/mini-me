@@ -35,6 +35,27 @@ Four targets on the hundredth pickaxe feel pass. TEST ONLY, 0 Studio Play frames
 - `MineLifeClient` still does not read ride, card open or TalkOpen; `ToolOwn.equip` still drops second fast double tap as equip busy.
 - Protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, MineLifeClient.luau, Save.luau, ride, movement, mine, origin files, Boofy's 13 HUD files and `SAVE-LOCK.md` untouched.
 
+## Close-out (2026-12-19 17:20 CST (Saturday))
+
+Fix commit `d01c23a00`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### Checks
+- Fail-first on pre-fix lane source: `Ran 20 tests in 0.063s FAILED (failures=20)`.
+- After fix: `Ran 20 tests in 0.059s OK`.
+- Focused pickaxe: `Ran 2321 tests in 5.367s FAILED (failures=195, errors=56, skipped=227)`; same total 251 baseline failures and errors as pass 99, 0 new failure names.
+- Pass 95/96/97/98 set: `Ran 80 tests in 0.315s FAILED (failures=20)`; all 20 are pass 95 outside-lane PhysicalMining parity failures.
+- Parser test: `Ran 3 tests in 0.002s OK (skipped=3)` (no Luau parser binary).
+
+### Proof (`captures/pickaxe-feel-pass100/`)
+20 source SVG mockups with `frame.svg` and `note.md` each, `NOTES.md`, `LOOK-CHECK.md`, `logs/`. Source mockups, not live Studio Play. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### Studio Play check for pass 100 (owed on TahaLaptop and the owner's phone)
+1. Third-beat tier swap: clean abort or finish, no stuck lean, leftover arc or stale head.
+2. Drop and pickup in one swing: one tool, one carry state, no ghost swing.
+3. Higher and back tier swap inside one second, twice: head follows the held tier with no lag or snap.
+4. Tier swap and rejoin: next swing starts down (target 1 needs protected `MineLifeClient` fix to fully pass).
+5. Ready prints: `[Carry] feel pass 100 ready:` and `[Juice] feel pass 100 ready:`; no red errors. R6 only, C0 only, no Right Shoulder.Transform, no R15.
+
 ## Pass 100 summary
 
 Passes 75 to 99 fixed the feel and look of the carried and swinging pickaxe in lane:
