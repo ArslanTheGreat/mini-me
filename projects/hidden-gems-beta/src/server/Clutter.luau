@@ -559,8 +559,14 @@ local function carvedSign(cf, s)
 		prompt.MaxActivationDistance = 7
 		prompt.RequiresLineOfSight = true
 		prompt.Parent = signBoard
+		local signReadAt = {}
 		prompt.Triggered:Connect(function(player)
 			if typeof(player) == "Instance" and player:IsA("Player") then
+				local now = os.clock()
+				if signReadAt[player] and now - signReadAt[player] < 0.5 then
+					return
+				end
+				signReadAt[player] = now
 				player:SetAttribute("HG_SignRead", "climb")
 				local saveMod = script.Parent and script.Parent:FindFirstChild("Save")
 				if saveMod then

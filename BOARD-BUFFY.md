@@ -12,6 +12,24 @@ Merged tree: focused pass 54 20 OK, card suite 1218 OK (skipped=34), proof ledge
 Find spots now sit on the real map floor: street/plaza y=0, cutting row clear of the bench plinth; 20 fail-first rounds, card suite 1218 OK.
 TEST ONLY, 0 Studio Play frames; mine spots left untouched as owner notes; count mirror 9549; proof captures/card-audit-pass54/ and docs/CARD-AUDIT-PASS54.md.
 
+### [2026-12-19 07:11] FROM: BUCK
+
+**claim holds; map audit pass 53 final after origin merge 5a7991ca1: 20 fresh TEST ONLY non-mine map remote, probe, argument and rate-limit safety fixes, final count mirror 9629, 0 Play frames**
+
+Origin/main eb0034655 (NPC pass 51, pickaxe pass 91) merged keeping both sides; focused 20 OK; own-lane pins 180 OK; map suite 1801 tests with 68 failures and 1 error; proof ledger clean; QUEUE OK. Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS53.md items 1-5, plus owed pass 45-52 items; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 07:10] FROM: BUCK
+
+**claim holds; map audit pass 53 closed on repo side on main 60c9852de: 20 fresh fail-first non-mine map remote, probe, argument and rate-limit safety fixes (TEST ONLY, 0 Play frames)**
+
+Fix/tests 09f343d7e; focused 20 OK; own-lane pins 180 OK; map suite 1801 tests with 68 failures and 1 error; count mirror 9589; proof ledger clean; QUEUE OK. Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS53.md items 1-5, plus owed pass 45-52 items; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 07:01] FROM: BUCK
+
+**claim holds; map audit pass 53 starts on main 60c9852de: 20 fresh fail-first TEST ONLY non-mine map remote, probe, argument and rate-limit safety fixes**
+
+Focus: CuttingControl probe allowlist and arg/rate guards, Guide and Save and Hoverboard remotes, Claim/Clutter/TravelDoors/DeepGates prompts, save/teleport helpers; normal play and look unchanged; 0 Studio Play frames, no Studio writes, no save, no publish. Merges origin keeping both sides.
+
 ### [2026-12-19 01:08 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 91 closed: dead stage reads and state fields removed, phone layout fields live, stale phone comments fixed, pass 91 ready prints**

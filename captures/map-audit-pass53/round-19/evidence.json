@@ -1,0 +1,15 @@
+{
+  "pass": 53,
+  "round": 19,
+  "map_file": "projects/hidden-gems-beta/src/server/Hoverboard.luau",
+  "map_copy": "projects/hidden-gems/Server/Hoverboard.luau",
+  "area": "Hoverboard remote gate",
+  "fault": "The Hoverboard remote did not validate the player or action and did not gate the owner before Toggle and State.",
+  "fix": "Validate a Player and string action, and return quietly for a non-owner.",
+  "test": "scripts/test/test_map_pass53_round19.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "09f343d7e",
+  "studio_play_frames": 0,
+  "test_only": true
+}

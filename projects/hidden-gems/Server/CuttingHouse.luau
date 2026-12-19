@@ -308,7 +308,16 @@ function CuttingHouse.build(solidGroundY)
 			end)
 		end
 	end
+	local cutAt = {}
 	prompt.Triggered:Connect(function(player)
+		if typeof(player) ~= "Instance" or not player:IsA("Player") then
+			return
+		end
+		local now = os.clock()
+		if cutAt[player] and now - cutAt[player] < cutHold then
+			return
+		end
+		cutAt[player] = now
 		local ok = CuttingHouse.cut(player)
 		if ok then
 			bondOnCut(player)
@@ -332,9 +341,29 @@ function CuttingHouse.build(solidGroundY)
 		end
 		return nil
 	end
+	-- Pass 53: only the owner or a devAllow tester may drive the control probes, and only at a fixed pace.
+	local function probeAllowed(who)
+		return who ~= nil and type(Config.devAllow) == "table" and Config.devAllow[who.UserId] == true
+	end
+	local PROBE_COOLDOWN = 0.25
+	local probeAt = {}
 	control.OnInvoke = function(action, player, arg)
 		-- Pass 89: a probe may not call module functions, because it runs in its own VM with its own _G and
 		-- its own profile copy. Mining must start here, in the world, or the bench can never see the cores.
+		if type(action) ~= "string" then
+			return false, "bad action"
+		end
+		local gateWho = probeWho(player)
+		if gateWho and not probeAllowed(gateWho) then
+			return false, "not allowed"
+		end
+		if gateWho then
+			local now = os.clock()
+			if probeAt[gateWho] and now - probeAt[gateWho] < PROBE_COOLDOWN then
+				return false, "too fast"
+			end
+			probeAt[gateWho] = now
+		end
 		if action == "Mine" then
 			local who = probeWho(player)
 			if not who then return false, "no player" end
@@ -368,7 +397,10 @@ function CuttingHouse.build(solidGroundY)
 			-- Pass 129: bond through the world's own Cards module, so the reveal remote the client listens to is used
 			local who = probeWho(player)
 			if not who then return false, "no player" end
-			local id = tostring(arg or "tove")
+			local id = if arg == nil then "tove" elseif type(arg) == "string" then arg else nil
+			if not id or #id < 1 or #id > 32 or not string.match(id, "^[%w_]+$") then
+				return false, "bad id"
+			end
 			local Cards = require(script.Parent:WaitForChild("GirlCards", 5))
 			local ok, line = pcall(function()
 				return Cards.addBond(who, id, 100, "cut")
@@ -410,14 +442,24 @@ function CuttingHouse.build(solidGroundY)
 			-- Pass 128: reveal one core in front of the player, so the cut prompt and the take prompt can be pressed
 			local who = probeWho(player)
 			if not who then return false, "no player" end
-			local ok, name = require(script.Parent:WaitForChild("PhysicalMining")).looseCore(who, tostring(arg or "timber"))
+			local kind = if arg == nil then "timber" elseif type(arg) == "string" then arg else nil
+			if not kind or #kind < 1 or #kind > 32 or not string.match(kind, "^[%w_]+$") then
+				return false, "bad kind"
+			end
+			local ok, name = require(script.Parent:WaitForChild("PhysicalMining")).looseCore(who, kind)
 			return tostring(ok) .. " " .. tostring(name)
 		end
 		if action == "GiveShards" then
 			-- Pass 128: a test hook for the shop, so a Play run can prove a purchase without a long dig
 			local who = probeWho(player)
 			if not who then return false, "no player" end
-			local n = tonumber(arg) or 100
+			local n = 100
+			if arg ~= nil then
+				if type(arg) ~= "number" or arg ~= arg or arg == math.huge or arg == -math.huge or arg ~= math.floor(arg) or arg < 1 or arg > 10000 then
+					return false, "bad amount"
+				end
+				n = arg
+			end
 			local ok, balance = require(script.Parent:WaitForChild("Wallet", 5)).add(who, "shards", n, "test hook")
 			return tostring(ok) .. " " .. tostring(balance)
 		end
@@ -427,7 +469,15 @@ function CuttingHouse.build(solidGroundY)
 			if not who then return false, "no player" end
 			local Save_ = require(script.Parent:WaitForChild("Save", 5))
 			local profile = Save_.profile(who)
-			profile.cores = profile.cores or {}
+			if type(profile) ~= "table" then
+				return false, "no profile"
+			end
+			if type(profile.cores) ~= "table" then
+				profile.cores = {}
+			end
+			if #profile.cores >= 100 then
+				return false, "bag full"
+			end
 			table.insert(profile.cores, { tier = 1, gradeName = "I", fromKind = "seam", name = "Timber core (test)" })
 			print(string.format("[Cutting] gave %s a core, bag now %d", who.Name, #profile.cores))
 			return tostring(#profile.cores)

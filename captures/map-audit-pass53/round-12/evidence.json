@@ -1,0 +1,15 @@
+{
+  "pass": 53,
+  "round": 12,
+  "map_file": "projects/hidden-gems-beta/src/server/TravelDoors.luau",
+  "map_copy": "projects/hidden-gems/Server/TravelDoors.luau",
+  "area": "travel player type",
+  "fault": "TravelDoors travel() accepted any Instance player, not only a real Player.",
+  "fix": "Require player:IsA(\"Player\") after the pinned type guard, before any cooldown or save.",
+  "test": "scripts/test/test_map_pass53_round12.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "09f343d7e",
+  "studio_play_frames": 0,
+  "test_only": true
+}
