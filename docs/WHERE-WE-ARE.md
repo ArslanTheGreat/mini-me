@@ -1,3 +1,8 @@
+## 2026-12-19 16:36 CST (Saturday) - pickaxe feel pass 97 closed (TEST ONLY)
+
+- Pickaxe feel pass 97 landed on `d15e8dc5d`: every fresh equip path (join, respawn, phone tool tap while riding or prompt open, backpack pickup, death drop respawn, double tap) settles carry in the same place and starts no swing; carry attach resets swing once, same-tool double attach refreshes suspension, Juice bind clears timing and arc clock. Focused pass 97 20 OK; focused pickaxe 2261 tests 196 failures 55 errors skipped 227 (origin pin/parity faults outside lane); movement set 65 tests 1 failure skipped 11 (origin PickaxeSwing pin); count mirror 9949; proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/pickaxe-feel-pass97/; doc PICKAXE-FEEL-PASS97.md.
+- Outside-lane findings reported: ToolOwn equip busy drops second double tap; HudButtons calls Equip remote only; origin merge 3cf6e494d parity/pin faults. Owed: TahaLaptop and phone Studio Play check of pass 97 items 1-8; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## Update 2026-12-19 03:35 CST (Saturday) (BUCK) - NPC audit pass 54 fourth origin merge 1c84d455c kept both sides (TEST ONLY): final count mirror 9929, focused 20 OK, all NPC 1092 OK (skipped=172)
 
 Merge `293ab69bd` kept pass 54 fixes, tests, proofs and records beside origin pickaxe feel pass 96; doc `docs/NPC-AUDIT-PASS54.md`, proof `captures/npc-audit-pass54/`; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.

@@ -1,3 +1,7 @@
+## 2026-12-19 16:36 CST (Saturday) - pickaxe feel pass 97 closed (TEST ONLY)
+
+- Pickaxe feel pass 97 fix `d15e8dc5d`: Carry fresh attach writes HG_PickSwingReset once after stage one before state table; same-tool double attach refreshes ride/prompt suspension and suspended attrs; Juice bindTool clears swingSlashDone and lastArcWall; pass 96 behavior kept; carry pins refreshed. Outside-lane findings: ToolOwn busy double tap, HudButtons remote only, origin 3cf6e494d parity/pin faults. Pass 97 20 fail-first then 20 OK; focused pickaxe 2261 tests 196 failures 55 errors skipped 227; movement set 65 tests 1 failure skipped 11; count mirror 9949; proof ledger clean; QUEUE OK. TEST ONLY, 0 Studio Play frames, no save, no publish; owed TahaLaptop and phone Studio Play check.
+
 ## Update 2026-12-19 03:35 CST (Saturday) (BUCK) - NPC audit pass 54 fourth origin merge 1c84d455c kept both sides: final count mirror 9929, focused 20 OK, all NPC 1092 OK (skipped=172) (TEST ONLY)
 
 - Merge commit `293ab69bd` merged origin/main `1c84d455c` (pickaxe feel pass 96) keeping both sides; fix/tests `fdab0c453`, close `d456620f7`, prior merges `1b2c2556e`, `93896c0ae`, `7371d233f`, proofs, ledger rows, headings, progress entries and docs intact.

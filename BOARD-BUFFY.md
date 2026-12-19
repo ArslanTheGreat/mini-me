@@ -1,3 +1,9 @@
+### [2026-12-19 16:36 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 97 closed: join, respawn, phone tool tap while riding or prompt open, backpack pickup, death drop respawn and double tap settle carry clean and never start a swing**
+
+Pass 97 fix d15e8dc5d: fresh attach resets swing once; same-tool double attach keeps suspended attrs; Juice bind clears timing and arc; 20 fail-first then 20 OK; focused pickaxe has origin pin/parity failures outside lane; count mirror 9949; ledger/queue clean; TEST ONLY 0 Studio Play frames.
+
 ### [2026-12-19 03:17] FROM: BUCK
 
 **claim holds; NPC audit pass 54 fourth origin merge 1c84d455c kept both sides: final count mirror 9929, focused 20 OK, all NPC 1092 OK (TEST ONLY)**

@@ -1,3 +1,11 @@
+## Update 2026-12-19 16:36 CST (Saturday) (BUCK) - pickaxe feel pass 97 closed (TEST ONLY)
+
+- **Pass 97 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS97.md`: fix commit `d15e8dc5d`; byte-identical BETA/map `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`. Protected pickaxe, HUD, shop, tool owner, ride, map, movement, mine and `SAVE-LOCK.md` files untouched.
+- **Faults fixed:** fresh carry attach writes `HG_PickSwingReset` once after stage one before new state; same-tool double attach refreshes ride or prompt suspension and suspended attrs; Juice bindTool clears `swingSlashDone` and `lastArcWall` on every fresh bind; pass 96 behavior kept; carry hash pins refreshed.
+- **Outside-lane findings:** ToolOwn drops second fast double tap as equip busy; HUD tool button calls Equip remote only; MineLifeClient prompt/ride input finding unchanged; origin merge `3cf6e494d` left old pickaxe pins failing (BETA/map PhysicalMining parity mismatch, PickaxeSwing RENDER_PRIORITY +16 vs pass75 base +10 pin, PickaxeLadder prices). Reported only.
+- **Checks:** failing first `Ran 20 tests in 0.061s FAILED (failures=20)`; after fix `Ran 20 tests in 0.084s OK`; pass 97 focused 20 OK; focused pickaxe 2261 tests 196 failures 55 errors skipped 227 from origin pin/parity faults outside lane; movement set 65 tests 1 failure skipped 11 from origin PickaxeSwing pin; count mirror 9949; ledger, queue and heading checks clean; 20 TEST ONLY ledger rows; proof `captures/pickaxe-feel-pass97/`.
+- **Owed / flags:** phone and Studio Play check on TahaLaptop and the owner's phone (pass 97 checklist in `docs/PICKAXE-FEEL-PASS97.md`); TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## Update 2026-12-19 03:35 CST (Saturday) (BUCK) - NPC audit pass 54 fourth origin merge: origin/main 1c84d455c kept both sides, final count mirror 9929, focused 20 OK, all NPC 1092 OK (skipped=172) (TEST ONLY)
 
 - Merge commit `293ab69bd` merged origin/main `1c84d455c` (pickaxe feel pass 96) keeping both sides; fix/tests `fdab0c453`, close `d456620f7`, prior merges `1b2c2556e`, `93896c0ae`, `7371d233f`, proofs, ledger rows and headings intact.
