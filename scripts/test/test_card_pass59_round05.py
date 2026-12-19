@@ -13,7 +13,7 @@ class T(unittest.TestCase):
         self.assertIn('return require(script.Parent:WaitForChild("Wallet", 5))', award)
         self.assertIn('print("[Cards] first find award skipped: no Wallet")', award)
         self.assertEqual(award.count("pcall(function()"), 3)
-        self.assertIn("return okShards and okGlimmer", award)
+        self.assertIn("return okShards and okExp", award)
         self.assertIn("awardFirstFind(player, g)", meet_src(src))
 
 if __name__ == "__main__":

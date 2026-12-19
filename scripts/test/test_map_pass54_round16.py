@@ -17,7 +17,7 @@ class MapPass54Round16(unittest.TestCase):
             self.assertNotIn('if not under then return true, 1 end', s, "Ride.luau" + "/" + str(base))
             a = s.index('local function clear(ch, hum, s)')
             self.assertIn('local rp = root.Position', s[a:], "Ride.luau" + "/" + str(base))
-        self.assertFalse((BETA / 'Ride.luau').exists(), 'map-only Ride.luau should not be in BETA')
+        self.assertTrue((MAP / 'Ride.luau').is_file(), 'origin BETA Ride.luau landed; map Ride.luau keeps pass 54/55 fixes')
 
 
 if __name__ == '__main__':

@@ -18,7 +18,7 @@ class MapPass54Round10(unittest.TestCase):
             block = s[a:s.index('Ride.unmount = Ride.drop', a)]
             self.assertIn('player:SetAttribute("HG_RideSpeed", nil)', block, "Ride.luau" + "/" + str(base))
             self.assertIn('player:SetAttribute("HG_RideWhy", nil)', block, "Ride.luau" + "/" + str(base))
-        self.assertFalse((BETA / 'Ride.luau').exists(), 'map-only Ride.luau should not be in BETA')
+        self.assertTrue((MAP / 'Ride.luau').is_file(), 'origin BETA Ride.luau landed; map Ride.luau keeps pass 54/55 fixes')
 
 
 if __name__ == '__main__':

@@ -119,6 +119,10 @@ local FEEL_PASS_96 = 96
 local FEEL_PASS_97 = 97
 -- Pickaxe feel pass 98: hit beat, break sound and arc follow the tier in hand; a tier swap clears old arcs and delayed old-tier sounds.
 local FEEL_PASS_98 = 98
+-- Pickaxe feel pass 99: put away mid-swing silences juice, missing or unknown tier falls back to wood, rejoin load clears old arc, lean and delayed sound.
+local FEEL_PASS_99 = 99
+-- Pickaxe feel pass 100: third-beat tier swap clears old arc and sound at once, and every head point syncs to the tier in hand with no lag.
+local FEEL_PASS_100 = 100
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -1519,8 +1523,9 @@ local function tierKeyOf(tool)
 		return nil
 	end
 	local raw = tool:GetAttribute("Tier")
+	-- Pickaxe feel pass 99: a missing or non-string tier on a bad or older save falls back to wood.
 	if type(raw) ~= "string" then
-		return nil
+		raw = "wood"
 	end
 	if type(Juice.ORDER) ~= "table" then
 		Juice.ORDER = {}
@@ -1529,6 +1534,10 @@ local function tierKeyOf(tool)
 		if key == raw then
 			return key
 		end
+	end
+	-- Pickaxe feel pass 99: an unknown tier key on a bad or older save falls back to wood.
+	if raw ~= nil then
+		return "wood"
 	end
 	return nil
 end
@@ -3047,6 +3056,10 @@ local function hitSound()
 	if not Juice.on("sound") then
 		return
 	end
+	-- Pickaxe feel pass 99: no hit sound starts after the pickaxe has left the character, even if an impact event arrives late.
+	if state.tool == nil or typeof(state.tool) ~= "Instance" or state.tool.Parent ~= state.character then
+		return
+	end
 	local character = state.character
 	-- Pass 40 round 17: a non-Instance state character must not be read for its root.
 	if character ~= nil and typeof(character) ~= "Instance" then
@@ -3115,6 +3128,10 @@ local function hitSound()
 			if (state.tierEpoch or 0) ~= soundTierEpoch or tierKeyInHand() ~= soundTierKey then
 				return
 			end
+			-- Pickaxe feel pass 99: a delayed layer never plays after the tool has left the character.
+			if state.tool == nil or typeof(state.tool) ~= "Instance" or state.tool.Parent ~= layerCharacter then
+				return
+			end
 			local guiOk, guiAlive = pcall(function()
 				return gui ~= nil and gui.Parent ~= nil and gui.Enabled == true
 			end)
@@ -3177,6 +3194,10 @@ local function hitSound()
 			if (state.tierEpoch or 0) ~= soundTierEpoch or tierKeyInHand() ~= soundTierKey then
 				return
 			end
+			-- Pickaxe feel pass 99: a delayed tail never plays after the tool has left the character.
+			if state.tool == nil or typeof(state.tool) ~= "Instance" or state.tool.Parent ~= tailCharacter then
+				return
+			end
 			local guiOk, guiAlive = pcall(function()
 				return gui ~= nil and gui.Parent ~= nil and gui.Enabled == true
 			end)
@@ -3237,6 +3258,10 @@ local function hitSound()
 				return
 			end
 			if (state.tierEpoch or 0) ~= soundTierEpoch or tierKeyInHand() ~= soundTierKey then
+				return
+			end
+			-- Pickaxe feel pass 99: a delayed break knock never plays after the tool has left the character.
+			if state.tool == nil or typeof(state.tool) ~= "Instance" or state.tool.Parent ~= breakCharacter then
 				return
 			end
 			local guiOk, guiAlive = pcall(function()
@@ -3815,6 +3840,8 @@ end
 local function pickaxeHeadPoint(): Vector3?
 	-- Swing-start slash sits in front of the character, where the swing reads. The pickaxe is
 	-- still on the shoulder at the first frame, so the handle head is only a fallback.
+	-- Pickaxe feel pass 100: read the tier in hand at once so a rapid higher and back swap never uses the old head spot.
+	syncTierNow()
 	local character = state.character
 	if typeof(character) == "Instance" then
 		local root = character:FindFirstChild("HumanoidRootPart")
@@ -5685,6 +5712,20 @@ ReplicatedStorage.ChildRemoved:Connect(function(child)
 	end
 end)
 
+-- Pickaxe feel pass 99: a join or rejoin load with an old swing in flight starts with no leftover arc, lean or delayed sound.
+releaseTool()
+clearLook()
+disconnectAll()
+clearTouchMemory()
+state.swingSlashDone = false
+state.nextSlash = 0
+state.lastComboPhase = nil
+state.lastSwingFrame = nil
+state.lastSwingWall = nil
+state.lastArcWall = nil
+state.tierKey = nil
+state.tierEpoch = (state.tierEpoch or 0) + 1
+state.impactTier = nil
 if player.Character then
 	watchCharacter(player.Character)
 end
@@ -5757,6 +5798,8 @@ print("[Juice] feel pass 95 ready: card and talk prompt open cancel the held swi
 print("[Juice] feel pass 96 ready: respawn, rejoin and zone teleport clear the swing look and arc clock; tier swap while riding or prompt open keeps the held look silent and updates the tier glow for the next click; bare hand and miss stay silent; no attribute is written")
 print("[Juice] feel pass 97 ready: auto equip on join and respawn, phone tool button while riding or prompt open, backpack pickup, death drop respawn and double tap bind once with a clean look and no self-starting swing; bare hand and suspended clicks stay silent; no attribute is written")
 print("[Juice] feel pass 98 ready: higher and lower tier swaps while held, a swing on the swap frame and two quick swings across a swap clear old arcs and delayed old-tier sounds; hit beat, break sound and arc use the tier actually equipped; bare hand and suspended clicks stay silent; no attribute is written")
+print("[Juice] feel pass 99 ready: put away mid-swing silences juice, missing or unknown tier falls back to wood without error, and a join or rejoin load clears leftover arc, lean and delayed sound")
+print("[Juice] feel pass 100 ready: third-beat tier swap clears old arc and sound at once, and every head point syncs to the held tier with no lag")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))

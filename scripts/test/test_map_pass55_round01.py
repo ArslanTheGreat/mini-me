@@ -22,7 +22,7 @@ class MapPass55Round01(unittest.TestCase):
             self.assertIn('glide = math.clamp(finiteNumber(s.glide, defaults.glide), 0, 1)', block, 'Ride.luau' + "/" + base.name)
             self.assertIn('coast = math.max(0, finiteNumber(s.coast, defaults.coast))', block, 'Ride.luau' + "/" + base.name)
             self.assertNotIn('local s = R[id]\n\treturn { speed = s.speed', block, 'Ride.luau' + "/" + base.name)
-        self.assertFalse((BETA / 'Ride.luau').exists(), 'map-only Ride.luau should not be in BETA')
+        self.assertTrue((MAP / 'Ride.luau').is_file(), 'origin BETA Ride.luau landed; map Ride.luau keeps pass 54/55 fixes')
 
 
 if __name__ == '__main__':

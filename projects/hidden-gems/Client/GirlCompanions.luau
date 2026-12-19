@@ -805,6 +805,35 @@ local function hideAllCards()
 	end
 end
 
+-- Pass 62: one companion per party slot and one part per card after any rebuild or overlay close.
+local function enforceSingleCards()
+	local keep = {}
+	local seenId = {}
+	local seenSlot = {}
+	local unique = {}
+	for _, c in ipairs(cards) do
+		if c and c.part and type(c.girlId) == "string" and not seenId[c.girlId] and not seenSlot[c.slot] then
+			seenId[c.girlId] = true
+			seenSlot[c.slot] = true
+			keep[c.part] = true
+			table.insert(unique, c)
+		elseif c then
+			if c.gui then
+				c.gui.Enabled = false
+			end
+			if c.part then
+				c.part:Destroy()
+			end
+		end
+	end
+	cards = unique
+	for _, child in ipairs(folder:GetChildren()) do
+		if child:IsA("BasePart") and not keep[child] then
+			child:Destroy()
+		end
+	end
+end
+
 local function rebuildCards()
 	hideAllCards()
 	for _, c in ipairs(cards) do
@@ -824,6 +853,7 @@ local function rebuildCards()
 			table.insert(cards, makeCard(slot, girl))
 		end
 	end
+	enforceSingleCards()
 end
 
 -- Pass 169: cards are built once per party change and art is drawn once, only when the girl's state changes.
@@ -1013,6 +1043,7 @@ local function redraw()
 	if key ~= lastParty or #cards ~= valid or #cards == 0 then
 		rebuildCards()
 	end
+	enforceSingleCards()
 	refreshCardArt()
 	local show = cardsOn and not overlayOpen()
 	show = show and cardsVisible()
@@ -1047,6 +1078,10 @@ UserInputService.InputBegan:Connect(function(input, processed)
 			return
 		end
 		cardsOn = not cardsOn
+		if cardsOn then
+			-- Pass 62: snap the returned companion to her slot instead of sliding from a stale hidden position.
+			table.clear(smoothed)
+		end
 		local show = cardsOn and not overlayOpen()
 		show = show and cardsVisible()
 		for i, c in ipairs(cards) do

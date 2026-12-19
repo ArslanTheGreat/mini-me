@@ -1,6 +1,6 @@
 # Map audit pass 58 (TEST ONLY)
 
-Pass 58 is a 20-round non-mine map sound audit started on main `17fee2765` after a fresh origin fetch (origin `17fee2765`, no merge needed before start). It was claimed with a Central-time `FROM: BUCK` heading before source edits. Fix/tests commit `4ec71e699`. Final count mirror 10129 before any late origin merge (origin 10109 + 20 pass 58 tests).
+Pass 58 is a 20-round non-mine map sound audit started on main `17fee2765` after a fresh origin fetch (origin `17fee2765`, no merge needed before start). It was claimed with a Central-time `FROM: BUCK` heading before source edits. Fix/tests commit `4ec71e699`. Final count mirror 10189 after origin/main `8dce1e2d6` was merged keeping both sides in `PASS58_MERGE` (origin 10169 + 20 pass 58 tests).
 
 Scope is non-mine map sound lanes: map-only `projects/hidden-gems/src/client/ZoneSoundscape.luau` and map-only `projects/hidden-gems/src/server/Wildlife.luau`. Neither has a BETA copy, so no BETA/map mine-block difference applies. Mine, mine mouth, seams, seam colours and payout were not touched. Movement stayed closed: `FootIK.luau`, `Locomotion.luau` and `PlayerMoves.luau` parse errors are reported only and were not touched. Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau` and `PickaxeJuice.luau` were untouched. All rounds are TEST ONLY with **0 Studio Play frames**; real Studio Play proof on TahaLaptop stays owed. No Studio writes, no save, no publish.
 
