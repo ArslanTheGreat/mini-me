@@ -1,3 +1,10 @@
+### [2026-12-19 00:11 CST] FROM: BUCK
+
+**claim holds; card audit pass 50 merge 8a595f820: pass 85 kept, final count mirror 9309 (TEST ONLY)**
+
+Origin/main 8a595f820 (pickaxe feel pass 85) merged keeping both sides; pass 50 fixes de7de092b, merge 50a3a0727 and close-out preserved; final count mirror 9309.
+TEST ONLY, 0 Studio Play frames, no save, no publish; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS50 owed.
+
 ### [2026-12-19 00:10 CST] FROM: BUCK
 
 **claim holds; card audit pass 50 final merge: origin/main 395e31a4a kept both sides, final count mirror 9289 (TEST ONLY)**
@@ -11,6 +18,11 @@ TEST ONLY, 0 Studio Play frames, no save, no publish; TahaLaptop Studio Play che
 
 Main 52ac9c6f3, fix/tests de7de092b; 20 fail-first passes failed first on base (failures=20) then focused 20 OK; card suite 1138 OK (skipped=34); count mirror 9229.
 TEST ONLY, 0 Studio Play frames, no save, no publish; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS50 owed.
+### [2026-12-19 00:09 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 85 closed (TEST ONLY)**
+
+fix 157a7775b; pass 85 fail-first 20/20 then OK 20; focused pickaxe 2021 OK; movement 65 OK; count 9269
 ### [2026-12-19 00:05 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 49 final merge: origin/main 24e77736b kept both sides, final count mirror 9269, focused 20 OK and all NPC 992 OK (TEST ONLY)**

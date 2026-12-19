@@ -815,6 +815,16 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 85 panel wrapper safety, number cleanup, spread zones and stat-rule match (19 Dec 2026)
+
+Pass 85 hardens the pass 84 code. Full pass doc: `docs/PICKAXE-FEEL-PASS85.md`. Fix commit `157a7775b`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+- Panel wrappers call the original first inside pcall, pass args and returns, rethrow errors, clear once after success, never stack, and restore originals when idle.
+- clearNumberPool keeps a newer same-frame hit, bumps tokens before cancel, and clearLook still clears all.
+- Six screen pixel offsets plus world spread keep numbers inside a 320 px phone screen, out of the centre bar band and above the hotbar.
+- Ore hits show 1; hitNumberPoints matches the real server progression for picks 1-8 and break hits.
+- 20 new fail-first tests (failed first 13 failures and 7 errors; after fix 20 OK); focused pickaxe 2021 OK (skipped=227); movement 65 OK; count mirror 9269. Proof `captures/pickaxe-feel-pass85/`. Stale pass 84 round08/19 refreshed.
+
 ## Pass 84 hit number accuracy, spread, cleanup and feedback strength (19 Dec 2026)
 
 Pass 84 covers hit number and hit look accuracy. Full pass doc: `docs/PICKAXE-FEEL-PASS84.md`. Fix commit `da1a99813`. TEST ONLY, 0 Studio Play frames, no save, no publish.

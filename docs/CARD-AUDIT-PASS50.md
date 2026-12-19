@@ -25,11 +25,12 @@ Pass 50 follows card audit pass 49 (`52ac9c6f3`, fix/tests `17f97bb46`, close-ou
 
 ## Checks
 
-- Origin merge: Origin/main `395e31a4a` (map audit pass 48, NPC audit pass 49, pickaxe feel pass 84 and pass 49 updates) merged keeping both sides; final count mirror 9289.
+- Origin merge: Origin/main `8a595f820` (pickaxe feel pass 85) merged keeping both sides; final count mirror 9309.
+- Earlier merge: Origin/main `395e31a4a` (map audit pass 48, NPC audit pass 49, pickaxe feel pass 84 and pass 49 updates) merged keeping both sides; final count mirror 9309.
 - Clean base `52ac9c6f3` fail-first: `Ran 20 tests in 0.006s FAILED (failures=20)`.
 - Focused pass 50: `Ran 20 tests in 0.002s OK`.
 - Card suite: `Ran 1138 tests in 0.381s OK (skipped=34)`.
-- Discovery count: `9289` tests; count mirror `9289` in `README.md` and the first check line of `projects/hidden-gems/progress.json`.
+- Discovery count: `9309` tests; count mirror `9309` in `README.md` and the first check line of `projects/hidden-gems/progress.json`.
 - BETA/map `GirlCompanions.luau` and `GirlCards.luau` are byte-identical (`cmp` OK).
 - Stale pin refreshed: `scripts/test/test_card_audit_pass42_round17.py` now expects the safe finite bond and card-only mode attribute lines in `push`.
 - `python3 scripts/proof_ledger.py --check`: clean; 20 `card audit pass 50` TEST ONLY rows appended.

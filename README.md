@@ -83,7 +83,7 @@ Requires Python 3.10+ and nothing else for the core loop; the Roblox toolchain i
 cp .env.example .env          # fill in only what you have; everything is optional
 python3 scripts/lead.py init  # create the ledger
 python3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run
-# 9289 tests, stdlib only; this gate also runs the suite
+# 9309 tests, stdlib only; this gate also runs the suite
 # 8364 tests, stdlib only; this gate also runs the suite
 # 8266 tests, stdlib only; this gate also runs the suite
 
