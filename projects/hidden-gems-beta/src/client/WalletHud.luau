@@ -1,6 +1,6 @@
 --!nonstrict
 -- StarterPlayerScripts/BetaClient/WalletHud
--- Pass 15 round 15: one balance readout. HG_Hud top-left already shows Shards, Glimmer and Lumen,
+-- Pass 15 round 15: one balance readout. HG_Hud top-left already shows Shards, EXP and Lumen,
 -- so WalletHud no longer draws a second column or a large SHARDS pill. This module keeps the
 -- `_G.HG_WalletPop` break cue, which now flashes the HG_Hud Shards chip instead.
 

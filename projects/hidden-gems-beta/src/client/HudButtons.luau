@@ -775,7 +775,7 @@ local function drawShop(stateOverride)
 		Color3.fromRGB(246, 240, 230))
 	local y = 86
 	for _, item in ipairs(state.items or {}) do
-		local priceText = if (item.glimmer or 0) > 0 then string.format("%s - %d shards + %d glimmer", item.name, item.price, item.glimmer) else string.format("%s - %d shards", item.name, item.price)
+		local priceText = if (item.exp or 0) > 0 then string.format("%s - %d shards + %d EXP", item.name, item.price, item.exp) else string.format("%s - %d shards", item.name, item.price)
 		row(body, y, 62, priceText, item.note,
 			function()
 				local bought = buyFn:InvokeServer(item.id)

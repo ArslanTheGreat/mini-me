@@ -81,7 +81,7 @@ local FOLK = {
 		hatColour = HAT[2],
 		height = 1.02,
 		width = 1.03,
-		lines = { "Tools, lanterns and a fair price in Shards.", "Bring Glimmer. I do not bite.", "A lantern kept dry outlasts the dark." },
+		lines = { "Tools, lanterns and a fair price in Shards.", "Bring EXP. I do not bite.", "A lantern kept dry outlasts the dark." },
 	},
 	{
 		id = "queue_one",
@@ -124,7 +124,7 @@ local FOLK = {
 		hatColour = HAT[3],
 		height = 1.08,
 		width = 0.96,
-		lines = { "One lantern and a handful of Glimmer.", "The dark is not so bad with light.", "I keep the Glimmer close to my sleeve." },
+		lines = { "One lantern and a handful of EXP.", "The dark is not so bad with light.", "I keep the EXP close to my sleeve." },
 	},
 	{
 		id = "well_keeper",

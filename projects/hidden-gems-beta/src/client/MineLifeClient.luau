@@ -118,6 +118,80 @@ hpText.TextColor3 = Color3.fromRGB(24, 26, 32)
 hpText.Text = "100"
 hpText.Parent = frame
 
+-- 2026-12-19: player level and EXP progress bar, under the health bar.
+local expBar = Instance.new("Frame")
+expBar.Name = "LevelBar"
+expBar.AnchorPoint = Vector2.new(0, 1)
+expBar.Size = UDim2.fromOffset(250, 20)
+expBar.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
+expBar.BackgroundTransparency = 0.18
+expBar.BorderSizePixel = 0
+expBar.Parent = gui
+corner(expBar, 8)
+local expTrack = Instance.new("Frame")
+expTrack.Name = "Track"
+expTrack.Position = UDim2.fromOffset(48, 5)
+expTrack.Size = UDim2.fromOffset(196, 10)
+expTrack.BackgroundColor3 = Color3.fromRGB(46, 48, 58)
+expTrack.BorderSizePixel = 0
+expTrack.Parent = expBar
+corner(expTrack, 5)
+local expFill = Instance.new("Frame")
+expFill.Name = "Fill"
+expFill.Size = UDim2.fromScale(0, 1)
+expFill.BackgroundColor3 = Color3.fromRGB(190, 156, 245)
+expFill.BorderSizePixel = 0
+expFill.Parent = expTrack
+corner(expFill, 5)
+local lvText = Instance.new("TextLabel")
+lvText.Name = "Level"
+lvText.Position = UDim2.fromOffset(6, 0)
+lvText.Size = UDim2.fromOffset(42, 20)
+lvText.BackgroundTransparency = 1
+lvText.Font = Enum.Font.GothamBold
+lvText.TextSize = 12
+lvText.TextColor3 = Color3.fromRGB(220, 205, 255)
+lvText.TextXAlignment = Enum.TextXAlignment.Left
+lvText.Text = "LV 1"
+lvText.Parent = expBar
+local expText = Instance.new("TextLabel")
+expText.Name = "Value"
+expText.AnchorPoint = Vector2.new(1, 0.5)
+expText.Position = UDim2.new(1, -6, 0.5, 0)
+expText.Size = UDim2.fromOffset(90, 14)
+expText.BackgroundTransparency = 1
+expText.Font = Enum.Font.Gotham
+expText.TextSize = 10
+expText.TextXAlignment = Enum.TextXAlignment.Right
+expText.TextColor3 = Color3.fromRGB(236, 232, 248)
+expText.Text = "0 / 30"
+expText.Parent = expBar
+local function placeExpBar()
+	expBar.Position = UDim2.new(bar.Position.X.Scale, bar.Position.X.Offset, bar.Position.Y.Scale, bar.Position.Y.Offset + 24)
+end
+placeExpBar()
+bar:GetPropertyChangedSignal("Position"):Connect(placeExpBar)
+local function drawLevel()
+	local lv = tonumber(player:GetAttribute("W_Level")) or 1
+	local now = tonumber(player:GetAttribute("W_ExpNow")) or 0
+	local need = tonumber(player:GetAttribute("W_ExpNeed")) or 0
+	if lv ~= lv or now ~= now or need ~= need then
+		return
+	end
+	lvText.Text = "LV " .. tostring(math.floor(lv))
+	if need > 0 then
+		expFill.Size = UDim2.fromScale(math.clamp(now / need, 0, 1), 1)
+		expText.Text = string.format("%d / %d", math.floor(now), math.floor(need))
+	else
+		expFill.Size = UDim2.fromScale(1, 1)
+		expText.Text = "MAX"
+	end
+end
+for _, key in ipairs({ "W_Level", "W_ExpNow", "W_ExpNeed" }) do
+	player:GetAttributeChangedSignal(key):Connect(drawLevel)
+end
+drawLevel()
+
 -- a drawn heart, so the bar reads without a word
 local heart = Instance.new("Frame")
 heart.Name = "Heart"

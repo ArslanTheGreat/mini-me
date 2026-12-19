@@ -29,7 +29,7 @@ NpcTalk.dressed = 0
 NpcTalk.LINES = {
 -- Pass 20 round 12: every fallback role has a full three-line exchange, each line at most 46 letters.
 	smith = { "Iron wants a slow hand.", "Rush and you lose the edge.", "Bring me a core and I will show you." },
-	shopkeeper = { "Good gear costs good Shards.", "Bring Glimmer and we will talk.", "Shards first. Then the good gear." },
+	shopkeeper = { "Good gear costs good Shards.", "Bring EXP and we will talk.", "Shards first. Then the good gear." },
 	queue = { "We wait our turn.", "The board calls us when it is ready.", "No one jumps the line in Wellmouth." },
 	well_keeper = { "The well is deep.", "The water is cold. Do not lean too far.", "Shards open the well. Lumen is its gift." },
 	sweeper = { "Dust everywhere.", "It hides the shine in the seams.", "Somebody must keep it clean." },

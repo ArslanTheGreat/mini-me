@@ -221,13 +221,13 @@ function Market.request(player,id,action)
 	if action=="buy" then
 		if owned then return {line="Already owned"} end
 		if (root.Position-C.position).Magnitude>C.reach then return {line="Visit the mine stall to buy"} end
-		-- PASS 187: a pick costs Shards and Glimmer, and the buy equips it at once so its level is live
-		local glimmer=item.glimmer or 0
-		if glimmer>0 and Wallet.balance(player,"glimmer")<glimmer then return {line="Not enough Glimmer"} end
+		-- 2026-12-19: a pick costs Shards and a little EXP, and the buy equips it at once so its level is live
+		local exp=item.exp or 0
+		if exp>0 and Wallet.balance(player,"exp")<exp then return {line="Not enough EXP"} end
 		if item.price>0 and not Wallet.spend(player,"shards",item.price,"Wellmouth "..id) then return {line="Not enough Shards"} end
-		if glimmer>0 and not Wallet.spend(player,"glimmer",glimmer,"Wellmouth "..id) then
+		if exp>0 and not Wallet.spend(player,"exp",exp,"Wellmouth "..id) then
 			if item.price>0 then Wallet.add(player,"shards",item.price,"refund "..id) end
-			return {line="Not enough Glimmer"}
+			return {line="Not enough EXP"}
 		end
 		p.inventory[id]=1
 		if Inventory.def(id) and Inventory.def(id).slot=="pick" then Inventory.equip(player,id) end

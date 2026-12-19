@@ -623,7 +623,7 @@ local TIER_KIND = { timber = "tier1", village = "tier1", dark = "seam", vault = 
 
 -- The Shards a loose core pays, read from the same Config table the Cutting House reads.
 local function payLooseCore(player: Player, row): (boolean, string)
-	local shards, glimmer = nil, 0
+	local shards, exp = nil, 0
 	local now = os.clock()
 	local gradeBonus = 0
 	local rawDawnUntil = player:GetAttribute("HG_DawnUntil")
@@ -640,7 +640,7 @@ local function payLooseCore(player: Player, row): (boolean, string)
 		return false, "no Cutting House here, so no rate for this core"
 	end
 	pcall(function()
-		shards, glimmer = CuttingHouse.rateFor(row, gradeBonus)
+		shards, exp = CuttingHouse.rateFor(row, gradeBonus)
 	end)
 	if not shards then
 		return false, "no Config rate for this core"
@@ -653,8 +653,8 @@ local function payLooseCore(player: Player, row): (boolean, string)
 	if not paid then
 		return false, "the wallet refused the cut"
 	end
-	if glimmer > 0 then
-		Wallet.add(player, "glimmer", glimmer, "cut seam " .. tostring(row.label))
+	if exp > 0 then
+		Wallet.add(player, "exp", exp, "cut seam " .. tostring(row.label))
 	end
 	local paidGrade = if type(CuttingHouse.gradeNameFor) == "function" then CuttingHouse.gradeNameFor(row, gradeBonus) else tostring(row.gradeName)
 	if gradeBonus > 0 then

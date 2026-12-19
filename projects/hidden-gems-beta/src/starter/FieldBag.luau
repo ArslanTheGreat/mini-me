@@ -20,15 +20,15 @@ local function attrNumber(keys,fallback)
 	return fallback
 end
 -- The bag reads the same live wallet attributes as the HUD, so the first frame and every
--- reward show the same Shards and Glimmer in both places.
+-- reward show the same Shards and EXP in both places.
 local function liveShards()
 	return attrNumber({"W_Shards","BETA_Shards","Shards"},tonumber(lastData and lastData.shards) or 0)
 end
-local function liveGlimmer()
-	return attrNumber({"W_Glimmer","BETA_Glimmer","Glimmer"},0)
+local function liveExp()
+	return attrNumber({"W_EXP","BETA_EXP","EXP"},0)
 end
 local function walletText()
-	return tostring(liveShards()).." Shards  •  "..tostring(liveGlimmer()).." Glimmer"
+	return tostring(liveShards()).." Shards  •  "..tostring(liveExp()).." EXP"
 end
 
 local function box(kind,parent,name,color)
@@ -177,7 +177,7 @@ end
 local function card(item,order,data)
 	local owned=data.owned[item.id]==true
 	local shards=liveShards()
-	local short=math.max(0,item.price-shards)+math.max(0,(tonumber(item.glimmer) or 0)-liveGlimmer())
+	local short=math.max(0,item.price-shards)+math.max(0,(tonumber(item.exp) or 0)-liveExp())
 	local cell=box("Frame",list,"Card_"..item.id,U.tile)
 	place(cell,order)
 	local name=text(cell,"Name",item.name,U.copyFont,U.ink)
@@ -187,17 +187,17 @@ local function card(item,order,data)
 	name.TextWrapped=true
 	name.TextYAlignment=Enum.TextYAlignment.Top
 	name.TextXAlignment=Enum.TextXAlignment.Left
-	local glimmer=tonumber(item.glimmer) or 0
-	local cost=if owned then "Owned" elseif glimmer>0 then tostring(item.price).." Shards + "..tostring(glimmer).." Glimmer" else tostring(item.price).." Shards"
+	local exp=tonumber(item.exp) or 0
+	local cost=if owned then "Owned" elseif exp>0 then tostring(item.price).." Shards + "..tostring(exp).." EXP" else tostring(item.price).." Shards"
 	local price=text(cell,"Price",cost,U.copyFont,if owned then U.mint else U.gold)
-	price.Position=UDim2.fromOffset(6,if not owned and glimmer>0 then 31 else 35)
-	price.Size=UDim2.new(1,-12,0,if not owned and glimmer>0 then 24 else 13)
+	price.Position=UDim2.fromOffset(6,if not owned and exp>0 then 31 else 35)
+	price.Size=UDim2.new(1,-12,0,if not owned and exp>0 then 24 else 13)
 	price.TextSize=U.copyFont
 	price.TextScaled=false
 	price.TextWrapped=false
 	price.TextTruncate=Enum.TextTruncate.None
 	price.TextXAlignment=Enum.TextXAlignment.Left
-	if not owned and glimmer>0 then
+	if not owned and exp>0 then
 		-- Round 15: a two-currency price must stay on one line. TextScaled turns wrapping back on,
 		-- so pick a fixed size that fits the live card width and keep TextWrapped false.
 		price.Font=Enum.Font.BuilderSans
@@ -402,6 +402,6 @@ function View.bind(hud)
 		if mode=="Gear" and lastData then render(lastData) end
 	end
 	player:GetAttributeChangedSignal("W_Shards"):Connect(refreshWallet)
-	player:GetAttributeChangedSignal("W_Glimmer"):Connect(refreshWallet)
+	player:GetAttributeChangedSignal("W_EXP"):Connect(refreshWallet)
 end
 return View

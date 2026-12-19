@@ -1,4 +1,5 @@
 -- BETA. A streamed rock owns one compact meter. No per-frame scanning.
+local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local TAG = "HG_OreHealth"
 local RANGE = 50
@@ -75,10 +76,21 @@ local function draw(b,m,deposit)
 	local grade = math.clamp(tonumber(m:GetAttribute("GradeNumber") or m:GetAttribute("Quality") or m:GetAttribute("Grade")) or 1,1,5)
 	local tint = colors[grade] or colors[1]
 	b.badge.Text,b.badge.TextColor3 = roman[grade] or "I",tint
-	b.title.Text = string.format("%d / %d HP",math.ceil(hp-.000001),math.ceil(max-.000001))
-	if b.previous == fraction and b.grade == grade then return end
+	-- 2026-12-19: show the player's level in the ore bar title when it fits (Lv3 84/120).
+	local lv = 0
+	local okP, localPlayer = pcall(function() return Players.LocalPlayer end)
+	if okP and localPlayer then
+		local rawLv = tonumber(localPlayer:GetAttribute("W_Level"))
+		if rawLv and rawLv == rawLv and rawLv >= 1 then lv = math.floor(rawLv) end
+	end
+	if lv > 0 then
+		b.title.Text = string.format("Lv%d %d/%d HP",lv,math.ceil(hp-.000001),math.ceil(max-.000001))
+	else
+		b.title.Text = string.format("%d / %d HP",math.ceil(hp-.000001),math.ceil(max-.000001))
+	end
+	if b.previous == fraction and b.grade == grade and b.level == lv then return end
 	local damage = b.previous ~= nil and fraction < b.previous
-	b.previous,b.grade = fraction,grade
+	b.previous,b.grade,b.level = fraction,grade,lv
 	b.serial += 1
 	local token = b.serial
 	local size = UDim2.fromScale(fraction,1)
@@ -141,7 +153,7 @@ local function bind(m,deposit)
 		if bar then bar.gui:Destroy() end
 		watching[m] = nil
 	end
-	for _,key in {"MineStr","Hits","Spent","OreHP","OreMaxHP","Quality","GradeNumber","Grade"} do
+	for _,key in {"MineStr","Hits","Spent","OreHP","OreMaxHP","Quality","GradeNumber","Grade","W_Level","W_EXP"} do
 		table.insert(links,m:GetAttributeChangedSignal(key):Connect(queue))
 	end
 	table.insert(links,m.DescendantAdded:Connect(function(obj)

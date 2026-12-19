@@ -20,7 +20,7 @@ local STEPS = {
 		line = "Swing the glowing rock three times.",
 		goal = 1,
 		reward = 250,
-		glimmer = 20,
+		exp = 20,
 		beam = "",
 		where = "THE GLOWING ROCK",
 		spot = "starter",
@@ -50,9 +50,10 @@ local STEPS = {
 	{
 		key = "buy_pick",
 		title = "BUY THE STONE PICKAXE",
-		line = "Buy the Stone Pickaxe in SHOP for 250 Shards + 20 Glimmer.",
+		line = "Buy the Stone Pickaxe in SHOP for 250 Shards + 20 EXP.",
 		goal = 1,
-		reward = 25,
+		reward = 80,
+		exp = 10,
 		beam = "",
 		where = "THE SHOP",
 		spot = "shop",
@@ -62,7 +63,8 @@ local STEPS = {
 		title = "BREAK FIVE ORE SEAMS",
 		line = "Break five ore seams on the map with it.",
 		goal = 5,
-		reward = 15,
+		reward = 60,
+		exp = 15,
 		beam = "",
 		where = "THE NEAREST ORE",
 		spot = "seam",
@@ -72,7 +74,8 @@ local STEPS = {
 		title = "VISIT THE DEEP WELL",
 		line = "Make a pull at the Deep Well in town.",
 		goal = 1,
-		reward = 30,
+		reward = 100,
+		exp = 20,
 		beam = "well",
 		where = "THE DEEP WELL",
 		spot = "well",
@@ -81,9 +84,9 @@ local STEPS = {
 
 -- Field work, open after the chain. Each task resets on its own timer and never punishes a miss.
 local DAILY = {
-	{ key = "seams", title = "BREAK 20 SEAMS", goal = 20, reward = 40, period = 15 * 60 },
-	{ key = "beasts", title = "DEFEAT 3 CREATURES", goal = 3, reward = 30, period = 20 * 60 },
-	{ key = "sweep", title = "FELL A WHOLE ORE NODE", goal = 1, reward = 60, period = 30 * 60 },
+	{ key = "seams", title = "BREAK 20 SEAMS", goal = 20, reward = 80, exp = 15, period = 15 * 60 },
+	{ key = "beasts", title = "DEFEAT 3 CREATURES", goal = 3, reward = 70, exp = 15, period = 20 * 60 },
+	{ key = "sweep", title = "FELL A WHOLE ORE NODE", goal = 1, reward = 140, exp = 25, period = 30 * 60 },
 }
 
 -- Pass 48: every guidance step points at one named townsperson. The card hint uses the live
@@ -240,8 +243,8 @@ local function snapshot(s): any
 			-- Pass 13 round 18: keep only a whole awardPartial key 1..#STEPS + 1.
 			local key = tonumber(index)
 			if type(key) == "number" and key == key and math.abs(key) ~= math.huge and key == math.floor(key) and key >= 1 and key <= #STEPS + 1 then
-				if type(part) == "table" and (part.dust == true or part.glimmer == true) then
-					awardPartial[key] = { dust = part.dust == true, glimmer = part.glimmer == true }
+				if type(part) == "table" and (part.dust == true or (part.exp == true or part.glimmer == true)) then
+					awardPartial[key] = { dust = part.dust == true, exp = (part.exp == true or part.glimmer == true) }
 				end
 			end
 		end
@@ -307,8 +310,8 @@ local function restore(player: Player, saved: any): any
 		s.awardPartial = {}
 		for index, part in pairs(saved.awardPartial) do
 			local i = tonumber(index)
-			if type(i) == "number" and i == i and math.abs(i) ~= math.huge and i == math.floor(i) and i >= 1 and i <= #STEPS + 1 and type(part) == "table" and (part.dust == true or part.glimmer == true) then
-				s.awardPartial[i] = { dust = part.dust == true, glimmer = part.glimmer == true }
+			if type(i) == "number" and i == i and math.abs(i) ~= math.huge and i == math.floor(i) and i >= 1 and i <= #STEPS + 1 and type(part) == "table" and (part.dust == true or (part.exp == true or part.glimmer == true)) then
+				s.awardPartial[i] = { dust = part.dust == true, exp = (part.exp == true or part.glimmer == true) }
 			end
 		end
 	end
@@ -379,7 +382,7 @@ local function legacyKind(profile: any): string?
 		end
 	end
 	local wallet = type(profile.wallet) == "table" and profile.wallet or {}
-	for _, kind in ipairs({ "shards", "glimmer", "lumen" }) do
+	for _, kind in ipairs({ "shards", "exp", "lumen" }) do
 		if (tonumber(wallet[kind]) or 0) > 0 then
 			return "played"
 		end
@@ -868,7 +871,7 @@ local function publish(player: Player)
 		setIf(player, "Q_Title", step.title)
 		setIf(player, "Q_Line", step.line)
 		setIf(player, "Q_Prog", haveOf(s, step) .. " of " .. step.goal)
-		setIf(player, "Q_Reward", step.rewardText or ("+" .. step.reward .. " Shards"))
+		setIf(player, "Q_Reward", step.rewardText or (if (step.exp or 0) > 0 then string.format("+%d Shards +%d EXP", step.reward or 0, step.exp) else ("+" .. (step.reward or 0) .. " Shards")))
 		setIf(player, "Q_Accepted", s.accepted)
 		setIf(player, "Q_Where", step.where)
 		setIf(player, "Q_Beam", if s.accepted then step.beam else "")
@@ -1028,25 +1031,25 @@ local function award(player: Player, s, index: number): boolean
 			end
 		end
 	end
-	if step.glimmer then
-		if not partial.glimmer then
+	if step.exp then
+		if not partial.exp then
 			local ok, Wallet = pcall(function()
 				return require(script.Parent:WaitForChild("Wallet"))
 			end)
 			if ok and Wallet then
 				local wok, result = pcall(function()
-					return Wallet.add(player, "glimmer", step.glimmer, "guide step " .. tostring(index))
+					return Wallet.add(player, "exp", step.exp, "guide step " .. tostring(index))
 				end)
 				if wok and result ~= false and result ~= nil then
-					partial.glimmer = true
+					partial.exp = true
 				else
 					allPaid = false
-					print(string.format("[Guide] %s step %d %s Glimmer reward failed, will retry", player.Name, index, step.key))
+					print(string.format("[Guide] %s step %d %s EXP reward failed, will retry", player.Name, index, step.key))
 				end
 			else
-				-- Pass 7 round 7: a missing or unloadable Wallet leaves the Glimmer reward owed.
+				-- A missing or unloadable Wallet leaves the EXP reward owed.
 				allPaid = false
-				print(string.format("[Guide] %s step %d %s has no Wallet for its Glimmer reward, will retry", player.Name, index, step.key))
+				print(string.format("[Guide] %s step %d %s has no Wallet for its EXP reward, will retry", player.Name, index, step.key))
 			end
 		end
 	end
@@ -1415,7 +1418,13 @@ local function payDaily(player: Player)
 				slot.paid = true
 				paid = true
 				s.lastDust = player:GetAttribute(DUST_ATTR) or total
-				print(string.format("[Guide] %s finished field work %s, paid %d Shards, Shards now %d", player.Name, task.key, task.reward, total))
+				if (task.exp or 0) > 0 then
+					pcall(function()
+						local Wallet = require(script.Parent:WaitForChild("Wallet"))
+						Wallet.add(player, "exp", task.exp, "field work " .. tostring(task.key))
+					end)
+				end
+				print(string.format("[Guide] %s finished field work %s, paid %d Shards + %d EXP, Shards now %d", player.Name, task.key, task.reward, task.exp or 0, total))
 			else
 				print(string.format("[Guide] %s field work %s reward failed, will retry", player.Name, task.key))
 			end

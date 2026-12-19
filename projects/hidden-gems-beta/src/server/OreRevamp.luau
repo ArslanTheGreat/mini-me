@@ -39,11 +39,34 @@ local function setBar(s, fraction)
 	s.m:SetAttribute("OreHP", math.clamp(remaining * s.seamHealth, 0, pool))
 end
 
--- the pool of one seam: the grade's pool spread over the seams the node takes
-local function seamHealthOf(q)
+-- 2026-12-19: distance bands from Wellmouth spawn. Far ores are heavier and need more swings.
+local function bandOf(pos)
+	local bands = E.oreBands
+	if type(bands) ~= "table" or #bands < 1 then
+		return { healthMult = 1, hitsMult = 1, index = 1 }
+	end
+	local spawn = E.oreSpawn
+	local ox = if type(spawn) == "table" and type(spawn.x) == "number" then spawn.x else 4000
+	local oz = if type(spawn) == "table" and type(spawn.z) == "number" then spawn.z else 812
+	local d = 0
+	if typeof(pos) == "Vector3" then
+		d = math.sqrt((pos.X - ox) * (pos.X - ox) + (pos.Z - oz) * (pos.Z - oz))
+	end
+	for i, band in ipairs(bands) do
+		local maxD = tonumber(band.max) or math.huge
+		if d <= maxD then
+			return { healthMult = tonumber(band.healthMult) or 1, hitsMult = tonumber(band.hitsMult) or 1, index = i }
+		end
+	end
+	local last = bands[#bands]
+	return { healthMult = tonumber(last.healthMult) or 1, hitsMult = tonumber(last.hitsMult) or 1, index = #bands }
+end
+
+-- the pool of one seam: the grade's pool, scaled by the ore's distance band, spread over the seams
+local function seamHealthOf(q, healthMult)
 	local pool = (E.oreHealth and E.oreHealth[q]) or 120
 	local seams = math.max(1, E.qualitySeams[q] or 1)
-	return pool / seams
+	return (pool * (tonumber(healthMult) or 1)) / seams
 end
 
 local function fractionOf(s)
@@ -55,7 +78,7 @@ end
 
 local function reset(s)
 	s.hits = 0
-	s.seamHealth = seamHealthOf(s.q)
+	s.seamHealth = seamHealthOf(s.q, s.healthMult)
 	s.health = s.seamHealth
 	s.rolled = {}
 	s.paid = 0
@@ -65,8 +88,8 @@ local function reset(s)
 end
 local function respawn(s)
 	s.seams = 0
-	-- PASS 188: the next break of this node pays its Glimmer again
-	s.glimmerPaid = false
+	-- 2026-12-19: the next break of this node pays its EXP again
+	s.expPaidNode = 0
 	reset(s)
 	-- PASS 183: a node that comes back starts her at full speed again
 	GemkinMine.clearWork(s.m)
@@ -133,31 +156,47 @@ local function grant(p,key,n)
 	p.inventory[key] = (p.inventory[key] or 0)+n
 end
 
--- PASS 184: the seam pays four times, at 75, 50, 25 and 0 per cent of its health left. The first three pay a
--- fifth of the seam's shards each and a quarter of its fragment chance; the fourth pays what is left, plus her
--- copy roll. Every roll fires once a seam (s.rolled), and a reset clears the flags.
-local function payRoll(s, player, m, index, swing, isLastSeam)
+-- 2026-12-19: ten checkpoints, one every 10 per cent of seam health left. Shards and EXP pay in an
+-- uneven split across them; the last mark pays the remainder so a seam pays its table total in all.
+-- Fragments and the one copy roll still fire at the last mark only.
+local function payRoll(s, player, m, index, swing, isLastSeam, totalMarks)
 	local q = s.q
 	local p = Save.profile(player)
 	local rate = E.qualityShardRate[q] or 5
+	local lastMark = index >= totalMarks
 	local shards
-	if index >= 4 then
+	if lastMark then
 		shards = math.max(0, rate - (s.paid or 0))
 	else
-		shards = math.floor(rate * ((E.oreHealthShares and E.oreHealthShares[index]) or 0.2) + 0.5)
+		local share = (E.oreHealthShares and E.oreHealthShares[index]) or 0
+		shards = math.floor(rate * share + 0.5)
 	end
 	if shards > 0 then
 		s.paid = (s.paid or 0) + shards
-		Wallet.add(player, "shards", shards, if index >= 4 then "ore seam" else "ore seam drop")
+		Wallet.add(player, "shards", shards, if lastMark then "ore seam" else "ore seam drop")
 	end
-	-- PASS 186: one fragment roll a seam, at the last mark, at the table's own chance. Quartering it over the
-	-- four marks let a grade III to V seam pay nothing.
+	-- EXP: the node's table total is spread over its seams and checkpoints.
+	local nodeTotal = (E.nodeExp and E.nodeExp[q]) or 0
+	local seams = math.max(1, E.qualitySeams[q] or 1)
+	local seamExp = nodeTotal / seams
+	local expPay = 0
+	if isLastSeam and lastMark then
+		expPay = math.max(0, nodeTotal - (s.expPaidNode or 0))
+	else
+		local share = (E.oreExpShares and E.oreExpShares[index]) or 0
+		expPay = math.floor(seamExp * share)
+	end
+	if expPay > 0 then
+		s.expPaidNode = (s.expPaidNode or 0) + expPay
+		Wallet.add(player, "exp", expPay, if lastMark then "ore seam" else "ore seam drop")
+	end
+	-- PASS 186: one fragment roll a seam, at the last mark, at the table's own chance.
 	local chance = (E.fragmentChance and E.fragmentChance[q]) or 0
-	if index >= 4 and chance > 0 and math.random() < chance then
+	if lastMark and chance > 0 and math.random() < chance then
 		grant(p, "fragment:" .. tostring(m:GetAttribute("Variant")), (E.fragmentPay and E.fragmentPay[q]) or 1)
 	end
-	-- PASS 185: one copy roll a node, on the last seam's 0 per cent mark, so two copies from one node cannot happen
-	if isLastSeam and index >= 4 and not s.copyRolled then
+	-- PASS 185: one copy roll a node, on the last seam's last mark, so two copies from one node cannot happen
+	if isLastSeam and lastMark and not s.copyRolled then
 		s.copyRolled = true
 		if math.random() < GemkinMine.rareChance((E.copyNodeChance and E.copyNodeChance[q]) or 0.01, swing or {}) then
 			local found = Pools.roll(m)
@@ -167,9 +206,6 @@ local function payRoll(s, player, m, index, swing, isLastSeam)
 				p.cards = p.cards or {}
 				p.cards.met = p.cards.met or {}
 				p.cards.met[found] = true
-				-- PASS 302: A COPY FROM A NODE ANNOUNCES ITSELF. The copy went into the bag and nothing told the
-				-- player, so a node copy was silent. The Reveal remote is the one the Deep Well already uses: the
-				-- client answers with the "New card" chip and prints the girl's id.
 				local cardRemotes = RS:FindFirstChild("GirlCardRemotes")
 				local revealNow = cardRemotes and cardRemotes:FindFirstChild("Reveal")
 				local okCards, Cards = pcall(require, Beta.GirlCards)
@@ -215,17 +251,17 @@ function Ore.hit(player,m)
 	-- A roster without mining stats supplies zero damage, but the server
 	-- still breaks the seam at qualityHits. Reflect that guaranteed progress
 	-- in both presentation layers. Do not change reward marks or swing count.
-	local ceiling = math.max(1,E.qualityHits[q] or 3)
+	local ceiling = math.max(1, math.ceil((E.qualityHits[q] or 3) * (s.hitsMult or 1)))
 	local visibleFraction = math.min(fractionOf(s), math.max(0,ceiling-s.hits)/ceiling)
 	stage(s,math.min(E.oreStages,math.floor((1-visibleFraction)*E.oreStages+1e-6)))
 	setBar(s,visibleFraction)
 	-- every mark the health has passed pays once. isLastSeam is the one place a copy can roll.
 	local isLastSeam = (s.seams + 1) >= (E.qualitySeams[q] or 1)
-	local marks = E.oreHealthMarks or { 0.75, 0.5, 0.25, 0 }
+	local marks = E.oreHealthMarks or { 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.0 }
 	for index, mark in ipairs(marks) do
 		if not s.rolled[index] and s.health <= s.seamHealth * mark + 1e-6 then
 			s.rolled[index] = true
-			payRoll(s, player, m, index, swing, isLastSeam)
+			payRoll(s, player, m, index, swing, isLastSeam, #marks)
 		end
 	end
 	-- the old swing count is the ceiling: reaching it finishes the seam and pays what is left
@@ -236,7 +272,7 @@ function Ore.hit(player,m)
 		for index = 1, #marks do
 			if not s.rolled[index] then
 				s.rolled[index] = true
-				payRoll(s, player, m, index, swing, isLastSeam)
+				payRoll(s, player, m, index, swing, isLastSeam, #marks)
 			end
 		end
 		local paid = s.paid or 0
@@ -250,13 +286,7 @@ function Ore.hit(player,m)
 		s.seams += 1
 		if last then
 			m:SetAttribute("Spent",true)
-		-- PASS 188: a finished node pays Glimmer by grade, once a break and never per seam. s.glimmerPaid is
-		-- cleared only in respawn, so a re-armed node cannot pay twice for the same break.
-		local nodePay = (E.nodeGlimmer and E.nodeGlimmer[q]) or 0
-		if nodePay > 0 and not s.glimmerPaid then
-			s.glimmerPaid = true
-			Wallet.add(player, "glimmer", nodePay, "ore node")
-		end
+		-- 2026-12-19: node EXP is paid through the checkpoints above, not as a lump at the final break.
 			-- PASS 181: the node wears through, then breaks. A stump of the same part stays 2 seconds, the top
 			-- goes into big light slabs that tumble, land and fade. Look and sound only: no reward, no hit change.
 			local info = Break.cut(m)
@@ -268,7 +298,7 @@ function Ore.hit(player,m)
 		end
 		print(string.format("[Ore] %s seam %d of %d paid %d shards in %d rolls, %d swings", m.Name, s.seams, E.qualitySeams[q], paid, #marks, s.hits))
 		s.hits = 0
-		s.seamHealth = seamHealthOf(q)
+		s.seamHealth = seamHealthOf(q, s.healthMult)
 		s.health = s.seamHealth
 		s.rolled = {}
 		s.paid = 0
@@ -391,6 +421,12 @@ for _,m in (oreFolder and oreFolder:GetChildren() or {}) do
 		end
 	end
 	local s={m=m,t=t,q=m:GetAttribute("Quality")}
+	local anchorPos = (t or m):IsA("BasePart") and (t or m).Position or m:GetPivot().Position
+	local band = bandOf(anchorPos)
+	s.band = band.index
+	s.healthMult = band.healthMult
+	s.hitsMult = band.hitsMult
+	s.expPaidNode = 0
 	s.visible=Art.dress(m,t,s.q)
 	states[m],index[m.Name]=s,s
 	respawn(s)
