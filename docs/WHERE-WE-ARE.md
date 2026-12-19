@@ -1,3 +1,9 @@
+## Update 2026-12-18 20:01 CST (Friday) (BUCK) - NPC audit pass 43 closed on the repo side: 20 fresh TEST ONLY pcall guard rounds, focused 20 OK, all NPC 872 OK (skipped=12), 0 Play frames
+
+- **Pass 43 closed (TEST ONLY), pass 42 kept intact.** `docs/NPC-AUDIT-PASS43.md`: pass 42 closed on main at `428377bb5`; origin/main `1617c0d9d` was merged keeping both sides in `72bc50f8b`. 20 fresh guard rounds on TalkBox, NpcTalk, People, TownFolk and DeepWell (4 each); BETA/map copies byte-identical for all five files.
+- **Checks:** failing first `Ran 20 tests in 0.333s FAILED (failures=20)`; focused pass 43 `Ran 20 tests in 0.272s OK`; all NPC `Ran 872 tests in 10.060s OK (skipped=12)`; count mirror 8619 (2 OK); `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`; 20 `npc pass 43` TEST ONLY ledger rows; proof `captures/npc-audit-pass43/round-01..20/`.
+- **Owed / next:** TahaLaptop Studio Play check for pass 27, pass 28, pass 40, pass 41, pass 42 and five play-fault checks; outfit colour decision stays with owner; no NPC pass 44 started; TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy read-only files, protected `Pickaxe.luau`, movement and mine untouched.
+
 ## Update 2026-12-18 19:38 CST (Friday) (BUCK) - NPC audit pass 42 closed on the repo side: 20 fresh TEST ONLY pcall guard rounds, focused 20 OK, all NPC 852 OK (skipped=12), 0 Play frames
 
 - **Pass 42 closed (TEST ONLY), pass 41 kept intact.** `docs/NPC-AUDIT-PASS42.md`: pass 41 closed on main at `6a1a74258`; origin/main `f50503dff` was merged keeping both sides in `70f074538`. 20 fresh guard rounds on TalkBox, NpcTalk, People, TownFolk and DeepWell (4 each); BETA/map copies byte-identical for all five files.
