@@ -36,7 +36,7 @@ class PickaxeFeelPass84Round16Test(unittest.TestCase):
         f = fn(c, "local function impactFrameFlash()", "local function shake")
         self.assertIn("BREAK_FLASH_ALPHA_GAIN", f)
         self.assertIn("impactFrame.BackgroundTransparency = math.max(0.02, impactFrame.BackgroundTransparency - BREAK_FLASH_ALPHA_GAIN)", f)
-        self.assertLess(f.index("BREAK_FLASH_ALPHA_GAIN"), f.index("impactFrame.BackgroundTransparency = math.max(impactFrame.BackgroundTransparency, 0.62)"))
+        self.assertLess(f.index("BREAK_FLASH_ALPHA_GAIN"), f.index("impactFrame.BackgroundTransparency = math.max(impactFrame.BackgroundTransparency, PHONE_LAYOUT.flashTransparencyMin)"))
         self.assertIn("breakImpactFrameHold, 1.15", f)
         def flash(alpha, breaking, phone):
             if breaking:

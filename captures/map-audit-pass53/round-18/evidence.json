@@ -1,0 +1,15 @@
+{
+  "pass": 53,
+  "round": 18,
+  "map_file": "projects/hidden-gems-beta/src/server/Save.luau",
+  "map_copy": "projects/hidden-gems/Server/Save.luau",
+  "area": "ClientReady once",
+  "fault": "The Save ClientReady remote printed on every client fire, so a client could spam Output and logs.",
+  "fix": "Guard a real Player and keep a weak readySeen table so the handshake logs once per player.",
+  "test": "scripts/test/test_map_pass53_round18.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "09f343d7e",
+  "studio_play_frames": 0,
+  "test_only": true
+}

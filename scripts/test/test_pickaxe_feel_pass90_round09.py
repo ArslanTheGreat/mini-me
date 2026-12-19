@@ -28,8 +28,7 @@ class Pass90Round09(unittest.TestCase):
     def test_round_09(self):
         c = code(CLIENT)
         f = fn(c, 'local function impactFrameFlash', 'local function shake')
-        self.assertIn('rawStage = swingStageNow(state.character, rawStage)', f)
-        self.assertLess(f.index('HG_ImpactStage'), f.index('rawStage = swingStageNow(state.character, rawStage)'))
-        self.assertLess(f.index('rawStage = swingStageNow(state.character, rawStage)'), f.index('tonumber(rawStage)'))
+        self.assertIn('local stage = swingStageNow(state.character, 1)', f)
+        self.assertNotIn('rawStage', f)
 if __name__ == "__main__":
     unittest.main()

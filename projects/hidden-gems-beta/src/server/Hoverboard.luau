@@ -23,6 +23,8 @@ local P = {
 
 local riding = {}
 local remote = nil
+-- Pass 53: the board remote refuses non-owners quietly and paces repeated presses.
+local boardAt = setmetatable({}, { __mode = "k" })
 
 function Board.isOwner(player)
 	if typeof(player) == "Instance" and not player:IsA("Player") then
@@ -186,6 +188,20 @@ function Board.start()
 	remote.Name = "HGBoard"
 	remote.Parent = ReplicatedStorage
 	remote.OnServerEvent:Connect(function(player, action)
+		if typeof(player) ~= "Instance" or not player:IsA("Player") then
+			return
+		end
+		if type(action) ~= "string" then
+			return
+		end
+		if not Board.isOwner(player) then
+			return
+		end
+		local now = os.clock()
+		if boardAt[player] and now - boardAt[player] < 0.25 then
+			return
+		end
+		boardAt[player] = now
 		if action == "Toggle" then
 			Board.toggle(player)
 		elseif action == "State" then

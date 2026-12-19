@@ -22,10 +22,10 @@ class PickaxeFeelPass81Round15Test(unittest.TestCase):
         ph = c[start:c.index("for _, child in ipairs(character:GetChildren()) do", start)]
         self.assertIn('if state.lastComboPhase ~= "active" then', ph)
         idle = ph[ph.index("else", ph.index('if phase == "active" then')):]
-        for line in ("state.swingSlashDone = false", "state.lastSwingFrame = nil", "state.lastSwingWall = nil", "state.impactFrame = nil", "state.slashFrame = nil"):
+        for line in ("state.swingSlashDone = false", "state.lastSwingFrame = nil", "state.lastSwingWall = nil"):
             self.assertIn(line, idle)
         self.assertIn("state.lastComboPhase = phase", ph)
-        self.assertLess(ph.index("state.slashFrame = nil"), ph.index("state.lastComboPhase = phase"))
+        self.assertLess(ph.index("state.lastSwingWall = nil"), ph.index("state.lastComboPhase = phase"))
         # Active to active never fires a second arc; idle clears the memory.
         state = {"lastComboPhase": None, "done": False, "last": None, "arcs": 0}
         def phase(p):

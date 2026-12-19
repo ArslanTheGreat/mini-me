@@ -19,10 +19,10 @@ class PickaxeFeelPass81Round18Test(unittest.TestCase):
     def test_round_18_release_tool_timing(self):
         c = code(CLIENT)
         rt = fn(c, "local function releaseTool()", "local function watchDestroy(tool)")
-        for line in ("state.lastSwingWall = nil", "state.impactFrame = nil", "state.slashFrame = nil"):
+        for line in ("state.lastSwingWall = nil",):
             self.assertIn(line, rt)
         self.assertLess(rt.index("state.lastComboPhase = nil"), rt.index("state.lastSwingWall = nil"))
-        self.assertLess(rt.index("state.slashFrame = nil"), rt.index("table.clear(impactTimes)"))
+        self.assertLess(rt.index("state.lastSwingWall = nil"), rt.index("table.clear(impactTimes)"))
         self.assertNotIn("SetAttribute", c)
         parity(self)
 if __name__ == "__main__":

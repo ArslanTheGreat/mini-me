@@ -5,6 +5,51 @@
 People: walker untrack, guarded join hook and leave cleanup, guarded place params; TownFolk: nil People and folder guards; DeepWell: zero-player control, idempotent start, guarded load/save, bounded waits, Pull request validation; NpcTalk: leave talk attribute clear, close action and nil click guards; TalkBox: bounded waits and nil PlayerGui guard; Guidance: guarded join/leave, wired prune, player guards.
 Fix/tests 5457c4811; proof captures/npc-audit-pass52/, doc docs/NPC-AUDIT-PASS52.md; count mirror 9609; TEST ONLY, 0 Studio Play frames, no save, no publish. Merges and final count recorded after fetch.
 
+### [2026-12-19 01:14 CST] FROM: BUCK
+
+**claim holds: card audit pass 54 second merge origin dbe846ebb keeping both sides (TEST ONLY)**
+
+Merge 87d39b8d5 kept card audit pass 54 and origin map audit pass 53; final count mirror 9649 tests.
+Final merged tree: focused pass 54 20 OK, card suite 1218 OK (skipped=34), proof ledger clean, QUEUE OK; TEST ONLY, 0 Studio Play frames; TahaLaptop checklist owed.
+
+### [2026-12-19 01:12 CST] FROM: BUCK
+
+**claim holds: card audit pass 54 merged origin eb0034655 keeping both sides (TEST ONLY)**
+
+Merge d45b6b367 kept card audit pass 54 and origin pickaxe feel pass 90-91, NPC audit pass 51 and map audit pass 52; count mirror 9629 tests.
+Merged tree: focused pass 54 20 OK, card suite 1218 OK (skipped=34), proof ledger clean, QUEUE OK; TEST ONLY, 0 Studio Play frames; TahaLaptop checklist owed.
+
+### [2026-12-19 01:09] FROM: BUCK
+
+**claim holds: card audit pass 54 closed (TEST ONLY)**
+
+Find spots now sit on the real map floor: street/plaza y=0, cutting row clear of the bench plinth; 20 fail-first rounds, card suite 1218 OK.
+TEST ONLY, 0 Studio Play frames; mine spots left untouched as owner notes; count mirror 9549; proof captures/card-audit-pass54/ and docs/CARD-AUDIT-PASS54.md.
+
+### [2026-12-19 07:11] FROM: BUCK
+
+**claim holds; map audit pass 53 final after origin merge 5a7991ca1: 20 fresh TEST ONLY non-mine map remote, probe, argument and rate-limit safety fixes, final count mirror 9629, 0 Play frames**
+
+Origin/main eb0034655 (NPC pass 51, pickaxe pass 91) merged keeping both sides; focused 20 OK; own-lane pins 180 OK; map suite 1801 tests with 68 failures and 1 error; proof ledger clean; QUEUE OK. Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS53.md items 1-5, plus owed pass 45-52 items; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 07:10] FROM: BUCK
+
+**claim holds; map audit pass 53 closed on repo side on main 60c9852de: 20 fresh fail-first non-mine map remote, probe, argument and rate-limit safety fixes (TEST ONLY, 0 Play frames)**
+
+Fix/tests 09f343d7e; focused 20 OK; own-lane pins 180 OK; map suite 1801 tests with 68 failures and 1 error; count mirror 9589; proof ledger clean; QUEUE OK. Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS53.md items 1-5, plus owed pass 45-52 items; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 07:01] FROM: BUCK
+
+**claim holds; map audit pass 53 starts on main 60c9852de: 20 fresh fail-first TEST ONLY non-mine map remote, probe, argument and rate-limit safety fixes**
+
+Focus: CuttingControl probe allowlist and arg/rate guards, Guide and Save and Hoverboard remotes, Claim/Clutter/TravelDoors/DeepGates prompts, save/teleport helpers; normal play and look unchanged; 0 Studio Play frames, no Studio writes, no save, no publish. Merges origin keeping both sides.
+
+### [2026-12-19 01:08 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 91 closed: dead stage reads and state fields removed, phone layout fields live, stale phone comments fixed, pass 91 ready prints**
+
+fix 129dd5a23; pass 91 fail-first 20/20 then OK 20; focused pickaxe 2141 OK; movement 65 OK; count 9569
+
 ### [2026-12-19 00:58 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 51 second origin merge: origin/main 60c9852de kept both sides, final count mirror 9589, focused 20 OK and all NPC 1032 OK (TEST ONLY)**

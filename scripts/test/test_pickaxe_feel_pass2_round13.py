@@ -11,7 +11,7 @@ class Round13ImpactStage(unittest.TestCase):
         fn = c[c.index("local function impactFrameFlash"):c.index("local function shake")]
         self.assertIn("impactTint.Brightness = math.clamp(finiteNumber(CONFIG.impactFrameBrightness, 0.08), 0, 0.6)", fn)
         self.assertIn("impactTint.Enabled = true", fn)
-        self.assertIn("state.character:GetAttribute(\"HG_ImpactStage\") or state.character:GetAttribute(\"HG_ComboStage\")", fn)
+        self.assertIn("local stage = swingStageNow(state.character, 1)", fn)
         self.assertIn("local feel = Juice.stageFeel(stage)", fn)
         self.assertIn("local scale = math.clamp(finiteNumber(feel and feel.impactScale, 1), 0.75, 1.6)", fn)
         self.assertIn("impactTint.Brightness = math.clamp(impactTint.Brightness * scale, 0, 0.6)", fn)
