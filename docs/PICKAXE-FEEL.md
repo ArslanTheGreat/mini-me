@@ -823,7 +823,7 @@ Pass 87 maps the server Impact order and fixes doubled or missing looks. Full pa
 - The normal Impact now detects a breaking click from `Spent` or `MineStr >= Hits`, so the breaking hit gets the strong look once.
 - Late break echoes and trailing normal events are dropped with `lastBreakShown`; release clears it.
 - Number follows this click's `LastHitPoints`, falls back with a break clamp, and ore still shows 1.
-- 20 new fail-first tests (failed first 16 failures and 4 errors; after fix 20 OK); focused pickaxe 2061 OK (skipped=227); movement 65 OK; count mirror 9389. Proof `captures/pickaxe-feel-pass87/`.
+- 20 new fail-first tests (failed first 16 failures and 4 errors; after fix 20 OK); focused pickaxe 2061 OK (skipped=227); movement 65 OK; count mirror 9409. Proof `captures/pickaxe-feel-pass87/`.
 
 ## Pass 86 screen layers, respawn lifetime, hidden GUI and pool cleanup (19 Dec 2026)
 
