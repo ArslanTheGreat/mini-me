@@ -1,0 +1,11 @@
+{
+  "round": 14,
+  "title": "B toggle viewport limit",
+  "test": "scripts/test/test_card_pass43_round14.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "B toggle applies cardViewportLimit like redraw and RenderStepped.",
+  "proof": "captures/card-audit-pass43/round-14/checks.log"
+}

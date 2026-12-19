@@ -1,0 +1,11 @@
+{
+  "round": 9,
+  "title": "Narrow viewport card limit helper and redraw",
+  "test": "scripts/test/test_card_pass43_round09.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "cardViewportLimit caps 1/2/3 cards by viewport width; redraw enforces it.",
+  "proof": "captures/card-audit-pass43/round-09/checks.log"
+}

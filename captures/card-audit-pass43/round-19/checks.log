@@ -1,0 +1,24 @@
+=== FAIL FIRST (HEAD 71de6f4ff) exit 1 ===
+test_push_table_guards (scripts.test.test_card_pass43_round19.T.test_push_table_guards) ... FAIL
+
+======================================================================
+FAIL: test_push_table_guards (scripts.test.test_card_pass43_round19.T.test_push_table_guards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass43-base/scripts/test/test_card_pass43_round19.py", line 20, in test_push_table_guards
+    self.assertIn(token, block, token)
+AssertionError: 'if type(s.party) ~= "table" then s.party = { STARTER } end' not found in 'local function push(player)\n\tif typeof(player) ~= "Instance" or not player:IsA("Player") then\n\t\treturn\n\tend\n\tlocal okState, s = pcall(of, player)\n\tif not okState or type(s) ~= "table" then\n\t\treturn\n\tend\n\tlocal function setAttr(name, value)\n\t\tpcall(function()\n\t\t\tplayer:SetAttribute(name, value)\n\t\tend)\n\tend\n\tsetAttr("Cards_party", table.concat(s.party, ","))\n\tsetAttr("Cards_active", s.party[1] or STARTER)\n\tfor _, g in ipairs(Roster.all) do\n\t\tsetAttr("Cards_bond_" .. g.id, s.bond[g.id] or 0)\n\t\tsetAttr("Cards_met_" .. g.id, s.met[g.id] and true or false)\n\t\tsetAttr("Cards_mode_" .. g.id, s.mode[g.id] or "card")\n\tend\n\tif changedEvent then\n\t\tpcall(function()\n\t\t\tchangedEvent:FireClient(player, Cards.state(player))\n\t\tend)\n\tend\nend\n\n' : if type(s.party) ~= "table" then s.party = { STARTER } end
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+=== AFTER FIX exit 0 ===
+test_push_table_guards (scripts.test.test_card_pass43_round19.T.test_push_table_guards) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+

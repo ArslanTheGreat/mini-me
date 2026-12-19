@@ -25,7 +25,7 @@ class Round17SlashSanitize(unittest.TestCase):
         self.assertIn("local safeColour = if typeof(colour) == \"Color3\" then colour else profileNow().glow", sl)
         self.assertIn("arc.Color = safeColour", sl)
         self.assertIn("TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)", sl)
-        self.assertIn("task.delay(seconds + 0.05, function()", sl)
+        self.assertIn("task.delay(seconds + maxDelay + cleanupPad, function()", sl)
         self.assertLess(sl.index("local seconds ="), sl.index("local span = math.rad(slashSpanDeg)"))
 
 

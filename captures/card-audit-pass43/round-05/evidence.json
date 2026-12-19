@@ -1,0 +1,11 @@
+{
+  "round": 5,
+  "title": "Detail metrics card origin at 320 and 1920",
+  "test": "scripts/test/test_card_pass43_round05.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "detailMetrics exposes centered cardX and cardY; card stays inside inner width.",
+  "proof": "captures/card-audit-pass43/round-05/checks.log"
+}
