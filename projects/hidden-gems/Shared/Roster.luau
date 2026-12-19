@@ -14,6 +14,14 @@ Roster.tiers = { "Prism", "Radiant", "Lustrous", "Polished", "Rough" }
 -- Pass 63: one starter id and one art directory for the whole roster.
 Roster.STARTER = "mica"
 Roster.ART_DIR = "assets/card-art"
+-- Pass 64: one rank letter table for the card face, the tap page and the world find label.
+Roster.rankLetters = { Prism = "S", Radiant = "A", Lustrous = "B", Polished = "C", Rough = "D" }
+function Roster.rankForRarity(rarity)
+	if type(rarity) ~= "string" then
+		return Roster.rankLetters.Rough
+	end
+	return Roster.rankLetters[rarity] or Roster.rankLetters.Rough
+end
 
 Roster.tierRank = { Prism = 5, Radiant = 4, Lustrous = 3, Polished = 2, Rough = 1 }
 
@@ -298,6 +306,17 @@ function Roster.spot(g)
 	end
 	local i = g.slot or 1
 	return z.base + Vector3.new(((i - 1) % 6) * 5 - 12, 0, (math.floor((i - 1) / 6)) * 5 - 2)
+end
+
+function Roster.hasFindPath(g)
+	if type(g) ~= "table" then
+		return false
+	end
+	local z = Roster.zones[g.zone]
+	if not (z and z.built) then
+		return false
+	end
+	return Roster.spot(g) ~= nil
 end
 
 function Roster.placed()

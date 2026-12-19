@@ -1,0 +1,10 @@
+test_drift_guard_catches_injected_drift (__main__.T.test_drift_guard_catches_injected_drift) ... ok
+test_eight_pool_missing_girls_have_find_spots (__main__.T.test_eight_pool_missing_girls_have_find_spots) ... ok
+test_every_girl_has_art_path (__main__.T.test_every_girl_has_art_path) ... ok
+test_every_girl_has_obtainable_path (__main__.T.test_every_girl_has_obtainable_path) ... ok
+test_rank_and_family_totals_sum_43 (__main__.T.test_rank_and_family_totals_sum_43) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK
