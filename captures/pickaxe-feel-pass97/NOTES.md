@@ -25,4 +25,4 @@ One hit per click, statutory pickaxe gate, pick head visual only, bare hand does
 - After fix: `Ran 20 tests in 0.084s OK`.
 - Focused pickaxe on merged tree: `Ran 2261 tests in 3.578s FAILED (failures=196, errors=55, skipped=227)` from origin pin/parity faults outside lane; pass 97 20 OK.
 - Movement check set: `Ran 65 tests in 0.395s FAILED (failures=1, skipped=11)` from origin PickaxeSwing priority pin outside lane.
-- Count mirror 9949 on merged tree.
+- Count mirror 9969 on final merged tree (origin pass 59 kept both sides; origin 9929 + pass 97 20 + pass 59 20).
