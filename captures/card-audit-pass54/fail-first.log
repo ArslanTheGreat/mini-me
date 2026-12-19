@@ -1,0 +1,165 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_street_height (scripts.test.test_card_pass54_round01.T.test_street_height)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round01.py", line 11, in test_street_height
+    self.assertAlmostEqual(b["street"][1], 0.0, delta=0.25)
+AssertionError: 12.5 != 0.0 within 0.25 delta (12.5 difference)
+
+======================================================================
+FAIL: test_plaza_height (scripts.test.test_card_pass54_round02.T.test_plaza_height)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round02.py", line 11, in test_plaza_height
+    self.assertAlmostEqual(b["plaza"][1], 0.0, delta=0.25)
+AssertionError: 12.5 != 0.0 within 0.25 delta (12.5 difference)
+
+======================================================================
+FAIL: test_cutting_height (scripts.test.test_card_pass54_round03.T.test_cutting_height)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round03.py", line 11, in test_cutting_height
+    self.assertAlmostEqual(b["cutting"][1], 0.0, delta=0.25)
+AssertionError: 12.5 != 0.0 within 0.25 delta (12.5 difference)
+
+======================================================================
+FAIL: test_ground_spots_on_floor (scripts.test.test_card_pass54_round04.T.test_ground_spots_on_floor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round04.py", line 14, in test_ground_spots_on_floor
+    self.assertAlmostEqual(s["y"], floor, delta=0.25, msg=s["id"])
+AssertionError: 12.5 != 0.0 within 0.25 delta (12.5 difference) : wrenna
+
+======================================================================
+FAIL: test_zone_bounds_and_height (scripts.test.test_card_pass54_round05.T.test_zone_bounds_and_height)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round05.py", line 14, in test_zone_bounds_and_height
+    self.assertTrue(on_floor(s), s["id"])
+AssertionError: False is not true : wrenna
+
+======================================================================
+FAIL: test_cutting_clear_of_bench (scripts.test.test_card_pass54_round06.T.test_cutting_clear_of_bench)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round06.py", line 14, in test_cutting_clear_of_bench
+    self.assertTrue(on_floor(s), s["id"])
+AssertionError: False is not true : pippa
+
+======================================================================
+FAIL: test_no_solid_or_float (scripts.test.test_card_pass54_round07.T.test_no_solid_or_float)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round07.py", line 12, in test_no_solid_or_float
+    self.assertTrue(on_floor(s), s["id"])
+AssertionError: False is not true : wrenna
+
+======================================================================
+FAIL: test_street_walkable (scripts.test.test_card_pass54_round08.T.test_street_walkable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round08.py", line 13, in test_street_walkable
+    self.assertTrue(on_floor(s), s["id"])
+AssertionError: False is not true : wrenna
+
+======================================================================
+FAIL: test_plaza_walkable (scripts.test.test_card_pass54_round09.T.test_plaza_walkable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round09.py", line 13, in test_plaza_walkable
+    self.assertTrue(on_floor(s), s["id"])
+AssertionError: False is not true : bess
+
+======================================================================
+FAIL: test_cutting_walkable (scripts.test.test_card_pass54_round10.T.test_cutting_walkable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round10.py", line 13, in test_cutting_walkable
+    self.assertTrue(on_floor(s), s["id"])
+AssertionError: False is not true : pippa
+
+======================================================================
+FAIL: test_all_above_walkable (scripts.test.test_card_pass54_round11.T.test_all_above_walkable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round11.py", line 14, in test_all_above_walkable
+    self.assertTrue(walkable(s), s["id"])
+AssertionError: False is not true : wrenna
+
+======================================================================
+FAIL: test_tree_surfaces_and_ground (scripts.test.test_card_pass54_round12.T.test_tree_surfaces_and_ground)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round12.py", line 14, in test_tree_surfaces_and_ground
+    self.assertTrue(on_floor(s), s["id"])
+AssertionError: False is not true : wrenna
+
+======================================================================
+FAIL: test_unique_spots (scripts.test.test_card_pass54_round13.T.test_unique_spots)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round13.py", line 15, in test_unique_spots
+    self.assertTrue(on_floor(s), s["id"])
+AssertionError: False is not true : wrenna
+
+======================================================================
+FAIL: test_not_crowded (scripts.test.test_card_pass54_round14.T.test_not_crowded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round14.py", line 13, in test_not_crowded
+    self.assertGreaterEqual(((a["x"] - b["x"]) ** 2 + (a["z"] - b["z"]) ** 2) ** 0.5, 4.9, a["id"] + "/" + b["id"])
+AssertionError: 4.0 not greater than or equal to 4.9 : june/ede
+
+======================================================================
+FAIL: test_claim_clear (scripts.test.test_card_pass54_round15.T.test_claim_clear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round15.py", line 13, in test_claim_clear
+    self.assertTrue(on_floor(s), s["id"])
+AssertionError: False is not true : wrenna
+
+======================================================================
+FAIL: test_doors_clear (scripts.test.test_card_pass54_round16.T.test_doors_clear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round16.py", line 13, in test_doors_clear
+    self.assertTrue(on_floor(s), s["id"])
+AssertionError: False is not true : wrenna
+
+======================================================================
+FAIL: test_bench_clear_all (scripts.test.test_card_pass54_round17.T.test_bench_clear_all)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round17.py", line 11, in test_bench_clear_all
+    self.assertFalse(bench_overlap(s), s["id"])
+AssertionError: True is not false : mica
+
+======================================================================
+FAIL: test_roster_mirror_zones (scripts.test.test_card_pass54_round18.T.test_roster_mirror_zones)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round18.py", line 15, in test_roster_mirror_zones
+    self.assertAlmostEqual(a[zone][1], 0.0, delta=0.25, msg=zone)
+AssertionError: 12.5 != 0.0 within 0.25 delta (12.5 difference) : street
+
+======================================================================
+FAIL: test_meet_radius_reachable (scripts.test.test_card_pass54_round19.T.test_meet_radius_reachable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round19.py", line 14, in test_meet_radius_reachable
+    self.assertTrue(walkable(s), s["id"])
+AssertionError: False is not true : wrenna
+
+======================================================================
+FAIL: test_mine_data_and_ground_fixed (scripts.test.test_card_pass54_round20.T.test_mine_data_and_ground_fixed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass54_round20.py", line 25, in test_mine_data_and_ground_fixed
+    self.assertTrue(on_floor(s), s["id"])
+AssertionError: False is not true : wrenna
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.123s
+
+FAILED (failures=20)

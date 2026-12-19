@@ -6063,3 +6063,28 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 
 - Card audit pass 53 landed on main base `fd6f17622` with fix/tests `ef1110f6e`: 20 fresh fail-first meet trigger, unlock, duplicate meet and persistence rounds; focused 20 OK, card suite 1198 OK (skipped=34), count mirror 9489, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass53/, doc CARD-AUDIT-PASS53.md, BETA/map GirlCards.luau byte-identical.
 - Fixes: named MEET_RADIUS 14 and built-zone guard in watchFinds; duplicate Cards.meet returns before push/persist so no repeated Changed refresh or save; saved met values require boolean true and state/snapshot/party cleaning stays roster-only and deduplicated. Owed: TahaLaptop Studio Play check of pass 53 items 1-4 in docs/CARD-AUDIT-PASS53.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
+| Card audit pass 54 | 01 | Pass 54 round 01: the street zone base sits on the real map floor at y=0 after fixing it from y=12.5. TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 02 | Pass 54 round 02: the plaza zone base sits on the real map floor at y=0 after fixing it from y=12.5. TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 03 | Pass 54 round 03: the Cutting House base sits at y=0,z=760 after fixing it from y=12.5,z=764. TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 04 | Pass 54 round 04: all 23 above-ground find spots sit within 0.25 studs of the map floor. TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 05 | Pass 54 round 05: all 29 above-ground find spots are inside their hint zone bounds and at a sensible height above the floor. TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 06 | Pass 54 round 06: every Cutting House spot is clear of the bench and plinth footprint. TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 07 | Pass 54 round 07: no above-ground find spot intersects a solid map prop, is buried, or floats. TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 08 | Pass 54 round 08: each street spot has clear standable ground within the 14-stud meet radius. TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 09 | Pass 54 round 09: each plaza spot has clear standable ground within the 14-stud meet radius. TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 10 | Pass 54 round 10: each Cutting House spot has clear standable ground within the 14-stud meet radius. TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 11 | Pass 54 round 11: all 23 ground spots have standable ground within 14 studs and need no jump, climb or sealed route. TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 12 | Pass 54 round 12: the six Great Tree route stops sit on their deck, stair and hollow surfaces. TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 13 | Pass 54 round 13: all 43 find spots are unique coordinates with no two girls sharing a spot. TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 14 | Pass 54 round 14: no two above-ground spots are closer than a couple of studs (5 non-tree, 7 tree). TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 15 | Pass 54 round 15: no find spot sits inside a Claim pad or scan area. TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 16 | Pass 54 round 16: no find spot overlaps a TravelDoors door and the nearest is at least 22 studs away. TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 17 | Pass 54 round 17: no ground find spot overlaps the Cutting bench or its plinth. TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 18 | Pass 54 round 18: BETA and map Roster share the same six zone bases after the floor fix. TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 19 | Pass 54 round 19: every above-ground spot has reachable walkable ground within the 14-stud meet radius. TEST ONLY. | 99d2eba96 | TEST ONLY |
+| Card audit pass 54 | 20 | Pass 54 round 20: the 14 mine spots stay consistent in data and separated while the mine is untouched; ground zones fixed; fail-first 20 then 20 OK, card suite 1218 OK (skipped 34), count 9549. TEST ONLY. | 99d2eba96 | TEST ONLY |
+
+## 2026-12-19 01:10 CST - card audit pass 54 closed (TEST ONLY)
+
+- Card audit pass 54 landed on main base `68d1e87dd` with fix/tests `99d2eba96`: 20 fresh fail-first find spot map alignment, reachability and crowding rounds; focused 20 OK, card suite 1218 OK (skipped=34), count mirror 9549, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass54/, doc CARD-AUDIT-PASS54.md.
+- Fixes: street and plaza zone base y set to the real map floor y=0 (was 12.5), cutting base set to (4148, 0, 760) so the Cutting row sits at z=758 clear of the bench plinth; all 23 ground spots on floor, inside zone bounds, clear of solids, pad, doors and bench; 6 tree stops valid; 14 mine spots left untouched as owner notes. Owed: TahaLaptop Studio Play check of pass 54 items 1-4 in docs/CARD-AUDIT-PASS54.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
