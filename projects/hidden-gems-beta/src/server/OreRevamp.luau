@@ -240,8 +240,14 @@ function Ore.hit(player,m)
 			end
 		end
 		local paid = s.paid or 0
+		local last = (s.seams + 1) == E.qualitySeams[q]
+		pcall(function()
+			local Guidance = require(Beta.Guidance)
+			if type(Guidance) == "table" and type(Guidance.seamBroke) == "function" then
+				Guidance.seamBroke(player, if last then "node" else "ore")
+			end
+		end)
 		s.seams += 1
-		local last = s.seams == E.qualitySeams[q]
 		if last then
 			m:SetAttribute("Spent",true)
 		-- PASS 188: a finished node pays Glimmer by grade, once a break and never per seam. s.glimmerPaid is

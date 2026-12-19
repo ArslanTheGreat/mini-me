@@ -1255,6 +1255,7 @@ function TownFolk.start()
 		end)
 		end
 	end
+end
 
 	local humans = 0
 	-- Pass 22 round 18: guard the holder descendant scan inside pcall.

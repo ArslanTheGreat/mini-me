@@ -17,7 +17,7 @@ local STEPS = {
 	{
 		key = "first_seam",
 		title = "BREAK THE GLOWING ROCK",
-		line = "Mine the glowing rock three times.",
+		line = "Swing the glowing rock three times.",
 		goal = 1,
 		reward = 250,
 		glimmer = 20,
@@ -28,7 +28,7 @@ local STEPS = {
 	{
 		key = "take_core",
 		title = "TAKE THE CORE",
-		line = "Tap Take core on the floating core.",
+		line = "Tap TAKE on the floating core.",
 		goal = 1,
 		reward = 0,
 		rewardText = "+1 core",
@@ -39,7 +39,7 @@ local STEPS = {
 	{
 		key = "cut_core",
 		title = "CUT THE CORE",
-		line = "Hold Cut core at the town bench.",
+		line = "Hold CUT at the town bench.",
 		goal = 1,
 		reward = 0,
 		rewardText = "+12 Shards",
@@ -59,28 +59,18 @@ local STEPS = {
 	},
 	{
 		key = "five_seams",
-		title = "BREAK FIVE SEAMS",
-		line = "Break five real seams with it.",
+		title = "BREAK FIVE ORE SEAMS",
+		line = "Break five ore seams on the map with it.",
 		goal = 5,
 		reward = 15,
-		beam = "mine",
-		where = "THE SEAM",
+		beam = "",
+		where = "THE NEAREST ORE",
 		spot = "seam",
 	},
 	{
-		key = "dark_tier",
-		title = "GO DOWN TO DARK BASALT",
-		line = "Follow the violet beam to the mine mouth, then the stair.",
-		goal = 1,
-		reward = 20,
-		beam = "mine",
-		where = "DARK BASALT",
-		spot = "dark",
-	},
-	{
 		key = "first_girl",
-		title = "SUMMON YOUR FIRST GIRL",
-		line = "Press Summon at the Deep Well. She fights beside you.",
+		title = "VISIT THE DEEP WELL",
+		line = "Make a pull at the Deep Well in town.",
 		goal = 1,
 		reward = 30,
 		beam = "well",
@@ -93,7 +83,7 @@ local STEPS = {
 local DAILY = {
 	{ key = "seams", title = "BREAK 20 SEAMS", goal = 20, reward = 40, period = 15 * 60 },
 	{ key = "beasts", title = "DEFEAT 3 CREATURES", goal = 3, reward = 30, period = 20 * 60 },
-	{ key = "sweep", title = "CLEAR A WHOLE TIER", goal = 1, reward = 60, period = 30 * 60 },
+	{ key = "sweep", title = "FELL A WHOLE ORE NODE", goal = 1, reward = 60, period = 30 * 60 },
 }
 
 -- Pass 48: every guidance step points at one named townsperson. The card hint uses the live
@@ -105,7 +95,6 @@ local NPC_HINTS = {
 	cut_core = { id = "shopkeeper", model = "Person_shopkeeper", name = "Marlow", where = "THE SHOP" },
 	buy_pick = { id = "shopkeeper", model = "Person_shopkeeper", name = "Marlow", where = "THE SHOP" },
 	five_seams = { id = "smith", model = "Person_smith", name = "Bram", where = "THE FORGE" },
-	dark_tier = { id = "well_keeper", model = "Person_well_keeper", name = "Sedge", where = "THE PLAZA WELL" },
 	first_girl = { id = "well_keeper", model = "Person_well_keeper", name = "Sedge", where = "THE PLAZA WELL" },
 }
 
@@ -122,7 +111,6 @@ local NPC_NAMES = {
 }
 
 local SPAWN = Vector3.new(4000, 0, 812)
-local DARK_SPOT = Vector3.new(4360, -73, 1010)
 local WELL_SPOT = Vector3.new(4240, 6, 800)
 local CORE_SPOT = Vector3.new(4006, 2.5, 813.2)
 local BENCH_SPOT = Vector3.new(4148, 5.4, 764)
@@ -698,7 +686,6 @@ local function npcMatches(who: any, spec: any): boolean
 end
 
 local function seamSpot(player: Player): Vector3
-	local nodes = workspace:FindFirstChild("BETA_Nodes")
 	local ch = player.Character
 	local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
 	if not (root and root:IsA("BasePart")) then root = nil end
@@ -710,30 +697,39 @@ local function seamSpot(player: Player): Vector3
 		end
 	end
 	local best, bestDist = nil, math.huge
-	if nodes then
-		for _, m in ipairs(nodes:GetChildren()) do
-			-- Pass 16 round 16: guard the node IsA inside pcall.
-			local okM, isModel = pcall(function()
-				return m:IsA("Model")
-			end)
-			if okM and isModel and m:GetAttribute("Cavern") and not m:GetAttribute("Spent") and not m:GetAttribute("Pocket") then
-				local tier = m:GetAttribute("SeamTier")
-				if tier ~= "vault" then
-					-- Pass 13 round 11: read the node pivot inside pcall and accept only a finite position.
-					local okPivot, pos = pcall(function()
-						return m:GetPivot().Position
-					end)
-					if okPivot and pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
-						local d = (pos - from).Magnitude
-						if d < bestDist then
-							best, bestDist = pos, d
-						end
-					end
-				end
+	local function consider(m)
+		if typeof(m) ~= "Instance" or not m:IsA("Model") or m:GetAttribute("Spent") or m:GetAttribute("Pocket") then
+			return
+		end
+		if m.Name == "StarterRock" then
+			return
+		end
+		if m:GetAttribute("OreType") == nil and m:GetAttribute("Cavern") ~= true and type(m:GetAttribute("Grade")) ~= "string" then
+			return
+		end
+		local okPivot, pos = pcall(function()
+			return m:GetPivot().Position
+		end)
+		if okPivot and pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+			local d = (pos - from).Magnitude
+			if d < bestDist then
+				best, bestDist = pos, d
 			end
 		end
 	end
+	local nodes = workspace:FindFirstChild("BETA_Nodes")
+	if nodes then
+		for _, m in ipairs(nodes:GetChildren()) do consider(m) end
+	end
+	local ores = workspace:FindFirstChild("HG_Ores")
+	if ores then
+		for _, m in ipairs(ores:GetChildren()) do consider(m) end
+	end
 	return best or SPAWN + Vector3.new(0, 0, 4)
+end
+
+local function finite(value): boolean
+	return type(value) == "number" and value == value and math.abs(value) ~= math.huge
 end
 
 local function starterSpot(): Vector3
@@ -763,7 +759,7 @@ local function starterSpot(): Vector3
 end
 
 local function coreSpot(): Vector3
-	local holder = workspace:FindFirstChild("VillageCavern")
+	local holder = workspace:FindFirstChild("WellmouthWayfinding") or workspace:FindFirstChild("VillageCavern")
 	local core = holder and holder:FindFirstChild("GemCore")
 	if not core then
 		core = workspace:FindFirstChild("GemCore")
@@ -800,8 +796,6 @@ local function spotFor(player: Player, step): Vector3
 		return coreSpot()
 	elseif step.spot == "bench" then
 		return benchSpot()
-	elseif step.spot == "dark" then
-		return DARK_SPOT
 	elseif step.spot == "well" then
 		return WELL_SPOT
 	end
@@ -820,8 +814,6 @@ local function haveOf(s, step): number
 		return math.min(s.stepBreaks or 0, step.goal)
 	elseif step.key == "buy_pick" then
 		return math.min(if s.bought then 1 else 0, step.goal)
-	elseif step.key == "dark_tier" then
-		return math.min(s.dark, 1)
 	elseif step.key == "first_girl" then
 		return math.min(s.pulls, 1)
 	end
@@ -917,7 +909,7 @@ local function publish(player: Player)
 		setIf(player, "Q_Accepted", true)
 		setIf(player, "Q_Where", "")
 		setIf(player, "Q_Beam", "")
-		setIf(player, "Q_Target", nil)
+		setIf(player, "Q_Target", WELL_SPOT)
 		setIf(player, "Q_State", "done")
 		setIf(player, "Q_NpcId", "")
 		setIf(player, "Q_NpcName", "")
@@ -1221,6 +1213,25 @@ function Guidance.seamBroke(player: Player, tier: string)
 	if step and step.key == "five_seams" then
 		s.stepBreaks = (s.stepBreaks or 0) + 1
 		changed = true
+	end
+	if tier == "node" then
+		local task3 = DAILY[3]
+		local slot3 = s.daily[3]
+		if type(slot3) ~= "table" then
+			slot3 = { win = math.floor(now() / task3.period), have = 0, paid = false }
+			s.daily[3] = slot3
+		end
+		local win3 = math.floor(now() / task3.period)
+		if slot3.win ~= win3 then
+			slot3.win = win3
+			slot3.have = 0
+			slot3.paid = false
+			changed = true
+		end
+		if s.step > #STEPS and slot3.have < 1 then
+			slot3.have = 1
+			changed = true
+		end
 	end
 	if changed then
 		stash(player, s, true)
@@ -1553,8 +1564,11 @@ local function buildGivers()
 	if builtGivers then
 		return
 	end
-	local holder = workspace:FindFirstChild("VillageCavern")
-	local way = holder and holder:FindFirstChild("Wayfinding")
+	local holder = workspace:FindFirstChild("WellmouthWayfinding") or workspace:FindFirstChild("VillageCavern")
+	local way = holder
+	if holder and holder.Name == "VillageCavern" then
+		way = holder:FindFirstChild("Wayfinding")
+	end
 	local board = way and way:FindFirstChild("Quest marker")
 	local post = way and way:FindFirstChild("Quest post")
 	local folk = workspace:FindFirstChild("TownFolk")
@@ -1622,16 +1636,6 @@ local function tick()
 			local pos = root.Position
 			if pos and type(pos.Y) == "number" and pos.Y == pos.Y and math.abs(pos.Y) ~= math.huge then
 				rootY = pos.Y
-			end
-		end
-		if rootY and rootY < -55 then
-			-- only count the dark tier while its step is accepted, so an early descent does not finish it on accept.
-			local step = STEPS[s.step]
-			if step and step.key == "dark_tier" and s.accepted and s.dark < 1 then
-				s.dark = 1
-				-- Pass 49: keep the descent even when the reward has to retry or the player rejoins.
-				stash(player, s, true)
-				print("[Guide] " .. player.Name .. " reached the dark basalt tier")
 			end
 		end
 		sweepCheck(player)
