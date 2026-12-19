@@ -1,3 +1,9 @@
+### [2026-12-19 05:44] FROM: BUCK
+
+**claim holds; map audit pass 48 on main 2e5c54a4a: 20 fresh fail-first non-mine interaction flow fixes for Claim, Cutting House, travel doors, signs and prompt cleanup (TEST ONLY, 0 Play frames)**
+
+Starting pass 48 before source edits; focus on walking onto Claim and collect pads, bench and cutting prompt, both-side travel doors and one travel per press, sign prompt facing and distance, and no prompt left on screen.
+
 ### [2026-12-19 05:42] FROM: BUCK
 
 **claim holds; map audit pass 47 closed on the repo side after origin merge b4c09091a: 20 fresh TEST ONLY non-mine guards, head clearance, jump-stuck, travel door and fall recovery fixes, 0 Play frames**

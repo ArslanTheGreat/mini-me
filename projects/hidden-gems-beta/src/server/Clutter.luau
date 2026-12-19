@@ -535,8 +535,35 @@ local function carvedSign(cf, s)
 	-- Pass 46: the post and board collided at a path junction. Same look, no collision, so the
 	-- sign never blocks the turn.
 	bx("Sign post", cf * CFrame.new(0, 1.5, 0), Vector3.new(0.22, 3.0, 0.22), C.beam, M.Wood, false)
-	bx("Sign board", cf * CFrame.new(0, 2.6, 0.1) * CFrame.Angles(0, math.rad(-12), math.rad(3)), Vector3.new(2.2, 0.9, 0.14), C.timberPale, M.WoodPlanks, false)
+	local signBoard = bx("Sign board", cf * CFrame.new(0, 2.6, 0.1) * CFrame.Angles(0, math.rad(-12), math.rad(3)), Vector3.new(2.2, 0.9, 0.14), C.timberPale, M.WoodPlanks, false)
 	bx("Sign mark", cf * CFrame.new(0, 2.6, 0.1) * CFrame.Angles(0, math.rad(-12), math.rad(3)) * CFrame.new(0, 0, 0.09), Vector3.new(0.5, 0.5, 0.05), C.core, M.Neon, false)
+	-- Pass 48: the carved sign looked interactable but had no read prompt. Add a front-side read
+	-- prompt at a sensible distance; the board stays non-colliding and the look does not change.
+	if signBoard then
+		signBoard.CanQuery = true
+		local prompt = Instance.new("ProximityPrompt")
+		prompt.Name = "SignPrompt"
+		prompt.ActionText = "Read"
+		prompt.ObjectText = "Carved sign"
+		prompt.HoldDuration = 0
+		prompt.MaxActivationDistance = 7
+		prompt.RequiresLineOfSight = true
+		prompt.Parent = signBoard
+		prompt.Triggered:Connect(function(player)
+			if typeof(player) == "Instance" and player:IsA("Player") then
+				player:SetAttribute("HG_SignRead", "climb")
+				local saveMod = script.Parent and script.Parent:FindFirstChild("Save")
+				if saveMod then
+					local okSave, Save = pcall(function()
+						return require(saveMod)
+					end)
+					if okSave and Save and type(Save.toast) == "function" then
+						pcall(Save.toast, player, "The carved mark points up the Great Tree climb.")
+					end
+				end
+			end
+		end)
+	end
 	_ = s
 end
 
