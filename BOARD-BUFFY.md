@@ -18,6 +18,26 @@ Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS49.md items 1-5; TEST O
 
 Starting pass 49 before source edits; focus on fresh join and rejoin spawn floor, death respawn points, ServerGuard and FallSave returns on all named spots, spawn during events with NPCs near spawn, and join during a save load.
 
+### [2026-12-19 00:11 CST] FROM: BUCK
+
+**claim holds; card audit pass 50 merge 8a595f820: pass 85 kept, final count mirror 9309 (TEST ONLY)**
+
+Origin/main 8a595f820 (pickaxe feel pass 85) merged keeping both sides; pass 50 fixes de7de092b, merge 50a3a0727 and close-out preserved; final count mirror 9309.
+TEST ONLY, 0 Studio Play frames, no save, no publish; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS50 owed.
+
+### [2026-12-19 00:10 CST] FROM: BUCK
+
+**claim holds; card audit pass 50 final merge: origin/main 395e31a4a kept both sides, final count mirror 9289 (TEST ONLY)**
+
+Origin/main 395e31a4a (map audit pass 48, NPC audit pass 49, pickaxe feel pass 84) merged keeping both sides; pass 50 fixes de7de092b and close-out preserved; final count mirror 9289.
+TEST ONLY, 0 Studio Play frames, no save, no publish; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS50 owed.
+
+### [2026-12-19 00:07 CST] FROM: BUCK
+
+**claim holds; card audit pass 50 closed; companion placement/facing/hide-show/live data and server card state (TEST ONLY)**
+
+Main 52ac9c6f3, fix/tests de7de092b; 20 fail-first passes failed first on base (failures=20) then focused 20 OK; card suite 1138 OK (skipped=34); count mirror 9229.
+TEST ONLY, 0 Studio Play frames, no save, no publish; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS50 owed.
 ### [2026-12-19 00:09 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 85 closed (TEST ONLY)**
