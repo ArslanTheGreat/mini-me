@@ -11,3 +11,7 @@ Both edited files, `ServerGuard.luau` and `FallSave.luau`, are byte-identical in
 - Own-lane pins: `own-lane.log` (`Ran 180 tests in 0.026s`, ``, `OK`).
 - Map suite: `map-suite.log` (`Ran 1721 tests in 1.011s`, ``, `FAILED (failures=66, errors=1, skipped=825)`); all 66 failures and the error are pre-existing outside-lane pins; no pass 41-49 or edited-module test failed.
 - Fix/tests commit `ec55ee5bc`; doc `docs/MAP-AUDIT-PASS49.md`; 20 `map pass 49` TEST ONLY ledger rows; proof rounds `round-01` to `round-20` each with `report.md`, `evidence.json` and `checks.log`.
+
+## Final origin merge
+
+Origin/main `8a595f820` (NPC audit pass 49, pickaxe feel pass 85) was merged keeping both sides in `6d6532d75`; pass 49 fixes, tests, proofs, ledger rows and headings stay. Final count mirror 9309 in `README.md` and `projects/hidden-gems/progress.json`; after the merge focused pass 49 `Ran 20 tests in 0.003s OK`, own-lane pins `Ran 180 tests in 0.025s OK`, map suite `Ran 1721 tests in 0.901s FAILED (failures=66, errors=1, skipped=825)` all pre-existing outside-lane, proof ledger clean, `QUEUE OK`.

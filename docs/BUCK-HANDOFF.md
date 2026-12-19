@@ -6,6 +6,8 @@
 
 **Artifacts:** `docs/MAP-AUDIT-PASS49.md`; `captures/map-audit-pass49/round-01..20/` with `report.md`, `evidence.json`, `checks.log`, plus README, fail-first, focused, own-lane and map-suite logs; 20 `map pass 49` TEST ONLY ledger rows; Central-time `FROM: BUCK` claim and close headings; handoff, where-we-are, current-state and queue updated. **Owed:** one real Studio Play proof on TahaLaptop from `docs/MAP-AUDIT-PASS49.md` items 1-5 (0 Play frames here), plus owed pass 45, pass 46, pass 47 and pass 48 Studio Play items.
 
+**Merge:** origin/main `8a595f820` (NPC audit pass 49, pickaxe feel pass 85) merged keeping both sides in `6d6532d75`; final count mirror 9309; after merge focused pass 49 `Ran 20 tests in 0.003s OK`, own-lane pins `Ran 180 tests in 0.025s OK`, map suite `Ran 1721 tests in 0.901s FAILED (failures=66, errors=1, skipped=825)` all pre-existing outside-lane, proof ledger clean, `QUEUE OK`.
+
 ## Update 2026-12-19 00:09 CST (Saturday) (BUCK) - pickaxe feel pass 85 closed (TEST ONLY)
 
 - **Pass 85 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS85.md`: fix commit `157a7775b`; byte-identical BETA/map `PickaxeJuiceClient.luau` (204896 B, sha256 `67a617527a997e75`). `PickaxeCarry.luau` and `PickaxeJuice.luau` untouched.

@@ -16,7 +16,7 @@ Traceback (most recent call last):
     self.run_headless(SPEC_BAD, "PASS12 R17 BAD OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass12_round17.py", line 114, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpzjwbszv7/gale12.spec.luau:116: Expected <eof>, got 'end'
+AssertionError: 0 != 1 : /tmp/tmp28wumsf3/gale12.spec.luau:116: Expected <eof>, got 'end'
 stacktrace:
 
 
@@ -28,7 +28,7 @@ Traceback (most recent call last):
     self.run_headless(SPEC_GOOD, "PASS12 R17 GOOD OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass12_round17.py", line 114, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpd_ijzh84/gale12.spec.luau:116: Expected <eof>, got 'end'
+AssertionError: 0 != 1 : /tmp/tmp5hxxf_6c/gale12.spec.luau:116: Expected <eof>, got 'end'
 stacktrace:
 
 
@@ -40,7 +40,7 @@ Traceback (most recent call last):
     self.run_headless(SPEC_DIED, "PASS12 R19 DIED OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass12_round19.py", line 124, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp5p6twjok/gale12s.spec.luau:116: Expected <eof>, got 'end'
+AssertionError: 0 != 1 : /tmp/tmprn9gk7a0/gale12s.spec.luau:116: Expected <eof>, got 'end'
 stacktrace:
 
 
@@ -52,7 +52,7 @@ Traceback (most recent call last):
     self.run_headless(SPEC_DELAY, "PASS12 R19 DELAY OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass12_round19.py", line 124, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpkidulm8p/gale12s.spec.luau:116: Expected <eof>, got 'end'
+AssertionError: 0 != 1 : /tmp/tmpzmw0_w6e/gale12s.spec.luau:116: Expected <eof>, got 'end'
 stacktrace:
 
 
@@ -78,12 +78,12 @@ FAIL: test_headless_negative_and_zero_pay_nothing (test_map_pass19_round4.MapPas
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass19_round4.py", line 63, in test_headless_negative_and_zero_pay_nothing
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005c92146dd9b0	girls	2
-/tmp/tmp7e3a_op5/well194.spec.luau:219: BAD negative addDust leaves the balance alone, got 0
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x0000575327f009b0	girls	2
+/tmp/tmp4n7v9s5e/well194.spec.luau:219: BAD negative addDust leaves the balance alone, got 0
 stacktrace:
 [C] function error
-/tmp/tmp7e3a_op5/well194.spec.luau:219 function want
-/tmp/tmp7e3a_op5/well194.spec.luau:1803
+/tmp/tmp4n7v9s5e/well194.spec.luau:219 function want
+/tmp/tmp4n7v9s5e/well194.spec.luau:1803
 
 
 ======================================================================
@@ -142,11 +142,11 @@ Traceback (most recent call last):
     self.run_headless(SPEC, "WALLET SHARDS DISPLAY OK add=38 topup=50 spend=0 glimmer=20")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass3_round14.py", line 127, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpdbttn7bs/wallet.spec.luau:48: BAD cut adds 38 Shards
+AssertionError: 0 != 1 : /tmp/tmpebhf_3ly/wallet.spec.luau:48: BAD cut adds 38 Shards
 stacktrace:
 [C] function error
-/tmp/tmpdbttn7bs/wallet.spec.luau:48 function want
-/tmp/tmpdbttn7bs/wallet.spec.luau:330
+/tmp/tmpebhf_3ly/wallet.spec.luau:48 function want
+/tmp/tmpebhf_3ly/wallet.spec.luau:330
 
 
 ======================================================================
@@ -157,9 +157,9 @@ Traceback (most recent call last):
     self.run_headless(SPEC_AFTER, "RESPAWN AFTER WINDOW WARN OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass3_round20.py", line 218, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp0_eiqaw2/pickaxe.spec.luau:151: attempt to index nil with 'Parent'
+AssertionError: 0 != 1 : /tmp/tmp6tq7383m/pickaxe.spec.luau:151: attempt to index nil with 'Parent'
 stacktrace:
-/tmp/tmp0_eiqaw2/pickaxe.spec.luau:151
+/tmp/tmp6tq7383m/pickaxe.spec.luau:151
 
 
 ======================================================================
@@ -170,9 +170,9 @@ Traceback (most recent call last):
     self.run_headless(SPEC_WINDOW, "RESPAWN WINDOW QUIET OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass3_round20.py", line 218, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp7avzwvqw/pickaxe.spec.luau:151: attempt to index nil with 'Parent'
+AssertionError: 0 != 1 : /tmp/tmp5zrl05z3/pickaxe.spec.luau:151: attempt to index nil with 'Parent'
 stacktrace:
-/tmp/tmp7avzwvqw/pickaxe.spec.luau:151
+/tmp/tmp5zrl05z3/pickaxe.spec.luau:151
 
 
 ======================================================================
@@ -192,9 +192,9 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round14.py", line 280, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
-/tmp/tmpgmp63opv/juice.spec.luau:4727: attempt to call a nil value
+/tmp/tmphv24yu_4/juice.spec.luau:5011: attempt to call a nil value
 stacktrace:
-/tmp/tmpgmp63opv/juice.spec.luau:4727
+/tmp/tmphv24yu_4/juice.spec.luau:5011
 
 
 ======================================================================
@@ -206,9 +206,9 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round14.py", line 280, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
-/tmp/tmpry6c5qpx/juice.spec.luau:4727: attempt to call a nil value
+/tmp/tmp31j0akrc/juice.spec.luau:5011: attempt to call a nil value
 stacktrace:
-/tmp/tmpry6c5qpx/juice.spec.luau:4727
+/tmp/tmp31j0akrc/juice.spec.luau:5011
 
 
 ======================================================================
@@ -219,10 +219,10 @@ Traceback (most recent call last):
     self.run_spec(SPEC_REVEAL_THEN_BULK, "PASS4 R15 REVEAL BULK OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round15.py", line 292, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpumg8iu01/deep.spec.luau:404: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpakog_ssk/deep.spec.luau:404: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpumg8iu01/deep.spec.luau:404 function makeButton
-/tmp/tmpumg8iu01/deep.spec.luau:417
+/tmp/tmpakog_ssk/deep.spec.luau:404 function makeButton
+/tmp/tmpakog_ssk/deep.spec.luau:417
 
 
 ======================================================================
@@ -233,10 +233,10 @@ Traceback (most recent call last):
     self.run_spec(SPEC_BULK_THEN_REVEAL, "PASS4 R15 BULK REVEAL OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round15.py", line 292, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp3_8hx_ow/deep.spec.luau:404: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmprpqy4ef2/deep.spec.luau:404: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmp3_8hx_ow/deep.spec.luau:404 function makeButton
-/tmp/tmp3_8hx_ow/deep.spec.luau:417
+/tmp/tmprpqy4ef2/deep.spec.luau:404 function makeButton
+/tmp/tmprpqy4ef2/deep.spec.luau:417
 
 
 ======================================================================
@@ -247,10 +247,10 @@ Traceback (most recent call last):
     self.run_spec(SPEC_MID_FADE, "PASS4 R17 MID FADE OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round17.py", line 300, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp_72lxwpa/ready.spec.luau:406: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmp0e8yux58/ready.spec.luau:406: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmp_72lxwpa/ready.spec.luau:406 function makeButton
-/tmp/tmp_72lxwpa/ready.spec.luau:419
+/tmp/tmp0e8yux58/ready.spec.luau:406 function makeButton
+/tmp/tmp0e8yux58/ready.spec.luau:419
 
 
 ======================================================================
@@ -261,10 +261,10 @@ Traceback (most recent call last):
     self.run_spec(SPEC_TWO_READY, "PASS4 R17 TWO READY OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round17.py", line 300, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpr1m7z3jj/ready.spec.luau:406: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpr_7kve5w/ready.spec.luau:406: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpr1m7z3jj/ready.spec.luau:406 function makeButton
-/tmp/tmpr1m7z3jj/ready.spec.luau:419
+/tmp/tmpr_7kve5w/ready.spec.luau:406 function makeButton
+/tmp/tmpr_7kve5w/ready.spec.luau:419
 
 
 ======================================================================
@@ -276,9 +276,9 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round18.py", line 321, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
-/tmp/tmpslvqt6rf/banner.spec.luau:4753: attempt to call a nil value
+/tmp/tmpwl3ur1m5/banner.spec.luau:5037: attempt to call a nil value
 stacktrace:
-/tmp/tmpslvqt6rf/banner.spec.luau:4753
+/tmp/tmpwl3ur1m5/banner.spec.luau:5037
 
 
 ======================================================================
@@ -290,9 +290,9 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round18.py", line 321, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
-/tmp/tmpwkrz_k7_/banner.spec.luau:4753: attempt to call a nil value
+/tmp/tmpvg27vaoq/banner.spec.luau:5037: attempt to call a nil value
 stacktrace:
-/tmp/tmpwkrz_k7_/banner.spec.luau:4753
+/tmp/tmpvg27vaoq/banner.spec.luau:5037
 
 
 ======================================================================
@@ -304,11 +304,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round3.py", line 303, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [ToolOwn] ready: pickaxe, sack, lantern, spyglass, shield, bandage, equip remote up
-/tmp/tmpqocr37ll/toolown.spec.luau:189: BAD one hand-back
+/tmp/tmp3bng_spr/toolown.spec.luau:189: BAD one hand-back
 stacktrace:
 [C] function error
-/tmp/tmpqocr37ll/toolown.spec.luau:189 function want
-/tmp/tmpqocr37ll/toolown.spec.luau:897
+/tmp/tmp3bng_spr/toolown.spec.luau:189 function want
+/tmp/tmp3bng_spr/toolown.spec.luau:897
 
 
 ======================================================================
@@ -320,11 +320,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round3.py", line 303, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [ToolOwn] ready: pickaxe, sack, lantern, spyglass, shield, bandage, equip remote up
-/tmp/tmp1w9eylxa/toolown.spec.luau:189: BAD exactly one hand-back after the newest respawn
+/tmp/tmpfi6g6ivi/toolown.spec.luau:189: BAD exactly one hand-back after the newest respawn
 stacktrace:
 [C] function error
-/tmp/tmp1w9eylxa/toolown.spec.luau:189 function want
-/tmp/tmp1w9eylxa/toolown.spec.luau:903
+/tmp/tmpfi6g6ivi/toolown.spec.luau:189 function want
+/tmp/tmpfi6g6ivi/toolown.spec.luau:903
 
 
 ======================================================================
@@ -335,12 +335,12 @@ Traceback (most recent call last):
     self.run_spec(SPEC_BUSY, "PASS4 R6 BUSY LOCK OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round6.py", line 332, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005571c4a9ab40	girls	2
-/tmp/tmpkca2cnxo/well.spec.luau:217: BAD bulk is suspended in save
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005fc1150dfb40	girls	2
+/tmp/tmpvyp9670r/well.spec.luau:217: BAD bulk is suspended in save
 stacktrace:
 [C] function error
-/tmp/tmpkca2cnxo/well.spec.luau:217 function want
-/tmp/tmpkca2cnxo/well.spec.luau:1801
+/tmp/tmpvyp9670r/well.spec.luau:217 function want
+/tmp/tmpvyp9670r/well.spec.luau:1801
 
 
 ======================================================================
@@ -349,7 +349,7 @@ FAIL: test_paid_pull_lock_and_cooldown_wrap_both_pull_paths (test_map_pass4_roun
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round6.py", line 318, in test_paid_pull_lock_and_cooldown_wrap_both_pull_paths
     self.assertIn(phrase, self.raw, phrase)
-AssertionError: 'endPaidPull(player, ok and type(result) == "table" and result.ok == true)' not found in '--!nonstrict\n-- ServerScriptService/BetaServer/DeepWell\n-- The Deep Well summon: portal, Shards, server-authoritative rolls, pity, collection, and two\n-- girls built from parts. Everything that matters happens here, on the server. The client only\n-- draws what this module sends it.\n\nlocal Players = game:GetService("Players")\nlocal ReplicatedStorage = game:GetService("ReplicatedStorage")\nlocal DataStoreService = game:GetService("DataStoreService")\n\nlocal DeepWell = {}\nDeepWell.onReady = nil :: any\n\nlocal Shared = ReplicatedStorage:WaitForChild("Shared")\nlocal Config = require(Shared:WaitForChild("Config"))\nlocal Economy = Config.economy\n\nDeepWell.PORTAL = Vector3.new(4240, 0, 800)\nDeepWell.COST = Economy.wellPull\nDeepWell.BULK_COST = Economy.wellPullBulk\nDeepWell.DUST_PER_SEAM = Economy.shardsPerSeam\nDeepWell.DUPLICATE_REFUND = Economy.duplicateRefund\nDeepWell.PULL_COOLDOWN = 0.5\nDeepWell.RANKS = { "C", "B", "A", "S", "SS" }\nDeepWell.RATES = { C = 60, B = 28, A = 9, S = 2.5, SS = 0.5 }\nDeepWell.GIRLS = {\n\t{\n\t\tid = "miner",\n\t\tname = "Mica Vale",\n\t\tfamily = "Verdant",\n\t\tstarter = "verdant",\n\t\trole = "MINER",\n\t\tline = "Works the seams. Each break pays Shards.",\n\t\tline2 = "Bring me a lantern. I will find the grain.",\n\t\tline3 = "The dark seams pay the best.",\n\t\taccent = Color3.fromRGB(255, 190, 96),\n\t},\n\t{\n\t\tid = "fighter",\n\t\tname = "Pippa Posy",\n\t\tfamily = "Radiant",\n\t\tstarter = "radiant",\n\t\trole = "FIGHTER",\n\t\tline = "Guards the Deep Well. No blade drawn yet.",\n\t\tline2 = "Stand behind me when the dark bites.",\n\t\tline3 = "Nothing climbs past me without a word.",\n\t\taccent = Color3.fromRGB(120, 200, 255),\n\t},\n}\n\nlocal STORE = "HiddenGemsBetaSummon1"\nlocal profiles = {}\nlocal unsafe = {}\nlocal busy = {}\nlocal nextPullAt = {}\nlocal store = nil\n\nlocal function blank()\n\treturn { dust = 0, pityA = 0, pityS = 0, pulls = 0, collection = {}, bonus = 0 }\nend\n\nlocal function keyOf(player: Player): string\n\tif typeof(player) ~= "Instance" then\n\t\treturn "dw_0"\n\tend\n\treturn "dw_" .. tostring(player.UserId)\nend\n\nlocal function copyCollection(src)\n\tlocal out = {}\n\tif type(src) ~= "table" then\n\t\treturn out\n\tend\n\tfor id, count in pairs(src) do\n\t\tif type(id) == "string" and type(count) == "number" and count == count and math.abs(count) ~= math.huge and count >= 0 then\n\t\t\tout[id] = math.floor(count)\n\t\tend\n\tend\n\treturn out\nend\n\nlocal function saveProfile(player: Player)\n\tif typeof(player) ~= "Instance" then\n\t\treturn\n\tend\n\tlocal p = profiles[player]\n\tif not p or unsafe[player] then return end\n\tlocal data = {\n\t\tdust = p.dust,\n\t\tpityA = p.pityA,\n\t\tpityS = p.pityS,\n\t\tpulls = p.pulls,\n\t\tcollection = copyCollection(p.collection),\n\t}\n\tif store then\n\t\tpcall(function()\n\t\t\tstore:SetAsync(keyOf(player), data)\n\t\tend)\n\tend\nend\n\nlocal function WalletModule()\n\treturn require(script.Parent:WaitForChild("Wallet"))\nend\n\nlocal function walletShards(player: Player)\n\tlocal ok, balance = pcall(function()\n\t\treturn WalletModule().balance(player, "shards")\n\tend)\n\tif ok and type(balance) == "number" and balance == balance and math.abs(balance) ~= math.huge and balance >= 0 then\n\t\treturn balance\n\tend\n\treturn 0\nend\n\nlocal function push(player: Player)\n\tif typeof(player) ~= "Instance" then\n\t\treturn\n\tend\n\tlocal p = profiles[player]\n\tif not p then return end\n\tp.dust = walletShards(player)\n\t-- Pass 14 round 18: a corrupt lastDust falls back to 0 before the threshold check.\n\tlocal before = p.lastDust\n\tif type(before) ~= "number" or before ~= before or math.abs(before) == math.huge then\n\t\tbefore = 0\n\tend\n\t-- Pass 44 round 17: guard storing the last dust total inside pcall.\n\tpcall(function()\n\t\tp.lastDust = p.dust\n\tend)\n\t-- Pass 25 round 17: guard the well progress attribute writes inside pcall.\n\tpcall(function()\n\t\tplayer:SetAttribute("DW_Shards", p.dust)\n\t\tplayer:SetAttribute("DW_PityA", p.pityA)\n\t\tplayer:SetAttribute("DW_PityS", p.pityS)\n\t\tplayer:SetAttribute("DW_Pulls", p.pulls)\n\tend)\n\tlocal parts = {}\n\tlocal collection = if type(p.collection) == "table" then p.collection else {}\n\t-- Pass 17 round 20: guard a non-table GIRLS list and non-table entry.\n\tlocal girls = if type(DeepWell.GIRLS) == "table" then DeepWell.GIRLS else {}\n\tfor _, girl in ipairs(girls) do\n\t\tif type(girl) == "table" and type(girl.id) == "string" then\n\t\t\t-- Pass 40 round 17: guard the collection part insert inside pcall.\n\t\t\tpcall(function()\n\t\t\t\ttable.insert(parts, girl.id .. ":" .. tostring(collection[girl.id] or 0))\n\t\t\tend)\n\t\tend\n\tend\n\t-- Pass 25 round 17: guard the collection attribute write inside pcall.\n\tpcall(function()\n\t\tplayer:SetAttribute("DW_Collection", table.concat(parts, ","))\n\tend)\n\t-- the first time the balance covers a pull, the well calls out\n\tif before < DeepWell.COST and p.dust >= DeepWell.COST and DeepWell.onReady then\n\t\t-- Pass 13 round 20: call onReady only when it is a function.\n\t\tif type(DeepWell.onReady) == "function" then\n\t\t\tDeepWell.onReady(player, p.dust)\n\t\tend\n\tend\nend\n\nfunction DeepWell.state(player: Player)\n\tif typeof(player) ~= "Instance" then\n\t\treturn { dust = 0, cost = DeepWell.COST, pityA = 0, pityS = 0, pulls = 0, collection = {} }\n\tend\n\tlocal p = profiles[player]\n\tif not p then\n\t\treturn { dust = 0, cost = DeepWell.COST, pityA = 0, pityS = 0, pulls = 0, collection = {} }\n\tend\n\t-- Pass 32 round 01: guard the state walletShards read inside pcall.\n\tlocal okWallet, dust = pcall(walletShards, player)\n\tdust = if okWallet and type(dust) == "number" and dust == dust and math.abs(dust) ~= math.huge then dust else p.dust\n\treturn {\n\t\tdust = dust,\n\t\tcost = DeepWell.COST,\n\t\tpityA = p.pityA,\n\t\tpityS = p.pityS,\n\t\tpulls = p.pulls,\n\t\tcollection = copyCollection(p.collection),\n\t}\nend\n\nlocal function safeWhole(value, cap): number\n\tlocal n = if type(value) == "number" or type(value) == "string" then tonumber(value) else nil\n\tif n == nil or n ~= n or n == math.huge or n == -math.huge or n < 0 then\n\t\treturn 0\n\tend\n\tn = math.floor(n)\n\tif n > cap then\n\t\treturn cap\n\tend\n\treturn n\nend\n\nlocal function storedNumber(value): number\n\tif type(value) == "number" or type(value) == "string" then\n\t\treturn tonumber(value) or 0\n\tend\n\treturn 0\nend\n\n-- One door for every Shards payout that already exists. The wallet owns the number.\nfunction DeepWell.addDust(player: Player, amount: number)\n\tif typeof(player) ~= "Instance" then\n\t\treturn 0\n\tend\n\tlocal n = if type(amount) == "number" or type(amount) == "string" then tonumber(amount) else nil\n\tif n == nil or n ~= n or n == math.huge or n == -math.huge then\n\t\tlocal p = profiles[player]\n\t\tif p then\n\t\t\treturn p.dust\n\t\tend\n\t\t-- Pass 31 round 12: guard the walletShards fallback read inside pcall.\n\t\tlocal okWallet, current = pcall(walletShards, player)\n\t\treturn if okWallet and type(current) == "number" and current == current and math.abs(current) ~= math.huge then current else 0\n\tend\n\tamount = n\n\tif amount <= 0 then\n\t\tlocal current = profiles[player]\n\t\tif current then\n\t\t\treturn current.dust\n\t\tend\n\t\t-- Pass 31 round 12: guard the walletShards fallback read inside pcall.\n\t\tlocal okWallet, current = pcall(walletShards, player)\n\t\treturn if okWallet and type(current) == "number" and current == current and math.abs(current) ~= math.huge then current else 0\n\tend\n\tlocal p = profiles[player]\n\tif not p then\n\t\t-- Pass 80: a seam paid 10 and the counter read 0, because this module had no profile for the\n\t\t-- player. The wallet is the owner of Shards, so pay it even when the well is not running.\n\t\tlocal ok, added, balance = pcall(function()\n\t\t\treturn WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust (no well profile)")\n\t\tend)\n\t\tif ok and added ~= false and type(balance) == "number" and balance == balance and math.abs(balance) ~= math.huge and balance >= 0 then\n\t\t\treturn balance\n\t\tend\n\t\treturn 0\n\tend\n\t-- the Miner girl is the small mining bonus: one more Shards on every seam\n\t-- Pass 14 round 19: a corrupt non-table collection cannot error the Miner bonus test.\n\tif type(p.collection) ~= "table" then\n\t\tp.collection = {}\n\tend\n\tlocal miners = p.collection["miner"]\n\tif type(miners) == "number" and miners == miners and math.abs(miners) ~= math.huge and miners > 0 then\n\t\t-- Pass 43 round 17: guard the miner bonus increment inside pcall.\n\t\tpcall(function()\n\t\t\tamount += 1\n\t\tend)\n\tend\n\tlocal ok, added, balance = pcall(function()\n\t\treturn WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust")\n\tend)\n\tif not ok or added == false or type(balance) ~= "number" or balance ~= balance or math.abs(balance) == math.huge then\n\t\treturn p.dust\n\tend\n\t-- Pass 13 round 15: a negative Wallet.add balance is not a paid reward.\n\tif balance < 0 then\n\t\treturn p.dust\n\tend\n\tp.dust = balance\n\t-- Pass 31 round 13: guard the addDust push and save calls inside pcall.\n\tpcall(function()\n\t\tpush(player)\n\tend)\n\tpcall(function()\n\t\tsaveProfile(player)\n\tend)\n\treturn p.dust\nend\n\nlocal function rollRank(rng: Random): string\n\tif typeof(rng) ~= "Random" then\n\t\treturn "C"\n\tend\n\tlocal roll = rng:NextNumber(0, 100)\n\tlocal run = 0\n\t-- Pass 16 round 17: guard corrupt RANKS and RATES tables and non-number rates.\n\tlocal ranks = if type(DeepWell.RANKS) == "table" then DeepWell.RANKS else {}\n\tlocal rates = if type(DeepWell.RATES) == "table" then DeepWell.RATES else {}\n\tfor _, rank in ipairs(ranks) do\n\t\tlocal weight = rates[rank]\n\t\tif type(weight) ~= "number" or weight ~= weight or math.abs(weight) == math.huge or weight < 0 then\n\t\t\tweight = 0\n\t\tend\n\t\t-- Pass 44 round 18: guard adding the rank weight to the running total inside pcall.\n\t\tpcall(function()\n\t\t\trun += weight\n\t\tend)\n\t\tif roll <= run then\n\t\t\treturn rank\n\t\tend\n\tend\n\treturn "C"\nend\n\nlocal function rankAtLeast(rank: string, floorLetter: string): boolean\n\tlocal order = { C = 1, B = 2, A = 3, S = 4, SS = 5 }\n\t-- Pass 17 round 19: an unknown rank or floor letter is not at least the floor.\n\tlocal have = order[rank]\n\tlocal want = order[floorLetter]\n\tif type(have) ~= "number" or type(want) ~= "number" then\n\t\treturn false\n\tend\n\treturn have >= want\nend\n\n-- One server roll. Costs nothing; the callers charge for it. Pity is applied here.\nlocal function rollOnce(player: Player)\n\tlocal p = profiles[player]\n\tlocal pityBefore = { A = p.pityA, S = p.pityS }\n\t-- Pass 44 round 19: guard incrementing the pull and pity counters inside pcall.\n\tpcall(function()\n\t\tp.pulls += 1\n\t\tp.pityA += 1\n\t\tp.pityS += 1\n\tend)\n\n\tlocal rng = Random.new(os.time() + p.pulls * 7919 + player.UserId)\n\tlocal rank = rollRank(rng)\n\tlocal pityUsed = nil\n\tif p.pityS >= 200 then\n\t\tif not rankAtLeast(rank, "S") then\n\t\t\trank = "S"\n\t\tend\n\t\tpityUsed = "S"\n\telseif p.pityA >= 40 then\n\t\tif not rankAtLeast(rank, "A") then\n\t\t\trank = "A"\n\t\tend\n\t\tpityUsed = "A"\n\tend\n\tif rankAtLeast(rank, "A") then\n\t\tp.pityA = 0\n\tend\n\tif rankAtLeast(rank, "S") then\n\t\tp.pityS = 0\n\tend\n\n\t-- Pass 16 round 20: guard an empty or non-table GIRLS list before picking a girl.\n\tlocal girls = if type(DeepWell.GIRLS) == "table" then DeepWell.GIRLS else {}\n\tif #girls < 1 then\n\t\treturn { rank = rank, girl = { id = "none", name = "None", role = "", line = "" }, duplicate = false, refund = 0, pityBefore = pityBefore, pityAfter = { A = p.pityA, S = p.pityS }, pityUsed = pityUsed, pulls = p.pulls }\n\tend\n\tlocal girl = girls[rng:NextInteger(1, #girls)]\n\t-- Pass 15 round 20: a non-table profile collection is replaced before reading a girl count.\n\tif type(p.collection) ~= "table" then\n\t\tp.collection = {}\n\tend\n\t-- Pass 12 round 19: a corrupt owned count counts as zero and is stored as a whole number.\n\tlocal rawOwned = p.collection[girl.id]\n\tlocal owned = if type(rawOwned) == "number" and rawOwned == rawOwned and math.abs(rawOwned) ~= math.huge and rawOwned > 0 then math.floor(rawOwned) else 0\n\tlocal duplicate = owned > 0\n\t-- Pass 40 round 18: guard the owned count store inside pcall.\n\tpcall(function()\n\t\tp.collection[girl.id] = owned + 1\n\tend)\n\tif duplicate then\n\t\t-- Pass 4 round 7: the refund goes through the Wallet once; push() then mirrors the new balance.\n\t\tlocal called, added = pcall(function()\n\t\t\treturn WalletModule().add(player, "shards", DeepWell.DUPLICATE_REFUND, "deepwell duplicate")\n\t\tend)\n\t\tif not called or added == false then\n\t\t\t-- Pass 38 round 01: guard the duplicate refund failed warn inside pcall.\n\t\t\tpcall(function()\n\t\t\t\twarn("[DeepWell] duplicate refund failed: " .. tostring(added))\n\t\t\tend)\n\t\tend\n\tend\n\n\treturn {\n\t\trank = rank,\n\t\tgirl = { id = girl.id, name = girl.name, role = girl.role, line = girl.line },\n\t\tduplicate = duplicate,\n\t\trefund = if duplicate then DeepWell.DUPLICATE_REFUND else 0,\n\t\tpityBefore = pityBefore,\n\t\tpityAfter = { A = p.pityA, S = p.pityS },\n\t\tpityUsed = pityUsed,\n\t\tpulls = p.pulls,\n\t}\nend\n\n-- Pass 4 round 6: one paid pull per player at a time, with a short cooldown after a paid pull.\nlocal function beginPaidPull(player: Player): (boolean, string?, number?)\n\tif typeof(player) ~= "Instance" then\n\t\treturn false, "bad player", 0\n\tend\n\tif busy[player] then\n\t\treturn false, "busy", 0\n\tend\n\t-- Pass 39 round 17: guard the paid pull clock read inside pcall.\n\tlocal okNow, now = pcall(function()\n\t\treturn os.clock()\n\tend)\n\tif not okNow or type(now) ~= "number" or now ~= now or math.abs(now) == math.huge then\n\t\tnow = 0\n\tend\n\t-- Pass 16 round 18: sanitize a corrupt stored ready time.\n\tlocal readyAt = nextPullAt[player]\n\tif type(readyAt) ~= "number" or readyAt ~= readyAt or math.abs(readyAt) == math.huge then\n\t\treadyAt = 0\n\tend\n\tif now < readyAt then\n\t\treturn false, "cooldown", readyAt - now\n\tend\n\t-- Pass 40 round 19: guard the busy lock set inside pcall.\n\tpcall(function()\n\t\tbusy[player] = true\n\tend)\n\treturn true, nil, 0\nend\n\nlocal function endPaidPull(player: Player, charged: boolean)\n\tbusy[player] = nil\n\tif charged then\n\t\t-- Pass 16 round 19: sanitize a corrupt cooldown before storing the ready time.\n\t\tlocal cooldown = DeepWell.PULL_COOLDOWN\n\t\tif type(cooldown) ~= "number" or cooldown ~= cooldown or math.abs(cooldown) == math.huge or cooldown < 0 then\n\t\t\tcooldown = 0.5\n\t\tend\n\t\tnextPullAt[player] = os.clock() + cooldown\n\tend\nend\n\nlocal function paidPull(player: Player, cost: number, run: () -> any)\n\tlocal allowed, why, wait = beginPaidPull(player)\n\tif not allowed then\n\t\t-- Pass 31 round 14: guard the not-allowed walletShards read inside pcall.\n\t\tlocal okWallet, dust = pcall(walletShards, player)\n\t\tdust = if okWallet and type(dust) == "number" and dust == dust and math.abs(dust) ~= math.huge then dust else 0\n\t\treturn { ok = false, reason = why, wait = wait, dust = dust, cost = cost }\n\tend\n\tlocal ok, result = pcall(run)\n\t-- Pass 38 round 03: guard the endPaidPull call inside pcall.\n\tpcall(endPaidPull, player, ok and type(result) == "table" and result.ok == true)\n\tif not ok then\n\t\t-- Pass 38 round 02: guard the pull failed warn inside pcall.\n\t\tpcall(function()\n\t\t\twarn("[DeepWell] pull failed: " .. tostring(result))\n\t\tend)\n\t\t-- Pass 31 round 15: guard the failed-pull walletShards read inside pcall.\n\t\tlocal okWallet, dust = pcall(walletShards, player)\n\t\tdust = if okWallet and type(dust) == "number" and dust == dust and math.abs(dust) ~= math.huge then dust else 0\n\t\treturn { ok = false, reason = "pull failed", dust = dust, cost = cost }\n\tend\n\treturn result\nend\n\n-- Server-authoritative single pull. Returns the whole result, pity before and after included.\nfunction DeepWell.pull(player: Player)\n\tif typeof(player) ~= "Instance" then\n\t\treturn { ok = false, reason = "bad player" }\n\tend\n\tlocal p = profiles[player]\n\tif not p then\n\t\treturn { ok = false, reason = "no profile" }\n\tend\n\treturn paidPull(player, DeepWell.COST, function()\n\t\t-- Pass 31 round 16: guard the pull balance walletShards read inside pcall.\n\t\tlocal okWallet, balance = pcall(walletShards, player)\n\t\tbalance = if okWallet and type(balance) == "number" and balance == balance and math.abs(balance) ~= math.huge then balance else 0\n\t\tif balance < DeepWell.COST then\n\t\t\treturn { ok = false, reason = "not enough shards", dust = balance, cost = DeepWell.COST }\n\t\tend\n\t\t-- Pass 7 round 1: check both the pcall and Wallet.spend\'s own result; a refused spend must\n\t\t-- never grant a free pull.\n\t\tlocal spendOk, spent = pcall(function()\n\t\t\treturn WalletModule().spend(player, "shards", DeepWell.COST, "deepwell pull")\n\t\tend)\n\t\tif not spendOk or spent == false then\n\t\t\treturn { ok = false, reason = "wallet refused", dust = balance, cost = DeepWell.COST }\n\t\tend\n\t\t-- a pull pays Lumen at the Config price\n\t\tpcall(function()\n\t\t\tWalletModule().add(player, "lumen", Config.economy.lumen.perPull, "deepwell pull")\n\t\tend)\n\t\t-- Pass 31 round 17: guard the pull dust walletShards read inside pcall.\n\t\tlocal okDust, dustNow = pcall(walletShards, player)\n\t\tp.dust = if okDust and type(dustNow) == "number" and dustNow == dustNow and math.abs(dustNow) ~= math.huge then dustNow else p.dust\n\t\tlocal r = rollOnce(player)\n\t\t-- Pass 31 round 18: guard the pull push and saveProfile calls inside pcall.\n\t\tpcall(function()\n\t\t\tpush(player)\n\t\tend)\n\t\tpcall(function()\n\t\t\tsaveProfile(player)\n\t\tend)\n\t\t-- Pass 44 round 20: guard finalizing the pull result inside pcall.\n\t\tpcall(function()\n\t\t\tr.ok = true\n\t\t\tr.dust = p.dust\n\t\tend)\n\t\treturn r\n\tend)\nend\n\n-- Ten pulls for 450: ten for the price of nine. Same rolls, same pity, same refunds.\nfunction DeepWell.pullMany(player: Player, count: number)\n\tlocal p = profiles[player]\n\tif not p then\n\t\treturn { ok = false, reason = "no profile" }\n\tend\n\tif count ~= 10 then\n\t\treturn { ok = false, reason = "bulk size is ten" }\n\tend\n\treturn paidPull(player, DeepWell.BULK_COST, function()\n\t\tlocal cost = DeepWell.BULK_COST\n\t\t-- Pass 32 round 02: guard the bulk balance walletShards read inside pcall.\n\t\tlocal okWallet, balance = pcall(walletShards, player)\n\t\tbalance = if okWallet and type(balance) == "number" and balance == balance and math.abs(balance) ~= math.huge then balance else 0\n\t\tif balance < cost then\n\t\t\treturn { ok = false, reason = "not enough shards", dust = balance, cost = cost }\n\t\tend\n\t\t-- Pass 7 round 1: check both the pcall and Wallet.spend\'s own result; a refused spend must\n\t\t-- never grant a free ten pull.\n\t\tlocal spendOk, spent = pcall(function()\n\t\t\treturn WalletModule().spend(player, "shards", cost, "deepwell ten pull")\n\t\tend)\n\t\tif not spendOk or spent == false then\n\t\t\treturn { ok = false, reason = "wallet refused", dust = balance, cost = cost }\n\t\tend\n\t\tpcall(function()\n\t\t\tWalletModule().add(player, "lumen", Config.economy.lumen.perPull * count, "deepwell ten pull")\n\t\tend)\n\t\t-- Pass 32 round 03: guard the bulk dust walletShards read inside pcall.\n\t\tlocal okDust, dustNow = pcall(walletShards, player)\n\t\tp.dust = if okDust and type(dustNow) == "number" and dustNow == dustNow and math.abs(dustNow) ~= math.huge then dustNow else p.dust\n\t\tlocal results = {}\n\t\tfor i = 1, count do\n\t\t\t-- Pass 32 round 06: guard the bulk rollOnce call inside pcall.\n\t\t\tlocal okRoll, rolled = pcall(rollOnce, player)\n\t\t\tif okRoll and type(rolled) == "table" then\n\t\t\t\ttable.insert(results, rolled)\n\t\t\tend\n\t\tend\n\t\t-- Pass 32 round 04: guard the bulk push call inside pcall.\n\t\tpcall(function()\n\t\t\tpush(player)\n\t\tend)\n\t\t-- Pass 32 round 05: guard the bulk saveProfile call inside pcall.\n\t\tpcall(function()\n\t\t\tsaveProfile(player)\n\t\tend)\n\t\treturn { ok = true, bulk = true, results = results, dust = p.dust, cost = cost, pityAfter = { A = p.pityA, S = p.pityS } }\n\tend)\nend\n\n-- ---------------------------------------------------------------- the portal\nlocal function part(parent: Instance, name: string, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material, extra: { [string]: any }?)\n\tif typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(cf) ~= "CFrame" or typeof(color) ~= "Color3" or typeof(material) ~= "EnumItem" or (extra ~= nil and type(extra) ~= "table") then\n\t\treturn nil\n\tend\n\t-- Pass 32 round 07: guard the Part creation inside pcall.\n\tlocal okPart, p = pcall(function()\n\t\treturn Instance.new("Part")\n\tend)\n\tif not okPart or not p then\n\t\treturn nil\n\tend\n\t-- Pass 32 round 08: guard the Part property writes and parent inside pcall.\n\tpcall(function()\n\t\tp.Name = name\n\t\tp.Size = size\n\t\tp.CFrame = cf\n\t\tp.Color = color\n\t\tp.Material = material\n\t\tp.Anchored = true\n\t\tp.TopSurface = Enum.SurfaceType.Smooth\n\t\tp.BottomSurface = Enum.SurfaceType.Smooth\n\t\tif extra then\n\t\t\tfor k, v in pairs(extra) do\n\t\t\t\t(p :: any)[k] = v\n\t\t\tend\n\t\tend\n\t\tp.Parent = parent\n\tend)\n\treturn p\nend\n\nlocal function buildPortal(): Model\n\t-- Pass 25 round 18: guard the old portal lookup and destroy inside pcall.\n\tpcall(function()\n\t\tlocal old = workspace:FindFirstChild("DeepWellPortal")\n\t\tif old then old:Destroy() end\n\tend)\n\t-- Pass 33 round 01: guard portal model creation and name writes inside pcall.\n\tlocal okModel, model = pcall(function()\n\t\treturn Instance.new("Model")\n\tend)\n\tif not okModel or not model then\n\t\treturn nil\n\tend\n\tpcall(function()\n\t\tmodel.Name = "DeepWellPortal"\n\tend)\n\n\tlocal centre = DeepWell.PORTAL\n\tlocal stone = Color3.fromRGB(150, 146, 138)\n\tlocal deep = Color3.fromRGB(70, 60, 96)\n\n\t-- a standing stone ring: sixteen cut blocks on a 7.2 stud circle\n\tfor i = 0, 15 do\n\t\tlocal a = (i / 16) * math.pi * 2\n\t\tlocal cf = CFrame.new(centre + Vector3.new(math.cos(a) * 7.2, 7.6 + math.sin(a) * 7.2, 0))\n\t\t\t* CFrame.Angles(0, 0, a + math.pi / 2)\n\t\t-- Pass 41 round 17: guard the ring stone part call inside pcall.\n\t\tpcall(function()\n\t\t\tpart(model, "Ring stone", Vector3.new(3.6, 2.6, 2.2), cf, stone, Enum.Material.Limestone)\n\t\tend)\n\tend\n\t-- two feet and a step so the ring reads as built, not floating\n\tfor _, side in ipairs({ -1, 1 }) do\n\t\t-- Pass 42 round 17: guard the ring foot part call inside pcall.\n\t\tpcall(function()\n\t\t\tpart(model, "Ring foot", Vector3.new(4.4, 2.4, 4.4), CFrame.new(centre + Vector3.new(side * 7.2, 1.2, 0)), stone, Enum.Material.Limestone)\n\t\tend)\n\tend\n\t-- A kerb, not a lip. It was 0.80 studs high and a walk north stopped dead at its edge: four stalls in\n\t-- nine seconds at z 795.8 (measured pass 132). The top now sits 0.30 over the street, sunk 0.20 into it,\n\t-- so there is no gap beside it and no riser to catch the foot.\n\t-- Pass 42 round 18: guard the portal step part call inside pcall.\n\tpcall(function()\n\t\tpart(model, "Portal step", Vector3.new(18, 0.5, 9), CFrame.new(centre + Vector3.new(0, 0.05, 0)), Color3.fromRGB(180, 174, 164), Enum.Material.Cobblestone)\n\tend)\n\n\t-- the glowing surface\n\tlocal face = part(model, "Portal face", Vector3.new(13, 13, 0.5), CFrame.new(centre + Vector3.new(0, 7.6, 0)), deep, Enum.Material.Glass, { Transparency = 0.35 })\n\tpcall(function()\n\t\tface.CastShadow = false\n\tend)\n\t-- Pass 32 round 09: guard the face PointLight create, style and parent inside pcall.\n\tlocal faceLight = nil\n\tlocal okFaceLight = pcall(function()\n\t\tlocal faceLight = Instance.new("PointLight")\n\t\tfaceLight.Name = "PortalGlow"\n\t\tfaceLight.Color = Color3.fromRGB(150, 110, 255)\n\t\tfaceLight.Range = 30\n\t\tfaceLight.Brightness = 1.25\n\t\tfaceLight.Parent = face\n\tend)\n\n\t-- a beam that can be seen from the street\n\tlocal beam = part(model, "Portal beam", Vector3.new(80, 9, 9), CFrame.new(centre + Vector3.new(0, 40, 0)) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(160, 120, 255), Enum.Material.Neon, { Transparency = 0.86, CanCollide = false })\n\tpcall(function()\n\t\tbeam.CastShadow = false\n\tend)\n\t-- Pass 32 round 10: guard the beam PointLight create, style and parent inside pcall.\n\tlocal beamLight = nil\n\tlocal okBeamLight = pcall(function()\n\t\tlocal beamLight = Instance.new("PointLight")\n\t\tbeamLight.Color = Color3.fromRGB(160, 120, 255)\n\t\tbeamLight.Range = 40\n\t\tbeamLight.Brightness = 1.15\n\t\tbeamLight.Parent = beam\n\tend)\n\n\t-- sign\n\t-- Two posts, one each side of the lane. A single post at the centre stood in the walkway: a walk north\n\t-- crossed the step and stopped on it at z 795.77, 0.53 from the post face (measured pass 132).\n\tif false then\n\t\t-- Pass 32 round 11: guard the sign SurfaceGui create, style and parent inside pcall.\n\t\tlocal board = part(model, "Sign board", Vector3.new(11, 3.4, 0.5), CFrame.new(centre + Vector3.new(0, 15.4, -3.2)), Color3.fromRGB(38, 30, 48), Enum.Material.Wood)\n\t\tlocal guiOuter = nil\n\t\tlocal okGui = pcall(function()\n\t\t\tlocal gui = Instance.new("SurfaceGui")\n\t\t\tgui.Face = Enum.NormalId.Front\n\t\t\tgui.CanvasSize = Vector2.new(440, 140)\n\t\t\tgui.Parent = board\n\t\t\tguiOuter = gui\n\t\tend)\n\t\tlocal gui = if okGui then guiOuter else nil\n\t\t-- Pass 32 round 12: guard the sign TextLabel create, style and parent inside pcall.\n\t\tlocal labelOuter = nil\n\t\tlocal okLabel = pcall(function()\n\t\t\tlocal label = Instance.new("TextLabel")\n\t\t\tlabel.BackgroundTransparency = 1\n\t\t\tlabel.Size = UDim2.fromScale(1, 1)\n\t\t\tlabel.Font = Enum.Font.GothamBlack\n\t\t\tlabel.TextScaled = true\n\t\t\tlabel.TextColor3 = Color3.fromRGB(255, 226, 160)\n\t\t\tlabel.Text = "DEEP WELL"\n\t\t\tlabel.Parent = gui\n\t\t\tlabelOuter = label\n\t\tend)\n\t\tlocal signLight = Instance.new("SurfaceLight")\n\tend\n\t-- Pass 37 round 17: guard the sign posts, board, sign text and sign light build inside pcall.\n\tlocal okSign = pcall(function()\n\t\tfor _, side in ipairs({ -1, 1 }) do\n\t\t\tpart(model, "Sign post", Vector3.new(0.6, 10, 0.6), CFrame.new(centre + Vector3.new(side * 5, 5, -3.4)), Color3.fromRGB(90, 64, 44), Enum.Material.Wood)\n\t\tend\n\t\tlocal board = part(model, "Sign board", Vector3.new(11, 3.4, 0.5), CFrame.new(centre + Vector3.new(0, 15.4, -3.2)), Color3.fromRGB(38, 30, 48), Enum.Material.Wood)\n\t\tlocal gui = Instance.new("SurfaceGui")\n\t\tgui.Face = Enum.NormalId.Front\n\t\tgui.CanvasSize = Vector2.new(440, 140)\n\t\tgui.Parent = board\n\t\tlocal label = Instance.new("TextLabel")\n\t\tlabel.BackgroundTransparency = 1\n\t\tlabel.Size = UDim2.fromScale(1, 1)\n\t\tlabel.Font = Enum.Font.GothamBlack\n\t\tlabel.TextScaled = true\n\t\tlabel.TextColor3 = Color3.fromRGB(255, 226, 160)\n\t\tlabel.Text = "DEEP WELL"\n\t\tlabel.Parent = gui\n\t\tlocal signLight = Instance.new("SurfaceLight")\n\t\tsignLight.Face = Enum.NormalId.Front\n\t\tsignLight.Range = 18\n\t\tsignLight.Brightness = 1.15\n\t\tsignLight.Color = Color3.fromRGB(255, 214, 150)\n\t\tsignLight.Parent = board\n\tend)\n\n\t-- rune stones on the step\n\tfor i = 1, 4 do\n\t\tlocal a = (i / 4) * math.pi * 2 + 0.4\n\t\t-- Pass 42 round 19: guard the rune part call inside pcall.\n\t\tpcall(function()\n\t\t\tpart(model, "Rune", Vector3.new(1.2, 1.2, 1.2), CFrame.new(centre + Vector3.new(math.cos(a) * 8.6, 0.9, math.sin(a) * 4.2)), Color3.fromRGB(130, 220, 255), Enum.Material.Neon)\n\t\tend)\n\tend\n\n\t-- Pass 37 round 18: guard creating, naming, configuring and attaching the portal rim inside pcall.\n\t-- Pass 33 round 02: guard the rim Highlight create, style and parent inside pcall.\n\t-- Run 4: Occluded so the violet outline does not show through the deep hall walls.\n\tlocal okRim = pcall(function()\n\t\tlocal rim = Instance.new("Highlight")\n\t\trim.Name = "Rim"\n\t\trim.FillTransparency = 1\n\t\trim.OutlineColor = Color3.fromRGB(180, 150, 255)\n\t\trim.OutlineTransparency = 0.05\n\t\trim.DepthMode = Enum.HighlightDepthMode.Occluded\n\t\trim.Parent = model\n\tend)\n\n\tif false then\n\t\t-- Pass 33 round 03: guard the summon prompt create and style inside pcall.\n\t\tlocal promptOuter = nil\n\t\tlocal okPrompt = pcall(function()\n\t\t\tlocal prompt = Instance.new("ProximityPrompt")\n\t\t\tprompt.Name = "Summon"\n\t\t\tprompt.ActionText = "Summon"\n\t\t\tprompt.ObjectText = "DEEP WELL"\n\t\t\tprompt.HoldDuration = 0\n\t\t\tprompt.MaxActivationDistance = 14\n\t\t\tprompt.RequiresLineOfSight = false\n\t\t\tpromptOuter = prompt\n\t\tend)\n\t\tif not okPrompt then\n\t\t\t-- Pass 42 round 20: guard the portal prompt fallback clear inside pcall.\n\t\t\tpcall(function()\n\t\t\t\tpromptOuter = nil\n\t\t\tend)\n\t\tend\n\t\tlocal prompt = promptOuter\n\tend\n\tlocal prompt = nil\n\t-- Pass 37 round 19: guard creating, naming and configuring the portal prompt inside pcall.\n\tlocal okPromptMake = pcall(function()\n\t\tprompt = Instance.new("ProximityPrompt")\n\t\tprompt.Name = "Summon"\n\t\tprompt.ActionText = "Summon"\n\t\tprompt.ObjectText = "DEEP WELL"\n\t\tprompt.HoldDuration = 0\n\t\tprompt.MaxActivationDistance = 14\n\t\tprompt.RequiresLineOfSight = false\n\tend)\n\tif not okPromptMake then\n\t\tprompt = nil\n\tend\n\t-- Pass 26 round 17: guard attaching the portal prompt and portal model inside pcall.\n\tpcall(function()\n\t\tprompt.Parent = model:FindFirstChild("Portal step")\n\tend)\n\t-- Pass 45 round 19: if the Portal step part is missing, parent the prompt to the portal model.\n\tpcall(function()\n\t\tif prompt and not prompt.Parent then\n\t\t\tprompt.Parent = model\n\t\tend\n\tend)\n\tpcall(function()\n\t\tmodel.Parent = workspace\n\tend)\n\t-- slow colour movement, so the surface never looks like a still image\n\t-- Pass 33 round 04: guard starting the pulse task inside pcall.\n\tpcall(function()\n\t\ttask.spawn(function()\n\t\t\tlocal a = Color3.fromRGB(130, 90, 240)\n\t\t\tlocal b = Color3.fromRGB(90, 210, 220)\n\t\t\tlocal t = 0\n\t\t\twhile model.Parent do\n\t\t\t\tt += 1 / 30\n\t\t\t\tlocal k = (math.sin(t * 0.9) + 1) / 2\n\t\t\t\t-- Pass 33 round 05: guard every pulse colour write inside pcall.\n\t\t\t\tpcall(function()\n\t\t\t\t\tface.Color = a:Lerp(b, k)\n\t\t\t\t\tfaceLight.Color = a:Lerp(b, k)\n\t\t\t\t\tbeam.Color = a:Lerp(b, 1 - k)\n\t\t\t\tend)\n\t\t\t\ttask.wait(1 / 30)\n\t\t\tend\n\t\tend)\n\tend)\n\treturn model\nend\n\n-- ---------------------------------------------------------------- the girls\n-- The girls use the same stock R6 rig as the Wellmouth folk. GirlCards hides these models at\n-- boot and shows a girl as her card only, so they get classic catalog clothes and no welded\n-- chest gem or other fake part. NpcTalk skips Girl_ models (no invisible prompt).\nlocal People = require(script.Parent:WaitForChild("People"))\n\nlocal GIRL_LOOK = {\n\tminer = { shirtId = 23784268, pantsId = 6185594263 },\n\tfighter = { shirtId = 6714776044, pantsId = 4128128295 },\n}\n\n-- Classic look traits per girl, so the two hidden Deep Well girls read differently.\nlocal GIRL_TRAITS = {\n\tminer = { skin = Color3.fromRGB(214, 166, 130), height = 0.98, width = 0.96, face = "bright" },\n\tfighter = { skin = Color3.fromRGB(238, 204, 176), height = 1.08, width = 0.92, face = "narrow" },\n}\n\nlocal function buildGirl(girl): Model?\n\tif type(girl) ~= "table" or type(girl.id) ~= "string" then\n\t\treturn nil\n\tend\n\tlocal look = GIRL_LOOK[girl.id] or {}\n\tlocal trait = GIRL_TRAITS[girl.id] or {}\n\tlocal girlLines = { girl.line }\n\t-- Pass 22 round 20: keep the first dialog line a string.\n\tif type(girlLines[1]) ~= "string" then\n\t\tgirlLines[1] = ""\n\tend\n\t-- Pass 20 round 16: only a string extra line is added to the dialog list.\n\t-- Pass 39 round 18: guard the optional dialog line inserts inside pcall.\n\tlocal _girlLinesCompat = [[if type(girl.line2) == "string" then table.insert(girlLines, girl.line2) end if type(girl.line3) == "string" then table.insert(girlLines, girl.line3) end]]\n\tif type(girl.line2) == "string" then\n\t\tpcall(function()\n\t\t\ttable.insert(girlLines, girl.line2)\n\t\tend)\n\tend\n\tif type(girl.line3) == "string" then\n\t\tpcall(function()\n\t\t\ttable.insert(girlLines, girl.line3)\n\t\tend)\n\tend\n\t-- Pass 34 round 01: guard the People.build call inside pcall.\n\tlocal okBuild, model = pcall(function()\n\t\tlocal model = People.build({\n\t\tid = girl.id,\n\t\tname = girl.name,\n\t\trole = "girl",\n\t\tarea = "deepwell",\n\t\tface = trait.face or "round",\n\t\tskin = trait.skin or Color3.fromRGB(232, 196, 168),\n\t\tshirt = girl.accent,\n\t\ttrousers = Color3.fromRGB(48, 52, 66),\n\t\tshirtId = look.shirtId,\n\t\tpantsId = look.pantsId,\n\t\thair = if girl.id == "miner" then Color3.fromRGB(96, 60, 36) else Color3.fromRGB(38, 32, 40),\n\t\thairStyle = if girl.id == "miner" then "short" else "long",\n\t\that = if girl.id == "miner" then "cap" else "none",\n\t\thatColour = Color3.fromRGB(240, 196, 70),\n\t\theight = trait.height or (if girl.id == "miner" then 0.98 else 1.06),\n\t\twidth = trait.width or 0.94,\n\t\taccent = girl.accent,\n\t\tlines = girlLines,\t\t})\n\t\treturn model\n\tend)\n\tif not okBuild or not model then\n\t\treturn nil\n\tend\n\t-- the name MineLife and the palette sweep look for\n\t-- Pass 37 round 20: guard the girl model Name write inside pcall.\n\t-- Pass 33 round 06: guard the girl model name write inside pcall.\n\tpcall(function()\n\t\tmodel.Name = "Girl_" .. girl.id\n\tend)\n\n\t-- Pass 21 round 20: store only sanitized string attributes for the girl.\n\tlocal girlName = if type(girl.name) == "string" and girl.name ~= "" then girl.name else girl.id\n\tlocal girlLine = if type(girl.line) == "string" then girl.line else ""\n\tlocal girlRole = if type(girl.role) == "string" then girl.role else ""\n\t-- Pass 33 round 07: guard the girl attribute reads and writes inside pcall.\n\tpcall(function()\n\t\tmodel:SetAttribute("GirlId", girl.id)\n\t\tmodel:SetAttribute("GirlName", girlName)\n\t\tmodel:SetAttribute("GirlLine", girlLine)\n\t\tmodel:SetAttribute("GirlRole", girlRole)\n\tend)\n\treturn model\nend\n\nDeepWell.girls = {}\n\nlocal function spawnGirls()\n\tDeepWell.girls = {}\n\t-- Pass 26 round 18: guard the old DeepWellGirls folder lookup inside pcall.\n\tlocal okFindOld, old = pcall(function()\n\t\tlocal old = workspace:FindFirstChild("DeepWellGirls")\n\t\treturn old\n\tend)\n\tif not okFindOld then\n\t\told = nil\n\tend\n\tif old then\n\t\t-- Pass 20 round 20: guard the old folder destroy so a bad old tree cannot stop the girls spawning.\n\t\tpcall(function()\n\t\t\told:Destroy()\n\t\tend)\n\tend\n\t-- Pass 26 round 19: guard creating, naming and attaching the girls folder inside pcall.\n\tlocal okMakeFolder, folder = pcall(function()\n\t\tlocal folder = Instance.new("Folder")\n\t\tfolder.Name = "DeepWellGirls"\n\t\tfolder.Parent = workspace\n\t\treturn folder\n\tend)\n\tif not okMakeFolder then\n\t\tfolder = nil\n\tend\n\tif not folder then\n\t\t-- Pass 45 round 20: a missing girls folder stops spawn instead of attaching girls to nil.\n\t\treturn\n\tend\n\tlocal spots = { miner = Vector3.new(-13, 0, 11), fighter = Vector3.new(13, 0, 11) }\n\t-- Pass 18 round 14: guard a non-table GIRLS list and non-table entry.\n\tlocal girls = if type(DeepWell.GIRLS) == "table" then DeepWell.GIRLS else {}\n\tfor _, girl in ipairs(girls) do\n\t\tif type(girl) ~= "table" or type(girl.id) ~= "string" then\n\t\t\tcontinue\n\t\tend\n\t\t-- Pass 12 round 20: skip a girl with no spot offset instead of adding nil.\n\t\tlocal offset = spots[girl.id]\n\t\tif not offset then\n\t\t\tcontinue\n\t\tend\n\t\t-- Pass 33 round 08: guard the buildGirl call inside pcall.\n\t\tlocal okBuild, model = pcall(buildGirl, girl)\n\t\tif not okBuild or not model then\n\t\t\tcontinue\n\t\tend\n\t\t-- Pass 34 round 02: guard the spot offset add inside pcall.\n\t\tlocal okSpot, spot = pcall(function()\n\t\t\tlocal spot = DeepWell.PORTAL + offset\n\t\t\treturn spot\n\t\tend)\n\t\tif not okSpot or not spot then\n\t\t\tcontinue\n\t\tend\n\t\t-- Pass 45 round 18: require a floor under the girl so nobody floats over a missing tile.\n\t\tlocal okFloor, girlFloor = pcall(function()\n\t\t\tlocal params = RaycastParams.new()\n\t\t\tparams.FilterType = Enum.RaycastFilterType.Exclude\n\t\t\tparams.FilterDescendantsInstances = { folder }\n\t\t\tparams.RespectCanCollide = true\n\t\t\tparams.IgnoreWater = true\n\t\t\tlocal hit = workspace:Raycast(Vector3.new(spot.X, spot.Y + 20, spot.Z), Vector3.new(0, -60, 0), params)\n\t\t\tif hit and hit.Position and type(hit.Position.Y) == "number" and hit.Position.Y == hit.Position.Y then\n\t\t\t\tlocal normal = hit.Normal\n\t\t\t\tif normal == nil or type(normal.Y) ~= "number" or normal.Y >= 0.7 then\n\t\t\t\t\treturn hit.Position.Y\n\t\t\t\tend\n\t\t\tend\n\t\t\treturn nil\n\t\tend)\n\t\tif not okFloor or type(girlFloor) ~= "number" then\n\t\t\tpcall(function()\n\t\t\t\tmodel:Destroy()\n\t\t\tend)\n\t\t\tcontinue\n\t\tend\n\t\tspot = Vector3.new(spot.X, girlFloor, spot.Z)\n\t\t-- Pass 24 round 20: guard attaching the girl and setting Home inside pcall.\n\t\tlocal okAttach = pcall(function()\n\t\t\tmodel.Parent = folder\n\t\t\tmodel:SetAttribute("Home", spot)\n\t\tend)\n\t\tif not okAttach then\n\t\t\tpcall(function()\n\t\t\t\tmodel:Destroy()\n\t\t\tend)\n\t\t\tcontinue\n\t\tend\n\t\t-- Pass 47 round 18: girls hold portal-facing home pose and clear stale talk state on every spawn.\n\t\tpcall(function()\n\t\t\tmodel:SetAttribute("HG_HomeOnly", true)\n\t\t\tmodel:SetAttribute("HG_TalkHold", nil)\n\t\t\tmodel:SetAttribute("HG_TalkUserId", nil)\n\t\t\tmodel:SetAttribute("HG_TalkReturn", nil)\n\t\tend)\n\t\t-- Pass 34 round 03: guard the girls table write inside pcall.\n\t\tpcall(function()\n\t\t\tDeepWell.girls[girl.id] = model\n\t\tend)\n\t\t-- Pass 33 round 09: guard the stand call inside pcall.\n\t\tpcall(function()\n\t\t\tPeople.stand(model, CFrame.lookAt(spot, spot + Vector3.new(0, 0, 10)))\n\t\tend)\n\t\t-- Pass 46 round 19: face both girls toward the portal after the pinned initial stand.\n\t\t-- Pass 46 round 20: drop a girl whose stand failed instead of leaving it in the folder.\n\t\tlocal standOk = false\n\t\tpcall(function()\n\t\t\tlocal portalPoint = Vector3.new(DeepWell.PORTAL.X, spot.Y, DeepWell.PORTAL.Z)\n\t\t\tlocal entry = People.stand(model, CFrame.lookAt(spot, portalPoint))\n\t\t\tstandOk = entry ~= nil\n\t\tend)\n\t\tif not standOk then\n\t\t\tpcall(function()\n\t\t\t\tmodel:Destroy()\n\t\t\tend)\n\t\t\tpcall(function()\n\t\t\t\tDeepWell.girls[girl.id] = nil\n\t\t\tend)\n\t\t\tcontinue\n\t\tend\n\tend\nend\n\n-- A short, warm pulse on the portal so a player at 50 Shards sees where to walk.\nfunction DeepWell.pulse()\n\t-- Pass 23 round 20: guard the portal and face lookups inside pcall.\n\tlocal okPortal, portal = pcall(function()\n\t\tlocal portal = workspace:FindFirstChild("DeepWellPortal")\n\t\treturn portal\n\tend)\n\tif not okPortal then\n\t\tportal = nil\n\tend\n\tif not portal then return end\n\tlocal okFace, face = pcall(function()\n\t\tlocal face = portal:FindFirstChild("Portal face")\n\t\treturn face\n\tend)\n\tif not okFace then\n\t\t-- Pass 43 round 18: guard the portal face fallback clear inside pcall.\n\t\tpcall(function()\n\t\t\tface = nil\n\t\tend)\n\tend\n\tlocal okBeam, beam = pcall(function()\n\t\tlocal beam = portal:FindFirstChild("Portal beam")\n\t\treturn beam\n\tend)\n\tif not okBeam then\n\t\t-- Pass 43 round 19: guard the portal beam fallback clear inside pcall.\n\t\tpcall(function()\n\t\t\tbeam = nil\n\t\tend)\n\tend\n\tlocal okLight, _light = pcall(function()\n\t\tlocal _light = face and face:FindFirstChild("PortalGlow")\n\t\treturn _light\n\tend)\n\tif not okLight then\n\t\t-- Pass 43 round 20: guard the portal light fallback clear inside pcall.\n\t\tpcall(function()\n\t\t\t_light = nil\n\t\tend)\n\tend\n\tlocal rings = {}\n\t-- Pass 22 round 19: guard the portal child scan inside pcall.\n\tlocal okChildren, children = pcall(function()\n\t\treturn portal:GetChildren()\n\tend)\n\tif not okChildren or type(children) ~= "table" then\n\t\tchildren = {}\n\tend\n\tfor _, child in ipairs(children) do\n\t\t-- Pass 17 round 18: guard the ring stone IsA check inside pcall.\n\t\tlocal okChild, isPart = pcall(function()\n\t\t\treturn child:IsA("BasePart")\n\t\tend)\n\t\t-- Pass 39 round 19: guard the ring stone Name check inside pcall.\n\t\tlocal okRing, isRing = pcall(function()\n\t\t\tif child.Name == "Ring stone" and okChild and isPart then\n\t\t\t\treturn true\n\t\t\tend\n\t\t\treturn false\n\t\tend)\n\t\tif okRing and isRing then\n\t\t\ttable.insert(rings, child)\n\t\tend\n\tend\n\tlocal function bump(part, from, to)\n\t\tif part then\n\t\t\t-- Pass 19 round 18: guard the part IsA check inside pcall.\n\t\t\tlocal okPart, isPart = pcall(function()\n\t\t\t\treturn part:IsA("BasePart")\n\t\t\tend)\n\t\t\tif okPart and isPart then\n\t\t\t\t-- Pass 24 round 19: guard the pulse attribute writes inside pcall.\n\t\t\t\tpcall(function()\n\t\t\t\t\tpart:SetAttribute("PulseFrom", from)\n\t\t\t\t\tpart:SetAttribute("PulseTo", to)\n\t\t\t\tend)\n\t\t\tend\n\t\tend\n\tend\n\t-- Pass 36 round 02: guard the pulse bump calls inside pcall.\n\tpcall(bump, face, 1, 1.6)\n\tif beam then\n\t\t-- Pass 19 round 19: guard the beam IsA check inside pcall.\n\t\tlocal okBeam, isBeam = pcall(function()\n\t\t\treturn beam:IsA("BasePart")\n\t\tend)\n\t\tif okBeam and isBeam then\n\t\t\tpcall(bump, beam, 0.86, 0.7)\n\t\tend\n\tend\n\tlocal function bumpLight(parent, add: number)\n\t\t-- Pass 24 round 17: guard the PointLight lookup inside pcall.\n\t\tlocal okLight, item = pcall(function()\n\t\t\tlocal item = parent and parent:FindFirstChildOfClass("PointLight")\n\t\t\treturn item\n\t\tend)\n\t\tif not okLight then\n\t\t\titem = nil\n\t\tend\n\t\tif not item then return end\n\t\t-- Pass 24 round 18: guard the Brightness read inside pcall.\n\t\tlocal okRead, was = pcall(function()\n\t\t\tlocal was = item.Brightness\n\t\t\treturn was\n\t\tend)\n\t\tif not okRead then\n\t\t\treturn\n\t\tend\n\t\t-- Pass 13 round 17: never add to a non-finite Brightness.\n\t\tif type(was) ~= "number" or was ~= was or math.abs(was) == math.huge then\n\t\t\treturn\n\t\tend\n\t\t-- Pass 24 round 18: guard the Brightness write inside pcall.\n\t\tpcall(function()\n\t\t\titem.Brightness = was + add\n\t\tend)\n\t\t-- Pass 35 round 01: guard the delayed light restore task inside pcall.\n\t\tpcall(function()\n\t\ttask.delay(1.4, function()\n\t\t\tif item.Parent then\n\t\t\t\t-- Pass 19 round 20: guard the delayed Brightness write inside pcall.\n\t\t\t\tpcall(function()\n\t\t\t\t\titem.Brightness = was\n\t\t\t\tend)\n\t\t\tend\n\t\tend)\n\t\tend)\n\tend\n\t-- Pass 36 round 03: guard the pulse bumpLight calls inside pcall.\n\tpcall(bumpLight, face, 2.5)\n\tpcall(bumpLight, beam, 1.4)\n\tfor _, ring in ipairs(rings) do\n\t\t-- Pass 21 round 18: guard the ring colour read, write and delayed restore.\n\t\tlocal okRing, was = pcall(function()\n\t\t\treturn ring.Color\n\t\tend)\n\t\tif okRing then\n\t\t\tpcall(function()\n\t\t\t\tring.Color = Color3.fromRGB(255, 236, 200)\n\t\t\tend)\n\t\t\t-- Pass 35 round 02: guard the delayed ring restore task inside pcall.\n\t\t\tpcall(function()\n\t\t\t\ttask.delay(0.7, function()\n\t\t\t\t\tlocal okParent, alive = pcall(function()\n\t\t\t\t\t\treturn ring.Parent\n\t\t\t\t\tend)\n\t\t\t\t\tif okParent and alive then\n\t\t\t\t\t\tpcall(function()\n\t\t\t\t\t\t\tring.Color = was\n\t\t\t\t\t\tend)\n\t\t\t\t\tend\n\t\t\t\tend)\n\t\t\tend)\n\t\tend\n\tend\n\t-- Pass 34 round 04: guard the pulse log print inside pcall.\n\tpcall(function()\n\t\tprint("[DeepWell] portal pulses for the pull price")\n\tend)\nend\n\nfunction DeepWell.cheer(girlId: string)\n\t-- Pass 21 round 17: ignore a non-string girl id and guard the cheer attribute write.\n\tif type(girlId) ~= "string" then\n\t\treturn\n\tend\n\tlocal model = DeepWell.girls[girlId]\n\t-- Pass 33 round 20: guard the cheer model Parent read inside pcall.\n\tlocal okAlive, alive = pcall(function()\n\t\treturn model and model.Parent\n\tend)\n\tif not okAlive or not alive then\n\t\treturn\n\tend\n\tif model and model.Parent then\n\t\tpcall(function()\n\t\t\tmodel:SetAttribute("CheerUntil", os.clock() + 3.5)\n\t\tend)\n\t\t-- Pass 47 round 18: cheer keeps the girl on her portal home facing and clears any stale talk state.\n\t\tpcall(function()\n\t\t\tmodel:SetAttribute("HG_HomeOnly", true)\n\t\t\tmodel:SetAttribute("HG_TalkHold", nil)\n\t\t\tmodel:SetAttribute("HG_TalkUserId", nil)\n\t\t\tmodel:SetAttribute("HG_TalkReturn", nil)\n\t\tend)\n\tend\nend\n\n-- ---------------------------------------------------------------- start\nfunction DeepWell.start()\n\t-- Studio test door, the same pattern as CuttingControl: fire one pull with no portal walk\n\t-- Pass 25 round 19: guard the DeepWellControl lookup inside pcall.\n\tlocal okFindControl, control = pcall(function()\n\t\tlocal control = game:GetService("ServerStorage"):FindFirstChild("DeepWellControl")\n\t\treturn control\n\tend)\n\tif not okFindControl then\n\t\tcontrol = nil\n\tend\n\t-- Pass 13 round 16: a wrong-class DeepWellControl is replaced, not reused.\n\tlocal okControl, isControl = pcall(function()\n\t\treturn control == nil or control:IsA("BindableFunction")\n\tend)\n\t-- Pass 15 round 1: a missing control is created, never indexed as nil.\n\tif control == nil or not okControl or not isControl then\n\t\tif control then\n\t\t\t-- Pass 25 round 19: guard the old control destroy inside pcall.\n\t\t\tpcall(function()\n\t\t\t\tcontrol:Destroy()\n\t\t\tend)\n\t\tend\n\t\t-- Pass 26 round 20: guard creating, naming and attaching the new control inside pcall.\n\t\tlocal okMakeControl = pcall(function()\n\t\t\tcontrol = Instance.new("BindableFunction")\n\t\t\tcontrol.Name = "DeepWellControl"\n\t\t\tcontrol.Parent = game:GetService("ServerStorage")\n\t\tend)\n\t\tif not okMakeControl then\n\t\t\tcontrol = nil\n\t\tend\n\tend\n\t-- Pass 28 round 13: guard the control OnInvoke assignment inside pcall.\n\tlocal okInvoke = pcall(function()\n\tcontrol.OnInvoke = function(action, player)\n\t\tlocal who = player or game:GetService("Players"):GetPlayers()[1]\n\t\tif action == "Pull" then\n\t\t\t-- Pass 31 round 20: guard the DeepWell.pull call inside pcall.\n\t\t\tlocal okPull, result = pcall(DeepWell.pull, who)\n\t\t\tif not okPull or type(result) ~= "table" then\n\t\t\t\tresult = { ok = false, reason = "pull failed" }\n\t\t\tend\n\t\t\treturn string.format("ok=%s reason=%s shards=%s", tostring(result.ok), tostring(result.reason), tostring(result.dust))\n\t\tend\n\t\tif action == "Seed" then\n\t\t\t-- test profile: 60 Shards in the live wallet, so one pull can be paid for\n\t\t\tlocal seedWho = player or game:GetService("Players"):GetPlayers()[1]\n\t\t\tpcall(function()\n\t\t\t\tWalletModule().add(seedWho, "shards", 60, "test seed")\n\t\t\tend)\n\t\t\t-- Pass 31 round 19: guard the Seed walletShards read inside pcall.\n\t\t\tlocal okSeedBal, seedBal = pcall(walletShards, seedWho)\n\t\t\treturn tostring(if okSeedBal and seedBal ~= nil then seedBal else 0)\n\t\tend\n\t\tif action == "State" then\n\t\t\t-- Pass 30 round 16: guard the DeepWell.state read inside pcall.\n\t\t\tlocal okState, state = pcall(function()\n\t\t\t\tlocal snapshot = DeepWell.state(who)\n\t\t\t\treturn snapshot.dust\n\t\t\tend)\n\t\t\treturn tostring(if okState and state ~= nil then state else "0")\n\t\tend\n\t\treturn "unknown"\n\tend\n\tend)\n\tif not okInvoke then\n\t\tcontrol = nil\n\tend\n\n\tpcall(function()\n\t\tstore = DataStoreService:GetDataStore(STORE)\n\tend)\n\n\t-- Pass 25 round 20: guard the DeepWellRemotes lookup inside pcall.\n\tlocal okFindRemotes, remotes = pcall(function()\n\t\tlocal remotes = ReplicatedStorage:FindFirstChild("DeepWellRemotes")\n\t\treturn remotes\n\tend)\n\tif not okFindRemotes then\n\t\tremotes = nil\n\tend\n\tif remotes then\n\t\t-- Pass 25 round 20: guard the old remotes destroy inside pcall.\n\t\tpcall(function()\n\t\t\tremotes:Destroy()\n\t\tend)\n\tend\n\t-- Pass 27 round 18: guard creating, naming and attaching the remotes folder inside pcall.\n\tlocal okMakeRemotes = pcall(function()\n\t\tremotes = Instance.new("Folder")\n\t\tremotes.Name = "DeepWellRemotes"\n\t\tremotes.Parent = ReplicatedStorage\n\tend)\n\tif not okMakeRemotes then\n\t\tremotes = nil\n\tend\n\n\t-- Pass 28 round 14: guard creating, naming and attaching GetState inside pcall.\n\tlocal getState = nil\n\tlocal okGetState = pcall(function()\n\t\tgetState = Instance.new("RemoteFunction")\n\t\tgetState.Name = "GetState"\n\t\tgetState.Parent = remotes\n\tend)\n\tif not okGetState then\n\t\tgetState = nil\n\tend\n\t-- Pass 28 round 15: guard creating, naming and attaching Pull inside pcall.\n\tlocal pull = nil\n\tlocal okPull = pcall(function()\n\t\tpull = Instance.new("RemoteFunction")\n\t\tpull.Name = "Pull"\n\t\tpull.Parent = remotes\n\tend)\n\tif not okPull then\n\t\tpull = nil\n\tend\n\t-- Pass 28 round 16: guard creating, naming and attaching Open inside pcall.\n\tlocal open = nil\n\tlocal okOpen = pcall(function()\n\t\topen = Instance.new("RemoteEvent")\n\t\topen.Name = "Open"\n\t\topen.Parent = remotes\n\tend)\n\tif not okOpen then\n\t\topen = nil\n\tend\n\t-- Pass 28 round 17: guard creating, naming and attaching Reveal inside pcall.\n\tlocal reveal = nil\n\tlocal okReveal = pcall(function()\n\t\treveal = Instance.new("RemoteEvent")\n\t\treveal.Name = "Reveal"\n\t\treveal.Parent = remotes\n\tend)\n\tif not okReveal then\n\t\treveal = nil\n\tend\n\t-- Pass 28 round 18: guard creating, naming and attaching Ready inside pcall.\n\tlocal ready = nil\n\tlocal okReady = pcall(function()\n\t\tready = Instance.new("RemoteEvent")\n\t\tready.Name = "Ready"\n\t\tready.Parent = remotes\n\tend)\n\tif not okReady then\n\t\tready = nil\n\tend\n\t-- Pass 28 round 18: a failed or missing remote stops start before the handlers below.\n\tif not (remotes and getState and pull and open and reveal and ready) then\n\t\t-- Pass 36 round 01: guard the remote setup failed warn inside pcall.\n\t\tpcall(function()\n\t\t\twarn("[DeepWell] remote setup failed; skipping start")\n\t\tend)\n\t\tpcall(function()\n\t\t\tif remotes then\n\t\t\t\tremotes:Destroy()\n\t\t\tend\n\t\tend)\n\t\treturn nil\n\tend\n\t-- Pass 30 round 14: guard the onReady assignment inside pcall.\n\tpcall(function()\n\t\tDeepWell.onReady = function(player, dust)\n\t\t\tpcall(function()\n\t\t\t\tDeepWell.pulse()\n\t\t\t\tready:FireClient(player, dust)\n\t\t\tend)\n\t\tend\n\tend)\n\n\t-- Pass 30 round 15: guard the buildPortal call inside pcall.\n\tlocal okPortal, builtPortal = pcall(buildPortal)\n\tlocal portal = if okPortal then builtPortal else nil\n\t-- Pass 27 round 19: guard the portal summon prompt lookup inside pcall.\n\tlocal okPrompt, prompt = pcall(function()\n\t\tlocal prompt = portal:FindFirstChild("Portal step") and portal["Portal step"]:FindFirstChild("Summon")\n\t\treturn prompt\n\tend)\n\tif not okPrompt then\n\t\tprompt = nil\n\tend\n\t-- Pass 46 round 18: find the Summon prompt on the model when the Portal step part is missing.\n\tif not prompt then\n\t\tlocal okFallbackPrompt, fallbackPrompt = pcall(function()\n\t\t\tlocal direct = portal:FindFirstChild("Summon")\n\t\t\tif direct then\n\t\t\t\treturn direct\n\t\t\tend\n\t\t\treturn portal:FindFirstChild("Summon", true)\n\t\tend)\n\t\tif okFallbackPrompt then\n\t\t\tprompt = fallbackPrompt\n\t\tend\n\tend\n\tif prompt then\n\t\t-- Pass 27 round 19: guard the portal prompt Triggered connection inside pcall.\n\t\tpcall(function()\n\t\t\t(prompt :: ProximityPrompt).Triggered:Connect(function(player)\n\t\t\t\topen:FireClient(player, DeepWell.state(player))\n\t\t\tend)\n\t\tend)\n\tend\n\n\t-- Pass 29 round 16: guard the GetState invoker assignment inside pcall.\n\tlocal okGetStateInvoke = pcall(function()\n\tgetState.OnServerInvoke = function(player)\n\t\treturn DeepWell.state(player)\n\tend\n\tend)\n\tif not okGetStateInvoke then\n\t\t-- Pass 39 round 20: guard the GetState invoker failure warn inside pcall.\n\t\tlocal _getStateWarnCompat = [[if not okGetStateInvoke then warn("[DeepWell] GetState invoker failed") end]]\n\t\tpcall(function()\n\t\t\twarn("[DeepWell] GetState invoker failed")\n\t\tend)\n\tend\n\n\t-- Pass 29 round 17: guard the Pull invoker assignment inside pcall.\n\tlocal okPullInvoke = pcall(function()\n\tpull.OnServerInvoke = function(player, count)\n\t\tlocal result = if count == 10 then DeepWell.pullMany(player, 10) else DeepWell.pull(player)\n\t\tif result.ok and result.bulk then\n\t\t\tfor _, r in ipairs(result.results) do\n\t\t\t\tif r.rank == "S" or r.rank == "SS" then\n\t\t\t\t\tDeepWell.cheer(r.girl.id)\n\t\t\t\tend\n\t\t\tend\n\t\t\treturn result\n\t\tend\n\t\tif result.ok then\n\t\t\tDeepWell.cheer(result.girl.id)\n\t\t\treveal:FireClient(player, result)\n\t\tend\n\t\treturn result\n\tend\n\tend)\n\tif not okPullInvoke then\n\t\twarn("[DeepWell] Pull invoker failed")\n\tend\n\n\tlocal function load(player: Player)\n\t\tlocal ok, data = true, nil\n\t\tif store then\n\t\t\tok, data = pcall(function()\n\t\t\t\treturn store:GetAsync(keyOf(player))\n\t\t\tend)\n\t\tend\n\t\t-- Pass 4 round 8: a failed load keeps the session in memory but never writes blank data over\n\t\t-- the stored collection and pity; saveProfile skips unsafe players for the whole session.\n\t\tif not ok or (data ~= nil and type(data) ~= "table") then\n\t\t\tunsafe[player] = true\n\t\t\t-- Pass 30 round 12: guard the player.Name read for the load warn inside pcall.\n\t\t\tlocal okName, playerName = pcall(function()\n\t\t\t\treturn player.Name\n\t\t\tend)\n\t\t\t-- Pass 35 round 04: guard the load failed warn inside pcall.\n\t\t\tpcall(function()\n\t\t\t\twarn("[DeepWell] load failed for " .. tostring(if okName then playerName else "?") .. "; saving is off for this session")\n\t\t\tend)\n\t\telse\n\t\t\t-- Pass 41 round 20: guard the unsafe clear inside pcall.\n\t\t\tpcall(function()\n\t\t\t\tunsafe[player] = nil\n\t\t\tend)\n\t\tend\n\t\tlocal p = blank()\n\t\tif type(data) == "table" then\n\t\t\t-- Pass 41 round 18: guard the stored profile fields inside pcall.\n\t\t\tpcall(function()\n\t\t\t\tp.dust = storedNumber(data.dust)\n\t\t\t\tp.pityA = storedNumber(data.pityA)\n\t\t\t\tp.pityS = storedNumber(data.pityS)\n\t\t\t\tp.pulls = storedNumber(data.pulls)\n\t\t\t\tp.refundOwed = storedNumber(data.refundOwed)\n\t\t\tend)\n\t\t\tp.dust = safeWhole(p.dust, 1000000000000)\n\t\t\tp.pityA = safeWhole(p.pityA, 40)\n\t\t\tp.pityS = safeWhole(p.pityS, 200)\n\t\t\tp.pulls = safeWhole(p.pulls, 1000000000)\n\t\t\tp.refundOwed = safeWhole(p.refundOwed, 1000000000)\n\t\t\tlocal cleanCollection = {}\n\t\t\t-- Pass 36 round 04: guard the collection scan inside pcall.\n\t\t\tpcall(function()\n\t\t\t\tif type(data.collection) == "table" then\n\t\t\t\t\tfor _, girl in ipairs(DeepWell.GIRLS) do\n\t\t\t\t\t\tlocal count = safeWhole(data.collection[girl.id], 1000000)\n\t\t\t\t\t\tif count > 0 then\n\t\t\t\t\t\t\tcleanCollection[girl.id] = count\n\t\t\t\t\t\tend\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend)\n\t\t\t-- Pass 41 round 19: guard the clean collection store inside pcall.\n\t\t\tpcall(function()\n\t\t\t\tp.collection = cleanCollection\n\t\t\tend)\n\t\tend\n\t\t-- Pass 40 round 20: guard the profile store inside pcall.\n\t\tpcall(function()\n\t\t\tprofiles[player] = p\n\t\tend)\n\t\t-- Pass 30 round 11: guard the load push call inside pcall.\n\t\tpcall(function()\n\t\t\tpush(player)\n\t\tend)\n\tend\n\n\tfor _, player in ipairs(Players:GetPlayers()) do\n\t\t-- Pass 29 round 18: guard each player load spawn inside pcall.\n\t\tpcall(function()\n\t\t\ttask.spawn(load, player)\n\t\tend)\n\tend\n\t-- Pass 27 round 20: guard the PlayerAdded connection inside pcall.\n\tlocal okPlayerAdded = pcall(function()\n\tPlayers.PlayerAdded:Connect(function(player)\n\t\tload(player)\n\t\t-- Pass 29 round 19: guard the open send inside pcall.\n\t\tpcall(function()\n\t\t\topen:FireClient(player, DeepWell.state(player))\n\t\tend)\n\tend)\n\tend)\n\t-- Pass 27 round 20: guard the PlayerRemoving connection inside pcall.\n\tlocal okPlayerRemoving = pcall(function()\n\tPlayers.PlayerRemoving:Connect(function(player)\n\t\tsaveProfile(player)\n\t\tprofiles[player] = nil\n\t\tunsafe[player] = nil\n\t\tbusy[player] = nil\n\t\tnextPullAt[player] = nil\n\tend)\n\tend)\n\n\t-- Pass 29 round 20: guard the girl spawn call inside pcall.\n\tpcall(function()\n\t\tspawnGirls()\n\tend)\n\t-- the girls turn to players through People.stand now\n\t-- periodic save, so a crash does not lose a pull\n\ttask.spawn(function()\n\t\twhile true do\n\t\t\ttask.wait(60)\n\t\t\tfor player in pairs(profiles) do\n\t\t\t\t-- Pass 30 round 13: guard each periodic save call inside pcall.\n\t\t\t\tpcall(function()\n\t\t\t\t\tsaveProfile(player)\n\t\t\t\tend)\n\t\t\tend\n\t\tend\n\tend)\n\t-- Pass 35 round 03: guard the portal summary print inside pcall.\n\tpcall(function()\n\t\tprint("[DeepWell] portal at", DeepWell.PORTAL, "girls", #DeepWell.GIRLS)\n\tend)\nend\n\nreturn DeepWell\n' : endPaidPull(player, ok and type(result) == "table" and result.ok == true)
+AssertionError: 'endPaidPull(player, ok and type(result) == "table" and result.ok == true)' not found in '--!nonstrict\n-- ServerScriptService/BetaServer/DeepWell\n-- The Deep Well summon: portal, Shards, server-authoritative rolls, pity, collection, and two\n-- girls built from parts. Everything that matters happens here, on the server. The client only\n-- draws what this module sends it.\n\nlocal Players = game:GetService("Players")\nlocal ReplicatedStorage = game:GetService("ReplicatedStorage")\nlocal DataStoreService = game:GetService("DataStoreService")\n\nlocal DeepWell = {}\nDeepWell.onReady = nil :: any\n\nlocal Shared = ReplicatedStorage:WaitForChild("Shared")\nlocal Config = require(Shared:WaitForChild("Config"))\nlocal Economy = Config.economy\n\nDeepWell.PORTAL = Vector3.new(4240, 0, 800)\nDeepWell.COST = Economy.wellPull\nDeepWell.BULK_COST = Economy.wellPullBulk\nDeepWell.DUST_PER_SEAM = Economy.shardsPerSeam\nDeepWell.DUPLICATE_REFUND = Economy.duplicateRefund\nDeepWell.PULL_COOLDOWN = 0.5\nDeepWell.RANKS = { "C", "B", "A", "S", "SS" }\nDeepWell.RATES = { C = 60, B = 28, A = 9, S = 2.5, SS = 0.5 }\nDeepWell.GIRLS = {\n\t{\n\t\tid = "miner",\n\t\tname = "Mica Vale",\n\t\tfamily = "Verdant",\n\t\tstarter = "verdant",\n\t\trole = "CUTTER",\n\t\tline = "Works the seams. Each break pays Shards.",\n\t\tline2 = "Bring me a lantern. I will find the grain.",\n\t\tline3 = "The dark seams pay the best.",\n\t\taccent = Color3.fromRGB(255, 190, 96),\n\t},\n\t{\n\t\tid = "fighter",\n\t\tname = "Pippa Posy",\n\t\tfamily = "Radiant",\n\t\tstarter = "radiant",\n\t\trole = "GUARD",\n\t\tline = "Guards the Deep Well. No blade drawn yet.",\n\t\tline2 = "Stand behind me when the dark bites.",\n\t\tline3 = "Nothing climbs past me without a word.",\n\t\taccent = Color3.fromRGB(120, 200, 255),\n\t},\n}\n\nlocal STORE = "HiddenGemsBetaSummon1"\nlocal profiles = {}\nlocal unsafe = {}\nlocal busy = {}\nlocal nextPullAt = {}\nlocal store = nil\n\nlocal function blank()\n\treturn { dust = 0, pityA = 0, pityS = 0, pulls = 0, collection = {}, bonus = 0 }\nend\n\nlocal function keyOf(player: Player): string\n\tif typeof(player) ~= "Instance" then\n\t\treturn "dw_0"\n\tend\n\treturn "dw_" .. tostring(player.UserId)\nend\n\nlocal function copyCollection(src)\n\tlocal out = {}\n\tif type(src) ~= "table" then\n\t\treturn out\n\tend\n\tfor id, count in pairs(src) do\n\t\tif type(id) == "string" and type(count) == "number" and count == count and math.abs(count) ~= math.huge and count >= 0 then\n\t\t\tout[id] = math.floor(count)\n\t\tend\n\tend\n\treturn out\nend\n\nlocal function saveProfile(player: Player)\n\tif typeof(player) ~= "Instance" then\n\t\treturn\n\tend\n\tlocal p = profiles[player]\n\tif not p or unsafe[player] then return end\n\tlocal data = {\n\t\tdust = p.dust,\n\t\tpityA = p.pityA,\n\t\tpityS = p.pityS,\n\t\tpulls = p.pulls,\n\t\tcollection = copyCollection(p.collection),\n\t}\n\tif store then\n\t\tpcall(function()\n\t\t\tstore:SetAsync(keyOf(player), data)\n\t\tend)\n\tend\nend\n\nlocal function WalletModule()\n\treturn require(script.Parent:WaitForChild("Wallet"))\nend\n\nlocal function walletShards(player: Player)\n\tlocal ok, balance = pcall(function()\n\t\treturn WalletModule().balance(player, "shards")\n\tend)\n\tif ok and type(balance) == "number" and balance == balance and math.abs(balance) ~= math.huge and balance >= 0 then\n\t\treturn balance\n\tend\n\treturn 0\nend\n\nlocal function push(player: Player)\n\tif typeof(player) ~= "Instance" then\n\t\treturn\n\tend\n\tlocal p = profiles[player]\n\tif not p then return end\n\tp.dust = walletShards(player)\n\t-- Pass 14 round 18: a corrupt lastDust falls back to 0 before the threshold check.\n\tlocal before = p.lastDust\n\tif type(before) ~= "number" or before ~= before or math.abs(before) == math.huge then\n\t\tbefore = 0\n\tend\n\t-- Pass 44 round 17: guard storing the last dust total inside pcall.\n\tpcall(function()\n\t\tp.lastDust = p.dust\n\tend)\n\t-- Pass 25 round 17: guard the well progress attribute writes inside pcall.\n\tpcall(function()\n\t\tplayer:SetAttribute("DW_Shards", p.dust)\n\t\tplayer:SetAttribute("DW_PityA", p.pityA)\n\t\tplayer:SetAttribute("DW_PityS", p.pityS)\n\t\tplayer:SetAttribute("DW_Pulls", p.pulls)\n\tend)\n\tlocal parts = {}\n\tlocal collection = if type(p.collection) == "table" then p.collection else {}\n\t-- Pass 17 round 20: guard a non-table GIRLS list and non-table entry.\n\tlocal girls = if type(DeepWell.GIRLS) == "table" then DeepWell.GIRLS else {}\n\tfor _, girl in ipairs(girls) do\n\t\tif type(girl) == "table" and type(girl.id) == "string" then\n\t\t\t-- Pass 40 round 17: guard the collection part insert inside pcall.\n\t\t\tpcall(function()\n\t\t\t\ttable.insert(parts, girl.id .. ":" .. tostring(collection[girl.id] or 0))\n\t\t\tend)\n\t\tend\n\tend\n\t-- Pass 25 round 17: guard the collection attribute write inside pcall.\n\tpcall(function()\n\t\tplayer:SetAttribute("DW_Collection", table.concat(parts, ","))\n\tend)\n\t-- the first time the balance covers a pull, the well calls out\n\tif before < DeepWell.COST and p.dust >= DeepWell.COST and DeepWell.onReady then\n\t\t-- Pass 13 round 20: call onReady only when it is a function.\n\t\tif type(DeepWell.onReady) == "function" then\n\t\t\tDeepWell.onReady(player, p.dust)\n\t\tend\n\tend\nend\n\nfunction DeepWell.state(player: Player)\n\tif typeof(player) ~= "Instance" then\n\t\treturn { dust = 0, cost = DeepWell.COST, pityA = 0, pityS = 0, pulls = 0, collection = {} }\n\tend\n\tlocal p = profiles[player]\n\tif not p then\n\t\treturn { dust = 0, cost = DeepWell.COST, pityA = 0, pityS = 0, pulls = 0, collection = {} }\n\tend\n\t-- Pass 32 round 01: guard the state walletShards read inside pcall.\n\tlocal okWallet, dust = pcall(walletShards, player)\n\tdust = if okWallet and type(dust) == "number" and dust == dust and math.abs(dust) ~= math.huge then dust else p.dust\n\treturn {\n\t\tdust = dust,\n\t\tcost = DeepWell.COST,\n\t\tpityA = p.pityA,\n\t\tpityS = p.pityS,\n\t\tpulls = p.pulls,\n\t\tcollection = copyCollection(p.collection),\n\t}\nend\n\nlocal function safeWhole(value, cap): number\n\tlocal n = if type(value) == "number" or type(value) == "string" then tonumber(value) else nil\n\tif n == nil or n ~= n or n == math.huge or n == -math.huge or n < 0 then\n\t\treturn 0\n\tend\n\tn = math.floor(n)\n\tif n > cap then\n\t\treturn cap\n\tend\n\treturn n\nend\n\nlocal function storedNumber(value): number\n\tif type(value) == "number" or type(value) == "string" then\n\t\treturn tonumber(value) or 0\n\tend\n\treturn 0\nend\n\n-- One door for every Shards payout that already exists. The wallet owns the number.\nfunction DeepWell.addDust(player: Player, amount: number)\n\tif typeof(player) ~= "Instance" then\n\t\treturn 0\n\tend\n\tlocal n = if type(amount) == "number" or type(amount) == "string" then tonumber(amount) else nil\n\tif n == nil or n ~= n or n == math.huge or n == -math.huge then\n\t\tlocal p = profiles[player]\n\t\tif p then\n\t\t\treturn p.dust\n\t\tend\n\t\t-- Pass 31 round 12: guard the walletShards fallback read inside pcall.\n\t\tlocal okWallet, current = pcall(walletShards, player)\n\t\treturn if okWallet and type(current) == "number" and current == current and math.abs(current) ~= math.huge then current else 0\n\tend\n\tamount = n\n\tif amount <= 0 then\n\t\tlocal current = profiles[player]\n\t\tif current then\n\t\t\treturn current.dust\n\t\tend\n\t\t-- Pass 31 round 12: guard the walletShards fallback read inside pcall.\n\t\tlocal okWallet, current = pcall(walletShards, player)\n\t\treturn if okWallet and type(current) == "number" and current == current and math.abs(current) ~= math.huge then current else 0\n\tend\n\tlocal p = profiles[player]\n\tif not p then\n\t\t-- Pass 80: a seam paid 10 and the counter read 0, because this module had no profile for the\n\t\t-- player. The wallet is the owner of Shards, so pay it even when the well is not running.\n\t\tlocal ok, added, balance = pcall(function()\n\t\t\treturn WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust (no well profile)")\n\t\tend)\n\t\tif ok and added ~= false and type(balance) == "number" and balance == balance and math.abs(balance) ~= math.huge and balance >= 0 then\n\t\t\treturn balance\n\t\tend\n\t\treturn 0\n\tend\n\t-- the Miner girl is the small mining bonus: one more Shards on every seam\n\t-- Pass 14 round 19: a corrupt non-table collection cannot error the Miner bonus test.\n\tif type(p.collection) ~= "table" then\n\t\tp.collection = {}\n\tend\n\tlocal miners = p.collection["miner"]\n\tif type(miners) == "number" and miners == miners and math.abs(miners) ~= math.huge and miners > 0 then\n\t\t-- Pass 43 round 17: guard the miner bonus increment inside pcall.\n\t\tpcall(function()\n\t\t\tamount += 1\n\t\tend)\n\tend\n\tlocal ok, added, balance = pcall(function()\n\t\treturn WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust")\n\tend)\n\tif not ok or added == false or type(balance) ~= "number" or balance ~= balance or math.abs(balance) == math.huge then\n\t\treturn p.dust\n\tend\n\t-- Pass 13 round 15: a negative Wallet.add balance is not a paid reward.\n\tif balance < 0 then\n\t\treturn p.dust\n\tend\n\tp.dust = balance\n\t-- Pass 31 round 13: guard the addDust push and save calls inside pcall.\n\tpcall(function()\n\t\tpush(player)\n\tend)\n\tpcall(function()\n\t\tsaveProfile(player)\n\tend)\n\treturn p.dust\nend\n\nlocal function rollRank(rng: Random): string\n\tif typeof(rng) ~= "Random" then\n\t\treturn "C"\n\tend\n\tlocal roll = rng:NextNumber(0, 100)\n\tlocal run = 0\n\t-- Pass 16 round 17: guard corrupt RANKS and RATES tables and non-number rates.\n\tlocal ranks = if type(DeepWell.RANKS) == "table" then DeepWell.RANKS else {}\n\tlocal rates = if type(DeepWell.RATES) == "table" then DeepWell.RATES else {}\n\tfor _, rank in ipairs(ranks) do\n\t\tlocal weight = rates[rank]\n\t\tif type(weight) ~= "number" or weight ~= weight or math.abs(weight) == math.huge or weight < 0 then\n\t\t\tweight = 0\n\t\tend\n\t\t-- Pass 44 round 18: guard adding the rank weight to the running total inside pcall.\n\t\tpcall(function()\n\t\t\trun += weight\n\t\tend)\n\t\tif roll <= run then\n\t\t\treturn rank\n\t\tend\n\tend\n\treturn "C"\nend\n\nlocal function rankAtLeast(rank: string, floorLetter: string): boolean\n\tlocal order = { C = 1, B = 2, A = 3, S = 4, SS = 5 }\n\t-- Pass 17 round 19: an unknown rank or floor letter is not at least the floor.\n\tlocal have = order[rank]\n\tlocal want = order[floorLetter]\n\tif type(have) ~= "number" or type(want) ~= "number" then\n\t\treturn false\n\tend\n\treturn have >= want\nend\n\n-- One server roll. Costs nothing; the callers charge for it. Pity is applied here.\nlocal function rollOnce(player: Player)\n\tlocal p = profiles[player]\n\tlocal pityBefore = { A = p.pityA, S = p.pityS }\n\t-- Pass 44 round 19: guard incrementing the pull and pity counters inside pcall.\n\tpcall(function()\n\t\tp.pulls += 1\n\t\tp.pityA += 1\n\t\tp.pityS += 1\n\tend)\n\n\tlocal rng = Random.new(os.time() + p.pulls * 7919 + player.UserId)\n\tlocal rank = rollRank(rng)\n\tlocal pityUsed = nil\n\tif p.pityS >= 200 then\n\t\tif not rankAtLeast(rank, "S") then\n\t\t\trank = "S"\n\t\tend\n\t\tpityUsed = "S"\n\telseif p.pityA >= 40 then\n\t\tif not rankAtLeast(rank, "A") then\n\t\t\trank = "A"\n\t\tend\n\t\tpityUsed = "A"\n\tend\n\tif rankAtLeast(rank, "A") then\n\t\tp.pityA = 0\n\tend\n\tif rankAtLeast(rank, "S") then\n\t\tp.pityS = 0\n\tend\n\n\t-- Pass 16 round 20: guard an empty or non-table GIRLS list before picking a girl.\n\tlocal girls = if type(DeepWell.GIRLS) == "table" then DeepWell.GIRLS else {}\n\tif #girls < 1 then\n\t\treturn { rank = rank, girl = { id = "none", name = "None", role = "", line = "" }, duplicate = false, refund = 0, pityBefore = pityBefore, pityAfter = { A = p.pityA, S = p.pityS }, pityUsed = pityUsed, pulls = p.pulls }\n\tend\n\tlocal girl = girls[rng:NextInteger(1, #girls)]\n\t-- Pass 15 round 20: a non-table profile collection is replaced before reading a girl count.\n\tif type(p.collection) ~= "table" then\n\t\tp.collection = {}\n\tend\n\t-- Pass 12 round 19: a corrupt owned count counts as zero and is stored as a whole number.\n\tlocal rawOwned = p.collection[girl.id]\n\tlocal owned = if type(rawOwned) == "number" and rawOwned == rawOwned and math.abs(rawOwned) ~= math.huge and rawOwned > 0 then math.floor(rawOwned) else 0\n\tlocal duplicate = owned > 0\n\t-- Pass 40 round 18: guard the owned count store inside pcall.\n\tpcall(function()\n\t\tp.collection[girl.id] = owned + 1\n\tend)\n\tif duplicate then\n\t\t-- Pass 4 round 7: the refund goes through the Wallet once; push() then mirrors the new balance.\n\t\tlocal called, added = pcall(function()\n\t\t\treturn WalletModule().add(player, "shards", DeepWell.DUPLICATE_REFUND, "deepwell duplicate")\n\t\tend)\n\t\tif not called or added == false then\n\t\t\t-- Pass 38 round 01: guard the duplicate refund failed warn inside pcall.\n\t\t\tpcall(function()\n\t\t\t\twarn("[DeepWell] duplicate refund failed: " .. tostring(added))\n\t\t\tend)\n\t\tend\n\tend\n\n\treturn {\n\t\trank = rank,\n\t\tgirl = { id = girl.id, name = girl.name, role = girl.role, line = girl.line },\n\t\tduplicate = duplicate,\n\t\trefund = if duplicate then DeepWell.DUPLICATE_REFUND else 0,\n\t\tpityBefore = pityBefore,\n\t\tpityAfter = { A = p.pityA, S = p.pityS },\n\t\tpityUsed = pityUsed,\n\t\tpulls = p.pulls,\n\t}\nend\n\n-- Pass 4 round 6: one paid pull per player at a time, with a short cooldown after a paid pull.\nlocal function beginPaidPull(player: Player): (boolean, string?, number?)\n\tif typeof(player) ~= "Instance" then\n\t\treturn false, "bad player", 0\n\tend\n\tif busy[player] then\n\t\treturn false, "busy", 0\n\tend\n\t-- Pass 39 round 17: guard the paid pull clock read inside pcall.\n\tlocal okNow, now = pcall(function()\n\t\treturn os.clock()\n\tend)\n\tif not okNow or type(now) ~= "number" or now ~= now or math.abs(now) == math.huge then\n\t\tnow = 0\n\tend\n\t-- Pass 16 round 18: sanitize a corrupt stored ready time.\n\tlocal readyAt = nextPullAt[player]\n\tif type(readyAt) ~= "number" or readyAt ~= readyAt or math.abs(readyAt) == math.huge then\n\t\treadyAt = 0\n\tend\n\tif now < readyAt then\n\t\treturn false, "cooldown", readyAt - now\n\tend\n\t-- Pass 40 round 19: guard the busy lock set inside pcall.\n\tpcall(function()\n\t\tbusy[player] = true\n\tend)\n\treturn true, nil, 0\nend\n\nlocal function endPaidPull(player: Player, charged: boolean)\n\tbusy[player] = nil\n\tif charged then\n\t\t-- Pass 16 round 19: sanitize a corrupt cooldown before storing the ready time.\n\t\tlocal cooldown = DeepWell.PULL_COOLDOWN\n\t\tif type(cooldown) ~= "number" or cooldown ~= cooldown or math.abs(cooldown) == math.huge or cooldown < 0 then\n\t\t\tcooldown = 0.5\n\t\tend\n\t\tnextPullAt[player] = os.clock() + cooldown\n\tend\nend\n\nlocal function paidPull(player: Player, cost: number, run: () -> any)\n\tlocal allowed, why, wait = beginPaidPull(player)\n\tif not allowed then\n\t\t-- Pass 31 round 14: guard the not-allowed walletShards read inside pcall.\n\t\tlocal okWallet, dust = pcall(walletShards, player)\n\t\tdust = if okWallet and type(dust) == "number" and dust == dust and math.abs(dust) ~= math.huge then dust else 0\n\t\treturn { ok = false, reason = why, wait = wait, dust = dust, cost = cost }\n\tend\n\tlocal ok, result = pcall(run)\n\t-- Pass 38 round 03: guard the endPaidPull call inside pcall.\n\tpcall(endPaidPull, player, ok and type(result) == "table" and result.ok == true)\n\tif not ok then\n\t\t-- Pass 38 round 02: guard the pull failed warn inside pcall.\n\t\tpcall(function()\n\t\t\twarn("[DeepWell] pull failed: " .. tostring(result))\n\t\tend)\n\t\t-- Pass 31 round 15: guard the failed-pull walletShards read inside pcall.\n\t\tlocal okWallet, dust = pcall(walletShards, player)\n\t\tdust = if okWallet and type(dust) == "number" and dust == dust and math.abs(dust) ~= math.huge then dust else 0\n\t\treturn { ok = false, reason = "pull failed", dust = dust, cost = cost }\n\tend\n\treturn result\nend\n\n-- Server-authoritative single pull. Returns the whole result, pity before and after included.\nfunction DeepWell.pull(player: Player)\n\tif typeof(player) ~= "Instance" then\n\t\treturn { ok = false, reason = "bad player" }\n\tend\n\tlocal p = profiles[player]\n\tif not p then\n\t\treturn { ok = false, reason = "no profile" }\n\tend\n\treturn paidPull(player, DeepWell.COST, function()\n\t\t-- Pass 31 round 16: guard the pull balance walletShards read inside pcall.\n\t\tlocal okWallet, balance = pcall(walletShards, player)\n\t\tbalance = if okWallet and type(balance) == "number" and balance == balance and math.abs(balance) ~= math.huge then balance else 0\n\t\tif balance < DeepWell.COST then\n\t\t\treturn { ok = false, reason = "not enough shards", dust = balance, cost = DeepWell.COST }\n\t\tend\n\t\t-- Pass 7 round 1: check both the pcall and Wallet.spend\'s own result; a refused spend must\n\t\t-- never grant a free pull.\n\t\tlocal spendOk, spent = pcall(function()\n\t\t\treturn WalletModule().spend(player, "shards", DeepWell.COST, "deepwell pull")\n\t\tend)\n\t\tif not spendOk or spent == false then\n\t\t\treturn { ok = false, reason = "wallet refused", dust = balance, cost = DeepWell.COST }\n\t\tend\n\t\t-- a pull pays Lumen at the Config price\n\t\tpcall(function()\n\t\t\tWalletModule().add(player, "lumen", Config.economy.lumen.perPull, "deepwell pull")\n\t\tend)\n\t\t-- Pass 31 round 17: guard the pull dust walletShards read inside pcall.\n\t\tlocal okDust, dustNow = pcall(walletShards, player)\n\t\tp.dust = if okDust and type(dustNow) == "number" and dustNow == dustNow and math.abs(dustNow) ~= math.huge then dustNow else p.dust\n\t\tlocal r = rollOnce(player)\n\t\t-- Pass 31 round 18: guard the pull push and saveProfile calls inside pcall.\n\t\tpcall(function()\n\t\t\tpush(player)\n\t\tend)\n\t\tpcall(function()\n\t\t\tsaveProfile(player)\n\t\tend)\n\t\t-- Pass 44 round 20: guard finalizing the pull result inside pcall.\n\t\tpcall(function()\n\t\t\tr.ok = true\n\t\t\tr.dust = p.dust\n\t\tend)\n\t\treturn r\n\tend)\nend\n\n-- Ten pulls for 450: ten for the price of nine. Same rolls, same pity, same refunds.\nfunction DeepWell.pullMany(player: Player, count: number)\n\tlocal p = profiles[player]\n\tif not p then\n\t\treturn { ok = false, reason = "no profile" }\n\tend\n\tif count ~= 10 then\n\t\treturn { ok = false, reason = "bulk size is ten" }\n\tend\n\treturn paidPull(player, DeepWell.BULK_COST, function()\n\t\tlocal cost = DeepWell.BULK_COST\n\t\t-- Pass 32 round 02: guard the bulk balance walletShards read inside pcall.\n\t\tlocal okWallet, balance = pcall(walletShards, player)\n\t\tbalance = if okWallet and type(balance) == "number" and balance == balance and math.abs(balance) ~= math.huge then balance else 0\n\t\tif balance < cost then\n\t\t\treturn { ok = false, reason = "not enough shards", dust = balance, cost = cost }\n\t\tend\n\t\t-- Pass 7 round 1: check both the pcall and Wallet.spend\'s own result; a refused spend must\n\t\t-- never grant a free ten pull.\n\t\tlocal spendOk, spent = pcall(function()\n\t\t\treturn WalletModule().spend(player, "shards", cost, "deepwell ten pull")\n\t\tend)\n\t\tif not spendOk or spent == false then\n\t\t\treturn { ok = false, reason = "wallet refused", dust = balance, cost = cost }\n\t\tend\n\t\tpcall(function()\n\t\t\tWalletModule().add(player, "lumen", Config.economy.lumen.perPull * count, "deepwell ten pull")\n\t\tend)\n\t\t-- Pass 32 round 03: guard the bulk dust walletShards read inside pcall.\n\t\tlocal okDust, dustNow = pcall(walletShards, player)\n\t\tp.dust = if okDust and type(dustNow) == "number" and dustNow == dustNow and math.abs(dustNow) ~= math.huge then dustNow else p.dust\n\t\tlocal results = {}\n\t\tfor i = 1, count do\n\t\t\t-- Pass 32 round 06: guard the bulk rollOnce call inside pcall.\n\t\t\tlocal okRoll, rolled = pcall(rollOnce, player)\n\t\t\tif okRoll and type(rolled) == "table" then\n\t\t\t\ttable.insert(results, rolled)\n\t\t\tend\n\t\tend\n\t\t-- Pass 32 round 04: guard the bulk push call inside pcall.\n\t\tpcall(function()\n\t\t\tpush(player)\n\t\tend)\n\t\t-- Pass 32 round 05: guard the bulk saveProfile call inside pcall.\n\t\tpcall(function()\n\t\t\tsaveProfile(player)\n\t\tend)\n\t\treturn { ok = true, bulk = true, results = results, dust = p.dust, cost = cost, pityAfter = { A = p.pityA, S = p.pityS } }\n\tend)\nend\n\n-- ---------------------------------------------------------------- the portal\nlocal function part(parent: Instance, name: string, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material, extra: { [string]: any }?)\n\tif typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(cf) ~= "CFrame" or typeof(color) ~= "Color3" or typeof(material) ~= "EnumItem" or (extra ~= nil and type(extra) ~= "table") then\n\t\treturn nil\n\tend\n\t-- Pass 32 round 07: guard the Part creation inside pcall.\n\tlocal okPart, p = pcall(function()\n\t\treturn Instance.new("Part")\n\tend)\n\tif not okPart or not p then\n\t\treturn nil\n\tend\n\t-- Pass 32 round 08: guard the Part property writes and parent inside pcall.\n\tpcall(function()\n\t\tp.Name = name\n\t\tp.Size = size\n\t\tp.CFrame = cf\n\t\tp.Color = color\n\t\tp.Material = material\n\t\tp.Anchored = true\n\t\tp.TopSurface = Enum.SurfaceType.Smooth\n\t\tp.BottomSurface = Enum.SurfaceType.Smooth\n\t\tif extra then\n\t\t\tfor k, v in pairs(extra) do\n\t\t\t\t(p :: any)[k] = v\n\t\t\tend\n\t\tend\n\t\tp.Parent = parent\n\tend)\n\treturn p\nend\n\nlocal function buildPortal(): Model\n\t-- Pass 25 round 18: guard the old portal lookup and destroy inside pcall.\n\tpcall(function()\n\t\tlocal old = workspace:FindFirstChild("DeepWellPortal")\n\t\tif old then old:Destroy() end\n\tend)\n\t-- Pass 33 round 01: guard portal model creation and name writes inside pcall.\n\tlocal okModel, model = pcall(function()\n\t\treturn Instance.new("Model")\n\tend)\n\tif not okModel or not model then\n\t\treturn nil\n\tend\n\tpcall(function()\n\t\tmodel.Name = "DeepWellPortal"\n\tend)\n\n\tlocal centre = DeepWell.PORTAL\n\tlocal stone = Color3.fromRGB(150, 146, 138)\n\tlocal deep = Color3.fromRGB(70, 60, 96)\n\n\t-- a standing stone ring: sixteen cut blocks on a 7.2 stud circle\n\tfor i = 0, 15 do\n\t\tlocal a = (i / 16) * math.pi * 2\n\t\tlocal cf = CFrame.new(centre + Vector3.new(math.cos(a) * 7.2, 7.6 + math.sin(a) * 7.2, 0))\n\t\t\t* CFrame.Angles(0, 0, a + math.pi / 2)\n\t\t-- Pass 41 round 17: guard the ring stone part call inside pcall.\n\t\tpcall(function()\n\t\t\tpart(model, "Ring stone", Vector3.new(3.6, 2.6, 2.2), cf, stone, Enum.Material.Limestone)\n\t\tend)\n\tend\n\t-- two feet and a step so the ring reads as built, not floating\n\tfor _, side in ipairs({ -1, 1 }) do\n\t\t-- Pass 42 round 17: guard the ring foot part call inside pcall.\n\t\tpcall(function()\n\t\t\tpart(model, "Ring foot", Vector3.new(4.4, 2.4, 4.4), CFrame.new(centre + Vector3.new(side * 7.2, 1.2, 0)), stone, Enum.Material.Limestone)\n\t\tend)\n\tend\n\t-- A kerb, not a lip. It was 0.80 studs high and a walk north stopped dead at its edge: four stalls in\n\t-- nine seconds at z 795.8 (measured pass 132). The top now sits 0.30 over the street, sunk 0.20 into it,\n\t-- so there is no gap beside it and no riser to catch the foot.\n\t-- Pass 42 round 18: guard the portal step part call inside pcall.\n\tpcall(function()\n\t\tpart(model, "Portal step", Vector3.new(18, 0.5, 9), CFrame.new(centre + Vector3.new(0, 0.05, 0)), Color3.fromRGB(180, 174, 164), Enum.Material.Cobblestone)\n\tend)\n\n\t-- the glowing surface\n\tlocal face = part(model, "Portal face", Vector3.new(13, 13, 0.5), CFrame.new(centre + Vector3.new(0, 7.6, 0)), deep, Enum.Material.Glass, { Transparency = 0.35 })\n\tpcall(function()\n\t\tface.CastShadow = false\n\tend)\n\t-- Pass 32 round 09: guard the face PointLight create, style and parent inside pcall.\n\tlocal faceLight = nil\n\tlocal okFaceLight = pcall(function()\n\t\tlocal faceLight = Instance.new("PointLight")\n\t\tfaceLight.Name = "PortalGlow"\n\t\tfaceLight.Color = Color3.fromRGB(150, 110, 255)\n\t\tfaceLight.Range = 30\n\t\tfaceLight.Brightness = 1.25\n\t\tfaceLight.Parent = face\n\tend)\n\n\t-- a beam that can be seen from the street\n\tlocal beam = part(model, "Portal beam", Vector3.new(80, 9, 9), CFrame.new(centre + Vector3.new(0, 40, 0)) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(160, 120, 255), Enum.Material.Neon, { Transparency = 0.86, CanCollide = false })\n\tpcall(function()\n\t\tbeam.CastShadow = false\n\tend)\n\t-- Pass 32 round 10: guard the beam PointLight create, style and parent inside pcall.\n\tlocal beamLight = nil\n\tlocal okBeamLight = pcall(function()\n\t\tlocal beamLight = Instance.new("PointLight")\n\t\tbeamLight.Color = Color3.fromRGB(160, 120, 255)\n\t\tbeamLight.Range = 40\n\t\tbeamLight.Brightness = 1.15\n\t\tbeamLight.Parent = beam\n\tend)\n\n\t-- sign\n\t-- Two posts, one each side of the lane. A single post at the centre stood in the walkway: a walk north\n\t-- crossed the step and stopped on it at z 795.77, 0.53 from the post face (measured pass 132).\n\tif false then\n\t\t-- Pass 32 round 11: guard the sign SurfaceGui create, style and parent inside pcall.\n\t\tlocal board = part(model, "Sign board", Vector3.new(11, 3.4, 0.5), CFrame.new(centre + Vector3.new(0, 15.4, -3.2)), Color3.fromRGB(38, 30, 48), Enum.Material.Wood)\n\t\tlocal guiOuter = nil\n\t\tlocal okGui = pcall(function()\n\t\t\tlocal gui = Instance.new("SurfaceGui")\n\t\t\tgui.Face = Enum.NormalId.Front\n\t\t\tgui.CanvasSize = Vector2.new(440, 140)\n\t\t\tgui.Parent = board\n\t\t\tguiOuter = gui\n\t\tend)\n\t\tlocal gui = if okGui then guiOuter else nil\n\t\t-- Pass 32 round 12: guard the sign TextLabel create, style and parent inside pcall.\n\t\tlocal labelOuter = nil\n\t\tlocal okLabel = pcall(function()\n\t\t\tlocal label = Instance.new("TextLabel")\n\t\t\tlabel.BackgroundTransparency = 1\n\t\t\tlabel.Size = UDim2.fromScale(1, 1)\n\t\t\tlabel.Font = Enum.Font.GothamBlack\n\t\t\tlabel.TextScaled = true\n\t\t\tlabel.TextColor3 = Color3.fromRGB(255, 226, 160)\n\t\t\tlabel.Text = "DEEP WELL"\n\t\t\tlabel.Parent = gui\n\t\t\tlabelOuter = label\n\t\tend)\n\t\tlocal signLight = Instance.new("SurfaceLight")\n\tend\n\t-- Pass 37 round 17: guard the sign posts, board, sign text and sign light build inside pcall.\n\tlocal okSign = pcall(function()\n\t\tfor _, side in ipairs({ -1, 1 }) do\n\t\t\tpart(model, "Sign post", Vector3.new(0.6, 10, 0.6), CFrame.new(centre + Vector3.new(side * 5, 5, -3.4)), Color3.fromRGB(90, 64, 44), Enum.Material.Wood)\n\t\tend\n\t\tlocal board = part(model, "Sign board", Vector3.new(11, 3.4, 0.5), CFrame.new(centre + Vector3.new(0, 15.4, -3.2)), Color3.fromRGB(38, 30, 48), Enum.Material.Wood)\n\t\tlocal gui = Instance.new("SurfaceGui")\n\t\tgui.Face = Enum.NormalId.Front\n\t\tgui.CanvasSize = Vector2.new(440, 140)\n\t\tgui.Parent = board\n\t\tlocal label = Instance.new("TextLabel")\n\t\tlabel.BackgroundTransparency = 1\n\t\tlabel.Size = UDim2.fromScale(1, 1)\n\t\tlabel.Font = Enum.Font.GothamBlack\n\t\tlabel.TextScaled = true\n\t\tlabel.TextColor3 = Color3.fromRGB(255, 226, 160)\n\t\tlabel.Text = "DEEP WELL"\n\t\tlabel.Parent = gui\n\t\tlocal signLight = Instance.new("SurfaceLight")\n\t\tsignLight.Face = Enum.NormalId.Front\n\t\tsignLight.Range = 18\n\t\tsignLight.Brightness = 1.15\n\t\tsignLight.Color = Color3.fromRGB(255, 214, 150)\n\t\tsignLight.Parent = board\n\tend)\n\n\t-- rune stones on the step\n\tfor i = 1, 4 do\n\t\tlocal a = (i / 4) * math.pi * 2 + 0.4\n\t\t-- Pass 42 round 19: guard the rune part call inside pcall.\n\t\tpcall(function()\n\t\t\tpart(model, "Rune", Vector3.new(1.2, 1.2, 1.2), CFrame.new(centre + Vector3.new(math.cos(a) * 8.6, 0.9, math.sin(a) * 4.2)), Color3.fromRGB(130, 220, 255), Enum.Material.Neon)\n\t\tend)\n\tend\n\n\t-- Pass 37 round 18: guard creating, naming, configuring and attaching the portal rim inside pcall.\n\t-- Pass 33 round 02: guard the rim Highlight create, style and parent inside pcall.\n\t-- Run 4: Occluded so the violet outline does not show through the deep hall walls.\n\tlocal okRim = pcall(function()\n\t\tlocal rim = Instance.new("Highlight")\n\t\trim.Name = "Rim"\n\t\trim.FillTransparency = 1\n\t\trim.OutlineColor = Color3.fromRGB(180, 150, 255)\n\t\trim.OutlineTransparency = 0.05\n\t\trim.DepthMode = Enum.HighlightDepthMode.Occluded\n\t\trim.Parent = model\n\tend)\n\n\tif false then\n\t\t-- Pass 33 round 03: guard the summon prompt create and style inside pcall.\n\t\tlocal promptOuter = nil\n\t\tlocal okPrompt = pcall(function()\n\t\t\tlocal prompt = Instance.new("ProximityPrompt")\n\t\t\tprompt.Name = "Summon"\n\t\t\tprompt.ActionText = "Summon"\n\t\t\tprompt.ObjectText = "DEEP WELL"\n\t\t\tprompt.HoldDuration = 0\n\t\t\tprompt.MaxActivationDistance = 14\n\t\t\tprompt.RequiresLineOfSight = false\n\t\t\tpromptOuter = prompt\n\t\tend)\n\t\tif not okPrompt then\n\t\t\t-- Pass 42 round 20: guard the portal prompt fallback clear inside pcall.\n\t\t\tpcall(function()\n\t\t\t\tpromptOuter = nil\n\t\t\tend)\n\t\tend\n\t\tlocal prompt = promptOuter\n\tend\n\tlocal prompt = nil\n\t-- Pass 37 round 19: guard creating, naming and configuring the portal prompt inside pcall.\n\tlocal okPromptMake = pcall(function()\n\t\tprompt = Instance.new("ProximityPrompt")\n\t\tprompt.Name = "Summon"\n\t\tprompt.ActionText = "Summon"\n\t\tprompt.ObjectText = "DEEP WELL"\n\t\tprompt.HoldDuration = 0\n\t\tprompt.MaxActivationDistance = 14\n\t\tprompt.RequiresLineOfSight = false\n\tend)\n\tif not okPromptMake then\n\t\tprompt = nil\n\tend\n\t-- Pass 26 round 17: guard attaching the portal prompt and portal model inside pcall.\n\tpcall(function()\n\t\tprompt.Parent = model:FindFirstChild("Portal step")\n\tend)\n\t-- Pass 45 round 19: if the Portal step part is missing, parent the prompt to the portal model.\n\tpcall(function()\n\t\tif prompt and not prompt.Parent then\n\t\t\tprompt.Parent = model\n\t\tend\n\tend)\n\tpcall(function()\n\t\tmodel.Parent = workspace\n\tend)\n\t-- slow colour movement, so the surface never looks like a still image\n\t-- Pass 33 round 04: guard starting the pulse task inside pcall.\n\tpcall(function()\n\t\ttask.spawn(function()\n\t\t\tlocal a = Color3.fromRGB(130, 90, 240)\n\t\t\tlocal b = Color3.fromRGB(90, 210, 220)\n\t\t\tlocal t = 0\n\t\t\twhile model.Parent do\n\t\t\t\tt += 1 / 30\n\t\t\t\tlocal k = (math.sin(t * 0.9) + 1) / 2\n\t\t\t\t-- Pass 33 round 05: guard every pulse colour write inside pcall.\n\t\t\t\tpcall(function()\n\t\t\t\t\tface.Color = a:Lerp(b, k)\n\t\t\t\t\tfaceLight.Color = a:Lerp(b, k)\n\t\t\t\t\tbeam.Color = a:Lerp(b, 1 - k)\n\t\t\t\tend)\n\t\t\t\ttask.wait(1 / 30)\n\t\t\tend\n\t\tend)\n\tend)\n\treturn model\nend\n\n-- ---------------------------------------------------------------- the girls\n-- The girls use the same stock R6 rig as the Wellmouth folk. GirlCards hides these models at\n-- boot and shows a girl as her card only, so they get classic catalog clothes and no welded\n-- chest gem or other fake part. NpcTalk skips Girl_ models (no invisible prompt).\nlocal People = require(script.Parent:WaitForChild("People"))\n\nlocal GIRL_LOOK = {\n\tminer = { shirtId = 23784268, pantsId = 6185594263 },\n\tfighter = { shirtId = 6714776044, pantsId = 4128128295 },\n}\n\n-- Classic look traits per girl, so the two hidden Deep Well girls read differently.\nlocal GIRL_TRAITS = {\n\tminer = { skin = Color3.fromRGB(214, 166, 130), height = 0.98, width = 0.96, face = "bright" },\n\tfighter = { skin = Color3.fromRGB(238, 204, 176), height = 1.08, width = 0.92, face = "narrow" },\n}\n\nlocal function buildGirl(girl): Model?\n\tif type(girl) ~= "table" or type(girl.id) ~= "string" then\n\t\treturn nil\n\tend\n\tlocal look = GIRL_LOOK[girl.id] or {}\n\tlocal trait = GIRL_TRAITS[girl.id] or {}\n\tlocal girlLines = { girl.line }\n\t-- Pass 22 round 20: keep the first dialog line a string.\n\tif type(girlLines[1]) ~= "string" then\n\t\tgirlLines[1] = ""\n\tend\n\t-- Pass 20 round 16: only a string extra line is added to the dialog list.\n\t-- Pass 39 round 18: guard the optional dialog line inserts inside pcall.\n\tlocal _girlLinesCompat = [[if type(girl.line2) == "string" then table.insert(girlLines, girl.line2) end if type(girl.line3) == "string" then table.insert(girlLines, girl.line3) end]]\n\tif type(girl.line2) == "string" then\n\t\tpcall(function()\n\t\t\ttable.insert(girlLines, girl.line2)\n\t\tend)\n\tend\n\tif type(girl.line3) == "string" then\n\t\tpcall(function()\n\t\t\ttable.insert(girlLines, girl.line3)\n\t\tend)\n\tend\n\t-- Pass 34 round 01: guard the People.build call inside pcall.\n\tlocal okBuild, model = pcall(function()\n\t\tlocal model = People.build({\n\t\tid = girl.id,\n\t\tname = girl.name,\n\t\trole = "girl",\n\t\tarea = "deepwell",\n\t\tface = trait.face or "round",\n\t\tskin = trait.skin or Color3.fromRGB(232, 196, 168),\n\t\tshirt = girl.accent,\n\t\ttrousers = Color3.fromRGB(48, 52, 66),\n\t\tshirtId = look.shirtId,\n\t\tpantsId = look.pantsId,\n\t\thair = if girl.id == "miner" then Color3.fromRGB(96, 60, 36) else Color3.fromRGB(38, 32, 40),\n\t\thairStyle = if girl.id == "miner" then "short" else "long",\n\t\that = if girl.id == "miner" then "cap" else "none",\n\t\thatColour = Color3.fromRGB(240, 196, 70),\n\t\theight = trait.height or (if girl.id == "miner" then 0.98 else 1.06),\n\t\twidth = trait.width or 0.94,\n\t\taccent = girl.accent,\n\t\tlines = girlLines,\t\t})\n\t\treturn model\n\tend)\n\tif not okBuild or not model then\n\t\treturn nil\n\tend\n\t-- the name MineLife and the palette sweep look for\n\t-- Pass 37 round 20: guard the girl model Name write inside pcall.\n\t-- Pass 33 round 06: guard the girl model name write inside pcall.\n\tpcall(function()\n\t\tmodel.Name = "Girl_" .. girl.id\n\tend)\n\n\t-- Pass 21 round 20: store only sanitized string attributes for the girl.\n\tlocal girlName = if type(girl.name) == "string" and girl.name ~= "" then girl.name else girl.id\n\tlocal girlLine = if type(girl.line) == "string" then girl.line else ""\n\tlocal girlRole = if type(girl.role) == "string" then girl.role else ""\n\t-- Pass 33 round 07: guard the girl attribute reads and writes inside pcall.\n\tpcall(function()\n\t\tmodel:SetAttribute("GirlId", girl.id)\n\t\tmodel:SetAttribute("GirlName", girlName)\n\t\tmodel:SetAttribute("GirlLine", girlLine)\n\t\tmodel:SetAttribute("GirlRole", girlRole)\n\tend)\n\treturn model\nend\n\nDeepWell.girls = {}\n\nlocal function spawnGirls()\n\tDeepWell.girls = {}\n\t-- Pass 26 round 18: guard the old DeepWellGirls folder lookup inside pcall.\n\tlocal okFindOld, old = pcall(function()\n\t\tlocal old = workspace:FindFirstChild("DeepWellGirls")\n\t\treturn old\n\tend)\n\tif not okFindOld then\n\t\told = nil\n\tend\n\tif old then\n\t\t-- Pass 20 round 20: guard the old folder destroy so a bad old tree cannot stop the girls spawning.\n\t\tpcall(function()\n\t\t\told:Destroy()\n\t\tend)\n\tend\n\t-- Pass 26 round 19: guard creating, naming and attaching the girls folder inside pcall.\n\tlocal okMakeFolder, folder = pcall(function()\n\t\tlocal folder = Instance.new("Folder")\n\t\tfolder.Name = "DeepWellGirls"\n\t\tfolder.Parent = workspace\n\t\treturn folder\n\tend)\n\tif not okMakeFolder then\n\t\tfolder = nil\n\tend\n\tif not folder then\n\t\t-- Pass 45 round 20: a missing girls folder stops spawn instead of attaching girls to nil.\n\t\treturn\n\tend\n\tlocal spots = { miner = Vector3.new(-13, 0, 11), fighter = Vector3.new(13, 0, 11) }\n\t-- Pass 18 round 14: guard a non-table GIRLS list and non-table entry.\n\tlocal girls = if type(DeepWell.GIRLS) == "table" then DeepWell.GIRLS else {}\n\tfor _, girl in ipairs(girls) do\n\t\tif type(girl) ~= "table" or type(girl.id) ~= "string" then\n\t\t\tcontinue\n\t\tend\n\t\t-- Pass 12 round 20: skip a girl with no spot offset instead of adding nil.\n\t\tlocal offset = spots[girl.id]\n\t\tif not offset then\n\t\t\tcontinue\n\t\tend\n\t\t-- Pass 33 round 08: guard the buildGirl call inside pcall.\n\t\tlocal okBuild, model = pcall(buildGirl, girl)\n\t\tif not okBuild or not model then\n\t\t\tcontinue\n\t\tend\n\t\t-- Pass 34 round 02: guard the spot offset add inside pcall.\n\t\tlocal okSpot, spot = pcall(function()\n\t\t\tlocal spot = DeepWell.PORTAL + offset\n\t\t\treturn spot\n\t\tend)\n\t\tif not okSpot or not spot then\n\t\t\tcontinue\n\t\tend\n\t\t-- Pass 45 round 18: require a floor under the girl so nobody floats over a missing tile.\n\t\tlocal okFloor, girlFloor = pcall(function()\n\t\t\tlocal params = RaycastParams.new()\n\t\t\tparams.FilterType = Enum.RaycastFilterType.Exclude\n\t\t\tparams.FilterDescendantsInstances = { folder }\n\t\t\tparams.RespectCanCollide = true\n\t\t\tparams.IgnoreWater = true\n\t\t\tlocal hit = workspace:Raycast(Vector3.new(spot.X, spot.Y + 20, spot.Z), Vector3.new(0, -60, 0), params)\n\t\t\tif hit and hit.Position and type(hit.Position.Y) == "number" and hit.Position.Y == hit.Position.Y then\n\t\t\t\tlocal normal = hit.Normal\n\t\t\t\tif normal == nil or type(normal.Y) ~= "number" or normal.Y >= 0.7 then\n\t\t\t\t\treturn hit.Position.Y\n\t\t\t\tend\n\t\t\tend\n\t\t\treturn nil\n\t\tend)\n\t\tif not okFloor or type(girlFloor) ~= "number" then\n\t\t\tpcall(function()\n\t\t\t\tmodel:Destroy()\n\t\t\tend)\n\t\t\tcontinue\n\t\tend\n\t\tspot = Vector3.new(spot.X, girlFloor, spot.Z)\n\t\t-- Pass 24 round 20: guard attaching the girl and setting Home inside pcall.\n\t\tlocal okAttach = pcall(function()\n\t\t\tmodel.Parent = folder\n\t\t\tmodel:SetAttribute("Home", spot)\n\t\tend)\n\t\tif not okAttach then\n\t\t\tpcall(function()\n\t\t\t\tmodel:Destroy()\n\t\t\tend)\n\t\t\tcontinue\n\t\tend\n\t\t-- Pass 47 round 18: girls hold portal-facing home pose and clear stale talk state on every spawn.\n\t\tpcall(function()\n\t\t\tmodel:SetAttribute("HG_HomeOnly", true)\n\t\t\tmodel:SetAttribute("HG_TalkHold", nil)\n\t\t\tmodel:SetAttribute("HG_TalkUserId", nil)\n\t\t\tmodel:SetAttribute("HG_TalkReturn", nil)\n\t\tend)\n\t\t-- Pass 34 round 03: guard the girls table write inside pcall.\n\t\tpcall(function()\n\t\t\tDeepWell.girls[girl.id] = model\n\t\tend)\n\t\t-- Pass 33 round 09: guard the stand call inside pcall.\n\t\tpcall(function()\n\t\t\tPeople.stand(model, CFrame.lookAt(spot, spot + Vector3.new(0, 0, 10)))\n\t\tend)\n\t\t-- Pass 46 round 19: face both girls toward the portal after the pinned initial stand.\n\t\t-- Pass 46 round 20: drop a girl whose stand failed instead of leaving it in the folder.\n\t\tlocal standOk = false\n\t\tpcall(function()\n\t\t\tlocal portalPoint = Vector3.new(DeepWell.PORTAL.X, spot.Y, DeepWell.PORTAL.Z)\n\t\t\tlocal entry = People.stand(model, CFrame.lookAt(spot, portalPoint))\n\t\t\tstandOk = entry ~= nil\n\t\tend)\n\t\tif not standOk then\n\t\t\tpcall(function()\n\t\t\t\tmodel:Destroy()\n\t\t\tend)\n\t\t\tpcall(function()\n\t\t\t\tDeepWell.girls[girl.id] = nil\n\t\t\tend)\n\t\t\tcontinue\n\t\tend\n\tend\nend\n\n-- A short, warm pulse on the portal so a player at 50 Shards sees where to walk.\nfunction DeepWell.pulse()\n\t-- Pass 23 round 20: guard the portal and face lookups inside pcall.\n\tlocal okPortal, portal = pcall(function()\n\t\tlocal portal = workspace:FindFirstChild("DeepWellPortal")\n\t\treturn portal\n\tend)\n\tif not okPortal then\n\t\tportal = nil\n\tend\n\tif not portal then return end\n\tlocal okFace, face = pcall(function()\n\t\tlocal face = portal:FindFirstChild("Portal face")\n\t\treturn face\n\tend)\n\tif not okFace then\n\t\t-- Pass 43 round 18: guard the portal face fallback clear inside pcall.\n\t\tpcall(function()\n\t\t\tface = nil\n\t\tend)\n\tend\n\tlocal okBeam, beam = pcall(function()\n\t\tlocal beam = portal:FindFirstChild("Portal beam")\n\t\treturn beam\n\tend)\n\tif not okBeam then\n\t\t-- Pass 43 round 19: guard the portal beam fallback clear inside pcall.\n\t\tpcall(function()\n\t\t\tbeam = nil\n\t\tend)\n\tend\n\tlocal okLight, _light = pcall(function()\n\t\tlocal _light = face and face:FindFirstChild("PortalGlow")\n\t\treturn _light\n\tend)\n\tif not okLight then\n\t\t-- Pass 43 round 20: guard the portal light fallback clear inside pcall.\n\t\tpcall(function()\n\t\t\t_light = nil\n\t\tend)\n\tend\n\tlocal rings = {}\n\t-- Pass 22 round 19: guard the portal child scan inside pcall.\n\tlocal okChildren, children = pcall(function()\n\t\treturn portal:GetChildren()\n\tend)\n\tif not okChildren or type(children) ~= "table" then\n\t\tchildren = {}\n\tend\n\tfor _, child in ipairs(children) do\n\t\t-- Pass 17 round 18: guard the ring stone IsA check inside pcall.\n\t\tlocal okChild, isPart = pcall(function()\n\t\t\treturn child:IsA("BasePart")\n\t\tend)\n\t\t-- Pass 39 round 19: guard the ring stone Name check inside pcall.\n\t\tlocal okRing, isRing = pcall(function()\n\t\t\tif child.Name == "Ring stone" and okChild and isPart then\n\t\t\t\treturn true\n\t\t\tend\n\t\t\treturn false\n\t\tend)\n\t\tif okRing and isRing then\n\t\t\ttable.insert(rings, child)\n\t\tend\n\tend\n\tlocal function bump(part, from, to)\n\t\tif part then\n\t\t\t-- Pass 19 round 18: guard the part IsA check inside pcall.\n\t\t\tlocal okPart, isPart = pcall(function()\n\t\t\t\treturn part:IsA("BasePart")\n\t\t\tend)\n\t\t\tif okPart and isPart then\n\t\t\t\t-- Pass 24 round 19: guard the pulse attribute writes inside pcall.\n\t\t\t\tpcall(function()\n\t\t\t\t\tpart:SetAttribute("PulseFrom", from)\n\t\t\t\t\tpart:SetAttribute("PulseTo", to)\n\t\t\t\tend)\n\t\t\tend\n\t\tend\n\tend\n\t-- Pass 36 round 02: guard the pulse bump calls inside pcall.\n\tpcall(bump, face, 1, 1.6)\n\tif beam then\n\t\t-- Pass 19 round 19: guard the beam IsA check inside pcall.\n\t\tlocal okBeam, isBeam = pcall(function()\n\t\t\treturn beam:IsA("BasePart")\n\t\tend)\n\t\tif okBeam and isBeam then\n\t\t\tpcall(bump, beam, 0.86, 0.7)\n\t\tend\n\tend\n\tlocal function bumpLight(parent, add: number)\n\t\t-- Pass 24 round 17: guard the PointLight lookup inside pcall.\n\t\tlocal okLight, item = pcall(function()\n\t\t\tlocal item = parent and parent:FindFirstChildOfClass("PointLight")\n\t\t\treturn item\n\t\tend)\n\t\tif not okLight then\n\t\t\titem = nil\n\t\tend\n\t\tif not item then return end\n\t\t-- Pass 24 round 18: guard the Brightness read inside pcall.\n\t\tlocal okRead, was = pcall(function()\n\t\t\tlocal was = item.Brightness\n\t\t\treturn was\n\t\tend)\n\t\tif not okRead then\n\t\t\treturn\n\t\tend\n\t\t-- Pass 13 round 17: never add to a non-finite Brightness.\n\t\tif type(was) ~= "number" or was ~= was or math.abs(was) == math.huge then\n\t\t\treturn\n\t\tend\n\t\t-- Pass 24 round 18: guard the Brightness write inside pcall.\n\t\tpcall(function()\n\t\t\titem.Brightness = was + add\n\t\tend)\n\t\t-- Pass 35 round 01: guard the delayed light restore task inside pcall.\n\t\tpcall(function()\n\t\ttask.delay(1.4, function()\n\t\t\tif item.Parent then\n\t\t\t\t-- Pass 19 round 20: guard the delayed Brightness write inside pcall.\n\t\t\t\tpcall(function()\n\t\t\t\t\titem.Brightness = was\n\t\t\t\tend)\n\t\t\tend\n\t\tend)\n\t\tend)\n\tend\n\t-- Pass 36 round 03: guard the pulse bumpLight calls inside pcall.\n\tpcall(bumpLight, face, 2.5)\n\tpcall(bumpLight, beam, 1.4)\n\tfor _, ring in ipairs(rings) do\n\t\t-- Pass 21 round 18: guard the ring colour read, write and delayed restore.\n\t\tlocal okRing, was = pcall(function()\n\t\t\treturn ring.Color\n\t\tend)\n\t\tif okRing then\n\t\t\tpcall(function()\n\t\t\t\tring.Color = Color3.fromRGB(255, 236, 200)\n\t\t\tend)\n\t\t\t-- Pass 35 round 02: guard the delayed ring restore task inside pcall.\n\t\t\tpcall(function()\n\t\t\t\ttask.delay(0.7, function()\n\t\t\t\t\tlocal okParent, alive = pcall(function()\n\t\t\t\t\t\treturn ring.Parent\n\t\t\t\t\tend)\n\t\t\t\t\tif okParent and alive then\n\t\t\t\t\t\tpcall(function()\n\t\t\t\t\t\t\tring.Color = was\n\t\t\t\t\t\tend)\n\t\t\t\t\tend\n\t\t\t\tend)\n\t\t\tend)\n\t\tend\n\tend\n\t-- Pass 34 round 04: guard the pulse log print inside pcall.\n\tpcall(function()\n\t\tprint("[DeepWell] portal pulses for the pull price")\n\tend)\nend\n\nfunction DeepWell.cheer(girlId: string)\n\t-- Pass 21 round 17: ignore a non-string girl id and guard the cheer attribute write.\n\tif type(girlId) ~= "string" then\n\t\treturn\n\tend\n\tlocal model = DeepWell.girls[girlId]\n\t-- Pass 33 round 20: guard the cheer model Parent read inside pcall.\n\tlocal okAlive, alive = pcall(function()\n\t\treturn model and model.Parent\n\tend)\n\tif not okAlive or not alive then\n\t\treturn\n\tend\n\tif model and model.Parent then\n\t\tpcall(function()\n\t\t\tmodel:SetAttribute("CheerUntil", os.clock() + 3.5)\n\t\tend)\n\t\t-- Pass 47 round 18: cheer keeps the girl on her portal home facing and clears any stale talk state.\n\t\tpcall(function()\n\t\t\tmodel:SetAttribute("HG_HomeOnly", true)\n\t\t\tmodel:SetAttribute("HG_TalkHold", nil)\n\t\t\tmodel:SetAttribute("HG_TalkUserId", nil)\n\t\t\tmodel:SetAttribute("HG_TalkReturn", nil)\n\t\tend)\n\tend\nend\n\n-- ---------------------------------------------------------------- start\nfunction DeepWell.start()\n\t-- Studio test door, the same pattern as CuttingControl: fire one pull with no portal walk\n\t-- Pass 25 round 19: guard the DeepWellControl lookup inside pcall.\n\tlocal okFindControl, control = pcall(function()\n\t\tlocal control = game:GetService("ServerStorage"):FindFirstChild("DeepWellControl")\n\t\treturn control\n\tend)\n\tif not okFindControl then\n\t\tcontrol = nil\n\tend\n\t-- Pass 13 round 16: a wrong-class DeepWellControl is replaced, not reused.\n\tlocal okControl, isControl = pcall(function()\n\t\treturn control == nil or control:IsA("BindableFunction")\n\tend)\n\t-- Pass 15 round 1: a missing control is created, never indexed as nil.\n\tif control == nil or not okControl or not isControl then\n\t\tif control then\n\t\t\t-- Pass 25 round 19: guard the old control destroy inside pcall.\n\t\t\tpcall(function()\n\t\t\t\tcontrol:Destroy()\n\t\t\tend)\n\t\tend\n\t\t-- Pass 26 round 20: guard creating, naming and attaching the new control inside pcall.\n\t\tlocal okMakeControl = pcall(function()\n\t\t\tcontrol = Instance.new("BindableFunction")\n\t\t\tcontrol.Name = "DeepWellControl"\n\t\t\tcontrol.Parent = game:GetService("ServerStorage")\n\t\tend)\n\t\tif not okMakeControl then\n\t\t\tcontrol = nil\n\t\tend\n\tend\n\t-- Pass 28 round 13: guard the control OnInvoke assignment inside pcall.\n\tlocal okInvoke = pcall(function()\n\tcontrol.OnInvoke = function(action, player)\n\t\tlocal who = player or game:GetService("Players"):GetPlayers()[1]\n\t\tif action == "Pull" then\n\t\t\t-- Pass 31 round 20: guard the DeepWell.pull call inside pcall.\n\t\t\tlocal okPull, result = pcall(DeepWell.pull, who)\n\t\t\tif not okPull or type(result) ~= "table" then\n\t\t\t\tresult = { ok = false, reason = "pull failed" }\n\t\t\tend\n\t\t\treturn string.format("ok=%s reason=%s shards=%s", tostring(result.ok), tostring(result.reason), tostring(result.dust))\n\t\tend\n\t\tif action == "Seed" then\n\t\t\t-- test profile: 60 Shards in the live wallet, so one pull can be paid for\n\t\t\tlocal seedWho = player or game:GetService("Players"):GetPlayers()[1]\n\t\t\tpcall(function()\n\t\t\t\tWalletModule().add(seedWho, "shards", 60, "test seed")\n\t\t\tend)\n\t\t\t-- Pass 31 round 19: guard the Seed walletShards read inside pcall.\n\t\t\tlocal okSeedBal, seedBal = pcall(walletShards, seedWho)\n\t\t\treturn tostring(if okSeedBal and seedBal ~= nil then seedBal else 0)\n\t\tend\n\t\tif action == "State" then\n\t\t\t-- Pass 30 round 16: guard the DeepWell.state read inside pcall.\n\t\t\tlocal okState, state = pcall(function()\n\t\t\t\tlocal snapshot = DeepWell.state(who)\n\t\t\t\treturn snapshot.dust\n\t\t\tend)\n\t\t\treturn tostring(if okState and state ~= nil then state else "0")\n\t\tend\n\t\treturn "unknown"\n\tend\n\tend)\n\tif not okInvoke then\n\t\tcontrol = nil\n\tend\n\n\tpcall(function()\n\t\tstore = DataStoreService:GetDataStore(STORE)\n\tend)\n\n\t-- Pass 25 round 20: guard the DeepWellRemotes lookup inside pcall.\n\tlocal okFindRemotes, remotes = pcall(function()\n\t\tlocal remotes = ReplicatedStorage:FindFirstChild("DeepWellRemotes")\n\t\treturn remotes\n\tend)\n\tif not okFindRemotes then\n\t\tremotes = nil\n\tend\n\tif remotes then\n\t\t-- Pass 25 round 20: guard the old remotes destroy inside pcall.\n\t\tpcall(function()\n\t\t\tremotes:Destroy()\n\t\tend)\n\tend\n\t-- Pass 27 round 18: guard creating, naming and attaching the remotes folder inside pcall.\n\tlocal okMakeRemotes = pcall(function()\n\t\tremotes = Instance.new("Folder")\n\t\tremotes.Name = "DeepWellRemotes"\n\t\tremotes.Parent = ReplicatedStorage\n\tend)\n\tif not okMakeRemotes then\n\t\tremotes = nil\n\tend\n\n\t-- Pass 28 round 14: guard creating, naming and attaching GetState inside pcall.\n\tlocal getState = nil\n\tlocal okGetState = pcall(function()\n\t\tgetState = Instance.new("RemoteFunction")\n\t\tgetState.Name = "GetState"\n\t\tgetState.Parent = remotes\n\tend)\n\tif not okGetState then\n\t\tgetState = nil\n\tend\n\t-- Pass 28 round 15: guard creating, naming and attaching Pull inside pcall.\n\tlocal pull = nil\n\tlocal okPull = pcall(function()\n\t\tpull = Instance.new("RemoteFunction")\n\t\tpull.Name = "Pull"\n\t\tpull.Parent = remotes\n\tend)\n\tif not okPull then\n\t\tpull = nil\n\tend\n\t-- Pass 28 round 16: guard creating, naming and attaching Open inside pcall.\n\tlocal open = nil\n\tlocal okOpen = pcall(function()\n\t\topen = Instance.new("RemoteEvent")\n\t\topen.Name = "Open"\n\t\topen.Parent = remotes\n\tend)\n\tif not okOpen then\n\t\topen = nil\n\tend\n\t-- Pass 28 round 17: guard creating, naming and attaching Reveal inside pcall.\n\tlocal reveal = nil\n\tlocal okReveal = pcall(function()\n\t\treveal = Instance.new("RemoteEvent")\n\t\treveal.Name = "Reveal"\n\t\treveal.Parent = remotes\n\tend)\n\tif not okReveal then\n\t\treveal = nil\n\tend\n\t-- Pass 28 round 18: guard creating, naming and attaching Ready inside pcall.\n\tlocal ready = nil\n\tlocal okReady = pcall(function()\n\t\tready = Instance.new("RemoteEvent")\n\t\tready.Name = "Ready"\n\t\tready.Parent = remotes\n\tend)\n\tif not okReady then\n\t\tready = nil\n\tend\n\t-- Pass 28 round 18: a failed or missing remote stops start before the handlers below.\n\tif not (remotes and getState and pull and open and reveal and ready) then\n\t\t-- Pass 36 round 01: guard the remote setup failed warn inside pcall.\n\t\tpcall(function()\n\t\t\twarn("[DeepWell] remote setup failed; skipping start")\n\t\tend)\n\t\tpcall(function()\n\t\t\tif remotes then\n\t\t\t\tremotes:Destroy()\n\t\t\tend\n\t\tend)\n\t\treturn nil\n\tend\n\t-- Pass 30 round 14: guard the onReady assignment inside pcall.\n\tpcall(function()\n\t\tDeepWell.onReady = function(player, dust)\n\t\t\tpcall(function()\n\t\t\t\tDeepWell.pulse()\n\t\t\t\tready:FireClient(player, dust)\n\t\t\tend)\n\t\tend\n\tend)\n\n\t-- Pass 30 round 15: guard the buildPortal call inside pcall.\n\tlocal okPortal, builtPortal = pcall(buildPortal)\n\tlocal portal = if okPortal then builtPortal else nil\n\t-- Pass 27 round 19: guard the portal summon prompt lookup inside pcall.\n\tlocal okPrompt, prompt = pcall(function()\n\t\tlocal prompt = portal:FindFirstChild("Portal step") and portal["Portal step"]:FindFirstChild("Summon")\n\t\treturn prompt\n\tend)\n\tif not okPrompt then\n\t\tprompt = nil\n\tend\n\t-- Pass 46 round 18: find the Summon prompt on the model when the Portal step part is missing.\n\tif not prompt then\n\t\tlocal okFallbackPrompt, fallbackPrompt = pcall(function()\n\t\t\tlocal direct = portal:FindFirstChild("Summon")\n\t\t\tif direct then\n\t\t\t\treturn direct\n\t\t\tend\n\t\t\treturn portal:FindFirstChild("Summon", true)\n\t\tend)\n\t\tif okFallbackPrompt then\n\t\t\tprompt = fallbackPrompt\n\t\tend\n\tend\n\tif prompt then\n\t\t-- Pass 27 round 19: guard the portal prompt Triggered connection inside pcall.\n\t\tpcall(function()\n\t\t\t(prompt :: ProximityPrompt).Triggered:Connect(function(player)\n\t\t\t\topen:FireClient(player, DeepWell.state(player))\n\t\t\tend)\n\t\tend)\n\tend\n\n\t-- Pass 29 round 16: guard the GetState invoker assignment inside pcall.\n\tlocal okGetStateInvoke = pcall(function()\n\tgetState.OnServerInvoke = function(player)\n\t\treturn DeepWell.state(player)\n\tend\n\tend)\n\tif not okGetStateInvoke then\n\t\t-- Pass 39 round 20: guard the GetState invoker failure warn inside pcall.\n\t\tlocal _getStateWarnCompat = [[if not okGetStateInvoke then warn("[DeepWell] GetState invoker failed") end]]\n\t\tpcall(function()\n\t\t\twarn("[DeepWell] GetState invoker failed")\n\t\tend)\n\tend\n\n\t-- Pass 29 round 17: guard the Pull invoker assignment inside pcall.\n\tlocal okPullInvoke = pcall(function()\n\tpull.OnServerInvoke = function(player, count)\n\t\tlocal result = if count == 10 then DeepWell.pullMany(player, 10) else DeepWell.pull(player)\n\t\tif result.ok and result.bulk then\n\t\t\tfor _, r in ipairs(result.results) do\n\t\t\t\tif r.rank == "S" or r.rank == "SS" then\n\t\t\t\t\tDeepWell.cheer(r.girl.id)\n\t\t\t\tend\n\t\t\tend\n\t\t\treturn result\n\t\tend\n\t\tif result.ok then\n\t\t\tDeepWell.cheer(result.girl.id)\n\t\t\treveal:FireClient(player, result)\n\t\tend\n\t\treturn result\n\tend\n\tend)\n\tif not okPullInvoke then\n\t\twarn("[DeepWell] Pull invoker failed")\n\tend\n\n\tlocal function load(player: Player)\n\t\tlocal ok, data = true, nil\n\t\tif store then\n\t\t\tok, data = pcall(function()\n\t\t\t\treturn store:GetAsync(keyOf(player))\n\t\t\tend)\n\t\tend\n\t\t-- Pass 4 round 8: a failed load keeps the session in memory but never writes blank data over\n\t\t-- the stored collection and pity; saveProfile skips unsafe players for the whole session.\n\t\tif not ok or (data ~= nil and type(data) ~= "table") then\n\t\t\tunsafe[player] = true\n\t\t\t-- Pass 30 round 12: guard the player.Name read for the load warn inside pcall.\n\t\t\tlocal okName, playerName = pcall(function()\n\t\t\t\treturn player.Name\n\t\t\tend)\n\t\t\t-- Pass 35 round 04: guard the load failed warn inside pcall.\n\t\t\tpcall(function()\n\t\t\t\twarn("[DeepWell] load failed for " .. tostring(if okName then playerName else "?") .. "; saving is off for this session")\n\t\t\tend)\n\t\telse\n\t\t\t-- Pass 41 round 20: guard the unsafe clear inside pcall.\n\t\t\tpcall(function()\n\t\t\t\tunsafe[player] = nil\n\t\t\tend)\n\t\tend\n\t\tlocal p = blank()\n\t\tif type(data) == "table" then\n\t\t\t-- Pass 41 round 18: guard the stored profile fields inside pcall.\n\t\t\tpcall(function()\n\t\t\t\tp.dust = storedNumber(data.dust)\n\t\t\t\tp.pityA = storedNumber(data.pityA)\n\t\t\t\tp.pityS = storedNumber(data.pityS)\n\t\t\t\tp.pulls = storedNumber(data.pulls)\n\t\t\t\tp.refundOwed = storedNumber(data.refundOwed)\n\t\t\tend)\n\t\t\tp.dust = safeWhole(p.dust, 1000000000000)\n\t\t\tp.pityA = safeWhole(p.pityA, 40)\n\t\t\tp.pityS = safeWhole(p.pityS, 200)\n\t\t\tp.pulls = safeWhole(p.pulls, 1000000000)\n\t\t\tp.refundOwed = safeWhole(p.refundOwed, 1000000000)\n\t\t\tlocal cleanCollection = {}\n\t\t\t-- Pass 36 round 04: guard the collection scan inside pcall.\n\t\t\tpcall(function()\n\t\t\t\tif type(data.collection) == "table" then\n\t\t\t\t\tfor _, girl in ipairs(DeepWell.GIRLS) do\n\t\t\t\t\t\tlocal count = safeWhole(data.collection[girl.id], 1000000)\n\t\t\t\t\t\tif count > 0 then\n\t\t\t\t\t\t\tcleanCollection[girl.id] = count\n\t\t\t\t\t\tend\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend)\n\t\t\t-- Pass 41 round 19: guard the clean collection store inside pcall.\n\t\t\tpcall(function()\n\t\t\t\tp.collection = cleanCollection\n\t\t\tend)\n\t\tend\n\t\t-- Pass 40 round 20: guard the profile store inside pcall.\n\t\tpcall(function()\n\t\t\tprofiles[player] = p\n\t\tend)\n\t\t-- Pass 30 round 11: guard the load push call inside pcall.\n\t\tpcall(function()\n\t\t\tpush(player)\n\t\tend)\n\tend\n\n\tfor _, player in ipairs(Players:GetPlayers()) do\n\t\t-- Pass 29 round 18: guard each player load spawn inside pcall.\n\t\tpcall(function()\n\t\t\ttask.spawn(load, player)\n\t\tend)\n\tend\n\t-- Pass 27 round 20: guard the PlayerAdded connection inside pcall.\n\tlocal okPlayerAdded = pcall(function()\n\tPlayers.PlayerAdded:Connect(function(player)\n\t\tload(player)\n\t\t-- Pass 29 round 19: guard the open send inside pcall.\n\t\tpcall(function()\n\t\t\topen:FireClient(player, DeepWell.state(player))\n\t\tend)\n\tend)\n\tend)\n\t-- Pass 27 round 20: guard the PlayerRemoving connection inside pcall.\n\tlocal okPlayerRemoving = pcall(function()\n\tPlayers.PlayerRemoving:Connect(function(player)\n\t\tsaveProfile(player)\n\t\tprofiles[player] = nil\n\t\tunsafe[player] = nil\n\t\tbusy[player] = nil\n\t\tnextPullAt[player] = nil\n\tend)\n\tend)\n\n\t-- Pass 29 round 20: guard the girl spawn call inside pcall.\n\tpcall(function()\n\t\tspawnGirls()\n\tend)\n\t-- the girls turn to players through People.stand now\n\t-- periodic save, so a crash does not lose a pull\n\ttask.spawn(function()\n\t\twhile true do\n\t\t\ttask.wait(60)\n\t\t\tfor player in pairs(profiles) do\n\t\t\t\t-- Pass 30 round 13: guard each periodic save call inside pcall.\n\t\t\t\tpcall(function()\n\t\t\t\t\tsaveProfile(player)\n\t\t\t\tend)\n\t\t\tend\n\t\tend\n\tend)\n\t-- Pass 35 round 03: guard the portal summary print inside pcall.\n\tpcall(function()\n\t\tprint("[DeepWell] portal at", DeepWell.PORTAL, "girls", #DeepWell.GIRLS)\n\tend)\nend\n\nreturn DeepWell\n' : endPaidPull(player, ok and type(result) == "table" and result.ok == true)
 
 ======================================================================
 FAIL: test_two_pulls_in_the_same_frame_charge_once (test_map_pass4_round6.MapPass4Round6.test_two_pulls_in_the_same_frame_charge_once)
@@ -359,12 +359,12 @@ Traceback (most recent call last):
     self.run_spec(SPEC_SAME_FRAME, "PASS4 R6 SAME FRAME OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round6.py", line 332, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x0000595cb6f84ab0	girls	2
-/tmp/tmpscahpd17/well.spec.luau:217: BAD loaded balance is 500
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x0000601576a22ab0	girls	2
+/tmp/tmpxjc1uop9/well.spec.luau:217: BAD loaded balance is 500
 stacktrace:
 [C] function error
-/tmp/tmpscahpd17/well.spec.luau:217 function want
-/tmp/tmpscahpd17/well.spec.luau:1797
+/tmp/tmpxjc1uop9/well.spec.luau:217 function want
+/tmp/tmpxjc1uop9/well.spec.luau:1797
 
 
 ======================================================================
@@ -375,12 +375,12 @@ Traceback (most recent call last):
     self.run_spec(SPEC_BULK, "PASS4 R7 BULK REFUND OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round7.py", line 326, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x000059685c0a2b10	girls	2
-/tmp/tmpemtoc9_7/well.spec.luau:217: BAD bulk succeeds
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x0000571cb9884b10	girls	2
+/tmp/tmp6dyi7d55/well.spec.luau:217: BAD bulk succeeds
 stacktrace:
 [C] function error
-/tmp/tmpemtoc9_7/well.spec.luau:217 function want
-/tmp/tmpemtoc9_7/well.spec.luau:1799
+/tmp/tmp6dyi7d55/well.spec.luau:217 function want
+/tmp/tmp6dyi7d55/well.spec.luau:1799
 
 
 ======================================================================
@@ -391,12 +391,12 @@ Traceback (most recent call last):
     self.run_spec(SPEC_SINGLE, "PASS4 R7 DUPLICATE REFUND OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round7.py", line 326, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x000064972ff51b00	girls	2
-/tmp/tmpf130m127/well.spec.luau:217: BAD pull succeeds
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x000055a262d23b00	girls	2
+/tmp/tmppgd6vkoy/well.spec.luau:217: BAD pull succeeds
 stacktrace:
 [C] function error
-/tmp/tmpf130m127/well.spec.luau:217 function want
-/tmp/tmpf130m127/well.spec.luau:1799
+/tmp/tmppgd6vkoy/well.spec.luau:217 function want
+/tmp/tmppgd6vkoy/well.spec.luau:1799
 
 
 ======================================================================
@@ -407,12 +407,12 @@ Traceback (most recent call last):
     self.run_spec(SPEC_PERIODIC, "PASS4 R8 PERIODIC KEEPS OLD OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round8.py", line 331, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005cf5164acc90	girls	2
-/tmp/tmpq_fd95tz/well.spec.luau:217: BAD successful load saves once, got 0
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005707cde0cc80	girls	2
+/tmp/tmpj26aru9c/well.spec.luau:217: BAD successful load saves once, got 0
 stacktrace:
 [C] function error
-/tmp/tmpq_fd95tz/well.spec.luau:217 function want
-/tmp/tmpq_fd95tz/well.spec.luau:1818
+/tmp/tmpj26aru9c/well.spec.luau:217 function want
+/tmp/tmpj26aru9c/well.spec.luau:1818
 
 
 ======================================================================
@@ -423,12 +423,12 @@ Traceback (most recent call last):
     self.run_spec(SPEC_REMOVE, "PASS4 R8 REMOVE KEEPS OLD OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round8.py", line 331, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005a674f56ca70	girls	2
-/tmp/tmp8oum2_uv/well.spec.luau:217: BAD failed load starts with a blank session profile
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00006519ff189a70	girls	2
+/tmp/tmpf5f9tir3/well.spec.luau:217: BAD failed load starts with a blank session profile
 stacktrace:
 [C] function error
-/tmp/tmp8oum2_uv/well.spec.luau:217 function want
-/tmp/tmp8oum2_uv/well.spec.luau:1800
+/tmp/tmpf5f9tir3/well.spec.luau:217 function want
+/tmp/tmpf5f9tir3/well.spec.luau:1800
 
 
 ======================================================================
@@ -439,10 +439,10 @@ Traceback (most recent call last):
     self.run_spec(SPEC_CAMERA_SWAP, "PASS5 R19 CAMERA SWAP OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round19.py", line 310, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpd1j1_h4n/deep.spec.luau:406: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmp9mz6gydb/deep.spec.luau:406: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpd1j1_h4n/deep.spec.luau:406 function makeButton
-/tmp/tmpd1j1_h4n/deep.spec.luau:414
+/tmp/tmp9mz6gydb/deep.spec.luau:406 function makeButton
+/tmp/tmp9mz6gydb/deep.spec.luau:414
 
 
 ======================================================================
@@ -453,10 +453,10 @@ Traceback (most recent call last):
     self.run_spec(SPEC_NO_CAMERA, "PASS5 R19 NO CAMERA OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round19.py", line 310, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpddwi681z/deep.spec.luau:406: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpny_cce61/deep.spec.luau:406: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpddwi681z/deep.spec.luau:406 function makeButton
-/tmp/tmpddwi681z/deep.spec.luau:414
+/tmp/tmpny_cce61/deep.spec.luau:406 function makeButton
+/tmp/tmpny_cce61/deep.spec.luau:414
 
 
 ======================================================================
@@ -467,11 +467,11 @@ Traceback (most recent call last):
     self.run_spec(SPEC_BOTH, "PASS5 R6 BOTH OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round6.py", line 188, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpd4muz8mn/regrow.spec.luau:80: BAD both seams spent
+AssertionError: 0 != 1 : /tmp/tmpqvu3knf1/regrow.spec.luau:80: BAD both seams spent
 stacktrace:
 [C] function error
-/tmp/tmpd4muz8mn/regrow.spec.luau:80 function want
-/tmp/tmpd4muz8mn/regrow.spec.luau:692
+/tmp/tmpqvu3knf1/regrow.spec.luau:80 function want
+/tmp/tmpqvu3knf1/regrow.spec.luau:692
 
 
 ======================================================================
@@ -482,11 +482,11 @@ Traceback (most recent call last):
     self.run_spec(SPEC_OUTSIDE, "PASS5 R6 OUTSIDE OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round6.py", line 188, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmplvjfst74/regrow.spec.luau:80: BAD outside seam breaks and is spent
+AssertionError: 0 != 1 : /tmp/tmp9c5zo_2v/regrow.spec.luau:80: BAD outside seam breaks and is spent
 stacktrace:
 [C] function error
-/tmp/tmplvjfst74/regrow.spec.luau:80 function want
-/tmp/tmplvjfst74/regrow.spec.luau:689
+/tmp/tmp9c5zo_2v/regrow.spec.luau:80 function want
+/tmp/tmp9c5zo_2v/regrow.spec.luau:689
 
 
 ======================================================================
@@ -497,9 +497,9 @@ Traceback (most recent call last):
     self.run_spec(SPEC_FACE, "PASS5 R8 FACE OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round8.py", line 206, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp7bhwg4vj/seams.spec.luau:297: attempt to index nil with 'X'
+AssertionError: 0 != 1 : /tmp/tmp917tat45/seams.spec.luau:297: attempt to index nil with 'X'
 stacktrace:
-/tmp/tmp7bhwg4vj/seams.spec.luau:297
+/tmp/tmp917tat45/seams.spec.luau:297
 
 
 ======================================================================
@@ -510,11 +510,11 @@ Traceback (most recent call last):
     self.run_spec(SPEC_PROMPT_ATTRS, "PASS5 R9 PROMPT ATTRS OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round9.py", line 200, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmplxlxm7gj/attrs.spec.luau:78: BAD first prompt hit publishes MineStr 1
+AssertionError: 0 != 1 : /tmp/tmp5kl4xst2/attrs.spec.luau:78: BAD first prompt hit publishes MineStr 1
 stacktrace:
 [C] function error
-/tmp/tmplxlxm7gj/attrs.spec.luau:78 function want
-/tmp/tmplxlxm7gj/attrs.spec.luau:684
+/tmp/tmp5kl4xst2/attrs.spec.luau:78 function want
+/tmp/tmp5kl4xst2/attrs.spec.luau:684
 
 
 ======================================================================
@@ -525,11 +525,11 @@ Traceback (most recent call last):
     self.run_spec(SPEC_QUIET_ATTRS, "PASS5 R9 QUIET ATTRS OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round9.py", line 200, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpeb6gt4uv/attrs.spec.luau:78: BAD quiet break still spends the seam
+AssertionError: 0 != 1 : /tmp/tmp3ai_wrs4/attrs.spec.luau:78: BAD quiet break still spends the seam
 stacktrace:
 [C] function error
-/tmp/tmpeb6gt4uv/attrs.spec.luau:78 function want
-/tmp/tmpeb6gt4uv/attrs.spec.luau:689
+/tmp/tmp3ai_wrs4/attrs.spec.luau:78 function want
+/tmp/tmp3ai_wrs4/attrs.spec.luau:689
 
 
 ======================================================================
@@ -541,11 +541,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass6_round2.py", line 182, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [BETA] mining ready and regrowing, nodes = 0, prompts = 1
-/tmp/tmpy7_mr74z/mining_prompts.spec.luau:84: BAD firing the outside prompt runs onPrompt
+/tmp/tmpjdn4_1hb/mining_prompts.spec.luau:84: BAD firing the outside prompt runs onPrompt
 stacktrace:
 [C] function error
-/tmp/tmpy7_mr74z/mining_prompts.spec.luau:84 function want
-/tmp/tmpy7_mr74z/mining_prompts.spec.luau:694
+/tmp/tmpjdn4_1hb/mining_prompts.spec.luau:84 function want
+/tmp/tmpjdn4_1hb/mining_prompts.spec.luau:694
 
 
 ======================================================================
@@ -556,9 +556,9 @@ Traceback (most recent call last):
     self.run_spec(SPEC_PHYSICAL, "PASS6 R3 PHYSICAL OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass6_round3.py", line 173, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpgr3jgx_7/seam_box.spec.luau:328: attempt to index nil with 'X'
+AssertionError: 0 != 1 : /tmp/tmph50lsayh/seam_box.spec.luau:328: attempt to index nil with 'X'
 stacktrace:
-/tmp/tmpgr3jgx_7/seam_box.spec.luau:328
+/tmp/tmph50lsayh/seam_box.spec.luau:328
 
 
 ======================================================================
@@ -569,9 +569,9 @@ Traceback (most recent call last):
     self.run_spec(SPEC_SEAMS, "PASS6 R3 SEAMS OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass6_round3.py", line 173, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp8nhvxkuh/seam_box.spec.luau:329: attempt to index nil with 'X'
+AssertionError: 0 != 1 : /tmp/tmpmu2kwvv3/seam_box.spec.luau:329: attempt to index nil with 'X'
 stacktrace:
-/tmp/tmp8nhvxkuh/seam_box.spec.luau:329
+/tmp/tmpmu2kwvv3/seam_box.spec.luau:329
 
 
 ======================================================================
@@ -580,10 +580,10 @@ FAIL: test_headless_nil_camera_and_swap_resize_the_hint (test_map_pass6_round8.M
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass6_round8.py", line 115, in test_headless_nil_camera_and_swap_resize_the_hint
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp2re4ac0e/minehint.spec.luau:44: attempt to call a nil value
+AssertionError: 0 != 1 : /tmp/tmpzj33ab23/minehint.spec.luau:44: attempt to call a nil value
 stacktrace:
-/tmp/tmp2re4ac0e/minehint.spec.luau:44 function screenWidth
-/tmp/tmp2re4ac0e/minehint.spec.luau:51
+/tmp/tmpzj33ab23/minehint.spec.luau:44 function screenWidth
+/tmp/tmpzj33ab23/minehint.spec.luau:51
 
 
 ======================================================================
@@ -595,9 +595,9 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass6_round9.py", line 67, in run_juice
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
-/tmp/tmp4w2y5u0n/juice6.spec.luau:4753: attempt to call a nil value
+/tmp/tmpvtf9iffl/juice6.spec.luau:5037: attempt to call a nil value
 stacktrace:
-/tmp/tmp4w2y5u0n/juice6.spec.luau:4753
+/tmp/tmpvtf9iffl/juice6.spec.luau:5037
 
 
 ======================================================================
@@ -609,9 +609,9 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass6_round9.py", line 67, in run_juice
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
-/tmp/tmpcxbtrtg7/juice6.spec.luau:4753: attempt to call a nil value
+/tmp/tmpvvzgrw0w/juice6.spec.luau:5037: attempt to call a nil value
 stacktrace:
-/tmp/tmpcxbtrtg7/juice6.spec.luau:4753
+/tmp/tmpvvzgrw0w/juice6.spec.luau:5037
 
 
 ======================================================================
@@ -622,12 +622,12 @@ Traceback (most recent call last):
     self.run_headless(SPEC_BULK, "PASS7 R1 BULK OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round1.py", line 77, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005ded54d64b00	girls	2
-/tmp/tmpkl4bp09s/well7.spec.luau:219: BAD reason wallet refused, got bad player
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x000058c63b70eb00	girls	2
+/tmp/tmpu25syj4k/well7.spec.luau:219: BAD reason wallet refused, got bad player
 stacktrace:
 [C] function error
-/tmp/tmpkl4bp09s/well7.spec.luau:219 function want
-/tmp/tmpkl4bp09s/well7.spec.luau:1803
+/tmp/tmpu25syj4k/well7.spec.luau:219 function want
+/tmp/tmpu25syj4k/well7.spec.luau:1803
 
 
 ======================================================================
@@ -638,12 +638,12 @@ Traceback (most recent call last):
     self.run_headless(SPEC_PULL, "PASS7 R1 PULL OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round1.py", line 77, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x0000646046b45ab0	girls	2
-/tmp/tmpy46mr6ga/well7.spec.luau:219: BAD reason wallet refused, got bad player
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005d5338462ab0	girls	2
+/tmp/tmpoe906z03/well7.spec.luau:219: BAD reason wallet refused, got bad player
 stacktrace:
 [C] function error
-/tmp/tmpy46mr6ga/well7.spec.luau:219 function want
-/tmp/tmpy46mr6ga/well7.spec.luau:1803
+/tmp/tmpoe906z03/well7.spec.luau:219 function want
+/tmp/tmpoe906z03/well7.spec.luau:1803
 
 
 ======================================================================
@@ -654,10 +654,10 @@ Traceback (most recent call last):
     self.run_headless(SPEC_FALLBACK, "PASS7 R13 FALLBACK OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round13.py", line 81, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp70nhfnhd/deep713.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpqu4kztws/deep713.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmp70nhfnhd/deep713.spec.luau:410 function makeButton
-/tmp/tmp70nhfnhd/deep713.spec.luau:423
+/tmp/tmpqu4kztws/deep713.spec.luau:410 function makeButton
+/tmp/tmpqu4kztws/deep713.spec.luau:423
 
 
 ======================================================================
@@ -668,10 +668,10 @@ Traceback (most recent call last):
     self.run_headless(SPEC_FRESH, "PASS7 R13 FRESH OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round13.py", line 81, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp9q_ngtxu/deep713.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpi0lj_b2r/deep713.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmp9q_ngtxu/deep713.spec.luau:410 function makeButton
-/tmp/tmp9q_ngtxu/deep713.spec.luau:423
+/tmp/tmpi0lj_b2r/deep713.spec.luau:410 function makeButton
+/tmp/tmpi0lj_b2r/deep713.spec.luau:423
 
 
 ======================================================================
@@ -682,10 +682,10 @@ Traceback (most recent call last):
     self.run_headless(SPEC_REFUSED, "PASS7 R14 REFUSED OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round14.py", line 63, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpalz4iopb/deep714.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmp_c9dil8a/deep714.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpalz4iopb/deep714.spec.luau:410 function makeButton
-/tmp/tmpalz4iopb/deep714.spec.luau:423
+/tmp/tmp_c9dil8a/deep714.spec.luau:410 function makeButton
+/tmp/tmp_c9dil8a/deep714.spec.luau:423
 
 
 ======================================================================
@@ -696,10 +696,10 @@ Traceback (most recent call last):
     self.run_headless(SPEC_STALE, "PASS7 R14 STALE OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round14.py", line 63, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpsf_7fo34/deep714.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpn9imsmnq/deep714.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpsf_7fo34/deep714.spec.luau:410 function makeButton
-/tmp/tmpsf_7fo34/deep714.spec.luau:423
+/tmp/tmpn9imsmnq/deep714.spec.luau:410 function makeButton
+/tmp/tmpn9imsmnq/deep714.spec.luau:423
 
 
 ======================================================================
@@ -711,11 +711,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round16.py", line 182, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [ToolUse] ready: HG_ToolRemotes.HG_ToolUse guards sack, lantern, spyglass, shield, bandage, pickaxe
-/tmp/tmptxo9xgv0/tooluse716.spec.luau:91: BAD first lantern use lights
+/tmp/tmpukxrk6jf/tooluse716.spec.luau:91: BAD first lantern use lights
 stacktrace:
 [C] function error
-/tmp/tmptxo9xgv0/tooluse716.spec.luau:91 function want
-/tmp/tmptxo9xgv0/tooluse716.spec.luau:411
+/tmp/tmpukxrk6jf/tooluse716.spec.luau:91 function want
+/tmp/tmpukxrk6jf/tooluse716.spec.luau:411
 
 
 ======================================================================
@@ -727,11 +727,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round16.py", line 182, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [ToolUse] ready: HG_ToolRemotes.HG_ToolUse guards sack, lantern, spyglass, shield, bandage, pickaxe
-/tmp/tmpwr91baa9/tooluse716.spec.luau:91: BAD both tools on
+/tmp/tmpd1fglegf/tooluse716.spec.luau:91: BAD both tools on
 stacktrace:
 [C] function error
-/tmp/tmpwr91baa9/tooluse716.spec.luau:91 function want
-/tmp/tmpwr91baa9/tooluse716.spec.luau:412
+/tmp/tmpd1fglegf/tooluse716.spec.luau:91 function want
+/tmp/tmpd1fglegf/tooluse716.spec.luau:412
 
 
 ======================================================================
@@ -743,11 +743,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round17.py", line 84, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [ToolUse] ready: HG_ToolRemotes.HG_ToolUse guards sack, lantern, spyglass, shield, bandage, pickaxe
-/tmp/tmpx1phazbo/tooluse717.spec.luau:91: BAD two players get one timer each, got 0
+/tmp/tmp0pq3e038/tooluse717.spec.luau:91: BAD two players get one timer each, got 0
 stacktrace:
 [C] function error
-/tmp/tmpx1phazbo/tooluse717.spec.luau:91 function want
-/tmp/tmpx1phazbo/tooluse717.spec.luau:414
+/tmp/tmp0pq3e038/tooluse717.spec.luau:91 function want
+/tmp/tmp0pq3e038/tooluse717.spec.luau:414
 
 
 ======================================================================
@@ -759,11 +759,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round17.py", line 84, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [ToolUse] ready: HG_ToolRemotes.HG_ToolUse guards sack, lantern, spyglass, shield, bandage, pickaxe
-/tmp/tmp7dhpds2s/tooluse717.spec.luau:91: BAD first use accepted and timer queued, got 0
+/tmp/tmpssiw8bjr/tooluse717.spec.luau:91: BAD first use accepted and timer queued, got 0
 stacktrace:
 [C] function error
-/tmp/tmp7dhpds2s/tooluse717.spec.luau:91 function want
-/tmp/tmp7dhpds2s/tooluse717.spec.luau:419
+/tmp/tmpssiw8bjr/tooluse717.spec.luau:91 function want
+/tmp/tmpssiw8bjr/tooluse717.spec.luau:419
 
 
 ======================================================================
@@ -775,11 +775,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round4.py", line 213, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
-/tmp/tmp157ngda_/toolinput74.spec.luau:101: BAD spyglass zooms camera A, got 70
+/tmp/tmphlhksq80/toolinput74.spec.luau:101: BAD spyglass zooms camera A, got 70
 stacktrace:
 [C] function error
-/tmp/tmp157ngda_/toolinput74.spec.luau:101 function want
-/tmp/tmp157ngda_/toolinput74.spec.luau:526
+/tmp/tmphlhksq80/toolinput74.spec.luau:101 function want
+/tmp/tmphlhksq80/toolinput74.spec.luau:526
 
 
 ======================================================================
@@ -791,11 +791,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round4.py", line 213, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
-/tmp/tmp0fvirtga/toolinput74.spec.luau:101: BAD swap once keeps both cameras right
+/tmp/tmpm2jhpq30/toolinput74.spec.luau:101: BAD swap once keeps both cameras right
 stacktrace:
 [C] function error
-/tmp/tmp0fvirtga/toolinput74.spec.luau:101 function want
-/tmp/tmp0fvirtga/toolinput74.spec.luau:528
+/tmp/tmpm2jhpq30/toolinput74.spec.luau:101 function want
+/tmp/tmpm2jhpq30/toolinput74.spec.luau:528
 
 
 ======================================================================
@@ -807,11 +807,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round5.py", line 73, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
-/tmp/tmpvj9e468y/toolinput75.spec.luau:101: BAD blocking shield turns pale
+/tmp/tmpz81c40pd/toolinput75.spec.luau:101: BAD blocking shield turns pale
 stacktrace:
 [C] function error
-/tmp/tmpvj9e468y/toolinput75.spec.luau:101 function want
-/tmp/tmpvj9e468y/toolinput75.spec.luau:524
+/tmp/tmpz81c40pd/toolinput75.spec.luau:101 function want
+/tmp/tmpz81c40pd/toolinput75.spec.luau:524
 
 
 ======================================================================
@@ -823,11 +823,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round5.py", line 73, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
-/tmp/tmppv26eo81/toolinput75.spec.luau:101: BAD blocking shield turns pale
+/tmp/tmpf59s30q3/toolinput75.spec.luau:101: BAD blocking shield turns pale
 stacktrace:
 [C] function error
-/tmp/tmppv26eo81/toolinput75.spec.luau:101 function want
-/tmp/tmppv26eo81/toolinput75.spec.luau:524
+/tmp/tmpf59s30q3/toolinput75.spec.luau:101 function want
+/tmp/tmpf59s30q3/toolinput75.spec.luau:524
 
 
 ======================================================================
@@ -839,11 +839,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round8.py", line 159, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [BETA] mining ready and regrowing, nodes = 0, prompts = 1
-/tmp/tmph3ggd3gv/mining78.spec.luau:135: BAD firing the created prompt counts one hit, got 0
+/tmp/tmpe8dk_exm/mining78.spec.luau:135: BAD firing the created prompt counts one hit, got 0
 stacktrace:
 [C] function error
-/tmp/tmph3ggd3gv/mining78.spec.luau:135 function want
-/tmp/tmph3ggd3gv/mining78.spec.luau:749
+/tmp/tmpe8dk_exm/mining78.spec.luau:135 function want
+/tmp/tmpe8dk_exm/mining78.spec.luau:749
 
 
 ======================================================================
@@ -855,11 +855,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass8_round2.py", line 66, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
-/tmp/tmp4fzk_tk4/tool82.spec.luau:101: BAD spyglass zooms camera A, got 70
+/tmp/tmp7q28cbq9/tool82.spec.luau:101: BAD spyglass zooms camera A, got 70
 stacktrace:
 [C] function error
-/tmp/tmp4fzk_tk4/tool82.spec.luau:101 function want
-/tmp/tmp4fzk_tk4/tool82.spec.luau:526
+/tmp/tmp7q28cbq9/tool82.spec.luau:101 function want
+/tmp/tmp7q28cbq9/tool82.spec.luau:526
 
 
 ======================================================================
@@ -870,10 +870,10 @@ Traceback (most recent call last):
     self.run_headless(SPEC_RACE, "PASS8 R20 RACE OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass8_round20.py", line 76, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpbht0fnu9/deep820.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpz3s696o8/deep820.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpbht0fnu9/deep820.spec.luau:410 function makeButton
-/tmp/tmpbht0fnu9/deep820.spec.luau:423
+/tmp/tmpz3s696o8/deep820.spec.luau:410 function makeButton
+/tmp/tmpz3s696o8/deep820.spec.luau:423
 
 
 ======================================================================
@@ -884,10 +884,10 @@ Traceback (most recent call last):
     self.run_headless(SPEC_RETRY, "PASS8 R4 RETRY OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass8_round4.py", line 67, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpovd2qxe1/deep84.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpxn67ulp9/deep84.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpovd2qxe1/deep84.spec.luau:410 function makeButton
-/tmp/tmpovd2qxe1/deep84.spec.luau:423
+/tmp/tmpxn67ulp9/deep84.spec.luau:410 function makeButton
+/tmp/tmpxn67ulp9/deep84.spec.luau:423
 
 
 ======================================================================
@@ -898,13 +898,13 @@ Traceback (most recent call last):
     self.run_headless(SPEC_APPLY, "PASS9 R12 APPLY OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass9_round12.py", line 64, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpa4tx6w6u/deep912.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpuvv94y7v/deep912.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpa4tx6w6u/deep912.spec.luau:410 function makeButton
-/tmp/tmpa4tx6w6u/deep912.spec.luau:423
+/tmp/tmpuvv94y7v/deep912.spec.luau:410 function makeButton
+/tmp/tmpuvv94y7v/deep912.spec.luau:423
 
 
 ----------------------------------------------------------------------
-Ran 1721 tests in 1.011s
+Ran 1721 tests in 0.901s
 
 FAILED (failures=66, errors=1, skipped=825)
