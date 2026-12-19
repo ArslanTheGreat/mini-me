@@ -5665,3 +5665,28 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 | npc pass 48 | 18 | Fault: An open card detail overlay does not close TalkBox. Fix: panelOpen reads the visible Card detail overlay under GirlCards, so each detail card closes the talk. TEST ONLY. | 6d6ab1dae | TEST ONLY |
 | npc pass 48 | 19 | Fault: A talk opened over a panel still shows the box and leaves the NPC held. Fix: TalkBox.say refuses over an open panel before showing, hides quietly, gives walk back and sends closed to the server. TEST ONLY. | 6d6ab1dae | TEST ONLY |
 | npc pass 48 | 20 | Fault: A second talk keeps the first talk's page and can restore walk mid-switch. Fix: TalkBox.say resets TalkPage to 1 and keeps the walk stopped without calling giveWalkBack between talks. TEST ONLY. | 6d6ab1dae | TEST ONLY |
+| Card audit pass 49 | 01 | Pass 49 round 01: the card line size is raised to a phone-readable 14 px floor. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 02 | Pass 49 round 02: every face and detail label renders readable on a 320-430 px phone. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 03 | Pass 49 round 03: face rarity, ability and stat rows are rebalanced inside DATA for 14 px text. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 04 | Pass 49 round 04: the rarity row fits the widest tier word at 14 px and never shrinks below it. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 05 | Pass 49 round 05: the face stat line uses 14 px and the compact form for 3-digit level and 100% bond. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 06 | Pass 49 round 06: the rank letter keeps full size inside its 20 x 20 badge, with no 10 px fallback. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 07 | Pass 49 round 07: every rank letter contrasts on the dark badge and stays readable at 320 px. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 08 | Pass 49 round 08: the not-met location and tag use PAPER on a darker veil for strong contrast. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 09 | Pass 49 round 09: detail page text pairs keep 4.5:1 contrast and facts stops shrinking. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 10 | Pass 49 round 10: the detail facts line fits at 14 px on 320-430 px phones. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 11 | Pass 49 round 11: the bottom bond and heritage boxes are tall enough for 14 px text at 320. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 12 | Pass 49 round 12: the ability sentence stays at 14 px and wraps in its box at 320 px. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 13 | Pass 49 round 13: every detail label uses the 14 px line size and fixed, non-scaled text. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 14 | Pass 49 round 14: a single long name word is cut by UTF-8 character and width with '...' on the face. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 15 | Pass 49 round 15: a single long ability word fits the 108 px face row at 14 px with '...'. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 16 | Pass 49 round 16: a single long detail name fits the 320 px heading width with '...'. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 17 | Pass 49 round 17: an accented single long word is cut on a UTF-8 boundary and still fits. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 18 | Pass 49 round 18: 3-digit level and 4-digit count inputs never clip the face stat row. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 19 | Pass 49 round 19: 3-digit level and 100% bond fit the detail bond line at 320 px. TEST ONLY. | 17f97bb46 | TEST ONLY |
+| Card audit pass 49 | 20 | Pass 49 round 20: card style guard, mirror copies and one TextScaled stay intact. Tests and proof: 20 tests failed first (failures=20) then 20 OK, card suite 1118 OK (skipped 34), proof captures/card-audit-pass49/, doc CARD-AUDIT-PASS49, count mirror 9189 on merged tree. TEST ONLY. | 17f97bb46 | TEST ONLY |
+
+## 2026-12-18 23:45 CST - card audit pass 49 closed (TEST ONLY)
+
+- Card audit pass 49 landed on main `cd4138b71` with fix/tests `17f97bb46`: 20 fresh fail-first phone-readability rounds on face/detail text sizes at 320-430 px, contrast pairs, growing numbers, rank badge legibility and long single words; focused 20 OK, card suite 1118 OK (skipped=34), count mirror 9189 on merged tree (origin/main `2e5c54a4a` kept both sides in `5e2ac8496`), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass49/, doc CARD-AUDIT-PASS49.md.
+- Owed: TahaLaptop Studio Play check of pass 49 items 1-6; TEST ONLY, 0 Studio Play frames, no save, no publish.

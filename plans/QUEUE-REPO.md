@@ -1,3 +1,8 @@
+## 2026-12-18 23:45 CST - card audit pass 49 closed (TEST ONLY)
+
+- Card audit pass 49 landed on main `cd4138b71` with fix/tests `17f97bb46`: 20 fresh fail-first phone-readability rounds measured face/detail sizes at 320-430 px, contrast pairs, growing numbers, rank badge legibility and long single words. LINE_SIZE 12 -> 14; face rows rebalanced inside DATA; facts fixed 14 px compact; bond/heritage boxes raised; weak cover/heritage contrast fixed; rank 10 px fallback removed; fitFaceText width-cuts long words with `...`. Focused 20 OK, card suite 1118 OK (skipped=34), count mirror 9189 on merged tree, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass49/, doc CARD-AUDIT-PASS49.md.
+- Origin/main `2e5c54a4a` merged keeping both sides in `5e2ac8496`; final count mirror 9189.
+- Owed: TahaLaptop Studio Play check of pass 49 items 1-6; TEST ONLY, 0 Studio Play frames, no save, no publish.
 ## 2026-12-18 23:41 CST - map audit pass 47 closed (TEST ONLY)
 
 - Map audit pass 47 landed on main `b594903fa` (pass 46) with fix/tests `1a75f7633`: 20 fresh fail-first non-mine guard, head clearance, jump-stuck, travel door and fall recovery rounds in RusticFinish, RusticLook, GreatTreeRoute, FallSave, TravelDoors and Claim; focused 20 OK; own-lane pins 140 OK (stale pins refreshed in test_map_pass45_round01/02/03/05/10, test_map_pass46_round02, test_map_pass28_round06, test_map_pass3_round7); map suite 1681 tests with 66 pre-existing outside-lane failures and 1 error; count mirror 9129; proof ledger clean; queue_check OK; 20 map pass 47 TEST ONLY ledger rows; proof captures/map-audit-pass47/; doc docs/MAP-AUDIT-PASS47.md; 5 BETA/map pairs byte-identical, FallSave map copy got the same fixes.
