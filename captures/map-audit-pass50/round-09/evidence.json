@@ -1,0 +1,15 @@
+{
+  "pass": 50,
+  "round": 9,
+  "map_file": "projects/hidden-gems-beta/src/server/Claim.luau",
+  "map_copy": "projects/hidden-gems/Server/Claim.luau",
+  "function": "board()",
+  "fault": "The claim sign lines sat at the top of the board with a large blank band below.",
+  "fix": "Centre the claim UIListLayout vertically.",
+  "test": "scripts/test/test_map_pass50_round09.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae71b29",
+  "studio_play_frames": 0,
+  "test_only": true
+}

@@ -1,0 +1,15 @@
+{
+  "pass": 50,
+  "round": 11,
+  "map_file": "projects/hidden-gems-beta/src/server/Claim.luau",
+  "map_copy": "projects/hidden-gems/Server/Claim.luau",
+  "function": "setLine()",
+  "fault": "setLine kept a stale colour when called with nil, so a cleared line could colour later text wrong.",
+  "fix": "Reset the line ink to the default light colour when colour is nil.",
+  "test": "scripts/test/test_map_pass50_round11.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae71b29",
+  "studio_play_frames": 0,
+  "test_only": true
+}

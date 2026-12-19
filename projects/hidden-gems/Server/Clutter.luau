@@ -535,8 +535,11 @@ local function carvedSign(cf, s)
 	-- Pass 46: the post and board collided at a path junction. Same look, no collision, so the
 	-- sign never blocks the turn.
 	bx("Sign post", cf * CFrame.new(0, 1.5, 0), Vector3.new(0.22, 3.0, 0.22), C.beam, M.Wood, false)
-	local signBoard = bx("Sign board", cf * CFrame.new(0, 2.6, 0.1) * CFrame.Angles(0, math.rad(-12), math.rad(3)), Vector3.new(2.2, 0.9, 0.14), C.timberPale, M.WoodPlanks, false)
-	bx("Sign mark", cf * CFrame.new(0, 2.6, 0.1) * CFrame.Angles(0, math.rad(-12), math.rad(3)) * CFrame.new(0, 0, 0.09), Vector3.new(0.5, 0.5, 0.05), C.core, M.Neon, false)
+	-- Pass 50: one shared board CFrame keeps the mark locked to the tilted board; it used to repeat the
+	-- tilt and could slide off. The mark back sat 0.005 inside the board face; flush is 0.07 + 0.025.
+	local boardCF = cf * CFrame.new(0, 2.6, 0.1) * CFrame.Angles(0, math.rad(-12), math.rad(3))
+	local signBoard = bx("Sign board", boardCF, Vector3.new(2.2, 0.9, 0.14), C.timberPale, M.WoodPlanks, false)
+	bx("Sign mark", boardCF * CFrame.new(0, 0, 0.095), Vector3.new(0.5, 0.5, 0.05), C.core, M.Neon, false)
 	-- Pass 48: the carved sign looked interactable but had no read prompt. Add a front-side read
 	-- prompt at a sensible distance; the board stays non-colliding and the look does not change.
 	if signBoard then

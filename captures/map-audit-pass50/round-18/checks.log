@@ -1,0 +1,13 @@
+Map audit pass 50 round 18 checks (TEST ONLY)
+fail-first (all 20): Ran 20 tests in 0.007s
+
+FAILED (failures=20)
+focused (all 20): Ran 20 tests in 0.004s
+
+OK
+own-lane pins: Ran 180 tests in 0.028s
+
+OK
+map suite: Ran 1741 tests in 0.859s
+
+FAILED (failures=68, errors=1, skipped=825) (66 prior outside-lane failures plus the 2 card pass 50 pins; 1 pre-existing error)

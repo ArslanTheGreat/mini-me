@@ -298,9 +298,11 @@ function Route.start()
 	light.Brightness = 1.15
 	light.Range = 18
 	light.Parent = lantern
-	local mark = part("Climb mark", CFrame.new(4162.4, 41.0, 759.6) * CFrame.Angles(0, math.rad(-20), 0),
-		Vector3.new(1.6, 1.6, 0.3), P.stone, M.Slate, false)
-	local ring = part("Climb mark ring", CFrame.new(4162.4, 41.0, 759.42) * CFrame.Angles(0, math.rad(-20), 0) * CFrame.Angles(0, math.pi / 2, 0),
+	local markCF = CFrame.new(4162.4, 41.0, 759.6) * CFrame.Angles(0, math.rad(-20), 0)
+	local mark = part("Climb mark", markCF, Vector3.new(1.6, 1.6, 0.3), P.stone, M.Slate, false)
+	-- Pass 50: the ring is placed in the tilted mark's own CFrame, not a copied world CFrame, so it stays
+	-- on the mark face and never slides off or floats in front of it.
+	local ring = part("Climb mark ring", markCF * CFrame.new(0, 0, -0.17) * CFrame.Angles(0, math.pi / 2, 0),
 		Vector3.new(0.34, 1.0, 1.0), P.brass, M.Metal, false)
 	ring.Shape = Enum.PartType.Cylinder
 	local board = Instance.new("BillboardGui")
@@ -308,10 +310,14 @@ function Route.start()
 	board.StudsOffset = Vector3.new(0, 2.2, 0)
 	board.MaxDistance = 80
 	board.Adornee = mark
+	board.LightInfluence = 0
 	board.Parent = mark
 	local label = Instance.new("TextLabel")
 	label.BackgroundTransparency = 1
-	label.Size = UDim2.fromScale(1, 1)
+	-- Pass 50: inset the label so the climb line is not clipped by the billboard edge.
+	label.Size = UDim2.fromScale(0.92, 0.8)
+	label.Position = UDim2.fromScale(0.04, 0.1)
+	label.TextWrapped = false
 	label.Font = Enum.Font.GothamBold
 	label.TextScaled = true
 	label.TextColor3 = Color3.fromRGB(242, 232, 212)

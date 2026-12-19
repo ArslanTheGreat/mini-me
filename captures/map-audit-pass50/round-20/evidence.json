@@ -1,0 +1,15 @@
+{
+  "pass": 50,
+  "round": 20,
+  "map_file": "projects/hidden-gems-beta/src/server/GreatTreeRoute.luau",
+  "map_copy": "projects/hidden-gems/Server/GreatTreeRoute.luau",
+  "function": "build() Climb mark",
+  "fault": "The climb mark billboard stayed light-influenced and went dark at night.",
+  "fix": "Set LightInfluence 0 on the climb mark billboard.",
+  "test": "scripts/test/test_map_pass50_round20.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae71b29",
+  "studio_play_frames": 0,
+  "test_only": true
+}
