@@ -70,4 +70,4 @@ None on this tree. The map suite is green at 1901 tests OK (skipped=825).
 
 ## Not proven
 
-Real Studio Play proof is owed on TahaLaptop Studio: this cloud chat has 0 Play frames. The Wildlife target has source checks and the 20 tests but no separate headless Luau run; the real Luau proof covers the ZoneSoundscape border, bench fade/mix and respawn cases. Owed pass 45-57 Studio Play items also stay owed. No save, no publish. TEST ONLY.
+Real Studio Play proof is owed on TahaLaptop Studio: this cloud chat has 0 Play frames. A real Wildlife headless Luau proof was added in pass 59 at `captures/map-audit-pass58/wildlife-headless-proof.log` (in-range play, out-of-range silence, no arrival burst, two players own zone); the pass 58 ZoneSoundscape proof covers the border, bench fade/mix and respawn cases. Owed pass 45-57 Studio Play items also stay owed. No save, no publish. TEST ONLY.

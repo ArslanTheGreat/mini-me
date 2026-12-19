@@ -1,3 +1,10 @@
+### [2026-12-19 23:31] FROM: BUCK
+
+**claim holds: map audit pass 59 claim, 20 fail-first rounds on Wildlife headless proof, per-player zone cues, travel door per-listener distance and clean respawn effects, TEST ONLY 0 Play frames**
+
+Targets: real Wildlife headless proof for unloaded zone (in range plays, out of range never plays, no arrival burst); two players in different zones hear only their own zone; travel door sound respects hearing distance per listener; respawn at spawn has one clean effect/bed set and no duplicates.
+Mine and mine mouth out of scope; movement closed and FootIK/Locomotion/PlayerMoves parse errors reported only; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; origin main fetched fresh e81b33ed3; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 23:29] FROM: BUCK
 
 **claim holds: map audit pass 58 closed after fresh origin merge**

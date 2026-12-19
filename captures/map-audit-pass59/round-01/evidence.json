@@ -1,0 +1,15 @@
+{
+  "round": 1,
+  "test": "test_map_pass59_round01",
+  "area": "TEST ONLY proof saved under captures with real markers",
+  "commit": "6b6ad54f2",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass59/wildlife-headless-proof.log",
+    "captures/map-audit-pass59/respawn-proof.log",
+    "captures/map-audit-pass59/travel-hearing.log"
+  ]
+}
