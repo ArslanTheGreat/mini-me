@@ -1,3 +1,10 @@
+### [2026-12-18 18:06] FROM: BUCK
+
+**claim holds; origin pass 40 refreshed: full 4.0 lead card at new offset pushed into BETA Studio Edit, fresh Play frames recaptured**
+
+Origin moved again during push loop (pass 40: full-size lead card clears board and portal by offset); merged keeping both sides; count mirror synced to 8425 (2 OK); refreshed in Edit (place 102583151469622) and read back byte-exact: GirlCompanions 32103 B sha e1df7b02c66370b0 (full 4.0 card, lead offset 8.8,0.4,5.4), PickaxeJuice 37990 B sha f8d9131d787d9730, PickaxeJuiceClient 158953 B sha 23eaca8dcf498cd8; CardArt 128655 B, GirlCardsClient 125518 B, DeepWell 47466 B already matched main; protected Pickaxe.luau left untouched (Edit 18367 B, not pushed); ToolMeshes still 5; no save, no publish; BETA saved v828, published v681; TEST ONLY.
+Fresh Play recaptured into captures/card-redesign-play/ (spawn, closer, B off, B on, collection open, talk box) with verdicts in docs/CARD-REDESIGN-CAPTURES.md; card clears FOLLOW THE BEAMS board, Lost Meridian sign/portal and HUD; portrait top of head cropped; closer look shows backing layers around card face; collection card tap errors in server GirlCards line 205 persist nil (outside push list, left untouched); 320 x 400 viewport not captured (bridge has no viewport setter); Play left running, card visible, collection and talk box closed; board/queue/push/map-audit/ledger tests pass, queue_check QUEUE OK, proof_ledger --check clean; mine, SAVE-LOCK, Boofy read-only files and movement untouched; Master fresh Play check owed.
+
 ### [2026-12-18 18:01] FROM: BUCK
 
 **claim holds; card redesign pushed into BETA Studio Edit byte-exact, fresh Play captures in captures/card-redesign-play/, Play left running**

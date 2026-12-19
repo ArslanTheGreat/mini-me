@@ -1,3 +1,10 @@
+## Update 2026-12-18 18:06 CST (Friday) (BUCK) - origin pass 40 refreshed: full 4.0 lead card at new offset pushed into BETA Studio Edit, fresh Play frames recaptured (TEST ONLY)
+
+- Origin moved again during the push loop (pass 40: full-size lead card clears board and portal by offset); merged keeping both sides; count mirror synced to 8425 (2 OK).
+- **Refreshed in Edit (place 102583151469622), read back byte-exact:** GirlCompanions 32103 B sha e1df7b02c66370b0 (full 4.0 card, lead offset 8.8,0.4,5.4), PickaxeJuice 37990 B sha f8d9131d787d9730, PickaxeJuiceClient 158953 B sha 23eaca8dcf498cd8. CardArt 128655 B, GirlCardsClient 125518 B, DeepWell 47466 B already matched main.
+- **Fresh Play recaptured:** frames in `captures/card-redesign-play/` (spawn, closer, B off, B on, collection open, talk box); verdicts in `docs/CARD-REDESIGN-CAPTURES.md`. Card clears board, Lost Meridian sign/portal and HUD; portrait top of head cropped; closer look shows backing layers; collection card tap errors in server `GirlCards` line 205 (`persist` nil, outside push list); 320 x 400 viewport not captured (bridge has no viewport setter). Play left running, card visible, collection and talk box closed.
+- **Left alone:** protected `Pickaxe.luau` stays Edit 18367 B (not pushed); ToolMeshes still 5; no save, no publish; BETA saved v828, published v681; mine, seams, mine lighting, mine mouth and seam colours untouched; Boofy's 13 read-only files, `SAVE-LOCK.md`, movement source untouched. Checks: count mirror 8425 (2 OK), board/queue tests pass, `QUEUE OK`, proof ledger clean.
+
 ## Update 2026-12-18 18:01 CST (Friday) (BUCK) - card redesign pushed into BETA Studio Edit byte-exact, fresh Play captures in captures/card-redesign-play/, Play left running (TEST ONLY)
 
 - **Origin merged first keeping both sides:** card redesign pass 39, then origin moved 20 commits (pickaxe feel pass 68); count mirror synced 8368 -> 8405 (2 OK).
