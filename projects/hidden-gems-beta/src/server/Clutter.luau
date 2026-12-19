@@ -248,7 +248,8 @@ local function lanternStand(cf, s)
 	if typeof(cf) ~= "CFrame" then
 		return
 	end
-	bx("Lantern stand post", cf * CFrame.new(0, 1.6, 0), Vector3.new(0.16, 3.2, 0.16), C.beam, M.Wood, true)
+	-- Pass 51: the 0.16 thin lantern stand post snagged players on the street; the stand is decoration only.
+	bx("Lantern stand post", cf * CFrame.new(0, 1.6, 0), Vector3.new(0.16, 3.2, 0.16), C.beam, M.Wood, false)
 	bx("Lantern stand arm", cf * CFrame.new(0.5, 3.1, 0), Vector3.new(1.1, 0.14, 0.14), C.beam, M.Wood, false)
 	local housing = bx("Lantern housing", cf * CFrame.new(0.95, 2.77, 0), Vector3.new(0.4, 0.6, 0.4), C.slate, M.Metal, false)
 	if not housing then
@@ -332,7 +333,8 @@ local function queueRail(cf, s)
 	for i = 0, 3 do
 		bx("Queue rail post", cf * CFrame.new(0, 0.9, i * 2.2), Vector3.new(0.18, 1.8, 0.18), C.beam, M.Wood, true)
 	end
-	bx("Queue rail", cf * CFrame.new(0, 1.7, 3.3), Vector3.new(0.16, 0.16, 6.8), C.timberDark, M.Wood, true)
+	-- Pass 51: the 0.16 thin queue rail snagged players at the Cutting House line; the posts stay solid.
+	bx("Queue rail", cf * CFrame.new(0, 1.7, 3.3), Vector3.new(0.16, 0.16, 6.8), C.timberDark, M.Wood, false)
 	_ = s
 end
 
@@ -486,7 +488,8 @@ local function pulleyBasket(cf, s)
 	if px ~= px or py ~= py or pz ~= pz or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge then
 		return
 	end
-	bx("Pulley post", cf * CFrame.new(-0.6, 1.5, 0), Vector3.new(0.2, 3.0, 0.2), C.beam, M.Wood, true)
+	-- Pass 51: the thin pulley post stood at the first deck landing mouth and snagged the climb path.
+	bx("Pulley post", cf * CFrame.new(-0.6, 1.5, 0), Vector3.new(0.2, 3.0, 0.2), C.beam, M.Wood, false)
 	bx("Pulley arm", cf * CFrame.new(0, 3.0, 0), Vector3.new(1.4, 0.16, 0.16), C.beam, M.Wood, false)
 	cyl("Pulley wheel", cf * CFrame.new(0.6, 2.67, 0) * CFrame.Angles(0, math.rad(90), 0), 0.25, 0.12, C.timberDark, M.Wood, false)
 	bx("Pulley rope", cf * CFrame.new(0.6, 1.81, 0), Vector3.new(0.05, 1.22, 0.05), C.cloth, M.Fabric, false)

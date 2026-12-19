@@ -101,6 +101,8 @@ local PHONE_LAYOUT = {
 }
 -- Pickaxe feel pass 84: hit number accuracy, spread and cleanup; break bar and ore bar strength; screen-safe placement.
 local FEEL_PASS_84 = 84
+-- Pickaxe feel pass 90: swing stage reader shared with carry order and new pass marker; seam stage stays separate.
+local FEEL_PASS_90 = 90
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -255,6 +257,17 @@ local PARK = CFrame.new(0, -500, 0)
 local hitPool = nil
 -- Pickaxe feel pass 60: client-side hit counts per seam so the weak-spot shine appears partway through mining.
 local seamHits = setmetatable({}, { __mode = "k" })
+-- Pickaxe feel pass 88: per-seam stage memory, two face cue slots, and the active seam look.
+local seamStageSeen = setmetatable({}, { __mode = "k" })
+local seamSlotIndex = setmetatable({}, { __mode = "k" })
+local seamSlotCount = 0
+local seamStageCue = { stage = 0, slot = 1, seam = nil }
+-- Pickaxe feel pass 89: slot owner per face, last-seen clock for pruning, reset listeners and cache limits.
+local seamSlotOwner = { nil, nil }
+local seamLastSeen = setmetatable({}, { __mode = "k" })
+local seamStageConns = setmetatable({}, { __mode = "k" })
+local SEAM_CACHE_SECONDS = 20
+local SEAM_CACHE_RANGE = 40
 
 -- Pass 6 round 17: a pool with a destroyed part must be rebuilt, not reused.
 local function poolIntact(): boolean
@@ -758,6 +771,71 @@ local function ensurePool()
 	shade.Parent = folder
 	shadeSlot.part = shade
 	table.insert(made.breakShades, shadeSlot)
+	-- Pickaxe feel pass 88: a second ring, crack, weak spot and break shade so two seam faces hit in the same frame keep their own look.
+	for _ = 1, 1 do
+		local ring2 = Instance.new("Part")
+		ring2.Name = "HG_HitRing"
+		ring2.Shape = Enum.PartType.Cylinder
+		ring2.Size = Vector3.new(0.04, 0.3, 0.3)
+		ring2.CFrame = PARK
+		ring2.Color = Color3.fromRGB(255, 238, 196)
+		ring2.Material = Enum.Material.Neon
+		ring2.Transparency = 1
+		ring2.Anchored = true
+		ring2.CanCollide = false
+		ring2.CanQuery = false
+		ring2.CanTouch = false
+		ring2.CastShadow = false
+		ring2.Parent = folder
+		table.insert(made.rings, { part = ring2, token = 0, tween = nil })
+		local crack2 = { parts = {}, token = 0, tweens = {} }
+		for _ = 1, 3 do
+			local bar = Instance.new("Part")
+			bar.Name = "HG_HitCrack"
+			bar.Size = Vector3.new(0.7, 0.06, 0.02)
+			bar.CFrame = PARK
+			bar.Color = Color3.fromRGB(255, 244, 220)
+			bar.Material = Enum.Material.Neon
+			bar.Transparency = 1
+			bar.Anchored = true
+			bar.CanCollide = false
+			bar.CanQuery = false
+			bar.CanTouch = false
+			bar.CastShadow = false
+			bar.Parent = folder
+			table.insert(crack2.parts, bar)
+		end
+		table.insert(made.cracks, crack2)
+		local weak2 = Instance.new("Part")
+		weak2.Name = "HG_HitWeakSpot"
+		weak2.Shape = Enum.PartType.Ball
+		weak2.Size = Vector3.new(0.34, 0.34, 0.34)
+		weak2.CFrame = PARK
+		weak2.Color = Color3.fromRGB(255, 250, 224)
+		weak2.Material = Enum.Material.Neon
+		weak2.Transparency = 1
+		weak2.Anchored = true
+		weak2.CanCollide = false
+		weak2.CanQuery = false
+		weak2.CanTouch = false
+		weak2.CastShadow = false
+		weak2.Parent = folder
+		table.insert(made.weakSpots, { part = weak2, token = 0, tween = nil })
+		local shade2 = Instance.new("Part")
+		shade2.Name = "HG_BreakShade"
+		shade2.Size = Vector3.new(0.9, 1.1, 0.02)
+		shade2.CFrame = PARK
+		shade2.Color = Color3.fromRGB(26, 22, 18)
+		shade2.Material = Enum.Material.SmoothPlastic
+		shade2.Transparency = 1
+		shade2.Anchored = true
+		shade2.CanCollide = false
+		shade2.CanQuery = false
+		shade2.CanTouch = false
+		shade2.CastShadow = false
+		shade2.Parent = folder
+		table.insert(made.breakShades, { part = shade2, token = 0, tween = nil })
+	end
 	hitPool = made
 	return made
 end
@@ -788,6 +866,9 @@ local state = {
 	impactBreaking = false,
 	impactOreHit = false,
 	impactBreakHit = false,
+	-- Pickaxe feel pass 88: active seam stage, face slot and seam for the stage cues.
+	impactStage = 0,
+	impactSlot = 1,
 	shakeToken = 0,
 	lastHitClock = nil,
 	hitStreak = 0,
@@ -1280,7 +1361,31 @@ local function clearLook()
 	state.touchStart = nil
 	state.touchDragging = false
 	state.touchWall = nil
+	-- Pickaxe feel pass 89: look reset closes every seam reset listener and empties every seam cache.
+	for seam, conns in pairs(seamStageConns) do
+		if type(conns) == "table" then
+			for _, conn in ipairs(conns) do
+				pcall(function()
+					conn:Disconnect()
+				end)
+			end
+		end
+		seamStageConns[seam] = nil
+	end
+	table.clear(seamStageConns)
+	table.clear(seamLastSeen)
+	seamSlotOwner[1] = nil
+	seamSlotOwner[2] = nil
 	table.clear(seamHits)
+	-- Pickaxe feel pass 88: a look reset forgets every seam stage and face slot so the next hit starts fresh.
+	table.clear(seamStageSeen)
+	table.clear(seamSlotIndex)
+	seamSlotCount = 0
+	seamStageCue.stage = 0
+	seamStageCue.slot = 1
+	seamStageCue.seam = nil
+	state.impactStage = 0
+	state.impactSlot = 1
 	table.clear(impactTimes)
 	-- Pickaxe feel pass 79: a look reset on a tool swap also cancels the hit frame tween so the flash cannot outlive the look.
 	if state.frameTween then
@@ -1400,6 +1505,238 @@ end
 
 -- ---------------------------------------------------------------- the hit
 
+-- Pickaxe feel pass 90: one swing stage reader for impact, combo and swing frame attributes; it never reads seam Stage, DamageStage or StageName.
+local function swingStageNow(character, current): number
+	if character == nil or typeof(character) ~= "Instance" then
+		return current or 1
+	end
+	local ok, raw = pcall(function()
+		local value = character:GetAttribute("HG_ImpactStage")
+		if value == nil then
+			value = character:GetAttribute("HG_ComboStage")
+		end
+		if value == nil then
+			value = character:GetAttribute("HG_SwingStage")
+		end
+		return value
+	end)
+	if not ok or raw == nil then
+		return current or 1
+	end
+	if type(raw) ~= "number" and type(raw) ~= "string" then
+		return current or 1
+	end
+	local n = tonumber(raw)
+	if n == nil or n ~= n or math.abs(n) == math.huge then
+		return current or 1
+	end
+	return math.clamp(math.floor(n), 1, 3)
+end
+
+-- Pickaxe feel pass 88: read the seam's own damage stage (Stage, DamageStage, StageName) instead of the swing stage.
+local function seamStageNow(seam, breakingHit: boolean): number
+	if seam == nil or typeof(seam) ~= "Instance" then
+		return 0
+	end
+	local ok, rawStage = pcall(function()
+		local stage = seam:GetAttribute("Stage")
+		if type(stage) ~= "number" or stage ~= stage or math.abs(stage) == math.huge then
+			stage = seam:GetAttribute("DamageStage")
+		end
+		if type(stage) ~= "number" or stage ~= stage or math.abs(stage) == math.huge then
+			local stageName = seam:GetAttribute("StageName")
+			if stageName == "BROKEN" then
+				stage = 3
+			elseif stageName == "CHIPPED" then
+				stage = 2
+			elseif stageName == "CRACKED" then
+				stage = 1
+			else
+				stage = 0
+			end
+		end
+		return stage
+	end)
+	local stage = 0
+	if ok and type(rawStage) == "number" and rawStage == rawStage and math.abs(rawStage) ~= math.huge then
+		stage = math.clamp(math.floor(rawStage), 0, 3)
+	end
+	local spentOk, spent = pcall(function()
+		return seam:GetAttribute("Spent") == true
+	end)
+	if breakingHit or (spentOk and spent) then
+		stage = 3
+	end
+	return stage
+end
+
+-- Pickaxe feel pass 88: clear the old stage cues of one seam face before a fresh stage draws.
+local function clearStageSlot(slotIndex: number): number
+	local made = hitPool
+	if type(made) ~= "table" then
+		return 0
+	end
+	local cleared = 0
+	local function clearList(list, count)
+		if type(list) ~= "table" or #list == 0 then
+			return
+		end
+		for i = 1, math.min(count or #list, #list) do
+			local slot = list[(slotIndex - 1) % #list + i]
+			if type(slot) == "table" then
+				slot.token = (slot.token or 0) + 1
+				if slot.tween then
+					pcall(function()
+						slot.tween:Cancel()
+					end)
+					slot.tween = nil
+				end
+				if type(slot.tweens) == "table" then
+					for _, tw in ipairs(slot.tweens) do
+						pcall(function()
+							tw:Cancel()
+						end)
+					end
+					table.clear(slot.tweens)
+				end
+				if slot.part and slot.part.Parent then
+					slot.part.Transparency = 1
+					slot.part.CFrame = PARK
+				end
+				if type(slot.parts) == "table" then
+					for _, part in ipairs(slot.parts) do
+						if part.Parent then
+							part.Transparency = 1
+							part.CFrame = PARK
+						end
+					end
+				end
+				cleared += 1
+			end
+		end
+	end
+	clearList(made.rings, 1)
+	clearList(made.cracks, 1)
+	clearList(made.weakSpots, 1)
+	clearList(made.breakShades, 1)
+	return cleared
+end
+
+-- Pickaxe feel pass 88: a miss while leaving a seam clears that seam's stale stage cue and state.
+local function clearActiveSeamCue()
+	if seamStageCue.seam ~= nil then
+		seamHits[seamStageCue.seam] = nil
+		seamStageSeen[seamStageCue.seam] = nil
+		clearStageSlot(seamStageCue.slot or 1)
+	end
+	seamStageCue.seam = nil
+	seamStageCue.stage = 0
+	seamStageCue.slot = 1
+	state.impactStage = 0
+	state.impactSlot = 1
+end
+
+-- Pickaxe feel pass 89: drop one seam from every cache and close its reset listeners; optionally clear its cue slot.
+local function dropSeamCache(seam, clearCue: boolean)
+	if seam == nil then
+		return
+	end
+	local slot = seamSlotIndex[seam]
+	if clearCue and slot then
+		clearStageSlot(slot)
+	end
+	if slot and seamSlotOwner[slot] == seam then
+		seamSlotOwner[slot] = nil
+	end
+	seamSlotIndex[seam] = nil
+	seamHits[seam] = nil
+	seamStageSeen[seam] = nil
+	seamLastSeen[seam] = nil
+	if seamStageCue.seam == seam then
+		seamStageCue.seam = nil
+		seamStageCue.stage = 0
+		seamStageCue.slot = 1
+		state.impactStage = 0
+		state.impactSlot = 1
+	end
+	local conns = seamStageConns[seam]
+	if type(conns) == "table" then
+		for _, conn in ipairs(conns) do
+			pcall(function()
+				conn:Disconnect()
+			end)
+		end
+	end
+	seamStageConns[seam] = nil
+end
+
+-- Pickaxe feel pass 89: prune seams that are gone, far from the hit, or idle past the cache life.
+local function pruneSeamCaches(now: number, at: Vector3, keepSeam)
+	local stamp = tonumber(now) or 0
+	for seam, seen in pairs(seamLastSeen) do
+		if seam ~= keepSeam then
+			local drop = false
+			local ok, parent = pcall(function()
+				return seam ~= nil and typeof(seam) == "Instance" and seam.Parent ~= nil
+			end)
+			if not ok or not parent then
+				drop = true
+			elseif type(seen) == "number" and (stamp - seen) > SEAM_CACHE_SECONDS then
+				drop = true
+			elseif typeof(at) == "Vector3" then
+				local posOk, pos = pcall(function()
+					return seam:GetPivot().Position
+				end)
+				if posOk and typeof(pos) == "Vector3" and (pos - at).Magnitude > SEAM_CACHE_RANGE then
+					drop = true
+				end
+			end
+			if drop then
+				dropSeamCache(seam, true)
+			end
+		end
+	end
+end
+
+-- Pickaxe feel pass 89: when a seam resets to INTACT mid-look, clear its weak count, stage and cue at once.
+local function watchSeamStage(seam)
+	if seam == nil or typeof(seam) ~= "Instance" or seamStageConns[seam] ~= nil then
+		return
+	end
+	local conns = {}
+	local function onChange()
+		local ok, reset = pcall(function()
+			local st = seam:GetAttribute("Stage")
+			local dmg = seam:GetAttribute("DamageStage")
+			local nm = seam:GetAttribute("StageName")
+			return st == 0 or dmg == 0 or nm == "INTACT"
+		end)
+		if ok and reset then
+			seamHits[seam] = nil
+			seamStageSeen[seam] = nil
+			local slot = seamSlotIndex[seam]
+			if slot then
+				clearStageSlot(slot)
+			end
+			if seamStageCue.seam == seam then
+				seamStageCue.seam = nil
+				seamStageCue.stage = 0
+				seamStageCue.slot = 1
+				state.impactStage = 0
+				state.impactSlot = 1
+			end
+		end
+	end
+	pcall(function()
+		table.insert(conns, seam:GetAttributeChangedSignal("Stage"):Connect(onChange))
+		table.insert(conns, seam:GetAttributeChangedSignal("StageName"):Connect(onChange))
+		table.insert(conns, seam:GetAttributeChangedSignal("DamageStage"):Connect(onChange))
+	end)
+	if #conns > 0 then
+		seamStageConns[seam] = conns
+	end
+end
+
 local function slash(at: Vector3, colour: Color3)
 	if not Juice.on("slash") then
 		return
@@ -1438,6 +1775,8 @@ local function slash(at: Vector3, colour: Color3)
 	end
 	if character then
 		local rawStage = character:GetAttribute("HG_ImpactStage") or character:GetAttribute("HG_ComboStage")
+		-- Pickaxe feel pass 90: fall back to HG_SwingStage with the same order as carry.
+		rawStage = swingStageNow(character, rawStage)
 		-- Pass 33 round 05: a non-number, non-string stage attribute must not be passed to tonumber.
 		if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
 			rawStage = 1
@@ -1974,6 +2313,8 @@ local function sparks(at: Vector3, colour: Color3)
 		stageChar = nil
 	end
 	local rawStage = stageChar and (stageChar:GetAttribute("HG_ImpactStage") or stageChar:GetAttribute("HG_ComboStage")) or 1
+	-- Pickaxe feel pass 90: fall back to HG_SwingStage with the same order as carry.
+	rawStage = swingStageNow(stageChar, rawStage)
 	-- Pass 33 round 05: a non-number, non-string stage attribute must not be passed to tonumber.
 	if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
 		rawStage = 1
@@ -2132,6 +2473,8 @@ local function impactFrameFlash()
 		state.character = nil
 	end
 	local rawStage = state.character and (state.character:GetAttribute("HG_ImpactStage") or state.character:GetAttribute("HG_ComboStage")) or 1
+	-- Pickaxe feel pass 90: fall back to HG_SwingStage with the same order as carry.
+	rawStage = swingStageNow(state.character, rawStage)
 	-- Pass 33 round 05: a non-number, non-string stage attribute must not be passed to tonumber.
 	if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
 		rawStage = 1
@@ -2577,7 +2920,11 @@ local function hitSound()
 	local sound = sounds[hitSoundIndex]
 	sound.SoundId = soundIdNow()
 	sound.Volume = CONFIG.soundVolume * Juice.hitStreakVolume(state.hitHeat)
-	sound.PlaybackSpeed = Juice.pitch() * Juice.hitStreakPitch(state.hitHeat)
+	-- Pickaxe feel pass 88: sound follows the seam stage a little and warms for an ore hit, still one hit sound per click.
+	local soundStage = math.clamp(finiteNumber(state.impactStage, 0), 0, 3)
+	local soundStagePitch = 1 + soundStage * math.clamp(finiteNumber(CONFIG.soundStagePitch, 0.03), 0, 0.12)
+	local orePitch = if state.impactOreHit == true then math.clamp(finiteNumber(CONFIG.oreSoundPitch, 0.92), 0.7, 1.1) else 1
+	sound.PlaybackSpeed = Juice.pitch() * Juice.hitStreakPitch(state.hitHeat) * soundStagePitch * orePitch
 	-- Pass 7 round 10: a pooled tick already playing must stop before it restarts from the top.
 	sound:Stop()
 	sound.TimePosition = 0
@@ -3284,6 +3631,8 @@ local function pickaxeHeadPoint(): Vector3?
 				local point = cf:PointToWorldSpace(Vector3.new(0, 1.2, -2.0))
 				-- Pickaxe feel pass 54 round 08: diagonal swings start their slash a little to the swing side.
 				local rawStage = character:GetAttribute("HG_ImpactStage") or character:GetAttribute("HG_ComboStage") or 1
+				-- Pickaxe feel pass 90: fall back to HG_SwingStage with the same order as carry.
+				rawStage = swingStageNow(character, rawStage)
 				local stage = 1
 				if type(rawStage) == "number" and rawStage == rawStage and math.abs(rawStage) ~= math.huge then
 					stage = math.clamp(math.floor(rawStage), 1, 3)
@@ -3549,6 +3898,11 @@ local function impactDust(at: Vector3, colour: Color3)
 		count = 4
 	end
 	count = math.clamp(math.floor(count), 1, #made.dust)
+	-- Pickaxe feel pass 88: a later seam stage throws a little more and larger dust.
+	local dustStage = math.clamp(finiteNumber(state.impactStage, 0), 0, 3)
+	if dustStage > 0 then
+		count = math.min(#made.dust, count + (if dustStage >= 2 then 1 else 0))
+	end
 	if type(CONFIG.dustSeconds) ~= "number" and type(CONFIG.dustSeconds) ~= "string" then
 		CONFIG.dustSeconds = nil
 	end
@@ -3562,6 +3916,10 @@ local function impactDust(at: Vector3, colour: Color3)
 	local size = tonumber(CONFIG.dustSize) or 0.22
 	if size ~= size or size <= 0 or math.abs(size) == math.huge then
 		size = 0.22
+	end
+	local dustStageNow = math.clamp(finiteNumber(state.impactStage, 0), 0, 3)
+	if dustStageNow > 0 then
+		size = size * (1 + dustStageNow * math.clamp(finiteNumber(CONFIG.impactDustStageGain, 0.08), 0, 0.3))
 	end
 	local dustColour = if typeof(CONFIG.dustColour) == "Color3" then CONFIG.dustColour else Color3.fromRGB(150, 138, 122)
 	local safeColour = if typeof(colour) == "Color3" then dustColour:Lerp(colour, 0.2) else dustColour
@@ -3641,7 +3999,7 @@ local function impactCrack(at: Vector3, colour: Color3, oreHit: boolean)
 	if not made.cracks or #made.cracks == 0 then
 		return
 	end
-	local slot = made.cracks[1]
+	local slot = made.cracks[((seamStageCue.slot or 1) - 1) % #made.cracks + 1]
 	if type(slot) ~= "table" or type(slot.parts) ~= "table" then
 		return
 	end
@@ -3711,6 +4069,13 @@ local function impactCrack(at: Vector3, colour: Color3, oreHit: boolean)
 	-- Pickaxe feel pass 65 round 11: the crack picks up a small held tier hint after the ore warm, so it reads with the tier.
 	local crackTierTint = math.clamp(finiteNumber(CONFIG.impactCrackTierTint, 0.03), 0, 0.2)
 	crackColour = crackColour:Lerp(profileNow().glow, crackTierTint)
+	-- Pickaxe feel pass 88: the seam stage makes a late crack longer and wider than a fresh seam crack.
+	local seamStage = math.clamp(finiteNumber(state.impactStage, 0), 0, 3)
+	if seamStage > 0 then
+		local crackStageGain = math.clamp(finiteNumber(CONFIG.impactCrackStageGain, 0.12), 0, 0.4)
+		length = length * (1 + seamStage * crackStageGain)
+		width = width * (1 + seamStage * crackStageGain * 0.5)
+	end
 	if breakingHit then
 		-- Pickaxe feel pass 57 round 12: the breaking blow pops the crack larger.
 		local breakScale = math.clamp(finiteNumber(CONFIG.breakImpactScale, 1.25), 1, 1.6)
@@ -3804,7 +4169,7 @@ local function impactRing(at: Vector3, colour: Color3, oreHit: boolean)
 	if not made.rings or #made.rings == 0 then
 		return
 	end
-	local slot = made.rings[1]
+	local slot = made.rings[((seamStageCue.slot or 1) - 1) % #made.rings + 1]
 	if type(slot) ~= "table" or not slot.part or not slot.part.Parent then
 		return
 	end
@@ -3851,6 +4216,12 @@ local function impactRing(at: Vector3, colour: Color3, oreHit: boolean)
 			oreWarm = 0.25
 		end
 		ringColour = ringColour:Lerp(Color3.fromRGB(255, 214, 120), math.clamp(oreWarm, 0, 1))
+	end
+	-- Pickaxe feel pass 88: the ring grows with the seam stage so a seam close to breaking reads wider.
+	local seamStage = math.clamp(finiteNumber(state.impactStage, 0), 0, 3)
+	if seamStage > 0 then
+		local ringStageGain = math.clamp(finiteNumber(CONFIG.impactRingStageGain, 0.10), 0, 0.35)
+		size = size * (1 + seamStage * ringStageGain)
 	end
 	if breakingHit then
 		-- Pickaxe feel pass 57 round 12: the breaking blow pushes the shockwave ring a little wider.
@@ -3923,7 +4294,7 @@ local function weakSpot(at: Vector3, colour: Color3, seam, breakingHit: boolean)
 	if not made.weakSpots or #made.weakSpots == 0 then
 		return
 	end
-	local slot = made.weakSpots[1]
+	local slot = made.weakSpots[((seamStageCue.slot or 1) - 1) % #made.weakSpots + 1]
 	if type(slot) ~= "table" or not slot.part or not slot.part.Parent then
 		return
 	end
@@ -3941,6 +4312,11 @@ local function weakSpot(at: Vector3, colour: Color3, seam, breakingHit: boolean)
 		return
 	end
 	local count = (seamHits[seam] or 0) + 1
+	-- Pickaxe feel pass 88: the seam's own stage also drives the weak spot, so a seam one hit from breaking grows stronger.
+	local seamStage = math.clamp(finiteNumber(seamStageNow(seam, breakingHit), 0), 0, 3)
+	if seamStage > count then
+		count = seamStage
+	end
 	seamHits[seam] = count
 	if type(CONFIG.weakSpotHits) ~= "number" and type(CONFIG.weakSpotHits) ~= "string" then
 		CONFIG.weakSpotHits = nil
@@ -4224,7 +4600,7 @@ local function breakShade(at: Vector3)
 	if not made.breakShades or #made.breakShades == 0 then
 		return
 	end
-	local slot = made.breakShades[1]
+	local slot = made.breakShades[((seamStageCue.slot or 1) - 1) % #made.breakShades + 1]
 	if type(slot) ~= "table" or not slot.part or not slot.part.Parent then
 		return
 	end
@@ -4247,6 +4623,13 @@ local function breakShade(at: Vector3)
 		CONFIG.breakShadeHeight = nil
 	end
 	local height = math.clamp(finiteNumber(CONFIG.breakShadeHeight, 1.1), 0.3, 2)
+	-- Pickaxe feel pass 88: the break shade reads stronger at the later seam stage.
+	local shadeStage = math.clamp(finiteNumber(state.impactStage, 0), 0, 3)
+	if shadeStage > 0 then
+		local shadeStageGain = math.clamp(finiteNumber(CONFIG.breakShadeStageGain, 0.06), 0, 0.25)
+		width = width * (1 + shadeStage * shadeStageGain)
+		height = height * (1 + shadeStage * shadeStageGain)
+	end
 	local camera = workspace.CurrentCamera
 	if camera ~= nil and typeof(camera) ~= "Instance" then
 		camera = nil
@@ -4431,6 +4814,7 @@ local function onImpact(at, _tier, hitColour, breaking)
 		hitSeam = nil
 	end
 	if hitSeam == nil and _tier ~= "ore" then
+		clearActiveSeamCue()
 		return
 	end
 	-- Pickaxe feel pass 87: PhysicalMining writes MineStr, Stage and LastHitPoints before it fires the normal Impact. If that hit reached Hits (or the seam is Spent), this same click is the breaking hit, so it gets the stronger break look once. A later breaking=true event is only its echo.
@@ -4456,6 +4840,61 @@ local function onImpact(at, _tier, hitColour, breaking)
 	else
 		lastBreakShown = false
 	end
+	-- Pickaxe feel pass 89: prune gone, far or idle seams before this hit uses its slot.
+	pruneSeamCaches(now, at, hitSeam)
+	-- Pickaxe feel pass 88: track each seam's own stage and face slot. A stage drop means the old segment collapsed or reset, so its old cues clear and the new seam draws fresh. A miss clears the active seam cue.
+	local stageNow = seamStageNow(hitSeam, breaking == true)
+	if hitSeam ~= nil then
+		-- Pickaxe feel pass 89: bad data cannot jump a normal hit two stages forward; clamp to one stage ahead unless this is a break or Spent.
+		local spentNow = false
+		pcall(function()
+			spentNow = hitSeam:GetAttribute("Spent") == true
+		end)
+		local prevClamp = seamStageSeen[hitSeam]
+		if prevClamp ~= nil and breaking ~= true and not spentNow and stageNow > prevClamp + 1 then
+			stageNow = math.min(3, prevClamp + 1)
+		end
+	end
+	local stagePrev = hitSeam and seamStageSeen[hitSeam]
+	local slotNow = 1
+	if hitSeam ~= nil then
+		watchSeamStage(hitSeam)
+		slotNow = seamSlotIndex[hitSeam]
+		if slotNow == nil then
+			seamSlotCount = seamSlotCount + 1
+			slotNow = (seamSlotCount - 1) % 2 + 1
+			-- Pickaxe feel pass 89: a recycled slot drops the old owner's cues and state cleanly so returning to that seam starts fresh from its real stage.
+			local oldOwner = seamSlotOwner[slotNow]
+			if oldOwner ~= nil and oldOwner ~= hitSeam then
+				dropSeamCache(oldOwner, true)
+			end
+			seamSlotOwner[slotNow] = hitSeam
+			seamSlotIndex[hitSeam] = slotNow
+		end
+		seamLastSeen[hitSeam] = now
+	else
+		if seamStageCue.seam ~= nil then
+			seamHits[seamStageCue.seam] = nil
+			clearStageSlot(seamStageCue.slot or 1)
+			seamStageSeen[seamStageCue.seam] = nil
+		end
+		seamStageCue.seam = nil
+		seamStageCue.stage = 0
+		seamStageCue.slot = 1
+	end
+	if hitSeam ~= nil then
+		if stagePrev ~= nil and (stageNow < stagePrev or stageNow == 0) then
+			seamHits[hitSeam] = nil
+			clearStageSlot(slotNow)
+			stagePrev = 0
+		end
+		seamStageSeen[hitSeam] = stageNow
+		seamStageCue.seam = hitSeam
+		seamStageCue.stage = stageNow
+		seamStageCue.slot = slotNow
+	end
+	state.impactStage = stageNow
+	state.impactSlot = slotNow
 	local hitsBefore = hitSeam and hitSeam:GetAttribute("MineStr")
 	flash(at, colour)
 	local oreHit = _tier == "ore"
@@ -4959,6 +5398,9 @@ print("[Juice] feel pass 84 ready: hit number matches the stat hit for every tie
 print("[Juice] feel pass 85 ready: panel hooks keep one wrapper, run original first, pass args and returns, rethrow errors, restore when idle; numbers keep newer same-frame hits and stay clear of bar and hotbar; ore hit shows 1")
 print("[Juice] feel pass 86 ready: HG_Juice stays below HUD and menus with sibling z-order, survives respawn, fails quietly when disabled and returns after re-enable, and rebuilds only its own layer when missing")
 print("[Juice] feel pass 87 ready: one click makes one look; a breaking hit gets the strong look once, a late or early break event is dropped, and the number follows this click's LastHitPoints")
+print("[Juice] feel pass 88 ready: crack, ring, weak spot, dust, shade and sound follow the seam Stage; per-seam stage and two face slots stay separate; reset, respawn and rejoin clear every seam cue; one sound per click")
+print("[Juice] feel pass 89 ready: two face slots recycle cleanly across many seams; bad stage data clamps or falls back; seam caches prune gone, idle and far seams; INTACT reset clears cues mid-look; no parts are made per hit")
+print("[Juice] feel pass 90 ready: swing stage reads HG_ImpactStage, HG_ComboStage then HG_SwingStage and never reads seam Stage; seam Stage stays 0-3; watchSeamStage writes no attributes and disconnects on drop, respawn, rejoin and reset")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))

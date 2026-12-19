@@ -101,6 +101,10 @@ PickaxeCarry.SWING_RESET_ATTR = "HG_PickSwingReset"
 PickaxeCarry.FEEL_PASS_82 = 82
 -- Pickaxe feel pass 83: the phone flag is latched through an active swing and only a touch device with a phone-sized viewport counts as a phone.
 PickaxeCarry.FEEL_PASS_83 = 83
+-- Pickaxe feel pass 90: carry still agrees with juice passes 86-89 and reads swing stages in the same order; no seam Stage attribute is written.
+PickaxeCarry.FEEL_PASS_90 = 90
+PickaxeCarry.SWING_STAGE_ATTRS = { "HG_ImpactStage", "HG_ComboStage", "HG_SwingStage" }
+PickaxeCarry.SEAM_STAGE_ATTRS = { "Stage", "DamageStage", "StageName" }
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
 PickaxeCarry.PHONE_REST_SCALE = 0.86
 PickaxeCarry.PHONE_VIEW_MIN = 480
@@ -381,6 +385,34 @@ local function clearAttributes(character, tool)
 			tool:SetAttribute("HG_PickCarry", nil)
 		end)
 	end
+end
+
+-- Pickaxe feel pass 90: one swing stage reader with the same order as juice; seam Stage, DamageStage and StageName are never read or written here.
+function PickaxeCarry.swingStageFor(character, current): number
+	local ok, raw = pcall(function()
+		if character == nil or typeof(character) ~= "Instance" then
+			return nil
+		end
+		local value = character:GetAttribute("HG_ImpactStage")
+		if value == nil then
+			value = character:GetAttribute("HG_ComboStage")
+		end
+		if value == nil then
+			value = character:GetAttribute("HG_SwingStage")
+		end
+		return value
+	end)
+	if not ok or raw == nil then
+		return current or 1
+	end
+	if type(raw) ~= "number" and type(raw) ~= "string" then
+		return current or 1
+	end
+	local n = tonumber(raw)
+	if n == nil or n ~= n or math.abs(n) == math.huge then
+		return current or 1
+	end
+	return math.clamp(math.floor(n), 1, 3)
 end
 
 function PickaxeCarry.isSwinging(character): boolean
@@ -3116,6 +3148,8 @@ function PickaxeCarry.step(dt)
 		dropStrayRightGrip(st.arm, st.handle, st.tool)
 	end
 	local rawStage = character:GetAttribute("HG_ComboStage") or character:GetAttribute("HG_SwingStage") or 1
+	-- Pickaxe feel pass 90: read swing stage in the same order as juice; never seam Stage.
+	rawStage = PickaxeCarry.swingStageFor(character, rawStage)
 	local rhythm = PickaxeCarry.rhythmFor(rawStage)
 	local rhythmReturn = PickaxeCarry.returnRhythmFor(rawStage)
 	local urgency = PickaxeCarry.releaseUrgencyFor(rawStage)
@@ -3756,6 +3790,7 @@ print("[Carry] feel pass 80 ready: every tier key maps by exact string wood, sto
 print("[Carry] feel pass 81 ready: teleport and swing cancel reset the next click to swing one, idle stage reports one, fresh attach and reset clear swing timing")
 print("[Carry] feel pass 82 ready: phone layout flag, compact shoulder rest on small touch screens, no input listeners, same swing attributes as mouse")
 print("[Carry] feel pass 83 ready: phone needs touch and a phone viewport, layout latches through an active swing, phone flag recomputes after idle and clears with carry flags")
+print("[Carry] feel pass 90 ready: carry still agrees with juice passes 86-89; swing stage reads HG_ImpactStage, HG_ComboStage then HG_SwingStage; equip, unequip, tier swap, respawn and cancel never write or clear seam Stage, DamageStage or StageName")
 
 return PickaxeCarry
 

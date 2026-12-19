@@ -130,20 +130,32 @@ local function buildTree(centre, scale, dead, parent, s, spotName)
 	for i = 0, 3 do
 		local a = math.rad(i * 90 + (s % 30))
 		local r = CFrame.new(centre) * CFrame.Angles(0, a, 0)
-		part("Root flare", r * CFrame.new(1.2 * scale, 0.55, 0) * CFrame.Angles(0, 0, math.rad(-24)),
+		local rootFlare = part("Root flare", r * CFrame.new(1.2 * scale, 0.55, 0) * CFrame.Angles(0, 0, math.rad(-24)),
 			Vector3.new(3.2 * scale, 0.55, 1.0 * scale), P.umber, M.Wood, parent)
+		-- Pass 51: a thick root flare is solid scenery; players step over its low profile, not through it.
+		if rootFlare then
+			rootFlare.CanCollide = true
+		end
 	end
 	-- lower trunk, leaning
 	-- the trunk carries the name of the spot that built it, so a crown can be bound to its own tree
 	local trunk = part("Tree trunk", base * CFrame.new(0, h * 0.3, 0), Vector3.new(trunkW, h * 0.62, trunkW * 0.92), P.timberDark, M.Wood, parent)
-	if spotName then
+	if trunk then
+		-- Pass 51: a big trunk is solid; CanQuery and CanTouch stay off so it never blocks a prompt or a touch.
+		trunk.CanCollide = true
+	end
+	if spotName and trunk then
 		trunk:SetAttribute("HG_SpotId", spotName)
 	end
 	-- split: a second trunk off the first at sixty percent
 	local splitA = math.rad(((s % 5) - 2) * 9)
 	local split = part("Tree trunk split", base * CFrame.new(0, h * 0.62, 0) * CFrame.Angles(0, 0, splitA) * CFrame.new(0, h * 0.22, 0),
 		Vector3.new(trunkW * 0.62, h * 0.5, trunkW * 0.62), P.timberMid, M.Wood, parent)
-	if spotName then
+	if split then
+		-- Pass 51: the split trunk is solid scenery too, so the player cannot walk through the fork.
+		split.CanCollide = true
+	end
+	if spotName and split then
 		split:SetAttribute("HG_SpotId", spotName)
 	end
 	local top = base * CFrame.new(0, h * 0.95, 0)
@@ -230,13 +242,17 @@ local function occupied()
 	return spots
 end
 
--- hide a part of the old look. Collision untouched, as every pass since 60 has done it.
+-- hide a part of the old look. Pass 51: a hidden old trunk or canopy must not keep an invisible collider,
+-- query hit or touch handler in the player's way.
 local function hide(part)
 	if typeof(part) ~= "Instance" or not part:IsA("BasePart") then
 		return
 	end
 	part.Transparency = 1
 	part.CastShadow = false
+	part.CanCollide = false
+	part.CanQuery = false
+	part.CanTouch = false
 	part:SetAttribute("HG_HidBy", "RusticForms")
 end
 
@@ -328,14 +344,22 @@ function Forms.rocks()
 					local baseY = d.Position.Y - d.Size.Y / 2
 					local base = CFrame.new(d.Position.X, baseY, d.Position.Z) * CFrame.Angles(0, math.rad(s % 360), 0)
 					for i = 1, 3 do
-						part("Rock slab", base * CFrame.new(((s + i) % 5) - 2, (i - 0.5) * 0.9, ((s + i * 3) % 5) - 2)
+						local slab = part("Rock slab", base * CFrame.new(((s + i) % 5) - 2, (i - 0.5) * 0.9, ((s + i * 3) % 5) - 2)
 							* CFrame.Angles(math.rad(((s + i) % 9) - 4), 0, math.rad(((s + i * 2) % 7) - 3)),
 							Vector3.new(d.Size.X * (1.1 - i * 0.14), 0.9, d.Size.Z * (0.9 - i * 0.1)),
 							(i % 2 == 0) and P.stoneWarm or P.stoneGrey, M.Slate, rockFolder)
+						if slab then
+							-- Pass 51: the boulder slabs are the visible rock, so they are solid; no query or touch.
+							slab.CanCollide = true
+						end
 						slabs += 1
 					end
 					d.Transparency = 1
 					d.CastShadow = false
+					-- Pass 51: the hidden old sphere used to keep an invisible collider inside the new slabs.
+					d.CanCollide = false
+					d.CanQuery = false
+					d.CanTouch = false
 					hidden += 1
 				end
 			end
