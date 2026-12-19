@@ -8,6 +8,7 @@ Checks:
 - Failing first: `fail-first.log` -> `Ran 20 tests in 0.006s FAILED (failures=17, errors=3)`; all 20 new tests failed before the fixes.
 - Focused pass 58: `focused.log` -> `Ran 20 tests in 0.002s OK`.
 - Real Luau proof for ZoneSoundscape: `zone-headless-proof.log` -> `PASS58 ZONE HEADLESS PROOF OK: border single bed, bench fade/mix, respawn continuity` (`.tools/luau` runs the module with mocked Roblox services and exercises street to bench fade, cinder/abyss border conflicts, abyss respawn and stop).
+- Real Luau proof for Wildlife (added in pass 59): `wildlife-headless-proof.log` -> `PASS59 WILDLIFE HEADLESS PROOF OK: in range plays, out of range never plays, no arrival burst, two players own zone` (`.tools/luau` loads the real Wildlife server module with the real Wildlife data and SoundAssets, checks in-range play, out-of-range silence, no arrival burst and two players in separate zones).
 - Pass 57 ZoneSoundscape compatibility: `pass57-zs.log` -> `Ran 5 tests in 0.000s OK`.
 - Related checks: `related.log` -> `Ran 6 tests in 0.001s OK`.
 - Own-lane pins: `own-lane.log` -> `Ran 180 tests in 0.026s OK`.
