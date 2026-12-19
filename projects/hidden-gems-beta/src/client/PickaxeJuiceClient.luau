@@ -970,6 +970,11 @@ local function clearLook()
 	state.lastComboPhase = nil
 	table.clear(seamHits)
 	table.clear(impactTimes)
+	-- Pickaxe feel pass 79: a look reset on a tool swap also cancels the hit frame tween so the flash cannot outlive the look.
+	if state.frameTween then
+		state.frameTween:Cancel()
+		state.frameTween = nil
+	end
 	if state.barTween then
 		state.barTween:Cancel()
 		state.barTween = nil
@@ -3937,12 +3942,19 @@ end
 local function bindTool(tool)
 	-- Pickaxe feel pass 64 round 08: clear the ore flag on equip so no stale ore cue crosses tool swaps.
 	state.impactOreHit = false
+	-- Pickaxe feel pass 79: clear break flags on each bind so no stale break cue crosses a tier swap.
+	state.impactBreaking = false
+	state.impactBreakHit = false
 	-- Pass 34 round 16: a non-Instance tool must not call :IsA.
 	if typeof(tool) ~= "Instance" then
 		return
 	end
 	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return
+	end
+	-- Pickaxe feel pass 79: binding a different pickaxe tool clears the old swing look before the tool swaps.
+	if state.tool ~= nil and state.tool ~= tool then
+		clearLook()
 	end
 	state.tool = tool
 	print(string.format("[Juice] %s in hand: hit juice on", tool.Name))
@@ -3989,6 +4001,22 @@ local function releaseTool()
 	state.tool = nil
 end
 
+local toolDestroyConns = setmetatable({}, { __mode = "k" })
+
+local function watchDestroy(tool)
+	-- Pickaxe feel pass 79: a pickaxe destroyed by the server while carried releases hit juice, with one connection per tool.
+	local old = toolDestroyConns[tool]
+	if old then
+		old:Disconnect()
+	end
+	toolDestroyConns[tool] = tool.Destroying:Connect(function()
+		if state.tool == tool then
+			releaseTool()
+			print("[Juice] pickaxe destroyed: hit juice cleared")
+		end
+	end)
+end
+
 local function watchCharacter(character)
 	-- Pass 34 round 15: a non-Instance character must not be watched for children.
 	if typeof(character) ~= "Instance" then
@@ -4018,17 +4046,24 @@ local function watchCharacter(character)
 				end
 				-- Pass 4 round 9: only a pickaxe Tool can replace the pickaxe juice binding.
 				if child:GetAttribute("ToolId") ~= "pickaxe" then
+					-- Pickaxe feel pass 79: a second non-pickaxe tool in hand cancels a stale pickaxe hit look at once.
+					if state.tool ~= nil and state.tool.Parent ~= character then
+						releaseTool()
+						print("[Juice] pickaxe put away: hit juice cleared")
+					end
 					return
 				end
 				if state.tool ~= child then
 					releaseTool()
 					bindTool(child)
 				end
+				watchDestroy(child)
 			end)
 		end
 	end))
 	keep(character.ChildRemoved:Connect(function(child)
-		if child == state.tool then
+		-- Pickaxe feel pass 79: a late pickaxe removal after a tool swap also releases when the bound pickaxe has already left the character.
+		if child == state.tool or (state.tool ~= nil and state.tool.Parent ~= character) then
 			releaseTool()
 			print("[Juice] pickaxe put away: hit juice cleared")
 		end
@@ -4066,8 +4101,13 @@ local function watchCharacter(character)
 		state.lastComboPhase = phase
 	end))
 	for _, child in ipairs(character:GetChildren()) do
-		if child:IsA("Tool") then
+		-- Pickaxe feel pass 79: only a pickaxe binds on join and a swapped tier clears the old look first.
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+			if state.tool ~= nil and state.tool ~= child then
+				releaseTool()
+			end
 			bindTool(child)
+			watchDestroy(child)
 		end
 	end
 end
@@ -4188,5 +4228,6 @@ print("[Juice] feel pass 72 ready: vertical white slash, crisp impact pop, white
 print("[Juice] feel pass 73 ready: right-side lifted vertical white slash with pure white ends; stronger star punch, impact frame, hit bar and 0.015 s extra hold")
 print("[Juice] feel pass 77 ready: swing and arc keys must match, sweep sign sets side and tilt, arc lead and tail stay in the head band, fade guards and old arc hide stop ghosts, break frame hold and ore bar hold are longer")
 print("[Juice] feel pass 78 ready: break flag reaches slash and hit frame, new swing frame resets swing-start slash, ancestry and player leaving clean hit juice, tool left character clears look, release clears break flags")
+print("[Juice] feel pass 79 ready: tier and tool swaps clear the old look and break flags, a non-pickaxe tool or late removal releases stale juice, a destroyed pickaxe releases once")
 
 return "PickaxeJuiceClient ready"
