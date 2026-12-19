@@ -1,0 +1,8 @@
+{
+  "round": 9,
+  "test": "scripts/test/test_card_audit_pass41_round09.py",
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "proof": "captures/card-audit-pass41/round-09/checks.log"
+}

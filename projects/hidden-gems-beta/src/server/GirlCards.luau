@@ -69,7 +69,6 @@ local function saved(player)
 	c.party = cleanParty
 	return c, Save
 end
-
 local function of(player)
 	local c = saved(player)
 	if c then
@@ -85,11 +84,16 @@ local function of(player)
 end
 
 local function persist(player)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return false
+	end
 	local _, Save = saved(player)
 	if Save then
 		Save.push(player)
 		Save.save(player)
+		return true
 	end
+	return false
 end
 
 local revealEvent = nil
@@ -159,7 +163,11 @@ function Cards.addBond(player: Player, girlId: string, amount, source: string)
 	end
 	local bar = g.bondMax or BOND_MAX
 	local before = s.bond[girlId] or 0
-	local after = math.clamp(before + (tonumber(amount) or 0), 0, bar)
+	local delta = tonumber(amount) or 0
+	if delta ~= delta or delta == math.huge or delta == -math.huge then
+		delta = 0
+	end
+	local after = math.clamp(before + delta, 0, bar)
 	s.bond[girlId] = after
 	print(string.format("[Cards] bond %s %d -> %d of %d src=%s player=%s",
 		g.name, before, after, bar, tostring(source), player.Name))
@@ -171,11 +179,8 @@ function Cards.addBond(player: Player, girlId: string, amount, source: string)
 			revealEvent:FireClient(player, Cards.state(player), girlId)
 		end
 	end
-	local _, Save = saved(player)
-	if Save then
-		Save.push(player)
-		Save.save(player)
-	end
+	-- Pass 12 round 6: one persist helper owns the push and save after a bond change too.
+	persist(player)
 	return after
 end
 
@@ -190,10 +195,14 @@ function Cards.meet(player: Player, girlId: string)
 		print(string.format("[Cards] met %s at the %s", g.name, g.zoneName))
 	end
 	push(player)
+	persist(player)
 	return true
 end
 
 function Cards.setParty(player: Player, list)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return false, "No player."
+	end
 	local s = of(player)
 	if type(list) ~= "table" then
 		return false, "A party needs at least one girl."
@@ -221,12 +230,18 @@ function Cards.setMode(player: Player, girlId: string, mode: string)
 	if mode ~= "card" then
 		return false, "Only a card."
 	end
+	-- Pass 12 round 17: refuse an unknown girl id before the met check and the print index nil.
+	local g = Roster.byId[girlId]
+	if not g then
+		return false, "No such girl."
+	end
 	if not s.met[girlId] then
 		return false, "You have not met her yet."
 	end
 	s.mode[girlId] = mode
 	push(player)
-	print(string.format("[Cards] %s shows as a %s", Roster.byId[girlId].name, mode))
+	persist(player)
+	print(string.format("[Cards] %s shows as a %s", g.name, mode))
 	return true
 end
 
@@ -243,7 +258,6 @@ local function hideGirlModels()
 			for _, d in ipairs(model:GetDescendants()) do
 				if d:IsA("BasePart") then
 					d.Transparency = 1
-					d.CastShadow = false
 					d.CanCollide = false
 					d.CanQuery = false
 					d.CanTouch = false
@@ -269,7 +283,8 @@ local function makeFind(g, pos)
 	plinth.Name = "Find " .. g.id
 	plinth.Anchored = true
 	plinth.CanCollide = false
-	plinth.CanQuery = false
+	plinth.CanQuery = true
+	plinth.CanTouch = false
 	plinth.Size = Vector3.new(2.6, 0.4, 2.6)
 	plinth.Color = Color3.fromRGB(132, 126, 116)
 	plinth.Material = Enum.Material.Slate
@@ -282,7 +297,7 @@ local function makeFind(g, pos)
 	ground.Name = "Find ground " .. g.id
 	ground.Anchored = true
 	ground.CanCollide = true
-	ground.CanQuery = false
+	ground.CanQuery = true
 	ground.CanTouch = false
 	ground.Size = Vector3.new(8, 1.4, 8)
 	ground.CFrame = CFrame.new(pos + Vector3.new(0, -0.6, 0))
@@ -328,7 +343,19 @@ local function makeFind(g, pos)
 	table.insert(findSpots, { girl = g, pos = pos, gem = gem })
 end
 
+local function clearFinds()
+	for _, g in ipairs(Roster.placed()) do
+		for _, name in ipairs({ "Find " .. g.id, "Find ground " .. g.id, "Crest " .. g.id }) do
+			local old = workspace:FindFirstChild(name)
+			if old then
+				old:Destroy()
+			end
+		end
+	end
+end
+
 local function buildFinds()
+	clearFinds()
 	findSpots = {}
 	local placed = Roster.placed()
 	for _, g in ipairs(placed) do
@@ -419,7 +446,9 @@ end
 function Cards.start()
 	-- Pass 127: a second start must not pull the remotes out from under a client that is already waiting.
 	local folder = ReplicatedStorage:FindFirstChild("GirlCardRemotes")
-	if folder and folder:FindFirstChild("State") and folder:FindFirstChild("SetParty") and folder:FindFirstChild("Reveal") then
+	if folder and folder:FindFirstChild("State") and folder:FindFirstChild("SetParty") and folder:FindFirstChild("SetMode") and folder:FindFirstChild("Reveal") and folder:FindFirstChild("Changed") then
+		revealEvent = folder:FindFirstChild("Reveal")
+		changedEvent = folder:FindFirstChild("Changed")
 		print("[Cards] remotes already in place, start skipped")
 		return "Cards already started"
 	end
@@ -516,7 +545,13 @@ function Cards.start()
 	end)
 
 	local hid = hideGirlModels()
-	buildFinds()
+	local mapInfo = ReplicatedStorage:FindFirstChild("HG_Beta_PlaceInfo")
+	local mapKey = mapInfo and mapInfo:FindFirstChild("MapKey")
+	if mapKey and mapKey:IsA("StringValue") and mapKey.Value ~= "BETA" then
+		print("[Cards] map place " .. tostring(mapKey.Value) .. ": BETA find plinths skipped")
+	else
+		buildFinds()
+	end
 	watchFinds()
 
 	-- Studio hooks, the same pattern as the rest of the build

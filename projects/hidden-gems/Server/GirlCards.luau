@@ -84,11 +84,16 @@ local function of(player)
 end
 
 local function persist(player)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return false
+	end
 	local _, Save = saved(player)
 	if Save then
 		Save.push(player)
 		Save.save(player)
+		return true
 	end
+	return false
 end
 
 local revealEvent = nil
@@ -195,6 +200,9 @@ function Cards.meet(player: Player, girlId: string)
 end
 
 function Cards.setParty(player: Player, list)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return false, "No player."
+	end
 	local s = of(player)
 	if type(list) ~= "table" then
 		return false, "A party needs at least one girl."
