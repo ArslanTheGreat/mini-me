@@ -29,4 +29,4 @@ Shared tier silhouette, flat Slate contrast, thin edge, protected `Pickaxe.luau`
 - After fix: `Ran 20 tests in 0.024s OK`.
 - Focused pickaxe: `Ran 2181 tests in 2.359s OK (skipped=227)`.
 - Movement: `Ran 65 tests in 0.276s OK (skipped=1)`.
-- Count mirror 9709 before merge; 9729 final on the merged tree (origin map audit pass 54 kept both sides).
+- Count mirror 9709 before merge; 9749 final on the merged tree (origin map audit pass 54 and card audit pass 55 kept both sides).
