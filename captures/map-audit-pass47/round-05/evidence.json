@@ -1,0 +1,16 @@
+{
+  "pass": 47,
+  "round": 5,
+  "map_file": "projects/hidden-gems-beta/src/server/GreatTreeRoute.luau",
+  "map_copy": "projects/hidden-gems/Server/GreatTreeRoute.luau",
+  "function": "deck()",
+  "fault": "Great Tree deck 4124 left and right openings removed the whole edge rail, leaving open drops beside the 3.2 flight lane and the 2.6 bridge lane.",
+  "fix": "Record the lane widths in deckOpen and add clear 10-tall edge guards on the sides of each lane, leaving the mouths clear.",
+  "guard": "Route edge guard",
+  "test": "scripts/test/test_map_pass47_round05.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "1a75f7633",
+  "studio_play_frames": 0,
+  "test_only": true
+}

@@ -1,0 +1,16 @@
+{
+  "pass": 47,
+  "round": 3,
+  "map_file": "projects/hidden-gems-beta/src/server/RusticLook.luau",
+  "map_copy": "projects/hidden-gems/Server/RusticLook.luau",
+  "function": "deck()",
+  "fault": "Pass 46 deck edge guards were 3.6 tall and the X-edge rail only 1.5 above the deck top, so a player could jump both and fall off the terrace or landing.",
+  "fix": "Raise the Z edge guards to 10 studs from the deck top and add clear 10-tall guard walls inside both X edges, keeping the same gaps and look.",
+  "guard": "Deck edge guard",
+  "test": "scripts/test/test_map_pass47_round03.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "1a75f7633",
+  "studio_play_frames": 0,
+  "test_only": true
+}

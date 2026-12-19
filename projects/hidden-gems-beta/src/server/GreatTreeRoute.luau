@@ -52,11 +52,13 @@ end
 
 -- a deck with a beam skirt and a rail at 3.6 studs
 -- Pass 45: each deck leaves an open doorway in the rail where a flight, bridge, hollow or stair meets it.
+-- Pass 47: each opening records the lane width of the flight, bridge or hollow it serves, so the
+-- clear side guards cover the rest of the edge and nothing can step off beside the lane.
 local deckOpen = {
-	["4124:22.8:786"] = { left = true, right = true },
-	["4141:22.8:786"] = { left = true, right = true },
-	["4160:33.6:786"] = { left = true, back = true },
-	["4160:40.2:762"] = { front = true },
+	["4124:22.8:786"] = { left = 3.2, right = 2.6 },
+	["4141:22.8:786"] = { left = 2.6, right = 3.2 },
+	["4160:33.6:786"] = { left = 3.2, back = 7 },
+	["4160:40.2:762"] = { front = 3.2 },
 }
 local function deck(cx, cy, cz, w, d)
 	if not (finiteNumber(cx) and finiteNumber(cy) and finiteNumber(cz) and finiteNumber(w) and finiteNumber(d)) then
@@ -71,6 +73,16 @@ local function deck(cx, cy, cz, w, d)
 		{ cx - w / 2, cz, d, 0.3, "z" }, { cx + w / 2, cz, d, 0.3, "z" },
 	}
 	local gap = deckOpen[string.format("%g:%g:%g", cx, cy, cz)]
+	local function edgeGuard(ex, ez, sx, sz)
+		local g = part("Route edge guard", CFrame.new(ex, cy + 5, ez), Vector3.new(sx, 10, sz), P.beam, M.Wood, true)
+		if g then
+			g.Transparency = 1
+			g.CastShadow = false
+			g.CanCollide = true
+			g.CanQuery = false
+			g.CanTouch = false
+		end
+	end
 	for idx, e in ipairs(edges) do
 		local open = gap and ((idx == 1 and gap.back) or (idx == 2 and gap.front) or (idx == 3 and gap.left) or (idx == 4 and gap.right))
 		if not open then
@@ -78,6 +90,25 @@ local function deck(cx, cy, cz, w, d)
 			local railSize = if e[5] == "x" then Vector3.new(len, 0.22, 0.22) else Vector3.new(0.22, 0.22, len)
 			part("Handrail", CFrame.new(e[1], cy + 3.6, e[2]), railSize, P.plankDark, M.Wood, true)
 			part("Rail post", CFrame.new(e[1], cy + 1.8, e[2]), Vector3.new(0.24, 3.6, 0.24), P.beam, M.Wood, true)
+			-- Pass 47: the 3.6 handrail is low enough to jump, so a clear 10-tall guard stands on the edge.
+			if e[5] == "x" then
+				edgeGuard(e[1], e[2], e[3], 0.3)
+			else
+				edgeGuard(e[1], e[2], 0.3, e[3])
+			end
+		else
+			-- Pass 47: guards on the two sides of the lane, never across the stair, bridge or hollow mouth.
+			local lane = if type(open) == "number" and open == open and open > 0 then open else 0
+			local side = (e[3] - lane) / 2
+			if side > 0.2 then
+				for _, s in ipairs({ -1, 1 }) do
+					if e[5] == "x" then
+						edgeGuard(e[1] + s * (lane / 2 + side / 2), e[2], side - 0.1, 0.3)
+					else
+						edgeGuard(e[1], e[2] + s * (lane / 2 + side / 2), 0.3, side - 0.1)
+					end
+				end
+			end
 		end
 	end
 end
@@ -96,6 +127,17 @@ local function flight(x0, y0, x1, y1, z, width)
 		local x = x0 + run * (i - 0.5)
 		local y = y0 + rise * i
 		part("Route step", CFrame.new(x, y - 0.2, z), Vector3.new(math.abs(run) + 0.2, 0.4, width), P.plank, M.WoodPlanks, true)
+		-- Pass 47: clear high guards down both sides, so the low 3.6 rail cannot be jumped.
+		for _, side in ipairs({ -1, 1 }) do
+			local g = part("Route side guard", CFrame.new(x, y + 4, z + side * (width / 2 + 0.15)), Vector3.new(math.abs(run) + 0.4, 8, 0.3), P.beam, M.Wood, true)
+			if g then
+				g.Transparency = 1
+				g.CastShadow = false
+				g.CanCollide = true
+				g.CanQuery = false
+				g.CanTouch = false
+			end
+		end
 		if i % 3 == 0 then
 			for _, side in ipairs({ -width / 2, width / 2 }) do
 				part("Rail post", CFrame.new(x, y + 1.8, z + side), Vector3.new(0.22, 3.6, 0.22), P.beam, M.Wood, true)
@@ -119,6 +161,17 @@ local function stairZ(x, y0, z0, y1, z1, width)
 		local z = z0 + run * (i - 0.5)
 		local y = y0 + rise * i
 		part("Route step", CFrame.new(x, y - 0.2, z), Vector3.new(width, 0.4, math.abs(run) + 0.2), P.plank, M.WoodPlanks, true)
+		-- Pass 47: clear high guards down both sides, so the low 3.6 rail cannot be jumped.
+		for _, side in ipairs({ -1, 1 }) do
+			local g = part("Route side guard", CFrame.new(x + side * (width / 2 + 0.15), y + 4, z), Vector3.new(0.3, 8, math.abs(run) + 0.4), P.beam, M.Wood, true)
+			if g then
+				g.Transparency = 1
+				g.CastShadow = false
+				g.CanCollide = true
+				g.CanQuery = false
+				g.CanTouch = false
+			end
+		end
 		if i % 3 == 0 then
 			for _, side in ipairs({ -width / 2, width / 2 }) do
 				part("Rail post", CFrame.new(x + side, y + 1.8, z), Vector3.new(0.22, 3.6, 0.22), P.beam, M.Wood, true)
@@ -153,6 +206,17 @@ local function bridge(ax, ay, az, bx, by, bz, width)
 	for _, side in ipairs({ -1, 1 }) do
 		local off = Vector3.new(dir.Z, 0, -dir.X) * (width / 2) * side
 		local mid = (from + to) / 2 + Vector3.new(0, 3.6, 0) + off
+		-- Pass 47: the side rail sits 3.6 above the planks and can be jumped; a clear high guard runs
+		-- the full span under each visible rail.
+		local sideBase = (from + to) / 2 + off
+		local sideGuard = part("Bridge side guard", CFrame.lookAt(sideBase + Vector3.new(0, 4, 0), sideBase + Vector3.new(0, 4, 0) + dir), Vector3.new(0.3, 8, span), P.beam, M.Wood, true)
+		if sideGuard then
+			sideGuard.Transparency = 1
+			sideGuard.CastShadow = false
+			sideGuard.CanCollide = true
+			sideGuard.CanQuery = false
+			sideGuard.CanTouch = false
+		end
 		part("Handrail", CFrame.lookAt(mid, mid + dir), Vector3.new(span, 0.2, 0.2), P.plankDark, M.Wood, true)
 		for i = 1, 3 do
 			local at = from + dir * (span * i / 4) + off
@@ -214,7 +278,9 @@ function Route.start()
 	-- the hollow in the trunk: two jambs and a lintel leave a 2.6 wide, 6.0 tall doorway for the bridge
 	part("Hollow trunk", CFrame.new(4157.225, 36, 776), Vector3.new(2.95, 12, 1.2), P.trunk, M.Wood, true)
 	part("Hollow trunk", CFrame.new(4162.775, 36, 776), Vector3.new(2.95, 12, 1.2), P.trunk, M.Wood, true)
-	part("Hollow trunk", CFrame.new(4160, 40.8, 776), Vector3.new(2.6, 2.4, 1.2), P.trunk, M.Wood, true)
+	-- Pass 47: the lintel left 6.0 studs over the hollow floor, under the 7.3 walk-route head clearance.
+	-- Same trunk look, no collision, so a walking or jumping player never bumps it.
+	part("Hollow trunk", CFrame.new(4160, 40.8, 776), Vector3.new(2.6, 2.4, 1.2), P.trunk, M.Wood, false)
 	part("Hollow trunk", CFrame.new(4156.2, 36, 779), Vector3.new(1.2, 12, 6), P.trunk, M.Wood, true)
 	part("Hollow trunk", CFrame.new(4163.8, 36, 779), Vector3.new(1.2, 12, 6), P.trunk, M.Wood, true)
 	part("Hollow floor", CFrame.new(4160, 33.4, 779), Vector3.new(7, 0.4, 6), P.plankDark, M.WoodPlanks, true)

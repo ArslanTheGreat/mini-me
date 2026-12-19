@@ -15,7 +15,7 @@ class MapPass45Round10(unittest.TestCase):
             self.assertNotIn('part("Hollow trunk", CFrame.new(4160, 36, 776), Vector3.new(8.5, 12, 1.2), P.trunk, M.Wood, true)', s, str(p))
             self.assertIn('part("Hollow trunk", CFrame.new(4157.225, 36, 776), Vector3.new(2.95, 12, 1.2), P.trunk, M.Wood, true)', s, str(p))
             self.assertIn('part("Hollow trunk", CFrame.new(4162.775, 36, 776), Vector3.new(2.95, 12, 1.2), P.trunk, M.Wood, true)', s, str(p))
-            self.assertIn('part("Hollow trunk", CFrame.new(4160, 40.8, 776), Vector3.new(2.6, 2.4, 1.2), P.trunk, M.Wood, true)', s, str(p))
+            self.assertIn('part("Hollow trunk", CFrame.new(4160, 40.8, 776), Vector3.new(2.6, 2.4, 1.2), P.trunk, M.Wood, false)', s, str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"), "BETA/map copies differ")
 
 

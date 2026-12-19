@@ -10,7 +10,7 @@ class MapPass46Round02(unittest.TestCase):
     def test_fix(self):
         for base in (BETA, MAP):
             s = (base / 'RusticLook.luau').read_text(encoding='utf-8')
-            for text in ('Stair guard', 'cf * CFrame.new(-3.2, 1.8, 0)'):
+            for text in ('Stair guard', 'for _, side in ipairs({ -3.2, 3.2 }) do', 'CFrame.new(side, 4, 0)'):
                 self.assertIn(text, s, 'RusticLook.luau/' + base.name)
             for text in ():
                 self.assertNotIn(text, s, 'RusticLook.luau/' + base.name)

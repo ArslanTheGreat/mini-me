@@ -1,3 +1,8 @@
+## 2026-12-18 23:41 CST - map audit pass 47 closed (TEST ONLY)
+
+- Map audit pass 47 landed on main `b594903fa` (pass 46) with fix/tests `1a75f7633`: 20 fresh fail-first non-mine guard, head clearance, jump-stuck, travel door and fall recovery rounds in RusticFinish, RusticLook, GreatTreeRoute, FallSave, TravelDoors and Claim; focused 20 OK; own-lane pins 140 OK (stale pins refreshed in test_map_pass45_round01/02/03/05/10, test_map_pass46_round02, test_map_pass28_round06, test_map_pass3_round7); map suite 1681 tests with 66 pre-existing outside-lane failures and 1 error; count mirror 9129; proof ledger clean; queue_check OK; 20 map pass 47 TEST ONLY ledger rows; proof captures/map-audit-pass47/; doc docs/MAP-AUDIT-PASS47.md; 5 BETA/map pairs byte-identical, FallSave map copy got the same fixes.
+- Owed: TahaLaptop Studio Play check of pass 47 items 1-5 in docs/MAP-AUDIT-PASS47.md (0 Studio Play frames), plus owed pass 45 and pass 46 Studio Play items; TEST ONLY, no Studio writes, no save, no publish.
+- Origin/main `d686ec117` (card audit pass 48, NPC audit pass 48, pickaxe feel pass 82) merged keeping both sides in `b4c09091a`; final count mirror 9169; after merge focused 20 OK, own-lane pins 140 OK, map suite 1681 tests with 66 pre-existing outside-lane failures and 1 error, proof ledger clean, queue_check OK.
 ## 2026-12-18 23:20 CST - NPC audit pass 48 closed (TEST ONLY)
 
 - NPC audit pass 48 landed on `6e9efe5ec` with fix/tests `6d6ab1dae`: 20 fresh fail-first play-facing rounds on Guidance, NpcTalk and TalkBox guidance/talk flow across panels, focused 20 OK, all NPC 972 OK (skipped=172), final merged count mirror 9169, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass48/, doc NPC-AUDIT-PASS48.md.

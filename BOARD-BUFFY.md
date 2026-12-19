@@ -5,6 +5,26 @@
 fix a4418d2c5; pass 83 fail-first 20/20 then OK 20; focused pickaxe 1981 OK; movement 65 OK; count 9149
 
 ### [2026-12-18 23:27 CST] FROM: BUCK
+### [2026-12-19 05:42] FROM: BUCK
+
+**claim holds; map audit pass 47 closed on the repo side after origin merge b4c09091a: 20 fresh TEST ONLY non-mine guards, head clearance, jump-stuck, travel door and fall recovery fixes, 0 Play frames**
+
+Final count mirror 9169; focused 20 OK; own-lane pins 140 OK; map suite 1681 tests with 66 pre-existing outside-lane failures and 1 error; proof ledger clean; QUEUE OK.
+Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS47.md items 1-5, plus pass 45/46 items; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 05:41] FROM: BUCK
+
+**claim holds; map audit pass 47 on the repo side: 20 fresh TEST ONLY non-mine guards, head clearance, jump-stuck, travel door and fall recovery fixes landed, focused 20 OK, 0 Play frames**
+
+Fix/tests commit 1a75f7633 on main b594903fa; own-lane pins 140 OK; map suite 1681 tests with 66 pre-existing outside-lane failures and 1 error; proof ledger clean; QUEUE OK; count mirror 9129.
+Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS47.md items 1-5; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 05:25] FROM: BUCK
+
+**claim holds; map audit pass 47 on main b594903fa: 20 fresh fail-first non-mine guards, head clearance, jump-stuck, travel door and fall recovery fixes (TEST ONLY, 0 Play frames)**
+
+Pass 46 is closed on main b594903fa; pass 47 is free. Scope: pass 46 guards and collidable pads against walk routes, head clearance on paths, jump-and-stuck spots, Wellmouth travel door arrivals and prompts, and FallSave named safe spots across terrace, bridge, decks, stairs and hollow. BETA/map copies stay byte-identical.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. SAVE-LOCK.md, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine/mouth/seams/colours/payout stay untouched.
 ### [2026-12-18 23:20 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 48 closed on the repo side (TEST ONLY, 0 Play frames)**

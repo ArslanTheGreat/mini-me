@@ -165,10 +165,17 @@ local function _corral(parent: Instance, name: string, size: Vector3, at: Vector
 	return p
 end
 
-local function groundAt(x: number, z: number, fallback: number, ignore: Instance?): number
+local floorOverlap = OverlapParams.new()
+floorOverlap.FilterType = Enum.RaycastFilterType.Exclude
+floorOverlap.RespectCanCollide = true
+
+-- Pass 47: a ray can pass through a floor with CanQuery = false, and a missed ray returned the fallback
+-- height, which put a door or an arrival in open air. floorAt tries the ray first, then measures the
+-- top of a collidable floor with an overlap column and says nil when there is no floor.
+local function floorAt(x: number, z: number, fallback: number, ignore: Instance?): number?
 	local safeFallback = if type(fallback) == "number" and fallback == fallback and math.abs(fallback) ~= math.huge then fallback else 0
 	if type(x) ~= "number" or type(z) ~= "number" or x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then
-		return safeFallback
+		return nil
 	end
 	if typeof(ignore) ~= "Instance" then
 		ignore = nil
@@ -186,7 +193,25 @@ local function groundAt(x: number, z: number, fallback: number, ignore: Instance
 	if hit then
 		return hit.Position.Y
 	end
-	return safeFallback
+	floorOverlap.FilterDescendantsInstances = skip
+	local parts = workspace:GetPartBoundsInBox(CFrame.new(x, safeFallback + 3, z), Vector3.new(2.5, 16, 2.5), floorOverlap)
+	local top = nil
+	for _, p in ipairs(parts) do
+		if p:IsA("BasePart") and p.CanCollide then
+			local up = p.CFrame.UpVector
+			local reach = math.abs(up.Y) * p.Size.Y / 2 + math.abs(p.CFrame.RightVector.Y) * p.Size.X / 2 + math.abs(p.CFrame.LookVector.Y) * p.Size.Z / 2
+			local at = p.Position.Y + reach
+			if at <= safeFallback + 6 and (not top or at > top) then
+				top = at
+			end
+		end
+	end
+	return top
+end
+
+local function groundAt(x: number, z: number, fallback: number, ignore: Instance?): number
+	local safeFallback = if type(fallback) == "number" and fallback == fallback and math.abs(fallback) ~= math.huge then fallback else 0
+	return floorAt(x, z, safeFallback, ignore) or safeFallback
 end
 
 -- One part of a door. A part already on the model with that name is adopted and re-shaped; otherwise it
@@ -598,7 +623,10 @@ local function placeOnArrival(player: Player, char: Model, layout): boolean
 	if not finiteVector(p) or not finiteVector(layout.lookAt) then
 		return false
 	end
-	local ground = groundAt(p.X, p.Z, p.Y, char)
+	local ground = floorAt(p.X, p.Z, p.Y, char)
+	if not ground then
+		return false
+	end
 	local at = Vector3.new(p.X, ground + 3, p.Z)
 	local look = Vector3.new(layout.lookAt.X, at.Y, layout.lookAt.Z)
 	if (look - at).Magnitude < 0.1 then

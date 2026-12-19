@@ -269,8 +269,10 @@ function Finish.climb()
 			local w = d.Size.X + 1.4
 			local dp = d.Size.Z + 1.4
 			for _, sx in ipairs({ -1, 1 }) do
+				-- Pass 47: the eave sat 4.8 to 5.0 studs above the deck, at or below the player's head, so the
+				-- collidable roof slab bumped a walking player. Same look, no collision.
 				part("Deck roof", CFrame.new(d.Position.X + sx * w * 0.26, y - 0.5, d.Position.Z) * CFrame.Angles(0, 0, math.rad(-sx * 16)),
-					Vector3.new(w * 0.56, 0.26, dp), P.timberDark, M.Wood, true)
+					Vector3.new(w * 0.56, 0.26, dp), P.timberDark, M.Wood, false)
 			end
 			local ridgeY = d.Position.Y + 5.9
 			for _, c in ipairs({ { -1, -1 }, { -1, 1 }, { 1, -1 }, { 1, 1 } }) do
