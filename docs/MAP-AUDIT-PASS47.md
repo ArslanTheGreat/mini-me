@@ -50,3 +50,7 @@ All rounds are TEST ONLY with **0 Studio Play frames**: no Studio Play bridge or
 ## Not proven
 
 Real Studio Play proof is owed on TahaLaptop Studio: this cloud chat has 0 Play frames. No save, no publish. TEST ONLY.
+
+## Final origin merge
+
+Origin/main `d686ec117` (card audit pass 48, NPC audit pass 48, pickaxe feel pass 82) was merged keeping both sides in `b4c09091a`; pass 47 fixes, tests, proofs, ledger rows and headings stay. Final count mirror 9169 in `README.md` and `projects/hidden-gems/progress.json`; after the merge focused pass 47 `Ran 20 tests in 0.004s OK`, own-lane pins `Ran 140 tests in 0.019s OK`, map suite `Ran 1681 tests in 0.762s FAILED (failures=66, errors=1, skipped=825)` all pre-existing outside-lane, proof ledger clean, `QUEUE OK`.
