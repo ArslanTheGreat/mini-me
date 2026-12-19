@@ -1,3 +1,9 @@
+### [2026-12-18 19:55] FROM: BUCK
+
+**claim holds; map audit pass 41 closed on the repo side: 20 fresh TEST ONLY non-mine map fixes, 5 byte-identical pairs, focused 20 OK, 0 Play frames (TEST ONLY)**
+
+Fix/tests commit `9e19daca7`; pass 41 was claimed 19:35 CST on main `6a1a74258` after passes 21 to 40 were found already used. 20 fresh non-mine map geometry and dress fixes in byte-identical BETA/map `RusticLook`, `RusticForms`, `RusticFinish`, `VaultDress` (deep hall) and `Clutter` outside the mine: VaultDress part syntax error, pack stone row gap and lantern hook gap; RusticLook deck knee brace, bridge slats, wall moss face, shrine grounding and town cart wheels both sides; RusticForms water kerb long edge, roof ridge Z roofs, rock slabs base and root flare surface; RusticFinish deck roof gable and dome band gap; Clutter barrel band, hand cart wheels, bucket, climb rope coil, oil pot and pulley post. Failing first 20 failures then focused 20 OK; affected pins 348 tests with only pre-existing outside-lane card pin `test_walkaround_run4`; map suite 1532 tests with 8 pre-existing outside-lane failures and 1 error (DeepWell, People, Wallet); stale pins `test_world_pass19_round07` and `test_world_pass21_round16` updated; count mirror 8563; proof `captures/map-audit-pass41/round-01..20/`; 20 `map pass 41` TEST ONLY ledger rows; doc `docs/MAP-AUDIT-PASS41.md`; 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, movement, mine/mouth/seams/colours/payout untouched.
+
 ### [2026-12-18 19:35] FROM: BUCK
 
 **claim holds; map audit pass 41 open: 20 fresh TEST ONLY non-mine map fixes on main; passes 21 to 40 stay closed (TEST ONLY)**

@@ -1,0 +1,25 @@
+{
+  "round": 3,
+  "pass": 41,
+  "label": "map pass 41",
+  "module": "VaultDress",
+  "function": "VaultDress lantern",
+  "fault": "VaultDress vault lantern top sat 0.2 studs below the lantern hook bottom.",
+  "fix": "Raised the lantern centre from floorY + 4.6 to floorY + 4.8 so its top meets the hook bottom at floorY + 5.15.",
+  "guard": "part(\"Vault lantern\", CFrame.new(cx - 22, floorY + 4.8, cz - 2)",
+  "test": "scripts.test.test_map_pass41_round3",
+  "test_file": "scripts/test/test_map_pass41_round3.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 41 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "9e19daca7",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass41/round-03/report.md"
+}
