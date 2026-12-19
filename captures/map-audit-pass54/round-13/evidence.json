@@ -1,0 +1,14 @@
+{
+  "pass": 54,
+  "round": 13,
+  "map_file": "projects/hidden-gems/Server/Ride.luau (map-only)",
+  "area": "toggle profile guard",
+  "fault": "Ride.toggle read p.inventory with no profile or inventory type guard.",
+  "fix": "Require type(p) == \"table\" and type(p.inventory) == \"table\" before reading inventory, and add the Player guard.",
+  "test": "scripts/test/test_map_pass54_round13.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "623be67c2",
+  "studio_play_frames": 0,
+  "test_only": true
+}

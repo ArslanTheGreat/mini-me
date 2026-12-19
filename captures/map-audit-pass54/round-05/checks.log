@@ -1,0 +1,8 @@
+Map audit pass 54 round 05 checks (TEST ONLY)
+focused test: test_map_pass54_round05
+failing first: Ran 20 tests in 0.005s
+FAILED (failures=20)
+focused (all 20): Ran 20 tests in 0.002s
+OK
+pairs: Hoverboard.luau BETA/map byte-identical; Ride.luau and RideClient.luau map-only
+studio play frames: 0

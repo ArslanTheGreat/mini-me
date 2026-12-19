@@ -11,7 +11,13 @@ local Board = {}
 local OWNER_ID = 12141030203
 -- pass 131: the board speed and the walk it returns to come from Config
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
-local BOARD_SPEED = Config.boardSpeed or 34
+local function finitePositive(value, fallback)
+	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge or value <= 0 then
+		return fallback
+	end
+	return value
+end
+local BOARD_SPEED = finitePositive(Config.boardSpeed, 34)
 local DECK_Y = -2.6
 
 local P = {
@@ -98,6 +104,16 @@ local function dropBoard(player)
 		return
 	end
 	riding[player] = nil
+	if r.diedConn then
+		r.diedConn:Disconnect()
+		r.diedConn = nil
+	end
+	local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if hum then
+		hum.WalkSpeed = finitePositive(r.base, finitePositive(Config.walkSpeed, 18))
+		hum.UseJumpPower = r.useJumpPower
+		hum.JumpPower = finitePositive(r.jumpPower, 50)
+	end
 	if r.weld then
 		r.weld:Destroy()
 	end
@@ -123,11 +139,19 @@ function Board.equip(player)
 	end
 	local hr = c:FindFirstChild("HumanoidRootPart")
 	local hum = c:FindFirstChildOfClass("Humanoid")
-	if not hr or not hum then
+	if not hr or not hum or not hr:IsA("BasePart") then
 		return false, "no character"
 	end
-	if riding[player] then
-		return true, "already riding"
+	local health = hum.Health
+	if type(health) ~= "number" or health ~= health or health <= 0 then
+		return false, "no character"
+	end
+	local existing = riding[player]
+	if existing then
+		if existing.character == c then
+			return true, "already riding"
+		end
+		dropBoard(player)
 	end
 	local model, deck = build(hr.CFrame * CFrame.new(0, DECK_Y, 0))
 	model.Parent = workspace
@@ -135,12 +159,25 @@ function Board.equip(player)
 	weld.Part0 = hr
 	weld.Part1 = deck
 	weld.Parent = deck
+	local baseWalk = finitePositive(hum.WalkSpeed, finitePositive(Config.walkSpeed, 18))
+	local jumpPower = finitePositive(hum.JumpPower, 50)
+	local diedConn = nil
+	if hum.Died then
+		diedConn = hum.Died:Connect(function()
+			local r = riding[player]
+			if r and r.character == c then
+				dropBoard(player)
+			end
+		end)
+	end
 	riding[player] = {
 		model = model,
 		weld = weld,
-		base = hum.WalkSpeed,
+		character = c,
+		diedConn = diedConn,
+		base = baseWalk,
 		useJumpPower = hum.UseJumpPower,
-		jumpPower = hum.JumpPower,
+		jumpPower = jumpPower,
 	}
 	hum.WalkSpeed = BOARD_SPEED
 	hum.UseJumpPower = true

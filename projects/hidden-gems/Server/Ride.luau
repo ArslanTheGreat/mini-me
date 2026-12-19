@@ -25,6 +25,13 @@ local worn, models, coast, lastAsk, jump = {}, {}, {}, {}, {}
 local hold = {}
 local HOLD = 0.2
 
+local function finiteNumber(value, fallback)
+	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
+		return fallback
+	end
+	return value
+end
+
 local COL = {
 	wood = Color3.fromRGB(96, 70, 48),
 	woodDark = Color3.fromRGB(64, 48, 34),
@@ -221,16 +228,25 @@ local function clear(ch, hum, s)
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { ch }
 	params.RespectCanCollide = true
+	local rp = root.Position
+	if type(rp.X) ~= "number" or rp.X ~= rp.X or rp.X == math.huge or rp.X == -math.huge
+		or type(rp.Y) ~= "number" or rp.Y ~= rp.Y or rp.Y == math.huge or rp.Y == -math.huge
+		or type(rp.Z) ~= "number" or rp.Z ~= rp.Z or rp.Z == math.huge or rp.Z == -math.huge then
+		return false, "bad root"
+	end
 	local under = workspace:Raycast(root.Position, -Vector3.yAxis * R.depth, params)
-	if not under then return true, 1 end
+	if not under then return false, "no floor" end
 	local flat = under.Normal.Y
 	if flat < s.normal then return false, flat end
 	local dir = hum.MoveDirection
 	if dir.Magnitude < 0.1 then return true, flat end
 	local ahead = workspace:Raycast(root.Position + dir.Unit * s.probe + Vector3.yAxis * R.lift, -Vector3.yAxis * R.depth, params)
 	if ahead then
+		if ahead.Normal.Y < s.normal then return false, ahead.Normal.Y end
 		local rise = ahead.Position.Y - under.Position.Y
 		if rise > s.step then return false, rise end
+	elseif s.kind == "board" then
+		return false, "no ground ahead"
 	end
 	return true, flat
 end
@@ -254,6 +270,9 @@ local function restore(player)
 end
 
 function Ride.drop(player)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return
+	end
 	local model = models[player]
 	if model then
 		model:Destroy()
@@ -266,17 +285,30 @@ function Ride.drop(player)
 	coast[player] = nil
 	hold[player] = nil
 	player:SetAttribute("HG_Ride", nil)
+	player:SetAttribute("HG_RideSpeed", nil)
+	player:SetAttribute("HG_RideWhy", nil)
 	player:SetAttribute("HG_RideBlocked", false)
 	player:SetAttribute("HG_Gliding", false)
 end
 Ride.unmount = Ride.drop
 
 function Ride.mount(player, id)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return false, "No such ride"
+	end
+	if type(id) ~= "string" or not KIND[id] then
+		return false, "No such ride"
+	end
 	local s = spec(id)
 	local ch = player.Character
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
-	if not (hum and ch:FindFirstChild("HumanoidRootPart")) or hum.Health <= 0 then
+	local root = ch and ch:FindFirstChild("HumanoidRootPart")
+	local health = hum and hum.Health
+	if not (hum and root and root:IsA("BasePart")) or type(health) ~= "number" or health ~= health or health <= 0 then
 		return false, "Wait for your character"
+	end
+	if worn[player] then
+		Ride.drop(player)
 	end
 	worn[player] = id
 	local model = if s.kind == "skates" then dressSkates(ch) elseif s.kind == "board" then dressBoard(ch) else dressBike(ch, id)
@@ -291,12 +323,13 @@ function Ride.mount(player, id)
 		jump[player] = { useJump = hum.UseJumpPower, jumpPower = hum.JumpPower, jumpHeight = hum.JumpHeight }
 		hum.UseJumpPower = false
 		hum.JumpHeight = 0
-		local base = hum:GetAttribute("BETA_RideHipBase")
+		local rawBase = hum:GetAttribute("BETA_RideHipBase")
+		local base = finiteNumber(rawBase, nil)
 		if base == nil then
-			base = hum.HipHeight
+			base = finiteNumber(hum.HipHeight, 0)
 			hum:SetAttribute("BETA_RideHipBase", base)
 		end
-		hum.HipHeight = base + (if s.kind == "board" then R.boardLift else R.seat)
+		hum.HipHeight = base + (if s.kind == "board" then finiteNumber(R.boardLift, 0.35) else finiteNumber(R.seat, 1.0))
 		hum.WalkSpeed = s.speed
 	end
 	player:SetAttribute("HG_Ride", id)
@@ -306,6 +339,7 @@ function Ride.mount(player, id)
 end
 
 function Ride.toggle(player, id)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then return false, "No such ride" end
 	if type(id) ~= "string" or not KIND[id] then return false, "No such ride" end
 	local now = os.clock()
 	if (lastAsk[player] or 0) > now then return false, "Wait a moment" end
@@ -314,9 +348,12 @@ function Ride.toggle(player, id)
 		Ride.drop(player)
 		return true, "off"
 	end
-	if worn[player] then Ride.drop(player) end
 	local p = Save.profile(player)
+	if type(p) ~= "table" or type(p.inventory) ~= "table" then
+		return false, "You do not own that"
+	end
 	if (p.inventory[id] or 0) <= 0 then return false, "You do not own that" end
+	if worn[player] then Ride.drop(player) end
 	return Ride.mount(player, id)
 end
 
@@ -376,7 +413,9 @@ function Ride.start()
 		for player, id in worn do
 			local ch = player.Character
 			local hum = ch and ch:FindFirstChildOfClass("Humanoid")
-			if not (hum and hum.Health > 0 and ch:FindFirstChild("HumanoidRootPart")) then
+			local root = ch and ch:FindFirstChild("HumanoidRootPart")
+			local health = hum and hum.Health
+			if not (hum and root and root:IsA("BasePart")) or type(health) ~= "number" or health ~= health or health <= 0 then
 				Ride.drop(player)
 				continue
 			end
@@ -416,19 +455,23 @@ function Ride.start()
 		end
 	end)
 
-	Players.PlayerAdded:Connect(function(player)
+	local function watchPlayer(player)
 		player.CharacterAdded:Connect(function()
-			coast[player] = nil
-			models[player] = nil
-			worn[player] = nil
-			player:SetAttribute("HG_Ride", nil)
+			Ride.drop(player)
+			lastAsk[player] = nil
 		end)
-	end)
+	end
+	for _, player in ipairs(Players:GetPlayers()) do
+		watchPlayer(player)
+	end
+	Players.PlayerAdded:Connect(watchPlayer)
 	Players.PlayerRemoving:Connect(function(player)
+		Ride.drop(player)
 		worn[player] = nil
 		models[player] = nil
 		coast[player] = nil
 		lastAsk[player] = nil
+		hold[player] = nil
 		jump[player] = nil
 	end)
 	print(string.format("[Ride] ready: skates %d, bike %d, reli-bike %d, walk %d", R.skates.speed, R.bike.speed, R.reli_bike.speed, WALK))

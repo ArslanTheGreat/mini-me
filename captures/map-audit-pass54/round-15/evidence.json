@@ -1,0 +1,14 @@
+{
+  "pass": 54,
+  "round": 15,
+  "map_file": "projects/hidden-gems/Server/Ride.luau (map-only)",
+  "area": "heartbeat health",
+  "fault": "The ride Heartbeat treated NaN Health as alive and did not check the root BasePart class.",
+  "fix": "Read root and health and drop the ride when the root is not BasePart or Health is non-finite or <= 0.",
+  "test": "scripts/test/test_map_pass54_round15.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "623be67c2",
+  "studio_play_frames": 0,
+  "test_only": true
+}

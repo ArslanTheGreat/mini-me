@@ -1,0 +1,14 @@
+{
+  "pass": 54,
+  "round": 4,
+  "map_file": "projects/hidden-gems-beta/src/server/Hoverboard.luau and projects/hidden-gems/Server/Hoverboard.luau (byte-identical pair)",
+  "area": "Died cleanup",
+  "fault": "Hoverboard.equip did not connect Humanoid.Died, so a rider who died stayed on the board until respawn.",
+  "fix": "Connect hum.Died to dropBoard(player) only when the record still matches that character, and save diedConn.",
+  "test": "scripts/test/test_map_pass54_round04.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "623be67c2",
+  "studio_play_frames": 0,
+  "test_only": true
+}

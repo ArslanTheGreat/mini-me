@@ -1,0 +1,14 @@
+{
+  "pass": 54,
+  "round": 3,
+  "map_file": "projects/hidden-gems-beta/src/server/Hoverboard.luau and projects/hidden-gems/Server/Hoverboard.luau (byte-identical pair)",
+  "area": "stale character",
+  "fault": "Hoverboard.equip returned already riding on a stale record after a character swap instead of dropping the old board.",
+  "fix": "Store character = c on the ride record; if the existing record has another character, dropBoard(player) before mounting again.",
+  "test": "scripts/test/test_map_pass54_round03.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "623be67c2",
+  "studio_play_frames": 0,
+  "test_only": true
+}

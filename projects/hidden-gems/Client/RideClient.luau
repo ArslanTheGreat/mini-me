@@ -33,9 +33,10 @@ local function ask(id)
 end
 
 local function pick(s)
-	if not s then return nil end
-	if s.riding then return s.riding end
-	local owned = s.owned or {}
+	if type(s) ~= "table" then return nil end
+	if type(s.riding) == "string" and s.riding ~= "" then return s.riding end
+	local owned = if type(s.owned) == "table" then s.owned else {}
+	if owned.hoverboard then return "hoverboard" end
 	if owned.reli_bike then return "reli_bike" end
 	if owned.bike then return "bike" end
 	if owned.skates then return "skates" end
@@ -58,6 +59,9 @@ local function paint()
 	elseif id == "skates" then
 		tag.Text = "SKATE"
 		tag.TextColor3 = Color3.fromRGB(150, 214, 190)
+	elseif id == "hoverboard" then
+		tag.Text = "BOARD"
+		tag.TextColor3 = Color3.fromRGB(214, 168, 96)
 	else
 		tag.Text = "RIDE"
 		tag.TextColor3 = Color3.fromRGB(150, 214, 190)
@@ -104,7 +108,7 @@ local function bind()
 			if _G.HG_shopTab then
 				_G.HG_shopTab("looks")
 			end
-			print("[Ride] no ride owned yet: LOOKS tab shows skates, bike and reli-bike")
+			print("[Ride] no ride owned yet: LOOKS tab shows skates, bike, reli-bike and the hoverboard")
 			return
 		end
 		local answer = ask(id)
