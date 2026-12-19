@@ -1,3 +1,11 @@
+## Update 2026-12-19 02:53 CST (Saturday) (BUCK) - pickaxe feel pass 95 closed (TEST ONLY)
+
+- **Pass 95 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS95.md`: fix commit `fac130d25`; byte-identical BETA/map `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`. `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, `PickaxeSwing.luau`, `MineLifeClient.luau`, server, ride, map, movement, mine, Boofy's 13 read-only files and `SAVE-LOCK.md` untouched.
+- **Faults fixed:** card and talk prompt open suspend carry and cancel held Juice look (HG_RevealCardOpen on PlayerGui, TalkOpen on HG_TalkBox) and close resumes clean; suspended swing reset writes once; carry detach mid-swing writes reset and restores arm/grip; late server hit keeps hit look once and skips duplicate fallback arc via lastArcWall; rapid frames reset arc state; bare hand silent; no Juice SetAttribute.
+- **Outside-lane findings:** MineLifeClient ignores clicks in cooldown or active swing (one hit per click, no queue); MineLifeClient does not read ride attrs, card open or TalkOpen, so a click behind prompt/while riding can still advance pattern and send Swing while lane stays suspended and silent; Talk prompt flag is TalkOpen on HG_TalkBox, HG_TalkOpen on PlayerGui has no writer. Reported only.
+- **Checks:** failing first `Ran 20 tests in 0.075s FAILED (failures=15, errors=5)`; after fix `Ran 20 tests in 0.043s OK`; focused pickaxe `Ran 2221 tests in 2.888s OK (skipped=227)`; movement `Ran 65 tests in 0.422s OK (skipped=1)`; count mirror 9849 before merge; ledger, queue and heading checks clean; 20 TEST ONLY ledger rows; proof `captures/pickaxe-feel-pass95/`.
+- **Owed / flags:** phone and Studio Play check on TahaLaptop and the owner's phone (pass 95 checklist in `docs/PICKAXE-FEEL-PASS95.md`); open owner calls stay; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## Update 2026-12-19 02:43 CST (Saturday) (BUCK) - pickaxe feel pass 94 closed (TEST ONLY)
 
 - **Pass 94 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS94.md`: fix commit `98a3c1170`; byte-identical BETA/map `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`. `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, server, ride, map, movement, mine, Boofy's 13 read-only files, `MineLifeClient.luau` and `SAVE-LOCK.md` untouched.

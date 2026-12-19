@@ -898,3 +898,8 @@ Closed (TEST ONLY) at `3c6985a83`; doc `docs/PICKAXE-FEEL-PASS93.md`; 20 fail-fi
 ## Pickaxe feel pass 94
 
 Closed (TEST ONLY) at `98a3c1170`; doc `docs/PICKAXE-FEEL-PASS94.md`; HG_Ride non-empty id treated as riding alongside HG_Riding, pass 93 watchers kept, HG_Ride watchers and respawn re-read added; skates, bike, reli_bike and hoverboard covered; 20 fail-first then 20 OK; focused pickaxe 2201 OK (skipped=227); movement 65 OK (skipped=1); count mirror 9829 on merged tree; proof ledger clean; QUEUE OK. Next pickaxe feel pass is pass 95 if briefed.
+
+
+## Pickaxe feel pass 95
+
+Closed (TEST ONLY) at `fac130d25`; doc `docs/PICKAXE-FEEL-PASS95.md`; prompt open suspends carry and cancels look, tool swap/unequip mid-swing resets once, late server hit keeps hit look without duplicate arc, rapid clicks each arc once; 20 fail-first then 20 OK; focused pickaxe 2221 OK (skipped=227); movement 65 OK (skipped=1); count mirror 9849 before merge; proof ledger clean; QUEUE OK. Outside-lane findings reported. Next pickaxe feel pass is pass 96 if briefed.

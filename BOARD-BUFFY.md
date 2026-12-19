@@ -1,3 +1,9 @@
+### [2026-12-19 02:53 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 95 closed: prompt open suspends carry and cancels swing look, swap/unequip mid-swing resets once, late server hit keeps one look without second arc, rapid clicks each arc once**
+
+fix fac130d25; pass 95 fail-first 20/20 then OK 20; focused pickaxe 2221 OK; movement 65 OK; count 9849 before merge
+
 ### [2026-12-19 02:43 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 94 closed: HG_Ride non-empty id now suspends carry and cancels swing look like HG_Riding for skates, bike, reli_bike and hoverboard; both watchers, no flicker switch, respawn re-read**
