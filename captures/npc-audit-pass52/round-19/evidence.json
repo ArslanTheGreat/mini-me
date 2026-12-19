@@ -1,0 +1,9 @@
+{
+  "round": 19,
+  "title": "Guidance wired table keeps dead prompts",
+  "fault": "setPrompts removed dead prompts from the prompts list but left them in wired, growing the table on rebuilds.",
+  "fix": "setPrompts clears wired[prompt] when it removes a dead prompt.",
+  "fix_commit": "5457c4811",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

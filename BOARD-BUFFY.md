@@ -1,3 +1,10 @@
+### [2026-12-19 01:13 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 52 closed on the repo side: 20 fresh TEST ONLY boot-time, leave and server-trust rounds, focused 20 OK, all NPC 1052 OK (skipped=172), 0 Play frames**
+
+People: walker untrack, guarded join hook and leave cleanup, guarded place params; TownFolk: nil People and folder guards; DeepWell: zero-player control, idempotent start, guarded load/save, bounded waits, Pull request validation; NpcTalk: leave talk attribute clear, close action and nil click guards; TalkBox: bounded waits and nil PlayerGui guard; Guidance: guarded join/leave, wired prune, player guards.
+Fix/tests 5457c4811; proof captures/npc-audit-pass52/, doc docs/NPC-AUDIT-PASS52.md; count mirror 9609; TEST ONLY, 0 Studio Play frames, no save, no publish. Merges and final count recorded after fetch.
+
 ### [2026-12-19 00:58 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 51 second origin merge: origin/main 60c9852de kept both sides, final count mirror 9589, focused 20 OK and all NPC 1032 OK (TEST ONLY)**

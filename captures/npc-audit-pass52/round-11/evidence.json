@@ -1,0 +1,9 @@
+{
+  "round": 11,
+  "title": "DeepWell Pull remote trusts client player and count",
+  "fault": "Pull OnServerInvoke accepted any player value and any count type before state work.",
+  "fix": "OnServerInvoke rejects a non-Instance player and any count other than nil, 1 or 10 before pull work.",
+  "fix_commit": "5457c4811",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

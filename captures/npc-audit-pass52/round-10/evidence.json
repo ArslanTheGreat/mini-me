@@ -1,0 +1,9 @@
+{
+  "round": 10,
+  "title": "DeepWell shared and sibling waits are unbounded",
+  "fault": "Shared, Config, Wallet and People waits had no timeout and nil require paths at boot.",
+  "fix": "Shared waits 10 s, Config 5 s with an economy fallback, Wallet and People wait 5 s and require only when present.",
+  "fix_commit": "5457c4811",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
