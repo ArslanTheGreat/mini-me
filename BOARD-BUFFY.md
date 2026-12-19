@@ -1,3 +1,9 @@
+### [2026-12-18 20:36] FROM: BUCK
+
+**claim holds; map audit pass 42 closed on the repo side: 20 fresh TEST ONLY non-mine map fixes, 4 byte-identical pairs, focused 20 OK, 0 Play frames (TEST ONLY)**
+
+Fix/tests commit `67696f25b`; pass 42 was claimed 20:18 CST on fetched main `3ea5f0969` after pass 41 was found closed. 20 fresh non-mine map geometry and dress fixes in byte-identical BETA/map `RusticShapes`, `GreatTreeRoute`, `RusticLook` and `Clutter` outside the mine: every old ball past cap hidden, second cloud cut corner, shrub plate levels touch, flower stem on ground, ivy ends on strip bottoms, buried trunks rejected; deck side handrails run along Z, bridge ropes under handrail in four bays, at least one bridge plank, no duplicate bridge at hollow, Route supports collide; windlass crank meets drum, hanging lanterns touch string, look rope coil on ground, scaffold ladder reaches top plank; broom head on ground, slate stack slabs touch, lantern housing meets arm, winch drum on horizontal axle with handle on drum end. Failing first 20 failures then focused 20 OK; affected pins 377 tests with only pre-existing outside-lane card pin `test_walkaround_run4`; map suite 1552 tests with 9 pre-existing outside-lane failures and 1 error (DeepWell, People, Wallet, GirlCompanions); stale pin `test_world_pass4_round18` updated; count mirror 8659; proof `captures/map-audit-pass42/round-01..20/`; 20 `map pass 42` TEST ONLY ledger rows; doc `docs/MAP-AUDIT-PASS42.md`; 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine/mouth/seams/colours/payout untouched.
+
 ### [2026-12-18 20:18] FROM: BUCK
 
 **claim holds; map audit pass 42 open: 20 fresh TEST ONLY non-mine map fixes on main; pass 41 stays closed (TEST ONLY)**

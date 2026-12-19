@@ -1,0 +1,22 @@
+[freebuff/eb10c5489d9257d11b5c1630 67696f25b] Map audit pass 42: 20 fresh TEST ONLY non-mine map geometry fixes (TEST ONLY)
+ 30 files changed, 554 insertions(+), 83 deletions(-)
+ create mode 100644 scripts/test/test_map_pass42_round01.py
+ create mode 100644 scripts/test/test_map_pass42_round02.py
+ create mode 100644 scripts/test/test_map_pass42_round03.py
+ create mode 100644 scripts/test/test_map_pass42_round04.py
+ create mode 100644 scripts/test/test_map_pass42_round05.py
+ create mode 100644 scripts/test/test_map_pass42_round06.py
+ create mode 100644 scripts/test/test_map_pass42_round07.py
+ create mode 100644 scripts/test/test_map_pass42_round08.py
+ create mode 100644 scripts/test/test_map_pass42_round09.py
+ create mode 100644 scripts/test/test_map_pass42_round10.py
+ create mode 100644 scripts/test/test_map_pass42_round11.py
+ create mode 100644 scripts/test/test_map_pass42_round12.py
+ create mode 100644 scripts/test/test_map_pass42_round13.py
+ create mode 100644 scripts/test/test_map_pass42_round14.py
+ create mode 100644 scripts/test/test_map_pass42_round15.py
+ create mode 100644 scripts/test/test_map_pass42_round16.py
+ create mode 100644 scripts/test/test_map_pass42_round17.py
+ create mode 100644 scripts/test/test_map_pass42_round18.py
+ create mode 100644 scripts/test/test_map_pass42_round19.py
+ create mode 100644 scripts/test/test_map_pass42_round20.py
