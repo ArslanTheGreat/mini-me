@@ -1,0 +1,43 @@
+# Round 18 light / instance audit - BETA place 102583151469622, saved v867
+
+## A) First-entry Bank back wall + Tavern porch light check (fresh Play on saved v863)
+Method: fresh clean-boot Play, normal walking from spawn along PathfindingService (no PivotTo, no zone refresh).
+- Bank: reached (4358.0,16.0,933.6); first-entry shot mean=138.0 dark=2.2% bright=0.0%.
+  BankBackFill: en=true B=0.45 R=24 pos=(4358.4,20.0,946.0), parent HG_Town_G0.HG_Town_G6_Interiors.
+- Tavern: walked Bank -> Tavern normally; reached (3392.3,16.0,836.8); first-entry shot mean=150.6 dark=3.9% bright=0.0%.
+  TavernPorchFill: en=true B=1.10 R=30 pos=(3387.0,18.5,839.0).
+Result: both fill lights show on first entry; no fill-light fix needed. Shots: _hg_tmp/r18/shots/bank_first_entry_v863.jpg, tavern_first_entry_v863.jpg.
+
+## B) After-edit look check on saved v867 (fixed cameras, 1487x678, noon, HUD/character hidden, settled 9 s after teleport)
+- Bank view mean=142.4 dark=0.5% bright=0.0% (v863/r17 reference 141.9 / 0.5% / 0.0%).
+- Tavern view mean=155.5 dark=2.2% bright=0.1% (v863/r17 reference 155.7 / 2.2% / 0.1%).
+- BankBackFill en=true B=0.45 R=24; TavernPorchFill en=true B=1.10 R=30 unchanged.
+- Note: fixed-camera Studio Play shots need ~9 s after a PivotTo teleport for zone lighting to settle (first shots at +2 s read dark 77.9/79.6); normal walking first-entry shots did not need this.
+- Shots: _hg_tmp/r18/shots/bank_check_v867.jpg, tavern_check_v867.jpg.
+
+## C) Safe removals in v867 (no visible lighting change; shadows stay 2)
+1. GirlCards duplicate find plinths/crests/labels:
+   buildFinds ran twice and left 129 duplicate top-level parts (43 Crest + 43 Find + 43 Find ground), 43 duplicate PointLights and duplicate Find labels.
+   Fix: ServerScriptService.BetaServer.GirlCards buildFinds destroys old "Crest <id>", "Find <id>", "Find ground <id>" for placed roster ids before rebuilding; source 17301 -> 17554 chars.
+   Play v867: topDupNames=0 extraInstances=0 crestParts=43 findParts=43 findGrounds=43. Removed 43 enabled PointLights + 129 parts + duplicate billboards/labels; one identical visible set remains.
+2. OreArt low-tier always-disabled lights:
+   OreArt created a PointLight on every ore Trigger then set Enabled=on and not low. All 72 Play ore nodes are q=1 (12) or q=2 (60) with fragments[q]==0, so low=true and the light was always disabled.
+   Fix: create PointLight only when not low; guard "if light then light.Enabled=on end"; source 3240 -> 3284 chars.
+   Play v867: oreModels=72 low=72 triggers=72 triggerDisabledLights=0. Removed 72 disabled PointLights.
+3. AreaLight dead sky fill:
+   SpotLight "Street sky fill" at (3900,120,902), B=0.12 R=40 on transparent part had no visible surface within range 40 (ground ~115 studs below).
+   Fix: removed its creation line and updated print; source 9873 -> 9785 chars. HG_AreaLight 24 -> 23 lights.
+4. Three dead R9 Fill lights inside rock (Edit):
+   R9_WaterfallFill_8 (6100,30.5,2980), R9_WaterfallFill_1 (6130,29.8,3000), R9_SunlitFill_11 (4250,-114,560): Fill B=1.2/1.5/1.4 R=40 on invisible parts; zero visible surfaces within range (nearest visible 67.9 / 41.9 / 47.9 studs). Destroyed parts/lights.
+   Edit lights 496 -> 493, enabled 495 -> 492; HG_Caves 38 -> 36, HG_Town_G0 234 -> 233.
+5. Unused / legacy instances removed (Edit):
+   StarterPlayer.StarterPlayerScripts.TravelDoorsClient (old duplicate 2245 chars; maintained BetaClient.TravelDoorsClient 7708 stays)
+   ServerScriptService.TravelDoors (legacy Disabled=true 14111 chars)
+   ServerScriptService.BetaServer.DebugProbe (0 references, 23505 chars)
+   ServerStorage.HG_TextureTest_Backup (5 instances, 0 references)
+   Edit Lua sources 211 -> 208; Play scriptInstances 242 -> 239.
+
+## D) Checks
+- Shadows: Edit 2 before / 2 after; Play 2 before / 2 after. Shadow policy untouched.
+- Edit readback v867: lights=493 enabled=492 shadows=2 luaSources=208; oldTravelClientGone=true maintainedTravelClient=true legacyTravelDoorsGone=true debugProbeGone=true backupGone=true; GirlCards len 17554 cleanup=true; OreArt len 3284 skipLow=true guard=true; AreaLight len 9785 skyGone=true; deadFillsRemaining=0.
+- No per-frame debug prints found; Heartbeat/RenderStepped loops checked are gated or visible gameplay animation, left alone. No further safe look-preserving light cut found: RusticLook 170 lantern lights, BETA_Nodes 55, VillageCavern 47, DeepTrail 155 are visible and kept.

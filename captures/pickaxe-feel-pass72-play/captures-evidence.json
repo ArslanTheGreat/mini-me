@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-18 evening CST",
+  "place": "102583151469622",
+  "mode": "Play",
+  "viewport": "2449x1101",
+  "player": "Mundane_Lion",
+  "test_only": true,
+  "saved_version": 828,
+  "published_version": 681,
+  "card_hidden_for_pickaxe_frames": true,
+  "pass": "pickaxe feel pass 72",
+  "files": {
+    "idle-closer-front-1.jpg": {
+      "bytes": 437870,
+      "sha256": "812fcf98407433be"
+    },
+    "idle-closer-right-1.jpg": {
+      "bytes": 485470,
+      "sha256": "4e08b34da90bf20a"
+    },
+    "idle-third-person-1.jpg": {
+      "bytes": 525152,
+      "sha256": "dbf87453b97aa978"
+    },
+    "jump-carry-1.jpg": {
+      "bytes": 343083,
+      "sha256": "76837f870fef6fd9"
+    },
+    "seam-breaking-blow-1.jpg": {
+      "bytes": 566114,
+      "sha256": "e992dd47ec9333f8"
+    },
+    "seam-hit-impact-1.jpg": {
+      "bytes": 410173,
+      "sha256": "8c96b8d3c3e5d98a"
+    },
+    "slash-front-mid-1.jpg": {
+      "bytes": 314694,
+      "sha256": "e5ded1d7332f6c23"
+    },
+    "slash-side-mid-1.jpg": {
+      "bytes": 375981,
+      "sha256": "4c13cca811a3bf44"
+    },
+    "slash-threequarter-mid-1.jpg": {
+      "bytes": 329528,
+      "sha256": "9f8d33fc1659fac4"
+    },
+    "walk-carry-1.jpg": {
+      "bytes": 393256,
+      "sha256": "65caa503007e77d1"
+    }
+  },
+  "seam_notes": {
+    "VillageOutcrop_2": "town seam, broke on click 1 of seam-hits video (stage 2 CHIPPED -> BROKEN, Spent=true)",
+    "StarterRock": "tutorial seam, broke on click at 1600,500 (stage 3 BROKEN, core pop, Spent=true); regrew after 5 s",
+    "VillageOutcrop_3": "town seam, normal hit stage 1 CRACKED -> stage 2 CHIPPED (camera blocked by FOLLOW THE BEAMS board, not used as final frame)",
+    "mine_entered": false
+  }
+}

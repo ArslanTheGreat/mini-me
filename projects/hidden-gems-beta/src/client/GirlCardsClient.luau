@@ -433,7 +433,12 @@ local function drawEdge()
 			if mine then
 				list[1], list[mine] = list[mine], list[1]
 				local previousState = state
-				state = PartyFn:InvokeServer(list) or state
+				local partyOk = pcall(function()
+					state = PartyFn:InvokeServer(list) or state
+				end)
+				if not partyOk then
+					state = previousState
+				end
 				if type(state) ~= "table" then
 					state = previousState
 				end
@@ -1153,6 +1158,7 @@ detailScroll.BackgroundTransparency = 1
 detailScroll.BorderSizePixel = 0
 detailScroll.ScrollBarThickness = 4
 detailScroll.ScrollBarImageColor3 = Color3.fromRGB(110, 103, 92)
+detailScroll.ScrollingDirection = Enum.ScrollingDirection.Y
 detailScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
 detailScroll.ZIndex = 38
 detailScroll.Parent = detailPanel
@@ -1431,6 +1437,12 @@ layoutDetail = function()
 	detailScroll.Size = UDim2.new(1, 0, 1, -DETAIL_HEADER_H)
 	detailContent.Size = UDim2.fromOffset(m.innerW, m.contentH)
 	detailScroll.CanvasSize = UDim2.new(0, 0, 0, m.contentH)
+	local maxScroll = math.max(0, m.contentH - (m.panelH - DETAIL_HEADER_H))
+	local scrollY = detailScroll.CanvasPosition.Y
+	if scrollY ~= scrollY or scrollY == math.huge or scrollY == -math.huge then
+		scrollY = 0
+	end
+	detailScroll.CanvasPosition = Vector2.new(0, math.max(0, math.min(maxScroll, scrollY)))
 	detailMount.Position = UDim2.fromOffset(math.floor((m.innerW - m.cardW) / 2) - 2, DETAIL_PAD - 2)
 	detailMount.Size = UDim2.fromOffset(m.cardW + 4, m.cardH + 4)
 	detailCard.Position = UDim2.fromOffset(math.floor((m.innerW - m.cardW) / 2), DETAIL_PAD)
@@ -1454,6 +1466,9 @@ openDetail = function(target)
 	end
 	local id = type(girl) == "table" and girl.id or nil
 	local idOk = type(id) == "string" or (type(id) == "number" and id == id and id ~= math.huge and id ~= -math.huge)
+	if type(id) == "string" and (string.match(id, "%S") == nil or string.find(id, "%c")) then
+		idOk = false
+	end
 	if type(girl) ~= "table" or id == nil or not idOk then
 		detailGirlId = nil
 		if detailTitle then
@@ -1462,6 +1477,8 @@ openDetail = function(target)
 		if detail then
 			detail.Visible = false
 		end
+		if detailCard then detailCard:ClearAllChildren() end
+		if detailPage then detailPage:ClearAllChildren() end
 		return
 	end
 	local row = CardArt.byId[girl.id] or girl
@@ -1473,8 +1490,11 @@ openDetail = function(target)
 		if detail then
 			detail.Visible = false
 		end
+		if detailCard then detailCard:ClearAllChildren() end
+		if detailPage then detailPage:ClearAllChildren() end
 		return
 	end
+	local sameGirl = detail.Visible and detailGirlId == girl.id
 	detailGirlId = girl.id
 	local detailName = type(girl.name) == "string" and string.gsub(girl.name, "%c+", " ") or ""
 	if string.match(detailName, "%S") == nil then
@@ -1487,7 +1507,9 @@ openDetail = function(target)
 		detailTitle.Text = "CARD - " .. detailName
 	end
 	detail.Visible = true
-	detailScroll.CanvasPosition = Vector2.zero
+	if not sameGirl then
+		detailScroll.CanvasPosition = Vector2.zero
+	end
 	layoutDetail()
 	local bondValue = CardArt.bondFraction(girl.bond)
 	CardArt.draw(detailCard, row, { met = girl.met, bond = bondValue })
@@ -1622,6 +1644,9 @@ function drawPageNow()
 			local viewportW = (camera and camera.ViewportSize.X) or 0
 			local gridW = math.max(scroll.AbsoluteSize.X, page.AbsoluteSize.X - 30, viewportW - HudLayout.MARGIN * 2 - 6)
 			gridW = math.max(1, gridW)
+			if scroll.AbsoluteSize.X > 6 then
+				gridW = math.max(1, math.min(gridW, scroll.AbsoluteSize.X - 6))
+			end
 			if gridW ~= gridW or gridW == math.huge then
 				gridW = 320
 			end
@@ -1946,7 +1971,12 @@ function drawPageNow()
 							end
 						end
 						local previousState = state
-						state = PartyFn:InvokeServer(list) or state
+						local partyOk = pcall(function()
+							state = PartyFn:InvokeServer(list) or state
+						end)
+						if not partyOk then
+							state = previousState
+						end
 						if type(state) ~= "table" then
 							state = previousState
 						end
@@ -2841,6 +2871,10 @@ end
 -- Pass 90: the CARDS button is gone. C still opens the page, and the bag has a CARDS slot that calls this.
 closePage = function()
 	page.Visible = false
+	if detail then
+		detail.Visible = false
+	end
+	detailGirlId = nil
 	if playerGui:GetAttribute("EdgeMenu") == "CARDS" then
 		playerGui:SetAttribute("EdgeMenu", nil)
 	end
@@ -2899,7 +2933,12 @@ UserInputService.InputBegan:Connect(function(input, processed)
 			local first = table.remove(list, 1)
 			table.insert(list, first)
 			local previousState = state
-			state = PartyFn:InvokeServer(list) or state
+			local partyOk = pcall(function()
+				state = PartyFn:InvokeServer(list) or state
+			end)
+			if not partyOk then
+				state = previousState
+			end
 			if type(state) ~= "table" then
 				state = previousState
 			end

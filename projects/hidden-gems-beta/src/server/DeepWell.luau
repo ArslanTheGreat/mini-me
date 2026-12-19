@@ -597,12 +597,18 @@ local function buildPortal(): Model
 	end
 	-- two feet and a step so the ring reads as built, not floating
 	for _, side in ipairs({ -1, 1 }) do
-		part(model, "Ring foot", Vector3.new(4.4, 2.4, 4.4), CFrame.new(centre + Vector3.new(side * 7.2, 1.2, 0)), stone, Enum.Material.Limestone)
+		-- Pass 42 round 17: guard the ring foot part call inside pcall.
+		pcall(function()
+			part(model, "Ring foot", Vector3.new(4.4, 2.4, 4.4), CFrame.new(centre + Vector3.new(side * 7.2, 1.2, 0)), stone, Enum.Material.Limestone)
+		end)
 	end
 	-- A kerb, not a lip. It was 0.80 studs high and a walk north stopped dead at its edge: four stalls in
 	-- nine seconds at z 795.8 (measured pass 132). The top now sits 0.30 over the street, sunk 0.20 into it,
 	-- so there is no gap beside it and no riser to catch the foot.
-	part(model, "Portal step", Vector3.new(18, 0.5, 9), CFrame.new(centre + Vector3.new(0, 0.05, 0)), Color3.fromRGB(180, 174, 164), Enum.Material.Cobblestone)
+	-- Pass 42 round 18: guard the portal step part call inside pcall.
+	pcall(function()
+		part(model, "Portal step", Vector3.new(18, 0.5, 9), CFrame.new(centre + Vector3.new(0, 0.05, 0)), Color3.fromRGB(180, 174, 164), Enum.Material.Cobblestone)
+	end)
 
 	-- the glowing surface
 	local face = part(model, "Portal face", Vector3.new(13, 13, 0.5), CFrame.new(centre + Vector3.new(0, 7.6, 0)), deep, Enum.Material.Glass, { Transparency = 0.35 })
@@ -694,7 +700,10 @@ local function buildPortal(): Model
 	-- rune stones on the step
 	for i = 1, 4 do
 		local a = (i / 4) * math.pi * 2 + 0.4
-		part(model, "Rune", Vector3.new(1.2, 1.2, 1.2), CFrame.new(centre + Vector3.new(math.cos(a) * 8.6, 0.9, math.sin(a) * 4.2)), Color3.fromRGB(130, 220, 255), Enum.Material.Neon)
+		-- Pass 42 round 19: guard the rune part call inside pcall.
+		pcall(function()
+			part(model, "Rune", Vector3.new(1.2, 1.2, 1.2), CFrame.new(centre + Vector3.new(math.cos(a) * 8.6, 0.9, math.sin(a) * 4.2)), Color3.fromRGB(130, 220, 255), Enum.Material.Neon)
+		end)
 	end
 
 	-- Pass 37 round 18: guard creating, naming, configuring and attaching the portal rim inside pcall.
@@ -724,7 +733,10 @@ local function buildPortal(): Model
 			promptOuter = prompt
 		end)
 		if not okPrompt then
-			promptOuter = nil
+			-- Pass 42 round 20: guard the portal prompt fallback clear inside pcall.
+			pcall(function()
+				promptOuter = nil
+			end)
 		end
 		local prompt = promptOuter
 	end

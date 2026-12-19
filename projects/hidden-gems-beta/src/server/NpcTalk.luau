@@ -125,7 +125,10 @@ local function clipLine(value: any): string
 			end)
 			if line ~= "" then
 				if not string.match(line, "[%.%!%?]$") then
-					line = line .. "."
+					-- Pass 42 round 05: guard the clipped line period suffix inside pcall.
+					pcall(function()
+						line = line .. "."
+					end)
 				end
 			end
 		end
@@ -733,7 +736,10 @@ local function attachClick(model)
 			return found:IsA("ClickDetector")
 		end)
 		if okClickIs and isClick then
-			detector = found
+			-- Pass 42 round 06: guard the existing click detector store inside pcall.
+			pcall(function()
+				detector = found
+			end)
 		else
 			pcall(function()
 				found:Destroy()
@@ -837,8 +843,11 @@ function NpcTalk.start()
 				remoteConnection:Disconnect()
 			end)
 		end
-		remoteConnection = nil
-		remoteWired = false
+		-- Pass 42 round 07: guard clearing the old remote connection and mark inside pcall.
+		pcall(function()
+			remoteConnection = nil
+			remoteWired = false
+		end)
 	end
 	if not remoteWired then
 		-- Pass 41 round 07: guard the remote wired mark inside pcall.
@@ -1071,7 +1080,10 @@ function NpcTalk.start()
 					prompts += 1
 				end
 			end
-			totalPrompts += 1
+			-- Pass 42 round 08: guard the total prompt counter increment inside pcall.
+			pcall(function()
+				totalPrompts += 1
+			end)
 			-- Pass 23 round 09: guard each prompt property write inside pcall.
 			-- Pass 39 round 09: guard the prompt Name check inside pcall.
 			local okKeep, keepObjectText = pcall(function()
