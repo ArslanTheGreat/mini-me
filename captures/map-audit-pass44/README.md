@@ -8,4 +8,5 @@ All 20 rounds are source and focused-test proof only. No Studio Play bridge or P
 - Focused pass 44: `focused-pass44.log` (`Ran 20 tests in 0.003s`, `OK`).
 - Own-lane pins: `own-lane-pins.log` (`Ran 80 tests in 0.011s`, `OK`); stale pins refreshed in passes 41-43.
 - Map suite: `map-suite.log` (`Ran 1621 tests in 0.812s`, `FAILED (failures=65, errors=1, skipped=825)`); all failures and the error are pre-existing outside-lane pins; no pass 44 or edited-module test failed.
+- Origin/main `39931382c` (card audit pass 45 kept) was merged keeping both sides; final count mirror is 8869.
 - Fix/tests commit `7f5b6634b`; doc `docs/MAP-AUDIT-PASS44.md`; 20 `map pass 44` TEST ONLY ledger rows; proof rounds `round-01` to `round-20` each with `report.md`, `evidence.json` and `checks.log`.
