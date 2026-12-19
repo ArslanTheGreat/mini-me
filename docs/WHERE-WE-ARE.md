@@ -1,7 +1,7 @@
 ## Update 2026-12-19 00:44 CST (Saturday) (BUCK) - pickaxe feel pass 89 closed (TEST ONLY)
 
 - **Pass 89 closed (TEST ONLY).** Fix commit `4853381b1`; BETA/map Juice byte-identical; Carry, PickaxeJuice and server untouched. Slot owner recycles cleanly across A, B, C, A; bad stage data clamps or falls back; caches prune gone, idle and far seams; INTACT reset clears cues mid-look; no parts per hit.
-- **Checks:** failing first `Ran 20 tests in 0.032s FAILED (failures=10, errors=10)`; after fix `Ran 20 tests in 0.031s OK`; focused pickaxe `Ran 2101 tests in 1.887s OK (skipped=227)`; movement `Ran 65 tests in 0.236s OK (skipped=1)`; count mirror 9469; proof `captures/pickaxe-feel-pass89/`; doc `docs/PICKAXE-FEEL-PASS89.md`.
+- **Checks:** failing first `Ran 20 tests in 0.032s FAILED (failures=10, errors=10)`; after fix `Ran 20 tests in 0.031s OK`; focused pickaxe `Ran 2101 tests in 1.887s OK (skipped=227)`; movement `Ran 65 tests in 0.236s OK (skipped=1)`; count mirror 9509; proof `captures/pickaxe-feel-pass89/`; doc `docs/PICKAXE-FEEL-PASS89.md`.
 
 ## Update 2026-12-19 06:50 CST (BUCK) - map audit pass 51 final origin merge c53c1ae50: final count mirror 9489, 20 focused OK, 0 Play frames
 

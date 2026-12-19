@@ -824,7 +824,7 @@ Pass 89 hardens the pass 88 seam state for many seams and a long session. Full p
 - `pruneSeamCaches` drops gone, idle over 20 s and far over 40 studs seams; `clearLook` clears all caches and listeners.
 - `watchSeamStage` listens to Stage, DamageStage and StageName; an INTACT reset mid-look clears weak spot, stage and cue.
 - No parts per hit; sound pool stays three; reset listeners disconnect on drop and reset.
-- 20 new fail-first tests (failed first 10 failures and 10 errors; after fix 20 OK); focused pickaxe 2101 OK (skipped=227); movement 65 OK; count mirror 9469. Proof `captures/pickaxe-feel-pass89/`.
+- 20 new fail-first tests (failed first 10 failures and 10 errors; after fix 20 OK); focused pickaxe 2101 OK (skipped=227); movement 65 OK; count mirror 9509. Proof `captures/pickaxe-feel-pass89/`.
 
 ## Pass 88 seam stage cues, clearing, per-face state and one sound per click (19 Dec 2026)
 
