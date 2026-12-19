@@ -1,9 +1,9 @@
-name: tmp-lm-r19-lock
+name: tmp-lm-r20-lock
 on:
   push:
     branches: [main]
     paths:
-      - '.github/entries/lm_r19_lock.txt'
+      - '.github/entries/lm_r20_lock.txt'
 permissions:
   contents: write
 jobs:
@@ -23,13 +23,13 @@ jobs:
           for attempt in range(10):
               subprocess.run(["git", "fetch", "-q", "origin", "main"], check=True)
               subprocess.run(["git", "reset", "-q", "--hard", "origin/main"], check=True)
-              m = Path(".github/entries/lm_r19_lock.txt")
+              m = Path(".github/entries/lm_r20_lock.txt")
               if not m.exists():
                   print("marker already gone")
                   break
               lines = [l.strip() for l in m.read_text(encoding="utf-8-sig").replace("\r\n", "\n").split("\n") if l.strip()]
               action = lines[0].lower()
-              ts = lines[1] if len(lines) > 1 else "2026-12-19 00:23 UTC"
+              ts = lines[1] if len(lines) > 1 else "2026-12-19 01:53 UTC"
               note = " ".join(lines[2:]) if len(lines) > 2 else ""
               p = Path("SAVE-LOCK.md")
               raw = p.read_bytes()
@@ -54,12 +54,12 @@ jobs:
                       text = text.rstrip("\n") + "\n\n" + sec
               p.write_bytes((b"\xef\xbb\xbf" if bom else b"") + text.encode("utf-8"))
               subprocess.run(["git", "add", "SAVE-LOCK.md"], check=True)
-              subprocess.run(["git", "rm", "-q", "--ignore-unmatch", ".github/entries/lm_r19_lock.txt"], check=True)
+              subprocess.run(["git", "rm", "-q", "--ignore-unmatch", ".github/entries/lm_r20_lock.txt"], check=True)
               st = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout
               if not st.strip():
                   print("nothing to commit")
                   break
-              subprocess.run(["git", "commit", "-q", "-m", "SAVE-LOCK: " + action + " by Buffy round 19"], check=True)
+              subprocess.run(["git", "commit", "-q", "-m", "SAVE-LOCK: " + action + " by Buffy round 20"], check=True)
               if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"]).returncode == 0:
                   print("lock updated:", action, ts)
                   break
