@@ -3263,6 +3263,7 @@ end
 local lastImpactAt, lastImpactTier, lastImpactColour, lastImpactClock = nil, nil, nil, nil
 -- Pass 9 round 14: remember whether the last impact was the break echo, even after a lag longer than 0.05 s.
 local lastImpactBreaking = nil
+local lastBreakShown = false
 
 local function runFx(name: string, fn, ...)
 	local ok, err = pcall(fn, ...)
@@ -4383,6 +4384,11 @@ local function onImpact(at, _tier, hitColour, breaking)
 	local hitFrame = swingFrameNow(character)
 	state.impactFrame = hitFrame
 	local now = os.clock()
+	-- Pickaxe feel pass 87: one click makes one look. A late break event after a shown break hit, or a trailing normal event after a break event that arrived first, is the same click and is dropped.
+	local breakRepeat = breaking == true and lastBreakShown == true
+		and lastImpactAt == at and lastImpactTier == _tier and lastImpactColour == hitColour
+	local trailingEcho = breaking ~= true and lastBreakShown == true
+		and lastImpactAt == at and lastImpactTier == _tier and lastImpactColour == hitColour
 	-- Pass 9 round 14: a late break echo for the last normal hit is the same hit, not a second burst of juice.
 	local breakEcho = breaking == true and lastImpactBreaking == false
 		and lastImpactAt == at and lastImpactTier == _tier and lastImpactColour == hitColour
@@ -4392,6 +4398,10 @@ local function onImpact(at, _tier, hitColour, breaking)
 	lastImpactBreaking = breaking == true
 	if breakEcho then
 		duplicate = true
+	end
+	if breakRepeat or trailingEcho then
+		duplicate = true
+		lastBreakShown = false
 	end
 	if duplicate then
 		if breaking == true then
@@ -4422,6 +4432,29 @@ local function onImpact(at, _tier, hitColour, breaking)
 	end
 	if hitSeam == nil and _tier ~= "ore" then
 		return
+	end
+	-- Pickaxe feel pass 87: PhysicalMining writes MineStr, Stage and LastHitPoints before it fires the normal Impact. If that hit reached Hits (or the seam is Spent), this same click is the breaking hit, so it gets the stronger break look once. A later breaking=true event is only its echo.
+	local hitsNow = hitSeam and hitSeam:GetAttribute("MineStr")
+	local breaksNow = breaking == true
+	if hitSeam ~= nil then
+		if hitSeam:GetAttribute("Spent") == true then
+			breaksNow = true
+		end
+		local needNow = hitSeam:GetAttribute("Hits")
+		if type(needNow) ~= "number" or needNow ~= needNow or needNow < 1 or math.abs(needNow) == math.huge then
+			needNow = 4
+		end
+		needNow = math.floor(needNow)
+		if type(hitsNow) == "number" and hitsNow == hitsNow and math.abs(hitsNow) ~= math.huge and math.floor(hitsNow) >= needNow then
+			breaksNow = true
+		end
+	end
+	if breaksNow then
+		breaking = true
+		lastImpactBreaking = true
+		lastBreakShown = true
+	else
+		lastBreakShown = false
 	end
 	local hitsBefore = hitSeam and hitSeam:GetAttribute("MineStr")
 	flash(at, colour)
@@ -4485,6 +4518,12 @@ local function onImpact(at, _tier, hitColour, breaking)
 		end
 		-- Pickaxe feel pass 84: the server fires Impact before it writes the new MineStr and LastHitPoints, so a stale old value must not win over the exact stat rule.
 		points = hitNumberPoints(pickNow(), hitsBefore, dealt)
+		-- Pickaxe feel pass 87: the server writes this click's LastHitPoints before Impact, so the shown number follows this hit, including a breaking hit, not the old segment value or an ore drop.
+		if type(dealt) == "number" and dealt == dealt and math.abs(dealt) ~= math.huge and dealt > 0 then
+			points = math.clamp(math.floor(dealt), 1, 2)
+		elseif breaking == true then
+			points = math.max(1, math.min(2, points))
+		end
 		-- Pickaxe feel pass 85: an ore hit always shows 1, never a stale seam LastHitPoints.
 		if oreHit then
 			points = 1
@@ -4560,6 +4599,7 @@ local function releaseTool()
 	-- Pass 33 round 01: clear the impact dedupe memory so the next life's first hit is never a stale duplicate.
 	lastImpactAt, lastImpactTier, lastImpactColour, lastImpactClock = nil, nil, nil, nil
 	lastImpactBreaking = nil
+	lastBreakShown = false
 	impactFrame.Visible = false
 	impactFrame.BackgroundTransparency = 1
 	impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228)
@@ -4918,6 +4958,7 @@ print("[Juice] feel pass 83 ready: phone layout shares HG_PickCarryPhone, small 
 print("[Juice] feel pass 84 ready: hit number matches the stat hit for every tier and swing, rapid numbers spread and clear, air misses stay silent, break and ore bars read stronger, numbers stay inside a 320 px screen, panel opens clear numbers")
 print("[Juice] feel pass 85 ready: panel hooks keep one wrapper, run original first, pass args and returns, rethrow errors, restore when idle; numbers keep newer same-frame hits and stay clear of bar and hotbar; ore hit shows 1")
 print("[Juice] feel pass 86 ready: HG_Juice stays below HUD and menus with sibling z-order, survives respawn, fails quietly when disabled and returns after re-enable, and rebuilds only its own layer when missing")
+print("[Juice] feel pass 87 ready: one click makes one look; a breaking hit gets the strong look once, a late or early break event is dropped, and the number follows this click's LastHitPoints")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))
