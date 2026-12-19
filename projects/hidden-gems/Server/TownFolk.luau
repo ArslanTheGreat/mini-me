@@ -413,8 +413,25 @@ local function clearAt(x: number, y: number, z: number): boolean
 			if not okFields then
 				return false
 			end
-			if collide or type(tr) ~= "number" or tr ~= tr or math.abs(tr) == math.huge or tr < 1 then
-				return false
+			-- Pass 46 round 16: a stair tread or thin ramp under the feet is floor, not a blocking prop.
+			local okTop, topY = pcall(function()
+				return part.Position.Y + part.Size.Y * 0.5
+			end)
+			local lowGround = okTop and finite(topY) and topY <= y + 0.75
+			if not lowGround and okTop and finite(topY) and topY <= y + 3.0 then
+				local okThin, thin = pcall(function()
+					return type(part.Size.Y) == "number" and part.Size.Y <= 1.2
+				end)
+				if okThin and thin then
+					lowGround = true
+				end
+			end
+			if not (okTop and finite(topY) and topY <= y + 0.75) then
+				if not lowGround then
+					if collide or type(tr) ~= "number" or tr ~= tr or math.abs(tr) == math.huge or tr < 1 then
+						return false
+					end
+				end
 			end
 		end
 	end
@@ -565,6 +582,11 @@ local function clearOfDoors(x: number, z: number): boolean
 						and math.abs(dx) ~= math.huge and math.abs(dz) ~= math.huge
 						and type(span) == "number" and span == span and math.abs(span) ~= math.huge then
 						local clear = math.max(4.5, span * 0.5 + 1.5)
+						-- Pass 46 round 15: wide doors need room for the frame plus a full NPC body.
+						local bodyClear = math.max(5.5, span * 0.5 + 3.0)
+						if bodyClear > clear then
+							clear = bodyClear
+						end
 						if dx * dx + dz * dz < math.max(20.25, clear * clear) then
 							return false
 						end
@@ -613,7 +635,12 @@ local function findSpot(x: number, z: number, occupied: { any }?): (number?, num
 		{ 15, 0 }, { -15, 0 }, { 0, 15 }, { 0, -15 }, { 15, 15 }, { -15, 15 }, { 15, -15 }, { -15, -15 },
 		-- Pass 45 round 17: extra outer ring reaches 20 studs so a crowded plaza still seats everyone.
 		{ 17.5, 0 }, { -17.5, 0 }, { 0, 17.5 }, { 0, -17.5 }, { 17.5, 17.5 }, { -17.5, 17.5 }, { 17.5, -17.5 }, { -17.5, -17.5 },
-		{ 20, 0 }, { -20, 0 }, { 0, 20 }, { 0, -20 }, { 20, 20 }, { -20, 20 }, { 20, -20 }, { -20, -20 } }
+		{ 20, 0 }, { -20, 0 }, { 0, 20 }, { 0, -20 }, { 20, 20 }, { -20, 20 }, { 20, -20 }, { -20, -20 },
+		-- Pass 46 round 14: crowded spots keep searching out to 30 studs so everyone still gets a seat.
+		{ 22.5, 0 }, { -22.5, 0 }, { 0, 22.5 }, { 0, -22.5 }, { 22.5, 22.5 }, { -22.5, 22.5 }, { 22.5, -22.5 }, { -22.5, -22.5 },
+		{ 25, 0 }, { -25, 0 }, { 0, 25 }, { 0, -25 }, { 25, 25 }, { -25, 25 }, { 25, -25 }, { -25, -25 },
+		{ 27.5, 0 }, { -27.5, 0 }, { 0, 27.5 }, { 0, -27.5 }, { 27.5, 27.5 }, { -27.5, 27.5 }, { 27.5, -27.5 }, { -27.5, -27.5 },
+		{ 30, 0 }, { -30, 0 }, { 0, 30 }, { 0, -30 }, { 30, 30 }, { -30, 30 }, { 30, -30 }, { -30, -30 } }
 	for _, off in ipairs(ring) do
 		-- Pass 44 round 13: guard the ring offset position math inside pcall.
 		local okSpotPos, cx, cz = pcall(function()
@@ -874,6 +901,36 @@ function TownFolk.start()
 					table.insert(loopPath, Vector3.new(wp.X, y + 3.0, wp.Z))
 					table.insert(partsText, string.format("%.0f,%.0f,%.0f", wp.X, y, wp.Z))
 				end)
+			end
+			-- Pass 46 round 17: add floor-sampled points along each loop segment for slopes and stairs.
+			if loopPath and #loopPath >= 2 then
+				local dense = { loopPath[1] }
+				for index = 1, #loopPath do
+					local a = loopPath[index]
+					local b = loopPath[index % #loopPath + 1]
+					local okSeg, dx, dz, length = pcall(function()
+						local dx, dz = b.X - a.X, b.Z - a.Z
+						local length = math.sqrt(dx * dx + dz * dz)
+						return dx, dz, length
+					end)
+					if okSeg and finite(length) and length > 0 then
+						local steps = math.min(512, math.max(1, math.ceil(length / 4)))
+						for s = 1, steps - 1 do
+							local t = s / steps
+							local sx, sz = a.X + dx * t, a.Z + dz * t
+							local sy = floorAt(sx, sz, 20)
+							if sy then
+								table.insert(dense, Vector3.new(sx, sy + 3.0, sz))
+							end
+						end
+					end
+					if index < #loopPath then
+						table.insert(dense, b)
+					end
+				end
+				if #dense >= 2 then
+					loopPath = dense
+				end
 			end
 			if not loopPath or #loopPath < 2 then
 				-- Pass 36 round 05: guard the no solid ground loop print inside pcall.

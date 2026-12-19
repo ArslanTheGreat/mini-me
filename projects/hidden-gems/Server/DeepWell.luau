@@ -992,6 +992,23 @@ local function spawnGirls()
 		pcall(function()
 			People.stand(model, CFrame.lookAt(spot, spot + Vector3.new(0, 0, 10)))
 		end)
+		-- Pass 46 round 19: face both girls toward the portal after the pinned initial stand.
+		-- Pass 46 round 20: drop a girl whose stand failed instead of leaving it in the folder.
+		local standOk = false
+		pcall(function()
+			local portalPoint = Vector3.new(DeepWell.PORTAL.X, spot.Y, DeepWell.PORTAL.Z)
+			local entry = People.stand(model, CFrame.lookAt(spot, portalPoint))
+			standOk = entry ~= nil
+		end)
+		if not standOk then
+			pcall(function()
+				model:Destroy()
+			end)
+			pcall(function()
+				DeepWell.girls[girl.id] = nil
+			end)
+			continue
+		end
 	end
 end
 
@@ -1358,6 +1375,19 @@ function DeepWell.start()
 	end)
 	if not okPrompt then
 		prompt = nil
+	end
+	-- Pass 46 round 18: find the Summon prompt on the model when the Portal step part is missing.
+	if not prompt then
+		local okFallbackPrompt, fallbackPrompt = pcall(function()
+			local direct = portal:FindFirstChild("Summon")
+			if direct then
+				return direct
+			end
+			return portal:FindFirstChild("Summon", true)
+		end)
+		if okFallbackPrompt then
+			prompt = fallbackPrompt
+		end
 	end
 	if prompt then
 		-- Pass 27 round 19: guard the portal prompt Triggered connection inside pcall.
