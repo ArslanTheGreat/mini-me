@@ -61,8 +61,15 @@ jobs:
           git config user.email 'bucky@users.noreply.github.com'
           git rm -q .github/workflows/tmp-hol-lm-client-fix-push.yml
           git add projects/hidden-gems/Client/GaleWind.luau projects/hidden-gems/Client/PlayerMoves.luau projects/hidden-gems/Client/GirlCardsClient.luau projects/hidden-gems/Client/GirlCompanions.luau
-          git commit -m 'Fix HOL/LM map client faults in GaleWind, PlayerMoves, GirlCardsClient and GirlCompanions' -m 'Remove two stray ends, remove a duplicate edge-card block, and move partySlotLimit above its callers.' -m '🤖 Generated with Freebuff
-Co-Authored-By: Freebuff <noreply@freebuff.com>'
+          cat > /tmp/commit-msg <<'MSG'
+          Fix HOL/LM map client faults in GaleWind, PlayerMoves, GirlCardsClient and GirlCompanions
+
+          Remove two stray ends, remove a duplicate edge-card block, and move partySlotLimit above its callers.
+
+          🤖 Generated with Freebuff
+          Co-Authored-By: Freebuff <noreply@freebuff.com>
+          MSG
+          git commit -F /tmp/commit-msg
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then break; fi
             git fetch origin main
