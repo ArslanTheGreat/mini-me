@@ -1,0 +1,7 @@
+{
+  "round": 6,
+  "test": "scripts/test/test_card_pass47_round06.py",
+  "title": "Pass 47 round 06: Detail draw and page receive fresh level, met and bond values.",
+  "fail_first_base": "4ac420981",
+  "result": "fixed; test passes"
+}

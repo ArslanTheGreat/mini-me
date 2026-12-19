@@ -95,8 +95,13 @@ local function persist(player)
 	end
 	local _, Save = saved(player)
 	if Save then
-		Save.push(player)
-		Save.save(player)
+		local saveOk = pcall(function()
+			Save.push(player)
+			Save.save(player)
+		end)
+		if not saveOk then
+			return false
+		end
 		return true
 	end
 	return false
@@ -144,6 +149,21 @@ local function push(player)
 			changedEvent:FireClient(player, Cards.state(player))
 		end)
 	end
+end
+
+function Cards.snapshot(player)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return { met = {}, party = {}, bond = {}, revealed = {} }
+	end
+	local s = of(player)
+	if type(s.party) ~= "table" then s.party = { STARTER } end
+	local met = {}
+	for _, g in ipairs(Roster.all) do
+		if s.met[g.id] then
+			table.insert(met, g.id)
+		end
+	end
+	return { met = met, party = table.clone(s.party), bond = table.clone(s.bond), revealed = table.clone(s.revealed) }
 end
 
 function Cards.state(player)

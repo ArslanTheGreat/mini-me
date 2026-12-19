@@ -1,0 +1,7 @@
+{
+  "round": 5,
+  "test": "scripts/test/test_card_pass47_round05.py",
+  "title": "Pass 47 round 05: Open detail keeps its open state and scroll position across a refresh.",
+  "fail_first_base": "4ac420981",
+  "result": "fixed; test passes"
+}

@@ -1,0 +1,222 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_round01_fault (test_npc_pass47_round01.NpcPass47Round01.test_round01_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round01.py", line 13, in test_round01_fault
+    check_fix((H.BETA / 'server/NpcTalk.luau', H.MAP / 'Server/NpcTalk.luau'), **{'section': ('prompt.Triggered:Connect(function(player)', 'dressed += 1'), 'needles': ('model:SetAttribute("HG_TalkUserId", player.UserId)', 'player.UserId')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'model:SetAttribute("HG_TalkUserId", player.UserId)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+======================================================================
+FAIL: test_round02_fault (test_npc_pass47_round02.NpcPass47Round02.test_round02_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round02.py", line 13, in test_round02_fault
+    check_fix((H.BETA / 'server/NpcTalk.luau', H.MAP / 'Server/NpcTalk.luau'), **{'needles': ('endTalkFace(model)', 'endTalkFace(previous.who)', 'HG_TalkReturn')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'endTalkFace(model)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+======================================================================
+FAIL: test_round03_fault (test_npc_pass47_round03.NpcPass47Round03.test_round03_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round03.py", line 17, in test_round03_fault
+    self.assertGreaterEqual(beta_text.count('endTalkFace(model)'), 2)
+AssertionError: 0 not greater than or equal to 2
+
+======================================================================
+FAIL: test_round04_fault (test_npc_pass47_round04.NpcPass47Round04.test_round04_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round04.py", line 13, in test_round04_fault
+    check_fix((H.BETA / 'server/NpcTalk.luau', H.MAP / 'Server/NpcTalk.luau'), **{'section': ('if not prompt and isCastNpc(model) then', 'if not prompt then'), 'needles': ('extraPrompts', 'd.Name == "TalkPrompt"', 'd ~= prompt', 'd:Destroy()')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'extraPrompts' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+======================================================================
+FAIL: test_round05_fault (test_npc_pass47_round05.NpcPass47Round05.test_round05_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round05.py", line 13, in test_round05_fault
+    check_fix((H.BETA / 'server/NpcTalk.luau', H.MAP / 'Server/NpcTalk.luau'), **{'section': ('local okKeep, keepObjectText', 'pcall(function() prompt.ActionText = "Talk" end)'), 'needles': ('okCastLabel', 'internalLabel', 'prompt.ObjectText = NpcTalk.PROMPT')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 17, in check_fix
+    assert end in code, f"missing section end {end!r} in {beta}"
+           ^^^^^^^^^^^
+AssertionError: missing section end 'pcall(function() prompt.ActionText = "Talk" end)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+======================================================================
+FAIL: test_round06_fault (test_npc_pass47_round06.NpcPass47Round06.test_round06_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round06.py", line 13, in test_round06_fault
+    check_fix((H.BETA / 'server/NpcTalk.luau', H.MAP / 'Server/NpcTalk.luau'), **{'section': ('local function internalName', 'local function lastLineFor'), 'needles': ('not internalName(shown)', 'if type(shown) == "string" and internalName(shown) then', '^Person_', '^Girl_')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 16, in check_fix
+    assert start in code, f"missing section start {start!r} in {beta}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'local function internalName' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+======================================================================
+FAIL: test_round07_fault (test_npc_pass47_round07.NpcPass47Round07.test_round07_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round07.py", line 13, in test_round07_fault
+    check_fix((H.BETA / 'server/People.luau', H.MAP / 'Server/People.luau'), **{'section': ('local function turnBody', 'local function nearWalker'), 'needles': ('local reach = if entry.talkFace then 10 else 7', 'best < reach')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'local reach = if entry.talkFace then 10 else 7' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/People.luau
+
+======================================================================
+FAIL: test_round08_fault (test_npc_pass47_round08.NpcPass47Round08.test_round08_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round08.py", line 13, in test_round08_fault
+    check_fix((H.BETA / 'server/People.luau', H.MAP / 'Server/People.luau'), **{'section': ('local okHold, hold = pcall(function()', 'if nearWalker(entry, anchor) then'), 'needles': ('GetAttribute("HG_TalkUserId")', 'Players.GetPlayerByUserId', 'entry.talkFace = held', 'nearest, best = facePos, faceDistance')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'GetAttribute("HG_TalkUserId")' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/People.luau
+
+======================================================================
+FAIL: test_round09_fault (test_npc_pass47_round09.NpcPass47Round09.test_round09_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round09.py", line 13, in test_round09_fault
+    check_fix((H.BETA / 'server/People.luau', H.MAP / 'Server/People.luau'), **{'needles': ('GetAttribute("HG_TalkReturn")', 'entry.returning = returning', 'not entry.returning')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'GetAttribute("HG_TalkReturn")' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/People.luau
+
+======================================================================
+FAIL: test_round10_fault (test_npc_pass47_round10.NpcPass47Round10.test_round10_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round10.py", line 13, in test_round10_fault
+    check_fix((H.BETA / 'server/People.luau', H.MAP / 'Server/People.luau'), **{'section': ('if entry.paused then', 'if (entry.rest or 0) > 0 then'), 'needles': ('entry.rest = nil', 'entry.nudges = 0', 'entry.stuckCycles = 0', 'entry.moving = true')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'entry.rest = nil' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/People.luau
+
+======================================================================
+FAIL: test_round11_fault (test_npc_pass47_round11.NpcPass47Round11.test_round11_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round11.py", line 13, in test_round11_fault
+    check_fix((H.BETA / 'server/People.luau', H.MAP / 'Server/People.luau'), **{'section': ('if gap < WAYPOINT_RADIUS then', '-- Pass 15 round 7:'), 'needles': ('entry.humanoid:MoveTo(anchor)', 'entry.moving = false')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 17, in check_fix
+    assert end in code, f"missing section end {end!r} in {beta}"
+           ^^^^^^^^^^^
+AssertionError: missing section end '-- Pass 15 round 7:' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/People.luau
+
+======================================================================
+FAIL: test_round12_fault (test_npc_pass47_round12.NpcPass47Round12.test_round12_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round12.py", line 13, in test_round12_fault
+    check_fix((H.BETA / 'server/People.luau', H.MAP / 'Server/People.luau'), **{'section': ('if (entry.rest or 0) > 0 then', 'local target = entry.waypoints[entry.index]'), 'needles': ('entry.moving = false', 'entry.nudges = 0', 'entry.stuckCycles = 0', 'entry.moving = true')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'entry.moving = false' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/People.luau
+
+======================================================================
+FAIL: test_round13_fault (test_npc_pass47_round13.NpcPass47Round13.test_round13_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round13.py", line 13, in test_round13_fault
+    check_fix((H.BETA / 'server/People.luau', H.MAP / 'Server/People.luau'), **{'section': ('function People.stand', 'function People.sit'), 'needles': ('rig.leftShoulder.joint.C0 = rig.leftShoulder.base', 'rig.rightHip.joint.C0 = rig.rightHip.base', 'walkPhase = 0')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'rig.leftShoulder.joint.C0 = rig.leftShoulder.base' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/People.luau
+
+======================================================================
+FAIL: test_round14_fault (test_npc_pass47_round14.NpcPass47Round14.test_round14_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round14.py", line 13, in test_round14_fault
+    check_fix((H.BETA / 'server/People.luau', H.MAP / 'Server/People.luau'), **{'needles': ('entry.sit = true', 'not entry.sit')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'entry.sit = true' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/People.luau
+
+======================================================================
+FAIL: test_round15_fault (test_npc_pass47_round15.NpcPass47Round15.test_round15_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round15.py", line 13, in test_round15_fault
+    check_fix((H.BETA / 'server/People.luau', H.MAP / 'Server/People.luau'), **{'needles': ('pcall(function() rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(swing * amp, 0, 0) end)', 'pcall(function() rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(-cheerLift, 0, math.rad(2.0) * breath) end)')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'pcall(function() rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(swing * amp, 0, 0) end)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/People.luau
+
+======================================================================
+FAIL: test_round16_fault (test_npc_pass47_round16.NpcPass47Round16.test_round16_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round16.py", line 13, in test_round16_fault
+    check_fix((H.BETA / 'server/TownFolk.luau', H.MAP / 'Server/TownFolk.luau'), **{'section': ('local FOLK_NAMES', 'local function floorAt'), 'needles': ('string.gsub(raw, "^Person_", "")', 'string.gsub(raw, "^Girl_", "")', 'FOLK_NAMES[id]', 'return "Villager"')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 16, in check_fix
+    assert start in code, f"missing section start {start!r} in {beta}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'local FOLK_NAMES' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/TownFolk.luau
+
+======================================================================
+FAIL: test_round17_fault (test_npc_pass47_round17.NpcPass47Round17.test_round17_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round17.py", line 13, in test_round17_fault
+    check_fix((H.BETA / 'server/TownFolk.luau', H.MAP / 'Server/TownFolk.luau'), **{'section': ('local shownCopy = cleanCopy(cfg)', '-- Pass 14 round 8:'), 'needles': ('local shownCopy = cleanCopy(cfg)', 'model:SetAttribute("PersonName", shownCopy)', 'hum.DisplayName = shownCopy')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 16, in check_fix
+    assert start in code, f"missing section start {start!r} in {beta}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'local shownCopy = cleanCopy(cfg)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/TownFolk.luau
+
+======================================================================
+FAIL: test_round18_fault (test_npc_pass47_round18.NpcPass47Round18.test_round18_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round18.py", line 13, in test_round18_fault
+    check_fix((H.BETA / 'server/DeepWell.luau', H.MAP / 'Server/DeepWell.luau'), **{'needles': ('model:SetAttribute("HG_HomeOnly", true)', 'model:SetAttribute("HG_TalkReturn", nil)', 'model:SetAttribute("HG_TalkUserId", nil)')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'model:SetAttribute("HG_HomeOnly", true)' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/DeepWell.luau
+
+======================================================================
+FAIL: test_round19_fault (test_npc_pass47_round19.NpcPass47Round19.test_round19_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round19.py", line 13, in test_round19_fault
+    check_fix((H.BETA / 'server/People.luau', H.MAP / 'Server/People.luau'), **{'needles': ('GetAttribute("HG_HomeOnly")', 'homeOnly = homeOnly', 'not entry.homeOnly')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'GetAttribute("HG_HomeOnly")' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/People.luau
+
+======================================================================
+FAIL: test_round20_fault (test_npc_pass47_round20.NpcPass47Round20.test_round20_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass47_round20.py", line 13, in test_round20_fault
+    check_fix((H.BETA / 'server/People.luau', H.MAP / 'Server/People.luau'), **{'section': ('local function animateIdle', 'local function animateWalk'), 'needles': ('GetAttribute("CheerUntil")', 'local cheering = cheerUntil ~= nil', 'local cheerLift', 'CFrame.Angles(-cheerLift', 'rig.root.joint.C0 = rig.root.base * CFrame.new(0, hop, 0)')})
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'GetAttribute("CheerUntil")' in /workspace/chats/7a7c050c330321f0ba2fb487/projects/hidden-gems-beta/src/server/People.luau
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.015s
+
+FAILED (failures=20)

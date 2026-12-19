@@ -55,3 +55,7 @@ Shared CC0 tier silhouette, flat Slate contrast on obsidian and uranium, thin 0.
 5. Cancel, unequip, tier swap, respawn and teleport: next click starts at swing one and no stale hit look carries over.
 6. Spawn or rejoin and click at once: first swing is clean.
 7. Carry and Output show `[Carry] feel pass 81 ready:` and `[Juice] feel pass 81 ready:`; R6 only, C0 only, no red errors.
+
+## Merge note
+
+Merged origin/main `7a8090507` keeping both sides (union markdown, their README and progress feed). Final merged tree count: 9069.

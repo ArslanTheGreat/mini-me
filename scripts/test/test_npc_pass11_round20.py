@@ -18,7 +18,7 @@ class NpcPass11Round20(unittest.TestCase):
         for path in (H.BETA / "server" / "DeepWell.luau", H.MAP / "Server" / "DeepWell.luau"):
             code = H.code_only(H.text(path))
             add = code[code.index("function DeepWell.addDust"):code.index("local function rollRank")]
-            self.assertIn('if not ok or type(balance) ~= "number" or balance ~= balance or math.abs(balance) == math.huge then', add, path)
+            self.assertIn('if not ok or added == false or type(balance) ~= "number" or balance ~= balance or math.abs(balance) == math.huge then', add, path)
             self.assertIn("return p.dust", add, path)
             self.assertNotIn("if not ok then", add, path)
 

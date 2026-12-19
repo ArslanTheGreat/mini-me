@@ -276,6 +276,55 @@ local function finite(value: any): boolean
 	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
 end
 
+-- Pass 47 rounds 16/17: every folk carries the same clean display copy on the name tag and talk header.
+local FOLK_NAMES = {
+	shopkeeper = "Marlow",
+	queue_one = "Ida",
+	queue_two = "Nell",
+	well_keeper = "Sedge",
+	smith = "Bram",
+	walker_one = "Toby",
+	walker_two = "Rowe",
+	sweeper = "Pip",
+	sitter = "Ottilie",
+}
+
+local function cleanCopy(cfg): string
+	local raw = nil
+	pcall(function()
+		raw = cfg and cfg.name
+	end)
+	if type(raw) == "string" then
+		pcall(function()
+			raw = string.gsub(raw, "^Person_", "")
+			raw = string.gsub(raw, "^Girl_", "")
+			raw = string.gsub(raw, "_", " ")
+			raw = string.match(raw, "^%s*(.-)%s*$") or ""
+		end)
+	else
+		raw = ""
+	end
+	if raw == nil or raw == "" then
+		local id = nil
+		pcall(function()
+			id = cfg and cfg.id
+		end)
+		if type(id) == "string" then
+			id = string.match(id, "^%s*(.-)%s*$") or id
+			raw = FOLK_NAMES[id] or ""
+		end
+	end
+	if type(raw) ~= "string" or raw == "" then
+		return "Villager"
+	end
+	pcall(function()
+		raw = string.gsub(raw, "(%a)([%a']*)", function(head, tail)
+			return string.upper(head) .. string.lower(tail)
+		end)
+	end)
+	return raw
+end
+
 local function floorAt(x: number, z: number, fromY: number): number?
 	if type(x) ~= "number" or type(z) ~= "number" or type(fromY) ~= "number" then
 		return nil
@@ -1056,6 +1105,15 @@ function TownFolk.start()
 			end)
 			continue
 		end
+		-- Pass 47 rounds 16/17: align the name tag and talk header on one clean display copy.
+		local shownCopy = cleanCopy(cfg)
+		pcall(function()
+			model:SetAttribute("PersonName", shownCopy)
+			local hum = model:FindFirstChildOfClass("Humanoid")
+			if hum then
+				hum.DisplayName = shownCopy
+			end
+		end)
 		-- Pass 14 round 8: only read a table look target, so a malformed cfg.look is ignored, not an error.
 		local safeLook = if type(cfg.look) == "table" then cfg.look else nil
 		-- Pass 25 round 16: guard the look target field reads inside pcall.

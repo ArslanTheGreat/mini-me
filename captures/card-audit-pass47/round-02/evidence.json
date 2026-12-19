@@ -1,0 +1,7 @@
+{
+  "round": 2,
+  "test": "scripts/test/test_card_pass47_round02.py",
+  "title": "Pass 47 round 02: Companion face cards listen to the Reveal event and redraw.",
+  "fail_first_base": "4ac420981",
+  "result": "fixed; test passes"
+}

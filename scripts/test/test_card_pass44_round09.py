@@ -13,7 +13,8 @@ class T(unittest.TestCase):
         self.assertIn("local function cardViewportSlots(viewW): number", src)
         block = src[src.index("local function cardViewportSlots(viewW): number"):src.index("local function rebuildCards()")]
         for token in (
-            "if w ~= w or w < 1 or w == math.huge or w == -math.huge then",
+            "if w ~= w or w < 1 or w == math.huge then",
+            "if w == -math.huge then",
             "if w < 700 then\n\t\treturn 1\n\tend",
             "if w < 1280 then\n\t\treturn 2\n\tend",
             "return MAX_CARDS",
