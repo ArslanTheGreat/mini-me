@@ -815,6 +815,16 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 86 screen layers, respawn lifetime, hidden GUI and pool cleanup (19 Dec 2026)
+
+Pass 86 checks the screen layers and their lifetime. Full pass doc: `docs/PICKAXE-FEEL-PASS86.md`. Fix commit `c6f5bb8f6`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+- HG_Juice uses DisplayOrder 4 and sibling z-order, under HUD 5, menus 6 and 7, TalkBox 41, doors 55 and cards 60; no Boofy layer changed.
+- Own ScreenGui survives respawn (ResetOnSpawn false); a destroyed own GUI is rebuilt once with hit bar and flash; only HG_Juice is touched.
+- Disabled or missing own GUI fails quietly with no red error and no writes; effects return after re-enable.
+- Number hosts stay two, slash slots stay fixed, and a rebuild destroys old pool parts; no pile over a long session or rejoin.
+- 20 new fail-first tests (failed first 11 failures and 9 errors; after fix 20 OK); focused pickaxe 2041 OK (skipped=227); movement 65 OK; count mirror 9309. Proof `captures/pickaxe-feel-pass86/`.
+
 ## Pass 85 panel wrapper safety, number cleanup, spread zones and stat-rule match (19 Dec 2026)
 
 Pass 85 hardens the pass 84 code. Full pass doc: `docs/PICKAXE-FEEL-PASS85.md`. Fix commit `157a7775b`. TEST ONLY, 0 Studio Play frames, no save, no publish.

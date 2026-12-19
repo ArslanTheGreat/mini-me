@@ -1,3 +1,8 @@
+## Update 2026-12-19 00:20 CST (Saturday) (BUCK) - pickaxe feel pass 86 closed (TEST ONLY)
+
+- **Pass 86 closed (TEST ONLY).** Fix commit `c6f5bb8f6`; BETA/map Juice byte-identical; Carry and PickaxeJuice untouched. HG_Juice order 4 under Boofy layers; own GUI survives respawn and rebuilds once; disabled GUI fails quietly and returns; pools reuse and rebuilds clean old parts.
+- **Checks:** failing first `Ran 20 tests in 0.031s FAILED (failures=11, errors=9)`; after fix `Ran 20 tests in 0.026s OK`; focused pickaxe `Ran 2041 tests in 1.569s OK (skipped=227)`; movement `Ran 65 tests in 0.274s OK (skipped=1)`; count mirror 9309; proof `captures/pickaxe-feel-pass86/`; doc `docs/PICKAXE-FEEL-PASS86.md`.
+
 ## Update 2026-12-19 00:09 CST (Saturday) (BUCK) - pickaxe feel pass 85 closed (TEST ONLY)
 
 - **Pass 85 closed (TEST ONLY).** Fix commit `157a7775b`; BETA/map Juice byte-identical; Carry and PickaxeJuice untouched. Panel wrappers safe and idempotent with idle restore; clearNumberPool keeps newer same-frame numbers and bumps tokens; six pixel offsets and safe zones clear of bar and hotbar; ore shows 1; stat rule matches server for picks 1-8 and break hits.

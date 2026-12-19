@@ -1,3 +1,9 @@
+## Update 2026-12-19 00:20 CST (Saturday) (BUCK) - pickaxe feel pass 86 closed (TEST ONLY)
+
+- **Pass 86 closed:** fix commit `c6f5bb8f6`; screen layer order, respawn lifetime, disabled GUI quiet behavior and pool reuse in `PickaxeJuiceClient.luau` only. `PickaxeCarry.luau`, `PickaxeJuice.luau` untouched; pass 85 and earlier values kept.
+- **Checks:** 20 new tests OK (`Ran 20 tests in 0.026s OK`, failed first 11 failures and 9 errors); focused pickaxe `Ran 2041 tests in 1.569s OK (skipped=227)`; movement `Ran 65 tests in 0.274s OK (skipped=1)`; count mirror 9309; proof `captures/pickaxe-feel-pass86/`; doc `docs/PICKAXE-FEEL-PASS86.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
+- **Owed:** phone and Studio Play check on TahaLaptop and owner's phone; open owner calls stay. Earlier sections below stay as written.
+
 ## Update 2026-12-19 00:09 CST (Saturday) (BUCK) - pickaxe feel pass 85 closed (TEST ONLY)
 
 - **Pass 85 closed:** fix commit `157a7775b`; panel wrapper hardening, number keep and token cancel, pixel spread and safe zones, ore hit 1 and stat-rule match in `PickaxeJuiceClient.luau` only. `PickaxeCarry.luau` and `PickaxeJuice.luau` untouched; pass 84 and earlier values kept.
