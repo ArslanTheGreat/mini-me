@@ -186,7 +186,8 @@ local function drawEdge()
 	local party = type(state.party) == "table" and state.party or {}
 	for i = 2, #party do
 		local g = girlById(party[i])
-		if g then
+		-- Pass 60: a party swap that removed this girl cannot leave her edge card behind.
+		if type(g) == "table" and g.id == party[i] then
 			if type(g.id) == "string" or (type(g.id) == "number" and g.id == g.id and g.id ~= math.huge and g.id ~= -math.huge) then
 				table.insert(others, g)
 			end
@@ -845,6 +846,36 @@ end
 makeFilter("ALL", "ALL")
 for _, fam in ipairs(Roster.families) do
 	makeFilter(fam, string.upper(fam))
+end
+
+-- Pass 60: reapply the chosen tier and family chip styles when the page reopens.
+local function refreshFilterStyles()
+	for fname, fb in pairs(tierButtons) do
+		local stroke = fb:FindFirstChildOfClass("UIStroke")
+		if stroke then
+			stroke.Color = (fname == tierFilter) and FILTER_STONE or Color3.fromRGB(70, 62, 58)
+		end
+		fb.Font = if fname == tierFilter then Enum.Font.BuilderSansBold else Enum.Font.BuilderSans
+		fb.BackgroundColor3 = if fname == tierFilter then Color3.fromRGB(40, 34, 30) else Color3.fromRGB(26, 22, 26)
+		local mark = fb:FindFirstChild("Tier mark")
+		if mark then
+			mark.Visible = (fname == tierFilter)
+		end
+	end
+	for fname, fb in pairs(filterButtons) do
+		local stroke = fb:FindFirstChildOfClass("UIStroke")
+		if stroke then
+			stroke.Color = if fname == familyFilter then Color3.new(214 / 255, 201 / 255, 176 / 255) else Color3.fromRGB(70, 62, 58)
+		end
+		local filterFont = if fname == familyFilter then Enum.Font.BuilderSansBold else Enum.Font.BuilderSans
+		fb.Font = filterFont
+		local filterFill = if fname == familyFilter then Color3.fromRGB(40, 34, 30) else Color3.fromRGB(26, 22, 26)
+		fb.BackgroundColor3 = filterFill
+		local mark = fb:FindFirstChild("Filter mark")
+		if mark then
+			mark.Visible = (fname == familyFilter)
+		end
+	end
 end
 
 local scroll = Instance.new("ScrollingFrame")
@@ -1917,6 +1948,10 @@ function drawPageNow()
 	countLabel:SetAttribute("Complete", total > 0 and metCount == total and visibleTotal > 0 and visibleMet == visibleTotal)
 	countLabel:SetAttribute("RosterTotal", #Roster.all)
 	countLabel:SetAttribute("FoundCount", metCount)
+	countLabel:SetAttribute("FilteredMet", visibleMet)
+	countLabel:SetAttribute("FilteredTotal", visibleTotal)
+	countLabel:SetAttribute("TierFilter", tierFilter)
+	countLabel:SetAttribute("FamilyFilter", familyFilter)
 
 	local order = 0
 	for _, tier in ipairs(Roster.tiers) do
@@ -3197,6 +3232,11 @@ local function endReveal()
 	syncLayer()
 	revealChip.Visible = pendingGirl ~= nil
 	syncRevealChip()
+	-- Pass 60: a second find queued behind the first is promoted when the reveal ends.
+	if pendingGirl == nil and #pendingAfter > 0 then
+		local nextId = table.remove(pendingAfter, 1)
+		announceCard(nextId)
+	end
 	if pendingPageRefresh then
 		pendingPageRefresh = false
 		refreshAllNow()
@@ -3359,6 +3399,27 @@ function refreshAllNow()
 	end
 	local edgeOk = pcall(drawEdge)
 	local pageOk = pcall(drawPageNow)
+	-- Pass 60: a party swap or state push that removed the open detail girl closes her card cleanly.
+	if detail and detail.Visible then
+		local detailStillReal = false
+		if type(detailGirlId) == "string" or (type(detailGirlId) == "number" and detailGirlId == detailGirlId and detailGirlId ~= math.huge and detailGirlId ~= -math.huge) then
+			detailStillReal = girlById(detailGirlId) ~= nil
+		end
+		if not detailStillReal then
+			detailGirlId = nil
+			if detailTitle ~= false and detailTitle ~= nil then
+				detailTitle.Text = "CARD"
+			end
+			detail.Visible = false
+			if detailCard then
+				detailCard:ClearAllChildren()
+			end
+			if detailPage then
+				detailPage:ClearAllChildren()
+			end
+			if detailScroll then detailScroll.CanvasPosition = Vector2.new(0, 0) end
+		end
+	end
 	if detail and detail.Visible and detailGirlId ~= nil and (type(detailGirlId) == "string" or (type(detailGirlId) == "number" and detailGirlId == detailGirlId and detailGirlId ~= math.huge and detailGirlId ~= -math.huge)) then
 		openDetail(detailGirlId)
 	end
@@ -3404,6 +3465,9 @@ local function openPage()
 	page.Visible = true
 	syncLayer()
 	syncRevealChip()
+	-- Pass 60: reopening always starts at the top with the chosen filter visibly selected.
+	refreshFilterStyles()
+	scrollTopForFilter()
 	layoutFilters()
 	drawPageNow()
 end

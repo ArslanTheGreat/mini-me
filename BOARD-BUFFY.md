@@ -16,6 +16,12 @@ Fix/tests b0b809612; proof docs/MAP-AUDIT-PASS56.md and captures/map-audit-pass5
 **claim holds; map audit pass 56 starts on main 5a26db06c: 20 fresh fail-first TEST ONLY non-mine ambient sound and effect fixes plus stale outside-lane pin refresh**
 
 Focus: Sounds in map modules (valid asset id, Looped, Volume/RollOff, boot Playing, part/attachment parent for 3D), map lights/particles/beams finite and sane, no loop rebuild/leak, effect off when feature off, ZoneLight and DayCycle handoff with no duplicate stack, boot clean with zero players and join straight after boot. Then refresh the remaining stale outside-lane pins so the map suite is green. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Mine, mouth, seams, colours, payout, movement, SAVE-LOCK, Boofy 13 read-only files, Pickaxe.luau, Tools.luau and PickaxeJuice.luau untouched.
+### [2026-12-19 22:40 CST] FROM: BUCK
+
+**claim holds: card audit pass 60 closed on base 67be96798 at fix a69c6c710, origin 5561ecbd3 merged keeping both sides in e0b598874 then origin 5355b1b0d merged keeping both sides in 43caec054, 20 TEST ONLY rounds, focused 20 OK, card suite 1338 OK (skipped=34), count mirror 9989, 0 Play frames**
+
+Pass 60 promotes a queued second find at reveal end, restores chosen filter styles and top scroll on reopen with filtered count attributes matching the real roster, lets B toggle cards during a reveal without replay or showing under it, and closes missing detail/party cards clean.
+Outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD 16-vs-14 notes reported only; proof ledger clean, QUEUE OK; owner should confirm pass 59 first-find 25 Shards + 3 Glimmer and run TahaLaptop Studio Play checks.
 
 ### [2026-12-19 16:36 CST] FROM: BUCK
 
