@@ -44,6 +44,14 @@ end
 
 -- Pickaxe feel pass 82: a phone is a touch device or a small viewport; a missing camera reads as a phone only on touch.
 local function phoneNow(): boolean
+	-- Pickaxe feel pass 83: Carry owns HG_PickCarryPhone during play, so carry and juice share one layout state mid-swing.
+	local character = player.Character
+	if character ~= nil and typeof(character) == "Instance" then
+		local shared = character:GetAttribute("HG_PickCarryPhone")
+		if type(shared) == "boolean" then
+			return shared
+		end
+	end
 	local touch = false
 	if UserInputService then
 		local ok, value = pcall(function()
@@ -71,11 +79,26 @@ local function phoneNow(): boolean
 	if width ~= width or height ~= height or width < 0 or height < 0 or math.abs(width) == math.huge or math.abs(height) == math.huge then
 		width, height = 0, 0
 	end
-	local small = width > 0 and height > 0 and (math.min(width, height) <= 480 or math.max(width, height) <= 900)
-	return (touch and (small or width <= 0 or height <= 0)) or small
+	-- Pickaxe feel pass 83: a phone needs touch input and a short side up to 480 or both sides up to 900; a small desktop window is not a phone.
+	local shortSide = width > 0 and height > 0 and math.min(width, height) <= 480
+	local bothSmall = width > 0 and height > 0 and width <= 900 and height <= 900
+	local small = shortSide or bothSmall
+	return touch and (small or width <= 0 or height <= 0)
 end
 
 local TOUCH_DRAG_SLOP = 18
+-- Pickaxe feel pass 83: a lost touch is cleared after this many seconds; the phone layout table records the pass 82 floors and caps.
+local TOUCH_LOST_SECONDS = 0.75
+local PHONE_LAYOUT = {
+	numberMin = 32,
+	arcRadiusMin = 1.8,
+	arcThicknessMin = 0.20,
+	flashTransparencyMin = 0.62,
+	tintBrightnessMax = 0.04,
+	tintContrastMax = 0.20,
+	barWidthMax = 0.62,
+	barHeightMin = 0.012,
+}
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "HG_Juice"
@@ -673,6 +696,7 @@ local state = {
 	touchId = nil,
 	touchStart = nil,
 	touchDragging = false,
+	touchWall = nil,
 	impactToken = 0,
 	impactBreaking = false,
 	impactOreHit = false,
@@ -684,6 +708,28 @@ local state = {
 	barTween = nil,
 	frameTween = nil,
 }
+
+-- Pickaxe feel pass 83: one place to clear every touch drag field so a lost, cancelled or second-finger touch cannot stick.
+local function clearTouchMemory()
+	state.touchId = nil
+	state.touchStart = nil
+	state.touchDragging = false
+	state.touchWall = nil
+end
+
+-- Pickaxe feel pass 83: a primary touch with no event for TOUCH_LOST_SECONDS is treated as lost; the next swing is not blocked.
+local function clearStaleTouch(): boolean
+	if state.touchId == nil then
+		return false
+	end
+	local wall = state.touchWall
+	if type(wall) ~= "number" or wall ~= wall or math.abs(wall) == math.huge or (os.clock() - wall) > TOUCH_LOST_SECONDS then
+		clearTouchMemory()
+		state.lastSwingFrame = nil
+		return true
+	end
+	return false
+end
 
 local function close(list)
 	for _, connection in ipairs(list) do
@@ -1024,6 +1070,7 @@ local function clearLook()
 	state.touchId = nil
 	state.touchStart = nil
 	state.touchDragging = false
+	state.touchWall = nil
 	table.clear(seamHits)
 	table.clear(impactTimes)
 	-- Pickaxe feel pass 79: a look reset on a tool swap also cancels the hit frame tween so the flash cannot outlive the look.
@@ -2576,6 +2623,10 @@ local function floatNumber(at: Vector3, points: number, critical: boolean)
 	host.CFrame = CFrame.new(at)
 	slot.billboard.Enabled = true
 	label.TextSize = if critical then criticalSize else numberSize
+	-- Pickaxe feel pass 83: every hit number on a phone keeps the readable floor, not only the pooled label at creation.
+	if phoneNow() then
+		label.TextSize = math.max(label.TextSize, PHONE_LAYOUT.numberMin)
+	end
 	label.TextColor3 = if critical then criticalColour() else Color3.fromRGB(246, 240, 230)
 	label.TextStrokeTransparency = 0.35
 	label.TextTransparency = 0
@@ -2981,6 +3032,8 @@ local function swingSlash()
 	if tierKeyInHand() == nil then
 		return
 	end
+	-- Pickaxe feel pass 83: a stale or lost touch is cleared first so it cannot block the next swing.
+	clearStaleTouch()
 	-- Pickaxe feel pass 82: a drag over the screen never starts a swing arc.
 	if state.touchDragging == true then
 		return
@@ -4142,6 +4195,7 @@ local function releaseTool()
 	state.touchId = nil
 	state.touchStart = nil
 	state.touchDragging = false
+	state.touchWall = nil
 	-- Pickaxe feel pass 78: putting the tool away also clears the break flag and break-hit flag so no stale break cue survives.
 	state.impactBreaking = false
 	state.impactBreakHit = false
@@ -4204,6 +4258,7 @@ local function watchCharacter(character)
 	state.touchId = nil
 	state.touchStart = nil
 	state.touchDragging = false
+	state.touchWall = nil
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if humanoid then
 		keep(humanoid.Died:Connect(function()
@@ -4269,6 +4324,8 @@ local function watchCharacter(character)
 		if type(frame) ~= "number" or frame ~= frame or frame < 0 or math.abs(frame) == math.huge then
 			return
 		end
+		-- Pickaxe feel pass 83: a lost touch clears itself before the drag guard so no stale drag blocks a fresh frame.
+		clearStaleTouch()
 		-- Pickaxe feel pass 82: a touch drag clears the frame memory and never starts an arc.
 		if state.touchDragging == true then
 			state.lastSwingFrame = nil
@@ -4319,21 +4376,32 @@ local function watchCharacter(character)
 		state.lastComboPhase = phase
 	end))
 	-- Pickaxe feel pass 82: a touch drag over the screen never starts an arc; touch only clears this memory, swings still come from HG_ComboPhase.
+	-- Pickaxe feel pass 83: a second finger never replaces the first drag, a lost touch times out, and focus loss clears touch memory.
 	keep(UserInputService.TouchStarted:Connect(function(input)
 		if typeof(input) ~= "Instance" then
+			return
+		end
+		clearStaleTouch()
+		if state.touchId ~= nil and input ~= state.touchId then
 			return
 		end
 		state.touchId = input
 		state.touchStart = if typeof(input.Position) == "Vector2" then input.Position else nil
 		state.touchDragging = false
+		state.touchWall = os.clock()
 	end))
 	keep(UserInputService.TouchMoved:Connect(function(input)
 		if typeof(input) ~= "Instance" then
 			return
 		end
+		clearStaleTouch()
 		if state.touchId ~= nil and input ~= state.touchId then
 			return
 		end
+		if state.touchId == nil then
+			return
+		end
+		state.touchWall = os.clock()
 		local startPos = state.touchStart
 		local pos = input.Position
 		if typeof(startPos) == "Vector2" and typeof(pos) == "Vector2" and (pos - startPos).Magnitude > TOUCH_DRAG_SLOP then
@@ -4343,11 +4411,22 @@ local function watchCharacter(character)
 		end
 	end))
 	keep(UserInputService.TouchEnded:Connect(function(input)
-		if typeof(input) == "Instance" and (state.touchId == nil or input == state.touchId) then
-			state.touchId = nil
-			state.touchStart = nil
-			state.touchDragging = false
+		if typeof(input) ~= "Instance" then
+			return
 		end
+		clearStaleTouch()
+		if state.touchId ~= nil and input ~= state.touchId then
+			return
+		end
+		state.touchId = nil
+		state.touchStart = nil
+		state.touchDragging = false
+		state.touchWall = nil
+	end))
+	keep(UserInputService.WindowFocusReleased:Connect(function()
+		-- Pickaxe feel pass 83: losing window focus clears touch drag memory so no stuck drag blocks the next swing.
+		clearTouchMemory()
+		state.lastSwingFrame = nil
 	end))
 	for _, child in ipairs(character:GetChildren()) do
 		-- Pickaxe feel pass 79: only a pickaxe binds on join and a swapped tier clears the old look first.
@@ -4481,5 +4560,6 @@ print("[Juice] feel pass 79 ready: tier and tool swaps clear the old look and br
 print("[Juice] feel pass 80 ready: every tier key maps by exact string wood, stone, copper, iron, gold, crystal, obsidian, uranium; a valid tool tier uses its own profile row, the tier print reports the tool tier key, a bare hand makes no swing arc")
 print("[Juice] feel pass 81 ready: swing frame reader shared by watcher, arc and hit look; fresh frames after drops or late clicks start one arc; teleport, cancel and reset clear swing timing; spawn starts clean")
 print("[Juice] feel pass 82 ready: phone layout scales hit number, slash arc, hit bar and flash; touch drag clears swing arming; touch swings use the same combo phase and swing frame as mouse; bare hand stays silent")
+print("[Juice] feel pass 83 ready: phone layout shares HG_PickCarryPhone, small desktop is not a phone, phone floors apply per hit number, second finger and lost touch clear cleanly, focus loss resets touch memory")
 
 return "PickaxeJuiceClient ready"

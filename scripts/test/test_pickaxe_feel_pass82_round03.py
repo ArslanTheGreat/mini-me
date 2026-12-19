@@ -27,12 +27,12 @@ class PickaxeFeelPass82Round03Test(unittest.TestCase):
                 width = height = 0
             if width != width or height != height or width < 0 or height < 0:
                 width = height = 0
-            small = width > 0 and height > 0 and (min(width, height) <= min_v or max(width, height) <= max_v)
-            return (touch and (small or width <= 0 or height <= 0)) or small
+            small = (width > 0 and height > 0 and min(width, height) <= min_v) or (width > 0 and height > 0 and width <= max_v and height <= max_v)
+            return touch and (small or width <= 0 or height <= 0)
         self.assertTrue(phone(True, 800, 360))
         self.assertTrue(phone(True, 640, 360))
         self.assertFalse(phone(False, 1920, 1080))
-        self.assertTrue(phone(False, 400, 300))
+        self.assertFalse(phone(False, 400, 300))
         self.assertTrue(phone(True, 900, 600))
         self.assertFalse(phone(True, 1366, 1024))
         self.assertTrue(phone(True, 0, 0, camera=False))
