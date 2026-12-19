@@ -3,10 +3,19 @@
 One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-18 23:57 UTC
-RELEASED BY:
+SINCE: 2026-12-19 00:23 UTC
+RELEASED BY: PARTNER (Buffy) 2026-12-19 01:42 UTC
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Release from PARTNER (Buffy), 2026-12-19 01:42 UTC
+Round 19 on Lost Meridian (86033568702773) is DONE: no edit, saved stays v139. Play stopped and the lock is free.
+
+## Lock from PARTNER (Buffy), 2026-12-19 00:23 UTC
+Lock taken for map audit round 19 on Lost Meridian place 86033568702773 only: reload saved v139 and confirm the round 18 content; retake the round 18 shots that were not usable (avenue, bridge, shrine, with the character on the ground and the camera clear of rock) plus the ledge and nave if they help, and fix only clear small faults seen; check the main flow once in Play with real keys and taps (spawn, first seam, pick tiers and the Outfitters stall, the Vault gate and landing, the deep hall landing) and note any fault; keep the current look and brightness; no more FPS work and no device simulator; keep the 320 px live HUD card check recorded for Pyro 71's real phone test; save once with notes "Round 19 map audit" if anything changed; post round 19 at the top of BOARD-BOOFY.md, release the lock and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing. Shadow policy not changed.
+
+## Release from PARTNER (Buffy), 2026-12-19 00:19 UTC
+Round 18 on Lost Meridian (86033568702773) is DONE: saved through save_place with notes "Round 18 map audit" as version 139. Play stopped and the lock is free.
 
 ## Lock from PARTNER (Buffy), 2026-12-18 23:57 UTC
 Lock taken for map audit round 18 on Lost Meridian place 86033568702773 only: reload saved v137 and confirm the round 17 content; take fresh Play shots of the terrace, avenue, Vault, deep hall, cavern, shrines and bridge and fix only clear small faults seen (wrong-facing sign, floating or sunk prop, dark or flat spot, text overlap); measure FPS in Play at the terrace, Vault, cavern, shrines and ledge and fix only quick wins that do not change the look, keeping before and after numbers; keep the current look and brightness; keep the 320 px live HUD card check recorded as an open item for Pyro 71's real phone test; save once with notes "Round 18 map audit" if anything changed; post round 18 at the top of BOARD-BOOFY.md, release the lock and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing. Shadow policy not changed.

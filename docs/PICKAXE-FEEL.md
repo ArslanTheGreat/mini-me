@@ -815,6 +815,90 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 73 feel and look pass (18 Dec 2026)
+
+Pass 73 continues the Master direction polish on main after pass 72 (`fa22cd3de`, merged with
+origin `8016e6f4e`). It reviews the idle rest from three camera angles, tightens walk, run, jump
+and land carry so the pickaxe stays clear of the body and camera, makes the vertical white slash
+a cleaner right-side C arc, and makes the impact pop, frame, bar and hold clearly stronger. Work
+is only in `PickaxeCarry.luau`, `PickaxeJuice.luau`, `PickaxeJuiceClient.luau`, their tests and
+docs, in byte-identical BETA and map copies. R6 only, joint `C0` only, no
+`Right Shoulder.Transform`, no R15, no Trail/Aura/Attachment/new parts, no movement, mine or
+model edits. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### Base check first
+
+- `scripts/test/test_pickaxe_feel_pass73_base.py` (lifted from pass 72 base to the pass 73
+  known-good pins) runs first and passes: `Ran 3 tests OK`. v794 baseline hashes unchanged and
+  PickaxeCarry absent in v794; pre-feel movement hashes from `2e66876ad`; protected
+  `Pickaxe.luau` `153f021c...`; arm-follow fix; hold constants; clip locks; byte-identical copies.
+- Focused movement with the base: `test_move_pose`, `test_move_stride`, `test_move_pose_runner`,
+  `test_locomotion_owner` + base -> `Ran 65 tests OK`.
+
+### 1. Idle pose from several camera angles (PickaxeCarry.luau)
+
+- Pass 72 rest values stay (`SHOULDER_GRIP (1.42, 0.32, -0.58)`, arm reach 0.78, head dir
+  `(0.08, 0.62, 0.78)`, rest tilt 6 / yaw -4 / roll -8).
+- `REST_OUT_DEG = 4` adds a small outward roll after the pass 72 handle matrix, clamped
+  -10..+10, so the pick face clears the cheek from front, side and three-quarter views.
+- `REST_CLEAR_SIDE = 0.04` and `REST_CLEAR_LIFT = 0.03` move the grip 0.04 right and 0.03 up in
+  both carry builders (`carryBasis` and `carryShoulderC0`), keeping the shaft right of the head
+  block and torso and the head clear of the shoulder in three-quarter view.
+- Frame: `captures/pickaxe-feel-pass73/frames/idle-multi-angle/`.
+
+### 2. Walk, run, jump and land carry clear of body and camera (PickaxeCarry.luau)
+
+- `CARRY_BODY_SIDE_MIN = -0.06`: side offset never pushes toward or across the torso (was -0.12).
+- `CARRY_GAIT_SIDE_CAP = 0.10`: tighter side cap after the pass 72 cap so gait offsets stay in a
+  right-shoulder lane.
+- `CARRY_CAMERA_BACK_MAX = 0.08`: back offset never moves past +0.08 toward the camera (was
+  +0.12), so the pick head cannot back into a close third-person camera.
+- `CARRY_HEAD_CAP = 0.08`: `headLift`, `headBack` and `bend` are clamped in `carryBasis` before
+  the head axis is built, so the head cannot whip far while running, jumping or landing.
+- Frame: `captures/pickaxe-feel-pass73/frames/carry-body-camera/`.
+
+### 3. Slash: clean right-side lifted vertical white C from 3 angles (PickaxeJuice, PickaxeJuiceClient)
+
+- New config keys: `slashVerticalRight = 0.10`, `slashVerticalLift = 0.06`,
+  `slashVerticalEdge = 0.22`.
+- On the camera plane the vertical arc shifts 0.10 studs right and lifts 0.06 studs, so the C
+  sits right of the character and runs from head height down past the hip from front, side and
+  three-quarter views.
+- Outer segments mix a further 0.22 toward pure white after the rim lerp, so both ends of the
+  crescent read crisp white next to the pass 72 white core and base. One arc per swing, existing
+  7 segments and pools, no Trail/Aura/Attachment/new parts.
+- Frames: `slash-3-angles-clean/`, `r07`..`r09`.
+
+### 4. Impact clearly stronger (PickaxeJuice, PickaxeJuiceClient)
+
+- New config keys: `impactStarPunch = 0.08`, `impactFramePop = 0.18`, `impactBarPop = 0.15`,
+  `impactHoldAdd = 0.015`.
+- Star: pass 72 first/follow pop plus `x (1 + 0.08)` punch = x1.312 on a first hit and x1.215 on
+  a follow-up, so the burst reads clearly stronger than mid while follow-ups stay smaller.
+- Frame and bar: full-screen impact frame scale is multiplied by 1.18 (clamp 1.8); hit bar width
+  and height are multiplied by 1.15 before the bar size is set, so the frame and white bar land
+  bolder at the hit point.
+- Hold: `impactHoldAdd 0.015` adds to the pass 72 `impactStarHold 0.045`, so the crisp star sits
+  about 0.060 s before the fade tween starts; cleanup delay uses the same `starHold`.
+- Frames: `impact-stronger/`, `r10`..`r12`.
+
+### Captures, checks and flags (`captures/pickaxe-feel-pass73/`)
+
+- 16 fresh frames, each with `frame.svg` and `note.md`: 4 summary frames (idle 3 angles, slash 3
+  angles, stronger impact, body/camera bounds) and 12 round frames; `NOTES.md`, `LOOK-CHECK.md`
+  and `look-check.svg` added. Frames are source SVG mockups, not live Studio Play captures; live
+  pass 73 look is owed on TahaLaptop, and the guardian is taking real Play frames of pass 72.
+- Failing-first 12 round tests `FAILED (failures=12)` before patch; after patch 12 round OK,
+  base + 12 = `15 OK`; focused pickaxe `Ran 1791 tests OK (skipped=211)`; movement with base
+  `Ran 65 tests OK`; new prints `[Carry] feel pass 73 ready: ...` and `[Juice] feel pass 73
+  ready: ...`; count mirror 8558 (`test_count_mirror` 2 OK); `proof_ledger.py --check` clean;
+  `queue_check.py` `QUEUE OK`; heading tests OK.
+- Still weird: source mockups only, 0 live Play frames here; shared CC0 tier silhouette, flat
+  Slate on obsidian/uranium and thin 0.285 stud CC0 edge remain content flags outside effect
+  scripts. Luau analyzer binary is not on this VM. Main BETA map mine, seams, mine lighting, mine
+  mouth and seam colours not touched. `SAVE-LOCK.md`, Boofy's 13 read-only files, protected
+  `Pickaxe.luau`, movement and Tools/model untouched.
+
 ## Pass 72 feel and look pass (19 Dec 2026)
 
 Pass 72 is a Master direction pass in four parts, in order: idle shoulder rest, overall carry

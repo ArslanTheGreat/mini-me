@@ -405,7 +405,10 @@ end
 
 local doors: { BasePart } = {}
 local function cacheDoors()
-	doors = {}
+	-- Pass 42 round 13: guard the doorway cache reset inside pcall.
+	pcall(function()
+		doors = {}
+	end)
 	-- Pass 21 round 16: guard the descendant scan for doorways.
 	local okList, list = pcall(function()
 		return workspace:GetDescendants()
@@ -460,7 +463,10 @@ local function nearestDoorway(pos: Vector3): (string, number)
 		return pos.X, pos.Z
 	end)
 	if ok then
-		px, pz = x, z
+		-- Pass 41 round 15: guard the door position copy inside pcall.
+		pcall(function()
+			px, pz = x, z
+		end)
 	end
 	if type(px) == "number" and type(pz) == "number" and finite(px) and finite(pz) then
 		for _, d in ipairs(doors) do
@@ -474,10 +480,20 @@ local function nearestDoorway(pos: Vector3): (string, number)
 					return d.Position
 				end)
 				if okPos and here and finite(here.X) and finite(here.Y) and finite(here.Z) then
-					local dx, dz = here.X - px, here.Z - pz
-					local dist = math.sqrt(dx * dx + dz * dz)
+					-- Pass 42 round 15: guard the nearest doorway delta and distance math inside pcall.
+					local okDelta, dx, dz, dist = pcall(function()
+						local dx, dz = here.X - px, here.Z - pz
+						local dist = math.sqrt(dx * dx + dz * dz)
+						return dx, dz, dist
+					end)
+					if not okDelta then
+						dx, dz, dist = 0, 0, 1e9
+					end
 					if dist < bestDist then
-						bestDist = dist
+						-- Pass 41 round 13: guard the door distance store inside pcall.
+						pcall(function()
+							bestDist = dist
+						end)
 						-- Pass 18 round 10: read the door Name inside pcall and keep only a string.
 						local okName, doorName = pcall(function()
 							return d.Name
@@ -522,7 +538,10 @@ local function clearOfDoors(x: number, z: number): boolean
 					end
 					local span = nil
 					if type(sx) == "number" and type(sz) == "number" then
-						span = math.max(sx, sz)
+						-- Pass 41 round 14: guard the span max inside pcall.
+						pcall(function()
+							span = math.max(sx, sz)
+						end)
 					end
 					if type(dx) == "number" and type(dz) == "number" and dx == dx and dz == dz
 						and math.abs(dx) ~= math.huge and math.abs(dz) ~= math.huge
@@ -626,7 +645,16 @@ local function pathSamples(points: { Vector3 })
 		if samples ~= samples or samples == math.huge or samples > MAX_PATH_SAMPLES then
 			return out
 		end
-		samples = math.max(1, samples)
+		-- Pass 40 round 13: guard the sample count floor inside pcall.
+		local okSamples, sampleCount = pcall(function()
+			samples = math.max(1, samples)
+			return samples
+		end)
+		if okSamples and type(sampleCount) == "number" then
+			samples = sampleCount
+		else
+			samples = 1
+		end
 		for s = 1, samples - 1 do
 			local t = s / samples
 			-- Pass 35 round 08: guard the sample point creation inside pcall.
@@ -661,7 +689,16 @@ local function pathClear(points: { Vector3 }, occupied: { any }): boolean
 		if samples ~= samples or samples == math.huge or samples > MAX_PATH_SAMPLES then
 			return false
 		end
-		samples = math.max(1, samples)
+		-- Pass 40 round 14: guard the sample count floor inside pcall.
+		local okSamples, sampleCount = pcall(function()
+			samples = math.max(1, samples)
+			return samples
+		end)
+		if okSamples and type(sampleCount) == "number" then
+			samples = sampleCount
+		else
+			samples = 1
+		end
 		for s = 0, samples - 1 do
 			local t = s / samples
 			local sx, sz = a.X + dx * t, a.Z + dz * t
@@ -760,7 +797,10 @@ function TownFolk.start()
 		local loopPath = nil
 		-- Pass 15 round 13: only a table cfg.loop is iterated.
 		if type(cfg.loop) == "table" then
-			loopPath = {}
+			-- Pass 40 round 15: guard the loop path table init inside pcall.
+			pcall(function()
+				loopPath = {}
+			end)
 			local partsText = {}
 			for _, wp in ipairs(cfg.loop) do
 				-- Pass 13 round 5: refuse a malformed loop waypoint before reading its fields.
@@ -838,7 +878,10 @@ function TownFolk.start()
 					end)
 					continue
 				end
-				x, z = sx, sz
+				-- Pass 42 round 14: guard the walker loop spot copy inside pcall.
+				pcall(function()
+					x, z = sx, sz
+				end)
 				-- Pass 30 round 19: guard the floorY floorAt call inside pcall.
 				local okFloorY, floorYNow = pcall(floorAt, x, z, 20)
 				floorY = if okFloorY then floorYNow else nil
@@ -906,7 +949,10 @@ function TownFolk.start()
 		end
 		if type(lookX) ~= "number" or type(lookZ) ~= "number" or lookX ~= lookX or lookZ ~= lookZ
 			or math.abs(lookX) == math.huge or math.abs(lookZ) == math.huge then
-			lookX, lookZ = x - 1, z
+			-- Pass 42 round 16: guard the fallback look target copy inside pcall.
+			pcall(function()
+				lookX, lookZ = x - 1, z
+			end)
 		end
 		-- Pass 12 round 5: a look target on the spot itself would face a zero vector.
 		local lookDX, lookDZ = lookX - x, lookZ - z
@@ -988,7 +1034,10 @@ function TownFolk.start()
 		else
 			table.insert(occupied, { x = x, z = z })
 		end
-		built += 1
+		-- Pass 40 round 16: guard the built folk counter increment inside pcall.
+		pcall(function()
+			built += 1
+		end)
 		end
 	end
 
@@ -1006,7 +1055,10 @@ function TownFolk.start()
 			return d:IsA("Humanoid")
 		end)
 		if okHuman and isHuman then
-			humans += 1
+			-- Pass 41 round 16: guard the human counter increment inside pcall.
+			pcall(function()
+				humans += 1
+			end)
 		end
 	end
 	-- Pass 35 round 06: guard the final summary print inside pcall.

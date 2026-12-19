@@ -54,25 +54,22 @@ class BigLeadCardClearsByPosition(unittest.TestCase):
                 self.assertNotIn("local sc = c.gui.Size", src, "no second size pass on the lead card")
                 self.assertNotRegex(src, r"c\.gui\.Size\s*=\s*UDim2\.fromScale\([^)]*\*\s*0\.[0-9]+", "no fractional size write")
         self.assertIn("CardArt.W = 132", read(CARDART))
-        self.assertIn("CardArt.H = 152", read(CARDART))
+        self.assertIn("CardArt.H = 200", read(CARDART))
 
     def test_lead_offset_clears_board_and_portal_by_position(self) -> None:
         for path in (COMPANIONS, MAP_COMPANIONS):
             src = read(path)
             with self.subTest(path=path.parent.parent.name):
                 x, y, z = lead_offset(src)
-                # Run 4 Play cleared the board and portal with a 0.65-shrunk card at (8.4, 0.6, 4.4).
-                # The full 4.0 card stays no further left, sits no higher under the board, and stays
-                # close to the camera instead of shrinking.
-                self.assertGreaterEqual(x, 8.4, "lead card stays at or right of the run 4 cleared x")
-                self.assertLessEqual(y, 0.6, "lead card sits at or below the run 4 cleared y under the board")
-                self.assertGreaterEqual(z, 4.4, "lead card stays close to the camera")
-                self.assertGreaterEqual(z, 5.0, "lead card stays at the pass 39 close z")
-                self.assertLessEqual(z, 5.6, "lead card is not pushed far from the camera")
-                self.assertGreater(x, 0.0, "lead card stays right of the shoulder")
+                # Pass 41: the taller portrait card moves back toward the shoulder; the full 4.0
+                # width stays, it sits low under the board and HUD, and stays close on z.
+                self.assertGreater(x, 4.0, "lead card stays right of the shoulder")
+                self.assertLess(x, 8.4, "lead card is pulled closer to the body than pass 40")
+                self.assertLessEqual(y, -1.0, "taller lead card sits low under the board and HUD")
+                self.assertGreaterEqual(z, 5.4, "lead card stays close to the camera")
+                self.assertLessEqual(z, 6.0, "lead card is not pushed far from the camera")
                 self.assertLess(x, 11.0, "lead card does not run off the right edge")
-                self.assertGreaterEqual(z, 4.4, "lead card clears the HUD and top bar by staying in frame")
-                self.assertEqual((x, y, z), (8.8, 0.4, 5.4), "the reconciled lead offset is 8.8, 0.4, 5.4")
+                self.assertEqual((x, y, z), (4.8, -1.7, 5.8), "the pass 41 lead offset is 4.8, -1.7, 5.8")
                 self.assertNotRegex(src, r"\[1\] = CFrame\.new\(3\.2, 3\.4, 4\.4\)", "old covering lead offset stays gone")
 
     def test_other_two_cards_and_rules_stay(self) -> None:
@@ -85,8 +82,8 @@ class BigLeadCardClearsByPosition(unittest.TestCase):
         self.assertIn('if shown("GirlCards", "Reveal") then', src)
         self.assertIn('if shown("DeepWellGui", "Reveal") then', src)
         self.assertIn('local edge = pg:GetAttribute("EdgeMenu")', src)
-        self.assertIn("[2] = CFrame.new(5.0, 0.9, 7.4)", src)
-        self.assertIn("[3] = CFrame.new(6.2, 0.7, 8.6)", src)
+        self.assertIn("[2] = CFrame.new(10.2, -1.0, 6.2)", src)
+        self.assertIn("[3] = CFrame.new(15.2, -1.7, 5.6)", src)
         self.assertEqual(read(COMPANIONS), read(MAP_COMPANIONS))
         self.assertEqual(read(CARDART), read(MAP_ART))
 
@@ -96,7 +93,7 @@ class BigLeadCardClearsByPosition(unittest.TestCase):
         self.assertNotIn("local LEAD_SCALE = 0.65", run4)
         self.assertNotIn("sc.X.Scale * LEAD_SCALE", run4)
         self.assertIn("local CARD_W_SCALE = 4.0", run4)
-        self.assertIn("CFrame.new(8.8, 0.4, 5.4)", run4)
+        self.assertIn("CFrame.new(4.8, -1.7, 5.8)", run4)
         # The other run 4 fixes and their tests stay exactly as they were.
         for path in (BETA / "src" / "server" / "RusticLook.luau", MAP / "Server" / "RusticLook.luau"):
             body = read(path)

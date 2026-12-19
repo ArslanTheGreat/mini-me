@@ -86,7 +86,7 @@ class ThePictureSlot(unittest.TestCase):
         hero = re.search(r"CardArt\.HERO = \{ x = ([0-9.]+), y = ([0-9.]+), w = ([0-9.]+), h = ([0-9.]+) \}", self.src)
         self.assertIsNotNone(hero, "the redesigned hero window must have one home")
         hx, hy, hw, hh = (float(v) for v in hero.groups())
-        self.assertEqual((hx, hy, hw, hh), (2.0, 2.0, 128.0, 74.0))
+        self.assertEqual((hx, hy, hw, hh), (2.0, 2.0, 128.0, 112.0))
         self.assertEqual(hx + hw, card_w - hx, "the hero window fills the inner width edge to edge")
 
     def test_the_picture_is_cropped_over_the_drawn_head(self) -> None:

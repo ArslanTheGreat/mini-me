@@ -84,6 +84,14 @@ local function of(player)
 	return s
 end
 
+local function persist(player)
+	local _, Save = saved(player)
+	if Save then
+		Save.push(player)
+		Save.save(player)
+	end
+end
+
 local revealEvent = nil
 local changedEvent = nil
 

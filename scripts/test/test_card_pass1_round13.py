@@ -28,8 +28,8 @@ class CardPass1Round13(unittest.TestCase):
         self.assertIn("c.gui.Size = UDim2.fromScale(CARD_W_SCALE * breathe, CARD_H_SCALE * breathe)", body)
         self.assertNotIn("2.6", body, "old narrow billboard width is gone")
         self.assertNotIn("3.9", body, "old narrow billboard height is gone")
-        w, h = 4.0, 4.0 * 152 / 132
-        self.assertAlmostEqual(w / h, 132 / 152, places=6)
+        w, h = 4.0, 4.0 * 200 / 132
+        self.assertAlmostEqual(w / h, 132 / 200, places=6)
 
     def test_toggle_draw_path_and_loop_guard_stay(self) -> None:
         body = src()

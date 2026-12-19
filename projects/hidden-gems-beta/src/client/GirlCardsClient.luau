@@ -1626,12 +1626,14 @@ function drawPageNow()
 				gridW = 320
 			end
 			local cols = CardArt.columns(gridW, HudLayout.CARD_GAP)
+			local cellW = math.clamp(math.floor((gridW - HudLayout.CARD_GAP * (cols - 1)) / cols), CardArt.W, 220)
+			local cellH = math.floor(cellW * CardArt.H / CardArt.W + 0.5)
 			local rows = math.ceil(#group / cols)
-			local gridH = rows * (CardArt.H + HudLayout.CARD_GAP) - HudLayout.CARD_GAP
+			local gridH = rows * (cellH + HudLayout.CARD_GAP) - HudLayout.CARD_GAP
 			gridFrame.Size = UDim2.new(1, 0, 0, gridH)
 			block.Size = UDim2.new(1, 0, 0, 26 + gridH)
 			local layout = Instance.new("UIGridLayout")
-			layout.CellSize = UDim2.fromOffset(CardArt.W, CardArt.H)
+			layout.CellSize = UDim2.fromOffset(cellW, cellH)
 			layout.CellPadding = UDim2.fromOffset(HudLayout.CARD_GAP, HudLayout.CARD_GAP)
 			layout.SortOrder = Enum.SortOrder.LayoutOrder
 			layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
@@ -1678,6 +1680,9 @@ function drawPageNow()
 				mountEdge.Transparency = 0.35
 				mountEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 				mountEdge.Parent = mount
+				local mountScale = Instance.new("UIScale")
+				mountScale.Scale = cellW / CardArt.W
+				mountScale.Parent = mount
 				local mountBase = Instance.new("Frame")
 				mountBase.Name = "Mount base"
 				mountBase.Position = UDim2.fromOffset(2, CardArt.H + 2)

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560">
+  <rect width="960" height="560" fill="#0e0c10"/>
+  <text x="18" y="26" fill="#f6f0e6" font-family="sans-serif" font-size="16" font-weight="bold">TEST ONLY synthetic look frame - collection on a wide screen (1920 scaled to 960)</text>
+  <text x="18" y="46" fill="#b9b0a0" font-family="sans-serif" font-size="11">0 Studio Play frames. 1920 wide: 8 columns, 220 px cards (was 5 columns of 132 px with empty side space).</text>
+  <g transform="translate(8 74) scale(0.5)">
+    <rect x="0" y="0" width="1900" height="940" fill="#18151c"/>
+    <text x="30" y="42" fill="#f6f0e6" font-family="sans-serif" font-size="30" font-weight="bold">CARDS 5 / 43 met</text>
+    <g fill="#fcf8ee" font-family="sans-serif" font-size="24" font-weight="bold">
+      <g transform="translate(45 110)">
+        <rect width="220" height="333" rx="12" fill="#362f28" stroke="#6e675c" stroke-width="4"/>
+        <rect x="4" y="4" width="212" height="187" fill="#52675a"/>
+        <text x="12" y="218">Sable Vane</text>
+        <text x="12" y="248">PRISM</text>
+        <text x="12" y="290">Nightglass</text>
+        <text x="12" y="320">LV 3 - BOND 40%</text>
+      </g>
+      <g transform="translate(281 110)"><rect width="220" height="333" rx="12" fill="#362f28" stroke="#6e675c" stroke-width="4"/><rect x="4" y="4" width="212" height="187" fill="#52675a"/><text x="12" y="218">Mica Vale</text><text x="12" y="248">ROUGH</text><text x="12" y="290">Steady Hand</text></g>
+      <g transform="translate(517 110)"><rect width="220" height="333" rx="12" fill="#362f28" stroke="#6e675c" stroke-width="4"/><rect x="4" y="4" width="212" height="187" fill="#52675a"/><text x="12" y="218">Orla Quill</text></g>
+      <g transform="translate(753 110)"><rect width="220" height="333" rx="12" fill="#362f28" stroke="#6e675c" stroke-width="4"/><rect x="4" y="4" width="212" height="187" fill="#52675a"/><text x="12" y="218">Ines Marrow</text></g>
+      <g transform="translate(989 110)"><rect width="220" height="333" rx="12" fill="#362f28" stroke="#6e675c" stroke-width="4"/><rect x="4" y="4" width="212" height="187" fill="#52675a"/><text x="12" y="218">Brannoc Wisp</text></g>
+      <g transform="translate(1225 110)"><rect width="220" height="333" rx="12" fill="#362f28" stroke="#6e675c" stroke-width="4"/><rect x="4" y="4" width="212" height="187" fill="#52675a"/><text x="12" y="218">Ysolde Fen</text></g>
+      <g transform="translate(1461 110)"><rect width="220" height="333" rx="12" fill="#362f28" stroke="#6e675c" stroke-width="4"/><rect x="4" y="4" width="212" height="187" fill="#52675a"/><text x="12" y="218">Corin Slate</text></g>
+      <g transform="translate(1697 110)"><rect width="220" height="333" rx="12" fill="#362f28" stroke="#6e675c" stroke-width="4"/><rect x="4" y="4" width="212" height="187" fill="#52675a"/><text x="12" y="218">Wrenna</text></g>
+    </g>
+  </g>
+  <text x="18" y="520" fill="#b9b0a0" font-family="sans-serif" font-size="11">8 columns x 220 px + 7 gaps = 1802 px of 1890 grid width (95%): bigger cards and far less empty space than 5 x 132 = 684 px.</text>
+  <text x="18" y="542" fill="#b9b0a0" font-family="sans-serif" font-size="11">CardArt.columns aims for 170 px cards (cap 8 columns); cell width fills the grid and clamps to 220 px; mount scales with cellW / CardArt.W.</text>
+</svg>
