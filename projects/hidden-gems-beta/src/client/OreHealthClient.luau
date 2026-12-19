@@ -116,6 +116,7 @@ local function draw(b,m,deposit)
 end
 
 local watching = {}
+local refreshers = {}
 local function bind(m,deposit)
 	if not m:IsA("Model") or watching[m] then return end
 	local links, bar, pending, alive = {},nil,false,true
@@ -149,10 +150,12 @@ local function bind(m,deposit)
 	end
 	watching[m] = function()
 		alive = false
+		refreshers[m] = nil
 		for _,link in links do link:Disconnect() end
 		if bar then bar.gui:Destroy() end
 		watching[m] = nil
 	end
+	refreshers[m] = refresh
 	for _,key in {"MineStr","Hits","Spent","OreHP","OreMaxHP","Quality","GradeNumber","Grade","W_Level","W_EXP"} do
 		table.insert(links,m:GetAttributeChangedSignal(key):Connect(queue))
 	end
@@ -163,6 +166,14 @@ local function bind(m,deposit)
 		if bar and (obj == bar.gui or obj:IsA("BasePart")) then queue() end
 	end))
 	queue()
+end
+
+-- The level lives on the local player, so refresh every ore bar when it changes.
+local localPlayer = Players.LocalPlayer
+if localPlayer then
+	localPlayer:GetAttributeChangedSignal("W_Level"):Connect(function()
+		for _, refresh in pairs(refreshers) do refresh() end
+	end)
 end
 
 local folders = {}
