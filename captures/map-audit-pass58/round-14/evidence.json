@@ -1,0 +1,14 @@
+{
+  "pass": 58,
+  "round": 14,
+  "map_file": "projects/hidden-gems/src/server/Wildlife.luau (map-only, no BETA copy)",
+  "area": "Wildlife no arrival burst",
+  "fault": "cueAt could stay overdue while empty and fire immediately when a player arrived.",
+  "fix": "With no player in zone cueAt moves to now + cueInterval; timed cue runs only inside the in-zone branch and resets cueAt after one Play.",
+  "test": "scripts/test/test_map_pass58_round14.py",
+  "failed_first": "Ran 20 tests FAILED (failures=17, errors=3; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "4ec71e699",
+  "studio_play_frames": 0,
+  "test_only": true
+}

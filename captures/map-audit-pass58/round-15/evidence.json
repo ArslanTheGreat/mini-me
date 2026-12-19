@@ -1,0 +1,14 @@
+{
+  "pass": 58,
+  "round": 15,
+  "map_file": "projects/hidden-gems/src/server/Wildlife.luau (map-only, no BETA copy)",
+  "area": "Wildlife startle in zone only",
+  "fault": "Startle Play sat outside the zone guard.",
+  "fix": "Move startle reaction inside the in-zone else branch so it never plays into a zone with no player.",
+  "test": "scripts/test/test_map_pass58_round15.py",
+  "failed_first": "Ran 20 tests FAILED (failures=17, errors=3; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "4ec71e699",
+  "studio_play_frames": 0,
+  "test_only": true
+}

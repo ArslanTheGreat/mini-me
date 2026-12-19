@@ -1,0 +1,14 @@
+{
+  "pass": 58,
+  "round": 19,
+  "map_file": "projects/hidden-gems/src/client/ZoneSoundscape.luau (map-only, no BETA copy)",
+  "area": "ZoneSoundscape no duplicate bed on respawn",
+  "fault": "A respawn refresh could create a second bed or stop and restart the active one.",
+  "fix": "Same-zone refresh skips stop/start; refresh creates no Sound, destroys nothing and calls Play nowhere; start_zone reuses one Sound and checks IsPlaying; a 0.2 s Heartbeat refresh tracks position.",
+  "test": "scripts/test/test_map_pass58_round19.py",
+  "failed_first": "Ran 20 tests FAILED (failures=17, errors=3; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "4ec71e699",
+  "studio_play_frames": 0,
+  "test_only": true
+}

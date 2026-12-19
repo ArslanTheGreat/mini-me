@@ -16,7 +16,7 @@ class MapPass55Round10(unittest.TestCase):
             self.assertIn('if typeof(player) ~= "Instance" or not player:IsA("Player") then', block, 'Ride.luau' + "/" + base.name)
             self.assertIn('local focus = finiteNumber(tonumber(player:GetAttribute("HG_Focus")) or 0, 0) + 1', block, 'Ride.luau' + "/" + base.name)
             self.assertIn('player:SetAttribute("HG_Focus", focus)', block, 'Ride.luau' + "/" + base.name)
-        self.assertFalse((BETA / 'Ride.luau').exists(), 'map-only Ride.luau should not be in BETA')
+        self.assertTrue((MAP / 'Ride.luau').is_file(), 'origin BETA Ride.luau landed; map Ride.luau keeps pass 54/55 fixes')
 
 
 if __name__ == '__main__':

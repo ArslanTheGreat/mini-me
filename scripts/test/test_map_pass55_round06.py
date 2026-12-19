@@ -15,7 +15,7 @@ class MapPass55Round06(unittest.TestCase):
             block = s[a:s.index('Ride.unmount = Ride.drop', a)]
             self.assertIn('local hasBase = hum and hum:GetAttribute("BETA_RideHipBase") ~= nil', block, 'Ride.luau' + "/" + base.name)
             self.assertIn('if worn[player] or jump[player] or hasBase then', block, 'Ride.luau' + "/" + base.name)
-        self.assertFalse((BETA / 'Ride.luau').exists(), 'map-only Ride.luau should not be in BETA')
+        self.assertTrue((MAP / 'Ride.luau').is_file(), 'origin BETA Ride.luau landed; map Ride.luau keeps pass 54/55 fixes')
 
 
 if __name__ == '__main__':

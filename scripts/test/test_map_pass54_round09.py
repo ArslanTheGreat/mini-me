@@ -18,7 +18,7 @@ class MapPass54Round09(unittest.TestCase):
             self.assertIn('finiteNumber(R.seat, 1.0)', s, "Ride.luau" + "/" + str(base))
             a = s.index('local hold = {}')
             self.assertIn('local rawBase = hum:GetAttribute("BETA_RideHipBase")', s[a:], "Ride.luau" + "/" + str(base))
-        self.assertFalse((BETA / 'Ride.luau').exists(), 'map-only Ride.luau should not be in BETA')
+        self.assertTrue((MAP / 'Ride.luau').is_file(), 'origin BETA Ride.luau landed; map Ride.luau keeps pass 54/55 fixes')
 
 
 if __name__ == '__main__':

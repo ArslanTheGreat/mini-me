@@ -17,7 +17,7 @@ class MapPass54Round15(unittest.TestCase):
             self.assertNotIn('if not (hum and hum.Health > 0 and ch:FindFirstChild("HumanoidRootPart")) then', s, "Ride.luau" + "/" + str(base))
             a = s.index('RunService.Heartbeat:Connect(function()')
             self.assertIn('local root = ch and ch:FindFirstChild("HumanoidRootPart")', s[a:], "Ride.luau" + "/" + str(base))
-        self.assertFalse((BETA / 'Ride.luau').exists(), 'map-only Ride.luau should not be in BETA')
+        self.assertTrue((MAP / 'Ride.luau').is_file(), 'origin BETA Ride.luau landed; map Ride.luau keeps pass 54/55 fixes')
 
 
 if __name__ == '__main__':

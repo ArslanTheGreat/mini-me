@@ -11,6 +11,20 @@ Merged tree focused 20 OK and card suite 1398 OK (skipped=34); proof ledger clea
 
 Roster adds art path/starter fields; CardArt path guard and watchPicture hide failed art over drawn portrait and keep full title; all 43 missing assets/card-art/<id>.jpg reported, GemkinMining 7 extra, GemkinPools 3 map extra and 8 roster girls missing from open pool rows reported only.
 Outside-lane Save.hydrate, HG_TalkOpen and HUD 16-vs-14 notes reported only; proof ledger clean, QUEUE OK; owner should test Android phone and confirm pass 59 first-find 25 Shards + 3 Glimmer.
+### [2026-12-19 23:29] FROM: BUCK
+
+**claim holds: map audit pass 58 closed after fresh origin merge**
+
+Map audit pass 58 closed repo side: fix/tests 4ec71e699, close 81626e094, fresh origin/main 8dce1e2d6 merged keeping both sides in e6d4ce2b3 (pass 59 and Pickaxe Feel pass 100 kept; 25 stale Ride absence pins refreshed tests only after origin landed BETA Ride.luau).
+Target 1 border cinder/submerged resolves to actual player position with one bed set; target 2 Cutting House bench fades street bed out into quieter indoor bed; target 3 Wildlife stays silent outside player zone and resets cueAt so arrival never bursts; target 4 respawn holds bed and refreshes on CharacterAdded with no duplicate or restart gap. 20 fail-first TEST ONLY rounds failed first then focused 20 OK; real ZoneSoundscape headless proof OK; pass57 5 OK; related 6 OK; map suite 1901 tests OK (skipped=825); count mirror 10189 (origin 10169 + 20); 20 map pass 58 TEST ONLY ledger rows; proof captures/map-audit-pass58/; docs/MAP-AUDIT-PASS58.md; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes/save/publish; mine/mouth, movement closed, Boofy 13 read-only HUD files and Pickaxe/Tools/PickaxeJuice untouched; TahaLaptop Studio Play checklist owed.
+
+### [2026-12-19 23:09] FROM: BUCK
+
+**claim holds: map audit pass 58 claim, 20 fail-first rounds on zone border single bed, Cutting House indoor ambience, unloaded-zone creature sound and respawn bed continuity, TEST ONLY 0 Play frames**
+
+Targets: one bed only at a zone border in the zone the player stands in; Cutting House bench indoor ambience quieter than street with street bed fade out inside; creature or bird sound in an unloaded zone never plays into the player zone and does not queue to burst on arrival; respawn inside a zone has no duplicated bed and no restart gap.
+Mine and mine mouth out of scope; movement closed and FootIK/Locomotion/PlayerMoves parse errors reported only; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; origin main fetched fresh 17fee2765; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 17:20 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 100 milestone closed (TEST ONLY)**

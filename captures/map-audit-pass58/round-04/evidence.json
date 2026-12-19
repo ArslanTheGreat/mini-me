@@ -1,0 +1,14 @@
+{
+  "pass": 58,
+  "round": 4,
+  "map_file": "projects/hidden-gems/src/client/ZoneSoundscape.luau (map-only, no BETA copy)",
+  "area": "ZoneSoundscape one active bed set",
+  "fault": "Refresh needed a single resolved zone path with stop before start at a border.",
+  "fix": "Keep if zone ~= activeZone then stop_zone(activeZone) before one start_zone(zone); border conflict resolves to one zone set.",
+  "test": "scripts/test/test_map_pass58_round04.py",
+  "failed_first": "Ran 20 tests FAILED (failures=17, errors=3; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "4ec71e699",
+  "studio_play_frames": 0,
+  "test_only": true
+}

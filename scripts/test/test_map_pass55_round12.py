@@ -15,7 +15,7 @@ class MapPass55Round12(unittest.TestCase):
             block = s[a:s.index('RunService.Heartbeat:Connect(function()', a)]
             self.assertIn('pcall(function()\n\t\t\t\t\tSave.toast(player, why)\n\t\t\t\tend)', block, 'Ride.luau' + "/" + base.name)
             self.assertIn('pcall(function()\n\t\t\t\t\tRide.focus(player, id)\n\t\t\t\tend)', block, 'Ride.luau' + "/" + base.name)
-        self.assertFalse((BETA / 'Ride.luau').exists(), 'map-only Ride.luau should not be in BETA')
+        self.assertTrue((MAP / 'Ride.luau').is_file(), 'origin BETA Ride.luau landed; map Ride.luau keeps pass 54/55 fixes')
 
 
 if __name__ == '__main__':

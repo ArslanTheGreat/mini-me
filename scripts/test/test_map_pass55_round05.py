@@ -14,7 +14,7 @@ class MapPass55Round05(unittest.TestCase):
             a = s.index('function Ride.mount(player, id)')
             block = s[a:s.index('function Ride.toggle(player, id)', a)]
             self.assertIn('player:SetAttribute("HG_RideBlocked", false)\n\tplayer:SetAttribute("HG_RideWhy", nil)\n\tplayer:SetAttribute("HG_Gliding", false)\n\tplayer:SetAttribute("HG_Ride", id)', block, 'Ride.luau' + "/" + base.name)
-        self.assertFalse((BETA / 'Ride.luau').exists(), 'map-only Ride.luau should not be in BETA')
+        self.assertTrue((MAP / 'Ride.luau').is_file(), 'origin BETA Ride.luau landed; map Ride.luau keeps pass 54/55 fixes')
 
 
 if __name__ == '__main__':

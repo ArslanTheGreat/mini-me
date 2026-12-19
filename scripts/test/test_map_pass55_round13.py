@@ -14,7 +14,7 @@ class MapPass55Round13(unittest.TestCase):
             a = s.index('local function clear(ch, hum, s)')
             block = s[a:s.index('local function restore(player)', a)]
             self.assertIn('elseif s.kind == "board" then\n\t\treturn false, "no ground ahead"\n\telse\n\t\treturn false, "no ground ahead"\n\tend', block, 'Ride.luau' + "/" + base.name)
-        self.assertFalse((BETA / 'Ride.luau').exists(), 'map-only Ride.luau should not be in BETA')
+        self.assertTrue((MAP / 'Ride.luau').is_file(), 'origin BETA Ride.luau landed; map Ride.luau keeps pass 54/55 fixes')
 
 
 if __name__ == '__main__':

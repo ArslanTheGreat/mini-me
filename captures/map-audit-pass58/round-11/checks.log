@@ -1,0 +1,8 @@
+Map audit pass 58 round 11 checks (TEST ONLY)
+focused test: test_map_pass58_round11
+failing first: Ran 20 tests in 0.006s
+FAILED (failures=17, errors=3; all 20 rounds failed first)
+focused (all 20): Ran 20 tests in 0.002s
+OK
+pairs: projects/hidden-gems/src/client/ZoneSoundscape.luau (map-only, no BETA copy)
+studio play frames: 0
