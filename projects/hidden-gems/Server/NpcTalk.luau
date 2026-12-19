@@ -709,6 +709,10 @@ local function clickSpeak(player, model)
 	local okPrevParent, prevAlive = pcall(function()
 		return previous.who.Parent
 	end)
+	if previous ~= nil and previous.who ~= nil and previous.who ~= model then
+		-- Pass 51: switching speakers counts the old talk even when that speaker is gone.
+		finishGuidance(player, previous.who)
+	end
 	if previous and previous.who and previous.who ~= model and okPrevParent and prevAlive then
 		local okOldFind, oldSaid = pcall(function()
 			return previous.who:FindFirstChild("HG_LastLine")
@@ -883,6 +887,11 @@ local lostSpeakerWired = false
 local function resetPlayerTalk(player)
 	local previous = last[player]
 	if previous and previous.who ~= nil then
+		-- Pass 51: finish the guidance talk even when the speaker is already gone.
+		finishGuidance(player, previous.who)
+		pcall(function()
+			previous.who:SetAttribute("HG_TalkReturn", nil)
+		end)
 		local okAlive, alive = pcall(function()
 			return previous.who.Parent
 		end)
@@ -935,6 +944,14 @@ local function closeLostSpeakers()
 				pcall(function()
 					endTalkFace(previous.who)
 				end)
+				-- Pass 51: clear the vanished speaker's hold and count the talk for the guide.
+				pcall(function()
+					previous.who:SetAttribute("HG_TalkHold", nil)
+				end)
+				pcall(function()
+					previous.who:SetAttribute("HG_TalkReturn", nil)
+				end)
+				finishGuidance(player, previous.who)
 			end
 			table.insert(vanished, player)
 		end
@@ -1522,6 +1539,10 @@ function NpcTalk.start()
 								workspace:SetAttribute("HG_TalkClosed", closed)
 							end)
 							return
+						end
+						if previous ~= nil and previous.who ~= nil and previous.who ~= model then
+							-- Pass 51: switching speakers counts the old talk even when that speaker is gone.
+							finishGuidance(player, previous.who)
 						end
 						-- Pass 37 round 07: guard the old speaker Parent check inside pcall.
 						local okOldSpeaker, isOldSpeaker = pcall(function()
