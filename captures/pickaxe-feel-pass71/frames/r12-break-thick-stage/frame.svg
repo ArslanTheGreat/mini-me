@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R12 stage 3 break thick boost is held a little lower and prints ready</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG slashBreakThickStage 0.12; slash caps breakThick with math.min when stage >= 3 after slashBreakThickMax 0.14 and before thin multiply. Print: [Juice] feel pass 71 ready.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">stages 1/2 - thick cap 0.14</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <ellipse cx="119.7" cy="149.1" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="123.9" cy="153.1" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="129.3" cy="156.7" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="135.8" cy="160.3" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="143.1" cy="163.9" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="151.0" cy="167.7" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="159.3" cy="171.3" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="167.8" cy="174.5" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="176.2" cy="176.7" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <text x="30" y="164" fill="#9aa4b2" font-size="12">breakThick 0.10, max 0.14</text>
+      <text x="12" y="218" fill="#9aa4b2">normal break thick</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">stage 3 - thick held at 0.12</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <ellipse cx="119.7" cy="149.1" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="123.9" cy="153.1" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="129.3" cy="156.7" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="135.8" cy="160.3" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="143.1" cy="163.9" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="151.0" cy="167.7" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="159.3" cy="171.3" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="167.8" cy="174.5" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="176.2" cy="176.7" rx="5.0" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <text x="30" y="164" fill="#8fd694" font-size="12">stage >= 3: min(breakThick, 0.12)</text>
+      <text x="30" y="186" fill="#ffd27a" font-size="12">stage 3 arc body stays clean</text>
+      <text x="30" y="204" fill="#ffd27a" font-size="12">[Juice] feel pass 71 ready print added</text>
+      <text x="12" y="218" fill="#9aa4b2">clean body at stage 3</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#9aa4b2" font-size="12">Stage cap clamp 0..0.3, default 0.12.</text>
+      <text x="18" y="86" fill="#9aa4b2" font-size="12">Runs after slashBreakThickMax.</text>
+      <text x="18" y="108" fill="#9aa4b2" font-size="12">Only when stage >= 3 and breaking.</text>
+      <text x="18" y="130" fill="#9aa4b2" font-size="12">Default 0.10 under cap.</text>
+      <text x="18" y="152" fill="#9aa4b2" font-size="12">No new part.</text>
+      <text x="12" y="218" fill="#9aa4b2">thick stays clean at stage 3</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: R12 stage 3 break thick boost is held a little lower and prints ready</text>  </g>
+</svg>

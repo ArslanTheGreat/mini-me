@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R01 span floor applies only from stage 2 so low-stage arcs keep their width</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG slashSpanFloorStage 2; slash sets spanFloor 0 when stage < 2 after the slashSpanFloor 0.94 line and before the span max.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 70 - floor on every stage</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <ellipse cx="119.7" cy="149.1" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="126.9" cy="156.9" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="136.7" cy="162.9" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="148.6" cy="166.9" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="161.6" cy="168.9" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="174.9" cy="168.7" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="187.4" cy="166.3" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="198.4" cy="161.8" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="207.0" cy="155.1" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <text x="30" y="164" fill="#ef7b7b" font-size="12">stage 1 forced up to 94% of base</text>
+      <text x="12" y="218" fill="#9aa4b2">low-stage arc could be too wide</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 71 - floor from stage 2</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <ellipse cx="119.7" cy="149.1" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="127.4" cy="157.5" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="138.1" cy="163.8" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="151.0" cy="167.7" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="165.0" cy="169.0" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="179.0" cy="167.7" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="191.9" cy="163.8" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="202.6" cy="157.5" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <ellipse cx="210.3" cy="149.1" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <text x="30" y="164" fill="#8fd694" font-size="12">stage 1 keeps its own span</text>
+      <text x="30" y="186" fill="#ffd27a" font-size="12">stage 2/3 still floored at 0.94</text>
+      <text x="12" y="218" fill="#9aa4b2">stage 1 free, stage 3 safe</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#9aa4b2" font-size="12">floor stage clamp 1..3, default 2.</text>
+      <text x="18" y="86" fill="#9aa4b2" font-size="12">spanFloor 0 when stage < floor stage.</text>
+      <text x="18" y="108" fill="#9aa4b2" font-size="12">Stage 2/3 floor unchanged.</text>
+      <text x="18" y="130" fill="#9aa4b2" font-size="12">Break span cap 0.10 still applies.</text>
+      <text x="18" y="152" fill="#9aa4b2" font-size="12">No new part or tween.</text>
+      <text x="12" y="218" fill="#9aa4b2">low-stage arcs not too wide</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: R01 span floor applies only from stage 2 so low-stage arcs keep their width</text>  </g>
+</svg>
