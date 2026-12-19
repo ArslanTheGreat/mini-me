@@ -1,3 +1,9 @@
+## Update 2026-12-19 03:35 CST (Saturday) (BUCK) - NPC audit pass 54 fourth origin merge 1c84d455c kept both sides: final count mirror 9929, focused 20 OK, all NPC 1092 OK (skipped=172) (TEST ONLY)
+
+- Merge commit `293ab69bd` merged origin/main `1c84d455c` (pickaxe feel pass 96) keeping both sides; fix/tests `fdab0c453`, close `d456620f7`, prior merges `1b2c2556e`, `93896c0ae`, `7371d233f`, proofs, ledger rows, headings, progress entries and docs intact.
+- After merge: focused pass 54 20 OK; all NPC 1092 OK (skipped=172); old pins 3 OK; BETA/map NpcTalk/TalkBox/TownFolk byte-identical; final count mirror 9929 (origin 9909 + 20 pass 54 tests); proof ledger clean; QUEUE OK; heading tests 11 OK.
+- Owed: TahaLaptop Studio Play check of pass 54 checklist in docs/NPC-AUDIT-PASS54.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
+
 ## Update 2026-12-19 03:30 CST (Saturday) (BUCK) - NPC audit pass 54 third origin merge 71900b852 kept both sides: final count mirror 9909, focused 20 OK, all NPC 1092 OK (skipped=172) (TEST ONLY)
 
 - Merge commit `7371d233f` merged origin/main `71900b852` (card audit pass 58) keeping both sides; fix/tests `fdab0c453`, close `d456620f7`, prior merges `1b2c2556e` and `93896c0ae`, proofs, ledger rows, headings, progress entries and docs intact.

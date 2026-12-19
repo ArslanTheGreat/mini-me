@@ -1,3 +1,10 @@
+### [2026-12-19 03:17] FROM: BUCK
+
+**claim holds; NPC audit pass 54 fourth origin merge 1c84d455c kept both sides: final count mirror 9929, focused 20 OK, all NPC 1092 OK (TEST ONLY)**
+
+Merge 293ab69bd kept pass 54 prompt switch, TalkBox walk-away, Guidance Sedge hint, TownFolk look targets, proofs and records beside origin pickaxe feel pass 96.
+After merge focused pass 54 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, BETA/map NpcTalk/TalkBox/TownFolk byte-identical, proof ledger clean, QUEUE OK, heading tests 11 OK; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-19 03:16] FROM: BUCK
 
 **claim holds; NPC audit pass 54 third origin merge 71900b852 kept both sides: final count mirror 9909, focused 20 OK, all NPC 1092 OK (TEST ONLY)**
