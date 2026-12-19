@@ -1,0 +1,2 @@
+maintain: optional library missing: Pillow - any test that needs it stops at import, so read those as a missing library, not as broken code. Install it with: pip install --user pillow
+maintain: refusing to rewrite /workspace/chats/d5cc3782ab89e5006e8d663a/projects/hidden-gems/progress.json: its mirrored check line does not appear as exactly one entry, so the count cannot be changed in place
