@@ -21,7 +21,7 @@
 - Travel door per-listener check: `PASS59 TRAVEL PER-LISTENER OK` (`travel-hearing.log`).
 - Pass 57 ZoneSoundscape: `Ran 5 tests in 0.000s OK` (`pass57-zs.log`).
 - Related checks: `Ran 6 tests in 0.001s OK` (`related.log`).
-- Map suite: `Ran 1921 tests in 0.825s OK (skipped=825)` (`map-suite.log`), 0 failures, 0 errors.
+- Map suite: `Ran 1921 tests in 0.844s OK (skipped=825)` (`map-suite.log`), 0 failures, 0 errors.
 - Luau parse check on edited files: 0 SyntaxError lines (`luau-parse.log`; unknown Roblox globals only). Existing outside-lane parse faults reported not edited.
 - Count mirror: 10209 (origin 10189 + 20 pass 59 tests) before any late origin merge.
 - 20 `map pass 59` TEST ONLY ledger rows; proof ledger clean; queue check `QUEUE OK`; captures `round-01..20` each hold `report.md`, `evidence.json` and `checks.log`.

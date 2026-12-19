@@ -1,0 +1,61 @@
+CARD AUDIT PASS 64 REAL PROOF (TEST ONLY, 0 Studio Play frames)
+roster rows 43 unique ids 43
+missing art files 43 jpg files present 0
+rank counts {'Prism': 2, 'Radiant': 4, 'Lustrous': 7, 'Polished': 12, 'Rough': 18} sum 43 expected True
+family counts {'Umbra': 5, 'Radiant': 7, 'Ember': 8, 'Gale': 7, 'Verdant': 8, 'Tide': 8} sum 43 expected True
+rank maps equal True {'Prism': 'S', 'Radiant': 'A', 'Lustrous': 'B', 'Polished': 'C', 'Rough': 'D'}
+all art paths present True
+GIRL sable    name=Sable Vane      family=Umbra   rarity=Prism    rank=S colour=rgb(255,255,255) famColour=rgb(84,70,100) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=deep pool=no path=OK OK
+GIRL orla     name=Orla Quill      family=Radiant rarity=Prism    rank=S colour=rgb(255,255,255) famColour=rgb(196,168,108) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=tree pool=no path=OK OK
+GIRL ines     name=Ines Marrow     family=Ember   rarity=Radiant  rank=A colour=rgb(176,132,242) famColour=rgb(168,84,58) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=deep pool=no path=OK OK
+GIRL brannoc  name=Brannoc Wisp    family=Gale    rarity=Radiant  rank=A colour=rgb(176,132,242) famColour=rgb(142,140,124) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=tree pool=no path=OK OK
+GIRL ysolde   name=Ysolde Fen      family=Verdant rarity=Radiant  rank=A colour=rgb(176,132,242) famColour=rgb(96,124,78) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=cave pool=yes path=OK OK
+GIRL corin    name=Corin Slate     family=Tide    rarity=Radiant  rank=A colour=rgb(176,132,242) famColour=rgb(74,108,122) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=cave pool=no path=OK OK
+GIRL wrenna   name=Wrenna Pike     family=Tide    rarity=Lustrous rank=B colour=rgb(78,224,230) famColour=rgb(74,108,122) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=street pool=yes path=OK OK
+GIRL cass     name=Cass Loom       family=Ember   rarity=Lustrous rank=B colour=rgb(78,224,230) famColour=rgb(168,84,58) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=street pool=yes path=OK OK
+GIRL nell     name=Nell Farrow     family=Verdant rarity=Lustrous rank=B colour=rgb(78,224,230) famColour=rgb(96,124,78) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=street pool=yes path=OK OK
+GIRL ode      name=Ode Ashby       family=Gale    rarity=Lustrous rank=B colour=rgb(78,224,230) famColour=rgb(142,140,124) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=tree pool=yes path=OK OK
+GIRL tamsin   name=Tamsin Vell     family=Umbra   rarity=Lustrous rank=B colour=rgb(78,224,230) famColour=rgb(84,70,100) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=deep pool=no path=OK OK
+GIRL rook     name=Rook Halloway   family=Radiant rarity=Lustrous rank=B colour=rgb(78,224,230) famColour=rgb(196,168,108) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=cave pool=no path=OK OK
+GIRL mira     name=Mira Sedge      family=Tide    rarity=Lustrous rank=B colour=rgb(78,224,230) famColour=rgb(74,108,122) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=street pool=yes path=OK OK
+GIRL pippa    name=Pippa Posy      family=Radiant rarity=Polished rank=C colour=rgb(138,206,120) famColour=rgb(196,168,108) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=cutting pool=yes path=OK OK
+GIRL bess     name=Bess Crag       family=Ember   rarity=Polished rank=C colour=rgb(138,206,120) famColour=rgb(168,84,58) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=plaza pool=yes path=OK OK
+GIRL ivo      name=Ivo Penn        family=Tide    rarity=Polished rank=C colour=rgb(138,206,120) famColour=rgb(74,108,122) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=plaza pool=yes path=OK OK
+GIRL lune     name=Lune Mock       family=Verdant rarity=Polished rank=C colour=rgb(138,206,120) famColour=rgb(96,124,78) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=plaza pool=yes path=OK OK
+GIRL sera     name=Sera Thistle    family=Gale    rarity=Polished rank=C colour=rgb(138,206,120) famColour=rgb(142,140,124) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=tree pool=yes path=OK OK
+GIRL odile    name=Odile Nett      family=Umbra   rarity=Polished rank=C colour=rgb(138,206,120) famColour=rgb(84,70,100) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=deep pool=no path=OK OK
+GIRL fen      name=Fen Marlowe     family=Radiant rarity=Polished rank=C colour=rgb(138,206,120) famColour=rgb(196,168,108) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=cave pool=yes path=OK OK
+GIRL greta    name=Greta Sorrel    family=Ember   rarity=Polished rank=C colour=rgb(138,206,120) famColour=rgb(168,84,58) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=plaza pool=yes path=OK OK
+GIRL pip      name=Pip Wexley      family=Tide    rarity=Polished rank=C colour=rgb(138,206,120) famColour=rgb(74,108,122) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=street pool=yes path=OK OK
+GIRL anwe     name=Anwe Hatch      family=Verdant rarity=Polished rank=C colour=rgb(138,206,120) famColour=rgb(96,124,78) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=plaza pool=yes path=OK OK
+GIRL dora     name=Dora Penry      family=Gale    rarity=Polished rank=C colour=rgb(138,206,120) famColour=rgb(142,140,124) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=tree pool=yes path=OK OK
+GIRL tove     name=Tove Sandry     family=Radiant rarity=Polished rank=C colour=rgb(138,206,120) famColour=rgb(196,168,108) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=cutting pool=yes path=OK OK
+GIRL mica     name=Mica Vale       family=Verdant rarity=Rough    rank=D colour=rgb(206,212,214) famColour=rgb(96,124,78) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=cutting pool=yes path=OK OK
+GIRL tavi     name=Tavi Flint      family=Ember   rarity=Rough    rank=D colour=rgb(206,212,214) famColour=rgb(168,84,58) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=cutting pool=yes path=OK OK
+GIRL hild     name=Hild Fenwick    family=Ember   rarity=Rough    rank=D colour=rgb(206,212,214) famColour=rgb(168,84,58) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=street pool=yes path=OK OK
+GIRL mara     name=Mara Copp       family=Tide    rarity=Rough    rank=D colour=rgb(206,212,214) famColour=rgb(74,108,122) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=street pool=yes path=OK OK
+GIRL nan      name=Nan Sill        family=Verdant rarity=Rough    rank=D colour=rgb(206,212,214) famColour=rgb(96,124,78) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=cave pool=yes path=OK OK
+GIRL tobit    name=Tobit Rye       family=Gale    rarity=Rough    rank=D colour=rgb(206,212,214) famColour=rgb(142,140,124) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=cave pool=yes path=OK OK
+GIRL elska    name=Elska Dimm      family=Umbra   rarity=Rough    rank=D colour=rgb(206,212,214) famColour=rgb(84,70,100) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=deep pool=yes path=OK OK
+GIRL wren     name=Wren Stub       family=Radiant rarity=Rough    rank=D colour=rgb(206,212,214) famColour=rgb(196,168,108) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=cave pool=yes path=OK OK
+GIRL kit      name=Kit Tolley      family=Ember   rarity=Rough    rank=D colour=rgb(206,212,214) famColour=rgb(168,84,58) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=street pool=yes path=OK OK
+GIRL sook     name=Sook Fern       family=Tide    rarity=Rough    rank=D colour=rgb(206,212,214) famColour=rgb(74,108,122) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=street pool=yes path=OK OK
+GIRL bree     name=Bree Odam       family=Verdant rarity=Rough    rank=D colour=rgb(206,212,214) famColour=rgb(96,124,78) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=cave pool=yes path=OK OK
+GIRL coby     name=Coby Hobb       family=Gale    rarity=Rough    rank=D colour=rgb(206,212,214) famColour=rgb(142,140,124) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=plaza pool=yes path=OK OK
+GIRL lyn      name=Lyn Sallow      family=Umbra   rarity=Rough    rank=D colour=rgb(206,212,214) famColour=rgb(84,70,100) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=deep pool=yes path=OK OK
+GIRL peg      name=Peg Doss        family=Radiant rarity=Rough    rank=D colour=rgb(206,212,214) famColour=rgb(196,168,108) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=plaza pool=yes path=OK OK
+GIRL letty    name=Letty Brim      family=Ember   rarity=Rough    rank=D colour=rgb(206,212,214) famColour=rgb(168,84,58) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=street pool=yes path=OK OK
+GIRL ria      name=Ria Tull        family=Tide    rarity=Rough    rank=D colour=rgb(206,212,214) famColour=rgb(74,108,122) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=street pool=yes path=OK OK
+GIRL june     name=June Moss       family=Verdant rarity=Rough    rank=D colour=rgb(206,212,214) famColour=rgb(96,124,78) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=cutting pool=yes path=OK OK
+GIRL ede      name=Ede Prowse      family=Gale    rarity=Rough    rank=D colour=rgb(206,212,214) famColour=rgb(142,140,124) art=missing->drawn page=OK card=OK edge=OK detail=OK fullTitle=OK find=tree pool=yes path=OK OK
+per-girl bad [] count OK 43 of 43
+eight obtainable: {'brannoc': {'zone': 'tree', 'find': True, 'pool': False}, 'corin': {'zone': 'cave', 'find': True, 'pool': False}, 'ines': {'zone': 'deep', 'find': True, 'pool': False}, 'odile': {'zone': 'deep', 'find': True, 'pool': False}, 'orla': {'zone': 'tree', 'find': True, 'pool': False}, 'rook': {'zone': 'cave', 'find': True, 'pool': False}, 'sable': {'zone': 'deep', 'find': True, 'pool': False}, 'tamsin': {'zone': 'deep', 'find': True, 'pool': False}}
+drift guard clean {'missing_art': [], 'no_path': [], 'rank_counts': {'Prism': 2, 'Radiant': 4, 'Lustrous': 7, 'Polished': 12, 'Rough': 18}, 'family_counts': {'Umbra': 5, 'Radiant': 7, 'Ember': 8, 'Gale': 7, 'Verdant': 8, 'Tide': 8}, 'rank_total': 43, 'family_total': 43, 'rank_ok': True, 'family_ok': True}
+drift missing path ['sable']
+drift missing artPath ['ines']
+drift rank total 42
+drift family total 42
+byte-identical Roster.luau 8bcb10278d72eb3ef45142cee886640e39bf87f378d5fecabaacc5eb3fae3c25 True
+byte-identical CardArt.luau 56e3ad408610590fbbfd57472dd5a099277f859d66fd257f3213c034bc118862 True
+byte-identical GirlCardsClient.luau 34881e4c344b15ff8fd5b2e904217791af4e3db12317564da0a64ffe7fcb4735 True
+REAL PROOF OK

@@ -13,8 +13,8 @@ Checks:
 - Travel door per-listener check: `travel-hearing.log` -> `PASS59 TRAVEL PER-LISTENER OK`; near 1.000 at 0, edge 0.000 at 48, far 0.000 at 60; PassSound parent rift, rolloff 48, min distance 12.
 - Pass 57 ZoneSoundscape compatibility: `pass57-zs.log` -> `Ran 5 tests in 0.000s OK`.
 - Related checks: `related.log` -> `Ran 6 tests in 0.001s OK`.
-- Map suite: `map-suite.log` -> `Ran 1921 tests in 0.825s OK (skipped=825)`, 0 failures, 0 errors.
+- Map suite: `map-suite.log` -> `Ran 1921 tests in 0.844s OK (skipped=825)`, 0 failures, 0 errors.
 - Luau parse check on edited files: `luau-parse.log` has 0 SyntaxError lines (unknown Roblox globals only). Existing outside-lane parse errors reported only.
-- Count mirror: 10209 (origin 10189 + 20 pass 59 tests) before any late origin merge.
+- Count mirror: 10294 after origin 12aa81c6b was merged keeping both sides in PASS59_MERGE (origin 10274 + 20 pass 59 tests).
 - Proof rounds `round-01` to `round-20` each hold `report.md`, `evidence.json` and `checks.log`; 20 `map pass 59` TEST ONLY ledger rows; doc `docs/MAP-AUDIT-PASS59.md`.
 - Real Studio Play proof on TahaLaptop is owed: 0 Studio Play frames in this cloud chat.

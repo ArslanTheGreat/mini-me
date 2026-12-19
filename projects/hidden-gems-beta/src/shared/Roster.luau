@@ -11,6 +11,18 @@ local TreeRoute = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild(
 -- five rarities, top to bottom
 Roster.tiers = { "Prism", "Radiant", "Lustrous", "Polished", "Rough" }
 
+-- Pass 63: one starter id and one art directory for the whole roster.
+Roster.STARTER = "mica"
+Roster.ART_DIR = "assets/card-art"
+-- Pass 64: one rank letter table for the card face, the tap page and the world find label.
+Roster.rankLetters = { Prism = "S", Radiant = "A", Lustrous = "B", Polished = "C", Rough = "D" }
+function Roster.rankForRarity(rarity)
+	if type(rarity) ~= "string" then
+		return Roster.rankLetters.Rough
+	end
+	return Roster.rankLetters[rarity] or Roster.rankLetters.Rough
+end
+
 Roster.tierRank = { Prism = 5, Radiant = 4, Lustrous = 3, Polished = 2, Rough = 1 }
 
 -- how fast she bonds: a cut, then a fight
@@ -202,6 +214,20 @@ local COLOURS = {
 	{ id = "ede", heritage = "White, pale", hair = Color3.fromRGB(179, 184, 182), cloth = Color3.fromRGB(181, 188, 187), skin = Color3.fromRGB(241, 221, 205), eye = Color3.fromRGB(138, 143, 150), trim = Color3.fromRGB(111, 114, 104) },
 }
 
+-- Pass 63: every girl gets the one canonical local art path from her id.
+function Roster.artPathFor(id)
+	if type(id) ~= "string" then
+		return ""
+	end
+	if id == "" or #id > 32 then
+		return ""
+	end
+	if string.match(id, "^[a-z0-9_]+$") == nil then
+		return ""
+	end
+	return Roster.ART_DIR .. "/" .. id .. ".jpg"
+end
+
 -- the truth table is an array; key it by id once, so every lookup below finds the row
 local BY_ID = {}
 for _, row in ipairs(COLOURS) do
@@ -234,6 +260,8 @@ for i, row in ipairs(ROWS) do
 		slot = row[12],
 		order = i,
 	}
+	g.starter = (g.id == Roster.STARTER)
+	g.artPath = Roster.artPathFor(g.id)
 	g.hair = HAIR[g.hairName] or HAIR.brown
 	g.skin = SKIN[g.skinName] or SKIN.warm
 	g.cloth = CLOTH[g.clothName] or CLOTH.moss
@@ -249,7 +277,7 @@ for i, row in ipairs(ROWS) do
 	g.trimColour = (own and own.trim) or g.familyColour
 	g.heritage = (own and own.heritage) or "Mixed"
 	g.crest = Roster.familyCrest[g.family]
-	g.rank = ({ Prism = "S", Radiant = "A", Lustrous = "B", Polished = "C", Rough = "D" })[g.rarity]
+	g.rank = Roster.rankForRarity(g.rarity)
 	g.level = Roster.tierRank[g.rarity] * 2 - 1
 	g.bondMax = Roster.tierMax[g.rarity] or 100
 	g.cutBond = Roster.tierBond[g.rarity].cut
@@ -278,6 +306,17 @@ function Roster.spot(g)
 	end
 	local i = g.slot or 1
 	return z.base + Vector3.new(((i - 1) % 6) * 5 - 12, 0, (math.floor((i - 1) / 6)) * 5 - 2)
+end
+
+function Roster.hasFindPath(g)
+	if type(g) ~= "table" then
+		return false
+	end
+	local z = Roster.zones[g.zone]
+	if not (z and z.built) then
+		return false
+	end
+	return Roster.spot(g) ~= nil
 end
 
 function Roster.placed()

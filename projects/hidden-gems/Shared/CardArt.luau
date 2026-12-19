@@ -107,6 +107,10 @@ CardArt.PENDING = {
 
 -- true when this girl has a picture to show
 function CardArt.hasPicture(g)
+	-- Pass 63: a missing or invalid art path falls back to the drawn plate before any image is made.
+	if CardArt.artId(g) ~= 0 and CardArt.artAssetPathFor ~= nil and CardArt.artAssetPathFor(g) == "" then
+		return false
+	end
 	return CardArt.artId(g) ~= 0
 end
 
@@ -241,6 +245,28 @@ local RANK = {
 }
 
 CardArt.RANK = RANK
+
+-- Pass 64: one rank source. Roster.rankLetters drives the card letter, so the card, the page and
+-- the world find label can never drift apart. The RANK table keeps colour and shape token.
+function CardArt.rankFor(g)
+	local key = type(g) == "table" and type(g.rarity) == "string" and g.rarity or "Rough"
+	local base = RANK[key] or RANK.Rough
+	local letter = (Roster.rankForRarity and Roster.rankForRarity(key)) or base.rank
+	return { rank = letter, colour = base.colour, token = base.token }
+end
+
+function CardArt.artMode(g)
+	if type(g) == "table" and CardArt.hasPicture(g) then
+		return "picture"
+	end
+	return "drawn"
+end
+CardArt.artMode = CardArt.artMode
+
+for rarity, entry in pairs(RANK) do
+	local letter = (Roster.rankForRarity and Roster.rankForRarity(rarity)) or entry.rank
+	entry.rank = letter
+end
 CardArt.rarityInk = {}
 for key, row in pairs(RANK) do
 	CardArt.rarityInk[key] = row.colour
@@ -994,6 +1020,54 @@ local function artImage(g)
 end
 CardArt.artImage = artImage
 
+-- Pass 63: a picture that fails to load is hidden and leaves the drawn portrait and full title visible.
+local function hideBrokenPicture(picture)
+	if typeof(picture) ~= "Instance" then
+		return false
+	end
+	local ok = pcall(function()
+		picture.Visible = false
+		picture.ImageTransparency = 1
+		picture:SetAttribute("LoadState", "fallback")
+	end)
+	return ok
+end
+CardArt.hideBrokenPicture = hideBrokenPicture
+
+local function watchPicture(picture)
+	if typeof(picture) ~= "Instance" then
+		return false
+	end
+	local okMark = pcall(function()
+		picture:SetAttribute("LoadState", "pending")
+	end)
+	if not okMark then
+		return false
+	end
+	task.spawn(function()
+		local okLoad = pcall(function()
+			local ContentProvider = game:GetService("ContentProvider")
+			ContentProvider:PreloadAsync({ picture })
+		end)
+		if not okLoad then
+			hideBrokenPicture(picture)
+			return
+		end
+		local okProp, loaded = pcall(function()
+			return picture.IsLoaded
+		end)
+		if okProp and loaded == false then
+			hideBrokenPicture(picture)
+			return
+		end
+		pcall(function()
+			picture:SetAttribute("LoadState", "ready")
+		end)
+	end)
+	return true
+end
+CardArt.watchPicture = watchPicture
+
 local function faceImageOk(): boolean
 	local hero = CardArt.HERO
 	local data = CardArt.DATA
@@ -1312,6 +1386,7 @@ function CardArt.draw(parent, g, opts)
 	root:SetAttribute("Rank", rank.rank)
 	root:SetAttribute("Token", rank.token)
 	root:SetAttribute("Word", word)
+	root:SetAttribute("ArtMode", CardArt.artMode(g))
 	if not met then
 		root:SetAttribute("Rank", nil)
 		root:SetAttribute("Token", nil)
@@ -1522,6 +1597,7 @@ function CardArt.draw(parent, g, opts)
 		picture.ScaleType = Enum.ScaleType.Crop
 		picture.ZIndex = 2
 		picture.Parent = root
+		CardArt.watchPicture(picture)
 	end
 	local artInset = frame(art, "Art inset", UDim2.fromOffset(CardArt.ART_INSET.x, CardArt.ART_INSET.y),
 		UDim2.fromOffset(CardArt.ART_INSET.w, CardArt.ART_INSET.h), FRAME_INK)
@@ -2148,6 +2224,9 @@ textBoxRightCapTop.Parent = root
 					picture.Parent = hero
 			if not met then
 				picture:SetAttribute("AssetPath", nil)
+			end
+			if met then
+				CardArt.watchPicture(picture)
 			end
 		end
 	local heroEdge = frame(cover, "Hero edge", UDim2.fromOffset(CardArt.HERO.x, CardArt.HERO.y + CardArt.HERO.h - 1),

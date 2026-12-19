@@ -129,6 +129,9 @@ PickaxeCarry.FEEL_PASS_99 = 99
 -- Pickaxe feel pass 100: tier swap during the third beat aborts clean, drop and pickup inside a swing clears the old carry state at once, and each tier swap refreshes the grip geometry with no lag.
 local FEEL_PASS_100 = 100
 PickaxeCarry.FEEL_PASS_100 = 100
+-- Pickaxe feel pass 101: death clears carry pose, teleport keeps the stow pose and tier key, and a tier swap on a stowed pickaxe stays stowed on the new tier without a pull forward or a swing.
+local FEEL_PASS_101 = 101
+PickaxeCarry.FEEL_PASS_101 = 101
 -- Pickaxe feel pass 93: seat, hoverboard weld, platform stand, climb and swim suspend the carry and restore clean.
 PickaxeCarry.FEEL_PASS_93 = 93
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
@@ -1030,6 +1033,9 @@ local function motionNow(st, step)
 		end
 		local jumpDist = math.sqrt(dx * dx + dy * dy + dz * dz)
 		if isFiniteNumber(jumpDist) and jumpDist > teleportDist then
+			-- Pickaxe feel pass 101: a teleport or zone change while stowed keeps the carry pose at full weight and keeps the tier key.
+			local stowedBefore = st.wasSwinging ~= true and (tonumber(st.weight) or 0) >= 0.99
+			local keptTierKey = st.tierKey
 			st.lastTorsoLook = nil
 			st.turnLead = 0
 			st.runSettle = 0
@@ -1056,6 +1062,11 @@ local function motionNow(st, step)
 			st.pivot = 0
 			st.accel = 0
 			st.lastSpeed = nil
+			if stowedBefore then
+				st.weight = 1
+				st.shoulderWake = 1
+				st.tierKey = keptTierKey
+			end
 			character:SetAttribute("HG_PickSwingReset", os.clock())
 		end
 		if isFiniteNumber(jumpDist) and jumpDist <= teleportDist then
@@ -3273,6 +3284,14 @@ local function writeMidSwingReset(character, wasSwing)
 	end
 end
 
+-- Pickaxe feel pass 101: true while the pickaxe rides in the stowed carry pose and is not swinging.
+local function stowedNow(st)
+	if type(st) ~= "table" then
+		return false
+	end
+	return st.wasSwinging ~= true and (tonumber(st.weight) or 0) >= 0.99
+end
+
 -- Pickaxe feel pass 100: read whether the third beat (right) is active now.
 local function thirdBeatActive(character)
 	if typeof(character) ~= "Instance" then
@@ -3290,6 +3309,8 @@ local function noteTierChange(st, character, tool, tierNow)
 		return false
 	end
 	local thirdBeat = thirdBeatActive(character)
+	-- Pickaxe feel pass 101: a swap while stowed keeps the stow pose at full weight, uses the new tier grip at once and starts no swing or pull forward.
+	local keepStow = stowedNow(st) and not thirdBeat
 	st.tierKey = tierNow
 	character:SetAttribute("HG_PickCarryTier", tierNow)
 	character:SetAttribute("HG_PickSwingReset", os.clock())
@@ -3317,6 +3338,12 @@ local function noteTierChange(st, character, tool, tierNow)
 	resolve(st)
 	if thirdBeat then
 		restore(st)
+	end
+	if keepStow then
+		st.wasSwinging = false
+		st.weight = 1
+		st.shoulderWake = 1
+		st.swapAbort = false
 	end
 	return true
 end
@@ -3842,6 +3869,7 @@ function PickaxeCarry.attach(tool, character)
 	if not rest then
 		return nil
 	end
+	local keepStow = false
 	if state then
 		if state.tool == tool and state.character == character then
 			-- Pickaxe feel pass 97: a double equip of the same tool keeps ride or prompt suspension at once and starts no swing.
@@ -3855,6 +3883,8 @@ function PickaxeCarry.attach(tool, character)
 		return state
 		end
 
+		-- Pickaxe feel pass 101: remember a stowed pickaxe before a cross-tool tier swap so the new tier starts stowed, not in hand.
+		keepStow = stowedNow(state) and state.character == character and not PickaxeCarry.isSwinging(character)
 		-- Pickaxe feel pass 79: a tier swap drops the old tool's stray right grip before detach so the back tool keeps no weld.
 		dropStrayRightGrip(state.arm, state.handle, state.tool)
 		PickaxeCarry.detach(state.tool, state.character)
@@ -3936,6 +3966,12 @@ function PickaxeCarry.attach(tool, character)
 		phone = false,
 		suspended = false,
 	}
+	-- Pickaxe feel pass 101: a cross-tool tier swap on a stowed pickaxe seeds the new state in the stow pose on the new tier with no reset to hand and no swing.
+	if keepStow then
+		st.weight = 1
+		st.shoulderWake = 1
+		st.swapAbort = false
+	end
 	-- Pickaxe feel pass 77: a tool added mid-jump starts in the air pose instead of reading as grounded for one frame.
 	local startAir = 0
 	local startWasAir = false
@@ -3962,7 +3998,31 @@ function PickaxeCarry.attach(tool, character)
 	ensureBound()
 	if hum then
 		local diedConn = hum.Died:Connect(function()
+			-- Pickaxe feel pass 101: death in a swing clears every carry pose and lean field before detach, so respawn starts with no ghost carry.
+			local dying = state
+			if dying and dying.character == character then
+				dying.wasSwinging = false
+				dying.shoulderWake = 0
+				dying.returnHold = 0
+				dying.drop = 0
+				dying.swingLean = 0
+				dying.swingLift = 0
+				dying.weight = 0
+				dying.swapAbort = false
+				dying.poseLift = 0
+				dying.poseBack = 0
+				dying.poseSide = 0
+				dying.poseDip = 0
+				dying.posePull = 0
+				dying.poseHeadLift = 0
+				dying.poseHeadBack = 0
+				dying.poseBend = 0
+			end
 			PickaxeCarry.detach(tool, character)
+			if typeof(character) == "Instance" then
+				character:SetAttribute("HG_PickSwingReset", os.clock())
+			end
+			PickaxeCarry.reset()
 		end)
 		st.diedConn = diedConn
 	end
@@ -4165,6 +4225,7 @@ print("[Carry] feel pass 97 ready: auto equip on join and respawn, phone tool bu
 print("[Carry] feel pass 98 ready: tier swap while held, swing on the swap frame and two quick swings across a swap clear old carry swing look once, report the new tier key at once and keep no old arc or lean")
 print("[Carry] feel pass 99 ready: mid-swing unequip or disable resets carry look once, missing or unknown tier reports wood once without error, and a rejoin load clears leftover lean and carry flags")
 print("[Carry] feel pass 100 ready: tier swap during the third beat aborts clean, drop and pickup in one swing clears old carry state at once, and each tier swap refreshes grip and head geometry with no lag")
+print("[Carry] feel pass 101 ready: death clears carry pose and lean, teleport keeps stow pose and tier key, and a stowed tier swap stays stowed on the new tier with no pull forward or swing")
 
 return PickaxeCarry
 

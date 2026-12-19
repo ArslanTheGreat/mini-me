@@ -1,0 +1,86 @@
+Card Audit Pass 65 real proof - TEST ONLY, 0 Studio Play frames
+base HEAD: 28086325e
+non-mine find spots: 29 (ground 23, tree 6)
+geometry violations: 0
+spot orla tree (4124.0, 23.0, 786.0) on_floor=True clear=True
+spot brannoc tree (4132.5, 23.0, 786.0) on_floor=True clear=True
+spot wrenna street (3868.0, 0.0, 900.0) on_floor=True clear=True
+spot cass street (3873.0, 0.0, 900.0) on_floor=True clear=True
+spot nell street (3878.0, 0.0, 900.0) on_floor=True clear=True
+spot ode tree (4140.5, 23.0, 786.0) on_floor=True clear=True
+spot mira street (3883.0, 0.0, 900.0) on_floor=True clear=True
+spot pippa cutting (4136.0, 0.0, 758.0) on_floor=True clear=True
+spot bess plaza (4044.0, 0.0, 798.0) on_floor=True clear=True
+spot ivo plaza (4049.0, 0.0, 798.0) on_floor=True clear=True
+spot lune plaza (4054.0, 0.0, 798.0) on_floor=True clear=True
+spot sera tree (4160.0, 33.8, 786.0) on_floor=True clear=True
+spot greta plaza (4059.0, 0.0, 798.0) on_floor=True clear=True
+spot pip street (3888.0, 0.0, 900.0) on_floor=True clear=True
+spot anwe plaza (4064.0, 0.0, 798.0) on_floor=True clear=True
+spot dora tree (4160.0, 33.6, 779.0) on_floor=True clear=True
+spot tove cutting (4141.0, 0.0, 758.0) on_floor=True clear=True
+spot mica cutting (4146.0, 0.0, 758.0) on_floor=True clear=True
+spot tavi cutting (4151.0, 0.0, 758.0) on_floor=True clear=True
+spot hild street (3893.0, 0.0, 900.0) on_floor=True clear=True
+spot mara street (3868.0, 0.0, 905.0) on_floor=True clear=True
+spot kit street (3873.0, 0.0, 905.0) on_floor=True clear=True
+spot sook street (3878.0, 0.0, 905.0) on_floor=True clear=True
+spot coby plaza (4069.0, 0.0, 798.0) on_floor=True clear=True
+spot peg plaza (4044.0, 0.0, 803.0) on_floor=True clear=True
+spot letty street (3883.0, 0.0, 905.0) on_floor=True clear=True
+spot ria street (3888.0, 0.0, 905.0) on_floor=True clear=True
+spot june cutting (4156.0, 0.0, 758.0) on_floor=True clear=True
+spot ede tree (4160.0, 40.4, 762.0) on_floor=True clear=True
+pairs under 14: 59; minimum 5.00 studs anwe (4064.0, 0.0, 798.0) coby / (4069.0, 0.0, 798.0)
+pair `anwe` plaza (4064.0, 0.0, 798.0) and `coby` plaza (4069.0, 0.0, 798.0) are 5.00 studs apart
+pair `bess` plaza (4044.0, 0.0, 798.0) and `ivo` plaza (4049.0, 0.0, 798.0) are 5.00 studs apart
+pair `bess` plaza (4044.0, 0.0, 798.0) and `peg` plaza (4044.0, 0.0, 803.0) are 5.00 studs apart
+pair `cass` street (3873.0, 0.0, 900.0) and `kit` street (3873.0, 0.0, 905.0) are 5.00 studs apart
+pair `cass` street (3873.0, 0.0, 900.0) and `nell` street (3878.0, 0.0, 900.0) are 5.00 studs apart
+label sable | Sable Vane | rank S | card rank S | page rank S
+label orla | Orla Quill | rank S | card rank S | page rank S
+label ines | Ines Marrow | rank A | card rank A | page rank A
+label brannoc | Brannoc Wisp | rank A | card rank A | page rank A
+label ysolde | Ysolde Fen | rank A | card rank A | page rank A
+label corin | Corin Slate | rank A | card rank A | page rank A
+label wrenna | Wrenna Pike | rank B | card rank B | page rank B
+label cass | Cass Loom | rank B | card rank B | page rank B
+label nell | Nell Farrow | rank B | card rank B | page rank B
+label ode | Ode Ashby | rank B | card rank B | page rank B
+label tamsin | Tamsin Vell | rank B | card rank B | page rank B
+label rook | Rook Halloway | rank B | card rank B | page rank B
+label mira | Mira Sedge | rank B | card rank B | page rank B
+label pippa | Pippa Posy | rank C | card rank C | page rank C
+label bess | Bess Crag | rank C | card rank C | page rank C
+label ivo | Ivo Penn | rank C | card rank C | page rank C
+label lune | Lune Mock | rank C | card rank C | page rank C
+label sera | Sera Thistle | rank C | card rank C | page rank C
+label odile | Odile Nett | rank C | card rank C | page rank C
+label fen | Fen Marlowe | rank C | card rank C | page rank C
+label greta | Greta Sorrel | rank C | card rank C | page rank C
+label pip | Pip Wexley | rank C | card rank C | page rank C
+label anwe | Anwe Hatch | rank C | card rank C | page rank C
+label dora | Dora Penry | rank C | card rank C | page rank C
+label tove | Tove Sandry | rank C | card rank C | page rank C
+label mica | Mica Vale | rank D | card rank D | page rank D
+label tavi | Tavi Flint | rank D | card rank D | page rank D
+label hild | Hild Fenwick | rank D | card rank D | page rank D
+label mara | Mara Copp | rank D | card rank D | page rank D
+label nan | Nan Sill | rank D | card rank D | page rank D
+label tobit | Tobit Rye | rank D | card rank D | page rank D
+label elska | Elska Dimm | rank D | card rank D | page rank D
+label wren | Wren Stub | rank D | card rank D | page rank D
+label kit | Kit Tolley | rank D | card rank D | page rank D
+label sook | Sook Fern | rank D | card rank D | page rank D
+label bree | Bree Odam | rank D | card rank D | page rank D
+label coby | Coby Hobb | rank D | card rank D | page rank D
+label lyn | Lyn Sallow | rank D | card rank D | page rank D
+label peg | Peg Doss | rank D | card rank D | page rank D
+label letty | Letty Brim | rank D | card rank D | page rank D
+label ria | Ria Tull | rank D | card rank D | page rank D
+label june | June Moss | rank D | card rank D | page rank D
+label ede | Ede Prowse | rank D | card rank D | page rank D
+close-pair simulation pos (4065.0, 0.0, 798.0) nearest prompt anwe; met before take 1
+after hand take nearest prompt coby; only one prompt active
+rejoin at anwe pos (4064.0, 0.0, 798.0) prompt anwe; met count 1 (no auto-collect); label ready anwe  -  A
+REAL PROOF OK

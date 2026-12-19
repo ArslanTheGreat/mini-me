@@ -123,6 +123,8 @@ local FEEL_PASS_98 = 98
 local FEEL_PASS_99 = 99
 -- Pickaxe feel pass 100: third-beat tier swap clears old arc and sound at once, and every head point syncs to the tier in hand with no lag.
 local FEEL_PASS_100 = 100
+-- Pickaxe feel pass 101: death stops every pooled sound and bumps the sound epoch so no old sound, arc or delayed callback fires after respawn, and the next swing binds and uses the held tier.
+local FEEL_PASS_101 = 101
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -5413,6 +5415,11 @@ local function watchCharacter(character)
 	if humanoid then
 		keep(humanoid.Died:Connect(function()
 			releaseTool()
+			-- Pickaxe feel pass 101: death stops the pooled sounds and bumps the sound epoch at once so delayed layer, tail and break callbacks from before death never fire after respawn.
+			stopHitSounds()
+			state.tierEpoch = (state.tierEpoch or 0) + 1
+			state.impactTier = nil
+			state.lastArcWall = nil
 			state.character = nil
 			disconnectAll()
 			clearLook()
@@ -5730,7 +5737,12 @@ if player.Character then
 	watchCharacter(player.Character)
 end
 player.CharacterAdded:Connect(function(character)
+	-- Pickaxe feel pass 101: respawn starts with every old sound and delayed callback dead, then binds the held tier fresh for the next swing.
+	stopHitSounds()
 	releaseTool()
+	state.tierEpoch = (state.tierEpoch or 0) + 1
+	state.impactTier = nil
+	state.lastArcWall = nil
 	clearLook()
 	disconnectAll()
 	task.wait(0.6)
@@ -5800,6 +5812,7 @@ print("[Juice] feel pass 97 ready: auto equip on join and respawn, phone tool bu
 print("[Juice] feel pass 98 ready: higher and lower tier swaps while held, a swing on the swap frame and two quick swings across a swap clear old arcs and delayed old-tier sounds; hit beat, break sound and arc use the tier actually equipped; bare hand and suspended clicks stay silent; no attribute is written")
 print("[Juice] feel pass 99 ready: put away mid-swing silences juice, missing or unknown tier falls back to wood without error, and a join or rejoin load clears leftover arc, lean and delayed sound")
 print("[Juice] feel pass 100 ready: third-beat tier swap clears old arc and sound at once, and every head point syncs to the held tier with no lag")
+print("[Juice] feel pass 101 ready: death stops every pooled sound and bumps the sound epoch so no old sound, arc or delayed callback fires after respawn, and the next swing uses the held tier")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))
