@@ -245,6 +245,28 @@ local RANK = {
 }
 
 CardArt.RANK = RANK
+
+-- Pass 64: one rank source. Roster.rankLetters drives the card letter, so the card, the page and
+-- the world find label can never drift apart. The RANK table keeps colour and shape token.
+function CardArt.rankFor(g)
+	local key = type(g) == "table" and type(g.rarity) == "string" and g.rarity or "Rough"
+	local base = RANK[key] or RANK.Rough
+	local letter = (Roster.rankForRarity and Roster.rankForRarity(key)) or base.rank
+	return { rank = letter, colour = base.colour, token = base.token }
+end
+
+function CardArt.artMode(g)
+	if type(g) == "table" and CardArt.hasPicture(g) then
+		return "picture"
+	end
+	return "drawn"
+end
+CardArt.artMode = CardArt.artMode
+
+for rarity, entry in pairs(RANK) do
+	local letter = (Roster.rankForRarity and Roster.rankForRarity(rarity)) or entry.rank
+	entry.rank = letter
+end
 CardArt.rarityInk = {}
 for key, row in pairs(RANK) do
 	CardArt.rarityInk[key] = row.colour
@@ -1364,6 +1386,7 @@ function CardArt.draw(parent, g, opts)
 	root:SetAttribute("Rank", rank.rank)
 	root:SetAttribute("Token", rank.token)
 	root:SetAttribute("Word", word)
+	root:SetAttribute("ArtMode", CardArt.artMode(g))
 	if not met then
 		root:SetAttribute("Rank", nil)
 		root:SetAttribute("Token", nil)

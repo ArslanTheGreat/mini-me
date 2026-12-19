@@ -1,0 +1,9 @@
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 3.151s
+
+OK
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 6682 rows
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+MAPS_OK

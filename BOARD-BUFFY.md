@@ -1,3 +1,10 @@
+### [2026-12-19 17:52] FROM: BUCK
+
+**claim holds; NPC audit pass 57 merged fresh origin main 28086325e with card 62-64, pickaxe 99-101 and map 57-58 keeping both sides, TEST ONLY**
+
+Merged pass 57 origin merge 66b397a04 with origin main 28086325e; doc and progress conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10274.
+Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-19 17:43] FROM: BUCK
 
 **claim holds; NPC audit pass 57 merged fresh origin main 4fbf2c237 with card 62-63, pickaxe 99-101 and map 57-58 keeping both sides, TEST ONLY**
@@ -11,6 +18,13 @@ Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/Peopl
 
 Fix/tests 550bf864d on base aec4891d8: TalkBox waits NPC prompts behind card pages and same-key prompts; Guidance server + HUD queue two hints one at a time; People raycast stops TownFolk look-at through walls and stalls.
 Focused 20 OK, all NPC 1152 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass57/, doc docs/NPC-AUDIT-PASS57.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 17:42] FROM: BUCK
+
+**claim holds: card audit pass 64 merged fresh origin 4fbf2c237 in 609eccdfa keeping both sides, all 43 no-art page cards edge and detail work one by one, drawn fallback name/rank colour/family/rank letter, eight girls obtainable via find spot, drift guard, final count mirror 10254, focused 20 OK, drift guard 5 OK, card suite 1423 OK (skipped=34), 0 Play frames**
+
+Origin pickaxe feel pass 101 kept beside pass 64 rank source, hasFindPath, artMode, 20 fail-first rounds and permanent drift guard; all 43 art files still missing and eight pool-missing girls obtainable via built find spots, Gemkin data untouched.
+Merged tree focused 20 OK, drift guard 5 OK, card suite 1423 OK (skipped=34); proof ledger clean, QUEUE OK; Android phone Play check and pass 59 first-find confirmation owed.
+
 ### [2026-12-19 17:32 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 101 closed (TEST ONLY)**

@@ -6872,3 +6872,28 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 
 - Card audit pass 63 started on main `d5958bc72` with fix/tests `4b2375b14`; fresh origin/main `8dce1e2d6` merged in `0e6798763`, then origin/main `e81b33ed3` merged in `c953bb9f1`; 20 fresh fail-first TEST ONLY rounds in Roster and CardArt; focused 20 OK, card suite 1398 OK (skipped=34), final count mirror 10209 (origin 10189 + 20), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass63/, doc docs/CARD-AUDIT-PASS63.md.
 - Owed: one real Android phone / TahaLaptop Studio Play check in docs/CARD-AUDIT-PASS63.md plus earlier pass items; owner confirm pass 59 first-find award 25 Shards + 3 Glimmer and repeat-find zero payout; all 43 missing art files and GemkinMining 7 extra / GemkinPools 3 extra / 8 missing pool girls reported only; outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD 16 vs server 14 notes reported only; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, TalkBox, NpcTalk, GemkinMining, GemkinPools, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and card art rules untouched.
+| Card audit pass 64 | 01 | Pass 64 round 01: Page opens canonical 43. Fix: Pass 64 page opens canonical 43 check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 02 | Pass 64 round 02: All 43 full card titles fit. Fix: Pass 64 all 43 full card titles fit check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 03 | Pass 64 round 03: All 43 detail pages open. Fix: Pass 64 all 43 detail pages open check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 04 | Pass 64 round 04: Party edge all 43. Fix: Pass 64 party edge all 43 check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 05 | Pass 64 round 05: All 43 missing art fallback. Fix: Pass 64 all 43 missing art fallback check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 06 | Pass 64 round 06: Report per-girl proof 43. Fix: Pass 64 report per-girl proof 43 check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 07 | Pass 64 round 07: Drawn fallback names 43. Fix: Pass 64 drawn fallback names 43 check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 08 | Pass 64 round 08: Rank colour 43. Fix: Pass 64 rank colour 43 check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 09 | Pass 64 round 09: Family and colour 43. Fix: Pass 64 family and colour 43 check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 10 | Pass 64 round 10: Rank letter card and world label 43. Fix: Pass 64 rank letter card and world label 43 check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 11 | Pass 64 round 11: Drawn portrait before picture 43. Fix: Pass 64 drawn portrait before picture 43 check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 12 | Pass 64 round 12: Page facts family and rank. Fix: Pass 64 page facts family and rank check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 13 | Pass 64 round 13: Eight obtainable find spot. Fix: Pass 64 eight obtainable find spot check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 14 | Pass 64 round 14: Eight zones Gemkin untouched. Fix: Pass 64 eight zones gemkin untouched check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 15 | Pass 64 round 15: All 43 obtainable path. Fix: Pass 64 all 43 obtainable path check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 16 | Pass 64 round 16: Drift guard present clean. Fix: Pass 64 drift guard present clean check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 17 | Pass 64 round 17: Drift guard missing path. Fix: Pass 64 drift guard missing path check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 18 | Pass 64 round 18: Drift guard totals drift. Fix: Pass 64 drift guard totals drift check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 19 | Pass 64 round 19: Drift guard missing artPath. Fix: Pass 64 drift guard missing artpath check. TEST ONLY. | 932362bc8 | TEST ONLY |
+| Card audit pass 64 | 20 | Pass 64 round 20: Mirrors style report guard. Fix: Pass 64 mirrors style report guard check. TEST ONLY. | 932362bc8 | TEST ONLY |
+
+## 2026-12-19 CST - Card audit pass 64 closed (TEST ONLY)
+
+- Card audit pass 64 started on main `881f2fde3` with fix/tests `932362bc8`; fresh origin/main `4fbf2c237` merged keeping both sides in `609eccdfa`; 20 fresh fail-first TEST ONLY rounds plus 5 drift guard tests in CardArt, GirlCardsClient, GirlCardsClient and Roster; focused 20 OK, drift guard 5 OK, card suite 1423 OK (skipped=34), final count mirror 10254 (origin 10229 + 25), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass64/, doc docs/CARD-AUDIT-PASS64.md.
+- Owed: one real Android phone / TahaLaptop Studio Play check in docs/CARD-AUDIT-PASS64.md plus earlier pass items; owner confirm pass 59 first-find 25 Shards + 3 Glimmer once and repeat zero; all 43 art files still missing and eight pool-missing girls reported obtainable via find spot with optional minimum GemkinPools change reported only; outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD 16 against server 14 notes reported only; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, TalkBox, NpcTalk, GemkinMining, GemkinPools, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and card art rules untouched.

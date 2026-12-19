@@ -1,0 +1,222 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_page_open_canonical_43 (scripts.test.test_card_pass64_round01.T.test_page_open_canonical_43)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round01.py", line 13, in test_page_open_canonical_43
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_all_43_full_card_title (scripts.test.test_card_pass64_round02.T.test_all_43_full_card_title)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round02.py", line 13, in test_all_43_full_card_title
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_all_43_detail_open (scripts.test.test_card_pass64_round03.T.test_all_43_detail_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round03.py", line 13, in test_all_43_detail_open
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_all_43_party_edge (scripts.test.test_card_pass64_round04.T.test_all_43_party_edge)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round04.py", line 13, in test_all_43_party_edge
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_all_43_art_missing_fallback (scripts.test.test_card_pass64_round05.T.test_all_43_art_missing_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round05.py", line 12, in test_all_43_art_missing_fallback
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_report_one_by_one_43 (scripts.test.test_card_pass64_round06.T.test_report_one_by_one_43)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round06.py", line 12, in test_report_one_by_one_43
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_drawn_fallback_names_43 (scripts.test.test_card_pass64_round07.T.test_drawn_fallback_names_43)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round07.py", line 13, in test_drawn_fallback_names_43
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_drawn_fallback_rank_colour (scripts.test.test_card_pass64_round08.T.test_drawn_fallback_rank_colour)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round08.py", line 13, in test_drawn_fallback_rank_colour
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_drawn_fallback_family_43 (scripts.test.test_card_pass64_round09.T.test_drawn_fallback_family_43)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round09.py", line 13, in test_drawn_fallback_family_43
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_rank_letter_card_and_world_label (scripts.test.test_card_pass64_round10.T.test_rank_letter_card_and_world_label)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round10.py", line 14, in test_rank_letter_card_and_world_label
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_drawn_portrait_before_picture_all_43 (scripts.test.test_card_pass64_round11.T.test_drawn_portrait_before_picture_all_43)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round11.py", line 13, in test_drawn_portrait_before_picture_all_43
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_page_fallback_family_rank (scripts.test.test_card_pass64_round12.T.test_page_fallback_family_rank)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round12.py", line 13, in test_page_fallback_family_rank
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_eight_obtainable_find_spot (scripts.test.test_card_pass64_round13.T.test_eight_obtainable_find_spot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round13.py", line 12, in test_eight_obtainable_find_spot
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_eight_zones_and_gemkin_untouched (scripts.test.test_card_pass64_round14.T.test_eight_zones_and_gemkin_untouched)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round14.py", line 12, in test_eight_zones_and_gemkin_untouched
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_all_43_obtainable_path (scripts.test.test_card_pass64_round15.T.test_all_43_obtainable_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round15.py", line 12, in test_all_43_obtainable_path
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_drift_guard_present (scripts.test.test_card_pass64_round16.T.test_drift_guard_present)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round16.py", line 12, in test_drift_guard_present
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_drift_guard_flags_no_obtainable_path (scripts.test.test_card_pass64_round17.T.test_drift_guard_flags_no_obtainable_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round17.py", line 12, in test_drift_guard_flags_no_obtainable_path
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_drift_guard_flags_totals_drift (scripts.test.test_card_pass64_round18.T.test_drift_guard_flags_totals_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round18.py", line 12, in test_drift_guard_flags_totals_drift
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_drift_guard_flags_missing_art_path (scripts.test.test_card_pass64_round19.T.test_drift_guard_flags_missing_art_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round19.py", line 12, in test_drift_guard_flags_missing_art_path
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+======================================================================
+FAIL: test_mirrors_style_report (scripts.test.test_card_pass64_round20.T.test_mirrors_style_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass64_round20.py", line 13, in test_mirrors_style_report
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass64_pin.py", line 27, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS64.md must exist with the pass 64 report
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.006s
+
+FAILED (failures=20)
