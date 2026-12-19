@@ -30,3 +30,8 @@ Focus: target 1 mouse hold and drag, target 2 two pickaxes in the Backpack swapp
 ## Fresh origin merge
 
 - Origin/main `28086325e` (card audit pass 64) merged into pass 102 keeping both sides at `ad1f7aa87`; merged test count `10274` (origin card pass 64 adds 25 tests; pass 102 adds 20). Merged tree: pass 102 `Ran 20 tests in 0.045s OK`; focused pickaxe `Ran 2361 tests in 2.833s FAILED (failures=195, errors=56, skipped=227)` same baseline; pass 95-98 `Ran 80 tests in 0.243s FAILED (failures=20)` same outside-lane failures; ledger clean (`TEST ONLY: 6702 rows`); `QUEUE OK`.
+
+
+## Final fresh origin merge before push
+
+- Origin/main moved again to `465331df4` (card audit pass 65 and map audit pass 59) and merged keeping both sides at `a2566e284`; final merged test count `10314`. Merged tree: pass 102 `Ran 20 tests in 0.082s OK`; focused pickaxe `Ran 2361 tests in 3.772s FAILED (failures=195, errors=56, skipped=227)` same baseline; pass 95-98 `Ran 80 tests in 0.243s FAILED (failures=20)` same outside-lane failures; ledger clean (`TEST ONLY: 6742 rows`); `QUEUE OK`.
