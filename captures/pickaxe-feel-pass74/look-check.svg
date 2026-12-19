@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="260" viewBox="0 0 980 260" font-family="system-ui,sans-serif">
+<rect width="980" height="260" fill="#151a22"/>
+<text x="20" y="34" fill="#f2f5f8" font-size="20" font-weight="700">Pickaxe feel pass 74 look check</text>
+<text x="20" y="58" fill="#9aa4b2" font-size="13">Source mockups from pass 74 code, not live Studio Play. TEST ONLY.</text>
+<g font-size="13" fill="#dbe3ec">
+<text x="20" y="96">idle rest head axis = (0.10, 0.96, 0.25), hit pose head axis = (0, 0.966, 0.259), dot &gt; 0.995</text>
+<text x="20" y="122">head end (1.77, 3.15, 0.13): clear of cheek, shoulder and torso</text>
+<text x="20" y="148">carry basis in torso space; shoulder write keeps handle world pose; stray RightGrip cleared</text>
+<text x="20" y="174">pass 73 kept: gait caps, vertical white slash, stronger impact</text>
+<text x="20" y="220" fill="#ffd27a">LIVE CHECK OWED: TahaLaptop Play, idle 3 angles before and after hit frames</text>
+</g>
+</svg>

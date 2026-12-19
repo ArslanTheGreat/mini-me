@@ -815,6 +815,74 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 74 idle rest matches the head-up hit pose (18 Dec 2026)
+
+Pass 74 responds to the guardian's real Play finding in BETA Studio: standing idle, the pickaxe hung
+head-down at rest, while the seam-hit frames showed the head up over the shoulder as Master wants.
+The pass makes the live idle rest use the same head-up shoulder read as the hit frames and keeps
+pass 73's gait bounds, vertical white slash and stronger impact. Work is only in `PickaxeCarry.luau`
+and its tests, in byte-identical BETA and map copies. R6 only, joint `C0` only, no
+`Right Shoulder.Transform`, no R15, no Trail/Aura/Attachment/new parts, no movement, mine, model,
+Tools or protected `Pickaxe.luau` edits. TEST ONLY, 0 Studio Play frames here, no save, no publish.
+
+### Base check first
+
+- `scripts/test/test_pickaxe_feel_pass74_base.py` (lifted from pass 73 base) runs first and passes:
+  `Ran 3 tests OK`. v794 baseline hashes unchanged and PickaxeCarry absent in v794; pre-feel
+  movement hashes from `2e66876ad`; protected `Pickaxe.luau` `153f021c...`; arm-follow fix; hold
+  constants; clip locks; byte-identical copies.
+- Focused movement with the base: `test_move_pose`, `test_move_stride`, `test_move_pose_runner`,
+  `test_locomotion_owner` + base -> `Ran 65 tests OK`.
+
+### 1. Likely cause of the idle head-down hang
+
+- The swing's seam-hit/windup frames show the head up because `PickaxeSwing` drives the R6 Right
+  Shoulder C0 (pitch +60 at chamber) over the rest grip C0, which rotates the handle head axis to
+  `(0, 0.966, 0.259)` in torso space (up and slightly back over the shoulder).
+- The idle carry built its handle axis from a raw world-space sling vector in `carryBasis` and
+  wrote the shoulder C0 in the same frame after reading the stale `Right Arm.CFrame`; that let the
+  shoulder write and any late engine `RightGrip` weld hold a different C0 at rest than the carry
+  target, so idle did not match the head-up hit read.
+
+### 2. Idle rest fix (PickaxeCarry.luau)
+
+- New constants: `FEEL_PASS_74 = 74`, `REST_HIT_PITCH_DEG = 60`, `REST_HIT_ROLL_DEG = 0`,
+  `REST_HEAD_UP = Vector3.new(0.10, 0.96, 0.25).Unit`, `REST_WORLD_UP_MIN = 0.45`.
+- `carryBasis` now builds the idle handle in torso space: the rest grip and head direction are
+  rotated by `torsoCFrame.Rotation`, the head follows `REST_HEAD_UP` (dot > 0.995 with the hit-pose
+  head axis), and if torso tilt drops world Y below `0.45` it falls back to the hit-derived head
+  axis `CFrame.Angles(rad(60), 0, 0) * (0, cos45, -sin45)`. Pass 72/73 rest tilt 6, yaw -4, roll -8
+  and +4 outward roll stay on top. Head end sits about `(1.77, 3.15, 0.13)`: right of the head
+  block, above the shoulder and behind it, clear of cheek and torso.
+- `step` keeps the handle world pose fixed when the carry shoulder C0 is written in the same frame:
+  after the shoulder write it computes `predictedArm = torso.CFrame * shoulder.C0 * shoulder.C1:Inverse()`
+  and left-multiplies `joint.C0` by `predictedArm:Inverse() * st.arm.CFrame` when not swinging.
+- `dropStrayRightGrip` destroys any late `RightGrip` Weld/Motor6D under Right Arm, Handle or tool
+  during idle/non-swing frames so a default hand weld cannot hold the old C0 over the carry pose.
+- `HG_PickCarryIdleRest` and `HG_PickCarryHeadUp` (1 at idle rest) are published each frame; new
+  print: `[Carry] feel pass 74 ready: idle rest matches the head-up hit pose in torso space, stray RightGrip cleared, shoulder and arm C0 stay locked on C0`.
+- Pass 73 kept: `REST_OUT_DEG 4`, `REST_CLEAR_SIDE 0.04`, `REST_CLEAR_LIFT 0.03`,
+  `CARRY_BODY_SIDE_MIN -0.06`, `CARRY_GAIT_SIDE_CAP 0.10`, `CARRY_CAMERA_BACK_MAX 0.08`,
+  `CARRY_HEAD_CAP 0.08`; `PickaxeJuice.luau` and `PickaxeJuiceClient.luau` are byte-unchanged
+  (slash 0.10/0.06/0.22, impact 0.08/0.18/0.15/0.015).
+
+### Captures, checks and flags (`captures/pickaxe-feel-pass74/`)
+
+- 16 fresh frames, each with `frame.svg` and `note.md`: 4 summary frames (idle 3 angles, idle vs
+  hit pose, vertical slash 3 angles, stronger impact) and 12 round frames; `NOTES.md`,
+  `LOOK-CHECK.md` and `look-check.svg` added. Frames are source SVG mockups, not live Studio Play;
+  live look is owed on TahaLaptop. Pointer doc: `docs/PICKAXE-FEEL-CAPTURES.md`.
+- Failing-first 12 round tests `FAILED (failures=12)` before patch; after patch 12 round OK, base +
+  12 = `15 OK`; focused pickaxe `Ran 1806 tests OK (skipped=211)`; movement with base `Ran 65 tests
+  OK`; BETA/map copies byte-identical; count mirror 8573 (`test_count_mirror` 2 OK);
+  `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`; heading tests OK.
+- Still weird: source mockups only, 0 live Play frames here; live Play look on TahaLaptop and
+  guardian push into BETA Studio Edit (byte-verify, no save, no publish) are owed; shared CC0 tier
+  silhouette, flat Slate on obsidian/uranium and thin 0.285 stud CC0 edge remain content flags
+  outside effect scripts. Luau analyzer binary is not on this VM. Main BETA map mine, seams, mine
+  lighting, mine mouth and seam colours not touched. `SAVE-LOCK.md`, Boofy's 13 read-only files,
+  protected `Pickaxe.luau`, movement and Tools/model untouched.
+
 ## Pass 73 feel and look pass (18 Dec 2026)
 
 Pass 73 continues the Master direction polish on main after pass 72 (`fa22cd3de`, merged with
