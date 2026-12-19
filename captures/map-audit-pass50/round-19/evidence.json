@@ -1,0 +1,15 @@
+{
+  "pass": 50,
+  "round": 19,
+  "map_file": "projects/hidden-gems-beta/src/server/GreatTreeRoute.luau",
+  "map_copy": "projects/hidden-gems/Server/GreatTreeRoute.luau",
+  "function": "build() Climb mark",
+  "fault": "The climb mark label filled the whole billboard and could clip the last word at the edge.",
+  "fix": "Inset the climb label to 0.92 x 0.8 at 0.04, 0.1.",
+  "test": "scripts/test/test_map_pass50_round19.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae71b29",
+  "studio_play_frames": 0,
+  "test_only": true
+}

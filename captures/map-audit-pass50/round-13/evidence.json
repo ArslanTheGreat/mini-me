@@ -1,0 +1,15 @@
+{
+  "pass": 50,
+  "round": 13,
+  "map_file": "projects/hidden-gems-beta/src/server/Clutter.luau",
+  "map_copy": "projects/hidden-gems/Server/Clutter.luau",
+  "function": "carvedSign()",
+  "fault": "The carved sign mark back sat 0.005 inside the board face and could z-fight.",
+  "fix": "Place the mark at 0.095 on boardCF so its back is flush with the board front.",
+  "test": "scripts/test/test_map_pass50_round13.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae71b29",
+  "studio_play_frames": 0,
+  "test_only": true
+}

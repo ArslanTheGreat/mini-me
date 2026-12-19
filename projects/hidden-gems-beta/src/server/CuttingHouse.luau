@@ -265,10 +265,17 @@ function CuttingHouse.build(solidGroundY)
 	for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
 		local gui = Instance.new("SurfaceGui")
 		gui.Face = face
-		gui.CanvasSize = Vector2.new(360, 140)
+		-- Pass 50: equal pixels per stud keeps the text aspect right on a thin or resized board; unlit so
+		-- it stays readable at night.
+		gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		gui.PixelsPerStud = 100
+		gui.LightInfluence = 0
 		gui.Parent = board
 		local text = Instance.new("TextLabel")
-		text.Size = UDim2.fromScale(1, 1)
+		-- Pass 50: inset the label so TextScaled never clips the first or last letter on the board edge.
+		text.Size = UDim2.fromScale(0.92, 0.78)
+		text.Position = UDim2.fromScale(0.04, 0.11)
+		text.TextWrapped = false
 		text.BackgroundTransparency = 1
 		text.Font = Enum.Font.GothamBlack
 		text.TextScaled = true

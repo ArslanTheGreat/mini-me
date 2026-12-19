@@ -131,7 +131,7 @@ PlayersMock.list = { p }
 Guidance.start()
 runTick()
 want(p:GetAttribute("Q_Step") == 7, "accepted dark visit advances to step 7, got " .. tostring(p:GetAttribute("Q_Step")))
-want(p:GetAttribute("Q_Title") == "PULL YOUR FIRST GIRL", "next step is the Deep Well girl")
+want(p:GetAttribute("Q_Title") == "SUMMON YOUR FIRST GIRL", "next step is the Deep Well girl")
 want(PROFILES[502].guide.dark == 1, "saved dark count becomes 1, got " .. tostring(PROFILES[502].guide.dark))
 want(PROFILES[502].guide.awarded[6] == true, "dark_tier is marked paid")
 print("PASS5 R18 ACCEPTED OK")

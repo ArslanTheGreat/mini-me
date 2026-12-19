@@ -21,13 +21,14 @@ NpcTalk.MAX_LINES = 3
 NpcTalk.MAX_TOTAL = 24
 NpcTalk.MAX_LINE = 46
 NpcTalk.SECOND_PRESS = 12
+NpcTalk.DOUBLE_EVENT = 0.35
 NpcTalk.HOLD_SECONDS = 25
 NpcTalk.PROMPT = "Villager"
 NpcTalk.dressed = 0
 
 NpcTalk.LINES = {
 -- Pass 20 round 12: every fallback role has a full three-line exchange, each line at most 46 letters.
-	smith = { "Iron wants a slow hand.", "Swing fast and you lose the edge.", "Bring me a core and I will show you." },
+	smith = { "Iron wants a slow hand.", "Rush and you lose the edge.", "Bring me a core and I will show you." },
 	shopkeeper = { "Good gear costs good Shards.", "Bring Glimmer and we will talk.", "Shards first. Then the good gear." },
 	queue = { "We wait our turn.", "The board calls us when it is ready.", "No one jumps the line in Wellmouth." },
 	well_keeper = { "The well is deep.", "The water is cold. Do not lean too far.", "Shards open the well. Lumen is its gift." },
@@ -210,14 +211,18 @@ function NpcTalk.linesFor(name: string, model: any?): { string }
 		end
 	end
 	local out = {}
+	local seen = {}
 	for index = 1, math.min(#chosen, NpcTalk.MAX_TOTAL) do
 		-- Pass 30 round 10: guard the line clip call inside pcall.
 		local okLine, line = pcall(clipLine, chosen[index])
 		if okLine and line ~= "" then
-			-- Pass 39 round 07: guard the default line insert inside pcall.
-			pcall(function()
-				table.insert(out, line)
-			end)
+			if not seen[line] then
+				seen[line] = true
+				-- Pass 39 round 07: guard the default line insert inside pcall.
+				pcall(function()
+					table.insert(out, line)
+				end)
+			end
 		end
 	end
 	if #out == 0 then
@@ -669,6 +674,10 @@ local function clickSpeak(player, model)
 		previousAt = nil
 	end
 	local recent = type(previousAt) == "number" and previousAt == previousAt and math.abs(previousAt) ~= math.huge
+	-- Pass 50: one touch tap can fire prompt and click together; ignore the duplicate.
+	if previous and previous.who == model and recent and now - previousAt < NpcTalk.DOUBLE_EVENT then
+		return
+	end
 	if previous and previous.who == model and recent and now - previousAt < NpcTalk.SECOND_PRESS then
 		-- Pass 36 round 10: guard the second press last clear inside pcall.
 		pcall(function()
@@ -903,13 +912,23 @@ local function resetPlayerTalk(player)
 	pcall(function()
 		last[player] = nil
 	end)
+	-- Pass 50: death or respawn closes the client box so TalkPage and TalkPages clear at once.
+	local remote = activeRemote
+	if remote then
+		pcall(function()
+			if remote:IsA("RemoteEvent") then
+				remote:FireClient(player, "", {})
+			end
+		end)
+	end
 end
 
 local function closeLostSpeakers()
 	local vanished = {}
 	for player, previous in pairs(last) do
 		local okAlive, alive = pcall(function()
-			return previous and previous.who and previous.who.Parent ~= nil
+			-- Pass 50: a speaker moved out of workspace is gone even when its Parent is set.
+			return previous ~= nil and previous.who ~= nil and previous.who.Parent ~= nil and previous.who:IsDescendantOf(workspace) == true
 		end)
 		if not okAlive or not alive then
 			if previous ~= nil and previous.who ~= nil then
@@ -962,7 +981,7 @@ function NpcTalk.start()
 	end
 	NpcTalk.MAX_LINES = math.floor(NpcTalk.MAX_LINES)
 	-- Pass 49: keep the full conversation for paging; three lines is only the first page.
-	if type(NpcTalk.MAX_TOTAL) ~= "number" or NpcTalk.MAX_TOTAL ~= NpcTalk.MAX_TOTAL or math.abs(NpcTalk.MAX_TOTAL) == math.huge or NpcTalk.MAX_TOTAL < NpcTalk.MAX_LINES then
+	if type(NpcTalk.MAX_TOTAL) ~= "number" or NpcTalk.MAX_TOTAL ~= NpcTalk.MAX_TOTAL or math.abs(NpcTalk.MAX_TOTAL) == math.huge or NpcTalk.MAX_TOTAL < NpcTalk.MAX_LINES or NpcTalk.MAX_TOTAL > 24 then
 		NpcTalk.MAX_TOTAL = 24
 	end
 	NpcTalk.MAX_TOTAL = math.floor(NpcTalk.MAX_TOTAL)
@@ -974,6 +993,10 @@ function NpcTalk.start()
 	-- Pass 16 round 9: a corrupt second-press window falls back to 12 seconds.
 	if type(NpcTalk.SECOND_PRESS) ~= "number" or NpcTalk.SECOND_PRESS ~= NpcTalk.SECOND_PRESS or math.abs(NpcTalk.SECOND_PRESS) == math.huge or NpcTalk.SECOND_PRESS <= 0 then
 		NpcTalk.SECOND_PRESS = 12
+	end
+	-- Pass 50: one tap that fires both prompt and click is ignored, not treated as a second press.
+	if type(NpcTalk.DOUBLE_EVENT) ~= "number" or NpcTalk.DOUBLE_EVENT ~= NpcTalk.DOUBLE_EVENT or math.abs(NpcTalk.DOUBLE_EVENT) == math.huge or NpcTalk.DOUBLE_EVENT <= 0 then
+		NpcTalk.DOUBLE_EVENT = 0.35
 	end
 	-- Pass 15 round 16: a corrupt talk hold duration falls back to 25 seconds.
 	if type(NpcTalk.HOLD_SECONDS) ~= "number" or NpcTalk.HOLD_SECONDS ~= NpcTalk.HOLD_SECONDS or math.abs(NpcTalk.HOLD_SECONDS) == math.huge or NpcTalk.HOLD_SECONDS <= 0 then
@@ -1468,6 +1491,10 @@ function NpcTalk.start()
 							previousAt = nil
 						end
 						local recent = type(previousAt) == "number" and previousAt == previousAt and math.abs(previousAt) ~= math.huge
+						-- Pass 50: one touch tap can fire prompt and click together; ignore the duplicate.
+						if previous and previous.who == model and recent and now - previousAt < NpcTalk.DOUBLE_EVENT then
+							return
+						end
 						if previous and previous.who == model and recent and now - previousAt < NpcTalk.SECOND_PRESS then
 							-- Pass 38 round 08: guard the trigger last clear inside pcall.
 							pcall(function()

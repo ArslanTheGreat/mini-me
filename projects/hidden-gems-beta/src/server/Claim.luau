@@ -75,16 +75,23 @@ local function board(parent, name, size, cf, faces, lines)
 		local gui = Instance.new("SurfaceGui")
 		gui.Name = "Text"
 		gui.Face = face
-		gui.CanvasSize = Vector2.new(640, 320)
+		-- Pass 50: hold 320 px high and derive width from the board face, so a thin or wide board keeps
+		-- the text aspect right; unlit so it stays readable at night.
+		local canvasH = 320
+		gui.CanvasSize = Vector2.new(math.round(canvasH * b.Size.X / math.max(b.Size.Y, 0.1)), canvasH)
+		gui.LightInfluence = 0
 		gui.Parent = b
 		local list = Instance.new("Frame")
 		list.BackgroundTransparency = 1
-		list.Size = UDim2.fromScale(1, 1)
+		-- Pass 50: inset the list so long names and trickle lines never touch or clip on the board edge.
+		list.Size = UDim2.fromScale(0.94, 1)
+		list.Position = UDim2.fromScale(0.03, 0)
 		list.Parent = gui
 		local layout = Instance.new("UIListLayout")
 		layout.FillDirection = Enum.FillDirection.Vertical
 		layout.Padding = UDim.new(0, 4)
 		layout.SortOrder = Enum.SortOrder.LayoutOrder
+		layout.VerticalAlignment = Enum.VerticalAlignment.Center
 		layout.Parent = list
 		local out = {}
 		for index, spec in ipairs(lines) do
@@ -116,9 +123,8 @@ local function setLine(signBoard, index: number, text: string, colour: Color3?)
 	for _, d in ipairs(signBoard:GetDescendants()) do
 		if d:IsA("TextLabel") and d.Name == "Line" .. index then
 			d.Text = text
-			if colour then
-				d.TextColor3 = colour
-			end
+			-- Pass 50: nil colour resets the default light ink instead of keeping a stale colour.
+			d.TextColor3 = colour or Color3.fromRGB(240, 236, 226)
 		end
 	end
 end
@@ -262,9 +268,15 @@ local function buildPlot(index: number, centre: Vector3)
 
 	-- the sign post, with the owner board
 	local signAt = base * CFrame.new(0, 0, -half + 1.4)
-	part(model, "Sign post", Vector3.new(0.8, 7.4, 0.8), signAt + Vector3.new(0, 3.7, 0),
-		Color3.fromRGB(150, 112, 68), Enum.Material.WoodPlanks, { CanCollide = true, CanQuery = true })
-	local sign = board(model, "Sign board", Vector3.new(9, 4.5, 0.3), signAt + Vector3.new(0, 8.2, 0),
+	-- Pass 50: the post stood in the pass 48 claim prompt radius with collision and query on, so it could
+	-- block a player and a prompt ray. It also ran up through the board face. Stop it at the board bottom.
+	local signY, signHeight = 8.2, 4.5
+	local postHeight = signY - signHeight / 2
+	local post = part(model, "Sign post", Vector3.new(0.8, postHeight, 0.8), signAt + Vector3.new(0, postHeight / 2, 0),
+		Color3.fromRGB(150, 112, 68), Enum.Material.WoodPlanks)
+	post.CanCollide = false
+	post.CanQuery = false
+	local sign = board(model, "Sign board", Vector3.new(9, signHeight, 0.3), signAt + Vector3.new(0, signY, 0),
 		{ Enum.NormalId.Front, Enum.NormalId.Back }, {
 			{ text = "PLOT " .. index .. " - UNCLAIMED", height = 74, color = Color3.fromRGB(255, 236, 190) },
 			{ text = "step on the pad to claim", height = 46, font = Enum.Font.GothamMedium, color = Color3.fromRGB(196, 208, 220) },

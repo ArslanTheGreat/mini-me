@@ -1,0 +1,15 @@
+{
+  "pass": 50,
+  "round": 6,
+  "map_file": "projects/hidden-gems-beta/src/server/Claim.luau",
+  "map_copy": "projects/hidden-gems/Server/Claim.luau",
+  "function": "buildPlot() Sign post",
+  "fault": "The claim sign post ran 1.45 studs up through the sign board face.",
+  "fix": "Stop the post at the board bottom with postHeight = signY - signHeight / 2.",
+  "test": "scripts/test/test_map_pass50_round06.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae71b29",
+  "studio_play_frames": 0,
+  "test_only": true
+}

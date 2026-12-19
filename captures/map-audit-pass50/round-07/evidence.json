@@ -1,0 +1,15 @@
+{
+  "pass": 50,
+  "round": 7,
+  "map_file": "projects/hidden-gems-beta/src/server/Claim.luau",
+  "map_copy": "projects/hidden-gems/Server/Claim.luau",
+  "function": "board()",
+  "fault": "The claim board CanvasSize was fixed at 640x320, so a thin or wide board stretched the text aspect.",
+  "fix": "Derive the canvas width from the board face while holding 320 px high.",
+  "test": "scripts/test/test_map_pass50_round07.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae71b29",
+  "studio_play_frames": 0,
+  "test_only": true
+}

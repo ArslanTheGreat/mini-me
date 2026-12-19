@@ -1,0 +1,15 @@
+{
+  "pass": 50,
+  "round": 5,
+  "map_file": "projects/hidden-gems-beta/src/server/Claim.luau",
+  "map_copy": "projects/hidden-gems/Server/Claim.luau",
+  "function": "buildPlot() Sign post",
+  "fault": "The claim sign post was queryable inside the claim prompt radius and could block a prompt line-of-sight ray.",
+  "fix": "Make the claim sign post non-queryable.",
+  "test": "scripts/test/test_map_pass50_round05.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae71b29",
+  "studio_play_frames": 0,
+  "test_only": true
+}

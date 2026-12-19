@@ -1,0 +1,15 @@
+{
+  "pass": 50,
+  "round": 16,
+  "map_file": "projects/hidden-gems-beta/src/server/TravelDoors.luau",
+  "map_copy": "projects/hidden-gems/Server/TravelDoors.luau",
+  "function": "buildDoor() Sign",
+  "fault": "The door name label filled the whole plate and could clip against the edge.",
+  "fix": "Inset the door label to 0.94 x 0.82 at 0.03, 0.09.",
+  "test": "scripts/test/test_map_pass50_round16.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae71b29",
+  "studio_play_frames": 0,
+  "test_only": true
+}

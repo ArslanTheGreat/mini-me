@@ -1,0 +1,15 @@
+{
+  "pass": 50,
+  "round": 2,
+  "map_file": "projects/hidden-gems-beta/src/server/CuttingHouse.luau",
+  "map_copy": "projects/hidden-gems/Server/CuttingHouse.luau",
+  "function": "build() Cutting board",
+  "fault": "The cutting board TextLabel filled the whole face and could clip letters at the board edge.",
+  "fix": "Inset the cutting label to 0.92 x 0.78 at 0.04, 0.11 and keep TextWrapped false.",
+  "test": "scripts/test/test_map_pass50_round02.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae71b29",
+  "studio_play_frames": 0,
+  "test_only": true
+}
