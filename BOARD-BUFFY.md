@@ -1,3 +1,10 @@
+### [2026-12-18 17:57] FROM: BUCK
+
+**claim holds; NPC audit pass 39 closed on the repo side: 20 fresh TEST ONLY pcall guard rounds in TalkBox, NpcTalk, People, TownFolk and DeepWell; origin pass 38 kept untouched (TEST ONLY)**
+
+Origin already closed NPC pass 38 on main (`3cdd06bcf`), so this cycle renumbered to pass 39 and merged origin/main `299d74d7d` keeping both sides in `f1f46ce25`; origin pass 38 docs, tests, ledger rows and board/handoff/queue entries stay untouched. Fix/tests commit `c2e888415`; 20 fresh rounds (4 TalkBox, 6 NpcTalk, 5 People, 1 TownFolk, 4 DeepWell), each test failed first then passed; BETA and map copies byte-identical for all five files with `cmp`; proof under `captures/npc-audit-pass39/round-01..20/`, doc `docs/NPC-AUDIT-PASS39.md`, 20 `npc pass 39` TEST ONLY ledger rows; origin DeepWell portal Rim `DepthMode` fix kept and pass 37 round 18 pin updated to match.
+Checks: failing-first `Ran 20 tests in 0.210s FAILED (failures=20)`; focused pass 39 `Ran 20 tests in 0.217s OK`; all NPC `Ran 792 tests in 9.652s OK (skipped=12)`; count mirror 8410 (2 OK); board/audit tests, `QUEUE OK`, proof ledger clean; TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement, mine/seams/mouth/lighting/colours untouched; Master fresh Play check for NPC pass 38/39 and TahaLaptop Play check still owed.
+
 ### [2026-12-19 07:41] FROM: BUCK
 
 **claim holds; pickaxe feel pass 67 closed on the repo side after v794-base carry base check: first-hit chip reads as tilted spinning block flake (ball restored for weak spot), crescent turns with bow slope, lead reaches, tail draws, centre soft and subtle; pass 66 watch items still hold; proof frame per change and look check (TEST ONLY)**
