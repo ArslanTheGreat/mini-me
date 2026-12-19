@@ -1,0 +1,24 @@
+=== FAIL FIRST (HEAD 71de6f4ff) exit 1 ===
+test_b_toggle_viewport_limit (scripts.test.test_card_pass43_round14.T.test_b_toggle_viewport_limit) ... FAIL
+
+======================================================================
+FAIL: test_b_toggle_viewport_limit (scripts.test.test_card_pass43_round14.T.test_b_toggle_viewport_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass43-base/scripts/test/test_card_pass43_round14.py", line 15, in test_b_toggle_viewport_limit
+    self.assertIn("for i, c in ipairs(cards) do", block)
+AssertionError: 'for i, c in ipairs(cards) do' not found in 'if input.KeyCode == Enum.KeyCode.B then\n\t\tcardsOn = not cardsOn\n\t\tlocal show = cardsOn and not overlayOpen()\n\t\tfor _, c in ipairs(cards) do\n\t\t\tc.gui.Enabled = show\n\t\tend\n\t\tprint(string.format("[Companions] floating cards %s", cardsOn and "on" or "off"))\n\tend\nend)\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+=== AFTER FIX exit 0 ===
+test_b_toggle_viewport_limit (scripts.test.test_card_pass43_round14.T.test_b_toggle_viewport_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+

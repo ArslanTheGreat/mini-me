@@ -1,0 +1,11 @@
+{
+  "round": 17,
+  "title": "togglePage reflows open detail",
+  "test": "scripts/test/test_card_pass43_round17.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "togglePage re-runs layoutDetail when the detail is open and page visible.",
+  "proof": "captures/card-audit-pass43/round-17/checks.log"
+}

@@ -1,0 +1,24 @@
+=== FAIL FIRST (HEAD 71de6f4ff) exit 1 ===
+test_toggle_reflows_detail (scripts.test.test_card_pass43_round17.T.test_toggle_reflows_detail) ... FAIL
+
+======================================================================
+FAIL: test_toggle_reflows_detail (scripts.test.test_card_pass43_round17.T.test_toggle_reflows_detail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass43-base/scripts/test/test_card_pass43_round17.py", line 15, in test_toggle_reflows_detail
+    self.assertIn("if detail and detail.Visible then\n\t\t\t\tlayoutDetail()\n\t\t\tend", block)
+AssertionError: 'if detail and detail.Visible then\n\t\t\t\tlayoutDetail()\n\t\t\tend' not found in 'local function togglePage(on)\n\tlocal show = if type(on) == "boolean" then on else not page.Visible\n\tif show then\n\t\tif page.Visible then\n\t\t\tlayoutFilters()\n\t\t\tdrawPageNow()\n\t\telse\n\t\t\topenPage()\n\t\tend\n\telse\n\t\tclosePage()\n\t\tif detail then\n\t\t\tdetail.Visible = false\n\t\t\tdetailGirlId = nil\n\t\tend\n\tend\nend\n\n-- Pass 90: the bag\'s CARDS slot calls this, and there is no button on the game view. C belongs to PlayerMoves\n-- (crouch/prone/stand), so this client no longer listens for C.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+=== AFTER FIX exit 0 ===
+test_toggle_reflows_detail (scripts.test.test_card_pass43_round17.T.test_toggle_reflows_detail) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+

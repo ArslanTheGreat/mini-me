@@ -1,0 +1,24 @@
+=== FAIL FIRST (HEAD 71de6f4ff) exit 1 ===
+test_close_page_resets_grid_scroll (scripts.test.test_card_pass43_round16.T.test_close_page_resets_grid_scroll) ... FAIL
+
+======================================================================
+FAIL: test_close_page_resets_grid_scroll (scripts.test.test_card_pass43_round16.T.test_close_page_resets_grid_scroll)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass43-base/scripts/test/test_card_pass43_round16.py", line 15, in test_close_page_resets_grid_scroll
+    self.assertIn("if scroll then scroll.CanvasPosition = Vector2.zero end", block)
+AssertionError: 'if scroll then scroll.CanvasPosition = Vector2.zero end' not found in 'closePage = function()\n\tpage.Visible = false\n\tif detail then\n\t\tdetail.Visible = false\n\tend\n\tdetailGirlId = nil\n\tif detailCard then detailCard:ClearAllChildren() end\n\tif detailPage then detailPage:ClearAllChildren() end\n\tif detailScroll then detailScroll.CanvasPosition = Vector2.zero end\n\tpcall(function()\n\t\tif playerGui:GetAttribute("EdgeMenu") == "CARDS" then\n\t\t\tplayerGui:SetAttribute("EdgeMenu", nil)\n\t\tend\n\tend)\n\tsyncLayer()\nend\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+=== AFTER FIX exit 0 ===
+test_close_page_resets_grid_scroll (scripts.test.test_card_pass43_round16.T.test_close_page_resets_grid_scroll) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+

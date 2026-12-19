@@ -1,0 +1,25 @@
+=== FAIL FIRST (HEAD 71de6f4ff) exit 1 ===
+test_detail_metrics_card_origin (scripts.test.test_card_pass43_round05.T.test_detail_metrics_card_origin) ... ERROR
+
+======================================================================
+ERROR: test_detail_metrics_card_origin (scripts.test.test_card_pass43_round05.T.test_detail_metrics_card_origin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass43-base/scripts/test/test_card_pass43_round05.py", line 13, in test_detail_metrics_card_origin
+    block = src[src.index("local function detailMetrics(viewW, viewH)"):src.index("local function clampDetailScroll")]
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+
+=== AFTER FIX exit 0 ===
+test_detail_metrics_card_origin (scripts.test.test_card_pass43_round05.T.test_detail_metrics_card_origin) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+

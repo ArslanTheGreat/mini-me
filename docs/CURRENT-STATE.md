@@ -1,6 +1,16 @@
+## Update 2026-12-18 21:52 CST (Friday) (BUCK) - pickaxe feel pass 75 closed (TEST ONLY)
+
+- **Pass 75 closed:** fix commit `39bf171a5`; head-up over the shoulder carry blended across idle, walk, run, jump, land and windup (`blendPoseState` 0.12 s, head perturb 0.05, Y >= 0.86, head clearance x >= 1.02 / y >= 1.15, torso-space shoulder grip, 0.20 s swing blend); slash linger capped 1.10 s and cleanup covers the slowest tail; white hit bar runs its own full fade. Pass 73/74 values kept.
+- **Checks:** 15 new tests OK (`Ran 15 tests in 0.019s OK`, failed first 10 failures); focused pickaxe `Ran 1821 tests in 1.937s OK (skipped=227)`; movement with base `Ran 65 tests in 0.264s OK`; count mirror 8729; proof under `captures/pickaxe-feel-pass75/`; doc `docs/PICKAXE-FEEL-PASS75.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
+- **Owed:** live Play look on TahaLaptop; content flags (shared CC0 tier silhouette, flat Slate contrast, thin edge) stay open. Earlier sections below stay as written.
+
 # CURRENT STATE - 2026-12-17 02:13 UTC
 
 This page is the quick current-state check. If an older page disagrees with this one, this one is newer.
+
+## Update 2026-12-18 21:52 CST Central (Friday) (BUCK) - card audit pass 43 closed on the repo side (TEST ONLY)
+
+Card audit pass 43 closed on current main `71de6f4ff` with fix/tests `1d886f0e1` and 20 fresh TEST ONLY guard rounds in `docs/CARD-AUDIT-PASS43.md`: face fit rows and split, detail layout/scroll at 320 and 1920, narrow viewport card limit and placement, B and overlay hide guards, collection scroll reset/clamp and toggle reflow, server pcall/table guards. Failing first 20 tests (18 failures, 2 errors); focused 20 OK; card suite 998 OK (skipped=34); final merged count mirror 8749; proof `captures/card-audit-pass43/`; 20 TEST ONLY ledger rows. 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau and movement/mine untouched.
 
 ## Update 2026-12-17 15:38 Central (Thursday) (BUCK) - state snapshot for pBuf and the owner (docs only)
 

@@ -1,0 +1,11 @@
+{
+  "round": 16,
+  "title": "closePage resets collection scroll",
+  "test": "scripts/test/test_card_pass43_round16.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "closePage resets the collection scroll position along with detail scroll.",
+  "proof": "captures/card-audit-pass43/round-16/checks.log"
+}

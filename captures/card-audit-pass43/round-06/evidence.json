@@ -1,0 +1,11 @@
+{
+  "round": 6,
+  "title": "Detail scroll NaN-safe clamp",
+  "test": "scripts/test/test_card_pass43_round06.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "clampDetailScroll guards NaN/inf and layoutDetail uses it.",
+  "proof": "captures/card-audit-pass43/round-06/checks.log"
+}

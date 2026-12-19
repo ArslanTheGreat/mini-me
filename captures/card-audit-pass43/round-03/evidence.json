@@ -1,0 +1,11 @@
+{
+  "round": 3,
+  "title": "Face split top image bottom text",
+  "test": "scripts/test/test_card_pass43_round03.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "CardArt.faceSplitOk guards HERO above DATA with equal x/w and taller image half.",
+  "proof": "captures/card-audit-pass43/round-03/checks.log"
+}
