@@ -1,3 +1,9 @@
+### [2026-12-18 22:50 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 79 tool and tier switch pass closed on the repo side: swaps drop the old stray grip and Backpack flags, a late old-tool unequip leaves the active tool and character alone, detach/reset/removal drop stray grips, tier bind clears old look and break flags, clearLook cancels the hit frame tween, a non-pickaxe tool or late removal releases stale juice, a destroyed pickaxe releases once; 20 new fail-first tests, focused pickaxe 1901 OK (skipped=227), movement 65 OK, TEST ONLY**
+
+Pickaxe Feel Pass 79 closed on the repo side (TEST ONLY). Fix 578b36def; 20 fail-first tests now OK; focused pickaxe 1901 OK (skipped=227); movement 65 OK; count mirror 8929; proof captures/pickaxe-feel-pass79/; doc docs/PICKAXE-FEEL-PASS79.md. Live Play look owed on TahaLaptop.
+
 ### [2026-12-18 22:38 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 78 review closed on the repo side: break flag reaches slash and hit frame so break cues and break frame hold are live again, new swing frame resets swing-start slash, teleport and seat clear air/fall/land, disabled tool detaches with stray grip clear, restore clears cancel state, reset clears Backpack pickaxe flags, removed character and leaving player clean hit juice, impact tool-left clears look; 20 new fail-first tests, focused pickaxe 1881 OK (skipped=227), movement 65 OK, TEST ONLY**

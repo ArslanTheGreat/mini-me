@@ -1,3 +1,9 @@
+## Update 2026-12-18 22:50 CST (Friday) (BUCK) - pickaxe feel pass 79 closed (TEST ONLY)
+
+- **Pass 79 closed:** fix commit `578b36def`; tool and tier switching: swaps drop the old tool stray grip and Backpack flags, quick re-equip drops a stale new-tool grip, a late old-tool unequip leaves the active tool and character alone, detach/reset/removal drop stray grips, bind clears old look and break flags, `clearLook` cancels the hit frame tween, a non-pickaxe tool or late removal releases stale juice, a destroyed pickaxe releases once with one `Destroying` connection per tool, initial loop binds only pickaxes. `PickaxeJuice.luau` untouched; pass 78 and earlier values kept.
+- **Checks:** 20 new tests OK (`Ran 20 tests in 0.021s OK`, failed first 18 failures and 1 error); focused pickaxe `Ran 1901 tests in 2.766s OK (skipped=227)`; movement with base `Ran 65 tests in 0.522s OK`; count mirror 8929; proof under `captures/pickaxe-feel-pass79/`; doc `docs/PICKAXE-FEEL-PASS79.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
+- **Owed:** live Play look on TahaLaptop; content flags (shared CC0 tier silhouette, flat Slate contrast, thin edge) stay open owner calls. Earlier sections below stay as written.
+
 ## Update 2026-12-18 22:38 CST (Friday) (BUCK) - pickaxe feel pass 78 closed (TEST ONLY)
 
 - **Pass 78 closed:** fix commit `46180166d`; review of pass 73-77 notes fixed live break cues (flag was cleared before slash and frame), rapid-click swing-start slash reset, tool-left impact clearLook, release break flags, removed character and leaving player cleanup, teleport and seat clear air/fall/land, disabled tool detach with stray grip clear, restore cancel clear, reset Backpack clear. `PickaxeJuice.luau` untouched; pass 73-77 values kept.
