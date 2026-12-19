@@ -1016,3 +1016,8 @@ Closed (TEST ONLY) at `d15e8dc5d`; doc `docs/PICKAXE-FEEL-PASS97.md`; equip entr
 ## Pickaxe feel pass 98
 
 Closed (TEST ONLY) at `ccf43efdb`; doc `docs/PICKAXE-FEEL-PASS98.md` with Part A origin 3cf6e494d parity report (37 BETA/map mismatches, 17 origin-introduced commits, changed constants before/after, reported only) and Part B tier swap sound/hit beat/arc fixes in lane. 20 fail-first then 20 OK; pass 95/96/97 20 failures all outside-lane PhysicalMining parity; focused pickaxe 2281 tests 196 failures 55 errors skipped 227 same baseline, 0 new; movement 65 tests 1 failure skipped 11 origin +16 pin; count mirror 10069 after merging fresh origin main (origin 10049 + pass 98 20); ledger/queue clean; proof captures/pickaxe-feel-pass98/. Next pickaxe feel pass is pass 99 if briefed.
+
+
+## Pickaxe feel pass 99
+
+Closed (TEST ONLY) at `d19f96a8b`; doc `docs/PICKAXE-FEEL-PASS99.md`. Target 1 line 5521 not a syntax fault (`end`; valid unbound if-expression line 5753). Targets 2-4: mid-swing unequip cleanup in Carry and Juice, missing/unknown tier wood fallback with carry report once, join/rejoin load reset. 20 fail-first then 20 OK; focused pickaxe 2301 tests 196 failures 55 errors skipped 227 same baseline, 0 new; pass 95/96/97/98 20 outside-lane PhysicalMining failures; movement broad outside-lane pins; proof captures/pickaxe-feel-pass99/. Next pickaxe feel pass is pass 100 if briefed.

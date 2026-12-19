@@ -1,3 +1,11 @@
+## Update 2026-12-19 17:08 CST (Saturday) (BUCK) - pickaxe feel pass 99 closed (TEST ONLY)
+
+- **Pass 99 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS99.md`: fix commit `d19f96a8b`; byte-identical BETA/map `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`. Protected pickaxe, HUD, tool owner, ride, Save, movement, mine, origin files and `SAVE-LOCK.md` untouched. Pass 98 Part A parity report stands.
+- **Target 1:** not a real fault. On base `362f7a349`, line 5521 is `end`; the only `unbound` is line 5753 inside the valid `if hitSoundRoot ~= nil then "bound" else "unbound"` expression. Parser test skipped (no Luau parser binary). Pass 99 round 01 guards the line.
+- **Targets 2-4:** mid-swing unequip or disable restores carry, writes one reset and stops arcs and delayed hit/layer/tail/break sound; missing or unknown tier falls back to wood in Carry and Juice with no error and carry reports wood once; join/rejoin load clears leftover arc, carry lean, tier state and delayed sound.
+- **Checks:** fail-first `Ran 20 tests in 0.052s FAILED (failures=20)`; after fix `Ran 20 tests in 0.094s OK`; focused pickaxe 2301 tests 196 failures 55 errors skipped 227 (same baseline, 0 new); pass 95/96/97/98 80 tests 20 failures all outside-lane PhysicalMining parity; movement broad 1395 tests 80 failures skipped 148 outside-lane base pins; 20 `pickaxe feel pass 99` TEST ONLY ledger rows; proof `captures/pickaxe-feel-pass99/`.
+- **Owed / flags:** phone and TahaLaptop Studio Play check of pass 99 items 1-4; owner and Boofy decide pass 98 Part A map sync and old pins; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ## Update 2026-12-19 16:50 CST (Saturday) (BUCK) - pickaxe feel pass 98 closed (TEST ONLY)
 
 - **Pass 98 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS98.md`: fix commit `ccf43efdb`; byte-identical BETA/map `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`. Protected pickaxe, HUD, tool owner, ride, Save, movement, mine and `SAVE-LOCK.md` files untouched.

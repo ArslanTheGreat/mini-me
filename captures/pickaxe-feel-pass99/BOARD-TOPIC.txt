@@ -1,0 +1,1 @@
+claim holds; pickaxe feel pass 99 closed: target 1 line 5521 not a syntax fault; mid-swing unequip cleanup, wood tier fallback with one carry report, rejoin load reset; TEST ONLY

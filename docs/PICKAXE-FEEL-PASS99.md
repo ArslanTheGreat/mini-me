@@ -39,3 +39,25 @@ Not a real fault. On base `362f7a349`, `git show HEAD:projects/hidden-gems-beta/
 - `MineLifeClient` still does not read ride, card open or TalkOpen (pass 95 finding).
 - `ToolOwn.equip` still drops second fast double tap as equip busy (pass 97 finding).
 - Protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, MineLifeClient.luau, Save.luau, ride, movement, mine, origin files, Boofy's 13 HUD files and `SAVE-LOCK.md` untouched.
+
+
+## Close-out (2026-12-19 17:08 CST (Saturday))
+
+Fix commit `d19f96a8b`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### Checks
+- Fail-first on pre-fix lane source: `Ran 20 tests in 0.052s FAILED (failures=20)`.
+- After fix: `Ran 20 tests in 0.094s OK`.
+- Focused pickaxe: `Ran 2301 tests in 3.364s FAILED (failures=196, errors=55, skipped=227)`; same 196 failures and 55 errors as pass 98 baseline, 0 new failures.
+- Pass 95/96/97/98 set: `Ran 80 tests in 0.407s FAILED (failures=20)`; all 20 are pass 95 outside-lane PhysicalMining parity failures.
+- Movement broad set: `Ran 1395 tests in 56.536s FAILED (failures=80, skipped=148)` (outside-lane base pins).
+- Parser test skipped: no Luau parser binary installed.
+
+### Proof (`captures/pickaxe-feel-pass99/`)
+20 source SVG mockups with `frame.svg` and `note.md` each, `NOTES.md`, `LOOK-CHECK.md`, `logs/`. Source mockups, not live Studio Play. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### Studio Play check for pass 99 (owed on TahaLaptop and the owner's phone)
+1. Unequip pickaxe mid-swing: no arc hangs, no lean stays, no delayed sound plays after the tool is gone.
+2. Bad or older save with missing or unknown Tier: pickaxe uses wood look and sound with no error; carry reports wood once.
+3. Rejoin with a swing in flight: no leftover arc, no leftover lean, no delayed sound from the old session.
+4. Ready prints: `[Carry] feel pass 99 ready:` and `[Juice] feel pass 99 ready:`; no red errors. R6 only, C0 only, no Right Shoulder.Transform, no R15.

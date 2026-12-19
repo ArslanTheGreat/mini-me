@@ -2731,3 +2731,8 @@ Pass 97 covers auto-equip on join and fresh respawn, phone tool button while rid
 ## Pass 98 tier swap sound and hit beat (19 Dec 2026)
 
 Pass 98 covers higher and lower tier swaps while held, a swing on the swap frame and two quick swings across a swap. Hit beat, break sound and arc use the tier actually equipped; old-tier arcs and delayed old-tier sounds are cancelled. Part A of `docs/PICKAXE-FEEL-PASS98.md` reports all 37 BETA/map mismatches, origin commits and changed constants before/after for origin 3cf6e494d (reported only, not fixed). Fix commit `ccf43efdb`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
+## Pass 99 mid-swing unequip, tier fallback and rejoin load (19 Dec 2026)
+
+Pass 99 checks target 1 line 5521 and finds no real syntax fault (line 5521 is `end`; the only `unbound` is the valid pass 92 ready if-expression). Targets 2-4: mid-swing unequip or disable restores carry and writes one reset, hit sound and delayed layer/tail/break callbacks stop once the tool is gone; missing or unknown tier on a bad or older save falls back to wood with no error and carry reports wood once; join or rejoin load clears leftover arc, carry lean, tier epoch and delayed sound. Pass 98 Part A parity report stands; no origin file edited. Fix commit `d19f96a8b`. TEST ONLY, 0 Studio Play frames, no save, no publish.
