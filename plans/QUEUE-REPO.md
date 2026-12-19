@@ -1,3 +1,7 @@
+## 2026-12-19 02:39 CST (Saturday) - NPC audit pass 53 second origin merge (TEST ONLY)
+
+- Origin/main `5a26db06c` (HOL/LM map leftover fixes in GaleWind, PlayerMoves, GirlCardsClient, GirlCompanions, GemkinPools and HudLayout) kept both sides in `e978e0c18`; final count mirror 9789; after merge focused 20 OK, all NPC 1072 OK (skipped=172), BETA/map TownFolk byte-identical, proof ledger clean, QUEUE OK; fix/tests `355279f63`, proofs `da7a88a74`, prior merge `306172870`; TahaLaptop Studio Play checklist owed.
+
 ## 2026-12-19 01:50 CST (Saturday) - NPC audit pass 53 origin merge (TEST ONLY)
 
 - Origin/main `decc21371` (map audit pass 54 and 55, card audit pass 55, pickaxe feel pass 92 and 93) kept both sides in `306172870`; final count mirror 9789 (9769 from origin plus 20 pass 53 tests); after merge focused 20 OK, all NPC 1072 OK (skipped=172), old pins 2 OK, BETA/map TownFolk byte-identical, proof ledger clean, QUEUE OK; fix/tests `355279f63`, proofs `da7a88a74`; TahaLaptop Studio Play checklist owed.

@@ -1,3 +1,9 @@
+## Update 2026-12-19 02:39 CST (Saturday) (BUCK) - NPC audit pass 53 second origin merge: origin/main 5a26db06c kept both sides, final count mirror 9789, focused 20 OK, all NPC 1072 OK (skipped=172) (TEST ONLY)
+
+- Merge commit `e978e0c18` merged origin/main `5a26db06c` (HOL/LM map leftover fixes in GaleWind, PlayerMoves, GirlCardsClient, GirlCompanions, GemkinPools and HudLayout) keeping both sides; fix/tests `355279f63`, proofs `da7a88a74`, prior merge `306172870`, final docs `232192572`, ledger rows and headings intact.
+- After merge: focused pass 53 20 OK; all NPC 1072 OK (skipped=172); BETA/map TownFolk byte-identical; final count mirror 9789 (origin added no Python tests); proof ledger clean; QUEUE OK; heading tests OK.
+- Owed: TahaLaptop Studio Play check of pass 53 checklist in docs/NPC-AUDIT-PASS53.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
+
 ## Update 2026-12-19 01:50 CST (Saturday) (BUCK) - NPC audit pass 53 origin merge: origin/main decc21371 kept both sides, final count mirror 9789, focused 20 OK, all NPC 1072 OK (skipped=172) (TEST ONLY)
 
 - Merge commit `306172870` merged origin/main `decc21371` (map audit pass 54 and 55, card audit pass 55, pickaxe feel pass 92 and 93) keeping both sides; fix/tests `355279f63`, proofs `da7a88a74`, ledger rows and headings intact.

@@ -1,3 +1,10 @@
+### [2026-12-19 02:39 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 53 second origin merge 5a26db06c kept both sides: final count mirror 9789, focused 20 OK, all NPC 1072 OK (TEST ONLY)**
+
+Merge e978e0c18 kept pass 53 TownFolk seats, loops, tests, proofs and records and origin HOL/LM map leftovers fixes in GaleWind, PlayerMoves, GirlCardsClient, GirlCompanions, GemkinPools and HudLayout.
+After merge focused pass 53 20 OK, all NPC 1072 OK (skipped=172), BETA/map TownFolk byte-identical, count mirror 9789, proof ledger clean, QUEUE OK; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-19 01:50 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 53 origin merge decc21371 kept both sides: final count mirror 9789, focused 20 OK, all NPC 1072 OK (TEST ONLY)**
