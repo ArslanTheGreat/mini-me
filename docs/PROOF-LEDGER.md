@@ -6224,4 +6224,5 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 
 - NPC audit pass 52 started on main `51e6c6661` with fix/tests `5457c4811`: 20 fresh fail-first boot-time, leave and server-trust rounds in People, TownFolk, DeepWell, NpcTalk, TalkBox and Guidance; focused 20 OK, all NPC 1052 OK (skipped=172), count mirror 9609 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass52/, doc NPC-AUDIT-PASS52.md.
 - Owed: TahaLaptop Studio Play check of pass 52 checklist in docs/NPC-AUDIT-PASS52.md; TEST ONLY, 0 Studio Play frames, no save, no publish; BETA/map copies byte-identical except Guidance same logic with map block; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement and mine untouched.
+- Merge: origin/main `24eb0380c` (map audit pass 53 and card audit pass 54) kept both sides in `453041fcf`; final count mirror 9669 (9649 from origin plus 20 pass 52 tests); after merge focused pass 52 20 OK, all NPC 1052 OK (skipped=172), map pass 52 wait pins 5 OK, proof ledger clean, queue_check OK, heading tests 13 OK.
 

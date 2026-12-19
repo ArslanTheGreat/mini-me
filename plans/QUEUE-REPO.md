@@ -1,3 +1,7 @@
+## 2026-12-19 01:16 CST (Saturday) - NPC audit pass 52 final origin merge (TEST ONLY)
+
+- Origin/main `24eb0380c` (map audit pass 53 and card audit pass 54) kept both sides in `453041fcf`; final count mirror 9669 (9649 from origin plus 20 pass 52 tests); after merge focused 20 OK, all NPC 1052 OK (skipped=172), map pass 52 wait pins 5 OK, proof ledger clean, QUEUE OK, heading tests 13 OK; fix/tests `5457c4811`, proofs `1211fa2ea`; TahaLaptop Studio Play checklist owed.
+
 ## 2026-12-19 01:13 CST (Saturday) - NPC audit pass 52 closed (TEST ONLY)
 
 - NPC audit pass 52 landed on `51e6c6661` with fix/tests `5457c4811`: 20 fresh fail-first boot-time, leave and server-trust rounds (People 3, TownFolk 2, DeepWell 6, NpcTalk 4, TalkBox 2, Guidance 3); focused 20 OK, all NPC 1052 OK (skipped=172), count mirror 9609 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass52/, doc NPC-AUDIT-PASS52.md.

@@ -1,6 +1,6 @@
 # NPC Audit Pass 52 (TEST ONLY)
 
-Pass 51 closed on main at `51e6c6661`. This pass started on `51e6c6661`. Fix/tests commit `5457c4811`.
+Pass 51 closed on main at `51e6c6661`. This pass started on `51e6c6661`. Fix/tests commit `5457c4811`. Origin/main `24eb0380c` (map audit pass 53 and card audit pass 54) was merged keeping both sides in `453041fcf`; final count mirror `9669` on the merged tree (9649 from origin plus 20 pass 52 tests).
 
 20 fresh fail-first TEST ONLY rounds on boot-time, leave and server-trust safety in `People`, `TownFolk`, `DeepWell`, `NpcTalk`, `TalkBox` and `Guidance`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Merges and final count recorded after fetch.
 

@@ -1,0 +1,3 @@
+README: # 9669 tests, stdlib only
+progress feed checks: 9669 Python tests
+maintain --check: consistent (9669; 9649 origin plus 20 pass 52)
