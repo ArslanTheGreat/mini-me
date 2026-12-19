@@ -1,3 +1,8 @@
+## 2026-12-19 00:22 CST - card audit pass 51 closed (TEST ONLY)
+
+- Card audit pass 51 landed on main `63e930868` base with fix/tests `c83031174`: 20 fresh fail-first met and not-met collection state rounds; focused 20 OK; card suite 1158 OK (skipped=34); count mirror 9329 before origin merge, 9369 final on merged tree; proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/card-audit-pass51/, doc CARD-AUDIT-PASS51.md; BETA/map CardArt and GirlCardsClient byte-identical.
+- Fixes: not-met face and attribute redaction, locked detail page and title, not-met tap to locked detail, tier/family filter roster counts, all-visible-met completion marker, 320 px count and filter fit kept. Owed: TahaLaptop Studio Play check of pass 51 items 1-6; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
+
 ## 2026-12-19 00:11 CST - map audit pass 49 closed (TEST ONLY)
 
 - Map audit pass 49 landed on main `804eab7f7` (pass 48) with fix/tests `ec55ee5bc`: 20 fresh fail-first non-mine spawn and respawn rounds in ServerGuard and FallSave; focused 20 OK; own-lane pins 180 OK; map suite 1721 tests with 66 pre-existing outside-lane failures and 1 error; count mirror 9249; proof ledger clean; queue_check OK; 20 map pass 49 TEST ONLY ledger rows; proof captures/map-audit-pass49/; doc docs/MAP-AUDIT-PASS49.md; both BETA/map pairs byte-identical.
