@@ -1,3 +1,9 @@
+### [2026-12-18 22:59 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 80 tier pass closed on the repo side: Carry and Juice map all eight ladder ids (wood, stone, copper, iron, gold, crystal, obsidian, uranium) by exact string with no default tier, HG_PickCarryTier reports the tool tier key or nil and clears with carry flags, Juice pickNow and profileNow use the exact tier profile row, swingSlash stays silent on bare hand or unknown tier, bind prints the exact tier key, ready prints list all eight ids; 20 new fail-first tests, focused pickaxe 1921 OK (skipped=227), movement 65 OK, TEST ONLY**
+
+Pickaxe Feel Pass 80 closed on the repo side (TEST ONLY). Fix b66be46fc; 20 fail-first tests now OK; focused pickaxe 1921 OK (skipped=227); movement 65 OK; count mirror 8989; proof captures/pickaxe-feel-pass80/; doc docs/PICKAXE-FEEL-PASS80.md. Live Play look owed on TahaLaptop.
+
 ### [2026-12-18 22:50 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 79 tool and tier switch pass closed on the repo side: swaps drop the old stray grip and Backpack flags, a late old-tool unequip leaves the active tool and character alone, detach/reset/removal drop stray grips, tier bind clears old look and break flags, clearLook cancels the hit frame tween, a non-pickaxe tool or late removal releases stale juice, a destroyed pickaxe releases once; 20 new fail-first tests, focused pickaxe 1901 OK (skipped=227), movement 65 OK, TEST ONLY**

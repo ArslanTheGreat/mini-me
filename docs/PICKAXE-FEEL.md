@@ -815,6 +815,15 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 80 every tier: exact tier key mapping, real tier name, bare hand silent (19 Dec 2026)
+
+Pass 80 covers every pickaxe tier in the feel and juice code. Full pass doc: `docs/PICKAXE-FEEL-PASS80.md`. Fix commit `b66be46fc`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+- Tier ids from `Shared/PickaxeLadder`: wood, stone, copper, iron, gold, crystal, obsidian, uranium. Carry `TIER_KEYS` and `tierKeyFor` match exact strings only, no default and no lowercasing; `step` reports `HG_PickCarryTier` from the tool tier key or nil; `clearAttributes` clears it.
+- Juice `tierKeyOf` and `tierKeyInHand` match exact keys; `pickNow` maps only an exact key to its ladder index; `profileNow` uses the tier's own profile row with a `Color3` glow and a safe fallback; `swingSlash` returns before the done flag on a bare hand or unknown tier, so no swing arc plays and nothing prints; `bindTool` prints the exact tier key or unknown; `releaseTool` clears it.
+- Tier look per tier: arc, hit bar, impact flash and break boost run for all eight tiers; glow stays valid and bright; dark hint stays on obsidian and uranium only. One hit per click and the three-stage pattern stay unchanged.
+- 20 new fail-first tests (failed first 16 failures and 2 errors; after fix 20 OK); focused pickaxe 1921 OK (skipped=227); movement 65 OK; count mirror 8989. Proof `captures/pickaxe-feel-pass80/`. `PickaxeJuice.luau` untouched. Tier silhouette, flat Slate contrast, thin edge, `Pickaxe.luau` and movement stay out.
+
 ## Pass 79 tool and tier switching: swaps, Backpack equips, destroy and quick re-equip (19 Dec 2026)
 
 Pass 79 covers switching between tools and tiers. Full pass doc: `docs/PICKAXE-FEEL-PASS79.md`. Fix commit `578b36def`. TEST ONLY, 0 Studio Play frames, no save, no publish.
