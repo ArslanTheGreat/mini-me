@@ -1,0 +1,7 @@
+{
+  "round": 3,
+  "test": "scripts/test/test_card_pass47_round03.py",
+  "title": "Pass 47 round 03: Meeting a girl updates the collection count and edge stack from fresh state.",
+  "fail_first_base": "4ac420981",
+  "result": "fixed; test passes"
+}

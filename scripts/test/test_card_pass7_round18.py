@@ -16,7 +16,21 @@ class CardPass7Round18(unittest.TestCase):
     def test_state_fetch_guard(self) -> None:
         cards = CARDS.read_text(encoding="utf-8")
         comp = COMP.read_text(encoding="utf-8")
-        clean = "\tlocal fresh = StateFn:InvokeServer()\n\tif type(fresh) == \"table\" then\n\t\tstate = fresh\n\tend"
+        clean = (
+            '\tlocal ok, fresh = pcall(function()\n'
+            '\t\tlocal fresh = StateFn:InvokeServer()\n'
+            '\t\tif type(fresh) == "table" then\n'
+            '\t\t\tstate = fresh\n'
+            '\t\tend\n'
+            '\t\treturn fresh\n'
+            '\tend)\n'
+            '\tif not ok or type(fresh) ~= "table" then\n'
+            '\t\tfresh = state\n'
+            '\tend\n'
+            '\tif ok and type(fresh) == "table" then\n'
+            '\t\tstate = fresh\n'
+            '\tend'
+        )
         self.assertEqual(cards.count(clean), 2)
         # Map pass 19 round 11 (37c53c6c): GirlCompanions fetches state inside a pcall with the same table guard.
         comp_clean = (

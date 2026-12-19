@@ -1,0 +1,7 @@
+{
+  "round": 17,
+  "test": "scripts/test/test_card_pass47_round17.py",
+  "title": "Pass 47 round 17: A live refresh keeps the detail panel visible for the same girl.",
+  "fail_first_base": "4ac420981",
+  "result": "fixed; test passes"
+}

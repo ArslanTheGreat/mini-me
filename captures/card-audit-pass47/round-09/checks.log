@@ -1,0 +1,2 @@
+FAIL FIRST on 4ac420981: Pass 47 round 09: Viewport slot limit is one consistent helper for redraw and every frame at 320, 1280 and 1920.
+Result: FAIL on clean HEAD (see fail-first.log)

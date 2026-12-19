@@ -3,7 +3,7 @@
 **Status: CLOSED on the repo side - TEST ONLY, 0 Studio Play frames.** No save, no publish. No Studio writes.
 `SAVE-LOCK.md` read only, never edited. Pass 47 keeps R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15, no Boofy read-only file edit, protected `Pickaxe.luau` and `Tools.luau` untouched, movement and mine untouched. Pass 46 and pass 27 to 45 guards and play-fault fixes stay intact. Outfits were not changed.
 
-Pass 46 closed on main at `0fd814a65`. This pass started on `0fd814a65`. Fix and test commit `687bf0041`. Origin/main moved during close to `ab6301762` (pickaxe feel passes 79 and 80, map audit pass 45, card audit pass 46) and was merged keeping both sides in `eacfe9a85`. Final count mirror 9029.
+Pass 46 closed on main at `0fd814a65`. This pass started on `0fd814a65`. Fix and test commit `687bf0041`. Origin/main moved during close to `ab6301762` (pickaxe feel passes 79 and 80, map audit pass 45, card audit pass 46) and was merged keeping both sides in `eacfe9a85`. Final merged count mirror 9049 after origin card audit pass 47 merge.
 
 ## Focus
 
@@ -201,9 +201,9 @@ What the player sees standing next to an NPC: facing on talk open and return to 
 ## Checks
 
 - Failing first: `Ran 20 tests in 0.015s FAILED (failures=20)` (`captures/npc-audit-pass47/failing-first.log`)
-- Focused pass 47: `Ran 20 tests in 0.013s OK` (`captures/npc-audit-pass47/focused-pass47.log`)
-- All NPC suite: `Ran 952 tests in 0.978s OK (skipped=172)` (`captures/npc-audit-pass47/all-npc.log`)
-- Count mirror: 9029; proof ledger `--check` clean; `queue_check.py` `QUEUE OK`; 20 `npc pass 47` TEST ONLY ledger rows.
+- Focused pass 47: `Ran 20 tests in 0.010s OK` (`captures/npc-audit-pass47/focused-pass47.log`)
+- All NPC suite: `Ran 952 tests in 0.687s OK (skipped=172)` (`captures/npc-audit-pass47/all-npc.log`)
+- Count mirror: 9049; proof ledger `--check` clean; `queue_check.py` `QUEUE OK`; 20 `npc pass 47` TEST ONLY ledger rows.
 - BETA and map copies byte-identical with `cmp` for `NpcTalk.luau`, `People.luau`, `TownFolk.luau`, `DeepWell.luau`.
 
 ## Owed on TahaLaptop Studio Play

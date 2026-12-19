@@ -1,0 +1,2 @@
+FAIL FIRST on 4ac420981: Pass 47 round 07: A rejected party reply does not replace the previous party state.
+Result: FAIL on clean HEAD (see fail-first.log)

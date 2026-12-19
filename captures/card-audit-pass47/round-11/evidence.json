@@ -1,0 +1,7 @@
+{
+  "round": 11,
+  "test": "scripts/test/test_card_pass47_round11.py",
+  "title": "Pass 47 round 11: CardArt.liveRow merges fresh state over the roster row and guards bad input.",
+  "fail_first_base": "4ac420981",
+  "result": "fixed; test passes"
+}

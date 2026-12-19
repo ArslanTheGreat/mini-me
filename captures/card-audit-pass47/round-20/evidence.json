@@ -1,0 +1,7 @@
+{
+  "round": 20,
+  "test": "scripts/test/test_card_pass47_round20.py",
+  "title": "Pass 47 round 20: A malformed live state payload cannot break the card redraw with red Output.",
+  "fail_first_base": "4ac420981",
+  "result": "fixed; test passes"
+}

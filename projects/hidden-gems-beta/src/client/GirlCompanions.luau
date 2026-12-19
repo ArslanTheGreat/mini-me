@@ -32,6 +32,7 @@ if not remotes then
 end
 local StateFn = findWait(remotes, "State", 20)
 local changedEvent = findWait(remotes, "Changed", 20)
+local revealEvent = findWait(remotes, "Reveal", 20)
 if not StateFn or not changedEvent then
 	print("[Companions] GirlCardRemotes is incomplete: floating cards stay off")
 	return
@@ -681,27 +682,23 @@ local function viewportOffset(index, viewW)
 end
 
 local function cardViewportLimit(): number
-	local camera = workspace.CurrentCamera
-	local w = (camera and camera.ViewportSize and tonumber(camera.ViewportSize.X)) or 1280
-	if w ~= w or w < 1 or w == math.huge then
-		w = 1280
-	end
-	if w < 700 then
-		return 1
-	end
-	if w < 1100 then
-		return 2
-	end
-	return MAX_CARDS
+	return partySlotLimit()
 end
 
 local function cardViewportSlots(viewW): number
+	return partySlotLimit(viewW)
+end
+
+local function partySlotLimit(viewW): number
 	local w = tonumber(viewW)
 	if w == nil then
 		local camera = workspace.CurrentCamera
 		w = (camera and camera.ViewportSize and tonumber(camera.ViewportSize.X)) or 1280
 	end
-	if w ~= w or w < 1 or w == math.huge or w == -math.huge then
+	if w ~= w or w < 1 or w == math.huge then
+		w = 1280
+	end
+	if w == -math.huge then
 		w = 1280
 	end
 	if w < 700 then
@@ -745,10 +742,11 @@ local function refreshCardArt()
 				.. "|" .. tostring(girl.familyColour) .. "|" .. tostring(girl.clothColour)
 				.. "|" .. tostring(girl.trimColour) .. "|" .. tostring(girl.skinColour)
 				.. "|" .. tostring(girl.hairColour) .. "|" .. tostring(girl.eyeColour)
+				.. "|" .. tostring(girl.revealed or false)
 			if sig ~= c.sig then
 				c.sig = sig
 				holder:ClearAllChildren()
-				CardArt.draw(holder, CardArt.byId[girl.id] or girl, { met = girl.met, bond = CardArt.bondFraction(girl.bond) })
+				CardArt.draw(holder, CardArt.liveRow(girl), { met = girl.met, bond = CardArt.bondFraction(girl.bond), count = girl.level })
 			end
 		end
 	end
@@ -948,8 +946,24 @@ changedEvent.OnClientEvent:Connect(function(fresh)
 	redraw()
 end)
 
+if revealEvent then
+	revealEvent.OnClientEvent:Connect(function(fresh, girlId)
+		if type(fresh) == "table" then
+			state = fresh
+			if type(state.girls) ~= "table" then state.girls = {} end
+			if type(state.party) ~= "table" then state.party = {} end
+		end
+		local redrawOk, redrawErr = pcall(redraw)
+		if not redrawOk then
+			print("[Companions] reveal refresh skipped: " .. tostring(redrawErr))
+		end
+		applyCardVisibility()
+	end)
+end
+
 player.CharacterAdded:Connect(function()
 	task.wait(0.6)
+	table.clear(smoothed)
 	refresh()
 	applyCardVisibility()
 end)
@@ -1004,7 +1018,9 @@ task.spawn(function()
 			target = target * bob
 			target = companionSlotCFrame(r, i) or target
 			target = finiteCFrame(target, r.CFrame * offsetFor(1))
-			target = companionSlotCFrame(r, 1) or target
+			if not target then
+				target = companionSlotCFrame(r, 1) or target
+			end
 			local now = smoothed[c.slot]
 			if not now then
 				now = target

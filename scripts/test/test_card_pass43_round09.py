@@ -16,7 +16,7 @@ class T(unittest.TestCase):
             "local camera = workspace.CurrentCamera",
             "if w ~= w or w < 1 or w == math.huge then",
             "if w < 700 then\n\t\treturn 1\n\tend",
-            "if w < 1100 then\n\t\treturn 2\n\tend",
+            "if w < 1280 then\n\t\treturn 2\n\tend",
             "return MAX_CARDS",
         ):
             self.assertIn(token, helper, token)

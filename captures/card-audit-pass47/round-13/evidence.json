@@ -1,0 +1,7 @@
+{
+  "round": 13,
+  "test": "scripts/test/test_card_pass47_round13.py",
+  "title": "Pass 47 round 13: Refreshing state after rejoin or respawn uses a pcall and keeps the last good state.",
+  "fail_first_base": "4ac420981",
+  "result": "fixed; test passes"
+}

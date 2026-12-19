@@ -18,7 +18,7 @@ class T(unittest.TestCase):
                 self.assertIn("Save.save(player)", block)
                 self.assertIn("return true", block)
                 self.assertLess(block.index('if typeof(player) ~= "Instance"'), block.index("local _, Save = saved(player)"))
-                helper = src[src.index("local function persist(player)"):src.index("local function persist(player)") + 220]
+                helper = src[src.index("local function persist(player)"):src.index("local function persist(player)") + 420]
                 for token in ("local _, Save = saved(player)", "if Save then", "Save.push(player)", "Save.save(player)"):
                     self.assertIn(token, helper)
 

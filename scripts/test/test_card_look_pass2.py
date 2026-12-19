@@ -98,7 +98,7 @@ class FlipDetail(unittest.TestCase):
         self.assertIn("detailPanel = Instance.new(\"TextButton\")", src)
         self.assertIn("detailPanel.BackgroundColor3 = Color3.fromRGB(54, 47, 40)", src)
         self.assertIn("detailPage = Instance.new(\"Frame\")", src)
-        self.assertIn("CardArt.draw(detailCard, row, { met = girl.met, bond = bondValue })", src)
+        self.assertIn("CardArt.draw(detailCard, row, { met = girl.met, bond = bondValue, count = girl.level })", src)
         self.assertIn("CardArt.page(detailPage, row, { met = girl.met, bond = bondValue, count = girl.level })", src)
         self.assertIn("openDetail(girl)", src)
         self.assertIn("detailCard.Position = UDim2.fromOffset(math.floor((m.innerW - m.cardW) / 2), DETAIL_PAD)", src)

@@ -5,6 +5,12 @@
 Fix/tests 687bf0041; origin ab6301762 merged keeping both sides in eacfe9a85; 20 fail-first tests then OK; proof captures/npc-audit-pass47/; doc docs/NPC-AUDIT-PASS47.md; 20 npc pass 47 TEST ONLY ledger rows.
 Final count mirror 9029; TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine untouched; TahaLaptop Studio Play check owed; no NPC pass 48 started.
 
+### [2026-12-18 23:00 CST] FROM: BUCK
+
+**claim holds; card audit pass 47 closed on the repo side: 20 fresh TEST ONLY live-session state rounds, focused 20 OK, card suite 1078 OK (skipped=34), 0 Play frames (TEST ONLY)**
+
+Fix/tests commit 7ebb2786f on base 4ac420981; 20 fail-first live-session state rounds failed first (failures=18, errors=2), focused 20 OK, card suite 1078 OK (skipped=34); proof captures/card-audit-pass47/round-01..20/, doc docs/CARD-AUDIT-PASS47.md, 20 TEST ONLY ledger rows.
+TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy 13 read-only files, Pickaxe.luau, Tools.luau, movement and mine untouched; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS47 owed.
 ### [2026-12-18 22:59 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 80 tier pass closed on the repo side: Carry and Juice map all eight ladder ids (wood, stone, copper, iron, gold, crystal, obsidian, uranium) by exact string with no default tier, HG_PickCarryTier reports the tool tier key or nil and clears with carry flags, Juice pickNow and profileNow use the exact tier profile row, swingSlash stays silent on bare hand or unknown tier, bind prints the exact tier key, ready prints list all eight ids; 20 new fail-first tests, focused pickaxe 1921 OK (skipped=227), movement 65 OK, TEST ONLY**

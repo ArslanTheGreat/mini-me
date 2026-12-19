@@ -1,0 +1,7 @@
+{
+  "round": 8,
+  "test": "scripts/test/test_card_pass47_round08.py",
+  "title": "Pass 47 round 08: Floating cards keep their own slot offsets and never fall back to slot 1 over slot 2 or 3.",
+  "fail_first_base": "4ac420981",
+  "result": "fixed; test passes"
+}
