@@ -1,0 +1,11 @@
+{
+  "round": 17,
+  "title": "Visible page reopen detail reflow helper",
+  "test": "scripts/test/test_card_pass44_round17.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "reflowVisibleDetail re-runs layoutDetail when visible page reopens.",
+  "proof": "captures/card-audit-pass44/round-17/checks.log"
+}

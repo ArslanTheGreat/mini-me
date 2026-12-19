@@ -1,0 +1,11 @@
+{
+  "round": 19,
+  "title": "Server push clean party before concat",
+  "test": "scripts/test/test_card_pass44_round19.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "push filters party to non-empty strings before table.concat attributes.",
+  "proof": "captures/card-audit-pass44/round-19/checks.log"
+}

@@ -173,7 +173,7 @@ local function crown(pos, size, s)
 		local dep = w * (1.2 - i * 0.11)
 		-- close over the trunk tip: every plate stays inside the 8 studs a trunk may sit below a
 		-- crown, so a plate can never read as a crown with no trunk under it
-		local y = pos.Y + math.min(i * 1.3, 6.0)
+		local y = pos.Y + math.min(i * 1.3, 6.0) - 0.85
 		local cf = CFrame.new(pos.X + (((s + i * 3) % 5) - 2) * 0.9, y, pos.Z + (((s + i * 7) % 5) - 2) * 0.9)
 			* CFrame.Angles(math.rad(((s + i * 5) % 9) - 4), math.rad((s + i * 41) % 360), math.rad(((s + i * 3) % 7) - 3))
 		part("Crown plate", cf, Vector3.new(wid, 0.9, dep), (i % 3 == 0) and P.umber or ((i % 3 == 1) and P.olive or P.mossDeep), M.LeafyGrass)

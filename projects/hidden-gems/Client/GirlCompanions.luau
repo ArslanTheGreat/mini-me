@@ -668,6 +668,24 @@ local function cardViewportLimit(): number
 	return MAX_CARDS
 end
 
+local function cardViewportSlots(viewW): number
+	local w = tonumber(viewW)
+	if w == nil then
+		local camera = workspace.CurrentCamera
+		w = (camera and camera.ViewportSize and tonumber(camera.ViewportSize.X)) or 1280
+	end
+	if w ~= w or w < 1 or w == math.huge or w == -math.huge then
+		w = 1280
+	end
+	if w < 700 then
+		return 1
+	end
+	if w < 1280 then
+		return 2
+	end
+	return MAX_CARDS
+end
+
 local function rebuildCards()
 	for _, c in ipairs(cards) do
 		c.part:Destroy()
@@ -716,6 +734,12 @@ local function overlayOpen(): boolean
 	if not pg then
 		return true
 	end
+	local attrOk, attrEdge = pcall(function()
+		return pg:GetAttribute("EdgeMenu")
+	end)
+	if not attrOk then
+		return true
+	end
 	local edge = pg:GetAttribute("EdgeMenu")
 	if type(edge) == "string" and string.find(edge, "%S") then
 		return true
@@ -731,6 +755,25 @@ local function overlayOpen(): boolean
 		return true
 	end
 	if revealCard == "1" or revealCard == "True" then
+		return true
+	end
+	local function talkFlagOpen(): boolean
+		local ok, value = pcall(function()
+			return pg:GetAttribute("HG_TalkOpen")
+		end)
+		if not ok then
+			return true
+		end
+		if value == true or value == 1 then
+			return true
+		end
+		if type(value) == "string" then
+			local low = string.lower(string.match(value, "^%s*(.-)%s*$") or "")
+			return low == "true" or low == "1"
+		end
+		return false
+	end
+	if talkFlagOpen() then
 		return true
 	end
 	local function safeReveal(guiName: string, childName: string): boolean
@@ -795,7 +838,18 @@ local function overlayOpen(): boolean
 	if talkOpen == true or talkOpen == 1 or talkOpen == "true" or talkOpen == "1" or talkOpen == "True" then
 		return true
 	end
+	if talkFlagOpen() then
+		return true
+	end
 	return false
+end
+
+local function applyCardVisibility()
+	local show = cardsOn and not overlayOpen()
+	local limit = cardViewportSlots()
+	for i, c in ipairs(cards) do
+		c.gui.Enabled = show and i <= limit
+	end
 end
 
 -- ---------------------------------------------------------------- refresh
@@ -814,6 +868,7 @@ local function redraw()
 			c.gui.Enabled = false
 		end
 	end
+	applyCardVisibility()
 end
 
 local function refresh()
@@ -845,6 +900,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 				c.gui.Enabled = false
 			end
 		end
+		applyCardVisibility()
 		print(string.format("[Companions] floating cards %s", cardsOn and "on" or "off"))
 	end
 end)
@@ -875,6 +931,14 @@ task.spawn(function()
 				c.gui.Enabled = show
 			end
 			if i > cardViewportLimit() then
+				c.gui.Enabled = false
+			end
+		end
+		local slotLimit = cardViewportSlots()
+		for i, c in ipairs(cards) do
+			if i <= slotLimit and show and not c.gui.Enabled then
+				c.gui.Enabled = true
+			elseif i > slotLimit and c.gui.Enabled then
 				c.gui.Enabled = false
 			end
 		end

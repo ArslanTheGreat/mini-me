@@ -1,0 +1,24 @@
+=== FAIL FIRST (HEAD 08ead204c) exit 1 ===
+test_render_transition_restore (scripts.test.test_card_pass44_round11.T.test_render_transition_restore) ... FAIL
+
+======================================================================
+FAIL: test_render_transition_restore (scripts.test.test_card_pass44_round11.T.test_render_transition_restore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass44-base/scripts/test/test_card_pass44_round11.py", line 19, in test_render_transition_restore
+    self.assertIn(token, loop, token)
+AssertionError: 'local slotLimit = cardViewportSlots()' not found in 'RunService.RenderStepped:Connect(function(dt)\n\t\tlocal show = cardsOn and not overlayOpen()\n\t\tfor i, c in ipairs(cards) do\n\t\t\tif c.gui.Enabled ~= show then\n\t\t\t\tc.gui.Enabled = show\n\t\t\tend\n\t\t\tif i > cardViewportLimit() then\n\t\t\t\tc.gui.Enabled = false\n\t\t\tend\n\t\tend\n\t\tif not show then\n\t\t\treturn\n\t\tend\n\t\tlocal r = root()\n\t\tif not r then\n\t\t\treturn\n\t\tend\n\t\tlocal t = os.clock() - t0\n\t\t-- the card breathes, and only a met girl\'s card does\n\t\tfor i, c in ipairs(cards) do\n\t\t\tlocal girl = girlById(c.girlId)\n\t\t\tif girl and girl.met then\n\t\t\t\tlocal breathe = 1 + math.sin(t * 1.1 + i) * 0.012\n\t\t\t\tc.gui.Size = UDim2.fromScale(CARD_W_SCALE * breathe, CARD_H_SCALE * breathe)\n\t\t\telseif girl then\n\t\t\t\tc.gui.Size = UDim2.fromScale(CARD_W_SCALE, CARD_H_SCALE)\n\t\t\tend\n\t\tend\n\t\tfor i, c in ipairs(cards) do\n\t\t\tlocal target = r.CFrame * offsetFor(i)\n\t\t\tlocal bob = CFrame.new(0, math.sin(t * 1.5 + i) * 0.12, 0)\n\t\t\ttarget = target * bob\n\t\t\ttarget = finiteCFrame(target, r.CFrame * offsetFor(1))\n\t\t\tlocal now = smoothed[c.slot]\n\t\t\tif not now then\n\t\t\t\tnow = target\n\t\t\telse\n\t\t\t\t-- a slow lerp gives the card its lag and its turn as the player runs\n\t\t\t\tnow = now:Lerp(target, math.clamp(dt * 9, 0, 1))\n\t\t\tend\n\t\t\tnow = finiteCFrame(now, target)\n\t\t\tsmoothed[c.slot] = now\n\t\t\tc.part.CFrame = now\n\t\tend\n\tend)\n\tprint(string.format("[Companions] %d floating cards, cards %s", #cards, cardsOn and "on" or "off"))\nend)\n' : local slotLimit = cardViewportSlots()
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+=== AFTER FIX exit 0 ===
+test_render_transition_restore (scripts.test.test_card_pass44_round11.T.test_render_transition_restore) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+

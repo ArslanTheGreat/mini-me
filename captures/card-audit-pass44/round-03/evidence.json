@@ -1,0 +1,11 @@
+{
+  "round": 3,
+  "title": "Face split finite rectangles and zero gap",
+  "test": "scripts/test/test_card_pass44_round03.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "faceSplitOk validates finiteRect for HERO and DATA and requires zero gap.",
+  "proof": "captures/card-audit-pass44/round-03/checks.log"
+}

@@ -1412,6 +1412,18 @@ detailPage.BackgroundTransparency = 1
 detailPage.ZIndex = 38
 detailPage.Parent = detailContent
 
+local function finiteViewport(viewW, viewH)
+	local w = tonumber(viewW) or 320
+	local h = tonumber(viewH) or 480
+	if w ~= w or w < 1 or w == math.huge or w == -math.huge then
+		w = 320
+	end
+	if h ~= h or h < 1 or h == math.huge or h == -math.huge then
+		h = 480
+	end
+	return w, h
+end
+
 local function detailMetrics(viewW, viewH)
 	if type(viewW) ~= "number" or viewW ~= viewW or viewW < 1 or viewW == math.huge then
 		viewW = 320
@@ -1419,6 +1431,7 @@ local function detailMetrics(viewW, viewH)
 	if type(viewH) ~= "number" or viewH ~= viewH or viewH < 1 or viewH == math.huge then
 		viewH = 480
 	end
+	viewW, viewH = finiteViewport(viewW, viewH)
 	local panelW = math.min(DETAIL_MAX_W, math.max(200, viewW - DETAIL_MARGIN * 2))
 	local panelH = math.max(160, math.min(DETAIL_MAX_H, viewH - DETAIL_MARGIN * 2))
 	local innerW = panelW - DETAIL_PAD * 2 - 4
@@ -1433,6 +1446,8 @@ local function detailMetrics(viewW, viewH)
 	local cardX = math.max(0, math.floor((innerW - cardW) / 2))
 	local cardY = DETAIL_PAD
 	return {
+		viewW = viewW,
+		viewH = viewH,
 		panelW = panelW,
 		panelH = panelH,
 		innerW = innerW,
@@ -1495,6 +1510,29 @@ page:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
 	end
 end)
 
+local detailViewportConn = nil
+local detailBoundCamera = nil
+local function bindDetailViewport()
+	local camera = workspace.CurrentCamera
+	if camera == detailBoundCamera then
+		return
+	end
+	detailBoundCamera = camera
+	if detailViewportConn then
+		detailViewportConn:Disconnect()
+		detailViewportConn = nil
+	end
+	if camera then
+		detailViewportConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+			if detail and detail.Visible then
+				layoutDetail()
+			end
+		end)
+	end
+end
+bindDetailViewport()
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindDetailViewport)
+
 openDetail = function(target)
 	local girl = nil
 	if type(target) == "table" then
@@ -1547,6 +1585,12 @@ openDetail = function(target)
 	detail.Visible = true
 	if not sameGirl then
 		detailScroll.CanvasPosition = Vector2.zero
+	end
+	if sameGirl then
+		local sameY = detailScroll.CanvasPosition.Y
+		if sameY ~= sameY or sameY == math.huge or sameY == -math.huge then
+			detailScroll.CanvasPosition = Vector2.new(0, 0)
+		end
 	end
 	layoutDetail()
 	local bondValue = CardArt.bondFraction(girl.bond)
@@ -2907,6 +2951,12 @@ function refreshAllNow()
 end
 
 -- Pass 90: the CARDS button is gone. C still opens the page, and the bag has a CARDS slot that calls this.
+local function resetCollectionScroll()
+	if scroll and scroll.CanvasPosition.Y ~= 0 then
+		scroll.CanvasPosition = Vector2.new(0, 0)
+	end
+end
+
 closePage = function()
 	page.Visible = false
 	if detail then
@@ -2917,6 +2967,7 @@ closePage = function()
 	if detailPage then detailPage:ClearAllChildren() end
 	if detailScroll then detailScroll.CanvasPosition = Vector2.zero end
 	if scroll then scroll.CanvasPosition = Vector2.zero end
+	resetCollectionScroll()
 	pcall(function()
 		if playerGui:GetAttribute("EdgeMenu") == "CARDS" then
 			playerGui:SetAttribute("EdgeMenu", nil)
@@ -2937,6 +2988,12 @@ local function openPage()
 	layoutFilters()
 	drawPageNow()
 end
+local function reflowVisibleDetail()
+	if page.Visible and detail and detail.Visible then
+		layoutDetail()
+	end
+end
+
 local function togglePage(on)
 	local show = if type(on) == "boolean" then on else not page.Visible
 	if show then
@@ -2946,6 +3003,7 @@ local function togglePage(on)
 			if detail and detail.Visible then
 				layoutDetail()
 			end
+			reflowVisibleDetail()
 		else
 			openPage()
 		end
