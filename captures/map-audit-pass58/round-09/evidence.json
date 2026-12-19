@@ -1,0 +1,14 @@
+{
+  "pass": 58,
+  "round": 9,
+  "map_file": "projects/hidden-gems/src/client/ZoneSoundscape.luau (map-only, no BETA copy)",
+  "area": "ZoneSoundscape bench picks indoor",
+  "fault": "Surface refresh did not choose indoor at the bench or street outside.",
+  "fix": "When neither cinder nor abyss applies, zone = indoor if inside_bench(point) else street.",
+  "test": "scripts/test/test_map_pass58_round09.py",
+  "failed_first": "Ran 20 tests FAILED (failures=17, errors=3; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "4ec71e699",
+  "studio_play_frames": 0,
+  "test_only": true
+}

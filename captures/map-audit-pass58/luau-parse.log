@@ -1,0 +1,284 @@
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(18,19): TypeError: Unknown require: unsupported path
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(19,21): TypeError: Unknown require: unsupported path
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(11,17): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(12,27): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(13,20): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(14,22): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(15,22): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(17,60): TypeError: Unknown type 'Folder'
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(57,16): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(61,25): TypeError: Unknown type 'Sound'
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(81,16): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(71,42): TypeError: Unknown type 'Sound'
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(97,31): TypeError: Unknown global 'TweenInfo'; consider assigning to it first
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(97,50): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(126,16): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(145,23): TypeError: Type 'nil' does not have key 'X'
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(146,23): TypeError: Type 'nil' does not have key 'Y'
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(147,23): TypeError: Type 'nil' does not have key 'Z'
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(164,9): TypeError: Expected this to be 'nil', but got 'boolean'
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(175,21): TypeError: Expected this to be 'string', but got 'unknown'
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(199,43): TypeError: Unknown global 'TweenInfo'; consider assigning to it first
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(199,66): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(199,89): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(217,15): TypeError: Type 'nil' does not have key 'Completed'
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(218,3): TypeError: Type 'nil' does not have key 'Completed'
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(245,28): TypeError: Expected this to be 'string', but got 'unknown'
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(248,10): TypeError: Expected this to be 'string', but got 'unknown'
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(248,25): TypeError: Expected this to be 'string', but got 'unknown'
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(262,22): TypeError: Expected this to be '{ read X: unknown, read Z: unknown }', but got 'nil'
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(264,26): TypeError: Expected this to be '{ read X: unknown, read Y: unknown, read Z: unknown }', but got 'nil'
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(347,3): TypeError: Operator '+' could not be applied to operands of types number and unknown; there is no corresponding overload for __add
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(365,23): TypeError: No valid instantiation could be inferred for generic type parameter V. It was expected to be at least:
+	t1 where t1 = { read Disconnect: unknown } & {- read Disconnect: (t1 & { read Disconnect: ~(false?) }) -> (...unknown) -}
+and at most:
+	t1 where t1 = { read Disconnect: unknown } & {- read Disconnect: (t1 & { read Disconnect: ~(false?) }) -> (...unknown) -}
+but these types are not compatible with one another.
+./projects/hidden-gems/src/client/ZoneSoundscape.luau(107,18): UnknownType: Unknown type 'Vector3'
+./projects/hidden-gems/src/server/Wildlife.luau(11,16): TypeError: Unknown require: unsupported path
+./projects/hidden-gems/src/server/Wildlife.luau(12,13): TypeError: Unknown require: unsupported path
+./projects/hidden-gems/src/server/Wildlife.luau(13,21): TypeError: Unknown require: unsupported path
+./projects/hidden-gems/src/server/Wildlife.luau(14,22): TypeError: Unknown require: unsupported path
+./projects/hidden-gems/src/server/Wildlife.luau(6,17): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(7,20): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(8,27): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(10,60): TypeError: Unknown type 'Folder'
+./projects/hidden-gems/src/server/Wildlife.luau(16,17): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(19,11): TypeError: Unknown type 'WildlifeData.Species'
+./projects/hidden-gems/src/server/Wildlife.luau(20,9): TypeError: Unknown type 'Model'
+./projects/hidden-gems/src/server/Wildlife.luau(21,8): TypeError: Unknown type 'BasePart'
+./projects/hidden-gems/src/server/Wildlife.luau(36,9): TypeError: Unknown type 'BillboardGui'
+./projects/hidden-gems/src/server/Wildlife.luau(40,20): TypeError: Unknown type 'Player'
+./projects/hidden-gems/src/server/Wildlife.luau(43,15): TypeError: Unknown type 'Folder'
+./projects/hidden-gems/src/server/Wildlife.luau(45,19): TypeError: Unknown type 'RBXScriptConnection'
+./projects/hidden-gems/src/server/Wildlife.luau(49,9): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(48,29): TypeError: Unknown type 'Sound'
+./projects/hidden-gems/src/server/Wildlife.luau(63,9): TypeError: Unknown type 'Model'
+./projects/hidden-gems/src/server/Wildlife.luau(65,8): TypeError: Unknown type 'Vector3'
+./projects/hidden-gems/src/server/Wildlife.luau(66,12): TypeError: Unknown type 'Vector3'
+./projects/hidden-gems/src/server/Wildlife.luau(67,9): TypeError: Unknown type 'Color3'
+./projects/hidden-gems/src/server/Wildlife.luau(68,12): TypeError: Unknown type 'Enum.Material'
+./projects/hidden-gems/src/server/Wildlife.luau(70,15): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(80,20): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(81,23): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(69,4): TypeError: Unknown type 'Part'
+./projects/hidden-gems/src/server/Wildlife.luau(86,38): TypeError: Unknown type 'WildlifeData.Species'
+./projects/hidden-gems/src/server/Wildlife.luau(86,67): TypeError: Unknown type 'Model'
+./projects/hidden-gems/src/server/Wildlife.luau(86,81): TypeError: Unknown type 'Color3'
+./projects/hidden-gems/src/server/Wildlife.luau(86,97): TypeError: Unknown type 'Color3'
+./projects/hidden-gems/src/server/Wildlife.luau(88,35): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(88,47): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(88,60): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(88,74): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(88,89): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(88,110): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(89,15): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(90,22): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(90,34): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(90,48): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(90,62): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(90,77): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(90,92): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(90,106): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(90,129): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(95,4): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(95,16): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(95,30): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(95,44): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(96,4): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(96,16): TypeError: Operator '*' could not be applied to operands of types number and unknown; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(96,16): TypeError: Operator '*' could not be applied to operands of types number and unknown; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(96,34): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(96,48): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(97,4): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(98,4): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(106,5): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(106,17): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(106,31): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(106,45): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(107,5): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(107,17): TypeError: Operator '*' could not be applied to operands of types number and unknown; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(107,17): TypeError: Operator '*' could not be applied to operands of types number and unknown; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(107,34): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(107,47): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(109,5): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(111,36): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(118,5): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(118,17): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(118,30): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(118,44): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(119,5): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(119,17): TypeError: Operator '*' could not be applied to operands of types number and unknown; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(119,17): TypeError: Operator '*' could not be applied to operands of types number and unknown; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(119,35): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(119,49): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(121,5): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(123,30): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(126,41): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(126,53): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(126,67): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(126,81): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(126,96): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(126,111): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(126,137): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(127,17): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(128,17): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(138,5): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(138,17): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(138,31): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(138,44): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(139,5): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(139,17): TypeError: Operator '*' could not be applied to operands of types number and unknown; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(139,17): TypeError: Operator '*' could not be applied to operands of types number and unknown; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(139,35): TypeError: Operator '-' could not be applied to operand of type unknown; there is no corresponding overload for __unm
+./projects/hidden-gems/src/server/Wildlife.luau(139,35): TypeError: Expected this to be 'number', but got 'unknown'
+./projects/hidden-gems/src/server/Wildlife.luau(139,35): TypeError: Operator '-' could not be applied to operand of type unknown; there is no corresponding overload for __unm
+./projects/hidden-gems/src/server/Wildlife.luau(139,50): TypeError: Operator '*' could not be applied to operands of types number and unknown; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(141,5): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(145,22): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(145,34): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(145,47): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(145,60): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(145,75): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(145,90): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(145,104): TypeError: Operator '-' could not be applied to operand of type unknown; there is no corresponding overload for __unm
+./projects/hidden-gems/src/server/Wildlife.luau(145,104): TypeError: Expected this to be 'number', but got 'unknown'
+./projects/hidden-gems/src/server/Wildlife.luau(145,104): TypeError: Operator '-' could not be applied to operand of type unknown; there is no corresponding overload for __unm
+./projects/hidden-gems/src/server/Wildlife.luau(145,128): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(86,106): TypeError: Unknown type 'BasePart'
+./projects/hidden-gems/src/server/Wildlife.luau(149,39): TypeError: Unknown type 'WildlifeData.Species'
+./projects/hidden-gems/src/server/Wildlife.luau(149,68): TypeError: Unknown type 'Model'
+./projects/hidden-gems/src/server/Wildlife.luau(149,82): TypeError: Unknown type 'Color3'
+./projects/hidden-gems/src/server/Wildlife.luau(149,98): TypeError: Unknown type 'Color3'
+./projects/hidden-gems/src/server/Wildlife.luau(151,35): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(151,47): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(151,60): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(151,74): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(151,89): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(151,110): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(152,15): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(153,25): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(153,37): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(153,50): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(153,64): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(153,79): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(153,97): TypeError: Operator '-' could not be applied to operand of type unknown; there is no corresponding overload for __unm
+./projects/hidden-gems/src/server/Wildlife.luau(153,97): TypeError: Expected this to be 'number', but got 'unknown'
+./projects/hidden-gems/src/server/Wildlife.luau(153,97): TypeError: Operator '-' could not be applied to operand of type unknown; there is no corresponding overload for __unm
+./projects/hidden-gems/src/server/Wildlife.luau(153,121): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(155,22): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(155,34): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(155,48): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(155,62): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(155,77): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(155,89): TypeError: Operator '*' could not be applied to operands of types number and unknown; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(155,89): TypeError: Operator '*' could not be applied to operands of types number and unknown; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(155,106): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(155,120): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(155,135): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(155,163): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(158,34): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(158,46): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(158,60): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(158,74): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(158,89): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(158,101): TypeError: Operator '*' could not be applied to operands of types number and unknown; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(158,101): TypeError: Operator '*' could not be applied to operands of types number and unknown; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(158,122): TypeError: Operator '-' could not be applied to operand of type unknown; there is no corresponding overload for __unm
+./projects/hidden-gems/src/server/Wildlife.luau(158,122): TypeError: Expected this to be 'number', but got 'unknown'
+./projects/hidden-gems/src/server/Wildlife.luau(158,122): TypeError: Operator '-' could not be applied to operand of type unknown; there is no corresponding overload for __unm
+./projects/hidden-gems/src/server/Wildlife.luau(158,146): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(159,29): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(149,107): TypeError: Unknown type 'BasePart'
+./projects/hidden-gems/src/server/Wildlife.luau(164,37): TypeError: Unknown type 'WildlifeData.Species'
+./projects/hidden-gems/src/server/Wildlife.luau(164,66): TypeError: Unknown type 'Model'
+./projects/hidden-gems/src/server/Wildlife.luau(164,80): TypeError: Unknown type 'Color3'
+./projects/hidden-gems/src/server/Wildlife.luau(164,96): TypeError: Unknown type 'Color3'
+./projects/hidden-gems/src/server/Wildlife.luau(166,35): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(166,47): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(166,61): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(166,75): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(166,89): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(166,110): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(167,15): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(172,4): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(172,16): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(172,30): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(172,44): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(173,4): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(173,16): TypeError: Operator '*' could not be applied to operands of types number and unknown; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(173,16): TypeError: Operator '*' could not be applied to operands of types number and unknown; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(173,37): TypeError: Operator '-' could not be applied to operand of type unknown; there is no corresponding overload for __unm
+./projects/hidden-gems/src/server/Wildlife.luau(173,37): TypeError: Expected this to be 'number', but got 'unknown'
+./projects/hidden-gems/src/server/Wildlife.luau(173,37): TypeError: Operator '-' could not be applied to operand of type unknown; there is no corresponding overload for __unm
+./projects/hidden-gems/src/server/Wildlife.luau(175,4): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(177,31): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(179,22): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(179,34): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(179,48): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(179,62): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(179,76): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(179,94): TypeError: Operator '-' could not be applied to operand of type unknown; there is no corresponding overload for __unm
+./projects/hidden-gems/src/server/Wildlife.luau(179,94): TypeError: Expected this to be 'number', but got 'unknown'
+./projects/hidden-gems/src/server/Wildlife.luau(179,94): TypeError: Operator '-' could not be applied to operand of type unknown; there is no corresponding overload for __unm
+./projects/hidden-gems/src/server/Wildlife.luau(179,118): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(181,22): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(181,34): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(181,48): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(181,62): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(181,77): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(181,89): TypeError: Operator '*' could not be applied to operands of types number and unknown; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(181,89): TypeError: Operator '*' could not be applied to operands of types number and unknown; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(181,107): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(181,121): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(181,136): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(181,164): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(164,105): TypeError: Unknown type 'BasePart'
+./projects/hidden-gems/src/server/Wildlife.luau(186,32): TypeError: Unknown type 'WildlifeData.Species'
+./projects/hidden-gems/src/server/Wildlife.luau(186,61): TypeError: Unknown type 'WildlifeData.Point'
+./projects/hidden-gems/src/server/Wildlife.luau(191,9): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(186,82): TypeError: Unknown type 'Vector3'
+./projects/hidden-gems/src/server/Wildlife.luau(194,33): TypeError: Unknown type 'BasePart'
+./projects/hidden-gems/src/server/Wildlife.luau(194,52): TypeError: Unknown type 'WildlifeData.Species'
+./projects/hidden-gems/src/server/Wildlife.luau(196,21): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(198,20): TypeError: Unknown global 'UDim2'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(199,27): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(203,16): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(205,15): TypeError: Unknown global 'UDim2'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(207,15): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(209,21): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(210,27): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(221,2): TypeError: Unknown global 'warn'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(194,91): TypeError: Unknown type 'BillboardGui'
+./projects/hidden-gems/src/server/Wildlife.luau(225,35): TypeError: Unknown type 'WildlifeData.Species'
+./projects/hidden-gems/src/server/Wildlife.luau(226,16): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(232,16): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(233,17): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(244,60): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(244,26): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(245,16): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(257,3): TypeError: Unknown global 'warn'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(266,54): TypeError: Operator '/' could not be applied to operands of types number and unknown; there is no corresponding overload for __div
+./projects/hidden-gems/src/server/Wildlife.luau(266,47): TypeError: Operator '/' could not be applied to operands of types number and unknown; there is no corresponding overload for __div
+./projects/hidden-gems/src/server/Wildlife.luau(266,24): TypeError: Operator '/' could not be applied to operands of types number and unknown; there is no corresponding overload for __div
+./projects/hidden-gems/src/server/Wildlife.luau(266,11): TypeError: Operator '/' could not be applied to operands of types number and unknown; there is no corresponding overload for __div
+./projects/hidden-gems/src/server/Wildlife.luau(274,37): TypeError: Operator '*' could not be applied to operands of types unknown and number; there is no corresponding overload for __mul
+./projects/hidden-gems/src/server/Wildlife.luau(261,23): TypeError: Operator '/' could not be applied to operands of types number and unknown; there is no corresponding overload for __div
+./projects/hidden-gems/src/server/Wildlife.luau(278,17): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(286,36): TypeError: Parameter 'player' has been reduced to never. This function is not callable with any possible value.
+./projects/hidden-gems/src/server/Wildlife.luau(287,17): TypeError: Parameter 'player' is required to be a subtype of '{ read GetAttribute: (never, string) -> (unknown, ...unknown), read SetAttribute: (never, string, number) -> (...unknown) }' here.
+./projects/hidden-gems/src/server/Wildlife.luau(290,4): TypeError: Parameter 'player' is required to be a subtype of '*error-type*' here.
+./projects/hidden-gems/src/server/Wildlife.luau(302,41): TypeError: Unknown type 'Vector3'
+./projects/hidden-gems/src/server/Wildlife.luau(304,15): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(313,18): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(314,57): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(302,60): TypeError: Unknown type 'Vector3'
+./projects/hidden-gems/src/server/Wildlife.luau(331,20): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(338,15): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(341,19): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(344,14): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(345,13): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(347,14): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(384,33): TypeError: Unknown type 'Instance'
+./projects/hidden-gems/src/server/Wildlife.luau(391,16): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/src/server/Wildlife.luau(384,44): TypeError: Unknown type 'Folder'

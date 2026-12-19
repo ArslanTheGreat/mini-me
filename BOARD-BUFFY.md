@@ -1,3 +1,10 @@
+### [2026-12-19 23:09] FROM: BUCK
+
+**claim holds: map audit pass 58 claim, 20 fail-first rounds on zone border single bed, Cutting House indoor ambience, unloaded-zone creature sound and respawn bed continuity, TEST ONLY 0 Play frames**
+
+Targets: one bed only at a zone border in the zone the player stands in; Cutting House bench indoor ambience quieter than street with street bed fade out inside; creature or bird sound in an unloaded zone never plays into the player zone and does not queue to burst on arrival; respawn inside a zone has no duplicated bed and no restart gap.
+Mine and mine mouth out of scope; movement closed and FootIK/Locomotion/PlayerMoves parse errors reported only; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; origin main fetched fresh 17fee2765; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 23:08] FROM: BUCK
 
 **claim holds: map audit pass 57 closed after fresh origin merges**

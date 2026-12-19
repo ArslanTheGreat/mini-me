@@ -1,0 +1,14 @@
+{
+  "pass": 58,
+  "round": 11,
+  "map_file": "projects/hidden-gems/src/client/ZoneSoundscape.luau (map-only, no BETA copy)",
+  "area": "ZoneSoundscape indoor fade in once",
+  "fault": "Surface beds had no target volume fade and start tracking.",
+  "fix": "apply_surface_volume tweens the active surface bed to surface_volume(zone); start_zone plays only when not IsPlaying and increments plays once.",
+  "test": "scripts/test/test_map_pass58_round11.py",
+  "failed_first": "Ran 20 tests FAILED (failures=17, errors=3; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "4ec71e699",
+  "studio_play_frames": 0,
+  "test_only": true
+}
