@@ -1,0 +1,15 @@
+{
+  "pass": 52,
+  "round": 9,
+  "map_file": "projects/hidden-gems-beta/src/server/TownFolk.luau",
+  "map_copy": "projects/hidden-gems/Server/TownFolk.luau",
+  "function": "top-level People",
+  "fault": "TownFolk required the People sibling with an unbounded top-level WaitForChild, so a late sibling hung boot.",
+  "fix": "Wait for People with a 5 s timeout.",
+  "test": "scripts/test/test_map_pass52_round09.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "145476651",
+  "studio_play_frames": 0,
+  "test_only": true
+}

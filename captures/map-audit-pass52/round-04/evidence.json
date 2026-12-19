@@ -1,0 +1,15 @@
+{
+  "pass": 52,
+  "round": 4,
+  "map_file": "projects/hidden-gems-beta/src/server/ZoneLight.luau",
+  "map_copy": "projects/hidden-gems/Server/ZoneLight.luau",
+  "function": "top-level Shared/CaveLight",
+  "fault": "ZoneLight required Shared and CaveLight at top level with unbounded waits and no fallback, so a late shared module hung or red-errored boot.",
+  "fix": "Use a guarded 5 s wait for Shared and CaveLight and a quiet empty fallback with measure, pick and table.",
+  "test": "scripts/test/test_map_pass52_round04.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "145476651",
+  "studio_play_frames": 0,
+  "test_only": true
+}
