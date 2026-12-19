@@ -2721,3 +2721,8 @@ Pass 95 covers mid-swing card/talk prompt open, tool swap or unequip mid-swing, 
 ## Pass 96 world-state survival (19 Dec 2026)
 
 Pass 96 covers held pickaxe and glow across respawn, rejoin, zone teleport (street, plaza, Cutting House, Great Tree route), tier swap while carry is suspended on a ride or card/talk prompt is open, and toast timing against seam break. Carry keeps suspended attrs and the new tier key immediately on suspended swap, clears leftover carry motion on zone teleport, and Juice clears lastArcWall on a new life. Full pass doc: `docs/PICKAXE-FEEL-PASS96.md`. Fix commit `24a293146`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
+## Pass 97 equip entry (19 Dec 2026)
+
+Pass 97 covers auto-equip on join and fresh respawn, phone tool button while riding or card/talk prompt open, backpack pickup after drop, death drop respawn, and fast double tap equip. Carry resets swing once on every fresh attach, same-tool double attach refreshes suspension, and Juice clears timing and arc clock on every fresh bind so carry settles in the same place and no swing starts by itself. Full pass doc: `docs/PICKAXE-FEEL-PASS97.md`. Fix commit `d15e8dc5d`. TEST ONLY, 0 Studio Play frames, no save, no publish.
