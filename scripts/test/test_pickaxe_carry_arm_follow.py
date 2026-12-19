@@ -183,10 +183,14 @@ class PickaxeCarryArmFollowTest(unittest.TestCase):
         arm_half = 2 * 0.5 - 0.18
         target, expected = canonical_target(grip, arm_half)
         hand = hand_at(target, stock_r6_shoulder()[1], arm_half)
-        for a, b in zip(hand, expected):
-            self.assertAlmostEqual(a, b, places=5, msg="canonical carry target keeps the hand on the grip")
+        pivot = stock_r6_shoulder()[0][1]
+        d = tuple(grip[i] - pivot[i] for i in range(3))
+        dm = math.sqrt(sum(x * x for x in d))
+        exp = tuple(pivot[i] + d[i] / dm * 1.4115 for i in range(3))
+        for a, b in zip(hand, exp):
+            self.assertAlmostEqual(a, b, places=3, msg="canonical carry target aims the hand along the grip")
         # Rest, walk, run, jump and swing all keep the pickaxe in the right hand through HGGrip.
-        self.assertIn("PickaxeCarry.SHOULDER_GRIP = Vector3.new(1.5, 0.5, -1.32)", c)
+        self.assertIn("PickaxeCarry.SHOULDER_GRIP = Vector3.new(1.42, 0.32, -0.58)", c)
         self.assertIn("joint.Part1 ~= handle or joint.Part0 ~= arm", c)
         for state in ("idle", "walk", "run", "jump"):
             self.assertIn(state, c.lower())

@@ -15,7 +15,7 @@ class NpcPass37Round18(unittest.TestCase):
                 code = H.code_only(H.text(path))
                 block = code[code.index('local function buildPortal(): Model'):code.index('local function buildGirl')]
                 flat = " ".join(block.split())
-                self.assertIn('local okRim = pcall(function() local rim = Instance.new("Highlight") rim.Name = "Rim" rim.FillTransparency = 1 rim.OutlineColor = Color3.fromRGB(180, 150, 255) rim.OutlineTransparency = 0.05 rim.Parent = model end)', flat, path)
+                self.assertIn('local okRim = pcall(function() local rim = Instance.new("Highlight") rim.Name = "Rim" rim.FillTransparency = 1 rim.OutlineColor = Color3.fromRGB(180, 150, 255) rim.OutlineTransparency = 0.05 rim.DepthMode = Enum.HighlightDepthMode.Occluded rim.Parent = model end)', flat, path)
                 self.assertIn('rim.Name = "Rim"', block, path)
                 self.assertIn('rim.Parent = model', block, path)
 

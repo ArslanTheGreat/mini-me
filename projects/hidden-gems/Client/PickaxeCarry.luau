@@ -51,10 +51,16 @@ PickaxeCarry.CARRY_HEAD_DIR = Vector3.new(0.25, 0.86, 0.44).Unit
 -- in front of the right shoulder, the shaft lies on the right shoulder top, and the head sits
 -- just above and behind the shoulder. The shaft stays right of the head (x > 1) so it never
 -- crosses the head or the left side of the torso.
-PickaxeCarry.SHOULDER_GRIP = Vector3.new(1.5, 0.5, -1.32)
-PickaxeCarry.SHOULDER_HEAD_DIR = Vector3.new(0, 0.55, 1.32).Unit
+PickaxeCarry.SHOULDER_GRIP = Vector3.new(1.42, 0.32, -0.58)
+PickaxeCarry.SHOULDER_HEAD_DIR = Vector3.new(0.08, 0.62, 0.78).Unit
 PickaxeCarry.SHOULDER_PIVOT = Vector3.new(1, 0.5, 0)
-PickaxeCarry.SHOULDER_ARM_LENGTH = 1.4115
+PickaxeCarry.SHOULDER_ARM_LENGTH = 0.78
+-- Pickaxe feel pass 72: shoulder rest angles tip the head slightly out and roll the pick face outward.
+PickaxeCarry.REST_TILT_DEG = 6
+PickaxeCarry.REST_YAW_DEG = -4
+PickaxeCarry.REST_ROLL_DEG = -8
+PickaxeCarry.CARRY_SIDE_CAP = 0.12
+PickaxeCarry.CARRY_BACK_CAP = 0.12
 PickaxeCarry.FEEL_PASS = 8
 PickaxeCarry.FEEL_PASS_54 = 54
 PickaxeCarry.IDLE_REST_ROLL = 0.010
@@ -2321,6 +2327,17 @@ local function feelPose(st, clock, weight)
 	lift = lift - swingDrop * carryWeight
 	local swingLift = if isFiniteNumber(st.swingLift) then math.clamp(st.swingLift, -0.02, 0.02) else 0
 	lift = lift + swingLift * carryWeight
+	-- Pickaxe feel pass 72 round 04: cap side and back carry offsets so walk, run, jump and land never push the pickaxe off the shoulder.
+	local carrySideCap = math.clamp(tonumber(PickaxeCarry.CARRY_SIDE_CAP) or 0.12, 0.02, 0.25)
+	if not isFiniteNumber(carrySideCap) then
+		carrySideCap = 0.12
+	end
+	side = math.clamp(side, -carrySideCap, carrySideCap)
+	local carryBackCap = math.clamp(tonumber(PickaxeCarry.CARRY_BACK_CAP) or 0.12, 0.02, 0.25)
+	if not isFiniteNumber(carryBackCap) then
+		carryBackCap = 0.12
+	end
+	back = math.clamp(back, -carryBackCap, carryBackCap)
 	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut, drop = swingDrop, shift = shift, turnLead = turnLead, flip = strafeFlip, landBoost = landBoost, backStart = backStart, lean = swingLean, swingLift = swingLift, settle = runSettle, walkPush = walkPush, turnExit = turnExit, strafeSettle = strafeSettle, backSettle = backSettle, runPush = runPush, strafePush = strafePush, turnStart = turnStart, walkStop = walkStop, runStop = runStop }
 end
 
@@ -2365,11 +2382,11 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 	local carryInTorso = CFrame.lookAt(shoulder, headEnd)
 	-- Shoulder rest geometry: grip point in front of the right chest, shaft back over the shoulder.
 	local okGrip, rawGrip = finiteVector3(PickaxeCarry.SHOULDER_GRIP)
-	local gripBase = if okGrip and rawGrip then rawGrip else Vector3.new(1.5, 0.5, -1.32)
+	local gripBase = if okGrip and rawGrip then rawGrip else Vector3.new(1.42, 0.32, -0.58)
 	local okShaft, rawShaft = finiteVector3(PickaxeCarry.SHOULDER_HEAD_DIR)
-	local shaftAxis = if okShaft and rawShaft then rawShaft else Vector3.new(0, 0.55, 1.32).Unit
+	local shaftAxis = if okShaft and rawShaft then rawShaft else Vector3.new(0.08, 0.62, 0.78).Unit
 	if shaftAxis.Magnitude < 0.05 then
-		shaftAxis = Vector3.new(0, 0.55, 1.32).Unit
+		shaftAxis = Vector3.new(0.08, 0.62, 0.78).Unit
 	else
 		shaftAxis = shaftAxis.Unit
 	end
@@ -2377,16 +2394,16 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 	local grip = torsoPos + gripBase + Vector3.new(shoulderSide, lift - dip, back - pull)
 	local okPivot, rawPivot = finiteVector3(PickaxeCarry.SHOULDER_PIVOT)
 	local pivotBase = if okPivot and rawPivot then rawPivot else Vector3.new(1, 0.5, 0)
-	local reach = tonumber(PickaxeCarry.SHOULDER_ARM_LENGTH) or 1.4115
+	local reach = tonumber(PickaxeCarry.SHOULDER_ARM_LENGTH) or 0.78
 	if not isFiniteNumber(reach) or reach < 0.5 then
-		reach = 1.4115
+		reach = 0.78
 	end
 	local gripRel = grip - (torsoPos + pivotBase)
 	if gripRel.Magnitude > 0.05 then
 		grip = torsoPos + pivotBase + gripRel.Unit * reach
 	end
 	local rawShaft = shaftAxis + Vector3.new(bend, headLift, headBack)
-	local shaft = if rawShaft.Magnitude < 0.05 then Vector3.new(0, 0.55, 1.32).Unit else rawShaft.Unit
+	local shaft = if rawShaft.Magnitude < 0.05 then Vector3.new(0.08, 0.62, 0.78).Unit else rawShaft.Unit
 	local buttAxis = -shaft
 	local tipsAxis = Vector3.new(0, 0, 1) - shaft * shaft.Z
 	if tipsAxis.Magnitude < 0.05 then
@@ -2395,7 +2412,20 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 		tipsAxis = tipsAxis.Unit
 	end
 	local acrossAxis = tipsAxis:Cross(buttAxis).Unit
-	local handleCF = CFrame.fromMatrix(grip + shaft * 1.265, buttAxis, acrossAxis, tipsAxis)
+	-- Pickaxe feel pass 72 round 03: a small fixed rest tilt, yaw and roll keep the handle on the shoulder and the head untwisted.
+	local restTiltDeg = tonumber(PickaxeCarry.REST_TILT_DEG) or 6
+	if not isFiniteNumber(restTiltDeg) then
+		restTiltDeg = 6
+	end
+	local restYawDeg = tonumber(PickaxeCarry.REST_YAW_DEG) or -4
+	if not isFiniteNumber(restYawDeg) then
+		restYawDeg = -4
+	end
+	local restRollDeg = tonumber(PickaxeCarry.REST_ROLL_DEG) or -8
+	if not isFiniteNumber(restRollDeg) then
+		restRollDeg = -8
+	end
+	local handleCF = CFrame.fromMatrix(grip + shaft * 1.265, buttAxis, acrossAxis, tipsAxis) * CFrame.Angles(math.rad(math.clamp(restTiltDeg, -15, 15)), math.rad(math.clamp(restYawDeg, -15, 15)), math.rad(math.clamp(restRollDeg, -15, 15)))
 	local c1 = if finiteCFrame(carryC1) then carryC1 else CFrame.new(1.265, 0, 0)
 	carryInTorso = handleCF * c1
 	return armCFrame:Inverse() * carryInTorso
@@ -2460,7 +2490,7 @@ local function carryShoulderC0(st, feel): CFrame?
 	local pivot = base.Position
 	local torsoPos = if finiteCFrame(st.torso.CFrame) then st.torso.CFrame.Position else Vector3.zero
 	local okGrip, rawGrip = finiteVector3(PickaxeCarry.SHOULDER_GRIP)
-	local gripBase = if okGrip and rawGrip then rawGrip else Vector3.new(1.5, 0.5, -1.32)
+	local gripBase = if okGrip and rawGrip then rawGrip else Vector3.new(1.42, 0.32, -0.58)
 	local side = if feel and isFiniteNumber(feel.side) then math.clamp(feel.side, -0.25, 0.25) else 0
 	local lift = if feel and isFiniteNumber(feel.lift) then math.clamp(feel.lift, -0.25, 0.25) else 0
 	local back = if feel and isFiniteNumber(feel.back) then math.clamp(feel.back, -0.2, 0.2) else 0
@@ -3142,6 +3172,8 @@ end
 print("[Pick] carry ready: pickaxe slung over the right shoulder unless swinging")
 print("[Pick] carry feel pass 8 ready: run stop, sprint head, strafe run lean, turn run sway, landing head, air rise, air walk cut, landing strafe sway, stage return timings, return back cut")
 print("[Pick] carry feel pass 54 ready: shoulder rest idle roll, walk counter-sway, run bounce, jump tuck roll, landing settle roll")
+
+print("[Carry] feel pass 72 ready: idle shoulder rest sits behind shoulder with rest tilt, yaw and roll; walk, run, jump and land offsets capped")
 
 return PickaxeCarry
 

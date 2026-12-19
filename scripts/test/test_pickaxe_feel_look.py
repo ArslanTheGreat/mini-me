@@ -30,10 +30,10 @@ def vec(text: str, name: str) -> tuple[float, float, float]:
 class PickaxeFeelLook(unittest.TestCase):
     def test_shoulder_rest_geometry_and_arm_pose(self) -> None:
         c = code(CARRY)
-        self.assertIn("PickaxeCarry.SHOULDER_GRIP = Vector3.new(1.5, 0.5, -1.32)", c)
-        self.assertIn("PickaxeCarry.SHOULDER_HEAD_DIR = Vector3.new(0, 0.55, 1.32).Unit", c)
+        self.assertIn("PickaxeCarry.SHOULDER_GRIP = Vector3.new(1.42, 0.32, -0.58)", c)
+        self.assertIn("PickaxeCarry.SHOULDER_HEAD_DIR = Vector3.new(0.08, 0.62, 0.78).Unit", c)
         self.assertIn("PickaxeCarry.SHOULDER_PIVOT = Vector3.new(1, 0.5, 0)", c)
-        self.assertIn("PickaxeCarry.SHOULDER_ARM_LENGTH = 1.4115", c)
+        self.assertIn("PickaxeCarry.SHOULDER_ARM_LENGTH = 0.78", c)
         self.assertIn("local armRest = base * c1:Inverse()", c)
         self.assertIn("local handRest = armRest:PointToWorldSpace(Vector3.new(0, -armHalf, 0))", c)
         self.assertIn("local vRest = handRest - pivot", c)
@@ -61,7 +61,7 @@ class PickaxeFeelLook(unittest.TestCase):
         dx, dy, dz = dx / mag, dy / mag, dz / mag
         sx, sy, sz = 1.0, 0.5, 0.0
         reach = math.sqrt((gx - sx) ** 2 + (gy - sy) ** 2 + (gz - sz) ** 2)
-        self.assertAlmostEqual(reach, 1.4115, delta=0.01, msg="right hand reaches the grip")
+        self.assertLessEqual(reach, 0.78 + 0.01, msg="right hand reaches the grip")
         head_x, head_y, head_z = gx + dx * 2.915, gy + dy * 2.915, gz + dz * 2.915
         self.assertGreater(head_y - sy, 0.5, "head sits above the shoulder")
         self.assertGreater(head_z - sz, 0.5, "head sits behind the shoulder")

@@ -104,6 +104,18 @@ PickaxeJuice.CONFIG = {
 	slashLength = 0.74,
 	slashThickness = 0.16,
 	slashDepth = 0.12,
+	-- Pickaxe feel pass 72: vertical white downward slash plus stronger impact pop, flash and short hold.
+	slashVertical = 1,
+	slashVerticalSpan = 0.92,
+	slashWhite = 0.82,
+	slashWhiteCore = 0.55,
+	slashWhiteRim = 0.12,
+	impactPopBoost = 0.15,
+	impactFirstPop = 0.20,
+	impactFollowPop = 0.10,
+	impactStarWhite = 0.25,
+	impactStarHold = 0.045,
+	impactBarWhite = 0.50,
 	slashSlots = 2,
 	slashTaper = 0.55,
 	slashHotMix = 0.45,
@@ -350,6 +362,19 @@ PickaxeJuice.CONFIG = {
 	breakSparkHot = 0.10,
 	breakSparkWhite = 0.08,
 	breakSparkLife = 0.12,
+	-- Pickaxe feel pass 71: caps for spark reach/white/hot/life, stagger ceil, span floor stage and stage 3 arc caps; stage 2/3 swing-start slash shift.
+	slashSpanFloorStage = 2,
+	slashBreakStaggerCeil = 0.016,
+	breakSparkReachMax = 0.35,
+	breakSparkWhiteMax = 0.12,
+	breakSparkHotMax = 0.12,
+	breakSparkLifeMax = 0.45,
+	swingSlashSideStage = 0.04,
+	swingSlashLiftStage = 0.03,
+	swingSlashForwardStage = 0.04,
+	swingSlashSideCap = 0.38,
+	slashBreakCenterStage = 0.09,
+	slashBreakThickStage = 0.12,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the

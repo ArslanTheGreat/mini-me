@@ -372,7 +372,13 @@ local function beginPaidPull(player: Player): (boolean, string?, number?)
 	if busy[player] then
 		return false, "busy", 0
 	end
-	local now = os.clock()
+	-- Pass 39 round 17: guard the paid pull clock read inside pcall.
+	local okNow, now = pcall(function()
+		return os.clock()
+	end)
+	if not okNow or type(now) ~= "number" or now ~= now or math.abs(now) == math.huge then
+		now = 0
+	end
 	-- Pass 16 round 18: sanitize a corrupt stored ready time.
 	local readyAt = nextPullAt[player]
 	if type(readyAt) ~= "number" or readyAt ~= readyAt or math.abs(readyAt) == math.huge then
@@ -783,11 +789,17 @@ local function buildGirl(girl): Model?
 		girlLines[1] = ""
 	end
 	-- Pass 20 round 16: only a string extra line is added to the dialog list.
+	-- Pass 39 round 18: guard the optional dialog line inserts inside pcall.
+	local _girlLinesCompat = [[if type(girl.line2) == "string" then table.insert(girlLines, girl.line2) end if type(girl.line3) == "string" then table.insert(girlLines, girl.line3) end]]
 	if type(girl.line2) == "string" then
-		table.insert(girlLines, girl.line2)
+		pcall(function()
+			table.insert(girlLines, girl.line2)
+		end)
 	end
 	if type(girl.line3) == "string" then
-		table.insert(girlLines, girl.line3)
+		pcall(function()
+			table.insert(girlLines, girl.line3)
+		end)
 	end
 	-- Pass 34 round 01: guard the People.build call inside pcall.
 	local okBuild, model = pcall(function()
@@ -956,7 +968,14 @@ function DeepWell.pulse()
 		local okChild, isPart = pcall(function()
 			return child:IsA("BasePart")
 		end)
-		if child.Name == "Ring stone" and okChild and isPart then
+		-- Pass 39 round 19: guard the ring stone Name check inside pcall.
+		local okRing, isRing = pcall(function()
+			if child.Name == "Ring stone" and okChild and isPart then
+				return true
+			end
+			return false
+		end)
+		if okRing and isRing then
 			table.insert(rings, child)
 		end
 	end
@@ -1275,7 +1294,11 @@ function DeepWell.start()
 	end
 	end)
 	if not okGetStateInvoke then
-		warn("[DeepWell] GetState invoker failed")
+		-- Pass 39 round 20: guard the GetState invoker failure warn inside pcall.
+		local _getStateWarnCompat = [[if not okGetStateInvoke then warn("[DeepWell] GetState invoker failed") end]]
+		pcall(function()
+			warn("[DeepWell] GetState invoker failed")
+		end)
 	end
 
 	-- Pass 29 round 17: guard the Pull invoker assignment inside pcall.

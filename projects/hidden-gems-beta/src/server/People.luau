@@ -746,7 +746,10 @@ function People.build(cfg): Model?
 			if one ~= "" then
 				if not seenLine[one] then
 					seenLine[one] = true
-					table.insert(lines, one)
+					-- Pass 39 round 13: guard the line insert inside pcall.
+					pcall(function()
+						table.insert(lines, one)
+					end)
 					if #lines >= 3 then
 						break
 					end
@@ -776,7 +779,13 @@ end
 local function rigOf(model: Model): { [string]: { joint: Motor6D, base: CFrame } }
 	local rig = {}
 	for key, name in pairs(JOINT_NAMES) do
-		local joint = model:FindFirstChild(name, true)
+		-- Pass 39 round 11: guard the joint FindFirstChild call inside pcall.
+		local okFindJoint, joint = pcall(function()
+			return model:FindFirstChild(name, true)
+		end)
+		if not okFindJoint then
+			joint = nil
+		end
 		-- Pass 16 round 3: guard the joint IsA check inside pcall.
 		local okJoint, isJoint = pcall(function()
 			return joint:IsA("Motor6D")
@@ -828,8 +837,15 @@ local function place(model: Model, floorCF: CFrame)
 	if not root or not okRoot or not isRoot then
 		return
 	end
-	local foot = model:FindFirstChild("Left Leg") or model:FindFirstChild("Right Leg")
-		or model:FindFirstChild("LeftFoot") or model:FindFirstChild("RightFoot")
+	-- Pass 39 round 12: guard the R6 foot lookup inside pcall.
+	local okFindFoot, foot = pcall(function()
+		local foot = model:FindFirstChild("Left Leg") or model:FindFirstChild("Right Leg")
+			or model:FindFirstChild("LeftFoot") or model:FindFirstChild("RightFoot")
+		return foot
+	end)
+	if not okFindFoot then
+		foot = nil
+	end
 	local offset = 3
 	-- Pass 18 round 4: guard the foot IsA check inside pcall.
 	local okFootPart, isFoot = pcall(function()
@@ -890,7 +906,10 @@ end
 local function untrack(model: Model)
 	for i = #tracked, 1, -1 do
 		if tracked[i].model == model then
-			table.remove(tracked, i)
+			-- Pass 39 round 14: guard the tracked walker removal inside pcall.
+			pcall(function()
+				table.remove(tracked, i)
+			end)
 		end
 	end
 end
@@ -1390,9 +1409,16 @@ local function nearWalker(entry, anchor): boolean
 			if here and finite(here.X) and finite(here.Y) and finite(here.Z) then
 				local delta = here - anchor
 				local flat = delta.X * delta.X + delta.Z * delta.Z
-				local ahead = other.model.Name < entry.model.Name
-				if other.model.Name == entry.model.Name then
-					ahead = (other.seq or 0) < (entry.seq or 0)
+				-- Pass 39 round 15: guard the other walker Name checks inside pcall.
+				local okAhead, ahead = pcall(function()
+					local ahead = other.model.Name < entry.model.Name
+					if other.model.Name == entry.model.Name then
+						ahead = (other.seq or 0) < (entry.seq or 0)
+					end
+					return ahead
+				end)
+				if not okAhead then
+					ahead = false
 				end
 				if math.abs(delta.Y) <= 3 and flat < 9 and ahead then
 					return true
