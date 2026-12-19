@@ -1,3 +1,8 @@
+## 2026-12-19 00:37 CST - card audit pass 52 closed (TEST ONLY)
+
+- Card audit pass 52 landed on main `943c86477` base with fix/tests `bd2739f9b`: 20 fresh fail-first zone hint, locked detail and first-run rounds; focused 20 OK; card suite 1178 OK (skipped=34); count mirror 9389 before origin merge; proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/card-audit-pass52/, doc CARD-AUDIT-PASS52.md; BETA/map CardArt and GirlCardsClient byte-identical.
+- Fixes: locked detail zone hint equals the face hint and old wrong mine placeholder removed; Complete requires all 43 met and a non-empty fully met visible filter; all 43 roster zone hints match the map's six zone names; first-run mica and tabs checked. Owed: TahaLaptop Studio Play check of pass 52 items 1-4; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
+
 ## 2026-12-19 00:22 CST - card audit pass 51 closed (TEST ONLY)
 
 - Card audit pass 51 landed on main `63e930868` base with fix/tests `c83031174`: 20 fresh fail-first met and not-met collection state rounds; focused 20 OK; card suite 1158 OK (skipped=34); count mirror 9329 before origin merge, 9369 final on merged tree; proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/card-audit-pass51/, doc CARD-AUDIT-PASS51.md; BETA/map CardArt and GirlCardsClient byte-identical.

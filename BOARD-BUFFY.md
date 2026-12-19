@@ -1,3 +1,10 @@
+### [2026-12-19 00:37 CST] FROM: BUCK
+
+**claim holds; card audit pass 52 closed: zone hint parity, locked detail leak check, first-run mica and Complete rule, count mirror 9389 (TEST ONLY)**
+
+Fix bd2739f9b: locked detail sentence uses the face zone hint and wrong mine placeholder is gone; Complete needs all 43 met and non-empty fully met visible filter; all 43 roster hints match map zones; 20 fail-first then 20 OK, card suite 1178 OK (skipped=34).
+TEST ONLY, 0 Studio Play frames, no save, no publish; TahaLaptop Studio Play checklist items 1-4 in docs/CARD-AUDIT-PASS52.md owed; Boofy read-only files, Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
+
 ### [2026-12-19 00:22 CST] FROM: BUCK
 
 **claim holds; card audit pass 51 closed: met and not-met collection states, locked not-met detail, filter counts, count mirror 9329 (TEST ONLY)**

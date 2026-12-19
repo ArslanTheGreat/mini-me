@@ -5884,7 +5884,32 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 | Card audit pass 51 | 19 | Pass 51 round 19: tier and family filter counts stay full-roster totals when some girls are not met. TEST ONLY. | c83031174 | TEST ONLY |
 | Card audit pass 51 | 20 | Pass 51 round 20: style guard, byte-identical copies and new locked constants stay intact. Tests and proof: 20 tests failed first on clean base 63e930868 (failures=20) then 20 OK, card suite 1158 OK (skipped 34), proof captures/card-audit-pass51/, doc CARD-AUDIT-PASS51, count mirror 9329. TEST ONLY. | c83031174 | TEST ONLY |
 
+| Card audit pass 52 | 01 | Pass 52 round 01: all 43 roster girls carry a real map zone and the locked detail uses that hint. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 02 | Pass 52 round 02: the six map zone names match exactly, with no typo or blank hint. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 03 | Pass 52 round 03: the old universal 'Meet her in the mine' hint is gone from the card source. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 04 | Pass 52 round 04: face and locked detail clean the zone hint the same way and show the same text. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 05 | Pass 52 round 05: every zone hint fits the not-met veil at 320 px width. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 06 | Pass 52 round 06: the not-met zone hint and tag keep PAPER contrast on the veil after pass 49/51. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 07 | Pass 52 round 07: the locked detail redacts the hidden girl and shows only NOT MET plus the zone hint. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 08 | Pass 52 round 08: the not-met page branch touches only g.zoneName, no hidden fields or placeholders. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 09 | Pass 52 round 09: locked placeholders stay generic and the detail title carries no hidden name. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 10 | Pass 52 round 10: openDetail passes met state to both draw and page and uses the locked title. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 11 | Pass 52 round 11: a brand-new profile starts with mica met and 42 girls not met. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 12 | Pass 52 round 12: first-run count, tier tabs and family tabs match the 43-girl roster. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 13 | Pass 52 round 13: first-run mica is unlocked while every other girl stays veiled and redacted. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 14 | Pass 52 round 14: Complete stays false when one filtered girl is met but the other 42 are not. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 15 | Pass 52 round 15: Complete never shows on a filtered empty tab, even when all 43 are met. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 16 | Pass 52 round 16: Complete shows on the unfiltered 43 / 43 view and on non-empty fully met filters. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 17 | Pass 52 round 17: Complete stays false when a filtered view has met and unmet girls. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 18 | Pass 52 round 18: Complete stays false when only Prism (2 of 43) is fully met. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 19 | Pass 52 round 19: the longest zone hint fits the locked detail sentence box at 320 px. TEST ONLY. | bd2739f9b | TEST ONLY |
+| Card audit pass 52 | 20 | Pass 52 round 20: style guard, byte-identical copies and the pass 52 hint and Complete rules. Tests and proof: 20 tests failed first on clean base 943c86477 (failures=20) then 20 OK, card suite 1178 OK (skipped 34), proof captures/card-audit-pass52/, doc CARD-AUDIT-PASS52, count mirror 9389. TEST ONLY. | bd2739f9b | TEST ONLY |
 ## 2026-12-19 00:22 CST - card audit pass 51 closed (TEST ONLY)
 
 - Card audit pass 51 landed on main base `63e930868` with fix/tests `c83031174`: 20 fresh fail-first met and not-met collection state rounds; focused 20 OK, card suite 1158 OK (skipped=34), count mirror 9329, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass51/, doc CARD-AUDIT-PASS51.md, BETA/map CardArt and GirlCardsClient byte-identical.
 - Owed: TahaLaptop Studio Play check of pass 51 items 1-6 in docs/CARD-AUDIT-PASS51.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
+
+## 2026-12-19 00:37 CST - card audit pass 52 closed (TEST ONLY)
+
+- Card audit pass 52 landed on main base `943c86477` with fix/tests `bd2739f9b`: 20 fresh fail-first zone hint, locked detail and first-run rounds; focused 20 OK, card suite 1178 OK (skipped=34), count mirror 9389, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass52/, doc CARD-AUDIT-PASS52.md, BETA/map CardArt and GirlCardsClient byte-identical.
+- Fixes: locked detail sentence is the same cleaned zone hint as the face and the old universal mine placeholder is retired; Complete now requires all 43 met and a non-empty fully met visible filter; all 43 roster hints matched the map's six zone names. Owed: TahaLaptop Studio Play check of pass 52 items 1-4 in docs/CARD-AUDIT-PASS52.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
