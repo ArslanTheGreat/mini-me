@@ -160,7 +160,10 @@ local function short(text)
 			one = string.gsub(clean, "%s+$", "")
 		end)
 		if one ~= "" and not string.match(one, "[%.%!%?]$") then
-			one = one .. "."
+			-- Pass 43 round 01: guard the short line period suffix inside pcall.
+			pcall(function()
+				one = one .. "."
+			end)
 		end
 	end
 	if tooLong(one, MAX_LINE) then
@@ -819,15 +822,24 @@ local function bindRemote(event)
 			boundConnection:Disconnect()
 		end)
 	end
-	boundConnection = nil
-	boundRemote = event
+	-- Pass 43 round 02: guard clearing the old bound connection inside pcall.
+	pcall(function()
+		boundConnection = nil
+	end)
+	-- Pass 43 round 03: guard recording the bound remote inside pcall.
+	pcall(function()
+		boundRemote = event
+	end)
 	-- Pass 12 round 13: guard the IsA check so a non-Instance event cannot error the bind.
 	local okRemote, isRemote = pcall(function()
 		return event:IsA("RemoteEvent")
 	end)
 	if okRemote and isRemote then
 		-- Pass 13 round 7: only a validated RemoteEvent becomes the live talk remote.
-		remote = event
+		-- Pass 43 round 04: guard setting the live talk remote inside pcall.
+		pcall(function()
+			remote = event
+		end)
 		-- Pass 14 round 13: a bad OnClientEvent connect cannot error the bind.
 		local okConnect, connection = pcall(function()
 			return event.OnClientEvent:Connect(TalkBox.say)
