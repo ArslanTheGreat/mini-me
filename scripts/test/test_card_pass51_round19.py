@@ -18,7 +18,7 @@ class T(unittest.TestCase):
         self.assertNotIn("row.met", fam_fn)
         grid = grid_src(src)
         self.assertIn("local owned, ofTier = 0, 0", grid)
-        self.assertIn('countLabel:SetAttribute("Complete", visibleTotal > 0 and visibleMet == visibleTotal)', grid)
+        self.assertIn('countLabel:SetAttribute("Complete", total > 0 and metCount == total and visibleTotal > 0 and visibleMet == visibleTotal)', grid)
         rows = roster_rows()
         half = {r["id"] for r in rows[:20]}
         met_rows = [dict(r, met=r["id"] in half) for r in rows]

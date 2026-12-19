@@ -4,12 +4,34 @@
 
 fix 4853381b1; pass 89 fail-first 20/20 then OK 20; focused pickaxe 2101 OK; movement 65 OK; count 9469
 
+### [2026-12-19 06:42] FROM: BUCK
+
+**claim holds; map audit pass 51 final after origin merge c53c1ae50: 20 fresh TEST ONLY non-mine scenery collision, touch, query and clearance fixes, final count mirror 9489, 0 Play frames**
+
+Origin/main fd6f17622 (card pass 52, pickaxe feel pass 87/88) merged keeping both sides; focused 20 OK; own-lane pins 180 OK; map suite 1761 tests with 68 failures and 1 error; proof ledger clean; QUEUE OK. Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS51.md items 1-5, plus owed pass 45-50 items; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 06:40] FROM: BUCK
+
+**claim holds; map audit pass 51 closed on repo side on main a721795b2: 20 fresh fail-first non-mine scenery collision, touch, query and clearance fixes (TEST ONLY, 0 Play frames)**
+
+Fix/tests 2889cc243; focused 20 OK; own-lane pins 180 OK; map suite 1761 tests with 68 failures and 1 error; count mirror 9409; proof ledger clean; QUEUE OK. Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS51.md items 1-5, plus owed pass 45-50 items; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 06:29] FROM: BUCK
+
+**claim holds; map audit pass 51 on main a721795b2: 20 fresh fail-first non-mine scenery collision, touch, query, overlap and walk-path clearance fixes (TEST ONLY, 0 Play frames)**
+
+Starting pass 51 before source edits; focus on RusticForms, RusticShapes, RusticLook, Clutter and GreatTreeRoute rocks, trunks, roots, branches, bushes, flowers, stumps and debris, CanCollide/CanTouch/CanQuery, overlapping colliders, and pass 45-49 route clearance.
+### [2026-12-19 00:37 CST] FROM: BUCK
+
+**claim holds; card audit pass 52 closed: zone hint parity, locked detail leak check, first-run mica and Complete rule, count mirror 9389 (TEST ONLY)**
+
+Fix bd2739f9b: locked detail sentence uses the face zone hint and wrong mine placeholder is gone; Complete needs all 43 met and non-empty fully met visible filter; all 43 roster hints match map zones; 20 fail-first then 20 OK, card suite 1178 OK (skipped=34).
+TEST ONLY, 0 Studio Play frames, no save, no publish; TahaLaptop Studio Play checklist items 1-4 in docs/CARD-AUDIT-PASS52.md owed; Boofy read-only files, Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
 ### [2026-12-19 00:38 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 88 closed (TEST ONLY)**
 
-fix eb216702c; pass 88 fail-first 20/20 then OK 20; focused pickaxe 2081 OK; movement 65 OK; count 9429
-### [2026-12-19 00:32 CST] FROM: BUCK
+fix eb216702c; pass 88 fail-first 20/20 then OK 20; focused pickaxe 2081 OK; movement 65 OK; count 9429### [2026-12-19 00:32 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 50 final merge after second origin fetch: origin/main 7c084a8dd kept both sides, final count mirror 9429, focused 20 OK and all NPC 1012 OK (TEST ONLY)**
 
@@ -59,8 +81,7 @@ Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS50.md items 1-5; TEST O
 
 **claim holds; map audit pass 50 on main e97962980: 20 fresh fail-first non-mine map sign and board text, facing, flush, size, tilt and walk-path clearance fixes (TEST ONLY, 0 Play frames)**
 
-Starting pass 50 before source edits; focus on CUTTING HOUSE, carved junction sign, claim signs, shop and stall boards, way markers, decal/SurfaceGui/TextLabel size and tilted board text, and clearance from pass 48 prompt radii.
-### [2026-12-19 00:22 CST] FROM: BUCK
+Starting pass 50 before source edits; focus on CUTTING HOUSE, carved junction sign, claim signs, shop and stall boards, way markers, decal/SurfaceGui/TextLabel size and tilted board text, and clearance from pass 48 prompt radii.### [2026-12-19 00:22 CST] FROM: BUCK
 
 **claim holds; card audit pass 51 closed: met and not-met collection states, locked not-met detail, filter counts, count mirror 9329 (TEST ONLY)**
 

@@ -72,14 +72,16 @@ local function folder(name, parent)
 	return f
 end
 
-local function part(name, cf, size, colour, material, parent)
+local function part(name, cf, size, colour, material, parent, solid)
 	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(parent) ~= "Instance" or cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
 		return nil
 	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
-	p.CanCollide = false
+	-- Pass 51: big solid props pass solid=true so the player cannot walk through them; thin parts stay
+	-- decoration. CanQuery and CanTouch stay off so no prop blocks a prompt or fires a touch handler.
+	p.CanCollide = solid and true or false
 	p.CanQuery = false
 	p.CanTouch = false
 	p.CastShadow = false
@@ -841,12 +843,12 @@ local function windlass(x, z, top, parent)
 		return false
 	end
 	local g = folder("Windlass", parent)
-	part("Windlass post", cf * CFrame.new(-1.6, 2.1, 0), Vector3.new(0.6, 4.2, 0.6), P.timberDark, M.WoodPlanks, g)
-	part("Windlass post", cf * CFrame.new(1.6, 2.1, 0), Vector3.new(0.6, 4.2, 0.6), P.timberDark, M.WoodPlanks, g)
-	part("Windlass beam", cf * CFrame.new(0, 4.1, 0), Vector3.new(4, 0.5, 0.5), P.timberMid, M.WoodPlanks, g)
-	part("Windlass drum", cf * CFrame.new(0, 3.1, 0), Vector3.new(2.6, 1.1, 1.1), P.timberMid, M.WoodPlanks, g)
+	part("Windlass post", cf * CFrame.new(-1.6, 2.1, 0), Vector3.new(0.6, 4.2, 0.6), P.timberDark, M.WoodPlanks, g, true)
+	part("Windlass post", cf * CFrame.new(1.6, 2.1, 0), Vector3.new(0.6, 4.2, 0.6), P.timberDark, M.WoodPlanks, g, true)
+	part("Windlass beam", cf * CFrame.new(0, 4.1, 0), Vector3.new(4, 0.5, 0.5), P.timberMid, M.WoodPlanks, g, true)
+	part("Windlass drum", cf * CFrame.new(0, 3.1, 0), Vector3.new(2.6, 1.1, 1.1), P.timberMid, M.WoodPlanks, g, true)
 	part("Windlass rope", cf * CFrame.new(0, 1.875, 0), Vector3.new(0.2, 1.35, 0.2), P.stoneWarm, M.Fabric, g)
-	part("Windlass bucket", cf * CFrame.new(0, 0.6, 0), Vector3.new(1.1, 1.2, 1.1), P.rust, M.CorrodedMetal, g)
+	part("Windlass bucket", cf * CFrame.new(0, 0.6, 0), Vector3.new(1.1, 1.2, 1.1), P.rust, M.CorrodedMetal, g, true)
 	part("Windlass crank", cf * CFrame.new(2.0, 3.1, 0), Vector3.new(0.22, 0.22, 1.4), P.rust, M.CorrodedMetal, g)
 	stats.props += 1
 	return true
@@ -859,10 +861,10 @@ local function scaffold(x, y, z, parent)
 	local cf = CFrame.new(x, y, z)
 	local g = folder("Scaffold", parent)
 	for _, sx in ipairs({ -1, 1 }) do
-		part("Scaffold post", cf * CFrame.new(sx * 2.2, 4, 0), Vector3.new(0.5, 8, 0.5), P.timberDark, M.WoodPlanks, g)
+		part("Scaffold post", cf * CFrame.new(sx * 2.2, 4, 0), Vector3.new(0.5, 8, 0.5), P.timberDark, M.WoodPlanks, g, true)
 	end
 	for i = 1, 3 do
-		part("Scaffold plank", cf * CFrame.new(0, i * 2.4, 0), Vector3.new(5, 0.28, 1.6), P.timberMid, M.WoodPlanks, g)
+		part("Scaffold plank", cf * CFrame.new(0, i * 2.4, 0), Vector3.new(5, 0.28, 1.6), P.timberMid, M.WoodPlanks, g, true)
 		part("Scaffold brace", cf * CFrame.new(0, i * 2.4 - 1.2, 0) * CFrame.Angles(0, 0, 0.7), Vector3.new(0.3, 5, 0.3), P.timberDark, M.WoodPlanks, g)
 		strap(cf * CFrame.new(2.2, i * 2.4, 0), g)
 	end
@@ -884,7 +886,7 @@ local function bellPost(x, z, top, parent)
 		return false
 	end
 	local g = folder("Bell", parent)
-	part("Bell post", cf * CFrame.new(0, 4.2, 0), Vector3.new(0.7, 8.4, 0.7), P.timberDark, M.WoodPlanks, g)
+	part("Bell post", cf * CFrame.new(0, 4.2, 0), Vector3.new(0.7, 8.4, 0.7), P.timberDark, M.WoodPlanks, g, true)
 	part("Bell arm", cf * CFrame.new(0.9, 8.0, 0), Vector3.new(2.4, 0.4, 0.4), P.timberDark, M.WoodPlanks, g)
 	part("Bell", cf * CFrame.new(1.8, 7.0, 0), Vector3.new(1.2, 1.4, 1.2), P.brass, M.Metal, g)
 	part("Bell strap", cf * CFrame.new(1.8, 7.9, 0), Vector3.new(0.2, 0.6, 0.2), P.rust, M.CorrodedMetal, g)
@@ -933,15 +935,15 @@ local function cart(x, z, top, parent)
 		return false
 	end
 	local g = folder("Cart", parent)
-	part("Cart bed", cf * CFrame.new(0, 1.4, 0), Vector3.new(5.6, 0.4, 3), P.timberMid, M.WoodPlanks, g)
-	part("Cart side", cf * CFrame.new(0, 2.1, 1.4), Vector3.new(5.6, 1.2, 0.24), P.timberMid, M.WoodPlanks, g)
-	part("Cart side", cf * CFrame.new(0, 2.1, -1.4), Vector3.new(5.6, 1.2, 0.24), P.timberMid, M.WoodPlanks, g)
+	part("Cart bed", cf * CFrame.new(0, 1.4, 0), Vector3.new(5.6, 0.4, 3), P.timberMid, M.WoodPlanks, g, true)
+	part("Cart side", cf * CFrame.new(0, 2.1, 1.4), Vector3.new(5.6, 1.2, 0.24), P.timberMid, M.WoodPlanks, g, true)
+	part("Cart side", cf * CFrame.new(0, 2.1, -1.4), Vector3.new(5.6, 1.2, 0.24), P.timberMid, M.WoodPlanks, g, true)
 	for _, side in ipairs({ -1, 1 }) do
-		part("Cart wheel", cf * CFrame.new(1.9, 1.1, side * 1.67) * CFrame.Angles(0, math.pi / 2, 0), Vector3.new(0.3, 2.2, 2.2), P.timberDark, M.WoodPlanks, g)
+		part("Cart wheel", cf * CFrame.new(1.9, 1.1, side * 1.67) * CFrame.Angles(0, math.pi / 2, 0), Vector3.new(0.3, 2.2, 2.2), P.timberDark, M.WoodPlanks, g, true)
 	end
 	-- the broken pair: tilted, sunk, half off, on both sides
 	for _, side in ipairs({ -1, 1 }) do
-		part("Cart wheel broken", cf * CFrame.new(-2.0, 1.2, side * 2.0) * CFrame.Angles(0, math.pi / 2, 0) * CFrame.Angles(0, 0, 0.5) * CFrame.Angles(0, 0, 0.2), Vector3.new(0.28, 2.0, 2.0), P.timberDark, M.WoodPlanks, g)
+		part("Cart wheel broken", cf * CFrame.new(-2.0, 1.2, side * 2.0) * CFrame.Angles(0, math.pi / 2, 0) * CFrame.Angles(0, 0, 0.5) * CFrame.Angles(0, 0, 0.2), Vector3.new(0.28, 2.0, 2.0), P.timberDark, M.WoodPlanks, g, true)
 	end
 	part("Cart shaft", cf * CFrame.new(-3.3, 1.5, 0) * CFrame.Angles(0, 0, 0.25), Vector3.new(2.4, 0.24, 0.24), P.timberDark, M.WoodPlanks, g)
 	part("Cart strap", cf * CFrame.new(1.0, 1.6, 0), Vector3.new(0.3, 0.3, 3.1), P.rust, M.CorrodedMetal, g)
@@ -958,8 +960,8 @@ local function shrine(x, z, top, parent)
 		return false
 	end
 	local g = folder("Shrine", parent)
-	part("Shrine back", cf * CFrame.new(0, 1.4, -0.4), Vector3.new(2.6, 2.8, 0.3), P.stoneGrey, M.Slate, g)
-	part("Shrine shelf", cf * CFrame.new(0, 0.13, 0.3), Vector3.new(2.6, 0.26, 1.2), P.stoneWarm, M.Slate, g)
+	part("Shrine back", cf * CFrame.new(0, 1.4, -0.4), Vector3.new(2.6, 2.8, 0.3), P.stoneGrey, M.Slate, g, true)
+	part("Shrine shelf", cf * CFrame.new(0, 0.13, 0.3), Vector3.new(2.6, 0.26, 1.2), P.stoneWarm, M.Slate, g, true)
 	for i = -1, 1 do
 		part("Candle", cf * CFrame.new(i * 0.7, 0.61, 0.3), Vector3.new(0.22, 0.7, 0.22), P.plaster, M.Concrete, g)
 		local flame = part("Candle flame", cf * CFrame.new(i * 0.7, 1.04, 0.3), Vector3.new(0.16, 0.24, 0.16), P.flame, M.Neon, g)
@@ -988,11 +990,11 @@ local function cratesAndSacks(x, z, top, parent)
 		return false
 	end
 	local g = folder("Hoist goods", parent)
-	part("Crate", cf * CFrame.new(-1.4, 0.9, 0), Vector3.new(1.8, 1.8, 1.8), P.timberMid, M.WoodPlanks, g)
-	part("Crate", cf * CFrame.new(0.5, 0.7, 0.6) * CFrame.Angles(0, 0.3, 0), Vector3.new(1.4, 1.4, 1.4), P.timberMid, M.WoodPlanks, g)
-	part("Crate lid", cf * CFrame.new(0.5, 1.45, 0.6) * CFrame.Angles(0, 0.3, 0.06), Vector3.new(1.5, 0.16, 1.5), P.timberDark, M.WoodPlanks, g)
-	part("Ore sack", cf * CFrame.new(2.2, 0.8, -0.4) * CFrame.Angles(0.1, 0, 0), Vector3.new(1.5, 1.6, 1.3), P.stoneWarm, M.Fabric, g)
-	part("Ore sack", cf * CFrame.new(2.0, 0.6, 1.2) * CFrame.Angles(0, 0.5, 0.12), Vector3.new(1.3, 1.2, 1.2), P.plaster, M.Fabric, g)
+	part("Crate", cf * CFrame.new(-1.4, 0.9, 0), Vector3.new(1.8, 1.8, 1.8), P.timberMid, M.WoodPlanks, g, true)
+	part("Crate", cf * CFrame.new(0.5, 0.7, 0.6) * CFrame.Angles(0, 0.3, 0), Vector3.new(1.4, 1.4, 1.4), P.timberMid, M.WoodPlanks, g, true)
+	part("Crate lid", cf * CFrame.new(0.5, 1.45, 0.6) * CFrame.Angles(0, 0.3, 0.06), Vector3.new(1.5, 0.16, 1.5), P.timberDark, M.WoodPlanks, g, true)
+	part("Ore sack", cf * CFrame.new(2.2, 0.8, -0.4) * CFrame.Angles(0.1, 0, 0), Vector3.new(1.5, 1.6, 1.3), P.stoneWarm, M.Fabric, g, true)
+	part("Ore sack", cf * CFrame.new(2.0, 0.6, 1.2) * CFrame.Angles(0, 0.5, 0.12), Vector3.new(1.3, 1.2, 1.2), P.plaster, M.Fabric, g, true)
 	part("Crystal in crate", cf * CFrame.new(-1.4, 1.95, 0), Vector3.new(0.5, 0.9, 0.5), Color3.fromRGB(120, 224, 230), M.Glass, g)
 	stats.props += 1
 	return true

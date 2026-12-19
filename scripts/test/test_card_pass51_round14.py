@@ -24,7 +24,7 @@ class T(unittest.TestCase):
         self.assertIn("local rows = math.ceil(#group / cols)", grid)
         self.assertIn("Scroll", client)
         self.assertIn("CanvasSize", client)
-        self.assertIn('countLabel:SetAttribute("Complete", visibleTotal > 0 and visibleMet == visibleTotal)', grid)
+        self.assertIn('countLabel:SetAttribute("Complete", total > 0 and metCount == total and visibleTotal > 0 and visibleMet == visibleTotal)', grid)
 
 
 if __name__ == "__main__":

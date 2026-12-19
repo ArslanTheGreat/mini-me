@@ -13,7 +13,7 @@ class MapPass41Round20(unittest.TestCase):
         for p in (B, M):
             s = p.read_text(encoding="utf-8")
             block = s[s.index("local function pulleyBasket(cf, s)"):s.index("local function shrine(cf, s)")]
-            self.assertIn('bx("Pulley post", cf * CFrame.new(-0.6, 1.5, 0), Vector3.new(0.2, 3.0, 0.2), C.beam, M.Wood, true)', block, str(p))
+            self.assertIn('bx("Pulley post", cf * CFrame.new(-0.6, 1.5, 0), Vector3.new(0.2, 3.0, 0.2), C.beam, M.Wood, false)', block, str(p))
             self.assertLess(block.index('bx("Pulley post"'), block.index('bx("Pulley arm"'), str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"), "BETA/map copies differ")
 

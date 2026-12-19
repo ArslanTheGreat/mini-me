@@ -16,7 +16,7 @@ class T(unittest.TestCase):
             "if g.met then\n\t\t\t\t\t\towned += 1",
             'head.Text = string.format("%s   %d / %d", string.upper(tier), owned, ofTier)',
             "CardArt.binderSummary(visibleMet, visibleTotal)",
-            'countLabel:SetAttribute("Complete", visibleTotal > 0 and visibleMet == visibleTotal)',
+            'countLabel:SetAttribute("Complete", total > 0 and metCount == total and visibleTotal > 0 and visibleMet == visibleTotal)',
         ):
             self.assertIn(token, grid, token)
         rows = roster_rows()

@@ -14,7 +14,7 @@ class MapPass44Round05(unittest.TestCase):
             s = p.read_text(encoding="utf-8")
             block = s[s.index("local function cart"):s.index("local function shrine")]
             self.assertNotIn("side * 1.7", block, str(p))
-            self.assertIn('part("Cart wheel", cf * CFrame.new(1.9, 1.1, side * 1.67) * CFrame.Angles(0, math.pi / 2, 0), Vector3.new(0.3, 2.2, 2.2), P.timberDark, M.WoodPlanks, g)', block, str(p))
+            self.assertIn('part("Cart wheel", cf * CFrame.new(1.9, 1.1, side * 1.67) * CFrame.Angles(0, math.pi / 2, 0), Vector3.new(0.3, 2.2, 2.2), P.timberDark, M.WoodPlanks, g, true)', block, str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"), "BETA/map copies differ")
 
 
