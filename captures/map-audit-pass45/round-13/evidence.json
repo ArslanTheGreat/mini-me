@@ -1,0 +1,25 @@
+{
+  "round": 13,
+  "pass": 45,
+  "label": "map pass 45",
+  "module": "GreatTreeRoute",
+  "function": "stairZ lookout stair",
+  "fault": "stairZ(4160, 33.6, 770, ...) had its first step edge at z 770.10 while the last bridge plank edge is at z 770.29, a 0.19 stud gap.",
+  "fix": "Start the lookout stair at z 770.4 so the first step overlaps the last bridge plank by 0.21.",
+  "guard": "stairZ(4160, 33.6, 770.4, 40.2, 765.2, 3.2)",
+  "test": "scripts.test.test_map_pass45_round13",
+  "test_file": "scripts/test/test_map_pass45_round13.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 45 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "85fc1188a",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass45/round-13/report.md"
+}

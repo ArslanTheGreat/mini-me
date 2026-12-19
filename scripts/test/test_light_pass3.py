@@ -105,8 +105,8 @@ class WalkAroundFixes(unittest.TestCase):
         for path in (BETA / "server" / "GreatTreeRoute.luau", MAP / "Server" / "GreatTreeRoute.luau"):
             with self.subTest(path=path.as_posix()):
                 src = read(path)
-                self.assertIn("stairZ(4104, 0, 800, baseY, zLine + 2.6, 3.2)", src)
-                self.assertIn('part("Route landing step", CFrame.new(4104, baseY + 0.2, zLine)', src)
+                self.assertIn("stairZ(4104, 0, 800, baseY, zLine + 1.6, 3.2)", src)
+                self.assertIn('part("Route landing step", CFrame.new(4104, baseY - 0.2, zLine)', src)
 
 
 if __name__ == "__main__":

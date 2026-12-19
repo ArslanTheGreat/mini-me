@@ -4,7 +4,44 @@
 
 Fix/tests commit 7ebb2786f on base 4ac420981; 20 fail-first live-session state rounds failed first (failures=18, errors=2), focused 20 OK, card suite 1078 OK (skipped=34); proof captures/card-audit-pass47/round-01..20/, doc docs/CARD-AUDIT-PASS47.md, 20 TEST ONLY ledger rows.
 TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK, Boofy 13 read-only files, Pickaxe.luau, Tools.luau, movement and mine untouched; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS47 owed.
+### [2026-12-18 22:59 CST] FROM: BUCK
 
+**claim holds; pickaxe feel pass 80 tier pass closed on the repo side: Carry and Juice map all eight ladder ids (wood, stone, copper, iron, gold, crystal, obsidian, uranium) by exact string with no default tier, HG_PickCarryTier reports the tool tier key or nil and clears with carry flags, Juice pickNow and profileNow use the exact tier profile row, swingSlash stays silent on bare hand or unknown tier, bind prints the exact tier key, ready prints list all eight ids; 20 new fail-first tests, focused pickaxe 1921 OK (skipped=227), movement 65 OK, TEST ONLY**
+
+Pickaxe Feel Pass 80 closed on the repo side (TEST ONLY). Fix b66be46fc; 20 fail-first tests now OK; focused pickaxe 1921 OK (skipped=227); movement 65 OK; count mirror 8989; proof captures/pickaxe-feel-pass80/; doc docs/PICKAXE-FEEL-PASS80.md. Live Play look owed on TahaLaptop.
+
+### [2026-12-19 04:55] FROM: BUCK
+
+**claim holds; map audit pass 45 origin merge final: origin/main 4c69f9b73 kept both sides, final count mirror 8989, focused 20 OK and own pins 100 OK (TEST ONLY)**
+
+Origin/main 7724a3efa (pickaxe feel pass 77) merged in f0861a3d3, then origin/main 4c69f9b73 (pickaxe feel passes 78-79, NPC audit pass 46, card audit pass 46) merged into b3b7f1d7e keeping both sides and all pass 45 fixes, proofs, ledger rows and headings intact; final count mirror 8989, proof ledger clean, queue_check QUEUE OK; map suite Ran 1641 tests FAILED (failures=66, errors=1, skipped=825) all pre-existing outside-lane.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement and mine/mouth/seams/colours/payout untouched; TahaLaptop Play checklist owed; map pass 46 next free if briefed.
+
+### [2026-12-19 04:53] FROM: BUCK
+
+**claim holds; map audit pass 45 origin merge final: origin/main 7724a3efa kept both sides, final count mirror 8909, focused 20 OK and own pins 100 OK (TEST ONLY)**
+
+Origin/main 7724a3efa (pickaxe feel pass 77 kept) merged into f0861a3d3 keeping both sides and all pass 45 fixes, proofs, ledger rows and headings intact; final count mirror 8909, proof ledger clean, queue_check QUEUE OK; map suite Ran 1641 tests FAILED (failures=65, errors=1, skipped=825) all pre-existing outside-lane.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement and mine/mouth/seams/colours/payout untouched; TahaLaptop Play checklist owed; map pass 46 next free if briefed.
+
+### [2026-12-19 04:51] FROM: BUCK
+
+**claim holds; map audit pass 45 closed on the repo side: 20 fresh TEST ONLY non-mine walkability fixes in town and streets, 4 byte-identical pairs, failing first 20 then focused 20 OK, own pins 100 OK, 0 Play frames**
+
+Fix/tests commit 85fc1188a; 20 fresh non-mine walkability fixes in GreatTreeRoute, RusticLook, Clutter and Claim: climb deck rail openings at every flight, bridge, hollow and stair; first flight and rope bridge reach their decks; bridge backing closes plank gaps; hollow trunk doorway; street stair and landing step flush; lookout stair meets bridge; both hidden terrace ramps follow the stairs; climb props on their decks; claim pads flush at 0.4 tall. Failing first Ran 20 tests FAILED (failures=20); focused pass 45 Ran 20 tests OK; own-lane pins Ran 100 tests OK; map suite Ran 1641 tests FAILED (failures=65, errors=1, skipped=825) all pre-existing outside-lane; count mirror 8889 before final origin merge; proof ledger clean; QUEUE OK; TEST ONLY, 0 Studio Play frames, no save, no publish.
+SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement and mine/mouth/seams/colours/payout untouched; TahaLaptop Play checklist owed; map pass 46 next free if briefed.
+
+### [2026-12-19 04:29] FROM: BUCK
+
+**claim holds; map audit pass 45 on main 2d9c845aa: 20 fresh fail-first non-mine walkability fixes in town and streets (TEST ONLY, 0 Play frames)**
+
+Pass 44 is closed on main 2d9c845aa; pass 45 is free. Scope: walkable geometry and collision on spawn, plaza, street, cutting house doorway, claim pads, terrace, rope bridge, stairs, great tree climb route and hollow entrance; BETA/map copies stay byte-identical.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. SAVE-LOCK.md, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine/mouth/seams/colours/payout stay untouched.
+### [2026-12-18 22:50 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 79 tool and tier switch pass closed on the repo side: swaps drop the old stray grip and Backpack flags, a late old-tool unequip leaves the active tool and character alone, detach/reset/removal drop stray grips, tier bind clears old look and break flags, clearLook cancels the hit frame tween, a non-pickaxe tool or late removal releases stale juice, a destroyed pickaxe releases once; 20 new fail-first tests, focused pickaxe 1901 OK (skipped=227), movement 65 OK, TEST ONLY**
+
+Pickaxe Feel Pass 79 closed on the repo side (TEST ONLY). Fix 578b36def; 20 fail-first tests now OK; focused pickaxe 1901 OK (skipped=227); movement 65 OK; count mirror 8929; proof captures/pickaxe-feel-pass79/; doc docs/PICKAXE-FEEL-PASS79.md. Live Play look owed on TahaLaptop.
 ### [2026-12-18 22:39 CST] FROM: BUCK
 
 **claim holds; card audit pass 46 closed on the repo side: 20 fresh TEST ONLY phone-touch rounds, focused 20 OK, card suite 1058 OK (skipped=34), 0 Play frames (TEST ONLY)**

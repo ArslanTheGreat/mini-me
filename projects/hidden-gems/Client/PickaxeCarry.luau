@@ -89,6 +89,11 @@ PickaxeCarry.SHOULDER_WAKE_SECONDS = 0.12
 PickaxeCarry.FEEL_PASS_77 = 77
 -- Pickaxe feel pass 78: teleport and seat do not read as jump or land, a disabled tool detaches clean, restore clears cancel state, and reset clears Backpack tools.
 PickaxeCarry.FEEL_PASS_78 = 78
+-- Pickaxe feel pass 79: tool and tier swaps drop the old stray grip, clear the old tool and Backpack flags, and never wipe the active tool.
+PickaxeCarry.FEEL_PASS_79 = 79
+-- Pickaxe feel pass 80: every pickaxe tier key, exact case, mapped by name with no default; carry reports the tool's real tier key.
+PickaxeCarry.FEEL_PASS_80 = 80
+PickaxeCarry.TIER_KEYS = { "wood", "stone", "copper", "iron", "gold", "crystal", "obsidian", "uranium" }
 PickaxeCarry.CARRY_BODY_SIDE_MIN = -0.06
 PickaxeCarry.CARRY_GAIT_SIDE_CAP = 0.10
 PickaxeCarry.CARRY_CAMERA_BACK_MAX = 0.08
@@ -308,6 +313,8 @@ local function clearAttributes(character, tool)
 			character:SetAttribute("HG_PickCarryBlend", nil)
 			character:SetAttribute("HG_PickCarryHeadUp", nil)
 			character:SetAttribute("HG_PickCarryIdleRest", nil)
+			-- Pickaxe feel pass 80: clear the exact tier key report with the other carry flags.
+			character:SetAttribute("HG_PickCarryTier", nil)
 
 		end)
 	end
@@ -2948,6 +2955,29 @@ local function dropDiedConn(st)
 	end
 end
 
+local function tierKeyFor(tool)
+	-- Pickaxe feel pass 80: match the tool's Tier attribute by exact string against the eight ladder keys; no default and no lowercasing.
+	if typeof(tool) ~= "Instance" then
+		return nil
+	end
+	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
+		return nil
+	end
+	local raw = tool:GetAttribute("Tier")
+	if type(raw) ~= "string" then
+		return nil
+	end
+	if type(PickaxeCarry.TIER_KEYS) ~= "table" then
+		PickaxeCarry.TIER_KEYS = { "wood", "stone", "copper", "iron", "gold", "crystal", "obsidian", "uranium" }
+	end
+	for _, key in ipairs(PickaxeCarry.TIER_KEYS) do
+		if key == raw then
+			return key
+		end
+	end
+	return nil
+end
+
 function PickaxeCarry.step(dt)
 	local st = state
 	if not st then
@@ -2962,6 +2992,8 @@ function PickaxeCarry.step(dt)
 		return
 	end
 	if not character.Parent or tool.Parent ~= character then
+		-- Pickaxe feel pass 79: a tool removed or destroyed while carried drops the stray right grip before restore.
+		dropStrayRightGrip(st.arm, st.handle, st.tool)
 		restore(st)
 		clearAttributes(character, tool)
 		dropDiedConn(st)
@@ -3276,6 +3308,8 @@ function PickaxeCarry.step(dt)
 		stageShown = 1
 	end
 	character:SetAttribute("HG_PickCarryStage", math.clamp(math.floor(stageShown), 1, 3))
+	-- Pickaxe feel pass 80: report the tool's exact tier key, or nil when the attribute is missing or not an exact tier id; never a default tier.
+	character:SetAttribute("HG_PickCarryTier", tierKeyFor(tool))
 end
 
 local bound = false
@@ -3393,7 +3427,19 @@ function PickaxeCarry.attach(tool, character)
 			ensureBound()
 		return state
 		end
+		-- Pickaxe feel pass 79: a tier swap drops the old tool's stray right grip before detach so the back tool keeps no weld.
+		dropStrayRightGrip(state.arm, state.handle, state.tool)
 		PickaxeCarry.detach(state.tool, state.character)
+	end
+	-- Pickaxe feel pass 79: clear a stale right grip on the new tool (quick re-equip) and Backpack pickaxe flags from a swapped-out tier before the new state starts.
+	dropStrayRightGrip(arm, handle, tool)
+	local pack = player:FindFirstChildOfClass("Backpack")
+	if pack then
+		for _, child in ipairs(pack:GetChildren()) do
+			if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+				clearAttributes(nil, child)
+			end
+		end
 	end
 	clearAttributes(character, tool)
 	local st = {
@@ -3491,16 +3537,23 @@ function PickaxeCarry.detach(tool, character)
 		return
 	end
 	if st.tool ~= tool or (character and st.character ~= character) then
-		clearAttributes(character, tool)
+		-- Pickaxe feel pass 79: a late unequip of the previous tool must not wipe carry flags on the active tool or character.
+		if character and st.character == character then
+			clearAttributes(nil, tool)
+		else
+			clearAttributes(character, tool)
+		end
 		if character then
 			for _, child in ipairs(character:GetChildren()) do
-				if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+				if child ~= st.tool and child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
 					clearAttributes(character, child)
 				end
 			end
 		end
 		return
 	end
+	-- Pickaxe feel pass 79: an unequip or swap drops the stray right grip before the joint restores.
+	dropStrayRightGrip(st.arm, st.handle, st.tool)
 	-- Pickaxe feel pass 77: a tool removed or player respawned mid-swing clears the cancel flags before the state is dropped.
 	st.wasSwinging = false
 	st.shoulderWake = 0
@@ -3524,6 +3577,8 @@ end
 function PickaxeCarry.reset()
 	local st = state
 	if st then
+		-- Pickaxe feel pass 79: a reset drops any stray right grip before the joint restores.
+		dropStrayRightGrip(st.arm, st.handle, st.tool)
 		restore(st)
 		clearAttributes(st.character, st.tool)
 		dropDiedConn(st)
@@ -3605,6 +3660,8 @@ print("[Carry] feel pass 75 ready: idle, walk, run, jump, land and windup blend 
 print("[Carry] feel pass 76 ready: pass 75 blend guarded at state, axis, clearance and grip extremes, early swing cancel hands weight and shoulder wake back smoothly")
 print("[Carry] feel pass 77 ready: carry attributes clear on unequip and respawn, spawn re-attaches with the tool in hand, mid-jump attach starts in air, rapid click frame wins over stale done, cancel clears return hold")
 print("[Carry] feel pass 78 ready: teleport and seat clear air, fall and land, a disabled tool detaches clean, restore clears cancel state, reset clears Backpack pickaxe flags")
+print("[Carry] feel pass 79 ready: tool and tier swaps drop the old stray grip and Backpack flags, a late old-tool unequip leaves the active tool alone, reset and removals drop stray grips")
+print("[Carry] feel pass 80 ready: every tier key maps by exact string wood, stone, copper, iron, gold, crystal, obsidian, uranium; HG_PickCarryTier reports the tool tier key and clears with carry flags")
 
 return PickaxeCarry
 
