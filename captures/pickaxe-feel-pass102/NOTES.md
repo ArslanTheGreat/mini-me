@@ -25,3 +25,8 @@ Focus: target 1 mouse hold and drag, target 2 two pickaxes in the Backpack swapp
 - Focused pickaxe: `Ran 2361 tests in 5.233s FAILED (failures=195, errors=56, skipped=227)`; 2341 baseline tests + 20 pass 102 tests, same total 251 baseline failures and errors, 0 new failure names.
 - Pass 95/96/97/98 set: `Ran 80 tests in 0.260s FAILED (failures=20)`; all 20 are outside-lane PhysicalMining parity failures.
 - Parser test: `Ran 3 tests in 0.002s OK (skipped=3)` (no Luau parser binary).
+
+
+## Fresh origin merge
+
+- Origin/main `28086325e` (card audit pass 64) merged into pass 102 keeping both sides at `ad1f7aa87`; merged test count `10274` (origin card pass 64 adds 25 tests; pass 102 adds 20). Merged tree: pass 102 `Ran 20 tests in 0.045s OK`; focused pickaxe `Ran 2361 tests in 2.833s FAILED (failures=195, errors=56, skipped=227)` same baseline; pass 95-98 `Ran 80 tests in 0.243s FAILED (failures=20)` same outside-lane failures; ledger clean (`TEST ONLY: 6702 rows`); `QUEUE OK`.
