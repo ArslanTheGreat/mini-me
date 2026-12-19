@@ -1,3 +1,10 @@
+### [2026-12-19 23:54] FROM: BUCK
+
+**claim holds: map audit pass 59 closed after fresh origin merge**
+
+Map audit pass 59 closed repo side: fix/tests 6b6ad54f2, close f58b710e9, fresh origin/main 12aa81c6b (card audit pass 65, Pickaxe Feel pass 101, NPC pass 57) merged keeping both sides in d39671d8f; final count mirror 10294 (origin 10274 + 20).
+Target 1 real Wildlife headless proof added under captures/map-audit-pass58/wildlife-headless-proof.log and pass 59 captures (in range plays, out of range never plays, no arrival burst, two players own zone); target 2 Wildlife listener router plays each cue only in each in-range listener PlayerGui so two players in different zones hear only their own zone; target 3 TravelDoors per-listener rolloff already correct (world PassSound on rift, rolloff 48, check log); target 4 ZoneSoundscape cleans duplicate beds so respawn at spawn has one clean set, no duplicate effects or beds. 20 fail-first TEST ONLY rounds failed first then focused 20 OK; real Wildlife and respawn headless Luau proofs OK; pass57 ZoneSoundscape 5 OK; related 6 OK; map suite 1921 tests OK (skipped=825); count mirror 10294; 20 map pass 59 TEST ONLY ledger rows; proof captures/map-audit-pass59/ and docs/MAP-AUDIT-PASS59.md; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish; mine/mouth, movement closed, FootIK/Locomotion/PlayerMoves parse faults reported only; Boofy 13 read-only HUD files and Pickaxe/Tools/PickaxeJuice untouched; TahaLaptop Studio Play checklist for pass 59 items 1-4 and pass 45-58 owed.
+
 ### [2026-12-19 23:31] FROM: BUCK
 
 **claim holds: map audit pass 59 claim, 20 fail-first rounds on Wildlife headless proof, per-player zone cues, travel door per-listener distance and clean respawn effects, TEST ONLY 0 Play frames**

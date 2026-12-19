@@ -1,4 +1,4 @@
-## Update 2026-12-19 (BUCK) - map audit pass 59 closed on the repo side: 20 fresh TEST ONLY rounds, focused 20 OK, map suite 1921 OK (skipped=825), count mirror 10294 after origin 12aa81c6b merged keeping both sides in PASS59_MERGE (origin 10274 + 20), 0 Play frames
+## Update 2026-12-19 (BUCK) - map audit pass 59 closed on the repo side: 20 fresh TEST ONLY rounds, focused 20 OK, map suite 1921 OK (skipped=825), count mirror 10294 after origin 12aa81c6b merged keeping both sides in d39671d8f (origin 10274 + 20), 0 Play frames
 
 - **Pass 59 closed (TEST ONLY).** `docs/MAP-AUDIT-PASS59.md`: fix/tests `6b6ad54f2`; real Wildlife headless proof saved under `captures/map-audit-pass58/wildlife-headless-proof.log` and pass 59 captures; per-listener Wildlife zone routing; TravelDoors per-listener hearing already correct (check log); ZoneSoundscape one bed per name and clean spawn respawn. 20 `map pass 59` TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`; 0 Studio Play frames; TahaLaptop Studio Play checklist for pass 59 items 1-4 and owed pass 45-58 items still owed.
 

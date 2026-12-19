@@ -2,7 +2,7 @@
 
 - **Claim:** Central-time `FROM: BUCK` claim heading posted before edits on `main` `e81b33ed3` after a fresh origin fetch (origin unchanged at `e81b33ed3`).
 - **Fix/tests commit:** `6b6ad54f2`.
-- **Status:** repo side closed; push pending final fresh origin fetch and merge.
+- **Status:** repo side closed; fresh origin/main `12aa81c6b` (card audit pass 65, Pickaxe Feel pass 101, NPC pass 57) merged keeping both sides in `d39671d8f`; final count mirror 10294 (origin 10274 + 20); push pending final fresh origin fetch.
 - **Scope:** map sound lanes only. Mine, mine mouth, seams, colours and payout untouched. Movement stayed closed (`FootIK.luau`, `Locomotion.luau`, `PlayerMoves.luau` parse errors reported only, not edited). Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau` and `PickaxeJuice.luau` untouched. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
 ## Targets and result
