@@ -1,0 +1,14 @@
+{
+  "pass": 55,
+  "round": 13,
+  "map_file": "projects/hidden-gems/Server/Ride.luau (map-only)",
+  "area": "all-ride ahead gap",
+  "fault": "Ride clear returned clear for skates, bike and reli-bike when the ahead ray found no ground, so they drove off a missing deck or step.",
+  "fix": "Return false, \"no ground ahead\" for every ride kind while keeping the pass 54 board branch unchanged.",
+  "test": "scripts/test/test_map_pass55_round13.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "9d8caa054",
+  "studio_play_frames": 0,
+  "test_only": true
+}

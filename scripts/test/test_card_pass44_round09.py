@@ -11,7 +11,10 @@ class T(unittest.TestCase):
         src = read(COMP)
         mirror(self, COMP, MAP_COMP)
         self.assertIn("local function cardViewportSlots(viewW): number", src)
-        block = src[src.index("local function cardViewportSlots(viewW): number"):src.index("local function rebuildCards()")]
+        self.assertIn("local function partySlotLimit(viewW): number", src)
+        wrapper = src[src.index("local function cardViewportSlots(viewW): number"):src.index("local function hideAllCards()")]
+        self.assertIn("return partySlotLimit(viewW)", wrapper)
+        block = src[src.index("local function partySlotLimit(viewW): number"):src.index("local function cardViewportLimit(): number")]
         for token in (
             "if w ~= w or w < 1 or w == math.huge then",
             "if w == -math.huge then",

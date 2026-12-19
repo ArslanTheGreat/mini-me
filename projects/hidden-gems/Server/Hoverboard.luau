@@ -17,6 +17,16 @@ local function finitePositive(value, fallback)
 	end
 	return value
 end
+local function finiteCFrame(cf)
+	if typeof(cf) ~= "CFrame" then return false end
+	local p = cf.Position
+	if typeof(p) ~= "Vector3" then return false end
+	local x, y, z = p.X, p.Y, p.Z
+	if type(x) ~= "number" or x ~= x or x == math.huge or x == -math.huge then return false end
+	if type(y) ~= "number" or y ~= y or y == math.huge or y == -math.huge then return false end
+	if type(z) ~= "number" or z ~= z or z == math.huge or z == -math.huge then return false end
+	return true
+end
 local BOARD_SPEED = finitePositive(Config.boardSpeed, 34)
 local DECK_Y = -2.6
 
@@ -146,6 +156,9 @@ function Board.equip(player)
 	if type(health) ~= "number" or health ~= health or health <= 0 then
 		return false, "no character"
 	end
+	if not finiteCFrame(hr.CFrame) then
+		return false, "no character"
+	end
 	local existing = riding[player]
 	if existing then
 		if existing.character == c then
@@ -200,9 +213,9 @@ function Board.unequip(player)
 	end
 	local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 	if hum then
-		hum.WalkSpeed = r.base or Config.walkSpeed or 18
+		hum.WalkSpeed = finitePositive(r.base, finitePositive(Config.walkSpeed, 18))
 		hum.UseJumpPower = r.useJumpPower
-		hum.JumpPower = r.jumpPower
+		hum.JumpPower = finitePositive(r.jumpPower, 50)
 	end
 	dropBoard(player)
 	print("[Board] dismounted")

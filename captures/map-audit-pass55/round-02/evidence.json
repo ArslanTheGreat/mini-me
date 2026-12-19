@@ -1,0 +1,14 @@
+{
+  "pass": 55,
+  "round": 2,
+  "map_file": "projects/hidden-gems/Server/Ride.luau (map-only)",
+  "area": "finite walk",
+  "fault": "Ride read Config.walkSpeed with no finite guard, so a bad walk could be restored after a ride or used as fallback speed.",
+  "fix": "Start WALK at 18 and set it to math.max(1, finiteNumber(Config.walkSpeed, 18)) after finiteNumber is defined.",
+  "test": "scripts/test/test_map_pass55_round02.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "9d8caa054",
+  "studio_play_frames": 0,
+  "test_only": true
+}

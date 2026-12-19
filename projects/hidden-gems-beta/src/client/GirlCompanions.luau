@@ -762,14 +762,6 @@ local function companionSlotCFrame(rootPart, index)
 	return finiteCFrame(target, cf * offsetFor(1))
 end
 
-local function cardViewportLimit(): number
-	return partySlotLimit()
-end
-
-local function cardViewportSlots(viewW): number
-	return partySlotLimit(viewW)
-end
-
 local function partySlotLimit(viewW): number
 	local w = tonumber(viewW)
 	if w == nil then
@@ -789,6 +781,14 @@ local function partySlotLimit(viewW): number
 		return 2
 	end
 	return MAX_CARDS
+end
+
+local function cardViewportLimit(): number
+	return partySlotLimit()
+end
+
+local function cardViewportSlots(viewW): number
+	return partySlotLimit(viewW)
 end
 
 local function hideAllCards()

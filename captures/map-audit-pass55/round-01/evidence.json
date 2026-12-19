@@ -1,0 +1,14 @@
+{
+  "pass": 55,
+  "round": 1,
+  "map_file": "projects/hidden-gems/Server/Ride.luau (map-only)",
+  "area": "spec numbers",
+  "fault": "Ride.spec copied raw Config ride numbers, so a NaN or non-positive speed, normal, step, probe, glide or coast reached WalkSpeed and the clear rays.",
+  "fix": "Add positiveNumber and per-ride defaults, and clamp or validate speed, normal, step, probe, glide and coast in spec.",
+  "test": "scripts/test/test_map_pass55_round01.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "9d8caa054",
+  "studio_play_frames": 0,
+  "test_only": true
+}

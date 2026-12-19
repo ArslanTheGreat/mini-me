@@ -15,7 +15,7 @@ local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Co
 local Save = require(script.Parent:WaitForChild("Save"))
 
 local R = Config.equipment.ride
-local WALK = Config.walkSpeed
+local WALK = 18
 local IDS = { "skates", "bike", "reli_bike", "hoverboard" }
 local KIND = { skates = "skates", bike = "bike", reli_bike = "bike", hoverboard = "board" }
 
@@ -31,6 +31,33 @@ local function finiteNumber(value, fallback)
 	end
 	return value
 end
+WALK = math.max(1, finiteNumber(Config.walkSpeed, 18))
+
+local function positiveNumber(value, fallback)
+	local n = finiteNumber(value, fallback)
+	if n <= 0 then
+		return fallback
+	end
+	return n
+end
+
+local function finiteVector(v)
+	if typeof(v) ~= "Vector3" then
+		return false
+	end
+	local x, y, z = v.X, v.Y, v.Z
+	if type(x) ~= "number" or x ~= x or x == math.huge or x == -math.huge then return false end
+	if type(y) ~= "number" or y ~= y or y == math.huge or y == -math.huge then return false end
+	if type(z) ~= "number" or z ~= z or z == math.huge or z == -math.huge then return false end
+	return true
+end
+
+local function finiteCFrame(cf)
+	if typeof(cf) ~= "CFrame" then
+		return false
+	end
+	return finiteVector(cf.Position)
+end
 
 local COL = {
 	wood = Color3.fromRGB(96, 70, 48),
@@ -43,8 +70,20 @@ local COL = {
 }
 
 local function spec(id)
-	local s = R[id]
-	return { speed = s.speed, normal = s.normal, step = s.step, probe = s.probe, glide = s.glide, coast = s.coast, kind = KIND[id] }
+	local s = R[id] or {}
+	local defaults = if id == "skates" then { speed = 26, normal = 0.90, step = 1.6, probe = 4, glide = 0.85, coast = 1.1 }
+		elseif id == "bike" then { speed = 34, normal = 0.94, step = 1.6, probe = 5, glide = 0, coast = 0 }
+		elseif id == "reli_bike" then { speed = 42, normal = 0.72, step = 3.6, probe = 4, glide = 0, coast = 0 }
+		else { speed = 30, normal = 0.995, step = 0.7, probe = 4, glide = 0.9, coast = 0.7 }
+	return {
+		speed = positiveNumber(s.speed, defaults.speed),
+		normal = math.clamp(finiteNumber(s.normal, defaults.normal), 0.01, 1),
+		step = math.max(0, finiteNumber(s.step, defaults.step)),
+		probe = positiveNumber(s.probe, defaults.probe),
+		glide = math.clamp(finiteNumber(s.glide, defaults.glide), 0, 1),
+		coast = math.max(0, finiteNumber(s.coast, defaults.coast)),
+		kind = KIND[id],
+	}
 end
 
 local function part(parent, name, size, cf, colour, material, shape)
@@ -80,7 +119,7 @@ local function dressSkates(ch)
 	local put = 0
 	for _, side in ipairs({ { part = "LeftFoot", sign = -1 }, { part = "RightFoot", sign = 1 } }) do
 		local foot = ch:FindFirstChild(side.part)
-		if foot and foot:IsA("BasePart") then
+		if foot and foot:IsA("BasePart") and finiteCFrame(foot.CFrame) then
 			local base = foot.CFrame * CFrame.new(0, -0.32, -0.08)
 			local boot = part(model, "Boot", Vector3.new(0.78, 0.46, 1.3), base, COL.plate, Enum.Material.Leather)
 			weld(foot, boot)
@@ -185,7 +224,7 @@ end
 -- bike and reli-bike: two wheels, a frame, a saddle and a bar, welded under the rider
 local function dressBike(ch, id)
 	local root = ch:FindFirstChild("HumanoidRootPart")
-	if not root then return nil end
+	if not root or not root:IsA("BasePart") or not finiteCFrame(root.CFrame) then return nil end
 	local fancy = id == "reli_bike"
 	local model = Instance.new("Model")
 	model.Name = "BETA_Ride"
@@ -247,6 +286,8 @@ local function clear(ch, hum, s)
 		if rise > s.step then return false, rise end
 	elseif s.kind == "board" then
 		return false, "no ground ahead"
+	else
+		return false, "no ground ahead"
 	end
 	return true, flat
 end
@@ -254,17 +295,19 @@ end
 local function restore(player)
 	local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 	if not hum then return end
-	hum.WalkSpeed = WALK
 	local saved = jump[player]
+	local savedWalk = WALK
 	if saved then
+		savedWalk = finiteNumber(saved.walk, WALK)
 		hum.UseJumpPower = saved.useJump
-		hum.JumpPower = saved.jumpPower
-		hum.JumpHeight = saved.jumpHeight
+		hum.JumpPower = finiteNumber(saved.jumpPower, 50)
+		hum.JumpHeight = finiteNumber(saved.jumpHeight, 0)
 		jump[player] = nil
 	end
-	local base = hum:GetAttribute("BETA_RideHipBase")
-	if base then
-		hum.HipHeight = base
+	hum.WalkSpeed = savedWalk
+	local rawBase = hum:GetAttribute("BETA_RideHipBase")
+	if rawBase ~= nil then
+		hum.HipHeight = finiteNumber(rawBase, finiteNumber(hum.HipHeight, 0))
 		hum:SetAttribute("BETA_RideHipBase", nil)
 	end
 end
@@ -278,7 +321,10 @@ function Ride.drop(player)
 		model:Destroy()
 		models[player] = nil
 	end
-	if worn[player] then
+	local ch = player.Character
+	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+	local hasBase = hum and hum:GetAttribute("BETA_RideHipBase") ~= nil
+	if worn[player] or jump[player] or hasBase then
 		worn[player] = nil
 		restore(player)
 	end
@@ -307,6 +353,9 @@ function Ride.mount(player, id)
 	if not (hum and root and root:IsA("BasePart")) or type(health) ~= "number" or health ~= health or health <= 0 then
 		return false, "Wait for your character"
 	end
+	if not finiteCFrame(root.CFrame) then
+		return false, "Wait for your character"
+	end
 	if worn[player] then
 		Ride.drop(player)
 	end
@@ -318,9 +367,10 @@ function Ride.mount(player, id)
 	end
 	models[player] = model
 	if s.kind == "skates" then
+		jump[player] = { walk = finiteNumber(hum.WalkSpeed, WALK) }
 		hum.WalkSpeed = s.speed
 	else
-		jump[player] = { useJump = hum.UseJumpPower, jumpPower = hum.JumpPower, jumpHeight = hum.JumpHeight }
+		jump[player] = { useJump = hum.UseJumpPower, jumpPower = finiteNumber(hum.JumpPower, 50), jumpHeight = finiteNumber(hum.JumpHeight, 0), walk = finiteNumber(hum.WalkSpeed, WALK) }
 		hum.UseJumpPower = false
 		hum.JumpHeight = 0
 		local rawBase = hum:GetAttribute("BETA_RideHipBase")
@@ -332,6 +382,9 @@ function Ride.mount(player, id)
 		hum.HipHeight = base + (if s.kind == "board" then finiteNumber(R.boardLift, 0.35) else finiteNumber(R.seat, 1.0))
 		hum.WalkSpeed = s.speed
 	end
+	player:SetAttribute("HG_RideBlocked", false)
+	player:SetAttribute("HG_RideWhy", nil)
+	player:SetAttribute("HG_Gliding", false)
 	player:SetAttribute("HG_Ride", id)
 	player:SetAttribute("HG_RideSpeed", s.speed)
 	print(string.format("[Ride] %s on %s, speed %d", player.Name, id, s.speed))
@@ -343,7 +396,8 @@ function Ride.toggle(player, id)
 	if type(id) ~= "string" or not KIND[id] then return false, "No such ride" end
 	local now = os.clock()
 	if (lastAsk[player] or 0) > now then return false, "Wait a moment" end
-	lastAsk[player] = now + R.gap
+	local gap = math.max(0, finiteNumber(R.gap, 0.4))
+	lastAsk[player] = now + gap
 	if worn[player] == id then
 		Ride.drop(player)
 		return true, "off"
@@ -358,12 +412,22 @@ function Ride.toggle(player, id)
 end
 
 function Ride.state(player)
-	local p = Save.profile(player)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return { riding = nil, owned = {}, walk = WALK, speed = WALK, gliding = false }
+	end
+	local ok, p = pcall(Save.profile, player)
+	if not ok or type(p) ~= "table" or type(p.inventory) ~= "table" then
+		p = { inventory = {} }
+	end
 	local owned = {}
 	for _, id in ipairs(IDS) do
-		owned[id] = (p.inventory[id] or 0) > 0
+		local count = p.inventory[id]
+		owned[id] = type(count) == "number" and count == count and count > 0
 	end
 	local riding = worn[player]
+	if riding ~= nil and (type(riding) ~= "string" or not KIND[riding]) then
+		riding = nil
+	end
 	return {
 		riding = riding,
 		owned = owned,
@@ -375,8 +439,12 @@ end
 
 -- a short hold on the character after a buy or a use, so the player sees what they paid for
 function Ride.focus(player, name)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return
+	end
+	local focus = finiteNumber(tonumber(player:GetAttribute("HG_Focus")) or 0, 0) + 1
 	player:SetAttribute("HG_FocusItem", tostring(name or ""))
-	player:SetAttribute("HG_Focus", (tonumber(player:GetAttribute("HG_Focus")) or 0) + 1)
+	player:SetAttribute("HG_Focus", focus)
 end
 
 function Ride.start()
@@ -392,6 +460,9 @@ function Ride.start()
 	fn.Name = "Ride"
 	fn.Parent = folder
 	fn.OnServerInvoke = function(player, id)
+		if typeof(player) ~= "Instance" or not player:IsA("Player") then
+			return { line = "No such ride" }
+		end
 		if id ~= nil and type(id) ~= "string" then
 			return { line = "No such ride" }
 		end
@@ -400,8 +471,12 @@ function Ride.start()
 			local ok, why = Ride.toggle(player, id)
 			line = why
 			if ok then
-				Save.toast(player, why)
-				Ride.focus(player, id)
+				pcall(function()
+					Save.toast(player, why)
+				end)
+				pcall(function()
+					Ride.focus(player, id)
+				end)
 			end
 		end
 		local state = Ride.state(player)

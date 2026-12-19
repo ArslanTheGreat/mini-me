@@ -1,0 +1,14 @@
+{
+  "pass": 55,
+  "round": 20,
+  "map_file": "projects/hidden-gems-beta/src/server/Hoverboard.luau and projects/hidden-gems/Server/Hoverboard.luau (byte-identical pair)",
+  "area": "finite root CFrame",
+  "fault": "Hoverboard.equip built the board from a root CFrame with non-finite position, creating NaN deck parts.",
+  "fix": "Add finiteCFrame and reject a non-finite root CFrame before building the board. BETA and map copies stay byte-identical.",
+  "test": "scripts/test/test_map_pass55_round20.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "9d8caa054",
+  "studio_play_frames": 0,
+  "test_only": true
+}

@@ -23,7 +23,9 @@ class T(unittest.TestCase):
                     self.assertLessEqual(rect[2], w - 8.0, (w, i, rect))
                     self.assertGreaterEqual(rect[1], 12.0, (w, i, rect))
                     self.assertLessEqual(rect[3], h - 12.0, (w, i, rect))
-        slots = src[src.index("local function cardViewportSlots(viewW): number"):src.index("local function rebuildCards()")]
+        slots = src[src.index("local function partySlotLimit(viewW): number"):src.index("local function cardViewportLimit(): number")]
+        wrapper = src[src.index("local function cardViewportSlots(viewW): number"):src.index("local function hideAllCards()")]
+        self.assertIn("return partySlotLimit(viewW)", wrapper)
         self.assertIn("if w < 700 then\n\t\treturn 1\n\tend", slots)
         self.assertIn("if w < 1280 then\n\t\treturn 2\n\tend", slots)
 

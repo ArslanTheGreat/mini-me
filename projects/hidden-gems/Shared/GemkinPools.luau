@@ -14,7 +14,15 @@
 
 local Config = require(script.Parent.Config)
 local Roster = require(script.Parent.Roster)
-local GemkinMining = require(script.Parent.GemkinMining)
+-- The HOL/LM tree has no Shared.GemkinMining module; Roster already carries girl.mining.
+local GemkinMining = {}
+local miningModule = script.Parent:FindFirstChild("GemkinMining")
+if miningModule then
+	local ok, mod = pcall(require, miningModule)
+	if ok and type(mod) == "table" then
+		GemkinMining = mod
+	end
+end
 
 local Pools = {}
 

@@ -1,0 +1,1 @@
+pickaxe feel pass 93 closed: carry suspends cleanly on seat, hoverboard HG_Riding, platform, climb and swim; mid-swing sit/ride cancels swing look and resets next click; dt capped 0.1 s

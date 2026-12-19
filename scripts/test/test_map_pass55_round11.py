@@ -1,0 +1,21 @@
+"""Map audit pass 55 round 11: The Ride remote OnServerInvoke called Ride.state with no Player guard before validating the caller. (TEST ONLY)."""
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+BETA = ROOT / 'projects/hidden-gems-beta/src/server'
+MAP = ROOT / 'projects/hidden-gems/Server'
+MAPC = ROOT / 'projects/hidden-gems/Client'
+import unittest
+
+
+class MapPass55Round11(unittest.TestCase):
+    def test_fix(self):
+        for base in (MAP if 'Ride.luau' == "Ride.luau" else MAPC,):
+            s = (base / 'Ride.luau').read_text(encoding="utf-8")
+            a = s.index('function Ride.start()')
+            block = s[a:s.index('RunService.Heartbeat:Connect(function()', a)]
+            self.assertIn('fn.OnServerInvoke = function(player, id)\n\t\tif typeof(player) ~= "Instance" or not player:IsA("Player") then\n\t\t\treturn { line = "No such ride" }\n\t\tend\n\t\tif id ~= nil and type(id) ~= "string" then', block, 'Ride.luau' + "/" + base.name)
+        self.assertFalse((BETA / 'Ride.luau').exists(), 'map-only Ride.luau should not be in BETA')
+
+
+if __name__ == '__main__':
+    unittest.main()

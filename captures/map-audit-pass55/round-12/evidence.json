@@ -1,0 +1,14 @@
+{
+  "pass": 55,
+  "round": 12,
+  "map_file": "projects/hidden-gems/Server/Ride.luau (map-only)",
+  "area": "remote toast guard",
+  "fault": "The Ride remote called Save.toast and Ride.focus unprotected, so a toast or focus error could break the toggle answer.",
+  "fix": "Wrap Save.toast and Ride.focus in their own pcall calls.",
+  "test": "scripts/test/test_map_pass55_round12.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "9d8caa054",
+  "studio_play_frames": 0,
+  "test_only": true
+}

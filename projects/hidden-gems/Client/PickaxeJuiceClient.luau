@@ -108,6 +108,7 @@ local FEEL_PASS_90 = 90
 -- Pickaxe feel pass 91: clean-up marker; phone layout fields are live and dead state fields are removed.
 local FEEL_PASS_91 = 91
 local FEEL_PASS_92 = 92
+local FEEL_PASS_93 = 93
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -888,6 +889,53 @@ local function clearTouchMemory()
 	state.touchStart = nil
 	state.touchDragging = false
 	state.touchWall = nil
+end
+
+-- Pickaxe feel pass 93: seated, riding, platform stand, climb and swim suspend the swing look and silence a held swing.
+local function suspendedReasonNow(character): string?
+	if not character or typeof(character) ~= "Instance" then
+		return nil
+	end
+	local okRide, riding = pcall(function()
+		return player ~= nil and player:GetAttribute("HG_Riding") == true
+	end)
+	if okRide and riding then
+		return "ride"
+	end
+	local okCharRide, charRiding = pcall(function()
+		return character:GetAttribute("HG_Riding") == true
+	end)
+	if okCharRide and charRiding then
+		return "ride"
+	end
+	local hum = character:FindFirstChildOfClass("Humanoid")
+	if not hum then
+		return nil
+	end
+	if hum.Sit == true or hum.PlatformStand == true then
+		return "seat"
+	end
+	if hum.SeatPart ~= nil then
+		return "seat"
+	end
+	local okState, rawState = pcall(function()
+		return tostring(hum:GetState())
+	end)
+	if okState and type(rawState) == "string" then
+		if string.find(rawState, "Seated", 1, true) then
+			return "seat"
+		end
+		if string.find(rawState, "PlatformStanding", 1, true) then
+			return "platform"
+		end
+		if string.find(rawState, "Climbing", 1, true) then
+			return "climb"
+		end
+		if string.find(rawState, "Swimming", 1, true) then
+			return "swim"
+		end
+	end
+	return nil
 end
 
 -- Pickaxe feel pass 83: a primary touch with no event for TOUCH_LOST_SECONDS is treated as lost; the next swing is not blocked.
@@ -3749,6 +3797,10 @@ local function swingSlash()
 	if state.swingSlashDone then
 		return
 	end
+	-- Pickaxe feel pass 93: no swing-start arc while seated, riding, climbing, swimming or platform standing.
+	if suspendedReasonNow(state.character) then
+		return
+	end
 	local at = pickaxeHeadPoint()
 	if not at then
 		return
@@ -4771,6 +4823,11 @@ local function onImpact(at, _tier, hitColour, breaking)
 	if type(humanoid.Health) == "number" and not (humanoid.Health > 0) then
 		return
 	end
+	-- Pickaxe feel pass 93: no arc, bar, number or sound while seated, riding, climbing, swimming or platform standing.
+	if suspendedReasonNow(character) then
+		clearLook()
+		return
+	end
 	-- Pass 6 round 16: a late Impact after the pickaxe is put away must not play hit juice.
 	-- Pass 48 round 17: a truthy non-Instance state.tool must not be read for Parent.
 	if state.tool ~= nil and typeof(state.tool) ~= "Instance" then
@@ -5087,6 +5144,17 @@ local function watchDestroy(tool)
 	end)
 end
 
+-- Pickaxe feel pass 93: sitting, mounting the board, platform stand, climb or swim cancels the held swing look and starts the next click at swing one.
+local function cancelSuspendedLook(character, reason: string)
+	state.swingSlashDone = false
+	state.lastComboPhase = nil
+	state.lastSwingFrame = nil
+	state.lastSwingWall = nil
+	clearTouchMemory()
+	clearLook()
+	print("[Juice] feel pass 93: " .. tostring(reason) .. " cancelled the swing look; next click starts at swing one")
+end
+
 local function watchCharacter(character)
 	-- Pass 34 round 15: a non-Instance character must not be watched for children.
 	if typeof(character) ~= "Instance" then
@@ -5116,7 +5184,46 @@ local function watchCharacter(character)
 			clearLook()
 			print("[Juice] died: every connection closed, hit juice cleared")
 		end))
+		-- Pickaxe feel pass 93: state changes to Seated, PlatformStanding, Climbing or Swimming cancel the swing look at once.
+		keep(humanoid.StateChanged:Connect(function(_oldState, newState)
+			local rawState = tostring(newState)
+			if string.find(rawState, "Seated", 1, true) then
+				cancelSuspendedLook(character, "seat")
+			elseif string.find(rawState, "PlatformStanding", 1, true) then
+				cancelSuspendedLook(character, "platform")
+			elseif string.find(rawState, "Climbing", 1, true) then
+				cancelSuspendedLook(character, "climb")
+			elseif string.find(rawState, "Swimming", 1, true) then
+				cancelSuspendedLook(character, "swim")
+			end
+		end))
+		keep(humanoid:GetPropertyChangedSignal("SeatPart"):Connect(function()
+			if humanoid.SeatPart ~= nil then
+				cancelSuspendedLook(character, "seat")
+			end
+		end))
+		keep(humanoid:GetPropertyChangedSignal("Sit"):Connect(function()
+			if humanoid.Sit == true then
+				cancelSuspendedLook(character, "seat")
+			end
+		end))
+		keep(humanoid:GetPropertyChangedSignal("PlatformStand"):Connect(function()
+			if humanoid.PlatformStand == true then
+				cancelSuspendedLook(character, "platform")
+			end
+		end))
 	end
+	-- Pickaxe feel pass 93: mounting the owner's hoverboard sets HG_Riding on the player; that cancels the swing look too.
+	keep(player:GetAttributeChangedSignal("HG_Riding"):Connect(function()
+		if player:GetAttribute("HG_Riding") == true then
+			cancelSuspendedLook(character, "ride")
+		end
+	end))
+	keep(character:GetAttributeChangedSignal("HG_Riding"):Connect(function()
+		if character:GetAttribute("HG_Riding") == true then
+			cancelSuspendedLook(character, "ride")
+		end
+	end))
 	keep(character.ChildAdded:Connect(function(child)
 		if child:IsA("Tool") then
 			task.defer(function()
@@ -5412,6 +5519,7 @@ print("[Juice] feel pass 89 ready: two face slots recycle cleanly across many se
 print("[Juice] feel pass 90 ready: swing stage reads HG_ImpactStage, HG_ComboStage then HG_SwingStage and never reads seam Stage; seam Stage stays 0-3; watchSeamStage writes no attributes and disconnects on drop, respawn, rejoin and reset")
 print("[Juice] feel pass 91 ready: clean-up pass; phone floors and caps read from one layout table, dead stage reads and state fields removed")
 print(string.format("[Juice] feel pass 92 ready: sound pool size 3, built %d at ready, root %s; three pooled sounds reused with stop before play, one hit per click, break knock once, ore pitch, silent bare hand and miss, pitch clamped %.1f-%.1f, cleanup on unequip, tier swap, respawn, teleport, rejoin and GUI hide or destroy, rare banner has no sound", #hitSounds, if hitSoundRoot ~= nil then "bound" else "unbound" end, SOUND_PITCH_MIN, SOUND_PITCH_MAX))
+print("[Juice] feel pass 93 ready: seat, hoverboard HG_Riding, platform stand, climb and swim cancel the held swing look at once, clear arc bar number and sound, and the next click starts at swing one; bare hand and miss stay silent")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))
