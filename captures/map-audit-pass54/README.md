@@ -8,6 +8,6 @@ All 20 rounds are source and focused-test proof only. No Studio Play bridge or P
 
 - Failing first: `fail-first.log` (`Ran 20 tests in 0.005s`, `FAILED (failures=20)`).
 - Focused pass 54: `focused.log` (`Ran 20 tests in 0.002s`, `OK`).
-- Own-lane pins: `own-lane.log` (`Ran 180 tests in 0.025s`, `OK`).
-- Map suite: `map-suite.log` (`Ran 1821 tests in 0.789s`, `FAILED (failures=68, errors=1, skipped=825)`); 66 failures are prior outside-lane pins, 2 are pass 49 pins `test_map_pass19_round12/13` broken by origin card pass 50, and 1 error `test_map_pass35_round9.test_guard` is pre-existing. No pass 42-54 or edited-module test failed.
+- Own-lane pins after merge: `own-lane.log` (`Ran 180 tests in 0.027s`, `OK`).
+- Map suite after origin merge `8a141ae67` (origin `07f67ab99`, both sides kept): `map-suite.log` (`Ran 1821 tests in 0.862s`, `FAILED (failures=69, errors=1, skipped=825)`); 67 failures are prior outside-lane pins (66 before merge plus `test_map_pass3_round8` broken by origin NPC pass 52 `Guidance.luau`), 2 are pass 49 pins `test_map_pass19_round12/13` broken by origin card pass 50, and 1 error `test_map_pass35_round9.test_guard` is pre-existing. Final count mirror 9689 (origin 9669 + 20). No pass 42-54 or edited-module test failed.
 - Fix/tests commit `623be67c2`; doc `docs/MAP-AUDIT-PASS54.md`; 20 `map pass 54` TEST ONLY ledger rows; proof rounds `round-01` to `round-20` each with `report.md`, `evidence.json` and `checks.log`.
