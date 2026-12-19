@@ -15,7 +15,7 @@ class T(unittest.TestCase):
         self.assertIn("utf8.len(value)", cut)
         self.assertIn("utf8.offset(value, limit + 1)", cut)
         helper = src[src.index("local function faceNameText(value)"):src.index("CardArt.faceNameText = faceNameText")]
-        self.assertIn("cutFaceChars(clean, 20)", helper)
+        self.assertIn("CardArt.fitFaceText(clean, 20, 84, CardArt.NAME_MIN, Enum.Font.BuilderSansBold)", helper)
         self.assertNotIn("string.sub(clean", helper)
         self.assertNotIn("#clean >", helper)
         sample = "Élodie D'Arc -  Wisp"

@@ -1,0 +1,7 @@
+{
+  "round": 13,
+  "test": "scripts/test/test_card_pass49_round13.py",
+  "title": "Pass 49 round 13: every detail label uses the 14 px line size and fixed, non-scaled text.",
+  "fail_first_base": "cd4138b71",
+  "result": "fixed; test passes"
+}

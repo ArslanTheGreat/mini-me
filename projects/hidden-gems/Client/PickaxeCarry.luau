@@ -99,6 +99,8 @@ PickaxeCarry.FEEL_PASS_81 = 81
 PickaxeCarry.SWING_RESET_ATTR = "HG_PickSwingReset"
 -- Pickaxe feel pass 82: the phone carry rests closer to the torso, and the phone flag reports the small touch viewport.
 PickaxeCarry.FEEL_PASS_82 = 82
+-- Pickaxe feel pass 83: the phone flag is latched through an active swing and only a touch device with a phone-sized viewport counts as a phone.
+PickaxeCarry.FEEL_PASS_83 = 83
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
 PickaxeCarry.PHONE_REST_SCALE = 0.86
 PickaxeCarry.PHONE_VIEW_MIN = 480
@@ -324,8 +326,11 @@ local function phoneNow(): boolean
 	if not isFiniteNumber(maxView) or maxView <= 0 then
 		maxView = 900
 	end
-	local small = width > 0 and height > 0 and (math.min(width, height) <= minView or math.max(width, height) <= maxView)
-	return (touch and (small or width <= 0 or height <= 0)) or small
+	-- Pickaxe feel pass 83: a phone needs touch input and a short side up to 480 or both sides up to 900; a small desktop window is not a phone.
+	local shortSide = width > 0 and height > 0 and math.min(width, height) <= minView
+	local bothSmall = width > 0 and height > 0 and width <= maxView and height <= maxView
+	local small = shortSide or bothSmall
+	return touch and (small or width <= 0 or height <= 0)
 end
 
 local function clearAttributes(character, tool)
@@ -3075,7 +3080,13 @@ function PickaxeCarry.step(dt)
 		return
 	end
 	-- Pickaxe feel pass 82: read the phone layout once per step so the carry rest can sit closer on a small touch screen.
-	st.phone = phoneNow()
+	-- Pickaxe feel pass 83: keep the phone layout latched through an active swing so carry and juice cannot disagree mid-swing.
+	local phaseNow = character:GetAttribute(PickaxeCarry.COMBO_PHASE_ATTR)
+	if phaseNow == PickaxeCarry.COMBO_ACTIVE and type(st.phone) == "boolean" then
+		st.phone = st.phone == true
+	else
+		st.phone = phoneNow()
+	end
 	local joint = resolve(st)
 	if not joint then
 		restore(st)
@@ -3744,6 +3755,7 @@ print("[Carry] feel pass 79 ready: tool and tier swaps drop the old stray grip a
 print("[Carry] feel pass 80 ready: every tier key maps by exact string wood, stone, copper, iron, gold, crystal, obsidian, uranium; HG_PickCarryTier reports the tool tier key and clears with carry flags")
 print("[Carry] feel pass 81 ready: teleport and swing cancel reset the next click to swing one, idle stage reports one, fresh attach and reset clear swing timing")
 print("[Carry] feel pass 82 ready: phone layout flag, compact shoulder rest on small touch screens, no input listeners, same swing attributes as mouse")
+print("[Carry] feel pass 83 ready: phone needs touch and a phone viewport, layout latches through an active swing, phone flag recomputes after idle and clears with carry flags")
 
 return PickaxeCarry
 

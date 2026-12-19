@@ -145,7 +145,7 @@ CardArt.NAME_MIN = 13
 -- pass 151: her name is never cut. The row holds two lines, and the name takes 16 px, then 14, then 13,
 -- whichever size fits all of it inside the row.
 CardArt.NAME_SIZES = { 16, 14, 13 }
-CardArt.LINE_SIZE = 12
+CardArt.LINE_SIZE = 14
 -- pass 231: the card is 96 x 140 (0.686, the Yu-Gi-Oh! ratio, close to Pokemon 0.716), so the art
 -- window is wider: 84 x 50 at 6, 40, under a solid title bar.
 CardArt.PICTURE = { x = 6, y = 40, w = 84, h = 50 }
@@ -204,17 +204,17 @@ CardArt.HERO_STAT_W = 108
 -- pass 44: minimum face row size and finite-number guard for long or missing values
 CardArt.FACE_ROW_MIN = 1
 -- pass 43: explicit face rows inside DATA; tests keep every row inside the 128 x 84 lower half
-CardArt.HERO_RARITY = { x = 10, y = 36, w = 62, h = 13 }
-CardArt.HERO_ABILITY = { x = 10, y = 54, w = 108, h = 13 }
-CardArt.HERO_STATS = { x = 10, y = 69, w = 108, h = 13 }
+CardArt.HERO_RARITY = { x = 10, y = 35, w = 84, h = 15 }
+CardArt.HERO_ABILITY = { x = 10, y = 52, w = 108, h = 15 }
+CardArt.HERO_STATS = { x = 10, y = 67, w = 108, h = 15 }
 CardArt.FACE_ROWS = {
 	{ name = "name", x = 10, y = 3, w = 84, h = 32 },
-	{ name = "rarity", x = 10, y = 36, w = 62, h = 13 },
+	{ name = "rarity", x = 10, y = 35, w = 84, h = 15 },
 	{ name = "rank", x = 98, y = 4, w = 20, h = 20 },
 	{ name = "token", x = 105, y = 26, w = 10, h = 10 },
 	{ name = "rule", x = 10, y = 51, w = 108, h = 1 },
-	{ name = "ability", x = 10, y = 54, w = 108, h = 13 },
-	{ name = "stats", x = 10, y = 69, w = 108, h = 13 },
+	{ name = "ability", x = 10, y = 52, w = 108, h = 15 },
+	{ name = "stats", x = 10, y = 67, w = 108, h = 15 },
 }
 
 local INK = Color3.fromRGB(18, 16, 14) -- #12100E, the card background
@@ -707,26 +707,58 @@ local function cutFaceChars(value, limit): string
 end
 CardArt.cutFaceChars = cutFaceChars
 
+-- pass 49: cut a long label to its character cap and then to its row width, adding "..." only when
+-- the text had to be cut. A single long word never spills out of its row on a phone screen.
+local function fitFaceText(value, limit, width, size, font): string
+	local cut = cutFaceChars(value, limit)
+	local total = utf8.len(value) or #value
+	local cutCount = utf8.len(cut) or #cut
+	local function fits(candidate)
+		if width == nil or width <= 0 then
+			return true
+		end
+		local ok, bounds = pcall(function()
+			local TextService = game:GetService("TextService")
+			return TextService:GetTextSize(candidate, size, font, Vector2.new(1000, 1000))
+		end)
+		if ok and typeof(bounds) == "Vector2" then
+			return bounds.X <= width + 0.5
+		end
+		return true
+	end
+	if cutCount == total and fits(cut) then
+		return cut
+	end
+	for n = cutCount, 1, -1 do
+		local candidate = cutFaceChars(value, n) .. "..."
+		if fits(candidate) then
+			return candidate
+		end
+	end
+	return "..."
+end
+CardArt.fitFaceText = fitFaceText
+
 local function faceAbilityLabel(value): string
 	local clean = faceSafeField(value, "Ability")
 	local colon = string.find(clean, ":")
 	if colon then
 		local head = faceSafeField(string.sub(clean, 1, colon - 1), "Ability")
-		return cutFaceChars(head, 18)
+		return CardArt.fitFaceText(head, 18, 108, CardArt.LINE_SIZE, Enum.Font.BuilderSansBold)
 	end
-	return cutFaceChars(clean, 18)
+	return CardArt.fitFaceText(clean, 18, 108, CardArt.LINE_SIZE, Enum.Font.BuilderSansBold)
 end
 CardArt.faceAbilityLabel = faceAbilityLabel
 
 local function faceNameText(value): string
 	local clean = faceSafeField(value, "?")
-	return cutFaceChars(clean, 20)
+	return CardArt.fitFaceText(clean, 20, 84, CardArt.NAME_MIN, Enum.Font.BuilderSansBold)
 end
 CardArt.faceNameText = faceNameText
 
 local function faceRarityLabel(value): string
 	local clean = string.upper(faceSafeField(value, "ROUGH"))
-	return cutFaceChars(clean, 12)
+	return CardArt.fitFaceText(clean, 12, 84, CardArt.LINE_SIZE, Enum.Font.BuilderSans)
 end
 CardArt.faceRarityLabel = faceRarityLabel
 
@@ -755,7 +787,7 @@ local function faceStatLine(level, bondPercent)
 			text = full
 		end
 	end
-	local size = CardArt.fitLineSize(text, 108, { CardArt.LINE_SIZE, 11, 10 }, Enum.Font.BuilderSansExtraBold)
+	local size = CardArt.fitLineSize(text, 108, { CardArt.LINE_SIZE }, Enum.Font.BuilderSansExtraBold)
 	return text, size
 end
 CardArt.faceStatLine = faceStatLine
@@ -826,9 +858,6 @@ local function descriptionMetrics(text, pageW, pageH)
 		local perLine = math.max(1, math.floor((boxW - 16) / (fontSize * 0.56)))
 		return math.max(1, math.ceil(charCount / perLine))
 	end
-	if linesAt(size) * size * 1.25 > boxH - 14 then
-		size = math.max(10, size - 1)
-	end
 	return { text = clean, size = size, width = boxW, height = boxH, lines = linesAt(size) }
 end
 CardArt.descriptionMetrics = descriptionMetrics
@@ -851,7 +880,7 @@ local function pageNameText(value): string
 	if clean == "?" then
 		return "Unknown girl"
 	end
-	return cutFaceChars(clean, 26)
+	return CardArt.fitFaceText(clean, 26, 219, 16, Enum.Font.BuilderSansBold)
 end
 CardArt.pageNameText = pageNameText
 
@@ -2014,9 +2043,6 @@ textBoxRightCapTop.Parent = root
 	local badgeCornerBottomRight = frame(rankBadge, "Rank badge corner bottom right", UDim2.fromOffset(12, 11), UDim2.fromOffset(1, 1), FRAME_RIM)
 	badgeCornerBottomRight.BackgroundTransparency = 0.6
 	badgeCornerBottomRight.ZIndex = 6
-	if #rank.rank > 1 then
-		rankBadge.TextSize = 10
-	end
 	local badgeEdge = Instance.new("UIStroke")
 	badgeEdge.Name = "Badge edge"
 	badgeEdge.Color = rank.colour
@@ -2076,7 +2102,7 @@ textBoxRightCapTop.Parent = root
 		tag.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
 		tag.TextStrokeTransparency = 0.35
 		local where = line(veil, "Where", 6, 64, 84, 16, 12, Enum.Font.BuilderSans,
-			Color3.fromRGB(140, 130, 120), zoneName, true)
+			PAPER, zoneName, true)
 		where.ZIndex = 8
 		where.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
 		where.TextStrokeTransparency = 0.45
@@ -2131,10 +2157,10 @@ textBoxRightCapTop.Parent = root
 	heroName.ZIndex = 27
 	heroName:SetAttribute("NameSize", heroName.TextSize)
 	heroName.Text = CardArt.faceNameText(displayName)
-	local heroRarity = line(data, "Hero rarity", 10, 36, 62, 13, CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)
-	heroRarity.TextSize = CardArt.fitLineSize(word, 62, { CardArt.LINE_SIZE, 11, 10 }, Enum.Font.BuilderSans)
+	local heroRarity = line(data, "Hero rarity", 10, 35, 84, 15, CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)
+	heroRarity.TextSize = CardArt.fitLineSize(word, 84, { CardArt.LINE_SIZE }, Enum.Font.BuilderSans)
 	heroRarity.Text = CardArt.faceRarityLabel(word)
-	heroRarity.TextSize = CardArt.fitLineSize(heroRarity.Text, 62, { CardArt.LINE_SIZE, 11, 10 }, Enum.Font.BuilderSans)
+	heroRarity.TextSize = CardArt.fitLineSize(heroRarity.Text, 84, { CardArt.LINE_SIZE }, Enum.Font.BuilderSans)
 	heroRarity.ZIndex = 27
 	heroRarity.TextStrokeColor3 = TITLE_BAR_INK
 	heroRarity.TextStrokeTransparency = 0.5
@@ -2149,9 +2175,6 @@ textBoxRightCapTop.Parent = root
 	heroRankCorner.Parent = heroRank
 	heroRank.TextStrokeColor3 = TITLE_BAR_INK
 	heroRank.TextStrokeTransparency = 0.55
-	if #rank.rank > 1 then
-		heroRank.TextSize = 10
-	end
 	local heroRankEdge = Instance.new("UIStroke")
 	heroRankEdge.Name = "Hero rank edge"
 	heroRankEdge.Color = rank.colour
@@ -2188,15 +2211,15 @@ textBoxRightCapTop.Parent = root
 	local dataRule = frame(data, "Data rule", UDim2.fromOffset(10, 51), UDim2.fromOffset(108, 1), FRAME_RIM)
 	dataRule.BackgroundTransparency = 0.55
 	dataRule.ZIndex = 26
-	local heroAbility = line(data, "Hero ability", 10, 54, 108, 13, CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, PAPER, attackName)
-	heroAbility.TextSize = CardArt.fitLineSize(attackName, 108, { CardArt.LINE_SIZE, 11, 10 }, Enum.Font.BuilderSansBold)
+	local heroAbility = line(data, "Hero ability", 10, 52, 108, 15, CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, PAPER, attackName)
+	heroAbility.TextSize = CardArt.fitLineSize(attackName, 108, { CardArt.LINE_SIZE }, Enum.Font.BuilderSansBold)
 	heroAbility.Text = CardArt.faceAbilityLabel(attackName)
 	heroAbility.TextSize = CardArt.LINE_SIZE
 	heroAbility.ZIndex = 27
 	heroAbility.TextStrokeColor3 = TITLE_BAR_INK
 	heroAbility.TextStrokeTransparency = 0.35
-	local heroStats = line(data, "Hero stats", 10, 69, 108, 13, CardArt.LINE_SIZE, Enum.Font.BuilderSansExtraBold, LINE_INK, statText(level, bondPercent))
-	heroStats.TextSize = CardArt.fitLineSize(playerStat, 108, { CardArt.LINE_SIZE, 11, 10 }, Enum.Font.BuilderSansExtraBold)
+	local heroStats = line(data, "Hero stats", 10, 67, 108, 15, CardArt.LINE_SIZE, Enum.Font.BuilderSansExtraBold, LINE_INK, statText(level, bondPercent))
+	heroStats.TextSize = CardArt.fitLineSize(playerStat, 108, { CardArt.LINE_SIZE }, Enum.Font.BuilderSansExtraBold)
 	local faceStatText, faceStatSize = CardArt.faceStatLine(level, bondPercent)
 	heroStats.Text = faceStatText
 	heroStats.TextSize = faceStatSize
@@ -2205,15 +2228,15 @@ textBoxRightCapTop.Parent = root
 	heroStats.TextStrokeTransparency = 0.35
 	if not met then
 		local coverVeil = frame(cover, "Redesign veil", UDim2.fromOffset(0, 0), UDim2.fromOffset(CardArt.W, CardArt.H), Color3.fromRGB(12, 10, 14))
-		coverVeil.BackgroundTransparency = 0.45
+		coverVeil.BackgroundTransparency = 0.35
 		coverVeil.ZIndex = 28
 		local coverTag = line(coverVeil, "Redesign tag", 0, 24, CardArt.W, 18, CardArt.LINE_SIZE,
-			Enum.Font.BuilderSansBold, Color3.fromRGB(196, 186, 172), "NOT MET", true)
+			Enum.Font.BuilderSansBold, PAPER, "NOT MET", true)
 		coverTag.ZIndex = 29
 		coverTag.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
 		coverTag.TextStrokeTransparency = 0.35
 		local coverWhere = line(coverVeil, "Redesign where", 0, 42, CardArt.W, 18, CardArt.LINE_SIZE,
-			Enum.Font.BuilderSans, Color3.fromRGB(140, 130, 120), zoneName, true)
+			Enum.Font.BuilderSans, PAPER, zoneName, true)
 		coverWhere.ZIndex = 29
 		coverWhere.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
 		coverWhere.TextStrokeTransparency = 0.45
@@ -2780,7 +2803,7 @@ function CardArt.page(parent, g, opts)
 		g = safeFactsRow
 	end
 	local facts = text(page, "Facts", { x = 0.09, y = 0.765, w = 0.82, h = 0.08 }, Enum.Font.BuilderSans, rank.colour,
-		string.format("%s gem   -   %s trade   -   %s", g.family or "", g.role or "", g.rarity or ""))
+		string.format("%s  -  %s  -  %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left
 	facts.ZIndex = 5
 	facts.TextStrokeColor3 = RARITY_BAR_INK
@@ -2788,7 +2811,7 @@ function CardArt.page(parent, g, opts)
 	local familyText = type(g.family) == "string" and string.gsub(g.family, "%c+", " ") or ""
 	local roleText = type(g.role) == "string" and string.gsub(g.role, "%c+", " ") or ""
 	local rarityLabel = RANK[rarityKey] and rarityKey or "Rough"
-	facts.Text = string.format("%s gem   -   %s trade   -   %s", familyText, roleText, rarityLabel)
+	facts.Text = string.format("%s  -  %s  -  %s", familyText, roleText, rarityLabel)
 	if not string.find(familyText, "%S") then
 		familyText = "?"
 	end
@@ -2796,8 +2819,10 @@ function CardArt.page(parent, g, opts)
 		roleText = "?"
 	end
 	if familyText == "?" or roleText == "?" then
-		facts.Text = string.format("%s gem   -   %s trade   -   %s", familyText, roleText, rarityLabel)
+		facts.Text = string.format("%s  -  %s  -  %s", familyText, roleText, rarityLabel)
 	end
+	facts.TextScaled = false
+	facts.TextSize = CardArt.LINE_SIZE
 	local bondTrack = frame(page, "Bond track", UDim2.fromScale(0.09, 0.86), UDim2.fromScale(0.82, 0.022), RARITY_BAR_INK)
 	bondTrack.ZIndex = 2
 	local bondTrackCorner = Instance.new("UICorner")
@@ -2889,13 +2914,13 @@ function CardArt.page(parent, g, opts)
 	bondFillBase.BorderSizePixel = 0
 	bondFillBase.ZIndex = 4
 	bondFillBase.Parent = bondFill
-	local bondLine = text(page, "Bond line", { x = 0.09, y = 0.888, w = 0.82, h = 0.045 }, Enum.Font.BuilderSansBold, PAPER,
+	local bondLine = text(page, "Bond line", { x = 0.09, y = 0.883, w = 0.82, h = 0.051 }, Enum.Font.BuilderSansBold, PAPER,
 		string.format("LV %d - BOND %d%%", level, bondPercent))
 	bondLine.TextXAlignment = Enum.TextXAlignment.Left
 	bondLine.ZIndex = 5
 	bondLine.TextScaled = false
 	bondLine.TextSize = CardArt.LINE_SIZE
-	local bondLinePlate = frame(page, "Bond line plate", UDim2.fromScale(0.09, 0.887), UDim2.fromScale(0.82, 0.047), INK)
+	local bondLinePlate = frame(page, "Bond line plate", UDim2.fromScale(0.09, 0.882), UDim2.fromScale(0.82, 0.052), INK)
 	bondLinePlate.BackgroundTransparency = 0.4
 	bondLinePlate.ZIndex = 4
 	local bondLinePlateTop = frame(bondLinePlate, "Bond line plate top rail", UDim2.fromScale(0.02, 0.06), UDim2.fromScale(0.96, 0.04), TITLE_HIGHLIGHT_INK)
@@ -2953,7 +2978,7 @@ function CardArt.page(parent, g, opts)
 		local heritageRuleRight = frame(page, "Heritage rule right", UDim2.fromScale(0.904, 0.931), UDim2.fromScale(0.006, 0.014), FRAME_RIM)
 		heritageRuleRight.BackgroundTransparency = 0.5
 		heritageRuleRight.ZIndex = 3
-		local heritagePlate = frame(page, "Heritage plate", UDim2.fromScale(0.09, 0.936), UDim2.fromScale(0.82, 0.05), INK)
+		local heritagePlate = frame(page, "Heritage plate", UDim2.fromScale(0.09, 0.935), UDim2.fromScale(0.82, 0.052), INK)
 		heritagePlate.BackgroundTransparency = 0.4
 		heritagePlate.ZIndex = 4
 		local heritagePlateTop = frame(heritagePlate, "Heritage plate top rail", UDim2.fromScale(0.02, 0.06), UDim2.fromScale(0.96, 0.04), TITLE_HIGHLIGHT_INK)
@@ -2985,14 +3010,14 @@ function CardArt.page(parent, g, opts)
 			trimOf(g), heritageText)
 		heritageLine.TextXAlignment = Enum.TextXAlignment.Left
 		heritageLine.TextTransparency = 0.25
-		heritageLine.TextColor3 = tint(trimOf(g), PAGE_INK, 0.55)
+		heritageLine.TextColor3 = tint(trimOf(g), PAGE_INK, 0.72)
 		heritageLine.ZIndex = 5
 		heritageLine.TextScaled = false
 		heritageLine.TextSize = CardArt.LINE_SIZE
 		heritageLine.TextStrokeColor3 = TITLE_BAR_INK
 		heritageLine.TextStrokeTransparency = 0.4
-		heritageLine.Position = UDim2.fromScale(0.09, 0.938)
-		heritageLine.Size = UDim2.fromScale(0.82, 0.044)
+		heritageLine.Position = UDim2.fromScale(0.09, 0.935)
+		heritageLine.Size = UDim2.fromScale(0.82, 0.052)
 	end
 	return page
 end

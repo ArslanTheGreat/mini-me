@@ -1,0 +1,7 @@
+{
+  "round": 14,
+  "test": "scripts/test/test_card_pass49_round14.py",
+  "title": "Pass 49 round 14: a single long name word is cut by UTF-8 character and width with '...' on the face.",
+  "fail_first_base": "cd4138b71",
+  "result": "fixed; test passes"
+}

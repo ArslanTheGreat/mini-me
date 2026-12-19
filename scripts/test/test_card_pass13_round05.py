@@ -13,8 +13,8 @@ class CardPass13Round05(unittest.TestCase):
     def test_heritage_above_page_base(self) -> None:
         body = ART.read_text(encoding="utf-8")
         clean = (
-            '\t\theritageLine.Position = UDim2.fromScale(0.09, 0.938)\n'
-            '\t\theritageLine.Size = UDim2.fromScale(0.82, 0.044)\n'
+            '\t\theritageLine.Position = UDim2.fromScale(0.09, 0.935)\n'
+            '\t\theritageLine.Size = UDim2.fromScale(0.82, 0.052)\n'
         )
         self.assertIn(clean, body)
         self.assertLess(body.index('heritageLine.TextSize = CardArt.LINE_SIZE'), body.index(clean))

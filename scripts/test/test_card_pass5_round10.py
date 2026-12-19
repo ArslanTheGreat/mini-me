@@ -22,7 +22,7 @@ class CardPass5Round10(unittest.TestCase):
             '\tlocal familyText = type(g.family) == "string" and string.gsub(g.family, "%c+", " ") or ""\n'
             '\tlocal roleText = type(g.role) == "string" and string.gsub(g.role, "%c+", " ") or ""\n'
             '\tlocal rarityLabel = RANK[rarityKey] and rarityKey or "Rough"\n'
-            '\tfacts.Text = string.format("%s gem   -   %s trade   -   %s", familyText, roleText, rarityLabel)'
+            '\tfacts.Text = string.format("%s  -  %s  -  %s", familyText, roleText, rarityLabel)'
         )
         self.assertIn(pinned, body)
         self.assertIn(pinned + "\n" + clean, body)

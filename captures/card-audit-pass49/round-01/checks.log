@@ -1,0 +1,12 @@
+FAIL FIRST on cd4138b71: Pass 49 round 01: the card line size is raised to a phone-readable 14 px floor.
+
+FAIL: test_readable_line_size_floor (scripts.test.test_card_pass49_round01.T.test_readable_line_size_floor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass49-base/scripts/test/test_card_pass49_round01.py", line 13, in test_readable_line_size_floor
+    self.assertEqual(line_size(src), 14)
+AssertionError: 12 != 14
+
+FOCUSED pass 49: Ran 20 tests in 0.008s
+OK
+CARD SUITE: Ran 1118 tests OK (skipped=34)

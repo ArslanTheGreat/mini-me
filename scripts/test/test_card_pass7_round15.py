@@ -26,7 +26,7 @@ class CardPass7Round15(unittest.TestCase):
         )
         self.assertIn(clean, body)
         self.assertLess(body.index("rankBadge.ZIndex = 5"), body.index(clean))
-        self.assertLess(body.index(clean), body.index("\tif #rank.rank > 1 then\n\t\trankBadge.TextSize = 10\n\tend"))
+        self.assertLess(body.index(clean), body.index('local badgeEdge = Instance.new("UIStroke")'))
         self.assertEqual(body.count("rankBadgeCorner.CornerRadius = UDim.new(0, 2)"), 1)
         self.assertEqual(body.count("TextScaled = true"), 1)
         self.assertEqual(ART.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))

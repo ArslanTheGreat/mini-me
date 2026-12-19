@@ -137,10 +137,10 @@ class TallerPortraitFace(unittest.TestCase):
         self.assertEqual(hero_name, {"x": 10.0, "y": 3.0, "w": 84.0, "h": 32.0})
         expected = {
             "Hero name": (10, 3, 84, 32),
-            "Hero rarity": (10, 36, 62, 13),
+            "Hero rarity": (10, 35, 84, 15),
             "Hero rank": (98, 4, 20, 20),
-            "Hero ability": (10, 54, 108, 13),
-            "Hero stats": (10, 69, 108, 13),
+            "Hero ability": (10, 52, 108, 15),
+            "Hero stats": (10, 67, 108, 15),
         }
         for name, values in expected.items():
             found = re.search(r'line\(data, "%s", ([0-9]+), ([0-9]+), ([0-9]+), ([0-9]+)' % re.escape(name), draw)
@@ -161,7 +161,7 @@ class TallerPortraitFace(unittest.TestCase):
         self.assertIsNotNone(rule)
         self.assertEqual(tuple(int(v) for v in rule.groups()), (10, 51, 108, 1))
         # The name row, divider, ability row and stat row stack without covering each other.
-        rows = {"name": (3, 35), "rule": (51, 52), "ability": (54, 67), "stats": (69, 82)}
+        rows = {"name": (3, 35), "rule": (51, 52), "ability": (52, 67), "stats": (67, 82)}
         order = ("name", "rule", "ability", "stats")
         for left, right in zip(order, order[1:]):
             self.assertLessEqual(rows[left][1], rows[right][0], "%s overlaps %s" % (left, right))
