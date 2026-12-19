@@ -815,6 +815,107 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 70 feel and look pass (19 Dec 2026)
+
+Pass 70 answers the pass 69 watch items and adds one visible win: the breaking blow now throws a
+short spark shower that lifts higher, reaches wider, runs bigger, warmer, whiter and lasts a
+little longer than a normal hit. It also adds a stage span floor, break join follows and caps
+on the breaking thick, centre fill and extra trail. Changes are in byte-identical BETA and map
+copies of `PickaxeJuice.luau` and `PickaxeJuiceClient.luau` (`PickaxeCarry.luau` unchanged from
+merged main). Keeps the known-good base hold, v794-base carry build and arm-follow fix, R6
+only, joint `C0` only, no `Right Shoulder.Transform`, no R15, no movement changes. TEST ONLY,
+0 Studio Play frames, no save, no publish.
+
+### Base check first (known-good v794-base carry build and pre-feel movement)
+
+- `scripts/test/test_pickaxe_feel_pass70_base.py` runs first and passes (`Ran 3 tests`, `OK`):
+  six `baseline/pickaxe-v794` script hashes unchanged and `PickaxeCarry` still absent from v794
+  as its README says; pre-feel movement files match `2e66876ad` hashes; protected `Pickaxe.luau`
+  unchanged (`153f021c...`, 18367 bytes, BETA=map); arm-follow fix `2d14acdb3` intact; hold
+  constants and 20-frame/contact-7/three-swing clip unchanged; BETA and map copies byte-identical.
+- Focused pre-feel movement tests `test_move_pose`, `test_move_stride`, `test_move_pose_runner`,
+  `test_locomotion_owner` with the pass 70 base -> `Ran 65 tests`, `OK`. Ran on merged origin
+  `892d6c0f6` which did not touch the pickaxe files.
+
+### Pass 69 watch items answered (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+- `slashBreakFollow = 0.015`: when breaking and `leadFollow > 0`, adds 0.015 to `leadFollow`
+  before the 0.04 cap, so the wider lead tip stays joined.
+- `slashBreakTailFollow = 0.01`: when breaking and `tailFollow > 0`, adds 0.01 to `tailFollow`
+  before the 0.03 cap, so the drawn tail stays joined.
+- `slashSpanFloor = 0.94`: keeps `span` at least `rad(slashSpanDeg) * 0.94` after all span
+  modifiers, so fast stage 3 arcs never read too short.
+- `slashBreakThickMax = 0.14`: caps `breakThick` after `slashBreakThick` (0.10) so stage 3
+  breaking arcs never look bloated.
+- `slashBreakCenterMax = 0.10`: caps `breakCenter` after `slashBreakCenterWidth` (0.08) so the
+  arc never smears wide.
+- `slashBreakStaggerMax = 0.005`: caps `breakStagger` after `slashBreakStagger` (0.004) so the
+  extra trail never feels slow.
+
+### Breaking blow spark shower reads stronger (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+In `sparks`; only when `state.impactBreaking == true`, normal hits identical to pass 69. Uses
+the same pooled sparks, no new part.
+
+- `breakSparkUp = 0.12`: `up` adds 0.12 after `hitStreakSparkUp`, clamped 1.7, so sparks lift
+  higher on the final hit.
+- `breakSparkReach = 0.30`: `reach` multiplies by 1.30 after `hitStreakReach`, clamped 6, so the
+  shower spreads wider.
+- `breakSparkSize = 0.12`: `scale` multiplies by 1.12 after `hitStreakSize` and before
+  `spark.Size`, so sparks read a touch bolder.
+- `breakSparkHot = 0.10`: spark colour mixes 10% toward `hotColour` after the heat lerp, so the
+  shower runs a little warmer.
+- `breakSparkWhite = 0.08`: spark colour mixes 8% toward warm white `255,248,232` after the hot
+  lift and before transparency 0, so sparks read on dark rock.
+- `breakSparkLife = 0.12`: `seconds` multiplies by 1.12 after the seconds check (0.38 s to
+  0.426 s), so the shower lingers just enough without feeling slow.
+
+New print: `[Juice] feel pass 70 ready: break joins follow, span floor and break caps keep the
+arc clean, breaking blow sparks lift higher, reach wider, run bigger, warmer, whiter and last
+a little longer`.
+
+### Captures and look check (`captures/pickaxe-feel-pass70/`)
+
+- One proof frame per change: `frames/r01-break-lead-follow/` .. `frames/r12-spark-life/`, each
+  with `frame.svg` and `note.md` (what to look for plus looks right or off); `NOTES.md` lists
+  all 12. `look-check.svg` and `LOOK-CHECK.md` check each change against `docs/PICKAXE-SHAPE.md`,
+  the pass 69 watch items and the breaking blow spark shower.
+- Still flagged weird (model/content, not fixed by effect scripts): all eight tiers share one
+  CC0 silhouette (Option A copies of `starter`; Option C re-exports needed); obsidian and
+  uranium use `flat = true` and remove cloned `SurfaceAppearance`; CC0 mesh thin from the edge
+  (0.285 studs fitted).
+- New watch items: breaking spark shower reads stronger than normal hits but not messy or
+  orange; sparks still fade before a fast next swing; span floor does not make low-stage arcs
+  too wide; extra trail cap keeps the final arc snappy; thick and centre caps keep the arc clean
+  at stage 3. Frames are source-based SVG mockups, not live Studio Play screenshots; live look
+  is owed on TahaLaptop. BETA map mine, seams, mine lighting, mine mouth and seam colours not
+  touched.
+
+### Tests run for pass 70 (repo side, TEST ONLY)
+
+- Failing-first on the 12 new pass 70 tests before the patch:
+  `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass70_round*.py'` ->
+  `Ran 12 tests`, `FAILED (failures=12)`.
+- After fix: `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass70_*.py'`
+  -> `Ran 15 tests`, `OK` (base + 12).
+- Focused pickaxe suite `python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -q`:
+  `Ran 1746 tests`, `OK (skipped=211)`.
+- Pre-feel movement tests with the pass 70 base: `Ran 65 tests`, `OK`.
+- `cmp` shows three BETA/map pairs byte-identical; 13 `pickaxe feel pass 70` `TEST ONLY` ledger
+  rows; one Central-time `FROM: BUCK` heading on `BOARD-BUFFY.md`; logs and frames under
+  `captures/pickaxe-feel-pass70/`. Luau binary was not on this VM, so no analyzer run.
+
+### Play check for pass 70 by eye (owed on TahaLaptop)
+
+1. Break a seam on the last hit: check the spark shower lifts higher, spreads wider, runs
+   bigger, warmer and brighter than a normal hit, without looking messy or orange. Check sparks
+   fade before the next fast swing.
+2. Swing fast through stage 3 on normal hits: check the arc does not look too short or wide.
+3. Break a seam at stage 3: check the breaking arc body stays clean, not bloated or smeared,
+   and the final sweep still feels snappy.
+4. Hit a seam once: check the chip is still a small pitched flake and clears before hit two.
+5. Re-check pass 64-69 watch items and the carried-forward content flags.
+
 ## Pass 69 feel and look pass (19 Dec 2026)
 
 Pass 69 answers the pass 68 watch items and adds one visible win: the breaking blow swing arc
