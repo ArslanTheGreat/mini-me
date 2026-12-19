@@ -1,6 +1,6 @@
 # Card audit pass 60 - 20 fresh fail-first card-page-under-background-events rounds (TEST ONLY)
 
-Pass 60 follows card audit pass 59 (`67be96798`) and keeps earlier passes intact. Pass 60 started on `67be96798`; fix/tests commit `a69c6c710`; origin/main advanced to `5561ecbd3` (pickaxe feel pass 97 and merged pass 97/pass 59 records) and was merged keeping both sides in `e0b598874`; final count mirror `9989`. The goal was the card page while it is open and something else happens behind it: a second find during a reveal, a filter change while scrolled deep then close/reopen, B during a reveal then B again, and a party swap that removes the open detail girl. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+Pass 60 follows card audit pass 59 (`67be96798`) and keeps earlier passes intact. Pass 60 started on `67be96798`; fix/tests commit `a69c6c710`; origin/main advanced to `5561ecbd3` (pickaxe feel pass 97 and merged pass 97/pass 59 records) and was merged keeping both sides in `e0b598874`; origin/main later advanced to `5355b1b0d` (BETA v900 mining sync, board entry and temp v900 cleanup) and was merged keeping both sides in `43caec054`; final count mirror `9989`. The goal was the card page while it is open and something else happens behind it: a second find during a reveal, a filter change while scrolled deep then close/reopen, B during a reveal then B again, and a party swap that removes the open detail girl. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
 ## Findings and fixes
 
@@ -26,7 +26,7 @@ Pass 60 follows card audit pass 59 (`67be96798`) and keeps earlier passes intact
 - Clean base `67be96798`: 20 pass 60 tests failed first, `Ran 20 tests FAILED (failures=20)` (`captures/card-audit-pass60/fail-first.log`).
 - Focused pass 60 after fix: `Ran 20 tests OK` (`captures/card-audit-pass60/focused.log`).
 - Card suite before merge: `Ran 1338 tests OK (skipped=34)` (`captures/card-audit-pass60/card-suite.log`).
-- Origin/main `5561ecbd3` merged keeping both sides in `e0b598874`; merged tree focused pass 60 `Ran 20 tests OK`, card suite `Ran 1338 tests OK (skipped=34)` (`captures/card-audit-pass60/focused-merged.log`, `captures/card-audit-pass60/card-suite-merged.log`).
+- Origin/main `5561ecbd3` merged keeping both sides in `e0b598874`, then origin/main `5355b1b0d` merged keeping both sides in `43caec054`; merged tree focused pass 60 `Ran 20 tests OK`, card suite `Ran 1338 tests OK (skipped=34)` (`captures/card-audit-pass60/focused-merged.log`, `captures/card-audit-pass60/card-suite-merged.log`).
 - Count mirror: final `9989` Python tests on merged tree (origin `9969` + 20 pass 60 tests); README and progress mirror updated; `test_count_mirror.py` passes.
 - `python3 scripts/proof_ledger.py --check`: clean after 20 TEST ONLY rows added.
 - `python3 scripts/queue_check.py`: `QUEUE OK`.

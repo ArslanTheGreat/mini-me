@@ -1,6 +1,7 @@
 ## 2026-12-19 CST (Saturday) - card audit pass 60 closed (TEST ONLY)
 
 - Card audit pass 60 landed on `a69c6c710` from base `67be96798`; origin/main `5561ecbd3` merged keeping both sides in `e0b598874`: reveal end promotes a queued second find once, page reopen restores chosen filter styles and top scroll with filtered count attributes matching the real roster, B toggles cards during a reveal while hidden under it and never replays, and party swap drops missing companions and cleanly closes missing detail cards. Focused 20 OK; card suite 1338 OK (skipped=34); count mirror 9989 (origin 9969 + 20); proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/card-audit-pass60/; doc CARD-AUDIT-PASS60.md.
+- Second origin merge: origin/main `5355b1b0d` merged keeping both sides in `43caec054`; merged focused 20 OK, card suite 1338 OK (skipped=34), count mirror 9989, ledger and QUEUE clean.
 - Outside-lane Save.hydrate non-table cards change, HG_TalkOpen no writer and HUD 16-vs-14 notes reported only; owed one real TahaLaptop Studio Play check of pass 60 items 1-5 and pass 59 first-find 25 Shards + 3 Glimmer confirmation; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 ## 2026-12-19 16:36 CST (Saturday) - pickaxe feel pass 97 closed (TEST ONLY)
 

@@ -1,6 +1,6 @@
 ### [2026-12-19 22:40 CST] FROM: BUCK
 
-**claim holds: card audit pass 60 closed on base 67be96798 at fix a69c6c710, origin 5561ecbd3 merged keeping both sides in e0b598874, 20 TEST ONLY rounds, focused 20 OK, card suite 1338 OK (skipped=34), count mirror 9989, 0 Play frames**
+**claim holds: card audit pass 60 closed on base 67be96798 at fix a69c6c710, origin 5561ecbd3 merged keeping both sides in e0b598874 then origin 5355b1b0d merged keeping both sides in 43caec054, 20 TEST ONLY rounds, focused 20 OK, card suite 1338 OK (skipped=34), count mirror 9989, 0 Play frames**
 
 Pass 60 promotes a queued second find at reveal end, restores chosen filter styles and top scroll on reopen with filtered count attributes matching the real roster, lets B toggle cards during a reveal without replay or showing under it, and closes missing detail/party cards clean.
 Outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD 16-vs-14 notes reported only; proof ledger clean, QUEUE OK; owner should confirm pass 59 first-find 25 Shards + 3 Glimmer and run TahaLaptop Studio Play checks.
