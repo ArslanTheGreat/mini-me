@@ -340,6 +340,18 @@ local function floorAt(x: number, z: number, fromY: number): number?
 	if type(y) ~= "number" or y ~= y or math.abs(y) == math.huge then
 		return nil
 	end
+	-- Pass 45 round 14: reject steep hits so nobody is placed on a wall edge or prop side.
+	local okNormal, normal = pcall(function()
+		return hit.Normal
+	end)
+	if okNormal and normal ~= nil then
+		local okNormalY, ny = pcall(function()
+			return normal.Y
+		end)
+		if okNormalY and type(ny) == "number" and ny < 0.7 then
+			return nil
+		end
+	end
 	return y
 end
 
@@ -598,7 +610,10 @@ local function findSpot(x: number, z: number, occupied: { any }?): (number?, num
 	end
 	local ring = { { 0, 0 }, { 2.5, 0 }, { -2.5, 0 }, { 0, 2.5 }, { 0, -2.5 }, { 2.5, 2.5 }, { -2.5, 2.5 }, { 2.5, -2.5 }, { -2.5, -2.5 }, { 5, 0 }, { -5, 0 }, { 0, 5 }, { 0, -5 }, { 7.5, 0 }, { -7.5, 0 }, { 0, 7.5 }, { 0, -7.5 }, { 7.5, 7.5 }, { -7.5, 7.5 }, { 7.5, -7.5 }, { -7.5, -7.5 }, { 10, 0 }, { -10, 0 }, { 0, 10 }, { 0, -10 }, { 10, 10 }, { -10, 10 }, { 10, -10 }, { -10, -10 }, 		{ 12.5, 0 }, { -12.5, 0 }, { 0, 12.5 }, { 0, -12.5 }, { 12.5, 12.5 }, { -12.5, 12.5 }, { 12.5, -12.5 }, { -12.5, -12.5 },
 		-- Pass 20 round 17: outer ring reaches 15 studs so a crowded street still gets every person placed.
-		{ 15, 0 }, { -15, 0 }, { 0, 15 }, { 0, -15 }, { 15, 15 }, { -15, 15 }, { 15, -15 }, { -15, -15 } }
+		{ 15, 0 }, { -15, 0 }, { 0, 15 }, { 0, -15 }, { 15, 15 }, { -15, 15 }, { 15, -15 }, { -15, -15 },
+		-- Pass 45 round 17: extra outer ring reaches 20 studs so a crowded plaza still seats everyone.
+		{ 17.5, 0 }, { -17.5, 0 }, { 0, 17.5 }, { 0, -17.5 }, { 17.5, 17.5 }, { -17.5, 17.5 }, { 17.5, -17.5 }, { -17.5, -17.5 },
+		{ 20, 0 }, { -20, 0 }, { 0, 20 }, { 0, -20 }, { 20, 20 }, { -20, 20 }, { 20, -20 }, { -20, -20 } }
 	for _, off in ipairs(ring) do
 		-- Pass 44 round 13: guard the ring offset position math inside pcall.
 		local okSpotPos, cx, cz = pcall(function()
@@ -935,7 +950,14 @@ function TownFolk.start()
 				end
 			end
 		else
-			local sx, sz = findSpot(cfg.x, cfg.z, occupied)
+			-- Pass 45 round 16: a bad findSpot call cannot abort the whole town build.
+			local okStationSpot, sx, sz = pcall(function()
+				local sx, sz = findSpot(cfg.x, cfg.z, occupied)
+				return sx, sz
+			end)
+			if not okStationSpot then
+				sx, sz = nil, nil
+			end
 			if not sx then
 				-- Pass 36 round 07: guard the no clear spot print inside pcall.
 				pcall(function()
@@ -1035,6 +1057,21 @@ function TownFolk.start()
 			pcall(function()
 				People.walkLoop(model, loopPath, cfg.speed or 4.5)
 			end)
+			-- Pass 45 round 15: if the loop was refused, stand the walker on a clear spot instead of leaving it at the origin.
+			local walking = false
+			pcall(function()
+				for _, entry in ipairs(People.tracked or {}) do
+					if entry.model == model and entry.waypoints then
+						walking = true
+						break
+					end
+				end
+			end)
+			if not walking then
+				pcall(function()
+					People.stand(model, look)
+				end)
+			end
 		else
 			-- Pass 24 round 15: guard the People.stand call inside pcall.
 			pcall(function()
