@@ -1,0 +1,14 @@
+{
+  "pass": 57,
+  "round": 18,
+  "map_file": "projects/hidden-gems-beta/src/server/DayCycle.luau and projects/hidden-gems/Server/DayCycle.luau (byte-identical)",
+  "area": "DayCycle no replay on rejoin or start",
+  "fault": "A phase sound could replay on first apply, start or rejoin into an already changed phase.",
+  "fix": "announcePhase seeds lastPhase silently and sets HG_DayPhase on first apply, returns false for the same phase, and stop clears lastPhase for a silent next start.",
+  "test": "scripts/test/test_map_pass57_round18.py",
+  "failed_first": "Ran 20 tests FAILED (failures=14, errors=6; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae80b5c",
+  "studio_play_frames": 0,
+  "test_only": true
+}

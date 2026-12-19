@@ -1,0 +1,14 @@
+{
+  "pass": 57,
+  "round": 9,
+  "map_file": "projects/hidden-gems-beta/src/server/TravelDoors.luau and projects/hidden-gems/Server/TravelDoors.luau (byte-identical)",
+  "area": "TravelDoors no sound on unopened door",
+  "fault": "The sound must not fire from build/start or on a door with no enabled prompt or missing sound slot.",
+  "fix": "No playPassSound in buildDoor or Doors.start; playPassSound returns false for a bad rift or missing Sound; prompt.Enabled gates the door.",
+  "test": "scripts/test/test_map_pass57_round09.py",
+  "failed_first": "Ran 20 tests FAILED (failures=14, errors=6; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae80b5c",
+  "studio_play_frames": 0,
+  "test_only": true
+}
