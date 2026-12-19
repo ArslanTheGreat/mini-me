@@ -5340,3 +5340,23 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 | Card audit pass 45 | 18 | Grid metrics fit 1, many and all girls at 320, 1280 and 1920 with cells 132-220 px and readable names. TEST ONLY. | ce8531822 | TEST ONLY |
 | Card audit pass 45 | 19 | Open detail girl gets a selected-card highlight in the collection grid with Selected cap/foot. TEST ONLY. | ce8531822 | TEST ONLY |
 | Card audit pass 45 | 20 | Closing and reopening from each tier/family page keeps the filter and clears the selected highlight via redraw. Tests and proof: 20 tests failed first (failures=19) then 20 OK, card suite 1038 OK (skipped 34), proof captures/card-audit-pass45/, doc CARD-AUDIT-PASS45, count mirror 8849 on merged tree. TEST ONLY. | ce8531822 | TEST ONLY |
+| Card audit pass 46 | 01 | Collection card tap button sits above the card art, is active and opens her detail. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 02 | Party edge card tap button sits on top, swaps her lead and opens her detail. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 03 | Page and detail close areas have an active 112 x 44 touch pad and close on tap. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 04 | Visible page, detail panel and reveal layers are active and modal so taps do not pass through. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 05 | A touch drag over a card cancels the tap when it moves more than 12 px. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 06 | Filter tabs and close pads keep the 44 px touch minimum at 320-430 px width. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 07 | Cards never overlap a filter tab or the close area at 320-430 px width. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 08 | Detail scroll uses never-elastic behavior and clamps at top and bottom. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 09 | Collection scroll uses never-elastic behavior and clamps at top and bottom. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 10 | A drag that starts on a card or empty space scrolls, while a short tap opens the card. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 11 | All family and tier tabs fit at 320-430 px with 44 px height and readable labels. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 12 | Tier and family tab rows sit above the scroll area so cards never cover them. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 13 | Every one of the 43 roster girls has a canonical lowercase card art asset path. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 14 | A missing or wrong-case art path falls back to the drawn plate with no red Output. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 15 | The face image fills the hero top half in Crop mode without stretching. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 16 | Tier tabs exist for ALL and all five rarity tiers and redraw the collection. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 17 | Family tabs at 320 px show all 43 met girls with fitting labels. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 18 | The met count follows the active tier and family filter. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 19 | Tier and family selected styles stay readable and filters survive close and reopen. TEST ONLY. | 4aef4c547 | TEST ONLY |
+| Card audit pass 46 | 20 | Bad or missing card art falls back cleanly with no error output and valid uploaded ids. Tests and proof: 20 tests failed first (failures=18, errors=2) then 20 OK, card suite 1058 OK (skipped 34), proof captures/card-audit-pass46/, doc CARD-AUDIT-PASS46, count mirror 8869 on merged tree. TEST ONLY. | 4aef4c547 | TEST ONLY |

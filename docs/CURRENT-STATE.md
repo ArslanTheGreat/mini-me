@@ -1,3 +1,8 @@
+## Card audit pass 46 (repo side, TEST ONLY, 2026-12-19 06:10 CST)
+
+Card audit pass 46 closed on main `39931382c`; fix/tests commit `4aef4c547`. 20 fresh TEST ONLY phone-touch rounds: tap buttons above card art, party edge tap opens detail, close touch pads, modal tap sinks, drag guard, elastic scroll stops, tab hit areas and no overlap at 320-430, canonical art paths and safe fallback, tier and family tabs with filtered count. Failing first 20 tests then 20 OK; card suite 1058 OK (skipped=34); count mirror 8869 on merged tree; BETA/map card pairs byte-identical; 20 card audit pass 46 TEST ONLY ledger rows; proof captures/card-audit-pass46/; doc CARD-AUDIT-PASS46.md.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine untouched; TahaLaptop Studio Play check of pass 46 checklist owed.
+
 ## Card audit pass 45 (repo side, TEST ONLY, 2026-12-19 05:20 CST)
 
 Card audit pass 45 closed on main `af852372a`; fix/tests commit `ce8531822`. 20 fresh TEST ONLY real-data player-view rounds: face name/ability/rarity/stat fit and order with real Roster rows, detail picture/name/stat order and description wrap at 320/1920 with empty fallbacks, companion placement at 320-430/1280/1920 and spawn/respawn anchor/B state, collection count/grid fit/highlight and close/reopen. Failing first 20 tests then 20 OK; card suite 1038 OK (skipped=34); count mirror 8849 on merged tree; BETA/map card pairs byte-identical; 20 card audit pass 45 TEST ONLY ledger rows; proof captures/card-audit-pass45/; doc CARD-AUDIT-PASS45.md.
