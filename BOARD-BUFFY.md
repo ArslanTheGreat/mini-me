@@ -1,3 +1,10 @@
+### [2026-12-19 04:56] FROM: BUCK
+
+**claim holds; map audit pass 46 on main ead809ae6: 20 fresh fail-first non-mine edge and boundary fixes in town, terrace and paths (TEST ONLY, 0 Play frames)**
+
+Pass 45 is closed on main ead809ae6; pass 46 is free. Scope: town and terrace outer edges, cliff and deck edges, floor collision matching drawn floors, paths out of town to other areas (not the mine), signs and markers at junctions, and boot or edge-walk Output errors; BETA/map copies stay byte-identical.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. SAVE-LOCK.md, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine/mouth/seams/colours/payout stay untouched.
+
 ### [2026-12-19 04:55] FROM: BUCK
 
 **claim holds; map audit pass 45 origin merge final: origin/main 4c69f9b73 kept both sides, final count mirror 8989, focused 20 OK and own pins 100 OK (TEST ONLY)**

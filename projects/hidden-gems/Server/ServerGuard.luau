@@ -306,7 +306,19 @@ local function moveToVillage(char)
 		return false
 	end
 	local spot = villageSpawn()
-	local target = spot and (spot.Position + Vector3.new(0, 4, 0)) or (VILLAGE_SPAWN + Vector3.new(0, 4, 0))
+	-- Pass 46: a SpawnLocation sits with its centre half a height below its top, so adding 4 to its
+	-- position left the root above the floor and dropped the body. Stand on the measured floor plate
+	-- (or the top of the spawn pad), with the root 3 studs above the feet.
+	local plate = workspace:FindFirstChild("HG_SpawnFloor")
+	local top = nil
+	if plate and plate:IsA("BasePart") then
+		top = plate.Position.Y + plate.Size.Y / 2
+	elseif spot then
+		top = spot.Position.Y + spot.Size.Y / 2
+	end
+	local sx = if spot then spot.Position.X else VILLAGE_SPAWN.X
+	local sz = if spot then spot.Position.Z else VILLAGE_SPAWN.Z
+	local target = if top then Vector3.new(sx, top + 3.0, sz) else (VILLAGE_SPAWN + Vector3.new(0, 4, 0))
 	root.AssemblyLinearVelocity = Vector3.zero
 	root.CFrame = CFrame.new(target)
 	log(string.format("%s fell to y %.0f, put back on the village ground at %.0f,%.0f,%.0f",
@@ -414,11 +426,11 @@ local function watch(player)
 			end
 		end)
 		-- a character that lands outside the world is put back, once
+		-- Pass 46: the check stopped after 20 seconds, so a late fall to the void was never caught.
+		-- Keep watching while this character is alive.
 		task.spawn(function()
-			local checked = 0
-			while checked < 40 do
+			while char.Parent do
 				task.wait(0.5)
-				checked += 1
 				local root = char:FindFirstChild("HumanoidRootPart")
 				if not root or not char.Parent or (h and h.Health <= 0) then
 					return
