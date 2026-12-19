@@ -541,7 +541,7 @@ end
 local function writeParkour(character, plan)
 	if type(plan) ~= "table" then return end
 	if typeof(character) ~= "Instance" then character = nil end
-	local mode = if type(plan.mode) == "string" then plan.mode else "ground" end
+	local mode = if type(plan.mode) == "string" then plan.mode else "ground"
 	local stance = plan.stance; if stance ~= "stand" and stance ~= "crouch" and stance ~= "prone" then stance = "stand" end
 	if lastStance ~= stance then
 		lastStance = stance
