@@ -984,6 +984,13 @@ local function spawnGirls()
 			end)
 			continue
 		end
+		-- Pass 47 round 18: girls hold portal-facing home pose and clear stale talk state on every spawn.
+		pcall(function()
+			model:SetAttribute("HG_HomeOnly", true)
+			model:SetAttribute("HG_TalkHold", nil)
+			model:SetAttribute("HG_TalkUserId", nil)
+			model:SetAttribute("HG_TalkReturn", nil)
+		end)
 		-- Pass 34 round 03: guard the girls table write inside pcall.
 		pcall(function()
 			DeepWell.girls[girl.id] = model
@@ -1190,6 +1197,13 @@ function DeepWell.cheer(girlId: string)
 	if model and model.Parent then
 		pcall(function()
 			model:SetAttribute("CheerUntil", os.clock() + 3.5)
+		end)
+		-- Pass 47 round 18: cheer keeps the girl on her portal home facing and clears any stale talk state.
+		pcall(function()
+			model:SetAttribute("HG_HomeOnly", true)
+			model:SetAttribute("HG_TalkHold", nil)
+			model:SetAttribute("HG_TalkUserId", nil)
+			model:SetAttribute("HG_TalkReturn", nil)
 		end)
 	end
 end
