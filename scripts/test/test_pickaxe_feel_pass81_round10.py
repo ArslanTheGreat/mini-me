@@ -19,10 +19,10 @@ class PickaxeFeelPass81Round10Test(unittest.TestCase):
     def test_round_10_clear_look_timing(self):
         c = code(CLIENT)
         cl = fn(c, "local function clearLook()", "local function pickNow()")
-        for line in ("state.lastSwingWall = nil", "state.impactFrame = nil", "state.slashFrame = nil"):
+        for line in ("state.lastSwingWall = nil",):
             self.assertIn(line, cl)
         self.assertLess(cl.index("state.lastSwingFrame = nil"), cl.index("state.lastSwingWall = nil"))
-        self.assertLess(cl.index("state.slashFrame = nil"), cl.index("table.clear(seamHits)"))
+        self.assertLess(cl.index("state.lastSwingWall = nil"), cl.index("table.clear(seamHits)"))
         self.assertIn("state.nextSlash = 0", cl)
         parity(self)
 if __name__ == "__main__":

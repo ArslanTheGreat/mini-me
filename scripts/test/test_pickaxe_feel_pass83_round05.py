@@ -26,7 +26,7 @@ class PickaxeFeelPass83Round05Test(unittest.TestCase):
             self.assertIsNotNone(m, key)
             self.assertAlmostEqual(float(m.group(1)), val, places=6)
         # The phone guards remain behind the phone switch; desktop values stay as before.
-        for line in ("label.TextSize = math.max(poolNumberSize, 32)", "slashRadius = math.max(slashRadius, 1.8)", "slashThickness = math.max(slashThickness, 0.20)", "impactFrame.BackgroundTransparency = math.max(impactFrame.BackgroundTransparency, 0.62)", "barWidth = math.min(barWidth, 0.62)", "barHeight = math.max(barHeight, 0.012)"):
+        for line in ("label.TextSize = math.max(label.TextSize, PHONE_LAYOUT.numberMin)", "slashRadius = math.max(slashRadius, PHONE_LAYOUT.arcRadiusMin)", "slashThickness = math.max(slashThickness, PHONE_LAYOUT.arcThicknessMin)", "impactFrame.BackgroundTransparency = math.max(impactFrame.BackgroundTransparency, PHONE_LAYOUT.flashTransparencyMin)", "barWidth = math.min(barWidth, PHONE_LAYOUT.barWidthMax)", "barHeight = math.max(barHeight, PHONE_LAYOUT.barHeightMin)"):
             self.assertIn(line, c)
         def layout(phone, number=26, radius=2.0, thick=0.16, flash=0.02, bar=1.0, height=0.008):
             if phone:

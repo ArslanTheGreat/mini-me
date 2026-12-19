@@ -28,7 +28,7 @@ class Pass90Round18(unittest.TestCase):
     def test_round_18(self):
         c = code(CLIENT)
         self.assertIn('local function swingStageNow', c)
-        self.assertIn('rawStage = swingStageNow(character, rawStage)', c)
+        self.assertIn('stage = swingStageNow(character, 1)', c)
         shared = code(JUICE)
         self.assertIn('key = "down"', shared)
         self.assertIn('key = "left"', shared)

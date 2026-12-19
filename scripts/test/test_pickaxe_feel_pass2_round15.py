@@ -10,7 +10,7 @@ class Round15SparkBias(unittest.TestCase):
         c = code(CLIENT)
         sp = c[c.index("local function sparks"):c.index("local function impactFrameFlash")]
         # Pickaxe pass 43 updated the sparks stage read to a guarded stageChar (source commit e9478e41).
-        self.assertIn("stageChar:GetAttribute(\"HG_ImpactStage\") or stageChar:GetAttribute(\"HG_ComboStage\")", sp)
+        self.assertIn("local stage = swingStageNow(stageChar, 1)", sp)
         self.assertIn("local feel = Juice.stageFeel(stage)", sp)
         self.assertIn("local bias = math.clamp(finiteNumber(feel and feel.sparkBias, 0), -1, 1)", sp)
         self.assertIn("local up = math.clamp(finiteNumber(feel and feel.sparkUp, 1), 0.5, 1.5)", sp)

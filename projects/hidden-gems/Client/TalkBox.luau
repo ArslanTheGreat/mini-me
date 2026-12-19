@@ -658,6 +658,51 @@ local function build()
 	end)
 end
 
+-- Pass 51: HudLayout.talkBox still measures the old fixed guideRect. Use the real guide panel for
+-- the current viewport so the box never sits on the guide card or its hint at 320 px wide.
+local function fitTalkBox(vp, r)
+	local okGuide, guide = pcall(function()
+		return HudLayout.guidePanel(vp)
+	end)
+	if not okGuide or type(guide) ~= "table" then
+		return r
+	end
+	if not HudLayout.crosses(r, guide) then
+		return r
+	end
+	local okChrome, top, banner, hint = pcall(function()
+		return HudLayout.topBar(vp), HudLayout.banner(vp), HudLayout.hint(vp)
+	end)
+	local okBar, bar = pcall(function()
+		return HudLayout.bottomBar(vp).row
+	end)
+	local candidates = {
+		{ x = r.x, y = guide.y - HudLayout.TALK_GAP - r.h, w = r.w, h = r.h },
+		{ x = r.x, y = guide.y + guide.h + HudLayout.TALK_GAP, w = r.w, h = r.h },
+	}
+	for _, c in ipairs(candidates) do
+		local inside = c.x >= HudLayout.TALK_MARGIN and c.y >= HudLayout.TALK_MARGIN
+			and c.x + c.w <= vp.w - HudLayout.TALK_MARGIN and c.y + c.h <= vp.h - HudLayout.TALK_MARGIN
+		local clear = not HudLayout.crosses(c, guide)
+		if okChrome and type(top) == "table" then
+			clear = clear and not HudLayout.crosses(c, top)
+		end
+		if okChrome and type(banner) == "table" then
+			clear = clear and not HudLayout.crosses(c, banner)
+		end
+		if okChrome and type(hint) == "table" then
+			clear = clear and not HudLayout.crosses(c, hint)
+		end
+		if okBar and type(bar) == "table" then
+			clear = clear and not HudLayout.crosses(c, bar)
+		end
+		if inside and clear then
+			return c
+		end
+	end
+	return nil
+end
+
 local function place()
 	if not box then
 		return
@@ -673,6 +718,20 @@ local function place()
 	end)
 	if not okRect or type(r) ~= "table" then
 		return
+	end
+	local okFit, fitted = pcall(function()
+		return fitTalkBox(vp, r)
+	end)
+	if okFit then
+		if fitted == nil then
+			pcall(function()
+				box.Visible = false
+			end)
+			return
+		end
+		if type(fitted) == "table" then
+			r = fitted
+		end
 	end
 	pcall(function()
 		box.Position = UDim2.fromOffset(r.x, r.y)
@@ -1189,6 +1248,18 @@ local function watch()
 	if not okLayout then
 		return
 	end
+	local okGuide, card = pcall(function()
+		return HudLayout.guidePanel(vp)
+	end)
+	if okGuide and type(card) == "table" then
+		guide = card
+	end
+	local okFit, fitted = pcall(function()
+		return fitTalkBox(vp, mine)
+	end)
+	if okFit and type(fitted) == "table" then
+		mine = fitted
+	end
 	local okClear, clear = pcall(function()
 		return not (HudLayout.crosses(mine, bar) or HudLayout.crosses(mine, guide) or HudLayout.crosses(mine, bag))
 	end)
@@ -1197,6 +1268,13 @@ local function watch()
 		pcall(function()
 			box:SetAttribute("TalkClear", clear)
 		end)
+	end
+	if okClear and not clear then
+		-- Pass 51: never keep an open box on top of the guide card when the screen changes.
+		pcall(function()
+			TalkBox.hide()
+		end)
+		return
 	end
 end
 

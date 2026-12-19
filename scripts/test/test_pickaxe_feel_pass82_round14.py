@@ -23,10 +23,10 @@ class PickaxeFeelPass82Round14Test(unittest.TestCase):
         self.assertIn("scale = math.min(scale, 1.0)", imp)
         self.assertLess(imp.index("scale = math.clamp(scale * (1 + impactFramePop), 0.75, 1.8)"), imp.index("local onPhone = phoneNow()"))
         self.assertLess(imp.index("local onPhone = phoneNow()"), imp.index("state.impactToken += 1"))
-        self.assertIn("impactFrame.BackgroundTransparency = math.max(impactFrame.BackgroundTransparency, 0.62)", imp)
-        self.assertIn("impactTint.Brightness = math.min(impactTint.Brightness, 0.04)", imp)
-        self.assertIn("impactTint.Contrast = math.min(impactTint.Contrast, 0.20)", imp)
-        self.assertLess(imp.index("impactTint.Saturation = math.clamp(impactTint.Saturation * scale, -0.6, 0.1)"), imp.index("impactFrame.BackgroundTransparency = math.max(impactFrame.BackgroundTransparency, 0.62)"))
+        self.assertIn("impactFrame.BackgroundTransparency = math.max(impactFrame.BackgroundTransparency, PHONE_LAYOUT.flashTransparencyMin)", imp)
+        self.assertIn("impactTint.Brightness = math.min(impactTint.Brightness, PHONE_LAYOUT.tintBrightnessMax)", imp)
+        self.assertIn("impactTint.Contrast = math.min(impactTint.Contrast, PHONE_LAYOUT.tintContrastMax)", imp)
+        self.assertLess(imp.index("impactTint.Saturation = math.clamp(impactTint.Saturation * scale, -0.6, 0.1)"), imp.index("impactFrame.BackgroundTransparency = math.max(impactFrame.BackgroundTransparency, PHONE_LAYOUT.flashTransparencyMin)"))
         def flash(phone, alpha):
             return max(alpha, 0.62) if phone else alpha
         self.assertAlmostEqual(flash(False, 0.02), 0.02)

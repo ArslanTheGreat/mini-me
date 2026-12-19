@@ -21,7 +21,7 @@ class PickaxePass43Round05Test(unittest.TestCase):
         'local stageChar = state.character',
         'if stageChar ~= nil and typeof(stageChar) ~= "Instance" then',
         'stageChar = nil',
-        'local rawStage = stageChar and (stageChar:GetAttribute("HG_ImpactStage") or stageChar:GetAttribute("HG_ComboStage")) or 1',
+        'local stage = swingStageNow(stageChar, 1)',
         ]
         for line in lines:
             self.assertIn(line, fn)

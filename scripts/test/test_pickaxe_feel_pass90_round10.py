@@ -28,8 +28,7 @@ class Pass90Round10(unittest.TestCase):
     def test_round_10(self):
         c = code(CLIENT)
         f = fn(c, 'local function pickaxeHeadPoint()', 'local function swingSlash()')
-        self.assertIn('rawStage = swingStageNow(character, rawStage)', f)
-        self.assertLess(f.index('HG_ImpactStage'), f.index('rawStage = swingStageNow(character, rawStage)'))
-        self.assertLess(f.index('rawStage = swingStageNow(character, rawStage)'), f.index('local swingSide'))
+        self.assertIn('local stage = swingStageNow(character, 1)', f)
+        self.assertNotIn('rawStage', f)
 if __name__ == "__main__":
     unittest.main()

@@ -19,11 +19,11 @@ class PickaxeFeelPass82Round15Test(unittest.TestCase):
     def test_round_15_phone_bar(self):
         c = code(CLIENT)
         imp = fn(c, "local function impactFrameFlash", "local function shake")
-        self.assertIn("barWidth = math.min(barWidth, 0.62)", imp)
-        self.assertIn("barHeight = math.max(barHeight, 0.012)", imp)
-        self.assertLess(imp.index("barHeight = barHeight * (1 + impactBarPop)"), imp.index("barWidth = math.min(barWidth, 0.62)"))
-        self.assertLess(imp.index("barWidth = math.min(barWidth, 0.62)"), imp.index("local barSeconds"))
-        self.assertLess(imp.index("barHeight = math.max(barHeight, 0.012)"), imp.index("local barSeconds"))
+        self.assertIn("barWidth = math.min(barWidth, PHONE_LAYOUT.barWidthMax)", imp)
+        self.assertIn("barHeight = math.max(barHeight, PHONE_LAYOUT.barHeightMin)", imp)
+        self.assertLess(imp.index("barHeight = barHeight * (1 + impactBarPop)"), imp.index("barWidth = math.min(barWidth, PHONE_LAYOUT.barWidthMax)"))
+        self.assertLess(imp.index("barWidth = math.min(barWidth, PHONE_LAYOUT.barWidthMax)"), imp.index("local barSeconds"))
+        self.assertLess(imp.index("barHeight = math.max(barHeight, PHONE_LAYOUT.barHeightMin)"), imp.index("local barSeconds"))
         self.assertLess(imp.index("barWidth = barWidth * (1 + impactBarPop)"), imp.index("impactBar.Size = UDim2.new(barWidth * scale, 0, barHeight, 0)"))
         def bar(phone, width, height):
             if phone:

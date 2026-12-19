@@ -19,9 +19,9 @@ class PickaxePass40Round18Test(unittest.TestCase):
         fn = code[code.index('local function impactFrameFlash()'):code.index('local function shake(heavy: boolean)')]
         self.assertIn('if state.character ~= nil and typeof(state.character) ~= "Instance" then', fn)
         self.assertIn('state.character = nil', fn)
-        self.assertIn('local rawStage = state.character and', fn)
+        self.assertIn('local stage = swingStageNow(state.character, 1)', fn)
         self.assertLess(fn.index('if state.character ~= nil and typeof(state.character) ~= "Instance" then'), fn.index('state.character = nil'))
-        self.assertLess(fn.index('state.character = nil'), fn.index('local rawStage = state.character and'))
+        self.assertLess(fn.index('state.character = nil'), fn.index('local stage = swingStageNow(state.character, 1)'))
 
 
 if __name__ == "__main__":

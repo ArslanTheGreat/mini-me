@@ -1,0 +1,222 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_round01_fault (scripts.test.test_npc_pass51_round01.NpcPass51Round01.test_round01_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round01.py", line 12, in test_round01_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass48_helpers.py", line 24, in check_guidance
+    assert needle in block, f"missing {needle!r} in {path}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'stash(player, s, true)' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round02_fault (scripts.test.test_npc_pass51_round02.NpcPass51Round02.test_round02_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round02.py", line 12, in test_round02_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass48_helpers.py", line 24, in check_guidance
+    assert needle in block, f"missing {needle!r} in {path}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'stash(player, s, true)' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round03_fault (scripts.test.test_npc_pass51_round03.NpcPass51Round03.test_round03_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round03.py", line 12, in test_round03_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass48_helpers.py", line 24, in check_guidance
+    assert needle in block, f"missing {needle!r} in {path}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'talked = {},' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round04_fault (scripts.test.test_npc_pass51_round04.NpcPass51Round04.test_round04_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round04.py", line 12, in test_round04_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass48_helpers.py", line 24, in check_guidance
+    assert needle in block, f"missing {needle!r} in {path}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'if type(saved.talked) == "table" then' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round05_fault (scripts.test.test_npc_pass51_round05.NpcPass51Round05.test_round05_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round05.py", line 12, in test_round05_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass48_helpers.py", line 24, in check_guidance
+    assert needle in block, f"missing {needle!r} in {path}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'local remembered = false' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round06_fault (scripts.test.test_npc_pass51_round06.NpcPass51Round06.test_round06_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round06.py", line 12, in test_round06_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass48_helpers.py", line 24, in check_guidance
+    assert needle in block, f"missing {needle!r} in {path}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'local heard = s.accepted and type(s.talked) == "table" and s.talked[step.key] == true' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round07_fault (scripts.test.test_npc_pass51_round07.NpcPass51Round07.test_round07_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round07.py", line 12, in test_round07_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass48_helpers.py", line 17, in check_guidance
+    assert start in code, f"missing section start {start!r} in {path}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'local function hasProgress(s): boolean' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round08_fault (scripts.test.test_npc_pass51_round08.NpcPass51Round08.test_round08_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round08.py", line 12, in test_round08_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass48_helpers.py", line 24, in check_guidance
+    assert needle in block, f"missing {needle!r} in {path}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'local setPromptsNow: any = nil' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round09_fault (scripts.test.test_npc_pass51_round09.NpcPass51Round09.test_round09_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round09.py", line 12, in test_round09_fault
+    check_guidance(**{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass48_helpers.py", line 24, in check_guidance
+    assert needle in block, f"missing {needle!r} in {path}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'local advancePlayer: any = nil' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round10_fault (scripts.test.test_npc_pass51_round10.NpcPass51Round10.test_round10_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round10.py", line 17, in test_round10_fault
+    self.assertIn('setIf(player, "Q_Target", nil)', block, path)
+AssertionError: 'setIf(player, "Q_Target", nil)' not found in 'setIf(player, "Q_Title", "FIELD WORK IS OPEN")\n\t\tsetIf(player, "Q_Line", "Three tasks, each with its own timer.")\n\t\tsetIf(player, "Q_Prog", #STEPS .. " of " .. #STEPS)\n\t\tsetIf(player, "Q_Reward", "chain done")\n\t\tsetIf(player, "Q_Accepted", true)\n\t\tsetIf(player, "Q_Where", "")\n\t\tsetIf(player, "Q_Beam", "")\n\t\tsetIf(player, "Q_Target", WELL_SPOT)\n\t\tsetIf(player, "Q_State", "done")\n\t\tsetIf(player, "Q_NpcId", "")\n\t\tsetIf(player, "Q_NpcName", "")\n\t\tsetIf(player, "Q_NpcWhere", "")\n\t\tsetIf(player, "Q_NpcTarget", nil)\n\t\tsetIf(player, "Q_NpcDir", "")\n\t\tsetIf(player, "Q_NpcHint", "")\n\t\tsetIf(player, "Q_NpcActive", false)\n\t\tsetIf(player, "Q_NpcDone", false)\n\tend\n\t' : /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/server/Guidance.luau
+
+======================================================================
+FAIL: test_round11_fault (scripts.test.test_npc_pass51_round11.NpcPass51Round11.test_round11_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round11.py", line 13, in test_round11_fault
+    check_fix(pair, **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass46_helpers.py", line 16, in check_fix
+    assert start in code, f"missing section start {start!r} in {beta}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'local function fitTalkBox(vp, r)' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+======================================================================
+FAIL: test_round12_fault (scripts.test.test_npc_pass51_round12.NpcPass51Round12.test_round12_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round12.py", line 12, in test_round12_fault
+    check_fix(client_pair('TalkBox.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass46_helpers.py", line 16, in check_fix
+    assert start in code, f"missing section start {start!r} in {beta}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'local function fitTalkBox(vp, r)' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+======================================================================
+FAIL: test_round13_fault (scripts.test.test_npc_pass51_round13.NpcPass51Round13.test_round13_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round13.py", line 12, in test_round13_fault
+    check_fix(client_pair('TalkBox.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass46_helpers.py", line 16, in check_fix
+    assert start in code, f"missing section start {start!r} in {beta}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'local function fitTalkBox(vp, r)' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+======================================================================
+FAIL: test_round14_fault (scripts.test.test_npc_pass51_round14.NpcPass51Round14.test_round14_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round14.py", line 12, in test_round14_fault
+    check_fix(client_pair('TalkBox.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'local okGuide, card = pcall(function()' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+======================================================================
+FAIL: test_round15_fault (scripts.test.test_npc_pass51_round15.NpcPass51Round15.test_round15_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round15.py", line 13, in test_round15_fault
+    check_fix(pair, **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass46_helpers.py", line 16, in check_fix
+    assert start in code, f"missing section start {start!r} in {beta}"
+           ^^^^^^^^^^^^^
+AssertionError: missing section start 'local function fitTalkBox(vp, r)' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+======================================================================
+FAIL: test_round16_fault (scripts.test.test_npc_pass51_round16.NpcPass51Round16.test_round16_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round16.py", line 12, in test_round16_fault
+    check_fix(client_pair('TalkBox.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'if okClear and not clear then' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/client/TalkBox.luau
+
+======================================================================
+FAIL: test_round17_fault (scripts.test.test_npc_pass51_round17.NpcPass51Round17.test_round17_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round17.py", line 13, in test_round17_fault
+    check_fix(pair, **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'previous.who:SetAttribute("HG_TalkReturn", nil)' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+======================================================================
+FAIL: test_round18_fault (scripts.test.test_npc_pass51_round18.NpcPass51Round18.test_round18_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round18.py", line 12, in test_round18_fault
+    check_fix(server_pair('NpcTalk.luau'), **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass46_helpers.py", line 23, in check_fix
+    assert needle in block, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^
+AssertionError: missing 'previous.who:SetAttribute("HG_TalkHold", nil)' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+======================================================================
+FAIL: test_round19_fault (scripts.test.test_npc_pass51_round19.NpcPass51Round19.test_round19_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round19.py", line 13, in test_round19_fault
+    check_fix(pair, **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass46_helpers.py", line 25, in check_fix
+    assert needle in flat_text, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: missing 'if previous ~= nil and previous.who ~= nil and previous.who ~= model then finishGuidance(player, previous.who) end' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+======================================================================
+FAIL: test_round20_fault (scripts.test.test_npc_pass51_round20.NpcPass51Round20.test_round20_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/test_npc_pass51_round20.py", line 13, in test_round20_fault
+    check_fix(pair, **{
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/scripts/test/npc_pass46_helpers.py", line 25, in check_fix
+    assert needle in flat_text, f"missing {needle!r} in {beta}"
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: missing 'if previous ~= nil and previous.who ~= nil and previous.who ~= model then finishGuidance(player, previous.who) end' in /workspace/chats/7a7c050c330321f0ba2fb487/.pass51-base/projects/hidden-gems-beta/src/server/NpcTalk.luau
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.012s
+
+FAILED (failures=20)

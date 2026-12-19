@@ -1,0 +1,16 @@
+{
+  "pass": 51,
+  "round": 4,
+  "title": "Saved talk memory is lost on rejoin",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "2bb3d3832",
+  "test_file": "scripts/test/test_npc_pass51_round04.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/Guidance.luau",
+    "projects/hidden-gems/Server/Guidance.luau"
+  ]
+}

@@ -23,7 +23,7 @@ class PickaxeFeelPass82Round09Test(unittest.TestCase):
         self.assertIn("return UserInputService.TouchEnabled", h)
         self.assertIn("return camera.ViewportSize", h)
         self.assertIn("if width ~= width or height ~= height or width < 0 or height < 0 or math.abs(width) == math.huge or math.abs(height) == math.huge then", h)
-        self.assertIn("local shortSide = width > 0 and height > 0 and math.min(width, height) <= 480", h)
+        self.assertIn("local shortSide = width > 0 and height > 0 and math.min(width, height) <= PHONE_LAYOUT.viewMin", h)
         self.assertIn("return touch and (small or width <= 0 or height <= 0)", h)
         self.assertLess(c.index("local function phoneNow(): boolean"), c.index("local gui = Instance.new"))
         self.assertLess(c.index("local function phoneNow(): boolean"), c.index("local function slash"))

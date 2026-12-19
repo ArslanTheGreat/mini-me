@@ -20,8 +20,8 @@ class PickaxeFeelPass81Round12Test(unittest.TestCase):
         c = code(CLIENT)
         sl = fn(c, "local function swingSlash()", "local function impactStar")
         self.assertLess(sl.index("if state.swingSlashDone then"), sl.index("state.swingSlashDone = true"))
-        self.assertLess(sl.index("state.swingSlashDone = true"), sl.index("state.slashFrame = swingFrameNow(state.character)"))
-        self.assertLess(sl.index("state.slashFrame = swingFrameNow(state.character)"), sl.index('runFx("slash", slash, at, profileNow().glow)'))
+        self.assertLess(sl.index("state.swingSlashDone = true"), sl.index('runFx("slash", slash, at, profileNow().glow)'))
+        self.assertNotIn("state.slashFrame", sl)
         state = {"done": False, "slash": None}
         def slash(frame):
             if state["done"]:

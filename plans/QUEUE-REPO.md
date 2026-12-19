@@ -1,3 +1,16 @@
+## 2026-12-19 00:58 CST (Saturday) - NPC audit pass 51 second merge (TEST ONLY)
+
+- Origin/main `60c9852de` (map audit pass 52) kept both sides in `50815f6dd`; final count mirror 9589 (9569 from origin plus 20 pass 51 tests); after merge focused 20 OK, all NPC 1032 OK (skipped=172), old pins 30 OK (skipped=28), proof ledger clean, QUEUE OK, heading tests 13 OK; fix/tests `2bb3d3832`, proofs `ab177fa4a`; TahaLaptop Studio Play checklist owed.
+
+## 2026-12-19 00:57 CST (Saturday) - NPC audit pass 51 final merge (TEST ONLY)
+
+- Origin/main `8d3214049` kept both sides in `848c80090`; final count mirror 9569 (9549 from origin plus 20 pass 51 tests); after merge focused 20 OK, all NPC 1032 OK (skipped=172), old pins 30 OK (skipped=28), proof ledger clean, QUEUE OK, heading tests 13 OK; fix/tests `2bb3d3832`, proofs `ab177fa4a`; TahaLaptop Studio Play checklist owed.
+
+## 2026-12-19 00:53 CST (Saturday) - NPC audit pass 51 closed (TEST ONLY)
+
+- NPC audit pass 51 landed on `3d8dc0a80` with fix/tests `2bb3d3832`: 20 fresh fail-first first-minute onboarding rounds (Guidance 10, TalkBox 6, NpcTalk 4); focused 20 OK, all NPC 1032 OK (skipped=172), count mirror 9449 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass51/, doc NPC-AUDIT-PASS51.md.
+- Owed: TahaLaptop Studio Play check of pass 51 checklist in docs/NPC-AUDIT-PASS51.md; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## 2026-12-19 00:47 CST - card audit pass 53 closed (TEST ONLY)
 
 - Card audit pass 53 landed on main `fd6f17622` base with fix/tests `ef1110f6e`: 20 fresh fail-first unlock trigger, duplicate meet and persistence rounds; focused 20 OK; card suite 1198 OK (skipped=34); count mirror 9489 before origin merge; proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/card-audit-pass53/, doc CARD-AUDIT-PASS53.md; BETA/map GirlCards.luau byte-identical.
@@ -808,3 +821,9 @@ a mine part or a chibi until the owner unparkes them.
 Closed (TEST ONLY) at `5bca6000c`; doc `docs/PICKAXE-FEEL-PASS90.md`; 20 fail-first then 20 OK; focused pickaxe 2121 OK (skipped=227); movement 65 OK (skipped=1); count mirror 9549 on merged tree; proof ledger clean; QUEUE OK. Next pickaxe feel pass is pass 91 if briefed.
 - Pass 52 final merge 2: origin/main `8d3214049` (pickaxe feel pass 90) merged keeping both sides in `83a4da1f2`; final count mirror 9569; after merge focused 20 OK, own-lane pins 180 OK, map suite 1781 tests with 68 failures (66 prior outside-lane plus 2 pass 49 pins broken by card pass 50) and 1 pre-existing error; proof ledger clean, `QUEUE OK`.
 - Map audit pass 53 landed on main `60c9852de` (pass 52) with fix/tests `09f343d7e`: 20 fresh fail-first non-mine remote, probe, argument and rate-limit safety rounds in CuttingHouse, Claim, TravelDoors, Clutter, Save and Hoverboard; focused 20 OK; own-lane pins 180 OK; map suite 1801 tests with 68 failures (66 prior outside-lane plus 2 pass 49 pins broken by card pass 50) and 1 pre-existing error; related travel/deepgates/blocky tests 42 OK (skipped 15); count mirror 9589; proof ledger clean; queue_check OK; 20 map pass 53 TEST ONLY ledger rows; proof captures/map-audit-pass53/; doc docs/MAP-AUDIT-PASS53.md; all 6 BETA/map pairs byte-identical.
+
+
+## Pickaxe feel pass 91
+
+Closed (TEST ONLY) at `129dd5a23`; doc `docs/PICKAXE-FEEL-PASS91.md`; 20 fail-first then 20 OK; focused pickaxe 2141 OK (skipped=227); movement 65 OK (skipped=1); count mirror 9609 on merged tree; proof ledger clean; QUEUE OK. Next pickaxe feel pass is pass 92 if briefed.
+- Pass 52 final merge 2: origin/main `8d3214049` (pickaxe feel pass 90) merged keeping both sides in `83a4da1f2`; final count mirror 9609 on merged tree; after merge focused 20 OK, own-lane pins 180 OK, map suite 1781 tests with 68 failures (66 prior outside-lane plus 2 pass 49 pins broken by card pass 50) and 1 pre-existing error; proof ledger clean, `QUEUE OK`.
