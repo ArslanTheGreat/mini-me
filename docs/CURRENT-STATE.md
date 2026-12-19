@@ -1,3 +1,9 @@
+## Update 2026-12-18 22:28 CST (Friday) (BUCK) - pickaxe feel pass 77 closed (TEST ONLY)
+
+- **Pass 77 closed:** fix commit `4cb291eea`; arc side and tilt follow the sweep sign, arc keys must match, lead and tail clamp to the pick head band, fade guards and old arc hide stop ghosts, break frame hold 1.15 and ore bar hold 1.12 read stronger, spawn and respawn re-attach with the tool in hand, mid-jump attach seeds air, clearAttributes clears Blend/HeadUp/IdleRest, cancel clears returnHold, rapid click frame wins over stale done. `PickaxeJuice.luau` untouched; pass 73/74/75/76 values kept.
+- **Checks:** 20 new tests OK (`Ran 20 tests in 0.018s OK`, failed first 18 failures and 2 errors); focused pickaxe `Ran 1861 tests in 1.056s OK (skipped=227)`; movement with base `Ran 65 tests in 0.252s OK`; count mirror 8849; proof under `captures/pickaxe-feel-pass77/`; doc `docs/PICKAXE-FEEL-PASS77.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
+- **Owed:** live Play look on TahaLaptop; content flags (shared CC0 tier silhouette, flat Slate contrast, thin edge) stay open owner calls. Earlier sections below stay as written.
+
 ## Update 2026-12-18 22:13 CST (Friday) (BUCK) - pickaxe feel pass 76 closed (TEST ONLY)
 
 - **Pass 76 closed:** fix commit `07dab79ad`; exact `headUpClamp` keeps Y >= 0.86 after every normalise; blend, axis, clearance, grip and handle X reads guarded; early swing cancel hands weight (0..1) and shoulder wake (0.12 s) back without arm pop; slash token and total-life guards; bar cleanup guard; release cancels the hit frame tween. Pass 73/74/75 values kept.

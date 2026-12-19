@@ -1,3 +1,10 @@
+### [2026-12-18 22:28 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 77 closed on the repo side: arc side and tilt follow the sweep sign, head band clamp keeps arc ends on the pick, fade parent and pcall guards plus old arc hide stop ghosts, break frame hold and ore bar hold are longer, spawn re-attach, mid-jump air seed, stale carry flag clear, cancel clears return hold, rapid click frame wins over stale done; 20 new fail-first tests, focused pickaxe 1861 OK (skipped=227), movement 65 OK, TEST ONLY**
+
+Fix commit 4cb291eea; docs/PICKAXE-FEEL-PASS77.md; proof captures/pickaxe-feel-pass77/; 20 TEST ONLY ledger rows.
+Checks: 20 new tests OK (failed first 18 failures, 2 errors), focused pickaxe 1861 OK (skipped=227), movement 65 OK, count mirror 8849; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 22:13 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 76 closed on the repo side: pass 75 blend guarded at state, axis, clearance and grip extremes; exact head-up lift keeps Y >= 0.86 after every normalise; early swing cancel hands weight and shoulder wake back smoothly; slash total-life and token guards, bar cleanup time guard, release cancels the hit frame tween; 20 new fail-first tests, focused pickaxe 1841 OK (skipped=227), movement 65 OK, TEST ONLY**
