@@ -815,6 +815,16 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 87 one click, one hit look and event order (19 Dec 2026)
+
+Pass 87 maps the server Impact order and fixes doubled or missing looks. Full pass doc: `docs/PICKAXE-FEEL-PASS87.md`. Fix commit `0b1ac7e8b`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+- Server writes `MineStr`, `LastHitPoints` and `Stage` before the normal Impact, then sends a breaking Impact for a break click; `CorePop` is banner only.
+- The normal Impact now detects a breaking click from `Spent` or `MineStr >= Hits`, so the breaking hit gets the strong look once.
+- Late break echoes and trailing normal events are dropped with `lastBreakShown`; release clears it.
+- Number follows this click's `LastHitPoints`, falls back with a break clamp, and ore still shows 1.
+- 20 new fail-first tests (failed first 16 failures and 4 errors; after fix 20 OK); focused pickaxe 2061 OK (skipped=227); movement 65 OK; count mirror 9409. Proof `captures/pickaxe-feel-pass87/`.
+
 ## Pass 86 screen layers, respawn lifetime, hidden GUI and pool cleanup (19 Dec 2026)
 
 Pass 86 checks the screen layers and their lifetime. Full pass doc: `docs/PICKAXE-FEEL-PASS86.md`. Fix commit `c6f5bb8f6`. TEST ONLY, 0 Studio Play frames, no save, no publish.

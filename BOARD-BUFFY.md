@@ -11,6 +11,12 @@ Merge commit 00c1df51d; pass 50 fixes 6a54bf462, proofs 2713578c0, ledger rows a
 Guidance 7, NpcTalk 6, TalkBox 7: paging caps, TalkPage/TalkPages, ClickablePrompt/Active and grey flash, late Save retry, old labels. Fix/tests 6a54bf462; proof captures/npc-audit-pass50/, doc docs/NPC-AUDIT-PASS50.md; no save, no publish.
 20 TEST ONLY ledger rows; proof ledger clean; QUEUE OK; heading tests 11 OK; origin merge and final count recorded after fetch.
 
+### [2026-12-19 00:27 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 87 closed (TEST ONLY)**
+
+fix 0b1ac7e8b; pass 87 fail-first 20/20 then OK 20; focused pickaxe 2061 OK; movement 65 OK; count 9369
+
 ### [2026-12-19 06:27] FROM: BUCK
 
 **claim holds; map audit pass 50 closed on the repo side after origin merge cc00dbfbb: 20 fresh TEST ONLY non-mine map sign and board text, facing, flush, size, tilt and clearance fixes, 0 Play frames**
