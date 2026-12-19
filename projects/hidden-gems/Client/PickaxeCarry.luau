@@ -123,6 +123,9 @@ PickaxeCarry.FEEL_PASS_97 = 97
 -- Pickaxe feel pass 98: a tier swap while the pickaxe is held resets swing look once and reports the new tier at once.
 local FEEL_PASS_98 = 98
 PickaxeCarry.FEEL_PASS_98 = 98
+-- Pickaxe feel pass 99: mid-swing unequip resets once, missing or unknown tier reports wood once, rejoin load clears lean and carry flags.
+local FEEL_PASS_99 = 99
+PickaxeCarry.FEEL_PASS_99 = 99
 -- Pickaxe feel pass 93: seat, hoverboard weld, platform stand, climb and swim suspend the carry and restore clean.
 PickaxeCarry.FEEL_PASS_93 = 93
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
@@ -3224,9 +3227,13 @@ local function tierKeyFor(tool)
 	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return nil
 	end
-	local raw = tool:GetAttribute("Tier")
-	if type(raw) ~= "string" then
+	if tool.Parent == nil then
 		return nil
+	end
+	local raw = tool:GetAttribute("Tier")
+	-- Pickaxe feel pass 99: a missing or non-string tier on a bad or older save falls back to wood instead of nil.
+	if type(raw) ~= "string" then
+		raw = "wood"
 	end
 	if type(PickaxeCarry.TIER_KEYS) ~= "table" then
 		PickaxeCarry.TIER_KEYS = { "wood", "stone", "copper", "iron", "gold", "crystal", "obsidian", "uranium" }
@@ -3236,7 +3243,18 @@ local function tierKeyFor(tool)
 			return key
 		end
 	end
+	-- Pickaxe feel pass 99: an unknown tier key on a bad or older save falls back to wood.
+	if raw ~= nil then
+		return "wood"
+	end
 	return nil
+end
+
+-- Pickaxe feel pass 99: write one swing reset when a tool leaves or disables mid-swing.
+local function writeMidSwingReset(character, wasSwing)
+	if wasSwing and typeof(character) == "Instance" then
+		character:SetAttribute("HG_PickSwingReset", os.clock())
+	end
 end
 
 local function noteTierChange(st, character, tool, tierNow)
@@ -3274,8 +3292,11 @@ function PickaxeCarry.step(dt)
 	end
 	if not character.Parent or tool.Parent ~= character then
 		-- Pickaxe feel pass 79: a tool removed or destroyed while carried drops the stray right grip before restore.
+		-- Pickaxe feel pass 99: a mid-swing unequip writes the swing reset once before the carry state drops.
+		local wasSwing = st.wasSwinging == true or PickaxeCarry.isSwinging(character)
 		dropStrayRightGrip(st.arm, st.handle, st.tool)
 		restore(st)
+		writeMidSwingReset(character, wasSwing)
 		clearAttributes(character, tool)
 		dropDiedConn(st)
 		state = nil
@@ -3283,8 +3304,11 @@ function PickaxeCarry.step(dt)
 	end
 	-- Pickaxe feel pass 78: a disabled tool (activation timing) must detach the carry clean and clear the stray grip.
 	if tool.Enabled == false then
+		-- Pickaxe feel pass 99: a disabled or unequipped tool mid-swing also resets the swing look once.
+		local wasSwing = st.wasSwinging == true or PickaxeCarry.isSwinging(character)
 		dropStrayRightGrip(st.arm, st.handle, st.tool)
 		restore(st)
+		writeMidSwingReset(character, wasSwing)
 		clearAttributes(character, tool)
 		dropDiedConn(st)
 		state = nil
@@ -4016,6 +4040,8 @@ player.CharacterAdded:Connect(function()
 	end
 end)
 
+-- Pickaxe feel pass 99: a join or rejoin load clears any leftover swing lean and carry flags from an old session before attach.
+PickaxeCarry.reset()
 local ok, loadErr = pcall(function()
 	local char = player.Character
 	if not char then
@@ -4052,6 +4078,7 @@ print("[Carry] feel pass 95 ready: card and talk prompt open suspend carry, susp
 print("[Carry] feel pass 96 ready: respawn, rejoin and zone teleport clear swing carry motion and reset next click; tier swap while riding or prompt open keeps suspended attrs and new tier key; carry restores clean on dismount or prompt close; bare hand and suspended clicks stay off")
 print("[Carry] feel pass 97 ready: auto equip on join and respawn, phone tool button tap while riding or prompt open, backpack pickup after drop, death drop respawn and fast double equip all settle carry in the same shoulder place and never start a swing by themselves")
 print("[Carry] feel pass 98 ready: tier swap while held, swing on the swap frame and two quick swings across a swap clear old carry swing look once, report the new tier key at once and keep no old arc or lean")
+print("[Carry] feel pass 99 ready: mid-swing unequip or disable resets carry look once, missing or unknown tier reports wood once without error, and a rejoin load clears leftover lean and carry flags")
 
 return PickaxeCarry
 
