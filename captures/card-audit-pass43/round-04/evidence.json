@@ -1,0 +1,11 @@
+{
+  "round": 4,
+  "title": "Stats row bottom slack",
+  "test": "scripts/test/test_card_pass43_round04.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "CardArt.HERO_STATS and faceBottomSlack keep 2 px bottom margin in DATA.",
+  "proof": "captures/card-audit-pass43/round-04/checks.log"
+}

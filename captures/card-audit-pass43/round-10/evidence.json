@@ -1,0 +1,11 @@
+{
+  "round": 10,
+  "title": "safeReveal overlay pcall before legacy shown",
+  "test": "scripts/test/test_card_pass43_round10.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "safeReveal pcall guards the three reveal screens before legacy shown calls.",
+  "proof": "captures/card-audit-pass43/round-10/checks.log"
+}

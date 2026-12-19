@@ -1,0 +1,11 @@
+{
+  "round": 12,
+  "title": "B ignores toggle during overlay",
+  "test": "scripts/test/test_card_pass43_round12.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "B returns early while overlayOpen() is true so toggles cannot stack.",
+  "proof": "captures/card-audit-pass43/round-12/checks.log"
+}

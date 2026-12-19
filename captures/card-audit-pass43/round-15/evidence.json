@@ -1,0 +1,11 @@
+{
+  "round": 15,
+  "title": "Collection layout scroll clamp",
+  "test": "scripts/test/test_card_pass43_round15.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "layoutFilters clamps scroll CanvasPosition after resizing collection scroll.",
+  "proof": "captures/card-audit-pass43/round-15/checks.log"
+}

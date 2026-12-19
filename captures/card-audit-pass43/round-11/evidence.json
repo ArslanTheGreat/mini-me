@@ -1,0 +1,11 @@
+{
+  "round": 11,
+  "title": "RenderStepped viewport limit",
+  "test": "scripts/test/test_card_pass43_round11.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "RenderStepped visibility loop hides cards above the viewport limit.",
+  "proof": "captures/card-audit-pass43/round-11/checks.log"
+}

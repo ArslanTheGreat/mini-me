@@ -1,0 +1,11 @@
+{
+  "round": 8,
+  "title": "layoutDetail vertical scroll reassert",
+  "test": "scripts/test/test_card_pass43_round08.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "layoutDetail reasserts Y-only scrolling enabled on every layout.",
+  "proof": "captures/card-audit-pass43/round-08/checks.log"
+}
