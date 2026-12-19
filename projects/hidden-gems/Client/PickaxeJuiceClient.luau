@@ -965,6 +965,8 @@ local function clearLook()
 	state.lastHitClock = nil
 	state.nextSlash = 0
 	state.swingSlashDone = false
+	-- Pickaxe feel pass 78: a look reset also forgets the last swing frame so the next swing starts clean.
+	state.lastSwingFrame = nil
 	state.lastComboPhase = nil
 	table.clear(seamHits)
 	table.clear(impactTimes)
@@ -3833,6 +3835,8 @@ local function onImpact(at, _tier, hitColour, breaking)
 	end
 	if state.tool.Parent ~= character then
 		state.tool = nil
+		-- Pickaxe feel pass 78: a tool that left the character clears the hit look at once, not only when ChildRemoved runs.
+		clearLook()
 		return
 	end
 	local now = os.clock()
@@ -3882,12 +3886,18 @@ local function onImpact(at, _tier, hitColour, breaking)
 		runFx("break dust", breakDust, at, colour)
 		runFx("break shade", breakShade, at)
 	end
+	-- Pickaxe feel pass 78: keep the break flag line after the ring (pass 57/62/63 pins), then raise it again for the slash and the hit frame so the break slash cues and break frame hold actually run.
+	local breakingHit = breaking == true
 	state.impactBreaking = false
 	if not state.swingSlashDone then
+		state.impactBreaking = breakingHit
 		runFx("slash", slash, at, colour)
+		state.impactBreaking = false
 	end
 	runFx("sparks", sparks, at, colour)
+	state.impactBreaking = breakingHit
 	runFx("impact frame", impactFrameFlash)
+	state.impactBreaking = false
 	local chipsOk, chipsErr = pcall(chips, at, colour)
 	if not chipsOk then
 		print("[Juice] chips failed: " .. tostring(chipsErr))
@@ -3954,7 +3964,11 @@ local function releaseTool()
 	end
 	state.nextSlash = 0
 	state.swingSlashDone = false
+	state.lastSwingFrame = nil
 	state.lastComboPhase = nil
+	-- Pickaxe feel pass 78: putting the tool away also clears the break flag and break-hit flag so no stale break cue survives.
+	state.impactBreaking = false
+	state.impactBreakHit = false
 	table.clear(impactTimes)
 	state.hitHeat = 0
 	state.hitStreak = 0
@@ -4018,6 +4032,27 @@ local function watchCharacter(character)
 			releaseTool()
 			print("[Juice] pickaxe put away: hit juice cleared")
 		end
+	end))
+	keep(character.AncestryChanged:Connect(function()
+		-- Pickaxe feel pass 78: a character removed from the game clears hit juice at once, without waiting for the next CharacterAdded.
+		if not character:IsDescendantOf(game) then
+			releaseTool()
+			state.character = nil
+			clearLook()
+			disconnectAll()
+		end
+	end))
+	keep(character:GetAttributeChangedSignal("HG_SwingFrameNow"):Connect(function()
+		local frame = character:GetAttribute("HG_SwingFrameNow")
+		if type(frame) ~= "number" or frame ~= frame or frame < 0 or math.abs(frame) == math.huge then
+			return
+		end
+		-- Pickaxe feel pass 78: a new swing frame (0 or lower than the last) allows a fresh swing-start slash on rapid clicks.
+		local last = state.lastSwingFrame
+		if frame == 0 or (type(last) == "number" and frame < last) then
+			state.swingSlashDone = false
+		end
+		state.lastSwingFrame = frame
 	end))
 	keep(character:GetAttributeChangedSignal("HG_ComboPhase"):Connect(function()
 		local phase = character:GetAttribute("HG_ComboPhase")
@@ -4118,6 +4153,10 @@ end)
 -- the two remote connections are the player's, not the character's: they close when the player leaves
 Players.PlayerRemoving:Connect(function(leaving)
 	if leaving == player then
+		-- Pickaxe feel pass 78: a leaving player also releases the tool and clears the hit look.
+		releaseTool()
+		state.character = nil
+		clearLook()
 		close(state.remoteConnections)
 	end
 end)
@@ -4148,5 +4187,6 @@ print("[Juice] feel pass 71 ready: spark reach, white, hot and life are capped, 
 print("[Juice] feel pass 72 ready: vertical white slash, crisp impact pop, white flash and short hit-stop hold")
 print("[Juice] feel pass 73 ready: right-side lifted vertical white slash with pure white ends; stronger star punch, impact frame, hit bar and 0.015 s extra hold")
 print("[Juice] feel pass 77 ready: swing and arc keys must match, sweep sign sets side and tilt, arc lead and tail stay in the head band, fade guards and old arc hide stop ghosts, break frame hold and ore bar hold are longer")
+print("[Juice] feel pass 78 ready: break flag reaches slash and hit frame, new swing frame resets swing-start slash, ancestry and player leaving clean hit juice, tool left character clears look, release clears break flags")
 
 return "PickaxeJuiceClient ready"
