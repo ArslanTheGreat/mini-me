@@ -1,9 +1,13 @@
 ### [2026-12-18 21:52 CST] FROM: BUCK
 
-**claim holds; card audit pass 43 closed on the repo side: 20 fresh TEST ONLY guard rounds, focused 20 OK, card suite 998 OK (skipped=34), count mirror 8734, 0 Play frames**
+**claim holds; card audit pass 43 closed on the repo side: 20 fresh TEST ONLY guard rounds, focused 20 OK, card suite 998 OK (skipped=34), final merged count mirror 8749, 0 Play frames**
 
 Face fit rows/split, detail layout and scroll at 320/1920, narrow viewport card limit and placement, B and overlay hide guards, collection scroll clamp/reset and toggle reflow, server pcall and table guards; failing first 20 tests then 20 OK; BETA/map copies byte-identical; 20 card audit pass 43 TEST ONLY ledger rows; proof captures/card-audit-pass43/; doc CARD-AUDIT-PASS43.md.
 TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine untouched; Master/TahaLaptop Studio Play check of the pass 43 checklist still owed.
+**claim holds; pickaxe feel pass 75 closed on the repo side: idle, walk, run, jump, land and windup blend head-up over the shoulder with capped state offsets (0.05 gain, Y >= 0.86), head clear of cheek, shoulder and torso, torso-space shoulder grip, 0.20 s swing blend; slash linger capped 1.10 s with full tail cleanup, white hit bar runs its own full fade; 15 new tests, focused pickaxe 1821 OK (skipped=227), movement 65 OK, TEST ONLY**
+
+Fix commit 39bf171a5; docs/PICKAXE-FEEL-PASS75.md; proof captures/pickaxe-feel-pass75/; 13 TEST ONLY ledger rows.
+Checks: 15 new tests OK (failed first 10), focused pickaxe 1821 OK (skipped=227), movement 65 OK, count mirror 8729; TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 ### [2026-12-18 20:58] FROM: BUCK
 

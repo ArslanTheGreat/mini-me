@@ -383,6 +383,11 @@ PickaxeJuice.CONFIG = {
 	swingSlashSideCap = 0.38,
 	slashBreakCenterStage = 0.09,
 	slashBreakThickStage = 0.12,
+
+	-- Pickaxe feel pass 75: keep the white vertical slash linger about one second and let every segment finish its fade.
+	slashLingerCap = 1.10,
+	slashCleanupPad = 0.05,
+	impactBarCleanupPad = 0.03,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the

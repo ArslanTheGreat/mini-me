@@ -815,6 +815,37 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 75 head-up carry blend across states (18 Dec 2026)
+
+Pass 75 answers the player report that the pickaxe still went low at rest and flipped between
+head-up and head-down in motion. It blends idle, walk, run, jump, land and windup into one head-up
+over-the-shoulder carry, keeps the head clear of cheek, shoulder and torso in every blend pose, and
+fixes two swing-effect defects found in review. Full pass doc: `docs/PICKAXE-FEEL-PASS75.md`.
+Work is only in byte-identical BETA and map `PickaxeCarry.luau`, `PickaxeJuice.luau` and
+`PickaxeJuiceClient.luau`. R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15, no
+Trail/Aura/Attachment/new parts, no movement, mine or model edits. TEST ONLY, 0 Studio Play frames,
+no save, no publish. Fix commit `39bf171a5`.
+
+- New constants: `FEEL_PASS_75 75`, `REST_HEAD_MIN_UP 0.86`, `BLEND_HEAD_PERTURB 0.05`,
+  `STATE_BLEND_SECONDS 0.12`, `SWING_BLEND_SECONDS 0.20`, `HEAD_CLEAR_SIDE 1.02`,
+  `HEAD_CLEAR_UP 1.15`, `CARRY_C1_X 1.265`.
+- `blendPoseState` smooths lift, back, side, dip, pull, headLift, headBack and bend every frame
+  before `carryBasis`; `carryBasis` feeds the state head terms into the head-up axis at 0.05 gain,
+  clamps it to Y >= 0.86 and keeps the head end at torso-local x >= 1.02, y >= 1.15.
+- `carryShoulderC0` rotates the grip target with the torso like `carryBasis`; `step` eases carry
+  weight into the windup over 0.20 s while swinging; new attribute `HG_PickCarryBlend` and print
+  `[Carry] feel pass 75 ready: ...`.
+- Slash: pass 73 vertical white values kept; `slashLingerCap 1.10` caps the linger; cleanup waits
+  `seconds + maxDelay + 0.05` so every arc segment finishes its fade.
+- Impact: pass 73 stronger values and break cues kept; the white hit bar now fades for its own
+  `barSeconds + 0.03` instead of being hidden when the 0.06 s frame cleanup runs.
+- Checks: failing first `Ran 15 tests in 0.030s FAILED (failures=10)`; after fix `Ran 15 tests in
+  0.019s OK`; focused pickaxe `Ran 1821 tests in 1.937s OK (skipped=227)`; movement with base
+  `Ran 65 tests in 0.264s OK`; count mirror 8729; 13 `pickaxe feel pass 75` TEST ONLY ledger rows;
+  proof `captures/pickaxe-feel-pass75/` (16 source SVG frames + notes, not live Play); stale pin
+  `test_pickaxe_anim_pass1_round17.py` updated. Content flags stay open: shared CC0 tier silhouette,
+  flat Slate contrast, thin 0.285 stud edge; live Play owed on TahaLaptop.
+
 ## Pass 74 idle rest matches the head-up hit pose (18 Dec 2026)
 
 Pass 74 responds to the guardian's real Play finding in BETA Studio: standing idle, the pickaxe hung

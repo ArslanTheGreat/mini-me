@@ -1084,6 +1084,9 @@ local function slash(at: Vector3, colour: Color3)
 	local afterglow = math.clamp(finiteNumber(swing and swing.afterglow, 1), 0.7, 1.3)
 	seconds = seconds * afterglow
 	seconds = seconds * Juice.hitStreakAfterglow(state.hitHeat)
+	-- Pickaxe feel pass 75: cap the white slash linger near one second so a streak or stage afterglow never stretches it.
+	local slashLingerCap = math.clamp(finiteNumber(CONFIG.slashLingerCap, 1.10), 0.6, 1.5)
+	seconds = math.clamp(seconds, 0.5, slashLingerCap)
 	local core = math.clamp(finiteNumber(swing and swing.core, 0.45), 0, 0.95)
 	core = math.clamp(core * Juice.hitStreakCore(state.hitHeat), 0, 0.95)
 	local hotColour = Juice.hitHot(stage)
@@ -1206,6 +1209,8 @@ local function slash(at: Vector3, colour: Color3)
 		span = span * slashVerticalSpan
 	end
 	local tiltDeg = if stage == 2 then -25 elseif stage == 3 then 25 else 0
+	-- Pickaxe feel pass 75: park the arc only after the slowest trailing segment has finished its own fade.
+	local cleanupPad = math.clamp(finiteNumber(CONFIG.slashCleanupPad, 0.05), 0, 0.12)
 	tiltDeg = tiltDeg + feel.extraTilt
 	tiltDeg = tiltDeg + arcTilt
 	tiltDeg = tiltDeg * Juice.hitStreakTilt(state.hitHeat)
@@ -1216,6 +1221,7 @@ local function slash(at: Vector3, colour: Color3)
 	local length = slashLength * feel.lengthScale
 	local thickness = slashThickness * feel.thicknessScale
 	local basis = CFrame.lookAt(center, center + look) * CFrame.Angles(0, 0, math.rad(tiltDeg))
+	local maxDelay = 0
 	for i, arc in ipairs(slot.parts) do
 		local t = if count > 1 then (i - 1) / (count - 1) else 0.5
 		-- Pickaxe feel pass 54 round 07: the leading edge of the arc glints as the swing starts.
@@ -1461,6 +1467,9 @@ local function slash(at: Vector3, colour: Color3)
 		-- Pickaxe feel pass 56 round 12: trailing segments wait a touch longer so the slash tail lingers.
 		local tailHold = math.clamp(finiteNumber(CONFIG.slashTailDelay, 0.020), 0, 0.05)
 		delay = delay + (1 - t) * tailHold
+		if delay > maxDelay then
+			maxDelay = delay
+		end
 		local function startFade()
 			if slot.token ~= token then
 				return
@@ -1479,7 +1488,7 @@ local function slash(at: Vector3, colour: Color3)
 			startFade()
 		end
 	end
-	task.delay(seconds + 0.05, function()
+	task.delay(seconds + maxDelay + cleanupPad, function()
 		if slot.token == token then
 			for _, arc in ipairs(slot.parts) do
 				if arc.Parent then
@@ -1735,6 +1744,8 @@ local function impactFrameFlash()
 	if oreFlashWarm > 0 then
 		impactFrame.BackgroundColor3 = impactFrame.BackgroundColor3:Lerp(Color3.fromRGB(255, 214, 120), oreFlashWarm)
 	end
+	local barTween = nil
+	local barCleanupSeconds = 0
 	if Juice.on("impactBar") then
 		if state.barTween then
 			state.barTween:Cancel()
@@ -1749,6 +1760,7 @@ local function impactFrameFlash()
 		barHeight = barHeight * (1 + impactBarPop)
 		local barSeconds = Juice.linger("impactBarSeconds", 0.14) * frameHold
 		barSeconds = barSeconds * Juice.hitStreakBarHold(state.hitHeat)
+		barCleanupSeconds = barSeconds
 		impactBar.Position = UDim2.fromScale(0.5, 0.5)
 		impactBar.Size = UDim2.new(barWidth * scale, 0, barHeight, 0)
 		local barColour = if typeof(CONFIG.impactBarColour) == "Color3" then CONFIG.impactBarColour else Color3.fromRGB(255, 238, 196)
@@ -1762,6 +1774,7 @@ local function impactFrameFlash()
 			Size = UDim2.new(barWidth * 1.15 * scale, 0, barHeight * 0.35, 0),
 			BackgroundTransparency = 1,
 		})
+		barTween = state.barTween
 		state.barTween:Play()
 	end
 	-- Pass 19 round 14: a newer hit cancels the old frame tween so it cannot fade the new flash early.
@@ -1775,21 +1788,30 @@ local function impactFrameFlash()
 		if state.impactToken ~= token then
 			return
 		end
-		if state.barTween then
-			state.barTween:Cancel()
-			state.barTween = nil
-		end
 		impactFrame.Visible = false
 		impactFrame.BackgroundTransparency = 1
 		impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228)
-		impactBar.Visible = false
-		impactBar.BackgroundTransparency = 1
-		impactBar.BackgroundColor3 = Color3.fromRGB(255, 238, 196)
 		impactTint.Brightness = impactBase.Brightness
 		impactTint.Contrast = impactBase.Contrast
 		impactTint.Saturation = impactBase.Saturation
 		impactTint.Enabled = false
 	end)
+	-- Pickaxe feel pass 75: the white hit bar runs its own full fade instead of being cut off when the short frame ends.
+	if barTween then
+		local barPad = math.clamp(finiteNumber(CONFIG.impactBarCleanupPad, 0.03), 0, 0.1)
+		task.delay(barCleanupSeconds + barPad, function()
+			if state.impactToken ~= token or state.barTween ~= barTween then
+				return
+			end
+			if state.barTween then
+				state.barTween:Cancel()
+				state.barTween = nil
+			end
+			impactBar.Visible = false
+			impactBar.BackgroundTransparency = 1
+			impactBar.BackgroundColor3 = Color3.fromRGB(255, 238, 196)
+		end)
+	end
 end
 
 local function shake(heavy: boolean)
