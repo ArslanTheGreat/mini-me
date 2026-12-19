@@ -19,7 +19,7 @@ class MapPass55Round04(unittest.TestCase):
             self.assertIn('savedWalk = finiteNumber(saved.walk, WALK)', block, 'Ride.luau' + "/" + base.name)
             self.assertIn('hum.WalkSpeed = savedWalk', block, 'Ride.luau' + "/" + base.name)
             self.assertNotIn('hum.WalkSpeed = WALK\n\tlocal saved = jump[player]', block, 'Ride.luau' + "/" + base.name)
-        self.assertFalse((BETA / 'Ride.luau').exists(), 'map-only Ride.luau should not be in BETA')
+        self.assertTrue((MAP / 'Ride.luau').is_file(), 'origin BETA Ride.luau landed; map Ride.luau keeps pass 54/55 fixes')
 
 
 if __name__ == '__main__':

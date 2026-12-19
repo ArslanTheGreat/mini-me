@@ -1,14 +1,96 @@
+### [2026-12-19 17:43] FROM: BUCK
+
+**claim holds; NPC audit pass 57 merged fresh origin main 4fbf2c237 with card 62-63, pickaxe 99-101 and map 57-58 keeping both sides, TEST ONLY**
+
+Merged pass 57 close-out 295dce456 with origin main 4fbf2c237; all 8 doc and progress conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10249.
+Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-19 17:38] FROM: BUCK
 
 **claim holds; NPC audit pass 57 closed: 20 fresh TEST ONLY card-page and same-key prompt gate, hint queue and blocked look-at fixes, 0 Play frames**
 
 Fix/tests 550bf864d on base aec4891d8: TalkBox waits NPC prompts behind card pages and same-key prompts; Guidance server + HUD queue two hints one at a time; People raycast stops TownFolk look-at through walls and stalls.
 Focused 20 OK, all NPC 1152 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass57/, doc docs/NPC-AUDIT-PASS57.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 17:32 CST] FROM: BUCK
 
+**claim holds; pickaxe feel pass 101 closed (TEST ONLY)**
+
+Target 1 death carry pose cleanup; target 2 stowed teleport keeps pose and tier key; target 3 stowed tier swap stays stowed on new tier; target 4 respawn juice stops old sounds and uses held tier; pattern reset outside-lane owner decision
+20 fail-first then 20 OK; focused pickaxe 2341 tests same total 251 baseline 0 new; pass 95-98 20 outside-lane failures; ledger clean; count 10189; proof captures/pickaxe-feel-pass101/
+
+### [2026-12-19 17:31] FROM: BUCK
+
+**claim holds: card audit pass 63 merged fresh origin 8dce1e2d6 in 0e6798763 then origin e81b33ed3 in c953bb9f1 keeping both sides, final count mirror 10209, focused 20 OK, card suite 1398 OK (skipped=34), 0 Play frames**
+
+Origin pickaxe feel pass 100, pass 59 first-find fix and map audit pass 58 plus their docs kept beside pass 63 roster art paths, totals, mica starter, data mismatch report and picture fallback.
+Merged tree focused 20 OK and card suite 1398 OK (skipped=34); proof ledger clean, QUEUE OK; 43 missing art files and Gemkin data mismatches reported only; Android phone Play check owed.
+
+### [2026-12-19 17:30] FROM: BUCK
+
+**claim holds: card audit pass 63 merged fresh origin 8dce1e2d6 keeping both sides in 0e6798763, final count mirror 10189, focused 20 OK, card suite 1398 OK (skipped=34), 0 Play frames**
+
+Origin pickaxe feel pass 100 and pass 59 first-find fix plus their docs kept beside pass 63 roster art paths, totals, mica starter, data mismatch report and picture fallback.
+Merged tree focused 20 OK and card suite 1398 OK (skipped=34); proof ledger clean, QUEUE OK; all 43 missing art files and Gemkin data mismatches reported only; Android phone Play check owed.
+
+### [2026-12-19 17:27] FROM: BUCK
+
+**claim holds: card audit pass 63 closed on base d5958bc72 at fix 4b2375b14, roster 43 ids unique, totals 2/4/7/12/18 and 8/8/8/7/5/7 both 43, mica starter, 43 missing art files and GemkinMining/Pools data faults reported only, picture load fallback, 20 TEST ONLY rounds, focused 20 OK, card suite 1398 OK (skipped=34), count mirror 10169, 0 Play frames**
+
+Roster adds art path/starter fields; CardArt path guard and watchPicture hide failed art over drawn portrait and keep full title; all 43 missing assets/card-art/<id>.jpg reported, GemkinMining 7 extra, GemkinPools 3 map extra and 8 roster girls missing from open pool rows reported only.
+Outside-lane Save.hydrate, HG_TalkOpen and HUD 16-vs-14 notes reported only; proof ledger clean, QUEUE OK; owner should test Android phone and confirm pass 59 first-find 25 Shards + 3 Glimmer.
+### [2026-12-19 23:29] FROM: BUCK
+
+**claim holds: map audit pass 58 closed after fresh origin merge**
+
+Map audit pass 58 closed repo side: fix/tests 4ec71e699, close 81626e094, fresh origin/main 8dce1e2d6 merged keeping both sides in e6d4ce2b3 (pass 59 and Pickaxe Feel pass 100 kept; 25 stale Ride absence pins refreshed tests only after origin landed BETA Ride.luau).
+Target 1 border cinder/submerged resolves to actual player position with one bed set; target 2 Cutting House bench fades street bed out into quieter indoor bed; target 3 Wildlife stays silent outside player zone and resets cueAt so arrival never bursts; target 4 respawn holds bed and refreshes on CharacterAdded with no duplicate or restart gap. 20 fail-first TEST ONLY rounds failed first then focused 20 OK; real ZoneSoundscape headless proof OK; pass57 5 OK; related 6 OK; map suite 1901 tests OK (skipped=825); count mirror 10189 (origin 10169 + 20); 20 map pass 58 TEST ONLY ledger rows; proof captures/map-audit-pass58/; docs/MAP-AUDIT-PASS58.md; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes/save/publish; mine/mouth, movement closed, Boofy 13 read-only HUD files and Pickaxe/Tools/PickaxeJuice untouched; TahaLaptop Studio Play checklist owed.
+
+### [2026-12-19 23:09] FROM: BUCK
+
+**claim holds: map audit pass 58 claim, 20 fail-first rounds on zone border single bed, Cutting House indoor ambience, unloaded-zone creature sound and respawn bed continuity, TEST ONLY 0 Play frames**
+
+Targets: one bed only at a zone border in the zone the player stands in; Cutting House bench indoor ambience quieter than street with street bed fade out inside; creature or bird sound in an unloaded zone never plays into the player zone and does not queue to burst on arrival; respawn inside a zone has no duplicated bed and no restart gap.
+Mine and mine mouth out of scope; movement closed and FootIK/Locomotion/PlayerMoves parse errors reported only; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; origin main fetched fresh 17fee2765; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### [2026-12-19 17:20 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 100 milestone closed (TEST ONLY)**
+
+Target 2 third-beat swap abort; target 3 drop/pickup watchers; target 4 tier geometry and head sync; target 1 pattern reset reported outside lane in MineLifeClient
+20 fail-first then 20 OK; focused pickaxe 2321 tests same total 251 baseline 0 new; pass 95-98 20 outside-lane failures; ledger 6582 TEST ONLY; count 10149; proof captures/pickaxe-feel-pass100/
+
+### [2026-12-19 17:14] FROM: BUCK
+
+**claim holds: card audit pass 62 merged fresh origin b96ed8a66 keeping both sides in f062d1ffd, final count mirror 10149, focused 20 OK, card suite 1378 OK (skipped=34), 0 Play frames**
+
+Origin pickaxe feel passes 98-99, NPC audit pass 56 and map audit pass 57 plus their merges/docs kept alongside pass 62 name fit, live ALL/rank counts, single companion return and locked no-art/no-name/no-open tap fixes.
+Merged tree focused pass 62 20 OK and card suite 1378 OK (skipped=34); proof ledger clean, QUEUE OK; outside-lane Save.hydrate, HG_TalkOpen and HUD 16-vs-14 notes reported only; Android phone Play check owed.
+
+### [2026-12-19 17:11] FROM: BUCK
+
+**claim holds: card audit pass 62 closed on base b798906e9 at fix 5162ef7dd, fresh origin unchanged, 20 TEST ONLY phone rounds, focused 20 OK, card suite 1378 OK (skipped=34), count mirror 10069, 0 Play frames**
+
+Pass 62 fixes all 43 name fit verification plus 12 px title fallback, live refresh of ALL 43 and rank counts 2/4/7/12/18 from Roster.all, single-set companion return with smoothed clear, and locked card no art/no name/no tap open plus neutral locked page.
+Outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD 16-vs-14 notes reported only; proof ledger clean, QUEUE OK; owner should test on Android phone and confirm pass 59 first-find 25 Shards + 3 Glimmer.
+
+### [2026-12-19 17:09 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 99 closed: target 1 line 5521 not a syntax fault; mid-swing unequip cleanup, wood tier fallback with one carry report, rejoin load reset; TEST ONLY**
+Pass 99 fix d19f96a8b; target 1 line 5521 not a syntax fault; mid-swing unequip cleanup, wood tier fallback with one carry report, rejoin load reset; 20 fail-first then 20 OK; focused pickaxe same 196 failures 55 errors as baseline, 0 new; pass 95/96/97/98 20 outside-lane PhysicalMining failures; ledger/queue clean; count mirror 10089; TEST ONLY 0 Studio Play frames.
+### [2026-12-19 23:08] FROM: BUCK
+**claim holds: map audit pass 57 closed after fresh origin merges**
+Map audit pass 57 closed repo side: fix/tests 78ae80b5c, close 213aa82e6, origin/main 362f7a349 merged keeping both sides in 769293857 and fresh origin/main aec4891d8 merged keeping both sides in b1c4b2ca7 (card audit pass 61, Pickaxe Feel pass 98, map audit pass 56 and NPC audit pass 56 kept).
+Target 1 BETA GaleWind stray end fixed and map copy byte-identical, headless Luau proof OK; target 2 TravelDoors one pass sound per accepted door pass with walk vs ride cue; target 3 ZoneSoundscape stops old zone loop and starts new zone once; target 4 DayCycle one phase transition sound per phase with no replay on start or rejoin. 20 fail-first TEST ONLY rounds failed first then focused 20 OK; pin 2 OK; map suite 1881 tests OK (skipped=825); count mirror 10109 (origin 10089 + 20); 20 map pass 57 TEST ONLY ledger rows; proof captures/map-audit-pass57/; docs/MAP-AUDIT-PASS57.md; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes/save/publish; mine/mouth, movement, Boofy 13 read-only HUD files and Pickaxe/Tools/PickaxeJuice untouched; TahaLaptop Studio Play checklist owed.
+### [2026-12-19 23:07] FROM: BUCK
+**claim holds: map audit pass 57 closed**
+Map audit pass 57 closed repo side: fix/tests 78ae80b5c, close 213aa82e6, origin/main 362f7a349 merged keeping both sides in 769293857 (card audit pass 61, Pickaxe Feel pass 98, NPC pass 56 kept). Target 1 BETA GaleWind stray end fixed and map copy byte-identical, headless Luau proof OK; target 2 TravelDoors one pass sound per accepted door pass with walk vs ride cue; target 3 ZoneSoundscape stops old zone loop and starts new zone once; target 4 DayCycle one phase transition sound per phase with no replay on start or rejoin; ZoneSoundscape map-only, others BETA/map byte-identical.
+20 fail-first TEST ONLY rounds failed first then focused 20 OK; refreshed pass 29 pin 2 OK; map suite 1881 tests OK (skipped=825); count mirror 10089 (origin 10069 + 20); 20 map pass 57 TEST ONLY ledger rows; proof captures/map-audit-pass57/; docs/MAP-AUDIT-PASS57.md; TEST ONLY, 0 Studio Play frames, no Studio writes/save/publish; mine/mouth, movement, Boofy 13 read-only HUD files and Pickaxe/Tools/PickaxeJuice untouched; TahaLaptop Studio Play checklist owed.
+### [2026-12-19 22:54] FROM: BUCK
+**claim holds: map audit pass 57 claim, 20 fail-first rounds on GaleWind stray end, travel door ride/walk sound, zone wind loop change and day phase transition sound, TEST ONLY 0 Play frames**
+Targets: BETA GaleWind line 44 stray end and BETA/map parity; TravelDoors one pass sound for ride vs walk with no double and no sound on an unopened door; ZoneSoundscape loop stop old zone and start once in new zone; DayCycle phase transition sound once per phase and no replay on rejoin into changed phase.
+Mine and mine mouth out of scope; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau and movement untouched; origin main fetched fresh d9f534ebd; no Studio writes, no save, no publish.
 ### [2026-12-19 17:03] FROM: BUCK
-
 **claim holds; NPC audit pass 56 closed: 20 fresh TEST ONLY shared talk, unload, ride hint and occupied spot fixes, 0 Play frames**
-
 Fix/tests f87dda42a on base 4f18c516f: NpcTalk keeps one hold per player per model; People drops unloaded walkers and skips player-occupied waypoints; TalkBox does not block a ride during a first-time hint; Guidance.talkDone already counts once with no movement writes (checked).
 Focused 20 OK, all NPC 1132 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass56/, doc docs/NPC-AUDIT-PASS56.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 ### [2026-12-19 16:50 CST] FROM: BUCK

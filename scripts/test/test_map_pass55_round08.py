@@ -16,7 +16,7 @@ class MapPass55Round08(unittest.TestCase):
             self.assertIn('local gap = math.max(0, finiteNumber(R.gap, 0.4))', block, 'Ride.luau' + "/" + base.name)
             self.assertIn('lastAsk[player] = now + gap', block, 'Ride.luau' + "/" + base.name)
             self.assertNotIn('lastAsk[player] = now + R.gap', block, 'Ride.luau' + "/" + base.name)
-        self.assertFalse((BETA / 'Ride.luau').exists(), 'map-only Ride.luau should not be in BETA')
+        self.assertTrue((MAP / 'Ride.luau').is_file(), 'origin BETA Ride.luau landed; map Ride.luau keeps pass 54/55 fixes')
 
 
 if __name__ == '__main__':

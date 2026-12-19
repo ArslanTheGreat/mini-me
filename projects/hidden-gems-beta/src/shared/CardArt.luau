@@ -107,6 +107,10 @@ CardArt.PENDING = {
 
 -- true when this girl has a picture to show
 function CardArt.hasPicture(g)
+	-- Pass 63: a missing or invalid art path falls back to the drawn plate before any image is made.
+	if CardArt.artId(g) ~= 0 and CardArt.artAssetPathFor ~= nil and CardArt.artAssetPathFor(g) == "" then
+		return false
+	end
 	return CardArt.artId(g) ~= 0
 end
 
@@ -144,6 +148,9 @@ CardArt.NAME_MIN = 13
 -- pass 151: her name is never cut. The row holds two lines, and the name takes 16 px, then 14, then 13,
 -- whichever size fits all of it inside the row.
 CardArt.NAME_SIZES = { 16, 14, 13 }
+-- Pass 62: last-resort size for an impossible name; real roster names all fit at 13 or larger.
+CardArt.NAME_FALLBACK = 12
+CardArt.PHONE_MIN_W = 280
 CardArt.LINE_SIZE = 14
 -- pass 231: the card is 132 x 200 (ratio 0.66), so the art window is 84 x 50 at 6, 40, under a solid title bar.
 CardArt.PICTURE = { x = 6, y = 40, w = 84, h = 50 }
@@ -991,6 +998,54 @@ local function artImage(g)
 end
 CardArt.artImage = artImage
 
+-- Pass 63: a picture that fails to load is hidden and leaves the drawn portrait and full title visible.
+local function hideBrokenPicture(picture)
+	if typeof(picture) ~= "Instance" then
+		return false
+	end
+	local ok = pcall(function()
+		picture.Visible = false
+		picture.ImageTransparency = 1
+		picture:SetAttribute("LoadState", "fallback")
+	end)
+	return ok
+end
+CardArt.hideBrokenPicture = hideBrokenPicture
+
+local function watchPicture(picture)
+	if typeof(picture) ~= "Instance" then
+		return false
+	end
+	local okMark = pcall(function()
+		picture:SetAttribute("LoadState", "pending")
+	end)
+	if not okMark then
+		return false
+	end
+	task.spawn(function()
+		local okLoad = pcall(function()
+			local ContentProvider = game:GetService("ContentProvider")
+			ContentProvider:PreloadAsync({ picture })
+		end)
+		if not okLoad then
+			hideBrokenPicture(picture)
+			return
+		end
+		local okProp, loaded = pcall(function()
+			return picture.IsLoaded
+		end)
+		if okProp and loaded == false then
+			hideBrokenPicture(picture)
+			return
+		end
+		pcall(function()
+			picture:SetAttribute("LoadState", "ready")
+		end)
+	end)
+	return true
+end
+CardArt.watchPicture = watchPicture
+
 local function faceImageOk(): boolean
 	local hero = CardArt.HERO
 	local data = CardArt.DATA
@@ -1519,6 +1574,7 @@ function CardArt.draw(parent, g, opts)
 		picture.ScaleType = Enum.ScaleType.Crop
 		picture.ZIndex = 2
 		picture.Parent = root
+		CardArt.watchPicture(picture)
 	end
 	local artInset = frame(art, "Art inset", UDim2.fromOffset(CardArt.ART_INSET.x, CardArt.ART_INSET.y),
 		UDim2.fromOffset(CardArt.ART_INSET.w, CardArt.ART_INSET.h), FRAME_INK)
@@ -2146,6 +2202,9 @@ textBoxRightCapTop.Parent = root
 			if not met then
 				picture:SetAttribute("AssetPath", nil)
 			end
+			if met then
+				CardArt.watchPicture(picture)
+			end
 		end
 	local heroEdge = frame(cover, "Hero edge", UDim2.fromOffset(CardArt.HERO.x, CardArt.HERO.y + CardArt.HERO.h - 1),
 		UDim2.fromOffset(CardArt.HERO.w, 1), FRAME_INK)
@@ -2170,6 +2229,13 @@ textBoxRightCapTop.Parent = root
 	heroName.ZIndex = 27
 	heroName:SetAttribute("NameSize", heroName.TextSize)
 	heroName.Text = CardArt.faceNameText(displayName)
+	if not CardArt.heroNameFits(displayName) then
+		-- Pass 62: never clip a long name with dots; drop to the fallback size and keep the whole name.
+		heroName.TextSize = CardArt.NAME_FALLBACK
+		heroName.TextTruncate = Enum.TextTruncate.None
+		heroName.Text = displayName
+		heroName:SetAttribute("NameSize", heroName.TextSize)
+	end
 	local heroRarity = line(data, "Hero rarity", 10, 35, 84, 15, CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)
 	heroRarity.TextSize = CardArt.fitLineSize(word, 84, { CardArt.LINE_SIZE }, Enum.Font.BuilderSans)
 	heroRarity.Text = CardArt.faceRarityLabel(word)
@@ -2249,6 +2315,14 @@ textBoxRightCapTop.Parent = root
 		heroRank.Text = "?"
 		heroAbility.Text = CardArt.LOCKED_ABILITY
 		heroStats.Text = CardArt.LOCKED_STATS
+		-- Pass 62: a locked card hides all portrait art and rarity colour, leaving only the lock look.
+		hero.Visible = false
+		hero.BackgroundColor3 = FRAME
+		heroToken.Visible = false
+		dataTop.BackgroundColor3 = FRAME_RIM
+		heroRarity.TextColor3 = PAPER
+		heroRank.TextColor3 = PAPER
+		heroRankEdge.Color = FRAME_RIM
 	end
 	if not met then
 		local coverVeil = frame(cover, "Redesign veil", UDim2.fromOffset(0, 0), UDim2.fromOffset(CardArt.W, CardArt.H), Color3.fromRGB(12, 10, 14))
@@ -2986,6 +3060,20 @@ function CardArt.page(parent, g, opts)
 		facts.Text = "HIDDEN"
 		bondLine.Text = "LV ? - BOND ?%"
 		bondFill.Size = UDim2.fromScale(0, 1)
+		-- Pass 62: locked detail carries no rarity colour, rank letter or cloth tint either.
+		band.BackgroundColor3 = FRAME_RIM
+		pageBandCap.BackgroundColor3 = FRAME_RIM
+		pageBandFoot.BackgroundColor3 = FRAME_RIM
+		pageTitleAccent.BackgroundColor3 = FRAME_RIM
+		pageTitleStrap.BackgroundColor3 = FRAME_RIM
+		pageTitleBand.BackgroundColor3 = FRAME_RIM
+		pagePillLead.BackgroundColor3 = FRAME_RIM
+		pillEdge.Color = FRAME_RIM
+		pageRankEdge.Color = FRAME_RIM
+		pageRankText.Text = "?"
+		pageRankText.TextColor3 = PAPER
+		sentenceAccent.BackgroundColor3 = FRAME_RIM
+		facts.TextColor3 = PAPER
 		return page
 	end
 	if g.heritage ~= nil and type(g.heritage) ~= "string" then

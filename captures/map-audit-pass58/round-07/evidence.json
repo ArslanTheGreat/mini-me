@@ -1,0 +1,14 @@
+{
+  "pass": 58,
+  "round": 7,
+  "map_file": "projects/hidden-gems/src/client/ZoneSoundscape.luau (map-only, no BETA copy)",
+  "area": "ZoneSoundscape indoor quieter than street",
+  "fault": "No street/indoor mix levels existed.",
+  "fix": "Add STREET_VOLUME 0.2 and INDOOR_VOLUME 0.06 and surface_volume(zone) so indoor is strictly quieter than street.",
+  "test": "scripts/test/test_map_pass58_round07.py",
+  "failed_first": "Ran 20 tests FAILED (failures=17, errors=3; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "4ec71e699",
+  "studio_play_frames": 0,
+  "test_only": true
+}

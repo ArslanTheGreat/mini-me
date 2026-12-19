@@ -1,0 +1,14 @@
+{
+  "pass": 58,
+  "round": 1,
+  "map_file": "projects/hidden-gems/src/client/ZoneSoundscape.luau (map-only, no BETA copy)",
+  "area": "ZoneSoundscape border conflict",
+  "fault": "Cinder and submerged attributes could both be true at a border and no position tie-break existed.",
+  "fix": "Add border_zone(point) and call it when cinder and submerged are both true; refresh reads root_position once and starts only that zone.",
+  "test": "scripts/test/test_map_pass58_round01.py",
+  "failed_first": "Ran 20 tests FAILED (failures=17, errors=3; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "4ec71e699",
+  "studio_play_frames": 0,
+  "test_only": true
+}

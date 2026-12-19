@@ -1,0 +1,14 @@
+{
+  "pass": 58,
+  "round": 8,
+  "map_file": "projects/hidden-gems/src/client/ZoneSoundscape.luau (map-only, no BETA copy)",
+  "area": "ZoneSoundscape Cutting House bench detection",
+  "fault": "No indoor area check used the built Cutting House bench.",
+  "fix": "Add INDOOR_RADIUS 12, bench_position() reading HG_CuttingHouse Cutting bench, and inside_bench(point) with finite distance check.",
+  "test": "scripts/test/test_map_pass58_round08.py",
+  "failed_first": "Ran 20 tests FAILED (failures=17, errors=3; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "4ec71e699",
+  "studio_play_frames": 0,
+  "test_only": true
+}

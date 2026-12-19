@@ -22,6 +22,8 @@ type State = {
 	index: number,
 	cueAt: number,
 	sound: any,
+	-- Pass 58: the cue max distance, so a creature never calls into an unloaded or far zone.
+	range: number,
 	-- Travelled time, not wall clock: a pause slows this, so the creature idles in place
 	-- without the orbit changing shape.
 	progress: number,
@@ -45,6 +47,16 @@ local context: Context? = nil
 
 local function new_sound(): Sound
 	return Instance.new("Sound")
+end
+
+-- Pass 58: the cue carries its own audible range; a bad cue falls back to 80 studs.
+local function cue_range(species): number
+	local ok, cue = pcall(SoundAssets.cue, species.cue)
+	local max = if ok and type(cue) == "table" then cue.maxDistance else nil
+	if type(max) == "number" and max == max and max > 0 and max ~= math.huge then
+		return max
+	end
+	return 80
 end
 
 local function part(
@@ -253,6 +265,7 @@ local function build_one(species: WildlifeData.Species, index: number): State?
 		index = index,
 		cueAt = os.clock() + species.cueInterval * (0.35 + index / species.count),
 		sound = sound,
+		range = cue_range(species),
 		progress = 0,
 		startleAt = -math.huge,
 		startleX = 0,
@@ -318,6 +331,7 @@ local function update(delta: number): ()
 		local position = Vector3.new(point.x, baseY, point.z)
 
 		local distance, away = nearest_player(position)
+		local inZone = distance <= state.range
 		local sinceStartle = now - state.startleAt
 		local hop = WildlifeData.startle_hop(species, sinceStartle)
 		local scurry = WildlifeData.scurry(species, sinceStartle, state.startleX, state.startleZ)
@@ -334,23 +348,33 @@ local function update(delta: number): ()
 		end
 		state.model:PivotTo(cf)
 
-		-- A startle is a reaction, not a second call loop: one chirp, then a 2.6 s rest.
-		if distance <= WildlifeData.startle_radius(species) and sinceStartle > 2.6 then
-			state.startleAt = now
-			state.startleX = away.X
-			state.startleZ = away.Z
-			if state.sound then
-				state.sound:Play()
+		-- Pass 58: a creature calls only while a player is in its zone. With nobody in range
+		-- the cue stays silent and cueAt moves forward, so an arrival never gets a queued burst.
+		if state.sound then
+			if not inZone then
 				state.cueAt = now + species.cueInterval
+				if state.sound.IsPlaying then
+					state.sound:Stop()
+				end
+			else
+				-- A startle is a reaction, not a second call loop: one chirp, then a 2.6 s rest.
+				if distance <= WildlifeData.startle_radius(species) and sinceStartle > 2.6 then
+					state.startleAt = now
+					state.startleX = away.X
+					state.startleZ = away.Z
+					state.sound:Play()
+					state.cueAt = now + species.cueInterval
+				end
+				if now >= state.cueAt then
+					if not state.sound.IsPlaying then
+						state.sound:Play()
+					end
+					state.cueAt = now + species.cueInterval
+				end
 			end
 		end
 		if state.label then
 			state.label.Enabled = distance <= 26
-		end
-
-		if state.sound and now >= state.cueAt then
-			state.sound:Play()
-			state.cueAt = now + species.cueInterval
 		end
 	end
 end

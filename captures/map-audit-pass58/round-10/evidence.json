@@ -1,0 +1,14 @@
+{
+  "pass": 58,
+  "round": 10,
+  "map_file": "projects/hidden-gems/src/client/ZoneSoundscape.luau (map-only, no BETA copy)",
+  "area": "ZoneSoundscape street fade out inside",
+  "fault": "Entering the Cutting House would hard-stop the street bed instead of fading it out.",
+  "fix": "Skip hard stop on street to indoor, call fade_street_out() with tween to 0 and stop on Completed only when activeZone is no longer street; no delayed task stop.",
+  "test": "scripts/test/test_map_pass58_round10.py",
+  "failed_first": "Ran 20 tests FAILED (failures=17, errors=3; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "4ec71e699",
+  "studio_play_frames": 0,
+  "test_only": true
+}

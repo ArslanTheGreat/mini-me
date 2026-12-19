@@ -1,0 +1,14 @@
+{
+  "pass": 58,
+  "round": 18,
+  "map_file": "projects/hidden-gems/src/client/ZoneSoundscape.luau (map-only, no BETA copy)",
+  "area": "ZoneSoundscape respawn hold",
+  "fault": "Respawn could see a transient empty character and stop or restart the active bed.",
+  "fix": "CharacterRemoving sets respawnHold true and keeps the bed playing; CharacterAdded clears respawnHold, resets the beat timer and calls refresh; refresh returns while held.",
+  "test": "scripts/test/test_map_pass58_round18.py",
+  "failed_first": "Ran 20 tests FAILED (failures=17, errors=3; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "4ec71e699",
+  "studio_play_frames": 0,
+  "test_only": true
+}

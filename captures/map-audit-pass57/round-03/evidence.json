@@ -1,0 +1,14 @@
+{
+  "pass": 57,
+  "round": 3,
+  "map_file": "projects/hidden-gems-beta/src/client/GaleWind.luau and projects/hidden-gems/Client/GaleWind.luau (byte-identical)",
+  "area": "GaleWind play guards kept",
+  "fault": "Fix must keep seconds, Health and BasePart root guards while removing the bad `end`.",
+  "fix": "Keep all guards; BETA headless proof accepts 6 s and refuses zero or infinite seconds.",
+  "test": "scripts/test/test_map_pass57_round03.py",
+  "failed_first": "Ran 20 tests FAILED (failures=14, errors=6; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae80b5c",
+  "studio_play_frames": 0,
+  "test_only": true
+}

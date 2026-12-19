@@ -3,7 +3,10 @@
 This pointer lists where the pickaxe feel proof frames and notes live. No `PLAY FRAME` proof exists
 for this lane: all frames are source SVG mockups, 0 live Studio Play frames here. No save, no publish.
 
-- **Pass 98 (current, 2026-12-19):** `captures/pickaxe-feel-pass98/` - 20 frames under `frames/`, `NOTES.md`, `LOOK-CHECK.md`; source mockups, not Studio Play. Full doc `docs/PICKAXE-FEEL-PASS98.md` with Part A origin parity report.
+- **Pass 101 (current, 2026-12-19):** `captures/pickaxe-feel-pass101/` - 20 frames under `frames/`, `NOTES.md`, `LOOK-CHECK.md`; source mockups, not Studio Play. Full doc `docs/PICKAXE-FEEL-PASS101.md`.
+- **Pass 100, 2026-12-19:** `captures/pickaxe-feel-pass100/` - 20 frames under `frames/`, `NOTES.md`, `LOOK-CHECK.md`; source mockups, not Studio Play. Full doc `docs/PICKAXE-FEEL-PASS100.md`.
+- **Pass 99, 2026-12-19:** `captures/pickaxe-feel-pass99/` - 20 frames under `frames/`, `NOTES.md`, `LOOK-CHECK.md`; source mockups, not Studio Play. Full doc `docs/PICKAXE-FEEL-PASS99.md`.
+- **Pass 98, 2026-12-19:** `captures/pickaxe-feel-pass98/` - 20 frames under `frames/`, `NOTES.md`, `LOOK-CHECK.md`; source mockups, not Studio Play. Full doc `docs/PICKAXE-FEEL-PASS98.md` with Part A origin parity report.
 - **Pass 97, 2026-12-19):** `captures/pickaxe-feel-pass97/` - 20 frames under `frames/`, `NOTES.md`, `LOOK-CHECK.md`; source mockups, not Studio Play. Full doc `docs/PICKAXE-FEEL-PASS97.md`.
 - **Pass 96, 2026-12-19):** `captures/pickaxe-feel-pass96/` - 20 frames under `frames/`, `NOTES.md`, `LOOK-CHECK.md`; source mockups, not Studio Play. Full doc `docs/PICKAXE-FEEL-PASS96.md`.
 - **Pass 95, 2026-12-19):** `captures/pickaxe-feel-pass95/` - 20 frames under `frames/`, `NOTES.md`, `LOOK-CHECK.md`; source mockups, not Studio Play. Full doc `docs/PICKAXE-FEEL-PASS95.md`.

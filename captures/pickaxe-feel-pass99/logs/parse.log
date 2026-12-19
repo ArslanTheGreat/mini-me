@@ -1,0 +1,8 @@
+test_every_src_luau_file_parses (test_all_luau_parse.AllLuauParseTests.test_every_src_luau_file_parses) ... skipped 'no Luau parser (luau-analyze or luau-lsp) installed; run bash scripts/setup_tools.sh luau'
+test_outside_src_rejects_are_reported_not_failed (test_all_luau_parse.AllLuauParseTests.test_outside_src_rejects_are_reported_not_failed) ... skipped 'no Luau parser (luau-analyze or luau-lsp) installed; run bash scripts/setup_tools.sh luau'
+test_parser_catches_reserved_key_in_a_table (test_all_luau_parse.AllLuauParseTests.test_parser_catches_reserved_key_in_a_table) ... skipped 'no Luau parser (luau-analyze or luau-lsp) installed; run bash scripts/setup_tools.sh luau'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK (skipped=3)

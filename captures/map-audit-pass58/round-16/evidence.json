@@ -1,0 +1,14 @@
+{
+  "pass": 58,
+  "round": 16,
+  "map_file": "projects/hidden-gems/src/server/Wildlife.luau (map-only, no BETA copy)",
+  "area": "Wildlife one cue at a time",
+  "fault": "Timed cue could restart a playing cue and idle-zone sound was not stopped.",
+  "fix": "Check not state.sound.IsPlaying before timed Play; stop the sound and refresh cueAt whenever the player leaves range.",
+  "test": "scripts/test/test_map_pass58_round16.py",
+  "failed_first": "Ran 20 tests FAILED (failures=17, errors=3; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "4ec71e699",
+  "studio_play_frames": 0,
+  "test_only": true
+}

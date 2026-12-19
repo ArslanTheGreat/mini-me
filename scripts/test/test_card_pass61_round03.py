@@ -1,4 +1,4 @@
-"""Pass 61 round 03: a locked grid card claims one tap and releases after opening detail."""
+"""Pass 61 round 03 (refreshed pass 62): a locked grid card tap is ignored and opens nothing."""
 from __future__ import annotations
 import sys, unittest
 from pathlib import Path
@@ -10,12 +10,14 @@ class T(unittest.TestCase):
         src = read(CLIENT)
         mirror(self, CLIENT, MAP_CLIENT)
         block = locked_grid_handler_src(src)
-        for token in ("if touchDragMoved then", "if touchDragCooldown() then", "if not claimCardTap(girl.id) then", "openDetail(girl)", "releaseCardTap()"):
+        for token in ("if touchDragMoved then", "if touchDragCooldown() then", "-- Pass 62: a locked card absorbs the tap and opens nothing.", "return"):
             self.assertIn(token, block, token)
+        self.assertLess(block.index("-- Pass 62: a locked card absorbs the tap and opens nothing."), block.index("if touchDragMoved then"))
         self.assertLess(block.index("if touchDragMoved then"), block.index("if touchDragCooldown() then"))
-        self.assertLess(block.index("if touchDragCooldown() then"), block.index("if not claimCardTap(girl.id) then"))
-        self.assertLess(block.index("if not claimCardTap(girl.id) then"), block.index("openDetail(girl)"))
-        self.assertLess(block.index("openDetail(girl)"), block.index("releaseCardTap()"))
+        self.assertLess(block.index("if touchDragCooldown() then"), block.rindex("return"))
+        self.assertNotIn("openDetail(girl)", block, "pass 62: locked tap opens nothing")
+        self.assertNotIn("claimCardTap(girl.id)", block)
+        self.assertNotIn("releaseCardTap()", block)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
