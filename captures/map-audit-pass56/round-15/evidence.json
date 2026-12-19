@@ -1,0 +1,14 @@
+{
+  "pass": 56,
+  "round": 15,
+  "map_file": "projects/hidden-gems/Server/ZoneLight.luau and projects/hidden-gems-beta/src/server/ZoneLight.luau (byte-identical)",
+  "area": "ZoneLight root position",
+  "fault": "Zone reads trusted a non-finite or non-Vector3 root position.",
+  "fix": "Read root position only from a BasePart root and require finite X, Y and Z before zoneOf; guard area with a BasePart root.",
+  "test": "scripts/test/test_map_pass56_round15.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "b0b809612",
+  "studio_play_frames": 0,
+  "test_only": true
+}

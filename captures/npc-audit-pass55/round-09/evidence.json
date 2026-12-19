@@ -1,0 +1,9 @@
+{
+  "round": 9,
+  "title": "TownFolk end guard before loop accept",
+  "fault": "The loop guard must run before accepting dense loopPath.",
+  "fix": "Place the 0.5 stud guard before loopPath = dense.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

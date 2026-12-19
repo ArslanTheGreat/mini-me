@@ -1,0 +1,8 @@
+Map audit pass 56 round 16 checks (TEST ONLY)
+focused test: test_map_pass56_round16
+failing first: Ran 20 tests in 0.008s
+FAILED (failures=20)
+focused (all 20): Ran 20 tests in 0.004s
+OK
+pairs: ZoneLight.luau BETA/map byte-identical (cmp OK)
+studio play frames: 0

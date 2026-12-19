@@ -19,7 +19,7 @@ class NpcPass12Round16(unittest.TestCase):
             code = H.code_only(H.text(path))
             block = code[code.index("local function restore"):code.index("local function legacyKind")]
             self.assertIn('type(i) == "number" and i == i and math.abs(i) ~= math.huge and i == math.floor(i) and i >= 1 and i <= #STEPS + 1', block, path)
-            self.assertIn("s.awardPartial[i] = { dust = part.dust == true, glimmer = part.glimmer == true }", block, path)
+            self.assertIn("s.awardPartial[i] = { dust = part.dust == true, exp = (part.exp == true or part.glimmer == true) }", block, path)
 
 
 if __name__ == "__main__":

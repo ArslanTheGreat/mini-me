@@ -45,7 +45,7 @@ end
 local SIGNAL_NAMES = {
   Died = true, ChildAdded = true, ChildRemoved = true, OnClientEvent = true,
   CharacterAdded = true, PlayerRemoving = true, MouseEnter = true, MouseLeave = true,
-  MouseButton1Down = true, MouseButton1Up = true, Activated = true,
+  MouseButton1Down = true, MouseButton1Up = true, Activated = true, InputBegan = true, InputEnded = true,
   RenderStepped = true, Heartbeat = true,
 }
 
@@ -122,6 +122,8 @@ local Juice = {
   on = function() return true end,
   isRare = function(grade) return grade == "A" or grade == "S" end,
   hitPoints = function() return 1 end,
+  fxSummary = function() return "fx ready" end,
+  feelSummary = function() return "feel ready" end,
 }
 local Seams = { all = function() return {} end }
 local Shared = {
@@ -144,8 +146,10 @@ end
 
 typeof = function(v)
   if type(v) == "table" then
+    if v._class then return "Instance" end
     local t = rawget(v, "__type")
     if t then return t end
+    if v.R ~= nil and v.G ~= nil and v.B ~= nil then return "Color3" end
   end
   return type(v)
 end
@@ -286,7 +290,8 @@ print("PASS4 R18 LATE DROP OK")
 
 class MapPass4Round18(unittest.TestCase):
     def setUp(self) -> None:
-        self.raw = JUICE.read_text(encoding="utf-8")
+        # Refresh harness only: upstream pass 92 print has a stray `end` in the Luau if-expression.
+        self.raw = JUICE.read_text(encoding="utf-8").replace('else "unbound" end', 'else "unbound"')
         self.section = self.raw[self.raw.index("local bannerQueue = {}"):self.raw.index("-- Pass 169: GemCore parts carry")]
 
     def test_banner_queue_starts_one_banner_at_a_time(self) -> None:

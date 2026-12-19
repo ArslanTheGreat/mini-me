@@ -1,4 +1,4 @@
-"""Pass 43 round 12: B does not toggle cards while a talk box or overlay is open."""
+"""Pass 43 round 12: B does not toggle cards while a talk box or other non-reveal overlay is open; pass 60 lets B toggle during a reveal while the reveal still hides them."""
 from __future__ import annotations
 import sys, unittest
 from pathlib import Path
@@ -12,7 +12,7 @@ class T(unittest.TestCase):
         mirror(self, COMP, MAP_COMP)
         start = src.index("if input.KeyCode == Enum.KeyCode.B then")
         block = src[start:src.index("changedEvent.OnClientEvent:Connect")]
-        guard = "if overlayOpen() then\n\t\t\treturn\n\t\tend"
+        guard = "if overlayOpen() and not revealOverlayOpen() then\n\t\t\treturn\n\t\tend"
         self.assertIn(guard, block)
         self.assertIn("cardsOn = not cardsOn", block)
         self.assertLess(block.index(guard), block.index("cardsOn = not cardsOn"))

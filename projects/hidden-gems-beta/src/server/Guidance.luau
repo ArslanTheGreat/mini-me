@@ -455,6 +455,24 @@ local function hasProgress(s): boolean
 		or s.bought == true or (tonumber(s.dark) or 0) > 0 or (tonumber(s.pulls) or 0) > 0
 end
 
+-- Pass 55 target 4: a first-time hint talk is real progress and must survive a late profile or rejoin.
+local function hasTalkMemory(s): boolean
+	if type(s) ~= "table" then
+		return false
+	end
+	if type(s.npcDoneKey) == "string" and s.npcDoneKey ~= "" then
+		return true
+	end
+	if type(s.talked) == "table" then
+		for key, done in pairs(s.talked) do
+			if done == true and type(key) == "string" and stepIndex(key) <= #STEPS then
+				return true
+			end
+		end
+	end
+	return false
+end
+
 local function record(player: Player)
 	local s = state[player]
 	if s then
@@ -467,7 +485,8 @@ local function record(player: Player)
 			return s
 		end
 		-- Pass 49: Save may answer after PlayerAdded. Retry instead of keeping a blank step 1 cache.
-		local profile, _ = profileOf(player)
+		local pending = s
+		local profile, Save = profileOf(player)
 		if not profile then
 			-- Pass 50: back off so a missing profile cannot block every tick.
 			retryAt[player] = nowClock + RETRY_SECONDS
@@ -475,6 +494,22 @@ local function record(player: Player)
 		end
 		if hasSavedGuide(profile) then
 			s = restore(player, profile.guide)
+			-- Pass 55 target 4: keep first-time hint memory earned while the profile was loading.
+			if type(pending.talked) == "table" then
+				if type(s.talked) ~= "table" then
+					s.talked = {}
+				end
+				for key, done in pairs(pending.talked) do
+					if done == true and type(key) == "string" and stepIndex(key) <= #STEPS then
+						s.talked[key] = true
+					end
+				end
+			end
+			if type(pending.npcDoneKey) == "string" and pending.npcDoneKey ~= "" then
+				if (type(s.npcDoneKey) ~= "string" or s.npcDoneKey == "") and stepIndex(pending.npcDoneKey) == s.step then
+					s.npcDoneKey = pending.npcDoneKey
+				end
+			end
 		else
 			local kind = legacyKind(profile)
 			if kind then
@@ -492,8 +527,14 @@ local function record(player: Player)
 		if publishPlayer then
 			pcall(publishPlayer, player)
 		end
-		if hasProgress(s) and type(profile) == "table" then
+		if type(profile) == "table" and (hasProgress(s) or hasTalkMemory(s)) then
 			profile.guide = snapshot(s)
+			-- Pass 55 target 4: save first-time hint memory now so a quick rejoin cannot replay it.
+			if Save and type(Save.save) == "function" then
+				pcall(function()
+					Save.save(player)
+				end)
+			end
 		end
 		pcall(function()
 			if setPromptsNow then

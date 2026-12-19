@@ -25,4 +25,4 @@ Focus: tier swap sound and hit beat in lane, plus origin 3cf6e494d parity report
 - Pass 95/96/97 set: 60 tests, 20 failures, all pass95 parity on outside-lane PhysicalMining.
 - Focused pickaxe: `Ran 2281 tests in 2.322s FAILED (failures=196, errors=55, skipped=227)`, same baseline failures as pass 97 with 0 new failures.
 - Movement set: `Ran 65 tests in 0.255s FAILED (failures=1, skipped=11)` from origin PickaxeSwing +16 pin.
-- Count mirror 9989.
+- Count mirror 10049 after merging fresh origin main (map audit pass 56, NPC audit pass 55, card audit pass 60 kept both sides; origin 10029 + pass 98 20).

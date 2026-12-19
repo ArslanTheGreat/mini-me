@@ -1,0 +1,9 @@
+{
+  "round": 5,
+  "title": "People copies match with leave resume",
+  "fault": "BETA and map People copies must match.",
+  "fix": "Keep both copies byte-identical with the leave resume hook.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

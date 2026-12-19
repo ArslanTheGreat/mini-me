@@ -21,8 +21,9 @@ class MapPass32Round18(unittest.TestCase):
             block = raw[raw.index('function Wallet.summary('):raw.index('return Wallet')]
             self.assertIn('if typeof(player) ~= "Instance" then', block)
             self.assertLess(block.index('if typeof(player) ~= "Instance" then'), block.index('local wallet = Wallet.ensure(player)'), block)
-            self.assertIn('return "shards=0 glimmer=0 lumen=0"', block)
-            self.assertLess(block.index('return "shards=0 glimmer=0 lumen=0"'), block.index('local wallet = Wallet.ensure(player)'), block)
+            zero = 'return "shards=0 exp=0 lumen=0"' if 'shards=0 exp=0 lumen=0' in block else 'return "shards=0 glimmer=0 lumen=0"'
+            self.assertIn(zero, block)
+            self.assertLess(block.index(zero), block.index('local wallet = Wallet.ensure(player)'), block)
 
 
 if __name__ == "__main__":

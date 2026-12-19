@@ -1,0 +1,14 @@
+{
+  "pass": 56,
+  "round": 7,
+  "map_file": "projects/hidden-gems/Server/AreaLight.luau and projects/hidden-gems-beta/src/server/AreaLight.luau (byte-identical)",
+  "area": "AreaLight SpotLight bounds",
+  "fault": "spot accepted negative or huge Brightness and Range and an Angle outside 0-180.",
+  "fix": "Return nil when brightness is outside 0-20 or range is outside 0-200, and clamp angle to 0-180.",
+  "test": "scripts/test/test_map_pass56_round07.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "b0b809612",
+  "studio_play_frames": 0,
+  "test_only": true
+}

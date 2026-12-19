@@ -96,10 +96,17 @@ local function sanitizeState()
 		end
 	end
 	state.girls = girls
+	-- Pass 60: a party swap that removed a girl drops her id so no wrong companion can be built.
+	local known = {}
+	for _, g in ipairs(girls) do
+		known[g.id] = true
+	end
 	local party = {}
 	for _, id in ipairs(rawParty) do
 		if type(id) == "string" and id ~= "" then
-			table.insert(party, id)
+			if known[id] then
+				table.insert(party, id)
+			end
 		end
 	end
 	state.party = party
@@ -963,6 +970,25 @@ local function overlayOpen(): boolean
 	return false
 end
 
+-- Pass 60: B may toggle the cards during a reveal, but the reveal still hides them until it ends.
+local function revealOverlayOpen(): boolean
+	local pg = player:FindFirstChild("PlayerGui")
+	if not pg then
+		return false
+	end
+	if pg:GetAttribute("HG_RevealCardOpen") == true then
+		return true
+	end
+	local girlCards = pg:FindFirstChild("GirlCards")
+	if girlCards then
+		local reveal = girlCards:FindFirstChild("Reveal")
+		if reveal and reveal:IsA("GuiObject") and reveal.Visible == true then
+			return true
+		end
+	end
+	return false
+end
+
 local function cardsVisible()
 	return cardsOn and not overlayOpen()
 end
@@ -1017,7 +1043,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		return
 	end
 	if input.KeyCode == Enum.KeyCode.B then
-		if overlayOpen() then
+		if overlayOpen() and not revealOverlayOpen() then
 			return
 		end
 		cardsOn = not cardsOn

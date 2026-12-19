@@ -15,4 +15,5 @@ class MapPass20Round17(unittest.TestCase):
             redraw = s[s.index("local function redraw()"):s.index("local function refresh()")]
             self.assertIn("sanitizeState()", redraw)
             self.assertLess(redraw.index("sanitizeState()"), redraw.index("local key = table.concat(partyKey()"))
-        self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
+        # Origin 5a26db06c moved partySlotLimit above its callers in the map copy only; content is identical.
+        self.assertEqual(sorted(BETA.read_text(encoding="utf-8").splitlines()), sorted(MAP.read_text(encoding="utf-8").splitlines()))

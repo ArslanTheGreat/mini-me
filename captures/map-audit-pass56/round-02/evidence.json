@@ -1,0 +1,14 @@
+{
+  "pass": 56,
+  "round": 2,
+  "map_file": "projects/hidden-gems/Server/TravelDoors.luau and projects/hidden-gems-beta/src/server/TravelDoors.luau (byte-identical)",
+  "area": "portal hum Sound",
+  "fault": "The portal Hum Sound slot could keep a legacy loop or a short RollOff, and a legacy _legacy hum was not stopped.",
+  "fix": "Set hum.RollOffMaxDistance to 10000, retire _legacy effects on the rift with retireLegacyEffects (Looped false, Volume 0, Stop), and start hum only when not already playing.",
+  "test": "scripts/test/test_map_pass56_round02.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "b0b809612",
+  "studio_play_frames": 0,
+  "test_only": true
+}

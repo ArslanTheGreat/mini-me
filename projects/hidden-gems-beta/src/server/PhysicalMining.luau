@@ -1633,11 +1633,12 @@ function PhysicalMining.strike(player: Player, dir: Vector3?, expected: Instance
 
 	-- the real hit path, so Shards, cores and the card are untouched
 	local MiningService = sibling("MiningService")
+	local tutorialCore = false
 	local ok = false
 	if MiningService then
 		ok = pcall(function()
 			-- quiet: PhysicalMining pays the seam and owns the loose core, so the legacy prompt path must not add one.
-			MiningService._hit(player, seam, true)
+			tutorialCore = MiningService._hit(player, seam, true)
 		end)
 	end
 	if not ok then
@@ -1709,7 +1710,7 @@ function PhysicalMining.strike(player: Player, dir: Vector3?, expected: Instance
 			local rank = RANK[TIER_RANK[tier] or "C"]
 			collapse(seam, tier, rank)
 			breakSound(seam, tier)
-			popCore(seam, player, tier)
+			if not tutorialCore then popCore(seam, player, tier) end
 			if fx and hasPickaxe then
 				fx:FireClient(player, face, tier, tool.trail, true)
 			end

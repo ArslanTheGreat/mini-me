@@ -1,0 +1,9 @@
+{
+  "round": 19,
+  "title": "Guidance record saves first-hint memory",
+  "fault": "Talk-only first hint is not saved when profile arrives late.",
+  "fix": "Save when hasProgress or hasTalkMemory, with Save.save.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

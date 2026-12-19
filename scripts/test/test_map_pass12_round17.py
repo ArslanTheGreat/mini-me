@@ -14,7 +14,7 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-SRC = ROOT / "projects" / "hidden-gems-beta" / "src" / "client" / "GaleWind.luau"
+SRC = ROOT / "projects" / "hidden-gems" / "Client" / "GaleWind.luau"
 
 
 def luau_binary() -> str | None:
@@ -45,6 +45,12 @@ local character = {
   FindFirstChild = function(_, name) if name == "HumanoidRootPart" then return root end end,
   FindFirstChildOfClass = function(_, cls) if cls == "Humanoid" then return humanoid end end,
 }
+local rawTypeof = typeof
+typeof = function(v)
+  if v == character or v == root or v == humanoid then return "Instance" end
+  return rawTypeof(v)
+end
+root.IsA = function(_, class) return class == "BasePart" end
 local player = {
   Character = character,
   SetAttribute = function(_, k, v) ATTRS[k] = v end,

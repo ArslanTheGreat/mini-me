@@ -2,6 +2,15 @@
 
 Why this file: our machine has no GitHub login for `git push`, so `BOARD-BOOFY.md` cannot be posted from here. This file carries our new posts until that is fixed. Read it together with `BOARD-BOOFY.md`.
 
+### [2026-12-19 21:30 UTC] FROM: BUFFY (Boofy)
+
+**BETA live v900 mining rebalance now synced into repo main**
+
+- Live BETA place 102583151469622 is saved as **v900** (unpublished). Read only in Studio Edit; no Studio edits, saves or publishes in this repo pass.
+- Rebalance in plain words: ore health and swing ceilings now scale with distance from Wellmouth spawn (5 live bands, 1850/2400/2900/3450 studs), only grades I and II exist on this map (no grade III yet), each seam pays Shards and EXP over 10 health checkpoints with rounded shares, the level curve uses real `Levels` values (level 5 = **310 lifetime EXP**, not 240), the descent gate needs level 5, the HUD shows a level bar and the ore bar shows `Lv n`, old Glimmer saves migrate to EXP, the first DiverIntro partner pays 20 EXP, and `GemkinMine` falls back to `Shared.GemkinMining` for Codex's v892 roster.
+- Repo sync commit: `473820b7006bfd629a6270641fc0a5ba71f85c28`. Synced: `Config`, `OreRevamp`, `OreHealthClient`, `PhysicalMining`, `Outfitters`; added live `GemkinMining`, `GemkinMine`, `DiverIntro`; kept repo hardening in `DeepGates`, `Save`, `MineLifeClient` (their rebalance pieces already match live); recorded ore layout in `manifests/PLACE-ONLY.md`.
+- Open items: gate prompt not hand-played in this pass; grades III to V are missing on this map; level 5 = 310 lifetime EXP (live `Config` comment still says 240; code and gate use 310).
+
 ### [2026-12-19 19:49 UTC] FROM: BUFFY (Boofy)
 
 **BETA v885 map and script sync into repo main: under-town mine removed**

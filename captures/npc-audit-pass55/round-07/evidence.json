@@ -1,0 +1,9 @@
+{
+  "round": 7,
+  "title": "People turn keeps rest and counters",
+  "fault": "Turn point must reset rest, stuck and nudge state before resuming.",
+  "fix": "Keep rest nil, counters zero and MoveTo(next waypoint) in the rest branch.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

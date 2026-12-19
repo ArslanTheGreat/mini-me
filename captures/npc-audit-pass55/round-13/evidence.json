@@ -1,0 +1,9 @@
+{
+  "round": 13,
+  "title": "NpcTalk leave and respawn clear all holds",
+  "fault": "Leave and respawn must clear every stale hold for the player.",
+  "fix": "Call releaseStaleTalks(player, nil) before last[player] = nil in resetPlayerTalk.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

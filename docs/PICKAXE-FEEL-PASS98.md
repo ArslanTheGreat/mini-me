@@ -131,7 +131,7 @@ Fix commit `ccf43efdb`. TEST ONLY, 0 Studio Play frames, no Studio writes, no sa
 - Pass 95/96/97 set: `Ran 60 tests in 0.160s FAILED (failures=20)`; all 20 are pass95 parity failures on outside-lane PhysicalMining, not lane behavior.
 - Focused pickaxe: `Ran 2281 tests in 2.322s FAILED (failures=196, errors=55, skipped=227)`; same 196/55 baseline as pass 97, 0 new failures.
 - Movement set: `Ran 65 tests in 0.255s FAILED (failures=1, skipped=11)` from origin PickaxeSwing RENDER_PRIORITY +16 vs pass75 base +10 pin (outside lane).
-- Count mirror 9989; proof ledger and queue checks clean. 20 `pickaxe feel pass 98` TEST ONLY ledger rows.
+- Count mirror 10049 after merging fresh origin main (origin 10029 + pass 98 20); proof ledger and queue checks clean. 20 `pickaxe feel pass 98` TEST ONLY ledger rows.
 
 ### Proof (`captures/pickaxe-feel-pass98/`)
 20 source SVG mockups with `frame.svg` and `note.md` each, `NOTES.md`, `LOOK-CHECK.md`, `logs/`. Part A report is the Part A section above. Source mockups, not live Studio Play. TEST ONLY, 0 Studio Play frames, no save, no publish.

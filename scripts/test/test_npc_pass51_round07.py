@@ -14,7 +14,7 @@ class NpcPass51Round07(unittest.TestCase):
             'needles': (
                 'local function hasProgress(s): boolean',
                 '(tonumber(s.breaks) or 0) > 0',
-                'if hasProgress(s) and type(profile) == "table" then',
+                'if type(profile) == "table" and (hasProgress(s) or hasTalkMemory(s)) then',
                 'profile.guide = snapshot(s)',
             ),
         })

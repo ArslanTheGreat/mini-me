@@ -1,0 +1,14 @@
+{
+  "pass": 56,
+  "round": 20,
+  "map_file": "projects/hidden-gems/Server/GreatTreeRoute.luau and projects/hidden-gems-beta/src/server/GreatTreeRoute.luau (byte-identical)",
+  "area": "GreatTreeRoute lookout",
+  "fault": "LookoutGlow left Shadows enabled and Enabled unset, and start could rebuild the route more than once.",
+  "fix": "Add a started flag guard in start with started true, name the light LookoutGlow, and set Shadows false and Enabled true.",
+  "test": "scripts/test/test_map_pass56_round20.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "b0b809612",
+  "studio_play_frames": 0,
+  "test_only": true
+}

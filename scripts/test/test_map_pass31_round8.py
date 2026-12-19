@@ -1,4 +1,4 @@
-"""Map audit pass 31 round 8: FindTruth.report calls mod.finds on a bad label or module (TEST ONLY)."""
+"""Map audit pass 31 round 8: FindTruth.start guards mod before report calls mod.finds (TEST ONLY)."""
 
 from __future__ import annotations
 
@@ -11,11 +11,12 @@ SRC = ROOT / "projects" / "hidden-gems" / "Server"
 class MapPass31Round8(unittest.TestCase):
     def test_report_guard(self) -> None:
         raw = (SRC / "FindTruth.luau").read_text(encoding="utf-8")
-        block = raw[raw.index('local function report('):raw.index('function Truth.start()')]
-        self.assertIn('if type(label) ~= "string" or type(mod) ~= "table" or type(mod.finds) ~= "function" then', block)
-        self.assertLess(block.index('if type(label) ~= "string" or type(mod) ~= "table" or type(mod.finds) ~= "function" then'), block.index('local finds = mod.finds()'), block)
-        self.assertIn('return 0', block)
-        self.assertLess(block.index('return 0'), block.index('local finds = mod.finds()'), block)
+        guard = 'if type(mod) ~= "table" or type(mod.finds) ~= "function" then'
+        start = raw[raw.index('function Truth.start()'):raw.index('report("before", mod)') + len('report("before", mod)')]
+        self.assertIn(guard, start)
+        self.assertLess(start.index(guard), start.index('report("before", mod)'))
+        self.assertIn('return', start[start.index(guard):])
+        self.assertLess(start.index(guard), start.index('return', start.index(guard)))
 
 
 if __name__ == "__main__":

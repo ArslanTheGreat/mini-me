@@ -374,6 +374,13 @@ Look.AIR = {
 
 -- Create the Atmosphere and the Sky if the place has lost them, and put the warm values on both. Returns the
 -- two instances, so a caller can read what it got. This is the one owner of the surface air.
+local function airNumber(value, fallback, lo, hi)
+	if type(value) ~= "number" or value ~= value or math.abs(value) == math.huge then
+		return fallback
+	end
+	return math.clamp(value, lo, hi)
+end
+
 function Look.LocalAtmosphere()
 	local made = 0
 	local air = Lighting:FindFirstChildOfClass("Atmosphere")
@@ -385,10 +392,10 @@ function Look.LocalAtmosphere()
 	end
 	air.Color = Look.AIR.colour
 	air.Decay = Look.AIR.decay
-	air.Density = Look.AIR.density
-	air.Offset = Look.AIR.offset
-	air.Glare = Look.AIR.glare
-	air.Haze = Look.AIR.haze
+	air.Density = airNumber(Look.AIR.density, 0.26, 0, 1)
+	air.Offset = airNumber(Look.AIR.offset, 0.10, -1, 1)
+	air.Glare = airNumber(Look.AIR.glare, 0, 0, 10)
+	air.Haze = airNumber(Look.AIR.haze, 2.6, 0, 10)
 	local sky = Lighting:FindFirstChildOfClass("Sky")
 	if not sky then
 		sky = Instance.new("Sky")
@@ -417,6 +424,9 @@ local function flicker(p, light, base, speed, phase)
 	if type(phase) ~= "number" or phase ~= phase or math.abs(phase) == math.huge then
 		phase = 0
 	end
+	base = math.clamp(base, 0, 20)
+	speed = math.clamp(speed, 0, 100)
+	phase = math.clamp(phase, -1000, 1000)
 	lights[#lights + 1] = { light = light, base = base, speed = speed, phase = phase }
 end
 

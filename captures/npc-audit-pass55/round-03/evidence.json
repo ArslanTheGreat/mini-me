@@ -1,0 +1,9 @@
+{
+  "round": 3,
+  "title": "People resume respects another player hold",
+  "fault": "Resume must not free a walker held by a different player.",
+  "fix": "Check HG_TalkHold and HG_TalkUserId against leavingId.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

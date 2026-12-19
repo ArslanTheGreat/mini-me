@@ -1,0 +1,209 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_end_reveal_promotes_queued_second_find (scripts.test.test_card_pass60_round01.T.test_end_reveal_promotes_queued_second_find)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round01.py", line 11, in test_end_reveal_promotes_queued_second_find
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[7307 chars]n\t\tif g then\n\t\t\tif type(g.id) == "string[145162 chars]d)\n' != '--!n[7307 chars]n\t\t-- Pass 60: a party swap that removed thi[147951 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_promote_before_deferred_refresh (scripts.test.test_card_pass60_round02.T.test_promote_before_deferred_refresh)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round02.py", line 11, in test_promote_before_deferred_refresh
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[7307 chars]n\t\tif g then\n\t\t\tif type(g.id) == "string[145162 chars]d)\n' != '--!n[7307 chars]n\t\t-- Pass 60: a party swap that removed thi[147951 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_second_find_queued_and_tap_guarded (scripts.test.test_card_pass60_round03.T.test_second_find_queued_and_tap_guarded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round03.py", line 11, in test_second_find_queued_and_tap_guarded
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[7307 chars]n\t\tif g then\n\t\t\tif type(g.id) == "string[145162 chars]d)\n' != '--!n[7307 chars]n\t\t-- Pass 60: a party swap that removed thi[147951 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_reveal_keeps_first_girl_open (scripts.test.test_card_pass60_round04.T.test_reveal_keeps_first_girl_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round04.py", line 11, in test_reveal_keeps_first_girl_open
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[7307 chars]n\t\tif g then\n\t\t\tif type(g.id) == "string[145162 chars]d)\n' != '--!n[7307 chars]n\t\t-- Pass 60: a party swap that removed thi[147951 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_server_duplicate_find_guard (scripts.test.test_card_pass60_round05.T.test_server_duplicate_find_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round05.py", line 18, in test_server_duplicate_find_guard
+    self.assertIn("announceCard(nextId)", end_reveal_src(read(CLIENT)))
+AssertionError: 'announceCard(nextId)' not found in 'local function endReveal()\n\tcinemaToken += 1\n\tcinema.Visible = false\n\tcinemaCard:ClearAllChildren()\n\tif cinemaConn then\n\t\tcinemaConn:Disconnect()\n\t\tcinemaConn = nil\n\tend\n\tif skipConn then\n\t\tskipConn:Disconnect()\n\t\tskipConn = nil\n\tend\n\tplayerGui:SetAttribute("HG_RevealCardOpen", false)\n\tsyncLayer()\n\trevealChip.Visible = pendingGirl ~= nil\n\tsyncRevealChip()\n\tif pendingPageRefresh then\n\t\tpendingPageRefresh = false\n\t\trefreshAllNow()\n\tend\nend\n\n'
+
+======================================================================
+FAIL: test_filter_style_helper (scripts.test.test_card_pass60_round06.T.test_filter_style_helper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round06.py", line 11, in test_filter_style_helper
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[7307 chars]n\t\tif g then\n\t\t\tif type(g.id) == "string[145162 chars]d)\n' != '--!n[7307 chars]n\t\t-- Pass 60: a party swap that removed thi[147951 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_open_page_refreshes_filter_styles (scripts.test.test_card_pass60_round07.T.test_open_page_refreshes_filter_styles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round07.py", line 11, in test_open_page_refreshes_filter_styles
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[7307 chars]n\t\tif g then\n\t\t\tif type(g.id) == "string[145162 chars]d)\n' != '--!n[7307 chars]n\t\t-- Pass 60: a party swap that removed thi[147951 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_open_page_resets_scroll (scripts.test.test_card_pass60_round08.T.test_open_page_resets_scroll)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round08.py", line 11, in test_open_page_resets_scroll
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[7307 chars]n\t\tif g then\n\t\t\tif type(g.id) == "string[145162 chars]d)\n' != '--!n[7307 chars]n\t\t-- Pass 60: a party swap that removed thi[147951 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_filtered_count_attributes (scripts.test.test_card_pass60_round09.T.test_filtered_count_attributes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round09.py", line 11, in test_filtered_count_attributes
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[7307 chars]n\t\tif g then\n\t\t\tif type(g.id) == "string[145162 chars]d)\n' != '--!n[7307 chars]n\t\t-- Pass 60: a party swap that removed thi[147951 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_rank_filter_counts_match_roster (scripts.test.test_card_pass60_round10.T.test_rank_filter_counts_match_roster)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round10.py", line 11, in test_rank_filter_counts_match_roster
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[7307 chars]n\t\tif g then\n\t\t\tif type(g.id) == "string[145162 chars]d)\n' != '--!n[7307 chars]n\t\t-- Pass 60: a party swap that removed thi[147951 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_reveal_overlay_helper (scripts.test.test_card_pass60_round11.T.test_reveal_overlay_helper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round11.py", line 11, in test_reveal_overlay_helper
+    mirror(self, COMP, MAP_COMP)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3620 chars]s\n\tlocal party = {}\n\tfor _, id in ipairs(r[42009 chars]d)\n' != '--!n[3620 chars]s\n\t-- Pass 60: a party swap that removed a g[42833 chars]d)\n'
+Diff is 46298 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_b_guard_reveal_only (scripts.test.test_card_pass60_round12.T.test_b_guard_reveal_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round12.py", line 11, in test_b_guard_reveal_only
+    mirror(self, COMP, MAP_COMP)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3620 chars]s\n\tlocal party = {}\n\tfor _, id in ipairs(r[42009 chars]d)\n' != '--!n[3620 chars]s\n\t-- Pass 60: a party swap that removed a g[42833 chars]d)\n'
+Diff is 46298 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_b_during_reveal_stays_hidden (scripts.test.test_card_pass60_round13.T.test_b_during_reveal_stays_hidden)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round13.py", line 11, in test_b_during_reveal_stays_hidden
+    mirror(self, COMP, MAP_COMP)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3620 chars]s\n\tlocal party = {}\n\tfor _, id in ipairs(r[42009 chars]d)\n' != '--!n[3620 chars]s\n\t-- Pass 60: a party swap that removed a g[42833 chars]d)\n'
+Diff is 46298 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_b_does_not_replay_reveal (scripts.test.test_card_pass60_round14.T.test_b_does_not_replay_reveal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round14.py", line 11, in test_b_does_not_replay_reveal
+    mirror(self, COMP, MAP_COMP)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3620 chars]s\n\tlocal party = {}\n\tfor _, id in ipairs(r[42009 chars]d)\n' != '--!n[3620 chars]s\n\t-- Pass 60: a party swap that removed a g[42833 chars]d)\n'
+Diff is 46298 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_talk_overlay_still_blocks_b (scripts.test.test_card_pass60_round15.T.test_talk_overlay_still_blocks_b)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round15.py", line 11, in test_talk_overlay_still_blocks_b
+    mirror(self, COMP, MAP_COMP)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3620 chars]s\n\tlocal party = {}\n\tfor _, id in ipairs(r[42009 chars]d)\n' != '--!n[3620 chars]s\n\t-- Pass 60: a party swap that removed a g[42833 chars]d)\n'
+Diff is 46298 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_companion_party_drops_missing_girls (scripts.test.test_card_pass60_round16.T.test_companion_party_drops_missing_girls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round16.py", line 11, in test_companion_party_drops_missing_girls
+    mirror(self, COMP, MAP_COMP)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[3620 chars]s\n\tlocal party = {}\n\tfor _, id in ipairs(r[42009 chars]d)\n' != '--!n[3620 chars]s\n\t-- Pass 60: a party swap that removed a g[42833 chars]d)\n'
+Diff is 46298 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_edge_requires_exact_girl (scripts.test.test_card_pass60_round17.T.test_edge_requires_exact_girl)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round17.py", line 11, in test_edge_requires_exact_girl
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[7307 chars]n\t\tif g then\n\t\t\tif type(g.id) == "string[145162 chars]d)\n' != '--!n[7307 chars]n\t\t-- Pass 60: a party swap that removed thi[147951 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_refresh_closes_missing_detail (scripts.test.test_card_pass60_round18.T.test_refresh_closes_missing_detail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round18.py", line 11, in test_refresh_closes_missing_detail
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[7307 chars]n\t\tif g then\n\t\t\tif type(g.id) == "string[145162 chars]d)\n' != '--!n[7307 chars]n\t\t-- Pass 60: a party swap that removed thi[147951 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_present_detail_redraws_after_cleanup (scripts.test.test_card_pass60_round19.T.test_present_detail_redraws_after_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round19.py", line 11, in test_present_detail_redraws_after_cleanup
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[7307 chars]n\t\tif g then\n\t\t\tif type(g.id) == "string[145162 chars]d)\n' != '--!n[7307 chars]n\t\t-- Pass 60: a party swap that removed thi[147951 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_no_nil_girl_or_wrong_companion (scripts.test.test_card_pass60_round20.T.test_no_nil_girl_or_wrong_companion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass60_round20.py", line 11, in test_no_nil_girl_or_wrong_companion
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[7307 chars]n\t\tif g then\n\t\t\tif type(g.id) == "string[145162 chars]d)\n' != '--!n[7307 chars]n\t\t-- Pass 60: a party swap that removed thi[147951 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.056s
+
+FAILED (failures=20)

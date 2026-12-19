@@ -1,0 +1,9 @@
+{
+  "round": 10,
+  "title": "TownFolk copies match and wrap remains",
+  "fault": "BETA/map TownFolk copies must match and People must wrap waypoint index.",
+  "fix": "Keep both copies identical and entry.index % #entry.waypoints + 1.",
+  "fix_commit": "e5568d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

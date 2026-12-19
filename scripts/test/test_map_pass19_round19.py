@@ -24,20 +24,19 @@ class MapPass19Round19(unittest.TestCase):
             loop = source[source.index("function People.walkLoop"):source.index("People.tracked = tracked")]
             for phrase in (
                 'if type(waypoints) ~= "table" or #waypoints < 2 then',
-                "local walkSpeed = tonumber(speed) or 5",
-                "if walkSpeed ~= walkSpeed or walkSpeed == math.huge or walkSpeed == -math.huge or walkSpeed <= 0 then",
-                "walkSpeed = 5",
+                "local okSpeedNum, speedNum = pcall(tonumber, speed)",
+                "local walkSpeed = safeWalkSpeed(speedNum)",
                 "humanoid.WalkSpeed = walkSpeed",
                 "CFrame.lookAt(waypoints[1], waypoints[2])",
                 "local flatUnit = if flat.Magnitude > 0.1 then flat / flat.Magnitude else nil",
-                "entry.humanoid:MoveTo(entry.root.Position + flatUnit * 3)",
-                "local step = Vector3.new(here.X + flatUnit.X * 4, target.Y + 2.6, here.Z + flatUnit.Z * 4)",
-                "entry.root.CFrame = CFrame.new(step, Vector3.new(target.X, target.Y, target.Z))",
+                "entry.humanoid:MoveTo(anchor + flatUnit * 3)",
+                "local step = Vector3.new(here.X + flatUnit.X * 4, target.Y, here.Z + flatUnit.Z * 4)",
+                "entry.root.CFrame = CFrame.new(target, Vector3.new(target.X + flatUnit.X, target.Y, target.Z + flatUnit.Z))",
             ):
                 self.assertIn(phrase, loop)
             self.assertNotIn("flat.Unit", loop)
             self.assertLess(loop.index('if type(waypoints) ~= "table" or #waypoints < 2 then'), loop.index("root.Anchored = false"))
-            self.assertLess(loop.index("if walkSpeed ~= walkSpeed"), loop.index("humanoid.WalkSpeed = walkSpeed"))
+            self.assertLess(loop.index("local walkSpeed = safeWalkSpeed(speedNum)"), loop.index("humanoid.WalkSpeed = walkSpeed"))
 
     def test_map_copy_matches(self) -> None:
         self.assertEqual(self.map, self.beta)

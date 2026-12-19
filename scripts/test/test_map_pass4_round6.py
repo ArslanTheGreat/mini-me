@@ -228,12 +228,15 @@ task = {
 
 local function newPlayer(name, userId)
   -- Pass 10 round 6 (7beb725a): a live player is parented to Players, so the load guard runs.
-  local p = { Name = name, UserId = userId, Parent = PlayersMock, _attrs = {} }
+  local p = { _class = "Player", Name = name, UserId = userId, Parent = PlayersMock, _attrs = {} }
+  function p:IsA(c) return c == "Player" end
   function p:SetAttribute(k, v) self._attrs[k] = v end
   function p:GetAttribute(k) return self._attrs[k] end
   return p
 end
 
+local rawTypeof = typeof
+typeof = function(v) if type(v) == "table" and v._class then return "Instance" end return rawTypeof(v) end
 local function want(ok, what)
   if not ok then error("BAD " .. what) end
 end
@@ -311,7 +314,7 @@ class MapPass4Round6(unittest.TestCase):
             "nextPullAt[player] = os.clock() + cooldown",
             "local function paidPull(player: Player, cost: number, run: () -> any)",
             "local ok, result = pcall(run)",
-            "endPaidPull(player, ok and type(result) == \"table\" and result.ok == true)",
+            "pcall(endPaidPull, player, ok and type(result) == \"table\" and result.ok == true)",
             "return paidPull(player, DeepWell.COST, function()",
             "return paidPull(player, DeepWell.BULK_COST, function()",
         ):
