@@ -1,0 +1,9 @@
+{
+  "round": 9,
+  "title": "People resume keeps one valid waypoint",
+  "fault": "Returning player must not resume in the wrong spot or double up.",
+  "fix": "Alive walkers resume their stored waypoint index with one MoveTo.",
+  "fix_commit": "f87dda42a",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

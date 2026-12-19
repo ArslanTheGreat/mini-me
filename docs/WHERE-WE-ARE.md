@@ -1,3 +1,7 @@
+## Update 2026-12-19 17:02 CST (Saturday) (BUCK) - NPC audit pass 56 closed (TEST ONLY): focused 20 OK, all NPC 1132 OK (skipped=172), count mirror 10029 before origin merge
+
+NPC audit pass 56 landed on `4f18c516f` with fix/tests `f87dda42a`; doc `docs/NPC-AUDIT-PASS56.md`, proof `captures/npc-audit-pass56/`; 20 TEST ONLY ledger rows; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
+
 ## Update 2026-12-19 16:50 CST (Saturday) (BUCK) - NPC audit pass 55 merged pass 60 origin keeping both sides: count mirror 10009, focused 20 OK, all NPC 1112 OK (skipped=172), 0 Studio Play frames
 
 Fresh origin pass 60 merged after pass 55; both sides kept. Count mirror 10009; proof ledger clean; QUEUE OK; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Pass 55 fix/tests `e5568d3d7`, close-out `c41a49f55`.

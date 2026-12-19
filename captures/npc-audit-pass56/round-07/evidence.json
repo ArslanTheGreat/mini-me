@@ -1,0 +1,9 @@
+{
+  "round": 7,
+  "title": "People heartbeat drops unloaded walkers",
+  "fault": "Heartbeat cleanup only read Parent and could keep a detached entry.",
+  "fix": "Heartbeat removes every entry where walkerAlive is false.",
+  "fix_commit": "f87dda42a",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

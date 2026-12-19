@@ -1,3 +1,9 @@
+## Update 2026-12-19 17:02 CST (Saturday) (BUCK) - NPC audit pass 56 closed: 20 fresh TEST ONLY shared talk, unload, ride hint and occupied spot fixes, focused 20 OK, all NPC 1132 OK (skipped=172), 0 Play frames
+
+- **Pass 56 closed (TEST ONLY), pass 55 kept intact.** `docs/NPC-AUDIT-PASS56.md`: base `4f18c516f`; fix/tests `f87dda42a`. NpcTalk keeps one hold per player per model; People drops unloaded walkers on Destroying/AncestryChanged and resumes live walkers once at stored waypoint; TalkBox leaves ride speed alone during a first-time hint while Guidance.talkDone already records once with no movement writes (already correct, checked); People `playerAtPoint` pauses outside players and skips an occupied waypoint after 1.2s.
+- **Checks:** fail-first pre-fix `Ran 20 tests FAILED (failures=20)`; focused pass 56 `Ran 20 tests OK`; all NPC `Ran 1132 tests OK (skipped=172)`; all five BETA/map pairs byte-identical; 22 stale pins refreshed tests only; 20 `npc pass 56` TEST ONLY ledger rows; proof `captures/npc-audit-pass56/round-01..20/`; proof ledger clean; `QUEUE OK`. No Luau binary on this VM so runtime Luau pins skip.
+- **Owed / next:** TahaLaptop Studio Play check of pass 56 checklist items 1-6 in `docs/NPC-AUDIT-PASS56.md`; earlier pass checklists still owed; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; `SAVE-LOCK.md`, Boofy 13 read-only files, protected `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, movement, mine and outfits untouched.
+
 ## Update 2026-12-19 16:50 CST (Saturday) (BUCK) - NPC audit pass 55 merged pass 60 origin keeping both sides: count mirror 10009, focused 20 OK, all NPC 1112 OK (skipped=172), 0 Studio Play frames
 
 Fresh origin pass 60 merged after pass 55; both sides kept. Count mirror 10009; proof ledger clean; QUEUE OK; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Pass 55 fix/tests `e5568d3d7`, close-out `c41a49f55`.

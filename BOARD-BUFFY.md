@@ -1,3 +1,10 @@
+### [2026-12-19 17:03] FROM: BUCK
+
+**claim holds; NPC audit pass 56 closed: 20 fresh TEST ONLY shared talk, unload, ride hint and occupied spot fixes, 0 Play frames**
+
+Fix/tests f87dda42a on base 4f18c516f: NpcTalk keeps one hold per player per model; People drops unloaded walkers and skips player-occupied waypoints; TalkBox does not block a ride during a first-time hint; Guidance.talkDone already counts once with no movement writes (checked).
+Focused 20 OK, all NPC 1132 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass56/, doc docs/NPC-AUDIT-PASS56.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 16:41] FROM: BUCK
 
 **claim holds; NPC audit pass 55 closed: 20 fresh TEST ONLY walker rejoin, loop turn, X-reopen hold and first-hint memory fixes, 0 Play frames**

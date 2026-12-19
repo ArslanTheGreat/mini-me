@@ -1,0 +1,9 @@
+{
+  "round": 19,
+  "title": "People occupied skip clears pause and stuck state",
+  "fault": "Skipping an occupied target must resume clean.",
+  "fix": "Clear pause, paused, rest, stuckFor, nudges and stuckCycles, then move to next.",
+  "fix_commit": "f87dda42a",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

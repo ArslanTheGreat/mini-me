@@ -1,0 +1,9 @@
+{
+  "round": 17,
+  "title": "People occupied target timeout skip",
+  "fault": "Walker can pause forever when a player stands on its target.",
+  "fix": "Count playerWait while target busy; after 1.2 s advance waypoint and MoveTo next.",
+  "fix_commit": "f87dda42a",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

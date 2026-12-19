@@ -1,3 +1,9 @@
+## Update 2026-12-19 17:02 CST (Saturday) (BUCK) - NPC audit pass 56 closed: focused 20 OK, all NPC 1132 OK (skipped=172), 0 Studio Play frames (TEST ONLY)
+
+- Pass 56 base `4f18c516f`; fix/tests `f87dda42a`; 20 fail-first rounds in NpcTalk, People, TalkBox/TownFolk and Guidance already-correct check. 22 stale pins refreshed tests only.
+- Focused pass 56 20 OK; all NPC 1132 OK (skipped=172); NpcTalk/People/TalkBox/TownFolk/Guidance BETA/map byte-identical; 20 TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`.
+- Owed: TahaLaptop Studio Play check of pass 56 checklist in `docs/NPC-AUDIT-PASS56.md`; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
+
 ## Update 2026-12-19 16:50 CST (Saturday) (BUCK) - NPC audit pass 55 merged pass 60 origin keeping both sides: count mirror 10009, focused 20 OK, all NPC 1112 OK (skipped=172), 0 Studio Play frames
 
 Fresh origin pass 60 merged after pass 55; both sides kept. Count mirror 10009; proof ledger clean; QUEUE OK; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Pass 55 fix/tests `e5568d3d7`, close-out `c41a49f55`.

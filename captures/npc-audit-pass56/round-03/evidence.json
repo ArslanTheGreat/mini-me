@@ -1,0 +1,9 @@
+{
+  "round": 3,
+  "title": "NpcTalk release keeps other holder",
+  "fault": "Closing one talk can clear the other player's line and hold.",
+  "fix": "releaseHold clears line and return face only when no holder remains.",
+  "fix_commit": "f87dda42a",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
