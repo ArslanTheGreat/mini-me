@@ -99,6 +99,20 @@ local PHONE_LAYOUT = {
 	barWidthMax = 0.62,
 	barHeightMin = 0.012,
 }
+-- Pickaxe feel pass 84: hit number accuracy, spread and cleanup; break bar and ore bar strength; screen-safe placement.
+local FEEL_PASS_84 = 84
+local NUMBER_SCREEN_MARGIN = 24
+local NUMBER_SPREAD = {
+	Vector3.new(0, 0, 0),
+	Vector3.new(0.55, 0.14, 0),
+	Vector3.new(-0.55, 0.14, 0),
+	Vector3.new(0, 0.38, 0.48),
+	Vector3.new(0, 0.38, -0.48),
+	Vector3.new(0.36, 0.60, 0),
+}
+local BREAK_BAR_WIDTH_GAIN = 1.12
+local ORE_BAR_WIDTH_GAIN = 1.06
+local BREAK_FLASH_ALPHA_GAIN = 0.06
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "HG_Juice"
@@ -707,6 +721,8 @@ local state = {
 	hitHeat = 0,
 	barTween = nil,
 	frameTween = nil,
+	-- Pickaxe feel pass 84: hit number spread counter so rapid numbers fan out instead of stacking on one point.
+	numberSerial = 0,
 }
 
 -- Pickaxe feel pass 83: one place to clear every touch drag field so a lost, cancelled or second-finger touch cannot stick.
@@ -759,10 +775,68 @@ end
 local clearBanner = function() end
 local stopHitSounds = function() end
 
+-- Pickaxe feel pass 84: clear every pooled hit number at once and reset the spread so no stale number stays on screen.
+local function clearNumberPool()
+	local pool = hitPool
+	if type(pool) ~= "table" or type(pool.numbers) ~= "table" then
+		state.numberSerial = 0
+		return 0
+	end
+	local cleared = 0
+	for _, slot in ipairs(pool.numbers) do
+		if type(slot) == "table" then
+			if slot.tween then
+				slot.tween:Cancel()
+				slot.tween = nil
+			end
+			if slot.labelTween then
+				slot.labelTween:Cancel()
+				slot.labelTween = nil
+			end
+			slot.token = (if type(slot.token) == "number" then slot.token else 0) + 1
+			if slot.part and slot.part.Parent then
+				slot.part.CFrame = PARK
+			end
+			if slot.label and slot.label.Parent then
+				slot.label.TextTransparency = 1
+				slot.label.TextStrokeTransparency = 1
+			end
+			if slot.billboard and slot.billboard.Parent then
+				slot.billboard.Enabled = false
+			end
+			cleared += 1
+		end
+	end
+	state.numberSerial = 0
+	return cleared
+end
+
+-- Pickaxe feel pass 84: wrap the HUD panel open hooks when present so opening a panel mid-number clears the numbers at once.
+local function watchPanelOpen()
+	if type(_G) ~= "table" then
+		return 0
+	end
+	local wrapped = 0
+	for _, name in ipairs({ "HG_openBag", "HG_openTools", "HG_openGems", "HG_openGemProfile" }) do
+		local fn = _G[name]
+		if type(fn) == "function" and fn ~= clearNumberPool then
+			local original = fn
+			_G[name] = function(...)
+				clearNumberPool()
+				return original(...)
+			end
+			wrapped += 1
+		end
+	end
+	return wrapped
+end
+
 local function clearLook()
 	-- PASS 307: the hit pool stays; its slots go back out of sight, so the pool is made once per session
 	clearBanner()
 	stopHitSounds()
+	-- Pickaxe feel pass 84: clear hit numbers and their labels before the rest of the look reset so no stale number stays on screen.
+	clearNumberPool()
 	-- Pass 50 round 03: a non-table CONFIG must not be written by the look reset.
 	if type(CONFIG) ~= "table" then
 		CONFIG = {}
@@ -835,6 +909,11 @@ local function clearLook()
 			-- Pass 9 round 13: guard a destroyed pooled number part and its label.
 			if slot.part and slot.part.Parent then
 				slot.part.CFrame = PARK
+			end
+			if slot.label and slot.label.Parent then
+				-- Pickaxe feel pass 84: a cleared number label is hidden too, not only its host.
+				slot.label.TextTransparency = 1
+				slot.label.TextStrokeTransparency = 1
 			end
 			if slot.billboard then
 				-- Pass 10 round 12: a destroyed pooled billboard must not be written on death or respawn.
@@ -1962,6 +2041,10 @@ local function impactFrameFlash()
 	impactTint.Contrast = math.clamp(impactTint.Contrast * scale, 0, 0.8)
 	impactTint.Saturation = math.clamp(impactTint.Saturation * scale, -0.6, 0.1)
 	-- Pickaxe feel pass 82: on a phone the full-screen flash and tint stay light so they do not cover the view.
+	-- Pickaxe feel pass 84: a breaking blow flashes a touch stronger than a plain hit; the phone cap below still keeps it readable.
+	if state.impactBreaking == true then
+		impactFrame.BackgroundTransparency = math.max(0.02, impactFrame.BackgroundTransparency - BREAK_FLASH_ALPHA_GAIN)
+	end
 	if onPhone then
 		impactFrame.BackgroundTransparency = math.max(impactFrame.BackgroundTransparency, 0.62)
 		impactTint.Brightness = math.min(impactTint.Brightness, 0.04)
@@ -1991,6 +2074,14 @@ local function impactFrameFlash()
 		local impactBarPop = math.clamp(finiteNumber(CONFIG.impactBarPop, 0.15), 0, 0.5)
 		barWidth = barWidth * (1 + impactBarPop)
 		barHeight = barHeight * (1 + impactBarPop)
+		-- Pickaxe feel pass 84: a break hit reads stronger and an ore hit bar runs a touch longer than a seam; the phone cap below still holds.
+		if state.impactBreaking == true then
+			barWidth = barWidth * BREAK_BAR_WIDTH_GAIN
+			barHeight = barHeight * BREAK_BAR_WIDTH_GAIN
+		end
+		if state.impactOreHit == true then
+			barWidth = barWidth * ORE_BAR_WIDTH_GAIN
+		end
 		-- Pickaxe feel pass 82: on a phone the hit bar stays capped to the middle of the screen and thick enough to read.
 		if onPhone then
 			barWidth = math.min(barWidth, 0.62)
@@ -2555,6 +2646,81 @@ local function criticalColour(): Color3
 	return Color3.fromRGB(255, 214, 120)
 end
 
+-- Pickaxe feel pass 84: replay the server progression from the pre-hit MineStr so the number matches the stat hit even when the old LastHitPoints is still replicated.
+local function hitNumberPoints(pick, hitsBefore, dealt): number
+	local p = tonumber(pick) or 1
+	if p ~= p or math.abs(p) == math.huge then
+		p = 1
+	end
+	p = math.clamp(math.floor(p), 1, 8)
+	local h = tonumber(hitsBefore)
+	if h == nil or h ~= h or math.abs(h) == math.huge or h < 0 then
+		h = nil
+	else
+		h = math.floor(h)
+	end
+	if h == nil then
+		local d = tonumber(dealt)
+		if d ~= nil and d == d and d > 0 and math.abs(d) ~= math.huge then
+			return math.clamp(math.floor(d), 1, 2)
+		end
+		return 1
+	end
+	local points = 1
+	if p >= 3 then
+		points = 2
+	end
+	local progression = 1 + math.floor((math.clamp(p, 1, 8) - 1) / 2)
+	h += progression
+	if p >= 2 and h % 3 == 0 then
+		h += 1
+		points = 2
+	end
+	if p >= 2 and h % 2 == 0 then
+		h += 1
+		points = 2
+	end
+	return points
+end
+
+-- Pickaxe feel pass 84: keep the hit number inside the viewport at 320 px width and spread rapid hits around the hit point.
+local function numberOrigin(at: Vector3, serial: number, onPhone: boolean): Vector3
+	local index = (math.max(1, math.floor(tonumber(serial) or 1)) - 1) % #NUMBER_SPREAD + 1
+	local spread = NUMBER_SPREAD[index]
+	local origin = at + spread
+	local camera = workspace.CurrentCamera
+	if typeof(camera) ~= "Instance" or not camera:IsA("Camera") then
+		return origin
+	end
+	local ok, point = pcall(function()
+		return camera:WorldToViewportPoint(origin)
+	end)
+	if not ok or typeof(point) ~= "Vector3" or point.X ~= point.X or point.Y ~= point.Y or point.Z ~= point.Z or point.Z <= 0 then
+		return origin
+	end
+	local size = camera.ViewportSize
+	local width = tonumber(size and size.X) or 0
+	local height = tonumber(size and size.Y) or 0
+	if width <= 0 or height <= 0 then
+		return origin
+	end
+	local margin = if onPhone then NUMBER_SCREEN_MARGIN else NUMBER_SCREEN_MARGIN / 2
+	local maxX = math.max(margin, width - margin)
+	local maxY = math.max(margin, height - margin)
+	local x = math.clamp(point.X, margin, maxX)
+	local y = math.clamp(point.Y, margin, maxY)
+	if x == point.X and y == point.Y then
+		return origin
+	end
+	local rayOk, ray = pcall(function()
+		return camera:ViewportPointToRay(x, y)
+	end)
+	if rayOk and ray ~= nil and typeof(ray.Origin) == "Vector3" and typeof(ray.Direction) == "Vector3" then
+		return ray.Origin + ray.Direction * point.Z
+	end
+	return origin
+end
+
 local function floatNumber(at: Vector3, points: number, critical: boolean)
 	if not Juice.on("numbers") then
 		return
@@ -2620,7 +2786,10 @@ local function floatNumber(at: Vector3, points: number, critical: boolean)
 	if typeof(slot.billboard) ~= "Instance" then
 		return
 	end
-	host.CFrame = CFrame.new(at)
+	-- Pickaxe feel pass 84: fan rapid hit numbers apart and keep them inside the screen edge.
+	state.numberSerial = (if type(state.numberSerial) == "number" and state.numberSerial == state.numberSerial then state.numberSerial else 0) + 1
+	local numberAt = numberOrigin(at, state.numberSerial, phoneNow())
+	host.CFrame = CFrame.new(numberAt)
 	slot.billboard.Enabled = true
 	label.TextSize = if critical then criticalSize else numberSize
 	-- Pickaxe feel pass 83: every hit number on a phone keeps the readable floor, not only the pooled label at creation.
@@ -4080,6 +4249,15 @@ local function onImpact(at, _tier, hitColour, breaking)
 	if typeof(hitColour) == "Color3" and hitColour.R == hitColour.R and hitColour.G == hitColour.G and hitColour.B == hitColour.B and math.abs(hitColour.R) ~= math.huge and math.abs(hitColour.G) ~= math.huge and math.abs(hitColour.B) ~= math.huge then
 		colour = hitColour
 	end
+	-- Pickaxe feel pass 84: a plain miss on air gives no hit bar, no flash and no number.
+	local hitSeam = seamNear(at)
+	if hitSeam ~= nil and typeof(hitSeam) ~= "Instance" then
+		hitSeam = nil
+	end
+	if hitSeam == nil and _tier ~= "ore" then
+		return
+	end
+	local hitsBefore = hitSeam and hitSeam:GetAttribute("MineStr")
 	flash(at, colour)
 	local oreHit = _tier == "ore"
 	-- Pickaxe feel pass 63 round 07: the ore flag is set before every cue and cleared at the end so it covers the whole break flash.
@@ -4139,6 +4317,8 @@ local function onImpact(at, _tier, hitColour, breaking)
 		if type(dealt) == "number" and dealt > 0 then
 			points = math.clamp(math.floor(dealt), 1, 2)
 		end
+		-- Pickaxe feel pass 84: the server fires Impact before it writes the new MineStr and LastHitPoints, so a stale old value must not win over the exact stat rule.
+		points = hitNumberPoints(pickNow(), hitsBefore, dealt)
 		floatNumber(at, points, points >= 2)
 	state.impactOreHit = false
 end
@@ -4561,5 +4741,10 @@ print("[Juice] feel pass 80 ready: every tier key maps by exact string wood, sto
 print("[Juice] feel pass 81 ready: swing frame reader shared by watcher, arc and hit look; fresh frames after drops or late clicks start one arc; teleport, cancel and reset clear swing timing; spawn starts clean")
 print("[Juice] feel pass 82 ready: phone layout scales hit number, slash arc, hit bar and flash; touch drag clears swing arming; touch swings use the same combo phase and swing frame as mouse; bare hand stays silent")
 print("[Juice] feel pass 83 ready: phone layout shares HG_PickCarryPhone, small desktop is not a phone, phone floors apply per hit number, second finger and lost touch clear cleanly, focus loss resets touch memory")
+print("[Juice] feel pass 84 ready: hit number matches the stat hit for every tier and swing, rapid numbers spread and clear, air misses stay silent, break and ore bars read stronger, numbers stay inside a 320 px screen, panel opens clear numbers")
+local panelHooks = watchPanelOpen()
+if panelHooks > 0 then
+	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))
+end
 
 return "PickaxeJuiceClient ready"
