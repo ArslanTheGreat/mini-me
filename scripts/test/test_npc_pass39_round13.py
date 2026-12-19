@@ -18,7 +18,7 @@ class NpcPass38Round13(unittest.TestCase):
                 self.assertIn('pcall(function() table.insert(lines, one) end)', flat, path)
                 self.assertIn('if not seenLine[one] then', flat, path)
                 self.assertIn('table.insert(lines, one)', block, path)
-                self.assertIn('if #lines >= 3 then', block, path)
+                self.assertIn('if #lines >= 12 then', block, path)
 
 
 if __name__ == "__main__":

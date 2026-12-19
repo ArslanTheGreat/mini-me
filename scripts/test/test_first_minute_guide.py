@@ -69,7 +69,7 @@ end
 Guidance.seamBroke(player, "tutorial")
 want(attributes.Q_Step == 2, "first rock advances to step 2")
 want(attributes.Q_Title == "TAKE THE CORE", "take title")
-want(attributes.Q_Line == "Tap TAKE on the floating core.", "take line")
+want(attributes.Q_Line == "Tap Take core on the floating core.", "take line")
 want(attributes.Q_Prog == "0 of 1", "take progress")
 want(attributes.Q_Reward == "+1 core", "take reward chip")
 want(attributes.Q_Where == "THE CORE", "take marker label")
@@ -79,7 +79,7 @@ want(attributes.Q_Target and attributes.Q_Target.X == 4006 and attributes.Q_Targ
 want(Guidance.coreTaken(player) == true, "take prompt advances")
 want(attributes.Q_Step == 3, "take advances to cut step")
 want(attributes.Q_Title == "CUT THE CORE", "cut title")
-want(attributes.Q_Line == "Hold CUT at the town bench.", "cut line")
+want(attributes.Q_Line == "Hold Cut core at the town bench.", "cut line")
 want(attributes.Q_Prog == "0 of 1", "cut progress")
 want(attributes.Q_Reward == "+12 Shards", "cut reward chip")
 want(attributes.Q_Where == "THE CUTTING BENCH", "cut marker label")
@@ -135,9 +135,9 @@ class GuideSourceTest(unittest.TestCase):
         self.assertLess(positions["take_core"], positions["cut_core"])
         self.assertLess(positions["cut_core"], positions["buy_pick"])
         for line in (
-            "Swing the glowing rock three times.",
-            "Tap TAKE on the floating core.",
-            "Hold CUT at the town bench.",
+            "Mine the glowing rock three times.",
+            "Tap Take core on the floating core.",
+            "Hold Cut core at the town bench.",
             "Buy the Stone Pickaxe in SHOP for 250 Shards + 20 Glimmer.",
             "Break five real seams with it.",
         ):

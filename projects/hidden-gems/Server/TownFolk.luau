@@ -145,7 +145,7 @@ local FOLK = {
 		hatColour = HAT[5],
 		height = 1.12,
 		width = 1.06,
-		lines = { "Lumen opens the Deep Well.", "Girls come out and stand beside you.", "One pull is all it takes to wake them." },
+		lines = { "Lumen opens the Deep Well.", "Girls come out and stand beside you.", "One Summon is all it takes to wake them." },
 	},
 	{
 		id = "smith",

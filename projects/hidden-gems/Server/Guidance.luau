@@ -17,7 +17,7 @@ local STEPS = {
 	{
 		key = "first_seam",
 		title = "BREAK THE GLOWING ROCK",
-		line = "Swing the glowing rock three times.",
+		line = "Mine the glowing rock three times.",
 		goal = 1,
 		reward = 250,
 		glimmer = 20,
@@ -28,7 +28,7 @@ local STEPS = {
 	{
 		key = "take_core",
 		title = "TAKE THE CORE",
-		line = "Tap TAKE on the floating core.",
+		line = "Tap Take core on the floating core.",
 		goal = 1,
 		reward = 0,
 		rewardText = "+1 core",
@@ -39,7 +39,7 @@ local STEPS = {
 	{
 		key = "cut_core",
 		title = "CUT THE CORE",
-		line = "Hold CUT at the town bench.",
+		line = "Hold Cut core at the town bench.",
 		goal = 1,
 		reward = 0,
 		rewardText = "+12 Shards",
@@ -80,7 +80,7 @@ local STEPS = {
 	{
 		key = "first_girl",
 		title = "PULL YOUR FIRST GIRL",
-		line = "Stand at the Deep Well and pull. She fights beside you.",
+		line = "Press Summon at the Deep Well. She fights beside you.",
 		goal = 1,
 		reward = 30,
 		beam = "well",
@@ -141,12 +141,13 @@ if IS_LM then
 			step.line = "Follow the violet beam through the Tide Vault and down the shaft."
 			step.where = "THE SUNKEN SHRINE"
 		elseif step.key == "first_girl" then
-			step.line = "Stand at the Deep Well in the Tide Vault and pull. She fights beside you."
+			step.line = "Stand at the Deep Well in the Tide Vault and press Summon. She fights beside you."
 		end
 	end
 end
 
 local state = {}   -- player -> one record of counts and step
+local loaded = {} -- player -> true once the save profile has answered
 local prompts = {} -- every quest giver's prompt
 local wired = {} -- prompts wired once
 local builtGivers = false
@@ -447,14 +448,39 @@ local function stash(player: Player, s, saveNow: boolean)
 	end
 end
 
+local function hasSavedGuide(profile: any): boolean
+	return type(profile) == "table" and type(profile.guide) == "table" and type(profile.guide.step) == "number"
+end
+
 local function record(player: Player)
 	local s = state[player]
 	if s then
+		if loaded[player] then
+			return s
+		end
+		-- Pass 49: Save may answer after PlayerAdded. Retry instead of keeping a blank step 1 cache.
+		local profile, _ = profileOf(player)
+		if not profile then
+			return s
+		end
+		if hasSavedGuide(profile) then
+			s = restore(player, profile.guide)
+		else
+			s = blankState(player)
+			local kind = legacyKind(profile)
+			if kind then
+				migrate(s, kind)
+				profile.guide = snapshot(s)
+			end
+		end
+		state[player] = s
+		loaded[player] = true
 		return s
 	end
 	local profile, _ = profileOf(player)
-	if profile and type(profile.guide) == "table" then
+	if hasSavedGuide(profile) then
 		s = restore(player, profile.guide)
+		loaded[player] = true
 	else
 		s = blankState(player)
 		if profile then
@@ -463,6 +489,9 @@ local function record(player: Player)
 				migrate(s, kind)
 				profile.guide = snapshot(s)
 			end
+			loaded[player] = true
+		else
+			loaded[player] = false
 		end
 	end
 	state[player] = s
@@ -1065,6 +1094,10 @@ function Guidance.talkDone(player: Player, who: any): boolean
 	if not spec or not npcMatches(who, spec) then
 		return false
 	end
+	-- Pass 49: an offered step still needs its hint after the talk; accepting is a separate press.
+	if not s.accepted then
+		return false
+	end
 	if s.npcDoneKey == step.key then
 		return false
 	end
@@ -1536,6 +1569,8 @@ local function tick()
 			local step = STEPS[s.step]
 			if step and step.key == "dark_tier" and s.accepted and s.dark < 1 then
 				s.dark = 1
+				-- Pass 49: keep the descent even when the reward has to retry or the player rejoins.
+				stash(player, s, true)
 				print("[Guide] " .. player.Name .. " reached the dark basalt tier")
 			end
 		end
@@ -1571,6 +1606,7 @@ function Guidance.start()
 	end)
 	Players.PlayerRemoving:Connect(function(player)
 		state[player] = nil
+		loaded[player] = nil
 		setPrompts()
 	end)
 	for _, player in ipairs(Players:GetPlayers()) do
