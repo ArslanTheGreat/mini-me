@@ -1,3 +1,7 @@
+## 2026-12-19 17:32 CST (Saturday) - pickaxe feel pass 101 closed (TEST ONLY)
+
+- Pass 101 fix `78b632d6d`: death clears Carry pose, detach and reset; teleport keeps stow pose and tier key; stowed tier swaps keep stow weight and new tier grip with no swing; Juice death and respawn stop pooled sounds, bump sound and tier epochs and bind held tier. Target 1 pattern reset stays an outside-lane owner decision in protected `MineLifeClient`. Pass 98 Part A stands. Fail-first 20 then 20 OK; focused pickaxe 2341 tests 195 failures 56 errors skipped 227 same total 251 baseline, 0 new; pass 95/96/97/98 80 tests 20 outside-lane PhysicalMining failures; parser skipped 3; ledger/queue clean; proof captures/pickaxe-feel-pass101/. TEST ONLY, 0 Studio Play frames, no save, no publish; owed phone and TahaLaptop check.
+
 ## 2026-12-19 CST - Card audit pass 63 closed (TEST ONLY)
 
 - Card audit pass 63 started on main `d5958bc72` with fix/tests `4b2375b14`; fresh origin/main `8dce1e2d6` merged in `0e6798763`, then origin/main `e81b33ed3` merged in `c953bb9f1`; 20 fresh fail-first TEST ONLY rounds in Roster and CardArt; focused 20 OK, card suite 1398 OK (skipped=34), final count mirror 10209 (origin 10189 + 20), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass63/, doc docs/CARD-AUDIT-PASS63.md.

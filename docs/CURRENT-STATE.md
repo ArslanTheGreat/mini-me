@@ -1,3 +1,7 @@
+## 2026-12-19 17:32 CST (Saturday) - pickaxe feel pass 101 closed (TEST ONLY)
+
+- Pass 101 fix `78b632d6d`: Carry death pose cleanup and reset, stowed teleport pose and tier keep, stowed same-tool and cross-tool tier swap keep stow weight and new grip; Juice death and respawn sound epoch stop and held tier bind. Target 1 pattern reset outside-lane owner decision in protected `MineLifeClient`; no listener added. Pass 98 Part A stands. 20 fail-first then 20 OK; focused pickaxe 2341 tests 195 failures 56 errors skipped 227 (same total 251 baseline, 0 new); pass 95/96/97/98 80 tests 20 outside-lane PhysicalMining failures; parser skipped 3; ledger/queue clean; proof captures/pickaxe-feel-pass101/. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## 2026-12-19 CST - Card audit pass 63 closed (TEST ONLY)
 
 - Card audit pass 63 on base `d5958bc72` at fix/tests `4b2375b14`, fresh origin/main `8dce1e2d6` merged in `0e6798763`, then origin/main `e81b33ed3` merged in `c953bb9f1`: all 43 roster rows checked for unique ids, name/family/rank and canonical artPath; rank counts Prism 2, Radiant 4, Lustrous 7, Polished 12, Rough 18 and family counts Ember 8, Tide 8, Verdant 8, Gale 7, Umbra 5, Radiant 7 both sum 43; mica starter met/owned on fresh save; COLOURS/CardArt.ART 43/43, TreeRoute 6/6, CardArtIds 22/22; CardArt hasPicture path guard and watchPicture/hideBrokenPicture fallback keep drawn portrait and full title; 43 missing art files and GemkinMining/GemkinPools data mismatches reported only; Roster and CardArt BETA/map byte-identical; focused 20 OK, card suite 1398 OK (skipped=34), merged focused 20 OK, count mirror 10209, 0 Studio Play frames; TEST ONLY, no Studio writes, no save, no publish.
@@ -746,3 +750,7 @@ Verified in git history at `cdf3dc51` and against `SAVE-LOCK.md`, `docs/BUCK-HAN
 ## Outdated pages to update
 - `docs/OPEN-LOOSE-ENDS.md` counts are from 2026-12-16 02:15 UTC.
 - `docs/MAP-AUDIT-R6-CLOSE.md` says rounds 7 to 20 NOT STARTED; rounds 7 to 11 are now done.
+
+## 2026-12-19 CST - pass 101 fresh origin merge
+
+- Origin/main `881f2fde3` merged keeping both sides at `2e713f295`; merged count mirror `10229`; pass 101 20 OK; focused pickaxe same baseline total 251, 0 new; ledger and queue clean.

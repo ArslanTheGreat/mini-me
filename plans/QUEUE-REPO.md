@@ -1061,3 +1061,8 @@ Closed (TEST ONLY) at `d19f96a8b`; doc `docs/PICKAXE-FEEL-PASS99.md`. Target 1 l
 ## Pickaxe feel pass 100 milestone
 
 Closed (TEST ONLY) at `d01c23a00`; doc `docs/PICKAXE-FEEL-PASS100.md` ends with Pass 100 summary. Target 1: pattern reset outside lane in protected `MineLifeClient` (no `HG_PickSwingReset` listener), reported. Target 2: Carry third-beat swap abort clean. Target 3: Carry removal and unequip watchers detach at once. Target 4: Carry tier geometry resolve and Juice head point tier sync. 20 fail-first then 20 OK; focused pickaxe 2321 tests 195 failures 56 errors skipped 227 same total 251 baseline, 0 new; pass 95/96/97/98 20 outside-lane PhysicalMining failures; proof captures/pickaxe-feel-pass100/. Next pickaxe feel pass is pass 101 if briefed.
+
+
+## Pickaxe feel pass 101
+
+Closed (TEST ONLY) at `78b632d6d`; doc `docs/PICKAXE-FEEL-PASS101.md`. Target 1: death carry cleanup and respawn start clean; pattern reset stays outside-lane owner decision in protected `MineLifeClient` (no listener added). Target 2: teleport or zone keeps stow pose and tier key. Target 3: stowed tier swap keeps stow look on new tier with no pull or swing. Target 4: respawn juice stops old sounds and binds held tier. 20 fail-first then 20 OK; focused pickaxe 2341 tests 195 failures 56 errors skipped 227 same total 251 baseline, 0 new; pass 95/96/97/98 20 outside-lane PhysicalMining failures; proof captures/pickaxe-feel-pass101/. Next pickaxe feel pass is pass 102 if briefed.
