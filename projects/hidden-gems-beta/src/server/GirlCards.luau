@@ -16,6 +16,7 @@ local Cards = {}
 local BOND_MAX = 100
 local PARTY_MAX = 3
 local STARTER = "mica"
+local MEET_RADIUS = 14
 
 local state = {} -- player -> { met, bond, party, mode, revealed }
 
@@ -46,7 +47,7 @@ local function cleanPartyList(list, met, fallback)
 	if type(list) == "table" then
 		for _, k in ipairs(orderedListIds(list)) do
 			local id = list[k]
-			if type(id) == "string" and id ~= "" and Roster.byId[id] and not seen[id] and (met == nil or met[id]) and #party < PARTY_MAX then
+			if type(id) == "string" and id ~= "" and Roster.byId[id] and not seen[id] and (met == nil or met[id] == true) and #party < PARTY_MAX then
 				seen[id] = true
 				table.insert(party, id)
 			end
@@ -88,7 +89,7 @@ local function saved(player)
 	local met, bond, mode, revealed = {}, {}, {}, {}
 	-- a new row in the table must not break an old save
 	for _, g in ipairs(Roster.all) do
-		met[g.id] = rawMet[g.id] and true or false
+		met[g.id] = rawMet[g.id] == true
 		local amount = finiteNumber(rawBond[g.id], 0)
 		if amount < 0 then amount = 0 end
 		local bar = g.bondMax or BOND_MAX
@@ -206,7 +207,7 @@ function Cards.snapshot(player)
 	local met = {}
 	local cleanBond, cleanRevealed = {}, {}
 	for _, g in ipairs(Roster.all) do
-		if s.met[g.id] then
+		if s.met[g.id] == true then
 			table.insert(met, g.id)
 		end
 		local bar = g.bondMax or BOND_MAX
@@ -253,7 +254,7 @@ function Cards.state(player)
 			rank = g.rank,
 			level = g.level,
 			line = g.line,
-			met = s.met[g.id] and true or false,
+			met = s.met[g.id] == true,
 			bond = safeBond,
 		bondMax = bar,
 			revealed = s.revealed[g.id] and true or false,
@@ -318,10 +319,12 @@ function Cards.meet(player: Player, girlId: string)
 	if not g then
 		return false
 	end
-	if not s.met[girlId] then
-		s.met[girlId] = true
-		print(string.format("[Cards] met %s at the %s", g.name, g.zoneName))
+	-- Pass 53: a duplicate meet is a no-op, so there is one unlock, one count and one save.
+	if s.met[girlId] == true then
+		return true
 	end
+	s.met[girlId] = true
+	print(string.format("[Cards] met %s at the %s", g.name, g.zoneName))
 	push(player)
 	persist(player)
 	return true
@@ -517,7 +520,8 @@ local function watchFinds()
 				if root then
 					local s = of(player)
 					for _, f in ipairs(findSpots) do
-						if not s.met[f.girl.id] and (root.Position - f.pos).Magnitude < 14 then
+						local zone = Roster.zones[f.girl.zone]
+						if zone and zone.built and s.met[f.girl.id] ~= true and (root.Position - f.pos).Magnitude < MEET_RADIUS then
 							Cards.meet(player, f.girl.id)
 						end
 					end
