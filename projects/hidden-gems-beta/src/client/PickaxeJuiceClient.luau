@@ -133,7 +133,9 @@ local gui = Instance.new("ScreenGui")
 gui.Name = "HG_Juice"
 gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = true
-gui.DisplayOrder = 8
+-- Pickaxe feel pass 86: stay under the Boofy HUD, menus, talk box and card panel, and keep sibling z-order explicit.
+gui.DisplayOrder = 4
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 gui.Parent = playerGui
 
 local impactFrame = Instance.new("Frame")
@@ -166,6 +168,62 @@ local impactBase = {
 	Saturation = impactTint.Saturation,
 }
 local impactTimes = {}
+
+-- Pickaxe feel pass 86: quiet layer checks. A disabled own ScreenGui fails quietly; a destroyed own ScreenGui is rebuilt once, never Boofy's layers.
+local function buildJuiceGui(): boolean
+	local ok = pcall(function()
+		if playerGui == nil then
+			error("no playerGui")
+		end
+		local existing = playerGui:FindFirstChild("HG_Juice")
+		if existing ~= nil and existing ~= gui and existing:IsA("ScreenGui") then
+			existing:Destroy()
+		end
+		gui = Instance.new("ScreenGui")
+		gui.Name = "HG_Juice"
+		gui.ResetOnSpawn = false
+		gui.IgnoreGuiInset = true
+		gui.DisplayOrder = 4
+		gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+		gui.Parent = playerGui
+		impactFrame = Instance.new("Frame")
+		impactFrame.Name = "HG_ImpactFrame"
+		impactFrame.Size = UDim2.fromScale(1, 1)
+		impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228)
+		impactFrame.BackgroundTransparency = 1
+		impactFrame.BorderSizePixel = 0
+		impactFrame.Visible = false
+		impactFrame.Active = false
+		impactFrame.Parent = gui
+		impactBar = Instance.new("Frame")
+		impactBar.Name = "HG_ImpactFrameBar"
+		impactBar.AnchorPoint = Vector2.new(0.5, 0.5)
+		impactBar.Position = UDim2.fromScale(0.5, 0.5)
+		impactBar.Size = UDim2.new(0.72, 0, 0.012, 0)
+		impactBar.BackgroundColor3 = Color3.fromRGB(255, 238, 196)
+		impactBar.BackgroundTransparency = 1
+		impactBar.BorderSizePixel = 0
+		impactBar.Visible = false
+		impactBar.Active = false
+		impactBar.Parent = gui
+	end)
+	return ok
+end
+
+local function guiReady(): boolean
+	local aliveOk, alive = pcall(function()
+		return gui ~= nil and gui.Parent ~= nil
+	end)
+	if not aliveOk or not alive then
+		if not buildJuiceGui() then
+			return false
+		end
+	end
+	local enabledOk, enabled = pcall(function()
+		return gui ~= nil and gui.Parent ~= nil and gui.Enabled == true
+	end)
+	return enabledOk and enabled == true
+end
 
 -- one folder for every part this file makes, so cleanup is one destroy
 local function fxFolder(): Folder
@@ -1346,6 +1404,10 @@ local function slash(at: Vector3, colour: Color3)
 	if not Juice.on("slash") then
 		return
 	end
+	-- Pickaxe feel pass 86: a disabled or hidden own GUI fails quietly; no red error and the next hit after re-enable works.
+	if not guiReady() then
+		return
+	end
 	if typeof(at) ~= "Vector3" then
 		return
 	end
@@ -2036,6 +2098,10 @@ end
 
 local function impactFrameFlash()
 	if not Juice.on("impactFrames") then
+		return
+	end
+	-- Pickaxe feel pass 86: hit bar and flash fail quietly while the own GUI is disabled or missing, and come back after re-enable.
+	if not guiReady() then
 		return
 	end
 	local clockNow = os.clock()
@@ -2817,6 +2883,10 @@ end
 
 local function floatNumber(at: Vector3, points: number, critical: boolean)
 	if not Juice.on("numbers") then
+		return
+	end
+	-- Pickaxe feel pass 86: numbers fail quietly while the own GUI is disabled or missing; they return after re-enable.
+	if not guiReady() then
 		return
 	end
 	-- Pass 39 round 19: a non-Vector3 number origin must not reach CFrame.new.
@@ -4847,6 +4917,7 @@ print("[Juice] feel pass 82 ready: phone layout scales hit number, slash arc, hi
 print("[Juice] feel pass 83 ready: phone layout shares HG_PickCarryPhone, small desktop is not a phone, phone floors apply per hit number, second finger and lost touch clear cleanly, focus loss resets touch memory")
 print("[Juice] feel pass 84 ready: hit number matches the stat hit for every tier and swing, rapid numbers spread and clear, air misses stay silent, break and ore bars read stronger, numbers stay inside a 320 px screen, panel opens clear numbers")
 print("[Juice] feel pass 85 ready: panel hooks keep one wrapper, run original first, pass args and returns, rethrow errors, restore when idle; numbers keep newer same-frame hits and stay clear of bar and hotbar; ore hit shows 1")
+print("[Juice] feel pass 86 ready: HG_Juice stays below HUD and menus with sibling z-order, survives respawn, fails quietly when disabled and returns after re-enable, and rebuilds only its own layer when missing")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))
