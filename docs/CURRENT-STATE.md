@@ -1,3 +1,10 @@
+## Update 2026-12-18 23:27 CST (Friday) (BUCK) - pickaxe feel pass 82 closed (TEST ONLY)
+
+- **Pass 82 closed:** fix commit `1e4e0da9c`; phone touch pass: Carry and Juice `phoneNow()` small touch viewport detection, Carry compact shoulder rest with `HG_PickCarryPhone`, Juice phone hit number floor, slash arc radius/thickness floor, flash transparency/tint/scale caps, hit bar width/height caps, touch drag handlers clear swing arming and frame memory, `swingSlash` and watcher return on drag, touch end, clearLook, release and spawn clear drag memory. `PickaxeJuice.luau` untouched; pass 81 and earlier values kept.
+- **Outside-lane faults documented:** `MineLifeClient.luau` touch release path, panel opened between touch begin and release, hidden first tap after panel close and HUD panel input live in read-only files; not edited.
+- **Checks:** 20 new tests OK (`Ran 20 tests in 0.053s OK`, failed first 18 failures and 2 errors); focused pickaxe `Ran 1961 tests in 3.519s OK (skipped=227)`; movement with base `Ran 65 tests in 0.703s OK`; count mirror 9089; proof under `captures/pickaxe-feel-pass82/`; doc `docs/PICKAXE-FEEL-PASS82.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
+- **Owed:** phone and Studio Play look on TahaLaptop and the owner's phone; content flags (shared CC0 tier silhouette, flat Slate contrast, thin edge) stay open owner calls. Earlier sections below stay as written.
+
 ## Update 2026-12-18 23:14 CST (Friday) (BUCK) - pickaxe feel pass 81 closed (TEST ONLY)
 
 - **Pass 81 closed:** fix commit `310aba9d5`; timing feel between click, swing and hit: Carry teleport and swing cancel clear cancel fields and send `HG_PickSwingReset`, idle stage reports one, attach starts stage one, reset sends `HG_PickSwingReset`; Juice shares `swingFrameNow`, keeps `impactFrame` and `slashFrame`, fallback slash sets `swingSlashDone`, watcher arcs once only on active combo with prior frame, ignores idle frames, long gap with early frame counts fresh, reset watcher, idle phase, spawn and release clear timing memory. `PickaxeJuice.luau` untouched; pass 80 and earlier values kept.

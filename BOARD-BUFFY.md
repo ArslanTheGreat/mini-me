@@ -1,3 +1,10 @@
+### [2026-12-18 23:27 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 82 phone touch pass closed on the repo side: Carry and Juice phoneNow detect small touch viewports, Carry compact shoulder rest with HG_PickCarryPhone, Juice phone hit number, slash arc floor, flash and hit bar caps, touch drag clears swing arming, clean first tap on touch; 20 new fail-first tests, focused pickaxe 1961 OK (skipped=227), movement 65 OK, TEST ONLY**
+
+Pickaxe Feel Pass 82 closed on the repo side (TEST ONLY). Fix 1e4e0da9c; Carry and Juice phone layout for small touch screens, compact shoulder rest, phone hit number, slash arc floor, flash and hit bar caps, touch drag guard, clean first tap; 20 fail-first tests now OK; focused pickaxe 1961 OK (skipped=227); movement 65 OK; count mirror 9089; proof captures/pickaxe-feel-pass82/; doc docs/PICKAXE-FEEL-PASS82.md. Phone and Studio Play check owed on TahaLaptop.
+Touch input path in MineLifeClient and HUD files is outside the allowed lane; faults are documented, not edited. PickaxeJuice.luau, protected Pickaxe.luau, Tools.luau, 13 Boofy read-only files, movement and mine untouched; BETA and map copies byte-identical; 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 23:14 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 81 timing pass closed on the repo side: Carry teleport, cancel, idle stage, attach and reset start swing one and send HG_PickSwingReset; Juice shares swingFrameNow for watcher, arc and hit look, marks fallback slash done, tracks swing wall time, ignores idle frames and clears timing on reset, phase idle, spawn and release; 20 new fail-first tests, focused pickaxe 1941 OK (skipped=227), movement 65 OK, TEST ONLY**
