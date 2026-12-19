@@ -53,3 +53,10 @@ Fix commit `78b632d6d`. TEST ONLY, 0 Studio Play frames, no Studio writes, no sa
 3. Tier swap while stowed: stowed look uses new tier, no pull forward or swing.
 4. Respawn juice: no old sound, arc or delayed callback fires; next swing uses held tier.
 5. Ready prints: `[Carry] feel pass 101 ready:` and `[Juice] feel pass 101 ready:`; no red errors. R6 only, C0 only, no Right Shoulder.Transform, no R15.
+
+
+## Fresh origin merge
+
+- Origin/main `881f2fde3` (map audit pass 58 and card audit pass 63) merged into pass 101 keeping both sides at `2e713f295`; final merged test count `10229`.
+- Merged tree: pass 101 rounds `Ran 20 tests in 0.060s OK`; focused pickaxe `Ran 2341 tests in 3.064s FAILED (failures=195, errors=56, skipped=227)` (same baseline total 251, 0 new); proof ledger `TEST ONLY: 6662 rows`; `QUEUE OK`; merged count mirror 10229.
+- Merge kept both sides of docs, README, handoff, board, queue and progress feed; duplicate exact progress check entries were collapsed so maintain could mirror the merged count.

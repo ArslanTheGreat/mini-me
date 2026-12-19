@@ -23,3 +23,8 @@ Focus: target 1 death mid-swing then respawn, target 2 teleport or zone change w
 - Focused pickaxe: `Ran 2341 tests in 3.060s FAILED (failures=195, errors=56, skipped=227)`; same total 251 baseline failures and errors, 0 new failure names.
 - Pass 95/96/97/98 set: `Ran 80 tests in 0.329s FAILED (failures=20)`; all 20 are pass 95 outside-lane PhysicalMining parity failures.
 - Parser test: `Ran 3 tests in 0.001s OK (skipped=3)` (no Luau parser binary).
+
+
+## Fresh origin merge
+- Origin/main `881f2fde3` (map audit pass 58 and card audit pass 63) merged keeping both sides at `2e713f295`; final merged count mirror `10229`.
+- Merged tree pass 101 `Ran 20 tests in 0.060s OK`; focused pickaxe `Ran 2341 tests in 3.064s FAILED (failures=195, errors=56, skipped=227)`; proof ledger `TEST ONLY: 6662 rows`; `QUEUE OK`.
