@@ -1,3 +1,10 @@
+### [2026-12-19 00:58 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 51 second origin merge: origin/main 60c9852de kept both sides, final count mirror 9589, focused 20 OK and all NPC 1032 OK (TEST ONLY)**
+
+Merge commit 50815f6dd; pass 51 fixes 2bb3d3832, proofs ab177fa4a, first merge 848c80090, ledger rows and headings intact; after merge focused 20 OK, all NPC 1032 OK (skipped=172), old pins 30 OK (skipped=28), proof ledger clean, QUEUE OK, heading tests 13 OK.
+Final count mirror 9589 (9569 origin plus 20 pass 51); TEST ONLY, 0 Studio Play frames, no save, no publish; TahaLaptop Studio Play checklist owed.
+
 ### [2026-12-19 00:57 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 51 final merge: origin/main 8d3214049 kept both sides, final count mirror 9569, focused 20 OK and all NPC 1032 OK (TEST ONLY)**

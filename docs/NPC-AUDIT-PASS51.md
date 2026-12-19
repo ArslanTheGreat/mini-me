@@ -3,7 +3,7 @@
 **Status: CLOSED on the repo side - TEST ONLY, 0 Studio Play frames.** No save, no publish. No Studio writes.
 `SAVE-LOCK.md` read only, never edited. Pass 51 keeps R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15, no Boofy read-only file edit, protected `Pickaxe.luau` and `Tools.luau` untouched, movement and mine untouched. Pass 50 and earlier guards and play-fault fixes stay intact. Outfits were not changed.
 
-Pass 50 closed on main at `3d8dc0a80`. This pass started on `3d8dc0a80`. Fix and test commit `2bb3d3832`. Origin/main `8d3214049` (map audit pass 51, card audit pass 52/53, pickaxe feel pass 88-90) was merged keeping both sides in `848c80090`; final count mirror `9569` on the merged tree (9549 from origin plus 20 pass 51 tests).
+Pass 50 closed on main at `3d8dc0a80`. This pass started on `3d8dc0a80`. Fix and test commit `2bb3d3832`. Origin/main `8d3214049` (map audit pass 51, card audit pass 52/53, pickaxe feel pass 88-90) was merged keeping both sides in `848c80090`; final count mirror `9569` on the merged tree (9549 from origin plus 20 pass 51 tests). Second merge: origin/main `60c9852de` (map audit pass 52) kept both sides in `50815f6dd`; final count mirror `9589` on the merged tree (9569 from origin plus 20 pass 51 tests).
 
 ## Focus
 
