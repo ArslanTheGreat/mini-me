@@ -1,0 +1,14 @@
+{
+  "pass": 54,
+  "round": 2,
+  "map_file": "projects/hidden-gems-beta/src/server/Hoverboard.luau and projects/hidden-gems/Server/Hoverboard.luau (byte-identical pair)",
+  "area": "equip health and root",
+  "fault": "Hoverboard.equip did not check the root BasePart class or finite positive Health before mounting.",
+  "fix": "Require hr:IsA(\"BasePart\") and a finite Health above 0 before the board is built.",
+  "test": "scripts/test/test_map_pass54_round02.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "623be67c2",
+  "studio_play_frames": 0,
+  "test_only": true
+}

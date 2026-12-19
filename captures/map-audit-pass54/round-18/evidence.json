@@ -1,0 +1,14 @@
+{
+  "pass": 54,
+  "round": 18,
+  "map_file": "projects/hidden-gems/Client/RideClient.luau (map-only)",
+  "area": "hoverboard pick",
+  "fault": "RideClient pick never chose an owned hoverboard, so the RIDE button opened Gear instead of mounting it.",
+  "fix": "Pick owned.hoverboard first so the RIDE button mounts the hoverboard.",
+  "test": "scripts/test/test_map_pass54_round18.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "623be67c2",
+  "studio_play_frames": 0,
+  "test_only": true
+}

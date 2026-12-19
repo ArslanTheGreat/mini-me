@@ -1,0 +1,14 @@
+{
+  "pass": 54,
+  "round": 7,
+  "map_file": "projects/hidden-gems/Server/Ride.luau (map-only)",
+  "area": "mount health",
+  "fault": "Ride.mount accepted NaN Health as alive because hum.Health <= 0 is false for NaN.",
+  "fix": "Read health and reject a non-number, NaN or non-positive value before mounting.",
+  "test": "scripts/test/test_map_pass54_round07.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "623be67c2",
+  "studio_play_frames": 0,
+  "test_only": true
+}

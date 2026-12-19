@@ -1,0 +1,14 @@
+{
+  "pass": 54,
+  "round": 1,
+  "map_file": "projects/hidden-gems-beta/src/server/Hoverboard.luau and projects/hidden-gems/Server/Hoverboard.luau (byte-identical pair)",
+  "area": "speed guard",
+  "fault": "Hoverboard read Config.boardSpeed without a finite positive guard, so a NaN or non-positive value became the rider WalkSpeed.",
+  "fix": "Add finitePositive(value, fallback) and compute BOARD_SPEED = finitePositive(Config.boardSpeed, 34).",
+  "test": "scripts/test/test_map_pass54_round01.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "623be67c2",
+  "studio_play_frames": 0,
+  "test_only": true
+}

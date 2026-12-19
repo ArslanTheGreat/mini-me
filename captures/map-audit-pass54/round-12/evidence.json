@@ -1,0 +1,14 @@
+{
+  "pass": 54,
+  "round": 12,
+  "map_file": "projects/hidden-gems/Server/Ride.luau (map-only)",
+  "area": "toggle ownership order",
+  "fault": "Ride.toggle dropped the current ride before checking ownership, so an unowned id left the rider dismounted.",
+  "fix": "Check profile inventory ownership before Ride.drop(player) and Ride.mount(player, id).",
+  "test": "scripts/test/test_map_pass54_round12.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "623be67c2",
+  "studio_play_frames": 0,
+  "test_only": true
+}
