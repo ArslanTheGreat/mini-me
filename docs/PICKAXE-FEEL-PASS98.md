@@ -115,3 +115,33 @@ Commits that introduced the 17 new mismatches:
 ## Part B - tier swap sound and hit beat in lane
 
 Pass 98 fixes only `PickaxeCarry.luau` and `PickaxeJuiceClient.luau` and their map copies. Carry tracks the held tier key, writes `HG_PickCarryTier` and `HG_PickSwingReset` once on a same-tool tier change, and clears old carry swing lean/lift/drop. Juice tracks `state.tierKey`, applies a live tier change once (`applyTierNow`), clears old arcs and resets `lastArcWall`/`nextSlash`/`swingSlashDone`, bumps `tierEpoch`, watches the tool `Tier` attribute, syncs on the swap frame in `swingSlash` and `onImpact`, ignores an old-tier server hit colour when an exact tier is in hand, and locks hit/layer/tail/break sound callbacks to the captured tier key and epoch with a tier pitch. Full checks, fail-first rounds and close-out are added below.
+
+
+## Close-out (2026-12-19 16:50 CST (Saturday))
+
+Fix commit `ccf43efdb`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### Lane changes
+- `PickaxeCarry.luau` and `PickaxeJuiceClient.luau` plus byte-identical map copies: carry tier-change reset and key report; Juice live tier tracking, tier watcher, swap-frame sync, old-tier sound/arc cancellation, equipped-tier glow/tier pitch lock, tier epoch guards on delayed layer, tail and break sound.
+- Refresh carry hash pins in pass 85 to 91 to `9173b53b32f6cf67`.
+
+### Checks
+- Fail-first on pre-fix lane source: `Ran 20 tests in 0.069s FAILED (failures=20)`.
+- After fix: `Ran 20 tests in 0.038s OK`.
+- Pass 95/96/97 set: `Ran 60 tests in 0.160s FAILED (failures=20)`; all 20 are pass95 parity failures on outside-lane PhysicalMining, not lane behavior.
+- Focused pickaxe: `Ran 2281 tests in 2.322s FAILED (failures=196, errors=55, skipped=227)`; same 196/55 baseline as pass 97, 0 new failures.
+- Movement set: `Ran 65 tests in 0.255s FAILED (failures=1, skipped=11)` from origin PickaxeSwing RENDER_PRIORITY +16 vs pass75 base +10 pin (outside lane).
+- Count mirror 9989; proof ledger and queue checks clean. 20 `pickaxe feel pass 98` TEST ONLY ledger rows.
+
+### Proof (`captures/pickaxe-feel-pass98/`)
+20 source SVG mockups with `frame.svg` and `note.md` each, `NOTES.md`, `LOOK-CHECK.md`, `logs/`. Part A report is the Part A section above. Source mockups, not live Studio Play. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### Studio Play check for pass 98 (owed on TahaLaptop and the owner's phone)
+1. Swap up while held: first swing on the swap frame uses new tier glow, hit beat, break sound and arc; no old arc carries over.
+2. Swap down while held: first swing uses lower tier arc and sound; no high-tier arc or delayed sound remains.
+3. Start swing exactly on the swap frame: new tier owns arc, hit beat and break sound.
+4. Two quick swings across a swap: each gets its own arc and sound in the tier held for that swing.
+5. Output shows `[Carry] feel pass 98 ready:` and `[Juice] feel pass 98 ready:`; no red errors. R6 only, C0 only, no Right Shoulder.Transform, no R15.
+
+### Owner and Boofy action from Part A
+Decide whether to sync the 37 map copies and refresh old pins broken by origin 3cf6e494d; pass 98 only reports them.

@@ -1,3 +1,9 @@
+### [2026-12-19 16:50 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 98 closed: tier swap while held, swing on swap frame and two quick swings across swap use the equipped tier for hit beat, break sound and arc; Part A reports 37 origin mismatches and constant changes only**
+
+Pass 98 fix ccf43efdb: tier swap sound, hit beat and arc use equipped tier; 37 origin BETA/map mismatches and changed constants reported only in docs/PICKAXE-FEEL-PASS98.md; 20 fail-first then 20 OK; focused pickaxe same 196 failures 55 errors as baseline, 0 new; count mirror 9989; ledger/queue clean; TEST ONLY 0 Studio Play frames.
+
 ### [2026-12-19 16:36 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 97 closed: join, respawn, phone tool tap while riding or prompt open, backpack pickup, death drop respawn and double tap settle carry clean and never start a swing**

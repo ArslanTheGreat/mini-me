@@ -1,3 +1,11 @@
+## Update 2026-12-19 16:50 CST (Saturday) (BUCK) - pickaxe feel pass 98 closed (TEST ONLY)
+
+- **Pass 98 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS98.md`: fix commit `ccf43efdb`; byte-identical BETA/map `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`. Protected pickaxe, HUD, tool owner, ride, Save, movement, mine and `SAVE-LOCK.md` files untouched.
+- **Part A report (reported only):** 37 current BETA/map mismatches: 20 pre-existing before `1c84d455c`, 17 introduced in origin `3cf6e494d` range (`cd93ddcee`, `8f0f137a2`, `439ef1ae3`); constant table includes PickaxeSwing `RENDER_PRIORITY` +10 -> +16, PickaxeLadder/PickaxeTiers `glimmer` -> `exp`, Config rebalance values, PhysicalMining payload and Save EXP migration. No origin file edited.
+- **Part B fixes:** Carry `noteTierChange` resets once and reports new tier key on held tier change; Juice watches Tier text, `applyTierNow`/`syncTierNow` clears old arcs and sounds on swap, `tierEpoch` guards delayed layer/tail/break sounds, hit beat and arc prefer equipped tier glow, tier pitch locks sound to tier in hand.
+- **Checks:** fail-first `Ran 20 tests in 0.069s FAILED (failures=20)`; after fix `Ran 20 tests in 0.038s OK`; pass 95/96/97 60 tests 20 failures all pass95 parity on outside-lane PhysicalMining; focused pickaxe 2281 tests 196 failures 55 errors skipped 227 (same baseline as pass 97, 0 new failures); movement set 65 tests 1 failure skipped 11 (origin PickaxeSwing +16 pin); count mirror 9989; ledger and queue checks clean; 20 TEST ONLY ledger rows; proof `captures/pickaxe-feel-pass98/`.
+- **Owed / flags:** phone and Studio Play check of pass 98 tier swap items 1-5; owner and Boofy decide whether to sync 37 map copies and refresh old pins from Part A; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## Update 2026-12-19 16:36 CST (Saturday) (BUCK) - pickaxe feel pass 97 closed (TEST ONLY)
 
 - **Pass 97 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS97.md`: fix commit `d15e8dc5d`; byte-identical BETA/map `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`. Protected pickaxe, HUD, shop, tool owner, ride, map, movement, mine and `SAVE-LOCK.md` files untouched.

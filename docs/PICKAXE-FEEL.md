@@ -2726,3 +2726,8 @@ Pass 96 covers held pickaxe and glow across respawn, rejoin, zone teleport (stre
 ## Pass 97 equip entry (19 Dec 2026)
 
 Pass 97 covers auto-equip on join and fresh respawn, phone tool button while riding or card/talk prompt open, backpack pickup after drop, death drop respawn, and fast double tap equip. Carry resets swing once on every fresh attach, same-tool double attach refreshes suspension, and Juice clears timing and arc clock on every fresh bind so carry settles in the same place and no swing starts by itself. Full pass doc: `docs/PICKAXE-FEEL-PASS97.md`. Fix commit `d15e8dc5d`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
+## Pass 98 tier swap sound and hit beat (19 Dec 2026)
+
+Pass 98 covers higher and lower tier swaps while held, a swing on the swap frame and two quick swings across a swap. Hit beat, break sound and arc use the tier actually equipped; old-tier arcs and delayed old-tier sounds are cancelled. Part A of `docs/PICKAXE-FEEL-PASS98.md` reports all 37 BETA/map mismatches, origin commits and changed constants before/after for origin 3cf6e494d (reported only, not fixed). Fix commit `ccf43efdb`. TEST ONLY, 0 Studio Play frames, no save, no publish.

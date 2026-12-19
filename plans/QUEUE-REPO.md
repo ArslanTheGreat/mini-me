@@ -956,3 +956,8 @@ Closed (TEST ONLY) at `24a293146`; doc `docs/PICKAXE-FEEL-PASS96.md`; world-stat
 ## Pickaxe feel pass 97
 
 Closed (TEST ONLY) at `d15e8dc5d`; doc `docs/PICKAXE-FEEL-PASS97.md`; equip entry paths covered (join, respawn, phone tool tap while riding or prompt open, backpack pickup, death drop respawn, double tap); fresh attach resets swing once, same-tool double attach refreshes suspension, Juice bind clears arc clock; 20 fail-first then 20 OK; focused pickaxe 2261 tests 196 failures 55 errors skipped 227 from origin pin/parity faults outside lane; movement set 65 tests 1 failure skipped 11 from origin PickaxeSwing pin; count mirror 9969 after merging origin pass 59 keeping both sides; proof ledger clean; QUEUE OK. Outside-lane findings reported. Next pickaxe feel pass is pass 98 if briefed.
+
+
+## Pickaxe feel pass 98
+
+Closed (TEST ONLY) at `ccf43efdb`; doc `docs/PICKAXE-FEEL-PASS98.md` with Part A origin 3cf6e494d parity report (37 BETA/map mismatches, 17 origin-introduced commits, changed constants before/after, reported only) and Part B tier swap sound/hit beat/arc fixes in lane. 20 fail-first then 20 OK; pass 95/96/97 20 failures all outside-lane PhysicalMining parity; focused pickaxe 2281 tests 196 failures 55 errors skipped 227 same baseline, 0 new; movement 65 tests 1 failure skipped 11 origin +16 pin; count mirror 9989; ledger/queue clean; proof captures/pickaxe-feel-pass98/. Next pickaxe feel pass is pass 99 if briefed.
