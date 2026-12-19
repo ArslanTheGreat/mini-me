@@ -823,7 +823,7 @@ Pass 86 checks the screen layers and their lifetime. Full pass doc: `docs/PICKAX
 - Own ScreenGui survives respawn (ResetOnSpawn false); a destroyed own GUI is rebuilt once with hit bar and flash; only HG_Juice is touched.
 - Disabled or missing own GUI fails quietly with no red error and no writes; effects return after re-enable.
 - Number hosts stay two, slash slots stay fixed, and a rebuild destroys old pool parts; no pile over a long session or rejoin.
-- 20 new fail-first tests (failed first 11 failures and 9 errors; after fix 20 OK); focused pickaxe 2041 OK (skipped=227); movement 65 OK; count mirror 9309. Proof `captures/pickaxe-feel-pass86/`.
+- 20 new fail-first tests (failed first 11 failures and 9 errors; after fix 20 OK); focused pickaxe 2041 OK (skipped=227); movement 65 OK; count mirror 9349. Proof `captures/pickaxe-feel-pass86/`.
 
 ## Pass 85 panel wrapper safety, number cleanup, spread zones and stat-rule match (19 Dec 2026)
 
