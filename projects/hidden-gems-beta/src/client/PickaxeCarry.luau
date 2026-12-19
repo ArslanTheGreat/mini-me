@@ -72,6 +72,16 @@ PickaxeCarry.REST_HIT_ROLL_DEG = 0
 PickaxeCarry.REST_HEAD_UP = Vector3.new(0.10, 0.96, 0.25).Unit
 PickaxeCarry.REST_WORLD_UP_MIN = 0.45
 PickaxeCarry.FEEL_PASS_74 = 74
+-- Pickaxe feel pass 75: blend idle, walk, run, jump, land and windup so the carry never flips head-down,
+-- keep the state head terms tightly capped and the head clear of cheek, shoulder and torso in every blend pose.
+PickaxeCarry.FEEL_PASS_75 = 75
+PickaxeCarry.REST_HEAD_MIN_UP = 0.86
+PickaxeCarry.BLEND_HEAD_PERTURB = 0.05
+PickaxeCarry.STATE_BLEND_SECONDS = 0.12
+PickaxeCarry.SWING_BLEND_SECONDS = 0.20
+PickaxeCarry.HEAD_CLEAR_SIDE = 1.02
+PickaxeCarry.HEAD_CLEAR_UP = 1.15
+PickaxeCarry.CARRY_C1_X = 1.265
 PickaxeCarry.CARRY_BODY_SIDE_MIN = -0.06
 PickaxeCarry.CARRY_GAIT_SIDE_CAP = 0.10
 PickaxeCarry.CARRY_CAMERA_BACK_MAX = 0.08
@@ -2373,6 +2383,39 @@ local function feelPose(st, clock, weight)
 	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut, drop = swingDrop, shift = shift, turnLead = turnLead, flip = strafeFlip, landBoost = landBoost, backStart = backStart, lean = swingLean, swingLift = swingLift, settle = runSettle, walkPush = walkPush, turnExit = turnExit, strafeSettle = strafeSettle, backSettle = backSettle, runPush = runPush, strafePush = strafePush, turnStart = turnStart, walkStop = walkStop, runStop = runStop }
 end
 
+-- Pickaxe feel pass 75: smoothly blend the state feel offsets into each other every frame so idle, walk,
+-- run, jump, land and windup never snap the pickaxe between head-up and head-down poses.
+local function blendPoseState(st, feel, step)
+	if type(feel) ~= "table" then
+		return feel
+	end
+	local stepClamped = if isFiniteNumber(step) and step > 0 then math.min(step, 0.1) else (1 / 60)
+	local stateBlend = math.clamp(tonumber(PickaxeCarry.STATE_BLEND_SECONDS) or 0.12, 0.04, 0.4)
+	if not isFiniteNumber(stateBlend) then
+		stateBlend = 0.12
+	end
+	local blended = {}
+	for key, value in pairs(feel) do
+		blended[key] = value
+	end
+	local function smoothOffset(storeKey, value)
+		if not isFiniteNumber(value) then
+			return value
+		end
+		st[storeKey] = smoothValue(st[storeKey], value, stepClamped, stateBlend)
+		return st[storeKey]
+	end
+	blended.lift = smoothOffset("poseLift", feel.lift)
+	blended.back = smoothOffset("poseBack", feel.back)
+	blended.side = smoothOffset("poseSide", feel.side)
+	blended.dip = smoothOffset("poseDip", feel.dip)
+	blended.pull = smoothOffset("posePull", feel.pull)
+	blended.headLift = smoothOffset("poseHeadLift", feel.headLift)
+	blended.headBack = smoothOffset("poseHeadBack", feel.headBack)
+	blended.bend = smoothOffset("poseBend", feel.bend)
+	return blended
+end
+
 local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 	local okHead, rawHead = finiteVector3(PickaxeCarry.CARRY_HEAD_DIR)
 	local headAxis = if okHead and rawHead then rawHead else Vector3.new(0.25, 0.86, 0.44).Unit
@@ -2507,6 +2550,54 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 		passHead = Vector3.new(0.10, 0.96, 0.25).Unit
 	end
 	local passHeadWorld = passHead.Unit
+	-- Pickaxe feel pass 75: blend the state head terms into the head-up axis with a tight cap so walk, run,
+	-- jump and land never flip the head down; keep the axis above REST_HEAD_MIN_UP in torso space.
+	local headMinUp = math.clamp(tonumber(PickaxeCarry.REST_HEAD_MIN_UP) or 0.86, 0.7, 0.98)
+	if not isFiniteNumber(headMinUp) then
+		headMinUp = 0.86
+	end
+	local headPerturb = math.clamp(tonumber(PickaxeCarry.BLEND_HEAD_PERTURB) or 0.05, 0, 0.08)
+	if not isFiniteNumber(headPerturb) then
+		headPerturb = 0.05
+	end
+	local stateLift = if feel and isFiniteNumber(feel.headLift) then math.clamp(feel.headLift, -0.12, 0.12) else 0
+	local stateBack = if feel and isFiniteNumber(feel.headBack) then math.clamp(feel.headBack, -0.12, 0.12) else 0
+	local stateBend = if feel and isFiniteNumber(feel.bend) then math.clamp(feel.bend, -0.12, 0.12) else 0
+	local headLocal = torsoRot:Inverse():VectorToWorldSpace(passHeadWorld + Vector3.new(stateBend, stateLift, stateBack) * headPerturb)
+	if headLocal.Magnitude < 0.05 then
+		headLocal = PickaxeCarry.REST_HEAD_UP
+	else
+		headLocal = headLocal.Unit
+	end
+	if headLocal.Y < headMinUp then
+		headLocal = Vector3.new(headLocal.X, headMinUp, headLocal.Z).Unit
+	end
+	-- Pickaxe feel pass 75: keep the pickaxe head clear of the cheek, shoulder and torso in every blend pose.
+	local clearHeadSide = math.clamp(tonumber(PickaxeCarry.HEAD_CLEAR_SIDE) or 1.02, 0.9, 1.4)
+	if not isFiniteNumber(clearHeadSide) then
+		clearHeadSide = 1.02
+	end
+	local clearHeadUp = math.clamp(tonumber(PickaxeCarry.HEAD_CLEAR_UP) or 1.15, 0.8, 1.6)
+	if not isFiniteNumber(clearHeadUp) then
+		clearHeadUp = 1.15
+	end
+	local gripLocal = grip - torsoPos
+	local c1X = tonumber(PickaxeCarry.CARRY_C1_X) or 1.265
+	if not isFiniteNumber(c1X) or c1X < 0.5 then
+		c1X = 1.265
+	end
+	local headEndLocal = gripLocal + headLocal * c1X
+	if headEndLocal.X < clearHeadSide then
+		headLocal = Vector3.new(headLocal.X + (clearHeadSide - headEndLocal.X) / c1X, headLocal.Y, headLocal.Z).Unit
+		headEndLocal = gripLocal + headLocal * c1X
+	end
+	if headEndLocal.Y < clearHeadUp then
+		headLocal = Vector3.new(headLocal.X, headLocal.Y + (clearHeadUp - headEndLocal.Y) / c1X, headLocal.Z).Unit
+	end
+	if headLocal.Y < headMinUp or headLocal.Magnitude < 0.05 then
+		headLocal = PickaxeCarry.REST_HEAD_UP
+	end
+	passHeadWorld = torsoRot:VectorToWorldSpace(headLocal).Unit
 	local passGripWorld = torsoPos + torsoRot:VectorToWorldSpace(grip - torsoPos)
 	local passBack = torsoRot:VectorToWorldSpace(Vector3.new(0, 0, 1))
 	local passButt = -passHeadWorld
@@ -2601,6 +2692,9 @@ local function carryShoulderC0(st, feel): CFrame?
 		clearLift = 0.03
 	end
 	grip = grip + Vector3.new(0, clearLift, 0)
+	-- Pickaxe feel pass 75: the shoulder grip target turns with the torso like carryBasis does, so the arm and handle agree at every facing.
+	local torsoRot = if finiteCFrame(st.torso.CFrame) then st.torso.CFrame.Rotation else CFrame.identity
+	grip = torsoPos + torsoRot:VectorToWorldSpace(grip - torsoPos)
 	local shoulderPos = torsoPos + pivot
 	local d = grip - shoulderPos
 	if d.Magnitude < 0.05 then
@@ -2919,7 +3013,15 @@ function PickaxeCarry.step(dt)
 	else
 		st.weight = math.max(0, st.weight - rate)
 	end
-	if target == 0 then
+	if swingingNow then
+		-- Pickaxe feel pass 75: blend the carry handle into the windup over SWING_BLEND_SECONDS instead of snapping to the hand rest pose.
+		local swingBlend = math.clamp(tonumber(PickaxeCarry.SWING_BLEND_SECONDS) or 0.20, 0.08, 0.4)
+		if not isFiniteNumber(swingBlend) then
+			swingBlend = 0.20
+		end
+		st.weight = math.max(0, smoothValue(st.weight, 0, step, swingBlend))
+	end
+	if target == 0 and not swingingNow then
 		-- Pass 38 round 11: a non-number, non-string OFF_BLEND_SECONDS must not be passed to tonumber.
 		if type(PickaxeCarry.OFF_BLEND_SECONDS) ~= "number" and type(PickaxeCarry.OFF_BLEND_SECONDS) ~= "string" then
 			PickaxeCarry.OFF_BLEND_SECONDS = nil
@@ -2964,6 +3066,7 @@ function PickaxeCarry.step(dt)
 	end
 	motionNow(st, step)
 	local feel = feelPose(st, os.clock(), weight)
+	feel = blendPoseState(st, feel, step)
 	carryC1 = joint.C1
 	local carryC0 = carryBasis(st.arm.CFrame, st.torso.CFrame, feel)
 	if not finiteCFrame(carryC0) then
@@ -2992,6 +3095,7 @@ function PickaxeCarry.step(dt)
 	local idleRest = target == 1 and weight >= 1
 	character:SetAttribute("HG_PickCarryIdleRest", idleRest)
 	character:SetAttribute("HG_PickCarryHeadUp", if idleRest then 1 else 0)
+	character:SetAttribute("HG_PickCarryBlend", math.floor(weight * 100) / 100)
 	local pose = if weight <= 0 then "grip" elseif target == 1 and weight >= 1 then "carry" elseif target == 1 then "blend" else "swing"
 	character:SetAttribute("HG_PickCarry", target)
 	character:SetAttribute("HG_PickCarryState", pose)
@@ -3310,6 +3414,7 @@ print("[Pick] carry feel pass 54 ready: shoulder rest idle roll, walk counter-sw
 print("[Carry] feel pass 72 ready: idle shoulder rest sits behind shoulder with rest tilt, yaw and roll; walk, run, jump and land offsets capped")
 print("[Carry] feel pass 73 ready: idle rest clear side, lift and outward roll; gait body and camera caps; head swing cap")
 print("[Carry] feel pass 74 ready: idle rest matches the head-up hit pose in torso space, stray RightGrip cleared, shoulder and arm C0 stay locked on C0")
+print("[Carry] feel pass 75 ready: idle, walk, run, jump, land and windup blend head-up over the shoulder with capped state offsets, head clear of cheek, shoulder and torso, torso-space shoulder grip, smooth swing blend")
 
 return PickaxeCarry
 
