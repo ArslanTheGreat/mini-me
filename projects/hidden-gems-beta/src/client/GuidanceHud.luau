@@ -387,8 +387,11 @@ local beamParts = {}
 local beamHome: any = {}
 
 local function beamFor(name: string)
-	local holder = workspace:FindFirstChild("VillageCavern")
-	local way = holder and holder:FindFirstChild("Wayfinding")
+	local holder = workspace:FindFirstChild("WellmouthWayfinding") or workspace:FindFirstChild("VillageCavern")
+	local way = holder
+	if holder and holder.Name == "VillageCavern" then
+		way = holder:FindFirstChild("Wayfinding")
+	end
 	if not way then
 		return {}
 	end
@@ -424,10 +427,10 @@ local function setBeam(name: string)
 	end
 	beamParts = {}
 	beamHome = { name = name }
-	if name == "" then
+	if name == "" or name == "mine" then
 		return
 	end
-	for _, p in ipairs(beamFor(name == "mine" and "Beam mine" or "Beam well")) do
+	for _, p in ipairs(beamFor("Beam well")) do
 		table.insert(beamParts, p)
 		beamHome[p] = { transparency = p.Transparency, size = p.Size }
 	end

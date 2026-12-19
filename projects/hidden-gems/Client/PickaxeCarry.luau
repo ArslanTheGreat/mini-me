@@ -114,6 +114,9 @@ PickaxeCarry.FEEL_PASS_94 = 94
 -- Pickaxe feel pass 95: prompt open suspends carry, suspended swing reset writes once, and tool detach resets a swing in progress.
 local FEEL_PASS_95 = 95
 PickaxeCarry.FEEL_PASS_95 = 95
+-- Pickaxe feel pass 96: world-state changes keep glyph clean: zone teleport clears carry motion, suspended tier swap keeps tier and suspended attrs.
+local FEEL_PASS_96 = 96
+PickaxeCarry.FEEL_PASS_96 = 96
 -- Pickaxe feel pass 93: seat, hoverboard weld, platform stand, climb and swim suspend the carry and restore clean.
 PickaxeCarry.FEEL_PASS_93 = 93
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
@@ -1029,6 +1032,18 @@ local function motionNow(st, step)
 			st.wasSwinging = false
 			st.shoulderWake = 0
 			st.returnHold = 0
+			-- Pickaxe feel pass 96: a zone teleport clears leftover carry motion and swing lean so the glow and carry arrive clean.
+			st.drop = 0
+			st.swingLean = 0
+			st.swingLift = 0
+			st.pace = 0
+			st.run = 0
+			st.strafe = 0
+			st.back = 0
+			st.turn = 0
+			st.pivot = 0
+			st.accel = 0
+			st.lastSpeed = nil
 			character:SetAttribute("HG_PickSwingReset", os.clock())
 		end
 		if isFiniteNumber(jumpDist) and jumpDist <= teleportDist then
@@ -3816,6 +3831,14 @@ function PickaxeCarry.attach(tool, character)
 	state = st
 	-- Pickaxe feel pass 94: on a new character, read the player ride attribute again so a still-set ride stays suspended.
 	st.suspended = ridingNow(character)
+	-- Pickaxe feel pass 96: a tier swap while a prompt is open stays suspended at once, and the new tier key is reported while suspended.
+	if promptOpenNow() then
+		st.suspended = true
+	end
+	character:SetAttribute("HG_PickCarryTier", tierKeyFor(tool))
+	if st.suspended then
+		setSuspendedAttrs(character, tool)
+	end
 	ensureBound()
 	if hum then
 		local diedConn = hum.Died:Connect(function()
@@ -3943,6 +3966,9 @@ player.CharacterAdded:Connect(function()
 			-- Pickaxe feel pass 94: a ride attribute left set across respawn still decides the carry state on the new character.
 			if state ~= nil and state.character == target then
 				state.suspended = ridingNow(target)
+				if promptOpenNow() then
+					state.suspended = true
+				end
 			end
 		end
 	end)
@@ -3984,6 +4010,7 @@ print("[Carry] feel pass 91 ready: clean-up pass; pass 90 stage reader and carry
 print("[Carry] feel pass 93 ready: seat, hoverboard HG_Riding, platform stand, climb and swim suspend the carry, restore the arm and grip, clear stray RightGrip, cancel a mid-swing look and return clean on dismount; long frame gaps clamp to 0.1 s")
 print("[Carry] feel pass 94 ready: HG_Riding true and HG_Ride non-empty id on player or character both suspend the carry for hoverboard, skates, bike and reli_bike; switching rides does not flicker, both gone clears, respawn reads the player ride again; no ride attribute is written")
 print("[Carry] feel pass 95 ready: card and talk prompt open suspend carry, suspended swing reset writes once, tool swap or unequip mid-swing makes one reset, clicks while suspended stay off, rapid pattern stages keep carry stage clean and bare hand stays off")
+print("[Carry] feel pass 96 ready: respawn, rejoin and zone teleport clear swing carry motion and reset next click; tier swap while riding or prompt open keeps suspended attrs and new tier key; carry restores clean on dismount or prompt close; bare hand and suspended clicks stay off")
 
 return PickaxeCarry
 

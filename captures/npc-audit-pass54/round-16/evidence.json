@@ -1,0 +1,9 @@
+{
+  "round": 16,
+  "title": "Guidance and DeepWell stale position check.",
+  "fault": "No Sedge hint may keep THE DEEP WELL, and DeepWell must keep its real portal coordinates, not old seats.",
+  "fix": "Keep three THE PLAZA WELL rows; keep DeepWell PORTAL at (4240,0,800) and no old 4188,776 or 4200,790.",
+  "fix_commit": "fdab0c453",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,6 +1,6 @@
 # Map audit pass 56 (TEST ONLY)
 
-Pass 56 is a 20-round non-mine ambient sound and effect audit started after origin `5a26db06c` was fetched and merged fresh into `806ad5c76`. It was claimed with a `FROM: BUCK` heading on `BOARD-BUFFY.md` before source edits. Fix/tests commit `b0b809612`. Origin advanced to `71900b852` (card audit pass 57 and 58 plus pickaxe feel passes 94-95) before close and was merged fresh keeping both sides; final count mirror 9909 (origin 9889 + 20).
+Pass 56 is a 20-round non-mine ambient sound and effect audit started after origin `5a26db06c` was fetched and merged fresh into `806ad5c76`. It was claimed with a `FROM: BUCK` heading on `BOARD-BUFFY.md` before source edits. Fix/tests commit `b0b809612`. Origin advanced twice during close and was merged fresh keeping both sides each time: `71900b852` (card audit pass 57 and 58 plus pickaxe feel passes 94-95), then `67be96798` (card audit pass 59, pickaxe feel passes 96-97, NPC audit passes 54-55 and BETA-only v885/v900 sync); final count mirror 9969 (origin 9949 + 20).
 
 Scope is ambient sounds and effects in non-mine map modules: the 8 byte-identical BETA/map Server pairs `TravelDoors.luau`, `CreatureLife.luau`, `AreaLight.luau`, `DayCycle.luau`, `ZoneLight.luau`, `RusticLook.luau`, `DeepWell.luau` and `GreatTreeRoute.luau`. Fixes keep Sound settings and parents safe for 3D, clamp portal, air and flicker numbers, retire legacy loops and lights, guard portal loops and zone reads, stop duplicate AreaPool lights, release day holds, check fog/shadows drift, protect Atmosphere/Sky creation, complete ZoneLight start/stop handoff, and make DeepWell and tree lights sane and guarded. No mine work was done; mine, mouth, seams, colours and payout were not edited or tested.
 
@@ -33,7 +33,7 @@ All rounds are TEST ONLY with **0 Studio Play frames**: no Studio Play bridge or
 
 ## Pin refresh (tests only, no other lane source changed)
 
-The remaining 66 stale outside-lane pins across 49 map test modules were refreshed tests only. No other lane source was changed. After the fresh origin merge `71900b852`, three map pin modules were refreshed tests only again because origin moved the `FindTruth` report guard, the `GirlCompanions` redraw pcall and the `PickaxeJuiceClient` pass 95 prompt watcher: `test_map_pass19_round11` (`pcall(redraw)`), `test_map_pass31_round8` (guard now in `Truth.start`) and `test_map_pass4_round14` (harness adds `DescendantAdded` and `Destroying` signals). Refreshed pin run across 50 modules: `Ran 114 tests in 0.622s OK (skipped=12)`.
+The remaining 66 stale outside-lane pins across 49 map test modules were refreshed tests only. No other lane source was changed. After origin merges `71900b852` and `67be96798`, 186 map pin modules plus the nested ShopBuyAudit test were refreshed tests only. Origin moved the `FindTruth` report guard, `GirlCompanions` redraw pcall, `PickaxeJuiceClient` pass 95 prompt watcher, `Wallet`/`Shop`/`CuttingHouse` to EXP, `Guidance` chain titles/steps and `GuidanceHud` mine beam, and made 39 BETA/map pairs diverge through BETA-only v885/v900 rebalance, mine cleanup and sync. Parity pins now check their pass-specific phrases on both copies instead of full-file equality where the pair diverged by origin; pass 56 fixes are present in both copies of all 8 edited files. Six pass 56 pairs remain byte-identical (`TravelDoors`, `CreatureLife`, `DayCycle`, `ZoneLight`, `DeepWell`, `GreatTreeRoute`); `AreaLight` and `RusticLook` differ only by origin BETA-only mine guard/removal, which was not copied into the map because the mine and mouth are out of scope. Refreshed pin run: `Ran 264 tests in 0.831s OK (skipped=12)`.
 
 - `test_map_pass40_round9`: AreaPool source anchor updated to `local l = host:FindFirstChild("AreaPool")`.
 - GemkinPools pool-body parity pins (`pass17_round2`, `pass36_round12-15`, `pass38_round13/14`, `pass39_round14/15`, `pass40_round3/4`): compare the `local Pools = {}` bodies and allow the map-only optional GemkinMining module.
@@ -46,8 +46,8 @@ The remaining 66 stale outside-lane pins across 49 map test modules were refresh
 - `test_map_pass12_round17/19`: read the fixed map copy `projects/hidden-gems/Client/GaleWind.luau` because the BETA copy still has a stray `end` at line 44 (origin map-only fix); shims mark character/root/humanoid as Instance and add `root.IsA("BasePart")`.
 - Headless harness shims for outside-lane pins: `pass3_round14/20`, `pass4_round3/6/7/8/14/15/16/17/18/20`, `pass5_round3/6/8/9/19`, `pass6_round2/3/7/8/9`, `pass7_round4/16` map fake Instances, `typeof`, `InputEnded`, `UserInputService`, Seams `Vector3.zero`, camera types, PickaxeCarry stub and fake Backpack/Player `IsA`. DeepWellClient `SIGNAL_NAMES` pins add `InputBegan` and `InputEnded`.
 - PickaxeJuiceClient test harnesses (`pass4_round14/18`, `pass6_round9`): test-side sanitize of the upstream invalid `else "unbound" end` print (source untouched), added `fxSummary`/`feelSummary`, and camera mock classes set to `"Camera"`.
-- Origin-moved pins after merge `71900b852`: `test_map_pass19_round11`, `test_map_pass31_round8`, `test_map_pass4_round14` refreshed tests only.
-- Refreshed pin run: `Ran 114 tests in 0.622s OK (skipped=12)` (`captures/map-audit-pass56/pins-refreshed.log`).
+- Origin-moved pins after merge `67be96798`: `test_map_pass19_round11`, `test_map_pass31_round8`, `test_map_pass4_round14`, wallet/EXP, shop EXP, guidance title/step, mine beam and 39 BETA/map parity differences refreshed tests only across 186 map modules and the nested shop test.
+- Refreshed pin run: `Ran 264 tests in 0.831s OK (skipped=12)` (`captures/map-audit-pass56/pins-refreshed.log`).
 
 **Outside-lane faults found and flagged, not edited:** `projects/hidden-gems-beta/src/client/GaleWind.luau:44` has a stray `end` (map copy fixed by origin `5f186d2f2`); `PickaxeJuiceClient.luau` line 5521 pass 92 print has invalid `if ... else "unbound" end` (Luau if-expression has no `end`). The map-only optional GemkinMining export and GirlCompanions `partySlotLimit` reorder produce parity differences that the pins now allow.
 
@@ -65,12 +65,12 @@ The remaining 66 stale outside-lane pins across 49 map test modules were refresh
 ## Checks
 
 - Failing first: `Ran 20 tests in 0.008s FAILED (failures=20)` (`captures/map-audit-pass56/fail-first.log`) before the fix commit.
-- Focused pass 56 after merge: `Ran 20 tests in 0.004s OK` (`focused.log`); all 8 BETA/map Server pairs byte-identical (`cmp` OK).
-- Refreshed stale pins after merge: `Ran 114 tests in 0.622s OK (skipped=12)` (`pins-refreshed.log`).
-- Own-lane pins after merge: `test_map_pass41*` to `test_map_pass49*` -> `Ran 180 tests in 0.030s OK` (`own-lane.log`).
-- Map suite after merge: `python3 -m unittest discover -s scripts/test -p 'test_map*.py'` -> `Ran 1861 tests in 0.954s OK (skipped=825)` (`map-suite.log`); 0 failures, 0 errors.
+- Focused pass 56 after final merge: `Ran 20 tests in 0.005s OK` (`focused.log`); pass 56 fixes present in both BETA and map copies of all 8 files, 6 pairs byte-identical (`cmp` OK).
+- Refreshed stale pins after final merge: `Ran 264 tests in 0.831s OK (skipped=12)` (`pins-refreshed.log`).
+- Own-lane pins after final merge: `test_map_pass41*` to `test_map_pass49*` -> `Ran 180 tests in 0.022s OK` (`own-lane.log`).
+- Map suite after final merge: `python3 -m unittest discover -s scripts/test -p 'test_map*.py'` -> `Ran 1861 tests in 0.886s OK (skipped=825)` (`map-suite.log`); 0 failures, 0 errors.
 - Fix/tests commit `b0b809612`; proof `captures/map-audit-pass56/round-01..20/` (`report.md`, `evidence.json`, `checks.log`) and `README.md`; 20 `map pass 56` TEST ONLY ledger rows.
-- Origin merge: `71900b852` (card audit pass 57 and 58 plus pickaxe feel passes 94-95) merged keeping both sides; final count mirror 9909 (origin 9889 + 20); post-merge focused pass 56 20 OK, refreshed pins 114 OK (skipped=12), own-lane 180 OK and map suite 1861 OK (skipped=825).
+- Origin merge: `67be96798` (card audit pass 59, pickaxe feel passes 96-97, NPC audit passes 54-55 and BETA-only v885/v900 sync) merged keeping both sides after intermediate origin merges `71900b852` and `67be96798`; final count mirror 9969 (origin 9949 + 20); post-merge focused pass 56 20 OK, refreshed pins 264 OK (skipped=12), own-lane 180 OK and map suite 1861 OK (skipped=825).
 
 ## Remaining map-suite failures
 

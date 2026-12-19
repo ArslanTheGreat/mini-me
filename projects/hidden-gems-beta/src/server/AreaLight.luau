@@ -187,6 +187,9 @@ function Light.start()
 	point("Plaza warm core", Vector3.new(4146, 7.4, 764), 1.4, 18, WARM)
 	print(string.format("[Light] plaza: bench spot 1.35 at range 30, warm %s; %d edge lights at 0.5, range 16, cool %s; one warm core 1.4", tostring(WARM_HOT), #plazaEdge, tostring(COOL)))
 
+	local mineExists = workspace:FindFirstChild("VillageCavern") ~= nil
+	local pitMist = 0
+	if mineExists then
 	-- 3. the mine mouth: bright at the mouth, then two tiers that fall away
 	point("Mouth light", Vector3.new(4000, 15, 746), 1.35, 26, WARM)
 	point("Tier one", Vector3.new(4012, 8, 762), 1.2, 18, WARM)
@@ -221,6 +224,8 @@ function Light.start()
 	print(string.format("[Light] bottom tier: rig moved to the real seams at (%.0f, %.0f, %.0f), floor y %.0f; %d lanterns at 0.6, range 12; seam core 1.25, range 16, %s",
 		bottom.X, bottom.Y, bottom.Z, floorY, #bottomSpots, tostring(SEAM)))
 
+	end
+
 	-- 5. the climb: dappled light through the canopy, a warm lantern at the top
 	local stops = {
 		Vector3.new(4124, 23.0, 786), Vector3.new(4132.5, 23.0, 786), Vector3.new(4140.5, 23.0, 786),
@@ -235,13 +240,14 @@ function Light.start()
 	print(string.format("[Light] climb: %d dapple spots at 0.9, range 20; lookout lantern 1.25, range 24", #stops))
 
 	-- 6. haze, local. The pit keeps its mist; the street and plaza get none.
-	local pitMist = 0
+	if mineExists then
 	for i = 1, 6 do
 		mist(Vector3.new(4046 + (i % 3) * 12 - 12, -8 + i * 2.2, 770 + (i % 2) * 14), Vector3.new(70, 3, 60), 0.86)
 		pitMist += 1
 	end
 	mist(Vector3.new(4050, -20, 770), Vector3.new(90, 4, 70), 0.8)
 	pitMist += 1
+	end
 	print(string.format("[Light] haze: %d pit mist slabs, street and plaza clear, fog end 1200, ambient 24,24,32", pitMist))
 	print(string.format("[Light] total lights: %d, all shadows off, all warm point lights under 1.5 brightness", lights))
 	Light.check()

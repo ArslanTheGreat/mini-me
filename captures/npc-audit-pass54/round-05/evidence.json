@@ -1,0 +1,9 @@
+{
+  "round": 5,
+  "title": "NpcTalk stale sweep leaves the new speaker alone.",
+  "fault": "Stale sweep must skip keepModel and match only the same player user id.",
+  "fix": "Guard model ~= keepModel and compare HG_TalkUserId with player.UserId.",
+  "fix_commit": "fdab0c453",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

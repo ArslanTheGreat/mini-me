@@ -1183,7 +1183,7 @@ function Look.start()
 	print("[Look] stage 2: light")
 	Look.dusk()
 	Look.lanternLines()
-	Look.mineLight()
+	-- under-town mine removed: no mine lights or braziers
 	print("[Look] stage 3: heights")
 	Look.heights()
 	print("[Look] stage 4: props")

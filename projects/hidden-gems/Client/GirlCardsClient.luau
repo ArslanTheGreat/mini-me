@@ -3300,6 +3300,10 @@ playReveal = function(girlId)
 end
 
 revealChip.Activated:Connect(function()
+	-- Pass 59: a hidden chip ignores repeat or third taps after the reveal has opened.
+	if not revealChip.Visible then
+		return
+	end
 	revealChip.Visible = false
 	local id = pendingGirl
 	pendingGirl = nil

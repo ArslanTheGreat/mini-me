@@ -84,8 +84,8 @@ for i, row in ipairs(Ladder.rows) do
 	if type(row.price) ~= "number" or row.price ~= row.price or math.abs(row.price) == math.huge or row.price < 0 then
 		row.price = 0
 	end
-	if type(row.glimmer) ~= "number" or row.glimmer ~= row.glimmer or math.abs(row.glimmer) == math.huge or row.glimmer < 0 then
-		row.glimmer = 0
+	if type(row.exp) ~= "number" or row.exp ~= row.exp or math.abs(row.exp) == math.huge or row.exp < 0 then
+		row.exp = 0
 	end
 	-- Pass 55 round 01: non-string ladder keys and names must not reach the tier record.
 	if type(row.key) ~= "string" then
@@ -105,7 +105,7 @@ for i, row in ipairs(Ladder.rows) do
 		glb = meta.glb,
 		-- the ladder's own numbers, so nothing writes a price or a glow twice
 		price = row.price,
-		glimmer = row.glimmer,
+		exp = row.exp,
 		-- the speed column now feeds the gap only; the clip is the same 0.667 s on every rung
 		speed = math.min(Ladder.MAX_SPEED, row.speed),
 		gap = Ladder.gapFor(i),

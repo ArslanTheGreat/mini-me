@@ -8,11 +8,44 @@
 
 **Artifacts:** `docs/MAP-AUDIT-PASS56.md`; `captures/map-audit-pass56/round-01..20/` with `report.md`, `evidence.json`, `checks.log`, plus README, fail-first, focused, pins-refreshed, own-lane and map-suite logs; 20 `map pass 56` TEST ONLY ledger rows; Central-time `FROM: BUCK` claim and close headings; handoff, where-we-are, current-state and queue updated. **Owed:** one real Studio Play proof on TahaLaptop from `docs/MAP-AUDIT-PASS56.md` items 1-6 (0 Play frames here), plus owed pass 45-55 Studio Play items.
 
+## Update 2026-12-19 CST (BUCK) - card audit pass 59 closed on the repo side, origin 3cf6e494d merged keeping both sides: fix d608a117b, merge aa5f60d32, 20 fresh TEST ONLY find/save/plinth rounds, focused 20 OK, card suite 1318 OK (skipped=34), final count mirror 9949, 0 Play frames
+
+- **Pass 59 closed (TEST ONLY), pass 58 and earlier passes kept intact.** `docs/CARD-AUDIT-PASS59.md`: main checked at `71900b852`; fix/tests commit `d608a117b`; origin/main `3cf6e494d` (BETA v885/v900 sync, pickaxe feel pass 96, NPC audit pass 54) merged keeping both sides in `aa5f60d32` with no conflicts. First find now pays 25 Shards and 3 Glimmer once through Wallet and repeat find returns at the duplicate guard paying nothing; hidden reveal chip ignores repeat/third taps; saved waits for a real table profile on cold boot; legacy ids miner/fighter map to mica/pippa, old array met/revealed lists, numeric bond and comma party string migrate, and removed girl ids drop; Cards.finds, FindTruth report/label and world find label report girl name and S/A/B/C/D rank for all 14 mine plinths (the 13 not covered before plus sable). GirlCards, FindTruth and GirlCardsClient BETA/map pairs byte-identical; CardArt, protected files, HUD, HG_TalkOpen, movement, mine and save untouched.
+- **Outside-lane save finding (reported only):** `Save.hydrate` rejects non-table `cards` before `GirlCards.saved` can migrate it; exact change (drop `"cards"` from the table assert list and nil a non-table `data.cards`) is in `docs/CARD-AUDIT-PASS59.md`.
+- **Checks:** fail-first on clean base `71900b852` `Ran 20 tests FAILED (failures=16, errors=4)`; focused pass 59 after fix and after merge `Ran 20 tests OK`; card suite after merge `Ran 1318 tests OK (skipped=34)`; 20 new tests -> final count mirror `9949` (origin 9929 + 20); proof ledger clean; `queue_check.py` `QUEUE OK`; 20 `card audit pass 59` TEST ONLY ledger rows; proof `captures/card-audit-pass59/`.
+- **Owner notes / next:** first-find award values 25 Shards and 3 Glimmer are a pass assumption and repeat find pays zero - owner should confirm; `GirlCompanions` reads `HG_TalkOpen` with no writer in repo (reported only); read-only HUD find toast 16 studs vs server 14 - recommendation keep server 14 and align HUD to 14 (HUD not edited); one real TahaLaptop Studio Play check of pass 59 items 1-5 plus earlier pass items; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+## Update 2026-12-19 03:35 CST (Saturday) (BUCK) - NPC audit pass 54 fourth origin merge 1c84d455c kept both sides (TEST ONLY): final count mirror 9929, focused 20 OK, all NPC 1092 OK (skipped=172)
+
+Merge `293ab69bd` kept pass 54 fixes, tests, proofs and records beside origin pickaxe feel pass 96; doc `docs/NPC-AUDIT-PASS54.md`, proof `captures/npc-audit-pass54/`; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
+
+## Update 2026-12-19 03:30 CST (Saturday) (BUCK) - NPC audit pass 54 third origin merge 71900b852 kept both sides (TEST ONLY): final count mirror 9909, focused 20 OK, all NPC 1092 OK (skipped=172)
+
+Merge `7371d233f` kept pass 54 fixes, tests, proofs and records beside origin card audit pass 58; doc `docs/NPC-AUDIT-PASS54.md`, proof `captures/npc-audit-pass54/`; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
+
+## Update 2026-12-19 03:25 CST (Saturday) (BUCK) - NPC audit pass 54 second origin merge d5ae7c61b kept both sides (TEST ONLY): final count mirror 9889, focused 20 OK, all NPC 1092 OK (skipped=172)
+
+Merge `93896c0ae` kept pass 54 fixes, tests, proofs and records beside origin card audit pass 57; doc `docs/NPC-AUDIT-PASS54.md`, proof `captures/npc-audit-pass54/`; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
+
+## Update 2026-12-19 03:20 CST (Saturday) (BUCK) - NPC audit pass 54 origin merge 212481683 kept both sides (TEST ONLY): final count mirror 9869, focused 20 OK, all NPC 1092 OK (skipped=172)
+
+Merge `1b2c2556e` kept pass 54 fixes, tests, proofs and records beside origin card audit pass 56 and pickaxe feel passes 94-95; doc `docs/NPC-AUDIT-PASS54.md`, proof `captures/npc-audit-pass54/`; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
+
+## Update 2026-12-19 03:01 CST (Saturday) (BUCK) - NPC audit pass 54 closed (TEST ONLY): focused 20 OK, all NPC 1092 OK (skipped=172), count mirror 9809 before origin merge
+
+NPC audit pass 54 landed on `828e28e70` with fix/tests `fdab0c453`; doc `docs/NPC-AUDIT-PASS54.md`, proof `captures/npc-audit-pass54/`; 20 TEST ONLY ledger rows; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
+## 2026-12-19 03:10 CST (Saturday) - pickaxe feel pass 96 closed (TEST ONLY)
+
+- Pickaxe feel pass 96 landed on `24a293146`: world-state carry/glow survives respawn, rejoin and zone teleport (street, plaza, Cutting House, Great Tree route); tier swap while carry suspended on a ride or prompt open keeps suspended attrs and new tier key; teleport clears leftover carry motion; Juice clears arc clock on new life. Focused 20 OK, focused pickaxe 2241 OK (skipped=227), movement 65 OK (skipped=11), count mirror 9869 before merge, 9909 final on merged tree (origin card audit passes 57 and 58 plus 20 pass 96 tests), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/pickaxe-feel-pass96/, doc PICKAXE-FEEL-PASS96.md.
+- Outside-lane findings reported: MiningService prompt break toast precedes Spent; physical break order agrees; HUD toast stamp; MineLifeClient prompt/ride input unchanged (pass 95 finding left alone). Owed: TahaLaptop and phone Studio Play check of pass 96 items 1-7; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## Update 2026-12-19 03:20 CST (BUCK) - card audit pass 58 closed on the repo side: 20 fresh TEST ONLY collection page, filter scroll, pending reveal and saved party rounds, focused 20 OK, card suite 1298 OK (skipped=34), 0 Play frames
 
 - **Pass 58 closed (TEST ONLY), pass 57 and earlier passes kept intact.** `docs/CARD-AUDIT-PASS58.md`: main checked at `d5ae7c61b`; fix/tests commit `40b77dee4`. Collection page now overlays state on the canonical 43-girl roster so counts and cards are stable under load; Roster.familyCounts gives Ember 8, Tide 8, Verdant 8, Gale 7, Umbra 5, Radiant 7 and chips use them; Prism/Rough filter chips reset scroll and draw clamps scroll ends; pending reveal expires after 8 s without girl data and releases the queue; page refresh defers while reveal is open and flushes on endReveal; saved party keeps only owned met ids and no longer grants ownership. GirlCardsClient, GirlCards and Roster BETA/map pairs byte-identical; protected files, HUD, HG_TalkOpen, movement, mine and card art untouched.
 - **Checks:** failing first on clean base `d5ae7c61b` `Ran 20 tests FAILED (failures=20)`; focused pass 58 `Ran 20 tests OK`; card suite `Ran 1298 tests OK (skipped=34)`; 20 new tests -> count mirror 9889 before origin merge; proof ledger clean; `queue_check.py` `QUEUE OK`; 20 `card audit pass 58` TEST ONLY ledger rows; proof `captures/card-audit-pass58/`.
 - **Owner notes / next:** `GirlCompanions` reads `HG_TalkOpen` with no writer in repo (reported only); read-only HUD find toast 16 studs vs server 14 - recommendation keep server 14 and align HUD to 14 (HUD not edited); one real TahaLaptop Studio Play check of pass 58 items 1-5 plus earlier pass items; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+
 
 ## Update 2026-12-19 03:03 CST (BUCK) - card audit pass 57 merged origin 212481683 keeping both sides: merge 09128312a, final count mirror 9869, focused 20 OK, card suite 1278 OK (skipped=34), 0 Play frames
 
@@ -23,6 +56,8 @@ Merge `09128312a` kept card audit pass 57 and origin pickaxe feel passes 94 and 
 - **Pass 57 closed (TEST ONLY), pass 56 and earlier passes kept intact.** `docs/CARD-AUDIT-PASS57.md`: main checked at `0ee7be9ea`; fix/tests commit `714310680`. Reveal queue preserves two same-frame reveals, dedupes pending ids, tap advances the queue and keeps a pending card until its girl loads; cinema locks page/detail and chip visibility hides under page; companion CharacterRemoving/CharacterAdded clear trail, cancel stale respawn callback and guard Changed redraw; cold-boot GirlCardRemotes folder is parented after all five remotes and clients validate RemoteFunction/RemoteEvent classes; same-party swap is a no-op; FindTruth counts missing plinths; FindGround seam recheck ignores its own ledge and removes a dead ignore branch. All five changed BETA/map pairs byte-identical; protected files, HUD, `HG_TalkOpen`, movement, mine and card art untouched.
 - **Checks:** failing first on clean base `0ee7be9ea` `Ran 20 tests FAILED (failures=20)`; focused pass 57 `Ran 20 tests OK`; card suite `Ran 1278 tests OK (skipped=34)`; 20 new tests -> count mirror 9829 before origin merge; proof ledger clean; `queue_check.py` `QUEUE OK`; 20 `card audit pass 57` TEST ONLY ledger rows; proof `captures/card-audit-pass57/`.
 - **Owner notes / next:** `GirlCompanions` reads `HG_TalkOpen` with no writer in repo (reported only); read-only HUD find toast 16 studs vs server 14 - recommendation keep server 14 and align HUD to 14 (HUD not edited); TahaLaptop Studio Play check of pass 57 items 1-5 plus pass 56 and pass 55 owed items; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+
 ## 2026-12-19 02:53 CST (Saturday) - pickaxe feel pass 95 closed (TEST ONLY)
 
 - Pickaxe feel pass 95 landed on `fac130d25`: card and talk prompt open suspend carry and cancel held swing look; prompt close resumes clean; suspended swing reset writes once; tool swap/unequip mid-swing resets once and clears look timing; one-frame-late server hit keeps hit look once and skips duplicate fallback arc; rapid pattern clicks each arc once; bare hand silent; no Juice SetAttribute. Focused 20 OK, focused pickaxe 2221 OK (skipped=227), movement 65 OK (skipped=1), count mirror 9849 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/pickaxe-feel-pass95/, doc PICKAXE-FEEL-PASS95.md.

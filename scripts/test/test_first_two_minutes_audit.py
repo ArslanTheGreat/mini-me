@@ -918,11 +918,11 @@ script = { Parent = { WaitForChild = function() error("unused") end } }
 
 HG = {}
 HG.WALLET_SHARDS = 0
-HG.WALLET_GLIMMER = 0
+HG.WALLET_EXP = 0
 HG.PICK = 1
 HG.BUY_CALLS = 0
 HG.SHARD_SPENDS = 0
-HG.GLIMMER_SPENDS = 0
+HG.EXP_SPENDS = 0
 
 local function stateFor(pick)
     local row = HG.LADDER.row(pick + 1)
@@ -930,9 +930,9 @@ local function stateFor(pick)
         pick = pick,
         owned = {},
         items = {
-            { id = "pick_up", name = row.name, short = "PICK", price = row.price, glimmer = row.glimmer,
-              note = "Needs " .. row.glimmer .. " Glimmer. Blade changes in hand.", use = "Equip" },
-            { id = "core_polish", name = "Core polish", price = 10, glimmer = 0 },
+            { id = "pick_up", name = row.name, short = "PICK", price = row.price, exp = row.exp,
+              note = "Needs " .. row.exp .. " EXP. Blade changes in hand.", use = "Equip" },
+            { id = "core_polish", name = "Core polish", price = 10, exp = 0 },
         },
     }
 end
@@ -945,12 +945,12 @@ HG.OUTFITTERS = {
         if id ~= "pick_up" then return { ok = false, line = "unknown item" } end
         local row = HG.LADDER.row(HG.PICK + 1)
         if HG.WALLET_SHARDS < row.price then return { ok = false, line = "Not enough Shards" } end
-        if HG.WALLET_GLIMMER < row.glimmer then return { ok = false, line = "Not enough Glimmer" } end
-        -- Mirrors the live Outfitters.request pick_up branch: one Shard spend, one Glimmer spend.
+        if HG.WALLET_EXP < row.exp then return { ok = false, line = "Not enough EXP" } end
+        -- Mirrors the live Outfitters.request pick_up branch: one Shard spend, one EXP spend.
         HG.WALLET_SHARDS -= row.price
         HG.SHARD_SPENDS += 1
-        HG.WALLET_GLIMMER -= row.glimmer
-        HG.GLIMMER_SPENDS += 1
+        HG.WALLET_EXP -= row.exp
+        HG.EXP_SPENDS += 1
         HG.PICK += 1
         local data = stateFor(HG.PICK)
         data.ok = true
@@ -965,7 +965,7 @@ HG.GROWTH = {
 }
 HG.WALLET = {
     balance = function(p, kind)
-        if kind == "glimmer" then return HG.WALLET_GLIMMER end
+        if kind == "exp" then return HG.WALLET_EXP end
         return HG.WALLET_SHARDS
     end,
 }
@@ -991,45 +991,45 @@ local s0 = Shop.state(player)
 local row0 = findItem(s0)
 want(row0 ~= nil, "pick_up row exists")
 want(row0.name == "Stone Pickaxe", "row name Stone Pickaxe, got " .. tostring(row0.name))
-want(row0.price == 250 and row0.glimmer == 20, "row is 250 Shards + 20 Glimmer")
+want(row0.price == 250 and row0.exp == 20, "row is 250 Shards + 20 EXP")
 want(row0.canBuy == false, "fresh 0/0 cannot buy")
 
 HG.WALLET_SHARDS = 255
-HG.WALLET_GLIMMER = 20
+HG.WALLET_EXP = 20
 local row1 = findItem(Shop.state(player))
-want(row1.price == 250 and row1.glimmer == 20, "reward shop row is 250 + 20")
-want(row1.canBuy == true, "255 Shards + 20 Glimmer can buy the Stone Pickaxe")
-local textRow = tostring(row1.price) .. " Shards + " .. tostring(row1.glimmer) .. " Glimmer"
-want(textRow == "250 Shards + 20 Glimmer", "panel text contract: " .. textRow)
+want(row1.price == 250 and row1.exp == 20, "reward shop row is 250 + 20")
+want(row1.canBuy == true, "255 Shards + 20 EXP can buy the Stone Pickaxe")
+local textRow = tostring(row1.price) .. " Shards + " .. tostring(row1.exp) .. " EXP"
+want(textRow == "250 Shards + 20 EXP", "panel text contract: " .. textRow)
 
-HG.WALLET_SHARDS = 250; HG.WALLET_GLIMMER = 20
+HG.WALLET_SHARDS = 250; HG.WALLET_EXP = 20
 want(findItem(Shop.state(player)).canBuy == true, "exact 250/20 can buy")
-HG.WALLET_SHARDS = 249; HG.WALLET_GLIMMER = 20
+HG.WALLET_SHARDS = 249; HG.WALLET_EXP = 20
 want(findItem(Shop.state(player)).canBuy == false, "249 Shards cannot buy")
-HG.WALLET_SHARDS = 255; HG.WALLET_GLIMMER = 19
-want(findItem(Shop.state(player)).canBuy == false, "19 Glimmer cannot buy")
+HG.WALLET_SHARDS = 255; HG.WALLET_EXP = 19
+want(findItem(Shop.state(player)).canBuy == false, "19 EXP cannot buy")
 
 HG.WALLET_SHARDS = 255
-HG.WALLET_GLIMMER = 20
+HG.WALLET_EXP = 20
 local result = Shop.buy(player, "pick_up", "buy")
 want(result.ok == true, "buy returns ok=true")
 want(HG.PICK == 2 and result.pickAfter == 2, "pick is 2 after buying")
 want(HG.WALLET_SHARDS == 5, "Shards drop once: 255 -> 5, got " .. tostring(HG.WALLET_SHARDS))
-want(HG.WALLET_GLIMMER == 0, "Glimmer drops once: 20 -> 0, got " .. tostring(HG.WALLET_GLIMMER))
-want(HG.SHARD_SPENDS == 1 and HG.GLIMMER_SPENDS == 1,
-    "one Shard spend and one Glimmer spend, got " .. tostring(HG.SHARD_SPENDS) .. "/" .. tostring(HG.GLIMMER_SPENDS))
+want(HG.WALLET_EXP == 0, "EXP drops once: 20 -> 0, got " .. tostring(HG.WALLET_EXP))
+want(HG.SHARD_SPENDS == 1 and HG.EXP_SPENDS == 1,
+    "one Shard spend and one EXP spend, got " .. tostring(HG.SHARD_SPENDS) .. "/" .. tostring(HG.EXP_SPENDS))
 want(HG.BUY_CALLS == 1 and HG.BUY_ARGS[1] == "pick_up" and HG.BUY_ARGS[2] == "buy",
     "Shop.buy delegates pick_up once to Outfitters")
 local nextRow = findItem(Shop.state(player))
-want(nextRow.name == "Copper Pickaxe" and nextRow.price == 650 and nextRow.glimmer == 45,
+want(nextRow.name == "Copper Pickaxe" and nextRow.price == 650 and nextRow.exp == 45,
     "next shop row is Copper 650/45")
 want(nextRow.canBuy == false, "5 Shards cannot buy Copper")
 local again = Shop.buy(player, "pick_up", "buy")
 want(again.ok == false, "second buy without funds is refused")
 want(HG.WALLET_SHARDS == 5 and HG.SHARD_SPENDS == 1, "refused buy does not take Shards again")
-print(string.format("AUDIT_SHOP shards=%d glimmer=%d pick=%d spends=%d/%d next=%s %d/%d",
-    HG.WALLET_SHARDS, HG.WALLET_GLIMMER, HG.PICK, HG.SHARD_SPENDS, HG.GLIMMER_SPENDS,
-    nextRow.name, nextRow.price, nextRow.glimmer))
+print(string.format("AUDIT_SHOP shards=%d exp=%d pick=%d spends=%d/%d next=%s %d/%d",
+    HG.WALLET_SHARDS, HG.WALLET_EXP, HG.PICK, HG.SHARD_SPENDS, HG.EXP_SPENDS,
+    nextRow.name, nextRow.price, nextRow.exp))
 '''
 
 
@@ -1066,7 +1066,7 @@ end)()
 class ShopBuyAuditTest(unittest.TestCase):
     def test_stone_row_and_single_spend(self) -> None:
         output = _run(_shop_spec())
-        self.assertIn("AUDIT_SHOP shards=5 glimmer=0 pick=2 spends=1/1 next=Copper Pickaxe 650/45", output)
+        self.assertIn("AUDIT_SHOP shards=5 exp=0 pick=2 spends=1/1 next=Copper Pickaxe 650/45", output)
 
 
 # ---------------------------------------------------------------------------

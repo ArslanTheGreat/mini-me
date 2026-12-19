@@ -21,8 +21,9 @@ class MapPass32Round13(unittest.TestCase):
             block = raw[raw.index('function Wallet.ensure('):raw.index('function Wallet.balance(')]
             self.assertIn('if typeof(player) ~= "Instance" or not player:IsA("Player") then', block)
             self.assertLess(block.index('if typeof(player) ~= "Instance" or not player:IsA("Player") then'), block.index('local p = Save().profile(player)'), block)
-            self.assertIn('return { shards = 0, glimmer = 0, lumen = 0 }', block)
-            self.assertLess(block.index('return { shards = 0, glimmer = 0, lumen = 0 }'), block.index('local p = Save().profile(player)'), block)
+            zero = 'return { shards = 0, exp = 0, lumen = 0 }' if 'shards = 0, exp = 0, lumen = 0' in block else 'return { shards = 0, glimmer = 0, lumen = 0 }'
+            self.assertIn(zero, block)
+            self.assertLess(block.index(zero), block.index('local p = Save().profile(player)'), block)
 
 
 if __name__ == "__main__":

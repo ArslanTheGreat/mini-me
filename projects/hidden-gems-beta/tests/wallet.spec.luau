@@ -17,13 +17,13 @@ end
 
 -- 1. blank wallet
 local w = Wallet.blank()
-check("blank is three zeroes", w.shards == 0 and w.glimmer == 0 and w.lumen == 0)
+check("blank is three zeroes", w.shards == 0 and w.exp == 0 and w.lumen == 0)
 
 -- 2. add
 local ok, bal = Wallet.add(w, "shards", 12)
 check("add 12 shards", ok and bal == 12, "got " .. tostring(bal))
-ok, bal = Wallet.add(w, "glimmer", 3)
-check("add 3 glimmer", ok and bal == 3)
+ok, bal = Wallet.add(w, "exp", 3)
+check("add 3 exp", ok and bal == 3)
 ok, bal = Wallet.add(w, "lumen", 5)
 check("add 5 lumen", ok and bal == 5)
 ok, bal = Wallet.add(w, "shards", 0)
@@ -53,22 +53,22 @@ for _, kind in ipairs(Wallet.KINDS) do
 end
 
 -- 5. normalise repairs junk
-local junk = Wallet.normalise({ shards = -9, glimmer = 2.7, lumen = "x" })
-check("normalise drops negatives and junk", junk.shards == 0 and junk.glimmer == 2 and junk.lumen == 0)
+local junk = Wallet.normalise({ shards = -9, exp = 2.7, lumen = "x" })
+check("normalise drops negatives and junk", junk.shards == 0 and junk.exp == 2 and junk.lumen == 0)
 
 -- 6. save round trip
-local before = { shards = 38, glimmer = 3, lumen = 5 }
+local before = { shards = 38, exp = 3, lumen = 5 }
 local after = Wallet.roundTrip(before)
 check("round trip keeps every number",
-	after.shards == 38 and after.glimmer == 3 and after.lumen == 5,
-	string.format("%d/%d/%d", after.shards, after.glimmer, after.lumen))
+	after.shards == 38 and after.exp == 3 and after.lumen == 5,
+	string.format("%d/%d/%d", after.shards, after.exp, after.lumen))
 local zero = Wallet.roundTrip({})
-check("round trip of empty wallet is zeroes", zero.shards == 0 and zero.glimmer == 0 and zero.lumen == 0)
+check("round trip of empty wallet is zeroes", zero.shards == 0 and zero.exp == 0 and zero.lumen == 0)
 
 -- 7. HUD rule: only held currencies are shown
-local held = Wallet.held({ shards = 0, glimmer = 3, lumen = 0 })
-check("only glimmer shows", #held == 1 and held[1].kind == "glimmer", "got " .. #held)
-local two = Wallet.held({ shards = 10, glimmer = 3, lumen = 0 })
+local held = Wallet.held({ shards = 0, exp = 3, lumen = 0 })
+check("only exp shows", #held == 1 and held[1].kind == "exp", "got " .. #held)
+local two = Wallet.held({ shards = 10, exp = 3, lumen = 0 })
 check("two currencies show", #two == 2)
 
 print(string.format("wallet spec: %d passed, %d failed", passed, failed))

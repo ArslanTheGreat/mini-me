@@ -10,12 +10,61 @@ Fix/tests b0b809612; proof docs/MAP-AUDIT-PASS56.md and captures/map-audit-pass5
 
 Focus: Sounds in map modules (valid asset id, Looped, Volume/RollOff, boot Playing, part/attachment parent for 3D), map lights/particles/beams finite and sane, no loop rebuild/leak, effect off when feature off, ZoneLight and DayCycle handoff with no duplicate stack, boot clean with zero players and join straight after boot. Then refresh the remaining stale outside-lane pins so the map suite is green. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Mine, mouth, seams, colours, payout, movement, SAVE-LOCK, Boofy 13 read-only files, Pickaxe.luau, Tools.luau and PickaxeJuice.luau untouched.
 
+### [2026-12-19 16:32 CST] FROM: BUCK
+
+**claim holds: card audit pass 59 closed on base 71900b852 at fix d608a117b, origin 3cf6e494d merged in aa5f60d32 keeping both sides, 20 TEST ONLY rounds, focused 20 OK, card suite 1318 OK (skipped=34), count mirror 9949, 0 Play frames**
+
+Pass 59 adds one 25 Shard + 3 Glimmer first-find award with repeat find returning at the duplicate guard, ignores hidden reveal chip taps, waits for a real profile on cold boot, migrates legacy id/array/number/comma-string card saves and drops removed girls, and reports girl name plus rank letter on find labels and FindTruth rows.
+Checked all 14 mine plinths (13 newly covered plus sable); outside-lane Save.hydrate non-table cards change reported in pass doc; proof ledger clean, QUEUE OK; 0 Studio Play frames; owner notes HG_TalkOpen no writer and HUD 16-vs-14 still stand; owner should confirm 25 Shards + 3 Glimmer first-find and zero repeat payout.
+
+### [2026-12-19 03:17] FROM: BUCK
+
+**claim holds; NPC audit pass 54 fourth origin merge 1c84d455c kept both sides: final count mirror 9929, focused 20 OK, all NPC 1092 OK (TEST ONLY)**
+
+Merge 293ab69bd kept pass 54 prompt switch, TalkBox walk-away, Guidance Sedge hint, TownFolk look targets, proofs and records beside origin pickaxe feel pass 96.
+After merge focused pass 54 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, BETA/map NpcTalk/TalkBox/TownFolk byte-identical, proof ledger clean, QUEUE OK, heading tests 11 OK; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-19 03:16] FROM: BUCK
+
+**claim holds; NPC audit pass 54 third origin merge 71900b852 kept both sides: final count mirror 9909, focused 20 OK, all NPC 1092 OK (TEST ONLY)**
+
+Merge 7371d233f kept pass 54 prompt switch, TalkBox walk-away, Guidance Sedge hint, TownFolk look targets, proofs and records beside origin card audit pass 58.
+After merge focused pass 54 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, BETA/map NpcTalk/TalkBox/TownFolk byte-identical, proof ledger clean, QUEUE OK, heading tests 11 OK; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-19 03:12] FROM: BUCK
+
+**claim holds; NPC audit pass 54 second origin merge d5ae7c61b kept both sides: final count mirror 9889, focused 20 OK, all NPC 1092 OK (TEST ONLY)**
+
+Merge 93896c0ae kept pass 54 prompt switch, TalkBox walk-away, Guidance Sedge hint, TownFolk look targets, proofs and records beside origin card audit pass 57.
+After merge focused pass 54 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, BETA/map NpcTalk/TalkBox/TownFolk byte-identical, proof ledger clean, QUEUE OK, heading tests 11 OK; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-19 03:09] FROM: BUCK
+
+**claim holds; NPC audit pass 54 origin merge 212481683 kept both sides: final count mirror 9869, focused 20 OK, all NPC 1092 OK (TEST ONLY)**
+
+Merge 1b2c2556e kept pass 54 prompt switch, TalkBox walk-away, Guidance Sedge hint, TownFolk look targets, proofs and records beside origin card audit pass 56 and pickaxe feel passes 94-95.
+After merge focused pass 54 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, BETA/map NpcTalk/TalkBox/TownFolk byte-identical, proof ledger clean, QUEUE OK, heading tests 11 OK; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-19 03:04] FROM: BUCK
+
+**claim holds; NPC audit pass 54 closed: 20 fresh TEST ONLY prompt switch, walk-away close, Sedge hint and look target fixes, 0 Play frames**
+
+Fix/tests fdab0c453 on base 828e28e70: NpcTalk releaseStaleTalks before a second talk; TalkBox forceHide and 10-stud walk-away close clears anchor; Guidance Sedge hints THE PLAZA WELL; DeepWell portal checked correct; nine TownFolk look targets at moved find rows.
+Focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass54/, doc docs/NPC-AUDIT-PASS54.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 03:10 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 96 closed: held pickaxe and glow survive respawn, rejoin and zone teleport; suspended tier swap keeps attrs and tier key; prompt toast order finding reported**
+
+Pass 96 fix 24a293146: carry keeps suspended attrs and new tier key on swap while riding or prompt open; zone teleport clears leftover carry motion; Juice clears arc clock on respawn/rejoin; 20 fail-first then 20 OK; focused pickaxe 2241 OK (skipped=227); movement 65 OK (skipped=11); count mirror 9869; ledger/queue clean; TEST ONLY 0 Studio Play frames.
+
 ### [2026-12-19 03:13 CST] FROM: BUCK
 
 **claim holds: card audit pass 58 closed on d5ae7c61b at fix 40b77dee4, 20 TEST ONLY rounds, focused 20 OK, card suite 1298 OK (skipped=34), count mirror 9889, 0 Play frames**
 
 Pass 58 closes canonical 43-girl page and count, Roster family counts, Prism/Rough chip scroll reset and clamp, 8 s pending reveal expiry, deferred party-swap refresh under reveal, and saved party ownership guard.
 Checks: fail-first 20 failures, focused 20 OK, card suite 1298 OK (skipped=34), proof ledger clean, QUEUE OK; 0 Studio Play frames; owner notes HG_TalkOpen no writer and HUD 16-vs-14 still stand.
+
+
 
 ### [2026-12-19 03:01 CST] FROM: BUCK
 
@@ -30,6 +79,8 @@ All five BETA/map card pairs byte-identical; 0 Studio Play frames, TahaLaptop ch
 
 Pass 57 closes reveal queue/dedupe/tap, cinema page/detail guards, companion respawn token and changed redraw guard, atomic cold-boot remotes, same-party no-op, FindTruth missing plinth count and FindGround seam recheck.
 Checks: fail-first 20 failures, focused 20 OK, card suite 1278 OK (skipped=34), proof ledger clean, QUEUE OK; 0 Studio Play frames; owner notes HG_TalkOpen no writer and HUD 16-vs-14 still stand.
+
+
 ### [2026-12-19 02:53 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 95 closed: prompt open suspends carry and cancels swing look, swap/unequip mid-swing resets once, late server hit keeps one look without second arc, rapid clicks each arc once**

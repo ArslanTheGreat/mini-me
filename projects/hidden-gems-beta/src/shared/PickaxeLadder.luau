@@ -22,8 +22,8 @@
 -- THE PRICE CURVE
 --   Wood is free, then each tier is about 2.3 to 2.7 times the one before: 0, 250, 650, 1600, 3800, 9000, 21000,
 --   48000 Shards. A geometric curve keeps every tier a real decision but never a wall: the first three are a
---   session's work each, and the last three are a goal you aim at. Glimmer rises with every rung, and the top
---   two rungs climb faster in Glimmer (2.40x, 2.50x) than in Shards, because Glimmer comes only from cut seam
+--   session's work each, and the last three are a goal you aim at. EXP rises with every rung, and the top
+--   two rungs climb faster in EXP (2.40x, 2.50x) than in Shards, because EXP comes from mining and quests
 --   cores, so the top of the ladder is gated by the loop the owner wants players to run.
 --
 -- THE CLIP IS FIXED, THE GAP SHORTENS (pass 167)
@@ -74,14 +74,14 @@ PickaxeLadder.MAX_TIER = 8
 -- The ladder, first row first. `pick` is the level `BETA_Pick` carries, and it is the row number.
 -- `borrow` is which of the five owned meshes this tier means until the owner's own model arrives.
 PickaxeLadder.rows = {
-	{ key = "wood", name = "Wood Pickaxe", price = 0, glimmer = 0, speed = 1.00, gap = 0.900, glow = { 228, 178, 106 }, borrow = "starter" },
-	{ key = "stone", name = "Stone Pickaxe", price = 250, glimmer = 20, speed = 1.03, gap = 0.874, glow = { 168, 176, 168 }, borrow = "starter" },
-	{ key = "copper", name = "Copper Pickaxe", price = 650, glimmer = 45, speed = 1.07, gap = 0.841, glow = { 214, 132, 74 }, borrow = "steel" },
-	{ key = "iron", name = "Iron Pickaxe", price = 1600, glimmer = 100, speed = 1.11, gap = 0.811, glow = { 138, 206, 120 }, borrow = "steel" },
-	{ key = "gold", name = "Gold Pickaxe", price = 3800, glimmer = 220, speed = 1.15, gap = 0.783, glow = { 246, 206, 96 }, borrow = "titanium" },
-	{ key = "crystal", name = "Crystal Pickaxe", price = 9000, glimmer = 500, speed = 1.19, gap = 0.756, glow = { 78, 224, 230 }, borrow = "titanium" },
-	{ key = "obsidian", name = "Obsidian Pickaxe", price = 21000, glimmer = 1200, speed = 1.24, gap = 0.726, glow = { 176, 132, 242 }, borrow = "obsidian" },
-	{ key = "uranium", name = "Uranium Pickaxe", price = 48000, glimmer = 3000, speed = 1.28, gap = 0.703, glow = { 255, 255, 255 }, borrow = "void" },
+	{ key = "wood", name = "Wood Pickaxe", price = 0, exp = 0, speed = 1.00, gap = 0.900, glow = { 228, 178, 106 }, borrow = "starter" },
+	{ key = "stone", name = "Stone Pickaxe", price = 250, exp = 20, speed = 1.03, gap = 0.874, glow = { 168, 176, 168 }, borrow = "starter" },
+	{ key = "copper", name = "Copper Pickaxe", price = 650, exp = 45, speed = 1.07, gap = 0.841, glow = { 214, 132, 74 }, borrow = "steel" },
+	{ key = "iron", name = "Iron Pickaxe", price = 1600, exp = 100, speed = 1.11, gap = 0.811, glow = { 138, 206, 120 }, borrow = "steel" },
+	{ key = "gold", name = "Gold Pickaxe", price = 3800, exp = 220, speed = 1.15, gap = 0.783, glow = { 246, 206, 96 }, borrow = "titanium" },
+	{ key = "crystal", name = "Crystal Pickaxe", price = 9000, exp = 500, speed = 1.19, gap = 0.756, glow = { 78, 224, 230 }, borrow = "titanium" },
+	{ key = "obsidian", name = "Obsidian Pickaxe", price = 21000, exp = 1200, speed = 1.24, gap = 0.726, glow = { 176, 132, 242 }, borrow = "obsidian" },
+	{ key = "uranium", name = "Uranium Pickaxe", price = 48000, exp = 3000, speed = 1.28, gap = 0.703, glow = { 255, 255, 255 }, borrow = "void" },
 }
 
 -- The keys in order, which is the order `BETA_Pick` counts in.
@@ -219,7 +219,7 @@ function PickaxeLadder.clipFor(_pick: number): number
 	return clip
 end
 
--- The prices as `Config.economy.pickPrice` wants them: [1] = { shards, glimmer }, first row free.
+-- The prices as `Config.economy.pickPrice` wants them: [1] = { shards, exp }, first row free.
 function PickaxeLadder.prices()
 	-- Pass 44 round 6: a non-table rows list must not be walked with ipairs.
 	if type(PickaxeLadder.rows) ~= "table" then
@@ -229,14 +229,14 @@ function PickaxeLadder.prices()
 	for i, row in ipairs(PickaxeLadder.rows) do
 		-- Pass 44 round 6: a non-table entry must not be indexed for its prices.
 		if type(row) == "table" then
-			-- Pass 53 round 07: malformed price or glimmer values must not reach the price table.
+			-- Pass 53 round 07: malformed price or exp values must not reach the price table.
 			if type(row.price) ~= "number" or row.price ~= row.price or math.abs(row.price) == math.huge or row.price < 0 then
 				row.price = 0
 			end
-			if type(row.glimmer) ~= "number" or row.glimmer ~= row.glimmer or math.abs(row.glimmer) == math.huge or row.glimmer < 0 then
-				row.glimmer = 0
+			if type(row.exp) ~= "number" or row.exp ~= row.exp or math.abs(row.exp) == math.huge or row.exp < 0 then
+				row.exp = 0
 			end
-			out[i] = { shards = row.price, glimmer = row.glimmer }
+			out[i] = { shards = row.price, exp = row.exp }
 		end
 	end
 	return out

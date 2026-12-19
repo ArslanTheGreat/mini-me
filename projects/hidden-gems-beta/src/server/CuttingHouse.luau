@@ -4,7 +4,7 @@
 -- arrive, and the profile is written in the same call, so a player who closes the app mid-cut
 -- keeps either the core or the pay, never nothing.
 --
--- Every rate is read from Config.economy: shardPerCut[tier][gradeName] and glimmerPerSeamCut.
+-- Every rate is read from Config.economy: shardPerCut[tier][gradeName] and expPerSeamCut.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
@@ -89,16 +89,16 @@ function CuttingHouse.rateFor(core, gradeBonus)
 	if not shards then
 		return nil
 	end
-	local glimmer = 0
+	local exp = 0
 	if core.fromKind == "seam" then
-		glimmer = Economy.glimmerPerSeamCut
-		if type(glimmer) ~= "number" or glimmer ~= glimmer or glimmer == math.huge or glimmer == -math.huge or glimmer < 0 then
-			glimmer = 0
+		exp = Economy.expPerSeamCut
+		if type(exp) ~= "number" or exp ~= exp or exp == math.huge or exp == -math.huge or exp < 0 then
+			exp = 0
 		else
-			glimmer = math.floor(glimmer)
+			exp = math.floor(exp)
 		end
 	end
-	return shards, glimmer
+	return shards, exp
 end
 
 -- Cut one core. Returns ok and a short result line.
@@ -164,7 +164,7 @@ function CuttingHouse.cut(player)
 		and player:GetAttribute("HG_DawnCutReady") == true then
 		cutBonus = 1
 	end
-	local shards, glimmer = CuttingHouse.rateFor(core, cutBonus)
+	local shards, exp = CuttingHouse.rateFor(core, cutBonus)
 	if not shards then
 		Mining.addCores(player, core)
 		toast("This core cannot be cut yet")
@@ -178,18 +178,17 @@ function CuttingHouse.cut(player)
 		print("[Cutting] cut failed, core restored")
 		return done(false, "wallet refused")
 	end
-	-- Pass 48: the seam Glimmer add was not checked. If it failed the cut still reported the
-	-- Glimmer and saved. Roll the Shards and core back and refuse the cut.
-	if glimmer > 0 then
-		local gok = Wallet_.add(player, "glimmer", glimmer, "cut seam " .. tostring(core.label))
+	-- 2026-12-19: the seam EXP add must succeed. If it fails, roll the Shards and core back.
+	if exp > 0 then
+		local gok = Wallet_.add(player, "exp", exp, "cut seam " .. tostring(core.label))
 		if not gok then
 			pcall(function()
 				Wallet_.spend(player, "shards", shards, "cut rollback")
 			end)
 			Mining.addCores(player, core)
 			toast("The cut failed, your core is safe")
-			print("[Cutting] glimmer refused, cut rolled back and core restored")
-			return done(false, "glimmer refused")
+			print("[Cutting] exp refused, cut rolled back and core restored")
+			return done(false, "exp refused")
 		end
 	end
 	local paidGrade = CuttingHouse.gradeNameFor(core, cutBonus)
@@ -199,15 +198,15 @@ function CuttingHouse.cut(player)
 		print(string.format("[Cutting] %s Dawn Hold: next cut pays one grade higher (%s)", player.Name, paidGrade))
 	end
 	local line = string.format("Cut %s: +%d Shards%s", tostring(paidGrade), shards,
-		if glimmer > 0 then string.format(" +%d Glimmer", glimmer) else "" )
+		if exp > 0 then string.format(" +%d EXP", exp) else "" )
 	toast(line)
 	-- Pass 92: save the moment the cut lands, so a phone closing the app keeps the wallet.
 	local saved = SaveMod.save(player)
 	print(string.format("[Cutting] saved after cut: %s ok=%s", player.Name, tostring(saved)))
 	player:SetAttribute("Cut_Result", line)
 	player:SetAttribute("Cut_ResultAt", os.clock())
-	print(string.format("[Cutting] %s cut tier %s grade %s for %d Shards, %d Glimmer, cores left %d, wallet %s",
-		player.Name, tostring(core.tier), tostring(core.gradeName), shards, glimmer, #Mining.cores(player), Wallet_.summary(player)))
+	print(string.format("[Cutting] %s cut tier %s grade %s for %d Shards, %d EXP, cores left %d, wallet %s",
+		player.Name, tostring(core.tier), tostring(core.gradeName), shards, exp, #Mining.cores(player), Wallet_.summary(player)))
 	pcall(function()
 		local okGuide, Guidance = pcall(function()
 			return require(script.Parent:WaitForChild("Guidance", 5))

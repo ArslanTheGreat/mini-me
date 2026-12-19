@@ -23,6 +23,7 @@ if not studioTest then
 	if ok then store = result end
 end
 local Logic = require(game.ReplicatedStorage.Shared.WalletLogic)
+local Levels = require(game.ReplicatedStorage.Shared.Levels)
 
 -- writes the store refused, keyed by user id: { key, expected, snapshot, attempts }
 local pending = {}
@@ -84,7 +85,8 @@ publish("starting")
 local function blank()
 	return {
 		cores = {},
-		wallet = { shards = 0, glimmer = 0, lumen = 0 },
+		wallet = { shards = 0, exp = 0, lumen = 0 },
+		exp = 0,
 		shards = 0,
 		gems = {},
 		pick = 1,
@@ -112,7 +114,18 @@ local function hydrate(data)
 		assert(data[key] == nil or type(data[key]) == "table", "Bad "..key)
 	end
 	if data.wallet == nil then p.wallet.shards = data.shards or data.dust or 0 end
+	-- 2026-12-19: migrate an old Glimmer balance into EXP once. Never error on junk.
+	if type(p.wallet) == "table" and p.wallet.exp == nil then
+		local old = p.wallet.glimmer
+		if type(old) == "number" and old == old and old ~= math.huge and old ~= -math.huge and old > 0 then
+			p.wallet.exp = math.floor(old)
+		end
+	end
+	if type(p.glimmer) == "number" and p.glimmer == p.glimmer and p.glimmer ~= math.huge and p.glimmer ~= -math.huge and p.glimmer > 0 then
+		p.wallet.exp = math.max(tonumber(p.wallet.exp) or 0, math.floor(p.glimmer))
+	end
 	p.wallet = Logic.normalise(p.wallet)
+	p.exp = math.max(tonumber(p.exp) or 0, p.wallet.exp or 0)
 	p.shards, p.dust = p.wallet.shards, p.wallet.shards
 	local keys, list = {}, {}
 	for key, value in pairs(p.cores) do
@@ -128,14 +141,19 @@ end
 -- Pass 3 round 9: a loaded profile publishes every counter the wallet HUD and the bag read at spawn,
 -- so the first frame of a session shows the saved wallet, core count and pick tier instead of zero.
 local function pushProfile(player: Player, p: any)
-	p.wallet = p.wallet or { shards = 0, glimmer = 0, lumen = 0 }
+	p.wallet = p.wallet or { shards = 0, exp = 0, lumen = 0 }
 	p.shards = p.wallet.shards or 0
 	p.dust = p.wallet.shards or 0
+	p.exp = math.max(tonumber(p.exp) or 0, tonumber(p.wallet.exp) or 0)
+	local level, into, need = Levels.fromExp(p.exp)
 	p.pick = p.pick or 1
 	player:SetAttribute("BETA_Cores", #p.cores)
 	player:SetAttribute("BETA_Shards", p.wallet.shards or 0)
 	player:SetAttribute("W_Shards", p.wallet.shards or 0)
-	player:SetAttribute("W_Glimmer", p.wallet.glimmer or 0)
+	player:SetAttribute("W_EXP", p.wallet.exp or 0)
+	player:SetAttribute("W_Level", level)
+	player:SetAttribute("W_ExpNow", into)
+	player:SetAttribute("W_ExpNeed", need)
 	player:SetAttribute("W_Lumen", p.wallet.lumen or 0)
 	player:SetAttribute("BETA_Pick", p.pick)
 end
@@ -193,7 +211,7 @@ function Save.summary(player)
 	local parts = {
 		"cores=" .. tostring(#p.cores),
 		"shards=" .. tostring((p.wallet and p.wallet.shards) or p.shards),
-		"glimmer=" .. tostring((p.wallet and p.wallet.glimmer) or 0),
+		"exp=" .. tostring((p.wallet and p.wallet.exp) or 0),
 		"lumen=" .. tostring((p.wallet and p.wallet.lumen) or 0),
 		"pick=" .. tostring(p.pick),
 	}

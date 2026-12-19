@@ -372,10 +372,10 @@ function SeamRush.paid(player: Player, seam: Model)
 	end)
 	print(string.format("[Rush] triple Shards paid: %d for %s (3 x %d), Shards now %s", pay, player.Name, math.floor(pay / 3),
 		tostring(total)))
-	-- a rush is a seam, so it also pays Glimmer at the Config seam price
+	-- a rush is a seam, so it also pays EXP at the Config seam price
 	pcall(function()
 		local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
-		require(script.Parent:WaitForChild("Wallet")).add(player, "glimmer", Config.economy.glimmerPerSeamCut, "rush seam")
+		require(script.Parent:WaitForChild("Wallet")).add(player, "exp", Config.economy.expPerSeamCut, "rush seam")
 	end)
 	giveHeavyCore(player, tierId)
 	pcall(function()

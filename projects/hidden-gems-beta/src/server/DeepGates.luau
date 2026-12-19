@@ -30,6 +30,51 @@ local ROUTES = {
 local started = false
 local last = {}
 
+-- 2026-12-19: the descent gate needs player level 5 (Config.economy.gatePass.level). Ascend stays free.
+local function gateBlocked(player: Player, promptName: string): (boolean, string?)
+	if promptName ~= "DescendPrompt" then
+		return false, nil
+	end
+	local okC, ConfigMod = pcall(function()
+		return require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Config"))
+	end)
+	local need = 5
+	if okC and type(ConfigMod) == "table" and type(ConfigMod.economy) == "table" and type(ConfigMod.economy.gatePass) == "table" then
+		local raw = ConfigMod.economy.gatePass.level
+		if type(raw) == "number" and raw == raw and raw >= 1 and raw < math.huge then
+			need = math.floor(raw)
+		end
+	end
+	local okL, Levels = pcall(function()
+		return require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Levels"))
+	end)
+	local okS, SaveMod = pcall(function()
+		return require(script.Parent:WaitForChild("Save", 5))
+	end)
+	local exp = 0
+	if okS and type(SaveMod) == "table" and type(SaveMod.profile) == "function" then
+		local okP, profile = pcall(SaveMod.profile, player)
+		if okP and type(profile) == "table" then
+			if type(profile.exp) == "number" and profile.exp == profile.exp then
+				exp = profile.exp
+			elseif type(profile.wallet) == "table" and type(profile.wallet.exp) == "number" then
+				exp = profile.wallet.exp
+			end
+		end
+	end
+	local level = 1
+	if okL and type(Levels) == "table" and type(Levels.fromExp) == "function" then
+		local okV, lv = pcall(Levels.fromExp, exp)
+		if okV and type(lv) == "number" then
+			level = lv
+		end
+	end
+	if level < need then
+		return true, string.format("Descend gate needs level %d (you are level %d)", need, level)
+	end
+	return false, nil
+end
+
 local function saveToast(player: Player, text: string)
 	if typeof(player) ~= "Instance" or type(text) ~= "string" then
 		return
@@ -138,6 +183,11 @@ function DeepGates.start()
 					return
 				end
 				last[player] = now
+				local blocked, why = gateBlocked(player, promptName)
+				if blocked then
+					saveToast(player, why or "Descend gate needs level 5")
+					return
+				end
 				travel(player, promptName)
 			end)
 			wired += 1

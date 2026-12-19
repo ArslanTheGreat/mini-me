@@ -49,14 +49,14 @@ game = { GetService = function(_, name)
   if name == "ReplicatedStorage" then return ReplicatedStorage end
   return {}
 end }
-local PROFILE = { wallet = { shards = 0, glimmer = 0, lumen = 0 }, shards = 0, dust = 0 }
+local PROFILE = { wallet = { shards = 0, exp = 0, lumen = 0 }, shards = 0, dust = 0 }
 local PUSHES = 0
 local saveMock = {
   profile = function(player) return PROFILE end,
   push = function(player)
     PUSHES += 1
     player:SetAttribute("W_Shards", PROFILE.wallet.shards)
-    player:SetAttribute("W_Glimmer", PROFILE.wallet.glimmer)
+    player:SetAttribute("W_EXP", PROFILE.wallet.exp)
     player:SetAttribute("W_Lumen", PROFILE.wallet.lumen)
     player:SetAttribute("BETA_Shards", PROFILE.wallet.shards)
   end,
@@ -92,15 +92,15 @@ local okSpend, afterSpend = Wallet.spend(player, "shards", 50, "deepwell pull")
 want(okSpend and afterSpend == 0, "spend 50 leaves 0")
 want(attrs.W_Shards == 0 and attrs.BETA_Shards == 0 and attrs.DW_Shards == 0, "all Shards displays follow the spend")
 
-local okGlimmer = Wallet.add(player, "glimmer", 20, "guide step 1")
-want(okGlimmer and attrs.W_Glimmer == 20, "Glimmer updates its own chip")
-want(attrs.DW_Shards == 0, "Glimmer does not change the Shards chip")
+local okExp = Wallet.add(player, "exp", 20, "guide step 1")
+want(okExp and attrs.W_EXP == 20, "EXP updates its own chip")
+want(attrs.DW_Shards == 0, "EXP does not change the Shards chip")
 
 local okRefused, refusedBalance = Wallet.spend(player, "shards", 50, "deepwell pull")
 want(not okRefused and refusedBalance == 0, "empty wallet refuses the spend")
 want(attrs.W_Shards == 0 and attrs.BETA_Shards == 0 and attrs.DW_Shards == 0, "refused spend leaves every Shards display at 0")
 want(PUSHES >= 5, "each wallet move pushes the HUD")
-print("WALLET SHARDS DISPLAY OK add=38 topup=50 spend=0 glimmer=20")
+print("WALLET SHARDS DISPLAY OK add=38 topup=50 spend=0 exp=20")
 """
 
 
@@ -143,13 +143,13 @@ class MapPass3Round14(unittest.TestCase):
         self.assertIn('Outfitters.request(player, tostring(id), action or "buy")', self.shop)
 
     def test_earn_then_spend_updates_every_shards_display(self) -> None:
-        self.run_headless(SPEC, "WALLET SHARDS DISPLAY OK add=38 topup=50 spend=0 glimmer=20")
+        self.run_headless(SPEC, "WALLET SHARDS DISPLAY OK add=38 topup=50 spend=0 exp=20")
 
     def test_wallet_push_keeps_the_other_currencies_in_step(self) -> None:
         push = self.wallet[self.wallet.index("function Wallet.push"):self.wallet.index("function Wallet.start")]
         for phrase in (
             "for _, kind in ipairs(Logic.KINDS) do",
-            'local ATTR = { shards = "W_Shards", glimmer = "W_Glimmer", lumen = "W_Lumen" }',
+            'local ATTR = { shards = "W_Shards", exp = "W_EXP", lumen = "W_Lumen" }',
             "p.shards = wallet.shards",
             "p.dust = wallet.shards",
             "SaveMod.push(player)",

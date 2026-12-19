@@ -69,7 +69,7 @@ local FOLK = {
 		face = "round",
 		x = 4232,
 		z = 791,
-		look = Vector3.new(4200, 0, 791),
+		look = Vector3.new(4151, 0, 758),
 		skin = SKIN[1],
 		shirt = CLOTH[2],
 		shirtId = 6728405745,
@@ -81,7 +81,7 @@ local FOLK = {
 		hatColour = HAT[2],
 		height = 1.02,
 		width = 1.03,
-		lines = { "Tools, lanterns and a fair price in Shards.", "Bring Glimmer. I do not bite.", "A lantern kept dry outlasts the dark." },
+		lines = { "Tools, lanterns and a fair price in Shards.", "Bring EXP. I do not bite.", "A lantern kept dry outlasts the dark." },
 	},
 	{
 		id = "queue_one",
@@ -91,7 +91,7 @@ local FOLK = {
 		face = "bright",
 		x = 4198,
 		z = 792,
-		look = Vector3.new(4232, 0, 795),
+		look = Vector3.new(4151, 0, 758),
 		skin = SKIN[2],
 		shirt = CLOTH[4],
 		shirtId = 80479989846578,
@@ -112,7 +112,7 @@ local FOLK = {
 		face = "narrow",
 		x = 4208,
 		z = 798,
-		look = Vector3.new(4232, 0, 798),
+		look = Vector3.new(4151, 0, 758),
 		skin = SKIN[3],
 		shirt = CLOTH[5],
 		shirtId = 15731673609,
@@ -124,7 +124,7 @@ local FOLK = {
 		hatColour = HAT[3],
 		height = 1.08,
 		width = 0.96,
-		lines = { "One lantern and a handful of Glimmer.", "The dark is not so bad with light.", "I keep the Glimmer close to my sleeve." },
+		lines = { "One lantern and a handful of EXP.", "The dark is not so bad with light.", "I keep the EXP close to my sleeve." },
 	},
 	{
 		id = "well_keeper",
@@ -134,7 +134,7 @@ local FOLK = {
 		face = "round",
 		x = 4180,
 		z = 768,
-		look = Vector3.new(4185, 0, 771),
+		look = Vector3.new(4151, 0, 758),
 		skin = SKIN[4],
 		shirt = CLOTH[3],
 		shirtId = 12814588593,
@@ -156,7 +156,7 @@ local FOLK = {
 		face = "narrow",
 		x = 4170,
 		z = 785,
-		look = Vector3.new(4148, 0, 764),
+		look = Vector3.new(4151, 0, 758),
 		skin = SKIN[2],
 		shirt = CLOTH[6],
 		shirtId = 987696890,
@@ -179,7 +179,7 @@ local FOLK = {
 		speed = 4.2,
 		x = 4100,
 		z = 778,
-		look = Vector3.new(4100, 0, 780),
+		look = Vector3.new(4136, 0, 758),
 		skin = SKIN[5],
 		shirt = CLOTH[1],
 		shirtId = 23784268,
@@ -208,7 +208,7 @@ local FOLK = {
 		speed = 4.9,
 		x = 4034,
 		z = 764,
-		look = Vector3.new(4012, 0, 778),
+		look = Vector3.new(4044, 0, 798),
 		skin = SKIN[1],
 		shirt = CLOTH[3],
 		shirtId = 6714776044,
@@ -236,7 +236,7 @@ local FOLK = {
 		face = "narrow",
 		x = 4176,
 		z = 798,
-		look = Vector3.new(4140, 0, 800),
+		look = Vector3.new(4156, 0, 758),
 		skin = SKIN[3],
 		shirt = CLOTH[4],
 		shirtId = 121992352935793,
@@ -257,7 +257,7 @@ local FOLK = {
 		face = "bright",
 		x = 4218,
 		z = 786,
-		look = Vector3.new(4240, 0, 800),
+		look = Vector3.new(4069, 0, 798),
 		skin = SKIN[5],
 		shirt = CLOTH[5],
 		shirtId = 112878033548602,
@@ -1255,6 +1255,7 @@ function TownFolk.start()
 		end)
 		end
 	end
+end
 
 	local humans = 0
 	-- Pass 22 round 18: guard the holder descendant scan inside pcall.
