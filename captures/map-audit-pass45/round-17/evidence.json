@@ -1,0 +1,25 @@
+{
+  "round": 17,
+  "pass": 45,
+  "label": "map pass 45",
+  "module": "Clutter",
+  "function": "climbPlan pulleyBasket",
+  "fault": "The pulley basket at (4141, 23.1, 791.6) stood off deck(4141) (z 783.5..788.5), so the collidable post and basket fell to the ground.",
+  "fix": "Move the pulley basket onto deck(4141) at (4139.4, 23.1, 787.7), clear of the bridge and flight lane and the deck rail.",
+  "guard": "Vector3.new(4139.4, 23.1, 787.7)",
+  "test": "scripts.test.test_map_pass45_round17",
+  "test_file": "scripts/test/test_map_pass45_round17.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 45 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "85fc1188a",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass45/round-17/report.md"
+}

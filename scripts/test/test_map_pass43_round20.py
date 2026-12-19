@@ -13,7 +13,8 @@ class MapPass43Round20(unittest.TestCase):
         for p in (B, M):
             s = p.read_text(encoding="utf-8")
             self.assertNotIn('CFrame.new(3760, (streetY + deckY) / 2 + 0.2, 878) * CFrame.Angles(-rampAngle, 0, 0)', s, str(p))
-            self.assertIn('CFrame.new(3760, (streetY + deckY) / 2 + 0.2, 878) * CFrame.Angles(rampAngle, 0, 0)', s, str(p))
+            self.assertNotIn('CFrame.new(3760, (streetY + deckY) / 2 + 0.2, 878) * CFrame.Angles(rampAngle, 0, 0)', s, str(p))
+            self.assertIn('CFrame.new(3760, rampMidY - 0.3 * math.cos(rampAngle), 875.5 - 0.3 * math.sin(rampAngle)) * CFrame.Angles(rampAngle, 0, 0)', s, str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"), "BETA/map copies differ")
 
 

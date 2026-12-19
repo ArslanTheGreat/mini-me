@@ -56,3 +56,7 @@ Shared CC0 tier silhouette, flat Slate contrast on obsidian and uranium, thin 0.
 5. Click repeatedly: one hit per click and the three-swing pattern (down, left, right) for low and high tiers.
 6. Carry and Output show `[Carry] feel pass 80 ready:` and `[Juice] feel pass 80 ready:` listing the eight tier ids in lowercase.
 7. R6 only, C0 only, no red errors.
+
+## Merge note
+
+Merged origin/main `ead809ae6` keeping both sides (union markdown, their README and progress feed). Final merged tree count: 9009.

@@ -1,0 +1,25 @@
+{
+  "round": 12,
+  "pass": 45,
+  "label": "map pass 45",
+  "module": "GreatTreeRoute",
+  "function": "Route landing step",
+  "fault": "The landing step at baseY + 0.2 was 0.4 tall with top at 12.4 while the stair top and flight base are at 12.0, a 0.4 lip.",
+  "fix": "Centre the landing step at baseY - 0.2 so its top is at 12.0, flush with the stair top and flight base.",
+  "guard": "part(\"Route landing step\", CFrame.new(4104, baseY - 0.2, zLine)",
+  "test": "scripts.test.test_map_pass45_round12",
+  "test_file": "scripts/test/test_map_pass45_round12.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 45 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "85fc1188a",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass45/round-12/report.md"
+}

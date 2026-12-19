@@ -253,7 +253,7 @@ local function buildPlot(index: number, centre: Vector3)
 		})
 
 	-- thick tap pads, because a prompt on a thin part never reaches the client here
-	local claimPad = part(model, "Claim pad", Vector3.new(8, 1.2, 5), base + Vector3.new(0, 0.5, -half - 3),
+	local claimPad = part(model, "Claim pad", Vector3.new(8, 0.4, 5), base + Vector3.new(0, 0.2, -half - 3),
 		Color3.fromRGB(226, 196, 140), Enum.Material.WoodPlanks, { CanQuery = true, CanTouch = true })
 	local claimPrompt = Instance.new("ProximityPrompt")
 	claimPrompt.Name = "ClaimPrompt"
@@ -264,7 +264,7 @@ local function buildPlot(index: number, centre: Vector3)
 	claimPrompt.RequiresLineOfSight = false
 	claimPrompt.Parent = claimPad
 
-	local collectPad = part(model, "Collect pad", Vector3.new(4, 1.2, 3), base + Vector3.new(6.0, 0.5, -half - 3),
+	local collectPad = part(model, "Collect pad", Vector3.new(4, 0.4, 3), base + Vector3.new(6.0, 0.2, -half - 3),
 		Color3.fromRGB(255, 214, 120), Enum.Material.WoodPlanks, { CanQuery = true, CanTouch = true })
 	local collectPrompt = Instance.new("ProximityPrompt")
 	collectPrompt.Name = "CollectPrompt"
