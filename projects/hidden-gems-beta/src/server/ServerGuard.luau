@@ -21,6 +21,7 @@ local Guard = {}
 local started = false
 
 local VILLAGE_SPAWN = Vector3.new(4000, 3.5, 812)
+local SPAWN_RADIUS = 60      -- Pass 49: the village spawn must sit near the village, not under the map
 local DEAD_LINE = -60          -- a character below this is out of the world
 local GRACE = 6                -- seconds after spawn in which a death is treated as a spawn fault
 local SPAM = 3                 -- deaths closer together than this count as a loop
@@ -41,11 +42,50 @@ local function villageSpawn(): BasePart?
 		local town = workspace:FindFirstChild(names[1])
 		local props = town and town:FindFirstChild(names[2])
 		local spawn = props and props:FindFirstChild("HG_Spawn")
-		if spawn and spawn:IsA("BasePart") then
+		-- Pass 49: accept only a live SpawnLocation near the village. A stray BasePart or under-map spawn
+		-- named HG_Spawn was used as the village spawn and could drop a player into the void.
+		if spawn and spawn:IsA("SpawnLocation") and spawn.Position.Y >= DEAD_LINE
+			and (spawn.Position - VILLAGE_SPAWN).Magnitude <= SPAWN_RADIUS then
 			return spawn
 		end
 	end
+	-- A map place has no BETA town props: its own SpawnLocation at the arrival is the one good spawn
+	-- (Hollow Lanterns and Lost Meridian both carry HG_Beta_PlaceInfo.MapKey).
+	-- HG_Beta_PlaceInfo is live-only: placed by hand in ReplicatedStorage of Hollow Lanterns and Lost
+	-- Meridian (docs/W02-W03-INVENTORY.md), not built by default.project.json. It is nil in BETA, so
+	-- the lookup stays optional and MapKey is checked as a StringValue before its value is read.
+	local info = game:GetService("ReplicatedStorage"):FindFirstChild("HG_Beta_PlaceInfo")
+	local mapKey = info and info:FindFirstChild("MapKey")
+	if mapKey and mapKey:IsA("StringValue") and mapKey.Value ~= "BETA" then
+		local own = workspace:FindFirstChild("SpawnLocation")
+		if own and own:IsA("SpawnLocation") and own.Position.Y >= DEAD_LINE then
+			return own
+		end
+	end
 	return nil
+end
+
+-- Pass 49: measure a floor with an overlap column, not a ray. Floors with CanQuery=false are solid under
+-- a body but a ray passes straight through them. Returns the highest collidable top near fromY.
+local function measureFloor(x, z, fromY)
+	local params = OverlapParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.RespectCanCollide = true
+	local plate = workspace:FindFirstChild("HG_SpawnFloor")
+	params.FilterDescendantsInstances = if plate then { plate } else {}
+	local parts = workspace:GetPartBoundsInBox(CFrame.new(x, fromY - 8, z), Vector3.new(2.5, 16, 2.5), params)
+	local top = nil
+	for _, part in ipairs(parts) do
+		if part:IsA("BasePart") and part.CanCollide then
+			local up = part.CFrame.UpVector
+			local reach = math.abs(up.Y) * part.Size.Y / 2 + math.abs(part.CFrame.RightVector.Y) * part.Size.X / 2 + math.abs(part.CFrame.LookVector.Y) * part.Size.Z / 2
+			local at = part.Position.Y + reach
+			if at <= fromY + 2 and at >= fromY - 16 and (not top or at > top) then
+				top = at
+			end
+		end
+	end
+	return top
 end
 
 -- Turn off every spawn that can drop a player into the void. Hidden, not deleted: the part stays in the place.
@@ -67,6 +107,24 @@ function Guard.fixSpawns()
 			end
 		end
 	end
+	-- Pass 49: build or move the invisible floor plate; refresh the size too so a resized spawn pad still
+	-- has ground across its full footprint. Kept inside fixSpawns so the Studio gate pin reads it there.
+	local function placeSpawnFloor(x, floorY, z, sizeX, sizeZ)
+		local plate = workspace:FindFirstChild("HG_SpawnFloor")
+		if not plate then
+			plate = Instance.new("Part")
+			plate.Name = "HG_SpawnFloor"
+			plate.Anchored = true
+			plate.CanCollide = true
+			plate.CanQuery = true
+			plate.CanTouch = false
+			plate.Transparency = 1
+			plate.Parent = workspace
+		end
+		plate.Size = Vector3.new(math.max(12, sizeX), 1, math.max(12, sizeZ))
+		plate.CFrame = CFrame.new(x, floorY - 0.5, z)
+		return plate
+	end
 	if good then
 		good.Enabled = true
 		good.Neutral = true
@@ -74,50 +132,35 @@ function Guard.fixSpawns()
 		-- above the street: the pad's top sat two studs above the ground under it, so every spawn began
 		-- floating, fell, and `FallSave` or a fresh character caught it. The pad is dropped until its top
 		-- surface is the floor a ray finds under it, so the feet start on the ground, not above it.
-		local params = RaycastParams.new()
-		params.FilterType = Enum.RaycastFilterType.Exclude
-		params.FilterDescendantsInstances = { good }
-		params.RespectCanCollide = true
-		params.IgnoreWater = true
-		local hit = workspace:Raycast(good.Position + Vector3.new(0, 12, 0), Vector3.new(0, -60, 0), params)
-		if hit then
-			local floorY = hit.Position.Y
-			local topWas = good.Position.Y + good.Size.Y * 0.5
+		-- PASS 268: ONE SOLID FLOOR UNDER THE SPAWN. The spawn pad itself is a SpawnLocation with
+		-- CanCollide off. An invisible platform named `HG_SpawnFloor` is put with its TOP at the measured
+		-- floor. Pass 49: measure with an overlap column so CanQuery=false floors are seen, keep the
+		-- authored spawn yaw, and refresh the plate size on every call.
+		local oldCF = good.CFrame
+		local topWas = oldCF.Position.Y + good.Size.Y * 0.5
+		local floorY = measureFloor(oldCF.Position.X, oldCF.Position.Z, topWas)
+		if not floorY then
+			local params = RaycastParams.new()
+			params.FilterType = Enum.RaycastFilterType.Exclude
+			params.FilterDescendantsInstances = { good }
+			params.RespectCanCollide = true
+			params.IgnoreWater = true
+			local hit = workspace:Raycast(oldCF.Position + Vector3.new(0, 12, 0), Vector3.new(0, -60, 0), params)
+			if hit then
+				floorY = hit.Position.Y
+			end
+		end
+		if floorY then
 			-- the top of the pad is `position.Y + size.Y / 2`, so the position goes half a height BELOW the
-			-- floor to make the top surface flush with it. The first attempt added the half instead and lifted
-			-- the pad a whole stud clear of the dais.
-			good.CFrame = CFrame.new(Vector3.new(good.Position.X, floorY - good.Size.Y * 0.5, good.Position.Z))
+			-- floor to make the top surface flush with it; keep the pad's turn for the player's facing.
+			good.CFrame = CFrame.new(Vector3.new(good.Position.X, floorY - good.Size.Y * 0.5, good.Position.Z)) * (oldCF - oldCF.Position)
 			log(string.format("spawn levelled: top was %.2f, floor is %.2f, top is now %.2f (%s)",
-				topWas, floorY, good.Position.Y + good.Size.Y * 0.5, hit.Instance and hit.Instance.Name or "?"))
+				topWas, floorY, good.Position.Y + good.Size.Y * 0.5, "overlap floor"))
 		else
+			floorY = 2
 			log("spawn levelling skipped: no floor found under the village spawn")
 		end
-		-- PASS 268: ONE SOLID FLOOR UNDER THE SPAWN. The ray under the spawn hits `Dais` at y 2.00 with
-		-- CanCollide on, and nothing in 12 studs is a hole, so the floor exists; the spawn pad itself is a
-		-- SpawnLocation with CanCollide off. A 12 x 1 x 12 anchored, invisible platform named `HG_SpawnFloor`
-		-- is put with its TOP at the ray's hit height. It is the floor the body stands on, not a guess at a
-		-- pad height, and it is created once and then only moved.
-		local floorY = 2
-		local down = workspace:Raycast(good.Position + Vector3.new(0, 12, 0), Vector3.new(0, -60, 0), params)
-		if down then
-			floorY = down.Position.Y
-		end
-		local plate = workspace:FindFirstChild("HG_SpawnFloor")
-		if not plate then
-			plate = Instance.new("Part")
-			plate.Name = "HG_SpawnFloor"
-			-- Cover the whole SpawnLocation footprint (16 x 16 by default), not a smaller 12 x 12 pad: a fresh
-			-- spawn can land on the 16 x 16 edge and catch a leg on the pad rim.
-			plate.Size = Vector3.new(math.max(12, good.Size.X), 1, math.max(12, good.Size.Z))
-			plate.Anchored = true
-			plate.CanCollide = true
-			plate.CanQuery = true
-			plate.CanTouch = false
-			plate.Transparency = 1
-			plate.CastShadow = false
-			plate.Parent = workspace
-		end
-		plate.CFrame = CFrame.new(good.Position.X, floorY - 0.5, good.Position.Z)
+		local plate = placeSpawnFloor(oldCF.Position.X, floorY, oldCF.Position.Z, good.Size.X, good.Size.Z)
 		-- PASS 279: A FLAT TEST PAD AND ITS LOW SLAB. A crouch or crawl shot must never be taken mid-fall again,
 		-- so there is one invisible 12 x 1 x 12 pad with a known top, and an 8 stud slab whose bottom is 3.2
 		-- studs above that top for the ceiling test.
@@ -134,7 +177,6 @@ function Guard.fixSpawns()
 			pad.Anchored = true
 			pad.CanCollide = true
 			pad.Transparency = 1
-			pad.CastShadow = false
 			pad.Parent = workspace
 		end
 		pad.CFrame = CFrame.new(TEST_AT.X, TEST_TOP - 0.5, TEST_AT.Z)
@@ -146,7 +188,6 @@ function Guard.fixSpawns()
 			slab.Anchored = true
 			slab.CanCollide = true
 			slab.Transparency = 0.35
-			slab.CastShadow = false
 			slab.Parent = workspace
 		end
 		-- bottom of the slab 3.2 above the pad top: centre is 0.25 higher than that bottom
@@ -213,7 +254,6 @@ function Guard.fixSpawns()
 			end
 			local root = part("HumanoidRootPart", Vector3.new(2, 2, 1), CFrame.new(0, 0, 0))
 			root.Transparency = 1
-			root.CastShadow = false
 			local torso = part("Torso", Vector3.new(2, 2, 1), CFrame.new(0, 0, 0))
 			local head = part("Head", Vector3.new(2, 1, 1), CFrame.new(0, 1.5, 0))
 			local armL = part("Left Arm", Vector3.new(1, 2, 1), CFrame.new(-1.5, 0, 0))
@@ -286,9 +326,81 @@ function Guard.fixSpawns()
 		log(string.format("the village spawn is the only one on: %s at %.1f,%.1f,%.1f",
 			good:GetFullName(), good.Position.X, good.Position.Y, good.Position.Z))
 	else
-		log("WARNING: no village spawn found, the guard leaves the spawns as they are")
+		-- Pass 49: with no good village spawn, still build the measured village floor so a join or return
+		-- never lands at 0,0,0 or floats.
+		local fallbackY = measureFloor(VILLAGE_SPAWN.X, VILLAGE_SPAWN.Z, VILLAGE_SPAWN.Y + 2) or (VILLAGE_SPAWN.Y - 1.5)
+		placeSpawnFloor(VILLAGE_SPAWN.X, fallbackY, VILLAGE_SPAWN.Z, 12, 12)
+		log(string.format("WARNING: no village spawn found, fallback floor at %.1f,%.1f,%.1f", VILLAGE_SPAWN.X, fallbackY, VILLAGE_SPAWN.Z))
 	end
 	return off
+end
+
+-- Pass 49: keep the spawn clear of NPCs, props and low roofs. The overlap box covers body width and
+-- head height above the feet, so a full town or an event NPC near the spawn cannot hold the player.
+local function spotIsClear(cf: CFrame, char): boolean
+	local overlap = OverlapParams.new()
+	overlap.FilterType = Enum.RaycastFilterType.Exclude
+	overlap.RespectCanCollide = true
+	overlap.FilterDescendantsInstances = { char }
+	local parts = workspace:GetPartBoundsInBox(cf * CFrame.new(0, 0.8, 0), Vector3.new(3.2, 5.6, 3.2), overlap)
+	return #parts == 0
+end
+
+local function clearSpawnSpot(char, cf: CFrame): CFrame
+	if spotIsClear(cf, char) then
+		return cf
+	end
+	local rot = cf - cf.Position
+	for _, off in ipairs({
+		Vector3.new(0, 0, 2), Vector3.new(0, 0, -2), Vector3.new(2, 0, 0), Vector3.new(-2, 0, 0),
+		Vector3.new(0, 0, 4), Vector3.new(0, 0, -4), Vector3.new(4, 0, 0), Vector3.new(-4, 0, 0),
+	}) do
+		local test = CFrame.new(cf.Position + off) * rot
+		if spotIsClear(test, char) then
+			return test
+		end
+	end
+	return cf
+end
+
+local function facingFor(spot, target: Vector3): CFrame
+	if spot then
+		local rot = spot.CFrame - spot.CFrame.Position
+		return CFrame.new(target) * rot
+	end
+	return CFrame.new(target)
+end
+
+local function hasGround(root: BasePart, char): boolean
+	local overlap = OverlapParams.new()
+	overlap.FilterType = Enum.RaycastFilterType.Exclude
+	overlap.RespectCanCollide = true
+	overlap.FilterDescendantsInstances = { char }
+	local parts = workspace:GetPartBoundsInBox(CFrame.new(root.Position.X, root.Position.Y - 3, root.Position.Z), Vector3.new(2.5, 4, 2.5), overlap)
+	return #parts > 0
+end
+
+-- Pass 49: a join in the middle of a save load can spawn at 0,0,0 or floating before data arrives.
+local function needsSpawnFix(char, player): boolean
+	local root = char:FindFirstChild("HumanoidRootPart")
+	if not root or not root:IsA("BasePart") then
+		return false
+	end
+	local p = root.Position
+	if p.X ~= p.X or p.Y ~= p.Y or p.Z ~= p.Z then
+		return true
+	end
+	if p.Magnitude < 1 then
+		return true
+	end
+	if p.Y < DEAD_LINE then
+		return true
+	end
+	local state = player and player:GetAttribute("HG_SaveState")
+	if (state == nil or state == "loading") and not hasGround(root, char) then
+		return true
+	end
+	return not hasGround(root, char)
 end
 
 local function moveToVillage(char)
@@ -309,11 +421,13 @@ local function moveToVillage(char)
 	end
 	local sx = if spot then spot.Position.X else VILLAGE_SPAWN.X
 	local sz = if spot then spot.Position.Z else VILLAGE_SPAWN.Z
-	local target = if top then Vector3.new(sx, top + 3.0, sz) else (VILLAGE_SPAWN + Vector3.new(0, 4, 0))
+	local target = if top then Vector3.new(sx, top + 3.0, sz) else Vector3.new(VILLAGE_SPAWN.X, VILLAGE_SPAWN.Y, VILLAGE_SPAWN.Z)
 	root.AssemblyLinearVelocity = Vector3.zero
-	root.CFrame = CFrame.new(target)
+	root.AssemblyAngularVelocity = Vector3.zero
+	local chosen = clearSpawnSpot(char, facingFor(spot, target))
+	root.CFrame = chosen
 	log(string.format("%s fell to y %.0f, put back on the village ground at %.0f,%.0f,%.0f",
-		char.Name, root.Position.Y, target.X, target.Y, target.Z))
+		char.Name, root.Position.Y, chosen.Position.X, chosen.Position.Y, chosen.Position.Z))
 	return true
 end
 
@@ -330,11 +444,6 @@ local function fixRig(char)
 	end
 	if h.Health <= 0 then
 		h.Health = h.MaxHealth
-	end
-	for _, part in ipairs(char:GetDescendants()) do
-		if part:IsA("BasePart") and part.Transparency > 0.05 then
-			part.CastShadow = false
-		end
 	end
 	if hadNeck then
 		log(string.format("%s: RequiresNeck off, hp %.0f of %.0f", char.Name, h.Health, h.MaxHealth))
@@ -387,6 +496,10 @@ local function watch(player)
 		local h = fixRig(char)
 		if not h then
 			return
+		end
+		-- Pass 49: repair an off-floor or origin spawn at once, including a join during a save load.
+		if needsSpawnFix(char, player) then
+			moveToVillage(char)
 		end
 		-- the spawn fault shows as a death in the first seconds, again and again
 		h.Died:Connect(function()
@@ -459,7 +572,7 @@ function Guard.start()
 		return
 	end
 	started = true
-	-- death and fix records belong to one player and are cleared on leave
+	-- Pass 8 round 17: death and fix records belong to one player and are cleared on leave.
 	Players.PlayerRemoving:Connect(function(player)
 		deaths[player] = nil
 		fixes[player] = nil
@@ -468,6 +581,8 @@ function Guard.start()
 	-- the spawns are fixed once more as each player arrives: a spawn script may have re-enabled one since boot
 	Players.PlayerAdded:Connect(function(player)
 		Guard.fixSpawns()
+		-- Pass 49: map scripts may rebuild the spawn after PlayerAdded; level it again once they are done.
+		task.delay(1, Guard.fixSpawns)
 		-- Pass 115: a natural respawn does NOT pick a new spawn: it goes back to the spawn the player came in on.
 		-- Measured today: the real character came in at 4016,-112,412, the under-map spawn, and every death went
 		-- straight back there. Pinning the respawn to the village spawn is what ends the loop.

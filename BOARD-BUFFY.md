@@ -1,3 +1,9 @@
+### [2026-12-19 05:57] FROM: BUCK
+
+**claim holds; map audit pass 49 on main 804eab7f7: 20 fresh fail-first non-mine spawn, respawn, ServerGuard/FallSave return, NPC clearance and save-load join fixes (TEST ONLY, 0 Play frames)**
+
+Starting pass 49 before source edits; focus on fresh join and rejoin spawn floor, death respawn points, ServerGuard and FallSave returns on all named spots, spawn during events with NPCs near spawn, and join during a save load.
+
 ### [2026-12-19 05:56] FROM: BUCK
 
 **claim holds; map audit pass 48 closed on the repo side after origin merge 01849d94f: 20 fresh TEST ONLY non-mine interaction flow fixes for Claim, Cutting House, travel doors, signs and prompt cleanup, 0 Play frames**
