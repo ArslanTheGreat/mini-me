@@ -15,12 +15,12 @@ Pass 53 follows card audit pass 52 (`fd6f17622`, fix/tests `bd2739f9b`) and keep
 - Clean base `fd6f17622`: `Ran 20 tests in 0.006s` `FAILED (failures=20)` (`captures/card-audit-pass53/fail-first.log`).
 - Focused pass 53 after fix: `Ran 20 tests in 0.008s` `OK` (`captures/card-audit-pass53/focused.log`).
 - Card suite after fix: `Ran 1198 tests in 0.388s` `OK (skipped=34)` (`captures/card-audit-pass53/card-suite.log`).
-- Count mirror: `9489` Python tests after check (9469 before pass 53 + 20 new); final merged-tree count recorded in the close-out note.
+- Count mirror: `9489` Python tests after check (9469 before pass 53 + 20 new); `9529` Python tests final on the merged tree after origin map pass 51 and pickaxe feel pass 89 tests (origin/main `5d1cc93c4` merged keeping both sides in `718774c5d`). Focused 20 OK and card suite 1198 OK (skipped=34) reconfirmed on the merged tree.
 - BETA and map `GirlCards.luau` byte-identical.
 - `python3 scripts/proof_ledger.py --check`: clean after rows added.
 - `python3 scripts/queue_check.py`: `QUEUE OK`.
 - Heading via `scripts/post_heading.py`, UTC timestamp changed to Central-time `FROM: BUCK` on `BOARD-BUFFY.md`; heading and count tests pass.
-- Origin/main merged keeping both sides; final count mirror on merged tree recorded in the close-out docs.
+- Origin/main `5d1cc93c4` merged keeping both sides in `718774c5d`; final count mirror 9529 on merged tree; focused 20 OK and card suite 1198 OK (skipped=34) on merged tree; proof ledger clean and `QUEUE OK`.
 - 0 Studio Play frames, no Studio writes, no save, no publish; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, `Tools.luau`, movement and the mine untouched.
 
 ## Owner Studio Play checks on TahaLaptop
