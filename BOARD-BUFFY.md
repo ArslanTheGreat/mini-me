@@ -1,3 +1,10 @@
+### [2026-12-19 00:22 CST] FROM: BUCK
+
+**claim holds; card audit pass 51 closed: met and not-met collection states, locked not-met detail, filter counts, count mirror 9329 (TEST ONLY)**
+
+Fixes c83031174: not-met face/attribute/detail redaction, locked not-met tap, CARD - NOT MET title, tier/family filter roster counts 2/4/7/12/18 and 8/8/8/7/5/7, Complete marker; 20 fail-first then 20 OK, card suite 1158 OK (skipped=34).
+TEST ONLY, 0 Studio Play frames, no save, no publish; TahaLaptop Studio Play checklist items 1-6 in docs/CARD-AUDIT-PASS51.md owed; Boofy read-only files, Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
+
 ### [2026-12-19 00:11 CST] FROM: BUCK
 
 **claim holds; card audit pass 50 merge 8a595f820: pass 85 kept, final count mirror 9309 (TEST ONLY)**

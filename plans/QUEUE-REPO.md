@@ -1,3 +1,8 @@
+## 2026-12-19 00:22 CST - card audit pass 51 closed (TEST ONLY)
+
+- Card audit pass 51 landed on main `63e930868` base with fix/tests `c83031174`: 20 fresh fail-first met and not-met collection state rounds; focused 20 OK; card suite 1158 OK (skipped=34); count mirror 9329; proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/card-audit-pass51/, doc CARD-AUDIT-PASS51.md; BETA/map CardArt and GirlCardsClient byte-identical.
+- Fixes: not-met face and attribute redaction, locked detail page and title, not-met tap to locked detail, tier/family filter roster counts, all-visible-met completion marker, 320 px count and filter fit kept. Owed: TahaLaptop Studio Play check of pass 51 items 1-6; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
+
 ## 2026-12-19 00:03 CST - card audit pass 50 closed (TEST ONLY)
 
 - Card audit pass 50 landed on main `52ac9c6f3` with fix/tests `de7de092b`: 20 fresh fail-first companion placement/facing/hide-show/live-data and server card-state rounds; phone lead offset used in loop, wall/prop/ground/cliff/head clearance, upright camera-facing anchors, dt guard, death/respawn hide, orphan sweep, late-girl rebuild, live roster+liveRow signature, ordered party cleaner, saved rejoin preservation, small cleaned snapshot, finite state and safe push. Focused 20 OK, card suite 1138 OK (skipped=34), count mirror 9309 after origin merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass50/, doc CARD-AUDIT-PASS50.md, BETA/map GirlCompanions and GirlCards byte-identical, stale pin test_card_audit_pass42_round17 refreshed.
