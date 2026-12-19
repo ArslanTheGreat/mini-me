@@ -16,10 +16,16 @@ local CardArt = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("C
 local Roster = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Roster"))
 -- Pass 127: the server may start after this client, so wait with a timeout and keep asking. A single failed
 -- boot must not leave the cards dead for the whole session.
+local function functionOk(inst)
+	return inst ~= nil and inst:IsA("RemoteFunction")
+end
+local function eventOk(inst)
+	return inst ~= nil and inst:IsA("RemoteEvent")
+end
 local function waitForRemotes(timeout, tries)
 	for attempt = 1, tries do
 		local found = ReplicatedStorage:FindFirstChild("GirlCardRemotes")
-		if found and found:FindFirstChild("State") and found:FindFirstChild("SetParty") and found:FindFirstChild("Changed") and found:FindFirstChild("Reveal") then
+		if found and functionOk(found:FindFirstChild("State")) and functionOk(found:FindFirstChild("SetParty")) and eventOk(found:FindFirstChild("Changed")) and eventOk(found:FindFirstChild("Reveal")) then
 			print(string.format("[Cards] remotes found on attempt %d", attempt))
 			return found
 		end
@@ -1721,6 +1727,9 @@ bindDetailViewport()
 workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindDetailViewport)
 
 openDetail = function(target)
+	if cinema and cinema.Visible then
+		return false
+	end
 	local girl = nil
 	if type(target) == "table" then
 		girl = target
@@ -3019,7 +3028,12 @@ placeRevealChip()
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeRevealChip)
 
 local pendingGirl = nil
+local pendingAfter = {}
 local playReveal -- defined below, after the reveal UI
+
+local function syncRevealChip()
+	revealChip.Visible = pendingGirl ~= nil and not cinema.Visible and not (page and page.Visible)
+end
 
 local function announceCard(girlId)
 	if type(girlId) ~= "string" and type(girlId) ~= "number" then
@@ -3029,7 +3043,16 @@ local function announceCard(girlId)
 	if type(girlId) == "number" and (girlId ~= girlId or girlId == math.huge or girlId == -math.huge) then
 		return
 	end
-	pendingGirl = girlId
+	if pendingGirl == nil or pendingGirl == girlId then
+		pendingGirl = girlId
+	end
+	if pendingGirl ~= girlId then
+		if not table.find(pendingAfter, girlId) then
+			table.insert(pendingAfter, girlId)
+		end
+		syncRevealChip()
+		return
+	end
 	placeRevealChip()
 	-- pass 130: ASCII only. The middle dot rendered as two broken characters in the place (`-`).
 	local chipName = girl and type(girl.name) == "string" and girl.name or ""
@@ -3071,6 +3094,7 @@ local function announceCard(girlId)
 	end
 	revealChip.Size = UDim2.fromOffset(chipW, if chipViewW < 390 then 34 else 42)
 	revealChip.Visible = not cinema.Visible
+	syncRevealChip()
 	local printId = string.gsub(tostring(girlId), "%c+", " ")
 	if not string.find(printId, "%S") then
 		printId = "?"
@@ -3097,6 +3121,7 @@ local function endReveal()
 	playerGui:SetAttribute("HG_RevealCardOpen", false)
 	syncLayer()
 	revealChip.Visible = pendingGirl ~= nil
+	syncRevealChip()
 end
 
 playReveal = function(girlId)
@@ -3105,7 +3130,10 @@ playReveal = function(girlId)
 	end
 	local girl = girlById(girlId)
 	if not girl then
-		return
+		return false
+	end
+	if cinema.Visible then
+		return false
 	end
 	cinemaToken += 1
 	local token = cinemaToken
@@ -3189,15 +3217,25 @@ playReveal = function(girlId)
 			end
 		end
 	end)
+	return true
 end
 
 revealChip.Activated:Connect(function()
 	revealChip.Visible = false
 	local id = pendingGirl
 	pendingGirl = nil
+	local started = false
 	if id then
-		playReveal(id)
+		started = playReveal(id)
+		if started == false then
+			pendingGirl = id
+		end
 	end
+	if pendingGirl == nil and #pendingAfter > 0 then
+		local nextId = table.remove(pendingAfter, 1)
+		announceCard(nextId)
+	end
+	syncRevealChip()
 end)
 
 -- Tapping anywhere on the full-screen reveal dismisses it, and the tap never falls through to
@@ -3239,6 +3277,7 @@ end
 
 closePage = function()
 	page.Visible = false
+	syncRevealChip()
 	if detail then
 		detail.Visible = false
 	end
@@ -3256,6 +3295,9 @@ closePage = function()
 	syncLayer()
 end
 local function openPage()
+	if (cinema and cinema.Visible) or playerGui:GetAttribute("HG_RevealCardOpen") == true then
+		return false
+	end
 	if type(_G.HG_closePanels) == "function" then
 		pcall(_G.HG_closePanels)
 	end
@@ -3265,6 +3307,7 @@ local function openPage()
 	playerGui:SetAttribute("EdgeMenu", "CARDS")
 	page.Visible = true
 	syncLayer()
+	syncRevealChip()
 	layoutFilters()
 	drawPageNow()
 end

@@ -19,7 +19,7 @@ Date: 2026-12-19 03:10 CST (Saturday). Fix commit `24a293146`. TEST ONLY, 0 Stud
 - `scripts/test/test_pickaxe_feel_pass96_round01..20.py`. Failing first on pre-fix source: `Ran 20 tests in 0.054s FAILED (failures=20)`. After fix: `Ran 20 tests in 0.040s OK`.
 - Focused pickaxe: `Ran 2241 tests in 1.941s OK (skipped=227)`.
 - Movement: `Ran 65 tests in 0.203s OK (skipped=11)`.
-- Count mirror 9869 before merge; final merged count recorded after origin merge.
+- Count mirror 9869 before merge; 9889 final on merged tree (origin card audit pass 57 plus 20 pass 96 tests).
 
 ## Proof (`captures/pickaxe-feel-pass96/`)
 20 source SVG mockups with `frame.svg` and `note.md` each, `NOTES.md`, `LOOK-CHECK.md`, `logs/`. Source mockups, not live Studio Play. 0 Studio Play frames.

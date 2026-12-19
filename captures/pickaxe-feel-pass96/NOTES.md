@@ -24,4 +24,4 @@ One hit per click, stat-driven hit, pick head position visual only, bare hand do
 - After fix: `Ran 20 tests in 0.040s OK`.
 - Focused pickaxe: `Ran 2241 tests in 1.941s OK (skipped=227)`.
 - Movement: `Ran 65 tests in 0.203s OK (skipped=11)`.
-- Count mirror 9869 before merge; final merged count recorded in `docs/PICKAXE-FEEL-PASS96.md`.
+- Count mirror 9869 before merge; 9889 final on merged tree (origin card audit pass 57 plus 20 pass 96 tests).

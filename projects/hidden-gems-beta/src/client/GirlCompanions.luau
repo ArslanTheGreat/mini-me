@@ -61,6 +61,7 @@ folder.Parent = workspace
 local cards = {} -- { part, gui, girlId, slot, sig }
 local smoothed = {} -- trail CFrame per card slot, cleared when cards rebuild
 local lastParty = ""
+local spawnToken = 0
 
 local function partyList()
 	return type(state.party) == "table" and state.party or {}
@@ -1039,7 +1040,11 @@ changedEvent.OnClientEvent:Connect(function(fresh)
 		if type(state.girls) ~= "table" then state.girls = {} end
 		if type(state.party) ~= "table" then state.party = {} end
 	end
-	redraw()
+	local redrawOk, redrawErr = pcall(redraw)
+	if not redrawOk then
+		print("[Companions] changed refresh skipped: " .. tostring(redrawErr))
+	end
+	applyCardVisibility()
 end)
 
 if revealEvent then
@@ -1058,13 +1063,21 @@ if revealEvent then
 end
 
 player.CharacterAdded:Connect(function()
+	spawnToken += 1
+	local token = spawnToken
+	table.clear(smoothed)
 	task.wait(0.6)
+	if token ~= spawnToken then
+		return
+	end
 	table.clear(smoothed)
 	refresh()
 	applyCardVisibility()
 end)
 
 player.CharacterRemoving:Connect(function()
+	spawnToken += 1
+	table.clear(smoothed)
 	hideAllCards()
 end)
 

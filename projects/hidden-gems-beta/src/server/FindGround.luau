@@ -31,9 +31,6 @@ end
 local function solidGroundAt(at: Vector3, top: number, reach: number, ignore): boolean
 	if typeof(at) ~= "Vector3" or not (finiteNumber(at.X) and finiteNumber(at.Y) and finiteNumber(at.Z)) then return false end
 	if not finiteNumber(top) or not finiteNumber(reach) or reach <= 0 then return false end
-	if type(ignore) ~= "table" then
-		ignore = {}
-	end
 	overlapParams.FilterDescendantsInstances = ignore
 	local parts = workspace:GetPartBoundsInBox(
 		CFrame.new(at.X, top - reach / 2, at.Z),
@@ -133,7 +130,7 @@ function Ground.start()
 			ledge.Material = M.Slate
 			ledge.Parent = folder
 			print(string.format("[Ground] no floor under the timber seam, so a ledge was added at y %.1f", ledge.Position.Y))
-			groundedBelow = solidGroundAt(seam.Position, seam.Position.Y + 1, 7.2, {})
+			groundedBelow = solidGroundAt(seam.Position, seam.Position.Y + 1, 7.2, { folder })
 		end
 		print(string.format("[Ground] under the timber seam (%.0f, %.0f, %.0f) the floor is %s",
 			seam.Position.X, seam.Position.Y, seam.Position.Z,

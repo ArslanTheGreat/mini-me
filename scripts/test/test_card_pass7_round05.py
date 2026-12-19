@@ -17,7 +17,7 @@ def src() -> str:
 class CardPass7Round05(unittest.TestCase):
     def test_companion_changed_guard(self) -> None:
         body = src()
-        # Map pass 19 round 11 (37c53c6c): the push handler normalizes state and calls redraw(), not refresh().
+        # Pass 57: the normalized state swap redraw is guarded and re-applies card visibility.
         clean = (
             'changedEvent.OnClientEvent:Connect(function(fresh)\n'
             '\tif type(fresh) == "table" then\n'
@@ -25,7 +25,11 @@ class CardPass7Round05(unittest.TestCase):
             '\t\tif type(state.girls) ~= "table" then state.girls = {} end\n'
             '\t\tif type(state.party) ~= "table" then state.party = {} end\n'
             '\tend\n'
-            '\tredraw()\n'
+            '\tlocal redrawOk, redrawErr = pcall(redraw)\n'
+            '\tif not redrawOk then\n'
+            '\t\tprint("[Companions] changed refresh skipped: " .. tostring(redrawErr))\n'
+            '\tend\n'
+            '\tapplyCardVisibility()\n'
             'end)'
         )
         self.assertIn(clean, body)

@@ -352,6 +352,19 @@ function Cards.setParty(player: Player, list)
 	if #nextParty == 0 then
 		return false, "A party needs at least one girl."
 	end
+	if type(s.party) ~= "table" then s.party = { STARTER } end
+	local same = #nextParty == #s.party
+	if same then
+		for i = 1, #nextParty do
+			if nextParty[i] ~= s.party[i] then
+				same = false
+				break
+			end
+		end
+	end
+	if same then
+		return true
+	end
 	s.party = nextParty
 	push(player)
 	persist(player)
@@ -596,7 +609,6 @@ function Cards.start()
 	end
 	folder = Instance.new("Folder")
 	folder.Name = "GirlCardRemotes"
-	folder.Parent = ReplicatedStorage
 
 	local function failedState(line: string)
 		return { girls = {}, party = {}, max = BOND_MAX, partyMax = PARTY_MAX, total = #Roster.all, counts = Roster.counts,
@@ -662,6 +674,8 @@ function Cards.start()
 	changedEvent = Instance.new("RemoteEvent")
 	changedEvent.Name = "Changed"
 	changedEvent.Parent = folder
+	-- Pass 57: parent the folder only after all five remotes exist so a cold client never sees a partial set.
+	folder.Parent = ReplicatedStorage
 
 	Players.PlayerAdded:Connect(function(player)
 		of(player)
