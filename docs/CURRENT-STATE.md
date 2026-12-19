@@ -2,6 +2,10 @@
 
 This page is the quick current-state check. If an older page disagrees with this one, this one is newer.
 
+## Update 2026-12-18 21:52 CST Central (Friday) (BUCK) - card audit pass 43 closed on the repo side (TEST ONLY)
+
+Card audit pass 43 closed on current main `71de6f4ff` with fix/tests `1d886f0e1` and 20 fresh TEST ONLY guard rounds in `docs/CARD-AUDIT-PASS43.md`: face fit rows and split, detail layout/scroll at 320 and 1920, narrow viewport card limit and placement, B and overlay hide guards, collection scroll reset/clamp and toggle reflow, server pcall/table guards. Failing first 20 tests (18 failures, 2 errors); focused 20 OK; card suite 998 OK (skipped=34); count mirror 8734; proof `captures/card-audit-pass43/`; 20 TEST ONLY ledger rows. 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau and movement/mine untouched.
+
 ## Update 2026-12-17 15:38 Central (Thursday) (BUCK) - state snapshot for pBuf and the owner (docs only)
 
 State snapshot only: no game source, no test edit, no `SAVE-LOCK.md` edit, no save, no publish. All sections below stay as written.

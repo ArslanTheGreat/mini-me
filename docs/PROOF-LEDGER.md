@@ -5207,3 +5207,23 @@ Card audit pass 42 | 17 | Server push guard: rejects bad players, pcalls state l
 Card audit pass 42 | 18 | Server public player guards: state, addBond, meet and setMode reject nil/bad players with safe return values before of(player). TEST ONLY. | 1f9f5d407 | TEST ONLY |
 Card audit pass 42 | 19 | Server remote pcall handlers: State, SetParty and SetMode wrap work in pcall and return failedState with ok = false on error. TEST ONLY. | 1f9f5d407 | TEST ONLY |
 Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each BindableFunction and returns error text instead of throwing; tests and proof: 20 tests failed first (24 failures) then 20 OK, card suite 978 OK (skipped 34), proof captures/card-audit-pass42/, doc CARD-AUDIT-PASS42, count mirror 8694 on the merged tree with origin map pass 42 and NPC pass 43 kept. TEST ONLY. | 1f9f5d407 | TEST ONLY |
+| Card audit pass 43 | 01 | Face rows inside lower DATA half: CardArt.FACE_ROWS declares seven rows and geometry test keeps all inside 128 x 84 with no overlap. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 02 | Face row fit guard: CardArt.faceRowsFit checks DATA bounds and pairwise overlap at runtime. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 03 | Face split guard: CardArt.faceSplitOk keeps HERO above DATA, equal x/w, taller image half. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 04 | Stats bottom slack: CardArt.HERO_STATS and faceBottomSlack keep 2 px below stats inside DATA. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 05 | Detail card origin: detailMetrics exposes cardX/cardY centered inside inner width at 320 and 1920. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 06 | Detail scroll clamp: clampDetailScroll guards NaN/inf and layoutDetail uses it. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 07 | Detail widths: detailMetrics returns maxCardW; 166x252 at 320 and 243x368 at 1920. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 08 | Detail scroll flags: layoutDetail reasserts ScrollingDirection.Y and ScrollingEnabled true. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 09 | Narrow viewport: cardViewportLimit caps cards 1/2/3 by width and redraw enforces it. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 10 | Reveal pcall: safeReveal guards VillageReveal, GirlCards and DeepWellGui reveal before legacy shown calls. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 11 | RenderStepped limit: visibility loop hides cards above cardViewportLimit. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 12 | B during overlay: B key returns early while overlayOpen is true. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 13 | Talk attribute: HG_TalkOpen checked in pcall and truthy values hide cards. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 14 | B viewport limit: B toggle applies cardViewportLimit like redraw and RenderStepped. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 15 | Collection layout clamp: layoutFilters clamps scroll.CanvasPosition after scroll resize. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 16 | closePage grid reset: closePage resets collection scroll position with detail scroll. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 17 | togglePage reflow: visible page reopen re-runs layoutDetail when detail is open. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 18 | Server of pcall: of(player) wraps saved(player) in pcall with nil fallback. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 19 | Server push tables: push repairs party, met, bond and mode tables before attributes. TEST ONLY. | 1d886f0e1 | TEST ONLY |
+| Card audit pass 43 | 20 | Server reveal pcall: addBond wraps revealEvent:FireClient in pcall; tests and proof: 20 tests failed first (failures=18, errors=2) then 20 OK, card suite 998 OK (skipped 34), proof captures/card-audit-pass43/, doc CARD-AUDIT-PASS43, count mirror 8734 on merged tree. TEST ONLY. | 1d886f0e1 | TEST ONLY |
