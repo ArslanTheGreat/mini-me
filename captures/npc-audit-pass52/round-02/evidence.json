@@ -1,0 +1,9 @@
+{
+  "round": 2,
+  "title": "People join hooks leak and are unguarded",
+  "fault": "Each join connected CharacterAdded outside pcall and never dropped the connection when the player left.",
+  "fix": "One hook per player is stored in characterHooks, connected in pcall and disconnected on PlayerRemoving.",
+  "fix_commit": "5457c4811",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

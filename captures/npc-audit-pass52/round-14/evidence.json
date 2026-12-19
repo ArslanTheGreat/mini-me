@@ -1,0 +1,9 @@
+{
+  "round": 14,
+  "title": "NpcTalk leaving player keeps return attribute after endTalkFace",
+  "fault": "After endTalkFace set HG_TalkReturn the leaving handler did not clear it.",
+  "fix": "PlayerRemoving clears HG_TalkReturn in pcall after endTalkFace.",
+  "fix_commit": "5457c4811",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

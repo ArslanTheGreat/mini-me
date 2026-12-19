@@ -14,7 +14,8 @@
 --           5346881935 Brown Pants.
 
 local TownFolk = {}
-local People = require(script.Parent:WaitForChild("People", 5))
+local PeopleModule = script.Parent:WaitForChild("People", 5)
+local People = if PeopleModule then require(PeopleModule) else nil
 
 local SKIN = {
 	Color3.fromRGB(232, 196, 168),
@@ -863,6 +864,10 @@ local started = false
 local builtFolder = nil
 
 function TownFolk.start()
+	-- Pass 52 round 05: a late People sibling stops boot quietly instead of a red require error.
+	if not People then
+		return nil
+	end
 	-- Pass 11 round 6: a second start keeps the live TownFolk folder instead of destroying the built
 	-- rigs and making nine new people under live gear and talk links.
 	if started and builtFolder then
@@ -884,6 +889,13 @@ function TownFolk.start()
 		holder = nil
 	end
 	if holder then
+		-- Pass 52 round 06: only a real Folder is replaced; another object named TownFolk stops boot cleanly.
+		local okFolder, isFolder = pcall(function()
+			return holder:IsA("Folder")
+		end)
+		if not okFolder or not isFolder then
+			return nil
+		end
 		-- Pass 20 round 14: guard the old folder destroy on a restart.
 		pcall(function()
 			holder:Destroy()
@@ -897,6 +909,9 @@ function TownFolk.start()
 	end)
 	if not okMakeHolder then
 		holder = nil
+	end
+	if not holder then
+		return nil
 	end
 	builtFolder = holder
 

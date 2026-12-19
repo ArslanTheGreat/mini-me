@@ -1,0 +1,9 @@
+{
+  "round": 16,
+  "title": "TalkBox shared HUD waits are unbounded",
+  "fault": "Shared, HudLayout and CloseButton waited with no timeout, and a missing module errored at boot.",
+  "fix": "Waits are bounded at 10 s and 5 s and the script returns {} quietly when either module is missing.",
+  "fix_commit": "5457c4811",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

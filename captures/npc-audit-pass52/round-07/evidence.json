@@ -1,0 +1,9 @@
+{
+  "round": 7,
+  "title": "DeepWell second start duplicates remotes and connections",
+  "fault": "Calling start twice recreated remotes and added duplicate PlayerAdded, PlayerRemoving and save loops.",
+  "fix": "A started flag makes a second start return the live module.",
+  "fix_commit": "5457c4811",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

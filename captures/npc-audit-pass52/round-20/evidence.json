@@ -1,0 +1,9 @@
+{
+  "round": 20,
+  "title": "Guidance talkDone and accept error on a nil player",
+  "fault": "talkDone and accept called record with any player value, so nil or non-Instance input could error before returning.",
+  "fix": "Both functions return false at the top for a non-Instance player.",
+  "fix_commit": "5457c4811",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

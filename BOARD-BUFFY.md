@@ -10,6 +10,41 @@ Fix/tests 623be67c2; close proof, doc docs/MAP-AUDIT-PASS54.md, captures/map-aud
 
 Focus: Hoverboard.luau (owner board: speed, health, root, Died cleanup, drop restore), map-only Ride.luau (mount/drop, toggle ownership, CharacterAdded/PlayerRemoving, heartbeat dead check, clear no floor/ahead slope/ahead gap) and RideClient.luau (hoverboard pick and BOARD label); normal play and look unchanged; 0 Studio Play frames, no Studio writes, no save, no publish. Merges origin keeping both sides.
 
+### [2026-12-19 01:16 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 52 final origin merge: origin/main 24eb0380c kept both sides, final count mirror 9669, focused 20 OK and all NPC 1052 OK (TEST ONLY)**
+
+Merge commit 453041fcf; pass 52 fixes 5457c4811, proofs 1211fa2ea, ledger rows and headings intact; after merge focused 20 OK, all NPC 1052 OK (skipped=172), map pass 52 wait pins 5 OK, proof ledger clean, QUEUE OK, heading tests 13 OK.
+Final count mirror 9669 (9649 origin plus 20 pass 52); TEST ONLY, 0 Studio Play frames, no save, no publish; TahaLaptop Studio Play checklist owed.
+
+### [2026-12-19 01:13 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 52 closed on the repo side: 20 fresh TEST ONLY boot-time, leave and server-trust rounds, focused 20 OK, all NPC 1052 OK (skipped=172), 0 Play frames**
+
+People: walker untrack, guarded join hook and leave cleanup, guarded place params; TownFolk: nil People and folder guards; DeepWell: zero-player control, idempotent start, guarded load/save, bounded waits, Pull request validation; NpcTalk: leave talk attribute clear, close action and nil click guards; TalkBox: bounded waits and nil PlayerGui guard; Guidance: guarded join/leave, wired prune, player guards.
+Fix/tests 5457c4811; proof captures/npc-audit-pass52/, doc docs/NPC-AUDIT-PASS52.md; count mirror 9609; TEST ONLY, 0 Studio Play frames, no save, no publish. Merges and final count recorded after fetch.
+
+### [2026-12-19 01:14 CST] FROM: BUCK
+
+**claim holds: card audit pass 54 second merge origin dbe846ebb keeping both sides (TEST ONLY)**
+
+Merge 87d39b8d5 kept card audit pass 54 and origin map audit pass 53; final count mirror 9649 tests.
+Final merged tree: focused pass 54 20 OK, card suite 1218 OK (skipped=34), proof ledger clean, QUEUE OK; TEST ONLY, 0 Studio Play frames; TahaLaptop checklist owed.
+
+### [2026-12-19 01:12 CST] FROM: BUCK
+
+**claim holds: card audit pass 54 merged origin eb0034655 keeping both sides (TEST ONLY)**
+
+Merge d45b6b367 kept card audit pass 54 and origin pickaxe feel pass 90-91, NPC audit pass 51 and map audit pass 52; count mirror 9629 tests.
+Merged tree: focused pass 54 20 OK, card suite 1218 OK (skipped=34), proof ledger clean, QUEUE OK; TEST ONLY, 0 Studio Play frames; TahaLaptop checklist owed.
+
+### [2026-12-19 01:09] FROM: BUCK
+
+**claim holds: card audit pass 54 closed (TEST ONLY)**
+
+Find spots now sit on the real map floor: street/plaza y=0, cutting row clear of the bench plinth; 20 fail-first rounds, card suite 1218 OK.
+TEST ONLY, 0 Studio Play frames; mine spots left untouched as owner notes; count mirror 9549; proof captures/card-audit-pass54/ and docs/CARD-AUDIT-PASS54.md.
+
 ### [2026-12-19 07:11] FROM: BUCK
 
 **claim holds; map audit pass 53 final after origin merge 5a7991ca1: 20 fresh TEST ONLY non-mine map remote, probe, argument and rate-limit safety fixes, final count mirror 9629, 0 Play frames**
@@ -27,6 +62,7 @@ Fix/tests 09f343d7e; focused 20 OK; own-lane pins 180 OK; map suite 1801 tests w
 **claim holds; map audit pass 53 starts on main 60c9852de: 20 fresh fail-first TEST ONLY non-mine map remote, probe, argument and rate-limit safety fixes**
 
 Focus: CuttingControl probe allowlist and arg/rate guards, Guide and Save and Hoverboard remotes, Claim/Clutter/TravelDoors/DeepGates prompts, save/teleport helpers; normal play and look unchanged; 0 Studio Play frames, no Studio writes, no save, no publish. Merges origin keeping both sides.
+
 ### [2026-12-19 01:08 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 91 closed: dead stage reads and state fields removed, phone layout fields live, stale phone comments fixed, pass 91 ready prints**

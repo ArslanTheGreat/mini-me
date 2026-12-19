@@ -79,10 +79,35 @@ pcall(function()
 		end)
 	end
 end)
+-- Pass 52: keep one character hook per player and drop it when the player leaves.
+local characterHooks = {}
 pcall(function()
 	Players.PlayerAdded:Connect(function(plr)
-		plr.CharacterAdded:Connect(function(ch)
-			tagPlayerCharacter(ch)
+		pcall(function()
+			local old = characterHooks[plr]
+			if old and type(old.Disconnect) == "function" then
+				old:Disconnect()
+			end
+		end)
+		local okHook, hook = pcall(function()
+			return plr.CharacterAdded:Connect(function(ch)
+				tagPlayerCharacter(ch)
+			end)
+		end)
+		if okHook then
+			characterHooks[plr] = hook
+		end
+	end)
+end)
+pcall(function()
+	Players.PlayerRemoving:Connect(function(plr)
+		-- Pass 52 round 04: a leaving player leaves no character hook or table entry behind.
+		pcall(function()
+			local hook = characterHooks[plr]
+			if hook and type(hook.Disconnect) == "function" then
+				hook:Disconnect()
+			end
+			characterHooks[plr] = nil
 		end)
 	end)
 end)
@@ -952,11 +977,18 @@ local function place(model: Model, floorCF: CFrame)
 			end
 		end
 	end
-	local params = RaycastParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { model }
-	params.IgnoreWater = true
-	params.RespectCanCollide = true
+	-- Pass 52 round 03: guard the place raycast params at boot.
+	local okParams, params = pcall(function()
+		local p = RaycastParams.new()
+		p.FilterType = Enum.RaycastFilterType.Exclude
+		p.FilterDescendantsInstances = { model }
+		p.IgnoreWater = true
+		p.RespectCanCollide = true
+		return p
+	end)
+	if not okParams or not params then
+		return nil
+	end
 	-- Pass 45 round 12: ignore other NPCs so a walker never lands on another walker.
 	pcall(function()
 		local ignore = { model }
@@ -1380,6 +1412,10 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 		moving = false,
 	}
 	untrack(model)
+	-- Pass 52 round 01: drop any old tracked entry for this model before a new route.
+	pcall(function()
+		untrack(model)
+	end)
 	-- Pass 40 round 12: guard the walker tracked insert inside pcall.
 	pcall(function()
 		table.insert(tracked, entry)

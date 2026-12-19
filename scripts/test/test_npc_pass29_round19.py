@@ -17,7 +17,7 @@ class NpcPass29Round19(unittest.TestCase):
                 flat = " ".join(block.split())
                 block = code[code.index('function DeepWell.start()'):]
                 flat = " ".join(block.split())
-                self.assertIn('Players.PlayerAdded:Connect(function(player) load(player) pcall(function() open:FireClient(player, DeepWell.state(player)) end) end)', flat, path)
+                self.assertIn('Players.PlayerAdded:Connect(function(player) pcall(load, player) pcall(function() open:FireClient(player, DeepWell.state(player)) end) end)', flat, path)
 
 if __name__ == "__main__":
     unittest.main()

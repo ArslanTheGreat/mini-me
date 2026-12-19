@@ -1,3 +1,17 @@
+## 2026-12-19 01:16 CST (Saturday) - NPC audit pass 52 final origin merge (TEST ONLY)
+
+- Origin/main `24eb0380c` (map audit pass 53 and card audit pass 54) kept both sides in `453041fcf`; final count mirror 9669 (9649 from origin plus 20 pass 52 tests); after merge focused 20 OK, all NPC 1052 OK (skipped=172), map pass 52 wait pins 5 OK, proof ledger clean, QUEUE OK, heading tests 13 OK; fix/tests `5457c4811`, proofs `1211fa2ea`; TahaLaptop Studio Play checklist owed.
+
+## 2026-12-19 01:13 CST (Saturday) - NPC audit pass 52 closed (TEST ONLY)
+
+- NPC audit pass 52 landed on `51e6c6661` with fix/tests `5457c4811`: 20 fresh fail-first boot-time, leave and server-trust rounds (People 3, TownFolk 2, DeepWell 6, NpcTalk 4, TalkBox 2, Guidance 3); focused 20 OK, all NPC 1052 OK (skipped=172), count mirror 9609 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass52/, doc NPC-AUDIT-PASS52.md.
+- Owed: TahaLaptop Studio Play check of pass 52 checklist in docs/NPC-AUDIT-PASS52.md; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+## 2026-12-19 01:10 CST - card audit pass 54 closed (TEST ONLY)
+
+- Card audit pass 54 landed on main `68d1e87dd` base with fix/tests `99d2eba96`: 20 fresh fail-first find spot map floor, bench clearance, reachability and crowding rounds; focused 20 OK; card suite 1218 OK (skipped=34); count mirror 9549 before origin merge, 9629 on first merge (d45b6b367), 9649 final after second merge (87d39b8d5, origin/main dbe846ebb keeping both sides); proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/card-audit-pass54/, doc CARD-AUDIT-PASS54.md; BETA/map Roster zone bases aligned.
+- Fixes: street and plaza zone bases at real map floor y=0, cutting base `(4148,0,760)` moving the row to z=758 clear of the bench plinth; all 23 ground spots on floor, inside zone bounds, clear of solids/pads/doors/bench and reachable within 14 studs; tree stops valid; mine data checked only as owner notes. Owed: TahaLaptop Studio Play check of pass 54 items 1-4; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
+
 ## 2026-12-19 00:58 CST (Saturday) - NPC audit pass 51 second merge (TEST ONLY)
 
 - Origin/main `60c9852de` (map audit pass 52) kept both sides in `50815f6dd`; final count mirror 9589 (9569 from origin plus 20 pass 51 tests); after merge focused 20 OK, all NPC 1032 OK (skipped=172), old pins 30 OK (skipped=28), proof ledger clean, QUEUE OK, heading tests 13 OK; fix/tests `2bb3d3832`, proofs `ab177fa4a`; TahaLaptop Studio Play checklist owed.
@@ -10,6 +24,7 @@
 
 - NPC audit pass 51 landed on `3d8dc0a80` with fix/tests `2bb3d3832`: 20 fresh fail-first first-minute onboarding rounds (Guidance 10, TalkBox 6, NpcTalk 4); focused 20 OK, all NPC 1032 OK (skipped=172), count mirror 9449 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass51/, doc NPC-AUDIT-PASS51.md.
 - Owed: TahaLaptop Studio Play check of pass 51 checklist in docs/NPC-AUDIT-PASS51.md; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 
 ## 2026-12-19 00:47 CST - card audit pass 53 closed (TEST ONLY)
 
