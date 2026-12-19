@@ -1,0 +1,23 @@
+# Round 17 perf counts - BETA place 102583151469622
+# Before: loaded saved v828 build, Studio Play, default viewport 991x452, noon (HG_HoldHour=12), HUD/character hidden for shots.
+# After: final saved v863 build (v852 lights + HUD pick badge fix), fresh Studio Play with full boot, same viewport/noon.
+
+## Before (v828) - _hg_tmp/r17/base_counts.log
+town   radius140 parts=4288 lights=148 FPS=18.1 frames=74 elapsed=4.09 worst_ms=359.7
+tavern radius140 parts=639  lights=16  FPS=25.5 frames=102 elapsed=4.01 worst_ms=293.2
+deep   radius140 parts=236  lights=28  FPS=21.8 frames=90 elapsed=4.13 worst_ms=311.0
+place parts=33713 lights=1002 scriptInstances=242 (StarterPlayer=46, ServerScriptService=9, ReplicatedStorage=0)
+baseline shots 1487x678: bank_a mean=77.7 dark=26.3% bright=0.0%; tavern_b mean=78.9 dark=19.3% bright=0.0%
+
+## After (v852/v863) - _hg_tmp/r17/final_check_v852_run.txt
+town   radius140 parts=4291 lights=148 FPS=22.7 frames=91 elapsed=4.02 worst_ms=110.4
+tavern radius140 parts=641  lights=17  FPS=25.2 frames=101 elapsed=4.01 worst_ms=110.2
+deep   radius140 parts=239  lights=28  FPS=21.4 frames=86 elapsed=4.03 worst_ms=107.5
+place parts=33714 lights=1004 scriptInstances=242 (StarterPlayer=46, ServerScriptService=9, ReplicatedStorage=0)
+Play lights total=1004 enabled=929 disabled=75 shadows=2 invisParent=203 zeroBR=1
+final no-change shots 1487x678: bank_a mean=141.9 dark=0.5% bright=0.0%; tavern_b mean=155.7 dark=2.2% bright=0.1%
+
+## Perf cleanup (saved in v850/v852/v863) - _hg_tmp/r17/save_stage2c.log
+Removed ServerStorage.HG_Retired folder: 33 unused retired scripts (3 disabled LocalScripts, 30 ModuleScripts; 0 references found).
+Edit Lua source containers across Workspace/ReplicatedStorage/ServerScriptService/ServerStorage/StarterPlayer/StarterGui: 244 -> 211 (-33).
+Play scriptInstances (StarterPlayer+ServerScriptService+ReplicatedStorage) stays 242. No look change; FPS run-to-run noise as above.

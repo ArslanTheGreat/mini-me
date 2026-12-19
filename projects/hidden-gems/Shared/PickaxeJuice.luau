@@ -324,6 +324,19 @@ PickaxeJuice.CONFIG = {
 	slashBreakWhite = 0.03,
 	slashBreakTail = 0.02,
 	slashBreakRim = 0.03,
+	-- Pickaxe feel pass 69: cap the follow joins and breaking row boosts, then fill out the breaking blow arc body.
+	slashFollowMax = 0.04,
+	slashTailFollowMax = 0.03,
+	firstSeamChipGrowCap = 1.7,
+	slashBreakWhiteMax = 0.035,
+	slashBreakRimMax = 0.18,
+	slashBreakSpanMax = 0.10,
+	slashBreakThick = 0.10,
+	slashBreakCenterWidth = 0.08,
+	slashBreakLeadFlare = 0.08,
+	slashBreakTailThin = 0.06,
+	slashBreakCrest = 0.04,
+	slashBreakStagger = 0.004,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the

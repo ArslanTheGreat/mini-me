@@ -4,7 +4,7 @@
 `SAVE-LOCK.md` read only, never edited. Pass 39 keeps R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15, no Boofy read-only file edit and no other lane edit.
 Pass 27 to 38 guards and the NPC Play fault fixes (`0a85ff126`) remain intact. Origin NPC pass 38 (`3cdd06bcf`, doc `docs/NPC-AUDIT-PASS38.md`) was closed while this cycle ran; it stays untouched. No townsperson outfit was changed to uniform black; that decision stays with the owner.
 
-Pass 38 was free on newest main `a761ca6d9` when this cycle started. While this cycle ran, origin closed NPC audit pass 38 (`3cdd06bcf`). To never overwrite a closed pass, this cycle renumbered to pass 39, dropped duplicate rounds that origin pass 38 already closed, rebuilt all 20 fresh rounds from the origin pass 38 baseline so every test failed first, and merged origin/main `299d74d7d` keeping both sides in `f1f46ce25`. Fix and test commit `c2e888415`. Origin DeepWell portal Rim `DepthMode` fix is kept and the pass 37 round 18 pin is refreshed to match. Origin/main moved again to `3cdb9d7d3` (pickaxe feel pass 68) during close-out and was merged keeping both sides; origin pass 68 entries stay intact. Origin/main moved again to `d32f11148` (card redesign and run 4 reconciliation) during close-out and was merged keeping both sides; origin card reconciliation entries stay intact.
+Pass 38 was free on newest main `a761ca6d9` when this cycle started. While this cycle ran, origin closed NPC audit pass 38 (`3cdd06bcf`). To never overwrite a closed pass, this cycle renumbered to pass 39, dropped duplicate rounds that origin pass 38 already closed, rebuilt all 20 fresh rounds from the origin pass 38 baseline so every test failed first, and merged origin/main `299d74d7d` keeping both sides in `f1f46ce25`. Fix and test commit `c2e888415`. Origin DeepWell portal Rim `DepthMode` fix is kept and the pass 37 round 18 pin is refreshed to match. Origin/main moved again to `3cdb9d7d3` (pickaxe feel pass 68) during close-out and was merged keeping both sides; origin pass 68 entries stay intact. Origin/main moved again to `d32f11148` (card redesign and run 4 reconciliation) during close-out and was merged keeping both sides; origin card reconciliation entries stay intact. Origin/main later moved to `0c8dd95c3` (pickaxe feel pass 69 and round 17 BETA map audit) and was merged keeping both sides; origin pass 69 and round 17 entries stay intact.
 
 ## What pass 39 adds
 
@@ -178,7 +178,7 @@ Pass 38 was free on newest main `a761ca6d9` when this cycle started. While this 
 - Failing first: `Ran 20 tests in 0.210s FAILED (failures=20)` (all 20 tests failed before the fix).
 - Focused pass 39: `Ran 20 tests in 0.217s OK`.
 - All NPC suite after merge: `Ran 792 tests in 9.652s OK (skipped=12)`.
-- Count mirror synced to 8430 tests (2 OK) on the final merged tree (8410 at pass 39 close before origin pass 68 merged).
+- Count mirror synced to 8445 tests (2 OK) on the final merged tree (8410 at pass 39 close before origin pass 68 merged).
 - `proof_ledger.py --check` and `queue_check.py` clean after close.
 - BETA and map copies byte-identical with `cmp` for TalkBox, NpcTalk, People, TownFolk and DeepWell.
 - Proof is Python source checks, not Studio Play.
