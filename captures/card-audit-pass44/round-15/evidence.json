@@ -1,0 +1,11 @@
+{
+  "round": 15,
+  "title": "HG_TalkOpen late normalized path",
+  "test": "scripts/test/test_card_pass44_round15.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "Late HG_TalkOpen path also calls the normalized talkFlagOpen helper.",
+  "proof": "captures/card-audit-pass44/round-15/checks.log"
+}

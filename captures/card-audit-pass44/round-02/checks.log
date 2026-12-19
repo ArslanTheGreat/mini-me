@@ -1,0 +1,27 @@
+=== FAIL FIRST (HEAD 08ead204c) exit 1 ===
+test_row_min_and_names (scripts.test.test_card_pass44_round02.T.test_row_min_and_names) ... FAIL
+
+======================================================================
+FAIL: test_row_min_and_names (scripts.test.test_card_pass44_round02.T.test_row_min_and_names)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass44-base/scripts/test/test_card_pass44_round02.py", line 14, in test_row_min_and_names
+    self.assertEqual(num(src, "FACE_ROW_MIN"), 1.0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pass44-base/scripts/test/card_audit_pass42_pin.py", line 28, in num
+    raise AssertionError(f"{name} is missing")
+AssertionError: FACE_ROW_MIN is missing
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+=== AFTER FIX exit 0 ===
+test_row_min_and_names (scripts.test.test_card_pass44_round02.T.test_row_min_and_names) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+

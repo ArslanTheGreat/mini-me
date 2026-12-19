@@ -1,0 +1,11 @@
+{
+  "round": 8,
+  "title": "Detail metrics viewport fields",
+  "test": "scripts/test/test_card_pass44_round08.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "detailMetrics returns sanitized viewW and viewH fields.",
+  "proof": "captures/card-audit-pass44/round-08/checks.log"
+}

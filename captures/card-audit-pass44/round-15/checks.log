@@ -1,0 +1,24 @@
+=== FAIL FIRST (HEAD 08ead204c) exit 1 ===
+test_late_talk_flag_path (scripts.test.test_card_pass44_round15.T.test_late_talk_flag_path) ... FAIL
+
+======================================================================
+FAIL: test_late_talk_flag_path (scripts.test.test_card_pass44_round15.T.test_late_talk_flag_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass44-base/scripts/test/test_card_pass44_round15.py", line 18, in test_late_talk_flag_path
+    self.assertIn(call, late)
+AssertionError: 'if talkFlagOpen() then\n\t\treturn true\n\tend' not found in 'if talkOpen == true or talkOpen == 1 or talkOpen == "true" or talkOpen == "1" or talkOpen == "True" then\n\t\treturn true\n\tend\n\treturn false\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+=== AFTER FIX exit 0 ===
+test_late_talk_flag_path (scripts.test.test_card_pass44_round15.T.test_late_talk_flag_path) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+

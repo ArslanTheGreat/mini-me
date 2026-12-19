@@ -1,0 +1,24 @@
+=== FAIL FIRST (HEAD 08ead204c) exit 1 ===
+test_reveal_pcall_result_logged (scripts.test.test_card_pass44_round20.T.test_reveal_pcall_result_logged) ... FAIL
+
+======================================================================
+FAIL: test_reveal_pcall_result_logged (scripts.test.test_card_pass44_round20.T.test_reveal_pcall_result_logged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass44-base/scripts/test/test_card_pass44_round20.py", line 20, in test_reveal_pcall_result_logged
+    self.assertIn(token, block, token)
+AssertionError: 'local revealOk, revealErr = pcall(function()' not found in 'function Cards.addBond(player: Player, girlId: string, amount, source: string)\n\tif typeof(player) ~= "Instance" or not player:IsA("Player") then\n\t\treturn 0\n\tend\n\tlocal s = of(player)\n\tlocal g = Roster.byId[girlId]\n\tif not g then\n\t\treturn 0\n\tend\n\tif not s.met[girlId] then\n\t\ts.met[girlId] = true\n\t\tprint(string.format("[Cards] met %s (%s)", g.name, tostring(source)))\n\tend\n\tif amount == nil then\n\t\tamount = (source == "fight") and g.fightBond or g.cutBond\n\tend\n\tlocal bar = g.bondMax or BOND_MAX\n\tlocal before = s.bond[girlId] or 0\n\tlocal delta = tonumber(amount) or 0\n\tif delta ~= delta or delta == math.huge or delta == -math.huge then\n\t\tdelta = 0\n\tend\n\tlocal after = math.clamp(before + delta, 0, bar)\n\ts.bond[girlId] = after\n\tprint(string.format("[Cards] bond %s %d -> %d of %d src=%s player=%s",\n\t\tg.name, before, after, bar, tostring(source), player.Name))\n\tpush(player)\n\tif after >= bar and not s.revealed[girlId] then\n\t\ts.revealed[girlId] = true\n\t\tprint(string.format("[Cards] reveal %s fires once, card is now hers", g.name))\n\t\tif revealEvent then\n\t\t\tpcall(function()\n\t\t\t\trevealEvent:FireClient(player, Cards.state(player), girlId)\n\t\t\tend)\n\t\tend\n\tend\n\t-- Pass 12 round 6: one persist helper owns the push and save after a bond change too.\n\tpersist(player)\n\treturn after\nend\n\n' : local revealOk, revealErr = pcall(function()
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+=== AFTER FIX exit 0 ===
+test_reveal_pcall_result_logged (scripts.test.test_card_pass44_round20.T.test_reveal_pcall_result_logged) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+

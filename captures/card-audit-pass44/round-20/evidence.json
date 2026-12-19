@@ -1,0 +1,11 @@
+{
+  "round": 20,
+  "title": "Server reveal pcall failure log",
+  "test": "scripts/test/test_card_pass44_round20.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "addBond logs reveal FireClient pcall failures.",
+  "proof": "captures/card-audit-pass44/round-20/checks.log"
+}

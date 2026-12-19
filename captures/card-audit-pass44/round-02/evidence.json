@@ -1,0 +1,11 @@
+{
+  "round": 2,
+  "title": "Face row minimum size and unique names",
+  "test": "scripts/test/test_card_pass44_round02.py",
+  "status": "passed",
+  "exit_code": 0,
+  "fail_first_exit": 1,
+  "scope": "TEST ONLY, 0 Studio Play frames",
+  "summary": "FACE_ROW_MIN and unique non-empty row names reject zero or duplicate rows.",
+  "proof": "captures/card-audit-pass44/round-02/checks.log"
+}

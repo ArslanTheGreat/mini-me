@@ -1,0 +1,24 @@
+=== FAIL FIRST (HEAD 08ead204c) exit 1 ===
+test_metrics_return_viewports (scripts.test.test_card_pass44_round08.T.test_metrics_return_viewports) ... FAIL
+
+======================================================================
+FAIL: test_metrics_return_viewports (scripts.test.test_card_pass44_round08.T.test_metrics_return_viewports)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass44-base/scripts/test/test_card_pass44_round08.py", line 15, in test_metrics_return_viewports
+    self.assertIn("viewW = viewW,", metrics)
+AssertionError: 'viewW = viewW,' not found in 'local function detailMetrics(viewW, viewH)\n\tif type(viewW) ~= "number" or viewW ~= viewW or viewW < 1 or viewW == math.huge then\n\t\tviewW = 320\n\tend\n\tif type(viewH) ~= "number" or viewH ~= viewH or viewH < 1 or viewH == math.huge then\n\t\tviewH = 480\n\tend\n\tlocal panelW = math.min(DETAIL_MAX_W, math.max(200, viewW - DETAIL_MARGIN * 2))\n\tlocal panelH = math.max(160, math.min(DETAIL_MAX_H, viewH - DETAIL_MARGIN * 2))\n\tlocal innerW = panelW - DETAIL_PAD * 2 - 4\n\tlocal cardW = math.clamp(math.floor(innerW * 0.62), CardArt.W, DETAIL_CARD_MAX)\n\tlocal maxCardW = math.max(CardArt.W, math.min(DETAIL_CARD_MAX, innerW))\n\tcardW = math.clamp(cardW, CardArt.W, maxCardW)\n\tlocal cardH = math.floor(cardW * CardArt.H / CardArt.W + 0.5)\n\tlocal pageH = math.min(DETAIL_PAGE_MAX, math.max(DETAIL_PAGE_MIN, math.floor(innerW * 0.85)))\n\tlocal pageY = DETAIL_PAD + cardH + DETAIL_GAP\n\tlocal contentH = pageY + pageH + DETAIL_PAD\n\tlocal maxScroll = math.max(0, contentH - (panelH - DETAIL_HEADER_H))\n\tlocal cardX = math.max(0, math.floor((innerW - cardW) / 2))\n\tlocal cardY = DETAIL_PAD\n\treturn {\n\t\tpanelW = panelW,\n\t\tpanelH = panelH,\n\t\tinnerW = innerW,\n\t\tmaxCardW = maxCardW,\n\t\tcardX = cardX,\n\t\tcardY = cardY,\n\t\tcardW = cardW,\n\t\tcardH = cardH,\n\t\tpageH = pageH,\n\t\tpageY = pageY,\n\t\tcontentH = contentH,\n\t\tmaxScroll = maxScroll,\n\t}\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+=== AFTER FIX exit 0 ===
+test_metrics_return_viewports (scripts.test.test_card_pass44_round08.T.test_metrics_return_viewports) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
