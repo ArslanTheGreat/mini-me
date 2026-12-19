@@ -1,3 +1,10 @@
+### [2026-12-18 23:14 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 81 timing pass closed on the repo side: Carry teleport, cancel, idle stage, attach and reset start swing one and send HG_PickSwingReset; Juice shares swingFrameNow for watcher, arc and hit look, marks fallback slash done, tracks swing wall time, ignores idle frames and clears timing on reset, phase idle, spawn and release; 20 new fail-first tests, focused pickaxe 1941 OK (skipped=227), movement 65 OK, TEST ONLY**
+
+Pickaxe Feel Pass 81 closed on the repo side (TEST ONLY). Fix 310aba9d5; Carry and Juice timing reset to swing one after teleport, cancel, unequip, tier swap, respawn and reset; one arc per swing under rapid clicks and drops; 20 fail-first tests now OK; focused pickaxe 1941 OK (skipped=227); movement 65 OK; count mirror 9029; proof captures/pickaxe-feel-pass81/; doc docs/PICKAXE-FEEL-PASS81.md. Live Play look owed on TahaLaptop.
+PickaxeJuice.luau, protected Pickaxe.luau, Tools.luau, 13 Boofy read-only files, movement and mine untouched; BETA and map copies byte-identical; 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 22:59 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 80 tier pass closed on the repo side: Carry and Juice map all eight ladder ids (wood, stone, copper, iron, gold, crystal, obsidian, uranium) by exact string with no default tier, HG_PickCarryTier reports the tool tier key or nil and clears with carry flags, Juice pickNow and profileNow use the exact tier profile row, swingSlash stays silent on bare hand or unknown tier, bind prints the exact tier key, ready prints list all eight ids; 20 new fail-first tests, focused pickaxe 1921 OK (skipped=227), movement 65 OK, TEST ONLY**
