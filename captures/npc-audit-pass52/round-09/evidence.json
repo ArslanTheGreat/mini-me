@@ -1,0 +1,9 @@
+{
+  "round": 9,
+  "title": "DeepWell PlayerAdded load errors into dispatch",
+  "fault": "PlayerAdded called load directly, so a bad profile load threw into server dispatch.",
+  "fix": "PlayerAdded calls pcall(load, player) before sending the open state.",
+  "fix_commit": "5457c4811",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

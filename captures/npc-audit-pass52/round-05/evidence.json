@@ -1,0 +1,9 @@
+{
+  "round": 5,
+  "title": "TownFolk wrong-class holder is destroyed or indexed",
+  "fault": "An existing non-Folder TownFolk object was destroyed, and a failed folder create left a nil holder used later.",
+  "fix": "start checks holder IsA Folder and stops quietly on wrong class or nil folder.",
+  "fix_commit": "5457c4811",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

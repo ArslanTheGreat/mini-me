@@ -1,0 +1,9 @@
+{
+  "round": 8,
+  "title": "DeepWell leave save error blocks table cleanup",
+  "fault": "PlayerRemoving called saveProfile unguarded, so a save error could skip clearing profile and cooldown tables.",
+  "fix": "PlayerRemoving wraps saveProfile in pcall and clears every per-player table inside pcall.",
+  "fix_commit": "5457c4811",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

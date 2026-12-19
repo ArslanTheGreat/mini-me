@@ -1,0 +1,14 @@
+{
+  "pass": 54,
+  "round": 20,
+  "map_file": "projects/hidden-gems/Client/RideClient.luau (map-only)",
+  "area": "pick answer guard",
+  "fault": "RideClient pick trusted a non-table answer and non-table owned without guards.",
+  "fix": "Guard type(s) == \"table\", a non-empty string riding value, and a table owned before reading.",
+  "test": "scripts/test/test_map_pass54_round20.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "623be67c2",
+  "studio_play_frames": 0,
+  "test_only": true
+}

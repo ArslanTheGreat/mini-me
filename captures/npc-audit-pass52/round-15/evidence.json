@@ -1,0 +1,9 @@
+{
+  "round": 15,
+  "title": "NpcTalk click and prompt handler uses a nil player",
+  "fault": "clickSpeak wrote player.UserId and state when an event delivered no player.",
+  "fix": "clickSpeak returns at the top when player is nil before any state write.",
+  "fix_commit": "5457c4811",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

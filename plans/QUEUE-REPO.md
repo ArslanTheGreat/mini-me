@@ -2,6 +2,14 @@
 
 - Card audit pass 55 landed on main `24eb0380c` base with fix/tests `d59e43b3f`: 20 fresh fail-first find plinth, ground slab, crest glow and find builder rounds; focused 20 OK; card suite 1238 OK (skipped=34); count mirror 9669 before origin merge; proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/card-audit-pass55/, doc CARD-AUDIT-PASS55.md; BETA/map GirlCards, FindTruth and FindGround pairs byte-identical.
 - Fixes: ground slab 8 -> 2.8 studs with top flush at pos.y, clearing PortalPillar at Pippa/Tove and neighbour overlap; crest glow 7 -> 14.204 so floor radius is 14; named plinth/crest/label offsets; FindTruth flush 2.8 step, light 14.204, CanTouch false and started guard; FindGround flush step/lips. Owed: TahaLaptop Studio Play check of pass 55 items 1-5; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
+## 2026-12-19 01:16 CST (Saturday) - NPC audit pass 52 final origin merge (TEST ONLY)
+
+- Origin/main `24eb0380c` (map audit pass 53 and card audit pass 54) kept both sides in `453041fcf`; final count mirror 9669 (9649 from origin plus 20 pass 52 tests); after merge focused 20 OK, all NPC 1052 OK (skipped=172), map pass 52 wait pins 5 OK, proof ledger clean, QUEUE OK, heading tests 13 OK; fix/tests `5457c4811`, proofs `1211fa2ea`; TahaLaptop Studio Play checklist owed.
+
+## 2026-12-19 01:13 CST (Saturday) - NPC audit pass 52 closed (TEST ONLY)
+
+- NPC audit pass 52 landed on `51e6c6661` with fix/tests `5457c4811`: 20 fresh fail-first boot-time, leave and server-trust rounds (People 3, TownFolk 2, DeepWell 6, NpcTalk 4, TalkBox 2, Guidance 3); focused 20 OK, all NPC 1052 OK (skipped=172), count mirror 9609 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass52/, doc NPC-AUDIT-PASS52.md.
+- Owed: TahaLaptop Studio Play check of pass 52 checklist in docs/NPC-AUDIT-PASS52.md; TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 ## 2026-12-19 01:10 CST - card audit pass 54 closed (TEST ONLY)
 
@@ -838,4 +846,12 @@ Closed (TEST ONLY) at `5bca6000c`; doc `docs/PICKAXE-FEEL-PASS90.md`; 20 fail-fi
 
 Closed (TEST ONLY) at `129dd5a23`; doc `docs/PICKAXE-FEEL-PASS91.md`; 20 fail-first then 20 OK; focused pickaxe 2141 OK (skipped=227); movement 65 OK (skipped=1); count mirror 9609 on merged tree; proof ledger clean; QUEUE OK. Next pickaxe feel pass is pass 92 if briefed.
 - Pass 52 final merge 2: origin/main `8d3214049` (pickaxe feel pass 90) merged keeping both sides in `83a4da1f2`; final count mirror 9609 on merged tree; after merge focused 20 OK, own-lane pins 180 OK, map suite 1781 tests with 68 failures (66 prior outside-lane plus 2 pass 49 pins broken by card pass 50) and 1 pre-existing error; proof ledger clean, `QUEUE OK`.
+
+
+## Pickaxe feel pass 92
+
+Closed (TEST ONLY) at `6d05e5962`; doc `docs/PICKAXE-FEEL-PASS92.md`; 20 fail-first then 20 OK; focused pickaxe 2161 OK (skipped=227); movement 65 OK (skipped=1); count mirror 9689 on merged tree; proof ledger clean; QUEUE OK. Next pickaxe feel pass is pass 93 if briefed.
 - Pass 53 final merge: origin/main `eb0034655` (NPC audit pass 51, pickaxe feel pass 91) merged keeping both sides in `5a7991ca1`; final count mirror 9629; after merge focused 20 OK, own-lane pins 180 OK, map suite 1801 tests with 68 failures (66 prior outside-lane plus 2 pass 49 pins broken by card pass 50) and 1 pre-existing error; proof ledger clean, `QUEUE OK`.
+- Map audit pass 54 landed on main `dbe846ebb` (pass 53) with fix/tests `623be67c2`: 20 fresh fail-first non-mine Hoverboard ride, mount, deck, dismount and label rounds in Hoverboard.luau (BETA/map pair), map-only Ride.luau and map-only RideClient.luau; focused 20 OK; own-lane pins 180 OK; map suite 1821 tests with 68 failures (66 prior outside-lane plus 2 pass 49 pins broken by card pass 50) and 1 pre-existing error; count mirror 9649; proof ledger clean; queue_check OK; 20 map pass 54 TEST ONLY ledger rows; proof captures/map-audit-pass54/; doc docs/MAP-AUDIT-PASS54.md; Hoverboard pair byte-identical.
+- Map audit pass 54 merged origin `07f67ab99` keeping both sides in `8a141ae67`: final count mirror 9689 (origin 9669 + 20); focused 20 OK; own-lane 180 OK; map suite 1821 tests with 69 failures (67 prior outside-lane incl. new origin-broken `test_map_pass3_round8` from NPC pass 52 `Guidance.luau`, plus 2 pass 49 pins broken by card pass 50) and 1 pre-existing error; proof ledger clean; queue_check OK; 0 Studio Play frames; TahaLaptop Play owed.
+- Map audit pass 54 merged origin `b56012c29` (pickaxe feel pass 92) keeping both sides in `ef8de237a`: final count mirror 9709 (origin 9689 + 20); focused 20 OK; own-lane 180 OK; map suite 1821 tests with 69 failures (67 prior outside-lane incl. origin-broken `test_map_pass3_round8`, plus 2 pass 49 pins broken by card pass 50) and 1 pre-existing error; proof ledger clean; queue_check OK; 0 Studio Play frames; TahaLaptop Play owed.

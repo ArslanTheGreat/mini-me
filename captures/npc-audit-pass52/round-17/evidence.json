@@ -1,0 +1,9 @@
+{
+  "round": 17,
+  "title": "TalkBox missing PlayerGui still builds a screen",
+  "fault": "build parented the screen to playerGui even after the wait timed out to nil.",
+  "fix": "build returns before creating the screen when playerGui is nil.",
+  "fix_commit": "5457c4811",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -11,9 +11,15 @@ local DataStoreService = game:GetService("DataStoreService")
 local DeepWell = {}
 DeepWell.onReady = nil :: any
 
-local Shared = ReplicatedStorage:WaitForChild("Shared")
-local Config = require(Shared:WaitForChild("Config"))
-local Economy = Config.economy
+-- Pass 52 round 12: bound the Shared and Config waits and keep a clean economy fallback.
+local Shared = ReplicatedStorage:WaitForChild("Shared", 10)
+local Config = if Shared then require(Shared:WaitForChild("Config", 5)) else nil
+local Economy = if Config and type(Config.economy) == "table" then Config.economy else {
+	wellPull = 50,
+	wellPullBulk = 450,
+	shardsPerSeam = 5,
+	duplicateRefund = 25,
+}
 
 DeepWell.PORTAL = Vector3.new(4240, 0, 800)
 DeepWell.COST = Economy.wellPull
@@ -54,6 +60,7 @@ local unsafe = {}
 local busy = {}
 local nextPullAt = {}
 local store = nil
+local started = false
 
 local function blank()
 	return { dust = 0, pityA = 0, pityS = 0, pulls = 0, collection = {}, bonus = 0 }
@@ -100,7 +107,20 @@ local function saveProfile(player: Player)
 end
 
 local function WalletModule()
-	return require(script.Parent:WaitForChild("Wallet"))
+	-- Pass 52 round 13: bound the Wallet sibling wait so a missing Wallet does not hang pulls.
+	local ok, mod = pcall(function()
+		return script.Parent:WaitForChild("Wallet", 5)
+	end)
+	if not ok or not mod then
+		return nil
+	end
+	local okReq, loaded = pcall(function()
+		return require(mod)
+	end)
+	if okReq then
+		return loaded
+	end
+	return nil
 end
 
 local function walletShards(player: Player)
@@ -809,7 +829,8 @@ end
 -- The girls use the same stock R6 rig as the Wellmouth folk. GirlCards hides these models at
 -- boot and shows a girl as her card only, so they get classic catalog clothes and no welded
 -- chest gem or other fake part. NpcTalk skips Girl_ models (no invisible prompt).
-local People = require(script.Parent:WaitForChild("People"))
+local PeopleModule = script.Parent:WaitForChild("People", 5)
+local People = if PeopleModule then require(PeopleModule) else nil
 
 local GIRL_LOOK = {
 	miner = { shirtId = 23784268, pantsId = 6185594263 },
@@ -1210,6 +1231,10 @@ end
 
 -- ---------------------------------------------------------------- start
 function DeepWell.start()
+	-- Pass 52 round 09: a second start keeps the live remotes and connections.
+	if started then
+		return (DeepWell)
+	end
 	-- Studio test door, the same pattern as CuttingControl: fire one pull with no portal walk
 	-- Pass 25 round 19: guard the DeepWellControl lookup inside pcall.
 	local okFindControl, control = pcall(function()
@@ -1244,7 +1269,20 @@ function DeepWell.start()
 	-- Pass 28 round 13: guard the control OnInvoke assignment inside pcall.
 	local okInvoke = pcall(function()
 	control.OnInvoke = function(action, player)
-		local who = player or game:GetService("Players"):GetPlayers()[1]
+		-- Pass 52 round 08: a fresh empty server has no first player to index or use.
+		local who = player
+		if typeof(who) ~= "Instance" then
+			who = game:GetService("Players"):GetPlayers()[1]
+		end
+		if action == "Pull" and not who then
+			return "ok=false reason=no player shards=nil"
+		end
+		if action == "Seed" and not who then
+			return "0"
+		end
+		if action == "State" and not who then
+			return "0"
+		end
 		if action == "Pull" then
 			-- Pass 31 round 20: guard the DeepWell.pull call inside pcall.
 			local okPull, result = pcall(DeepWell.pull, who)
@@ -1369,6 +1407,7 @@ function DeepWell.start()
 		end)
 		return nil
 	end
+	started = true
 	-- Pass 30 round 14: guard the onReady assignment inside pcall.
 	pcall(function()
 		DeepWell.onReady = function(player, dust)
@@ -1429,6 +1468,10 @@ function DeepWell.start()
 	-- Pass 29 round 17: guard the Pull invoker assignment inside pcall.
 	local okPullInvoke = pcall(function()
 	pull.OnServerInvoke = function(player, count)
+		-- Pass 52 round 15: refuse malformed client pull requests before any state change.
+		if typeof(player) ~= "Instance" or (count ~= nil and (type(count) ~= "number" or count ~= count or math.abs(count) == math.huge or (count ~= 1 and count ~= 10))) then
+			return { ok = false, reason = "bad request" }
+		end
 		local result = if count == 10 then DeepWell.pullMany(player, 10) else DeepWell.pull(player)
 		if result.ok and result.bulk then
 			for _, r in ipairs(result.results) do
@@ -1525,7 +1568,8 @@ function DeepWell.start()
 	-- Pass 27 round 20: guard the PlayerAdded connection inside pcall.
 	local okPlayerAdded = pcall(function()
 	Players.PlayerAdded:Connect(function(player)
-		load(player)
+		-- Pass 52 round 11: a bad load cannot throw into the PlayerAdded dispatch.
+		pcall(load, player)
 		-- Pass 29 round 19: guard the open send inside pcall.
 		pcall(function()
 			open:FireClient(player, DeepWell.state(player))
@@ -1535,11 +1579,16 @@ function DeepWell.start()
 	-- Pass 27 round 20: guard the PlayerRemoving connection inside pcall.
 	local okPlayerRemoving = pcall(function()
 	Players.PlayerRemoving:Connect(function(player)
-		saveProfile(player)
-		profiles[player] = nil
-		unsafe[player] = nil
-		busy[player] = nil
-		nextPullAt[player] = nil
+		-- Pass 52 round 10: a failed save cannot block clearing the leaving player's tables.
+		pcall(function()
+			saveProfile(player)
+		end)
+		pcall(function()
+			profiles[player] = nil
+			unsafe[player] = nil
+			busy[player] = nil
+			nextPullAt[player] = nil
+		end)
 	end)
 	end)
 

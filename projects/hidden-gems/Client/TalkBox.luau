@@ -28,9 +28,13 @@ end)
 if not okPlayerGui then
 	playerGui = nil
 end
-local Shared = ReplicatedStorage:WaitForChild("Shared")
-local HudLayout = require(Shared:WaitForChild("HudLayout"))
-local CloseButton = require(Shared:WaitForChild("CloseButton"))
+-- Pass 52 round 25: bound the shared HUD waits so a late folder cannot hang talk box boot.
+local Shared = ReplicatedStorage:WaitForChild("Shared", 10)
+local HudLayout = if Shared then require(Shared:WaitForChild("HudLayout", 5)) else nil
+local CloseButton = if Shared then require(Shared:WaitForChild("CloseButton", 5)) else nil
+if not HudLayout or not CloseButton then
+	return {}
+end
 
 local TalkBox = {}
 
@@ -409,6 +413,10 @@ function TalkBox.hide()
 end
 
 local function build()
+	-- Pass 52 round 26: no PlayerGui after the timeout means no screen build, not a nil parent error.
+	if not playerGui then
+		return
+	end
 	-- Pass 29 round 01: guard creating, naming and styling the talk screen inside pcall.
 	-- Pass 37 round 01: guard screen creation, naming and config inside pcall.
 	local okScreen = pcall(function()

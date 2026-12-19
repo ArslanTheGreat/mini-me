@@ -1,0 +1,14 @@
+{
+  "pass": 54,
+  "round": 9,
+  "map_file": "projects/hidden-gems/Server/Ride.luau (map-only)",
+  "area": "hip base guard",
+  "fault": "Ride.mount trusted a corrupt BETA_RideHipBase or HipHeight attribute, so HipHeight could error or float.",
+  "fix": "Add finiteNumber and sanitize rawBase, HipHeight, boardLift and seat before writing HipHeight.",
+  "test": "scripts/test/test_map_pass54_round09.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "623be67c2",
+  "studio_play_frames": 0,
+  "test_only": true
+}

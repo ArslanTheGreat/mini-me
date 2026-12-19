@@ -1,0 +1,9 @@
+{
+  "round": 6,
+  "title": "DeepWell zero-player control invoke has no first player",
+  "fault": "On a fresh empty server the control probe indexed GetPlayers()[1] and used a nil player for Pull, Seed and State.",
+  "fix": "OnInvoke resolves a real player, refuses Pull with no player and returns 0 for Seed and State when empty.",
+  "fix_commit": "5457c4811",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

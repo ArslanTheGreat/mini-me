@@ -1,0 +1,14 @@
+{
+  "pass": 54,
+  "round": 19,
+  "map_file": "projects/hidden-gems/Client/RideClient.luau (map-only)",
+  "area": "BOARD label",
+  "fault": "RideClient painted the hoverboard as the generic RIDE label and the no-ride message did not name the hoverboard.",
+  "fix": "Paint the hoverboard tag as BOARD with the hoverboard tint and name the hoverboard in the no-ride message.",
+  "test": "scripts/test/test_map_pass54_round19.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "623be67c2",
+  "studio_play_frames": 0,
+  "test_only": true
+}

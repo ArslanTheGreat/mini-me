@@ -16,7 +16,7 @@ class Round15StreakPitch(unittest.TestCase):
         self.assertIn("return math.clamp(1 + s * 0.35, 1.0, 1.12)", fn)
         jc = code(JCLIENT)
         hs = jc[jc.index("local function hitSound()"):jc.index("local Seams = require")]
-        self.assertIn("sound.PlaybackSpeed = Juice.pitch() * Juice.hitStreakPitch(state.hitHeat)", hs)
+        self.assertIn("sound.PlaybackSpeed = soundPitch(Juice.pitch() * Juice.hitStreakPitch(state.hitHeat)", hs)
         self.assertAlmostEqual(1 + 0.24 * 0.35, 1.084, places=4)
 if __name__ == "__main__":
     unittest.main()
