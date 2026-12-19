@@ -614,6 +614,72 @@ local function endTalkFace(model)
 	end)
 end
 
+-- Pass 56 target 1: one talk hold per player per model. Two players can talk to the same
+-- person; closing one only drops that player's hold and keeps the other prompt open.
+local talkHolds = {}
+local function publishHolds(model): boolean
+	local now = os.clock()
+	local list = talkHolds[model]
+	local chosen = nil
+	local maxExpiry = nil
+	if type(list) == "table" then
+		for owner, expiry in pairs(list) do
+			local okUid, uid = pcall(function()
+				return owner.UserId
+			end)
+			if okUid and type(expiry) == "number" and expiry == expiry and math.abs(expiry) ~= math.huge and expiry > now then
+				if maxExpiry == nil or expiry > maxExpiry then
+					maxExpiry = expiry
+					chosen = uid
+				end
+			else
+				list[owner] = nil
+			end
+		end
+		if next(list) == nil then
+			talkHolds[model] = nil
+		end
+	end
+	pcall(function()
+		if chosen == nil then
+			model:SetAttribute("HG_TalkHold", nil)
+			model:SetAttribute("HG_TalkUserId", nil)
+		else
+			model:SetAttribute("HG_TalkHold", maxExpiry)
+			model:SetAttribute("HG_TalkUserId", chosen)
+		end
+	end)
+	return chosen ~= nil
+end
+local function acquireHold(player, model)
+	local list = talkHolds[model]
+	if type(list) ~= "table" then
+		list = {}
+		talkHolds[model] = list
+	end
+	list[player] = os.clock() + NpcTalk.HOLD_SECONDS
+	publishHolds(model)
+end
+local function releaseHold(player, model): boolean
+	local list = talkHolds[model]
+	if type(list) == "table" then
+		list[player] = nil
+	end
+	local busy = publishHolds(model)
+	if not busy then
+		pcall(function()
+			local said = model:FindFirstChild("HG_LastLine")
+			if said and said:IsA("StringValue") then
+				said.Value = ""
+			end
+		end)
+		pcall(function()
+			endTalkFace(model)
+		end)
+	end
+	return busy
+end
+
 -- Pass 48: a finished talk clears the matching named-NPC guidance hint on the server.
 -- It runs for every close route and does not look at whether the guidance card is visible.
 local function finishGuidance(player, model)
@@ -631,7 +697,8 @@ end
 -- the E prompt. Server ClickDetector.MouseClick fires for mouse clicks and touch taps.
 -- Pass 54 target 1: release any stale talk hold this player still has on another folk model.
 local function releaseStaleTalks(player: Player, keepModel: Instance?)
-	-- Pass 55 target 3: a nil keepModel clears every stale hold for this player on an X close or leave.
+	-- Pass 55 target 3 + pass 56 target 1: a nil keepModel clears this player from every model hold.
+	-- Other players still holding the same model stay open and keep their line.
 	if player == nil then
 		return
 	end
@@ -642,14 +709,12 @@ local function releaseStaleTalks(player: Player, keepModel: Instance?)
 		end
 		for _, model in ipairs(folk:GetChildren()) do
 			if model ~= keepModel then
-				local uid = model:GetAttribute("HG_TalkUserId")
-				if uid == player.UserId then
-					model:SetAttribute("HG_TalkHold", nil)
-					model:SetAttribute("HG_TalkUserId", nil)
-					local said = model:FindFirstChild("HG_LastLine")
-					if said and said:IsA("StringValue") then
-						said.Value = ""
-					end
+				local hadHold = type(talkHolds[model]) == "table" and talkHolds[model][player] ~= nil
+				local okUid, uid = pcall(function()
+					return model:GetAttribute("HG_TalkUserId")
+				end)
+				if hadHold or (okUid and uid == player.UserId) then
+					releaseHold(player, model)
 				end
 			end
 		end
@@ -715,13 +780,7 @@ local function clickSpeak(player, model)
 			last[player] = nil
 		end)
 		pcall(function()
-			said.Value = ""
-		end)
-		pcall(function()
-			model:SetAttribute("HG_TalkHold", nil)
-		end)
-		pcall(function()
-			endTalkFace(model)
+			releaseHold(player, model)
 		end)
 		finishGuidance(player, model)
 		pcall(function()
@@ -754,17 +813,15 @@ local function clickSpeak(player, model)
 		local okOld, isOld = pcall(function()
 			return oldSaid:IsA("StringValue")
 		end)
-		if oldSaid and okOld and isOld then
+		local oldBusy = false
+		pcall(function()
+			oldBusy = releaseHold(player, previous.who)
+		end)
+		if oldSaid and okOld and isOld and not oldBusy then
 			pcall(function()
 				oldSaid.Value = ""
 			end)
 		end
-		pcall(function()
-			previous.who:SetAttribute("HG_TalkHold", nil)
-		end)
-		pcall(function()
-			endTalkFace(previous.who)
-		end)
 		finishGuidance(player, previous.who)
 	end
 	-- Pass 54 target 1: one talk per player; close any old speaker before this one holds.
@@ -773,8 +830,9 @@ local function clickSpeak(player, model)
 	pcall(function()
 		last[player] = { who = model, at = now }
 	end)
+	-- Pass 56 target 1: add this player's own hold without dropping another player's hold.
 	pcall(function()
-		model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
+		acquireHold(player, model)
 	end)
 	-- Pass 48: clear an old return window before this talk holds the walker.
 	pcall(function()
@@ -932,22 +990,20 @@ local function resetPlayerTalk(player)
 			local okOldFind, oldSaid = pcall(function()
 				return previous.who:FindFirstChild("HG_LastLine")
 			end)
+			local oldBusy = false
+			pcall(function()
+				oldBusy = releaseHold(player, previous.who)
+			end)
 			if okOldFind then
 				local okOld, isOld = pcall(function()
 					return oldSaid and oldSaid:IsA("StringValue")
 				end)
-				if oldSaid and okOld and isOld then
+				if oldSaid and okOld and isOld and not oldBusy then
 					pcall(function()
 						oldSaid.Value = ""
 					end)
 				end
 			end
-			pcall(function()
-				previous.who:SetAttribute("HG_TalkHold", nil)
-			end)
-			pcall(function()
-				endTalkFace(previous.who)
-			end)
 			finishGuidance(player, previous.who)
 		end
 	end
@@ -1114,29 +1170,14 @@ function NpcTalk.start()
 			Players.PlayerRemoving:Connect(function(player)
 				local previous = last[player]
 				if previous and previous.who and previous.who.Parent then
-					local said = previous.who:FindFirstChild("HG_LastLine")
-					-- Pass 18 round 16: guard the said IsA check inside pcall.
-					local okSaid, isSaid = pcall(function()
-						return said:IsA("StringValue")
-					end)
-					if said and okSaid and isSaid then
-						-- Pass 23 round 12: guard the said clear inside pcall.
-						pcall(function()
-							said.Value = ""
-						end)
-					end
-					-- Pass 52 round 17: a leaving player leaves no hold, user or return talk attribute.
-					pcall(function() previous.who:SetAttribute("HG_TalkHold", nil) end)
 					pcall(function()
-						previous.who:SetAttribute("HG_TalkUserId", nil)
-					end)
-					pcall(function()
-						endTalkFace(previous.who)
-					end)
-					pcall(function()
-						previous.who:SetAttribute("HG_TalkReturn", nil)
+						releaseHold(player, previous.who)
 					end)
 				end
+				-- Pass 56 target 1: a leaving player drops only their own holds on every model.
+				pcall(function()
+					releaseStaleTalks(player, nil)
+				end)
 				last[player] = nil
 			end)
 			end)
@@ -1211,23 +1252,19 @@ function NpcTalk.start()
 						return false
 					end)
 					if okClosedPrev and closedPrevAlive then
-						local said = previous.who:FindFirstChild("HG_LastLine")
-						-- Pass 18 round 17: guard the said IsA check inside pcall.
-						local okSaid, isSaid = pcall(function()
-							return said:IsA("StringValue")
+						-- Pass 56 target 1: closing one player drops only that hold; another player stays open.
+						local closedBusy = false
+						pcall(function()
+							closedBusy = releaseHold(player, previous.who)
 						end)
-						if said and okSaid and isSaid then
-							-- Pass 23 round 11: guard the said clear inside pcall.
+						if not closedBusy then
+							local said = previous.who:FindFirstChild("HG_LastLine")
 							pcall(function()
-								said.Value = ""
+								if said and said:IsA("StringValue") then
+									said.Value = ""
+								end
 							end)
 						end
-						pcall(function()
-							previous.who:SetAttribute("HG_TalkHold", nil)
-						end)
-						pcall(function()
-							endTalkFace(previous.who)
-						end)
 						finishGuidance(player, previous.who)
 					end
 					last[player] = nil
@@ -1563,15 +1600,9 @@ function NpcTalk.start()
 							pcall(function()
 								last[player] = nil
 							end)
-							-- Pass 23 round 10: guard the second-press close writes inside pcall.
+							-- Pass 56 target 1: close only this player's hold on the shared model.
 							pcall(function()
-								said.Value = ""
-							end)
-							pcall(function()
-								model:SetAttribute("HG_TalkHold", nil)
-							end)
-							pcall(function()
-								endTalkFace(model)
+								releaseHold(player, model)
 							end)
 							finishGuidance(player, model)
 							pcall(function()
@@ -1603,19 +1634,16 @@ function NpcTalk.start()
 							local okOld, isOld = pcall(function()
 								return oldSaid:IsA("StringValue")
 							end)
-							if oldSaid and okOld and isOld then
-								-- Pass 24 round 05: guard the old line clear inside pcall.
+							local oldBusy = false
+							pcall(function()
+								oldBusy = releaseHold(player, previous.who)
+							end)
+							if oldSaid and okOld and isOld and not oldBusy then
+								-- Pass 56 target 1: clear the old line only when no other player still holds it.
 								pcall(function()
 									oldSaid.Value = ""
 								end)
 							end
-							-- Pass 24 round 05: guard the old speaker hold clear inside pcall.
-							pcall(function()
-								previous.who:SetAttribute("HG_TalkHold", nil)
-							end)
-							pcall(function()
-								endTalkFace(previous.who)
-							end)
 							finishGuidance(player, previous.who)
 						end
 						-- Pass 54 target 1: one talk per player; close any old speaker before this one holds.
@@ -1624,9 +1652,9 @@ function NpcTalk.start()
 						pcall(function()
 							last[player] = { who = model, at = now }
 						end)
-						-- Pass 24 round 06: guard the talk hold write inside pcall.
+						-- Pass 56 target 1: add this player's own hold without dropping another player's hold.
 						pcall(function()
-							model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
+							acquireHold(player, model)
 						end)
 						-- Pass 48: clear an old return window before this talk holds the walker.
 						pcall(function()

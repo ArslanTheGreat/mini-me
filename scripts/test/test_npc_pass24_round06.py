@@ -15,8 +15,8 @@ class NpcPass24Round06(unittest.TestCase):
                 code = H.code_only(H.text(path))
                 block = code[code.index('prompt.Triggered:Connect(function(player)'):code.index('dressed += 1')]
                 flat = " ".join(block.split())
-                self.assertIn('pcall(function() model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS) end)', flat, path)
-                self.assertIn('model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)', block, path)
+                self.assertIn('pcall(function() acquireHold(player, model) end)', flat, path)
+                self.assertIn('acquireHold(player, model)', block, path)
 
 
 if __name__ == "__main__":

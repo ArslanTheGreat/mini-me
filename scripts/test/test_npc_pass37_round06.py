@@ -16,7 +16,7 @@ class NpcPass37Round06(unittest.TestCase):
                 block = code[code.index('function NpcTalk.start'):code.index('NpcTalk.dressed = dressed')]
                 flat = " ".join(block.split())
                 self.assertIn('local okClosedPrev, closedPrevAlive = pcall(function() if previous and previous.who and previous.who.Parent then return true end return false end)', flat, path)
-                self.assertIn('if okClosedPrev and closedPrevAlive then local said = previous.who:FindFirstChild("HG_LastLine")', flat, path)
+                self.assertIn('if okClosedPrev and closedPrevAlive then local closedBusy = false pcall(function() closedBusy = releaseHold(player, previous.who) end) if not closedBusy then local said = previous.who:FindFirstChild("HG_LastLine")', flat, path)
                 self.assertIn('if previous and previous.who and previous.who.Parent then', block, path)
                 self.assertIn('local said = previous.who:FindFirstChild("HG_LastLine")', block, path)
 

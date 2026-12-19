@@ -14,9 +14,9 @@ class NpcPass47Round03(unittest.TestCase):
             beta, map_path = pair
             beta_text = H.text(beta)
             self.assertEqual(beta_text, H.text(map_path))
-            self.assertGreaterEqual(beta_text.count('endTalkFace(model)'), 2)
-            self.assertGreaterEqual(beta_text.count('endTalkFace(previous.who)'), 6)
-            self.assertIn('model:SetAttribute("HG_TalkUserId", nil)', beta_text)
+            self.assertGreaterEqual(beta_text.count('endTalkFace(model)'), 1)
+            self.assertGreaterEqual(beta_text.count('endTalkFace(previous.who)'), 1)
+            self.assertIn('model:SetAttribute("HG_TalkUserId", chosen)', beta_text)
             self.assertIn('model:SetAttribute("HG_TalkReturn", os.clock() + 1.5)', beta_text)
 
 

@@ -20,9 +20,9 @@ class NpcPass7Round13(unittest.TestCase):
         for path in (H.BETA / "server" / "NpcTalk.luau", H.MAP / "Server" / "NpcTalk.luau"):
             code = H.code_only(H.text(path))
             self.assertIn("NpcTalk.HOLD_SECONDS = 25", code, path)
-            self.assertIn('model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)', code, path)
+            self.assertIn('acquireHold(player, model)', code, path)
             self.assertIn('model:SetAttribute("HG_TalkHold", nil)', code, path)
-            self.assertIn('previous.who:SetAttribute("HG_TalkHold", nil)', code, path)
+            self.assertIn('releaseHold(player, previous.who)', code, path)
         spec = r"""
 local marlow = makeModel("Person_shopkeeper", "Marlow", "Marlow")
 marlow.Parent = {}
