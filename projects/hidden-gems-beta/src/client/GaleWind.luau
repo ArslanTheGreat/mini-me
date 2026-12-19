@@ -41,7 +41,7 @@ end
 
 -- payload.seconds is 6.0 from the contract. SprintWind reads HG_GaleVisualUntil and reuses its own emitters.
 function Gale.play(payload: any): boolean
-	payload = if type(payload) == "table" then payload else {} end
+	payload = if type(payload) == "table" then payload else {}
 	local rawSeconds = payload.seconds; local seconds = if type(rawSeconds) == "number" or type(rawSeconds) == "string" then tonumber(rawSeconds) or Gale.SECONDS else Gale.SECONDS
 	if not (seconds == seconds) or math.abs(seconds) == math.huge then return false end
 	if seconds <= 0 then
