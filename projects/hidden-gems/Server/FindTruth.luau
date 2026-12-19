@@ -45,9 +45,6 @@ local function nearPart(pos, name)
 end
 
 local function report(label, mod)
-	if type(label) ~= "string" or type(mod) ~= "table" or type(mod.finds) ~= "function" then
-		return 0
-	end
 	local finds = mod.finds()
 	local rows = { string.format("[Find] %s: %d girls", label, #finds) }
 	local wrong = 0
@@ -56,6 +53,7 @@ local function report(label, mod)
 		local which = "check"
 		if not part then
 			which = "part missing"
+			wrong += 1
 		elseif d > 4 then
 			which = "part is wrong"
 			wrong += 1
@@ -75,7 +73,7 @@ function Truth.start()
 		return
 	end
 	local mod = cardsModule()
-	if not mod or not mod.finds then
+	if type(mod) ~= "table" or type(mod.finds) ~= "function" then
 		print("[Find] GirlCards has no finds() to read")
 		return
 	end
