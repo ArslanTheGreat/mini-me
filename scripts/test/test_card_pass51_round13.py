@@ -14,7 +14,7 @@ class T(unittest.TestCase):
         mirror(self, CLIENT, MAP_CLIENT)
         grid = grid_src(client)
         self.assertIn("CardArt.binderSummary(visibleMet, visibleTotal)", grid)
-        self.assertIn('countLabel:SetAttribute("Complete", visibleTotal > 0 and visibleMet == visibleTotal)', grid)
+        self.assertIn('countLabel:SetAttribute("Complete", total > 0 and metCount == total and visibleTotal > 0 and visibleMet == visibleTotal)', grid)
         self.assertIn("local function binderSummary(met, total): string", art)
         self.assertLessEqual(text_width("43 / 43 met", 12, True), 100 - 4)
         self.assertIn("if m > t then m = t end", art)

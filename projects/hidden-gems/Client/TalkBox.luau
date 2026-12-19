@@ -38,6 +38,7 @@ local MAX_LINES = 3
 local MAX_LINE = 46
 local MAX_NAME = 18
 local MAX_SCAN = 60
+local MAX_TOTAL_LINES = 24
 local IDLE_SECONDS = 20
 local FALLBACK_WALK = 18
 local FONT = Enum.Font.BuilderSansBold
@@ -434,6 +435,8 @@ local function build()
 		catcher.Text = ""
 		-- Pass 49: a tap outside must not flash the full-screen catcher grey.
 		catcher.AutoButtonColor = false
+		-- Pass 50: the catcher is Active so outside taps close on phone and PC.
+		catcher.Active = true
 		catcher.Size = UDim2.fromScale(1, 1)
 		catcher.ZIndex = 1
 		catcher.Visible = false
@@ -581,6 +584,13 @@ local function build()
 			close = fallbackClose()
 		end)
 	end
+	-- Pass 50: the Close button does not flash grey and sinks its tap so it cannot double close.
+	pcall(function()
+		close.AutoButtonColor = false
+	end)
+	pcall(function()
+		close.Active = true
+	end)
 	-- Pass 25 round 01: guard the close button connection inside pcall.
 	pcall(function()
 		close.Activated:Connect(TalkBox.hide)
@@ -606,6 +616,13 @@ local function build()
 	if not okMore then
 		more = nil
 	end
+	-- Pass 50: the More button does not flash grey and sinks its tap.
+	pcall(function()
+		more.AutoButtonColor = false
+	end)
+	pcall(function()
+		more.Active = true
+	end)
 	-- Pass 46 round 05: a long conversation pages through its extra lines before the final close.
 	pcall(function()
 		more.Activated:Connect(function()
@@ -708,6 +725,8 @@ function TalkBox.say(name, lines)
 	suppressNextHide = false
 	local seenLine = {}
 	local scan = math.min(#lines, MAX_SCAN)
+	-- Pass 50: the client scan cap matches the 24-line server paging cap.
+	scan = math.min(scan, MAX_TOTAL_LINES)
 	for index = 1, scan do
 		if type(lines[index]) == "string" then
 			-- Pass 29 round 04: guard short(line) inside pcall; a failed line is skipped.
@@ -751,6 +770,13 @@ function TalkBox.say(name, lines)
 	end
 	-- Pass 49: the page count matches the real pages behind the More button.
 	local pages = math.max(1, math.ceil((#shown + #moreLines) / MAX_LINES))
+	-- Pass 50: publish page attributes before the box shows so no frame has a stale page.
+	pcall(function()
+		box:SetAttribute("TalkPage", 1)
+	end)
+	pcall(function()
+		box:SetAttribute("TalkPages", pages)
+	end)
 	local shownName = ""
 	if type(name) == "string" then
 		-- Pass 29 round 05: guard shortName(name) inside pcall.
@@ -815,13 +841,6 @@ function TalkBox.say(name, lines)
 		box:SetAttribute("TalkWho", who.Text)
 		box:SetAttribute("TalkSpeaker", shownName)
 		box:SetAttribute("TalkText", table.concat(shown, " | "))
-	end)
-	-- Pass 48: a second talk always starts on page one instead of keeping the first talk's page.
-	pcall(function()
-		box:SetAttribute("TalkPage", 1)
-	end)
-	pcall(function()
-		box:SetAttribute("TalkPages", pages)
 	end)
 end
 

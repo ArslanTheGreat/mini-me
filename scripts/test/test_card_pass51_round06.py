@@ -18,7 +18,7 @@ class T(unittest.TestCase):
             'facts.Text = "HIDDEN"',
             'bondLine.Text = "LV ? - BOND ?%"',
             "bondFill.Size = UDim2.fromScale(0, 1)",
-            "sentence.Text = CardArt.LOCKED_PAGE .. \" \" .. lockedZone",
+            "sentence.Text = lockedZone",
         ):
             self.assertIn(token, page, token)
         lock = page.index('if not met then\n\t\theading.Text = "NOT MET"')

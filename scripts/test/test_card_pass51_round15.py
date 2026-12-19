@@ -19,7 +19,7 @@ class T(unittest.TestCase):
         self.assertIn("if ok and type(fresh) == \"table\" then", refresh)
         grid = grid_src(client)
         self.assertIn("CardArt.draw(inner, CardArt.byId[girl.id] or girl, { met = girl.met, bond = CardArt.bondFraction(girl.bond) })", grid)
-        self.assertIn('countLabel:SetAttribute("Complete", visibleTotal > 0 and visibleMet == visibleTotal)', grid)
+        self.assertIn('countLabel:SetAttribute("Complete", total > 0 and metCount == total and visibleTotal > 0 and visibleMet == visibleTotal)', grid)
         self.assertIn("if not met then\n\t\tlocal coverVeil = frame(cover, \"Redesign veil\"", art)
 
 

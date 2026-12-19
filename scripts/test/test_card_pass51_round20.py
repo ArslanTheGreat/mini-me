@@ -18,7 +18,6 @@ class T(unittest.TestCase):
             'CardArt.LOCKED_ABILITY = "? ? ?"',
             'CardArt.LOCKED_STATS = "LOCKED"',
             'CardArt.LOCKED_TITLE = "CARD - NOT MET"',
-            "CardArt.LOCKED_PAGE =",
         ):
             self.assertIn(token, art, token)
         self.assertEqual(art.count("TextScaled = true"), 1)

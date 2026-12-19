@@ -15,7 +15,7 @@ class T(unittest.TestCase):
         grid = grid_src(client)
         self.assertIn("local metCount, total = 0, 0", grid)
         self.assertIn("CardArt.binderSummary(visibleMet, visibleTotal)", grid)
-        self.assertIn('countLabel:SetAttribute("Complete", visibleTotal > 0 and visibleMet == visibleTotal)', grid)
+        self.assertIn('countLabel:SetAttribute("Complete", total > 0 and metCount == total and visibleTotal > 0 and visibleMet == visibleTotal)', grid)
         self.assertIn('countLabel.Size = UDim2.new(0, 100, 0, 16)', client)
         self.assertLessEqual(text_width("0 / 43 met", 12, True), 100 - 4)
         self.assertIn("local function binderSummary(met, total): string", art)
