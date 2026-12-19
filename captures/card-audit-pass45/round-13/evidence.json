@@ -1,0 +1,7 @@
+{
+  "round": 13,
+  "test": "scripts/test/test_card_pass45_round13.py",
+  "title": "Pass 45 round 13: after respawn the companion B hide/show state is applied again.",
+  "fail_first_base": "af852372a",
+  "result": "fixed; test passes"
+}

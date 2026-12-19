@@ -1,0 +1,2 @@
+FAIL FIRST on af852372a: Pass 45 round 10: on 320-430 px phones the lead companion card sits inside the screen, not off the right edge.
+Result: FAIL on clean HEAD (see proof.md for full suite log)

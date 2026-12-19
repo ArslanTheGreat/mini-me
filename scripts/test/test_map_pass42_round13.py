@@ -13,8 +13,8 @@ class MapPass42Round13(unittest.TestCase):
         for p in (B, M):
             s = p.read_text(encoding="utf-8")
             block = s[s.index("local function windlass"):s.index("local function scaffold")]
-            self.assertIn('part("Windlass crank", cf * CFrame.new(1.72, 3.1, 0)', block, str(p))
-            self.assertNotIn('part("Windlass crank", cf * CFrame.new(1.9, 3.1, 0)', block, str(p))
+            self.assertIn('part("Windlass crank", cf * CFrame.new(2.0, 3.1, 0)', block, str(p))
+            self.assertNotIn('part("Windlass crank", cf * CFrame.new(1.72, 3.1, 0)', block, str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"), "BETA/map copies differ")
 
 

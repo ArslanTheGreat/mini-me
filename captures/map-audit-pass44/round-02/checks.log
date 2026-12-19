@@ -1,0 +1,5 @@
+$ python3 -m unittest scripts.test.test_map_pass44_round02 -v
+
+$ # failing first on pre-fix main: Ran 20 tests ... FAILED (failures=20)
+$ # after fix: Ran 1 test ... OK
+$ # pair check: BETA and map copies byte-identical

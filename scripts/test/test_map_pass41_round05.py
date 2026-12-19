@@ -14,7 +14,7 @@ class MapPass41Round5(unittest.TestCase):
             s = p.read_text(encoding="utf-8")
             self.assertIn("local slatCount = math.max(1, math.floor(length / 8))", s, str(p))
             self.assertIn("local slatZ = -length / 2 + (length * i) / slatCount", s, str(p))
-            self.assertIn('part("Bridge slat", cf * CFrame.new(0, 0.32, slatZ)', s, str(p))
+            self.assertIn('part("Bridge slat", cf * CFrame.new(0, 0.52, slatZ)', s, str(p))
             self.assertNotIn("-length / 2 + i * 8", s, str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"), "BETA/map copies differ")
 

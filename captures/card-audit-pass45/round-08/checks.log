@@ -1,0 +1,2 @@
+FAIL FIRST on af852372a: Pass 45 round 08: detail page keeps picture top, name, description and stats in player order at 320 and 1920.
+Result: FAIL on clean HEAD (see proof.md for full suite log)

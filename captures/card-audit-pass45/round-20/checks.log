@@ -1,0 +1,2 @@
+FAIL FIRST on af852372a: Pass 45 round 20: closing and reopening works from every tier/family page and clears the selected highlight.
+Result: FAIL on clean HEAD (see proof.md for full suite log)

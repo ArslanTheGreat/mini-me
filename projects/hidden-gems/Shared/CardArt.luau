@@ -204,6 +204,8 @@ CardArt.HERO_STAT_W = 108
 -- pass 44: minimum face row size and finite-number guard for long or missing values
 CardArt.FACE_ROW_MIN = 1
 -- pass 43: explicit face rows inside DATA; tests keep every row inside the 128 x 84 lower half
+CardArt.HERO_RARITY = { x = 10, y = 36, w = 62, h = 13 }
+CardArt.HERO_ABILITY = { x = 10, y = 54, w = 108, h = 13 }
 CardArt.HERO_STATS = { x = 10, y = 69, w = 108, h = 13 }
 CardArt.FACE_ROWS = {
 	{ name = "name", x = 10, y = 3, w = 84, h = 32 },
@@ -651,6 +653,213 @@ heroNameFits = function(name: string): boolean
 	return ok and fits == true
 end
 CardArt.heroNameFits = heroNameFits
+
+-- pass 45: real-data face helpers. Every field gets a clean non-empty fallback, the longest real
+-- ability shows her short ability name on the face, and the widest stat line shrinks without clipping.
+local function faceSafeField(value, fallback): string
+	if type(value) ~= "string" then
+		return fallback
+	end
+	local clean = string.gsub(value, "%c+", " ")
+	clean = string.gsub(clean, "^%s+", "")
+	clean = string.gsub(clean, "%s+$", "")
+	if string.find(clean, "%S") == nil then
+		return fallback
+	end
+	return clean
+end
+CardArt.faceSafeField = faceSafeField
+
+local function faceAbilityLabel(value): string
+	local clean = faceSafeField(value, "Ability")
+	local colon = string.find(clean, ":")
+	if colon then
+		local head = faceSafeField(string.sub(clean, 1, colon - 1), "Ability")
+		if #head > 18 then
+			head = string.sub(head, 1, 18)
+		end
+		return head
+	end
+	if #clean > 18 then
+		return string.sub(clean, 1, 18)
+	end
+	return clean
+end
+CardArt.faceAbilityLabel = faceAbilityLabel
+
+local function faceNameText(value): string
+	local clean = faceSafeField(value, "?")
+	if #clean > 20 then
+		clean = string.sub(clean, 1, 20)
+	end
+	return clean
+end
+CardArt.faceNameText = faceNameText
+
+local function faceRarityLabel(value): string
+	local clean = string.upper(faceSafeField(value, "ROUGH"))
+	if #clean > 12 then
+		clean = string.sub(clean, 1, 12)
+	end
+	return clean
+end
+CardArt.faceRarityLabel = faceRarityLabel
+
+local function faceStatLine(level, bondPercent)
+	local lvl = tonumber(level) or 1
+	if lvl ~= lvl or lvl == math.huge or lvl == -math.huge then
+		lvl = 1
+	end
+	lvl = math.max(1, math.min(999, math.floor(lvl)))
+	local bond = tonumber(bondPercent) or 0
+	if bond ~= bond or bond == math.huge or bond == -math.huge then
+		bond = 0
+	end
+	bond = math.max(0, math.min(100, math.floor(bond)))
+	local full = string.format("LV %d - BOND %d%%", lvl, bond)
+	local compact = string.format("L%d %d%%", lvl, bond)
+	local text = compact
+	if #full <= 14 then
+		text = full
+	else
+		local ok, bounds = pcall(function()
+			local TextService = game:GetService("TextService")
+			return TextService:GetTextSize(full, CardArt.LINE_SIZE, Enum.Font.BuilderSansExtraBold, Vector2.new(1000, 1000))
+		end)
+		if ok and typeof(bounds) == "Vector2" and bounds.X <= 108 then
+			text = full
+		end
+	end
+	local size = CardArt.fitLineSize(text, 108, { CardArt.LINE_SIZE, 11, 10 }, Enum.Font.BuilderSansExtraBold)
+	return text, size
+end
+CardArt.faceStatLine = faceStatLine
+
+CardArt.FACE_ORDER = {
+	"picture", "name", "rarity", "ability", "stats",
+}
+
+-- face order check: picture sits above DATA; the name, rarity, ability and stat rows stay in order.
+local function faceOrderOk(): boolean
+	local hero = CardArt.HERO
+	local data = CardArt.DATA
+	local name = CardArt.HERO_NAME
+	local rarity = CardArt.HERO_RARITY
+	local ability = CardArt.HERO_ABILITY
+	local stats = CardArt.HERO_STATS
+	if type(hero) ~= "table" or type(data) ~= "table" or type(name) ~= "table" or type(rarity) ~= "table" or type(ability) ~= "table" or type(stats) ~= "table" then
+		return false
+	end
+	if hero.y + hero.h > data.y then
+		return false
+	end
+	if not (name.y < rarity.y and rarity.y < ability.y and ability.y < stats.y) then
+		return false
+	end
+	if stats.y + stats.h > data.y + data.h then
+		return false
+	end
+	return CardArt.FACE_ORDER[1] == "picture" and CardArt.FACE_ORDER[2] == "name" and CardArt.FACE_ORDER[3] == "rarity" and CardArt.FACE_ORDER[4] == "ability" and CardArt.FACE_ORDER[5] == "stats"
+end
+CardArt.faceOrderOk = faceOrderOk
+
+local function faceWorstCaseOk(): boolean
+	if not CardArt.faceOrderOk() then
+		return false
+	end
+	if type(CardArt.faceRowsFit) == "function" and not CardArt.faceRowsFit() then
+		return false
+	end
+	if type(CardArt.faceSlackOk) == "function" and not CardArt.faceSlackOk() then
+		return false
+	end
+	local label = CardArt.faceAbilityLabel("Nightglass: bends the lamp light so seams show through rock.")
+	if label ~= "Nightglass" then
+		return false
+	end
+	local statTextValue = CardArt.faceStatLine(999, 100)
+	return #statTextValue <= 12
+end
+CardArt.faceWorstCaseOk = faceWorstCaseOk
+
+local function descriptionText(value): string
+	return faceSafeField(value, "No ability recorded.")
+end
+CardArt.descriptionText = descriptionText
+
+local function descriptionMetrics(text, pageW, pageH)
+	local clean = faceSafeField(text, "No ability recorded.")
+	local w = tonumber(pageW) or 320
+	local h = tonumber(pageH) or 360
+	if w ~= w or w < 1 or w == math.huge then w = 320 end
+	if h ~= h or h < 1 or h == math.huge then h = 360 end
+	local boxW = w * 0.82
+	local boxH = h * 0.34
+	local size = CardArt.LINE_SIZE
+	local function linesAt(fontSize)
+		local perLine = math.max(1, math.floor((boxW - 16) / (fontSize * 0.56)))
+		return math.max(1, math.ceil(#clean / perLine))
+	end
+	if linesAt(size) * size * 1.25 > boxH - 14 then
+		size = math.max(10, size - 1)
+	end
+	return { text = clean, size = size, width = boxW, height = boxH, lines = linesAt(size) }
+end
+CardArt.descriptionMetrics = descriptionMetrics
+
+CardArt.PAGE_ORDER = {
+	"picture", "name", "description", "stats",
+}
+
+local function pageOrderOk(): boolean
+	local order = CardArt.PAGE_ORDER
+	if type(order) ~= "table" or #order ~= 4 then
+		return false
+	end
+	return order[1] == "picture" and order[2] == "name" and order[3] == "description" and order[4] == "stats"
+end
+CardArt.pageOrderOk = pageOrderOk
+
+local function pageNameText(value): string
+	local clean = faceSafeField(value, "Unknown girl")
+	if clean == "?" then
+		return "Unknown girl"
+	end
+	if #clean > 26 then
+		clean = string.sub(clean, 1, 26)
+	end
+	return clean
+end
+CardArt.pageNameText = pageNameText
+
+local function binderSummary(met, total): string
+	local m = tonumber(met) or 0
+	local t = tonumber(total) or 0
+	if m ~= m or m < 0 or m == math.huge then m = 0 end
+	if t ~= t or t < 0 or t == math.huge then t = 0 end
+	m = math.floor(m)
+	t = math.floor(t)
+	if m > t then m = t end
+	return string.format("%d / %d met", m, t)
+end
+CardArt.binderSummary = binderSummary
+
+local function gridMetrics(count, width, gap)
+	local n = tonumber(count) or 0
+	if n ~= n or n < 0 or n == math.huge then n = 0 end
+	n = math.floor(n)
+	local cols = CardArt.columns(width, gap)
+	local w = tonumber(width) or 320
+	if w ~= w or w < 1 or w == math.huge then w = 320 end
+	local g = tonumber(gap) or 6
+	if g ~= g or g < 0 or g == math.huge then g = 6 end
+	local cellW = math.clamp(math.floor((w - g * (cols - 1)) / cols), CardArt.W, 220)
+	local cellH = math.floor(cellW * CardArt.H / CardArt.W + 0.5)
+	local rows = math.max(1, math.ceil(n / cols))
+	local gridH = rows * (cellH + g) - g
+	return { cols = cols, cellW = cellW, cellH = cellH, rows = rows, gridH = gridH }
+end
+CardArt.gridMetrics = gridMetrics
 
 -- pass 232: keep the stat line whole on a narrow card; use the short bond form when the full line will not fit
 local function statText(level: number, bondPercent: number): string
@@ -1804,8 +2013,11 @@ textBoxRightCapTop.Parent = root
 	heroName.TextStrokeTransparency = 0.35
 	heroName.ZIndex = 27
 	heroName:SetAttribute("NameSize", heroName.TextSize)
+	heroName.Text = CardArt.faceNameText(displayName)
 	local heroRarity = line(data, "Hero rarity", 10, 36, 62, 13, CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)
 	heroRarity.TextSize = CardArt.fitLineSize(word, 62, { CardArt.LINE_SIZE, 11, 10 }, Enum.Font.BuilderSans)
+	heroRarity.Text = CardArt.faceRarityLabel(word)
+	heroRarity.TextSize = CardArt.fitLineSize(heroRarity.Text, 62, { CardArt.LINE_SIZE, 11, 10 }, Enum.Font.BuilderSans)
 	heroRarity.ZIndex = 27
 	heroRarity.TextStrokeColor3 = TITLE_BAR_INK
 	heroRarity.TextStrokeTransparency = 0.5
@@ -1861,11 +2073,16 @@ textBoxRightCapTop.Parent = root
 	dataRule.ZIndex = 26
 	local heroAbility = line(data, "Hero ability", 10, 54, 108, 13, CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, PAPER, attackName)
 	heroAbility.TextSize = CardArt.fitLineSize(attackName, 108, { CardArt.LINE_SIZE, 11, 10 }, Enum.Font.BuilderSansBold)
+	heroAbility.Text = CardArt.faceAbilityLabel(attackName)
+	heroAbility.TextSize = CardArt.LINE_SIZE
 	heroAbility.ZIndex = 27
 	heroAbility.TextStrokeColor3 = TITLE_BAR_INK
 	heroAbility.TextStrokeTransparency = 0.35
 	local heroStats = line(data, "Hero stats", 10, 69, 108, 13, CardArt.LINE_SIZE, Enum.Font.BuilderSansExtraBold, LINE_INK, statText(level, bondPercent))
 	heroStats.TextSize = CardArt.fitLineSize(playerStat, 108, { CardArt.LINE_SIZE, 11, 10 }, Enum.Font.BuilderSansExtraBold)
+	local faceStatText, faceStatSize = CardArt.faceStatLine(level, bondPercent)
+	heroStats.Text = faceStatText
+	heroStats.TextSize = faceStatSize
 	heroStats.ZIndex = 27
 	heroStats.TextStrokeColor3 = TITLE_BAR_INK
 	heroStats.TextStrokeTransparency = 0.35
@@ -2124,6 +2341,7 @@ function CardArt.page(parent, g, opts)
 	end
 	heading.TextScaled = false
 	heading.TextSize = 16
+	heading.Text = CardArt.pageNameText(heading.Text)
 	local pageTitleCore = frame(page, "Page title core", UDim2.fromScale(0.09, 0.05), UDim2.fromScale(0.82, 0.10), INK)
 	pageTitleCore.BackgroundTransparency = 0.3
 	pageTitleCore.ZIndex = 2
@@ -2348,6 +2566,7 @@ function CardArt.page(parent, g, opts)
 	sentence.TextSize = CardArt.LINE_SIZE
 	sentence.TextStrokeColor3 = TITLE_BAR_INK
 	sentence.TextStrokeTransparency = 0.55
+	sentence.Text = CardArt.descriptionText(sentence.Text)
 
 	local statStrip = frame(page, "Page stat strip", UDim2.fromScale(0.06, 0.76), UDim2.fromScale(0.88, 0.09), RARITY_BAR_INK)
 	statStrip.ZIndex = 1

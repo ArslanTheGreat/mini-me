@@ -644,6 +644,8 @@ local OFFSETS = {
 	[3] = CFrame.new(15.2, -1.7, 5.6),
 }
 
+local PHONE_OFFSET_X = 13 / 5
+
 local function offsetFor(index)
 	local i = tonumber(index)
 	if not i or i ~= i or i == math.huge or i == -math.huge then
@@ -651,6 +653,31 @@ local function offsetFor(index)
 	end
 	i = math.max(1, math.min(MAX_CARDS, math.floor(i)))
 	return OFFSETS[i] or OFFSETS[1]
+end
+
+local function companionSlotCFrame(rootPart, index)
+	if typeof(rootPart) ~= "Instance" then
+		return nil
+	end
+	local cf = rootPart.CFrame
+	if typeof(cf) ~= "CFrame" then
+		return nil
+	end
+	local target = cf * offsetFor(index)
+	target = finiteCFrame(target, cf * offsetFor(1))
+	return finiteCFrame(target, nil)
+end
+
+local function viewportOffset(index, viewW)
+	local w = tonumber(viewW) or 1280
+	if w ~= w or w < 1 or w == math.huge then
+		w = 1280
+	end
+	local i = math.max(1, math.min(MAX_CARDS, math.floor(tonumber(index) or 1)))
+	if w < 430 and i == 1 then
+		return CFrame.new(PHONE_OFFSET_X, -1.7, 5.8)
+	end
+	return offsetFor(i)
 end
 
 local function cardViewportLimit(): number
@@ -844,8 +871,13 @@ local function overlayOpen(): boolean
 	return false
 end
 
+local function cardsVisible()
+	return cardsOn and not overlayOpen()
+end
+
 local function applyCardVisibility()
 	local show = cardsOn and not overlayOpen()
+	show = show and cardsVisible()
 	local limit = cardViewportSlots()
 	for i, c in ipairs(cards) do
 		c.gui.Enabled = show and i <= limit
@@ -862,6 +894,7 @@ local function redraw()
 	end
 	refreshCardArt()
 	local show = cardsOn and not overlayOpen()
+	show = show and cardsVisible()
 	for i, c in ipairs(cards) do
 		c.gui.Enabled = show
 		if i > cardViewportLimit() then
@@ -894,6 +927,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		end
 		cardsOn = not cardsOn
 		local show = cardsOn and not overlayOpen()
+		show = show and cardsVisible()
 		for i, c in ipairs(cards) do
 			c.gui.Enabled = show
 			if i > cardViewportLimit() then
@@ -917,6 +951,7 @@ end)
 player.CharacterAdded:Connect(function()
 	task.wait(0.6)
 	refresh()
+	applyCardVisibility()
 end)
 
 -- ---------------------------------------------------------------- the trail
@@ -926,6 +961,7 @@ task.spawn(function()
 	local t0 = os.clock()
 	RunService.RenderStepped:Connect(function(dt)
 		local show = cardsOn and not overlayOpen()
+		show = show and cardsVisible()
 		for i, c in ipairs(cards) do
 			if c.gui.Enabled ~= show then
 				c.gui.Enabled = show
@@ -962,9 +998,13 @@ task.spawn(function()
 		end
 		for i, c in ipairs(cards) do
 			local target = r.CFrame * offsetFor(i)
+			local camera = workspace.CurrentCamera
+			target = r.CFrame * viewportOffset(i, camera and camera.ViewportSize.X or 1280)
 			local bob = CFrame.new(0, math.sin(t * 1.5 + i) * 0.12, 0)
 			target = target * bob
+			target = companionSlotCFrame(r, i) or target
 			target = finiteCFrame(target, r.CFrame * offsetFor(1))
+			target = companionSlotCFrame(r, 1) or target
 			local now = smoothed[c.slot]
 			if not now then
 				now = target

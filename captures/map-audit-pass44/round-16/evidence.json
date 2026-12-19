@@ -1,0 +1,25 @@
+{
+  "round": 16,
+  "pass": 44,
+  "label": "map pass 44",
+  "module": "Clutter",
+  "function": "shrine candle",
+  "fault": "The shrine candle cylinder was not rotated, so it lay along X and floated 0.04 above the base top at 0.4.",
+  "fix": "Rotate the candle upright around Z and centre it at y 0.525 so its bottom rests on the base top at 0.4.",
+  "guard": "Shrine candle\", cf * CFrame.new(0.4, 0.525, 0.1) * CFrame.Angles(0, 0, math.rad(90))",
+  "test": "scripts.test.test_map_pass44_round16",
+  "test_file": "scripts/test/test_map_pass44_round16.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 44 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "7f5b6634b",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass44/round-16/report.md"
+}

@@ -1,0 +1,7 @@
+{
+  "round": 10,
+  "test": "scripts/test/test_card_pass45_round10.py",
+  "title": "Pass 45 round 10: on 320-430 px phones the lead companion card sits inside the screen, not off the right edge.",
+  "fail_first_base": "af852372a",
+  "result": "fixed; test passes"
+}

@@ -1,0 +1,25 @@
+{
+  "round": 11,
+  "pass": 44,
+  "label": "map pass 44",
+  "module": "Clutter",
+  "function": "leaning boards",
+  "fault": "All three leaning boards kept centre y 1.4 at angles 19, 22 and 25 degrees, so their bottoms sat at different heights and the cluster ground seat lifted the flatter boards off the ground.",
+  "fix": "Set each board centre y to 1.7 * cos(a) + 0.1 * sin(a) so every board bottom sits on the ground at its own angle.",
+  "guard": "local y = 1.7 * math.cos(a) + 0.1 * math.sin(a)",
+  "test": "scripts.test.test_map_pass44_round11",
+  "test_file": "scripts/test/test_map_pass44_round11.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 44 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "7f5b6634b",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass44/round-11/report.md"
+}

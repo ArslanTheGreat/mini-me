@@ -123,10 +123,11 @@ local function crates(cf, s, n)
 		return
 	end
 	for i = 1, n do
-		local off = CFrame.new(((i - 1) % 2) * 1.5 - 0.7, math.floor((i - 1) / 2) * 1.4, (i % 3) * 0.4 - 0.4)
-		bx("Clutter crate", cf * off * CFrame.Angles(0, math.rad(((s + i * 17) % 24) - 12), 0),
+		local off = CFrame.new(((i - 1) % 2) * 1.5 - 0.7, math.floor((i - 1) / 2) * 1.3, ((i - 1) % 2) * 0.3 - 0.15)
+		local yaw = CFrame.Angles(0, math.rad(((s + i * 17) % 24) - 12), 0)
+		bx("Clutter crate", cf * off * yaw,
 			Vector3.new(1.4, 1.3, 1.4), (i % 2 == 0) and C.timber or C.timberDark, M.WoodPlanks, true)
-		bx("Clutter band", cf * off * CFrame.new(0, 0.4, 0), Vector3.new(1.45, 0.14, 1.45), C.rust, M.CorrodedMetal, false)
+		bx("Clutter band", cf * off * yaw * CFrame.new(0, 0.4, 0), Vector3.new(1.45, 0.14, 1.45), C.rust, M.CorrodedMetal, false)
 	end
 end
 
@@ -135,10 +136,12 @@ local function boards(cf, s)
 		return
 	end
 	for i = 1, 3 do
-		bx("Leaning board", cf * CFrame.new(i * 0.5 - 0.5, 1.4, 0) * CFrame.Angles(0, 0, math.rad(16 + i * 3)),
+		local a = math.rad(16 + i * 3)
+		local y = 1.7 * math.cos(a) + 0.1 * math.sin(a)
+		bx("Leaning board", cf * CFrame.new(i * 0.5 - 0.5, y, 0) * CFrame.Angles(0, 0, a),
 			Vector3.new(0.2, 3.4, 1.1), (i % 2 == 0) and C.timberPale or C.timber, M.WoodPlanks, true)
 	end
-	bx("Board stack", cf * CFrame.new(0, 0.2, 1.0), Vector3.new(1.6, 0.3, 1.2), C.timber, M.WoodPlanks, false)
+	bx("Board stack", cf * CFrame.new(0, 0.15, 1.0), Vector3.new(1.6, 0.3, 1.2), C.timber, M.WoodPlanks, false)
 end
 
 local function barrels(cf, s, n)
@@ -176,9 +179,9 @@ local function cart(cf, s)
 end
 
 local function ropeHook(cf, s)
-	bx("Rope hook", cf * CFrame.new(0, 1.9, 0), Vector3.new(0.12, 0.3, 0.12), C.iron, M.Metal, false)
+	bx("Rope hook", cf * CFrame.new(0, 1.72, 0), Vector3.new(0.12, 0.3, 0.12), C.iron, M.Metal, false)
 	for i = 1, 3 do
-		local p = bx("Coiled rope", cf * CFrame.new(0, 1.7 - i * 0.22, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		local p = bx("Coiled rope", cf * CFrame.new(0, 1.48 - (i - 1) * 0.18, 0) * CFrame.Angles(0, 0, math.rad(90)),
 			Vector3.new(0.18, 1.0 - i * 0.12, 1.0 - i * 0.12), C.cloth, M.Fabric, false)
 		if p then
 			p.Shape = Enum.PartType.Cylinder
@@ -482,8 +485,8 @@ local function pulleyBasket(cf, s)
 	end
 	bx("Pulley post", cf * CFrame.new(-0.6, 1.5, 0), Vector3.new(0.2, 3.0, 0.2), C.beam, M.Wood, true)
 	bx("Pulley arm", cf * CFrame.new(0, 3.0, 0), Vector3.new(1.4, 0.16, 0.16), C.beam, M.Wood, false)
-	cyl("Pulley wheel", cf * CFrame.new(0.6, 2.8, 0) * CFrame.Angles(0, 0, math.rad(90)), 0.25, 0.12, C.timberDark, M.Wood, false)
-	bx("Pulley rope", cf * CFrame.new(0.6, 1.9, 0), Vector3.new(0.05, 1.8, 0.05), C.cloth, M.Fabric, false)
+	cyl("Pulley wheel", cf * CFrame.new(0.6, 2.67, 0) * CFrame.Angles(0, math.rad(90), 0), 0.25, 0.12, C.timberDark, M.Wood, false)
+	bx("Pulley rope", cf * CFrame.new(0.6, 1.81, 0), Vector3.new(0.05, 1.22, 0.05), C.cloth, M.Fabric, false)
 	bx("Basket", cf * CFrame.new(0.6, 0.8, 0), Vector3.new(0.9, 0.7, 0.9), C.timberPale, M.WoodPlanks, false)
 	bx("Basket rim", cf * CFrame.new(0.6, 1.15, 0), Vector3.new(1.0, 0.1, 1.0), C.timber, M.Wood, false)
 	_ = s
@@ -500,7 +503,7 @@ local function shrine(cf, s)
 	bx("Shrine base", cf * CFrame.new(0, 0.2, 0), Vector3.new(1.2, 0.4, 0.9), C.stone, M.Slate, true)
 	bx("Shrine stone", cf * CFrame.new(0, 0.75, 0), Vector3.new(0.5, 0.7, 0.3), C.stonePale, M.Slate, false)
 	bx("Shrine crest", cf * CFrame.new(0, 0.8, 0.2) * CFrame.Angles(0, 0, math.rad(45)), Vector3.new(0.3, 0.3, 0.08), C.core, M.Neon, false)
-	cyl("Shrine candle", cf * CFrame.new(0.4, 0.5, 0.1), 0.06, 0.25, Color3.fromRGB(226, 216, 196), M.SmoothPlastic, false)
+	cyl("Shrine candle", cf * CFrame.new(0.4, 0.525, 0.1) * CFrame.Angles(0, 0, math.rad(90)), 0.06, 0.25, Color3.fromRGB(226, 216, 196), M.SmoothPlastic, false)
 	_ = s
 end
 
@@ -528,7 +531,7 @@ local function carvedSign(cf, s)
 	end
 	bx("Sign post", cf * CFrame.new(0, 1.5, 0), Vector3.new(0.22, 3.0, 0.22), C.beam, M.Wood, true)
 	bx("Sign board", cf * CFrame.new(0, 2.6, 0.1) * CFrame.Angles(0, math.rad(-12), math.rad(3)), Vector3.new(2.2, 0.9, 0.14), C.timberPale, M.WoodPlanks, true)
-	bx("Sign mark", cf * CFrame.new(0, 2.6, 0.18) * CFrame.Angles(0, math.rad(-12), 0), Vector3.new(0.5, 0.5, 0.05), C.core, M.Neon, false)
+	bx("Sign mark", cf * CFrame.new(0, 2.6, 0.1) * CFrame.Angles(0, math.rad(-12), math.rad(3)) * CFrame.new(0, 0, 0.09), Vector3.new(0.5, 0.5, 0.05), C.core, M.Neon, false)
 	_ = s
 end
 

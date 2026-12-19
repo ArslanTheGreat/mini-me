@@ -237,7 +237,7 @@ local function buildPlot(index: number, centre: Vector3)
 		Color3.fromRGB(168, 128, 84), Enum.Material.WoodPlanks)
 	local hook = part(model, "Hoist hook", Vector3.new(0.7, 0.7, 0.7), hoistAt + Vector3.new(6.2, 6.9, 0),
 		Color3.fromRGB(212, 186, 120), Enum.Material.Metal)
-	local rope = part(model, "Hoist rope", Vector3.new(0.12, 0.66, 0.12), hoistAt + Vector3.new(6.2, 7.57, 0),
+	local rope = part(model, "Hoist rope", Vector3.new(0.12, 0.78, 0.12), hoistAt + Vector3.new(6.2, 7.64, 0),
 		Color3.fromRGB(60, 52, 44), Enum.Material.SmoothPlastic)
 
 	-- the sign post, with the owner board

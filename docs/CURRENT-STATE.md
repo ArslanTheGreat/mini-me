@@ -1,12 +1,42 @@
+## Update 2026-12-18 22:38 CST (Friday) (BUCK) - pickaxe feel pass 78 closed (TEST ONLY)
+
+- **Pass 78 closed:** fix commit `46180166d`; review of pass 73-77 notes fixed live break cues (flag was cleared before slash and frame), rapid-click swing-start slash reset, tool-left impact clearLook, release break flags, removed character and leaving player cleanup, teleport and seat clear air/fall/land, disabled tool detach with stray grip clear, restore cancel clear, reset Backpack clear. `PickaxeJuice.luau` untouched; pass 73-77 values kept.
+- **Checks:** 20 new tests OK (`Ran 20 tests in 0.019s OK`, failed first 14 failures and 4 errors); focused pickaxe `Ran 1881 tests in 1.019s OK (skipped=227)`; movement with base `Ran 65 tests in 0.246s OK`; count mirror 8909; proof under `captures/pickaxe-feel-pass78/`; doc `docs/PICKAXE-FEEL-PASS78.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
+- **Owed:** live Play look on TahaLaptop; content flags (shared CC0 tier silhouette, flat Slate contrast, thin edge) stay open owner calls. Earlier sections below stay as written.
+
+## Update 2026-12-18 22:28 CST (Friday) (BUCK) - pickaxe feel pass 77 closed (TEST ONLY)
+
+- **Pass 77 closed:** fix commit `4cb291eea`; arc side and tilt follow the sweep sign, arc keys must match, lead and tail clamp to the pick head band, fade guards and old arc hide stop ghosts, break frame hold 1.15 and ore bar hold 1.12 read stronger, spawn and respawn re-attach with the tool in hand, mid-jump attach seeds air, clearAttributes clears Blend/HeadUp/IdleRest, cancel clears returnHold, rapid click frame wins over stale done. `PickaxeJuice.luau` untouched; pass 73/74/75/76 values kept.
+- **Checks:** 20 new tests OK (`Ran 20 tests in 0.018s OK`, failed first 18 failures and 2 errors); focused pickaxe `Ran 1861 tests in 1.056s OK (skipped=227)`; movement with base `Ran 65 tests in 0.252s OK`; count mirror 8849 (final merged tree 8889); proof under `captures/pickaxe-feel-pass77/`; doc `docs/PICKAXE-FEEL-PASS77.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
+- **Owed:** live Play look on TahaLaptop; content flags (shared CC0 tier silhouette, flat Slate contrast, thin edge) stay open owner calls. Earlier sections below stay as written.
+
+## Card audit pass 45 (repo side, TEST ONLY, 2026-12-19 05:20 CST)
+
+Card audit pass 45 closed on main `af852372a`; fix/tests commit `ce8531822`. 20 fresh TEST ONLY real-data player-view rounds: face name/ability/rarity/stat fit and order with real Roster rows, detail picture/name/stat order and description wrap at 320/1920 with empty fallbacks, companion placement at 320-430/1280/1920 and spawn/respawn anchor/B state, collection count/grid fit/highlight and close/reopen. Failing first 20 tests then 20 OK; card suite 1038 OK (skipped=34); count mirror 8849 (final merged tree 8889) on merged tree; BETA/map card pairs byte-identical; 20 card audit pass 45 TEST ONLY ledger rows; proof captures/card-audit-pass45/; doc CARD-AUDIT-PASS45.md.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy's 13 read-only files, protected Pickaxe.luau, Tools.luau, movement and mine untouched; TahaLaptop Studio Play check of pass 45 checklist owed.
+## Update 2026-12-18 22:13 CST (Friday) (BUCK) - pickaxe feel pass 76 closed (TEST ONLY)
+
+- **Pass 76 closed:** fix commit `07dab79ad`; exact `headUpClamp` keeps Y >= 0.86 after every normalise; blend, axis, clearance, grip and handle X reads guarded; early swing cancel hands weight (0..1) and shoulder wake (0.12 s) back without arm pop; slash token and total-life guards; bar cleanup guard; release cancels the hit frame tween. Pass 73/74/75 values kept.
+- **Checks:** 20 new tests OK (`Ran 20 tests in 0.036s OK`, failed first 18 failures and 2 errors); focused pickaxe `Ran 1841 tests in 1.565s OK (skipped=227)`; movement with base `Ran 65 tests in 0.421s OK`; count mirror 8749 (final merged tree 8829); proof under `captures/pickaxe-feel-pass76/`; doc `docs/PICKAXE-FEEL-PASS76.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
+- **Owed:** live Play look on TahaLaptop; content flags (shared CC0 tier silhouette, flat Slate contrast, thin edge) stay open. Earlier sections below stay as written.
+
 ## Update 2026-12-18 21:52 CST (Friday) (BUCK) - pickaxe feel pass 75 closed (TEST ONLY)
 
-- **Pass 75 closed:** fix commit `39bf171a5`; head-up over the shoulder carry blended across idle, walk, run, jump, land and windup (`blendPoseState` 0.12 s, head perturb 0.05, Y >= 0.86, head clearance x >= 1.02 / y >= 1.15, torso-space shoulder grip, 0.20 s swing blend); slash linger capped 1.10 s and cleanup covers the slowest tail; white hit bar runs its own full fade. Pass 73/74 values kept.
+- **Pass 75 closed:** fix commit `39bf171a5`; head-up over the shoulder carry blended across idle, walk, run, jump, land and windup (`blendPoseState` 0.12 s, head perturb 0.05, Y >= 0.86, head clearance x >= 1.02 / y >= 1.15, torso-space shoulder grip, 0.20 s swing blend); slash linger capped 1.10-second and cleanup covers the slowest tail; white hit bar runs its own full fade. Pass 73/74 values kept.
 - **Checks:** 15 new tests OK (`Ran 15 tests in 0.019s OK`, failed first 10 failures); focused pickaxe `Ran 1821 tests in 1.937s OK (skipped=227)`; movement with base `Ran 65 tests in 0.264s OK`; count mirror 8729; proof under `captures/pickaxe-feel-pass75/`; doc `docs/PICKAXE-FEEL-PASS75.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
 - **Owed:** live Play look on TahaLaptop; content flags (shared CC0 tier silhouette, flat Slate contrast, thin edge) stay open. Earlier sections below stay as written.
 
 # CURRENT STATE - 2026-12-17 02:13 UTC
 
 This page is the quick current-state check. If an older page disagrees with this one, this one is newer.
+
+## Update 2026-12-18 22:26 CST (Friday) (BUCK) - map audit pass 44 closed on the repo side: 20 fresh TEST ONLY non-mine map fixes at pass 43 joints and street props, 3 byte-identical pairs, focused 20 OK, 0 Play frames
+
+**Pass 44 closed (TEST ONLY).** Pass 44 was claimed 2026-12-18 22:17 CST on fetched main `b63bb8c74` after pass 43 was found closed and pass 44 free. Fix/tests commit `7f5b6634b` adds 20 fresh TEST ONLY non-mine map rounds in byte-identical BETA/map copies of `Claim`, `RusticLook` and `Clutter`: hoist rope now reaches the arm underside and hook; windlass drum fits between its posts, rope spans bucket to drum, and crank moves outside the right post; regular cart wheels touch the sides and broken wheels stay sunk but above ground; street stair first step is grounded and top step meets the deck, the landing stair reverses to rise from the street, the rope bridge deck and slats meet the terrace top, and lantern string posts stand on the street ground; Clutter crate overlap and stack gaps are fixed, crate bands share the crate yaw, leaning boards and the board stack sit on the ground, rope-hook coils reach the hook, the pulley wheel stands upright with the rope spanning wheel to basket, the shrine candle stands upright, the carved sign mark sits flush on its board, and the town shrine cloth meets the shrine back. All three pairs are byte-identical with `cmp`.
+
+**Checks:** failing first `Ran 20 tests in 0.005s FAILED (failures=20)`; focused pass 44 `Ran 20 tests in 0.003s OK`; own-lane pins `test_map_pass41*`, `test_map_pass42*`, `test_map_pass43*`, `test_map_pass44*` -> `Ran 80 tests in 0.011s OK`; stale pins refreshed in passes 41-43; map suite `Ran 1621 tests in 0.812s FAILED (failures=65, errors=1, skipped=825)`, all failures and the error pre-existing outside-lane and no pass 44 or edited-module failure; count mirror 8869 after final origin merge `39931382c` (8789 before merge; card audit pass 45 kept); `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, `Tools.luau`, HUD/lighting, movement, mine/mouth/seams/colours/payout and other lanes' files untouched.
+
+**Artifacts:** `docs/MAP-AUDIT-PASS44.md`; `captures/map-audit-pass44/round-01..20/` with `report.md`, `evidence.json`, `checks.log`, plus README, failing-first, focused, own-pin, map-suite, maintain and count logs; 20 `map pass 44` TEST ONLY ledger rows; Central-time `FROM: BUCK` claim and close headings; handoff, where-we-are, current-state and queue updated. **Owed:** one real Studio Play proof on TahaLaptop from `docs/MAP-AUDIT-PASS44.md` items 1-5 (0 Play frames here); map pass 45 next free if briefed.
 
 ## Update 2026-12-18 22:07 CST Central (Friday) (BUCK) - card audit pass 44 closed on the repo side (TEST ONLY)
 
@@ -25,7 +55,7 @@ Card audit pass 44 closed on main `08ead204c` with fix/tests `2e629addb` and 20 
 
 ## Update 2026-12-18 21:52 CST Central (Friday) (BUCK) - card audit pass 43 closed on the repo side (TEST ONLY)
 
-Card audit pass 43 closed on current main `71de6f4ff` with fix/tests `1d886f0e1` and 20 fresh TEST ONLY guard rounds in `docs/CARD-AUDIT-PASS43.md`: face fit rows and split, detail layout/scroll at 320 and 1920, narrow viewport card limit and placement, B and overlay hide guards, collection scroll reset/clamp and toggle reflow, server pcall/table guards. Failing first 20 tests (18 failures, 2 errors); focused 20 OK; card suite 998 OK (skipped=34); final merged count mirror 8749; proof `captures/card-audit-pass43/`; 20 TEST ONLY ledger rows. 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau and movement/mine untouched.
+Card audit pass 43 closed on current main `71de6f4ff` with fix/tests `1d886f0e1` and 20 fresh TEST ONLY guard rounds in `docs/CARD-AUDIT-PASS43.md`: face fit rows and split, detail layout/scroll at 320 and 1920, narrow viewport card limit and placement, B and overlay hide guards, collection scroll reset/clamp and toggle reflow, server pcall/table guards. Failing first 20 tests (18 failures, 2 errors); focused 20 OK; card suite 998 OK (skipped=34); final merged count mirror 8749 (final merged tree 8829); proof `captures/card-audit-pass43/`; 20 TEST ONLY ledger rows. 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau and movement/mine untouched.
 
 ## Update 2026-12-17 15:38 Central (Thursday) (BUCK) - state snapshot for pBuf and the owner (docs only)
 
