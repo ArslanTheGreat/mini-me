@@ -1,0 +1,43 @@
+# Round 17 fault proofs - BETA 102583151469622, saved v852/v863, Play viewport 991x452
+
+## 1) Mica core re-shows after cinema closes (PASS, v852)
+B0: cinema=false core=false title="" attr=false chip=false
+B1 announce mica: chip=true center=867,241 top=Players.Kura_YamixX.PlayerGui.GirlCards.CardChip
+tap chip (real mouse): cinema=true core=false attr=true cinemaRect=0,0 991x394
+Tier 1 core toast during cinema: cinema=true core=false attr=true
+tap dismiss (real mouse at 495,226): cinema=false core=true title="Tier 1 core" attr=false
+after 0.6 s: cinema=false core=true title="Tier 1 core" attr=false
+Local shot: _hg_tmp/r17/finalproof/mica_core_v852.jpg
+Live VillageReveal replaced with repo main fixed version (len 9866, top-level HG_RevealCardOpen listener).
+
+## 2) Collection opens by real click (PASS, v852)
+Clean state: fb=false edge=nil coll=false
+C1 real click BAG (LocalPlayer.PlayerGui.SnipeHud.BottomRow.BAG): fb=true edge=Bag
+C2 real mouse wheel over FieldBag.Contents: canvasX 0 -> 300; Cards Tap rect 470,288 130x44 now inside list clip 362..628
+C3 real mouse click Cards at 535,310: fb=false edge=CARDS coll=true labels=308 buttons=11
+C4 real click Collection Close at 935,19: coll=false edge=nil
+Local shot: _hg_tmp/r17/finalproof/collection_click_v852.jpg
+
+## 3) VillageSnipeHud NEXT header (fixed in v852, re-proved in v863)
+Root note: BUCK's reported "stays TIMBER WORKINGS 0/11 in dark until a seam breaks" did not reproduce as stated: on arrival at dark seam root y -73 the header read "NEXT: DARK BASALT 0/10" before any break, and BUCK's own f17-dark-tier-arrival.jpg shows it. The real fault was fallback block reading Tier/tier while all live seams carry only SeamTier (and none have Tier/tier). Fixed fallback to seamTierOf (SeamTier or Tier or tier, village->timber) and TITLES map, plus initial label "NEXT: ...".
+Play on saved v852:
+Seam_timber_1 root y=-31.0 label="NEXT: TIMBER WORKINGS 0/11"
+Seam_dark_1   root y=-73.0 label="NEXT: DARK BASALT 0/10"
+Seam_vault_1  root y=-115.0 label="NEXT: THE VAULT 0/12"
+Play on saved v863 (dark seam re-check): root y=-73.0 label="NEXT: DARK BASALT 0/10"
+
+## 4) Pick badge high tiers (fixed in v863)
+Cause: ROMAN had 5 entries and pickChip used math.clamp(pick, 1, 5).
+Fix: ROMAN = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII" }; clamp(pick, 1, 8). Repo VillageSnipeHud.luau patched with the same change.
+Before (saved v852, Play):
+tier 5 -> "PICK V\nPARTY"
+tier 6 -> "PICK V\nPARTY"
+tier 7 -> "PICK V\nPARTY"
+tier 8 -> "PICK V\nPARTY"
+Local shot: _hg_tmp/r17/finalproof/pick_before_v852.jpg
+After (saved v863, Play):
+tier 5 -> "PICK V\nPARTY"
+tier 6 -> "PICK VI\nPARTY"
+tier 7 -> "PICK VII\nPARTY"
+tier 8 -> "PICK VIII\nPARTY"
+Local shot: _hg_tmp/r17/finalproof/pick_after_v863.jpg
