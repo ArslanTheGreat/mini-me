@@ -4,6 +4,17 @@
 
 Fix/tests e5568d3d7 on fresh origin base 3cf6e494d: People resumes walkers on leave; TownFolk drops near-zero end segments and People turns in walk pose; NpcTalk clears all stale holds on X close; Guidance keeps first-hint memory on late profile and rejoin.
 Focused 20 OK, all NPC 1112 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass55/, doc docs/NPC-AUDIT-PASS55.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 16:36 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 97 closed: join, respawn, phone tool tap while riding or prompt open, backpack pickup, death drop respawn and double tap settle carry clean and never start a swing**
+
+Pass 97 fix d15e8dc5d: fresh attach resets swing once; same-tool double attach keeps suspended attrs; Juice bind clears timing and arc; 20 fail-first then 20 OK; focused pickaxe has origin pin/parity failures outside lane; count mirror 9949; ledger/queue clean; TEST ONLY 0 Studio Play frames.
+### [2026-12-19 16:32 CST] FROM: BUCK
+
+**claim holds: card audit pass 59 closed on base 71900b852 at fix d608a117b, origin 3cf6e494d merged in aa5f60d32 keeping both sides, 20 TEST ONLY rounds, focused 20 OK, card suite 1318 OK (skipped=34), count mirror 9949, 0 Play frames**
+
+Pass 59 adds one 25 Shard + 3 Glimmer first-find award with repeat find returning at the duplicate guard, ignores hidden reveal chip taps, waits for a real profile on cold boot, migrates legacy id/array/number/comma-string card saves and drops removed girls, and reports girl name plus rank letter on find labels and FindTruth rows.
+Checked all 14 mine plinths (13 newly covered plus sable); outside-lane Save.hydrate non-table cards change reported in pass doc; proof ledger clean, QUEUE OK; 0 Studio Play frames; owner notes HG_TalkOpen no writer and HUD 16-vs-14 still stand; owner should confirm 25 Shards + 3 Glimmer first-find and zero repeat payout.
 
 ### [2026-12-19 03:17] FROM: BUCK
 

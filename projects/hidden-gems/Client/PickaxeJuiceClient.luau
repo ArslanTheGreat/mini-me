@@ -115,6 +115,8 @@ local FEEL_PASS_94 = 94
 local FEEL_PASS_95 = 95
 -- Pickaxe feel pass 96: world-state changes clear stale arc timing and keep tier glow clean across respawn, rejoin, zone teleport and suspended tier swaps.
 local FEEL_PASS_96 = 96
+-- Pickaxe feel pass 97: every fresh bind clears swing timing and arc clock so equip paths settle clean and never start a swing by themselves.
+local FEEL_PASS_97 = 97
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -3837,6 +3839,9 @@ local function swingFrameNow(character)
 end
 
 local function swingSlash()
+	-- The two-handed clip draws its own moving ribbon. Keep the old cue for fallback rigs.
+	local handle = typeof(state.tool) == "Instance" and state.tool:FindFirstChild("Handle")
+	if handle and handle:FindFirstChild("HG_HarvestArc") then return end
 	-- Pickaxe feel pass 80: a bare hand or a tool with no exact tier key makes no swing-start arc and stays silent.
 	if tierKeyInHand() == nil then
 		return
@@ -4843,7 +4848,7 @@ local function clearOreCue()
 	state.impactOreHit = false
 end
 
-local function onImpact(at, _tier, hitColour, breaking)
+local function onImpact(at, _tier, hitColour, breaking, deposit, lostHP)
 	-- Pickaxe feel pass 64 round 07: clear any stale ore flag before validation and duplicate checks so a seam hit after an ore hit stays neutral.
 	clearOreCue()
 	-- Pass 50 round 04: a non-table CONFIG must not be read for the enabled switch.
@@ -5069,7 +5074,7 @@ local function onImpact(at, _tier, hitColour, breaking)
 	hitSound()
 	state.impactBreakHit = false
 	shake(breaking == true)
-	local seam = seamNear(at)
+	local seam = if oreHit and typeof(deposit) == "Instance" then deposit else seamNear(at)
 	-- Pass 40 round 19: a non-Instance seam from the proximity scan must not be read for attributes.
 	if seam ~= nil and typeof(seam) ~= "Instance" then
 		seam = nil
@@ -5084,7 +5089,10 @@ local function onImpact(at, _tier, hitColour, breaking)
 			if seam then seam.Name else "no seam", at.X, at.Y, at.Z,
 			if blade then (blade - at).Magnitude else -1))
 	end
-			local hits = seam and seam:GetAttribute("MineStr")
+	if oreHit and type(lostHP) == "number" and lostHP >= 0 and lostHP < math.huge then
+		if lostHP > 0 then floatNumber(at, lostHP, false) end
+	else
+		local hits = seam and seam:GetAttribute("MineStr")
 		-- Pass 5 round 17: the equipped pickaxe Tier is the authority for the hit number too.
 		local points = Juice.hitPoints(pickNow(), hits)
 		local dealt = seam and seam:GetAttribute("LastHitPoints")
@@ -5104,6 +5112,7 @@ local function onImpact(at, _tier, hitColour, breaking)
 			points = 1
 		end
 		floatNumber(at, points, points >= 2)
+	end
 	state.impactOreHit = false
 end
 
@@ -5127,6 +5136,9 @@ local function bindTool(tool)
 		clearLook()
 	end
 	state.tool = tool
+	-- Pickaxe feel pass 97: fresh equip from join, respawn, pickup, death respawn or double tap clears stale swing timing and arc clock, and never starts an arc.
+	state.swingSlashDone = false
+	state.lastArcWall = nil
 	-- Pickaxe feel pass 85: equip wraps panel hooks once; repeated equip or tier swap does not stack a second wrapper.
 	watchPanelOpen()
 	print(string.format("[Juice] %s in hand: hit juice on", tool.Name))
@@ -5638,11 +5650,12 @@ print("[Juice] feel pass 88 ready: crack, ring, weak spot, dust, shade and sound
 print("[Juice] feel pass 89 ready: two face slots recycle cleanly across many seams; bad stage data clamps or falls back; seam caches prune gone, idle and far seams; INTACT reset clears cues mid-look; no parts are made per hit")
 print("[Juice] feel pass 90 ready: swing stage reads HG_ImpactStage, HG_ComboStage then HG_SwingStage and never reads seam Stage; seam Stage stays 0-3; watchSeamStage writes no attributes and disconnects on drop, respawn, rejoin and reset")
 print("[Juice] feel pass 91 ready: clean-up pass; phone floors and caps read from one layout table, dead stage reads and state fields removed")
-print(string.format("[Juice] feel pass 92 ready: sound pool size 3, built %d at ready, root %s; three pooled sounds reused with stop before play, one hit per click, break knock once, ore pitch, silent bare hand and miss, pitch clamped %.1f-%.1f, cleanup on unequip, tier swap, respawn, teleport, rejoin and GUI hide or destroy, rare banner has no sound", #hitSounds, if hitSoundRoot ~= nil then "bound" else "unbound" end, SOUND_PITCH_MIN, SOUND_PITCH_MAX))
+print(string.format("[Juice] feel pass 92 ready: sound pool size 3, built %d at ready, root %s; three pooled sounds reused with stop before play, one hit per click, break knock once, ore pitch, silent bare hand and miss, pitch clamped %.1f-%.1f, cleanup on unequip, tier swap, respawn, teleport, rejoin and GUI hide or destroy, rare banner has no sound", #hitSounds, if hitSoundRoot ~= nil then "bound" else "unbound", SOUND_PITCH_MIN, SOUND_PITCH_MAX))
 print("[Juice] feel pass 93 ready: seat, hoverboard HG_Riding, platform stand, climb and swim cancel the held swing look at once, clear arc bar number and sound, and the next click starts at swing one; bare hand and miss stay silent")
 print("[Juice] feel pass 94 ready: HG_Riding true and HG_Ride non-empty id on player or character both cancel the held swing look at once for hoverboard, skates, bike and reli_bike; both signals watched, switching rides does not flicker, respawn reads the player ride again; no ride attribute is written")
 print("[Juice] feel pass 95 ready: card and talk prompt open cancel the held swing look, prompt close starts clean, tool swap or unequip clears the look and timing, rapid pattern clicks each arc once, a server hit one frame late keeps the hit look without a second arc, clicks while suspended stay silent")
 print("[Juice] feel pass 96 ready: respawn, rejoin and zone teleport clear the swing look and arc clock; tier swap while riding or prompt open keeps the held look silent and updates the tier glow for the next click; bare hand and miss stay silent; no attribute is written")
+print("[Juice] feel pass 97 ready: auto equip on join and respawn, phone tool button while riding or prompt open, backpack pickup, death drop respawn and double tap bind once with a clean look and no self-starting swing; bare hand and suspended clicks stay silent; no attribute is written")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))

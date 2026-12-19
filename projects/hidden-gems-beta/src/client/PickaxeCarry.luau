@@ -117,6 +117,9 @@ PickaxeCarry.FEEL_PASS_95 = 95
 -- Pickaxe feel pass 96: world-state changes keep glyph clean: zone teleport clears carry motion, suspended tier swap keeps tier and suspended attrs.
 local FEEL_PASS_96 = 96
 PickaxeCarry.FEEL_PASS_96 = 96
+-- Pickaxe feel pass 97: fresh equip starts clean (one swing reset), same-tool double equip keeps suspended state and never starts a swing.
+local FEEL_PASS_97 = 97
+PickaxeCarry.FEEL_PASS_97 = 97
 -- Pickaxe feel pass 93: seat, hoverboard weld, platform stand, climb and swim suspend the carry and restore clean.
 PickaxeCarry.FEEL_PASS_93 = 93
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
@@ -3736,6 +3739,11 @@ function PickaxeCarry.attach(tool, character)
 	end
 	if state then
 		if state.tool == tool and state.character == character then
+			-- Pickaxe feel pass 97: a double equip of the same tool keeps ride or prompt suspension at once and starts no swing.
+			if ridingNow(character) or promptOpenNow() then
+				state.suspended = true
+				setSuspendedAttrs(character, tool)
+			end
 			ensureBound()
 		return state
 		end
@@ -3756,6 +3764,8 @@ function PickaxeCarry.attach(tool, character)
 	clearAttributes(character, tool)
 	-- Pickaxe feel pass 81: a fresh attach starts the reported carry stage at swing one.
 	character:SetAttribute("HG_PickCarryStage", 1)
+	-- Pickaxe feel pass 97: every fresh equip from join, respawn, backpack pickup, death drop or double tap clears old swing look and timing once.
+	character:SetAttribute("HG_PickSwingReset", os.clock())
 	local st = {
 		character = character,
 		tool = tool,
@@ -4011,6 +4021,7 @@ print("[Carry] feel pass 93 ready: seat, hoverboard HG_Riding, platform stand, c
 print("[Carry] feel pass 94 ready: HG_Riding true and HG_Ride non-empty id on player or character both suspend the carry for hoverboard, skates, bike and reli_bike; switching rides does not flicker, both gone clears, respawn reads the player ride again; no ride attribute is written")
 print("[Carry] feel pass 95 ready: card and talk prompt open suspend carry, suspended swing reset writes once, tool swap or unequip mid-swing makes one reset, clicks while suspended stay off, rapid pattern stages keep carry stage clean and bare hand stays off")
 print("[Carry] feel pass 96 ready: respawn, rejoin and zone teleport clear swing carry motion and reset next click; tier swap while riding or prompt open keeps suspended attrs and new tier key; carry restores clean on dismount or prompt close; bare hand and suspended clicks stay off")
+print("[Carry] feel pass 97 ready: auto equip on join and respawn, phone tool button tap while riding or prompt open, backpack pickup after drop, death drop respawn and fast double equip all settle carry in the same shoulder place and never start a swing by themselves")
 
 return PickaxeCarry
 

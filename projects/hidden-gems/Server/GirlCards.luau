@@ -27,6 +27,11 @@ local FIND_GROUND_HEIGHT = 1.4
 local FIND_CREST_LIFT = 2.4
 local FIND_LABEL_LIFT = 3.4
 local FIND_LIGHT_RANGE = math.sqrt(MEET_RADIUS * MEET_RADIUS + FIND_CREST_LIFT * FIND_CREST_LIFT)
+-- Pass 59: a first find pays Shards and Glimmer once; a repeat find pays nothing.
+local FIRST_FIND_SHARDS = 25
+local FIRST_FIND_GLIMMER = 3
+-- Pass 59: old saves used the first three ids before the 43 girl table landed.
+local LEGACY_IDS = { miner = "mica", fighter = "pippa" }
 
 local state = {} -- player -> { met, bond, party, mode, revealed }
 
@@ -36,6 +41,42 @@ local function finiteNumber(value, fallback)
 		return fallback
 	end
 	return n
+end
+
+local function knownCardId(id)
+	if type(id) ~= "string" then
+		return nil
+	end
+	local mapped = LEGACY_IDS[id] or id
+	if Roster.byId[mapped] then
+		return mapped
+	end
+	return nil
+end
+
+local function normalizeSavedFlagList(raw)
+	local out = {}
+	if type(raw) ~= "table" then
+		return out
+	end
+	for _, g in ipairs(Roster.all) do
+		if raw[g.id] == true then
+			out[g.id] = true
+		end
+	end
+	for legacy, target in pairs(LEGACY_IDS) do
+		if raw[legacy] == true then
+			out[target] = true
+		end
+	end
+	-- an older save stored the list as an array of ids, not a keyed map
+	for _, value in ipairs(raw) do
+		local id = knownCardId(value)
+		if id then
+			out[id] = true
+		end
+	end
+	return out
 end
 
 local function orderedListIds(list)
@@ -50,6 +91,29 @@ local function orderedListIds(list)
 	end
 	table.sort(keys)
 	return keys
+end
+
+local function parseSavedParty(raw)
+	if type(raw) == "string" then
+		local list = {}
+		for piece in string.gmatch(raw, "[^,]+") do
+			local id = string.match(piece, "^%s*(.-)%s*$")
+			if id and id ~= "" then
+				table.insert(list, id)
+			end
+		end
+		return list
+	end
+	if type(raw) ~= "table" then
+		return {}
+	end
+	for _, k in ipairs(orderedListIds(raw)) do
+		local mapped = knownCardId(raw[k])
+		if mapped then
+			raw[k] = mapped
+		end
+	end
+	return raw
 end
 
 local function cleanPartyList(list, met, fallback)
@@ -87,6 +151,9 @@ local function saved(player)
 		return nil, nil
 	end
 	local profile = Save.profile(player)
+	if type(profile) ~= "table" then
+		return nil, Save
+	end
 	if type(profile.cards) ~= "table" then
 		profile.cards = blank()
 	end
@@ -95,7 +162,14 @@ local function saved(player)
 	local rawBond = type(c.bond) == "table" and c.bond or {}
 	local rawMode = type(c.mode) == "table" and c.mode or {}
 	local rawRevealed = type(c.revealed) == "table" and c.revealed or {}
-	local rawParty = type(c.party) == "table" and c.party or {}
+	local rawParty = (type(c.party) == "table" or type(c.party) == "string") and c.party or {}
+	-- Pass 59: migrate old id keys, array-shaped lists, a flat bond number and a comma party string.
+	rawMet = normalizeSavedFlagList(rawMet)
+	rawRevealed = normalizeSavedFlagList(rawRevealed)
+	if type(c.bond) == "number" then
+		rawBond = { [STARTER] = finiteNumber(c.bond, 0) }
+	end
+	rawParty = parseSavedParty(rawParty)
 	local met, bond, mode, revealed = {}, {}, {}, {}
 	-- a new row in the table must not break an old save
 	for _, g in ipairs(Roster.all) do
@@ -321,6 +395,31 @@ function Cards.addBond(player: Player, girlId: string, amount, source: string)
 	return after
 end
 
+-- Pass 59: first find pays Shards and Glimmer through the Wallet once. A repeat find never calls this.
+local function awardFirstFind(player, g)
+	local okWallet, Wallet = pcall(function()
+		return require(script.Parent:WaitForChild("Wallet", 5))
+	end)
+	if not okWallet or type(Wallet) ~= "table" or type(Wallet.add) ~= "function" then
+		print("[Cards] first find award skipped: no Wallet")
+		return false
+	end
+	local source = "first find " .. tostring(g.id)
+	local okShards, shardResult, shardErr = pcall(function()
+		return Wallet.add(player, "shards", FIRST_FIND_SHARDS, source)
+	end)
+	if not okShards then
+		print("[Cards] first find shards failed: " .. tostring(shardResult))
+	end
+	local okGlimmer, glimmerResult, glimmerErr = pcall(function()
+		return Wallet.add(player, "glimmer", FIRST_FIND_GLIMMER, source)
+	end)
+	if not okGlimmer then
+		print("[Cards] first find glimmer failed: " .. tostring(glimmerResult))
+	end
+	return okShards and okGlimmer
+end
+
 function Cards.meet(player: Player, girlId: string)
 	if typeof(player) ~= "Instance" or not player:IsA("Player") then
 		return false
@@ -336,6 +435,7 @@ function Cards.meet(player: Player, girlId: string)
 	end
 	s.met[girlId] = true
 	print(string.format("[Cards] met %s at the %s", g.name, g.zoneName))
+	awardFirstFind(player, g)
 	push(player)
 	persist(player)
 	return true
@@ -489,7 +589,7 @@ local function makeFind(g, pos)
 	label.TextScaled = true
 	label.TextColor3 = Color3.fromRGB(246, 240, 230)
 	label.TextStrokeTransparency = 0.4
-	label.Text = g.name .. "  -  " .. g.rarity
+			label.Text = g.name .. "  -  " .. g.rank .. " " .. g.rarity
 	label.Parent = billboard
 
 	table.insert(findSpots, { girl = g, pos = pos, gem = gem })
@@ -563,7 +663,7 @@ function Cards.finds()
 	end
 	local rows = {}
 	for _, f in ipairs(findSpots) do
-		table.insert(rows, { id = f.girl.id, name = f.girl.name, pos = f.pos, gem = f.gem })
+		table.insert(rows, { id = f.girl.id, name = f.girl.name, rank = f.girl.rank, rarity = f.girl.rarity, pos = f.pos, gem = f.gem })
 	end
 	return rows
 end
