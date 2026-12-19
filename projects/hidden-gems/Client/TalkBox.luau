@@ -63,6 +63,9 @@ local pageStart = 1
 local suppressNextHide = false
 -- Pass 46 round 04: where the player stood when the talk opened.
 local talkAnchor = nil
+-- Pass 48: panelOpen is defined lower in the file; say uses this alias so a talk refused over
+-- an open panel never shows the box or freezes the player for a frame.
+local blockedByPanel: any = nil
 
 local function humanoid()
 	-- Pass 19 round 15: read player.Character inside pcall.
@@ -649,6 +652,16 @@ local function place()
 	end)
 end
 
+-- Pass 48: tell the server a talk ended even when the client never showed the box, so the
+-- speaker drops its hold and a walker resumes instead of waiting out the hold timeout.
+local function closeServerTalk()
+	pcall(function()
+		if remote and type(remote.FireServer) == "function" then
+			remote:FireServer("closed")
+		end
+	end)
+end
+
 -- Show up to three short lines from one person. No lines means the conversation is over.
 function TalkBox.say(name, lines)
 	if not box then
@@ -661,6 +674,20 @@ function TalkBox.say(name, lines)
 			TalkBox.hide()
 		end)
 		quietClose = false
+		return
+	end
+	-- Pass 48: collection, gear, another talk overlay, reveal or card detail already owns the
+	-- screen. Refuse the lines before showing anything and close the server-side talk.
+	local okBlocked, blocked = pcall(function()
+		return blockedByPanel ~= nil and blockedByPanel()
+	end)
+	if okBlocked and blocked then
+		quietClose = true
+		pcall(function()
+			TalkBox.hide()
+		end)
+		quietClose = false
+		closeServerTalk()
 		return
 	end
 	shown = {}
@@ -774,6 +801,10 @@ function TalkBox.say(name, lines)
 		box:SetAttribute("TalkWho", who.Text)
 		box:SetAttribute("TalkSpeaker", shownName)
 		box:SetAttribute("TalkText", table.concat(shown, " | "))
+	end)
+	-- Pass 48: a second talk always starts on page one instead of keeping the first talk's page.
+	pcall(function()
+		box:SetAttribute("TalkPage", 1)
 	end)
 end
 
@@ -918,8 +949,35 @@ local function panelOpen(): boolean
 	if okCinema and cinemaOpen then
 		return true
 	end
+	-- Pass 48: the card collection binder and its card detail overlay are panels too.
+	local okCards, cardsOpen = pcall(function()
+		local cards = playerGui:FindFirstChild("GirlCards")
+		if not (cards and cards:IsA("ScreenGui")) then
+			return false
+		end
+		local okEnabled, enabled = pcall(function()
+			return cards.Enabled
+		end)
+		if okEnabled and enabled == false then
+			return false
+		end
+		local page = cards:FindFirstChild("Collection", true)
+		if not (page and page:IsA("GuiObject") and page.Visible) then
+			return false
+		end
+		if tallEnough(page) then
+			return true
+		end
+		local detail = cards:FindFirstChild("Card detail", true)
+		return detail ~= nil and detail:IsA("GuiObject") and detail.Visible == true
+	end)
+	if okCards and cardsOpen then
+		return true
+	end
 	return false
 end
+
+blockedByPanel = panelOpen
 
 local function bindRemote(event)
 	if not event or event == boundRemote then
