@@ -1,4 +1,4 @@
-"""Pass 51 round 08: a not-met card can be tapped to open her locked detail without changing the party."""
+"""Pass 51 round 08 (refreshed pass 62): a not-met card tap opens nothing and never changes the party."""
 from __future__ import annotations
 import sys, unittest
 from pathlib import Path
@@ -22,12 +22,13 @@ class T(unittest.TestCase):
             "lockedButton.AutoButtonColor = false",
             "lockedButton.Active = true",
             "lockedButton.ZIndex = 40",
-            "openDetail(girl)",
         ):
             self.assertIn(token, branch, token)
+        self.assertNotIn("openDetail(girl)", branch, "pass 62: locked tap opens nothing")
         self.assertNotIn("PartyFn", branch)
         self.assertNotIn("refreshAllNow()", branch)
         self.assertIn("if touchDragMoved then", branch)
+        self.assertIn("if touchDragCooldown() then", branch)
         self.assertIn("return", branch)
 
 
