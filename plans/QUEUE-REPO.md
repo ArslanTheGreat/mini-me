@@ -1,3 +1,8 @@
+## 2026-12-18 23:58 CST - NPC audit pass 49 closed (TEST ONLY)
+
+- NPC audit pass 49 landed on `d686ec117` with fix/tests `6642cf495`: 20 fresh fail-first play-facing rounds on real dialogue data, paging, Guidance controls/save/hints and the phone talk prompt, focused 20 OK, all NPC 992 OK (skipped=172), origin/main `24e77736b` merged keeping both sides in `1e545fc15`, final count mirror 9269, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass49/, doc NPC-AUDIT-PASS49.md.
+- Owed: TahaLaptop Studio Play check of pass 49 checklist; no NPC pass 50 started unless briefed; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## 2026-12-18 23:55 CST - map audit pass 48 closed (TEST ONLY)
 
 - Map audit pass 48 landed on main `2e5c54a4a` (pass 47) with fix/tests `6676e5a9d`: 20 fresh fail-first non-mine interaction flow rounds in Claim, CuttingHouse, TravelDoors and Clutter; focused 20 OK; own-lane pins 160 OK (stale pin refreshed in test_map_pass39_round12); map suite 1701 tests with 66 pre-existing outside-lane failures and 1 error; count mirror 9189; proof ledger clean; queue_check OK; 20 map pass 48 TEST ONLY ledger rows; proof captures/map-audit-pass48/; doc docs/MAP-AUDIT-PASS48.md; all 4 BETA/map pairs byte-identical.

@@ -1,0 +1,18 @@
+{
+  "pass": 49,
+  "round": 14,
+  "title": "People.build keeps up to twelve lines so paging can show every line.",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "6642cf495",
+  "test_file": "scripts/test/test_npc_pass49_round14.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/People.luau",
+    "projects/hidden-gems/Server/People.luau",
+    "scripts/test/test_npc_pass8_round03.py",
+    "scripts/test/test_npc_pass39_round13.py"
+  ]
+}

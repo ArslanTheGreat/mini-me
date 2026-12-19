@@ -2,6 +2,11 @@
 
 - **Pass 85 closed (TEST ONLY).** Fix commit `157a7775b`; BETA/map Juice byte-identical; Carry and PickaxeJuice untouched. Panel wrappers safe and idempotent with idle restore; clearNumberPool keeps newer same-frame numbers and bumps tokens; six pixel offsets and safe zones clear of bar and hotbar; ore shows 1; stat rule matches server for picks 1-8 and break hits.
 - **Checks:** failing first `Ran 20 tests in 0.028s FAILED (failures=13, errors=7)`; after fix `Ran 20 tests in 0.030s OK`; focused pickaxe `Ran 2021 tests in 1.652s OK (skipped=227)`; movement `Ran 65 tests in 0.356s OK`; count mirror 9269; proof `captures/pickaxe-feel-pass85/`; doc `docs/PICKAXE-FEEL-PASS85.md`.
+## Update 2026-12-18 23:58 CST (Friday) (BUCK) - NPC audit pass 49 closed on the repo side: 20 fresh TEST ONLY dialogue, paging, Guidance and phone talk rounds, focused 20 OK, all NPC 992 OK (skipped=172), 0 Play frames
+
+- **Pass 49 closed (TEST ONLY).** Fix/tests commit `6642cf495`; started on `d686ec117`; BETA and map copies of `NpcTalk`, `TalkBox`, `TownFolk`, `DeepWell` and `People` byte-identical; `Guidance` carries the same pass 49 changes in both copies and keeps the map place block and Lost Meridian line override.
+- **Checks:** failing first `Ran 20 tests in 0.014s FAILED (failures=20)`; focused pass 49 `Ran 20 tests in 0.015s OK`; all NPC `Ran 992 tests in 0.977s OK (skipped=172)`; 20 `npc pass 49` TEST ONLY ledger rows; proof `captures/npc-audit-pass49/round-01..20/`; doc `docs/NPC-AUDIT-PASS49.md`; origin/main `24e77736b` merged keeping both sides in `1e545fc15`; final count mirror 9269 on the merged tree; proof ledger clean; `QUEUE OK`; heading tests 11 OK.
+- **Owed:** TahaLaptop Studio Play check of pass 49 checklist; 0 Studio Play frames, no save, no publish; `SAVE-LOCK.md`, Boofy read-only files, protected `Pickaxe.luau`, `Tools.luau`, movement and mine untouched.
 
 ## Update 2026-12-18 23:56 CST (Friday) (BUCK) - pickaxe feel pass 84 closed (TEST ONLY)
 

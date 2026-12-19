@@ -5771,3 +5771,28 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 
 - Card audit pass 49 landed on main `cd4138b71` with fix/tests `17f97bb46`: 20 fresh fail-first phone-readability rounds on face/detail text sizes at 320-430 px, contrast pairs, growing numbers, rank badge legibility and long single words; focused 20 OK, card suite 1118 OK (skipped=34), count mirror 9209 on merged tree after second origin merge (origin/main `2e5c54a4a` kept both sides in `5e2ac8496`; then origin/main `fd1cda454` pickaxe feel pass 83 kept both sides in `53b9d9116`), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass49/, doc CARD-AUDIT-PASS49.md.
 - Owed: TahaLaptop Studio Play check of pass 49 items 1-6; TEST ONLY, 0 Studio Play frames, no save, no publish.
+| npc pass 49 | 1 | Fault: first_seam said Swing while the rock prompt is Mine. Fix: Guidance first_seam now says Mine the glowing rock three times. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 2 | Fault: take_core said TAKE while the core prompt is Take core. Fix: Guidance take_core now says Tap Take core on the floating core. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 3 | Fault: cut_core said CUT while the bench prompt is Cut core. Fix: Guidance cut_core now says Hold Cut core at the town bench. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 4 | Fault: first_girl said pull while the Deep Well prompt is Summon. Fix: Guidance first_girl and Lost Meridian override now say press Summon. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 5 | Fault: An offered step lost its NPC hint after a talk before accept. Fix: Guidance.talkDone returns false while the step is not accepted. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 6 | Fault: A late Save load cached blank step 1 and lost the saved guide. Fix: Guidance.record retries while unloaded, restores the saved guide and clears loaded on leave. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 7 | Fault: An empty saved guide table restarted at step 1 instead of migrating. Fix: hasSavedGuide needs a numeric guide.step; otherwise legacyKind migrates. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 8 | Fault: Dark tier descent was lost when reward paused or player rejoined. Fix: Guidance tick stashes the guide state when dark basalt is reached. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 9 | Fault: NpcTalk dialogue was capped at three lines so paging could never reach later lines. Fix: NpcTalk adds MAX_TOTAL = 24 for custom and role lines; MAX_LINES stays 3 for page one. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 10 | Fault: The Talk prompt could not be tapped on a phone. Fix: NpcTalk sets prompt.ClickablePrompt = true. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 11 | Fault: Well keeper fallback implied Lumen alone opens the well. Fix: Fallback now says Shards open the well. Lumen is its gift. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 12 | Fault: Shopkeeper fallback mentioned ore and a core, not Shards and Glimmer. Fix: Fallback now names good Shards and Glimmer. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 13 | Fault: Sedge said One pull while the control is Summon. Fix: TownFolk Sedge line now says One Summon is all it takes to wake them. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 14 | Fault: People.build stored only three lines, dropping later dialogue pages. Fix: People.build stores up to twelve lines in PersonLine; stale three-line pins refreshed. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 15 | Fault: TalkBox catcher flashed grey on a phone tap outside. Fix: TalkBox sets catcher.AutoButtonColor = false. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 16 | Fault: A tap inside the box fell through to the catcher and closed it. Fix: TalkBox sets box.Active = true. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 17 | Fault: TalkBox published no total page count for the More button. Fix: TalkBox.say computes pages and sets TalkPages. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 18 | Fault: TalkBox page turn updated TalkPage but not TalkPages. Fix: Page turn sets TalkPages from the same total line count. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 19 | Fault: TalkBox close left stale TalkPage and TalkPages attributes. Fix: TalkBox.hide clears TalkPage and TalkPages to 0 in a separate pcall. TEST ONLY. | 6642cf495 | TEST ONLY |
+| npc pass 49 | 20 | Fault: Deep Well girl cards showed old roles MINER and FIGHTER while Roster says cutter and guard. Fix: DeepWell.GIRLS roles now read CUTTER and GUARD, matching Roster. TEST ONLY. | 6642cf495 | TEST ONLY |
+
+## 2026-12-18 23:58 CST - NPC audit pass 49 closed (TEST ONLY)
+
+- NPC audit pass 49 landed on main `d686ec117` with fix/tests `6642cf495`: 20 fresh fail-first play-facing rounds on real dialogue data, paging, Guidance controls/save/hints and the phone talk prompt, focused 20 OK, all NPC 992 OK (skipped=172), final count mirror 9269 on the merged tree (origin 24e77736b kept in 1e545fc15), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass49/, doc NPC-AUDIT-PASS49.md.
+- Owed: TahaLaptop Studio Play check of pass 49 checklist; TEST ONLY, 0 Studio Play frames, no save, no publish.

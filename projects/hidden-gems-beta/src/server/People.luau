@@ -827,7 +827,7 @@ function People.build(cfg): Model?
 					pcall(function()
 						table.insert(lines, one)
 					end)
-					if #lines >= 3 then
+					if #lines >= 12 then
 						break
 					end
 				end

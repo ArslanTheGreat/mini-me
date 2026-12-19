@@ -1,0 +1,16 @@
+{
+  "pass": 49,
+  "round": 19,
+  "title": "closing on the final page clears the page attributes.",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "6642cf495",
+  "test_file": "scripts/test/test_npc_pass49_round19.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/client/TalkBox.luau",
+    "projects/hidden-gems/Client/TalkBox.luau"
+  ]
+}
