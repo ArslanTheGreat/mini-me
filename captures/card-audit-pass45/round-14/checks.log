@@ -1,0 +1,2 @@
+FAIL FIRST on af852372a: Pass 45 round 14: one visibility truth table drives B hide/show and overlay hiding on every frame.
+Result: FAIL on clean HEAD (see proof.md for full suite log)

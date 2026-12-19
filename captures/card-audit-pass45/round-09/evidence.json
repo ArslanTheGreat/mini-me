@@ -1,0 +1,7 @@
+{
+  "round": 9,
+  "test": "scripts/test/test_card_pass45_round09.py",
+  "title": "Pass 45 round 09: the real longest detail name stays whole in the title bar and heading at 320.",
+  "fail_first_base": "af852372a",
+  "result": "fixed; test passes"
+}

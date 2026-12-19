@@ -1,0 +1,2 @@
+FAIL FIRST on af852372a: Pass 45 round 18: grid cells fit their real text at 320, 1280 and 1920 for 1, many and all girls.
+Result: FAIL on clean HEAD (see proof.md for full suite log)

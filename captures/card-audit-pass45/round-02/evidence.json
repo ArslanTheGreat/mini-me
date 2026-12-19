@@ -1,0 +1,7 @@
+{
+  "round": 2,
+  "test": "scripts/test/test_card_pass45_round02.py",
+  "title": "Pass 45 round 02: the longest real girl names fit the 84 x 32 face name row at 13 px.",
+  "fail_first_base": "af852372a",
+  "result": "fixed; test passes"
+}

@@ -1,0 +1,2 @@
+FAIL FIRST on af852372a: Pass 45 round 03: the widest real stat line (level 999, bond 100%) fits the face stat row.
+Result: FAIL on clean HEAD (see proof.md for full suite log)

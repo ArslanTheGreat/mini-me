@@ -1,0 +1,7 @@
+{
+  "round": 6,
+  "test": "scripts/test/test_card_pass45_round06.py",
+  "title": "Pass 45 round 06: empty or missing face fields show clean fallbacks, never blank rows.",
+  "fail_first_base": "af852372a",
+  "result": "fixed; test passes"
+}
