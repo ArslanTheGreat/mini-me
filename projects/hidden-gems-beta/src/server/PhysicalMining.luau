@@ -94,9 +94,16 @@ local function bindSwing()
 		return
 	end
 	swingBound = swing
-	swing.OnServerEvent:Connect(function(player, dir)
+	swing.OnServerEvent:Connect(function(player, dir, request, expected, repeating)
 		local aim = if typeof(dir) == "Vector3" then dir else nil
-		PhysicalMining.strike(player, aim)
+		-- A repeat may only narrow the normal server pick. Never accept a
+		-- replacement if the original instance disappeared in transit.
+		if repeating and (typeof(expected) ~= "Instance" or not expected:IsA("Model")) then return end
+		local ok, target, readyAt = PhysicalMining.strike(player, aim, if repeating then expected else nil)
+		if type(request) == "number" and request > 0 and request < math.huge and player.Parent then
+			local keep = ok and target and target.Parent and not target:GetAttribute("Spent")
+			swing:FireClient(player, request, if keep then target else nil, readyAt)
+		end
 	end)
 	print("[Mining] the Swing remote runs PhysicalMining.strike")
 end
@@ -1263,7 +1270,7 @@ local function oreNodeNear(player: Player, dir: Vector3): (Model?, Vector3?)
 	return best, bestFace
 end
 
-function PhysicalMining.strike(player: Player, dir: Vector3?)
+function PhysicalMining.strike(player: Player, dir: Vector3?, expected: Instance?)
 	-- Pass 33 round 13: a non-Instance player must not reach refuser or character reads.
 	if typeof(player) ~= "Instance" then
 		return false
@@ -1359,8 +1366,22 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		aim = Vector3.new(0, 0, -1)
 	end
 	aim = aim.Unit
+	local readyAt = workspace:GetServerTimeNow() + tool.gap
 	local oreNode, oreFace = oreNodeNear(player, aim)
 	if oreNode then
+		if expected and oreNode ~= expected then return false end
+		-- Place sparks on the near face before a finishing hit hides the rock.
+		-- Only the visual point changes. The server has already picked the target.
+		local rock = oreNode:FindFirstChild(oreNode.Name .. "_Rock")
+		local miner = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		if rock and rock:IsA("BasePart") and miner and miner:IsA("BasePart") then
+			local params = RaycastParams.new()
+			params.FilterType = Enum.RaycastFilterType.Include
+			params.FilterDescendantsInstances = {rock}
+			local contact = workspace:Raycast(miner.Position,(rock.Position-miner.Position)*1.25,params)
+			if contact then oreFace = contact.Position + contact.Normal*.24 end
+		end
+		local beforeHP = oreNode:GetAttribute("OreHP")
 		local Ore = oreModule()
 		local landed = false
 		if Ore and type(Ore.hit) == "function" then
@@ -1390,11 +1411,15 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		end
 		if fx then
 			local hitColour = if typeof(tint) == "Color3" then tint else tool.trail
-			fx:FireClient(player, face, "ore", hitColour, false)
+			-- Use the same rounding as the meter, including the last fractional point.
+			local afterHP = oreNode:GetAttribute("OreHP")
+			local lostHP = if type(beforeHP) == "number" and type(afterHP) == "number"
+				then math.max(0, math.ceil(beforeHP - 1e-6) - math.ceil(afterHP - 1e-6)) else nil
+			fx:FireClient(player, face, "ore", hitColour, oreNode:GetAttribute("Spent") == true, oreNode, lostHP)
 			if Players and Players.GetPlayers then
 				for _, other in ipairs(Players:GetPlayers()) do
 					if other ~= player then
-						fx:FireClient(other, face, "ore", hitColour, false)
+						fx:FireClient(other, face, "ore", hitColour, oreNode:GetAttribute("Spent") == true, oreNode, lostHP)
 					end
 				end
 			end
@@ -1412,9 +1437,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		end
 		hitsByTier.ore = (hitsByTier.ore or 0) + 1
 		print(string.format("[Mining] %s swing at ore node %s, pick=%d, spent=%s", player.Name, oreNode.Name, pick, tostring(oreNode:GetAttribute("Spent"))))
-		return true
+		return true, oreNode, readyAt
 	end
 	local seam, _score, why, seamFace = nearestSeam(player, aim)
+	if expected and seam ~= expected then return false end
 	if not seam then
 		return refuse(player, string.format("%s (aim %.2f,%.2f,%.2f)", why, aim.X, aim.Y, aim.Z))
 	end
@@ -1692,7 +1718,7 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 			brokeThis[seam] = nil
 		end
 	end
-	return true
+	return true, seam, readyAt
 end
 
 -- PASS 335: ITEM 6 - MAKE THE PREPLACED STARTER ROCK A SEAM. The rock model (BETA_Nodes.StarterRock)

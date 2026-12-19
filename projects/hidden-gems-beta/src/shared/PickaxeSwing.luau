@@ -12,6 +12,7 @@ local RunService = game:GetService("RunService")
 
 local PickaxeClip = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeClip"))
 
+local HarvestPose = require(script.Parent:WaitForChild("HarvestPose"))
 local PickaxeSwing = {}
 
 PickaxeSwing.FPS = PickaxeClip.FPS
@@ -25,8 +26,8 @@ PickaxeSwing.CLOCK_EPS = 1e-6
 PickaxeSwing.CLIP_ID = PickaxeClip.CLIP_ID
 -- PASS 329: the visible shoulder write runs after the Animator and after MoveFeel's sprint arms.
 PickaxeSwing.RENDER_NAME = "HG_PickaxeSwing_R6"
-PickaxeSwing.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 10
-PickaxeSwing.R6_WRITER = "shoulder C0 in BindToRenderStep after Animator"
+PickaxeSwing.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 16
+PickaxeSwing.R6_WRITER = "two-hand harvest after carry"
 
 local active = {} -- character -> state
 local anchors = {} -- character -> the joint pose at equip, so a swing cannot build on a swing
@@ -244,7 +245,7 @@ local function fireImpact(character, state)
 			print("[Swing] impact callback failed: " .. tostring(err))
 		end
 	end
-	if shakeOn(character) then
+	if character == (Players.LocalPlayer and Players.LocalPlayer.Character) and shakeOn(character) then
 		camShake(character)
 	end
 end
@@ -310,6 +311,7 @@ function PickaxeSwing.release(character)
 						state.rootJoint.C0 = state.rootBaseC0
 					end)
 				end
+				if state.harvest then HarvestPose.finish(state.harvest) end
 				state.visiblePose = nil
 				state.rootPose = nil
 			end
@@ -531,7 +533,9 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		state.walkSpeed = hum.WalkSpeed
 		state.jumpPower = hum.JumpPower
 	end
-			active[character] = state
+	state.harvest = HarvestPose.begin(character,tool,shoulder,rootJoint,startC0)
+	if state.harvest then state.source = "two-hand harvest, 20 frames at 30 fps" end
+	active[character] = state
 	character:SetAttribute("HG_SwingSource", state.source)
 	character:SetAttribute("HG_SwingRig", "R6")
 	character:SetAttribute("HG_SwingWriter", PickaxeSwing.R6_WRITER)
@@ -565,6 +569,18 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		writerBound = true
 		RunService:BindToRenderStep(PickaxeSwing.RENDER_NAME, PickaxeSwing.RENDER_PRIORITY, function()
 			for who, current in pairs(active) do
+				if current.harvest then
+					if current.harvest.tool.Parent ~= who then
+						PickaxeSwing.release(who)
+						continue
+					end
+					HarvestPose.apply(current.harvest,current.elapsed*PickaxeClip.FPS,current.swingStage)
+					if current.measureContact then
+						current.measureContact=false
+						measure(who,current,"Contact")
+					end
+					continue
+				end
 				local live = current.r6 and current.shoulder
 				if live and live.Parent and current.shoulderBaseC0 and current.visiblePose then
 					local pivot = current.shoulderBaseC0.Position
@@ -609,6 +625,10 @@ RunService.PreSimulation:Connect(function(dt)
 		end
 		-- Pass 4 round 18: a body that dies mid-swing releases the pose at once.
 		-- Pass 5 round 19: a body whose Humanoid was removed also releases at once.
+		if state.harvest and state.harvest.tool.Parent ~= character then
+			PickaxeSwing.release(character)
+			continue
+		end
 		local hum = character:FindFirstChildOfClass("Humanoid")
 		if not hum then
 			PickaxeSwing.release(character)
@@ -861,6 +881,30 @@ function PickaxeSwing.faceAim(character, aim): boolean
 	root.CFrame = CFrame.new(pos) * CFrame.Angles(0, rad, 0)
 	character:SetAttribute("HG_SwingFaceYaw", deg)
 	return true
+end
+
+-- Prompts already have a server handler. This path is visual only and
+-- cannot cancel the input callback of an in-progress physical strike.
+if RunService:IsClient() then
+	game:GetService("ProximityPromptService").PromptTriggered:Connect(function(prompt,player)
+		if player ~= Players.LocalPlayer then return end
+		local model=prompt:FindFirstAncestorOfClass("Model")
+		local ch=player.Character
+		if not model or not model.Parent or model.Parent.Name~="BETA_Nodes" then return end
+		if not ch or active[ch] or not toolOf(ch) then return end
+		local root=ch:FindFirstChild("HumanoidRootPart")
+		if root then PickaxeSwing.faceAim(ch,model:GetPivot().Position-root.Position) end
+		PickaxeSwing.play(ch,"prompt")
+	end)
+	local function observe(player)
+		if player==Players.LocalPlayer then return end
+		player:GetAttributeChangedSignal("Mine_HitWall"):Connect(function()
+			local ch=player.Character
+			if ch and toolOf(ch) then PickaxeSwing.play(ch,"observer") end
+		end)
+	end
+	for _,p in Players:GetPlayers() do observe(p) end
+	Players.PlayerAdded:Connect(observe)
 end
 
 PickaxeSwing.Players = Players
