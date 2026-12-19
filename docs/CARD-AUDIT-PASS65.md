@@ -169,5 +169,6 @@ Nothing may auto-collect on load: the join handler creates state and prompts onl
 
 - 20 fail-first rounds in `captures/card-audit-pass65/fail-first.log` (all 20 failed before the fix).
 - One real proof in `captures/card-audit-pass65/real-proof.log`.
-- Focused pass 65 rounds and the full card suite are recorded in the handoff.
+- Focused pass 65 rounds: `Ran 20 tests OK`; full card suite: `Ran 1443 tests OK (skipped=34)`; count mirror 10274 (origin 10254 + 20 pass 65 tests).
+- Base `28086325e`; fix/tests `9f2e93e0c`; fresh origin/main `28086325e` fetched before start and before push, no newer origin commit at fetch. 0 Studio Play frames, no Studio writes, no save, no publish.
 - BETA/map mirrors: GirlCards, GirlCardsClient, FindTruth, FindGround, Roster, CardArt and GirlCompanions are byte-identical.
