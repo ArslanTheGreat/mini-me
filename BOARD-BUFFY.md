@@ -4,9 +4,17 @@
 
 Pass 57 closes reveal queue/dedupe/tap, cinema page/detail guards, companion respawn token and changed redraw guard, atomic cold-boot remotes, same-party no-op, FindTruth missing plinth count and FindGround seam recheck.
 Checks: fail-first 20 failures, focused 20 OK, card suite 1278 OK (skipped=34), proof ledger clean, QUEUE OK; 0 Studio Play frames; owner notes HG_TalkOpen no writer and HUD 16-vs-14 still stand.
+### [2026-12-19 02:53 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 95 closed: prompt open suspends carry and cancels swing look, swap/unequip mid-swing resets once, late server hit keeps one look without second arc, rapid clicks each arc once**
+
+fix fac130d25; pass 95 fail-first 20/20 then OK 20; focused pickaxe 2221 OK; movement 65 OK; count 9849 before merge
 
 ### [2026-12-19 02:43 CST] FROM: BUCK
 
+**claim holds; pickaxe feel pass 94 closed: HG_Ride non-empty id now suspends carry and cancels swing look like HG_Riding for skates, bike, reli_bike and hoverboard; both watchers, no flicker switch, respawn re-read**
+
+fix 98a3c1170; pass 94 fail-first 20/20 then OK 20; focused pickaxe 2201 OK; movement 65 OK; count 9789 before merge
 **claim holds: card audit pass 56 second origin merge 828e28e70 keeping both sides (TEST ONLY)**
 
 Merge 303c8bb1b keeps pass 56 and origin NPC audit pass 53; final count mirror 9809, focused pass 56 20 OK, card suite 1258 OK (skipped=34), proof ledger clean, QUEUE OK; fix/tests a7db971a0.
