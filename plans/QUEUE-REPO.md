@@ -1,3 +1,8 @@
+## 2026-12-19 01:30 CST - card audit pass 55 closed (TEST ONLY)
+
+- Card audit pass 55 landed on main `24eb0380c` base with fix/tests `d59e43b3f`: 20 fresh fail-first find plinth, ground slab, crest glow and find builder rounds; focused 20 OK; card suite 1238 OK (skipped=34); count mirror 9669 before origin merge; proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/card-audit-pass55/, doc CARD-AUDIT-PASS55.md; BETA/map GirlCards, FindTruth and FindGround pairs byte-identical.
+- Fixes: ground slab 8 -> 2.8 studs with top flush at pos.y, clearing PortalPillar at Pippa/Tove and neighbour overlap; crest glow 7 -> 14.204 so floor radius is 14; named plinth/crest/label offsets; FindTruth flush 2.8 step, light 14.204, CanTouch false and started guard; FindGround flush step/lips. Owed: TahaLaptop Studio Play check of pass 55 items 1-5; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
+
 ## 2026-12-19 01:10 CST - card audit pass 54 closed (TEST ONLY)
 
 - Card audit pass 54 landed on main `68d1e87dd` base with fix/tests `99d2eba96`: 20 fresh fail-first find spot map floor, bench clearance, reachability and crowding rounds; focused 20 OK; card suite 1218 OK (skipped=34); count mirror 9549 before origin merge, 9629 on first merge (d45b6b367), 9649 final after second merge (87d39b8d5, origin/main dbe846ebb keeping both sides); proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/card-audit-pass54/, doc CARD-AUDIT-PASS54.md; BETA/map Roster zone bases aligned.
