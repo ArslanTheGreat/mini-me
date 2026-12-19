@@ -747,6 +747,10 @@ local function attachClick(model)
 	pcall(function()
 		host.CanQuery = true
 	end)
+	-- Pass 46 round 10: keep the query host out of the walker group so ray and mouse hits use default.
+	pcall(function()
+		host.CollisionGroup = "Default"
+	end)
 	local detector = nil
 	local okFindClick, found = pcall(function()
 		return model:FindFirstChild(NpcTalk.CLICK, true) or host:FindFirstChild(NpcTalk.CLICK)
@@ -802,6 +806,79 @@ local function attachClick(model)
 		end
 	end
 	return detector
+end
+
+local lostSpeakerWired = false
+
+local function resetPlayerTalk(player)
+	local previous = last[player]
+	if previous and previous.who ~= nil then
+		local okAlive, alive = pcall(function()
+			return previous.who.Parent
+		end)
+		if okAlive and alive then
+			local okOldFind, oldSaid = pcall(function()
+				return previous.who:FindFirstChild("HG_LastLine")
+			end)
+			if okOldFind then
+				local okOld, isOld = pcall(function()
+					return oldSaid and oldSaid:IsA("StringValue")
+				end)
+				if oldSaid and okOld and isOld then
+					pcall(function()
+						oldSaid.Value = ""
+					end)
+				end
+			end
+			pcall(function()
+				previous.who:SetAttribute("HG_TalkHold", nil)
+			end)
+		end
+	end
+	pcall(function()
+		last[player] = nil
+	end)
+end
+
+local function closeLostSpeakers()
+	local vanished = {}
+	for player, previous in pairs(last) do
+		local okAlive, alive = pcall(function()
+			return previous and previous.who and previous.who.Parent ~= nil
+		end)
+		if not okAlive or not alive then
+			table.insert(vanished, player)
+		end
+	end
+	for _, player in ipairs(vanished) do
+		pcall(function()
+			last[player] = nil
+		end)
+		local remote = activeRemote
+		if remote then
+			pcall(function()
+				if remote:IsA("RemoteEvent") then
+					remote:FireClient(player, "", {})
+				end
+			end)
+		end
+	end
+	for prompt in pairs(wiredPrompts) do
+		local okGone, gone = pcall(function()
+			return not prompt.Parent
+		end)
+		if okGone and gone then
+			wiredPrompts[prompt] = nil
+		end
+	end
+	for detector in pairs(wiredClicks) do
+		local okClickGone, clickGone = pcall(function()
+			return not detector or not detector.Parent
+		end)
+		if okClickGone and clickGone then
+			wiredClicks[detector] = nil
+		end
+	end
 end
 
 function NpcTalk.start()
@@ -904,6 +981,57 @@ function NpcTalk.start()
 				end
 				last[player] = nil
 			end)
+			end)
+		end
+		-- Pass 46 round 07: a player who leaves and rejoins starts with no stale talk state.
+		if Players.PlayerAdded and Players.PlayerAdded.Connect then
+			local okPlayerAdded = pcall(function()
+				Players.PlayerAdded:Connect(function(player)
+					resetPlayerTalk(player)
+					-- Pass 46 round 09: death and respawn also clear server talk state.
+					local okCharacterRemoving = pcall(function()
+						player.CharacterRemoving:Connect(function()
+							resetPlayerTalk(player)
+						end)
+					end)
+					if not okCharacterRemoving then
+						okCharacterRemoving = false
+					end
+				end)
+			end)
+			if not okPlayerAdded then
+				okPlayerAdded = false
+			end
+		end
+		-- Pass 46 round 09: hook players already in the server for death and respawn cleanup.
+		local okExistingPlayers = pcall(function()
+			for _, player in ipairs(Players:GetPlayers()) do
+				local okCharacterRemoving = pcall(function()
+					player.CharacterRemoving:Connect(function()
+						resetPlayerTalk(player)
+					end)
+				end)
+				if not okCharacterRemoving then
+					okCharacterRemoving = false
+				end
+			end
+		end)
+		if not okExistingPlayers then
+			okExistingPlayers = false
+		end
+		-- Pass 46 round 06: removing an NPC model mid-dialog closes its talk and drops last state.
+		if not lostSpeakerWired and workspace.DescendantRemoving and workspace.DescendantRemoving.Connect then
+			pcall(function()
+				lostSpeakerWired = true
+				workspace.DescendantRemoving:Connect(function()
+					pcall(function()
+						if task and task.defer then
+							task.defer(closeLostSpeakers)
+						else
+							closeLostSpeakers()
+						end
+					end)
+				end)
 			end)
 		end
 		-- Pass 19 round 11: guard the OnServerEvent connect inside pcall.
@@ -1289,6 +1417,10 @@ function NpcTalk.start()
 						if false then
 							-- Pass 33 round 14 compatibility: origin fallback shape kept dormant.
 							if not okLines or type(lines) ~= "table" then lines = NpcTalk.DEFAULT end
+						end
+						-- Pass 46 round 08: a failed dialog lookup sends the default lines, not an empty close.
+						if #lines == 0 then
+							lines = NpcTalk.DEFAULT
 						end
 						-- Pass 19 round 13: guard the said line write inside pcall.
 						pcall(function()

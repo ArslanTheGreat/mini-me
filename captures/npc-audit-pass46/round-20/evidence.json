@@ -1,0 +1,16 @@
+{
+  "pass": 46,
+  "round": 20,
+  "title": "DeepWell girl whose stand fails stays in the spawn folder at the origin on repeat spawns",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "35565fdc0",
+  "test_file": "scripts/test/test_npc_pass46_round20.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/DeepWell.luau",
+    "projects/hidden-gems/Server/DeepWell.luau"
+  ]
+}
