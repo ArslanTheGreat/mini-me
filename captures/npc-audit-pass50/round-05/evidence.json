@@ -1,0 +1,16 @@
+{
+  "pass": 50,
+  "round": 5,
+  "title": "A non-finite saved guide step is not a real saved step.",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "6a54bf462",
+  "test_file": "scripts/test/test_npc_pass50_round05.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/Guidance.luau",
+    "projects/hidden-gems/Server/Guidance.luau"
+  ]
+}

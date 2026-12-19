@@ -1,3 +1,10 @@
+## 2026-12-19 00:26 CST (Saturday) - NPC audit pass 50 closed (TEST ONLY)
+
+- NPC audit pass 50 landed on `395e31a4a` with fix/tests `6a54bf462`: 20 fresh fail-first play-facing side-effect rounds on paging caps, TalkPage/TalkPages, ClickablePrompt/Active and grey flash, Guidance save-load retry and old labels; focused 20 OK, all NPC 1012 OK (skipped=172), count mirror 9289 before merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass50/, doc NPC-AUDIT-PASS50.md.
+- Merge: origin/main `a721795b2` kept both sides in `00c1df51d`; final count mirror 9409 (9389 origin plus 20 pass 50); after merge focused pass 50 20 OK, all NPC OK (skipped=172), proof ledger clean, QUEUE OK, heading tests 11 OK.
+- Second merge: origin/main `7c084a8dd` (pickaxe feel pass 87) kept both sides in `a9c5a2199`; final count mirror 9429 (9409 origin plus 20 pass 50); focused pass 50 20 OK, all NPC 1012 OK (skipped=172), proof ledger clean, QUEUE OK, heading tests 11 OK.
+- Owed: TahaLaptop Studio Play check of pass 50 checklist; no NPC pass 51 started unless briefed; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## 2026-12-19 00:26 CST - map audit pass 50 closed (TEST ONLY)
 
 - Map audit pass 50 landed on main `e97962980` (pass 49) with fix/tests `78ae71b29`: 20 fresh fail-first non-mine sign and board text, facing, flush, size, tilt and clearance rounds in CuttingHouse, Claim, Clutter, TravelDoors and GreatTreeRoute; focused 20 OK; own-lane pins 180 OK (stale pins refreshed in test_map_pass43_round02 and test_map_pass44_round18); map suite 1741 tests with 68 failures (66 prior outside-lane plus 2 pass 49 pins broken by card pass 50) and 1 pre-existing error; count mirror 9349; proof ledger clean; queue_check OK; 20 map pass 50 TEST ONLY ledger rows; proof captures/map-audit-pass50/; doc docs/MAP-AUDIT-PASS50.md; all five BETA/map pairs byte-identical; Shop_Sign/Shopfront are Boofy/place props and left alone.
