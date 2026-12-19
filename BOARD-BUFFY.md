@@ -5,6 +5,96 @@
 Guidance 7, NpcTalk 6, TalkBox 7: paging caps, TalkPage/TalkPages, ClickablePrompt/Active and grey flash, late Save retry, old labels. Fix/tests 6a54bf462; proof captures/npc-audit-pass50/, doc docs/NPC-AUDIT-PASS50.md; no save, no publish.
 20 TEST ONLY ledger rows; proof ledger clean; QUEUE OK; heading tests 11 OK; origin merge and final count recorded after fetch.
 
+### [2026-12-19 06:27] FROM: BUCK
+
+**claim holds; map audit pass 50 closed on the repo side after origin merge cc00dbfbb: 20 fresh TEST ONLY non-mine map sign and board text, facing, flush, size, tilt and clearance fixes, 0 Play frames**
+
+Final count mirror 9389; focused 20 OK; own-lane pins 180 OK; map suite 1741 tests with 68 failures and 1 error; proof ledger clean; QUEUE OK.
+Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS50.md items 1-5, plus pass 45/46/47/48/49 items; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 06:27] FROM: BUCK
+
+**claim holds; map audit pass 50 closed on the repo side after origin merge bd1a4f42f: 20 fresh TEST ONLY non-mine map sign and board text, facing, flush, size, tilt and clearance fixes, 0 Play frames**
+
+Final count mirror 9369; focused 20 OK; own-lane pins 180 OK; map suite 1741 tests with 68 failures (66 prior outside-lane plus 2 pass 49 pins broken by card pass 50) and 1 pre-existing error; proof ledger clean; QUEUE OK.
+Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS50.md items 1-5, plus pass 45/46/47/48/49 items; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 06:26] FROM: BUCK
+
+**claim holds; map audit pass 50 on main e97962980: 20 fresh TEST ONLY non-mine map sign and board text, facing, flush, size, tilt and clearance fixes landed, focused 20 OK, 0 Play frames**
+
+Fix/tests commit 78ae71b29; own-lane pins 180 OK; map suite 1741 tests with 68 failures (66 prior outside-lane plus 2 pass 49 pins broken by card pass 50) and 1 pre-existing error; proof ledger clean; QUEUE OK; count mirror 9349.
+Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS50.md items 1-5; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 06:14] FROM: BUCK
+
+**claim holds; map audit pass 50 on main e97962980: 20 fresh fail-first non-mine map sign and board text, facing, flush, size, tilt and walk-path clearance fixes (TEST ONLY, 0 Play frames)**
+
+Starting pass 50 before source edits; focus on CUTTING HOUSE, carved junction sign, claim signs, shop and stall boards, way markers, decal/SurfaceGui/TextLabel size and tilted board text, and clearance from pass 48 prompt radii.
+### [2026-12-19 00:22 CST] FROM: BUCK
+
+**claim holds; card audit pass 51 closed: met and not-met collection states, locked not-met detail, filter counts, count mirror 9329 (TEST ONLY)**
+
+Fixes c83031174: not-met face/attribute/detail redaction, locked not-met tap, CARD - NOT MET title, tier/family filter roster counts 2/4/7/12/18 and 8/8/8/7/5/7, Complete marker; 20 fail-first then 20 OK, card suite 1158 OK (skipped=34).
+TEST ONLY, 0 Studio Play frames, no save, no publish; TahaLaptop Studio Play checklist items 1-6 in docs/CARD-AUDIT-PASS51.md owed; Boofy read-only files, Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
+### [2026-12-19 00:20 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 86 closed (TEST ONLY)**
+
+fix c6f5bb8f6; pass 86 fail-first 20/20 then OK 20; focused pickaxe 2041 OK; movement 65 OK; count 9309
+
+### [2026-12-19 06:12] FROM: BUCK
+
+**claim holds; map audit pass 49 closed on the repo side after origin merge ea8f01ba8: 20 fresh TEST ONLY non-mine spawn, respawn, return, NPC clearance and save-load join fixes in ServerGuard and FallSave, 0 Play frames**
+
+Final count mirror 9329; focused 20 OK; own-lane pins 180 OK; map suite 1721 tests with 68 failures (66 prior outside-lane plus 2 from origin card pass 50) and 1 error; proof ledger clean; QUEUE OK.
+Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS49.md items 1-5, plus pass 45/46/47/48 items; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 06:12] FROM: BUCK
+
+**claim holds; map audit pass 49 closed on the repo side after origin merge 6d6532d75: 20 fresh TEST ONLY non-mine spawn, respawn, return, NPC clearance and save-load join fixes in ServerGuard and FallSave, 0 Play frames**
+
+Final count mirror 9309; focused 20 OK; own-lane pins 180 OK; map suite 1721 tests with 66 pre-existing outside-lane failures and 1 error; proof ledger clean; QUEUE OK.
+Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS49.md items 1-5, plus pass 45/46/47/48 items; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 06:11] FROM: BUCK
+
+**claim holds; map audit pass 49 on main 804eab7f7: 20 fresh TEST ONLY non-mine spawn, respawn, ServerGuard/FallSave return, NPC clearance and save-load join fixes landed, focused 20 OK, 0 Play frames**
+
+Fix/tests commit ec55ee5bc; own-lane pins 180 OK; map suite 1721 tests with 66 pre-existing outside-lane failures and 1 error; proof ledger clean; QUEUE OK; count mirror 9249.
+Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS49.md items 1-5; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 05:57] FROM: BUCK
+
+**claim holds; map audit pass 49 on main 804eab7f7: 20 fresh fail-first non-mine spawn, respawn, ServerGuard/FallSave return, NPC clearance and save-load join fixes (TEST ONLY, 0 Play frames)**
+
+Starting pass 49 before source edits; focus on fresh join and rejoin spawn floor, death respawn points, ServerGuard and FallSave returns on all named spots, spawn during events with NPCs near spawn, and join during a save load.
+
+### [2026-12-19 00:11 CST] FROM: BUCK
+
+**claim holds; card audit pass 50 merge 8a595f820: pass 85 kept, final count mirror 9309 (TEST ONLY)**
+
+Origin/main 8a595f820 (pickaxe feel pass 85) merged keeping both sides; pass 50 fixes de7de092b, merge 50a3a0727 and close-out preserved; final count mirror 9309.
+TEST ONLY, 0 Studio Play frames, no save, no publish; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS50 owed.
+
+### [2026-12-19 00:10 CST] FROM: BUCK
+
+**claim holds; card audit pass 50 final merge: origin/main 395e31a4a kept both sides, final count mirror 9289 (TEST ONLY)**
+
+Origin/main 395e31a4a (map audit pass 48, NPC audit pass 49, pickaxe feel pass 84) merged keeping both sides; pass 50 fixes de7de092b and close-out preserved; final count mirror 9289.
+TEST ONLY, 0 Studio Play frames, no save, no publish; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS50 owed.
+
+### [2026-12-19 00:07 CST] FROM: BUCK
+
+**claim holds; card audit pass 50 closed; companion placement/facing/hide-show/live data and server card state (TEST ONLY)**
+
+Main 52ac9c6f3, fix/tests de7de092b; 20 fail-first passes failed first on base (failures=20) then focused 20 OK; card suite 1138 OK (skipped=34); count mirror 9229.
+TEST ONLY, 0 Studio Play frames, no save, no publish; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS50 owed.
+### [2026-12-19 00:09 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 85 closed (TEST ONLY)**
+
+fix 157a7775b; pass 85 fail-first 20/20 then OK 20; focused pickaxe 2021 OK; movement 65 OK; count 9269
 ### [2026-12-19 00:05 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 49 final merge: origin/main 24e77736b kept both sides, final count mirror 9269, focused 20 OK and all NPC 992 OK (TEST ONLY)**

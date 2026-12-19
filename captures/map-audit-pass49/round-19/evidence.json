@@ -1,0 +1,15 @@
+{
+  "pass": 49,
+  "round": 19,
+  "map_file": "projects/hidden-gems-beta/src/server/FallSave.luau",
+  "map_copy": "projects/hidden-gems/Server/FallSave.luau",
+  "function": "watchPlayer()",
+  "fault": "A character that came in at 0,0,0 or floating during a save load was not repaired after the one second wait.",
+  "fix": "Place an off-floor join on the village spawn floor with its velocities cleared.",
+  "test": "scripts/test/test_map_pass49_round19.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "ec55ee5bc",
+  "studio_play_frames": 0,
+  "test_only": true
+}

@@ -1,0 +1,15 @@
+{
+  "pass": 49,
+  "round": 14,
+  "map_file": "projects/hidden-gems-beta/src/server/FallSave.luau",
+  "map_copy": "projects/hidden-gems/Server/FallSave.luau",
+  "function": "safeCfAt()",
+  "fault": "A named safe spot under a roof passed the floor check and trapped the player.",
+  "fix": "Require headroom above the floor in safeCfAt with hasHeadroom.",
+  "test": "scripts/test/test_map_pass49_round14.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "ec55ee5bc",
+  "studio_play_frames": 0,
+  "test_only": true
+}

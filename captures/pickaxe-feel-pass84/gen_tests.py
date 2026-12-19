@@ -188,13 +188,12 @@ emit(7, "cleanup clears every pooled number and hides labels", '''    def test_r
 
 emit(8, "panel opening mid-number clears the numbers at once", '''    def test_round_08_panel_open(self):
         c = code(CLIENT)
-        wp = fn(c, "local function watchPanelOpen", "local function clearLook()")
-        self.assertIn("HG_openBag", wp)
-        self.assertIn("HG_openTools", wp)
-        self.assertIn("HG_openGems", wp)
-        self.assertIn("HG_openGemProfile", wp)
-        self.assertIn("clearNumberPool()", wp)
-        self.assertIn("_G[name] = function(...)", wp)
+        wp = fn(c, "local function watchPanelOpen", "local function unwrapPanelOpen")
+        for name in ("HG_openBag", "HG_openTools", "HG_openGems", "HG_openGemProfile"):
+            self.assertIn(name, c[c.index("local PANEL_OPEN_HOOKS"):c.index("local panelHookRecords")])
+        self.assertIn("PANEL_OPEN_HOOKS", wp)
+        self.assertIn("clearNumberPool(beforeSerial)", wp)
+        self.assertIn("_G[name] = wrapper", wp)
         self.assertIn("return original(...)", wp)
         self.assertIn("local panelHooks = watchPanelOpen()", c)
         self.assertLess(c.index("local panelHooks = watchPanelOpen()"), c.index("return \\"PickaxeJuiceClient ready\\""))
@@ -208,10 +207,11 @@ emit(8, "panel opening mid-number clears the numbers at once", '''    def test_r
             calls.append("open")
             return "opened"
         def wrapped(*args):
+            result = open_tools(*args)
             clear()
-            return open_tools(*args)
+            return result
         self.assertEqual(wrapped(), "opened")
-        self.assertEqual(calls, ["clear", "open"])
+        self.assertEqual(calls, ["open", "clear"])
         self.assertEqual(live["numbers"], 0)
         parity(self)''')
 
@@ -437,21 +437,28 @@ emit(19, "hit number placement stays inside a 320 px wide screen", '''    def te
         self.assertIn("local NUMBER_SCREEN_MARGIN = 24", c)
         self.assertIn("local margin = if onPhone then NUMBER_SCREEN_MARGIN else NUMBER_SCREEN_MARGIN / 2", no)
         self.assertIn("camera:WorldToViewportPoint(origin)", no)
-        self.assertIn("local x = math.clamp(point.X, margin, maxX)", no)
-        self.assertIn("local y = math.clamp(point.Y, margin, maxY)", no)
+        self.assertIn("local x = math.clamp(rawX, margin, maxX)", no)
+        self.assertIn("local y = math.clamp(rawY, top, maxY)", no)
         self.assertIn("camera:ViewportPointToRay(x, y)", no)
         self.assertLess(no.index("camera:WorldToViewportPoint(origin)"), no.index("camera:ViewportPointToRay(x, y)"))
         def clamp_xy(x, y, w, h, phone):
             margin = 24 if phone else 12
-            return min(max(x, margin), max(margin, w - margin)), min(max(y, margin), max(margin, h - margin))
+            top, bottom = (52, 472) if phone else (margin, h - margin)
+            y2 = min(max(y, top), max(top, bottom))
+            if phone:
+                mid = h * 0.5
+                if abs(y2 - mid) < 26:
+                    y2 = mid - 26 if y2 < mid else mid + 26
+                    y2 = min(max(y2, top), max(top, bottom))
+            return min(max(x, margin), max(margin, w - margin)), y2
         for x, y in ((-20, 10), (330, 700), (160, 300), (319, 100)):
             cx, cy = clamp_xy(x, y, 320, 568, True)
             self.assertGreaterEqual(cx, 24)
             self.assertLessEqual(cx, 296)
-            self.assertGreaterEqual(cy, 24)
-            self.assertLessEqual(cy, 544)
+            self.assertGreaterEqual(cy, 52)
+            self.assertLessEqual(cy, 472)
         cx, cy = clamp_xy(160, 300, 320, 568, True)
-        self.assertEqual((cx, cy), (160, 300))
+        self.assertEqual((cx, cy), (160, 310))
         cx, cy = clamp_xy(-20, 10, 1920, 1080, False)
         self.assertEqual((cx, cy), (12, 12))
         parity(self)''')

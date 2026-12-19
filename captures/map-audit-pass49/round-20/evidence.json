@@ -1,0 +1,15 @@
+{
+  "pass": 49,
+  "round": 20,
+  "map_file": "projects/hidden-gems-beta/src/server/FallSave.luau",
+  "map_copy": "projects/hidden-gems/Server/FallSave.luau",
+  "function": "rescue()/spotUsable()",
+  "fault": "rescue checked only ground and could move a player into a spot whose headroom was blocked.",
+  "fix": "Revalidate the rescue spot with spotUsable, ground plus headroom.",
+  "test": "scripts/test/test_map_pass49_round20.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "ec55ee5bc",
+  "studio_play_frames": 0,
+  "test_only": true
+}

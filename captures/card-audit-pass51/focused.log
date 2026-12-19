@@ -1,0 +1,25 @@
+test_fresh_zero_met_count (test_card_pass51_round01.T.test_fresh_zero_met_count) ... ok
+test_not_met_face_redaction (test_card_pass51_round02.T.test_not_met_face_redaction) ... ok
+test_not_met_attributes_cleared (test_card_pass51_round03.T.test_not_met_attributes_cleared) ... ok
+test_both_face_layers_redacted (test_card_pass51_round04.T.test_both_face_layers_redacted) ... ok
+test_veil_zone_hint_kept (test_card_pass51_round05.T.test_veil_zone_hint_kept) ... ok
+test_not_met_page_redacted (test_card_pass51_round06.T.test_not_met_page_redacted) ... ok
+test_not_met_detail_title (test_card_pass51_round07.T.test_not_met_detail_title) ... ok
+test_not_met_card_tap (test_card_pass51_round08.T.test_not_met_card_tap) ... ok
+test_one_met_veil_and_detail (test_card_pass51_round09.T.test_one_met_veil_and_detail) ... ok
+test_partial_count_and_tier_headers (test_card_pass51_round10.T.test_partial_count_and_tier_headers) ... ok
+test_whole_tier_met (test_card_pass51_round11.T.test_whole_tier_met) ... ok
+test_selected_and_detail_both_states (test_card_pass51_round12.T.test_selected_and_detail_both_states) ... ok
+test_all_43_met_count (test_card_pass51_round13.T.test_all_43_met_count) ... ok
+test_grid_43_two_column_scroll (test_card_pass51_round14.T.test_grid_43_two_column_scroll) ... ok
+test_live_meet_on_screen (test_card_pass51_round15.T.test_live_meet_on_screen) ... ok
+test_live_meet_open_detail (test_card_pass51_round16.T.test_live_meet_open_detail) ... ok
+test_tier_filter_counts (test_card_pass51_round17.T.test_tier_filter_counts) ... ok
+test_family_filter_counts (test_card_pass51_round18.T.test_family_filter_counts) ... ok
+test_filter_counts_full_roster (test_card_pass51_round19.T.test_filter_counts_full_roster) ... ok
+test_style_and_locked_constants (test_card_pass51_round20.T.test_style_and_locked_constants) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.010s
+
+OK

@@ -33,13 +33,12 @@ def server_points(pick, hits_before):
 class PickaxeFeelPass84Round08Test(unittest.TestCase):
     def test_round_08_panel_open(self):
         c = code(CLIENT)
-        wp = fn(c, "local function watchPanelOpen", "local function clearLook()")
-        self.assertIn("HG_openBag", wp)
-        self.assertIn("HG_openTools", wp)
-        self.assertIn("HG_openGems", wp)
-        self.assertIn("HG_openGemProfile", wp)
-        self.assertIn("clearNumberPool()", wp)
-        self.assertIn("_G[name] = function(...)", wp)
+        wp = fn(c, "local function watchPanelOpen", "local function unwrapPanelOpen")
+        for name in ("HG_openBag", "HG_openTools", "HG_openGems", "HG_openGemProfile"):
+            self.assertIn(name, c[c.index("local PANEL_OPEN_HOOKS"):c.index("local panelHookRecords")])
+        self.assertIn("PANEL_OPEN_HOOKS", wp)
+        self.assertIn("clearNumberPool(beforeSerial)", wp)
+        self.assertIn("_G[name] = wrapper", wp)
         self.assertIn("return original(...)", wp)
         self.assertIn("local panelHooks = watchPanelOpen()", c)
         self.assertLess(c.index("local panelHooks = watchPanelOpen()"), c.index("return \"PickaxeJuiceClient ready\""))
@@ -53,10 +52,11 @@ class PickaxeFeelPass84Round08Test(unittest.TestCase):
             calls.append("open")
             return "opened"
         def wrapped(*args):
+            result = open_tools(*args)
             clear()
-            return open_tools(*args)
+            return result
         self.assertEqual(wrapped(), "opened")
-        self.assertEqual(calls, ["clear", "open"])
+        self.assertEqual(calls, ["open", "clear"])
         self.assertEqual(live["numbers"], 0)
         parity(self)
 if __name__ == "__main__":

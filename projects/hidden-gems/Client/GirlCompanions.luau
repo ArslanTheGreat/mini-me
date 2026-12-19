@@ -45,6 +45,11 @@ local cardsOn = true
 local CARD_W_SCALE = 4.0
 local CARD_H_SCALE = CARD_W_SCALE * CardArt.H / CardArt.W
 local MAX_CARDS = 3
+-- pass 50: keep the floating cards off walls, the ground, cliff edges and the player's head
+local CARD_HALF_H = CARD_H_SCALE * 0.5
+local WORLD_MARGIN = 0.35
+local HEAD_CLEARANCE = 13 / 5
+local CLEAR_STEPS = 4
 -- pass 40: no lead shrink; the full redesigned card clears the town board and the Lost Meridian
 -- portal by its lead offset instead of a smaller billboard
 
@@ -92,7 +97,7 @@ local function sanitizeState()
 	state.girls = girls
 	local party = {}
 	for _, id in ipairs(rawParty) do
-		if type(id) == "string" then
+		if type(id) == "string" and id ~= "" then
 			table.insert(party, id)
 		end
 	end
@@ -656,19 +661,6 @@ local function offsetFor(index)
 	return OFFSETS[i] or OFFSETS[1]
 end
 
-local function companionSlotCFrame(rootPart, index)
-	if typeof(rootPart) ~= "Instance" then
-		return nil
-	end
-	local cf = rootPart.CFrame
-	if typeof(cf) ~= "CFrame" then
-		return nil
-	end
-	local target = cf * offsetFor(index)
-	target = finiteCFrame(target, cf * offsetFor(1))
-	return finiteCFrame(target, nil)
-end
-
 local function viewportOffset(index, viewW)
 	local w = tonumber(viewW) or 1280
 	if w ~= w or w < 1 or w == math.huge then
@@ -679,6 +671,95 @@ local function viewportOffset(index, viewW)
 		return CFrame.new(PHONE_OFFSET_X, -1.7, 5.8)
 	end
 	return offsetFor(i)
+end
+
+local function uprightCFrame(value)
+	if typeof(value) ~= "CFrame" then
+		return CFrame.new()
+	end
+	local p = value.Position
+	return CFrame.new(p.X, p.Y, p.Z)
+end
+
+local function clearCompanionCFrame(rootPart, target)
+	if typeof(rootPart) ~= "Instance" or typeof(target) ~= "CFrame" then
+		return target
+	end
+	local rootCf = rootPart.CFrame
+	local rootPos = rootCf.Position
+	local candidate = target
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.IgnoreWater = true
+	local filter = {}
+	if player.Character then
+		table.insert(filter, player.Character)
+	end
+	table.insert(filter, folder)
+	params.FilterDescendantsInstances = filter
+	-- walls and props: pull the card back before the first hit
+	local origin = rootPos + Vector3.new(0, HEAD_CLEARANCE, 0)
+	local delta = candidate.Position - origin
+	if delta.Magnitude > 0.05 then
+		local wallHit = workspace:Raycast(origin, delta, params)
+		if wallHit then
+			local span = delta.Magnitude
+			local safe = math.max(0.8, (wallHit.Distance or span) - CARD_W_SCALE * 0.5 - WORLD_MARGIN)
+			local ratio = math.clamp(safe / math.max(span, 0.001), 0.15, 1)
+			candidate = CFrame.new(origin + delta * ratio)
+		end
+	end
+	-- ground: floor under the player sets the lowest safe card centre
+	local rootDown = workspace:Raycast(rootPos + Vector3.new(0, 1, 0), Vector3.new(0, -8, 0), params)
+	local floorY = rootDown and rootDown.Position.Y or (rootPos.Y - 3)
+	local minY = floorY + CARD_HALF_H + WORLD_MARGIN
+	-- cliff edges: if no floor under the card, pull it back toward the player
+	local flat = Vector3.new(candidate.Position.X - rootPos.X, 0, candidate.Position.Z - rootPos.Z)
+	local under = nil
+	for step = 0, CLEAR_STEPS do
+		local probe = Vector3.new(rootPos.X + flat.X * (1 - step / CLEAR_STEPS), 0, rootPos.Z + flat.Z * (1 - step / CLEAR_STEPS))
+		local posXZ = probe
+		local downHit = workspace:Raycast(Vector3.new(posXZ.X, math.max(candidate.Position.Y, minY) + CARD_HALF_H + 2, posXZ.Z), Vector3.new(0, -(CARD_HALF_H + 10), 0), params)
+		if downHit then
+			under = { x = posXZ.X, z = posXZ.Z, y = downHit.Position.Y }
+			break
+		end
+	end
+	if under then
+		candidate = CFrame.new(under.x, math.max(candidate.Position.Y, minY), under.z)
+	else
+		-- no floor anywhere near: keep the card just above the player's own ground
+		candidate = CFrame.new(rootPos.X + rootCf.RightVector.X * HEAD_CLEARANCE, math.max(rootPos.Y, minY), rootPos.Z + rootCf.RightVector.Z * HEAD_CLEARANCE)
+	end
+	-- never sit inside the player's head on small screens
+	local dx = candidate.Position.X - rootPos.X
+	local dz = candidate.Position.Z - rootPos.Z
+	if dx * dx + dz * dz < HEAD_CLEARANCE * HEAD_CLEARANCE then
+		local right = rootCf.RightVector
+		local len = math.sqrt(right.X * right.X + right.Z * right.Z)
+		if len > 0.001 then
+			candidate = CFrame.new(rootPos.X + (right.X / len) * HEAD_CLEARANCE, candidate.Position.Y, rootPos.Z + (right.Z / len) * HEAD_CLEARANCE)
+		end
+	end
+	if candidate.Position.Y < minY then
+		candidate = CFrame.new(candidate.Position.X, minY, candidate.Position.Z)
+	end
+	return finiteCFrame(candidate, target)
+end
+
+local function companionSlotCFrame(rootPart, index)
+	if typeof(rootPart) ~= "Instance" then
+		return nil
+	end
+	local cf = rootPart.CFrame
+	if typeof(cf) ~= "CFrame" then
+		return nil
+	end
+	local camera = workspace.CurrentCamera
+	local viewW = camera and camera.ViewportSize and camera.ViewportSize.X or 1280
+	local target = cf * viewportOffset(index, viewW)
+	target = finiteCFrame(target, cf * offsetFor(index))
+	return finiteCFrame(target, cf * offsetFor(1))
 end
 
 local function cardViewportLimit(): number
@@ -710,9 +791,19 @@ local function partySlotLimit(viewW): number
 	return MAX_CARDS
 end
 
+local function hideAllCards()
+	for _, c in ipairs(cards) do
+		c.gui.Enabled = false
+	end
+end
+
 local function rebuildCards()
+	hideAllCards()
 	for _, c in ipairs(cards) do
 		c.part:Destroy()
+	end
+	for _, child in ipairs(folder:GetChildren()) do
+		child:Destroy()
 	end
 	cards = {}
 	table.clear(smoothed)
@@ -733,6 +824,8 @@ local function refreshCardArt()
 		local girl = girlById(c.girlId)
 		local holder = c.gui:FindFirstChild("Card holder")
 		if girl and holder then
+			local rosterRow = CardArt.byId[girl.id]
+			girl = CardArt.liveRow(girl, rosterRow)
 			local sig = tostring(girl.met) .. "|" .. tostring(girl.bond or 0)
 				.. "|" .. tostring(girl.name or "") .. "|" .. tostring(girl.rarity or "")
 				.. "|" .. tostring(girl.zoneName or "") .. "|" .. tostring(CardArt.artId(girl))
@@ -887,7 +980,10 @@ end
 local function redraw()
 	sanitizeState()
 	local key = table.concat(partyKey(), ",")
-	if key ~= lastParty or #cards == 0 then
+	local wanted = partyKey()
+	local valid = 0
+	for _, id in ipairs(wanted) do if girlById(id) then valid += 1 end end
+	if key ~= lastParty or #cards ~= valid or #cards == 0 then
 		rebuildCards()
 	end
 	refreshCardArt()
@@ -968,12 +1064,20 @@ player.CharacterAdded:Connect(function()
 	applyCardVisibility()
 end)
 
+player.CharacterRemoving:Connect(function()
+	hideAllCards()
+end)
+
 -- ---------------------------------------------------------------- the trail
 task.spawn(function()
 	lastParty = ""
 	refresh()
 	local t0 = os.clock()
 	RunService.RenderStepped:Connect(function(dt)
+		if typeof(dt) ~= "number" or dt ~= dt then
+			dt = 0
+		end
+		dt = math.clamp(dt, 0, 0.25)
 		local show = cardsOn and not overlayOpen()
 		show = show and cardsVisible()
 		for i, c in ipairs(cards) do
@@ -997,6 +1101,7 @@ task.spawn(function()
 		end
 		local r = root()
 		if not r then
+			hideAllCards()
 			return
 		end
 		local t = os.clock() - t0
@@ -1021,6 +1126,7 @@ task.spawn(function()
 			if not target then
 				target = companionSlotCFrame(r, 1) or target
 			end
+			target = clearCompanionCFrame(r, target)
 			local now = smoothed[c.slot]
 			if not now then
 				now = target
@@ -1030,7 +1136,7 @@ task.spawn(function()
 			end
 			now = finiteCFrame(now, target)
 			smoothed[c.slot] = now
-			c.part.CFrame = now
+			c.part.CFrame = uprightCFrame(now)
 		end
 	end)
 	print(string.format("[Companions] %d floating cards, cards %s", #cards, cardsOn and "on" or "off"))

@@ -1,0 +1,15 @@
+{
+  "pass": 49,
+  "round": 5,
+  "map_file": "projects/hidden-gems-beta/src/server/ServerGuard.luau",
+  "map_copy": "projects/hidden-gems/Server/ServerGuard.luau",
+  "function": "fixSpawns()/placeSpawnFloor()",
+  "fault": "An existing HG_SpawnFloor kept its old size when the spawn pad changed size, so a leg could catch the rim.",
+  "fix": "Set the plate size to the spawn footprint on every fixSpawns call.",
+  "test": "scripts/test/test_map_pass49_round05.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "ec55ee5bc",
+  "studio_play_frames": 0,
+  "test_only": true
+}
