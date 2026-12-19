@@ -1,12 +1,21 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/FindGround
--- Pass 76: the find plinths sat over open air, so a player fell to the void, died, and respawned at
--- Workspace.SpawnLocation (4019, -116, 409). Every plinth now gets stone ground under it.
+-- Pass 76: this builds a stone step and lips under existing "Find <id>" plinth parts. GirlCards now
+-- builds its own flush 2.8 x 2.8 ground slab and runs after this module, so a normal BETA boot adds
+-- no parts here; the step and lips still protect any existing Find plinth parts.
 
 local Ground = {}
 
 local M = Enum.Material
-local IN = { x0 = 4310, x1 = 4390, y0 = -125, y1 = -88, z0 = 1095, z1 = 1195 }
+local FIND_PLINTH_LIFT = 0.2
+local FIND_GROUND_SIZE = 2.8
+local FIND_GROUND_LIFT = 0.7
+local FIND_GROUND_HEIGHT = 1.4
+local FIND_LIP_W = 0.9
+local FIND_LIP_HEIGHT = 1.0
+local FIND_LIP_LIFT = 0.5
+local FIND_LIP_LEN = 2.6
+local FIND_LIP_X = 1.85
 
 local started = false
 
@@ -52,7 +61,7 @@ function Ground.start()
 
 	local plinths = {}
 	for _, d in ipairs(workspace:GetChildren()) do
-		if d:IsA("BasePart") and string.find(d.Name, "^Find ") then
+		if d:IsA("BasePart") and string.find(d.Name, "^Find ") and not string.find(d.Name, "^Find ground ") and not string.find(d.Name, "^Find step") and not string.find(d.Name, "^Find lip") then
 			table.insert(plinths, d)
 		end
 	end
@@ -68,8 +77,8 @@ function Ground.start()
 		step.CanCollide = true
 		step.CanQuery = false
 		step.CanTouch = false
-		step.Size = Vector3.new(7.5, 1.4, 7.5)
-		step.CFrame = CFrame.new(p.X, p.Y - 0.7, p.Z)
+		step.Size = Vector3.new(FIND_GROUND_SIZE, FIND_GROUND_HEIGHT, FIND_GROUND_SIZE)
+		step.CFrame = CFrame.new(p.X, p.Y - (FIND_PLINTH_LIFT + FIND_GROUND_LIFT), p.Z)
 		step.Color = (i % 2 == 0) and Color3.fromRGB(74, 70, 66) or Color3.fromRGB(88, 82, 76)
 		step.Material = M.Slate
 		step.Parent = folder
@@ -82,8 +91,8 @@ function Ground.start()
 			lip.CanCollide = true
 			lip.CanQuery = false
 			lip.CanTouch = false
-			lip.Size = Vector3.new(0.9, 1.0, 7.2)
-			lip.CFrame = CFrame.new(p.X + sx * 3.9, p.Y - 0.5, p.Z)
+			lip.Size = Vector3.new(FIND_LIP_W, FIND_LIP_HEIGHT, FIND_LIP_LEN)
+			lip.CFrame = CFrame.new(p.X + sx * FIND_LIP_X, p.Y - (FIND_PLINTH_LIFT + FIND_LIP_LIFT), p.Z)
 			lip.Color = Color3.fromRGB(66, 62, 58)
 			lip.Material = M.Slate
 			lip.Parent = folder
@@ -130,7 +139,6 @@ function Ground.start()
 			seam.Position.X, seam.Position.Y, seam.Position.Z,
 			groundedBelow and "solid ground within reach" or "still nothing"))
 	end
-	_ = IN
 	started = true
 end
 
