@@ -88,10 +88,24 @@ local function touchDragExceeded(position)
 end
 local touchDragStart = nil
 local touchDragMoved = false
+-- Pass 61: keep a short cooldown after a drag ends so a release tap never opens a card.
+local TOUCH_TAP_COOLDOWN = 0.15
+local touchDragInput = nil
+local touchDragEndedAt = -math.huge
+local function touchDragCooldown(): boolean
+	if touchDragMoved then
+		return true
+	end
+	return os.clock() - touchDragEndedAt < TOUCH_TAP_COOLDOWN
+end
 UserInputService.InputBegan:Connect(function(input, processed)
 	if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
-		touchDragStart = input.Position
-		touchDragMoved = false
+		-- Pass 61: a second finger during a drag must not reset the drag start or moved flag.
+		if touchDragStart == nil then
+			touchDragStart = input.Position
+			touchDragMoved = false
+			touchDragInput = input
+		end
 	end
 end)
 UserInputService.InputChanged:Connect(function(input)
@@ -101,9 +115,58 @@ UserInputService.InputChanged:Connect(function(input)
 end)
 UserInputService.InputEnded:Connect(function(input)
 	if input.UserInputType == Enum.UserInputType.Touch then
+		if touchDragMoved then
+			touchDragEndedAt = os.clock()
+		end
 		touchDragStart = nil
+		touchDragInput = nil
 	end
 end)
+
+-- Pass 61: one card tap at a time, with a short debounce and an in-flight lock for slow phone taps.
+local CARD_TAP_DEBOUNCE = 0.45
+local cardTapBusy = false
+local cardTapLastAt = -math.huge
+local cardTapLastId = nil
+local cardTapToken = 0
+local function claimCardTap(girlId): boolean
+	if cardTapBusy then
+		return false
+	end
+	if detail and detail.Visible then
+		return false
+	end
+	local now = os.clock()
+	if girlId == cardTapLastId and now - cardTapLastAt < CARD_TAP_DEBOUNCE then
+		return false
+	end
+	cardTapBusy = true
+	cardTapLastAt = now
+	cardTapLastId = girlId
+	cardTapToken += 1
+	local token = cardTapToken
+	task.delay(1, function()
+		if cardTapToken == token then
+			cardTapBusy = false
+		end
+	end)
+	return true
+end
+local function releaseCardTap()
+	cardTapToken += 1
+	cardTapBusy = false
+end
+-- Pass 61: close the talk prompt through its own hide path before the page draws.
+local function closeTalkPrompt(): boolean
+	local ok, talkBox = pcall(function()
+		return require(script.Parent:WaitForChild("TalkBox", 0.5))
+	end)
+	if not ok or type(talkBox) ~= "table" or type(talkBox.hide) ~= "function" then
+		return false
+	end
+	local hid = pcall(talkBox.hide)
+	return hid
+end
 
 -- pass 46: an invisible 112 x 44 touch pad surrounds the visible 100 x 26 close button.
 local function addClosePad(parent, button, zIndex, onTap)
@@ -491,6 +554,12 @@ local function drawEdge()
 			if touchDragMoved then
 				return
 			end
+			if touchDragCooldown() then
+				return
+			end
+			if not claimCardTap(girl.id) then
+				return
+			end
 			local list = table.clone(type(state.party) == "table" and state.party or {})
 			local mine = table.find(list, girl.id)
 			if mine then
@@ -510,6 +579,7 @@ local function drawEdge()
 				end
 				refreshAllNow()
 				openDetail(girl)
+				releaseCardTap()
 			end
 		end)
 		table.insert(edgeCards, slot)
@@ -671,6 +741,7 @@ tierBar.Parent = page
 local FILTER_H = 44
 local FILTER_GAP = 6
 local FILTER_MIN_W = 58
+local FILTER_LABEL_MIN_W = 69
 local tierLayout = Instance.new("UIGridLayout")
 tierLayout.FillDirection = Enum.FillDirection.Horizontal
 tierLayout.SortOrder = Enum.SortOrder.LayoutOrder
@@ -943,7 +1014,17 @@ local function layoutFilters()
 	local width = math.max(FILTER_MIN_W, screenW - HudLayout.MARGIN * 2)
 	local tierCount = math.max(1, #tierOrder)
 	local tierCols = math.max(1, math.min(#tierOrder, math.floor((width + FILTER_GAP) / (FILTER_MIN_W + FILTER_GAP))))
+	-- Pass 61: rank labels include their counts, so narrow phones take fewer wider rank cells.
+	local labelCols = math.max(1, math.min(#tierOrder, math.floor((width + FILTER_GAP) / (FILTER_LABEL_MIN_W + FILTER_GAP))))
+	if labelCols < tierCols then
+		tierCols = labelCols
+	end
 	local tierCellW = math.floor((width - FILTER_GAP * (tierCols - 1)) / tierCols)
+	-- Pass 61: pin the grid columns and keep each rank cell at or above the 69 px label minimum.
+	tierLayout.FillDirectionMaxCells = tierCols
+	if tierCellW < FILTER_LABEL_MIN_W then
+		tierCellW = FILTER_LABEL_MIN_W
+	end
 	local tierRows = math.ceil(tierCount / tierCols)
 	local tierBarH = tierRows * FILTER_H + (tierRows - 1) * FILTER_GAP
 	tierLayout.CellSize = UDim2.fromOffset(tierCellW, FILTER_H)
@@ -956,6 +1037,8 @@ local function layoutFilters()
 	local cellW = fm.cellW
 	local rows = fm.rows
 	local barH = fm.barH
+	-- Pass 61: pin the family grid columns so a narrow actual width cannot add an overlap row.
+	filterLayout.FillDirectionMaxCells = cols
 	filterLayout.CellSize = UDim2.fromOffset(cellW, FILTER_H)
 	filterBar.Position = UDim2.new(0, HudLayout.MARGIN, 0, 52 + tierBarH + 4)
 	filterBar.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, barH)
@@ -2395,7 +2478,13 @@ function drawPageNow()
 						if touchDragMoved then
 							return
 						end
+						if touchDragCooldown() then
+							return
+						end
 						if not (type(girl.id) == "string" or (type(girl.id) == "number" and girl.id == girl.id and girl.id ~= math.huge and girl.id ~= -math.huge)) then
+							return
+						end
+						if not claimCardTap(girl.id) then
 							return
 						end
 						local list = { girl.id }
@@ -2420,6 +2509,7 @@ function drawPageNow()
 						end
 						refreshAllNow()
 						openDetail(girl)
+						releaseCardTap()
 					end)
 				end
 				if not girl.met and girl.id ~= nil and not (type(girl.id) == "number" and (girl.id ~= girl.id or girl.id == math.huge or girl.id == -math.huge)) then
@@ -2435,12 +2525,19 @@ function drawPageNow()
 						if touchDragMoved then
 							return
 						end
+						if touchDragCooldown() then
+							return
+						end
 						if type(girl.id) == "string" then
 						elseif type(girl.id) == "number" and girl.id == girl.id and girl.id < math.huge and girl.id > -math.huge then
 						else
 							return
 						end
+						if not claimCardTap(girl.id) then
+							return
+						end
 						openDetail(girl)
+						releaseCardTap()
 					end)
 				end
 			end
@@ -3461,6 +3558,8 @@ local function openPage()
 	if _G.HG_bagOpen and type(_G.HG_openBag) == "function" then
 		pcall(_G.HG_openBag)
 	end
+	-- Pass 61: a talk prompt open behind the page closes cleanly through TalkBox.hide before drawing.
+	closeTalkPrompt()
 	playerGui:SetAttribute("EdgeMenu", "CARDS")
 	page.Visible = true
 	syncLayer()
