@@ -38,7 +38,7 @@ class CardPass2Round05(unittest.TestCase):
                       body)
         self.assertIn("CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)", body)
         self.assertIn("rankBadge.ZIndex = 5", body)
-        for r in ("C", "B", "A", "S", "SS"):
+        for r in ("D", "C", "B", "A", "S"):
             self.assertIn('rank = "%s"' % r, body)
         self.assertEqual(CARD.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
 

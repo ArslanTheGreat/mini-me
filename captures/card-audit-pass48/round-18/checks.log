@@ -1,0 +1,18 @@
+FAIL FIRST on 2afe2ff9c: Pass 48 round 18: detail page labels, fallback plate and canonical art path match all 43 roster ids.
+
+======================================================================
+FAIL: test_page_fields_fallback_and_art_path (scripts.test.test_card_pass48_round18.T.test_page_fields_fallback_and_art_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass48-base/scripts/test/test_card_pass48_round18.py", line 31, in test_page_fields_fallback_and_art_path
+    self.assertEqual(card_ranks.get(row["rarity"]), ranks[row["rarity"]], row["id"])
+AssertionError: 'SS' != 'S'
+- SS
+? -
++ S
+ : sable
+
+======================================================================
+
+FOCUSED pass 48: Ran 20 tests in 0.011s
+OK

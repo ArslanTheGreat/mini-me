@@ -1,0 +1,7 @@
+{
+  "round": 13,
+  "test": "scripts/test/test_card_pass48_round13.py",
+  "title": "Pass 48 round 13: face rarity label uppercases safely and cuts by UTF-8 character.",
+  "fail_first_base": "2afe2ff9c",
+  "result": "fixed; test passes"
+}

@@ -1,0 +1,20 @@
+FAIL FIRST on 2afe2ff9c: Pass 48 round 02: every one of the 43 girls shows her Roster.rank on the card.
+
+======================================================================
+FAIL: test_all_43_rows_rank (scripts.test.test_card_pass48_round02.T.test_all_43_rows_rank)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass48-base/scripts/test/test_card_pass48_round02.py", line 22, in test_all_43_rows_rank
+    self.assertEqual(bad, [])
+AssertionError: Lists differ: [('sable', 'Prism', 'SS', 'S'), ('orla', '[1274 chars]'D')] != []
+
+First list contains 43 additional elements.
+First extra element 0:
+('sable', 'Prism', 'SS', 'S')
+
+Diff is 1455 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+
+FOCUSED pass 48: Ran 20 tests in 0.011s
+OK

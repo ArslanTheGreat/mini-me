@@ -10,7 +10,7 @@ class T(unittest.TestCase):
     def test_companion_face_live_draw(self):
         src = read(COMP)
         mirror(self, COMP, MAP_COMP)
-        self.assertIn("CardArt.draw(holder, CardArt.liveRow(girl), { met = girl.met, bond = CardArt.bondFraction(girl.bond), count = girl.level })", src)
+        self.assertIn("CardArt.draw(holder, CardArt.liveRow(girl, CardArt.byId[girl.id]), { met = girl.met, bond = CardArt.bondFraction(girl.bond), count = girl.level })", src)
         self.assertIn('.. "|" .. tostring(girl.revealed or false)', src)
 
 

@@ -1,0 +1,7 @@
+{
+  "round": 18,
+  "test": "scripts/test/test_card_pass48_round18.py",
+  "title": "Pass 48 round 18: detail page labels, fallback plate and canonical art path match all 43 roster ids.",
+  "fail_first_base": "2afe2ff9c",
+  "result": "fixed; test passes"
+}

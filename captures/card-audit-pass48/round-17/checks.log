@@ -1,0 +1,18 @@
+FAIL FIRST on 2afe2ff9c: Pass 48 round 17: collection order follows Roster.tiers and the count reads X / 43 met.
+
+======================================================================
+FAIL: test_order_count_and_rank (scripts.test.test_card_pass48_round17.T.test_order_count_and_rank)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass48-base/scripts/test/test_card_pass48_round17.py", line 33, in test_order_count_and_rank
+    self.assertEqual(card_ranks.get(row["rarity"]), ranks[row["rarity"]], row["id"])
+AssertionError: 'SS' != 'S'
+- SS
+? -
++ S
+ : sable
+
+======================================================================
+
+FOCUSED pass 48: Ran 20 tests in 0.011s
+OK

@@ -1,0 +1,14 @@
+FAIL FIRST on 2afe2ff9c: Pass 48 round 15: description layout counts UTF-8 characters and keeps punctuation and double spaces.
+
+======================================================================
+FAIL: test_description_metrics_chars_and_safety (scripts.test.test_card_pass48_round15.T.test_description_metrics_chars_and_safety)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass48-base/scripts/test/test_card_pass48_round15.py", line 14, in test_description_metrics_chars_and_safety
+    self.assertIn("local charCount = utf8.len(clean) or #clean", metrics)
+AssertionError: 'local charCount = utf8.len(clean) or #clean' not found in 'local function descriptionMetrics(text, pageW, pageH)\n\tlocal clean = faceSafeField(text, "No ability recorded.")\n\tlocal w = tonumber(pageW) or 320\n\tlocal h = tonumber(pageH) or 360\n\tif w ~= w or w < 1 or w == math.huge then w = 320 end\n\tif h ~= h or h < 1 or h == math.huge then h = 360 end\n\tlocal boxW = w * 0.82\n\tlocal boxH = h * 0.34\n\tlocal size = CardArt.LINE_SIZE\n\tlocal function linesAt(fontSize)\n\t\tlocal perLine = math.max(1, math.floor((boxW - 16) / (fontSize * 0.56)))\n\t\treturn math.max(1, math.ceil(#clean / perLine))\n\tend\n\tif linesAt(size) * size * 1.25 > boxH - 14 then\n\t\tsize = math.max(10, size - 1)\n\tend\n\treturn { text = clean, size = size, width = boxW, height = boxH, lines = linesAt(size) }\nend\n'
+
+======================================================================
+
+FOCUSED pass 48: Ran 20 tests in 0.011s
+OK

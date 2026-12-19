@@ -93,6 +93,9 @@ PickaxeCarry.FEEL_PASS_78 = 78
 PickaxeCarry.FEEL_PASS_79 = 79
 -- Pickaxe feel pass 80: every pickaxe tier key, exact case, mapped by name with no default; carry reports the tool's real tier key.
 PickaxeCarry.FEEL_PASS_80 = 80
+-- Pickaxe feel pass 81: teleport and swing cancel reset the next click to swing one, the stage flag drops to one when not swinging, and spawn or reset announces a clean swing reset.
+PickaxeCarry.FEEL_PASS_81 = 81
+PickaxeCarry.SWING_RESET_ATTR = "HG_PickSwingReset"
 PickaxeCarry.TIER_KEYS = { "wood", "stone", "copper", "iron", "gold", "crystal", "obsidian", "uranium" }
 PickaxeCarry.CARRY_BODY_SIDE_MIN = -0.06
 PickaxeCarry.CARRY_GAIT_SIDE_CAP = 0.10
@@ -877,7 +880,11 @@ local function motionNow(st, step)
 			st.land = 0
 			st.landHold = 0
 			st.landBoost = 1
+			-- Pickaxe feel pass 81: a teleport also cancels any swing in progress and resets the next click to swing one.
+			st.wasSwinging = false
 			st.shoulderWake = 0
+			st.returnHold = 0
+			character:SetAttribute("HG_PickSwingReset", os.clock())
 		end
 		if isFiniteNumber(jumpDist) and jumpDist <= teleportDist then
 		local planar = math.sqrt(dx * dx + dz * dz) / stepClamped
@@ -3170,6 +3177,8 @@ function PickaxeCarry.step(dt)
 		st.wasSwinging = false
 		st.weight = math.clamp(st.weight, 0, 1)
 		st.returnHold = 0
+		-- Pickaxe feel pass 81: a cancelled swing resets the hit look timing so the next click starts at swing one.
+		character:SetAttribute("HG_PickSwingReset", os.clock())
 	end
 	if not isFiniteNumber(st.weight) then
 		st.weight = 0
@@ -3307,6 +3316,10 @@ function PickaxeCarry.step(dt)
 	if stageShown ~= stageShown or stageShown == math.huge or stageShown == -math.huge then
 		stageShown = 1
 	end
+	-- Pickaxe feel pass 81: when no swing is active, the reported carry stage drops to swing one so a stale combo stage cannot leak into the next click.
+	if not swingingNow then
+		stageShown = 1
+	end
 	character:SetAttribute("HG_PickCarryStage", math.clamp(math.floor(stageShown), 1, 3))
 	-- Pickaxe feel pass 80: report the tool's exact tier key, or nil when the attribute is missing or not an exact tier id; never a default tier.
 	character:SetAttribute("HG_PickCarryTier", tierKeyFor(tool))
@@ -3442,6 +3455,8 @@ function PickaxeCarry.attach(tool, character)
 		end
 	end
 	clearAttributes(character, tool)
+	-- Pickaxe feel pass 81: a fresh attach starts the reported carry stage at swing one.
+	character:SetAttribute("HG_PickCarryStage", 1)
 	local st = {
 		character = character,
 		tool = tool,
@@ -3590,6 +3605,8 @@ function PickaxeCarry.reset()
 	end
 	if current then
 		clearAttributes(current, nil)
+		-- Pickaxe feel pass 81: a respawn or unequip reset tells the hit look to clear its swing timing.
+		current:SetAttribute("HG_PickSwingReset", os.clock())
 		for _, child in ipairs(current:GetChildren()) do
 			if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
 				clearAttributes(current, child)
@@ -3662,6 +3679,7 @@ print("[Carry] feel pass 77 ready: carry attributes clear on unequip and respawn
 print("[Carry] feel pass 78 ready: teleport and seat clear air, fall and land, a disabled tool detaches clean, restore clears cancel state, reset clears Backpack pickaxe flags")
 print("[Carry] feel pass 79 ready: tool and tier swaps drop the old stray grip and Backpack flags, a late old-tool unequip leaves the active tool alone, reset and removals drop stray grips")
 print("[Carry] feel pass 80 ready: every tier key maps by exact string wood, stone, copper, iron, gold, crystal, obsidian, uranium; HG_PickCarryTier reports the tool tier key and clears with carry flags")
+print("[Carry] feel pass 81 ready: teleport and swing cancel reset the next click to swing one, idle stage reports one, fresh attach and reset clear swing timing")
 
 return PickaxeCarry
 
