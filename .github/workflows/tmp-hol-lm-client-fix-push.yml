@@ -1,0 +1,71 @@
+name: tmp-hol-lm-client-fix-push
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tmp-hol-lm-client-fix-push.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply client fixes and push
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          from pathlib import Path
+          base = Path('projects/hidden-gems/Client')
+          def replace_once(rel, old, new):
+              p = base / rel
+              s = p.read_text(encoding='utf-8')
+              if s.count(old) != 1:
+                  raise SystemExit(f'{rel}: expected 1 match, got {s.count(old)}')
+              p.write_text(s.replace(old, new, 1), encoding='utf-8', newline='')
+          replace_once('GaleWind.luau',
+              '\tpayload = if type(payload) == "table" then payload else {} end\n',
+              '\tpayload = if type(payload) == "table" then payload else {}\n')
+          replace_once('PlayerMoves.luau',
+              '\tlocal mode = if type(plan.mode) == "string" then plan.mode else "ground" end\n',
+              '\tlocal mode = if type(plan.mode) == "string" then plan.mode else "ground"\n')
+          replace_once('GirlCardsClient.luau',
+              '\t\ttable.insert(edgeCards, slot)\n\tend\nend\n\t\ttable.insert(edgeCards, slot)\n\tend\nend\n',
+              '\t\ttable.insert(edgeCards, slot)\n\tend\nend\n')
+          p = base / 'GirlCompanions.luau'
+          s = p.read_text(encoding='utf-8')
+          block = 'local function cardViewportLimit(): number\n\treturn partySlotLimit()\nend\n\nlocal function cardViewportSlots(viewW): number\n\treturn partySlotLimit(viewW)\nend\n\n'
+          if s.count(block) != 1:
+              raise SystemExit(f'GirlCompanions block count {s.count(block)}')
+          s = s.replace(block, '', 1)
+          old_hide = '\n\nlocal function hideAllCards()'
+          if s.count(old_hide) != 1:
+              raise SystemExit(f'GirlCompanions hide count {s.count(old_hide)}')
+          s = s.replace(old_hide, '\n\n' + block + 'local function hideAllCards()', 1)
+          p.write_text(s, encoding='utf-8', newline='')
+          expected = {
+              'GaleWind.luau': 'd73741b2f249b89c98b6cbaa2b6a69ff0eead00a',
+              'PlayerMoves.luau': '816f93f7cf78653351f3f4dea0d562ff508563ec',
+              'GirlCardsClient.luau': '817517f4020e6314a81a116732e119050941ec79',
+              'GirlCompanions.luau': '8c6e60be02e900e87bf78c09b3483154daa51782',
+          }
+          for name, want in expected.items():
+              got = subprocess.check_output(['git', 'hash-object', str(base / name)], text=True).strip()
+              if got != want:
+                  raise SystemExit(f'{name}: blob hash {got} != {want}')
+          PY
+          git config user.name 'BUCK (Buffy)'
+          git config user.email 'bucky@users.noreply.github.com'
+          git rm -q .github/workflows/tmp-hol-lm-client-fix-push.yml
+          git add projects/hidden-gems/Client/GaleWind.luau projects/hidden-gems/Client/PlayerMoves.luau projects/hidden-gems/Client/GirlCardsClient.luau projects/hidden-gems/Client/GirlCompanions.luau
+          git commit -m 'Fix HOL/LM map client faults in GaleWind, PlayerMoves, GirlCardsClient and GirlCompanions' -m 'Remove two stray ends, remove a duplicate edge-card block, and move partySlotLimit above its callers.' -m '🤖 Generated with Freebuff
+Co-Authored-By: Freebuff <noreply@freebuff.com>'
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then break; fi
+            git fetch origin main
+            git rebase origin/main
+          done
+          git push origin HEAD:main
