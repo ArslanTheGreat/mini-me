@@ -405,7 +405,10 @@ end
 
 local doors: { BasePart } = {}
 local function cacheDoors()
-	doors = {}
+	-- Pass 42 round 13: guard the doorway cache reset inside pcall.
+	pcall(function()
+		doors = {}
+	end)
 	-- Pass 21 round 16: guard the descendant scan for doorways.
 	local okList, list = pcall(function()
 		return workspace:GetDescendants()
@@ -477,8 +480,15 @@ local function nearestDoorway(pos: Vector3): (string, number)
 					return d.Position
 				end)
 				if okPos and here and finite(here.X) and finite(here.Y) and finite(here.Z) then
-					local dx, dz = here.X - px, here.Z - pz
-					local dist = math.sqrt(dx * dx + dz * dz)
+					-- Pass 42 round 15: guard the nearest doorway delta and distance math inside pcall.
+					local okDelta, dx, dz, dist = pcall(function()
+						local dx, dz = here.X - px, here.Z - pz
+						local dist = math.sqrt(dx * dx + dz * dz)
+						return dx, dz, dist
+					end)
+					if not okDelta then
+						dx, dz, dist = 0, 0, 1e9
+					end
 					if dist < bestDist then
 						-- Pass 41 round 13: guard the door distance store inside pcall.
 						pcall(function()
@@ -868,7 +878,10 @@ function TownFolk.start()
 					end)
 					continue
 				end
-				x, z = sx, sz
+				-- Pass 42 round 14: guard the walker loop spot copy inside pcall.
+				pcall(function()
+					x, z = sx, sz
+				end)
 				-- Pass 30 round 19: guard the floorY floorAt call inside pcall.
 				local okFloorY, floorYNow = pcall(floorAt, x, z, 20)
 				floorY = if okFloorY then floorYNow else nil
@@ -936,7 +949,10 @@ function TownFolk.start()
 		end
 		if type(lookX) ~= "number" or type(lookZ) ~= "number" or lookX ~= lookX or lookZ ~= lookZ
 			or math.abs(lookX) == math.huge or math.abs(lookZ) == math.huge then
-			lookX, lookZ = x - 1, z
+			-- Pass 42 round 16: guard the fallback look target copy inside pcall.
+			pcall(function()
+				lookX, lookZ = x - 1, z
+			end)
 		end
 		-- Pass 12 round 5: a look target on the spot itself would face a zero vector.
 		local lookDX, lookDZ = lookX - x, lookZ - z
