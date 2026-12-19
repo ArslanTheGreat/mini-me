@@ -1,3 +1,8 @@
+## Update 2026-12-19 00:38 CST (Saturday) (BUCK) - pickaxe feel pass 88 closed (TEST ONLY)
+
+- **Pass 88 closed (TEST ONLY).** Fix commit `eb216702c`; BETA/map Juice byte-identical; Carry, PickaxeJuice and server untouched. Seam stage from Stage/DamageStage/StageName drives crack, ring, dust, weak spot, shade and sound; two cue slots per face; stage drop, reset, miss, respawn clear old cues; one sound per click.
+- **Checks:** failing first `Ran 20 tests in 0.029s FAILED (failures=17, errors=3)`; after fix `Ran 20 tests in 0.034s OK`; focused pickaxe `Ran 2081 tests in 2.884s OK (skipped=227)`; movement `Ran 65 tests in 0.365s OK (skipped=1)`; count mirror 9429; proof `captures/pickaxe-feel-pass88/`; doc `docs/PICKAXE-FEEL-PASS88.md`.
+
 ## Update 2026-12-19 00:27 CST (Saturday) (BUCK) - pickaxe feel pass 87 closed (TEST ONLY)
 
 - **Pass 87 closed (TEST ONLY).** Fix commit `0b1ac7e8b`; BETA/map Juice byte-identical; Carry, PickaxeJuice and server untouched. One click makes one look: breaking hit gets the strong look once from `Spent` or `MineStr >= Hits`; late break echo and trailing normal event dropped; number follows this click `LastHitPoints`; ore 1; release clears memory.

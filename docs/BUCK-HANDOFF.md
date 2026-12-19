@@ -1,3 +1,11 @@
+## Update 2026-12-19 00:38 CST (Saturday) (BUCK) - pickaxe feel pass 88 closed (TEST ONLY)
+
+- **Pass 88 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS88.md`: fix commit `eb216702c`; byte-identical BETA/map `PickaxeJuiceClient.luau` (219463 B, sha256 `30f7492d10bf0821`). `PickaxeCarry.luau`, `PickaxeJuice.luau` and server untouched.
+- **Seam stage:** server writes `Stage`, `DamageStage`, `StageName` (INTACT/CRACKED/CHIPPED/BROKEN) before Impact. Client now reads them through `seamStageNow`; crack, ring, dust, weak spot, break shade and hit sound scale with the seam stage.
+- **Faults fixed:** seam stage ignored before; one shared weak-spot slot swapped faces (now two cue slots and per-seam `seamSlotIndex`); stage drop/stage 0/miss/`clearLook`/respawn clear old cues and stage memory; one hit sound per click, break knock once, ore once.
+- **Checks:** failing first `Ran 20 tests in 0.029s FAILED (failures=17, errors=3)`; after fix `Ran 20 tests in 0.034s OK`; focused pickaxe `Ran 2081 tests in 2.884s OK (skipped=227)`; movement `Ran 65 tests in 0.365s OK (skipped=1)`; count mirror 9429 before merge, final count after origin merge; ledger, queue and heading checks clean; 20 TEST ONLY ledger rows; proof `captures/pickaxe-feel-pass88/` (20 source SVG mockups + notes).
+- **Owed / flags:** phone and Studio Play check on TahaLaptop and the owner's phone (pass 88 checklist in `docs/PICKAXE-FEEL-PASS88.md`); open owner calls stay; TEST ONLY, 0 Studio Play frames, no save, no publish; `SAVE-LOCK.md`, Boofy read-only files, `MineLifeClient.luau`, protected `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, movement and mine untouched.
+
 ## Update 2026-12-19 00:27 CST (Saturday) (BUCK) - pickaxe feel pass 87 closed (TEST ONLY)
 
 - **Pass 87 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS87.md`: fix commit `0b1ac7e8b`; byte-identical BETA/map `PickaxeJuiceClient.luau` (209818 B, sha256 `e23dc37a2af357bf`). `PickaxeCarry.luau`, `PickaxeJuice.luau` and server untouched.

@@ -1,3 +1,9 @@
+## Update 2026-12-19 00:38 CST (Saturday) (BUCK) - pickaxe feel pass 88 closed (TEST ONLY)
+
+- **Pass 88 closed:** fix commit `eb216702c`; seam stage cues, clearing, per-face slots and one sound per click in `PickaxeJuiceClient.luau` only. `PickaxeCarry.luau`, `PickaxeJuice.luau`, server untouched; pass 87 and earlier values kept.
+- **Checks:** 20 new tests OK (`Ran 20 tests in 0.034s OK`, failed first 17 failures and 3 errors); focused pickaxe `Ran 2081 tests in 2.884s OK (skipped=227)`; movement `Ran 65 tests in 0.365s OK (skipped=1)`; count mirror 9429; proof `captures/pickaxe-feel-pass88/`; doc `docs/PICKAXE-FEEL-PASS88.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
+- **Owed:** phone and Studio Play check on TahaLaptop and owner's phone; open owner calls stay. Earlier sections below stay as written.
+
 ## Update 2026-12-19 00:27 CST (Saturday) (BUCK) - pickaxe feel pass 87 closed (TEST ONLY)
 
 - **Pass 87 closed:** fix commit `0b1ac7e8b`; event order and one-look-per-click fix in `PickaxeJuiceClient.luau` only. `PickaxeCarry.luau`, `PickaxeJuice.luau`, server untouched; pass 86 and earlier values kept.

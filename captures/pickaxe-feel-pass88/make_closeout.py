@@ -2,7 +2,7 @@ from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import shutil
-FIX = "FIXCOMMIT"
+FIX = "eb216702c"
 now = datetime.now(ZoneInfo("America/Chicago"))
 STAMP = now.strftime("%Y-%m-%d %H:%M CST (%A)")
 COUNT = 9429
