@@ -1,0 +1,3 @@
+BEFORE FIX: FAIL: test_round18_fault (combined baseline 20 tests, 20 failures)
+AFTER FIX: OK (focused pass 47 Ran 20 tests OK)
+REGRESSION: all NPC Ran 952 tests in 0.978s OK (skipped=172)

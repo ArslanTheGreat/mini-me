@@ -1,3 +1,8 @@
+## Update 2026-12-18 23:02 CST (Friday) (BUCK) - NPC audit pass 47 closed on the repo side: 20 fresh TEST ONLY facing, motion, prompt and display copy rounds, focused 20 OK, all NPC 952 OK (skipped=172), 0 Play frames
+
+- **Pass 47 closed (TEST ONLY).** `docs/NPC-AUDIT-PASS47.md`; started on `0fd814a65`; fix/tests commit `687bf0041`; origin/main `ab6301762` merged keeping both sides in `eacfe9a85`; 20 fresh play-facing rounds (NpcTalk 6, People 10, TownFolk 2, DeepWell 2); final count mirror 9029; 0 Studio Play frames, no save, no publish.
+- **Newest NPC pass:** pass 47 closed on the repo side (`docs/NPC-AUDIT-PASS47.md`, fix/tests commit `687bf0041`, merge `eacfe9a85` with origin pickaxe passes 79-80, map pass 45 and card pass 46 kept): focused 20 OK; all NPC 952 OK (skipped=172); BETA/map byte-identical; pass 46 and pass 27-45 guards kept; outfits untouched. TahaLaptop Studio Play check owed; no NPC pass 48 started.
+
 ## Update 2026-12-18 22:59 CST (Friday) (BUCK) - pickaxe feel pass 80 closed (TEST ONLY)
 
 - **Pass 80 closed:** fix commit `b66be46fc`; every tier in feel and juice: Carry `TIER_KEYS` and `tierKeyFor` exact match all eight ladder ids with no default or lowercase, `step` reports `HG_PickCarryTier` from the tool key or nil and `clearAttributes` clears it; Juice `tierKeyOf` and `tierKeyInHand` exact match, `pickNow` maps only an exact key, `profileNow` uses the tier's own profile row with a glow check and safe fallback, `swingSlash` stays silent with no arc on a bare hand or unknown tier, `bindTool` prints the exact tier key or unknown, `releaseTool` clears it, ready prints list all eight ids. `PickaxeJuice.luau` untouched; pass 79 and earlier values kept.
