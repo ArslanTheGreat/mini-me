@@ -1,0 +1,7 @@
+{
+  "round": 19,
+  "test": "scripts/test/test_card_pass49_round19.py",
+  "title": "Pass 49 round 19: 3-digit level and 100% bond fit the detail bond line at 320 px.",
+  "fail_first_base": "cd4138b71",
+  "result": "fixed; test passes"
+}

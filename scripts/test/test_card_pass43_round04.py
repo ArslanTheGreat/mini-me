@@ -16,7 +16,7 @@ class T(unittest.TestCase):
         self.assertIn("return math.max(0, slack)", src)
         _dx, _dy, _dw, dh = rect(src, "DATA")
         x, y, w, h = hero_stats(src)
-        self.assertEqual((x, y, w, h), (10.0, 69.0, 108.0, 13.0))
+        self.assertEqual((x, y, w, h), (10.0, 67.0, 108.0, 15.0))
         slack = dh - (y + h)
         self.assertGreaterEqual(slack, 2.0)
         self.assertLessEqual(x + w, 128.0)

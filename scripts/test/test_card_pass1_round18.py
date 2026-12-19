@@ -31,7 +31,7 @@ class CardPass1Round18(unittest.TestCase):
         self.assertIn('local displayName = type(g.name) == "string" and g.name or tostring(g.name or "")', body)
         self.assertIn('local zoneName = type(g.zoneName) == "string" and g.zoneName or ""', body)
         self.assertIn("getNameSize(displayName), Enum.Font.BuilderSansBold, PAPER, displayName)", body)
-        self.assertIn('Color3.fromRGB(140, 130, 120), zoneName, true)', body)
+        self.assertIn('PAPER, zoneName, true)', body)
 
     def test_bond_guard_still_clamps_and_rounds(self) -> None:
         body = src()

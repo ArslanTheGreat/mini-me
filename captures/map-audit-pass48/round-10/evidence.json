@@ -1,0 +1,15 @@
+{
+  "pass": 48,
+  "round": 10,
+  "map_file": "projects/hidden-gems-beta/src/server/CuttingHouse.luau",
+  "map_copy": "projects/hidden-gems/Server/CuttingHouse.luau",
+  "function": "build()",
+  "fault": "The Cutting bench prompt ignored line of sight, so it showed through the board and from behind the bench.",
+  "fix": "Set RequiresLineOfSight true and name the prompt CutPrompt.",
+  "test": "scripts/test/test_map_pass48_round10.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "6676e5a9d",
+  "studio_play_frames": 0,
+  "test_only": true
+}

@@ -1,0 +1,16 @@
+{
+  "pass": 47,
+  "round": 1,
+  "map_file": "projects/hidden-gems-beta/src/server/RusticFinish.luau",
+  "map_copy": "projects/hidden-gems/Server/RusticFinish.luau",
+  "function": "climb()",
+  "fault": "RusticFinish deck roofs sat 4.8 to 5.0 studs above the three main decks, at or below the player head, and the collidable roof slab bumped a walking player.",
+  "fix": "Set the Deck roof slab CanCollide false, keeping the same roof look and posts.",
+  "guard": "Deck roof non-collide",
+  "test": "scripts/test/test_map_pass47_round01.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "1a75f7633",
+  "studio_play_frames": 0,
+  "test_only": true
+}

@@ -100,11 +100,11 @@ class CardFaceRedesign(unittest.TestCase):
         self.assertIn("UDim2.fromOffset(CardArt.DATA.w, CardArt.DATA.h), FOOTER_INK)", draw)
         self.assertIn('local dataTop = frame(cover, "Data accent", UDim2.fromOffset(CardArt.DATA.x, CardArt.DATA.y),', draw)
         self.assertIn('local heroName = line(data, "Hero name", 10, 3, 84, 32, getHeroNameSize(displayName), Enum.Font.BuilderSansBold, PAPER, displayName)', draw)
-        self.assertIn('local heroRarity = line(data, "Hero rarity", 10, 36, 62, 13, CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)', draw)
+        self.assertIn('local heroRarity = line(data, "Hero rarity", 10, 35, 84, 15, CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)', draw)
         self.assertIn('local heroRank = line(data, "Hero rank", 98, 4, 20, 20, CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)', draw)
         self.assertIn('local heroToken = frame(data, "Hero token", UDim2.fromOffset(105, 26), UDim2.fromOffset(10, 10), rank.colour)', draw)
-        self.assertIn('local heroAbility = line(data, "Hero ability", 10, 54, 108, 13, CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, PAPER, attackName)', draw)
-        self.assertIn('local heroStats = line(data, "Hero stats", 10, 69, 108, 13, CardArt.LINE_SIZE, Enum.Font.BuilderSansExtraBold, LINE_INK, statText(level, bondPercent))', draw)
+        self.assertIn('local heroAbility = line(data, "Hero ability", 10, 52, 108, 15, CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, PAPER, attackName)', draw)
+        self.assertIn('local heroStats = line(data, "Hero stats", 10, 67, 108, 15, CardArt.LINE_SIZE, Enum.Font.BuilderSansExtraBold, LINE_INK, statText(level, bondPercent))', draw)
         for old in ('line(root, "Name"', 'line(root, "Rarity"', 'line(root, "Ability"', 'line(root, "Stats"'):
             self.assertIn(old, draw, "existing data element must stay in the source: %s" % old)
 

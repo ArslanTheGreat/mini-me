@@ -42,8 +42,8 @@ emit(2, "Carry phoneNow reads touch and viewport with safe checks", '''    def t
         self.assertIn('if camera and not camera:IsA("Camera") then', h)
         self.assertIn("return camera.ViewportSize", h)
         self.assertIn('if ok and typeof(size) == "Vector2" then', h)
-        self.assertIn("local small = width > 0 and height > 0 and (math.min(width, height) <= minView or math.max(width, height) <= maxView)", h)
-        self.assertIn("return (touch and (small or width <= 0 or height <= 0)) or small", h)
+        self.assertIn("local shortSide = width > 0 and height > 0 and math.min(width, height) <= minView", h)
+        self.assertIn("return touch and (small or width <= 0 or height <= 0)", h)
         self.assertLess(c.index("local function phoneNow(): boolean"), c.index("function PickaxeCarry.step(dt)"))
         self.assertLess(c.index("local function phoneNow(): boolean"), c.index("local function carryShoulderC0"))
         self.assertNotIn("SetAttribute", h)
@@ -60,12 +60,12 @@ emit(3, "Carry phoneNow simulates phone, desktop, small desktop, tablet and miss
                 width = height = 0
             if width != width or height != height or width < 0 or height < 0:
                 width = height = 0
-            small = width > 0 and height > 0 and (min(width, height) <= min_v or max(width, height) <= max_v)
-            return (touch and (small or width <= 0 or height <= 0)) or small
+            small = (width > 0 and height > 0 and min(width, height) <= min_v) or (width > 0 and height > 0 and width <= max_v and height <= max_v)
+            return touch and (small or width <= 0 or height <= 0)
         self.assertTrue(phone(True, 800, 360))
         self.assertTrue(phone(True, 640, 360))
         self.assertFalse(phone(False, 1920, 1080))
-        self.assertTrue(phone(False, 400, 300))
+        self.assertFalse(phone(False, 400, 300))
         self.assertTrue(phone(True, 900, 600))
         self.assertFalse(phone(True, 1366, 1024))
         self.assertTrue(phone(True, 0, 0, camera=False))
@@ -139,8 +139,8 @@ emit(9, "Juice adds UserInputService and the phoneNow helper", '''    def test_r
         self.assertIn("return UserInputService.TouchEnabled", h)
         self.assertIn("return camera.ViewportSize", h)
         self.assertIn("if width ~= width or height ~= height or width < 0 or height < 0 or math.abs(width) == math.huge or math.abs(height) == math.huge then", h)
-        self.assertIn("local small = width > 0 and height > 0 and (math.min(width, height) <= 480 or math.max(width, height) <= 900)", h)
-        self.assertIn("return (touch and (small or width <= 0 or height <= 0)) or small", h)
+        self.assertIn("local shortSide = width > 0 and height > 0 and math.min(width, height) <= 480", h)
+        self.assertIn("return touch and (small or width <= 0 or height <= 0)", h)
         self.assertLess(c.index("local function phoneNow(): boolean"), c.index("local gui = Instance.new"))
         self.assertLess(c.index("local function phoneNow(): boolean"), c.index("local function slash"))
         self.assertNotIn("SetAttribute", h)
@@ -154,12 +154,12 @@ emit(10, "Juice phoneNow simulates phone, desktop, missing and bad viewport", ''
                 width = height = 0
             if width != width or height != height or width < 0 or height < 0:
                 width = height = 0
-            small = width > 0 and height > 0 and (min(width, height) <= 480 or max(width, height) <= 900)
-            return (touch and (small or width <= 0 or height <= 0)) or small
+            small = (width > 0 and height > 0 and min(width, height) <= 480) or (width > 0 and height > 0 and width <= 900 and height <= 900)
+            return touch and (small or width <= 0 or height <= 0)
         self.assertTrue(phone(True, 800, 360))
         self.assertTrue(phone(True, 390, 844))
         self.assertFalse(phone(False, 1920, 1080))
-        self.assertTrue(phone(False, 500, 400))
+        self.assertFalse(phone(False, 500, 400))
         self.assertFalse(phone(True, 1280, 800))
         self.assertTrue(phone(True, 0, 0, camera=False))
         self.assertTrue(phone(True, float("nan"), float("inf")))

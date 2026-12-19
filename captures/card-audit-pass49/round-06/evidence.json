@@ -1,0 +1,7 @@
+{
+  "round": 6,
+  "test": "scripts/test/test_card_pass49_round06.py",
+  "title": "Pass 49 round 06: the rank letter keeps full size inside its 20 x 20 badge, with no 10 px fallback.",
+  "fail_first_base": "cd4138b71",
+  "result": "fixed; test passes"
+}

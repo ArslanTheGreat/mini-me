@@ -3,7 +3,15 @@
 This pointer lists where the pickaxe feel proof frames and notes live. No `PLAY FRAME` proof exists
 for this lane: all frames are source SVG mockups, 0 live Studio Play frames here. No save, no publish.
 
-- **Pass 82 (current, 2026-12-19):** `captures/pickaxe-feel-pass82/` - 24 frames under `frames/`
+- **Pass 84 (current, 2026-12-19):** `captures/pickaxe-feel-pass84/` - 24 frames under `frames/`
+  with `frame.svg` and `note.md` each (20 rounds plus hit-number, spread, cleanup, feedback),
+  `NOTES.md`, `LOOK-CHECK.md`, `logs/`. Pass doc:
+  `docs/PICKAXE-FEEL-PASS84.md`.
+- **Pass 83 (2026-12-19):** `captures/pickaxe-feel-pass83/` - 24 frames under `frames/`
+  with `frame.svg` and `note.md` each (20 rounds plus phone-sizes, layout-values, touch-memory, rotation),
+  `NOTES.md`, `LOOK-CHECK.md`, `logs/`. Pass doc:
+  `docs/PICKAXE-FEEL-PASS83.md`.
+- **Pass 82 (2026-12-19):** `captures/pickaxe-feel-pass82/` - 24 frames under `frames/`
   with `frame.svg` and `note.md` each (20 rounds plus phone-layout, touch-drag, first-tap, outside-path),
   `NOTES.md`, `LOOK-CHECK.md`, `logs/`. Pass doc:
   `docs/PICKAXE-FEEL-PASS82.md`.
@@ -44,7 +52,7 @@ for this lane: all frames are source SVG mockups, 0 live Studio Play frames here
   angles, slash 3 angles, stronger impact, body/camera carry bounds, `r01`..`r12`).
 - **Earlier passes (72, 70, ...):** `captures/pickaxe-feel-pass72/`, `captures/pickaxe-feel-pass70/`
   and earlier per-pass folders in the same pattern.
-- Live Play look for pass 73, pass 74, pass 75, pass 76, pass 77, pass 78, pass 79, pass 80, pass 81 and pass 82 is owed on TahaLaptop and the owner's phone; guardian push into BETA Studio Edit
+- Live Play look for pass 73, pass 74, pass 75, pass 76, pass 77, pass 78, pass 79, pass 80, pass 81, pass 82, pass 83 and pass 84 is owed on TahaLaptop and the owner's phone; guardian push into BETA Studio Edit
   is owed (byte-verify, no save, no publish).
 
 ---

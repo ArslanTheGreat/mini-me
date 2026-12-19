@@ -1,0 +1,12 @@
+FAIL FIRST on cd4138b71: Pass 49 round 17: an accented single long word is cut on a UTF-8 boundary and still fits.
+
+FAIL: test_utf8_long_word_keeps_boundary (scripts.test.test_card_pass49_round17.T.test_utf8_long_word_keeps_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass49-base/scripts/test/test_card_pass49_round17.py", line 13, in test_utf8_long_word_keeps_boundary
+    self.assertGreaterEqual(line_size(src), 14)
+AssertionError: 12 not greater than or equal to 14
+
+FOCUSED pass 49: Ran 20 tests in 0.008s
+OK
+CARD SUITE: Ran 1118 tests OK (skipped=34)

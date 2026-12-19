@@ -31,9 +31,9 @@ class T(unittest.TestCase):
                 self.assertFalse(overlap(rows[names[i]], rows[names[j]]),
                                  "%s overlaps %s" % (names[i], names[j]))
         self.assertIn('local heroName = line(data, "Hero name", 10, 3, 84, 32,', draw)
-        self.assertIn('local heroRarity = line(data, "Hero rarity", 10, 36, 62, 13,', draw)
-        self.assertIn('local heroAbility = line(data, "Hero ability", 10, 54, 108, 13,', draw)
-        self.assertIn('local heroStats = line(data, "Hero stats", 10, 69, 108, 13,', draw)
+        self.assertIn('local heroRarity = line(data, "Hero rarity", 10, 35, 84, 15,', draw)
+        self.assertIn('local heroAbility = line(data, "Hero ability", 10, 52, 108, 15,', draw)
+        self.assertIn('local heroStats = line(data, "Hero stats", 10, 67, 108, 15,', draw)
 
 
 if __name__ == "__main__":

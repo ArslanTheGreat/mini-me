@@ -1,0 +1,12 @@
+FAIL FIRST on cd4138b71: Pass 49 round 07: every rank letter contrasts on the dark badge and stays readable at 320 px.
+
+FAIL: test_rank_badge_contrast_and_phone_size (scripts.test.test_card_pass49_round07.T.test_rank_badge_contrast_and_phone_size)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass49-base/scripts/test/test_card_pass49_round07.py", line 16, in test_rank_badge_contrast_and_phone_size
+    self.assertGreaterEqual(size, 14)
+AssertionError: 12 not greater than or equal to 14
+
+FOCUSED pass 49: Ran 20 tests in 0.008s
+OK
+CARD SUITE: Ran 1118 tests OK (skipped=34)

@@ -1,0 +1,15 @@
+{
+  "pass": 48,
+  "round": 13,
+  "map_file": "projects/hidden-gems-beta/src/server/CuttingHouse.luau",
+  "map_copy": "projects/hidden-gems/Server/CuttingHouse.luau",
+  "function": "cut()",
+  "fault": "Two overlapping cut flows could start for one player while the first was saving.",
+  "fix": "Add a per-player cutting busy guard and clear it from one done helper on every return path.",
+  "test": "scripts/test/test_map_pass48_round13.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "6676e5a9d",
+  "studio_play_frames": 0,
+  "test_only": true
+}

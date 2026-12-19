@@ -1,0 +1,16 @@
+{
+  "pass": 47,
+  "round": 2,
+  "map_file": "projects/hidden-gems-beta/src/server/GreatTreeRoute.luau",
+  "map_copy": "projects/hidden-gems/Server/GreatTreeRoute.luau",
+  "function": "start()",
+  "fault": "The Hollow trunk lintel left 6.0 studs over the hollow floor, under the 7.3 walk-route head clearance.",
+  "fix": "Keep the same trunk lintel look and set its collision off so a walking or jumping player never bumps it.",
+  "guard": "Hollow lintel non-collide",
+  "test": "scripts/test/test_map_pass47_round02.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "1a75f7633",
+  "studio_play_frames": 0,
+  "test_only": true
+}

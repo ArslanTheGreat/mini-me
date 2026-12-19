@@ -9,7 +9,7 @@ from card_pass17_pin import check_pin
 class T(unittest.TestCase):
     def test_bond_line_plate(self) -> None:
         check_pin(self, '"Bond line plate"',
-            '\tlocal bondLinePlate = frame(page, "Bond line plate", UDim2.fromScale(0.09, 0.887), UDim2.fromScale(0.82, 0.047), INK)\n'
+            '\tlocal bondLinePlate = frame(page, "Bond line plate", UDim2.fromScale(0.09, 0.882), UDim2.fromScale(0.82, 0.052), INK)\n'
             '\tbondLinePlate.BackgroundTransparency = 0.4\n'
             '\tbondLinePlate.ZIndex = 4',
             'bondLine.TextSize = CardArt.LINE_SIZE', '-- Pass 108: heritage is a plain label')

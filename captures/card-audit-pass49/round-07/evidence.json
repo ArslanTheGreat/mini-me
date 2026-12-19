@@ -1,0 +1,7 @@
+{
+  "round": 7,
+  "test": "scripts/test/test_card_pass49_round07.py",
+  "title": "Pass 49 round 07: every rank letter contrasts on the dark badge and stays readable at 320 px.",
+  "fail_first_base": "cd4138b71",
+  "result": "fixed; test passes"
+}

@@ -1,0 +1,7 @@
+{
+  "round": 2,
+  "test": "scripts/test/test_card_pass49_round02.py",
+  "title": "Pass 49 round 02: every face and detail label renders readable on a 320-430 px phone.",
+  "fail_first_base": "cd4138b71",
+  "result": "fixed; test passes"
+}

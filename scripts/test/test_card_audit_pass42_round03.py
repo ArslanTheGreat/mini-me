@@ -29,7 +29,7 @@ class T(unittest.TestCase):
         self.assertTrue(inside(token, outer))
         self.assertFalse(overlap(rank, token))
         self.assertLess(rank[3], token[1], "rank sits above the token")
-        self.assertIn("if #rank.rank > 1 then\n\t\theroRank.TextSize = 10\n\tend", draw)
+        self.assertNotIn("heroRank.TextSize = 10", draw)
 
 
 if __name__ == "__main__":

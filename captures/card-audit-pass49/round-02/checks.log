@@ -1,0 +1,12 @@
+FAIL FIRST on cd4138b71: Pass 49 round 02: every face and detail label renders readable on a 320-430 px phone.
+
+FAIL: test_rendered_phone_sizes (scripts.test.test_card_pass49_round02.T.test_rendered_phone_sizes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass49-base/scripts/test/test_card_pass49_round02.py", line 14, in test_rendered_phone_sizes
+    self.assertGreaterEqual(size, 13)
+AssertionError: 12 not greater than or equal to 13
+
+FOCUSED pass 49: Ran 20 tests in 0.008s
+OK
+CARD SUITE: Ran 1118 tests OK (skipped=34)

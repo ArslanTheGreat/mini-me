@@ -1,0 +1,15 @@
+{
+  "pass": 48,
+  "round": 4,
+  "map_file": "projects/hidden-gems-beta/src/server/Claim.luau",
+  "map_copy": "projects/hidden-gems/Server/Claim.luau",
+  "function": "restorePlots()",
+  "fault": "A restored owned plot kept the Claim plot prompt and the UNCLAIMED sign while the owner was offline.",
+  "fix": "Disable claimPrompt and collectPrompt on restore and set the owner sign line.",
+  "test": "scripts/test/test_map_pass48_round04.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "6676e5a9d",
+  "studio_play_frames": 0,
+  "test_only": true
+}

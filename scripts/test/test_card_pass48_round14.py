@@ -11,7 +11,7 @@ class T(unittest.TestCase):
         src = read(ART)
         mirror(self, ART, MAP_ART)
         helper = src[src.index("local function pageNameText(value)"):src.index("CardArt.pageNameText = pageNameText")]
-        self.assertIn("cutFaceChars(clean, 26)", helper)
+        self.assertIn("CardArt.fitFaceText(clean, 26, 219, 16, Enum.Font.BuilderSansBold)", helper)
         self.assertNotIn("string.sub(clean", helper)
         self.assertNotIn("#clean > 26", helper)
         for row in roster_rows():

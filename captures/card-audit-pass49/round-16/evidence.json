@@ -1,0 +1,7 @@
+{
+  "round": 16,
+  "test": "scripts/test/test_card_pass49_round16.py",
+  "title": "Pass 49 round 16: a single long detail name fits the 320 px heading width with '...'.",
+  "fail_first_base": "cd4138b71",
+  "result": "fixed; test passes"
+}

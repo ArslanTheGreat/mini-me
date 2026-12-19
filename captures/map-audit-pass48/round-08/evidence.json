@@ -1,0 +1,15 @@
+{
+  "pass": 48,
+  "round": 8,
+  "map_file": "projects/hidden-gems-beta/src/server/Claim.luau",
+  "map_copy": "projects/hidden-gems/Server/Claim.luau",
+  "function": "buildPlot()",
+  "fault": "The Claim prompt radius of 14 reached the neighbouring collect pad and beyond.",
+  "fix": "Set claimPrompt MaxActivationDistance to 6 for the 8 x 5 pad.",
+  "test": "scripts/test/test_map_pass48_round08.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "6676e5a9d",
+  "studio_play_frames": 0,
+  "test_only": true
+}

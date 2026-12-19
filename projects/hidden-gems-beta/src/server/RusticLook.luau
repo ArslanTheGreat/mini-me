@@ -644,6 +644,17 @@ local function deck(cf, size, parent, gaps)
 		if rail then
 			rail.CanCollide = true
 		end
+		-- Pass 47: the X-edge rail is only 1.5 studs above the deck top, so a player could jump it
+		-- and drop. A clear full-height wall inside the X edge keeps the same look.
+		local sideGuard = part("Deck edge guard", CFrame.new(cf.X + sx * (size.X / 2 - 0.15), cf.Y + size.Y / 2 + 5, cf.Z),
+			Vector3.new(0.3, 10, size.Z - 0.3), P.timberDark, M.WoodPlanks, heights)
+		if sideGuard then
+			sideGuard.Transparency = 1
+			sideGuard.CastShadow = false
+			sideGuard.CanCollide = true
+			sideGuard.CanQuery = false
+			sideGuard.CanTouch = false
+		end
 	end
 	-- Pass 46: the Z edges had no guard at all. A closed edge gets a clear guard wall inside the deck
 	-- edge; an edge with a stair or bridge gets a centred gap and guards on the two sides of it.
@@ -653,8 +664,10 @@ local function deck(cf, size, parent, gaps)
 			gap = if type(gap) == "number" and gap == gap and gap > 0 then gap else 0
 			local edgeZ = cf.Z + sz * (size.Z / 2 - 0.15)
 			local usable = (size.X - gap) / 2
+			-- Pass 47: pass 46 guards were only 3.6 tall and could be jumped; they now run 10 studs
+			-- up from the deck top, still invisible and with the same gaps at stairs and bridges.
 			if gap <= 0.05 then
-				local guard = part("Deck edge guard", CFrame.new(cf.X, deckTop + 1.5, edgeZ), Vector3.new(size.X - 0.3, 3.6, 0.3), P.timberDark, M.WoodPlanks, heights)
+				local guard = part("Deck edge guard", CFrame.new(cf.X, deckTop + 5, edgeZ), Vector3.new(size.X - 0.3, 10, 0.3), P.timberDark, M.WoodPlanks, heights)
 				if guard then
 					guard.Transparency = 1
 					guard.CastShadow = false
@@ -664,7 +677,7 @@ local function deck(cf, size, parent, gaps)
 				end
 			elseif usable > 0.2 then
 				for _, sx in ipairs({ -1, 1 }) do
-					local guard = part("Deck edge guard", CFrame.new(cf.X + sx * (gap / 2 + usable / 2), deckTop + 1.5, edgeZ), Vector3.new(usable - 0.1, 3.6, 0.3), P.timberDark, M.WoodPlanks, heights)
+					local guard = part("Deck edge guard", CFrame.new(cf.X + sx * (gap / 2 + usable / 2), deckTop + 5, edgeZ), Vector3.new(usable - 0.1, 10, 0.3), P.timberDark, M.WoodPlanks, heights)
 					if guard then
 						guard.Transparency = 1
 						guard.CastShadow = false
@@ -699,13 +712,16 @@ local function stair(fromCf, steps, rise, run, parent)
 		end
 		-- Pass 46: the step rail stood on one side only. The far side gets a clear guard so a body
 		-- cannot step off the open side of either flight; it is transparent and casts no shadow.
-		local guard = part("Stair guard", cf * CFrame.new(-3.2, 1.8, 0), Vector3.new(0.3, 3.6, math.abs(run) + 0.6), P.timberDark, M.WoodPlanks, parent)
-		if guard then
-			guard.Transparency = 1
-			guard.CastShadow = false
-			guard.CanCollide = true
-			guard.CanQuery = false
-			guard.CanTouch = false
+		-- Pass 47: both 3.6 guards were low enough to jump over, so both sides now run 8 studs up.
+		for _, side in ipairs({ -3.2, 3.2 }) do
+			local guard = part("Stair guard", cf * CFrame.new(side, 4, 0), Vector3.new(0.3, 8, math.abs(run) + 0.6), P.timberDark, M.WoodPlanks, parent)
+			if guard then
+				guard.Transparency = 1
+				guard.CastShadow = false
+				guard.CanCollide = true
+				guard.CanQuery = false
+				guard.CanTouch = false
+			end
 		end
 		if i % 3 == 0 then
 			local sp = part("Step post", cf * CFrame.new(3.2, 1.8, 0), Vector3.new(0.4, 3.6, 0.4), P.timberDark, M.WoodPlanks, parent)
