@@ -18,7 +18,7 @@ feed/report, docs and mirrored counts, local link checks and listener health are
 change â€” not a separate chore you have to ask for. The system asks only for an irreversible
 action, a missing credential, or a real ambiguity.
 
-# 10049 tests, stdlib only
+# 10089 tests, stdlib only
 Check the current truth with `python3 scripts/maintain.py --check`; add `--listener` when the
 supervised Discord listener should be checked too. After the test count changes, run
 `python3 scripts/maintain.py --write`. After a game-source change, update the feed prose and run

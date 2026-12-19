@@ -120,6 +120,9 @@ PickaxeCarry.FEEL_PASS_96 = 96
 -- Pickaxe feel pass 97: fresh equip starts clean (one swing reset), same-tool double equip keeps suspended state and never starts a swing.
 local FEEL_PASS_97 = 97
 PickaxeCarry.FEEL_PASS_97 = 97
+-- Pickaxe feel pass 98: a tier swap while the pickaxe is held resets swing look once and reports the new tier at once.
+local FEEL_PASS_98 = 98
+PickaxeCarry.FEEL_PASS_98 = 98
 -- Pickaxe feel pass 93: seat, hoverboard weld, platform stand, climb and swim suspend the carry and restore clean.
 PickaxeCarry.FEEL_PASS_93 = 93
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
@@ -3236,6 +3239,26 @@ local function tierKeyFor(tool)
 	return nil
 end
 
+local function noteTierChange(st, character, tool, tierNow)
+	-- Pickaxe feel pass 98: a tier swap while the pickaxe stays in hand clears old swing look and timing once and reports the new tier at once.
+	if st.tierKey == tierNow then
+		return false
+	end
+	st.tierKey = tierNow
+	character:SetAttribute("HG_PickCarryTier", tierNow)
+	character:SetAttribute("HG_PickSwingReset", os.clock())
+	st.wasSwinging = false
+	st.shoulderWake = 0
+	st.returnHold = 0
+	st.drop = 0
+	st.swingLean = 0
+	st.swingLift = 0
+	st.lastWalkTarget = nil
+	st.lastRunTarget = nil
+	st.lastBack = nil
+	return true
+end
+
 function PickaxeCarry.step(dt)
 	local st = state
 	if not st then
@@ -3267,6 +3290,8 @@ function PickaxeCarry.step(dt)
 		state = nil
 		return
 	end
+	-- Pickaxe feel pass 98: a tier swap on the same held pickaxe resets carry swing look and timing once before this frame's pose.
+	noteTierChange(st, character, tool, tierKeyFor(tool))
 	-- Pickaxe feel pass 82: read the phone layout once per step so the carry rest can sit closer on a small touch screen.
 	-- Pickaxe feel pass 83: keep the phone layout latched through an active swing so carry and juice cannot disagree mid-swing.
 	local phaseNow = character:GetAttribute(PickaxeCarry.COMBO_PHASE_ATTR)
@@ -3744,9 +3769,12 @@ function PickaxeCarry.attach(tool, character)
 				state.suspended = true
 				setSuspendedAttrs(character, tool)
 			end
+			-- Pickaxe feel pass 98: a tier change reported through the same held tool resets swing look once and updates the tier key.
+			noteTierChange(state, character, tool, tierKeyFor(tool))
 			ensureBound()
 		return state
 		end
+
 		-- Pickaxe feel pass 79: a tier swap drops the old tool's stray right grip before detach so the back tool keeps no weld.
 		dropStrayRightGrip(state.arm, state.handle, state.tool)
 		PickaxeCarry.detach(state.tool, state.character)
@@ -3769,6 +3797,7 @@ function PickaxeCarry.attach(tool, character)
 	local st = {
 		character = character,
 		tool = tool,
+		tierKey = tierKeyFor(tool),
 		handle = handle,
 		joint = joint,
 		restC0 = rest,
@@ -4022,6 +4051,7 @@ print("[Carry] feel pass 94 ready: HG_Riding true and HG_Ride non-empty id on pl
 print("[Carry] feel pass 95 ready: card and talk prompt open suspend carry, suspended swing reset writes once, tool swap or unequip mid-swing makes one reset, clicks while suspended stay off, rapid pattern stages keep carry stage clean and bare hand stays off")
 print("[Carry] feel pass 96 ready: respawn, rejoin and zone teleport clear swing carry motion and reset next click; tier swap while riding or prompt open keeps suspended attrs and new tier key; carry restores clean on dismount or prompt close; bare hand and suspended clicks stay off")
 print("[Carry] feel pass 97 ready: auto equip on join and respawn, phone tool button tap while riding or prompt open, backpack pickup after drop, death drop respawn and fast double equip all settle carry in the same shoulder place and never start a swing by themselves")
+print("[Carry] feel pass 98 ready: tier swap while held, swing on the swap frame and two quick swings across a swap clear old carry swing look once, report the new tier key at once and keep no old arc or lean")
 
 return PickaxeCarry
 

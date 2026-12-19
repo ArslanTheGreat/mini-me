@@ -27,7 +27,7 @@ ASSET_DIR = Path(__file__).resolve().parents[2] / "projects" / "hidden-gems-beta
 
 def filter_metrics(count: int, screen_w: int) -> dict[str, int]:
     w = max(58, screen_w - 24)
-    cols = max(1, min(count, (w + 6) // (58 + 6)))
+    cols = max(1, min(count, (w + 6) // (69 + 6)))
     cell_w = (w - 6 * (cols - 1)) // cols
     rows = (count + cols - 1) // cols
     bar_h = rows * 44 + (rows - 1) * 6

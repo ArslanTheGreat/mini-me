@@ -10,9 +10,9 @@ Checks:
 - Real Luau proof for BETA GaleWind: `gale-headless-proof.log` -> `GALE BETA HEADLESS PROOF OK` (`.tools/luau` runs BETA GaleWind and calls `Gale.play` with valid, zero and infinite seconds).
 - Refreshed pin: `pins-refreshed.log` -> `Ran 2 tests in 0.120s OK`.
 - Own-lane pins: `own-lane.log` -> `Ran 180 tests in 0.027s OK`.
-- Map suite: `map-suite.log` -> `Ran 1881 tests in 1.029s OK (skipped=825)`, 0 failures, 0 errors.
+- Map suite: `map-suite.log` -> `Ran 1881 tests in 0.920s OK (skipped=825)`, 0 failures, 0 errors.
 - Related files: `related.log` -> `Ran 63 tests in 0.622s OK (skipped=14)`.
 - Luau parse check on edited files: `luau-parse.log` has 0 SyntaxError lines (unknown Roblox globals only). Existing outside-lane parse errors in `FootIK.luau`, `Locomotion.luau` and `PlayerMoves.luau` are reported only, not edited.
-- Count mirror: 10049 (origin 10029 + 20 pass 57 tests).
+- Count mirror: 10089 after origin `362f7a349` merge keeping both sides (origin 10069 + 20 pass 57 tests; card audit pass 61, Pickaxe Feel pass 98 and NPC pass 56 landed from origin).
 - Proof rounds `round-01` to `round-20` each hold `report.md`, `evidence.json` and `checks.log`. 20 `map pass 57` TEST ONLY ledger rows. Doc `docs/MAP-AUDIT-PASS57.md`.
 - Real Studio Play proof on TahaLaptop is owed: 0 Studio Play frames in this cloud chat.

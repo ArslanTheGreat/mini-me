@@ -1,6 +1,6 @@
 # Map audit pass 57 (TEST ONLY)
 
-Pass 57 is a 20-round non-mine map sound audit started on main `d9f534ebd` after a fresh origin fetch (origin `d9f534ebd`, no merge needed before start). It was claimed with a Central-time `FROM: BUCK` heading before source edits. Fix/tests commit `78ae80b5c`. Final count mirror 10049 (origin 10029 + 20).
+Pass 57 is a 20-round non-mine map sound audit started on main `d9f534ebd` after a fresh origin fetch (origin `d9f534ebd`, no merge needed before start). It was claimed with a Central-time `FROM: BUCK` heading before source edits. Fix/tests commit `78ae80b5c`. Final count mirror 10089 after origin/main `362f7a349` was merged keeping both sides (origin 10069 + 20 pass 57 tests); origin brought card audit pass 61, Pickaxe Feel pass 98 and NPC pass 56 landings.
 
 Scope is non-mine map sound lanes: BETA/map `GaleWind.luau`, BETA/map `TravelDoors.luau`, map-only `projects/hidden-gems/src/client/ZoneSoundscape.luau` and BETA/map `DayCycle.luau`. Mine, mine mouth, seams, seam colours and payout were not touched. Boofy's 13 read-only HUD files, protected `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau` and movement were not touched. All rounds are TEST ONLY with **0 Studio Play frames**; real Studio Play proof on TahaLaptop stays owed. No Studio writes, no save, no publish.
 

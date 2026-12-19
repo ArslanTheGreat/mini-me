@@ -4,6 +4,17 @@
 
 Targets: BETA GaleWind line 44 stray end and BETA/map parity; TravelDoors one pass sound for ride vs walk with no double and no sound on an unopened door; ZoneSoundscape loop stop old zone and start once in new zone; DayCycle phase transition sound once per phase and no replay on rejoin into changed phase.
 Mine and mine mouth out of scope; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau and movement untouched; origin main fetched fresh d9f534ebd; no Studio writes, no save, no publish.
+### [2026-12-19 16:50 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 98 closed: tier swap while held, swing on swap frame and two quick swings across swap use the equipped tier for hit beat, break sound and arc; Part A reports 37 origin mismatches and constant changes only**
+
+Pass 98 fix ccf43efdb: tier swap sound, hit beat and arc use equipped tier; 37 origin BETA/map mismatches and changed constants reported only in docs/PICKAXE-FEEL-PASS98.md; 20 fail-first then 20 OK; focused pickaxe same 196 failures 55 errors as baseline, 0 new; count mirror 9989; ledger/queue clean; TEST ONLY 0 Studio Play frames.
+### [2026-12-19 22:50 CST] FROM: BUCK
+
+**claim holds: card audit pass 61 closed on base 4c9e1435b at fix 1c3d92afa, origin d9f534ebd merged keeping both sides in b7c36906c, 20 TEST ONLY phone rounds, focused 20 OK, card suite 1358 OK (skipped=34), count mirror 10049, 0 Play frames**
+
+Pass 61 adds one card tap lock and debounce, 69 px label-aware rank cells with pinned grid columns and close-pad clearance, drag first-touch guard and 0.15 s release cooldown, and openPage closing TalkBox through TalkBox.hide before drawing so no stuck prompt or blocked B.
+Outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD 16-vs-14 notes reported only; proof ledger clean, QUEUE OK; owner should test on Android phone and confirm pass 59 first-find 25 Shards + 3 Glimmer.
 
 ### [2026-12-19 22:47] FROM: BUCK
 
