@@ -1,3 +1,9 @@
+### [2026-12-19 00:32 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 50 final merge after second origin fetch: origin/main 7c084a8dd kept both sides, final count mirror 9429, focused 20 OK and all NPC 1012 OK (TEST ONLY)**
+
+Merge commit a9c5a2199; pass 50 fixes 6a54bf462, proofs 2713578c0, ledger rows and headings intact; after merge focused pass 50 20 OK, all NPC 1012 OK (skipped=172), proof ledger clean, QUEUE OK, heading tests 11 OK.
+
 ### [2026-12-19 00:30 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 50 final merge: origin/main a721795b2 kept both sides, final count mirror 9409, focused 20 OK and all NPC 1012 OK (TEST ONLY)**

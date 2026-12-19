@@ -3,7 +3,7 @@
 **Status: CLOSED on the repo side - TEST ONLY, 0 Studio Play frames.** No save, no publish. No Studio writes.
 `SAVE-LOCK.md` read only, never edited. Pass 50 keeps R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15, no Boofy read-only file edit, protected `Pickaxe.luau` and `Tools.luau` untouched, movement and mine untouched. Pass 49 and earlier guards and play-fault fixes stay intact. Outfits were not changed.
 
-Pass 49 closed on main at `395e31a4a`. This pass started on `395e31a4a`. Fix and test commit `6a54bf462`. Origin/main `a721795b2` (map audit pass 50, card audit pass 51, pickaxe feel passes 85/86 and earlier merges) was merged keeping both sides in `00c1df51d`; final count mirror 9409 on the merged tree (9389 from origin plus 20 pass 50 tests).
+Pass 49 closed on main at `395e31a4a`. This pass started on `395e31a4a`. Fix and test commit `6a54bf462`. Origin/main `a721795b2` (map audit pass 50, card audit pass 51, pickaxe feel passes 85/86 and earlier merges) was merged keeping both sides in `00c1df51d`, then origin/main `7c084a8dd` (pickaxe feel pass 87) was merged keeping both sides in `a9c5a2199`; final count mirror 9429 on the merged tree (9409 from origin plus 20 pass 50 tests).
 
 ## Focus
 
@@ -50,7 +50,7 @@ The side effects of the pass 49 changes, walked as fail-first static code/test r
 - Stale pin refreshed: `scripts/test/test_map_pass5_round18.py` now expects `SUMMON YOUR FIRST GIRL`.
 - BETA and map copies: `NpcTalk.luau` and `TalkBox.luau` are byte-identical with `cmp`; `Guidance.luau` carries the same pass 50 changes in both copies and preserves its map-specific place block and Lost Meridian override.
 - Proof: `captures/npc-audit-pass50/round-01..20/{report.md,evidence.json,checks.log}` plus logs; 20 `npc pass 50` TEST ONLY ledger rows.
-- Count mirror 9409 after the origin merge (9289 before merge); after merge focused pass 50 20 OK, all NPC OK (skipped=172); `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`; heading tests 11 OK.
+- Count mirror 9429 after the second origin merge (9289 before merge, 9409 after the first); after merge focused pass 50 20 OK, all NPC OK (skipped=172); `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`; heading tests 11 OK.
 - Map suite pre-existing outside-lane failures: `test_map_pass*` still has 10 failures and 1 error in wallet/pulse/party/DeepWell tests that are not in this pass's files; no pass 50 or edited-module failure. No Luau binary on this VM, so runtime Luau pins skip.
 
 ## Owner-only wording decisions (reported, not changed)
