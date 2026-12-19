@@ -213,10 +213,10 @@ backing layers hidden), `collection-wide.svg` (1920, 8 x 220), `collection-320.s
   `GirlCompanions.luau`; BETA card-lane server `GirlCards.luau` gained the local `persist` helper.
 - Fail-first: `scripts/test/test_card_redesign_2.py` `Ran 13 tests ... FAILED (failures=20,
   errors=1)` before the change, then `Ran 13 tests OK`.
-- Card suite: `Ran 937 tests OK (skipped=34)`. Count mirror: 8488 Python tests (2 OK). Queue:
+- Card suite: `Ran 937 tests OK (skipped=34)`. Count mirror: 8503 Python tests (2 OK). Queue:
   `QUEUE OK`. Proof ledger: `PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 4971 rows` clean.
-  Board/heading tests: `Ran 11 tests OK`. `maintain.py --write --ack-source --tests 8488`
-  consistent; `maintain.py --check --tests 8488` rerun in close-out.
+  Board/heading tests: `Ran 11 tests OK`. `maintain.py --write --ack-source --tests 8503`
+  consistent; `maintain.py --check --tests 8503` rerun in close-out.
 - Frames: synthetic TEST ONLY look frames with notes under `captures/card-redesign-2/`
   (`card-face.svg`, `portrait-framing.svg`, `floating-card.svg`, `collection-wide.svg`,
   `collection-320.svg`, `proof.md`, `fail-first.txt`), 0 Studio Play frames.
