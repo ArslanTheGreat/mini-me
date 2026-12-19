@@ -109,6 +109,8 @@ local FEEL_PASS_90 = 90
 local FEEL_PASS_91 = 91
 local FEEL_PASS_92 = 92
 local FEEL_PASS_93 = 93
+-- Pickaxe feel pass 94: Ride.luau sets HG_Ride (string) for skates, bike and reli_bike; juice reads it with HG_Riding.
+local FEEL_PASS_94 = 94
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -891,6 +893,17 @@ local function clearTouchMemory()
 	state.touchWall = nil
 end
 
+-- Pickaxe feel pass 94: Ride.luau sets HG_Ride to a ride id for skates, bike and reli_bike; nil or empty means not riding.
+local function rideValue(value): boolean
+	return value ~= nil and value ~= ""
+end
+
+local function cancelRideLookIfActive(character, value)
+	if rideValue(value) then
+		cancelSuspendedLook(character, "ride")
+	end
+end
+
 -- Pickaxe feel pass 93: seated, riding, platform stand, climb and swim suspend the swing look and silence a held swing.
 local function suspendedReasonNow(character): string?
 	if not character or typeof(character) ~= "Instance" then
@@ -906,6 +919,19 @@ local function suspendedReasonNow(character): string?
 		return character:GetAttribute("HG_Riding") == true
 	end)
 	if okCharRide and charRiding then
+		return "ride"
+	end
+	-- Pickaxe feel pass 94: Ride.luau sets HG_Ride on the player (or character); a non-empty id is riding.
+	local okRideId, rideId = pcall(function()
+		return player ~= nil and rideValue(player:GetAttribute("HG_Ride"))
+	end)
+	if okRideId and rideId then
+		return "ride"
+	end
+	local okCharRideId, charRideId = pcall(function()
+		return rideValue(character:GetAttribute("HG_Ride"))
+	end)
+	if okCharRideId and charRideId then
 		return "ride"
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
@@ -5165,6 +5191,10 @@ local function watchCharacter(character)
 		return
 	end
 	state.character = character
+	-- Pickaxe feel pass 94: a ride attribute still set across respawn or rejoin reads the player again and cancels a stale held look.
+	if rideValue(player:GetAttribute("HG_Ride")) or rideValue(character:GetAttribute("HG_Ride")) then
+		cancelRideLookIfActive(character, "ride")
+	end
 	-- Pickaxe feel pass 81: the first swing after spawn or rejoin starts with no stale frame counter or combo index.
 	state.swingSlashDone = false
 	state.lastComboPhase = nil
@@ -5223,6 +5253,13 @@ local function watchCharacter(character)
 		if character:GetAttribute("HG_Riding") == true then
 			cancelSuspendedLook(character, "ride")
 		end
+	end))
+	-- Pickaxe feel pass 94: Ride.luau mounting skates, bike or reli_bike sets HG_Ride; watch it on the player and character the same way.
+	keep(player:GetAttributeChangedSignal("HG_Ride"):Connect(function()
+		cancelRideLookIfActive(character, player:GetAttribute("HG_Ride"))
+	end))
+	keep(character:GetAttributeChangedSignal("HG_Ride"):Connect(function()
+		cancelRideLookIfActive(character, character:GetAttribute("HG_Ride"))
 	end))
 	keep(character.ChildAdded:Connect(function(child)
 		if child:IsA("Tool") then
@@ -5520,6 +5557,7 @@ print("[Juice] feel pass 90 ready: swing stage reads HG_ImpactStage, HG_ComboSta
 print("[Juice] feel pass 91 ready: clean-up pass; phone floors and caps read from one layout table, dead stage reads and state fields removed")
 print(string.format("[Juice] feel pass 92 ready: sound pool size 3, built %d at ready, root %s; three pooled sounds reused with stop before play, one hit per click, break knock once, ore pitch, silent bare hand and miss, pitch clamped %.1f-%.1f, cleanup on unequip, tier swap, respawn, teleport, rejoin and GUI hide or destroy, rare banner has no sound", #hitSounds, if hitSoundRoot ~= nil then "bound" else "unbound" end, SOUND_PITCH_MIN, SOUND_PITCH_MAX))
 print("[Juice] feel pass 93 ready: seat, hoverboard HG_Riding, platform stand, climb and swim cancel the held swing look at once, clear arc bar number and sound, and the next click starts at swing one; bare hand and miss stay silent")
+print("[Juice] feel pass 94 ready: HG_Riding true and HG_Ride non-empty id on player or character both cancel the held swing look at once for hoverboard, skates, bike and reli_bike; both signals watched, switching rides does not flicker, respawn reads the player ride again; no ride attribute is written")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))

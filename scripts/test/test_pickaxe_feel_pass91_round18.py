@@ -25,8 +25,10 @@ def fn_next(c, start):
 class Pass91Round18(unittest.TestCase):
     def test_round_18(self):
         writers = set()
-        for p in BETA.rglob("*.luau"):
-            writers.update(re.findall(r':SetAttribute\(\s*"([^"]+)"', raw(p)))
+        # Pickaxe feel pass 94: the map server Ride.luau writes HG_Ride; scan map scripts with BETA scripts for writer names.
+        for base in (BETA, MAP):
+            for p in base.rglob("*.luau"):
+                writers.update(re.findall(r':SetAttribute\(\s*"([^"]+)"', raw(p)))
         for f in (CARRY, CLIENT):
             t = code(f)
             reads = set(re.findall(r':GetAttribute\(\s*"([^"]+)"', t))

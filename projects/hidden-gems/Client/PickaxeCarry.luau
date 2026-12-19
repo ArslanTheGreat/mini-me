@@ -108,6 +108,9 @@ PickaxeCarry.SEAM_STAGE_ATTRS = { "Stage", "DamageStage", "StageName" }
 -- Pickaxe feel pass 91: clean-up marker; no dead stage fields or duplicate phone values.
 PickaxeCarry.FEEL_PASS_91 = 91
 local FEEL_PASS_93 = 93
+-- Pickaxe feel pass 94: Ride.luau sets HG_Ride (string) for skates, bike and reli_bike; carry reads it with HG_Riding.
+local FEEL_PASS_94 = 94
+PickaxeCarry.FEEL_PASS_94 = 94
 -- Pickaxe feel pass 93: seat, hoverboard weld, platform stand, climb and swim suspend the carry and restore clean.
 PickaxeCarry.FEEL_PASS_93 = 93
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
@@ -523,6 +526,19 @@ function PickaxeCarry.targetFor(tool, character): number
 		return player ~= nil and player:GetAttribute("HG_Riding") == true
 	end)
 	if okRide and riding then
+		return 0
+	end
+	-- Pickaxe feel pass 94: Ride.luau sets HG_Ride (non-empty string) on the player; skates, bike and reli_bike also refuse the carry.
+	local okRideId, rideId = pcall(function()
+		return player ~= nil and player:GetAttribute("HG_Ride") ~= nil and player:GetAttribute("HG_Ride") ~= ""
+	end)
+	if okRideId and rideId then
+		return 0
+	end
+	local okCharRideId, charRideId = pcall(function()
+		return character:GetAttribute("HG_Ride") ~= nil and character:GetAttribute("HG_Ride") ~= ""
+	end)
+	if okCharRideId and charRideId then
 		return 0
 	end
 	if PickaxeCarry.isSwinging(character) then
@@ -3108,15 +3124,20 @@ local function humanoidSuspended(character): string?
 	return nil
 end
 
+-- Pickaxe feel pass 94: Ride.luau sets HG_Ride to a ride id for skates, bike and reli_bike; nil or empty means not riding.
+local function rideValue(value): boolean
+	return value ~= nil and value ~= ""
+end
+
 local function ridingNow(character): boolean
 	local okRide, riding = pcall(function()
-		return player ~= nil and player:GetAttribute("HG_Riding") == true
+		return player ~= nil and (player:GetAttribute("HG_Riding") == true or rideValue(player:GetAttribute("HG_Ride")))
 	end)
 	if okRide and riding then
 		return true
 	end
 	local okChar, charRide = pcall(function()
-		return character:GetAttribute("HG_Riding") == true
+		return character:GetAttribute("HG_Riding") == true or rideValue(character:GetAttribute("HG_Ride"))
 	end)
 	return okChar and charRide == true
 end
@@ -3764,6 +3785,8 @@ function PickaxeCarry.attach(tool, character)
 	st.air = startAir
 	st.wasAir = startWasAir
 	state = st
+	-- Pickaxe feel pass 94: on a new character, read the player ride attribute again so a still-set ride stays suspended.
+	st.suspended = ridingNow(character)
 	ensureBound()
 	if hum then
 		local diedConn = hum.Died:Connect(function()
@@ -3883,6 +3906,10 @@ player.CharacterAdded:Connect(function()
 		local target = player.Character
 		if target and typeof(target) == "Instance" then
 			attachInCharacter(target)
+			-- Pickaxe feel pass 94: a ride attribute left set across respawn still decides the carry state on the new character.
+			if state ~= nil and state.character == target then
+				state.suspended = ridingNow(target)
+			end
 		end
 	end)
 	if not okSpawn then
@@ -3921,6 +3948,7 @@ print("[Carry] feel pass 83 ready: phone needs touch and a phone viewport, layou
 print("[Carry] feel pass 90 ready: carry still agrees with juice passes 86-89; swing stage reads HG_ImpactStage, HG_ComboStage then HG_SwingStage; equip, unequip, tier swap, respawn and cancel never write or clear seam Stage, DamageStage or StageName")
 print("[Carry] feel pass 91 ready: clean-up pass; pass 90 stage reader and carry attributes unchanged, no dead carry state")
 print("[Carry] feel pass 93 ready: seat, hoverboard HG_Riding, platform stand, climb and swim suspend the carry, restore the arm and grip, clear stray RightGrip, cancel a mid-swing look and return clean on dismount; long frame gaps clamp to 0.1 s")
+print("[Carry] feel pass 94 ready: HG_Riding true and HG_Ride non-empty id on player or character both suspend the carry for hoverboard, skates, bike and reli_bike; switching rides does not flicker, both gone clears, respawn reads the player ride again; no ride attribute is written")
 
 return PickaxeCarry
 
