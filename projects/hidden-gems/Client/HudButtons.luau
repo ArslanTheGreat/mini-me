@@ -38,6 +38,15 @@ local function closeAll()
 	openName = nil
 end
 
+local function fitPanel(panel, size)
+	local area = snipe.AbsoluteSize
+	local height = size.Y
+	if area.Y > 80 and height > area.Y - 4 then
+		height = area.Y - 4
+	end
+	panel.Size = UDim2.fromOffset(size.X, height)
+end
+
 local function panelFor(name, size)
 	if panels[name] then
 		return panels[name]
@@ -46,7 +55,7 @@ local function panelFor(name, size)
 	panel.Name = "HG_" .. name
 	panel.AnchorPoint = Vector2.new(0.5, 0.5)
 	panel.Position = UDim2.fromScale(0.5, 0.5)
-	panel.Size = UDim2.fromOffset(size.X, size.Y)
+	fitPanel(panel, size)
 	panel.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
 	panel.BackgroundTransparency = 0.03
 	panel.Visible = false
@@ -95,6 +104,7 @@ local function show(name, size)
 		return panel
 	end
 	closeAll()
+	fitPanel(panel, size)
 	panel.Visible = true
 	openName = name
 	return panel
@@ -104,6 +114,7 @@ end
 local function refresh(name, size)
 	local panel = panelFor(name, size)
 	closeAll()
+	fitPanel(panel, size)
 	panel.Visible = true
 	openName = name
 	return panel
@@ -271,6 +282,38 @@ local function gemkinData(id)
 	return R.byId[id]
 end
 
+-- Round 19: cardFace ids in GemkinData are Decal assets and do not draw in an ImageLabel.
+-- The painted pictures live in Shared.CardArtIds; map the two role ids to their roster girl.
+local GEMKIN_PICTURE = { miner = "mica", mica = "mica", fighter = "pip", pip = "pip" }
+
+local function gemkinPicture(id, art)
+	local shared = ReplicatedStorage:FindFirstChild("Shared")
+	local leaf = shared and shared:FindFirstChild("CardArtIds")
+	if not leaf then
+		return nil
+	end
+	local ok, ids = pcall(require, leaf)
+	if not ok or type(ids) ~= "table" then
+		return nil
+	end
+	local key = if type(id) == "string" then id else nil
+	if not key and type(art) == "table" and type(art.id) == "string" then
+		key = art.id
+	end
+	if key == nil then
+		return nil
+	end
+	key = GEMKIN_PICTURE[key] or key
+	local asset = ids[key]
+	if type(asset) == "string" and asset ~= "" then
+		return asset
+	end
+	if type(asset) == "number" and asset > 0 then
+		return tostring(asset)
+	end
+	return nil
+end
+
 local function gemkinTier(id)
 	local shared = ReplicatedStorage:FindFirstChild("Shared")
 	local roster = shared and shared:FindFirstChild("Roster")
@@ -385,7 +428,17 @@ local function gemkinRow(parent, y, entry, onTap)
 	disc.Parent = b
 	corner(disc, 18)
 	local art = gemkinData(entry.id)
-	if art and art.cardFace then
+	local picture = gemkinPicture(entry.id, art)
+	if picture then
+		local image = Instance.new("ImageLabel")
+		image.Name = "Art"
+		image.Size = UDim2.fromScale(1, 1)
+		image.BackgroundTransparency = 1
+		image.ScaleType = Enum.ScaleType.Crop
+		image.Image = "rbxassetid://" .. tostring(picture)
+		image.Parent = disc
+		corner(image, 18)
+	elseif art and art.cardFace then
 		local image = Instance.new("ImageLabel")
 		image.Name = "Art"
 		image.Size = UDim2.fromScale(1, 1)
@@ -419,7 +472,8 @@ local function gemkinRow(parent, y, entry, onTap)
 	note.TextXAlignment = Enum.TextXAlignment.Left
 	note.TextTruncate = Enum.TextTruncate.AtEnd
 	note.TextColor3 = Color3.fromRGB(214, 201, 176)
-	note.Text = string.format("%d copies  -  level %d  -  tap for her profile", entry.copies or 0, entry.level or 0)
+	local copies = entry.copies or 0
+	note.Text = string.format("%d %s  -  level %d  -  tap for her profile", copies, if copies == 1 then "copy" else "copies", entry.level or 0)
 	note.Parent = b
 	if onTap then
 		b.Activated:Connect(onTap)
@@ -470,8 +524,8 @@ local function drawGems()
 		return a.name < b.name
 	end)
 	if #kinds == 0 then
-		row(scroll, y, 24, "No fragments yet", "one drops when a seam is cut", nil, Color3.fromRGB(150, 160, 176))
-		y += 28
+		row(scroll, y, 46, "No fragments yet", "one drops when a seam is cut", nil, Color3.fromRGB(150, 160, 176))
+		y += 48
 	else
 		for index, kind in ipairs(kinds) do
 			if index > 6 then
@@ -487,11 +541,11 @@ local function drawGems()
 	y += 18
 	local owned = gemkinList()
 	if owned == nil then
-		row(scroll, y, 24, "Gemkin did not answer", "the shop service is not up yet", nil, Color3.fromRGB(200, 120, 120))
-		y += 28
+		row(scroll, y, 46, "Gemkin did not answer", "the shop service is not up yet", nil, Color3.fromRGB(200, 120, 120))
+		y += 48
 	elseif #owned == 0 then
-		row(scroll, y, 24, "No full gems yet", "cut a core to make one", nil, Color3.fromRGB(150, 160, 176))
-		y += 28
+		row(scroll, y, 46, "No full gems yet", "cut a core to make one", nil, Color3.fromRGB(150, 160, 176))
+		y += 48
 	else
 		local shown = math.min(#owned, 4)
 		for index = 1, shown do
@@ -513,7 +567,8 @@ local function drawGems()
 	scroll.CanvasSize = UDim2.new(0, 0, 0, y + 6)
 	local names = {}
 	for _, entry in ipairs(owned or {}) do
-		table.insert(names, string.format("%s copies %d level %d", tostring(entry.name), entry.copies or 0, entry.level or 0))
+		local copies = entry.copies or 0
+		table.insert(names, string.format("%s %s %d level %d", tostring(entry.name), if copies == 1 then "copy" else "copies", copies, entry.level or 0))
 	end
 	print(string.format("[Gems] list opened: shards %d, %d fragment kinds, %d Gemkin [%s], %d gems to cut",
 		shards, #kinds, #(owned or {}), table.concat(names, "; "), #gems))
@@ -542,7 +597,17 @@ drawGemProfile = function(id, entry)
 	banner.BorderSizePixel = 0
 	banner.Parent = body
 	corner(banner, 10)
-	if art and art.cardFace then
+	local picture = gemkinPicture(id, art)
+	if picture then
+		local image = Instance.new("ImageLabel")
+		image.Name = "Art"
+		image.Size = UDim2.fromScale(1, 1)
+		image.BackgroundTransparency = 1
+		image.ScaleType = Enum.ScaleType.Crop
+		image.Image = "rbxassetid://" .. tostring(picture)
+		image.Parent = banner
+		corner(image, 10)
+	elseif art and art.cardFace then
 		local image = Instance.new("ImageLabel")
 		image.Name = "Art"
 		image.Size = UDim2.fromScale(1, 1)
