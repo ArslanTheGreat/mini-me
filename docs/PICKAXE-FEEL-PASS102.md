@@ -36,3 +36,25 @@ Four targets: mouse hold and drag (one click, one hit, one swing, no machine-gun
 - Pass 98 Part A stands: 37 BETA/map mismatch files, origin commits `cd93ddcee`, `8f0f137a2`, `439ef1ae3`, PickaxeSwing `RENDER_PRIORITY` +16 and old price/glimmer pins. Decision stays with Arslan and Boofy.
 - `MineLifeClient` still does not read ride, card open or TalkOpen; `ToolOwn.equip` still drops second fast double tap as equip busy.
 - Protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, MineLifeClient.luau, Save.luau, ride, movement, mine, origin files, Boofy's 13 HUD files and `SAVE-LOCK.md` untouched.
+
+
+## Close-out (2026-12-19 17:50 CST (Saturday))
+
+Fix commit `61a425065`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### Checks
+- Fail-first on pre-fix lane source: `Ran 20 tests in 0.066s FAILED (failures=20)`.
+- After fix: `Ran 20 tests in 0.070s OK`.
+- Focused pickaxe: `Ran 2361 tests in 5.233s FAILED (failures=195, errors=56, skipped=227)`; 2341 baseline tests + 20 pass 102 tests, same total 251 baseline failures and errors, 0 new failure names.
+- Pass 95/96/97/98 set: `Ran 80 tests in 0.260s FAILED (failures=20)`; all 20 are outside-lane PhysicalMining parity failures.
+- Parser test: `Ran 3 tests in 0.002s OK (skipped=3)` (no Luau parser binary).
+
+### Proof (`captures/pickaxe-feel-pass102/`)
+20 source SVG mockups with `frame.svg` and `note.md` each, `NOTES.md`, `LOOK-CHECK.md`, `logs/`. Source mockups, not live Studio Play. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### Studio Play check for pass 102 (owed on TahaLaptop and the owner's phone)
+1. Hold mouse on a rock and drag: no drag arc or hit juice; click once gives one clean swing look. Held mouse repeat is a protected MineLifeClient owner item.
+2. Two pickaxes in Backpack swapped quickly: only equipped one carries, no second attach or ghost in hand.
+3. Swing lands as server changes tool: carry ends clean, no orphan state or live swing.
+4. All eight tiers in hand and stowed: head sits on shaft same way, no float or sink.
+5. Ready prints: `[Carry] feel pass 102 ready:` and `[Juice] feel pass 102 ready:`; no red errors. R6 only, C0 only, no Right Shoulder.Transform, no R15.

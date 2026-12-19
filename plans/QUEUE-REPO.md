@@ -1066,3 +1066,8 @@ Closed (TEST ONLY) at `d01c23a00`; doc `docs/PICKAXE-FEEL-PASS100.md` ends with 
 ## Pickaxe feel pass 101
 
 Closed (TEST ONLY) at `78b632d6d`; doc `docs/PICKAXE-FEEL-PASS101.md`. Target 1: death carry cleanup and respawn start clean; pattern reset stays outside-lane owner decision in protected `MineLifeClient` (no listener added). Target 2: teleport or zone keeps stow pose and tier key. Target 3: stowed tier swap keeps stow look on new tier with no pull or swing. Target 4: respawn juice stops old sounds and binds held tier. 20 fail-first then 20 OK; focused pickaxe 2341 tests 195 failures 56 errors skipped 227 same total 251 baseline, 0 new; pass 95/96/97/98 20 outside-lane PhysicalMining failures; proof captures/pickaxe-feel-pass101/. Next pickaxe feel pass is pass 102 if briefed.
+
+
+## Pickaxe feel pass 102
+
+Closed (TEST ONLY) at `61a425065`; doc `docs/PICKAXE-FEEL-PASS102.md`. Target 1: Juice mouse drag guard; protected `MineLifeClient` mouse press repeat and touch-only drag cancel reported as outside-lane owner decision (no edit). Target 2: Carry clearOtherPickaxes and fast two-tool swap detaches old state; Juice binds only current-character pickaxe. Target 3: Carry detach clears swing and pose fields; Juice impact drops old tool before and after tier sync with tier epoch. Target 4: stowed `passC1X` follows live per-tier GripC1 X with matching C1 fallback for all eight tiers in hand and stowed. 20 fail-first then 20 OK; focused pickaxe 2361 tests 195 failures 56 errors skipped 227 (2341 baseline + 20, same total 251 baseline, 0 new); pass 95/96/97/98 20 outside-lane PhysicalMining failures; proof captures/pickaxe-feel-pass102/. Next pickaxe feel pass is pass 103 if briefed.
