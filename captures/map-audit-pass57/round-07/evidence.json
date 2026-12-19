@@ -1,0 +1,14 @@
+{
+  "pass": 57,
+  "round": 7,
+  "map_file": "projects/hidden-gems-beta/src/server/TravelDoors.luau and projects/hidden-gems/Server/TravelDoors.luau (byte-identical)",
+  "area": "TravelDoors sound only on accepted pass",
+  "fault": "Travel needed to play the pass sound only after all guards and save succeed, not on blocked or refused passes.",
+  "fix": "Play playPassSound(door.rift, isRiding(player)) after the save failure return and before attempt; busy guard stays earlier.",
+  "test": "scripts/test/test_map_pass57_round07.py",
+  "failed_first": "Ran 20 tests FAILED (failures=14, errors=6; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae80b5c",
+  "studio_play_frames": 0,
+  "test_only": true
+}

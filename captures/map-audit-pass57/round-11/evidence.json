@@ -1,0 +1,14 @@
+{
+  "pass": 57,
+  "round": 11,
+  "map_file": "projects/hidden-gems/src/client/ZoneSoundscape.luau (map-only module, no BETA copy)",
+  "area": "ZoneSoundscape start new zone once",
+  "fault": "Starting a zone did not track one Play per bed.",
+  "fix": "start_zone plays a bed only when not already playing and increments plays[name] once; refresh calls start_zone once on the zone change.",
+  "test": "scripts/test/test_map_pass57_round11.py",
+  "failed_first": "Ran 20 tests FAILED (failures=14, errors=6; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae80b5c",
+  "studio_play_frames": 0,
+  "test_only": true
+}

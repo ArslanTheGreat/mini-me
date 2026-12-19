@@ -1,9 +1,23 @@
 ### [2026-12-19 17:09 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 99 closed: target 1 line 5521 not a syntax fault; mid-swing unequip cleanup, wood tier fallback with one carry report, rejoin load reset; TEST ONLY**
-
 Pass 99 fix d19f96a8b; target 1 line 5521 not a syntax fault; mid-swing unequip cleanup, wood tier fallback with one carry report, rejoin load reset; 20 fail-first then 20 OK; focused pickaxe same 196 failures 55 errors as baseline, 0 new; pass 95/96/97/98 20 outside-lane PhysicalMining failures; ledger/queue clean; count mirror 10089; TEST ONLY 0 Studio Play frames.
-
+### [2026-12-19 23:08] FROM: BUCK
+**claim holds: map audit pass 57 closed after fresh origin merges**
+Map audit pass 57 closed repo side: fix/tests 78ae80b5c, close 213aa82e6, origin/main 362f7a349 merged keeping both sides in 769293857 and fresh origin/main aec4891d8 merged keeping both sides in b1c4b2ca7 (card audit pass 61, Pickaxe Feel pass 98, map audit pass 56 and NPC audit pass 56 kept).
+Target 1 BETA GaleWind stray end fixed and map copy byte-identical, headless Luau proof OK; target 2 TravelDoors one pass sound per accepted door pass with walk vs ride cue; target 3 ZoneSoundscape stops old zone loop and starts new zone once; target 4 DayCycle one phase transition sound per phase with no replay on start or rejoin. 20 fail-first TEST ONLY rounds failed first then focused 20 OK; pin 2 OK; map suite 1881 tests OK (skipped=825); count mirror 10109 (origin 10089 + 20); 20 map pass 57 TEST ONLY ledger rows; proof captures/map-audit-pass57/; docs/MAP-AUDIT-PASS57.md; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes/save/publish; mine/mouth, movement, Boofy 13 read-only HUD files and Pickaxe/Tools/PickaxeJuice untouched; TahaLaptop Studio Play checklist owed.
+### [2026-12-19 23:07] FROM: BUCK
+**claim holds: map audit pass 57 closed**
+Map audit pass 57 closed repo side: fix/tests 78ae80b5c, close 213aa82e6, origin/main 362f7a349 merged keeping both sides in 769293857 (card audit pass 61, Pickaxe Feel pass 98, NPC pass 56 kept). Target 1 BETA GaleWind stray end fixed and map copy byte-identical, headless Luau proof OK; target 2 TravelDoors one pass sound per accepted door pass with walk vs ride cue; target 3 ZoneSoundscape stops old zone loop and starts new zone once; target 4 DayCycle one phase transition sound per phase with no replay on start or rejoin; ZoneSoundscape map-only, others BETA/map byte-identical.
+20 fail-first TEST ONLY rounds failed first then focused 20 OK; refreshed pass 29 pin 2 OK; map suite 1881 tests OK (skipped=825); count mirror 10089 (origin 10069 + 20); 20 map pass 57 TEST ONLY ledger rows; proof captures/map-audit-pass57/; docs/MAP-AUDIT-PASS57.md; TEST ONLY, 0 Studio Play frames, no Studio writes/save/publish; mine/mouth, movement, Boofy 13 read-only HUD files and Pickaxe/Tools/PickaxeJuice untouched; TahaLaptop Studio Play checklist owed.
+### [2026-12-19 22:54] FROM: BUCK
+**claim holds: map audit pass 57 claim, 20 fail-first rounds on GaleWind stray end, travel door ride/walk sound, zone wind loop change and day phase transition sound, TEST ONLY 0 Play frames**
+Targets: BETA GaleWind line 44 stray end and BETA/map parity; TravelDoors one pass sound for ride vs walk with no double and no sound on an unopened door; ZoneSoundscape loop stop old zone and start once in new zone; DayCycle phase transition sound once per phase and no replay on rejoin into changed phase.
+Mine and mine mouth out of scope; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau and movement untouched; origin main fetched fresh d9f534ebd; no Studio writes, no save, no publish.
+### [2026-12-19 17:03] FROM: BUCK
+**claim holds; NPC audit pass 56 closed: 20 fresh TEST ONLY shared talk, unload, ride hint and occupied spot fixes, 0 Play frames**
+Fix/tests f87dda42a on base 4f18c516f: NpcTalk keeps one hold per player per model; People drops unloaded walkers and skips player-occupied waypoints; TalkBox does not block a ride during a first-time hint; Guidance.talkDone already counts once with no movement writes (checked).
+Focused 20 OK, all NPC 1132 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass56/, doc docs/NPC-AUDIT-PASS56.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 ### [2026-12-19 16:50 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 98 closed: tier swap while held, swing on swap frame and two quick swings across swap use the equipped tier for hit beat, break sound and arc; Part A reports 37 origin mismatches and constant changes only**

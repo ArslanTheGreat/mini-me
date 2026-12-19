@@ -160,6 +160,16 @@ for key, rule in pairs(PORTAL_LIMITS) do
 	Cfg.portal[key] = clampNumber(Cfg.portal[key], rule[1], rule[2], rule[3])
 end
 
+-- Pass 57: one pass sound per door, different cue for walking and riding through.
+local PASS_SOUND = {
+	walkId = "rbxasset://sounds/electronicpingshort.wav",
+	rideId = "rbxasset://sounds/swordslash.wav",
+	walkSpeed = 0.85,
+	rideSpeed = 1.15,
+	volume = 0.4,
+	rollOff = 48,
+}
+
 -- Pass 56: an old effect set aside with a _legacy name is switched off, never left lit or looping.
 local function retireLegacyEffects(parent)
 	if typeof(parent) ~= "Instance" then
@@ -179,6 +189,41 @@ local function retireLegacyEffects(parent)
 			end
 		end
 	end
+end
+
+-- Pass 57: one reusable Sound on each rift plays once per accepted pass. Riding through
+-- uses the ride cue and pitch; walking uses the walk cue and pitch.
+local function isRiding(player)
+	if typeof(player) ~= "Instance" then
+		return false
+	end
+	local ride = player:GetAttribute("HG_Ride")
+	if type(ride) ~= "string" or ride == "" then
+		local char = player.Character
+		if char then
+			ride = char:GetAttribute("HG_Ride")
+		end
+	end
+	return type(ride) == "string" and ride ~= ""
+end
+
+local function playPassSound(rift, riding)
+	if typeof(rift) ~= "Instance" then return false end
+	local sound = rift:FindFirstChild("PassSound")
+	if not (sound and sound:IsA("Sound")) then return false end
+	sound.SoundId = if riding then PASS_SOUND.rideId else PASS_SOUND.walkId
+	sound.PlaybackSpeed = if riding then PASS_SOUND.rideSpeed else PASS_SOUND.walkSpeed
+	sound.Volume = PASS_SOUND.volume
+	sound.Looped = false
+	sound.PlayOnRemove = false
+	if sound.IsPlaying then
+		sound:Stop()
+	end
+	sound.TimePosition = 0
+	sound:Play()
+	rift:SetAttribute("PassSoundPlays", (tonumber(rift:GetAttribute("PassSoundPlays")) or 0) + 1)
+	rift:SetAttribute("PassSoundRide", riding == true)
+	return true
 end
 
 local lastTry = {}
@@ -381,6 +426,7 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	rift.CastShadow = false
 	rift:SetAttribute("RiftWidth", openingW)
 	rift:SetAttribute("RiftHeight", openingH)
+	door.rift = rift
 
 	-- Pass 145: the surface turns. No spiral: two blades at the rim, 180 degrees apart, turn around the middle
 	-- of the oval, so the rift reads as moving without a swirl. Two parts per door, one pivot per frame.
@@ -496,6 +542,23 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	if not hum.IsPlaying then
 		hum:Play()
 	end
+
+	-- Pass 57: one reusable pass sound per rift; it is stopped and rewound before each play.
+	local passSound = rift:FindFirstChild("PassSound")
+	if not (passSound and passSound:IsA("Sound")) then
+		if passSound then passSound.Name = "PassSound_legacy" end
+		passSound = Instance.new("Sound")
+		passSound.Name = "PassSound"
+		passSound.Parent = rift
+	end
+	passSound.SoundId = PASS_SOUND.walkId
+	passSound.Looped = false
+	passSound.PlayOnRemove = false
+	passSound.Volume = PASS_SOUND.volume
+	passSound.RollOffMinDistance = 12
+	passSound.RollOffMaxDistance = PASS_SOUND.rollOff
+	passSound.PlaybackSpeed = PASS_SOUND.walkSpeed
+	retireLegacyEffects(rift)
 
 	for name, value in pairs({
 		RiftNearStuds = Cfg.portal.nearStuds,
@@ -905,6 +968,10 @@ local function travel(player: Player, door)
 		print(string.format("[TravelDoors] no Save module in place %d, nothing to write for %s", game.PlaceId, player.Name))
 	end
 
+	-- Pass 57: the door opened for this pass; play one sound, ride or walk.
+	if typeof(door.rift) == "Instance" then
+		playPassSound(door.rift, isRiding(player))
+	end
 	attempt(player, door, 1, nil)
 end
 

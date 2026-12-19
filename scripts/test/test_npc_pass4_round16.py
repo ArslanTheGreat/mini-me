@@ -19,7 +19,7 @@ class NpcPass4Round16(unittest.TestCase):
         for path in (H.BETA / "server" / "NpcTalk.luau", H.MAP / "Server" / "NpcTalk.luau"):
             code = H.code_only(H.text(path))
             close = code[code.index("if previous and previous.who == model"):code.index("closed += 1")]
-            self.assertIn('said.Value = ""', close, path)
+            self.assertIn('releaseHold(player, model)', close, path)
         spec = r"""
 local marlow = makeModel("Person_shopkeeper", "Marlow", "Marlow")
 marlow:SetAttribute("PersonLine", "Hello there.")

@@ -15,10 +15,10 @@ class NpcPass24Round05(unittest.TestCase):
                 code = H.code_only(H.text(path))
                 block = code[code.index('prompt.Triggered:Connect(function(player)'):code.index('dressed += 1')]
                 flat = " ".join(block.split())
-                self.assertIn('pcall(function() oldSaid.Value = "" end)', flat, path)
-                self.assertIn('pcall(function() previous.who:SetAttribute("HG_TalkHold", nil) end)', flat, path)
+                self.assertIn('oldBusy = releaseHold(player, previous.who)', flat, path)
+                self.assertIn('if oldSaid and okOld and isOld and not oldBusy then', flat, path)
                 self.assertIn('oldSaid.Value = ""', block, path)
-                self.assertIn('previous.who:SetAttribute("HG_TalkHold", nil)', block, path)
+                self.assertIn('releaseHold(player, previous.who)', block, path)
 
 
 if __name__ == "__main__":

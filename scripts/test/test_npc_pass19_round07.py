@@ -20,7 +20,7 @@ class NpcPass19Round07(unittest.TestCase):
             block = code[code.index("prompt.Triggered:Connect(function(player)"):code.index("dressed += 1")]
             self.assertIn("local okOld, isOld = pcall(function()", block, path)
             self.assertIn('return oldSaid:IsA("StringValue")', block, path)
-            self.assertIn("if oldSaid and okOld and isOld then", block, path)
+            self.assertIn("if oldSaid and okOld and isOld and not oldBusy then", block, path)
             self.assertNotIn('if oldSaid and oldSaid:IsA("StringValue") then', block, path)
 
 

@@ -20,8 +20,8 @@ class NpcPass8Round08(unittest.TestCase):
         for path in (H.BETA / "server" / "NpcTalk.luau", H.MAP / "Server" / "NpcTalk.luau"):
             code = H.code_only(H.text(path))
             leaving = code[code.index("Players.PlayerRemoving:Connect"):code.index("remote.OnServerEvent:Connect")]
-            self.assertIn('said.Value = ""', leaving, path)
-            self.assertIn('previous.who:SetAttribute("HG_TalkHold", nil)', leaving, path)
+            self.assertIn('releaseHold(player, previous.who)', leaving, path)
+            self.assertIn('releaseStaleTalks(player, nil)', leaving, path)
         spec = r"""
 local marlow = makeModel("Person_shopkeeper", "Marlow", "Marlow")
 marlow.Parent = {}

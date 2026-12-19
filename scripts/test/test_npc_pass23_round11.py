@@ -10,9 +10,9 @@ class NpcPass23Round11(unittest.TestCase):
             code = H.code_only(H.text(path))
             block = code[code.index('if action == "closed" then'):code.index("if okConnect then")]
             flat = " ".join(block.split())
-            self.assertIn('pcall(function() said.Value = "" end)', flat, path)
-            self.assertIn('pcall(function() previous.who:SetAttribute("HG_TalkHold", nil) end)', flat, path)
-            self.assertIn('previous.who:SetAttribute("HG_TalkHold", nil)', block, path)
+            self.assertIn('closedBusy = releaseHold(player, previous.who)', flat, path)
+            self.assertIn('if not closedBusy then', flat, path)
+            self.assertIn('releaseHold(player, previous.who)', block, path)
         self.assertEqual(H.text(H.BETA / "server" / "NpcTalk.luau"), H.text(H.MAP / "Server" / "NpcTalk.luau"))
         spec = r"""
 local marlow = makeModel("Person_shopkeeper", "Marlow", "Marlow")

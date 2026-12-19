@@ -10,8 +10,8 @@ class NpcPass23Round12(unittest.TestCase):
             code = H.code_only(H.text(path))
             block = code[code.index("Players.PlayerRemoving:Connect(function(player)"):code.index("remote.OnServerEvent:Connect(function(player, action)")]
             flat = " ".join(block.split())
-            self.assertIn('pcall(function() said.Value = "" end)', flat, path)
-            self.assertIn('pcall(function() previous.who:SetAttribute("HG_TalkHold", nil) end)', flat, path)
+            self.assertIn('releaseHold(player, previous.who)', flat, path)
+            self.assertIn('releaseStaleTalks(player, nil)', flat, path)
             self.assertIn("Players.PlayerRemoving:Connect(function(player)", block, path)
         self.assertEqual(H.text(H.BETA / "server" / "NpcTalk.luau"), H.text(H.MAP / "Server" / "NpcTalk.luau"))
         spec = r"""

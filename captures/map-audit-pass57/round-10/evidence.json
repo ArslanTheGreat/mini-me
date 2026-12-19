@@ -1,0 +1,14 @@
+{
+  "pass": 57,
+  "round": 10,
+  "map_file": "projects/hidden-gems/src/client/ZoneSoundscape.luau (map-only module, no BETA copy)",
+  "area": "ZoneSoundscape zone beds and order",
+  "fault": "ZoneSoundscape had no zone bed table and no stop of the old zone before the new zone started.",
+  "fix": "Add ZONE_BEDS for cinder and abyss; refresh calls stop_zone(activeZone) before start_zone(zone) on a zone change.",
+  "test": "scripts/test/test_map_pass57_round10.py",
+  "failed_first": "Ran 20 tests FAILED (failures=14, errors=6; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae80b5c",
+  "studio_play_frames": 0,
+  "test_only": true
+}

@@ -1,0 +1,9 @@
+{
+  "round": 18,
+  "title": "People arrival on player spot skips rest",
+  "fault": "Walker can rest inside a player already on the arrival spot.",
+  "fix": "If playerAtPoint(target, 2.5) at arrival, move on at once without rest.",
+  "fix_commit": "f87dda42a",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

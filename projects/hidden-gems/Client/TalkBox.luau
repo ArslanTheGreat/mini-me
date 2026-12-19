@@ -92,6 +92,28 @@ local function humanoid()
 	return if okChar then hum else nil
 end
 
+-- Pass 56 target 3: while the player is riding (board, skates, bike or a seat) a first-time talk
+-- hint must not stop the ride. Read the live ride signals without writing anything.
+local function ridingNow(): boolean
+	local okRide, riding = pcall(function()
+		if player:GetAttribute("HG_Riding") == true then
+			return true
+		end
+		local ride = player:GetAttribute("HG_Ride")
+		if type(ride) == "string" and ride ~= "" then
+			return true
+		end
+		local ch = player.Character
+		local chr = ch and ch:GetAttribute("HG_Ride")
+		if type(chr) == "string" and chr ~= "" then
+			return true
+		end
+		local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+		return hum ~= nil and hum.Sit == true
+	end)
+	return okRide and riding == true
+end
+
 local function finiteNumber(value, fallback: number): number
 	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
 		return fallback
@@ -269,6 +291,13 @@ local function stopWalk()
 	if not hum then
 		return
 	end
+	-- Pass 56 target 3: do not zero walk speed while the player is riding.
+	if ridingNow() then
+		pcall(function()
+			box:SetAttribute("TalkWalk", -1)
+		end)
+		return
+	end
 	if not savedHumanoid or savedHumanoid ~= hum then
 		savedHumanoid = hum
 		savedWalk = nil
@@ -299,8 +328,10 @@ local function giveWalkBack()
 	if not okHum then
 		hum = nil
 	end
+	-- Pass 56 target 3: closing a hint while riding must not overwrite the ride speed.
+	local riding = ridingNow()
 	-- Pass 12 round 12: never restore a non-finite saved walk speed.
-	if type(savedWalk) == "number" and savedWalk == savedWalk and math.abs(savedWalk) ~= math.huge
+	if not riding and type(savedWalk) == "number" and savedWalk == savedWalk and math.abs(savedWalk) ~= math.huge
 		and savedHumanoid and savedHumanoid == hum then
 		-- Pass 18 round 19: guard the live Parent read and the WalkSpeed write inside pcall.
 		local okParent, alive = pcall(function()
@@ -1228,7 +1259,9 @@ local function watch()
 		end)
 		return
 	end
-	if hum and not savedHumanoid then
+	-- Pass 56 target 3: leave the ride speed alone while riding; the talk box can stay up.
+	local riding = ridingNow()
+	if hum and not savedHumanoid and not riding then
 		savedHumanoid = hum
 		-- Pass 18 round 20: read the Humanoid WalkSpeed inside pcall.
 		local okSpeed, speed = pcall(function()
@@ -1240,8 +1273,8 @@ local function watch()
 			savedWalk = FALLBACK_WALK
 		end
 	end
-	-- Pass 18 round 20: write the stopped walk inside pcall.
-	if hum then
+	-- Pass 18 round 20: write the stopped walk inside pcall, unless the player is riding.
+	if hum and not riding then
 		pcall(function()
 			if hum.WalkSpeed ~= 0 then
 				hum.WalkSpeed = 0

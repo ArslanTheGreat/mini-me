@@ -1,0 +1,9 @@
+{
+  "round": 8,
+  "title": "People resume removes dead walker first",
+  "fault": "PlayerRemoving resume could call MoveTo on a walker from an unloaded zone.",
+  "fix": "resumeWalkersAfterLeave walks backwards, removes dead entries and never resumes them.",
+  "fix_commit": "f87dda42a",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

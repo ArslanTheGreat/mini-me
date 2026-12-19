@@ -1,0 +1,14 @@
+{
+  "pass": 57,
+  "round": 20,
+  "map_file": "projects/hidden-gems-beta/src/server/DayCycle.luau and projects/hidden-gems/Server/DayCycle.luau (byte-identical)",
+  "area": "DayCycle parity and guarded phase input",
+  "fault": "DayCycle phase input and phase Sound creation need finite guards and BETA/map parity.",
+  "fix": "phaseFor rejects non-number/string, NaN and infinite hours and wraps h % 24; ensurePhaseSound uses pcall; BETA and map DayCycle byte-identical.",
+  "test": "scripts/test/test_map_pass57_round20.py",
+  "failed_first": "Ran 20 tests FAILED (failures=14, errors=6; all 20 rounds failed first)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "78ae80b5c",
+  "studio_play_frames": 0,
+  "test_only": true
+}

@@ -10,8 +10,8 @@ class NpcPass22Round11(unittest.TestCase):
             code = H.code_only(H.text(path))
             beat = code[code.index("RunService.Heartbeat:Connect"):]
             flat = " ".join(beat.split())
-            self.assertIn("local okParent, alive = pcall(function() return entry.model.Parent end)", flat, path)
-            self.assertIn("if not okParent or not alive then table.remove(tracked, index) end", flat, path)
+            self.assertIn("local function walkerAlive(entry: any): boolean", code, path)
+            self.assertIn("if not walkerAlive(entry) then table.remove(tracked, index) end", flat, path)
         self.assertEqual(H.text(H.BETA / "server" / "People.luau"), H.text(H.MAP / "Server" / "People.luau"))
         spec = r"""
 local walker = People.build({ id = "walker_one", name = "Toby", role = "walk",
