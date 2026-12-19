@@ -121,6 +121,8 @@ local FEEL_PASS_97 = 97
 local FEEL_PASS_98 = 98
 -- Pickaxe feel pass 99: put away mid-swing silences juice, missing or unknown tier falls back to wood, rejoin load clears old arc, lean and delayed sound.
 local FEEL_PASS_99 = 99
+-- Pickaxe feel pass 100: third-beat tier swap clears old arc and sound at once, and every head point syncs to the tier in hand with no lag.
+local FEEL_PASS_100 = 100
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -3838,6 +3840,8 @@ end
 local function pickaxeHeadPoint(): Vector3?
 	-- Swing-start slash sits in front of the character, where the swing reads. The pickaxe is
 	-- still on the shoulder at the first frame, so the handle head is only a fallback.
+	-- Pickaxe feel pass 100: read the tier in hand at once so a rapid higher and back swap never uses the old head spot.
+	syncTierNow()
 	local character = state.character
 	if typeof(character) == "Instance" then
 		local root = character:FindFirstChild("HumanoidRootPart")
@@ -5795,6 +5799,7 @@ print("[Juice] feel pass 96 ready: respawn, rejoin and zone teleport clear the s
 print("[Juice] feel pass 97 ready: auto equip on join and respawn, phone tool button while riding or prompt open, backpack pickup, death drop respawn and double tap bind once with a clean look and no self-starting swing; bare hand and suspended clicks stay silent; no attribute is written")
 print("[Juice] feel pass 98 ready: higher and lower tier swaps while held, a swing on the swap frame and two quick swings across a swap clear old arcs and delayed old-tier sounds; hit beat, break sound and arc use the tier actually equipped; bare hand and suspended clicks stay silent; no attribute is written")
 print("[Juice] feel pass 99 ready: put away mid-swing silences juice, missing or unknown tier falls back to wood without error, and a join or rejoin load clears leftover arc, lean and delayed sound")
+print("[Juice] feel pass 100 ready: third-beat tier swap clears old arc and sound at once, and every head point syncs to the held tier with no lag")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))

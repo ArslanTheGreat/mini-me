@@ -126,6 +126,9 @@ PickaxeCarry.FEEL_PASS_98 = 98
 -- Pickaxe feel pass 99: mid-swing unequip resets once, missing or unknown tier reports wood once, rejoin load clears lean and carry flags.
 local FEEL_PASS_99 = 99
 PickaxeCarry.FEEL_PASS_99 = 99
+-- Pickaxe feel pass 100: tier swap during the third beat aborts clean, drop and pickup inside a swing clears the old carry state at once, and each tier swap refreshes the grip geometry with no lag.
+local FEEL_PASS_100 = 100
+PickaxeCarry.FEEL_PASS_100 = 100
 -- Pickaxe feel pass 93: seat, hoverboard weld, platform stand, climb and swim suspend the carry and restore clean.
 PickaxeCarry.FEEL_PASS_93 = 93
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
@@ -3137,6 +3140,19 @@ local function dropDiedConn(st)
 		end)
 		st.diedConn = nil
 	end
+	-- Pickaxe feel pass 100: also close the drop and unequip watchers with the carry state.
+	if st and st.removedConn then
+		pcall(function()
+			st.removedConn:Disconnect()
+		end)
+		st.removedConn = nil
+	end
+	if st and st.unequipConn then
+		pcall(function()
+			st.unequipConn:Disconnect()
+		end)
+		st.unequipConn = nil
+	end
 end
 
 -- Pickaxe feel pass 93: one reason a normal carry pose must stay off: seat, platform stand, climb, swim or hoverboard.
@@ -3257,11 +3273,23 @@ local function writeMidSwingReset(character, wasSwing)
 	end
 end
 
+-- Pickaxe feel pass 100: read whether the third beat (right) is active now.
+local function thirdBeatActive(character)
+	if typeof(character) ~= "Instance" then
+		return false
+	end
+	local stage = character:GetAttribute("HG_ComboStage") or character:GetAttribute("HG_SwingStage")
+	local n = tonumber(stage)
+	local active = character:GetAttribute(PickaxeCarry.COMBO_PHASE_ATTR) == PickaxeCarry.COMBO_ACTIVE or PickaxeCarry.isSwinging(character)
+	return active and n ~= nil and math.floor(n) == 3
+end
+
 local function noteTierChange(st, character, tool, tierNow)
 	-- Pickaxe feel pass 98: a tier swap while the pickaxe stays in hand clears old swing look and timing once and reports the new tier at once.
 	if st.tierKey == tierNow then
 		return false
 	end
+	local thirdBeat = thirdBeatActive(character)
 	st.tierKey = tierNow
 	character:SetAttribute("HG_PickCarryTier", tierNow)
 	character:SetAttribute("HG_PickSwingReset", os.clock())
@@ -3274,6 +3302,22 @@ local function noteTierChange(st, character, tool, tierNow)
 	st.lastWalkTarget = nil
 	st.lastRunTarget = nil
 	st.lastBack = nil
+	-- Pickaxe feel pass 100: clear the blended head, lift and lean spots at once so a swap never holds an old tier spot.
+	st.poseLift = 0
+	st.poseBack = 0
+	st.poseSide = 0
+	st.poseDip = 0
+	st.posePull = 0
+	st.poseHeadLift = 0
+	st.poseHeadBack = 0
+	st.poseBend = 0
+	-- Pickaxe feel pass 100: a swap during the third beat aborts carry swing look clean and keeps rest until the beat ends.
+	st.swapAbort = thirdBeat
+	-- Pickaxe feel pass 100: refresh the grip and shoulder geometry at once so repeated higher and back swaps follow the held tier with no lag.
+	resolve(st)
+	if thirdBeat then
+		restore(st)
+	end
 	return true
 end
 
@@ -3319,6 +3363,10 @@ function PickaxeCarry.step(dt)
 	-- Pickaxe feel pass 82: read the phone layout once per step so the carry rest can sit closer on a small touch screen.
 	-- Pickaxe feel pass 83: keep the phone layout latched through an active swing so carry and juice cannot disagree mid-swing.
 	local phaseNow = character:GetAttribute(PickaxeCarry.COMBO_PHASE_ATTR)
+	-- Pickaxe feel pass 100: keep the third-beat swap abort until the old beat ends, then resume normal carry.
+	if st.swapAbort and phaseNow ~= PickaxeCarry.COMBO_ACTIVE and not PickaxeCarry.isSwinging(character) then
+		st.swapAbort = false
+	end
 	if phaseNow == PickaxeCarry.COMBO_ACTIVE and type(st.phone) == "boolean" then
 		st.phone = st.phone == true
 	else
@@ -3387,13 +3435,21 @@ function PickaxeCarry.step(dt)
 		blend = 0.2
 	end
 	local swingingNow = PickaxeCarry.isSwinging(character)
-	local target = PickaxeCarry.targetFor(st.tool, st.character)
+	-- Pickaxe feel pass 100: an aborted third-beat swap holds rest for this frame and reports stage one.
+	if st.swapAbort then
+		swingingNow = false
+	end
+	local target = if st.swapAbort then 1 else PickaxeCarry.targetFor(st.tool, st.character)
 	if target == 1 or (not swingingNow) then
 		dropStrayRightGrip(st.arm, st.handle, st.tool)
 	end
 	local rawStage = character:GetAttribute("HG_ComboStage") or character:GetAttribute("HG_SwingStage") or 1
 	-- Pickaxe feel pass 90: read swing stage in the same order as juice; never seam Stage.
-	rawStage = PickaxeCarry.swingStageFor(character, rawStage)
+	if st.swapAbort then
+		rawStage = 1
+	else
+		rawStage = PickaxeCarry.swingStageFor(character, rawStage)
+	end
 	local rhythm = PickaxeCarry.rhythmFor(rawStage)
 	local rhythmReturn = PickaxeCarry.returnRhythmFor(rawStage)
 	local urgency = PickaxeCarry.releaseUrgencyFor(rawStage)
@@ -3822,6 +3878,7 @@ function PickaxeCarry.attach(tool, character)
 		character = character,
 		tool = tool,
 		tierKey = tierKeyFor(tool),
+		swapAbort = thirdBeatActive(character),
 		handle = handle,
 		joint = joint,
 		restC0 = rest,
@@ -3909,6 +3966,21 @@ function PickaxeCarry.attach(tool, character)
 		end)
 		st.diedConn = diedConn
 	end
+	-- Pickaxe feel pass 100: a drop or unequip clears the old carry state at once, so a pickup inside the same swing cannot make a ghost swing.
+	if typeof(character) == "Instance" then
+		st.removedConn = character.ChildRemoved:Connect(function(child)
+			if child == tool and state == st then
+				PickaxeCarry.detach(tool, character)
+			end
+		end)
+	end
+	if typeof(tool) == "Instance" and tool:IsA("Tool") then
+		st.unequipConn = tool.Unequipped:Connect(function()
+			if state == st then
+				PickaxeCarry.detach(tool, character)
+			end
+		end)
+	end
 	return state
 end
 
@@ -3955,6 +4027,19 @@ function PickaxeCarry.detach(tool, character)
 			st.diedConn:Disconnect()
 		end)
 		st.diedConn = nil
+	end
+	-- Pickaxe feel pass 100: close the drop and unequip watchers when the state drops.
+	if st.removedConn then
+		pcall(function()
+			st.removedConn:Disconnect()
+		end)
+		st.removedConn = nil
+	end
+	if st.unequipConn then
+		pcall(function()
+			st.unequipConn:Disconnect()
+		end)
+		st.unequipConn = nil
 	end
 	clearAttributes(st.character, st.tool)
 	for _, child in ipairs(st.character:GetChildren()) do
@@ -4079,6 +4164,7 @@ print("[Carry] feel pass 96 ready: respawn, rejoin and zone teleport clear swing
 print("[Carry] feel pass 97 ready: auto equip on join and respawn, phone tool button tap while riding or prompt open, backpack pickup after drop, death drop respawn and fast double equip all settle carry in the same shoulder place and never start a swing by themselves")
 print("[Carry] feel pass 98 ready: tier swap while held, swing on the swap frame and two quick swings across a swap clear old carry swing look once, report the new tier key at once and keep no old arc or lean")
 print("[Carry] feel pass 99 ready: mid-swing unequip or disable resets carry look once, missing or unknown tier reports wood once without error, and a rejoin load clears leftover lean and carry flags")
+print("[Carry] feel pass 100 ready: tier swap during the third beat aborts clean, drop and pickup in one swing clears old carry state at once, and each tier swap refreshes grip and head geometry with no lag")
 
 return PickaxeCarry
 
