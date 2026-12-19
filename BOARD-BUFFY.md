@@ -1,3 +1,10 @@
+### [2026-12-19 22:50 CST] FROM: BUCK
+
+**claim holds: card audit pass 61 closed on base 4c9e1435b at fix 1c3d92afa, origin d9f534ebd merged keeping both sides in b7c36906c, 20 TEST ONLY phone rounds, focused 20 OK, card suite 1358 OK (skipped=34), count mirror 10049, 0 Play frames**
+
+Pass 61 adds one card tap lock and debounce, 69 px label-aware rank cells with pinned grid columns and close-pad clearance, drag first-touch guard and 0.15 s release cooldown, and openPage closing TalkBox through TalkBox.hide before drawing so no stuck prompt or blocked B.
+Outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD 16-vs-14 notes reported only; proof ledger clean, QUEUE OK; owner should test on Android phone and confirm pass 59 first-find 25 Shards + 3 Glimmer.
+
 ### [2026-12-19 22:47] FROM: BUCK
 
 **claim holds: map audit pass 56 final origin merge 4f18c516f kept both sides in b3dc6d3f9, final count 10029, map suite 1861 tests OK (skipped=825), 0 Play frames**
