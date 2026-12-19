@@ -2706,3 +2706,13 @@ Pass 92 hardens the pooled hit sounds: three-sound pool comment fixed, delayed l
 ## Pass 93 suspended carry states (19 Dec 2026)
 
 Pass 93 handles the carried pickaxe while seated, on the owner's hoverboard, platform standing, climbing or swimming: carry suspends and restores arm and grip with no stray RightGrip, clears blend and motion state, cancels a held swing look and restores cleanly on dismount. Low frame gaps stay clamped. Full pass doc: `docs/PICKAXE-FEEL-PASS93.md`. Fix commit `3c6985a83`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
+## Pass 94 HG_Ride riding bridge (19 Dec 2026)
+
+Pass 94 treats HG_Ride (non-empty id on player or character) as riding exactly like HG_Riding true for hoverboard, skates, bike and reli_bike. Carry target, riding check and suspended reason read both; Juice keeps pass 93 watchers and adds HG_Ride watchers with respawn re-read. Switching attributes does not flicker; both gone clears; neither client writes either attribute. Full pass doc: `docs/PICKAXE-FEEL-PASS94.md`. Fix commit `98a3c1170`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
+## Pass 95 mid-swing interruptions (19 Dec 2026)
+
+Pass 95 covers mid-swing card/talk prompt open, tool swap or unequip mid-swing, fast pattern clicks, clicks while suspended, and a server hit one frame late. Carry and Juice detect HG_RevealCardOpen and HG_TalkBox TalkOpen, cancel held look at open, write suspended swing reset once, reset on detach, and skip a duplicate fallback arc for a late hit while keeping the hit look. Full pass doc: `docs/PICKAXE-FEEL-PASS95.md`. Fix commit `fac130d25`. TEST ONLY, 0 Studio Play frames, no save, no publish.

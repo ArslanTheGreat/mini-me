@@ -38,7 +38,7 @@ if not StateFn or not changedEvent then
 	return
 end
 
-local state = { girls = {}, party = { "miner" } }
+local state = { girls = {}, party = { "mica" } }
 local cardsOn = true
 -- pass 39: the redesigned face is wider and taller; the floating billboard grows to 4.0 studs wide
 -- and keeps the card's own shape
@@ -58,7 +58,7 @@ folder.Name = "GirlCompanions"
 folder.Parent = workspace
 
 -- floating cards live on their own parts, so they can trail and turn
-local cards = {} -- { part, gui, girlId, offset (CFrame), slot, sig }
+local cards = {} -- { part, gui, girlId, slot, sig }
 local smoothed = {} -- trail CFrame per card slot, cleared when cards rebuild
 local lastParty = ""
 

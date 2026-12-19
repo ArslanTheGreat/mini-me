@@ -1,0 +1,1 @@
+pickaxe feel pass 95 closed: prompt open suspends carry and cancels swing look, swap/unequip mid-swing resets once, late server hit keeps one look without second arc, rapid clicks each arc once

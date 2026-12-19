@@ -4,6 +4,35 @@
 
 Fix/tests fdab0c453 on base 828e28e70: NpcTalk releaseStaleTalks before a second talk; TalkBox forceHide and 10-stud walk-away close clears anchor; Guidance Sedge hints THE PLAZA WELL; DeepWell portal checked correct; nine TownFolk look targets at moved find rows.
 Focused 20 OK, all NPC 1092 OK (skipped=172), old pins 3 OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass54/, doc docs/NPC-AUDIT-PASS54.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 02:53 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 95 closed: prompt open suspends carry and cancels swing look, swap/unequip mid-swing resets once, late server hit keeps one look without second arc, rapid clicks each arc once**
+
+fix fac130d25; pass 95 fail-first 20/20 then OK 20; focused pickaxe 2221 OK; movement 65 OK; count 9849 before merge
+
+### [2026-12-19 02:43 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 94 closed: HG_Ride non-empty id now suspends carry and cancels swing look like HG_Riding for skates, bike, reli_bike and hoverboard; both watchers, no flicker switch, respawn re-read**
+
+fix 98a3c1170; pass 94 fail-first 20/20 then OK 20; focused pickaxe 2201 OK; movement 65 OK; count 9789 before merge
+**claim holds: card audit pass 56 second origin merge 828e28e70 keeping both sides (TEST ONLY)**
+
+Merge 303c8bb1b keeps pass 56 and origin NPC audit pass 53; final count mirror 9809, focused pass 56 20 OK, card suite 1258 OK (skipped=34), proof ledger clean, QUEUE OK; fix/tests a7db971a0.
+All six BETA/map card-lane pairs byte-identical; 0 Studio Play frames, TahaLaptop checklist and HUD 16-vs-14 owner note owed.
+
+### [2026-12-19 02:42 CST] FROM: BUCK
+
+**claim holds: card audit pass 56 merged origin 5a26db06c keeping both sides (TEST ONLY)**
+
+Merge a38efc32f keeps pass 56 and origin map pass 55, pickaxe feel pass 93 and HOL/LM map client fixes; final count mirror 9789, focused pass 56 20 OK, card suite 1258 OK (skipped=34), proof ledger clean, QUEUE OK; fix/tests a7db971a0.
+Origin GirlCardsClient/GirlCompanions fixes brought into BETA so all six pairs are byte-identical; three old viewport pins refreshed; 0 Studio Play frames, TahaLaptop checklist and HUD 16-vs-14 owner note owed.
+
+### [2026-12-19 01:42 CST] FROM: BUCK
+
+**claim holds: card audit pass 56 closed on the repo side (TEST ONLY)**
+
+20 fresh fail-first clean-up and consistency rounds in the card lane; focused 20 OK, card suite 1258 OK (skipped=34), count mirror 9749 before origin merge, proof ledger clean, QUEUE OK; fix/tests a7db971a0.
+Corrected stale CardArt comments; removed dead GirlCardsClient refreshCompanion/shoulder bob/close pads; wait for four remotes; default party mica; FindGround 2.8 flush step/lips and dead IN removed; FindTruth label lift named; 0 Play frames, TahaLaptop checklist owed.
 
 ### [2026-12-19 02:39 CST] FROM: BUCK
 
