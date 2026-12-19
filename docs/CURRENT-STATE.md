@@ -1,3 +1,11 @@
+## 2026-12-19 17:50 CST (Saturday) - pickaxe feel pass 102 closed (TEST ONLY)
+
+- Pass 102 fix `61a425065`: Juice mouse drag guard; Carry clears other pickaxes and old state on fast two-tool swap; Carry detach cleans swing and pose fields on impact swap and Juice drops old impact; Carry stowed per-tier grip X with matching C1 fallback for all eight tiers in hand and stowed. Protected `MineLifeClient` mouse press repeat and drag cancel stay outside-lane owner decisions; no listener added. Pass 98 Part A stands. 20 fail-first then 20 OK; focused pickaxe 2361 tests 195 failures 56 errors skipped 227 (2341 baseline + 20, same total 251 baseline, 0 new); pass 95/96/97/98 80 tests 20 outside-lane PhysicalMining failures; parser skipped 3; ledger/queue clean; proof captures/pickaxe-feel-pass102/. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+## Update 2026-12-19 (BUCK) - map audit pass 59 closed on the repo side: 20 fresh TEST ONLY rounds, focused 20 OK, map suite 1921 OK (skipped=825), count mirror 10294 after origin 12aa81c6b merged keeping both sides in d39671d8f (origin 10274 + 20), 0 Play frames
+
+- **Pass 59 closed (TEST ONLY).** `docs/MAP-AUDIT-PASS59.md`: fix/tests `6b6ad54f2`; real Wildlife headless proof saved under `captures/map-audit-pass58/wildlife-headless-proof.log` and pass 59 captures; per-listener Wildlife zone routing; TravelDoors per-listener hearing already correct (check log); ZoneSoundscape one bed per name and clean spawn respawn. 20 `map pass 59` TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`; 0 Studio Play frames; TahaLaptop Studio Play checklist for pass 59 items 1-4 and owed pass 45-58 items still owed.
+
 ## 2026-12-19 CST (Saturday) - card audit pass 65 closed (TEST ONLY)
 
 - Card audit pass 65 on base `28086325e` at fix/tests `9f2e93e0c`, fresh origin/main `28086325e` fetched before start and push: 29 non-mine find spots audited (0 inside geometry, 0 under map, 0 above head height, 59 close pairs under 14 studs reported with exact coordinates); watcher changed to one nearest un-met prompt with manual TakeFind, no auto-collect; one rank letter source `Roster.rankForRarity` with all 43 world labels matching card face and page; rejoin only prompts, player takes by hand, label already correct; focused 20 OK, card suite 1443 OK (skipped=34), real proof OK, count mirror 10274, 0 Studio Play frames.

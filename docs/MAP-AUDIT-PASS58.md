@@ -50,6 +50,7 @@ Scope is non-mine map sound lanes: map-only `projects/hidden-gems/src/client/Zon
 - Related checks: `Ran 6 tests in 0.001s OK` (`related.log`).
 - Own-lane pins: `Ran 180 tests in 0.026s OK` (`own-lane.log`).
 - Map suite: `Ran 1901 tests in 1.085s OK (skipped=825)` (`map-suite.log`), 0 failures, 0 errors.
+- Real Luau proof for Wildlife added in pass 59: `captures/map-audit-pass58/wildlife-headless-proof.log` -> `PASS59 WILDLIFE HEADLESS PROOF OK: in range plays, out of range never plays, no arrival burst, two players own zone`; loads the real Wildlife module with real Wildlife data and SoundAssets.
 - Stale Ride absence pins refreshed tests only: pass 54 rounds 06-17 and pass 55 rounds 01-13 (25 files) now check map `Ride.luau` keeps its fixes after origin landed BETA `Ride.luau`; `stale-pins.log` -> `Ran 40 tests in 0.004s OK`.
 - Luau parse check on the two edited files: 0 SyntaxError lines (`luau-parse.log`; unknown Roblox globals only).
 - Existing outside-lane parse errors reported not edited: `projects/hidden-gems-beta/src/client/FootIK.luau:226`, `Locomotion.luau:50`, `PlayerMoves.luau:611` (`test_all_luau_parse`).
@@ -69,4 +70,4 @@ None on this tree. The map suite is green at 1901 tests OK (skipped=825).
 
 ## Not proven
 
-Real Studio Play proof is owed on TahaLaptop Studio: this cloud chat has 0 Play frames. The Wildlife target has source checks and the 20 tests but no separate headless Luau run; the real Luau proof covers the ZoneSoundscape border, bench fade/mix and respawn cases. Owed pass 45-57 Studio Play items also stay owed. No save, no publish. TEST ONLY.
+Real Studio Play proof is owed on TahaLaptop Studio: this cloud chat has 0 Play frames. A real Wildlife headless Luau proof was added in pass 59 at `captures/map-audit-pass58/wildlife-headless-proof.log` (in-range play, out-of-range silence, no arrival burst, two players own zone); the pass 58 ZoneSoundscape proof covers the border, bench fade/mix and respawn cases. Owed pass 45-57 Studio Play items also stay owed. No save, no publish. TEST ONLY.

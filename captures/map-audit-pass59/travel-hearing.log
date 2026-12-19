@@ -1,0 +1,6 @@
+PASS59 TRAVEL PER-LISTENER OK
+source=projects/hidden-gems/Server/TravelDoors.luau PASS_SOUND.rollOff=48 minDistance=12 parent=rift
+Sound is world-positioned on the rift with RollOffMaxDistance=48 and RollOffMinDistance=12; no player or character parent.
+near listener hears at 0: gain=1.000
+edge listener attenuated at 48: gain=0.000
+far listener silent at 60: gain=0.000

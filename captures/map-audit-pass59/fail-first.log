@@ -1,0 +1,213 @@
+FEFEEFEEEEEEFFEEFFFE
+======================================================================
+ERROR: test_fix (test_map_pass59_round02.MapPass59Round02.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round02.py", line 17, in test_fix
+    s = (CAP58 / "wildlife-headless-proof.log").read_text(encoding="utf-8")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass58/wildlife-headless-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass59_round04.MapPass59Round04.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round04.py", line 17, in test_fix
+    s = (CAP58 / "wildlife-headless-proof.log").read_text(encoding="utf-8")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass58/wildlife-headless-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass59_round05.MapPass59Round05.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round05.py", line 17, in test_fix
+    s = (CAP58 / "wildlife-headless-proof.log").read_text(encoding="utf-8")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass58/wildlife-headless-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass59_round07.MapPass59Round07.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round07.py", line 18, in test_fix
+    fn = s[s.index("local function listener_folder("):s.index("local function make_listener_router(")]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+======================================================================
+ERROR: test_fix (test_map_pass59_round08.MapPass59Round08.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round08.py", line 18, in test_fix
+    fn = s[s.index("local function listener_folder("):s.index("local function make_listener_router(")]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+======================================================================
+ERROR: test_fix (test_map_pass59_round09.MapPass59Round09.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round09.py", line 18, in test_fix
+    router = s[s.index("local function make_listener_router("):s.index("local function build_one(")]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+======================================================================
+ERROR: test_fix (test_map_pass59_round10.MapPass59Round10.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round10.py", line 18, in test_fix
+    router = s[s.index("local function make_listener_router("):s.index("local function build_one(")]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+======================================================================
+ERROR: test_fix (test_map_pass59_round11.MapPass59Round11.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round11.py", line 18, in test_fix
+    router = s[s.index("local function make_listener_router("):s.index("local function build_one(")]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+======================================================================
+ERROR: test_fix (test_map_pass59_round12.MapPass59Round12.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round12.py", line 18, in test_fix
+    router = s[s.index("local function make_listener_router("):s.index("local function build_one(")]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+======================================================================
+ERROR: test_fix (test_map_pass59_round15.MapPass59Round15.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round15.py", line 23, in test_fix
+    self.assertIn("IN RANGE PLAYS: 1", (CAP58 / "wildlife-headless-proof.log").read_text(encoding="utf-8"))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass58/wildlife-headless-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass59_round16.MapPass59Round16.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round16.py", line 17, in test_fix
+    s = (CAP58 / "wildlife-headless-proof.log").read_text(encoding="utf-8")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass58/wildlife-headless-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass59_round20.MapPass59Round20.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round20.py", line 31, in test_fix
+    log = (CAP59 / "respawn-proof.log").read_text(encoding="utf-8")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass59/respawn-proof.log'
+
+======================================================================
+FAIL: test_fix (test_map_pass59_round01.MapPass59Round01.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round01.py", line 18, in test_fix
+    self.assertTrue(p.is_file(), str(p))
+AssertionError: False is not true : /workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass58/wildlife-headless-proof.log
+
+======================================================================
+FAIL: test_fix (test_map_pass59_round03.MapPass59Round03.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round03.py", line 18, in test_fix
+    self.assertIn("wildlife-headless-proof.log", readme)
+AssertionError: 'wildlife-headless-proof.log' not found in "# Map audit pass 58 proofs (TEST ONLY)\n\nPass 58 is 20 fresh TEST ONLY rounds for map sound lanes on main `17fee2765`, claimed with a Central-time `FROM: BUCK` heading before source edits. Fix/tests commit `4ec71e699`. Targets: one bed set at a zone border in the zone the player actually stands in; Cutting House bench indoor ambience quieter than the street with the street bed fading out inside; creature or bird sound silent when its zone is not loaded and no queued burst on arrival; respawn inside a zone with no duplicated bed and no restart gap. Scope: non-mine map sound lanes only. Mine, mine mouth, seams, seam colours and payout were not touched. Movement stayed closed: `FootIK.luau`, `Locomotion.luau` and `PlayerMoves.luau` parse errors are reported only and were not touched. Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau` and `PickaxeJuice.luau` were untouched; no Studio writes, save or publish.\n\nPairs: `projects/hidden-gems/src/client/ZoneSoundscape.luau` and `projects/hidden-gems/src/server/Wildlife.luau` are map-only modules with no BETA copy, so no BETA/map mine-block difference applies. Pass 57 ZoneSoundscape behaviour is preserved.\n\nChecks:\n- Failing first: `fail-first.log` -> `Ran 20 tests in 0.006s FAILED (failures=17, errors=3)`; all 20 new tests failed before the fixes.\n- Focused pass 58: `focused.log` -> `Ran 20 tests in 0.002s OK`.\n- Real Luau proof for ZoneSoundscape: `zone-headless-proof.log` -> `PASS58 ZONE HEADLESS PROOF OK: border single bed, bench fade/mix, respawn continuity` (`.tools/luau` runs the module with mocked Roblox services and exercises street to bench fade, cinder/abyss border conflicts, abyss respawn and stop).\n- Pass 57 ZoneSoundscape compatibility: `pass57-zs.log` -> `Ran 5 tests in 0.000s OK`.\n- Related checks: `related.log` -> `Ran 6 tests in 0.001s OK`.\n- Own-lane pins: `own-lane.log` -> `Ran 180 tests in 0.026s OK`.\n- Map suite: `map-suite.log` -> `Ran 1901 tests in 1.085s OK (skipped=825)`, 0 failures, 0 errors.\n- Luau parse check on edited files: `luau-parse.log` has 0 SyntaxError lines (unknown Roblox globals only). Existing outside-lane parse errors in `FootIK.luau`, `Locomotion.luau` and `PlayerMoves.luau` are reported only, not edited.\n- Count mirror: 10189 after origin `8dce1e2d6` merge keeping both sides in `e6d4ce2b3` (origin 10169 + 20 pass 58 tests); the merge refreshed 25 stale Ride absence pins tests only after origin landed BETA `Ride.luau`.\n- Stale Ride absence pins: `stale-pins.log` -> `Ran 40 tests in 0.004s OK` (pass 54/55 pin files tests only).\n- Proof rounds `round-01` to `round-20` each hold `report.md`, `evidence.json` and `checks.log`. 20 `map pass 58` TEST ONLY ledger rows. Doc `docs/MAP-AUDIT-PASS58.md`.\n- Real Studio Play proof on TahaLaptop is owed: 0 Studio Play frames in this cloud chat.\n"
+
+======================================================================
+FAIL: test_fix (test_map_pass59_round06.MapPass59Round06.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round06.py", line 18, in test_fix
+    self.assertIn('local WILDLIFE_AUDIO_FOLDER = "HiddenGemsWildlifeAudio"', s)
+AssertionError: 'local WILDLIFE_AUDIO_FOLDER = "HiddenGemsWildlifeAudio"' not found in '--!strict\n-- Server-built ambient wildlife. Every creature is a small anchored primitive model;\n-- the server owns its orbit and pulse cue, so clients cannot spawn or teleport fauna.\n-- This is intentionally cosmetic: no rewards, collisions or mining state depend on it.\n\nlocal Players = game:GetService("Players")\nlocal RunService = game:GetService("RunService")\nlocal ReplicatedStorage = game:GetService("ReplicatedStorage")\n\nlocal Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder\nlocal Layout = require(Shared:WaitForChild("ArchipelagoLayout"))\nlocal Sfx = require(Shared:WaitForChild("Sfx"))\nlocal SoundAssets = require(Shared:WaitForChild("SoundAssets"))\nlocal WildlifeData = require(Shared:WaitForChild("Wildlife"))\n\nlocal TAPERED = Enum.RollOffMode.InverseTapered\n\ntype State = {\n\tspecies: WildlifeData.Species,\n\tmodel: Model,\n\troot: BasePart,\n\tindex: number,\n\tcueAt: number,\n\tsound: any,\n\t-- Pass 58: the cue max distance, so a creature never calls into an unloaded or far zone.\n\trange: number,\n\t-- Travelled time, not wall clock: a pause slows this, so the creature idles in place\n\t-- without the orbit changing shape.\n\tprogress: number,\n\t-- Wall clock at the last startle, and the direction it scurried.\n\tstartleAt: number,\n\tstartleX: number,\n\tstartleZ: number,\n\t-- The cue\'s own speed multiplied by the per-creature drift.\n\tpitch: number,\n\tlabel: BillboardGui?,\n}\n\nexport type Context = {\n\tnotify: ((player: Player, message: string) -> ())?,\n}\n\nlocal folder: Folder? = nil\nlocal states: { State } = {}\nlocal connection: RBXScriptConnection? = nil\nlocal context: Context? = nil\n\nlocal function new_sound(): Sound\n\treturn Instance.new("Sound")\nend\n\n-- Pass 58: the cue carries its own audible range; a bad cue falls back to 80 studs.\nlocal function cue_range(species): number\n\tlocal ok, cue = pcall(SoundAssets.cue, species.cue)\n\tlocal max = if ok and type(cue) == "table" then cue.maxDistance else nil\n\tif type(max) == "number" and max == max and max > 0 and max ~= math.huge then\n\t\treturn max\n\tend\n\treturn 80\nend\n\nlocal function part(\n\tmodel: Model,\n\tname: string,\n\tsize: Vector3,\n\tposition: Vector3,\n\tcolor: Color3,\n\tmaterial: Enum.Material\n): Part\n\tlocal item = Instance.new("Part")\n\titem.Name = name\n\titem.Size = size\n\titem.Position = position\n\titem.Color = color\n\titem.Material = material\n\titem.Anchored = true\n\titem.CanCollide = false\n\titem.CanQuery = false\n\titem.CanTouch = false\n\titem.TopSurface = Enum.SurfaceType.Smooth\n\titem.BottomSurface = Enum.SurfaceType.Smooth\n\titem.Parent = model\n\treturn item\nend\n\nlocal function build_walker(species: WildlifeData.Species, model: Model, color: Color3, accent: Color3): BasePart\n\tlocal scale = species.size\n\tlocal body = part(model, "Body", Vector3.new(scale * 0.8, scale * 0.62, scale * 1.45), Vector3.zero, color, Enum.Material.SmoothPlastic)\n\tbody.Shape = Enum.PartType.Ball\n\tpart(model, "Head", Vector3.new(scale * 0.48, scale * 0.46, scale * 0.55), Vector3.new(0, scale * 0.42, scale * 0.82), accent, Enum.Material.SmoothPlastic)\n\tfor _, x in { -1, 1 } do\n\t\tpart(\n\t\t\tmodel,\n\t\t\t"Eye",\n\t\t\tVector3.new(scale * 0.09, scale * 0.09, scale * 0.07),\n\t\t\tVector3.new(x * scale * 0.17, scale * 0.48, scale * 1.08),\n\t\t\tColor3.fromRGB(22, 28, 34),\n\t\t\tEnum.Material.Neon\n\t\t)\n\tend\n\tif species.id == "pine_stag" then\n\t\tfor _, x in { -1, 1 } do\n\t\t\tlocal antler = part(\n\t\t\t\tmodel,\n\t\t\t\t"Antler",\n\t\t\t\tVector3.new(scale * 0.07, scale * 0.62, scale * 0.07),\n\t\t\t\tVector3.new(x * scale * 0.3, scale * 0.8, scale * 0.78),\n\t\t\t\taccent,\n\t\t\t\tEnum.Material.SmoothPlastic\n\t\t\t)\n\t\t\tantler.CFrame = antler.CFrame * CFrame.Angles(0, 0, math.rad(x * -22))\n\t\tend\n\telseif species.id == "meadow_hopper" then\n\t\tfor _, x in { -1, 1 } do\n\t\t\tlocal ear = part(\n\t\t\t\tmodel,\n\t\t\t\t"Ear",\n\t\t\t\tVector3.new(scale * 0.1, scale * 0.55, scale * 0.1),\n\t\t\t\tVector3.new(x * scale * 0.18, scale * 0.95, scale * 0.8),\n\t\t\t\taccent,\n\t\t\t\tEnum.Material.SmoothPlastic\n\t\t\t)\n\t\t\tear.CFrame = ear.CFrame * CFrame.Angles(math.rad(x * -8), 0, 0)\n\t\tend\n\telseif species.id == "emberling" then\n\t\tlocal glow = part(model, "EmberCore", Vector3.new(scale * 0.38, scale * 0.22, scale * 0.38), Vector3.new(0, scale * 0.35, 0), accent, Enum.Material.Neon)\n\t\tlocal light = Instance.new("PointLight")\n\t\tlight.Range = scale * 8\n\t\tlight.Brightness = 0.9\n\t\tlight.Color = accent\n\t\tlight.Parent = glow\n\tend\n\tfor _, x in { -1, 1 } do\n\t\tfor _, z in { -0.42, 0.42 } do\n\t\t\tpart(\n\t\t\t\tmodel,\n\t\t\t\t"Leg",\n\t\t\t\tVector3.new(scale * 0.16, scale * 0.7, scale * 0.16),\n\t\t\t\tVector3.new(x * scale * 0.27, -scale * 0.52, z * scale),\n\t\t\t\tcolor,\n\t\t\t\tEnum.Material.SmoothPlastic\n\t\t\t)\n\t\tend\n\tend\n\tpart(model, "Tail", Vector3.new(scale * 0.2, scale * 0.2, scale * 0.55), Vector3.new(0, scale * 0.18, -scale * 0.86), accent, Enum.Material.SmoothPlastic)\n\treturn body\nend\n\nlocal function build_swimmer(species: WildlifeData.Species, model: Model, color: Color3, accent: Color3): BasePart\n\tlocal scale = species.size\n\tlocal body = part(model, "Body", Vector3.new(scale * 1.2, scale * 0.34, scale * 1.55), Vector3.zero, color, Enum.Material.SmoothPlastic)\n\tbody.Shape = Enum.PartType.Ball\n\tpart(model, "TailFin", Vector3.new(scale * 0.9, scale * 0.08, scale * 0.65), Vector3.new(0, 0, -scale * 1.02), accent, Enum.Material.Neon)\n\tfor _, x in { -1, 1 } do\n\t\tpart(model, "Eye", Vector3.new(scale * 0.08, scale * 0.08, scale * 0.06), Vector3.new(x * scale * 0.3, scale * 0.08, scale * 0.68), Color3.fromRGB(16, 24, 30), Enum.Material.Neon)\n\tend\n\tfor _, x in { -1, 1 } do\n\t\tlocal fin = part(model, "Fin", Vector3.new(scale * 0.75, scale * 0.07, scale * 0.32), Vector3.new(x * scale * 0.62, 0, -scale * 0.16), accent, Enum.Material.SmoothPlastic)\n\t\tfin.CFrame = fin.CFrame * CFrame.Angles(0, 0, math.rad(x * 18))\n\tend\n\treturn body\nend\n\nlocal function build_flyer(species: WildlifeData.Species, model: Model, color: Color3, accent: Color3): BasePart\n\tlocal scale = species.size\n\tlocal body = part(model, "Body", Vector3.new(scale * 1.05, scale * 0.34, scale * 1.7), Vector3.zero, color, Enum.Material.SmoothPlastic)\n\tbody.Shape = Enum.PartType.Ball\n\tfor _, x in { -1, 1 } do\n\t\tlocal wing = part(\n\t\t\tmodel,\n\t\t\t"Wing",\n\t\t\tVector3.new(scale * 1.75, scale * 0.07, scale * 0.7),\n\t\t\tVector3.new(x * scale * 1.08, 0, -scale * 0.06),\n\t\t\taccent,\n\t\t\tEnum.Material.Neon\n\t\t)\n\t\twing.CFrame = wing.CFrame * CFrame.Angles(0, math.rad(x * 16), math.rad(x * -9))\n\tend\n\tpart(model, "Tail", Vector3.new(scale * 0.18, scale * 0.16, scale * 0.7), Vector3.new(0, 0, -scale * 0.94), accent, Enum.Material.SmoothPlastic)\n\tfor _, x in { -1, 1 } do\n\t\tpart(model, "Eye", Vector3.new(scale * 0.08, scale * 0.08, scale * 0.06), Vector3.new(x * scale * 0.32, scale * 0.06, scale * 0.68), Color3.fromRGB(20, 24, 28), Enum.Material.Neon)\n\tend\n\treturn body\nend\n\nlocal function placed(species: WildlifeData.Species, point: WildlifeData.Point): Vector3\n\tlocal mapped = Layout.place(species.biome, point)\n\t-- The sky rays used to circle the small Y 82 islands. Keep them above the new Y 330\n\t-- island\'s grass instead of at its surface.\n\tlocal lift = if species.biome == "Skyreach" then 18 else 0\n\treturn Vector3.new(mapped.x, mapped.y + lift, mapped.z)\nend\n\nlocal function make_label(root: BasePart, species: WildlifeData.Species, height: number): BillboardGui?\n\tlocal ok, built = pcall(function()\n\t\tlocal billboard = Instance.new("BillboardGui")\n\t\tbillboard.Name = "ScanLabel"\n\t\tbillboard.Size = UDim2.fromOffset(190, 22)\n\t\tbillboard.StudsOffset = Vector3.new(0, height, 0)\n\t\tbillboard.AlwaysOnTop = false\n\t\tbillboard.MaxDistance = 34\n\t\tbillboard.Enabled = false\n\t\tlocal text = Instance.new("TextLabel")\n\t\ttext.Name = "Line"\n\t\ttext.Size = UDim2.fromScale(1, 1)\n\t\ttext.BackgroundTransparency = 1\n\t\ttext.Font = Enum.Font.GothamBold\n\t\ttext.Text = WildlifeData.scan_label(species)\n\t\ttext.TextColor3 = Color3.fromRGB(238, 246, 250)\n\t\ttext.TextStrokeColor3 = Color3.fromRGB(8, 12, 18)\n\t\ttext.TextStrokeTransparency = 0.35\n\t\ttext.TextSize = 11\n\t\ttext.TextScaled = false\n\t\ttext.Parent = billboard\n\t\tbillboard.Parent = root\n\t\treturn billboard\n\tend)\n\tif ok and built then\n\t\treturn built\n\tend\n\twarn(string.format("[wildlife] label for %s unavailable: %s", species.id, tostring(built)))\n\treturn nil\nend\n\nlocal function build_one(species: WildlifeData.Species, index: number): State?\n\tlocal model = Instance.new("Model")\n\tmodel.Name = string.format("%s_%02d", species.name, index)\n\tmodel:SetAttribute("Wildlife", true)\n\tmodel:SetAttribute("SpeciesId", species.id)\n\tmodel:SetAttribute("Biome", species.biome)\n\n\tlocal color = Color3.fromRGB(species.color[1], species.color[2], species.color[3])\n\tlocal accent = Color3.fromRGB(species.accent[1], species.accent[2], species.accent[3])\n\tlocal body = if species.kind == "walker"\n\t\tthen build_walker(species, model, color, accent)\n\t\telseif species.kind == "swimmer"\n\t\tthen build_swimmer(species, model, color, accent)\n\t\telse\n\t\t\tbuild_flyer(species, model, color, accent)\n\tmodel.PrimaryPart = body\n\tmodel.Parent = folder\n\n\tlocal start = placed(species, WildlifeData.orbit(species, index, 0))\n\tlocal baseY = start.y + (if species.kind == "walker" then species.size * 0.88 else 0)\n\tmodel:PivotTo(CFrame.new(start.x, baseY, start.z))\n\n\tlocal ok, sound = pcall(Sfx.make, SoundAssets, body, species.cue, new_sound, TAPERED)\n\tlocal pitch = WildlifeData.pitch_drift(species, index)\n\tif ok and sound then\n\t\t-- WaterLap is also a looping ambience cue. A creature call is a one-shot, so it\n\t\t-- must explicitly clear the loop flag before the timed Play calls below.\n\t\tsound.Looped = false\n\t\t-- One cue, many creatures: the drift keeps two hoppers from sounding identical.\n\t\tsound.PlaybackSpeed = SoundAssets.cue(species.cue).speed * pitch\n\telse\n\t\t-- A missing cue must not take the whole world down; the creature remains visible.\n\t\twarn(string.format("[wildlife] cue %s unavailable: %s", species.cue, tostring(sound)))\n\t\tsound = nil\n\tend\n\n\tlocal state: State = {\n\t\tspecies = species,\n\t\tmodel = model,\n\t\troot = body,\n\t\tindex = index,\n\t\tcueAt = os.clock() + species.cueInterval * (0.35 + index / species.count),\n\t\tsound = sound,\n\t\trange = cue_range(species),\n\t\tprogress = 0,\n\t\tstartleAt = -math.huge,\n\t\tstartleX = 0,\n\t\tstartleZ = 0,\n\t\tpitch = pitch,\n\t\tlabel = make_label(body, species, species.size * 1.35),\n\t}\n\t-- A scan is a cosmetic interaction: it plays the creature call and shows a toast.\n\t-- The server owns the prompt, so a client cannot spawn or move the creature.\n\tlocal prompt = Instance.new("ProximityPrompt")\n\tprompt.Name = "ScanPrompt"\n\tprompt.ActionText = "Scan"\n\tprompt.ObjectText = species.name\n\tprompt.HoldDuration = 0.35\n\tprompt.MaxActivationDistance = 10\n\tprompt.RequiresLineOfSight = false\n\tprompt.Parent = body\n\tprompt.Triggered:Connect(function(player)\n\t\tlocal scans = player:GetAttribute("Scans")\n\t\tplayer:SetAttribute("Scans", (if type(scans) == "number" then scans else 0) + 1)\n\t\tif context and context.notify then\n\t\t\tcontext.notify(player, string.format("Scanned the %s · +5 field notes", species.name))\n\t\tend\n\t\tif state.sound then\n\t\t\tstate.sound:Play()\n\t\tend\n\tend)\n\treturn state\nend\n\n-- Nearest player to a creature, plus the flat direction that points away from them.\n-- Players are walked once per creature; the roster is small (19 bodies) and this keeps\n-- the startle and the label on one shared read.\nlocal function nearest_player(position: Vector3): (number, Vector3)\n\tlocal best = math.huge\n\tlocal away = Vector3.zero\n\tfor _, other in Players:GetPlayers() do\n\t\tlocal character = other.Character\n\t\tlocal root = character and character:FindFirstChild("HumanoidRootPart")\n\t\tif root and root:IsA("BasePart") then\n\t\t\tlocal offset = position - root.Position\n\t\t\tlocal distance = offset.Magnitude\n\t\t\tif distance < best then\n\t\t\t\tbest = distance\n\t\t\t\tlocal flat = Vector3.new(offset.X, 0, offset.Z)\n\t\t\t\taway = if flat.Magnitude > 0.01 then flat.Unit else Vector3.zero\n\t\t\tend\n\t\tend\n\tend\n\treturn best, away\nend\n\nlocal function update(delta: number): ()\n\tlocal now = os.clock()\n\tlocal step = math.clamp(delta, 0, 0.25)\n\tfor _, state in states do\n\t\tlocal species = state.species\n\t\t-- A pause slows the travelling clock, so the creature stops where it stands and\n\t\t-- resumes the same ring afterwards. The orbit helper itself is untouched.\n\t\tstate.progress += step * WildlifeData.pause_factor(species, state.index, now)\n\t\tlocal point = placed(species, WildlifeData.orbit(species, state.index, state.progress))\n\t\tlocal baseY = point.y + (if species.kind == "walker" then species.size * 0.88 else 0)\n\t\tlocal position = Vector3.new(point.x, baseY, point.z)\n\n\t\tlocal distance, away = nearest_player(position)\n\t\tlocal inZone = distance <= state.range\n\t\tlocal sinceStartle = now - state.startleAt\n\t\tlocal hop = WildlifeData.startle_hop(species, sinceStartle)\n\t\tlocal scurry = WildlifeData.scurry(species, sinceStartle, state.startleX, state.startleZ)\n\t\tposition += Vector3.new(scurry.x, WildlifeData.hop(species, state.index, now) + hop, scurry.z)\n\n\t\tlocal angle = species.phase + state.progress * species.speed / species.radius\n\t\tlocal tangent = Vector3.new(-math.sin(angle), 0, math.cos(angle))\n\t\t-- The primitive models put their head on local +Z. CFrame.lookAt aims its local\n\t\t-- -Z at the target, so aim at the point behind the creature to face it forward.\n\t\tlocal cf = CFrame.lookAt(position, position - tangent)\n\t\tcf = cf * CFrame.Angles(0, 0, math.rad(WildlifeData.lean(species, state.index, now)))\n\t\tif species.kind == "flyer" then\n\t\t\tcf = cf * CFrame.Angles(0, 0, math.sin(now * 1.7 + species.phase) * math.rad(12))\n\t\tend\n\t\tstate.model:PivotTo(cf)\n\n\t\t-- Pass 58: a creature calls only while a player is in its zone. With nobody in range\n\t\t-- the cue stays silent and cueAt moves forward, so an arrival never gets a queued burst.\n\t\tif state.sound then\n\t\t\tif not inZone then\n\t\t\t\tstate.cueAt = now + species.cueInterval\n\t\t\t\tif state.sound.IsPlaying then\n\t\t\t\t\tstate.sound:Stop()\n\t\t\t\tend\n\t\t\telse\n\t\t\t\t-- A startle is a reaction, not a second call loop: one chirp, then a 2.6 s rest.\n\t\t\t\tif distance <= WildlifeData.startle_radius(species) and sinceStartle > 2.6 then\n\t\t\t\t\tstate.startleAt = now\n\t\t\t\t\tstate.startleX = away.X\n\t\t\t\t\tstate.startleZ = away.Z\n\t\t\t\t\tstate.sound:Play()\n\t\t\t\t\tstate.cueAt = now + species.cueInterval\n\t\t\t\tend\n\t\t\t\tif now >= state.cueAt then\n\t\t\t\t\tif not state.sound.IsPlaying then\n\t\t\t\t\t\tstate.sound:Play()\n\t\t\t\t\tend\n\t\t\t\t\tstate.cueAt = now + species.cueInterval\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\t\tif state.label then\n\t\t\tstate.label.Enabled = distance <= 26\n\t\tend\n\tend\nend\n\nlocal Wildlife = {}\n\nfunction Wildlife.build(parent: Instance): Folder\n\t-- A second build must not leave a duplicate roster moving in place. Tear the previous\n\t-- folder down first; its prompts and labels go with it.\n\tif folder and folder.Parent then\n\t\tfolder:Destroy()\n\tend\n\tstates = {}\n\tlocal built = Instance.new("Folder")\n\tbuilt.Name = "Wildlife"\n\tbuilt.Parent = parent\n\tbuilt:SetAttribute("SpeciesCount", #WildlifeData.list())\n\tfolder = built\n\tstates = {}\n\tfor _, species in WildlifeData.list() do\n\t\tfor index = 1, species.count do\n\t\t\tlocal state = build_one(species, index)\n\t\t\tif state then\n\t\t\t\ttable.insert(states, state)\n\t\t\tend\n\t\tend\n\tend\n\tbuilt:SetAttribute("CreatureCount", #states)\n\treturn built\nend\n\nfunction Wildlife.start(ctx: Context?): ()\n\tcontext = ctx\n\tif connection then\n\t\treturn\n\tend\n\tconnection = RunService.Heartbeat:Connect(update)\nend\n\nfunction Wildlife.stop(): ()\n\tif connection then\n\t\tconnection:Disconnect()\n\t\tconnection = nil\n\tend\nend\n\nreturn Wildlife\n'
+
+======================================================================
+FAIL: test_fix (test_map_pass59_round13.MapPass59Round13.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round13.py", line 21, in test_fix
+    self.assertIn("make_listener_router(species, cue, pitch, cue_range(species))", build)
+AssertionError: 'make_listener_router(species, cue, pitch, cue_range(species))' not found in 'local function build_one(species: WildlifeData.Species, index: number): State?\n\tlocal model = Instance.new("Model")\n\tmodel.Name = string.format("%s_%02d", species.name, index)\n\tmodel:SetAttribute("Wildlife", true)\n\tmodel:SetAttribute("SpeciesId", species.id)\n\tmodel:SetAttribute("Biome", species.biome)\n\n\tlocal color = Color3.fromRGB(species.color[1], species.color[2], species.color[3])\n\tlocal accent = Color3.fromRGB(species.accent[1], species.accent[2], species.accent[3])\n\tlocal body = if species.kind == "walker"\n\t\tthen build_walker(species, model, color, accent)\n\t\telseif species.kind == "swimmer"\n\t\tthen build_swimmer(species, model, color, accent)\n\t\telse\n\t\t\tbuild_flyer(species, model, color, accent)\n\tmodel.PrimaryPart = body\n\tmodel.Parent = folder\n\n\tlocal start = placed(species, WildlifeData.orbit(species, index, 0))\n\tlocal baseY = start.y + (if species.kind == "walker" then species.size * 0.88 else 0)\n\tmodel:PivotTo(CFrame.new(start.x, baseY, start.z))\n\n\tlocal ok, sound = pcall(Sfx.make, SoundAssets, body, species.cue, new_sound, TAPERED)\n\tlocal pitch = WildlifeData.pitch_drift(species, index)\n\tif ok and sound then\n\t\t-- WaterLap is also a looping ambience cue. A creature call is a one-shot, so it\n\t\t-- must explicitly clear the loop flag before the timed Play calls below.\n\t\tsound.Looped = false\n\t\t-- One cue, many creatures: the drift keeps two hoppers from sounding identical.\n\t\tsound.PlaybackSpeed = SoundAssets.cue(species.cue).speed * pitch\n\telse\n\t\t-- A missing cue must not take the whole world down; the creature remains visible.\n\t\twarn(string.format("[wildlife] cue %s unavailable: %s", species.cue, tostring(sound)))\n\t\tsound = nil\n\tend\n\n\tlocal state: State = {\n\t\tspecies = species,\n\t\tmodel = model,\n\t\troot = body,\n\t\tindex = index,\n\t\tcueAt = os.clock() + species.cueInterval * (0.35 + index / species.count),\n\t\tsound = sound,\n\t\trange = cue_range(species),\n\t\tprogress = 0,\n\t\tstartleAt = -math.huge,\n\t\tstartleX = 0,\n\t\tstartleZ = 0,\n\t\tpitch = pitch,\n\t\tlabel = make_label(body, species, species.size * 1.35),\n\t}\n\t-- A scan is a cosmetic interaction: it plays the creature call and shows a toast.\n\t-- The server owns the prompt, so a client cannot spawn or move the creature.\n\tlocal prompt = Instance.new("ProximityPrompt")\n\tprompt.Name = "ScanPrompt"\n\tprompt.ActionText = "Scan"\n\tprompt.ObjectText = species.name\n\tprompt.HoldDuration = 0.35\n\tprompt.MaxActivationDistance = 10\n\tprompt.RequiresLineOfSight = false\n\tprompt.Parent = body\n\tprompt.Triggered:Connect(function(player)\n\t\tlocal scans = player:GetAttribute("Scans")\n\t\tplayer:SetAttribute("Scans", (if type(scans) == "number" then scans else 0) + 1)\n\t\tif context and context.notify then\n\t\t\tcontext.notify(player, string.format("Scanned the %s · +5 field notes", species.name))\n\t\tend\n\t\tif state.sound then\n\t\t\tstate.sound:Play()\n\t\tend\n\tend)\n\treturn state\nend\n\n-- Nearest player to a creature, plus the flat direction that points away from them.\n-- Players are walked once per creature; the roster is small (19 bodies) and this keeps\n-- the startle and the label on one shared read.\n'
+
+======================================================================
+FAIL: test_fix (test_map_pass59_round14.MapPass59Round14.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round14.py", line 20, in test_fix
+    self.assertIn("if state.sound and state.sound.Sync then", update)
+AssertionError: 'if state.sound and state.sound.Sync then' not found in 'local function update(delta: number): ()\n\tlocal now = os.clock()\n\tlocal step = math.clamp(delta, 0, 0.25)\n\tfor _, state in states do\n\t\tlocal species = state.species\n\t\t-- A pause slows the travelling clock, so the creature stops where it stands and\n\t\t-- resumes the same ring afterwards. The orbit helper itself is untouched.\n\t\tstate.progress += step * WildlifeData.pause_factor(species, state.index, now)\n\t\tlocal point = placed(species, WildlifeData.orbit(species, state.index, state.progress))\n\t\tlocal baseY = point.y + (if species.kind == "walker" then species.size * 0.88 else 0)\n\t\tlocal position = Vector3.new(point.x, baseY, point.z)\n\n\t\tlocal distance, away = nearest_player(position)\n\t\tlocal inZone = distance <= state.range\n\t\tlocal sinceStartle = now - state.startleAt\n\t\tlocal hop = WildlifeData.startle_hop(species, sinceStartle)\n\t\tlocal scurry = WildlifeData.scurry(species, sinceStartle, state.startleX, state.startleZ)\n\t\tposition += Vector3.new(scurry.x, WildlifeData.hop(species, state.index, now) + hop, scurry.z)\n\n\t\tlocal angle = species.phase + state.progress * species.speed / species.radius\n\t\tlocal tangent = Vector3.new(-math.sin(angle), 0, math.cos(angle))\n\t\t-- The primitive models put their head on local +Z. CFrame.lookAt aims its local\n\t\t-- -Z at the target, so aim at the point behind the creature to face it forward.\n\t\tlocal cf = CFrame.lookAt(position, position - tangent)\n\t\tcf = cf * CFrame.Angles(0, 0, math.rad(WildlifeData.lean(species, state.index, now)))\n\t\tif species.kind == "flyer" then\n\t\t\tcf = cf * CFrame.Angles(0, 0, math.sin(now * 1.7 + species.phase) * math.rad(12))\n\t\tend\n\t\tstate.model:PivotTo(cf)\n\n\t\t-- Pass 58: a creature calls only while a player is in its zone. With nobody in range\n\t\t-- the cue stays silent and cueAt moves forward, so an arrival never gets a queued burst.\n\t\tif state.sound then\n\t\t\tif not inZone then\n\t\t\t\tstate.cueAt = now + species.cueInterval\n\t\t\t\tif state.sound.IsPlaying then\n\t\t\t\t\tstate.sound:Stop()\n\t\t\t\tend\n\t\t\telse\n\t\t\t\t-- A startle is a reaction, not a second call loop: one chirp, then a 2.6 s rest.\n\t\t\t\tif distance <= WildlifeData.startle_radius(species) and sinceStartle > 2.6 then\n\t\t\t\t\tstate.startleAt = now\n\t\t\t\t\tstate.startleX = away.X\n\t\t\t\t\tstate.startleZ = away.Z\n\t\t\t\t\tstate.sound:Play()\n\t\t\t\t\tstate.cueAt = now + species.cueInterval\n\t\t\t\tend\n\t\t\t\tif now >= state.cueAt then\n\t\t\t\t\tif not state.sound.IsPlaying then\n\t\t\t\t\t\tstate.sound:Play()\n\t\t\t\t\tend\n\t\t\t\t\tstate.cueAt = now + species.cueInterval\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\t\tif state.label then\n\t\t\tstate.label.Enabled = distance <= 26\n\t\tend\n\tend\nend\n\n'
+
+======================================================================
+FAIL: test_fix (test_map_pass59_round17.MapPass59Round17.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round17.py", line 26, in test_fix
+    self.assertTrue((CAP59 / "travel-hearing.log").is_file())
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_fix (test_map_pass59_round18.MapPass59Round18.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round18.py", line 18, in test_fix
+    self.assertTrue(p.is_file(), str(p))
+AssertionError: False is not true : /workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass59/travel-hearing.log
+
+======================================================================
+FAIL: test_fix (test_map_pass59_round19.MapPass59Round19.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass59_round19.py", line 19, in test_fix
+    self.assertIn('local want = "CinderBed_" .. name', fn)
+AssertionError: 'local want = "CinderBed_" .. name' not found in 'local function ensure_bed(name: string): Sound?\n\tlocal existing = beds[name]\n\tif existing then\n\t\treturn existing\n\tend\n\tlocal cueName = layerIds[name]\n\tlocal cue = if cueName then SoundAssets.cue(cueName) else nil\n\tif not cue then\n\t\treturn nil\n\tend\n\tlocal sound = Instance.new("Sound")\n\tsound.Name = "CinderBed_" .. name\n\tsound.SoundId = cue.id\n\tsound.Looped = true\n\tsound.PlaybackSpeed = speeds[name] or 0.5\n\tsound.Volume = 0\n\tsound.Parent = folder\n\tbeds[name] = sound\n\treturn sound\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.004s
+
+FAILED (failures=8, errors=12)
