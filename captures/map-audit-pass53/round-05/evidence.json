@@ -1,0 +1,15 @@
+{
+  "pass": 53,
+  "round": 5,
+  "map_file": "projects/hidden-gems-beta/src/server/CuttingHouse.luau",
+  "map_copy": "projects/hidden-gems/Server/CuttingHouse.luau",
+  "area": "GiveCore bag cap",
+  "fault": "CuttingControl GiveCore had no profile type guard and no bag cap, so spam could grow the core list without limit.",
+  "fix": "Guard a non-table profile and cores, cap the probe at 100 cores and return \"bag full\" beyond it.",
+  "test": "scripts/test/test_map_pass53_round05.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "09f343d7e",
+  "studio_play_frames": 0,
+  "test_only": true
+}

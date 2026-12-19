@@ -1,0 +1,15 @@
+{
+  "pass": 53,
+  "round": 1,
+  "map_file": "projects/hidden-gems-beta/src/server/CuttingHouse.luau",
+  "map_copy": "projects/hidden-gems/Server/CuttingHouse.luau",
+  "area": "CuttingControl allowlist",
+  "fault": "CuttingControl accepted any player, so a normal first player could run owner-only probes.",
+  "fix": "Add probeAllowed(who) using Config.devAllow and refuse a non-allowed player quietly with \"not allowed\".",
+  "test": "scripts/test/test_map_pass53_round01.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "09f343d7e",
+  "studio_play_frames": 0,
+  "test_only": true
+}

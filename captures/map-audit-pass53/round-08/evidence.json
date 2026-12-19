@@ -1,0 +1,15 @@
+{
+  "pass": 53,
+  "round": 8,
+  "map_file": "projects/hidden-gems-beta/src/server/Claim.luau",
+  "map_copy": "projects/hidden-gems/Server/Claim.luau",
+  "area": "ClaimControl allowlist",
+  "fault": "ClaimControl hooks always acted for Players:GetPlayers()[1], so a normal first player could be claimed or simulated for.",
+  "fix": "Add controlPlayer() that returns only a Config.devAllow player; all four action hooks use it; hook rate limits stay for round 9.",
+  "test": "scripts/test/test_map_pass53_round08.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "09f343d7e",
+  "studio_play_frames": 0,
+  "test_only": true
+}
