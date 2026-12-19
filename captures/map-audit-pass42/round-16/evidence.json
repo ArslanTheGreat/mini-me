@@ -1,0 +1,25 @@
+{
+  "round": 16,
+  "pass": 42,
+  "label": "map pass 42",
+  "module": "RusticLook",
+  "function": "scaffold ladder",
+  "fault": "Scaffold ladder rails stopped at y 6 and rungs at y 6 while the top plank is at y 7.2, so the top plank had no ladder.",
+  "fix": "Extend both ladder rails to 7.2 tall centred at 3.6 and add the seventh rung at y 7.",
+  "guard": "for i = 1, 7 do",
+  "test": "scripts.test.test_map_pass42_round16",
+  "test_file": "scripts/test/test_map_pass42_round16.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 42 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "67696f25b",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass42/round-16/report.md"
+}

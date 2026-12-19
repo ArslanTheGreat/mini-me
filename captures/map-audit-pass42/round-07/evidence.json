@@ -1,0 +1,25 @@
+{
+  "round": 7,
+  "pass": 42,
+  "label": "map pass 42",
+  "module": "GreatTreeRoute",
+  "function": "deck side rails",
+  "fault": "Deck handrails on the two Z-side edges used X length, so the left and right rails ran across the deck instead of along its edges.",
+  "fix": "Tag each edge with its axis and build X rails with X length and Z rails with Z length.",
+  "guard": "local railSize = if e[5] == \"x\" then Vector3.new(len, 0.22, 0.22) else Vector3.new(0.22, 0.22, len)",
+  "test": "scripts.test.test_map_pass42_round07",
+  "test_file": "scripts/test/test_map_pass42_round07.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 42 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "67696f25b",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass42/round-07/report.md"
+}

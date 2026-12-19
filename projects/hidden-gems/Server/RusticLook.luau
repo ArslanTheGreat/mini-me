@@ -633,7 +633,9 @@ local function deck(cf, size, parent)
 		end
 			strap(CFrame.new(px, cf.Y - size.Y / 2 - 1.2, pz), heights)
 			-- knee brace, slanted in to the post
-			part("Deck brace", CFrame.new(px - sx * 1.6, cf.Y - 2.2, pz) * CFrame.Angles(0, 0, sx * 0.6), Vector3.new(0.4, 3.2, 0.4), P.timberDark, M.WoodPlanks, heights)
+			local braceHalf = 1.6 * math.cos(0.6)
+			local braceRun = 1.6 * math.sin(0.6)
+			part("Deck brace", CFrame.new(px - sx * braceRun, cf.Y - size.Y / 2 - braceHalf, pz) * CFrame.Angles(0, 0, sx * 0.6), Vector3.new(0.4, 3.2, 0.4), P.timberDark, M.WoodPlanks, heights)
 		end
 	end
 	-- rail on the open edges
@@ -696,8 +698,10 @@ local function ropeBridge(cf, length, parent)
 	end
 	bdeck.CanCollide = true
 	bdeck.CanQuery = true
-	for i = 0, math.floor(length / 8) do
-		part("Bridge slat", cf * CFrame.new(0, 0.32, -length / 2 + i * 8), Vector3.new(6, 0.14, 0.6), P.timberDark, M.WoodPlanks, bridge)
+	local slatCount = math.max(1, math.floor(length / 8))
+	for i = 0, slatCount do
+		local slatZ = -length / 2 + (length * i) / slatCount
+		part("Bridge slat", cf * CFrame.new(0, 0.32, slatZ), Vector3.new(6, 0.14, 0.6), P.timberDark, M.WoodPlanks, bridge)
 	end
 	for _, sx in ipairs({ -1, 1 }) do
 		local rope = part("Bridge rope", cf * CFrame.new(sx * 2.9, 3.6, 0), Vector3.new(0.22, 0.22, length), P.stoneWarm, M.Fabric, bridge)
@@ -777,7 +781,7 @@ local function windlass(x, z, top, parent)
 	part("Windlass drum", cf * CFrame.new(0, 3.1, 0) * CFrame.Angles(0, 0, math.pi / 2), Vector3.new(1.1, 3.2, 1.1), P.timberMid, M.WoodPlanks, g)
 	part("Windlass rope", cf * CFrame.new(0, 2.2, 0), Vector3.new(0.2, 2.2, 0.2), P.stoneWarm, M.Fabric, g)
 	part("Windlass bucket", cf * CFrame.new(0, 1.0, 0), Vector3.new(1.1, 1.2, 1.1), P.rust, M.CorrodedMetal, g)
-	part("Windlass crank", cf * CFrame.new(1.9, 3.1, 0), Vector3.new(0.22, 0.22, 1.4), P.rust, M.CorrodedMetal, g)
+	part("Windlass crank", cf * CFrame.new(1.72, 3.1, 0), Vector3.new(0.22, 0.22, 1.4), P.rust, M.CorrodedMetal, g)
 	stats.props += 1
 	return true
 end
@@ -796,9 +800,9 @@ local function scaffold(x, y, z, parent)
 		part("Scaffold brace", cf * CFrame.new(0, i * 2.4 - 1.2, 0) * CFrame.Angles(0, 0, 0.7), Vector3.new(0.3, 5, 0.3), P.timberDark, M.WoodPlanks, g)
 		strap(cf * CFrame.new(2.2, i * 2.4, 0), g)
 	end
-	part("Ladder rail", cf * CFrame.new(-2.9, 3, 0), Vector3.new(0.22, 6, 0.22), P.timberDark, M.WoodPlanks, g)
-	part("Ladder rail", cf * CFrame.new(-2.9, 3, 1.0), Vector3.new(0.22, 6, 0.22), P.timberDark, M.WoodPlanks, g)
-	for i = 1, 6 do
+	part("Ladder rail", cf * CFrame.new(-2.9, 3.6, 0), Vector3.new(0.22, 7.2, 0.22), P.timberDark, M.WoodPlanks, g)
+	part("Ladder rail", cf * CFrame.new(-2.9, 3.6, 1.0), Vector3.new(0.22, 7.2, 0.22), P.timberDark, M.WoodPlanks, g)
+	for i = 1, 7 do
 		part("Ladder rung", cf * CFrame.new(-2.9, i, 0.5) * CFrame.Angles(math.pi / 2, 0, 0), Vector3.new(0.14, 1, 0.14), P.timberMid, M.WoodPlanks, g)
 	end
 	stats.props += 1
@@ -838,7 +842,7 @@ local function lanternString(x1, x2, z, y, parent)
 	local count = math.floor(span / 6)
 	for i = 1, count do
 		local px = x1 + (i - 0.5) * (span / count)
-		local pane = part("Hanging lantern", CFrame.new(px, y + 4.9, z), Vector3.new(0.6, 0.8, 0.6), P.glass, M.Glass, g)
+		local pane = part("Hanging lantern", CFrame.new(px, y + 5.14, z), Vector3.new(0.6, 0.8, 0.6), P.glass, M.Glass, g)
 		if not pane then
 			continue
 		end
@@ -866,9 +870,13 @@ local function cart(x, z, top, parent)
 	part("Cart bed", cf * CFrame.new(0, 1.4, 0), Vector3.new(5.6, 0.4, 3), P.timberMid, M.WoodPlanks, g)
 	part("Cart side", cf * CFrame.new(0, 2.1, 1.4), Vector3.new(5.6, 1.2, 0.24), P.timberMid, M.WoodPlanks, g)
 	part("Cart side", cf * CFrame.new(0, 2.1, -1.4), Vector3.new(5.6, 1.2, 0.24), P.timberMid, M.WoodPlanks, g)
-	part("Cart wheel", cf * CFrame.new(1.9, 1.1, 1.7) * CFrame.Angles(math.pi / 2, 0, 0), Vector3.new(2.2, 0.3, 2.2), P.timberDark, M.WoodPlanks, g)
-	-- the broken one: tilted, sunk, half off
-	part("Cart wheel broken", cf * CFrame.new(-2.0, 0.7, 2.0) * CFrame.Angles(math.pi / 2, 0, 0.5) * CFrame.Angles(0, 0, 0.2), Vector3.new(2.0, 0.28, 2.0), P.timberDark, M.WoodPlanks, g)
+	for _, side in ipairs({ -1, 1 }) do
+		part("Cart wheel", cf * CFrame.new(1.9, 1.1, side * 1.7) * CFrame.Angles(math.pi / 2, 0, 0), Vector3.new(2.2, 0.3, 2.2), P.timberDark, M.WoodPlanks, g)
+	end
+	-- the broken pair: tilted, sunk, half off, on both sides
+	for _, side in ipairs({ -1, 1 }) do
+		part("Cart wheel broken", cf * CFrame.new(-2.0, 0.7, side * 2.0) * CFrame.Angles(math.pi / 2, 0, 0.5) * CFrame.Angles(0, 0, 0.2), Vector3.new(2.0, 0.28, 2.0), P.timberDark, M.WoodPlanks, g)
+	end
 	part("Cart shaft", cf * CFrame.new(-3.3, 1.5, 0) * CFrame.Angles(0, 0, 0.25), Vector3.new(2.4, 0.24, 0.24), P.timberDark, M.WoodPlanks, g)
 	part("Cart strap", cf * CFrame.new(1.0, 1.6, 0), Vector3.new(0.3, 0.3, 3.1), P.rust, M.CorrodedMetal, g)
 	stats.props += 1
@@ -884,11 +892,11 @@ local function shrine(x, z, top, parent)
 		return false
 	end
 	local g = folder("Shrine", parent)
-	part("Shrine back", cf * CFrame.new(0, 1.7, -0.4), Vector3.new(2.6, 2.8, 0.3), P.stoneGrey, M.Slate, g)
-	part("Shrine shelf", cf * CFrame.new(0, 0.9, 0.3), Vector3.new(2.6, 0.26, 1.2), P.stoneWarm, M.Slate, g)
+	part("Shrine back", cf * CFrame.new(0, 1.4, -0.4), Vector3.new(2.6, 2.8, 0.3), P.stoneGrey, M.Slate, g)
+	part("Shrine shelf", cf * CFrame.new(0, 0.13, 0.3), Vector3.new(2.6, 0.26, 1.2), P.stoneWarm, M.Slate, g)
 	for i = -1, 1 do
-		part("Candle", cf * CFrame.new(i * 0.7, 1.35, 0.3), Vector3.new(0.22, 0.7, 0.22), P.plaster, M.Concrete, g)
-		local flame = part("Candle flame", cf * CFrame.new(i * 0.7, 1.78, 0.3), Vector3.new(0.16, 0.24, 0.16), P.flame, M.Neon, g)
+		part("Candle", cf * CFrame.new(i * 0.7, 0.61, 0.3), Vector3.new(0.22, 0.7, 0.22), P.plaster, M.Concrete, g)
+		local flame = part("Candle flame", cf * CFrame.new(i * 0.7, 1.04, 0.3), Vector3.new(0.16, 0.24, 0.16), P.flame, M.Neon, g)
 		if flame then
 			local light = Instance.new("PointLight")
 			light.Color = P.flame
@@ -900,7 +908,7 @@ local function shrine(x, z, top, parent)
 			stats.lanterns += 1
 		end
 	end
-	part("Shrine cloth", cf * CFrame.new(0, 2.6, 0.1), Vector3.new(2.2, 0.5, 0.14), P.plaster, M.Fabric, g)
+	part("Shrine cloth", cf * CFrame.new(0, 2.5, 0.1), Vector3.new(2.2, 0.5, 0.14), P.plaster, M.Fabric, g)
 	stats.props += 1
 	return true
 end
@@ -924,11 +932,12 @@ local function cratesAndSacks(x, z, top, parent)
 	return true
 end
 
-local function mossPatch(x, y, z, sx, sz, parent)
+local function mossPatch(x, y, z, sx, sz, parent, yaw)
 	if type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number" or type(sx) ~= "number" or type(sz) ~= "number" or typeof(parent) ~= "Instance" or x ~= x or y ~= y or z ~= z or sx ~= sx or sz ~= sz or math.abs(x) == math.huge or math.abs(y) == math.huge or math.abs(z) == math.huge or math.abs(sx) == math.huge or math.abs(sz) == math.huge then
 		return
 	end
-	part("Moss patch", CFrame.new(x, y, z) * CFrame.Angles(0, math.random(-1, 1) * 0.2, 0), Vector3.new(sx, 0.18, sz), P.moss, M.LeafyGrass, parent)
+	local turn = if type(yaw) == "number" and yaw == yaw and math.abs(yaw) ~= math.huge then yaw else 0
+	part("Moss patch", CFrame.new(x, y, z) * CFrame.Angles(0, turn + math.random(-1, 1) * 0.2, 0), Vector3.new(sx, 0.18, sz), P.moss, M.LeafyGrass, parent)
 end
 
 function Look.props()
@@ -968,8 +977,13 @@ function Look.props()
 			break
 		end
 		if d:IsA("BasePart") and string.find(d.Name, "Wall") and d.Size.Y > 4 then
-			local face = d.Position + Vector3.new(0, -d.Size.Y / 2 + 1.2, d.Size.Z / 2 + 0.12)
-			mossPatch(d.Position.X, face.Y, face.Z, d.Size.X * 0.8, 0.9, moss)
+			if d.Size.X >= d.Size.Z then
+				local face = d.Position + Vector3.new(0, -d.Size.Y / 2 + 1.2, d.Size.Z / 2 + 0.12)
+				mossPatch(d.Position.X, face.Y, face.Z, d.Size.X * 0.8, 0.9, moss, 0)
+			else
+				local face = d.Position + Vector3.new(d.Size.X / 2 + 0.12, -d.Size.Y / 2 + 1.2, d.Position.Z)
+				mossPatch(face.X, face.Y, d.Position.Z, d.Size.Z * 0.8, 0.9, moss, math.pi / 2)
+			end
 			n += 1
 		end
 	end
@@ -1004,7 +1018,7 @@ local function ropeCoil(x, z, top, parent)
 	if not cf then
 		return false
 	end
-	part("Rope coil", cf * CFrame.new(0, 0.35, 0), Vector3.new(1.6, 0.6, 1.6), P.stoneWarm, M.Fabric, parent)
+	part("Rope coil", cf * CFrame.new(0, 0.3, 0), Vector3.new(1.6, 0.6, 1.6), P.stoneWarm, M.Fabric, parent)
 	part("Rope coil", cf * CFrame.new(0.2, 0.75, 0.1) * CFrame.Angles(0, 0.5, 0), Vector3.new(1.3, 0.4, 1.3), P.brass, M.Fabric, parent)
 	stats.clutter += 1
 	return true

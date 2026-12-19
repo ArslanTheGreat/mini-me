@@ -259,7 +259,7 @@ local function crownSpots()
 			local ground = trunk and groundUnder(trunk.Position.X, trunk.Position.Z) or nil
 			local base = trunk and (trunk.Position.Y - trunk.Size.Y / 2) or nil
 			local tip = trunk and Vector3.new(trunk.Position.X, trunk.Position.Y + trunk.Size.Y / 2, trunk.Position.Z) or nil
-			if trunk and tip and ground and base - ground <= 2 then
+			if trunk and tip and ground and base >= ground - 1 and base - ground <= 2 then
 				-- RusticForms already puts a Canopy layer on its trees. That is a crown, not a bare
 				-- spot: count it and do not build a second crown over it.
 				if not crownAlreadyThere(tip, trunk) then
@@ -310,7 +310,7 @@ local function shrub(pos, size, s)
 	end
 	local n = 3 + (s % 4)
 	for i = 1, n do
-		local cf = CFrame.new(pos.X + (((s + i * 3) % 5) - 2) * 0.7, pos.Y - size.Y * 0.2 + (i % 2) * 0.4, pos.Z + (((s + i * 7) % 5) - 2) * 0.7)
+		local cf = CFrame.new(pos.X + (((s + i * 3) % 5) - 2) * 0.7, pos.Y - size.Y * 0.2 + (i % 2) * 0.35, pos.Z + (((s + i * 7) % 5) - 2) * 0.7)
 			* CFrame.Angles(math.rad(((s + i * 13) % 50) - 25), math.rad((s * 5 + i * 47) % 360), math.rad(((s + i * 7) % 40) - 20))
 		part("Shrub plate", cf, Vector3.new(size.X * (0.9 - i * 0.08), 0.35, size.Z * (0.8 - i * 0.06)), (i % 2 == 0) and P.mossDeep or P.olive, M.LeafyGrass)
 	end
@@ -321,7 +321,7 @@ local function flower(pos, size, s)
 	if typeof(pos) ~= "Vector3" or typeof(size) ~= "Vector3" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
 		return
 	end
-	part("Stem", CFrame.new(pos.X, pos.Y + 0.4, pos.Z), Vector3.new(0.12, 1.1, 0.12), P.mossDeep, M.LeafyGrass)
+	part("Stem", CFrame.new(pos.X, pos.Y + 0.55, pos.Z), Vector3.new(0.12, 1.1, 0.12), P.mossDeep, M.LeafyGrass)
 	local petals = 4 + (s % 2)
 	local colour = ({ P.petalA, P.petalB, P.petalC, P.petalD })[(s % 4) + 1]
 	for i = 1, petals do
@@ -345,9 +345,12 @@ local function ivy(pos, size, s)
 		local cf = CFrame.new(pos.X, top - len / 2, pos.Z) * CFrame.Angles(0, math.rad(((s + i) % 30) - 15), math.rad(((s + i * 3) % 8) - 4))
 		part("Ivy strip", cf, Vector3.new(size.X * 0.5, len, 0.16), (i % 2 == 0) and P.moss or P.mossDeep, M.LeafyGrass)
 	end
-	-- a few hanging ends
-	for i = 1, 3 do
-		local cf = CFrame.new(pos.X + (((s + i * 5) % 7) - 3) * 0.5, pos.Y - h * 0.42 - 0.5, pos.Z + (((s + i * 3) % 5) - 2) * 0.3)
+	-- a few hanging ends, each one at the bottom of a strip
+	for i = 1, strips do
+		local len = h * (0.3 + ((s + i) % 4) * 0.1)
+		local top = pos.Y + h * 0.4 - (i - 1) * h * 0.28
+		local stripBottom = top - len
+		local cf = CFrame.new(pos.X, stripBottom - 0.55, pos.Z) * CFrame.Angles(0, math.rad(((s + i) % 30) - 15), math.rad(((s + i * 3) % 8) - 4))
 		part("Ivy end", cf, Vector3.new(0.3, 1.1, 0.14), P.moss, M.LeafyGrass)
 	end
 end
@@ -369,6 +372,8 @@ local function cloud(pos, size, s, mist)
 	end
 	-- the cut corners: two smaller slabs, offset, so no edge is round
 	part("Cloud edge", CFrame.new(pos.X - w * 0.28, pos.Y + 0.5, pos.Z + size.Z * 0.2) * CFrame.Angles(0, math.rad((s % 40) - 20), 0),
+		Vector3.new(w * 0.4, 0.9, size.Z * 0.7), col, M.SmoothPlastic, mist and 0.8 or 0.55)
+	part("Cloud edge", CFrame.new(pos.X + w * 0.28, pos.Y + 0.5, pos.Z - size.Z * 0.2) * CFrame.Angles(0, math.rad(-((s % 40) - 20)), 0),
 		Vector3.new(w * 0.4, 0.9, size.Z * 0.7), col, M.SmoothPlastic, mist and 0.8 or 0.55)
 end
 
@@ -422,22 +427,21 @@ function Shapes.start()
 		local list = buckets[g.name]
 		local built, hidden = 0, 0
 		for i, d in ipairs(list) do
-			if i > g.cap then
-				break
+			if i <= g.cap then
+				local s = seed(d.Position)
+				local before = added
+				local mist = (d.Name == "MistBank")
+				if g.name == "crowns" then
+					-- The old crown balls are hidden and nothing is built here: a crown comes from its own
+					-- spot below, never from the height of an old ball.
+					_uncrowned += 1
+				elseif g.name == "clouds" then
+					cloud(d.Position, d.Size, s, mist)
+				else
+					g.build(d.Position, d.Size, s)
+				end
+				built += added - before
 			end
-			local s = seed(d.Position)
-			local before = added
-			local mist = (d.Name == "MistBank")
-			if g.name == "crowns" then
-				-- The old crown balls are hidden and nothing is built here: a crown comes from its own
-				-- spot below, never from the height of an old ball.
-									_uncrowned += 1
-			elseif g.name == "clouds" then
-				cloud(d.Position, d.Size, s, mist)
-			else
-				g.build(d.Position, d.Size, s)
-			end
-			built += added - before
 			d.Transparency = 1
 			d.CastShadow = false
 			d:SetAttribute("HG_HidBy", "RusticShapes")
