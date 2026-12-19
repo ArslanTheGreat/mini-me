@@ -1,6 +1,6 @@
 # Card audit pass 63 - roster integrity, totals, starter/data sync and art fallback (TEST ONLY)
 
-Pass 63 follows card audit pass 62 (`d5958bc72`) and keeps earlier passes intact. Pass 63 started on `d5958bc72`; fix/tests commit `4b2375b14`; fresh origin/main `d5958bc72` (0 ahead / 0 behind before push); final count mirror `10169` (origin `10149` + 20 pass 63 tests). This pass checks the roster itself instead of the UI. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+Pass 63 follows card audit pass 62 (`d5958bc72`) and keeps earlier passes intact. Pass 63 started on `d5958bc72`; fix/tests commit `4b2375b14`; fresh origin/main `8dce1e2d6` (pickaxe feel pass 100 and pass 59 first-find fix) was merged keeping both sides in `0e6798763`; final count mirror `10189` (origin `10169` + 20 pass 63 tests). This pass checks the roster itself instead of the UI. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
 ## Findings and fixes
 
@@ -101,7 +101,9 @@ Pass 63 follows card audit pass 62 (`d5958bc72`) and keeps earlier passes intact
 - Focused pass 63 after fix: `Ran 20 tests OK` (`captures/card-audit-pass63/focused.log`).
 - Card suite: `Ran 1398 tests OK (skipped=34)` (`captures/card-audit-pass63/card-suite.log`).
 - Real proof: `captures/card-audit-pass63/real-proof.log`.
-- Count mirror: final `10169` Python tests (origin `10149` + 20 pass 63 tests); README and progress mirror updated; `test_count_mirror.py` passes.
+- Fresh `origin/main` fetch before push: `origin/main` advanced to `8dce1e2d6` (pickaxe feel pass 100 and pass 59 first-find fix) and was merged keeping both sides in `0e6798763`; both sides kept.
+- Merged tree after `0e6798763`: focused pass 63 `Ran 20 tests OK`, card suite `Ran 1398 tests OK (skipped=34)` (`captures/card-audit-pass63/focused-merged.log`, `captures/card-audit-pass63/card-suite-merged.log`).
+- Count mirror: final `10189` Python tests (origin `10169` + 20 pass 63 tests); README and progress mirror updated; `test_count_mirror.py` passes.
 - `python3 scripts/proof_ledger.py --check`: clean after 20 TEST ONLY rows added.
 - `python3 scripts/queue_check.py`: `QUEUE OK`.
 - Heading via `scripts/post_heading.py`: Central-time `FROM: BUCK` heading names the open claim.
