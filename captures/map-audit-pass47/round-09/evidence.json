@@ -1,0 +1,16 @@
+{
+  "pass": 47,
+  "round": 9,
+  "map_file": "projects/hidden-gems-beta/src/server/GreatTreeRoute.luau",
+  "map_copy": "projects/hidden-gems/Server/GreatTreeRoute.luau",
+  "function": "deck()",
+  "fault": "Great Tree closed deck edges had only a 3.6 handrail that a player could jump.",
+  "fix": "Add a clear collidable 10-tall Route edge guard on every closed deck edge, keeping the visible handrail and post look.",
+  "guard": "Route edge guard",
+  "test": "scripts/test/test_map_pass47_round09.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "1a75f7633",
+  "studio_play_frames": 0,
+  "test_only": true
+}

@@ -1,0 +1,16 @@
+{
+  "pass": 47,
+  "round": 18,
+  "map_file": "projects/hidden-gems-beta/src/server/FallSave.luau",
+  "map_copy": "projects/hidden-gems/Server/FallSave.luau",
+  "function": "SPOTS",
+  "fault": "Fall recovery had no named safe spot for the bough deck, hollow or lookout.",
+  "fix": "Add the bough deck at (4160, 34, 786), the hollow at (4160, 34, 779) and the lookout at (4160, 41, 762).",
+  "guard": "bough/hollow/lookout spots",
+  "test": "scripts/test/test_map_pass47_round18.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "1a75f7633",
+  "studio_play_frames": 0,
+  "test_only": true
+}

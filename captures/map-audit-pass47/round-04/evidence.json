@@ -1,0 +1,16 @@
+{
+  "pass": 47,
+  "round": 4,
+  "map_file": "projects/hidden-gems-beta/src/server/RusticLook.luau",
+  "map_copy": "projects/hidden-gems/Server/RusticLook.luau",
+  "function": "stair()",
+  "fault": "Pass 46 stair guard stood on one side only and was 3.6 tall, so a player could jump the low guard or the visible side rail.",
+  "fix": "Add clear 8-tall guards on both sides of every step, under the visible rails and with the same stair look.",
+  "guard": "Stair guard",
+  "test": "scripts/test/test_map_pass47_round04.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "1a75f7633",
+  "studio_play_frames": 0,
+  "test_only": true
+}

@@ -1,0 +1,16 @@
+{
+  "pass": 47,
+  "round": 20,
+  "map_file": "projects/hidden-gems-beta/src/server/Claim.luau",
+  "map_copy": "projects/hidden-gems/Server/Claim.luau",
+  "function": "scanSpots()",
+  "fault": "Claim scanSpots rays did not respect CanCollide, so after pass 46 made the plot pad collidable it could be placed on a non-collidable awning or slab with no real floor under it.",
+  "fix": "Set RespectCanCollide true on the scan RaycastParams and OverlapParams.",
+  "guard": "scan respects collision",
+  "test": "scripts/test/test_map_pass47_round20.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "1a75f7633",
+  "studio_play_frames": 0,
+  "test_only": true
+}

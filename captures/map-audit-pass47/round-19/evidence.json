@@ -1,0 +1,16 @@
+{
+  "pass": 47,
+  "round": 19,
+  "map_file": "projects/hidden-gems-beta/src/server/TravelDoors.luau",
+  "map_copy": "projects/hidden-gems/Server/TravelDoors.luau",
+  "function": "groundAt()/floorAt()/placeOnArrival()",
+  "fault": "TravelDoors groundAt and arrival used a ray that can pass through CanQuery=false floors and fell back to the guess height, which could stand a door or arrival over open air.",
+  "fix": "Add floorAt with a 2.5 x 16 x 2.5 overlap column fallback under the ray; groundAt uses it; placeOnArrival uses floorAt and refuses to move a player when no floor is found.",
+  "guard": "floorAt overlap probe",
+  "test": "scripts/test/test_map_pass47_round19.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "1a75f7633",
+  "studio_play_frames": 0,
+  "test_only": true
+}

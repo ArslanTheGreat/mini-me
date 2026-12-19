@@ -1,0 +1,16 @@
+{
+  "pass": 47,
+  "round": 15,
+  "map_file": "projects/hidden-gems-beta/src/server/FallSave.luau",
+  "map_copy": "projects/hidden-gems/Server/FallSave.luau",
+  "function": "SPOTS",
+  "fault": "Fall recovery had no named safe spot for the rope bridge.",
+  "fix": "Add the rope bridge named safe spot at (3760, 10, 904).",
+  "guard": "the rope bridge spot",
+  "test": "scripts/test/test_map_pass47_round15.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "1a75f7633",
+  "studio_play_frames": 0,
+  "test_only": true
+}

@@ -1,3 +1,8 @@
+## 2026-12-18 23:41 CST - map audit pass 47 closed (TEST ONLY)
+
+- Map audit pass 47 landed on main `b594903fa` (pass 46) with fix/tests `1a75f7633`: 20 fresh fail-first non-mine guard, head clearance, jump-stuck, travel door and fall recovery rounds in RusticFinish, RusticLook, GreatTreeRoute, FallSave, TravelDoors and Claim; focused 20 OK; own-lane pins 140 OK (stale pins refreshed in test_map_pass45_round01/02/03/05/10, test_map_pass46_round02, test_map_pass28_round06, test_map_pass3_round7); map suite 1681 tests with 66 pre-existing outside-lane failures and 1 error; count mirror 9129; proof ledger clean; queue_check OK; 20 map pass 47 TEST ONLY ledger rows; proof captures/map-audit-pass47/; doc docs/MAP-AUDIT-PASS47.md; 5 BETA/map pairs byte-identical, FallSave map copy got the same fixes.
+- Owed: TahaLaptop Studio Play check of pass 47 items 1-5 in docs/MAP-AUDIT-PASS47.md (0 Studio Play frames), plus owed pass 45 and pass 46 Studio Play items; TEST ONLY, no Studio writes, no save, no publish.
+
 ## 2026-12-18 23:15 CST - map audit pass 46 closed (TEST ONLY)
 
 - Map audit pass 46 landed on main `ead809ae6` with fix/tests `ec943d64d`: 20 fresh fail-first non-mine edge and boundary rounds in RusticLook, RusticFinish, RouteScan, HoleGrid, Claim, CuttingHouse, ServerGuard, FallSave, TravelDoors and Clutter; focused 20 OK; own-lane pins 120 OK (stale pin refreshed in test_map_pass43_round04); map suite 1661 tests with 66 pre-existing outside-lane failures and 1 error; count mirror 9009; proof ledger clean; queue_check OK; 20 map pass 46 TEST ONLY ledger rows; proof captures/map-audit-pass46/; doc docs/MAP-AUDIT-PASS46.md; 7 BETA/map pairs byte-identical, HoleGrid/ServerGuard/FallSave map copies got the same fixes.

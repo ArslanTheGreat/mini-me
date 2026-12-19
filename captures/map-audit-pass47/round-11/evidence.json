@@ -1,0 +1,16 @@
+{
+  "pass": 47,
+  "round": 11,
+  "map_file": "projects/hidden-gems-beta/src/server/GreatTreeRoute.luau",
+  "map_copy": "projects/hidden-gems/Server/GreatTreeRoute.luau",
+  "function": "flight()",
+  "fault": "Both X flights had only low step rails and no clear side guards, so a player could jump off the side.",
+  "fix": "Add clear 8-tall Route side guards down both sides of every step.",
+  "guard": "Route side guard",
+  "test": "scripts/test/test_map_pass47_round11.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "1a75f7633",
+  "studio_play_frames": 0,
+  "test_only": true
+}
