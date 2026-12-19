@@ -1,6 +1,6 @@
 # Card audit pass 62 - 20 fresh fail-first phone card rounds (TEST ONLY)
 
-Pass 62 follows card audit pass 61 (`b798906e9`) and keeps earlier passes intact. Pass 62 started on `b798906e9`; fresh `origin/main` was fetched before start and stayed at `b798906e9` (0 ahead / 0 behind); fix/tests commit `5162ef7dd`; final count mirror `10069` (origin `10049` + 20 pass 62 tests). This pass is about the Android phone: all 43 names fit the card name row, card title and detail line at the narrowest supported phone width; ALL and every rank count after a filter switch and back; the companion returning once in the right place after B hide, page open, page close mid reveal and B again; and a locked card showing no art or girl name and opening nothing on tap. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+Pass 62 follows card audit pass 61 (`b798906e9`) and keeps earlier passes intact. Pass 62 started on `b798906e9`; fix/tests commit `5162ef7dd`; fresh `origin/main` `b96ed8a66` (pickaxe feel passes 98-99, NPC audit pass 56 and map audit pass 57 plus their merges/docs) was merged keeping both sides in `f062d1ffd`; final count mirror `10149` (origin `10129` + 20 pass 62 tests). This pass is about the Android phone: all 43 names fit the card name row, card title and detail line at the narrowest supported phone width; ALL and every rank count after a filter switch and back; the companion returning once in the right place after B hide, page open, page close mid reveal and B again; and a locked card showing no art or girl name and opening nothing on tap. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
 ## Findings and fixes
 
@@ -26,8 +26,9 @@ Pass 62 follows card audit pass 61 (`b798906e9`) and keeps earlier passes intact
 - Clean base `b798906e9`: 20 pass 62 tests failed first, `Ran 20 tests FAILED (failures=20)` (`captures/card-audit-pass62/fail-first.log`).
 - Focused pass 62 after fix: `Ran 20 tests OK` (`captures/card-audit-pass62/focused.log`).
 - Card suite: `Ran 1378 tests OK (skipped=34)` (`captures/card-audit-pass62/card-suite.log`).
-- Fresh `origin/main` fetch before start and before push: `origin/main` stayed `b798906e9` (0 ahead / 0 behind), no merge needed; both sides kept.
-- Count mirror: final `10069` Python tests (origin `10049` + 20 pass 62 tests); README and progress mirror updated; `test_count_mirror.py` passes.
+- Fresh `origin/main` fetch before push: `origin/main` had advanced to `b96ed8a66` (pickaxe feel passes 98-99, NPC audit pass 56 and map audit pass 57 plus their merges/docs) and was merged keeping both sides in `f062d1ffd`; both sides kept.
+- Merged tree after `f062d1ffd`: focused pass 62 `Ran 20 tests OK`, card suite `Ran 1378 tests OK (skipped=34)` (`captures/card-audit-pass62/focused-merged.log`, `captures/card-audit-pass62/card-suite-merged.log`).
+- Count mirror: final `10149` Python tests (origin `10129` + 20 pass 62 tests); README and progress mirror updated; `test_count_mirror.py` passes.
 - `python3 scripts/proof_ledger.py --check`: clean after 20 TEST ONLY rows added.
 - `python3 scripts/queue_check.py`: `QUEUE OK`.
 - Heading via `scripts/post_heading.py`: Central-time `FROM: BUCK` heading names the open claim.
