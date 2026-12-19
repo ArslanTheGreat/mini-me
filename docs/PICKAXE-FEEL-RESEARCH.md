@@ -767,3 +767,51 @@ swing frames, VFX timings or sound values.
   flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0 edge
   need model/texture or tier-look work in their own lanes. No new claim or URL is added; pass 66
   is repo-side `TEST ONLY`, 0 Studio Play frames. Live Play look is still owed on TahaLaptop.
+
+## Pass 67 fit notes (19 Dec 2026)
+
+- **First-hit chip read as a round dot.** Pass 66 showed the chip on the pooled weak spot part,
+  which is a Ball, so it could look like a stray dot. Pass 67 switches the part to Block only in
+  the chip branch (`part.Shape = Enum.PartType.Block`), widens the flake 1.25x, flattens depth
+  to 0.55x, tilts it 20 degrees, twists it 45 degrees while fading, and adds a 4% warm off-white
+  edge. After the branch `part.Shape = Enum.PartType.Ball` restores the round weak spot for hit
+  two. The same pooled part, token, cap (0.55 s with pad) and dark hint (5%) stay.
+- **Crescent could look side-warped.** Pass 66 bowed segments in Z without turning them, so from
+  the side flat pieces followed a curve. Pass 67 turns each segment around local Y by
+  `8 * cos(pi * t)` degrees (`slashCrescentTurn`) to follow the bow slope, reaches the lead tip
+  0.06 outward (`slashLeadReach`), draws the tail 0.04 inward (`slashTailDraw`) and adds a 0.02
+  centre glint (`slashBowGlint`).
+- **Warm centre stays subtle.** `slashBowSoft = 0.03` pulls the centre 3% back toward base
+  colour after the 3% white and 4% hot mixes; `slashBowStage = 0.15` lifts bow white only 15%
+  on stage 2 and 3, clamped to 0.2. No flash or bloom is added.
+- **Pass 66 watch items still hold.** Chip clears before hit two (0.23 s default, 0.55 s worst
+  case, 0.153 s before the fastest 0.703 s gap), dark hint stays 5% on obsidian/uranium only,
+  warm centre stays subtle, crescent reads curved, and the pass 64-65 hint/beat/weak spot
+  clearances are untouched.
+- **What is still content, not effect code.** Shared CC0 silhouette across all eight tiers,
+  flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0 edge
+  need model/texture or tier-look work in their own lanes. No new claim or URL is added; pass 67
+  is repo-side `TEST ONLY`, 0 Studio Play frames. Live Play look is still owed on TahaLaptop.
+
+## Pass 68 fit notes (19 Dec 2026)
+
+- **Pass 67 watch items answered.** The chip could still read as a square turning flat, so
+  pass 68 adds `firstSeamChipPitch = 12` after the 20 degree tilt (off-plane flake). The crescent
+  lead reach and tail draw could leave a small notch at each end, so `slashLeadFollow = 0.03`
+  and `slashTailFollow = 0.02` move the next segments with them. The centre glint and stage bow
+  light had wide config clamps (0.1 and 0.2), so `slashBowGlintCap = 0.03` and
+  `slashBowWhiteMax = 0.045` keep them subtle. The dark tier chip hint had a 0.2 clamp, so
+  `firstSeamChipDarkCap = 0.06` keeps it a hint (5% default on obsidian/uranium only).
+- **Next visible win: the breaking blow swing arc read the same as a normal hit.** Pass 68 adds
+  breaking-only arc lifts in `slash`: `slashBreakSpan = 0.08`, `slashBreakBow = 0.03`,
+  `slashBreakLead = 0.03`, `slashBreakTail = 0.02`, `slashBreakWhite = 0.03` and
+  `slashBreakRim = 0.03`. They run only when `state.impactBreaking == true`, are clamped and run
+  before the existing colour and transparency lines. No new part, tween, Trail, Aura or
+  Attachment; normal hits are identical to pass 67.
+- **Pass 67 watch items still hold.** Chip cap 0.55 s with pad clears before hit two; Ball
+  restores for the weak spot; crescent turn 8 stays; hint 5% stays; stage 2/3 lift stays at 1.15x
+  and is now capped.
+- **What is still content, not effect code.** Shared CC0 silhouette across all eight tiers,
+  flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0 edge
+  need model/texture or tier-look work in their own lanes. No new claim or URL is added; pass 68
+  is repo-side `TEST ONLY`, 0 Studio Play frames. Live Play look is still owed on TahaLaptop.

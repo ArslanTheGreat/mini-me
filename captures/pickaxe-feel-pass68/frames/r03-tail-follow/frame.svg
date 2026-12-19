@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R03 segment before tail follows the draw so back arc stays joined</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG slashTailFollow 0.02; slash leadOrder == count - 2 segment moves radial * 0.02 after tail draw (0.04 max on tail).</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 67 - only tail pulls in</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <ellipse cx="126.9" cy="145.7" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="126.9" cy="145.7" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="124.0" cy="157.2" rx="4.9" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="124.0" cy="157.2" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="132.3" cy="163.1" rx="5.2" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="132.3" cy="163.1" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="142.2" cy="167.5" rx="5.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="142.2" cy="167.5" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="153.3" cy="170.1" rx="5.6" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="153.3" cy="170.1" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="165.0" cy="171.0" rx="5.7" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="165.0" cy="171.0" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="176.7" cy="170.1" rx="5.6" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="176.7" cy="170.1" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="187.8" cy="167.5" rx="5.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="187.8" cy="167.5" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="197.7" cy="163.1" rx="5.2" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="197.7" cy="163.1" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="206.0" cy="157.2" rx="4.9" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="206.0" cy="157.2" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="212.1" cy="150.0" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="212.1" cy="150.0" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <text x="30" y="164" fill="#ef7b7b" font-size="12">tail steps in; next segment left out</text>
+      <text x="12" y="218" fill="#9aa4b2">small notch in back arc</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 68 - next segment follows</text>
+      <rect x="20" y="50" width="290" height="126" rx="8" fill="#10141b"/>
+      <ellipse cx="126.9" cy="145.7" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="126.9" cy="145.7" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="128.0" cy="154.2" rx="4.9" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="128.0" cy="154.2" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="132.3" cy="163.1" rx="5.2" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="132.3" cy="163.1" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="142.2" cy="167.5" rx="5.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="142.2" cy="167.5" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="153.3" cy="170.1" rx="5.6" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="153.3" cy="170.1" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="165.0" cy="171.0" rx="5.7" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="165.0" cy="171.0" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="176.7" cy="170.1" rx="5.6" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="176.7" cy="170.1" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="187.8" cy="167.5" rx="5.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="187.8" cy="167.5" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="197.7" cy="163.1" rx="5.2" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="197.7" cy="163.1" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="206.0" cy="157.2" rx="4.9" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="206.0" cy="157.2" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <ellipse cx="212.1" cy="150.0" rx="4.5" ry="4.5" fill="#ffe7c2" opacity="0.9"/>
+      <circle cx="212.1" cy="150.0" r="1.3" fill="#9aa4b2" opacity="0.6"/>
+      <text x="30" y="164" fill="#8fd694" font-size="12">tail 0.04 in, next 0.02 in</text>
+      <text x="30" y="186" fill="#ffd27a" font-size="12">back arc tapers as one curve</text>
+      <text x="12" y="218" fill="#9aa4b2">no kink at the tail</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#9aa4b2" font-size="12">Runs only when count >= 3.</text>
+      <text x="18" y="86" fill="#9aa4b2" font-size="12">Clamp 0..0.12, default 0.02.</text>
+      <text x="18" y="108" fill="#9aa4b2" font-size="12">Runs after tail draw, before lift.</text>
+      <text x="18" y="130" fill="#9aa4b2" font-size="12">Tail still thinnest via tailThin.</text>
+      <text x="18" y="152" fill="#9aa4b2" font-size="12">Breaking breakTail adds on top.</text>
+      <text x="12" y="218" fill="#9aa4b2">arc tapers smoothly</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: R03 segment before tail follows the draw so back arc stays joined</text>  </g>
+</svg>

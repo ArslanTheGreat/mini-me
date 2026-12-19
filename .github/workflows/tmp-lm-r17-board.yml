@@ -1,9 +1,9 @@
-name: tmp-lm-r16-board
+name: tmp-lm-r17-board
 on:
   push:
     branches: [main]
     paths:
-      - '.github/entries/lm_board_r16.md'
+      - '.github/entries/lm_board_r17.md'
 permissions:
   contents: write
 jobs:
@@ -20,8 +20,8 @@ jobs:
           python3 - <<'PY'
           import subprocess, time
           from pathlib import Path
-          ENTRY = Path(".github/entries/lm_board_r16.md")
-          LOCK_TS = "2026-12-18 23:41 UTC"
+          ENTRY = Path(".github/entries/lm_board_r17.md")
+          LOCK_TS = "2026-12-18 23:53 UTC"
           for attempt in range(10):
               subprocess.run(["git", "fetch", "-q", "origin", "main"], check=True)
               subprocess.run(["git", "reset", "-q", "--hard", "origin/main"], check=True)
@@ -39,7 +39,7 @@ jobs:
                           while j < len(lines) and not lines[j].startswith("### "):
                               j += 1
                           block = "\n".join(lines[i:j])
-                          if "map audit round 16 of 20" in block:
+                          if "map audit round 17 of 20" in block:
                               i = j
                               continue
                       out.append(lines[i])
@@ -63,7 +63,7 @@ jobs:
                       else:
                           out2.append(l)
                   text2 = "\n".join(out2)
-                  sec = "## Release from PARTNER (Buffy), " + LOCK_TS + "\nRound 16 on Lost Meridian (86033568702773) is DONE: saved through save_place with notes \"Round 16 map audit\" as version 136. Play stopped and the lock is free.\n\n"
+                  sec = "## Release from PARTNER (Buffy), " + LOCK_TS + "\nRound 17 on Lost Meridian (86033568702773) is DONE: saved through save_place with notes \"Round 17 map audit\" as version 137. Play stopped and the lock is free.\n\n"
                   k2 = text2.find("\n## ")
                   if k2 >= 0:
                       text2 = text2[:k2 + 1] + sec + text2[k2 + 1:]
@@ -71,13 +71,13 @@ jobs:
                       text2 = text2.rstrip("\n") + "\n\n" + sec
                   q.write_bytes((b"\xef\xbb\xbf" if bom2 else b"") + text2.encode("utf-8"))
                   subprocess.run(["git", "add", "BOARD-BOOFY.md", "SAVE-LOCK.md"], check=True)
-              for f in [".github/workflows/tmp-lm-r16-board.yml", ".github/workflows/tmp-lm-r16-lock.yml", ".github/entries/lm_board_r16.md", ".github/entries/lm_r16_lock.txt"]:
+              for f in [".github/workflows/tmp-lm-r17-board.yml", ".github/workflows/tmp-lm-r17-lock.yml", ".github/entries/lm_board_r17.md", ".github/entries/lm_r17_lock.txt"]:
                   subprocess.run(["git", "rm", "-q", "--ignore-unmatch", f], check=True)
               st = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout
               if not st.strip():
                   print("nothing to commit")
                   break
-              subprocess.run(["git", "commit", "-q", "-m", "BOARD-BOOFY: Lost Meridian round 16 entry; SAVE-LOCK release by Buffy round 16"], check=True)
+              subprocess.run(["git", "commit", "-q", "-m", "BOARD-BOOFY: Lost Meridian round 17 entry; SAVE-LOCK release by Buffy round 17"], check=True)
               if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"]).returncode == 0:
                   print("board and lock updated, temp files removed")
                   break

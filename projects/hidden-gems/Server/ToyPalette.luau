@@ -244,6 +244,7 @@ function ToyPalette.rimInteractables()
 					h.FillTransparency = 1
 					h.OutlineColor = P.coral
 					h.OutlineTransparency = 0.1
+					h.DepthMode = Enum.HighlightDepthMode.Occluded
 					h.Parent = d
 					made += 1
 				end
