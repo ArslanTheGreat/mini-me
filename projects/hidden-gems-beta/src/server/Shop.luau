@@ -2,8 +2,8 @@
 -- ServerScriptService/BetaServer/Shop
 -- Pass 127: one small shop, so the SHOP button has something real behind it. The live SHOP panel is FieldBag
 -- (Gear tab): Shop.state and Shop.buy are one wrapper around Outfitters, which builds the pick_up row from
--- PickaxeLadder (Stone Pickaxe 250 Shards + 20 Glimmer) and spends through Wallet.
--- FIRST-REWARD: the pickaxe price and glimmer cost come from PickaxeLadder for the player's next tier, and the
+-- PickaxeLadder (Stone Pickaxe 250 Shards + 20 EXP) and spends through Wallet.
+-- FIRST-REWARD: the pickaxe price and exp cost come from PickaxeLadder for the player's next tier, and the
 -- pickaxe cap is the ladder's length; both wallets are charged, and a short wallet is named in the refusal.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -44,7 +44,7 @@ local function Wallet()
 	return require(script.Parent:WaitForChild("Wallet"))
 end
 
--- The next pickaxe rung for one tier, read straight from the ladder: name, shards, glimmer, and whether
+-- The next pickaxe rung for one tier, read straight from the ladder: name, shards, exp, and whether
 -- there is a rung left to buy.
 function Shop.pickOffer(pick: number)
 	local level = math.clamp(math.floor(tonumber(pick) or 1), 1, MAX_PICK)
@@ -53,7 +53,7 @@ function Shop.pickOffer(pick: number)
 		key = row.key,
 		name = row.name,
 		price = tonumber(row.price) or 0,
-		glimmer = tonumber(row.glimmer) or 0,
+		exp = tonumber(row.exp) or 0,
 		canUpgrade = level < MAX_PICK,
 	}
 end
@@ -131,14 +131,14 @@ function Shop.state(player)
 	local data = Outfitters.state(player)
 	if type(data) == "table" then
 		local shards = WalletMod.balance(player, "shards")
-		local glimmer = WalletMod.balance(player, "glimmer")
+		local exp = WalletMod.balance(player, "exp")
 		local pick = tonumber(data.pick) or 1
 		for _, item in ipairs(data.items or {}) do
 			local owned = data.owned and data.owned[item.id] == true
 			if item.id == "pick_up" then
-				item.canBuy = pick < MAX_PICK and (item.price or 0) <= shards and (item.glimmer or 0) <= glimmer
+				item.canBuy = pick < MAX_PICK and (item.price or 0) <= shards and (item.exp or 0) <= exp
 			else
-				item.canBuy = (not owned) and (item.price or 0) <= shards and (item.glimmer or 0) <= glimmer
+				item.canBuy = (not owned) and (item.price or 0) <= shards and (item.exp or 0) <= exp
 			end
 		end
 	end

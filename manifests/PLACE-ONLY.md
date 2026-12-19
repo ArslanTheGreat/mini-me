@@ -6,10 +6,25 @@ Read by `tools/truth_check.py`. A name listed here counts as held by the repo, b
 
 | name | what it is | who built it | where it lives | what it would take to have a repo record | status |
 |---|---|---|---|---|---|
-| HG_Ores | ore bodies for mining, spread in the mine (unconfirmed) | Boofy | BETA place | a script that builds them, or a `.rbxlx` extract | unconfirmed |
+| HG_Ores | ore bodies for mining; v885 has 84 models including 12 rim ores HG_Ore_Rim_01..12 (unconfirmed) | Boofy | BETA place | a script that builds them, or a `.rbxlx` extract | unconfirmed |
 | HG_TownFloorPatch | a floor patch over a seam in the town (unconfirmed) | Boofy | BETA place | a script that builds it, or a `.rbxlx` extract | unconfirmed |
 | HG_MarketStairKerb | the kerb at the market stair (unconfirmed) | Boofy | BETA place | a script that builds it, or a `.rbxlx` extract | unconfirmed |
 | HG_PromenadePocketFill | fill for a pocket in the promenade (unconfirmed) | Boofy | BETA place | a script that builds it, or a `.rbxlx` extract | unconfirmed |
 | HG_GateTerrace | a terrace at the gate, missing from a fresh Studio (unconfirmed) | Boofy | BETA place | a script or build rule, or a decision to rebuild it from the repo | unconfirmed |
 | HG_Warp | the warp model that `HG_Warp_*` instances hang from (unconfirmed) | Boofy | BETA place | the `.rbxlx` extract, since `ServerScriptService/HG_Warp` is the script | unconfirmed |
 | NeckGuard | a neck guard, probably a rig or accessory fix (unconfirmed) | Boofy | BETA place | a script, or a `.rbxlx` extract | unconfirmed |
+| HG_Ore_Rim_01 | rim ore model 1 of 12 on the abyss entry cliff ring (v885) | Boofy | BETA place Workspace.HG_Ores | a script that builds it, or a `.rbxlx` extract | unconfirmed |
+| HG_Ore_Rim_02 | rim ore model 2 of 12 on the abyss entry cliff ring (v885) | Boofy | BETA place Workspace.HG_Ores | a script that builds it, or a `.rbxlx` extract | unconfirmed |
+| HG_Ore_Rim_03 | rim ore model 3 of 12 on the abyss entry cliff ring (v885) | Boofy | BETA place Workspace.HG_Ores | a script that builds it, or a `.rbxlx` extract | unconfirmed |
+| HG_Ore_Rim_04 | rim ore model 4 of 12 on the abyss entry cliff ring (v885) | Boofy | BETA place Workspace.HG_Ores | a script that builds it, or a `.rbxlx` extract | unconfirmed |
+| HG_Ore_Rim_05 | rim ore model 5 of 12 on the abyss entry cliff ring (v885) | Boofy | BETA place Workspace.HG_Ores | a script that builds it, or a `.rbxlx` extract | unconfirmed |
+| HG_Ore_Rim_06 | rim ore model 6 of 12 on the abyss entry cliff ring (v885) | Boofy | BETA place Workspace.HG_Ores | a script that builds it, or a `.rbxlx` extract | unconfirmed |
+| HG_Ore_Rim_07 | rim ore model 7 of 12 on the abyss entry cliff ring (v885) | Boofy | BETA place Workspace.HG_Ores | a script that builds it, or a `.rbxlx` extract | unconfirmed |
+| HG_Ore_Rim_08 | rim ore model 8 of 12 on the abyss entry cliff ring (v885) | Boofy | BETA place Workspace.HG_Ores | a script that builds it, or a `.rbxlx` extract | unconfirmed |
+| HG_Ore_Rim_09 | rim ore model 9 of 12 on the abyss entry cliff ring (v885) | Boofy | BETA place Workspace.HG_Ores | a script that builds it, or a `.rbxlx` extract | unconfirmed |
+| HG_Ore_Rim_10 | rim ore model 10 of 12 on the abyss entry cliff ring (v885) | Boofy | BETA place Workspace.HG_Ores | a script that builds it, or a `.rbxlx` extract | unconfirmed |
+| HG_Ore_Rim_11 | rim ore model 11 of 12 on the abyss entry cliff ring (v885) | Boofy | BETA place Workspace.HG_Ores | a script that builds it, or a `.rbxlx` extract | unconfirmed |
+| HG_Ore_Rim_12 | rim ore model 12 of 12 on the abyss entry cliff ring (v885) | Boofy | BETA place Workspace.HG_Ores | a script that builds it, or a `.rbxlx` extract | unconfirmed |
+| Miner bridge deck crossing | west rim bridge models in HG_Town_G0.HG_WellmouthWalkways; walkable to the last cliff, rim y about 174 (v885) | Boofy | BETA place Workspace.HG_Town_G0.HG_WellmouthWalkways | a script that builds them, or a `.rbxlx` extract | unconfirmed |
+| BridgeDeck crossing | east rim bridge model in HG_Town_G0.HG_WellmouthWalkways; walkable to the last cliff, rim y about 175 (v885) | Boofy | BETA place Workspace.HG_Town_G0.HG_WellmouthWalkways | a script that builds it, or a `.rbxlx` extract | unconfirmed |
+| HG_FieldGapFill | anchored Grass part closing the town-field gap; 480x60x460 at 4560,-19,1090, top y=11 (v885) | Boofy | BETA place Workspace.HG_Fields | a script or build rule that places it, or a `.rbxlx` extract | unconfirmed |

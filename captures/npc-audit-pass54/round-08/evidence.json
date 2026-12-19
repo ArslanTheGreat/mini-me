@@ -1,0 +1,9 @@
+{
+  "round": 8,
+  "title": "TalkBox walk-away threshold longer than talk reach.",
+  "fault": "Walk-away used 12 studs while talk reach is 10, so the box lingers beyond the meet radius.",
+  "fix": "Change the walk-away check to Magnitude > 10.",
+  "fix_commit": "fdab0c453",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

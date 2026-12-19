@@ -1,0 +1,9 @@
+{
+  "round": 20,
+  "title": "TownFolk copies and pass 53 seats stay intact.",
+  "fault": "TownFolk copies must match, pass 53 seats must remain, and look targets must not equal the seat.",
+  "fix": "Keep BETA/map TownFolk identical, seats at pass 53 values, and look targets off the seat.",
+  "fix_commit": "fdab0c453",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

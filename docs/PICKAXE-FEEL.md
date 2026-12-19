@@ -2716,3 +2716,8 @@ Pass 94 treats HG_Ride (non-empty id on player or character) as riding exactly l
 ## Pass 95 mid-swing interruptions (19 Dec 2026)
 
 Pass 95 covers mid-swing card/talk prompt open, tool swap or unequip mid-swing, fast pattern clicks, clicks while suspended, and a server hit one frame late. Carry and Juice detect HG_RevealCardOpen and HG_TalkBox TalkOpen, cancel held look at open, write suspended swing reset once, reset on detach, and skip a duplicate fallback arc for a late hit while keeping the hit look. Full pass doc: `docs/PICKAXE-FEEL-PASS95.md`. Fix commit `fac130d25`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
+## Pass 96 world-state survival (19 Dec 2026)
+
+Pass 96 covers held pickaxe and glow across respawn, rejoin, zone teleport (street, plaza, Cutting House, Great Tree route), tier swap while carry is suspended on a ride or card/talk prompt is open, and toast timing against seam break. Carry keeps suspended attrs and the new tier key immediately on suspended swap, clears leftover carry motion on zone teleport, and Juice clears lastArcWall on a new life. Full pass doc: `docs/PICKAXE-FEEL-PASS96.md`. Fix commit `24a293146`. TEST ONLY, 0 Studio Play frames, no save, no publish.

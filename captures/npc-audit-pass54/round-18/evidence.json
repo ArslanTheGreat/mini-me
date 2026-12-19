@@ -1,0 +1,9 @@
+{
+  "round": 18,
+  "title": "Sedge, Ida and Nell face away from the cutting find row.",
+  "fault": "Sedge, Ida and Nell looked at the old plaza centre instead of the moved cutting find row.",
+  "fix": "Set well_keeper, queue_one and queue_two look targets to (4151,758).",
+  "fix_commit": "fdab0c453",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

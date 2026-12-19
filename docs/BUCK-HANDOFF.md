@@ -1,8 +1,47 @@
+## Update 2026-12-19 03:35 CST (Saturday) (BUCK) - NPC audit pass 54 fourth origin merge: origin/main 1c84d455c kept both sides, final count mirror 9929, focused 20 OK, all NPC 1092 OK (skipped=172) (TEST ONLY)
+
+- Merge commit `293ab69bd` merged origin/main `1c84d455c` (pickaxe feel pass 96) keeping both sides; fix/tests `fdab0c453`, close `d456620f7`, prior merges `1b2c2556e`, `93896c0ae`, `7371d233f`, proofs, ledger rows and headings intact.
+- After merge: focused pass 54 20 OK; all NPC 1092 OK (skipped=172); old pins 3 OK; BETA/map NpcTalk/TalkBox/TownFolk byte-identical; final count mirror 9929 (origin 9909 + 20 pass 54 tests); proof ledger clean; QUEUE OK; heading tests 11 OK.
+- Owed: TahaLaptop Studio Play check of pass 54 checklist in docs/NPC-AUDIT-PASS54.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
+
+## Update 2026-12-19 03:30 CST (Saturday) (BUCK) - NPC audit pass 54 third origin merge: origin/main 71900b852 kept both sides, final count mirror 9909, focused 20 OK, all NPC 1092 OK (skipped=172) (TEST ONLY)
+
+- Merge commit `7371d233f` merged origin/main `71900b852` (card audit pass 58) keeping both sides; fix/tests `fdab0c453`, close `d456620f7`, prior merges `1b2c2556e` and `93896c0ae`, proofs, ledger rows and headings intact.
+- After merge: focused pass 54 20 OK; all NPC 1092 OK (skipped=172); old pins 3 OK; BETA/map NpcTalk/TalkBox/TownFolk byte-identical; final count mirror 9909 (origin 9889 + 20 pass 54 tests); proof ledger clean; QUEUE OK; heading tests 11 OK.
+- Owed: TahaLaptop Studio Play check of pass 54 checklist in docs/NPC-AUDIT-PASS54.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
+
+## Update 2026-12-19 03:25 CST (Saturday) (BUCK) - NPC audit pass 54 second origin merge: origin/main d5ae7c61b kept both sides, final count mirror 9889, focused 20 OK, all NPC 1092 OK (skipped=172) (TEST ONLY)
+
+- Merge commit `93896c0ae` merged origin/main `d5ae7c61b` (card audit pass 57) keeping both sides; fix/tests `fdab0c453`, close `d456620f7`, prior merge `1b2c2556e`, proofs, ledger rows and headings intact.
+- After merge: focused pass 54 20 OK; all NPC 1092 OK (skipped=172); old pins 3 OK; BETA/map NpcTalk/TalkBox/TownFolk byte-identical; final count mirror 9889 (origin 9869 + 20 pass 54 tests); proof ledger clean; QUEUE OK; heading tests 11 OK.
+- Owed: TahaLaptop Studio Play check of pass 54 checklist in docs/NPC-AUDIT-PASS54.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
+
+## Update 2026-12-19 03:20 CST (Saturday) (BUCK) - NPC audit pass 54 origin merge: origin/main 212481683 kept both sides, final count mirror 9869, focused 20 OK, all NPC 1092 OK (skipped=172) (TEST ONLY)
+
+- Merge commit `1b2c2556e` merged origin/main `212481683` (card audit pass 56 and pickaxe feel passes 94-95) keeping both sides; fix/tests `fdab0c453`, close `d456620f7`, proofs, ledger rows and headings intact.
+- After merge: focused pass 54 20 OK; all NPC 1092 OK (skipped=172); old pins 3 OK; BETA/map NpcTalk/TalkBox/TownFolk byte-identical; final count mirror 9869 (origin 9849 + 20 pass 54 tests); proof ledger clean; QUEUE OK; heading tests 11 OK.
+- Owed: TahaLaptop Studio Play check of pass 54 checklist in docs/NPC-AUDIT-PASS54.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
+
+## Update 2026-12-19 03:01 CST (Saturday) (BUCK) - NPC audit pass 54 closed: focused 20 OK, all NPC 1092 OK (skipped=172), 0 Studio Play frames (TEST ONLY)
+
+- Pass 54 started on `828e28e70`; fix/tests `fdab0c453`; 20 fail-first rounds in NpcTalk, TalkBox, Guidance and TownFolk (both copies). DeepWell coordinates checked correct, no edit. Guidance keeps its intentional map block.
+- Focused pass 54 20 OK; all NPC 1092 OK (skipped=172); old pins 3 OK; NpcTalk/TalkBox/TownFolk BETA/map byte-identical; 20 TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`.
+- Owed: TahaLaptop Studio Play check of pass 54 checklist in `docs/NPC-AUDIT-PASS54.md`; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
+## Update 2026-12-19 03:10 CST (Saturday) (BUCK) - pickaxe feel pass 96 closed (TEST ONLY)
+
+- **Pass 96 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS96.md`: fix commit `24a293146`; byte-identical BETA/map `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`. `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, `PickaxeSwing.luau`, `MineLifeClient.luau`, server, ride, map, movement, mine, Boofy's 13 read-only files and `SAVE-LOCK.md` untouched.
+- **Faults fixed:** tier swap while carry suspended on a ride or prompt open keeps suspended attrs and new tier key at once; CharacterAdded refresh reads prompt open; zone teleport clears leftover carry motion fields and writes HG_PickSwingReset once; Juice clears lastArcWall on respawn/rejoin; ready prints and markers added; carry hash pins refreshed.
+- **Outside-lane findings:** MiningService.onPrompt sends Found a toast before setSpent(true) on the prompt break path (physical break order agrees: collapse, breakSound, popCore toast/CorePop, breaking Impact); HUD reads BETA_Toast on BETA_ToastAt; MineLifeClient still does not read ride or prompt flags. Reported only.
+- **Checks:** failing first `Ran 20 tests in 0.054s FAILED (failures=20)`; after fix `Ran 20 tests in 0.040s OK`; focused pickaxe `Ran 2241 tests in 1.941s OK (skipped=227)`; movement `Ran 65 tests in 0.203s OK (skipped=11)`; count mirror 9869 before merge, 9909 final on merged tree (origin card audit passes 57 and 58 plus 20 pass 96 tests); ledger, queue and heading checks clean; 20 TEST ONLY ledger rows; proof `captures/pickaxe-feel-pass96/`.
+- **Owed / flags:** phone and Studio Play check on TahaLaptop and the owner's phone (pass 96 checklist in `docs/PICKAXE-FEEL-PASS96.md`); open owner calls stay; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ## Update 2026-12-19 03:20 CST (BUCK) - card audit pass 58 closed on the repo side: 20 fresh TEST ONLY collection page, filter scroll, pending reveal and saved party rounds, focused 20 OK, card suite 1298 OK (skipped=34), 0 Play frames
 
 - **Pass 58 closed (TEST ONLY), pass 57 and earlier passes kept intact.** `docs/CARD-AUDIT-PASS58.md`: main checked at `d5ae7c61b`; fix/tests commit `40b77dee4`. Collection page now overlays state on the canonical 43-girl roster so counts and cards are stable under load; Roster.familyCounts gives Ember 8, Tide 8, Verdant 8, Gale 7, Umbra 5, Radiant 7 and chips use them; Prism/Rough filter chips reset scroll and draw clamps scroll ends; pending reveal expires after 8 s without girl data and releases the queue; page refresh defers while reveal is open and flushes on endReveal; saved party keeps only owned met ids and no longer grants ownership. GirlCardsClient, GirlCards and Roster BETA/map pairs byte-identical; protected files, HUD, HG_TalkOpen, movement, mine and card art untouched.
 - **Checks:** failing first on clean base `d5ae7c61b` `Ran 20 tests FAILED (failures=20)`; focused pass 58 `Ran 20 tests OK`; card suite `Ran 1298 tests OK (skipped=34)`; 20 new tests -> count mirror 9889 before origin merge; proof ledger clean; `queue_check.py` `QUEUE OK`; 20 `card audit pass 58` TEST ONLY ledger rows; proof `captures/card-audit-pass58/`.
 - **Owner notes / next:** `GirlCompanions` reads `HG_TalkOpen` with no writer in repo (reported only); read-only HUD find toast 16 studs vs server 14 - recommendation keep server 14 and align HUD to 14 (HUD not edited); one real TahaLaptop Studio Play check of pass 58 items 1-5 plus earlier pass items; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+
 
 ## Update 2026-12-19 03:03 CST (BUCK) - card audit pass 57 merged origin 212481683 keeping both sides: merge 09128312a, final count mirror 9869, focused 20 OK, card suite 1278 OK (skipped=34), 0 Play frames
 
@@ -13,6 +52,8 @@ Merge `09128312a` kept card audit pass 57 and origin pickaxe feel passes 94 and 
 - **Pass 57 closed (TEST ONLY), pass 56 and earlier passes kept intact.** `docs/CARD-AUDIT-PASS57.md`: main checked at `0ee7be9ea`; fix/tests commit `714310680`. Reveal queue preserves two same-frame reveals, dedupes pending ids, tap advances the queue and keeps a pending card until its girl loads; cinema locks page/detail and chip visibility hides under page; companion CharacterRemoving/CharacterAdded clear trail, cancel stale respawn callback and guard Changed redraw; cold-boot GirlCardRemotes folder is parented after all five remotes and clients validate RemoteFunction/RemoteEvent classes; same-party swap is a no-op; FindTruth counts missing plinths; FindGround seam recheck ignores its own ledge and removes a dead ignore branch. All five changed BETA/map pairs byte-identical; protected files, HUD, `HG_TalkOpen`, movement, mine and card art untouched.
 - **Checks:** failing first on clean base `0ee7be9ea` `Ran 20 tests FAILED (failures=20)`; focused pass 57 `Ran 20 tests OK`; card suite `Ran 1278 tests OK (skipped=34)`; 20 new tests -> count mirror 9829 before origin merge; proof ledger clean; `queue_check.py` `QUEUE OK`; 20 `card audit pass 57` TEST ONLY ledger rows; proof `captures/card-audit-pass57/`.
 - **Owner notes / next:** `GirlCompanions` reads `HG_TalkOpen` with no writer in repo (reported only); read-only HUD find toast 16 studs vs server 14 - recommendation keep server 14 and align HUD to 14 (HUD not edited); TahaLaptop Studio Play check of pass 57 items 1-5 plus pass 56 and pass 55 owed items; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+
 ## Update 2026-12-19 02:53 CST (Saturday) (BUCK) - pickaxe feel pass 95 closed (TEST ONLY)
 
 - **Pass 95 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS95.md`: fix commit `fac130d25`; byte-identical BETA/map `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`. `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, `PickaxeSwing.luau`, `MineLifeClient.luau`, server, ride, map, movement, mine, Boofy's 13 read-only files and `SAVE-LOCK.md` untouched.

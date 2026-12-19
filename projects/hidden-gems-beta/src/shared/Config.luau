@@ -198,7 +198,7 @@ Config.save = { storeName = 'HiddenGemsBeta', keyPrefix = 'profile_', minInterva
 -- ---------------------------------------------------------------------------------------------
 Config.economy = {
 	qualitySeams = {1,1,2,3,5}, qualityHits = {3,6,8,12,16},
-	qualityShardRate = {4,8,30,70,200}, qualityRespawn = {30,120,300,900,1800},
+	qualityShardRate = {4, 10, 22, 50, 110}, qualityRespawn = {30,120,300,900,1800},
 	quality = {3.3,3.3,4.7,4.9,6.3}, -- active shards per second for idle calculations
 	coreChance = {0,1/3,1/2,1/2,1}, coreWork = {0,60,90,120,180},
 
@@ -206,7 +206,7 @@ Config.economy = {
 
 	-- that node's own seam pay; the pay now follows the grade and the work time stays as it is.
 
-	corePay = {0, 20, 60, 140, 400},
+	corePay = {8, 20, 45, 90, 220},
 
 	-- PASS 187: the pick a grade of ore needs. I and II take pick 1, III pick 3, IV pick 4, V pick 5 (pick 6 works too)
 
@@ -229,11 +229,28 @@ Config.economy = {
 	oreMap = "Wellmouth", oreReach = 13, oreStages = 3, holdGrace = 0.15, oreResetDelay = 0.25,	-- PASS 184: ore health instead of a swing ceiling. oreHealth is one whole node, grade I..V; a seam has
 	-- oreHealth[q] / qualitySeams[q] of it, so a grade V node is five seams of 520. A swing takes her own damage
 	-- out of it (GemkinMine.damage), scaled so the pool is the same work the swings always were.
-	oreHealth = {120, 340, 700, 1400, 2600},
+	oreHealth = {160, 440, 900, 1800, 3400},
 	-- The four seam rolls: at 75, 50, 25 and 0 per cent of the seam's health left. The shares are the shard split
 	-- of a seam, so the seam still pays qualityShardRate[q] in all.
-	oreHealthMarks = {0.75, 0.50, 0.25, 0},
-	oreHealthShares = {0.20, 0.20, 0.20, 0.40},
+	-- 2026-12-19 rebalance: ten checkpoints, one every 10 per cent of seam health left.
+	oreHealthMarks = {0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.0},
+	oreHealthShares = {0.05, 0.07, 0.09, 0.11, 0.13, 0.14, 0.13, 0.11, 0.09, 0.08},
+	-- EXP paid per node (grade I..V), split across its seams and checkpoints.
+	nodeExp = {4, 8, 15, 28, 50},
+	oreExpShares = {0.04, 0.06, 0.09, 0.12, 0.15, 0.16, 0.15, 0.11, 0.08, 0.04},
+	-- Distance bands from Wellmouth spawn. healthMult scales the seam pool; hitsMult scales the swing ceiling.
+	oreSpawn = { x = 4000, z = 812 },
+	oreBands = {
+		{ max = 120, healthMult = 0.75, hitsMult = 1.0 },
+		{ max = 280, healthMult = 1.20, hitsMult = 1.5 },
+		{ max = 500, healthMult = 2.00, hitsMult = 2.0 },
+		{ max = 800, healthMult = 3.00, hitsMult = 2.5 },
+		{ max = math.huge, healthMult = 4.00, hitsMult = 3.0 },
+	},
+	-- Player level curve: cost from level L to L+1 is base + linear*(L-1) + quad*(L-1)^2. Level 5 = 240 lifetime EXP.
+	levelCurve = { base = 30, linear = 20, quad = 5, maxLevel = 50 },
+	-- Descent gate level requirement (a paid pass item is not in code yet).
+	gatePass = { level = 5 },
 	-- the floating bar over a node, in pixels
 	oreBar = {width = 74, height = 9},
 	oreBands = {5000,5400}, deepY = -70, deepStars = 3, ringShare = 0.5,
@@ -280,21 +297,19 @@ Config.economy = {
 		[4] = { I = 110, II = 165, III = 242, IV = 352, V = 506 },
 		[5] = { I = 220, II = 330, III = 484, IV = 704, V = 1012 },
 	},
-	-- PROPOSED: Glimmer for cutting a seam core. Seam cores are the only cut that pays Glimmer.
-	glimmerPerSeamCut = 3,
-	-- PASS 188: an ordinary node pays Glimmer too, once, when its last seam breaks, so a player can save for a
-	-- pick without cutting a core first. Grade I..V; the seam-cut price above stays as it is.
-	nodeGlimmer = { 1, 2, 3, 5, 8 },
+	-- 2026-12-19: EXP replaces Glimmer. A seam core cut pays this much EXP.
+	expPerSeamCut = 3,
+	-- EXP a node pays is nodeExp above, spread over its checkpoints.
 	-- ORE-DROPS.md: CUT takes 2 s to cut a core into money.
 	cutHoldSeconds = 2.0,
 	-- Pick prices in the Relic Market, read from Shared/PickaxeLadder: 1 wood is free, 8 uranium is the top.
 	-- The ladder is the truth; a price is edited there, not here.
 	pickPrice = PickaxeLadder.prices(),
-	-- PROPOSED: job pay at the guild board, per job. Shards now, Glimmer for the longer ones.
+	-- PROPOSED: job pay at the guild board, per job. Shards now, EXP for the longer ones.
 	jobPay = {
-		starter = { shards = 40, glimmer = 0 },
-		seams = { shards = 70, glimmer = 0 },
-		deepRun = { shards = 120, glimmer = 2 },
+		starter = { shards = 40, exp = 0 },
+		seams = { shards = 70, exp = 0 },
+		deepRun = { shards = 120, exp = 2 },
 	},
 	-- PROPOSED: Lumen is paid by Deep Well pulls and held in the wallet.
 	-- A pull pays this much Lumen. The owner has not set a price for it yet.
@@ -334,7 +349,7 @@ Config.outfitters = {
 	-- pass 170: every row also carries `short`, the word its shop card shows. Prices are unchanged; `chalk` is
 	-- the one new item, and it is a look and a convenience only: no payout, no reach, no extra shards.
 	items = {
-		{id="pick_up",name=firstPickOffer.name,short="PICK",price=firstPickOffer.price,glimmer=firstPickOffer.glimmer,use="Equip"},
+		{id="pick_up",name=firstPickOffer.name,short="PICK",price=firstPickOffer.price,exp=firstPickOffer.exp,use="Equip"},
 		{id="chalk",name="Miner's Chalk",short="HOLD",price=10,use="Hold / stow"},
 		{id="belt_lantern",name="Lantern",short="LIGHT",price=40,use="Toggle light"},
 		{id="rope",name="Rope",short="SET",price=60,use="Set / remove"},
@@ -392,7 +407,7 @@ Config.Gemkin = {
 	-- Speed 18, tier 1) lands on 1.0008 progress and a 0.40 s cycle, so she keeps her 3 swings and her 1.2 s.
 	-- 1.0008 rather than 1.0000 is the margin that keeps 3 swings from rounding up to 4.
 	-- A swing never does less work than today: qualityHits[q] stays the ceiling on swings per seam.
-	progressFactor = 0.05887,
+	progressFactor = 0.018,
 	-- Endurance: she holds full speed this long on one ore, plus this much again per point of Endurance over
 	-- her tier reference, and then her speed fades gently over enduranceFadeSeconds to enduranceFloor.
 	enduranceFullSeconds = 12,
@@ -450,7 +465,7 @@ for _, g in ipairs(PICK_GEAR) do
 end
 
 -- PASS 187: the six picks for sale. Prices come from Shared/PickaxeLadder, the one curve: 0, 250, 650,
--- 1600, 3800, 9000 Shards with 0, 20, 45, 100, 220, 480 Glimmer. Tiers 7 (Obsidian) and 8 (Uranium) stay
+-- 1600, 3800, 9000 Shards with 0, 20, 45, 100, 220, 500 EXP. Tiers 7 (Obsidian) and 8 (Uranium) stay
 -- in that file, unsold until a later pass.
 local PICKS_SOLD = {
 	{ "starter_pick", 1, "Starter pick", "Breaks grade I and II" },
@@ -463,7 +478,7 @@ local PICKS_SOLD = {
 for _, p in ipairs(PICKS_SOLD) do
 	local price = PickaxeLadder.prices()[p[2]]
 	table.insert(Config.outfitters.items, {
-		id = p[1], name = p[3], short = "PICK", price = price.shards, glimmer = price.glimmer,
+		id = p[1], name = p[3], short = "PICK", price = price.shards, exp = price.exp,
 		pick = p[2], note = p[4], use = "Equip",
 	})
 end

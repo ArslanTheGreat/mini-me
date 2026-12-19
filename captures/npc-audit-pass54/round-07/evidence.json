@@ -1,0 +1,9 @@
+{
+  "round": 7,
+  "title": "TalkBox walk-away close swallowed by More paging.",
+  "fault": "suppressNextHide from More paging can swallow the walk-away close.",
+  "fix": "Add forceHide so hide ignores suppressNextHide when the walk-away forces a close.",
+  "fix_commit": "fdab0c453",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

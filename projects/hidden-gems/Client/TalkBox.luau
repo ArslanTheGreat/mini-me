@@ -66,6 +66,8 @@ local quietClose = false
 local moreLines = {}
 local pageStart = 1
 local suppressNextHide = false
+-- Pass 54 target 2: a walk-away or death close must not be swallowed by the More paging flag.
+local forceHide = false
 -- Pass 46 round 04: where the player stood when the talk opened.
 local talkAnchor = nil
 -- Pass 48: panelOpen is defined lower in the file; say uses this alias so a talk refused over
@@ -339,7 +341,7 @@ function TalkBox.hide()
 		return
 	end
 	-- Pass 46 round 05: the More button pages before it finally closes.
-	if suppressNextHide then
+	if suppressNextHide and not forceHide then
 		suppressNextHide = false
 		return
 	end
@@ -364,6 +366,7 @@ function TalkBox.hide()
 		end)
 	end
 	hideAt = 0
+	talkAnchor = nil
 	-- Tell the server the box was closed by hand, so the next E press opens fresh lines.
 	-- Pass 26 round 04: guard the close-message eligibility check inside pcall.
 	local okClose, canClose = pcall(function()
@@ -1169,12 +1172,14 @@ local function watch()
 		if pos == nil then
 			return false
 		end
-		return (pos - talkAnchor).Magnitude > 12
+		return (pos - talkAnchor).Magnitude > 10
 	end)
 	if okMoved and moved then
+		forceHide = true
 		pcall(function()
 			TalkBox.hide()
 		end)
+		forceHide = false
 		return
 	end
 	-- Pass 15 round 18: a corrupt hide timer cannot error the watch loop.

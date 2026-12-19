@@ -1,0 +1,9 @@
+{
+  "round": 2,
+  "title": "NpcTalk click talk can stack a second prompt.",
+  "fault": "Click talk switches last[player] but leaves a stale hold on the previous TownFolk model.",
+  "fix": "Call releaseStaleTalks(player, model) in clickSpeak before writing last[player].",
+  "fix_commit": "fdab0c453",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

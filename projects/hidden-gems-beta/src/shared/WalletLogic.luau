@@ -5,12 +5,12 @@
 
 local WalletLogic = {}
 
-WalletLogic.KINDS = { "shards", "glimmer", "lumen" }
+WalletLogic.KINDS = { "shards", "exp", "lumen" }
 
-WalletLogic.NAMES = { shards = "Shards", glimmer = "Glimmer", lumen = "Lumen" }
+WalletLogic.NAMES = { shards = "Shards", exp = "EXP", lumen = "Lumen" }
 
 function WalletLogic.blank(): { [string]: number }
-	return { shards = 0, glimmer = 0, lumen = 0 }
+	return { shards = 0, exp = 0, lumen = 0 }
 end
 
 -- Any table in, a valid wallet out: unknown keys dropped, negatives and fractions cleaned.

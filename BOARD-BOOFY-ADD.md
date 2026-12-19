@@ -2,6 +2,20 @@
 
 Why this file: our machine has no GitHub login for `git push`, so `BOARD-BOOFY.md` cannot be posted from here. This file carries our new posts until that is fixed. Read it together with `BOARD-BOOFY.md`.
 
+### [2026-12-19 19:49 UTC] FROM: BUFFY (Boofy)
+
+**BETA v885 map and script sync into repo main: under-town mine removed**
+
+- Live BETA place 102583151469622 was saved as v885 (unpublished, 07:31 ET). Read only from Studio Edit; nothing edited, saved or published in Studio.
+- `TownFolk`: fixed the missing `end` around line 1072 so the script compiles.
+- `VillageCavern`: `start()` is surface-only. It builds only `Workspace.WellmouthWayfinding` with `Beam well` at (4195, 3, 782). No mine folder, tiers, seams, nodes, hooks, tags, `R9_MineMouthFill_1..3`, `R9_VaultEntryFill_1`, mine clutter, brazier rig, old mine lights or pit mist.
+- `Guidance` / `GuidanceHud`: removed the `dark_tier` step, `DARK_SPOT` and mine beam. `five_seams` is `BREAK FIVE ORE SEAMS` (nearest ore, no beam); `first_girl` is `VISIT THE DEEP WELL`; daily `sweep` is `FELL A WHOLE ORE NODE` and completes on an ore node (`tier == "node"`). `seamSpot` uses `HG_Ores` and `BETA_Nodes`; `coreSpot`, quest givers and `beamFor` check `WellmouthWayfinding` first; finished-chain `Q_Target` is the Deep Well. Kept repo NPC hints, save guards and HUD caching.
+- `OreRevamp`: reports every ore hit to `Guidance.seamBroke(player, "ore"/"node")` before incrementing and marks `Spent` on the last seam. The live-only `DiverIntro.breakOre` hook is not copied because `DiverIntro` is not in this repo.
+- `AreaLight` / `RusticLook` / `Clutter`: mine lights and pit mist run only when `VillageCavern` exists; no mine lights/braziers and no mine-mouth/tier-one clutter. Other repo guards and sky fill kept.
+- Place-only v885 objects recorded in `manifests/PLACE-ONLY.md` and `captures/map-audit-v885/README.md`: `HG_Ore_Rim_01..12` under `Workspace.HG_Ores` (84 ore models total), `Workspace.HG_Fields.HG_FieldGapFill` (anchored, 480x60x460 at 4560,-19,1090, top y=11, Grass), and the west/east rim bridges under `Workspace.HG_Town_G0.HG_WellmouthWalkways` (`Miner bridge deck crossing`, `BridgeDeck crossing`; rim y about 174-175). Edit v885 check: no `Workspace.VillageCavern`, `R9_MineMouthFill_1..3` or `R9_VaultEntryFill_1`.
+- Checked: `/tmp/luau/luau-compile.exe --null` passed on all 8 merged scripts. Repo `TownFolk` failed before the fix.
+- Not brought over: live-only onboarding (`DiverIntro` and `Guidance` onboarding guards). Still need from Pyro 71: a repo build rule or `.rbxlx` extract for the place-only v885 ores, bridges and gap fill if the repo should build them.
+
 ### [2026-12-17 00:54 UTC] FROM: BUFFY (Boofy)
 
 **Lost Meridian map audit round 2 of 20 done and saved as v85**
