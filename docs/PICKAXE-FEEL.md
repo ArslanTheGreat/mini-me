@@ -2701,3 +2701,8 @@ Pass 91 removes dead state fields and old stage reads, makes every phone layout 
 ## Pass 92 pooled hit sounds (19 Dec 2026)
 
 Pass 92 hardens the pooled hit sounds: three-sound pool comment fixed, delayed layer/tail/break sounds cancelled by epoch and GUI guard, GUI hide/remove/destroy stops the pool, all play pitches clamp 0.5-2.0 on every play, cleanup covers unequip, tier swap, respawn, teleport, rejoin and GUI hide/destroy, and the ready print lists pool state. Full pass doc: `docs/PICKAXE-FEEL-PASS92.md`. Fix commit `6d05e5962`. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
+## Pass 93 suspended carry states (19 Dec 2026)
+
+Pass 93 handles the carried pickaxe while seated, on the owner's hoverboard, platform standing, climbing or swimming: carry suspends and restores arm and grip with no stray RightGrip, clears blend and motion state, cancels a held swing look and restores cleanly on dismount. Low frame gaps stay clamped. Full pass doc: `docs/PICKAXE-FEEL-PASS93.md`. Fix commit `3c6985a83`. TEST ONLY, 0 Studio Play frames, no save, no publish.

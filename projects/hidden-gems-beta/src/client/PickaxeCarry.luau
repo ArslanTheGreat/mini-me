@@ -107,6 +107,9 @@ PickaxeCarry.SWING_STAGE_ATTRS = { "HG_ImpactStage", "HG_ComboStage", "HG_SwingS
 PickaxeCarry.SEAM_STAGE_ATTRS = { "Stage", "DamageStage", "StageName" }
 -- Pickaxe feel pass 91: clean-up marker; no dead stage fields or duplicate phone values.
 PickaxeCarry.FEEL_PASS_91 = 91
+local FEEL_PASS_93 = 93
+-- Pickaxe feel pass 93: seat, hoverboard weld, platform stand, climb and swim suspend the carry and restore clean.
+PickaxeCarry.FEEL_PASS_93 = 93
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
 PickaxeCarry.PHONE_REST_SCALE = 0.86
 PickaxeCarry.PHONE_VIEW_MIN = 480
@@ -506,6 +509,20 @@ function PickaxeCarry.targetFor(tool, character): number
 		return 0
 	end
 	if hum.SeatPart ~= nil then
+		return 0
+	end
+	-- Pickaxe feel pass 93: climbing and swimming also refuse the carry so the animation is not fought.
+	local okState, rawState = pcall(function()
+		return tostring(hum:GetState())
+	end)
+	if okState and type(rawState) == "string" and (string.find(rawState, "Climbing", 1, true) or string.find(rawState, "Swimming", 1, true)) then
+		return 0
+	end
+	-- Pickaxe feel pass 93: the owner's hoverboard welds the root; no carry while HG_Riding is true.
+	local okRide, riding = pcall(function()
+		return player ~= nil and player:GetAttribute("HG_Riding") == true
+	end)
+	if okRide and riding then
 		return 0
 	end
 	if PickaxeCarry.isSwinging(character) then
@@ -3059,6 +3076,77 @@ local function dropDiedConn(st)
 	end
 end
 
+-- Pickaxe feel pass 93: one reason a normal carry pose must stay off: seat, platform stand, climb, swim or hoverboard.
+local function humanoidSuspended(character): string?
+	local hum = character:FindFirstChildOfClass("Humanoid")
+	if not hum then
+		return nil
+	end
+	if hum.Sit == true or hum.PlatformStand == true then
+		return "seat"
+	end
+	if hum.SeatPart ~= nil then
+		return "seat"
+	end
+	local okState, rawState = pcall(function()
+		return tostring(hum:GetState())
+	end)
+	if okState and type(rawState) == "string" then
+		if string.find(rawState, "Seated", 1, true) then
+			return "seat"
+		end
+		if string.find(rawState, "PlatformStanding", 1, true) then
+			return "platform"
+		end
+		if string.find(rawState, "Climbing", 1, true) then
+			return "climb"
+		end
+		if string.find(rawState, "Swimming", 1, true) then
+			return "swim"
+		end
+	end
+	return nil
+end
+
+local function ridingNow(character): boolean
+	local okRide, riding = pcall(function()
+		return player ~= nil and player:GetAttribute("HG_Riding") == true
+	end)
+	if okRide and riding then
+		return true
+	end
+	local okChar, charRide = pcall(function()
+		return character:GetAttribute("HG_Riding") == true
+	end)
+	return okChar and charRide == true
+end
+
+local function suspendedFor(st): string?
+	local reason = humanoidSuspended(st.character)
+	if reason then
+		return reason
+	end
+	if ridingNow(st.character) then
+		return "ride"
+	end
+	return nil
+end
+
+local function setSuspendedAttrs(character, tool)
+	character:SetAttribute("HG_PickCarry", 0)
+	tool:SetAttribute("HG_PickCarry", 0)
+	character:SetAttribute("HG_PickCarryState", "suspended")
+	character:SetAttribute("HG_PickCarryIdleRest", false)
+	character:SetAttribute("HG_PickCarryHeadUp", 0)
+	character:SetAttribute("HG_PickCarryBlend", 0)
+	character:SetAttribute("HG_PickCarryMotion", "idle")
+	for _, name in ipairs({ "HG_PickCarryPace", "HG_PickCarryStrafe", "HG_PickCarryBack", "HG_PickCarryTurn", "HG_PickCarryPivot", "HG_PickCarryLand", "HG_PickCarryAccel", "HG_PickCarryDrop", "HG_PickCarryShift", "HG_PickCarrySettle", "HG_PickCarryWalkPush", "HG_PickCarryRunPush", "HG_PickCarryStrafePush", "HG_PickCarryTurnStart", "HG_PickCarryWalkStop", "HG_PickCarryRunStop", "HG_PickCarryTurnExit", "HG_PickCarryStrafeSettle", "HG_PickCarryBackSettle", "HG_PickCarryTurnLead", "HG_PickCarryFlip", "HG_PickCarryBackStart", "HG_PickCarryLean", "HG_PickCarrySwingLift" }) do
+		character:SetAttribute(name, 0)
+	end
+	character:SetAttribute("HG_PickCarryLandBoost", 1)
+	character:SetAttribute("HG_PickCarryStage", 1)
+end
+
 local function tierKeyFor(tool)
 	-- Pickaxe feel pass 80: match the tool's Tier attribute by exact string against the eight ladder keys; no default and no lowercasing.
 	if typeof(tool) ~= "Instance" then
@@ -3134,6 +3222,43 @@ function PickaxeCarry.step(dt)
 		restore(st)
 		return
 	end
+	-- Pickaxe feel pass 93: a seat, hoverboard weld, platform stand, climb or swim never gets the swing drop pose.
+	local suspendReason = suspendedFor(st)
+	if suspendReason then
+		local wasSwing = st.wasSwinging == true or PickaxeCarry.isSwinging(character)
+		dropStrayRightGrip(st.arm, st.handle, st.tool)
+		restore(st)
+		st.suspended = true
+		st.weight = 0
+		st.shoulderWake = 0
+		st.returnHold = 0
+		st.drop = 0
+		st.swingLean = 0
+		st.swingLift = 0
+		st.pace = 0
+		st.run = 0
+		st.air = 0
+		st.land = 0
+		st.landHold = 0
+		st.fallSpeed = 0
+		st.wasAir = false
+		st.strafe = 0
+		st.back = 0
+		st.turn = 0
+		st.pivot = 0
+		st.accel = 0
+		st.lastSpeed = nil
+		st.lastTorsoPos = nil
+		st.lastTorsoLook = nil
+		if wasSwing then
+			-- Pickaxe feel pass 93: sitting or mounting mid-swing resets the next click to swing one.
+			character:SetAttribute("HG_PickSwingReset", os.clock())
+		end
+		setSuspendedAttrs(character, tool)
+		state = st
+		return
+	end
+	st.suspended = false
 	local step = if type(dt) == "number" and dt == dt and dt > 0 and dt ~= math.huge then math.min(dt, 0.1) else (1 / 60)
 	local stepClamped = step
 	-- Pass 32 round 14: a non-number, non-string BLEND_SECONDS must not be passed to tonumber.
@@ -3624,6 +3749,7 @@ function PickaxeCarry.attach(tool, character)
 		wasSwinging = false,
 		shoulderWake = 0,
 		phone = false,
+		suspended = false,
 	}
 	-- Pickaxe feel pass 77: a tool added mid-jump starts in the air pose instead of reading as grounded for one frame.
 	local startAir = 0
@@ -3794,6 +3920,7 @@ print("[Carry] feel pass 82 ready: phone layout flag, compact shoulder rest on s
 print("[Carry] feel pass 83 ready: phone needs touch and a phone viewport, layout latches through an active swing, phone flag recomputes after idle and clears with carry flags")
 print("[Carry] feel pass 90 ready: carry still agrees with juice passes 86-89; swing stage reads HG_ImpactStage, HG_ComboStage then HG_SwingStage; equip, unequip, tier swap, respawn and cancel never write or clear seam Stage, DamageStage or StageName")
 print("[Carry] feel pass 91 ready: clean-up pass; pass 90 stage reader and carry attributes unchanged, no dead carry state")
+print("[Carry] feel pass 93 ready: seat, hoverboard HG_Riding, platform stand, climb and swim suspend the carry, restore the arm and grip, clear stray RightGrip, cancel a mid-swing look and return clean on dismount; long frame gaps clamp to 0.1 s")
 
 return PickaxeCarry
 

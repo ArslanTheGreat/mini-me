@@ -18,6 +18,7 @@ feed/report, docs and mirrored counts, local link checks and listener health are
 change â€” not a separate chore you have to ask for. The system asks only for an irreversible
 action, a missing credential, or a real ambiguity.
 
+# 9769 tests, stdlib only
 Check the current truth with `python3 scripts/maintain.py --check`; add `--listener` when the
 supervised Discord listener should be checked too. After the test count changes, run
 `python3 scripts/maintain.py --write`. After a game-source change, update the feed prose and run
@@ -83,7 +84,6 @@ Requires Python 3.10+ and nothing else for the core loop; the Roblox toolchain i
 cp .env.example .env          # fill in only what you have; everything is optional
 python3 scripts/lead.py init  # create the ledger
 python3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run
-# 9729 tests, stdlib only; this gate also runs the suite
 python3 scripts/maintain.py --check
 python3 scripts/discord.py progress --post       # build/nature report into #roblox
 python3 scripts/discord.py listen --post-changes # answer !progress and announce changes

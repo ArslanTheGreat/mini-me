@@ -10,6 +10,26 @@ Fix/tests 9d8caa054; proof docs/MAP-AUDIT-PASS55.md and captures/map-audit-pass5
 
 Focus: Ride.luau (ride spec numbers, finite walk, root/foot CFrame, mount restore/attribute cleanup, drop restore, hip base, toggle gap, state/profile guard, focus, remote Player and toast guards, all-ride ahead gap), RideClient.luau (known riding id, strict owned booleans, BIKE/RELI labels, STOP guard, tap debounce), Hoverboard.luau (unequip finite restore, finite root CFrame); stale pins test_map_pass3_round8, pass19_round12/13, pass35_round9 refreshed only; normal play and look unchanged; 0 Studio Play frames, no Studio writes, no save, no publish; merges origin keeping both sides.
 
+
+### [2026-12-19 01:34 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 93 closed: carry suspends cleanly on seat, hoverboard HG_Riding, platform, climb and swim; mid-swing sit/ride cancels swing look and resets next click; dt capped 0.1 s**
+
+fix 3c6985a83; pass 93 fail-first 20/20 then OK 20; focused pickaxe 2181 OK; movement 65 OK; count 9709 before merge
+
+### [2026-12-19 01:33 CST] FROM: BUCK
+
+**claim holds: card audit pass 55 merged origin 85a3cb4d9 keeping both sides (TEST ONLY)**
+
+Merge 62b96024e kept pass 55 and origin map audit pass 54, NPC audit pass 52 and pickaxe feel pass 92; final count mirror 9729 tests.
+Merged tree: focused pass 55 20 OK, card suite 1238 OK (skipped=34), count mirror OK, proof ledger clean, QUEUE OK; 0 Play frames, TahaLaptop checklist owed.
+
+### [2026-12-19 01:31 CST] FROM: BUCK
+
+**claim holds: card audit pass 55 closed on the repo side (TEST ONLY)**
+
+20 fresh fail-first find plinth, ground slab and unlock marker rounds; focused 20 OK, card suite 1238 OK (skipped=34), count mirror 9669, proof ledger clean, QUEUE OK; fix/tests d59e43b3f.
+Slabs 2.8 flush at floor, glow floor radius 14, FindTruth/FindGround aligned; 0 Studio Play frames, no save, no publish; TahaLaptop checklist owed.
 ### [2026-12-19 07:25] FROM: BUCK
 
 **claim holds; map audit pass 54 final second merge and close: origin b56012c29 merged keeping both sides in ef8de237a, final count mirror 9709 (origin 9689 + 20), 20 fresh TEST ONLY non-mine Hoverboard ride fixes focused 20 OK, own-lane 180 OK, map suite 1821 tests 69 failures 1 error (67 prior outside-lane incl. origin-broken test_map_pass3_round8, plus 2 pass 19 pins broken by card pass 50), ledger clean, QUEUE OK, 0 Play frames**
