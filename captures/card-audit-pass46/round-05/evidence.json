@@ -1,0 +1,7 @@
+{
+  "round": 5,
+  "test": "scripts/test/test_card_pass46_round05.py",
+  "title": "Pass 46 round 05: a scroll drag that starts on a card does not fire the card tap on release.",
+  "fail_first_base": "39931382c",
+  "result": "fixed; test passes"
+}

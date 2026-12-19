@@ -1,0 +1,2 @@
+FAIL FIRST on 39931382c: Pass 46 round 04: visible card layers sink taps so they do not reach the world or board behind.
+Result: FAIL on clean HEAD (see fail-first.log)

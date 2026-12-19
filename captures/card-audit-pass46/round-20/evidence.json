@@ -1,0 +1,7 @@
+{
+  "round": 20,
+  "test": "scripts/test/test_card_pass46_round20.py",
+  "title": "Pass 46 round 20: bad or missing card art falls back to the plate with no red Output.",
+  "fail_first_base": "39931382c",
+  "result": "fixed; test passes"
+}

@@ -1,0 +1,16 @@
+{
+  "pass": 46,
+  "round": 14,
+  "title": "TownFolk crowded plaza runs out of fallback seats before the outer ring",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "35565fdc0",
+  "test_file": "scripts/test/test_npc_pass46_round14.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/TownFolk.luau",
+    "projects/hidden-gems/Server/TownFolk.luau"
+  ]
+}

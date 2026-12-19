@@ -57,6 +57,12 @@ local remote = nil
 local boundRemote = nil
 local boundConnection = nil
 local quietClose = false
+-- Pass 46 round 05: extra lines and the current page for long conversations.
+local moreLines = {}
+local pageStart = 1
+local suppressNextHide = false
+-- Pass 46 round 04: where the player stood when the talk opened.
+local talkAnchor = nil
 
 local function humanoid()
 	-- Pass 19 round 15: read player.Character inside pcall.
@@ -324,6 +330,11 @@ function TalkBox.hide()
 	if not box then
 		return
 	end
+	-- Pass 46 round 05: the More button pages before it finally closes.
+	if suppressNextHide then
+		suppressNextHide = false
+		return
+	end
 	-- Pass 24 round 01: guard the open-state box.Visible read inside pcall.
 	local okOpen, wasOpen = pcall(function()
 		local wasOpen = box ~= nil and box.Visible
@@ -384,6 +395,8 @@ function TalkBox.hide()
 			rows[index].Text = ""
 		end)
 	end
+	moreLines = {}
+	pageStart = 1
 end
 
 local function build()
@@ -579,6 +592,34 @@ local function build()
 	if not okMore then
 		more = nil
 	end
+	-- Pass 46 round 05: a long conversation pages through its extra lines before the final close.
+	pcall(function()
+		more.Activated:Connect(function()
+			local total = #shown + #moreLines
+			if #moreLines > 0 and pageStart + MAX_LINES <= total then
+				local nextStart = pageStart + MAX_LINES
+				pageStart = nextStart
+				local pageLines = {}
+				for index = 1, MAX_LINES do
+					local at = nextStart + index - 1
+					local line = if at <= #shown then shown[at] else moreLines[at - #shown]
+					if line then
+						table.insert(pageLines, line)
+					end
+					pcall(function()
+						rows[index].Text = line or ""
+					end)
+				end
+				pcall(function()
+					box:SetAttribute("TalkPage", math.floor((nextStart - 1) / MAX_LINES) + 1)
+					box:SetAttribute("TalkLines", #pageLines)
+					box:SetAttribute("TalkText", table.concat(pageLines, " | "))
+					hideAt = os.clock() + IDLE_SECONDS
+				end)
+				suppressNextHide = true
+			end
+		end)
+	end)
 	-- Pass 25 round 01: guard the more button connection inside pcall.
 	pcall(function()
 		more.Activated:Connect(TalkBox.hide)
@@ -623,12 +664,12 @@ function TalkBox.say(name, lines)
 		return
 	end
 	shown = {}
+	moreLines = {}
+	pageStart = 1
+	suppressNextHide = false
 	local seenLine = {}
 	local scan = math.min(#lines, MAX_SCAN)
 	for index = 1, scan do
-		if #shown >= MAX_LINES then
-			break
-		end
 		if type(lines[index]) == "string" then
 			-- Pass 29 round 04: guard short(line) inside pcall; a failed line is skipped.
 			local okLine, line = pcall(function()
@@ -638,11 +679,19 @@ function TalkBox.say(name, lines)
 				line = ""
 			end
 			if line ~= "" and not seenLine[line] then
-				-- Pass 41 round 04: guard the seen line and shown insert inside pcall.
-				pcall(function()
-					seenLine[line] = true
-					shown[#shown + 1] = line
-				end)
+				if #shown >= MAX_LINES then
+					-- Pass 46 round 05: keep lines beyond the first page for the More button.
+					pcall(function()
+						seenLine[line] = true
+						moreLines[#moreLines + 1] = line
+					end)
+				else
+					-- Pass 41 round 04: guard the seen line and shown insert inside pcall.
+					pcall(function()
+						seenLine[line] = true
+						shown[#shown + 1] = line
+					end)
+				end
 			end
 		end
 	end
@@ -707,6 +756,17 @@ function TalkBox.say(name, lines)
 	pcall(function()
 		stopWalk()
 	end)
+	-- Pass 46 round 04: remember where the player stood when the talk opened.
+	local okAnchor, anchorPos = pcall(function()
+		local ch = player.Character
+		local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
+		return hrp and hrp.Position
+	end)
+	if okAnchor and anchorPos then
+		talkAnchor = anchorPos
+	else
+		talkAnchor = nil
+	end
 	-- Pass 24 round 02: guard the talk box attribute writes inside pcall.
 	pcall(function()
 		box:SetAttribute("TalkOpen", true)
@@ -842,6 +902,22 @@ local function panelOpen(): boolean
 			end
 		end
 	end
+	-- Pass 46 round 01: an open card reveal overlay is a panel too.
+	local okReveal, revealOpen = pcall(function()
+		local flag = playerGui:GetAttribute("HG_RevealCardOpen")
+		return flag == true or flag == "true"
+	end)
+	if okReveal and revealOpen then
+		return true
+	end
+	-- Pass 46 round 02: the ultimate cinema card also takes the screen.
+	local okCinema, cinemaOpen = pcall(function()
+		local flag = player:GetAttribute("HG_CinemaPlaying")
+		return flag == true or flag == "true"
+	end)
+	if okCinema and cinemaOpen then
+		return true
+	end
 	return false
 end
 
@@ -918,6 +994,28 @@ local function watch()
 	if not okOpen or open then
 		return
 	end
+	-- Pass 46 round 04: being moved far from where the talk started closes the box.
+	local okMoved, moved = pcall(function()
+		if not talkAnchor then
+			return false
+		end
+		local ch = player.Character
+		local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
+		if not hrp then
+			return false
+		end
+		local pos = hrp.Position
+		if pos == nil then
+			return false
+		end
+		return (pos - talkAnchor).Magnitude > 12
+	end)
+	if okMoved and moved then
+		pcall(function()
+			TalkBox.hide()
+		end)
+		return
+	end
 	-- Pass 15 round 18: a corrupt hide timer cannot error the watch loop.
 	if type(hideAt) ~= "number" or hideAt ~= hideAt or math.abs(hideAt) == math.huge then
 		hideAt = 0
@@ -949,6 +1047,16 @@ local function watch()
 	if savedHumanoid and savedHumanoid ~= hum then
 		-- A new body owns its own walk speed; close the old life's talk instead of freezing the new rig.
 		-- Pass 35 round 19: guard the humanoid change hide call inside pcall.
+		pcall(function()
+			TalkBox.hide()
+		end)
+		return
+	end
+	-- Pass 46 round 03: dying mid-dialog closes the talk box instead of freezing a dead body.
+	local okDead, isDead = pcall(function()
+		return hum ~= nil and type(hum.Health) == "number" and hum.Health <= 0
+	end)
+	if okDead and isDead then
 		pcall(function()
 			TalkBox.hide()
 		end)

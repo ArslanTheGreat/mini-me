@@ -861,6 +861,98 @@ local function gridMetrics(count, width, gap)
 end
 CardArt.gridMetrics = gridMetrics
 
+-- pass 46: phone touch, scroll, tab and asset-path helpers.
+CardArt.TOUCH_MIN = 44
+
+local function touchTargetOk(width, height): boolean
+	local w = tonumber(width) or 0
+	local h = tonumber(height) or 0
+	if w ~= w or h ~= h or w == math.huge or h == math.huge then
+		return false
+	end
+	return w >= CardArt.TOUCH_MIN and h >= CardArt.TOUCH_MIN
+end
+CardArt.touchTargetOk = touchTargetOk
+
+local function filterLayoutMetrics(count, width)
+	local n = math.max(1, math.floor(tonumber(count) or 1))
+	local w = tonumber(width) or 320
+	if w ~= w or w < 1 or w == math.huge then
+		w = 320
+	end
+	w = math.max(58, w - 24)
+	local cols = math.max(1, math.min(n, math.floor((w + 6) / (58 + 6))))
+	local cellW = math.floor((w - 6 * (cols - 1)) / cols)
+	local rows = math.ceil(n / cols)
+	local barH = rows * 44 + (rows - 1) * 6
+	return { cols = cols, cellW = cellW, rows = rows, barH = barH }
+end
+CardArt.filterLayoutMetrics = filterLayoutMetrics
+
+local function scrollClamp(value, contentH, viewH)
+	local y = tonumber(value) or 0
+	if y ~= y or y == math.huge or y == -math.huge then
+		y = 0
+	end
+	local content = tonumber(contentH) or 0
+	local view = tonumber(viewH) or 0
+	if content ~= content or content < 0 or content == math.huge then content = 0 end
+	if view ~= view or view < 0 or view == math.huge then view = 0 end
+	local maxScroll = math.max(0, content - view)
+	return math.max(0, math.min(maxScroll, y))
+end
+CardArt.scrollClamp = scrollClamp
+
+local function artAssetPath(id)
+	if type(id) ~= "string" then
+		return ""
+	end
+	if id == "" or #id > 32 then
+		return ""
+	end
+	if string.match(id, "^[a-z0-9_]+$") == nil then
+		return ""
+	end
+	return "assets/card-art/" .. id .. ".jpg"
+end
+CardArt.artAssetPath = artAssetPath
+
+local function artAssetPathFor(g)
+	if type(g) ~= "table" then
+		return ""
+	end
+	return artAssetPath(g.id)
+end
+CardArt.artAssetPathFor = artAssetPathFor
+
+local function artImage(g)
+	local id = CardArt.artId(g)
+	if id <= 0 then
+		return ""
+	end
+	return "rbxassetid://" .. tostring(id)
+end
+CardArt.artImage = artImage
+
+local function faceImageOk(): boolean
+	local hero = CardArt.HERO
+	local data = CardArt.DATA
+	if type(hero) ~= "table" or type(data) ~= "table" then
+		return false
+	end
+	if hero.y ~= 2 then
+		return false
+	end
+	if hero.y + hero.h > data.y then
+		return false
+	end
+	if hero.y + hero.h > CardArt.H / 2 then
+		return false
+	end
+	return hero.w == 128 and hero.h == 112 and Enum.ScaleType.Crop ~= nil
+end
+CardArt.faceImageOk = faceImageOk
+
 -- pass 232: keep the stat line whole on a narrow card; use the short bond form when the full line will not fit
 local function statText(level: number, bondPercent: number): string
 	if type(level) ~= "number" or level ~= level or level == math.huge or level == -math.huge then
@@ -1360,7 +1452,8 @@ function CardArt.draw(parent, g, opts)
 		picture.BackgroundTransparency = 1
 		picture.Position = UDim2.fromOffset(CardArt.PICTURE.x, CardArt.PICTURE.y)
 		picture.Size = UDim2.fromOffset(CardArt.PICTURE.w, CardArt.PICTURE.h)
-		picture.Image = "rbxassetid://" .. tostring(CardArt.artId(g))
+		picture.Image = CardArt.artImage(g)
+		picture:SetAttribute("AssetPath", CardArt.artAssetPathFor(g))
 		picture.ScaleType = Enum.ScaleType.Crop
 		picture.ZIndex = 2
 		picture.Parent = root
@@ -1986,7 +2079,8 @@ textBoxRightCapTop.Parent = root
 		picture.BackgroundTransparency = 1
 		picture.Position = UDim2.fromScale(0, 0)
 		picture.Size = UDim2.fromScale(1, 1.08)
-		picture.Image = "rbxassetid://" .. tostring(CardArt.artId(g))
+		picture.Image = CardArt.artImage(g)
+		picture:SetAttribute("AssetPath", CardArt.artAssetPathFor(g))
 		picture.ScaleType = Enum.ScaleType.Crop
 		picture.ZIndex = 23
 		picture.Parent = hero

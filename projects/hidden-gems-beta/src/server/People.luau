@@ -1771,6 +1771,7 @@ RunService.Heartbeat:Connect(function(dt)
 					entry.rest = 0.35
 					entry.stuckFor = 0
 					entry.nudges = 0
+					entry.stuckCycles = 0
 				else
 					-- Pass 15 round 7: read the walker velocity inside pcall.
 					local okVel, velocity = pcall(function()
@@ -1795,14 +1796,72 @@ RunService.Heartbeat:Connect(function(dt)
 							entry.nudges = (entry.nudges or 0) + 1
 							if entry.nudges > 8 then
 								entry.nudges = 0
+								-- Pass 46 round 12: count repeated stuck cycles so a blocked walker respawns ahead.
+								entry.stuckCycles = (entry.stuckCycles or 0) + 1
 								if flatUnit then
 									local here = anchor
 									-- Pass 45 round 13: drop the stuck teleport at floor height, not 2.6 studs above it.
 									local step = Vector3.new(here.X + flatUnit.X * 4, target.Y, here.Z + flatUnit.Z * 4)
-									-- Pass 23 round 16: guard the stuck teleport CFrame write inside pcall.
-									pcall(function()
-										entry.root.CFrame = CFrame.new(step, Vector3.new(target.X, target.Y, target.Z))
+									-- Pass 46 round 13: do not teleport through a doorway, stall or well the walker hit.
+									local blockedAhead = false
+									local aheadHit = nil
+									local okAhead = pcall(function()
+										local aheadParams = RaycastParams.new()
+										aheadParams.FilterType = Enum.RaycastFilterType.Exclude
+										local aheadIgnore = { model }
+										for _, other in ipairs(tracked) do
+											if other.model and other.model ~= model then
+												table.insert(aheadIgnore, other.model)
+											end
+										end
+										for _, folderName in ipairs({ "TownFolk", "DeepWellGirls" }) do
+											local folder = workspace:FindFirstChild(folderName)
+											if folder then
+												table.insert(aheadIgnore, folder)
+											end
+										end
+										aheadParams.FilterDescendantsInstances = aheadIgnore
+										aheadParams.RespectCanCollide = true
+										aheadParams.IgnoreWater = true
+										aheadHit = workspace:Raycast(here + Vector3.new(0, 1.5, 0), Vector3.new(flatUnit.X * 4, 0, flatUnit.Z * 4), aheadParams)
+										return aheadHit ~= nil
 									end)
+									if not okAhead then
+										aheadHit = nil
+									end
+									if okAhead and aheadHit then
+										blockedAhead = true
+									end
+									if not blockedAhead then
+										-- Pass 23 round 16: guard the stuck teleport CFrame write inside pcall.
+										pcall(function()
+											entry.root.CFrame = CFrame.new(step, Vector3.new(target.X, target.Y, target.Z))
+										end)
+										-- Pass 46 round 11: snap the stuck teleport onto the real floor height on slopes and stairs.
+										pcall(function()
+											local snapParams = RaycastParams.new()
+											snapParams.FilterType = Enum.RaycastFilterType.Exclude
+											snapParams.FilterDescendantsInstances = { model }
+											snapParams.RespectCanCollide = true
+											snapParams.IgnoreWater = true
+											local snapHit = workspace:Raycast(Vector3.new(step.X, target.Y + 8, step.Z), Vector3.new(0, -30, 0), snapParams)
+											if snapHit and snapHit.Position and snapHit.Normal and type(snapHit.Normal.Y) == "number" and snapHit.Normal.Y >= 0.7 then
+												entry.root.CFrame = CFrame.new(Vector3.new(step.X, snapHit.Position.Y + 3.0, step.Z), Vector3.new(target.X, target.Y, target.Z))
+											end
+										end)
+									end
+									-- Pass 46 round 12: after three blocked cycles, respawn on the next waypoint.
+									if (entry.stuckCycles or 0) >= 3 then
+										entry.stuckCycles = 0
+										pcall(function()
+											entry.root.CFrame = CFrame.new(target, Vector3.new(target.X + flatUnit.X, target.Y, target.Z + flatUnit.Z))
+										end)
+										pcall(function()
+											entry.index = entry.index % #entry.waypoints + 1
+										end)
+										entry.rest = 0.35
+										entry.stuckFor = 0
+									end
 									pcall(function()
 										entry.humanoid:MoveTo(target)
 									end)

@@ -1,0 +1,7 @@
+{
+  "round": 17,
+  "test": "scripts/test/test_card_pass46_round17.py",
+  "title": "Pass 46 round 17: family tabs at 320 px show all 43 met girls and their labels fit.",
+  "fail_first_base": "39931382c",
+  "result": "fixed; test passes"
+}

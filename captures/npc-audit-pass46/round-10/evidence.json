@@ -1,0 +1,16 @@
+{
+  "pass": 46,
+  "round": 10,
+  "title": "NpcTalk walker collision group leaves the talk click host outside the default query group",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "35565fdc0",
+  "test_file": "scripts/test/test_npc_pass46_round10.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/NpcTalk.luau",
+    "projects/hidden-gems/Server/NpcTalk.luau"
+  ]
+}

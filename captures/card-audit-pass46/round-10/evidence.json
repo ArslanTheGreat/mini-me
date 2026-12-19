@@ -1,0 +1,7 @@
+{
+  "round": 10,
+  "test": "scripts/test/test_card_pass46_round10.py",
+  "title": "Pass 46 round 10: a drag from a card or empty space scrolls, and only a short tap opens the card.",
+  "fail_first_base": "39931382c",
+  "result": "fixed; test passes"
+}

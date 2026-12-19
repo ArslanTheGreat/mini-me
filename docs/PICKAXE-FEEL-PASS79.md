@@ -60,3 +60,7 @@ Pass 78 and earlier values stay unchanged: carry and juice ready lines, break fl
 5. Equip a second non-pickaxe tool mid-swing or mid-windup: cancel reads like pass 76/77; no slash, bar or flash sticks.
 6. Quick equip-unequip-equip within a couple of frames: no double grip, no duplicate connections, no stuck carry weight.
 7. R6 only, C0 only, no red errors; Output shows `[Carry] feel pass 79 ready:` and `[Juice] feel pass 79 ready:`.
+
+## Merge note
+
+Merged origin/main `4ac420981` keeping both sides (union markdown, their README and progress feed). Final merged tree count: 8969.

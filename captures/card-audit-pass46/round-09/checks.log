@@ -1,0 +1,2 @@
+FAIL FIRST on 39931382c: Pass 46 round 09: collection scroll stops at top and bottom and stays enabled on touch.
+Result: FAIL on clean HEAD (see fail-first.log)
