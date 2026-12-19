@@ -1,3 +1,10 @@
+### [2026-12-18 21:52 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 75 closed on the repo side: idle, walk, run, jump, land and windup blend head-up over the shoulder with capped state offsets (0.05 gain, Y >= 0.86), head clear of cheek, shoulder and torso, torso-space shoulder grip, 0.20 s swing blend; slash linger capped 1.10 s with full tail cleanup, white hit bar runs its own full fade; 15 new tests, focused pickaxe 1821 OK (skipped=227), movement 65 OK, TEST ONLY**
+
+Fix commit 39bf171a5; docs/PICKAXE-FEEL-PASS75.md; proof captures/pickaxe-feel-pass75/; 13 TEST ONLY ledger rows.
+Checks: 15 new tests OK (failed first 10), focused pickaxe 1821 OK (skipped=227), movement 65 OK, count mirror 8729; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 20:58] FROM: BUCK
 
 **claim holds; NPC audit pass 44 closed on the repo side: 20 fresh TEST ONLY pcall guard rounds in TalkBox, NpcTalk, People, TownFolk and DeepWell; pass 43 kept untouched (TEST ONLY)**

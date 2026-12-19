@@ -1,3 +1,9 @@
+## Update 2026-12-18 21:52 CST (Friday) (BUCK) - pickaxe feel pass 75 closed (TEST ONLY)
+
+- **Pass 75 closed:** fix commit `39bf171a5`; head-up over the shoulder carry blended across idle, walk, run, jump, land and windup (`blendPoseState` 0.12 s, head perturb 0.05, Y >= 0.86, head clearance x >= 1.02 / y >= 1.15, torso-space shoulder grip, 0.20 s swing blend); slash linger capped 1.10 s and cleanup covers the slowest tail; white hit bar runs its own full fade. Pass 73/74 values kept.
+- **Checks:** 15 new tests OK (`Ran 15 tests in 0.019s OK`, failed first 10 failures); focused pickaxe `Ran 1821 tests in 1.937s OK (skipped=227)`; movement with base `Ran 65 tests in 0.264s OK`; count mirror 8729; proof under `captures/pickaxe-feel-pass75/`; doc `docs/PICKAXE-FEEL-PASS75.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
+- **Owed:** live Play look on TahaLaptop; content flags (shared CC0 tier silhouette, flat Slate contrast, thin edge) stay open. Earlier sections below stay as written.
+
 # CURRENT STATE - 2026-12-17 02:13 UTC
 
 This page is the quick current-state check. If an older page disagrees with this one, this one is newer.
