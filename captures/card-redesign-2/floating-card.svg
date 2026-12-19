@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <rect width="960" height="520" fill="#15131c"/>
+  <text x="18" y="24" fill="#f6f0e6" font-family="sans-serif" font-size="15" font-weight="bold">TEST ONLY synthetic look frame - floating shoulder cards, closer and clean</text>
+  <text x="18" y="42" fill="#b9b0a0" font-family="sans-serif" font-size="11">0 Studio Play frames. 1920 x 863 view scaled to 960 x 520. Backing layers hidden; only the card face shows.</text>
+  <rect x="0" y="52" width="960" height="44" fill="#0f0d12" opacity="0.8"/>
+  <text x="18" y="78" fill="#b9b0a0" font-family="sans-serif" font-size="10">TOP HUD</text>
+  <rect x="625" y="120" width="105" height="62" rx="4" fill="#2a2420" stroke="#b9b0a0"/>
+  <text x="677" y="146" text-anchor="middle" fill="#f6f0e6" font-family="sans-serif" font-size="9" font-weight="bold">FOLLOW THE BEAMS</text>
+  <text x="677" y="160" text-anchor="middle" fill="#b9b0a0" font-family="sans-serif" font-size="8">board</text>
+  <path d="M80 470 L80 180 Q80 130 130 130 L330 130 Q380 130 380 180 L380 470 Z" fill="none" stroke="#6e675c" stroke-width="3"/>
+  <text x="230" y="300" text-anchor="middle" fill="#b9b0a0" font-family="sans-serif" font-size="12">LOST MERIDIAN portal</text>
+  <rect x="360" y="300" width="80" height="140" rx="20" fill="#3e463d"/>
+  <text x="400" y="378" text-anchor="middle" fill="#f6f0e6" font-family="sans-serif" font-size="10">R6 body</text>
+  <g opacity="0.98">
+    <rect x="540" y="220" width="86" height="130" rx="6" fill="#362f28" stroke="#6e675c" stroke-width="2"/>
+    <rect x="542" y="222" width="82" height="73" fill="#52675a"/>
+    <text x="583" y="300" text-anchor="middle" fill="#f6f0e6" font-family="sans-serif" font-size="9">lead</text>
+    <rect x="540" y="310" width="240" height="40" fill="#1c1916"/>
+    <rect x="663" y="204" width="90" height="135" rx="6" fill="#362f28" stroke="#6e675c" stroke-width="2"/>
+    <rect x="665" y="206" width="86" height="76" fill="#52675a"/>
+    <text x="708" y="286" text-anchor="middle" fill="#f6f0e6" font-family="sans-serif" font-size="9">card 2</text>
+    <rect x="762" y="220" width="86" height="130" rx="6" fill="#362f28" stroke="#6e675c" stroke-width="2"/>
+    <rect x="764" y="222" width="82" height="73" fill="#52675a"/>
+    <text x="805" y="300" text-anchor="middle" fill="#f6f0e6" font-family="sans-serif" font-size="9">card 3</text>
+  </g>
+  <text x="18" y="92" fill="#cecbd6" font-family="sans-serif" font-size="11">Lead offset 4.8, -1.7, 5.8 (was 8.8, 0.4, 5.4): pulled closer to the shoulder.</text>
+  <text x="18" y="108" fill="#cecbd6" font-family="sans-serif" font-size="11">Cards 2 and 3: 10.2, -1.0, 6.2 and 15.2, -1.7, 5.6. Three cards apart, below the board, right of the portal, clear of HUD.</text>
+  <text x="18" y="470" fill="#b9b0a0" font-family="sans-serif" font-size="11">No dark rounded square, white corner marks or white outline boxes: backing layers hidden so only the card face shows.</text>
+  <text x="18" y="490" fill="#b9b0a0" font-family="sans-serif" font-size="11">cardsOn = true default, B toggles, reveal/cinema/Deep Well/edge panel still hide the floating cards.</text>
+</svg>
