@@ -44,7 +44,7 @@ class PickaxeFeelPass85Round19Test(unittest.TestCase):
         self.assertIn("local function unwrapPanelOpen(): number", cj)
         self.assertEqual(len(JUICE.read_bytes()), 39766)
         self.assertEqual(hashlib.sha256(JUICE.read_bytes()).hexdigest()[:16], "3a55f902fdc2262a")
-        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "012e982426ac7f2b")
+        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "a050fbad9d7bf32e")
         self.assertIn("watchPanelOpen()", fn(cj, "local function bindTool(tool)", "local function releaseTool()"))
         self.assertIn("unwrapPanelOpen()", fn(cj, "local function releaseTool()", "local function watchDestroy(tool)"))
         self.assertNotIn("HG_closePanels", cj[cj.index("local function watchPanelOpen()"):cj.index("local function clearLook()")])

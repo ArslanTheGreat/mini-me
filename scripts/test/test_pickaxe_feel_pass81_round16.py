@@ -20,10 +20,10 @@ class PickaxeFeelPass81Round16Test(unittest.TestCase):
         c = code(CLIENT)
         head = fn(c, "local function watchCharacter(character)", "if humanoid then")
         self.assertIn("state.character = character", head)
-        for line in ("state.swingSlashDone = false", "state.lastComboPhase = nil", "state.lastSwingFrame = nil", "state.lastSwingWall = nil", "state.impactFrame = nil", "state.slashFrame = nil"):
+        for line in ("state.swingSlashDone = false", "state.lastComboPhase = nil", "state.lastSwingFrame = nil", "state.lastSwingWall = nil"):
             self.assertIn(line, head)
         self.assertLess(head.index("state.character = character"), head.index("state.swingSlashDone = false"))
-        self.assertLess(head.index("state.slashFrame = nil"), head.index('local humanoid = character:FindFirstChildOfClass("Humanoid")'))
+        self.assertLess(head.index("state.lastSwingWall = nil"), head.index('local humanoid = character:FindFirstChildOfClass("Humanoid")'))
         # A new life discards the old frame counter and combo phase.
         state = {"last": 20, "wall": 9.0, "phase": "active", "done": True, "impact": 7, "slash": 0}
         state.update(last=None, wall=None, phase=None, done=False, impact=None, slash=None)

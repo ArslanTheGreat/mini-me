@@ -105,6 +105,8 @@ PickaxeCarry.FEEL_PASS_83 = 83
 PickaxeCarry.FEEL_PASS_90 = 90
 PickaxeCarry.SWING_STAGE_ATTRS = { "HG_ImpactStage", "HG_ComboStage", "HG_SwingStage" }
 PickaxeCarry.SEAM_STAGE_ATTRS = { "Stage", "DamageStage", "StageName" }
+-- Pickaxe feel pass 91: clean-up marker; no dead stage fields or duplicate phone values.
+PickaxeCarry.FEEL_PASS_91 = 91
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
 PickaxeCarry.PHONE_REST_SCALE = 0.86
 PickaxeCarry.PHONE_VIEW_MIN = 480
@@ -293,7 +295,7 @@ local function finiteVector3(v): (boolean, Vector3?)
 	return true, v
 end
 
--- Pickaxe feel pass 82: a phone is a touch device or a small viewport; a missing camera reads as a phone only on touch.
+-- Pickaxe feel pass 83: a phone needs touch input and a phone-sized viewport; a missing camera reads as a phone only on touch.
 local function phoneNow(): boolean
 	local touch = false
 	if UserInputService then
@@ -3791,6 +3793,7 @@ print("[Carry] feel pass 81 ready: teleport and swing cancel reset the next clic
 print("[Carry] feel pass 82 ready: phone layout flag, compact shoulder rest on small touch screens, no input listeners, same swing attributes as mouse")
 print("[Carry] feel pass 83 ready: phone needs touch and a phone viewport, layout latches through an active swing, phone flag recomputes after idle and clears with carry flags")
 print("[Carry] feel pass 90 ready: carry still agrees with juice passes 86-89; swing stage reads HG_ImpactStage, HG_ComboStage then HG_SwingStage; equip, unequip, tier swap, respawn and cancel never write or clear seam Stage, DamageStage or StageName")
+print("[Carry] feel pass 91 ready: clean-up pass; pass 90 stage reader and carry attributes unchanged, no dead carry state")
 
 return PickaxeCarry
 

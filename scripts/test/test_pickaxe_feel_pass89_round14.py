@@ -26,7 +26,7 @@ class PickaxeFeelPass89Round14Test(unittest.TestCase):
     def test_round_14_intact_midlook(self):
         watch = fn_next(code(CLIENT), "local function watchSeamStage(seam)")
         seg = watch[watch.index("if ok and reset then"):]
-        for needle in ("seamHits[seam] = nil", "seamStageSeen[seam] = nil", "clearStageSlot(slot)", "seamStageCue.seam = nil", "seamStageCue.stage = 0", "seamStageCue.slot = 1", "state.impactStage = 0", "state.impactSlot = 1"):
+        for needle in ("seamHits[seam] = nil", "seamStageSeen[seam] = nil", "clearStageSlot(slot)", "seamStageCue.seam = nil", "seamStageCue.stage = 0", "seamStageCue.slot = 1", "state.impactStage = 0"):
             self.assertIn(needle, seg)
         # Model mid-look reset clears ghost weak spot and stage.
         ghost = {"weak": 0.05, "stage": 2, "slot": 1}

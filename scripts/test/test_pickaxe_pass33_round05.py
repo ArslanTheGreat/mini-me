@@ -15,12 +15,16 @@ def code_only(text: str) -> str:
 class PickaxePass33Round05Test(unittest.TestCase):
     def test_round_05_guard(self) -> None:
         code = code_only((ROOT / "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau").read_text(encoding="utf-8"))
-        guard = 'if type(rawStage) ~= "number" and type(rawStage) ~= "string" then'
-        self.assertGreaterEqual(code.count(guard), 3)
-        for start, end in (("local function slash", "local function sparks"), ("local function sparks", "local function impactFrameFlash"), ("local function impactFrameFlash", "local function hitSound")):
-            fn = code[code.index(start):code.index(end)]
-            self.assertIn(guard, fn)
-            self.assertLess(fn.index(guard), fn.index("stage = tonumber(rawStage) or 1"))
+        helper = 'local function swingStageNow(character, current): number'
+        self.assertIn(helper, code)
+        fn = code[code.index(helper):code.index("local function seamStageNow")]
+        self.assertIn('if type(raw) ~= "number" and type(raw) ~= "string" then', fn)
+        self.assertIn("local n = tonumber(raw)", fn)
+        self.assertIn("math.clamp(math.floor(n), 1, 3)", fn)
+        self.assertNotIn('type(rawStage) ~= "number"', code)
+        for start, end in (("local function slash", "local function sparks"), ("local function sparks", "local function impactFrameFlash"), ("local function impactFrameFlash", "local function shake"), ("local function pickaxeHeadPoint()", "local function swingSlash()")):
+            body = code[code.index(start):code.index(end)]
+            self.assertIn("swingStageNow(", body)
 
 
 if __name__ == "__main__":

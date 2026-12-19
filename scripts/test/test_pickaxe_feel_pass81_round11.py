@@ -20,15 +20,14 @@ class PickaxeFeelPass81Round11Test(unittest.TestCase):
         c = code(CLIENT)
         oc = fn(c, "local function onImpact", "local function bindTool")
         self.assertIn("local hitFrame = swingFrameNow(character)", oc)
-        self.assertIn("state.impactFrame = hitFrame", oc)
-        self.assertLess(oc.index("state.impactFrame = hitFrame"), oc.index("local now = os.clock()"))
+        self.assertNotIn("state.impactFrame", oc)
+        self.assertLess(oc.index("local hitFrame = swingFrameNow(character)"), oc.index("local now = os.clock()"))
         fallback = oc[oc.index("if not state.swingSlashDone then"):oc.index('runFx("sparks"')]
         self.assertIn('runFx("slash", slash, at, colour)', fallback)
-        self.assertIn("state.slashFrame = hitFrame", fallback)
+        self.assertNotIn("state.slashFrame", fallback)
         self.assertIn("state.swingSlashDone = true", fallback)
         self.assertIn("state.impactBreaking = false", fallback)
-        self.assertLess(fallback.index('runFx("slash", slash, at, colour)'), fallback.index("state.slashFrame = hitFrame"))
-        self.assertLess(fallback.index("state.slashFrame = hitFrame"), fallback.index("state.swingSlashDone = true"))
+        self.assertLess(fallback.index('runFx("slash", slash, at, colour)'), fallback.index("state.swingSlashDone = true"))
         self.assertLess(fallback.index("state.swingSlashDone = true"), fallback.index("state.impactBreaking = false"))
         # Two impacts for one swing play one arc and keep the first hit frame.
         done = False

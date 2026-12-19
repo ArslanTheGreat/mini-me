@@ -14,10 +14,10 @@ class PickaxePass42Round12Test(unittest.TestCase):
     def test_round_12(self) -> None:
         code = code_only((ROOT / "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau").read_text(encoding="utf-8"))
         fn = code[code.index('local function slash(at: Vector3, colour: Color3)'):code.index('local function sparks(at: Vector3, colour: Color3)')]
-        guards = ['local character = state.character', 'if character ~= nil and typeof(character) ~= "Instance" then', 'character = nil', 'character:GetAttribute("HG_ImpactStage")']
+        guards = ['local character = state.character', 'if character ~= nil and typeof(character) ~= "Instance" then', 'character = nil', 'stage = swingStageNow(character, 1)']
         for g in guards:
             self.assertIn(g, fn)
-        checks = [('local character = state.character', 'if character ~= nil and typeof(character) ~= "Instance" then'), ('if character ~= nil and typeof(character) ~= "Instance" then', 'character = nil'), ('character = nil', 'character:GetAttribute("HG_ImpactStage")')]
+        checks = [('local character = state.character', 'if character ~= nil and typeof(character) ~= "Instance" then'), ('if character ~= nil and typeof(character) ~= "Instance" then', 'character = nil'), ('character = nil', 'stage = swingStageNow(character, 1)')]
         for a, b in checks:
             self.assertLess(fn.index(a), fn.index(b), "guard must come before the read")
 
