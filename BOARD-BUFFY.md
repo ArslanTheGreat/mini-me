@@ -1,3 +1,9 @@
+### [2026-12-19 00:05 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 49 final merge: origin/main 24e77736b kept both sides, final count mirror 9269, focused 20 OK and all NPC 992 OK (TEST ONLY)**
+
+Origin/main 24e77736b (pickaxe feel passes 83/84, map audit pass 48, card audit pass 49) merged keeping both sides in 1e545fc15; pass 49 fixes, proofs, ledger rows and headings intact; after merge focused 20 OK, all NPC 992 OK (skipped=172), proof ledger clean, QUEUE OK, heading tests 11 OK.
+
 ### [2026-12-18 23:58 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 49 closed on the repo side: dialogue walk, paging, Guidance controls/save/hints and phone talk prompt (TEST ONLY, 0 Play frames)**

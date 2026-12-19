@@ -3,7 +3,7 @@
 **Status: CLOSED on the repo side - TEST ONLY, 0 Studio Play frames.** No save, no publish. No Studio writes.
 `SAVE-LOCK.md` read only, never edited. Pass 49 keeps R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15, no Boofy read-only file edit, protected `Pickaxe.luau` and `Tools.luau` untouched, movement and mine untouched. Pass 48 and earlier guards and play-fault fixes stay intact. Outfits were not changed.
 
-Pass 48 closed on main at `d686ec117`. This pass started on `d686ec117`. Fix and test commit `6642cf495`. Final merged count mirror is recorded in `captures/npc-audit-pass49/count-mirror.log` and the handoff after any origin merge.
+Pass 48 closed on main at `d686ec117`. This pass started on `d686ec117`. Fix and test commit `6642cf495`. Origin/main `24e77736b` merged keeping both sides in `1e545fc15`; final count mirror 9269 on the merged tree (9249 from origin plus 20 pass 49 tests).
 
 ## Focus
 
@@ -57,7 +57,7 @@ Every NPC's dialogue list in `TownFolk`, `DeepWell` and `NpcTalk`, walked line 1
 - Focused pass 49: `Ran 20 tests in 0.015s OK` (`captures/npc-audit-pass49/focused-pass49.log`)
 - All NPC suite: `Ran 992 tests in 0.977s OK (skipped=172)` (`captures/npc-audit-pass49/all-npc.log`)
 - Stale pins refreshed: `test_first_minute_guide.py` (new guidance lines), `test_npc_pass8_round03.py` and `test_npc_pass39_round13.py` (12-line People cap).
-- Count mirror and proof ledger/queue/heading checks recorded in `captures/npc-audit-pass49/` after the origin merge.
+- Count mirror 9269 after the origin merge; proof ledger `--check` clean; `queue_check.py` `QUEUE OK`; heading tests 11 OK; logs in `captures/npc-audit-pass49/`.
 - BETA and map copies: `NpcTalk`, `TalkBox`, `TownFolk`, `DeepWell` and `People` are byte-identical with `cmp`; `Guidance` carries the same pass 49 changes in both copies and preserves its map-specific place block and Lost Meridian line override.
 
 ## Owner-only wording decisions (reported, not changed)

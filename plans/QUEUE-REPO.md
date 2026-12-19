@@ -1,6 +1,6 @@
 ## 2026-12-18 23:58 CST - NPC audit pass 49 closed (TEST ONLY)
 
-- NPC audit pass 49 landed on `d686ec117` with fix/tests `6642cf495`: 20 fresh fail-first play-facing rounds on real dialogue data, paging, Guidance controls/save/hints and the phone talk prompt, focused 20 OK, all NPC 992 OK (skipped=172), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass49/, doc NPC-AUDIT-PASS49.md.
+- NPC audit pass 49 landed on `d686ec117` with fix/tests `6642cf495`: 20 fresh fail-first play-facing rounds on real dialogue data, paging, Guidance controls/save/hints and the phone talk prompt, focused 20 OK, all NPC 992 OK (skipped=172), origin/main `24e77736b` merged keeping both sides in `1e545fc15`, final count mirror 9269, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass49/, doc NPC-AUDIT-PASS49.md.
 - Owed: TahaLaptop Studio Play check of pass 49 checklist; no NPC pass 50 started unless briefed; TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 ## 2026-12-18 23:55 CST - map audit pass 48 closed (TEST ONLY)

@@ -5774,5 +5774,5 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 
 ## 2026-12-18 23:58 CST - NPC audit pass 49 closed (TEST ONLY)
 
-- NPC audit pass 49 landed on main `d686ec117` with fix/tests `6642cf495`: 20 fresh fail-first play-facing rounds on real dialogue data, paging, Guidance controls/save/hints and the phone talk prompt, focused 20 OK, all NPC 992 OK (skipped=172), count mirror pending origin merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass49/, doc NPC-AUDIT-PASS49.md.
+- NPC audit pass 49 landed on main `d686ec117` with fix/tests `6642cf495`: 20 fresh fail-first play-facing rounds on real dialogue data, paging, Guidance controls/save/hints and the phone talk prompt, focused 20 OK, all NPC 992 OK (skipped=172), final count mirror 9269 on the merged tree (origin 24e77736b kept in 1e545fc15), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass49/, doc NPC-AUDIT-PASS49.md.
 - Owed: TahaLaptop Studio Play check of pass 49 checklist; TEST ONLY, 0 Studio Play frames, no save, no publish.
