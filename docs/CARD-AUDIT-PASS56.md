@@ -1,6 +1,6 @@
 # Card audit pass 56 - 20 fresh fail-first card-lane clean-up and consistency rounds (TEST ONLY)
 
-Pass 56 follows card audit pass 55 (`e65305133`) and keeps earlier passes intact. Main was checked at `e65305133`; 20 fresh fail-first rounds cover clean-up and consistency in `CardArt.luau`, `GirlCardsClient.luau`, `GirlCompanions.luau`, `GirlCards.luau`, `FindTruth.luau` and `FindGround.luau`. Fix/tests commit `a7db971a0`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+Pass 56 follows card audit pass 55 (`e65305133`) and keeps earlier passes intact. Pass 56 started on `e65305133`; origin/main `5a26db06c` was then merged fresh keeping both sides in `a38efc32f`. 20 fresh fail-first rounds cover clean-up and consistency in `CardArt.luau`, `GirlCardsClient.luau`, `GirlCompanions.luau`, `GirlCards.luau`, `FindTruth.luau` and `FindGround.luau`. Fix/tests commit `a7db971a0`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
 ## Findings and fixes
 
@@ -9,7 +9,8 @@ Pass 56 follows card audit pass 55 (`e65305133`) and keeps earlier passes intact
 3. **GirlCompanions default party was invalid.** Default `{ "miner" }` changed to `{ "mica" }`, matching `GirlCards.STARTER`. The `cards` comment no longer lists the nonexistent `offset (CFrame)` field.
 4. **FindGround caught up to pass 55.** Removed dead `IN` band table and `_ = IN`. Step changed from 7.5 x 1.4 x 7.5 at `p.Y - 0.7` to 2.8 x 1.4 x 2.8 with center `p.Y - (FIND_PLINTH_LIFT + FIND_GROUND_LIFT)` = `p.Y - 0.9`; lips changed from 0.9 x 1.0 x 7.2 at +/-3.9, `p.Y - 0.5` to 0.9 x 1.0 x 2.6 at +/-1.85, `p.Y - (FIND_PLINTH_LIFT + FIND_LIP_LIFT)` = `p.Y - 0.7`. `p` is the plinth center at base + 0.2, so both tops sit flush at the plinth base. The loose `^Find ` scan now skips `^Find ground `, `^Find step` and `^Find lip`. Top comment now says it protects existing Find plinth parts and that GirlCards builds the normal flush slabs afterward.
 5. **FindTruth label offset named.** Added `FIND_LABEL_LIFT = 3.4` and used it in `billboard.StudsOffset`, matching `GirlCards.FIND_LABEL_LIFT` with no behavior change.
-6. **GirlCards had no source change.** `STARTER = "mica"` and `FIND_PLINTH_LIFT = 0.2` were already correct; the FindGround alignment uses them and the stale pass 55 pin was refreshed for the corrected plinth-center relation.
+6. **Origin map-client fixes kept in both copies.** Origin main changed the map copies of `GirlCardsClient.luau` (removed duplicate unreachable `drawEdge` tail) and `GirlCompanions.luau` (moved `cardViewportLimit`/`cardViewportSlots` after `partySlotLimit`). Merge `a38efc32f` kept both sides and the same fixes were applied to the BETA copies so all six BETA/map pairs stay byte-identical. Three old viewport pins (`test_card_pass43_round09`, `test_card_pass44_round09`, `test_card_pass45_round11`) were refreshed to the reordered helpers.
+7. **GirlCards had no source change.** `STARTER = "mica"` and `FIND_PLINTH_LIFT = 0.2` were already correct; the FindGround alignment uses them and the stale pass 55 pin was refreshed for the corrected plinth-center relation.
 
 ## Call coverage and attribute reads
 
@@ -27,7 +28,8 @@ Pass 56 follows card audit pass 55 (`e65305133`) and keeps earlier passes intact
 - Clean base `e65305133`: 20 pass 56 tests failed first, `Ran 20 tests FAILED (failures=20)` (`captures/card-audit-pass56/fail-first.log`).
 - Focused pass 56 after fix: `Ran 20 tests in 0.152s OK` (`captures/card-audit-pass56/focused.log`).
 - Card suite after fix: `Ran 1258 tests in 1.665s OK (skipped=34)` (`captures/card-audit-pass56/card-suite.log`).
-- Count mirror: `9749` Python tests before origin merge (9729 before pass 56 + 20 new); README and progress mirror updated; `test_count_mirror.py` passes.
+- Merged tree `a38efc32f` (origin/main `5a26db06c`): focused pass 56 `Ran 20 tests OK` (`captures/card-audit-pass56/focused-merged.log`), card suite `Ran 1258 tests OK (skipped=34)` (`captures/card-audit-pass56/card-suite-merged.log`).
+- Count mirror: `9749` before origin merge (9729 before pass 56 + 20 new); final `9789` on merged tree (origin 9769 + 20 pass 56 tests); README and progress mirror updated; `test_count_mirror.py` passes.
 - `python3 scripts/proof_ledger.py --check`: clean after 20 TEST ONLY rows added.
 - `python3 scripts/queue_check.py`: `QUEUE OK`.
 - Heading via `scripts/post_heading.py`: Central-time `FROM: BUCK` heading names the open claim.
