@@ -91,3 +91,27 @@ TEST ONLY synthetic SVGs under `captures/card-redesign/`: `card-face.svg`, `card
 3. Open reveal/cinema, Deep Well reveal and an edge panel: floating cards hide behind them.
 4. Check the card at spawn does not cover the FOLLOW THE BEAMS board or HUD; if it does, the offset
    can move out a little on x without changing the design.
+
+## Run 4 reconciliation (pass 40)
+
+Walk-around run 4 added `LEAD_SCALE = 0.65` in `GirlCompanions.luau` to clear the FOLLOW THE
+BEAMS board at spawn and the Lost Meridian portal. That shrink fought the redesign order.
+
+- **Shrink removed:** there is **no lead shrink** now. `LEAD_SCALE` and the second size pass on
+  card 1 are gone; all cards use the full `CARD_W_SCALE = 4.0` with
+  `CARD_H_SCALE = CARD_W_SCALE * CardArt.H / CardArt.W` (4.0 x 4.61 studs).
+- **Lead offset:** `[1] = CFrame.new(8.8, 0.4, 5.4)` (was `5.4, 1.3, 5.4`). It moves the big
+  card further right and lower than the run 4 Play-cleared point `(8.4, 0.6, 4.4)`, and stays
+  close to the camera on z (`5.4`), right of the shoulder, clear of the top bar and HUD. Cards
+  2 and 3 keep `(5.0, 0.9, 7.4)` and `(6.2, 0.7, 8.6)`.
+- **Rules kept:** `cardsOn = true`, B toggle, reveal/cinema/Deep Well/edge-panel hide rules,
+  BETA and map copies byte-identical, no mine or seam changes, R6 only, no R15.
+- **Run 4 fixes kept:** `RusticLook`, `ToyPalette` and `DeepWell` fixes are untouched. In
+  `scripts/test/test_walkaround_run4.py` only the card-scale pins changed: it checks
+  `CARD_W_SCALE = 4.0`, lead offset `8.8, 0.4, 5.4`, no `LEAD_SCALE` and no `0.65`.
+- **Fail-first tests:** `scripts/test/test_card_redesign_run4_reconcile.py` (5 tests) failed
+  first; the log is `captures/card-redesign/reconcile-fail-first.txt`.
+- **Frame note:** `captures/card-redesign/floating-card.svg` shows the full-size card lower right,
+  clear of the FOLLOW THE BEAMS board above it and the LOST MERIDIAN portal to the left. TEST
+  ONLY synthetic frame, 0 Studio Play frames.
+

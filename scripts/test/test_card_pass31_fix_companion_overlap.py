@@ -6,8 +6,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass31_pin import COMP, MAP_COMP
 
 NEW = """-- pass 39: bring the wider floating cards closer to the camera, still right of the shoulder
+-- pass 40: keep the full 4.0 card size; the lead card clears the FOLLOW THE BEAMS board and the
+-- Lost Meridian portal by moving further right and lower while staying close on z
 local OFFSETS = {
-	[1] = CFrame.new(5.4, 1.3, 5.4),
+	[1] = CFrame.new(8.8, 0.4, 5.4),
 	[2] = CFrame.new(5.0, 0.9, 7.4),
 	[3] = CFrame.new(6.2, 0.7, 8.6),
 }"""
