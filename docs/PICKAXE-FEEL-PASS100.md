@@ -56,6 +56,11 @@ Fix commit `d01c23a00`. TEST ONLY, 0 Studio Play frames, no Studio writes, no sa
 4. Tier swap and rejoin: next swing starts down (target 1 needs protected `MineLifeClient` fix to fully pass).
 5. Ready prints: `[Carry] feel pass 100 ready:` and `[Juice] feel pass 100 ready:`; no red errors. R6 only, C0 only, no Right Shoulder.Transform, no R15.
 
+### Fresh origin merge
+- Origin/main `c79fee319` (card audit pass 59 and 62) merged into pass 100 keeping both sides at `53b0923a8`; final merged test count `10169`.
+- Merged tree: pass 100 rounds `Ran 20 tests in 0.083s OK`; focused pickaxe `Ran 2321 tests in 4.468s FAILED (failures=196, errors=56, skipped=227)` (1 new failure was an old board heading style pin, fixed by using the expected semicolon heading; all other failures match baseline).
+- Proof ledger `TEST ONLY: 6602 rows`; `QUEUE OK`; merged count mirror 10169.
+
 ## Pass 100 summary
 
 Passes 75 to 99 fixed the feel and look of the carried and swinging pickaxe in lane:

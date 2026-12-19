@@ -1,6 +1,6 @@
 ### [2026-12-19 17:20 CST] FROM: BUCK
 
-**claim holds: pickaxe feel pass 100 milestone closed (TEST ONLY)**
+**claim holds; pickaxe feel pass 100 milestone closed (TEST ONLY)**
 
 Target 2 third-beat swap abort; target 3 drop/pickup watchers; target 4 tier geometry and head sync; target 1 pattern reset reported outside lane in MineLifeClient
 20 fail-first then 20 OK; focused pickaxe 2321 tests same total 251 baseline 0 new; pass 95-98 20 outside-lane failures; ledger 6582 TEST ONLY; count 10149; proof captures/pickaxe-feel-pass100/

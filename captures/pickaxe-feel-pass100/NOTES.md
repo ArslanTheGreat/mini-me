@@ -26,3 +26,7 @@ Outside-lane fault in protected `MineLifeClient.luau`: the three-swing pattern (
 - Focused pickaxe: `Ran 2321 tests in 5.367s FAILED (failures=195, errors=56, skipped=227)`; same total 251 baseline failures and errors as pass 99, 0 new failure names.
 - Pass 95/96/97/98 set: `Ran 80 tests in 0.315s FAILED (failures=20)`; all 20 are pass 95 outside-lane PhysicalMining parity failures.
 - Parser test: `Ran 3 tests in 0.002s OK (skipped=3)` (no Luau parser binary).
+
+## Fresh origin merge
+- Origin/main `c79fee319` (card audit pass 59 and 62) merged keeping both sides at `53b0923a8`; final merged count mirror `10169`.
+- Merged tree pass 100 `Ran 20 tests in 0.083s OK`; focused pickaxe `Ran 2321 tests in 4.468s FAILED (failures=196, errors=56, skipped=227)` (old board heading style pin fixed; no new lane failure); proof ledger `TEST ONLY: 6602 rows`; `QUEUE OK`.
