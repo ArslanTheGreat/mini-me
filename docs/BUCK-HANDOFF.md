@@ -1,3 +1,11 @@
+## Update 2026-12-19 00:27 CST (Saturday) (BUCK) - pickaxe feel pass 87 closed (TEST ONLY)
+
+- **Pass 87 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS87.md`: fix commit `0b1ac7e8b`; byte-identical BETA/map `PickaxeJuiceClient.luau` (209818 B, sha256 `e23dc37a2af357bf`). `PickaxeCarry.luau`, `PickaxeJuice.luau` and server untouched.
+- **Event order:** server writes `MineStr`, `LastHitPoints`, `Stage` before `Impact(face, tier, trail, false)`; a break click follows with `Impact(..., true)` after collapse/popCore; ore is one `Impact("ore", false)`; `CorePop` is banner only.
+- **Faults fixed:** normal Impact detects break from `Spent` or `MineStr >= Hits` so breaking hit gets the strong look once; late break echo and trailing normal event dropped with `lastBreakShown`; number follows this click `LastHitPoints` with break clamp and ore 1; release clears break-shown memory.
+- **Checks:** failing first `Ran 20 tests in 0.038s FAILED (failures=16, errors=4)`; after fix `Ran 20 tests in 0.040s OK`; focused pickaxe `Ran 2061 tests in 1.950s OK (skipped=227)`; movement `Ran 65 tests in 0.215s OK (skipped=1)`; count mirror 9369 before merge, final count after origin merge; ledger, queue and heading checks clean; 20 TEST ONLY ledger rows; proof `captures/pickaxe-feel-pass87/` (20 source SVG mockups + notes).
+- **Owed / flags:** phone and Studio Play check on TahaLaptop and the owner's phone (pass 87 checklist in `docs/PICKAXE-FEEL-PASS87.md`); open owner calls stay; TEST ONLY, 0 Studio Play frames, no save, no publish; `SAVE-LOCK.md`, Boofy read-only files, `MineLifeClient.luau`, protected `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, movement and mine untouched.
+
 ## Update 2026-12-19 00:20 CST (Saturday) (BUCK) - pickaxe feel pass 86 closed (TEST ONLY)
 
 - **Pass 86 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS86.md`: fix commit `c6f5bb8f6`; byte-identical BETA/map `PickaxeJuiceClient.luau` (207583 B, sha256 `126193fc01a3a254`). `PickaxeCarry.luau` and `PickaxeJuice.luau` untouched.

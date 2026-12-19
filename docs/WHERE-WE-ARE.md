@@ -1,3 +1,8 @@
+## Update 2026-12-19 00:27 CST (Saturday) (BUCK) - pickaxe feel pass 87 closed (TEST ONLY)
+
+- **Pass 87 closed (TEST ONLY).** Fix commit `0b1ac7e8b`; BETA/map Juice byte-identical; Carry, PickaxeJuice and server untouched. One click makes one look: breaking hit gets the strong look once from `Spent` or `MineStr >= Hits`; late break echo and trailing normal event dropped; number follows this click `LastHitPoints`; ore 1; release clears memory.
+- **Checks:** failing first `Ran 20 tests in 0.038s FAILED (failures=16, errors=4)`; after fix `Ran 20 tests in 0.040s OK`; focused pickaxe `Ran 2061 tests in 1.950s OK (skipped=227)`; movement `Ran 65 tests in 0.215s OK (skipped=1)`; count mirror 9369; proof `captures/pickaxe-feel-pass87/`; doc `docs/PICKAXE-FEEL-PASS87.md`.
+
 ## Update 2026-12-19 00:20 CST (Saturday) (BUCK) - pickaxe feel pass 86 closed (TEST ONLY)
 
 - **Pass 86 closed (TEST ONLY).** Fix commit `c6f5bb8f6`; BETA/map Juice byte-identical; Carry and PickaxeJuice untouched. HG_Juice order 4 under Boofy layers; own GUI survives respawn and rebuilds once; disabled GUI fails quietly and returns; pools reuse and rebuilds clean old parts.

@@ -1,3 +1,9 @@
+## Update 2026-12-19 00:27 CST (Saturday) (BUCK) - pickaxe feel pass 87 closed (TEST ONLY)
+
+- **Pass 87 closed:** fix commit `0b1ac7e8b`; event order and one-look-per-click fix in `PickaxeJuiceClient.luau` only. `PickaxeCarry.luau`, `PickaxeJuice.luau`, server untouched; pass 86 and earlier values kept.
+- **Checks:** 20 new tests OK (`Ran 20 tests in 0.040s OK`, failed first 16 failures and 4 errors); focused pickaxe `Ran 2061 tests in 1.950s OK (skipped=227)`; movement `Ran 65 tests in 0.215s OK (skipped=1)`; count mirror 9369; proof `captures/pickaxe-feel-pass87/`; doc `docs/PICKAXE-FEEL-PASS87.md`; TEST ONLY, 0 Studio Play frames, no save, no publish.
+- **Owed:** phone and Studio Play check on TahaLaptop and owner's phone; open owner calls stay. Earlier sections below stay as written.
+
 ## Update 2026-12-19 00:20 CST (Saturday) (BUCK) - pickaxe feel pass 86 closed (TEST ONLY)
 
 - **Pass 86 closed:** fix commit `c6f5bb8f6`; screen layer order, respawn lifetime, disabled GUI quiet behavior and pool reuse in `PickaxeJuiceClient.luau` only. `PickaxeCarry.luau`, `PickaxeJuice.luau` untouched; pass 85 and earlier values kept.
