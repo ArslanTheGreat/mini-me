@@ -16,13 +16,13 @@ Pass 52 follows card audit pass 51 (`943c86477`, fix/tests `c83031174`) and keep
 - Clean base `943c86477`: `Ran 20 tests in 0.013s` `FAILED (failures=20)` (`captures/card-audit-pass52/fail-first.log`).
 - Focused pass 52 after fix: `Ran 20 tests in 0.009s` `OK` (`captures/card-audit-pass52/focused.log`).
 - Card suite after fix: `Ran 1178 tests in 0.380s` `OK (skipped=34)` (`captures/card-audit-pass52/card-suite.log`).
-- Count mirror: `9389` Python tests after check (9369 before pass 52 + 20 new); `9449` Python tests final on the merged tree after origin map pass 50, NPC pass 50 and pickaxe feel pass 87 tests (origin/main `3d8dc0a80` merged keeping both sides in `fda924b6b`). Focused 20 OK and card suite 1178 OK (skipped=34) reconfirmed on the merged tree.
+- Count mirror: `9389` Python tests after check (9369 before pass 52 + 20 new); `9469` Python tests final on the merged tree after origin map pass 50, NPC pass 50, pickaxe feel pass 87 and pickaxe feel pass 88 tests (origin/main `3d8dc0a80` merged in `fda924b6b`, then origin/main `6911263e9` merged in `80ebc17e3`). Focused 20 OK and card suite 1178 OK (skipped=34) reconfirmed on the final merged tree.
 - BETA and map copies byte-identical: `CardArt.luau`, `GirlCardsClient.luau`. `GirlCompanions.luau`, `GirlCards.luau`, card art and server files untouched.
 - No tween, gold, new purple, rainbow, glow or halo; BuilderSans only; one `TextScaled = true` in CardArt; stone 186,176,158 and ink 23,19,16 kept; no banned `Color3.fromRGB(186, 146, 84)`; no `UITextSizeConstraint`.
 - `python3 scripts/proof_ledger.py --check`: clean after rows added.
 - `python3 scripts/queue_check.py`: `QUEUE OK`.
 - Heading via `scripts/post_heading.py`, UTC timestamp changed to Central-time `FROM: BUCK` on `BOARD-BUFFY.md`; heading and count tests pass.
-- Origin/main `3d8dc0a80` merged keeping both sides in `fda924b6b`; final count mirror 9449 on merged tree; focused 20 OK and card suite 1178 OK (skipped=34) on merged tree.
+- Origin/main `3d8dc0a80` merged keeping both sides in `fda924b6b`, then origin/main `6911263e9` merged keeping both sides in `80ebc17e3`; final count mirror 9469 on merged tree; focused 20 OK and card suite 1178 OK (skipped=34) on final merged tree.
 - 0 Studio Play frames, no Studio writes, no save, no publish; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, `Tools.luau`, movement and the mine untouched.
 
 ## Owner Studio Play checks on TahaLaptop
