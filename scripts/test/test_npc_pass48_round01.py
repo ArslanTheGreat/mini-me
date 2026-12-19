@@ -13,12 +13,12 @@ class NpcPass48Round01(unittest.TestCase):
             'section': ('local NPC_HINTS = {', 'local NPC_NAMES = {'),
             'needles': (
                 'first_seam = { id = "smith", model = "Person_smith", name = "Bram", where = "THE FORGE" }',
-                'take_core = { id = "well_keeper", model = "Person_well_keeper", name = "Sedge", where = "THE DEEP WELL" }',
+                'take_core = { id = "well_keeper", model = "Person_well_keeper", name = "Sedge", where = "THE PLAZA WELL" }',
                 'cut_core = { id = "shopkeeper", model = "Person_shopkeeper", name = "Marlow", where = "THE SHOP" }',
                 'buy_pick = { id = "shopkeeper", model = "Person_shopkeeper", name = "Marlow", where = "THE SHOP" }',
                 'five_seams = { id = "smith", model = "Person_smith", name = "Bram", where = "THE FORGE" }',
-                'dark_tier = { id = "well_keeper", model = "Person_well_keeper", name = "Sedge", where = "THE DEEP WELL" }',
-                'first_girl = { id = "well_keeper", model = "Person_well_keeper", name = "Sedge", where = "THE DEEP WELL" }',
+                'dark_tier = { id = "well_keeper", model = "Person_well_keeper", name = "Sedge", where = "THE PLAZA WELL" }',
+                'first_girl = { id = "well_keeper", model = "Person_well_keeper", name = "Sedge", where = "THE PLAZA WELL" }',
             ),
         })
 
