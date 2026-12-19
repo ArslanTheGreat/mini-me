@@ -1,3 +1,9 @@
+## 2026-12-19 00:03 CST - card audit pass 50 closed (TEST ONLY)
+
+- Card audit pass 50 landed on main `52ac9c6f3` with fix/tests `de7de092b`: 20 fresh fail-first companion placement/facing/hide-show/live-data and server card-state rounds; phone lead offset used in loop, wall/prop/ground/cliff/head clearance, upright camera-facing anchors, dt guard, death/respawn hide, orphan sweep, late-girl rebuild, live roster+liveRow signature, ordered party cleaner, saved rejoin preservation, small cleaned snapshot, finite state and safe push. Focused 20 OK, card suite 1138 OK (skipped=34), count mirror 9229, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass50/, doc CARD-AUDIT-PASS50.md, BETA/map GirlCompanions and GirlCards byte-identical, stale pin test_card_audit_pass42_round17 refreshed.
+- Owed: TahaLaptop Studio Play check of pass 50 items 1-6 in docs/CARD-AUDIT-PASS50.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
+
+
 ## 2026-12-18 23:45 CST - card audit pass 49 closed (TEST ONLY)
 
 - Card audit pass 49 landed on main `cd4138b71` with fix/tests `17f97bb46`: 20 fresh fail-first phone-readability rounds measured face/detail sizes at 320-430 px, contrast pairs, growing numbers, rank badge legibility and long single words. LINE_SIZE 12 -> 14; face rows rebalanced inside DATA; facts fixed 14 px compact; bond/heritage boxes raised; weak cover/heritage contrast fixed; rank 10 px fallback removed; fitFaceText width-cuts long words with `...`. Focused 20 OK, card suite 1118 OK (skipped=34), count mirror 9209 on merged tree, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass49/, doc CARD-AUDIT-PASS49.md.

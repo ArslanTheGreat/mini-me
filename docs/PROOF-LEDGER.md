@@ -5710,3 +5710,28 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 
 - Card audit pass 49 landed on main `cd4138b71` with fix/tests `17f97bb46`: 20 fresh fail-first phone-readability rounds on face/detail text sizes at 320-430 px, contrast pairs, growing numbers, rank badge legibility and long single words; focused 20 OK, card suite 1118 OK (skipped=34), count mirror 9209 on merged tree after second origin merge (origin/main `2e5c54a4a` kept both sides in `5e2ac8496`; then origin/main `fd1cda454` pickaxe feel pass 83 kept both sides in `53b9d9116`), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass49/, doc CARD-AUDIT-PASS49.md.
 - Owed: TahaLaptop Studio Play check of pass 49 items 1-6; TEST ONLY, 0 Studio Play frames, no save, no publish.
+| Card audit pass 50 | 01 | Pass 50 round 01: phone lead offset is the one the trail loop uses. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 02 | Pass 50 round 02: walls and props stop the floating card before it clips. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 03 | Pass 50 round 03: ground floor sets the lowest safe card centre. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 04 | Pass 50 round 04: cliff edge pulls the card back over ground. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 05 | Pass 50 round 05: card never sits inside the player head on small screens. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 06 | Pass 50 round 06: billboard faces the camera and the anchor stays upright. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 07 | Pass 50 round 07: fast turns and stairs never spin or poison the trail. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 08 | Pass 50 round 08: death and respawn hide the old card and restore state. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 09 | Pass 50 round 09: B hide and show uses one hide helper and stays off over overlays. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 10 | Pass 50 round 10: girl leaves party or order changes with no orphan or duplicate card. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 11 | Pass 50 round 11: a missing girl that arrives late rebuilds the card list. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 12 | Pass 50 round 12: duplicate and over-cap companion party entries are dropped. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 13 | Pass 50 round 13: companion card resolves roster and live fields before its signature. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 14 | Pass 50 round 14: floating card shows the same face draw as the collection card. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 15 | Pass 50 round 15: companion name rarity rank and colours update live. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 16 | Pass 50 round 16: server party cleaner skips nil holes wrong types duplicates and more than three. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 17 | Pass 50 round 17: rejoin keeps valid party data and drops odd saved values. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 18 | Pass 50 round 18: server snapshot stays small valid and cloned after cleaning. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 19 | Pass 50 round 19: server state cleans party and finite bond before sending. TEST ONLY. | de7de092b | TEST ONLY |
+| Card audit pass 50 | 20 | Pass 50 round 20: server push cleans party and attributes with no error. Tests and proof: 20 tests failed first on clean base 52ac9c6f3 (failures=20) then 20 OK, card suite 1138 OK (skipped 34), proof captures/card-audit-pass50/, doc CARD-AUDIT-PASS50, count mirror 9229. TEST ONLY. | de7de092b | TEST ONLY |
+
+## 2026-12-19 00:03 CST - card audit pass 50 closed (TEST ONLY)
+
+- Card audit pass 50 landed on main `52ac9c6f3` with fix/tests `de7de092b`: Card audit pass 50 landed on main `52ac9c6f3` with fix/tests `de7de092b`: 20 fresh fail-first companion placement/facing/hide-show/live-data and server card-state rounds; phone lead offset used in loop, wall/prop/ground/cliff/head clearance, upright camera-facing anchors, dt guard, death/respawn hide, orphan sweep, late-girl rebuild, live roster+liveRow signature, ordered party cleaner, saved rejoin preservation, small cleaned snapshot, finite state and safe push. Focused 20 OK, card suite 1138 OK (skipped=34), count mirror 9229, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass50/, doc CARD-AUDIT-PASS50.md, BETA/map GirlCompanions and GirlCards byte-identical, stale pin test_card_audit_pass42_round17 refreshed.
+- Owed: TahaLaptop Studio Play check of pass 50 items 1-6 in docs/CARD-AUDIT-PASS50.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement, mine and card art untouched.
