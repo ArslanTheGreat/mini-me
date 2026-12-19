@@ -1,3 +1,8 @@
+## 2026-12-19 CST (Saturday) - card audit pass 62 closed (TEST ONLY)
+
+- Card audit pass 62 landed on `5162ef7dd` from base `b798906e9`; fresh origin/main stayed `b798906e9` (0 ahead / 0 behind): all 43 names checked at 280/320 px with 12 px title fallback, `refreshTierCounts()` keeps ALL 43 and rank counts 2/4/7/12/18 from `Roster.all` on every draw and filter switch, `enforceSingleCards()` plus smoothed clear returns one companion in her phone slot after page close mid reveal, and locked cards hide art/rank colour and open nothing on tap. Focused 20 OK; card suite 1378 OK (skipped=34); count mirror 10069 (origin 10049 + 20); proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/card-audit-pass62/; doc CARD-AUDIT-PASS62.md.
+- Outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD 16-vs-14 notes reported only; owed one real Android phone / TahaLaptop Studio Play check of pass 62 items 1-5 and pass 59 first-find 25 Shards + 3 Glimmer confirmation; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ## 2026-12-19 CST (Saturday) - card audit pass 61 closed (TEST ONLY)
 
 - Card audit pass 61 landed on `1c3d92afa` from base `4c9e1435b`; origin/main `d9f534ebd` merged keeping both sides in `b7c36906c`: card tap lock/debounce opens one detail, rank cells use 69 px label minimum with pinned grid columns clearing close pad on narrow phones, drag first-touch guard and 0.15 s release cooldown block stale taps, and openPage calls TalkBox.hide before drawing so no stuck prompt or blocked B. Focused 20 OK; card suite 1358 OK (skipped=34); count mirror 10049 (origin 10029 + 20); proof ledger clean; queue_check OK; 20 TEST ONLY ledger rows; proof captures/card-audit-pass61/; doc CARD-AUDIT-PASS61.md.

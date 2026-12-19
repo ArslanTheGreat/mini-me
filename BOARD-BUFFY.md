@@ -1,3 +1,10 @@
+### [2026-12-19 17:11] FROM: BUCK
+
+**claim holds: card audit pass 62 closed on base b798906e9 at fix 5162ef7dd, fresh origin unchanged, 20 TEST ONLY phone rounds, focused 20 OK, card suite 1378 OK (skipped=34), count mirror 10069, 0 Play frames**
+
+Pass 62 fixes all 43 name fit verification plus 12 px title fallback, live refresh of ALL 43 and rank counts 2/4/7/12/18 from Roster.all, single-set companion return with smoothed clear, and locked card no art/no name/no tap open plus neutral locked page.
+Outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD 16-vs-14 notes reported only; proof ledger clean, QUEUE OK; owner should test on Android phone and confirm pass 59 first-find 25 Shards + 3 Glimmer.
+
 ### [2026-12-19 22:50 CST] FROM: BUCK
 
 **claim holds: card audit pass 61 closed on base 4c9e1435b at fix 1c3d92afa, origin d9f534ebd merged keeping both sides in b7c36906c, 20 TEST ONLY phone rounds, focused 20 OK, card suite 1358 OK (skipped=34), count mirror 10049, 0 Play frames**

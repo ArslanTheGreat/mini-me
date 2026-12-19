@@ -1,0 +1,210 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_all_43_card_name_rows (scripts.test.test_card_pass62_round01.T.test_all_43_card_name_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round01.py", line 11, in test_all_43_card_name_rows
+    mirror(self, ART, MAP_ART)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[5699 chars]3 }\nCardArt.LINE_SIZE = 14\n-- pass 231: the [150728 chars]\n\n' != '--!n[5699 chars]3 }\n-- Pass 62: last-resort size for an impos[152248 chars]\n\n' : CardArt.luau differs from map copy CardArt.luau
+
+======================================================================
+FAIL: test_all_43_titles_and_detail_lines (scripts.test.test_card_pass62_round02.T.test_all_43_titles_and_detail_lines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round02.py", line 11, in test_all_43_titles_and_detail_lines
+    mirror(self, ART, MAP_ART)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[5699 chars]3 }\nCardArt.LINE_SIZE = 14\n-- pass 231: the [150728 chars]\n\n' != '--!n[5699 chars]3 }\n-- Pass 62: last-resort size for an impos[152248 chars]\n\n' : CardArt.luau differs from map copy CardArt.luau
+
+======================================================================
+FAIL: test_title_fallback_never_clips (scripts.test.test_card_pass62_round03.T.test_title_fallback_never_clips)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round03.py", line 11, in test_title_fallback_never_clips
+    mirror(self, ART, MAP_ART)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[5699 chars]3 }\nCardArt.LINE_SIZE = 14\n-- pass 231: the [150728 chars]\n\n' != '--!n[5699 chars]3 }\n-- Pass 62: last-resort size for an impos[152248 chars]\n\n' : CardArt.luau differs from map copy CardArt.luau
+
+======================================================================
+FAIL: test_refresh_tier_counts_helper (scripts.test.test_card_pass62_round04.T.test_refresh_tier_counts_helper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round04.py", line 11, in test_refresh_tier_counts_helper
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[33899 chars]\n-- family filter\nlocal filterBar = Instance[124730 chars]d)\n' != '--!n[33899 chars]\n-- Pass 62: ALL and every rank count are rec[125152 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_roster_counts_and_cells (scripts.test.test_card_pass62_round05.T.test_roster_counts_and_cells)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round05.py", line 11, in test_roster_counts_and_cells
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[33899 chars]\n-- family filter\nlocal filterBar = Instance[124730 chars]d)\n' != '--!n[33899 chars]\n-- Pass 62: ALL and every rank count are rec[125152 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_refresh_calls (scripts.test.test_card_pass62_round06.T.test_refresh_calls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round06.py", line 11, in test_refresh_calls
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[33899 chars]\n-- family filter\nlocal filterBar = Instance[124730 chars]d)\n' != '--!n[33899 chars]\n-- Pass 62: ALL and every rank count are rec[125152 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_filter_switch_and_back (scripts.test.test_card_pass62_round07.T.test_filter_switch_and_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round07.py", line 11, in test_filter_switch_and_back
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[33899 chars]\n-- family filter\nlocal filterBar = Instance[124730 chars]d)\n' != '--!n[33899 chars]\n-- Pass 62: ALL and every rank count are rec[125152 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_no_visible_filter_in_rank_counts (scripts.test.test_card_pass62_round08.T.test_no_visible_filter_in_rank_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round08.py", line 11, in test_no_visible_filter_in_rank_counts
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[33899 chars]\n-- family filter\nlocal filterBar = Instance[124730 chars]d)\n' != '--!n[33899 chars]\n-- Pass 62: ALL and every rank count are rec[125152 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_enforce_single_cards (scripts.test.test_card_pass62_round09.T.test_enforce_single_cards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round09.py", line 11, in test_enforce_single_cards
+    mirror(self, COMP, MAP_COMP)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[34464 chars]d\n\nlocal function rebuildCards()\n\thideAllC[11989 chars]d)\n' != '--!n[34464 chars]d\n\n-- Pass 62: one companion per party slot [13011 chars]d)\n'
+Diff is 47230 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_b_clears_smoothed_on_return (scripts.test.test_card_pass62_round10.T.test_b_clears_smoothed_on_return)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round10.py", line 11, in test_b_clears_smoothed_on_return
+    mirror(self, COMP, MAP_COMP)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[34464 chars]d\n\nlocal function rebuildCards()\n\thideAllC[11989 chars]d)\n' != '--!n[34464 chars]d\n\n-- Pass 62: one companion per party slot [13011 chars]d)\n'
+Diff is 47230 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_redraw_enforces_once (scripts.test.test_card_pass62_round11.T.test_redraw_enforces_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round11.py", line 11, in test_redraw_enforces_once
+    mirror(self, COMP, MAP_COMP)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[34464 chars]d\n\nlocal function rebuildCards()\n\thideAllC[11989 chars]d)\n' != '--!n[34464 chars]d\n\n-- Pass 62: one companion per party slot [13011 chars]d)\n'
+Diff is 47230 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_phone_slot_limit_one (scripts.test.test_card_pass62_round12.T.test_phone_slot_limit_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round12.py", line 11, in test_phone_slot_limit_one
+    mirror(self, COMP, MAP_COMP)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[34464 chars]d\n\nlocal function rebuildCards()\n\thideAllC[11989 chars]d)\n' != '--!n[34464 chars]d\n\n-- Pass 62: one companion per party slot [13011 chars]d)\n'
+Diff is 47230 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_b_during_reveal_after_page_closed (scripts.test.test_card_pass62_round13.T.test_b_during_reveal_after_page_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round13.py", line 11, in test_b_during_reveal_after_page_closed
+    mirror(self, COMP, MAP_COMP)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[34464 chars]d\n\nlocal function rebuildCards()\n\thideAllC[11989 chars]d)\n' != '--!n[34464 chars]d\n\n-- Pass 62: one companion per party slot [13011 chars]d)\n'
+Diff is 47230 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_page_close_mid_reveal_and_return (scripts.test.test_card_pass62_round14.T.test_page_close_mid_reveal_and_return)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round14.py", line 11, in test_page_close_mid_reveal_and_return
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[33899 chars]\n-- family filter\nlocal filterBar = Instance[124730 chars]d)\n' != '--!n[33899 chars]\n-- Pass 62: ALL and every rank count are rec[125152 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_locked_face_no_art_no_name (scripts.test.test_card_pass62_round15.T.test_locked_face_no_art_no_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round15.py", line 11, in test_locked_face_no_art_no_name
+    mirror(self, ART, MAP_ART)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[5699 chars]3 }\nCardArt.LINE_SIZE = 14\n-- pass 231: the [150728 chars]\n\n' != '--!n[5699 chars]3 }\n-- Pass 62: last-resort size for an impos[152248 chars]\n\n' : CardArt.luau differs from map copy CardArt.luau
+
+======================================================================
+FAIL: test_locked_page_only_lock_look (scripts.test.test_card_pass62_round16.T.test_locked_page_only_lock_look)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round16.py", line 11, in test_locked_page_only_lock_look
+    mirror(self, ART, MAP_ART)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[5699 chars]3 }\nCardArt.LINE_SIZE = 14\n-- pass 231: the [150728 chars]\n\n' != '--!n[5699 chars]3 }\n-- Pass 62: last-resort size for an impos[152248 chars]\n\n' : CardArt.luau differs from map copy CardArt.luau
+
+======================================================================
+FAIL: test_locked_tap_opens_nothing (scripts.test.test_card_pass62_round17.T.test_locked_tap_opens_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round17.py", line 11, in test_locked_tap_opens_nothing
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[33899 chars]\n-- family filter\nlocal filterBar = Instance[124730 chars]d)\n' != '--!n[33899 chars]\n-- Pass 62: ALL and every rank count are rec[125152 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_locked_no_side_effects (scripts.test.test_card_pass62_round18.T.test_locked_no_side_effects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round18.py", line 11, in test_locked_no_side_effects
+    mirror(self, CLIENT, MAP_CLIENT)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[33899 chars]\n-- family filter\nlocal filterBar = Instance[124730 chars]d)\n' != '--!n[33899 chars]\n-- Pass 62: ALL and every rank count are rec[125152 chars]d)\n' : GirlCardsClient.luau differs from map copy GirlCardsClient.luau
+
+======================================================================
+FAIL: test_locked_title_and_heading_redacted (scripts.test.test_card_pass62_round19.T.test_locked_title_and_heading_redacted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round19.py", line 11, in test_locked_title_and_heading_redacted
+    mirror(self, ART, MAP_ART)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[5699 chars]3 }\nCardArt.LINE_SIZE = 14\n-- pass 231: the [150728 chars]\n\n' != '--!n[5699 chars]3 }\n-- Pass 62: last-resort size for an impos[152248 chars]\n\n' : CardArt.luau differs from map copy CardArt.luau
+
+======================================================================
+FAIL: test_style_mirrors_and_all_43 (scripts.test.test_card_pass62_round20.T.test_style_mirrors_and_all_43)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass62_round20.py", line 11, in test_style_mirrors_and_all_43
+    mirror(self, ART, MAP_ART)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[5699 chars]3 }\nCardArt.LINE_SIZE = 14\n-- pass 231: the [150728 chars]\n\n' != '--!n[5699 chars]3 }\n-- Pass 62: last-resort size for an impos[152248 chars]\n\n' : CardArt.luau differs from map copy CardArt.luau
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.091s
+
+FAILED (failures=20)
