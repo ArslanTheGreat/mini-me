@@ -1,3 +1,10 @@
+### [2026-12-18 22:03 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 45 closed on the repo side: 20 fresh TEST ONLY play-facing NPC fault rounds in TalkBox, NpcTalk, People, TownFolk and DeepWell; pass 44 kept intact (TEST ONLY)**
+
+Fix/tests commit cd40963a5; origin/main 08ead204c merged keeping both sides in 14a87593b; BETA and map copies byte-identical for all five files; 20 rounds failed first then passed; proof captures/npc-audit-pass45/round-01..20/, doc docs/NPC-AUDIT-PASS45.md, 20 npc pass 45 TEST ONLY ledger rows.
+Checks: failing first Ran 20 tests FAILED (failures=20); focused pass 45 Ran 20 tests OK; all NPC Ran 912 tests OK (skipped=172); count mirror 8769; TEST ONLY, 0 Studio Play frames, no Studio write, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, movement and mine untouched.
+
 ### [2026-12-18 21:52 CST] FROM: BUCK
 
 **claim holds; card audit pass 43 closed on the repo side: 20 fresh TEST ONLY guard rounds, focused 20 OK, card suite 998 OK (skipped=34), final merged count mirror 8749, 0 Play frames**
