@@ -18,6 +18,7 @@ local NpcTalk = {}
 NpcTalk.REMOTE = "HG_Talk"
 NpcTalk.REACH = 10
 NpcTalk.MAX_LINES = 3
+NpcTalk.MAX_TOTAL = 24
 NpcTalk.MAX_LINE = 46
 NpcTalk.SECOND_PRESS = 12
 NpcTalk.HOLD_SECONDS = 25
@@ -27,9 +28,9 @@ NpcTalk.dressed = 0
 NpcTalk.LINES = {
 -- Pass 20 round 12: every fallback role has a full three-line exchange, each line at most 46 letters.
 	smith = { "Iron wants a slow hand.", "Swing fast and you lose the edge.", "Bring me a core and I will show you." },
-	shopkeeper = { "Good ore buys good gear.", "Bring me a core and we will talk.", "Shards first. Then the good gear." },
+	shopkeeper = { "Good gear costs good Shards.", "Bring Glimmer and we will talk.", "Shards first. Then the good gear." },
 	queue = { "We wait our turn.", "The board calls us when it is ready.", "No one jumps the line in Wellmouth." },
-	well_keeper = { "The well is deep.", "The water is cold. Do not lean too far.", "Lumen answers those who ask." },
+	well_keeper = { "The well is deep.", "The water is cold. Do not lean too far.", "Shards open the well. Lumen is its gift." },
 	sweeper = { "Dust everywhere.", "It hides the shine in the seams.", "Somebody must keep it clean." },
 	sitter = { "Sit a while.", "The sun on these stones is worth it.", "The Deep Well can wait." },
 	walker = { "I walk the ring twice a day.", "It keeps my knees honest.", "The ring is the heart of Wellmouth." },
@@ -171,7 +172,7 @@ local function customLinesFor(model): { string }?
 			pcall(function()
 				table.insert(out, line)
 			end)
-			if #out >= NpcTalk.MAX_LINES then
+			if #out >= NpcTalk.MAX_TOTAL then
 				break
 			end
 		end
@@ -209,7 +210,7 @@ function NpcTalk.linesFor(name: string, model: any?): { string }
 		end
 	end
 	local out = {}
-	for index = 1, math.min(#chosen, NpcTalk.MAX_LINES) do
+	for index = 1, math.min(#chosen, NpcTalk.MAX_TOTAL) do
 		-- Pass 30 round 10: guard the line clip call inside pcall.
 		local okLine, line = pcall(clipLine, chosen[index])
 		if okLine and line ~= "" then
@@ -960,6 +961,11 @@ function NpcTalk.start()
 		NpcTalk.MAX_LINES = 3
 	end
 	NpcTalk.MAX_LINES = math.floor(NpcTalk.MAX_LINES)
+	-- Pass 49: keep the full conversation for paging; three lines is only the first page.
+	if type(NpcTalk.MAX_TOTAL) ~= "number" or NpcTalk.MAX_TOTAL ~= NpcTalk.MAX_TOTAL or math.abs(NpcTalk.MAX_TOTAL) == math.huge or NpcTalk.MAX_TOTAL < NpcTalk.MAX_LINES then
+		NpcTalk.MAX_TOTAL = 24
+	end
+	NpcTalk.MAX_TOTAL = math.floor(NpcTalk.MAX_TOTAL)
 	-- Pass 16 round 8: a corrupt line length falls back to 46.
 	if type(NpcTalk.MAX_LINE) ~= "number" or NpcTalk.MAX_LINE ~= NpcTalk.MAX_LINE or math.abs(NpcTalk.MAX_LINE) == math.huge or NpcTalk.MAX_LINE < 1 then
 		NpcTalk.MAX_LINE = 46
@@ -1381,6 +1387,10 @@ function NpcTalk.start()
 			end)
 			pcall(function()
 				prompt.MaxActivationDistance = NpcTalk.REACH
+			end)
+			-- Pass 49: let a phone tap the prompt as well as press E.
+			pcall(function()
+				prompt.ClickablePrompt = true
 			end)
 			pcall(function()
 				prompt.RequiresLineOfSight = false

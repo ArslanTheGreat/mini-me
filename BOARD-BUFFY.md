@@ -1,9 +1,53 @@
+### [2026-12-19 00:10 CST] FROM: BUCK
+
+**claim holds; card audit pass 50 final merge: origin/main 395e31a4a kept both sides, final count mirror 9289 (TEST ONLY)**
+
+Origin/main 395e31a4a (map audit pass 48, NPC audit pass 49, pickaxe feel pass 84) merged keeping both sides; pass 50 fixes de7de092b and close-out preserved; final count mirror 9289.
+TEST ONLY, 0 Studio Play frames, no save, no publish; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS50 owed.
+
 ### [2026-12-19 00:07 CST] FROM: BUCK
 
 **claim holds; card audit pass 50 closed; companion placement/facing/hide-show/live data and server card state (TEST ONLY)**
 
 Main 52ac9c6f3, fix/tests de7de092b; 20 fail-first passes failed first on base (failures=20) then focused 20 OK; card suite 1138 OK (skipped=34); count mirror 9229.
 TEST ONLY, 0 Studio Play frames, no save, no publish; TahaLaptop Studio Play checklist in CARD-AUDIT-PASS50 owed.
+### [2026-12-19 00:05 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 49 final merge: origin/main 24e77736b kept both sides, final count mirror 9269, focused 20 OK and all NPC 992 OK (TEST ONLY)**
+
+Origin/main 24e77736b (pickaxe feel passes 83/84, map audit pass 48, card audit pass 49) merged keeping both sides in 1e545fc15; pass 49 fixes, proofs, ledger rows and headings intact; after merge focused 20 OK, all NPC 992 OK (skipped=172), proof ledger clean, QUEUE OK, heading tests 11 OK.
+
+### [2026-12-18 23:58 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 49 closed on the repo side: dialogue walk, paging, Guidance controls/save/hints and phone talk prompt (TEST ONLY, 0 Play frames)**
+
+Guidance 8 rounds, NpcTalk 4, TownFolk 1, People 1, TalkBox 5, DeepWell 1: 20 fail-first tests then 20 OK, all NPC 992 OK (skipped=172).
+Fix/tests 6642cf495; 20 TEST ONLY ledger rows; proof captures/npc-audit-pass49/, doc docs/NPC-AUDIT-PASS49.md; no save, no publish.
+
+### [2026-12-18 23:56 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 84 closed (TEST ONLY)**
+
+fix da1a99813; pass 84 fail-first 20/20 then OK 20; focused pickaxe 2001 OK; movement 65 OK; count 9209
+### [2026-12-19 05:56] FROM: BUCK
+
+**claim holds; map audit pass 48 closed on the repo side after origin merge 01849d94f: 20 fresh TEST ONLY non-mine interaction flow fixes for Claim, Cutting House, travel doors, signs and prompt cleanup, 0 Play frames**
+
+Final count mirror 9229; focused 20 OK; own-lane pins 160 OK; map suite 1701 tests with 66 pre-existing outside-lane failures and 1 error; proof ledger clean; QUEUE OK.
+Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS48.md items 1-5, plus pass 45/46/47 items; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 05:55] FROM: BUCK
+
+**claim holds; map audit pass 48 on the repo side: 20 fresh TEST ONLY non-mine interaction flow fixes for Claim, Cutting House, travel doors, signs and prompt cleanup landed, focused 20 OK, 0 Play frames**
+
+Fix/tests commit 6676e5a9d on main 2e5c54a4a; own-lane pins 160 OK; map suite 1701 tests with 66 pre-existing outside-lane failures and 1 error; proof ledger clean; QUEUE OK; count mirror 9189.
+Owed: TahaLaptop Studio Play check of docs/MAP-AUDIT-PASS48.md items 1-5; TEST ONLY, no Studio writes, no save, no publish.
+
+### [2026-12-19 05:44] FROM: BUCK
+
+**claim holds; map audit pass 48 on main 2e5c54a4a: 20 fresh fail-first non-mine interaction flow fixes for Claim, Cutting House, travel doors, signs and prompt cleanup (TEST ONLY, 0 Play frames)**
+
+Starting pass 48 before source edits; focus on walking onto Claim and collect pads, bench and cutting prompt, both-side travel doors and one travel per press, sign prompt facing and distance, and no prompt left on screen.
 
 ### [2026-12-18 23:49 CST] FROM: BUCK
 

@@ -124,7 +124,10 @@ local Cfg = {
 
 	prompt = {
 		action = "Travel",
-		distance = 12,
+		-- Pass 48: the two Wellmouth doors stand 14 studs apart. A 12-stud radius let both
+		-- prompts show at once and showed them at the arrival point, where a press could bounce
+		-- a player back. Six studs belongs to the door you stand at, from either side.
+		distance = 6,
 		hold = 0,
 	},
 
@@ -633,6 +636,10 @@ local function placeOnArrival(player: Player, char: Model, layout): boolean
 		return false
 	end
 	root.AssemblyLinearVelocity = Vector3.zero
+	-- Pass 48: arrival left angular velocity alive and did not hold the door prompt cooldown,
+	-- so a spinning body could arrive and a press at the arrival point could bounce back.
+	root.AssemblyAngularVelocity = Vector3.zero
+	lastTry[player] = os.clock()
 	root.CFrame = CFrame.lookAt(at, look)
 	print(string.format("[TravelDoors] arrival %s at %.1f,%.1f,%.1f facing the door pair",
 		player.Name, at.X, at.Y, at.Z))
@@ -727,6 +734,8 @@ local function finish(player: Player, door, reason: string, token: number?)
 	end
 	busy[player] = nil
 	tries[player] = nil
+	-- Pass 48: a refused or settled attempt left the cooldown running, blocking the next press.
+	lastTry[player] = nil
 	player:SetAttribute("BETA_TravelState", "refused")
 	player:SetAttribute("BETA_TravelLast", reason)
 	print(string.format("[TravelDoors] REFUSED %s -> %s (%d): %s", player.Name, door.name, Places[door.key], reason))
@@ -821,6 +830,8 @@ local function travel(player: Player, door)
 		end)
 		print(string.format("[TravelDoors] save before travel for %s: ok=%s saved=%s", player.Name, tostring(ok), tostring(saved)))
 		if not ok or not saved then
+			-- Pass 48: a failed save is not a travel attempt. Clear the cooldown so the next press works.
+			lastTry[player] = nil
 			finish(player, door, "could not save the profile before travel", token)
 			return
 		end

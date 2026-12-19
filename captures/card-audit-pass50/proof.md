@@ -8,7 +8,7 @@
 - Fail-first on clean base `52ac9c6f3`: `Ran 20 tests in 0.006s FAILED (failures=20)`.
 - Focused pass 50: `Ran 20 tests in 0.002s OK`.
 - Card suite: `Ran 1138 tests in 0.381s OK (skipped=34)`.
-- Discovery count: 9229 tests. Count mirror 9229 in `README.md` and `projects/hidden-gems/progress.json`.
+- Discovery count: 9289 tests. Count mirror 9289 in `README.md` and `projects/hidden-gems/progress.json`.
 - `python3 scripts/proof_ledger.py --check`: clean.
 - `python3 scripts/queue_check.py`: `QUEUE OK`.
 - Heading: Central-time `FROM: BUCK` heading on `BOARD-BUFFY.md` via `scripts/post_heading.py`.

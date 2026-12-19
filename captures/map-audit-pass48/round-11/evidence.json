@@ -1,0 +1,15 @@
+{
+  "pass": 48,
+  "round": 11,
+  "map_file": "projects/hidden-gems-beta/src/server/CuttingHouse.luau",
+  "map_copy": "projects/hidden-gems/Server/CuttingHouse.luau",
+  "function": "build()",
+  "fault": "The prompt HoldDuration used raw Economy.cutHoldSeconds with no finite or non-negative guard.",
+  "fix": "Use safeNumber(Economy.cutHoldSeconds, 0.35) and fall back when negative.",
+  "test": "scripts/test/test_map_pass48_round11.py",
+  "failed_first": "Ran 20 tests FAILED (failures=20)",
+  "focused": "Ran 20 tests OK",
+  "fix_commit": "6676e5a9d",
+  "studio_play_frames": 0,
+  "test_only": true
+}

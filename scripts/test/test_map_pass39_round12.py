@@ -13,8 +13,8 @@ class MapPass39Round12(unittest.TestCase):
         for p in (B, M):
             s = p.read_text(encoding="utf-8")
             block = s[s.index('function CuttingHouse.cut(player)'):s.index('function CuttingHouse.build(solidGroundY)', s.index('function CuttingHouse.cut(player)'))]
-            self.assertIn('if type(core) ~= "table" then\n\t\ttoast("This core cannot be cut yet")\n\t\treturn false, "no core"\n\tend', block, str(p))
-            self.assertLess(block.index('if type(core) ~= "table" then\n\t\ttoast("This core cannot be cut yet")\n\t\treturn false, "no core"\n\tend'), block.index('local cutBonus = 0'), str(p))
+            self.assertIn('if type(core) ~= "table" then\n\t\ttoast("This core cannot be cut yet")\n\t\treturn done(false, "no core")\n\tend', block, str(p))
+            self.assertLess(block.index('if type(core) ~= "table" then\n\t\ttoast("This core cannot be cut yet")\n\t\treturn done(false, "no core")\n\tend'), block.index('local cutBonus = 0'), str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"), "BETA/map copies differ")
 
 
