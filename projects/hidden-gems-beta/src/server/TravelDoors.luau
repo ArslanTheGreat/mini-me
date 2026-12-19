@@ -464,8 +464,12 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	end
 
 	-- the sign over the door: a timber plate on the lintel face, with the name cut into it
-	local sign = piece(model, "Sign", Vector3.new(w - 2.2, 1.1, 0.25),
-		at(0, h - Cfg.lintel / 2, -0.62), Cfg.code.timber, Enum.Material.WoodPlanks)
+	-- Pass 50: seat the back of the plate on the lintel face (post / 2 + half the plate) and derive the
+	-- canvas from the plate face, so the name keeps its aspect and no part of the plate sinks in the lintel.
+	local signSize = Vector3.new(w - 2.2, 1.1, 0.25)
+	local signZ = -(post / 2 + signSize.Z / 2)
+	local sign = piece(model, "Sign", signSize,
+		at(0, h - Cfg.lintel / 2, signZ), Cfg.code.timber, Enum.Material.WoodPlanks)
 	sign.CanCollide = false
 	sign.CanQuery = false
 	local face = sign:FindFirstChild("SignFace")
@@ -476,7 +480,8 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 		face.Parent = sign
 	end
 	face.Face = Enum.NormalId.Front
-	face.CanvasSize = Vector2.new(500, 100)
+	face.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
+	face.CanvasSize = Vector2.new(math.round(sign.Size.X * 100), math.round(sign.Size.Y * 100))
 	face.LightInfluence = 0
 	local label = face:FindFirstChild("Name")
 	if not (label and label:IsA("TextLabel")) then
@@ -486,7 +491,10 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 		label.Parent = face
 	end
 	label.BackgroundTransparency = 1
-	label.Size = UDim2.fromScale(1, 1)
+	-- Pass 50: inset the label so TextScaled does not clip the door name against the plate edges.
+	label.Size = UDim2.fromScale(0.94, 0.82)
+	label.Position = UDim2.fromScale(0.03, 0.09)
+	label.TextWrapped = false
 	label.Font = Enum.Font.GothamBold
 	label.TextScaled = true
 	label.TextColor3 = Cfg.code.text
