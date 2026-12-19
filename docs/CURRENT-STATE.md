@@ -2,6 +2,15 @@
 
 This page is the quick current-state check. If an older page disagrees with this one, this one is newer.
 
+## Update 2026-12-18 22:02 CST (Friday) (BUCK) - map audit pass 43 closed on the repo side: 20 fresh TEST ONLY non-mine map fixes, 8 byte-identical pairs, focused 20 OK, 0 Play frames
+
+**Pass 43 closed (TEST ONLY).** Pass 43 was claimed 2026-12-18 21:45 CST on fetched main `71de6f4ff` after pass 42 was found closed and pass 43 free. Fix/tests commit `fb1469564` adds 20 fresh TEST ONLY non-mine map rounds in byte-identical BETA/map copies of `GreatTreeRoute`, `TreeRoute`, `RusticFinish`, `RusticForms`, `RusticShapes`, `Claim`, `CuttingHouse` and `RusticLook`: lookout lantern post and forward-facing climb mark ring; dora trunk hollow stop moved onto the hollow floor; deck roof posts stop under the roof sheets and finial caps touch their posts; Z-long fence braces run along their panels and root flares slope down into the ground; crown stack lowered to meet the trunk tip; hoist rope under the arm tip and hook; claim and collect pads no longer overlap; shelf sockets at x -1.5 resting on the shelf; cutting board beam meets the chains and bench legs stop under the bench top; windlass drum horizontal on its X axle and bucket grounded; scaffold rungs span the ladder rails; regular and broken cart wheels upright on their tread; hidden up ramp rises to the terrace deck. All eight pairs are byte-identical with `cmp`.
+
+**Checks:** failing first `Ran 20 tests in 0.006s FAILED (failures=20)`; focused pass 43 `Ran 20 tests in 0.003s OK`; own-lane pins `test_map_pass41*`, `test_map_pass42*`, `test_map_pass43*` -> `Ran 60 tests in 0.012s OK`; stale pin `test_map_pass41_round12` updated for the corrected root flare tilt `-24`; map suite `Ran 1601 tests in 1.232s FAILED (failures=65, errors=1, skipped=825)`, all failures and the error pre-existing outside-lane and no pass 43 or edited-module failure; full suite `Ran 8734 tests in 171.072s FAILED (failures=89, errors=2, skipped=1592)`, no pass 43, own-pin or edited-module failure; count mirror 8734; `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, `Tools.luau`, HUD/lighting, movement, mine/mouth/seams/colours/payout and other lanes' files untouched.
+
+**Artifacts:** `docs/MAP-AUDIT-PASS43.md`; `captures/map-audit-pass43/round-01..20/` with `report.md`, `evidence.json`, `checks.log`, plus README, failing-first, focused, own-pin, map-suite, maintain and count logs; 20 `map pass 43` TEST ONLY ledger rows; Central-time `FROM: BUCK` claim and close headings; handoff, where-we-are, current-state and queue updated. **Owed:** one real Studio Play proof on TahaLaptop from `docs/MAP-AUDIT-PASS43.md` items 1-5 (0 Play frames here); map pass 44 next free if briefed.
+
+
 ## Update 2026-12-17 15:38 Central (Thursday) (BUCK) - state snapshot for pBuf and the owner (docs only)
 
 State snapshot only: no game source, no test edit, no `SAVE-LOCK.md` edit, no save, no publish. All sections below stay as written.
