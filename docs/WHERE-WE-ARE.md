@@ -4,6 +4,9 @@
 - **Outside-lane notes (reported only, still stand):** `Save.hydrate` rejects non-table `cards`; `HG_TalkOpen` has no writer; HUD find toast 16 vs server 14 recommendation keep server 14 and align HUD to 14.
 - **Checks:** fail-first `Ran 20 tests FAILED (failures=19, errors=1)`; focused 20 OK; card suite `Ran 1398 tests OK (skipped=34)`; final count mirror `10169` (origin `10149` + 20); proof ledger clean; `queue_check.py` `QUEUE OK`; 20 `card audit pass 63` TEST ONLY rows; proof `captures/card-audit-pass63/`.
 - **Owner notes / next:** one real Android phone / TahaLaptop Studio Play check of pass 63 plus earlier pass items; pass 59 first-find 25 Shards + 3 Glimmer once and repeat zero still owed; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+## 2026-12-19 17:20 CST (Saturday) - pickaxe feel pass 100 milestone closed (TEST ONLY)
+
+- Pass 100 fix `d01c23a00`: Target 2 third-beat swap abort in Carry; Target 3 drop/pickup watchers detach old state at once; Target 4 tier geometry resolve plus Juice head point sync. Target 1 pattern reset is outside-lane in protected `MineLifeClient` and reported. Pass 98 Part A report stands. Fail-first 20 then 20 OK; focused pickaxe 2321 tests 195 failures 56 errors skipped 227 same total 251 baseline, 0 new; pass 95/96/97/98 80 tests 20 outside-lane PhysicalMining failures; parser skipped 3; ledger/queue clean; proof captures/pickaxe-feel-pass100/; doc ends with Pass 100 summary. TEST ONLY, 0 Studio Play frames, no save, no publish; owed phone and TahaLaptop check.
 
 ## 2026-12-19 CST (Saturday) - card audit pass 62 closed (TEST ONLY)
 

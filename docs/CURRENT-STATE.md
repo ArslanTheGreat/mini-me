@@ -1,6 +1,9 @@
 ## 2026-12-19 CST - Card audit pass 63 closed (TEST ONLY)
 
 - Card audit pass 63 on base `d5958bc72` at fix/tests `4b2375b14`: all 43 roster rows checked for unique ids, name/family/rank and canonical artPath; rank counts Prism 2, Radiant 4, Lustrous 7, Polished 12, Rough 18 and family counts Ember 8, Tide 8, Verdant 8, Gale 7, Umbra 5, Radiant 7 both sum 43; mica starter met/owned on fresh save; COLOURS/CardArt.ART 43/43, TreeRoute 6/6, CardArtIds 22/22; CardArt hasPicture path guard and watchPicture/hideBrokenPicture fallback keep drawn portrait and full title; 43 missing art files and GemkinMining/GemkinPools data mismatches reported only; Roster and CardArt BETA/map byte-identical; focused 20 OK, card suite 1398 OK (skipped=34), count mirror 10169, 0 Studio Play frames; TEST ONLY, no Studio writes, no save, no publish.
+## 2026-12-19 17:20 CST (Saturday) - pickaxe feel pass 100 milestone closed (TEST ONLY)
+
+- Pass 100 fix `d01c23a00`: Carry third-beat swap abort and pose clear, ChildRemoved/Unequipped drop watchers, immediate tier geometry refresh; Juice head point tier sync. Target 1 pattern reset reported outside lane (`MineLifeClient` ignores `HG_PickSwingReset`). Pass 98 Part A report stands. 20 fail-first then 20 OK; focused pickaxe 2321 tests 195 failures 56 errors skipped 227 (same total 251 baseline, 0 new); pass 95/96/97/98 80 tests 20 outside-lane PhysicalMining failures; parser skipped 3; ledger/queue clean; proof captures/pickaxe-feel-pass100/. TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 ## 2026-12-19 CST (Saturday) - card audit pass 62 closed (TEST ONLY)
 

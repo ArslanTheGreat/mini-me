@@ -1050,3 +1050,8 @@ Closed (TEST ONLY) at `ccf43efdb`; doc `docs/PICKAXE-FEEL-PASS98.md` with Part A
 ## Pickaxe feel pass 99
 
 Closed (TEST ONLY) at `d19f96a8b`; doc `docs/PICKAXE-FEEL-PASS99.md`. Target 1 line 5521 not a syntax fault (`end`; valid unbound if-expression line 5753). Targets 2-4: mid-swing unequip cleanup in Carry and Juice, missing/unknown tier wood fallback with carry report once, join/rejoin load reset. 20 fail-first then 20 OK; focused pickaxe 2301 tests 196 failures 55 errors skipped 227 same baseline, 0 new; pass 95/96/97/98 20 outside-lane PhysicalMining failures; movement broad outside-lane pins; proof captures/pickaxe-feel-pass99/. Next pickaxe feel pass is pass 100 if briefed.
+
+
+## Pickaxe feel pass 100 milestone
+
+Closed (TEST ONLY) at `d01c23a00`; doc `docs/PICKAXE-FEEL-PASS100.md` ends with Pass 100 summary. Target 1: pattern reset outside lane in protected `MineLifeClient` (no `HG_PickSwingReset` listener), reported. Target 2: Carry third-beat swap abort clean. Target 3: Carry removal and unequip watchers detach at once. Target 4: Carry tier geometry resolve and Juice head point tier sync. 20 fail-first then 20 OK; focused pickaxe 2321 tests 195 failures 56 errors skipped 227 same total 251 baseline, 0 new; pass 95/96/97/98 20 outside-lane PhysicalMining failures; proof captures/pickaxe-feel-pass100/. Next pickaxe feel pass is pass 101 if briefed.

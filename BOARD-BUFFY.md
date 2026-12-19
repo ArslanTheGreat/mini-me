@@ -4,6 +4,12 @@
 
 Roster adds art path/starter fields; CardArt path guard and watchPicture hide failed art over drawn portrait and keep full title; all 43 missing assets/card-art/<id>.jpg reported, GemkinMining 7 extra, GemkinPools 3 map extra and 8 roster girls missing from open pool rows reported only.
 Outside-lane Save.hydrate, HG_TalkOpen and HUD 16-vs-14 notes reported only; proof ledger clean, QUEUE OK; owner should test Android phone and confirm pass 59 first-find 25 Shards + 3 Glimmer.
+### [2026-12-19 17:20 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 100 milestone closed (TEST ONLY)**
+
+Target 2 third-beat swap abort; target 3 drop/pickup watchers; target 4 tier geometry and head sync; target 1 pattern reset reported outside lane in MineLifeClient
+20 fail-first then 20 OK; focused pickaxe 2321 tests same total 251 baseline 0 new; pass 95-98 20 outside-lane failures; ledger 6582 TEST ONLY; count 10149; proof captures/pickaxe-feel-pass100/
 
 ### [2026-12-19 17:14] FROM: BUCK
 
