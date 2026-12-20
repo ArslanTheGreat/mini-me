@@ -1,0 +1,10 @@
+{
+  "round": 20,
+  "title": "Pass 63 end-to-end static contract",
+  "fault": "Final check of manifest, revert, board note and pass 62 behaviours.",
+  "fix": "All recorded hashes match, HudLayout has no hintBanner, board note is newest, held-key and ride models pass.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

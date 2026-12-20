@@ -1,0 +1,10 @@
+{
+  "round": 4,
+  "title": "TalkBox reads GuidanceHud published rect",
+  "fault": "TalkBox read HudLayout.hintBanner instead of GuidanceHud.",
+  "fix": "TalkBox helper publishedHintBanner reads the four GuideHud attributes and fitTalkBox uses it.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

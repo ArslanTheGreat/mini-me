@@ -57,3 +57,7 @@ Fix commit `edbb8484c`. TEST ONLY, 0 Studio Play frames, no Studio writes, no sa
 2. Thirty swaps: 30 tier swaps in 10 s give no error, no spam, no stacked swing; last tier wins and next click uses its gap.
 3. Leave mid-swing: leave during a swing, rejoin; pickaxe normal, no stuck pose, first click one swing.
 4. Fault output: same fault twice in one second prints both after the ready line. R6 only, C0 only, no Right Shoulder.Transform, no R15.
+
+### Merge note (2026-12-19 19:42 CST (Saturday))
+
+Merged fresh origin main `647cd1e69` (NPC audit pass 63) keeping both sides; no side dropped. Count mirror updated to 10875 tests (origin 10855 + 20 pass 109 tests). Merged checks: pass 109 20 OK; focused pickaxe 2501 tests 195 failures 56 errors skipped 227 (same baseline, 0 new); pass 95-98 80 tests 20 outside-lane PhysicalMining failures; parser skipped 3; proof ledger clean (PLAY FRAME 0, PC ONLY 4, TEST ONLY 7302); QUEUE OK. TEST ONLY.

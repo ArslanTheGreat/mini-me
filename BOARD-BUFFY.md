@@ -4,6 +4,12 @@
 
 Fix edbb8484c; doc docs/PICKAXE-FEEL-PASS109.md; proof captures/pickaxe-feel-pass109/; 20 fail-first then 20 OK; focused 2501 tests same baseline; count 10855; TEST ONLY.
 
+### [2026-12-19 19:34] FROM: BUCK
+
+**claim holds; NPC audit pass 63 closed: our HudLayout hintBanner reverted, GuidanceHud publishes banner rect, BOARD-BOOFY HUD note and 13-file hash guard; TEST ONLY**
+
+Fix/tests 0e36bde7e on fresh origin merge 32311e500 (pickaxe feel pass 107 kept): Boofy round 14/16 bar work stays, GuidanceHud publishes HintBannerX/Y/W/H attributes read by TalkBox, 26 recorded sha256 hashes cover 13 read-only names, pass 62 behaviours re-run.
+20 fail-first then 20 OK; updated pass 62 20 OK; all NPC 1272 OK (skipped=172); old pass 5x 220 OK, pass 60/61 40 OK; 20 TEST ONLY ledger rows; proof captures/npc-audit-pass63/; doc docs/NPC-AUDIT-PASS63.md; count mirror 10815; 0 Studio Play frames, no Studio writes, no save, no publish.
 ### [2026-12-19 19:33 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 108 closed: faults still print, ready once per session incl rejoin, 8 tiers x 10 equip cycles no leaks, lantern clean, no marker in visible text; TEST ONLY**

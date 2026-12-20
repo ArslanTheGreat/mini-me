@@ -1,0 +1,10 @@
+{
+  "round": 9,
+  "title": "BOARD-BOOFY HUD note logged",
+  "fault": "The board had no note about our pass 62 read-only HUD mistake.",
+  "fix": "Logged our HUD note: our pass 62 touch was a mistake, our part is reverted in pass 63, nothing of Boofy's was removed.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

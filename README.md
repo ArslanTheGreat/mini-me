@@ -20,17 +20,16 @@ action, a missing credential, or a real ambiguity.
 
 <<<<<<< HEAD
 <<<<<<< HEAD
-# 10855 tests, stdlib only
+# 10875 tests, stdlib only
 =======
+# 10855 tests, stdlib only
+# 10795 tests, stdlib only
+# 10835 tests, stdlib only
 # 10775 tests, stdlib only
 # 10755 tests, stdlib only
->>>>>>> bed80a7a161dbac8f7888727f5783e34ff8f29e8
 # 10575 tests, stdlib only
 # 10655 tests, stdlib only
 # 10735 tests, stdlib only
-=======
-# 10815 tests, stdlib only
->>>>>>> 3a9d90cf55cd201e8a3e717504b14e84e863f701
 
 
 Check the current truth with `python3 scripts/maintain.py --check`; add `--listener` when the

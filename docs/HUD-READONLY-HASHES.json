@@ -1,0 +1,32 @@
+{
+  "note": "Recorded sha256 hashes for Boofy's 13 read-only files and their map copies after NPC audit pass 63 reverted our pass 62 HudLayout.hintBanner and moved the banner rect onto GuidanceHud. Any edit changes a hash and fails the guard test.",
+  "algorithm": "sha256",
+  "files": {
+    "projects/hidden-gems-beta/src/client/BagClient.luau": "396c6d5dba918ab2ad2a9804190832dee108a0ab34a616a5ce81d2211f2f6adc",
+    "projects/hidden-gems-beta/src/client/GuidanceHud.luau": "0178b23d7d8e59c054495b06df776981c1c036d8151aad5de6166d4ec7ecd11a",
+    "projects/hidden-gems-beta/src/client/HudButtons.luau": "6403ef7fd5d7d1fdef41839933df31aa8bf600da37a9ff78e1d38e1e57e65484",
+    "projects/hidden-gems-beta/src/client/HudClient.luau": "35749dd9ad5d407457664fe44a20b6350942f7b849015e57e1bbe1c185c521f3",
+    "projects/hidden-gems-beta/src/client/HudNotices.luau": "4f60bbd8dea922a9411c5689a1656ace2ebe1b6ad26e23dd05c581cd63ac3372",
+    "projects/hidden-gems-beta/src/client/VillageSnipeHud.luau": "a5327673f877a59ccb513790adfdccc283deacded042444c9931e87d5305bd27",
+    "projects/hidden-gems-beta/src/client/WalletHud.luau": "3d43f461d3d63585ab9d9082af850eb69dc162620720a07ea52f4d0d419e6013",
+    "projects/hidden-gems-beta/src/server/Outfitters.luau": "45ca879ec61bcc8f29cace9db97ccfdb5471efd04654450f4c15a29406d3dee5",
+    "projects/hidden-gems-beta/src/server/Shop.luau": "9ca49fd520c54bab2c59c73ff3bf72d708d55dd37f1ed432502aaec9413c97dd",
+    "projects/hidden-gems-beta/src/shared/Config.luau": "3615eefe68fafc6c788e5d1c3d514c0dd764aff54c22e79799007a1ad1f86129",
+    "projects/hidden-gems-beta/src/shared/HudLayout.luau": "ffa0c3ee62ca22f34ba1b8826e7eee3f38bb842017435e178fb2efcf61fa2631",
+    "projects/hidden-gems-beta/src/starter/FieldBag.luau": "3feb970effdc12ea687ee9214ce8c411151eef8ca38707b818bf9ee22ac10467",
+    "projects/hidden-gems/Client/BagClient.luau": "396c6d5dba918ab2ad2a9804190832dee108a0ab34a616a5ce81d2211f2f6adc",
+    "projects/hidden-gems/Client/GuidanceHud.luau": "0178b23d7d8e59c054495b06df776981c1c036d8151aad5de6166d4ec7ecd11a",
+    "projects/hidden-gems/Client/HudButtons.luau": "95a66f3c36b807fa85d59b467e2876f799d19f1b611d8652a81f37163e87aca3",
+    "projects/hidden-gems/Client/HudClient.luau": "939442329342e7973b7d267a64ae63b9c725fabe47ec340d3ac70ad4aec0c06b",
+    "projects/hidden-gems/Client/HudNotices.luau": "bb88168b0e7ef4345cbccb2673510a6977aaa1e31ff2401dd93caf27174cce1a",
+    "projects/hidden-gems/Client/Top/FieldBag.luau": "a89046a596b931c57406cae765de2abcbffaf8cf1b65a6fa22e23458cb7a11ef",
+    "projects/hidden-gems/Client/VillageSnipeHud.luau": "a5327673f877a59ccb513790adfdccc283deacded042444c9931e87d5305bd27",
+    "projects/hidden-gems/Client/WalletHud.luau": "3b7c977a24cb8b3f501ebc96939111e746e54c81a3b2621061dbdbfd45cf5d0e",
+    "projects/hidden-gems/Server/Boot.luau": "ed7e8ec85c610acd84d050f356d4357f2863cae37461e23b91c02e8795bd6a5e",
+    "projects/hidden-gems/Server/Shop.luau": "52416e2d4494e556e274fa890c1b568d5f18e60f7a3980fb7f67d5298d40be40",
+    "projects/hidden-gems/Server/Top/Outfitters.luau": "167098932d7222e288131a38ba8865495a9634a9559434440ae8dda9b9874811",
+    "projects/hidden-gems/Shared/Config.luau": "ab9480513489a785e96b66e896d57a38d0f6e87fda956b7f7e86c2c8134020ce",
+    "projects/hidden-gems/Shared/HudLayout.luau": "ffa0c3ee62ca22f34ba1b8826e7eee3f38bb842017435e178fb2efcf61fa2631",
+    "projects/hidden-gems/src/server/Boot.luau": "80d77d787e5cad3483ab14b6a3d97eb8c0d64598e7b4415da9e72fe6abd59d54"
+  }
+}

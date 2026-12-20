@@ -1,0 +1,10 @@
+{
+  "round": 1,
+  "title": "HudLayout hintBanner removed",
+  "fault": "HudLayout still carried our pass 62 hintBanner function.",
+  "fix": "Removed only the pass 62 block from both HudLayout copies and kept both byte-identical.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

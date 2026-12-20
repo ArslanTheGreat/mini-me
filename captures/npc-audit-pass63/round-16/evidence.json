@@ -1,0 +1,10 @@
+{
+  "round": 16,
+  "title": "Pass 62 closing one leaves other",
+  "fault": "Re-run pass 62 close-one-keeps-other after the revert.",
+  "fix": "Hint clear still hides only the banner; TalkBox has no banner writes and hold guard stays.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
