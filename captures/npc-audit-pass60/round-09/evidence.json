@@ -1,0 +1,10 @@
+{
+  "round": 9,
+  "title": "No restored prompt clears pending press",
+  "fault": "A pending press could linger when refresh restored no prompt.",
+  "fix": "Refresh drops pending when no prompt restored and no other key cools.",
+  "fix_commit": "304ae3383",
+  "base_merge": "b09f7a88c",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

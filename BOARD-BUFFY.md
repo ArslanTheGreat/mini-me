@@ -1,3 +1,10 @@
+### [2026-12-19 18:43] FROM: BUCK
+
+**claim holds; NPC audit pass 60 closed: queue drop on leave and zone, held press drop out of range, radius edge hysteresis and talk line guard, 0 Play frames**
+
+Fix/tests 304ae3383 on base b09f7a88c: People FIFO queue drops turns on leave, zone change and dead models; TalkBox drops held press out of range and enters exact 10 stud edge with margin hysteresis; NpcTalk filters empty and placeholder lines on both routes; TownFolk 9/9, Abyss 8/8 and Wayfarers 3/3 have lines, none missing.
+Focused 20 OK, all NPC 1212 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass60/, doc docs/NPC-AUDIT-PASS60.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 18:33] FROM: BUCK
 
 **claim holds; NPC audit pass 59 merged fresh origin main 8fec5f88b with card 69 and map 61 keeping both sides, TEST ONLY**

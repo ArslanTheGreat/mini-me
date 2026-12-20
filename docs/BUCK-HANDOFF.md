@@ -1,3 +1,9 @@
+## Update 2026-12-19 18:42 CST (Saturday) (BUCK) - NPC audit pass 60 closed: queue drop on leave/zone/dead model, held press drop out of range, radius edge hysteresis and talk line guard; focused 20 OK, all NPC 1212 OK (skipped=172), 0 Studio Play frames (TEST ONLY)
+
+- Pass 60 base b09f7a88c after fresh origin check; fix/tests 304ae3383; 20 fail-first rounds. People queue drops turns on leave, zone change and dead models with dense compaction and prune; TalkBox drops held press out of range and uses exact-edge hysteresis; NpcTalk sanitizes empty/placeholder lines on both routes; TownFolk 9/9, Abyss 8/8 and Wayfarers 3/3 data report shows no missing lines. One old pass 22 pin kept exact cleanup line beside new drop.
+- Focused pass 60 20 OK; all NPC 1212 OK (skipped=172); six BETA/map pairs byte-identical; 20 TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`; count mirror 10535 before origin merge; proof `captures/npc-audit-pass60/`; doc `docs/NPC-AUDIT-PASS60.md`.
+- Owed: TahaLaptop Studio Play check of pass 60 checklist in `docs/NPC-AUDIT-PASS60.md`; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
+
 ## Update 2026-12-19 18:35 CST (Saturday) (BUCK) - NPC audit pass 59 closed: focused 20 OK, all NPC 1192 OK (skipped=172), 0 Studio Play frames (TEST ONLY)
 
 - Pass 59 base 9ebdae0d8 after fresh origin merge ab49f1c30; fix/tests 29d446198; 20 fail-first rounds for fair facing turns, held quick E/touch press, zone hint queue and death/respawn talk cleanup. No old pins changed.

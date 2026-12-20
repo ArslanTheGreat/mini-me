@@ -1,3 +1,7 @@
+## Update 2026-12-19 18:42 CST (Saturday) (BUCK) - NPC audit pass 60 closed (TEST ONLY): facing queue cleanup, held press drop out of range, radius edge hysteresis and talk line guard; focused 20 OK, all NPC 1212 OK (skipped=172), count mirror 10535 before origin merge
+
+NPC audit pass 60 landed on b09f7a88c with fix/tests 304ae3383; doc `docs/NPC-AUDIT-PASS60.md`, proof `captures/npc-audit-pass60/`; 20 TEST ONLY ledger rows; data report TownFolk 9/9, Abyss 8/8, Wayfarers 3/3 with no missing lines; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
+
 ## Update 2026-12-19 18:35 CST (Saturday) (BUCK) - NPC audit pass 59 closed (TEST ONLY): focused 20 OK, all NPC 1192 OK (skipped=172), count mirror 10475 before origin merge
 
 NPC audit pass 59 landed on 9ebdae0d8 with fix/tests 29d446198; doc `docs/NPC-AUDIT-PASS59.md`, proof `captures/npc-audit-pass59/`; 20 TEST ONLY ledger rows; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.

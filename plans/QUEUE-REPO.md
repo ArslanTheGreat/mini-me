@@ -1,3 +1,7 @@
+## 2026-12-19 18:42 CST (Saturday) - NPC audit pass 60 closed (TEST ONLY)
+
+- NPC audit pass 60 landed on base b09f7a88c with fix/tests 304ae3383: 20 fresh fail-first rounds for FIFO facing queue drop on player leave/zone/dead model, held press drop when walking out of range during 0.15s cooldown, talk radius edge hysteresis at 10/9/11 studs, and talk line sanitizer plus TownFolk 9/9, Abyss 8/8 and Wayfarers 3/3 data report (none missing); focused 20 OK, all NPC 1212 OK (skipped=172), count mirror 10535 before origin merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass60/, doc NPC-AUDIT-PASS60.md.
+- Owed: TahaLaptop Studio Play check of pass 60 checklist in docs/NPC-AUDIT-PASS60.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; six BETA/map pairs byte-identical; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
 ## 2026-12-19 18:35 CST (Saturday) - NPC audit pass 59 closed (TEST ONLY)
 
 - NPC audit pass 59 landed on base 9ebdae0d8 with fix/tests 29d446198: 20 fresh fail-first rounds for fair facing turns, held quick E/touch press, zone hint queue and death/respawn talk cleanup; focused 20 OK, all NPC 1192 OK (skipped=172), count mirror 10475 before origin merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass59/, doc NPC-AUDIT-PASS59.md.
