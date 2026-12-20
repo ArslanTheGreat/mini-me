@@ -68,3 +68,5 @@ Proof with real paths:
 - Drop the finished folder anywhere and run the three commands above; dry run is safe and writes nothing.
 - TahaLaptop Studio Play checks are still owed: full card lane, Great Tree route/death/travel, card page overlay and older phone checks.
 - Live Roblox still uses uploaded ids in `CardArtIds.luau`; local installed files are wired through the host file check (`CardArt.artFileExists`) for preview/proof, and the 21 girls without an uploaded id still need upload ids for live play.
+
+Fresh origin check before push: origin `259470e5d` merged keeping both sides in `140f90a35`; merged count mirror 11118 Python tests; focused pass 77 20 OK, card suite 1687 OK (skipped=34), proof ledger clean, QUEUE OK, status CARD LANE STATUS: OK.

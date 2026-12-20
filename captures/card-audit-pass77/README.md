@@ -13,3 +13,4 @@ TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Scratch 
 - `card-suite.log`: card suite run.
 - `proof-ledger.log`, `queue.log`, `mirror-heading.log`: close-out checks.
 - `merge-heading.log`: Central-time FROM: BUCK close-out heading.
+- Fresh origin `259470e5d` merged keeping both sides in `140f90a35`; merged count mirror 11118.

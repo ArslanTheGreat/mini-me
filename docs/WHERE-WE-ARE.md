@@ -1,3 +1,5 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - Pass 77 fresh origin merge 259470e5d in 140f90a35, merged count mirror 11118, status OK, TEST ONLY
+
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 77 closed: one-command art install, runtime proof and map copy (TEST ONLY)
 
 - **Pass 77 (TEST ONLY).** `scripts/test/card_art_install.py` checks first, dry-runs by default printing every copy, installs all 43 files into both `projects/hidden-gems-beta/assets/card-art/` and `projects/hidden-gems/assets/card-art/` with `--apply`, refuses different existing files without `--force`, re-checks both, and rolls back all files on any failure. `scripts/test/card_art_runtime_proof.py` on a /tmp scratch clone installs real 132 x 200 JPEG mica.jpg and shows picture ready through CardArt.hasPicture/watchPicture, then drawn fallback after removal. `card_lane_status.py` prints `ART FILES:` present state. 0 Studio Play frames, no Studio writes, no save, no publish; outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD toast 16 against server 14 (server 14 is right) reported only.
