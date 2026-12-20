@@ -1,3 +1,9 @@
+### [2026-12-19 21:53 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 113 parse audit docs/PARSE-AUDIT.md: 553 Luau files, 548 clean, 5 movement faults left for owner**
+
+Parse audit: docs/PARSE-AUDIT.md. Tool scripts/test/luau_parse_audit.py walked all 553 .luau files in beta and map projects with real luau-analyze: 548 clean, 5 failing, 0 skipped. All 5 faults are movement files (FootIK line 226, Locomotion line 50, beta PlayerMoves line 611, plus map copies of FootIK and Locomotion) and stay not edited; they need a movement decision. 0 fixed in this pass. No false alarm; tool skips data-table and Studio-only classes with --!data-table and --!studio-only. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; no player source, protected file, card art, Gemkin data or ladder changed.
+
 ### [2026-12-19 20:15 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 112: short two-sitting Studio Play walk docs/STUDIO-PLAY-PACK.md, 25 steps**
