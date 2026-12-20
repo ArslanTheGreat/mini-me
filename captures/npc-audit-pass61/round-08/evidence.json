@@ -1,0 +1,10 @@
+{
+  "round": 8,
+  "title": "Restore writes only a changed ride signal",
+  "fault": "A ride guard must not write unchanged ride values.",
+  "fix": "Restore compares each ride attribute before writing; pass 56 ride guards stay.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

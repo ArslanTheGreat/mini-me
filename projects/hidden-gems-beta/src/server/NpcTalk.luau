@@ -23,6 +23,7 @@ NpcTalk.MAX_LINE = 46
 NpcTalk.SECOND_PRESS = 12
 NpcTalk.DOUBLE_EVENT = 0.35
 NpcTalk.HOLD_SECONDS = 25
+NpcTalk.RANGE_MARGIN = 0.75
 NpcTalk.PROMPT = "Villager"
 NpcTalk.dressed = 0
 
@@ -646,6 +647,19 @@ local activeRemote: any = nil
 local playersWired = false
 local last = {}
 local closed = 0
+-- Pass 61 target 3: ignore a leftover second event from the same press that closed a talk.
+local lastClose = {}
+local function samePressClose(player, model, now): boolean
+	local closedPrev = lastClose[player]
+	if closedPrev == nil or closedPrev.who ~= model then
+		return false
+	end
+	local at = closedPrev.at
+	return type(at) == "number" and at == at and math.abs(at) ~= math.huge and type(now) == "number" and now - at >= 0 and now - at < NpcTalk.DOUBLE_EVENT
+end
+local function markPressClose(player, model, now)
+	lastClose[player] = { who = model, at = now }
+end
 
 -- Pass 47 rounds 01-03: remember which player opened the talk and ask People to face
 -- them while it is open, then return to home facing for a moment after any close route.
@@ -816,6 +830,10 @@ local function clickSpeak(player, model)
 		previousAt = nil
 	end
 	local recent = type(previousAt) == "number" and previousAt == previousAt and math.abs(previousAt) ~= math.huge
+	-- Pass 61 target 3: a leftover second event from the closing press must not reopen.
+	if samePressClose(player, model, now) then
+		return
+	end
 	-- Pass 50: one touch tap can fire prompt and click together; ignore the duplicate.
 	if previous and previous.who == model and recent and now - previousAt < NpcTalk.DOUBLE_EVENT then
 		return
@@ -824,6 +842,10 @@ local function clickSpeak(player, model)
 		-- Pass 36 round 10: guard the second press last clear inside pcall.
 		pcall(function()
 			last[player] = nil
+		end)
+		-- Pass 61 target 3: mark this press closed so its second event cannot reopen.
+		pcall(function()
+			markPressClose(player, model, now)
 		end)
 		pcall(function()
 			releaseHold(player, model)
@@ -873,6 +895,9 @@ local function clickSpeak(player, model)
 	-- Pass 54 target 1: one talk per player; close any old speaker before this one holds.
 	releaseStaleTalks(player, model)
 	-- Pass 35 round 09: guard the click last press write inside pcall.
+	pcall(function()
+		lastClose[player] = nil
+	end)
 	pcall(function()
 		last[player] = { who = model, at = now }
 	end)
@@ -1059,6 +1084,7 @@ local function resetPlayerTalk(player)
 	releaseStaleTalks(player, nil)
 	pcall(function()
 		last[player] = nil
+		lastClose[player] = nil
 	end)
 	-- Pass 50: death or respawn closes the client box so TalkPage and TalkPages clear at once.
 	local remote = activeRemote
@@ -1173,6 +1199,125 @@ local function closeLostSpeakers()
 	end
 end
 
+-- Pass 61 target 4: hold the speaker while the player stays in range, and close clean if it walks out.
+local rangeWired = false
+local rangeLink = nil
+local function modelTalkPosition(model)
+	local ok, pos = pcall(function()
+		if model == nil then
+			return nil
+		end
+		for _, name in ipairs({ "HumanoidRootPart", "Head", "Torso" }) do
+			local part = model:FindFirstChild(name)
+			if part and part:IsA("BasePart") then
+				return part.Position
+			end
+		end
+		local primary = model.PrimaryPart
+		if primary and primary:IsA("BasePart") then
+			return primary.Position
+		end
+		if type(model.GetPivot) == "function" then
+			local pivot = model:GetPivot()
+			return pivot and pivot.Position
+		end
+		return nil
+	end)
+	return ok and pos or nil
+end
+local function playerTalkPosition(player)
+	local ok, pos = pcall(function()
+		local ch = player and player.Character
+		local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
+		if hrp and hrp:IsA("BasePart") then
+			return hrp.Position
+		end
+		return nil
+	end)
+	return ok and pos or nil
+end
+local function closeRangeTalk(player, previous)
+	if player == nil or previous == nil or last[player] ~= previous then
+		return
+	end
+	local model = previous.who
+	if model ~= nil then
+		pcall(function()
+			releaseHold(player, model)
+		end)
+		pcall(function()
+			local said = model:FindFirstChild("HG_LastLine")
+			if said and said:IsA("StringValue") then
+				said.Value = ""
+			end
+		end)
+		pcall(function()
+			endTalkFace(model)
+		end)
+		finishGuidance(player, model)
+	end
+	pcall(function()
+		last[player] = nil
+		lastClose[player] = nil
+	end)
+	local remote = activeRemote
+	if remote then
+		pcall(function()
+			if remote:IsA("RemoteEvent") then
+				remote:FireClient(player, "", {})
+			end
+		end)
+	end
+	if model ~= nil then
+		pcall(function()
+			model:SetAttribute("HG_TalkClosed", safeCount(model:GetAttribute("HG_TalkClosed")) + 1)
+		end)
+	end
+	pcall(function()
+		closed += 1
+		workspace:SetAttribute("HG_TalkClosed", closed)
+		workspace:SetAttribute("HG_TalkRangeClosed", safeCount(workspace:GetAttribute("HG_TalkRangeClosed")) + 1)
+	end)
+end
+local function refreshTalkRanges()
+	local now = os.clock()
+	local outOfRange = {}
+	for player, previous in pairs(last) do
+		local model = previous and previous.who
+		local alive = false
+		if model ~= nil then
+			pcall(function()
+				alive = model.Parent ~= nil and model:IsDescendantOf(workspace) == true
+			end)
+		end
+		if alive then
+			local speakerPos = modelTalkPosition(model)
+			local playerPos = playerTalkPosition(player)
+			if speakerPos and playerPos then
+				local d = (speakerPos - playerPos).Magnitude
+				if d == d and math.abs(d) ~= math.huge then
+					if d <= NpcTalk.REACH then
+						local list = talkHolds[model]
+						if type(list) == "table" and list[player] ~= nil then
+							list[player] = now + NpcTalk.HOLD_SECONDS
+							pcall(function()
+								publishHolds(model)
+							end)
+						end
+					elseif d > NpcTalk.REACH + NpcTalk.RANGE_MARGIN then
+						table.insert(outOfRange, { player = player, previous = previous })
+					end
+				end
+			end
+		end
+	end
+	for _, item in ipairs(outOfRange) do
+		pcall(function()
+			closeRangeTalk(item.player, item.previous)
+		end)
+	end
+end
+
 function NpcTalk.start()
 	-- Pass 14 round 11: a corrupt prompt range falls back to the default ten studs.
 	if type(NpcTalk.REACH) ~= "number" or NpcTalk.REACH ~= NpcTalk.REACH or math.abs(NpcTalk.REACH) == math.huge or NpcTalk.REACH <= 0 then
@@ -1274,6 +1419,7 @@ function NpcTalk.start()
 					releaseStaleTalks(player, nil)
 				end)
 				last[player] = nil
+				lastClose[player] = nil
 				local links = playerLifeLinks[player]
 				if type(links) == "table" then
 					for _, link in ipairs(links) do
@@ -1377,6 +1523,7 @@ function NpcTalk.start()
 						finishGuidance(player, previous.who)
 					end
 					last[player] = nil
+					lastClose[player] = nil
 				end
 			end)
 		end)
@@ -1700,6 +1847,10 @@ function NpcTalk.start()
 							previousAt = nil
 						end
 						local recent = type(previousAt) == "number" and previousAt == previousAt and math.abs(previousAt) ~= math.huge
+						-- Pass 61 target 3: a leftover second event from the closing press must not reopen.
+						if samePressClose(player, model, now) then
+							return
+						end
 						-- Pass 50: one touch tap can fire prompt and click together; ignore the duplicate.
 						if previous and previous.who == model and recent and now - previousAt < NpcTalk.DOUBLE_EVENT then
 							return
@@ -1708,6 +1859,10 @@ function NpcTalk.start()
 							-- Pass 38 round 08: guard the trigger last clear inside pcall.
 							pcall(function()
 								last[player] = nil
+							end)
+							-- Pass 61 target 3: mark this press closed so its second event cannot reopen.
+							pcall(function()
+								markPressClose(player, model, now)
 							end)
 							-- Pass 56 target 1: close only this player's hold on the shared model.
 							pcall(function()
@@ -1758,6 +1913,9 @@ function NpcTalk.start()
 						-- Pass 54 target 1: one talk per player; close any old speaker before this one holds.
 						releaseStaleTalks(player, model)
 						-- Pass 32 round 18: guard the last press write inside pcall.
+						pcall(function()
+							lastClose[player] = nil
+						end)
 						pcall(function()
 							last[player] = { who = model, at = now }
 						end)
@@ -1894,6 +2052,23 @@ function NpcTalk.start()
 		end)
 		if okClickGone and clickGone then
 			wiredClicks[detector] = nil
+		end
+	end
+	-- Pass 61 target 4: start one heartbeat range watcher for speaker hold and out-of-range close.
+	if not rangeWired then
+		local okService, runService = pcall(function()
+			return game:GetService("RunService")
+		end)
+		if okService and runService and runService.Heartbeat then
+			local okRange, link = pcall(function()
+				return runService.Heartbeat:Connect(function()
+					pcall(refreshTalkRanges)
+				end)
+			end)
+			if okRange and link then
+				rangeWired = true
+				rangeLink = link
+			end
 		end
 	end
 	-- Pass 23 round 08: guard the workspace talk attribute writes inside pcall.
