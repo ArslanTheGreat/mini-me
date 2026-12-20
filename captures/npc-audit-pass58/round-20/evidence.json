@@ -1,0 +1,9 @@
+{
+  "round": 20,
+  "title": "BETA and map copies stay identical and TownFolk keeps People path",
+  "fault": "All five pairs must match and protected files stay untouched.",
+  "fix": "TalkBox, Guidance, GuidanceHud, People and TownFolk pairs match byte-for-byte; protected files absent from diff.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

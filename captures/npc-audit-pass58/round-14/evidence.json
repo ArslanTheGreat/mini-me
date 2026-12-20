@@ -1,0 +1,9 @@
+{
+  "round": 14,
+  "title": "TalkBox watch loop restores prompt after cooldown",
+  "fault": "The held prompt must come back on the next press without being lost.",
+  "fix": "watch refreshes every Heartbeat; cooldown expires and refreshTalkPrompts restores the prompt.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

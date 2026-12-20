@@ -1,0 +1,9 @@
+{
+  "round": 9,
+  "title": "TalkBox restores held prompt only if still in range",
+  "fault": "Restore must check range before enabling the prompt again.",
+  "fix": "Restore loop requires promptInRange(prompt) before the existing Enabled=false -> true step.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

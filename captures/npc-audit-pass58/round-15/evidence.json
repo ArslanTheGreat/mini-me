@@ -1,0 +1,9 @@
+{
+  "round": 15,
+  "title": "TalkBox PromptShown honors shared E cooldown",
+  "fault": "A talk prompt wanting to appear during the cooldown must wait.",
+  "fix": "PromptShown holds talk prompts while talkPromptGateBlocked or otherKeyCooling is true.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

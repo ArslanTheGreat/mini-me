@@ -1,0 +1,9 @@
+{
+  "round": 8,
+  "title": "TalkBox promptInRange checks player root and prompt parent",
+  "fault": "Held prompts were restored even when the player walked away.",
+  "fix": "Added promptInRange with MaxActivationDistance, HumanoidRootPart, BasePart and Attachment positions, and margin.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
