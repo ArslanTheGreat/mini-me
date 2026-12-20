@@ -1,0 +1,9 @@
+STEP 1 join with wood: CONFIRMED (6 checks)
+STEP 2 swing three times down, left, right: CONFIRMED (11 checks)
+STEP 3 swap to stone and swing once: CONFIRMED (12 checks)
+STEP 4 drop pickaxe then pick it back up: CONFIRMED (6 checks)
+STEP 5 teleport with pickaxe stowed: CONFIRMED (5 checks)
+STEP 6 die and respawn: CONFIRMED (9 checks)
+STEP 7 rejoin with same save: CONFIRMED (7 checks)
+ONE SCRIPTED SESSION COMPLETE: 7/7 steps confirmed in order, one run, not separate tests
+session_swings=6 session_arcs=6 ready_lines=4

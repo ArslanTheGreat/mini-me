@@ -1,0 +1,12 @@
+client/PickaxeCarry.luau BETA=8c60774110486de2 map=8c60774110486de2 identical
+client/PickaxeClient.luau BETA=1ed301500df4f234 map=1ed301500df4f234 identical
+client/PickaxeJuiceClient.luau BETA=5d12a3da7253bdc5 map=5d12a3da7253bdc5 identical
+shared/Pickaxe.luau BETA=153f021c0278137f map=153f021c0278137f identical
+shared/PickaxeClip.luau BETA=72257a13c16fad17 map=72257a13c16fad17 identical
+shared/PickaxeHit.luau BETA=a8de71ce8661ee70 map=a8de71ce8661ee70 identical
+shared/PickaxeIK.luau BETA=b1a101d6376dad3c map=b1a101d6376dad3c identical
+shared/PickaxeJuice.luau BETA=3a55f902fdc2262a map=3a55f902fdc2262a identical
+shared/PickaxeLadder.luau BETA=40f6dc5cebfc7a54 map=f99243b3dab55ef7 protected mismatch (Pass 98 Part A, report only)
+shared/PickaxeMotorChain.luau BETA=6ebecd9092d64bb4 map=6ebecd9092d64bb4 identical
+shared/PickaxeSwing.luau BETA=24ee032b46579572 map=14e305e21be92fcf protected mismatch (Pass 98 Part A, report only)
+shared/PickaxeTiers.luau BETA=cc0d7efb6312cd9f map=d0a609f07e0be975 protected mismatch (Pass 98 Part A, report only)

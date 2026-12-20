@@ -1,0 +1,6 @@
+CardArt.W = 132
+CardArt.H = 200
+CardArt.ART_MAX_BYTES = 524288 = 512 KB
+Aspect = 33:50 (0.66)
+Contract rows = 43 sizes ['132 x 200 px'] aspects ['33:50 (0.66)'] max ['512 KB']
+Match = True

@@ -1,0 +1,165 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_round_01_scope (test_pickaxe_feel_pass110_round01.PickaxeFeelPass110Round01Test.test_round_01_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round01.py", line 45, in test_round_01_scope
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_02_session_run (test_pickaxe_feel_pass110_round02.PickaxeFeelPass110Round02Test.test_round_02_session_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round02.py", line 45, in test_round_02_session_run
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_03_join_wood (test_pickaxe_feel_pass110_round03.PickaxeFeelPass110Round03Test.test_round_03_join_wood)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round03.py", line 45, in test_round_03_join_wood
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_04_swing_pattern (test_pickaxe_feel_pass110_round04.PickaxeFeelPass110Round04Test.test_round_04_swing_pattern)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round04.py", line 45, in test_round_04_swing_pattern
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_05_stone_swap (test_pickaxe_feel_pass110_round05.PickaxeFeelPass110Round05Test.test_round_05_stone_swap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round05.py", line 45, in test_round_05_stone_swap
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_06_drop_pickup (test_pickaxe_feel_pass110_round06.PickaxeFeelPass110Round06Test.test_round_06_drop_pickup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round06.py", line 45, in test_round_06_drop_pickup
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_07_teleport_stowed (test_pickaxe_feel_pass110_round07.PickaxeFeelPass110Round07Test.test_round_07_teleport_stowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round07.py", line 45, in test_round_07_teleport_stowed
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_08_die_respawn (test_pickaxe_feel_pass110_round08.PickaxeFeelPass110Round08Test.test_round_08_die_respawn)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round08.py", line 45, in test_round_08_die_respawn
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_09_rejoin_save (test_pickaxe_feel_pass110_round09.PickaxeFeelPass110Round09Test.test_round_09_rejoin_save)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round09.py", line 45, in test_round_09_rejoin_save
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_10_session_source (test_pickaxe_feel_pass110_round10.PickaxeFeelPass110Round10Test.test_round_10_session_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round10.py", line 45, in test_round_10_session_source
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_11_suite_twice (test_pickaxe_feel_pass110_round11.PickaxeFeelPass110Round11Test.test_round_11_suite_twice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round11.py", line 45, in test_round_11_suite_twice
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_12_suite_compare (test_pickaxe_feel_pass110_round12.PickaxeFeelPass110Round12Test.test_round_12_suite_compare)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round12.py", line 45, in test_round_12_suite_compare
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_13_lane_pairs (test_pickaxe_feel_pass110_round13.PickaxeFeelPass110Round13Test.test_round_13_lane_pairs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round13.py", line 45, in test_round_13_lane_pairs
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_14_all_pairs (test_pickaxe_feel_pass110_round14.PickaxeFeelPass110Round14Test.test_round_14_all_pairs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round14.py", line 45, in test_round_14_all_pairs
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_15_summary_short (test_pickaxe_feel_pass110_round15.PickaxeFeelPass110Round15Test.test_round_15_summary_short)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round15.py", line 45, in test_round_15_summary_short
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_16_summary_changes (test_pickaxe_feel_pass110_round16.PickaxeFeelPass110Round16Test.test_round_16_summary_changes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round16.py", line 45, in test_round_16_summary_changes
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_17_summary_decisions (test_pickaxe_feel_pass110_round17.PickaxeFeelPass110Round17Test.test_round_17_summary_decisions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round17.py", line 45, in test_round_17_summary_decisions
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_18_summary_studio (test_pickaxe_feel_pass110_round18.PickaxeFeelPass110Round18Test.test_round_18_summary_studio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round18.py", line 45, in test_round_18_summary_studio
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_19_no_behaviour (test_pickaxe_feel_pass110_round19.PickaxeFeelPass110Round19Test.test_round_19_no_behaviour)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round19.py", line 45, in test_round_19_no_behaviour
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+======================================================================
+FAIL: test_round_20_guards (test_pickaxe_feel_pass110_round20.PickaxeFeelPass110Round20Test.test_round_20_guards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass110_round20.py", line 45, in test_round_20_guards
+    self.assertTrue(DOC.exists(), "pass 110 doc missing")
+AssertionError: False is not true : pass 110 doc missing
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.003s
+
+FAILED (failures=20)

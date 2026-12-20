@@ -1,3 +1,12 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 76 fresh origin merge `8070a91c3` in `36a87cef2` keeping both sides: count mirror 10998, status OK, docs/CARD-ART-CONTRACT.md
+
+- Pickaxe feel pass 110 kept with card audit pass 76; merged count mirror 10998; status CARD LANE STATUS: OK; focused pass 76 20 OK; proof ledger clean; QUEUE OK; TEST ONLY, 0 Studio Play frames.
+
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 76 closed: Windows case/duplicate names, ignored extra files, contract numbers proven against CardArt constants, look sentences already correct, TEST ONLY
+
+- **Pass 76 (TEST ONLY).** Artifact `7a5034a02`. Checker `scripts/test/card_art_check.py` catches wrong-case names and case-only duplicates with clear WRONG CASE and DUPLICATE CASE lines, and ignores thumbs.db, .DS_Store, .png and notes.txt extras so only the 43 exact lowercase jpg names count. Contract `docs/CARD-ART-CONTRACT.md` 132 x 200, 33:50 and 512 KB match CardArt.W/H and new byte-identical CardArt.ART_MAX_BYTES; 43 look lines match Roster look data and are unique. 0 Studio Play frames, no Studio writes, no save, no publish.
+
+## 2026-12-19 19:54 CST (Saturday) - pickaxe feel pass 110 lane close-out (TEST ONLY)\n\n- Pass 110 close-out `75a462cfc`: no new behaviour, no lane source edits. One ordered session 7/7; full pickaxe suite twice identical 2521 tests 195 failures 56 errors skipped 227, 251 same names, no flaky; 12 BETA/map pairs 9 identical 3 protected mismatches report only; one readable Arslan summary; 20 fail-first then 20 OK; focused 2521 tests 195 failures 56 errors skipped 227; pass 95-98 80 tests 20 outside-lane failures; parser skipped 3; ledger/queue clean; count 10895; proof captures/pickaxe-feel-pass110/. TEST ONLY, 0 Studio Play frames, no save, no publish.\n\n## 2026-12-19 19:42 CST (Saturday) - pickaxe feel pass 109 closed (TEST ONLY)
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 75 fresh origin merge `dc9a9d3d7` in `731d8ba9a` keeping both sides: count mirror 10958, status OK with art contract line
 
 - NPC audit pass 64 kept with card audit pass 75; merged count mirror 10958; status CARD LANE STATUS: OK with ART CONTRACT line; focused pass 75 20 OK; proof ledger clean; QUEUE OK; TEST ONLY, 0 Studio Play frames.
