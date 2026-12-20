@@ -1,0 +1,10 @@
+# Pickaxe Feel Pass 109 notes (TEST ONLY)
+
+Fix commit `edbb8484c`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. R6 only, C0 only.
+
+- Target 1: `VISIBLE_MARKER_TOKENS` explicit list hides only markers (`FEEL_PASS_`, `printFeel`, pass 106-109 ready tokens, `[Juice] feel pass`, `[Carry] feel pass`, `Juice] ready:`, `Carry] ready:`); `visibleText` returns text unchanged for normal ready words: Ready?, Get ready, Get ready: now, Ready for the mine?, Already ready.
+- Target 2: `applyTierNow` bumps `tierSwapSerial`, sets `lastTierSwapKey` and `tierSwapLastWall`, `tierKey` and `tierEpoch`, clears `nextSlash`, `swingSlashDone` and swing/arc memory then `clearLook`; same key returns false. 30 swaps in 10 s: serial 30, last key and tierKey `uranium`, epoch +30, no stacked swing, one watcher per tool, clean Output. Protected server gap proof: per-player `lastSwing`, `toolOf` current tier gap 0.900 wood to 0.703 uranium, early click refused, last tier wins.
+- Target 3: Carry `reset` disconnects died, removed and unequip watchers and clears swing state and `state`; `player.PlayerRemoving` calls `reset`. Juice `Players.PlayerRemoving` calls `releaseTool`, `clearLook`, `disconnectAll`, clears swing/tier/swap state and closes remotes. Rejoin starts fresh and first click is one swing at stage 1; server clears `lastSwing[leaving]` and `lastChar[leaving]` (protected, report only).
+- Target 4: faults never enter `ONCE_PRINTS` and are checked before the ready once guard. Ready printed once then same `[Fault]` twice at t = 5.00 s gives 2 fault lines and a second `[Warn]` at t = 5.20 s gives 1 more; total 3 faults after the ready line.
+- Checks: fail-first 20 failures; after fix 20 OK; focused pickaxe 2501 tests 195 failures 56 errors skipped 227 (2481 baseline + 20, same baseline 251 failures+errors, 0 new); pass 95-98 80 tests 20 outside-lane PhysicalMining failures; parser 3 skipped; full count 10855.
+- 20 source SVG mockups under `frames/`, `LOOK-CHECK.md`, `logs/`, `fix.patch`. Source mockups, not live Studio Play.

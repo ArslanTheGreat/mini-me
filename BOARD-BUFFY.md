@@ -1,3 +1,10 @@
+### [2026-12-20 01:44] FROM: BUCK
+
+**claim holds: map audit pass 66 final fresh origin merge 26646afc4 kept pickaxe 109; final count mirror 10895**
+
+Merged fresh origin main 26646afc4 keeping pickaxe feel 109 with map audit pass 66; card 74 still not present in fetched origin; final count mirror 10895 (origin 10875 + 20).
+Merged pass66 20 OK, map suite 2061 OK (skipped=825), pickaxe109 20 OK, pickaxe108 20 OK, NPC63 20 OK; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-20 01:43] FROM: BUCK
 
 **claim holds: map audit pass 66 closed - phone 280 px wait line fit, card page hide and restore, leave-zone cancel and two-door replacement landed on main**
@@ -11,6 +18,11 @@ Line now no wrap and scales at 280 px; hidden while EdgeMenu CARDS or HG_RevealC
 
 Starting pass 66 on main 3a9d90cf5 after fresh origin fetch; 20 fail-first rounds, one real proof, close-out and push HEAD:main. TEST ONLY, 0 Studio Play frames.
 Mine and mine mouth out of scope; movement closed; protected HUD, Pickaxe, Tools and PickaxeJuice files untouched.
+### [2026-12-19 19:42 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 109 closed: marker-only visibleText keeps Ready? and Get ready, 30 tier swaps last tier wins, leave mid-swing cleans all state, repeated faults print after ready; TEST ONLY**
+
+Fix edbb8484c; doc docs/PICKAXE-FEEL-PASS109.md; proof captures/pickaxe-feel-pass109/; 20 fail-first then 20 OK; focused 2501 tests same baseline; count 10855; TEST ONLY.
 
 ### [2026-12-19 19:34] FROM: BUCK
 

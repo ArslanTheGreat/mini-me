@@ -91,11 +91,26 @@ local function printFeel108ReadyOnce(message: string)
 	print(message)
 end
 
--- Pickaxe feel pass 108: player-visible text never shows a pass marker, ready string or feel pass tag.
+-- Pickaxe feel pass 109: thirty tier swaps in ten seconds leave the last tier as the winner with no stacked swing, a leave in mid-swing closes every watcher with no orphan, and repeated faults print even after the ready line.
+local FEEL_PASS_109 = 109
+local FEEL109_READY_PRINTED = false
+local function printFeel109ReadyOnce(message: string)
+	if FEEL109_READY_PRINTED then
+		return
+	end
+	FEEL109_READY_PRINTED = true
+	print(message)
+end
+
+-- Pickaxe feel pass 108: player-visible text never shows a pass marker or ready string.
+-- Pickaxe feel pass 109: only explicit marker tokens are hidden; normal player words such as "Ready?" or "Get ready" pass unchanged.
+local VISIBLE_MARKER_TOKENS = { "FEEL_PASS_", "printFeel", "feel pass 106 ready:", "feel pass 107 ready:", "feel pass 108 ready:", "feel pass 109 ready:", "[Juice] feel pass", "[Carry] feel pass", "Juice] ready:", "Carry] ready:" }
 local function visibleText(text: any): string
 	local out = tostring(text)
-	if string.find(out, "FEEL_PASS_", 1, true) ~= nil or string.find(out, "feel pass", 1, true) ~= nil or string.find(out, "ready:", 1, true) ~= nil then
-		return ""
+	for _, token in ipairs(VISIBLE_MARKER_TOKENS) do
+		if string.find(out, token, 1, true) ~= nil then
+			return ""
+		end
 	end
 	return out
 end
@@ -209,6 +224,8 @@ local FEEL_PASS_106 = 106
 local FEEL_PASS_107 = 107
 -- Pickaxe feel pass 108: rapid equip and unequip of all eight tiers leaves no leaked watcher, no growing connection count, no stacked callback and clean Output; visible text never shows a marker or ready string.
 local FEEL_PASS_108 = 108
+-- Pickaxe feel pass 109: thirty tier swaps in ten seconds keep the last tier clean, clear swing timing, and never stack a swing or watcher.
+local FEEL_PASS_109 = 109
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -993,6 +1010,10 @@ local state = {
 	tierKey = nil,
 	tierEpoch = 0,
 	impactTier = nil,
+	-- Pickaxe feel pass 109: swap serial and last swap key so thirty tier swaps keep only the last tier and no older swap can win.
+	tierSwapSerial = 0,
+	lastTierSwapKey = nil,
+	tierSwapLastWall = nil,
 }
 
 -- Pickaxe feel pass 83: one place to clear every touch drag field so a lost, cancelled or second-finger touch cannot stick.
@@ -1758,6 +1779,10 @@ local function applyTierNow(key, force)
 	if not force and state.tierKey == key then
 		return false
 	end
+	-- Pickaxe feel pass 109: every accepted swap bumps the serial and records the latest key; rapid swaps keep the last tier and clear swing timing so no swing stacks.
+	state.tierSwapSerial = (type(state.tierSwapSerial) == "number" and state.tierSwapSerial or 0) + 1
+	state.lastTierSwapKey = key
+	state.tierSwapLastWall = os.clock()
 	state.tierKey = key
 	state.tierEpoch = (state.tierEpoch or 0) + 1
 	state.nextSlash = 0
@@ -6075,9 +6100,22 @@ end)
 Players.PlayerRemoving:Connect(function(leaving)
 	if leaving == player then
 		-- Pickaxe feel pass 78: a leaving player also releases the tool and clears the hit look.
+		-- Pickaxe feel pass 109: a leave in mid-swing closes character connections and clears state with no orphan; rejoin starts fresh and swings once on the first click.
 		releaseTool()
 		state.character = nil
 		clearLook()
+		disconnectAll()
+		state.swingSlashDone = false
+		state.nextSlash = 0
+		state.lastSwingFrame = nil
+		state.lastSwingWall = nil
+		state.lastArcWall = nil
+		state.lastComboPhase = nil
+		state.tierKey = nil
+		state.impactTier = nil
+		state.tierSwapSerial = 0
+		state.lastTierSwapKey = nil
+		state.tierSwapLastWall = nil
 		close(state.remoteConnections)
 	end
 end)
@@ -6139,6 +6177,7 @@ print("[Juice] feel pass 105 ready: all eight live ladder tiers have distinct pi
 printFeel106ReadyOnce("[Juice] feel pass 106 ready: live ladder swing gap 0.900 s wood to 0.703 s uranium drives the beat on swap and rejoin with no dropped beat, ready prints print once per session, and top-tier arc weight stays visual only with hit radius and damage unchanged")
 printFeel107ReadyOnce("[Juice] feel pass 107 ready: per-hit diagnostics stay quiet, the visual arc radius 2.4 never extends the 13 stud hit reach so 13.2 misses, and a non-pickaxe tool or bare hand plays no pickaxe swing or sound")
 printFeel108ReadyOnce("[Juice] feel pass 108 ready: genuine faults always print, ready lines print once per session, rapid equip and unequip leaves no leaked watcher or callback, a non-pickaxe tool shows no arc or pickaxe sound, and no marker or ready string reaches player-visible text")
+printFeel109ReadyOnce("[Juice] feel pass 109 ready: normal ready words show while only marker tokens hide, thirty tier swaps keep the last tier clean, a leave in mid-swing closes every watcher with no orphan, and repeated faults print even after the ready line")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))

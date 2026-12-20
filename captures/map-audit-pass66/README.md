@@ -19,3 +19,5 @@ Checks:
 - Merged checks: pass 66 focused 20 OK; `merge-map-suite.log` -> `Ran 2061 tests in 0.980s OK (skipped=825)`; pickaxe 108 focused 20 OK; NPC 63 focused 20 OK; card 74 had no tests in this origin fetch; pass 57-65 focused 20 OK each. Logs `merge-*.log`.
 - Proof rounds `round-01` to `round-20` each hold `report.md`, `evidence.json` and `checks.log`; 20 `map pass 66` TEST ONLY ledger rows; doc `docs/MAP-AUDIT-PASS66.md`.
 - Real Studio Play proof on TahaLaptop is owed: 0 Studio Play frames in this cloud chat.
+
+- Second fresh origin merge `26646afc4` (pickaxe 109) kept both sides; final count mirror 10895 (origin 10875 + 20). Merged checks: pass 66 20 OK; map suite 2061 OK (skipped=825); pickaxe 109 20 OK; pickaxe 108 20 OK; NPC 63 20 OK. Logs `merge2-*.log`.
