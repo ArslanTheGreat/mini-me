@@ -9,10 +9,10 @@ class T(unittest.TestCase):
     def test_first_find_pays_shards_once(self) -> None:
         src = read(SERVER)
         mirror(self, SERVER, MAP_SERVER)
-        self.assertIn("local FIRST_FIND_SHARDS = 25", src)
+        self.assertIn("local FIRST_FIND_SHARDS = Roster.firstFindAward.shards", src)
         award = award_src(src)
-        self.assertIn('Wallet.add(player, "shards", FIRST_FIND_SHARDS, source)', award)
-        self.assertLess(award.index("local source = \"first find \" .. tostring(g.id)"), award.index('Wallet.add(player, "shards"'))
+        self.assertIn('Wallet.add(player, Roster.walletKeys.shards, FIRST_FIND_SHARDS, source)', award)
+        self.assertLess(award.index("local source = \"first find \" .. tostring(g.id)"), award.index('Wallet.add(player, Roster.walletKeys.shards'))
         self.assertEqual(meet_src(src).count("awardFirstFind(player, g)"), 1)
 
 if __name__ == "__main__":

@@ -16,6 +16,9 @@ Roster.STARTER = "mica"
 Roster.ART_DIR = "assets/card-art"
 -- Pass 64: one rank letter table for the card face, the tap page and the world find label.
 Roster.rankLetters = { Prism = "S", Radiant = "A", Lustrous = "B", Polished = "C", Rough = "D" }
+-- Pass 68: one source for wallet currency keys and the first find award values.
+Roster.walletKeys = { shards = "shards", exp = "exp", lumen = "lumen" }
+Roster.firstFindAward = { shards = 25, exp = 3 }
 function Roster.rankForRarity(rarity)
 	if type(rarity) ~= "string" then
 		return Roster.rankLetters.Rough

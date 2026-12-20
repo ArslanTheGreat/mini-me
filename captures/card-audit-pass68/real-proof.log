@@ -1,0 +1,11 @@
+Card Audit Pass 68 real proof - TEST ONLY, 0 Studio Play frames
+HEAD: 55971c75a (base pass 67)
+live WalletLogic.KINDS=['shards', 'exp', 'lumen'] Roster.walletKeys={'shards': 'shards', 'exp': 'exp', 'lumen': 'lumen'} Roster.firstFindAward={'shards': 25, 'exp': 3}
+Wallet.ATTR={'shards': 'W_Shards', 'exp': 'W_EXP', 'lumen': 'W_Lumen'} HudClient.CHIP_SOURCE.EXP=['W_EXP', 'BETA_EXP', 'EXP']
+target 1/2: take pays key shards +25 -> 25 and key exp +3 -> wallet={'shards': 25, 'exp': 3, 'lumen': 0}; publishes W_EXP=3; HUD EXP read W_EXP -> 3
+target 1/2: Wallet.add glimmer refused ok=False balance=0; active glimmer keys=0
+target 2: old save wallet.glimmer=7 loads as {'shards': 5, 'exp': 7, 'lumen': 0}; old top-level glimmer=20 with exp=2 loads as exp=20
+target 3: lane glimmer references=0; lane exp uses=9; outside-lane legacy glimmer refs=13 (reported only)
+target 4: drift guard clean on real tree; injected HUD W_Glimmer mismatch fails guard
+source: Roster.walletKeys/Roster.firstFindAward one source; GirlCards award uses Roster keys; Save/Wallet/HUD untouched
+REAL PROOF OK
