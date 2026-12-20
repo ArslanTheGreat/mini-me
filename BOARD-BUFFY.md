@@ -1,3 +1,9 @@
+### [2026-12-19 20:15 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 112: one Studio Play walk docs/STUDIO-PLAY-PACK.md replaces twenty checklists**
+
+Studio Play pack: docs/STUDIO-PLAY-PACK.md. One 60-step walk in world order from spawn and street to pickaxe basics, tick box and one expected result per step, fail by step number, laptop or either device and 16 phone-only steps grouped in one sitting. A Play run is the only thing that can close the owed items. TEST ONLY, docs only; no player source, protected file, card art, Gemkin data or ladder changed.
+
 ### [2026-12-19 20:07 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 111: one owner decision pack docs/OWNER-DECISIONS.md answers all 16 open items in one message**

@@ -1,5 +1,7 @@
 # Owner decisions - Pass 111 (TEST ONLY)
 
+**Studio Play pack:** `docs/STUDIO-PLAY-PACK.md` - one 60-step Studio Play walk in world order with tick boxes, expected results and a 16-step phone-only sitting. A Play run is the only thing that can close the owed Play items. Pickaxe Feel Pass 112 (TEST ONLY, docs only).
+
 One decision pack for Arslan. Every open item from the pass docs across the lanes is here. Answer with the short label and the letter or word you pick. Example: `CURVE B, GRIP yes, PRINTS quiet, ART yes`.
 
 ## One screen summary
