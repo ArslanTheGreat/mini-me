@@ -1,0 +1,30 @@
+PASS63 DEATH DURING MUTED WINDOW PROOF (TEST ONLY, 0 Studio Play frames)
+
+=== ZONE BED AFTER RESPAWN ===
+mutedDuringDeath=1
+DEATH_MUTED_CLEARED: 1
+RESPAWN_BED_ONCE: 1
+respawnBedPlays=1
+respawnActiveBeds=1
+respawnVolume=0.200
+PASS63 ZONE DEATH MUTED PROOF OK: bed returned once at volume 0.200 after respawn from muted death
+
+=== DOOR FIRST PRESS AFTER RESPAWN ===
+REAL TravelDoors.luau LOADED: place=107283362385679
+[TravelDoors] WELLMOUTH built at table: 0x00005933624b2020 -> place 102583151469622, clear height 8.00 studs
+[TravelDoors] LOST MERIDIAN built at table: 0x00005933624b1fc0 -> place 86033568702773, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 107283362385679: 2 built, 0 adopted, 2 standing
+[TravelDoors] arrival MutedDying at 0.0,3.0,0.0 facing the door pair
+[TravelDoors] no Save module in place 107283362385679, nothing to write for MutedDying
+[TravelDoors] asked Roblox to move MutedDying to LOST MERIDIAN (86033568702773)
+[TravelDoors] no Save module in place 107283362385679, nothing to write for MutedDying
+[TravelDoors] asked Roblox to move MutedDying to LOST MERIDIAN (86033568702773)
+FIRST_PRESS_TRAVELS=1
+FIRST_PRESS_CUES=1
+doorFirstPress=1
+oldPendingCleared=1
+staleSettleSilent=1
+PASS63 TRAVELDOORS DEATH MUTED PROOF OK: first press after muted death worked once with one cue, stale settle silent
+
+PASS63 DEATH MUTED PROOF OK: standing bed returned once at volume 0.200 after respawn, first door press worked once with one cue, stale settle silent

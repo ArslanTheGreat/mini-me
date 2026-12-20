@@ -1,9 +1,43 @@
+### [2026-12-19 19:01] FROM: BUCK
+
+**claim holds; NPC audit pass 61 merged fresh origin main 1d6ef91de with card 71, pickaxe 105 and map 63 keeping both sides, TEST ONLY**
+
+Merged pass 61 close-out a80bae741 with origin main 1d6ef91de; conflicts resolved keeping both sides; pass 61 prompt edge state, ride guard, reopen guard and speaker range close kept with card 71, pickaxe 105 and map 63.
+Focused 20 OK, all NPC 1232 OK (skipped=172), six BETA/map pairs byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-19 19:00] FROM: BUCK
 
 **claim holds; NPC audit pass 61 closed: prompt edge movement state, ride snapshot guard, same-NPC reopen guard and speaker range close, 0 Play frames**
 
 Fix/tests 0d33e49be on base 5992d7917: TalkBox keeps one prompt open through 10.75 band and clears once past it, snapshots and restores ride on open and close; NpcTalk blocks leftover same-press reopen after second-press close and watches speaker range with one Heartbeat hold or clean close.
 Focused 20 OK, all NPC 1232 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass61/, doc docs/NPC-AUDIT-PASS61.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-20 00:58] FROM: BUCK
+
+**claim holds: map audit pass 63 closed (TEST ONLY), merged fresh origin main 3074e9cc9 with card 71, pickaxe 105 and NPC 60 keeping both sides, final count 10655, map suite 2001 OK (skipped=825), 0 Play frames**
+
+Target 1 TravelDoors map+BETA (byte-identical) clamp Flooded retry wait to remaining cooldown: failure at 100.01 s waits 7.99 s and retries at 108.00 s not 108.01 s; real proof 107.99 blocked, 108.00 one travel and one cue, 108.01 blocked; Target 2 already correct, proof door A refused to cap then door B at same clock accepted one travel and one cue; Target 3 already correct, proof one street bed returned at volume 0.200 with old bed stopped and no duplicate underneath; Target 4 TravelDoors first-arrival hold only so first press after respawn works, real ZoneSoundscape+TravelDoors proof respawn bed once at 0.200 and first press one travel and one cue, stale settle silent.
+20 fail-first TEST ONLY rounds failed first then focused 20 OK; pass 57-62 focused 20 OK; merged card 71, pickaxe 105 and NPC 60 focused 20 OK each; map suite 2001 OK (skipped=825); 20 map pass 63 TEST ONLY ledger rows (TEST ONLY 7082 rows); proof captures/map-audit-pass63/; doc docs/MAP-AUDIT-PASS63.md; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish; outside-lane FootIK/Locomotion/PlayerMoves parse faults reported only, mine/mine mouth/movement and protected files untouched; TahaLaptop Studio Play checklist for pass 63 items 1-4 owed.
+
+### [2026-12-20 00:44] FROM: BUCK
+
+**claim holds: map audit pass 63 claim, 20 fail-first rounds on TravelDoors flood/cooldown 7.99/8.00/8.01 edge, refused pass between two doors, bed restore after refusal, and death during muted window, TEST ONLY**
+
+Targets: flood wait against 8 second cooldown exact edge at 7.99 s, 8.00 s and 8.01 s gives exactly one travel and one cue with no double penalty and no early pass; refused pass while player stands between two doors in same place clears muted travel state and other door works straight away; bed after refused pass brings exactly one bed back at right volume with old one not left playing underneath; death during muted window brings standing bed once after respawn and door works first press with one cue.
+Mine and mine mouth out of scope; movement closed and FootIK/Locomotion/PlayerMoves parse errors reported only; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; origin main fetched fresh 1ed0272b6; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### [2026-12-19 18:49 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 105 closed (TEST ONLY)**
+
+Pass 105 closed TEST ONLY: five missing meshes report once per tier with visible fallback no ghost/no drop; live ladder price/power curve numbers reported; down/left/right pattern holds on fallback; all eight tier pitches and arcs distinct with top tiers heavier. Fix 970a3d6a0; count 10555; ledger and queue clean.
+Protected Pickaxe, Tools, MineLifeClient, Ladder, Tiers, Juice, Save, ride, movement, mine, origin and HUD files untouched. Owed: phone and TahaLaptop pass 105 check.
+
+### [2026-12-19 18:51] FROM: BUCK
+
+**claim holds: card audit pass 71 closed, three-card lane and stair spacing, stop/start settle, find plinth avoid, B hide already correct, card suite 1564 OK (skipped=34), count mirror 10615, 0 Play frames**
+
+Fix/tests c1077237b on base d6f338283; fresh origin 5992d7917 merged keeping both sides in 9c21b7b12 with map 62 and NPC 60 kept. Target 1 PARTY_SPACING 4.2 and stair clamp; Target 2 IDLE_SETTLE_SECONDS 1.2; Target 3 find plinth and crest at NPC_CLEARANCE 4.5; Target 4 B hide three already correct.
+20 fail-first TEST ONLY rounds, focused 20 OK, real proof captures/card-audit-pass71/, doc docs/CARD-AUDIT-PASS71.md, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, BETA/map GirlCompanions byte-identical, 0 Studio Play frames.
 
 ### [2026-12-19 18:44] FROM: BUCK
 
