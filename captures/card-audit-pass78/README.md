@@ -10,3 +10,4 @@ TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Scratch 
 - `fallback-proof.log`: scratch copy `/tmp/card-art-pass78-scratch`, coverage output and real CardArt.luau under Luau 0.751 for no-id `sable` showing `hasPicture=false`, `artMode=drawn`, no error.
 - `status.log`: lane status line `ART FILES 0/43, IDS 22/43`.
 - `focused.log`, `card-suite.log`, `proof-ledger.log`, `queue.log`, `mirror-heading.log`, `merge-heading.log`: close-out checks.
+- Fresh origin `792050200` merged keeping both sides in `9718963c4`; merged count mirror 11178.

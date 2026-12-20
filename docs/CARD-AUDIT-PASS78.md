@@ -65,3 +65,5 @@ The count uses valid positive digit ids for the 43 roster girls.
 
 - Fill `docs/CARD-ART-UPLOAD.md` with real Roblox image ids for the 21 missing girls and run the commands above. Do not invent an id.
 - TahaLaptop Studio Play checks are still owed: full card lane, Great Tree route/death/travel, card page overlay and older phone checks.
+
+Fresh origin check before push: origin `792050200` merged keeping both sides in `9718963c4`; merged count mirror 11178 Python tests; focused pass 78 20 OK, card suite 1707 OK (skipped=34), proof ledger clean, QUEUE OK, status ART FILES 0/43, IDS 22/43.
