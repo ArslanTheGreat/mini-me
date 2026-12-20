@@ -1623,8 +1623,45 @@ end
 
 -- Pass 57 target 4: a wall or stall between the walker and the player blocks the look-at.
 -- The ray excludes the walker itself and every player body, so only world geometry blocks it.
+-- Pass 58 target 4: cache each result and share a small ray budget, so phone frames never raycast
+-- every NPC for every player every frame.
+local FACING_CHECK_INTERVAL = 0.25
+local FACING_RAY_BUDGET = 4
+local facingBudgetAt = -1e9
+local facingBudgetLeft = FACING_RAY_BUDGET
+
+local function takeFacingRayBudget(now: number): boolean
+	if type(now) ~= "number" or now ~= now then
+		return false
+	end
+	if now - facingBudgetAt >= FACING_CHECK_INTERVAL then
+		facingBudgetAt = now
+		facingBudgetLeft = FACING_RAY_BUDGET
+	end
+	if facingBudgetLeft <= 0 then
+		return false
+	end
+	facingBudgetLeft -= 1
+	return true
+end
+
 local function facingBlocked(entry, here: Vector3, nearest: Vector3): boolean
 	local ok, blocked = pcall(function()
+		local now = os.clock()
+		local lastAt = entry.__facingAt
+		local lastTarget = entry.__facingTarget
+		local lastBlocked = entry.__facingBlocked
+		if type(lastAt) == "number" and type(lastBlocked) == "boolean" and now - lastAt < FACING_CHECK_INTERVAL then
+			if lastTarget and (lastTarget - nearest).Magnitude < 0.75 then
+				return lastBlocked
+			end
+		end
+		if not takeFacingRayBudget(now) then
+			if type(lastBlocked) == "boolean" then
+				return lastBlocked
+			end
+			return true
+		end
 		local params = RaycastParams.new()
 		params.FilterType = Enum.RaycastFilterType.Exclude
 		local exclude = {}
@@ -1648,6 +1685,10 @@ local function facingBlocked(entry, here: Vector3, nearest: Vector3): boolean
 			return false
 		end
 		local hit = workspace:Raycast(from, dir, params)
+		local result = hit ~= nil
+		entry.__facingAt = now
+		entry.__facingBlocked = result
+		entry.__facingTarget = nearest
 		return hit ~= nil
 	end)
 	if ok then
