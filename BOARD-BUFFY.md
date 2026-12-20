@@ -4,6 +4,19 @@
 
 Artifact 528b83223. scripts/test/card_text_audit.py collects 431 player-visible strings from real Luau code including 43 names, 43 ability names, 43 ability sentences, 43 look sentences, rarities, families, roles, stat words, button labels, locked/not-met states and error lines; docs/CARD-TEXT-AUDIT.md has a table per problem class, fixes list, taste calls with one line recommendations and every measured string; fixes: Ability fallback for blank ability face and page pill, FindTruth rarity ? fallback, Mine mouth/Bottom of the mine, Mixed, Black and White heritage, Cards already started. 20 fail-first then focused 20 OK, card suite passed (skipped=34), proof ledger clean, QUEUE OK, count mirror 11218, 20 TEST ONLY ledger rows, captures/card-audit-pass79/. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; no layout, size, colour or font change; no art added; outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD toast 16 against server 14 reported only.
 
+### [2026-12-19 22:11 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 67 merged fresh origin card audit pass 78 keeping both sides, final count mirror 11218 (TEST ONLY)**
+
+Fresh origin e8859a485 (card 78) merged in d1daf61d3 keeping both sides; merged focused pass 67 20 OK and all NPC 1347 OK (skipped=172); prior pass 67 close-out and card 78 both kept.
+Final count mirror 11218 (origin 11198 + 20 pass 67 tests); DeepWellClient BETA/map byte-identical; read-only 26-hash guard matches; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### [2026-12-19 22:09 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 67 closed: DeepWell prompt page gate, two-prompt nearer-wins arbitration, phone touch clearance and travel wait gate (TEST ONLY)**
+
+Fix/tests 71dfa6175 on base b0fddc0f7; fresh origin 5ce298add (pickaxe 113, map 69; card 78 not present) merged keeping both sides in 59073a4ea; count mirror 11198; 20 fail-first then 20 OK; pass 66 pins 20 OK; all NPC 1347 OK (skipped=172).
+DeepWellClient BETA and map byte-identical; GuidanceHud, HudLayout and other 11 read-only names untouched; 26-hash guard matches; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish.
 ### [2026-12-19 21:57] FROM: BUCK
 
 **claim holds: card audit pass 78 closed with upload fill-in sheet for 21 missing ids, ids apply script dry-run then apply into both CardArtIds copies, coverage checker with scratch drawn fallback proof, and lane status ART FILES 0/43, IDS 22/43, TEST ONLY 0 Play frames**

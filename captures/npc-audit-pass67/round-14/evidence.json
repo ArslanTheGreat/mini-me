@@ -1,0 +1,12 @@
+{
+  "round": 14,
+  "title": "Target 3 hidden state and near taps reach camera",
+  "area": "Target 3",
+  "fault": "Model: tap inside button consumed; taps right/below reach camera; hidden GUI captures nothing. could fail without the pass 67 gate.",
+  "fix": "Tap model proves only the button plate captures input; empty near taps reach camera.",
+  "fix_commit": "71dfa6175",
+  "base_merge": "b0fddc0f7",
+  "merge_commit": "59073a4ea",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

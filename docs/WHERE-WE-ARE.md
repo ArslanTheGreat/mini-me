@@ -1,4 +1,8 @@
-## Update 2026-12-20 CST (Sunday) (BUCK) - Pass 78 second fresh origin merge 5ce298add in edeaa8a27, final count mirror 11198, status OK, TEST ONLY
+## 2026-12-19 22:09 CST (Saturday) (BUCK) - NPC audit pass 67 closed: DeepWell prompt page gate, two-prompt arbitration, phone touch clearance and travel wait gate, focused 20 OK, all NPC 1347 OK (skipped=172), count mirror 11218 (TEST ONLY)
+
+- **Pass 67 closed (TEST ONLY).** `docs/NPC-AUDIT-PASS67.md`: base `b0fddc0f7`, fix/tests `71dfa6175`, fresh origin `5ce298add` (pickaxe 113, map 69; card 78 not present) merged in `59073a4ea` keeping both sides. Target 1: card page, shop and outfitters hide the DeepWell prompt, which appears once after close only in range. Target 2: NPC and DeepWell prompts at 320x568 show exactly one, nearer wins, other shows after walking away with no stack or loss. Target 3: 296x44 button clear of stick, jump, bottom row and party card edge; hidden GUI steals no tap, near empty taps reach camera. Target 4: prompt waits for travel wait line, shows once after, stops clean with no ghost if travelling away mid-wait.
+- **Checks / owed:** fail-first 20 of 20 failed; focused 20 OK; pass 66 pins 20 OK; all NPC 1347 OK (skipped=172); 26-hash guard matches live; proof ledger clean; `QUEUE OK`; 20 TEST ONLY ledger rows; proof captures/npc-audit-pass67/; TahaLaptop Studio Play check of pass 67 four-target checklist plus earlier passes owed; 0 Studio Play frames, no Studio writes, no save, no publish.
+## Update 2026-12-20 CST (Sunday) (BUCK) - Pass 78 second fresh origin merge 5ce298add in edeaa8a27, final count mirror 11218, status OK, TEST ONLY
 
 ## Update 2026-12-20 CST (Sunday) (BUCK) - Pass 78 fresh origin merge 792050200 in 9718963c4, merged count mirror 11178, status OK, TEST ONLY
 

@@ -2,6 +2,11 @@
 
 ## Update 2026-12-20 CST (BUCK) - Pass 78 second fresh origin merge `5ce298add` keeping both sides in `edeaa8a27`, final count mirror 11198, focused 20 OK, proof ledger clean, QUEUE OK
 
+## 2026-12-19 22:09 CST (Saturday) - NPC audit pass 67 closed (TEST ONLY)
+
+- NPC audit pass 67 landed on base b0fddc0f7 with fix/tests 71dfa6175: DeepWell prompt hidden while card page, shop or outfitters open and shown once after close only in range; two-prompt arbitration at 320x568 keeps exactly one visible with nearer prompt winning, other style saved/restored on walk away, no stack or loss; prompt button 296x44 clear of walk stick, jump, bottom row and party card edge with hidden GUI capturing no tap and near taps reaching camera; travel wait line holds prompt then shows once, travel away mid-wait stops clean with no ghost. GuidanceHud and HudLayout and other 11 read-only names untouched, 26-hash guard matches live, DeepWellClient BETA/map byte-identical; 20 fail-first then focused 20 OK, pass 66 pins 20 OK, all NPC 1347 OK (skipped=172), fresh origin 5ce298add (pickaxe 113, map 69; card 78 not present) merged in 59073a4ea keeping both sides, final count mirror 11218, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass67/, doc docs/NPC-AUDIT-PASS67.md.
+## Update 2026-12-20 CST (BUCK) - Pass 78 second fresh origin merge `5ce298add` keeping both sides in `edeaa8a27`, final count mirror 11218, focused 20 OK, proof ledger clean, QUEUE OK
+
 ## Update 2026-12-20 CST (BUCK) - Pass 78 fresh origin merge `792050200` keeping both sides in `9718963c4`, merged count mirror 11178, focused 20 OK, proof ledger clean, QUEUE OK
 
 ## Update 2026-12-20 CST (BUCK) - Pass 78 closed: card audit pass 78 `docs/CARD-ART-UPLOAD.md`, `scripts/test/card_art_ids_apply.py` and `scripts/test/card_art_ids_check.py`, lane status `ART FILES 0/43, IDS 22/43`, docs/CARD-AUDIT-PASS78.md (TEST ONLY)

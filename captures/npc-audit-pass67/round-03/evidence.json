@@ -1,0 +1,12 @@
+{
+  "round": 3,
+  "title": "Target 1 card page close ordering",
+  "area": "Target 1",
+  "fault": "Model: hidden while open, shown once on close. could fail without the pass 67 gate.",
+  "fix": "Card page close ordering model proves hidden while open then one show after close.",
+  "fix_commit": "71dfa6175",
+  "base_merge": "b0fddc0f7",
+  "merge_commit": "59073a4ea",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
