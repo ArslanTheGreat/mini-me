@@ -1,6 +1,6 @@
 # Card Audit Pass 78 — upload fill-in sheet, ids apply script, coverage check and status
 
-Base: `448b3c380` (Card Audit Pass 77). Lane: CardArt, GirlCardsClient, GirlCompanions, GirlCards, FindTruth, FindGround, Roster and their lane tests and docs. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. Boofy's 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau, card art and Gemkin data are untouched. No id was invented and no real art file was added.
+Base: `448b3c380` (Card Audit Pass 77). Artifact commit `47b6f32ef`. Lane: CardArt, GirlCardsClient, GirlCompanions, GirlCards, FindTruth, FindGround, Roster and their lane tests and docs. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. Boofy's 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau, card art and Gemkin data are untouched. No id was invented and no real art file was added.
 
 ## Target 1 — upload fill-in sheet `docs/CARD-ART-UPLOAD.md`
 

@@ -7817,3 +7817,28 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 | map pass 68 | 19 | Fault: Pass 68 target check could fail. Fix: docs/PROOF-LEDGER.md has 20 map pass 68 rows ending with row 20 and TEST ONLY. `test_map_pass68_round19`. TEST ONLY. | 62b7b4726 | TEST ONLY |
 | map pass 68 | 20 | Fault: Pass 68 target check could fail. Fix: captures/map-audit-pass68/round-01 to round-20 each hold report.md, evidence.json and checks.log; doc says TEST ONLY. `test_map_pass68_round20`. TEST ONLY. | 62b7b4726 | TEST ONLY |
 - Fresh origin check before push: origin `259470e5d` merged keeping both sides in `140f90a35`; merged count mirror 11118 (origin 11098 + 20 pass 77); focused pass 77 20 OK; proof ledger clean; QUEUE OK; status CARD LANE STATUS: OK.
+| card audit pass 78 | 01 | Target 1 docs/CARD-ART-UPLOAD.md exists with order line and one row per girl. Fix: sheet structure verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 02 | Target 1 21 missing girls listed first with current none. Fix: missing-first order verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 03 | Target 1 existing rows show real CardArtIds ids and blank Roblox column starts empty. Fix: current ids and blank column verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 04 | Target 1 sheet says do not invent an id and explains digits-only Roblox fill in. Fix: instructions verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 05 | Target 2 ids apply script exists, dry-runs by default and has explicit apply flag. Fix: interface verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 06 | Target 2 dry run on filled sheet prints 21 WOULD SET and 22 SAME and writes nothing. Fix: dry-run proof verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 07 | Target 2 blank id for a missing girl is refused and nothing is written. Fix: blank refusal verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 08 | Target 2 duplicate new id or duplicate of existing id is refused. Fix: duplicate refusal verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 09 | Target 2 non-digit or zero id is refused. Fix: invalid id refusal verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 10 | Target 2 apply writes all 21 ids into both CardArtIds copies and re-runs coverage 43/43. Fix: apply proof verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 11 | Target 2 stale current id column in sheet is refused with nothing written. Fix: stale sheet refusal verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 12 | Target 2 failure writing one project rolls both CardArtIds copies back. Fix: rollback verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 13 | Target 3 coverage checker lists HAS ID and NO ID girls and states drawn fallback no error. Fix: coverage output verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 14 | Target 3 coverage checker works on scratch CardArtIds copy and fallback_state returns drawn no error. Fix: scratch coverage verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 15 | Target 3 scratch fallback proof with real CardArt.luau under Luau shows no-id sable hasPicture false artMode drawn no error. Fix: fallback capture verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 16 | Target 3 coverage checker fails duplicate ids or differing BETA/map copies. Fix: bad ids fail verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 17 | Target 4 lane status line prints both ART FILES and IDS counts e.g. ART FILES 0/43, IDS 22/43. Fix: both-numbers status verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 18 | Target 1/2 docs handoff and current hold upload sheet and check then apply then verify ids commands; contract names them. Fix: docs verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 19 | Pass 78 report covers all targets, no invented id, no real art file and outside-lane notes. Fix: report verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+| card audit pass 78 | 20 | Close-out ledger, queue, where, handoff, current, count mirror and Central-time FROM BUCK heading carry pass 78. Fix: close-out verified. TEST ONLY. | 47b6f32ef | TEST ONLY |
+
+## 2026-12-20 CST - Card audit pass 78 closed (TEST ONLY)
+
+- Card audit pass 78 landed at `47b6f32ef`: Target 1 `docs/CARD-ART-UPLOAD.md` fill-in sheet has 43 rows, 21 missing first, exact file names, current ids or none, blank Roblox id column, do not invent; Target 2 `scripts/test/card_art_ids_apply.py` dry-runs by default, applies filled ids into both CardArtIds.luau copies, refuses blank/invalid/duplicate/stale ids, re-runs coverage and rolls back on failure; Target 3 `scripts/test/card_art_ids_check.py` lists 22 HAS ID and 21 NO ID girls, states no-id girls draw the drawn card with no error, fallback proved on `/tmp/card-art-pass78-scratch` with real CardArt.luau under Luau 0.751; Target 4 lane status prints `ART FILES 0/43, IDS 22/43`. 20 fail-first TEST ONLY rounds (`failures=11, errors=8`), focused 20 OK, card suite passed (skipped=34), count mirror 11138, captures `captures/card-audit-pass78/`, doc `docs/CARD-AUDIT-PASS78.md`, proof ledger clean, QUEUE OK, 20 TEST ONLY ledger rows. No id invented, no real art file added.
+- TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD toast 16 against server 14 (server 14 is right) reported only; card art and Gemkin data untouched.

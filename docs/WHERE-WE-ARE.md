@@ -1,3 +1,7 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - Pass 78 closed: card audit pass 78 upload fill-in sheet, ids apply script, coverage check and status both numbers (TEST ONLY)
+
+- **Pass 78 (TEST ONLY).** `docs/CARD-ART-UPLOAD.md` has 43 rows with the 21 missing girls first and a blank Roblox id column; do not invent an id. `scripts/test/card_art_ids_apply.py` dry-runs by default, applies filled ids into both `CardArtIds.luau` copies, refuses blank/invalid/duplicate/stale ids, re-runs coverage and rolls back on failure. `scripts/test/card_art_ids_check.py` lists 22 HAS ID and 21 NO ID and states drawn fallback with no error; fallback proved on `/tmp/card-art-pass78-scratch`. `card_lane_status.py` prints `ART FILES 0/43, IDS 22/43`. 0 Studio Play frames, no Studio writes, no save, no publish; outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD toast 16 against server 14 (server 14 is right) reported only.
+
 ## Update 2026-12-20 CST (Sunday) (BUCK) - Pass 77 fresh origin merge 259470e5d in 140f90a35, merged count mirror 11118, status OK, TEST ONLY
 
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 77 closed: one-command art install, runtime proof and map copy (TEST ONLY)

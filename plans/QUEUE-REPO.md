@@ -1,3 +1,5 @@
+## Update 2026-12-20 CST (BUCK) - Pass 78 closed: card audit pass 78 `docs/CARD-ART-UPLOAD.md`, `scripts/test/card_art_ids_apply.py` and `scripts/test/card_art_ids_check.py`, lane status `ART FILES 0/43, IDS 22/43`, docs/CARD-AUDIT-PASS78.md (TEST ONLY)
+
 ## Update 2026-12-20 CST (BUCK) - Pass 77 fresh origin merge `259470e5d` keeping both sides in `140f90a35`, merged count mirror 11118, focused 20 OK, proof ledger clean, QUEUE OK
 
 ## Update 2026-12-20 CST (BUCK) - Pass 77 closed: card audit pass 77 `scripts/test/card_art_install.py` check then dry-run then `--apply` all-or-none into BETA and map folders, runtime proof on /tmp scratch clone, `ART FILES:` lane status line, docs/CARD-AUDIT-PASS77.md (TEST ONLY)
