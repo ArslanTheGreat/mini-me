@@ -1,0 +1,219 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_slow_walk_one_flip (scripts.test.test_card_pass67_round01.T.test_slow_walk_one_flip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round01.py", line 10, in test_slow_walk_one_flip
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_tiny_step_no_flip (scripts.test.test_card_pass67_round02.T.test_tiny_step_no_flip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round02.py", line 10, in test_tiny_step_no_flip
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_target1_source_margin (scripts.test.test_card_pass67_round03.T.test_target1_source_margin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round03.py", line 10, in test_target1_source_margin
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_tap_named_anwe_side (scripts.test.test_card_pass67_round04.T.test_tap_named_anwe_side)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round04.py", line 10, in test_tap_named_anwe_side
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_tap_named_coby_side (scripts.test.test_card_pass67_round05.T.test_tap_named_coby_side)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round05.py", line 10, in test_tap_named_coby_side
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_tap_named_stale_prompt (scripts.test.test_card_pass67_round06.T.test_tap_named_stale_prompt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round06.py", line 10, in test_tap_named_stale_prompt
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_taken_response_named_only (scripts.test.test_card_pass67_round07.T.test_taken_response_named_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round07.py", line 10, in test_taken_response_named_only
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_full_party_swap_unique (scripts.test.test_card_pass67_round08.T.test_full_party_swap_unique)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round08.py", line 10, in test_full_party_swap_unique
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_party_swap_source_consistency (scripts.test.test_card_pass67_round09.T.test_party_swap_source_consistency)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round09.py", line 10, in test_party_swap_source_consistency
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_target3_report_already_correct (scripts.test.test_card_pass67_round10.T.test_target3_report_already_correct)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round10.py", line 10, in test_target3_report_already_correct
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_disconnect_persist_before_clear (scripts.test.test_card_pass67_round11.T.test_disconnect_persist_before_clear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round11.py", line 10, in test_disconnect_persist_before_clear
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_disconnect_rejoin_no_double_pay (scripts.test.test_card_pass67_round12.T.test_disconnect_rejoin_no_double_pay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round12.py", line 10, in test_disconnect_rejoin_no_double_pay
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_rejoin_saved_state_guards (scripts.test.test_card_pass67_round13.T.test_rejoin_saved_state_guards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round13.py", line 10, in test_rejoin_saved_state_guards
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_take_save_order (scripts.test.test_card_pass67_round14.T.test_take_save_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round14.py", line 10, in test_take_save_order
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_report_sections_notes (scripts.test.test_card_pass67_round15.T.test_report_sections_notes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round15.py", line 10, in test_report_sections_notes
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_report_target1 (scripts.test.test_card_pass67_round16.T.test_report_target1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round16.py", line 10, in test_report_target1
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_report_target2 (scripts.test.test_card_pass67_round17.T.test_report_target2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round17.py", line 10, in test_report_target2
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_mirrors_style (scripts.test.test_card_pass67_round18.T.test_mirrors_style)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round18.py", line 10, in test_mirrors_style
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_source_chain (scripts.test.test_card_pass67_round19.T.test_source_chain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round19.py", line 10, in test_source_chain
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+======================================================================
+FAIL: test_report_counts (scripts.test.test_card_pass67_round20.T.test_report_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass67_round20.py", line 10, in test_report_counts
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass67_pin.py", line 26, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS67.md must exist with the pass 67 report
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.004s
+
+FAILED (failures=20)

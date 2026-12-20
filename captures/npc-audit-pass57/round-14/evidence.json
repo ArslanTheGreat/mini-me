@@ -1,0 +1,9 @@
+{
+  "round": 14,
+  "title": "GuidanceHud listens to Q_NpcHint changes and enqueues",
+  "fault": "Q_NpcHint change must reach the hint queue.",
+  "fix": "AttributeChangedSignal appends distinct nonempty hint text and starts the next show.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

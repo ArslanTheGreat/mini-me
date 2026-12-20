@@ -125,6 +125,8 @@ local FEEL_PASS_99 = 99
 local FEEL_PASS_100 = 100
 -- Pickaxe feel pass 101: death stops every pooled sound and bumps the sound epoch so no old sound, arc or delayed callback fires after respawn, and the next swing binds and uses the held tier.
 local FEEL_PASS_101 = 101
+-- Pickaxe feel pass 102: mouse drag never arcs or plays hit juice, only the equipped pickaxe stays bound through fast swaps, and a tool swap on impact drops the old look with no live swing.
+local FEEL_PASS_102 = 102
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -885,6 +887,10 @@ local state = {
 	touchStart = nil,
 	touchDragging = false,
 	touchWall = nil,
+	-- Pickaxe feel pass 102: mouse drag memory so holding and dragging the mouse button never starts an arc or hit look.
+	mouseHeld = false,
+	mouseDragDistance = 0,
+	mouseDragging = false,
 	impactToken = 0,
 	impactBreaking = false,
 	impactOreHit = false,
@@ -911,6 +917,42 @@ local function clearTouchMemory()
 	state.touchStart = nil
 	state.touchDragging = false
 	state.touchWall = nil
+end
+
+-- Pickaxe feel pass 102: one place to clear every mouse drag field so a lost release, focus loss, reset or unequip cannot stick.
+local function clearMouseMemory()
+	state.mouseHeld = false
+	state.mouseDragDistance = 0
+	state.mouseDragging = false
+end
+
+-- Pickaxe feel pass 102: poll the primary mouse button on Heartbeat; a press with more than the tap slop of movement is a drag and never arms an arc.
+local function updateMouseDrag()
+	local down = false
+	pcall(function()
+		down = UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) == true
+	end)
+	if down then
+		if state.mouseHeld ~= true then
+			state.mouseHeld = true
+			state.mouseDragDistance = 0
+			state.mouseDragging = false
+		end
+		local delta = Vector2.zero
+		local ok = pcall(function()
+			delta = UserInputService:GetMouseDelta()
+		end)
+		if ok and typeof(delta) == "Vector2" and delta.X == delta.X and delta.Y == delta.Y and math.abs(delta.X) ~= math.huge and math.abs(delta.Y) ~= math.huge then
+			state.mouseDragDistance = (tonumber(state.mouseDragDistance) or 0) + delta.Magnitude
+		end
+		if (tonumber(state.mouseDragDistance) or 0) > TOUCH_DRAG_SLOP and state.mouseDragging ~= true then
+			state.mouseDragging = true
+			state.lastSwingFrame = nil
+			state.lastSwingWall = nil
+		end
+	else
+		state.mouseHeld = false
+	end
 end
 
 -- Pickaxe feel pass 94: Ride.luau sets HG_Ride to a ride id for skates, bike and reli_bike; nil or empty means not riding.
@@ -1478,6 +1520,8 @@ local function clearLook()
 	state.touchStart = nil
 	state.touchDragging = false
 	state.touchWall = nil
+	-- Pickaxe feel pass 102: a look reset also clears mouse drag memory.
+	clearMouseMemory()
 	-- Pickaxe feel pass 89: look reset closes every seam reset listener and empties every seam cache.
 	for seam, conns in pairs(seamStageConns) do
 		if type(conns) == "table" then
@@ -3945,6 +3989,10 @@ local function swingSlash()
 	if state.touchDragging == true then
 		return
 	end
+	-- Pickaxe feel pass 102: a mouse drag over the world never starts a swing arc.
+	if state.mouseDragging == true then
+		return
+	end
 	if state.swingSlashDone then
 		return
 	end
@@ -4981,6 +5029,10 @@ local function onImpact(at, _tier, hitColour, breaking, deposit, lostHP)
 		clearLook()
 		return
 	end
+	-- Pickaxe feel pass 102: a mouse drag never plays hit juice or an arc.
+	if state.mouseDragging == true then
+		return
+	end
 	-- Pass 6 round 16: a late Impact after the pickaxe is put away must not play hit juice.
 	-- Pass 48 round 17: a truthy non-Instance state.tool must not be read for Parent.
 	if state.tool ~= nil and typeof(state.tool) ~= "Instance" then
@@ -4991,6 +5043,10 @@ local function onImpact(at, _tier, hitColour, breaking, deposit, lostHP)
 	end
 	if state.tool.Parent ~= character then
 		state.tool = nil
+		-- Pickaxe feel pass 102: a tool removed on the impact frame bumps the tier epoch and clears the arc clock so no old swing stays running.
+		state.tierEpoch = (state.tierEpoch or 0) + 1
+		state.impactTier = nil
+		state.lastArcWall = nil
 		-- Pickaxe feel pass 78: a tool that left the character clears the hit look at once, not only when ChildRemoved runs.
 		clearLook()
 		return
@@ -4998,6 +5054,15 @@ local function onImpact(at, _tier, hitColour, breaking, deposit, lostHP)
 	-- Pickaxe feel pass 81: record the swing frame the hit landed on so the hit look reads the same frame as the swing-start arc.
 	-- Pickaxe feel pass 98: a hit on the swap frame syncs first, so the beat, arc and break sound read the tier actually equipped.
 	local equippedKey = syncTierNow()
+	-- Pickaxe feel pass 102: the server may swap the tool during sync; recheck the parent before any hit look so the old swing ends clean.
+	if state.tool == nil or typeof(state.tool) ~= "Instance" or state.tool.Parent ~= character then
+		state.tool = nil
+		state.tierEpoch = (state.tierEpoch or 0) + 1
+		state.impactTier = nil
+		state.lastArcWall = nil
+		clearLook()
+		return
+	end
 	local hitFrame = swingFrameNow(character)
 	local now = os.clock()
 	-- Pickaxe feel pass 87: one click makes one look. A late break event after a shown break hit, or a trailing normal event after a break event that arrived first, is the same click and is dropped.
@@ -5228,6 +5293,10 @@ local function bindTool(tool)
 	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return
 	end
+	-- Pickaxe feel pass 102: only a pickaxe that is actually parented to the player's current character may bind; no ghost in hand.
+	if tool.Parent ~= player.Character then
+		return
+	end
 	-- Pickaxe feel pass 79: binding a different pickaxe tool clears the old swing look before the tool swaps.
 	local tierNow = tierKeyOf(tool)
 	local toolChanged = state.tool ~= nil and state.tool ~= tool
@@ -5278,6 +5347,8 @@ local function releaseTool()
 	state.touchStart = nil
 	state.touchDragging = false
 	state.touchWall = nil
+	-- Pickaxe feel pass 102: putting the tool away clears mouse drag memory too.
+	clearMouseMemory()
 	-- Pickaxe feel pass 85: an idle lane restores the Boofy panel hooks to their originals so no wrapper stays installed.
 	unwrapPanelOpen()
 	-- Pickaxe feel pass 78: putting the tool away also clears the break flag and break-hit flag so no stale break cue survives.
@@ -5411,6 +5482,10 @@ local function watchCharacter(character)
 	state.touchStart = nil
 	state.touchDragging = false
 	state.touchWall = nil
+	-- Pickaxe feel pass 102: a new life starts with no old mouse drag memory and a fresh press resets the drag distance.
+	state.mouseHeld = false
+	state.mouseDragDistance = 0
+	state.mouseDragging = false
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if humanoid then
 		keep(humanoid.Died:Connect(function()
@@ -5547,6 +5622,12 @@ local function watchCharacter(character)
 			state.lastSwingWall = nil
 			return
 		end
+		-- Pickaxe feel pass 102: a mouse drag also clears the frame memory and never starts an arc.
+		if state.mouseDragging == true then
+			state.lastSwingFrame = nil
+			state.lastSwingWall = nil
+			return
+		end
 		-- Pickaxe feel pass 81: frames while the combo is idle are not swing frames and clear the frame memory instead of arming a late arc.
 		if character:GetAttribute("HG_ComboPhase") ~= "active" then
 			state.lastSwingFrame = nil
@@ -5641,7 +5722,13 @@ local function watchCharacter(character)
 	keep(UserInputService.WindowFocusReleased:Connect(function()
 		-- Pickaxe feel pass 83: losing window focus clears touch drag memory so no stuck drag blocks the next swing.
 		clearTouchMemory()
+		-- Pickaxe feel pass 102: focus loss also clears mouse drag memory.
+		clearMouseMemory()
 		state.lastSwingFrame = nil
+	end))
+	-- Pickaxe feel pass 102: poll the mouse button each frame so a held drag is tracked without adding a second input path.
+	keep(RunService.Heartbeat:Connect(function()
+		updateMouseDrag()
 	end))
 	for _, child in ipairs(character:GetChildren()) do
 		-- Pickaxe feel pass 79: only a pickaxe binds on join and a swapped tier clears the old look first.
@@ -5813,6 +5900,7 @@ print("[Juice] feel pass 98 ready: higher and lower tier swaps while held, a swi
 print("[Juice] feel pass 99 ready: put away mid-swing silences juice, missing or unknown tier falls back to wood without error, and a join or rejoin load clears leftover arc, lean and delayed sound")
 print("[Juice] feel pass 100 ready: third-beat tier swap clears old arc and sound at once, and every head point syncs to the held tier with no lag")
 print("[Juice] feel pass 101 ready: death stops every pooled sound and bumps the sound epoch so no old sound, arc or delayed callback fires after respawn, and the next swing uses the held tier")
+print("[Juice] feel pass 102 ready: a held mouse drag never arcs or plays hit juice, only the equipped pickaxe stays bound through fast swaps with no ghost, and a server tool swap on the impact frame drops the old look with no live swing")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))

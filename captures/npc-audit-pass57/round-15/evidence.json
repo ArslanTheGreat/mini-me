@@ -1,0 +1,9 @@
+{
+  "round": 15,
+  "title": "GuidanceHud queues next after hint timer with no overlap",
+  "fault": "Hint 2 must show after hint 1 finishes.",
+  "fix": "Timer token hides banner, clears busy and calls showNextHint.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

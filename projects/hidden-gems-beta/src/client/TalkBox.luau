@@ -1116,6 +1116,151 @@ end
 
 blockedByPanel = panelOpen
 
+-- Pass 57 targets 1 and 2: gate NPC talk prompts while a card/panel page owns the screen and
+-- while another prompt wants the same key. A prompt that wants to appear waits, then shows
+-- after the page closes. A destroyed or out-of-range prompt is dropped cleanly, never stuck.
+local heldTalkPrompts = {}
+local otherKeyPrompts = {}
+local talkPromptGateBlocked = false
+
+local function isTalkPrompt(prompt): boolean
+	local ok, matched = pcall(function()
+		if not prompt or typeof(prompt) ~= "Instance" then
+			return false
+		end
+		if not prompt:IsA("ProximityPrompt") then
+			return false
+		end
+		local name = prompt.Name
+		return name == "HG_TalkPrompt" or name == "TalkPrompt"
+	end)
+	return ok and matched == true
+end
+
+local function sharesTalkKey(prompt): boolean
+	local ok, shares = pcall(function()
+		if not prompt or typeof(prompt) ~= "Instance" then
+			return false
+		end
+		if not prompt:IsA("ProximityPrompt") then
+			return false
+		end
+		if isTalkPrompt(prompt) then
+			return false
+		end
+		return prompt.KeyboardKeyCode == Enum.KeyCode.E
+	end)
+	return ok and shares == true
+end
+
+local function holdTalkPrompt(prompt)
+	local ok, held = pcall(function()
+		if not isTalkPrompt(prompt) then
+			return false
+		end
+		if prompt.Enabled == true then
+			prompt.Enabled = false
+			return true
+		end
+		return false
+	end)
+	if ok and held then
+		heldTalkPrompts[prompt] = true
+	end
+end
+
+local function refreshTalkPrompts()
+	local blocked = false
+	local okPanel, open = pcall(function()
+		return panelOpen()
+	end)
+	if okPanel and open then
+		blocked = true
+	end
+	if not blocked then
+		for prompt in pairs(otherKeyPrompts) do
+			local okAlive, alive = pcall(function()
+				return prompt ~= nil and prompt.Parent ~= nil and prompt:IsA("ProximityPrompt") and prompt:IsDescendantOf(workspace) and prompt.Enabled ~= false
+			end)
+			if okAlive and alive then
+				blocked = true
+			else
+				otherKeyPrompts[prompt] = nil
+			end
+		end
+	end
+	if blocked then
+		if not talkPromptGateBlocked then
+			local okItems, items = pcall(function()
+				return workspace:GetDescendants()
+			end)
+			if okItems and type(items) == "table" then
+				for _, item in ipairs(items) do
+					local okIs, isPrompt = pcall(function()
+						return item:IsA("ProximityPrompt")
+					end)
+					if okIs and isPrompt and isTalkPrompt(item) then
+						holdTalkPrompt(item)
+					end
+				end
+			end
+		end
+		talkPromptGateBlocked = true
+		return
+	end
+	talkPromptGateBlocked = false
+	if next(heldTalkPrompts) ~= nil then
+		local restore = {}
+		for prompt in pairs(heldTalkPrompts) do
+			table.insert(restore, prompt)
+		end
+		heldTalkPrompts = {}
+		for _, prompt in ipairs(restore) do
+			local okAlive, alive = pcall(function()
+				return prompt ~= nil and prompt.Parent ~= nil and prompt:IsA("ProximityPrompt") and prompt:IsDescendantOf(workspace)
+			end)
+			if okAlive and alive then
+				local okEn, enabled = pcall(function()
+					return prompt.Enabled
+				end)
+				if okEn and enabled == false then
+					pcall(function()
+						prompt.Enabled = true
+					end)
+				end
+			end
+		end
+	end
+end
+
+local okPromptService, promptService = pcall(function()
+	return game:GetService("ProximityPromptService")
+end)
+if okPromptService and promptService then
+	pcall(function()
+		promptService.PromptShown:Connect(function(prompt)
+			if isTalkPrompt(prompt) then
+				if talkPromptGateBlocked then
+					holdTalkPrompt(prompt)
+				else
+					refreshTalkPrompts()
+				end
+			elseif sharesTalkKey(prompt) then
+				otherKeyPrompts[prompt] = true
+				refreshTalkPrompts()
+			end
+		end)
+	end)
+	pcall(function()
+		promptService.PromptHidden:Connect(function(prompt)
+			if otherKeyPrompts[prompt] then
+				otherKeyPrompts[prompt] = nil
+				refreshTalkPrompts()
+			end
+		end)
+	end)
+end
+
 local function bindRemote(event)
 	if not event or event == boundRemote then
 		return
@@ -1164,6 +1309,10 @@ local function bindRemote(event)
 end
 
 local function watch()
+	-- Pass 57 targets 1 and 2: run the prompt gate even while the talk box is closed.
+	pcall(function()
+		refreshTalkPrompts()
+	end)
 	-- Pass 22 round 07: guard the live remote lookup inside pcall.
 	local okFind, live = pcall(function()
 		local live = ReplicatedStorage:FindFirstChild("HG_Talk")

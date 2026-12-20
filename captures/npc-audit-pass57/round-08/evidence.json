@@ -1,0 +1,9 @@
+{
+  "round": 8,
+  "title": "TalkBox scan holds all talk prompt names and avoids duplicates",
+  "fault": "Prompt names HG_TalkPrompt and cast TalkPrompt both need gating.",
+  "fix": "holdTalkPrompt disables only Enabled prompts once and records them in heldTalkPrompts.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
