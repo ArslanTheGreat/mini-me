@@ -323,8 +323,30 @@ local function clearHints()
 	end)
 end
 
+-- Pass 65 target 3: the card page is the card binder or a card reveal overlay.
+local function cardPageOpen(): boolean
+	local edge = playerGui:GetAttribute("EdgeMenu")
+	if type(edge) == "string" and edge ~= "" then
+		return true
+	end
+	local ok, reveal = pcall(function()
+		return playerGui:GetAttribute("HG_RevealCardOpen") == true
+	end)
+	return ok and reveal == true
+end
+local function hintsBlockedNow(): boolean
+	if not gui.Enabled then
+		return true
+	end
+	return guideHidden or cardPageOpen()
+end
+
 local function showNextHint()
 	if hintBusy or #hintQueue == 0 then
+		return
+	end
+	-- Pass 65 target 3: while the card page is open hints wait in the queue; no banner is drawn under it.
+	if hintsBlockedNow() then
 		return
 	end
 	hintBusy = true
@@ -616,6 +638,10 @@ RunService.RenderStepped:Connect(function(dt)
 	end
 	local edge = playerGui:GetAttribute("EdgeMenu")
 	local hideGuide = type(edge) == "string" and edge ~= ""
+	-- Pass 65 target 3: the card page overlay also hides the guide and holds hint banners.
+	if cardPageOpen() then
+		hideGuide = true
+	end
 	-- Pass 64 target 1: when the guide is hidden, the banner is down and its rect is cleared.
 	guideHidden = hideGuide
 	local bannerVisible = hintBusy and not hideGuide and gui.Enabled
@@ -716,6 +742,10 @@ RunService.RenderStepped:Connect(function(dt)
 				p.Transparency = home.transparency
 			end
 		end
+	end
+	-- Pass 65 target 3: when the card page closes, queued hints show one at a time.
+	if not hideGuide then
+		showNextHint()
 	end
 end)
 

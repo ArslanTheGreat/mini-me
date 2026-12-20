@@ -1,9 +1,9 @@
 {
-  "note": "Recorded sha256 hashes for Boofy's 13 read-only files and their map copies. Pass 63 reverted our pass 62 HudLayout.hintBanner and moved the banner rect onto GuidanceHud; pass 64 updated the GuidanceHud hash for the explicit banner active/clear attributes and left HudLayout read-only. Any other edit changes a hash and fails the guard test.",
+  "note": "Recorded sha256 hashes for Boofy's 13 read-only files and their map copies. Pass 63 reverted our pass 62 HudLayout.hintBanner and moved the banner rect onto GuidanceHud; pass 64 updated the GuidanceHud hash for the explicit banner active/clear attributes and left HudLayout read-only; pass 65 updated only the GuidanceHud hash for the card page hint queue and left HudLayout and the other 11 read-only files untouched. Any other edit changes a hash and fails the guard test.",
   "algorithm": "sha256",
   "files": {
     "projects/hidden-gems-beta/src/client/BagClient.luau": "396c6d5dba918ab2ad2a9804190832dee108a0ab34a616a5ce81d2211f2f6adc",
-    "projects/hidden-gems-beta/src/client/GuidanceHud.luau": "5d2562936d6bc0426c46d0e324ab18d9ffb901fcb53fd4810ffc17a3ceaac45a",
+    "projects/hidden-gems-beta/src/client/GuidanceHud.luau": "ca1fdb4e67b23ffed3b489eb670513fbf28f553c021040cdaf664f8ecb80e72e",
     "projects/hidden-gems-beta/src/client/HudButtons.luau": "6403ef7fd5d7d1fdef41839933df31aa8bf600da37a9ff78e1d38e1e57e65484",
     "projects/hidden-gems-beta/src/client/HudClient.luau": "35749dd9ad5d407457664fe44a20b6350942f7b849015e57e1bbe1c185c521f3",
     "projects/hidden-gems-beta/src/client/HudNotices.luau": "4f60bbd8dea922a9411c5689a1656ace2ebe1b6ad26e23dd05c581cd63ac3372",
@@ -15,7 +15,7 @@
     "projects/hidden-gems-beta/src/shared/HudLayout.luau": "ffa0c3ee62ca22f34ba1b8826e7eee3f38bb842017435e178fb2efcf61fa2631",
     "projects/hidden-gems-beta/src/starter/FieldBag.luau": "3feb970effdc12ea687ee9214ce8c411151eef8ca38707b818bf9ee22ac10467",
     "projects/hidden-gems/Client/BagClient.luau": "396c6d5dba918ab2ad2a9804190832dee108a0ab34a616a5ce81d2211f2f6adc",
-    "projects/hidden-gems/Client/GuidanceHud.luau": "5d2562936d6bc0426c46d0e324ab18d9ffb901fcb53fd4810ffc17a3ceaac45a",
+    "projects/hidden-gems/Client/GuidanceHud.luau": "ca1fdb4e67b23ffed3b489eb670513fbf28f553c021040cdaf664f8ecb80e72e",
     "projects/hidden-gems/Client/HudButtons.luau": "95a66f3c36b807fa85d59b467e2876f799d19f1b611d8652a81f37163e87aca3",
     "projects/hidden-gems/Client/HudClient.luau": "939442329342e7973b7d267a64ae63b9c725fabe47ec340d3ac70ad4aec0c06b",
     "projects/hidden-gems/Client/HudNotices.luau": "bb88168b0e7ef4345cbccb2673510a6977aaa1e31ff2401dd93caf27174cce1a",
