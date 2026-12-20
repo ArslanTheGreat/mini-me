@@ -105,3 +105,8 @@ Fix commit `973a58492`. TEST ONLY, 0 Studio Play frames, no Studio writes, no sa
 3. Two fingers during a swing then one lifts: no second swing, no dropped swing; drag lock clears only when all fingers lift.
 4. Stowed all eight tiers use measured grip X; in hand the Y-long owned meshes show the protected Pickaxe/Tools geometry fault for owner decision.
 5. Ready prints: `[Carry] feel pass 103 ready:` and `[Juice] feel pass 103 ready:`; no red errors. R6 only, C0 only, no Right Shoulder.Transform, no R15.
+
+
+## Fresh origin merge before push
+
+- Origin/main moved to `c30cc3a53` (map audit pass 60, NPC audit pass 57, card audit passes 66-68) and merged keeping both sides at `4194a2924`. Merged test count `10435` (`10415` origin + 20 pass 103 tests). Merged tree: pass 103 `Ran 20 tests in 0.090s OK`; focused pickaxe `Ran 2381 tests in 3.374s FAILED (failures=195, errors=56, skipped=227)` same baseline and same 251 failure names; pass 95/96/97/98 `Ran 80 tests in 0.236s FAILED (failures=20)` same outside-lane failures; parser `Ran 3 tests in 0.002s OK (skipped=3)`; ledger clean (`TEST ONLY: 6862 rows`); `QUEUE OK`; count mirror `10435`. All doc, queue, board, handoff, progress and capture conflicts kept both sides.

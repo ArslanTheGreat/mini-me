@@ -34,3 +34,8 @@ Focus: target 1 shared 18 px mouse/touch slop, target 2 focus loss mid-drag and 
 - Pass 95/96/97/98 set: `Ran 80 tests in 0.235s FAILED (failures=20)`; all 20 are outside-lane PhysicalMining parity failures.
 - Parser test: `Ran 3 tests in 0.001s OK (skipped=3)` (no Luau parser binary).
 - Full count mirror: 10334 tests (10314 + 20).
+
+
+## Fresh origin merge before push
+
+- Origin/main `c30cc3a53` merged keeping both sides at `4194a2924`; final count mirror `10435` (10415 origin + 20 pass 103). Merged pass 103 20 OK; focused pickaxe 2381 tests 195 failures 56 errors skipped 227 same baseline; pass 95-98 80 tests 20 outside-lane failures; parser skipped 3; ledger clean (`TEST ONLY: 6862 rows`); `QUEUE OK`. Logs under `logs/merged-*.log`.
