@@ -1,0 +1,9 @@
+{
+  "round": 19,
+  "title": "People budget exhaustion returns cache or safe block",
+  "fault": "No raycast is allowed when the shared budget is spent.",
+  "fix": "When takeFacingRayBudget fails, facingBlocked returns cached boolean or true before the raycast line.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

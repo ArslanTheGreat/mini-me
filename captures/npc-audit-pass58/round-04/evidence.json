@@ -1,0 +1,9 @@
+{
+  "round": 4,
+  "title": "Guidance keeps the 3 second gap and invalidates old timer",
+  "fault": "A cleared hint must not let the old delayed task flush a ghost next hint.",
+  "fix": "HINT_GAP_SECONDS stays 3; clearHint bumps hintToken and the delayed task checks the token.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

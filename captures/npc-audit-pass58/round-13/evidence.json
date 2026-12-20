@@ -1,0 +1,9 @@
+{
+  "round": 13,
+  "title": "TalkBox shared E cooldown blocks the talk gate briefly",
+  "fault": "Without a short cooldown the talk prompt could return on the same press.",
+  "fix": "Added OTHER_KEY_COOLDOWN_SECONDS 0.15, otherKeyCooling and a blocked check in refreshTalkPrompts.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,9 @@
+{
+  "round": 7,
+  "title": "GuidanceHud old timer cannot show a ghost after clear",
+  "fault": "A banner timer running across clear must not re-show or advance queued hints.",
+  "fix": "clearHints bumps hintSerial; the show timer exits when hintSerial differs from its serial.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

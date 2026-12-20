@@ -956,6 +956,11 @@ local function queueHint(player: Player, text: string)
 	if not hintBusy[player] and #queue == 0 and player:GetAttribute("Q_NpcHint") == text then
 		return
 	end
+	if hintBusy[player] then
+		-- Pass 58 target 1: a third hint arriving inside the gap queues behind the rest, never drops.
+		table.insert(queue, text)
+		return
+	end
 	table.insert(queue, text)
 	if not hintBusy[player] then
 		flushHint(player)
@@ -966,6 +971,12 @@ local function dropHintQueue(player: Player)
 	hintQueues[player] = nil
 	hintBusy[player] = nil
 	hintToken[player] = (hintToken[player] or 0) + 1
+end
+
+-- Pass 58 target 1: a clear during the 3 second gap cancels the rest, including a pending task.
+local function clearHint(player: Player)
+	setIf(player, "Q_NpcHint", "")
+	dropHintQueue(player)
 end
 
 local function publish(player: Player)
@@ -991,27 +1002,28 @@ local function publish(player: Player)
 		local npcSpec = NPC_HINTS[step.key]
 		local npcInfo = npcInfoFor(player, npcSpec)
 		local heard = s.accepted and type(s.talked) == "table" and s.talked[step.key] == true
-		local npcDone = (type(s.npcDoneKey) == "string" and s.npcDoneKey == step.key) or heard
-		if npcSpec and npcInfo and not npcDone then
-			setIf(player, "Q_NpcId", npcSpec.id)
-			setIf(player, "Q_NpcName", npcInfo.name)
-			setIf(player, "Q_NpcWhere", npcSpec.where)
-			setIf(player, "Q_NpcTarget", npcInfo.target)
-			setIf(player, "Q_NpcDir", npcInfo.dir)
-			queueHint(player, npcHintFor(npcSpec, npcInfo))
-			setIf(player, "Q_NpcActive", true)
-			setIf(player, "Q_NpcDone", false)
-		else
-			setIf(player, "Q_NpcId", "")
-			setIf(player, "Q_NpcName", "")
-			setIf(player, "Q_NpcWhere", "")
-			setIf(player, "Q_NpcTarget", nil)
-			setIf(player, "Q_NpcDir", "")
-			setIf(player, "Q_NpcHint", "")
-			dropHintQueue(player)
-			setIf(player, "Q_NpcActive", false)
-			setIf(player, "Q_NpcDone", npcDone and npcSpec ~= nil and npcInfo ~= nil)
-		end
+					local npcDone = (type(s.npcDoneKey) == "string" and s.npcDoneKey == step.key) or heard
+			if npcSpec and npcInfo and not npcDone then
+				setIf(player, "Q_NpcId", npcSpec.id)
+				setIf(player, "Q_NpcName", npcInfo.name)
+				setIf(player, "Q_NpcWhere", npcSpec.where)
+				setIf(player, "Q_NpcTarget", npcInfo.target)
+				setIf(player, "Q_NpcDir", npcInfo.dir)
+				queueHint(player, npcHintFor(npcSpec, npcInfo))
+				setIf(player, "Q_NpcActive", true)
+				setIf(player, "Q_NpcDone", false)
+			else
+				setIf(player, "Q_NpcId", "")
+				setIf(player, "Q_NpcName", "")
+				setIf(player, "Q_NpcWhere", "")
+				setIf(player, "Q_NpcTarget", nil)
+				setIf(player, "Q_NpcDir", "")
+				setIf(player, "Q_NpcHint", "")
+				clearHint(player)
+				setIf(player, "Q_NpcActive", false)
+				setIf(player, "Q_NpcDone", npcDone and npcSpec ~= nil and npcInfo ~= nil)
+			end
+
 	else
 		setIf(player, "Q_Title", "FIELD WORK IS OPEN")
 		setIf(player, "Q_Line", "Three tasks, each with its own timer.")
@@ -1028,6 +1040,7 @@ local function publish(player: Player)
 		setIf(player, "Q_NpcTarget", nil)
 		setIf(player, "Q_NpcDir", "")
 		setIf(player, "Q_NpcHint", "")
+		clearHint(player)
 		setIf(player, "Q_NpcActive", false)
 		setIf(player, "Q_NpcDone", false)
 	end

@@ -1,0 +1,9 @@
+{
+  "round": 10,
+  "title": "TalkBox promptInRange drops clean on missing root or parent",
+  "fault": "A missing character root or prompt parent must not error or restore.",
+  "fix": "promptInRange returns false in pcall for bad prompt, missing root, missing position and errors.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

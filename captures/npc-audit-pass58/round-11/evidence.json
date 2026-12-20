@@ -1,0 +1,9 @@
+{
+  "round": 11,
+  "title": "TalkBox held prompt shows at most once after close",
+  "fault": "A restored prompt must show once and not be re-enabled in a loop.",
+  "fix": "heldTalkPrompts is cleared before the single restore loop; only one Enabled=true assignment exists inside it.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

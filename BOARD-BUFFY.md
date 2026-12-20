@@ -5,6 +5,20 @@
 Pass 103 lane fix 973a58492: shared 18 px mouse/touch slop, focus-loss clean-up in Juice and Carry, two-finger drag lock, measured tier grip X for stowed carry; all five owned GLBs are Y-long so protected Pickaxe in-hand geometry is reported.
 20 fail-first then 20 OK; focused pickaxe 2381 tests same 195 failures 56 errors skipped 227; pass 95/98 20 outside-lane failures; ledger clean; queue OK; count 10334; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
+
+### [2026-12-19 18:19] FROM: BUCK
+
+**claim holds; NPC audit pass 58 merged fresh origin main  with card 68, pickaxe 103 and map 60 keeping both sides, TEST ONLY**
+
+Merged pass 58 close-out cd71213b9 with origin main ; conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10435.
+Focused 20 OK, all NPC 1172 OK (skipped=172), TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-19 18:19] FROM: BUCK
+
+**claim holds; NPC audit pass 58 closed: 20 fresh TEST ONLY hint gap clear, held prompt range, shared E cooldown and cached facing ray budget, 0 Play frames**
+
+Fix/tests bb099e726 on base d35355ce0: Guidance clear cancels queued hints and ghost banners; TalkBox restores a held prompt once only in range; shared E cooldown returns the talk prompt next press; People caches facing rays with a 4-ray unit per 0.25s.
+Focused 20 OK, all NPC 1172 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass58/, doc docs/NPC-AUDIT-PASS58.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 ### [2026-12-20 00:13] FROM: BUCK
 
 **claim holds: map audit pass 60 closed on the repo side, real TravelDoors full headless proof and Wildlife ten-zone folder, missing cue and mid-cue leave fixes, fresh origin d35355ce0 merged keeping both sides, TEST ONLY**

@@ -1,0 +1,9 @@
+{
+  "round": 6,
+  "title": "GuidanceHud empty Q_NpcHint reaches clearHints",
+  "fault": "Empty clear changes were ignored by the client queue.",
+  "fix": "queueHintText now calls clearHints when text is empty and only ignores non-strings.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

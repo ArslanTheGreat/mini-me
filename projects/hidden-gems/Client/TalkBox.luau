@@ -1122,6 +1122,52 @@ blockedByPanel = panelOpen
 local heldTalkPrompts = {}
 local otherKeyPrompts = {}
 local talkPromptGateBlocked = false
+-- Pass 58 target 3: hold talk prompts briefly after another E prompt fires, so a held prompt
+-- returns on the next press and never catches the same press.
+local OTHER_KEY_COOLDOWN_SECONDS = 0.15
+local otherKeyTriggeredAt = 0
+-- Pass 58 target 2: a held prompt only comes back when the player is still in range.
+local PROMPT_RANGE_MARGIN = 0.75
+
+local function otherKeyCooling(): boolean
+	local ok, cooling = pcall(function()
+		return otherKeyTriggeredAt > 0 and (os.clock() - otherKeyTriggeredAt) < OTHER_KEY_COOLDOWN_SECONDS
+	end)
+	return ok and cooling == true
+end
+
+local function promptInRange(prompt): boolean
+	local ok, inRange = pcall(function()
+		if not prompt or typeof(prompt) ~= "Instance" or prompt.Parent == nil then
+			return false
+		end
+		if not prompt:IsA("ProximityPrompt") then
+			return false
+		end
+		local maxDist = prompt.MaxActivationDistance
+		if type(maxDist) ~= "number" or maxDist ~= maxDist or maxDist <= 0 then
+			maxDist = 10
+		end
+		local ch = player.Character
+		local root = ch and ch:FindFirstChild("HumanoidRootPart")
+		if not (root and root:IsA("BasePart")) then
+			return false
+		end
+		local parent = prompt.Parent
+		local pos = nil
+		if parent and parent:IsA("BasePart") then
+			pos = parent.Position
+		elseif parent and parent:IsA("Attachment") then
+			pos = parent.WorldPosition
+		end
+		if not pos then
+			return false
+		end
+		local d = (pos - root.Position).Magnitude
+		return d == d and d <= maxDist + PROMPT_RANGE_MARGIN
+	end)
+	return ok and inRange == true
+end
 
 local function isTalkPrompt(prompt): boolean
 	local ok, matched = pcall(function()
@@ -1189,6 +1235,9 @@ local function refreshTalkPrompts()
 			end
 		end
 	end
+	if not blocked and otherKeyCooling() then
+		blocked = true
+	end
 	if blocked then
 		if not talkPromptGateBlocked then
 			local okItems, items = pcall(function()
@@ -1219,7 +1268,7 @@ local function refreshTalkPrompts()
 			local okAlive, alive = pcall(function()
 				return prompt ~= nil and prompt.Parent ~= nil and prompt:IsA("ProximityPrompt") and prompt:IsDescendantOf(workspace)
 			end)
-			if okAlive and alive then
+			if okAlive and alive and promptInRange(prompt) then
 				local okEn, enabled = pcall(function()
 					return prompt.Enabled
 				end)
@@ -1240,7 +1289,7 @@ if okPromptService and promptService then
 	pcall(function()
 		promptService.PromptShown:Connect(function(prompt)
 			if isTalkPrompt(prompt) then
-				if talkPromptGateBlocked then
+				if talkPromptGateBlocked or otherKeyCooling() then
 					holdTalkPrompt(prompt)
 				else
 					refreshTalkPrompts()
@@ -1255,6 +1304,15 @@ if okPromptService and promptService then
 		promptService.PromptHidden:Connect(function(prompt)
 			if otherKeyPrompts[prompt] then
 				otherKeyPrompts[prompt] = nil
+				refreshTalkPrompts()
+			end
+		end)
+	end)
+	pcall(function()
+		promptService.PromptTriggered:Connect(function(prompt)
+			if sharesTalkKey(prompt) then
+				-- Pass 58 target 3: one press fires one E prompt; the talk prompt comes back after.
+				otherKeyTriggeredAt = os.clock()
 				refreshTalkPrompts()
 			end
 		end)
