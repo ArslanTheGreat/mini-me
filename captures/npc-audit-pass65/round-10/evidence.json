@@ -1,0 +1,11 @@
+{
+  "round": 10,
+  "title": "Target 2 both readable and nothing clips",
+  "area": "Target 2 (already correct; same check)",
+  "fault": "Talk box and wait line had to stay readable and inside the screen.",
+  "fix": "Model proves both inside viewport and pairwise clear during countdown and unchanged after end; no travel-triggered place.",
+  "fix_commit": "502443bec",
+  "base_merge": "dc9a9d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,11 @@
+{
+  "round": 9,
+  "title": "Talk open during wait line stays put when countdown ends",
+  "area": "Target 2 (already correct; same check)",
+  "fault": "Countdown end must not move or clip the talk box.",
+  "fix": "Model fits same talk rect during wait line and after countdown removed at 320 and 360; no BETA_TravelNote listener in TalkBox.",
+  "fix_commit": "502443bec",
+  "base_merge": "dc9a9d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

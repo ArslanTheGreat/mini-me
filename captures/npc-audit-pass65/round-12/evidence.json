@@ -1,0 +1,11 @@
+{
+  "round": 12,
+  "title": "showNextHint waits while card page open",
+  "area": "Target 3",
+  "fault": "Hints started and consumed while the card page was open.",
+  "fix": "showNextHint returns before setting Visible or starting the timer when hintsBlockedNow is true.",
+  "fix_commit": "502443bec",
+  "base_merge": "dc9a9d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,11 @@
+{
+  "round": 20,
+  "title": "Pass 65 full contract and hash guard",
+  "area": "All",
+  "fault": "Final check of all targets, pairs, manifest and guard.",
+  "fix": "All four target markers and pairs checked; 26 hashes match live; HudLayout at ffa0 untouched; models pass.",
+  "fix_commit": "502443bec",
+  "base_merge": "dc9a9d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

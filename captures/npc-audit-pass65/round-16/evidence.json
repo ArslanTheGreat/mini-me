@@ -1,0 +1,11 @@
+{
+  "round": 16,
+  "title": "Card page hides guide and published banner inactive",
+  "area": "Target 3",
+  "fault": "Banner could stay drawn or published under the card page.",
+  "fix": "hideGuide includes cardPageOpen; bannerVisible false; published attrs inactive when guide hidden.",
+  "fix_commit": "502443bec",
+  "base_merge": "dc9a9d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,3 +1,9 @@
+## Update 2026-12-19 20:07 CST (Saturday) (BUCK) - NPC audit pass 65 closed (TEST ONLY)
+
+- **Pass 65 closed (TEST ONLY), 0 Studio Play frames.** Fix/tests `502443bec` on base `dc9a9d3d7`. TalkBox reads live HG_TravelLine label rect so hint banner, talk box and travel wait line stay pairwise clear at 320x568 and 360x640; target 2 talk during countdown checked already correct (same rect, no clip after end); GuidanceHud queues hints while card page is open (EdgeMenu or HG_RevealCardOpen), draws no banner under page and shows queued hints one at a time after close; TalkBox keeps held prompt entries while NPC is away, so hold releases and same NPC is talkable on return with no ghost box. HudLayout at ffa0 untouched; only GuidanceHud hash updated; other 11 read-only names untouched.
+- **Checks:** fail-first 20 of 20 failed; focused 20 OK; pass 63/64/65 140 OK (skipped=16); all NPC 1312 OK (skipped=172); proof ledger clean; `QUEUE OK`; 20 TEST ONLY ledger rows; count mirror 10958.
+- **Owed / next:** TahaLaptop Studio Play check of `docs/NPC-AUDIT-PASS65.md` items 1-5 plus earlier pass checklists; HudLayout/SAVE-LOCK/protected files/movement/mine untouched; no Studio writes, no save, no publish.
+
 ## Update 2026-12-19 19:48 CST (Saturday) (BUCK) - NPC audit pass 64 closed (TEST ONLY)
 
 - **Pass 64 closed (TEST ONLY), 0 Studio Play frames.** Fix/tests `8deda5ed2` on base `647cd1e69`. GuidanceHud adds HintBannerActive and clear zeros when banner/guide/GUI hidden, publishes live rect only for shown hint, TalkBox reads active live rect only; narrow two-row phone fit checked; HudLayout untouched at ffa0; only GuidanceHud hash recorded update; scratch one-byte guard proof fails then restores.
