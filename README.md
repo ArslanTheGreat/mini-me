@@ -20,7 +20,7 @@ action, a missing credential, or a real ambiguity.
 
 <<<<<<< HEAD
 <<<<<<< HEAD
-# 10875 tests, stdlib only
+# 10895 tests, stdlib only
 =======
 # 10855 tests, stdlib only
 # 10795 tests, stdlib only

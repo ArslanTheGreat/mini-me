@@ -74,6 +74,24 @@ This is a lane close-out with no new behaviour, 0 Studio Play frames, R6 only, C
 - 30 tier swaps in 10 seconds, leave mid-swing then rejoin first click.
 - Ready? and Get ready lines show; repeated fault prints after ready; no marker or ready text in any HUD, card or prompt.
 
-## Checks
+## Close-out (2026-12-19 19:54 CST (Saturday))
 
-Pending final runs.
+Close-out commit `75a462cfc`. Lane close-out, no new behaviour, no lane source edits. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### Checks
+- Fail-first before doc and session proof existed: `Ran 20 tests in 0.003s FAILED (failures=20)`.
+- After proof: `Ran 20 tests in 0.028s OK`.
+- Focused pickaxe: `Ran 2521 tests in 3.644s FAILED (failures=195, errors=56, skipped=227)`; 2501 baseline tests + 20 pass 110 close-out tests, same 251 failing names as pass 109, 0 new.
+- Twice-run comparison: run 1 and run 2 both `Ran 2521 tests FAILED (failures=195, errors=56, skipped=227)`, 251 failing names equal, `identical=True`, `flaky_test=none`.
+- Pass 95/96/97/98 set: `Ran 80 tests in 0.230s FAILED (failures=20)`; all 20 are outside-lane PhysicalMining parity failures.
+- Parser test: `Ran 3 tests in 0.001s OK (skipped=3)` (no Luau parser binary).
+- Full count mirror: `10895` tests (10875 at base `26646afc4` + 20 pass 110).
+
+### Proof (`captures/pickaxe-feel-pass110/`)
+20 source SVG mockups with `frame.svg` and `note.md` each under `frames/`, `NOTES.md`, `LOOK-CHECK.md`, `ARSLAN-SUMMARY.md`, `session.py`, `logs/` (session, fail-first, tests, run1, run2, compare, focused-pickaxe, pass95-98, parser), `fix.patch` (no lane source changes). Source mockups, not live Studio Play. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### Studio checks for pass 110 (owed on TahaLaptop and the owner's phone)
+1. Join wood, three swings down, left, right; swap stone, one swing.
+2. Drop, pickup, teleport stowed, die and respawn, rejoin same save.
+3. All eight tiers and phone layout; lantern silent; two players at one seam.
+4. 30 tier swaps, leave mid-swing, Ready? and Get ready show, faults print after ready, no markers. R6 only, C0 only.
