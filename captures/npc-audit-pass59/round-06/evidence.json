@@ -1,0 +1,10 @@
+{
+  "round": 6,
+  "title": "TalkBox remembers a second quick E press during the shared cooldown",
+  "fault": "A second press inside 0.15 seconds could vanish while the talk prompt was held.",
+  "fix": "Added pending press time, pending window, rememberTalkPress and cooldown guard.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

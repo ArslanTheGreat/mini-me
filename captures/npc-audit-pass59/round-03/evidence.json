@@ -1,0 +1,10 @@
+{
+  "round": 3,
+  "title": "facingTurnFinish pops only the served head",
+  "fault": "The head must rotate forward after a real ray and reset when the queue empties.",
+  "fix": "facingTurnFinish clears the head slot, advances the pointer and clears the queued flag.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

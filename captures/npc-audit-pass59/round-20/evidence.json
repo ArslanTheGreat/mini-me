@@ -1,0 +1,10 @@
+{
+  "round": 20,
+  "title": "BETA and map copies stay identical with all four pass 59 fixes",
+  "fault": "Both copies must match and protected files stay untouched.",
+  "fix": "Six pairs match byte-for-byte; pass 59 needles present on both; respawn model starts clean; protected files absent.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

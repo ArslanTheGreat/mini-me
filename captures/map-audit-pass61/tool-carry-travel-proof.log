@@ -1,0 +1,15 @@
+REAL TravelDoors.luau LOADED: place=86033568702773
+REAL Config.Warp LOADED: Wellmouth=102583151469622 HollowLanterns=107283362385679 LostMeridian=86033568702773 cooldown=8
+[TravelDoors] WELLMOUTH built at table: 0x0000629616594710 -> place 102583151469622, clear height 8.00 studs
+[TravelDoors] HOLLOW LANTERNS built at table: 0x00006296165946b0 -> place 107283362385679, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 86033568702773: 2 built, 0 adopted, 2 standing
+[TravelDoors] no Save module in place 86033568702773, nothing to write for Holder
+[TravelDoors] asked Roblox to move Holder to HOLLOW LANTERNS (107283362385679)
+Tool parent Character: 1
+Tool destroyed: 0
+Backpack tool survives: 1
+Carry attrs unchanged: 1
+TOOL SURVIVES TRAVEL: 1
+CARRY NOT STALE: 1
+PASS61 TOOL CARRY TRAVEL PROOF OK: held tool and Backpack tool survive, carry attributes unchanged

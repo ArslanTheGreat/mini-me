@@ -1,0 +1,30 @@
+CREATURE 01 species=meadow_hopper index=1 cue=CreatureChirp id=rbxasset://sounds/electronicpingshort.wav
+CREATURE 02 species=meadow_hopper index=2 cue=CreatureChirp id=rbxasset://sounds/electronicpingshort.wav
+CREATURE 03 species=meadow_hopper index=3 cue=CreatureChirp id=rbxasset://sounds/electronicpingshort.wav
+CREATURE 04 species=meadow_hopper index=4 cue=CreatureChirp id=rbxasset://sounds/electronicpingshort.wav
+CREATURE 05 species=pine_stag index=1 cue=CreatureLow id=rbxasset://sounds/hit.wav
+CREATURE 06 species=pine_stag index=2 cue=CreatureLow id=rbxasset://sounds/hit.wav
+CREATURE 07 species=lake_glimmer index=1 cue=WaterLap id=rbxasset://sounds/hit.wav
+CREATURE 08 species=lake_glimmer index=2 cue=WaterLap id=rbxasset://sounds/hit.wav
+CREATURE 09 species=lake_glimmer index=3 cue=WaterLap id=rbxasset://sounds/hit.wav
+CREATURE 10 species=lake_glimmer index=4 cue=WaterLap id=rbxasset://sounds/hit.wav
+CREATURE 11 species=lake_glimmer index=5 cue=WaterLap id=rbxasset://sounds/hit.wav
+CREATURE 12 species=reef_ray index=1 cue=ReefPulse id=rbxasset://sounds/electronicpingshort.wav
+CREATURE 13 species=reef_ray index=2 cue=ReefPulse id=rbxasset://sounds/electronicpingshort.wav
+CREATURE 14 species=reef_ray index=3 cue=ReefPulse id=rbxasset://sounds/electronicpingshort.wav
+CREATURE 15 species=sky_ray index=1 cue=Wingbeat id=rbxasset://sounds/swordslash.wav
+CREATURE 16 species=sky_ray index=2 cue=Wingbeat id=rbxasset://sounds/swordslash.wav
+CREATURE 17 species=sky_ray index=3 cue=Wingbeat id=rbxasset://sounds/swordslash.wav
+CREATURE 18 species=emberling index=1 cue=CreatureLow id=rbxasset://sounds/hit.wav
+CREATURE 19 species=emberling index=2 cue=CreatureLow id=rbxasset://sounds/hit.wav
+WOULD WARN: CreatureChirp species=meadow_hopper => none
+WOULD WARN: CreatureLow species=pine_stag => none
+WOULD WARN: WaterLap species=lake_glimmer => none
+WOULD WARN: ReefPulse species=reef_ray => none
+WOULD WARN: Wingbeat species=sky_ray => none
+WOULD WARN: CreatureLow species=emberling => none
+creatures=19
+allCueIdsReal=1
+warnCues=0
+CUES THAT WOULD WARN TODAY: none
+PASS61 WILDLIFE DATA REPORT OK: 19 creatures, all SoundAsset ids real and non-empty, cues that would warn today: none

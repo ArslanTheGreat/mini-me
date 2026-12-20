@@ -1,0 +1,10 @@
+{
+  "round": 10,
+  "title": "Two fast taps 0.05 seconds apart work on key and touch",
+  "fault": "The second tap must not disappear across the cooldown on either path.",
+  "fix": "Key and touch model proves first press fires, second is held and applies once at 0.15 seconds.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

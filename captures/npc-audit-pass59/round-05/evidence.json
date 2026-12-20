@@ -1,0 +1,10 @@
+{
+  "round": 5,
+  "title": "20 near NPCs each get a first facing ray inside five 0.25 second windows",
+  "fault": "With 4 rays per window, 20 NPCs need at least 5 windows; none may starve.",
+  "fix": "FIFO simulation proves every NPC gets a turn in windows 1-5 and no NPC is starved forever.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,3 +1,7 @@
+## Update 2026-12-19 18:35 CST (Saturday) (BUCK) - NPC audit pass 59 closed (TEST ONLY): focused 20 OK, all NPC 1192 OK (skipped=172), count mirror 10475 before origin merge
+
+NPC audit pass 59 landed on 9ebdae0d8 with fix/tests 29d446198; doc `docs/NPC-AUDIT-PASS59.md`, proof `captures/npc-audit-pass59/`; 20 TEST ONLY ledger rows; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
+
 ## 2026-12-19 18:17 CST (Saturday) - pickaxe feel pass 103 closed (TEST ONLY)
 
 - Pass 103 fix `973a58492`: Juice mouse and touch share exact 18 px straight-line slop; Juice focus loss clears drag, swing, arc and sound; Carry focus loss restores arm and grip clean; two-finger touch keeps drag lock until all lift; Carry measures longest Handle axis for stowed tier grip, all eight stow at 1.26489, all five owned GLBs Y-long so protected Pickaxe `size.X` in-hand C1 0.0963-0.0993 reported. MineLife owner faults stand; Pass 98 Part A stands. Fail-first 20 then 20 OK; focused pickaxe 2381 tests 195 failures 56 errors skipped 227 (2361 baseline + 20, same total 251 baseline, 0 new); pass 95/96/97/98 80 tests 20 outside-lane PhysicalMining failures; parser skipped 3; ledger/queue clean; count 10334; proof captures/pickaxe-feel-pass103/. TEST ONLY, 0 Studio Play frames, no save, no publish; owed phone and TahaLaptop check.
