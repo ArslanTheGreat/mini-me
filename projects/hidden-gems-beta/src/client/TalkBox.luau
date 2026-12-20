@@ -114,6 +114,48 @@ local function ridingNow(): boolean
 	return okRide and riding == true
 end
 
+-- Pass 61 target 2: snapshot the ride before talk changes and restore it after close if anything moved.
+local RIDE_ATTRIBUTES = { "HG_Ride", "HG_RideSpeed", "HG_RideBlocked", "HG_Gliding" }
+local function captureRideState()
+	local snap = nil
+	pcall(function()
+		if not ridingNow() then
+			return
+		end
+		snap = { player = {}, character = {} }
+		for _, name in ipairs(RIDE_ATTRIBUTES) do
+			snap.player[name] = player:GetAttribute(name)
+		end
+		local ch = player.Character
+		if ch then
+			for _, name in ipairs(RIDE_ATTRIBUTES) do
+				snap.character[name] = ch:GetAttribute(name)
+			end
+		end
+	end)
+	return snap
+end
+local function restoreRideState(snap)
+	if snap == nil then
+		return
+	end
+	pcall(function()
+		for _, name in ipairs(RIDE_ATTRIBUTES) do
+			if player:GetAttribute(name) ~= snap.player[name] then
+				player:SetAttribute(name, snap.player[name])
+			end
+		end
+		local ch = player.Character
+		if ch then
+			for _, name in ipairs(RIDE_ATTRIBUTES) do
+				if ch:GetAttribute(name) ~= snap.character[name] then
+					ch:SetAttribute(name, snap.character[name])
+				end
+			end
+		end
+	end)
+end
+
 local function finiteNumber(value, fallback: number): number
 	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
 		return fallback
@@ -413,10 +455,13 @@ function TalkBox.hide()
 			end)
 		end
 	end
+	-- Pass 61 target 2: closing a talk leaves the ride exactly as it was.
+	local rideBeforeHide = captureRideState()
 	-- Pass 32 round 19: guard the giveWalkBack call inside pcall.
 	pcall(function()
 		giveWalkBack()
 	end)
+	restoreRideState(rideBeforeHide)
 	-- Pass 23 round 02: guard the talk box attribute clears on a malformed box.
 	pcall(function()
 		box:SetAttribute("TalkOpen", false)
@@ -920,10 +965,13 @@ function TalkBox.say(name, lines)
 	else
 		hideAt = 0
 	end
+	-- Pass 61 target 2: opening a talk while riding keeps the ride signals unchanged.
+	local rideBeforeTalk = captureRideState()
 	-- Pass 36 round 17: guard the stopWalk call inside pcall.
 	pcall(function()
 		stopWalk()
 	end)
+	restoreRideState(rideBeforeTalk)
 	-- Pass 46 round 04: remember where the player stood when the talk opened.
 	local okAnchor, anchorPos = pcall(function()
 		local ch = player.Character
@@ -1183,6 +1231,10 @@ local function promptInRange(prompt): boolean
 			return false
 		end
 		local d = (pos - root.Position).Magnitude
+			local storedBase = prompt.__talkEdgeBase
+		if type(storedBase) == "number" and storedBase == storedBase and storedBase > 0 and math.abs(storedBase) ~= math.huge then
+			maxDist = storedBase
+		end
 		-- Pass 60 target 3: enter at the radius edge and keep a small edge band so it cannot flicker.
 		local wasInside = prompt.__talkRangeInside == true
 		if d == d and d <= maxDist then
@@ -1196,6 +1248,114 @@ local function promptInRange(prompt): boolean
 		return false
 	end)
 	return ok and inRange == true
+end
+
+-- Pass 61 target 1: live edge state machine keeps the prompt open through the 10.75 band.
+local talkPromptEdges = {}
+local talkPromptShows = 0
+local talkPromptClears = 0
+local function promptEdgeBase(prompt): number
+	local ok, base = pcall(function()
+		local stored = prompt.__talkEdgeBase
+		if type(stored) == "number" and stored == stored and stored > 0 and math.abs(stored) ~= math.huge then
+			return stored
+		end
+		local maxDist = prompt.MaxActivationDistance
+		if type(maxDist) ~= "number" or maxDist ~= maxDist or maxDist <= 0 or math.abs(maxDist) == math.huge then
+			maxDist = 10
+		end
+		prompt.__talkEdgeBase = maxDist
+		return maxDist
+	end)
+	return if ok and type(base) == "number" then base else 10
+end
+local function promptRawDistance(prompt)
+	local ok, d = pcall(function()
+		local ch = player.Character
+		local root = ch and ch:FindFirstChild("HumanoidRootPart")
+		if not (root and root:IsA("BasePart")) then
+			return nil
+		end
+		local parent = prompt.Parent
+		local pos = nil
+		if parent and parent:IsA("BasePart") then
+			pos = parent.Position
+		elseif parent and parent:IsA("Attachment") then
+			pos = parent.WorldPosition
+		end
+		if not pos then
+			return nil
+		end
+		return (pos - root.Position).Magnitude
+	end)
+	return ok and d or nil
+end
+local function clearTalkPromptEdge(prompt)
+	local ok = pcall(function()
+		if prompt.__talkRangeInside == true or prompt.__talkEdgeOpen == true then
+			talkPromptClears += 1
+			workspace:SetAttribute("HG_TalkPromptClears", talkPromptClears)
+		end
+		prompt.__talkRangeInside = false
+		prompt.__talkEdgeOpen = false
+		local base = promptEdgeBase(prompt)
+		if prompt.MaxActivationDistance ~= base then
+			prompt.MaxActivationDistance = base
+		end
+	end)
+	return ok
+end
+local function updateTalkPromptEdge(prompt): string
+	local ok, state = pcall(function()
+		if not prompt or typeof(prompt) ~= "Instance" or prompt.Parent == nil then
+			return "gone"
+		end
+		if not prompt:IsA("ProximityPrompt") then
+			return "gone"
+		end
+		local promptName = prompt.Name
+		if promptName ~= "HG_TalkPrompt" and promptName ~= "TalkPrompt" then
+			return "gone"
+		end
+		local d = promptRawDistance(prompt)
+		if type(d) ~= "number" or d ~= d or math.abs(d) == math.huge then
+			return "unknown"
+		end
+		local base = promptEdgeBase(prompt)
+		local keep = base + PROMPT_RANGE_MARGIN
+		if d <= base then
+			if prompt.__talkRangeInside ~= true then
+				prompt.__talkRangeInside = true
+			end
+			if prompt.__talkEdgeOpen ~= true then
+				prompt.__talkEdgeOpen = true
+				talkPromptShows += 1
+				workspace:SetAttribute("HG_TalkPromptShows", talkPromptShows)
+			end
+			if prompt.MaxActivationDistance ~= keep then
+				prompt.MaxActivationDistance = keep
+			end
+			talkPromptEdges[prompt] = true
+			return "inside"
+		elseif prompt.__talkRangeInside == true and d <= keep then
+			if prompt.MaxActivationDistance ~= keep then
+				prompt.MaxActivationDistance = keep
+			end
+			talkPromptEdges[prompt] = true
+			return "band"
+		end
+		if prompt.__talkRangeInside == true or prompt.__talkEdgeOpen == true then
+			clearTalkPromptEdge(prompt)
+		else
+			local resetBase = promptEdgeBase(prompt)
+			if prompt.MaxActivationDistance ~= resetBase then
+				prompt.MaxActivationDistance = resetBase
+			end
+			prompt.__talkEdgeOpen = false
+		end
+		return "outside"
+	end)
+	return if ok and type(state) == "string" then state else "unknown"
 end
 
 local function applyPendingTalkPress(prompt): boolean
@@ -1349,6 +1509,8 @@ if okPromptService and promptService then
 	pcall(function()
 		promptService.PromptShown:Connect(function(prompt)
 			if isTalkPrompt(prompt) then
+				-- Pass 61 target 1: mark the single open and hold the edge band.
+				updateTalkPromptEdge(prompt)
 				if talkPromptGateBlocked or otherKeyCooling() then
 					holdTalkPrompt(prompt)
 				else
@@ -1365,6 +1527,12 @@ if okPromptService and promptService then
 			if otherKeyPrompts[prompt] then
 				otherKeyPrompts[prompt] = nil
 				refreshTalkPrompts()
+			elseif isTalkPrompt(prompt) then
+				-- Pass 61 target 1: count one clear only when the prompt really left the band.
+				local state = updateTalkPromptEdge(prompt)
+				if state == "outside" or state == "gone" then
+					talkPromptEdges[prompt] = nil
+				end
 			end
 		end)
 	end)
@@ -1393,6 +1561,17 @@ local function resetTalkPromptState()
 	talkPromptGateBlocked = false
 	otherKeyTriggeredAt = 0
 	pendingTalkPressAt = 0
+	for prompt in pairs(talkPromptEdges) do
+		pcall(function()
+			prompt.__talkRangeInside = false
+			prompt.__talkEdgeOpen = false
+			local base = promptEdgeBase(prompt)
+			if prompt.MaxActivationDistance ~= base then
+				prompt.MaxActivationDistance = base
+			end
+		end)
+	end
+	talkPromptEdges = {}
 end
 
 -- Pass 59 target 2: the same quick press is caught on the key path and the phone touch path.
@@ -1461,6 +1640,19 @@ local function watch()
 	-- Pass 57 targets 1 and 2: run the prompt gate even while the talk box is closed.
 	pcall(function()
 		refreshTalkPrompts()
+	end)
+	-- Pass 61 target 1: update live prompt edges every frame for clean enter and clear.
+	pcall(function()
+		local activeEdges = {}
+		for prompt in pairs(talkPromptEdges) do
+			table.insert(activeEdges, prompt)
+		end
+		for _, prompt in ipairs(activeEdges) do
+			local edgeState = updateTalkPromptEdge(prompt)
+			if edgeState == "gone" or edgeState == "unknown" then
+				talkPromptEdges[prompt] = nil
+			end
+		end
 	end)
 	-- Pass 22 round 07: guard the live remote lookup inside pcall.
 	local okFind, live = pcall(function()
