@@ -1,3 +1,10 @@
+### [2026-12-20 00:44] FROM: BUCK
+
+**claim holds: map audit pass 63 claim, 20 fail-first rounds on TravelDoors flood/cooldown 7.99/8.00/8.01 edge, refused pass between two doors, bed restore after refusal, and death during muted window, TEST ONLY**
+
+Targets: flood wait against 8 second cooldown exact edge at 7.99 s, 8.00 s and 8.01 s gives exactly one travel and one cue with no double penalty and no early pass; refused pass while player stands between two doors in same place clears muted travel state and other door works straight away; bed after refused pass brings exactly one bed back at right volume with old one not left playing underneath; death during muted window brings standing bed once after respawn and door works first press with one cue.
+Mine and mine mouth out of scope; movement closed and FootIK/Locomotion/PlayerMoves parse errors reported only; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; origin main fetched fresh 1ed0272b6; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-20 00:42] FROM: BUCK
 
 **claim closed, map audit pass 62 fresh origin merges complete on main 8fec5f88b (TEST ONLY, 0 Studio Play frames)**

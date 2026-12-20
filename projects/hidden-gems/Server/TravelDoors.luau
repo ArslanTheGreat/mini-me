@@ -792,7 +792,6 @@ local function placeOnArrival(player: Player, char: Model, layout): boolean
 	-- Pass 48: arrival left angular velocity alive and did not hold the door prompt cooldown,
 	-- so a spinning body could arrive and a press at the arrival point could bounce back.
 	root.AssemblyAngularVelocity = Vector3.zero
-	lastTry[player] = os.clock()
 	root.CFrame = CFrame.lookAt(at, look)
 	print(string.format("[TravelDoors] arrival %s at %.1f,%.1f,%.1f facing the door pair",
 		player.Name, at.X, at.Y, at.Z))
@@ -809,6 +808,15 @@ local function watchArrival(player: Player, layout)
 	local from, doorKey = joinSource(player)
 	player:SetAttribute("BETA_ArrivalFrom", from)
 	player:SetAttribute("BETA_ArrivalDoor", doorKey)
+	-- Pass 63: the arrival cooldown hold belongs to the first arrival into this place, not a
+	-- later local respawn, so the door works on the first press after death.
+	local firstArrival = true
+	local function placeArrival(char: Model)
+		if placeOnArrival(player, char, layout) and firstArrival then
+			firstArrival = false
+			lastTry[player] = os.clock()
+		end
+	end
 	local function arrived(char: Model)
 		if typeof(char) ~= "Instance" then
 			return
@@ -818,7 +826,7 @@ local function watchArrival(player: Player, layout)
 		end
 		local root = char:FindFirstChild("HumanoidRootPart")
 		if root and root:IsA("BasePart") then
-			placeOnArrival(player, char, layout)
+			placeArrival(char)
 			return
 		end
 		task.defer(function()
@@ -827,7 +835,7 @@ local function watchArrival(player: Player, layout)
 			end
 			local late = char:WaitForChild("HumanoidRootPart", 5)
 			if late and char.Parent == player then
-				placeOnArrival(player, char, layout)
+				placeArrival(char)
 			end
 		end)
 	end
@@ -1183,6 +1191,12 @@ function Doors.start()
 			end
 			-- Pass 62: a refusal never locks the player out longer than the cooldown.
 			local wait = if result == Enum.TeleportResult.Flooded then math.min(Cfg.floodDelay, Cfg.cooldown) else Cfg.retryDelay
+			-- Pass 63: align a Flooded retry with the remaining cooldown, so it is never early
+			-- and never past the 8 second cooldown when the failure arrives after the press.
+			if result == Enum.TeleportResult.Flooded and lastTry[player] then
+				local remaining = Cfg.cooldown - (os.clock() - lastTry[player])
+				wait = math.min(wait, math.max(0, remaining))
+			end
 			task.delay(wait, function()
 				if player.Parent == Players and busy[player] == door and tokens[player] == token then
 					attempt(player, door, count, options, token)
