@@ -1,3 +1,9 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 74: one card lane status command for pBuf first after pull
+
+- **Run this first after a pull:** `python3 scripts/test/card_lane_status.py`. It reports every BETA/map lane pair SAME or DIFF, drift guard OK/FAIL, currency guard OK/FAIL, count mirror real/readme/feed, open owner items, and ends with one `CARD LANE STATUS: OK` or `FAIL` line. Exit 0 is OK, 1 is FAIL. TEST ONLY, writes no files.
+- **Pass 74 (TEST ONLY):** status command added at `scripts/test/card_lane_status.py`; orphan lane files `card_pass73_e2e.py` and `card_pass68_guard.py` collected in the default run through `test_card_pass74_lane_collected.py`; default run fails on a broken pair in a scratch copy and passes after restore (main files never touched); doc `docs/CARD-AUDIT-PASS74.md`; captures `captures/card-audit-pass74/`; 0 Studio Play frames, no Studio writes, no save, no publish.
+- **Outside-lane notes (reported only, still stand):** `Save.hydrate` rejects non-table `cards`; `HG_TalkOpen` has no writer; HUD find toast 16 against server 14, server 14 is right. **Owner notes:** TahaLaptop Studio Play checks still owed.
+
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 73 fresh origin merge `5e623e594` in `a122c8cdb` keeping both sides (TEST ONLY)
 
 - Pickaxe feel pass 106 and map audit pass 64 kept alongside pass 73; conflicts resolved keeping both sides; merged test count mirror 10755 (10735 origin + 20 pass 73); single end-to-end run 9/9 OK; card suite twice 1604 OK (skipped=34) both identical, no flake; all 8 BETA/map lane pairs byte-identical; focused 20 OK; proof ledger clean; `QUEUE OK`; 0 Studio Play frames, no Studio writes, no save, no publish.

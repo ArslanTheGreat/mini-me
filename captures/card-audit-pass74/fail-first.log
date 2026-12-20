@@ -1,0 +1,211 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_status_script_one_run_pairs (scripts.test.test_card_pass74_round01.T.test_status_script_one_run_pairs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round01.py", line 10, in test_status_script_one_run_pairs
+    doc = doc_text(self)
+          ^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_status_guards (scripts.test.test_card_pass74_round02.T.test_status_guards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round02.py", line 10, in test_status_guards
+    doc_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_status_count_mirror (scripts.test.test_card_pass74_round03.T.test_status_count_mirror)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round03.py", line 10, in test_status_count_mirror
+    doc_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_status_open_owner_items (scripts.test.test_card_pass74_round04.T.test_status_open_owner_items)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round04.py", line 10, in test_status_open_owner_items
+    doc_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_status_summary_ok_and_fail (scripts.test.test_card_pass74_round05.T.test_status_summary_ok_and_fail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round05.py", line 10, in test_status_summary_ok_and_fail
+    doc_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_orphan_guard_collected (scripts.test.test_card_pass74_round06.T.test_orphan_guard_collected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round06.py", line 10, in test_orphan_guard_collected
+    doc_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_orphan_e2e_collected (scripts.test.test_card_pass74_round07.T.test_orphan_e2e_collected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round07.py", line 10, in test_orphan_e2e_collected
+    doc = doc_text(self)
+          ^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_default_run_pair_check_test (scripts.test.test_card_pass74_round08.T.test_default_run_pair_check_test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round08.py", line 10, in test_default_run_pair_check_test
+    doc_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_handoff_has_exact_command (scripts.test.test_card_pass74_round09.T.test_handoff_has_exact_command)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round09.py", line 10, in test_handoff_has_exact_command
+    doc_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_current_has_exact_command (scripts.test.test_card_pass74_round10.T.test_current_has_exact_command)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round10.py", line 10, in test_current_has_exact_command
+    doc_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_doc_shows_status_output (scripts.test.test_card_pass74_round11.T.test_doc_shows_status_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round11.py", line 10, in test_doc_shows_status_output
+    doc = doc_text(self)
+          ^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_doc_lists_orphans_added (scripts.test.test_card_pass74_round12.T.test_doc_lists_orphans_added)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round12.py", line 10, in test_doc_lists_orphans_added
+    doc = doc_text(self)
+          ^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_doc_scratch_broken_pair_proof (scripts.test.test_card_pass74_round13.T.test_doc_scratch_broken_pair_proof)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round13.py", line 10, in test_doc_scratch_broken_pair_proof
+    doc = doc_text(self)
+          ^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_scratch_logs_exist (scripts.test.test_card_pass74_round14.T.test_scratch_logs_exist)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round14.py", line 10, in test_scratch_logs_exist
+    doc_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_captures_present (scripts.test.test_card_pass74_round15.T.test_captures_present)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round15.py", line 10, in test_captures_present
+    doc_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_status_does_not_write_lane_files (scripts.test.test_card_pass74_round16.T.test_status_does_not_write_lane_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round16.py", line 10, in test_status_does_not_write_lane_files
+    doc_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_status_lists_open_owner_notes (scripts.test.test_card_pass74_round17.T.test_status_lists_open_owner_notes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round17.py", line 10, in test_status_lists_open_owner_notes
+    doc_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_count_mirror_after_added_tests (scripts.test.test_card_pass74_round18.T.test_count_mirror_after_added_tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round18.py", line 10, in test_count_mirror_after_added_tests
+    doc_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_all_lane_pairs_byte_identical (scripts.test.test_card_pass74_round19.T.test_all_lane_pairs_byte_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round19.py", line 10, in test_all_lane_pairs_byte_identical
+    doc_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+======================================================================
+FAIL: test_test_only_and_wrapper_runs (scripts.test.test_card_pass74_round20.T.test_test_only_and_wrapper_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round20.py", line 10, in test_test_only_and_wrapper_runs
+    doc = doc_text(self)
+          ^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass74_pin.py", line 23, in doc_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS74.md must exist with the pass 74 report
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.004s
+
+FAILED (failures=20)

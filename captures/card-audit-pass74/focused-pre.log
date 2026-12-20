@@ -1,0 +1,56 @@
+E.........E..FF...EF
+======================================================================
+ERROR: test_status_script_one_run_pairs (scripts.test.test_card_pass74_round01.T.test_status_script_one_run_pairs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round01.py", line 14, in test_status_script_one_run_pairs
+    for name, _, _, same in mirror_pairs():
+                            ^^^^^^^^^^^^
+NameError: name 'mirror_pairs' is not defined
+
+======================================================================
+ERROR: test_doc_shows_status_output (scripts.test.test_card_pass74_round11.T.test_doc_shows_status_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round11.py", line 14, in test_doc_shows_status_output
+    for name, _, _, _ in mirror_pairs():
+                         ^^^^^^^^^^^^
+NameError: name 'mirror_pairs' is not defined
+
+======================================================================
+ERROR: test_all_lane_pairs_byte_identical (scripts.test.test_card_pass74_round19.T.test_all_lane_pairs_byte_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round19.py", line 11, in test_all_lane_pairs_byte_identical
+    pairs = mirror_pairs()
+            ^^^^^^^^^^^^
+NameError: name 'mirror_pairs' is not defined
+
+======================================================================
+FAIL: test_scratch_logs_exist (scripts.test.test_card_pass74_round14.T.test_scratch_logs_exist)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round14.py", line 15, in test_scratch_logs_exist
+    self.assertTrue(broken, "captures/card-audit-pass74/scratch-broken.log missing")
+AssertionError: '' is not true : captures/card-audit-pass74/scratch-broken.log missing
+
+======================================================================
+FAIL: test_captures_present (scripts.test.test_card_pass74_round15.T.test_captures_present)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round15.py", line 12, in test_captures_present
+    self.assertTrue((CAPTURES / name).is_file(), f"captures/card-audit-pass74/{name} missing")
+AssertionError: False is not true : captures/card-audit-pass74/real-proof.log missing
+
+======================================================================
+FAIL: test_test_only_and_wrapper_runs (scripts.test.test_card_pass74_round20.T.test_test_only_and_wrapper_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass74_round20.py", line 16, in test_test_only_and_wrapper_runs
+    self.assertTrue(capture("scratch-broken.log"))
+AssertionError: '' is not true
+
+----------------------------------------------------------------------
+Ran 20 tests in 39.273s
+
+FAILED (failures=3, errors=3)

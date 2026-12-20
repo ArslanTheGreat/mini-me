@@ -1,3 +1,8 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 74: card lane status command for pBuf first after pull
+
+- **Run first after pull:** `python3 scripts/test/card_lane_status.py`
+- It reports all 8 BETA/map lane pairs SAME or DIFF, drift guard OK/FAIL, currency guard OK/FAIL, count mirror real/readme/feed, open owner items, and ends with `CARD LANE STATUS: OK` or `FAIL` (exit 0 OK, 1 FAIL). Pass 74 added the command, collected orphan lane files `card_pass73_e2e.py` and `card_pass68_guard.py` in the default run through `test_card_pass74_lane_collected.py`, proved the default run fails on a broken pair in a scratch copy and passes after restore, and wrote `docs/CARD-AUDIT-PASS74.md`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD toast 16 against server 14 (server 14 is right) reported only; TahaLaptop Studio Play checks owed.
+
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 73 fresh origin merge `5e623e594` in `a122c8cdb` keeping both sides
 
 - Pickaxe feel pass 106 and map audit pass 64 kept with Card Audit Pass 73; merged count mirror 10755; e2e 9/9 one run, full card suite twice 1604 OK (skipped=34) identical, 8 mirror pairs byte-identical, focused 20 OK; proof ledger clean; QUEUE OK; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.

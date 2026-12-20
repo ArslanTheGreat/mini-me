@@ -1,0 +1,1896 @@
+..................F......................F.........F.....F.......ssssssssF...............F......F.FF.............F....F..............FFF..F.F..................FF..................FFF.....................F....................F....................F.................FFFF...........F........F...................................F................F..........FF.....F.FF...................F....................F....................F....................F....................F....................F....................F....................F..............FFF...F..........................................F.F..................FFF................FF.F...........FFFF.....F...........FFFFFF...F....................F....................F....................F....................F.FFF.................F........FFFFFF..............FFFFFFF..............FFFFF.F.........................F.....FFF.F..F..........FFFFF.............................F.....FF.............FFFFFFFFFFFFFFFF........................F.............................................................................................................FFFF...............................................F...........F........F..........FFFFFF...F..................F.........FFFFFF.....F..................................................................................................................................................F..............F....FF..F.............F.FF..............F.F.FF..........F....FFFF................F..FF..FFF.F..........F.FFF....FFF........F.F..FF...................FF...................F.......sssss.......ssssssssssssssssss..........F........sss..........
+======================================================================
+FAIL: test_all_card_copies_match (test_card_audit_pass41_round18.T.test_all_card_copies_match) (file='GirlCompanions.luau')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_audit_pass41_round18.py", line 18, in test_all_card_copies_match
+    self.assertEqual(read(beta), read(mapped), "%s BETA and map copies must match" % name)
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau BETA and map copies must match
+
+======================================================================
+FAIL: test_default_on_toggle_and_overlay_rule (test_card_companions_default.CardCompanionDefault.test_default_on_toggle_and_overlay_rule)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_companions_default.py", line 20, in test_default_on_toggle_and_overlay_rule
+    self.assertEqual(beta, mapped, "BETA and map GirlCompanions.luau must be byte-identical")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : BETA and map GirlCompanions.luau must be byte-identical
+
+======================================================================
+FAIL: test_beta_and_map_card_files_are_identical (test_card_layout_redesign.ParityAndProof.test_beta_and_map_card_files_are_identical) (file='GirlCompanions.luau')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_layout_redesign.py", line 227, in test_beta_and_map_card_files_are_identical
+    self.assertEqual(read(left), read(right))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_beta_and_map_card_files_are_identical (test_card_look_pass2.ParityAndArt.test_beta_and_map_card_files_are_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_look_pass2.py", line 62, in test_beta_and_map_card_files_are_identical
+    self.assertEqual(read(COMPANIONS), read(MAP_COMPANIONS))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_card_sources_are_identical_in_beta_and_the_map_tree (test_card_look_redesign.Parity.test_card_sources_are_identical_in_beta_and_the_map_tree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_look_redesign.py", line 72, in test_card_sources_are_identical_in_beta_and_the_map_tree
+    self.assertEqual(text(COMPANIONS), text(MAP_COMPANIONS),
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions changed in BETA but not the map copy
+
+======================================================================
+FAIL: test_back_shadow_base (test_card_pass10_round12.CardPass10Round12.test_back_shadow_base)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass10_round12.py", line 39, in test_back_shadow_base
+    self.assertEqual(COMP.read_text(encoding="utf-8"), MAP_COMP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_edge_menu_visible_guard (test_card_pass10_round19.CardPass10Round19.test_edge_menu_visible_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass10_round19.py", line 32, in test_edge_menu_visible_guard
+    self.assertEqual(COMP.read_text(encoding="utf-8"), MAP_COMP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass10_guard (test_card_pass10_round20.CardPass10Round20.test_pass10_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass10_round20.py", line 51, in test_pass10_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_back_inset_top (test_card_pass11_round01.CardPass11Round01.test_back_inset_top)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass11_round01.py", line 39, in test_back_inset_top
+    self.assertEqual(COMP.read_text(encoding="utf-8"), MAP_COMP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_back_drop_base (test_card_pass11_round15.CardPass11Round15.test_back_drop_base)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass11_round15.py", line 39, in test_back_drop_base
+    self.assertEqual(COMP.read_text(encoding="utf-8"), MAP_COMP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass11_guard (test_card_pass11_round20.CardPass11Round20.test_pass11_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass11_round20.py", line 51, in test_pass11_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_back_inset_foot (test_card_pass12_round14.CardPass12Round14.test_back_inset_foot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass12_round14.py", line 31, in test_back_inset_foot
+    self.assertEqual(COMP.read_text(encoding="utf-8"), MAP_COMP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_back_drop_top (test_card_pass12_round15.CardPass12Round15.test_back_drop_top)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass12_round15.py", line 31, in test_back_drop_top
+    self.assertEqual(COMP.read_text(encoding="utf-8"), MAP_COMP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_back_spine (test_card_pass12_round16.CardPass12Round16.test_back_spine)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass12_round16.py", line 31, in test_back_spine
+    self.assertEqual(COMP.read_text(encoding="utf-8"), MAP_COMP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_back_shadow_top (test_card_pass12_round19.CardPass12Round19.test_back_shadow_top)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass12_round19.py", line 31, in test_back_shadow_top
+    self.assertEqual(COMP.read_text(encoding="utf-8"), MAP_COMP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass12_guard (test_card_pass12_round20.CardPass12Round20.test_pass12_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass12_round20.py", line 35, in test_pass12_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_back_corners (test_card_pass13_round19.CardPass13Round19.test_back_corners)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass13_round19.py", line 37, in test_back_corners
+    self.assertEqual(COMP.read_text(encoding="utf-8"), MAP_COMP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass13_guard (test_card_pass13_round20.CardPass13Round20.test_pass13_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass13_round20.py", line 42, in test_pass13_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_back_drop_corners (test_card_pass14_round18.CardPass14Round18.test_back_drop_corners)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass14_round18.py", line 37, in test_back_drop_corners
+    self.assertEqual(COMP.read_text(encoding="utf-8"), MAP_COMP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_back_frame_corners (test_card_pass14_round19.CardPass14Round19.test_back_frame_corners)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass14_round19.py", line 37, in test_back_frame_corners
+    self.assertEqual(COMP.read_text(encoding="utf-8"), MAP_COMP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass14_guard (test_card_pass14_round20.CardPass14Round20.test_pass14_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass14_round20.py", line 42, in test_pass14_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass15_guard (test_card_pass15_round20.CardPass15Round20.test_pass15_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass15_round20.py", line 36, in test_pass15_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass16_guard (test_card_pass16_round20.CardPass16Round20.test_pass16_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass16_round20.py", line 32, in test_pass16_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass17_guard (test_card_pass17_round20.T.test_pass17_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass17_round20.py", line 28, in test_pass17_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_back_medallion (test_card_pass18_round18.T.test_back_medallion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass18_round18.py", line 11, in test_back_medallion
+    check_pin(self, COMP, MAP_COMP, '"Back medallion"',
+  File "/tmp/pass74-lane/scripts/test/card_pass18_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_back_medallion_ring (test_card_pass18_round19.T.test_back_medallion_ring)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass18_round19.py", line 11, in test_back_medallion_ring
+    check_pin(self, COMP, MAP_COMP, '"Back medallion ring"',
+  File "/tmp/pass74-lane/scripts/test/card_pass18_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_back_medallion_bar (test_card_pass18_round20.T.test_back_medallion_bar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass18_round20.py", line 13, in test_back_medallion_bar
+    check_pin(self, COMP, MAP_COMP, '"Back medallion bar"',
+  File "/tmp/pass74-lane/scripts/test/card_pass18_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass18_guard (test_card_pass18_round20.T.test_pass18_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass18_round20.py", line 22, in test_pass18_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_back_medallion_top_highlight (test_card_pass19_round12.T.test_back_medallion_top_highlight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass19_round12.py", line 13, in test_back_medallion_top_highlight
+    check_pin(self, COMP, MAP_COMP, '"Back medallion top"', '\tlocal backMedallionTop = Instance.new("Frame")\n\tbackMedallionTop.Name = "Back medallion top"\n\tbackMedallionTop.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallionTop.Position = UDim2.fromScale(0.5, 0.18)\n\tbackMedallionTop.Size = UDim2.fromScale(0.3, 0.04)\n\tbackMedallionTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackMedallionTop.BackgroundTransparency = 0.55\n\tbackMedallionTop.BorderSizePixel = 0\n\tbackMedallionTop.ZIndex = 1\n\tbackMedallionTop.Parent = backMedallion', '\tbackMedallionBar.Parent = backMedallion\n', '\tfor _, bracket in ipairs({')
+  File "/tmp/pass74-lane/scripts/test/card_pass19_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass19_guard (test_card_pass19_round20.T.test_pass19_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass19_round20.py", line 20, in test_pass19_guard
+    self.assertEqual(beta.read_text(encoding='utf-8'), mapped.read_text(encoding='utf-8'))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_toggle_draw_path_and_loop_guard_stay (test_card_pass1_round13.CardPass1Round13.test_toggle_draw_path_and_loop_guard_stay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass1_round13.py", line 41, in test_toggle_draw_path_and_loop_guard_stay
+    self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_final_constants_and_map_parity (test_card_pass1_round20.CardPass1Round20.test_final_constants_and_map_parity) (file='GirlCompanions.luau')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass1_round20.py", line 60, in test_final_constants_and_map_parity
+    self.assertEqual(read(left), read(right), "%s map copy must match BETA" % left.name)
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau map copy must match BETA
+
+======================================================================
+FAIL: test_round (test_card_pass20_round11.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass20_round11.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, '"Back inset side left"', '\tlocal backInsetLeft = Instance.new("Frame")\n\tbackInsetLeft.Name = "Back inset side left"\n\tbackInsetLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackInsetLeft.Position = UDim2.fromScale(0.05, 0.5)\n\tbackInsetLeft.Size = UDim2.fromScale(0.012, 0.78)\n\tbackInsetLeft.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackInsetLeft.BackgroundTransparency = 0.8\n\tbackInsetLeft.BorderSizePixel = 0\n\tbackInsetLeft.ZIndex = 0\n\tbackInsetLeft.Parent = backInset\n', 'backInsetFoot.Name = "Back inset foot"', '\tlocal backMedallion = Instance.new("Frame")')
+  File "/tmp/pass74-lane/scripts/test/card_pass20_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass20_round12.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass20_round12.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, '"Back inset side right"', '\tlocal backInsetRight = Instance.new("Frame")\n\tbackInsetRight.Name = "Back inset side right"\n\tbackInsetRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackInsetRight.Position = UDim2.fromScale(0.95, 0.5)\n\tbackInsetRight.Size = UDim2.fromScale(0.012, 0.78)\n\tbackInsetRight.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackInsetRight.BackgroundTransparency = 0.8\n\tbackInsetRight.BorderSizePixel = 0\n\tbackInsetRight.ZIndex = 0\n\tbackInsetRight.Parent = backInset\n', 'backInsetLeft.Name = "Back inset side left"', '\tlocal backMedallion = Instance.new("Frame")')
+  File "/tmp/pass74-lane/scripts/test/card_pass20_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass20_round18.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass20_round18.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, '"Back spine top"', '\tlocal backSpineTop = Instance.new("Frame")\n\tbackSpineTop.Name = "Back spine top"\n\tbackSpineTop.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackSpineTop.Position = UDim2.fromScale(0.5, 0.04)\n\tbackSpineTop.Size = UDim2.fromScale(1, 0.03)\n\tbackSpineTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackSpineTop.BackgroundTransparency = 0.55\n\tbackSpineTop.BorderSizePixel = 0\n\tbackSpineTop.ZIndex = 1\n\tbackSpineTop.Parent = backSpine\n', 'backSpine.Name = "Back spine line"', '\tlocal backInset = Instance.new("Frame")')
+  File "/tmp/pass74-lane/scripts/test/card_pass20_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_back_medallion_foot_line_and_pass_20_guard (test_card_pass20_round20.T.test_back_medallion_foot_line_and_pass_20_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass20_round20.py", line 13, in test_back_medallion_foot_line_and_pass_20_guard
+    check_pin(self, COMP, MAP_COMP, '"Back medallion foot"', '\tlocal backMedallionFoot = Instance.new("Frame")\n\tbackMedallionFoot.Name = "Back medallion foot"\n\tbackMedallionFoot.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallionFoot.Position = UDim2.fromScale(0.5, 0.82)\n\tbackMedallionFoot.Size = UDim2.fromScale(0.3, 0.04)\n\tbackMedallionFoot.BackgroundColor3 = Color3.fromRGB(23, 19, 16)\n\tbackMedallionFoot.BackgroundTransparency = 0.35\n\tbackMedallionFoot.BorderSizePixel = 0\n\tbackMedallionFoot.ZIndex = 1\n\tbackMedallionFoot.Parent = backMedallion\n', 'backMedallionTop.Name = "Back medallion top"', '\t\t{ 0.06, 0.08, 0.10, 0.012 }')
+  File "/tmp/pass74-lane/scripts/test/card_pass20_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass20_guard (test_card_pass20_round20.T.test_pass20_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass20_round20.py", line 21, in test_pass20_guard
+    self.assertEqual(beta.read_text(encoding='utf-8'), mapped.read_text(encoding='utf-8'))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass21_guard (test_card_pass21_round20.T.test_pass21_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass21_round20.py", line 20, in test_pass21_guard
+    self.assertEqual(beta.read_text(encoding='utf-8'), mapped.read_text(encoding='utf-8'))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass22_guard (test_card_pass22_round20.T.test_pass22_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass22_round20.py", line 21, in test_pass22_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass23_guard (test_card_pass23_round20.T.test_pass23_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass23_round20.py", line 21, in test_pass23_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass24_guard (test_card_pass24_round20.T.test_pass24_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass24_round20.py", line 21, in test_pass24_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass25_guard (test_card_pass25_round20.T.test_pass25_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass25_round20.py", line 21, in test_pass25_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass26_guard (test_card_pass26_round20.T.test_pass26_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass26_round20.py", line 21, in test_pass26_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass27_guard (test_card_pass27_round20.T.test_pass27_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass27_round20.py", line 21, in test_pass27_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass28_guard (test_card_pass28_round20.T.test_pass28_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass28_round20.py", line 24, in test_pass28_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass29_round14.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass29_round14.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, 'Back shadow side rail left', '\tlocal backShadowLeft = Instance.new("Frame")\n\tbackShadowLeft.Name = "Back shadow side rail left"\n\tbackShadowLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowLeft.Position = UDim2.fromScale(0.08, 0.5)\n\tbackShadowLeft.Size = UDim2.fromScale(0.015, 0.82)\n\tbackShadowLeft.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackShadowLeft.BackgroundTransparency = 0.85\n\tbackShadowLeft.BorderSizePixel = 0\n\tbackShadowLeft.ZIndex = 0\n\tbackShadowLeft.Parent = backShadow', 'backShadowTop.Parent = backShadow', 'local backShadowRight = Instance.new("Frame")')
+  File "/tmp/pass74-lane/scripts/test/card_pass29_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass29_round15.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass29_round15.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, 'Back shadow side rail right', '\tlocal backShadowRight = Instance.new("Frame")\n\tbackShadowRight.Name = "Back shadow side rail right"\n\tbackShadowRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowRight.Position = UDim2.fromScale(0.92, 0.5)\n\tbackShadowRight.Size = UDim2.fromScale(0.015, 0.82)\n\tbackShadowRight.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackShadowRight.BackgroundTransparency = 0.85\n\tbackShadowRight.BorderSizePixel = 0\n\tbackShadowRight.ZIndex = 0\n\tbackShadowRight.Parent = backShadow', 'backShadowLeft.Parent = backShadow', 'local backDrop = Instance.new("Frame")')
+  File "/tmp/pass74-lane/scripts/test/card_pass29_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass29_round16.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass29_round16.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, 'Back spine foot', '\tlocal backSpineFoot = Instance.new("Frame")\n\tbackSpineFoot.Name = "Back spine foot"\n\tbackSpineFoot.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackSpineFoot.Position = UDim2.fromScale(0.5, 0.96)\n\tbackSpineFoot.Size = UDim2.fromScale(1, 0.03)\n\tbackSpineFoot.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackSpineFoot.BackgroundTransparency = 0.6\n\tbackSpineFoot.BorderSizePixel = 0\n\tbackSpineFoot.ZIndex = 1\n\tbackSpineFoot.Parent = backSpine', 'backSpineTop.Parent = backSpine', 'local backInset = Instance.new("Frame")')
+  File "/tmp/pass74-lane/scripts/test/card_pass29_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass29_guard (test_card_pass29_round20.T.test_pass29_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass29_round20.py", line 20, in test_pass29_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass30_guard (test_card_pass30_round20.T.test_pass30_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass30_round20.py", line 24, in test_pass30_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_companion_overlap_fix (test_card_pass31_fix_companion_overlap.T.test_companion_overlap_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass31_fix_companion_overlap.py", line 28, in test_companion_overlap_fix
+    self.assertEqual(body, MAP_COMP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass31_round19.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass31_round19.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, 'Back drop side rail left', '\tlocal backDropSideLeft = Instance.new("Frame")\n\tbackDropSideLeft.Name = "Back drop side rail left"\n\tbackDropSideLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackDropSideLeft.Position = UDim2.fromScale(0.066, 0.5)\n\tbackDropSideLeft.Size = UDim2.fromScale(0.012, 0.78)\n\tbackDropSideLeft.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackDropSideLeft.BackgroundTransparency = 0.85\n\tbackDropSideLeft.BorderSizePixel = 0\n\tbackDropSideLeft.ZIndex = 0\n\tbackDropSideLeft.Parent = backDrop', 'dropCorner.Parent = backDrop\n\tend', '\tlocal backDropSideRight = Instance.new("Frame")')
+  File "/tmp/pass74-lane/scripts/test/card_pass31_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass31_guard (test_card_pass31_round20.T.test_pass31_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass31_round20.py", line 20, in test_pass31_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass31_round20.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass31_round20.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, 'Back drop side rail right', '\tlocal backDropSideRight = Instance.new("Frame")\n\tbackDropSideRight.Name = "Back drop side rail right"\n\tbackDropSideRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackDropSideRight.Position = UDim2.fromScale(0.934, 0.5)\n\tbackDropSideRight.Size = UDim2.fromScale(0.012, 0.78)\n\tbackDropSideRight.BackgroundColor3 = Color3.fromRGB(110, 103, 92)\n\tbackDropSideRight.BackgroundTransparency = 0.85\n\tbackDropSideRight.BorderSizePixel = 0\n\tbackDropSideRight.ZIndex = 0\n\tbackDropSideRight.Parent = backDrop', '\tbackDropSideLeft.Parent = backDrop', '\tlocal back = Instance.new("Frame")')
+  File "/tmp/pass74-lane/scripts/test/card_pass31_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass32_round17.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass32_round17.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, 'Back medallion side rail left', '\tlocal backMedallionSideLeft = Instance.new("Frame")\n\tbackMedallionSideLeft.Name = "Back medallion side rail left"\n\tbackMedallionSideLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallionSideLeft.Position = UDim2.fromScale(0.35, 0.5)\n\tbackMedallionSideLeft.Size = UDim2.fromScale(0.02, 0.64)\n\tbackMedallionSideLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackMedallionSideLeft.BackgroundTransparency = 0.55\n\tbackMedallionSideLeft.BorderSizePixel = 0\n\tbackMedallionSideLeft.ZIndex = 1\n\tbackMedallionSideLeft.Parent = backMedallion', '\tbackMedallionFoot.Parent = backMedallion', '\tlocal backMedallionSideRight = Instance.new("Frame")')
+  File "/tmp/pass74-lane/scripts/test/card_pass32_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass32_round18.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass32_round18.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, 'Back medallion side rail right', '\tlocal backMedallionSideRight = Instance.new("Frame")\n\tbackMedallionSideRight.Name = "Back medallion side rail right"\n\tbackMedallionSideRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackMedallionSideRight.Position = UDim2.fromScale(0.63, 0.5)\n\tbackMedallionSideRight.Size = UDim2.fromScale(0.02, 0.64)\n\tbackMedallionSideRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackMedallionSideRight.BackgroundTransparency = 0.55\n\tbackMedallionSideRight.BorderSizePixel = 0\n\tbackMedallionSideRight.ZIndex = 1\n\tbackMedallionSideRight.Parent = backMedallion', '\tbackMedallionSideLeft.Parent = backMedallion', '\tfor _, bracket in ipairs({')
+  File "/tmp/pass74-lane/scripts/test/card_pass32_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass32_guard (test_card_pass32_round20.T.test_pass32_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass32_round20.py", line 20, in test_pass32_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass33_round11.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass33_round11.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, 'Back shadow corner top left', '\tlocal backShadowCornerTopLeft = Instance.new("Frame")\n\tbackShadowCornerTopLeft.Name = "Back shadow corner top left"\n\tbackShadowCornerTopLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowCornerTopLeft.Position = UDim2.fromScale(0.08, 0.08)\n\tbackShadowCornerTopLeft.Size = UDim2.fromScale(0.03, 0.03)\n\tbackShadowCornerTopLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackShadowCornerTopLeft.BackgroundTransparency = 0.85\n\tbackShadowCornerTopLeft.BorderSizePixel = 0\n\tbackShadowCornerTopLeft.ZIndex = 0\n\tbackShadowCornerTopLeft.Parent = backShadow', '\tbackShadowRight.Parent = backShadow', '\tlocal backShadowCornerTopRight')
+  File "/tmp/pass74-lane/scripts/test/card_pass33_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass33_round12.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass33_round12.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, 'Back shadow corner top right', '\tlocal backShadowCornerTopRight = Instance.new("Frame")\n\tbackShadowCornerTopRight.Name = "Back shadow corner top right"\n\tbackShadowCornerTopRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowCornerTopRight.Position = UDim2.fromScale(0.89, 0.08)\n\tbackShadowCornerTopRight.Size = UDim2.fromScale(0.03, 0.03)\n\tbackShadowCornerTopRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackShadowCornerTopRight.BackgroundTransparency = 0.85\n\tbackShadowCornerTopRight.BorderSizePixel = 0\n\tbackShadowCornerTopRight.ZIndex = 0\n\tbackShadowCornerTopRight.Parent = backShadow', '\tbackShadowCornerTopLeft.ZIndex = 0', '\tlocal backShadowCornerBottomLeft')
+  File "/tmp/pass74-lane/scripts/test/card_pass33_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass33_round13.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass33_round13.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, 'Back shadow corner bottom left', '\tlocal backShadowCornerBottomLeft = Instance.new("Frame")\n\tbackShadowCornerBottomLeft.Name = "Back shadow corner bottom left"\n\tbackShadowCornerBottomLeft.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowCornerBottomLeft.Position = UDim2.fromScale(0.08, 0.91)\n\tbackShadowCornerBottomLeft.Size = UDim2.fromScale(0.03, 0.03)\n\tbackShadowCornerBottomLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackShadowCornerBottomLeft.BackgroundTransparency = 0.85\n\tbackShadowCornerBottomLeft.BorderSizePixel = 0\n\tbackShadowCornerBottomLeft.ZIndex = 0\n\tbackShadowCornerBottomLeft.Parent = backShadow', '\tbackShadowCornerTopRight.ZIndex = 0', '\tlocal backShadowCornerBottomRight')
+  File "/tmp/pass74-lane/scripts/test/card_pass33_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass33_round14.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass33_round14.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, 'Back shadow corner bottom right', '\tlocal backShadowCornerBottomRight = Instance.new("Frame")\n\tbackShadowCornerBottomRight.Name = "Back shadow corner bottom right"\n\tbackShadowCornerBottomRight.AnchorPoint = Vector2.new(0.5, 0.5)\n\tbackShadowCornerBottomRight.Position = UDim2.fromScale(0.89, 0.91)\n\tbackShadowCornerBottomRight.Size = UDim2.fromScale(0.03, 0.03)\n\tbackShadowCornerBottomRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\tbackShadowCornerBottomRight.BackgroundTransparency = 0.85\n\tbackShadowCornerBottomRight.BorderSizePixel = 0\n\tbackShadowCornerBottomRight.ZIndex = 0\n\tbackShadowCornerBottomRight.Parent = backShadow', '\tbackShadowCornerBottomLeft.ZIndex = 0', '\tlocal backDrop = Instance.new("Frame")')
+  File "/tmp/pass74-lane/scripts/test/card_pass33_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass33_guard (test_card_pass33_round20.T.test_pass33_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass33_round20.py", line 20, in test_pass33_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass34_round11.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass34_round11.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, 'Back spine upper neck', 'Back spine upper neck', '\tbackSpineFoot.Parent = backSpine', '\tlocal backSpineFootNeck')
+  File "/tmp/pass74-lane/scripts/test/card_pass34_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass34_round12.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass34_round12.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, 'Back spine lower neck', 'Back spine lower neck', '\tbackSpineTopNeck.ZIndex = 0', '\tlocal backInset = Instance.new("Frame")')
+  File "/tmp/pass74-lane/scripts/test/card_pass34_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass34_round13.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass34_round13.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, 'Back frame top rail', 'Back frame top rail', '\t\tframeCorner.Parent = back\n\tend', '\tlocal backFrameBaseRail')
+  File "/tmp/pass74-lane/scripts/test/card_pass34_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass34_round14.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass34_round14.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, 'Back frame base rail', 'Back frame base rail', '\tbackFrameTopRail.ZIndex = 0', '\tlocal holder = Instance.new("Frame")')
+  File "/tmp/pass74-lane/scripts/test/card_pass34_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass34_round15.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass34_round15.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, 'Back medallion end cap left', 'Back medallion end cap left', '\tbackMedallionBar.Parent = backMedallion', '\tlocal backMedallionBarCapRight')
+  File "/tmp/pass74-lane/scripts/test/card_pass34_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_round (test_card_pass34_round16.T.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass34_round16.py", line 13, in test_round
+    check_pin(self, COMP, MAP_COMP, 'Back medallion end cap right', 'Back medallion end cap right', '\tbackMedallionBarCapLeft.ZIndex = 1', '\tlocal backMedallionTop = Instance.new("Frame")')
+  File "/tmp/pass74-lane/scripts/test/card_pass34_pin.py", line 21, in check_pin
+    test.assertEqual(src.read_text(encoding="utf-8"), mapsrc.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass34_guard (test_card_pass34_round20.T.test_pass34_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass34_round20.py", line 20, in test_pass34_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass35_guard (test_card_pass35_round20.T.test_pass35_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass35_round20.py", line 20, in test_pass35_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass36_guard (test_card_pass36_round20.T.test_pass36_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass36_round20.py", line 20, in test_pass36_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass37_guard (test_card_pass37_round20.T.test_pass37_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass37_round20.py", line 20, in test_pass37_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass38_guard (test_card_pass38_round20.T.test_pass38_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass38_round20.py", line 20, in test_pass38_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_billboard_signature_covers_card_fields (test_card_pass3_round01.CardPass3Round01.test_billboard_signature_covers_card_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass3_round01.py", line 26, in test_billboard_signature_covers_card_fields
+    self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_unmet_card_scale_reset (test_card_pass3_round02.CardPass3Round02.test_unmet_card_scale_reset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass3_round02.py", line 24, in test_unmet_card_scale_reset
+    self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_billboard_backing_plate (test_card_pass3_round03.CardPass3Round03.test_billboard_backing_plate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass3_round03.py", line 34, in test_billboard_backing_plate
+    self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass3_static_polish_guard (test_card_pass3_round20.CardPass3Round20.test_pass3_static_polish_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass3_round20.py", line 41, in test_pass3_static_polish_guard
+    self.assertEqual(body, mapped.read_text(encoding="utf-8"), str(beta))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : /tmp/pass74-lane/projects/hidden-gems-beta/src/client/GirlCompanions.luau
+
+======================================================================
+FAIL: test_viewport_limit_helper_and_redraw (test_card_pass43_round09.T.test_viewport_limit_helper_and_redraw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass43_round09.py", line 12, in test_viewport_limit_helper_and_redraw
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass43_pin.py", line 26, in mirror
+    test.assertEqual(read(beta), read(mapped), "%s and %s must stay byte-identical" % (beta, mapped))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : /tmp/pass74-lane/projects/hidden-gems-beta/src/client/GirlCompanions.luau and /tmp/pass74-lane/projects/hidden-gems/Client/GirlCompanions.luau must stay byte-identical
+
+======================================================================
+FAIL: test_safe_reveal_guard (test_card_pass43_round10.T.test_safe_reveal_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass43_round10.py", line 12, in test_safe_reveal_guard
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass43_pin.py", line 26, in mirror
+    test.assertEqual(read(beta), read(mapped), "%s and %s must stay byte-identical" % (beta, mapped))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : /tmp/pass74-lane/projects/hidden-gems-beta/src/client/GirlCompanions.luau and /tmp/pass74-lane/projects/hidden-gems/Client/GirlCompanions.luau must stay byte-identical
+
+======================================================================
+FAIL: test_render_loop_limit (test_card_pass43_round11.T.test_render_loop_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass43_round11.py", line 12, in test_render_loop_limit
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass43_pin.py", line 26, in mirror
+    test.assertEqual(read(beta), read(mapped), "%s and %s must stay byte-identical" % (beta, mapped))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : /tmp/pass74-lane/projects/hidden-gems-beta/src/client/GirlCompanions.luau and /tmp/pass74-lane/projects/hidden-gems/Client/GirlCompanions.luau must stay byte-identical
+
+======================================================================
+FAIL: test_b_ignored_during_overlay (test_card_pass43_round12.T.test_b_ignored_during_overlay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass43_round12.py", line 12, in test_b_ignored_during_overlay
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass43_pin.py", line 26, in mirror
+    test.assertEqual(read(beta), read(mapped), "%s and %s must stay byte-identical" % (beta, mapped))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : /tmp/pass74-lane/projects/hidden-gems-beta/src/client/GirlCompanions.luau and /tmp/pass74-lane/projects/hidden-gems/Client/GirlCompanions.luau must stay byte-identical
+
+======================================================================
+FAIL: test_talk_open_attribute_guard (test_card_pass43_round13.T.test_talk_open_attribute_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass43_round13.py", line 12, in test_talk_open_attribute_guard
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass43_pin.py", line 26, in mirror
+    test.assertEqual(read(beta), read(mapped), "%s and %s must stay byte-identical" % (beta, mapped))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : /tmp/pass74-lane/projects/hidden-gems-beta/src/client/GirlCompanions.luau and /tmp/pass74-lane/projects/hidden-gems/Client/GirlCompanions.luau must stay byte-identical
+
+======================================================================
+FAIL: test_b_toggle_viewport_limit (test_card_pass43_round14.T.test_b_toggle_viewport_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass43_round14.py", line 12, in test_b_toggle_viewport_limit
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass43_pin.py", line 26, in mirror
+    test.assertEqual(read(beta), read(mapped), "%s and %s must stay byte-identical" % (beta, mapped))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : /tmp/pass74-lane/projects/hidden-gems-beta/src/client/GirlCompanions.luau and /tmp/pass74-lane/projects/hidden-gems/Client/GirlCompanions.luau must stay byte-identical
+
+======================================================================
+FAIL: test_viewport_slots_thresholds (test_card_pass44_round09.T.test_viewport_slots_thresholds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass44_round09.py", line 12, in test_viewport_slots_thresholds
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass44_pin.py", line 24, in mirror
+    test.assertEqual(read(beta), read(mapped), "%s and %s must stay byte-identical" % (beta, mapped))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : /tmp/pass74-lane/projects/hidden-gems-beta/src/client/GirlCompanions.luau and /tmp/pass74-lane/projects/hidden-gems/Client/GirlCompanions.luau must stay byte-identical
+
+======================================================================
+FAIL: test_apply_visibility_redraw (test_card_pass44_round10.T.test_apply_visibility_redraw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass44_round10.py", line 12, in test_apply_visibility_redraw
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass44_pin.py", line 24, in mirror
+    test.assertEqual(read(beta), read(mapped), "%s and %s must stay byte-identical" % (beta, mapped))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : /tmp/pass74-lane/projects/hidden-gems-beta/src/client/GirlCompanions.luau and /tmp/pass74-lane/projects/hidden-gems/Client/GirlCompanions.luau must stay byte-identical
+
+======================================================================
+FAIL: test_render_transition_restore (test_card_pass44_round11.T.test_render_transition_restore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass44_round11.py", line 12, in test_render_transition_restore
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass44_pin.py", line 24, in mirror
+    test.assertEqual(read(beta), read(mapped), "%s and %s must stay byte-identical" % (beta, mapped))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : /tmp/pass74-lane/projects/hidden-gems-beta/src/client/GirlCompanions.luau and /tmp/pass74-lane/projects/hidden-gems/Client/GirlCompanions.luau must stay byte-identical
+
+======================================================================
+FAIL: test_b_same_frame_visibility (test_card_pass44_round12.T.test_b_same_frame_visibility)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass44_round12.py", line 12, in test_b_same_frame_visibility
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass44_pin.py", line 24, in mirror
+    test.assertEqual(read(beta), read(mapped), "%s and %s must stay byte-identical" % (beta, mapped))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : /tmp/pass74-lane/projects/hidden-gems-beta/src/client/GirlCompanions.luau and /tmp/pass74-lane/projects/hidden-gems/Client/GirlCompanions.luau must stay byte-identical
+
+======================================================================
+FAIL: test_talk_flag_open_helper (test_card_pass44_round13.T.test_talk_flag_open_helper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass44_round13.py", line 12, in test_talk_flag_open_helper
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass44_pin.py", line 24, in mirror
+    test.assertEqual(read(beta), read(mapped), "%s and %s must stay byte-identical" % (beta, mapped))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : /tmp/pass74-lane/projects/hidden-gems-beta/src/client/GirlCompanions.luau and /tmp/pass74-lane/projects/hidden-gems/Client/GirlCompanions.luau must stay byte-identical
+
+======================================================================
+FAIL: test_edge_attribute_pcall (test_card_pass44_round14.T.test_edge_attribute_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass44_round14.py", line 12, in test_edge_attribute_pcall
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass44_pin.py", line 24, in mirror
+    test.assertEqual(read(beta), read(mapped), "%s and %s must stay byte-identical" % (beta, mapped))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : /tmp/pass74-lane/projects/hidden-gems-beta/src/client/GirlCompanions.luau and /tmp/pass74-lane/projects/hidden-gems/Client/GirlCompanions.luau must stay byte-identical
+
+======================================================================
+FAIL: test_late_talk_flag_path (test_card_pass44_round15.T.test_late_talk_flag_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass44_round15.py", line 12, in test_late_talk_flag_path
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass44_pin.py", line 24, in mirror
+    test.assertEqual(read(beta), read(mapped), "%s and %s must stay byte-identical" % (beta, mapped))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : /tmp/pass74-lane/projects/hidden-gems-beta/src/client/GirlCompanions.luau and /tmp/pass74-lane/projects/hidden-gems/Client/GirlCompanions.luau must stay byte-identical
+
+======================================================================
+FAIL: test_phone_lead_card_inside_viewport (test_card_pass45_round10.T.test_phone_lead_card_inside_viewport)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass45_round10.py", line 12, in test_phone_lead_card_inside_viewport
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass45_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_laptop_and_wide_placement (test_card_pass45_round11.T.test_laptop_and_wide_placement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass45_round11.py", line 12, in test_laptop_and_wide_placement
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass45_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_companion_anchor_follows_root (test_card_pass45_round12.T.test_companion_anchor_follows_root)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass45_round12.py", line 12, in test_companion_anchor_follows_root
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass45_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_respawn_reapplies_b_state (test_card_pass45_round13.T.test_respawn_reapplies_b_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass45_round13.py", line 12, in test_respawn_reapplies_b_state
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass45_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_cards_visible_helper (test_card_pass45_round14.T.test_cards_visible_helper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass45_round14.py", line 12, in test_cards_visible_helper
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass45_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_safe_band_placement (test_card_pass45_round16.T.test_safe_band_placement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass45_round16.py", line 12, in test_safe_band_placement
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass45_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_companion_reveal_event (test_card_pass47_round02.T.test_companion_reveal_event)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass47_round02.py", line 12, in test_companion_reveal_event
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass47_pin.py", line 23, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_companion_slots_do_not_overlap (test_card_pass47_round08.T.test_companion_slots_do_not_overlap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass47_round08.py", line 12, in test_companion_slots_do_not_overlap
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass47_pin.py", line 23, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_viewport_slot_limit (test_card_pass47_round09.T.test_viewport_slot_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass47_round09.py", line 12, in test_viewport_slot_limit
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass47_pin.py", line 23, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_companion_face_live_draw (test_card_pass47_round10.T.test_companion_face_live_draw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass47_round10.py", line 12, in test_companion_face_live_draw
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass47_pin.py", line 23, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_reveal_hidden_b_safe (test_card_pass47_round12.T.test_reveal_hidden_b_safe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass47_round12.py", line 12, in test_reveal_hidden_b_safe
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass47_pin.py", line 23, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_respawn_clears_trail (test_card_pass47_round15.T.test_respawn_clears_trail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass47_round15.py", line 12, in test_respawn_clears_trail
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass47_pin.py", line 23, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_companion_uses_roster_fallback (test_card_pass48_round06.T.test_companion_uses_roster_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass48_round06.py", line 12, in test_companion_uses_roster_fallback
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass48_pin.py", line 26, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_companion_live_merge_fields (test_card_pass48_round07.T.test_companion_live_merge_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass48_round07.py", line 12, in test_companion_live_merge_fields
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass48_pin.py", line 26, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_companion_unknown_id_safe (test_card_pass48_round08.T.test_companion_unknown_id_safe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass48_round08.py", line 12, in test_companion_unknown_id_safe
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass48_pin.py", line 26, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_companion_sig_and_fallback (test_card_pass48_round09.T.test_companion_sig_and_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass48_round09.py", line 12, in test_companion_sig_and_fallback
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass48_pin.py", line 26, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_companion_uses_cardart_by_id (test_card_pass48_round10.T.test_companion_uses_cardart_by_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass48_round10.py", line 14, in test_companion_uses_cardart_by_id
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass48_pin.py", line 26, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_style_and_mirrors (test_card_pass49_round20.T.test_style_and_mirrors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass49_round20.py", line 16, in test_style_and_mirrors
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass49_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_card_back_edge (test_card_pass4_round06.CardPass4Round06.test_card_back_edge)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass4_round06.py", line 30, in test_card_back_edge
+    self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_card_back_inset (test_card_pass4_round07.CardPass4Round07.test_card_back_inset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass4_round07.py", line 40, in test_card_back_inset
+    self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass4_guard (test_card_pass4_round20.CardPass4Round20.test_pass4_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass4_round20.py", line 38, in test_pass4_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_phone_offset_used (test_card_pass50_round01.T.test_phone_offset_used)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass50_round01.py", line 12, in test_phone_offset_used
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass50_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_wall_clearance (test_card_pass50_round02.T.test_wall_clearance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass50_round02.py", line 12, in test_wall_clearance
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass50_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_ground_clearance (test_card_pass50_round03.T.test_ground_clearance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass50_round03.py", line 12, in test_ground_clearance
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass50_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_cliff_edge_pullback (test_card_pass50_round04.T.test_cliff_edge_pullback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass50_round04.py", line 12, in test_cliff_edge_pullback
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass50_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_head_clearance (test_card_pass50_round05.T.test_head_clearance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass50_round05.py", line 12, in test_head_clearance
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass50_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_facing_and_upright (test_card_pass50_round06.T.test_facing_and_upright)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass50_round06.py", line 12, in test_facing_and_upright
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass50_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_trail_dt_guard (test_card_pass50_round07.T.test_trail_dt_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass50_round07.py", line 12, in test_trail_dt_guard
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass50_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_respawn_hide_restore (test_card_pass50_round08.T.test_respawn_hide_restore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass50_round08.py", line 12, in test_respawn_hide_restore
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass50_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_b_hide_show (test_card_pass50_round09.T.test_b_hide_show)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass50_round09.py", line 12, in test_b_hide_show
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass50_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_rebuild_sweeps_orphans (test_card_pass50_round10.T.test_rebuild_sweeps_orphans)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass50_round10.py", line 12, in test_rebuild_sweeps_orphans
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass50_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_missing_girl_rebuilds (test_card_pass50_round11.T.test_missing_girl_rebuilds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass50_round11.py", line 12, in test_missing_girl_rebuilds
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass50_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_companion_party_sanitize (test_card_pass50_round12.T.test_companion_party_sanitize)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass50_round12.py", line 12, in test_companion_party_sanitize
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass50_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_companion_resolves_live_row (test_card_pass50_round13.T.test_companion_resolves_live_row)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass50_round13.py", line 12, in test_companion_resolves_live_row
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass50_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_companion_same_face_draw (test_card_pass50_round14.T.test_companion_same_face_draw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass50_round14.py", line 14, in test_companion_same_face_draw
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass50_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_companion_live_fields (test_card_pass50_round15.T.test_companion_live_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass50_round15.py", line 12, in test_companion_live_fields
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass50_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_style_and_locked_constants (test_card_pass51_round20.T.test_style_and_locked_constants)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass51_round20.py", line 15, in test_style_and_locked_constants
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_removing_clears_trail_and_token (test_card_pass57_round10.T.test_removing_clears_trail_and_token)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass57_round10.py", line 11, in test_removing_clears_trail_and_token
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_added_clear_before_wait (test_card_pass57_round11.T.test_added_clear_before_wait)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass57_round11.py", line 11, in test_added_clear_before_wait
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_respawn_token_guard (test_card_pass57_round12.T.test_respawn_token_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass57_round12.py", line 11, in test_respawn_token_guard
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_changed_redraw_is_guarded (test_card_pass57_round13.T.test_changed_redraw_is_guarded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass57_round13.py", line 11, in test_changed_redraw_is_guarded
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_billboard_back_drop (test_card_pass5_round01.CardPass5Round01.test_billboard_back_drop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass5_round01.py", line 34, in test_billboard_back_drop
+    self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_billboard_uses_bond_fraction (test_card_pass5_round12.CardPass5Round12.test_billboard_uses_bond_fraction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass5_round12.py", line 24, in test_billboard_uses_bond_fraction
+    self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass5_guard (test_card_pass5_round20.CardPass5Round20.test_pass5_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass5_round20.py", line 43, in test_pass5_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reveal_overlay_helper (test_card_pass60_round11.T.test_reveal_overlay_helper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass60_round11.py", line 11, in test_reveal_overlay_helper
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_b_guard_reveal_only (test_card_pass60_round12.T.test_b_guard_reveal_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass60_round12.py", line 11, in test_b_guard_reveal_only
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_b_during_reveal_stays_hidden (test_card_pass60_round13.T.test_b_during_reveal_stays_hidden)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass60_round13.py", line 11, in test_b_during_reveal_stays_hidden
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_b_does_not_replay_reveal (test_card_pass60_round14.T.test_b_does_not_replay_reveal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass60_round14.py", line 11, in test_b_does_not_replay_reveal
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_talk_overlay_still_blocks_b (test_card_pass60_round15.T.test_talk_overlay_still_blocks_b)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass60_round15.py", line 11, in test_talk_overlay_still_blocks_b
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_companion_party_drops_missing_girls (test_card_pass60_round16.T.test_companion_party_drops_missing_girls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass60_round16.py", line 11, in test_companion_party_drops_missing_girls
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_no_nil_girl_or_wrong_companion (test_card_pass60_round20.T.test_no_nil_girl_or_wrong_companion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass60_round20.py", line 18, in test_no_nil_girl_or_wrong_companion
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_talk_close_no_attribute_writer (test_card_pass61_round19.T.test_talk_close_no_attribute_writer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass61_round19.py", line 16, in test_talk_close_no_attribute_writer
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_enforce_single_cards (test_card_pass62_round09.T.test_enforce_single_cards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass62_round09.py", line 11, in test_enforce_single_cards
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_b_clears_smoothed_on_return (test_card_pass62_round10.T.test_b_clears_smoothed_on_return)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass62_round10.py", line 11, in test_b_clears_smoothed_on_return
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_redraw_enforces_once (test_card_pass62_round11.T.test_redraw_enforces_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass62_round11.py", line 11, in test_redraw_enforces_once
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_phone_slot_limit_one (test_card_pass62_round12.T.test_phone_slot_limit_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass62_round12.py", line 11, in test_phone_slot_limit_one
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_b_during_reveal_after_page_closed (test_card_pass62_round13.T.test_b_during_reveal_after_page_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass62_round13.py", line 11, in test_b_during_reveal_after_page_closed
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_page_close_mid_reveal_and_return (test_card_pass62_round14.T.test_page_close_mid_reveal_and_return)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass62_round14.py", line 18, in test_page_close_mid_reveal_and_return
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_style_mirrors_and_all_43 (test_card_pass62_round20.T.test_style_mirrors_and_all_43)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass62_round20.py", line 15, in test_style_mirrors_and_all_43
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass51_pin.py", line 25, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_back_drop_edge (test_card_pass6_round01.CardPass6Round01.test_back_drop_edge)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass6_round01.py", line 33, in test_back_drop_edge
+    self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_billboard_sig_extra_fields (test_card_pass6_round16.CardPass6Round16.test_billboard_sig_extra_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass6_round16.py", line 33, in test_billboard_sig_extra_fields
+    self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass6_guard (test_card_pass6_round20.CardPass6Round20.test_pass6_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass6_round20.py", line 46, in test_pass6_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_zone_snap_helper (test_card_pass70_round01.T.test_zone_snap_helper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass70_round01.py", line 12, in test_zone_snap_helper
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass49_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_travel_one_copy (test_card_pass70_round04.T.test_travel_one_copy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass70_round04.py", line 12, in test_travel_one_copy
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass49_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_source_shape (test_card_pass70_round18.T.test_source_shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass70_round18.py", line 12, in test_source_shape
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass49_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_final_report (test_card_pass70_round20.T.test_final_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass70_round20.py", line 14, in test_final_report
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass49_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_party_spacing_helper (test_card_pass71_round01.T.test_party_spacing_helper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass71_round01.py", line 12, in test_party_spacing_helper
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass49_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_report_rules (test_card_pass71_round16.T.test_report_rules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass71_round16.py", line 18, in test_report_rules
+    mirror(self, a, b)
+  File "/tmp/pass74-lane/scripts/test/card_pass49_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_source_shape (test_card_pass71_round18.T.test_source_shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass71_round18.py", line 12, in test_source_shape
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass49_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_final_report (test_card_pass71_round20.T.test_final_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass71_round20.py", line 15, in test_final_report
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass49_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_route_guard_helper (test_card_pass72_round01.T.test_route_guard_helper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass72_round01.py", line 12, in test_route_guard_helper
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass49_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_travel_mirror_and_old_hooks (test_card_pass72_round12.T.test_travel_mirror_and_old_hooks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass72_round12.py", line 12, in test_travel_mirror_and_old_hooks
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass49_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_report_rules (test_card_pass72_round17.T.test_report_rules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass72_round17.py", line 18, in test_report_rules
+    mirror(self, a, b)
+  File "/tmp/pass74-lane/scripts/test/card_pass49_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_report_outside_notes (test_card_pass72_round18.T.test_report_outside_notes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass72_round18.py", line 14, in test_report_outside_notes
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass49_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_source_shape (test_card_pass72_round19.T.test_source_shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass72_round19.py", line 12, in test_source_shape
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass49_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_full_model_and_report (test_card_pass72_round20.T.test_full_model_and_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass72_round20.py", line 23, in test_full_model_and_report
+    mirror(self, COMP, MAP_COMP)
+  File "/tmp/pass74-lane/scripts/test/card_pass49_pin.py", line 24, in mirror
+    case.assertEqual(read(a), read(b), f"{a.name} differs from map copy {b.name}")
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it. : GirlCompanions.luau differs from map copy GirlCompanions.luau
+
+======================================================================
+FAIL: test_mirror_pairs_all_same (test_card_pass73_round17.T.test_mirror_pairs_all_same)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass73_round17.py", line 14, in test_mirror_pairs_all_same
+    self.assertTrue(same, f"{name} differs: {a} vs {b}")
+AssertionError: False is not true : GirlCompanions differs: /tmp/pass74-lane/projects/hidden-gems-beta/src/client/GirlCompanions.luau vs /tmp/pass74-lane/projects/hidden-gems/Client/GirlCompanions.luau
+
+======================================================================
+FAIL: test_closeout_test_only_and_summary_owner_studio (test_card_pass73_round20.T.test_closeout_test_only_and_summary_owner_studio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass73_round20.py", line 17, in test_closeout_test_only_and_summary_owner_studio
+    self.assertTrue(all(same for _, _, _, same in mirror_pairs()))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_all_lane_pairs_byte_identical (test_card_pass74_lane_collected.T.test_all_lane_pairs_byte_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass74_lane_collected.py", line 28, in test_all_lane_pairs_byte_identical
+    self.assertEqual(a.read_bytes(), b.read_bytes(), f"{name} differs between BETA and map copy")
+AssertionError: b'--![61564 chars] "on" or "off"))\nend)\n' != b'--![61564 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n' : GirlCompanions differs between BETA and map copy
+
+======================================================================
+FAIL: test_status_script_one_run_pairs (test_card_pass74_round01.T.test_status_script_one_run_pairs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass74_round01.py", line 13, in test_status_script_one_run_pairs
+    self.assertEqual(r.returncode, 0, r.stderr)
+AssertionError: 1 != 0 : 
+
+======================================================================
+FAIL: test_status_guards (test_card_pass74_round02.T.test_status_guards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass74_round02.py", line 13, in test_status_guards
+    self.assertEqual(r.returncode, 0, r.stderr)
+AssertionError: 1 != 0 : 
+
+======================================================================
+FAIL: test_status_count_mirror (test_card_pass74_round03.T.test_status_count_mirror)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass74_round03.py", line 13, in test_status_count_mirror
+    self.assertEqual(r.returncode, 0, r.stderr)
+AssertionError: 1 != 0 : 
+
+======================================================================
+FAIL: test_status_summary_ok_and_fail (test_card_pass74_round05.T.test_status_summary_ok_and_fail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass74_round05.py", line 14, in test_status_summary_ok_and_fail
+    self.assertTrue(lines[-1].startswith("CARD LANE STATUS: OK"), lines[-1])
+AssertionError: False is not true : CARD LANE STATUS: FAIL - 1 pair(s) DIFF
+
+======================================================================
+FAIL: test_status_does_not_write_lane_files (test_card_pass74_round16.T.test_status_does_not_write_lane_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass74_round16.py", line 13, in test_status_does_not_write_lane_files
+    self.assertEqual(r.returncode, 0, r.stderr)
+AssertionError: 1 != 0 : 
+
+======================================================================
+FAIL: test_count_mirror_after_added_tests (test_card_pass74_round18.T.test_count_mirror_after_added_tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass74_round18.py", line 13, in test_count_mirror_after_added_tests
+    self.assertEqual(r.returncode, 0, r.stderr)
+AssertionError: 1 != 0 : 
+
+======================================================================
+FAIL: test_all_lane_pairs_byte_identical (test_card_pass74_round19.T.test_all_lane_pairs_byte_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass74_round19.py", line 14, in test_all_lane_pairs_byte_identical
+    self.assertTrue(same, f"{name} differs: {a} vs {b}")
+AssertionError: False is not true : GirlCompanions differs: /tmp/pass74-lane/projects/hidden-gems-beta/src/client/GirlCompanions.luau vs /tmp/pass74-lane/projects/hidden-gems/Client/GirlCompanions.luau
+
+======================================================================
+FAIL: test_test_only_and_wrapper_runs (test_card_pass74_round20.T.test_test_only_and_wrapper_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass74_round20.py", line 14, in test_test_only_and_wrapper_runs
+    self.assertEqual(r.returncode, 0, r.stderr)
+AssertionError: 1 != 0 : 
+
+======================================================================
+FAIL: test_companion_changed_guard (test_card_pass7_round05.CardPass7Round05.test_companion_changed_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass7_round05.py", line 38, in test_companion_changed_guard
+    self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_party_list_and_key (test_card_pass7_round06.CardPass7Round06.test_party_list_and_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass7_round06.py", line 45, in test_party_list_and_key
+    self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_companion_girl_lookup (test_card_pass7_round07.CardPass7Round07.test_companion_girl_lookup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass7_round07.py", line 34, in test_companion_girl_lookup
+    self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_card_back_rim_line (test_card_pass7_round16.CardPass7Round16.test_card_back_rim_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass7_round16.py", line 45, in test_card_back_rim_line
+    self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_state_fetch_guard (test_card_pass7_round18.CardPass7Round18.test_state_fetch_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass7_round18.py", line 51, in test_state_fetch_guard
+    self.assertEqual(COMP.read_text(encoding="utf-8"), MAP_COMP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass7_guard (test_card_pass7_round20.CardPass7Round20.test_pass7_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass7_round20.py", line 39, in test_pass7_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_back_shadow_before_drop (test_card_pass8_round01.CardPass8Round01.test_back_shadow_before_drop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass8_round01.py", line 37, in test_back_shadow_before_drop
+    self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass8_guard (test_card_pass8_round20.CardPass8Round20.test_pass8_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass8_round20.py", line 42, in test_pass8_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_back_shadow_edge (test_card_pass9_round01.CardPass9Round01.test_back_shadow_edge)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass9_round01.py", line 32, in test_back_shadow_edge
+    self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pass9_guard (test_card_pass9_round20.CardPass9Round20.test_pass9_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_pass9_round20.py", line 40, in test_pass9_guard
+    self.assertEqual(beta.read_text(encoding="utf-8"), mapped.read_text(encoding="utf-8"))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_card_lane_copies_match_and_forbidden_rules_stay (test_card_redesign_2.ParityAndFrames.test_card_lane_copies_match_and_forbidden_rules_stay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass74-lane/scripts/test/test_card_redesign_2.py", line 317, in test_card_lane_copies_match_and_forbidden_rules_stay
+    self.assertEqual(read(COMPANIONS), read(MAP_COMPANIONS))
+AssertionError: '--!n[61563 chars] "on" or "off"))\nend)\n' != '--!n[61563 chars] "on" or "off"))\nend)\n\n-- pass74 lane scratch broken byte\n'
+Diff is 61079 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1629 tests in 13.851s
+
+FAILED (failures=188, skipped=34)
