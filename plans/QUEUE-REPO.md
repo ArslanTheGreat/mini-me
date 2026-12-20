@@ -1,3 +1,7 @@
+## 2026-12-19 19:48 CST (Saturday) - NPC audit pass 64 closed (TEST ONLY)
+
+- NPC audit pass 64 landed on base 647cd1e69 with fix/tests 8deda5ed2: HintBannerActive plus cleared HintBannerX/Y/W/H when guide hidden or banner down, live rect published only for the hint that actually shows, TalkBox reads the active live rect only, narrow two-row phone fit checked, and scratch one-byte hash guard proof fails then restores; HudLayout read-only and untouched; 20 fail-first then focused 20 OK, all NPC 1292 OK (skipped=172), count mirror 10875, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass64/, doc NPC-AUDIT-PASS64.md.
+
 ## 2026-12-19 19:34 CST (Saturday) - NPC audit pass 63 closed (TEST ONLY)
 
 - NPC audit pass 63 landed on fresh origin merge 32311e500 (pickaxe feel pass 107 kept) with fix/tests 0e36bde7e: removed only our pass 62 HudLayout.hintBanner from BETA and map copies, kept Boofy round 14/16 bar work, moved banner rect publication to GuidanceHud attributes read by TalkBox, logged the BOARD-BOOFY HUD note, added the 13-file/26-copy sha256 guard manifest and re-ran pass 62 behaviours; 20 fail-first then focused 20 OK, all NPC 1272 OK (skipped=172), count mirror 10815, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass63/, doc NPC-AUDIT-PASS63.md.

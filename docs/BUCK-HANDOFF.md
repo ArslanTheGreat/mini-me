@@ -1,3 +1,9 @@
+## Update 2026-12-19 19:48 CST (Saturday) (BUCK) - NPC audit pass 64 closed (TEST ONLY)
+
+- **Pass 64 closed (TEST ONLY), 0 Studio Play frames.** Fix/tests `8deda5ed2` on base `647cd1e69`. GuidanceHud adds HintBannerActive and clear zeros when banner/guide/GUI hidden, publishes live rect only for shown hint, TalkBox reads active live rect only; narrow two-row phone fit checked; HudLayout untouched at ffa0; only GuidanceHud hash recorded update; scratch one-byte guard proof fails then restores.
+- **Checks:** fail-first 20 of 20 failed; focused pass 64 20 OK; pass 62/63/64 60 OK; all NPC 1292 OK (skipped=172); old pass 5x 220 OK (skipped=17), pass 60/61 40 OK; proof ledger clean; `QUEUE OK`; 20 TEST ONLY ledger rows; count mirror 10875.
+- **Owed / next:** TahaLaptop Studio Play check of `docs/NPC-AUDIT-PASS64.md` items 1-5 plus earlier pass checklists; HudLayout/SAVE-LOCK/protected files/movement/mine untouched; no Studio writes, no save, no publish.
+
 ## Update 2026-12-19 19:34 CST (Saturday) (BUCK) - NPC audit pass 63 closed (TEST ONLY)
 
 - **Pass 63 closed (TEST ONLY), 0 Studio Play frames.** Fix/tests `0e36bde7e` on fresh origin merge `32311e500` (pickaxe feel pass 107 kept). Removed only our pass 62 `HudLayout.hintBanner` from BETA/map HudLayout, kept Boofy round 14/16 bar work, moved banner rect publication to GuidanceHud attributes read by TalkBox, logged BOARD-BOOFY HUD note, recorded 13 read-only names across 26 BETA/map sha256 hashes; updated pass 62 rounds 06/07/10/20 to the new contract and re-ran pass 62 behaviours.

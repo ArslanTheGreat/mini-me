@@ -1,0 +1,10 @@
+{
+  "round": 9,
+  "title": "bannerRectNow matches live layout",
+  "fault": "Fallback publish before layout could drift from the drawn banner rect.",
+  "fix": "bannerRectNow uses the live viewport and guide panel width; layout stores hintBannerRect and publishes the same rect.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

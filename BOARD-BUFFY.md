@@ -1,3 +1,10 @@
+### [2026-12-19 19:48] FROM: BUCK
+
+**claim holds; NPC audit pass 64 closed: banner active/clear attributes, shown-hint live rect, TalkBox live fit and scratch hash guard proof; TEST ONLY**
+
+Fix/tests 8deda5ed2 on base 647cd1e69: GuidanceHud sets HintBannerActive and clears X/Y/W/H when banner or guide is hidden, publishes only the shown hint's live rect, TalkBox reads active live rect only, HudLayout stays read-only at ffa0, scratch one-byte copies fail then restore.
+20 fail-first then 20 OK; pass 62/63/64 60 OK; all NPC 1292 OK (skipped=172); old pass 5x 220 OK, pass 60/61 40 OK; 20 TEST ONLY ledger rows; proof captures/npc-audit-pass64/; doc docs/NPC-AUDIT-PASS64.md; count mirror 10875; 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 19:34] FROM: BUCK
 
 **claim holds; NPC audit pass 63 closed: our HudLayout hintBanner reverted, GuidanceHud publishes banner rect, BOARD-BOOFY HUD note and 13-file hash guard; TEST ONLY**

@@ -1,0 +1,10 @@
+{
+  "round": 1,
+  "title": "Clear hint banner attributes",
+  "fault": "HintBannerX/Y/W/H stayed published when no banner was on screen.",
+  "fix": "Added clearHintBanner setting HintBannerActive false and X/Y/W/H to 0; called at init, clear, timer hide and hidden states.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

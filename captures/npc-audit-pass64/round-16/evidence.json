@@ -1,0 +1,10 @@
+{
+  "round": 16,
+  "title": "Scratch HudLayout one byte fails then restores",
+  "fault": "Hash guard must bite on a scratch copy without touching the real read-only file.",
+  "fix": "Temp copy of HudLayout passes, one flipped byte fails the guard for that path, restore passes; real sha256 unchanged.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

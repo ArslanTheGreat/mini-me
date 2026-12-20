@@ -1,0 +1,10 @@
+{
+  "round": 4,
+  "title": "clearHints clears published rect",
+  "fault": "Clearing hints left the old rect attributes behind.",
+  "fix": "clearHints hides the banner and calls clearHintBanner so TalkBox sees no banner.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

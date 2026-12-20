@@ -1,0 +1,10 @@
+{
+  "round": 6,
+  "title": "TalkBox ignores inactive or zero rect",
+  "fault": "TalkBox could read an inactive or stale rect.",
+  "fix": "publishedHintBanner requires HintBannerActive true, live numeric rect and positive width and height.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
