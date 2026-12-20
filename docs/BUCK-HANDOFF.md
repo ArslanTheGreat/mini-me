@@ -1,3 +1,5 @@
+**Owner decision pack for Arslan:** `docs/OWNER-DECISIONS.md` - 16 labelled decisions (12 plain fault fixes, 4 taste), one-screen summary, real numbers, do-nothing result and one recommendation each. Answer by label and letter. Added in Pickaxe Feel Pass 111 (TEST ONLY, docs only).
+
 ## Update 2026-12-19 19:54 CST (Saturday) (BUCK) - pickaxe feel pass 110 lane close-out (TEST ONLY)
 
 - **Pass 110 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS110.md`: close-out commit `75a462cfc` on base `26646afc4`. No new behaviour, no lane source edits; Byte-identical BETA/map `PickaxeCarry.luau` hash `8c60774110486de2` and `PickaxeJuiceClient.luau` hash `5d12a3da7253bdc5`, Client size 262692; shared `PickaxeJuice.luau` hash `3a55f902fdc2262a`, size 39766. Protected `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, `MineLifeClient.luau`, `Save.luau`, `Config.luau`, `PhysicalMining`, `PickaxeLadder`, `PickaxeTiers`, ride, movement, mine, origin files and Boofy HUD untouched. Curve option A/B/C stays Arslan's.

@@ -1,3 +1,5 @@
+**Owner decision pack for Arslan:** `docs/OWNER-DECISIONS.md` - 16 labelled decisions (12 plain fault fixes, 4 taste), one-screen summary, real numbers and one recommendation each. Pickaxe Feel Pass 111 (TEST ONLY, docs only).
+
 ## 2026-12-19 19:54 CST (Saturday) - pickaxe feel pass 110 lane close-out (TEST ONLY)\n\n- Pass 110 close-out `75a462cfc`: no new behaviour, no lane source edits; Carry hash 8c60774110486de2, Juice Client hash 5d12a3da7253bdc5. One ordered session 7/7 confirmed. Full pickaxe suite twice identical: 2521 tests 195 failures 56 errors skipped 227, 251 same names, no flaky. 12 Pickaxe BETA/map pairs: 9 identical, 3 protected mismatches (Ladder/Swing/Tiers) Pass 98 Part A report only. Readable Arslan summary in docs/PICKAXE-FEEL-PASS110.md. 20 fail-first then 20 OK; pass 95-98 20 outside-lane failures; parser skipped 3; ledger/queue clean; count 10895; proof captures/pickaxe-feel-pass110/. TEST ONLY, 0 Studio Play frames, no save, no publish.\n\n## 2026-12-19 19:42 CST (Saturday) - pickaxe feel pass 109 closed (TEST ONLY)
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 75: artist art contract and dropped-art checker
 

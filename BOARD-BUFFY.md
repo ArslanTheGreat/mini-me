@@ -1,3 +1,9 @@
+### [2026-12-19 20:07 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 111: one owner decision pack docs/OWNER-DECISIONS.md answers all 16 open items in one message**
+
+Owner decision pack: docs/OWNER-DECISIONS.md. 16 decisions (12 plain fault fixes, 4 taste; 12 block work now, 4 can wait), one short label each, one-screen phone summary, real numbers, do-nothing effect and one recommendation per item. TEST ONLY, docs only; no player source, protected file, ladder, card art or Gemkin data changed.
+
 ### [2026-12-19 19:55 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 110 lane close-out: one ordered session 7/7, full suite twice identical and no flaky, 9/12 pairs identical with 3 protected mismatches reported, Arslan summary written; TEST ONLY, no new behaviour**
