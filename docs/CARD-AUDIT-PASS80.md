@@ -56,5 +56,9 @@ Four card text taste calls stay open for Arslan, each can wait: TEXT-CASE (recom
 - Focused pass 80 after the page edit and close-out: `captures/card-audit-pass80/focused.log` 20 OK.
 - Pass 111 decision pack 20 tests re-run: `captures/card-audit-pass80/pass111.log` 20 OK.
 - Card suite: `captures/card-audit-pass80/card-suite.log` Ran 1747 tests OK (skipped=34).
-- Report, captures, 20 TEST ONLY ledger rows, queue, handoff, where, current, count mirror 11258 and Central-time FROM: BUCK heading close the pass.
+- Report, captures, 20 TEST ONLY ledger rows, queue, handoff, where, current, count mirror 11258 at close-out (11298 after the fresh origin merge) and Central-time FROM: BUCK heading close the pass.
 - `proof_ledger --check` clean; `queue_check.py` `QUEUE OK`; status count mirror OK.
+
+## Fresh origin check before push
+
+Origin `cdd981a7f` (pickaxe feel pass 114 and NPC audit pass 68) merged keeping both sides in `6e79e6d70`. Conflicting board, README, handoff, current, queue and progress checks kept both sides; merged count mirror `11298` Python tests (origin 11278 + 20 pass 80). Focused pass 80 20 OK; pass 111 pack 20 OK; proof ledger clean; `QUEUE OK`; `CARD LANE STATUS: OK` 8/8 pairs SAME, count mirror OK; mirror and heading tests 7 OK. TEST ONLY, 0 Studio Play frames, docs only.
