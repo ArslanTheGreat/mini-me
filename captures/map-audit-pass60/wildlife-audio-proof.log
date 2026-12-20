@@ -1,0 +1,21 @@
+REAL Wildlife.luau LOADED: creatures=19
+REAL SoundAssets.luau LOADED: cues=21
+ZONE CHANGES OK: 10
+folders per player: 1
+sound sets per player: 1
+sounds after ten changes: 2 [WildlifeCue_pine_stag,WildlifeCue_sky_ray]
+duplicateSounds=0
+oldFolders=0
+LEAVE CUE OK: left listener cleanup, other listener unchanged
+leftCueStopped=1
+leftFolderCleaned=1
+otherPlayerUnchanged=1
+otherPlaysBefore: 1
+otherPlaysAfter: 1
+MISSING CUE SKIPPED OK
+warnings=1
+missingCueSkipped=1
+otherCuesPlay=1
+noError=1
+other sounds: WildlifeCue_sky_ray
+PASS60 WILDLIFE AUDIO PROOF OK: ten zone changes one folder, one sound set, missing cue one warning, leave cleans one player only

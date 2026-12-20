@@ -1,0 +1,19 @@
+# Map audit pass 60 proofs (TEST ONLY)
+
+Pass 60 is 20 fresh TEST ONLY rounds for the map sound lanes on main `465331df4`, claimed with a Central-time `FROM: BUCK` heading before edits. Fix/tests commit `9e47005fd`. Targets: (1) full TravelDoors headless run with real `TravelDoors.luau` and real `Config.Warp` data proves walk cue, ride cue, fast retry no double play, disabled door silent and rolloff at edge range; (2) ten zone changes keep exactly one wildlife audio folder per player with one set of Sounds and no leak; (3) a cue whose SoundAsset id does not exist skips quietly with at most one warning and does not break the rest of the zone audio; (4) a player who leaves mid-cue stops their cue and cleans their folder while other players hear no change. Scope: map sound lanes only. Mine, mine mouth, seams, colours and payout were not touched. Movement stayed closed; `FootIK.luau`, `Locomotion.luau` and `PlayerMoves.luau` parse errors are reported only and were not edited. Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau` and `PickaxeJuice.luau` were untouched. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+Pairs: `projects/hidden-gems/src/server/Wildlife.luau` is map-only with no BETA copy. `projects/hidden-gems/Server/TravelDoors.luau` and `projects/hidden-gems-beta/src/server/TravelDoors.luau` are byte-identical after the same disabled-door guard in both copies; there is no origin BETA-only mine block in this file, so no BETA/map difference applies.
+
+Checks:
+- Failing first: `fail-first.log` -> `Ran 20 tests in 0.005s FAILED (failures=5, errors=15)`; all 20 new tests failed before source edits and proof logs.
+- Focused pass 60: `focused.log` -> `Ran 20 tests in 0.002s OK`.
+- Real TravelDoors headless proof: `traveldoors-headless-proof.log` -> `PASS60 TRAVELDOORS HEADLESS PROOF OK: walk cue, ride cue, fast retry no double play, disabled door silent, rolloff edge`; real `TravelDoors.luau` loaded with real `Config.Warp` values (Wellmouth 102583151469622, HollowLanterns 107283362385679, LostMeridian 86033568702773, cooldown 8), two doors built; walk cue `plays=1`, fast retry `FAST RETRY NO DOUBLE PLAY: 1`, ride cue speed 1.15 `plays=1`, disabled prompt `DISABLED DOOR PASS PLAYS: 0`, rolloff min 12 max 48 near 1.000 edge 0.000 far 0.000.
+- Real Wildlife audio proof: `wildlife-audio-proof.log` -> `PASS60 WILDLIFE AUDIO PROOF OK: ten zone changes one folder, one sound set, missing cue one warning, leave cleans one player only`; real `Wildlife.luau`, real Wildlife data and real `SoundAssets` loaded, 19 creatures built; ten zone changes give folders per player 1, sound sets per player 1, duplicateSounds 0, oldFolders 0; missing `ReefPulse` id gives warnings 1, missingCueSkipped 1, otherCuesPlay 1, noError 1; leaving player gives leftCueStopped 1, leftFolderCleaned 1, otherPlayerUnchanged 1, otherPlaysBefore 1, otherPlaysAfter 1.
+- Pass 59 focused: `pass59-focused.log` -> `Ran 20 tests in 0.002s OK`.
+- Pass 59 Wildlife headless proof still OK: `pass59-wildlife-proof.log` -> `PASS59 WILDLIFE HEADLESS PROOF OK: in range plays, out of range never plays, no arrival burst, two players own zone`.
+- Pass 59 respawn headless proof still OK: `pass59-respawn-proof.log` -> `PASS59 RESPAWN PROOF OK: spawn one clean bed, no duplicate effects or beds`.
+- Map suite: `map-suite.log` -> `Ran 1941 tests in 1.028s OK (skipped=825)`, 0 failures, 0 errors.
+- Luau parse check on edited files: `luau-parse.log` has 0 SyntaxError lines (TypeError unknown Roblox globals only). Existing outside-lane parse faults reported only.
+- Count mirror: 10314 (origin 10294 + 20 pass 60 tests) before any late origin merge.
+- Proof rounds `round-01` to `round-20` each hold `report.md`, `evidence.json` and `checks.log`; 20 `map pass 60` TEST ONLY ledger rows; doc `docs/MAP-AUDIT-PASS60.md`.
+- Real Studio Play proof on TahaLaptop is owed: 0 Studio Play frames in this cloud chat.
