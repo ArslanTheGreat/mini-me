@@ -6,3 +6,4 @@
 - `heading.log`: Central-time FROM: BUCK board heading output.
 - `proof-ledger.log`, `queue.log`, `mirror-heading.log`: close-out checks.
 - 0 Studio Play frames, no Studio writes, no save, no publish.
+- `merge-heading.log`: second fresh origin merge `0596b8e77` in `8c71a782e` keeping pickaxe feel pass 104, final count 10555.

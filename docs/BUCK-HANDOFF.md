@@ -1,3 +1,7 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 70 second fresh origin merge `0596b8e77` in `8c71a782e` keeping both sides (TEST ONLY)
+
+- Pickaxe feel pass 104 kept alongside pass 70; conflicts resolved keeping both sides; merged test count mirror 10555 (10515 origin base + 20 pass 70 + 20 pass 104); BETA/map `GirlCompanions.luau` byte-identical; card suite 1544 OK (skipped=34); 20 pass 70 TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`; 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 70 closed: travel/zone snap, ride clearance, NPC prompt avoidance and respawn cleanup, focused 20 OK, card suite 1544 OK (skipped=34), 0 Studio Play frames (TEST ONLY)
 
 - Pass 70 base `b2ab1200c`; fix/tests `02d9ed294`; fresh origin `b09f7a88c` merged keeping both sides in `926499816` (map 61 and NPC 59 kept). `docs/CARD-AUDIT-PASS70.md`; `GirlCompanions.luau` BETA/map byte-identical; Save, HUD, protected pickaxe files, card art, Gemkin data, movement and mine untouched.

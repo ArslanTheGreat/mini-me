@@ -1,3 +1,10 @@
+### [2026-12-19 18:41] FROM: BUCK
+
+**claim holds: card audit pass 70 merged fresh origin main 0596b8e77 with pickaxe feel pass 104 keeping both sides, final count mirror 10555, card suite 1544 OK (skipped=34), 0 Play frames**
+
+Merge 8c71a782e keeps both sides; Target 1 travel/zone snap one card, Target 2 ride clearance and follow rate, Target 3 NPC prompt avoidance, Target 4 death/respawn cleanup with B hide still working; fix/tests 02d9ed294.
+20 fail-first TEST ONLY rounds, focused 20 OK, real proof captures/card-audit-pass70/, doc docs/CARD-AUDIT-PASS70.md, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, BETA/map GirlCompanions byte-identical, 0 Studio Play frames.
+
 ### [2026-12-19 18:37] FROM: BUCK
 
 **claim holds: card audit pass 70 closed, travel and zone snap, ride clearance, NPC prompt avoidance and respawn cleanup, 20 rounds OK, card suite 1544 OK (skipped=34), count mirror 10535, 0 Play frames**

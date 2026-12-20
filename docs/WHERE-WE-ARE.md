@@ -1,3 +1,7 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 70 second fresh origin merge `0596b8e77` in `8c71a782e` keeping both sides: count mirror 10555
+
+- Pickaxe feel pass 104 kept alongside pass 70; merged count mirror 10555 (10515 origin base + 20 pass 70 + 20 pass 104); card suite 1544 OK (skipped=34); proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 70 closed (TEST ONLY): focused 20 OK, card suite 1544 OK (skipped=34), count mirror 10535
 
 - Card audit pass 70 on base `b2ab1200c` at fix/tests `02d9ed294`, fresh origin/main `b09f7a88c` merged keeping both sides in `926499816`: travel/zone snap arrives once with no left-behind copy; riding keeps up or steps aside with no clipping or stuck pose; NPC prompt avoidance keeps card off walk path and prompt and never pushes into NPC; death/respawn hide + single-card cleanup leaves no ghost copy and B hide still works. 20 fail-first TEST ONLY rounds, focused 20 OK, card suite 1544 OK (skipped=34), real proof OK, count mirror 10535 (origin 10515 + 20 pass 70 tests), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass70/, doc docs/CARD-AUDIT-PASS70.md.
