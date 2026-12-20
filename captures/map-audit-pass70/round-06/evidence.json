@@ -1,0 +1,18 @@
+{
+  "pass": 70,
+  "round": 6,
+  "title": "extra failure row",
+  "mutation": "## Count per lane -> | fake_test (fake.Mod.fake) | fake | suite | yes | at origin |\n\n## Count per lan",
+  "broken_exit": 1,
+  "broken_output": [
+    "SUITE HEALTH CHECK FAILED",
+    " - failure table has 624 rows, regenerated 623"
+  ],
+  "clean_exit": 0,
+  "clean_output": [
+    "SUITE HEALTH CHECK OK"
+  ],
+  "result": "PASS",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

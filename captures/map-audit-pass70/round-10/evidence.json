@@ -1,0 +1,18 @@
+{
+  "pass": 70,
+  "round": 10,
+  "title": "wrong fault text",
+  "mutation": "| test_body_faces_the_camera_aim_before_the_swing (test_pickaxe_contact_pass337. -> | test_body_faces_the_camera_aim_before_the_swing (test_pickaxe_contact_pass337.",
+  "broken_exit": 1,
+  "broken_output": [
+    "SUITE HEALTH CHECK FAILED",
+    " - row 13 mismatch: doc=('test_body_faces_the_camera_aim_before_the_swing (test_pickaxe_contact_pass337.PickaxeContactPass337Test.test_body_faces_the_camera_aim_before_the_swing)', 'Expected old source line changed from the current file.', 'pickaxe') want=('test_body_faces_the_camera_aim_before_the_swing (test_pickaxe_contact_pass337.PickaxeContactPass337Test.test_body_faces_the_camera_aim_before_the_swing)', 'Expected old source line is missing from the current file.', 'pickaxe')"
+  ],
+  "clean_exit": 0,
+  "clean_output": [
+    "SUITE HEALTH CHECK OK"
+  ],
+  "result": "PASS",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

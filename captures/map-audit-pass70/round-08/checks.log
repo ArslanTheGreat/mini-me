@@ -1,0 +1,9 @@
+round 08 wrong at-origin flag in row
+fail-first exit=1
+SUITE HEALTH CHECK FAILED
+ - row 1 mismatch: doc=('test_closeout (test_card_pass77_round20.T.test_closeout)', 'Expected text is missing from current source: pass 77', 'card') want=('test_closeout (test_card_pass77_round20.T.test_closeout)', 'Expected text is missing from current source: pass 77', 'card')
+
+clean exit=0
+SUITE HEALTH CHECK OK
+
+TEST ONLY

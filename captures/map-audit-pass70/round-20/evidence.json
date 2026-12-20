@@ -1,0 +1,18 @@
+{
+  "pass": 70,
+  "round": 20,
+  "title": "missing suite lane count row",
+  "mutation": "| suite | 3 |\n -> ",
+  "broken_exit": 1,
+  "broken_output": [
+    "SUITE HEALTH CHECK FAILED",
+    " - lane count for suite: doc=None real=3"
+  ],
+  "clean_exit": 0,
+  "clean_output": [
+    "SUITE HEALTH CHECK OK"
+  ],
+  "result": "PASS",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

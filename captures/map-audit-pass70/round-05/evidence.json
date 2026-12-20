@@ -1,0 +1,18 @@
+{
+  "pass": 70,
+  "round": 5,
+  "title": "missing failure row",
+  "mutation": "| test_closeout (test_card_pass77_round20.T.test_closeout) | Expected text is mi -> ",
+  "broken_exit": 1,
+  "broken_output": [
+    "SUITE HEALTH CHECK FAILED",
+    " - failure table has 622 rows, regenerated 623"
+  ],
+  "clean_exit": 0,
+  "clean_output": [
+    "SUITE HEALTH CHECK OK"
+  ],
+  "result": "PASS",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

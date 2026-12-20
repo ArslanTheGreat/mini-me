@@ -1,0 +1,9 @@
+round 15 wrong run command
+fail-first exit=1
+SUITE HEALTH CHECK FAILED
+ - page missing required text: python3 -m unittest discover -s scripts/test
+
+clean exit=0
+SUITE HEALTH CHECK OK
+
+TEST ONLY

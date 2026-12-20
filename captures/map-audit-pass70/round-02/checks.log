@@ -1,0 +1,9 @@
+round 02 wrong failures count
+fail-first exit=1
+SUITE HEALTH CHECK FAILED
+ - page missing required text: Failures: 555
+
+clean exit=0
+SUITE HEALTH CHECK OK
+
+TEST ONLY

@@ -1,0 +1,18 @@
+{
+  "pass": 70,
+  "round": 19,
+  "title": "wrong total lane count",
+  "mutation": "| total | 623 | -> | total | 622 |",
+  "broken_exit": 1,
+  "broken_output": [
+    "SUITE HEALTH CHECK FAILED",
+    " - total count: doc=622 real=623"
+  ],
+  "clean_exit": 0,
+  "clean_output": [
+    "SUITE HEALTH CHECK OK"
+  ],
+  "result": "PASS",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

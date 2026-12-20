@@ -1,0 +1,18 @@
+{
+  "pass": 70,
+  "round": 13,
+  "title": "missing TEST ONLY",
+  "mutation": "TEST ONLY -> DOC ONLY",
+  "broken_exit": 1,
+  "broken_output": [
+    "SUITE HEALTH CHECK FAILED",
+    " - page missing required text: TEST ONLY"
+  ],
+  "clean_exit": 0,
+  "clean_output": [
+    "SUITE HEALTH CHECK OK"
+  ],
+  "result": "PASS",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

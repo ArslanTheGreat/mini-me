@@ -1,0 +1,18 @@
+{
+  "pass": 70,
+  "round": 3,
+  "title": "wrong errors count",
+  "mutation": "Errors: 68 -> Errors: 67",
+  "broken_exit": 1,
+  "broken_output": [
+    "SUITE HEALTH CHECK FAILED",
+    " - page missing required text: Errors: 68"
+  ],
+  "clean_exit": 0,
+  "clean_output": [
+    "SUITE HEALTH CHECK OK"
+  ],
+  "result": "PASS",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

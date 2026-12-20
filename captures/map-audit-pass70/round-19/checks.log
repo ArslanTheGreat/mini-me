@@ -1,0 +1,9 @@
+round 19 wrong total lane count
+fail-first exit=1
+SUITE HEALTH CHECK FAILED
+ - total count: doc=622 real=623
+
+clean exit=0
+SUITE HEALTH CHECK OK
+
+TEST ONLY

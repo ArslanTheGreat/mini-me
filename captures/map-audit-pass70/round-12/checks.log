@@ -1,0 +1,9 @@
+round 12 missing lane rule heading
+fail-first exit=1
+SUITE HEALTH CHECK FAILED
+ - page missing required text: Lane rule
+
+clean exit=0
+SUITE HEALTH CHECK OK
+
+TEST ONLY
