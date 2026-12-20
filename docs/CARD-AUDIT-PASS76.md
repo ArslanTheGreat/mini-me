@@ -1,6 +1,6 @@
 # Card Audit Pass 76 — hardening the art drop-in for Windows
 
-Base: `ecb67e624` (Card Audit Pass 75). Lane: CardArt, GirlCardsClient, GirlCompanions, GirlCards, FindTruth, FindGround and Roster plus their lane tests and docs. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. Boofy's 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau, card art, Gemkin data, movement and mine are untouched. Nothing was added under `assets/card-art` in the repo.
+Base: `ecb67e624` (Card Audit Pass 75). Fresh origin `8070a91c3` (pickaxe feel pass 110) merged keeping both sides in `36a87cef2` before push. Lane: CardArt, GirlCardsClient, GirlCompanions, GirlCards, FindTruth, FindGround and Roster plus their lane tests and docs. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. Boofy's 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau, card art, Gemkin data, movement and mine are untouched. Nothing was added under `assets/card-art` in the repo.
 
 ## Target 1 — case and duplicate names on Windows
 
@@ -66,6 +66,6 @@ Every one of the 43 look sentences matches the roster look data, and no two girl
 ## Proof and close-out
 
 - 20 fail-first rounds ran on clean base `ecb67e624` and all failed before pass 76 artifacts existed (`captures/card-audit-pass76/fail-first.log`, `failures=20`).
-- Focused pass 76 tests: 20 OK. Card suite: see `captures/card-audit-pass76/card-suite.log`. Count mirror updated in close-out.
+- Focused pass 76 tests: 20 OK. Card suite: see `captures/card-audit-pass76/card-suite.log`. Count mirror 10998 after the fresh origin merge.
 - Captures: `scratch.log`, `extras-ok.log`, `constants.log`, `look.log` in `captures/card-audit-pass76/`.
 - 20 TEST ONLY ledger rows, proof ledger check, queue check, board heading and count mirror handled in the close-out. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.

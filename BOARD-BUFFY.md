@@ -1,9 +1,21 @@
+### [2026-12-19 20:03] FROM: BUCK
+
+**claim holds: card audit pass 76 merged fresh origin main 8070a91c3 with pickaxe feel pass 110 keeping both sides, Windows art checker hardened, contract tied to CardArt constants, count mirror 10998, TEST ONLY 0 Play frames**
+
+Merge 36a87cef2 keeps both sides. Checker scripts/test/card_art_check.py catches WRONG CASE and DUPLICATE CASE names, ignores thumbs.db/.DS_Store/.png/notes.txt extras, reads CardArt.W/H and CardArt.ART_MAX_BYTES = 512 * 1024; contract docs/CARD-ART-CONTRACT.md 132 x 200, 33:50 and 512 KB match; 43 look lines match Roster look data and are unique; nothing added under assets/card-art.
+20 fail-first then focused 20 OK, card suite 1667 OK (skipped=34), 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, proof captures/card-audit-pass76/, doc docs/CARD-AUDIT-PASS76.md. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 20:02] FROM: BUCK
 
 **claim holds: card audit pass 76 closed, Windows art drop-in hardened: wrong-case and duplicate-case caught, extra files ignored, contract numbers tied to CardArt constants, 43 look lines already correct, count mirror 10978, TEST ONLY 0 Play frames**
 
 Checker scripts/test/card_art_check.py now gives WRONG CASE and DUPLICATE CASE lines for Windows names, accepts only exact lowercase .jpg, ignores thumbs.db, .DS_Store, .png and notes.txt extras, and reads CardArt.W/H and new byte-identical CardArt.ART_MAX_BYTES = 512 * 1024. Contract docs/CARD-ART-CONTRACT.md 132 x 200, 33:50 and 512 KB match those constants; all 43 look sentences match Roster look data and are unique.
 20 fail-first TEST ONLY rounds failed, focused 20 OK, card suite 1667 OK (skipped=34), proof captures/card-audit-pass76/, doc docs/CARD-AUDIT-PASS76.md, 20 TEST ONLY ledger rows, count mirror 10978, proof ledger clean, QUEUE OK, nothing added under assets/card-art. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 19:55 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 110 lane close-out: one ordered session 7/7, full suite twice identical and no flaky, 9/12 pairs identical with 3 protected mismatches reported, Arslan summary written; TEST ONLY, no new behaviour**
+
+Pass 110 lane close-out (TEST ONLY): one ordered session 7/7, full pickaxe suite twice identical 2521 tests 195 failures 56 errors skipped 227 no flaky, 12 Pickaxe BETA/map pairs 9 identical and 3 protected mismatches report only, readable Arslan summary in docs/PICKAXE-FEEL-PASS110.md; 20 fail-first then 20 OK; count mirror 10895; proof captures/pickaxe-feel-pass110/. No new behaviour, no lane source edits, protected and Boofy HUD untouched.
 
 ### [2026-12-19 19:53] FROM: BUCK
 

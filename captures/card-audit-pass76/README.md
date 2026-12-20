@@ -6,3 +6,4 @@
 - `constants.log`: CardArt.W/H/ART_MAX_BYTES match all 43 contract rows.
 - `look.log`: all 43 look sentences match Roster look data and are unique.
 - No files were added under assets/card-art in the repo.
+- `merge-heading.log`: fresh origin merge `8070a91c3` in `36a87cef2` keeping both sides, final count 10998.
