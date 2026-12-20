@@ -150,6 +150,15 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - Card art, Gemkin rows, find spacing, HUD toast, Save and Talk: `docs/CARD-AUDIT-PASS63.md`, pass 64, pass 66, pass 75 and `docs/CARD-ART-CONTRACT.md`.
 - Award: `docs/CARD-AUDIT-PASS59.md` owner note.
 
-## Close-out
+## Close-out (2026-12-19 20:08 CST (Saturday))
 
-Pass 111 is TEST ONLY: docs, tests and close-out only. No player source, protected file, ladder, card art or Gemkin data changed. 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched. Current checks: pending final runs.
+Close-out commit `e71cf510b`. Docs task only. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. No player source, protected file, ladder, card art or Gemkin data changed. Boofy HUD files untouched.
+
+### Checks
+- Fail-first before links and board heading existed: `Ran 20 tests in 0.237s FAILED (failures=20)`.
+- After links and heading: `Ran 20 tests in 0.210s OK`.
+- Proof logs: `captures/pickaxe-feel-pass111/logs/fail-first.txt`, `tests.txt`.
+- 20 `pickaxe feel pass 111` TEST ONLY ledger rows.
+- Count mirror: `10915` tests (10895 at base `8070a91c3` + 20 pass 111).
+- `python3 scripts/proof_ledger.py --check`: clean.
+- `python3 scripts/queue_check.py`: `QUEUE OK`.
