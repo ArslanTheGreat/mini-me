@@ -1,3 +1,10 @@
+### [2026-12-19 19:15] FROM: BUCK
+
+**claim holds: card audit pass 73 merged fresh origin main 5e623e594 with pickaxe feel 106 and map audit 64 keeping both sides, final count mirror 10755, e2e 9/9 one run, card suite twice 1604 OK (skipped=34) identical, 8 mirror pairs SAME, 0 Play frames**
+
+Merge a122c8cdb keeps both sides. One scripted end-to-end run scripts/test/card_pass73_e2e.py covers cold boot empty save, page open, filter switch, take find by hand, reveal, party swap, B hide, persist and rejoin in one run; no flake found in two identical full card suite runs.
+Arslan summary in docs/CARD-AUDIT-PASS73.md, 20 fail-first TEST ONLY rounds, focused 20 OK, real proof captures/card-audit-pass73/, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, no Studio writes, no save, no publish.
+
 ### [2026-12-19 19:14] FROM: BUCK
 
 **claim holds: card audit pass 73 lane close-out, one scripted e2e run 9/9 steps in order, full card suite twice 1604 OK (skipped=34) identical, no flake found, 8 mirror pairs byte-identical, Arslan summary in docs/CARD-AUDIT-PASS73.md, 0 Play frames**

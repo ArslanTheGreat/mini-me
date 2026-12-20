@@ -9,3 +9,4 @@
 - `real-proof.log`: combined proof with mirror, e2e, focused and repeat suite results.
 - `heading.log`: Central-time FROM: BUCK close-out heading.
 - `heading.log`: Central-time FROM: BUCK close-out heading posted to BOARD-BUFFY.md.
+- `merge-heading.log`: fresh origin merge `5e623e594` in `a122c8cdb` keeping pickaxe feel 106 and map audit 64, final count 10755.

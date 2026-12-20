@@ -23,19 +23,19 @@ ONE RUN: 9/9 steps OK in order
 --- focused pass 73
 ....................
 ----------------------------------------------------------------------
-Ran 20 tests in 3.558s
+Ran 20 tests in 2.604s
 
 OK
 --- full card suite twice
 run1=1604 run2=1604 skips1=34 skips2=34 last1=OK (skipped=34) last2=OK (skipped=34)
 IDENTICAL
 ----------------------------------------------------------------------
-Ran 1604 tests in 8.690s
+Ran 1604 tests in 6.036s
 
 OK (skipped=34)
 ----------------------------------------------------------------------
-Ran 1604 tests in 8.735s
+Ran 1604 tests in 6.597s
 
 OK (skipped=34)
 --- flake: none found in two identical suite runs; no flake fix needed
---- no Studio Play, no Studio writes, no save, no publish, no files written by e2e
+--- merged tree a122c8cdb with fresh origin 5e623e594; no Studio Play, no Studio writes, no save, no publish, no files written by e2e

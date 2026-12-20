@@ -1,3 +1,7 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 73 fresh origin merge `5e623e594` in `a122c8cdb` keeping both sides (TEST ONLY)
+
+- Pickaxe feel pass 106 and map audit pass 64 kept alongside pass 73; conflicts resolved keeping both sides; merged test count mirror 10755 (10735 origin + 20 pass 73); single end-to-end run 9/9 OK; card suite twice 1604 OK (skipped=34) both identical, no flake; all 8 BETA/map lane pairs byte-identical; focused 20 OK; proof ledger clean; `QUEUE OK`; 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 73 lane close-out at `dd5109400` (TEST ONLY)
 
 - **Pass 73 closed (TEST ONLY), 0 Studio Play frames, 0 source behaviour change.** One scripted end-to-end run `scripts/test/card_pass73_e2e.py` passed 9/9 steps in order in one run: cold boot empty save, page open, filter switch, take find by hand, reveal, party swap, B hide, persist, rejoin. Full card suite twice in a row: `Ran 1604 tests OK (skipped=34)` both runs, identical counts and skips, no flaky test found, no flake fix needed. All 8 BETA/map lane pairs byte-identical: CardArt, CardArtIds, GirlCardsClient, GirlCompanions, GirlCards, FindTruth, FindGround, Roster. Arslan plain-words summary section in `docs/CARD-AUDIT-PASS73.md` covers passes 43 to 72 player changes, open owner decisions and Studio checks owed. 20 fail-first rounds failed first, focused 20 OK, count mirror 10715, proof captures/card-audit-pass73/, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK.
