@@ -81,4 +81,10 @@ If such a false alarm appears later, `scripts/test/luau_parse_audit.py` skips th
 
 ## Close-out
 
-Pass 113 is TEST ONLY: audit script, tests, captures, doc and close-out only. `proof_ledger.py --check` passes. `queue_check` passes (`QUEUE OK`). Count mirror is 11118. 20 `pickaxe feel pass 113` TEST ONLY ledger rows. Close-out commit pending final runs.
+Pass 113 is TEST ONLY: audit script, tests, captures, doc and close-out only. `proof_ledger.py --check` passes. `queue_check` passes (`QUEUE OK`). Count mirror is 11118. 20 `pickaxe feel pass 113` TEST ONLY ledger rows.
+
+- Fail-first: `Ran 20 tests in 0.004s FAILED (failures=20)` in `captures/pickaxe-feel-pass113/logs/fail-first.txt`.
+- After audit, doc and links: `Ran 20 tests in 0.504s OK` in `captures/pickaxe-feel-pass113/logs/tests.txt`.
+- Full audit log: `captures/pickaxe-feel-pass113/luau-parse-audit.log`: `SUMMARY total=553 checked=553 clean=548 failing=5 skipped=0 parser=luau-analyze`.
+- Close-out commit `63f25d8c8`. Merged fresh origin main before push, keeping both sides; final count mirror is updated in the merge note below.
+- TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. No player source, protected file, card art, Gemkin data or ladder changed. Boofy's HUD files untouched. Movement files untouched.
