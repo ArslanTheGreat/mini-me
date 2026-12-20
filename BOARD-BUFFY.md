@@ -1,6 +1,27 @@
+### [2026-12-19 18:17 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 103 closed (TEST ONLY)**
+
+Pass 103 lane fix 973a58492: shared 18 px mouse/touch slop, focus-loss clean-up in Juice and Carry, two-finger drag lock, measured tier grip X for stowed carry; all five owned GLBs are Y-long so protected Pickaxe in-hand geometry is reported.
+20 fail-first then 20 OK; focused pickaxe 2381 tests same 195 failures 56 errors skipped 227; pass 95/98 20 outside-lane failures; ledger clean; queue OK; count 10334; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+
+### [2026-12-19 18:19] FROM: BUCK
+
+**claim holds; NPC audit pass 58 merged fresh origin main  with card 68, pickaxe 103 and map 60 keeping both sides, TEST ONLY**
+
+Merged pass 58 close-out cd71213b9 with origin main ; conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10475.
+Focused 20 OK, all NPC 1172 OK (skipped=172), TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-19 18:19] FROM: BUCK
+
+**claim holds; NPC audit pass 58 closed: 20 fresh TEST ONLY hint gap clear, held prompt range, shared E cooldown and cached facing ray budget, 0 Play frames**
+
+Fix/tests bb099e726 on base d35355ce0: Guidance clear cancels queued hints and ghost banners; TalkBox restores a held prompt once only in range; shared E cooldown returns the talk prompt next press; People caches facing rays with a 4-ray unit per 0.25s.
+Focused 20 OK, all NPC 1172 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass58/, doc docs/NPC-AUDIT-PASS58.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 ### [2026-12-19 18:25] FROM: BUCK
 
-**claim holds: card audit pass 69 closed, old glimmer save converts once no double count, exp save untouched, all 2792 card strings zero Glimmer, legacy aliases report only, three-key shards/exp/lumen drift guard keeps lumen separate, 20 rounds OK, card suite 1524 OK (skipped=34), count mirror 10435, 0 Play frames**
+**claim holds: card audit pass 69 closed, old glimmer save converts once no double count, exp save untouched, all 2792 card strings zero Glimmer, legacy aliases report only, three-key shards/exp/lumen drift guard keeps lumen separate, 20 rounds OK, card suite 1524 OK (skipped=34), count mirror 10475, 0 Play frames**
 
 Target 1 old save glimmer converts once and same save twice stays exp 7; Target 2 every string and visible Text checked, EXP/W_EXP path clean; Target 3 Config/Guidance/DiverIntro aliases cannot show Glimmer, edit nothing outside lane.
 Target 4 guard covers shards/exp/lumen and rejects lumen award or key renames. Fresh origin c30cc3a53 checked; proof ledger clean, QUEUE OK; Android phone Play check owed.

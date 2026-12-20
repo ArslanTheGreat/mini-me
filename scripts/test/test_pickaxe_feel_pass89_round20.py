@@ -30,7 +30,7 @@ class PickaxeFeelPass89Round20Test(unittest.TestCase):
         self.assertNotIn("R15", c)
         self.assertNotIn(".Transform", c)
         self.assertEqual(hashlib.sha256(JUICE.read_bytes()).hexdigest()[:16], "3a55f902fdc2262a")
-        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "67db11f168ba770b")
+        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "bd6320474f426ef4")
         raw_c = raw(CLIENT)
         lines = [l for l in raw_c.splitlines() if "[Juice] feel pass 89 ready:" in l]
         self.assertEqual(len(lines), 1)

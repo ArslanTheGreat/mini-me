@@ -264,6 +264,18 @@ local hintQueue: { string } = {}
 local hintBusy = false
 local hintSerial = 0
 
+-- Pass 58 target 1: a clear cancels the visible banner and every queued hint, with no ghost.
+local function clearHints()
+	hintQueue = {}
+	hintSerial += 1
+	hintBusy = false
+	hintBanner.Text = ""
+	hintBanner.Visible = false
+	pcall(function()
+		gui:SetAttribute("HintText", "")
+	end)
+end
+
 local function showNextHint()
 	if hintBusy or #hintQueue == 0 then
 		return
@@ -292,7 +304,11 @@ local function showNextHint()
 end
 
 local function queueHintText(text: any)
-	if type(text) ~= "string" or text == "" then
+	if type(text) ~= "string" then
+		return
+	end
+	if text == "" then
+		clearHints()
 		return
 	end
 	if hintBusy and hintBanner.Text == text then

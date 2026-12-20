@@ -1,0 +1,9 @@
+{
+  "round": 3,
+  "title": "Guidance third hint inside the gap queues without drop",
+  "fault": "A third hint arriving while the first gap is running must wait, not vanish.",
+  "fix": "queueHint explicitly inserts into the queue and returns while busy.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

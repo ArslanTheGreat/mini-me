@@ -127,6 +127,8 @@ local FEEL_PASS_100 = 100
 local FEEL_PASS_101 = 101
 -- Pickaxe feel pass 102: mouse drag never arcs or plays hit juice, only the equipped pickaxe stays bound through fast swaps, and a tool swap on impact drops the old look with no live swing.
 local FEEL_PASS_102 = 102
+-- Pickaxe feel pass 103: mouse and touch share the exact 18 px straight-line slop, focus loss clears drag, swing, arc and sound, and two-finger touch holds drag lock until every finger lifts.
+local FEEL_PASS_103 = 103
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -887,6 +889,8 @@ local state = {
 	touchStart = nil,
 	touchDragging = false,
 	touchWall = nil,
+	-- Pickaxe feel pass 103: every finger currently down, so drag lock persists until all fingers lift.
+	touchActive = {},
 	-- Pickaxe feel pass 102: mouse drag memory so holding and dragging the mouse button never starts an arc or hit look.
 	mouseHeld = false,
 	mouseDragDistance = 0,
@@ -917,6 +921,12 @@ local function clearTouchMemory()
 	state.touchStart = nil
 	state.touchDragging = false
 	state.touchWall = nil
+	-- Pickaxe feel pass 103: clear every tracked finger with the primary drag memory.
+	if type(state.touchActive) ~= "table" then
+		state.touchActive = {}
+	else
+		table.clear(state.touchActive)
+	end
 end
 
 -- Pickaxe feel pass 102: one place to clear every mouse drag field so a lost release, focus loss, reset or unequip cannot stick.
@@ -924,6 +934,8 @@ local function clearMouseMemory()
 	state.mouseHeld = false
 	state.mouseDragDistance = 0
 	state.mouseDragging = false
+	-- Pickaxe feel pass 103: clear the press origin so the next press measures slop from its own start.
+	state.mouseStart = nil
 end
 
 -- Pickaxe feel pass 102: poll the primary mouse button on Heartbeat; a press with more than the tap slop of movement is a drag and never arms an arc.
@@ -937,21 +949,48 @@ local function updateMouseDrag()
 			state.mouseHeld = true
 			state.mouseDragDistance = 0
 			state.mouseDragging = false
+			-- Pickaxe feel pass 103: record the press origin so mouse slop is straight-line distance like touch, not path length.
+			local startPos = nil
+			pcall(function()
+				startPos = UserInputService:GetMouseLocation()
+			end)
+			state.mouseStart = if typeof(startPos) == "Vector2" then startPos else nil
 		end
 		local delta = Vector2.zero
 		local ok = pcall(function()
 			delta = UserInputService:GetMouseDelta()
 		end)
-		if ok and typeof(delta) == "Vector2" and delta.X == delta.X and delta.Y == delta.Y and math.abs(delta.X) ~= math.huge and math.abs(delta.Y) ~= math.huge then
-			state.mouseDragDistance = (tonumber(state.mouseDragDistance) or 0) + delta.Magnitude
+		local deltaOk = ok and typeof(delta) == "Vector2" and delta.X == delta.X and delta.Y == delta.Y and math.abs(delta.X) ~= math.huge and math.abs(delta.Y) ~= math.huge
+		local mousePos = nil
+		pcall(function()
+			mousePos = UserInputService:GetMouseLocation()
+		end)
+		if typeof(mousePos) ~= "Vector2" then
+			mousePos = nil
 		end
-		if (tonumber(state.mouseDragDistance) or 0) > TOUCH_DRAG_SLOP and state.mouseDragging ~= true then
+		local startPos = state.mouseStart
+		if typeof(startPos) ~= "Vector2" then
+			startPos = nil
+		end
+		local pastSlop = false
+		if startPos and mousePos then
+			-- Pickaxe feel pass 103: same straight-line displacement and same strict > slop edge as touch.
+			state.mouseDragDistance = (mousePos - startPos).Magnitude
+			pastSlop = (mousePos - startPos).Magnitude > TOUCH_DRAG_SLOP
+		else
+			if deltaOk then
+				state.mouseDragDistance = (tonumber(state.mouseDragDistance) or 0) + delta.Magnitude
+			end
+			pastSlop = (tonumber(state.mouseDragDistance) or 0) > TOUCH_DRAG_SLOP
+		end
+		if pastSlop and state.mouseDragging ~= true then
 			state.mouseDragging = true
 			state.lastSwingFrame = nil
 			state.lastSwingWall = nil
 		end
 	else
 		state.mouseHeld = false
+		state.mouseStart = nil
 	end
 end
 
@@ -1047,7 +1086,8 @@ end
 
 -- Pickaxe feel pass 83: a primary touch with no event for TOUCH_LOST_SECONDS is treated as lost; the next swing is not blocked.
 local function clearStaleTouch(): boolean
-	if state.touchId == nil then
+	local anyFinger = type(state.touchActive) == "table" and next(state.touchActive) ~= nil
+	if state.touchId == nil and not anyFinger then
 		return false
 	end
 	local wall = state.touchWall
@@ -1520,6 +1560,12 @@ local function clearLook()
 	state.touchStart = nil
 	state.touchDragging = false
 	state.touchWall = nil
+	-- Pickaxe feel pass 103: a look reset also clears every tracked finger.
+	if type(state.touchActive) ~= "table" then
+		state.touchActive = {}
+	else
+		table.clear(state.touchActive)
+	end
 	-- Pickaxe feel pass 102: a look reset also clears mouse drag memory.
 	clearMouseMemory()
 	-- Pickaxe feel pass 89: look reset closes every seam reset listener and empties every seam cache.
@@ -5482,10 +5528,17 @@ local function watchCharacter(character)
 	state.touchStart = nil
 	state.touchDragging = false
 	state.touchWall = nil
+	-- Pickaxe feel pass 103: a new life starts with no tracked fingers either.
+	if type(state.touchActive) ~= "table" then
+		state.touchActive = {}
+	else
+		table.clear(state.touchActive)
+	end
 	-- Pickaxe feel pass 102: a new life starts with no old mouse drag memory and a fresh press resets the drag distance.
 	state.mouseHeld = false
 	state.mouseDragDistance = 0
 	state.mouseDragging = false
+	state.mouseStart = nil
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if humanoid then
 		keep(humanoid.Died:Connect(function()
@@ -5678,6 +5731,11 @@ local function watchCharacter(character)
 			return
 		end
 		clearStaleTouch()
+		-- Pickaxe feel pass 103: record every finger down so the drag lock lives until the last finger lifts.
+		if type(state.touchActive) ~= "table" then
+			state.touchActive = {}
+		end
+		state.touchActive[input] = true
 		if state.touchId ~= nil and input ~= state.touchId then
 			return
 		end
@@ -5711,11 +5769,21 @@ local function watchCharacter(character)
 			return
 		end
 		clearStaleTouch()
+		-- Pickaxe feel pass 103: drop only the finger that lifted, and ignore a secondary lift while the primary stays down.
+		if type(state.touchActive) == "table" then
+			state.touchActive[input] = nil
+		end
 		if state.touchId ~= nil and input ~= state.touchId then
 			return
 		end
+		local otherDown = type(state.touchActive) == "table" and next(state.touchActive) ~= nil
 		state.touchId = nil
 		state.touchStart = nil
+		if otherDown then
+			-- Pickaxe feel pass 103: another finger is still down, so keep the drag lock and swing memory and let the lost timeout guard it.
+			state.touchWall = os.clock()
+			return
+		end
 		state.touchDragging = false
 		state.touchWall = nil
 	end))
@@ -5724,7 +5792,16 @@ local function watchCharacter(character)
 		clearTouchMemory()
 		-- Pickaxe feel pass 102: focus loss also clears mouse drag memory.
 		clearMouseMemory()
+		-- Pickaxe feel pass 103: focus loss ends any held swing, arc, hit number and sound and drops delayed old-tier callbacks.
+		state.swingSlashDone = false
+		state.lastComboPhase = nil
 		state.lastSwingFrame = nil
+		state.lastSwingWall = nil
+		state.lastArcWall = nil
+		state.tierEpoch = (state.tierEpoch or 0) + 1
+		state.impactTier = nil
+		clearLook()
+		print("[Juice] feel pass 103: window focus lost; drag memory, swing timing, arc and sound cleared")
 	end))
 	-- Pickaxe feel pass 102: poll the mouse button each frame so a held drag is tracked without adding a second input path.
 	keep(RunService.Heartbeat:Connect(function()
@@ -5901,6 +5978,7 @@ print("[Juice] feel pass 99 ready: put away mid-swing silences juice, missing or
 print("[Juice] feel pass 100 ready: third-beat tier swap clears old arc and sound at once, and every head point syncs to the held tier with no lag")
 print("[Juice] feel pass 101 ready: death stops every pooled sound and bumps the sound epoch so no old sound, arc or delayed callback fires after respawn, and the next swing uses the held tier")
 print("[Juice] feel pass 102 ready: a held mouse drag never arcs or plays hit juice, only the equipped pickaxe stays bound through fast swaps with no ghost, and a server tool swap on the impact frame drops the old look with no live swing")
+print("[Juice] feel pass 103 ready: mouse and touch share the exact 18 px straight-line slop, focus loss clears drag, swing, arc and sound, and two-finger touch holds drag lock until every finger lifts")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))

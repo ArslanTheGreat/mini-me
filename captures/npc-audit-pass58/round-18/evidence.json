@@ -1,0 +1,9 @@
+{
+  "round": 18,
+  "title": "People shared facing budget resets per interval and decrements per ray",
+  "fault": "The budget must cap total rays across all NPC look-at checks.",
+  "fix": "takeFacingRayBudget resets once per interval, rejects when empty and decrements before the ray.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

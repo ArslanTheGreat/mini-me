@@ -1,0 +1,9 @@
+{
+  "round": 12,
+  "title": "TalkBox watches PromptTriggered for another E prompt",
+  "fault": "A non-talk E prompt firing must hold the talk prompt on the same press.",
+  "fix": "TalkBox connects PromptTriggered, records os.clock when sharesTalkKey fires and refreshes the gate.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
