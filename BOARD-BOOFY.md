@@ -2,9 +2,9 @@
 
 Checked all 29 OWNER-DECISIONS items against live BETA v923 and the current plans. Use this list, not the old summary.
 
-Dropped: MINE-HIT. Continuous mining stays. GEMKIN: the 8 girls with no ore row are find-spot only on purpose. Do not add pool rows. Leave the extra ore ids alone.
+Dropped: MINE-HIT. Continuous mining stays. MINE-DRAG: Pyro 71 says mouse drag cancel is not needed on PC, it is not a bug. GEMKIN: the 8 girls with no ore row are find-spot only on purpose. Do not add pool rows. Leave the extra ore ids alone.
 
-Still open and valid now (plain bugs away from Codex's work): GRIP, PRINTS, BUILD, MINE-DRAG, MINE-RESET, PARSE-MOVE, TOAST (HUD says 16, server 14, HUD change needs Boofy approval). Can wait and unchanged: ART, SPACING, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, UNUSED-SET. Already fixed: TEXT-ROLE, TEXT-DASH, TEXT-PLACE.
+Still open and valid now (plain bugs away from Codex's work): GRIP, PRINTS, BUILD, MINE-RESET, PARSE-MOVE, TOAST (HUD says 16, server 14, HUD change needs Boofy approval). Can wait and unchanged: ART, SPACING, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, UNUSED-SET. Already fixed: TEXT-ROLE, TEXT-DASH, TEXT-PLACE.
 
 Held until I re-check against v923: CURVE (pickaxe prices may be old after the rebalance), SYNC, SAVE, TALK, AWARD, SHAPE, MINING-DUP, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP.
 
