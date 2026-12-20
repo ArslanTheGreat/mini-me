@@ -11,6 +11,7 @@ local RunService = game:GetService("RunService")
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
+local HudLayout = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("HudLayout"))
 
 local GOLD = Color3.fromRGB(255, 214, 120)
 local INK = Color3.fromRGB(18, 20, 26)
@@ -176,16 +177,24 @@ local guideClose = CloseButton.make(guidePanel)
 local function layout()
 	local camera = workspace.CurrentCamera
 	local viewport = camera and camera.ViewportSize or Vector2.new(320, 568)
-	local width = math.min(566, math.max(280, viewport.X - 24))
+	local vp = HudLayout.viewport(viewport.X, viewport.Y)
+	local gp = HudLayout.guidePanel(vp)
+	local width = gp.w
 	local narrow = width < 460
 	local guideHeight = math.min(250, math.max(150, viewport.Y - 360 - 12))
-	panel.Size = UDim2.fromOffset(width, narrow and 114 or 96)
+	local guideY = math.min(360, math.max(12, viewport.Y - guideHeight - 12))
+	panel.Position = UDim2.fromOffset(gp.x, gp.y)
+	panel.Size = UDim2.fromOffset(width, gp.h)
+	guideButton.Position = UDim2.fromOffset(gp.x, gp.y + gp.h + 4)
+	field.Position = UDim2.fromOffset(gp.x, if narrow then math.max(8, gp.y - 126) else 176)
 	field.Size = UDim2.fromOffset(width, 118)
+	guidePanel.Position = UDim2.fromOffset(gp.x, guideY)
 	guidePanel.Size = UDim2.fromOffset(width, guideHeight)
 	guideLines.Size = UDim2.new(1, -32, 0, math.min(160, math.max(80, guideHeight - 50)))
+	hintBanner.Size = UDim2.fromOffset(math.min(420, math.max(240, width - 24)), 30)
 	if narrow then
 		questTitle.Position = UDim2.fromOffset(14, 8)
-		questTitle.Size = UDim2.new(1, -126, 0, 28)
+		questTitle.Size = UDim2.new(1, -136, 0, 28)
 		questTitle.TextScaled = true
 		questLine.Position = UDim2.fromOffset(14, 40)
 		questLine.Size = UDim2.new(1, -28, 0, 34)
@@ -214,20 +223,99 @@ local function layout()
 	end
 	for _, row in ipairs(rows) do
 		if narrow then
-			row.text.Size = UDim2.new(0, 132, 1, 0)
-			row.prog.Position = UDim2.fromOffset(138, 0)
-			row.prog.Size = UDim2.new(0, 64, 1, 0)
+			row.text.Size = UDim2.new(0, 108, 1, 0)
+			row.prog.Position = UDim2.fromOffset(112, 0)
+			row.prog.Size = UDim2.new(0, 56, 1, 0)
 			row.time.Position = UDim2.fromOffset(208, 0)
 			row.time.Size = UDim2.new(0, 137, 1, 0)
+			row.time.Visible = false
 		else
 			row.text.Size = UDim2.new(0, 240, 1, 0)
 			row.prog.Position = UDim2.fromOffset(250, 0)
 			row.prog.Size = UDim2.new(0, 90, 1, 0)
 			row.time.Position = UDim2.fromOffset(340, 0)
 			row.time.Size = UDim2.new(0, 210, 1, 0)
+			row.time.Visible = true
 		end
 	end
 end
+
+-- Pass 57 target 3: one short Guidance hint banner. Two hints that want the same moment never
+-- overlap: the first shows, the second waits in a queue and shows next. No hint is dropped.
+local hintBanner = Instance.new("TextLabel")
+hintBanner.Name = "HintBanner"
+hintBanner.AnchorPoint = Vector2.new(0.5, 0)
+hintBanner.Position = UDim2.new(0.5, 0, 0, 64)
+hintBanner.Size = UDim2.fromOffset(420, 30)
+hintBanner.BackgroundColor3 = INK
+hintBanner.BackgroundTransparency = 0.12
+hintBanner.Font = Enum.Font.GothamBold
+hintBanner.TextSize = 15
+hintBanner.TextColor3 = GOLD
+hintBanner.TextWrapped = true
+hintBanner.Text = ""
+hintBanner.Visible = false
+hintBanner.Parent = gui
+corner(hintBanner, 10)
+stroke(hintBanner, 2, GOLD)
+
+local HINT_SHOW_SECONDS = 2.6
+local hintQueue: { string } = {}
+local hintBusy = false
+local hintSerial = 0
+
+local function showNextHint()
+	if hintBusy or #hintQueue == 0 then
+		return
+	end
+	hintBusy = true
+	hintSerial += 1
+	local serial = hintSerial
+	local text = table.remove(hintQueue, 1)
+	hintBanner.Text = text
+	hintBanner.Visible = true
+	pcall(function()
+		gui:SetAttribute("HintText", text)
+	end)
+	if not task or type(task.delay) ~= "function" then
+		hintBusy = false
+		return
+	end
+	task.delay(HINT_SHOW_SECONDS, function()
+		if hintSerial ~= serial then
+			return
+		end
+		hintBanner.Visible = false
+		hintBusy = false
+		showNextHint()
+	end)
+end
+
+local function queueHintText(text: any)
+	if type(text) ~= "string" or text == "" then
+		return
+	end
+	if hintBusy and hintBanner.Text == text then
+		return
+	end
+	if not hintBusy and hintBanner.Visible and hintBanner.Text == text then
+		return
+	end
+	for _, queued in ipairs(hintQueue) do
+		if queued == text then
+			return
+		end
+	end
+	table.insert(hintQueue, text)
+	showNextHint()
+end
+
+pcall(function()
+	player:GetAttributeChangedSignal("Q_NpcHint"):Connect(function()
+		queueHintText(player:GetAttribute("Q_NpcHint"))
+	end)
+end)
+queueHintText(player:GetAttribute("Q_NpcHint"))
 
 local lastViewport = Vector2.new(-1, -1)
 local boundCamera = nil
@@ -301,14 +389,17 @@ local function fillGuide()
 		line.TextYAlignment = Enum.TextYAlignment.Center
 		line.TextColor3 = PALE
 		line.Text = text
+		line.TextWrapped = false
 		line.Parent = guideLines
 	end
 end
 
+local guideOpen = false
 local function setGuide(open: boolean)
 	if open then
 		fillGuide()
 	end
+	guideOpen = open
 	guidePanel.Visible = open
 	gui:SetAttribute("FieldGuide", open)
 	print(string.format("[Guide] field guide %s", if open then "opened" else "closed"))
@@ -374,8 +465,11 @@ local beamParts = {}
 local beamHome: any = {}
 
 local function beamFor(name: string)
-	local holder = workspace:FindFirstChild("VillageCavern")
-	local way = holder and holder:FindFirstChild("Wayfinding")
+	local holder = workspace:FindFirstChild("WellmouthWayfinding") or workspace:FindFirstChild("VillageCavern")
+	local way = holder
+	if holder and holder.Name == "VillageCavern" then
+		way = holder:FindFirstChild("Wayfinding")
+	end
 	if not way then
 		return {}
 	end
@@ -411,10 +505,10 @@ local function setBeam(name: string)
 	end
 	beamParts = {}
 	beamHome = { name = name }
-	if name == "" then
+	if name == "" or name == "mine" then
 		return
 	end
-	for _, p in ipairs(beamFor(name == "mine" and "Beam mine" or "Beam well")) do
+	for _, p in ipairs(beamFor("Beam well")) do
 		table.insert(beamParts, p)
 		beamHome[p] = { transparency = p.Transparency, size = p.Size }
 	end
@@ -453,8 +547,13 @@ RunService.RenderStepped:Connect(function(dt)
 			stepDot.BackgroundColor3 = if state == "done" then GREEN else if accepted then GOLD else DIM
 		end
 	end
+	local edge = playerGui:GetAttribute("EdgeMenu")
+	local hideGuide = type(edge) == "string" and edge ~= ""
+	panel.Visible = not hideGuide
+	guideButton.Visible = not hideGuide
+	guidePanel.Visible = guideOpen and not hideGuide
 	local daily = player:GetAttribute("Q_Daily") == true
-	field.Visible = daily
+	field.Visible = daily and not hideGuide
 	if daily then
 		for index = 1, 3 do
 			local row = rows[index]

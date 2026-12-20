@@ -43,6 +43,8 @@ export type Context = {
 local folder: Folder? = nil
 local states: { State } = {}
 local connection: RBXScriptConnection? = nil
+local removingConnection: RBXScriptConnection? = nil
+local warnedCues: { [string]: boolean } = {}
 local context: Context? = nil
 
 local function new_sound(): Sound
@@ -271,6 +273,13 @@ local function listener_folder(player): Folder?
 	return keep
 end
 
+local function cue_number(value, fallback)
+	if type(value) == "number" then
+		return value
+	end
+	return fallback
+end
+
 local function make_listener_router(species, cue, pitch, range): any
 	local router = { active = {}, position = nil, range = range }
 	local function sound_for(player)
@@ -296,7 +305,7 @@ local function make_listener_router(species, cue, pitch, range): any
 			existing:Destroy()
 		end
 		keep.SoundId = cue.id
-		keep.PlaybackSpeed = cue.speed * pitch
+		keep.PlaybackSpeed = cue_number(cue.speed, 1) * pitch
 		router.active[player] = keep
 		return keep
 	end
@@ -313,7 +322,7 @@ local function make_listener_router(species, cue, pitch, range): any
 					local sound = sound_for(player)
 					if sound then
 						local gain = math.clamp(1 - (distance / self.range) * 0.8, 0.05, 1)
-						sound.Volume = cue.volume * gain
+						sound.Volume = cue_number(cue.volume, 0.4) * gain
 						if sound.IsPlaying then sound:Stop() end
 						sound.TimePosition = 0
 						sound:Play()
@@ -328,6 +337,28 @@ local function make_listener_router(species, cue, pitch, range): any
 	function router:Stop()
 		for _, sound in pairs(self.active) do
 			if sound and sound.IsPlaying then sound:Stop() end
+		end
+	end
+	-- Pass 60: a listener who leaves mid-cue stops their cue and loses their folder.
+	-- Other listeners keep their own Sound and folder untouched.
+	function router:Leave(player)
+		local sound = self.active[player]
+		if sound then
+			if sound.IsPlaying then
+				sound:Stop()
+			end
+			sound:Destroy()
+			self.active[player] = nil
+		end
+		if typeof(player) == "Instance" and player.FindFirstChild then
+			local gui = player:FindFirstChild("PlayerGui")
+			if gui and gui.GetChildren then
+				for _, child in ipairs(gui:GetChildren()) do
+					if child.Name == WILDLIFE_AUDIO_FOLDER and child:IsA("Folder") then
+						child:Destroy()
+					end
+				end
+			end
 		end
 	end
 	function router:Sync(position, range)
@@ -376,12 +407,16 @@ local function build_one(species: WildlifeData.Species, index: number): State?
 	local pitch = WildlifeData.pitch_drift(species, index)
 	local sound = nil
 	local okCue, cue = pcall(SoundAssets.cue, species.cue)
-	if okCue and type(cue) == "table" then
+	if okCue and type(cue) == "table" and type(cue.id) == "string" and cue.id ~= "" then
 		-- Pass 59: the cue is a listener router, not one world Sound heard by every client.
+		-- Pass 60: a missing SoundAsset id is skipped quietly, with one warning per cue name.
 		sound = make_listener_router(species, cue, pitch, cue_range(species))
 	else
 		-- A missing cue must not take the whole world down; the creature remains visible.
-		warn(string.format("[wildlife] cue %s unavailable: %s", species.cue, tostring(cue)))
+		if not warnedCues[species.cue] then
+			warnedCues[species.cue] = true
+			warn(string.format("[wildlife] cue %s unavailable: %s", species.cue, tostring(cue)))
+		end
 		sound = nil
 	end
 
@@ -526,8 +561,9 @@ function Wildlife.build(parent: Instance): Folder
 	states = {}
 	for _, species in WildlifeData.list() do
 		for index = 1, species.count do
-			local state = build_one(species, index)
-			if state then
+			-- Pass 60: one bad cue or model must not break the rest of the zone wildlife.
+			local ok, state = pcall(build_one, species, index)
+			if ok and state then
 				table.insert(states, state)
 			end
 		end
@@ -538,6 +574,15 @@ end
 
 function Wildlife.start(ctx: Context?): ()
 	context = ctx
+	if not removingConnection and Players.PlayerRemoving then
+		removingConnection = Players.PlayerRemoving:Connect(function(player)
+			for _, state in ipairs(states) do
+				if state.sound and state.sound.Leave then
+					state.sound:Leave(player)
+				end
+			end
+		end)
+	end
 	if connection then
 		return
 	end
@@ -548,6 +593,10 @@ function Wildlife.stop(): ()
 	if connection then
 		connection:Disconnect()
 		connection = nil
+	end
+	if removingConnection then
+		removingConnection:Disconnect()
+		removingConnection = nil
 	end
 end
 

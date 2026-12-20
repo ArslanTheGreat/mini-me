@@ -902,6 +902,72 @@ local function publishDaily(player: Player)
 	end
 end
 
+-- Pass 57 target 3: two Guidance hints can want the same moment. Show the first now and queue
+-- the second to show next after a clear gap, so hints never overlap and none is dropped.
+local HINT_GAP_SECONDS = 3
+local hintQueues: any = {}
+local hintBusy: any = {}
+local hintToken: any = {}
+
+local function flushHint(player: Player)
+	local queue = hintQueues[player]
+	if type(queue) ~= "table" or #queue == 0 then
+		hintBusy[player] = nil
+		return
+	end
+	local text = table.remove(queue, 1)
+	if #queue == 0 then
+		hintQueues[player] = nil
+	end
+	hintBusy[player] = true
+	local token = (hintToken[player] or 0) + 1
+	hintToken[player] = token
+	setIf(player, "Q_NpcHint", text)
+	if not task or type(task.delay) ~= "function" then
+		hintBusy[player] = nil
+		return
+	end
+	task.delay(HINT_GAP_SECONDS, function()
+		if hintToken[player] ~= token then
+			return
+		end
+		if typeof(player) ~= "Instance" or not player.Parent then
+			hintQueues[player] = nil
+			hintBusy[player] = nil
+			return
+		end
+		hintBusy[player] = nil
+		flushHint(player)
+	end)
+end
+
+local function queueHint(player: Player, text: string)
+	if type(text) ~= "string" or text == "" then
+		return
+	end
+	if hintBusy[player] and player:GetAttribute("Q_NpcHint") == text then
+		return
+	end
+	local queue = hintQueues[player]
+	if type(queue) ~= "table" then
+		queue = {}
+		hintQueues[player] = queue
+	end
+	if not hintBusy[player] and #queue == 0 and player:GetAttribute("Q_NpcHint") == text then
+		return
+	end
+	table.insert(queue, text)
+	if not hintBusy[player] then
+		flushHint(player)
+	end
+end
+
+local function dropHintQueue(player: Player)
+	hintQueues[player] = nil
+	hintBusy[player] = nil
+	hintToken[player] = (hintToken[player] or 0) + 1
+end
+
 local function publish(player: Player)
 	local s = record(player)
 	local step = STEPS[s.step]
@@ -932,7 +998,7 @@ local function publish(player: Player)
 			setIf(player, "Q_NpcWhere", npcSpec.where)
 			setIf(player, "Q_NpcTarget", npcInfo.target)
 			setIf(player, "Q_NpcDir", npcInfo.dir)
-			setIf(player, "Q_NpcHint", npcHintFor(npcSpec, npcInfo))
+			queueHint(player, npcHintFor(npcSpec, npcInfo))
 			setIf(player, "Q_NpcActive", true)
 			setIf(player, "Q_NpcDone", false)
 		else
@@ -942,6 +1008,7 @@ local function publish(player: Player)
 			setIf(player, "Q_NpcTarget", nil)
 			setIf(player, "Q_NpcDir", "")
 			setIf(player, "Q_NpcHint", "")
+			dropHintQueue(player)
 			setIf(player, "Q_NpcActive", false)
 			setIf(player, "Q_NpcDone", npcDone and npcSpec ~= nil and npcInfo ~= nil)
 		end

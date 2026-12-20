@@ -1,0 +1,9 @@
+{
+  "round": 11,
+  "title": "Guidance server queue shows the second hint next after gap",
+  "fault": "Second hint must queue and show next, with no overlap or drop.",
+  "fix": "task.delay after 3 seconds clears busy and flushes the next queued hint.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

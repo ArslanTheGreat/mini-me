@@ -1,0 +1,9 @@
+{
+  "round": 3,
+  "title": "TalkBox restores deferred talk prompt after page closes",
+  "fault": "Deferred prompt must show after the page closes, not stay disabled.",
+  "fix": "Gate restores held prompts still in workspace when page and same-key prompts clear.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

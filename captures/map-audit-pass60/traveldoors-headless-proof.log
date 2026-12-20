@@ -1,0 +1,18 @@
+REAL TravelDoors.luau LOADED: place=102583151469622 cooldown=8
+REAL Config.Warp LOADED: Wellmouth=102583151469622 HollowLanterns=107283362385679 LostMeridian=86033568702773 cooldown=8
+[TravelDoors] HOLLOW LANTERNS built at table: 0x00005eae9f9fce60 -> place 107283362385679, clear height 8.00 studs
+[TravelDoors] LOST MERIDIAN built at table: 0x00005eae9f9fce00 -> place 86033568702773, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 102583151469622: 2 built, 0 adopted, 2 standing
+[TravelDoors] no Save module in place 102583151469622, nothing to write for Walker
+[TravelDoors] asked Roblox to move Walker to HOLLOW LANTERNS (107283362385679)
+WALK CUE OK: SoundId=rbxasset://sounds/electronicpingshort.wav speed=0.85 plays=1 PassSoundPlays=1
+FAST RETRY NO DOUBLE PLAY: 1 PassSoundPlays=1
+[TravelDoors] no Save module in place 102583151469622, nothing to write for Rider
+[TravelDoors] asked Roblox to move Rider to LOST MERIDIAN (86033568702773)
+RIDE CUE OK: SoundId=rbxasset://sounds/swordslash.wav speed=1.15 plays=1 PassSoundPlays=1
+DISABLED PROMPT ENABLED: false
+DISABLED DOOR PASS PLAYS: 0
+DISABLED DOOR SILENT: 1
+ROLLOFF EDGE OK: min=12 max=48 near=1.000 edge=0.000 far=0.000
+PASS60 TRAVELDOORS HEADLESS PROOF OK: walk cue, ride cue, fast retry no double play, disabled door silent, rolloff edge

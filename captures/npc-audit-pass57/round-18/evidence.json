@@ -1,0 +1,9 @@
+{
+  "round": 18,
+  "title": "People facing ray keeps clear line turning and blocks hits",
+  "fault": "Clear line must still turn; a hit must block.",
+  "fix": "Raycast nil means clear, any hit means blocked; errors settle toward home.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

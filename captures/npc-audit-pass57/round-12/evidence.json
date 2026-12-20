@@ -1,0 +1,9 @@
+{
+  "round": 12,
+  "title": "Guidance server queue cancels clear and drops duplicates safely",
+  "fault": "A cleared hint must not let an old queued hint pop up later.",
+  "fix": "dropHintQueue cancels pending state and bumps token; duplicate busy text is skipped.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

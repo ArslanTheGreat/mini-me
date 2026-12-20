@@ -1,0 +1,9 @@
+{
+  "round": 9,
+  "title": "TalkBox and prompt gate copies match",
+  "fault": "BETA and map prompt gate must stay byte-identical.",
+  "fix": "Both TalkBox copies match with the pass 57 gate.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

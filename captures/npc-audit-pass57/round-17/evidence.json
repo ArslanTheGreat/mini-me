@@ -1,0 +1,9 @@
+{
+  "round": 17,
+  "title": "People turnBody skips look-at through a wall or stall and falls back to home",
+  "fault": "NPC must not twist fully around to track through a block.",
+  "fix": "turnBody adds not facingBlocked; blocked look falls through to the home facing branch.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

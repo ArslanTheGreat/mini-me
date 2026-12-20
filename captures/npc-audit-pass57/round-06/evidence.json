@@ -1,0 +1,9 @@
+{
+  "round": 6,
+  "title": "TalkBox tracks another prompt that wants the same E key",
+  "fault": "Truth find prompt and NPC prompt close together both want E.",
+  "fix": "sharesTalkKey tracks non-talk prompts on E and holds talk prompts while one is shown.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
