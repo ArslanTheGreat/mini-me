@@ -13,8 +13,8 @@ class T(unittest.TestCase):
         zones, mz = beta_zones(), map_zones()
         expected = {
             "street": "Wellmouth street", "plaza": "Wellmouth plaza",
-            "cutting": "Cutting House bench", "cave": "mine mouth",
-            "deep": "bottom of the mine", "tree": "Great Tree route",
+            "cutting": "Cutting House bench", "cave": "Mine mouth",
+            "deep": "Bottom of the mine", "tree": "Great Tree route",
         }
         self.assertEqual(zones, expected)
         for key, name in zones.items():

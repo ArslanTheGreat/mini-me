@@ -159,7 +159,7 @@ function Truth.start()
 		label.TextScaled = true
 		label.TextColor3 = Color3.fromRGB(246, 240, 230)
 		label.TextStrokeTransparency = 0.4
-		label.Text = f.name .. "  -  " .. tostring(f.rank or "?") .. " " .. tostring(f.rarity or "")
+		label.Text = f.name .. "  -  " .. tostring(f.rank or "?") .. " " .. tostring(f.rarity or "?")
 		label.Parent = billboard
 		built += 1
 	end

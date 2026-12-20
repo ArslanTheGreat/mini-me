@@ -785,7 +785,7 @@ function Cards.start()
 		revealEvent = folder:FindFirstChild("Reveal")
 		changedEvent = folder:FindFirstChild("Changed")
 		print("[Cards] remotes already in place, start skipped")
-		return "Cards already started"
+		return "Cards already started."
 	end
 	if folder then
 		folder:Destroy()

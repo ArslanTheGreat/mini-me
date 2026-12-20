@@ -1,0 +1,12 @@
+{
+  "round": 11,
+  "title": "Target 1 Open remote and prompt child signals",
+  "area": "Target 1",
+  "fault": "Open remote, prompt ancestry and Enabled use safeConnect; no raw nil Connect. could fail without the pass 68 safe connection fix.",
+  "fix": "Open remote and prompt child signals go through safeConnect.",
+  "fix_commit": "e59efb7ec",
+  "base_merge": "1eeb1d148",
+  "merge_commit": "1eeb1d148",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

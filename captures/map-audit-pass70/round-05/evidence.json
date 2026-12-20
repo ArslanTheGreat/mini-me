@@ -2,11 +2,11 @@
   "pass": 70,
   "round": 5,
   "title": "missing failure row",
-  "mutation": "| test_one_glyph_chip_per_currency (test_hud_icons.HudCurrencyIcons.test_one_gly -> ",
+  "mutation": "| test_closeout (test_card_pass77_round20.T.test_closeout) | newest FROM BUCK he -> ",
   "broken_exit": 1,
   "broken_output": [
     "SUITE HEALTH CHECK FAILED",
-    " - failure table has 621 rows, regenerated 622"
+    " - failure table has 614 rows, regenerated 615"
   ],
   "clean_exit": 0,
   "clean_output": [

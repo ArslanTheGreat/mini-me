@@ -2,11 +2,11 @@
   "pass": 70,
   "round": 19,
   "title": "wrong total lane count",
-  "mutation": "| total | 622 | -> | total | 621 |",
+  "mutation": "| total | 615 | -> | total | 614 |",
   "broken_exit": 1,
   "broken_output": [
     "SUITE HEALTH CHECK FAILED",
-    " - total count: doc=621 real=622"
+    " - total count: doc=614 real=615"
   ],
   "clean_exit": 0,
   "clean_output": [

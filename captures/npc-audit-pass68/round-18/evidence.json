@@ -1,0 +1,12 @@
+{
+  "round": 18,
+  "title": "Target 3 one regression per fixed nil",
+  "area": "Target 3",
+  "fault": "Every key in FIXED_NIL_KEYS present; no live raw external Connect. could fail without the pass 68 safe connection fix.",
+  "fix": "One named regression per fixed nil key with no live raw external Connect.",
+  "fix_commit": "e59efb7ec",
+  "base_merge": "1eeb1d148",
+  "merge_commit": "1eeb1d148",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

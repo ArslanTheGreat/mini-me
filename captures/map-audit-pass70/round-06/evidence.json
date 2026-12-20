@@ -6,7 +6,7 @@
   "broken_exit": 1,
   "broken_output": [
     "SUITE HEALTH CHECK FAILED",
-    " - failure table has 623 rows, regenerated 622"
+    " - failure table has 616 rows, regenerated 615"
   ],
   "clean_exit": 0,
   "clean_output": [

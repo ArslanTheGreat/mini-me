@@ -1,7 +1,7 @@
 round 10 wrong fault text
 fail-first exit=1
 SUITE HEALTH CHECK FAILED
- - row 12 mismatch: doc=('test_body_faces_the_camera_aim_before_the_swing (test_pickaxe_contact_pass337.PickaxeContactPass337Test.test_body_faces_the_camera_aim_before_the_swing)', 'Expected old source line changed from the current file.', 'pickaxe') want=('test_body_faces_the_camera_aim_before_the_swing (test_pickaxe_contact_pass337.PickaxeContactPass337Test.test_body_faces_the_camera_aim_before_the_swing)', 'Expected old source line is missing from the current file.', 'pickaxe')
+ - row 13 mismatch: doc=('test_body_faces_the_camera_aim_before_the_swing (test_pickaxe_contact_pass337.PickaxeContactPass337Test.test_body_faces_the_camera_aim_before_the_swing)', 'Expected old source line changed from the current file.', 'pickaxe') want=('test_body_faces_the_camera_aim_before_the_swing (test_pickaxe_contact_pass337.PickaxeContactPass337Test.test_body_faces_the_camera_aim_before_the_swing)', 'Expected old source line is missing from the current file.', 'pickaxe')
 
 clean exit=0
 SUITE HEALTH CHECK OK

@@ -1,0 +1,12 @@
+{
+  "round": 17,
+  "title": "Target 2 callback after leave dropped",
+  "area": "Target 2",
+  "fault": "Real Luau spec: connection cleaned on leave and callback dropped quietly. could fail without the pass 68 safe connection fix.",
+  "fix": "Callback after player leave is dropped and connection cleaned.",
+  "fix_commit": "e59efb7ec",
+  "base_merge": "1eeb1d148",
+  "merge_commit": "1eeb1d148",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,12 @@
+{
+  "round": 14,
+  "title": "Target 2 client connects twice",
+  "area": "Target 2",
+  "fault": "Real Luau spec: same key twice returns one connection, callback fires once. could fail without the pass 68 safe connection fix.",
+  "fix": "Double connect same key is idempotent with one callback.",
+  "fix_commit": "e59efb7ec",
+  "base_merge": "1eeb1d148",
+  "merge_commit": "1eeb1d148",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -32,6 +32,8 @@ NP66_MODULES = {
     "test_map_pass8_round20",
     "test_map_pass8_round4",
     "test_map_pass9_round12",
+    "test_map_pass20_round11",
+    "test_map_pass3_round14",
 }
 SPECIAL_LANES = {
     "test_all_luau_parse": "movement",
@@ -129,10 +131,12 @@ def lane_for(rec):
     if module.startswith("test_pickaxe"):
         return "pickaxe"
     if module.startswith("test_map"):
-        if "attempt to index nil with 'Connect'" in msg or "DeepWell" in block:
+        if module in NP66_MODULES:
             return "NPC"
         return "map"
     if module.startswith("test_npc"):
+        return "NPC"
+    if module == "test_world_pass2_round2":
         return "NPC"
     if module.startswith("test_world"):
         return "world"

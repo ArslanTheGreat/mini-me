@@ -3,19 +3,20 @@ origin commit: 5ce298add
 worktree: /tmp/pass70-origin (clean detached checkout of 5ce298add)
 command: python3 -m unittest discover -s scripts/test
 origin result: Ran 11178 tests, FAILED (failures=555, errors=68, skipped=1592) (623 failure records, 622 unique test ids)
-final merged tree: origin 1eeb1d148 merged keeping both sides after origin 5ce298add
-final result: Ran 11218 tests, FAILED (failures=554, errors=68, skipped=1592) (622 failure records, 621 unique test ids)
-rows failing at origin: 621 of 622
-rows not failing at origin (new regression after merge): 1 of 622
-unique tests failing now but passing on origin: 1
-  test_map_pass69_round16.Pass69Round16.test_round_16
-unique origin failures no longer failing after merge: 2
-  test_card_pass77_round20.T.test_closeout; test_pickaxe_pass335.PickaxePass335Audit.test_round19_board_heading_keeps_the_claim_and_older_headings
-unique tests failing at both origin and final tree: 620
+final merged tree: origin 1eeb1d148 then origin cdd981a7f merged keeping both sides after origin 5ce298add
+final result: Ran 11278 tests, FAILED (failures=545, errors=70, skipped=1592) (615 failure records, 614 unique test ids)
+rows failing at origin: 610 of 615
+rows not failing at origin (new regression after merge): 5 of 615
+unique tests failing now but passing on origin: 5
+  test_map_pass20_round11.MapPass20Round11.test_ready_toast_gives_way; test_map_pass3_round14.MapPass3Round14.test_wallet_push_publishes_dw_shards_and_the_chip_reads_it; test_map_pass69_round16.Pass69Round16.test_round_16; test_pickaxe_feel_pass114_round20.PickaxeFeelPass114Round20Test.test_round_20_closeout; test_world_pass2_round2.DeepWellReadoutGuardTest.test_dw_shards_attribute_ignores_non_finite_values
+unique origin failures no longer failing after merge: 13
+  test_map_pass4_round15.MapPass4Round15.test_bulk_pull_finishes_while_single_reveal_is_open; test_map_pass4_round15.MapPass4Round15.test_single_reveal_closes_bulk_summary_before_opening; test_map_pass4_round17.MapPass4Round17.test_second_ready_during_first_fade_cancels_the_old_fade; test_map_pass4_round17.MapPass4Round17.test_two_ready_events_in_a_row_keep_the_second_toast; test_map_pass5_round19.MapPass5Round19.test_camera_swap_and_viewport_resize_fit_the_screen; test_map_pass5_round19.MapPass5Round19.test_no_camera_falls_back_to_320_and_all_controls_fit; test_map_pass7_round13.MapPass7Round13.test_bulk_getstate_failure_still_draws_dust_and_pity; test_map_pass7_round13.MapPass7Round13.test_bulk_getstate_success_draws_the_fresh_state; test_map_pass7_round14.MapPass7Round14.test_refused_ten_pull_applies_fresh_state; test_map_pass7_round14.MapPass7Round14.test_refused_ten_pull_survives_a_failed_refresh; test_map_pass8_round20.MapPass8Round20.test_late_old_tick_does_not_overwrite_the_newest_balance; test_map_pass8_round4.MapPass8Round4.test_failed_refusal_refresh_retries_and_draws_fresh_state; test_map_pass9_round12.MapPass9Round12.test_apply_state_draws_and_hides_the_dust_chip
+unique tests failing at both origin and final tree: 609
 
-Recent regression proof for the 13 old map Pass 4-9 tests (NPC 66):
+Recent regression proof for the 13 old map Pass 4-9 DeepWell tests (NPC 66):
 commit before NPC 66: 9632a7172
 commit that changed DeepWellClient: bc279ee0f (NPC audit pass 66)
-At 9632a7172, the 8 map modules pass (24 tests OK); at origin 5ce298add the 13 tests fail with attempt to index nil with 'Connect'; all 13 still fail on the final merged tree.
-Rows still marked regression (NPC 66): 13.
+At 9632a7172, the 8 map modules pass (24 tests OK); at origin 5ce298add the 13 tests fail with attempt to index nil with 'Connect'.
+At final tree after fresh origin cdd981a7f (NPC audit pass 68 fixed keyed connections in DeepWellClient), all 13 pass and are no longer in the current failure table.
+Rows still marked regression (NPC 66): 0.
 See captures/map-audit-pass70/pre-npc66-dw13.log.

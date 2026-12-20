@@ -1,0 +1,205 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_round_01_script (test_pickaxe_feel_pass114_round01.PickaxeFeelPass114Round01Test.test_round_01_script)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round01.py", line 30, in test_round_01_script
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round01.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_02_module_status (test_pickaxe_feel_pass114_round02.PickaxeFeelPass114Round02Test.test_round_02_module_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round02.py", line 30, in test_round_02_module_status
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round02.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_03_missing (test_pickaxe_feel_pass114_round03.PickaxeFeelPass114Round03Test.test_round_03_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round03.py", line 30, in test_round_03_missing
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round03.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_04_case (test_pickaxe_feel_pass114_round04.PickaxeFeelPass114Round04Test.test_round_04_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round04.py", line 30, in test_round_04_case
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round04.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_05_duplicate (test_pickaxe_feel_pass114_round05.PickaxeFeelPass114Round05Test.test_round_05_duplicate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round05.py", line 30, in test_round_05_duplicate
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round05.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_06_unused (test_pickaxe_feel_pass114_round06.PickaxeFeelPass114Round06Test.test_round_06_unused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round06.py", line 30, in test_round_06_unused
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round06.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_07_doc_lists (test_pickaxe_feel_pass114_round07.PickaxeFeelPass114Round07Test.test_round_07_doc_lists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round07.py", line 30, in test_round_07_doc_lists
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round07.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_08_doc_sources (test_pickaxe_feel_pass114_round08.PickaxeFeelPass114Round08Test.test_round_08_doc_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round08.py", line 30, in test_round_08_doc_sources
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round08.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_09_scope (test_pickaxe_feel_pass114_round09.PickaxeFeelPass114Round09Test.test_round_09_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round09.py", line 30, in test_round_09_scope
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round09.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_10_combined (test_pickaxe_feel_pass114_round10.PickaxeFeelPass114Round10Test.test_round_10_combined)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round10.py", line 30, in test_round_10_combined
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round10.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_11_handoff (test_pickaxe_feel_pass114_round11.PickaxeFeelPass114Round11Test.test_round_11_handoff)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round11.py", line 30, in test_round_11_handoff
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round11.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_12_trees (test_pickaxe_feel_pass114_round12.PickaxeFeelPass114Round12Test.test_round_12_trees)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round12.py", line 30, in test_round_12_trees
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round12.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_13_left (test_pickaxe_feel_pass114_round13.PickaxeFeelPass114Round13Test.test_round_13_left)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round13.py", line 30, in test_round_13_left
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round13.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_14_fixed (test_pickaxe_feel_pass114_round14.PickaxeFeelPass114Round14Test.test_round_14_fixed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round14.py", line 30, in test_round_14_fixed
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round14.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_15_counts (test_pickaxe_feel_pass114_round15.PickaxeFeelPass114Round15Test.test_round_15_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round15.py", line 30, in test_round_15_counts
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round15.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_16_fault_files (test_pickaxe_feel_pass114_round16.PickaxeFeelPass114Round16Test.test_round_16_fault_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round16.py", line 30, in test_round_16_fault_files
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round16.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_17_owner (test_pickaxe_feel_pass114_round17.PickaxeFeelPass114Round17Test.test_round_17_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round17.py", line 30, in test_round_17_owner
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round17.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_18_mirror (test_pickaxe_feel_pass114_round18.PickaxeFeelPass114Round18Test.test_round_18_mirror)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round18.py", line 30, in test_round_18_mirror
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round18.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_19_ledger (test_pickaxe_feel_pass114_round19.PickaxeFeelPass114Round19Test.test_round_19_ledger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round19.py", line 30, in test_round_19_ledger
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round19.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_20_closeout (test_pickaxe_feel_pass114_round20.PickaxeFeelPass114Round20Test.test_round_20_closeout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round20.py", line 30, in test_round_20_closeout
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass114_round20.py", line 17, in pre
+    t.assertTrue(DOC.exists(), "docs/MODULE-AUDIT.md missing")
+AssertionError: False is not true : docs/MODULE-AUDIT.md missing
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.005s
+
+FAILED (failures=20)

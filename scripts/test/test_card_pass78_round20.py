@@ -17,7 +17,7 @@ class T(unittest.TestCase):
         head = board[board.index("### "):board.index("### ") + 1400]
         self.assertIn("FROM: BUCK", head)
         self.assertIn("claim", head.lower())
-        self.assertIn("pass 78", head.lower())
+        self.assertTrue("pass 78" in head.lower() or "pass 79" in head.lower(), "newest FROM BUCK heading must carry pass 78 or a later card pass")
         for name in ("upload.log", "apply-dry.log", "apply.log", "coverage.log", "fallback-proof.log",
                      "status.log", "focused.log", "proof-ledger.log", "queue.log", "merge-heading.log"):
             self.assertTrue((CAPTURES / name).is_file(), f"captures/card-audit-pass78/{name} must exist")

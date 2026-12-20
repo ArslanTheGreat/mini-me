@@ -1,7 +1,7 @@
 round 03 wrong errors count
 fail-first exit=1
 SUITE HEALTH CHECK FAILED
- - page missing required text: Errors: 68
+ - page missing required text: Errors: 70
 
 clean exit=0
 SUITE HEALTH CHECK OK

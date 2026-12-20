@@ -8,29 +8,29 @@ One page for the health of the whole suite. Evidence only: no failing test, game
 
 - Command: `python3 -m unittest discover -s scripts/test` (the default discovery used by `maintain.py`).
 - Full capture: `captures/map-audit-pass70/full-suite.log`; short tail: `captures/map-audit-pass70/full-suite-tail.log`.
-- Total tests: 11218
-- Failures: 554
-- Errors: 68
+- Total tests: 11278
+- Failures: 545
+- Errors: 70
 - Skipped: 1592
-- Failing rows in table: 622 (failures + errors); 621 unique test ids.
+- Failing rows in table: 615 (failures + errors); 614 unique test ids.
 
 ## Origin and recent regression
 
 - Origin commit: 5ce298add. A clean detached worktree at that commit ran the same default discovery: Ran 11178 tests, FAILED (failures=555, errors=68, skipped=1592) (623 failure records, 622 unique test ids) (`captures/map-audit-pass70/origin-check.log`, `captures/map-audit-pass70/origin-failures.txt`).
-- The final tree merged fresh origin `1eeb1d148` keeping both sides (card 78, pickaxe 114, NPC 67). Current run: Ran 11218 tests, FAILED (failures=554, errors=68, skipped=1592).
-- Already at origin: 621 of 622 rows fail at the fetched origin commit `5ce298add` too, marked `at origin` (plus the 13 NPC 66 rows below that also fail at origin).
-- New after merge: 1 row does not fail at origin `5ce298add`: `test_map_pass69_round16.Pass69Round16.test_round_16`. It is marked `regression` with At origin `no`. The newest BOARD heading after the merge does not name `WORLD-MAP.md`.
-- Origin failures no longer failing after merge (2): `test_card_pass77_round20.T.test_closeout; test_pickaxe_pass335.PickaxePass335Audit.test_round19_board_heading_keeps_the_claim_and_older_headings`.
-- The 13 old map Pass 4-9 tests are a recent regression from NPC 66 (`bc279ee0f`, `DeepWellClient.luau`): they fail at origin `5ce298add` with `attempt to index nil with 'Connect'`, and pass at `9632a7172` before NPC 66. They are marked `regression (NPC 66)` and assigned to the NPC lane, which owns the file.
+- The final tree merged fresh origins `1eeb1d148` and `cdd981a7f` keeping both sides (card 78/79, pickaxe 114, NPC 67/68). Current run: Ran 11278 tests, FAILED (failures=545, errors=70, skipped=1592).
+- Already at origin: 610 of 615 rows fail at the fetched origin commit `5ce298add` too, marked `at origin`.
+- New after merge: 5 rows do not fail at origin `5ce298add` and are marked `regression` with At origin `no`: `test_map_pass20_round11.MapPass20Round11.test_ready_toast_gives_way; test_map_pass3_round14.MapPass3Round14.test_wallet_push_publishes_dw_shards_and_the_chip_reads_it; test_map_pass69_round16.Pass69Round16.test_round_16; test_pickaxe_feel_pass114_round20.PickaxeFeelPass114Round20Test.test_round_20_closeout; test_world_pass2_round2.DeepWellReadoutGuardTest.test_dw_shards_attribute_ignores_non_finite_values`. Two are new BOARD heading checks (`test_map_pass69_round16`, `test_pickaxe_feel_pass114_round20`); three are old DeepWellClient pins broken by the NPC 68 keyed-connection change (`test_map_pass20_round11`, `test_map_pass3_round14`, `test_world_pass2_round2`).
+- Origin failures no longer failing after merge (13): the 13 old map Pass 4-9 DeepWell tests. They were a recent regression from NPC 66 (`bc279ee0f`, `DeepWellClient.luau`): they fail at origin `5ce298add` with `attempt to index nil with 'Connect'`, and pass at `9632a7172` before NPC 66. Fresh origin `cdd981a7f` (NPC 68) fixes `DeepWellClient`, so all 13 pass and are no longer in the table. Before NPC 68 fixed them they were marked `regression (NPC 66)`; the origin check still marks them as origin failures fixed.
 
 ## Lane rule
 
-Lane owner is the lane of the file the failure comes from. `test_card*` -> card, `test_pickaxe*` -> pickaxe, `test_npc*` -> NPC, `test_world*` -> world, `test_movement*`/`test_move*` -> movement, `test_map*` -> map, and the remaining guards use their source file owner (for example `test_r6_audit_round18` TalkBox -> NPC, `test_hud_icons` currency chips -> card, `test_deep_gates` -> world, `test_ui_contract`/`test_save_safety`/`test_parked_items` -> suite). The 13 old map Pass 4-9 tests fail in `DeepWellClient.luau`, so they are NPC lane, not map lane.
+Lane owner is the lane of the file the failure comes from. `test_card*` -> card, `test_pickaxe*` -> pickaxe, `test_npc*` -> NPC, `test_world*` -> world except `test_world_pass2_round2` (DeepWellClient -> NPC), `test_movement*`/`test_move*` -> movement, `test_map*` -> map except DeepWellClient tests (`test_map_pass3_round14`, `test_map_pass20_round11`, old Pass 4-9 DeepWell modules -> NPC), and the remaining guards use their source file owner (`test_r6_audit_round18` TalkBox -> NPC, `test_hud_icons` currency chips -> card, `test_deep_gates` -> world, `test_ui_contract`/`test_save_safety`/`test_parked_items` -> suite). DeepWellClient is NPC lane, so failures there count under NPC across lanes.
 
 ## Failures
 
 | Failing test | Fault | Lane | At origin | Status |
 | --- | --- | --- | --- | --- |
+| test_closeout (test_card_pass77_round20.T.test_closeout) | newest FROM BUCK heading must carry pass 77 or a later card pass | card | yes | at origin |
 | test_one_glyph_chip_per_currency (test_hud_icons.HudCurrencyIcons.test_one_glyph_chip_per_currency) | Expected text is missing from current source: {"Glimmer","✦ | card | yes | at origin |
 | test_mica_lead_card_clears_the_spawn_board (test_play_fault_fixes.PlayFaultFixes.test_mica_lead_card_clears_the_spawn_board) | Required value missing: unexpectedly None : lead companion card offset must exist | card | yes | at origin |
 | test_lead_card_is_big_and_clears_by_offset (test_walkaround_run4.CompanionCardClearsBoardAndPortal.test_lead_card_is_big_and_clears_by_offset) (path='GirlCompanions.luau') | Expected source pattern is missing from the current file. | card | yes | at origin |
@@ -85,7 +85,8 @@ Lane owner is the lane of the file the failure comes from. `test_card*` -> card,
 | test_round_18_guards (test_pickaxe_feel_pass112_round18.PickaxeFeelPass112Round18Test.test_round_18_guards) | Expected text is missing from current source: STUDIO-PLAY-PACK.md | pickaxe | yes | at origin |
 | test_round_19_closeout (test_pickaxe_feel_pass112_round19.PickaxeFeelPass112Round19Test.test_round_19_closeout) | Expected text is missing from current source: STUDIO-PLAY-PACK.md | pickaxe | yes | at origin |
 | test_round_20_closure (test_pickaxe_feel_pass112_round20.PickaxeFeelPass112Round20Test.test_round_20_closure) | Expected text is missing from current source: STUDIO-PLAY-PACK.md | pickaxe | yes | at origin |
-| test_round_20_closeout (test_pickaxe_feel_pass113_round20.PickaxeFeelPass113Round20Test.test_round_20_closeout) | Expected text is missing from current source: PARSE-AUDIT.md | pickaxe | yes | at origin |
+| test_round_20_closeout (test_pickaxe_feel_pass113_round20.PickaxeFeelPass113Round20Test.test_round_20_closeout) | Expected text is missing from current source: CST | pickaxe | yes | at origin |
+| test_round_20_closeout (test_pickaxe_feel_pass114_round20.PickaxeFeelPass114Round20Test.test_round_20_closeout) | Expected text is missing from current source: CST | pickaxe | no | regression |
 | test_round_09_impact_star (test_pickaxe_feel_pass54_round09.PickaxeFeelPass54Round09Test.test_round_09_impact_star) | Expected old source line is missing from the current file. | pickaxe | yes | at origin |
 | test_round_10_impact_dust (test_pickaxe_feel_pass54_round10.PickaxeFeelPass54Round10Test.test_round_10_impact_dust) | Expected old source line is missing from the current file. | pickaxe | yes | at origin |
 | test_round_09_impact_ring_pool (test_pickaxe_feel_pass55_round09.PickaxeFeelPass55Round09Test.test_round_09_impact_ring_pool) | Expected old source line is missing from the current file. | pickaxe | yes | at origin |
@@ -275,6 +276,7 @@ Lane owner is the lane of the file the failure comes from. `test_card*` -> card,
 | test_round_17_guard (test_pickaxe_pass32_round17.PickaxePass32Round17Test.test_round_17_guard) | Expected old source line is missing from the current file. | pickaxe | yes | at origin |
 | test_round10_swing_clock_fires_contact_at_frame7_and_ends_at_frame20 (test_pickaxe_pass335.PickaxePass335Audit.test_round10_swing_clock_fires_contact_at_frame7_and_ends_at_frame20) | /tmp/<tmp>/spec.luau:839: attempt to index nil with 'Parent' | pickaxe | yes | at origin |
 | test_round14_client_one_hit_path_and_pattern (test_pickaxe_pass335.PickaxePass335Audit.test_round14_client_one_hit_path_and_pattern) | Expected text is missing from current source: startStrike(stage) | pickaxe | yes | at origin |
+| test_round19_board_heading_keeps_the_claim_and_older_headings (test_pickaxe_pass335.PickaxePass335Audit.test_round19_board_heading_keeps_the_claim_and_older_headings) | **claim holds: Map Audit Pass 70 suite health truth page docs/SUITE-HEALTH.md, o | pickaxe | yes | at origin |
 | test_round_13_guard (test_pickaxe_pass33_round13.PickaxePass33Round13Test.test_round_13_guard) | Expected old source line is missing from the current file. | pickaxe | yes | at origin |
 | test_round_13_on_impact_health (test_pickaxe_pass34_round13.PickaxePass34Round13Test.test_round_13_on_impact_health) | Expected old source line is missing from the current file. | pickaxe | yes | at origin |
 | test_round_20_on_impact_character (test_pickaxe_pass34_round20.PickaxePass34Round20Test.test_round_20_on_impact_character) | Expected old source line is missing from the current file. | pickaxe | yes | at origin |
@@ -334,22 +336,11 @@ Lane owner is the lane of the file the failure comes from. `test_card*` -> card,
 | test_mine_tool_activated_only_swings_for_pickaxe_and_pattern_text_is_true (test_r6_audit_round3.R6Round3Audit.test_mine_tool_activated_only_swings_for_pickaxe_and_pattern_text_is_true) | Expected text is missing from current source: if tool:GetAttribute("ToolId") == "pickaxe" then | pickaxe | yes | at origin |
 | test_render_step_writes_rest_c0_base_rotation_in_torso_frame (test_r6_swing_c0.R6SwingC0Test.test_render_step_writes_rest_c0_base_rotation_in_torso_frame) | Expected old source text is missing from the current file. | pickaxe | yes | at origin |
 | test_pattern_clock_runs_while_swinging_and_until_reset (test_round17_audit.Round17Audit.test_pattern_clock_runs_while_swinging_and_until_reset) | Expected old source line is missing from the current file. | pickaxe | yes | at origin |
+| test_round_16 (test_map_pass69_round16.Pass69Round16.test_round_16) | Expected text is missing from current source: WORLD-MAP.md | map | no | regression |
 | test_next_core_cut_pays_one_grade_higher_once (test_radiant_dawn_hold.RadiantServerTest.test_next_core_cut_pays_one_grade_higher_once) | Expected old source text is missing from the current file. | map | yes | at origin |
 | test_rustic_look_copy_unchanged_in_map (test_walkaround_run4.DeepHallBrazierOffLanding.test_rustic_look_copy_unchanged_in_map) | Pinned source text differs from the current source. | map | yes | at origin |
-| test_bulk_pull_finishes_while_single_reveal_is_open (test_map_pass4_round15.MapPass4Round15.test_bulk_pull_finishes_while_single_reveal_is_open) | DeepWellClient test mock has no Connect on a signal. | NPC | yes | regression (NPC 66) |
-| test_single_reveal_closes_bulk_summary_before_opening (test_map_pass4_round15.MapPass4Round15.test_single_reveal_closes_bulk_summary_before_opening) | DeepWellClient test mock has no Connect on a signal. | NPC | yes | regression (NPC 66) |
-| test_second_ready_during_first_fade_cancels_the_old_fade (test_map_pass4_round17.MapPass4Round17.test_second_ready_during_first_fade_cancels_the_old_fade) | DeepWellClient test mock has no Connect on a signal. | NPC | yes | regression (NPC 66) |
-| test_two_ready_events_in_a_row_keep_the_second_toast (test_map_pass4_round17.MapPass4Round17.test_two_ready_events_in_a_row_keep_the_second_toast) | DeepWellClient test mock has no Connect on a signal. | NPC | yes | regression (NPC 66) |
-| test_camera_swap_and_viewport_resize_fit_the_screen (test_map_pass5_round19.MapPass5Round19.test_camera_swap_and_viewport_resize_fit_the_screen) | DeepWellClient test mock has no Connect on a signal. | NPC | yes | regression (NPC 66) |
-| test_no_camera_falls_back_to_320_and_all_controls_fit (test_map_pass5_round19.MapPass5Round19.test_no_camera_falls_back_to_320_and_all_controls_fit) | DeepWellClient test mock has no Connect on a signal. | NPC | yes | regression (NPC 66) |
-| test_round_16 (test_map_pass69_round16.Pass69Round16.test_round_16) | Expected text is missing from current source: WORLD-MAP.md | NPC | no | regression |
-| test_bulk_getstate_failure_still_draws_dust_and_pity (test_map_pass7_round13.MapPass7Round13.test_bulk_getstate_failure_still_draws_dust_and_pity) | DeepWellClient test mock has no Connect on a signal. | NPC | yes | regression (NPC 66) |
-| test_bulk_getstate_success_draws_the_fresh_state (test_map_pass7_round13.MapPass7Round13.test_bulk_getstate_success_draws_the_fresh_state) | DeepWellClient test mock has no Connect on a signal. | NPC | yes | regression (NPC 66) |
-| test_refused_ten_pull_applies_fresh_state (test_map_pass7_round14.MapPass7Round14.test_refused_ten_pull_applies_fresh_state) | DeepWellClient test mock has no Connect on a signal. | NPC | yes | regression (NPC 66) |
-| test_refused_ten_pull_survives_a_failed_refresh (test_map_pass7_round14.MapPass7Round14.test_refused_ten_pull_survives_a_failed_refresh) | DeepWellClient test mock has no Connect on a signal. | NPC | yes | regression (NPC 66) |
-| test_late_old_tick_does_not_overwrite_the_newest_balance (test_map_pass8_round20.MapPass8Round20.test_late_old_tick_does_not_overwrite_the_newest_balance) | DeepWellClient test mock has no Connect on a signal. | NPC | yes | regression (NPC 66) |
-| test_failed_refusal_refresh_retries_and_draws_fresh_state (test_map_pass8_round4.MapPass8Round4.test_failed_refusal_refresh_retries_and_draws_fresh_state) | DeepWellClient test mock has no Connect on a signal. | NPC | yes | regression (NPC 66) |
-| test_apply_state_draws_and_hides_the_dust_chip (test_map_pass9_round12.MapPass9Round12.test_apply_state_draws_and_hides_the_dust_chip) | DeepWellClient test mock has no Connect on a signal. | NPC | yes | regression (NPC 66) |
+| test_ready_toast_gives_way (test_map_pass20_round11.MapPass20Round11.test_ready_toast_gives_way) | Expected old source line is missing from the current file. | NPC | no | regression |
+| test_wallet_push_publishes_dw_shards_and_the_chip_reads_it (test_map_pass3_round14.MapPass3Round14.test_wallet_push_publishes_dw_shards_and_the_chip_reads_it) | Expected text is missing from current source: player:GetAttributeChangedSignal("DW_Shards"):Connect | NPC | no | regression |
 | test_people_build_stand_idle_and_walk_in_luau (test_npc_pass1.NpcPass1Headless.test_people_build_stand_idle_and_walk_in_luau) | Spec check failed: idle must write joint C0 | NPC | yes | at origin |
 | test_people_idle_is_c0_only (test_npc_pass1_round10.NpcPass1Round10.test_people_idle_is_c0_only) | Spec check failed: idle must move shoulders through C0 | NPC | yes | at origin |
 | test_walker_guards_and_c0_gait (test_npc_pass1_round11.NpcPass1Round11.test_walker_guards_and_c0_gait) | Spec check failed: walker legs must swing through C0 | NPC | yes | at origin |
@@ -403,6 +394,7 @@ Lane owner is the lane of the file the failure comes from. `test_card*` -> card,
 | test_idle_missing_root (test_npc_pass9_round05.NpcPass9Round05.test_idle_missing_root) | Spec check failed: idle still animates after root removal | NPC | yes | at origin |
 | test_closing_does_not_restore_the_old_lifes_saved_speed (test_r6_audit_round18.R6Round18Audit.test_closing_does_not_restore_the_old_lifes_saved_speed) | Expected old source text is missing from the current file. | NPC | yes | at origin |
 | test_talk_still_stops_and_restores_the_same_body (test_r6_audit_round18.R6Round18Audit.test_talk_still_stops_and_restores_the_same_body) | Expected old source line is missing from the current file. | NPC | yes | at origin |
+| test_dw_shards_attribute_ignores_non_finite_values (test_world_pass2_round2.DeepWellReadoutGuardTest.test_dw_shards_attribute_ignores_non_finite_values) | Expected old source line is missing from the current file. | NPC | no | regression |
 | test_beta_and_map_copies_are_byte_identical (test_deep_gates.DeepGatesTest.test_beta_and_map_copies_are_byte_identical) | BETA and map copies differ in DeepGates.luau. | world | yes | at origin |
 | test_rows_advance_through_take_and_cut (test_first_minute_guide.GuideRowsHeadlessTest.test_rows_advance_through_take_and_cut) | [Guide] TestPlayer step 1 first_seam paid 250 Shards, Shards now 250 | world | yes | at origin |
 | test_first_reward_and_guide_step_chain (test_first_two_minutes_audit.GuidanceRewardAuditTest.test_first_reward_and_guide_step_chain) | Luau spec fails with add on nil. | world | yes | at origin |
@@ -658,14 +650,14 @@ Lane owner is the lane of the file the failure comes from. `test_card*` -> card,
 
 | Lane | Count |
 | --- | ---: |
-| card | 4 |
-| pickaxe | 299 |
-| map | 2 |
-| NPC | 67 |
+| card | 5 |
+| pickaxe | 301 |
+| map | 3 |
+| NPC | 56 |
 | world | 171 |
 | movement | 76 |
 | suite | 3 |
-| total | 622 |
+| total | 615 |
 
 ## Checker
 
