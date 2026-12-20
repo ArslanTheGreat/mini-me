@@ -1,0 +1,11 @@
+{
+  "round": 15,
+  "title": "Queued hints show one at a time",
+  "area": "Target 3",
+  "fault": "Multiple queued hints must not stack or show together.",
+  "fix": "Model drains queued hints one per timer; timer hides, clears rect and calls showNextHint.",
+  "fix_commit": "502443bec",
+  "base_merge": "dc9a9d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

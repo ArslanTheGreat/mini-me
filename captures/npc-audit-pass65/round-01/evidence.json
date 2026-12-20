@@ -1,0 +1,11 @@
+{
+  "round": 1,
+  "title": "Live travel line helper reads drawn rect only",
+  "area": "Target 1",
+  "fault": "TalkBox did not read the live travel wait line rect.",
+  "fix": "Added liveTravelLine reading HG_TravelLine TextLabel AbsolutePosition and AbsoluteSize with gone/empty guards.",
+  "fix_commit": "502443bec",
+  "base_merge": "dc9a9d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

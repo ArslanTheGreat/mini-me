@@ -1,0 +1,11 @@
+{
+  "round": 6,
+  "title": "Three items clear at 360 and banner read live",
+  "area": "Target 1",
+  "fault": "360x640 needed the same live banner and travel line clearance.",
+  "fix": "Model proves pairwise clear at 360x640 and inactive banner attrs ignored; source reads HintBannerActive.",
+  "fix_commit": "502443bec",
+  "base_merge": "dc9a9d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

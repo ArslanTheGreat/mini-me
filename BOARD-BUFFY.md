@@ -4,6 +4,12 @@
 
 Studio Play pack: docs/STUDIO-PLAY-PACK.md. One 60-step walk in world order from spawn and street to pickaxe basics, tick box and one expected result per step, fail by step number, laptop or either device and 16 phone-only steps grouped in one sitting. A Play run is the only thing that can close the owed items. TEST ONLY, docs only; no player source, protected file, card art, Gemkin data or ladder changed.
 
+### [2026-12-19 20:10] FROM: BUCK
+
+**claim holds; NPC audit pass 65 closed: live travel line talk fit, card page hint queue and away prompt hold; TEST ONLY**
+
+Fix/tests 502443bec on base dc9a9d3d7: TalkBox reads live HG_TravelLine rect and fits hint banner, talk box and travel line clear at 320x568 and 360x640; target 2 talk during countdown checked already correct; GuidanceHud queues hints under card page and shows one at a time after close; TalkBox keeps held prompt records while NPC is away so hold releases and same NPC talkable on return with no ghost box; HudLayout and other 11 read-only names untouched, only GuidanceHud hash updated.
+20 fail-first then 20 OK; pass 63/64/65 140 OK (skipped=16); all NPC 1312 OK (skipped=172); 20 TEST ONLY ledger rows; proof captures/npc-audit-pass65/; doc docs/NPC-AUDIT-PASS65.md; count mirror 10958; 0 Studio Play frames, no Studio writes, no save, no publish.
 ### [2026-12-19 20:07 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 111: one owner decision pack docs/OWNER-DECISIONS.md answers all 16 open items in one message**

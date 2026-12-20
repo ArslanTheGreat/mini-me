@@ -1,0 +1,11 @@
+{
+  "round": 19,
+  "title": "Gate-held prompt waits out of range and server closes clean",
+  "area": "Target 4",
+  "fault": "Gate-held prompt dropped out of range and server close path must release hold.",
+  "fix": "refreshTalkPrompts keeps heldTalkPrompts entry while out of range; existing server closeRangeTalk releases hold, clears last and fires empty close.",
+  "fix_commit": "502443bec",
+  "base_merge": "dc9a9d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
