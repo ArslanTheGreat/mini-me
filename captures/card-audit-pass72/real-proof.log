@@ -1,0 +1,56 @@
+Card Audit Pass 72 real proof
+Sun Dec 20 00:59:15 UTC 2026
+--- base
+986adf389
+--- mirror
+GirlCompanions BETA/map byte-identical
+--- source guards
+71:local ROUTE_DROP_LIMIT = 4.5
+72:local ROUTE_PULLBACK_STEPS = 6
+73:local ROUTE_PULLBACK_STEP = 13 / 20
+74:local ROUTE_SIDE_STEP = 2.4
+75:local ROUTE_FLOOR_PROBE = 24
+92:local lastOverlay = false
+1045:local function routeFloorAt(pos, params)
+1047:	local hit = workspace:Raycast(origin, Vector3.new(0, -(CARD_HALF_H + ROUTE_FLOOR_PROBE), 0), params)
+1051:local function routeGuardCFrame(rootPart, target, fallback)
+1066:	local rootFloor = routeFloorAt(rootPos, params)
+1080:		local step = ROUTE_SIDE_STEP
+1085:				local floorY = routeFloorAt(trial.Position, params)
+1086:				if floorY and floorY >= rootFloor - ROUTE_DROP_LIMIT then
+1093:	for _ = 1, ROUTE_PULLBACK_STEPS do
+1094:		local floorY = routeFloorAt(cand.Position, params)
+1095:		if floorY and floorY >= rootFloor - ROUTE_DROP_LIMIT then
+1099:		if flat.Magnitude <= ROUTE_PULLBACK_STEP then
+1104:		cand = CFrame.new(cand.Position + flat.Unit * ROUTE_PULLBACK_STEP)
+1106:	local finalFloor = routeFloorAt(cand.Position, params)
+1107:	if (not finalFloor or finalFloor < rootFloor - ROUTE_DROP_LIMIT) and typeof(fallback) == "CFrame" then
+1108:		local fallbackFloor = routeFloorAt(fallback.Position, params)
+1109:		if fallbackFloor and fallbackFloor >= rootFloor - ROUTE_DROP_LIMIT then
+1113:	local checkedFloor = routeFloorAt(cand.Position, params)
+1158:local function snapCompanionFollow()
+1301:	if shown("GirlCards", "Collection") then
+1304:	if safeShown("GirlCards", "Collection") then
+1473:	snapCompanionFollow()
+1491:		snapCompanionFollow()
+1499:		snapCompanionFollow()
+1505:	player:GetAttributeChangedSignal("BETA_TravelAt"):Connect(function()
+1507:		snapCompanionFollow()
+1515:	player:GetAttributeChangedSignal("BETA_TravelNote"):Connect(function()
+1517:		snapCompanionFollow()
+1535:		if overlay ~= lastOverlay then
+1536:			lastOverlay = overlay
+1568:			snapCompanionFollow()
+1616:			target = routeGuardCFrame(r, target, smoothed[c.slot])
+--- pass72 tests
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.004s
+
+OK
+--- full card suite
+.................................................................ssssssss...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................sssss.......ssssssssssssssssss........................sss...
+----------------------------------------------------------------------
+Ran 1584 tests in 2.995s
+
+OK (skipped=34)

@@ -1,0 +1,10 @@
+{
+  "round": 19,
+  "title": "People walker hold fits range refresh",
+  "fault": "The in-range hold must keep People walker paused.",
+  "fix": "People still reads HG_TalkHold and pauses; NpcTalk refreshes expiry in range.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

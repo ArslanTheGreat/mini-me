@@ -1,0 +1,10 @@
+{
+  "round": 7,
+  "title": "Open and close guard ride around old pins",
+  "fault": "Ride signals must stay identical while talk opens and closes.",
+  "fix": "Talk open and close snapshot before old stopWalk/giveWalkBack calls and restore after.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

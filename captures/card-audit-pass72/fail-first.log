@@ -1,0 +1,331 @@
+=== fail-first round 01 ===
+F
+======================================================================
+FAIL: test_route_guard_helper (scripts.test.test_card_pass72_round01.T.test_route_guard_helper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round01.py", line 10, in test_route_guard_helper
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+=== fail-first round 02 ===
+F
+======================================================================
+FAIL: test_route_guard_loop (scripts.test.test_card_pass72_round02.T.test_route_guard_loop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round02.py", line 10, in test_route_guard_loop
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+=== fail-first round 03 ===
+F
+======================================================================
+FAIL: test_great_tree_party_three (scripts.test.test_card_pass72_round03.T.test_great_tree_party_three)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round03.py", line 10, in test_great_tree_party_three
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+=== fail-first round 04 ===
+F
+======================================================================
+FAIL: test_report_target1 (scripts.test.test_card_pass72_round04.T.test_report_target1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round04.py", line 10, in test_report_target1
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+=== fail-first round 05 ===
+F
+======================================================================
+FAIL: test_respawn_cross_zone_source (scripts.test.test_card_pass72_round05.T.test_respawn_cross_zone_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round05.py", line 10, in test_respawn_cross_zone_source
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+=== fail-first round 06 ===
+F
+======================================================================
+FAIL: test_respawn_cross_zone_model (scripts.test.test_card_pass72_round06.T.test_respawn_cross_zone_model)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round06.py", line 10, in test_respawn_cross_zone_model
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+=== fail-first round 07 ===
+F
+======================================================================
+FAIL: test_zone_change_respawn_no_walk_back (scripts.test.test_card_pass72_round07.T.test_zone_change_respawn_no_walk_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round07.py", line 10, in test_zone_change_respawn_no_walk_back
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+=== fail-first round 08 ===
+F
+======================================================================
+FAIL: test_report_target2 (scripts.test.test_card_pass72_round08.T.test_report_target2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round08.py", line 10, in test_report_target2
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+=== fail-first round 09 ===
+F
+======================================================================
+FAIL: test_travel_door_full_party (scripts.test.test_card_pass72_round09.T.test_travel_door_full_party)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round09.py", line 10, in test_travel_door_full_party
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+=== fail-first round 10 ===
+F
+======================================================================
+FAIL: test_travel_party_model (scripts.test.test_card_pass72_round10.T.test_travel_party_model)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round10.py", line 10, in test_travel_party_model
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+=== fail-first round 11 ===
+F
+======================================================================
+FAIL: test_report_target3 (scripts.test.test_card_pass72_round11.T.test_report_target3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round11.py", line 10, in test_report_target3
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+=== fail-first round 12 ===
+F
+======================================================================
+FAIL: test_travel_mirror_and_old_hooks (scripts.test.test_card_pass72_round12.T.test_travel_mirror_and_old_hooks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round12.py", line 10, in test_travel_mirror_and_old_hooks
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+=== fail-first round 13 ===
+F
+======================================================================
+FAIL: test_card_page_overlay_guard (scripts.test.test_card_pass72_round13.T.test_card_page_overlay_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round13.py", line 10, in test_card_page_overlay_guard
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+=== fail-first round 14 ===
+F
+======================================================================
+FAIL: test_overlay_transition_clean (scripts.test.test_card_pass72_round14.T.test_overlay_transition_clean)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round14.py", line 10, in test_overlay_transition_clean
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+=== fail-first round 15 ===
+F
+======================================================================
+FAIL: test_page_roundtrip_model (scripts.test.test_card_pass72_round15.T.test_page_roundtrip_model)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round15.py", line 10, in test_page_roundtrip_model
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+=== fail-first round 16 ===
+F
+======================================================================
+FAIL: test_report_target4 (scripts.test.test_card_pass72_round16.T.test_report_target4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round16.py", line 10, in test_report_target4
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+=== fail-first round 17 ===
+F
+======================================================================
+FAIL: test_report_rules (scripts.test.test_card_pass72_round17.T.test_report_rules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round17.py", line 10, in test_report_rules
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+=== fail-first round 18 ===
+F
+======================================================================
+FAIL: test_report_outside_notes (scripts.test.test_card_pass72_round18.T.test_report_outside_notes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round18.py", line 10, in test_report_outside_notes
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+=== fail-first round 19 ===
+F
+======================================================================
+FAIL: test_source_shape (scripts.test.test_card_pass72_round19.T.test_source_shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round19.py", line 10, in test_source_shape
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+=== fail-first round 20 ===
+F
+======================================================================
+FAIL: test_full_model_and_report (scripts.test.test_card_pass72_round20.T.test_full_model_and_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass72_round20.py", line 10, in test_full_model_and_report
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass72_pin.py", line 19, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS72.md must exist with the pass 72 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

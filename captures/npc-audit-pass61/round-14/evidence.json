@@ -1,0 +1,10 @@
+{
+  "round": 14,
+  "title": "Guard state clears on reset, leave and reopen",
+  "fault": "Stale recent-close state could block a real new talk.",
+  "fix": "Reset, leave and new valid open clear lastClose.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

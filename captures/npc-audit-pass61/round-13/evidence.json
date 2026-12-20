@@ -1,0 +1,10 @@
+{
+  "round": 13,
+  "title": "Prompt route ignores leftover close event and marks second press",
+  "fault": "Prompt route could reopen after the second-press close.",
+  "fix": "samePressClose check before duplicate check; markPressClose in second-press close.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

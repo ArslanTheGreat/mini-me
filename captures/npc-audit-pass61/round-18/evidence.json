@@ -1,0 +1,10 @@
+{
+  "round": 18,
+  "title": "Range watcher wires once inside NpcTalk.start",
+  "fault": "The range watcher must connect one Heartbeat only.",
+  "fix": "rangeWired guard connects one Heartbeat; rangeLink kept.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

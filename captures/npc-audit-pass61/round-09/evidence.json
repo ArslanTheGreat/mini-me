@@ -1,0 +1,10 @@
+{
+  "round": 9,
+  "title": "TalkBox never cancels ride or changes speed",
+  "fault": "TalkBox must not directly write any ride cancel or speed field.",
+  "fix": "No direct ride attribute writes in TalkBox; ride restore uses snapshot only.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

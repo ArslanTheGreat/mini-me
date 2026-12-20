@@ -91,3 +91,10 @@ Fix commit `920d671e7`. TEST ONLY, 0 Studio Play frames, no Studio writes, no sa
 2. Gap check: wood 0.900 s, uranium 0.703 s; swap wood to uranium and click at once; rejoin and click at once; each uses its tier gap and no beat is skipped.
 3. Ready prints: `[Carry] feel pass 106 ready:` and `[Juice] feel pass 106 ready:` once at load, never on swings or in a fight.
 4. Arc visual only: uranium slash 20% bigger (radius 2.4 vs 2.0 studs) while hit reach stays 13 studs and damage numbers stay the same. R6 only, C0 only, no Right Shoulder.Transform, no R15.
+
+
+## Fresh origin merge (2026-12-19 19:07 CST (Saturday))
+
+Fetched `origin/main` `88d05b8b8` (14 commits ahead of base `3074e9cc9`) and merged keeping both sides of every conflict: `BOARD-BUFFY.md`, `docs/BUCK-HANDOFF.md`, `docs/CURRENT-STATE.md`, `docs/WHERE-WE-ARE.md` keep both BUCK sections, `projects/hidden-gems/progress.json` keeps both check entries, `docs/PROOF-LEDGER.md` and `plans/QUEUE-REPO.md` auto-merged both sides, and `README.md` count mirror was rewritten by `maintain.py`.
+
+Merged checks: pass 106 `Ran 20 tests in 0.068s OK`; focused pickaxe `Ran 2441 tests in 3.342s FAILED (failures=195, errors=56, skipped=227)` (same baseline, 0 new); pass 95-98 `Ran 80 tests in 0.415s FAILED (failures=20)` all outside-lane PhysicalMining parity; parser `Ran 3 tests in 0.002s OK (skipped=3)`; ledger `TEST ONLY: 7142 rows`; queue OK. Merged count mirror `10715` tests. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
