@@ -1,0 +1,285 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_target_all_51 (test_npc_pass69_round01.NpcPass69Round01.test_target_all_51)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round01.py", line 12, in test_target_all_51
+    self.assertEqual(result["failures"], [])
+AssertionError: Lists differ: ['test_people_build_stand_idle_and_walk_in[5393 chars]ot)'] != []
+
+First list contains 51 additional elements.
+First extra element 0:
+'test_people_build_stand_idle_and_walk_in_luau (scripts.test.test_npc_pass1.NpcPass1Headless.test_people_build_stand_idle_and_walk_in_luau)'
+
+Diff is 5904 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_target_cases (test_npc_pass69_round02.NpcPass69Round02.test_target_cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round02.py", line 13, in test_target_cases
+    self.assertEqual(result["failures"], [])
+AssertionError: Lists differ: ['test_people_build_stand_idle_and_walk_in[327 chars]it)'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'test_people_build_stand_idle_and_walk_in_luau (scripts.test.test_npc_pass1.NpcPass1Headless.test_people_build_stand_idle_and_walk_in_luau)'
+
++ []
+- ['test_people_build_stand_idle_and_walk_in_luau '
+-  '(scripts.test.test_npc_pass1.NpcPass1Headless.test_people_build_stand_idle_and_walk_in_luau)',
+-  'test_people_idle_is_c0_only '
+-  '(scripts.test.test_npc_pass1_round10.NpcPass1Round10.test_people_idle_is_c0_only)',
+-  'test_walker_guards_and_c0_gait '
+-  '(scripts.test.test_npc_pass1_round11.NpcPass1Round11.test_walker_guards_and_c0_gait)']
+
+======================================================================
+FAIL: test_target_cases (test_npc_pass69_round03.NpcPass69Round03.test_target_cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round03.py", line 13, in test_target_cases
+    self.assertEqual(result["failures"], [])
+AssertionError: Lists differ: ['test_heartbeat_player_position_pcall (sc[780 chars]ot)'] != []
+
+First list contains 7 additional elements.
+First extra element 0:
+'test_heartbeat_player_position_pcall (scripts.test.test_npc_pass22_round09.NpcPass22Round09.test_heartbeat_player_position_pcall)'
+
+Diff is 895 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_target_cases (test_npc_pass69_round04.NpcPass69Round04.test_target_cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round04.py", line 13, in test_target_cases
+    self.assertEqual(result["failures"], [])
+AssertionError: Lists differ: ['test_idle_head_yaw_axis_and_offset (scri[748 chars]us)'] != []
+
+First list contains 7 additional elements.
+First extra element 0:
+'test_idle_head_yaw_axis_and_offset (scripts.test.test_npc_pass2_round03.NpcPass2Round03.test_idle_head_yaw_axis_and_offset)'
+
+Diff is 863 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_target_cases (test_npc_pass69_round05.NpcPass69Round05.test_target_cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round05.py", line 13, in test_target_cases
+    self.assertEqual(result["failures"], [])
+AssertionError: Lists differ: ['test_idle_blink (scripts.test.test_npc_p[1145 chars]ll)'] != []
+
+First list contains 12 additional elements.
+First extra element 0:
+'test_idle_blink (scripts.test.test_npc_pass4_round02.NpcPass4Round02.test_idle_blink)'
+
+Diff is 1305 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_target_cases (test_npc_pass69_round06.NpcPass69Round06.test_target_cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round06.py", line 13, in test_target_cases
+    self.assertEqual(result["failures"], [])
+AssertionError: Lists differ: ['test_breath_role (scripts.test.test_npc_[925 chars]et)'] != []
+
+First list contains 10 additional elements.
+First extra element 0:
+'test_breath_role (scripts.test.test_npc_pass6_round04.NpcPass6Round04.test_breath_role)'
+
+Diff is 1067 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_target_cases (test_npc_pass69_round07.NpcPass69Round07.test_target_cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round07.py", line 13, in test_target_cases
+    self.assertEqual(result["failures"], [])
+AssertionError: Lists differ: ['test_people_honours_hold (scripts.test.t[484 chars]rs)'] != []
+
+First list contains 5 additional elements.
+First extra element 0:
+'test_people_honours_hold (scripts.test.test_npc_pass7_round14.NpcPass7Round14.test_people_honours_hold)'
+
++ []
+- ['test_people_honours_hold '
+-  '(scripts.test.test_npc_pass7_round14.NpcPass7Round14.test_people_honours_hold)',
+-  'test_waypoint_resets_nudges '
+-  '(scripts.test.test_npc_pass8_round04.NpcPass8Round04.test_waypoint_resets_nudges)',
+-  'test_rest_turns_to_player '
+-  '(scripts.test.test_npc_pass8_round05.NpcPass8Round05.test_rest_turns_to_player)',
+-  'test_nonfinite_hold '
+-  '(scripts.test.test_npc_pass8_round06.NpcPass8Round06.test_nonfinite_hold)',
+-  'test_equal_name_walkers '
+-  '(scripts.test.test_npc_pass8_round07.NpcPass8Round07.test_equal_name_walkers)']
+
+======================================================================
+FAIL: test_target_cases (test_npc_pass69_round08.NpcPass69Round08.test_target_cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round08.py", line 13, in test_target_cases
+    self.assertEqual(result["failures"], [])
+AssertionError: Lists differ: ['test_second_press_close_pcall (scripts.t[185 chars]ne)'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+'test_second_press_close_pcall (scripts.test.test_npc_pass23_round10.NpcPass23Round10.test_second_press_close_pcall)'
+
++ []
+- ['test_second_press_close_pcall '
+-  '(scripts.test.test_npc_pass23_round10.NpcPass23Round10.test_second_press_close_pcall)',
+-  'test_close_clears_last_line '
+-  '(scripts.test.test_npc_pass4_round16.NpcPass4Round16.test_close_clears_last_line)']
+
+======================================================================
+FAIL: test_target_cases (test_npc_pass69_round09.NpcPass69Round09.test_target_cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round09.py", line 13, in test_target_cases
+    self.assertEqual(result["failures"], [])
+AssertionError: Lists differ: ['test_start_keeps_state (scripts.test.tes[153 chars]tr)'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+'test_start_keeps_state (scripts.test.test_npc_pass7_round11.NpcPass7Round11.test_start_keeps_state)'
+
++ []
+- ['test_start_keeps_state '
+-  '(scripts.test.test_npc_pass7_round11.NpcPass7Round11.test_start_keeps_state)',
+-  'test_talk_hold_attr '
+-  '(scripts.test.test_npc_pass7_round13.NpcPass7Round13.test_talk_hold_attr)']
+
+======================================================================
+FAIL: test_target_cases (test_npc_pass69_round10.NpcPass69Round10.test_target_cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round10.py", line 13, in test_target_cases
+    self.assertEqual(result["failures"], [])
+AssertionError: Lists differ: ['test_player_leaving_clears (scripts.test[183 chars]ld)'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+'test_player_leaving_clears (scripts.test.test_npc_pass8_round08.NpcPass8Round08.test_player_leaving_clears)'
+
++ []
+- ['test_player_leaving_clears '
+-  '(scripts.test.test_npc_pass8_round08.NpcPass8Round08.test_player_leaving_clears)',
+-  'test_switch_speaker_clears_old '
+-  '(scripts.test.test_npc_pass8_round09.NpcPass8Round09.test_switch_speaker_clears_old)']
+
+======================================================================
+FAIL: test_talkbox_long_name (test_npc_pass69_round11.NpcPass69Round11.test_talkbox_long_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round11.py", line 11, in test_talkbox_long_name
+    self.assertEqual(result["failures"], [])
+AssertionError: Lists differ: ['test_long_name (scripts.test.test_npc_pa[40 chars]me)'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'test_long_name (scripts.test.test_npc_pass7_round17.NpcPass7Round17.test_long_name)'
+
++ []
+- ['test_long_name '
+-  '(scripts.test.test_npc_pass7_round17.NpcPass7Round17.test_long_name)']
+
+======================================================================
+FAIL: test_people_mock_ancestry (test_npc_pass69_round12.NpcPass69Round12.test_people_mock_ancestry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round12.py", line 11, in test_people_mock_ancestry
+    self.assertIn("function o:IsDescendantOf(ancestor)", src)
+AssertionError: 'function o:IsDescendantOf(ancestor)' not found in '"""Shared checks and headless Luau shims for NPC pass 1 on the v794 baseline."""\n\nfrom __future__ import annotations\n\nimport pathlib\nimport shutil\nimport subprocess\nimport sys\nimport tempfile\nimport unittest\n\nROOT = pathlib.Path(__file__).resolve().parents[2]\nBETA = ROOT / "projects" / "hidden-gems-beta" / "src"\nMAP = ROOT / "projects" / "hidden-gems"\n\nSHIRTS = {\n    6728405745, 80479989846578, 15731673609, 12814588593, 987696890,\n    23784268, 6714776044, 121992352935793, 112878033548602,\n}\nPANTS = {11199196921, 6185594263, 4128128295, 5346881935}\n\n\ndef text(path: pathlib.Path) -> str:\n    return path.read_text(encoding="utf-8", errors="replace").replace("\\r\\n", "\\n")\n\n\ndef code_only(source: str) -> str:\n    return "\\n".join(line.split("--", 1)[0] for line in source.splitlines())\n\n\ndef luau_binary() -> str | None:\n    for candidate in (\n        ROOT / ".tools" / "luau.exe",\n        ROOT / ".tools" / "luau",\n        ROOT / ".tools" / "dl" / "luau" / "luau.exe",\n        ROOT / ".tools" / "dl" / "luau" / "luau",\n    ):\n        if candidate.is_file():\n            return str(candidate)\n    return shutil.which("luau") or shutil.which("luau.exe")\n\n\ndef run_luau(shim: str, source: str, spec: str, marker: str, strip_return: str) -> tuple[int, str]:\n    binary = luau_binary()\n    if not binary:\n        raise unittest.SkipTest("no Luau binary in .tools or PATH")\n    if source.rstrip().endswith(strip_return):\n        source = source.rsplit(strip_return, 1)[0]\n    with tempfile.TemporaryDirectory() as folder:\n        path = pathlib.Path(folder) / "npc.spec.luau"\n        path.write_text(shim + "\\n" + source + "\\n" + spec, encoding="utf-8")\n        run = subprocess.run([binary, str(path)], cwd=folder, capture_output=True, text=True, timeout=30)\n    return run.returncode, run.stdout + run.stderr\n\n\nPEOPLE_SHIM = r"""\nwarn = function(...) end\nlocal NOW = 0\nlocal PART_CREATIONS = 0\nlocal IN_ENGINE = false\nlocal CAPTURED_RIG = nil\nlocal CAPTURED_DESC = nil\nlocal MOVES = {}\nlocal HEARTBEAT = {}\nlocal ACTIVE_PLAYERS = {}\nlocal BASE_CF = { tag = "base_cf" }\n\nlocal function vec(x, y, z)\n  local v = { X = x or 0, Y = y or 0, Z = z or 0 }\n  setmetatable(v, {\n    __add = function(a, b) return vec(a.X + b.X, a.Y + b.Y, a.Z + b.Z) end,\n    __sub = function(a, b) return vec(a.X - b.X, a.Y - b.Y, a.Z - b.Z) end,\n    __mul = function(a, b)\n      if type(b) == "number" then return vec(a.X * b, a.Y * b, a.Z * b) end\n      return vec(a.X * b.X, a.Y * b.Y, a.Z * b.Z)\n    end,\n    __div = function(a, b)\n      if type(b) == "number" then return vec(a.X / b, a.Y / b, a.Z / b) end\n      return vec(a.X / b.X, a.Y / b.Y, a.Z / b.Z)\n    end,\n    __call = function(self) return self end,\n    __index = function(t, k)\n      if k == "Magnitude" then return math.sqrt(t.X * t.X + t.Y * t.Y + t.Z * t.Z) end\n      if k == "Unit" then\n        local m = math.sqrt(t.X * t.X + t.Y * t.Y + t.Z * t.Z)\n        if m < 0.0001 then return vec(0, 0, -1) end\n        return vec(t.X / m, t.Y / m, t.Z / m)\n      end\n      return nil\n    end,\n  })\n  return v\nend\nlocal Vector3 = { new = function(x, y, z) return vec(x, y, z) end }\nVector3.zero = vec(0, 0, 0)\n\nlocal cfMul\nlocal function makeCF(x, y, z, look)\n  local o = { tag = "cf", X = x or 0, Y = y or 0, Z = z or 0, Position = vec(x, y, z), LookVector = look or vec(0, 0, -1) }\n  function o:Lerp(other, alpha) return other end\n  function o:VectorToObjectSpace(p) return p end\n  setmetatable(o, { __mul = function(a, b) return cfMul(a, b) end })\n  return o\nend\nlocal CFrame = {}\nfunction CFrame.new(x, y, z)\n  if type(x) == "table" and type(y) == "table" then return makeCF(x.X or 0, x.Y or 0, x.Z or 0) end\n  return makeCF(x, y, z)\nend\nfunction CFrame.Angles(rx, ry, rz) return { tag = "angles", rx = rx or 0, ry = ry or 0, rz = rz or 0 } end\nfunction CFrame.lookAt(a, b)\n  local d = vec((b.X or 0) - (a.X or 0), (b.Y or 0) - (a.Y or 0), (b.Z or 0) - (a.Z or 0))\n  if d.Magnitude < 0.001 then d = vec(0, 0, -1) end\n  local l = d.Unit()\n  return makeCF(a.X, a.Y, a.Z, l)\nend\ncfMul = function(a, b)\n  if a and a.tag == "angles" then return makeCF(0, 0, 0, vec(0, 0, -1)) end\n  local out = makeCF(a and a.X or 0, a and a.Y or 0, a and a.Z or 0, a and a.LookVector or vec(0, 0, -1))\n  if b and b.tag == "angles" then\n    out.RX = b.rx or 0\n    out.RY = b.ry or 0\n    out.RZ = b.rz or 0\n  end\n  return out\nend\nBASE_CF = makeCF(0, 0, 0)\n\nlocal Color3 = { fromRGB = function(r, g, b) return { R = r or 0, G = g or 0, B = b or 0 } end }\nlocal Vector2 = { new = function(x, y) return { X = x or 0, Y = y or 0 } end }\nlocal UDim2 = { fromScale = function(x, y) return { X = x, Y = y } end,\n  new = function(xs, xo, ys, yo) return { XS = xs, XO = xo, YS = ys, YO = yo } end }\nlocal UDim = { new = function(s, o) return { S = s, O = o } end }\nlocal RaycastParams = { new = function() return {} end }\nlocal function enumSub()\n  local sub = {}\n  return setmetatable(sub, { __index = function(s, k) local v = { Name = k }; rawset(s, k, v); return v end })\nend\nlocal Enum = setmetatable({}, { __index = function(t, k) local sub = enumSub(); rawset(t, k, sub); return sub end })\n\nlocal function newInstance(class)\n  local o = { Name = "", _children = {}, _attrs = {} }\n  rawset(o, "_class", class)\n  if class == "Part" then o.Transparency = 0 end\n  function o:IsA(c)\n    if c == class then return true end\n    if class == "Part" and c == "BasePart" then return true end\n    if class == "Motor6D" and (c == "JointInstance" or c == "Instance") then return true end\n    if c == "GuiObject" and (class == "Frame" or class == "TextLabel" or class == "TextButton" or class == "ImageLabel" or class == "ImageButton" or class == "ScrollingFrame" or class == "TextBox") then return true end\n    return c == "Instance"\n  end\n  function o:GetChildren() return self._children end\n  function o:GetDescendants()\n    local out = {}\n    local function walk(node)\n      for _, child in ipairs(node._children) do\n        table.insert(out, child)\n        walk(child)\n      end\n    end\n    walk(self)\n    return out\n  end\n  function o:FindFirstChild(name, recursive)\n    for _, child in ipairs(self._children) do\n      if child.Name == name then return child end\n    end\n    if recursive then\n      for _, child in ipairs(self._children) do\n        local found = child:FindFirstChild(name, true)\n        if found then return found end\n      end\n    end\n    return nil\n  end\n  function o:FindFirstChildOfClass(class)\n    for _, child in ipairs(self._children) do\n      if child:IsA(class) then return child end\n    end\n    return nil\n  end\n  function o:SetAttribute(k, v) self._attrs[k] = v end\n  function o:GetAttribute(k) return self._attrs[k] end\n  function o:Destroy()\n    local old = rawget(self, "_parent")\n    if old and old._children then\n      for i, child in ipairs(old._children) do\n        if child == self then table.remove(old._children, i); break end\n      end\n    end\n    rawset(self, "_parent", nil)\n  end\n  function o:SetStateEnabled() end\n  function o:MoveTo(target) table.insert(MOVES, target) end\n  function o:PivotTo(cf)\n    rawset(self, "_pivot", cf)\n    local root = self:FindFirstChild("HumanoidRootPart")\n    if root then\n      rawset(root, "CFrame", cf)\n      rawset(root, "Position", cf.Position or vec(cf.X, cf.Y, cf.Z))\n    end\n  end\n  function o:GetPivot()\n    return rawget(self, "_pivot") or CFrame.new(0, 0, 0)\n  end\n  setmetatable(o, {\n    __index = function(t, k)\n      if k == "Parent" then return rawget(t, "_parent") end\n      return nil\n    end,\n    __newindex = function(t, k, v)\n      if k == "Parent" then\n        rawset(t, "_parent", v)\n        if v and rawget(v, "_children") then table.insert(rawget(v, "_children"), t) end\n      else\n        rawset(t, k, v)\n      end\n    end,\n  })\n  return o\nend\n\nlocal Instance = {}\nfunction Instance.new(class)\n  if class == "Part" and not IN_ENGINE then PART_CREATIONS += 1 end\n  local o = newInstance(class)\n  if class == "Motor6D" then\n    o.C0 = BASE_CF\n    o.Transform = BASE_CF\n  end\n  return o\nend\n\nlocal rawTypeof = typeof\nfunction typeof(v)\n  if type(v) == "table" and type(v.FindFirstChild) == "function" then return "Instance" end\n  return rawTypeof(v)\nend\n\nlocal function addPart(model, name, size, pos)\n  local p = Instance.new("Part")\n  p.Name = name\n  p.Size = size\n  p.Position = pos\n  p.CFrame = makeCF(pos.X, pos.Y, pos.Z)\n  p.Anchored = false\n  p.Parent = model\n  return p\nend\n\nlocal Players = {}\nfunction Players:GetPlayerFromCharacter() return nil end\nfunction Players:GetPlayers() return ACTIVE_PLAYERS end\nfunction Players:CreateHumanoidModelFromDescription(desc, rigType)\n  CAPTURED_DESC = desc\n  CAPTURED_RIG = rigType\n  IN_ENGINE = true\n  local model = Instance.new("Model")\n  model.Name = "R6"\n  addPart(model, "HumanoidRootPart", vec(2, 2, 1), vec(0, 3, 0))\n  addPart(model, "Head", vec(2, 2, 2), vec(0, 4.5, 0))\n  addPart(model, "Torso", vec(2, 2, 1), vec(0, 3, 0))\n  addPart(model, "Left Arm", vec(1, 2, 1), vec(-1.5, 3, 0))\n  addPart(model, "Right Arm", vec(1, 2, 1), vec(1.5, 3, 0))\n  addPart(model, "Left Leg", vec(1, 2, 1), vec(-0.5, 1, 0))\n  addPart(model, "Right Leg", vec(1, 2, 1), vec(0.5, 1, 0))\n  local humanoid = Instance.new("Humanoid")\n  humanoid.Name = "Humanoid"\n  humanoid.Parent = model\n  for _, name in ipairs({ "RootJoint", "Neck", "Left Shoulder", "Right Shoulder", "Left Hip", "Right Hip" }) do\n    local joint = Instance.new("Motor6D")\n    joint.Name = name\n    joint.Parent = model\n  end\n  IN_ENGINE = false\n  return model\nend\n\nlocal RunService = {}\nRunService.Heartbeat = {\n  Connect = function(self, fn) table.insert(HEARTBEAT, fn); return { Disconnect = function() end } end,\n}\nlocal workspace = { Raycast = function() return nil end, FindFirstChild = function() return nil end }\nlocal game = { GetService = function(_, name)\n  if name == "Players" then return Players end\n  if name == "RunService" then return RunService end\n  return {}\nend }\nworkspace.CurrentCamera = nil\n\nlocal function want(ok, what)\n  if not ok then error("BAD " .. what) end\nend\nlocal function fireHeartbeat(dt)\n  for _, fn in ipairs(HEARTBEAT) do fn(dt) end\nend\n"""\n\n\nNPC_SHIM = r"""\nwarn = function(...) end\nlocal NOW = 10\nos = { clock = function() return NOW end }\nlocal Enum = setmetatable({}, { __index = function(t, k)\n  local sub = setmetatable({}, { __index = function(s, sk) local v = { Name = sk }; rawset(s, sk, v); return v end })\n  rawset(t, k, sub)\n  return sub\nend })\nlocal SENT = {}\nlocal function signal()\n  local s = { handlers = {} }\n  function s:Connect(fn) table.insert(self.handlers, fn); return { Disconnect = function() end } end\n  function s:Fire(...) for _, fn in ipairs(self.handlers) do fn(...) end end\n  return s\nend\nlocal function newInstance(class)\n  local o = { Name = "", _children = {}, _attrs = {}, Value = "" }\n  rawset(o, "_class", class)\n  if class == "ProximityPrompt" then o.Triggered = signal() end\n  if class == "RemoteEvent" then\n    o.OnServerEvent = signal()\n    function o:FireClient(player, name, lines)\n      table.insert(SENT, { player = player, name = name, lines = lines })\n    end\n  end\n  function o:IsA(c) return c == class end\n  function o:GetChildren() return self._children end\n  function o:GetDescendants()\n    local out = {}\n    local function walk(node)\n      for _, child in ipairs(node._children) do\n        table.insert(out, child)\n        walk(child)\n      end\n    end\n    walk(self)\n    return out\n  end\n  function o:FindFirstChild(n)\n    for _, child in ipairs(self._children) do if child.Name == n then return child end end\n    return nil\n  end\n  function o:FindFirstChildOfClass(c)\n    for _, child in ipairs(self._children) do if child:IsA(c) then return child end end\n    return nil\n  end\n  function o:SetAttribute(k, v) self._attrs[k] = v end\n  function o:GetAttribute(k) return self._attrs[k] end\n  function o:Destroy()\n    local old = rawget(self, "_parent")\n    if old and old._children then\n      for i, child in ipairs(old._children) do\n        if child == self then table.remove(old._children, i); break end\n      end\n    end\n    rawset(self, "_parent", nil)\n  end\n  setmetatable(o, {\n    __index = function(t, k)\n      if k == "Parent" then return rawget(t, "_parent") end\n      return nil\n    end,\n    __newindex = function(t, k, v)\n      if k == "Parent" then\n        local old = rawget(t, "_parent")\n        if old and old._children then\n          for i, child in ipairs(old._children) do\n            if child == t then table.remove(old._children, i); break end\n          end\n        end\n        rawset(t, "_parent", v)\n        if v and rawget(v, "_children") then table.insert(rawget(v, "_children"), t) end\n      else\n        rawset(t, k, v)\n      end\n    end,\n  })\n  return o\nend\nlocal Instance = { new = newInstance }\nlocal ReplicatedStorage = newInstance("ReplicatedStorage")\nReplicatedStorage.Name = "ReplicatedStorage"\nlocal Players = { PlayerRemoving = signal() }\nfunction Players:GetPlayerFromCharacter() return nil end\nlocal workspace = newInstance("Workspace")\nworkspace.Name = "Workspace"\nlocal WORKSPACE_MODELS = {}\nfunction workspace:GetDescendants() return WORKSPACE_MODELS end\nlocal game = { GetService = function(_, name)\n  if name == "Players" then return Players end\n  if name == "ReplicatedStorage" then return ReplicatedStorage end\n  return {}\nend }\nlocal function want(ok, what) if not ok then error("BAD " .. what) end end\nlocal function makeModel(name, personName, displayName)\n  local m = newInstance("Model")\n  m.Name = name\n  if personName ~= nil then m:SetAttribute("PersonName", personName) end\n  local h = newInstance("Humanoid")\n  h.Name = "Humanoid"\n  h.DisplayName = displayName\n  h.Parent = m\n  return m\nend\n"""\n\n\ndef talkbox_shim() -> str:\n    from scripts.test import test_map_pass4_round5 as base\n\n    shim = base.SHIM.replace(\n        "local talkRemote = { OnClientEvent = signal() }",\n        "local talkRemote = { OnClientEvent = signal(), sent = {} }\\n"\n        "function talkRemote:FireServer(action) table.insert(self.sent, action) end",\n    )\n    assert "sent = {}" in shim\n    shim = shim.replace(\n        "local RS = {\\n  WaitForChild",\n        "local RS = {\\n  FindFirstChild = function(_, name) if name == \\"HG_Talk\\" then return talkRemote end return nil end,\\n  WaitForChild",\n    )\n    assert "FindFirstChild = function(_, name) if name" in shim\n    shim = shim.replace(\n        "talkBox = function() return { x = 12, y = 402, w = 296, h = 110 } end,",\n        "talkBox = function(vp) return { x = 12, y = ((vp and vp.h) or 568) - 166, w = 296, h = 110 } end,",\n    )\n    assert "talkBox = function(vp) return" in shim\n    return shim\n'
+
+======================================================================
+FAIL: test_npctalk_mocks (test_npc_pass69_round13.NpcPass69Round13.test_npctalk_mocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round13.py", line 13, in test_npctalk_mocks
+    self.assertIn("UserId = 101", src, name)
+AssertionError: 'UserId = 101' not found in '"""NPC pass 23 round 10: NpcTalk second-press close guards said clear and attribute writes inside pcall"""\nimport unittest\n\nfrom scripts.test import npc_v794_helpers as H\n\n\nclass NpcPass23Round10(unittest.TestCase):\n    def test_second_press_close_pcall(self) -> None:\n        for path in (H.BETA / "server" / "NpcTalk.luau", H.MAP / "Server" / "NpcTalk.luau"):\n            code = H.code_only(H.text(path))\n            block = code[code.index("if previous and previous.who == model and recent"):code.index("if previous and previous.who and previous.who ~= model")]\n            flat = " ".join(block.split())\n            self.assertIn(\'pcall(function() releaseHold(player, model) end)\', flat, path)\n            self.assertIn(\'releaseHold(player, model)\', flat, path)\n            self.assertIn(\'pcall(function() model:SetAttribute("HG_TalkClosed", safeCount(model:GetAttribute("HG_TalkClosed")) + 1) end)\', flat, path)\n            self.assertIn(\'pcall(function() workspace:SetAttribute("HG_TalkClosed", closed) end)\', flat, path)\n        self.assertEqual(H.text(H.BETA / "server" / "NpcTalk.luau"), H.text(H.MAP / "Server" / "NpcTalk.luau"))\n        spec = r"""\nlocal marlow = makeModel("Person_shopkeeper", "Marlow", "Marlow")\nmarlow.Parent = { _children = {} }\nWORKSPACE_MODELS = { marlow }\nNpcTalk.start()\nlocal prompt = marlow:FindFirstChild("HG_TalkPrompt")\nlocal player = { Name = "Tester" }\nprompt.Triggered:Fire(player)\nlocal said = marlow:FindFirstChild("HG_LastLine")\nwant(said ~= nil, "HG_LastLine exists after the first press")\nlocal mt = getmetatable(said)\nlocal oldNew = mt.__newindex\nmt.__newindex = function(t, k, v)\n  if k == "Value" then error("bad said clear") end\n  return oldNew(t, k, v)\nend\nrawset(said, "Value", nil)\nlocal ok, err = pcall(function() prompt.Triggered:Fire(player) end)\nwant(ok, "second press survives a failing said clear: " .. tostring(err))\nwant(marlow:GetAttribute("HG_TalkClosed") == 1, "close count still increments, got " .. tostring(marlow:GetAttribute("HG_TalkClosed")))\nprint("PASS NPC PASS23 R10")\n"""\n        code, out = H.run_luau(H.NPC_SHIM, H.text(H.BETA / "server" / "NpcTalk.luau"), spec, "PASS NPC PASS23 R10", "return NpcTalk")\n        self.assertEqual(0, code, out)\n        self.assertIn("PASS NPC PASS23 R10", out)\n\n\nif __name__ == "__main__":\n    unittest.main()\n' : test_npc_pass23_round10.py
+
+======================================================================
+FAIL: test_people_44 (test_npc_pass69_round14.NpcPass69Round14.test_people_44)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round14.py", line 12, in test_people_44
+    self.assertEqual(result["failures"], [])
+AssertionError: Lists differ: ['test_people_build_stand_idle_and_walk_in[4644 chars]ot)'] != []
+
+First list contains 44 additional elements.
+First extra element 0:
+'test_people_build_stand_idle_and_walk_in_luau (scripts.test.test_npc_pass1.NpcPass1Headless.test_people_build_stand_idle_and_walk_in_luau)'
+
+Diff is 5092 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_npctalk_6 (test_npc_pass69_round15.NpcPass69Round15.test_npctalk_6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round15.py", line 12, in test_npctalk_6
+    self.assertEqual(result["failures"], [])
+AssertionError: Lists differ: ['test_second_press_close_pcall (scripts.t[615 chars]ld)'] != []
+
+First list contains 6 additional elements.
+First extra element 0:
+'test_second_press_close_pcall (scripts.test.test_npc_pass23_round10.NpcPass23Round10.test_second_press_close_pcall)'
+
+Diff is 721 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_target_all_51 (test_npc_pass69_round16.NpcPass69Round16.test_target_all_51)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round16.py", line 12, in test_target_all_51
+    self.assertEqual(result["failures"], [])
+AssertionError: Lists differ: ['test_people_build_stand_idle_and_walk_in[5393 chars]ot)'] != []
+
+First list contains 51 additional elements.
+First extra element 0:
+'test_people_build_stand_idle_and_walk_in_luau (scripts.test.test_npc_pass1.NpcPass1Headless.test_people_build_stand_idle_and_walk_in_luau)'
+
+Diff is 5904 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_two_after_logs_green (test_npc_pass69_round17.NpcPass69Round17.test_two_after_logs_green)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round17.py", line 12, in test_two_after_logs_green
+    self.assertTrue(summary.is_file(), "after-counts.txt must exist")
+AssertionError: False is not true : after-counts.txt must exist
+
+======================================================================
+FAIL: test_groups_and_counts (test_npc_pass69_round18.NpcPass69Round18.test_groups_and_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round18.py", line 15, in test_groups_and_counts
+    self.assertTrue(doc.is_file())
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_doc_and_lane_status_trust_real_luau (test_npc_pass69_round19.NpcPass69Round19.test_doc_and_lane_status_trust_real_luau)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round19.py", line 10, in test_doc_and_lane_status_trust_real_luau
+    self.assertTrue(doc.is_file())
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_full_contract (test_npc_pass69_round20.NpcPass69Round20.test_full_contract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pass69-prefix/scripts/test/test_npc_pass69_round20.py", line 22, in test_full_contract
+    self.assertEqual(result["failures"], [])
+AssertionError: Lists differ: ['test_people_build_stand_idle_and_walk_in[5393 chars]ot)'] != []
+
+First list contains 51 additional elements.
+First extra element 0:
+'test_people_build_stand_idle_and_walk_in_luau (scripts.test.test_npc_pass1.NpcPass1Headless.test_people_build_stand_idle_and_walk_in_luau)'
+
+Diff is 5904 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 20 tests in 2.993s
+
+FAILED (failures=20)

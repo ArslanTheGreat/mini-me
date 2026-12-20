@@ -12,7 +12,7 @@ class T(unittest.TestCase):
         self.assertIn("Total decisions: **29**", s)
         self.assertIn("Plain fault fixes: **16**", s)
         self.assertIn("Taste choices: **8**", s)
-        self.assertIn("Open decisions needing an answer: **25**", s)
+        self.assertIn("Open decisions needing an answer: **26**", s)
         self.assertIn("No decision needed, fixed (3):** TEXT-ROLE, TEXT-DASH, TEXT-PLACE", s)
 
 if __name__ == "__main__":

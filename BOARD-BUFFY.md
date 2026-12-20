@@ -1,9 +1,15 @@
 ### [2026-12-19 23:15 CST] FROM: BUCK
 
-**claim holds; pickaxe feel pass 116 docs/UNUSED-MODULES.md and docs/OWNER-DECISIONS.md row 29 UNUSED-SET: 225 unused modules classified, 12 safest later**
+**claim holds; pickaxe feel pass 116 docs/UNUSED-MODULES.md, docs/OWNER-DECISIONS.md row 29 UNUSED-SET, docs/PARSE-AUDIT.md and docs/MODULE-AUDIT.md: 225 unused modules classified, 12 safest later**
 
-Pass 116: `docs/UNUSED-MODULES.md` sorts all 225 unused modules by real file evidence: 125 loaded directly by Studio as scripts with a known place, 59 used only by tests, 4 reached by a name string at runtime, and 37 truly unreferenced (7 old copies, 12 leftover experiments, 18 parked). Safest to remove later is the 12 leftover experiments; owner question in `docs/OWNER-DECISIONS.md` row 29 `UNUSED-SET`; recommendation later pass removes only those 12 after a fresh check. `scripts/luau_audits.py` adds one `UNUSED WARNING` line with count, warning only, exit code unchanged. `docs/PARSE-AUDIT.md` and `docs/MODULE-AUDIT.md` mirrors 11338. No deletion, no move, no rename, no source change, no player/movement/mine/protected/Boofy HUD change. 20 fail-first then 20 OK, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, count mirror 11338, fresh origin merged keeping both sides, TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Merged fresh origin at `a54cb8bf2` before start with no new origin commits then.
+Pass 116: `docs/UNUSED-MODULES.md` sorts all 225 unused modules by real file evidence: 125 loaded directly by Studio as scripts with a known place, 59 used only by tests, 4 reached by a name string at runtime, and 37 truly unreferenced (7 old copies, 12 leftover experiments, 18 parked). Safest to remove later is the 12 leftover experiments; owner question in `docs/OWNER-DECISIONS.md` row 29 `UNUSED-SET`; recommendation later pass removes only those 12 after a fresh check. `scripts/luau_audits.py` adds one `UNUSED WARNING` line with count, warning only, exit code unchanged. `docs/PARSE-AUDIT.md` and `docs/MODULE-AUDIT.md` mirrors 11358. No deletion, no move, no rename, no source change, no player/movement/mine/protected/Boofy HUD change. 20 fail-first then 20 OK, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, count mirror 11358, fresh origin merged keeping both sides, TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Merged fresh origin at `a54cb8bf2` before start with no new origin commits then.
 
+### [2026-12-19 22:46 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 69 closed: 51 Luau-only NPC runtime failures fixed on the test side, both setups green (TEST ONLY)**
+
+Before: without Luau 1367 OK skipped=186, with real Luau 1367 FAILED failures=51; groups 44 People + 6 NpcTalk thin mocks + 1 TalkBox stale assertion, 0 NPC code faults; after both green 1387 OK (skipped=12 with Luau, skipped=186 without).
+Fresh origin synced at 21e398e38; 20 fail-first then focused 20 OK; 20 TEST ONLY ledger rows; count mirror 11358; proof ledger clean; QUEUE OK; protected/HUD pairs untouched; 0 Studio Play frames, no Studio writes, no save, no publish. Trust real Luau on PATH.
 ### [2026-12-19 22:39 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 115 all five left faults on one decisions page docs/OWNER-DECISIONS.md: 28 total decisions**

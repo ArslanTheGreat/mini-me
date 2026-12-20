@@ -1,0 +1,2 @@
+SUMMARY files=553 clean_modules=547 fault_modules=6 requires_checked=938 dynamic_skipped=21 external=2 faults=5 missing=4 case=0 duplicate=1 fixed=0 left=5 unused=225
+log: /workspace/chats/df9d46f473eb8a6b41768b22/captures/pickaxe-feel-pass114/module-audit.log

@@ -11,7 +11,7 @@ class T(unittest.TestCase):
         labs = labels()
         self.assertEqual(labs[:16], OLD_LABELS)
         self.assertEqual(labs[16:23], NEW_LABELS)
-        self.assertEqual(labs[23:], ["PARSE-MOVE", "MOVE-LAYER", "LIVE-PARTY", "GEMKIN-MAP", "MINING-DUP"])
+        self.assertEqual(labs[23:], ["PARSE-MOVE", "MOVE-LAYER", "LIVE-PARTY", "GEMKIN-MAP", "MINING-DUP", "UNUSED-SET"])
         self.assertEqual(len(labs), 29)
         doc = txt(DOC)
         for n, lab in enumerate(OLD_LABELS, 1):

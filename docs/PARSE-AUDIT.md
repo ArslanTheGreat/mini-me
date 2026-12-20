@@ -81,7 +81,7 @@ If such a false alarm appears later, `scripts/test/luau_parse_audit.py` skips th
 
 ## Close-out
 
-Pass 113 is TEST ONLY: audit script, tests, captures, doc and close-out only. `proof_ledger.py --check` passes. `queue_check` passes (`QUEUE OK`). Count mirror is 11338. 20 `pickaxe feel pass 113` TEST ONLY ledger rows.
+Pass 113 is TEST ONLY: audit script, tests, captures, doc and close-out only. `proof_ledger.py --check` passes. `queue_check` passes (`QUEUE OK`). Count mirror is 11358. 20 `pickaxe feel pass 113` TEST ONLY ledger rows.
 
 - Fail-first: `Ran 20 tests in 0.004s FAILED (failures=20)` in `captures/pickaxe-feel-pass113/logs/fail-first.txt`.
 - After audit, doc and links: `Ran 20 tests in 0.504s OK` in `captures/pickaxe-feel-pass113/logs/tests.txt`.

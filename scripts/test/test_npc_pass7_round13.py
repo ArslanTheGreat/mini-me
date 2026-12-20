@@ -27,7 +27,7 @@ class NpcPass7Round13(unittest.TestCase):
 local marlow = makeModel("Person_shopkeeper", "Marlow", "Marlow")
 marlow.Parent = {}
 WORKSPACE_MODELS = { marlow }
-local player = { Name = "Tester" }
+local player = { Name = "Tester", UserId = 101 }
 NpcTalk.start()
 local prompt = marlow:FindFirstChild("HG_TalkPrompt")
 prompt.Triggered:Fire(player)
@@ -38,6 +38,7 @@ remote.OnServerEvent:Fire(player, "closed")
 want(marlow:GetAttribute("HG_TalkHold") == nil, "manual close clears hold")
 prompt.Triggered:Fire(player)
 want(type(marlow:GetAttribute("HG_TalkHold")) == "number", "reopen sets hold")
+NOW = 11
 prompt.Triggered:Fire(player)
 want(marlow:GetAttribute("HG_TalkHold") == nil, "second press clears hold")
 print("PASS NPC PASS7 R13")

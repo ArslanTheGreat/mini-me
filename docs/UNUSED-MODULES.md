@@ -158,12 +158,12 @@ The warning reads the count from the module audit summary. It does not change th
 - Report only: no deletion, no move, no rename, no source change. Only `scripts/luau_audits.py` gains the warning line; no player source, movement file, mine file, protected file, card art or Gemkin data changed.
 - Movement files `FootIK.luau`, `Locomotion.luau` and `PlayerMoves.luau` untouched. Mine files untouched. Boofy's 13 read-only HUD files match `docs/HUD-READONLY-HASHES.json`. `Pickaxe.luau`, `Tools.luau` and `PickaxeJuice.luau` untouched.
 - TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish.
-- Proof capture folder: `captures/pickaxe-feel-pass116/`. 20 fail-first rounds in `captures/pickaxe-feel-pass116/logs/fail-first.txt` then 20 OK in `captures/pickaxe-feel-pass116/logs/tests.txt`. 20 `pickaxe feel pass 116` TEST ONLY ledger rows. Count mirror after this pass is `11338` tests.
+- Proof capture folder: `captures/pickaxe-feel-pass116/`. 20 fail-first rounds in `captures/pickaxe-feel-pass116/logs/fail-first.txt` then 20 OK in `captures/pickaxe-feel-pass116/logs/tests.txt`. 20 `pickaxe feel pass 116` TEST ONLY ledger rows. Count mirror after this pass is `11358` tests.
 
 ## Close-out
 
 - `docs/UNUSED-MODULES.md`: all 225 `UNUSED` files sorted; 125 direct Studio, 59 tests only, 4 runtime name string, 37 truly unreferenced; unreferenced split 7 old copies, 12 leftover experiments, 18 parked. Safest to remove later: 12; must stay: 206; old copies keep for now: 7.
 - `scripts/luau_audits.py`: one `UNUSED WARNING` line with count, warning only, exit code unchanged.
 - `docs/OWNER-DECISIONS.md`: row 29 `UNUSED-SET` asks about the 12 safest files; total decisions now 29, 16 plain fault fixes, 5 needs your call, 8 taste choices; block work now 14, can wait 12.
-- 20 fail-first then 20 OK; 20 TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`; count mirror `11338`.
-- Merged fresh origin before start at `a54cb8bf2` (no new origin commits then); fresh origin fetch and merge before push recorded in the close-out note if origin moves.
+- 20 fail-first then 20 OK; 20 TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`; count mirror `11358`.
+- Merged fresh origin before start at `a54cb8bf2` (no new origin commits then); fresh origin main `cc533e6b7` (NPC audit pass 69, +20 tests) merged keeping both sides before close-out; final count mirror 11358 (11338 + 20 pass 116 tests).
