@@ -487,9 +487,9 @@ function Cards.takeFind(player, girlId)
 	if not g or s.met[girlId] == true then
 		return false
 	end
-	if player:GetAttribute("HG_FindPrompt") ~= girlId then
-		return false
-	end
+	-- Pass 67: take the girl the tap names. Never reject on a stale prompt id: the watcher can
+	-- flip HG_FindPrompt between the client reading its label and this call. The un-met and radius
+	-- checks below still guard the take, and setFindPrompt clears then advances the prompt.
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	local spot = nil
@@ -877,6 +877,9 @@ function Cards.start()
 		push(player)
 	end)
 	Players.PlayerRemoving:Connect(function(player)
+		-- Pass 67: persist before clearing so a disconnect right after a find keeps the met girl,
+		-- party and save on rejoin with no double payment and no lost girl.
+		pcall(persist, player)
 		state[player] = nil
 		findPrompts[player] = nil
 	end)
