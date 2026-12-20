@@ -15,7 +15,7 @@ class PickaxeFeelPass116Round20Test(unittest.TestCase):
             cp = subprocess.run([sys.executable] + cmd, cwd=ROOT, text=True, capture_output=True)
             self.assertEqual(cp.returncode, 0, cp.stdout + cp.stderr)
         self.assertIn(f"# {EXPECTED_TESTS} tests, stdlib only", txt(README))
-        self.assertEqual(EXPECTED_TESTS, 11400)
+        self.assertEqual(EXPECTED_TESTS, 11420)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

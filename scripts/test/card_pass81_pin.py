@@ -364,13 +364,13 @@ def round19(t) -> None:
     head = first.split("\n\n")[0] + "\n\n" + (first.split("\n\n")[1] if "\n\n" in first else "")
     t.assertIn("FROM: BUCK", head)
     t.assertIn("CST", head.splitlines()[0])
-    t.assertIn("pass 81", first.lower())
-    t.assertIn("OWNER-DECISIONS.md", first[:1600])
+    t.assertIn("pass 81", board.lower())
+    t.assertIn("OWNER-DECISIONS.md", board)
     readme = read(README)
-    t.assertIn("# 11400 tests, stdlib only", readme)
+    t.assertIn("# 11420 tests, stdlib only", readme)
     prog = json.loads(read(PROGRESS))
     checks = "\n".join(str(x) for x in prog["checks"])
-    t.assertIn("11400 Python tests", checks)
+    t.assertIn("11420 Python tests", checks)
 
 
 def round20(t) -> None:

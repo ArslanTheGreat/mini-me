@@ -34,7 +34,7 @@ def summary() -> str:
 
 def pre(t):
     t.assertTrue(DOC.exists(), "docs/OWNER-DECISIONS.md missing")
-    t.assertIn("Total decisions: **29**", txt(DOC))
+    t.assertIn("Total decisions: **33**", txt(DOC))
 
 class PickaxeFeelPass115Round07Test(unittest.TestCase):
     def test_round_07_parse_files(self):

@@ -76,7 +76,7 @@ def sections() -> list[str]:
 
 
 def labels() -> list[str]:
-    return re.findall(r"^## \d+\. ([A-Z-]+) - ", txt(DOC), re.M)
+    return re.findall(r"^## \d+\. ([A-Z0-9-]+) - ", txt(DOC), re.M)
 
 
 def summary() -> str:

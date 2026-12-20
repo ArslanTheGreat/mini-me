@@ -11,8 +11,8 @@ class T(unittest.TestCase):
         labs = labels()
         self.assertEqual(labs[:16], OLD_LABELS)
         self.assertEqual(labs[16:23], NEW_LABELS)
-        self.assertEqual(labs[23:], ["PARSE-MOVE", "MOVE-LAYER", "LIVE-PARTY", "GEMKIN-MAP", "MINING-DUP", "UNUSED-SET"])
-        self.assertEqual(len(labs), 29)
+        self.assertEqual(labs[23:], ["PARSE-MOVE", "MOVE-LAYER", "LIVE-PARTY", "GEMKIN-MAP", "MINING-DUP", "UNUSED-SET", "TEXT-NPC-1", "TEXT-NPC-2", "TEXT-NPC-3", "TEXT-NPC-4"])
+        self.assertEqual(len(labs), 33)
         doc = txt(DOC)
         for n, lab in enumerate(OLD_LABELS, 1):
             self.assertRegex(doc, r"(?m)^## %d\. %s - " % (n, lab))

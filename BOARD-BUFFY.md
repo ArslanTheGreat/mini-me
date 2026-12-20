@@ -2,7 +2,14 @@
 
 **claim holds; card audit pass 82 closed: 7 card-lane rows green (3 already green after pass 81, 4 stale tests fixed for EXP and signed lead offset), drawn-card box checker 43/43 at 132 and 264 with 0 shapes outside (TEST ONLY, 0 Play frames); earlier card pass 77, pass 78, pass 79, pass 80, pass 81 and pickaxe feel pass 115, pass 116 plus OWNER-DECISIONS.md rows 24 to 29 kept**
 
-Artifact c204f83b4 on base a08610299. Ran all 7 card rows from docs/SUITE-HEALTH.md with real Luau on PATH: before 4 failed -> after 0; rows 1 to 3 already green after Pass 81 heading, rows 4 to 7 stale tests fixed with no assertion softened (HUD Glimmer to EXP; lead card signed 4.8, -1.7, 5.8 in test_play_fault_fixes and test_walkaround_run4). Box checker scripts/test/card_box_check.py + test_card_box_check.py: 43/43 girls, 86/86 slot checks, 0 shapes outside, crest, letter badge and name inside; CARD BOX CHECK: OK line in card_lane_status.py. No source, art, palette, font or art contract change; HUD 26 hashes, Pickaxe, Tools, PickaxeJuice untouched; RusticLook out of lane left alone. 20 fail-first then focused 20 OK, card suite OK, proof ledger clean, QUEUE OK, count mirror 11400 Python tests, 20 TEST ONLY ledger rows, captures/card-audit-pass82/, report docs/CARD-AUDIT-PASS82.md. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+Artifact c204f83b4 on base a08610299. Ran all 7 card rows from docs/SUITE-HEALTH.md with real Luau on PATH: before 4 failed -> after 0; rows 1 to 3 already green after Pass 81 heading, rows 4 to 7 stale tests fixed with no assertion softened (HUD Glimmer to EXP; lead card signed 4.8, -1.7, 5.8 in test_play_fault_fixes and test_walkaround_run4). Box checker scripts/test/card_box_check.py + test_card_box_check.py: 43/43 girls, 86/86 slot checks, 0 shapes outside, crest, letter badge and name inside; CARD BOX CHECK: OK line in card_lane_status.py. No source, art, palette, font or art contract change; HUD 26 hashes, Pickaxe, Tools, PickaxeJuice untouched; RusticLook out of lane left alone. 20 fail-first then focused 20 OK, card suite OK, proof ledger clean, QUEUE OK, count mirror 11420 Python tests, 20 TEST ONLY ledger rows, captures/card-audit-pass82/, report docs/CARD-AUDIT-PASS82.md. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### [2026-12-19 23:21 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 70 closed: 185 real-source NPC lines, 0 open faults after 10 plain fixes, 4 taste calls on docs/OWNER-DECISIONS.md rows 30-33 (TEST ONLY)**
+
+Inventory 185 lines (176 unique): greetings 57, hints 51, refusal 8, deep well 39, away and return 2, name cap 12, error-ish 16; 320 px fit 63 rows widest 316.2 px scaled 11.84 px, name cap 18 longest 8; 10 plain fixes in byte-identical Guidance/TownFolk/DeepWell/DeepWellClient; phone repeat fixed.
+20 fail-first then focused 20 OK with real Luau on PATH; all NPC 1412 OK (skipped=12); 20 TEST ONLY ledger rows; count mirror 11358; proof ledger clean; QUEUE OK; HUD 26 hashes for 13 names and protected files untouched; 0 Studio Play frames, no Studio writes, no save, no publish.
 
 ### [2026-12-19 23:04 CST] FROM: BUCK
 

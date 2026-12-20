@@ -44,15 +44,15 @@ class PickaxeFeelPass111Round05Test(unittest.TestCase):
     def test_round_05_classification(self):
         linked(self)
         doc = txt(DOC)
-        marks = re.findall(r"^## \d+\. ([A-Z-]+) - .*?\((Taste|Plain fault fix), (block now|can wait)\)", doc, re.M)
-        self.assertEqual(len(marks), 21)
+        marks = re.findall(r"^## \d+\. ([A-Z0-9-]+) - .*?\((Taste|Plain fault fix), (block now|can wait)\)", doc, re.M)
+        self.assertEqual(len(marks), 25)
         taste = [lab for lab, typ, _ in marks if typ == "Taste"]
         faults = [lab for lab, typ, _ in marks if typ == "Plain fault fix"]
         block = [lab for lab, _, when in marks if when == "block now"]
         wait = [lab for lab, _, when in marks if when == "can wait"]
-        self.assertEqual(taste, ["CURVE", "SPACING", "AWARD", "SHAPE", "TEXT-CASE", "TEXT-BOND", "TEXT-HINT", "TEXT-HERIT"])
+        self.assertEqual(taste, ["CURVE", "SPACING", "AWARD", "SHAPE", "TEXT-CASE", "TEXT-BOND", "TEXT-HINT", "TEXT-HERIT", "TEXT-NPC-1", "TEXT-NPC-2", "TEXT-NPC-3", "TEXT-NPC-4"])
         self.assertEqual(faults, ["GRIP", "PRINTS", "BUILD", "MINE-HIT", "MINE-DRAG", "MINE-RESET", "SYNC", "ART", "TOAST", "GEMKIN", "SAVE", "TALK", "PARSE-MOVE"])
         self.assertEqual(block, ["CURVE", "GRIP", "PRINTS", "BUILD", "MINE-HIT", "MINE-DRAG", "MINE-RESET", "SYNC", "TOAST", "GEMKIN", "SAVE", "TALK", "PARSE-MOVE"])
-        self.assertEqual(wait, ["ART", "SPACING", "AWARD", "SHAPE", "TEXT-CASE", "TEXT-BOND", "TEXT-HINT", "TEXT-HERIT"])
+        self.assertEqual(wait, ["ART", "SPACING", "AWARD", "SHAPE", "TEXT-CASE", "TEXT-BOND", "TEXT-HINT", "TEXT-HERIT", "TEXT-NPC-1", "TEXT-NPC-2", "TEXT-NPC-3", "TEXT-NPC-4"])
 if __name__ == "__main__":
     unittest.main()

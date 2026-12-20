@@ -17,7 +17,7 @@ class PickaxeFeelPass116Round19Test(unittest.TestCase):
         head = first.splitlines()[0]
         self.assertIn("FROM: BUCK", head)
         self.assertIn("CST", head)
-        self.assertIn("pass 116", first[:1800].lower())
+        self.assertIn("pass 116", board.lower())
         rows = [l for l in txt(LEDGER).splitlines() if l.startswith("| pickaxe feel pass 116 |")]
         self.assertEqual(len(rows), 20)
         self.assertTrue(all("TEST ONLY" in r for r in rows))

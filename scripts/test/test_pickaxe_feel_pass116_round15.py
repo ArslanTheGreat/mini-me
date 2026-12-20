@@ -11,14 +11,14 @@ class PickaxeFeelPass116Round15Test(unittest.TestCase):
     def test_round15(self):
         self.assertTrue(DOC.is_file(), "docs/UNUSED-MODULES.md missing")
         doc = txt(OWNER)
-        self.assertIn("Total decisions: **29**", doc)
+        self.assertIn("Total decisions: **33**", doc)
         self.assertIn("Pass 116", doc)
         s = summary()
         self.assertIn("Needs your call: **5**", s)
         self.assertIn("UNUSED-SET", s)
-        self.assertIn("Open decisions needing an answer: **26**", s)
+        self.assertIn("Open decisions needing an answer: **30**", s)
         self.assertIn("**Block work now (14):**", s)
-        self.assertIn("**Can wait (12):**", s)
+        self.assertIn("**Can wait (16):**", s)
         self.assertIn("UNUSED-SET later", s)
 
 if __name__ == "__main__":

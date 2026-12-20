@@ -8,5 +8,5 @@ class T(unittest.TestCase):
     def test_pick_price_line(self):
         for p in (B, M):
             s = p.read_text(encoding="utf-8")
-            self.assertIn('line = "Buy the Stone Pickaxe in SHOP for 250 Shards + 20 Glimmer.",', s, str(p))
+            self.assertIn('line = "Buy the Stone Pickaxe in SHOP for 250 Shards + 20 EXP.",', s, str(p))
 if __name__ == "__main__": unittest.main()

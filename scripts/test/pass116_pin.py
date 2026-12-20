@@ -18,7 +18,7 @@ README = ROOT / "README.md"
 LOG114 = ROOT / "captures/pickaxe-feel-pass114/module-audit.log"
 CAP = ROOT / "captures/pickaxe-feel-pass116"
 
-EXPECTED_TESTS = 11400
+EXPECTED_TESTS = 11420
 COUNTS = {"direct": 125, "tests": 59, "runtime": 4, "unreferenced": 37, "total": 225}
 SAFE_COUNT = 12
 OLD_COPIES = [
@@ -88,7 +88,7 @@ def owner_section(label: str) -> str:
     return rest[:n.start()] if n else rest
 
 def labels() -> list[str]:
-    return re.findall(r"^## \d+\. ([A-Z-]+) - ", txt(OWNER), re.M)
+    return re.findall(r"^## \d+\. ([A-Z0-9-]+) - ", txt(OWNER), re.M)
 
 def unused_lines() -> list[str]:
     return [line[len("UNUSED "):] for line in txt(LOG114).splitlines() if line.startswith("UNUSED ")]

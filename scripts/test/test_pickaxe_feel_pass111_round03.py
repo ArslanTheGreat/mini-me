@@ -44,9 +44,9 @@ class PickaxeFeelPass111Round03Test(unittest.TestCase):
     def test_round_03_labels(self):
         linked(self)
         doc = txt(DOC)
-        labels = re.findall(r"^## \d+\. ([A-Z-]+) - ", doc, re.M)
-        self.assertEqual(labels, ["CURVE", "GRIP", "PRINTS", "BUILD", "MINE-HIT", "MINE-DRAG", "MINE-RESET", "SYNC", "ART", "SPACING", "TOAST", "GEMKIN", "SAVE", "TALK", "AWARD", "SHAPE", "TEXT-CASE", "TEXT-ROLE", "TEXT-BOND", "TEXT-HINT", "TEXT-DASH", "TEXT-PLACE", "TEXT-HERIT", "PARSE-MOVE", "MOVE-LAYER", "LIVE-PARTY", "GEMKIN-MAP", "MINING-DUP", "UNUSED-SET"])
-        self.assertEqual(len(set(labels)), 29)
+        labels = re.findall(r"^## \d+\. ([A-Z0-9-]+) - ", doc, re.M)
+        self.assertEqual(labels, ["CURVE", "GRIP", "PRINTS", "BUILD", "MINE-HIT", "MINE-DRAG", "MINE-RESET", "SYNC", "ART", "SPACING", "TOAST", "GEMKIN", "SAVE", "TALK", "AWARD", "SHAPE", "TEXT-CASE", "TEXT-ROLE", "TEXT-BOND", "TEXT-HINT", "TEXT-DASH", "TEXT-PLACE", "TEXT-HERIT", "PARSE-MOVE", "MOVE-LAYER", "LIVE-PARTY", "GEMKIN-MAP", "MINING-DUP", "UNUSED-SET", "TEXT-NPC-1", "TEXT-NPC-2", "TEXT-NPC-3", "TEXT-NPC-4"])
+        self.assertEqual(len(set(labels)), 33)
         fast = doc[doc.index("Fast path"):doc.index("- This pass changes")]
         for lab in labels:
             self.assertIn(lab, fast)

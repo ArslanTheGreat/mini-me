@@ -89,8 +89,8 @@ want(attributes.Q_Target and attributes.Q_Target.X == 4148 and attributes.Q_Targ
 want(Guidance.coreCut(player) == true, "cut prompt advances")
 want(attributes.Q_Step == 4, "cut advances to buy step")
 want(attributes.Q_Title == "BUY THE STONE PICKAXE", "buy title after cut")
-want(attributes.Q_Line == "Buy the Stone Pickaxe in SHOP for 250 Shards + 20 Glimmer.", "buy line")
-want(attributes.Q_Reward == "+25 Shards", "buy reward")
+want(attributes.Q_Line == "Buy the Stone Pickaxe in SHOP for 250 Shards + 20 EXP.", "buy line")
+want(attributes.Q_Reward == "+80 Shards +10 EXP", "buy reward")
 
 -- An early take never skips a beat: it only counts while take_core is the active step.
 local early = { Name = "Early", UserId = 2 }

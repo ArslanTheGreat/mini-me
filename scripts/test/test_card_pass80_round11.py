@@ -12,7 +12,7 @@ class T(unittest.TestCase):
         doc = txt(DOC)
         self.assertIn("16 old + 7 card text", s)
         nums = [int(n) for n in __import__("re").findall(r"(?m)^## (\d+)\. ", doc)]
-        self.assertEqual(nums, list(range(1, 30)))
+        self.assertEqual(nums, list(range(1, 34)))
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
