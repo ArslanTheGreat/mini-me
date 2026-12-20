@@ -1,3 +1,5 @@
+## Update 2026-12-20 CST (BUCK) - Pass 81 closed: drawn fallback card fixed for all 43 girls (family crest/colour, first-letter badge, neutral outlines), artifact 31b602afc, focused 20 OK, card suite OK, count mirror 11318, TEST ONLY
+
 ## Update 2026-12-20 CST (BUCK) - Pass 80 fresh origin merge `cdd981a7f` keeping both sides in `6e79e6d70`, merged count mirror 11298, focused 20 OK, pass 111 pack 20 OK, proof ledger clean, QUEUE OK, TEST ONLY
 
 ## Update 2026-12-20 CST (BUCK) - Pass 80 closed: seven card text calls in docs/OWNER-DECISIONS.md rows 17-23, 23 total decisions, 20 open, 3 fixed rules, contents and anchors, docs only, 20 TEST ONLY rounds

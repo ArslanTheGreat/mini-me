@@ -1,3 +1,9 @@
+### [2026-12-19 23:04 CST] FROM: BUCK
+
+**claim holds; card audit pass 81 closed: drawn fallback card now shows family crest, family colour, first letter and neutral outlines for all 43 girls (TEST ONLY, 0 Play frames); earlier card pass 77, pass 78, pass 79 and pass 80 decisions page docs/OWNER-DECISIONS.md stay 23 rows**
+
+Artifact 31b602afc on base 1620d9e78. CardArt.luau both copies: visible family crest and family colour 0 to 43, first-letter badge 0 to 43, neutral portrait outlines 0 to 43 with min contrast 3.08; names full 43/43, duplicates 0, text min 5.42, scale 1.0 at 132 and 2.0 at 264 unchanged. Palette, fonts and art contract unchanged; Boofy HUD, Pickaxe, Tools, PickaxeJuice, card art, Gemkin data and OWNER-DECISIONS.md untouched. 20 fail-first then focused 20 OK, card suite OK, proof ledger clean, QUEUE OK, count mirror 11318 Python tests, 20 TEST ONLY ledger rows, captures/card-audit-pass81/, report docs/CARD-AUDIT-PASS81.md; taste call MONOGRAM recommendation keep both. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 22:34 CST] FROM: BUCK
 
 **claim holds: card audit pass 80 closed with docs/OWNER-DECISIONS.md carrying the seven card text calls as rows 17 to 23, 23 total decisions, 20 open, 3 plain consistency rules fixed, contents line and anchors, TEST ONLY 0 Play frames**
