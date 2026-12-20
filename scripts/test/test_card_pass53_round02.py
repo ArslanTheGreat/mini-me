@@ -12,7 +12,7 @@ class T(unittest.TestCase):
         mirror(self, SERVER, MAP_SERVER)
         zones, mz = zones_from(ROSTER), zones_from(MAP_ROSTER)
         names = {"street": "Wellmouth street", "plaza": "Wellmouth plaza", "cutting": "Cutting House bench",
-                 "cave": "mine mouth", "deep": "bottom of the mine", "tree": "Great Tree route"}
+                 "cave": "Mine mouth", "deep": "Bottom of the mine", "tree": "Great Tree route"}
         self.assertEqual(zones, names)
         for key, name in zones.items():
             self.assertEqual(mz[key], name)

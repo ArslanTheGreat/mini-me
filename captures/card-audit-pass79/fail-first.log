@@ -1,0 +1,253 @@
+FFFFFFFFFFFFFEFFFFFF
+======================================================================
+ERROR: test_round14 (scripts.test.test_card_pass79_round14.T.test_round14)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round14.py", line 13, in test_round14
+    doc = read(TEXT_DOC)
+          ^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 25, in read
+    return path.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/2315876b652c5e8690dc59a7/docs/CARD-TEXT-AUDIT.md'
+
+======================================================================
+FAIL: test_round01 (scripts.test.test_card_pass79_round01.T.test_round01)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round01.py", line 13, in test_round01
+    data = json_run(self)
+           ^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 47, in json_run
+    case.assertTrue(AUDIT.is_file(), "scripts/test/card_text_audit.py must exist")
+AssertionError: False is not true : scripts/test/card_text_audit.py must exist
+
+======================================================================
+FAIL: test_round02 (scripts.test.test_card_pass79_round02.T.test_round02)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round02.py", line 13, in test_round02
+    data = audit_result(self)
+           ^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 39, in audit_result
+    module = load_audit(case)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 29, in load_audit
+    case.assertTrue(AUDIT.is_file(), "scripts/test/card_text_audit.py must exist")
+AssertionError: False is not true : scripts/test/card_text_audit.py must exist
+
+======================================================================
+FAIL: test_round03 (scripts.test.test_card_pass79_round03.T.test_round03)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round03.py", line 13, in test_round03
+    data = audit_result(self)
+           ^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 39, in audit_result
+    module = load_audit(case)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 29, in load_audit
+    case.assertTrue(AUDIT.is_file(), "scripts/test/card_text_audit.py must exist")
+AssertionError: False is not true : scripts/test/card_text_audit.py must exist
+
+======================================================================
+FAIL: test_round04 (scripts.test.test_card_pass79_round04.T.test_round04)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round04.py", line 13, in test_round04
+    module = load_audit(self)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 29, in load_audit
+    case.assertTrue(AUDIT.is_file(), "scripts/test/card_text_audit.py must exist")
+AssertionError: False is not true : scripts/test/card_text_audit.py must exist
+
+======================================================================
+FAIL: test_round05 (scripts.test.test_card_pass79_round05.T.test_round05)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round05.py", line 13, in test_round05
+    module = load_audit(self)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 29, in load_audit
+    case.assertTrue(AUDIT.is_file(), "scripts/test/card_text_audit.py must exist")
+AssertionError: False is not true : scripts/test/card_text_audit.py must exist
+
+======================================================================
+FAIL: test_round06 (scripts.test.test_card_pass79_round06.T.test_round06)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round06.py", line 13, in test_round06
+    module = load_audit(self)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 29, in load_audit
+    case.assertTrue(AUDIT.is_file(), "scripts/test/card_text_audit.py must exist")
+AssertionError: False is not true : scripts/test/card_text_audit.py must exist
+
+======================================================================
+FAIL: test_round07 (scripts.test.test_card_pass79_round07.T.test_round07)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round07.py", line 13, in test_round07
+    module = load_audit(self)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 29, in load_audit
+    case.assertTrue(AUDIT.is_file(), "scripts/test/card_text_audit.py must exist")
+AssertionError: False is not true : scripts/test/card_text_audit.py must exist
+
+======================================================================
+FAIL: test_round08 (scripts.test.test_card_pass79_round08.T.test_round08)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round08.py", line 13, in test_round08
+    data = audit_result(self)
+           ^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 39, in audit_result
+    module = load_audit(case)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 29, in load_audit
+    case.assertTrue(AUDIT.is_file(), "scripts/test/card_text_audit.py must exist")
+AssertionError: False is not true : scripts/test/card_text_audit.py must exist
+
+======================================================================
+FAIL: test_round09 (scripts.test.test_card_pass79_round09.T.test_round09)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round09.py", line 13, in test_round09
+    data = audit_result(self)
+           ^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 39, in audit_result
+    module = load_audit(case)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 29, in load_audit
+    case.assertTrue(AUDIT.is_file(), "scripts/test/card_text_audit.py must exist")
+AssertionError: False is not true : scripts/test/card_text_audit.py must exist
+
+======================================================================
+FAIL: test_round10 (scripts.test.test_card_pass79_round10.T.test_round10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round10.py", line 13, in test_round10
+    data = audit_result(self)
+           ^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 39, in audit_result
+    module = load_audit(case)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 29, in load_audit
+    case.assertTrue(AUDIT.is_file(), "scripts/test/card_text_audit.py must exist")
+AssertionError: False is not true : scripts/test/card_text_audit.py must exist
+
+======================================================================
+FAIL: test_round11 (scripts.test.test_card_pass79_round11.T.test_round11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round11.py", line 13, in test_round11
+    module = load_audit(self)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 29, in load_audit
+    case.assertTrue(AUDIT.is_file(), "scripts/test/card_text_audit.py must exist")
+AssertionError: False is not true : scripts/test/card_text_audit.py must exist
+
+======================================================================
+FAIL: test_round12 (scripts.test.test_card_pass79_round12.T.test_round12)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round12.py", line 13, in test_round12
+    data = audit_result(self)
+           ^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 39, in audit_result
+    module = load_audit(case)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 29, in load_audit
+    case.assertTrue(AUDIT.is_file(), "scripts/test/card_text_audit.py must exist")
+AssertionError: False is not true : scripts/test/card_text_audit.py must exist
+
+======================================================================
+FAIL: test_round13 (scripts.test.test_card_pass79_round13.T.test_round13)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round13.py", line 13, in test_round13
+    self.assertTrue(TEXT_DOC.is_file(), "docs/CARD-TEXT-AUDIT.md must exist")
+AssertionError: False is not true : docs/CARD-TEXT-AUDIT.md must exist
+
+======================================================================
+FAIL: test_round15 (scripts.test.test_card_pass79_round15.T.test_round15)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round15.py", line 13, in test_round15
+    load_audit(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 29, in load_audit
+    case.assertTrue(AUDIT.is_file(), "scripts/test/card_text_audit.py must exist")
+AssertionError: False is not true : scripts/test/card_text_audit.py must exist
+
+======================================================================
+FAIL: test_round16 (scripts.test.test_card_pass79_round16.T.test_round16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round16.py", line 13, in test_round16
+    load_audit(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 29, in load_audit
+    case.assertTrue(AUDIT.is_file(), "scripts/test/card_text_audit.py must exist")
+AssertionError: False is not true : scripts/test/card_text_audit.py must exist
+
+======================================================================
+FAIL: test_round17 (scripts.test.test_card_pass79_round17.T.test_round17)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round17.py", line 13, in test_round17
+    data = audit_result(self)
+           ^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 39, in audit_result
+    module = load_audit(case)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 29, in load_audit
+    case.assertTrue(AUDIT.is_file(), "scripts/test/card_text_audit.py must exist")
+AssertionError: False is not true : scripts/test/card_text_audit.py must exist
+
+======================================================================
+FAIL: test_round18 (scripts.test.test_card_pass79_round18.T.test_round18)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round18.py", line 13, in test_round18
+    data = audit_result(self)
+           ^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 39, in audit_result
+    module = load_audit(case)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 29, in load_audit
+    case.assertTrue(AUDIT.is_file(), "scripts/test/card_text_audit.py must exist")
+AssertionError: False is not true : scripts/test/card_text_audit.py must exist
+
+======================================================================
+FAIL: test_round19 (scripts.test.test_card_pass79_round19.T.test_round19)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round19.py", line 13, in test_round19
+    data = audit_result(self)
+           ^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 39, in audit_result
+    module = load_audit(case)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 29, in load_audit
+    case.assertTrue(AUDIT.is_file(), "scripts/test/card_text_audit.py must exist")
+AssertionError: False is not true : scripts/test/card_text_audit.py must exist
+
+======================================================================
+FAIL: test_round20 (scripts.test.test_card_pass79_round20.T.test_round20)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round20.py", line 13, in test_round20
+    load_audit(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass79_pin.py", line 29, in load_audit
+    case.assertTrue(AUDIT.is_file(), "scripts/test/card_text_audit.py must exist")
+AssertionError: False is not true : scripts/test/card_text_audit.py must exist
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.004s
+
+FAILED (failures=19, errors=1)

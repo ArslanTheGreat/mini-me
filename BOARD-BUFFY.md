@@ -4,6 +4,13 @@
 
 Module audit: docs/MODULE-AUDIT.md. Tool scripts/test/luau_module_audit.py walked all 553 .luau files in beta and map projects: 547 clean modules, 6 fault modules, 5 faults left (4 missing targets, 0 case mismatches, 1 duplicate name), 0 fixed; 225 modules nothing requires. Combined command python3 scripts/luau_audits.py ends with one LUAU AUDITS OK or LUAU AUDITS FAIL line; currently FAIL because 5 movement parse faults and 5 module faults remain. Movement, mine, Boofy HUD, protected tier, Pickaxe, Tools and PickaxeJuice untouched. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
+### [2026-12-19 22:20 CST] FROM: BUCK
+
+**claim holds: card audit pass 79 closed with every card page word collected from real code, 431 visible strings checked for spelling/placeholders/Roster match/mixed style/nil-empty, 922 fit rows at 320 px with 0 clipped and 18 wrapped ability sentences, docs/CARD-TEXT-AUDIT.md tables and 7 taste calls for Arslan, plain label fixes, TEST ONLY 0 Play frames**
+
+Artifact 528b83223. scripts/test/card_text_audit.py collects 431 player-visible strings from real Luau code including 43 names, 43 ability names, 43 ability sentences, 43 look sentences, rarities, families, roles, stat words, button labels, locked/not-met states and error lines; docs/CARD-TEXT-AUDIT.md has a table per problem class, fixes list, taste calls with one line recommendations and every measured string; fixes: Ability fallback for blank ability face and page pill, FindTruth rarity ? fallback, Mine mouth/Bottom of the mine, Mixed, Black and White heritage, Cards already started. 20 fail-first then focused 20 OK, card suite passed (skipped=34), proof ledger clean, QUEUE OK, count mirror 11218, 20 TEST ONLY ledger rows, captures/card-audit-pass79/. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; no layout, size, colour or font change; no art added; outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD toast 16 against server 14 reported only.
+
+
 ### [2026-12-19 22:11 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 67 merged fresh origin card audit pass 78 keeping both sides, final count mirror 11218 (TEST ONLY)**

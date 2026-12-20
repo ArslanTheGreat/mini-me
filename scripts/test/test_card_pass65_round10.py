@@ -18,7 +18,7 @@ class T(unittest.TestCase):
         self.assertIn('local heroRank = line(data, "Hero rank"', art)
         self.assertIn('local pageRankText = text(pageRank, "Rank letter"', art)
         self.assertIn('heading.Text = string.gsub(type(g.name) == "string" and g.name or tostring(g.name or ""), "%c+", " ")', art)
-        self.assertIn('f.name .. "  -  " .. tostring(f.rank or "?") .. " " .. tostring(f.rarity or "")', truth)
+        self.assertIn('f.name .. "  -  " .. tostring(f.rank or "?") .. " " .. tostring(f.rarity or "?")', truth)
         self.assertIn("world find label", doc.lower())
 
 if __name__ == "__main__":
