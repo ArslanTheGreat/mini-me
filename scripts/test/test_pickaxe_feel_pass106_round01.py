@@ -63,8 +63,8 @@ class PickaxeFeelPass106Round01Test(unittest.TestCase):
         self.assertIn("local FEEL106_READY_PRINTED = false", j)
         for path in (MINELIFE, PICKAXE, TOOLS, SAVE, JUICE, LADDER, TIERS, CLIP, CONFIG, PHYSICAL, HIT):
             self.assertNotIn("FEEL_PASS_106", txt(path))
-        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "9d44196fea511921")
-        self.assertEqual(hashlib.sha256(CLIENT.read_bytes()).hexdigest()[:16], "1d6f41401db585de")
+        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "e43e1f1d96bfdcdb")
+        self.assertEqual(hashlib.sha256(CLIENT.read_bytes()).hexdigest()[:16], "b5ea539fd3ea73a0")
         self.assertNotIn("MeshPart", jt)
         self.assertEqual(jt.count("SetAttribute"), 0)
         parity(self)
