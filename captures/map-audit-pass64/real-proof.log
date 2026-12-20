@@ -1,0 +1,98 @@
+PASS64 REAL HEADLESS PROOFS (TEST ONLY, 0 Studio Play frames)
+
+=== TARGET 1 DOOR PROMPT NAMES: WELLMOUTH ===
+REAL TravelDoors.luau LOADED: place=102583151469622
+[TravelDoors] HOLLOW LANTERNS built at table: 0x000062427f665410 -> place 107283362385679, clear height 8.00 studs
+[TravelDoors] LOST MERIDIAN built at table: 0x000062427f6653b0 -> place 86033568702773, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 102583151469622: 2 built, 0 adopted, 2 standing
+DOOR_PROMPT place=WELLMOUTH key=HollowLanterns ObjectText=HOLLOW LANTERNS ActionText=Travel OK
+DOOR_PROMPT place=WELLMOUTH key=LostMeridian ObjectText=LOST MERIDIAN ActionText=Travel OK
+PROMPT_NAMES_WELLMOUTH=OK
+WELLMOUTH_PROMPTS=2
+STALE_WRONG_NAME=0
+EMPTY_PROMPT=0
+STALE_PROMPTS=0
+PROMPT_ACTION_USEFUL=1
+
+=== TARGET 1 DOOR PROMPT NAMES: HOLLOW LANTERNS ===
+REAL TravelDoors.luau LOADED: place=107283362385679
+[TravelDoors] WELLMOUTH built at table: 0x000055726df40250 -> place 102583151469622, clear height 8.00 studs
+[TravelDoors] LOST MERIDIAN built at table: 0x000055726df401f0 -> place 86033568702773, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 107283362385679: 2 built, 0 adopted, 2 standing
+DOOR_PROMPT place=HOLLOW key=Wellmouth ObjectText=WELLMOUTH ActionText=Travel OK
+DOOR_PROMPT place=HOLLOW key=LostMeridian ObjectText=LOST MERIDIAN ActionText=Travel OK
+PROMPT_NAMES_HOLLOW=OK
+HOLLOW_PROMPTS=2
+STALE_WRONG_NAME=0
+EMPTY_PROMPT=0
+STALE_PROMPTS=0
+PROMPT_ACTION_USEFUL=1
+
+=== TARGET 1 DOOR PROMPT NAMES: LOST MERIDIAN ===
+REAL TravelDoors.luau LOADED: place=86033568702773
+[TravelDoors] WELLMOUTH built at table: 0x0000611b6cda9110 -> place 102583151469622, clear height 8.00 studs
+[TravelDoors] HOLLOW LANTERNS built at table: 0x0000611b6cda90b0 -> place 107283362385679, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 86033568702773: 2 built, 0 adopted, 2 standing
+DOOR_PROMPT place=LOST key=Wellmouth ObjectText=WELLMOUTH ActionText=Travel OK
+DOOR_PROMPT place=LOST key=HollowLanterns ObjectText=HOLLOW LANTERNS ActionText=Travel OK
+PROMPT_NAMES_LOST=OK
+LOST_PROMPTS=2
+STALE_WRONG_NAME=0
+EMPTY_PROMPT=0
+STALE_PROMPTS=0
+PROMPT_ACTION_USEFUL=1
+
+=== TARGET 2 DESTINATION THAT WILL NOT LOAD ===
+REAL TravelDoors.luau LOADED: place=107283362385679
+[TravelDoors] WELLMOUTH built at table: 0x000065026f73e260 -> place 102583151469622, clear height 8.00 studs
+[TravelDoors] LOST MERIDIAN built at table: 0x000065026f73e200 -> place 86033568702773, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 107283362385679: 2 built, 0 adopted, 2 standing
+[TravelDoors] no Save module in place 107283362385679, nothing to write for FailedLoad
+[TravelDoors] asked Roblox to move FailedLoad to LOST MERIDIAN (86033568702773)
+[TravelDoors] TeleportInitFailed on the server: FailedLoad result=TeleportResult.GameUnavailable placeId=86033568702773 message=place will not load
+[TravelDoors] REFUSED FailedLoad -> LOST MERIDIAN (86033568702773): destination did not load and no retry options were offered
+[TravelDoors] no Save module in place 107283362385679, nothing to write for FailedLoad
+[TravelDoors] asked Roblox to move FailedLoad to WELLMOUTH (102583151469622)
+FAIL_OPTIONS_NIL=1
+FAIL_STATE=refused
+FAIL_NOTE_IS_PLAIN: 1
+FAIL_NOTE=This route is not open yet.
+NO_STUCK_TRAVEL=1
+NO_COOLDOWN_AFTER_FAIL=1
+NEXT_DOOR_WORKS=1
+NEXT_DOOR_TRAVELS=1
+NEXT_DOOR_CUES=1
+NO_FROZEN_INPUT=1
+PASS64 FAILED DESTINATION PROOF OK: failed destination ended refused with a plain line, no stuck state, no cooldown and next door works at once
+
+=== TARGET 3 8 SECOND COOLDOWN AS THE PLAYER SEES IT ===
+COOLDOWN_SIGNAL: NONE
+COOLDOWN_COUNTDOWN: NONE
+COOLDOWN UX GAP REPORTED=1
+UX_GAP_REPORTED=1
+UX_GAP_FOR_ARSLAN=1
+CHEAPEST_FIX=show the existing travel line with remaining seconds when a press is blocked by cooldown
+
+=== TARGET 4 ARRIVAL CUE AND SHORT HOLD ===
+REAL TravelDoors.luau LOADED: place=107283362385679
+[TravelDoors] WELLMOUTH built at table: 0x00005eedf49302f0 -> place 102583151469622, clear height 8.00 studs
+[TravelDoors] LOST MERIDIAN built at table: 0x00005eedf4930290 -> place 86033568702773, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 107283362385679: 2 built, 0 adopted, 2 standing
+[TravelDoors] arrival Arriver at 0.0,3.0,0.0 facing the door pair
+[TravelDoors] no Save module in place 107283362385679, nothing to write for Arriver
+[TravelDoors] asked Roblox to move Arriver to LOST MERIDIAN (86033568702773)
+[TravelDoors] arrival Arriver at 0.0,3.0,0.0 facing the door pair
+ARRIVAL_CUE_PLAYS=1
+ARRIVAL_CUE_ONCE=1
+ARRIVAL_HOLD_BLOCKS=1
+ARRIVAL_HOLD_SECONDS=1.5
+ARRIVAL_ACCEPT_AT_HOLD=1
+RESPAWN_CUE_STILL=1
+PASS64 ARRIVAL PROOF OK: arrival cue played once, short hold blocked immediate bounce, door worked at hold end and respawn did not replay the cue
+
+PASS64 REAL PROOF OK: prompt names correct in all three places, failed destination ends refused with a plain line and no stuck state or cooldown, cooldown UX gap reported, arrival cue once with a 1.5 s hold

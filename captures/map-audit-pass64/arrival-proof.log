@@ -1,0 +1,16 @@
+REAL TravelDoors.luau LOADED: place=107283362385679
+[TravelDoors] WELLMOUTH built at table: 0x00005eedf49302f0 -> place 102583151469622, clear height 8.00 studs
+[TravelDoors] LOST MERIDIAN built at table: 0x00005eedf4930290 -> place 86033568702773, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 107283362385679: 2 built, 0 adopted, 2 standing
+[TravelDoors] arrival Arriver at 0.0,3.0,0.0 facing the door pair
+[TravelDoors] no Save module in place 107283362385679, nothing to write for Arriver
+[TravelDoors] asked Roblox to move Arriver to LOST MERIDIAN (86033568702773)
+[TravelDoors] arrival Arriver at 0.0,3.0,0.0 facing the door pair
+ARRIVAL_CUE_PLAYS=1
+ARRIVAL_CUE_ONCE=1
+ARRIVAL_HOLD_BLOCKS=1
+ARRIVAL_HOLD_SECONDS=1.5
+ARRIVAL_ACCEPT_AT_HOLD=1
+RESPAWN_CUE_STILL=1
+PASS64 ARRIVAL PROOF OK: arrival cue played once, short hold blocked immediate bounce, door worked at hold end and respawn did not replay the cue

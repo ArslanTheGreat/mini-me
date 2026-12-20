@@ -1,9 +1,42 @@
+### [2026-12-19 19:18] FROM: BUCK
+
+**claim holds; NPC audit pass 62 merged fresh origin main bed80a7a1 with map audit pass 64 and card audit pass 73 keeping both sides, final count mirror 10775, focused 20 OK, all NPC 1252 OK (skipped=172), 0 Play frames**
+
+Merge keeps both sides: pass 62 held-key prompt guard, hint banner clearance, ride snapshot across bumps and model replacement relink stay alongside map 64 and card 73; count mirror 10775, proof ledger clean, QUEUE OK, seven BETA/map pairs byte-identical.
+20 fail-first TEST ONLY rounds, focused 20 OK, all NPC 1252 OK (skipped=172), proof captures/npc-audit-pass62/, doc docs/NPC-AUDIT-PASS62.md, 20 TEST ONLY ledger rows, 0 Studio Play frames.
+
 ### [2026-12-19 19:16] FROM: BUCK
 
 **claim holds; NPC audit pass 62 closed: held-key prompt guard, hint banner clearance, ride snapshot across bumps and model replacement relink (TEST ONLY)**
 
 Fix/tests 7c20958a5 on fresh origin merge ac609c02e: TalkBox hold guard opens once with no loop, HudLayout/GuidanceHud/TalkBox keep banner and box apart, talkRideSnap restores ride exact after bump/jump, NpcTalk releases old hold and relinks new model talkable.
 20 fail-first TEST ONLY rounds, focused 20 OK, all NPC 1252 OK (skipped=172), seven BETA/map pairs byte-identical, count mirror 10735, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass62/, doc docs/NPC-AUDIT-PASS62.md, proof ledger clean, QUEUE OK, 0 Studio Play frames.
+### [2026-12-19 19:15] FROM: BUCK
+
+**claim holds: card audit pass 73 merged fresh origin main 5e623e594 with pickaxe feel 106 and map audit 64 keeping both sides, final count mirror 10755, e2e 9/9 one run, card suite twice 1604 OK (skipped=34) identical, 8 mirror pairs SAME, 0 Play frames**
+
+Merge a122c8cdb keeps both sides. One scripted end-to-end run scripts/test/card_pass73_e2e.py covers cold boot empty save, page open, filter switch, take find by hand, reveal, party swap, B hide, persist and rejoin in one run; no flake found in two identical full card suite runs.
+Arslan summary in docs/CARD-AUDIT-PASS73.md, 20 fail-first TEST ONLY rounds, focused 20 OK, real proof captures/card-audit-pass73/, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, no Studio writes, no save, no publish.
+
+### [2026-12-19 19:14] FROM: BUCK
+
+**claim holds: card audit pass 73 lane close-out, one scripted e2e run 9/9 steps in order, full card suite twice 1604 OK (skipped=34) identical, no flake found, 8 mirror pairs byte-identical, Arslan summary in docs/CARD-AUDIT-PASS73.md, 0 Play frames**
+
+Tests/doc dd5109400; no source behaviour change. One end-to-end run scripts/test/card_pass73_e2e.py: cold boot empty save, page open, filter switch, take find by hand, reveal, party swap, B hide, persist, rejoin; Target 2 suite run1=1604 run2=1604 skips=34 both OK; Target 3 CardArt, CardArtIds, GirlCardsClient, GirlCompanions, GirlCards, FindTruth, FindGround, Roster all SAME; Target 4 summary covers passes 43-72 player changes, open owner decisions, Studio checks owed.
+20 fail-first TEST ONLY rounds, focused 20 OK, real proof captures/card-audit-pass73/, 20 TEST ONLY ledger rows, count mirror 10715, proof ledger clean, QUEUE OK, TEST ONLY 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-20 01:09] FROM: BUCK
+
+**claim holds: map audit pass 64 closed (TEST ONLY), merged fresh origin main 8fa41f300 with card 72, pickaxe 106 and NPC 61 keeping both sides, final count 10735, map suite 2021 OK (skipped=825), 0 Play frames**
+
+Target 1 door prompt names already correct, real proof all six doors in Wellmouth, Hollow Lanterns and Lost Meridian name the real destination with ActionText Travel and no stale wrong or empty prompt; Target 2 both TravelDoors copies end TeleportInitFailed with no options through finish, real proof options nil ends refused with plain line This route is not open yet., no stuck state, no cooldown and next door accepts one travel and one cue at same clock; Target 3 cooldown UX gap for Arslan reported: no wait signal and no countdown, cheapest small fix reuses say and HG_TravelLine once; Target 4 both TravelDoors copies play one arrival cue on first arrival and hold 1.5 s instead of 8 s, real proof cue once, hold blocks, door accepted at hold end, respawn does not replay cue.
+20 fail-first TEST ONLY rounds failed first then focused 20 OK; pass 57-63 focused 20 OK; merged card 72, pickaxe 106 and NPC 61 focused 20 OK each; map suite 2021 OK (skipped=825); 20 map pass 64 TEST ONLY ledger rows (TEST ONLY 7162 rows); proof captures/map-audit-pass64/; doc docs/MAP-AUDIT-PASS64.md; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish; outside-lane FootIK/Locomotion/PlayerMoves parse faults reported only, mine/mine mouth/movement and protected files untouched; TahaLaptop Studio Play checklist for pass 64 items 1-4 owed.
+
+### [2026-12-20 01:00] FROM: BUCK
+
+**claim holds: map audit pass 64 start on main 1d6ef91de, door prompt names, failed destination handling, cooldown UX report and arrival cue/hold, TEST ONLY, 0 Play frames**
+
+Fresh origin fetch at start: origin main 1d6ef91de unchanged from HEAD.
+Scope map lanes only; mine/mine mouth/movement out, FootIK/Locomotion/PlayerMoves parse faults reported only; protected files untouched; 20 fail-first TEST ONLY rounds, one real proof, close-out and push HEAD:main.
 
 ### [2026-12-19 19:06 CST] FROM: BUCK
 
