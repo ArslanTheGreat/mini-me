@@ -1,12 +1,12 @@
-Ran 11278 tests in 187s
+Ran 11318 tests in 187s
 
-FAILED (failures=545, errors=70, skipped=1592)
+FAILED (failures=548, errors=70, skipped=1592)
 --- last lines ---
 --- Client phase ---
 [ToolRig] NOT TOUCHING: 1 player(s) in the server (Master); the tool rig works on RigDummy only
 
 tool rig: no PASS, FAIL or SKIP line, so nothing was tested
-studio-mcp-tour: 5/6 shots -> /tmp/tmpm0kfxi_l/tour/tour-report.json
-studio-mcp-tour: 5/6 shots -> /tmp/tmp3dzdyy16/tour/tour-report.json
-studio-mcp-tour: 0/6 shots -> /tmp/tmprb31db0u/tour/tour-report.json
-studio-mcp-tour: 6/6 shots -> /tmp/tmp2cabazne/tour/tour-report.json
+studio-mcp-tour: 5/6 shots -> /tmp/tmp4n9r_o54/tour/tour-report.json
+studio-mcp-tour: 5/6 shots -> /tmp/tmpur91dykn/tour/tour-report.json
+studio-mcp-tour: 0/6 shots -> /tmp/tmp03snlyqu/tour/tour-report.json
+studio-mcp-tour: 6/6 shots -> /tmp/tmpvsyjxjw2/tour/tour-report.json

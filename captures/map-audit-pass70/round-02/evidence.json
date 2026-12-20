@@ -2,11 +2,11 @@
   "pass": 70,
   "round": 2,
   "title": "wrong failures count",
-  "mutation": "Failures: 545 -> Failures: 544",
+  "mutation": "Failures: 548 -> Failures: 547",
   "broken_exit": 1,
   "broken_output": [
     "SUITE HEALTH CHECK FAILED",
-    " - page missing required text: Failures: 545"
+    " - page missing required text: Failures: 548"
   ],
   "clean_exit": 0,
   "clean_output": [

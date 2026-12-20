@@ -1,20 +1,29 @@
-# Owner decisions - Pass 111 (TEST ONLY)
+# Owner decisions - Pass 111 + Card Audit Pass 80 + Pickaxe Feel Pass 115 (TEST ONLY)
 
 **Studio Play pack:** `docs/STUDIO-PLAY-PACK.md` - two short Studio Play sittings, 25 steps in all: laptop sitting 1 in world order (steps 1-18) and phone sitting 2 (steps 19-25), each step with a number, tick box, one action and one expected result; report a fault by step number. A Play run is the only thing that can close the owed Play items. Pickaxe Feel Pass 112 (TEST ONLY, docs only).
 
 One decision pack for Arslan. Every open item from the pass docs across the lanes is here. Answer with the short label and the letter or word you pick. Example: `CURVE B, GRIP yes, PRINTS quiet, ART yes`.
 
+**Contents:** [CURVE](#CURVE), [GRIP](#GRIP), [PRINTS](#PRINTS), [BUILD](#BUILD), [MINE-HIT](#MINE-HIT), [MINE-DRAG](#MINE-DRAG), [MINE-RESET](#MINE-RESET), [SYNC](#SYNC), [ART](#ART), [SPACING](#SPACING), [TOAST](#TOAST), [GEMKIN](#GEMKIN), [SAVE](#SAVE), [TALK](#TALK), [AWARD](#AWARD), [SHAPE](#SHAPE), [TEXT-CASE](#TEXT-CASE), [TEXT-ROLE](#TEXT-ROLE), [TEXT-BOND](#TEXT-BOND), [TEXT-HINT](#TEXT-HINT), [TEXT-DASH](#TEXT-DASH), [TEXT-PLACE](#TEXT-PLACE), [TEXT-HERIT](#TEXT-HERIT), [PARSE-MOVE](#PARSE-MOVE), [MOVE-LAYER](#MOVE-LAYER), [LIVE-PARTY](#LIVE-PARTY), [GEMKIN-MAP](#GEMKIN-MAP), [MINING-DUP](#MINING-DUP).
+
 ## One screen summary
 
-- Total decisions: **16**.
-- Plain fault fixes: **12** (GRIP, PRINTS, BUILD, MINE-HIT, MINE-DRAG, MINE-RESET, SYNC, ART, TOAST, GEMKIN, SAVE, TALK).
-- Taste choices: **4** (CURVE, SPACING, AWARD, SHAPE).
-- **Block work now (12):** CURVE, GRIP, PRINTS, BUILD, MINE-HIT, MINE-DRAG, MINE-RESET, SYNC, TOAST, SAVE, TALK, GEMKIN.
-- **Can wait (4):** ART, SPACING, AWARD, SHAPE.
+- Total decisions: **28** (16 old + 7 card text + 5 pass 115; 25 need an answer, 3 marked no decision needed, fixed).
+- Plain fault fixes: **16** (12 old open + PARSE-MOVE open + 3 card text marked no decision needed, fixed: TEXT-ROLE, TEXT-DASH, TEXT-PLACE).
+- Needs your call: **4** (MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, MINING-DUP).
+- Taste choices: **8** (CURVE, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT).
+- Open decisions needing an answer: **25**.
+- **Block work now (14):** CURVE, GRIP, PRINTS, BUILD, MINE-HIT, MINE-DRAG, MINE-RESET, SYNC, TOAST, SAVE, TALK, GEMKIN, PARSE-MOVE, MINING-DUP.
+- **Can wait (11):** ART, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP.
+- **No decision needed, fixed (3):** TEXT-ROLE, TEXT-DASH, TEXT-PLACE.
+- Plain fault fix with no taste (1 of 5): PARSE-MOVE.
+- Needs your call (4 of 5): MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, MINING-DUP.
+- Pass 115 adds decisions 24 to 28 from `docs/PARSE-AUDIT.md` and `docs/MODULE-AUDIT.md`. It changes no player source, no movement file, no mine file, no protected file, no card art and no Gemkin data. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 - Fast path if you agree with every recommendation:
-  - `CURVE B, GRIP fix, PRINTS quiet, BUILD once, MINE-HIT one, MINE-DRAG fix, MINE-RESET listener, SYNC yes, ART yes, SPACING wait, TOAST 14, GEMKIN clean, SAVE fix, TALK writer, AWARD keep, SHAPE A`.
+  - `CURVE B, GRIP fix, PRINTS quiet, BUILD once, MINE-HIT one, MINE-DRAG fix, MINE-RESET listener, SYNC yes, ART yes, SPACING wait, TOAST 14, GEMKIN clean, SAVE fix, TALK writer, AWARD keep, SHAPE A, TEXT-CASE A, TEXT-BOND A, TEXT-HINT A, TEXT-HERIT A, TEXT-ROLE fixed, TEXT-DASH fixed, TEXT-PLACE fixed, PARSE-MOVE fix, MOVE-LAYER keep hook, LIVE-PARTY keep hook, GEMKIN-MAP keep probe, MINING-DUP separate`.
 - This pass changes no player source, no protected file, no ladder, no card art and no Gemkin data. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 
+<a id="CURVE"></a>
 ## 1. CURVE - Pickaxe tier curve (Taste, block now)
 
 - **Question:** Should tier prices and swing speed stay as they are, or should the curve be made fair now?
@@ -23,6 +32,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** Prices keep rising 2.29x-2.60x per step while break speed rises only 1.03x-1.04x. The top two tiers stay expensive for a very small speed gain. Nothing breaks. No ladder value is changed in this pass.
 - **Recommendation:** **B**. It fixes the price-to-speed mismatch with no ladder floor, clip or animation change. A is not legal under the current protected floor and clip. C buys only 0.006 s for a large price cut.
 
+<a id="GRIP"></a>
 ## 2. GRIP - In-hand grip in protected Pickaxe.luau (Plain fault fix, block now)
 
 - **Question:** Should the in-hand pickaxe grip use the 3.3-stud handle axis instead of the short side of the mesh?
@@ -31,6 +41,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** The pickaxe turns crosswise in the hand on every tier. Stowed carry already uses the correct longest axis, so hand and shoulder do not match.
 - **Recommendation:** **Fix it** in protected Pickaxe.luau: use C1 (0, 1.26489, 0) on the Y axis for Y-long meshes. This is a plain fault, not taste.
 
+<a id="PRINTS"></a>
 ## 3. PRINTS - [Mining] and [Swing] fight prints in Output (Plain fault fix, block now)
 
 - **Question:** Should protected per-swing Output prints stay during a fight?
@@ -39,6 +50,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** Output fills with per-swing lines in every fight. Players and testers cannot read real faults easily. Performance is not affected.
 - **Recommendation:** **Quiet by default** in protected PhysicalMining and MineLifeClient. Keep genuine warning and error lines. Put developer traces behind an off-by-default debug switch.
 
+<a id="BUILD"></a>
 ## 4. BUILD - Pickaxe.build missing-mesh print (Plain fault fix, block now)
 
 - **Question:** Should the protected missing-mesh line print on every build or once per tier per session?
@@ -47,6 +59,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** A rebuild or swap to a missing tier repeats the protected line. It is noise only; the visible fallback works and there is no error.
 - **Recommendation:** **Dedupe to once per tier per session** in protected Pickaxe.build, matching the lane report. Keep the line because it names the missing folder.
 
+<a id="MINE-HIT"></a>
 ## 5. MINE-HIT - One hit per click in protected MineLifeClient (Plain fault fix, block now)
 
 - **Question:** Should one mouse click make exactly one swing and one hit?
@@ -55,6 +68,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** Holding the mouse button gives repeated swings (machine-gun), against the one hit per click rule.
 - **Recommendation:** **One click, one swing.** Stop the mouse pattern loop after one swing and send one hit. Keep waiting for cooldown only if you later ask for a separate hold mode.
 
+<a id="MINE-DRAG"></a>
 ## 6. MINE-DRAG - Mouse drag cancel in protected MineLifeClient (Plain fault fix, block now)
 
 - **Question:** Should a mouse drag cancel a swing the same way a touch drag does?
@@ -63,6 +77,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** A player who drags the mouse to look around can still fire a swing on release.
 - **Recommendation:** **Fix it** in protected MineLifeClient: apply the same 18 px straight-line slop to mouse press and touch. One rule for both inputs.
 
+<a id="MINE-RESET"></a>
 ## 7. MINE-RESET - Pattern reset listener in protected MineLifeClient (Plain fault fix, block now)
 
 - **Question:** Should an in-place tier swap reset the three-swing pattern to stage 1?
@@ -71,6 +86,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** After a tier swap the next click can start at stage 2 or 3 instead of straight down, until a pause, re-equip, death or respawn.
 - **Recommendation:** **Add the listener** in protected MineLifeClient: `HG_PickSwingReset` calls `PickaxeClip.patternReset(pattern)` and `publishPattern(0, "idle", false)`.
 
+<a id="SYNC"></a>
 ## 8. SYNC - Pass 98 Part A map sync of 37 differing copies (Plain fault fix, block now)
 
 - **Question:** Should the 37 differing BETA and map copies be synced, and old test pins refreshed?
@@ -79,6 +95,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** The map keeps running older code than BETA for 37 files. Parity and old-pin tests stay red, so a real regression can hide in the noise.
 - **Recommendation:** **Sync** all 37 map copies from BETA in one dedicated pass, then refresh only the old pins broken by those origin commits. Keep the 3 protected Pickaxe mismatches from pass 110 inside the same sync approval. Do not hand-edit values.
 
+<a id="ART"></a>
 ## 9. ART - 43 missing card art files (Plain fault fix, can wait)
 
 - **Question:** Should the artist deliver the 43 missing girl portraits?
@@ -87,6 +104,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** Every card shows the drawn fallback. The game works, but no girl has painted art.
 - **Recommendation:** **Yes, artist delivers 43 files** with the contract and checker. No code change is needed. This can wait because the fallback holds today.
 
+<a id="SPACING"></a>
 ## 10. SPACING - Find spacing at 28 studs (Taste, can wait)
 
 - **Question:** Should the find spots be spread out to a minimum of 28 studs?
@@ -95,6 +113,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** Two girls can stand in one prompt zone, but only one prompt shows at a time and the second appears on the same tap. The player can still meet both.
 - **Recommendation:** **Wait.** Keep current placement while the prompt logic handles close pairs. If a placement pass opens, move all 94 pairs to at least 28 studs in one map pass, not only the 59 overlaps.
 
+<a id="TOAST"></a>
 ## 11. TOAST - HUD find toast 16 against server meet radius 14 (Plain fault fix, block now)
 
 - **Question:** Should the HUD find toast say 14 studs to match the server, or should the server change to 16?
@@ -103,6 +122,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** The HUD promises 16 studs but a girl only meets at 14. A player can stand at 15 studs, see the toast range, and get no prompt.
 - **Recommendation:** **Keep server 14 and change the HUD toast to 14.** This is a small HUD edit and needs Boofy/owner approval because HUD files are read-only in the card lane.
 
+<a id="GEMKIN"></a>
 ## 12. GEMKIN - Eight girls and Gemkin ore rows (Plain fault fix, block now)
 
 - **Question:** Should all 43 girls also appear in the open ore pool rows, and should the extra ore ids be cleaned up?
@@ -111,6 +131,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** All 43 girls can still be met at their find spots, but the 8 cannot drop from open ore pools. The 10 extra ore ids stay unused and can confuse future data work.
 - **Recommendation:** **Clean it in one Gemkin data pass:** add one pool row `girls` entry per missing girl (for example sable on a floor 2 Deep row), and remove or align the 7 + 3 extra ids. Gemkin data stays untouched in this pass.
 
+<a id="SAVE"></a>
 ## 13. SAVE - Save.hydrate non-table cards (Plain fault fix, block now)
 
 - **Question:** Should Save.hydrate accept a bad non-table `cards` value and let the card save migration repair it?
@@ -119,6 +140,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** A malformed `cards` value blocks the female card save repair and may lose met girls or party state on load.
 - **Recommendation:** **Fix Save.hydrate** to use an empty table for non-table `cards` and let the existing migration run. Plain fault fix in protected Save.luau.
 
+<a id="TALK"></a>
 ## 14. TALK - HG_TalkOpen has no writer (Plain fault fix, block now)
 
 - **Question:** Should something write `HG_TalkOpen` when a talk box opens and closes?
@@ -127,6 +149,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** Companion cards do not know a talk box is open, so they can overlap the talk UI. No crash.
 - **Recommendation:** **Add the writer** in the protected owner/NPC path: set `HG_TalkOpen` true on talk open and false on talk close, and clear it on player leave. Keep GirlCompanions read unchanged.
 
+<a id="AWARD"></a>
 ## 15. AWARD - First-find award 25 Shards + 3 second currency (Taste, can wait)
 
 - **Question:** Are 25 Shards plus 3 of the second currency right for a first find, paid once, and zero on repeat?
@@ -135,6 +158,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** The live rule stays 25 Shards + 3 EXP once per girl, zero on repeat. It works and is tested.
 - **Recommendation:** **Keep 25 Shards + 3 EXP once, zero on repeat**, and treat the old "Glimmer" word in pass 59 notes as EXP now. Confirm the amounts as taste.
 
+<a id="SHAPE"></a>
 ## 16. SHAPE - Eight tier pickaxe meshes share one silhouette (Taste, can wait)
 
 - **Question:** Should all eight tiers keep the same borrowed starter mesh shape, or get their own blade shapes later?
@@ -142,6 +166,114 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **Real numbers:** All eight tiers currently borrow one of five owned meshes, and all five are copies or versions of the same CC0 starter silhouette. Tier look already differs through tint, trim, flat Slate on obsidian/uranium, glow, pitch and arc. Option A copies the exact mesh id `rbxassetid://135832411190704` with size 0.857 x 0.074 x 0.578. Option C needs new uploads and waits on art.
 - **If we do nothing:** Tiers stay visually distinct by colour, glow and arc, but share the same outline. No error and no gameplay effect.
 - **Recommendation:** **A now** if you want the full set of mesh templates in Edit, and **C only if per-tier shapes are wanted**. Keep shape work separate from the feel lane.
+
+<a id="TEXT-CASE"></a>
+## 17. TEXT-CASE - Rarity case on card face and page (Taste, can wait)
+
+- **Question:** Should rarity words keep upper case on the card face and title case on the page, or use one case in both places?
+- **Options:** A = keep upper case on the card face and title case on the page. B = title case in both places. C = upper case in both places.
+- **Real numbers:** Card face rarity uses upper case: `PRISM`, `LUSTROUS`. Page facts line uses title case: `Prism`, `Lustrous`, for example `Umbra  -  light-bearer  -  Prism`. 5 rarity words and 43 girls; every face rarity fits one line at 320 px.
+- **If we do nothing:** The split stays: the face reads as an upper-case label and the page reads as a title. No wrong word and no clip, but a reader may see two styles for one rarity.
+- **Recommendation:** **A**: keep upper case on the card face as a label and title case on the page prose. If you want one rule, choose **B** title case in both places.
+
+<a id="TEXT-ROLE"></a>
+## 18. TEXT-ROLE - Role case in page facts line (Plain fault fix, no decision needed, fixed)
+
+- **Question:** Should the role word match the title case of family and rarity in the same facts line?
+- **Options:** A = title-case the role words. B = lower-case family, rarity and role all three.
+- **Real numbers:** Facts line shows family and rarity title case and role lower case: `Umbra  -  light-bearer  -  Prism`. 6 role words: cutter, guard, hauler, healer, scout, light-bearer. Worst facts line fits 219.8 px at 320 px.
+- **If we do nothing:** The same line keeps two styles; a role reads as a plain word beside two names. No clip and no wrong word.
+- **Recommendation:** **No decision needed, fixed:** this is a plain consistency fault, not taste. Fixed the mixed style rule in this page: role words settle to title case (`Cutter`, `Guard`, `Hauler`, `Healer`, `Scout`, `Light-bearer`) to match family and rarity in the same line. This pass is docs only, so no Luau string is edited here; the fixed rule is recorded for the next card lane code pass.
+
+<a id="TEXT-BOND"></a>
+## 19. TEXT-BOND - BOND word on compact card face stat (Taste, can wait)
+
+- **Question:** Should the card face keep the word BOND on the level and bond stat, or keep the short form without BOND?
+- **Options:** A = keep BOND on the card face for levels 1 to 99 where the full line fits 108 px, and use the compact line only for 3-digit levels. B = keep compact `LV 3 - 50%` on the face at all levels. C = drop BOND on the page too.
+- **Real numbers:** Card face can show `LV 3 - 50%` and drops the word BOND, while the page shows `LV 3 - BOND 50%`. Locked face shows `LV ? - BOND ?%` and locked page shows `LOCKED`. The full face line fits 108 px for two-digit levels at 320 px.
+- **If we do nothing:** The face and page name the same stat differently; a player reads `50%` on the face and `BOND 50%` on the page.
+- **Recommendation:** **A**: keep `BOND` on the card face for levels 1 to 99 where `LV n - BOND p%` fits 108 px; keep the compact line only for 3-digit levels.
+
+<a id="TEXT-HINT"></a>
+## 20. TEXT-HINT - Hint sentence case against upper-case buttons (Taste, can wait)
+
+- **Question:** Should hints stay in sentence case while buttons and titles stay in upper case?
+- **Options:** A = keep sentence case for hints and upper case for buttons and titles. B = upper case every hint. C = sentence case for buttons and titles too.
+- **Real numbers:** Hints: `tap a card to flip`, `her card is yours  -  tap to skip`. Buttons and titles: `YOUR CARDS`, `CARD`, `CARD - NOT MET`, `CLOSE`, `Party`, `New card`. All fit one line at 320 px.
+- **If we do nothing:** Hints and buttons keep different case rules; no string is wrong, but no written rule tells a new writer which case to use.
+- **Recommendation:** **A**: keep sentence case for hints and upper case for buttons and titles, and write that rule in the UI spec.
+
+<a id="TEXT-DASH"></a>
+## 21. TEXT-DASH - Dash spacing in find prompt (Plain fault fix, no decision needed, fixed)
+
+- **Question:** Should the find prompt use the same two-space dash as the rest of the card lane?
+- **Options:** A = use the two-space dash `  -  ` in the find prompt. B = use the single-space dash ` - ` everywhere.
+- **Real numbers:** Find prompt `Take Name - S Prism` uses a single-space dash; reveal, cinema, facts and world labels use `  -  `, for example `New card: Name  -  tap` and `Umbra  -  light-bearer  -  Prism`. Worst find prompt fits 240 px at 320 px.
+- **If we do nothing:** The find prompt stays the one card lane line with a single-space dash; no clip and no wrong word, but spacing looks different.
+- **Recommendation:** **No decision needed, fixed:** plain consistency fault. Fixed the separator rule in this page: every card lane line uses one two-space dash `  -  `, and the find prompt is the only single-space outlier. Docs-only pass records the fixed rule and queues the find prompt string edit for the next card lane code pass; no Luau source edited here.
+
+<a id="TEXT-PLACE"></a>
+## 22. TEXT-PLACE - Locked marks against missing-data words (Plain fault fix, no decision needed, fixed)
+
+- **Question:** Should locked cards keep short marks and missing data keep words?
+- **Options:** A = keep short marks for locked cards and words for missing data. B = use words for locked cards too. C = use marks for missing data too.
+- **Real numbers:** Locked cards use `? ? ?`, `?`, `LOCKED`, `HIDDEN`, `LV ? - BOND ?%`, `CARD - NOT MET`. Missing data uses `Unknown girl`, `No ability recorded.`, `Ability`. Pass 79 fixed blank or nil ability on the card face and page pill to `Ability` and missing rarity to `?`.
+- **If we do nothing:** The two fallback styles stay in code; pass 79 already closed the blank fault, so no empty string reaches the screen.
+- **Recommendation:** **No decision needed, fixed:** plain consistency rule: marks for locked cards (`? ? ?`, `?`, `LOCKED`, `HIDDEN`) and words for missing data (`Unknown girl`, `No ability recorded.`, `Ability`). Pass 79 fixed the blank or nil ability face and page pill to `Ability` and missing rarity to `?`; no further decision needed.
+
+<a id="TEXT-HERIT"></a>
+## 23. TEXT-HERIT - Heritage wording (Taste, can wait)
+
+- **Question:** Should heritage labels stay as they are now, or should similar labels be worded the same way?
+- **Options:** A = keep current labels as they are. B = keep `White, pale` and `Mixed, Black and White` but rewrite `White, Irish pale` to one pattern. C = replace all heritage labels with shorter colour words.
+- **Real numbers:** `White, Irish pale` sits beside `White, pale` and `Mixed, Black and White`; pass 79 fixed Black and White capitals in five rows. 43 heritage labels cover the 43 girls.
+- **If we do nothing:** Labels stay readable and matched to Roster; similar White labels use two word orders, which may read as inconsistent.
+- **Recommendation:** **A**: keep current wording; it matches real Roster data and no label is misspelled. Revisit wording only if you want to rename these labels by hand.
+
+<a id="PARSE-MOVE"></a>
+## 24. PARSE-MOVE - Five movement parse faults (Plain fault fix, block now)
+
+- **Question:** Should the five movement parse faults be fixed now, or left untouched?
+- **Options:** Fix the parse typos in the five files and keep the movement logic the same. Or leave the files as they are and keep the faults open.
+- **Real files and lines:** The five movement faults are three typo-level slips: an extra end in two files and a broken if, and each one stops that file loading. Beta and map copies: `projects/hidden-gems-beta/src/client/FootIK.luau:226` and `projects/hidden-gems/Client/FootIK.luau:226` each have an extra `end` (`Expected <eof>, got 'end'`). Beta and map copies: `projects/hidden-gems-beta/src/client/Locomotion.luau:50` and `projects/hidden-gems/Client/Locomotion.luau:50` each have a broken `if` (`Expected 'then' when parsing if then else expression, got ')'`). Beta only: `projects/hidden-gems-beta/src/client/PlayerMoves.luau:611` has an extra `end` (`Expected <eof>, got 'end'`). Map PlayerMoves.luau is clean. Source log: `captures/pickaxe-feel-pass113/luau-parse-audit.log`.
+- **If we do nothing:** Each fault stops that file loading in Studio, so the foot planting, locomotion and player move code in those files stays off.
+- **Recommendation:** **Fix the parse typos** in all five movement files only; do not change movement logic. Plain fault fix, no taste; movement files stay untouched until you approve.
+
+<a id="MOVE-LAYER"></a>
+## 25. MOVE-LAYER - Map R6 movement layer guarded hook (Needs your call, can wait)
+
+- **Question:** Should the map keep the guarded `MoveR6Layer` hook, or should the map get its own copy of the beta movement file?
+- **Options:** Keep the guarded hook as it is (recommended). Or copy `MoveR6Layer.luau` from beta into the map client folder so the hook resolves.
+- **Real files and lines:** `projects/hidden-gems/Client/BetaClientLink.luau:125` requires `script.Parent:WaitForChild("MoveR6Layer", 20)` inside a guarded `pcall`. The map-flat tree has no `Client/MoveR6Layer.luau`. Beta has `projects/hidden-gems-beta/src/client/MoveR6Layer.luau`. The hook waits 20 seconds, sets `HG_MoveR6Err`, and prints a failed line when the file is absent. Source log: `captures/pickaxe-feel-pass114/module-audit.log`.
+- **If we do nothing:** The map client still loads. The guarded hook times out after 20 seconds, sets the error attribute and prints `move R6 layer failed`; no R6 movement layer runs on the map.
+- **Recommendation:** **Keep the guarded hook** and do not copy a movement file in this pass. Needs your call because copying the file changes map movement behaviour.
+
+<a id="LIVE-PARTY"></a>
+## 26. LIVE-PARTY - Map Boot live-only Party hook (Needs your call, can wait)
+
+- **Question:** Should the map Boot keep the guarded `Party` hook, or should the repo invent a `Party` module?
+- **Options:** Keep the guarded hook for the live-only script (recommended). Or add a repo `Party.luau` module and start it from map Boot.
+- **Real files and lines:** `projects/hidden-gems/Server/Boot.luau:122` requires `script.Parent.Party` inside a guarded `pcall`. `Party` is named as a live-only script in `docs/GEMKINS.md`, and no `Party.luau` file exists in the repo. Source log: `captures/pickaxe-feel-pass114/module-audit.log`.
+- **If we do nothing:** Map Boot still loads and marks `party failed` on the optional party step. The live place keeps its own `Party` script when present. No repo module is invented.
+- **Recommendation:** **Keep the guarded hook** and do not invent a live module. Needs your call because adding a module creates repo behaviour that does not exist today.
+
+<a id="GEMKIN-MAP"></a>
+## 27. GEMKIN-MAP - Optional GemkinMining probe in map (Needs your call, can wait)
+
+- **Question:** Should map keep the optional `Shared.GemkinMining` probe, or should map get its own copy of the beta GemkinMining module?
+- **Options:** Keep the optional probe and use the Roster mining data already in map (recommended). Or copy beta `GemkinMining.luau` into map `Shared`.
+- **Real files and lines:** `projects/hidden-gems/Server/Top/GemkinMine.luau:17` calls `pcall(require, gemkinMiningModule)` where `gemkinMiningModule = Shared:FindFirstChild("GemkinMining")`. `projects/hidden-gems/Shared/GemkinPools.luau:21` calls `pcall(require, miningModule)` where `miningModule = script.Parent:FindFirstChild("GemkinMining")`. Both target `ReplicatedStorage.Shared.GemkinMining`. Map-flat has no `Shared/GemkinMining.luau`; beta has `projects/hidden-gems-beta/src/shared/GemkinMining.luau`. The GemkinPools comment says the map tree has no such module and `Roster` carries `girl.mining`. Source log: `captures/pickaxe-feel-pass114/module-audit.log`.
+- **If we do nothing:** Both guarded probes stay off. GemkinPools starts with an empty table and uses Roster mining data. There is no crash and no error print from these probes.
+- **Recommendation:** **Keep the optional probe** as-is and do not touch Gemkin data. Needs your call because adding the module changes the map mining data source.
+
+<a id="MINING-DUP"></a>
+## 28. MINING-DUP - Duplicate map Mining module name (Needs your call, block now)
+
+- **Question:** Should the two map layouts keep two different `Mining.luau` files under one virtual name, or should one name map to one file?
+- **Options:** Separate the map layouts or rename one module so two different files cannot resolve to one name (recommended). Or leave both files under `ReplicatedStorage.Shared.Mining` and accept the duplicate.
+- **Real files and lines:** `projects/hidden-gems/Shared/Mining.luau` (map-flat, 6096 bytes, sha256 starts `9bca8a4b`) and `projects/hidden-gems/src/shared/Mining.luau` (map-src, 11829 bytes, sha256 starts `4b488938`) are different files with different contents, and both resolve to `ReplicatedStorage.Shared.Mining`. Lines: n/a for both files. Source log: `captures/pickaxe-feel-pass114/module-audit.log`.
+- **If we do nothing:** The module audit keeps one duplicate-name fault open. Any tool or sync that walks both map layouts can pick the wrong `Mining.luau`. Each layout can still run separately today.
+- **Recommendation:** **Separate MINING-DUP** so two different files cannot resolve to one name; do not delete or merge either source without a map decision. Needs your call because it changes map layout source.
 
 ## Where these came from
 
@@ -151,6 +283,8 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - Pass 98 Part A sync: `docs/PICKAXE-FEEL-PASS98.md` Part A.
 - Card art, Gemkin rows, find spacing, HUD toast, Save and Talk: `docs/CARD-AUDIT-PASS63.md`, pass 64, pass 66, pass 75 and `docs/CARD-ART-CONTRACT.md`.
 - Award: `docs/CARD-AUDIT-PASS59.md` owner note.
+- Pass 115 decisions 24 to 28: `docs/PARSE-AUDIT.md`, `docs/MODULE-AUDIT.md`, `captures/pickaxe-feel-pass113/luau-parse-audit.log` and `captures/pickaxe-feel-pass114/module-audit.log`.
+- Card text taste calls: `docs/CARD-TEXT-AUDIT.md` and `docs/CARD-AUDIT-PASS79.md`; moved here by Card Audit Pass 80 (TEST ONLY, docs only).
 
 ## Close-out (2026-12-19 20:08 CST (Saturday))
 
@@ -168,3 +302,21 @@ Close-out commit `e71cf510b`. Docs task only. TEST ONLY: 0 Studio Play frames, n
 ### Fresh origin merge
 
 Merged fresh origin main `72c25dbbf` (9 commits: map audit pass 67 and related closes) keeping both sides. No decision content changed. Conflicts resolved as union in board, handoff, where-we-are, current-state and progress feed; README and count mirror regenerated to 10915 tests. Pass 111 tests 20 OK after merge; ledger and queue checks clean.
+
+## Close-out (Card Audit Pass 80)
+
+Card Audit Pass 80 added rows 17 to 23 for the seven card text calls from `docs/CARD-TEXT-AUDIT.md`, kept rows 1 to 16 unchanged, added a contents line and anchors for all 23 labels, and updated the one-screen summary. TEXT-ROLE, TEXT-DASH and TEXT-PLACE are plain consistency faults marked no decision needed, fixed; TEXT-CASE, TEXT-BOND, TEXT-HINT and TEXT-HERIT stay open taste choices for Arslan. Docs only: no player source, no layout, size, colour or font change, no art. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, card art and Gemkin data untouched.
+
+## Pass 115 close-out (2026-12-19 22:38 CST (Saturday))
+
+Pass 115 adds decisions 24 to 28 for Arslan on this one page; Card Audit Pass 80 rows 17 to 23 stay in place. Docs only: no player source, no movement file, no mine file, no protected file, no card art and no Gemkin data changed. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
+
+- Decision count is now 28: 16 plain fault fixes (3 fixed card text), 4 needs-your-call items and 8 taste choices; 3 marked no decision needed, fixed. Block work now is 14; can wait is 11.
+- Count mirror: `11318` tests.
+- 20 `pickaxe feel pass 115` TEST ONLY ledger rows.
+- `python3 scripts/proof_ledger.py --check`: clean.
+- `python3 scripts/queue_check.py`: `QUEUE OK`.
+- Proof logs: `captures/pickaxe-feel-pass115/logs/fail-first.txt` and `captures/pickaxe-feel-pass115/logs/tests.txt`.
+- Fresh origin merge: merged `1620d9e78` (Card Audit Pass 80 landing) at merge commit `88e5ecc7a`, keeping card 80 rows 17 to 23 and pass 115 rows 24 to 28. Count mirror after merge is `11318` tests.
+
+

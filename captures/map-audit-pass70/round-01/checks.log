@@ -1,7 +1,7 @@
 round 01 wrong total tests
 fail-first exit=1
 SUITE HEALTH CHECK FAILED
- - page missing required text: Total tests: 11278
+ - page missing required text: Total tests: 11318
 
 clean exit=0
 SUITE HEALTH CHECK OK

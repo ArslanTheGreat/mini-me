@@ -8,19 +8,19 @@ One page for the health of the whole suite. Evidence only: no failing test, game
 
 - Command: `python3 -m unittest discover -s scripts/test` (the default discovery used by `maintain.py`).
 - Full capture: `captures/map-audit-pass70/full-suite.log`; short tail: `captures/map-audit-pass70/full-suite-tail.log`.
-- Total tests: 11278
-- Failures: 545
+- Total tests: 11318
+- Failures: 548
 - Errors: 70
 - Skipped: 1592
-- Failing rows in table: 615 (failures + errors); 614 unique test ids.
+- Failing rows in table: 618 (failures + errors); 617 unique test ids.
 
 ## Origin and recent regression
 
 - Origin commit: 5ce298add. A clean detached worktree at that commit ran the same default discovery: Ran 11178 tests, FAILED (failures=555, errors=68, skipped=1592) (623 failure records, 622 unique test ids) (`captures/map-audit-pass70/origin-check.log`, `captures/map-audit-pass70/origin-failures.txt`).
-- The final tree merged fresh origins `1eeb1d148` and `cdd981a7f` keeping both sides (card 78/79, pickaxe 114, NPC 67/68). Current run: Ran 11278 tests, FAILED (failures=545, errors=70, skipped=1592).
-- Already at origin: 610 of 615 rows fail at the fetched origin commit `5ce298add` too, marked `at origin`.
-- New after merge: 5 rows do not fail at origin `5ce298add` and are marked `regression` with At origin `no`: `test_map_pass20_round11.MapPass20Round11.test_ready_toast_gives_way; test_map_pass3_round14.MapPass3Round14.test_wallet_push_publishes_dw_shards_and_the_chip_reads_it; test_map_pass69_round16.Pass69Round16.test_round_16; test_pickaxe_feel_pass114_round20.PickaxeFeelPass114Round20Test.test_round_20_closeout; test_world_pass2_round2.DeepWellReadoutGuardTest.test_dw_shards_attribute_ignores_non_finite_values`. Two are new BOARD heading checks (`test_map_pass69_round16`, `test_pickaxe_feel_pass114_round20`); three are old DeepWellClient pins broken by the NPC 68 keyed-connection change (`test_map_pass20_round11`, `test_map_pass3_round14`, `test_world_pass2_round2`).
-- Origin failures no longer failing after merge (13): the 13 old map Pass 4-9 DeepWell tests. They were a recent regression from NPC 66 (`bc279ee0f`, `DeepWellClient.luau`): they fail at origin `5ce298add` with `attempt to index nil with 'Connect'`, and pass at `9632a7172` before NPC 66. Fresh origin `cdd981a7f` (NPC 68) fixes `DeepWellClient`, so all 13 pass and are no longer in the table. Before NPC 68 fixed them they were marked `regression (NPC 66)`; the origin check still marks them as origin failures fixed.
+- The final tree merged fresh origins `1eeb1d148`, `cdd981a7f` and `a54cb8bf2` keeping both sides (card 78/79/80, pickaxe 114/115, NPC 67/68). Current run: Ran 11318 tests, FAILED (failures=548, errors=70, skipped=1592). Count mirror 11318 matches default discovery.
+- Already at origin: 610 of 618 rows fail at the fetched origin commit `5ce298add` too, marked `at origin`.
+- New after merge: 8 rows do not fail at origin `5ce298add` and are marked `regression` with At origin `no`: `test_card_pass78_round20.T.test_closeout; test_card_pass80_round20.T.test_round20; test_map_pass20_round11.MapPass20Round11.test_ready_toast_gives_way; test_map_pass3_round14.MapPass3Round14.test_wallet_push_publishes_dw_shards_and_the_chip_reads_it; test_map_pass69_round16.Pass69Round16.test_round_16; test_pickaxe_feel_pass114_round20.PickaxeFeelPass114Round20Test.test_round_20_closeout; test_pickaxe_feel_pass115_round20.PickaxeFeelPass115Round20Test.test_round_20_closeout_links; test_world_pass2_round2.DeepWellReadoutGuardTest.test_dw_shards_attribute_ignores_non_finite_values`. Two are BOARD heading checks (`test_map_pass69_round16` wants `WORLD-MAP.md` in the newest heading; `test_pickaxe_feel_pass114_round20` wants `CST`), two are card close-out checks (`test_card_pass78_round20`, `test_card_pass80_round20`), one is pickaxe close-out links (`test_pickaxe_feel_pass115_round20`), and three are old DeepWellClient pins broken by the NPC 68 keyed-connection change (`test_map_pass20_round11`, `test_map_pass3_round14`, `test_world_pass2_round2`, lane NPC).
+- Origin failures no longer failing after merge (13): the 13 old map Pass 4-9 DeepWell tests. They were a recent regression from NPC 66 (`bc279ee0f`, `DeepWellClient.luau`): they fail at origin `5ce298add` with `attempt to index nil with 'Connect'`, and pass at `9632a7172` before NPC 66. Before NPC 68 fixed them they were marked `regression (NPC 66)`; fresh origin `cdd981a7f` (NPC 68) fixes `DeepWellClient`, so all 13 pass and are no longer in the table. The origin check still marks them as origin failures fixed.
 
 ## Lane rule
 
@@ -31,6 +31,8 @@ Lane owner is the lane of the file the failure comes from. `test_card*` -> card,
 | Failing test | Fault | Lane | At origin | Status |
 | --- | --- | --- | --- | --- |
 | test_closeout (test_card_pass77_round20.T.test_closeout) | newest FROM BUCK heading must carry pass 77 or a later card pass | card | yes | at origin |
+| test_closeout (test_card_pass78_round20.T.test_closeout) | newest FROM BUCK heading must carry pass 78 or a later card pass | card | no | regression |
+| test_round20 (test_card_pass80_round20.T.test_round20) | Expected text is missing from current source: CST | card | no | regression |
 | test_one_glyph_chip_per_currency (test_hud_icons.HudCurrencyIcons.test_one_glyph_chip_per_currency) | Expected text is missing from current source: {"Glimmer","✦ | card | yes | at origin |
 | test_mica_lead_card_clears_the_spawn_board (test_play_fault_fixes.PlayFaultFixes.test_mica_lead_card_clears_the_spawn_board) | Required value missing: unexpectedly None : lead companion card offset must exist | card | yes | at origin |
 | test_lead_card_is_big_and_clears_by_offset (test_walkaround_run4.CompanionCardClearsBoardAndPortal.test_lead_card_is_big_and_clears_by_offset) (path='GirlCompanions.luau') | Expected source pattern is missing from the current file. | card | yes | at origin |
@@ -87,6 +89,7 @@ Lane owner is the lane of the file the failure comes from. `test_card*` -> card,
 | test_round_20_closure (test_pickaxe_feel_pass112_round20.PickaxeFeelPass112Round20Test.test_round_20_closure) | Expected text is missing from current source: STUDIO-PLAY-PACK.md | pickaxe | yes | at origin |
 | test_round_20_closeout (test_pickaxe_feel_pass113_round20.PickaxeFeelPass113Round20Test.test_round_20_closeout) | Expected text is missing from current source: CST | pickaxe | yes | at origin |
 | test_round_20_closeout (test_pickaxe_feel_pass114_round20.PickaxeFeelPass114Round20Test.test_round_20_closeout) | Expected text is missing from current source: CST | pickaxe | no | regression |
+| test_round_20_closeout_links (test_pickaxe_feel_pass115_round20.PickaxeFeelPass115Round20Test.test_round_20_closeout_links) | Expected text is missing from current source: CST | pickaxe | no | regression |
 | test_round_09_impact_star (test_pickaxe_feel_pass54_round09.PickaxeFeelPass54Round09Test.test_round_09_impact_star) | Expected old source line is missing from the current file. | pickaxe | yes | at origin |
 | test_round_10_impact_dust (test_pickaxe_feel_pass54_round10.PickaxeFeelPass54Round10Test.test_round_10_impact_dust) | Expected old source line is missing from the current file. | pickaxe | yes | at origin |
 | test_round_09_impact_ring_pool (test_pickaxe_feel_pass55_round09.PickaxeFeelPass55Round09Test.test_round_09_impact_ring_pool) | Expected old source line is missing from the current file. | pickaxe | yes | at origin |
@@ -650,14 +653,14 @@ Lane owner is the lane of the file the failure comes from. `test_card*` -> card,
 
 | Lane | Count |
 | --- | ---: |
-| card | 5 |
-| pickaxe | 301 |
+| card | 7 |
+| pickaxe | 302 |
 | map | 3 |
 | NPC | 56 |
 | world | 171 |
 | movement | 76 |
 | suite | 3 |
-| total | 615 |
+| total | 618 |
 
 ## Checker
 

@@ -131,16 +131,16 @@ ResourceWarning: Enable tracemalloc to get the object allocation traceback
   text = open(os.path.join(COOK, name), encoding='utf-8').read()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ........ssssssss......................  error: preview build failed: partial:world=5
-.....................................................................................ssssssss...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................F..............................................................................................................sssss.......ssssssssssssssssss........................sss...................................................................................ssssss.....ssssssssssssss....................sssssssssssss.F.......................................................................................ssssssssssss..........FssssF....FF.......................................................s...ssssssssssssssssssssss...................................................sssssssssssss...F...........s...F...........................................sssssssssssssssssssssssssssssssssssss...sssssssssssssssssssssssssss..ssssssssssssssssssssssssssssssss..................Fssss................................s.......................ssssssssssssssssssssssssssss..sssssss..ssssssssss..ssssssss..sssssssss..sssssssssssssssssssssssssssssssssssssssss.........ssssssssssssssssssssssssssssssssssssssssssssss....ssssssssssssssssssssss..ssssssssssssssssssssssss...sss...sssssssssssssssssssssssssssssssssssssssssssssssssss...sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss...sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss...sssssssssssssssssssssssssssssssssss...sssssssss...ssssssssssssssssssssssssss..sssssssssssssssssssssssssss.........................................E................................................................................................................................................................................................................sss.........sss.....................sss.......................................................................................................................................................................................................................ssssss...........F...sssssssss............sss.......................................................................................................................................................................................................................sssssssssssssss......sss.........sss...sss.........sss........................................................................................................................................................................................................sssssssssssssssssssssssssss...sssssssssssssss...sss.........................................................................................................................................................................................................F....sssssssssssssssssssssssssssssssss...sss...ssssssssssss.........sssssssss......sss......sssssssssssssss......ssssss...sssssssss...sssssssssssssssssssss............sss...ssssssssssssssssssssssss...ssssssssssssssssss...sssssssssss...sssssssss...................ssssssssssss.FFF..........................................................ssssss...............F..F...................F...................F...................F...................F.....................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.......s..................Fssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.F...........FF....F......................................F.............................F.........F................................F.F....................F.F...................................................F..F..........................................F.............................................F.........................................F.F.........................................................................F.F.F..F....................................................F.F.F.F.....................................................................................F.F.F.F.F.F.F...F.......................................F.F.F..............F...........................F.F.F.F.F.F...............................F.................F.F...................................................................F.F.......F.....................F........FF.......................F.F.F.F.....................................F.F.F.F.F........................F...................F...................F............F.......F................................................ssssssss..F.F.......F.ssssssssssss.................................................................................................................................................................................................................FF.........................................................F..F.................F....FFF.............................................................................................................................FFF...........................................................................................................................................................................................................................FFFF.....................................................................................................................................................................................................................FFFF.F.....F.FF.................................................................................................................................................................................................................FFFFF.................................................................................................................................................................................................FFFFF.F.............FFFF...F.FF..F......FFFFFF......FF.......................F.F................sssssssssssssssssssssssss...F.............................................................F.........................sssssssF.....FF...FE...FF..............................................................................................................................................................................................................................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...................F...................F....................................................................EE..........EE..........E.....F..............F..............F..................................F..............F..............F..............F..............F..............F..............F..............F..............F..............F..................................F..............F..............F..............F..............F..............F............................................................................................................................................................................................................................................................FFEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.......................................F...................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.........................................................................................F....F..........................F.F.E......F...........EEE..........ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.....................E...E...............................................................E.E..E........................E.......E............................E......................................E........................................EE...............................................................................E...............F...F....F.ssssssssssssssssssssssssssssssssssssssss............E...................E......E.................................................................................................................F............EE..........E......E..............E..E.EE.E...........EEE........................................E.....................................................E..................................FE.........................................................................FF..F.........F.F.......FFF.......FFFFF.............................FF....................E.....E............E..........E...s..............E.E........sss.EEE..E.....E.E....E.........F.E.F.FF..F..........F.......F.......ssssssssssssssssssssssssssssssssssssssss..F......../workspace/chats/5a745508130e183a293dc2fd/tools/place_manifest.py:193: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpkcw8d45m.json' mode='r' encoding='utf-8'>
+.....................................................................................ssssssss...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................F...................F............................................................F.................................................sssss.......ssssssssssssssssss........................sss...................................................................................ssssss.....ssssssssssssss....................sssssssssssss.F.......................................................................................ssssssssssss..........FssssF....FF.......................................................s...ssssssssssssssssssssss...................................................sssssssssssss...F...........s...F...........................................sssssssssssssssssssssssssssssssssssss...sssssssssssssssssssssssssss..ssssssssssssssssssssssssssssssss..................Fssss................................s.......................ssssssssssssssssssssssssssss..sssssss..ssssssssss..ssssssss..sssssssss..sssssssssssssssssssssssssssssssssssssssss.........ssssssssssssssssssssssssssssssssssssssssssssss....ssssssssssssssssssssss..ssssssssssssssssssssssss...sss...sssssssssssssssssssssssssssssssssssssssssssssssssss...sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss...sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss...sssssssssssssssssssssssssssssssssss...sssssssss...ssssssssssssssssssssssssss..sssssssssssssssssssssssssss.........................................E................................................................................................................................................................................................................sss.........sss.....................sss.......................................................................................................................................................................................................................ssssss...........F...sssssssss............sss.......................................................................................................................................................................................................................sssssssssssssss......sss.........sss...sss.........sss........................................................................................................................................................................................................sssssssssssssssssssssssssss...sssssssssssssss...sss.........................................................................................................................................................................................................F....sssssssssssssssssssssssssssssssss...sss...ssssssssssss.........sssssssss......sss......sssssssssssssss......ssssss...sssssssss...sssssssssssssssssssss............sss...ssssssssssssssssssssssss...ssssssssssssssssss...sssssssssss...sssssssss...................ssssssssssss.FFF..........................................................ssssss...............F..F...................F...................F...................F...................F.....................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.......s..................Fssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.F...........FF....F......................................F.............................F.........F................................F.F....................F.F...................................................F..F..........................................F.............................................F.........................................F.F.........................................................................F.F.F..F....................................................F.F.F.F.....................................................................................F.F.F.F.F.F.F...F.......................................F.F.F..............F...........................F.F.F.F.F.F...............................F.................F.F...................................................................F.F.......F.....................F........FF.......................F.F.F.F.....................................F.F.F.F.F........................F...................F...................F............F.......F................................................ssssssss..F.F.......F.ssssssssssss.................................................................................................................................................................................................................FF.........................................................F..F.................F....FFF.............................................................................................................................FFF...........................................................................................................................................................................................................................FFFF.....................................................................................................................................................................................................................FFFF.F.....F.FF.................................................................................................................................................................................................................FFFFF.................................................................................................................................................................................................FFFFF.F.............FFFF...F.FF..F......FFFFFF......FF.......................F.F................sssssssssssssssssssssssss...F.............................................................F.........................sssssssF.....FF...FE...FF..............................................................................................................................................................................................................................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...................F...................F...................F....................................................................EE..........EE..........E.....F..............F..............F..................................F..............F..............F..............F..............F..............F..............F..............F..............F..............F..................................F..............F..............F..............F..............F..............F............................................................................................................................................................................................................................................................FFEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.......................................F...................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.........................................................................................F....F..........................F.F.E......F...........EEE..........ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.....................E...E...............................................................E.E..E........................E.......E............................E......................................E........................................EE...............................................................................E...............F...F....F.ssssssssssssssssssssssssssssssssssssssss............E...................E......E.................................................................................................................F............EE..........E......E..............E..E.EE.E...........EEE........................................E.....................................................E..................................FE.........................................................................FF..F.........F.F.......FFF.......FFFFF.............................FF....................E.....E............E..........E...s..............E.E........sss.EEE..E.....E.E....E.........F.E.F.FF..F..........F.......F.......ssssssssssssssssssssssssssssssssssssssss..F......../workspace/chats/5a745508130e183a293dc2fd/tools/place_manifest.py:193: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmph0qzqs82.json' mode='r' encoding='utf-8'>
   before = json.load(open(args[0], encoding='utf-8'))
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/chats/5a745508130e183a293dc2fd/tools/place_manifest.py:194: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp797ba7z_.json' mode='r' encoding='utf-8'>
+/workspace/chats/5a745508130e183a293dc2fd/tools/place_manifest.py:194: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpuviq9ase.json' mode='r' encoding='utf-8'>
   after = json.load(open(args[1], encoding='utf-8'))
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-./workspace/chats/5a745508130e183a293dc2fd/tools/place_manifest.py:193: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpf8rv0a05.json' mode='r' encoding='utf-8'>
+./workspace/chats/5a745508130e183a293dc2fd/tools/place_manifest.py:193: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpgwvvdzej.json' mode='r' encoding='utf-8'>
   before = json.load(open(args[0], encoding='utf-8'))
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/chats/5a745508130e183a293dc2fd/tools/place_manifest.py:194: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpfy_vo9lz.json' mode='r' encoding='utf-8'>
+/workspace/chats/5a745508130e183a293dc2fd/tools/place_manifest.py:194: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpt6sxwwjt.json' mode='r' encoding='utf-8'>
   after = json.load(open(args[1], encoding='utf-8'))
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ...../workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_place_manifest.py:47: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/chats/5a745508130e183a293dc2fd/manifests/SHARED.json' mode='r' encoding='utf-8'>
@@ -805,6 +805,22 @@ Traceback (most recent call last):
 AssertionError: False is not true : newest FROM BUCK heading must carry pass 77 or a later card pass
 
 ======================================================================
+FAIL: test_closeout (test_card_pass78_round20.T.test_closeout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_card_pass78_round20.py", line 20, in test_closeout
+    self.assertTrue("pass 78" in head.lower() or "pass 79" in head.lower(), "newest FROM BUCK heading must carry pass 78 or a later card pass")
+AssertionError: False is not true : newest FROM BUCK heading must carry pass 78 or a later card pass
+
+======================================================================
+FAIL: test_round20 (test_card_pass80_round20.T.test_round20)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_card_pass80_round20.py", line 24, in test_round20
+    self.assertIn("CST", head.splitlines()[0])
+AssertionError: 'CST' not found in '### [2026-12-20 04:35] FROM: BUCK'
+
+======================================================================
 FAIL: test_beta_and_map_copies_are_byte_identical (test_deep_gates.DeepGatesTest.test_beta_and_map_copies_are_byte_identical)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
@@ -819,12 +835,12 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_first_minute_guide.py", line 119, in test_rows_advance_through_take_and_cut
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Guide] TestPlayer step 1 first_seam paid 250 Shards, Shards now 250
-[Guide] TestPlayer finished step 1 first_seam | [Guide] TestPlayer | step 1/6 first_seam 1 of 1 accepted | counts breaks=1 Shards=0 pulls=0 kills=0 | seams 0/20 resets in 6 min | beasts 0/3 resets in 1 min | sweep 0/1 resets in 21 min
-/tmp/tmpwh5h8lw5/guide.spec.luau:1908: BAD take line
+[Guide] TestPlayer finished step 1 first_seam | [Guide] TestPlayer | step 1/6 first_seam 1 of 1 accepted | counts breaks=1 Shards=0 pulls=0 kills=0 | seams 0/20 resets in 5 min | beasts 0/3 resets in 5 min | sweep 0/1 resets in 5 min
+/tmp/tmp8a8ip_2v/guide.spec.luau:1908: BAD take line
 stacktrace:
 [C] function error
-/tmp/tmpwh5h8lw5/guide.spec.luau:1908 function want
-/tmp/tmpwh5h8lw5/guide.spec.luau:1914
+/tmp/tmp8a8ip_2v/guide.spec.luau:1908 function want
+/tmp/tmp8a8ip_2v/guide.spec.luau:1914
 
 
 ======================================================================
@@ -836,12 +852,12 @@ Traceback (most recent call last):
              ^^^^^^^^^^^^^^^^^^^
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_first_two_minutes_audit.py", line 52, in _run
     raise AssertionError(run.stdout + run.stderr)
-AssertionError: /tmp/tmpiezywo4_/audit.spec.luau:765: attempt to perform arithmetic (add) on nil and number
+AssertionError: /tmp/tmpk42x_5to/audit.spec.luau:765: attempt to perform arithmetic (add) on nil and number
 stacktrace:
-/tmp/tmpiezywo4_/audit.spec.luau:765 function record
-/tmp/tmpiezywo4_/audit.spec.luau:1509 function advance
-/tmp/tmpiezywo4_/audit.spec.luau:1674 function seamBroke
-/tmp/tmpiezywo4_/audit.spec.luau:2178
+/tmp/tmpk42x_5to/audit.spec.luau:765 function record
+/tmp/tmpk42x_5to/audit.spec.luau:1509 function advance
+/tmp/tmpk42x_5to/audit.spec.luau:1674 function seamBroke
+/tmp/tmpk42x_5to/audit.spec.luau:2178
 
 
 ======================================================================
@@ -868,10 +884,10 @@ BAD one loose GemCore spawned
 BAD final starter wallet is 255 Shards + 20 Glimmer
 AUDIT_STARTER shards=0 glimmer=0 cores=0 pickups=0 quiet=nil
 BAD=10
-/tmp/tmps2iv7hkx/audit.spec.luau:4062: starter rock audit failed
+/tmp/tmpm9svrz50/audit.spec.luau:4062: starter rock audit failed
 stacktrace:
 [C] function error
-/tmp/tmps2iv7hkx/audit.spec.luau:4062
+/tmp/tmpm9svrz50/audit.spec.luau:4062
 
 
 ======================================================================
@@ -884,11 +900,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_first_two_minutes_audit.py", line 52, in _run
     raise AssertionError(run.stdout + run.stderr)
 AssertionError: [ToolOwn] ready: pickaxe, sack, lantern, spyglass, shield, bandage, equip remote up
-/tmp/tmp8d4gwoz7/audit.spec.luau:326: BAD existing character gets the free Wood Pickaxe in hand
+/tmp/tmpw0lu32uz/audit.spec.luau:326: BAD existing character gets the free Wood Pickaxe in hand
 stacktrace:
 [C] function error
-/tmp/tmp8d4gwoz7/audit.spec.luau:326 function want
-/tmp/tmp8d4gwoz7/audit.spec.luau:1595
+/tmp/tmpw0lu32uz/audit.spec.luau:326 function want
+/tmp/tmpw0lu32uz/audit.spec.luau:1595
 
 
 ======================================================================
@@ -919,9 +935,9 @@ BAD GemkinMine sees 100 abilities, got 0
 BAD Roster.byId.mica.mining exists
 BAD all 50 girls carry role, mineral, rarity and tier for Party and HudButtons, got 0
 
-/tmp/tmp6rbqww_5/roster.spec.luau:60: attempt to index nil with 'abilities'
+/tmp/tmprd7vqjki/roster.spec.luau:60: attempt to index nil with 'abilities'
 stacktrace:
-/tmp/tmp6rbqww_5/roster.spec.luau:60
+/tmp/tmprd7vqjki/roster.spec.luau:60
 
 
 ======================================================================
@@ -938,7 +954,7 @@ FAIL: test_round_16 (test_map_pass69_round16.Pass69Round16.test_round_16)
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass69_round16.py", line 29, in test_round_16
     self.assertIn("WORLD-MAP.md", head)
-AssertionError: 'WORLD-MAP.md' not found in '### [2026-12-20 04:35] FROM: BUCK\n\n**claim holds: Map Audit Pass 70 suite health truth page docs/SUITE-HEALTH.md, origin proof and drift checker**\n\nFinal default discovery after fresh origin 1eeb1d148 merge: 11218 tests, 554 failures, 68 errors, 1592 skipped; origin 5ce298add proof and 13 NPC 66 DeepWell regressions captured; 20 fail-first drift rounds.\nEvidence only, no failing test fixed and no other lane file edited; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.\n### [2026-12-19 22:22 CST] FROM: BUCK\n\n**claim holds; pickaxe feel pass 114 module audit docs/MODULE-AUDIT.md: 553 files, 547 clean modules, 5 faults left for owner**\n\nModule audit: docs/MODULE-AUDIT.md. Tool scripts/test/luau_module_audit.py walked all 553 .luau files in beta and map projects: 547 clean modules, 6 fault modules, 5 faults left (4 missing targets, 0 case mismatches, 1 duplicate name), 0 fixed; 225 modules nothing requires. Combined command python3 scripts/luau_audits.py ends with one LUAU AUDITS OK or LUAU AUDITS FAIL line; currently FAIL because 5 movement parse faults and 5 module faults remain. Movement, mine, Boofy HUD, protected tier, Pickaxe, Tools and PickaxeJuice untouche'
+AssertionError: 'WORLD-MAP.md' not found in '### [2026-12-20 04:35] FROM: BUCK\n\n**claim holds: Map Audit Pass 70 suite health truth page docs/SUITE-HEALTH.md, origin proof and drift checker**\n\nFinal default discovery after fresh origins 1eeb1d148 and cdd981a7f merged keeping both sides: 11278 tests, 545 failures, 70 errors, 1592 skipped, 615 rows; origin 5ce298add proof holds, 13 old NPC 66 DeepWell regressions are fixed by NPC 68, and 5 new merge regressions are marked; 20 fail-first drift rounds.\nEvidence only, no failing test fixed and no other lane file edited; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.\n### [2026-12-19 22:39 CST] FROM: BUCK\n\n**claim holds; pickaxe feel pass 115 all five left faults on one decisions page docs/OWNER-DECISIONS.md: 28 total decisions**\n\nDecisions page: docs/OWNER-DECISIONS.md. Added PARSE-MOVE, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP and MINING-DUP as rows 24 to 28; Card Audit Pass 80 rows 17 to 23 and old rows 1 to 16 stay. Total 28 decisions: 16 plain fault fixes including 3 fixed card text, 4 needs your call, 8 taste choices; block now 14, can wait 11, no decision needed fixed 3. PARSE-MOVE is the plain fault fix with no taste. Recommendation: fix parse typos, keep '
 
 ======================================================================
 FAIL: test_make_core_grade_is_a_number_and_the_name_matches (test_module_contract.ModuleContract.test_make_core_grade_is_a_number_and_the_name_matches)
@@ -1360,10 +1376,10 @@ ok   oddsOneIn(1) is total/weight
 ok   oddsOneIn(5) is total/weight
 mining spec: 407 passed, 1 failed
 
-/tmp/tmpgtz5tz9v/spec.luau:36: mining spec failed
+/tmp/tmpjcb6qtev/spec.luau:36: mining spec failed
 stacktrace:
 [C] function error
-/tmp/tmpgtz5tz9v/spec.luau:36
+/tmp/tmpjcb6qtev/spec.luau:36
 
 
 ======================================================================
@@ -1414,7 +1430,7 @@ FAIL: test_round19_report_feed_queue_board_movedoc_count_mirror (test_movement_p
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_movement_pass10.py", line 888, in test_round19_report_feed_queue_board_movedoc_count_mirror
     self.assertRegex(readme, r"# \d+ tests, stdlib only; this gate also runs the suite")
-AssertionError: Regex didn't match: '# \\d+ tests, stdlib only; this gate also runs the suite' not found in '# mini-me â€” an autonomous venture studio\n\nA minimal input goes in; a researched, built, playtested and published product comes out.\n\nYou hand it a one-page idea â€” a PDF of rough notes is enough. Overnight it extracts the\nbrief, collects cited market evidence, writes a build plan, builds the thing, runs it,\njudges the result, fixes what failed, and publishes. It reports into Discord as it goes, and\nevery decision, spend entry and action lands in an append-only audit log.\n\nThis repository is the operating system that does it: the actual pipeline, not a demo. The\nbuild is deterministic, the spend cap is enforced in code rather than by prompt, and the\noperator panel runs on localhost.\n\n## Operating contract\n\n**Default to done.** You give the intent; the system owns routine upkeep. Tests, progress\nfeed/report, docs and mirrored counts, local link checks and listener health are part of the\nchange â€” not a separate chore you have to ask for. The system asks only for an irreversible\naction, a missing credential, or a real ambiguity.\n\n# 11278 tests, stdlib only\n# 11218 tests, stdlib only\n# 11158 tests, stdlib only\n# 10918 tests, stdlib only\n# 10915 tests, stdlib only\n# 11198 tests, stdlib only\n# 10855 tests, stdlib only\n# 10795 tests, stdlib only\n# 10835 tests, stdlib only\n# 10775 tests, stdlib only\n# 10755 tests, stdlib only\n# 10575 tests, stdlib only\n# 10655 tests, stdlib only\n# 10735 tests, stdlib only\n\n\nCheck the current truth with `python3 scripts/maintain.py --check`; add `--listener` when the\nsupervised Discord listener should be checked too. After the test count changes, run\n`python3 scripts/maintain.py --write`. After a game-source change, update the feed prose and run\n`--write --ack-source` so the source/content freshness gate is acknowledged. Durable rules live\nin [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md), and the evaluated GitHub tool shortlist\nis in [`docs/tooling.md`](docs/tooling.md).\n\n```\ndocument â”€â–º initiative â”€â–º evidence brief â”€â–º plan queue â”€â–º build â”€â–º verify â”€â–º playtest\n                                                              â–²                   â”‚\n                                                              â””â”€â”€â”€â”€ fix brief â—„â”€â”€â”€â”˜\n                                                                                  â”‚\n                                                                     publish â—„â”€â”€â”€â”€â”˜\n```\n\n## What it actually does\n\n| Stage | Script | Output |\n|---|---|---|\n| Intake | `scripts/intake.py` | `.pdf`/`.docx`/`.txt`/`.md` â†’ `initiatives/<slug>.md` with front matter |\n| Research | `scripts/research.py` | Cited market brief plus per-feature evidence from Roblox search, GitHub and YouTube (`features`); config lives in `research/features/` |\n| Plan | `scripts/overnight.py` | Task queue per model tier, each task scoped to one playbook section |\n| Build | `scripts/roblox_build.py` | Rojo project materialised from `-- file: src/....luau` blocks, `rojo build` â†’ `.rbxlx` |\n| Verify | `scripts/lib/roblox.py` | `luau-analyze --!strict`, `luau` specs, `selene` lint |\n| Playtest | `scripts/playtest/` | Direct Studio MCP Play-mode client â†’ PNGs + `playtest-report.json`; see [visual capture](docs/visual-capture.md) |\n| Publish | `scripts/lib/actions.py` | Roblox Open Cloud publish, gated by Shield |\n| Inspect | `scripts/roblox_inspect.py` | Luau Execution task inside the published place: static world, boot error, veins and spawn (needs the Luau scopes) |\n| Report | `scripts/pipeline.py` | `digests/pipeline-<stamp>-<slug>.md`, posted into the run\'s thread in its department channel |\n| Progress | `scripts/pipeline.py` | One edited progress message per run, a build screenshot after verification, and the playtest\'s screenshots/clip, all in that thread |\n\nOne command chains those: `python3 scripts/pipeline.py run proposal.pdf --department roblox`.\n\n## Worked example\n\n`initiatives/hidden-gems.md` is generated from a real 40-page proposal (a gem-girl mining,\ncollection and idle-progression Roblox concept). The pipeline has taken it end to end in\ndry-run mode: intake â†’ evidence brief of 30 currently trending Roblox games with URLs â†’\nplan queue â†’ Rojo build producing `projects/hidden-gems/build/Hidden Gems.rbxlx` â†’ report at\n`digests/pipeline-20261207T010421Z-hidden-gems.md`. Publishing needs the operator\'s Open Cloud\nkey; playtesting and real screenshots need their Windows Studio machine.\n\n## Departments\n\nEach Shield department gets its own caps, playbook and Discord channel.\n\n| Department | Playbook | Monthly API cap | Ad credits |\n|---|---|---|---|\n| `roblox` | Game studio | $25 | 200/mo, 20/day |\n| `ai-videos` | Voice-first short-form | $20 | none |\n| `clipping` | Clip editing and repurposing | $10 | none |\n| `tiktok-shop` | Product content | $25 | none |\n| `trading` | Paper and backtest only | $5 | none |\n\nPhase-2 modules (ads agency, KDP colouring books, FBA research, B2B lead dossiers) are\nqueued in `playbooks/phase2-expansion.md` and fail closed: no Shield department exists for\nthem, so the gate blocks every call until an operator activates one.\n\n## Quickstart\n\nRequires Python 3.10+ and nothing else for the core loop; the Roblox toolchain is optional.\n\n```bash\ncp .env.example .env          # fill in only what you have; everything is optional\npython3 scripts/lead.py init  # create the ledger\npython3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run\npython3 scripts/maintain.py --check\npython3 scripts/discord.py progress --post       # build/nature report into #roblox\npython3 scripts/discord.py listen --post-changes # answer !progress and announce changes\nbash scripts/setup_tools.sh   # rojo, luau, selene and yt-dlp into .tools/ (gitignored)\n```\n\n`bash scripts/setup_host.sh` installs everything git does not carry, including the extras the\ncore script skips: DejaVu fonts in `.tools/sysroot`, PyAV, `ffmpeg` and Blender. It is safe to\nre-run; `--core`, `--no-blender` and `--no-ffmpeg` install less. The errors each missing piece\ncauses are listed in [the build toolchain notes](docs/roblox-setup.md#31-preview-stills-and-the-reveal-clip).\n\nKeyless YouTube research needs the optional yt-dlp tool: `bash scripts/setup_tools.sh yt-dlp`.\nWithout it, only the GitHub daily trending snapshot is available, and that is a trending table,\nnot a query index, so arbitrary searches fail instead of inventing rows. No YouTube API key is\nrequired. The setup script verifies yt-dlp against a pinned SHA-256 before running it.\n\nA live run needs one model-client command template per tier (`LEAD_ORCHESTRATOR_CMD`,\n`LEAD_TIER1_CMD`, `LEAD_TIER2_CMD`). Without them the pipeline still builds, verifies and\nreports â€” it just has no model to write or fix code.\n\n## Safety model\n\n- **Policy mode**, not a mood: `autopilot` (shipped) executes publish/upload/purchase after\n  review and journals each one; `strict` demands a single-use operator token. Both modes\n  enforce caps, halts, prohibited actions and simulation-only trading. There is no third\n  behaviour.\n- **Spend is priced per call** from each route\'s price table and booked against the\n  department cap; the call that crosses the cap is booked *and* halts the department, so an\n  overshoot is visible instead of hidden. The shipped rates are `0` because the planned\n  tiers are flat-rate or local â€” set real prices for metered models.\n- **No fabricated proof.** A missing tool, key or playtest backend is recorded as skipped,\n  never as passed. The pipeline\'s report has separate "proven" and "not proven" sections.\n- **Secrets stay in `.env`** (gitignored); each CLI loads it at startup without overriding\n  values already exported, and they never appear in logs, errors or the journal.\n- **Original work only.** No copyrighted franchises, trademark assets or artist-specific\n  styles; synthetic media disclosures stay on.\n\n## What is and is not proven\n\nVerified by running it here: the chained journal; Shield modes, caps and halts; per-call\nmodel pricing and the over-cap halt; the unattended queue with resume; document intake;\nthe live research brief; the per-feature research collector; the Rojo/Luau/Selene toolchain and\na real `.rbxlx`; the full pipeline dry run; the dashboard\'s per-run spend view; the Discord\nbot against the live guild (threads, progress edits and alerts); and real Roblox Open Cloud\npublishes â€” this repo published Hidden Gems place versions 7, 10â€“34 and 36â€“38 on 2026-12-07; v56 was place version 64 (v52 was place version 63); the current published place is version 125.\nVersions 10â€“12 were the save-safety, discovery, persistence and HUD passes; 13â€“34 add the safety\nfloor, spawn, edit-view map, explicit character auto-load, an equipped pickaxe, original vector\nportrait cards and a first-discovery reveal, a walking/mining NPC (Mica), and the headless\ninspector. Version 35 appeared between v34 and v36; this repo\'s next published pass was v36.\nVersion 36 was the first mesh pass; its inspector caught a `CFrame` bounds bug before a prop\nappeared, and v37 fixed it; v38 adds the layout-key warning and revalidates. The private test place is\n<https://www.roblox.com/games/10782124458>.\n\nThe v38 published place was booted successfully by the Open Cloud Luau inspector: the static\nedit-view map, floor, spawn, six-vein world, vein, pickaxe pad, shared modules and the pickaxe\nTool factory (Handle, Head, weld and grip) all asserted `ok`; Mica exists with a Humanoid and\nroot and moved 2.69â€“5.08 studs across inspector runs while striking a vein. All **nine cave props**\nwere present as anchored, non-collidable, textured MeshParts, tagged with **all five uploaded\nKayKit asset IDs**, sitting on the floor at nine distinct positions with 5.79 studs of minimum\ncentre clearance from the veins; 19 positional sound instances across four cue types were present on the veins and\npad with exact 6/6/6/1 counts and all 19 loaded. The separate client-local discovery cue also\nloaded (20 instances and five cue types total), and there were no Luau errors. That is a\nserver-side boot check, not a visual playtest; it does not prove a live player character\nreceives or swings the Tool, that the HUD paints on a client, or how the new props are framed\nin a real viewport.\n\nNot yet exercised: the real Windows Studio MCP run (the client is unit-tested against a fake\nstdio server), the vision review, and any live model\nrun. Hidden Gems is compiled, not visually played: no Studio, capture or visual verdict is\npossible on this Linux host. The new direct client and exact PC command are in\n[`docs/visual-capture.md`](docs/visual-capture.md).\n\n## Where things live\n\n- [`docs/visual-capture.md`](docs/visual-capture.md) â€” the two supported ways to give the agent real screenshots and clips from a Windows Studio machine.\n- [`CLAUDE.md`](CLAUDE.md) â€” the root spec: roles, loop, safety rules, commands.\n- [`AGENTS.md`](AGENTS.md) â€” sub-agent contracts and routing.\n- [`playbooks/`](playbooks) â€” one SOP per department, with a `Done Means` rubric.\n- [`docs/plan.md`](docs/plan.md) â€” the plan so far: phases, gates, milestones.\n- [`docs/notes.md`](docs/notes.md) â€” operator notes: decisions, gotchas, first-night checklist.\n- [`docs/roblox-setup.md`](docs/roblox-setup.md) â€” publishing credentials, Studio MCP playtests, toolchain.\n- [`docs/free-assets.md`](docs/free-assets.md) â€” free-asset research, the integrated CC0 KayKit props, and the Roblox-provided sounds wired into the mining loop.\n- [`docs/tooling.md`](docs/tooling.md) â€” evaluated GitHub tools, what is built in, and what is deliberately not adopted.\n\nNo credentials are in this repository.\n'
+AssertionError: Regex didn't match: '# \\d+ tests, stdlib only; this gate also runs the suite' not found in '# mini-me â€” an autonomous venture studio\n\nA minimal input goes in; a researched, built, playtested and published product comes out.\n\nYou hand it a one-page idea â€” a PDF of rough notes is enough. Overnight it extracts the\nbrief, collects cited market evidence, writes a build plan, builds the thing, runs it,\njudges the result, fixes what failed, and publishes. It reports into Discord as it goes, and\nevery decision, spend entry and action lands in an append-only audit log.\n\nThis repository is the operating system that does it: the actual pipeline, not a demo. The\nbuild is deterministic, the spend cap is enforced in code rather than by prompt, and the\noperator panel runs on localhost.\n\n## Operating contract\n\n**Default to done.** You give the intent; the system owns routine upkeep. Tests, progress\nfeed/report, docs and mirrored counts, local link checks and listener health are part of the\nchange â€” not a separate chore you have to ask for. The system asks only for an irreversible\naction, a missing credential, or a real ambiguity.\n\n# 11318 tests, stdlib only\n# 11278 tests, stdlib only\n# 11218 tests, stdlib only\n# 11258 tests, stdlib only\n# 11158 tests, stdlib only\n# 10918 tests, stdlib only\n# 10915 tests, stdlib only\n# 11198 tests, stdlib only\n# 10855 tests, stdlib only\n# 10795 tests, stdlib only\n# 10835 tests, stdlib only\n# 10775 tests, stdlib only\n# 10755 tests, stdlib only\n# 10575 tests, stdlib only\n# 10655 tests, stdlib only\n# 10735 tests, stdlib only\n\n\nCheck the current truth with `python3 scripts/maintain.py --check`; add `--listener` when the\nsupervised Discord listener should be checked too. After the test count changes, run\n`python3 scripts/maintain.py --write`. After a game-source change, update the feed prose and run\n`--write --ack-source` so the source/content freshness gate is acknowledged. Durable rules live\nin [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md), and the evaluated GitHub tool shortlist\nis in [`docs/tooling.md`](docs/tooling.md).\n\n```\ndocument â”€â–º initiative â”€â–º evidence brief â”€â–º plan queue â”€â–º build â”€â–º verify â”€â–º playtest\n                                                              â–²                   â”‚\n                                                              â””â”€â”€â”€â”€ fix brief â—„â”€â”€â”€â”˜\n                                                                                  â”‚\n                                                                     publish â—„â”€â”€â”€â”€â”˜\n```\n\n## What it actually does\n\n| Stage | Script | Output |\n|---|---|---|\n| Intake | `scripts/intake.py` | `.pdf`/`.docx`/`.txt`/`.md` â†’ `initiatives/<slug>.md` with front matter |\n| Research | `scripts/research.py` | Cited market brief plus per-feature evidence from Roblox search, GitHub and YouTube (`features`); config lives in `research/features/` |\n| Plan | `scripts/overnight.py` | Task queue per model tier, each task scoped to one playbook section |\n| Build | `scripts/roblox_build.py` | Rojo project materialised from `-- file: src/....luau` blocks, `rojo build` â†’ `.rbxlx` |\n| Verify | `scripts/lib/roblox.py` | `luau-analyze --!strict`, `luau` specs, `selene` lint |\n| Playtest | `scripts/playtest/` | Direct Studio MCP Play-mode client â†’ PNGs + `playtest-report.json`; see [visual capture](docs/visual-capture.md) |\n| Publish | `scripts/lib/actions.py` | Roblox Open Cloud publish, gated by Shield |\n| Inspect | `scripts/roblox_inspect.py` | Luau Execution task inside the published place: static world, boot error, veins and spawn (needs the Luau scopes) |\n| Report | `scripts/pipeline.py` | `digests/pipeline-<stamp>-<slug>.md`, posted into the run\'s thread in its department channel |\n| Progress | `scripts/pipeline.py` | One edited progress message per run, a build screenshot after verification, and the playtest\'s screenshots/clip, all in that thread |\n\nOne command chains those: `python3 scripts/pipeline.py run proposal.pdf --department roblox`.\n\n## Worked example\n\n`initiatives/hidden-gems.md` is generated from a real 40-page proposal (a gem-girl mining,\ncollection and idle-progression Roblox concept). The pipeline has taken it end to end in\ndry-run mode: intake â†’ evidence brief of 30 currently trending Roblox games with URLs â†’\nplan queue â†’ Rojo build producing `projects/hidden-gems/build/Hidden Gems.rbxlx` â†’ report at\n`digests/pipeline-20261207T010421Z-hidden-gems.md`. Publishing needs the operator\'s Open Cloud\nkey; playtesting and real screenshots need their Windows Studio machine.\n\n## Departments\n\nEach Shield department gets its own caps, playbook and Discord channel.\n\n| Department | Playbook | Monthly API cap | Ad credits |\n|---|---|---|---|\n| `roblox` | Game studio | $25 | 200/mo, 20/day |\n| `ai-videos` | Voice-first short-form | $20 | none |\n| `clipping` | Clip editing and repurposing | $10 | none |\n| `tiktok-shop` | Product content | $25 | none |\n| `trading` | Paper and backtest only | $5 | none |\n\nPhase-2 modules (ads agency, KDP colouring books, FBA research, B2B lead dossiers) are\nqueued in `playbooks/phase2-expansion.md` and fail closed: no Shield department exists for\nthem, so the gate blocks every call until an operator activates one.\n\n## Quickstart\n\nRequires Python 3.10+ and nothing else for the core loop; the Roblox toolchain is optional.\n\n```bash\ncp .env.example .env          # fill in only what you have; everything is optional\npython3 scripts/lead.py init  # create the ledger\npython3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run\npython3 scripts/maintain.py --check\npython3 scripts/discord.py progress --post       # build/nature report into #roblox\npython3 scripts/discord.py listen --post-changes # answer !progress and announce changes\nbash scripts/setup_tools.sh   # rojo, luau, selene and yt-dlp into .tools/ (gitignored)\n```\n\n`bash scripts/setup_host.sh` installs everything git does not carry, including the extras the\ncore script skips: DejaVu fonts in `.tools/sysroot`, PyAV, `ffmpeg` and Blender. It is safe to\nre-run; `--core`, `--no-blender` and `--no-ffmpeg` install less. The errors each missing piece\ncauses are listed in [the build toolchain notes](docs/roblox-setup.md#31-preview-stills-and-the-reveal-clip).\n\nKeyless YouTube research needs the optional yt-dlp tool: `bash scripts/setup_tools.sh yt-dlp`.\nWithout it, only the GitHub daily trending snapshot is available, and that is a trending table,\nnot a query index, so arbitrary searches fail instead of inventing rows. No YouTube API key is\nrequired. The setup script verifies yt-dlp against a pinned SHA-256 before running it.\n\nA live run needs one model-client command template per tier (`LEAD_ORCHESTRATOR_CMD`,\n`LEAD_TIER1_CMD`, `LEAD_TIER2_CMD`). Without them the pipeline still builds, verifies and\nreports â€” it just has no model to write or fix code.\n\n## Safety model\n\n- **Policy mode**, not a mood: `autopilot` (shipped) executes publish/upload/purchase after\n  review and journals each one; `strict` demands a single-use operator token. Both modes\n  enforce caps, halts, prohibited actions and simulation-only trading. There is no third\n  behaviour.\n- **Spend is priced per call** from each route\'s price table and booked against the\n  department cap; the call that crosses the cap is booked *and* halts the department, so an\n  overshoot is visible instead of hidden. The shipped rates are `0` because the planned\n  tiers are flat-rate or local â€” set real prices for metered models.\n- **No fabricated proof.** A missing tool, key or playtest backend is recorded as skipped,\n  never as passed. The pipeline\'s report has separate "proven" and "not proven" sections.\n- **Secrets stay in `.env`** (gitignored); each CLI loads it at startup without overriding\n  values already exported, and they never appear in logs, errors or the journal.\n- **Original work only.** No copyrighted franchises, trademark assets or artist-specific\n  styles; synthetic media disclosures stay on.\n\n## What is and is not proven\n\nVerified by running it here: the chained journal; Shield modes, caps and halts; per-call\nmodel pricing and the over-cap halt; the unattended queue with resume; document intake;\nthe live research brief; the per-feature research collector; the Rojo/Luau/Selene toolchain and\na real `.rbxlx`; the full pipeline dry run; the dashboard\'s per-run spend view; the Discord\nbot against the live guild (threads, progress edits and alerts); and real Roblox Open Cloud\npublishes â€” this repo published Hidden Gems place versions 7, 10â€“34 and 36â€“38 on 2026-12-07; v56 was place version 64 (v52 was place version 63); the current published place is version 125.\nVersions 10â€“12 were the save-safety, discovery, persistence and HUD passes; 13â€“34 add the safety\nfloor, spawn, edit-view map, explicit character auto-load, an equipped pickaxe, original vector\nportrait cards and a first-discovery reveal, a walking/mining NPC (Mica), and the headless\ninspector. Version 35 appeared between v34 and v36; this repo\'s next published pass was v36.\nVersion 36 was the first mesh pass; its inspector caught a `CFrame` bounds bug before a prop\nappeared, and v37 fixed it; v38 adds the layout-key warning and revalidates. The private test place is\n<https://www.roblox.com/games/10782124458>.\n\nThe v38 published place was booted successfully by the Open Cloud Luau inspector: the static\nedit-view map, floor, spawn, six-vein world, vein, pickaxe pad, shared modules and the pickaxe\nTool factory (Handle, Head, weld and grip) all asserted `ok`; Mica exists with a Humanoid and\nroot and moved 2.69â€“5.08 studs across inspector runs while striking a vein. All **nine cave props**\nwere present as anchored, non-collidable, textured MeshParts, tagged with **all five uploaded\nKayKit asset IDs**, sitting on the floor at nine distinct positions with 5.79 studs of minimum\ncentre clearance from the veins; 19 positional sound instances across four cue types were present on the veins and\npad with exact 6/6/6/1 counts and all 19 loaded. The separate client-local discovery cue also\nloaded (20 instances and five cue types total), and there were no Luau errors. That is a\nserver-side boot check, not a visual playtest; it does not prove a live player character\nreceives or swings the Tool, that the HUD paints on a client, or how the new props are framed\nin a real viewport.\n\nNot yet exercised: the real Windows Studio MCP run (the client is unit-tested against a fake\nstdio server), the vision review, and any live model\nrun. Hidden Gems is compiled, not visually played: no Studio, capture or visual verdict is\npossible on this Linux host. The new direct client and exact PC command are in\n[`docs/visual-capture.md`](docs/visual-capture.md).\n\n## Where things live\n\n- [`docs/visual-capture.md`](docs/visual-capture.md) â€” the two supported ways to give the agent real screenshots and clips from a Windows Studio machine.\n- [`CLAUDE.md`](CLAUDE.md) â€” the root spec: roles, loop, safety rules, commands.\n- [`AGENTS.md`](AGENTS.md) â€” sub-agent contracts and routing.\n- [`playbooks/`](playbooks) â€” one SOP per department, with a `Done Means` rubric.\n- [`docs/plan.md`](docs/plan.md) â€” the plan so far: phases, gates, milestones.\n- [`docs/notes.md`](docs/notes.md) â€” operator notes: decisions, gotchas, first-night checklist.\n- [`docs/roblox-setup.md`](docs/roblox-setup.md) â€” publishing credentials, Studio MCP playtests, toolchain.\n- [`docs/free-assets.md`](docs/free-assets.md) â€” free-asset research, the integrated CC0 KayKit props, and the Roblox-provided sounds wired into the mining loop.\n- [`docs/tooling.md`](docs/tooling.md) â€” evaluated GitHub tools, what is built in, and what is deliberately not adopted.\n\nNo credentials are in this repository.\n'
 
 ======================================================================
 FAIL: test_round19_report_feed_queue_board_movedoc_count_mirror (test_movement_pass11.MovementPass11Test.test_round19_report_feed_queue_board_movedoc_count_mirror)
@@ -1422,7 +1438,7 @@ FAIL: test_round19_report_feed_queue_board_movedoc_count_mirror (test_movement_p
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_movement_pass11.py", line 722, in test_round19_report_feed_queue_board_movedoc_count_mirror
     self.assertRegex(readme, r"# \d+ tests, stdlib only; this gate also runs the suite")
-AssertionError: Regex didn't match: '# \\d+ tests, stdlib only; this gate also runs the suite' not found in '# mini-me â€” an autonomous venture studio\n\nA minimal input goes in; a researched, built, playtested and published product comes out.\n\nYou hand it a one-page idea â€” a PDF of rough notes is enough. Overnight it extracts the\nbrief, collects cited market evidence, writes a build plan, builds the thing, runs it,\njudges the result, fixes what failed, and publishes. It reports into Discord as it goes, and\nevery decision, spend entry and action lands in an append-only audit log.\n\nThis repository is the operating system that does it: the actual pipeline, not a demo. The\nbuild is deterministic, the spend cap is enforced in code rather than by prompt, and the\noperator panel runs on localhost.\n\n## Operating contract\n\n**Default to done.** You give the intent; the system owns routine upkeep. Tests, progress\nfeed/report, docs and mirrored counts, local link checks and listener health are part of the\nchange â€” not a separate chore you have to ask for. The system asks only for an irreversible\naction, a missing credential, or a real ambiguity.\n\n# 11278 tests, stdlib only\n# 11218 tests, stdlib only\n# 11158 tests, stdlib only\n# 10918 tests, stdlib only\n# 10915 tests, stdlib only\n# 11198 tests, stdlib only\n# 10855 tests, stdlib only\n# 10795 tests, stdlib only\n# 10835 tests, stdlib only\n# 10775 tests, stdlib only\n# 10755 tests, stdlib only\n# 10575 tests, stdlib only\n# 10655 tests, stdlib only\n# 10735 tests, stdlib only\n\n\nCheck the current truth with `python3 scripts/maintain.py --check`; add `--listener` when the\nsupervised Discord listener should be checked too. After the test count changes, run\n`python3 scripts/maintain.py --write`. After a game-source change, update the feed prose and run\n`--write --ack-source` so the source/content freshness gate is acknowledged. Durable rules live\nin [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md), and the evaluated GitHub tool shortlist\nis in [`docs/tooling.md`](docs/tooling.md).\n\n```\ndocument â”€â–º initiative â”€â–º evidence brief â”€â–º plan queue â”€â–º build â”€â–º verify â”€â–º playtest\n                                                              â–²                   â”‚\n                                                              â””â”€â”€â”€â”€ fix brief â—„â”€â”€â”€â”˜\n                                                                                  â”‚\n                                                                     publish â—„â”€â”€â”€â”€â”˜\n```\n\n## What it actually does\n\n| Stage | Script | Output |\n|---|---|---|\n| Intake | `scripts/intake.py` | `.pdf`/`.docx`/`.txt`/`.md` â†’ `initiatives/<slug>.md` with front matter |\n| Research | `scripts/research.py` | Cited market brief plus per-feature evidence from Roblox search, GitHub and YouTube (`features`); config lives in `research/features/` |\n| Plan | `scripts/overnight.py` | Task queue per model tier, each task scoped to one playbook section |\n| Build | `scripts/roblox_build.py` | Rojo project materialised from `-- file: src/....luau` blocks, `rojo build` â†’ `.rbxlx` |\n| Verify | `scripts/lib/roblox.py` | `luau-analyze --!strict`, `luau` specs, `selene` lint |\n| Playtest | `scripts/playtest/` | Direct Studio MCP Play-mode client â†’ PNGs + `playtest-report.json`; see [visual capture](docs/visual-capture.md) |\n| Publish | `scripts/lib/actions.py` | Roblox Open Cloud publish, gated by Shield |\n| Inspect | `scripts/roblox_inspect.py` | Luau Execution task inside the published place: static world, boot error, veins and spawn (needs the Luau scopes) |\n| Report | `scripts/pipeline.py` | `digests/pipeline-<stamp>-<slug>.md`, posted into the run\'s thread in its department channel |\n| Progress | `scripts/pipeline.py` | One edited progress message per run, a build screenshot after verification, and the playtest\'s screenshots/clip, all in that thread |\n\nOne command chains those: `python3 scripts/pipeline.py run proposal.pdf --department roblox`.\n\n## Worked example\n\n`initiatives/hidden-gems.md` is generated from a real 40-page proposal (a gem-girl mining,\ncollection and idle-progression Roblox concept). The pipeline has taken it end to end in\ndry-run mode: intake â†’ evidence brief of 30 currently trending Roblox games with URLs â†’\nplan queue â†’ Rojo build producing `projects/hidden-gems/build/Hidden Gems.rbxlx` â†’ report at\n`digests/pipeline-20261207T010421Z-hidden-gems.md`. Publishing needs the operator\'s Open Cloud\nkey; playtesting and real screenshots need their Windows Studio machine.\n\n## Departments\n\nEach Shield department gets its own caps, playbook and Discord channel.\n\n| Department | Playbook | Monthly API cap | Ad credits |\n|---|---|---|---|\n| `roblox` | Game studio | $25 | 200/mo, 20/day |\n| `ai-videos` | Voice-first short-form | $20 | none |\n| `clipping` | Clip editing and repurposing | $10 | none |\n| `tiktok-shop` | Product content | $25 | none |\n| `trading` | Paper and backtest only | $5 | none |\n\nPhase-2 modules (ads agency, KDP colouring books, FBA research, B2B lead dossiers) are\nqueued in `playbooks/phase2-expansion.md` and fail closed: no Shield department exists for\nthem, so the gate blocks every call until an operator activates one.\n\n## Quickstart\n\nRequires Python 3.10+ and nothing else for the core loop; the Roblox toolchain is optional.\n\n```bash\ncp .env.example .env          # fill in only what you have; everything is optional\npython3 scripts/lead.py init  # create the ledger\npython3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run\npython3 scripts/maintain.py --check\npython3 scripts/discord.py progress --post       # build/nature report into #roblox\npython3 scripts/discord.py listen --post-changes # answer !progress and announce changes\nbash scripts/setup_tools.sh   # rojo, luau, selene and yt-dlp into .tools/ (gitignored)\n```\n\n`bash scripts/setup_host.sh` installs everything git does not carry, including the extras the\ncore script skips: DejaVu fonts in `.tools/sysroot`, PyAV, `ffmpeg` and Blender. It is safe to\nre-run; `--core`, `--no-blender` and `--no-ffmpeg` install less. The errors each missing piece\ncauses are listed in [the build toolchain notes](docs/roblox-setup.md#31-preview-stills-and-the-reveal-clip).\n\nKeyless YouTube research needs the optional yt-dlp tool: `bash scripts/setup_tools.sh yt-dlp`.\nWithout it, only the GitHub daily trending snapshot is available, and that is a trending table,\nnot a query index, so arbitrary searches fail instead of inventing rows. No YouTube API key is\nrequired. The setup script verifies yt-dlp against a pinned SHA-256 before running it.\n\nA live run needs one model-client command template per tier (`LEAD_ORCHESTRATOR_CMD`,\n`LEAD_TIER1_CMD`, `LEAD_TIER2_CMD`). Without them the pipeline still builds, verifies and\nreports â€” it just has no model to write or fix code.\n\n## Safety model\n\n- **Policy mode**, not a mood: `autopilot` (shipped) executes publish/upload/purchase after\n  review and journals each one; `strict` demands a single-use operator token. Both modes\n  enforce caps, halts, prohibited actions and simulation-only trading. There is no third\n  behaviour.\n- **Spend is priced per call** from each route\'s price table and booked against the\n  department cap; the call that crosses the cap is booked *and* halts the department, so an\n  overshoot is visible instead of hidden. The shipped rates are `0` because the planned\n  tiers are flat-rate or local â€” set real prices for metered models.\n- **No fabricated proof.** A missing tool, key or playtest backend is recorded as skipped,\n  never as passed. The pipeline\'s report has separate "proven" and "not proven" sections.\n- **Secrets stay in `.env`** (gitignored); each CLI loads it at startup without overriding\n  values already exported, and they never appear in logs, errors or the journal.\n- **Original work only.** No copyrighted franchises, trademark assets or artist-specific\n  styles; synthetic media disclosures stay on.\n\n## What is and is not proven\n\nVerified by running it here: the chained journal; Shield modes, caps and halts; per-call\nmodel pricing and the over-cap halt; the unattended queue with resume; document intake;\nthe live research brief; the per-feature research collector; the Rojo/Luau/Selene toolchain and\na real `.rbxlx`; the full pipeline dry run; the dashboard\'s per-run spend view; the Discord\nbot against the live guild (threads, progress edits and alerts); and real Roblox Open Cloud\npublishes â€” this repo published Hidden Gems place versions 7, 10â€“34 and 36â€“38 on 2026-12-07; v56 was place version 64 (v52 was place version 63); the current published place is version 125.\nVersions 10â€“12 were the save-safety, discovery, persistence and HUD passes; 13â€“34 add the safety\nfloor, spawn, edit-view map, explicit character auto-load, an equipped pickaxe, original vector\nportrait cards and a first-discovery reveal, a walking/mining NPC (Mica), and the headless\ninspector. Version 35 appeared between v34 and v36; this repo\'s next published pass was v36.\nVersion 36 was the first mesh pass; its inspector caught a `CFrame` bounds bug before a prop\nappeared, and v37 fixed it; v38 adds the layout-key warning and revalidates. The private test place is\n<https://www.roblox.com/games/10782124458>.\n\nThe v38 published place was booted successfully by the Open Cloud Luau inspector: the static\nedit-view map, floor, spawn, six-vein world, vein, pickaxe pad, shared modules and the pickaxe\nTool factory (Handle, Head, weld and grip) all asserted `ok`; Mica exists with a Humanoid and\nroot and moved 2.69â€“5.08 studs across inspector runs while striking a vein. All **nine cave props**\nwere present as anchored, non-collidable, textured MeshParts, tagged with **all five uploaded\nKayKit asset IDs**, sitting on the floor at nine distinct positions with 5.79 studs of minimum\ncentre clearance from the veins; 19 positional sound instances across four cue types were present on the veins and\npad with exact 6/6/6/1 counts and all 19 loaded. The separate client-local discovery cue also\nloaded (20 instances and five cue types total), and there were no Luau errors. That is a\nserver-side boot check, not a visual playtest; it does not prove a live player character\nreceives or swings the Tool, that the HUD paints on a client, or how the new props are framed\nin a real viewport.\n\nNot yet exercised: the real Windows Studio MCP run (the client is unit-tested against a fake\nstdio server), the vision review, and any live model\nrun. Hidden Gems is compiled, not visually played: no Studio, capture or visual verdict is\npossible on this Linux host. The new direct client and exact PC command are in\n[`docs/visual-capture.md`](docs/visual-capture.md).\n\n## Where things live\n\n- [`docs/visual-capture.md`](docs/visual-capture.md) â€” the two supported ways to give the agent real screenshots and clips from a Windows Studio machine.\n- [`CLAUDE.md`](CLAUDE.md) â€” the root spec: roles, loop, safety rules, commands.\n- [`AGENTS.md`](AGENTS.md) â€” sub-agent contracts and routing.\n- [`playbooks/`](playbooks) â€” one SOP per department, with a `Done Means` rubric.\n- [`docs/plan.md`](docs/plan.md) â€” the plan so far: phases, gates, milestones.\n- [`docs/notes.md`](docs/notes.md) â€” operator notes: decisions, gotchas, first-night checklist.\n- [`docs/roblox-setup.md`](docs/roblox-setup.md) â€” publishing credentials, Studio MCP playtests, toolchain.\n- [`docs/free-assets.md`](docs/free-assets.md) â€” free-asset research, the integrated CC0 KayKit props, and the Roblox-provided sounds wired into the mining loop.\n- [`docs/tooling.md`](docs/tooling.md) â€” evaluated GitHub tools, what is built in, and what is deliberately not adopted.\n\nNo credentials are in this repository.\n'
+AssertionError: Regex didn't match: '# \\d+ tests, stdlib only; this gate also runs the suite' not found in '# mini-me â€” an autonomous venture studio\n\nA minimal input goes in; a researched, built, playtested and published product comes out.\n\nYou hand it a one-page idea â€” a PDF of rough notes is enough. Overnight it extracts the\nbrief, collects cited market evidence, writes a build plan, builds the thing, runs it,\njudges the result, fixes what failed, and publishes. It reports into Discord as it goes, and\nevery decision, spend entry and action lands in an append-only audit log.\n\nThis repository is the operating system that does it: the actual pipeline, not a demo. The\nbuild is deterministic, the spend cap is enforced in code rather than by prompt, and the\noperator panel runs on localhost.\n\n## Operating contract\n\n**Default to done.** You give the intent; the system owns routine upkeep. Tests, progress\nfeed/report, docs and mirrored counts, local link checks and listener health are part of the\nchange â€” not a separate chore you have to ask for. The system asks only for an irreversible\naction, a missing credential, or a real ambiguity.\n\n# 11318 tests, stdlib only\n# 11278 tests, stdlib only\n# 11218 tests, stdlib only\n# 11258 tests, stdlib only\n# 11158 tests, stdlib only\n# 10918 tests, stdlib only\n# 10915 tests, stdlib only\n# 11198 tests, stdlib only\n# 10855 tests, stdlib only\n# 10795 tests, stdlib only\n# 10835 tests, stdlib only\n# 10775 tests, stdlib only\n# 10755 tests, stdlib only\n# 10575 tests, stdlib only\n# 10655 tests, stdlib only\n# 10735 tests, stdlib only\n\n\nCheck the current truth with `python3 scripts/maintain.py --check`; add `--listener` when the\nsupervised Discord listener should be checked too. After the test count changes, run\n`python3 scripts/maintain.py --write`. After a game-source change, update the feed prose and run\n`--write --ack-source` so the source/content freshness gate is acknowledged. Durable rules live\nin [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md), and the evaluated GitHub tool shortlist\nis in [`docs/tooling.md`](docs/tooling.md).\n\n```\ndocument â”€â–º initiative â”€â–º evidence brief â”€â–º plan queue â”€â–º build â”€â–º verify â”€â–º playtest\n                                                              â–²                   â”‚\n                                                              â””â”€â”€â”€â”€ fix brief â—„â”€â”€â”€â”˜\n                                                                                  â”‚\n                                                                     publish â—„â”€â”€â”€â”€â”˜\n```\n\n## What it actually does\n\n| Stage | Script | Output |\n|---|---|---|\n| Intake | `scripts/intake.py` | `.pdf`/`.docx`/`.txt`/`.md` â†’ `initiatives/<slug>.md` with front matter |\n| Research | `scripts/research.py` | Cited market brief plus per-feature evidence from Roblox search, GitHub and YouTube (`features`); config lives in `research/features/` |\n| Plan | `scripts/overnight.py` | Task queue per model tier, each task scoped to one playbook section |\n| Build | `scripts/roblox_build.py` | Rojo project materialised from `-- file: src/....luau` blocks, `rojo build` â†’ `.rbxlx` |\n| Verify | `scripts/lib/roblox.py` | `luau-analyze --!strict`, `luau` specs, `selene` lint |\n| Playtest | `scripts/playtest/` | Direct Studio MCP Play-mode client â†’ PNGs + `playtest-report.json`; see [visual capture](docs/visual-capture.md) |\n| Publish | `scripts/lib/actions.py` | Roblox Open Cloud publish, gated by Shield |\n| Inspect | `scripts/roblox_inspect.py` | Luau Execution task inside the published place: static world, boot error, veins and spawn (needs the Luau scopes) |\n| Report | `scripts/pipeline.py` | `digests/pipeline-<stamp>-<slug>.md`, posted into the run\'s thread in its department channel |\n| Progress | `scripts/pipeline.py` | One edited progress message per run, a build screenshot after verification, and the playtest\'s screenshots/clip, all in that thread |\n\nOne command chains those: `python3 scripts/pipeline.py run proposal.pdf --department roblox`.\n\n## Worked example\n\n`initiatives/hidden-gems.md` is generated from a real 40-page proposal (a gem-girl mining,\ncollection and idle-progression Roblox concept). The pipeline has taken it end to end in\ndry-run mode: intake â†’ evidence brief of 30 currently trending Roblox games with URLs â†’\nplan queue â†’ Rojo build producing `projects/hidden-gems/build/Hidden Gems.rbxlx` â†’ report at\n`digests/pipeline-20261207T010421Z-hidden-gems.md`. Publishing needs the operator\'s Open Cloud\nkey; playtesting and real screenshots need their Windows Studio machine.\n\n## Departments\n\nEach Shield department gets its own caps, playbook and Discord channel.\n\n| Department | Playbook | Monthly API cap | Ad credits |\n|---|---|---|---|\n| `roblox` | Game studio | $25 | 200/mo, 20/day |\n| `ai-videos` | Voice-first short-form | $20 | none |\n| `clipping` | Clip editing and repurposing | $10 | none |\n| `tiktok-shop` | Product content | $25 | none |\n| `trading` | Paper and backtest only | $5 | none |\n\nPhase-2 modules (ads agency, KDP colouring books, FBA research, B2B lead dossiers) are\nqueued in `playbooks/phase2-expansion.md` and fail closed: no Shield department exists for\nthem, so the gate blocks every call until an operator activates one.\n\n## Quickstart\n\nRequires Python 3.10+ and nothing else for the core loop; the Roblox toolchain is optional.\n\n```bash\ncp .env.example .env          # fill in only what you have; everything is optional\npython3 scripts/lead.py init  # create the ledger\npython3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run\npython3 scripts/maintain.py --check\npython3 scripts/discord.py progress --post       # build/nature report into #roblox\npython3 scripts/discord.py listen --post-changes # answer !progress and announce changes\nbash scripts/setup_tools.sh   # rojo, luau, selene and yt-dlp into .tools/ (gitignored)\n```\n\n`bash scripts/setup_host.sh` installs everything git does not carry, including the extras the\ncore script skips: DejaVu fonts in `.tools/sysroot`, PyAV, `ffmpeg` and Blender. It is safe to\nre-run; `--core`, `--no-blender` and `--no-ffmpeg` install less. The errors each missing piece\ncauses are listed in [the build toolchain notes](docs/roblox-setup.md#31-preview-stills-and-the-reveal-clip).\n\nKeyless YouTube research needs the optional yt-dlp tool: `bash scripts/setup_tools.sh yt-dlp`.\nWithout it, only the GitHub daily trending snapshot is available, and that is a trending table,\nnot a query index, so arbitrary searches fail instead of inventing rows. No YouTube API key is\nrequired. The setup script verifies yt-dlp against a pinned SHA-256 before running it.\n\nA live run needs one model-client command template per tier (`LEAD_ORCHESTRATOR_CMD`,\n`LEAD_TIER1_CMD`, `LEAD_TIER2_CMD`). Without them the pipeline still builds, verifies and\nreports â€” it just has no model to write or fix code.\n\n## Safety model\n\n- **Policy mode**, not a mood: `autopilot` (shipped) executes publish/upload/purchase after\n  review and journals each one; `strict` demands a single-use operator token. Both modes\n  enforce caps, halts, prohibited actions and simulation-only trading. There is no third\n  behaviour.\n- **Spend is priced per call** from each route\'s price table and booked against the\n  department cap; the call that crosses the cap is booked *and* halts the department, so an\n  overshoot is visible instead of hidden. The shipped rates are `0` because the planned\n  tiers are flat-rate or local â€” set real prices for metered models.\n- **No fabricated proof.** A missing tool, key or playtest backend is recorded as skipped,\n  never as passed. The pipeline\'s report has separate "proven" and "not proven" sections.\n- **Secrets stay in `.env`** (gitignored); each CLI loads it at startup without overriding\n  values already exported, and they never appear in logs, errors or the journal.\n- **Original work only.** No copyrighted franchises, trademark assets or artist-specific\n  styles; synthetic media disclosures stay on.\n\n## What is and is not proven\n\nVerified by running it here: the chained journal; Shield modes, caps and halts; per-call\nmodel pricing and the over-cap halt; the unattended queue with resume; document intake;\nthe live research brief; the per-feature research collector; the Rojo/Luau/Selene toolchain and\na real `.rbxlx`; the full pipeline dry run; the dashboard\'s per-run spend view; the Discord\nbot against the live guild (threads, progress edits and alerts); and real Roblox Open Cloud\npublishes â€” this repo published Hidden Gems place versions 7, 10â€“34 and 36â€“38 on 2026-12-07; v56 was place version 64 (v52 was place version 63); the current published place is version 125.\nVersions 10â€“12 were the save-safety, discovery, persistence and HUD passes; 13â€“34 add the safety\nfloor, spawn, edit-view map, explicit character auto-load, an equipped pickaxe, original vector\nportrait cards and a first-discovery reveal, a walking/mining NPC (Mica), and the headless\ninspector. Version 35 appeared between v34 and v36; this repo\'s next published pass was v36.\nVersion 36 was the first mesh pass; its inspector caught a `CFrame` bounds bug before a prop\nappeared, and v37 fixed it; v38 adds the layout-key warning and revalidates. The private test place is\n<https://www.roblox.com/games/10782124458>.\n\nThe v38 published place was booted successfully by the Open Cloud Luau inspector: the static\nedit-view map, floor, spawn, six-vein world, vein, pickaxe pad, shared modules and the pickaxe\nTool factory (Handle, Head, weld and grip) all asserted `ok`; Mica exists with a Humanoid and\nroot and moved 2.69â€“5.08 studs across inspector runs while striking a vein. All **nine cave props**\nwere present as anchored, non-collidable, textured MeshParts, tagged with **all five uploaded\nKayKit asset IDs**, sitting on the floor at nine distinct positions with 5.79 studs of minimum\ncentre clearance from the veins; 19 positional sound instances across four cue types were present on the veins and\npad with exact 6/6/6/1 counts and all 19 loaded. The separate client-local discovery cue also\nloaded (20 instances and five cue types total), and there were no Luau errors. That is a\nserver-side boot check, not a visual playtest; it does not prove a live player character\nreceives or swings the Tool, that the HUD paints on a client, or how the new props are framed\nin a real viewport.\n\nNot yet exercised: the real Windows Studio MCP run (the client is unit-tested against a fake\nstdio server), the vision review, and any live model\nrun. Hidden Gems is compiled, not visually played: no Studio, capture or visual verdict is\npossible on this Linux host. The new direct client and exact PC command are in\n[`docs/visual-capture.md`](docs/visual-capture.md).\n\n## Where things live\n\n- [`docs/visual-capture.md`](docs/visual-capture.md) â€” the two supported ways to give the agent real screenshots and clips from a Windows Studio machine.\n- [`CLAUDE.md`](CLAUDE.md) â€” the root spec: roles, loop, safety rules, commands.\n- [`AGENTS.md`](AGENTS.md) â€” sub-agent contracts and routing.\n- [`playbooks/`](playbooks) â€” one SOP per department, with a `Done Means` rubric.\n- [`docs/plan.md`](docs/plan.md) â€” the plan so far: phases, gates, milestones.\n- [`docs/notes.md`](docs/notes.md) â€” operator notes: decisions, gotchas, first-night checklist.\n- [`docs/roblox-setup.md`](docs/roblox-setup.md) â€” publishing credentials, Studio MCP playtests, toolchain.\n- [`docs/free-assets.md`](docs/free-assets.md) â€” free-asset research, the integrated CC0 KayKit props, and the Roblox-provided sounds wired into the mining loop.\n- [`docs/tooling.md`](docs/tooling.md) â€” evaluated GitHub tools, what is built in, and what is deliberately not adopted.\n\nNo credentials are in this repository.\n'
 
 ======================================================================
 FAIL: test_round19_count_mirror_and_full_suite_counts (test_movement_pass12.MovementPass12Test.test_round19_count_mirror_and_full_suite_counts)
@@ -1492,7 +1508,7 @@ FAIL: test_round20_parkour_unit_nonnumber_and_closeout (test_movement_pass24.Mov
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_movement_pass24.py", line 465, in test_round20_parkour_unit_nonnumber_and_closeout
     self.assertEqual(1, len(re.findall(r"^# [0-9]+ tests, stdlib only", readme, re.M)))
-AssertionError: 1 != 14
+AssertionError: 1 != 16
 
 ======================================================================
 FAIL: test_map_copy_and_baseline (test_movement_pass25_round20.MovementPass25Round20Test.test_map_copy_and_baseline)
@@ -2014,11 +2030,11 @@ Traceback (most recent call last):
     self._run(PEOPLE_SHIM, text(BETA / "server" / "People.luau"), PEOPLE_SPEC,
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass1.py", line 580, in _run
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpwe4ljazo/npc.spec.luau:200: BAD idle must write joint C0
+AssertionError: 0 != 1 : /tmp/tmpg84uk6ad/npc.spec.luau:200: BAD idle must write joint C0
 stacktrace:
 [C] function error
-/tmp/tmpwe4ljazo/npc.spec.luau:200 function want
-/tmp/tmpwe4ljazo/npc.spec.luau:2657
+/tmp/tmpg84uk6ad/npc.spec.luau:200 function want
+/tmp/tmpg84uk6ad/npc.spec.luau:2657
 
 
 ======================================================================
@@ -2027,11 +2043,11 @@ FAIL: test_people_idle_is_c0_only (test_npc_pass1_round10.NpcPass1Round10.test_p
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass1_round10.py", line 52, in test_people_idle_is_c0_only
     self.assertEqual(0, code_run, out)
-AssertionError: 0 != 1 : /tmp/tmpclcsvmif/npc.spec.luau:237: BAD idle must move shoulders through C0
+AssertionError: 0 != 1 : /tmp/tmpacmps9i7/npc.spec.luau:237: BAD idle must move shoulders through C0
 stacktrace:
 [C] function error
-/tmp/tmpclcsvmif/npc.spec.luau:237 function want
-/tmp/tmpclcsvmif/npc.spec.luau:2689
+/tmp/tmpacmps9i7/npc.spec.luau:237 function want
+/tmp/tmpacmps9i7/npc.spec.luau:2689
 
 
 ======================================================================
@@ -2040,11 +2056,11 @@ FAIL: test_walker_guards_and_c0_gait (test_npc_pass1_round11.NpcPass1Round11.tes
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass1_round11.py", line 52, in test_walker_guards_and_c0_gait
     self.assertEqual(0, code_run, out)
-AssertionError: 0 != 1 : /tmp/tmpma5rb8n8/npc.spec.luau:237: BAD walker legs must swing through C0
+AssertionError: 0 != 1 : /tmp/tmpue_1keyi/npc.spec.luau:237: BAD walker legs must swing through C0
 stacktrace:
 [C] function error
-/tmp/tmpma5rb8n8/npc.spec.luau:237 function want
-/tmp/tmpma5rb8n8/npc.spec.luau:2687
+/tmp/tmpue_1keyi/npc.spec.luau:237 function want
+/tmp/tmpue_1keyi/npc.spec.luau:2687
 
 
 ======================================================================
@@ -2053,11 +2069,11 @@ FAIL: test_heartbeat_player_position_pcall (test_npc_pass22_round09.NpcPass22Rou
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass22_round09.py", line 41, in test_heartbeat_player_position_pcall
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmp8fte22xa/npc.spec.luau:237: BAD walker still animates when a player Position read fails
+AssertionError: 0 != 1 : /tmp/tmprumaawio/npc.spec.luau:237: BAD walker still animates when a player Position read fails
 stacktrace:
 [C] function error
-/tmp/tmp8fte22xa/npc.spec.luau:237 function want
-/tmp/tmp8fte22xa/npc.spec.luau:2687
+/tmp/tmprumaawio/npc.spec.luau:237 function want
+/tmp/tmprumaawio/npc.spec.luau:2687
 
 
 ======================================================================
@@ -2066,11 +2082,11 @@ FAIL: test_heartbeat_moveto_pcall (test_npc_pass22_round12.NpcPass22Round12.test
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass22_round12.py", line 36, in test_heartbeat_moveto_pcall
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpfyuq3uxa/npc.spec.luau:237: BAD walker still animates when MoveTo fails
+AssertionError: 0 != 1 : /tmp/tmp4gmdwx06/npc.spec.luau:237: BAD walker still animates when MoveTo fails
 stacktrace:
 [C] function error
-/tmp/tmpfyuq3uxa/npc.spec.luau:237 function want
-/tmp/tmpfyuq3uxa/npc.spec.luau:2677
+/tmp/tmp4gmdwx06/npc.spec.luau:237 function want
+/tmp/tmp4gmdwx06/npc.spec.luau:2677
 
 
 ======================================================================
@@ -2080,11 +2096,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass23_round10.py", line 41, in test_second_press_close_pcall
     self.assertEqual(0, code, out)
 AssertionError: 0 != 1 : [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most
-/tmp/tmpdg5lkdpl/npc.spec.luau:95: BAD close count still increments, got nil
+/tmp/tmp98p5v6zo/npc.spec.luau:95: BAD close count still increments, got nil
 stacktrace:
 [C] function error
-/tmp/tmpdg5lkdpl/npc.spec.luau:95 function want
-/tmp/tmpdg5lkdpl/npc.spec.luau:2259
+/tmp/tmp98p5v6zo/npc.spec.luau:95 function want
+/tmp/tmp98p5v6zo/npc.spec.luau:2259
 
 
 ======================================================================
@@ -2093,11 +2109,11 @@ FAIL: test_idle_root_parent_pcall (test_npc_pass23_round15.NpcPass23Round15.test
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass23_round15.py", line 43, in test_idle_root_parent_pcall
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmp4q677sxw/npc.spec.luau:237: BAD idle clock advanced after failed root Parent read
+AssertionError: 0 != 1 : /tmp/tmpe_x3byfd/npc.spec.luau:237: BAD idle clock advanced after failed root Parent read
 stacktrace:
 [C] function error
-/tmp/tmp4q677sxw/npc.spec.luau:237 function want
-/tmp/tmp4q677sxw/npc.spec.luau:2689
+/tmp/tmpe_x3byfd/npc.spec.luau:237 function want
+/tmp/tmpe_x3byfd/npc.spec.luau:2689
 
 
 ======================================================================
@@ -2106,11 +2122,11 @@ FAIL: test_stuck_teleport_cframe_pcall (test_npc_pass23_round16.NpcPass23Round16
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass23_round16.py", line 43, in test_stuck_teleport_cframe_pcall
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmptbnlert_/npc.spec.luau:237: BAD stuck nudge count resets after failed teleport, got 8
+AssertionError: 0 != 1 : /tmp/tmp5pqsbzsl/npc.spec.luau:237: BAD stuck nudge count resets after failed teleport, got 8
 stacktrace:
 [C] function error
-/tmp/tmptbnlert_/npc.spec.luau:237 function want
-/tmp/tmptbnlert_/npc.spec.luau:2690
+/tmp/tmp5pqsbzsl/npc.spec.luau:237 function want
+/tmp/tmp5pqsbzsl/npc.spec.luau:2690
 
 
 ======================================================================
@@ -2119,11 +2135,11 @@ FAIL: test_heartbeat_character_pcall (test_npc_pass23_round17.NpcPass23Round17.t
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass23_round17.py", line 38, in test_heartbeat_character_pcall
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmp3g542oif/npc.spec.luau:237: BAD walker still animates after failed player Character read
+AssertionError: 0 != 1 : /tmp/tmp_e3_yqvv/npc.spec.luau:237: BAD walker still animates after failed player Character read
 stacktrace:
 [C] function error
-/tmp/tmp3g542oif/npc.spec.luau:237 function want
-/tmp/tmp3g542oif/npc.spec.luau:2684
+/tmp/tmp_e3_yqvv/npc.spec.luau:237 function want
+/tmp/tmp_e3_yqvv/npc.spec.luau:2684
 
 
 ======================================================================
@@ -2132,11 +2148,11 @@ FAIL: test_idle_head_yaw_axis_and_offset (test_npc_pass2_round03.NpcPass2Round03
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass2_round03.py", line 43, in test_idle_head_yaw_axis_and_offset
     self.assertEqual(0, code_run, out)
-AssertionError: 0 != 1 : /tmp/tmp9hkexmx9/npc.spec.luau:237: BAD head must yaw around Y, got RY nil
+AssertionError: 0 != 1 : /tmp/tmp_7ry0e8t/npc.spec.luau:237: BAD head must yaw around Y, got RY nil
 stacktrace:
 [C] function error
-/tmp/tmp9hkexmx9/npc.spec.luau:237 function want
-/tmp/tmp9hkexmx9/npc.spec.luau:2683
+/tmp/tmp_7ry0e8t/npc.spec.luau:237 function want
+/tmp/tmp_7ry0e8t/npc.spec.luau:2683
 
 
 ======================================================================
@@ -2145,11 +2161,11 @@ FAIL: test_walk_gait_pitch_axis (test_npc_pass2_round04.NpcPass2Round04.test_wal
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass2_round04.py", line 44, in test_walk_gait_pitch_axis
     self.assertEqual(0, code_run, out)
-AssertionError: 0 != 1 : /tmp/tmpg1t79z31/npc.spec.luau:237: BAD legs must swing around X, got RX nil
+AssertionError: 0 != 1 : /tmp/tmp4ikk7j4p/npc.spec.luau:237: BAD legs must swing around X, got RX nil
 stacktrace:
 [C] function error
-/tmp/tmpg1t79z31/npc.spec.luau:237 function want
-/tmp/tmpg1t79z31/npc.spec.luau:2681
+/tmp/tmp4ikk7j4p/npc.spec.luau:237 function want
+/tmp/tmp4ikk7j4p/npc.spec.luau:2681
 
 
 ======================================================================
@@ -2158,11 +2174,11 @@ FAIL: test_walker_pauses_for_nearby_player (test_npc_pass2_round05.NpcPass2Round
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass2_round05.py", line 47, in test_walker_pauses_for_nearby_player
     self.assertEqual(0, code_run, out)
-AssertionError: 0 != 1 : /tmp/tmpvxvvgv8m/npc.spec.luau:237: BAD walker must stop for a nearby player
+AssertionError: 0 != 1 : /tmp/tmp7kr4uaho/npc.spec.luau:237: BAD walker must stop for a nearby player
 stacktrace:
 [C] function error
-/tmp/tmpvxvvgv8m/npc.spec.luau:237 function want
-/tmp/tmpvxvvgv8m/npc.spec.luau:2685
+/tmp/tmp7kr4uaho/npc.spec.luau:237 function want
+/tmp/tmp7kr4uaho/npc.spec.luau:2685
 
 
 ======================================================================
@@ -2171,11 +2187,11 @@ FAIL: test_resume_after_pause (test_npc_pass3_round05.NpcPass3Round05.test_resum
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass3_round05.py", line 48, in test_resume_after_pause
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpxvhc17a5/npc.spec.luau:237: BAD player nearby sets pause
+AssertionError: 0 != 1 : /tmp/tmpu_2uz8mp/npc.spec.luau:237: BAD player nearby sets pause
 stacktrace:
 [C] function error
-/tmp/tmpxvhc17a5/npc.spec.luau:237 function want
-/tmp/tmpxvhc17a5/npc.spec.luau:2681
+/tmp/tmpu_2uz8mp/npc.spec.luau:237 function want
+/tmp/tmpu_2uz8mp/npc.spec.luau:2681
 
 
 ======================================================================
@@ -2184,11 +2200,11 @@ FAIL: test_vertical_pause_gate (test_npc_pass3_round06.NpcPass3Round06.test_vert
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass3_round06.py", line 50, in test_vertical_pause_gate
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpmjw1mn3l/npc.spec.luau:237: BAD a player beside the walker still pauses it
+AssertionError: 0 != 1 : /tmp/tmpg3ku8ci2/npc.spec.luau:237: BAD a player beside the walker still pauses it
 stacktrace:
 [C] function error
-/tmp/tmpmjw1mn3l/npc.spec.luau:237 function want
-/tmp/tmpmjw1mn3l/npc.spec.luau:2689
+/tmp/tmpg3ku8ci2/npc.spec.luau:237 function want
+/tmp/tmpg3ku8ci2/npc.spec.luau:2689
 
 
 ======================================================================
@@ -2197,11 +2213,11 @@ FAIL: test_stride_scales_with_speed (test_npc_pass3_round07.NpcPass3Round07.test
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass3_round07.py", line 44, in test_stride_scales_with_speed
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmp4kkgzp54/npc.spec.luau:237: BAD slow stride amplitude, got 0
+AssertionError: 0 != 1 : /tmp/tmpzjpe0bvl/npc.spec.luau:237: BAD slow stride amplitude, got 0
 stacktrace:
 [C] function error
-/tmp/tmp4kkgzp54/npc.spec.luau:237 function want
-/tmp/tmp4kkgzp54/npc.spec.luau:2684
+/tmp/tmpzjpe0bvl/npc.spec.luau:237 function want
+/tmp/tmpzjpe0bvl/npc.spec.luau:2684
 
 
 ======================================================================
@@ -2210,11 +2226,11 @@ FAIL: test_waypoint_radius (test_npc_pass3_round08.NpcPass3Round08.test_waypoint
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass3_round08.py", line 39, in test_waypoint_radius
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpu341k81r/npc.spec.luau:237: BAD 2 studs from waypoint must advance, got index 2
+AssertionError: 0 != 1 : /tmp/tmpdyngzxpe/npc.spec.luau:237: BAD 2 studs from waypoint must advance, got index 2
 stacktrace:
 [C] function error
-/tmp/tmpu341k81r/npc.spec.luau:237 function want
-/tmp/tmpu341k81r/npc.spec.luau:2679
+/tmp/tmpdyngzxpe/npc.spec.luau:237 function want
+/tmp/tmpdyngzxpe/npc.spec.luau:2679
 
 
 ======================================================================
@@ -2223,11 +2239,11 @@ FAIL: test_idle_blink (test_npc_pass4_round02.NpcPass4Round02.test_idle_blink)
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass4_round02.py", line 46, in test_idle_blink
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmp427wldae/npc.spec.luau:237: BAD eyes close during blink, got 0.1
+AssertionError: 0 != 1 : /tmp/tmpael25g1u/npc.spec.luau:237: BAD eyes close during blink, got 0.1
 stacktrace:
 [C] function error
-/tmp/tmp427wldae/npc.spec.luau:237 function want
-/tmp/tmp427wldae/npc.spec.luau:2681
+/tmp/tmpael25g1u/npc.spec.luau:237 function want
+/tmp/tmpael25g1u/npc.spec.luau:2681
 
 
 ======================================================================
@@ -2236,11 +2252,11 @@ FAIL: test_idle_weight_shift (test_npc_pass4_round03.NpcPass4Round03.test_idle_w
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass4_round03.py", line 43, in test_idle_weight_shift
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmp6zpwce11/npc.spec.luau:237: BAD left hip shifts at idle, got nil
+AssertionError: 0 != 1 : /tmp/tmp0l4narto/npc.spec.luau:237: BAD left hip shifts at idle, got nil
 stacktrace:
 [C] function error
-/tmp/tmp6zpwce11/npc.spec.luau:237 function want
-/tmp/tmp6zpwce11/npc.spec.luau:2678
+/tmp/tmp0l4narto/npc.spec.luau:237 function want
+/tmp/tmp0l4narto/npc.spec.luau:2678
 
 
 ======================================================================
@@ -2249,11 +2265,11 @@ FAIL: test_ambient_idle_look (test_npc_pass4_round04.NpcPass4Round04.test_ambien
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass4_round04.py", line 39, in test_ambient_idle_look
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmp5p184_zk/npc.spec.luau:237: BAD idle looks around with no player, got nil
+AssertionError: 0 != 1 : /tmp/tmpqnuwgt84/npc.spec.luau:237: BAD idle looks around with no player, got nil
 stacktrace:
 [C] function error
-/tmp/tmp5p184_zk/npc.spec.luau:237 function want
-/tmp/tmp5p184_zk/npc.spec.luau:2678
+/tmp/tmpqnuwgt84/npc.spec.luau:237 function want
+/tmp/tmpqnuwgt84/npc.spec.luau:2678
 
 
 ======================================================================
@@ -2262,11 +2278,11 @@ FAIL: test_walk_head_bob (test_npc_pass4_round05.NpcPass4Round05.test_walk_head_
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass4_round05.py", line 42, in test_walk_head_bob
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpsadb1drv/npc.spec.luau:237: BAD walk head bobs, got RX nil
+AssertionError: 0 != 1 : /tmp/tmp8dcdbg58/npc.spec.luau:237: BAD walk head bobs, got RX nil
 stacktrace:
 [C] function error
-/tmp/tmpsadb1drv/npc.spec.luau:237 function want
-/tmp/tmpsadb1drv/npc.spec.luau:2679
+/tmp/tmp8dcdbg58/npc.spec.luau:237 function want
+/tmp/tmp8dcdbg58/npc.spec.luau:2679
 
 
 ======================================================================
@@ -2275,11 +2291,11 @@ FAIL: test_waypoint_rest (test_npc_pass4_round07.NpcPass4Round07.test_waypoint_r
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass4_round07.py", line 43, in test_waypoint_rest
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpb958qts9/npc.spec.luau:237: BAD reaching a waypoint sets a rest
+AssertionError: 0 != 1 : /tmp/tmpfd88dijg/npc.spec.luau:237: BAD reaching a waypoint sets a rest
 stacktrace:
 [C] function error
-/tmp/tmpb958qts9/npc.spec.luau:237 function want
-/tmp/tmpb958qts9/npc.spec.luau:2676
+/tmp/tmpfd88dijg/npc.spec.luau:237 function want
+/tmp/tmpfd88dijg/npc.spec.luau:2676
 
 
 ======================================================================
@@ -2288,11 +2304,11 @@ FAIL: test_stander_turn_level_gate (test_npc_pass4_round13.NpcPass4Round13.test_
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass4_round13.py", line 50, in test_stander_turn_level_gate
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpxe_858k8/npc.spec.luau:237: BAD stander still turns to a same-level player, got X 0
+AssertionError: 0 != 1 : /tmp/tmpssmh6fib/npc.spec.luau:237: BAD stander still turns to a same-level player, got X 0
 stacktrace:
 [C] function error
-/tmp/tmpxe_858k8/npc.spec.luau:237 function want
-/tmp/tmpxe_858k8/npc.spec.luau:2690
+/tmp/tmpssmh6fib/npc.spec.luau:237 function want
+/tmp/tmpssmh6fib/npc.spec.luau:2690
 
 
 ======================================================================
@@ -2301,11 +2317,11 @@ FAIL: test_walk_blink (test_npc_pass4_round15.NpcPass4Round15.test_walk_blink)
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass4_round15.py", line 47, in test_walk_blink
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpb29egdip/npc.spec.luau:237: BAD walker eyes close during blink, got 0.1
+AssertionError: 0 != 1 : /tmp/tmpxe91xxqa/npc.spec.luau:237: BAD walker eyes close during blink, got 0.1
 stacktrace:
 [C] function error
-/tmp/tmpb29egdip/npc.spec.luau:237 function want
-/tmp/tmpb29egdip/npc.spec.luau:2682
+/tmp/tmpxe91xxqa/npc.spec.luau:237 function want
+/tmp/tmpxe91xxqa/npc.spec.luau:2682
 
 
 ======================================================================
@@ -2315,11 +2331,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass4_round16.py", line 39, in test_close_clears_last_line
     self.assertEqual(0, code, out)
 AssertionError: 0 != 1 : [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most
-/tmp/tmpat2yh6gt/npc.spec.luau:95: BAD second press closes
+/tmp/tmpp7dia0p6/npc.spec.luau:95: BAD second press closes
 stacktrace:
 [C] function error
-/tmp/tmpat2yh6gt/npc.spec.luau:95 function want
-/tmp/tmpat2yh6gt/npc.spec.luau:2251
+/tmp/tmpp7dia0p6/npc.spec.luau:95 function want
+/tmp/tmpp7dia0p6/npc.spec.luau:2251
 
 
 ======================================================================
@@ -2328,11 +2344,11 @@ FAIL: test_double_blink (test_npc_pass5_round06.NpcPass5Round06.test_double_blin
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass5_round06.py", line 47, in test_double_blink
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmprfgqlkk_/npc.spec.luau:237: BAD second blink closes eyes, got 0.1
+AssertionError: 0 != 1 : /tmp/tmpb57tsh99/npc.spec.luau:237: BAD second blink closes eyes, got 0.1
 stacktrace:
 [C] function error
-/tmp/tmprfgqlkk_/npc.spec.luau:237 function want
-/tmp/tmprfgqlkk_/npc.spec.luau:2680
+/tmp/tmpb57tsh99/npc.spec.luau:237 function want
+/tmp/tmpb57tsh99/npc.spec.luau:2680
 
 
 ======================================================================
@@ -2341,11 +2357,11 @@ FAIL: test_idle_attentive_still (test_npc_pass5_round07.NpcPass5Round07.test_idl
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass5_round07.py", line 53, in test_idle_attentive_still
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmp4hfpo2bn/npc.spec.luau:237: BAD idle still sways with nobody near, got nil
+AssertionError: 0 != 1 : /tmp/tmpebws9xqb/npc.spec.luau:237: BAD idle still sways with nobody near, got nil
 stacktrace:
 [C] function error
-/tmp/tmp4hfpo2bn/npc.spec.luau:237 function want
-/tmp/tmp4hfpo2bn/npc.spec.luau:2679
+/tmp/tmpebws9xqb/npc.spec.luau:237 function want
+/tmp/tmpebws9xqb/npc.spec.luau:2679
 
 
 ======================================================================
@@ -2354,11 +2370,11 @@ FAIL: test_walk_bob_speed (test_npc_pass5_round08.NpcPass5Round08.test_walk_bob_
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass5_round08.py", line 46, in test_walk_bob_speed
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpkn7m18an/npc.spec.luau:237: BAD slow bob has motion, got 0
+AssertionError: 0 != 1 : /tmp/tmpa7ujb4qg/npc.spec.luau:237: BAD slow bob has motion, got 0
 stacktrace:
 [C] function error
-/tmp/tmpkn7m18an/npc.spec.luau:237 function want
-/tmp/tmpkn7m18an/npc.spec.luau:2683
+/tmp/tmpa7ujb4qg/npc.spec.luau:237 function want
+/tmp/tmpa7ujb4qg/npc.spec.luau:2683
 
 
 ======================================================================
@@ -2367,11 +2383,11 @@ FAIL: test_area_scan_range (test_npc_pass5_round09.NpcPass5Round09.test_area_sca
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass5_round09.py", line 52, in test_area_scan_range
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpa7uzfegd/npc.spec.luau:237: BAD street scan is wider than forge, street nil forge nil
+AssertionError: 0 != 1 : /tmp/tmpjipko3j1/npc.spec.luau:237: BAD street scan is wider than forge, street nil forge nil
 stacktrace:
 [C] function error
-/tmp/tmpa7uzfegd/npc.spec.luau:237 function want
-/tmp/tmpa7uzfegd/npc.spec.luau:2687
+/tmp/tmpjipko3j1/npc.spec.luau:237 function want
+/tmp/tmpjipko3j1/npc.spec.luau:2687
 
 
 ======================================================================
@@ -2380,11 +2396,11 @@ FAIL: test_walk_shoulder_roll (test_npc_pass5_round10.NpcPass5Round10.test_walk_
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass5_round10.py", line 44, in test_walk_shoulder_roll
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmp55cnb3r9/npc.spec.luau:237: BAD left shoulder rolls, got nil
+AssertionError: 0 != 1 : /tmp/tmp7g786jkf/npc.spec.luau:237: BAD left shoulder rolls, got nil
 stacktrace:
 [C] function error
-/tmp/tmp55cnb3r9/npc.spec.luau:237 function want
-/tmp/tmp55cnb3r9/npc.spec.luau:2679
+/tmp/tmp7g786jkf/npc.spec.luau:237 function want
+/tmp/tmp7g786jkf/npc.spec.luau:2679
 
 
 ======================================================================
@@ -2393,11 +2409,11 @@ FAIL: test_breath_role (test_npc_pass6_round04.NpcPass6Round04.test_breath_role)
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass6_round04.py", line 50, in test_breath_role
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpuky4mwb5/npc.spec.luau:237: BAD walker breathes deeper than sitter, sitter 0 walker 0
+AssertionError: 0 != 1 : /tmp/tmph1ls42we/npc.spec.luau:237: BAD walker breathes deeper than sitter, sitter 0 walker 0
 stacktrace:
 [C] function error
-/tmp/tmpuky4mwb5/npc.spec.luau:237 function want
-/tmp/tmpuky4mwb5/npc.spec.luau:2686
+/tmp/tmph1ls42we/npc.spec.luau:237 function want
+/tmp/tmph1ls42we/npc.spec.luau:2686
 
 
 ======================================================================
@@ -2406,11 +2422,11 @@ FAIL: test_paused_stride_still (test_npc_pass6_round05.NpcPass6Round05.test_paus
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass6_round05.py", line 49, in test_paused_stride_still
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpirxi6355/npc.spec.luau:237: BAD moving walker still bobs
+AssertionError: 0 != 1 : /tmp/tmphl5t6aeu/npc.spec.luau:237: BAD moving walker still bobs
 stacktrace:
 [C] function error
-/tmp/tmpirxi6355/npc.spec.luau:237 function want
-/tmp/tmpirxi6355/npc.spec.luau:2686
+/tmp/tmphl5t6aeu/npc.spec.luau:237 function want
+/tmp/tmphl5t6aeu/npc.spec.luau:2686
 
 
 ======================================================================
@@ -2419,11 +2435,11 @@ FAIL: test_walk_root_roll (test_npc_pass6_round06.NpcPass6Round06.test_walk_root
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass6_round06.py", line 45, in test_walk_root_roll
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpn1snlfx0/npc.spec.luau:237: BAD walk root rolls on C0, got RZ nil
+AssertionError: 0 != 1 : /tmp/tmp6z28du6q/npc.spec.luau:237: BAD walk root rolls on C0, got RZ nil
 stacktrace:
 [C] function error
-/tmp/tmpn1snlfx0/npc.spec.luau:237 function want
-/tmp/tmpn1snlfx0/npc.spec.luau:2678
+/tmp/tmp6z28du6q/npc.spec.luau:237 function want
+/tmp/tmp6z28du6q/npc.spec.luau:2678
 
 
 ======================================================================
@@ -2432,11 +2448,11 @@ FAIL: test_shoulder_speed (test_npc_pass6_round07.NpcPass6Round07.test_shoulder_
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass6_round07.py", line 46, in test_shoulder_speed
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpkd60vz28/npc.spec.luau:237: BAD slow shoulder roll has motion, got 0
+AssertionError: 0 != 1 : /tmp/tmpcz5te1sh/npc.spec.luau:237: BAD slow shoulder roll has motion, got 0
 stacktrace:
 [C] function error
-/tmp/tmpkd60vz28/npc.spec.luau:237 function want
-/tmp/tmpkd60vz28/npc.spec.luau:2683
+/tmp/tmpcz5te1sh/npc.spec.luau:237 function want
+/tmp/tmpcz5te1sh/npc.spec.luau:2683
 
 
 ======================================================================
@@ -2445,11 +2461,11 @@ FAIL: test_sway_area (test_npc_pass6_round08.NpcPass6Round08.test_sway_area)
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass6_round08.py", line 50, in test_sway_area
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpo_xfwg1j/npc.spec.luau:237: BAD plaza sways more than forge, plaza 0 forge 0
+AssertionError: 0 != 1 : /tmp/tmpykj60p0m/npc.spec.luau:237: BAD plaza sways more than forge, plaza 0 forge 0
 stacktrace:
 [C] function error
-/tmp/tmpo_xfwg1j/npc.spec.luau:237 function want
-/tmp/tmpo_xfwg1j/npc.spec.luau:2686
+/tmp/tmpykj60p0m/npc.spec.luau:237 function want
+/tmp/tmpykj60p0m/npc.spec.luau:2686
 
 
 ======================================================================
@@ -2458,11 +2474,11 @@ FAIL: test_stuck_dt (test_npc_pass6_round10.NpcPass6Round10.test_stuck_dt)
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass6_round10.py", line 37, in test_stuck_dt
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpx22al17_/npc.spec.luau:237: BAD stuck window uses dt and nudges once, got nil
+AssertionError: 0 != 1 : /tmp/tmpf_vyt60a/npc.spec.luau:237: BAD stuck window uses dt and nudges once, got nil
 stacktrace:
 [C] function error
-/tmp/tmpx22al17_/npc.spec.luau:237 function want
-/tmp/tmpx22al17_/npc.spec.luau:2677
+/tmp/tmpf_vyt60a/npc.spec.luau:237 function want
+/tmp/tmpf_vyt60a/npc.spec.luau:2677
 
 
 ======================================================================
@@ -2471,11 +2487,11 @@ FAIL: test_attentive_breath (test_npc_pass7_round04.NpcPass7Round04.test_attenti
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass7_round04.py", line 54, in test_attentive_breath
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmppp1qald_/npc.spec.luau:237: BAD idle breathing moves far from a player, got 0
+AssertionError: 0 != 1 : /tmp/tmpp30yki4e/npc.spec.luau:237: BAD idle breathing moves far from a player, got 0
 stacktrace:
 [C] function error
-/tmp/tmppp1qald_/npc.spec.luau:237 function want
-/tmp/tmppp1qald_/npc.spec.luau:2690
+/tmp/tmpp30yki4e/npc.spec.luau:237 function want
+/tmp/tmpp30yki4e/npc.spec.luau:2690
 
 
 ======================================================================
@@ -2484,11 +2500,11 @@ FAIL: test_paused_looks_at_player (test_npc_pass7_round05.NpcPass7Round05.test_p
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass7_round05.py", line 46, in test_paused_looks_at_player
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpibu4hssb/npc.spec.luau:237: BAD near player pauses the walker
+AssertionError: 0 != 1 : /tmp/tmpm4fif9ap/npc.spec.luau:237: BAD near player pauses the walker
 stacktrace:
 [C] function error
-/tmp/tmpibu4hssb/npc.spec.luau:237 function want
-/tmp/tmpibu4hssb/npc.spec.luau:2683
+/tmp/tmpm4fif9ap/npc.spec.luau:237 function want
+/tmp/tmpm4fif9ap/npc.spec.luau:2683
 
 
 ======================================================================
@@ -2497,11 +2513,11 @@ FAIL: test_walker_separation (test_npc_pass7_round06.NpcPass7Round06.test_walker
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass7_round06.py", line 44, in test_walker_separation
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpjl8s08ri/npc.spec.luau:237: BAD trailing walker pauses when another walker is close, got nil
+AssertionError: 0 != 1 : /tmp/tmpr7gar_ou/npc.spec.luau:237: BAD trailing walker pauses when another walker is close, got nil
 stacktrace:
 [C] function error
-/tmp/tmpjl8s08ri/npc.spec.luau:237 function want
-/tmp/tmpjl8s08ri/npc.spec.luau:2681
+/tmp/tmpr7gar_ou/npc.spec.luau:237 function want
+/tmp/tmpr7gar_ou/npc.spec.luau:2681
 
 
 ======================================================================
@@ -2510,11 +2526,11 @@ FAIL: test_nudge_reset (test_npc_pass7_round07.NpcPass7Round07.test_nudge_reset)
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass7_round07.py", line 38, in test_nudge_reset
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpe5zzabpm/npc.spec.luau:237: BAD one stalled nudge recorded, got nil
+AssertionError: 0 != 1 : /tmp/tmp7y733i0c/npc.spec.luau:237: BAD one stalled nudge recorded, got nil
 stacktrace:
 [C] function error
-/tmp/tmpe5zzabpm/npc.spec.luau:237 function want
-/tmp/tmpe5zzabpm/npc.spec.luau:2675
+/tmp/tmp7y733i0c/npc.spec.luau:237 function want
+/tmp/tmp7y733i0c/npc.spec.luau:2675
 
 
 ======================================================================
@@ -2525,9 +2541,9 @@ Traceback (most recent call last):
     self.assertEqual(0, code, out)
 AssertionError: 0 != 1 : [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most
 [NpcTalk] 1 people have a Talk prompt, 0 prompts made, 3 lines at most
-/tmp/tmpls0nvaia/npc.spec.luau:2249: attempt to get length of a nil value
+/tmp/tmppy5x35rp/npc.spec.luau:2249: attempt to get length of a nil value
 stacktrace:
-/tmp/tmpls0nvaia/npc.spec.luau:2249
+/tmp/tmppy5x35rp/npc.spec.luau:2249
 
 
 ======================================================================
@@ -2537,11 +2553,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass7_round13.py", line 46, in test_talk_hold_attr
     self.assertEqual(0, code, out)
 AssertionError: 0 != 1 : [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most
-/tmp/tmpf31ch2mw/npc.spec.luau:95: BAD talk sets hold into the future, got nil
+/tmp/tmpck1tixe_/npc.spec.luau:95: BAD talk sets hold into the future, got nil
 stacktrace:
 [C] function error
-/tmp/tmpf31ch2mw/npc.spec.luau:95 function want
-/tmp/tmpf31ch2mw/npc.spec.luau:2249
+/tmp/tmpck1tixe_/npc.spec.luau:95 function want
+/tmp/tmpck1tixe_/npc.spec.luau:2249
 
 
 ======================================================================
@@ -2550,11 +2566,11 @@ FAIL: test_people_honours_hold (test_npc_pass7_round14.NpcPass7Round14.test_peop
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass7_round14.py", line 51, in test_people_honours_hold
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmprv1bnxor/npc.spec.luau:237: BAD talk hold pauses the walker, got nil
+AssertionError: 0 != 1 : /tmp/tmp3vbgf0j7/npc.spec.luau:237: BAD talk hold pauses the walker, got nil
 stacktrace:
 [C] function error
-/tmp/tmprv1bnxor/npc.spec.luau:237 function want
-/tmp/tmprv1bnxor/npc.spec.luau:2677
+/tmp/tmp3vbgf0j7/npc.spec.luau:237 function want
+/tmp/tmp3vbgf0j7/npc.spec.luau:2677
 
 
 ======================================================================
@@ -2564,11 +2580,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass7_round17.py", line 36, in test_long_name
     self.assertEqual(0, code, out)
 AssertionError: 0 != 1 : [TalkBox] ready: 3 short lines of 46 letters at most, 16 px text, one shared close
-/tmp/tmp0tgi9rsr/npc.spec.luau:136: BAD long speaker name clipped cleanly, got AVERYLONGNAMEWI...
+/tmp/tmpharrpzkp/npc.spec.luau:136: BAD long speaker name clipped cleanly, got AVERYLONGNAMEWI...
 stacktrace:
 [C] function error
-/tmp/tmp0tgi9rsr/npc.spec.luau:136 function want
-/tmp/tmp0tgi9rsr/npc.spec.luau:2310
+/tmp/tmpharrpzkp/npc.spec.luau:136 function want
+/tmp/tmpharrpzkp/npc.spec.luau:2310
 
 
 ======================================================================
@@ -2577,11 +2593,11 @@ FAIL: test_waypoint_resets_nudges (test_npc_pass8_round04.NpcPass8Round04.test_w
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass8_round04.py", line 40, in test_waypoint_resets_nudges
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmp0s2obxua/npc.spec.luau:237: BAD one stalled nudge recorded, got nil
+AssertionError: 0 != 1 : /tmp/tmpm8qs_4e_/npc.spec.luau:237: BAD one stalled nudge recorded, got nil
 stacktrace:
 [C] function error
-/tmp/tmp0s2obxua/npc.spec.luau:237 function want
-/tmp/tmp0s2obxua/npc.spec.luau:2674
+/tmp/tmpm8qs_4e_/npc.spec.luau:237 function want
+/tmp/tmpm8qs_4e_/npc.spec.luau:2674
 
 
 ======================================================================
@@ -2590,11 +2606,11 @@ FAIL: test_rest_turns_to_player (test_npc_pass8_round05.NpcPass8Round05.test_res
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass8_round05.py", line 50, in test_rest_turns_to_player
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpdu6yrndq/npc.spec.luau:237: BAD reached waypoint sets rest
+AssertionError: 0 != 1 : /tmp/tmpssh3s89f/npc.spec.luau:237: BAD reached waypoint sets rest
 stacktrace:
 [C] function error
-/tmp/tmpdu6yrndq/npc.spec.luau:237 function want
-/tmp/tmpdu6yrndq/npc.spec.luau:2684
+/tmp/tmpssh3s89f/npc.spec.luau:237 function want
+/tmp/tmpssh3s89f/npc.spec.luau:2684
 
 
 ======================================================================
@@ -2603,11 +2619,11 @@ FAIL: test_nonfinite_hold (test_npc_pass8_round06.NpcPass8Round06.test_nonfinite
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass8_round06.py", line 41, in test_nonfinite_hold
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpd0xmadsj/npc.spec.luau:237: BAD finite future hold still pauses
+AssertionError: 0 != 1 : /tmp/tmp4zz8zraf/npc.spec.luau:237: BAD finite future hold still pauses
 stacktrace:
 [C] function error
-/tmp/tmpd0xmadsj/npc.spec.luau:237 function want
-/tmp/tmpd0xmadsj/npc.spec.luau:2680
+/tmp/tmp4zz8zraf/npc.spec.luau:237 function want
+/tmp/tmp4zz8zraf/npc.spec.luau:2680
 
 
 ======================================================================
@@ -2616,11 +2632,11 @@ FAIL: test_equal_name_walkers (test_npc_pass8_round07.NpcPass8Round07.test_equal
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass8_round07.py", line 48, in test_equal_name_walkers
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpbwmte7fs/npc.spec.luau:237: BAD trailing equal-name walker pauses, got nil
+AssertionError: 0 != 1 : /tmp/tmpguouvwyk/npc.spec.luau:237: BAD trailing equal-name walker pauses, got nil
 stacktrace:
 [C] function error
-/tmp/tmpbwmte7fs/npc.spec.luau:237 function want
-/tmp/tmpbwmte7fs/npc.spec.luau:2682
+/tmp/tmpguouvwyk/npc.spec.luau:237 function want
+/tmp/tmpguouvwyk/npc.spec.luau:2682
 
 
 ======================================================================
@@ -2630,11 +2646,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass8_round08.py", line 43, in test_player_leaving_clears
     self.assertEqual(0, code, out)
 AssertionError: 0 != 1 : [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most
-/tmp/tmphxvbmrxs/npc.spec.luau:95: BAD talk sets hold
+/tmp/tmptsscrvmi/npc.spec.luau:95: BAD talk sets hold
 stacktrace:
 [C] function error
-/tmp/tmphxvbmrxs/npc.spec.luau:95 function want
-/tmp/tmphxvbmrxs/npc.spec.luau:2249
+/tmp/tmptsscrvmi/npc.spec.luau:95 function want
+/tmp/tmptsscrvmi/npc.spec.luau:2249
 
 
 ======================================================================
@@ -2644,11 +2660,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass8_round09.py", line 43, in test_switch_speaker_clears_old
     self.assertEqual(0, code, out)
 AssertionError: 0 != 1 : [NpcTalk] 2 people have a Talk prompt, 2 prompts made, 3 lines at most
-/tmp/tmpk_bc2rrq/npc.spec.luau:95: BAD first speaker held
+/tmp/tmp2bkqyc4s/npc.spec.luau:95: BAD first speaker held
 stacktrace:
 [C] function error
-/tmp/tmpk_bc2rrq/npc.spec.luau:95 function want
-/tmp/tmpk_bc2rrq/npc.spec.luau:2249
+/tmp/tmp2bkqyc4s/npc.spec.luau:95 function want
+/tmp/tmp2bkqyc4s/npc.spec.luau:2249
 
 
 ======================================================================
@@ -2657,11 +2673,11 @@ FAIL: test_bad_player_root_skipped (test_npc_pass9_round04.NpcPass9Round04.test_
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass9_round04.py", line 43, in test_bad_player_root_skipped
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpfn9d3h22/npc.spec.luau:237: BAD walker still animates with a malformed player root
+AssertionError: 0 != 1 : /tmp/tmpikz9kj_m/npc.spec.luau:237: BAD walker still animates with a malformed player root
 stacktrace:
 [C] function error
-/tmp/tmpfn9d3h22/npc.spec.luau:237 function want
-/tmp/tmpfn9d3h22/npc.spec.luau:2680
+/tmp/tmpikz9kj_m/npc.spec.luau:237 function want
+/tmp/tmpikz9kj_m/npc.spec.luau:2680
 
 
 ======================================================================
@@ -2670,11 +2686,11 @@ FAIL: test_idle_missing_root (test_npc_pass9_round05.NpcPass9Round05.test_idle_m
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_npc_pass9_round05.py", line 41, in test_idle_missing_root
     self.assertEqual(0, code, out)
-AssertionError: 0 != 1 : /tmp/tmpb8o34vc7/npc.spec.luau:237: BAD idle still animates after root removal
+AssertionError: 0 != 1 : /tmp/tmpgr99e_rd/npc.spec.luau:237: BAD idle still animates after root removal
 stacktrace:
 [C] function error
-/tmp/tmpb8o34vc7/npc.spec.luau:237 function want
-/tmp/tmpb8o34vc7/npc.spec.luau:2677
+/tmp/tmpgr99e_rd/npc.spec.luau:237 function want
+/tmp/tmpgr99e_rd/npc.spec.luau:2677
 
 
 ======================================================================
@@ -2710,13 +2726,13 @@ FAIL: test_the_real_queues_pass (test_parked_items.ParkedItems.test_the_real_que
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_parked_items.py", line 90, in test_the_real_queues_pass
     self.assertEqual([], found, "\n" + "\n".join(found))
-AssertionError: Lists differ: [] != ["QUEUE-REPO.md: Update 2026-12-20 (Buck) [13406 chars]ked"]
+AssertionError: Lists differ: [] != ["QUEUE-REPO.md: Update 2026-12-20 (Buck) [13575 chars]ked"]
 
-Second list contains 37 additional elements.
+Second list contains 38 additional elements.
 First extra element 0:
 "QUEUE-REPO.md: Update 2026-12-20 (Buck) - Map Audit Pass 68 Lane Close-Out On The Repo Side: 20 Fresh Test Only Ordered End-To-End, Suite Twice, Copy Pairs And Arslan Summary Proofs, Focused 20 Ok, Map Suite 2101 Tests Ok (Skipped=825), Count Mirror 11078 (Origin 11058 + 20), 0 Play Frames names a parked item ('- **Owed / flags:** one real TahaLaptop Studio Play proof of pass 68 a') outside PARKED - rule mine-parked"
 
-Diff is 14505 characters long. Set self.maxDiff to None to see it. : 
+Diff is 14689 characters long. Set self.maxDiff to None to see it. : 
 QUEUE-REPO.md: Update 2026-12-20 (Buck) - Map Audit Pass 68 Lane Close-Out On The Repo Side: 20 Fresh Test Only Ordered End-To-End, Suite Twice, Copy Pairs And Arslan Summary Proofs, Focused 20 Ok, Map Suite 2101 Tests Ok (Skipped=825), Count Mirror 11078 (Origin 11058 + 20), 0 Play Frames names a parked item ('- **Owed / flags:** one real TahaLaptop Studio Play proof of pass 68 a') outside PARKED - rule mine-parked
 QUEUE-REPO.md: Update 2026-12-20 (Buck) - Map Audit Pass 67 Closed On The Repo Side: 20 Fresh Test Only Cooldown Card End, A-B-A One Line, Failed Vs Wait Line And Zone Bed Mute Wait Proofs, Focused 20 Ok, Map Suite 2101 Tests Ok (Skipped=825), Count Mirror 10915 (Origin 10895 + 20), 0 Play Frames names a parked item ('- **Owed / flags:** one real TahaLaptop Studio Play proof of pass 67 i') outside PARKED - rule mine-parked
 QUEUE-REPO.md: Update 2026-12-20 (Buck) - Map Audit Pass 66 Closed On The Repo Side: 20 Fresh Test Only Phone Wait Line Fit, Card Page Hide/Restore, Leave-Zone Cancel And Two-Door Replacement Proofs, Focused 20 Ok, Map Suite 2061 Tests Ok (Skipped=825), Count Mirror 10835 (Origin 10815 + 20), 0 Play Frames names a parked item ('- **Owed / flags:** one real TahaLaptop Studio Play proof of pass 66 i') outside PARKED - rule mine-parked
@@ -2754,6 +2770,7 @@ QUEUE-REPO.md: Now names a parked item ('- **State 2026-12-18 17:11 CST (map aud
 QUEUE-REPO.md: Now names a parked item ('- **State 2026-12-18 17:02 CST (map audit pass 38 closed, fix/tests co') outside PARKED - rule mine-parked
 QUEUE-REPO.md: Now names a parked item ('- **State 2026-12-18 16:54 CST (map audit pass 37 closed, fix/tests co') outside PARKED - rule mine-parked
 QUEUE-REPO.md: Pickaxe Feel Pass 113 names a parked item ('Closed (TEST ONLY, audit only) at `63f25d8c8`; doc `docs/PARSE-AUDIT.m') outside PARKED - rule mine-parked
+QUEUE-REPO.md: Pickaxe Feel Pass 115 names a parked item ('Closed (TEST ONLY, docs only): `docs/OWNER-DECISIONS.md` now has decis') outside PARKED - rule mine-parked
 
 ======================================================================
 FAIL: test_no_camera_shake_unless_the_player_asks (test_pickaxe_assets.SwingTest.test_no_camera_shake_unless_the_player_asks)
@@ -3225,6 +3242,14 @@ FAIL: test_round_20_closeout (test_pickaxe_feel_pass114_round20.PickaxeFeelPass1
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_pickaxe_feel_pass114_round20.py", line 38, in test_round_20_closeout
     self.assertIn("CST", top.splitlines()[0])
+AssertionError: 'CST' not found in '### [2026-12-20 04:35] FROM: BUCK'
+
+======================================================================
+FAIL: test_round_20_closeout_links (test_pickaxe_feel_pass115_round20.PickaxeFeelPass115Round20Test.test_round_20_closeout_links)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_pickaxe_feel_pass115_round20.py", line 48, in test_round_20_closeout_links
+    self.assertIn("CST", first.splitlines()[0])
 AssertionError: 'CST' not found in '### [2026-12-20 04:35] FROM: BUCK'
 
 ======================================================================
@@ -4813,9 +4838,9 @@ Traceback (most recent call last):
 AssertionError: Items in the first set but not the second:
 'steel'
 'titanium'
-'starter'
+'obsidian'
 'void'
-'obsidian' : every owned mesh should mean at least one rung
+'starter' : every owned mesh should mean at least one rung
 
 ======================================================================
 FAIL: test_the_r6_shoulder_is_the_only_visible_writer (test_pickaxe_motor_chain.PickaxeMotorChainTest.test_the_r6_shoulder_is_the_only_visible_writer)
@@ -4837,10 +4862,10 @@ Traceback (most recent call last):
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_pickaxe_pass335.py", line 78, in _run_luau
     raise AssertionError(run.stdout + run.stderr)
-AssertionError: /tmp/tmpkrkzw8bd/spec.luau:839: attempt to index nil with 'Parent'
+AssertionError: /tmp/tmp2n8ns22_/spec.luau:839: attempt to index nil with 'Parent'
 stacktrace:
-/tmp/tmpkrkzw8bd/spec.luau:839
-/tmp/tmpkrkzw8bd/spec.luau:1737
+/tmp/tmp2n8ns22_/spec.luau:839
+/tmp/tmp2n8ns22_/spec.luau:1737
 
 
 ======================================================================
@@ -6522,22 +6547,22 @@ AssertionError: '--!s[236 chars]s", "exp", "lumen" }\n\nWalletLogic.NAMES = { [4
 Diff is 4824 characters long. Set self.maxDiff to None to see it.
 
 ----------------------------------------------------------------------
-Ran 11278 tests in 244.936s
+Ran 11318 tests in 230.603s
 
-FAILED (failures=545, errors=70, skipped=1592)
+FAILED (failures=548, errors=70, skipped=1592)
 [luau-parse] src scan: 167 files checked with luau-analyze, 3 syntax error(s)
 [luau-parse] outside src: 2 rejected files of 516 .luau files checked (reported only, not failed)
 [luau-parse] outside src rejected: projects/hidden-gems/Client/FootIK.luau, projects/hidden-gems/Client/Locomotion.luau
-[luau-parse] proof `local t = { in = 0.18 }`: /tmp/tmpnbouah5z/reserved_table_key.luau:1:13 SyntaxError: Expected identifier when parsing expression, got 'in'
-/tmp/tmp22rs65qy/01-overview-1.png
-/tmp/tmp22rs65qy/02-hub-1.png
-bridge-preview: 2 shot(s), report -> /tmp/tmp22rs65qy/preview-report.json
+[luau-parse] proof `local t = { in = 0.18 }`: /tmp/tmpv4jm8oj_/reserved_table_key.luau:1:13 SyntaxError: Expected identifier when parsing expression, got 'in'
+/tmp/tmpp20_xaz1/01-overview-1.png
+/tmp/tmpp20_xaz1/02-hub-1.png
+bridge-preview: 2 shot(s), report -> /tmp/tmpp20_xaz1/preview-report.json
   build: world=1234 static=renamed version=58
-bridge-preview: 0 shot(s), report -> /tmp/tmprvq6kg7j/preview-report.json
+bridge-preview: 0 shot(s), report -> /tmp/tmpoo82zq1r/preview-report.json
   build: partial:world=5
-/tmp/tmpfudill7a/01-overview-1.png
-/tmp/tmpfudill7a/02-hub-1.png
-bridge-preview: 2 shot(s), report -> /tmp/tmpfudill7a/preview-report.json
+/tmp/tmpa4q3akwt/01-overview-1.png
+/tmp/tmpa4q3akwt/02-hub-1.png
+bridge-preview: 2 shot(s), report -> /tmp/tmpa4q3akwt/preview-report.json
   build: world=1234 static=renamed version=58
   save: ok  verify: static=1234 hidden=false
 diff: before place 1 (2), after place 1 (1)
@@ -6549,15 +6574,15 @@ GRIP LIFECYCLE OK
 SWING REST OK
 [deploy] REFUSED: cloud-place guard saw PlaceId=0 GameId=0 Name=place; this is not BETA (PlaceId 102583151469622, GameId 10783977372). No write was made.
 [deploy] REFUSED: cloud-place guard saw PlaceId=123456789 GameId=10783977372 Name=other; this is not BETA (PlaceId 102583151469622, GameId 10783977372). No write was made.
-studio-mcp-capture: pass -> /tmp/tmpukl7juep/captures/playtest-report.json
-studio-mcp-capture: FAIL -> /tmp/tmphfkt2ctr/captures/playtest-report.json
+studio-mcp-capture: pass -> /tmp/tmp7q4drj0c/captures/playtest-report.json
+studio-mcp-capture: FAIL -> /tmp/tmpqgtipb4h/captures/playtest-report.json
 --- Server phase ---
 [ToolRig] NOT TOUCHING: 1 player(s) in the server (Master); the tool rig works on RigDummy only
 --- Client phase ---
 [ToolRig] NOT TOUCHING: 1 player(s) in the server (Master); the tool rig works on RigDummy only
 
 tool rig: no PASS, FAIL or SKIP line, so nothing was tested
-studio-mcp-tour: 5/6 shots -> /tmp/tmpm0kfxi_l/tour/tour-report.json
-studio-mcp-tour: 5/6 shots -> /tmp/tmp3dzdyy16/tour/tour-report.json
-studio-mcp-tour: 0/6 shots -> /tmp/tmprb31db0u/tour/tour-report.json
-studio-mcp-tour: 6/6 shots -> /tmp/tmp2cabazne/tour/tour-report.json
+studio-mcp-tour: 5/6 shots -> /tmp/tmp4n9r_o54/tour/tour-report.json
+studio-mcp-tour: 5/6 shots -> /tmp/tmpur91dykn/tour/tour-report.json
+studio-mcp-tour: 0/6 shots -> /tmp/tmp03snlyqu/tour/tour-report.json
+studio-mcp-tour: 6/6 shots -> /tmp/tmpvsyjxjw2/tour/tour-report.json

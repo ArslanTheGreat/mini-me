@@ -1,8 +1,8 @@
 round 06 extra failure row
 fail-first exit=1
 SUITE HEALTH CHECK FAILED
- - failure table has 616 rows, regenerated 615
- - row count differs: doc=616 real=615
+ - failure table has 619 rows, regenerated 618
+ - row count differs: doc=619 real=618
 
 clean exit=0
 SUITE HEALTH CHECK OK
