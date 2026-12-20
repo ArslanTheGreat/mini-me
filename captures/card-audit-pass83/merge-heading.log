@@ -2,3 +2,4 @@ Pass 83 fresh origin log
 Pre-start origin fetch: FETCH_HEAD 9a85d2e63 (Card Audit Pass 82) = base; no origin landing at start.
 Pre-push fetch: FETCH_HEAD 9434671d7 (10 commits: Temp workflow/BOARD-BOOFY Pyro 71 OWNER-DECISIONS analysis, MINE-DRAG dropped, MINE-HIT dropped, hold items; adds .github/workflows/tmp-boofy-analysis.yml and BOARD-BOOFY.md entries).
 Merge: kept both sides: origin BOARD-BOOFY entries and .github/workflows/tmp-boofy-analysis.yml kept; Buffy Pass 83 Central-time FROM: BUCK heading placed newest at top. No source, card, ROSTER, palette, art or count change from origin. Count mirror stays 11443.
+Second fresh origin fetch before push: FETCH_HEAD 64301fe8d (Temp workflow: fix Pyro 71 analysis entry text for BOARD-BOOFY.md; only .github/workflows/tmp-boofy-analysis.yml changed). Merged keeping both sides; no card, source, count, doc or board change; count mirror stays 11443.

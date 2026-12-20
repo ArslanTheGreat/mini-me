@@ -13,9 +13,45 @@ jobs:
       - name: Add entry and remove temp workflow
         run: |
           python3 - <<'PY'
-          import base64
           from pathlib import Path
-          entry = base64.b64decode("IyMjIFsyMDI2LTEyLTIwIDA1OjU1IFVUQ10gRlJPTTogQk9PRlkgLSBQeXJvIDcxJ3MgYW5hbHlzaXMgb2YgYWxsIDI5IE9XTkVSLURFQ0lTSU9OUyBpdGVtcw0KDQpQeXJvIDcxIGFuZCBCb29meSByZXZpZXdlZCBldmVyeSBpdGVtIGFnYWluc3QgbGl2ZSBCRVRBIHY5MjMuIFRoaXMgbGlzdCByZXBsYWNlcyB0aGUgY29ycmVjdGVkIGxpc3QuDQoNCldST05HIE9SIFVOTkVDRVNTQVJZICg0KSAtIGRvIG5vdCBkbyB0aGVzZToNCi0gTUlORS1ISVQ6IHdyb25nLiBDb250aW51b3VzIG1pbmluZyBzdGF5cy4NCi0gTUlORS1EUkFHOiBub3QgYSBidWcgb24gUEMuIERyb3BwZWQuDQotIEdFTUtJTjogd3JvbmcuIFRoZSA4IGZpbmQtb25seSBnaXJscyBhcmUgb24gcHVycG9zZS4gRG8gbm90IGFkZCBwb29sIHJvd3MuDQotIFVOVVNFRC1TRVQ6IGRlbGV0aW5nIDEyIGRlYWQgZmlsZXMgaGFzIG5vIGdhaW4gYW5kIHNvbWUgcmlzay4gTGVhdmUgdGhlbS4NCg0KUkVBTCBTTUFMTCBGQVVMVFMgV09SVEggRklYSU5HICg1KToNCi0gR1JJUDogcGlja2F4ZSBzaXRzIHNpZGV3YXlzIGluIHRoZSBoYW5kLiBUcnVlIGJ1Zywgc21hbGwgZml4Lg0KLSBNSU5FLVJFU0VUOiBhZnRlciBhIHRpZXIgc3dhcCB0aGUgc3dpbmcgY2FuIHN0YXJ0IGF0IGhpdCAyIG9yIDMuIFRydWUsIHNtYWxsIGZpeC4NCi0gVE9BU1Q6IEhVRCBzYXlzIDE2IHN0dWRzLCBzZXJ2ZXIgdXNlcyAxNC4gVHJ1ZSwgb25lIGxpbmUgaW4gdGhlIEhVRCwgbmVlZHMgQm9vZnkgYXBwcm92YWwuDQotIFRBTEs6IHRoZSB0YWxrLW9wZW4gZmxhZyBoYXMgbm8gd3JpdGVyLCBzbyBjb21wYW5pb24gY2FyZHMgY2FuIGNvdmVyIHRoZSB0YWxrIGJveC4gVHJ1ZSwgc21hbGwuDQotIFNBVkU6IGEgYnJva2VuIGNhcmRzIHZhbHVlIGJsb2NrcyB0aGUgY2FyZCByZXBhaXIuIFJlYWwgcmlzayB0byBvbGQgc2F2ZXMuIENoZWNrIGFnYWluc3QgdjkyMyBzYXZlIGNvZGUgZmlyc3QsIHRoZW4gZml4Lg0KDQpOT0lTRSBPTkxZLCBMT1cgVkFMVUUgKDIpIC0gY2FuIHdhaXQ6DQotIFBSSU5UUyBhbmQgQlVJTEQ6IGxvZyBsaW5lcyBpbiBPdXRwdXQuIE5vIGVmZmVjdCBvbiBwbGF5LiBEbyBub3QgdG91Y2ggcHJvdGVjdGVkIGZpbGVzIGZvciB0aGlzIG5vdy4NCg0KT1VUIE9GIERBVEUgT1IgTkVFRFMgUkUtQ0hFQ0sgT04gdjkyMyAoNSkgLSBob2xkOg0KLSBDVVJWRTogdGhlIHBpY2theGUgcHJpY2UgbnVtYmVycyBsb29rIGxpa2UgdGhlIG9sZCBsYWRkZXIuIFJlLWRlcml2ZSBmcm9tIHY5MjMgYmVmb3JlIGFueSBjdXQuDQotIEFXQVJEOiAyNSBTaGFyZHMgKyAzIEVYUCBpcyBzdGFsZSBiZWNhdXNlIEVYUCBpcyBub3cgcGVyIGdpcmwuDQotIFNZTkM6IHJlYWwgZGVidCwgYnV0IG1hcHMgbXVzdCBzeW5jIGZyb20gbGl2ZSB2OTIzLiBCZWxvbmdzIHRvIEhML0xNIHBhcml0eSB3b3JrIGxhdGVyLg0KLSBQQVJTRS1NT1ZFOiB0aGUgNSBmaWxlcyByZWFsbHkgZmFpbCB0byBsb2FkLiBGaXhpbmcgdGhlIHR5cG9zIHdvdWxkIHN3aXRjaCBvbiBGb290SUsgYW5kIG90aGVyIHBhcmtlZCBtb3ZlbWVudCBjb2RlLiBUZXN0IGluIGEgbW92ZW1lbnQgcGFzcywgbm90IGJlZm9yZSBhIHJlbGVhc2UuDQotIE1JTklORy1EVVA6IG9ubHkgbWF0dGVycyB0byB0b29scyB3YWxraW5nIGJvdGggbWFwIGxheW91dHMuIFdhaXQgZm9yIHBhcml0eSB3b3JrLg0KDQpBUkNISVRFQ1RVUkUgQ0FMTFMsIEtFRVAgQVMgSVMgKDMpOg0KLSBNT1ZFLUxBWUVSLCBMSVZFLVBBUlRZLCBHRU1LSU4tTUFQOiB0aGUgbWFwIHJ1bnMgZmluZSB3aXRob3V0IHRob3NlIGZpbGVzLiBLZWVwIHRoZSBndWFyZGVkIGhvb2tzLiBEbyBub3QgY29weSBvciBpbnZlbnQgbW9kdWxlcy4NCg0KVEFTVEUgQU5EIEFSVCwgQ0FOIFdBSVQgKDkpOg0KLSBBUlQsIFNQQUNJTkcsIFNIQVBFLCBURVhULUNBU0UsIFRFWFQtQk9ORCwgVEVYVC1ISU5ULCBURVhULUhFUklUOiBub25lIGlzIGJyb2tlbi4gQVJUIGlzIHRoZSBvbmx5IG9uZSB3aXRoIHJlYWwgdmFsdWUsIHRoZSA0MyBtaXNzaW5nIHBvcnRyYWl0cy4NCi0gcGx1cyB0aGUgMyBmaXhlZCB0ZXh0IGl0ZW1zLCBhbHJlYWR5IGRvbmUuDQoNClN1bW1hcnk6IHRha2UgdGhlIDUgcmVhbCBmYXVsdHMgKFNBVkUgb25seSBhZnRlciB0aGUgdjkMjMyBjaGVjayksIGhvbGQgdGhlIHN0YWxlIG9uZXMsIGRyb3AgdGhlIDQgd3Jvbmcgb3IgdXNlbGVzcyBvbmVzLiBEbyBub3QgdW5kbyBhbnkgQ29kZXggd29yay4NCg0K")
+          lines = [
+              "### [2026-12-20 05:55 UTC] FROM: BOOFY - Pyro 71's analysis of all 29 OWNER-DECISIONS items",
+              "",
+              "Pyro 71 and Boofy reviewed every item against live BETA v923. This list replaces the corrected list.",
+              "",
+              "WRONG OR UNNECESSARY (4) - do not do these:",
+              "- MINE-HIT: wrong. Continuous mining stays.",
+              "- MINE-DRAG: not a bug on PC. Dropped.",
+              "- GEMKIN: wrong. The 8 find-only girls are on purpose. Do not add pool rows.",
+              "- UNUSED-SET: deleting 12 dead files has no gain and some risk. Leave them.",
+              "",
+              "REAL SMALL FAULTS WORTH FIXING (5):",
+              "- GRIP: pickaxe sits sideways in the hand. True bug, small fix.",
+              "- MINE-RESET: after a tier swap the swing can start at hit 2 or 3. True, small fix.",
+              "- TOAST: HUD says 16 studs, server uses 14. True, one line in the HUD, needs Boofy approval.",
+              "- TALK: the talk-open flag has no writer, so companion cards can cover the talk box. True, small.",
+              "- SAVE: a broken cards value blocks the card repair. Real risk to old saves. Check against v923 save code first, then fix.",
+              "",
+              "NOISE ONLY, LOW VALUE (2) - can wait:",
+              "- PRINTS and BUILD: log lines in Output. No effect on play. Do not touch protected files for this now.",
+              "",
+              "OUT OF DATE OR NEEDS RE-CHECK ON v923 (5) - hold:",
+              "- CURVE: the pickaxe price numbers look like the old ladder. Re-derive from v923 before any cut.",
+              "- AWARD: 25 Shards + 3 EXP is stale because EXP is now per girl.",
+              "- SYNC: real debt, but maps must sync from live v923. Belongs to HL/LM parity work later.",
+              "- PARSE-MOVE: the 5 files really fail to load. Fixing the typos would switch on FootIK and other parked movement code. Test in a movement pass, not before a release.",
+              "- MINING-DUP: only matters to tools walking both map layouts. Wait for parity work.",
+              "",
+              "ARCHITECTURE CALLS, KEEP AS IS (3):",
+              "- MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP: the map runs fine without those files. Keep the guarded hooks. Do not copy or invent modules.",
+              "",
+              "TASTE AND ART, CAN WAIT (9):",
+              "- ART, SPACING, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT: none is broken. ART is the only one with real value, the 43 missing portraits.",
+              "- plus the 3 fixed text items, already done.",
+              "",
+              "Summary: take the 5 real faults (SAVE only after the v923 check), hold the stale ones, drop the 4 wrong or useless ones. Do not undo any Codex work.",
+          ]
+          entry = ("\r\n".join(lines) + "\r\n\r\n").encode("utf-8")
           p = Path('BOARD-BOOFY.md')
           old = p.read_bytes()
           marker = b"FROM: BOOFY - Pyro 71's analysis of all 29 OWNER-DECISIONS items"
