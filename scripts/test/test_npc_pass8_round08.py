@@ -26,7 +26,7 @@ class NpcPass8Round08(unittest.TestCase):
 local marlow = makeModel("Person_shopkeeper", "Marlow", "Marlow")
 marlow.Parent = {}
 WORKSPACE_MODELS = { marlow }
-local player = { Name = "Tester" }
+local player = { Name = "Tester", UserId = 101 }
 NpcTalk.start()
 marlow:FindFirstChild("HG_TalkPrompt").Triggered:Fire(player)
 local said = marlow:FindFirstChild("HG_LastLine")

@@ -45,9 +45,10 @@ class PickaxeFeelPass111Round02Test(unittest.TestCase):
         linked(self)
         doc = txt(DOC)
         s = doc[doc.index("## One screen summary"):doc.index("## 1. CURVE")]
-        self.assertIn("Plain fault fixes: **15**", s)
+        self.assertIn("Plain fault fixes: **16**", s)
+        self.assertIn("Needs your call: **4** (MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, MINING-DUP)", s)
         self.assertIn("Taste choices: **8**", s)
-        self.assertIn("**Block work now (12):** CURVE, GRIP, PRINTS, BUILD, MINE-HIT, MINE-DRAG, MINE-RESET, SYNC, TOAST, SAVE, TALK, GEMKIN", s)
-        self.assertIn("**Can wait (8):** ART, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT", s)
+        self.assertIn("**Block work now (14):** CURVE, GRIP, PRINTS, BUILD, MINE-HIT, MINE-DRAG, MINE-RESET, SYNC, TOAST, SAVE, TALK, GEMKIN, PARSE-MOVE, MINING-DUP", s)
+        self.assertIn("**Can wait (11):** ART, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP", s)
 if __name__ == "__main__":
     unittest.main()

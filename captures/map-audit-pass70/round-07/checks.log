@@ -1,0 +1,9 @@
+round 07 wrong lane in row
+fail-first exit=1
+SUITE HEALTH CHECK FAILED
+ - row 8 mismatch: doc=('test_one_binding_covers_mouse_touch_f_and_gamepad (test_no_action_buttons.NoActionButtons.test_one_binding_covers_mouse_touch_f_and_gamepad)', 'Expected text is missing from current source: Touch', 'map') want=('test_one_binding_covers_mouse_touch_f_and_gamepad (test_no_action_buttons.NoActionButtons.test_one_binding_covers_mouse_touch_f_and_gamepad)', 'Expected text is missing from current source: Touch', 'pickaxe')
+
+clean exit=0
+SUITE HEALTH CHECK OK
+
+TEST ONLY

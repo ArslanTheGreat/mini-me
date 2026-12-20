@@ -1,0 +1,9 @@
+round 17 wrong capture path
+fail-first exit=1
+SUITE HEALTH CHECK FAILED
+ - page missing required text: captures/map-audit-pass70/full-suite.log
+
+clean exit=0
+SUITE HEALTH CHECK OK
+
+TEST ONLY

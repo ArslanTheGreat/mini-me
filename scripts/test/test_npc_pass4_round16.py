@@ -24,12 +24,13 @@ class NpcPass4Round16(unittest.TestCase):
 local marlow = makeModel("Person_shopkeeper", "Marlow", "Marlow")
 marlow:SetAttribute("PersonLine", "Hello there.")
 WORKSPACE_MODELS = { marlow }
-local player = { Name = "Tester" }
+local player = { Name = "Tester", UserId = 101 }
 NpcTalk.start()
 local prompt = marlow:FindFirstChild("HG_TalkPrompt")
 prompt.Triggered:Fire(player)
 local said = marlow:FindFirstChild("HG_LastLine")
 want(said ~= nil and said.Value ~= "", "first talk stores the last line")
+NOW = 11
 prompt.Triggered:Fire(player)
 want(#SENT == 2 and #SENT[2].lines == 0, "second press closes")
 want(said.Value == "", "close clears the last line, got " .. tostring(said.Value))

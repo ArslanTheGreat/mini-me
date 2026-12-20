@@ -1,0 +1,9 @@
+round 18 wrong card lane count
+fail-first exit=1
+SUITE HEALTH CHECK FAILED
+ - lane count for card: doc=6 real=7
+
+clean exit=0
+SUITE HEALTH CHECK OK
+
+TEST ONLY

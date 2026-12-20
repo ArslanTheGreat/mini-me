@@ -1,22 +1,26 @@
-# Owner decisions - Pass 111 + Card Audit Pass 80 (TEST ONLY)
+# Owner decisions - Pass 111 + Card Audit Pass 80 + Pickaxe Feel Pass 115 (TEST ONLY)
 
 **Studio Play pack:** `docs/STUDIO-PLAY-PACK.md` - two short Studio Play sittings, 25 steps in all: laptop sitting 1 in world order (steps 1-18) and phone sitting 2 (steps 19-25), each step with a number, tick box, one action and one expected result; report a fault by step number. A Play run is the only thing that can close the owed Play items. Pickaxe Feel Pass 112 (TEST ONLY, docs only).
 
 One decision pack for Arslan. Every open item from the pass docs across the lanes is here. Answer with the short label and the letter or word you pick. Example: `CURVE B, GRIP yes, PRINTS quiet, ART yes`.
 
-**Contents:** [CURVE](#CURVE), [GRIP](#GRIP), [PRINTS](#PRINTS), [BUILD](#BUILD), [MINE-HIT](#MINE-HIT), [MINE-DRAG](#MINE-DRAG), [MINE-RESET](#MINE-RESET), [SYNC](#SYNC), [ART](#ART), [SPACING](#SPACING), [TOAST](#TOAST), [GEMKIN](#GEMKIN), [SAVE](#SAVE), [TALK](#TALK), [AWARD](#AWARD), [SHAPE](#SHAPE), [TEXT-CASE](#TEXT-CASE), [TEXT-ROLE](#TEXT-ROLE), [TEXT-BOND](#TEXT-BOND), [TEXT-HINT](#TEXT-HINT), [TEXT-DASH](#TEXT-DASH), [TEXT-PLACE](#TEXT-PLACE), [TEXT-HERIT](#TEXT-HERIT).
+**Contents:** [CURVE](#CURVE), [GRIP](#GRIP), [PRINTS](#PRINTS), [BUILD](#BUILD), [MINE-HIT](#MINE-HIT), [MINE-DRAG](#MINE-DRAG), [MINE-RESET](#MINE-RESET), [SYNC](#SYNC), [ART](#ART), [SPACING](#SPACING), [TOAST](#TOAST), [GEMKIN](#GEMKIN), [SAVE](#SAVE), [TALK](#TALK), [AWARD](#AWARD), [SHAPE](#SHAPE), [TEXT-CASE](#TEXT-CASE), [TEXT-ROLE](#TEXT-ROLE), [TEXT-BOND](#TEXT-BOND), [TEXT-HINT](#TEXT-HINT), [TEXT-DASH](#TEXT-DASH), [TEXT-PLACE](#TEXT-PLACE), [TEXT-HERIT](#TEXT-HERIT), [PARSE-MOVE](#PARSE-MOVE), [MOVE-LAYER](#MOVE-LAYER), [LIVE-PARTY](#LIVE-PARTY), [GEMKIN-MAP](#GEMKIN-MAP), [MINING-DUP](#MINING-DUP).
 
 ## One screen summary
 
-- Total decisions: **23** (16 old + 7 card text; 20 need an answer, 3 marked no decision needed, fixed).
-- Plain fault fixes: **15** (12 old open + 3 card text marked no decision needed, fixed: TEXT-ROLE, TEXT-DASH, TEXT-PLACE).
+- Total decisions: **28** (16 old + 7 card text + 5 pass 115; 25 need an answer, 3 marked no decision needed, fixed).
+- Plain fault fixes: **16** (12 old open + PARSE-MOVE open + 3 card text marked no decision needed, fixed: TEXT-ROLE, TEXT-DASH, TEXT-PLACE).
+- Needs your call: **4** (MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, MINING-DUP).
 - Taste choices: **8** (CURVE, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT).
-- Open decisions needing an answer: **20**.
-- **Block work now (12):** CURVE, GRIP, PRINTS, BUILD, MINE-HIT, MINE-DRAG, MINE-RESET, SYNC, TOAST, SAVE, TALK, GEMKIN.
-- **Can wait (8):** ART, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT.
+- Open decisions needing an answer: **25**.
+- **Block work now (14):** CURVE, GRIP, PRINTS, BUILD, MINE-HIT, MINE-DRAG, MINE-RESET, SYNC, TOAST, SAVE, TALK, GEMKIN, PARSE-MOVE, MINING-DUP.
+- **Can wait (11):** ART, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP.
 - **No decision needed, fixed (3):** TEXT-ROLE, TEXT-DASH, TEXT-PLACE.
+- Plain fault fix with no taste (1 of 5): PARSE-MOVE.
+- Needs your call (4 of 5): MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, MINING-DUP.
+- Pass 115 adds decisions 24 to 28 from `docs/PARSE-AUDIT.md` and `docs/MODULE-AUDIT.md`. It changes no player source, no movement file, no mine file, no protected file, no card art and no Gemkin data. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 - Fast path if you agree with every recommendation:
-  - `CURVE B, GRIP fix, PRINTS quiet, BUILD once, MINE-HIT one, MINE-DRAG fix, MINE-RESET listener, SYNC yes, ART yes, SPACING wait, TOAST 14, GEMKIN clean, SAVE fix, TALK writer, AWARD keep, SHAPE A, TEXT-CASE A, TEXT-BOND A, TEXT-HINT A, TEXT-HERIT A, TEXT-ROLE fixed, TEXT-DASH fixed, TEXT-PLACE fixed`.
+  - `CURVE B, GRIP fix, PRINTS quiet, BUILD once, MINE-HIT one, MINE-DRAG fix, MINE-RESET listener, SYNC yes, ART yes, SPACING wait, TOAST 14, GEMKIN clean, SAVE fix, TALK writer, AWARD keep, SHAPE A, TEXT-CASE A, TEXT-BOND A, TEXT-HINT A, TEXT-HERIT A, TEXT-ROLE fixed, TEXT-DASH fixed, TEXT-PLACE fixed, PARSE-MOVE fix, MOVE-LAYER keep hook, LIVE-PARTY keep hook, GEMKIN-MAP keep probe, MINING-DUP separate`.
 - This pass changes no player source, no protected file, no ladder, no card art and no Gemkin data. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 
 <a id="CURVE"></a>
@@ -226,6 +230,51 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** Labels stay readable and matched to Roster; similar White labels use two word orders, which may read as inconsistent.
 - **Recommendation:** **A**: keep current wording; it matches real Roster data and no label is misspelled. Revisit wording only if you want to rename these labels by hand.
 
+<a id="PARSE-MOVE"></a>
+## 24. PARSE-MOVE - Five movement parse faults (Plain fault fix, block now)
+
+- **Question:** Should the five movement parse faults be fixed now, or left untouched?
+- **Options:** Fix the parse typos in the five files and keep the movement logic the same. Or leave the files as they are and keep the faults open.
+- **Real files and lines:** The five movement faults are three typo-level slips: an extra end in two files and a broken if, and each one stops that file loading. Beta and map copies: `projects/hidden-gems-beta/src/client/FootIK.luau:226` and `projects/hidden-gems/Client/FootIK.luau:226` each have an extra `end` (`Expected <eof>, got 'end'`). Beta and map copies: `projects/hidden-gems-beta/src/client/Locomotion.luau:50` and `projects/hidden-gems/Client/Locomotion.luau:50` each have a broken `if` (`Expected 'then' when parsing if then else expression, got ')'`). Beta only: `projects/hidden-gems-beta/src/client/PlayerMoves.luau:611` has an extra `end` (`Expected <eof>, got 'end'`). Map PlayerMoves.luau is clean. Source log: `captures/pickaxe-feel-pass113/luau-parse-audit.log`.
+- **If we do nothing:** Each fault stops that file loading in Studio, so the foot planting, locomotion and player move code in those files stays off.
+- **Recommendation:** **Fix the parse typos** in all five movement files only; do not change movement logic. Plain fault fix, no taste; movement files stay untouched until you approve.
+
+<a id="MOVE-LAYER"></a>
+## 25. MOVE-LAYER - Map R6 movement layer guarded hook (Needs your call, can wait)
+
+- **Question:** Should the map keep the guarded `MoveR6Layer` hook, or should the map get its own copy of the beta movement file?
+- **Options:** Keep the guarded hook as it is (recommended). Or copy `MoveR6Layer.luau` from beta into the map client folder so the hook resolves.
+- **Real files and lines:** `projects/hidden-gems/Client/BetaClientLink.luau:125` requires `script.Parent:WaitForChild("MoveR6Layer", 20)` inside a guarded `pcall`. The map-flat tree has no `Client/MoveR6Layer.luau`. Beta has `projects/hidden-gems-beta/src/client/MoveR6Layer.luau`. The hook waits 20 seconds, sets `HG_MoveR6Err`, and prints a failed line when the file is absent. Source log: `captures/pickaxe-feel-pass114/module-audit.log`.
+- **If we do nothing:** The map client still loads. The guarded hook times out after 20 seconds, sets the error attribute and prints `move R6 layer failed`; no R6 movement layer runs on the map.
+- **Recommendation:** **Keep the guarded hook** and do not copy a movement file in this pass. Needs your call because copying the file changes map movement behaviour.
+
+<a id="LIVE-PARTY"></a>
+## 26. LIVE-PARTY - Map Boot live-only Party hook (Needs your call, can wait)
+
+- **Question:** Should the map Boot keep the guarded `Party` hook, or should the repo invent a `Party` module?
+- **Options:** Keep the guarded hook for the live-only script (recommended). Or add a repo `Party.luau` module and start it from map Boot.
+- **Real files and lines:** `projects/hidden-gems/Server/Boot.luau:122` requires `script.Parent.Party` inside a guarded `pcall`. `Party` is named as a live-only script in `docs/GEMKINS.md`, and no `Party.luau` file exists in the repo. Source log: `captures/pickaxe-feel-pass114/module-audit.log`.
+- **If we do nothing:** Map Boot still loads and marks `party failed` on the optional party step. The live place keeps its own `Party` script when present. No repo module is invented.
+- **Recommendation:** **Keep the guarded hook** and do not invent a live module. Needs your call because adding a module creates repo behaviour that does not exist today.
+
+<a id="GEMKIN-MAP"></a>
+## 27. GEMKIN-MAP - Optional GemkinMining probe in map (Needs your call, can wait)
+
+- **Question:** Should map keep the optional `Shared.GemkinMining` probe, or should map get its own copy of the beta GemkinMining module?
+- **Options:** Keep the optional probe and use the Roster mining data already in map (recommended). Or copy beta `GemkinMining.luau` into map `Shared`.
+- **Real files and lines:** `projects/hidden-gems/Server/Top/GemkinMine.luau:17` calls `pcall(require, gemkinMiningModule)` where `gemkinMiningModule = Shared:FindFirstChild("GemkinMining")`. `projects/hidden-gems/Shared/GemkinPools.luau:21` calls `pcall(require, miningModule)` where `miningModule = script.Parent:FindFirstChild("GemkinMining")`. Both target `ReplicatedStorage.Shared.GemkinMining`. Map-flat has no `Shared/GemkinMining.luau`; beta has `projects/hidden-gems-beta/src/shared/GemkinMining.luau`. The GemkinPools comment says the map tree has no such module and `Roster` carries `girl.mining`. Source log: `captures/pickaxe-feel-pass114/module-audit.log`.
+- **If we do nothing:** Both guarded probes stay off. GemkinPools starts with an empty table and uses Roster mining data. There is no crash and no error print from these probes.
+- **Recommendation:** **Keep the optional probe** as-is and do not touch Gemkin data. Needs your call because adding the module changes the map mining data source.
+
+<a id="MINING-DUP"></a>
+## 28. MINING-DUP - Duplicate map Mining module name (Needs your call, block now)
+
+- **Question:** Should the two map layouts keep two different `Mining.luau` files under one virtual name, or should one name map to one file?
+- **Options:** Separate the map layouts or rename one module so two different files cannot resolve to one name (recommended). Or leave both files under `ReplicatedStorage.Shared.Mining` and accept the duplicate.
+- **Real files and lines:** `projects/hidden-gems/Shared/Mining.luau` (map-flat, 6096 bytes, sha256 starts `9bca8a4b`) and `projects/hidden-gems/src/shared/Mining.luau` (map-src, 11829 bytes, sha256 starts `4b488938`) are different files with different contents, and both resolve to `ReplicatedStorage.Shared.Mining`. Lines: n/a for both files. Source log: `captures/pickaxe-feel-pass114/module-audit.log`.
+- **If we do nothing:** The module audit keeps one duplicate-name fault open. Any tool or sync that walks both map layouts can pick the wrong `Mining.luau`. Each layout can still run separately today.
+- **Recommendation:** **Separate MINING-DUP** so two different files cannot resolve to one name; do not delete or merge either source without a map decision. Needs your call because it changes map layout source.
+
 ## Where these came from
 
 - Pickaxe curve and shape: `docs/PICKAXE-FEEL-PASS106.md`, `docs/PICKAXE-SHAPE.md`.
@@ -234,6 +283,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - Pass 98 Part A sync: `docs/PICKAXE-FEEL-PASS98.md` Part A.
 - Card art, Gemkin rows, find spacing, HUD toast, Save and Talk: `docs/CARD-AUDIT-PASS63.md`, pass 64, pass 66, pass 75 and `docs/CARD-ART-CONTRACT.md`.
 - Award: `docs/CARD-AUDIT-PASS59.md` owner note.
+- Pass 115 decisions 24 to 28: `docs/PARSE-AUDIT.md`, `docs/MODULE-AUDIT.md`, `captures/pickaxe-feel-pass113/luau-parse-audit.log` and `captures/pickaxe-feel-pass114/module-audit.log`.
 - Card text taste calls: `docs/CARD-TEXT-AUDIT.md` and `docs/CARD-AUDIT-PASS79.md`; moved here by Card Audit Pass 80 (TEST ONLY, docs only).
 
 ## Close-out (2026-12-19 20:08 CST (Saturday))
@@ -256,3 +306,17 @@ Merged fresh origin main `72c25dbbf` (9 commits: map audit pass 67 and related c
 ## Close-out (Card Audit Pass 80)
 
 Card Audit Pass 80 added rows 17 to 23 for the seven card text calls from `docs/CARD-TEXT-AUDIT.md`, kept rows 1 to 16 unchanged, added a contents line and anchors for all 23 labels, and updated the one-screen summary. TEXT-ROLE, TEXT-DASH and TEXT-PLACE are plain consistency faults marked no decision needed, fixed; TEXT-CASE, TEXT-BOND, TEXT-HINT and TEXT-HERIT stay open taste choices for Arslan. Docs only: no player source, no layout, size, colour or font change, no art. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, card art and Gemkin data untouched.
+
+## Pass 115 close-out (2026-12-19 22:38 CST (Saturday))
+
+Pass 115 adds decisions 24 to 28 for Arslan on this one page; Card Audit Pass 80 rows 17 to 23 stay in place. Docs only: no player source, no movement file, no mine file, no protected file, no card art and no Gemkin data changed. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
+
+- Decision count is now 28: 16 plain fault fixes (3 fixed card text), 4 needs-your-call items and 8 taste choices; 3 marked no decision needed, fixed. Block work now is 14; can wait is 11.
+- Count mirror: `11358` tests.
+- 20 `pickaxe feel pass 115` TEST ONLY ledger rows.
+- `python3 scripts/proof_ledger.py --check`: clean.
+- `python3 scripts/queue_check.py`: `QUEUE OK`.
+- Proof logs: `captures/pickaxe-feel-pass115/logs/fail-first.txt` and `captures/pickaxe-feel-pass115/logs/tests.txt`.
+- Fresh origin merge: merged `1620d9e78` (Card Audit Pass 80 landing) at merge commit `88e5ecc7a`, keeping card 80 rows 17 to 23 and pass 115 rows 24 to 28. Count mirror after merge is `11358` tests.
+
+

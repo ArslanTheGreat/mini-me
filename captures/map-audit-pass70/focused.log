@@ -1,0 +1,20 @@
+round 01 CLEAN PASS wrong total tests: exit=0 OK=True
+round 02 CLEAN PASS wrong failures count: exit=0 OK=True
+round 03 CLEAN PASS wrong errors count: exit=0 OK=True
+round 04 CLEAN PASS wrong skipped count: exit=0 OK=True
+round 05 CLEAN PASS missing failure row: exit=0 OK=True
+round 06 CLEAN PASS extra failure row: exit=0 OK=True
+round 07 CLEAN PASS wrong lane in row: exit=0 OK=True
+round 08 CLEAN PASS wrong at-origin flag in row: exit=0 OK=True
+round 09 CLEAN PASS wrong status in row: exit=0 OK=True
+round 10 CLEAN PASS wrong fault text: exit=0 OK=True
+round 11 CLEAN PASS wrong test name: exit=0 OK=True
+round 12 CLEAN PASS missing lane rule heading: exit=0 OK=True
+round 13 CLEAN PASS missing TEST ONLY: exit=0 OK=True
+round 14 CLEAN PASS wrong origin commit: exit=0 OK=True
+round 15 CLEAN PASS wrong run command: exit=0 OK=True
+round 16 CLEAN PASS missing NPC 66 regression mark: exit=0 OK=True
+round 17 CLEAN PASS wrong capture path: exit=0 OK=True
+round 18 CLEAN PASS wrong card lane count: exit=0 OK=True
+round 19 CLEAN PASS wrong total lane count: exit=0 OK=True
+round 20 CLEAN PASS missing suite lane count row: exit=0 OK=True

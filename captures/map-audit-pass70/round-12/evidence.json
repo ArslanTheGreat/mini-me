@@ -1,0 +1,18 @@
+{
+  "pass": 70,
+  "round": 12,
+  "title": "missing lane rule heading",
+  "mutation": "## Lane rule -> ## Owner",
+  "broken_exit": 1,
+  "broken_output": [
+    "SUITE HEALTH CHECK FAILED",
+    " - page missing required text: Lane rule"
+  ],
+  "clean_exit": 0,
+  "clean_output": [
+    "SUITE HEALTH CHECK OK"
+  ],
+  "result": "PASS",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

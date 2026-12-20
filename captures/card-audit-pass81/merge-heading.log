@@ -1,2 +1,2 @@
 Fresh origin check before start: origin/main=1620d9e78 equals base, no merge needed at start.
-Fresh origin check before push: origin/main=1620d9e78, no new commits landed during Pass 81; no merge needed; HEAD:main is a fast-forward push from artifact 31b602afc plus Pass 81 close-out.
+Fresh origin check before push: origin moved to 02255e0a6 (pickaxe feel pass 115, Map Audit Pass 70, NPC audit pass 69 landing together); merged keeping both sides (README, BOARD-BUFFY, QUEUE-REPO, progress feed resolved as union; OWNER-DECISIONS.md rows 24 to 28 preserved and count note updated to 11358); merged count mirror 11358 Python tests.

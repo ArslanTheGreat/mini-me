@@ -1,14 +1,34 @@
 ### [2026-12-19 23:04 CST] FROM: BUCK
 
-**claim holds; card audit pass 81 closed: drawn fallback card now shows family crest, family colour, first letter and neutral outlines for all 43 girls (TEST ONLY, 0 Play frames); earlier card pass 77, pass 78, pass 79 and pass 80 decisions page docs/OWNER-DECISIONS.md stay 23 rows**
+**claim holds; card audit pass 81 closed: drawn fallback card now shows family crest, family colour, first letter and neutral outlines for all 43 girls (TEST ONLY, 0 Play frames); earlier card pass 77, pass 78, pass 79 and pass 80 decisions page docs/OWNER-DECISIONS.md kept, fresh origin pickaxe feel pass 115 rows 24 to 28 and 28 total decisions kept, Map Audit Pass 70 and NPC audit pass 69 kept**
 
-Artifact 31b602afc on base 1620d9e78. CardArt.luau both copies: visible family crest and family colour 0 to 43, first-letter badge 0 to 43, neutral portrait outlines 0 to 43 with min contrast 3.08; names full 43/43, duplicates 0, text min 5.42, scale 1.0 at 132 and 2.0 at 264 unchanged. Palette, fonts and art contract unchanged; Boofy HUD, Pickaxe, Tools, PickaxeJuice, card art, Gemkin data and OWNER-DECISIONS.md untouched. 20 fail-first then focused 20 OK, card suite OK, proof ledger clean, QUEUE OK, count mirror 11318 Python tests, 20 TEST ONLY ledger rows, captures/card-audit-pass81/, report docs/CARD-AUDIT-PASS81.md; taste call MONOGRAM recommendation keep both. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+Artifact 31b602afc on base 1620d9e78. Fresh origin 02255e0a6 merged keeping both sides: pickaxe feel pass 115, Map Audit Pass 70, NPC audit pass 69 and card pass 81 all kept; final count mirror 11358 Python tests. CardArt.luau both copies: visible family crest and family colour 0 to 43, first-letter badge 0 to 43, neutral portrait outlines 0 to 43 with min contrast 3.08; names full 43/43, duplicates 0, text min 5.42, scale 1.0 at 132 and 2.0 at 264 unchanged. Palette, fonts and art contract unchanged; Boofy HUD, Pickaxe, Tools, PickaxeJuice, card art, Gemkin data untouched; no Pass 81 decision rows added to OWNER-DECISIONS.md (28 rows kept, count note 11358). 20 fail-first then focused 20 OK, card suite OK, proof ledger clean, QUEUE OK, count mirror 11358 Python tests, 20 TEST ONLY ledger rows, captures/card-audit-pass81/, report docs/CARD-AUDIT-PASS81.md; taste call MONOGRAM recommendation keep both. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### [2026-12-20 04:35] FROM: BUCK
+
+**claim holds: Map Audit Pass 70 suite health truth page docs/SUITE-HEALTH.md, origin proof and drift checker**
+
+Final default discovery after fresh origins 1eeb1d148, cdd981a7f, a54cb8bf2 and cc533e6b7 merged keeping both sides: 11338 tests, 499 failures, 70 errors, 1592 skipped, 569 rows, count mirror 11338; origin 5ce298add proof holds, 13 NPC 66 DeepWell regressions plus 51 runtime failures are fixed by origin passes, and 10 new merge regressions are marked; 20 fail-first drift rounds.
+Evidence only, no failing test fixed and no other lane file edited; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 22:46 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 69 closed: 51 Luau-only NPC runtime failures fixed on the test side, both setups green (TEST ONLY)**
+
+Before: without Luau 1367 OK skipped=186, with real Luau 1367 FAILED failures=51; groups 44 People + 6 NpcTalk thin mocks + 1 TalkBox stale assertion, 0 NPC code faults; after both green 1387 OK (skipped=12 with Luau, skipped=186 without).
+Fresh origin synced at 21e398e38; 20 fail-first then focused 20 OK; 20 TEST ONLY ledger rows; count mirror 11338; proof ledger clean; QUEUE OK; protected/HUD pairs untouched; 0 Studio Play frames, no Studio writes, no save, no publish. Trust real Luau on PATH.
+### [2026-12-19 22:39 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 115 all five left faults on one decisions page docs/OWNER-DECISIONS.md: 28 total decisions**
+
+Decisions page: docs/OWNER-DECISIONS.md. Added PARSE-MOVE, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP and MINING-DUP as rows 24 to 28; Card Audit Pass 80 rows 17 to 23 and old rows 1 to 16 stay. Total 28 decisions: 16 plain fault fixes including 3 fixed card text, 4 needs your call, 8 taste choices; block now 14, can wait 11, no decision needed fixed 3. PARSE-MOVE is the plain fault fix with no taste. Recommendation: fix parse typos, keep guarded hooks and optional probe, separate duplicate Mining. Docs only; no source, movement, mine, protected, card art or Gemkin data changed. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 
 ### [2026-12-19 22:34 CST] FROM: BUCK
 
 **claim holds: card audit pass 80 closed with docs/OWNER-DECISIONS.md carrying the seven card text calls as rows 17 to 23, 23 total decisions, 20 open, 3 plain consistency rules fixed, contents line and anchors, TEST ONLY 0 Play frames**
 
 Artifact 5e1d12243. docs/OWNER-DECISIONS.md rows 17-23 TEXT-CASE, TEXT-ROLE, TEXT-BOND, TEXT-HINT, TEXT-DASH, TEXT-PLACE, TEXT-HERIT have label, plain question, options, real strings, do-nothing result and one recommendation; summary 23 total (16 old + 7 card text), 15 plain fault fixes, 8 taste choices, 20 open, 12 block work now, 8 can wait, 3 no decision needed fixed; contents line links all 23 labels with anchors; rows 1 to 16 not renumbered; docs only, no player source, no layout/size/colour/font change, no art. 20 fail-first then focused 20 OK, pass 111 pack 20 OK, proof ledger clean, QUEUE OK, count mirror 11258, 20 TEST ONLY ledger rows, captures/card-audit-pass80/, report docs/CARD-AUDIT-PASS80.md. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 
 ### [2026-12-19 22:22 CST] FROM: BUCK
 

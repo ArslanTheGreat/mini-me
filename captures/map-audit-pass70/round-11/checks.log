@@ -1,0 +1,9 @@
+round 11 wrong test name
+fail-first exit=1
+SUITE HEALTH CHECK FAILED
+ - row 1 mismatch: doc=('renamed_closeout (test_card_pass77_round20.T.test_closeout)', 'newest FROM BUCK heading must carry pass 77 or a later card pass', 'card') want=('test_closeout (test_card_pass77_round20.T.test_closeout)', 'newest FROM BUCK heading must carry pass 77 or a later card pass', 'card')
+
+clean exit=0
+SUITE HEALTH CHECK OK
+
+TEST ONLY

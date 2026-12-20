@@ -1,6 +1,14 @@
 {
   "features": [
     {
+      "title": "Map audit pass 70: whole-suite health page, origin comparison and drift checker (TEST ONLY)",
+      "detail": "Map audit pass 70 (TEST ONLY, evidence only, 0 Studio Play frames): full default discovery logged in captures/map-audit-pass70/full-suite.log. Origin 5ce298add ran 11178 tests, 555 failures, 68 errors, 1592 skipped (623 records, 622 unique). Final tree after merging fresh origins 1eeb1d148, cdd981a7f, a54cb8bf2 and cc533e6b7 keeping both sides: 11338 tests, 499 failures, 70 errors, 1592 skipped (569 rows, 568 unique), count mirror 11338. docs/SUITE-HEALTH.md lists each failing test, one-line fault, owning lane, At origin yes/no and Status, with count per lane at bottom: card 7, pickaxe 304, map 3, NPC 5, world 171, movement 76, suite 3; total 569. Origin proof: 559 rows fail at origin too; 10 new post-merge regressions (BOARD heading, card/pickaxe close-out and DeepWellClient pins caused by passes after origin 5ce298add); 64 origin failures fixed by fresh origins (13 old map Pass 4-9 DeepWell NPC 66 regressions fixed by NPC 68, plus 51 Luau-only runtime failures fixed by NPC 69 cc533e6b7); fixed failures leave table and stay in origin-check.log. scripts/test/suite_health_check.py runs default discovery or saved log and fails on any mismatch. 20 fail-first drift rounds; 20 map pass 70 TEST ONLY ledger rows; no failing test fixed and no other lane file edited."
+    },
+    {
+      "title": "NPC audit pass 69: 51 Luau-only NPC runtime failures fixed on the test side, both setups green (TEST ONLY)",
+      "detail": "NPC audit pass 69 (TEST ONLY, 0 Studio Play frames): before without Luau Ran 1367 tests OK (skipped=186), with real Luau 0.749 Ran 1367 tests FAILED (failures=51, skipped=12). Side for each of 51: 44 People tests = test mock too thin (PEOPLE_SHIM and inline pass1 shim lacked Instance:IsDescendantOf so People.walkerAlive dropped every tracked model on first Heartbeat); 6 NpcTalk tests = test mock too thin (plain Player mock lacked numeric UserId so hold cleared, frozen os.clock made second press look like same touch tap inside DOUBLE_EVENT); 1 TalkBox test = stale assertion (expected 18 letters plus 3 dots, current contract caps total at MAX_NAME 18); 0 NPC code faults. Fixed both People shims, six NpcTalk test mocks and the stale TalkBox assertion; no NPC source edit. After: with real Luau Ran 1387 tests OK (skipped=12), without Luau Ran 1387 tests OK (skipped=186). Trusted setup: Trust the setup with real Luau on PATH; without Luau runtime NPC tests are skipped, so a green run there hides real faults. 20 fail-first then focused 20 OK; 20 TEST ONLY ledger rows; captures/npc-audit-pass69/; doc docs/NPC-AUDIT-PASS69.md; HUD 26 hashes for 13 names match; BETA/map People/NpcTalk/TalkBox byte-identical; protected Pickaxe/Tools/PickaxeJuice untouched."
+    },
+    {
       "title": "Map audit pass 69: one world truth page with sound beds, doors, spawns, reachable spots and live code checker (TEST ONLY)",
       "detail": "Map audit pass 69 (TEST ONLY, docs only, 0 Studio Play frames): docs/WORLD-MAP.md lists four zones with sound bed and volume (cinder wind/drip/rumble by level, abyss ocean/sonar depths, street 0.2, indoor 0.06), three door pairs and six travel doors with ends, arrival/lookAt/yaw and shared 8 s cooldown, six spawn points, 50 WorldPlan.places entries, 20 annex local spots, Cutting House bench and cinder border, each line with its source. Omissions: mine, parked items, non-enumerated content, unconfirmed live Studio contents and older docs; code wins over older docs. scripts/test/world_map_check.py compares page tables to Config, TravelDoors, ServerGuard, default.project.json, HollowLanterns, LostMeridian, ZoneSoundscape, Deepworks, SoundAssets/AreaLight and live WorldPlan.places() via .tools/luau; clean prints WORLD MAP CHECK OK and broken /tmp copy prints WORLD MAP CHECK FAILED. Linked from BUCK-HANDOFF and CURRENT-STATE; one Central-time FROM: BUCK heading on BOARD-BUFFY.md. 20 fail-first then 20 OK; 20 map pass 69 TEST ONLY ledger rows; proof captures/map-audit-pass69/; no game value changed."
     },
@@ -1446,9 +1454,12 @@
     }
   ],
   "checks": [
-    "Card audit pass 81 closed on main: TEST ONLY 0 Studio Play frames; drawn fallback card fixed in both CardArt.luau copies for all 43 girls with visible family crest and family colour (0 to 43), first-letter badge (0 to 43), neutral portrait outlines min contrast 3.08 (0 to 43); no duplicate, no name overflow, 132 px/264 px UIScale unchanged; palette, fonts, art contract, Boofy HUD, Pickaxe/Tools/PickaxeJuice, card art and Gemkin data untouched; 20 fail-first then focused 20 OK, proof ledger clean, QUEUE OK, count mirror 11318 Python tests; artifact 31b602afc, report docs/CARD-AUDIT-PASS81.md, captures/card-audit-pass81/.",
-    "Card audit pass 80 closed on main: TEST ONLY 0 Studio Play frames; docs only, no player source, no layout, size, colour or font change, no art; seven card text taste calls from docs/CARD-TEXT-AUDIT.md appended to docs/OWNER-DECISIONS.md as rows 17 to 23 (TEXT-CASE, TEXT-ROLE, TEXT-BOND, TEXT-HINT, TEXT-DASH, TEXT-PLACE, TEXT-HERIT); one-screen summary now 23 total decisions (16 old + 7 card text), 15 plain fault fixes, 8 taste choices, 20 open, 12 block work now, 8 can wait, 3 no decision needed fixed (TEXT-ROLE title case roles, TEXT-DASH two-space dash rule, TEXT-PLACE marks locked and words missing); contents line links all 23 labels with anchors; rows 1 to 16 not renumbered; 20 fail-first then focused 20 OK, pass111 pack 20 OK, proof ledger clean, QUEUE OK, count mirror 11298 Python tests; fresh origin cdd981a7f (pickaxe 114 and NPC 68) merged keeping both sides in 6e79e6d70.",
-    "Card audit pass 78 closed on main: TEST ONLY 0 Studio Play frames; docs/CARD-ART-UPLOAD.md is a 43-row fill-in sheet with 21 missing girls first and a blank Roblox id column, do not invent an id; scripts/test/card_art_ids_apply.py dry-runs by default, applies filled ids into both CardArtIds.luau copies, refuses blank/invalid/duplicate/stale ids, re-runs coverage and rolls back on failure; scripts/test/card_art_ids_check.py lists 22 HAS ID and 21 NO ID girls and says no-id girls draw the drawn card with no error, fallback proved on /tmp/card-art-pass78-scratch with real CardArt.luau under Luau 0.751; lane status prints ART FILES 0/43, IDS 22/43; 20 fail-first then focused 20 OK, card suite 1707 OK (skipped=34), 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, count mirror 11278 Python tests. Fresh origin 792050200 merged keeping both sides in 9718963c4; merged count mirror 11178 Python tests. Second fresh origin 5ce298add merged keeping both sides in edeaa8a27; final count mirror 11198 Python tests.",
+    "Card audit pass 81 closed on main: TEST ONLY 0 Studio Play frames; drawn fallback card fixed in both CardArt.luau copies for all 43 girls with visible family crest and family colour (0 to 43), first-letter badge (0 to 43), neutral portrait outlines min contrast 3.08 (0 to 43); no duplicate, no name overflow, 132 px/264 px UIScale unchanged; palette, fonts, art contract, Boofy HUD, Pickaxe/Tools/PickaxeJuice, card art and Gemkin data untouched; 20 fail-first then focused 20 OK, proof ledger clean, QUEUE OK, count mirror 11358 Python tests; artifact 31b602afc, report docs/CARD-AUDIT-PASS81.md, captures/card-audit-pass81/.",
+    "Map audit pass 70 repo checks (TEST ONLY, evidence only, 0 Studio Play frames): artifact commits 69e8c61a9 and 919248345; fresh origins 1eeb1d148, cdd981a7f, a54cb8bf2 and cc533e6b7 merged keeping both sides after origin 5ce298add proof; full-suite.log 11338 tests, failures 499, errors 70, skipped 1592, 569 rows; count mirror 11338; checker default clean SUITE HEALTH CHECK OK and broken /tmp row SUITE HEALTH CHECK FAILED; 20 fail-first drift rounds then 20 clean passes; origin-check.log; pre-npc66-dw13.log; proof ledger clean; QUEUE OK; protected files untouched.",
+    "NPC audit pass 69 TEST ONLY: 51 Luau-only NPC runtime failures fixed on the test side (44 People thin IsDescendantOf mock, 6 NpcTalk thin Player/clock mock, 1 TalkBox stale assertion, 0 NPC code faults); after both setups green Ran 1387 tests OK (skipped=12 with real Luau, skipped=186 without Luau); 20 fail-first then focused 20 OK; 20 TEST ONLY ledger rows; proof ledger clean; QUEUE OK; count mirror 11338 Python tests; 0 Studio Play frames, no Studio writes, no save, no publish.",
+    "Card audit pass 78 closed on main: TEST ONLY 0 Studio Play frames; docs/CARD-ART-UPLOAD.md is a 43-row fill-in sheet with 21 missing girls first and a blank Roblox id column, do not invent an id; scripts/test/card_art_ids_apply.py dry-runs by default, applies filled ids into both CardArtIds.luau copies, refuses blank/invalid/duplicate/stale ids, re-runs coverage and rolls back on failure; scripts/test/card_art_ids_check.py lists 22 HAS ID and 21 NO ID girls and says no-id girls draw the drawn card with no error, fallback proved on /tmp/card-art-pass78-scratch with real CardArt.luau under Luau 0.751; lane status prints ART FILES 0/43, IDS 22/43; 20 fail-first then focused 20 OK, card suite 1707 OK (skipped=34), 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, count mirror 11258 Python tests. Fresh origin 792050200 merged keeping both sides in 9718963c4; merged count mirror 11178 Python tests. Second fresh origin 5ce298add merged keeping both sides in edeaa8a27; final count mirror 11198 Python tests.",
+    "Card audit pass 80 closed on main: TEST ONLY 0 Studio Play frames; docs only, no player source, no layout, size, colour or font change, no art; seven card text taste calls from docs/CARD-TEXT-AUDIT.md appended to docs/OWNER-DECISIONS.md as rows 17 to 23 (TEXT-CASE, TEXT-ROLE, TEXT-BOND, TEXT-HINT, TEXT-DASH, TEXT-PLACE, TEXT-HERIT); one-screen summary now 23 total decisions (16 old + 7 card text), 15 plain fault fixes, 8 taste choices, 20 open, 12 block work now, 8 can wait, 3 no decision needed fixed (TEXT-ROLE title case roles, TEXT-DASH two-space dash rule, TEXT-PLACE marks locked and words missing); contents line links all 23 labels with anchors; rows 1 to 16 not renumbered; 20 fail-first then focused 20 OK, pass111 pack 20 OK, proof ledger clean, QUEUE OK, count mirror 11318 Python tests; fresh origin cdd981a7f (pickaxe 114 and NPC 68) merged keeping both sides in 6e79e6d70.",    "Card audit pass 78 closed on main: TEST ONLY 0 Studio Play frames; docs/CARD-ART-UPLOAD.md is a 43-row fill-in sheet with 21 missing girls first and a blank Roblox id column, do not invent an id; scripts/test/card_art_ids_apply.py dry-runs by default, applies filled ids into both CardArtIds.luau copies, refuses blank/invalid/duplicate/stale ids, re-runs coverage and rolls back on failure; scripts/test/card_art_ids_check.py lists 22 HAS ID and 21 NO ID girls and says no-id girls draw the drawn card with no error, fallback proved on /tmp/card-art-pass78-scratch with real CardArt.luau under Luau 0.751; lane status prints ART FILES 0/43, IDS 22/43; 20 fail-first then focused 20 OK, card suite 1707 OK (skipped=34), 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, count mirror 11278 Python tests. Fresh origin 792050200 merged keeping both sides in 9718963c4; merged count mirror 11178 Python tests. Second fresh origin 5ce298add merged keeping both sides in edeaa8a27; final count mirror 11198 Python tests.",
+    "Card audit pass 78 closed on main: TEST ONLY 0 Studio Play frames; docs/CARD-ART-UPLOAD.md is a 43-row fill-in sheet with 21 missing girls first and a blank Roblox id column, do not invent an id; scripts/test/card_art_ids_apply.py dry-runs by default, applies filled ids into both CardArtIds.luau copies, refuses blank/invalid/duplicate/stale ids, re-runs coverage and rolls back on failure; scripts/test/card_art_ids_check.py lists 22 HAS ID and 21 NO ID girls and says no-id girls draw the drawn card with no error, fallback proved on /tmp/card-art-pass78-scratch with real CardArt.luau under Luau 0.751; lane status prints ART FILES 0/43, IDS 22/43; 20 fail-first then focused 20 OK, card suite 1707 OK (skipped=34), 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, count mirror 11298 Python tests. Fresh origin 792050200 merged keeping both sides in 9718963c4; merged count mirror 11178 Python tests. Second fresh origin 5ce298add merged keeping both sides in edeaa8a27; final count mirror 11198 Python tests.",
     "Card audit pass 79 closed on main: TEST ONLY 0 Studio Play frames; scripts/test/card_text_audit.py collects 431 player-visible card lane strings from real Luau code (rarities, families, roles, ability names, stat words, button labels, locked/not-met states, error lines and 43 look sentences), checks spelling, placeholder/debug words, Roster data match, mixed style and nil/empty screen states, and measures 922 fit rows at 320 px with the documented BuilderSans estimate (18 wrapped ability sentences, 0 clipped; look sentences not drawn on the phone); docs/CARD-TEXT-AUDIT.md has a table per problem class, fixes and taste calls; plain fixes: Ability fallback for blank ability pill and face, FindTruth rarity ? fallback, Mine mouth and Bottom of the mine zone capitalization, Mixed, Black and White heritage capitalization, Cards already started. full stop; 20 fail-first then focused 20 OK, card suite 1727 OK (skipped=34), proof ledger clean, QUEUE OK, count mirror 11258 Python tests.",
     "Card audit pass 78 closed on main: TEST ONLY 0 Studio Play frames; docs/CARD-ART-UPLOAD.md is a 43-row fill-in sheet with 21 missing girls first and a blank Roblox id column, do not invent an id; scripts/test/card_art_ids_apply.py dry-runs by default, applies filled ids into both CardArtIds.luau copies, refuses blank/invalid/duplicate/stale ids, re-runs coverage and rolls back on failure; scripts/test/card_art_ids_check.py lists 22 HAS ID and 21 NO ID girls and says no-id girls draw the drawn card with no error, fallback proved on /tmp/card-art-pass78-scratch with real CardArt.luau under Luau 0.751; lane status prints ART FILES 0/43, IDS 22/43; 20 fail-first then focused 20 OK, card suite 1707 OK (skipped=34), 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, count mirror 11218 Python tests. Fresh origin 792050200 merged keeping both sides in 9718963c4; merged count mirror 11178 Python tests. Second fresh origin 5ce298add merged keeping both sides in edeaa8a27; final count mirror 11198 Python tests.",
     "Card audit pass 78 closed on main: TEST ONLY 0 Studio Play frames; docs/CARD-ART-UPLOAD.md is a 43-row fill-in sheet with 21 missing girls first and a blank Roblox id column, do not invent an id; scripts/test/card_art_ids_apply.py dry-runs by default, applies filled ids into both CardArtIds.luau copies, refuses blank/invalid/duplicate/stale ids, re-runs coverage and rolls back on failure; scripts/test/card_art_ids_check.py lists 22 HAS ID and 21 NO ID girls and says no-id girls draw the drawn card with no error, fallback proved on /tmp/card-art-pass78-scratch with real CardArt.luau under Luau 0.751; lane status prints ART FILES 0/43, IDS 22/43; 20 fail-first then focused 20 OK, card suite 1707 OK (skipped=34), 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, count mirror 11238 Python tests. Fresh origin 792050200 merged keeping both sides in 9718963c4; merged count mirror 11178 Python tests. Second fresh origin 5ce298add merged keeping both sides in edeaa8a27; final count mirror 11198 Python tests.",
@@ -1493,7 +1504,6 @@
     "NPC audit pass 60 closed on base b09f7a88c with fix/tests 304ae3383: fail-first 20 failures; focused 20 OK; all NPC 1212 OK (skipped=172); six BETA/map pairs byte-identical; proof ledger clean; QUEUE OK. Queue drop on leave/zone/dead model, held press drop out of range, radius edge hysteresis and talk line placeholder guard included.",
     "Card audit pass 64 repo checks (TEST ONLY, 0 Studio Play frames): main base 881f2fde3, fix/tests commit 932362bc8, origin/main 4fbf2c237 merged keeping both sides in 609eccdfa; 20 fresh fail-first no-art page, 43 cards, party edge, drawn fallback, obtainability and drift rounds failed first (Ran 20 tests FAILED failures=20) then passed (Ran 20 tests OK); permanent drift guard Ran 5 tests OK; card suite Ran 1423 tests OK (skipped=34); real proof REAL PROOF OK; count mirror 10595 Python tests (origin 10229 + 25); proof ledger clean; QUEUE OK.",
     "Map audit pass 62 repo checks (TEST ONLY, 0 Studio Play frames): main 8fec5f88b fetched fresh; fix/tests commit 1c3100dc6; 20 fresh fail-first rounds failed first (Ran 20 tests FAILED errors=20) then focused 20 OK; real TravelDoors death proof OK; real TravelDoors refusal proof OK; real ZoneSoundscape travel proof OK; real ZoneSoundscape five-trips proof OK; pass 61, 60, 59, 58, 57 focused 20 OK each; map suite 1981 tests OK (skipped=825); count mirror 10575 (origin 10555 + 20) (origin 10555 + 20 unique pass 62 tests) after fresh origin `0596b8e77` merged in `4b3d27e10` and fresh origin `d6f338283` (card 70) merged in `670a30b71`; TravelDoors map and BETA byte-identical; ZoneSoundscape map-only; PickaxeCarry and ToolOwn untouched; proof captures/map-audit-pass62/ and docs/MAP-AUDIT-PASS62.md; 20 map pass 62 TEST ONLY ledger rows; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish; outside-lane parse faults FootIK, Locomotion, PlayerMoves reported only.",
-    "Card audit pass 70 landed on main: fix/tests 02d9ed294; 20 fresh TEST ONLY rounds for companion travel/zone snap, ride clearance and follow rate, NPC prompt avoidance and death/respawn cleanup; focused 20 OK, card suite 1544 OK (skipped=34); final count mirror 10575 Python tests after fresh origin 0596b8e77 merged keeping both sides in 8c71a782e with pickaxe feel pass 104 kept (origin 10515 + 20 pass 70 + 20 pass 104 tests); 0 Studio Play frames; TahaLaptop Studio Play checklist owed.",
     "NPC audit pass 59 merged fresh origin main 8fec5f88b with card 69 and map 61 keeping both sides: merged count mirror synced after discovery; focused 20 OK, all NPC 1192 OK (skipped=172); proof ledger clean, QUEUE OK; TEST ONLY, 0 Studio Play frames.",
     "NPC audit pass 59 closed on base 9ebdae0d8 with fix/tests 29d446198: fail-first 20 failures; focused 20 OK; all NPC 1192 OK (skipped=172); six BETA/map pairs byte-identical; proof ledger clean; QUEUE OK. Fair facing turn proof, key/touch quick-press model, zone hint queue model and death/respawn model included.",
     "Card audit pass 64 repo checks (TEST ONLY, 0 Studio Play frames): main base 881f2fde3, fix/tests commit 932362bc8, origin/main 4fbf2c237 merged keeping both sides in 609eccdfa; 20 fresh fail-first no-art page, 43 cards, party edge, drawn fallback, obtainability and drift rounds failed first (Ran 20 tests FAILED failures=20) then passed (Ran 20 tests OK); permanent drift guard Ran 5 tests OK; card suite Ran 1423 tests OK (skipped=34); real proof REAL PROOF OK; count mirror 10515 Python tests (origin 10229 + 25); proof ledger clean; QUEUE OK.",
@@ -1905,86 +1915,11 @@
     "Card audit pass 77 closed on main: TEST ONLY 0 Studio Play frames; installer scripts/test/card_art_install.py runs checker first, dry-runs by default printing every copy, applies all 43 files all-or-none into BETA and map folders with --apply, refuses different existing files without --force, re-checks both and rolls back on any failure; CardArt.artFileExists hook proved on /tmp scratch clone through real hasPicture/watchPicture (mica.jpg installed gives picture ready, removed gives drawn fallback) and real Luau 0.751 run; map project needs its own copy projects/hidden-gems/assets/card-art/ and installer places both; exact check then install then verify commands in BUCK-HANDOFF and CURRENT-STATE; lane status prints ART FILES present state; 20 fail-first then focused 20 OK, card suite 1687 OK (skipped=34), 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, count mirror 11118 Python tests. Fresh origin 259470e5d merged keeping both sides in 140f90a35; merged count mirror 11118 Python tests.",
     "NPC audit pass 67 repo checks (TEST ONLY, 0 Studio Play frames): base b0fddc0f7, fix/tests 71dfa6175, fresh origin 5ce298add (pickaxe 113, map 69) merged in 59073a4ea, then fresh origin e8859a485 (card 78) merged keeping both sides in d1daf61d3; 20 fail-first rounds all failed on clean pre-fix then focused 20 OK; pass 66 pins 20 OK; all NPC 1347 OK (skipped=172); 26 read-only hashes match live (HudLayout ffa0, GuidanceHud ca1f); DeepWellClient BETA/map byte-identical; protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; proof ledger clean; QUEUE OK; final count mirror 11218 (origin 11198 + 20 pass 67 tests); TEST ONLY.",
     "NPC audit pass 68 repo checks (TEST ONLY, 0 Studio Play frames): base 1eeb1d148, fix/tests e59efb7ec; 20 fail-first rounds all failed on clean pre-fix then focused 20 OK; old 13 Pass 4-9 tests pass with pinned Luau (RAN=13 SKIPPED=0 FAILURES=0 ERRORS=0); pass 66/67 pins 20 OK each; all NPC 1367 OK (skipped=186); 26 read-only hashes match live (HudLayout ffa0, GuidanceHud ca1f); DeepWellClient BETA/map byte-identical; protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; proof ledger clean; QUEUE OK; final count mirror 11258 (origin 11238 + 20 pass 68 tests); fresh origin 42362e9e3 (card 79) merged in 2b6e0a2ef keeping both sides; TEST ONLY.",
-    "Card audit pass 79 closed on main: TEST ONLY 0 Studio Play frames; scripts/test/card_text_audit.py collects 431 player-visible card lane strings from real Luau code (rarities, families, roles, ability names, stat words, button labels, locked/not-met states, error lines and 43 look sentences), checks spelling, placeholder/debug words, Roster data match, mixed style and nil/empty screen states, and measures 922 fit rows at 320 px with the documented BuilderSans estimate (18 wrapped ability sentences, 0 clipped; look sentences not drawn on the phone); docs/CARD-TEXT-AUDIT.md has a table per problem class, fixes and taste calls; plain fixes: Ability fallback for blank ability pill and face, FindTruth rarity ? fallback, Mine mouth and Bottom of the mine zone capitalization, Mixed, Black and White heritage capitalization, Cards already started. full stop; 20 fail-first then focused 20 OK, card suite 1727 OK (skipped=34), proof ledger clean, QUEUE OK, count mirror 11238 Python tests.",
-    "Card audit pass 78 closed on main: TEST ONLY 0 Studio Play frames; docs/CARD-ART-UPLOAD.md is a 43-row fill-in sheet with 21 missing girls first and a blank Roblox id column, do not invent an id; scripts/test/card_art_ids_apply.py dry-runs by default, applies filled ids into both CardArtIds.luau copies, refuses blank/invalid/duplicate/stale ids, re-runs coverage and rolls back on failure; scripts/test/card_art_ids_check.py lists 22 HAS ID and 21 NO ID girls and says no-id girls draw the drawn card with no error, fallback proved on /tmp/card-art-pass78-scratch with real CardArt.luau under Luau 0.751; lane status prints ART FILES 0/43, IDS 22/43; 20 fail-first then focused 20 OK, card suite 1707 OK (skipped=34), 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, count mirror 11218 Python tests. Fresh origin 792050200 merged keeping both sides in 9718963c4; merged count mirror 11178 Python tests. Second fresh origin 5ce298add merged keeping both sides in edeaa8a27; final count mirror 11198 Python tests."
-  ],
-  "project": "Hidden Gems",
-  "tagline": "An original mining-and-collection adventure across seven island biomes, a continuous deep ocean, a volcano forge, a floating sky island and a three-tier descent.",
-  "build_version": 60,
-  "place_version": 381,
-  "updated": "2026-12-19",
-  "experience_url": "https://www.roblox.com/games/10782124458",
-  "nature": [
-    {
-      "title": "Ember Shelf",
-      "detail": "Warm basalt, crystal bluffs and a low amber fog at the top of the Cinder Descent."
-    },
-    {
-      "title": "Glasswater Grotto",
-      "detail": "A teal bioluminescent cavern with squeeze corridors and still reflective water. The Grotto field note stands in front of the neon heart rather than inside it."
-    },
-    {
-      "title": "Molten Abyssal Core",
-      "detail": "Black basalt, magma crust, a monumental geode and the dormant Abyssal Warden."
-    },
-    {
-      "title": "Sunken Lake",
-      "detail": "A full island with its own pond, dock, pine-ringed shore and a quiet place to watch the cycle change."
-    },
-    {
-      "title": "Frost Ridge",
-      "detail": "A frozen pond, ice spires, a snow obelisk and frost pines on a full island south-west of the harbor."
-    },
-    {
-      "title": "Redstone Canyon",
-      "detail": "Layered red mesas, a canyon arch and wild seams on their own island, with a loop trail back to the island dock."
-    },
-    {
-      "title": "Whispering Pines",
-      "detail": "A looping forest path, a stone shrine and the pines that give the west-north island its hush."
-    },
-    {
-      "title": "Wayfarer's Cairn",
-      "detail": "A nine-biome lookout on the meadow island headland. The cairn reads: Nine biomes. Roam free."
-    },
-    {
-      "title": "Living daylight",
-      "detail": "The world starts mid-morning at ClockTime 10.24 with open fog, then hands over to sunset and night on its own."
-    },
-    {
-      "title": "Glasswater Deeps",
-      "detail": "The open ocean between all seven islands, with a Y -18 reef, coral light, a shipwreck, buoys and a sub lane at Y -14."
-    },
-    {
-      "title": "Forest birdsong",
-      "detail": "The meadow now carries a looping bird bed; the canyon and frost ridge each have their own wind, so the legacy biomes are no longer silent."
-    },
-    {
-      "title": "Skyreach",
-      "detail": "An 860-stud floating island at Y 330 with an observatory, a gold high tor, a pool, a 340-stud waterfall, floating shards and cloud clusters. The Sky Manta cruises at Y 402, climbs to 472 with Space and settles just above the north pad with Shift; the 82-stud boarding prompt reaches the sky lane."
-    },
-    {
-      "title": "Seven shores",
-      "detail": "Every island carries a walkable sand beach, a translucent shallow shelf, two foam emitters, eight headland wedges and eight offshore skerries, so the waterline reads at speed and from the air. The v54 connected-world builder is retired; only its biome scene builders remain."
-    },
-    {
-      "title": "Skyreach Falls",
-      "detail": "A 340-stud waterfall pours off the floating island and fades into mist above the harbor; it is the landmark that makes the sky island readable from spawn."
-    },
-    {
-      "title": "Readable summon HUD and Mica arrival effect",
-      "detail": "The party panel moved out of the top-right corner, where the expedition atlas overlapped it, to a clear band directly below the atlas. The leader button reads SUMMON MICA for the deck leader and flips to RECALL MICA while the companion is out. The Mica companion summon plays a one-shot ring, vertical beam and ten-shard gather around the player in the leader colour; it lasts 0.9 s and never loops. The companion arrives behind-right and stands on the ground, clear of the camera axis. The live Play session showed the panel below the atlas, the SUMMON MICA button, the effect around the player and the companion behind-right; the open place was saved as version 178, not published."
-    },
-    {
-      "title": "A slow day and night over the village",
-      "detail": "One 45 minute day: 28 minutes of daylight and 17 of night. Brightness, ambient, outdoor ambient, both colour shifts, exposure, atmosphere and fog move together through nine key hours, so the light changes without a jump. Noon stays warm and unhurried, midnight is dark blue but the village and the paths still read under the lanterns. The mine and the cavern keep their own fixed dark look at every hour."
-    },
-    {
-      "title": "Pass 133: the mine has air",
-      "detail": "A landed pick throws dust and a pitched strike from a fixed pool of four, a loose core settles with a small low puff and a hum that follows the player's distance, and one loop four times a second looks at the whole mine for it. Twenty hits made no instance and the loop costs 0.00003 s of CPU per second of play."
-    }
+    "Card audit pass 79 closed on main: TEST ONLY 0 Studio Play frames; scripts/test/card_text_audit.py collects 431 player-visible card lane strings from real Luau code (rarities, families, roles, ability names, stat words, button labels, locked/not-met states, error lines and 43 look sentences), checks spelling, placeholder/debug words, Roster data match, mixed style and nil/empty screen states, and measures 922 fit rows at 320 px with the documented BuilderSans estimate (18 wrapped ability sentences, 0 clipped; look sentences not drawn on the phone); docs/CARD-TEXT-AUDIT.md has a table per problem class, fixes and taste calls; plain fixes: Ability fallback for blank ability pill and face, FindTruth rarity ? fallback, Mine mouth and Bottom of the mine zone capitalization, Mixed, Black and White heritage capitalization, Cards already started. full stop; 20 fail-first then focused 20 OK, card suite 1727 OK (skipped=34), proof ledger clean, QUEUE OK, count mirror 11238 Python tests."
   ],
   "not_proven": [
+    "Map audit pass 70 is evidence only: no failing test was fixed and no other lane source file was edited. Origin comparison uses fetched origin 5ce298add; final tree merged fresh origins 1eeb1d148, cdd981a7f, a54cb8bf2 and cc533e6b7. The 13 old map Pass 4-9 DeepWell tests fail at origin and pass after NPC 68 fixed DeepWellClient; NPC 69 fixed 51 more origin failures; 10 new merge regressions remain reported only. TEST ONLY, 0 Studio Play frames.",
+    "NPC audit pass 69 changes test mocks and one stale test assertion only; no Studio Play frame or live place run was made. Real Luau on PATH is the trusted setup; without Luau runtime NPC cases are skipped. Earlier pass Studio Play checklists remain owed on TahaLaptop. TEST ONLY.",
     "Map audit pass 69 does not confirm live Studio place contents or runtime floor; the checker compares the page to code and data tables only. Mine, parked items and non-enumerated trees, props, NPCs, seams, vehicle pads and discoveries are outside the page. TEST ONLY, 0 Studio Play frames.",
     "Map audit pass 68 real Studio Play proof owed on TahaLaptop: one ordered run spawn, Wellmouth door walk, travel and arrival one cue, return, Cutting House bench indoor bed, exact cinder and submerged border one bed, death and respawn one clean bed; 0 Studio Play frames here. Headless Luau proof uses Roblox API mocks around the real TravelDoors server and ZoneSoundscape modules. TEST ONLY.",
     "NPC audit pass 65 real Studio Play proof is owed on TahaLaptop (0 Studio Play frames from this cloud chat): check docs/NPC-AUDIT-PASS65.md items 1-5 for three items clear at 320x568/360x640, talk during wait countdown with no move or clip at end, hints queued under card page and shown one at a time after close, NPC teleported away mid prompt closing clean with hold released and same NPC talkable on return with no ghost box, and clean Output. TEST ONLY.",
@@ -2439,12 +2374,9 @@
     "NPC audit pass 67 real Studio Play proof owed on TahaLaptop (0 Studio Play frames here): check docs/NPC-AUDIT-PASS67.md four targets for DeepWell prompt hidden under card page/shop/outfitters and returning once after close in range; two-prompt nearer-wins at 320x568 with other showing after walk away and no stack/loss; 296x44 prompt button clear of stick, jump, bottom row and party card edge with near empty taps reaching camera; prompt waiting for travel wait line then showing once and stopping clean on travel away mid-wait; TEST ONLY.",
     "NPC audit pass 68 real Studio Play proof owed on TahaLaptop (0 Studio Play frames here): check DeepWell prompt behaviour still works after the safe connection change; earlier pass checklists still owed; TEST ONLY."
   ],
-  "source_hash": "a25714e1f256c1837d16c33dccbe18f4fe6378a7b6a066d395c951a4274646ae",
-  "content_hash": "41c79d2d15367c7f1b772294d78240ac5e78a6435bf10eb6fd5fb1f76552b659",
-  "notes": [
-    "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
-  ],
   "feed": [
+    "Map audit pass 70 landed: docs/SUITE-HEALTH.md final 11338 tests, 499 failures, 70 errors, 1592 skipped, 569 rows with fault/lane/origin status and counts; 559 at origin, 10 new merge regressions, 13 NPC 66 DeepWell regressions and 51 runtime failures fixed by origin passes; scripts/test/suite_health_check.py fails on drift; 20 fail-first drift rounds; 20 TEST ONLY ledger rows; count mirror 11338; evidence only, 0 Studio Play frames.",
+    "NPC audit pass 69 closed: 51 Luau-only NPC runtime failures fixed on the test side (44 People mock IsDescendantOf, 6 NpcTalk mock UserId and clock, 1 TalkBox stale assertion, 0 NPC code faults); with real Luau and without Luau both green; 20 fail-first then focused 20 OK; count mirror 11338; TEST ONLY 0 Studio Play frames.",
     "Map audit pass 69 landed: docs/WORLD-MAP.md world truth page with source per line, omissions list and scripts/test/world_map_check.py (clean OK, broken /tmp copy FAILED); linked from BUCK-HANDOFF/CURRENT-STATE, one BUCK heading; 20 fail-first then focused 20 OK, 20 TEST ONLY ledger rows; docs and tests only, 0 Studio Play frames.",
     "Map audit pass 68 landed on main: fix/tests 62b7b4726; prove-only ordered end-to-end travel and sound bed proof, map suite twice 2101 OK skipped=825 no flaky, all lane copy pairs listed, Arslan summary in doc; 20 fail-first then focused 20 OK, count mirror 11078 (origin 11058 + 20); 0 Studio Play frames; TahaLaptop Studio Play check owed.",
     "NPC audit pass 62 merged fresh origin main bed80a7a1 keeping both sides: pass 62 held-key prompt guard, hint banner clearance, ride snapshot across bumps and model relink kept with map 64 and card 73; merged count mirror 10775, focused 20 OK, all NPC 1252 OK (skipped=172), proof ledger clean, QUEUE OK; 0 Studio Play frames.",
@@ -2813,5 +2745,86 @@
     "NPC audit pass 67 fresh origin e8859a485 (card 78) kept both sides in d1daf61d3; final count mirror 11218 (origin 11198 + 20 pass 67 tests), focused 20 OK, all NPC 1347 OK (skipped=172), proof ledger clean, QUEUE OK; TEST ONLY 0 Studio Play frames.",
     "NPC audit pass 68 landed on main: fix/tests e59efb7ec on base 1eeb1d148; DeepWellClient safe keyed safeConnect fixes pass 66 nil Connect; old 13 Pass 4-9 tests pass again with pinned Luau 13/13; late-joining object, double connect and player leave mid-connect safe and quiet; one regression test per fixed nil and two plain cause lines for Arslan in docs/NPC-AUDIT-PASS68.md; 20 fail-first then focused 20 OK, pass 66/67 pins 20 OK each, all NPC 1367 OK (skipped=186); 20 TEST ONLY ledger rows; TEST ONLY, 0 Studio Play frames; TahaLaptop Studio Play checklist owed.",
     "NPC audit pass 68 fresh origin 42362e9e3 (card 79; pickaxe 114 and map 70 not present) kept both sides in 2b6e0a2ef; final count mirror 11258 (origin 11238 + 20 pass 68 tests), focused 20 OK, all NPC 1367 OK (skipped=186), proof ledger clean, QUEUE OK; TEST ONLY 0 Studio Play frames."
+  ],
+  "project": "Hidden Gems",
+  "tagline": "An original mining-and-collection adventure across seven island biomes, a continuous deep ocean, a volcano forge, a floating sky island and a three-tier descent.",
+  "build_version": 60,
+  "place_version": 381,
+  "updated": "2026-12-20",
+  "experience_url": "https://www.roblox.com/games/10782124458",
+  "nature": [
+    {
+      "title": "Ember Shelf",
+      "detail": "Warm basalt, crystal bluffs and a low amber fog at the top of the Cinder Descent."
+    },
+    {
+      "title": "Glasswater Grotto",
+      "detail": "A teal bioluminescent cavern with squeeze corridors and still reflective water. The Grotto field note stands in front of the neon heart rather than inside it."
+    },
+    {
+      "title": "Molten Abyssal Core",
+      "detail": "Black basalt, magma crust, a monumental geode and the dormant Abyssal Warden."
+    },
+    {
+      "title": "Sunken Lake",
+      "detail": "A full island with its own pond, dock, pine-ringed shore and a quiet place to watch the cycle change."
+    },
+    {
+      "title": "Frost Ridge",
+      "detail": "A frozen pond, ice spires, a snow obelisk and frost pines on a full island south-west of the harbor."
+    },
+    {
+      "title": "Redstone Canyon",
+      "detail": "Layered red mesas, a canyon arch and wild seams on their own island, with a loop trail back to the island dock."
+    },
+    {
+      "title": "Whispering Pines",
+      "detail": "A looping forest path, a stone shrine and the pines that give the west-north island its hush."
+    },
+    {
+      "title": "Wayfarer's Cairn",
+      "detail": "A nine-biome lookout on the meadow island headland. The cairn reads: Nine biomes. Roam free."
+    },
+    {
+      "title": "Living daylight",
+      "detail": "The world starts mid-morning at ClockTime 10.24 with open fog, then hands over to sunset and night on its own."
+    },
+    {
+      "title": "Glasswater Deeps",
+      "detail": "The open ocean between all seven islands, with a Y -18 reef, coral light, a shipwreck, buoys and a sub lane at Y -14."
+    },
+    {
+      "title": "Forest birdsong",
+      "detail": "The meadow now carries a looping bird bed; the canyon and frost ridge each have their own wind, so the legacy biomes are no longer silent."
+    },
+    {
+      "title": "Skyreach",
+      "detail": "An 860-stud floating island at Y 330 with an observatory, a gold high tor, a pool, a 340-stud waterfall, floating shards and cloud clusters. The Sky Manta cruises at Y 402, climbs to 472 with Space and settles just above the north pad with Shift; the 82-stud boarding prompt reaches the sky lane."
+    },
+    {
+      "title": "Seven shores",
+      "detail": "Every island carries a walkable sand beach, a translucent shallow shelf, two foam emitters, eight headland wedges and eight offshore skerries, so the waterline reads at speed and from the air. The v54 connected-world builder is retired; only its biome scene builders remain."
+    },
+    {
+      "title": "Skyreach Falls",
+      "detail": "A 340-stud waterfall pours off the floating island and fades into mist above the harbor; it is the landmark that makes the sky island readable from spawn."
+    },
+    {
+      "title": "Readable summon HUD and Mica arrival effect",
+      "detail": "The party panel moved out of the top-right corner, where the expedition atlas overlapped it, to a clear band directly below the atlas. The leader button reads SUMMON MICA for the deck leader and flips to RECALL MICA while the companion is out. The Mica companion summon plays a one-shot ring, vertical beam and ten-shard gather around the player in the leader colour; it lasts 0.9 s and never loops. The companion arrives behind-right and stands on the ground, clear of the camera axis. The live Play session showed the panel below the atlas, the SUMMON MICA button, the effect around the player and the companion behind-right; the open place was saved as version 178, not published."
+    },
+    {
+      "title": "A slow day and night over the village",
+      "detail": "One 45 minute day: 28 minutes of daylight and 17 of night. Brightness, ambient, outdoor ambient, both colour shifts, exposure, atmosphere and fog move together through nine key hours, so the light changes without a jump. Noon stays warm and unhurried, midnight is dark blue but the village and the paths still read under the lanterns. The mine and the cavern keep their own fixed dark look at every hour."
+    },
+    {
+      "title": "Pass 133: the mine has air",
+      "detail": "A landed pick throws dust and a pitched strike from a fixed pool of four, a loose core settles with a small low puff and a hum that follows the player's distance, and one loop four times a second looks at the whole mine for it. Twenty hits made no instance and the loop costs 0.00003 s of CPU per second of play."
+    }
+  ],
+  "source_hash": "a25714e1f256c1837d16c33dccbe18f4fe6378a7b6a066d395c951a4274646ae",
+  "content_hash": "928774dd9da470a62e7db973e62d83f0e7fe4f442953799a19ef3f3a7ff8b9b1",
+  "notes": [
+    "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ]
 }

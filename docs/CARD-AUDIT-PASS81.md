@@ -32,6 +32,6 @@ Base: `1620d9e78` (Card Audit Pass 80). Artifact commit `31b602afc`. TEST ONLY, 
 
 - 20 fail-first rounds were written and failed before the edits: `captures/card-audit-pass81/fail-first.log` (20 failures). Focused 20 after: `captures/card-audit-pass81/focused.log`.
 - Full card suite: `captures/card-audit-pass81/card-suite.log`.
-- `proof_ledger --check`: `captures/card-audit-pass81/proof-ledger.log`; `queue_check`: `captures/card-audit-pass81/queue.log`; lane status OK with count mirror 11318 Python tests.
-- 20 TEST ONLY ledger rows appended to `docs/PROOF-LEDGER.md` with artifact `31b602afc`; queue, handoff, where, current and Central-time FROM: BUCK board heading updated for Pass 81; `docs/OWNER-DECISIONS.md` stays at 23 rows.
-- Fresh origin check before push is logged in `captures/card-audit-pass81/merge-heading.log`; push is `HEAD:main`.
+- `proof_ledger --check`: `captures/card-audit-pass81/proof-ledger.log`; `queue_check`: `captures/card-audit-pass81/queue.log`; lane status OK with count mirror 11358 Python tests.
+- 20 TEST ONLY ledger rows appended to `docs/PROOF-LEDGER.md` with artifact `31b602afc`; queue, handoff, where, current and Central-time FROM: BUCK board heading updated for Pass 81; Pass 81 added no decision rows: `docs/OWNER-DECISIONS.md` had 23 rows at base, and after the fresh origin merge with pickaxe feel pass 115 it has 28 rows (rows 24 to 28 preserved) with its count mirror note updated to 11358.
+- Fresh origin check and merge: origin `02255e0a6` (pickaxe feel pass 115, Map Audit Pass 70, NPC audit pass 69) merged fresh keeping both sides; merged count mirror 11358 Python tests (origin 11338 + 20 Pass 81 tests); log `captures/card-audit-pass81/merge-heading.log`; push is `HEAD:main`.

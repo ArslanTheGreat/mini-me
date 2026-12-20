@@ -1,0 +1,18 @@
+{
+  "pass": 70,
+  "round": 18,
+  "title": "wrong card lane count",
+  "mutation": "| card | 7 | -> | card | 6 |",
+  "broken_exit": 1,
+  "broken_output": [
+    "SUITE HEALTH CHECK FAILED",
+    " - lane count for card: doc=6 real=7"
+  ],
+  "clean_exit": 0,
+  "clean_output": [
+    "SUITE HEALTH CHECK OK"
+  ],
+  "result": "PASS",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

@@ -45,8 +45,8 @@ class PickaxeFeelPass111Round03Test(unittest.TestCase):
         linked(self)
         doc = txt(DOC)
         labels = re.findall(r"^## \d+\. ([A-Z-]+) - ", doc, re.M)
-        self.assertEqual(labels, ["CURVE", "GRIP", "PRINTS", "BUILD", "MINE-HIT", "MINE-DRAG", "MINE-RESET", "SYNC", "ART", "SPACING", "TOAST", "GEMKIN", "SAVE", "TALK", "AWARD", "SHAPE", "TEXT-CASE", "TEXT-ROLE", "TEXT-BOND", "TEXT-HINT", "TEXT-DASH", "TEXT-PLACE", "TEXT-HERIT"])
-        self.assertEqual(len(set(labels)), 23)
+        self.assertEqual(labels, ["CURVE", "GRIP", "PRINTS", "BUILD", "MINE-HIT", "MINE-DRAG", "MINE-RESET", "SYNC", "ART", "SPACING", "TOAST", "GEMKIN", "SAVE", "TALK", "AWARD", "SHAPE", "TEXT-CASE", "TEXT-ROLE", "TEXT-BOND", "TEXT-HINT", "TEXT-DASH", "TEXT-PLACE", "TEXT-HERIT", "PARSE-MOVE", "MOVE-LAYER", "LIVE-PARTY", "GEMKIN-MAP", "MINING-DUP"])
+        self.assertEqual(len(set(labels)), 28)
         fast = doc[doc.index("Fast path"):doc.index("- This pass changes")]
         for lab in labels:
             self.assertIn(lab, fast)
