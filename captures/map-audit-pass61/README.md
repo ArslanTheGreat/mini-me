@@ -17,3 +17,12 @@ Checks:
 - Count mirror: 10414 (origin 10394 + 20 pass 61 tests) before any late origin merge.
 - Proof rounds `round-01` to `round-20` each hold `report.md`, `evidence.json` and `checks.log`; 20 `map pass 61` TEST ONLY ledger rows; doc `docs/MAP-AUDIT-PASS61.md`.
 - Real Studio Play proof on TahaLaptop is owed: 0 Studio Play frames in this cloud chat.
+
+
+## Merged checks after fresh origin `b2ab1200c`
+
+- Fresh origin `main` advanced to `b2ab1200c` (card audit passes 68 and 69, pickaxe feel pass 103, NPC audit pass 58) before push; merged keeping both sides in `6c1609645`.
+- `merged-focused.log`: `Ran 20 tests in 0.003s OK`.
+- `merged-map-suite.log`: `Ran 1961 tests in 0.857s OK (skipped=825)`.
+- `merged-pickaxe103-focused.log`, `merged-npc58-focused.log`, `merged-card69-focused.log`, `merged-card68-focused.log`: each `Ran 20 tests ... OK`.
+- Final count mirror 10495 (origin 10475 + 20); TravelDoors map/BETA byte-identical; PickaxeCarry and ToolOwn unchanged from origin and not edited by pass 61.
