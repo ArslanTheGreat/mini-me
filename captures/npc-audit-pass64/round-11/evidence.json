@@ -1,0 +1,10 @@
+{
+  "round": 11,
+  "title": "Disabled GuideHud clears and reenable republishes",
+  "fault": "A disabled GuideHud banner is not drawn and must clear the rect.",
+  "fix": "bannerVisible requires gui.Enabled; publish also clears when disabled.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

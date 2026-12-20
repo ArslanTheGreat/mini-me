@@ -1,0 +1,10 @@
+{
+  "round": 14,
+  "title": "Inactive old rect is not avoided",
+  "fault": "Talk box must not dodge an old rect when GuidanceHud says no banner is up.",
+  "fix": "Model shows inactive old rect ignored and active live rect avoided.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,10 @@
+{
+  "round": 3,
+  "title": "Hidden guide hides banner and clears rect",
+  "fault": "Edge menu hideGuide hid the guide panels but left the published banner rect live.",
+  "fix": "RenderStepped tracks guideHidden and banner visibility, hiding the banner and clearing or republishing the live rect.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

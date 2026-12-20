@@ -1,0 +1,10 @@
+{
+  "round": 10,
+  "title": "Guide hidden then restored republishes",
+  "fault": "Restoring the guide while a hint is busy must republish the live rect.",
+  "fix": "RenderStepped republishes on hidden to visible transition and clears on visible to hidden.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

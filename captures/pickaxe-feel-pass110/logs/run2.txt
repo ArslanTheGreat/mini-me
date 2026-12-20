@@ -2143,11 +2143,11 @@ Traceback (most recent call last):
   File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_ladder.py", line 86, in test_every_rung_borrows_one_of_the_five_meshes_we_own
     self.assertEqual(set(OWNED), used, "every owned mesh should mean at least one rung")
 AssertionError: Items in the first set but not the second:
-'void'
 'steel'
-'starter'
+'void'
+'titanium'
 'obsidian'
-'titanium' : every owned mesh should mean at least one rung
+'starter' : every owned mesh should mean at least one rung
 
 ======================================================================
 FAIL: test_the_r6_shoulder_is_the_only_visible_writer (test_pickaxe_motor_chain.PickaxeMotorChainTest.test_the_r6_shoulder_is_the_only_visible_writer)
@@ -2389,6 +2389,6 @@ AssertionError: {'wood': 'starter', 'stone': 'starter', 'c[114 chars]oid'} != {}
 -  'wood': 'starter'} : wood/stone -> starter, copper/iron -> steel, gold/crystal -> titanium, obsidian -> obsidian, uranium -> void
 
 ----------------------------------------------------------------------
-Ran 2521 tests in 3.939s
+Ran 2521 tests in 4.827s
 
 FAILED (failures=195, errors=56, skipped=227)

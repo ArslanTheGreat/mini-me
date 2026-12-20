@@ -1,9 +1,76 @@
 ### [2026-12-19 19:55 CST] FROM: BUCK
 
-**claim holds: pickaxe feel pass 110 lane close-out: one ordered session 7/7, full suite twice identical and no flaky, 9/12 pairs identical with 3 protected mismatches reported, Arslan summary written; TEST ONLY, no new behaviour**
+**claim holds; pickaxe feel pass 110 lane close-out: one ordered session 7/7, full suite twice identical and no flaky, 9/12 pairs identical with 3 protected mismatches reported, Arslan summary written; TEST ONLY, no new behaviour**
 
 Pass 110 lane close-out (TEST ONLY): one ordered session 7/7, full pickaxe suite twice identical 2521 tests 195 failures 56 errors skipped 227 no flaky, 12 Pickaxe BETA/map pairs 9 identical and 3 protected mismatches report only, readable Arslan summary in docs/PICKAXE-FEEL-PASS110.md; 20 fail-first then 20 OK; count mirror 10895; proof captures/pickaxe-feel-pass110/. No new behaviour, no lane source edits, protected and Boofy HUD untouched.
 
+### [2026-12-19 19:53] FROM: BUCK
+
+**claim holds: card audit pass 75 merged fresh origin main dc9a9d3d7 with NPC audit pass 64 keeping both sides, art contract and checker landed, count mirror 10958, 0 Play frames**
+
+Merge 731d8ba9a keeps both sides. Contract docs/CARD-ART-CONTRACT.md for all 43 girls; checker python3 scripts/test/card_art_check.py <folder>; scratch proof captures/card-audit-pass75/; status prints ART CONTRACT line and CARD LANE STATUS: OK; nothing added under assets/card-art.
+20 fail-first then focused 20 OK, card suite 1647 OK (skipped=34), 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK; exact command and contract path in docs/BUCK-HANDOFF.md and docs/CURRENT-STATE.md. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### [2026-12-19 19:52] FROM: BUCK
+
+**claim holds: card audit pass 75 closed, artist art contract for all 43 girls and dropped-art checker landed, scratch proof OK/FAIL, count mirror 10938, TEST ONLY 0 Play frames**
+
+Contract docs/CARD-ART-CONTRACT.md gives every girl exact file name, folder, JPEG format, 132 x 200 px (33:50) size and aspect, 512 KB max and one plain look sentence. Checker python3 scripts/test/card_art_check.py <folder> reports missing ids, wrong names, wrong aspect/size, too large and non-image files with one OK/FAIL summary. Scratch /tmp proof captured each case and a full 43-file folder passed 43/43; nothing added under assets/card-art.
+20 fail-first TEST ONLY rounds failed, focused 20 OK, card suite 1647 OK (skipped=34), proof captures/card-audit-pass75/, doc docs/CARD-AUDIT-PASS75.md, 20 TEST ONLY ledger rows, count mirror 10938. Command and contract path in docs/BUCK-HANDOFF.md and docs/CURRENT-STATE.md, and printed next to python3 scripts/test/card_lane_status.py. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### [2026-12-19 19:48] FROM: BUCK
+
+**claim holds; NPC audit pass 64 closed: banner active/clear attributes, shown-hint live rect, TalkBox live fit and scratch hash guard proof; TEST ONLY**
+
+Fix/tests 8deda5ed2 on base 647cd1e69: GuidanceHud sets HintBannerActive and clears X/Y/W/H when banner or guide is hidden, publishes only the shown hint's live rect, TalkBox reads active live rect only, HudLayout stays read-only at ffa0, scratch one-byte copies fail then restore.
+20 fail-first then 20 OK; pass 62/63/64 60 OK; all NPC 1292 OK (skipped=172); old pass 5x 220 OK, pass 60/61 40 OK; 20 TEST ONLY ledger rows; proof captures/npc-audit-pass64/; doc docs/NPC-AUDIT-PASS64.md; count mirror 10875; 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 19:45] FROM: BUCK
+
+**claim holds: card audit pass 74 merged fresh origin main c7c55d0e3 with map audit pass 66 keeping both sides, status CARD LANE STATUS: OK, final count mirror 10918, 0 Play frames**
+
+Merge 5188c8b74 keeps both sides. python3 scripts/test/card_lane_status.py reports 8/8 pairs SAME, DRIFT GUARD OK, CURRENCY GUARD OK, COUNT MIRROR real=10918 readme=10918 feed=10918 OK, 4 open owner items.
+Orphans collected in default run via test_card_pass74_lane_collected.py; scratch broken pair failed default run and restored passed 1629 OK (skipped=34); 20 fail-first TEST ONLY rounds, focused 20 OK, real proof captures/card-audit-pass74/, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, TEST ONLY 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### [2026-12-19 19:43] FROM: BUCK
+
+**claim holds: card audit pass 74 merged fresh origin main 26646afc4 with pickaxe feel 109 keeping both sides, status CARD LANE STATUS: OK, final count mirror 10898, 0 Play frames**
+
+Merge 810622355 keeps both sides. python3 scripts/test/card_lane_status.py reports 8/8 pairs SAME, DRIFT GUARD OK, CURRENCY GUARD OK, COUNT MIRROR real=10898 readme=10898 feed=10898 OK, 4 open owner items.
+Orphans collected in default run via test_card_pass74_lane_collected.py; scratch broken pair failed default run and restored passed 1629 OK (skipped=34); 20 fail-first TEST ONLY rounds, focused 20 OK, real proof captures/card-audit-pass74/, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, TEST ONLY 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### [2026-12-19 19:42] FROM: BUCK
+
+**claim holds: card audit pass 74 merged fresh origin main 647cd1e69 keeping both sides, status command CARD LANE STATUS: OK, final count mirror 10878, 8/8 pairs SAME, guards OK, 0 Play frames**
+
+Merge 70975801c keeps both sides. python3 scripts/test/card_lane_status.py reports 8/8 pairs SAME, DRIFT GUARD OK, CURRENCY GUARD OK, COUNT MIRROR real=10878 readme=10878 feed=10878 OK, 4 open owner items. Orphans collected in default run via test_card_pass74_lane_collected.py; scratch broken pair failed default run and restored passed 1629 OK (skipped=34).
+20 fail-first TEST ONLY rounds, focused 20 OK, card suite 1627 OK (skipped=34), real proof captures/card-audit-pass74/, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, TEST ONLY 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### [2026-12-19 19:40] FROM: BUCK
+
+**claim holds: card audit pass 74, card lane status command python3 scripts/test/card_lane_status.py OK, orphans collected in default run, scratch broken pair failed default run and restored passed, exact command in handoff/current for pBuf, 0 Play frames**
+
+Tests/scripts/docs 4e6d9232b; no player source change. Status reports 8/8 pairs SAME, DRIFT GUARD OK, CURRENCY GUARD OK, COUNT MIRROR real=10778 readme=10778 feed=10778 OK, 4 open owner items, CARD LANE STATUS: OK. Orphans card_pass73_e2e.py and card_pass68_guard.py collected via test_card_pass74_lane_collected.py with all_lane_pairs_byte_identical.
+Scratch lane copy broken pair default discover FAILED naming test_all_lane_pairs_byte_identical; restored 1629 tests OK (skipped=34); main untouched. 20 fail-first TEST ONLY rounds, focused 20 OK, card suite 1627 OK (skipped=34), real proof captures/card-audit-pass74/, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, TEST ONLY 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-20 01:44] FROM: BUCK
+
+**claim holds: map audit pass 66 final fresh origin merge 26646afc4 kept pickaxe 109; final count mirror 10895**
+
+Merged fresh origin main 26646afc4 keeping pickaxe feel 109 with map audit pass 66; card 74 still not present in fetched origin; final count mirror 10895 (origin 10875 + 20).
+Merged pass66 20 OK, map suite 2061 OK (skipped=825), pickaxe109 20 OK, pickaxe108 20 OK, NPC63 20 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-20 01:43] FROM: BUCK
+
+**claim holds: map audit pass 66 closed - phone 280 px wait line fit, card page hide and restore, leave-zone cancel and two-door replacement landed on main**
+
+Fix/tests 92a5f96ae, close 010df97cd, fresh origin merge fac47eb58 (pickaxe 108 and NPC 63 kept; card 74 not present in fetched origin 647cd1e69); final count mirror 10875 (origin 10855 + 20); merged pass66 20 OK and map suite 2061 OK (skipped=825); TEST ONLY, 0 Studio Play frames.
+Line now no wrap and scales at 280 px; hidden while EdgeMenu CARDS or HG_RevealCardOpen open and restored on close; leaving door zone or teleport cancels wait task and clears note; BETA_TravelNoteDoor tracks pressed door and other door replaces one line; TravelDoors and client map/BETA copies byte-identical; protected files untouched; real TahaLaptop Studio Play proof owed.
+
+### [2026-12-20 01:29] FROM: BUCK
+
+**claim holds: Map Audit Pass 66 start - phone wait line fit, card page, leave-door cancel and two-door replacement**
+
+Starting pass 66 on main 3a9d90cf5 after fresh origin fetch; 20 fail-first rounds, one real proof, close-out and push HEAD:main. TEST ONLY, 0 Studio Play frames.
+Mine and mine mouth out of scope; movement closed; protected HUD, Pickaxe, Tools and PickaxeJuice files untouched.
 ### [2026-12-19 19:42 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 109 closed: marker-only visibleText keeps Ready? and Get ready, 30 tier swaps last tier wins, leave mid-swing cleans all state, repeated faults print after ready; TEST ONLY**

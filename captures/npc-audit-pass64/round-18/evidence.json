@@ -1,0 +1,10 @@
+{
+  "round": 18,
+  "title": "Guard stays and HudLayout stays read-only",
+  "fault": "HudLayout must stay read-only for good and the hash guard stays in place.",
+  "fix": "Manifest has 26 hashes matching live; HudLayout beta and map both keep pass 63 hash ffa0 and no pass 64 edit.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

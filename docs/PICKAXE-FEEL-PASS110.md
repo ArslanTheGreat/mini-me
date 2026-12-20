@@ -95,3 +95,7 @@ Close-out commit `75a462cfc`. Lane close-out, no new behaviour, no lane source e
 2. Drop, pickup, teleport stowed, die and respawn, rejoin same save.
 3. All eight tiers and phone layout; lantern silent; two players at one seam.
 4. 30 tier swaps, leave mid-swing, Ready? and Get ready show, faults print after ready, no markers. R6 only, C0 only.
+
+### Fresh origin merge
+
+Merged fresh origin main `ecb67e624` (18 commits: card audit pass 75, NPC audit pass 64, map audit pass 66 and card pass 74/75) keeping both sides. No pickaxe lane or protected file changed by the merge; conflicts resolved as union in board, handoff, where-we-are, current-state and progress feed, duplicate identical progress checks removed, README and count mirror regenerated to 10895 tests. All pass 110 checks rerun after merge.

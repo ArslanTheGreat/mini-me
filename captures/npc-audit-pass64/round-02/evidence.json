@@ -1,0 +1,10 @@
+{
+  "round": 2,
+  "title": "Publish only a drawn banner",
+  "fault": "Banner attributes could present a rect while the banner was hidden or the guide GUI was off.",
+  "fix": "publishHintBanner now requires hintBannerRef.Visible, gui.Enabled and guide not hidden; otherwise it clears the rect.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

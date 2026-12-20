@@ -176,13 +176,39 @@ local guideClose = CloseButton.make(guidePanel)
 -- camera swaps and viewport changes (some devices did not fire ViewportSize on rotate).
 -- Pass 63 target 1: layout runs before hintBanner is built, so keep a forward reference to it.
 local hintBannerRef = nil
+local hintBannerRect = nil
+local guideHidden = false
+-- Pass 64 target 1: clear the published rect when no banner is on screen.
+local function clearHintBanner()
+	gui:SetAttribute("HintBannerActive", false)
+	gui:SetAttribute("HintBannerX", 0)
+	gui:SetAttribute("HintBannerY", 0)
+	gui:SetAttribute("HintBannerW", 0)
+	gui:SetAttribute("HintBannerH", 0)
+end
+-- Pass 64 target 2: the published rect always comes from the live banner layout.
+local function bannerRectNow()
+	local camera = workspace.CurrentCamera
+	local viewport = camera and camera.ViewportSize or Vector2.new(320, 568)
+	local vp = HudLayout.viewport(viewport.X, viewport.Y)
+	local width = HudLayout.guidePanel(vp).w
+	local hbw = math.min(420, math.max(240, width - 24))
+	return { x = (vp.w - hbw) / 2, y = 64, w = hbw, h = 30 }
+end
 -- Pass 63 target 1: publish the banner rect on GuideHud for the talk box to read.
 local function publishHintBanner(hb)
+	-- Pass 64 target 1: only a banner that is actually drawn publishes a live rect.
+	if not hintBannerRef or not hintBannerRef.Visible or not gui.Enabled or guideHidden then
+		clearHintBanner()
+		return
+	end
+	gui:SetAttribute("HintBannerActive", true)
 	gui:SetAttribute("HintBannerX", hb.x)
 	gui:SetAttribute("HintBannerY", hb.y)
 	gui:SetAttribute("HintBannerW", hb.w)
 	gui:SetAttribute("HintBannerH", hb.h)
 end
+clearHintBanner()
 local function layout()
 	local camera = workspace.CurrentCamera
 	local viewport = camera and camera.ViewportSize or Vector2.new(320, 568)
@@ -203,6 +229,7 @@ local function layout()
 	-- Pass 63 target 1: GuidanceHud owns and publishes its banner rect so the talk box and banner never overlap.
 	local hbw = math.min(420, math.max(240, width - 24))
 	local hb = { x = (vp.w - hbw) / 2, y = 64, w = hbw, h = 30 }
+	hintBannerRect = hb
 	publishHintBanner(hb)
 	if hintBannerRef then
 		hintBannerRef.Size = UDim2.fromOffset(hb.w, hb.h)
@@ -289,6 +316,8 @@ local function clearHints()
 	hintBusy = false
 	hintBanner.Text = ""
 	hintBanner.Visible = false
+	-- Pass 64 target 1: no banner is up, so the published rect is cleared.
+	clearHintBanner()
 	pcall(function()
 		gui:SetAttribute("HintText", "")
 	end)
@@ -304,6 +333,8 @@ local function showNextHint()
 	local text = table.remove(hintQueue, 1)
 	hintBanner.Text = text
 	hintBanner.Visible = true
+	-- Pass 64 target 2: publish the shown banner's rect, never a queued hint's stale rect.
+	publishHintBanner(hintBannerRect or bannerRectNow())
 	pcall(function()
 		gui:SetAttribute("HintText", text)
 	end)
@@ -317,6 +348,8 @@ local function showNextHint()
 		end
 		hintBanner.Visible = false
 		hintBusy = false
+		-- Pass 64 target 1: the banner is down until the next queued hint shows.
+		clearHintBanner()
 		showNextHint()
 	end)
 end
@@ -583,6 +616,17 @@ RunService.RenderStepped:Connect(function(dt)
 	end
 	local edge = playerGui:GetAttribute("EdgeMenu")
 	local hideGuide = type(edge) == "string" and edge ~= ""
+	-- Pass 64 target 1: when the guide is hidden, the banner is down and its rect is cleared.
+	guideHidden = hideGuide
+	local bannerVisible = hintBusy and not hideGuide and gui.Enabled
+	if hintBannerRef and hintBannerRef.Visible ~= bannerVisible then
+		hintBannerRef.Visible = bannerVisible
+		if bannerVisible then
+			publishHintBanner(hintBannerRect or bannerRectNow())
+		else
+			clearHintBanner()
+		end
+	end
 	panel.Visible = not hideGuide
 	guideButton.Visible = not hideGuide
 	guidePanel.Visible = guideOpen and not hideGuide

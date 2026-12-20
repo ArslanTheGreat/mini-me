@@ -1,0 +1,350 @@
+EEEEEEEEEEEEEEEEEEEE
+======================================================================
+ERROR: test_fix (test_map_pass66_round01.MapPass66Round01.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round01.py", line 34, in test_fix
+    self.assertIn(needle, proof(PHONE))
+                          ^^^^^^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round01.py", line 22, in proof
+    return p.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass66/phone-fit-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round02.MapPass66Round02.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round02.py", line 26, in test_fix
+    s = proof(PHONE)
+        ^^^^^^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round02.py", line 22, in proof
+    return p.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass66/phone-fit-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round03.MapPass66Round03.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round03.py", line 26, in test_fix
+    s = proof(PHONE)
+        ^^^^^^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round03.py", line 22, in proof
+    return p.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass66/phone-fit-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round04.MapPass66Round04.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round04.py", line 34, in test_fix
+    self.assertIn("CARD_PAGE_HIDDEN=1", proof(CARD))
+                                        ^^^^^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round04.py", line 22, in proof
+    return p.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass66/card-page-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round05.MapPass66Round05.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round05.py", line 26, in test_fix
+    s = proof(CARD)
+        ^^^^^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round05.py", line 22, in proof
+    return p.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass66/card-page-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round06.MapPass66Round06.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round06.py", line 26, in test_fix
+    s = proof(CARD)
+        ^^^^^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round06.py", line 22, in proof
+    return p.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass66/card-page-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round07.MapPass66Round07.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round07.py", line 33, in test_fix
+    self.assertIn("LEAVE_ZONE_CLEARED=1", proof(LEAVE))
+                                          ^^^^^^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round07.py", line 22, in proof
+    return p.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass66/leave-zone-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round08.MapPass66Round08.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round08.py", line 26, in test_fix
+    s = proof(LEAVE)
+        ^^^^^^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round08.py", line 22, in proof
+    return p.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass66/leave-zone-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round09.MapPass66Round09.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round09.py", line 26, in test_fix
+    s = proof(LEAVE)
+        ^^^^^^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round09.py", line 22, in proof
+    return p.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass66/leave-zone-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round10.MapPass66Round10.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round10.py", line 33, in test_fix
+    self.assertIn("TWO_DOOR_OLD_TASK_STOPPED=1", proof(TWODOOR))
+                                                 ^^^^^^^^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round10.py", line 22, in proof
+    return p.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass66/two-door-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round11.MapPass66Round11.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round11.py", line 26, in test_fix
+    s = proof(TWODOOR)
+        ^^^^^^^^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round11.py", line 22, in proof
+    return p.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass66/two-door-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round12.MapPass66Round12.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round12.py", line 26, in test_fix
+    s = proof(TWODOOR)
+        ^^^^^^^^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round12.py", line 22, in proof
+    return p.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass66/two-door-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round13.MapPass66Round13.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round13.py", line 26, in test_fix
+    r = proof()
+        ^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round13.py", line 22, in proof
+    return p.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass66/real-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round14.MapPass66Round14.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round14.py", line 28, in test_fix
+    r = proof()
+        ^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round14.py", line 22, in proof
+    return p.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass66/real-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round15.MapPass66Round15.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round15.py", line 39, in test_fix
+    self.assertIn("PASS66 REAL PROOF OK", proof())
+                                          ^^^^^^^
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round15.py", line 22, in proof
+    return p.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/captures/map-audit-pass66/real-proof.log'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round16.MapPass66Round16.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round16.py", line 26, in test_fix
+    d = DOC.read_text(encoding="utf-8")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/docs/MAP-AUDIT-PASS66.md'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round17.MapPass66Round17.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round17.py", line 26, in test_fix
+    d = DOC.read_text(encoding="utf-8")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/docs/MAP-AUDIT-PASS66.md'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round18.MapPass66Round18.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round18.py", line 26, in test_fix
+    d = DOC.read_text(encoding="utf-8")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/docs/MAP-AUDIT-PASS66.md'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round19.MapPass66Round19.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round19.py", line 26, in test_fix
+    d = DOC.read_text(encoding="utf-8")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/docs/MAP-AUDIT-PASS66.md'
+
+======================================================================
+ERROR: test_fix (test_map_pass66_round20.MapPass66Round20.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass66_round20.py", line 26, in test_fix
+    d = DOC.read_text(encoding="utf-8")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/chats/5a745508130e183a293dc2fd/docs/MAP-AUDIT-PASS66.md'
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.007s
+
+FAILED (errors=20)

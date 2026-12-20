@@ -1,0 +1,10 @@
+{
+  "round": 7,
+  "title": "Two hints same frame publish shown one",
+  "fault": "Two hints on one frame must not mismatch attributes and drawn banner.",
+  "fix": "Queue shows the first hint and publishes its rect; the second only queues and cannot overwrite the live rect.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

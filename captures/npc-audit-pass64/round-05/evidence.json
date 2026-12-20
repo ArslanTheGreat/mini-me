@@ -1,0 +1,10 @@
+{
+  "round": 5,
+  "title": "Timer hide clears then next hint publishes",
+  "fault": "Banner timer hide did not clear the rect before showing the next hint.",
+  "fix": "Timer hides, clears attributes, then showNextHint publishes the live rect after setting text and Visible.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

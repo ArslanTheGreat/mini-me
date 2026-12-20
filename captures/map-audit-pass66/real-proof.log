@@ -1,0 +1,67 @@
+[TravelDoors] client ready
+PHONE_FIT_SOURCE=OK
+PHONE_280_FIT=1
+PHONE_WIDTH=256
+PHONE_HEIGHT=44
+PHONE_NO_WRAP=1
+PHONE_NO_CLIP=1
+PHONE_WAIT_8=Wait 8 more seconds...
+PHONE_READABLE_8=1
+PHONE_WAIT_1=Wait 1 more seconds...
+PHONE_READABLE_1=1
+PASS66 PHONE FIT PROOF OK: Wait 8 and Wait 1 fit the existing HG_TravelLine at 280 px, no wrap and no clipping
+CARD_PAGE_EDGE_CARDS_HIDDEN=1
+CARD_PAGE_HIDDEN=1
+CARD_PAGE_NO_OVERLAY=1
+CARD_PAGE_NOT_UNDER=1
+CARD_PAGE_LATE_NOTE=1
+CARD_PAGE_RESTORED=1
+CARD_PAGE_CORRECT_AFTER_CLOSE=1
+CARD_PAGE_REVEAL_HIDDEN=1
+CARD_PAGE_REVEAL_RESTORED=1
+PASS66 CARD PAGE PROOF OK: wait line hidden while EdgeMenu CARDS or reveal card open, never over or under the page, restored with current note after close
+TWO_DOOR_SINGLE_LINE=1
+TWO_DOOR_NO_STACK=1
+TWO_DOOR_REPLACED_CLIENT=1
+PASS66 TWO DOOR PROOF OK: only the pressed door wait line shows, the other door replaces it and never stacks two lines
+NO_NEW_HUD_FILE=1
+PROTECTED_UNTOUCHED=1
+TEST_ONLY=1
+PASS66 CLIENT PROOF OK
+
+REAL TravelDoors.luau LOADED: place=107283362385679
+[TravelDoors] WELLMOUTH built at table: 0x00005d90917766d0 -> place 102583151469622, clear height 8.00 studs
+[TravelDoors] LOST MERIDIAN built at table: 0x00005d9091776670 -> place 86033568702773, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 107283362385679: 2 built, 0 adopted, 2 standing
+[TravelDoors] no Save module in place 107283362385679, nothing to write for TwoDoor
+[TravelDoors] asked Roblox to move TwoDoor to WELLMOUTH (102583151469622)
+WAIT_DOOR_A=1
+WAIT_DOOR_B=1
+TWO_DOOR_NOTE_DOOR=B
+TWO_DOOR_REPLACED_SERVER=1
+TWO_DOOR_OLD_TASK_STOPPED=1
+PASS66 TWO DOOR SERVER PROOF OK: door A wait replaced by door B, one task and one line for pressed door
+[TravelDoors] no Save module in place 107283362385679, nothing to write for Leaver
+[TravelDoors] asked Roblox to move Leaver to WELLMOUTH (102583151469622)
+[TravelDoors] REFUSED TwoDoor -> WELLMOUTH (102583151469622): the player is still in this server after the call, so the jump did not happen
+LEAVE_ZONE_CLEARED=1
+LEAVE_DOOR_ZONE_CANCEL=1
+LEAVE_PROMPT_HIDDEN_CLEAR=1
+LEAVE_ZONE_TASK_STOPPED=1
+LEAVE_ZONE_NO_TICKS_AFTER=1
+LEAVE_ZONE_NO_STALE_WAIT=1
+[TravelDoors] no Save module in place 107283362385679, nothing to write for TeleportLeaver
+[TravelDoors] asked Roblox to move TeleportLeaver to WELLMOUTH (102583151469622)
+[TravelDoors] REFUSED Leaver -> WELLMOUTH (102583151469622): the player is still in this server after the call, so the jump did not happen
+LEAVE_TELEPORT_CANCEL=1
+PASS66 LEAVE PROOF OK: leaving the door zone or teleporting away cancels the wait task and clears the wait line, no stale Wait N remains
+NO_NEW_HUD_FILE=1
+PROTECTED_UNTOUCHED=1
+TEST_ONLY=1
+PASS66 SERVER PROOF OK
+
+PASS66 REAL PROOF OK: phone wait line fit, card page hidden and restored, leave door or zone cancels line and task, two doors replace one line without stacking
+NO_NEW_HUD_FILE=1
+PROTECTED_UNTOUCHED=1
+TEST_ONLY=1
