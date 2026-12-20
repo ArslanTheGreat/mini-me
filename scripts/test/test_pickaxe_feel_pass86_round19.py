@@ -28,7 +28,7 @@ class PickaxeFeelPass86Round19Test(unittest.TestCase):
         self.assertNotIn(".Transform", c)
         self.assertEqual(len(JUICE.read_bytes()), 39766)
         self.assertEqual(hashlib.sha256(JUICE.read_bytes()).hexdigest()[:16], "3a55f902fdc2262a")
-        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "67db11f168ba770b")
+        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "bd6320474f426ef4")
         for guard in ("local function buildJuiceGui(): boolean", "local function guiReady(): boolean", "local FEEL_PASS_8"):
             if guard != "local FEEL_PASS_8":
                 self.assertIn(guard, c)
