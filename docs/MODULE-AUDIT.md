@@ -84,7 +84,7 @@ All 5 faults are left for the owner; none was edited. File paths are from the ca
 
 ## Close-out
 
-Pass 114 is TEST ONLY: audit script, combined runner, tests, captures, doc and close-out only. `proof_ledger.py --check` passes. `queue_check` passes (`QUEUE OK`). Count mirror is 11178 (updated after fresh origin merge note below). 20 `pickaxe feel pass 114` TEST ONLY ledger rows.
+Pass 114 is TEST ONLY: audit script, combined runner, tests, captures, doc and close-out only. `proof_ledger.py --check` passes. `queue_check` passes (`QUEUE OK`). Count mirror is 11238 (updated after fresh origin merge note below). 20 `pickaxe feel pass 114` TEST ONLY ledger rows.
 
 - Fail-first: `Ran 20 tests ... FAILED (failures=20)` in `captures/pickaxe-feel-pass114/logs/fail-first.txt`.
 - After audit, doc and links: `Ran 20 tests ... OK` in `captures/pickaxe-feel-pass114/logs/tests.txt`.
@@ -94,4 +94,4 @@ Pass 114 is TEST ONLY: audit script, combined runner, tests, captures, doc and c
 
 ## Merge note
 
-Fresh origin merge note is appended at close-out.
+Merged fresh origin main `1eeb1d148` (card audit pass 78, map audit pass 69 and NPC audit pass 67) into pickaxe feel pass 114 keeping both sides: board headings, handoff, current state and where-we-are are the union, progress checks deduped, README refreshed by `maintain.py --write --tests 11238`. The 553 `.luau` files and module audit results are unchanged: 547 clean modules, 6 fault modules, 5 faults left (4 missing-target, 0 case-mismatch, 1 duplicate-name), 225 modules nothing requires. Count mirror after merge is 11238.

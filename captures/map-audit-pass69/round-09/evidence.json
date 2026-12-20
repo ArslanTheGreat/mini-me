@@ -1,0 +1,11 @@
+{
+  "pass": 69,
+  "round": 9,
+  "title": "Cutting House bench and cinder border spots",
+  "detail": "Cutting House bench, Deepworks base and cinder/submerged border appear with exact coordinates and AreaLight/Deepworks source.",
+  "result": "PASS",
+  "test": "scripts/test/test_map_pass69_round09.py",
+  "commit": "397829d02",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

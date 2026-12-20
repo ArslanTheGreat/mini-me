@@ -1,0 +1,18 @@
+=== SCRATCH COPY /tmp/card-art-pass78-scratch ===
+BETA CardArtIds sha: 7a38daa4f51440fb36bd7c48381c112f2ea7a5b20353fa3b40ef7166e82e6878
+map  CardArtIds sha: 7a38daa4f51440fb36bd7c48381c112f2ea7a5b20353fa3b40ef7166e82e6878
+--- coverage checker on scratch copy ---
+NO ID sable: sable.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+HAS ID mica = 90345925998487
+FALLBACK: 21 girls with no id draw the drawn card with no error.
+CARD ART IDS CHECK: OK - 22/43 ids present, 21 draw the fallback
+--- real CardArt.luau under Luau 0.751: sable has no id ---
+luau exit 0
+  [CardArt] 22 of 43 cards have a painted picture
+  sable hasPicture=false
+  sable artMode=drawn
+  sable artImage=""
+  sable artAssetPath=assets/card-art/sable.jpg
+  sable pcall ok=true error=nil
+  mica hasPicture=true artMode=picture
+  FALLBACK PROOF OK - sable has no id, hasPicture=false, artMode=drawn, the drawn card is shown with no error

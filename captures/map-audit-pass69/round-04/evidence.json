@@ -1,0 +1,11 @@
+{
+  "pass": 69,
+  "round": 4,
+  "title": "Door pair ends and shared 8 s cooldown",
+  "detail": "Door pairs table names all three pairs, both door-end coordinates, and the shared 8 s cooldown from Warp.CooldownSeconds.",
+  "result": "PASS",
+  "test": "scripts/test/test_map_pass69_round04.py",
+  "commit": "397829d02",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

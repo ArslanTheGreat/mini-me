@@ -4,6 +4,33 @@
 
 Module audit: docs/MODULE-AUDIT.md. Tool scripts/test/luau_module_audit.py walked all 553 .luau files in beta and map projects: 547 clean modules, 6 fault modules, 5 faults left (4 missing targets, 0 case mismatches, 1 duplicate name), 0 fixed; 225 modules nothing requires. Combined command python3 scripts/luau_audits.py ends with one LUAU AUDITS OK or LUAU AUDITS FAIL line; currently FAIL because 5 movement parse faults and 5 module faults remain. Movement, mine, Boofy HUD, protected tier, Pickaxe, Tools and PickaxeJuice untouched. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
+### [2026-12-19 22:11 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 67 merged fresh origin card audit pass 78 keeping both sides, final count mirror 11218 (TEST ONLY)**
+
+Fresh origin e8859a485 (card 78) merged in d1daf61d3 keeping both sides; merged focused pass 67 20 OK and all NPC 1347 OK (skipped=172); prior pass 67 close-out and card 78 both kept.
+Final count mirror 11218 (origin 11198 + 20 pass 67 tests); DeepWellClient BETA/map byte-identical; read-only 26-hash guard matches; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### [2026-12-19 22:09 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 67 closed: DeepWell prompt page gate, two-prompt nearer-wins arbitration, phone touch clearance and travel wait gate (TEST ONLY)**
+
+Fix/tests 71dfa6175 on base b0fddc0f7; fresh origin 5ce298add (pickaxe 113, map 69; card 78 not present) merged keeping both sides in 59073a4ea; count mirror 11198; 20 fail-first then 20 OK; pass 66 pins 20 OK; all NPC 1347 OK (skipped=172).
+DeepWellClient BETA and map byte-identical; GuidanceHud, HudLayout and other 11 read-only names untouched; 26-hash guard matches; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 21:57] FROM: BUCK
+
+**claim holds: card audit pass 78 closed with upload fill-in sheet for 21 missing ids, ids apply script dry-run then apply into both CardArtIds copies, coverage checker with scratch drawn fallback proof, and lane status ART FILES 0/43, IDS 22/43, TEST ONLY 0 Play frames**
+
+Artifact 47b6f32ef. docs/CARD-ART-UPLOAD.md has one row per girl, 21 missing first with none a blank Roblox id column and do not invent an id; scripts/test/card_art_ids_apply.py dry-runs by default, writes both CardArtIds.luau copies with --apply, refuses blank, duplicate, invalid or stale ids, re-runs coverage and rolls back on failure; scripts/test/card_art_ids_check.py lists HAS ID and NO ID girls and says no-id girls draw the drawn card with no error; fallback proved on /tmp/card-art-pass78-scratch with real CardArt.luau under Luau.
+Lane status prints ART FILES 0/43, IDS 22/43. 20 fail-first then focused 20 OK, card suite passed (skipped=34), 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, captures/card-audit-pass78/, doc docs/CARD-AUDIT-PASS78.md. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; no id invented and no real art file. Outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer, HUD toast 16 against server 14 where server 14 is right reported only.
+
+### [2026-12-20 03:58] FROM: BUCK
+
+**claim holds: Map Audit Pass 69 world truth page docs/WORLD-MAP.md with live code checker and 20 fail-first rounds**
+
+Target 1-4 done: docs/WORLD-MAP.md, omissions list, scripts/test/world_map_check.py (clean OK, broken /tmp copy FAILED), links in BUCK-HANDOFF and CURRENT-STATE.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; docs and tests only, no game value changed.
+
 ### [2026-12-19 21:53 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 113 parse audit docs/PARSE-AUDIT.md: 553 Luau files, 548 clean, 5 movement faults left for owner**

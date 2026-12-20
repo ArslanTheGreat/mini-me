@@ -1,0 +1,12 @@
+{
+  "round": 6,
+  "title": "Target 1 close order hook paths",
+  "area": "Target 1",
+  "fault": "Source pins for refresh, signals, Heartbeat and PromptHidden cleanup. could fail without the pass 67 gate.",
+  "fix": "Source pins prove close-order signals and refresh hooks.",
+  "fix_commit": "71dfa6175",
+  "base_merge": "b0fddc0f7",
+  "merge_commit": "59073a4ea",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

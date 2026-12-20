@@ -1,0 +1,12 @@
+{
+  "round": 18,
+  "title": "Target 4 travel away mid-wait stops clean",
+  "area": "Target 4",
+  "fault": "Model: zero shows and no ghost after line clears; source pins clear selected prompt. could fail without the pass 67 gate.",
+  "fix": "Travel-away mid-wait model proves zero shows and no ghost prompt.",
+  "fix_commit": "71dfa6175",
+  "base_merge": "b0fddc0f7",
+  "merge_commit": "59073a4ea",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

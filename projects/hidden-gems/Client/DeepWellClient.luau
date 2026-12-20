@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local ProximityPromptService = game:GetService("ProximityPromptService")
+local RunService = game:GetService("RunService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -903,11 +904,13 @@ end
 
 -- Pass 66 target 2: the Deep Well world prompt gets a touch button in clear air, so it can
 -- share a 320 x 568 phone with the hint banner, talk box and travel line with no crossing.
+-- Pass 67 target 3: keep the prompt button input inside its 44 px plate only.
 local promptGui = Instance.new("ScreenGui")
 promptGui.Name = "HG_DeepWellPrompt"
 promptGui.ResetOnSpawn = false
 promptGui.IgnoreGuiInset = false
 promptGui.DisplayOrder = 6
+promptGui.Enabled = false
 promptGui.Parent = playerGui
 
 local wellPromptButton = Instance.new("TextButton")
@@ -921,6 +924,7 @@ wellPromptButton.Font = Enum.Font.BuilderSansBold
 wellPromptButton.TextSize = 15
 wellPromptButton.TextWrapped = true
 wellPromptButton.AutoButtonColor = false
+wellPromptButton.Active = true
 wellPromptButton.Visible = false
 wellPromptButton.Parent = promptGui
 corner(wellPromptButton, 10)
@@ -928,6 +932,119 @@ stroke(wellPromptButton, 2, Color3.fromRGB(176, 132, 242))
 
 local selectedWellPrompt = nil
 local heldWellPress = nil
+local otherShownPrompts = {}
+local suppressedOtherStyle = {}
+
+-- Pass 67 target 1: a full page hides the Deep Well prompt. Card page, shop and outfitters
+-- all claim EdgeMenu; the reveal overlay and the card collection page are checked too.
+local function pageOpenNow(): boolean
+	local okEdge, edge = pcall(function()
+		return playerGui:GetAttribute("EdgeMenu")
+	end)
+	if okEdge and type(edge) == "string" and edge ~= "" then
+		return true
+	end
+	local okReveal, revealFlag = pcall(function()
+		return playerGui:GetAttribute("HG_RevealCardOpen")
+	end)
+	if okReveal and (revealFlag == true or revealFlag == "true") then
+		return true
+	end
+	local okField, fieldOpen = pcall(function()
+		local bag = playerGui:FindFirstChild("FieldBag")
+		return bag ~= nil and bag:IsA("ScreenGui") and bag.Enabled == true
+	end)
+	if okField and fieldOpen then
+		return true
+	end
+	local okCards, cardsOpen = pcall(function()
+		local cards = playerGui:FindFirstChild("GirlCards")
+		if not cards or not cards:IsA("ScreenGui") or cards.Enabled == false then
+			return false
+		end
+		local page = cards:FindFirstChild("Collection", true)
+		return page ~= nil and page:IsA("GuiObject") and page.Visible == true
+	end)
+	if okCards and cardsOpen then
+		return true
+	end
+	return (screen ~= nil and screen.Visible == true) or (reveal ~= nil and reveal.Visible == true)
+end
+
+-- Pass 67 target 4: the travel wait line holds the Deep Well prompt until it clears.
+local function travelWaitActive(): boolean
+	local ok, active = pcall(function()
+		local lineGui = playerGui:FindFirstChild("HG_TravelLine")
+		if not lineGui or not lineGui:IsA("ScreenGui") or lineGui.Enabled == false then
+			return false
+		end
+		local label = lineGui:FindFirstChildWhichIsA("TextLabel", true)
+		if not label or label.Visible == false or label.Parent == nil then
+			return false
+		end
+		local text = label.Text
+		if type(text) ~= "string" or string.match(text, "%S") == nil then
+			return false
+		end
+		return string.match(text, "^%s*Wait ") ~= nil
+	end)
+	return ok and active == true
+end
+
+local function promptAlive(prompt): boolean
+	local ok, alive = pcall(function()
+		return prompt ~= nil and typeof(prompt) == "Instance" and prompt:IsA("ProximityPrompt")
+			and prompt.Parent ~= nil and prompt:IsDescendantOf(workspace) and prompt.Enabled ~= false
+	end)
+	return ok and alive == true
+end
+
+local function promptDistance(prompt): number
+	local ok, d = pcall(function()
+		if not promptAlive(prompt) then
+			return math.huge
+		end
+		local ch = player.Character
+		local root = ch and ch:FindFirstChild("HumanoidRootPart")
+		local rootPos = root and root:IsA("BasePart") and root.Position or nil
+		if not rootPos then
+			return math.huge
+		end
+		local parent = prompt.Parent
+		local pos = nil
+		if parent and parent:IsA("BasePart") then
+			pos = parent.Position
+		elseif parent and parent:IsA("Attachment") then
+			pos = parent.WorldPosition
+		elseif parent and parent:IsA("Model") then
+			pos = parent:GetPivot().Position
+		end
+		if not pos then
+			return math.huge
+		end
+		return (pos - rootPos).Magnitude
+	end)
+	if ok and type(d) == "number" and d == d then
+		return d
+	end
+	return math.huge
+end
+
+local function wellPromptInRange(prompt): boolean
+	local ok, inRange = pcall(function()
+		if not promptAlive(prompt) then
+			return false
+		end
+		local maxDist = prompt.MaxActivationDistance
+		if type(maxDist) ~= "number" or maxDist ~= maxDist or maxDist <= 0 or math.abs(maxDist) == math.huge then
+			maxDist = 10
+		end
+		local d = promptDistance(prompt)
+		return d == d and d <= maxDist
+	end)
+	return ok and inRange == true
+end
+
 local function finishWellPress()
 	local prompt = heldWellPress
 	heldWellPress = nil
@@ -937,34 +1054,124 @@ local function finishWellPress()
 		end)
 	end
 end
+
+local function restoreOtherStyle(prompt)
+	local original = suppressedOtherStyle[prompt]
+	if original == nil then
+		return
+	end
+	suppressedOtherStyle[prompt] = nil
+	pcall(function()
+		if prompt and prompt.Parent and prompt:IsA("ProximityPrompt") then
+			prompt.Style = original
+		end
+	end)
+end
+
+local function suppressOtherPrompt(prompt)
+	if prompt == nil or suppressedOtherStyle[prompt] ~= nil then
+		return
+	end
+	pcall(function()
+		if prompt.Parent and prompt:IsA("ProximityPrompt") and prompt.Style ~= Enum.ProximityPromptStyle.Custom then
+			suppressedOtherStyle[prompt] = prompt.Style
+			prompt.Style = Enum.ProximityPromptStyle.Custom
+		end
+	end)
+end
+
+local function nearestOtherPrompt(wellPrompt)
+	local nearest, nearestDist = nil, math.huge
+	local wellDist = promptDistance(wellPrompt)
+	for prompt in pairs(otherShownPrompts) do
+		if promptAlive(prompt) then
+			local maxDist = prompt.MaxActivationDistance
+			if type(maxDist) ~= "number" or maxDist ~= maxDist or maxDist <= 0 or math.abs(maxDist) == math.huge then
+				maxDist = 10
+			end
+			local d = promptDistance(prompt)
+			if d == d and d <= maxDist then
+				if d < nearestDist then
+					nearest, nearestDist = prompt, d
+				end
+			else
+				otherShownPrompts[prompt] = nil
+				restoreOtherStyle(prompt)
+			end
+		else
+			otherShownPrompts[prompt] = nil
+			restoreOtherStyle(prompt)
+		end
+	end
+	if nearest ~= nil and nearestDist <= wellDist then
+		return nearest
+	end
+	return nil
+end
+
+local function restoreAllOtherStyles()
+	for prompt in pairs(otherShownPrompts) do
+		restoreOtherStyle(prompt)
+	end
+	local stale = {}
+	for prompt in pairs(suppressedOtherStyle) do
+		table.insert(stale, prompt)
+	end
+	for _, prompt in ipairs(stale) do
+		restoreOtherStyle(prompt)
+	end
+end
+
 local function refreshWellPrompt()
-	if selectedWellPrompt and selectedWellPrompt.Parent and selectedWellPrompt.Enabled ~= false then
+	local alive = selectedWellPrompt ~= nil and selectedWellPrompt.Parent ~= nil and selectedWellPrompt.Enabled ~= false
+	local visible = false
+	if alive and not pageOpenNow() and not travelWaitActive() and wellPromptInRange(selectedWellPrompt) then
+		if nearestOtherPrompt(selectedWellPrompt) == nil then
+			visible = true
+		end
+	end
+	if visible then
+		for prompt in pairs(otherShownPrompts) do
+			if promptAlive(prompt) then
+				suppressOtherPrompt(prompt)
+			end
+		end
 		local object = tostring(selectedWellPrompt.ObjectText or "DEEP WELL")
 		local action = tostring(selectedWellPrompt.ActionText or "Summon")
 		wellPromptButton.Text = action .. "\n" .. object
 		wellPromptButton.Visible = true
+		promptGui.Enabled = true
 	else
 		finishWellPress()
-		selectedWellPrompt = nil
+		if not alive then
+			selectedWellPrompt = nil
+		end
+		restoreAllOtherStyles()
 		wellPromptButton.Visible = false
+		promptGui.Enabled = false
 	end
 end
+
+local function safeRefreshWellPrompt()
+	pcall(function()
+		refreshWellPrompt()
+	end)
+end
+
 local function selectWellPrompt(prompt)
 	finishWellPress()
 	if prompt ~= nil and typeof(prompt) ~= "Instance" then
 		prompt = nil
 	end
 	selectedWellPrompt = prompt
-	refreshWellPrompt()
+	safeRefreshWellPrompt()
 end
 
 ProximityPromptService.PromptShown:Connect(function(prompt)
 	if not prompt or not prompt:IsA("ProximityPrompt") then
 		return
 	end
-	if prompt.Name ~= "Summon" or tostring(prompt.ObjectText or "") ~= "DEEP WELL" then
-		return
-	end
+	if prompt.Name ~= "Summon" or tostring(prompt.ObjectText or "") ~= "DEEP WELL" then return end
 	pcall(function()
 		prompt.Style = Enum.ProximityPromptStyle.Custom
 	end)
@@ -984,10 +1191,40 @@ ProximityPromptService.PromptShown:Connect(function(prompt)
 	selectWellPrompt(prompt)
 end)
 
+-- Pass 67 target 2: track every other shown prompt so a nearer NPC prompt wins cleanly.
+ProximityPromptService.PromptShown:Connect(function(prompt)
+	if not prompt or not prompt:IsA("ProximityPrompt") then
+		return
+	end
+	if prompt.Name == "Summon" and tostring(prompt.ObjectText or "") == "DEEP WELL" then
+		return
+	end
+	otherShownPrompts[prompt] = true
+	safeRefreshWellPrompt()
+end)
+
 ProximityPromptService.PromptHidden:Connect(function(prompt)
 	if prompt == selectedWellPrompt then
 		selectWellPrompt(nil)
 	end
+	if otherShownPrompts[prompt] then
+		otherShownPrompts[prompt] = nil
+		restoreOtherStyle(prompt)
+		safeRefreshWellPrompt()
+	end
+end)
+
+pcall(function()
+	playerGui:GetAttributeChangedSignal("EdgeMenu"):Connect(safeRefreshWellPrompt)
+end)
+pcall(function()
+	playerGui:GetAttributeChangedSignal("HG_RevealCardOpen"):Connect(safeRefreshWellPrompt)
+end)
+pcall(function()
+	player:GetAttributeChangedSignal("BETA_TravelNote"):Connect(safeRefreshWellPrompt)
+end)
+pcall(function()
+	RunService.Heartbeat:Connect(safeRefreshWellPrompt)
 end)
 
 wellPromptButton.InputBegan:Connect(function(event)

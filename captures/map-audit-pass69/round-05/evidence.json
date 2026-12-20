@@ -1,0 +1,11 @@
+{
+  "pass": 69,
+  "round": 5,
+  "title": "Six travel doors with place ids and arrival/lookAt/yaw",
+  "detail": "Travel doors table has all six rows with Config place ids, destination names, here coordinates, arrival, lookAt and yaw.",
+  "result": "PASS",
+  "test": "scripts/test/test_map_pass69_round05.py",
+  "commit": "397829d02",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

@@ -1,0 +1,11 @@
+{
+  "pass": 69,
+  "round": 10,
+  "title": "Omissions list is honest and short",
+  "detail": "Page does not cover mine, parked items, non-enumerated content, unconfirmed Studio contents and older docs, with the code-wins rule.",
+  "result": "PASS",
+  "test": "scripts/test/test_map_pass69_round10.py",
+  "commit": "397829d02",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

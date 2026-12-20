@@ -1,0 +1,11 @@
+{
+  "pass": 69,
+  "round": 11,
+  "title": "Older docs rule and TEST ONLY rule",
+  "detail": "Page says code wins when an older doc disagrees and carries the TEST ONLY, no Studio write/save/publish rule.",
+  "result": "PASS",
+  "test": "scripts/test/test_map_pass69_round11.py",
+  "commit": "397829d02",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

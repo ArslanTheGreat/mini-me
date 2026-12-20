@@ -1,0 +1,12 @@
+{
+  "round": 9,
+  "title": "Target 2 NPC nearer wins",
+  "area": "Target 2",
+  "fault": "Model: one prompt shown, NPC default style, DeepWell hidden. could fail without the pass 67 gate.",
+  "fix": "Arbitration model proves NPC nearer wins with one prompt shown and no stack.",
+  "fix_commit": "71dfa6175",
+  "base_merge": "b0fddc0f7",
+  "merge_commit": "59073a4ea",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

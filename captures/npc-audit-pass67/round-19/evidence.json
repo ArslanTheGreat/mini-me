@@ -1,0 +1,12 @@
+{
+  "round": 19,
+  "title": "Target 4 refresh signals and prompt guards",
+  "area": "Target 4",
+  "fault": "Source pins for BETA_TravelNote, Heartbeat, safe refresh and prompt type guard. could fail without the pass 67 gate.",
+  "fix": "Refresh signals and guard pins prove travel wait and prompt cleanup paths.",
+  "fix_commit": "71dfa6175",
+  "base_merge": "b0fddc0f7",
+  "merge_commit": "59073a4ea",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
