@@ -1,0 +1,17 @@
+{
+  "round": 16,
+  "test": "test_map_pass68_round16",
+  "area": "Target 4 Studio checks owed on TahaLaptop with Studio Play",
+  "detail": "Doc Arslan section points to TahaLaptop and real Studio Play checks owed with 0 frames here.",
+  "commit": "62b7b4726",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass68/end-to-end-proof.log",
+    "captures/map-audit-pass68/suite-twice-compare.log",
+    "captures/map-audit-pass68/copy-pairs.log",
+    "captures/map-audit-pass68/fail-first.log"
+  ]
+}

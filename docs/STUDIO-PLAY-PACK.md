@@ -73,9 +73,14 @@ Close-out commit `8e47ef5bf`. Pass 112 is TEST ONLY: docs, tests and close-out o
 
 - 20 pass 112 tests pass: `Ran 20 tests in 0.520s OK`. Proof in `captures/pickaxe-feel-pass112/logs/tests.txt`.
 - 20 `pickaxe feel pass 112` TEST ONLY ledger rows.
-- Count mirror is 11078 after merging fresh origin main.
+- Count mirror is 11098 after merging fresh origin main (Map audit pass 68).
 - `proof_ledger.py --check` and `queue_check.py` pass.
 
 ### After the Play run
 
 Fill the tick boxes by step number only. A failed step closes when a later pass fixes it and the same step passes. Only a real Studio Play run can close these owed items.
+
+
+## Merge note
+
+Merged fresh origin main (Map audit pass 68) into pickaxe feel pass 112 keeping both sides: board headings, progress checks deduped, README refreshed by `maintain.py --write --tests 11098`, 20 tests pass, 20 ledger rows present. Count mirror after merge is 11098.

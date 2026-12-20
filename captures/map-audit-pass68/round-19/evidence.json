@@ -1,0 +1,17 @@
+{
+  "round": 19,
+  "test": "test_map_pass68_round19",
+  "area": "Close-out 20 map pass 68 TEST ONLY ledger rows present",
+  "detail": "docs/PROOF-LEDGER.md has 20 map pass 68 rows ending with row 20 and TEST ONLY.",
+  "commit": "62b7b4726",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass68/end-to-end-proof.log",
+    "captures/map-audit-pass68/suite-twice-compare.log",
+    "captures/map-audit-pass68/copy-pairs.log",
+    "captures/map-audit-pass68/fail-first.log"
+  ]
+}

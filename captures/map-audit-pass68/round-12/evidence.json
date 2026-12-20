@@ -1,0 +1,17 @@
+{
+  "round": 12,
+  "test": "test_map_pass68_round12",
+  "area": "Target 1 to 4 doc targets and already correct lines hold proof marker",
+  "detail": "Doc records Target 1 to 4, Already correct lines for targets 1 to 3, and PASS68 END TO END PROOF OK.",
+  "commit": "62b7b4726",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass68/end-to-end-proof.log",
+    "captures/map-audit-pass68/suite-twice-compare.log",
+    "captures/map-audit-pass68/copy-pairs.log",
+    "captures/map-audit-pass68/fail-first.log"
+  ]
+}

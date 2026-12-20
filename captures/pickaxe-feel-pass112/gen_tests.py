@@ -127,7 +127,7 @@ tests = [
         self.assertIn("no player source, protected file, card art, Gemkin data or ladder changed", d)
         self.assertIn("Boofy HUD files untouched", d)'''),
 ("close-out is docs only TEST ONLY with 0 Studio Play frames, no save and no publish", "closeout", '''        tail = d[d.index("## Close-out"):]
-        for needle in ("Pass 112 is TEST ONLY", "0 Studio Play frames", "no Studio writes", "no save", "no publish", "No player source, protected file, card art, Gemkin data or ladder changed", "20 `pickaxe feel pass 112` TEST ONLY ledger rows", "11078"):
+        for needle in ("Pass 112 is TEST ONLY", "0 Studio Play frames", "no Studio writes", "no save", "no publish", "No player source, protected file, card art, Gemkin data or ladder changed", "20 `pickaxe feel pass 112` TEST ONLY ledger rows", "11098"):
             self.assertIn(needle, tail)
         ledger = (ROOT / "docs/PROOF-LEDGER.md").read_text()
         self.assertEqual(ledger.count("| pickaxe feel pass 112 |"), 20)'''),

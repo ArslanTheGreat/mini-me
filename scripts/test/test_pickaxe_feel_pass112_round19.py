@@ -42,7 +42,7 @@ class PickaxeFeelPass112Round19Test(unittest.TestCase):
         linked(self)
         d, steps = parts()
         tail = d[d.index("## Close-out"):]
-        for needle in ("Pass 112 is TEST ONLY", "0 Studio Play frames", "no Studio writes", "no save", "no publish", "No player source, protected file, card art, Gemkin data or ladder changed", "20 `pickaxe feel pass 112` TEST ONLY ledger rows", "11078"):
+        for needle in ("Pass 112 is TEST ONLY", "0 Studio Play frames", "no Studio writes", "no save", "no publish", "No player source, protected file, card art, Gemkin data or ladder changed", "20 `pickaxe feel pass 112` TEST ONLY ledger rows", "11098"):
             self.assertIn(needle, tail)
         ledger = (ROOT / "docs/PROOF-LEDGER.md").read_text()
         self.assertEqual(ledger.count("| pickaxe feel pass 112 |"), 20)

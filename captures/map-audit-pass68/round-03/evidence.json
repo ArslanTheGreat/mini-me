@@ -1,0 +1,17 @@
+{
+  "round": 3,
+  "test": "test_map_pass68_round03",
+  "area": "Target 1 come back one cue, bench indoor bed and street bed off",
+  "detail": "Real return door to Wellmouth with one cue, Cutting House bench resolves indoor at 0.06 and street bed off.",
+  "commit": "62b7b4726",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass68/end-to-end-proof.log",
+    "captures/map-audit-pass68/suite-twice-compare.log",
+    "captures/map-audit-pass68/copy-pairs.log",
+    "captures/map-audit-pass68/fail-first.log"
+  ]
+}

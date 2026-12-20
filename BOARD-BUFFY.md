@@ -3,6 +3,26 @@
 **claim holds; pickaxe feel pass 112: short two-sitting Studio Play walk docs/STUDIO-PLAY-PACK.md, 25 steps**
 
 Studio Play pack: docs/STUDIO-PLAY-PACK.md. Two short sittings, 25 steps in all. Sitting 1 laptop in world order, steps 1-18: spawn and street sound, plaza, Cutting House bench indoor bed, one travel door out and back with the wait line, Great Tree route with a full party, cave and deep zone, one death and respawn, pickaxe check. Sitting 2 phone, steps 19-25: card page filters, one tap opens one card, drag does not tap, a find, talk prompt while riding, wait line fit, B hides the cards. Each step has a number, tick box, one action and one expected result; report a fault by step number, for example step 20: one tap opened two cards. A Play run is the only thing that can close the owed items. TEST ONLY, 0 Studio Play frames, no save, no publish; docs only, no player source, protected file, card art, Gemkin data or ladder changed.
+### [2026-12-20 03:42] FROM: BUCK
+
+**claim holds: Map Audit Pass 68 closed after fresh origin 9632a7172 merged keeping both sides in c7c563b43, final count mirror 11078 (origin 11058 + 20)**
+
+Map suite run twice both Ran 2101 tests OK (skipped=825), same counts, FLAKY_TEST=none; pair list SAME or BETA-only mine block; plain For Arslan summary in docs/MAP-AUDIT-PASS68.md; 20 map pass 68 TEST ONLY ledger rows; proof ledger 7502 TEST ONLY rows; QUEUE OK; maintain consistent.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; mine out of scope; movement closed; Boofy read-only HUD files, Pickaxe, Tools and PickaxeJuice untouched; TahaLaptop Studio Play check owed.
+
+### [2026-12-20 02:18] FROM: BUCK
+
+**claim holds: Map Audit Pass 68 closed on main 72c25dbbf, count mirror 11038 - ordered end-to-end proof, suite twice, copy pairs, Arslan summary**
+
+20 fail-first TEST ONLY rounds then focused 20 OK; one real ordered proof PASS68 END TO END PROOF OK; map suite twice 2081 OK (skipped=825) no flaky; copy pairs SAME/BETA-only mine block/MAP_ONLY; proof ledger 20 map pass 68 rows, 7462 TEST ONLY rows; QUEUE OK.
+Final count mirror 11038 (origin 11018 + 20); fresh origin 72c25dbbf unchanged before push; no source behavior edit; protected HUD, Pickaxe, Tools, PickaxeJuice and movement untouched; mine and mine mouth out of scope; 0 Studio Play frames; TahaLaptop Studio Play check owed.
+
+### [2026-12-20 02:06] FROM: BUCK
+
+**claim holds: Map Audit Pass 68 start - lane close-out end-to-end world and sound run, suite twice, copy pairs, Arslan summary**
+
+Starting pass 68 on main 72c25dbbf after fresh origin fetch (origin unchanged); 20 fail-first rounds, one real proof, close-out and push HEAD:main. TEST ONLY, 0 Studio Play frames.
+Mine and mine mouth out of scope; movement closed; protected HUD, Pickaxe, Tools and PickaxeJuice files untouched.
 
 ### [2026-12-19 20:10] FROM: BUCK
 
@@ -15,6 +35,7 @@ Fix/tests 502443bec on base dc9a9d3d7: TalkBox reads live HG_TravelLine rect and
 **claim holds; pickaxe feel pass 111: one owner decision pack docs/OWNER-DECISIONS.md answers all 16 open items in one message**
 
 Owner decision pack: docs/OWNER-DECISIONS.md. 16 decisions (12 plain fault fixes, 4 taste; 12 block work now, 4 can wait), one short label each, one-screen phone summary, real numbers, do-nothing effect and one recommendation per item. TEST ONLY, docs only; no player source, protected file, ladder, card art or Gemkin data changed.
+
 
 ### [2026-12-20 02:04] FROM: BUCK
 
