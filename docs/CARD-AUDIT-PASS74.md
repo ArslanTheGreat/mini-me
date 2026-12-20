@@ -1,6 +1,6 @@
 # Card Audit Pass 74 — one-command card lane status, orphan collection and broken-pair proof
 
-Base: `bed80a7a1` (Card Audit Pass 73). Fresh origin `647cd1e69` merged keeping both sides in `70975801c` before push. Lane: CardArt, GirlCardsClient, GirlCompanions, GirlCards, FindTruth, FindGround and Roster plus their lane tests and docs. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. No player source behaviour changed.
+Base: `bed80a7a1` (Card Audit Pass 73). Fresh origins `647cd1e69` and `26646afc4` merged keeping both sides before push. Lane: CardArt, GirlCardsClient, GirlCompanions, GirlCards, FindTruth, FindGround and Roster plus their lane tests and docs. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. No player source behaviour changed.
 
 ## Target 1 — one status command for the card lane
 
@@ -26,7 +26,7 @@ PAIR FindGround: SAME
 PAIR Roster: SAME
 DRIFT GUARD OK
 CURRENCY GUARD OK
-COUNT MIRROR real=10878 readme=10878 feed=10878 OK
+COUNT MIRROR real=10898 readme=10898 feed=10898 OK
 OPEN OWNER ITEM 1: Save.hydrate rejects non-table cards (reported only, outside lane).
 OPEN OWNER ITEM 2: HG_TalkOpen has no writer (reported only, outside lane).
 OPEN OWNER ITEM 3: HUD toast 16 against server 14, server 14 is right (reported only, outside lane).

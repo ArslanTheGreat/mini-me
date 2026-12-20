@@ -10,7 +10,7 @@ PAIR FindGround: SAME
 PAIR Roster: SAME
 DRIFT GUARD OK
 CURRENCY GUARD OK
-COUNT MIRROR real=10878 readme=10878 feed=10878 OK
+COUNT MIRROR real=10898 readme=10898 feed=10898 OK
 OPEN OWNER ITEM 1: Save.hydrate rejects non-table cards (reported only, outside lane).
 OPEN OWNER ITEM 2: HG_TalkOpen has no writer (reported only, outside lane).
 OPEN OWNER ITEM 3: HUD toast 16 against server 14, server 14 is right (reported only, outside lane).
@@ -19,7 +19,7 @@ CARD LANE STATUS: OK - 8/8 pairs SAME, drift guard OK, currency guard OK, count 
 --- focused pass 74
 ....................
 ----------------------------------------------------------------------
-Ran 20 tests in 37.817s
+Ran 20 tests in 38.508s
 
 OK
 --- default run orphan collection

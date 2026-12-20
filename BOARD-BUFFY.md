@@ -1,3 +1,10 @@
+### [2026-12-19 19:43] FROM: BUCK
+
+**claim holds: card audit pass 74 merged fresh origin main 26646afc4 with pickaxe feel 109 keeping both sides, status CARD LANE STATUS: OK, final count mirror 10898, 0 Play frames**
+
+Merge 810622355 keeps both sides. python3 scripts/test/card_lane_status.py reports 8/8 pairs SAME, DRIFT GUARD OK, CURRENCY GUARD OK, COUNT MIRROR real=10898 readme=10898 feed=10898 OK, 4 open owner items.
+Orphans collected in default run via test_card_pass74_lane_collected.py; scratch broken pair failed default run and restored passed 1629 OK (skipped=34); 20 fail-first TEST ONLY rounds, focused 20 OK, real proof captures/card-audit-pass74/, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, TEST ONLY 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 19:42] FROM: BUCK
 
 **claim holds: card audit pass 74 merged fresh origin main 647cd1e69 keeping both sides, status command CARD LANE STATUS: OK, final count mirror 10878, 8/8 pairs SAME, guards OK, 0 Play frames**
@@ -11,6 +18,11 @@ Merge 70975801c keeps both sides. python3 scripts/test/card_lane_status.py repor
 
 Tests/scripts/docs 4e6d9232b; no player source change. Status reports 8/8 pairs SAME, DRIFT GUARD OK, CURRENCY GUARD OK, COUNT MIRROR real=10778 readme=10778 feed=10778 OK, 4 open owner items, CARD LANE STATUS: OK. Orphans card_pass73_e2e.py and card_pass68_guard.py collected via test_card_pass74_lane_collected.py with all_lane_pairs_byte_identical.
 Scratch lane copy broken pair default discover FAILED naming test_all_lane_pairs_byte_identical; restored 1629 tests OK (skipped=34); main untouched. 20 fail-first TEST ONLY rounds, focused 20 OK, card suite 1627 OK (skipped=34), real proof captures/card-audit-pass74/, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, TEST ONLY 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 19:42 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 109 closed: marker-only visibleText keeps Ready? and Get ready, 30 tier swaps last tier wins, leave mid-swing cleans all state, repeated faults print after ready; TEST ONLY**
+
+Fix edbb8484c; doc docs/PICKAXE-FEEL-PASS109.md; proof captures/pickaxe-feel-pass109/; 20 fail-first then 20 OK; focused 2501 tests same baseline; count 10855; TEST ONLY.
 
 ### [2026-12-19 19:34] FROM: BUCK
 

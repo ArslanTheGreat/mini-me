@@ -181,6 +181,17 @@ local function printFeel108ReadyOnce(message: string)
 	FEEL108_READY_PRINTED = true
 	print(message)
 end
+-- Pickaxe feel pass 109: thirty tier swaps in ten seconds keep the last tier clean, a leave in mid-swing drops every carry watcher and state with no orphan, and rejoin starts fresh with one swing on the first click.
+local FEEL_PASS_109 = 109
+PickaxeCarry.FEEL_PASS_109 = 109
+local FEEL109_READY_PRINTED = false
+local function printFeel109ReadyOnce(message: string)
+	if FEEL109_READY_PRINTED then
+		return
+	end
+	FEEL109_READY_PRINTED = true
+	print(message)
+end
 -- Pickaxe feel pass 93: seat, hoverboard weld, platform stand, climb and swim suspend the carry and restore clean.
 PickaxeCarry.FEEL_PASS_93 = 93
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
@@ -4375,6 +4386,25 @@ function PickaxeCarry.reset()
 		restore(st)
 		clearAttributes(st.character, st.tool)
 		dropDiedConn(st)
+		-- Pickaxe feel pass 109: a reset or leave in mid-swing closes every carry watcher and clears the state so no orphan connection or swing state survives.
+		if st.removedConn then
+			pcall(function()
+				st.removedConn:Disconnect()
+			end)
+			st.removedConn = nil
+		end
+		if st.unequipConn then
+			pcall(function()
+				st.unequipConn:Disconnect()
+			end)
+			st.unequipConn = nil
+		end
+		st.wasSwinging = false
+		st.swapAbort = false
+		st.weight = 0
+		st.swingLean = 0
+		st.swingLift = 0
+		st.drop = 0
 	end
 	state = nil
 	local current = player.Character
@@ -4481,6 +4511,13 @@ player.CharacterAdded:Connect(function()
 	end
 end)
 
+-- Pickaxe feel pass 109: a player who leaves mid-swing runs the same clean reset as a respawn, closing watchers and clearing carry state with no orphan, so rejoin starts normal.
+player.PlayerRemoving:Connect(function(leaving)
+	if leaving == player then
+		PickaxeCarry.reset()
+	end
+end)
+
 -- Pickaxe feel pass 99: a join or rejoin load clears any leftover swing lean and carry flags from an old session before attach.
 PickaxeCarry.reset()
 local ok, loadErr = pcall(function()
@@ -4529,6 +4566,7 @@ print("[Carry] feel pass 105 ready: five missing tier meshes at once each report
 printFeel106ReadyOnce("[Carry] feel pass 106 ready: live ladder swing gap 0.900 s wood to 0.703 s uranium resets to the new tier on swap and rejoin with no dropped beat, ready prints print once per session, and the arc weight stays visual only")
 printFeel107ReadyOnce("[Carry] feel pass 107 ready: Juice per-hit diagnostics stay quiet, the visual arc never extends the 13 stud hit reach, and a non-pickaxe tool or bare hand carries nothing and returns clean")
 printFeel108ReadyOnce("[Carry] feel pass 108 ready: rapid equip and unequip of all eight tiers leaves no leaked watcher or stacked callback, and a non-pickaxe tool in hand never carries, arcs, sounds or moves the pickaxe head")
+printFeel109ReadyOnce("[Carry] feel pass 109 ready: thirty tier swaps keep the last tier clean, a leave in mid-swing drops every carry watcher and state with no orphan, and rejoin starts normal with one swing on the first click")
 
 return PickaxeCarry
 

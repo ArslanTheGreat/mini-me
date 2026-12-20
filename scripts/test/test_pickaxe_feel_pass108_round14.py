@@ -62,10 +62,10 @@ class PickaxeFeelPass108Round14Test(unittest.TestCase):
         doc = txt(DOC)
         self.assertIn("FEEL_PASS_108", ct)
         self.assertIn("FEEL_PASS_108", jt)
-        vt = block(j, "local function visibleText(text: any): string", "local function finiteNumber") if "local function visibleText(text: any): string" in j else j[j.index("local function visibleText(text: any): string"):j.index("local", j.index("local function visibleText(text: any): string") + 12)]
-        self.assertIn('string.find(out, "FEEL_PASS_", 1, true) ~= nil', vt)
-        self.assertIn('string.find(out, "feel pass", 1, true) ~= nil', vt)
-        self.assertIn('string.find(out, "ready:", 1, true) ~= nil', vt)
+        vt = j[j.index("local function visibleText(text: any): string"):]
+        self.assertIn('local VISIBLE_MARKER_TOKENS = { "FEEL_PASS_",', j)
+        self.assertIn('"feel pass 108 ready:"', j)
+        self.assertIn('string.find(out, token, 1, true) ~= nil', vt)
         self.assertEqual(visible_text("FEEL_PASS_108"), "")
         self.assertEqual(visible_text("feel pass 108 ready: text"), "")
         self.assertEqual(visible_text("[Juice] ready: on"), "")
