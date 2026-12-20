@@ -1,0 +1,11 @@
+{
+  "pass": 69,
+  "round": 1,
+  "title": "Page exists with title, TEST ONLY line and target sections",
+  "detail": "docs/WORLD-MAP.md present with required headings, TEST ONLY line, zones/doors/spawns/reachable spots and source note.",
+  "result": "PASS",
+  "test": "scripts/test/test_map_pass69_round01.py",
+  "commit": "397829d02",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

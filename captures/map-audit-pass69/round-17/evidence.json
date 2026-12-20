@@ -1,0 +1,11 @@
+{
+  "pass": 69,
+  "round": 17,
+  "title": "Checker clean and broken capture logs exist",
+  "detail": "captures/map-audit-pass69/world-map-check.log has WORLD MAP CHECK OK and world-map-broken.log has WORLD MAP CHECK FAILED.",
+  "result": "PASS",
+  "test": "scripts/test/test_map_pass69_round17.py",
+  "commit": "397829d02",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

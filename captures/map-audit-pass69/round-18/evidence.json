@@ -1,0 +1,11 @@
+{
+  "pass": 69,
+  "round": 18,
+  "title": "Fail-first baseline recorded",
+  "detail": "captures/map-audit-pass69/fail-first.log records Ran 20 tests and FAILED (failures=20) before implementation.",
+  "result": "PASS",
+  "test": "scripts/test/test_map_pass69_round18.py",
+  "commit": "397829d02",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}
