@@ -10,3 +10,4 @@
 - `real-proof.log`: combined proof.
 - `heading.log`: Central-time FROM: BUCK close-out heading.
 - `heading.log`: Central-time FROM: BUCK close-out heading.
+- `merge-heading.log`: fresh origin merge `647cd1e69` in `70975801c` keeping both sides, final count 10878.

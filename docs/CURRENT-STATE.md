@@ -1,3 +1,4 @@
+- **Pass 74 fresh origin merge:** origin `647cd1e69` merged keeping both sides in `70975801c`; merged count mirror 10878 (origin 10855 + 23 pass 74 tests); `python3 scripts/test/card_lane_status.py` prints CARD LANE STATUS: OK; 0 Studio Play frames, no Studio writes, no save, no publish.
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 74: card lane status command for pBuf first after pull
 
 - **Pass 74 close-out:** artifact commit `4e6d9232b`; status `CARD LANE STATUS: OK`; 20 fail-first, focused 20 OK, card suite 1627 OK (skipped=34), count mirror 10778; proof ledger clean and QUEUE OK.

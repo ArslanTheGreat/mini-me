@@ -1,3 +1,5 @@
+## Update 2026-12-20 CST (BUCK) - card audit pass 74 fresh origin merge `647cd1e69` keeping both sides in `70975801c`, merged count mirror 10878, status CARD LANE STATUS: OK (8/8 pairs SAME, guards OK, count mirror OK)
+
 ## 2026-12-19 19:34 CST (Saturday) - NPC audit pass 63 closed (TEST ONLY)
 
 - NPC audit pass 63 landed on fresh origin merge 32311e500 (pickaxe feel pass 107 kept) with fix/tests 0e36bde7e: removed only our pass 62 HudLayout.hintBanner from BETA and map copies, kept Boofy round 14/16 bar work, moved banner rect publication to GuidanceHud attributes read by TalkBox, logged the BOARD-BOOFY HUD note, added the 13-file/26-copy sha256 guard manifest and re-ran pass 62 behaviours; 20 fail-first then focused 20 OK, all NPC 1272 OK (skipped=172), count mirror 10815, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass63/, doc NPC-AUDIT-PASS63.md.
