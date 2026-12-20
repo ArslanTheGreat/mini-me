@@ -17,7 +17,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **No decision needed, fixed (3):** TEXT-ROLE, TEXT-DASH, TEXT-PLACE.
 - Fast path if you agree with every recommendation:
   - `CURVE B, GRIP fix, PRINTS quiet, BUILD once, MINE-HIT one, MINE-DRAG fix, MINE-RESET listener, SYNC yes, ART yes, SPACING wait, TOAST 14, GEMKIN clean, SAVE fix, TALK writer, AWARD keep, SHAPE A, TEXT-CASE A, TEXT-BOND A, TEXT-HINT A, TEXT-HERIT A, TEXT-ROLE fixed, TEXT-DASH fixed, TEXT-PLACE fixed`.
-- This pass changes no player source, no protected file, no ladder, no card art or Gemkin data. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
+- This pass changes no player source, no protected file, no ladder, no card art and no Gemkin data. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 
 <a id="CURVE"></a>
 ## 1. CURVE - Pickaxe tier curve (Taste, block now)

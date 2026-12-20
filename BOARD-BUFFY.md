@@ -1,3 +1,9 @@
+### [2026-12-19 22:34 CST] FROM: BUCK
+
+**claim holds: card audit pass 80 closed with docs/OWNER-DECISIONS.md carrying the seven card text calls as rows 17 to 23, 23 total decisions, 20 open, 3 plain consistency rules fixed, contents line and anchors, TEST ONLY 0 Play frames**
+
+Artifact 5e1d12243. docs/OWNER-DECISIONS.md rows 17-23 TEXT-CASE, TEXT-ROLE, TEXT-BOND, TEXT-HINT, TEXT-DASH, TEXT-PLACE, TEXT-HERIT have label, plain question, options, real strings, do-nothing result and one recommendation; summary 23 total (16 old + 7 card text), 15 plain fault fixes, 8 taste choices, 20 open, 12 block work now, 8 can wait, 3 no decision needed fixed; contents line links all 23 labels with anchors; rows 1 to 16 not renumbered; docs only, no player source, no layout/size/colour/font change, no art. 20 fail-first then focused 20 OK, pass 111 pack 20 OK, proof ledger clean, QUEUE OK, count mirror 11258, 20 TEST ONLY ledger rows, captures/card-audit-pass80/, report docs/CARD-AUDIT-PASS80.md. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 22:20 CST] FROM: BUCK
 
 **claim holds: card audit pass 79 closed with every card page word collected from real code, 431 visible strings checked for spelling/placeholders/Roster match/mixed style/nil-empty, 922 fit rows at 320 px with 0 clipped and 18 wrapped ability sentences, docs/CARD-TEXT-AUDIT.md tables and 7 taste calls for Arslan, plain label fixes, TEST ONLY 0 Play frames**

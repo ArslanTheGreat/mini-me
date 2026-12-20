@@ -1,6 +1,6 @@
 # Card Audit Pass 80 - seven card text taste calls in Arslan's one decisions page
 
-Base: `42362e9e3` (Card Audit Pass 79). Docs only: no player source, no layout, size, colour or font change, no art. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, card art and Gemkin data are untouched.
+Base: `42362e9e3` (Card Audit Pass 79). Artifact commit `5e1d12243`. Docs only: no player source, no layout, size, colour or font change, no art. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, card art and Gemkin data are untouched.
 
 ## Target 1 - seven card text calls appended to `docs/OWNER-DECISIONS.md`
 
@@ -55,5 +55,6 @@ Four card text taste calls stay open for Arslan, each can wait: TEXT-CASE (recom
 - 20 fail-first rounds before the decisions page edit: `captures/card-audit-pass80/fail-first.log` `Ran 20 tests FAILED (failures=15, errors=4)`.
 - Focused pass 80 after the page edit and close-out: `captures/card-audit-pass80/focused.log` 20 OK.
 - Pass 111 decision pack 20 tests re-run: `captures/card-audit-pass80/pass111.log` 20 OK.
+- Card suite: `captures/card-audit-pass80/card-suite.log` Ran 1747 tests OK (skipped=34).
 - Report, captures, 20 TEST ONLY ledger rows, queue, handoff, where, current, count mirror 11258 and Central-time FROM: BUCK heading close the pass.
 - `proof_ledger --check` clean; `queue_check.py` `QUEUE OK`; status count mirror OK.
