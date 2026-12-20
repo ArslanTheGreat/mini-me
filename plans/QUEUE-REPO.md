@@ -1,4 +1,4 @@
-## Update 2026-12-20 CST (BUCK) - Pass 81 closed: drawn fallback card fixed for all 43 girls (family crest/colour, first-letter badge, neutral outlines), artifact 31b602afc, fresh origin 02255e0a6 merged keeping both sides in fe79aedb7 and d7d7b80c8, focused 20 OK, card suite OK, merged count mirror 11378, TEST ONLY
+## Update 2026-12-20 CST (BUCK) - Pass 81 closed: drawn fallback card fixed for all 43 girls (family crest/colour, first-letter badge, neutral outlines), artifact 31b602afc, fresh origin 02255e0a6 merged in fe79aedb7 and d7d7b80c8 merged in 97cfdb986, focused 20 OK, card suite OK, merged count mirror 11378, TEST ONLY
 
 ## Update 2026-12-19 23:15 CST (BUCK) - Pickaxe Feel Pass 116 closed: docs/UNUSED-MODULES.md all 225 unused modules classified 125/59/4/37 (37 = 7 old copies, 12 leftover, 18 parked), safest 12, OWNER row 29 UNUSED-SET, UNUSED WARNING line in scripts/luau_audits.py, 20 fail-first then 20 OK, 20 TEST ONLY ledger rows, count mirror 11378, fresh origin merged, docs only, TEST ONLY
 
