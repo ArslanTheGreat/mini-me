@@ -1,0 +1,14 @@
+TRIPS=5
+LEGS=10
+TRIPS_OLD_STOPPED=5
+TRIPS_OLD_STOPPED_BEFORE_TELEPORT=5
+TRIPS_NEW_ONCE=5
+LEAKED SOUNDS: 0
+EXTRA FOLDERS: 0
+ONE CLEAN BED IN STANDING PLACE: 1
+leakedSounds=0
+activeBedsAtEnd=1
+folders=1
+bedsInFolder=1
+extraFolders=0
+PASS62 FIVE RETURN TRIPS PROOF OK: five return trips, old bed stopped before every teleport, no leaked sounds, no extra folders, one clean bed in the standing place

@@ -8,6 +8,7 @@
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local player = Players.LocalPlayer
 
@@ -138,6 +139,9 @@ PickaxeCarry.FEEL_PASS_102 = 102
 -- Pickaxe feel pass 103: focus loss mid-drag or mid-swing restores carry clean with no stuck motion or swing, and per-tier grip X measures the real longest handle axis for stowed carry.
 local FEEL_PASS_103 = 103
 PickaxeCarry.FEEL_PASS_103 = 103
+-- Pickaxe feel pass 104: a missing tier MeshPart falls back clean with no invisible pickaxe, no error, and one missing tier report per tier.
+local FEEL_PASS_104 = 104
+PickaxeCarry.FEEL_PASS_104 = 104
 -- Pickaxe feel pass 93: seat, hoverboard weld, platform stand, climb and swim suspend the carry and restore clean.
 PickaxeCarry.FEEL_PASS_93 = 93
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
@@ -3332,6 +3336,60 @@ local function setSuspendedAttrs(character, tool)
 	character:SetAttribute("HG_PickCarryStage", 1)
 end
 
+-- Pickaxe feel pass 104: tier borrow map and one-report-per-tier set for missing MeshPart templates.
+local TIER_BORROW = {
+	wood = "starter",
+	stone = "starter",
+	copper = "steel",
+	iron = "steel",
+	gold = "titanium",
+	crystal = "titanium",
+	obsidian = "obsidian",
+	uranium = "void",
+}
+local TIER_MISSING_REPORT = {}
+
+local function meshTemplatePresent(templateName): boolean
+	if type(templateName) ~= "string" or templateName == "" then
+		return false
+	end
+	local ok, present = pcall(function()
+		local folder = ReplicatedStorage:FindFirstChild("ToolMeshes")
+		if folder == nil or typeof(folder) ~= "Instance" then
+			return false
+		end
+		local part = folder:FindFirstChild(templateName)
+		return part ~= nil and typeof(part) == "Instance" and part:IsA("MeshPart")
+	end)
+	return ok and present == true
+end
+
+-- Pickaxe feel pass 104: report a missing tier MeshPart once per tier, keep the protected part fallback standing, and never error.
+local function reportMissingTier(tool, tierNow): boolean
+	if type(tierNow) ~= "string" or tierNow == "" then
+		return false
+	end
+	if TIER_MISSING_REPORT[tierNow] then
+		return false
+	end
+	local templateName = nil
+	if typeof(tool) == "Instance" then
+		local raw = tool:GetAttribute("MeshTemplate")
+		if type(raw) == "string" and raw ~= "" then
+			templateName = raw
+		end
+	end
+	if templateName == nil then
+		templateName = TIER_BORROW[tierNow] or tierNow
+	end
+	if meshTemplatePresent(templateName) then
+		return false
+	end
+	TIER_MISSING_REPORT[tierNow] = true
+	print(string.format("[Carry] feel pass 104: tier %s missing MeshPart ReplicatedStorage.ToolMeshes.%s; part fallback stands, no invisible pickaxe", tierNow, templateName))
+	return true
+end
+
 local function tierKeyFor(tool)
 	-- Pickaxe feel pass 80: match the tool's Tier attribute by exact string against the eight ladder keys; no default and no lowercasing.
 	if typeof(tool) ~= "Instance" then
@@ -3390,6 +3448,8 @@ local function thirdBeatActive(character)
 end
 
 local function noteTierChange(st, character, tool, tierNow)
+	-- Pickaxe feel pass 104: a swap to a tier with no MeshPart reports the missing tier once and keeps the part fallback clean.
+	reportMissingTier(tool, tierNow)
 	-- Pickaxe feel pass 98: a tier swap while the pickaxe stays in hand clears old swing look and timing once and reports the new tier at once.
 	if st.tierKey == tierNow then
 		return false
@@ -3473,6 +3533,8 @@ function PickaxeCarry.step(dt)
 	end
 	-- Pickaxe feel pass 98: a tier swap on the same held pickaxe resets carry swing look and timing once before this frame's pose.
 	noteTierChange(st, character, tool, tierKeyFor(tool))
+	-- Pickaxe feel pass 104: a missing tier MeshPart reports once while the hold stays on the visible part fallback.
+	reportMissingTier(tool, st.tierKey)
 	-- Pickaxe feel pass 82: read the phone layout once per step so the carry rest can sit closer on a small touch screen.
 	-- Pickaxe feel pass 83: keep the phone layout latched through an active swing so carry and juice cannot disagree mid-swing.
 	local phaseNow = character:GetAttribute(PickaxeCarry.COMBO_PHASE_ATTR)
@@ -4082,6 +4144,8 @@ function PickaxeCarry.attach(tool, character)
 		st.suspended = true
 	end
 	character:SetAttribute("HG_PickCarryTier", tierKeyFor(tool))
+	-- Pickaxe feel pass 104: an attach on a tier with no MeshPart reports the missing tier once and keeps carry on the part fallback.
+	reportMissingTier(tool, tierKeyFor(tool))
 	if st.suspended then
 		setSuspendedAttrs(character, tool)
 	end
@@ -4377,6 +4441,7 @@ print("[Carry] feel pass 100 ready: tier swap during the third beat aborts clean
 print("[Carry] feel pass 101 ready: death clears carry pose and lean, teleport keeps stow pose and tier key, and a stowed tier swap stays stowed on the new tier with no pull forward or swing")
 print("[Carry] feel pass 102 ready: drag never arcs, only the equipped pickaxe carries through fast swaps with no second attach or ghost, tool swap on impact ends carry clean with no orphan or live swing, and per-tier grip X keeps the head on the shaft in hand and stowed")
 print("[Carry] feel pass 103 ready: window focus loss restores carry clean with no stuck motion or swing, and per-tier grip X measures the real longest handle axis for stowed carry")
+print("[Carry] feel pass 104 ready: a missing tier MeshPart reports once per tier with no error and no invisible pickaxe, while the visible part fallback carries and stows with grip on the longest handle axis")
 
 return PickaxeCarry
 

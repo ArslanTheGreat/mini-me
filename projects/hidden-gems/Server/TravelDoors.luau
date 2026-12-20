@@ -235,6 +235,37 @@ local tokens = {}
 local tries = {}
 local pendingPass = {}
 
+-- Pass 62: a death or respawn in the middle of a travel clears the player's travel slots.
+-- Bumping the token invalidates any delayed retry and settle check, and clearing the cooldown
+-- lets the door work on the first press after respawn.
+local function resetTravel(player: Player)
+	if typeof(player) ~= "Instance" then
+		return
+	end
+	tokens[player] = (tokens[player] or 0) + 1
+	lastTry[player] = nil
+	busy[player] = nil
+	tries[player] = nil
+	pendingPass[player] = nil
+	player:SetAttribute("BETA_TravelState", "idle")
+end
+
+local function watchRespawn(player: Player)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return
+	end
+	if player.CharacterRemoving and player.CharacterRemoving.Connect then
+		player.CharacterRemoving:Connect(function()
+			resetTravel(player)
+		end)
+	end
+	if player.CharacterAdded and player.CharacterAdded.Connect then
+		player.CharacterAdded:Connect(function()
+			resetTravel(player)
+		end)
+	end
+end
+
 -- One fixed slot per rift. The one loop below reads this table; nothing here is made after the build.
 local rifts = {}
 
@@ -1150,7 +1181,8 @@ function Doors.start()
 				finish(player, door, string.format("stopped after %d attempts, the docs' cap", Cfg.attempts), token)
 				return
 			end
-			local wait = if result == Enum.TeleportResult.Flooded then Cfg.floodDelay else Cfg.retryDelay
+			-- Pass 62: a refusal never locks the player out longer than the cooldown.
+			local wait = if result == Enum.TeleportResult.Flooded then math.min(Cfg.floodDelay, Cfg.cooldown) else Cfg.retryDelay
 			task.delay(wait, function()
 				if player.Parent == Players and busy[player] == door and tokens[player] == token then
 					attempt(player, door, count, options, token)
@@ -1166,6 +1198,12 @@ function Doors.start()
 		tries[player] = nil
 		pendingPass[player] = nil
 	end)
+
+	-- Pass 62: clear travel state on death or respawn for every current and future player.
+	for _, player in ipairs(Players:GetPlayers()) do
+		watchRespawn(player)
+	end
+	Players.PlayerAdded:Connect(watchRespawn)
 
 	if layout.arrival then
 		for _, player in ipairs(Players:GetPlayers()) do
