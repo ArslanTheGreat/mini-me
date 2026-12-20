@@ -1,0 +1,808 @@
+# Luau module audit - beta project and map project (Pass 114, TEST ONLY)
+# roots: projects/hidden-gems-beta, projects/hidden-gems
+# trees: beta, map-flat (HL/LM map copies), map-src (Glasswater map source), archive
+MODULE CLEAN projects/hidden-gems/Client/BagClient.luau
+MODULE FAULT projects/hidden-gems/Client/BetaClientLink.luau
+MODULE CLEAN projects/hidden-gems/Client/Chibi.luau
+MODULE CLEAN projects/hidden-gems/Client/CreatureIdle.luau
+MODULE CLEAN projects/hidden-gems/Client/DeepWellClient.luau
+MODULE CLEAN projects/hidden-gems/Client/FootDust.luau
+MODULE CLEAN projects/hidden-gems/Client/FootIK.luau
+MODULE CLEAN projects/hidden-gems/Client/GaleWind.luau
+MODULE CLEAN projects/hidden-gems/Client/GearPanel.luau
+MODULE CLEAN projects/hidden-gems/Client/GemkinPanel.luau
+MODULE CLEAN projects/hidden-gems/Client/GirlCardsClient.luau
+MODULE CLEAN projects/hidden-gems/Client/GirlCompanions.luau
+MODULE CLEAN projects/hidden-gems/Client/GuidanceHud.luau
+MODULE CLEAN projects/hidden-gems/Client/GuidePanel.luau
+MODULE CLEAN projects/hidden-gems/Client/HGFootIK.luau
+MODULE CLEAN projects/hidden-gems/Client/HGReadout.luau
+MODULE CLEAN projects/hidden-gems/Client/HUD.luau
+MODULE CLEAN projects/hidden-gems/Client/HudButtons.luau
+MODULE CLEAN projects/hidden-gems/Client/HudClient.luau
+MODULE CLEAN projects/hidden-gems/Client/HudNotices.luau
+MODULE CLEAN projects/hidden-gems/Client/Loadout.luau
+MODULE CLEAN projects/hidden-gems/Client/Locomotion.luau
+MODULE CLEAN projects/hidden-gems/Client/MineLifeClient.luau
+MODULE CLEAN projects/hidden-gems/Client/MoveFeel.luau
+MODULE CLEAN projects/hidden-gems/Client/MovePoseRunner.luau
+MODULE CLEAN projects/hidden-gems/Client/MoveStride.luau
+MODULE CLEAN projects/hidden-gems/Client/PhotoHelper.luau
+MODULE CLEAN projects/hidden-gems/Client/PhotoModeClient.luau
+MODULE CLEAN projects/hidden-gems/Client/PickaxeCarry.luau
+MODULE CLEAN projects/hidden-gems/Client/PickaxeClient.luau
+MODULE CLEAN projects/hidden-gems/Client/PickaxeJuiceClient.luau
+MODULE CLEAN projects/hidden-gems/Client/PlayerMoves.luau
+MODULE CLEAN projects/hidden-gems/Client/QualityClient.luau
+MODULE CLEAN projects/hidden-gems/Client/RadiantRing.luau
+MODULE CLEAN projects/hidden-gems/Client/RideClient.luau
+MODULE CLEAN projects/hidden-gems/Client/RushHud.luau
+MODULE CLEAN projects/hidden-gems/Client/SprintBar.luau
+MODULE CLEAN projects/hidden-gems/Client/SprintWind.luau
+MODULE CLEAN projects/hidden-gems/Client/StancePoseRunner.luau
+MODULE CLEAN projects/hidden-gems/Client/TalkBox.luau
+MODULE CLEAN projects/hidden-gems/Client/ToolInput.luau
+MODULE CLEAN projects/hidden-gems/Client/Top/FieldBag.luau
+MODULE CLEAN projects/hidden-gems/Client/Top/HG_TravelDoorsClient.luau
+MODULE CLEAN projects/hidden-gems/Client/Top/OreTeamInput.luau
+MODULE CLEAN projects/hidden-gems/Client/Top/TravelDoorsClient.luau
+MODULE CLEAN projects/hidden-gems/Client/TravelDoorsClient.luau
+MODULE CLEAN projects/hidden-gems/Client/TreeDepthClient.luau
+MODULE CLEAN projects/hidden-gems/Client/UltimateBar.luau
+MODULE CLEAN projects/hidden-gems/Client/UltimateCinema.luau
+MODULE CLEAN projects/hidden-gems/Client/UndergroundLight.luau
+MODULE CLEAN projects/hidden-gems/Client/VerdantRoots.luau
+MODULE CLEAN projects/hidden-gems/Client/VillageReveal.luau
+MODULE CLEAN projects/hidden-gems/Client/VillageSnipeHud.luau
+MODULE CLEAN projects/hidden-gems/Client/WalletHud.luau
+MODULE CLEAN projects/hidden-gems/Client/WorldMotion.luau
+MODULE CLEAN projects/hidden-gems/Client/WorldMotionClient.luau
+MODULE CLEAN projects/hidden-gems/Server/AreaLight.luau
+MODULE CLEAN projects/hidden-gems/Server/BibleSweep.luau
+MODULE CLEAN projects/hidden-gems/Server/BlockyBody.luau
+MODULE FAULT projects/hidden-gems/Server/Boot.luau
+MODULE CLEAN projects/hidden-gems/Server/CastRigs.luau
+MODULE CLEAN projects/hidden-gems/Server/Claim.luau
+MODULE CLEAN projects/hidden-gems/Server/Clutter.luau
+MODULE CLEAN projects/hidden-gems/Server/CreatureLife.luau
+MODULE CLEAN projects/hidden-gems/Server/CreatureShells.luau
+MODULE CLEAN projects/hidden-gems/Server/CreatureSkin.luau
+MODULE CLEAN projects/hidden-gems/Server/CuttingHouse.luau
+MODULE CLEAN projects/hidden-gems/Server/DayCycle.luau
+MODULE CLEAN projects/hidden-gems/Server/DebugProbe.luau
+MODULE CLEAN projects/hidden-gems/Server/DeepGates.luau
+MODULE CLEAN projects/hidden-gems/Server/DeepWell.luau
+MODULE CLEAN projects/hidden-gems/Server/FallRig.luau
+MODULE CLEAN projects/hidden-gems/Server/FallSave.luau
+MODULE CLEAN projects/hidden-gems/Server/FindGround.luau
+MODULE CLEAN projects/hidden-gems/Server/FindTruth.luau
+MODULE CLEAN projects/hidden-gems/Server/FloorPatch.luau
+MODULE CLEAN projects/hidden-gems/Server/GateLinks.luau
+MODULE CLEAN projects/hidden-gems/Server/GirlCards.luau
+MODULE CLEAN projects/hidden-gems/Server/GirlGear.luau
+MODULE CLEAN projects/hidden-gems/Server/GirlUltimate.luau
+MODULE CLEAN projects/hidden-gems/Server/GreatTreeRoute.luau
+MODULE CLEAN projects/hidden-gems/Server/Guidance.luau
+MODULE CLEAN projects/hidden-gems/Server/Guide.luau
+MODULE CLEAN projects/hidden-gems/Server/HoleGrid.luau
+MODULE CLEAN projects/hidden-gems/Server/Hoverboard.luau
+MODULE CLEAN projects/hidden-gems/Server/Inventory.luau
+MODULE CLEAN projects/hidden-gems/Server/ItemVisuals.luau
+MODULE CLEAN projects/hidden-gems/Server/MineAir.luau
+MODULE CLEAN projects/hidden-gems/Server/MineLife.luau
+MODULE CLEAN projects/hidden-gems/Server/MineMap.luau
+MODULE CLEAN projects/hidden-gems/Server/MiningService.luau
+MODULE CLEAN projects/hidden-gems/Server/MoodLight.luau
+MODULE CLEAN projects/hidden-gems/Server/Nodes.luau
+MODULE CLEAN projects/hidden-gems/Server/NpcTalk.luau
+MODULE CLEAN projects/hidden-gems/Server/OreNodes.luau
+MODULE CLEAN projects/hidden-gems/Server/People.luau
+MODULE CLEAN projects/hidden-gems/Server/PhysicalMining.luau
+MODULE CLEAN projects/hidden-gems/Server/PickaxeOwn.luau
+MODULE CLEAN projects/hidden-gems/Server/PlaceLinks.luau
+MODULE CLEAN projects/hidden-gems/Server/Ride.luau
+MODULE CLEAN projects/hidden-gems/Server/RouteScan.luau
+MODULE CLEAN projects/hidden-gems/Server/RusticFinish.luau
+MODULE CLEAN projects/hidden-gems/Server/RusticForms.luau
+MODULE CLEAN projects/hidden-gems/Server/RusticLook.luau
+MODULE CLEAN projects/hidden-gems/Server/RusticShapes.luau
+MODULE CLEAN projects/hidden-gems/Server/Save.luau
+MODULE CLEAN projects/hidden-gems/Server/SeamFloor.luau
+MODULE CLEAN projects/hidden-gems/Server/SeamRush.luau
+MODULE CLEAN projects/hidden-gems/Server/SeamWalk.luau
+MODULE CLEAN projects/hidden-gems/Server/ServerGuard.luau
+MODULE CLEAN projects/hidden-gems/Server/Shop.luau
+MODULE CLEAN projects/hidden-gems/Server/TestHarness.luau
+MODULE CLEAN projects/hidden-gems/Server/ToolOwn.luau
+MODULE CLEAN projects/hidden-gems/Server/ToolUse.luau
+MODULE CLEAN projects/hidden-gems/Server/Top/GemGrowth.luau
+MODULE FAULT projects/hidden-gems/Server/Top/GemkinMine.luau
+MODULE CLEAN projects/hidden-gems/Server/Top/HG_BetaServerStart.luau
+MODULE CLEAN projects/hidden-gems/Server/Top/HG_ClearBlockers.luau
+MODULE CLEAN projects/hidden-gems/Server/Top/HG_DeepGate.luau
+MODULE CLEAN projects/hidden-gems/Server/Top/HG_Hollow_Sway.luau
+MODULE CLEAN projects/hidden-gems/Server/Top/HG_OreDamage.luau
+MODULE CLEAN projects/hidden-gems/Server/Top/HG_ReturnToTown.luau
+MODULE CLEAN projects/hidden-gems/Server/Top/HG_TravelDoors.luau
+MODULE CLEAN projects/hidden-gems/Server/Top/HG_Warp.luau
+MODULE CLEAN projects/hidden-gems/Server/Top/NeckGuard.luau
+MODULE CLEAN projects/hidden-gems/Server/Top/OreArt.luau
+MODULE CLEAN projects/hidden-gems/Server/Top/OreBreak.luau
+MODULE CLEAN projects/hidden-gems/Server/Top/OreRevamp.luau
+MODULE CLEAN projects/hidden-gems/Server/Top/OreStart.luau
+MODULE CLEAN projects/hidden-gems/Server/Top/Outfitters.luau
+MODULE CLEAN projects/hidden-gems/Server/TownDresser.luau
+MODULE CLEAN projects/hidden-gems/Server/TownFolk.luau
+MODULE CLEAN projects/hidden-gems/Server/ToyPalette.luau
+MODULE CLEAN projects/hidden-gems/Server/TravelDoors.luau
+MODULE CLEAN projects/hidden-gems/Server/TreeDepth.luau
+MODULE CLEAN projects/hidden-gems/Server/UltimateBoot.luau
+MODULE CLEAN projects/hidden-gems/Server/VaultDress.luau
+MODULE CLEAN projects/hidden-gems/Server/VaultFix.luau
+MODULE CLEAN projects/hidden-gems/Server/VaultSurfaces.luau
+MODULE CLEAN projects/hidden-gems/Server/VillageCavern.luau
+MODULE CLEAN projects/hidden-gems/Server/Wallet.luau
+MODULE CLEAN projects/hidden-gems/Server/WorldPaint.luau
+MODULE CLEAN projects/hidden-gems/Server/ZoneLight.luau
+MODULE CLEAN projects/hidden-gems/Shared/BlockyLook.luau
+MODULE CLEAN projects/hidden-gems/Shared/CardArt.luau
+MODULE CLEAN projects/hidden-gems/Shared/CardArtIds.luau
+MODULE CLEAN projects/hidden-gems/Shared/CaveLight.luau
+MODULE CLEAN projects/hidden-gems/Shared/Chibi.luau
+MODULE CLEAN projects/hidden-gems/Shared/CloseButton.luau
+MODULE CLEAN projects/hidden-gems/Shared/Config.luau
+MODULE CLEAN projects/hidden-gems/Shared/GemkinData.luau
+MODULE CLEAN projects/hidden-gems/Shared/GemkinGuidebook.luau
+MODULE FAULT projects/hidden-gems/Shared/GemkinPools.luau
+MODULE CLEAN projects/hidden-gems/Shared/GradeLabel.luau
+MODULE CLEAN projects/hidden-gems/Shared/HGDebug.luau
+MODULE CLEAN projects/hidden-gems/Shared/HG_WriteProbe.luau
+MODULE CLEAN projects/hidden-gems/Shared/HudLayout.luau
+MODULE CLEAN projects/hidden-gems/Shared/Landing.luau
+MODULE CLEAN projects/hidden-gems/Shared/LocomotionSet.luau
+MODULE CLEAN projects/hidden-gems/Shared/MapOre.luau
+MODULE FAULT projects/hidden-gems/Shared/Mining.luau
+MODULE CLEAN projects/hidden-gems/Shared/MoveClip.luau
+MODULE CLEAN projects/hidden-gems/Shared/MovePose.luau
+MODULE CLEAN projects/hidden-gems/Shared/MovementClips.luau
+MODULE CLEAN projects/hidden-gems/Shared/Parkour.luau
+MODULE CLEAN projects/hidden-gems/Shared/Pickaxe.luau
+MODULE CLEAN projects/hidden-gems/Shared/PickaxeClip.luau
+MODULE CLEAN projects/hidden-gems/Shared/PickaxeHit.luau
+MODULE CLEAN projects/hidden-gems/Shared/PickaxeIK.luau
+MODULE CLEAN projects/hidden-gems/Shared/PickaxeJuice.luau
+MODULE CLEAN projects/hidden-gems/Shared/PickaxeLadder.luau
+MODULE CLEAN projects/hidden-gems/Shared/PickaxeMotorChain.luau
+MODULE CLEAN projects/hidden-gems/Shared/PickaxeSwing.luau
+MODULE CLEAN projects/hidden-gems/Shared/PickaxeTiers.luau
+MODULE CLEAN projects/hidden-gems/Shared/RigPart.luau
+MODULE CLEAN projects/hidden-gems/Shared/Roster.luau
+MODULE CLEAN projects/hidden-gems/Shared/Seams.luau
+MODULE CLEAN projects/hidden-gems/Shared/SprintStamina.luau
+MODULE CLEAN projects/hidden-gems/Shared/StancePose.luau
+MODULE CLEAN projects/hidden-gems/Shared/Tools.luau
+MODULE CLEAN projects/hidden-gems/Shared/TreeRoute.luau
+MODULE CLEAN projects/hidden-gems/Shared/TreeSpots.luau
+MODULE CLEAN projects/hidden-gems/Shared/Ultimate.luau
+MODULE CLEAN projects/hidden-gems/Shared/WalkClip.luau
+MODULE CLEAN projects/hidden-gems/Shared/WalletLogic.luau
+MODULE CLEAN projects/hidden-gems/Shared/Zones.luau
+MODULE CLEAN projects/hidden-gems/assets/original/pickaxe-swing/rbxmx-to-rbxm.luau
+MODULE CLEAN projects/hidden-gems/src/client/AbyssAtmosphere.luau
+MODULE CLEAN projects/hidden-gems/src/client/AbyssHUD.luau
+MODULE CLEAN projects/hidden-gems/src/client/ActionCamera.luau
+MODULE CLEAN projects/hidden-gems/src/client/ArcadeHUD.luau
+MODULE CLEAN projects/hidden-gems/src/client/BiomeDirector.luau
+MODULE CLEAN projects/hidden-gems/src/client/CardDeck.luau
+MODULE CLEAN projects/hidden-gems/src/client/CharacterIK.luau
+MODULE CLEAN projects/hidden-gems/src/client/CutsceneController.luau
+MODULE CLEAN projects/hidden-gems/src/client/DepthAtmosphere.luau
+MODULE CLEAN projects/hidden-gems/src/client/FieldGuide.luau
+MODULE CLEAN projects/hidden-gems/src/client/HeatHud.luau
+MODULE CLEAN projects/hidden-gems/src/client/HitFeedback.luau
+MODULE CLEAN projects/hidden-gems/src/client/Main.client.luau
+MODULE CLEAN projects/hidden-gems/src/client/MiningRhythm.luau
+MODULE CLEAN projects/hidden-gems/src/client/MotionJuice.luau
+MODULE CLEAN projects/hidden-gems/src/client/MuseNameplates.luau
+MODULE CLEAN projects/hidden-gems/src/client/MythicalReveal.luau
+MODULE CLEAN projects/hidden-gems/src/client/PartyTrail.luau
+MODULE CLEAN projects/hidden-gems/src/client/PickaxeAnimator.luau
+MODULE CLEAN projects/hidden-gems/src/client/ProspectScope.luau
+MODULE CLEAN projects/hidden-gems/src/client/RarityReveal.luau
+MODULE CLEAN projects/hidden-gems/src/client/SignGlow.luau
+MODULE CLEAN projects/hidden-gems/src/client/StartScreen.luau
+MODULE CLEAN projects/hidden-gems/src/client/ToolAnimator.luau
+MODULE CLEAN projects/hidden-gems/src/client/VehicleControls.luau
+MODULE CLEAN projects/hidden-gems/src/client/ZoneSoundscape.luau
+MODULE CLEAN projects/hidden-gems/src/server/AbyssWorld.luau
+MODULE CLEAN projects/hidden-gems/src/server/Archipelago.luau
+MODULE CLEAN projects/hidden-gems/src/server/AssetForgeRuntime.luau
+MODULE CLEAN projects/hidden-gems/src/server/Boot.luau
+MODULE CLEAN projects/hidden-gems/src/server/Cavern.luau
+MODULE CLEAN projects/hidden-gems/src/server/Characters.luau
+MODULE CLEAN projects/hidden-gems/src/server/CinderCore.luau
+MODULE CLEAN projects/hidden-gems/src/server/CompanionMiners.luau
+MODULE CLEAN projects/hidden-gems/src/server/CrownIsle.luau
+MODULE CLEAN projects/hidden-gems/src/server/DayNight.luau
+MODULE CLEAN projects/hidden-gems/src/server/EndlessDescent.luau
+MODULE CLEAN projects/hidden-gems/src/server/FloorDress.luau
+MODULE CLEAN projects/hidden-gems/src/server/HollowLanterns.luau
+MODULE CLEAN projects/hidden-gems/src/server/HubMap.luau
+MODULE CLEAN projects/hidden-gems/src/server/LivingWorld.luau
+MODULE CLEAN projects/hidden-gems/src/server/LostMeridian.luau
+MODULE CLEAN projects/hidden-gems/src/server/Main.server.luau
+MODULE CLEAN projects/hidden-gems/src/server/MapKit.luau
+MODULE CLEAN projects/hidden-gems/src/server/MuseSummon.luau
+MODULE CLEAN projects/hidden-gems/src/server/MythicalSightings.luau
+MODULE CLEAN projects/hidden-gems/src/server/Pickaxe.luau
+MODULE CLEAN projects/hidden-gems/src/server/RegionNPCs.luau
+MODULE CLEAN projects/hidden-gems/src/server/Survival.luau
+MODULE CLEAN projects/hidden-gems/src/server/ToolFactory.luau
+MODULE CLEAN projects/hidden-gems/src/server/VehicleBay.luau
+MODULE CLEAN projects/hidden-gems/src/server/VolcanoIsle.luau
+MODULE CLEAN projects/hidden-gems/src/server/Wildlife.luau
+MODULE CLEAN projects/hidden-gems/src/server/Wilds.luau
+MODULE CLEAN projects/hidden-gems/src/server/WorldMap.luau
+MODULE CLEAN projects/hidden-gems/src/shared/Abyss.luau
+MODULE CLEAN projects/hidden-gems/src/shared/AirControl.luau
+MODULE CLEAN projects/hidden-gems/src/shared/ArchipelagoLayout.luau
+MODULE CLEAN projects/hidden-gems/src/shared/AssetForge.luau
+MODULE CLEAN projects/hidden-gems/src/shared/AssetForgeData.luau
+MODULE CLEAN projects/hidden-gems/src/shared/AssetForgeDataA.luau
+MODULE CLEAN projects/hidden-gems/src/shared/AssetForgeDataB.luau
+MODULE CLEAN projects/hidden-gems/src/shared/AssetForgeDataC.luau
+MODULE CLEAN projects/hidden-gems/src/shared/AssetForgeMap.luau
+MODULE CLEAN projects/hidden-gems/src/shared/Atlas.luau
+MODULE CLEAN projects/hidden-gems/src/shared/Cards.luau
+MODULE CLEAN projects/hidden-gems/src/shared/Configs.luau
+MODULE CLEAN projects/hidden-gems/src/shared/CrownPlan.luau
+MODULE CLEAN projects/hidden-gems/src/shared/Cutscenes.luau
+MODULE CLEAN projects/hidden-gems/src/shared/DayCycle.luau
+MODULE CLEAN projects/hidden-gems/src/shared/Deepworks.luau
+MODULE CLEAN projects/hidden-gems/src/shared/DescentPlan.luau
+MODULE CLEAN projects/hidden-gems/src/shared/Discoveries.luau
+MODULE CLEAN projects/hidden-gems/src/shared/IKMath.luau
+MODULE CLEAN projects/hidden-gems/src/shared/Juice.luau
+MODULE FAULT projects/hidden-gems/src/shared/Mining.luau
+MODULE CLEAN projects/hidden-gems/src/shared/MuseGirl.luau
+MODULE CLEAN projects/hidden-gems/src/shared/MuseLayout.luau
+MODULE CLEAN projects/hidden-gems/src/shared/MuseSpotlight.luau
+MODULE CLEAN projects/hidden-gems/src/shared/Muses.luau
+MODULE CLEAN projects/hidden-gems/src/shared/Mythicals.luau
+MODULE CLEAN projects/hidden-gems/src/shared/OriginalAssets.luau
+MODULE CLEAN projects/hidden-gems/src/shared/Persistence.luau
+MODULE CLEAN projects/hidden-gems/src/shared/PropAssets.luau
+MODULE CLEAN projects/hidden-gems/src/shared/SaveRules.luau
+MODULE CLEAN projects/hidden-gems/src/shared/SceneryAssets.luau
+MODULE CLEAN projects/hidden-gems/src/shared/Sfx.luau
+MODULE CLEAN projects/hidden-gems/src/shared/Showcase.luau
+MODULE CLEAN projects/hidden-gems/src/shared/SkyLayout.luau
+MODULE CLEAN projects/hidden-gems/src/shared/SoundAssets.luau
+MODULE CLEAN projects/hidden-gems/src/shared/StartScreenData.luau
+MODULE CLEAN projects/hidden-gems/src/shared/StartScreenLayout.luau
+MODULE CLEAN projects/hidden-gems/src/shared/ToolCatalog.luau
+MODULE CLEAN projects/hidden-gems/src/shared/Vehicles.luau
+MODULE CLEAN projects/hidden-gems/src/shared/Wayfarers.luau
+MODULE CLEAN projects/hidden-gems/src/shared/Wildlife.luau
+MODULE CLEAN projects/hidden-gems/src/shared/WildsLayout.luau
+MODULE CLEAN projects/hidden-gems/src/shared/WorldPlan.luau
+MODULE CLEAN projects/hidden-gems/tests/Abyss.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/AirControl.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/ArchipelagoLayout.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/AssetForge.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/AssetForgeRuntime.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/Atlas.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/Cards.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/CrownPlan.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/Cutscenes.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/DayCycle.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/Deepworks.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/DescentPlan.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/Juice.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/LivingWorld.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/Mining.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/MuseGirl.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/MuseLayout.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/MuseSpotlight.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/Muses.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/Persistence.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/PropAssets.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/SaveRules.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/SceneryAssets.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/Sfx.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/Showcase.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/SkyLayout.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/SoundAssets.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/StartScreen.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/StartScreenLayout.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/Tools.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/Vehicles.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/Wildlife.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/WildsLayout.spec.luau
+MODULE CLEAN projects/hidden-gems/tests/WorldPlan.spec.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/01_Workspace__Tools__Chest_Acceleration_Coil__Script.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/02_Workspace__Tools__Chest_Acceleration_Coil__Script__ChestLocalScript.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/03_Workspace__Tools__Chest_Acceleration_Coil__Reward__Acceleration_Coil__Script.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/04_Workspace__Tools__Chest_Invisibility_Cloak__Script.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/05_Workspace__Tools__Chest_Invisibility_Cloak__Script__ChestLocalScript.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/06_Workspace__Tools__Chest_Invisibility_Cloak__Reward__InvisibilityCloak__Script.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/07_Workspace__Tools__Chest_Firefly__Reward__Firefly_Jar__Script.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/08_Workspace__Tools__Chest_Firefly__Reward__Firefly_Jar__FireFlySwarm__InitSpawnScript.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/09_Workspace__Tools__Chest_Firefly__Reward__Firefly_Jar__FireFlySwarm__SpawnScript.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/10_Workspace__Tools__Chest_Firefly__Reward__Firefly_Jar__FireFlySwarm__ReadMe.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/11_Workspace__Tools__Chest_Firefly__Reward__Firefly_Jar__FireFlySwarm__FireFly__RemoveScript.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/12_Workspace__Tools__Chest_Firefly__Reward__Firefly_Jar__FireFlySwarm__FireFly__GlowScript.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/13_Workspace__Tools__Chest_Firefly__Reward__Firefly_Jar__FireFlySwarm__FireFly__MoveScript.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/14_Workspace__Tools__Chest_Firefly__Script.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/15_Workspace__Tools__Chest_Firefly__Script__ChestLocalScript.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/16_Workspace__Tools__Chest_Gravity_Coil__Script.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/17_Workspace__Tools__Chest_Gravity_Coil__Script__ChestLocalScript.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/18_Workspace__Tools__Chest_Gravity_Coil__Reward__GravityCoil__Script.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/19_Workspace__Tools__Chest_Cyclotron__Reward__Cyclotron__LocalScript.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/20_Workspace__Tools__Chest_Cyclotron__Reward__Cyclotron__Script.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/21_Workspace__Tools__Chest_Cyclotron__Script.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/22_Workspace__Tools__Chest_Cyclotron__Script__ChestLocalScript.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/23_Workspace__Tools__Chest_Teleport__Script.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/24_Workspace__Tools__Chest_Teleport__Script__ChestLocalScript.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/25_Workspace__Tools__Chest_Teleport__Reward__Teleport__Script.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/26_Workspace__Tools__Chest_Teleport__Reward__Teleport__LocalScript.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/27_Workspace__Cabins__StarterCabin__Chest_Lantern__Reward__Lantern__Configurations.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/28_Workspace__Cabins__StarterCabin__Chest_Lantern__Reward__Lantern__Script.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/29_Workspace__Cabins__StarterCabin__Chest_Lantern__Script.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/30_Workspace__Cabins__StarterCabin__Chest_Lantern__Script__ChestLocalScript.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/31_StarterPlayer__StarterPlayerScripts__BetaClient__HUD.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/32_StarterPlayer__StarterPlayerScripts__BetaClient__Loadout.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/33_ReplicatedStorage__Shared__Config.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/34_ReplicatedStorage__Shared__Mining.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/35_ServerScriptService__BetaServer__Save.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/36_ServerScriptService__BetaServer__Nodes.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/37_ServerScriptService__BetaServer__MiningService.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/38_ServerScriptService__BetaServer__Boot.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/39_ServerScriptService__BetaServer__PlaceLinks.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/40_ServerScriptService__BetaServer__GateLinks.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/41_ServerScriptService__BetaServer__Inventory.luau
+MODULE CLEAN projects/hidden-gems-beta/extracted/village/scripts/42_ServerScriptService__BetaServer__ItemVisuals.luau
+MODULE CLEAN projects/hidden-gems-beta/scripts/rig/guard.luau
+MODULE CLEAN projects/hidden-gems-beta/scripts/rig/pickaxe_tests.luau
+MODULE CLEAN projects/hidden-gems-beta/scripts/rig/tool_tests.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/BagClient.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/BetaClientLink.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/CreatureIdle.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/DeepWellClient.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/FootDust.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/FootIK.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/GaleWind.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/GearPanel.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/GemkinPanel.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/GirlCardsClient.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/GirlCompanions.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/GuidanceHud.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/GuidePanel.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/HGFootIK.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/HudButtons.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/HudClient.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/HudNotices.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/Locomotion.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/MineLifeClient.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/MoveFeel.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/MovePoseRunner.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/MoveR6Layer.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/MoveStride.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/OreHealthClient.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/PhotoHelper.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/PhotoModeClient.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/PickaxeCarry.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/PickaxeClient.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/PlayerMoves.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/QualityClient.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/RadiantRing.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/RushHud.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/SprintBar.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/SprintWind.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/StancePoseRunner.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/TalkBox.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/ToolInput.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/TravelDoorsClient.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/TreeDepthClient.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/UltimateBar.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/UltimateCinema.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/UndergroundLight.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/VerdantRoots.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/VillageReveal.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/VillageSnipeHud.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/WalletHud.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/WorldMotion.luau
+MODULE CLEAN projects/hidden-gems-beta/src/client/WorldMotionClient.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/AreaLight.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/BibleSweep.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/BlockyBody.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/CastRigs.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/Claim.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/Clutter.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/CreatureLife.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/CreatureShells.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/CreatureSkin.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/CuttingHouse.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/DayCycle.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/DebugProbe.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/DeepGates.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/DeepWell.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/DiverIntro.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/FallRig.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/FallSave.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/FindGround.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/FindTruth.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/FloorPatch.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/GemGrowth.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/GemkinMine.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/GirlCards.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/GirlGear.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/GirlUltimate.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/GreatTreeRoute.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/Guidance.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/HoleGrid.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/Hoverboard.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/Inventory.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/ItemVisuals.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/MineAir.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/MineLife.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/MineMap.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/MiningService.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/MoodLight.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/Nodes.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/NpcTalk.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/OreArt.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/OreBreak.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/OreNodes.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/OreRevamp.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/Outfitters.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/People.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/PhysicalMining.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/PickaxeOwn.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/Ride.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/RouteScan.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/RusticFinish.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/RusticForms.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/RusticLook.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/RusticShapes.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/Save.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/SeamFloor.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/SeamRush.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/SeamWalk.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/ServerGuard.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/Shop.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/TestHarness.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/ToolOwn.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/ToolUse.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/TownDresser.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/TownFolk.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/ToyPalette.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/TravelDoors.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/TreeDepth.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/UltimateBoot.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/VaultDress.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/VaultFix.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/VaultSurfaces.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/VillageCavern.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/Wallet.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/WorldPaint.luau
+MODULE CLEAN projects/hidden-gems-beta/src/server/ZoneLight.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/BlockyLook.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/CardArt.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/CardArtIds.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/CaveLight.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/Chibi.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/CloseButton.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/Config.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/GemkinData.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/GemkinGuidebook.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/GemkinMining.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/GemkinPools.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/GradeLabel.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/HarvestPose.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/HudLayout.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/Landing.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/Levels.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/LocomotionSet.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/Mining.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/MoveClip.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/MovePose.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/MovementClips.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/Parkour.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/Pickaxe.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/PickaxeClip.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/PickaxeHit.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/PickaxeIK.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/PickaxeJuice.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/PickaxeLadder.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/PickaxeMotorChain.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/PickaxeSwing.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/PickaxeTiers.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/RigPart.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/Roster.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/Seams.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/SprintStamina.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/StancePose.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/Tools.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/TreeRoute.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/TreeSpots.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/Ultimate.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/WalkClip.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/WalletLogic.luau
+MODULE CLEAN projects/hidden-gems-beta/src/shared/Zones.luau
+MODULE CLEAN projects/hidden-gems-beta/src/starter/FieldBag.luau
+MODULE CLEAN projects/hidden-gems-beta/tests/grade.spec.luau
+MODULE CLEAN projects/hidden-gems-beta/tests/nodes.spec.luau
+MODULE CLEAN projects/hidden-gems-beta/tests/wallet.spec.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/anchor.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/bench.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/bond.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/fall.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/identity.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/loop3.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/move.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/move2.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/p100rig.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/p84.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/p84b.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/p85.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/p89.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/p95.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/p95drops.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/p96falls.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/p97falls.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/p98rig.luau
+MODULE CLEAN projects/hidden-gems-beta/tools/probe/place-detail.luau
+SKIP dynamic projects/hidden-gems/Client/HudButtons.luau:260 require(data)
+SKIP dynamic projects/hidden-gems/Client/HudButtons.luau:295 require(leaf)
+SKIP dynamic projects/hidden-gems/Client/HudButtons.luau:323 require(roster)
+SKIP dynamic projects/hidden-gems/Server/Clutter.luau:574 require(saveMod)
+SKIP dynamic projects/hidden-gems/Server/DeepWell.luau:118 require(mod)
+SKIP dynamic projects/hidden-gems/Server/PhysicalMining.luau:174 require(leaf)
+SKIP dynamic projects/hidden-gems/Server/VillageCavern.luau:1019 require(script.Parent:WaitForChild(name))
+SKIP dynamic projects/hidden-gems/Server/ZoneLight.luau:28 require(SharedModule:WaitForChild("CaveLight", 5))
+SKIP dynamic projects/hidden-gems-beta/scripts/rig/pickaxe_tests.luau:74 require(mod)
+SKIP dynamic projects/hidden-gems-beta/scripts/rig/pickaxe_tests.luau:78 require(d)
+SKIP dynamic projects/hidden-gems-beta/scripts/rig/pickaxe_tests.luau:275 require(config)
+SKIP dynamic projects/hidden-gems-beta/scripts/rig/tool_tests.luau:84 require(toolsModule)
+SKIP dynamic projects/hidden-gems-beta/scripts/rig/tool_tests.luau:91 require(ownModule)
+SKIP dynamic projects/hidden-gems-beta/scripts/rig/tool_tests.luau:98 require(useModule)
+SKIP dynamic projects/hidden-gems-beta/src/client/HudButtons.luau:279 require(data)
+SKIP dynamic projects/hidden-gems-beta/src/client/HudButtons.luau:314 require(leaf)
+SKIP dynamic projects/hidden-gems-beta/src/client/HudButtons.luau:342 require(roster)
+SKIP dynamic projects/hidden-gems-beta/src/server/Clutter.luau:574 require(saveMod)
+SKIP dynamic projects/hidden-gems-beta/src/server/DeepWell.luau:118 require(mod)
+SKIP dynamic projects/hidden-gems-beta/src/server/PhysicalMining.luau:181 require(leaf)
+SKIP dynamic projects/hidden-gems-beta/src/server/ZoneLight.luau:28 require(SharedModule:WaitForChild("CaveLight", 5))
+FAULT duplicate-name projects/hidden-gems/Shared/Mining.luau + projects/hidden-gems/src/shared/Mining.luau -> ReplicatedStorage.Shared.Mining
+FAULT missing-target projects/hidden-gems/Client/BetaClientLink.luau:125 require(script.Parent:WaitForChild("MoveR6Layer", 20)) -> StarterPlayer.StarterPlayerScripts.BetaClient.MoveR6Layer
+FAULT missing-target projects/hidden-gems/Server/Boot.luau:122 require(script.Parent.Party) -> ServerScriptService.BetaServer.Party
+FAULT missing-target projects/hidden-gems/Server/Top/GemkinMine.luau:17 require(gemkinMiningModule) -> ReplicatedStorage.Shared.GemkinMining
+FAULT missing-target projects/hidden-gems/Shared/GemkinPools.luau:21 require(miningModule) -> ReplicatedStorage.Shared.GemkinMining
+UNUSED projects/hidden-gems/Client/BagClient.luau
+UNUSED projects/hidden-gems/Client/BetaClientLink.luau
+UNUSED projects/hidden-gems/Client/Chibi.luau
+UNUSED projects/hidden-gems/Client/CreatureIdle.luau
+UNUSED projects/hidden-gems/Client/DeepWellClient.luau
+UNUSED projects/hidden-gems/Client/FootDust.luau
+UNUSED projects/hidden-gems/Client/FootIK.luau
+UNUSED projects/hidden-gems/Client/GearPanel.luau
+UNUSED projects/hidden-gems/Client/GemkinPanel.luau
+UNUSED projects/hidden-gems/Client/GirlCardsClient.luau
+UNUSED projects/hidden-gems/Client/GirlCompanions.luau
+UNUSED projects/hidden-gems/Client/GuidanceHud.luau
+UNUSED projects/hidden-gems/Client/GuidePanel.luau
+UNUSED projects/hidden-gems/Client/HGFootIK.luau
+UNUSED projects/hidden-gems/Client/HGReadout.luau
+UNUSED projects/hidden-gems/Client/HUD.luau
+UNUSED projects/hidden-gems/Client/HudButtons.luau
+UNUSED projects/hidden-gems/Client/HudClient.luau
+UNUSED projects/hidden-gems/Client/Loadout.luau
+UNUSED projects/hidden-gems/Client/MineLifeClient.luau
+UNUSED projects/hidden-gems/Client/PhotoHelper.luau
+UNUSED projects/hidden-gems/Client/PhotoModeClient.luau
+UNUSED projects/hidden-gems/Client/PickaxeClient.luau
+UNUSED projects/hidden-gems/Client/PickaxeJuiceClient.luau
+UNUSED projects/hidden-gems/Client/PlayerMoves.luau
+UNUSED projects/hidden-gems/Client/QualityClient.luau
+UNUSED projects/hidden-gems/Client/RideClient.luau
+UNUSED projects/hidden-gems/Client/RushHud.luau
+UNUSED projects/hidden-gems/Client/SprintBar.luau
+UNUSED projects/hidden-gems/Client/SprintWind.luau
+UNUSED projects/hidden-gems/Client/ToolInput.luau
+UNUSED projects/hidden-gems/Client/Top/HG_TravelDoorsClient.luau
+UNUSED projects/hidden-gems/Client/Top/OreTeamInput.luau
+UNUSED projects/hidden-gems/Client/Top/TravelDoorsClient.luau
+UNUSED projects/hidden-gems/Client/TravelDoorsClient.luau
+UNUSED projects/hidden-gems/Client/TreeDepthClient.luau
+UNUSED projects/hidden-gems/Client/UltimateBar.luau
+UNUSED projects/hidden-gems/Client/UndergroundLight.luau
+UNUSED projects/hidden-gems/Client/VillageReveal.luau
+UNUSED projects/hidden-gems/Client/VillageSnipeHud.luau
+UNUSED projects/hidden-gems/Client/WalletHud.luau
+UNUSED projects/hidden-gems/Client/WorldMotion.luau
+UNUSED projects/hidden-gems/Client/WorldMotionClient.luau
+UNUSED projects/hidden-gems/Server/Boot.luau
+UNUSED projects/hidden-gems/Server/DebugProbe.luau
+UNUSED projects/hidden-gems/Server/FindTruth.luau
+UNUSED projects/hidden-gems/Server/FloorPatch.luau
+UNUSED projects/hidden-gems/Server/GateLinks.luau
+UNUSED projects/hidden-gems/Server/PickaxeOwn.luau
+UNUSED projects/hidden-gems/Server/RouteScan.luau
+UNUSED projects/hidden-gems/Server/Top/HG_BetaServerStart.luau
+UNUSED projects/hidden-gems/Server/Top/HG_ClearBlockers.luau
+UNUSED projects/hidden-gems/Server/Top/HG_DeepGate.luau
+UNUSED projects/hidden-gems/Server/Top/HG_Hollow_Sway.luau
+UNUSED projects/hidden-gems/Server/Top/HG_OreDamage.luau
+UNUSED projects/hidden-gems/Server/Top/HG_ReturnToTown.luau
+UNUSED projects/hidden-gems/Server/Top/HG_TravelDoors.luau
+UNUSED projects/hidden-gems/Server/Top/HG_Warp.luau
+UNUSED projects/hidden-gems/Server/Top/NeckGuard.luau
+UNUSED projects/hidden-gems/Server/Top/OreStart.luau
+UNUSED projects/hidden-gems/Server/UltimateBoot.luau
+UNUSED projects/hidden-gems/Shared/Chibi.luau
+UNUSED projects/hidden-gems/Shared/GemkinData.luau
+UNUSED projects/hidden-gems/Shared/HGDebug.luau
+UNUSED projects/hidden-gems/Shared/HG_WriteProbe.luau
+UNUSED projects/hidden-gems/Shared/MapOre.luau
+UNUSED projects/hidden-gems/Shared/MovementClips.luau
+UNUSED projects/hidden-gems/Shared/PickaxeIK.luau
+UNUSED projects/hidden-gems/Shared/PickaxeMotorChain.luau
+UNUSED projects/hidden-gems/Shared/RigPart.luau
+UNUSED projects/hidden-gems/Shared/WalkClip.luau
+UNUSED projects/hidden-gems/Shared/Zones.luau
+UNUSED projects/hidden-gems/assets/original/pickaxe-swing/rbxmx-to-rbxm.luau
+UNUSED projects/hidden-gems/src/client/Main.client.luau
+UNUSED projects/hidden-gems/src/server/Main.server.luau
+UNUSED projects/hidden-gems/tests/Abyss.spec.luau
+UNUSED projects/hidden-gems/tests/AirControl.spec.luau
+UNUSED projects/hidden-gems/tests/ArchipelagoLayout.spec.luau
+UNUSED projects/hidden-gems/tests/AssetForge.spec.luau
+UNUSED projects/hidden-gems/tests/AssetForgeRuntime.spec.luau
+UNUSED projects/hidden-gems/tests/Atlas.spec.luau
+UNUSED projects/hidden-gems/tests/Cards.spec.luau
+UNUSED projects/hidden-gems/tests/CrownPlan.spec.luau
+UNUSED projects/hidden-gems/tests/Cutscenes.spec.luau
+UNUSED projects/hidden-gems/tests/DayCycle.spec.luau
+UNUSED projects/hidden-gems/tests/Deepworks.spec.luau
+UNUSED projects/hidden-gems/tests/DescentPlan.spec.luau
+UNUSED projects/hidden-gems/tests/Juice.spec.luau
+UNUSED projects/hidden-gems/tests/LivingWorld.spec.luau
+UNUSED projects/hidden-gems/tests/Mining.spec.luau
+UNUSED projects/hidden-gems/tests/MuseGirl.spec.luau
+UNUSED projects/hidden-gems/tests/MuseLayout.spec.luau
+UNUSED projects/hidden-gems/tests/MuseSpotlight.spec.luau
+UNUSED projects/hidden-gems/tests/Muses.spec.luau
+UNUSED projects/hidden-gems/tests/Persistence.spec.luau
+UNUSED projects/hidden-gems/tests/PropAssets.spec.luau
+UNUSED projects/hidden-gems/tests/SaveRules.spec.luau
+UNUSED projects/hidden-gems/tests/SceneryAssets.spec.luau
+UNUSED projects/hidden-gems/tests/Sfx.spec.luau
+UNUSED projects/hidden-gems/tests/Showcase.spec.luau
+UNUSED projects/hidden-gems/tests/SkyLayout.spec.luau
+UNUSED projects/hidden-gems/tests/SoundAssets.spec.luau
+UNUSED projects/hidden-gems/tests/StartScreen.spec.luau
+UNUSED projects/hidden-gems/tests/StartScreenLayout.spec.luau
+UNUSED projects/hidden-gems/tests/Tools.spec.luau
+UNUSED projects/hidden-gems/tests/Vehicles.spec.luau
+UNUSED projects/hidden-gems/tests/Wildlife.spec.luau
+UNUSED projects/hidden-gems/tests/WildsLayout.spec.luau
+UNUSED projects/hidden-gems/tests/WorldPlan.spec.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/01_Workspace__Tools__Chest_Acceleration_Coil__Script.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/02_Workspace__Tools__Chest_Acceleration_Coil__Script__ChestLocalScript.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/03_Workspace__Tools__Chest_Acceleration_Coil__Reward__Acceleration_Coil__Script.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/04_Workspace__Tools__Chest_Invisibility_Cloak__Script.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/05_Workspace__Tools__Chest_Invisibility_Cloak__Script__ChestLocalScript.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/06_Workspace__Tools__Chest_Invisibility_Cloak__Reward__InvisibilityCloak__Script.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/07_Workspace__Tools__Chest_Firefly__Reward__Firefly_Jar__Script.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/08_Workspace__Tools__Chest_Firefly__Reward__Firefly_Jar__FireFlySwarm__InitSpawnScript.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/09_Workspace__Tools__Chest_Firefly__Reward__Firefly_Jar__FireFlySwarm__SpawnScript.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/10_Workspace__Tools__Chest_Firefly__Reward__Firefly_Jar__FireFlySwarm__ReadMe.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/11_Workspace__Tools__Chest_Firefly__Reward__Firefly_Jar__FireFlySwarm__FireFly__RemoveScript.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/12_Workspace__Tools__Chest_Firefly__Reward__Firefly_Jar__FireFlySwarm__FireFly__GlowScript.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/13_Workspace__Tools__Chest_Firefly__Reward__Firefly_Jar__FireFlySwarm__FireFly__MoveScript.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/14_Workspace__Tools__Chest_Firefly__Script.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/15_Workspace__Tools__Chest_Firefly__Script__ChestLocalScript.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/16_Workspace__Tools__Chest_Gravity_Coil__Script.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/17_Workspace__Tools__Chest_Gravity_Coil__Script__ChestLocalScript.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/18_Workspace__Tools__Chest_Gravity_Coil__Reward__GravityCoil__Script.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/19_Workspace__Tools__Chest_Cyclotron__Reward__Cyclotron__LocalScript.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/20_Workspace__Tools__Chest_Cyclotron__Reward__Cyclotron__Script.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/21_Workspace__Tools__Chest_Cyclotron__Script.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/22_Workspace__Tools__Chest_Cyclotron__Script__ChestLocalScript.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/23_Workspace__Tools__Chest_Teleport__Script.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/24_Workspace__Tools__Chest_Teleport__Script__ChestLocalScript.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/25_Workspace__Tools__Chest_Teleport__Reward__Teleport__Script.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/26_Workspace__Tools__Chest_Teleport__Reward__Teleport__LocalScript.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/28_Workspace__Cabins__StarterCabin__Chest_Lantern__Reward__Lantern__Script.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/29_Workspace__Cabins__StarterCabin__Chest_Lantern__Script.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/30_Workspace__Cabins__StarterCabin__Chest_Lantern__Script__ChestLocalScript.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/31_StarterPlayer__StarterPlayerScripts__BetaClient__HUD.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/32_StarterPlayer__StarterPlayerScripts__BetaClient__Loadout.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/38_ServerScriptService__BetaServer__Boot.luau
+UNUSED projects/hidden-gems-beta/extracted/village/scripts/40_ServerScriptService__BetaServer__GateLinks.luau
+UNUSED projects/hidden-gems-beta/scripts/rig/guard.luau
+UNUSED projects/hidden-gems-beta/scripts/rig/pickaxe_tests.luau
+UNUSED projects/hidden-gems-beta/scripts/rig/tool_tests.luau
+UNUSED projects/hidden-gems-beta/src/client/BagClient.luau
+UNUSED projects/hidden-gems-beta/src/client/BetaClientLink.luau
+UNUSED projects/hidden-gems-beta/src/client/CreatureIdle.luau
+UNUSED projects/hidden-gems-beta/src/client/DeepWellClient.luau
+UNUSED projects/hidden-gems-beta/src/client/FootDust.luau
+UNUSED projects/hidden-gems-beta/src/client/FootIK.luau
+UNUSED projects/hidden-gems-beta/src/client/GearPanel.luau
+UNUSED projects/hidden-gems-beta/src/client/GemkinPanel.luau
+UNUSED projects/hidden-gems-beta/src/client/GirlCardsClient.luau
+UNUSED projects/hidden-gems-beta/src/client/GirlCompanions.luau
+UNUSED projects/hidden-gems-beta/src/client/GuidanceHud.luau
+UNUSED projects/hidden-gems-beta/src/client/GuidePanel.luau
+UNUSED projects/hidden-gems-beta/src/client/HGFootIK.luau
+UNUSED projects/hidden-gems-beta/src/client/HudButtons.luau
+UNUSED projects/hidden-gems-beta/src/client/HudClient.luau
+UNUSED projects/hidden-gems-beta/src/client/MineLifeClient.luau
+UNUSED projects/hidden-gems-beta/src/client/OreHealthClient.luau
+UNUSED projects/hidden-gems-beta/src/client/PhotoHelper.luau
+UNUSED projects/hidden-gems-beta/src/client/PhotoModeClient.luau
+UNUSED projects/hidden-gems-beta/src/client/PickaxeClient.luau
+UNUSED projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau
+UNUSED projects/hidden-gems-beta/src/client/PlayerMoves.luau
+UNUSED projects/hidden-gems-beta/src/client/QualityClient.luau
+UNUSED projects/hidden-gems-beta/src/client/RushHud.luau
+UNUSED projects/hidden-gems-beta/src/client/SprintBar.luau
+UNUSED projects/hidden-gems-beta/src/client/SprintWind.luau
+UNUSED projects/hidden-gems-beta/src/client/ToolInput.luau
+UNUSED projects/hidden-gems-beta/src/client/TravelDoorsClient.luau
+UNUSED projects/hidden-gems-beta/src/client/TreeDepthClient.luau
+UNUSED projects/hidden-gems-beta/src/client/UltimateBar.luau
+UNUSED projects/hidden-gems-beta/src/client/UndergroundLight.luau
+UNUSED projects/hidden-gems-beta/src/client/VillageReveal.luau
+UNUSED projects/hidden-gems-beta/src/client/VillageSnipeHud.luau
+UNUSED projects/hidden-gems-beta/src/client/WalletHud.luau
+UNUSED projects/hidden-gems-beta/src/client/WorldMotion.luau
+UNUSED projects/hidden-gems-beta/src/client/WorldMotionClient.luau
+UNUSED projects/hidden-gems-beta/src/server/DebugProbe.luau
+UNUSED projects/hidden-gems-beta/src/server/FindGround.luau
+UNUSED projects/hidden-gems-beta/src/server/FindTruth.luau
+UNUSED projects/hidden-gems-beta/src/server/FloorPatch.luau
+UNUSED projects/hidden-gems-beta/src/server/MineMap.luau
+UNUSED projects/hidden-gems-beta/src/server/PickaxeOwn.luau
+UNUSED projects/hidden-gems-beta/src/server/RouteScan.luau
+UNUSED projects/hidden-gems-beta/src/server/SeamRush.luau
+UNUSED projects/hidden-gems-beta/src/server/Shop.luau
+UNUSED projects/hidden-gems-beta/src/server/UltimateBoot.luau
+UNUSED projects/hidden-gems-beta/src/server/VaultDress.luau
+UNUSED projects/hidden-gems-beta/src/server/VaultFix.luau
+UNUSED projects/hidden-gems-beta/src/server/VaultSurfaces.luau
+UNUSED projects/hidden-gems-beta/src/server/VillageCavern.luau
+UNUSED projects/hidden-gems-beta/src/shared/Chibi.luau
+UNUSED projects/hidden-gems-beta/src/shared/GemkinData.luau
+UNUSED projects/hidden-gems-beta/src/shared/MovementClips.luau
+UNUSED projects/hidden-gems-beta/src/shared/PickaxeIK.luau
+UNUSED projects/hidden-gems-beta/src/shared/PickaxeMotorChain.luau
+UNUSED projects/hidden-gems-beta/src/shared/RigPart.luau
+UNUSED projects/hidden-gems-beta/src/shared/WalkClip.luau
+UNUSED projects/hidden-gems-beta/src/shared/Zones.luau
+UNUSED projects/hidden-gems-beta/tests/grade.spec.luau
+UNUSED projects/hidden-gems-beta/tests/nodes.spec.luau
+UNUSED projects/hidden-gems-beta/tests/wallet.spec.luau
+UNUSED projects/hidden-gems-beta/tools/probe/anchor.luau
+UNUSED projects/hidden-gems-beta/tools/probe/bench.luau
+UNUSED projects/hidden-gems-beta/tools/probe/bond.luau
+UNUSED projects/hidden-gems-beta/tools/probe/fall.luau
+UNUSED projects/hidden-gems-beta/tools/probe/identity.luau
+UNUSED projects/hidden-gems-beta/tools/probe/loop3.luau
+UNUSED projects/hidden-gems-beta/tools/probe/move.luau
+UNUSED projects/hidden-gems-beta/tools/probe/move2.luau
+UNUSED projects/hidden-gems-beta/tools/probe/p100rig.luau
+UNUSED projects/hidden-gems-beta/tools/probe/p84.luau
+UNUSED projects/hidden-gems-beta/tools/probe/p84b.luau
+UNUSED projects/hidden-gems-beta/tools/probe/p85.luau
+UNUSED projects/hidden-gems-beta/tools/probe/p89.luau
+UNUSED projects/hidden-gems-beta/tools/probe/p95.luau
+UNUSED projects/hidden-gems-beta/tools/probe/p95drops.luau
+UNUSED projects/hidden-gems-beta/tools/probe/p96falls.luau
+UNUSED projects/hidden-gems-beta/tools/probe/p97falls.luau
+UNUSED projects/hidden-gems-beta/tools/probe/p98rig.luau
+UNUSED projects/hidden-gems-beta/tools/probe/place-detail.luau
+SUMMARY files=553 clean_modules=547 fault_modules=6 requires_checked=938 dynamic_skipped=21 external=2 faults=5 missing=4 case=0 duplicate=1 fixed=0 left=5 unused=225

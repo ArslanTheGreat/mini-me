@@ -1,3 +1,9 @@
+### [2026-12-19 22:22 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 114 module audit docs/MODULE-AUDIT.md: 553 files, 547 clean modules, 5 faults left for owner**
+
+Module audit: docs/MODULE-AUDIT.md. Tool scripts/test/luau_module_audit.py walked all 553 .luau files in beta and map projects: 547 clean modules, 6 fault modules, 5 faults left (4 missing targets, 0 case mismatches, 1 duplicate name), 0 fixed; 225 modules nothing requires. Combined command python3 scripts/luau_audits.py ends with one LUAU AUDITS OK or LUAU AUDITS FAIL line; currently FAIL because 5 movement parse faults and 5 module faults remain. Movement, mine, Boofy HUD, protected tier, Pickaxe, Tools and PickaxeJuice untouched. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 21:53 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 113 parse audit docs/PARSE-AUDIT.md: 553 Luau files, 548 clean, 5 movement faults left for owner**
