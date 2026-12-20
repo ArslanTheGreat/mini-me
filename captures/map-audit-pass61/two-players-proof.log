@@ -1,0 +1,21 @@
+REAL TravelDoors.luau LOADED: place=107283362385679
+REAL Config.Warp LOADED: Wellmouth=102583151469622 HollowLanterns=107283362385679 LostMeridian=86033568702773 cooldown=8
+[TravelDoors] WELLMOUTH built at table: 0x00005b4c93d69680 -> place 102583151469622, clear height 8.00 studs
+[TravelDoors] LOST MERIDIAN built at table: 0x00005b4c93d69620 -> place 86033568702773, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 107283362385679: 2 built, 0 adopted, 2 standing
+[TravelDoors] no Save module in place 107283362385679, nothing to write for PlayerA
+[TravelDoors] asked Roblox to move PlayerA to LOST MERIDIAN (86033568702773)
+[TravelDoors] no Save module in place 107283362385679, nothing to write for PlayerB
+[TravelDoors] asked Roblox to move PlayerB to LOST MERIDIAN (86033568702773)
+TWO PLAYERS SAME SECOND OK: 1
+travels=2
+one travel each: 1
+sound per real pass: 2
+[TravelDoors] no Save module in place 107283362385679, nothing to write for PlayerC
+[TravelDoors] asked Roblox to move PlayerC to LOST MERIDIAN (86033568702773)
+B TRAVELS INSIDE A COOLDOWN: 1
+A RETRY BLOCKED: 1
+own cooldown: 1
+no shared block: 1
+PASS61 TWO PLAYERS SAME DOOR PROOF OK: own cooldown, one travel each, no shared block
