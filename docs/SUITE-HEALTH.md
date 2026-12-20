@@ -8,19 +8,19 @@ One page for the health of the whole suite. Evidence only: no failing test, game
 
 - Command: `python3 -m unittest discover -s scripts/test` (the default discovery used by `maintain.py`).
 - Full capture: `captures/map-audit-pass70/full-suite.log`; short tail: `captures/map-audit-pass70/full-suite-tail.log`.
-- Total tests: 11318
-- Failures: 548
+- Total tests: 11338
+- Failures: 499
 - Errors: 70
 - Skipped: 1592
-- Failing rows in table: 618 (failures + errors); 617 unique test ids.
+- Failing rows in table: 569 (failures + errors); 568 unique test ids.
 
 ## Origin and recent regression
 
 - Origin commit: 5ce298add. A clean detached worktree at that commit ran the same default discovery: Ran 11178 tests, FAILED (failures=555, errors=68, skipped=1592) (623 failure records, 622 unique test ids) (`captures/map-audit-pass70/origin-check.log`, `captures/map-audit-pass70/origin-failures.txt`).
-- The final tree merged fresh origins `1eeb1d148`, `cdd981a7f` and `a54cb8bf2` keeping both sides (card 78/79/80, pickaxe 114/115, NPC 67/68). Current run: Ran 11318 tests, FAILED (failures=548, errors=70, skipped=1592). Count mirror 11318 matches default discovery.
-- Already at origin: 610 of 618 rows fail at the fetched origin commit `5ce298add` too, marked `at origin`.
-- New after merge: 8 rows do not fail at origin `5ce298add` and are marked `regression` with At origin `no`: `test_card_pass78_round20.T.test_closeout; test_card_pass80_round20.T.test_round20; test_map_pass20_round11.MapPass20Round11.test_ready_toast_gives_way; test_map_pass3_round14.MapPass3Round14.test_wallet_push_publishes_dw_shards_and_the_chip_reads_it; test_map_pass69_round16.Pass69Round16.test_round_16; test_pickaxe_feel_pass114_round20.PickaxeFeelPass114Round20Test.test_round_20_closeout; test_pickaxe_feel_pass115_round20.PickaxeFeelPass115Round20Test.test_round_20_closeout_links; test_world_pass2_round2.DeepWellReadoutGuardTest.test_dw_shards_attribute_ignores_non_finite_values`. Two are BOARD heading checks (`test_map_pass69_round16` wants `WORLD-MAP.md` in the newest heading; `test_pickaxe_feel_pass114_round20` wants `CST`), two are card close-out checks (`test_card_pass78_round20`, `test_card_pass80_round20`), one is pickaxe close-out links (`test_pickaxe_feel_pass115_round20`), and three are old DeepWellClient pins broken by the NPC 68 keyed-connection change (`test_map_pass20_round11`, `test_map_pass3_round14`, `test_world_pass2_round2`, lane NPC).
-- Origin failures no longer failing after merge (13): the 13 old map Pass 4-9 DeepWell tests. They were a recent regression from NPC 66 (`bc279ee0f`, `DeepWellClient.luau`): they fail at origin `5ce298add` with `attempt to index nil with 'Connect'`, and pass at `9632a7172` before NPC 66. Before NPC 68 fixed them they were marked `regression (NPC 66)`; fresh origin `cdd981a7f` (NPC 68) fixes `DeepWellClient`, so all 13 pass and are no longer in the table. The origin check still marks them as origin failures fixed.
+- The final tree merged fresh origins `1eeb1d148`, `cdd981a7f`, `a54cb8bf2` and `cc533e6b7` keeping both sides (card 78/79/80, pickaxe 114/115, NPC 67/68/69). Current run: Ran 11338 tests, FAILED (failures=499, errors=70, skipped=1592). Count mirror 11338 matches default discovery.
+- Already at origin: 559 of 569 rows fail at the fetched origin commit `5ce298add` too, marked `at origin`.
+- New after merge: 10 rows do not fail at origin `5ce298add` and are marked `regression` with At origin `no`: `test_card_pass78_round20.T.test_closeout; test_card_pass80_round20.T.test_round20; test_map_pass20_round11.MapPass20Round11.test_ready_toast_gives_way; test_map_pass3_round14.MapPass3Round14.test_wallet_push_publishes_dw_shards_and_the_chip_reads_it; test_map_pass69_round16.Pass69Round16.test_round_16; test_pickaxe_feel_pass114_round18.PickaxeFeelPass114Round18Test.test_round_18_mirror; test_pickaxe_feel_pass114_round20.PickaxeFeelPass114Round20Test.test_round_20_closeout; test_pickaxe_feel_pass115_round19.PickaxeFeelPass115Round19Test.test_round_19_closeout_doc; test_pickaxe_feel_pass115_round20.PickaxeFeelPass115Round20Test.test_round_20_closeout_links; test_world_pass2_round2.DeepWellReadoutGuardTest.test_dw_shards_attribute_ignores_non_finite_values`. These are the BOARD heading checks, card/pickaxe close-out checks and old DeepWellClient pins caused by recent passes after origin `5ce298add`; none is fixed or edited here.
+- Origin failures no longer failing after merge (64): 13 old map Pass 4-9 DeepWell tests plus 51 Luau-only runtime failures fixed by fresh origin `cc533e6b7` (NPC 69). The 13 were a recent regression from NPC 66 (`bc279ee0f`, `DeepWellClient.luau`): they fail at origin `5ce298add` with `attempt to index nil with 'Connect'` and pass at `9632a7172` before NPC 66. Before NPC 68 fixed them they were marked `regression (NPC 66)`; fresh origin `cdd981a7f` (NPC 68) fixes `DeepWellClient`, so all 13 pass and leave the table. The origin check still marks all fixed origin failures.
 
 ## Lane rule
 
@@ -88,7 +88,9 @@ Lane owner is the lane of the file the failure comes from. `test_card*` -> card,
 | test_round_19_closeout (test_pickaxe_feel_pass112_round19.PickaxeFeelPass112Round19Test.test_round_19_closeout) | Expected text is missing from current source: STUDIO-PLAY-PACK.md | pickaxe | yes | at origin |
 | test_round_20_closure (test_pickaxe_feel_pass112_round20.PickaxeFeelPass112Round20Test.test_round_20_closure) | Expected text is missing from current source: STUDIO-PLAY-PACK.md | pickaxe | yes | at origin |
 | test_round_20_closeout (test_pickaxe_feel_pass113_round20.PickaxeFeelPass113Round20Test.test_round_20_closeout) | Expected text is missing from current source: CST | pickaxe | yes | at origin |
+| test_round_18_mirror (test_pickaxe_feel_pass114_round18.PickaxeFeelPass114Round18Test.test_round_18_mirror) | Expected text is missing from current source: Count mirror is 11338 | pickaxe | no | regression |
 | test_round_20_closeout (test_pickaxe_feel_pass114_round20.PickaxeFeelPass114Round20Test.test_round_20_closeout) | Expected text is missing from current source: CST | pickaxe | no | regression |
+| test_round_19_closeout_doc (test_pickaxe_feel_pass115_round19.PickaxeFeelPass115Round19Test.test_round_19_closeout_doc) | Expected text is missing from current source: Count mirror: `11338` | pickaxe | no | regression |
 | test_round_20_closeout_links (test_pickaxe_feel_pass115_round20.PickaxeFeelPass115Round20Test.test_round_20_closeout_links) | Expected text is missing from current source: CST | pickaxe | no | regression |
 | test_round_09_impact_star (test_pickaxe_feel_pass54_round09.PickaxeFeelPass54Round09Test.test_round_09_impact_star) | Expected old source line is missing from the current file. | pickaxe | yes | at origin |
 | test_round_10_impact_dust (test_pickaxe_feel_pass54_round10.PickaxeFeelPass54Round10Test.test_round_10_impact_dust) | Expected old source line is missing from the current file. | pickaxe | yes | at origin |
@@ -344,57 +346,6 @@ Lane owner is the lane of the file the failure comes from. `test_card*` -> card,
 | test_rustic_look_copy_unchanged_in_map (test_walkaround_run4.DeepHallBrazierOffLanding.test_rustic_look_copy_unchanged_in_map) | Pinned source text differs from the current source. | map | yes | at origin |
 | test_ready_toast_gives_way (test_map_pass20_round11.MapPass20Round11.test_ready_toast_gives_way) | Expected old source line is missing from the current file. | NPC | no | regression |
 | test_wallet_push_publishes_dw_shards_and_the_chip_reads_it (test_map_pass3_round14.MapPass3Round14.test_wallet_push_publishes_dw_shards_and_the_chip_reads_it) | Expected text is missing from current source: player:GetAttributeChangedSignal("DW_Shards"):Connect | NPC | no | regression |
-| test_people_build_stand_idle_and_walk_in_luau (test_npc_pass1.NpcPass1Headless.test_people_build_stand_idle_and_walk_in_luau) | Spec check failed: idle must write joint C0 | NPC | yes | at origin |
-| test_people_idle_is_c0_only (test_npc_pass1_round10.NpcPass1Round10.test_people_idle_is_c0_only) | Spec check failed: idle must move shoulders through C0 | NPC | yes | at origin |
-| test_walker_guards_and_c0_gait (test_npc_pass1_round11.NpcPass1Round11.test_walker_guards_and_c0_gait) | Spec check failed: walker legs must swing through C0 | NPC | yes | at origin |
-| test_heartbeat_player_position_pcall (test_npc_pass22_round09.NpcPass22Round09.test_heartbeat_player_position_pcall) | Spec check failed: walker still animates when a player Position read fails | NPC | yes | at origin |
-| test_heartbeat_moveto_pcall (test_npc_pass22_round12.NpcPass22Round12.test_heartbeat_moveto_pcall) | Spec check failed: walker still animates when MoveTo fails | NPC | yes | at origin |
-| test_second_press_close_pcall (test_npc_pass23_round10.NpcPass23Round10.test_second_press_close_pcall) | [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most | NPC | yes | at origin |
-| test_idle_root_parent_pcall (test_npc_pass23_round15.NpcPass23Round15.test_idle_root_parent_pcall) | Spec check failed: idle clock advanced after failed root Parent read | NPC | yes | at origin |
-| test_stuck_teleport_cframe_pcall (test_npc_pass23_round16.NpcPass23Round16.test_stuck_teleport_cframe_pcall) | Spec check failed: stuck nudge count resets after failed teleport, got 8 | NPC | yes | at origin |
-| test_heartbeat_character_pcall (test_npc_pass23_round17.NpcPass23Round17.test_heartbeat_character_pcall) | Spec check failed: walker still animates after failed player Character read | NPC | yes | at origin |
-| test_idle_head_yaw_axis_and_offset (test_npc_pass2_round03.NpcPass2Round03.test_idle_head_yaw_axis_and_offset) | Spec check failed: head must yaw around Y, got RY nil | NPC | yes | at origin |
-| test_walk_gait_pitch_axis (test_npc_pass2_round04.NpcPass2Round04.test_walk_gait_pitch_axis) | Spec check failed: legs must swing around X, got RX nil | NPC | yes | at origin |
-| test_walker_pauses_for_nearby_player (test_npc_pass2_round05.NpcPass2Round05.test_walker_pauses_for_nearby_player) | Spec check failed: walker must stop for a nearby player | NPC | yes | at origin |
-| test_resume_after_pause (test_npc_pass3_round05.NpcPass3Round05.test_resume_after_pause) | Spec check failed: player nearby sets pause | NPC | yes | at origin |
-| test_vertical_pause_gate (test_npc_pass3_round06.NpcPass3Round06.test_vertical_pause_gate) | Spec check failed: a player beside the walker still pauses it | NPC | yes | at origin |
-| test_stride_scales_with_speed (test_npc_pass3_round07.NpcPass3Round07.test_stride_scales_with_speed) | Spec check failed: slow stride amplitude, got 0 | NPC | yes | at origin |
-| test_waypoint_radius (test_npc_pass3_round08.NpcPass3Round08.test_waypoint_radius) | Spec check failed: 2 studs from waypoint must advance, got index 2 | NPC | yes | at origin |
-| test_idle_blink (test_npc_pass4_round02.NpcPass4Round02.test_idle_blink) | Spec check failed: eyes close during blink, got 0.1 | NPC | yes | at origin |
-| test_idle_weight_shift (test_npc_pass4_round03.NpcPass4Round03.test_idle_weight_shift) | Spec check failed: left hip shifts at idle, got nil | NPC | yes | at origin |
-| test_ambient_idle_look (test_npc_pass4_round04.NpcPass4Round04.test_ambient_idle_look) | Spec check failed: idle looks around with no player, got nil | NPC | yes | at origin |
-| test_walk_head_bob (test_npc_pass4_round05.NpcPass4Round05.test_walk_head_bob) | Spec check failed: walk head bobs, got RX nil | NPC | yes | at origin |
-| test_waypoint_rest (test_npc_pass4_round07.NpcPass4Round07.test_waypoint_rest) | Spec check failed: reaching a waypoint sets a rest | NPC | yes | at origin |
-| test_stander_turn_level_gate (test_npc_pass4_round13.NpcPass4Round13.test_stander_turn_level_gate) | Spec check failed: stander still turns to a same-level player, got X 0 | NPC | yes | at origin |
-| test_walk_blink (test_npc_pass4_round15.NpcPass4Round15.test_walk_blink) | Spec check failed: walker eyes close during blink, got 0.1 | NPC | yes | at origin |
-| test_close_clears_last_line (test_npc_pass4_round16.NpcPass4Round16.test_close_clears_last_line) | [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most | NPC | yes | at origin |
-| test_double_blink (test_npc_pass5_round06.NpcPass5Round06.test_double_blink) | Spec check failed: second blink closes eyes, got 0.1 | NPC | yes | at origin |
-| test_idle_attentive_still (test_npc_pass5_round07.NpcPass5Round07.test_idle_attentive_still) | Spec check failed: idle still sways with nobody near, got nil | NPC | yes | at origin |
-| test_walk_bob_speed (test_npc_pass5_round08.NpcPass5Round08.test_walk_bob_speed) | Spec check failed: slow bob has motion, got 0 | NPC | yes | at origin |
-| test_area_scan_range (test_npc_pass5_round09.NpcPass5Round09.test_area_scan_range) | Spec check failed: street scan is wider than forge, street nil forge nil | NPC | yes | at origin |
-| test_walk_shoulder_roll (test_npc_pass5_round10.NpcPass5Round10.test_walk_shoulder_roll) | Spec check failed: left shoulder rolls, got nil | NPC | yes | at origin |
-| test_breath_role (test_npc_pass6_round04.NpcPass6Round04.test_breath_role) | Spec check failed: walker breathes deeper than sitter, sitter 0 walker 0 | NPC | yes | at origin |
-| test_paused_stride_still (test_npc_pass6_round05.NpcPass6Round05.test_paused_stride_still) | Spec check failed: moving walker still bobs | NPC | yes | at origin |
-| test_walk_root_roll (test_npc_pass6_round06.NpcPass6Round06.test_walk_root_roll) | Spec check failed: walk root rolls on C0, got RZ nil | NPC | yes | at origin |
-| test_shoulder_speed (test_npc_pass6_round07.NpcPass6Round07.test_shoulder_speed) | Spec check failed: slow shoulder roll has motion, got 0 | NPC | yes | at origin |
-| test_sway_area (test_npc_pass6_round08.NpcPass6Round08.test_sway_area) | Spec check failed: plaza sways more than forge, plaza 0 forge 0 | NPC | yes | at origin |
-| test_stuck_dt (test_npc_pass6_round10.NpcPass6Round10.test_stuck_dt) | Spec check failed: stuck window uses dt and nudges once, got nil | NPC | yes | at origin |
-| test_attentive_breath (test_npc_pass7_round04.NpcPass7Round04.test_attentive_breath) | Spec check failed: idle breathing moves far from a player, got 0 | NPC | yes | at origin |
-| test_paused_looks_at_player (test_npc_pass7_round05.NpcPass7Round05.test_paused_looks_at_player) | Spec check failed: near player pauses the walker | NPC | yes | at origin |
-| test_walker_separation (test_npc_pass7_round06.NpcPass7Round06.test_walker_separation) | Spec check failed: trailing walker pauses when another walker is close, got nil | NPC | yes | at origin |
-| test_nudge_reset (test_npc_pass7_round07.NpcPass7Round07.test_nudge_reset) | Spec check failed: one stalled nudge recorded, got nil | NPC | yes | at origin |
-| test_start_keeps_state (test_npc_pass7_round11.NpcPass7Round11.test_start_keeps_state) | [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most | NPC | yes | at origin |
-| test_talk_hold_attr (test_npc_pass7_round13.NpcPass7Round13.test_talk_hold_attr) | [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most | NPC | yes | at origin |
-| test_people_honours_hold (test_npc_pass7_round14.NpcPass7Round14.test_people_honours_hold) | Spec check failed: talk hold pauses the walker, got nil | NPC | yes | at origin |
-| test_long_name (test_npc_pass7_round17.NpcPass7Round17.test_long_name) | [TalkBox] ready: 3 short lines of 46 letters at most, 16 px text, one shared close | NPC | yes | at origin |
-| test_waypoint_resets_nudges (test_npc_pass8_round04.NpcPass8Round04.test_waypoint_resets_nudges) | Spec check failed: one stalled nudge recorded, got nil | NPC | yes | at origin |
-| test_rest_turns_to_player (test_npc_pass8_round05.NpcPass8Round05.test_rest_turns_to_player) | Spec check failed: reached waypoint sets rest | NPC | yes | at origin |
-| test_nonfinite_hold (test_npc_pass8_round06.NpcPass8Round06.test_nonfinite_hold) | Spec check failed: finite future hold still pauses | NPC | yes | at origin |
-| test_equal_name_walkers (test_npc_pass8_round07.NpcPass8Round07.test_equal_name_walkers) | Spec check failed: trailing equal-name walker pauses, got nil | NPC | yes | at origin |
-| test_player_leaving_clears (test_npc_pass8_round08.NpcPass8Round08.test_player_leaving_clears) | [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most | NPC | yes | at origin |
-| test_switch_speaker_clears_old (test_npc_pass8_round09.NpcPass8Round09.test_switch_speaker_clears_old) | [NpcTalk] 2 people have a Talk prompt, 2 prompts made, 3 lines at most | NPC | yes | at origin |
-| test_bad_player_root_skipped (test_npc_pass9_round04.NpcPass9Round04.test_bad_player_root_skipped) | Spec check failed: walker still animates with a malformed player root | NPC | yes | at origin |
-| test_idle_missing_root (test_npc_pass9_round05.NpcPass9Round05.test_idle_missing_root) | Spec check failed: idle still animates after root removal | NPC | yes | at origin |
 | test_closing_does_not_restore_the_old_lifes_saved_speed (test_r6_audit_round18.R6Round18Audit.test_closing_does_not_restore_the_old_lifes_saved_speed) | Expected old source text is missing from the current file. | NPC | yes | at origin |
 | test_talk_still_stops_and_restores_the_same_body (test_r6_audit_round18.R6Round18Audit.test_talk_still_stops_and_restores_the_same_body) | Expected old source line is missing from the current file. | NPC | yes | at origin |
 | test_dw_shards_attribute_ignores_non_finite_values (test_world_pass2_round2.DeepWellReadoutGuardTest.test_dw_shards_attribute_ignores_non_finite_values) | Expected old source line is missing from the current file. | NPC | no | regression |
@@ -654,13 +605,13 @@ Lane owner is the lane of the file the failure comes from. `test_card*` -> card,
 | Lane | Count |
 | --- | ---: |
 | card | 7 |
-| pickaxe | 302 |
+| pickaxe | 304 |
 | map | 3 |
-| NPC | 56 |
+| NPC | 5 |
 | world | 171 |
 | movement | 76 |
 | suite | 3 |
-| total | 618 |
+| total | 569 |
 
 ## Checker
 

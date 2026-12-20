@@ -1,3 +1,8 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - NPC audit pass 69 closed: 51 Luau-only NPC runtime failures fixed on the test side, both setups green, 20 TEST ONLY rounds
+
+- Base after fresh origin check `21e398e38`; doc `docs/NPC-AUDIT-PASS69.md`. Before: without Luau `1367 OK (skipped=186)`, with real Luau `1367 FAILED (failures=51, skipped=12)`. Groups: 44 People tests = thin mock missing `Instance:IsDescendantOf`; 6 NpcTalk tests = thin Player mock missing `UserId` and frozen `os.clock`; 1 TalkBox test = stale 21-character assertion vs current 18-character total cap; 0 NPC code faults. After: `Ran 1387 tests OK (skipped=12)` with real Luau and `Ran 1387 tests OK (skipped=186)` without Luau.
+- **Trusted setup:** Trust the setup with real Luau on PATH. Without Luau the runtime NPC tests are skipped, so a green run there hides real faults.
+- 20 fail-first then 20 OK; 20 TEST ONLY ledger rows; proof `captures/npc-audit-pass69/`; proof ledger clean; `QUEUE OK`; count mirror `11338`; HUD 26 hashes for 13 names, BETA/map pairs and protected Pickaxe/Tools/PickaxeJuice untouched; 0 Studio Play frames, no Studio writes, no save, no publish.
 ## 2026-12-19 22:39 CST (Saturday) - pickaxe feel pass 115 five left faults on one decisions page (TEST ONLY)
 
 - `docs/OWNER-DECISIONS.md`: appended decisions 24 to 28; Card Audit Pass 80 rows 17 to 23 stay in the same shape as rows 1 to 16, without renumbering them. Total decisions are now 28: 16 plain fault fixes (3 fixed card text), 4 needs-your-call items and 8 taste choices; 3 marked no decision needed, fixed. Block work now is 14 and can wait is 11. The fast-path answer line covers all 28 labels. PARSE-MOVE is the plain fault fix with no taste; MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP and MINING-DUP need Arslan's call.

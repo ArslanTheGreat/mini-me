@@ -1,0 +1,676 @@
+.F.ssssssssssss.................................................................................................................................................................................................................FF.........................................................F..F.................F....FFF.............................................................................................................................FFF...........................................................................................................................................................................................................................FFFF.....................................................................................................................................................................................................................FFFF.F.....F.FF.................................................................................................................................................................................................................FFFFF.................................................................................................................................................................................................FFFFF.F.............FFFF...F.FF..F......FFFFFF......FF...............
+======================================================================
+FAIL: test_people_build_stand_idle_and_walk_in_luau (test_npc_pass1.NpcPass1Headless.test_people_build_stand_idle_and_walk_in_luau)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass1.py", line 584, in test_people_build_stand_idle_and_walk_in_luau
+    self._run(PEOPLE_SHIM, text(BETA / "server" / "People.luau"), PEOPLE_SPEC,
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass1.py", line 580, in _run
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : /tmp/tmpyl76ja4b/npc.spec.luau:200: BAD idle must write joint C0
+stacktrace:
+[C] function error
+/tmp/tmpyl76ja4b/npc.spec.luau:200 function want
+/tmp/tmpyl76ja4b/npc.spec.luau:2657
+
+
+======================================================================
+FAIL: test_people_idle_is_c0_only (test_npc_pass1_round10.NpcPass1Round10.test_people_idle_is_c0_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass1_round10.py", line 52, in test_people_idle_is_c0_only
+    self.assertEqual(0, code_run, out)
+AssertionError: 0 != 1 : /tmp/tmpoukxn2mb/npc.spec.luau:237: BAD idle must move shoulders through C0
+stacktrace:
+[C] function error
+/tmp/tmpoukxn2mb/npc.spec.luau:237 function want
+/tmp/tmpoukxn2mb/npc.spec.luau:2689
+
+
+======================================================================
+FAIL: test_walker_guards_and_c0_gait (test_npc_pass1_round11.NpcPass1Round11.test_walker_guards_and_c0_gait)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass1_round11.py", line 52, in test_walker_guards_and_c0_gait
+    self.assertEqual(0, code_run, out)
+AssertionError: 0 != 1 : /tmp/tmpkgg3r_c4/npc.spec.luau:237: BAD walker legs must swing through C0
+stacktrace:
+[C] function error
+/tmp/tmpkgg3r_c4/npc.spec.luau:237 function want
+/tmp/tmpkgg3r_c4/npc.spec.luau:2687
+
+
+======================================================================
+FAIL: test_heartbeat_player_position_pcall (test_npc_pass22_round09.NpcPass22Round09.test_heartbeat_player_position_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass22_round09.py", line 41, in test_heartbeat_player_position_pcall
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmprcwukr82/npc.spec.luau:237: BAD walker still animates when a player Position read fails
+stacktrace:
+[C] function error
+/tmp/tmprcwukr82/npc.spec.luau:237 function want
+/tmp/tmprcwukr82/npc.spec.luau:2687
+
+
+======================================================================
+FAIL: test_heartbeat_moveto_pcall (test_npc_pass22_round12.NpcPass22Round12.test_heartbeat_moveto_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass22_round12.py", line 36, in test_heartbeat_moveto_pcall
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpyj1wfv31/npc.spec.luau:237: BAD walker still animates when MoveTo fails
+stacktrace:
+[C] function error
+/tmp/tmpyj1wfv31/npc.spec.luau:237 function want
+/tmp/tmpyj1wfv31/npc.spec.luau:2677
+
+
+======================================================================
+FAIL: test_second_press_close_pcall (test_npc_pass23_round10.NpcPass23Round10.test_second_press_close_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass23_round10.py", line 41, in test_second_press_close_pcall
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most
+/tmp/tmp_fgwy60o/npc.spec.luau:95: BAD close count still increments, got nil
+stacktrace:
+[C] function error
+/tmp/tmp_fgwy60o/npc.spec.luau:95 function want
+/tmp/tmp_fgwy60o/npc.spec.luau:2259
+
+
+======================================================================
+FAIL: test_idle_root_parent_pcall (test_npc_pass23_round15.NpcPass23Round15.test_idle_root_parent_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass23_round15.py", line 43, in test_idle_root_parent_pcall
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpyzamtv6c/npc.spec.luau:237: BAD idle clock advanced after failed root Parent read
+stacktrace:
+[C] function error
+/tmp/tmpyzamtv6c/npc.spec.luau:237 function want
+/tmp/tmpyzamtv6c/npc.spec.luau:2689
+
+
+======================================================================
+FAIL: test_stuck_teleport_cframe_pcall (test_npc_pass23_round16.NpcPass23Round16.test_stuck_teleport_cframe_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass23_round16.py", line 43, in test_stuck_teleport_cframe_pcall
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpunnrfvas/npc.spec.luau:237: BAD stuck nudge count resets after failed teleport, got 8
+stacktrace:
+[C] function error
+/tmp/tmpunnrfvas/npc.spec.luau:237 function want
+/tmp/tmpunnrfvas/npc.spec.luau:2690
+
+
+======================================================================
+FAIL: test_heartbeat_character_pcall (test_npc_pass23_round17.NpcPass23Round17.test_heartbeat_character_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass23_round17.py", line 38, in test_heartbeat_character_pcall
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmp7el459n7/npc.spec.luau:237: BAD walker still animates after failed player Character read
+stacktrace:
+[C] function error
+/tmp/tmp7el459n7/npc.spec.luau:237 function want
+/tmp/tmp7el459n7/npc.spec.luau:2684
+
+
+======================================================================
+FAIL: test_idle_head_yaw_axis_and_offset (test_npc_pass2_round03.NpcPass2Round03.test_idle_head_yaw_axis_and_offset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass2_round03.py", line 43, in test_idle_head_yaw_axis_and_offset
+    self.assertEqual(0, code_run, out)
+AssertionError: 0 != 1 : /tmp/tmpukmnpzf2/npc.spec.luau:237: BAD head must yaw around Y, got RY nil
+stacktrace:
+[C] function error
+/tmp/tmpukmnpzf2/npc.spec.luau:237 function want
+/tmp/tmpukmnpzf2/npc.spec.luau:2683
+
+
+======================================================================
+FAIL: test_walk_gait_pitch_axis (test_npc_pass2_round04.NpcPass2Round04.test_walk_gait_pitch_axis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass2_round04.py", line 44, in test_walk_gait_pitch_axis
+    self.assertEqual(0, code_run, out)
+AssertionError: 0 != 1 : /tmp/tmpmfpt7z0a/npc.spec.luau:237: BAD legs must swing around X, got RX nil
+stacktrace:
+[C] function error
+/tmp/tmpmfpt7z0a/npc.spec.luau:237 function want
+/tmp/tmpmfpt7z0a/npc.spec.luau:2681
+
+
+======================================================================
+FAIL: test_walker_pauses_for_nearby_player (test_npc_pass2_round05.NpcPass2Round05.test_walker_pauses_for_nearby_player)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass2_round05.py", line 47, in test_walker_pauses_for_nearby_player
+    self.assertEqual(0, code_run, out)
+AssertionError: 0 != 1 : /tmp/tmpvt8iui_1/npc.spec.luau:237: BAD walker must stop for a nearby player
+stacktrace:
+[C] function error
+/tmp/tmpvt8iui_1/npc.spec.luau:237 function want
+/tmp/tmpvt8iui_1/npc.spec.luau:2685
+
+
+======================================================================
+FAIL: test_resume_after_pause (test_npc_pass3_round05.NpcPass3Round05.test_resume_after_pause)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass3_round05.py", line 48, in test_resume_after_pause
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmp46hg4y0_/npc.spec.luau:237: BAD player nearby sets pause
+stacktrace:
+[C] function error
+/tmp/tmp46hg4y0_/npc.spec.luau:237 function want
+/tmp/tmp46hg4y0_/npc.spec.luau:2681
+
+
+======================================================================
+FAIL: test_vertical_pause_gate (test_npc_pass3_round06.NpcPass3Round06.test_vertical_pause_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass3_round06.py", line 50, in test_vertical_pause_gate
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpku6rtk2m/npc.spec.luau:237: BAD a player beside the walker still pauses it
+stacktrace:
+[C] function error
+/tmp/tmpku6rtk2m/npc.spec.luau:237 function want
+/tmp/tmpku6rtk2m/npc.spec.luau:2689
+
+
+======================================================================
+FAIL: test_stride_scales_with_speed (test_npc_pass3_round07.NpcPass3Round07.test_stride_scales_with_speed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass3_round07.py", line 44, in test_stride_scales_with_speed
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpzrr8_yjl/npc.spec.luau:237: BAD slow stride amplitude, got 0
+stacktrace:
+[C] function error
+/tmp/tmpzrr8_yjl/npc.spec.luau:237 function want
+/tmp/tmpzrr8_yjl/npc.spec.luau:2684
+
+
+======================================================================
+FAIL: test_waypoint_radius (test_npc_pass3_round08.NpcPass3Round08.test_waypoint_radius)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass3_round08.py", line 39, in test_waypoint_radius
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpp0i5xocf/npc.spec.luau:237: BAD 2 studs from waypoint must advance, got index 2
+stacktrace:
+[C] function error
+/tmp/tmpp0i5xocf/npc.spec.luau:237 function want
+/tmp/tmpp0i5xocf/npc.spec.luau:2679
+
+
+======================================================================
+FAIL: test_idle_blink (test_npc_pass4_round02.NpcPass4Round02.test_idle_blink)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass4_round02.py", line 46, in test_idle_blink
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmp6thnstg3/npc.spec.luau:237: BAD eyes close during blink, got 0.1
+stacktrace:
+[C] function error
+/tmp/tmp6thnstg3/npc.spec.luau:237 function want
+/tmp/tmp6thnstg3/npc.spec.luau:2681
+
+
+======================================================================
+FAIL: test_idle_weight_shift (test_npc_pass4_round03.NpcPass4Round03.test_idle_weight_shift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass4_round03.py", line 43, in test_idle_weight_shift
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpzqcfinlw/npc.spec.luau:237: BAD left hip shifts at idle, got nil
+stacktrace:
+[C] function error
+/tmp/tmpzqcfinlw/npc.spec.luau:237 function want
+/tmp/tmpzqcfinlw/npc.spec.luau:2678
+
+
+======================================================================
+FAIL: test_ambient_idle_look (test_npc_pass4_round04.NpcPass4Round04.test_ambient_idle_look)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass4_round04.py", line 39, in test_ambient_idle_look
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmp35p0yhzl/npc.spec.luau:237: BAD idle looks around with no player, got nil
+stacktrace:
+[C] function error
+/tmp/tmp35p0yhzl/npc.spec.luau:237 function want
+/tmp/tmp35p0yhzl/npc.spec.luau:2678
+
+
+======================================================================
+FAIL: test_walk_head_bob (test_npc_pass4_round05.NpcPass4Round05.test_walk_head_bob)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass4_round05.py", line 42, in test_walk_head_bob
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpuys08r10/npc.spec.luau:237: BAD walk head bobs, got RX nil
+stacktrace:
+[C] function error
+/tmp/tmpuys08r10/npc.spec.luau:237 function want
+/tmp/tmpuys08r10/npc.spec.luau:2679
+
+
+======================================================================
+FAIL: test_waypoint_rest (test_npc_pass4_round07.NpcPass4Round07.test_waypoint_rest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass4_round07.py", line 43, in test_waypoint_rest
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpoy718d2m/npc.spec.luau:237: BAD reaching a waypoint sets a rest
+stacktrace:
+[C] function error
+/tmp/tmpoy718d2m/npc.spec.luau:237 function want
+/tmp/tmpoy718d2m/npc.spec.luau:2676
+
+
+======================================================================
+FAIL: test_stander_turn_level_gate (test_npc_pass4_round13.NpcPass4Round13.test_stander_turn_level_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass4_round13.py", line 50, in test_stander_turn_level_gate
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpeim0g4rq/npc.spec.luau:237: BAD stander still turns to a same-level player, got X 0
+stacktrace:
+[C] function error
+/tmp/tmpeim0g4rq/npc.spec.luau:237 function want
+/tmp/tmpeim0g4rq/npc.spec.luau:2690
+
+
+======================================================================
+FAIL: test_walk_blink (test_npc_pass4_round15.NpcPass4Round15.test_walk_blink)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass4_round15.py", line 47, in test_walk_blink
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpodcdx7zo/npc.spec.luau:237: BAD walker eyes close during blink, got 0.1
+stacktrace:
+[C] function error
+/tmp/tmpodcdx7zo/npc.spec.luau:237 function want
+/tmp/tmpodcdx7zo/npc.spec.luau:2682
+
+
+======================================================================
+FAIL: test_close_clears_last_line (test_npc_pass4_round16.NpcPass4Round16.test_close_clears_last_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass4_round16.py", line 39, in test_close_clears_last_line
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most
+/tmp/tmpg7yifn__/npc.spec.luau:95: BAD second press closes
+stacktrace:
+[C] function error
+/tmp/tmpg7yifn__/npc.spec.luau:95 function want
+/tmp/tmpg7yifn__/npc.spec.luau:2251
+
+
+======================================================================
+FAIL: test_double_blink (test_npc_pass5_round06.NpcPass5Round06.test_double_blink)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass5_round06.py", line 47, in test_double_blink
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpaci6hhga/npc.spec.luau:237: BAD second blink closes eyes, got 0.1
+stacktrace:
+[C] function error
+/tmp/tmpaci6hhga/npc.spec.luau:237 function want
+/tmp/tmpaci6hhga/npc.spec.luau:2680
+
+
+======================================================================
+FAIL: test_idle_attentive_still (test_npc_pass5_round07.NpcPass5Round07.test_idle_attentive_still)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass5_round07.py", line 53, in test_idle_attentive_still
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmp8r6w1pgw/npc.spec.luau:237: BAD idle still sways with nobody near, got nil
+stacktrace:
+[C] function error
+/tmp/tmp8r6w1pgw/npc.spec.luau:237 function want
+/tmp/tmp8r6w1pgw/npc.spec.luau:2679
+
+
+======================================================================
+FAIL: test_walk_bob_speed (test_npc_pass5_round08.NpcPass5Round08.test_walk_bob_speed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass5_round08.py", line 46, in test_walk_bob_speed
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpd294wwmf/npc.spec.luau:237: BAD slow bob has motion, got 0
+stacktrace:
+[C] function error
+/tmp/tmpd294wwmf/npc.spec.luau:237 function want
+/tmp/tmpd294wwmf/npc.spec.luau:2683
+
+
+======================================================================
+FAIL: test_area_scan_range (test_npc_pass5_round09.NpcPass5Round09.test_area_scan_range)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass5_round09.py", line 52, in test_area_scan_range
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpba48axhq/npc.spec.luau:237: BAD street scan is wider than forge, street nil forge nil
+stacktrace:
+[C] function error
+/tmp/tmpba48axhq/npc.spec.luau:237 function want
+/tmp/tmpba48axhq/npc.spec.luau:2687
+
+
+======================================================================
+FAIL: test_walk_shoulder_roll (test_npc_pass5_round10.NpcPass5Round10.test_walk_shoulder_roll)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass5_round10.py", line 44, in test_walk_shoulder_roll
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmp8qopjs47/npc.spec.luau:237: BAD left shoulder rolls, got nil
+stacktrace:
+[C] function error
+/tmp/tmp8qopjs47/npc.spec.luau:237 function want
+/tmp/tmp8qopjs47/npc.spec.luau:2679
+
+
+======================================================================
+FAIL: test_breath_role (test_npc_pass6_round04.NpcPass6Round04.test_breath_role)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass6_round04.py", line 50, in test_breath_role
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpx_a44k92/npc.spec.luau:237: BAD walker breathes deeper than sitter, sitter 0 walker 0
+stacktrace:
+[C] function error
+/tmp/tmpx_a44k92/npc.spec.luau:237 function want
+/tmp/tmpx_a44k92/npc.spec.luau:2686
+
+
+======================================================================
+FAIL: test_paused_stride_still (test_npc_pass6_round05.NpcPass6Round05.test_paused_stride_still)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass6_round05.py", line 49, in test_paused_stride_still
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpsaetc6_u/npc.spec.luau:237: BAD moving walker still bobs
+stacktrace:
+[C] function error
+/tmp/tmpsaetc6_u/npc.spec.luau:237 function want
+/tmp/tmpsaetc6_u/npc.spec.luau:2686
+
+
+======================================================================
+FAIL: test_walk_root_roll (test_npc_pass6_round06.NpcPass6Round06.test_walk_root_roll)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass6_round06.py", line 45, in test_walk_root_roll
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmp1dq4n4l2/npc.spec.luau:237: BAD walk root rolls on C0, got RZ nil
+stacktrace:
+[C] function error
+/tmp/tmp1dq4n4l2/npc.spec.luau:237 function want
+/tmp/tmp1dq4n4l2/npc.spec.luau:2678
+
+
+======================================================================
+FAIL: test_shoulder_speed (test_npc_pass6_round07.NpcPass6Round07.test_shoulder_speed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass6_round07.py", line 46, in test_shoulder_speed
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmprjl30ucd/npc.spec.luau:237: BAD slow shoulder roll has motion, got 0
+stacktrace:
+[C] function error
+/tmp/tmprjl30ucd/npc.spec.luau:237 function want
+/tmp/tmprjl30ucd/npc.spec.luau:2683
+
+
+======================================================================
+FAIL: test_sway_area (test_npc_pass6_round08.NpcPass6Round08.test_sway_area)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass6_round08.py", line 50, in test_sway_area
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpxyvnhy2h/npc.spec.luau:237: BAD plaza sways more than forge, plaza 0 forge 0
+stacktrace:
+[C] function error
+/tmp/tmpxyvnhy2h/npc.spec.luau:237 function want
+/tmp/tmpxyvnhy2h/npc.spec.luau:2686
+
+
+======================================================================
+FAIL: test_stuck_dt (test_npc_pass6_round10.NpcPass6Round10.test_stuck_dt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass6_round10.py", line 37, in test_stuck_dt
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpebpgfzt2/npc.spec.luau:237: BAD stuck window uses dt and nudges once, got nil
+stacktrace:
+[C] function error
+/tmp/tmpebpgfzt2/npc.spec.luau:237 function want
+/tmp/tmpebpgfzt2/npc.spec.luau:2677
+
+
+======================================================================
+FAIL: test_attentive_breath (test_npc_pass7_round04.NpcPass7Round04.test_attentive_breath)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass7_round04.py", line 54, in test_attentive_breath
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmp9yr6ovbt/npc.spec.luau:237: BAD idle breathing moves far from a player, got 0
+stacktrace:
+[C] function error
+/tmp/tmp9yr6ovbt/npc.spec.luau:237 function want
+/tmp/tmp9yr6ovbt/npc.spec.luau:2690
+
+
+======================================================================
+FAIL: test_paused_looks_at_player (test_npc_pass7_round05.NpcPass7Round05.test_paused_looks_at_player)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass7_round05.py", line 46, in test_paused_looks_at_player
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpts1qy01i/npc.spec.luau:237: BAD near player pauses the walker
+stacktrace:
+[C] function error
+/tmp/tmpts1qy01i/npc.spec.luau:237 function want
+/tmp/tmpts1qy01i/npc.spec.luau:2683
+
+
+======================================================================
+FAIL: test_walker_separation (test_npc_pass7_round06.NpcPass7Round06.test_walker_separation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass7_round06.py", line 44, in test_walker_separation
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpi6zexlht/npc.spec.luau:237: BAD trailing walker pauses when another walker is close, got nil
+stacktrace:
+[C] function error
+/tmp/tmpi6zexlht/npc.spec.luau:237 function want
+/tmp/tmpi6zexlht/npc.spec.luau:2681
+
+
+======================================================================
+FAIL: test_nudge_reset (test_npc_pass7_round07.NpcPass7Round07.test_nudge_reset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass7_round07.py", line 38, in test_nudge_reset
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpfgsbnpk_/npc.spec.luau:237: BAD one stalled nudge recorded, got nil
+stacktrace:
+[C] function error
+/tmp/tmpfgsbnpk_/npc.spec.luau:237 function want
+/tmp/tmpfgsbnpk_/npc.spec.luau:2675
+
+
+======================================================================
+FAIL: test_start_keeps_state (test_npc_pass7_round11.NpcPass7Round11.test_start_keeps_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass7_round11.py", line 42, in test_start_keeps_state
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most
+[NpcTalk] 1 people have a Talk prompt, 0 prompts made, 3 lines at most
+/tmp/tmpx94_3d8s/npc.spec.luau:2249: attempt to get length of a nil value
+stacktrace:
+/tmp/tmpx94_3d8s/npc.spec.luau:2249
+
+
+======================================================================
+FAIL: test_talk_hold_attr (test_npc_pass7_round13.NpcPass7Round13.test_talk_hold_attr)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass7_round13.py", line 46, in test_talk_hold_attr
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most
+/tmp/tmp47kdghxe/npc.spec.luau:95: BAD talk sets hold into the future, got nil
+stacktrace:
+[C] function error
+/tmp/tmp47kdghxe/npc.spec.luau:95 function want
+/tmp/tmp47kdghxe/npc.spec.luau:2249
+
+
+======================================================================
+FAIL: test_people_honours_hold (test_npc_pass7_round14.NpcPass7Round14.test_people_honours_hold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass7_round14.py", line 51, in test_people_honours_hold
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpwj18unwm/npc.spec.luau:237: BAD talk hold pauses the walker, got nil
+stacktrace:
+[C] function error
+/tmp/tmpwj18unwm/npc.spec.luau:237 function want
+/tmp/tmpwj18unwm/npc.spec.luau:2677
+
+
+======================================================================
+FAIL: test_long_name (test_npc_pass7_round17.NpcPass7Round17.test_long_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass7_round17.py", line 36, in test_long_name
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : [TalkBox] ready: 3 short lines of 46 letters at most, 16 px text, one shared close
+/tmp/tmpzf_nmupb/npc.spec.luau:136: BAD long speaker name clipped cleanly, got AVERYLONGNAMEWI...
+stacktrace:
+[C] function error
+/tmp/tmpzf_nmupb/npc.spec.luau:136 function want
+/tmp/tmpzf_nmupb/npc.spec.luau:2310
+
+
+======================================================================
+FAIL: test_waypoint_resets_nudges (test_npc_pass8_round04.NpcPass8Round04.test_waypoint_resets_nudges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass8_round04.py", line 40, in test_waypoint_resets_nudges
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpuuoehhc0/npc.spec.luau:237: BAD one stalled nudge recorded, got nil
+stacktrace:
+[C] function error
+/tmp/tmpuuoehhc0/npc.spec.luau:237 function want
+/tmp/tmpuuoehhc0/npc.spec.luau:2674
+
+
+======================================================================
+FAIL: test_rest_turns_to_player (test_npc_pass8_round05.NpcPass8Round05.test_rest_turns_to_player)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass8_round05.py", line 50, in test_rest_turns_to_player
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmp6kjvawe2/npc.spec.luau:237: BAD reached waypoint sets rest
+stacktrace:
+[C] function error
+/tmp/tmp6kjvawe2/npc.spec.luau:237 function want
+/tmp/tmp6kjvawe2/npc.spec.luau:2684
+
+
+======================================================================
+FAIL: test_nonfinite_hold (test_npc_pass8_round06.NpcPass8Round06.test_nonfinite_hold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass8_round06.py", line 41, in test_nonfinite_hold
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmp3e7lpc07/npc.spec.luau:237: BAD finite future hold still pauses
+stacktrace:
+[C] function error
+/tmp/tmp3e7lpc07/npc.spec.luau:237 function want
+/tmp/tmp3e7lpc07/npc.spec.luau:2680
+
+
+======================================================================
+FAIL: test_equal_name_walkers (test_npc_pass8_round07.NpcPass8Round07.test_equal_name_walkers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass8_round07.py", line 48, in test_equal_name_walkers
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpl5lyi9hf/npc.spec.luau:237: BAD trailing equal-name walker pauses, got nil
+stacktrace:
+[C] function error
+/tmp/tmpl5lyi9hf/npc.spec.luau:237 function want
+/tmp/tmpl5lyi9hf/npc.spec.luau:2682
+
+
+======================================================================
+FAIL: test_player_leaving_clears (test_npc_pass8_round08.NpcPass8Round08.test_player_leaving_clears)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass8_round08.py", line 43, in test_player_leaving_clears
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : [NpcTalk] 1 people have a Talk prompt, 1 prompts made, 3 lines at most
+/tmp/tmpay_656kq/npc.spec.luau:95: BAD talk sets hold
+stacktrace:
+[C] function error
+/tmp/tmpay_656kq/npc.spec.luau:95 function want
+/tmp/tmpay_656kq/npc.spec.luau:2249
+
+
+======================================================================
+FAIL: test_switch_speaker_clears_old (test_npc_pass8_round09.NpcPass8Round09.test_switch_speaker_clears_old)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass8_round09.py", line 43, in test_switch_speaker_clears_old
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : [NpcTalk] 2 people have a Talk prompt, 2 prompts made, 3 lines at most
+/tmp/tmplv7xo1s0/npc.spec.luau:95: BAD first speaker held
+stacktrace:
+[C] function error
+/tmp/tmplv7xo1s0/npc.spec.luau:95 function want
+/tmp/tmplv7xo1s0/npc.spec.luau:2249
+
+
+======================================================================
+FAIL: test_bad_player_root_skipped (test_npc_pass9_round04.NpcPass9Round04.test_bad_player_root_skipped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass9_round04.py", line 43, in test_bad_player_root_skipped
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmp2nrnr5mh/npc.spec.luau:237: BAD walker still animates with a malformed player root
+stacktrace:
+[C] function error
+/tmp/tmp2nrnr5mh/npc.spec.luau:237 function want
+/tmp/tmp2nrnr5mh/npc.spec.luau:2680
+
+
+======================================================================
+FAIL: test_idle_missing_root (test_npc_pass9_round05.NpcPass9Round05.test_idle_missing_root)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass9_round05.py", line 41, in test_idle_missing_root
+    self.assertEqual(0, code, out)
+AssertionError: 0 != 1 : /tmp/tmpe3jzlfka/npc.spec.luau:237: BAD idle still animates after root removal
+stacktrace:
+[C] function error
+/tmp/tmpe3jzlfka/npc.spec.luau:237 function want
+/tmp/tmpe3jzlfka/npc.spec.luau:2677
+
+
+----------------------------------------------------------------------
+Ran 1367 tests in 6.844s
+
+FAILED (failures=51, skipped=12)

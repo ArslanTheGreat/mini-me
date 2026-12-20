@@ -21,7 +21,7 @@ marlow.Parent = { _children = {} }
 WORKSPACE_MODELS = { marlow }
 NpcTalk.start()
 local prompt = marlow:FindFirstChild("HG_TalkPrompt")
-local player = { Name = "Tester" }
+local player = { Name = "Tester", UserId = 101 }
 prompt.Triggered:Fire(player)
 local said = marlow:FindFirstChild("HG_LastLine")
 want(said ~= nil, "HG_LastLine exists after the first press")
@@ -32,6 +32,7 @@ mt.__newindex = function(t, k, v)
   return oldNew(t, k, v)
 end
 rawset(said, "Value", nil)
+NOW = 11
 local ok, err = pcall(function() prompt.Triggered:Fire(player) end)
 want(ok, "second press survives a failing said clear: " .. tostring(err))
 want(marlow:GetAttribute("HG_TalkClosed") == 1, "close count still increments, got " .. tostring(marlow:GetAttribute("HG_TalkClosed")))

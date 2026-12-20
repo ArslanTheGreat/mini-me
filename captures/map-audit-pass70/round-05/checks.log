@@ -1,7 +1,7 @@
 round 05 missing failure row
 fail-first exit=1
 SUITE HEALTH CHECK FAILED
- - failure table has 617 rows, regenerated 618
+ - failure table has 568 rows, regenerated 569
  - row 1 mismatch: doc=('test_closeout (test_card_pass78_round20.T.test_closeout)', 'newest FROM BUCK heading must carry pass 78 or a later card pass', 'card') want=('test_closeout (test_card_pass77_round20.T.test_closeout)', 'newest FROM BUCK heading must carry pass 77 or a later card pass', 'card')
  - row 2 mismatch: doc=('test_round20 (test_card_pass80_round20.T.test_round20)', 'Expected text is missing from current source: CST', 'card') want=('test_closeout (test_card_pass78_round20.T.test_closeout)', 'newest FROM BUCK heading must carry pass 78 or a later card pass', 'card')
  - row 3 mismatch: doc=('test_one_glyph_chip_per_currency (test_hud_icons.HudCurrencyIcons.test_one_glyph_chip_per_currency)', 'Expected text is missing from current source: {"Glimmer","✦', 'card') want=('test_round20 (test_card_pass80_round20.T.test_round20)', 'Expected text is missing from current source: CST', 'card')
@@ -11,7 +11,7 @@ SUITE HEALTH CHECK FAILED
  - row 8 mismatch: doc=('test_tool_activated_is_still_the_second_trigger (test_no_action_buttons.NoActionButtons.test_tool_activated_is_still_the_second_trigger)', 'Expected text is missing from current source: Activated:Connect', 'pickaxe') want=('test_one_binding_covers_mouse_touch_f_and_gamepad (test_no_action_buttons.NoActionButtons.test_one_binding_covers_mouse_touch_f_and_gamepad)', 'Expected text is missing from current source: Touch', 'pickaxe')
  - row 9 mismatch: doc=('test_no_camera_shake_unless_the_player_asks (test_pickaxe_assets.SwingTest.test_no_camera_shake_unless_the_player_asks)', 'Expected text is missing from current source: if shakeOn(character) then', 'pickaxe') want=('test_tool_activated_is_still_the_second_trigger (test_no_action_buttons.NoActionButtons.test_tool_activated_is_still_the_second_trigger)', 'Expected text is missing from current source: Activated:Connect', 'pickaxe')
  - ...more row mismatches...
- - row count differs: doc=617 real=618
+ - row count differs: doc=568 real=569
 
 clean exit=0
 SUITE HEALTH CHECK OK

@@ -25,8 +25,9 @@ class NpcPass7Round17(unittest.TestCase):
         spec = r"""
 local long = "Averylongnamewithoutspaces12345"
 talkRemote.OnClientEvent:Fire(long, { "Hello." })
-local expect = string.upper(string.sub(long, 1, 18)) .. "..."
+local expect = string.upper(string.sub(long, 1, 15)) .. "..."
 want(who.Text == expect, "long speaker name clipped cleanly, got " .. tostring(who.Text))
+want(#who.Text <= 18, "speaker name stays inside the 18 letter cap")
 want(string.sub(who.Text, -3) == "...", "speaker name ends with three dots")
 talkRemote.OnClientEvent:Fire("Marlow", { "Hello." })
 want(who.Text == "MARLOW", "normal speaker name unchanged")

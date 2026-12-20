@@ -2,8 +2,14 @@
 
 **claim holds: Map Audit Pass 70 suite health truth page docs/SUITE-HEALTH.md, origin proof and drift checker**
 
-Final default discovery after fresh origins 1eeb1d148, cdd981a7f and a54cb8bf2 merged keeping both sides: 11318 tests, 548 failures, 70 errors, 1592 skipped, 618 rows, count mirror 11318; origin 5ce298add proof holds, 13 old NPC 66 DeepWell regressions are fixed by NPC 68, and 8 new merge regressions are marked; 20 fail-first drift rounds.
+Final default discovery after fresh origins 1eeb1d148, cdd981a7f, a54cb8bf2 and cc533e6b7 merged keeping both sides: 11338 tests, 499 failures, 70 errors, 1592 skipped, 569 rows, count mirror 11338; origin 5ce298add proof holds, 13 NPC 66 DeepWell regressions plus 51 runtime failures are fixed by origin passes, and 10 new merge regressions are marked; 20 fail-first drift rounds.
 Evidence only, no failing test fixed and no other lane file edited; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 22:46 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 69 closed: 51 Luau-only NPC runtime failures fixed on the test side, both setups green (TEST ONLY)**
+
+Before: without Luau 1367 OK skipped=186, with real Luau 1367 FAILED failures=51; groups 44 People + 6 NpcTalk thin mocks + 1 TalkBox stale assertion, 0 NPC code faults; after both green 1387 OK (skipped=12 with Luau, skipped=186 without).
+Fresh origin synced at 21e398e38; 20 fail-first then focused 20 OK; 20 TEST ONLY ledger rows; count mirror 11338; proof ledger clean; QUEUE OK; protected/HUD pairs untouched; 0 Studio Play frames, no Studio writes, no save, no publish. Trust real Luau on PATH.
 ### [2026-12-19 22:39 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 115 all five left faults on one decisions page docs/OWNER-DECISIONS.md: 28 total decisions**
