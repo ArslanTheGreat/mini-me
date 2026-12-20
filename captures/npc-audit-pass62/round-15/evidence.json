@@ -1,0 +1,10 @@
+{
+  "round": 15,
+  "title": "Target 3 markers, no ride drop and parity",
+  "fault": "TalkBox must not cancel a ride or write its speed directly.",
+  "fix": "No direct HG_Ride/HG_RideSpeed writes in TalkBox; talkRideSnap restore present.",
+  "fix_commit": "7c20958a5",
+  "base_merge": "ac609c02e",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

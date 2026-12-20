@@ -1,0 +1,10 @@
+{
+  "round": 13,
+  "title": "Jump mid talk keeps ride and speed",
+  "fault": "Jump and bump must not drop the ride or change walk speed.",
+  "fix": "Pass 56 ride walk guards stay plus active snapshot restore; model exact.",
+  "fix_commit": "7c20958a5",
+  "base_merge": "ac609c02e",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

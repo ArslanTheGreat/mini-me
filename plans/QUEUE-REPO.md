@@ -1,3 +1,7 @@
+## 2026-12-19 19:15 CST (Saturday) - NPC audit pass 62 closed (TEST ONLY)
+
+- NPC audit pass 62 landed on fresh origin merge ac609c02e with fix/tests 7c20958a5: 20 fresh fail-first rounds for held-key prompt guard, hint banner and talk box clearance, ride snapshot restored after bump/jump mid talk, and model replacement relink with old hold release and new model talkable; focused 20 OK, all NPC 1252 OK (skipped=172), count mirror 10735, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass62/, doc NPC-AUDIT-PASS62.md.
+
 ## Update 2026-12-20 CST (BUCK) - card audit pass 72 third fresh origin merge `418239bff` keeping both sides in `9316cbaa3` (NPC audit pass 61 kept), merged count mirror 10695 (10675 origin base + 20 pass 72), card suite 1584 OK (skipped=34), proof ledger clean, QUEUE OK
 
 ## Update 2026-12-20 CST (BUCK) - card audit pass 72 second fresh origin merge `1d6ef91de` keeping both sides in `cf42522b0` (map audit pass 63 kept), merged count mirror 10675 (10655 origin base + 20 pass 72), card suite 1584 OK (skipped=34), proof ledger clean, QUEUE OK

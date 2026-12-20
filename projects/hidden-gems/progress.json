@@ -1,6 +1,10 @@
 {
   "features": [
     {
+      "title": "NPC audit pass 62: 20 fresh TEST ONLY held-key prompt guard, hint banner clearance, ride snapshot across bumps and model replacement relink (TEST ONLY)",
+      "detail": "NPC audit pass 62 on fresh origin merge ac609c02e: TalkBox.luau tracks talkInputDown and heldForRelease, guards InputEnded, and holds a talk prompt triggered under held E or touch until release so a held key opens once with no open/close loop or repeated prompt. HudLayout.luau adds HudLayout.hintBanner matching GuidanceHud's banner rect, GuidanceHud.luau wires hintBannerRef position and size from it, and TalkBox.luau fitTalkBox rejects an overlapping default band and tries under-banner and above-banner candidates so hint banner and talk box never overlap and closing one keeps the other correct. TalkBox.luau keeps talkRideSnap from talk open and restores it on close after the pass 61 hide snapshot so a bump or jump mid talk returns HG_Ride, HG_RideSpeed, HG_RideBlocked and HG_Gliding exact with no dropped ride or direct ride write. NpcTalk.luau closeLostSpeakers releases the old hold with releaseHold, refreshTalkRanges closes lost models, and relinkWired/queueRelink watch DescendantAdded for new person or cast models to close old talk and run NpcTalk.start() so a replaced or respawned model is talkable straight away. Fail-first 20 failures; focused 20 OK; all NPC 1252 OK (skipped 172); seven BETA/map pairs byte-identical; 20 TEST ONLY ledger rows; proof captures/npc-audit-pass62/; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish."
+    },
+    {
       "title": "NPC audit pass 61 merged fresh origin main 1d6ef91de with card 71, pickaxe 105 and map 63 keeping both sides (TEST ONLY)",
       "detail": "Fresh origin main 1d6ef91de merged after pass 61 close-out a80bae741: pass 61 prompt edge state, ride snapshot guard, same-NPC reopen guard and speaker range close, 20 TEST ONLY ledger rows, proofs and docs stay alongside origin card 71, pickaxe 105 and map 63 passes. All conflicts resolved keeping both sides; merged test count mirror synced after discovery; focused 20 OK, all NPC 1232 OK (skipped=172); six BETA/map pairs byte-identical; proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames."
     },
@@ -1390,7 +1394,7 @@
     }
   ],
   "checks": [
-
+    "NPC audit pass 62 closed on fresh origin merge ac609c02e with fix/tests 7c20958a5: fail-first 20 failures; focused 20 OK; all NPC 1252 OK (skipped=172); seven BETA/map pairs byte-identical; count mirror 10735 Python tests (fresh origin base 10715 + 20 pass 62 tests); proof ledger clean; QUEUE OK; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.",
     "Card audit pass 72 landed on main: fix/tests d01051356; 20 fresh TEST ONLY rounds for Great Tree route guard, cross-zone respawn snap, full-party travel door arrival and card page overlay clean return; focused 20 OK, card suite 1584 OK (skipped=34); final count mirror 10715 Python tests after fresh origin 418239bff merged keeping both sides with map audit pass 63 and NPC audit pass 61 kept (origin 10675 + 20 pass 72 tests); 0 Studio Play frames; TahaLaptop Studio Play checklist owed.",
     "Card audit pass 64 repo checks (TEST ONLY, 0 Studio Play frames): main base 881f2fde3, fix/tests commit 932362bc8, origin/main 4fbf2c237 merged keeping both sides in 609eccdfa; 20 fresh fail-first no-art page, 43 cards, party edge, drawn fallback, obtainability and drift rounds failed first (Ran 20 tests FAILED failures=20) then passed (Ran 20 tests OK); permanent drift guard Ran 5 tests OK; card suite Ran 1423 tests OK (skipped=34); real proof REAL PROOF OK; count mirror 10635 Python tests (origin 10229 + 25); proof ledger clean; QUEUE OK.",
     "NPC audit pass 61 merged fresh origin main 1d6ef91de with card 71, pickaxe 105 and map 63 keeping both sides: merged count mirror synced after discovery; focused 20 OK, all NPC 1232 OK (skipped=172); proof ledger clean, QUEUE OK; TEST ONLY, 0 Studio Play frames.",
@@ -1889,6 +1893,7 @@
     }
   ],
   "not_proven": [
+    "NPC audit pass 62 real Studio Play proof is owed on TahaLaptop (0 Studio Play frames from this cloud chat): check docs/NPC-AUDIT-PASS62.md items 1-5 for held E/touch talk prompt opening once with no loop, hint banner and talk box never overlapping and closing one keeping the other correct, ride over bump/jump keeping exact speed and state with no dropped ride, NPC model replaced or respawned mid talk closing clean and releasing old hold with new model talkable straight away, and clean Output. TEST ONLY.",
     "NPC audit pass 59 real Studio Play proof is owed on TahaLaptop after final origin merge 8fec5f88b: check docs/NPC-AUDIT-PASS59.md items 1-5 for fair facing turns, quick E/touch press, zone hint queue, death/respawn talk cleanup and clean Output; TEST ONLY, no save, no publish.",
     "NPC audit pass 59 real Studio Play proof is owed on TahaLaptop (0 Studio Play frames from this cloud chat): check docs/NPC-AUDIT-PASS59.md items 1-5 for fair facing turns, quick E/touch press, zone hint queue and death/respawn talk cleanup plus clean Output; TEST ONLY, no save, no publish.",
     "NPC audit pass 58 real Studio Play proof is owed on TahaLaptop after final origin merge c30cc3a53: check docs/NPC-AUDIT-PASS58.md items 1-7 for hint gap and clear, held prompt range, shared E cooldown, cached/budgeted facing rays and clean Output; TEST ONLY, no save, no publish.",
@@ -2331,7 +2336,7 @@
     "Map audit pass 63 real Studio Play proof owed on TahaLaptop: Flooded/cooldown 7.99/8.00/8.01 edge, two-door refusal with other door at once, bed restore at right volume after refusal, and death during muted window with respawn bed once and first-press door; 0 Studio Play frames here. Headless Luau proofs use Roblox API mocks around the real modules. TEST ONLY."
   ],
   "source_hash": "a25714e1f256c1837d16c33dccbe18f4fe6378a7b6a066d395c951a4274646ae",
-  "content_hash": "9750a62c35de82d27460887c90df5812fdc431769ec10416ef23b02963f8e7c1",
+  "content_hash": "c64d3e2721019f7720f2c6311a1b1682afbb21656a1f99fde6194da9bc038b0e",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],

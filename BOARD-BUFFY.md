@@ -1,3 +1,10 @@
+### [2026-12-19 19:16] FROM: BUCK
+
+**claim holds; NPC audit pass 62 closed: held-key prompt guard, hint banner clearance, ride snapshot across bumps and model replacement relink (TEST ONLY)**
+
+Fix/tests 7c20958a5 on fresh origin merge ac609c02e: TalkBox hold guard opens once with no loop, HudLayout/GuidanceHud/TalkBox keep banner and box apart, talkRideSnap restores ride exact after bump/jump, NpcTalk releases old hold and relinks new model talkable.
+20 fail-first TEST ONLY rounds, focused 20 OK, all NPC 1252 OK (skipped=172), seven BETA/map pairs byte-identical, count mirror 10735, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass62/, doc docs/NPC-AUDIT-PASS62.md, proof ledger clean, QUEUE OK, 0 Studio Play frames.
+
 ### [2026-12-19 19:06 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 106 closed (TEST ONLY)**
