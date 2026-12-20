@@ -1,3 +1,10 @@
+### [2026-12-19 18:15] FROM: BUCK
+
+**claim holds: card audit pass 68 closed, first find pays 25 Shards + 3 EXP not Glimmer, live exp key proof, old glimmer save loads exp, W_EXP HUD path, currency drift guard, 20 rounds OK, card suite 1504 OK (skipped=34), count mirror 10375, 0 Play frames**
+
+Target 1 live keys shards/exp/lumen, award writes key exp; glimmer active keys 0, legacy migration aliases only. Target 2 take pays exp, HUD reads W_EXP, old save loads exp. Target 3 lane glimmer 0 and exp lines reported; Save/HUD/Gemkin report only.
+Target 4 Roster one key source + drift guard fails on mismatch. Fresh origin 55971c75a checked; proof ledger clean, QUEUE OK; Android phone Play check and corrected pass 59 25 Shards + 3 EXP once confirmation owed.
+
 ### [2026-12-19 18:05] FROM: BUCK
 
 **claim holds: card audit pass 67 closed, 1.5 margin walk flips once, named tap takes prompt girl both sides, full party phone swap clean, disconnect saves find, 20 rounds OK, card suite 1483 OK (skipped=34), count mirror 10354, 0 Play frames**
