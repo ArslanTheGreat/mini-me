@@ -1,0 +1,19 @@
+PASS65 WAIT LINE PROOF (TEST ONLY, 0 Studio Play frames)
+
+WAIT_LINE_SOURCE=OK
+WAIT_TEXT=Wait 8 more seconds...
+WAIT_NO_SPAM=1
+WAIT_REPEAT_PRESS_NO_NEW_LINE=1
+WAIT_SEQUENCE=8,7,6,5,4,3,2,1
+WAIT_COUNTDOWN_TICKS=7
+WAIT_UPDATES_PER_SECOND<=1
+WAIT_NO_ZERO=1
+WAIT_CLEARED_AT_END=1
+WAIT_STOPPED_AT_END=1
+PASS65 WAIT LINE PROOF OK: wait line showed 8..1 once a second, repeat presses did not spam, cleared and stopped at cooldown end with no Wait 0
+CLIENT_NOTE_LISTENER=OK
+HG_TRAVEL_LINE_REUSED=1
+CLIENT_WAIT_LINE_SHOWN=1
+NO_NEW_HUD_FILE=1
+CLIENT_LINE_CLEARED=1
+PASS65 WAIT LINE PROOF OK: server wait line 8..1 once a second, repeat presses did not add lines, client showed it in HG_TravelLine and cleared it at the end
