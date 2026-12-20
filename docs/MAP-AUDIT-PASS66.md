@@ -1,0 +1,23 @@
+# Map audit pass 66 (TEST ONLY)
+
+- **Claim:** Central-time `FROM: BUCK` claim heading posted before edits on `main` `3a9d90cf5` after a fresh origin fetch (origin unchanged at `3a9d90cf5`).
+- **Status:** in progress on the branch; close-out and origin merge pending.
+- **Scope:** map lanes and report only. Mine, mine mouth, seams, colours and payout untouched. Movement stayed closed (`FootIK.luau`, `Locomotion.luau`, `PlayerMoves.luau` parse errors reported only, not edited). Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau` and `PickaxeJuice.luau` untouched. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. no new HUD file or panel; the existing `HG_TravelLine` is reused.
+
+## Targets and result
+
+1. **Target 1 — phone wait line at 280 px:** changed both `TravelDoorsClient.luau` copies. The existing `HG_TravelLine` label now has `TextWrapped = false`, `TextScaled = true` and `TextTruncate = Enum.TextTruncate.None`. At a 280 px screen the line is 256 px wide and 44 px tall, so `Wait 8 more seconds...` and `Wait 1 more seconds...` fit with no wrap into two lines and no clipping. Text scaling keeps the top count and 1 readable.
+2. **Target 2 — wait line with the card page open:** changed both `TravelDoorsClient.luau` copies. The line watches `EdgeMenu == "CARDS"` and `HG_RevealCardOpen == true`. While the card page is open the line is hidden (`ScreenGui.Enabled = false` and label `Visible = false`), so it must not draw over the card page or sit under it. When the card page closes the line is restored with the current note, or cleared if no note remains.
+3. **Target 3 — leaving the door or zone during a wait:** changed both `TravelDoors.luau` copies. Each wait records its pressed door. The countdown tick and the portal loop check the door zone; leaving the door zone or teleporting away cancels the task, clears `BETA_TravelNote` and `BETA_TravelNoteDoor`, with no stale `Wait N` left on screen and no leftover task running.
+4. **Target 4 — two doors in one place:** changed both `TravelDoors.luau` copies and the client line path. `BETA_TravelNoteDoor` records the pressed door. A press on the other door replaces the wait line and retargets the one existing wait task to that door, so the line can only show for the door the player actually pressed and presses do not stack two lines or two tasks.
+
+## Checks
+
+- Failing first: `captures/map-audit-pass66/fail-first.log` -> `Ran 20 tests in 0.007s FAILED (errors=20)`.
+- Proof logs: `captures/map-audit-pass66/real-proof.log`, `phone-fit-proof.log`, `card-page-proof.log`, `leave-zone-proof.log`, `two-door-proof.log`.
+- Proof markers: `PASS66 REAL PROOF OK`, `PASS66 PHONE FIT PROOF OK`, `PASS66 CARD PAGE PROOF OK`, `PASS66 LEAVE PROOF OK`, `PASS66 TWO DOOR PROOF OK`.
+- Count mirror and suite results are filled at close-out.
+
+## Not proven
+
+Real Studio Play proof is owed on TahaLaptop Studio: this cloud chat has 0 Play frames. Headless Luau runs use Roblox API mocks around the real modules; the client proof loads the real `TravelDoorsClient.luau`. No save, no publish. TEST ONLY.

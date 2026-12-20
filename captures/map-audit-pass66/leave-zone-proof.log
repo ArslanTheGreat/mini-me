@@ -1,0 +1,8 @@
+LEAVE_ZONE_CLEARED=1
+LEAVE_DOOR_ZONE_CANCEL=1
+LEAVE_PROMPT_HIDDEN_CLEAR=1
+LEAVE_ZONE_TASK_STOPPED=1
+LEAVE_ZONE_NO_TICKS_AFTER=1
+LEAVE_ZONE_NO_STALE_WAIT=1
+LEAVE_TELEPORT_CANCEL=1
+PASS66 LEAVE PROOF OK: leaving the door zone or teleporting away cancels the wait task and clears the wait line, no stale Wait N remains

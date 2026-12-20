@@ -1,0 +1,10 @@
+TWO_DOOR_SINGLE_LINE=1
+TWO_DOOR_NO_STACK=1
+TWO_DOOR_REPLACED_CLIENT=1
+PASS66 TWO DOOR PROOF OK: only the pressed door wait line shows, the other door replaces it and never stacks two lines
+WAIT_DOOR_A=1
+WAIT_DOOR_B=1
+TWO_DOOR_NOTE_DOOR=B
+TWO_DOOR_REPLACED_SERVER=1
+TWO_DOOR_OLD_TASK_STOPPED=1
+PASS66 TWO DOOR SERVER PROOF OK: door A wait replaced by door B, one task and one line for pressed door

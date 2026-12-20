@@ -1,0 +1,31 @@
+REAL TravelDoors.luau LOADED: place=107283362385679
+[TravelDoors] WELLMOUTH built at table: 0x00005d90917766d0 -> place 102583151469622, clear height 8.00 studs
+[TravelDoors] LOST MERIDIAN built at table: 0x00005d9091776670 -> place 86033568702773, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 107283362385679: 2 built, 0 adopted, 2 standing
+[TravelDoors] no Save module in place 107283362385679, nothing to write for TwoDoor
+[TravelDoors] asked Roblox to move TwoDoor to WELLMOUTH (102583151469622)
+WAIT_DOOR_A=1
+WAIT_DOOR_B=1
+TWO_DOOR_NOTE_DOOR=B
+TWO_DOOR_REPLACED_SERVER=1
+TWO_DOOR_OLD_TASK_STOPPED=1
+PASS66 TWO DOOR SERVER PROOF OK: door A wait replaced by door B, one task and one line for pressed door
+[TravelDoors] no Save module in place 107283362385679, nothing to write for Leaver
+[TravelDoors] asked Roblox to move Leaver to WELLMOUTH (102583151469622)
+[TravelDoors] REFUSED TwoDoor -> WELLMOUTH (102583151469622): the player is still in this server after the call, so the jump did not happen
+LEAVE_ZONE_CLEARED=1
+LEAVE_DOOR_ZONE_CANCEL=1
+LEAVE_PROMPT_HIDDEN_CLEAR=1
+LEAVE_ZONE_TASK_STOPPED=1
+LEAVE_ZONE_NO_TICKS_AFTER=1
+LEAVE_ZONE_NO_STALE_WAIT=1
+[TravelDoors] no Save module in place 107283362385679, nothing to write for TeleportLeaver
+[TravelDoors] asked Roblox to move TeleportLeaver to WELLMOUTH (102583151469622)
+[TravelDoors] REFUSED Leaver -> WELLMOUTH (102583151469622): the player is still in this server after the call, so the jump did not happen
+LEAVE_TELEPORT_CANCEL=1
+PASS66 LEAVE PROOF OK: leaving the door zone or teleporting away cancels the wait task and clears the wait line, no stale Wait N remains
+NO_NEW_HUD_FILE=1
+PROTECTED_UNTOUCHED=1
+TEST_ONLY=1
+PASS66 SERVER PROOF OK
