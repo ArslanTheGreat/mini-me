@@ -1,3 +1,8 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 71 closed (TEST ONLY): focused 20 OK, card suite 1564 OK (skipped=34), count mirror 10615
+
+- Card audit pass 71 on base `d6f338283` at fix/tests `c1077237b`, fresh origin/main `5992d7917` merged keeping both sides in `9c21b7b12`: three-card narrow lane and stair spacing with no stack/clip/float; stop/start settles without jitter and no old spot snap; find plinth and crest avoided same as NPC; B hide in party of three already correct. 20 fail-first TEST ONLY rounds, focused 20 OK, card suite 1564 OK (skipped=34), real proof OK, count mirror 10615 (origin 10595 + 20 pass 71 tests), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass71/, doc docs/CARD-AUDIT-PASS71.md.
+- **Outside-lane notes (reported only, still stand):** `Save.hydrate` rejects non-table `cards`; `HG_TalkOpen` has no writer; HUD find toast 16 against server 14, server 14 is right. **Owner notes / next:** one real Android phone / TahaLaptop Studio Play check of pass 71 plus earlier pass items; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ## Update 2026-12-19 18:42 CST (Saturday) (BUCK) - NPC audit pass 60 closed (TEST ONLY): facing queue cleanup, held press drop out of range, radius edge hysteresis and talk line guard; focused 20 OK, all NPC 1212 OK (skipped=172), count mirror 10535 before origin merge
 
 NPC audit pass 60 landed on b09f7a88c with fix/tests 304ae3383; doc `docs/NPC-AUDIT-PASS60.md`, proof `captures/npc-audit-pass60/`; 20 TEST ONLY ledger rows; data report TownFolk 9/9, Abyss 8/8, Wayfarers 3/3 with no missing lines; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
