@@ -1,3 +1,7 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 74 at `4e6d9232b`: status command `python3 scripts/test/card_lane_status.py` OK, orphans collected, broken pair scratch proof
+
+- **Pass 74 closed (TEST ONLY), no player behaviour change.** `docs/CARD-AUDIT-PASS74.md`: one status command reports 8/8 pairs SAME, drift and currency guards OK, count mirror OK (10778), open owner items and ends CARD LANE STATUS: OK; orphan lane files `card_pass73_e2e.py` and `card_pass68_guard.py` now run in default through `test_card_pass74_lane_collected.py`; scratch copy broken pair failed default run naming `test_all_lane_pairs_byte_identical` and restored copy passed 1629 tests OK (skipped=34), main untouched; exact command in `docs/BUCK-HANDOFF.md` and `docs/CURRENT-STATE.md` for pBuf first after pull. 20 fail-first, focused 20 OK, card suite 1627 OK (skipped=34), proof captures/card-audit-pass74/, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK. Outside-lane notes reported only; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 73 fresh origin merge `5e623e594` in `a122c8cdb` keeping both sides: count mirror 10755
 
 - Pickaxe feel pass 106 and map audit pass 64 kept with pass 73; merged count mirror 10755; e2e 9/9 one run, card suite twice 1604 OK (skipped=34) identical, 8 mirror pairs SAME, focused 20 OK; proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.

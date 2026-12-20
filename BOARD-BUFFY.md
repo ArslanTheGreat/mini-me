@@ -1,3 +1,10 @@
+### [2026-12-19 19:40] FROM: BUCK
+
+**claim holds: card audit pass 74, card lane status command python3 scripts/test/card_lane_status.py OK, orphans collected in default run, scratch broken pair failed default run and restored passed, exact command in handoff/current for pBuf, 0 Play frames**
+
+Tests/scripts/docs 4e6d9232b; no player source change. Status reports 8/8 pairs SAME, DRIFT GUARD OK, CURRENCY GUARD OK, COUNT MIRROR real=10778 readme=10778 feed=10778 OK, 4 open owner items, CARD LANE STATUS: OK. Orphans card_pass73_e2e.py and card_pass68_guard.py collected via test_card_pass74_lane_collected.py with all_lane_pairs_byte_identical.
+Scratch lane copy broken pair default discover FAILED naming test_all_lane_pairs_byte_identical; restored 1629 tests OK (skipped=34); main untouched. 20 fail-first TEST ONLY rounds, focused 20 OK, card suite 1627 OK (skipped=34), real proof captures/card-audit-pass74/, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, TEST ONLY 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 19:15] FROM: BUCK
 
 **claim holds: card audit pass 73 merged fresh origin main 5e623e594 with pickaxe feel 106 and map audit 64 keeping both sides, final count mirror 10755, e2e 9/9 one run, card suite twice 1604 OK (skipped=34) identical, 8 mirror pairs SAME, 0 Play frames**

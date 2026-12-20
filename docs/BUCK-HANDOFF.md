@@ -1,5 +1,6 @@
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 74: one card lane status command for pBuf first after pull
 
+- **Pass 74 close-out:** artifact commit `4e6d9232b`; status `CARD LANE STATUS: OK`; 20 fail-first, focused 20 OK, card suite 1627 OK (skipped=34), count mirror 10778; proof ledger clean and QUEUE OK.
 - **Run this first after a pull:** `python3 scripts/test/card_lane_status.py`. It reports every BETA/map lane pair SAME or DIFF, drift guard OK/FAIL, currency guard OK/FAIL, count mirror real/readme/feed, open owner items, and ends with one `CARD LANE STATUS: OK` or `FAIL` line. Exit 0 is OK, 1 is FAIL. TEST ONLY, writes no files.
 - **Pass 74 (TEST ONLY):** status command added at `scripts/test/card_lane_status.py`; orphan lane files `card_pass73_e2e.py` and `card_pass68_guard.py` collected in the default run through `test_card_pass74_lane_collected.py`; default run fails on a broken pair in a scratch copy and passes after restore (main files never touched); doc `docs/CARD-AUDIT-PASS74.md`; captures `captures/card-audit-pass74/`; 0 Studio Play frames, no Studio writes, no save, no publish.
 - **Outside-lane notes (reported only, still stand):** `Save.hydrate` rejects non-table `cards`; `HG_TalkOpen` has no writer; HUD find toast 16 against server 14, server 14 is right. **Owner notes:** TahaLaptop Studio Play checks still owed.

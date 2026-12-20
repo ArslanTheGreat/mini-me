@@ -9,3 +9,4 @@
 - `scratch-restored.log`: scratch pair restored; same default discover passed (`Ran 1629 tests OK (skipped=34)`).
 - `real-proof.log`: combined proof.
 - `heading.log`: Central-time FROM: BUCK close-out heading.
+- `heading.log`: Central-time FROM: BUCK close-out heading.
