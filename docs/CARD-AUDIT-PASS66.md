@@ -224,4 +224,5 @@ Target 4 already correct. Check run: old save with `met = { mica = true, anwe = 
 
 - 20 fail-first rounds in `captures/card-audit-pass66/fail-first.log`.
 - One real proof in `captures/card-audit-pass66/real-proof.log`.
-- Focused pass 66 rounds and the full card suite are recorded in the handoff.
+- Focused pass 66 rounds: `Ran 20 tests OK`; full card suite: `Ran 1463 tests OK (skipped=34)`; count mirror 10334 (origin 10314 + 20 pass 66 tests).
+- Base `12aa81c6b`; fix/tests `d14ffafc1`; fresh origin/main `b9daf3ba8` (pickaxe 102, map 59, NPC 57 work) merged keeping both sides in `b3ed158fd`. 0 Studio Play frames, no Studio writes, no save, no publish.

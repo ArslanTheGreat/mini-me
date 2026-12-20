@@ -6942,3 +6942,28 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 
 - Card audit pass 65 started on main `28086325e` with fix/tests `9f2e93e0c`; fresh origin/main `28086325e` fetched before start and before push with no newer origin commit; 20 fresh fail-first TEST ONLY rounds in GirlCards, GirlCardsClient, FindTruth and Roster; focused 20 OK, card suite 1443 OK (skipped=34), real proof OK, final count mirror 10274 (origin 10254 + 20), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass65/, doc docs/CARD-AUDIT-PASS65.md.
 - Owed: one real Android phone / TahaLaptop Studio Play check in docs/CARD-AUDIT-PASS65.md plus earlier pass items; owner confirm pass 59 first-find 25 Shards + 3 Glimmer once and repeat zero; all 43 art files still missing; outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD 16 against server 14 notes reported only; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, TalkBox, NpcTalk, GemkinMining, GemkinPools, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and card art rules untouched.
+| Card audit pass 66 | 01 | Pass 66 round 01: Target 1 next prompt immediate server. Fix: Pass 66 target 1 next prompt immediate server check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 02 | Pass 66 round 02: Target 1 next prompt same tap client. Fix: Pass 66 target 1 next prompt same tap client check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 03 | Pass 66 round 03: Target 1 anwe coby both met paid once. Fix: Pass 66 target 1 anwe coby both met paid once check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 04 | Pass 66 round 04: Target 1 paid once guard. Fix: Pass 66 target 1 paid once guard check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 05 | Pass 66 round 05: Target 2 sticky prompt watch. Fix: Pass 66 target 2 sticky prompt watch check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 06 | Pass 66 round 06: Target 2 stand still no flicker. Fix: Pass 66 target 2 stand still no flicker check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 07 | Pass 66 round 07: Target 2 stable attribute client. Fix: Pass 66 target 2 stable attribute client check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 08 | Pass 66 round 08: Target 3 report 59 pairs. Fix: Pass 66 target 3 report 59 pairs check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 09 | Pass 66 round 09: Target 3 recommendation moves. Fix: Pass 66 target 3 recommendation moves check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 10 | Pass 66 round 10: Target 3 extra move pairs. Fix: Pass 66 target 3 extra move pairs check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 11 | Pass 66 round 11: Target 4 old save party met. Fix: Pass 66 target 4 old save party met check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 12 | Pass 66 round 12: Target 4 old save pay nothing. Fix: Pass 66 target 4 old save pay nothing check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 13 | Pass 66 round 13: Target 4 old save no reveal. Fix: Pass 66 target 4 old save no reveal check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 14 | Pass 66 round 14: Target 4 old save tap simulation. Fix: Pass 66 target 4 old save tap simulation check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 15 | Pass 66 round 15: Target 3 report sections notes. Fix: Pass 66 target 3 report sections notes check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 16 | Pass 66 round 16: Target 1 report anwe coby chain. Fix: Pass 66 target 1 report anwe coby chain check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 17 | Pass 66 round 17: Target 2 report margin midpoint. Fix: Pass 66 target 2 report margin midpoint check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 18 | Pass 66 round 18: Pass 66 mirrors style. Fix: Pass 66 pass 66 mirrors style check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 19 | Pass 66 round 19: Pass 66 source chain tokens. Fix: Pass 66 pass 66 source chain tokens check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+| Card audit pass 66 | 20 | Pass 66 round 20: Pass 66 exact report counts. Fix: Pass 66 pass 66 exact report counts check. TEST ONLY. | d14ffafc1 | TEST ONLY |
+
+## 2026-12-19 CST - Card audit pass 66 closed (TEST ONLY)
+
+- Card audit pass 66 started on main `12aa81c6b` with fix/tests `d14ffafc1`; fresh origin/main `b9daf3ba8` (pickaxe 102, map 59, NPC 57) merged keeping both sides in `b3ed158fd`; 20 fresh fail-first TEST ONLY rounds in GirlCards plus tests; focused 20 OK, card suite 1463 OK (skipped=34), real proof OK, final count mirror 10334 (origin 10314 + 20), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass66/, doc docs/CARD-AUDIT-PASS66.md.
+- Owed: one real Android phone / TahaLaptop Studio Play check in docs/CARD-AUDIT-PASS66.md plus earlier pass items; owner confirm pass 59 first-find 25 Shards + 3 Glimmer once and repeat zero; overlap spacing report 94 pairs under 28 studs awaits owner decision only; all 43 art files still missing; outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD 16 against server 14 (server 14 is right) notes reported only; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, TalkBox, NpcTalk, GemkinMining, GemkinPools, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and card art rules untouched.
