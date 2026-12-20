@@ -2,7 +2,8 @@
 
 - **Claim:** Central-time `FROM: BUCK` claim heading posted before edits on `main` `c7c55d0e3` after a fresh origin fetch (origin unchanged at `c7c55d0e3`).
 - **Fix/tests commit:** `a71626eb0`.
-- **Running count mirror:** 10915 (origin 10895 + 20), final count set after fresh origin merge before push.
+- **Fresh origin merge:** origin main `ecb67e624` (card audit passes 74 and 75, NPC audit pass 64 landed) merged keeping both sides in `e51be2901` before push; final count mirror 10978 (origin 10958 + 20).
+- **Close-out commit:** `ef8c350fa`.
 - **Scope:** map lanes and report only. Mine, mine mouth, seams, colours and payout untouched. Movement stayed closed (`FootIK.luau`, `Locomotion.luau`, `PlayerMoves.luau` parse errors reported only, not edited). Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau` and `PickaxeJuice.luau` untouched. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. No new HUD file or panel; the existing `HG_TravelLine` is reused.
 - **Copies:** `TravelDoors.luau` map/BETA and `TravelDoorsClient.luau` map/BETA are byte-identical after the pass 67 edits. There is no origin BETA-only mine block difference in these files. `ZoneSoundscape.luau` is map-only with no BETA copy and was not edited.
 
@@ -18,8 +19,9 @@
 - Failing first: `captures/map-audit-pass67/fail-first.log` -> `Ran 20 tests in 0.004s FAILED (failures=20)`; all 20 tests failed before source fixes, proof logs and doc.
 - Real proof: `captures/map-audit-pass67/real-proof.log` combines `server.log`, `client.log` and `zone.log` from real `TravelDoors.luau`, real `TravelDoorsClient.luau` and real `ZoneSoundscape.luau` loaded headless with Roblox API mocks. Proof scripts: `pass67_server.luau`, `pass67_client.luau`, `pass67_zone_mute.luau`. Section markers `PASS67 CARD END PROOF OK`, `PASS67 TWO DOOR ABA PROOF OK`, `PASS67 FAILED VS WAIT PROOF OK`, `PASS67 MUTE WAIT PROOF OK`, `PASS67 REAL PROOF OK`, plus `NO_NEW_HUD_FILE=1`, `PROTECTED_UNTOUCHED=1`, `TEST_ONLY=1`.
 - Focused pass 67: `focused.log` -> `Ran 20 tests in 0.003s OK`.
-- Pass 66..57 focused 20 OK each; map suite result and merged checks recorded in `captures/map-audit-pass67/README.md`.
-- Count mirror final set after fresh origin merge before push; 20 `map pass 67` TEST ONLY ledger rows; proof ledger clean; queue check `QUEUE OK`; captures `round-01..20` each hold `report.md`, `evidence.json` and `checks.log`.
+- Pass 66..57 focused 20 OK each; map suite `map-suite.log` -> `Ran 2081 tests in 0.940s OK (skipped=825)`.
+- Merged checks: pass 67 focused 20 OK; map suite `Ran 2081 tests in 0.923s OK (skipped=825)`; card 74 focused 20 OK; card 75 focused 20 OK; NPC 64 focused 20 OK; pass 57-66 focused 20 OK each. Logs `merged-*.log`.
+- Final count mirror 10978 (origin 10958 + 20); proof ledger `TEST ONLY: 7402 rows` clean; queue check `QUEUE OK`; 20 `map pass 67` TEST ONLY ledger rows; captures `round-01..20` each hold `report.md`, `evidence.json` and `checks.log`.
 
 ## Not proven
 

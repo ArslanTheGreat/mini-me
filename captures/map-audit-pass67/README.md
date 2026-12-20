@@ -16,3 +16,5 @@ Checks:
 - Luau parse check on edited TravelDoors and client files: `luau-parse.log` has 0 SyntaxError lines (unknown Roblox globals only). Existing outside-lane parse faults reported not edited.
 - Proof rounds `round-01` to `round-20` each hold `report.md`, `evidence.json` and `checks.log`; 20 `map pass 67` TEST ONLY ledger rows; doc `docs/MAP-AUDIT-PASS67.md`.
 - Real Studio Play proof on TahaLaptop is owed: 0 Studio Play frames in this cloud chat.
+
+- Final fresh origin merge `ecb67e624` (card 74, card 75 and NPC 64) kept both sides; final count mirror 10978 (origin 10958 + 20); merged checks: pass 67 focused 20 OK; map suite 2081 OK (skipped=825); card 74 20 OK; card 75 20 OK; NPC 64 20 OK; pass 57-66 focused 20 OK each; logs `merged-*.log`.
