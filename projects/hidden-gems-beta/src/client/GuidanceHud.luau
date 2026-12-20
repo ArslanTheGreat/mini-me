@@ -191,6 +191,7 @@ local function layout()
 	guidePanel.Position = UDim2.fromOffset(gp.x, guideY)
 	guidePanel.Size = UDim2.fromOffset(width, guideHeight)
 	guideLines.Size = UDim2.new(1, -32, 0, math.min(160, math.max(80, guideHeight - 50)))
+	hintBanner.Size = UDim2.fromOffset(math.min(420, math.max(240, width - 24)), 30)
 	if narrow then
 		questTitle.Position = UDim2.fromOffset(14, 8)
 		questTitle.Size = UDim2.new(1, -136, 0, 28)
@@ -238,6 +239,83 @@ local function layout()
 		end
 	end
 end
+
+-- Pass 57 target 3: one short Guidance hint banner. Two hints that want the same moment never
+-- overlap: the first shows, the second waits in a queue and shows next. No hint is dropped.
+local hintBanner = Instance.new("TextLabel")
+hintBanner.Name = "HintBanner"
+hintBanner.AnchorPoint = Vector2.new(0.5, 0)
+hintBanner.Position = UDim2.new(0.5, 0, 0, 64)
+hintBanner.Size = UDim2.fromOffset(420, 30)
+hintBanner.BackgroundColor3 = INK
+hintBanner.BackgroundTransparency = 0.12
+hintBanner.Font = Enum.Font.GothamBold
+hintBanner.TextSize = 15
+hintBanner.TextColor3 = GOLD
+hintBanner.TextWrapped = true
+hintBanner.Text = ""
+hintBanner.Visible = false
+hintBanner.Parent = gui
+corner(hintBanner, 10)
+stroke(hintBanner, 2, GOLD)
+
+local HINT_SHOW_SECONDS = 2.6
+local hintQueue: { string } = {}
+local hintBusy = false
+local hintSerial = 0
+
+local function showNextHint()
+	if hintBusy or #hintQueue == 0 then
+		return
+	end
+	hintBusy = true
+	hintSerial += 1
+	local serial = hintSerial
+	local text = table.remove(hintQueue, 1)
+	hintBanner.Text = text
+	hintBanner.Visible = true
+	pcall(function()
+		gui:SetAttribute("HintText", text)
+	end)
+	if not task or type(task.delay) ~= "function" then
+		hintBusy = false
+		return
+	end
+	task.delay(HINT_SHOW_SECONDS, function()
+		if hintSerial ~= serial then
+			return
+		end
+		hintBanner.Visible = false
+		hintBusy = false
+		showNextHint()
+	end)
+end
+
+local function queueHintText(text: any)
+	if type(text) ~= "string" or text == "" then
+		return
+	end
+	if hintBusy and hintBanner.Text == text then
+		return
+	end
+	if not hintBusy and hintBanner.Visible and hintBanner.Text == text then
+		return
+	end
+	for _, queued in ipairs(hintQueue) do
+		if queued == text then
+			return
+		end
+	end
+	table.insert(hintQueue, text)
+	showNextHint()
+end
+
+pcall(function()
+	player:GetAttributeChangedSignal("Q_NpcHint"):Connect(function()
+		queueHintText(player:GetAttribute("Q_NpcHint"))
+	end)
+end)
+queueHintText(player:GetAttribute("Q_NpcHint"))
 
 local lastViewport = Vector2.new(-1, -1)
 local boundCamera = nil

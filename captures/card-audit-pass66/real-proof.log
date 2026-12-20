@@ -1,0 +1,12 @@
+Card Audit Pass 66 real proof - TEST ONLY, 0 Studio Play frames
+HEAD: 12aa81c6b
+29 non-mine spots; overlapping pairs under 14: 59; pairs under 28: 94; extra 14-28: 35
+closest pair: anwe (4064.0, 0.0, 798.0) and coby (4069.0, 0.0, 798.0) 5.00 studs
+tap 1 nearest prompt anwe at (4064.0, 0.0, 798.0) -> take=True
+same tap next prompt at once coby at (4069.0, 0.0, 798.0) (no walk away and back)
+tap 2 prompt coby -> take=True
+repeat tap anwe take=False; met both, each paid once wallet={'shards': 50, 'exp': 6}
+stand still midpoint 120 ticks: stable prompt anwe across 1 unique ids
+old save party coby at her find: coby prompt none (nearest other greta); direct tap pays {'shards': 0, 'exp': 0} and opens 0 reveals; met=True party=['coby'] revealed=True
+source: immediate next prompt in Cards.meet, sticky margin 1.5 in watchFinds, client one-tap refresh
+REAL PROOF OK

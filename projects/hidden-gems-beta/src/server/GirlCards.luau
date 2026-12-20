@@ -28,13 +28,24 @@ local FIND_CREST_LIFT = 2.4
 local FIND_LABEL_LIFT = 3.4
 local FIND_LIGHT_RANGE = math.sqrt(MEET_RADIUS * MEET_RADIUS + FIND_CREST_LIFT * FIND_CREST_LIFT)
 -- Pass 59: a first find pays Shards and EXP once; a repeat find pays nothing.
-local FIRST_FIND_SHARDS = 25
-local FIRST_FIND_EXP = 3
+local FIRST_FIND_SHARDS = Roster.firstFindAward.shards
+local FIRST_FIND_EXP = Roster.firstFindAward.exp
 -- Pass 59: old saves used the first three ids before the 43 girl table landed.
 local LEGACY_IDS = { miner = "mica", fighter = "pippa" }
 
 local state = {} -- player -> { met, bond, party, mode, revealed }
 local findPrompts = {} -- player -> single nearest un-met find id shown in the prompt
+local findSpots = {}
+local PROMPT_SWITCH_MARGIN = 1.5 -- Pass 66: keep the current prompt unless the other girl is clearly closer
+
+local function setFindPrompt(player, spot)
+	local id = spot and spot.girl and spot.girl.id or nil
+	if findPrompts[player] == id then
+		return
+	end
+	findPrompts[player] = id
+	player:SetAttribute("HG_FindPrompt", id)
+end
 
 local function finiteNumber(value, fallback)
 	local n = tonumber(value)
@@ -280,6 +291,28 @@ local function push(player)
 	end
 end
 
+local function refreshFindPrompt(player)
+	local ch = player.Character
+	local root = ch and ch:FindFirstChild("HumanoidRootPart")
+	if not root then
+		setFindPrompt(player, nil)
+		return
+	end
+	local s = of(player)
+	local best, bestDist = nil, math.huge
+	for _, f in ipairs(findSpots) do
+		local zone = Roster.zones[f.girl.zone]
+		if zone and zone.built and s.met[f.girl.id] ~= true and (root.Position - f.pos).Magnitude < MEET_RADIUS then
+			local dist = (root.Position - f.pos).Magnitude
+			if dist < bestDist then
+				best = f
+				bestDist = dist
+			end
+		end
+	end
+	setFindPrompt(player, best)
+end
+
 function Cards.snapshot(player)
 	if typeof(player) ~= "Instance" or not player:IsA("Player") then
 		return { met = {}, party = {}, bond = {}, revealed = {} }
@@ -407,13 +440,13 @@ local function awardFirstFind(player, g)
 	end
 	local source = "first find " .. tostring(g.id)
 	local okShards, shardResult, shardErr = pcall(function()
-		return Wallet.add(player, "shards", FIRST_FIND_SHARDS, source)
+		return Wallet.add(player, Roster.walletKeys.shards, FIRST_FIND_SHARDS, source)
 	end)
 	if not okShards then
 		print("[Cards] first find shards failed: " .. tostring(shardResult))
 	end
 	local okExp, expResult, expErr = pcall(function()
-		return Wallet.add(player, "exp", FIRST_FIND_EXP, source)
+		return Wallet.add(player, Roster.walletKeys.exp, FIRST_FIND_EXP, source)
 	end)
 	if not okExp then
 		print("[Cards] first find exp failed: " .. tostring(expResult))
@@ -439,6 +472,9 @@ function Cards.meet(player: Player, girlId: string)
 	awardFirstFind(player, g)
 	push(player)
 	persist(player)
+	-- Pass 66: after a find is taken, pick the next nearest un-met girl at once so the next prompt
+	-- appears on the same tap without walking away and back.
+	refreshFindPrompt(player)
 	return true
 end
 
@@ -451,9 +487,9 @@ function Cards.takeFind(player, girlId)
 	if not g or s.met[girlId] == true then
 		return false
 	end
-	if player:GetAttribute("HG_FindPrompt") ~= girlId then
-		return false
-	end
+	-- Pass 67: take the girl the tap names. Never reject on a stale prompt id: the watcher can
+	-- flip HG_FindPrompt between the client reading its label and this call. The un-met and radius
+	-- checks below still guard the take, and setFindPrompt clears then advances the prompt.
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	local spot = nil
@@ -559,7 +595,6 @@ local function hideGirlModels()
 end
 
 -- a find spot per placed girl: a low plinth, her crest, her name. Walk close and you meet her.
-local findSpots = {}
 
 local function makeFind(g, pos)
 	local plinth = Instance.new("Part")
@@ -665,15 +700,6 @@ function Cards.ticks()
 end
 
 -- Pass 65: one find prompt per player, naming only the nearest un-met girl in radius. Nothing auto-collects.
-local function setFindPrompt(player, spot)
-	local id = spot and spot.girl and spot.girl.id or nil
-	if findPrompts[player] == id then
-		return
-	end
-	findPrompts[player] = id
-	player:SetAttribute("HG_FindPrompt", id)
-end
-
 local function watchFinds()
 	task.spawn(function()
 		while true do
@@ -684,16 +710,25 @@ local function watchFinds()
 				local root = ch and ch:FindFirstChild("HumanoidRootPart")
 				if root then
 					local s = of(player)
+					local currentId = findPrompts[player]
+					local currentSpot, currentDist = nil, math.huge
 					local best, bestDist = nil, math.huge
 					for _, f in ipairs(findSpots) do
 						local zone = Roster.zones[f.girl.zone]
 						if zone and zone.built and s.met[f.girl.id] ~= true and (root.Position - f.pos).Magnitude < MEET_RADIUS then
 							local dist = (root.Position - f.pos).Magnitude
+							if f.girl.id == currentId then
+								currentSpot, currentDist = f, dist
+							end
 							if dist < bestDist then
 								best = f
 								bestDist = dist
 							end
 						end
+					end
+					-- Pass 66: no prompt flicker. Keep the current girl unless the other is clearly closer.
+					if currentSpot and best and currentSpot ~= best and bestDist + PROMPT_SWITCH_MARGIN >= currentDist then
+						best = currentSpot
 					end
 					setFindPrompt(player, best)
 				end
@@ -842,6 +877,9 @@ function Cards.start()
 		push(player)
 	end)
 	Players.PlayerRemoving:Connect(function(player)
+		-- Pass 67: persist before clearing so a disconnect right after a find keeps the met girl,
+		-- party and save on rejoin with no double payment and no lost girl.
+		pcall(persist, player)
 		state[player] = nil
 		findPrompts[player] = nil
 	end)

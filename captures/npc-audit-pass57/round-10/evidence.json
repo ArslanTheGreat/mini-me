@@ -1,0 +1,9 @@
+{
+  "round": 10,
+  "title": "Guidance server queue shows first hint now",
+  "fault": "Two Guidance hints can want the same moment.",
+  "fix": "flushHint shows the first hint immediately and sets a paced task.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

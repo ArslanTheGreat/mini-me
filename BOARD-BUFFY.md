@@ -5,6 +5,86 @@
 Pass 103 lane fix 973a58492: shared 18 px mouse/touch slop, focus-loss clean-up in Juice and Carry, two-finger drag lock, measured tier grip X for stowed carry; all five owned GLBs are Y-long so protected Pickaxe in-hand geometry is reported.
 20 fail-first then 20 OK; focused pickaxe 2381 tests same 195 failures 56 errors skipped 227; pass 95/98 20 outside-lane failures; ledger clean; queue OK; count 10334; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
+### [2026-12-20 00:13] FROM: BUCK
+
+**claim holds: map audit pass 60 closed on the repo side, real TravelDoors full headless proof and Wildlife ten-zone folder, missing cue and mid-cue leave fixes, fresh origin d35355ce0 merged keeping both sides, TEST ONLY**
+
+Fix/tests 9e47005fd; merge fresh origin main d35355ce0 in 566cadb65 keeping card audit passes 66 and 67, Pickaxe Feel pass 102, NPC audit pass 57 and map audit pass 60; map suite 1941 OK (skipped=825); focused 20 OK; real TravelDoors and Wildlife audio headless proofs OK; count mirror 10394 (origin 10374 + 20); proof ledger clean; QUEUE OK.
+Wildlife.luau map-only with no BETA copy; TravelDoors map and BETA copies byte-identical with the same disabled-door guard and no mine block difference; 0 Studio Play frames, no Studio writes, no save, no publish; TahaLaptop Studio Play checklist for pass 60 items 1-4 plus owed pass 45-59 items; mine, mine mouth, movement, Boofy read-only files and protected Pickaxe/Tools/PickaxeJuice untouched.
+
+### [2026-12-19 23:55] FROM: BUCK
+
+**claim holds: map audit pass 60 claim, 20 fail-first rounds on TravelDoors headless proof, ten zone changes folder and Sound cleanup, missing SoundAsset id warning and player leave mid-cue cleanup, TEST ONLY 0 Play frames**
+
+Targets: full TravelDoors headless run with real data proves walk cue, ride cue, fast retry no double play, disabled door silent and rolloff at edge range saved under captures; ten zone changes keep exactly one wildlife audio folder per player with one set of Sounds and no leak; a missing SoundAsset id skips quietly with at most one warning without breaking zone audio; a player leaving mid-cue stops cue and cleans folder while other players hear no change.
+Mine and mine mouth out of scope; movement closed and FootIK/Locomotion/PlayerMoves parse errors reported only; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; origin main fetched fresh 465331df4; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### [2026-12-19 18:08] FROM: BUCK
+
+**claim holds; NPC audit pass 57 merged fresh origin main 55971c75a with other lanes keeping both sides, TEST ONLY**
+
+Merged pass 57 origin merge 4c2627b2c with origin main 55971c75a; conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10374.
+Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-19 18:04] FROM: BUCK
+
+**claim holds; NPC audit pass 57 merged fresh origin main a287ce4c9 with other lanes keeping both sides, TEST ONLY**
+
+Merged pass 57 origin merge 1655e86c4 with origin main a287ce4c9; conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10354.
+Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+### [2026-12-19 18:15] FROM: BUCK
+
+**claim holds: card audit pass 68 closed, first find pays 25 Shards + 3 EXP not Glimmer, live exp key proof, old glimmer save loads exp, W_EXP HUD path, currency drift guard, 20 rounds OK, card suite 1504 OK (skipped=34), count mirror 10415, 0 Play frames**
+
+Target 1 live keys shards/exp/lumen, award writes key exp; glimmer active keys 0, legacy migration aliases only. Target 2 take pays exp, HUD reads W_EXP, old save loads exp. Target 3 lane glimmer 0 and exp lines reported; Save/HUD/Gemkin report only.
+Target 4 Roster one key source + drift guard fails on mismatch. Fresh origin 55971c75a checked; proof ledger clean, QUEUE OK; Android phone Play check and corrected pass 59 25 Shards + 3 EXP once confirmation owed.
+
+### [2026-12-19 18:05] FROM: BUCK
+
+**claim holds: card audit pass 67 closed, 1.5 margin walk flips once, named tap takes prompt girl both sides, full party phone swap clean, disconnect saves find, 20 rounds OK, card suite 1483 OK (skipped=34), count mirror 10354, 0 Play frames**
+
+Target 1 already correct 101-step walk flips once and stays with no tiny-step flicker; Target 2 takeFind takes the named girl even on stale prompt race; Target 3 already correct full party phone swap no duplicate or ghost; Target 4 PlayerRemoving persists before clear so rejoin keeps met, party and save with no double pay.
+Fresh origin a287ce4c9 checked before start and push; proof ledger clean, QUEUE OK; Android phone Play check and pass 59 first-find confirmation owed.
+
+### [2026-12-19 18:00] FROM: BUCK
+
+**claim holds; NPC audit pass 57 merged fresh origin main b9daf3ba8 with other lanes keeping both sides, TEST ONLY**
+
+Merged pass 57 origin merge 83f3f35ef with origin main b9daf3ba8; conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10334.
+Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-19 17:57] FROM: BUCK
+
+**claim holds; NPC audit pass 57 merged fresh origin main 465331df4 with card 62-65, pickaxe 99-101 and map 57-59 keeping both sides, TEST ONLY**
+
+Merged pass 57 origin merge ef03b1d04 with origin main 465331df4; doc and progress conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10314.
+Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-19 17:52] FROM: BUCK
+
+**claim holds; NPC audit pass 57 merged fresh origin main 28086325e with card 62-64, pickaxe 99-101 and map 57-58 keeping both sides, TEST ONLY**
+
+Merged pass 57 origin merge 66b397a04 with origin main 28086325e; doc and progress conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10274.
+Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-19 17:43] FROM: BUCK
+
+**claim holds; NPC audit pass 57 merged fresh origin main 4fbf2c237 with card 62-63, pickaxe 99-101 and map 57-58 keeping both sides, TEST ONLY**
+
+Merged pass 57 close-out 295dce456 with origin main 4fbf2c237; all 8 doc and progress conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10249.
+Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-19 17:38] FROM: BUCK
+
+**claim holds; NPC audit pass 57 closed: 20 fresh TEST ONLY card-page and same-key prompt gate, hint queue and blocked look-at fixes, 0 Play frames**
+
+Fix/tests 550bf864d on base aec4891d8: TalkBox waits NPC prompts behind card pages and same-key prompts; Guidance server + HUD queue two hints one at a time; People raycast stops TownFolk look-at through walls and stalls.
+Focused 20 OK, all NPC 1152 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass57/, doc docs/NPC-AUDIT-PASS57.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+**claim holds: card audit pass 66 closed, anwe/coby next prompt at once each paid once, sticky 1.5 no flicker, 59 overlap report and 28 stud spacing advice, old save no pay no reveal, origin b9daf3ba8 merged, 20 rounds OK, card suite 1463 OK (skipped=34), count mirror 10334, 0 Play frames**
+
+Target 1 next prompt on same tap in Cards.meet; Target 2 sticky margin stops midpoint flicker over 120 ticks; Target 3 all 59 pairs listed and 94 pairs under 28 stud recommendation report only with no placement moved; Target 4 already correct old save party met pays nothing and opens no reveal.
+Fresh origin pickaxe 102, map 59 and NPC 57 merged keeping both sides in b3ed158fd; proof ledger clean, QUEUE OK; Android phone Play check and pass 59 first-find confirmation owed.
+
 ### [2026-12-19 17:51 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 102 closed (TEST ONLY)**

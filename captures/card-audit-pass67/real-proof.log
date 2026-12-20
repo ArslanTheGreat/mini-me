@@ -1,0 +1,11 @@
+Card Audit Pass 67 real proof - TEST ONLY, 0 Studio Play frames
+HEAD: a287ce4c9
+target 1: 101-step walk anwe -> coby flips once (1 flip) from anwe to coby; start anwe end coby
+target 1: 200 slow 0.003 steps across middle gave 1 flip at t=0.653; 0.01 stud tiny step at boundary stays coby
+target 2: anwe side prompt anwe -> tap once met anwe only
+target 2: coby side prompt coby -> tap once met coby only
+target 2: stale attr coby but named tap anwe -> met anwe (named girl wins over race)
+target 3: full party ['mica', 'anwe', 'coby'] swap greta -> proposed ['greta', 'mica', 'anwe'] clean ['greta', 'mica', 'anwe']; dirty duplicate+ghost list -> ['greta', 'mica', 'coby'] (3 unique, no ghost)
+target 4: take anwe then disconnect -> saved met=True party=['anwe', 'mica'] wallet={'shards': 25, 'exp': 3}; rejoin -> wallet={'shards': 25, 'exp': 3} reveals=0 (no double pay, no lost girl)
+source: takeFind named-girl take, PlayerRemoving persist before clear, sticky 1.5 margin intact
+REAL PROOF OK

@@ -935,6 +935,11 @@ local function travel(player: Player, door)
 	if type(door.key) ~= "string" or type(Places[door.key]) ~= "number" or type(door.name) ~= "string" then
 		return
 	end
+	-- Pass 60: a disabled door stays silent, even if an old Triggered callback fires.
+	local prompt = if door.rift and door.rift.FindFirstChild then door.rift:FindFirstChild("TravelPrompt") else nil
+	if prompt and not prompt.Enabled then
+		return
+	end
 	-- Pass 53: a player who left cannot start a save and teleport.
 	if player.Parent ~= Players then
 		return

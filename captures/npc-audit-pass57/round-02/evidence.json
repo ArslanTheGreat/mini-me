@@ -1,0 +1,9 @@
+{
+  "round": 2,
+  "title": "TalkBox PromptShown defers a talk prompt during card page",
+  "fault": "A prompt that wants to appear while the card page is already open must wait.",
+  "fix": "PromptShown holds a talk prompt immediately while the gate is blocked.",
+  "fix_commit": "550bf864d",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

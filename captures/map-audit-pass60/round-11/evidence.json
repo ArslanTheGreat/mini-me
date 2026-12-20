@@ -1,0 +1,14 @@
+{
+  "round": 11,
+  "test": "test_map_pass60_round11",
+  "area": "Missing SoundAsset cue id skips quietly",
+  "commit": "9e47005fd",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass60/traveldoors-headless-proof.log",
+    "captures/map-audit-pass60/wildlife-audio-proof.log"
+  ]
+}

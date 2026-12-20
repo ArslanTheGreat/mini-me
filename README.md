@@ -23,6 +23,8 @@ action, a missing credential, or a real ambiguity.
 # 10209 tests, stdlib only
 # 10254 tests, stdlib only
 # 10294 tests, stdlib only
+
+# 10415 tests, stdlib only
 Check the current truth with `python3 scripts/maintain.py --check`; add `--listener` when the
 supervised Discord listener should be checked too. After the test count changes, run
 `python3 scripts/maintain.py --write`. After a game-source change, update the feed prose and run
