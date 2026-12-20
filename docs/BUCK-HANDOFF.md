@@ -1,3 +1,7 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 72 second fresh origin merge `1d6ef91de` in `cf42522b0` keeping both sides (TEST ONLY)
+
+- Map audit pass 63 kept alongside pass 72; conflicts resolved keeping both sides; merged test count mirror 10675 (10655 origin base + 20 pass 72); BETA/map `GirlCompanions.luau` byte-identical; card suite 1584 OK (skipped=34); 20 pass 72 TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`; 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 72 closed: Great Tree route guard, cross-zone respawn snap, full-party travel arrival, card page clean return, focused 20 OK, card suite 1584 OK (skipped=34), 0 Studio Play frames (TEST ONLY)
 
 - Pass 72 started after fresh origin `3074e9cc9` (pickaxe feel pass 105) merged in `986adf389`; fix/tests `d01051356`. `docs/CARD-AUDIT-PASS72.md`; `GirlCompanions.luau` BETA/map byte-identical; Save, HUD, protected pickaxe files, card art, Gemkin data, movement and mine untouched.

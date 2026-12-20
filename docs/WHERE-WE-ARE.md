@@ -1,3 +1,7 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 72 second fresh origin merge `1d6ef91de` in `cf42522b0` keeping both sides: count mirror 10675
+
+- Map audit pass 63 kept alongside pass 72; merged count mirror 10675 (10655 origin base + 20 pass 72); card suite 1584 OK (skipped=34); proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 72 closed (TEST ONLY): focused 20 OK, card suite 1584 OK (skipped=34), count mirror 10655
 
 - Card audit pass 72 with fresh origin `3074e9cc9` merged keeping both sides in `986adf389` at fix/tests `d01051356`: Great Tree route guard keeps three cards on route and spaced; cross-zone respawn snaps all once each with no walk back; full party travel door arrives same slots once each; card page Collection hides world cards and clears trail for clean return. 20 fail-first TEST ONLY rounds, focused 20 OK, card suite 1584 OK (skipped=34), real proof OK, count mirror 10655 (origin 10635 + 20 pass 72 tests), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass72/, doc docs/CARD-AUDIT-PASS72.md.
