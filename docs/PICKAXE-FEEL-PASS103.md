@@ -110,3 +110,8 @@ Fix commit `973a58492`. TEST ONLY, 0 Studio Play frames, no Studio writes, no sa
 ## Fresh origin merge before push
 
 - Origin/main moved to `c30cc3a53` (map audit pass 60, NPC audit pass 57, card audit passes 66-68) and merged keeping both sides at `4194a2924`. Merged test count `10435` (`10415` origin + 20 pass 103 tests). Merged tree: pass 103 `Ran 20 tests in 0.090s OK`; focused pickaxe `Ran 2381 tests in 3.374s FAILED (failures=195, errors=56, skipped=227)` same baseline and same 251 failure names; pass 95/96/97/98 `Ran 80 tests in 0.236s FAILED (failures=20)` same outside-lane failures; parser `Ran 3 tests in 0.002s OK (skipped=3)`; ledger clean (`TEST ONLY: 6862 rows`); `QUEUE OK`; count mirror `10435`. All doc, queue, board, handoff, progress and capture conflicts kept both sides.
+
+
+## Second fresh origin merge before push
+
+- Origin/main moved to `3d976b1e2` (NPC audit pass 58) and merged keeping both sides at `12bc082f8`. Final merged test count `10455` (`10435` origin + 20 pass 103 tests). Merged tree: pass 103 `Ran 20 tests in 0.104s OK`; focused pickaxe `Ran 2381 tests in 3.440s FAILED (failures=195, errors=56, skipped=227)` same baseline; pass 95/96/97/98 `Ran 80 tests in 0.329s FAILED (failures=20)` same outside-lane failures; ledger clean (`TEST ONLY: 6882 rows`); `QUEUE OK`; count mirror `10455`. Conflicts in board, README, handoff, state, where-we-are and progress kept both sides.

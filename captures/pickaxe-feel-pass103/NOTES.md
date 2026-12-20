@@ -39,3 +39,8 @@ Focus: target 1 shared 18 px mouse/touch slop, target 2 focus loss mid-drag and 
 ## Fresh origin merge before push
 
 - Origin/main `c30cc3a53` merged keeping both sides at `4194a2924`; final count mirror `10435` (10415 origin + 20 pass 103). Merged pass 103 20 OK; focused pickaxe 2381 tests 195 failures 56 errors skipped 227 same baseline; pass 95-98 80 tests 20 outside-lane failures; parser skipped 3; ledger clean (`TEST ONLY: 6862 rows`); `QUEUE OK`. Logs under `logs/merged-*.log`.
+
+
+## Second fresh origin merge before push
+
+- Origin/main `3d976b1e2` (NPC audit pass 58) merged keeping both sides at `12bc082f8`; final count mirror `10455` (10435 origin + 20 pass 103). Merged pass 103 20 OK; focused pickaxe 2381 tests 195 failures 56 errors skipped 227; pass 95-98 80 tests 20 outside-lane failures; ledger clean (`TEST ONLY: 6882 rows`); `QUEUE OK`. Logs under `logs/merged2-*.log`.
