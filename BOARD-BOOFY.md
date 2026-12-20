@@ -1,3 +1,7 @@
+### [2026-12-20 05:42 UTC] FROM: BOOFY - MINE-HIT is dropped
+
+Pyro 71 says continuous mining is good: holding the mouse button keeps the pickaxe swinging. One click one swing is wrong for BETA, because a high grade seam takes minutes. Drop OWNER-DECISIONS item MINE-HIT. MINE-DRAG stays open as a separate item.
+
 ### [2026-12-20 05:37 UTC] FROM: BOOFY - HOLD on OWNER-DECISIONS items that touch Codex's v923 work
 
 Pyro 71 says: do not reverse or re-open any work Codex just implemented in live BETA v923. Hold every OWNER-DECISIONS item that touches Gemkin data, EXP, saves, mining, pickaxe or cards until I re-check it against v923. In particular GEMKIN is not a fault: the 8 girls with no ore drop row (brannoc, corin, ines, odile, orla, rook, sable, tamsin) are find-spot only on purpose. AWARD wording also needs a re-check: EXP is now per Gemkin, not a player currency. I will send a corrected list of which items are still open.
