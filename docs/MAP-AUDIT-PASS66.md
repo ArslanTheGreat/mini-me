@@ -1,7 +1,8 @@
 # Map audit pass 66 (TEST ONLY)
 
 - **Claim:** Central-time `FROM: BUCK` claim heading posted before edits on `main` `3a9d90cf5` after a fresh origin fetch (origin unchanged at `3a9d90cf5`).
-- **Status:** in progress on the branch; close-out and origin merge pending.
+- **Fix/tests commit:** `92a5f96ae`.
+- **Status:** repo side closed; push pending final fresh origin fetch and merge.
 - **Scope:** map lanes and report only. Mine, mine mouth, seams, colours and payout untouched. Movement stayed closed (`FootIK.luau`, `Locomotion.luau`, `PlayerMoves.luau` parse errors reported only, not edited). Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau` and `PickaxeJuice.luau` untouched. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. no new HUD file or panel; the existing `HG_TravelLine` is reused.
 
 ## Targets and result
@@ -16,7 +17,13 @@
 - Failing first: `captures/map-audit-pass66/fail-first.log` -> `Ran 20 tests in 0.007s FAILED (errors=20)`.
 - Proof logs: `captures/map-audit-pass66/real-proof.log`, `phone-fit-proof.log`, `card-page-proof.log`, `leave-zone-proof.log`, `two-door-proof.log`.
 - Proof markers: `PASS66 REAL PROOF OK`, `PASS66 PHONE FIT PROOF OK`, `PASS66 CARD PAGE PROOF OK`, `PASS66 LEAVE PROOF OK`, `PASS66 TWO DOOR PROOF OK`.
-- Count mirror and suite results are filled at close-out.
+- Failing first: `captures/map-audit-pass66/fail-first.log` -> `Ran 20 tests in 0.007s FAILED (errors=20)`; all 20 tests failed before proof logs and doc.
+- Focused pass 66: `focused.log` -> `Ran 20 tests in 0.002s OK`.
+- Pass 65 focused 20 OK; pass 64 focused 20 OK; pass 63 focused 20 OK; pass 62 focused 20 OK; pass 61 focused 20 OK; pass 60 focused 20 OK; pass 59 focused 20 OK; pass 58 focused 20 OK; pass 57 focused 20 OK.
+- Map suite: `map-suite.log` -> `Ran 2061 tests in 0.923s OK (skipped=825)`, 0 failures, 0 errors. Old pin in `test_map_pass3_round15.py` refreshed for pass 66 no-wrap and scaled line.
+- Luau parse check on edited TravelDoors and client files: `luau-parse.log` has 0 SyntaxError lines (unknown Roblox globals only). Existing outside-lane parse faults reported not edited.
+- Count mirror: 10835 (origin 10815 + 20) before any late origin merge.
+- 20 `map pass 66` TEST ONLY ledger rows; proof ledger clean; queue check `QUEUE OK`; captures `round-01..20` each hold `report.md`, `evidence.json` and `checks.log`.
 
 ## Not proven
 

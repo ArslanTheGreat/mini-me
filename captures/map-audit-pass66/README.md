@@ -1,0 +1,20 @@
+# Map audit pass 66 proofs (TEST ONLY)
+
+Pass 66 is 20 fresh TEST ONLY rounds for the map lanes on main `3a9d90cf5`, claimed with a Central-time `FROM: BUCK` heading before edits. Fix/tests commit `92a5f96ae`. Targets: (1) the wait line on a phone at 280 px width fits inside the existing HG_TravelLine with no clipping and no wrap into two lines, readable at 8 and 1; (2) with the card page open the line must not draw over the page or sit under it and must be correct again when the page closes; (3) leaving the door or zone during a countdown cancels line and task with no stale Wait N and no leftover task; (4) two doors in one place only show the line for the pressed door and the other door replaces it without stacking two. Scope: map lanes only. Mine, mine mouth, seams, colours and payout were not touched. Movement stayed closed; `FootIK.luau`, `Locomotion.luau` and `PlayerMoves.luau` parse errors are reported only and were not edited. Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau` and `PickaxeJuice.luau` were untouched. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish, no new HUD file or panel.
+
+Pairs: `projects/hidden-gems/Server/TravelDoors.luau` and `projects/hidden-gems-beta/src/server/TravelDoors.luau` are byte-identical after the same pass 66 changes; `projects/hidden-gems/Client/TravelDoorsClient.luau` and `projects/hidden-gems-beta/src/client/TravelDoorsClient.luau` are also byte-identical. There is no origin BETA-only mine block in these edits.
+
+Checks:
+- Failing first: `fail-first.log` -> `Ran 20 tests in 0.007s FAILED (errors=20)`; all 20 tests failed before proof logs and doc.
+- Focused pass 66: `focused.log` -> `Ran 20 tests in 0.002s OK`.
+- Phone fit proof: `phone-fit-proof.log` -> `PHONE_FIT_SOURCE=OK`, `PHONE_280_FIT=1`, `PHONE_WIDTH=256`, `PHONE_HEIGHT=44`, `PHONE_NO_WRAP=1`, `PHONE_NO_CLIP=1`, `PHONE_WAIT_8=Wait 8 more seconds...`, `PHONE_READABLE_8=1`, `PHONE_WAIT_1=Wait 1 more seconds...`, `PHONE_READABLE_1=1`, `PASS66 PHONE FIT PROOF OK`.
+- Card page proof: `card-page-proof.log` -> `CARD_PAGE_HIDDEN=1`, `CARD_PAGE_EDGE_CARDS_HIDDEN=1`, `CARD_PAGE_NO_OVERLAY=1`, `CARD_PAGE_NOT_UNDER=1`, `CARD_PAGE_LATE_NOTE=1`, `CARD_PAGE_RESTORED=1`, `CARD_PAGE_CORRECT_AFTER_CLOSE=1`, `CARD_PAGE_REVEAL_HIDDEN=1`, `CARD_PAGE_REVEAL_RESTORED=1`, `PASS66 CARD PAGE PROOF OK`.
+- Leave proof: `leave-zone-proof.log` -> `LEAVE_ZONE_CLEARED=1`, `LEAVE_DOOR_ZONE_CANCEL=1`, `LEAVE_PROMPT_HIDDEN_CLEAR=1`, `LEAVE_ZONE_TASK_STOPPED=1`, `LEAVE_ZONE_NO_TICKS_AFTER=1`, `LEAVE_ZONE_NO_STALE_WAIT=1`, `LEAVE_TELEPORT_CANCEL=1`, `PASS66 LEAVE PROOF OK`.
+- Two door proof: `two-door-proof.log` -> `WAIT_DOOR_A=1`, `WAIT_DOOR_B=1`, `TWO_DOOR_NOTE_DOOR=B`, `TWO_DOOR_REPLACED_SERVER=1`, `TWO_DOOR_OLD_TASK_STOPPED=1`, `TWO_DOOR_SINGLE_LINE=1`, `TWO_DOOR_NO_STACK=1`, `TWO_DOOR_REPLACED_CLIENT=1`, `PASS66 TWO DOOR PROOF OK`.
+- Combined real proof `real-proof.log` holds both real server and real client proofs with `PASS66 REAL PROOF OK`. Proof scripts are `pass66_server.luau` and `pass66_client.luau`; the client proof loads the real `TravelDoorsClient.luau`.
+- Pass 65 focused 20 OK; pass 64 focused 20 OK; pass 63 focused 20 OK; pass 62 focused 20 OK; pass 61 focused 20 OK; pass 60 focused 20 OK; pass 59 focused 20 OK; pass 58 focused 20 OK; pass 57 focused 20 OK.
+- Map suite: `map-suite.log` -> `Ran 2061 tests in 0.923s OK (skipped=825)`, 0 failures, 0 errors. Refreshed old pin in `test_map_pass3_round15.py` for pass 66 no-wrap and scaled line.
+- Luau parse check on edited TravelDoors and client files: `luau-parse.log` has 0 SyntaxError lines (unknown Roblox globals only). Existing outside-lane parse faults reported not edited.
+- Count mirror: 10835 (origin 10815 + 20) before any late origin merge.
+- Proof rounds `round-01` to `round-20` each hold `report.md`, `evidence.json` and `checks.log`; 20 `map pass 66` TEST ONLY ledger rows; doc `docs/MAP-AUDIT-PASS66.md`.
+- Real Studio Play proof on TahaLaptop is owed: 0 Studio Play frames in this cloud chat.
