@@ -4,6 +4,18 @@ This is the drop-in rule for the artist. Put every finished picture in this fold
 
 projects/hidden-gems-beta/assets/card-art/
 
+The map project has its own copy because it is a separate project root. The install script places all 43 files in both folders:
+
+projects/hidden-gems-beta/assets/card-art/
+
+projects/hidden-gems/assets/card-art/
+
+Check the drop folder first: `python3 scripts/test/card_art_check.py <folder>`
+
+Dry run the install: `python3 scripts/test/card_art_install.py <folder>`
+
+Install all 43 files: `python3 scripts/test/card_art_install.py <folder> --apply`
+
 The same rule applies to every girl in the table below:
 
 - Format: JPEG only, with a file name that ends in .jpg. Other image formats are not accepted.

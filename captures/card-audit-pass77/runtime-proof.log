@@ -1,0 +1,26 @@
+=== SCRATCH CLONE /tmp/card-art-pass77-clone: install 43 real 132 x 200 JPEGs with card_art_install.py --apply ===
+COPY /tmp/card-art-pass77-clone/projects/hidden-gems-beta/assets/.card-art-install-3aevchb_/sable.jpg -> /tmp/card-art-pass77-clone/projects/hidden-gems-beta/assets/card-art/sable.jpg
+COPY /tmp/card-art-pass77-clone/projects/hidden-gems-beta/assets/.card-art-install-3aevchb_/orla.jpg -> /tmp/card-art-pass77-clone/projects/hidden-gems-beta/assets/card-art/orla.jpg
+COPY /tmp/card-art-pass77-clone/projects/hidden-gems-beta/assets/.card-art-install-3aevchb_/ines.jpg -> /tmp/card-art-pass77-clone/projects/hidden-gems-beta/assets/card-art/ines.jpg
+COPY /tmp/card-art-pass77-clone/projects/hidden-gems-beta/assets/.card-art-install-3aevchb_/brannoc.jpg -> /tmp/card-art-pass77-clone/projects/hidden-gems-beta/assets/card-art/brannoc.jpg
+CARD ART INSTALL: OK - 43/43 files landed in both folders (BETA and map): 86 copied, 0 overwritten, 0 already same; post-check OK
+installed counts: BETA=43 map=43
+mica.jpg before proof: 248 bytes BETA, 248 bytes map
+=== RUNTIME PROOF ===
+RUNTIME PROOF scratch clone: /tmp/card-art-pass77-clone
+INSTALLED projects/hidden-gems-beta/assets/card-art/mica.jpg: 132 x 200, real JPEG, 248 bytes
+INSTALLED projects/hidden-gems/assets/card-art/mica.jpg: 132 x 200, real JPEG, 248 bytes
+AFTER INSTALL projects/hidden-gems-beta: hasPicture=true artMode=picture image=rbxassetid://90345925998487 assetPath=assets/card-art/mica.jpg LoadState=ready Visible=True ImageTransparency=0
+AFTER INSTALL projects/hidden-gems: hasPicture=true artMode=picture image=rbxassetid://90345925998487 assetPath=assets/card-art/mica.jpg LoadState=ready Visible=True ImageTransparency=0
+LUAU ACTUAL BETA CardArt.hasPicture/watchPicture output:
+  [CardArt] 22 of 43 cards have a painted picture
+  AFTER INSTALL hasPicture	true	artMode	picture	image	rbxassetid://90345925998487	assetPath	assets/card-art/mica.jpg
+  AFTER INSTALL WATCH ok	true	LoadState	ready	Visible	true	ImageTransparency	0
+  AFTER REMOVE hasPicture	false	artMode	drawn
+  AFTER REMOVE WATCH ok	false	LoadState	fallback	Visible	false	ImageTransparency	1
+REMOVING mica.jpg from the scratch clone only
+AFTER REMOVE projects/hidden-gems-beta: hasPicture=false artMode=drawn drawnPortrait=shown fullTitle=shown LoadState=fallback Visible=False ImageTransparency=1
+AFTER REMOVE projects/hidden-gems: hasPicture=false artMode=drawn drawnPortrait=shown fullTitle=shown LoadState=fallback Visible=False ImageTransparency=1
+RUNTIME PROOF OK - picture ready with mica.jpg installed; drawn fallback returns after removal
+runtime proof exit=0
+after remove counts: BETA=42 map=42, mica present beta=no map=no

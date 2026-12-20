@@ -1,0 +1,12 @@
+{
+  "round": 10,
+  "title": "Each widget returns to own place on close",
+  "area": "Target 2",
+  "fault": "Talk box needed to return to its base place when DeepWell prompt closed.",
+  "fix": "Model shows talk returns to base when DeepWell prompt closes; hidden prompt returns nil.",
+  "fix_commit": "bc279ee0f",
+  "base_merge": "9632a7172",
+  "merge_commit": "d3eb74236",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,12 @@
+{
+  "round": 19,
+  "title": "Pass 65 restore pins and away clock placement",
+  "area": "Target 4",
+  "fault": "Pass 65 exact restore pins must stay while adding away clock.",
+  "fix": "Flat source pins keep pass 65 exact restore lines while away clock marks outside pcall.",
+  "fix_commit": "bc279ee0f",
+  "base_merge": "9632a7172",
+  "merge_commit": "d3eb74236",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

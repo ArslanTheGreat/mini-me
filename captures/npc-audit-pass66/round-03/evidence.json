@@ -1,0 +1,12 @@
+{
+  "round": 3,
+  "title": "Travel line appears, box moves once",
+  "area": "Target 1",
+  "fault": "TalkBox did not re-place once when the live travel line appeared.",
+  "fix": "Watch blocker key and single placement model; source pins for key change and visible box.",
+  "fix_commit": "bc279ee0f",
+  "base_merge": "9632a7172",
+  "merge_commit": "d3eb74236",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

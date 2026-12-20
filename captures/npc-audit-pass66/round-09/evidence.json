@@ -1,0 +1,12 @@
+{
+  "round": 9,
+  "title": "Fit includes DeepWell hit, bands and clear check",
+  "area": "Target 2",
+  "fault": "TalkBox fit did not treat DeepWell prompt as a blocker.",
+  "fix": "Source pins for wellHit, candidates and clear loop exclusion.",
+  "fix_commit": "bc279ee0f",
+  "base_merge": "9632a7172",
+  "merge_commit": "d3eb74236",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,12 @@
+{
+  "round": 20,
+  "title": "Full pass 66 contract and hash guard",
+  "area": "All",
+  "fault": "Full pass 66 contract needed one combined check.",
+  "fix": "26 hashes match, BETA/map pairs identical, four-widget clear, Target 3 order, away return/expire clean.",
+  "fix_commit": "bc279ee0f",
+  "base_merge": "9632a7172",
+  "merge_commit": "d3eb74236",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

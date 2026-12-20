@@ -1,0 +1,12 @@
+{
+  "round": 14,
+  "title": "Read-only hashes stay and no banner under page",
+  "area": "Target 3",
+  "fault": "Read-only HUD hashes and long page no-banner behavior needed checks.",
+  "fix": "26-hash manifest matches live; GuidanceHud read-only; model shows all three hints in order.",
+  "fix_commit": "bc279ee0f",
+  "base_merge": "9632a7172",
+  "merge_commit": "d3eb74236",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

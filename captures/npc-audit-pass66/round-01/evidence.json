@@ -1,0 +1,12 @@
+{
+  "round": 1,
+  "title": "Travel line helper rejects empty text",
+  "area": "Target 1",
+  "fault": "TalkBox liveTravelLine counted a hidden-empty travel label as visible.",
+  "fix": "Added empty/whitespace guard to liveTravelLine; model checks hidden, empty and whitespace return nil.",
+  "fix_commit": "bc279ee0f",
+  "base_merge": "9632a7172",
+  "merge_commit": "d3eb74236",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

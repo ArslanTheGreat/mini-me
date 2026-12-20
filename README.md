@@ -18,7 +18,8 @@ feed/report, docs and mirrored counts, local link checks and listener health are
 change â€” not a separate chore you have to ask for. The system asks only for an irreversible
 action, a missing credential, or a real ambiguity.
 
-# 11118 tests, stdlib only
+# 11178 tests, stdlib only
+# 11158 tests, stdlib only
 # 10918 tests, stdlib only
 # 10915 tests, stdlib only
 # 10855 tests, stdlib only
