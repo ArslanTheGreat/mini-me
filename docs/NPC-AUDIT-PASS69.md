@@ -1,7 +1,7 @@
 # NPC audit pass 69 - TEST ONLY
 
 Base after fresh origin fetch before start: origin unchanged at `21e398e38`.
-Fresh origin before push: origin unchanged at `21e398e38` (no new card, pickaxe or map commits present); no merge needed.
+Fresh origin before push: `a54cb8bf2` (card audit pass 80, pickaxe feel passes 114 and 115) fetched and merged keeping both sides; final count mirror `11338` (origin 11318 + 20 pass 69 tests).
 Mode: TEST ONLY, 0 Studio Play frames, no Studio writes, no save and no publish.
 No NPC source file changed. Only test mocks and one stale old test assertion changed; `People.luau`, `NpcTalk.luau` and `TalkBox.luau` BETA and map copies stay byte-identical.
 
@@ -111,6 +111,6 @@ Totals: **44 + 6 + 1 = 51** test-side faults; **0** NPC code faults.
 - Read-only HUD guard: `docs/HUD-READONLY-HASHES.json` stays 26 hashes for 13 names and matches live; `GuidanceHud.luau` at `ca1f...`, `HudLayout.luau` at `ffa0...` untouched.
 - BETA/map `People.luau`, `NpcTalk.luau` and `TalkBox.luau` byte-identical.
 - Protected `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau` untouched; no movement or mine work.
-- 20 `npc pass 69` TEST ONLY ledger rows; `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`.
+- 20 `npc pass 69` TEST ONLY ledger rows; `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`; final count mirror `11338` after fresh origin merge.
 - Trusted setup for the team from now on: **real Luau on PATH**. A green run without Luau is weaker because all runtime NPC cases are skipped; use the with-Luau run as the real gate.
 - Owed on TahaLaptop Studio Play: none new for pass 69 (test-only mock fixes); earlier pass Studio Play checklists remain owed.
