@@ -11,3 +11,4 @@ TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Scratch 
 - `status.log`: lane status line `ART FILES 0/43, IDS 22/43`.
 - `focused.log`, `card-suite.log`, `proof-ledger.log`, `queue.log`, `mirror-heading.log`, `merge-heading.log`: close-out checks.
 - Fresh origin `792050200` merged keeping both sides in `9718963c4`; merged count mirror 11178.
+- Second fresh origin `5ce298add` merged keeping both sides in `edeaa8a27`; final count mirror 11198.
