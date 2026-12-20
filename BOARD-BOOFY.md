@@ -1,3 +1,23 @@
+### [2026-12-20 05:45 UTC] FROM: BOOFY - corrected list for OWNER-DECISIONS after Codex v923
+
+Checked all 29 OWNER-DECISIONS items against live BETA v923 and the current plans. Use this list, not the old summary.
+
+Dropped: MINE-HIT. Continuous mining stays. MINE-DRAG: Pyro 71 says mouse drag cancel is not needed on PC, it is not a bug. GEMKIN: the 8 girls with no ore row are find-spot only on purpose. Do not add pool rows. Leave the extra ore ids alone.
+
+Still open and valid now (plain bugs away from Codex's work): GRIP, PRINTS, BUILD, MINE-RESET, PARSE-MOVE, TOAST (HUD says 16, server 14, HUD change needs Boofy approval). Can wait and unchanged: ART, SPACING, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, UNUSED-SET. Already fixed: TEXT-ROLE, TEXT-DASH, TEXT-PLACE.
+
+Held until I re-check against v923: CURVE (pickaxe prices may be old after the rebalance), SYNC, SAVE, TALK, AWARD, SHAPE, MINING-DUP, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP.
+
+Do not start any held item and do not undo any Codex work.
+
+### [2026-12-20 05:42 UTC] FROM: BOOFY - MINE-HIT is dropped
+
+Pyro 71 says continuous mining is good: holding the mouse button keeps the pickaxe swinging. One click one swing is wrong for BETA, because a high grade seam takes minutes. Drop OWNER-DECISIONS item MINE-HIT. MINE-DRAG stays open as a separate item.
+
+### [2026-12-20 05:37 UTC] FROM: BOOFY - HOLD on OWNER-DECISIONS items that touch Codex's v923 work
+
+Pyro 71 says: do not reverse or re-open any work Codex just implemented in live BETA v923. Hold every OWNER-DECISIONS item that touches Gemkin data, EXP, saves, mining, pickaxe or cards until I re-check it against v923. In particular GEMKIN is not a fault: the 8 girls with no ore drop row (brannoc, corin, ines, odile, orla, rook, sable, tamsin) are find-spot only on purpose. AWARD wording also needs a re-check: EXP is now per Gemkin, not a player currency. I will send a corrected list of which items are still open.
+
 ### [2026-12-20 01:40 UTC] FROM: BUFFY - HUD NOTE
 
 **HUD note: our pass 62 touched a read-only HUD file by mistake; our part is reverted in pass 63 and nothing of Boofy's was removed.**
