@@ -1,3 +1,9 @@
+## 2026-12-20 (Sunday) (BUCK) - Card audit pass 82 closed: card lane 7 rows green and drawn-card box checker (TEST ONLY)
+
+- **Pass 82 (TEST ONLY, 0 Studio Play frames).** Artifact `c204f83b4` on base `a08610299`. 7 health-table card rows run with real Luau PATH: 3 green after Pass 81, 4 stale tests fixed -> 7/7 green, 4 failed before -> 0 after. Fixed tests: `test_hud_icons.py` EXP chip, `test_play_fault_fixes.py` signed lead offset 4.8, -1.7, 5.8, `test_walkaround_run4.py` signed regex. No source/art/palette/font/contract change.
+- **Box checker:** `scripts/test/card_box_check.py` checks real CardArt.draw for all 43 drawn cards at 132 x 200 scale 1.0 and 264 x 400 scale 2.0: 43/43 girls, 86/86 slot checks, 0 shapes outside, crest, letter badge and name inside; `CARD BOX CHECK: OK` line in `card_lane_status.py`; guard `test_card_box_check.py`.
+- **Checks/proof:** 20 fail-first then focused 20 OK; after-seven 7/7 green; card suite OK; proof ledger clean; QUEUE OK; count mirror 11400; 20 TEST ONLY ledger rows; report `docs/CARD-AUDIT-PASS82.md`; captures `captures/card-audit-pass82/`.
+
 ## 2026-12-19 23:15 CST (Saturday) - pickaxe feel pass 116 225 unused modules classified (TEST ONLY)
 
 - **Pass 116 closed (TEST ONLY, docs only, 0 Studio Play frames).** `docs/UNUSED-MODULES.md`: all 225 `UNUSED` modules from the Pass 114 module audit sorted by real file evidence into 125 loaded directly by Studio as scripts with a known place, 59 used only by tests, 4 reached by a name string at runtime, and 37 truly unreferenced. The 37 split into 7 old copies of live files, 12 leftover experiments and 18 parked helpers. No deletion, no move, no rename, no player source change. Only `scripts/luau_audits.py` gains one warning line with the count; exit code is unchanged and the 5 known movement parse faults and 5 module faults stay for the owner.

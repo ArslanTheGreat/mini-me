@@ -18,7 +18,7 @@ README = ROOT / "README.md"
 LOG114 = ROOT / "captures/pickaxe-feel-pass114/module-audit.log"
 CAP = ROOT / "captures/pickaxe-feel-pass116"
 
-EXPECTED_TESTS = 11378
+EXPECTED_TESTS = 11400
 COUNTS = {"direct": 125, "tests": 59, "runtime": 4, "unreferenced": 37, "total": 225}
 SAFE_COUNT = 12
 OLD_COPIES = [

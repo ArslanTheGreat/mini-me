@@ -1,0 +1,3 @@
+Pass 82 fresh origin log
+Pre-start origin fetch: FETCH_HEAD a08610299 (Card Audit Pass 81) = base; no origin landing yet at start.
+Pre-push fetch: origin 0e89b4179 (NPC audit pass 70 merge follow-up) with 0cb1491bf merge and 6d1da454b NPC audit pass 70; merging fresh origin keeping both sides now.

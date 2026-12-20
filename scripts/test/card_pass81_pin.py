@@ -367,10 +367,10 @@ def round19(t) -> None:
     t.assertIn("pass 81", first.lower())
     t.assertIn("OWNER-DECISIONS.md", first[:1600])
     readme = read(README)
-    t.assertIn("# 11378 tests, stdlib only", readme)
+    t.assertIn("# 11400 tests, stdlib only", readme)
     prog = json.loads(read(PROGRESS))
     checks = "\n".join(str(x) for x in prog["checks"])
-    t.assertIn("11378 Python tests", checks)
+    t.assertIn("11400 Python tests", checks)
 
 
 def round20(t) -> None:
