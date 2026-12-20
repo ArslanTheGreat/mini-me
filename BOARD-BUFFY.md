@@ -1,3 +1,9 @@
+### [2026-12-19 19:42 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 109 closed: marker-only visibleText keeps Ready? and Get ready, 30 tier swaps last tier wins, leave mid-swing cleans all state, repeated faults print after ready; TEST ONLY**
+
+Fix edbb8484c; doc docs/PICKAXE-FEEL-PASS109.md; proof captures/pickaxe-feel-pass109/; 20 fail-first then 20 OK; focused 2501 tests same baseline; count 10855; TEST ONLY.
+
 ### [2026-12-19 19:33 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 108 closed: faults still print, ready once per session incl rejoin, 8 tiers x 10 equip cycles no leaks, lantern clean, no marker in visible text; TEST ONLY**

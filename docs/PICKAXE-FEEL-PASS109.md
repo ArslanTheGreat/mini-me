@@ -37,6 +37,23 @@ Lane source edits only in local `projects/hidden-gems-beta/src/client/PickaxeCar
 - Protected `MineLifeClient.luau` owner faults stand. Pass 98 Part A parity report stands.
 - Curve option A, B or C is Arslan's; no ladder edit.
 
-## Checks
+## Close-out (2026-12-19 19:42 CST (Saturday))
 
-Pending final runs.
+Fix commit `edbb8484c`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### Checks
+- Fail-first on pre-fix lane source: `Ran 20 tests in 0.062s FAILED (failures=20)`.
+- After fix: `Ran 20 tests in 0.045s OK`.
+- Focused pickaxe: `Ran 2501 tests in 2.939s FAILED (failures=195, errors=56, skipped=227)`; 2481 baseline tests + 20 pass 109 tests, same baseline 251 failures and errors, 0 new failure names.
+- Pass 95/96/97/98 set: `Ran 80 tests in 0.208s FAILED (failures=20)`; all 20 are outside-lane PhysicalMining parity failures.
+- Parser test: `Ran 3 tests in 0.001s OK (skipped=3)` (no Luau parser binary).
+- Full count mirror: `10855` tests (10835 at map audit pass 65 merge + 20 pass 109).
+
+### Proof (`captures/pickaxe-feel-pass109/`)
+20 source SVG mockups with `frame.svg` and `note.md` each under `frames/`, `NOTES.md`, `LOOK-CHECK.md`, `logs/` (fail-first, after-fix, focused pickaxe, pass 95-98, parser), `fix.patch`. Source mockups, not live Studio Play. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### Studio Play check for pass 109 (owed on TahaLaptop and the owner's phone)
+1. Visible text: Ready? and Get ready and Get ready: now show in full; no marker or ready token in HUD, card or prompt.
+2. Thirty swaps: 30 tier swaps in 10 s give no error, no spam, no stacked swing; last tier wins and next click uses its gap.
+3. Leave mid-swing: leave during a swing, rejoin; pickaxe normal, no stuck pose, first click one swing.
+4. Fault output: same fault twice in one second prints both after the ready line. R6 only, C0 only, no Right Shoulder.Transform, no R15.
