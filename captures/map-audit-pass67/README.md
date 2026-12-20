@@ -18,3 +18,5 @@ Checks:
 - Real Studio Play proof on TahaLaptop is owed: 0 Studio Play frames in this cloud chat.
 
 - Final fresh origin merge `ecb67e624` (card 74, card 75 and NPC 64) kept both sides; final count mirror 10978 (origin 10958 + 20); merged checks: pass 67 focused 20 OK; map suite 2081 OK (skipped=825); card 74 20 OK; card 75 20 OK; NPC 64 20 OK; pass 57-66 focused 20 OK each; logs `merged-*.log`.
+
+- Second fresh origin merge `38d015933` (card 76 and pickaxe feel 110) kept both sides in `24711ab72`; final count mirror 11018 (origin 10998 + 20); second merged checks: pass 67 focused 20 OK; map suite 2081 OK (skipped=825); card 76 20 OK; pickaxe 110 20 OK; logs `merged2-*.log`.
