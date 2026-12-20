@@ -1,0 +1,16 @@
+{
+  "round": 6,
+  "test": "test_map_pass65_round06",
+  "area": "No spam on repeat presses during cooldown",
+  "commit": "25ebd93d1",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass65/real-proof.log",
+    "captures/map-audit-pass65/wait-line-proof.log",
+    "captures/map-audit-pass65/arrival-hold-proof.log",
+    "captures/map-audit-pass65/failed-line-proof.log"
+  ]
+}
