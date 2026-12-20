@@ -1,3 +1,9 @@
+## Update 2026-12-19 19:34 CST (Saturday) (BUCK) - NPC audit pass 63 closed (TEST ONLY)
+
+- **Pass 63 closed (TEST ONLY), 0 Studio Play frames.** Fix/tests `0e36bde7e` on fresh origin merge `32311e500` (pickaxe feel pass 107 kept). Removed only our pass 62 `HudLayout.hintBanner` from BETA/map HudLayout, kept Boofy round 14/16 bar work, moved banner rect publication to GuidanceHud attributes read by TalkBox, logged BOARD-BOOFY HUD note, recorded 13 read-only names across 26 BETA/map sha256 hashes; updated pass 62 rounds 06/07/10/20 to the new contract and re-ran pass 62 behaviours.
+- **Checks:** fail-first 20 of 20 failed; focused pass 63 20 OK; updated pass 62 20 OK; all NPC 1272 OK (skipped=172); old pass 5x 220 OK (skipped=17), pass 60/61 40 OK; seven BETA/map pairs byte-identical; 20 TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`; count mirror 10815.
+- **Owed / next:** TahaLaptop Studio Play check of `docs/NPC-AUDIT-PASS63.md` items 1-5 plus earlier pass checklists; `SAVE-LOCK.md`, Boofy's code, protected `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, movement and mine untouched; no Studio writes, no save, no publish.
+
 ## Update 2026-12-19 19:17 CST (Saturday) (BUCK) - pickaxe feel pass 107 closed (TEST ONLY)
 
 - **Pass 107 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS107.md`: fix commit `7c846bbdc`; byte-identical BETA/map `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`; Carry hash `9d44196fea511921`, Juice Client hash `1d6f41401db585de`, Client size 257484. Protected `Pickaxe.luau`, `Tools.luau`, `MineLifeClient.luau`, `Save.luau`, `Config.luau`, `PickaxeLadder`, `PickaxeTiers`, `PickaxeJuice`, `PickaxeHit`, ride, movement, mine, origin files and Boofy HUD untouched. Ladder curve options A/B/C stay on the table for Arslan; no ladder value edit. Pass 98 Part A parity report stands.

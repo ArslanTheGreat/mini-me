@@ -1,0 +1,10 @@
+{
+  "round": 18,
+  "title": "Pass 62 NPC replaced mid talk",
+  "fault": "Re-run pass 62 replacement relink after the revert.",
+  "fix": "Old hold releases and queueRelink starts the new model talkable straight away.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

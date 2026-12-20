@@ -1,0 +1,10 @@
+{
+  "round": 6,
+  "title": "Published banner rect clear on all sizes",
+  "fault": "Published rect and talk fit must stay clear at phone and desktop widths.",
+  "fix": "Model proves centering and no overlap at 240/320/360/390/1280 px.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,10 @@
+{
+  "round": 11,
+  "title": "Read-only hash manifest records 13 files",
+  "fault": "No recorded hash guard existed for Boofy's 13 read-only files.",
+  "fix": "Recorded 26 BETA and map sha256 hashes covering all 13 names in docs/HUD-READONLY-HASHES.json.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

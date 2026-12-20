@@ -1,0 +1,10 @@
+{
+  "round": 15,
+  "title": "Pass 62 banner and talk box clear",
+  "fault": "Re-run pass 62 banner and talk clearance after moving the rect.",
+  "fix": "Published rect model stays clear and fitTalkBox source pins remain.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

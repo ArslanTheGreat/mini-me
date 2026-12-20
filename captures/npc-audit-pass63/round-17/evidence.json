@@ -1,0 +1,10 @@
+{
+  "round": 17,
+  "title": "Pass 62 ride restored after bump",
+  "fault": "Re-run pass 62 ride snapshot restore after the revert.",
+  "fix": "talkRideSnap is kept at open and restores speed and state exact after a bump.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
