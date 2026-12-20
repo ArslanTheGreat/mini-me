@@ -1,0 +1,11 @@
+{
+  "pass": 69,
+  "round": 20,
+  "title": "Twenty round evidence folders and TEST ONLY page",
+  "detail": "captures/map-audit-pass69/round-01..20 each hold report.md, evidence.json and checks.log; page says TEST ONLY.",
+  "result": "PASS",
+  "test": "scripts/test/test_map_pass69_round20.py",
+  "commit": "397829d02",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

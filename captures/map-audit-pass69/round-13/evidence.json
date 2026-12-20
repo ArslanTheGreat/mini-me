@@ -1,0 +1,11 @@
+{
+  "pass": 69,
+  "round": 13,
+  "title": "Checker fails against deliberately broken /tmp copy",
+  "detail": "Replacing cinder wind volumes 0.14/0.11/0.08/0.05 with 0.99/0.11/0.08/0.05 in /tmp makes the checker exit non-zero with WORLD MAP CHECK FAILED.",
+  "result": "PASS",
+  "test": "scripts/test/test_map_pass69_round13.py",
+  "commit": "397829d02",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

@@ -1,0 +1,11 @@
+{
+  "pass": 69,
+  "round": 14,
+  "title": "Checker fails when a row loses its code source",
+  "detail": "Replacing the cinder row citation with older docs makes the checker exit non-zero.",
+  "result": "PASS",
+  "test": "scripts/test/test_map_pass69_round14.py",
+  "commit": "397829d02",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

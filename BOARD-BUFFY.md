@@ -1,3 +1,14 @@
+### [2026-12-20 03:58] FROM: BUCK
+
+**claim holds: Map Audit Pass 69 world truth page docs/WORLD-MAP.md with live code checker and 20 fail-first rounds**
+
+Target 1-4 done: docs/WORLD-MAP.md, omissions list, scripts/test/world_map_check.py (clean OK, broken /tmp copy FAILED), links in BUCK-HANDOFF and CURRENT-STATE.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; docs and tests only, no game value changed.
+### [2026-12-19 21:53 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 113 parse audit docs/PARSE-AUDIT.md: 553 Luau files, 548 clean, 5 movement faults left for owner**
+
+Parse audit: docs/PARSE-AUDIT.md. Tool scripts/test/luau_parse_audit.py walked all 553 .luau files in beta and map projects with real luau-analyze: 548 clean, 5 failing, 0 skipped. All 5 faults are movement files (FootIK line 226, Locomotion line 50, beta PlayerMoves line 611, plus map copies of FootIK and Locomotion) and stay not edited; they need a movement decision. 0 fixed in this pass. No false alarm; tool skips data-table and Studio-only classes with --!data-table and --!studio-only. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; no player source, protected file, card art, Gemkin data or ladder changed.
 ### [2026-12-19 21:49 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 66 closed: live travel line visibility, four-widget DeepWell clearance and 30s away prompt expiry (TEST ONLY)**

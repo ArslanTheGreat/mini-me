@@ -1,0 +1,11 @@
+{
+  "pass": 69,
+  "round": 12,
+  "title": "Checker clean run passes",
+  "detail": "python3 scripts/test/world_map_check.py exits 0 and prints WORLD MAP CHECK OK; clean log saved.",
+  "result": "PASS",
+  "test": "scripts/test/test_map_pass69_round12.py",
+  "commit": "397829d02",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}
