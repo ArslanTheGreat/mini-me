@@ -1,3 +1,7 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 72 third fresh origin merge `418239bff` in `9316cbaa3` keeping both sides (TEST ONLY)
+
+- NPC audit pass 61 kept alongside pass 72 and map 63; conflicts resolved keeping both sides; merged test count mirror 10695 (10675 origin base + 20 pass 72); BETA/map `GirlCompanions.luau` byte-identical; card suite 1584 OK (skipped=34); 20 pass 72 TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`; 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 72 second fresh origin merge `1d6ef91de` in `cf42522b0` keeping both sides (TEST ONLY)
 
 - Map audit pass 63 kept alongside pass 72; conflicts resolved keeping both sides; merged test count mirror 10675 (10655 origin base + 20 pass 72); BETA/map `GirlCompanions.luau` byte-identical; card suite 1584 OK (skipped=34); 20 pass 72 TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`; 0 Studio Play frames, no Studio writes, no save, no publish.

@@ -1,3 +1,7 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 72 third fresh origin merge `418239bff` in `9316cbaa3` keeping both sides
+
+- NPC audit pass 61 kept with Card Audit Pass 72 and map 63; merged count mirror 10695 (10675 origin base + 20 pass 72); card suite 1584 OK (skipped=34); proof ledger clean; QUEUE OK; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 72 second fresh origin merge `1d6ef91de` in `cf42522b0` keeping both sides
 
 - Map audit pass 63 kept with Card Audit Pass 72; merged count mirror 10675 (10655 origin base + 20 pass 72); card suite 1584 OK (skipped=34); proof ledger clean; QUEUE OK; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
