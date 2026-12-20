@@ -1,4 +1,4 @@
-"""Pickaxe feel pass 112 round 03: every step has a device tag and one expected result; 16 phone and 44 laptop or both (TEST ONLY)."""
+"""Pickaxe feel pass 112 round 03: each step has one action and one expected result line (TEST ONLY)."""
 from __future__ import annotations
 import hashlib, re, unittest
 from pathlib import Path
@@ -23,11 +23,10 @@ def txt(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 def parts():
     d = txt(DOC)
-    walk = d.split("## Phone-only sitting")[0]
-    phone = d.split("## Phone-only sitting")[1].split("## Where these steps come from")[0]
-    steps = re.findall(r"^- \[ \] \*\*Step (\d+) \[(Laptop|Phone|Both)\]\*\* (.+?) \*\*Expected:\*\* (.+)$", walk, re.M)
-    psteps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", phone, re.M)
-    return d, walk, phone, steps, psteps
+    steps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", d, re.M)
+    return d, steps
+def section(d, start, end):
+    return d[d.index(start):d.index(end)]
 def linked(t):
     t.assertTrue(DOC.exists(), "Studio Play pack missing")
     for path, name in ((OWNER, "OWNER-DECISIONS"), (BUCK, "BUCK-HANDOFF"), (CURRENT, "CURRENT-STATE")):
@@ -36,14 +35,16 @@ def linked(t):
     first = top[top.index("### ["):]
     block = first.split("\n\n")[1]
     t.assertIn("STUDIO-PLAY-PACK.md", block, "board heading does not point at pack")
+    t.assertIn("FROM: BUCK", first.splitlines()[0])
+    t.assertIn("CST", first.splitlines()[0])
 class PickaxeFeelPass112Round03Test(unittest.TestCase):
-    def test_round_03_tags_expected(self):
+    def test_round_03_expected(self):
         linked(self)
-        d, walk, phone, steps, psteps = parts()
-        tags = [s[1] for s in steps]
-        self.assertEqual(tags.count("Phone"), 16)
-        self.assertEqual(tags.count("Laptop") + tags.count("Both"), 44)
-        self.assertTrue(all(s[3].strip() for s in steps))
-        self.assertIn("Tags: **[Laptop]** = laptop only, **[Phone]** = phone only, **[Both]** = either device", d)
+        d, steps = parts()
+        for num, action, expected in steps:
+            self.assertTrue(action.strip(), num)
+            self.assertTrue(expected.strip(), num)
+            self.assertNotIn("\n", expected)
+            self.assertIn("**Expected:**", d.split(f"**Step {num}**")[1].splitlines()[0])
 if __name__ == "__main__":
     unittest.main()

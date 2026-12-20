@@ -1,4 +1,4 @@
-"""Pickaxe feel pass 112 round 17: pack is linked from OWNER-DECISIONS, BUCK-HANDOFF and CURRENT-STATE and one Central-time BUCK heading points at it (TEST ONLY)."""
+"""Pickaxe feel pass 112 round 17: pack sources cover pickaxe, card, NPC and map lanes (TEST ONLY)."""
 from __future__ import annotations
 import hashlib, re, unittest
 from pathlib import Path
@@ -23,11 +23,10 @@ def txt(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 def parts():
     d = txt(DOC)
-    walk = d.split("## Phone-only sitting")[0]
-    phone = d.split("## Phone-only sitting")[1].split("## Where these steps come from")[0]
-    steps = re.findall(r"^- \[ \] \*\*Step (\d+) \[(Laptop|Phone|Both)\]\*\* (.+?) \*\*Expected:\*\* (.+)$", walk, re.M)
-    psteps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", phone, re.M)
-    return d, walk, phone, steps, psteps
+    steps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", d, re.M)
+    return d, steps
+def section(d, start, end):
+    return d[d.index(start):d.index(end)]
 def linked(t):
     t.assertTrue(DOC.exists(), "Studio Play pack missing")
     for path, name in ((OWNER, "OWNER-DECISIONS"), (BUCK, "BUCK-HANDOFF"), (CURRENT, "CURRENT-STATE")):
@@ -36,18 +35,14 @@ def linked(t):
     first = top[top.index("### ["):]
     block = first.split("\n\n")[1]
     t.assertIn("STUDIO-PLAY-PACK.md", block, "board heading does not point at pack")
+    t.assertIn("FROM: BUCK", first.splitlines()[0])
+    t.assertIn("CST", first.splitlines()[0])
 class PickaxeFeelPass112Round17Test(unittest.TestCase):
-    def test_round_17_links(self):
+    def test_round_17_sources(self):
         linked(self)
-        d, walk, phone, steps, psteps = parts()
-        for path, name in ((OWNER, "OWNER-DECISIONS.md"), (BUCK, "BUCK-HANDOFF.md"), (CURRENT, "CURRENT-STATE.md")):
-            self.assertIn("STUDIO-PLAY-PACK.md", txt(path), name)
-        top = txt(BOARD)
-        first = top[top.index("### ["):]
-        heading = first.splitlines()[0]
-        block = first.split("\n\n")[1]
-        self.assertIn("FROM: BUCK", heading)
-        self.assertIn("CST", heading)
-        self.assertIn("STUDIO-PLAY-PACK.md", block)
+        d, steps = parts()
+        tail = d[d.index("## Where these steps come from"):]
+        for needle in ("Pickaxe lane", "Card lane", "NPC lane", "Map lane", "PICKAXE-FEEL-PASS104.md", "PICKAXE-FEEL-PASS110.md", "CARD-AUDIT-PASS73.md", "NPC-AUDIT-PASS64.md", "MAP-AUDIT-PASS67.md"):
+            self.assertIn(needle, tail)
 if __name__ == "__main__":
     unittest.main()

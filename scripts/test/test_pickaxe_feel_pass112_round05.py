@@ -1,4 +1,4 @@
-"""Pickaxe feel pass 112 round 05: groups follow world order: spawn, plaza, bench, travel door, Great Tree, cave, deep, death, card, pickaxe (TEST ONLY)."""
+"""Pickaxe feel pass 112 round 05: sitting 1 follows world order from spawn and street to the pickaxe check (TEST ONLY)."""
 from __future__ import annotations
 import hashlib, re, unittest
 from pathlib import Path
@@ -23,11 +23,10 @@ def txt(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 def parts():
     d = txt(DOC)
-    walk = d.split("## Phone-only sitting")[0]
-    phone = d.split("## Phone-only sitting")[1].split("## Where these steps come from")[0]
-    steps = re.findall(r"^- \[ \] \*\*Step (\d+) \[(Laptop|Phone|Both)\]\*\* (.+?) \*\*Expected:\*\* (.+)$", walk, re.M)
-    psteps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", phone, re.M)
-    return d, walk, phone, steps, psteps
+    steps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", d, re.M)
+    return d, steps
+def section(d, start, end):
+    return d[d.index(start):d.index(end)]
 def linked(t):
     t.assertTrue(DOC.exists(), "Studio Play pack missing")
     for path, name in ((OWNER, "OWNER-DECISIONS"), (BUCK, "BUCK-HANDOFF"), (CURRENT, "CURRENT-STATE")):
@@ -36,16 +35,17 @@ def linked(t):
     first = top[top.index("### ["):]
     block = first.split("\n\n")[1]
     t.assertIn("STUDIO-PLAY-PACK.md", block, "board heading does not point at pack")
+    t.assertIn("FROM: BUCK", first.splitlines()[0])
+    t.assertIn("CST", first.splitlines()[0])
 class PickaxeFeelPass112Round05Test(unittest.TestCase):
     def test_round_05_world_order(self):
         linked(self)
-        d, walk, phone, steps, psteps = parts()
-        headers = ["## 1. Spawn and street", "## 2. Plaza", "## 3. Cutting House bench", "## 4. Travel door both ways", "## 5. Great Tree route with a full party", "## 6. Cave", "## 7. Deep zone", "## 8. Death and respawn", "## 9. Card page and a find", "## 10. Pickaxe basics"]
+        d, steps = parts()
+        headers = ["### Spawn and street sound (steps 1-3)", "### Plaza (steps 4-6)", "### Cutting House bench and indoor bed (steps 7-8)", "### One travel door out and back (steps 9-10)", "### Great Tree route with a full party (steps 11-12)", "### Cave and deep zone (steps 13-14)", "### One death and respawn (step 15)", "### Pickaxe check (steps 16-18)"]
         pos = [d.index(h) for h in headers]
         self.assertEqual(pos, sorted(pos))
-        for lo, hi, label in ((1, 8, "1. Spawn"), (9, 16, "2. Plaza"), (17, 20, "3. Bench"), (21, 28, "4. Door"), (29, 32, "5. Tree"), (33, 35, "6. Cave"), (36, 38, "7. Deep"), (39, 41, "8. Death"), (42, 46, "9. Card"), (47, 60, "10. Pickaxe")):
-            nums = [int(s[0]) for s in steps if lo <= int(s[0]) <= hi]
-            self.assertEqual(nums, list(range(lo, hi + 1)), label)
-            self.assertIn(f"steps {lo}-{hi}", d)
+        laptop = d[d.index("## Sitting 1"):d.index("## Sitting 2")]
+        self.assertEqual([int(s[0]) for s in steps if 1 <= int(s[0]) <= 18], list(range(1, 19)))
+        self.assertEqual(laptop.count("- [ ] **Step "), 18)
 if __name__ == "__main__":
     unittest.main()

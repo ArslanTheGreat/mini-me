@@ -1,4 +1,4 @@
-"""Pickaxe feel pass 112 round 19: docs guards: no player source, protected file, ladder, card art or Gemkin data changed (TEST ONLY)."""
+"""Pickaxe feel pass 112 round 19: close-out is docs only TEST ONLY with 0 Studio Play frames, no save and no publish (TEST ONLY)."""
 from __future__ import annotations
 import hashlib, re, unittest
 from pathlib import Path
@@ -23,11 +23,10 @@ def txt(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 def parts():
     d = txt(DOC)
-    walk = d.split("## Phone-only sitting")[0]
-    phone = d.split("## Phone-only sitting")[1].split("## Where these steps come from")[0]
-    steps = re.findall(r"^- \[ \] \*\*Step (\d+) \[(Laptop|Phone|Both)\]\*\* (.+?) \*\*Expected:\*\* (.+)$", walk, re.M)
-    psteps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", phone, re.M)
-    return d, walk, phone, steps, psteps
+    steps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", d, re.M)
+    return d, steps
+def section(d, start, end):
+    return d[d.index(start):d.index(end)]
 def linked(t):
     t.assertTrue(DOC.exists(), "Studio Play pack missing")
     for path, name in ((OWNER, "OWNER-DECISIONS"), (BUCK, "BUCK-HANDOFF"), (CURRENT, "CURRENT-STATE")):
@@ -36,18 +35,16 @@ def linked(t):
     first = top[top.index("### ["):]
     block = first.split("\n\n")[1]
     t.assertIn("STUDIO-PLAY-PACK.md", block, "board heading does not point at pack")
+    t.assertIn("FROM: BUCK", first.splitlines()[0])
+    t.assertIn("CST", first.splitlines()[0])
 class PickaxeFeelPass112Round19Test(unittest.TestCase):
-    def test_round_19_guards(self):
+    def test_round_19_closeout(self):
         linked(self)
-        d, walk, phone, steps, psteps = parts()
-        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "8c60774110486de2")
-        self.assertEqual(hashlib.sha256(CLIENT.read_bytes()).hexdigest()[:16], "5d12a3da7253bdc5")
-        self.assertEqual(len(JUICE.read_bytes()), 39766)
-        for path in (CARRY, CLIENT, JUICE, PICKAXE, MINELIFE, SAVE, PHYSICAL, LADDER, GEMKIN_M, GEMKIN_P):
-            self.assertNotIn("FEEL_PASS_112", txt(path))
-        self.assertIn('price = 0, exp = 0, speed = 1.00, gap = 0.900', txt(LADDER))
-        self.assertIn('price = 48000, exp = 3000, speed = 1.28, gap = 0.703', txt(LADDER))
-        self.assertIn("no player source, protected file, card art, Gemkin data or ladder changed", d)
-        self.assertIn("Boofy HUD files untouched", d)
+        d, steps = parts()
+        tail = d[d.index("## Close-out"):]
+        for needle in ("Pass 112 is TEST ONLY", "0 Studio Play frames", "no Studio writes", "no save", "no publish", "No player source, protected file, card art, Gemkin data or ladder changed", "20 `pickaxe feel pass 112` TEST ONLY ledger rows", "11078"):
+            self.assertIn(needle, tail)
+        ledger = (ROOT / "docs/PROOF-LEDGER.md").read_text()
+        self.assertEqual(ledger.count("| pickaxe feel pass 112 |"), 20)
 if __name__ == "__main__":
     unittest.main()

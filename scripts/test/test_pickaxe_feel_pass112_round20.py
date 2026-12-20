@@ -1,4 +1,4 @@
-"""Pickaxe feel pass 112 round 20: close-out names docs only, 0 Studio Play frames, no Studio writes, no save, no publish (TEST ONLY)."""
+"""Pickaxe feel pass 112 round 20: pack says only a real Studio Play run can close the items and keeps the guard lines (TEST ONLY)."""
 from __future__ import annotations
 import hashlib, re, unittest
 from pathlib import Path
@@ -23,11 +23,10 @@ def txt(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 def parts():
     d = txt(DOC)
-    walk = d.split("## Phone-only sitting")[0]
-    phone = d.split("## Phone-only sitting")[1].split("## Where these steps come from")[0]
-    steps = re.findall(r"^- \[ \] \*\*Step (\d+) \[(Laptop|Phone|Both)\]\*\* (.+?) \*\*Expected:\*\* (.+)$", walk, re.M)
-    psteps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", phone, re.M)
-    return d, walk, phone, steps, psteps
+    steps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", d, re.M)
+    return d, steps
+def section(d, start, end):
+    return d[d.index(start):d.index(end)]
 def linked(t):
     t.assertTrue(DOC.exists(), "Studio Play pack missing")
     for path, name in ((OWNER, "OWNER-DECISIONS"), (BUCK, "BUCK-HANDOFF"), (CURRENT, "CURRENT-STATE")):
@@ -36,14 +35,16 @@ def linked(t):
     first = top[top.index("### ["):]
     block = first.split("\n\n")[1]
     t.assertIn("STUDIO-PLAY-PACK.md", block, "board heading does not point at pack")
+    t.assertIn("FROM: BUCK", first.splitlines()[0])
+    t.assertIn("CST", first.splitlines()[0])
 class PickaxeFeelPass112Round20Test(unittest.TestCase):
-    def test_round_20_closeout(self):
+    def test_round_20_closure(self):
         linked(self)
-        d, walk, phone, steps, psteps = parts()
-        tail = d[d.index("## Close-out"):]
-        self.assertIn("Pass 112 is TEST ONLY: docs, tests and close-out only", tail)
-        self.assertIn("No player source, protected file, card art, Gemkin data or ladder changed", tail)
-        self.assertIn("0 Studio Play frames, no Studio writes, no save, no publish", tail)
-        self.assertIn("Boofy HUD files untouched", tail)
+        d, steps = parts()
+        self.assertIn("Only a real Studio Play run can close these owed items", d)
+        self.assertIn("Boofy HUD files untouched", d)
+        self.assertIn("no player source, protected file, card art, Gemkin data or ladder changed", d)
+        doc_sources = [p for p in (ROOT / "projects/hidden-gems-beta/src").rglob("*.luau") if "FEEL_PASS_112" in txt(p)]
+        self.assertEqual(doc_sources, [])
 if __name__ == "__main__":
     unittest.main()

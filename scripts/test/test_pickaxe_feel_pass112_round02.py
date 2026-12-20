@@ -1,4 +1,4 @@
-"""Pickaxe feel pass 112 round 02: walk has 60 numbered steps in order, each with a tick box (TEST ONLY)."""
+"""Pickaxe feel pass 112 round 02: steps are numbered 1 to 25 in order and each has a tick box (TEST ONLY)."""
 from __future__ import annotations
 import hashlib, re, unittest
 from pathlib import Path
@@ -23,11 +23,10 @@ def txt(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 def parts():
     d = txt(DOC)
-    walk = d.split("## Phone-only sitting")[0]
-    phone = d.split("## Phone-only sitting")[1].split("## Where these steps come from")[0]
-    steps = re.findall(r"^- \[ \] \*\*Step (\d+) \[(Laptop|Phone|Both)\]\*\* (.+?) \*\*Expected:\*\* (.+)$", walk, re.M)
-    psteps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", phone, re.M)
-    return d, walk, phone, steps, psteps
+    steps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", d, re.M)
+    return d, steps
+def section(d, start, end):
+    return d[d.index(start):d.index(end)]
 def linked(t):
     t.assertTrue(DOC.exists(), "Studio Play pack missing")
     for path, name in ((OWNER, "OWNER-DECISIONS"), (BUCK, "BUCK-HANDOFF"), (CURRENT, "CURRENT-STATE")):
@@ -36,15 +35,15 @@ def linked(t):
     first = top[top.index("### ["):]
     block = first.split("\n\n")[1]
     t.assertIn("STUDIO-PLAY-PACK.md", block, "board heading does not point at pack")
+    t.assertIn("FROM: BUCK", first.splitlines()[0])
+    t.assertIn("CST", first.splitlines()[0])
 class PickaxeFeelPass112Round02Test(unittest.TestCase):
     def test_round_02_numbering(self):
         linked(self)
-        d, walk, phone, steps, psteps = parts()
-        self.assertEqual(len(steps), 60)
-        self.assertEqual([int(s[0]) for s in steps], list(range(1, 61)))
-        for num, dev, action, expected in steps:
-            self.assertTrue(action.strip(), num)
-            self.assertTrue(expected.strip(), num)
-        self.assertEqual(d.count("- [ ] **Step "), 60 + 16)
+        d, steps = parts()
+        self.assertEqual([int(s[0]) for s in steps], list(range(1, 26)))
+        self.assertEqual(d.count("- [ ] **Step "), 25)
+        self.assertIn("## Sitting 1 - Laptop, world order (steps 1-18)", d)
+        self.assertIn("## Sitting 2 - Phone (steps 19-25)", d)
 if __name__ == "__main__":
     unittest.main()

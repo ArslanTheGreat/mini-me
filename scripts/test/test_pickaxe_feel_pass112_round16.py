@@ -1,4 +1,4 @@
-"""Pickaxe feel pass 112 round 16: phone-only steps are one contiguous block that comes after the main walk (TEST ONLY)."""
+"""Pickaxe feel pass 112 round 16: pack is linked from OWNER-DECISIONS, BUCK-HANDOFF and CURRENT-STATE and board points at it (TEST ONLY)."""
 from __future__ import annotations
 import hashlib, re, unittest
 from pathlib import Path
@@ -23,11 +23,10 @@ def txt(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 def parts():
     d = txt(DOC)
-    walk = d.split("## Phone-only sitting")[0]
-    phone = d.split("## Phone-only sitting")[1].split("## Where these steps come from")[0]
-    steps = re.findall(r"^- \[ \] \*\*Step (\d+) \[(Laptop|Phone|Both)\]\*\* (.+?) \*\*Expected:\*\* (.+)$", walk, re.M)
-    psteps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", phone, re.M)
-    return d, walk, phone, steps, psteps
+    steps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", d, re.M)
+    return d, steps
+def section(d, start, end):
+    return d[d.index(start):d.index(end)]
 def linked(t):
     t.assertTrue(DOC.exists(), "Studio Play pack missing")
     for path, name in ((OWNER, "OWNER-DECISIONS"), (BUCK, "BUCK-HANDOFF"), (CURRENT, "CURRENT-STATE")):
@@ -36,15 +35,18 @@ def linked(t):
     first = top[top.index("### ["):]
     block = first.split("\n\n")[1]
     t.assertIn("STUDIO-PLAY-PACK.md", block, "board heading does not point at pack")
+    t.assertIn("FROM: BUCK", first.splitlines()[0])
+    t.assertIn("CST", first.splitlines()[0])
 class PickaxeFeelPass112Round16Test(unittest.TestCase):
-    def test_round_16_phone_order(self):
+    def test_round_16_links(self):
         linked(self)
-        d, walk, phone, steps, psteps = parts()
-        self.assertLess(d.index("## 10. Pickaxe basics"), d.index("## Phone-only sitting"))
-        phone_block = d[d.index("## Phone-only sitting"):d.index("## Where these steps come from")]
-        self.assertEqual(phone_block.count("- [ ] **Step "), 16)
-        self.assertNotIn("[Laptop]", phone_block)
-        self.assertNotIn("[Both]", phone_block)
-        self.assertIn("same numbers as above", phone_block)
+        d, steps = parts()
+        for path, name in ((OWNER, "OWNER-DECISIONS.md"), (BUCK, "BUCK-HANDOFF.md"), (CURRENT, "CURRENT-STATE.md")):
+            self.assertIn("STUDIO-PLAY-PACK.md", txt(path), name)
+        top = txt(BOARD)
+        first = top[top.index("### ["):]
+        self.assertIn("FROM: BUCK", first.splitlines()[0])
+        self.assertIn("CST", first.splitlines()[0])
+        self.assertIn("STUDIO-PLAY-PACK.md", first.split("\n\n")[1])
 if __name__ == "__main__":
     unittest.main()

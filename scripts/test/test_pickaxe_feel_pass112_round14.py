@@ -1,4 +1,4 @@
-"""Pickaxe feel pass 112 round 14: pickaxe basics steps cover carry, three-swing pattern, hold check, gaps, pitch, reach, grip, fallback, swaps, lantern, rejoin, output and seam (TEST ONLY)."""
+"""Pickaxe feel pass 112 round 14: phone sitting covers card page filters, one tap, drag no tap, find, riding talk, wait fit and B (TEST ONLY)."""
 from __future__ import annotations
 import hashlib, re, unittest
 from pathlib import Path
@@ -23,11 +23,10 @@ def txt(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 def parts():
     d = txt(DOC)
-    walk = d.split("## Phone-only sitting")[0]
-    phone = d.split("## Phone-only sitting")[1].split("## Where these steps come from")[0]
-    steps = re.findall(r"^- \[ \] \*\*Step (\d+) \[(Laptop|Phone|Both)\]\*\* (.+?) \*\*Expected:\*\* (.+)$", walk, re.M)
-    psteps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", phone, re.M)
-    return d, walk, phone, steps, psteps
+    steps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", d, re.M)
+    return d, steps
+def section(d, start, end):
+    return d[d.index(start):d.index(end)]
 def linked(t):
     t.assertTrue(DOC.exists(), "Studio Play pack missing")
     for path, name in ((OWNER, "OWNER-DECISIONS"), (BUCK, "BUCK-HANDOFF"), (CURRENT, "CURRENT-STATE")):
@@ -36,12 +35,15 @@ def linked(t):
     first = top[top.index("### ["):]
     block = first.split("\n\n")[1]
     t.assertIn("STUDIO-PLAY-PACK.md", block, "board heading does not point at pack")
+    t.assertIn("FROM: BUCK", first.splitlines()[0])
+    t.assertIn("CST", first.splitlines()[0])
 class PickaxeFeelPass112Round14Test(unittest.TestCase):
-    def test_round_14_pickaxe_basics(self):
+    def test_round_14_phone(self):
         linked(self)
-        d, walk, phone, steps, psteps = parts()
-        chunk = "\n".join(" ".join(s) for s in steps if 47 <= int(s[0]) <= 60)
-        for needle in ("wood pickaxe", "rests on the shoulder", "straight down, left diagonal, right diagonal", "one click makes one arc and one hit", "Hold the mouse button", "MINE-HIT", "0.703 s uranium", "no beat is skipped", "higher pitch and smaller arc", "every neighbour pair differs", "13.0 hits and 13.2 never hits", "20% bigger", "eight tiers in hand", "GRIP", "missing MeshPart", "visible part fallback", "30 times in 10 seconds", "lantern, then bare hand", "leave the game at once", "ready lines once per session", "tagged fault twice in one second", "PRINTS", "no marker, feel pass tag or ready token", "carry and swing all eight tiers"):
-            self.assertIn(needle, chunk)
+        d, steps = parts()
+        phone = d[d.index("## Sitting 2"):d.index("## Where these steps come from")]
+        for needle in ("card page", "family and rank filters", "counts sum to 43", "exactly one card opens on one tap", "Drag a finger across a card", "no card opens", "Take a find on the phone", "While riding, trigger a talk prompt", "Use a travel door wait line", "fits from `Wait 8` to `Wait 1`", "no wrap or clip", "first B hides the world cards", "second B shows them again"):
+            self.assertIn(needle, phone)
+        self.assertEqual([int(s[0]) for s in steps if 19 <= int(s[0]) <= 25], list(range(19, 26)))
 if __name__ == "__main__":
     unittest.main()

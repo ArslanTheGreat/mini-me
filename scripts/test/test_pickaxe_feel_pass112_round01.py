@@ -1,4 +1,4 @@
-"""Pickaxe feel pass 112 round 01: pack says a Play run is the only way to close items and states TEST ONLY no source change (TEST ONLY)."""
+"""Pickaxe feel pass 112 round 01: short pack: 25 steps at most, two sittings and a Play run is the only close (TEST ONLY)."""
 from __future__ import annotations
 import hashlib, re, unittest
 from pathlib import Path
@@ -23,11 +23,10 @@ def txt(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 def parts():
     d = txt(DOC)
-    walk = d.split("## Phone-only sitting")[0]
-    phone = d.split("## Phone-only sitting")[1].split("## Where these steps come from")[0]
-    steps = re.findall(r"^- \[ \] \*\*Step (\d+) \[(Laptop|Phone|Both)\]\*\* (.+?) \*\*Expected:\*\* (.+)$", walk, re.M)
-    psteps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", phone, re.M)
-    return d, walk, phone, steps, psteps
+    steps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", d, re.M)
+    return d, steps
+def section(d, start, end):
+    return d[d.index(start):d.index(end)]
 def linked(t):
     t.assertTrue(DOC.exists(), "Studio Play pack missing")
     for path, name in ((OWNER, "OWNER-DECISIONS"), (BUCK, "BUCK-HANDOFF"), (CURRENT, "CURRENT-STATE")):
@@ -36,16 +35,17 @@ def linked(t):
     first = top[top.index("### ["):]
     block = first.split("\n\n")[1]
     t.assertIn("STUDIO-PLAY-PACK.md", block, "board heading does not point at pack")
+    t.assertIn("FROM: BUCK", first.splitlines()[0])
+    t.assertIn("CST", first.splitlines()[0])
 class PickaxeFeelPass112Round01Test(unittest.TestCase):
     def test_round_01_scope(self):
         linked(self)
-        d, walk, phone, steps, psteps = parts()
-        self.assertIn("A Studio Play run is the only thing that can close these items", d)
+        d, steps = parts()
+        self.assertIn("Two short Studio Play sittings, 25 steps in all", d)
+        self.assertIn("Sitting 1 is on the laptop", d)
+        self.assertIn("Sitting 2 is on the phone", d)
+        self.assertEqual(len(steps), 25)
+        self.assertIn("A Studio Play run is the only thing that can close these owed items", d)
         self.assertIn("TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish", d)
-        self.assertIn("R6 only, C0 only, no Right Shoulder.Transform, no R15", d)
-        self.assertIn("no player source, protected file, card art, Gemkin data or ladder changed", d)
-        self.assertIn("Boofy HUD files untouched", d)
-        self.assertIn("60 steps", d)
-        self.assertIn("44 on laptop or either device, 16 phone only", d)
 if __name__ == "__main__":
     unittest.main()

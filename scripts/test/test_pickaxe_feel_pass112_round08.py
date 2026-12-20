@@ -1,4 +1,4 @@
-"""Pickaxe feel pass 112 round 08: Cutting House bench steps cover solid bench, cut core, card wall and locked hint (TEST ONLY)."""
+"""Pickaxe feel pass 112 round 08: Cutting House bench steps cover solid bench, indoor bed fades in and out, Bram and cut (TEST ONLY)."""
 from __future__ import annotations
 import hashlib, re, unittest
 from pathlib import Path
@@ -23,11 +23,10 @@ def txt(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 def parts():
     d = txt(DOC)
-    walk = d.split("## Phone-only sitting")[0]
-    phone = d.split("## Phone-only sitting")[1].split("## Where these steps come from")[0]
-    steps = re.findall(r"^- \[ \] \*\*Step (\d+) \[(Laptop|Phone|Both)\]\*\* (.+?) \*\*Expected:\*\* (.+)$", walk, re.M)
-    psteps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", phone, re.M)
-    return d, walk, phone, steps, psteps
+    steps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", d, re.M)
+    return d, steps
+def section(d, start, end):
+    return d[d.index(start):d.index(end)]
 def linked(t):
     t.assertTrue(DOC.exists(), "Studio Play pack missing")
     for path, name in ((OWNER, "OWNER-DECISIONS"), (BUCK, "BUCK-HANDOFF"), (CURRENT, "CURRENT-STATE")):
@@ -36,12 +35,14 @@ def linked(t):
     first = top[top.index("### ["):]
     block = first.split("\n\n")[1]
     t.assertIn("STUDIO-PLAY-PACK.md", block, "board heading does not point at pack")
+    t.assertIn("FROM: BUCK", first.splitlines()[0])
+    t.assertIn("CST", first.splitlines()[0])
 class PickaxeFeelPass112Round08Test(unittest.TestCase):
     def test_round_08_bench(self):
         linked(self)
-        d, walk, phone, steps, psteps = parts()
-        chunk = "\n".join(" ".join(s) for s in steps if 17 <= int(s[0]) <= 20)
-        for needle in ("Cutting House bench", "sits on solid ground", "Talk to Bram", "cut a core", "beside the Cutting House wall", "does not clip", "bottom of the mine", "320 px"):
+        d, steps = parts()
+        chunk = "\n".join(" ".join(s) for s in steps if 7 <= int(s[0]) <= 8)
+        for needle in ("Cutting House bench", "solid ground", "indoor sound bed fades in", "Talk to Bram", "cut a core", "indoor sound bed fades out"):
             self.assertIn(needle, chunk)
 if __name__ == "__main__":
     unittest.main()

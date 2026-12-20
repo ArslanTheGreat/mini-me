@@ -1,4 +1,4 @@
-"""Pickaxe feel pass 112 round 10: Great Tree route steps cover full party, door arrival, settle and stair clamp and card page (TEST ONLY)."""
+"""Pickaxe feel pass 112 round 10: Great Tree route steps cover full party, no fall off and settle on stairs and deck (TEST ONLY)."""
 from __future__ import annotations
 import hashlib, re, unittest
 from pathlib import Path
@@ -23,11 +23,10 @@ def txt(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 def parts():
     d = txt(DOC)
-    walk = d.split("## Phone-only sitting")[0]
-    phone = d.split("## Phone-only sitting")[1].split("## Where these steps come from")[0]
-    steps = re.findall(r"^- \[ \] \*\*Step (\d+) \[(Laptop|Phone|Both)\]\*\* (.+?) \*\*Expected:\*\* (.+)$", walk, re.M)
-    psteps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", phone, re.M)
-    return d, walk, phone, steps, psteps
+    steps = re.findall(r"^- \[ \] \*\*Step (\d+)\*\* (.+?) \*\*Expected:\*\* (.+)$", d, re.M)
+    return d, steps
+def section(d, start, end):
+    return d[d.index(start):d.index(end)]
 def linked(t):
     t.assertTrue(DOC.exists(), "Studio Play pack missing")
     for path, name in ((OWNER, "OWNER-DECISIONS"), (BUCK, "BUCK-HANDOFF"), (CURRENT, "CURRENT-STATE")):
@@ -36,12 +35,14 @@ def linked(t):
     first = top[top.index("### ["):]
     block = first.split("\n\n")[1]
     t.assertIn("STUDIO-PLAY-PACK.md", block, "board heading does not point at pack")
+    t.assertIn("FROM: BUCK", first.splitlines()[0])
+    t.assertIn("CST", first.splitlines()[0])
 class PickaxeFeelPass112Round10Test(unittest.TestCase):
-    def test_round_10_great_tree(self):
+    def test_round_10_tree(self):
         linked(self)
-        d, walk, phone, steps, psteps = parts()
-        chunk = "\n".join(" ".join(s) for s in steps if 29 <= int(s[0]) <= 32)
-        for needle in ("full party of three", "Great Tree route", "stairs and deck", "travel door to another zone", "same slots", "stand still for 1.2 s", "settle without jitter", "stair clamp", "Open the card page with the full party"):
+        d, steps = parts()
+        chunk = "\n".join(" ".join(s) for s in steps if 11 <= int(s[0]) <= 12)
+        for needle in ("full party of three", "Great Tree route", "no companion falls off", "Great Tree stairs and deck", "1.2 s", "settles without jitter"):
             self.assertIn(needle, chunk)
 if __name__ == "__main__":
     unittest.main()

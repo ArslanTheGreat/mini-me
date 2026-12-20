@@ -1,8 +1,8 @@
 ### [2026-12-19 20:15 CST] FROM: BUCK
 
-**claim holds; pickaxe feel pass 112: one Studio Play walk docs/STUDIO-PLAY-PACK.md replaces twenty checklists**
+**claim holds; pickaxe feel pass 112: short two-sitting Studio Play walk docs/STUDIO-PLAY-PACK.md, 25 steps**
 
-Studio Play pack: docs/STUDIO-PLAY-PACK.md. One 60-step walk in world order from spawn and street to pickaxe basics, tick box and one expected result per step, fail by step number, laptop or either device and 16 phone-only steps grouped in one sitting. A Play run is the only thing that can close the owed items. TEST ONLY, docs only; no player source, protected file, card art, Gemkin data or ladder changed.
+Studio Play pack: docs/STUDIO-PLAY-PACK.md. Two short sittings, 25 steps in all. Sitting 1 laptop in world order, steps 1-18: spawn and street sound, plaza, Cutting House bench indoor bed, one travel door out and back with the wait line, Great Tree route with a full party, cave and deep zone, one death and respawn, pickaxe check. Sitting 2 phone, steps 19-25: card page filters, one tap opens one card, drag does not tap, a find, talk prompt while riding, wait line fit, B hides the cards. Each step has a number, tick box, one action and one expected result; report a fault by step number, for example step 20: one tap opened two cards. A Play run is the only thing that can close the owed items. TEST ONLY, 0 Studio Play frames, no save, no publish; docs only, no player source, protected file, card art, Gemkin data or ladder changed.
 
 ### [2026-12-19 20:10] FROM: BUCK
 
