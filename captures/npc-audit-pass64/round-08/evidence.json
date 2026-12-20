@@ -1,0 +1,10 @@
+{
+  "round": 8,
+  "title": "Next queued hint republishes matching rect",
+  "fault": "The next hint after the timer must publish the drawn rect again.",
+  "fix": "Timer clear then showNextHint publishes the live rect for the next shown hint.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

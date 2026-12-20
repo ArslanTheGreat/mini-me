@@ -1,0 +1,10 @@
+{
+  "round": 12,
+  "title": "Talk box clear at phone and desktop sizes",
+  "fault": "Talk box must avoid the live banner at standard sizes.",
+  "fix": "Model fits 320x568, 360x640, 390x844 and 1280x720 clear of live banner and guide panel; 320 and 360 bars are two-row.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

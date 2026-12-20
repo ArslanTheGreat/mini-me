@@ -1,0 +1,10 @@
+{
+  "round": 15,
+  "title": "TalkBox reads live rect only",
+  "fault": "TalkBox must not use old geometry or HudLayout hint geometry.",
+  "fix": "Source reads HintBannerActive and the four live attributes only; no HudLayout.hintBanner and no geometry fallback.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

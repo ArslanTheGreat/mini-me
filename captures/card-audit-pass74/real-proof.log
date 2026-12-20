@@ -1,0 +1,47 @@
+=== Card Audit Pass 74 real proof (TEST ONLY, 0 Studio Play frames) ===
+--- one status command (merged tree)
+PAIR CardArt: SAME
+PAIR CardArtIds: SAME
+PAIR GirlCardsClient: SAME
+PAIR GirlCompanions: SAME
+PAIR GirlCards: SAME
+PAIR FindTruth: SAME
+PAIR FindGround: SAME
+PAIR Roster: SAME
+DRIFT GUARD OK
+CURRENCY GUARD OK
+COUNT MIRROR real=10918 readme=10918 feed=10918 OK
+OPEN OWNER ITEM 1: Save.hydrate rejects non-table cards (reported only, outside lane).
+OPEN OWNER ITEM 2: HG_TalkOpen has no writer (reported only, outside lane).
+OPEN OWNER ITEM 3: HUD toast 16 against server 14, server 14 is right (reported only, outside lane).
+OPEN OWNER ITEM 4: TahaLaptop Studio Play checks owed: full card lane, Great Tree route/death/travel, card page overlay, older phone checks.
+CARD LANE STATUS: OK - 8/8 pairs SAME, drift guard OK, currency guard OK, count mirror OK, 4 open owner items
+--- focused pass 74
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 35.729s
+
+OK
+--- default run orphan collection
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.188s
+
+OK
+--- card suite
+----------------------------------------------------------------------
+Ran 1627 tests in 41.887s
+
+OK (skipped=34)
+--- scratch broken pair (default discover on lane scratch)
+----------------------------------------------------------------------
+Ran 1629 tests in 13.851s
+
+FAILED (failures=188, skipped=34)
+FAIL: test_all_lane_pairs_byte_identical (test_card_pass74_lane_collected.T.test_all_lane_pairs_byte_identical)
+--- scratch restored pair (default discover on lane scratch)
+----------------------------------------------------------------------
+Ran 1629 tests in 13.282s
+
+OK (skipped=34)
+--- main lane files never touched for scratch proof; no Studio writes, no save, no publish

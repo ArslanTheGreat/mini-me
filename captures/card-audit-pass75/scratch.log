@@ -1,0 +1,46 @@
+WRONG NAME orla_art.jpg: expected one of the 43 girl file names like sable.jpg
+OK sable.jpg: 132 x 200
+MISSING orla.jpg: no file for girl id orla
+WRONG ASPECT ines.jpg: 200 x 200, need 33:50 (0.66)
+WRONG SIZE ines.jpg: 200 x 200, need 132 x 200
+MISSING brannoc.jpg: no file for girl id brannoc
+WRONG SIZE ysolde.jpg: 264 x 400, need 132 x 200
+MISSING corin.jpg: no file for girl id corin
+MISSING wrenna.jpg: no file for girl id wrenna
+MISSING cass.jpg: no file for girl id cass
+MISSING nell.jpg: no file for girl id nell
+MISSING ode.jpg: no file for girl id ode
+MISSING tamsin.jpg: no file for girl id tamsin
+MISSING rook.jpg: no file for girl id rook
+MISSING mira.jpg: no file for girl id mira
+MISSING pippa.jpg: no file for girl id pippa
+MISSING bess.jpg: no file for girl id bess
+MISSING ivo.jpg: no file for girl id ivo
+MISSING lune.jpg: no file for girl id lune
+MISSING sera.jpg: no file for girl id sera
+MISSING odile.jpg: no file for girl id odile
+MISSING fen.jpg: no file for girl id fen
+MISSING greta.jpg: no file for girl id greta
+MISSING pip.jpg: no file for girl id pip
+OK anwe.jpg: 132 x 200
+MISSING dora.jpg: no file for girl id dora
+MISSING tove.jpg: no file for girl id tove
+OK mica.jpg: 132 x 200
+MISSING tavi.jpg: no file for girl id tavi
+MISSING hild.jpg: no file for girl id hild
+MISSING mara.jpg: no file for girl id mara
+MISSING nan.jpg: no file for girl id nan
+MISSING tobit.jpg: no file for girl id tobit
+MISSING elska.jpg: no file for girl id elska
+MISSING wren.jpg: no file for girl id wren
+NOT IMAGE kit.jpg: not a JPEG file
+MISSING sook.jpg: no file for girl id sook
+NOT IMAGE bree.jpg: bad JPEG segment length
+MISSING coby.jpg: no file for girl id coby
+MISSING lyn.jpg: no file for girl id lyn
+MISSING peg.jpg: no file for girl id peg
+MISSING letty.jpg: no file for girl id letty
+MISSING ria.jpg: no file for girl id ria
+MISSING june.jpg: no file for girl id june
+MISSING ede.jpg: no file for girl id ede
+CARD ART CHECK: FAIL - 40 of 43 not ready: 36 missing, 1 wrong name, 1 wrong aspect, 2 wrong size, 2 not image
