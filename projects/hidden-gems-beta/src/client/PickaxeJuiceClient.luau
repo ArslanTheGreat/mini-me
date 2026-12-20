@@ -131,6 +131,8 @@ local FEEL_PASS_102 = 102
 local FEEL_PASS_103 = 103
 -- Pickaxe feel pass 104: a tier with no mesh placed yet keeps juice on the visible part fallback with no error, no arc or sound on bare hand, and one carry missing tier report.
 local FEEL_PASS_104 = 104
+-- Pickaxe feel pass 105: arc weight and sound pitch follow every live ladder tier so top tiers look and sound heavier, and the three-swing visual stays down, left, right on a missing-mesh fallback.
+local FEEL_PASS_105 = 105
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -1651,6 +1653,7 @@ local function tierKeyInHand()
 end
 
 -- Pickaxe feel pass 98: one small pitch lift per tier profile so a hit, layer, tail and break knock all speak in the equipped tier's voice.
+-- Pickaxe feel pass 105: invert the live ladder trail width into a lower pitch as the tier rises, so top tiers sound heavier than bottom ones.
 local function tierPitchFor(key): number
 	if key == nil then
 		return 1
@@ -1659,7 +1662,19 @@ local function tierPitchFor(key): number
 	if type(row) ~= "table" then
 		return 1
 	end
-	return math.clamp(0.96 + (finiteNumber(row.trailWidth, 1) - 1.00) * 0.16, 0.96, 1.08)
+	return math.clamp(1.08 - (finiteNumber(row.trailWidth, 1) - 1.00) * 0.24, 0.96, 1.08)
+end
+
+-- Pickaxe feel pass 105: arc weight per live ladder tier so the top tiers draw a bigger, heavier slash than the bottom ones.
+local function tierArcFor(key): number
+	if key == nil then
+		return 1
+	end
+	local row = if type(Juice.PROFILES) == "table" then Juice.PROFILES[key] else nil
+	if type(row) ~= "table" then
+		return 1
+	end
+	return math.clamp(1 + (finiteNumber(row.trailWidth, 1) - 1.00) * 0.40, 1, 1.3)
 end
 
 -- Pickaxe feel pass 98: apply a live tier change once, cancel old arcs and delayed old-tier sounds, and reset all swing timing memory.
@@ -2204,6 +2219,11 @@ local function slash(at: Vector3, colour: Color3)
 	local radius = slashRadius * feel.radiusScale
 	local length = slashLength * feel.lengthScale
 	local thickness = slashThickness * feel.thicknessScale
+	-- Pickaxe feel pass 105: scale the arc by the live tier weight so top tiers look heavier than bottom ones.
+	local tierArcWeight = tierArcFor(profileNow().key)
+	radius = radius * tierArcWeight
+	length = length * tierArcWeight
+	thickness = thickness * tierArcWeight
 	local basis = CFrame.lookAt(center, center + look) * CFrame.Angles(0, 0, math.rad(tiltDeg))
 	local maxDelay = 0
 	for i, arc in ipairs(slot.parts) do
@@ -5982,6 +6002,7 @@ print("[Juice] feel pass 101 ready: death stops every pooled sound and bumps the
 print("[Juice] feel pass 102 ready: a held mouse drag never arcs or plays hit juice, only the equipped pickaxe stays bound through fast swaps with no ghost, and a server tool swap on the impact frame drops the old look with no live swing")
 print("[Juice] feel pass 103 ready: mouse and touch share the exact 18 px straight-line slop, focus loss clears drag, swing, arc and sound, and two-finger touch holds drag lock until every finger lifts")
 print("[Juice] feel pass 104 ready: a tier with no mesh placed yet keeps juice on the visible part fallback with no error and no phantom arc, while the carry reports the missing tier once")
+print("[Juice] feel pass 105 ready: all eight live ladder tiers have distinct pitch and arc weight with top tiers heavier, and the three-swing down, left, right slash stays clean on a missing-mesh part fallback")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))

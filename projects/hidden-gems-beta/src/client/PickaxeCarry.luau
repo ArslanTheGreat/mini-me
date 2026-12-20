@@ -142,6 +142,9 @@ PickaxeCarry.FEEL_PASS_103 = 103
 -- Pickaxe feel pass 104: a missing tier MeshPart falls back clean with no invisible pickaxe, no error, and one missing tier report per tier.
 local FEEL_PASS_104 = 104
 PickaxeCarry.FEEL_PASS_104 = 104
+-- Pickaxe feel pass 105: five missing tier meshes at once each report once per tier, keep one visible fallback with no ghost or drop, and keep the three-swing down/left/right pattern.
+local FEEL_PASS_105 = 105
+PickaxeCarry.FEEL_PASS_105 = 105
 -- Pickaxe feel pass 93: seat, hoverboard weld, platform stand, climb and swim suspend the carry and restore clean.
 PickaxeCarry.FEEL_PASS_93 = 93
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
@@ -3347,6 +3350,7 @@ local TIER_BORROW = {
 	obsidian = "obsidian",
 	uranium = "void",
 }
+-- Pickaxe feel pass 105: one report per tier even when all five borrowed meshes are missing at once; one carry state keeps one visible fallback and never drops the tool.
 local TIER_MISSING_REPORT = {}
 
 local function meshTemplatePresent(templateName): boolean
@@ -4442,6 +4446,7 @@ print("[Carry] feel pass 101 ready: death clears carry pose and lean, teleport k
 print("[Carry] feel pass 102 ready: drag never arcs, only the equipped pickaxe carries through fast swaps with no second attach or ghost, tool swap on impact ends carry clean with no orphan or live swing, and per-tier grip X keeps the head on the shaft in hand and stowed")
 print("[Carry] feel pass 103 ready: window focus loss restores carry clean with no stuck motion or swing, and per-tier grip X measures the real longest handle axis for stowed carry")
 print("[Carry] feel pass 104 ready: a missing tier MeshPart reports once per tier with no error and no invisible pickaxe, while the visible part fallback carries and stows with grip on the longest handle axis")
+print("[Carry] feel pass 105 ready: five missing tier meshes at once each report once per tier with no ghost pickaxe and no tool drop, the three-swing pattern stays down, left, right on the visible part fallback")
 
 return PickaxeCarry
 
