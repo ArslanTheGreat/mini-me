@@ -1,0 +1,10 @@
+{
+  "round": 8,
+  "title": "Held press applies to the restored talk prompt after cooldown",
+  "fault": "The held intent must fire when cooldown ends, not be dropped.",
+  "fix": "applyPendingTalkPress checks expiry, range and enabled state, then InputHoldBegin and InputHoldEnd.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

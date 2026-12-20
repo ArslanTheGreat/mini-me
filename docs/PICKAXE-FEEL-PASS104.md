@@ -108,3 +108,9 @@ Fix commit `5ffee2340`. TEST ONLY, 0 Studio Play frames, no Studio writes, no sa
 3. Stowed all eight tiers: head sits on shaft end; X-long future mesh will follow the longest axis.
 4. Swap to a tier with no MeshPart placed: visible part fallback, no invisible pickaxe, no error, one missing tier report per missing tier.
 5. Ready prints: `[Carry] feel pass 104 ready:` and `[Juice] feel pass 104 ready:`; no red errors. R6 only, C0 only, no Right Shoulder.Transform, no R15.
+
+
+## Fresh origin merge before push (2026-12-19 18:36 CST (Saturday))
+
+- Origin/main moved to `b09f7a88c` (12 commits: card audit pass 69, NPC audit pass 59, map audit pass 61 and other lanes) and merged keeping both sides. Conflicts in `BOARD-BUFFY.md`, `README.md`, `docs/BUCK-HANDOFF.md`, `docs/CURRENT-STATE.md`, `docs/WHERE-WE-ARE.md` and `projects/hidden-gems/progress.json` kept both sides (markdown union ours then theirs; progress checks union ours then theirs). `docs/PROOF-LEDGER.md` and `plans/QUEUE-REPO.md` auto-merged.
+- Merged test count `10535`. Merged tree checks: pass 104 `Ran 20 tests in 0.110s OK`; focused pickaxe `Ran 2401 tests in 3.486s FAILED (failures=195, errors=56, skipped=227)` same baseline and same failures; pass 95/96/97/98 `Ran 80 tests in 0.308s FAILED (failures=20)` same outside-lane failures; parser `Ran 3 tests in 0.001s OK (skipped=3)`; ledger clean (`TEST ONLY: 6962 rows`); `QUEUE OK`; count mirror `10535`.

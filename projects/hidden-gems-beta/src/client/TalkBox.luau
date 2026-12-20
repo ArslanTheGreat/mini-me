@@ -1126,6 +1126,9 @@ local talkPromptGateBlocked = false
 -- returns on the next press and never catches the same press.
 local OTHER_KEY_COOLDOWN_SECONDS = 0.15
 local otherKeyTriggeredAt = 0
+-- Pass 59 target 2: keep the second quick press on key or touch and apply it after the cooldown.
+local PENDING_TALK_PRESS_SECONDS = OTHER_KEY_COOLDOWN_SECONDS + 0.35
+local pendingTalkPressAt = 0
 -- Pass 58 target 2: a held prompt only comes back when the player is still in range.
 local PROMPT_RANGE_MARGIN = 0.75
 
@@ -1134,6 +1137,22 @@ local function otherKeyCooling(): boolean
 		return otherKeyTriggeredAt > 0 and (os.clock() - otherKeyTriggeredAt) < OTHER_KEY_COOLDOWN_SECONDS
 	end)
 	return ok and cooling == true
+end
+
+local function rememberTalkPress(inputType, keyCode): boolean
+	local ok, remembered = pcall(function()
+		if not otherKeyCooling() then
+			return false
+		end
+		local isKey = keyCode == Enum.KeyCode.E
+		local isTouch = inputType == Enum.UserInputType.Touch or inputType == Enum.UserInputType.MouseButton1
+		if not (isKey or isTouch) then
+			return false
+		end
+		pendingTalkPressAt = os.clock()
+		return true
+	end)
+	return ok and remembered == true
 end
 
 local function promptInRange(prompt): boolean
@@ -1167,6 +1186,26 @@ local function promptInRange(prompt): boolean
 		return d == d and d <= maxDist + PROMPT_RANGE_MARGIN
 	end)
 	return ok and inRange == true
+end
+
+local function applyPendingTalkPress(prompt): boolean
+	if pendingTalkPressAt <= 0 then
+		return false
+	end
+	local ok, applied = pcall(function()
+		if os.clock() - pendingTalkPressAt > PENDING_TALK_PRESS_SECONDS then
+			pendingTalkPressAt = 0
+			return false
+		end
+		if not prompt or prompt.Parent == nil or prompt.Enabled ~= true or not promptInRange(prompt) then
+			return false
+		end
+		pendingTalkPressAt = 0
+		prompt:InputHoldBegin()
+		prompt:InputHoldEnd()
+		return true
+	end)
+	return ok and applied == true
 end
 
 local function isTalkPrompt(prompt): boolean
@@ -1258,6 +1297,7 @@ local function refreshTalkPrompts()
 		return
 	end
 	talkPromptGateBlocked = false
+	local restoredPrompt = nil
 	if next(heldTalkPrompts) ~= nil then
 		local restore = {}
 		for prompt in pairs(heldTalkPrompts) do
@@ -1276,9 +1316,13 @@ local function refreshTalkPrompts()
 					pcall(function()
 						prompt.Enabled = true
 					end)
+					restoredPrompt = prompt
 				end
 			end
 		end
+	end
+	if restoredPrompt then
+		applyPendingTalkPress(restoredPrompt)
 	end
 end
 
@@ -1318,6 +1362,37 @@ if okPromptService and promptService then
 		end)
 	end)
 end
+
+-- Pass 59 target 4: death or respawn drops held prompts, stale cooldown and pending presses.
+local function resetTalkPromptState()
+	for prompt in pairs(heldTalkPrompts) do
+		pcall(function()
+			if prompt and prompt.Parent and prompt:IsA("ProximityPrompt") then
+				prompt.Enabled = true
+			end
+		end)
+	end
+	heldTalkPrompts = {}
+	otherKeyPrompts = {}
+	talkPromptGateBlocked = false
+	otherKeyTriggeredAt = 0
+	pendingTalkPressAt = 0
+end
+
+-- Pass 59 target 2: the same quick press is caught on the key path and the phone touch path.
+local okTalkInput = pcall(function()
+	UserInputService.InputBegan:Connect(function(input)
+		local okType, inputType = pcall(function()
+			return input.UserInputType
+		end)
+		local okKey, keyCode = pcall(function()
+			return input.KeyCode
+		end)
+		if okType and okKey then
+			rememberTalkPress(inputType, keyCode)
+		end
+	end)
+end)
 
 local function bindRemote(event)
 	if not event or event == boundRemote then
@@ -1549,6 +1624,8 @@ local okRemoving = pcall(function()
 	-- The saved speed belongs to the old body; never carry it across a respawn.
 	savedWalk = nil
 	savedHumanoid = nil
+	-- Pass 59 target 4: drop held talk prompts and stale E state on death and respawn.
+	resetTalkPromptState()
 	-- Pass 24 round 03: guard the CharacterRemoving box.Visible read inside pcall.
 	local okVisible, visible = pcall(function()
 		if box and box.Visible then
@@ -1560,6 +1637,12 @@ local okRemoving = pcall(function()
 		TalkBox.hide()
 	end
 end)
+end)
+-- Pass 59 target 4: a fresh respawn also starts with no held prompt or cooldown from the old life.
+pcall(function()
+	return player.CharacterAdded:Connect(function()
+		resetTalkPromptState()
+	end)
 end)
 
 -- Pass 26 round 02: guard the Heartbeat watch connection inside pcall.

@@ -1,0 +1,10 @@
+{
+  "round": 15,
+  "title": "GuidanceHud single banner guard holds through zone clears",
+  "fault": "Never show two hint banners at once on client.",
+  "fix": "Checked one Banner instance, one visible-true site, busy guard, clearHints, serial timer check and server zone handler.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

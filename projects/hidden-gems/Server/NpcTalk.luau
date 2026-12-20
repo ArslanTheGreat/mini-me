@@ -1023,6 +1023,53 @@ local function resetPlayerTalk(player)
 	end
 end
 
+-- Pass 59 target 4: a dead body drops its talk hold at once, not only after CharacterRemoving.
+local playerLifeLinks = {}
+local function watchPlayerLife(player)
+	if player == nil then
+		return
+	end
+	local old = playerLifeLinks[player]
+	if type(old) == "table" then
+		for _, link in ipairs(old) do
+			pcall(function()
+				if link and type(link.Disconnect) == "function" then
+					link:Disconnect()
+				end
+			end)
+		end
+	end
+	local links = {}
+	playerLifeLinks[player] = links
+	local function watchCharacter(character)
+		resetPlayerTalk(player)
+		local okHumanoid, hum = pcall(function()
+			return character and character:FindFirstChildOfClass("Humanoid")
+		end)
+		if okHumanoid and hum then
+			local okDied, diedLink = pcall(function()
+				return hum.Died:Connect(function()
+					resetPlayerTalk(player)
+				end)
+			end)
+			if okDied and diedLink then
+				table.insert(links, diedLink)
+			end
+		end
+	end
+	pcall(function()
+		watchCharacter(player.Character)
+	end)
+	local okAdded, addedLink = pcall(function()
+		return player.CharacterAdded:Connect(function(character)
+			watchCharacter(character)
+		end)
+	end)
+	if okAdded and addedLink then
+		table.insert(links, addedLink)
+	end
+end
+
 local function closeLostSpeakers()
 	local vanished = {}
 	for player, previous in pairs(last) do
@@ -1179,6 +1226,17 @@ function NpcTalk.start()
 					releaseStaleTalks(player, nil)
 				end)
 				last[player] = nil
+				local links = playerLifeLinks[player]
+				if type(links) == "table" then
+					for _, link in ipairs(links) do
+						pcall(function()
+							if link and type(link.Disconnect) == "function" then
+								link:Disconnect()
+							end
+						end)
+					end
+				end
+				playerLifeLinks[player] = nil
 			end)
 			end)
 		end
@@ -1187,6 +1245,8 @@ function NpcTalk.start()
 			local okPlayerAdded = pcall(function()
 				Players.PlayerAdded:Connect(function(player)
 					resetPlayerTalk(player)
+					-- Pass 59 target 4: death and respawn drop the hold and allow a new talk.
+					watchPlayerLife(player)
 					-- Pass 46 round 09: death and respawn also clear server talk state.
 					local okCharacterRemoving = pcall(function()
 						player.CharacterRemoving:Connect(function()
@@ -1205,6 +1265,7 @@ function NpcTalk.start()
 		-- Pass 46 round 09: hook players already in the server for death and respawn cleanup.
 		local okExistingPlayers = pcall(function()
 			for _, player in ipairs(Players:GetPlayers()) do
+				watchPlayerLife(player)
 				local okCharacterRemoving = pcall(function()
 					player.CharacterRemoving:Connect(function()
 						resetPlayerTalk(player)

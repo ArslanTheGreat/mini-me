@@ -979,6 +979,44 @@ local function clearHint(player: Player)
 	dropHintQueue(player)
 end
 
+-- Pass 59 target 3: a zone change keeps a valid queued hint in place and cancels clean when the
+-- new zone makes those town hints wrong.
+local HINT_ZONE_ATTRIBUTES = { "HG_CaveArea", "HG_Zone" }
+local function hintZoneAllowed(player: Player): boolean
+	local ok, allowed = pcall(function()
+		if typeof(player) ~= "Instance" then
+			return false
+		end
+		local area = player:GetAttribute("HG_CaveArea")
+		if type(area) == "string" and area ~= "" then
+			return false
+		end
+		local zone = player:GetAttribute("HG_Zone")
+		if type(zone) == "string" and zone == "cavern" then
+			return false
+		end
+		return true
+	end)
+	return ok and allowed == true
+end
+local function onHintZoneChanged(player: Player)
+	if typeof(player) ~= "Instance" then
+		return
+	end
+	if not hintZoneAllowed(player) then
+		clearHint(player)
+	end
+end
+local function watchHintZone(player: Player)
+	for _, attribute in ipairs(HINT_ZONE_ATTRIBUTES) do
+		pcall(function()
+			player:GetAttributeChangedSignal(attribute):Connect(function()
+				onHintZoneChanged(player)
+			end)
+		end)
+	end
+end
+
 local function publish(player: Player)
 	local s = record(player)
 	local step = STEPS[s.step]
@@ -1798,6 +1836,7 @@ function Guidance.start()
 		pcall(function()
 			record(player)
 			publish(player)
+			watchHintZone(player)
 			setPrompts()
 		end)
 	end)
@@ -1813,6 +1852,7 @@ function Guidance.start()
 	for _, player in ipairs(Players:GetPlayers()) do
 		record(player)
 		publish(player)
+		watchHintZone(player)
 	end
 	task.spawn(function()
 		for _ = 1, 40 do

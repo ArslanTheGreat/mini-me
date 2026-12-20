@@ -1,0 +1,10 @@
+{
+  "round": 7,
+  "title": "Quick press is caught on the phone touch path and the key path",
+  "fault": "A phone tap and a keyboard E can both be the second press.",
+  "fix": "rememberTalkPress accepts KeyCode.E, Touch and MouseButton1; InputBegan passes input type and key.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
