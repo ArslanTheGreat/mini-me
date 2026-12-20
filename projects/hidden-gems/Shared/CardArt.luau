@@ -350,6 +350,29 @@ local function trimOf(g)
 	return g.trimColour or g.familyColour or FRAME_RIM
 end
 
+-- Pass 81: pick one of the two existing stone inks that reads best on the ground colour.
+function CardArt.edgeOf(colour)
+	if type(colour) ~= "table" or type(colour.R) ~= "number" or type(colour.G) ~= "number" or type(colour.B) ~= "number" then
+		return FRAME_INK
+	end
+	local lum = 0.2126 * colour.R + 0.7152 * colour.G + 0.0722 * colour.B
+	if lum > 0.55 then
+		return FRAME_INK
+	end
+	return PAPER
+end
+
+function CardArt.edgeStroke(part, colour)
+	local stroke = Instance.new("UIStroke")
+	stroke.Name = "Edge"
+	stroke.Color = colour or FRAME_INK
+	stroke.Thickness = 1
+	stroke.Transparency = 0.2
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Parent = part
+	return stroke
+end
+
 -- ---------------------------------------------------------------- crest
 local function crest(parent, kind, colour, y)
 	local box = frame(parent, "Crest", UDim2.fromScale(0.5, 0), UDim2.fromScale(0.17, 0.09), colour)
@@ -375,13 +398,13 @@ local function crest(parent, kind, colour, y)
 		local q = frame(box, "Crest part", UDim2.fromScale(p[1], p[2]), UDim2.fromScale(p[3], p[4]), INK)
 		q.AnchorPoint = Vector2.new(0.5, 0.5)
 		q.BackgroundTransparency = 0.85
-		q.ZIndex = 4
+		q.ZIndex = box.ZIndex + 1
 	end
 	if kind == "moon" then
 		box.BackgroundTransparency = 0
 		local cutout = frame(box, "Crest part", UDim2.fromScale(0.66, 0.42), UDim2.fromScale(0.34, 0.34), INK)
 		cutout.AnchorPoint = Vector2.new(0.5, 0.5)
-		cutout.ZIndex = 4
+		cutout.ZIndex = box.ZIndex + 1
 	end
 	return box
 end
@@ -405,17 +428,20 @@ local function portrait(parent, g)
 
 	-- shoulders and neck
 	frame(head, "Shoulders", UDim2.fromScale(0.14, 0.76), UDim2.fromScale(0.72, 0.3), clothOf(g))
-	frame(head, "Collar", UDim2.fromScale(0.26, 0.71), UDim2.fromScale(0.48, 0.08), trimOf(g))
+	local collar = frame(head, "Collar", UDim2.fromScale(0.26, 0.71), UDim2.fromScale(0.48, 0.08), trimOf(g))
+	CardArt.edgeStroke(collar, CardArt.edgeOf(clothOf(g)))
 
 	-- hair behind
 	local style = g.style or "bob"
 	local back = frame(head, "Hair back", UDim2.fromScale(0.18, 0.1), UDim2.fromScale(0.64, 0.64), g.hairColour or g.hair)
 	back.BackgroundTransparency = 0
+	CardArt.edgeStroke(back, CardArt.edgeOf(clothOf(g)))
 	if style == "long" or style == "braid" then
 		back.Size = UDim2.fromScale(0.56, 0.74)
 		back.Position = UDim2.fromScale(0.22, 0.12)
 		if style == "braid" then
-			frame(head, "Braid", UDim2.fromScale(0.72, 0.5), UDim2.fromScale(0.1, 0.42), g.hairColour or g.hair)
+			local braid = frame(head, "Braid", UDim2.fromScale(0.72, 0.5), UDim2.fromScale(0.1, 0.42), g.hairColour or g.hair)
+			CardArt.edgeStroke(braid, CardArt.edgeOf(clothOf(g)))
 		end
 	end
 	-- face
@@ -426,24 +452,32 @@ local function portrait(parent, g)
 	-- fringe
 	local fringe = frame(head, "Hair fringe", UDim2.fromScale(0.2, 0.16), UDim2.fromScale(0.6, 0.16), g.hairColour or g.hair)
 	fringe.Rotation = -3
+	CardArt.edgeStroke(fringe, CardArt.edgeOf(g.skinColour or g.skin))
 	if style == "short" then
 		fringe.Size = UDim2.fromScale(0.46, 0.12)
 	elseif style == "tied" then
-		frame(head, "Hair tie", UDim2.fromScale(0.74, 0.26), UDim2.fromScale(0.1, 0.1), trimOf(g))
+		local tie = frame(head, "Hair tie", UDim2.fromScale(0.74, 0.26), UDim2.fromScale(0.1, 0.1), trimOf(g))
+		CardArt.edgeStroke(tie, CardArt.edgeOf(g.hairColour or g.hair))
 	elseif style == "braid" then
 		-- braid already drawn behind
 	elseif style == "bob" then
-		frame(head, "Hair side", UDim2.fromScale(0.2, 0.28), UDim2.fromScale(0.1, 0.34), g.hairColour or g.hair)
-		frame(head, "Hair side", UDim2.fromScale(0.7, 0.28), UDim2.fromScale(0.1, 0.34), g.hairColour or g.hair)
+		local sideLeft = frame(head, "Hair side", UDim2.fromScale(0.2, 0.28), UDim2.fromScale(0.1, 0.34), g.hairColour or g.hair)
+		CardArt.edgeStroke(sideLeft, CardArt.edgeOf(clothOf(g)))
+		local sideRight = frame(head, "Hair side", UDim2.fromScale(0.7, 0.28), UDim2.fromScale(0.1, 0.34), g.hairColour or g.hair)
+		CardArt.edgeStroke(sideRight, CardArt.edgeOf(clothOf(g)))
 	end
 	-- eyes and brows
 	local eyeY = 0.47
 	for _, x in ipairs({ 0.38, 0.62 }) do
+		local eyeEdge = frame(head, "Eye edge", UDim2.fromScale(x, eyeY), UDim2.fromScale(0.068, 0.08), CardArt.edgeOf(g.skinColour or g.skin))
+		eyeEdge.AnchorPoint = Vector2.new(0.5, 0.5)
 		local eye = frame(head, "Eye", UDim2.fromScale(x, eyeY), UDim2.fromScale(0.045, 0.055), g.eyeColour or Color3.fromRGB(34, 28, 30))
 		eye.AnchorPoint = Vector2.new(0.5, 0.5)
 		local brow = frame(head, "Brow", UDim2.fromScale(x, eyeY - 0.06), UDim2.fromScale(0.055, 0.014), g.hairColour or g.hair)
 		brow.AnchorPoint = Vector2.new(0.5, 0.5)
 	end
+	local mouthEdge = frame(head, "Mouth edge", UDim2.fromScale(0.5, 0.58), UDim2.fromScale(0.12, 0.045), CardArt.edgeOf(g.skinColour or g.skin))
+	mouthEdge.AnchorPoint = Vector2.new(0.5, 0.5)
 	local mouth = frame(head, "Mouth", UDim2.fromScale(0.5, 0.58), UDim2.fromScale(0.09, 0.02), Color3.fromRGB(120, 74, 70))
 	mouth.AnchorPoint = Vector2.new(0.5, 0.5)
 	return head
@@ -464,16 +498,19 @@ local function heroPortrait(parent, g)
 	shade.Parent = head
 
 	frame(head, "Hero shoulders", UDim2.fromScale(0.14, 0.76), UDim2.fromScale(0.72, 0.3), clothOf(g))
-	frame(head, "Hero collar", UDim2.fromScale(0.26, 0.71), UDim2.fromScale(0.48, 0.08), trimOf(g))
+	local collar = frame(head, "Hero collar", UDim2.fromScale(0.26, 0.71), UDim2.fromScale(0.48, 0.08), trimOf(g))
+	CardArt.edgeStroke(collar, CardArt.edgeOf(clothOf(g)))
 
 	local style = g.style or "bob"
 	local back = frame(head, "Hero hair back", UDim2.fromScale(0.18, 0.1), UDim2.fromScale(0.64, 0.64), g.hairColour or g.hair)
 	back.BackgroundTransparency = 0
+	CardArt.edgeStroke(back, CardArt.edgeOf(clothOf(g)))
 	if style == "long" or style == "braid" then
 		back.Size = UDim2.fromScale(0.56, 0.74)
 		back.Position = UDim2.fromScale(0.22, 0.12)
 		if style == "braid" then
-			frame(head, "Hero braid", UDim2.fromScale(0.72, 0.5), UDim2.fromScale(0.1, 0.42), g.hairColour or g.hair)
+			local braid = frame(head, "Hero braid", UDim2.fromScale(0.72, 0.5), UDim2.fromScale(0.1, 0.42), g.hairColour or g.hair)
+			CardArt.edgeStroke(braid, CardArt.edgeOf(clothOf(g)))
 		end
 	end
 	local face = frame(head, "Hero face", UDim2.fromScale(0.26, 0.24), UDim2.fromScale(0.48, 0.48), g.skinColour or g.skin)
@@ -482,21 +519,29 @@ local function heroPortrait(parent, g)
 	faceCorner.Parent = face
 	local fringe = frame(head, "Hero hair fringe", UDim2.fromScale(0.2, 0.16), UDim2.fromScale(0.6, 0.16), g.hairColour or g.hair)
 	fringe.Rotation = -3
+	CardArt.edgeStroke(fringe, CardArt.edgeOf(g.skinColour or g.skin))
 	if style == "short" then
 		fringe.Size = UDim2.fromScale(0.46, 0.12)
 	elseif style == "tied" then
-		frame(head, "Hero hair tie", UDim2.fromScale(0.74, 0.26), UDim2.fromScale(0.1, 0.1), trimOf(g))
+		local tie = frame(head, "Hero hair tie", UDim2.fromScale(0.74, 0.26), UDim2.fromScale(0.1, 0.1), trimOf(g))
+		CardArt.edgeStroke(tie, CardArt.edgeOf(g.hairColour or g.hair))
 	elseif style == "bob" then
-		frame(head, "Hero hair side", UDim2.fromScale(0.2, 0.28), UDim2.fromScale(0.1, 0.34), g.hairColour or g.hair)
-		frame(head, "Hero hair side", UDim2.fromScale(0.7, 0.28), UDim2.fromScale(0.1, 0.34), g.hairColour or g.hair)
+		local sideLeft = frame(head, "Hero hair side", UDim2.fromScale(0.2, 0.28), UDim2.fromScale(0.1, 0.34), g.hairColour or g.hair)
+		CardArt.edgeStroke(sideLeft, CardArt.edgeOf(clothOf(g)))
+		local sideRight = frame(head, "Hero hair side", UDim2.fromScale(0.7, 0.28), UDim2.fromScale(0.1, 0.34), g.hairColour or g.hair)
+		CardArt.edgeStroke(sideRight, CardArt.edgeOf(clothOf(g)))
 	end
 	local eyeY = 0.47
 	for _, x in ipairs({ 0.38, 0.62 }) do
+		local eyeEdge = frame(head, "Hero eye edge", UDim2.fromScale(x, eyeY), UDim2.fromScale(0.068, 0.08), CardArt.edgeOf(g.skinColour or g.skin))
+		eyeEdge.AnchorPoint = Vector2.new(0.5, 0.5)
 		local eye = frame(head, "Hero eye", UDim2.fromScale(x, eyeY), UDim2.fromScale(0.045, 0.055), g.eyeColour or Color3.fromRGB(34, 28, 30))
 		eye.AnchorPoint = Vector2.new(0.5, 0.5)
 		local brow = frame(head, "Hero brow", UDim2.fromScale(x, eyeY - 0.06), UDim2.fromScale(0.055, 0.014), g.hairColour or g.hair)
 		brow.AnchorPoint = Vector2.new(0.5, 0.5)
 	end
+	local mouthEdge = frame(head, "Hero mouth edge", UDim2.fromScale(0.5, 0.58), UDim2.fromScale(0.12, 0.045), CardArt.edgeOf(g.skinColour or g.skin))
+	mouthEdge.AnchorPoint = Vector2.new(0.5, 0.5)
 	local mouth = frame(head, "Hero mouth", UDim2.fromScale(0.5, 0.58), UDim2.fromScale(0.09, 0.02), Color3.fromRGB(120, 74, 70))
 	mouth.AnchorPoint = Vector2.new(0.5, 0.5)
 	return head
@@ -802,6 +847,16 @@ local function faceNameText(value): string
 	return CardArt.fitFaceText(clean, 20, 84, CardArt.NAME_MIN, Enum.Font.BuilderSansBold)
 end
 CardArt.faceNameText = faceNameText
+
+-- Pass 81: her first letter for the drawn fallback badge.
+function CardArt.heroLetter(value)
+	local clean = faceSafeField(value, "?")
+	local first = string.sub(clean, 1, 1)
+	if first == "" then
+		return "?"
+	end
+	return string.upper(first)
+end
 
 local function faceRarityLabel(value): string
 	local clean = string.upper(faceSafeField(value, "ROUGH"))
@@ -2262,6 +2317,30 @@ textBoxRightCapTop.Parent = root
 				CardArt.watchPicture(picture)
 			end
 		end
+	-- Pass 81: drawn fallback only: family crest and first-letter badge, both in existing palette and font.
+	if not CardArt.hasPicture(g) then
+		local heroCrest = crest(hero, g.crest, g.familyColour, 0.04)
+		heroCrest.AnchorPoint = Vector2.new(0, 0)
+		heroCrest.Position = UDim2.fromOffset(4, 4)
+		heroCrest.Size = UDim2.fromOffset(20, 20)
+		heroCrest.ZIndex = 26
+		local heroLetterLabel = line(hero, "Hero letter", 106, 4, 18, 18, CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, PAPER, CardArt.heroLetter(displayName), true)
+		heroLetterLabel.BackgroundColor3 = TITLE_BAR_INK
+		heroLetterLabel.BackgroundTransparency = 0
+		heroLetterLabel.ZIndex = 26
+		heroLetterLabel.TextStrokeColor3 = TITLE_BAR_INK
+		heroLetterLabel.TextStrokeTransparency = 0.35
+		local heroLetterCorner = Instance.new("UICorner")
+		heroLetterCorner.CornerRadius = UDim.new(0, 3)
+		heroLetterCorner.Parent = heroLetterLabel
+		local letterEdge = Instance.new("UIStroke")
+		letterEdge.Name = "Letter edge"
+		letterEdge.Color = rank.colour
+		letterEdge.Thickness = 1
+		letterEdge.Transparency = 0.4
+		letterEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		letterEdge.Parent = heroLetterLabel
+	end
 	local heroEdge = frame(cover, "Hero edge", UDim2.fromOffset(CardArt.HERO.x, CardArt.HERO.y + CardArt.HERO.h - 1),
 		UDim2.fromOffset(CardArt.HERO.w, 1), FRAME_INK)
 	heroEdge.ZIndex = 24
