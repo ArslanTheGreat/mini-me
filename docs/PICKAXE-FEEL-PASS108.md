@@ -38,6 +38,23 @@ Lane source edits only in local `projects/hidden-gems-beta/src/client/PickaxeCar
 - Pass 98 Part A parity report stands (BETA/map mismatch files and origin commits).
 - Pass 106 fair curve options A, B and C remain Arslan's decision; no ladder edit.
 
-## Checks
+## Close-out (2026-12-19 19:33 CST (Saturday))
 
-Pending final runs.
+Fix commit `ab26ead26`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### Checks
+- Fail-first on pre-fix lane source: `Ran 20 tests in 0.062s FAILED (failures=20)`.
+- After fix: `Ran 20 tests in 0.069s OK`.
+- Focused pickaxe: `Ran 2481 tests in 4.524s FAILED (failures=195, errors=56, skipped=227)`; 2461 baseline tests + 20 pass 108 tests, same baseline 251 failures and errors, 0 new failure names.
+- Pass 95/96/97/98 set: `Ran 80 tests in 0.350s FAILED (failures=20)`; all 20 are outside-lane PhysicalMining parity failures.
+- Parser test: `Ran 3 tests in 0.002s OK (skipped=3)` (no Luau parser binary).
+- Full count mirror: `10815` tests (10795 at origin NPC pass 62 merge + 20 pass 108).
+
+### Proof (`captures/pickaxe-feel-pass108/`)
+20 source SVG mockups with `frame.svg` and `note.md` each under `frames/`, `NOTES.md`, `LOOK-CHECK.md`, `logs/` (fail-first, after-fix, focused pickaxe, pass 95-98, parser), `fix.patch`. Source mockups, not live Studio Play. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### Studio Play check for pass 108 (owed on TahaLaptop and the owner's phone)
+1. Fault output: per-hit Juice diagnostics silent; tagged fault or real warn/error still shows; ready lines once at load and once in a rejoin session.
+2. Rapid equip: all eight tiers on and off ten times each; Output clean, no stacked sound or arc, next swing normal.
+3. Lantern: no arc, no pickaxe sound, no pickaxe head movement; lantern works normally; pickaxe returns clean.
+4. Visible text: no marker, feel pass tag or ready text in any HUD, card or prompt. R6 only, C0 only, no Right Shoulder.Transform, no R15.

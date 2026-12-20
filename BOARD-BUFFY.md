@@ -1,3 +1,9 @@
+### [2026-12-19 19:33 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 108 closed: faults still print, ready once per session incl rejoin, 8 tiers x 10 equip cycles no leaks, lantern clean, no marker in visible text; TEST ONLY**
+
+Fix ab26ead26; doc docs/PICKAXE-FEEL-PASS108.md; proof captures/pickaxe-feel-pass108/; 20 fail-first then 20 OK; focused 2481 tests same baseline; count 10815; TEST ONLY.
+
 ### [2026-12-19 19:17 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 107 closed: quiet Juice diagnostics, reach 13 studs with visual-only arc, per-player cooldown and one seam break, non-pickaxe and bare hand clean; TEST ONLY**
