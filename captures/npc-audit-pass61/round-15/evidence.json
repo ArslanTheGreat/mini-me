@@ -1,0 +1,10 @@
+{
+  "round": 15,
+  "title": "Second-press close blocks duplicate but manual close allows reopen",
+  "fault": "Manual X close must allow an immediate new talk on the same NPC.",
+  "fix": "Guard marks only the two second-press branches; closed action allows immediate new open.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

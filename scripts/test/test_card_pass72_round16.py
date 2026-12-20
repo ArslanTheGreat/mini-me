@@ -1,0 +1,15 @@
+"""Target 4 report records no poke through, no z-fight and clean return after page close."""
+from __future__ import annotations
+import math, re, sys, unittest
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from card_pass72_pin import *
+
+class T(unittest.TestCase):
+    def test_report_target4(self) -> None:
+        doc = report_text(self)
+        for token in ("Target 4", "card page", "poke through", "z-fight", "clean", "Collection", "overlayOpen", "lastOverlay"):
+            self.assertIn(token.lower(), doc.lower(), token)
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

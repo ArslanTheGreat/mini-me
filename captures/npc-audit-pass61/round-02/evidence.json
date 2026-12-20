@@ -1,0 +1,10 @@
+{
+  "round": 2,
+  "title": "PromptShown and PromptHidden count one open and one clear",
+  "fault": "Prompt show and hide events were not tied to one edge state.",
+  "fix": "Shown marks the open; Hidden clears only when outside the band.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,10 @@
+{
+  "round": 6,
+  "title": "Ride snapshot helpers and map parity",
+  "fault": "Talk open and close had no explicit ride snapshot guard.",
+  "fix": "Added RIDE_ATTRIBUTES, captureRideState and restoreRideState.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

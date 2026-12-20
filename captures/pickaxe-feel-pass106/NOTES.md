@@ -1,0 +1,10 @@
+# Pickaxe Feel Pass 106 notes (TEST ONLY)
+
+Fix commit `920d671e7`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. R6 only, C0 only.
+
+- Target 1: report only in `docs/PICKAXE-FEEL-PASS106.md`; per finite step price match needs +128.57% to +160.00% break speed and gaps 0.00455-0.33615 s vs current +3.27% to +4.13% and gaps 0.874-0.703 s. Top 16-hit seam with uranium: 3 swings, current 1.406 s breaking hit / 2.109 s slot. Options: A speed-only 0.00910 s top break but breaks 0.70 s floor and 0.6667 s clip; B cut obsidian 21000->9372 and uranium 48000->9679, top break 1.406 s; C both at floor top gaps 0.700 s, prices 9720/9720, top break 1.400 s. No ladder edits.
+- Target 2: proof only; gap chain 0.900 to 0.703 s through Ladder gapFor, PickaxeTiers, Config.toolSwingGap, PhysicalMining TOOL gap/cooldown/readyAt, MineLifeClient swingGap/nextSwingAt; one outstanding hit per press; swap Equipped resets nextSwingAt=0 and server toolOf uses new tool gap; rejoin CharacterAdded/Removing resets nextSwingAt=0 and server lastChar clears lastSwing; Carry resets HG_PickSwingReset. Protected MineLifeClient has no HG_PickSwingReset listener; reported only.
+- Target 3: Carry and Juice add `FEEL106_READY_PRINTED` and `printFeel106ReadyOnce`, one top-level call per module; repeat calls print once; not inside step, attach, slash, hitSound or fight path.
+- Target 4: proof only plus comment; tierArcFor/tierArcWeight only in visual slash; hit radius stays 13 studs and damage stays pick/hit progression; arc radius 2.0 wood to 2.4 uranium (+0.4 studs); Juice writes no attributes.
+- Checks: fail-first 20 failures; after fix 20 OK; focused pickaxe 2441 tests 195 failures 56 errors skipped 227 (2421 baseline + 20, same baseline 251 failures+errors, 0 new); pass 95-98 80 tests 20 failures all outside-lane PhysicalMining parity; parser 3 skipped; full count 10655.
+- 20 source SVG mockups under `frames/`, `LOOK-CHECK.md`, `logs/`, `fix.patch`. Source mockups, not live Studio Play.

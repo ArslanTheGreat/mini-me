@@ -67,6 +67,12 @@ local IDLE_SETTLE_SECONDS = 1.2
 local STILL_EPSILON = 0.08
 local FIND_PLINTH_PREFIX = "Find "
 local FIND_CREST_PREFIX = "Crest "
+-- pass 72: Great Tree route guard, travel arrival and card page overlay
+local ROUTE_DROP_LIMIT = 4.5
+local ROUTE_PULLBACK_STEPS = 6
+local ROUTE_PULLBACK_STEP = 13 / 20
+local ROUTE_SIDE_STEP = 2.4
+local ROUTE_FLOOR_PROBE = 24
 -- pass 40: no lead shrink; the full redesigned card clears the town board and the Lost Meridian
 -- portal by its lead offset instead of a smaller billboard
 
@@ -83,6 +89,7 @@ local lastRootPos = nil
 local lastRiding = false
 local lastMovePos = nil
 local stillFor = 0
+local lastOverlay = false
 local npcPromptCache = {}
 local npcPromptAt = -math.huge
 
@@ -1035,6 +1042,84 @@ local function stairClearCFrame(rootPart, target)
 	return finiteCFrame(cand, target)
 end
 
+local function routeFloorAt(pos, params)
+	local origin = Vector3.new(pos.X, pos.Y + CARD_HALF_H + 4, pos.Z)
+	local hit = workspace:Raycast(origin, Vector3.new(0, -(CARD_HALF_H + ROUTE_FLOOR_PROBE), 0), params)
+	return hit and hit.Position.Y or nil
+end
+
+local function routeGuardCFrame(rootPart, target, fallback)
+	if typeof(rootPart) ~= "Instance" or typeof(target) ~= "CFrame" then
+		return target
+	end
+	local rootPos = rootPart.CFrame.Position
+	local cand = target
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.IgnoreWater = true
+	local filter = {}
+	if player.Character then
+		table.insert(filter, player.Character)
+	end
+	table.insert(filter, folder)
+	params.FilterDescendantsInstances = filter
+	local rootFloor = routeFloorAt(rootPos, params)
+	if not rootFloor then
+		rootFloor = rootPos.Y - 3
+	end
+	local origin = rootPos + Vector3.new(0, HEAD_CLEARANCE, 0)
+	local delta = cand.Position - origin
+	local hit = workspace:Raycast(origin, delta, params)
+	if hit then
+		local right = rootPart.CFrame.RightVector
+		local flatRight = Vector3.new(right.X, 0, right.Z)
+		if flatRight.Magnitude < 0.001 then
+			flatRight = Vector3.new(1, 0, 0)
+		end
+		flatRight = flatRight.Unit
+		local step = ROUTE_SIDE_STEP
+		for _, sign in ipairs({ 1, -1 }) do
+			local trial = CFrame.new(cand.Position + flatRight * (step * sign))
+			local trialDelta = trial.Position - origin
+			if not workspace:Raycast(origin, trialDelta, params) then
+				local floorY = routeFloorAt(trial.Position, params)
+				if floorY and floorY >= rootFloor - ROUTE_DROP_LIMIT then
+					cand = trial
+					break
+				end
+			end
+		end
+	end
+	for _ = 1, ROUTE_PULLBACK_STEPS do
+		local floorY = routeFloorAt(cand.Position, params)
+		if floorY and floorY >= rootFloor - ROUTE_DROP_LIMIT then
+			break
+		end
+		local flat = Vector3.new(rootPos.X - cand.Position.X, 0, rootPos.Z - cand.Position.Z)
+		if flat.Magnitude <= ROUTE_PULLBACK_STEP then
+			local right = rootPart.CFrame.RightVector
+			cand = CFrame.new(rootPos.X + right.X * HEAD_CLEARANCE, cand.Position.Y, rootPos.Z + right.Z * HEAD_CLEARANCE)
+			break
+		end
+		cand = CFrame.new(cand.Position + flat.Unit * ROUTE_PULLBACK_STEP)
+	end
+	local finalFloor = routeFloorAt(cand.Position, params)
+	if (not finalFloor or finalFloor < rootFloor - ROUTE_DROP_LIMIT) and typeof(fallback) == "CFrame" then
+		local fallbackFloor = routeFloorAt(fallback.Position, params)
+		if fallbackFloor and fallbackFloor >= rootFloor - ROUTE_DROP_LIMIT then
+			cand = fallback
+		end
+	end
+	local checkedFloor = routeFloorAt(cand.Position, params)
+	if checkedFloor then
+		local minY = checkedFloor + CARD_HALF_H + WORLD_MARGIN
+		if cand.Position.Y < minY then
+			cand = CFrame.new(cand.Position.X, minY, cand.Position.Z)
+		end
+	end
+	return finiteCFrame(cand, target)
+end
+
 local function hideAllCards()
 	for _, c in ipairs(cards) do
 		c.gui.Enabled = false
@@ -1213,6 +1298,12 @@ local function overlayOpen(): boolean
 	if safeReveal("VillageReveal", "Card") or safeReveal("GirlCards", "Reveal") or safeReveal("DeepWellGui", "Reveal") then
 		return true
 	end
+	if shown("GirlCards", "Collection") then
+		return true
+	end
+	if safeShown("GirlCards", "Collection") then
+		return true
+	end
 	if shown("VillageReveal", "Card") then
 		return true
 	end
@@ -1379,6 +1470,7 @@ player.CharacterAdded:Connect(function()
 	table.clear(smoothed)
 	refresh()
 	enforceSingleCards()
+	snapCompanionFollow()
 	applyCardVisibility()
 end)
 
@@ -1409,6 +1501,26 @@ pcall(function()
 	end)
 end)
 
+pcall(function()
+	player:GetAttributeChangedSignal("BETA_TravelAt"):Connect(function()
+		table.clear(smoothed)
+		snapCompanionFollow()
+		lastRootPos = nil
+		lastMovePos = nil
+		stillFor = 0
+	end)
+end)
+
+pcall(function()
+	player:GetAttributeChangedSignal("BETA_TravelNote"):Connect(function()
+		table.clear(smoothed)
+		snapCompanionFollow()
+		lastRootPos = nil
+		lastMovePos = nil
+		stillFor = 0
+	end)
+end)
+
 -- ---------------------------------------------------------------- the trail
 task.spawn(function()
 	lastParty = ""
@@ -1419,6 +1531,11 @@ task.spawn(function()
 			dt = 0
 		end
 		dt = math.clamp(dt, 0, 0.25)
+		local overlay = overlayOpen()
+		if overlay ~= lastOverlay then
+			lastOverlay = overlay
+			table.clear(smoothed)
+		end
 		local show = cardsOn and not overlayOpen()
 		show = show and cardsVisible()
 		for i, c in ipairs(cards) do
@@ -1496,6 +1613,7 @@ task.spawn(function()
 			target = rideAsideCFrame(r, target, i, riding)
 			target = avoidNpcCFrame(r, target, t0 + t)
 			target = partySpacingCFrame(r, target, i, placed)
+			target = routeGuardCFrame(r, target, smoothed[c.slot])
 			target = stairClearCFrame(r, target)
 			table.insert(placed, target)
 			local now = smoothed[c.slot]

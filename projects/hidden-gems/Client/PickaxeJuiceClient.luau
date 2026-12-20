@@ -30,6 +30,16 @@ local Juice = require(Shared:WaitForChild("PickaxeJuice"))
 local CONFIG = Juice.CONFIG
 local DEBUG = false
 
+-- Pickaxe feel pass 106: ready prints print at most once per session, at load only, never on a swing or a fight event.
+local FEEL106_READY_PRINTED = false
+local function printFeel106ReadyOnce(message: string)
+	if FEEL106_READY_PRINTED then
+		return
+	end
+	FEEL106_READY_PRINTED = true
+	print(message)
+end
+
 local function finiteNumber(value, fallback: number): number
 	-- Pass 31 round 17: a non-number, non-string value must not be passed to tonumber.
 	if type(value) ~= "number" and type(value) ~= "string" then
@@ -133,6 +143,8 @@ local FEEL_PASS_103 = 103
 local FEEL_PASS_104 = 104
 -- Pickaxe feel pass 105: arc weight and sound pitch follow every live ladder tier so top tiers look and sound heavier, and the three-swing visual stays down, left, right on a missing-mesh fallback.
 local FEEL_PASS_105 = 105
+-- Pickaxe feel pass 106: the live ladder swing gap 0.900 s wood to 0.703 s uranium resets to the tier on swap and rejoin; arc weight stays visual only and never changes hit radius or damage.
+local FEEL_PASS_106 = 106
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -2220,6 +2232,7 @@ local function slash(at: Vector3, colour: Color3)
 	local length = slashLength * feel.lengthScale
 	local thickness = slashThickness * feel.thicknessScale
 	-- Pickaxe feel pass 105: scale the arc by the live tier weight so top tiers look heavier than bottom ones.
+	-- Pickaxe feel pass 106: arc weight stays visual only; hit radius (PickaxeHit.REACH = 13) and the stat hit number never read tierArcFor or tierArcWeight.
 	local tierArcWeight = tierArcFor(profileNow().key)
 	radius = radius * tierArcWeight
 	length = length * tierArcWeight
@@ -6003,6 +6016,7 @@ print("[Juice] feel pass 102 ready: a held mouse drag never arcs or plays hit ju
 print("[Juice] feel pass 103 ready: mouse and touch share the exact 18 px straight-line slop, focus loss clears drag, swing, arc and sound, and two-finger touch holds drag lock until every finger lifts")
 print("[Juice] feel pass 104 ready: a tier with no mesh placed yet keeps juice on the visible part fallback with no error and no phantom arc, while the carry reports the missing tier once")
 print("[Juice] feel pass 105 ready: all eight live ladder tiers have distinct pitch and arc weight with top tiers heavier, and the three-swing down, left, right slash stays clean on a missing-mesh part fallback")
+printFeel106ReadyOnce("[Juice] feel pass 106 ready: live ladder swing gap 0.900 s wood to 0.703 s uranium drives the beat on swap and rejoin with no dropped beat, ready prints print once per session, and top-tier arc weight stays visual only with hit radius and damage unchanged")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))

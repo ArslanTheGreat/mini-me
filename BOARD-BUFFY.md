@@ -5,6 +5,44 @@
 Fresh origin fetch at start: origin main 1d6ef91de unchanged from HEAD.
 Scope map lanes only; mine/mine mouth/movement out, FootIK/Locomotion/PlayerMoves parse faults reported only; protected files untouched; 20 fail-first TEST ONLY rounds, one real proof, close-out and push HEAD:main.
 
+### [2026-12-19 19:06 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 106 closed (TEST ONLY)**
+
+Pass 106 closed TEST ONLY: fair curve numbers and three options for Arslan, gap 0.900 to 0.703 s proven with no dropped beat and reset on swap/rejoin, two ready prints once per session, arc weight visual only with hit reach 13 and damage unchanged. Fix 920d671e7; count 10655; ledger and queue clean.
+Protected Pickaxe, Tools, MineLifeClient, Ladder, Tiers, Juice, Save, Config, ride, movement, mine, origin and HUD files untouched. Owed: phone and TahaLaptop check and Arslan curve decision.
+
+### [2026-12-19 19:02] FROM: BUCK
+
+**claim holds: card audit pass 72 merged fresh origin main 418239bff with map audit pass 63 and NPC audit pass 61 keeping both sides, final count mirror 10695, card suite 1584 OK (skipped=34), 0 Play frames**
+
+Merge 9316cbaa3 keeps both sides. Great Tree route guard, cross-zone respawn snap, full-party travel arrival and GirlCards.Collection card page clean return; fix/tests d01051356.
+20 fail-first TEST ONLY rounds, focused 20 OK, real proof captures/card-audit-pass72/, doc docs/CARD-AUDIT-PASS72.md, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, BETA/map GirlCompanions byte-identical, 0 Studio Play frames.
+
+### [2026-12-19 19:01] FROM: BUCK
+
+**claim holds: card audit pass 72 merged fresh origin main 1d6ef91de with map audit pass 63 keeping both sides, final count mirror 10675, card suite 1584 OK (skipped=34), 0 Play frames**
+
+Merge cf42522b0 keeps both sides. Great Tree route guard, cross-zone respawn snap, full-party travel arrival and GirlCards.Collection card page clean return; fix/tests d01051356.
+20 fail-first TEST ONLY rounds, focused 20 OK, real proof captures/card-audit-pass72/, doc docs/CARD-AUDIT-PASS72.md, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, BETA/map GirlCompanions byte-identical, 0 Studio Play frames.
+
+### [2026-12-19 19:00] FROM: BUCK
+
+**claim holds: card audit pass 72 closed, Great Tree route guard, cross-zone respawn snap, full-party travel arrival, card page clean return, card suite 1584 OK (skipped=34), count mirror 10655, 0 Play frames**
+
+Fix/tests d01051356 after fresh origin 3074e9cc9 merged keeping both sides in 986adf389 with pickaxe 105 kept. Target 1 ROUTE_DROP_LIMIT 4.5 and routeGuardCFrame; Target 2 respawn snapCompanionFollow; Target 3 BETA_TravelAt and BETA_TravelNote; Target 4 GirlCards.Collection overlay guard and lastOverlay trail clear.
+20 fail-first TEST ONLY rounds, focused 20 OK, real proof captures/card-audit-pass72/, doc docs/CARD-AUDIT-PASS72.md, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, BETA/map GirlCompanions byte-identical, 0 Studio Play frames.
+**claim holds; NPC audit pass 61 merged fresh origin main 1d6ef91de with card 71, pickaxe 105 and map 63 keeping both sides, TEST ONLY**
+
+Merged pass 61 close-out a80bae741 with origin main 1d6ef91de; conflicts resolved keeping both sides; pass 61 prompt edge state, ride guard, reopen guard and speaker range close kept with card 71, pickaxe 105 and map 63.
+Focused 20 OK, all NPC 1232 OK (skipped=172), six BETA/map pairs byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-19 19:00] FROM: BUCK
+
+**claim holds; NPC audit pass 61 closed: prompt edge movement state, ride snapshot guard, same-NPC reopen guard and speaker range close, 0 Play frames**
+
+Fix/tests 0d33e49be on base 5992d7917: TalkBox keeps one prompt open through 10.75 band and clears once past it, snapshots and restores ride on open and close; NpcTalk blocks leftover same-press reopen after second-press close and watches speaker range with one Heartbeat hold or clean close.
+Focused 20 OK, all NPC 1232 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass61/, doc docs/NPC-AUDIT-PASS61.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 ### [2026-12-20 00:58] FROM: BUCK
 
 **claim holds: map audit pass 63 closed (TEST ONLY), merged fresh origin main 3074e9cc9 with card 71, pickaxe 105 and NPC 60 keeping both sides, final count 10655, map suite 2001 OK (skipped=825), 0 Play frames**
