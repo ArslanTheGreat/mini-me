@@ -1,0 +1,11 @@
+{
+  "round": 14,
+  "title": "RenderStepped shows queued hint when page closes",
+  "area": "Target 3",
+  "fault": "Closing the card page did not kick the queued hint.",
+  "fix": "RenderStepped calls showNextHint when hideGuide is false; model shows the queued hint after close.",
+  "fix_commit": "502443bec",
+  "base_merge": "dc9a9d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

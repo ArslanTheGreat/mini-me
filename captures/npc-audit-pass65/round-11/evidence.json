@@ -1,0 +1,11 @@
+{
+  "round": 11,
+  "title": "Card page open helper checks both page signals",
+  "area": "Target 3",
+  "fault": "GuidanceHud only checked EdgeMenu and missed the card reveal overlay.",
+  "fix": "Added cardPageOpen checking EdgeMenu and HG_RevealCardOpen, plus hintsBlockedNow.",
+  "fix_commit": "502443bec",
+  "base_merge": "dc9a9d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,17 @@
+{
+  "round": 11,
+  "test": "test_map_pass68_round11",
+  "area": "Target 3 copies identical and protected HUD, pickaxe, tools untouched",
+  "detail": "Real proof logs NO_NEW_HUD_FILE=1 and PROTECTED_UNTOUCHED=1, TravelDoors and TravelDoorsClient map and BETA copies byte-identical.",
+  "commit": "62b7b4726",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass68/end-to-end-proof.log",
+    "captures/map-audit-pass68/suite-twice-compare.log",
+    "captures/map-audit-pass68/copy-pairs.log",
+    "captures/map-audit-pass68/fail-first.log"
+  ]
+}

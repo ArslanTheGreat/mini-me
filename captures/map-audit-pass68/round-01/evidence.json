@@ -1,0 +1,17 @@
+{
+  "round": 1,
+  "test": "test_map_pass68_round01",
+  "area": "Target 1 one scripted ordered end-to-end proof holds PASS68 END TO END PROOF OK",
+  "detail": "One scripted run loads real TravelDoors twice and ZoneSoundscape once, logs END_TO_END_ONE_RUN=1 and STEP_SPAWN=1.",
+  "commit": "62b7b4726",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass68/end-to-end-proof.log",
+    "captures/map-audit-pass68/suite-twice-compare.log",
+    "captures/map-audit-pass68/copy-pairs.log",
+    "captures/map-audit-pass68/fail-first.log"
+  ]
+}

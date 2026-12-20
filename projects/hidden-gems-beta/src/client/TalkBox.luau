@@ -778,6 +778,43 @@ local function publishedHintBanner()
 	end
 	return nil
 end
+-- Pass 65 target 1: read the live travel wait line rect so the talk box never sits on it.
+local function liveTravelLine()
+	local okRect, lineRect = pcall(function()
+		local ph = playerGui
+		if not ph then
+			ph = player:WaitForChild("PlayerGui", 1)
+		end
+		local lineGui = ph and ph:FindFirstChild("HG_TravelLine")
+		if not lineGui or not lineGui:IsA("ScreenGui") or lineGui.Enabled == false then
+			return nil
+		end
+		local label = lineGui:FindFirstChildWhichIsA("TextLabel", true)
+		if not label or label.Visible == false or label.Parent == nil then
+			return nil
+		end
+		local pos = label.AbsolutePosition
+		local size = label.AbsoluteSize
+		if not pos or not size then
+			return nil
+		end
+		local x, y, w, h = pos.X, pos.Y, size.X, size.Y
+		if type(x) ~= "number" or type(y) ~= "number" or type(w) ~= "number" or type(h) ~= "number" then
+			return nil
+		end
+		if x ~= x or y ~= y or w ~= w or h ~= h or math.abs(x) == math.huge or math.abs(y) == math.huge or math.abs(w) == math.huge or math.abs(h) == math.huge then
+			return nil
+		end
+		if w <= 0 or h <= 0 then
+			return nil
+		end
+		return { x = x, y = y, w = w, h = h }
+	end)
+	if okRect and type(lineRect) == "table" then
+		return lineRect
+	end
+	return nil
+end
 local function fitTalkBox(vp, r)
 	local okGuide, guide = pcall(function()
 		return HudLayout.guidePanel(vp)
@@ -788,6 +825,10 @@ local function fitTalkBox(vp, r)
 	-- Pass 63 target 1: the Guidance hint banner rect is published by GuidanceHud.
 	local hintBanner = publishedHintBanner()
 	local bannerHit = type(hintBanner) == "table" and HudLayout.crosses(r, hintBanner)
+	-- Pass 65 target 1: also read the live travel wait line and keep the talk box clear of it.
+	local travelLine = liveTravelLine()
+	local travelHit = type(travelLine) == "table" and HudLayout.crosses(r, travelLine)
+	bannerHit = bannerHit or travelHit
 	if not HudLayout.crosses(r, guide) then
 		if not bannerHit then
 			return r
@@ -808,6 +849,11 @@ local function fitTalkBox(vp, r)
 		table.insert(candidates, { x = r.x, y = hintBanner.y + hintBanner.h + HudLayout.TALK_GAP, w = r.w, h = r.h })
 		table.insert(candidates, { x = r.x, y = hintBanner.y - HudLayout.TALK_GAP - r.h, w = r.w, h = r.h })
 	end
+	-- Pass 65 target 1: also try clear bands under and above the live travel wait line.
+	if type(travelLine) == "table" then
+		table.insert(candidates, { x = r.x, y = travelLine.y - HudLayout.TALK_GAP - r.h, w = r.w, h = r.h })
+		table.insert(candidates, { x = r.x, y = travelLine.y + travelLine.h + HudLayout.TALK_GAP, w = r.w, h = r.h })
+	end
 	for _, c in ipairs(candidates) do
 		local inside = c.x >= HudLayout.TALK_MARGIN and c.y >= HudLayout.TALK_MARGIN
 			and c.x + c.w <= vp.w - HudLayout.TALK_MARGIN and c.y + c.h <= vp.h - HudLayout.TALK_MARGIN
@@ -823,6 +869,9 @@ local function fitTalkBox(vp, r)
 		end
 		if type(hintBanner) == "table" then
 			clear = clear and not HudLayout.crosses(c, hintBanner)
+		end
+		if type(travelLine) == "table" then
+			clear = clear and not HudLayout.crosses(c, travelLine)
 		end
 		if okBar and type(bar) == "table" then
 			clear = clear and not HudLayout.crosses(c, bar)
@@ -1313,13 +1362,19 @@ local function restoreHeldForRelease()
 	local restore = {}
 	for prompt in pairs(heldForRelease) do
 		table.insert(restore, prompt)
-		heldForRelease[prompt] = nil
 	end
 	for _, prompt in ipairs(restore) do
 		pcall(function()
-			if prompt ~= nil and prompt.Parent ~= nil and prompt:IsA("ProximityPrompt") and prompt:IsDescendantOf(workspace)
-				and promptInRange(prompt) and not talkPromptGateBlocked and not otherKeyCooling() and prompt.Enabled == false then
+			-- Pass 65 target 4: keep a held prompt recorded while its NPC is away so it
+			-- comes back talkable on return; drop only gone prompts or ones already enabled.
+			local valid = prompt ~= nil and prompt.Parent ~= nil and prompt:IsA("ProximityPrompt") and prompt:IsDescendantOf(workspace)
+			if not valid or prompt.Enabled == true then
+				heldForRelease[prompt] = nil
+				return
+			end
+			if valid and promptInRange(prompt) and not talkPromptGateBlocked and not otherKeyCooling() and prompt.Enabled == false then
 				prompt.Enabled = true
+				heldForRelease[prompt] = nil
 			end
 		end)
 	end
@@ -1572,6 +1627,9 @@ local function refreshTalkPrompts()
 					restoredPrompt = prompt
 				end
 				end
+			elseif okAlive and alive then
+				-- Pass 65 target 4: the NPC went away; keep the prompt held until it comes back.
+				heldTalkPrompts[prompt] = true
 			end
 		end
 	end

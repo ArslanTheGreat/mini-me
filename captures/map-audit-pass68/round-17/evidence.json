@@ -1,0 +1,17 @@
+{
+  "round": 17,
+  "test": "test_map_pass68_round17",
+  "area": "Target 1 to 3 doc and logs hold all three proof OK markers",
+  "detail": "Doc and capture logs hold PASS68 END TO END PROOF OK, PASS68 SUITE TWICE OK and PASS68 COPY PAIRS OK.",
+  "commit": "62b7b4726",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass68/end-to-end-proof.log",
+    "captures/map-audit-pass68/suite-twice-compare.log",
+    "captures/map-audit-pass68/copy-pairs.log",
+    "captures/map-audit-pass68/fail-first.log"
+  ]
+}

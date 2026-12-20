@@ -1,0 +1,11 @@
+{
+  "round": 5,
+  "title": "Three items clear at 320 with live banner rect",
+  "area": "Target 1",
+  "fault": "Banner rect had to be live while talk box avoided travel line.",
+  "fix": "Model proves active live banner, talk box and travel line pairwise clear at 320x568; publishedHintBanner still live.",
+  "fix_commit": "502443bec",
+  "base_merge": "dc9a9d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

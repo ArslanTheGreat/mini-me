@@ -261,8 +261,22 @@ local function syncCardLine()
 	local note = player:GetAttribute("BETA_TravelNote")
 	if type(note) == "string" and note ~= "" then
 		showLine(note)
-	elseif player:GetAttribute("BETA_TravelState") ~= "refused" then
+	else
 		clearLine()
+	end
+end
+
+-- Pass 67: a refused route always shows the failed route line, never a stale wait line.
+local function showRefused()
+	local note = player:GetAttribute("BETA_TravelNote")
+	if type(note) == "string" and note ~= "" then
+		if string.sub(note, 1, 5) == "Wait " then
+			showLine(wording())
+		else
+			showLine(note)
+		end
+	else
+		showLine(wording())
 	end
 end
 
@@ -274,12 +288,7 @@ TeleportService.TeleportInitFailed:Connect(function(who, result, message, placeI
 		tostring(who and who.Name), tostring(result), tostring(placeId), tostring(message)))
 	if who == player then
 		if player:GetAttribute("BETA_TravelState") == "refused" then
-			local note = player:GetAttribute("BETA_TravelNote")
-			if type(note) == "string" and note ~= "" then
-				showLine(note)
-			else
-				showLine(wording())
-			end
+			showRefused()
 		elseif not currentLine then
 			showLine(PENDING)
 		end
@@ -288,19 +297,18 @@ end)
 
 player:GetAttributeChangedSignal("BETA_TravelState"):Connect(function()
 	if player:GetAttribute("BETA_TravelState") == "refused" then
-		local note = player:GetAttribute("BETA_TravelNote")
-		if type(note) == "string" and note ~= "" then
-			showLine(note)
-		else
-			showLine(wording())
-		end
+		showRefused()
 	end
 end)
 
 player:GetAttributeChangedSignal("BETA_TravelNote"):Connect(function()
 	local note = player:GetAttribute("BETA_TravelNote")
 	if type(note) == "string" and note ~= "" then
-		showLine(note)
+		if string.sub(note, 1, 5) == "Wait " and player:GetAttribute("BETA_TravelState") == "refused" then
+			showLine(wording())
+		else
+			showLine(note)
+		end
 	else
 		clearLine()
 	end

@@ -1,0 +1,11 @@
+{
+  "round": 2,
+  "title": "Fit reads travel line and blocks early return",
+  "area": "Target 1",
+  "fault": "TalkBox could return the default rect on top of the travel wait line.",
+  "fix": "fitTalkBox reads liveTravelLine and treats a travel hit like a banner hit before the early return.",
+  "fix_commit": "502443bec",
+  "base_merge": "dc9a9d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

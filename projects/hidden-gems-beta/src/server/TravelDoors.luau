@@ -312,6 +312,22 @@ end
 -- Pass 62: a death or respawn in the middle of a travel clears the player's travel slots.
 -- Bumping the token invalidates any delayed retry and settle check, and clearing the cooldown
 -- lets the door work on the first press after respawn.
+-- Pass 67: once the wait cooldown ends (or the player leaves), the travel mute must end too.
+-- Put the player back to idle so the zone bed returns and the next press can travel.
+local function endWaitRestore(player: Player)
+	if typeof(player) ~= "Instance" then
+		return
+	end
+	local state = player:GetAttribute("BETA_TravelState")
+	if state == "asked" or state == "trying" then
+		tokens[player] = (tokens[player] or 0) + 1
+		busy[player] = nil
+		tries[player] = nil
+		pendingPass[player] = nil
+		player:SetAttribute("BETA_TravelState", "idle")
+	end
+end
+
 local function resetTravel(player: Player)
 	if typeof(player) ~= "Instance" then
 		return
@@ -962,18 +978,26 @@ local function waitCountdown(player: Player, started: number)
 		if door and leftDoorZone(player, door) then
 			cancelWait(player)
 			clearNote(player)
+			endWaitRestore(player)
 			return
 		end
 		if player.Parent ~= Players or lastTry[player] ~= started then
 			waitRun[player] = nil
+			waitDoor[player] = nil
+			endWaitRestore(player)
 			return
 		end
 		local left = Cfg.cooldown - (os.clock() - started)
 		if left <= 0 then
 			waitRun[player] = nil
+			waitDoor[player] = nil
 			if player:GetAttribute("BETA_TravelNote") ~= nil then
 				player:SetAttribute("BETA_TravelNote", "")
 			end
+			if player:GetAttribute("BETA_TravelNoteDoor") ~= nil then
+				player:SetAttribute("BETA_TravelNoteDoor", "")
+			end
+			endWaitRestore(player)
 			return
 		end
 		local n = math.clamp(math.ceil(left), 1, maxN)
@@ -1224,6 +1248,7 @@ local function startPortalLoop(holder: Instance)
 				if waitRun[player] and waitAt and leftDoorZone(player, waitAt) then
 					cancelWait(player)
 					clearNote(player)
+					endWaitRestore(player)
 				end
 			end
 				-- Pass 141: the step reads the NEAREST player, not the first one in the list. The brightness is
