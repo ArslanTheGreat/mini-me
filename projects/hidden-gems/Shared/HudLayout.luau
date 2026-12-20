@@ -89,15 +89,6 @@ function HudLayout.guidePanel(vp)
 	return rect(HudLayout.ControlEdge, y, width, h)
 end
 
--- Pass 62 target 2: the Guidance hint banner's on-screen rect. GuidanceHud centres it at y = 64
--- and sizes it from the guide panel width. The talk box and the banner share this rect rule so
--- they never overlap while both are visible.
-function HudLayout.hintBanner(vp)
-	local guide = HudLayout.guidePanel(vp)
-	local w = math.min(420, math.max(240, guide.w - 24))
-	return rect((vp.w - w) / 2, 64, w, 30)
-end
-
 -- The bag panel's rectangle, from the same numbers BagClient uses: the width fits the screen and the panel
 -- stands in the middle of it.
 function HudLayout.bagRect(vp, panelHeight: number)

@@ -7,9 +7,10 @@ class NpcPass62Round20(unittest.TestCase):
         for name, (beta, mapcopy) in PAIRS.items():
             self.assertEqual(read(beta), read(mapcopy), name)
         self.assertIn("Pass 62 target 1", talkbox())
-        self.assertIn("Pass 62 target 2", talkbox())
-        self.assertIn("Pass 62 target 2", guidancehud())
-        self.assertIn("Pass 62 target 2", hudlayout())
+        self.assertIn("Pass 63 target 1", talkbox())
+        self.assertIn("Pass 63 target 1", guidancehud())
+        self.assertNotIn("HudLayout.hintBanner", hudlayout())
+        self.assertNotIn("Pass 62 target 2", hudlayout())
         self.assertIn("Pass 62 target 3", talkbox())
         self.assertIn("Pass 62 target 4", npctalk())
         for name in TARGETS:
