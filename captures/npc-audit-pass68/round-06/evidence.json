@@ -1,0 +1,12 @@
+{
+  "round": 6,
+  "title": "Target 1 RunService Heartbeat nil service",
+  "area": "Target 1",
+  "fault": "Heartbeat retry and refresh use safeConnect; missing service safe and quiet. could fail without the pass 68 safe connection fix.",
+  "fix": "safeConnect prevents nil Connect when RunService has no Heartbeat.",
+  "fix_commit": "e59efb7ec",
+  "base_merge": "1eeb1d148",
+  "merge_commit": "1eeb1d148",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

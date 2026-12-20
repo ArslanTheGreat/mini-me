@@ -1,0 +1,24 @@
+[freebuff/7a7c050c330321f0ba2fb487 e59efb7ec] NPC audit pass 68: safe keyed connections in DeepWellClient fix old nil Connect (TEST ONLY)
+ 24 files changed, 1054 insertions(+), 74 deletions(-)
+ create mode 100644 docs/NPC-AUDIT-PASS68.md
+ create mode 100644 scripts/test/npc_pass68_helpers.py
+ create mode 100644 scripts/test/test_npc_pass68_round01.py
+ create mode 100644 scripts/test/test_npc_pass68_round02.py
+ create mode 100644 scripts/test/test_npc_pass68_round03.py
+ create mode 100644 scripts/test/test_npc_pass68_round04.py
+ create mode 100644 scripts/test/test_npc_pass68_round05.py
+ create mode 100644 scripts/test/test_npc_pass68_round06.py
+ create mode 100644 scripts/test/test_npc_pass68_round07.py
+ create mode 100644 scripts/test/test_npc_pass68_round08.py
+ create mode 100644 scripts/test/test_npc_pass68_round09.py
+ create mode 100644 scripts/test/test_npc_pass68_round10.py
+ create mode 100644 scripts/test/test_npc_pass68_round11.py
+ create mode 100644 scripts/test/test_npc_pass68_round12.py
+ create mode 100644 scripts/test/test_npc_pass68_round13.py
+ create mode 100644 scripts/test/test_npc_pass68_round14.py
+ create mode 100644 scripts/test/test_npc_pass68_round15.py
+ create mode 100644 scripts/test/test_npc_pass68_round16.py
+ create mode 100644 scripts/test/test_npc_pass68_round17.py
+ create mode 100644 scripts/test/test_npc_pass68_round18.py
+ create mode 100644 scripts/test/test_npc_pass68_round19.py
+ create mode 100644 scripts/test/test_npc_pass68_round20.py

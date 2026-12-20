@@ -1,3 +1,10 @@
+### [2026-12-19 22:26 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 68 closed: DeepWellClient safe keyed connections fix nil Connect, old 13 Pass 4-9 tests green (TEST ONLY)**
+
+Fix/tests e59efb7ec on base 1eeb1d148; old 13 Pass 4-9 tests 13/13 OK with pinned Luau; 20 fail-first then 20 OK; pass 66/67 pins 20 OK each; all NPC 1367 OK (skipped=186); count mirror 11238.
+DeepWellClient BETA and map byte-identical; GuidanceHud, HudLayout and other 11 read-only names untouched; 26-hash guard matches; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 22:11 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 67 merged fresh origin card audit pass 78 keeping both sides, final count mirror 11218 (TEST ONLY)**

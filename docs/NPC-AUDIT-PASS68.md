@@ -1,6 +1,6 @@
 # NPC audit pass 68 - TEST ONLY
 
-Base after fresh origin fetch before start: origin unchanged at `1eeb1d148`; fix/tests: `PENDING_FIX`.
+Base after fresh origin fetch before start: origin unchanged at `1eeb1d148`; fix/tests: `e59efb7ec`.
 Mode: TEST ONLY, 0 Studio Play frames, no Studio writes, no save and no publish.
 
 ## Cause in two plain lines for Arslan
@@ -42,12 +42,12 @@ The old Pass 4-9 test mocks return empty tables for those services, so the clien
 ## Checks
 
 - Fail-first on clean pre-fix files at `1eeb1d148`: `Ran 20 tests FAILED (failures=20)`.
-- Focused pass 68 after fix: `Ran 20 tests OK`.
-- Old 13 Pass 4-9 tests with pinned Luau: `Ran 13 tests OK`.
-- Pass 66/67 pins: pending run.
-- All NPC suite: pending run.
-- `proof_ledger.py --check`: pending.
-- `queue_check.py`: pending.
+- Focused pass 68 after fix: `Ran 20 tests OK`; without Luau `Ran 20 tests OK (skipped=14)`.
+- Old 13 Pass 4-9 tests with pinned Luau: `RAN=13 SKIPPED=0 FAILURES=0 ERRORS=0 OLD13 OK`.
+- Pass 66/67 pins: pass 66 `Ran 20 tests OK`, pass 67 `Ran 20 tests OK`.
+- All NPC suite: `Ran 1367 tests OK (skipped=186)`.
+- `proof_ledger.py --check`: clean, 20 `npc pass 68` TEST ONLY rows added.
+- `queue_check.py`: `QUEUE OK`.
 - Read-only guard: `docs/HUD-READONLY-HASHES.json` still 26 hashes for 13 names and matches live; `GuidanceHud.luau` at `ca1f...`, `HudLayout.luau` at `ffa0...` untouched. `DeepWellClient.luau` BETA and map copies byte-identical. Protected `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau` untouched; no movement or mine work.
 - 0 Studio Play frames, no Studio writes, no save and no publish.
 - Owed on TahaLaptop Studio Play: check DeepWell prompt behaviour still works after the safe connection change.

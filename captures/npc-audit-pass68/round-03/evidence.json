@@ -1,0 +1,12 @@
+{
+  "round": 3,
+  "title": "Target 1 PromptHidden nil service",
+  "area": "Target 1",
+  "fault": "PromptHidden uses safeConnect; missing service safe and quiet. could fail without the pass 68 safe connection fix.",
+  "fix": "safeConnect prevents nil Connect when ProximityPromptService has no PromptHidden.",
+  "fix_commit": "e59efb7ec",
+  "base_merge": "1eeb1d148",
+  "merge_commit": "1eeb1d148",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
