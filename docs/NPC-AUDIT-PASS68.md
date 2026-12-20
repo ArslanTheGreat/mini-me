@@ -1,6 +1,7 @@
 # NPC audit pass 68 - TEST ONLY
 
 Base after fresh origin fetch before start: origin unchanged at `1eeb1d148`; fix/tests: `e59efb7ec`.
+Fresh origin before push: `42362e9e3` (card audit pass 79; pickaxe 114 and map 70 not present in the fetched origin) merged keeping both sides in `2b6e0a2ef`; final count mirror `11258`.
 Mode: TEST ONLY, 0 Studio Play frames, no Studio writes, no save and no publish.
 
 ## Cause in two plain lines for Arslan
@@ -49,5 +50,6 @@ The old Pass 4-9 test mocks return empty tables for those services, so the clien
 - `proof_ledger.py --check`: clean, 20 `npc pass 68` TEST ONLY rows added.
 - `queue_check.py`: `QUEUE OK`.
 - Read-only guard: `docs/HUD-READONLY-HASHES.json` still 26 hashes for 13 names and matches live; `GuidanceHud.luau` at `ca1f...`, `HudLayout.luau` at `ffa0...` untouched. `DeepWellClient.luau` BETA and map copies byte-identical. Protected `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau` untouched; no movement or mine work.
+- Fresh origin merge: `42362e9e3` (card audit pass 79) merged in `2b6e0a2ef` keeping both sides; pickaxe 114 and map 70 were not present in the fetched origin; final count mirror `11258`.
 - 0 Studio Play frames, no Studio writes, no save and no publish.
 - Owed on TahaLaptop Studio Play: check DeepWell prompt behaviour still works after the safe connection change.

@@ -1,8 +1,8 @@
-## 2026-12-19 22:26 CST (Saturday) (BUCK) - NPC audit pass 68 closed: DeepWellClient safe keyed connections fix nil Connect, old 13 Pass 4-9 tests green, 20 rounds OK, all NPC 1367 OK (skipped=186), count mirror 11238 (TEST ONLY)
+## 2026-12-19 22:26 CST (Saturday) (BUCK) - NPC audit pass 68 closed: DeepWellClient safe keyed connections fix nil Connect, old 13 Pass 4-9 tests green, 20 rounds OK, all NPC 1367 OK (skipped=186), count mirror 11258 (TEST ONLY)
 
 - **Pass 68 closed (TEST ONLY).** `docs/NPC-AUDIT-PASS68.md`: base `1eeb1d148`, fix/tests `e59efb7ec`. Target 1: pass 66 nil Connect fixed; old 13 Pass 4-9 tests pass again without weakening. Target 2: safe keyed connections handle late-joining object, double connect and player leave mid-connect safely and quietly. Target 3: one regression test per fixed nil and two plain cause lines for Arslan.
 - **Checks / owed:** fail-first 20 of 20 failed; focused 20 OK; pass 66/67 pins 20 OK each; all NPC 1367 OK (skipped=186); old 13 pass 13/13 with pinned Luau; 26-hash guard matches live; proof ledger clean; `QUEUE OK`; 20 TEST ONLY ledger rows; proof captures/npc-audit-pass68/; TahaLaptop Studio Play check owed; 0 Studio Play frames, no Studio writes, no save, no publish.
-## Update 2026-12-20 CST (Sunday) (BUCK) - Pass 79 fresh origin merge `1eeb1d148` (NPC audit pass 67) keeping both sides in `301fad246`, merged count mirror 11238, status OK, TEST ONLY
+## Update 2026-12-20 CST (Sunday) (BUCK) - Pass 79 fresh origin merge `1eeb1d148` (NPC audit pass 67) keeping both sides in `301fad246`, merged count mirror 11258, status OK, TEST ONLY
 
 - **Pass 79 fresh origin merge (TEST ONLY).** Origin `1eeb1d148` (NPC audit pass 67) merged keeping both sides in `301fad246`; merged count mirror `11238` Python tests (origin 11218 + 20 pass 79); focused 20 OK, proof ledger clean, QUEUE OK, `CARD LANE STATUS: OK` 8/8 pairs SAME. 0 Studio Play frames, no Studio writes, no save, no publish.
 
