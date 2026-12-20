@@ -1,0 +1,16 @@
+test_every_lane_string_no_glimmer (__main__.T.test_every_lane_string_no_glimmer) ... FAIL
+
+======================================================================
+FAIL: test_every_lane_string_no_glimmer (__main__.T.test_every_lane_string_no_glimmer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass69_round07.py", line 10, in test_every_lane_string_no_glimmer
+    report_text(self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass69_pin.py", line 29, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS69.md must exist with the pass 69 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS69.md must exist with the pass 69 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
