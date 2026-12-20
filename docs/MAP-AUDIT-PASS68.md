@@ -1,6 +1,6 @@
 # Map Audit Pass 68 - Lane Close-out (TEST ONLY)
 
-Date: 2026-12-20 (Central). Branch: `freebuff/5a745508130e183a293dc2fd`. Base origin at start: `72c25dbbf` (Pass 67). Pass 68 is prove-only: no behavior edits, no new features, no Studio Play frames, no Studio writes/save/publish.
+Date: 2026-12-20 (Central). Branch: `freebuff/5a745508130e183a293dc2fd`. Base origin at start: `72c25dbbf` (Pass 67). Fresh origin before push: `9632a7172` merged keeping both sides; final count mirror 11078 (origin 11058 + 20); merged map suite 2101 tests OK (skipped=825). Pass 68 is prove-only: no behavior edits, no new features, no Studio Play frames, no Studio writes/save/publish.
 
 Rules held: TEST ONLY, 0 Studio Play frames, mine and mine mouth out of scope, movement closed (FootIK, Locomotion, PlayerMoves reported only), Boofy's 13 read-only HUD files and `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau` untouched. All work is in `captures/map-audit-pass68` and the 20 pass68 test rounds.
 
@@ -23,7 +23,7 @@ Markers also logged: `END_TO_END_ONE_RUN=1`, `NO_NEW_HUD_FILE=1`, `PROTECTED_UNT
 
 ## Target 2 - Map suite twice in a row
 
-Already correct: no flaky test found and no source change needed. Two back-to-back runs of the map suite both reported `Ran 2081 tests` and `OK (skipped=825)`; only timing differed. Comparison log `captures/map-audit-pass68/suite-twice-compare.log`: `RUN1_RAN=2081`, `RUN2_RAN=2081`, `RUN1_SKIPPED=825`, `RUN2_SKIPPED=825`, `SUITE_TWICE_SAME=1`, `FLAKY_TEST=none`, `PASS68 SUITE TWICE OK`. Raw logs: `map-suite-run1.log`, `map-suite-run2.log`.
+Already correct: no flaky test found and no source change needed. Two back-to-back runs of the map suite both reported `Ran 2101 tests` and `OK (skipped=825)`; only timing differed. Comparison log `captures/map-audit-pass68/suite-twice-compare.log`: `RUN1_RAN=2101`, `RUN2_RAN=2101`, `RUN1_SKIPPED=825`, `RUN2_SKIPPED=825`, `SUITE_TWICE_SAME=1`, `FLAKY_TEST=none`, `PASS68 SUITE TWICE OK`. Raw logs: `map-suite-run1.log`, `map-suite-run2.log`.
 
 ## Target 3 - Lane copy pairs (BETA and map)
 

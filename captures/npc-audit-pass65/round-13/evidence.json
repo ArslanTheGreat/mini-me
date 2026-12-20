@@ -1,0 +1,11 @@
+{
+  "round": 13,
+  "title": "Hints queue under page then first shows after close",
+  "area": "Target 3",
+  "fault": "Hints arriving under the card page had to queue, not draw.",
+  "fix": "Model keeps all hints queued with no active banner under page; first shows after close.",
+  "fix_commit": "502443bec",
+  "base_merge": "dc9a9d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

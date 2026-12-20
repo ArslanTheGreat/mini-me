@@ -1,0 +1,11 @@
+{
+  "round": 3,
+  "title": "Travel candidates tried and 320 clear",
+  "area": "Target 1",
+  "fault": "320x568 needed a clear band for the travel wait line.",
+  "fix": "Added above/below travel line candidates and model proof banner, talk box and travel line clear at 320x568.",
+  "fix_commit": "502443bec",
+  "base_merge": "dc9a9d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

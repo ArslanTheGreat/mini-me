@@ -1,0 +1,11 @@
+{
+  "round": 17,
+  "title": "Pass 64 contract stays and GuidanceHud pair matches",
+  "area": "Target 3",
+  "fault": "Pass 64 banner active/clear contract had to remain intact.",
+  "fix": "GuidanceHud BETA/map identical with pass 64 active/clear, live publish and Pass 65 card page queue pins.",
+  "fix_commit": "502443bec",
+  "base_merge": "dc9a9d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

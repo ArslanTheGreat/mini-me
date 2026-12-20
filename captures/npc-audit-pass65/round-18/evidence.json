@@ -1,0 +1,11 @@
+{
+  "round": 18,
+  "title": "Released prompt stays recorded while NPC away",
+  "area": "Target 4",
+  "fault": "A held prompt was dropped out of range and stuck disabled on return.",
+  "fix": "restoreHeldForRelease keeps out-of-range entry until NPC returns in range; model gives talkable on return and no ghost.",
+  "fix_commit": "502443bec",
+  "base_merge": "dc9a9d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

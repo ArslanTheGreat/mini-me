@@ -1,0 +1,11 @@
+{
+  "round": 4,
+  "title": "Clear loop excludes travel line and 360 clear",
+  "area": "Target 1",
+  "fault": "Candidate clear check ignored the travel wait line.",
+  "fix": "Clear loop rejects any candidate crossing travelLine; model proves three items clear at 360x640.",
+  "fix_commit": "502443bec",
+  "base_merge": "dc9a9d3d7",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

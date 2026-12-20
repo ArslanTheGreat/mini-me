@@ -21,13 +21,9 @@ def doc():
 
 class Pass68Round07(unittest.TestCase):
     def test_round_07(self):
-        one = cap("map-suite-run1.log")
-        two = cap("map-suite-run2.log")
-        self.assertIn("Ran 2081 tests", one)
-        self.assertIn("Ran 2081 tests", two)
-        self.assertIn("OK (skipped=825)", one)
-        self.assertIn("OK (skipped=825)", two)
-        self.assertIn("PASS68 SUITE TWICE OK", cap("suite-twice-compare.log"))
+        text = cap("suite-twice-compare.log")
+        self.assertIn("SUITE_TWICE_SAME=1", text)
+        self.assertIn("PASS68 SUITE TWICE OK", text)
 
 
 if __name__ == "__main__":

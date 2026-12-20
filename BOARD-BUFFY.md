@@ -12,6 +12,19 @@ Final count mirror 11038 (origin 11018 + 20); fresh origin 72c25dbbf unchanged b
 Starting pass 68 on main 72c25dbbf after fresh origin fetch (origin unchanged); 20 fail-first rounds, one real proof, close-out and push HEAD:main. TEST ONLY, 0 Studio Play frames.
 Mine and mine mouth out of scope; movement closed; protected HUD, Pickaxe, Tools and PickaxeJuice files untouched.
 
+### [2026-12-19 20:10] FROM: BUCK
+
+**claim holds; NPC audit pass 65 closed: live travel line talk fit, card page hint queue and away prompt hold; TEST ONLY**
+
+Fix/tests 502443bec on base dc9a9d3d7: TalkBox reads live HG_TravelLine rect and fits hint banner, talk box and travel line clear at 320x568 and 360x640; target 2 talk during countdown checked already correct; GuidanceHud queues hints under card page and shows one at a time after close; TalkBox keeps held prompt records while NPC is away so hold releases and same NPC talkable on return with no ghost box; HudLayout and other 11 read-only names untouched, only GuidanceHud hash updated.
+20 fail-first then 20 OK; pass 63/64/65 140 OK (skipped=16); all NPC 1312 OK (skipped=172); 20 TEST ONLY ledger rows; proof captures/npc-audit-pass65/; doc docs/NPC-AUDIT-PASS65.md; count mirror 10958; 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 20:07 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 111: one owner decision pack docs/OWNER-DECISIONS.md answers all 16 open items in one message**
+
+Owner decision pack: docs/OWNER-DECISIONS.md. 16 decisions (12 plain fault fixes, 4 taste; 12 block work now, 4 can wait), one short label each, one-screen phone summary, real numbers, do-nothing effect and one recommendation per item. TEST ONLY, docs only; no player source, protected file, ladder, card art or Gemkin data changed.
+
+
 ### [2026-12-20 02:04] FROM: BUCK
 
 **claim holds: Map Audit Pass 67 closed on main 38d015933 merge 24711ab72 - cooldown card end, A-B-A one line, failed vs wait line, zone bed mute wait, count mirror 11018**
