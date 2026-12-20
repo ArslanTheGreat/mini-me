@@ -1,3 +1,11 @@
+### [2026-12-19 18:17 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 103 closed (TEST ONLY)**
+
+Pass 103 lane fix 973a58492: shared 18 px mouse/touch slop, focus-loss clean-up in Juice and Carry, two-finger drag lock, measured tier grip X for stowed carry; all five owned GLBs are Y-long so protected Pickaxe in-hand geometry is reported.
+20 fail-first then 20 OK; focused pickaxe 2381 tests same 195 failures 56 errors skipped 227; pass 95/98 20 outside-lane failures; ledger clean; queue OK; count 10334; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+
 ### [2026-12-19 18:19] FROM: BUCK
 
 **claim holds; NPC audit pass 58 merged fresh origin main  with card 68, pickaxe 103 and map 60 keeping both sides, TEST ONLY**

@@ -1,0 +1,1 @@
+claim holds; pickaxe feel pass 103 closed: shared 18 px mouse/touch slop, focus-loss clean-up, two-finger drag lock, eight-tier measured grip with Y-long mesh protected geometry fault reported; TEST ONLY

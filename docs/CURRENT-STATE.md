@@ -1,3 +1,8 @@
+## 2026-12-19 18:17 CST (Saturday) - pickaxe feel pass 103 closed (TEST ONLY)
+
+- Pass 103 fix `973a58492`: Juice mouse/touch 18 px straight-line slop with same edge; Juice and Carry focus loss clean with no drag, arc or sound; Juice `touchActive` holds drag lock until all fingers lift; Carry measures longest Handle axis and uses 1.26489 stowed grip X for all eight tiers; protected Pickaxe `size.X` in-hand mismatch for all Y-long owned GLBs reported only. Protected `MineLifeClient` faults and Pass 98 Part A stand. 20 fail-first then 20 OK; focused pickaxe 2381 tests 195 failures 56 errors skipped 227 (2361 baseline + 20, same total 251 baseline, 0 new); pass 95/96/97/98 20 outside-lane PhysicalMining failures; parser skipped 3; ledger/queue clean; count 10334; proof captures/pickaxe-feel-pass103/. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+
 ## Update 2026-12-19 18:25 CST (Saturday) (BUCK) - NPC audit pass 58 closed: 20 fresh TEST ONLY hint clear, held prompt range, E cooldown and facing ray budget fixes, focused 20 OK, all NPC 1172 OK (skipped=172), 0 Play frames
 
 - **Pass 58 closed (TEST ONLY), pass 57 kept intact.** `docs/NPC-AUDIT-PASS58.md`: base `d35355ce0`; fix/tests `bb099e726`. Guidance clear cancels queued hints and ghost banners during the 3 second gap; TalkBox restores a held prompt once only in range and adds a shared E cooldown; People caches facing rays with a 4-ray budget per 0.25 second window.

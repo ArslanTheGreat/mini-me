@@ -1,0 +1,205 @@
+FFFFFFFFFFFFFFFFFFFF............................................................
+======================================================================
+FAIL: test_round_01_carry_marker (test_pickaxe_feel_pass95_round01.PickaxeFeelPass95Round01Test.test_round_01_carry_marker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round01.py", line 42, in test_round_01_carry_marker
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round01.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_02_juice_marker (test_pickaxe_feel_pass95_round02.PickaxeFeelPass95Round02Test.test_round_02_juice_marker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round02.py", line 41, in test_round_02_juice_marker
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round02.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_03_carry_prompt_helper (test_pickaxe_feel_pass95_round03.PickaxeFeelPass95Round03Test.test_round_03_carry_prompt_helper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round03.py", line 46, in test_round_03_carry_prompt_helper
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round03.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_04_juice_prompt_helper (test_pickaxe_feel_pass95_round04.PickaxeFeelPass95Round04Test.test_round_04_juice_prompt_helper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round04.py", line 40, in test_round_04_juice_prompt_helper
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round04.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_05_target_prompt (test_pickaxe_feel_pass95_round05.PickaxeFeelPass95Round05Test.test_round_05_target_prompt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round05.py", line 43, in test_round_05_target_prompt
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round05.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_06_prompt_reason (test_pickaxe_feel_pass95_round06.PickaxeFeelPass95Round06Test.test_round_06_prompt_reason)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round06.py", line 45, in test_round_06_prompt_reason
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round06.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_07_card_cancel (test_pickaxe_feel_pass95_round07.PickaxeFeelPass95Round07Test.test_round_07_card_cancel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round07.py", line 49, in test_round_07_card_cancel
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round07.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_08_talk_cancel (test_pickaxe_feel_pass95_round08.PickaxeFeelPass95Round08Test.test_round_08_talk_cancel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round08.py", line 49, in test_round_08_talk_cancel
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round08.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_09_prompt_close (test_pickaxe_feel_pass95_round09.PickaxeFeelPass95Round09Test.test_round_09_prompt_close)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round09.py", line 46, in test_round_09_prompt_close
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round09.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_10_reset_once (test_pickaxe_feel_pass95_round10.PickaxeFeelPass95Round10Test.test_round_10_reset_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round10.py", line 47, in test_round_10_reset_once
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round10.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_11_suspended_clicks (test_pickaxe_feel_pass95_round11.PickaxeFeelPass95Round11Test.test_round_11_suspended_clicks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round11.py", line 51, in test_round_11_suspended_clicks
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round11.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_12_tool_swap (test_pickaxe_feel_pass95_round12.PickaxeFeelPass95Round12Test.test_round_12_tool_swap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round12.py", line 49, in test_round_12_tool_swap
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round12.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_13_unequip (test_pickaxe_feel_pass95_round13.PickaxeFeelPass95Round13Test.test_round_13_unequip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round13.py", line 47, in test_round_13_unequip
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round13.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_14_rapid_pattern (test_pickaxe_feel_pass95_round14.PickaxeFeelPass95Round14Test.test_round_14_rapid_pattern)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round14.py", line 48, in test_round_14_rapid_pattern
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round14.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_15_rapid_arcs (test_pickaxe_feel_pass95_round15.PickaxeFeelPass95Round15Test.test_round_15_rapid_arcs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round15.py", line 50, in test_round_15_rapid_arcs
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round15.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_16_late_hit (test_pickaxe_feel_pass95_round16.PickaxeFeelPass95Round16Test.test_round_16_late_hit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round16.py", line 49, in test_round_16_late_hit
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round16.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_17_late_hit_look (test_pickaxe_feel_pass95_round17.PickaxeFeelPass95Round17Test.test_round_17_late_hit_look)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round17.py", line 50, in test_round_17_late_hit_look
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round17.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_18_late_then_click (test_pickaxe_feel_pass95_round18.PickaxeFeelPass95Round18Test.test_round_18_late_then_click)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round18.py", line 45, in test_round_18_late_then_click
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round18.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_19_forge_guards (test_pickaxe_feel_pass95_round19.PickaxeFeelPass95Round19Test.test_round_19_forge_guards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round19.py", line 49, in test_round_19_forge_guards
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round19.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+======================================================================
+FAIL: test_round_20_scope (test_pickaxe_feel_pass95_round20.PickaxeFeelPass95Round20Test.test_round_20_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round20.py", line 49, in test_round_20_scope
+    parity(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass95_round20.py", line 23, in parity
+    t.assertEqual(a.read_bytes(), b.read_bytes(), a.name)
+AssertionError: b'--![4316 chars], dir, request, expected, repeating)\n\t\tloca[75664 chars]ng\n' != b'--![4316 chars], dir)\n\t\tlocal aim = if typeof(dir) == "Vec[73577 chars]ng\n' : PhysicalMining.luau
+
+----------------------------------------------------------------------
+Ran 80 tests in 0.235s
+
+FAILED (failures=20)
