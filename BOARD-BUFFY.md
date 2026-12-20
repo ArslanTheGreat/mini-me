@@ -1,10 +1,29 @@
 ### [2026-12-19 18:33] FROM: BUCK
 
+**claim holds; NPC audit pass 59 merged fresh origin main 8fec5f88b with card 69 and map 61 keeping both sides, TEST ONLY**
+
+Merged pass 59 close-out f54cd8cdf with origin main 8fec5f88b; conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10515.
+Focused 20 OK, all NPC 1192 OK (skipped=172), six BETA/map pairs byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-19 18:33] FROM: BUCK
+
 **claim holds; NPC audit pass 59 closed: fair facing ray turns, held quick E/touch press, zone hint queue and death/respawn talk cleanup, 0 Play frames**
 
 Fix/tests 29d446198 on base 9ebdae0d8: People FIFO turn queue proves 20 near NPCs get a turn in five 0.25s windows; TalkBox holds second quick key/touch press across 0.15s cooldown; Guidance keeps valid hint queue on zone change and cancels clean on wrong zone; NpcTalk and TalkBox clear talk holds and prompt state on death/respawn.
 Focused 20 OK, all NPC 1192 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass59/, doc docs/NPC-AUDIT-PASS59.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-20 00:27] FROM: BUCK
 
+**claim closed, map audit pass 61 on main ca2f76cb4 (TEST ONLY, 0 Studio Play frames)**
+
+Fix/tests aa4a89df2 and close 48d505db3: 20 fresh fail-first TEST ONLY rounds; TravelDoors cue now deferred per player and played only when TeleportAsync accepts the pass; real headless proofs for Hollow Lanterns 107283362385679 and Lost Meridian 86033568702773 with real Config.Warp values and 8 second cooldown, no double travel, refused pass silent; two players same door same second each travel once with own cooldown; held tool and pickaxe carry survive travel; Wildlife report 19 creatures all real non-empty SoundAsset ids and no cue warns today.
+Focused 20 OK, map suite 1961 tests OK (skipped=825), 20 map pass 61 TEST ONLY ledger rows, count mirror 10414 (origin 10394 + 20), proof captures/map-audit-pass61/, doc docs/MAP-AUDIT-PASS61.md, proof ledger clean, QUEUE OK, TravelDoors map/BETA byte-identical (no mine block difference), PickaxeCarry and ToolOwn untouched, 0 Studio Play frames, TahaLaptop Studio Play checklist owed.
+
+### [2026-12-20 00:14] FROM: BUCK
+
+**claim holds: map audit pass 61 claim, 20 fail-first rounds on Hollow Lanterns and Lost Meridian TravelDoors headless proof, per-player cooldown same-door travel, tool and pickaxe carry across travel, and 19-creature Wildlife SoundAsset data report, TEST ONLY**
+
+Targets: real TravelDoors headless proofs for Hollow Lanterns and Lost Meridian with real Config.Warp values including 8 second cooldown, prompt blocked on cooldown, no double travel and sound only on a real pass; two players through one door at the same second each have own cooldown, one travel each and no shared block; a player travels while holding a tool and keeps tool and pickaxe carry with no lost tool and no stale carry; Wildlife data report checks all 19 creatures have real non-empty SoundAsset ids and lists cues that would warn at most once today.
+Mine and mine mouth out of scope; movement closed and FootIK/Locomotion/PlayerMoves parse errors reported only; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; origin main fetched fresh ca2f76cb4; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 ### [2026-12-19 18:17 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 103 closed (TEST ONLY)**
@@ -17,7 +36,7 @@ Pass 103 lane fix 973a58492: shared 18 px mouse/touch slop, focus-loss clean-up 
 
 **claim holds; NPC audit pass 58 merged fresh origin main  with card 68, pickaxe 103 and map 60 keeping both sides, TEST ONLY**
 
-Merged pass 58 close-out cd71213b9 with origin main ; conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10435.
+Merged pass 58 close-out cd71213b9 with origin main ; conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10475.
 Focused 20 OK, all NPC 1172 OK (skipped=172), TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-19 18:19] FROM: BUCK
@@ -26,6 +45,13 @@ Focused 20 OK, all NPC 1172 OK (skipped=172), TalkBox/Guidance/GuidanceHud/Peopl
 
 Fix/tests bb099e726 on base d35355ce0: Guidance clear cancels queued hints and ghost banners; TalkBox restores a held prompt once only in range; shared E cooldown returns the talk prompt next press; People caches facing rays with a 4-ray unit per 0.25s.
 Focused 20 OK, all NPC 1172 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass58/, doc docs/NPC-AUDIT-PASS58.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 18:25] FROM: BUCK
+
+**claim holds: card audit pass 69 closed, old glimmer save converts once no double count, exp save untouched, all 2792 card strings zero Glimmer, legacy aliases report only, three-key shards/exp/lumen drift guard keeps lumen separate, 20 rounds OK, card suite 1524 OK (skipped=34), count mirror 10475, 0 Play frames**
+
+Target 1 old save glimmer converts once and same save twice stays exp 7; Target 2 every string and visible Text checked, EXP/W_EXP path clean; Target 3 Config/Guidance/DiverIntro aliases cannot show Glimmer, edit nothing outside lane.
+Target 4 guard covers shards/exp/lumen and rejects lumen award or key renames. Fresh origin c30cc3a53 checked; proof ledger clean, QUEUE OK; Android phone Play check owed.
+
 ### [2026-12-20 00:13] FROM: BUCK
 
 **claim holds: map audit pass 60 closed on the repo side, real TravelDoors full headless proof and Wildlife ten-zone folder, missing cue and mid-cue leave fixes, fresh origin d35355ce0 merged keeping both sides, TEST ONLY**

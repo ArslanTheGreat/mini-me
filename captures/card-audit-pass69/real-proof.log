@@ -1,0 +1,10 @@
+Card Audit Pass 69 real proof - TEST ONLY, 0 Studio Play frames
+HEAD: c30cc3a53 (base pass 68)
+target 1: old save wallet.glimmer=7 + top glimmer=7 -> {'shards': 5, 'exp': 7, 'lumen': 2}; load twice -> {'shards': 5, 'exp': 7, 'lumen': 2}; reload hydrated -> {'shards': 5, 'exp': 7, 'lumen': 2}
+target 1: exp save untouched -> {'shards': 9, 'exp': 11, 'lumen': 4}
+target 2: every string checked = 2792 quoted literals across 7 lane files; glimmer hits = 0; visible Text hits = 70
+target 3: Config:304 comment only; Guidance lines [246, 247, 313, 314] legacy bool -> exp; DiverIntro:159 legacy bool -> exp; none are display strings
+target 4: award from lumen=7 -> {'shards': 25, 'exp': 3, 'lumen': 7}; lumen unchanged=True; Roster.walletKeys={'shards': 'shards', 'exp': 'exp', 'lumen': 'lumen'}; firstFindAward={'shards': 25, 'exp': 3}
+target 4: guard clean on real tree; injected W_Lumen save rename and GirlCards lumen award both fail guard
+source: Roster all three keys, Save/Wallet glimmer migration, card lane strings no Glimmer; Save/HUD/Gemkin untouched
+REAL PROOF OK

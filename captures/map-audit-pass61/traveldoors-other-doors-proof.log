@@ -1,0 +1,58 @@
+PASS61 TRAVELDOORS OTHER DOORS HEADLESS PROOF
+Real TravelDoors.luau and real Config.Warp values: Hollow Lanterns and Lost Meridian, 8 second cooldown
+
+REAL TravelDoors.luau LOADED: place=107283362385679
+REAL Config.Warp LOADED: Wellmouth=102583151469622 HollowLanterns=107283362385679 LostMeridian=86033568702773 cooldown=8
+[TravelDoors] WELLMOUTH built at table: 0x0000561bf52ddc30 -> place 102583151469622, clear height 8.00 studs
+[TravelDoors] LOST MERIDIAN built at table: 0x0000561bf52ddbd0 -> place 86033568702773, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 107283362385679: 2 built, 0 adopted, 2 standing
+PLACE HollowLanterns REAL LAYOUT LOADED: place=107283362385679 doors=2 cooldown=8
+[TravelDoors] no Save module in place 107283362385679, nothing to write for Walker
+[TravelDoors] asked Roblox to move Walker to LOST MERIDIAN (86033568702773)
+WALK CUE OK: SoundId=rbxasset://sounds/electronicpingshort.wav speed=0.85 plays=1
+PROMPT BLOCKED ON COOLDOWN: 1
+NO DOUBLE TRAVEL: 1
+COOLDOWN 7.9 BLOCKED: 1
+[TravelDoors] no Save module in place 107283362385679, nothing to write for Rider
+[TravelDoors] asked Roblox to move Rider to WELLMOUTH (102583151469622)
+RIDE CUE OK: SoundId=rbxasset://sounds/swordslash.wav speed=1.15 plays=1
+[TravelDoors] no Save module in place 107283362385679, nothing to write for Refused
+[TravelDoors] attempt 1/5 refused Refused -> LOST MERIDIAN (86033568702773): mock refusal
+REFUSED PASS NO SOUND: 1
+[TravelDoors] REFUSED Walker -> LOST MERIDIAN (86033568702773): the player is still in this server after the call, so the jump did not happen
+[TravelDoors] REFUSED Rider -> WELLMOUTH (102583151469622): the player is still in this server after the call, so the jump did not happen
+[TravelDoors] asked Roblox to move Refused to LOST MERIDIAN (86033568702773)
+RETRY ACCEPTED SOUND ONCE: 1
+SOUND ONLY ON REAL PASS: 1
+ROLLOFF EDGE OK: min=12 max=48 near=1.000 edge=0.000 far=0.000
+PASS61 TRAVELDOORS HollowLanterns HEADLESS PROOF OK: walk cue, ride cue, blocked 8 s cooldown, no double travel, sound only on real pass, rolloff edge
+
+REAL TravelDoors.luau LOADED: place=86033568702773
+REAL Config.Warp LOADED: Wellmouth=102583151469622 HollowLanterns=107283362385679 LostMeridian=86033568702773 cooldown=8
+[TravelDoors] WELLMOUTH built at table: 0x00005bea040e9a70 -> place 102583151469622, clear height 8.00 studs
+[TravelDoors] HOLLOW LANTERNS built at table: 0x00005bea040e9a10 -> place 107283362385679, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 86033568702773: 2 built, 0 adopted, 2 standing
+PLACE LostMeridian REAL LAYOUT LOADED: place=86033568702773 doors=2 cooldown=8
+[TravelDoors] no Save module in place 86033568702773, nothing to write for Walker
+[TravelDoors] asked Roblox to move Walker to HOLLOW LANTERNS (107283362385679)
+WALK CUE OK: SoundId=rbxasset://sounds/electronicpingshort.wav speed=0.85 plays=1
+PROMPT BLOCKED ON COOLDOWN: 1
+NO DOUBLE TRAVEL: 1
+COOLDOWN 7.9 BLOCKED: 1
+[TravelDoors] no Save module in place 86033568702773, nothing to write for Rider
+[TravelDoors] asked Roblox to move Rider to WELLMOUTH (102583151469622)
+RIDE CUE OK: SoundId=rbxasset://sounds/swordslash.wav speed=1.15 plays=1
+[TravelDoors] no Save module in place 86033568702773, nothing to write for Refused
+[TravelDoors] attempt 1/5 refused Refused -> HOLLOW LANTERNS (107283362385679): mock refusal
+REFUSED PASS NO SOUND: 1
+[TravelDoors] REFUSED Walker -> HOLLOW LANTERNS (107283362385679): the player is still in this server after the call, so the jump did not happen
+[TravelDoors] REFUSED Rider -> WELLMOUTH (102583151469622): the player is still in this server after the call, so the jump did not happen
+[TravelDoors] asked Roblox to move Refused to HOLLOW LANTERNS (107283362385679)
+RETRY ACCEPTED SOUND ONCE: 1
+SOUND ONLY ON REAL PASS: 1
+ROLLOFF EDGE OK: min=12 max=48 near=1.000 edge=0.000 far=0.000
+PASS61 TRAVELDOORS LostMeridian HEADLESS PROOF OK: walk cue, ride cue, blocked 8 s cooldown, no double travel, sound only on real pass, rolloff edge
+
+PASS61 TRAVELDOORS OTHER DOORS PROOF OK: both other places built, walk and ride cues, blocked 8 s cooldown, no double travel, sound only on real pass, rolloff edge

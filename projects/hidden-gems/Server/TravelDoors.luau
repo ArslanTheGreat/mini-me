@@ -207,10 +207,13 @@ local function isRiding(player)
 	return type(ride) == "string" and ride ~= ""
 end
 
+-- Pass 61: travel queues the pass cue, and attempt plays it only when TeleportAsync accepts the pass.
+local deferPassSound = false
 local function playPassSound(rift, riding)
 	if typeof(rift) ~= "Instance" then return false end
 	local sound = rift:FindFirstChild("PassSound")
 	if not (sound and sound:IsA("Sound")) then return false end
+	if deferPassSound then return true end
 	sound.SoundId = if riding then PASS_SOUND.rideId else PASS_SOUND.walkId
 	sound.PlaybackSpeed = if riding then PASS_SOUND.rideSpeed else PASS_SOUND.walkSpeed
 	sound.Volume = PASS_SOUND.volume
@@ -230,6 +233,7 @@ local lastTry = {}
 local busy = {}
 local tokens = {}
 local tries = {}
+local pendingPass = {}
 
 -- One fixed slot per rift. The one loop below reads this table; nothing here is made after the build.
 local rifts = {}
@@ -852,6 +856,7 @@ local function finish(player: Player, door, reason: string, token: number?)
 	end
 	busy[player] = nil
 	tries[player] = nil
+	pendingPass[player] = nil
 	-- Pass 48: a refused or settled attempt left the cooldown running, blocking the next press.
 	lastTry[player] = nil
 	player:SetAttribute("BETA_TravelState", "refused")
@@ -909,6 +914,12 @@ function attempt(player: Player, door, count: number, options: TeleportOptions?,
 		return TeleportService:TeleportAsync(Places[door.key], { player }, opts)
 	end)
 	if ok then
+		-- Pass 61: a sound plays only when the pass is accepted, never on a refused attempt.
+		local pending = pendingPass[player]
+		if pending then
+			pendingPass[player] = nil
+			playPassSound(pending.rift, pending.riding)
+		end
 		succeed(player, door, myToken)
 		return
 	end
@@ -974,8 +985,12 @@ local function travel(player: Player, door)
 	end
 
 	-- Pass 57: the door opened for this pass; play one sound, ride or walk.
+	-- Pass 61: queue the cue here and play it only when attempt is accepted.
 	if typeof(door.rift) == "Instance" then
+		deferPassSound = true
 		playPassSound(door.rift, isRiding(player))
+		deferPassSound = false
+		pendingPass[player] = { rift = door.rift, riding = isRiding(player) }
 	end
 	attempt(player, door, 1, nil)
 end
@@ -1149,6 +1164,7 @@ function Doors.start()
 		busy[player] = nil
 		tokens[player] = nil
 		tries[player] = nil
+		pendingPass[player] = nil
 	end)
 
 	if layout.arrival then
